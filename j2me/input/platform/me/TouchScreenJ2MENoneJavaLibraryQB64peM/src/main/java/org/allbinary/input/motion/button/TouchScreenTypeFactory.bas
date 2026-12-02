@@ -1,0 +1,86 @@
+'
+' *
+' * AllBinary Open License Version 1
+' * Copyright (c) 2011 AllBinary
+' * 
+' * By agreeing to this license you and any business entity you represent are
+' * legally bound to the AllBinary Open License Version 1 legal agreement.
+' * 
+' * You may obtain the AllBinary Open License Version 1 legal agreement from
+' * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+' * 
+' * Created By: Travis Berthelot
+' *  
+' 
+' Generated Code Do Not Modify
+' jpackage org.allbinary.input.motion.button
+' jclass TouchScreenTypeFactory extends Object
+DIM SHARED TouchScreenTypeFactory__sinit AS _INTEGER64
+DIM SHARED TouchScreenTypeFactory__sv_instance AS _INTEGER64
+FUNCTION TouchScreenTypeFactory__sget_instance&&
+    jdis = TouchScreenTypeFactory__clinit
+    TouchScreenTypeFactory__sget_instance = TouchScreenTypeFactory__sv_instance
+    EXIT FUNCTION
+END FUNCTION
+FUNCTION TouchScreenTypeFactory__sset_instance&& (v AS _INTEGER64)
+    jdis = TouchScreenTypeFactory__clinit
+    TouchScreenTypeFactory__sv_instance = v
+    TouchScreenTypeFactory__sset_instance = v
+    EXIT FUNCTION
+END FUNCTION
+FUNCTION TouchScreenTypeFactory__clinit&&
+    IF (TouchScreenTypeFactory__sinit <> 0) THEN
+        TouchScreenTypeFactory__clinit = 0
+        EXIT FUNCTION
+    END IF
+    TouchScreenTypeFactory__sinit = 1
+    jdis = Object__clinit
+    TouchScreenTypeFactory__sv_instance = TouchScreenTypeFactory__new_0
+    TouchScreenTypeFactory__clinit = 0
+    EXIT FUNCTION
+END FUNCTION
+FUNCTION TouchScreenTypeFactory__initFields&& (this AS _INTEGER64)
+    TouchScreenTypeFactory__initFields = 0
+    EXIT FUNCTION
+END FUNCTION
+FUNCTION TouchScreenTypeFactory__s_getInstance_0&&
+    jdis = TouchScreenTypeFactory__clinit
+    TouchScreenTypeFactory__s_getInstance_0 = TouchScreenTypeFactory__sget_instance
+    EXIT FUNCTION
+    TouchScreenTypeFactory__s_getInstance_0 = 0
+    EXIT FUNCTION
+END FUNCTION
+FUNCTION TouchScreenTypeFactory__init_0&& (this AS _INTEGER64)
+    DIM l_touchScreenFactory AS _INTEGER64
+    jdis = Object__init_0((this))
+    IF (jexc <> 0) THEN
+        TouchScreenTypeFactory__init_0 = 0
+        EXIT FUNCTION
+    END IF
+    jdis = TouchScreenTypeFactory__initFields((this))
+    l_touchScreenFactory = TouchScreenFactory__s_getInstance_0
+    IF (jexc <> 0) THEN
+        TouchScreenTypeFactory__init_0 = 0
+        EXIT FUNCTION
+    END IF
+    jdis = jm_setTouch_1__hZ((l_touchScreenFactory), 0)
+    IF (jexc <> 0) THEN
+        TouchScreenTypeFactory__init_0 = 0
+        EXIT FUNCTION
+    END IF
+    TouchScreenTypeFactory__init_0 = 0
+    EXIT FUNCTION
+END FUNCTION
+FUNCTION TouchScreenTypeFactory__new_0&&
+    DIM this AS _INTEGER64
+    jdis = TouchScreenTypeFactory__clinit
+    this = jnew((jcid_TouchScreenTypeFactory), (jsize_TouchScreenTypeFactory))
+    jdis = TouchScreenTypeFactory__init_0((this))
+    IF (jexc <> 0) THEN
+        TouchScreenTypeFactory__new_0 = 0
+        EXIT FUNCTION
+    END IF
+    TouchScreenTypeFactory__new_0 = this
+    EXIT FUNCTION
+END FUNCTION
+

@@ -1,0 +1,92 @@
+'
+' *
+' * AllBinary Open License Version 1
+' * Copyright (c) 2011 AllBinary
+' * 
+' * By agreeing to this license you and any business entity you represent are
+' * legally bound to the AllBinary Open License Version 1 legal agreement.
+' * 
+' * You may obtain the AllBinary Open License Version 1 legal agreement from
+' * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+' * 
+' * Created By: Travis Berthelot
+' *  
+' 
+' Generated Code Do Not Modify
+' jpackage admin.taghelpers
+' jclass StaticPagesRequestHelperFactory extends TagHelperFactory
+' jfield StaticPagesRequestHelperFactory logUtil
+DIM SHARED StaticPagesRequestHelperFactory__sinit AS _INTEGER64
+FUNCTION StaticPagesRequestHelperFactory__clinit&&
+    IF (StaticPagesRequestHelperFactory__sinit <> 0) THEN
+        StaticPagesRequestHelperFactory__clinit = 0
+        EXIT FUNCTION
+    END IF
+    StaticPagesRequestHelperFactory__sinit = 1
+    jdis = TagHelperFactory__clinit
+    StaticPagesRequestHelperFactory__clinit = 0
+    EXIT FUNCTION
+END FUNCTION
+FUNCTION StaticPagesRequestHelperFactory__initFields&& (this AS _INTEGER64)
+    jdis = StaticPagesRequestHelperFactory__uset_logUtil((this), LogUtil__s_getInstance_0)
+    IF (jexc <> 0) THEN
+        StaticPagesRequestHelperFactory__initFields = 0
+        EXIT FUNCTION
+    END IF
+    StaticPagesRequestHelperFactory__initFields = 0
+    EXIT FUNCTION
+END FUNCTION
+FUNCTION StaticPagesRequestHelperFactory__init_0&& (this AS _INTEGER64)
+    jdis = TagHelperFactory__init_0((this))
+    IF (jexc <> 0) THEN
+        StaticPagesRequestHelperFactory__init_0 = 0
+        EXIT FUNCTION
+    END IF
+    jdis = StaticPagesRequestHelperFactory__initFields((this))
+    StaticPagesRequestHelperFactory__init_0 = 0
+    EXIT FUNCTION
+END FUNCTION
+FUNCTION StaticPagesRequestHelperFactory__new_0&&
+    DIM this AS _INTEGER64
+    jdis = StaticPagesRequestHelperFactory__clinit
+    this = jnew((jcid_StaticPagesRequestHelperFactory), (jsize_StaticPagesRequestHelperFactory))
+    jdis = StaticPagesRequestHelperFactory__init_0((this))
+    IF (jexc <> 0) THEN
+        StaticPagesRequestHelperFactory__new_0 = 0
+        EXIT FUNCTION
+    END IF
+    StaticPagesRequestHelperFactory__new_0 = this
+    EXIT FUNCTION
+END FUNCTION
+FUNCTION StaticPagesRequestHelperFactory__m_getInstance_2__pOO&& (this AS _INTEGER64, p_hashMap AS _INTEGER64, p_pageContext AS _INTEGER64)
+    DIM l_hashMap AS _INTEGER64
+    DIM l_pageContext AS _INTEGER64
+    DIM l_e AS _INTEGER64
+    l_hashMap = p_hashMap
+    l_pageContext = p_pageContext
+    DO
+        StaticPagesRequestHelperFactory__m_getInstance_2__pOO = StaticPagesRequestHelper__new_2((l_hashMap), (l_pageContext))
+        EXIT FUNCTION
+        EXIT DO
+    LOOP
+    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+        l_e = jexc
+        jexc = 0
+        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            jdis = jm_put_4__hSOSU(StaticPagesRequestHelperFactory__uget_logUtil((this)), jgetf_EXCEPTION(StaticPagesRequestHelperFactory__uget_commonStrings((this))), (this), jgetf_GET_INSTANCE(StaticPagesRequestHelperFactory__uget_commonStrings((this))), (l_e))
+            IF (jexc <> 0) THEN
+                StaticPagesRequestHelperFactory__m_getInstance_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        StaticPagesRequestHelperFactory__m_getInstance_2__pOO = 0
+        EXIT FUNCTION
+    END IF
+    IF (jexc <> 0) THEN
+        StaticPagesRequestHelperFactory__m_getInstance_2__pOO = 0
+        EXIT FUNCTION
+    END IF
+    StaticPagesRequestHelperFactory__m_getInstance_2__pOO = 0
+    EXIT FUNCTION
+END FUNCTION
+

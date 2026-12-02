@@ -1,0 +1,70 @@
+'
+' *
+' * AllBinary Open License Version 1
+' * Copyright (c) 2011 AllBinary
+' * 
+' * By agreeing to this license you and any business entity you represent are
+' * legally bound to the AllBinary Open License Version 1 legal agreement.
+' * 
+' * You may obtain the AllBinary Open License Version 1 legal agreement from
+' * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+' * 
+' * Created By: Travis Berthelot
+' *  
+' 
+' Generated Code Do Not Modify
+' jpackage org.allbinary.game.input
+' jclass ScrollMapUpGameInputProcessor extends ScrollMapGameInputProcessor
+DIM SHARED ScrollMapUpGameInputProcessor__sinit AS _INTEGER64
+FUNCTION ScrollMapUpGameInputProcessor__clinit&&
+    IF (ScrollMapUpGameInputProcessor__sinit <> 0) THEN
+        ScrollMapUpGameInputProcessor__clinit = 0
+        EXIT FUNCTION
+    END IF
+    ScrollMapUpGameInputProcessor__sinit = 1
+    jdis = ScrollMapGameInputProcessor__clinit
+    ScrollMapUpGameInputProcessor__clinit = 0
+    EXIT FUNCTION
+END FUNCTION
+FUNCTION ScrollMapUpGameInputProcessor__initFields&& (this AS _INTEGER64)
+    ScrollMapUpGameInputProcessor__initFields = 0
+    EXIT FUNCTION
+END FUNCTION
+FUNCTION ScrollMapUpGameInputProcessor__init_1&& (this AS _INTEGER64, p_scrollMapPlayerGameInput AS _INTEGER64)
+    DIM l_scrollMapPlayerGameInput AS _INTEGER64
+    l_scrollMapPlayerGameInput = p_scrollMapPlayerGameInput
+    jdis = ScrollMapGameInputProcessor__init_1((this), (l_scrollMapPlayerGameInput))
+    IF (jexc <> 0) THEN
+        ScrollMapUpGameInputProcessor__init_1 = 0
+        EXIT FUNCTION
+    END IF
+    jdis = ScrollMapUpGameInputProcessor__initFields((this))
+    ScrollMapUpGameInputProcessor__init_1 = 0
+    EXIT FUNCTION
+END FUNCTION
+FUNCTION ScrollMapUpGameInputProcessor__new_1&& (p_scrollMapPlayerGameInput AS _INTEGER64)
+    DIM this AS _INTEGER64
+    jdis = ScrollMapUpGameInputProcessor__clinit
+    this = jnew((jcid_ScrollMapUpGameInputProcessor), (jsize_ScrollMapUpGameInputProcessor))
+    jdis = ScrollMapUpGameInputProcessor__init_1((this), (p_scrollMapPlayerGameInput))
+    IF (jexc <> 0) THEN
+        ScrollMapUpGameInputProcessor__new_1 = 0
+        EXIT FUNCTION
+    END IF
+    ScrollMapUpGameInputProcessor__new_1 = this
+    EXIT FUNCTION
+END FUNCTION
+FUNCTION ScrollMapUpGameInputProcessor__m_processEvent_2__pOO&& (this AS _INTEGER64, p_allbinaryLayerManager AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
+    DIM l_allbinaryLayerManager AS _INTEGER64
+    DIM l_gameKeyEvent AS _INTEGER64
+    l_allbinaryLayerManager = p_allbinaryLayerManager
+    l_gameKeyEvent = p_gameKeyEvent
+    jdis = jm_up_0(ScrollMapUpGameInputProcessor__uget_scrollMapPlayerGameInput((this)))
+    IF (jexc <> 0) THEN
+        ScrollMapUpGameInputProcessor__m_processEvent_2__pOO = 0
+        EXIT FUNCTION
+    END IF
+    ScrollMapUpGameInputProcessor__m_processEvent_2__pOO = 0
+    EXIT FUNCTION
+END FUNCTION
+

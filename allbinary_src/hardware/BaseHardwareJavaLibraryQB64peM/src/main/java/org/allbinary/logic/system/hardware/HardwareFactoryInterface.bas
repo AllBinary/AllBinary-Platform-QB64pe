@@ -1,0 +1,28 @@
+'
+' *
+' * AllBinary Open License Version 1
+' * Copyright (c) 2011 AllBinary
+' * 
+' * By agreeing to this license you and any business entity you represent are
+' * legally bound to the AllBinary Open License Version 1 legal agreement.
+' * 
+' * You may obtain the AllBinary Open License Version 1 legal agreement from
+' * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+' * 
+' * Created By: Travis Berthelot
+' *  
+' 
+' Generated Code Do Not Modify
+' jpackage org.allbinary.logic.system.hardware
+' jinterface HardwareFactoryInterface
+DIM SHARED HardwareFactoryInterface__sinit AS _INTEGER64
+FUNCTION HardwareFactoryInterface__clinit&&
+    IF (HardwareFactoryInterface__sinit <> 0) THEN
+        HardwareFactoryInterface__clinit = 0
+        EXIT FUNCTION
+    END IF
+    HardwareFactoryInterface__sinit = 1
+    HardwareFactoryInterface__clinit = 0
+    EXIT FUNCTION
+END FUNCTION
+

@@ -1,0 +1,85 @@
+'
+' *
+' * AllBinary Open License Version 1
+' * Copyright (c) 2011 AllBinary
+' * 
+' * By agreeing to this license you and any business entity you represent are
+' * legally bound to the AllBinary Open License Version 1 legal agreement.
+' * 
+' * You may obtain the AllBinary Open License Version 1 legal agreement from
+' * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+' * 
+' * Created By: Travis Berthelot
+' *  
+' 
+' Generated Code Do Not Modify
+' jpackage org.allbinary.ai
+' jclass ArtificialIntelligenceLayerProcessor extends LayerProcessor
+DIM SHARED ArtificialIntelligenceLayerProcessor__sinit AS _INTEGER64
+FUNCTION ArtificialIntelligenceLayerProcessor__clinit&&
+    IF (ArtificialIntelligenceLayerProcessor__sinit <> 0) THEN
+        ArtificialIntelligenceLayerProcessor__clinit = 0
+        EXIT FUNCTION
+    END IF
+    ArtificialIntelligenceLayerProcessor__sinit = 1
+    jdis = LayerProcessor__clinit
+    ArtificialIntelligenceLayerProcessor__clinit = 0
+    EXIT FUNCTION
+END FUNCTION
+FUNCTION ArtificialIntelligenceLayerProcessor__initFields&& (this AS _INTEGER64)
+    ArtificialIntelligenceLayerProcessor__initFields = 0
+    EXIT FUNCTION
+END FUNCTION
+FUNCTION ArtificialIntelligenceLayerProcessor__init_0&& (this AS _INTEGER64)
+    jdis = LayerProcessor__init_1((this), ArtificialIntelligenceLayerManager__new_0)
+    IF (jexc <> 0) THEN
+        ArtificialIntelligenceLayerProcessor__init_0 = 0
+        EXIT FUNCTION
+    END IF
+    jdis = ArtificialIntelligenceLayerProcessor__initFields((this))
+    ArtificialIntelligenceLayerProcessor__init_0 = 0
+    EXIT FUNCTION
+END FUNCTION
+FUNCTION ArtificialIntelligenceLayerProcessor__new_0&&
+    DIM this AS _INTEGER64
+    jdis = ArtificialIntelligenceLayerProcessor__clinit
+    this = jnew((jcid_ArtificialIntelligenceLayerProcessor), (jsize_ArtificialIntelligenceLayerProcessor))
+    jdis = ArtificialIntelligenceLayerProcessor__init_0((this))
+    IF (jexc <> 0) THEN
+        ArtificialIntelligenceLayerProcessor__new_0 = 0
+        EXIT FUNCTION
+    END IF
+    ArtificialIntelligenceLayerProcessor__new_0 = this
+    EXIT FUNCTION
+END FUNCTION
+FUNCTION ArtificialIntelligenceLayerProcessor__m_processAt_3__pOOI&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64, p_layerInterface AS _INTEGER64, p_index AS _INTEGER64)
+    DIM l_allBinaryLayerManager AS _INTEGER64
+    DIM l_layerInterface AS _INTEGER64
+    DIM l_index AS _INTEGER64
+    DIM l_artificialIntelligenceCompositeInterface AS _INTEGER64
+    l_allBinaryLayerManager = p_allBinaryLayerManager
+    l_layerInterface = p_layerInterface
+    l_index = p_index
+    l_artificialIntelligenceCompositeInterface = l_layerInterface
+    jdis = jm_processAI_1__hO(jm_getArtificialIntelligenceInterface_0((l_artificialIntelligenceCompositeInterface)), (l_allBinaryLayerManager))
+    IF (jexc <> 0) THEN
+        ArtificialIntelligenceLayerProcessor__m_processAt_3__pOOI = 0
+        EXIT FUNCTION
+    END IF
+    ArtificialIntelligenceLayerProcessor__m_processAt_3__pOOI = 0
+    EXIT FUNCTION
+END FUNCTION
+FUNCTION ArtificialIntelligenceLayerProcessor__m_isProcessorLayer_1__pO&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64)
+    DIM l_layerInterface AS _INTEGER64
+    l_layerInterface = p_layerInterface
+    IF (jm_implmentsArtificialIntelligenceCompositeInterface_0((l_layerInterface)) <> 0) THEN
+        ArtificialIntelligenceLayerProcessor__m_isProcessorLayer_1__pO = 1
+        EXIT FUNCTION
+    ELSE
+        ArtificialIntelligenceLayerProcessor__m_isProcessorLayer_1__pO = 0
+        EXIT FUNCTION
+    END IF
+    ArtificialIntelligenceLayerProcessor__m_isProcessorLayer_1__pO = 0
+    EXIT FUNCTION
+END FUNCTION
+

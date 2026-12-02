@@ -1,0 +1,33 @@
+'
+' *
+' * AllBinary Open License Version 1
+' * Copyright (c) 2011 AllBinary
+' * 
+' * By agreeing to this license you and any business entity you represent are
+' * legally bound to the AllBinary Open License Version 1 legal agreement.
+' * 
+' * You may obtain the AllBinary Open License Version 1 legal agreement from
+' * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+' * 
+' * Created By: Travis Berthelot
+' *  
+' 
+' Generated Code Do Not Modify
+' jpackage org.allbinary.business.context.modules.storefront.statistics.orders.history
+' jinterface StoreFrontOrdersHistoryStatisticsInterface extends TableMappingInterface
+' jabstract StoreFrontOrdersHistoryStatisticsInterface getNumberOfOrders_0
+' jabstract StoreFrontOrdersHistoryStatisticsInterface getSubTotal_0
+' jabstract StoreFrontOrdersHistoryStatisticsInterface getShippingCost_0
+' jabstract StoreFrontOrdersHistoryStatisticsInterface getTaxes_0
+' jabstract StoreFrontOrdersHistoryStatisticsInterface getTotal_0
+DIM SHARED StoreFrontOrdersHistoryStatisticsInterface__sinit AS _INTEGER64
+FUNCTION StoreFrontOrdersHistoryStatisticsInterface__clinit&&
+    IF (StoreFrontOrdersHistoryStatisticsInterface__sinit <> 0) THEN
+        StoreFrontOrdersHistoryStatisticsInterface__clinit = 0
+        EXIT FUNCTION
+    END IF
+    StoreFrontOrdersHistoryStatisticsInterface__sinit = 1
+    StoreFrontOrdersHistoryStatisticsInterface__clinit = 0
+    EXIT FUNCTION
+END FUNCTION
+

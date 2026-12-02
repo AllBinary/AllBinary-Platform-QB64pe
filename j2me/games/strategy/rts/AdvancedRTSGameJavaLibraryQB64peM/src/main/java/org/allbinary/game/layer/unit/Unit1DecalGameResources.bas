@@ -1,0 +1,125 @@
+'
+' * 
+' * AllBinary Open License Version 1 
+' * Copyright (c) 2006 AllBinary 
+' *  
+' * By agreeing to this license you and any business entity you represent are 
+' * legally bound to the AllBinary Open License Version 1 legal agreement. 
+' *  
+' * You may obtain the AllBinary Open License Version 1 legal agreement from 
+' * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+' *  
+' * Created By: Travis Berthelot 
+' *   
+' 
+' Generated Code Do Not Modify
+' jpackage org.allbinary.game.layer.unit
+' jclass Unit1DecalGameResources extends BasicGameResources
+DIM SHARED Unit1DecalGameResources__sinit AS _INTEGER64
+DIM SHARED Unit1DecalGameResources__sv_instance AS _INTEGER64
+FUNCTION Unit1DecalGameResources__sget_instance&&
+    jdis = Unit1DecalGameResources__clinit
+    Unit1DecalGameResources__sget_instance = Unit1DecalGameResources__sv_instance
+    EXIT FUNCTION
+END FUNCTION
+FUNCTION Unit1DecalGameResources__sset_instance&& (v AS _INTEGER64)
+    jdis = Unit1DecalGameResources__clinit
+    Unit1DecalGameResources__sv_instance = v
+    Unit1DecalGameResources__sset_instance = v
+    EXIT FUNCTION
+END FUNCTION
+FUNCTION Unit1DecalGameResources__clinit&&
+    IF (Unit1DecalGameResources__sinit <> 0) THEN
+        Unit1DecalGameResources__clinit = 0
+        EXIT FUNCTION
+    END IF
+    Unit1DecalGameResources__sinit = 1
+    jdis = BasicGameResources__clinit
+    Unit1DecalGameResources__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)
+    Unit1DecalGameResources__clinit = 0
+    EXIT FUNCTION
+END FUNCTION
+FUNCTION Unit1DecalGameResources__initFields&& (this AS _INTEGER64)
+    Unit1DecalGameResources__initFields = 0
+    EXIT FUNCTION
+END FUNCTION
+FUNCTION Unit1DecalGameResources__s_getInstance_0&&
+    jdis = Unit1DecalGameResources__clinit
+    IF (Unit1DecalGameResources__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+        jdis = Unit1DecalGameResources__sset_instance(Unit1DecalGameResources__new_0)
+        IF (jexc <> 0) THEN
+            Unit1DecalGameResources__s_getInstance_0 = 0
+            EXIT FUNCTION
+        END IF
+    END IF
+    Unit1DecalGameResources__s_getInstance_0 = Unit1DecalGameResources__sget_instance
+    EXIT FUNCTION
+    Unit1DecalGameResources__s_getInstance_0 = 0
+    EXIT FUNCTION
+END FUNCTION
+FUNCTION Unit1DecalGameResources__init_0&& (this AS _INTEGER64)
+    DIM l_ROOT AS _INTEGER64
+    DIM l_SMALL AS _INTEGER64
+    DIM l_MEDIUM AS _INTEGER64
+    DIM l_SIZE_FOUR AS _INTEGER64
+    DIM l_SIZE_FIVE AS _INTEGER64
+    DIM l_SIZE_SIX AS _INTEGER64
+    DIM l_SIZE AS _INTEGER64
+    jdis = BasicGameResources__init_0((this))
+    IF (jexc <> 0) THEN
+        Unit1DecalGameResources__init_0 = 0
+        EXIT FUNCTION
+    END IF
+    jdis = Unit1DecalGameResources__initFields((this))
+    l_ROOT = jr_str("/unit_decal")
+    l_SMALL = jr_str("_20_by_20.png")
+    l_MEDIUM = l_SMALL
+    l_SIZE_FOUR = l_SMALL
+    l_SIZE_FIVE = l_SMALL
+    l_SIZE_SIX = l_SMALL
+    l_SIZE = jr_ain4(jr_ain4(jr_newArray(5), 0, l_SMALL, l_MEDIUM, l_SIZE_FOUR, l_SIZE_FIVE), 4, l_SIZE_SIX, 0, 0, 0)
+    jdis = BasicGameResources__m_init_2__hSA((this), (l_ROOT), (l_SIZE))
+    IF (jexc <> 0) THEN
+        Unit1DecalGameResources__init_0 = 0
+        EXIT FUNCTION
+    END IF
+    Unit1DecalGameResources__init_0 = 0
+    EXIT FUNCTION
+END FUNCTION
+FUNCTION Unit1DecalGameResources__new_0&&
+    DIM this AS _INTEGER64
+    jdis = Unit1DecalGameResources__clinit
+    this = jnew((jcid_Unit1DecalGameResources), (jsize_Unit1DecalGameResources))
+    jdis = Unit1DecalGameResources__init_0((this))
+    IF (jexc <> 0) THEN
+        Unit1DecalGameResources__new_0 = 0
+        EXIT FUNCTION
+    END IF
+    Unit1DecalGameResources__new_0 = this
+    EXIT FUNCTION
+END FUNCTION
+FUNCTION Unit1DecalGameResources__m_append_2__pSS&& (this AS _INTEGER64, p_ROOT AS _INTEGER64, p_sizeString AS _INTEGER64)
+    DIM l_ROOT AS _INTEGER64
+    DIM l_sizeString AS _INTEGER64
+    l_ROOT = p_ROOT
+    l_sizeString = p_sizeString
+    jdis = BasicGameResources__m_append_2__hSS((this), (l_ROOT), (l_sizeString))
+    IF (jexc <> 0) THEN
+        Unit1DecalGameResources__m_append_2__pSS = 0
+        EXIT FUNCTION
+    END IF
+    Unit1DecalGameResources__m_append_2__pSS = 0
+    EXIT FUNCTION
+END FUNCTION
+FUNCTION Unit1DecalGameResources__m_getString_0&& (this AS _INTEGER64)
+    IF (AndroidUtil__s_isAndroid_0 <> 0) THEN
+        Unit1DecalGameResources__m_getString_0 = jm_getStringForFeature_1__hU(GameGraphicsResourceUtil__s_getInstance_0, jgetf_SPRITE_QUARTER_ROTATION_GRAPHICS(GraphicsFeatureFactory__s_getInstance_0))
+        EXIT FUNCTION
+    ELSE
+        Unit1DecalGameResources__m_getString_0 = BasicGameResources__m_getString_0((this))
+        EXIT FUNCTION
+    END IF
+    Unit1DecalGameResources__m_getString_0 = 0
+    EXIT FUNCTION
+END FUNCTION
+

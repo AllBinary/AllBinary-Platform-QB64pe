@@ -1,0 +1,128 @@
+'
+' *
+' * AllBinary Open License Version 1
+' * Copyright (c) 2011 AllBinary
+' * 
+' * By agreeing to this license you and any business entity you represent are
+' * legally bound to the AllBinary Open License Version 1 legal agreement.
+' * 
+' * You may obtain the AllBinary Open License Version 1 legal agreement from
+' * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+' * 
+' * Created By: Travis Berthelot
+' *  
+' 
+' Generated Code Do Not Modify
+' jpackage org.allbinary.logic.system.os
+' jclass OperatingSystemFactory extends Object
+' jfield OperatingSystemFactory logUtil genericOperatingSystem
+DIM SHARED OperatingSystemFactory__sinit AS _INTEGER64
+DIM SHARED OperatingSystemFactory__sv_instance AS _INTEGER64
+FUNCTION OperatingSystemFactory__sget_instance&&
+    jdis = OperatingSystemFactory__clinit
+    OperatingSystemFactory__sget_instance = OperatingSystemFactory__sv_instance
+    EXIT FUNCTION
+END FUNCTION
+FUNCTION OperatingSystemFactory__sset_instance&& (v AS _INTEGER64)
+    jdis = OperatingSystemFactory__clinit
+    OperatingSystemFactory__sv_instance = v
+    OperatingSystemFactory__sset_instance = v
+    EXIT FUNCTION
+END FUNCTION
+FUNCTION OperatingSystemFactory__clinit&&
+    IF (OperatingSystemFactory__sinit <> 0) THEN
+        OperatingSystemFactory__clinit = 0
+        EXIT FUNCTION
+    END IF
+    OperatingSystemFactory__sinit = 1
+    jdis = Object__clinit
+    OperatingSystemFactory__sv_instance = OperatingSystemFactory__new_0
+    OperatingSystemFactory__clinit = 0
+    EXIT FUNCTION
+END FUNCTION
+FUNCTION OperatingSystemFactory__initFields&& (this AS _INTEGER64)
+    jdis = OperatingSystemFactory__uset_logUtil((this), LogUtil__s_getInstance_0)
+    IF (jexc <> 0) THEN
+        OperatingSystemFactory__initFields = 0
+        EXIT FUNCTION
+    END IF
+    jdis = OperatingSystemFactory__uset_genericOperatingSystem((this), NoOperatingSystem__sget_NO_OPERATING_SYSTEM)
+    IF (jexc <> 0) THEN
+        OperatingSystemFactory__initFields = 0
+        EXIT FUNCTION
+    END IF
+    OperatingSystemFactory__initFields = 0
+    EXIT FUNCTION
+END FUNCTION
+FUNCTION OperatingSystemFactory__s_getInstance_0&&
+    jdis = OperatingSystemFactory__clinit
+    OperatingSystemFactory__s_getInstance_0 = OperatingSystemFactory__sget_instance
+    EXIT FUNCTION
+    OperatingSystemFactory__s_getInstance_0 = 0
+    EXIT FUNCTION
+END FUNCTION
+FUNCTION OperatingSystemFactory__init_0&& (this AS _INTEGER64)
+    jdis = Object__init_0((this))
+    IF (jexc <> 0) THEN
+        OperatingSystemFactory__init_0 = 0
+        EXIT FUNCTION
+    END IF
+    jdis = OperatingSystemFactory__initFields((this))
+    OperatingSystemFactory__init_0 = 0
+    EXIT FUNCTION
+END FUNCTION
+FUNCTION OperatingSystemFactory__new_0&&
+    DIM this AS _INTEGER64
+    jdis = OperatingSystemFactory__clinit
+    this = jnew((jcid_OperatingSystemFactory), (jsize_OperatingSystemFactory))
+    jdis = OperatingSystemFactory__init_0((this))
+    IF (jexc <> 0) THEN
+        OperatingSystemFactory__new_0 = 0
+        EXIT FUNCTION
+    END IF
+    OperatingSystemFactory__new_0 = this
+    EXIT FUNCTION
+END FUNCTION
+FUNCTION OperatingSystemFactory__m_getOperatingSystemInstance_0&& (this AS _INTEGER64)
+    DIM l_commonStrings AS _INTEGER64
+    DIM l_osString AS _INTEGER64
+    DIM l_e AS _INTEGER64
+    l_commonStrings = CommonStrings__s_getInstance_0
+    IF (jexc <> 0) THEN
+        OperatingSystemFactory__m_getOperatingSystemInstance_0 = 0
+        EXIT FUNCTION
+    END IF
+    DO
+        l_osString = jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("OperatingSystem Info: ")), jm_toString_0(OperatingSystemFactory__uget_genericOperatingSystem((this)))))
+        IF (jexc <> 0) THEN
+            EXIT DO
+        END IF
+        jdis = jr_println((l_osString))
+        IF (jexc <> 0) THEN
+            EXIT DO
+        END IF
+        jdis = jm_putF_3__hSOS(OperatingSystemFactory__uget_logUtil((this)), (l_osString), (this), jgetf_GET_INSTANCE((l_commonStrings)))
+        IF (jexc <> 0) THEN
+            EXIT DO
+        END IF
+        EXIT DO
+    LOOP
+    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+        l_e = jexc
+        jexc = 0
+        jdis = jm_put_4__hSOSU(OperatingSystemFactory__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_GET_INSTANCE((l_commonStrings)), (l_e))
+        IF (jexc <> 0) THEN
+            OperatingSystemFactory__m_getOperatingSystemInstance_0 = 0
+            EXIT FUNCTION
+        END IF
+    END IF
+    IF (jexc <> 0) THEN
+        OperatingSystemFactory__m_getOperatingSystemInstance_0 = 0
+        EXIT FUNCTION
+    END IF
+    OperatingSystemFactory__m_getOperatingSystemInstance_0 = OperatingSystemFactory__uget_genericOperatingSystem((this))
+    EXIT FUNCTION
+    OperatingSystemFactory__m_getOperatingSystemInstance_0 = 0
+    EXIT FUNCTION
+END FUNCTION
+

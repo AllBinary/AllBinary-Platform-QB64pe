@@ -1,0 +1,88 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary</groupId>
+    <artifactId>AllBinaryBaseLibraryPOMQB64pe</artifactId>
+    <packaging>pom</packaging>
+    <!-- AllBinary Platform Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- AllBinary Platform Version End -->
+
+    <name>AllBinaryBaseLibraryPOMQB64pe</name>
+    <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+    
+    <properties>
+        <buildLabel>${project.version}</buildLabel>
+        <assemblyPluginVersion>2.2-beta-1</assemblyPluginVersion>
+    </properties>
+
+    <modules>
+        <module>../CommonJavaLibraryQB64peM</module>
+        <module>../TempBaseJavaLibraryQB64peM</module>
+        
+        <module>../../allbinary_src/LogQB64peM</module>
+        <module>../../allbinary_src/allbinary_src_designpatterns_srcQB64peM</module>
+        <module>../../allbinary_src/data/BaseDataJavaLibraryQB64peM</module>
+        <module>../../allbinary_src/cache/BaseCacheJavaLibraryQB64peM</module>
+        <module>../../allbinary_src/logic/BasePreloaderJavaLibraryQB64peM</module>
+        <module>../../allbinary_src/logic/BasePreloaderJ2MEJavaLibraryQB64peM</module>
+
+        <module>../ExceptionHTMLJavaLibraryQB64peM</module>
+        <module>../J2MEExceptionLibraryQB64peM</module>
+        <module>../../allbinary_src/J2SEExceptionLibraryQB64peM</module>
+        <module>../J2MEUtilJavaLibraryQB64peM</module>
+        <module>../J2MEColorJavaLibraryQB64peM</module>
+        <module>../EventJ2MELibraryQB64peM</module>
+
+        <module>../../allbinary_src/LogNoPlatformJavaLibraryQB64peM</module>
+        <module>../../allbinary_src/LogJ2MEJavaLibraryQB64peM</module>
+        <module>../../allbinary_src/LogJ2SEJavaLibraryQB64peM</module>
+        <!--<module>../../allbinary_src/LogAndroidJavaLibraryQB64peM</module>-->
+        <module>../logging/LoggingNoneQB64peM</module>
+        <module>../logging/LoggingJ2MEAllQB64peM</module>
+        <module>../logging/LoggingJ2MEExceptionQB64peM</module>
+        <!--<module>../logging/LoggingAndroidAllQB64peM</module>-->
+        <!--
+        //While it is a possible dependency option it really does not fit here
+        //as such it is actually build in the final POM builds instead
+        <module>../logging/LoggingRemoteExceptionQB64peM</module>  
+        -->
+        
+        <module>../J2MEWindowingJavaLibraryQB64peM</module>
+        
+        <module>../lib/BaseMathLibraryQB64peM</module>
+        <module>../lib/BasicMathLibraryQB64peM</module>
+        
+        <module>../../allbinary_src/ThreadLibraryQB64peM</module>
+        <!--<module>../../allbinary_src/ThreadHTMLLibraryQB64peM</module>-->
+        <module>../../replace_these_stub_projects/allbinary_src/NoneOnlyJavaLibraryQB64peM</module>
+        <module>../../allbinary_src/ThreadJ2MELibraryQB64peM</module>
+        <module>../time/TimeJavaLibraryQB64peM</module>
+
+        <module>../statistics/ApplicationStatisticsJ2SELibraryQB64peM</module>
+        <module>../statistics/ApplicationStatisticsJ2MELibraryQB64peM</module>
+        <module>../statistics/ApplicationStatisticsJavaLibraryQB64peM</module>
+
+        <module>../../allbinary_src/logging/BasicLogConfigTypeJavaLibraryQB64peM</module>
+        <module>../../allbinary_src/logging/LogConfigTypeGameClientJavaLibraryQB64peM</module>
+
+        <module>../../allbinary_src/hardware/HardwareLibraryPOQB64peM</module>
+
+        <module>../lib/TrigBaseLibraryQB64peM</module>
+
+    </modules>
+
+</project>
+

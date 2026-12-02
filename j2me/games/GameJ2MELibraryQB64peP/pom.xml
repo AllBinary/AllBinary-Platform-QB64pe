@@ -1,0 +1,192 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>org.allbinary</groupId>
+  <artifactId>GameJ2MELibraryPOMQB64pe</artifactId>
+  <packaging>pom</packaging>
+  <!-- AllBinary Platform Version Start -->
+  <version>1.0.0-SNAPSHOT</version>
+  <!-- AllBinary Platform Version End -->
+
+  <name>GameJ2MELibraryPOMQB64pe</name>
+  <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+
+
+
+    <modules>
+
+        <!--
+        NoGyroSensorLibrary
+
+        -->
+        <!--<module>../../android/AndroidUtilJavaLibraryQB64peM</module>-->
+
+        <module>../../../allbinary_src/security/SimpleCryptLibraryQB64peM</module>
+        <!--
+        <module>../../../../working_thirdpartyqb64pe/security/BouncyCastleDESJavaLibraryQB64peM</module>
+        <module>../../../../working_thirdpartyqb64pe/communication/XmlRpc/XmlRpcJavaLibraryQB64peM</module>
+        -->
+        <module>../../../allbinary_src/TokenizerJavaLibraryQB64peM</module>
+        <module>../../../allbinary_src/security/BasicSecurityJavaLibraryQB64peM</module>
+        <!--<module>../../../replace_these_stub_projects/security/YourCryptFileJavaLibraryQB64peM</module>-->
+        <module>../../../replace_these_stub_projects/security/YourSecurityJavaLibraryQB64peM</module>
+        <module>../../../replace_these_stub_projects/communication/YourXmlRpcJavaLibraryQB64peM</module>
+        <module>../../../replace_these_stub_projects/allbinary_src/J2MEOnlyJavaLibraryQB64peM</module>
+        <module>../../../replace_these_stub_projects/allbinary_src/J2MECompatibilityJavaLibraryQB64peM</module>
+        <module>../../../replace_these_stub_projects/allbinary_src/J2MEJsInteropCompatibilityJavaLibraryQB64peM</module>
+
+        <module>../../DebugJavaLibraryQB64peM</module>             
+        <module>../../ResourceLibraryQB64peM</module>
+        <module>../../ResourceJ2MEJavaLibraryQB64peM</module>
+        <!--<module>../../AndroidResourceLibraryQB64peM</module>-->
+        <!--<module>../../../allbinary_src/hardware/AndroidSystemJavaLibraryQB64peM</module>-->
+
+        <module>../../../game/behavior/ArtificialIntelligenceLibraryQB64peM</module>
+
+        <module>../../media/graphics/PlatformNullImageJavaLibraryQB64peM</module>
+        <module>../../media/graphics/ImageCacheBaseJ2MEJavaLibraryQB64peM</module>
+        <module>../../media/graphics/ImageCacheJ2MEJavaLibraryQB64peM</module>
+        <module>../../../graphics/opengl/OpenGLJ2MENoneJavaLibraryQB64peM</module>
+        <module>../../../graphics/opengl/OpenGLNoneJavaLibraryQB64peM</module>
+        <module>../../../graphics/opengl/OpenGLNoneOtherJavaLibraryQB64peM</module>
+        <module>../../../graphics/opengl/OpenGLNoneOther2JavaLibraryQB64peM</module>
+        <module>../../../graphics/opengl/OpenGLESBaseJ2MEJavaLibraryQB64peM</module>
+
+        <module>../../media/graphics/animation/AnimationLibraryQB64peM</module>
+        <module>../../media/graphics/animation/RotationAnimationJavaLibraryQB64peM</module>
+
+        <module>../../games/GameInputLibraryQB64peM</module>
+
+        <module>../../games/GameScoresBaseJavaLibraryQB64peM</module>
+        <module>../../games/GameScoresBaseJ2MELibraryQB64peM</module>
+
+        <module>../../statistics/ApplicationStatisticsHTMLLibraryQB64peM</module>
+        <!--
+        <module>../../games/GameConfigurationHTMLJavaLibraryQB64peM</module>
+        -->
+        <module>../../games/GameConfigurationJ2MEJavaLibraryQB64peM</module>   
+        <module>../../games/GameConfigurationJavaLibraryQB64peM</module>
+
+        <module>../../games/GameIntermissionLibraryQB64peM</module>
+
+        <module>../../GroupLibraryQB64peM</module>
+
+        <module>../../input/NoSensorJavaLibraryQB64peM</module>
+
+        <module>../../input/AllBinarySensorJavaLibraryQB64peM</module>
+
+        <module>../../input/platform/me/GameInputMEJavaLibraryQB64peM</module>
+        <module>../../input/platform/me/GameInputMEKeyOnlyJavaLibraryQB64peM</module>
+        <module>../../input/platform/me/GameInputMEMotionJavaLibraryQB64peM</module>
+        <module>../../input/platform/pc/GameInputPCBaseJavaLibraryQB64peM</module>
+        <module>../../input/platform/pc/GameInputPCJavaLibraryQB64peM</module>
+        <module>../../input/platform/pc/GameInputPCKeyOnlyJavaLibraryQB64peM</module>
+        <module>../../input/platform/pc/GameInputPCMotionJavaLibraryQB64peM</module>
+        <module>../../input/platform/pc/GameInputSwtJavaLibraryQB64peM</module>
+
+        <module>../../input/AllBinaryGyroSensorJavaLibraryQB64peM</module>
+        <module>../../input/MotionGestureJavaLibraryQB64peM</module>
+        
+        <module>../../input/MotionGestureBaseJavaLibraryQB64peM</module>
+
+        <module>../../games/GameInputPersistanceLibraryQB64peM</module>
+        <module>../../games/GameInputNoPersistanceLibraryQB64peM</module>
+        
+        <module>../../lib/VectorThreeDimensionalLibraryQB64peM</module>
+        <module>../../input/AllBinaryAccelerometerSensorJavaLibraryQB64peM</module>
+        <module>../../input/NoGyroSensorJavaLibraryQB64peM</module>
+        <module>../../input/JSEGyroSensorJavaLibraryQB64peM</module>
+        <!--
+        <module>../../input/android/</module>
+        <module>../../input/platform/android/GameInputAndroidBaseJavaLibraryQB64peM</module>
+        -->
+
+        <module>../../media/sound/BasicPlayerJavaLibraryQB64peM</module>
+        <module>../../media/sound/BasicPlayerMIDP2JavaLibraryQB64peM</module>
+        <module>../../media/sound/NoPlayerJavaLibraryQB64peM</module>
+        <module>../../media/sound/SoundJ2MELibraryQB64peM</module>
+
+        <module>../../media/motion/AllBinaryVibrationJavaLibraryQB64peM</module>
+        <module>../../media/motion/NoVibrateJavaLibraryQB64peM</module>
+        <!--<module>../../media/motion/VibrateAndroidJavaLibraryQB64peM</module>-->
+
+        <module>../../media/graphics/NullCustomUIJavaLibraryQB64peM</module>
+        <module>../../media/graphics/NullCustomUIBaseJavaLibraryQB64peM</module>
+
+        <module>../../media/graphics/FormValidationJavaLibraryQB64peM</module>
+        
+        <module>../../media/graphics/FormJavaLibraryQB64peM</module>
+        <module>../../media/graphics/FormBaseJavaLibraryQB64peM</module>
+        <!--
+        <module>../../media/graphics/FormJMEJavaLibraryQB64peM</module>
+        -->
+        <module>../../../j2me/media/graphics/FormJMEJavaLibraryQB64peM</module>
+
+        <module>../../media/graphics/animation/AnimationResourceJavaLibraryQB64peM</module>
+        <module>../../media/graphics/animation/TransitionAnimationJavaLibraryQB64peM</module>
+        <module>../../media/graphics/animation/NoTransitionAnimationJavaLibraryQB64peM</module>
+        <!--
+        AndroidTransitionAnimationJavaLibraryM
+        -->
+        <module>../../media/graphics/animation/GameAnimationJavaLibraryQB64peM</module>
+        <module>../../games/GameResourceJavaLibraryQB64peM</module>
+        <module>../../games/GameSoundsJavaLibraryQB64peM</module>
+
+        <module>../../input/TouchInputLibraryQB64peP</module>
+
+        <module>../../media/MediaDataQB64peM</module>
+        <module>../../media/sound/NotDeviceSpecificNoMediaMIDP1LibraryQB64peM</module>
+
+        <module>../../../allbinary_src/content/ContentNoneJavaLibraryQB64peM</module>
+        <!--<module>../../../allbinary_src/content/ContentAndroidJavaLibraryQB64peM</module>-->
+
+        <module>../../games/GameConfigurationFormJavaLibraryQB64peM</module>
+
+        <module>../../FullScreenNoneJavaLibraryQB64peM</module>
+        <!--
+        <module>../../FullScreenJavaLibraryQB64peM</module>
+        -->
+
+        <module>../../../physics/VelocityLibraryQB64peM</module>
+
+        <module>../../games/weapon/SoundsBasicWeaponsJavaLibraryQB64peM</module>
+
+        <module>../../lib/TrigJ2MELibraryQB64peM</module>
+
+        <module>../../media/graphics/geography/map/LayerPlacementLibraryQB64peM</module>
+        <module>../../media/graphics/layer/AllBinaryLayerJavaLibraryQB64peM</module>
+
+        <module>../../ScreenCaptureNoneJavaLibraryQB64peM</module>
+        
+        <module>../licensing/GameLicensingNullJavaLibraryQB64peM</module>
+        
+        <module>../../business/advertisement/AllBinaryAdvertisementClientJavaLibraryQB64peM</module>
+        <module>../../business/advertisement/AdvertisementClientNoneJavaLibraryQB64peM</module>
+
+        <module>../GameNotificationJavaLibraryQB64peM</module>
+
+        <module>../../../graphics/opengl/NoSWTJavaLibraryQB64peM</module>
+        <module>../../../graphics/opengl/SWTWithoutJOGLJavaLibraryQB64peM</module>
+        <module>../SWTJavaLibraryQB64peM</module>
+        <module>../GameJ2MELibraryQB64peM</module>
+        
+        <!--
+        <module>../GameJ2MEOptionalLibraryPOQB64peM</module>
+        -->
+    
+    </modules>
+
+</project>
+

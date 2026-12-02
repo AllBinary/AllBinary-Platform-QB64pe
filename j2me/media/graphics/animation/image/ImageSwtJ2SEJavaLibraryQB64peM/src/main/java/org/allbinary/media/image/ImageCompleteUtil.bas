@@ -1,0 +1,82 @@
+'
+' *
+' * AllBinary Open License Version 1
+' * Copyright (c) 2011 AllBinary
+' * 
+' * By agreeing to this license you and any business entity you represent are
+' * legally bound to the AllBinary Open License Version 1 legal agreement.
+' * 
+' * You may obtain the AllBinary Open License Version 1 legal agreement from
+' * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+' * 
+' * Created By: Travis Berthelot
+' *   
+' 
+' Generated Code Do Not Modify
+' jpackage org.allbinary.media.image
+' jclass ImageCompleteUtil extends Object
+DIM SHARED ImageCompleteUtil__sinit AS _INTEGER64
+DIM SHARED ImageCompleteUtil__sv_instance AS _INTEGER64
+FUNCTION ImageCompleteUtil__sget_instance&&
+    jdis = ImageCompleteUtil__clinit
+    ImageCompleteUtil__sget_instance = ImageCompleteUtil__sv_instance
+    EXIT FUNCTION
+END FUNCTION
+FUNCTION ImageCompleteUtil__sset_instance&& (v AS _INTEGER64)
+    jdis = ImageCompleteUtil__clinit
+    ImageCompleteUtil__sv_instance = v
+    ImageCompleteUtil__sset_instance = v
+    EXIT FUNCTION
+END FUNCTION
+FUNCTION ImageCompleteUtil__clinit&&
+    IF (ImageCompleteUtil__sinit <> 0) THEN
+        ImageCompleteUtil__clinit = 0
+        EXIT FUNCTION
+    END IF
+    ImageCompleteUtil__sinit = 1
+    jdis = Object__clinit
+    ImageCompleteUtil__sv_instance = ImageCompleteUtil__new_0
+    ImageCompleteUtil__clinit = 0
+    EXIT FUNCTION
+END FUNCTION
+FUNCTION ImageCompleteUtil__initFields&& (this AS _INTEGER64)
+    ImageCompleteUtil__initFields = 0
+    EXIT FUNCTION
+END FUNCTION
+FUNCTION ImageCompleteUtil__init_0&& (this AS _INTEGER64)
+    jdis = Object__init_0((this))
+    IF (jexc <> 0) THEN
+        ImageCompleteUtil__init_0 = 0
+        EXIT FUNCTION
+    END IF
+    ImageCompleteUtil__init_0 = ImageCompleteUtil__initFields((this))
+    EXIT FUNCTION
+END FUNCTION
+FUNCTION ImageCompleteUtil__new_0&&
+    DIM this AS _INTEGER64
+    jdis = ImageCompleteUtil__clinit
+    this = jnew((jcid_ImageCompleteUtil), (jsize_ImageCompleteUtil))
+    jdis = ImageCompleteUtil__init_0((this))
+    IF (jexc <> 0) THEN
+        ImageCompleteUtil__new_0 = 0
+        EXIT FUNCTION
+    END IF
+    ImageCompleteUtil__new_0 = this
+    EXIT FUNCTION
+END FUNCTION
+FUNCTION ImageCompleteUtil__s_getInstance_0&&
+    jdis = ImageCompleteUtil__clinit
+    ImageCompleteUtil__s_getInstance_0 = ImageCompleteUtil__sget_instance
+    EXIT FUNCTION
+    ImageCompleteUtil__s_getInstance_0 = 0
+    EXIT FUNCTION
+END FUNCTION
+FUNCTION ImageCompleteUtil__m_waitForImage_2__pOS&& (this AS _INTEGER64, p_image AS _INTEGER64, p_name AS _INTEGER64)
+    DIM l_image AS _INTEGER64
+    DIM l_name AS _INTEGER64
+    l_image = p_image
+    l_name = p_name
+    ImageCompleteUtil__m_waitForImage_2__pOS = 0
+    EXIT FUNCTION
+END FUNCTION
+

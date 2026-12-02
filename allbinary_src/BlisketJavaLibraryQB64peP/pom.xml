@@ -1,0 +1,147 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary.business</groupId>
+    <artifactId>BlisketJavaLibraryPQB64pe</artifactId>
+    <packaging>pom</packaging>
+    <!-- AllBinary Platform Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- AllBinary Platform Version End -->
+
+    <name>BlisketJavaLibraryPQB64pe</name>
+    <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+    
+    <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>3.8.1</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+    
+    <modules>
+
+        <!--
+        <module>../../j2me/AllBinaryJ2MELibraryQB64peP</module>
+        -->
+        <!--
+        <module>../data/DataJavaLibraryQB64peM</module>
+        -->
+
+        <module>../licensing/TestServiceClientInfoJavaLibraryQB64peM</module>        
+
+        <module>../data/DataTableInterfacesQB64peM</module>
+        
+        <module>../QueueJavaLibraryQB64peM</module>
+        
+        <!--
+        <module>../TokenizerJavaLibraryQB64peM</module>
+        -->
+
+        <module>../logging/LogConfigTypeFreeblisketJavaLibraryQB64peM</module>
+
+        <module>../JavaUtilLibraryQB64peM</module>
+        <module>../NullInitInfoJavaLibraryQB64peM</module>        
+        <module>../InitInfoJavaLibraryQB64peM</module>
+        <module>../PreLoaderHttpJavaLibraryQB64peM</module>
+        
+        <module>../TagsBaseJavaLibraryQB64peM</module>
+        <module>../CustomLoaderJavaLibraryQB64peM</module>
+        
+        <!--
+        <module>../logic/data/file/FileJ2SEJavaLibraryQB64peM</module>
+        <module>../logic/data/file/FileJavaLibraryQB64peM</module>
+        -->
+
+        <module>../data/SQLAllBinaryJavaLibraryQB64peM</module>
+
+        <!--
+        <module>../licensing/FileLicenseInitInfoJavaLibraryQB64peM</module>
+        -->
+
+        <module>../DocumentObjectModelJavaLibraryQB64peM</module>
+
+        <module>../VisualStyleJavaLibraryQB64peM</module>
+
+        <module>../ConfigurationJavaLibraryQB64peM</module>
+
+        <module>../VisualTransformBaseJavaLibraryQB64peM</module>
+
+        <module>../CategoryBaseJavaLibraryQB64peM</module>
+        <module>../CategoryJavaLibraryQB64peM</module>
+
+        <module>../UserJavaLibraryQB64peM</module>
+
+        <module>../PaymentGatewayBaseJavaLibraryQB64peM</module>
+
+        <module>../data/vo/EntitiesBlisketVOJavaLibraryQB64peM</module>
+        <module>../PaymentGatewayJavaLibraryQB64peM</module>
+        <module>../data/vo/EntitiesOrderHistoryVOJavaLibraryQB64peM</module>
+        <module>../data/vo/EntityPaymentGatewayVOJavaLibraryQB64peM</module>
+        <module>../data/vo/EntityStoreFrontVOJavaLibraryQB64peM</module>
+
+        <module>../data/EntitiesBlisketBaseInterfacesJavaLibraryQB64peM</module>
+        <module>../data/EntitiesBlisketBaseJavaLibraryQB64peM</module>
+        
+        <module>../data/EntitiesAdvertisementBaseJavaLibraryQB64peM</module>
+        <module>../data/EntityOrderHistoryJavaLibraryQB64peM</module>
+        <module>../data/EntityPaymentGatewayJavaLibraryQB64peM</module>
+        <module>../data/EntityVisualTransformJavaLibraryQB64peM</module>
+        <module>../data/EntityUserJavaLibraryQB64peM</module>
+        <module>../data/EntityWorkflowJavaLibraryQB64peM</module>
+
+        <module>../SMTPConfigurationJavaLibraryQB64peM</module>
+        <module>../SMTPBaseJavaLibraryQB64peM</module>
+
+        <module>../VisualTransformJavaLibraryQB64peM</module>
+
+        <module>../../replace_these_stub_projects/allbinary_src/YourRuntimeEnvironmentJavaLibraryQB64peM</module>
+        <module>../GatewayJavaLibraryQB64peM</module>
+        
+        <module>../WorkflowBaseJavaLibraryQB64peM</module>
+        <module>../WorkflowJavaLibraryQB64peM</module>
+
+        <module>../IdGeneratorUsingFilesJavaLibraryQB64peM</module>
+        <module>../BlisketPreVOJavaLibraryQB64peM</module>
+
+        <!-- 
+        EntitiesOrderHistoryVOJavaLibrary
+        UserJavaLibrary
+        -->
+        
+        <module>../BlisketVOJavaLibraryQB64peM</module>
+
+        <module>../UserCommerceJavaLibraryQB64peM</module>
+
+        <module>../CustomizerValidatorsJavaLibraryQB64peM</module>
+
+        <!-- 
+        AllBinaryCacheForShiftOneJavaLibrary
+        AllBinaryJSECacheJavaLibrary
+        ColorJavaLibrary
+        ImageJavaLibrary
+        -->
+        
+        <module>../logic/data/file/FileMediaJ2SEJavaLibraryQB64peM</module>
+        <module>../BlisketBaseJavaLibraryQB64peM</module>
+
+        <module>../logging/LoggingGAEAllQB64peM</module>
+        <module>../BlisketJavaLibraryQB64peM</module>
+        
+    </modules>
+
+</project>
+

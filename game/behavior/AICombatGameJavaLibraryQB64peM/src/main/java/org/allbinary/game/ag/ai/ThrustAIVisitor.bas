@@ -1,0 +1,103 @@
+'
+' *
+' * AllBinary Open License Version 1
+' * Copyright (c) 2011 AllBinary
+' * 
+' * By agreeing to this license you and any business entity you represent are
+' * legally bound to the AllBinary Open License Version 1 legal agreement.
+' * 
+' * You may obtain the AllBinary Open License Version 1 legal agreement from
+' * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+' * 
+' * Created By: Travis Berthelot
+' *  
+' 
+' Generated Code Do Not Modify
+' jpackage org.allbinary.game.ag.ai
+' jclass ThrustAIVisitor extends Visitor
+' jfield ThrustAIVisitor logUtil TRUE
+DIM SHARED ThrustAIVisitor__sinit AS _INTEGER64
+FUNCTION ThrustAIVisitor__clinit&&
+    IF (ThrustAIVisitor__sinit <> 0) THEN
+        ThrustAIVisitor__clinit = 0
+        EXIT FUNCTION
+    END IF
+    ThrustAIVisitor__sinit = 1
+    jdis = Visitor__clinit
+    ThrustAIVisitor__clinit = 0
+    EXIT FUNCTION
+END FUNCTION
+FUNCTION ThrustAIVisitor__initFields&& (this AS _INTEGER64)
+    jdis = ThrustAIVisitor__uset_logUtil((this), LogUtil__s_getInstance_0)
+    IF (jexc <> 0) THEN
+        ThrustAIVisitor__initFields = 0
+        EXIT FUNCTION
+    END IF
+    jdis = ThrustAIVisitor__uset_TRUE((this), jgetf_TRUE(BooleanFactory__s_getInstance_0))
+    IF (jexc <> 0) THEN
+        ThrustAIVisitor__initFields = 0
+        EXIT FUNCTION
+    END IF
+    ThrustAIVisitor__initFields = 0
+    EXIT FUNCTION
+END FUNCTION
+FUNCTION ThrustAIVisitor__init_0&& (this AS _INTEGER64)
+    jdis = Visitor__init_0((this))
+    IF (jexc <> 0) THEN
+        ThrustAIVisitor__init_0 = 0
+        EXIT FUNCTION
+    END IF
+    jdis = ThrustAIVisitor__initFields((this))
+    ThrustAIVisitor__init_0 = 0
+    EXIT FUNCTION
+END FUNCTION
+FUNCTION ThrustAIVisitor__new_0&&
+    DIM this AS _INTEGER64
+    jdis = ThrustAIVisitor__clinit
+    this = jnew((jcid_ThrustAIVisitor), (jsize_ThrustAIVisitor))
+    jdis = ThrustAIVisitor__init_0((this))
+    IF (jexc <> 0) THEN
+        ThrustAIVisitor__new_0 = 0
+        EXIT FUNCTION
+    END IF
+    ThrustAIVisitor__new_0 = this
+    EXIT FUNCTION
+END FUNCTION
+FUNCTION ThrustAIVisitor__m_visit_1__pO&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
+    DIM l_anyType AS _INTEGER64
+    DIM l_basicAI AS _INTEGER64
+    DIM l_e AS _INTEGER64
+    DIM l_commonStrings AS _INTEGER64
+    l_anyType = p_anyType
+    DO
+        l_basicAI = l_anyType
+        jdis = jm_processKeyAI_1__hU((l_basicAI), Canvas__sget_UP)
+        IF (jexc <> 0) THEN
+            EXIT DO
+        END IF
+        EXIT DO
+    LOOP
+    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+        l_e = jexc
+        jexc = 0
+        l_commonStrings = CommonStrings__s_getInstance_0
+        IF (jexc <> 0) THEN
+            ThrustAIVisitor__m_visit_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_put_4__hSOSU(ThrustAIVisitor__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_VISIT((l_commonStrings)), (l_e))
+        IF (jexc <> 0) THEN
+            ThrustAIVisitor__m_visit_1__pO = 0
+            EXIT FUNCTION
+        END IF
+    END IF
+    IF (jexc <> 0) THEN
+        ThrustAIVisitor__m_visit_1__pO = 0
+        EXIT FUNCTION
+    END IF
+    ThrustAIVisitor__m_visit_1__pO = ThrustAIVisitor__uget_TRUE((this))
+    EXIT FUNCTION
+    ThrustAIVisitor__m_visit_1__pO = 0
+    EXIT FUNCTION
+END FUNCTION
+

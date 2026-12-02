@@ -1,0 +1,32 @@
+'
+' *
+' * AllBinary Open License Version 1
+' * Copyright (c) 2011 AllBinary
+' * 
+' * By agreeing to this license you and any business entity you represent are
+' * legally bound to the AllBinary Open License Version 1 legal agreement.
+' * 
+' * You may obtain the AllBinary Open License Version 1 legal agreement from
+' * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+' * 
+' * Created By: Travis Berthelot
+' *  
+' 
+' Generated Code Do Not Modify
+' jpackage org.allbinary.game.score
+' jinterface HighScoresInterface
+' jabstract HighScoresInterface getList_0
+' jabstract HighScoresInterface addHighScore_1
+' jabstract HighScoresInterface getTotal_0
+' jabstract HighScoresInterface isBestScore_1
+DIM SHARED HighScoresInterface__sinit AS _INTEGER64
+FUNCTION HighScoresInterface__clinit&&
+    IF (HighScoresInterface__sinit <> 0) THEN
+        HighScoresInterface__clinit = 0
+        EXIT FUNCTION
+    END IF
+    HighScoresInterface__sinit = 1
+    HighScoresInterface__clinit = 0
+    EXIT FUNCTION
+END FUNCTION
+

@@ -1,0 +1,183 @@
+'
+' *
+' * AllBinary Open License Version 1
+' * Copyright (c) 2011 AllBinary
+' * 
+' * By agreeing to this license you and any business entity you represent are
+' * legally bound to the AllBinary Open License Version 1 legal agreement.
+' * 
+' * You may obtain the AllBinary Open License Version 1 legal agreement from
+' * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+' * 
+' * Created By: Travis Berthelot
+' *  
+' 
+' Generated Code Do Not Modify
+' jpackage admin.tags
+' jclass ShippingTag extends CustomTagSupport
+' jfield ShippingTag logUtil command storeName propertiesHashMap
+DIM SHARED ShippingTag__sinit AS _INTEGER64
+FUNCTION ShippingTag__clinit&&
+    IF (ShippingTag__sinit <> 0) THEN
+        ShippingTag__clinit = 0
+        EXIT FUNCTION
+    END IF
+    ShippingTag__sinit = 1
+    jdis = CustomTagSupport__clinit
+    ShippingTag__clinit = 0
+    EXIT FUNCTION
+END FUNCTION
+FUNCTION ShippingTag__initFields&& (this AS _INTEGER64)
+    jdis = ShippingTag__uset_logUtil((this), LogUtil__s_getInstance_0)
+    IF (jexc <> 0) THEN
+        ShippingTag__initFields = 0
+        EXIT FUNCTION
+    END IF
+    ShippingTag__initFields = 0
+    EXIT FUNCTION
+END FUNCTION
+FUNCTION ShippingTag__init_0&& (this AS _INTEGER64)
+    jdis = CustomTagSupport__init_0((this))
+    IF (jexc <> 0) THEN
+        ShippingTag__init_0 = 0
+        EXIT FUNCTION
+    END IF
+    jdis = ShippingTag__initFields((this))
+    ShippingTag__init_0 = 0
+    EXIT FUNCTION
+END FUNCTION
+FUNCTION ShippingTag__new_0&&
+    DIM this AS _INTEGER64
+    jdis = ShippingTag__clinit
+    this = jnew((jcid_ShippingTag), (jsize_ShippingTag))
+    jdis = ShippingTag__init_0((this))
+    IF (jexc <> 0) THEN
+        ShippingTag__new_0 = 0
+        EXIT FUNCTION
+    END IF
+    ShippingTag__new_0 = this
+    EXIT FUNCTION
+END FUNCTION
+FUNCTION ShippingTag__m_setCommand_1__pS&& (this AS _INTEGER64, p_command AS _INTEGER64)
+    DIM l_command AS _INTEGER64
+    l_command = p_command
+    jdis = ShippingTag__uset_command((this), (l_command))
+    ShippingTag__m_setCommand_1__pS = 0
+    EXIT FUNCTION
+END FUNCTION
+FUNCTION ShippingTag__m_setStoreName_1__pS&& (this AS _INTEGER64, p_value AS _INTEGER64)
+    DIM l_value AS _INTEGER64
+    l_value = p_value
+    jdis = ShippingTag__uset_storeName((this), (l_value))
+    ShippingTag__m_setStoreName_1__pS = 0
+    EXIT FUNCTION
+END FUNCTION
+FUNCTION ShippingTag__m_setShippingType_0&& (this AS _INTEGER64)
+    DIM l_anyType AS _INTEGER64
+    DIM l_addressHelperClass AS _INTEGER64
+    DIM l_method AS _INTEGER64
+    DIM l_result AS _INTEGER64
+    DIM l_e AS _INTEGER64
+    DIM l_error AS _INTEGER64
+    DO
+        l_anyType = jm_getInstance_2__hOU(ShippingHelperFactory__new_0, ShippingTag__uget_propertiesHashMap((this)), ShippingTag__uget_pageContext((this)))
+        IF (jexc <> 0) THEN
+            EXIT DO
+        END IF
+        l_addressHelperClass = jr_classNameOf((l_anyType))
+        IF (jexc <> 0) THEN
+            EXIT DO
+        END IF
+        l_method = jm_getMethod_2__hSN((l_addressHelperClass), jr_str("setShippingType"), 0)
+        IF (jexc <> 0) THEN
+            EXIT DO
+        END IF
+        l_result = jm_invoke_2__hON((l_method), (l_anyType), 0)
+        IF (jexc <> 0) THEN
+            EXIT DO
+        END IF
+        ShippingTag__m_setShippingType_0 = l_result
+        EXIT FUNCTION
+        EXIT DO
+    LOOP
+    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_LicensingException)))) THEN
+        l_e = jexc
+        jexc = 0
+        jdis = jthrow((l_e))
+        IF (jexc <> 0) THEN
+            ShippingTag__m_setShippingType_0 = 0
+            EXIT FUNCTION
+        END IF
+    ELSEIF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+        l_e = jexc
+        jexc = 0
+        l_error = jr_str("Failed to view Shipping Type")
+        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            jdis = jm_put_4__hSOSU(ShippingTag__uget_logUtil((this)), jgetf_EXCEPTION(ShippingTag__uget_commonStrings((this))), (this), jr_str("setShippingType()"), (l_e))
+            IF (jexc <> 0) THEN
+                ShippingTag__m_setShippingType_0 = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        ShippingTag__m_setShippingType_0 = l_error
+        EXIT FUNCTION
+    END IF
+    IF (jexc <> 0) THEN
+        ShippingTag__m_setShippingType_0 = 0
+        EXIT FUNCTION
+    END IF
+    ShippingTag__m_setShippingType_0 = 0
+    EXIT FUNCTION
+END FUNCTION
+FUNCTION ShippingTag__m_doStartTag_0&& (this AS _INTEGER64)
+    DIM l_e AS _INTEGER64
+    DO
+        IF (ShippingTag__uget_command((this)) <> 0) THEN
+            jdis = ShippingTag__uset_propertiesHashMap((this), jm_createHashMap_0(StdUtil__s_getInstance_0))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_put_2__hSS(ShippingTag__uget_propertiesHashMap((this)), jgetf_NAME(StoreFrontData__s_getInstance_0), ShippingTag__uget_storeName((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            IF (jm_compareTo_1__hS(ShippingTag__uget_command((this)), GLOBALS2__sget_SETSHIPPINGTYPE) = 0) THEN
+                jdis = jm_setShippingType_0((this))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            END IF
+        END IF
+        ShippingTag__m_doStartTag_0 = ShippingTag__uget_SKIP_BODY((this))
+        EXIT FUNCTION
+        EXIT DO
+    LOOP
+    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_LicensingException)))) THEN
+        l_e = jexc
+        jexc = 0
+        jdis = AbResponseHandler__s_sendJspTagLicensingRedirect_2__hUU(ShippingTag__uget_pageContext((this)), (l_e))
+        IF (jexc <> 0) THEN
+            ShippingTag__m_doStartTag_0 = 0
+            EXIT FUNCTION
+        END IF
+        ShippingTag__m_doStartTag_0 = ShippingTag__uget_SKIP_BODY((this))
+        EXIT FUNCTION
+    ELSEIF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+        l_e = jexc
+        jexc = 0
+        jdis = AbResponseHandler__s_sendJspTagRedirect_2__hUU(ShippingTag__uget_pageContext((this)), (l_e))
+        IF (jexc <> 0) THEN
+            ShippingTag__m_doStartTag_0 = 0
+            EXIT FUNCTION
+        END IF
+        ShippingTag__m_doStartTag_0 = ShippingTag__uget_SKIP_BODY((this))
+        EXIT FUNCTION
+    END IF
+    IF (jexc <> 0) THEN
+        ShippingTag__m_doStartTag_0 = 0
+        EXIT FUNCTION
+    END IF
+    ShippingTag__m_doStartTag_0 = 0
+    EXIT FUNCTION
+END FUNCTION
+
