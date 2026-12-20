@@ -25,8 +25,8 @@
     <properties>
         <cygwin.home>G:/cygwin64</cygwin.home>
         <planned.language>qb64pe</planned.language>
-        <planned.compiler>C:/qb64pe/qb64pe/qb64pe.exe</planned.compiler>
-        <planned.compiler.flags>-z -q -m</planned.compiler.flags>
+        <planned.compiler>C:/qb64pe/qb64pe/qb64pe_qbint.exe</planned.compiler>
+        <planned.compiler.flags>-x -q -m</planned.compiler.flags>
         <planned.runtime.directory>G:/mnt/bc/mydev/workqb64pe/j2me/J2SEForQB64peLibraryQB64peM/src/main/java</planned.runtime.directory>
         <planned.fail.on.error>true</planned.fail.on.error>
     </properties>
@@ -155,23 +155,21 @@
             <optional>true</optional>
         </dependency>
                 
-        <!-- The SWT jar has no QB64pe sources so the NoSWT org.eclipse.swt.widgets.Display stub is used like Lua and Go (PlannedLanguageSwtPomFixer) -->
+        <!-- QB64PE integration s1 (from the FreeBASIC integration pom) (from the GNU Awk integration pom) (from the Mach integration pom) (from the Lobster integration pom) (from the C3 integration pom, C3 s1): the converted SWT (AllBinary-Platform-Integrationqb64pe swt module) like Teal, Tcl, Clojure and
+             Racket; before, the NoSWT Display stub (PlannedLanguageSwtPomFixer) because the SWT jar had no C3 sources
         <dependency>
             <groupId>org.allbinary</groupId>
             <artifactId>NoSWTJavaLibraryQB64pe</artifactId>
-            <!-- AllBinary Platform Version Start -->
             <version>1.0.0-SNAPSHOT</version>
-            <!-- AllBinary Platform Version End -->
             <optional>true</optional>
         </dependency>
-<!-- PlannedLanguageSwtPomFixer: the SWT jar has no planned language version
+        -->
         <dependency>
             <groupId>org.eclipse.swt</groupId>
             <artifactId>org.eclipse.swt.win32.win32.x86_64QB64pe</artifactId>
             <version>4.4.2.0</version>
             <optional>true</optional>
         </dependency>
-        -->
 
 <!--
         <dependency>
@@ -201,6 +199,120 @@
             <optional>true</optional>
         </dependency>
 
+        <!-- QB64PE integration s1 (from the FreeBASIC integration pom) (from the GNU Awk integration pom) (from the Mach integration pom) (from the Lobster integration pom) (from the C3 integration pom, C3 s1) (from the Teal integration pom, Teal s9): the classes microemu-javase-swt takes from its own optional dependencies (the real SWT
+             SWTProcessorUtil of SWTJavaLibraryQB64pe, not the NoSWT stub; Player/Controllable/Control of jsr-135-no-javax,
+             not the multiplayer AllBinaryGameClientBase Player; s8 microemu-javase-swt precedent) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>SWTJavaLibraryQB64pe</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
+            <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>org.microemu</groupId>
+            <artifactId>microemu-jsr-135-no-javaxQB64pe</artifactId>
+            <version>3.0.0-SNAPSHOT</version>
+            <optional>true</optional>
+        </dependency>
+        <!-- C3: ABCustomGaugeItem of NullCustomUIPreJavaLibraryQB64pe is used by a dependency (an optional dependency of a dependency is not transitive, and the C3 module of a project compiles every file of its dependencies) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>NullCustomUIPreJavaLibraryQB64pe</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- C3: (added to NullCustomUIPreJavaLibraryQB64pe) of GameConfigurationJavaLibraryQB64pe is used by a dependency (an optional dependency of a dependency is not transitive, and the C3 module of a project compiles every file of its dependencies) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>GameConfigurationJavaLibraryQB64pe</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- C3: (added to NullCustomUIPreJavaLibraryQB64pe) of NoHardwareJavaLibraryQB64pe is used by a dependency (an optional dependency of a dependency is not transitive, and the C3 module of a project compiles every file of its dependencies) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>NoHardwareJavaLibraryQB64pe</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- C3: (added to NullCustomUIPreJavaLibraryQB64pe) of TouchJ2MENoneJavaLibraryQB64pe is used by a dependency (an optional dependency of a dependency is not transitive, and the C3 module of a project compiles every file of its dependencies) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>TouchJ2MENoneJavaLibraryQB64pe</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- C3: (added to NullCustomUIPreJavaLibraryQB64pe) of GameConfigurationJ2MEJavaLibraryQB64pe is used by a dependency (an optional dependency of a dependency is not transitive, and the C3 module of a project compiles every file of its dependencies) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>GameConfigurationJ2MEJavaLibraryQB64pe</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- C3: (added to NullCustomUIPreJavaLibraryQB64pe) of J2MEOnlyJavaLibraryQB64pe is used by a dependency (an optional dependency of a dependency is not transitive, and the C3 module of a project compiles every file of its dependencies) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>J2MEOnlyJavaLibraryQB64pe</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- C3: (added to NullCustomUIPreJavaLibraryQB64pe) of OpenGLNoneJavaLibraryQB64pe is used by a dependency (an optional dependency of a dependency is not transitive, and the C3 module of a project compiles every file of its dependencies) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>OpenGLNoneJavaLibraryQB64pe</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- C3: (added to GameConfigurationJavaLibraryQB64pe) of TempBaseJavaLibraryQB64pe is used by a dependency (an optional dependency of a dependency is not transitive, and the C3 module of a project compiles every file of its dependencies) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>TempBaseJavaLibraryQB64pe</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- C3: ImageCache of ImageCacheJ2MEJavaLibraryQB64pe is used by a dependency (an optional dependency of a dependency is not transitive, and the C3 module of a project compiles every file of its dependencies) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>ImageCacheJ2MEJavaLibraryQB64pe</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- C3: ItemColorFactory of J2MEWindowingJavaLibraryQB64pe is used by a dependency (an optional dependency of a dependency is not transitive, and the C3 module of a project compiles every file of its dependencies) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>J2MEWindowingJavaLibraryQB64pe</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+        <!-- C3: GDResources of GameResourceNoneJavaLibraryQB64pe is used by a dependency (an optional dependency of a dependency is not transitive, and the C3 module of a project compiles every file of its dependencies) -->
+        <dependency>
+            <groupId>org.allbinary.game</groupId>
+            <artifactId>GameResourceNoneJavaLibraryQB64pe</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
     </dependencies>
 
     <!-- Planned language build: PlannedLanguagePomBuildUpdater -->
