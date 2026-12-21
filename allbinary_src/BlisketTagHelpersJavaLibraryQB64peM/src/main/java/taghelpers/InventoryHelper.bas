@@ -142,11 +142,13 @@ FUNCTION InventoryHelper__m_viewSummary_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(InventoryHelper__uget_logUtil((this)), jr_str("Successfull Inventory View Summary"), (this), jr_str("viewSummary()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             InventoryHelper__m_viewSummary_0 = l_result
             EXIT FUNCTION
@@ -156,12 +158,15 @@ FUNCTION InventoryHelper__m_viewSummary_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to View Summary")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(InventoryHelper__uget_logUtil((this)), jgetf_EXCEPTION(InventoryHelper__uget_commonStrings((this))), (this), jr_str("viewSummary()"), (l_e))
                 IF (jexc <> 0) THEN
                     InventoryHelper__m_viewSummary_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                InventoryHelper__m_viewSummary_0 = 0
+                EXIT FUNCTION
             END IF
             InventoryHelper__m_viewSummary_0 = jr_concat(jr_concat(jr_concat(jr_concat((l_error), jr_str("<br>")), jr_str("Exception: ")), jr_strOf((l_e))), jr_str("<br>"))
             EXIT FUNCTION
@@ -189,9 +194,11 @@ FUNCTION InventoryHelper__m_search_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF ((l_keywords = 0) _ORELSE (jm_compareTo_1__hS((l_keywords), jgetf_EMPTY_STRING((l_stringUtil))) = 0)) THEN
+            IF (((l_keywords = 0) _ORELSE (jm_compareTo_1__hS((l_keywords), jgetf_EMPTY_STRING((l_stringUtil))) = 0)) _ANDALSO (jexc = 0)) THEN
                 InventoryHelper__m_search_0 = jr_str("Please enter a keyword in the search field above the Search button.")
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_inventoryViewSearchInterface = InventoryViewFactory__s_getInstance_1__hO(InventoryHelper__uget_searchRequest((this)))
             IF (jexc <> 0) THEN
@@ -201,11 +208,13 @@ FUNCTION InventoryHelper__m_search_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(InventoryHelper__uget_logUtil((this)), jr_str("Successful Inventory Dynamic Search"), (this), jr_str("searchSingleDynamicPage()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             InventoryHelper__m_search_0 = l_result
             EXIT FUNCTION
@@ -215,12 +224,15 @@ FUNCTION InventoryHelper__m_search_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to search Inventory by keyword")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(InventoryHelper__uget_logUtil((this)), jgetf_EXCEPTION(InventoryHelper__uget_commonStrings((this))), (this), jr_str("searchSingleDynamicPage()"), (l_e))
                 IF (jexc <> 0) THEN
                     InventoryHelper__m_search_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                InventoryHelper__m_search_0 = 0
+                EXIT FUNCTION
             END IF
             InventoryHelper__m_search_0 = jr_concat(jr_concat(jr_concat(jr_concat((l_error), jr_str("<br>")), jr_str("Exception: ")), jr_strOf((l_e))), jr_str("<br>"))
             EXIT FUNCTION

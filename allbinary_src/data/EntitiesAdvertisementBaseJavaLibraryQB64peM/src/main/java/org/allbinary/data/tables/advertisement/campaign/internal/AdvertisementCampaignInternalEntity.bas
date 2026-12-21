@@ -77,23 +77,28 @@ FUNCTION AdvertisementCampaignInternalEntity__m_delete_1__pS&& (this AS _INTEGER
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(AdvertisementCampaignInternalEntity__uget_logUtil((this)), jgetf_SUCCESS(AdvertisementCampaignInternalEntity__uget_commonStrings((this))), (this), jgetf_delete(AdvertisementCampaignInternalEntity__uget_commonStrings((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(AdvertisementCampaignInternalEntity__uget_logUtil((this)), jgetf_FAILURE(AdvertisementCampaignInternalEntity__uget_commonStrings((this))), (this), jgetf_delete(AdvertisementCampaignInternalEntity__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     AdvertisementCampaignInternalEntity__m_delete_1__pS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                AdvertisementCampaignInternalEntity__m_delete_1__pS = 0
+                EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
@@ -110,7 +115,7 @@ FUNCTION AdvertisementCampaignInternalEntity__m_getCampaignsInStore_1__pS&& (thi
     DIM l_vector AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N74279 AS _INTEGER64
+    DIM jfirst_N75598 AS _INTEGER64
     DIM l_hashMap AS _INTEGER64
     l_storeName = p_storeName
         l_keysAndValues = jm_createHashMap_0(StdUtil__s_getInstance_0)
@@ -140,12 +145,12 @@ FUNCTION AdvertisementCampaignInternalEntity__m_getCampaignsInStore_1__pS&& (thi
         END IF
         
             l_index = 0
-            jfirst_N74279 = -1
+            jfirst_N75598 = -1
             DO
-                IF (NOT jfirst_N74279) THEN
+                IF (NOT jfirst_N75598) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N74279 = 0
+                jfirst_N75598 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -241,7 +246,7 @@ FUNCTION AdvertisementCampaignInternalEntity__m_createTableStatement_0&& (this A
             AdvertisementCampaignInternalEntity__m_createTableStatement_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_append_1__hU((l_stringBuffer), jm_getTableName_0((this)))
+        jdis = jm_append_1__hS((l_stringBuffer), jm_getTableName_0((this)))
         IF (jexc <> 0) THEN
             AdvertisementCampaignInternalEntity__m_createTableStatement_0 = 0
             EXIT FUNCTION
@@ -263,7 +268,7 @@ FUNCTION AdvertisementCampaignInternalEntity__m_createTableStatement_0&& (this A
 END FUNCTION
 FUNCTION AdvertisementCampaignInternalEntity__m_createTable_0&& (this AS _INTEGER64)
     DIM l_returnStr AS _INTEGER64
-        l_returnStr = AbSqlBean__m_createTable_1__hO((this), jm_createTableStatement_0((this)))
+        l_returnStr = AbSqlBean__m_createTable_1__hS((this), jm_createTableStatement_0((this)))
         IF (jexc <> 0) THEN
             AdvertisementCampaignInternalEntity__m_createTable_0 = 0
             EXIT FUNCTION

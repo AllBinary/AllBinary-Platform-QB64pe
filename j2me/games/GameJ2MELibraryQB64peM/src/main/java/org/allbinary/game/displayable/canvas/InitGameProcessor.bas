@@ -57,12 +57,15 @@ FUNCTION InitGameProcessor__new_1&& (p_gameCanvas AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InitGameProcessor__m_process_0&& (this AS _INTEGER64)
-        IF (jm_isInGame_0(ProgressCanvasFactory__s_getInstance_0) <> 0) THEN
+        IF ((jm_isInGame_0(ProgressCanvasFactory__s_getInstance_0) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setProcessGameProcessorInit_0(InitGameProcessor__uget_gameCanvas((this)))
             IF (jexc <> 0) THEN
                 InitGameProcessor__m_process_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            InitGameProcessor__m_process_0 = 0
+            EXIT FUNCTION
         END IF
     InitGameProcessor__m_process_0 = 0
     EXIT FUNCTION

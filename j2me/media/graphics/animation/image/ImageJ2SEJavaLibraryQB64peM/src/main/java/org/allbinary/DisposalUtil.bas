@@ -80,12 +80,15 @@ END FUNCTION
 FUNCTION DisposalUtil__m_disposeResource_1__pO__xResource&& (this AS _INTEGER64, p_resource AS _INTEGER64)
     DIM l_resource AS _INTEGER64
     l_resource = p_resource
-        IF (jnot(jm_isDisposed_0((l_resource))) <> 0) THEN
+        IF ((jnot(jm_isDisposed_0((l_resource))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_dispose_0((l_resource))
             IF (jexc <> 0) THEN
                 DisposalUtil__m_disposeResource_1__pO__xResource = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            DisposalUtil__m_disposeResource_1__pO__xResource = 0
+            EXIT FUNCTION
         END IF
     DisposalUtil__m_disposeResource_1__pO__xResource = 0
     EXIT FUNCTION

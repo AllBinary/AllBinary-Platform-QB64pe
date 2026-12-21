@@ -101,7 +101,7 @@ FUNCTION InitializeCloud__m_initialize_5__pSZZII&& (this AS _INTEGER64, p_cloud 
     DIM l_end AS _INTEGER64
     DIM l_nextFile AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N71550 AS _INTEGER64
+    DIM jfirst_N71666 AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_cloud = p_cloud
     l_overwriteNewer = p_overwriteNewer
@@ -109,7 +109,7 @@ FUNCTION InitializeCloud__m_initialize_5__pSZZII&& (this AS _INTEGER64, p_cloud 
     l_current = p_current
     l_total = p_total
         DO
-            IF (jm_isType_1__hS(AbIOSystem__s_getInstance_0, jr_str("com.vobject.appengine.java.io")) <> 0) THEN
+            IF ((jm_isType_1__hS(AbIOSystem__s_getInstance_0, jr_str("com.vobject.appengine.java.io")) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_stringBuffer = StringMaker__new_0
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -175,6 +175,9 @@ FUNCTION InitializeCloud__m_initialize_5__pSZZII&& (this AS _INTEGER64, p_cloud 
                     EXIT DO
                 END IF
                 l_portion = ji((jidiv((l_size), (l_total)) + 1))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
                 l_start = ji((l_portion * l_current))
                 l_end = ji((l_start + l_portion))
                 IF (l_end > l_size) THEN
@@ -203,20 +206,22 @@ FUNCTION InitializeCloud__m_initialize_5__pSZZII&& (this AS _INTEGER64, p_cloud 
                 l_nextFile = 0
                 
                     l_index = l_start
-                    jfirst_N71550 = -1
+                    jfirst_N71666 = -1
                     DO
-                        IF (NOT jfirst_N71550) THEN
+                        IF (NOT jfirst_N71666) THEN
                             l_index = ji((l_index + 1))
                         END IF
-                        jfirst_N71550 = 0
+                        jfirst_N71666 = 0
                         IF (NOT (l_index < l_end)) THEN
                             EXIT DO
                         END IF
-                    l_nextFile = jm_get_1__hI((l_fileBasicArrayList), (l_index))
+                    jdis = jasg(l_nextFile, jm_get_1__hI((l_fileBasicArrayList), (l_index)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    IF (jm_isDirectory_0((l_nextFile)) <> 0) THEN
+                    IF ((jm_isDirectory_0((l_nextFile)) <> 0) _ANDALSO (jexc = 0)) THEN
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     ELSE
                         jdis = jm_copyToCloud_6__hOOOSZZ__xAbFile_AbPath_AbPath_String_boolean_boolean(FileUtil__s_getInstance_0, (l_nextFile), (l_path), (l_realPath), (l_cloud), (l_overwriteNewer), (l_overwriteAll))
                         IF (jexc <> 0) THEN
@@ -231,6 +236,8 @@ FUNCTION InitializeCloud__m_initialize_5__pSZZII&& (this AS _INTEGER64, p_cloud 
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             InitializeCloud__m_initialize_5__pSZZII = 1
             EXIT FUNCTION

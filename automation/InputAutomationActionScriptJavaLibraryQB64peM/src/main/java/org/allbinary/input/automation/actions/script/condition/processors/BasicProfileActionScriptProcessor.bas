@@ -89,8 +89,8 @@ FUNCTION BasicProfileActionScriptProcessor__m_actionPerformed_1__pO__xActionEven
             BasicProfileActionScriptProcessor__m_actionPerformed_1__pO__xActionEvent = 0
             EXIT FUNCTION
         END IF
-        IF (jm_compareTo_1__hU(jm_getActionCommand_0((l_actionEvent)), BasicProfileActionScriptProcessor__uget_DELETE((this))) = 0) THEN
-            IF jisa(jclass(jm_getParent_0((this))), (jcid_ProfileActionScriptConditionInterface)) THEN
+        IF ((jm_compareTo_1__hS(jm_getActionCommand_0((l_actionEvent)), BasicProfileActionScriptProcessor__uget_DELETE((this))) = 0) _ANDALSO (jexc = 0)) THEN
+            IF (jisa(jclass(jm_getParent_0((this))), (jcid_ProfileActionScriptConditionInterface)) _ANDALSO (jexc = 0)) THEN
                 l_profileActionScriptConditionInterface = jm_getParent_0((this))
                 IF (jexc <> 0) THEN
                     BasicProfileActionScriptProcessor__m_actionPerformed_1__pO__xActionEvent = 0
@@ -106,7 +106,13 @@ FUNCTION BasicProfileActionScriptProcessor__m_actionPerformed_1__pO__xActionEven
                     BasicProfileActionScriptProcessor__m_actionPerformed_1__pO__xActionEvent = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                BasicProfileActionScriptProcessor__m_actionPerformed_1__pO__xActionEvent = 0
+                EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            BasicProfileActionScriptProcessor__m_actionPerformed_1__pO__xActionEvent = 0
+            EXIT FUNCTION
         END IF
     BasicProfileActionScriptProcessor__m_actionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION

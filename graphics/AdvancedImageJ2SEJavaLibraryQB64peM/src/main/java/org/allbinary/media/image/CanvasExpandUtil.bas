@@ -114,6 +114,10 @@ FUNCTION CanvasExpandUtil__m_process_4__pOIIO__xImageProcessorInput_int_int_Imag
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_bufferedImageArray))
+        IF (jexc <> 0) THEN
+            CanvasExpandUtil__m_process_4__pOIIO__xImageProcessorInput_int_int_ImageProcessedVisitor = 0
+            EXIT FUNCTION
+        END IF
         l_bufferedImage = 0
         
             l_index = 0

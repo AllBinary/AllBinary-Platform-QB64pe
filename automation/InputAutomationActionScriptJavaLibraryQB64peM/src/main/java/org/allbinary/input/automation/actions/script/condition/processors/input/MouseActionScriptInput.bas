@@ -54,7 +54,7 @@ FUNCTION MouseActionScriptInput__init_1&& (this AS _INTEGER64, p_node AS _INTEGE
     DIM l_actionNode AS _INTEGER64
     DIM l_nodeList AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N72221 AS _INTEGER64
+    DIM jfirst_N72235 AS _INTEGER64
     DIM l_childNode AS _INTEGER64
     DIM l_buttons AS _INTEGER64
     DIM l_mouseXNode AS _INTEGER64
@@ -94,20 +94,20 @@ FUNCTION MouseActionScriptInput__init_1&& (this AS _INTEGER64, p_node AS _INTEGE
             END IF
             
                 l_index = 0
-                jfirst_N72221 = -1
+                jfirst_N72235 = -1
                 DO
-                    IF (NOT jfirst_N72221) THEN
+                    IF (NOT jfirst_N72235) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N72221 = 0
-                    IF (NOT (l_index < jm_getLength_0((l_nodeList)))) THEN
+                    jfirst_N72235 = 0
+                    IF ((jexc <> 0) _ORELSE (NOT (l_index < jm_getLength_0((l_nodeList))) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
                 l_childNode = jm_item_1__hI((l_nodeList), (l_index))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_compareTo_1__hS(jm_getNodeName_0((l_childNode)), MouseActionScriptInputData__sget_BUTTONS) = 0) THEN
+                IF ((jm_compareTo_1__hS(jm_getNodeName_0((l_childNode)), MouseActionScriptInputData__sget_BUTTONS) = 0) _ANDALSO (jexc = 0)) THEN
                     l_buttons = DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_childNode))
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -116,7 +116,9 @@ FUNCTION MouseActionScriptInput__init_1&& (this AS _INTEGER64, p_node AS _INTEGE
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                ELSEIF (jm_compareTo_1__hS(jm_getNodeName_0((l_childNode)), MouseActionScriptInputData__sget_MOVE) = 0) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jm_compareTo_1__hS(jm_getNodeName_0((l_childNode)), MouseActionScriptInputData__sget_MOVE) = 0) _ANDALSO (jexc = 0)) THEN
                     l_mouseXNode = DomSearchHelper__s_getNode_2__hSU(MouseActionScriptInputData__sget_MOVE_X, jm_getChildNodes_0((l_childNode)))
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -149,6 +151,8 @@ FUNCTION MouseActionScriptInput__init_1&& (this AS _INTEGER64, p_node AS _INTEGE
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 ELSE
                     jdis = jthrow(Exception__new_1(jr_str("Action Script Input Unknown Node")))
                     IF (jexc <> 0) THEN
@@ -322,7 +326,7 @@ FUNCTION MouseActionScriptInput__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGE
             MouseActionScriptInput__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hU((l_mouseNode), ModDomHelper__s_createNodeWithValueNodes_3__hOSO__xDocument_String_HashMap((l_document), MouseActionScriptInputData__sget_MOVE, (l_hashMap)))
+        jdis = jm_appendChild_1__hU__xNode((l_mouseNode), ModDomHelper__s_createNodeWithValueNodes_3__hOSO__xDocument_String_HashMap((l_document), MouseActionScriptInputData__sget_MOVE, (l_hashMap)))
         IF (jexc <> 0) THEN
             MouseActionScriptInput__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
@@ -361,12 +365,15 @@ FUNCTION MouseActionScriptInput__m_log_0&& (this AS _INTEGER64)
             MouseActionScriptInput__m_log_0 = 0
             EXIT FUNCTION
         END IF
-        IF (((jm_getButtonClicks_0((this)) AND InputEvent__sget_BUTTON1_MASK)) <> 0) THEN
+        IF ((((jm_getButtonClicks_0((this)) AND InputEvent__sget_BUTTON1_MASK)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_append_1__hS((l_buttonStringBuffer), jgetf_TRUE_STRING((l_booleanFactory)))
             IF (jexc <> 0) THEN
                 MouseActionScriptInput__m_log_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            MouseActionScriptInput__m_log_0 = 0
+            EXIT FUNCTION
         ELSE
             jdis = jm_append_1__hS((l_buttonStringBuffer), jgetf_FALSE_STRING((l_booleanFactory)))
             IF (jexc <> 0) THEN
@@ -379,12 +386,15 @@ FUNCTION MouseActionScriptInput__m_log_0&& (this AS _INTEGER64)
             MouseActionScriptInput__m_log_0 = 0
             EXIT FUNCTION
         END IF
-        IF (((jm_getButtonClicks_0((this)) AND InputEvent__sget_BUTTON2_MASK)) <> 0) THEN
+        IF ((((jm_getButtonClicks_0((this)) AND InputEvent__sget_BUTTON2_MASK)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_append_1__hS((l_buttonStringBuffer), jgetf_TRUE_STRING((l_booleanFactory)))
             IF (jexc <> 0) THEN
                 MouseActionScriptInput__m_log_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            MouseActionScriptInput__m_log_0 = 0
+            EXIT FUNCTION
         ELSE
             jdis = jm_append_1__hS((l_buttonStringBuffer), jgetf_FALSE_STRING((l_booleanFactory)))
             IF (jexc <> 0) THEN
@@ -397,12 +407,15 @@ FUNCTION MouseActionScriptInput__m_log_0&& (this AS _INTEGER64)
             MouseActionScriptInput__m_log_0 = 0
             EXIT FUNCTION
         END IF
-        IF (((jm_getButtonClicks_0((this)) AND InputEvent__sget_BUTTON3_MASK)) <> 0) THEN
+        IF ((((jm_getButtonClicks_0((this)) AND InputEvent__sget_BUTTON3_MASK)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_append_1__hS((l_buttonStringBuffer), jgetf_TRUE_STRING((l_booleanFactory)))
             IF (jexc <> 0) THEN
                 MouseActionScriptInput__m_log_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            MouseActionScriptInput__m_log_0 = 0
+            EXIT FUNCTION
         ELSE
             jdis = jm_append_1__hS((l_buttonStringBuffer), jgetf_FALSE_STRING((l_booleanFactory)))
             IF (jexc <> 0) THEN

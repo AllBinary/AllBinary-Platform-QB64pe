@@ -117,18 +117,24 @@ FUNCTION UserNameOrderHistoryView__m_view_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             UserNameOrderHistoryView__m_view_0 = HttpStoreComponentView__m_view_0((this))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(UserNameOrderHistoryView__uget_logUtil((this)), jgetf_EXCEPTION(UserNameOrderHistoryView__uget_commonStrings((this))), (this), jr_str("view()"), (l_e))
                 IF (jexc <> 0) THEN
                     UserNameOrderHistoryView__m_view_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                UserNameOrderHistoryView__m_view_0 = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
@@ -196,7 +202,7 @@ FUNCTION UserNameOrderHistoryView__m_toXmlNode_1__pO__xDocument&& (this AS _INTE
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO__xDocument((l_orderHistory), (l_document)))
+                jdis = jm_appendChild_1__hU__xNode((l_node), jm_toXmlNode_1__hO__xDocument((l_orderHistory), (l_document)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -204,33 +210,35 @@ FUNCTION UserNameOrderHistoryView__m_toXmlNode_1__pO__xDocument&& (this AS _INTE
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(UserNameOrderHistoryView__uget_logUtil((this)), jr_str("Attempt to View a users order history"), (this), jr_str("view"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), OrderHistoryData__sget_PREPROCESSINGNAME, OrderHistoryData__sget_PREPROCESSING))
+            jdis = jm_appendChild_1__hU__xNode((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), OrderHistoryData__sget_PREPROCESSINGNAME, OrderHistoryData__sget_PREPROCESSING))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), OrderHistoryData__sget_PROCESSINGNAME, OrderHistoryData__sget_PROCESSING))
+            jdis = jm_appendChild_1__hU__xNode((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), OrderHistoryData__sget_PROCESSINGNAME, OrderHistoryData__sget_PROCESSING))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), OrderHistoryData__sget_CANCELLEDNAME, OrderHistoryData__sget_CANCELLED))
+            jdis = jm_appendChild_1__hU__xNode((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), OrderHistoryData__sget_CANCELLEDNAME, OrderHistoryData__sget_CANCELLED))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), OrderHistoryData__sget_PARTIALLYSHIPPEDNAME, OrderHistoryData__sget_PARTIALLYSHIPPED))
+            jdis = jm_appendChild_1__hU__xNode((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), OrderHistoryData__sget_PARTIALLYSHIPPEDNAME, OrderHistoryData__sget_PARTIALLYSHIPPED))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), OrderHistoryData__sget_SHIPPEDNAME, OrderHistoryData__sget_SHIPPED))
+            jdis = jm_appendChild_1__hU__xNode((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), OrderHistoryData__sget_SHIPPEDNAME, OrderHistoryData__sget_SHIPPED))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSU((l_document), GLOBALS2__sget_VIEWNAME, GLOBALS2__sget_VIEW))
+            jdis = jm_appendChild_1__hU__xNode((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), GLOBALS2__sget_VIEWNAME, GLOBALS2__sget_VIEW))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -241,12 +249,15 @@ FUNCTION UserNameOrderHistoryView__m_toXmlNode_1__pO__xDocument&& (this AS _INTE
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_XSLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_XSLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(UserNameOrderHistoryView__uget_logUtil((this)), jgetf_FAILURE(UserNameOrderHistoryView__uget_commonStrings((this))), (this), jr_str("toXmlNode"), (l_e))
                 IF (jexc <> 0) THEN
                     UserNameOrderHistoryView__m_toXmlNode_1__pO__xDocument = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                UserNameOrderHistoryView__m_toXmlNode_1__pO__xDocument = 0
+                EXIT FUNCTION
             END IF
             UserNameOrderHistoryView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
@@ -259,15 +270,21 @@ FUNCTION UserNameOrderHistoryView__m_toXmlNode_1__pO__xDocument&& (this AS _INTE
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UserNameOrderHistoryView__m_isValid_0&& (this AS _INTEGER64)
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(UserNameOrderHistoryView__uget_logUtil((this)), jr_str("Started"), (this), jgetf_IS_VALID(UserNameOrderHistoryView__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
                 UserNameOrderHistoryView__m_isValid_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            UserNameOrderHistoryView__m_isValid_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jm_isValid_1__hS(UserName__s_getInstance_0, UserNameOrderHistoryView__uget_userName((this))) = 1) THEN
+        IF ((jm_isValid_1__hS(UserName__s_getInstance_0, UserNameOrderHistoryView__uget_userName((this))) = 1) _ANDALSO (jexc = 0)) THEN
             UserNameOrderHistoryView__m_isValid_0 = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            UserNameOrderHistoryView__m_isValid_0 = 0
             EXIT FUNCTION
         END IF
         UserNameOrderHistoryView__m_isValid_0 = 0
@@ -294,8 +311,11 @@ FUNCTION UserNameOrderHistoryView__m_validationInfo_0&& (this AS _INTEGER64)
             UserNameOrderHistoryView__m_validationInfo_0 = jr_str("No User Name Specified<br />")
         EXIT FUNCTION
         END IF
-        IF (jm_isValid_1__hS(UserName__s_getInstance_0, UserNameOrderHistoryView__uget_userName((this))) = 0) THEN
+        IF ((jm_isValid_1__hS(UserName__s_getInstance_0, UserNameOrderHistoryView__uget_userName((this))) = 0) _ANDALSO (jexc = 0)) THEN
             UserNameOrderHistoryView__m_validationInfo_0 = jr_str("Invalid User Name<br />")
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            UserNameOrderHistoryView__m_validationInfo_0 = 0
             EXIT FUNCTION
         END IF
         UserNameOrderHistoryView__m_validationInfo_0 = jr_str("Unknown Error<br />")

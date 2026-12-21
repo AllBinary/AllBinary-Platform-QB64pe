@@ -139,13 +139,17 @@ FUNCTION HighScoreUtil__m_saveHighScore_0&& (this AS _INTEGER64)
     DIM l_highScores AS _INTEGER64
     DIM l_highScoresAsString AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N80167 AS _INTEGER64
+    DIM jfirst_N80181 AS _INTEGER64
         jdis = jm_putF_3__hSOS(HighScoreUtil__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jgetf_START(HighScoreUtil__uget_commonStrings((this)))), jm_toString_1__hO(StringUtil__s_getInstance_0, HighScoreUtil__uget_highScore((this))))), (this), jr_str("saveHighScore"))
         IF (jexc <> 0) THEN
             HighScoreUtil__m_saveHighScore_0 = 0
             EXIT FUNCTION
         END IF
         l_size = jr_alen(HighScoreUtil__uget_highScoresArray((this)))
+        IF (jexc <> 0) THEN
+            HighScoreUtil__m_saveHighScore_0 = 0
+            EXIT FUNCTION
+        END IF
         IF ((HighScoreUtil__uget_firstTime((this)) <> 0) _ANDALSO (l_size = 0)) THEN
             jdis = jm_putF_3__hSOS(HighScoreUtil__uget_logUtil((this)), jr_str("Games canvas did not give us any HighScores"), (this), jr_str("saveHighScore"))
             IF (jexc <> 0) THEN
@@ -164,12 +168,12 @@ FUNCTION HighScoreUtil__m_saveHighScore_0&& (this AS _INTEGER64)
         l_highScoresAsString = 0
         
             l_index = 0
-            jfirst_N80167 = -1
+            jfirst_N80181 = -1
             DO
-                IF (NOT jfirst_N80167) THEN
+                IF (NOT jfirst_N80181) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N80167 = 0
+                jfirst_N80181 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF

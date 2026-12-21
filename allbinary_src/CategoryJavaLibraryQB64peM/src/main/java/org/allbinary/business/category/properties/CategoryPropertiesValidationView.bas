@@ -79,18 +79,24 @@ FUNCTION CategoryPropertiesValidationView__m_validationInfo_0&& (this AS _INTEGE
                 EXIT DO
             END IF
             CategoryPropertiesValidationView__m_validationInfo_0 = jm_toString_0((l_stringBuffer))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(CategoryPropertiesValidationView__uget_logUtil((this)), jr_str("Failed to generate validation info error"), (this), jr_str("validationInfo()"), (l_e))
                 IF (jexc <> 0) THEN
                     CategoryPropertiesValidationView__m_validationInfo_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                CategoryPropertiesValidationView__m_validationInfo_0 = 0
+                EXIT FUNCTION
             END IF
             CategoryPropertiesValidationView__m_validationInfo_0 = jr_str("Error Validating Data")
             EXIT FUNCTION

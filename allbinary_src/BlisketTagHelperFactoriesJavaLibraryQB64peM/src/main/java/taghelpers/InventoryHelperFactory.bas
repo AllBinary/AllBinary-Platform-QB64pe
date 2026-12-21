@@ -67,13 +67,16 @@ FUNCTION InventoryHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext&& (t
     l_pageContext = p_pageContext
         DO
             InventoryHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = InventoryHelper__new_2((l_hashMap), (l_pageContext))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_commonStrings = CommonStrings__s_getInstance_0
                 IF (jexc <> 0) THEN
                     InventoryHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = 0
@@ -84,6 +87,9 @@ FUNCTION InventoryHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext&& (t
                     InventoryHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                InventoryHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = 0
+                EXIT FUNCTION
             END IF
             InventoryHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = 0
             EXIT FUNCTION

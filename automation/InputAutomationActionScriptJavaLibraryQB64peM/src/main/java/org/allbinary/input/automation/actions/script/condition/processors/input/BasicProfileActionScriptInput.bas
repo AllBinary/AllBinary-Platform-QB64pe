@@ -89,7 +89,7 @@ FUNCTION BasicProfileActionScriptInput__init_2&& (this AS _INTEGER64, p_label AS
                 EXIT FUNCTION
             END IF
         END IF
-        jdis = jm_setInputRobotInterface_1__hU((this), jm_get_1__hS(InputRobotFactory__s_getInstance_0, (l_inputTypeString)))
+        jdis = jm_setInputRobotInterface_1__hU__xInputRobotInterface((this), jm_get_1__hS(InputRobotFactory__s_getInstance_0, (l_inputTypeString)))
         IF (jexc <> 0) THEN
             BasicProfileActionScriptInput__init_2 = 0
             EXIT FUNCTION
@@ -147,7 +147,7 @@ FUNCTION BasicProfileActionScriptInput__init_1&& (this AS _INTEGER64, p_label AS
             BasicProfileActionScriptInput__init_1 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setInputRobotInterface_1__hU((this), jm_get_1__hO__xString((l_inputRobotFactory), jm_next_0((l_iterator))))
+        jdis = jm_setInputRobotInterface_1__hU__xInputRobotInterface((this), jm_get_1__hO__xString((l_inputRobotFactory), jm_next_0((l_iterator))))
         IF (jexc <> 0) THEN
             BasicProfileActionScriptInput__init_1 = 0
             EXIT FUNCTION
@@ -256,12 +256,15 @@ FUNCTION BasicProfileActionScriptInput__m_toString_0&& (this AS _INTEGER64)
             BasicProfileActionScriptInput__m_toString_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_getInputRobotInterface_0((this)) <> 0) THEN
+        IF ((jm_getInputRobotInterface_0((this)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_append_1__hS((l_stringBuffer), jm_getName_0(jm_getInputRobotInterface_0((this))))
             IF (jexc <> 0) THEN
                 BasicProfileActionScriptInput__m_toString_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            BasicProfileActionScriptInput__m_toString_0 = 0
+            EXIT FUNCTION
         ELSE
             jdis = jm_append_1__hS((l_stringBuffer), jgetf_NULL_STRING(StringUtil__s_getInstance_0))
             IF (jexc <> 0) THEN

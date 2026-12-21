@@ -162,12 +162,15 @@ FUNCTION LogUtil__m_put_4__pSOSO__xString_Any_String_Any&& (this AS _INTEGER64, 
             LogUtil__m_put_4__pSOSO__xString_Any_String_Any = 0
             EXIT FUNCTION
         END IF
-        IF (jr_classNameOf((l_anyType)) <> 0) THEN
+        IF ((jr_classNameOf((l_anyType)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_className = jr_newString1(jr_classNameOf((l_anyType)))
             IF (jexc <> 0) THEN
                 LogUtil__m_put_4__pSOSO__xString_Any_String_Any = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            LogUtil__m_put_4__pSOSO__xString_Any_String_Any = 0
+            EXIT FUNCTION
         END IF
         l_message = jm_get_4__hSSSO__xString_String_String_Any(LogUtil__uget_logFormatUtil((this)), (l_className), (l_functionName), (l_specialMessage), (l_exception))
         IF (jexc <> 0) THEN

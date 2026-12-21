@@ -86,7 +86,7 @@ FUNCTION GeographicMapCellPositionFactory__m_getInstance_1__pO__xBasicGeographic
             GeographicMapCellPositionFactory__m_getInstance_1__pO__xBasicGeographicMap = 0
             EXIT FUNCTION
         END IF
-        l_geographicMapCellPositionFactoryCanBeNull = jm_get_1__hU(GeographicMapCellPositionFactory__sget_hashtable, jm_getDataId_0((l_allBinaryTiledLayer)))
+        l_geographicMapCellPositionFactoryCanBeNull = jm_get_1__hU__xInteger(GeographicMapCellPositionFactory__sget_hashtable, jm_getDataId_0((l_allBinaryTiledLayer)))
         IF (jexc <> 0) THEN
             GeographicMapCellPositionFactory__m_getInstance_1__pO__xBasicGeographicMap = 0
             EXIT FUNCTION
@@ -102,7 +102,7 @@ FUNCTION GeographicMapCellPositionFactory__m_getInstance_1__pO__xBasicGeographic
                 GeographicMapCellPositionFactory__m_getInstance_1__pO__xBasicGeographicMap = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_put_2__hUO(GeographicMapCellPositionFactory__sget_hashtable, jm_getDataId_0((l_allBinaryTiledLayer)), (l_geographicMapCellPositionFactoryCanBeNull))
+            jdis = jm_put_2__hUO__xInteger_Any(GeographicMapCellPositionFactory__sget_hashtable, jm_getDataId_0((l_allBinaryTiledLayer)), (l_geographicMapCellPositionFactoryCanBeNull))
             IF (jexc <> 0) THEN
                 GeographicMapCellPositionFactory__m_getInstance_1__pO__xBasicGeographicMap = 0
                 EXIT FUNCTION

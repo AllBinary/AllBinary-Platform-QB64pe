@@ -103,7 +103,7 @@ FUNCTION BaseGameInitialization__m_initKeyMapping_2__pOI__xAbeClientInformationI
     DIM l_portion AS _INTEGER64
     l_abeClientInformation = p_abeClientInformation
     l_portion = p_portion
-        IF (jm_isChangedFeature_1__hU(ChangedGameFeatureListener__s_getInstance_0, jgetf_INPUT_MAPPING(InputFeatureFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_isChangedFeature_1__hU(ChangedGameFeatureListener__s_getInstance_0, jgetf_INPUT_MAPPING(InputFeatureFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_init_1__hO__xAbeClientInformationInterface(jm_getPersistentInputMappingInstance_0(PlatformInputMappingFactory__s_getInstance_0), (l_abeClientInformation))
             IF (jexc <> 0) THEN
                 BaseGameInitialization__m_initKeyMapping_2__pOI__xAbeClientInformationInterface_int = 0
@@ -119,6 +119,9 @@ FUNCTION BaseGameInitialization__m_initKeyMapping_2__pOI__xAbeClientInformationI
                 BaseGameInitialization__m_initKeyMapping_2__pOI__xAbeClientInformationInterface_int = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            BaseGameInitialization__m_initKeyMapping_2__pOI__xAbeClientInformationInterface_int = 0
+            EXIT FUNCTION
         END IF
     BaseGameInitialization__m_initKeyMapping_2__pOI__xAbeClientInformationInterface_int = 0
     EXIT FUNCTION
@@ -138,10 +141,13 @@ FUNCTION BaseGameInitialization__m_init_3__pOOI__xAbeClientInformationInterface_
             BaseGameInitialization__m_init_3__pOOI__xAbeClientInformationInterface_CommandListener_int = 0
             EXIT FUNCTION
         END IF
-        IF ((jnot(jm_isInitialized_0((this))) <> 0) _ANDALSO (((l_level = jm_getLevel_0(jgetf_LOAD_ALL((l_resourceLoadingLevelFactory)))) _ORELSE (l_level = jm_getLevel_0(jgetf_LOAD_EARLY((l_resourceLoadingLevelFactory))))))) THEN
+        IF (((jnot(jm_isInitialized_0((this))) <> 0) _ANDALSO (((l_level = jm_getLevel_0(jgetf_LOAD_ALL((l_resourceLoadingLevelFactory)))) _ORELSE (l_level = jm_getLevel_0(jgetf_LOAD_EARLY((l_resourceLoadingLevelFactory))))))) _ANDALSO (jexc = 0)) THEN
             l_localPortion = 40
-            IF (l_level = jm_getLevel_0(jgetf_LOAD_EARLY((l_resourceLoadingLevelFactory)))) THEN
+            IF ((l_level = jm_getLevel_0(jgetf_LOAD_EARLY((l_resourceLoadingLevelFactory)))) _ANDALSO (jexc = 0)) THEN
                 l_localPortion = 8
+            ELSEIF (jexc <> 0) THEN
+                BaseGameInitialization__m_init_3__pOOI__xAbeClientInformationInterface_CommandListener_int = 0
+                EXIT FUNCTION
             END IF
             jdis = jm_setInitialized_1__hZ((this), 1)
             IF (jexc <> 0) THEN
@@ -213,6 +219,9 @@ FUNCTION BaseGameInitialization__m_init_3__pOOI__xAbeClientInformationInterface_
                 BaseGameInitialization__m_init_3__pOOI__xAbeClientInformationInterface_CommandListener_int = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            BaseGameInitialization__m_init_3__pOOI__xAbeClientInformationInterface_CommandListener_int = 0
+            EXIT FUNCTION
         END IF
     BaseGameInitialization__m_init_3__pOOI__xAbeClientInformationInterface_CommandListener_int = 0
     EXIT FUNCTION
@@ -226,7 +235,7 @@ FUNCTION BaseGameInitialization__m_resourceInitialization_1__pI&& (this AS _INTE
             BaseGameInitialization__m_resourceInitialization_1__pI = 0
             EXIT FUNCTION
         END IF
-        IF ((jm_resourceAnimationChange_0((this)) <> 0) _ANDALSO (l_level = jm_getLevel_0(jgetf_LOAD_EARLY((l_resourceLoadingLevelFactory))))) THEN
+        IF (((jm_resourceAnimationChange_0((this)) <> 0) _ANDALSO (l_level = jm_getLevel_0(jgetf_LOAD_EARLY((l_resourceLoadingLevelFactory))))) _ANDALSO (jexc = 0)) THEN
             jdis = jm_clearResources_0((this))
             IF (jexc <> 0) THEN
                 BaseGameInitialization__m_resourceInitialization_1__pI = 0
@@ -237,8 +246,11 @@ FUNCTION BaseGameInitialization__m_resourceInitialization_1__pI&& (this AS _INTE
                 BaseGameInitialization__m_resourceInitialization_1__pI = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            BaseGameInitialization__m_resourceInitialization_1__pI = 0
+            EXIT FUNCTION
         END IF
-        IF ((jm_resourceAnimationChange_0((this)) <> 0) _ANDALSO (l_level = jm_getLevel_0(jgetf_LOAD_ALL((l_resourceLoadingLevelFactory))))) THEN
+        IF (((jm_resourceAnimationChange_0((this)) <> 0) _ANDALSO (l_level = jm_getLevel_0(jgetf_LOAD_ALL((l_resourceLoadingLevelFactory))))) _ANDALSO (jexc = 0)) THEN
             IF (BaseGameInitialization__uget_allLoaded((this)) <> 0) THEN
                 jdis = jm_clearResources_0((this))
                 IF (jexc <> 0) THEN
@@ -246,12 +258,15 @@ FUNCTION BaseGameInitialization__m_resourceInitialization_1__pI&& (this AS _INTE
                     EXIT FUNCTION
                 END IF
             END IF
-            IF (jm_size_0(jm_getList_0(FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0)) = 0) THEN
+            IF ((jm_size_0(jm_getList_0(FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0)) = 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_init_0(jr_aget(BaseGameInitialization__uget_resourceInitializationArray((this)), BaseGameInitialization__uget_EARLY_CHANGABLE_RESOURCES((this))))
                 IF (jexc <> 0) THEN
                     BaseGameInitialization__m_resourceInitialization_1__pI = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                BaseGameInitialization__m_resourceInitialization_1__pI = 0
+                EXIT FUNCTION
             END IF
             jdis = jm_init_0(jr_aget(BaseGameInitialization__uget_resourceInitializationArray((this)), BaseGameInitialization__uget_GAME_CHANGABLE_RESOURCES((this))))
             IF (jexc <> 0) THEN
@@ -259,6 +274,9 @@ FUNCTION BaseGameInitialization__m_resourceInitialization_1__pI&& (this AS _INTE
                 EXIT FUNCTION
             END IF
             jdis = BaseGameInitialization__uset_allLoaded((this), 1)
+        ELSEIF (jexc <> 0) THEN
+            BaseGameInitialization__m_resourceInitialization_1__pI = 0
+            EXIT FUNCTION
         END IF
     BaseGameInitialization__m_resourceInitialization_1__pI = 0
     EXIT FUNCTION
@@ -276,12 +294,18 @@ FUNCTION BaseGameInitialization__m_resourceAnimationChange_0&& (this AS _INTEGER
             BaseGameInitialization__m_resourceAnimationChange_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isChangedGameConfiguration_1__hU((l_changedGameFeatureListener), jgetf_SCALE((l_gameConfigurationCentral))) <> 0) THEN
+        IF ((jm_isChangedGameConfiguration_1__hU((l_changedGameFeatureListener), jgetf_SCALE((l_gameConfigurationCentral))) <> 0) _ANDALSO (jexc = 0)) THEN
             BaseGameInitialization__m_resourceAnimationChange_0 = 1
             EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            BaseGameInitialization__m_resourceAnimationChange_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jm_isChangedFeature_1__hU(ChangedGameFeatureListener__s_getInstance_0, jgetf_STATIC(MainFeatureFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_isChangedFeature_1__hU(ChangedGameFeatureListener__s_getInstance_0, jgetf_STATIC(MainFeatureFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             BaseGameInitialization__m_resourceAnimationChange_0 = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            BaseGameInitialization__m_resourceAnimationChange_0 = 0
             EXIT FUNCTION
         END IF
         BaseGameInitialization__m_resourceAnimationChange_0 = 0

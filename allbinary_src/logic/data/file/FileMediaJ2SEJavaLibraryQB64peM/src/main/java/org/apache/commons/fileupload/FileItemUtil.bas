@@ -90,7 +90,9 @@ FUNCTION FileItemUtil__m_getBytes_1__pO__xFileItemStream&& (this AS _INTEGER64, 
     DIM l_inputStream AS _INTEGER64
     DIM l_outputStream AS _INTEGER64
     DIM l_stringBuffer AS _INTEGER64
-    DIM jsave_N70239 AS _INTEGER64
+    DIM jreturning AS _INTEGER64
+    DIM jsaver_N70253 AS _INTEGER64
+    DIM jsave_N70253 AS _INTEGER64
     l_fileItem = p_fileItem
         l_streamUtil = StreamUtil__s_getInstance_0
         IF (jexc <> 0) THEN
@@ -100,19 +102,21 @@ FUNCTION FileItemUtil__m_getBytes_1__pO__xFileItemStream&& (this AS _INTEGER64, 
         l_inputStream = 0
         l_outputStream = 0
         DO
-            l_inputStream = jm_openStream_0((l_fileItem))
+            jdis = jasg(l_inputStream, jm_openStream_0((l_fileItem)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_outputStream = ByteArrayOutputStream__new_0
+            jdis = jasg(l_outputStream, ByteArrayOutputStream__new_0)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_isFormField_0((l_fileItem)) <> 0) THEN
+            IF ((jm_isFormField_0((l_fileItem)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(FileItemUtil__uget_logUtil((this)), jr_concat(jr_str("FileItemStream FieldName: "), jr_strOf(jm_getFieldName_0((l_fileItem)))), (this), jr_str("write()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 l_stringBuffer = StringMaker__new_0
                 IF (jexc <> 0) THEN
@@ -139,15 +143,21 @@ FUNCTION FileItemUtil__m_getBytes_1__pO__xFileItemStream&& (this AS _INTEGER64, 
                     EXIT DO
                 END IF
             END IF
-            l_outputStream = jm_get_3__hOOA__xInputStream_ByteArrayOutputStream_byteA((l_streamUtil), (l_inputStream), (l_outputStream), jr_newArray(16384&&))
+            jdis = jasg(l_outputStream, jm_get_3__hOOA__xInputStream_ByteArrayOutputStream_byteA((l_streamUtil), (l_inputStream), (l_outputStream), jr_newArray(16384&&)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             FileItemUtil__m_getBytes_1__pO__xFileItemStream = jm_toByteArray_0((l_outputStream))
-            EXIT FUNCTION
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jreturning = -1
+            EXIT DO
             EXIT DO
         LOOP
-            jsave_N70239 = jexc
+            jsaver_N70253 = jreturning
+            jreturning = 0
+            jsave_N70253 = jexc
             jexc = 0
             jdis = jm_close_1__hO__xByteArrayOutputStream((l_streamUtil), (l_outputStream))
             IF (jexc <> 0) THEN
@@ -160,8 +170,12 @@ FUNCTION FileItemUtil__m_getBytes_1__pO__xFileItemStream&& (this AS _INTEGER64, 
                 EXIT FUNCTION
             END IF
             IF (jexc = 0) THEN
-                jexc = jsave_N70239
+                jexc = jsave_N70253
+                jreturning = jsaver_N70253
             END IF
+        IF ((jreturning <> 0) _ANDALSO (jexc = 0)) THEN
+            EXIT FUNCTION
+        END IF
         IF (jexc <> 0) THEN
             FileItemUtil__m_getBytes_1__pO__xFileItemStream = 0
             EXIT FUNCTION
@@ -174,7 +188,7 @@ FUNCTION FileItemUtil__m_write_2__pOO__xFileItem_AbFile&& (this AS _INTEGER64, p
     DIM l_file AS _INTEGER64
     l_fileItem = p_fileItem
     l_file = p_file
-        jdis = jm_write_1__hU((l_fileItem), AbFileNativeUtil__s_get_1__hO__xAbFile((l_file)))
+        jdis = jm_write_1__hU__xFile((l_fileItem), AbFileNativeUtil__s_get_1__hO__xAbFile((l_file)))
         IF (jexc <> 0) THEN
             FileItemUtil__m_write_2__pOO__xFileItem_AbFile = 0
             EXIT FUNCTION

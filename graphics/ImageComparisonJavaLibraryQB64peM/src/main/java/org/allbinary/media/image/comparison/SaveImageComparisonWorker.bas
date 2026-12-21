@@ -142,7 +142,7 @@ FUNCTION SaveImageComparisonWorker__m_run_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_save_2__hOU(ComparisonImageInputOutput__new_0, (l_imageComparisonInfo), jm_getFrameTwo_0((l_imageComparisonInfo)))
+            jdis = jm_save_2__hOU__xImageComparisonResult_Long(ComparisonImageInputOutput__new_0, (l_imageComparisonInfo), jm_getFrameTwo_0((l_imageComparisonInfo)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

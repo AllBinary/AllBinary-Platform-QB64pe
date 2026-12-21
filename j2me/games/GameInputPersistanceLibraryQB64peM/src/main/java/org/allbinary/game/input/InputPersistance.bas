@@ -90,7 +90,7 @@ FUNCTION InputPersistance__m_loadAll_1__pO__xAbeClientInformationInterface&& (th
     l_abeClientInformation = p_abeClientInformation
         l_recordStore = NullRecordStore__sget_NULL_RECORD_STORE
         DO
-            l_recordStore = RecordStore__s_openRecordStore_2__hUZ(jm_getRecordId_1__hO__xAbeClientInformationInterface((this), (l_abeClientInformation)), 1)
+            jdis = jasg(l_recordStore, RecordStore__s_openRecordStore_2__hSZ(jm_getRecordId_1__hO__xAbeClientInformationInterface((this), (l_abeClientInformation)), 1))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -126,7 +126,7 @@ FUNCTION InputPersistance__m_loadAll_1__pO__xAbeClientInformationInterface&& (th
             l_recordAsBytes = 0
             l_byteArrayInputStream = 0
             l_inputStream = 0
-            DO WHILE (jm_hasNextElement_0((l_recordEnum)) <> 0)
+            DO WHILE ((jm_hasNextElement_0((l_recordEnum)) <> 0) _ANDALSO (jexc = 0))
                 l_id = jm_nextRecordId_0((l_recordEnum))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -139,30 +139,30 @@ FUNCTION InputPersistance__m_loadAll_1__pO__xAbeClientInformationInterface&& (th
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_recordAsBytes = jm_getRecord_2__hOI__xRecordStore_int(InputPersistance__uget_tsUtil((this)), (l_recordStore), (l_id))
+                jdis = jasg(l_recordAsBytes, jm_getRecord_2__hOI__xRecordStore_int(InputPersistance__uget_tsUtil((this)), (l_recordStore), (l_id)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
                 IF (l_recordAsBytes <> 0) THEN
-                    l_byteArrayInputStream = ByteArrayInputStream__new_1((l_recordAsBytes))
+                    jdis = jasg(l_byteArrayInputStream, ByteArrayInputStream__new_1((l_recordAsBytes)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    l_inputStream = DataInputStream__new_1((l_byteArrayInputStream))
+                    jdis = jasg(l_inputStream, DataInputStream__new_1((l_byteArrayInputStream)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    l_hashtable = jm_createHashtable_0((l_stdUtil))
+                    jdis = jasg(l_hashtable, jm_createHashtable_0((l_stdUtil)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
                     l_value = 0
-                    DO WHILE (jm_available_0((l_inputStream)) > 0)
+                    DO WHILE ((jm_available_0((l_inputStream)) > 0) _ANDALSO (jexc = 0))
                         l_gameActionInputIdAsString = jm_readUTF_0((l_inputStream))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
-                        l_value = Integer__s_parseInt_1__hS((l_gameActionInputIdAsString))
+                        jdis = jasg(l_value, Integer__s_parseInt_1__hS((l_gameActionInputIdAsString)))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
@@ -171,25 +171,25 @@ FUNCTION InputPersistance__m_loadAll_1__pO__xAbeClientInformationInterface&& (th
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
-                        l_value = Integer__s_parseInt_1__hS(jm_readUTF_0((l_inputStream)))
+                        jdis = jasg(l_value, Integer__s_parseInt_1__hS(jm_readUTF_0((l_inputStream))))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
                         l_inputId = l_value
-                        l_gameActionInput = jm_getGameKey_1__hI((l_gameKeyFactory), ji((l_gameActionInputId)))
+                        jdis = jasg(l_gameActionInput, jm_getGameKey_1__hI((l_gameKeyFactory), ji((l_gameActionInputId))))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
-                        l_input = jm_getInstanceById_1__hI((l_inputFactory), ji((l_inputId)))
+                        jdis = jasg(l_input, jm_getInstanceById_1__hI((l_inputFactory), ji((l_inputId))))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
-                        IF ((l_input = jgetf_NO_INPUT((l_inputFactory))) _ORELSE (l_gameActionInput = 0)) THEN
+                        IF (((l_input = jgetf_NO_INPUT((l_inputFactory))) _ORELSE (l_gameActionInput = 0)) _ANDALSO (jexc = 0)) THEN
                             jdis = jm_delete_2__hII((l_stringBuffer), 0, jm_length_0((l_stringBuffer)))
                             IF (jexc <> 0) THEN
                                 EXIT DO
                             END IF
-                            IF (l_input = jgetf_NO_INPUT((l_inputFactory))) THEN
+                            IF ((l_input = jgetf_NO_INPUT((l_inputFactory))) _ANDALSO (jexc = 0)) THEN
                                 jdis = jm_append_1__hS((l_stringBuffer), jgetf_ERROR_LOADING_ID(InputPersistance__uget_persistanceStrings((this))))
                                 IF (jexc <> 0) THEN
                                     EXIT DO
@@ -210,6 +210,8 @@ FUNCTION InputPersistance__m_loadAll_1__pO__xAbeClientInformationInterface&& (th
                                 IF (jexc <> 0) THEN
                                     EXIT DO
                                 END IF
+                            ELSEIF (jexc <> 0) THEN
+                                EXIT DO
                             END IF
                             IF (l_gameActionInput = 0) THEN
                                 jdis = jm_delete_2__hII((l_stringBuffer), 0, jm_length_0((l_stringBuffer)))
@@ -237,6 +239,8 @@ FUNCTION InputPersistance__m_loadAll_1__pO__xAbeClientInformationInterface&& (th
                                     EXIT DO
                                 END IF
                             END IF
+                        ELSEIF (jexc <> 0) THEN
+                            EXIT DO
                         ELSE
                         END IF
                         jdis = jm_put_2__hOO__xInput_Input((l_hashtable), (l_input), (l_gameActionInput))
@@ -251,7 +255,7 @@ FUNCTION InputPersistance__m_loadAll_1__pO__xAbeClientInformationInterface&& (th
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_add_1__hU(InputPersistance__uget_idList((this)), jm_getAt_1__hI((l_smallIntegerSingletonFactory), (l_id)))
+                    jdis = jm_add_1__hU__xInteger(InputPersistance__uget_idList((this)), jm_getAt_1__hI((l_smallIntegerSingletonFactory), (l_id)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -263,15 +267,17 @@ FUNCTION InputPersistance__m_loadAll_1__pO__xAbeClientInformationInterface&& (th
             END IF
             EXIT DO
         LOOP
+        DO
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
-                InputPersistance__m_loadAll_1__pO__xAbeClientInformationInterface = 0
-                EXIT FUNCTION
+                EXIT DO
             END IF
         END IF
+            EXIT DO
+        LOOP
             jsave_N72892 = jexc
             jexc = 0
             IF (l_recordStore <> 0) THEN
@@ -331,7 +337,7 @@ FUNCTION InputPersistance__m_save_2__pOO__xAbeClientInformationInterface_ABHasht
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_recordStore = RecordStore__s_openRecordStore_2__hUZ(jm_getRecordId_1__hO__xAbeClientInformationInterface((this), (l_abeClientInformation)), 1)
+            jdis = jasg(l_recordStore, RecordStore__s_openRecordStore_2__hSZ(jm_getRecordId_1__hO__xAbeClientInformationInterface((this), (l_abeClientInformation)), 1))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -360,6 +366,9 @@ FUNCTION InputPersistance__m_save_2__pOO__xAbeClientInformationInterface_ABHasht
                 EXIT DO
             END IF
             l_size = jr_alen((l_inputObjectArray))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             
                 l_index = 0
                 jfirst_N76198 = -1
@@ -371,11 +380,11 @@ FUNCTION InputPersistance__m_save_2__pOO__xAbeClientInformationInterface_ABHasht
                     IF (NOT (l_index < l_size)) THEN
                         EXIT DO
                     END IF
-                l_gameActionInput = jr_aget((l_inputObjectArray), (l_index))
+                jdis = jasg(l_gameActionInput, jr_aget((l_inputObjectArray), (l_index)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_list = jm_get_1__hO__xAny((l_hashtable), jr_aget((l_inputObjectArray), (l_index)))
+                jdis = jasg(l_list, jm_get_1__hO__xAny((l_hashtable), jr_aget((l_inputObjectArray), (l_index))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -387,7 +396,7 @@ FUNCTION InputPersistance__m_save_2__pOO__xAbeClientInformationInterface_ABHasht
                             l_index2 = ji((l_index2 + 1))
                         END IF
                         jfirst_N76335 = 0
-                        IF (NOT (l_index2 < jm_size_0((l_list)))) THEN
+                        IF ((jexc <> 0) _ORELSE (NOT (l_index2 < jm_size_0((l_list))) _ORELSE (jexc <> 0))) THEN
                             EXIT DO
                         END IF
                     l_gameActionInputIdAsString = jm_toString_0(jm_getAt_1__hI((l_smallIntegerSingletonFactory), jm_getId_0((l_gameActionInput))))
@@ -402,7 +411,7 @@ FUNCTION InputPersistance__m_save_2__pOO__xAbeClientInformationInterface_ABHasht
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    l_input = jr_aget(jgetf_objectArray((l_list)), (l_index2))
+                    jdis = jasg(l_input, jr_aget(jgetf_objectArray((l_list)), (l_index2)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -422,7 +431,7 @@ FUNCTION InputPersistance__m_save_2__pOO__xAbeClientInformationInterface_ABHasht
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_savedGameBytes = jm_toByteArray_0((l_byteArrayOutputStream))
+            jdis = jasg(l_savedGameBytes, jm_toByteArray_0((l_byteArrayOutputStream)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -432,15 +441,17 @@ FUNCTION InputPersistance__m_save_2__pOO__xAbeClientInformationInterface_ABHasht
             END IF
             EXIT DO
         LOOP
+        DO
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
-                InputPersistance__m_save_2__pOO__xAbeClientInformationInterface_ABHashtable = 0
-                EXIT FUNCTION
+                EXIT DO
             END IF
         END IF
+            EXIT DO
+        LOOP
             jsave_N75410 = jexc
             jexc = 0
             IF (l_recordStore <> 0) THEN

@@ -90,8 +90,11 @@ FUNCTION WebAppUrlGlobals__m_getMainPath_0&& (this AS _INTEGER64)
             WebAppUrlGlobals__m_getMainPath_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_mainPath))) <> 0) THEN
+        IF ((jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_mainPath))) <> 0) _ANDALSO (jexc = 0)) THEN
             WebAppUrlGlobals__m_getMainPath_0 = l_mainPath
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            WebAppUrlGlobals__m_getMainPath_0 = 0
             EXIT FUNCTION
         ELSEIF (WebAppUrlGlobals__uget_isWebappPathSet((this)) <> 0) THEN
             WebAppUrlGlobals__m_getMainPath_0 = jm_getWebappPath_0((this))

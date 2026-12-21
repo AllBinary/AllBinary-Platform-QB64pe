@@ -96,7 +96,7 @@ FUNCTION DrawVerticalStringUtil__m_updateMeasurement_2__pOS__xGraphics_String&& 
     DIM l_aChar AS _INTEGER64
     DIM l_offsetXArray AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N69181 AS _INTEGER64
+    DIM jfirst_N69195 AS _INTEGER64
     l_graphics = p_graphics
     l_string = p_string
         l_openGLFeatureUtil = OpenGLFeatureUtil__s_getInstance_0
@@ -115,14 +115,23 @@ FUNCTION DrawVerticalStringUtil__m_updateMeasurement_2__pOS__xGraphics_String&& 
             EXIT FUNCTION
         END IF
         jdis = DrawVerticalStringUtil__uset_offsetY((this), 0)
-        IF (J2MEUtil__s_isHTML_0 <> 0) THEN
+        IF ((J2MEUtil__s_isHTML_0 <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = DrawVerticalStringUtil__uset_charHeight((this), ji((DrawVerticalStringUtil__uget_charHeight((this)) + 1)))
-        ELSEIF (jm_isAnyThreed_0((l_openGLFeatureUtil)) <> 0) THEN
+        ELSEIF (jexc <> 0) THEN
+            DrawVerticalStringUtil__m_updateMeasurement_2__pOS__xGraphics_String = 0
+            EXIT FUNCTION
+        ELSEIF ((jm_isAnyThreed_0((l_openGLFeatureUtil)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = DrawVerticalStringUtil__uset_charHeight((this), ji((DrawVerticalStringUtil__uget_charHeight((this)) + 2)))
-            IF (AndroidUtil__s_isAndroid_0 <> 0) THEN
+            IF ((AndroidUtil__s_isAndroid_0 <> 0) _ANDALSO (jexc = 0)) THEN
+            ELSEIF (jexc <> 0) THEN
+                DrawVerticalStringUtil__m_updateMeasurement_2__pOS__xGraphics_String = 0
+                EXIT FUNCTION
             ELSE
                 jdis = DrawVerticalStringUtil__uset_offsetY((this), ji((2 + (jidiv(ji((DrawVerticalStringUtil__uget_charHeight((this)) * 2)), 3)))))
             END IF
+        ELSEIF (jexc <> 0) THEN
+            DrawVerticalStringUtil__m_updateMeasurement_2__pOS__xGraphics_String = 0
+            EXIT FUNCTION
         END IF
         l_size = jm_length_0((l_string))
         IF (jexc <> 0) THEN
@@ -137,12 +146,12 @@ FUNCTION DrawVerticalStringUtil__m_updateMeasurement_2__pOS__xGraphics_String&& 
         END IF
         
             l_index = ji((l_size - 1))
-            jfirst_N69181 = -1
+            jfirst_N69195 = -1
             DO
-                IF (NOT jfirst_N69181) THEN
+                IF (NOT jfirst_N69195) THEN
                     l_index = ji((l_index - 1))
                 END IF
-                jfirst_N69181 = 0
+                jfirst_N69195 = 0
                 IF (NOT (l_index >= 0)) THEN
                     EXIT DO
                 END IF
@@ -150,11 +159,13 @@ FUNCTION DrawVerticalStringUtil__m_updateMeasurement_2__pOS__xGraphics_String&& 
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_isAnyThreed_0((l_openGLFeatureUtil)) <> 0) THEN
+            IF ((jm_isAnyThreed_0((l_openGLFeatureUtil)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jr_aset((l_offsetXArray), (l_index), jidiv(jm_charWidth_1__hC((l_font), (l_aChar)), 2))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
@@ -174,7 +185,7 @@ FUNCTION DrawVerticalStringUtil__m_paintVerticle_5__pOSIII__xGraphics_String_int
     DIM l_size AS _INTEGER64
     DIM l_aChar AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N69573 AS _INTEGER64
+    DIM jfirst_N69587 AS _INTEGER64
     l_graphics = p_graphics
     l_string = p_string
     l_x = p_x
@@ -188,12 +199,12 @@ FUNCTION DrawVerticalStringUtil__m_paintVerticle_5__pOSIII__xGraphics_String_int
         l_aChar = 0
         
             l_index = ji((l_size - 1))
-            jfirst_N69573 = -1
+            jfirst_N69587 = -1
             DO
-                IF (NOT jfirst_N69573) THEN
+                IF (NOT jfirst_N69587) THEN
                     l_index = ji((l_index - 1))
                 END IF
-                jfirst_N69573 = 0
+                jfirst_N69587 = 0
                 IF (NOT (l_index >= 0)) THEN
                     EXIT DO
                 END IF
@@ -264,7 +275,7 @@ FUNCTION DrawVerticalStringUtil__m_drawCenterStrings_5__pOAIII__xGraphics_String
     DIM l_y AS _INTEGER64
     DIM l_extraLines AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N70517 AS _INTEGER64
+    DIM jfirst_N70531 AS _INTEGER64
     DIM l_string AS _INTEGER64
     DIM l_width AS _INTEGER64
     DIM l_minTotalLines AS _INTEGER64
@@ -280,13 +291,13 @@ FUNCTION DrawVerticalStringUtil__m_drawCenterStrings_5__pOAIII__xGraphics_String
         l_extraLines = 0
         
             l_index = 0
-            jfirst_N70517 = -1
+            jfirst_N70531 = -1
             DO
-                IF (NOT jfirst_N70517) THEN
+                IF (NOT jfirst_N70531) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N70517 = 0
-                IF (NOT (l_index < jr_alen((l_stringArray)))) THEN
+                jfirst_N70531 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_stringArray))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_string = jr_aget((l_stringArray), (l_index))
@@ -301,6 +312,9 @@ FUNCTION DrawVerticalStringUtil__m_drawCenterStrings_5__pOAIII__xGraphics_String
                 l_minTotalLines = 1
                 IF (l_width > l_maxWidth) THEN
                     l_minTotalLines = ji(((jidiv((l_width), (l_maxWidth))) + 1))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
                 END IF
                 l_linePortion = jidiv(jm_length_0((l_string)), (l_minTotalLines))
                 IF (jexc <> 0) THEN
@@ -317,7 +331,7 @@ FUNCTION DrawVerticalStringUtil__m_drawCenterStrings_5__pOAIII__xGraphics_String
                         l_currentLength = ji((l_size - l_offset))
                     END IF
                     IF (ji((l_offset + l_currentLength)) <> l_size) THEN
-                        DO WHILE ((l_currentLength > 0) _ANDALSO (jm_charAt_1__hI(jr_aget((l_stringArray), (l_index)), ji((l_offset + l_currentLength))) <> 32))
+                        DO WHILE (((l_currentLength > 0) _ANDALSO (jm_charAt_1__hI(jr_aget((l_stringArray), (l_index)), ji((l_offset + l_currentLength))) <> 32)) _ANDALSO (jexc = 0))
                             l_currentLength = ji((l_currentLength - 1))
                         LOOP
                         IF (jexc <> 0) THEN

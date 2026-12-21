@@ -122,7 +122,7 @@ FUNCTION RTSLayerUtil__m_downgrade_1__pO__xRTSLayer&& (this AS _INTEGER64, p_rts
     DIM l_size AS _INTEGER64
     DIM l_partInterface AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N80822 AS _INTEGER64
+    DIM jfirst_N83445 AS _INTEGER64
     l_rtsLayer = p_rtsLayer
         jdis = jm_setLevel_1__hI((l_rtsLayer), ji((jm_getLevel_0((l_rtsLayer)) - 1)))
         IF (jexc <> 0) THEN
@@ -135,12 +135,16 @@ FUNCTION RTSLayerUtil__m_downgrade_1__pO__xRTSLayer&& (this AS _INTEGER64, p_rts
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_partInterfaceArray))
+        IF (jexc <> 0) THEN
+            RTSLayerUtil__m_downgrade_1__pO__xRTSLayer = 0
+            EXIT FUNCTION
+        END IF
         l_partInterface = 0
         
             l_index = l_size
-            jfirst_N80822 = -1
+            jfirst_N83445 = -1
             DO
-                jfirst_N80822 = 0
+                jfirst_N83445 = 0
                 IF (NOT (jr_predec(l_index) >= 0)) THEN
                     EXIT DO
                 END IF
@@ -148,7 +152,7 @@ FUNCTION RTSLayerUtil__m_downgrade_1__pO__xRTSLayer&& (this AS _INTEGER64, p_rts
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_setWeaponProperties_1__hO((l_partInterface), jm_createWeaponProperties_3__hUII((this), jm_getWeaponProperties_0((l_partInterface)), jm_getLevel_0((l_rtsLayer)), ji((jm_getLevel_0((l_rtsLayer)) + 1))))
+            jdis = jm_setWeaponProperties_1__hO((l_partInterface), jm_createWeaponProperties_3__hUII__xWeaponProperties_int_int((this), jm_getWeaponProperties_0((l_partInterface)), jm_getLevel_0((l_rtsLayer)), ji((jm_getLevel_0((l_rtsLayer)) + 1))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -171,7 +175,7 @@ FUNCTION RTSLayerUtil__m_upgrade_1__pO__xRTSLayer&& (this AS _INTEGER64, p_rtsLa
     DIM l_size AS _INTEGER64
     DIM l_partInterface AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N81276 AS _INTEGER64
+    DIM jfirst_N83899 AS _INTEGER64
     l_rtsLayer = p_rtsLayer
         jdis = jm_setLevel_1__hI((l_rtsLayer), ji((jm_getLevel_0((l_rtsLayer)) + 1)))
         IF (jexc <> 0) THEN
@@ -184,12 +188,16 @@ FUNCTION RTSLayerUtil__m_upgrade_1__pO__xRTSLayer&& (this AS _INTEGER64, p_rtsLa
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_partInterfaceArray))
+        IF (jexc <> 0) THEN
+            RTSLayerUtil__m_upgrade_1__pO__xRTSLayer = 0
+            EXIT FUNCTION
+        END IF
         l_partInterface = 0
         
             l_index = l_size
-            jfirst_N81276 = -1
+            jfirst_N83899 = -1
             DO
-                jfirst_N81276 = 0
+                jfirst_N83899 = 0
                 IF (NOT (jr_predec(l_index) >= 0)) THEN
                     EXIT DO
                 END IF
@@ -197,7 +205,7 @@ FUNCTION RTSLayerUtil__m_upgrade_1__pO__xRTSLayer&& (this AS _INTEGER64, p_rtsLa
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_setWeaponProperties_1__hO((l_partInterface), jm_createWeaponProperties_3__hUII((this), jm_getWeaponProperties_0((l_partInterface)), jm_getLevel_0((l_rtsLayer)), ji((jm_getLevel_0((l_rtsLayer)) - 1))))
+            jdis = jm_setWeaponProperties_1__hO((l_partInterface), jm_createWeaponProperties_3__hUII__xWeaponProperties_int_int((this), jm_getWeaponProperties_0((l_partInterface)), jm_getLevel_0((l_rtsLayer)), ji((jm_getLevel_0((l_rtsLayer)) - 1))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -249,7 +257,7 @@ FUNCTION RTSLayerUtil__m_getCost_1__pO__xRTSLayer&& (this AS _INTEGER64, p_rtsLa
     DIM l_partInterface AS _INTEGER64
     DIM l_weaponProperties AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N82166 AS _INTEGER64
+    DIM jfirst_N84789 AS _INTEGER64
     l_rtsLayer = p_rtsLayer
         l_total = 0
         l_partInterfaceArray = jm_getPartInterfaceArray_0((l_rtsLayer))
@@ -258,16 +266,20 @@ FUNCTION RTSLayerUtil__m_getCost_1__pO__xRTSLayer&& (this AS _INTEGER64, p_rtsLa
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_partInterfaceArray))
+        IF (jexc <> 0) THEN
+            RTSLayerUtil__m_getCost_1__pO__xRTSLayer = 0
+            EXIT FUNCTION
+        END IF
         l_partInterface = 0
         l_weaponProperties = 0
         
             l_index = ji((l_size - 1))
-            jfirst_N82166 = -1
+            jfirst_N84789 = -1
             DO
-                IF (NOT jfirst_N82166) THEN
+                IF (NOT jfirst_N84789) THEN
                     l_index = ji((l_index - 1))
                 END IF
-                jfirst_N82166 = 0
+                jfirst_N84789 = 0
                 IF (NOT (l_index >= 0)) THEN
                     EXIT DO
                 END IF
@@ -303,7 +315,7 @@ FUNCTION RTSLayerUtil__m_getDowngradeCost_1__pO__xRTSLayer&& (this AS _INTEGER64
     DIM l_downgradeWeaponCost AS _INTEGER64
     DIM l_currentWeaponCost AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N82656 AS _INTEGER64
+    DIM jfirst_N85279 AS _INTEGER64
     l_rtsLayer = p_rtsLayer
         l_partInterfaceArray = jm_getPartInterfaceArray_0((l_rtsLayer))
         IF (jexc <> 0) THEN
@@ -311,6 +323,10 @@ FUNCTION RTSLayerUtil__m_getDowngradeCost_1__pO__xRTSLayer&& (this AS _INTEGER64
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_partInterfaceArray))
+        IF (jexc <> 0) THEN
+            RTSLayerUtil__m_getDowngradeCost_1__pO__xRTSLayer = 0
+            EXIT FUNCTION
+        END IF
         l_downgradeCost = 0
         l_partInterface = 0
         l_weaponProperties = 0
@@ -318,12 +334,12 @@ FUNCTION RTSLayerUtil__m_getDowngradeCost_1__pO__xRTSLayer&& (this AS _INTEGER64
         l_currentWeaponCost = 0
         
             l_index = ji((l_size - 1))
-            jfirst_N82656 = -1
+            jfirst_N85279 = -1
             DO
-                IF (NOT jfirst_N82656) THEN
+                IF (NOT jfirst_N85279) THEN
                     l_index = ji((l_index - 1))
                 END IF
-                jfirst_N82656 = 0
+                jfirst_N85279 = 0
                 IF (NOT (l_index >= 0)) THEN
                     EXIT DO
                 END IF
@@ -370,7 +386,7 @@ FUNCTION RTSLayerUtil__m_getUpgradeCost_1__pO__xRTSLayer&& (this AS _INTEGER64, 
     DIM l_upgradedWeaponCost AS _INTEGER64
     DIM l_currentWeaponCost AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N83419 AS _INTEGER64
+    DIM jfirst_N86042 AS _INTEGER64
     l_rtsLayer = p_rtsLayer
         l_upgradeCost = 0
         l_partInterfaceArray = jm_getPartInterfaceArray_0((l_rtsLayer))
@@ -379,18 +395,22 @@ FUNCTION RTSLayerUtil__m_getUpgradeCost_1__pO__xRTSLayer&& (this AS _INTEGER64, 
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_partInterfaceArray))
+        IF (jexc <> 0) THEN
+            RTSLayerUtil__m_getUpgradeCost_1__pO__xRTSLayer = 0
+            EXIT FUNCTION
+        END IF
         l_partInterface = 0
         l_weaponProperties = 0
         l_upgradedWeaponCost = 0
         l_currentWeaponCost = 0
         
             l_index = ji((l_size - 1))
-            jfirst_N83419 = -1
+            jfirst_N86042 = -1
             DO
-                IF (NOT jfirst_N83419) THEN
+                IF (NOT jfirst_N86042) THEN
                     l_index = ji((l_index - 1))
                 END IF
-                jfirst_N83419 = 0
+                jfirst_N86042 = 0
                 IF (NOT (l_index >= 0)) THEN
                     EXIT DO
                 END IF
@@ -430,18 +450,18 @@ FUNCTION RTSLayerUtil__m_destroyAndClear_1__pO__xBasicArrayList&& (this AS _INTE
     DIM l_list AS _INTEGER64
     DIM l_rtsLayer AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N83938 AS _INTEGER64
+    DIM jfirst_N86561 AS _INTEGER64
     l_list = p_list
         l_rtsLayer = 0
         
             l_index = ji((jm_size_0((l_list)) - 1))
-            jfirst_N83938 = -1
+            jfirst_N86561 = -1
             DO
-                IF (NOT jfirst_N83938) THEN
+                IF (NOT jfirst_N86561) THEN
                     l_index = ji((l_index - 1))
                 END IF
-                jfirst_N83938 = 0
-                IF (NOT (l_index >= 0)) THEN
+                jfirst_N86561 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (l_index >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_rtsLayer = jm_get_1__hI((l_list), (l_index))

@@ -43,12 +43,12 @@ FUNCTION UserConfiguration__init_0&& (this AS _INTEGER64)
             UserConfiguration__init_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = UserConfiguration__uset_timeCreated((this), TimeCreated__new_1(0))
+        jdis = UserConfiguration__uset_timeCreated((this), TimeCreated__new_b_1(0))
         IF (jexc <> 0) THEN
             UserConfiguration__init_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = UserConfiguration__uset_timeLastModified((this), TimeLastModified__new_1(0))
+        jdis = UserConfiguration__uset_timeLastModified((this), TimeLastModified__new_b_1(0))
         IF (jexc <> 0) THEN
             UserConfiguration__init_0 = 0
             EXIT FUNCTION

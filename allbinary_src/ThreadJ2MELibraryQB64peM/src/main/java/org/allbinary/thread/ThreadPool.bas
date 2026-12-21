@@ -200,6 +200,10 @@ FUNCTION ThreadPool__m_runTaskWithPriority_1__pO__xPriorityRunnable&& (this AS _
                 END IF
                 l_runnable = 0
                 l_lowerPriorityRunnable = jgetf_NULL_PRIORITY_RUNNABLE(ThreadPool__uget_threadObjectUtil((this)))
+                IF (jexc <> 0) THEN
+                    ThreadPool__m_runTaskWithPriority_1__pO__xPriorityRunnable = 0
+                    EXIT FUNCTION
+                END IF
                 
                     l_index = 0
                     jfirst_N71167 = -1
@@ -215,8 +219,10 @@ FUNCTION ThreadPool__m_runTaskWithPriority_1__pO__xPriorityRunnable&& (this AS _
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    IF (jm_getPriority_0((l_runnable)) > jm_getPriority_0((l_task))) THEN
+                    IF ((jm_getPriority_0((l_runnable)) > jm_getPriority_0((l_task))) _ANDALSO (jexc = 0)) THEN
                         l_lowerPriorityRunnable = l_runnable
+                        EXIT DO
+                    ELSEIF (jexc <> 0) THEN
                         EXIT DO
                     END IF
                     LOOP
@@ -224,12 +230,15 @@ FUNCTION ThreadPool__m_runTaskWithPriority_1__pO__xPriorityRunnable&& (this AS _
                     ThreadPool__m_runTaskWithPriority_1__pO__xPriorityRunnable = 0
                     EXIT FUNCTION
                 END IF
-                IF (l_lowerPriorityRunnable = jgetf_NULL_PRIORITY_RUNNABLE(ThreadPool__uget_threadObjectUtil((this)))) THEN
+                IF ((l_lowerPriorityRunnable = jgetf_NULL_PRIORITY_RUNNABLE(ThreadPool__uget_threadObjectUtil((this)))) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_add_1__hO__xPriorityRunnable(ThreadPool__uget_taskQueue((this)), (l_task))
                     IF (jexc <> 0) THEN
                         ThreadPool__m_runTaskWithPriority_1__pO__xPriorityRunnable = 0
                         EXIT FUNCTION
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    ThreadPool__m_runTaskWithPriority_1__pO__xPriorityRunnable = 0
+                    EXIT FUNCTION
                 ELSE
                     l_index = jm_indexOf_1__hO__xPriorityRunnable(ThreadPool__uget_taskQueue((this)), (l_lowerPriorityRunnable))
                     IF (jexc <> 0) THEN
@@ -280,7 +289,7 @@ END FUNCTION
 FUNCTION ThreadPool__m_getTask_0&& (this AS _INTEGER64)
     DIM l_runnable AS _INTEGER64
         
-            DO WHILE (jm_size_0(ThreadPool__uget_taskQueue((this))) = 0)
+            DO WHILE ((jm_size_0(ThreadPool__uget_taskQueue((this))) = 0) _ANDALSO (jexc = 0))
                 IF (jnot(ThreadPool__uget_isAlive((this))) <> 0) THEN
                     ThreadPool__m_getTask_0 = ThreadPool__uget_NULL_RUNNABLE((this))
                     EXIT FUNCTION
@@ -350,8 +359,11 @@ FUNCTION ThreadPool__m_isBusy_0&& (this AS _INTEGER64)
             ThreadPool__m_isBusy_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_size_0(ThreadPool__uget_taskQueue((this))) > 0) THEN
+        IF ((jm_size_0(ThreadPool__uget_taskQueue((this))) > 0) _ANDALSO (jexc = 0)) THEN
             ThreadPool__m_isBusy_0 = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            ThreadPool__m_isBusy_0 = 0
             EXIT FUNCTION
         END IF
         IF (ThreadPool__uget_runningTask((this)) <> 0) THEN

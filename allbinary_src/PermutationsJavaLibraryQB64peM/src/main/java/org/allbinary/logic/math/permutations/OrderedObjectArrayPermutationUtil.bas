@@ -91,13 +91,17 @@ FUNCTION OrderedObjectArrayPermutationUtil__m_getNext_1__pA__xAnyA&& (this AS _I
     DIM l_j AS _INTEGER64
     l_data = p_data
         l_length = jr_alen((l_data))
+        IF (jexc <> 0) THEN
+            OrderedObjectArrayPermutationUtil__m_getNext_1__pA__xAnyA = 0
+            EXIT FUNCTION
+        END IF
         l_i = ji((l_length - 1))
         l_tsUtil = TsUtil__s_getInstance_0
         IF (jexc <> 0) THEN
             OrderedObjectArrayPermutationUtil__m_getNext_1__pA__xAnyA = 0
             EXIT FUNCTION
         END IF
-        DO WHILE (jm_hashCode_1__hO((l_tsUtil), jr_aget((l_data), ji((l_i - 1)))) >= jm_hashCode_1__hO((l_tsUtil), jr_aget((l_data), (l_i))))
+        DO WHILE ((jm_hashCode_1__hO((l_tsUtil), jr_aget((l_data), ji((l_i - 1)))) >= jm_hashCode_1__hO((l_tsUtil), jr_aget((l_data), (l_i)))) _ANDALSO (jexc = 0))
             l_i = ji((l_i - 1))
         LOOP
         IF (jexc <> 0) THEN
@@ -105,7 +109,7 @@ FUNCTION OrderedObjectArrayPermutationUtil__m_getNext_1__pA__xAnyA&& (this AS _I
             EXIT FUNCTION
         END IF
         l_j = l_length
-        DO WHILE (jm_hashCode_1__hO((l_tsUtil), jr_aget((l_data), ji((l_j - 1)))) <= jm_hashCode_1__hO((l_tsUtil), jr_aget((l_data), ji((l_i - 1)))))
+        DO WHILE ((jm_hashCode_1__hO((l_tsUtil), jr_aget((l_data), ji((l_j - 1)))) <= jm_hashCode_1__hO((l_tsUtil), jr_aget((l_data), ji((l_i - 1))))) _ANDALSO (jexc = 0))
             l_j = ji((l_j - 1))
         LOOP
         IF (jexc <> 0) THEN

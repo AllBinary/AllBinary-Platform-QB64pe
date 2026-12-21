@@ -246,9 +246,12 @@ FUNCTION OpenGLCapabilities__m_initCapabilities_1__pO__xGL10&& (this AS _INTEGER
             END IF
             IF (OpenGLCapabilities__uget_glShaderVersionString((this)) = 0) THEN
                 jdis = OpenGLCapabilities__uset_glShaderVersionString((this), jgetf_EMPTY_STRING(OpenGLCapabilities__uget_stringUtil((this))))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
             END IF
             DO
-                IF ((OpenGLCapabilities__uget_glShaderVersionString((this)) <> 0) _ANDALSO (String__m_indexOfChar_1(OpenGLCapabilities__uget_glShaderVersionString((this)), 46) >= 0)) THEN
+                IF (((OpenGLCapabilities__uget_glShaderVersionString((this)) <> 0) _ANDALSO (String__m_indexOfChar_1(OpenGLCapabilities__uget_glShaderVersionString((this)), 46) >= 0)) _ANDALSO (jexc = 0)) THEN
                     l_startIndex = String__m_lastIndexOfChar_1(OpenGLCapabilities__uget_glShaderVersionString((this)), 32)
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -263,6 +266,8 @@ FUNCTION OpenGLCapabilities__m_initCapabilities_1__pO__xGL10&& (this AS _INTEGER
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 EXIT DO
             LOOP
@@ -293,22 +298,31 @@ FUNCTION OpenGLCapabilities__m_initCapabilities_1__pO__xGL10&& (this AS _INTEGER
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_indexOf_1__hS(OpenGLCapabilities__uget_glExtensions((this)), OpenGLCapabilities__uget_GL_EXT_GPU_SHADER_100((this))) >= 0) THEN
+            IF ((jm_indexOf_1__hS(OpenGLCapabilities__uget_glExtensions((this)), OpenGLCapabilities__uget_GL_EXT_GPU_SHADER_100((this))) >= 0) _ANDALSO (jexc = 0)) THEN
                 jdis = OpenGLCapabilities__uset_glExtensionGPUShader100((this), 1)
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 jdis = OpenGLCapabilities__uset_glExtensionGPUShader100((this), 0)
             END IF
-            IF (jm_indexOf_1__hS(OpenGLCapabilities__uget_glExtensions((this)), OpenGLCapabilities__uget_GL_EXT_GPU_SHADER4((this))) >= 0) THEN
+            IF ((jm_indexOf_1__hS(OpenGLCapabilities__uget_glExtensions((this)), OpenGLCapabilities__uget_GL_EXT_GPU_SHADER4((this))) >= 0) _ANDALSO (jexc = 0)) THEN
                 jdis = OpenGLCapabilities__uset_glExtensionGPUShader4((this), 1)
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 jdis = OpenGLCapabilities__uset_glExtensionGPUShader4((this), 0)
             END IF
             IF (OpenGLCapabilities__uget_glRenderer((this)) = 0) THEN
                 jdis = OpenGLCapabilities__uset_glRenderer((this), jgetf_EMPTY_STRING(OpenGLCapabilities__uget_stringUtil((this))))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
             END IF
-            IF (jm_indexOf_1__hS(jm_toLowerCase_0(OpenGLCapabilities__uget_glRenderer((this))), jr_str("pixelflinger")) >= 0) THEN
+            IF ((jm_indexOf_1__hS(jm_toLowerCase_0(OpenGLCapabilities__uget_glRenderer((this))), jr_str("pixelflinger")) >= 0) _ANDALSO (jexc = 0)) THEN
                 jdis = OpenGLCapabilities__uset_acceleratedString((this), jr_concat(jr_str("Probably Not for "), OpenGLCapabilities__uget_glRenderer((this))))
                 jdis = OpenGLCapabilities__uset_possiblyAccelerated((this), 0)
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 jdis = OpenGLCapabilities__uset_acceleratedString((this), jr_concat(jr_str("Probably for "), OpenGLCapabilities__uget_glRenderer((this))))
                 jdis = OpenGLCapabilities__uset_possiblyAccelerated((this), 1)
@@ -316,11 +330,18 @@ FUNCTION OpenGLCapabilities__m_initCapabilities_1__pO__xGL10&& (this AS _INTEGER
             jdis = OpenGLCapabilities__uset_glExtensionDrawTexture((this), 0)
             IF (OpenGLCapabilities__uget_glVersionString((this)) = 0) THEN
                 jdis = OpenGLCapabilities__uset_glVersionString((this), jgetf_EMPTY_STRING(OpenGLCapabilities__uget_stringUtil((this))))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
                 jdis = OpenGLCapabilities__uset_glVersion((this), OpenGLCapabilities__uget_VERSION_UNK((this)))
-            ELSEIF (jm_indexOf_1__hS(OpenGLCapabilities__uget_glVersionString((this)), jr_str(" 1.0")) >= 0) THEN
+            ELSEIF ((jm_indexOf_1__hS(OpenGLCapabilities__uget_glVersionString((this)), jr_str(" 1.0")) >= 0) _ANDALSO (jexc = 0)) THEN
                 jdis = OpenGLCapabilities__uset_glVersion((this), OpenGLCapabilities__uget_VERSION_1_0((this)))
-            ELSEIF (jm_indexOf_1__hS(OpenGLCapabilities__uget_glVersionString((this)), jr_str(" 1.1")) >= 0) THEN
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
+            ELSEIF ((jm_indexOf_1__hS(OpenGLCapabilities__uget_glVersionString((this)), jr_str(" 1.1")) >= 0) _ANDALSO (jexc = 0)) THEN
                 jdis = OpenGLCapabilities__uset_glVersion((this), OpenGLCapabilities__uget_VERSION_1_1((this)))
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 jdis = OpenGLCapabilities__uset_glVersion((this), OpenGLCapabilities__uget_VERSION_UNK((this)))
             END IF
@@ -331,34 +352,44 @@ FUNCTION OpenGLCapabilities__m_initCapabilities_1__pO__xGL10&& (this AS _INTEGER
             END IF
             IF (OpenGLCapabilities__uget_glVendor((this)) = 0) THEN
                 jdis = OpenGLCapabilities__uset_glVendor((this), jgetf_EMPTY_STRING(OpenGLCapabilities__uget_stringUtil((this))))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
             END IF
             IF (OpenGLCapabilities__uget_glExtensions((this)) = 0) THEN
                 jdis = OpenGLCapabilities__uset_glExtensions((this), jgetf_EMPTY_STRING(OpenGLCapabilities__uget_stringUtil((this))))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
             END IF
             IF (OpenGLCapabilities__uget_possiblyAccelerated((this)) <> 0) THEN
                 jdis = PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_appendboolean_1__hZ(jm_append_1__hS(jm_appendboolean_1__hZ(jm_append_1__hS(StringMaker__new_0, jr_str("VBO:?")), ((-(OpenGLCapabilities__uget_glInstanceVersion((this)) = OpenGLCapabilities__uget_VERSION_1_1((this)))))), jr_str("||")), jm_isExtension_1__hU((this), jgetf_OPENGL_VERTEX_BUFFER_OBJECT((l_openGLFeatureFactory))))), (this), (l_METHOD_NAME))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (((OpenGLCapabilities__uget_glInstanceVersion((this)) = OpenGLCapabilities__uget_VERSION_1_1((this))) _ORELSE (jm_isExtension_1__hU((this), jgetf_OPENGL_VERTEX_BUFFER_OBJECT((l_openGLFeatureFactory))) <> 0))) THEN
-                    IF (AndroidUtil__s_isAndroid_0 <> 0) THEN
+                IF ((((OpenGLCapabilities__uget_glInstanceVersion((this)) = OpenGLCapabilities__uget_VERSION_1_1((this))) _ORELSE (jm_isExtension_1__hU((this), jgetf_OPENGL_VERTEX_BUFFER_OBJECT((l_openGLFeatureFactory))) <> 0))) _ANDALSO (jexc = 0)) THEN
+                    IF ((AndroidUtil__s_isAndroid_0 <> 0) _ANDALSO (jexc = 0)) THEN
                         jdis = PreLogUtil__s_put_3__hSOS(jr_str("VBO implementation was detected, but disabled by default for Android"), (this), (l_METHOD_NAME))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     ELSE
                         jdis = PreLogUtil__s_put_3__hSOS(jr_str("VBO implementation was detected, but disabled for now"), (this), (l_METHOD_NAME))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
             END IF
             l_stringUtil = StringUtil__s_getInstance_0
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_isDefault_1__hU((l_features), jgetf_OPENGL_AUTO_SELECT((l_openGLFeatureFactory))) <> 0) THEN
+            IF ((jm_isDefault_1__hU((l_features), jgetf_OPENGL_AUTO_SELECT((l_openGLFeatureFactory))) <> 0) _ANDALSO (jexc = 0)) THEN
                 IF (OpenGLCapabilities__uget_vertexBufferObjectSupport((this)) <> 0) THEN
                     jdis = jm_setImageFactory_1__hO__xOpenGLESGL11VBOImageFactory((l_openGLImageSpecificFactory), OpenGLESGL11VBOImageFactory__new_0)
                     IF (jexc <> 0) THEN
@@ -386,6 +417,8 @@ FUNCTION OpenGLCapabilities__m_initCapabilities_1__pO__xGL10&& (this AS _INTEGER
                         EXIT DO
                     END IF
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 jdis = jm_append_1__hS((l_stringBuffer), jm_toString_1__hU((l_stringUtil), jgetf_OPENGL_AUTO_SELECT((l_openGLFeatureFactory))))
                 IF (jexc <> 0) THEN
@@ -577,7 +610,7 @@ FUNCTION OpenGLCapabilities__m_toString_0&& (this AS _INTEGER64)
     DIM l_list AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N80327 AS _INTEGER64
+    DIM jfirst_N80654 AS _INTEGER64
     DIM l_e AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
         l_commonSeps = CommonSeps__s_getInstance_0
@@ -700,12 +733,12 @@ FUNCTION OpenGLCapabilities__m_toString_0&& (this AS _INTEGER64)
             END IF
             
                 l_index = 0
-                jfirst_N80327 = -1
+                jfirst_N80654 = -1
                 DO
-                    IF (NOT jfirst_N80327) THEN
+                    IF (NOT jfirst_N80654) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N80327 = 0
+                    jfirst_N80654 = 0
                     IF (NOT (l_index < l_size)) THEN
                         EXIT DO
                     END IF

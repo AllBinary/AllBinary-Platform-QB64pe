@@ -92,23 +92,28 @@ FUNCTION WorkFlowEntity__m_insert_1__pO__xBasicArrayList&& (this AS _INTEGER64, 
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-                jdis = jm_putF_3__hSOU(WorkFlowEntity__uget_logUtil((this)), jgetf_SUCCESS(WorkFlowEntity__uget_commonStrings((this))), (this), WorkFlowEntity__uget_INSERT((this)))
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_putF_3__hSOS(WorkFlowEntity__uget_logUtil((this)), jgetf_SUCCESS(WorkFlowEntity__uget_commonStrings((this))), (this), WorkFlowEntity__uget_INSERT((this)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-                jdis = jm_put_4__hSOUU(WorkFlowEntity__uget_logUtil((this)), jgetf_FAILURE(WorkFlowEntity__uget_commonStrings((this))), (this), WorkFlowEntity__uget_INSERT((this)), (l_e))
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_put_4__hSOSU(WorkFlowEntity__uget_logUtil((this)), jgetf_FAILURE(WorkFlowEntity__uget_commonStrings((this))), (this), WorkFlowEntity__uget_INSERT((this)), (l_e))
                 IF (jexc <> 0) THEN
                     WorkFlowEntity__m_insert_1__pO__xBasicArrayList = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                WorkFlowEntity__m_insert_1__pO__xBasicArrayList = 0
+                EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
@@ -142,23 +147,28 @@ FUNCTION WorkFlowEntity__m_delete_2__pSS&& (this AS _INTEGER64, p_name AS _INTEG
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(WorkFlowEntity__uget_logUtil((this)), jgetf_SUCCESS(WorkFlowEntity__uget_commonStrings((this))), (this), jgetf_delete(WorkFlowEntity__uget_commonStrings((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(WorkFlowEntity__uget_logUtil((this)), jgetf_FAILURE(WorkFlowEntity__uget_commonStrings((this))), (this), jgetf_delete(WorkFlowEntity__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     WorkFlowEntity__m_delete_2__pSS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                WorkFlowEntity__m_delete_2__pSS = 0
+                EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
@@ -194,18 +204,24 @@ FUNCTION WorkFlowEntity__m_get_2__pSS&& (this AS _INTEGER64, p_name AS _INTEGER6
                 EXIT DO
             END IF
             WorkFlowEntity__m_get_2__pSS = jm_getInstance_2__hOO(DbWorkFlowFactory__s_getInstance_0, WorkFlowEntity__uget_abeClientInformation((this)), (l_hashMap))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_LicensingException)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(WorkFlowEntity__uget_logUtil((this)), jgetf_FAILURE(WorkFlowEntity__uget_commonStrings((this))), (this), WorkFlowEntity__uget_METHOD_GET((this)), (l_e))
                 IF (jexc <> 0) THEN
                     WorkFlowEntity__m_get_2__pSS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                WorkFlowEntity__m_get_2__pSS = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
@@ -215,12 +231,15 @@ FUNCTION WorkFlowEntity__m_get_2__pSS&& (this AS _INTEGER64, p_name AS _INTEGER6
         ELSEIF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(WorkFlowEntity__uget_logUtil((this)), jgetf_FAILURE(WorkFlowEntity__uget_commonStrings((this))), (this), WorkFlowEntity__uget_METHOD_GET((this)), (l_e))
                 IF (jexc <> 0) THEN
                     WorkFlowEntity__m_get_2__pSS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                WorkFlowEntity__m_get_2__pSS = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
@@ -242,7 +261,7 @@ FUNCTION WorkFlowEntity__m_get_1__pS&& (this AS _INTEGER64, p_storeName AS _INTE
     DIM l_hashMapVector AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_i AS _INTEGER64
-    DIM jfirst_N75882 AS _INTEGER64
+    DIM jfirst_N77201 AS _INTEGER64
     DIM l_workFlowHashMap AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_storeName = p_storeName
@@ -269,12 +288,12 @@ FUNCTION WorkFlowEntity__m_get_1__pS&& (this AS _INTEGER64, p_storeName AS _INTE
             END IF
             
                 l_i = 0
-                jfirst_N75882 = -1
+                jfirst_N77201 = -1
                 DO
-                    IF (NOT jfirst_N75882) THEN
+                    IF (NOT jfirst_N77201) THEN
                         l_i = ji((l_i + 1))
                     END IF
-                    jfirst_N75882 = 0
+                    jfirst_N77201 = 0
                     IF (NOT (l_i < l_size)) THEN
                         EXIT DO
                     END IF
@@ -283,7 +302,7 @@ FUNCTION WorkFlowEntity__m_get_1__pS&& (this AS _INTEGER64, p_storeName AS _INTE
                     EXIT DO
                 END IF
                 IF (l_workFlowHashMap <> 0) THEN
-                    jdis = jm_add_1__hU((l_workFlowsVector), jm_getInstance_2__hOO__xAbeClientInformationInterface_HashMap(DbWorkFlowFactory__s_getInstance_0, WorkFlowEntity__uget_abeClientInformation((this)), (l_workFlowHashMap)))
+                    jdis = jm_add_1__hU__xWorkFlowInterface((l_workFlowsVector), jm_getInstance_2__hOO__xAbeClientInformationInterface_HashMap(DbWorkFlowFactory__s_getInstance_0, WorkFlowEntity__uget_abeClientInformation((this)), (l_workFlowHashMap)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -299,12 +318,15 @@ FUNCTION WorkFlowEntity__m_get_1__pS&& (this AS _INTEGER64, p_storeName AS _INTE
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(WorkFlowEntity__uget_logUtil((this)), jgetf_FAILURE(WorkFlowEntity__uget_commonStrings((this))), (this), WorkFlowEntity__uget_METHOD_GET((this)), (l_e))
                 IF (jexc <> 0) THEN
                     WorkFlowEntity__m_get_1__pS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                WorkFlowEntity__m_get_1__pS = 0
+                EXIT FUNCTION
             END IF
             WorkFlowEntity__m_get_1__pS = 0
             EXIT FUNCTION
@@ -343,12 +365,15 @@ FUNCTION WorkFlowEntity__m_update_1__pO__xHashMap&& (this AS _INTEGER64, p_updat
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(WorkFlowEntity__uget_logUtil((this)), jgetf_FAILURE(WorkFlowEntity__uget_commonStrings((this))), (this), WorkFlowEntity__uget_METHOD_UPDATE((this)), (l_e))
                 IF (jexc <> 0) THEN
                     WorkFlowEntity__m_update_1__pO__xHashMap = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                WorkFlowEntity__m_update_1__pO__xHashMap = 0
+                EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
@@ -382,7 +407,7 @@ FUNCTION WorkFlowEntity__m_createTableStatement_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION WorkFlowEntity__m_createTable_0&& (this AS _INTEGER64)
-        WorkFlowEntity__m_createTable_0 = AbSqlBean__m_createTable_1__hO((this), jm_createTableStatement_0((this)))
+        WorkFlowEntity__m_createTable_0 = AbSqlBean__m_createTable_1__hS((this), jm_createTableStatement_0((this)))
         EXIT FUNCTION
     WorkFlowEntity__m_createTable_0 = 0
     EXIT FUNCTION

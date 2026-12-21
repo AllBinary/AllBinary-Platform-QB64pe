@@ -162,21 +162,21 @@ FUNCTION AbeClassLoader__m_loadClass_2__pSZ&& (this AS _INTEGER64, p_name AS _IN
                 IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_ClassNotFoundException)))) THEN
                     l_e = jexc
                     jexc = 0
-                    jdis = jm_add_1__hU((l_logBuffer), LogFactory__s_getInstance_4__hSOSU(jr_concat(jr_concat(jr_concat(jr_str("Failed to Load Class: "), (l_name)), jr_str(CHR$(10) + "with: ")), (l_loadedWith)), (this), AbeClassLoader__uget_LOAD_CLASS((this)), (l_e)))
+                    jdis = jm_add_1__hU__xLog((l_logBuffer), LogFactory__s_getInstance_4__hSOSU(jr_concat(jr_concat(jr_concat(jr_str("Failed to Load Class: "), (l_name)), jr_str(CHR$(10) + "with: ")), (l_loadedWith)), (this), AbeClassLoader__uget_LOAD_CLASS((this)), (l_e)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
                 ELSEIF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
                     l_e = jexc
                     jexc = 0
-                    jdis = jm_add_1__hU((l_logBuffer), LogFactory__s_getInstance_4__hSOSU(jr_concat(jr_concat(jr_concat(jr_str("Failed to Load Class: "), (l_name)), jr_str(CHR$(10) + "with: ")), (l_loadedWith)), (this), AbeClassLoader__uget_LOAD_CLASS((this)), (l_e)))
+                    jdis = jm_add_1__hU__xLog((l_logBuffer), LogFactory__s_getInstance_4__hSOSU(jr_concat(jr_concat(jr_concat(jr_str("Failed to Load Class: "), (l_name)), jr_str(CHR$(10) + "with: ")), (l_loadedWith)), (this), AbeClassLoader__uget_LOAD_CLASS((this)), (l_e)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
                 ELSEIF ((jexc <> 0) _ANDALSO (jr_catch((jcid_NoClassDefFoundError)))) THEN
                     l_e = jexc
                     jexc = 0
-                    jdis = jm_add_1__hU((l_logBuffer), LogFactory__s_getInstanceF_3__hSOS(jr_concat(jr_concat(jr_concat(jr_str("NoClassDefFoundError Failed Loaded Class: "), (l_name)), jr_str(CHR$(10) + "with: ")), (l_loadedWith)), (this), AbeClassLoader__uget_LOAD_CLASS((this))))
+                    jdis = jm_add_1__hU__xLog((l_logBuffer), LogFactory__s_getInstanceF_3__hSOS(jr_concat(jr_concat(jr_concat(jr_str("NoClassDefFoundError Failed Loaded Class: "), (l_name)), jr_str(CHR$(10) + "with: ")), (l_loadedWith)), (this), AbeClassLoader__uget_LOAD_CLASS((this))))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -194,7 +194,7 @@ FUNCTION AbeClassLoader__m_loadClass_2__pSZ&& (this AS _INTEGER64, p_name AS _IN
                         EXIT DO
                     END IF
                 END IF
-                l_myClass = AbeClassLoader__u_defineClass_4__hSAII__xString_byteA_int_int((this), (l_name), (l_classBytes), 0, jr_alen((l_classBytes)))
+                jdis = jasg(l_myClass, AbeClassLoader__u_defineClass_4__hSAII__xString_byteA_int_int((this), (l_name), (l_classBytes), 0, jr_alen((l_classBytes))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -209,7 +209,7 @@ FUNCTION AbeClassLoader__m_loadClass_2__pSZ&& (this AS _INTEGER64, p_name AS _IN
                     EXIT DO
                 END IF
             ELSE
-                jdis = jm_add_1__hU((l_logBuffer), LogFactory__s_getInstanceF_3__hSOS(jr_concat(jr_concat(jr_concat(jr_str("Already Loaded: "), (l_name)), jr_str(CHR$(10) + "with: ")), (l_loadedWith)), (this), AbeClassLoader__uget_LOAD_CLASS((this))))
+                jdis = jm_add_1__hU__xLog((l_logBuffer), LogFactory__s_getInstanceF_3__hSOS(jr_concat(jr_concat(jr_concat(jr_str("Already Loaded: "), (l_name)), jr_str(CHR$(10) + "with: ")), (l_loadedWith)), (this), AbeClassLoader__uget_LOAD_CLASS((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -225,7 +225,7 @@ FUNCTION AbeClassLoader__m_loadClass_2__pSZ&& (this AS _INTEGER64, p_name AS _IN
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_logAll_0((l_logBuffer))
                 IF (jexc <> 0) THEN
                     AbeClassLoader__m_loadClass_2__pSZ = 0
@@ -236,6 +236,9 @@ FUNCTION AbeClassLoader__m_loadClass_2__pSZ&& (this AS _INTEGER64, p_name AS _IN
                     AbeClassLoader__m_loadClass_2__pSZ = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                AbeClassLoader__m_loadClass_2__pSZ = 0
+                EXIT FUNCTION
             END IF
             AbeClassLoader__m_loadClass_2__pSZ = 0
             EXIT FUNCTION
@@ -262,11 +265,11 @@ FUNCTION AbeClassLoader__m_loadClassBytesFromFile_1__pS&& (this AS _INTEGER64, p
             EXIT FUNCTION
         END IF
         DO
-            l_cname = jr_concat(jr_concat(AbeClassLoader__sget_PATH, String__m_replaceChar_2((l_name), 46, jgetf_SEPARATORCHAR(AbPathData__s_getInstance_0))), AbeClassLoader__uget_ENCRYPTED_EXTENSION((this)))
+            jdis = jasg(l_cname, jr_concat(jr_concat(AbeClassLoader__sget_PATH, String__m_replaceChar_2((l_name), 46, jgetf_SEPARATORCHAR(AbPathData__s_getInstance_0))), AbeClassLoader__uget_ENCRYPTED_EXTENSION((this))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_in = FileInputStream__new_1((l_cname))
+            jdis = jasg(l_in, FileInputStream__new_1((l_cname)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -281,12 +284,15 @@ FUNCTION AbeClassLoader__m_loadClassBytesFromFile_1__pS&& (this AS _INTEGER64, p
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_IOException)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSSSU(AbeClassLoader__uget_logUtil((this)), jr_concat(jr_concat(jr_concat(jr_str("(Before LogBuffer Output) Failure loading Encrypted: "), (l_name)), jr_str(" File: ")), (l_cname)), jr_str("AbeClassLoader"), jr_str("loadClassBytes"), (l_e))
                 IF (jexc <> 0) THEN
                     AbeClassLoader__m_loadClassBytesFromFile_1__pS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                AbeClassLoader__m_loadClassBytesFromFile_1__pS = 0
+                EXIT FUNCTION
             END IF
             jdis = jm_close_1__hO__xFileInputStream(StreamUtil__s_getInstance_0, (l_in))
             IF (jexc <> 0) THEN
@@ -297,23 +303,29 @@ FUNCTION AbeClassLoader__m_loadClassBytesFromFile_1__pS&& (this AS _INTEGER64, p
             l_e = jexc
             jexc = 0
             l_loadedWith = jr_str("loadClassBytes")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(AbeClassLoader__uget_logUtil((this)), jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_str("(Before LogBuffer Output) Failed to Loaded Class: "), (l_name)), jr_str(" File: ")), (l_cname)), jr_str(CHR$(10) + "with: ")), (l_loadedWith)), (this), jr_str("loadClassBytes"), (l_e))
                 IF (jexc <> 0) THEN
                     AbeClassLoader__m_loadClassBytesFromFile_1__pS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                AbeClassLoader__m_loadClassBytesFromFile_1__pS = 0
+                EXIT FUNCTION
             END IF
         ELSEIF ((jexc <> 0) _ANDALSO (jr_catch((jcid_NoClassDefFoundError)))) THEN
             l_e = jexc
             jexc = 0
             l_loadedWith = jr_str("loadClassBytes")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(AbeClassLoader__uget_logUtil((this)), jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_str("(Before LogBuffer Output) NoClassDefFoundError Failed Loaded Class: "), (l_name)), jr_str(" File: ")), (l_cname)), jr_str(CHR$(10) + "with: ")), (l_loadedWith)), (this), jr_str("loadClassBytes"))
                 IF (jexc <> 0) THEN
                     AbeClassLoader__m_loadClassBytesFromFile_1__pS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                AbeClassLoader__m_loadClassBytesFromFile_1__pS = 0
+                EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
@@ -357,29 +369,35 @@ FUNCTION AbeClassLoader__m_oldLoadClass_2__pSZ&& (this AS _INTEGER64, p_name AS 
                 IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_ClassNotFoundException)))) THEN
                     l_e = jexc
                     jexc = 0
-                    IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_LOADER(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                    IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_LOADER(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                         jdis = jm_putF_3__hSOS(AbeClassLoader__uget_logUtil((this)), jr_concat(jr_concat(jr_concat(jr_str("Failed Loaded Class: "), (l_name)), jr_str(" with: ")), (l_loadedWith)), (this), AbeClassLoader__uget_LOAD_CLASS((this)))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     END IF
                 ELSEIF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
                     l_e = jexc
                     jexc = 0
-                    IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_LOADER(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                    IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_LOADER(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                         jdis = jm_putF_3__hSOS(AbeClassLoader__uget_logUtil((this)), jr_concat(jr_concat(jr_concat(jr_str("Failed Loaded Class: "), (l_name)), jr_str(" with: ")), (l_loadedWith)), (this), AbeClassLoader__uget_LOAD_CLASS((this)))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     END IF
                 ELSEIF ((jexc <> 0) _ANDALSO (jr_catch((jcid_NoClassDefFoundError)))) THEN
                     l_e = jexc
                     jexc = 0
-                    IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_LOADER(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                    IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_LOADER(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                         jdis = jm_putF_3__hSOS(AbeClassLoader__uget_logUtil((this)), jr_concat(jr_concat(jr_concat(jr_str("Failed Loaded Class: "), (l_name)), jr_str(" with: ")), (l_loadedWith)), (this), AbeClassLoader__uget_LOAD_CLASS((this)))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     END IF
                 END IF
                 IF (jexc <> 0) THEN
@@ -396,7 +414,7 @@ FUNCTION AbeClassLoader__m_oldLoadClass_2__pSZ&& (this AS _INTEGER64, p_name AS 
                         EXIT DO
                     END IF
                 END IF
-                l_myClass = AbeClassLoader__u_defineClass_4__hSAII__xString_byteA_int_int((this), (l_name), (l_classBytes), 0, jr_alen((l_classBytes)))
+                jdis = jasg(l_myClass, AbeClassLoader__u_defineClass_4__hSAII__xString_byteA_int_int((this), (l_name), (l_classBytes), 0, jr_alen((l_classBytes))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -411,11 +429,13 @@ FUNCTION AbeClassLoader__m_oldLoadClass_2__pSZ&& (this AS _INTEGER64, p_name AS 
                     EXIT DO
                 END IF
             ELSE
-                IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_LOADER(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_LOADER(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_putF_3__hSOS(AbeClassLoader__uget_logUtil((this)), jr_concat(jr_concat(jr_concat(jr_str("Already Loaded: "), (l_name)), jr_str(" with: ")), (l_loadedWith)), (this), AbeClassLoader__uget_LOAD_CLASS((this)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
             END IF
             jdis = AbeClassLoader__u_resolveClass_1__hO__xClass((this), (l_myClass))
@@ -429,12 +449,15 @@ FUNCTION AbeClassLoader__m_oldLoadClass_2__pSZ&& (this AS _INTEGER64, p_name AS 
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSSSU(AbeClassLoader__uget_logUtil((this)), jr_concat(jr_str("Failure loading: "), (l_name)), jr_str("AbeClassLoader"), AbeClassLoader__uget_LOAD_CLASS((this)), (l_e))
                 IF (jexc <> 0) THEN
                     AbeClassLoader__m_oldLoadClass_2__pSZ = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                AbeClassLoader__m_oldLoadClass_2__pSZ = 0
+                EXIT FUNCTION
             END IF
             AbeClassLoader__m_oldLoadClass_2__pSZ = 0
             EXIT FUNCTION

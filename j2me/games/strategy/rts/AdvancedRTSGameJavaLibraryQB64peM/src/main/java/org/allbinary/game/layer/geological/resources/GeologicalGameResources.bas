@@ -45,12 +45,15 @@ FUNCTION GeologicalGameResources__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION GeologicalGameResources__s_getInstance_0&&
     jdis = GeologicalGameResources__clinit
-        IF (GeologicalGameResources__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+        IF ((GeologicalGameResources__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             jdis = GeologicalGameResources__sset_instance(GeologicalGameResources__new_0)
             IF (jexc <> 0) THEN
                 GeologicalGameResources__s_getInstance_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            GeologicalGameResources__s_getInstance_0 = 0
+            EXIT FUNCTION
         END IF
         GeologicalGameResources__s_getInstance_0 = GeologicalGameResources__sget_instance
         EXIT FUNCTION
@@ -112,8 +115,11 @@ FUNCTION GeologicalGameResources__m_append_2__pSS&& (this AS _INTEGER64, p_ROOT 
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GeologicalGameResources__m_getString_0&& (this AS _INTEGER64)
-        IF (AndroidUtil__s_isAndroid_0 <> 0) THEN
+        IF ((AndroidUtil__s_isAndroid_0 <> 0) _ANDALSO (jexc = 0)) THEN
             GeologicalGameResources__m_getString_0 = jm_getStringForFeature_1__hU(GameGraphicsResourceUtil__s_getInstance_0, jgetf_SPRITE_QUARTER_ROTATION_GRAPHICS(GraphicsFeatureFactory__s_getInstance_0))
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            GeologicalGameResources__m_getString_0 = 0
             EXIT FUNCTION
         ELSE
             GeologicalGameResources__m_getString_0 = BasicGameResources__m_getString_0((this))

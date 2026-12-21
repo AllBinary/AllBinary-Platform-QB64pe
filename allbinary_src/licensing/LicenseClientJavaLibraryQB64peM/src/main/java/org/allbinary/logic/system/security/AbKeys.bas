@@ -89,11 +89,16 @@ FUNCTION AbKeys__m_getKey_2__pOS__xAbeClientInformationInterface_String&& (this 
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF ((((jm_compareTo_1__hS((l_keyName), jr_str("DirectX 8")) = 0) _ORELSE (jm_compareTo_1__hS((l_keyName), jr_str("DirectX")) = 0)) _ORELSE (jm_compareTo_1__hS((l_keyName), jr_str("Low Level")) = 0)) _ORELSE (jm_compareTo_1__hS((l_keyName), jr_str("System Drivers")) = 0)) THEN
+            IF (((((jm_compareTo_1__hS((l_keyName), jr_str("DirectX 8")) = 0) _ORELSE (jm_compareTo_1__hS((l_keyName), jr_str("DirectX")) = 0)) _ORELSE (jm_compareTo_1__hS((l_keyName), jr_str("Low Level")) = 0)) _ORELSE (jm_compareTo_1__hS((l_keyName), jr_str("System Drivers")) = 0)) _ANDALSO (jexc = 0)) THEN
                 AbKeys__m_getKey_2__pOS__xAbeClientInformationInterface_String = jr_str("Temp For Input Library")
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             AbKeys__m_getKey_2__pOS__xAbeClientInformationInterface_String = jm_getKey_1__hS(jm_getLicenseInstance_1__hO__xAbeClientInformationInterface(AbeLicenseInterfaceFactory__s_getInstance_0, (l_abeClientInformation)), (l_keyName))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP

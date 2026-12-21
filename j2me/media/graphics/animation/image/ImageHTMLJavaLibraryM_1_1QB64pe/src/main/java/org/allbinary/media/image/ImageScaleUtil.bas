@@ -112,7 +112,15 @@ FUNCTION ImageScaleUtil__m_createImage3_8__pOODDDDZZ__xImageCache_Image_float_fl
     l_cached = p_cached
     l_mutable = p_mutable
         l_scaleX = jd2f(jd((jf((l_scaleNominatorX)) / jf((l_scaleDenominatorX)))))
+        IF (jexc <> 0) THEN
+            ImageScaleUtil__m_createImage3_8__pOODDDDZZ__xImageCache_Image_float_float_float_float_boolean_boolean = 0
+            EXIT FUNCTION
+        END IF
         l_scaleY = jd2f(jd((jf((l_scaleNominatorY)) / jf((l_scaleDenominatorY)))))
+        IF (jexc <> 0) THEN
+            ImageScaleUtil__m_createImage3_8__pOODDDDZZ__xImageCache_Image_float_float_float_float_boolean_boolean = 0
+            EXIT FUNCTION
+        END IF
         ImageScaleUtil__m_createImage3_8__pOODDDDZZ__xImageCache_Image_float_float_float_float_boolean_boolean = jm_createImage_5__hOODDZ__xImageCache_Image_float_float_boolean((this), (l_imageCache), (l_originalImage), (l_scaleX), (l_scaleY), (l_cached))
         EXIT FUNCTION
     ImageScaleUtil__m_createImage3_8__pOODDDDZZ__xImageCache_Image_float_float_float_float_boolean_boolean = 0
@@ -152,15 +160,18 @@ FUNCTION ImageScaleUtil__m_createImageInternal_3__pODD__xImage_float_float&& (th
             ImageScaleUtil__m_createImageInternal_3__pODD__xImage_float_float = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isMutable_0((l_image)) <> 0) THEN
+        IF ((jm_isMutable_0((l_image)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_originalPlayNImage = 0
-            IF (jm_isMutable_0((l_originalImage)) <> 0) THEN
+            IF ((jm_isMutable_0((l_originalImage)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_originalHTMLImage = l_originalImage
                 l_originalPlayNImage = jm_getImage_0((l_originalHTMLImage))
                 IF (jexc <> 0) THEN
                     ImageScaleUtil__m_createImageInternal_3__pODD__xImage_float_float = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                ImageScaleUtil__m_createImageInternal_3__pODD__xImage_float_float = 0
+                EXIT FUNCTION
             ELSE
                 l_originalHTMLImage = l_originalImage
                 l_originalPlayNImage = jm_getImage_0((l_originalHTMLImage))
@@ -186,6 +197,9 @@ FUNCTION ImageScaleUtil__m_createImageInternal_3__pODD__xImage_float_float&& (th
                 EXIT FUNCTION
             END IF
             ImageScaleUtil__m_createImageInternal_3__pODD__xImage_float_float = l_image
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            ImageScaleUtil__m_createImageInternal_3__pODD__xImage_float_float = 0
             EXIT FUNCTION
         ELSE
             jdis = jthrow(Exception__new_1(jr_str("Not Mutable")))

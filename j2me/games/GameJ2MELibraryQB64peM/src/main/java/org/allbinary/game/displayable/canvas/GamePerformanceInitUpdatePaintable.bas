@@ -137,6 +137,10 @@ FUNCTION GamePerformanceInitUpdatePaintable__m_paint_1__pO__xGraphics&& (this AS
         l_size2 = 0
         l_size3 = 0
         l_size = ji((jr_alen(GamePerformanceInitUpdatePaintable__uget_baseRefreshHelperCharArray((this))) - 2))
+        IF (jexc <> 0) THEN
+            GamePerformanceInitUpdatePaintable__m_paint_1__pO__xGraphics = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = l_size
             jfirst_N71240 = -1
@@ -157,7 +161,13 @@ FUNCTION GamePerformanceInitUpdatePaintable__m_paint_1__pO__xGraphics&& (this AS
                 EXIT DO
             END IF
             l_size2 = jr_alen((l_charArray))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             l_size3 = jr_alen((l_charArray2))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             jdis = jm_drawChars_6__hAIIIII__xcharA_int_int_int_int_int((l_graphics), (l_charArray), 0, (l_size2), 0, jr_aget(GamePerformanceInitUpdatePaintable__uget_yArray((this)), (l_index)), 0)
             IF (jexc <> 0) THEN
                 EXIT DO

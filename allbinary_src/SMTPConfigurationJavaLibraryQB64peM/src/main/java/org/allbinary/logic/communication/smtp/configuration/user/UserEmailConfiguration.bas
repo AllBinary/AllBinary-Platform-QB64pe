@@ -48,12 +48,15 @@ FUNCTION UserEmailConfiguration__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = UserEmailConfiguration__initFields((this))
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(UserEmailConfiguration__uget_logUtil((this)), jgetf_CONSTRUCTOR(UserEmailConfiguration__uget_commonStrings((this))), (this), jgetf_CONSTRUCTOR(UserEmailConfiguration__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
                 UserEmailConfiguration__init_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            UserEmailConfiguration__init_0 = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_setUserEmailEventsConfigurationInterface_1__hO__xUserEmailEventsConfiguration((this), UserEmailEventsConfiguration__new_0)
         IF (jexc <> 0) THEN
@@ -84,12 +87,15 @@ FUNCTION UserEmailConfiguration__init_1&& (this AS _INTEGER64, p_hashMap AS _INT
         EXIT FUNCTION
     END IF
     jdis = UserEmailConfiguration__initFields((this))
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(UserEmailConfiguration__uget_logUtil((this)), jgetf_CONSTRUCTOR(UserEmailConfiguration__uget_commonStrings((this))), (this), jgetf_CONSTRUCTOR(UserEmailConfiguration__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
                 UserEmailConfiguration__init_1 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            UserEmailConfiguration__init_1 = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_setUserEmailEventsConfigurationInterface_1__hO__xUserEmailEventsConfiguration((this), UserEmailEventsConfiguration__new_1((l_hashMap)))
         IF (jexc <> 0) THEN

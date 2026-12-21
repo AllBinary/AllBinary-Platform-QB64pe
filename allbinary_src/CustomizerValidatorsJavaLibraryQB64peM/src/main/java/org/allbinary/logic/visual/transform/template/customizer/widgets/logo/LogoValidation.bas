@@ -147,7 +147,7 @@ FUNCTION LogoValidation__m_getFormData_1__pO__xHashMap&& (this AS _INTEGER64, p_
                 EXIT FUNCTION
             END IF
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_stringBuffer = StringMaker__new_0
             IF (jexc <> 0) THEN
                 LogoValidation__m_getFormData_1__pO__xHashMap = 0
@@ -178,6 +178,9 @@ FUNCTION LogoValidation__m_getFormData_1__pO__xHashMap&& (this AS _INTEGER64, p_
                 LogoValidation__m_getFormData_1__pO__xHashMap = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            LogoValidation__m_getFormData_1__pO__xHashMap = 0
+            EXIT FUNCTION
         END IF
     LogoValidation__m_getFormData_1__pO__xHashMap = 0
     EXIT FUNCTION
@@ -192,53 +195,69 @@ FUNCTION LogoValidation__m_isValid_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(LogoValidation__uget_logUtil((this)), jr_str("LogoValidation"), (this), jgetf_IS_VALID(LogoValidation__uget_commonStrings((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (jnot(jm_isValidRequired_3__hSII(StringValidationUtil__s_getInstance_0, jm_toString_0(LogoValidation__uget_logoAbPath((this))), 0, 512)) <> 0) THEN
-                IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jnot(jm_isValidRequired_3__hSII(StringValidationUtil__s_getInstance_0, jm_toString_0(LogoValidation__uget_logoAbPath((this))), 0, 512)) <> 0) _ANDALSO (jexc = 0)) THEN
+                IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_putF_3__hSOS(LogoValidation__uget_logUtil((this)), jr_concat(jr_str("logoPath is invalid: "), jm_toString_0(LogoValidation__uget_logoAbPath((this)))), (this), jgetf_IS_VALID(LogoValidation__uget_commonStrings((this))))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 LogoValidation__m_isValid_0 = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (jnot(jm_isValidRequired_3__hSII(StringValidationUtil__s_getInstance_0, LogoValidation__uget_logoFile((this)), jgetf_MINLEN((l_fileData)), jgetf_MAXLEN((l_fileData)))) <> 0) THEN
-                IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jnot(jm_isValidRequired_3__hSII(StringValidationUtil__s_getInstance_0, LogoValidation__uget_logoFile((this)), jgetf_MINLEN((l_fileData)), jgetf_MAXLEN((l_fileData)))) <> 0) _ANDALSO (jexc = 0)) THEN
+                IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_putF_3__hSOS(LogoValidation__uget_logUtil((this)), jr_concat(jr_str("logoFile is invalid: "), LogoValidation__uget_logoFile((this))), (this), jgetf_IS_VALID(LogoValidation__uget_commonStrings((this))))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 LogoValidation__m_isValid_0 = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             IF (LogoValidation__uget_isFile((this)) <> 0) THEN
                 IF (LogoValidation__uget_logoFileItem((this)) = 0) THEN
                     LogoValidation__m_isValid_0 = 0
                     EXIT FUNCTION
                 END IF
-                IF ((jm_getSize_0(LogoValidation__uget_logoFileItem((this))) > jgetf_MAXIMAGEFILESIZE((l_fileData))) _ORELSE (jm_getSize_0(LogoValidation__uget_logoFileItem((this))) < jgetf_MINIMAGEFILESIZE((l_fileData)))) THEN
-                    IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                IF (((jm_getSize_0(LogoValidation__uget_logoFileItem((this))) > jgetf_MAXIMAGEFILESIZE((l_fileData))) _ORELSE (jm_getSize_0(LogoValidation__uget_logoFileItem((this))) < jgetf_MINIMAGEFILESIZE((l_fileData)))) _ANDALSO (jexc = 0)) THEN
+                    IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                         jdis = jm_putF_3__hSOS(LogoValidation__uget_logUtil((this)), jr_concat(jr_concat(jr_concat(jr_str("Image File Is Not The Right Size. "), jr_strOfLong(jgetf_MINIMAGEFILESIZE((l_fileData)))), jr_str("< > ")), jr_strOfLong(jgetf_MAXIMAGEFILESIZE((l_fileData)))), (this), jgetf_IS_VALID(LogoValidation__uget_commonStrings((this))))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     END IF
                     LogoValidation__m_isValid_0 = 0
                     EXIT FUNCTION
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(LogoValidation__uget_logUtil((this)), jr_concat(jr_str("Logo Validation: "), jr_strOf((l_valid))), (this), jgetf_IS_VALID(LogoValidation__uget_commonStrings((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LogoValidation__m_isValid_0 = l_valid
             EXIT FUNCTION
@@ -247,12 +266,15 @@ FUNCTION LogoValidation__m_isValid_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(LogoValidation__uget_logUtil((this)), jr_str("Failed to validate form"), (this), jgetf_IS_VALID(LogoValidation__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     LogoValidation__m_isValid_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                LogoValidation__m_isValid_0 = 0
+                EXIT FUNCTION
             END IF
             LogoValidation__m_isValid_0 = 0
             EXIT FUNCTION
@@ -277,18 +299,24 @@ FUNCTION LogoValidation__m_validationInfo_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             LogoValidation__m_validationInfo_0 = jm_toString_0((l_stringBuffer))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(LogoValidation__uget_logUtil((this)), jr_str("Failed to generate validation error info"), (this), jr_str("validationInfo()"), (l_e))
                 IF (jexc <> 0) THEN
                     LogoValidation__m_validationInfo_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                LogoValidation__m_validationInfo_0 = 0
+                EXIT FUNCTION
             END IF
             LogoValidation__m_validationInfo_0 = jr_str("Error Validating Form")
             EXIT FUNCTION
@@ -376,7 +404,7 @@ FUNCTION LogoValidation__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_d
 END FUNCTION
 FUNCTION LogoValidation__m_processLogoFile_0&& (this AS _INTEGER64)
     DIM l_stringBuffer AS _INTEGER64
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_stringBuffer = StringMaker__new_0
             IF (jexc <> 0) THEN
                 LogoValidation__m_processLogoFile_0 = 0
@@ -402,6 +430,9 @@ FUNCTION LogoValidation__m_processLogoFile_0&& (this AS _INTEGER64)
                 LogoValidation__m_processLogoFile_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            LogoValidation__m_processLogoFile_0 = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_saveFiles_1__hO(LogoImageFileUtil__new_2(LogoValidation__uget_logoAbPath((this)), LogoValidation__uget_logoFile((this))), LogoValidation__uget_logoFileItem((this)))
         IF (jexc <> 0) THEN

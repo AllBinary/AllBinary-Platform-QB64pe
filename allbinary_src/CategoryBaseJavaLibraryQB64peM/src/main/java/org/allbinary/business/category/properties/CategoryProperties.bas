@@ -165,7 +165,7 @@ FUNCTION CategoryProperties__m_getPath_1__pO__xCategoryHierarchyInterface&& (thi
     DIM l_depthIndex AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N73755 AS _INTEGER64
+    DIM jfirst_N73769 AS _INTEGER64
     l_categoryHierarchyInterface = p_categoryHierarchyInterface
         l_abPathData = AbPathData__s_getInstance_0
         IF (jexc <> 0) THEN
@@ -187,28 +187,34 @@ FUNCTION CategoryProperties__m_getPath_1__pO__xCategoryHierarchyInterface&& (thi
             CategoryProperties__m_getPath_1__pO__xCategoryHierarchyInterface = 0
             EXIT FUNCTION
         END IF
-        IF (this <> jm_getProperties_0((l_nextParentCategoryInterface))) THEN
+        IF ((this <> jm_getProperties_0((l_nextParentCategoryInterface))) _ANDALSO (jexc = 0)) THEN
             l_depthIndex = 0
             DO WHILE (l_nextParentCategoryInterface <> 0)
-                IF (jm_isRealRoot_0(jm_getProperties_0((l_nextParentCategoryInterface))) <> 0) THEN
+                IF ((jm_isRealRoot_0(jm_getProperties_0((l_nextParentCategoryInterface))) <> 0) _ANDALSO (jexc = 0)) THEN
+                    EXIT DO
+                ELSEIF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_isRoot_0(jm_getProperties_0((l_nextParentCategoryInterface))) <> 0) THEN
+                IF ((jm_isRoot_0(jm_getProperties_0((l_nextParentCategoryInterface))) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_addAt_2__hIS((l_list), 0, jm_toString_0(jm_getPath_0((l_nextParentCategoryInterface))))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 ELSE
                     jdis = jm_delete_2__hII((l_pathStringBuffer), 0, jm_length_0((l_pathStringBuffer)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_addAt_2__hIS((l_list), 0, jm_toString_0(jm_append_1__hU(jm_append_1__hS((l_pathStringBuffer), jgetf_SEPARATOR((l_abPathData))), jm_getValue_0(jm_getProperties_0((l_nextParentCategoryInterface))))))
+                    jdis = jm_addAt_2__hIS((l_list), 0, jm_toString_0(jm_append_1__hS(jm_append_1__hS((l_pathStringBuffer), jgetf_SEPARATOR((l_abPathData))), jm_getValue_0(jm_getProperties_0((l_nextParentCategoryInterface))))))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
                 END IF
-                IF (l_nextParentCategoryInterface = jm_getParent_0(jm_getHierarchy_0((l_nextParentCategoryInterface)))) THEN
+                IF ((l_nextParentCategoryInterface = jm_getParent_0(jm_getHierarchy_0((l_nextParentCategoryInterface)))) _ANDALSO (jexc = 0)) THEN
+                    EXIT DO
+                ELSEIF (jexc <> 0) THEN
                     EXIT DO
                 END IF
                 l_nextParentCategoryInterface = jm_getParent_0(jm_getHierarchy_0((l_nextParentCategoryInterface)))
@@ -227,13 +233,16 @@ FUNCTION CategoryProperties__m_getPath_1__pO__xCategoryHierarchyInterface&& (thi
                 CategoryProperties__m_getPath_1__pO__xCategoryHierarchyInterface = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            CategoryProperties__m_getPath_1__pO__xCategoryHierarchyInterface = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_delete_2__hII((l_pathStringBuffer), 0, jm_length_0((l_pathStringBuffer)))
         IF (jexc <> 0) THEN
             CategoryProperties__m_getPath_1__pO__xCategoryHierarchyInterface = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_append_1(jm_append_1__hS((l_pathStringBuffer), jgetf_SEPARATOR((l_abPathData))), jr_strOf(jm_getValue_0((this))))
+        jdis = jm_append_1__hS(jm_append_1__hS((l_pathStringBuffer), jgetf_SEPARATOR((l_abPathData))), jm_getValue_0((this)))
         IF (jexc <> 0) THEN
             CategoryProperties__m_getPath_1__pO__xCategoryHierarchyInterface = 0
             EXIT FUNCTION
@@ -245,16 +254,16 @@ FUNCTION CategoryProperties__m_getPath_1__pO__xCategoryHierarchyInterface&& (thi
         END IF
         
             l_index = 0
-            jfirst_N73755 = -1
+            jfirst_N73769 = -1
             DO
-                IF (NOT jfirst_N73755) THEN
+                IF (NOT jfirst_N73769) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N73755 = 0
+                jfirst_N73769 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
-            jdis = jm_append_1((l_pathStringBuffer), jr_strOf(jm_get_1__hI((l_list), (l_index))))
+            jdis = jm_append_1__hO__xString((l_pathStringBuffer), jm_get_1__hI((l_list), (l_index)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -268,12 +277,15 @@ FUNCTION CategoryProperties__m_getPath_1__pO__xCategoryHierarchyInterface&& (thi
             CategoryProperties__m_getPath_1__pO__xCategoryHierarchyInterface = 0
             EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(CategoryProperties__uget_logUtil((this)), jr_concat(jr_str("path = "), jm_toString_0((l_pathStringBuffer))), (this), jr_str("getPath"))
             IF (jexc <> 0) THEN
                 CategoryProperties__m_getPath_1__pO__xCategoryHierarchyInterface = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            CategoryProperties__m_getPath_1__pO__xCategoryHierarchyInterface = 0
+            EXIT FUNCTION
         END IF
         CategoryProperties__m_getPath_1__pO__xCategoryHierarchyInterface = AbPath__new_2(jm_toString_0((l_pathStringBuffer)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
         EXIT FUNCTION
@@ -281,7 +293,7 @@ FUNCTION CategoryProperties__m_getPath_1__pO__xCategoryHierarchyInterface&& (thi
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CategoryProperties__m_getFileName_0&& (this AS _INTEGER64)
-        CategoryProperties__m_getFileName_0 = jr_concat(jr_concat(jr_strOf(jm_getValue_0((this))), jgetf_EXTENSION_SEP(AbPathData__s_getInstance_0)), jgetf_UNCRYPTED_EXTENSION(CategoryData__s_getInstance_0))
+        CategoryProperties__m_getFileName_0 = jr_concat(jr_concat(jm_getValue_0((this)), jgetf_EXTENSION_SEP(AbPathData__s_getInstance_0)), jgetf_UNCRYPTED_EXTENSION(CategoryData__s_getInstance_0))
         EXIT FUNCTION
     CategoryProperties__m_getFileName_0 = 0
     EXIT FUNCTION
@@ -305,8 +317,11 @@ END FUNCTION
 FUNCTION CategoryProperties__m_isValid_0&& (this AS _INTEGER64)
     DIM l_returnBoolean AS _INTEGER64
         l_returnBoolean = 0
-        IF (jm_isValidRequired_3__hSII(StringValidationUtil__s_getInstance_0, CategoryProperties__uget_category((this)), 1, AbSqlData__sget_MAXSTRING) <> 0) THEN
+        IF ((jm_isValidRequired_3__hSII(StringValidationUtil__s_getInstance_0, CategoryProperties__uget_category((this)), 1, AbSqlData__sget_MAXSTRING) <> 0) _ANDALSO (jexc = 0)) THEN
             l_returnBoolean = 1
+        ELSEIF (jexc <> 0) THEN
+            CategoryProperties__m_isValid_0 = 0
+            EXIT FUNCTION
         END IF
         CategoryProperties__m_isValid_0 = l_returnBoolean
         EXIT FUNCTION

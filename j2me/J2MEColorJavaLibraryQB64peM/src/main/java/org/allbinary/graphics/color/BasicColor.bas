@@ -57,12 +57,18 @@ FUNCTION BasicColor__init_3&& (this AS _INTEGER64, p_alphaValue AS _INTEGER64, p
             BasicColor__init_3 = 0
             EXIT FUNCTION
         END IF
-        IF (jgetf_isAlpha((l_basicColorUtil)) <> 0) THEN
-            IF (jgetf_ffOpaque((l_basicColorUtil)) <> 0) THEN
+        IF ((jgetf_isAlpha((l_basicColorUtil)) <> 0) _ANDALSO (jexc = 0)) THEN
+            IF ((jgetf_ffOpaque((l_basicColorUtil)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_tempValue = (l_alphaValue OR l_value)
+            ELSEIF (jexc <> 0) THEN
+                BasicColor__init_3 = 0
+                EXIT FUNCTION
             ELSE
                 l_tempValue = (&H00000000&& OR l_value)
             END IF
+        ELSEIF (jexc <> 0) THEN
+            BasicColor__init_3 = 0
+            EXIT FUNCTION
         ELSE
             l_tempValue = l_value
         END IF

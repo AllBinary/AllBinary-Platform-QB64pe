@@ -98,7 +98,10 @@ FUNCTION MultipleScrollSelectionHorizontalForm__init_6&& (this AS _INTEGER64, p_
             EXIT FUNCTION
         END IF
         jdis = MultipleScrollSelectionHorizontalForm__initFields((this))
-        IF ((J2MEUtil__s_isJ2ME_0 <> 0) _ORELSE (J2MEUtil__s_isHTML_0 <> 0)) THEN
+        IF (((J2MEUtil__s_isJ2ME_0 <> 0) _ORELSE (J2MEUtil__s_isHTML_0 <> 0)) _ANDALSO (jexc = 0)) THEN
+        ELSEIF (jexc <> 0) THEN
+            MultipleScrollSelectionHorizontalForm__init_6 = 0
+            EXIT FUNCTION
         ELSE
             jdis = MultipleScrollSelectionHorizontalForm__uset_rectPaintable((this), MultipleScrollSelectionFormRectPaintable__new_1((this)))
             IF (jexc <> 0) THEN
@@ -129,7 +132,7 @@ FUNCTION MultipleScrollSelectionHorizontalForm__m_fillRect_1__pO__xGraphics&& (t
             MultipleScrollSelectionHorizontalForm__m_fillRect_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_fillRect_4__hUUII((l_graphics), MultipleScrollSelectionHorizontalForm__uget_x((this)), MultipleScrollSelectionHorizontalForm__uget_y((this)), jm_getWidth_0(MultipleScrollSelectionHorizontalForm__uget_rectangle((this))), jm_getHeight_0(MultipleScrollSelectionHorizontalForm__uget_rectangle((this))))
+        jdis = jm_fillRect_4__hIIII((l_graphics), MultipleScrollSelectionHorizontalForm__uget_x((this)), MultipleScrollSelectionHorizontalForm__uget_y((this)), jm_getWidth_0(MultipleScrollSelectionHorizontalForm__uget_rectangle((this))), jm_getHeight_0(MultipleScrollSelectionHorizontalForm__uget_rectangle((this))))
         IF (jexc <> 0) THEN
             MultipleScrollSelectionHorizontalForm__m_fillRect_1__pO__xGraphics = 0
             EXIT FUNCTION
@@ -153,19 +156,28 @@ FUNCTION MultipleScrollSelectionHorizontalForm__m_init_2__pOO__xRectangle_FormTy
             MultipleScrollSelectionHorizontalForm__m_init_2__pOO__xRectangle_FormType = 0
             EXIT FUNCTION
         END IF
-        IF (l_formType = jgetf_HORIZONTAL_FORM((l_formTypeFactory))) THEN
+        IF ((l_formType = jgetf_HORIZONTAL_FORM((l_formTypeFactory))) _ANDALSO (jexc = 0)) THEN
             jdis = MultipleScrollSelectionHorizontalForm__uset_multipleScrollSelectionHorizontalFormTypeItemIndexPaintable((this), MultipleScrollSelectionFormHorizontalPaintable__new_1((this)))
             IF (jexc <> 0) THEN
                 MultipleScrollSelectionHorizontalForm__m_init_2__pOO__xRectangle_FormType = 0
                 EXIT FUNCTION
             END IF
-        ELSEIF (l_formType = jgetf_VERTICAL_CENTER_FORM((l_formTypeFactory))) THEN
+        ELSEIF (jexc <> 0) THEN
+            MultipleScrollSelectionHorizontalForm__m_init_2__pOO__xRectangle_FormType = 0
+            EXIT FUNCTION
+        ELSEIF ((l_formType = jgetf_VERTICAL_CENTER_FORM((l_formTypeFactory))) _ANDALSO (jexc = 0)) THEN
             jdis = MultipleScrollSelectionHorizontalForm__uset_multipleScrollSelectionHorizontalFormTypeItemIndexPaintable((this), MultipleScrollSelectionFormVerticalPaintable__new_1((this)))
             IF (jexc <> 0) THEN
                 MultipleScrollSelectionHorizontalForm__m_init_2__pOO__xRectangle_FormType = 0
                 EXIT FUNCTION
             END IF
-        ELSEIF (l_formType = jgetf_NULL_FORM_TYPE((l_formTypeFactory))) THEN
+        ELSEIF (jexc <> 0) THEN
+            MultipleScrollSelectionHorizontalForm__m_init_2__pOO__xRectangle_FormType = 0
+            EXIT FUNCTION
+        ELSEIF ((l_formType = jgetf_NULL_FORM_TYPE((l_formTypeFactory))) _ANDALSO (jexc = 0)) THEN
+        ELSEIF (jexc <> 0) THEN
+            MultipleScrollSelectionHorizontalForm__m_init_2__pOO__xRectangle_FormType = 0
+            EXIT FUNCTION
         ELSE
             jdis = jthrow(Exception__new_1(jgetf_UNK((l_formTypeFactory))))
             IF (jexc <> 0) THEN
@@ -266,7 +278,7 @@ FUNCTION MultipleScrollSelectionHorizontalForm__m_paint_1__pO__xGraphics&& (this
     DIM l_dy AS _INTEGER64
     DIM l_item AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N77557 AS _INTEGER64
+    DIM jfirst_N77571 AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_graphics = p_graphics
         DO
@@ -288,27 +300,27 @@ FUNCTION MultipleScrollSelectionHorizontalForm__m_paint_1__pO__xGraphics&& (this
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_drawString_4__hUUUI((l_graphics), jm_getTitle_0((this)), MultipleScrollSelectionHorizontalForm__uget_x((this)), ji((MultipleScrollSelectionHorizontalForm__uget_y((this)) - MultipleScrollSelectionHorizontalForm__uget_fontHeight((this)))), 0)
+            jdis = jm_drawString_4__hSIII((l_graphics), jm_getTitle_0((this)), MultipleScrollSelectionHorizontalForm__uget_x((this)), ji((MultipleScrollSelectionHorizontalForm__uget_y((this)) - MultipleScrollSelectionHorizontalForm__uget_fontHeight((this)))), 0)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             l_item = 0
             
                 l_index = l_start
-                jfirst_N77557 = -1
+                jfirst_N77571 = -1
                 DO
-                    IF (NOT jfirst_N77557) THEN
+                    IF (NOT jfirst_N77571) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N77557 = 0
+                    jfirst_N77571 = 0
                     IF (NOT (l_index < l_size)) THEN
                         EXIT DO
                     END IF
-                l_item = jm_get_1__hI((this), (l_index))
+                jdis = jasg(l_item, jm_get_1__hI((this), (l_index)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (l_dx >= jm_getMaxX_0(MultipleScrollSelectionHorizontalForm__uget_rectangle((this)))) THEN
+                IF ((l_dx >= jm_getMaxX_0(MultipleScrollSelectionHorizontalForm__uget_rectangle((this)))) _ANDALSO (jexc = 0)) THEN
                     IF (MultipleScrollSelectionHorizontalForm__uget_logged((this)) <> 0) THEN
                     ELSE
                         jdis = MultipleScrollSelectionHorizontalForm__uset_logged((this), 1)
@@ -317,8 +329,10 @@ FUNCTION MultipleScrollSelectionHorizontalForm__m_paint_1__pO__xGraphics&& (this
                             EXIT DO
                         END IF
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
-                l_dx = jm_paint_5__hOIOII__xGraphics_int_ABCustomItem_int_int(MultipleScrollSelectionHorizontalForm__uget_multipleScrollSelectionHorizontalFormTypeItemIndexPaintable((this)), (l_graphics), (l_index), (l_item), (l_dx), (l_dy))
+                jdis = jasg(l_dx, jm_paint_5__hOIOII__xGraphics_int_ABCustomItem_int_int(MultipleScrollSelectionHorizontalForm__uget_multipleScrollSelectionHorizontalFormTypeItemIndexPaintable((this)), (l_graphics), (l_index), (l_item), (l_dx), (l_dy)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF

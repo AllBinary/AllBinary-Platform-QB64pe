@@ -101,19 +101,25 @@ FUNCTION StylesValidationFactory__m_getInstance_1__pO__xDocument&& (this AS _INT
             StylesValidationFactory__m_getInstance_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(StylesValidationFactory__uget_logUtil((this)), jr_concat(jr_str("Style Present: "), XmlDocumentHelper__s_toString_1__hO__xDocument((l_document))), (this), jgetf_GET_INSTANCE((l_commonStrings)))
             IF (jexc <> 0) THEN
                 StylesValidationFactory__m_getInstance_1__pO__xDocument = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            StylesValidationFactory__m_getInstance_1__pO__xDocument = 0
+            EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(StylesValidationFactory__uget_logUtil((this)), jr_concat(jr_str("Styles Present: "), jr_strOf(jm_getLength_0((l_nodeList)))), (this), jgetf_GET_INSTANCE((l_commonStrings)))
             IF (jexc <> 0) THEN
                 StylesValidationFactory__m_getInstance_1__pO__xDocument = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            StylesValidationFactory__m_getInstance_1__pO__xDocument = 0
+            EXIT FUNCTION
         END IF
         
             l_index = 0
@@ -123,7 +129,7 @@ FUNCTION StylesValidationFactory__m_getInstance_1__pO__xDocument&& (this AS _INT
                     l_index = ji((l_index + 1))
                 END IF
                 jfirst_N71223 = 0
-                IF (NOT (l_index < jm_getLength_0((l_nodeList)))) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index < jm_getLength_0((l_nodeList))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_stylesNode = jm_item_1__hI((l_nodeList), (l_index))
@@ -134,11 +140,13 @@ FUNCTION StylesValidationFactory__m_getInstance_1__pO__xDocument&& (this AS _INT
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(StylesValidationFactory__uget_logUtil((this)), jr_concat(jr_str("Number Of Style Nodes Present: "), jr_strOfLong(jm_size_0((l_styleNodeList)))), (this), jgetf_GET_INSTANCE((l_commonStrings)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             
                 l_styleNodesIndex = 0
@@ -148,7 +156,7 @@ FUNCTION StylesValidationFactory__m_getInstance_1__pO__xDocument&& (this AS _INT
                         l_styleNodesIndex = ji((l_styleNodesIndex + 1))
                     END IF
                     jfirst_N71507 = 0
-                    IF (NOT (l_styleNodesIndex < jm_size_0((l_styleNodeList)))) THEN
+                    IF ((jexc <> 0) _ORELSE (NOT (l_styleNodesIndex < jm_size_0((l_styleNodeList))) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
                 l_styleNode = jm_get_1__hI((l_styleNodeList), (l_styleNodesIndex))
@@ -159,11 +167,13 @@ FUNCTION StylesValidationFactory__m_getInstance_1__pO__xDocument&& (this AS _INT
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_putF_3__hSOS(StylesValidationFactory__uget_logUtil((this)), jr_concat(jr_str("Number Of Element Nodes Present: "), jr_strOfLong(jm_size_0((l_cssElementStyleNodeList)))), (this), jgetf_GET_INSTANCE((l_commonStrings)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 StylesValidationFactory__m_getInstance_1__pO__xDocument = CssElementsValidationFactory__s_getInstance_1__hO__xBasicArrayList((l_cssElementStyleNodeList))
                 EXIT FUNCTION
@@ -176,12 +186,15 @@ FUNCTION StylesValidationFactory__m_getInstance_1__pO__xDocument&& (this AS _INT
             StylesValidationFactory__m_getInstance_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(StylesValidationFactory__uget_logUtil((this)), jr_str("No Style Present"), (this), jgetf_GET_INSTANCE((l_commonStrings)))
             IF (jexc <> 0) THEN
                 StylesValidationFactory__m_getInstance_1__pO__xDocument = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            StylesValidationFactory__m_getInstance_1__pO__xDocument = 0
+            EXIT FUNCTION
         END IF
         StylesValidationFactory__m_getInstance_1__pO__xDocument = BasicArrayListD__new_0
         EXIT FUNCTION

@@ -64,7 +64,7 @@ END FUNCTION
 FUNCTION TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_init_1__pI&& (this AS _INTEGER64, p_level AS _INTEGER64)
     DIM l_level AS _INTEGER64
     l_level = p_level
-        jdis = jm_initImageCache_2__hUI((this), ImageCacheFactory__s_getInstance_0, (l_level))
+        jdis = jm_initImageCache_2__hUI__xImageCache_int((this), ImageCacheFactory__s_getInstance_0, (l_level))
         IF (jexc <> 0) THEN
             TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_init_1__pI = 0
             EXIT FUNCTION
@@ -77,7 +77,10 @@ FUNCTION TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_initIma
     DIM l_level AS _INTEGER64
     l_imageCache = p_imageCache
     l_level = p_level
-        IF (jm_isInitialized_0((this)) <> 0) THEN
+        IF ((jm_isInitialized_0((this)) <> 0) _ANDALSO (jexc = 0)) THEN
+            TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_initImageCache_2__pOI__xImageCache_int = 0
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
             TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_initImageCache_2__pOI__xImageCache_int = 0
             EXIT FUNCTION
         END IF
@@ -98,8 +101,11 @@ FUNCTION TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_isLoadi
             TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_isLoadingLevel_1__pI = 0
             EXIT FUNCTION
         END IF
-        IF (l_level = jm_getLevel_0(jgetf_LOAD_TOUCH((l_resourceLoadingLevelFactory)))) THEN
+        IF ((l_level = jm_getLevel_0(jgetf_LOAD_TOUCH((l_resourceLoadingLevelFactory)))) _ANDALSO (jexc = 0)) THEN
             TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_isLoadingLevel_1__pI = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_isLoadingLevel_1__pI = 0
             EXIT FUNCTION
         ELSE
             TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_isLoadingLevel_1__pI = BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_isLoadingLevel_1__hI((this), (l_level))
@@ -109,8 +115,11 @@ FUNCTION TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_isLoadi
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_isFeature_0&& (this AS _INTEGER64)
-        IF (jnot(jm_isDefault_1__hU(Features__s_getInstance_0, jgetf_OPENGL(OpenGLFeatureFactory__s_getInstance_0))) <> 0) THEN
+        IF ((jnot(jm_isDefault_1__hU(Features__s_getInstance_0, jgetf_OPENGL(OpenGLFeatureFactory__s_getInstance_0))) <> 0) _ANDALSO (jexc = 0)) THEN
             TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_isFeature_0 = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_isFeature_0 = 0
             EXIT FUNCTION
         ELSE
             TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_isFeature_0 = 0

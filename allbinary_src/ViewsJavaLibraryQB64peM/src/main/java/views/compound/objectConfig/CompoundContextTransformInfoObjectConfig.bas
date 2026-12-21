@@ -142,7 +142,7 @@ FUNCTION CompoundContextTransformInfoObjectConfig__m_get_0&& (this AS _INTEGER64
     DIM l_endXMLHeader AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N75101 AS _INTEGER64
+    DIM jfirst_N75115 AS _INTEGER64
     DIM l_objectConfigTransformInfoDomNode AS _INTEGER64
     DIM l_templateKey AS _INTEGER64
     DIM l_componentInterface AS _INTEGER64
@@ -199,12 +199,15 @@ FUNCTION CompoundContextTransformInfoObjectConfig__m_get_0&& (this AS _INTEGER64
             CompoundContextTransformInfoObjectConfig__m_get_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(CompoundContextTransformInfoObjectConfig__uget_logUtil((this)), jr_concat(jr_str("Root View Called with: "), jr_strOfLong(jm_size_0((l_viewVector)))), (this), jr_str("get(transformInfoInterface)"))
             IF (jexc <> 0) THEN
                 CompoundContextTransformInfoObjectConfig__m_get_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            CompoundContextTransformInfoObjectConfig__m_get_0 = 0
+            EXIT FUNCTION
         END IF
         l_rootView = jm_view_0((l_rootComponentInterface))
         IF (jexc <> 0) THEN
@@ -220,12 +223,12 @@ FUNCTION CompoundContextTransformInfoObjectConfig__m_get_0&& (this AS _INTEGER64
         END IF
         
             l_index = 0
-            jfirst_N75101 = -1
+            jfirst_N75115 = -1
             DO
-                IF (NOT jfirst_N75101) THEN
+                IF (NOT jfirst_N75115) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N75101 = 0
+                jfirst_N75115 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -269,7 +272,7 @@ FUNCTION CompoundContextTransformInfoObjectConfig__m_get_0&& (this AS _INTEGER64
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_delete_2__hII((l_stringBuffer), 0, jm_length_0((l_stringBuffer)))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -294,6 +297,8 @@ FUNCTION CompoundContextTransformInfoObjectConfig__m_get_0&& (this AS _INTEGER64
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_replace = Replace__new_2((l_templateKey), (l_templateValue))
             IF (jexc <> 0) THEN
@@ -308,12 +313,15 @@ FUNCTION CompoundContextTransformInfoObjectConfig__m_get_0&& (this AS _INTEGER64
             CompoundContextTransformInfoObjectConfig__m_get_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(CompoundContextTransformInfoObjectConfig__uget_logUtil((this)), jr_concat(jr_str("End: Result of a compound view: "), (l_rootView)), (this), jr_str("get()"))
             IF (jexc <> 0) THEN
                 CompoundContextTransformInfoObjectConfig__m_get_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            CompoundContextTransformInfoObjectConfig__m_get_0 = 0
+            EXIT FUNCTION
         END IF
         CompoundContextTransformInfoObjectConfig__m_get_0 = l_rootView
         EXIT FUNCTION
@@ -333,12 +341,15 @@ FUNCTION CompoundContextTransformInfoObjectConfig__m_createInputStream_0&& (this
             CompoundContextTransformInfoObjectConfig__m_createInputStream_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(CompoundContextTransformInfoObjectConfig__uget_logUtil((this)), jr_concat(jr_str("Template: "), jm_toString_0(jr_newString1((l_completeTemplateViewBytes)))), (this), jr_str("createInputStream()"))
             IF (jexc <> 0) THEN
                 CompoundContextTransformInfoObjectConfig__m_createInputStream_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            CompoundContextTransformInfoObjectConfig__m_createInputStream_0 = 0
+            EXIT FUNCTION
         END IF
         CompoundContextTransformInfoObjectConfig__m_createInputStream_0 = l_bais
         EXIT FUNCTION

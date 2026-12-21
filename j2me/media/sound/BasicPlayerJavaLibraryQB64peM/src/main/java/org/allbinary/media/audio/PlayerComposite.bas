@@ -64,6 +64,10 @@ FUNCTION PlayerComposite__init_2&& (this AS _INTEGER64, p_player AS _INTEGER64, 
     jdis = PlayerComposite__initFields((this))
         jdis = PlayerComposite__uset_player((this), (l_player))
         jdis = jsetf_delay(PlayerComposite__uget_timeElapsedHelper((this)), (l_repeatTime))
+        IF (jexc <> 0) THEN
+            PlayerComposite__init_2 = 0
+            EXIT FUNCTION
+        END IF
     PlayerComposite__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -210,6 +214,9 @@ FUNCTION PlayerComposite__m_setMediaTime_1__pL&& (this AS _INTEGER64, p_now AS _
     l_now = p_now
         DO
             PlayerComposite__m_setMediaTime_1__pL = jm_setMediaTime_1__hL(PlayerComposite__uget_player((this)), (l_now))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -234,11 +241,13 @@ END FUNCTION
 FUNCTION PlayerComposite__m_start_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
         DO
-            IF (jm_isTime_1__hL(PlayerComposite__uget_timeElapsedHelper((this)), jgetf_startTime(PlayerComposite__uget_gameTickTimeDelayHelper((this)))) <> 0) THEN
+            IF ((jm_isTime_1__hL(PlayerComposite__uget_timeElapsedHelper((this)), jgetf_startTime(PlayerComposite__uget_gameTickTimeDelayHelper((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_start_0(PlayerComposite__uget_player((this)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EXIT DO
         LOOP

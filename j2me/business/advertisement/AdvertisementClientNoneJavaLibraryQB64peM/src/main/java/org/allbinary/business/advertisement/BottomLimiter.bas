@@ -96,8 +96,11 @@ FUNCTION BottomLimiter__m_update_0&& (this AS _INTEGER64)
             BottomLimiter__m_update_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isShowingAt_0((l_gameAdState)) <> 0) THEN
+        IF ((jm_isShowingAt_0((l_gameAdState)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = BottomLimiter__uset_deltaY((this), BottomLimiter__uget_higher((this)))
+        ELSEIF (jexc <> 0) THEN
+            BottomLimiter__m_update_0 = 0
+            EXIT FUNCTION
         ELSE
             jdis = BottomLimiter__uset_deltaY((this), BottomLimiter__uget_lower((this)))
         END IF

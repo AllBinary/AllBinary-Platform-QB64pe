@@ -93,7 +93,7 @@ FUNCTION WaypointInfoHudPaintable__m_updateSelectionInfo_0&& (this AS _INTEGER64
             WaypointInfoHudPaintable__m_updateSelectionInfo_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setAnimationInterface_1__hU((this), jm_getVerticleBuildAnimationInterface_0((l_rtsLayer)))
+        jdis = jm_setAnimationInterface_1__hU__xAnimation((this), jm_getVerticleBuildAnimationInterface_0((l_rtsLayer)))
         IF (jexc <> 0) THEN
             WaypointInfoHudPaintable__m_updateSelectionInfo_0 = 0
             EXIT FUNCTION
@@ -132,7 +132,7 @@ FUNCTION WaypointInfoHudPaintable__m_paint_1__pO__xGraphics&& (this AS _INTEGER6
             WaypointInfoHudPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_paintXY_3__hOUU(jm_getAnimationInterface_0((this)), (l_graphics), WaypointInfoHudPaintable__uget_imageX((this)), WaypointInfoHudPaintable__uget_y((this)))
+        jdis = jm_paintXY_3__hOII__xGraphics_int_int(jm_getAnimationInterface_0((this)), (l_graphics), WaypointInfoHudPaintable__uget_imageX((this)), WaypointInfoHudPaintable__uget_y((this)))
         IF (jexc <> 0) THEN
             WaypointInfoHudPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION

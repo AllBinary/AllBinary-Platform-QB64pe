@@ -75,12 +75,15 @@ FUNCTION BasicPopupMenuPaintable__init_3&& (this AS _INTEGER64, p_rectangle AS _
         jdis = BasicPopupMenuPaintable__uset_foregroundBasicColor((this), (l_foregroundBasicColor))
         jdis = BasicPopupMenuPaintable__uset_label((this), BasicPopupMenuPaintable__sget_NAME)
         jdis = BasicPopupMenuPaintable__uset_rectangle((this), (l_rectangle))
-        IF ((J2MEUtil__s_isJ2ME_0 <> 0) _ORELSE (J2MEUtil__s_isHTML_0 <> 0)) THEN
+        IF (((J2MEUtil__s_isJ2ME_0 <> 0) _ORELSE (J2MEUtil__s_isHTML_0 <> 0)) _ANDALSO (jexc = 0)) THEN
             jdis = BasicPopupMenuPaintable__uset_animationInterface((this), jm_getInstance_1__hI(NullAnimationFactory__s_getFactoryInstance_0, 0))
             IF (jexc <> 0) THEN
                 BasicPopupMenuPaintable__init_3 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            BasicPopupMenuPaintable__init_3 = 0
+            EXIT FUNCTION
         ELSE
             jdis = BasicPopupMenuPaintable__uset_animationInterface((this), RectangleFilledAnimation__new_3(jm_getWidth_0(BasicPopupMenuPaintable__uget_rectangle((this))), jm_getHeight_0(BasicPopupMenuPaintable__uget_rectangle((this))), jgetf_TRANSPARENT_GREY(BasicColorFactory__s_getInstance_0)))
             IF (jexc <> 0) THEN
@@ -136,18 +139,24 @@ FUNCTION BasicPopupMenuPaintable__m_updateMeasurement_1__pO__xGraphics&& (this A
             EXIT FUNCTION
         END IF
         l_BORDER = 0
-        IF ((J2MEUtil__s_isHTML_0 <> 0) _ORELSE (l_isOpenGL <> 0)) THEN
+        IF (((J2MEUtil__s_isHTML_0 <> 0) _ORELSE (l_isOpenGL <> 0)) _ANDALSO (jexc = 0)) THEN
             l_BORDER = jidiv(MyFontProcessor__s_defaultCharWidth_1__hO__xFont((l_font)), 2)
             IF (jexc <> 0) THEN
                 BasicPopupMenuPaintable__m_updateMeasurement_1__pO__xGraphics = 0
                 EXIT FUNCTION
             END IF
-        ELSEIF (((AndroidUtil__s_isAndroid_0 <> 0) _ORELSE (J2MEUtil__s_isJ2SE_0 <> 0)) _ORELSE (SWTUtil__sget_isSWT <> 0)) THEN
+        ELSEIF (jexc <> 0) THEN
+            BasicPopupMenuPaintable__m_updateMeasurement_1__pO__xGraphics = 0
+            EXIT FUNCTION
+        ELSEIF ((((AndroidUtil__s_isAndroid_0 <> 0) _ORELSE (J2MEUtil__s_isJ2SE_0 <> 0)) _ORELSE (SWTUtil__sget_isSWT <> 0)) _ANDALSO (jexc = 0)) THEN
             l_BORDER = MyFontProcessor__s_defaultCharWidth_1__hO__xFont((l_font))
             IF (jexc <> 0) THEN
                 BasicPopupMenuPaintable__m_updateMeasurement_1__pO__xGraphics = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            BasicPopupMenuPaintable__m_updateMeasurement_1__pO__xGraphics = 0
+            EXIT FUNCTION
         ELSE
             l_BORDER = ji((MyFontProcessor__s_defaultCharWidth_1__hO__xFont((l_font)) * 2))
             IF (jexc <> 0) THEN
@@ -161,18 +170,21 @@ FUNCTION BasicPopupMenuPaintable__m_updateMeasurement_1__pO__xGraphics&& (this A
             BasicPopupMenuPaintable__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isAnyThreed_0(OpenGLFeatureUtil__s_getInstance_0) <> 0) THEN
+        IF ((jm_isAnyThreed_0(OpenGLFeatureUtil__s_getInstance_0) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = BasicPopupMenuPaintable__uset_heightOffset((this), ji((BasicPopupMenuPaintable__uget_heightOffset((this)) - ji((jm_getHeight_0((l_font)) + 2)))))
             IF (jexc <> 0) THEN
                 BasicPopupMenuPaintable__m_updateMeasurement_1__pO__xGraphics = 0
                 EXIT FUNCTION
             END IF
-            IF (AndroidUtil__s_isAndroid_0 <> 0) THEN
+            IF ((AndroidUtil__s_isAndroid_0 <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = BasicPopupMenuPaintable__uset_heightOffset((this), jm_getHeight_0((l_font)))
                 IF (jexc <> 0) THEN
                     BasicPopupMenuPaintable__m_updateMeasurement_1__pO__xGraphics = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                BasicPopupMenuPaintable__m_updateMeasurement_1__pO__xGraphics = 0
+                EXIT FUNCTION
             ELSE
                 jdis = BasicPopupMenuPaintable__uset_heightOffset((this), ji((BasicPopupMenuPaintable__uget_heightOffset((this)) - ji((jm_getHeight_0((l_font)) + 2)))))
                 IF (jexc <> 0) THEN
@@ -180,6 +192,9 @@ FUNCTION BasicPopupMenuPaintable__m_updateMeasurement_1__pO__xGraphics&& (this A
                     EXIT FUNCTION
                 END IF
             END IF
+        ELSEIF (jexc <> 0) THEN
+            BasicPopupMenuPaintable__m_updateMeasurement_1__pO__xGraphics = 0
+            EXIT FUNCTION
         END IF
         jdis = BasicPopupMenuPaintable__uset_offset((this), ji(((jishr(BasicPopupMenuPaintable__uget_heightOffset((this)), 1)) + (_IIF((jm_isJOGL_0(SWTJOGLProcessor__s_getInstance_0) <> 0), 4, 0)))))
         IF (jexc <> 0) THEN
@@ -211,7 +226,10 @@ FUNCTION BasicPopupMenuPaintable__m_init_1__pO__xRectangle&& (this AS _INTEGER64
             BasicPopupMenuPaintable__m_init_1__pO__xRectangle = 0
             EXIT FUNCTION
         END IF
-        IF ((J2MEUtil__s_isJ2ME_0 <> 0) _ORELSE (J2MEUtil__s_isHTML_0 <> 0)) THEN
+        IF (((J2MEUtil__s_isJ2ME_0 <> 0) _ORELSE (J2MEUtil__s_isHTML_0 <> 0)) _ANDALSO (jexc = 0)) THEN
+        ELSEIF (jexc <> 0) THEN
+            BasicPopupMenuPaintable__m_init_1__pO__xRectangle = 0
+            EXIT FUNCTION
         ELSE
             l_rectangleFilledAnimation = BasicPopupMenuPaintable__uget_animationInterface((this))
             jdis = jm_setWidth_1__hI((l_rectangleFilledAnimation), (l_width))

@@ -129,7 +129,7 @@ FUNCTION UpGameKeyEventHandler__m_removeAllListeners_0&& (this AS _INTEGER64)
                     l_index = ji((l_index - 1))
                 END IF
                 jfirst_N67439 = 0
-                IF (NOT (l_index >= 0)) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jm_removeAllListeners_0(jr_aget(UpGameKeyEventHandler__sget_instanceArray, (l_index)))
@@ -162,7 +162,7 @@ FUNCTION UpGameKeyEventHandler__m_removeListenerSingleThreaded_1__pO__xEventList
                     l_index = ji((l_index - 1))
                 END IF
                 jfirst_N67640 = 0
-                IF (NOT (l_index >= 0)) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jm_removeListenerSingleThreaded_1__hO__xEventListenerInterface(jr_aget(UpGameKeyEventHandler__sget_instanceArray, (l_index)), (l_eventListenerInterface))
@@ -195,7 +195,7 @@ FUNCTION UpGameKeyEventHandler__m_removeListener_1__pO__xEventListenerInterface&
                     l_index = ji((l_index - 1))
                 END IF
                 jfirst_N67872 = 0
-                IF (NOT (l_index >= 0)) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jm_removeListener_1__hO__xEventListenerInterface(jr_aget(UpGameKeyEventHandler__sget_instanceArray, (l_index)), (l_eventListenerInterface))

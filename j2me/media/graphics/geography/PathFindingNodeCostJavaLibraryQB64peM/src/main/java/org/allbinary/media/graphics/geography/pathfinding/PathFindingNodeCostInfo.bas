@@ -85,12 +85,15 @@ FUNCTION PathFindingNodeCostInfo__m_setTotalCost_1__pL&& (this AS _INTEGER64, p_
 END FUNCTION
 FUNCTION PathFindingNodeCostInfo__m_setCalculatedTotalCost_0&& (this AS _INTEGER64)
         jdis = PathFindingNodeCostInfo__uset_totalCostP((this), jladd(PathFindingNodeCostInfo__uget_costFromStartP((this)), PathFindingNodeCostInfo__uget_costToEndP((this))))
-        IF (PathFindingNodeCostInfo__uget_totalCostP((this)) > jgetf_MAX_NODE_COST(PathFindingNodeCostInfo__uget_pathFindingNodeCostInfoData((this)))) THEN
+        IF ((PathFindingNodeCostInfo__uget_totalCostP((this)) > jgetf_MAX_NODE_COST(PathFindingNodeCostInfo__uget_pathFindingNodeCostInfoData((this)))) _ANDALSO (jexc = 0)) THEN
             jdis = jthrow(Exception__new_1(jr_str("Max Cost Exceeded")))
             IF (jexc <> 0) THEN
                 PathFindingNodeCostInfo__m_setCalculatedTotalCost_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            PathFindingNodeCostInfo__m_setCalculatedTotalCost_0 = 0
+            EXIT FUNCTION
         END IF
     PathFindingNodeCostInfo__m_setCalculatedTotalCost_0 = 0
     EXIT FUNCTION
@@ -112,11 +115,17 @@ END FUNCTION
 FUNCTION PathFindingNodeCostInfo__m_compareTo_1__pO__xPathFindingNodeCostInfo&& (this AS _INTEGER64, p_pathFindingNodeCostInfo AS _INTEGER64)
     DIM l_pathFindingNodeCostInfo AS _INTEGER64
     l_pathFindingNodeCostInfo = p_pathFindingNodeCostInfo
-        IF (PathFindingNodeCostInfo__uget_totalCostP((this)) < jgetf_totalCostP((l_pathFindingNodeCostInfo))) THEN
+        IF ((PathFindingNodeCostInfo__uget_totalCostP((this)) < jgetf_totalCostP((l_pathFindingNodeCostInfo))) _ANDALSO (jexc = 0)) THEN
             PathFindingNodeCostInfo__m_compareTo_1__pO__xPathFindingNodeCostInfo = (-1)
             EXIT FUNCTION
-        ELSEIF (PathFindingNodeCostInfo__uget_totalCostP((this)) > jgetf_totalCostP((l_pathFindingNodeCostInfo))) THEN
+        ELSEIF (jexc <> 0) THEN
+            PathFindingNodeCostInfo__m_compareTo_1__pO__xPathFindingNodeCostInfo = 0
+            EXIT FUNCTION
+        ELSEIF ((PathFindingNodeCostInfo__uget_totalCostP((this)) > jgetf_totalCostP((l_pathFindingNodeCostInfo))) _ANDALSO (jexc = 0)) THEN
             PathFindingNodeCostInfo__m_compareTo_1__pO__xPathFindingNodeCostInfo = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            PathFindingNodeCostInfo__m_compareTo_1__pO__xPathFindingNodeCostInfo = 0
             EXIT FUNCTION
         END IF
         PathFindingNodeCostInfo__m_compareTo_1__pO__xPathFindingNodeCostInfo = 0

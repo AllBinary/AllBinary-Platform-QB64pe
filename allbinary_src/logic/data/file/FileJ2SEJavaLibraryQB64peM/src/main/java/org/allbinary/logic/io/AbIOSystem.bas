@@ -86,8 +86,11 @@ END FUNCTION
 FUNCTION AbIOSystem__m_isType_1__pS&& (this AS _INTEGER64, p_type AS _INTEGER64)
     DIM l_type AS _INTEGER64
     l_type = p_type
-        IF (jm_compareTo_1__hS(AbIOSystem__uget_type((this)), (l_type)) = 0) THEN
+        IF ((jm_compareTo_1__hS(AbIOSystem__uget_type((this)), (l_type)) = 0) _ANDALSO (jexc = 0)) THEN
             AbIOSystem__m_isType_1__pS = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            AbIOSystem__m_isType_1__pS = 0
             EXIT FUNCTION
         ELSE
             AbIOSystem__m_isType_1__pS = 0

@@ -69,7 +69,7 @@ FUNCTION PaintableComposite__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_g
                     l_index = ji((l_index - 1))
                 END IF
                 jfirst_N66519 = 0
-                IF (NOT (l_index >= 0)) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jm_paint_1__hO__xGraphics(jr_aget(PaintableComposite__uget_paintableArray((this)), (l_index)), (l_graphics))
@@ -97,7 +97,7 @@ FUNCTION PaintableComposite__m_paintThreed_1__pO__xGraphics&& (this AS _INTEGER6
                     l_index = ji((l_index - 1))
                 END IF
                 jfirst_N66722 = 0
-                IF (NOT (l_index >= 0)) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jm_paintThreed_1__hO__xGraphics(jr_aget(PaintableComposite__uget_paintableArray((this)), (l_index)), (l_graphics))

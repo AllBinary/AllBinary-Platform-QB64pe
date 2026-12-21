@@ -88,7 +88,7 @@ FUNCTION StoreWorkFlowWrapper__m_getStoreName_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Reflection Exception")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_commonStrings = CommonStrings__s_getInstance_0
                 IF (jexc <> 0) THEN
                     StoreWorkFlowWrapper__m_getStoreName_0 = 0
@@ -99,6 +99,9 @@ FUNCTION StoreWorkFlowWrapper__m_getStoreName_0&& (this AS _INTEGER64)
                     StoreWorkFlowWrapper__m_getStoreName_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                StoreWorkFlowWrapper__m_getStoreName_0 = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow(Exception__new_1((l_error)))
             IF (jexc <> 0) THEN

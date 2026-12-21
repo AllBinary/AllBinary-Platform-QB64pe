@@ -231,7 +231,7 @@ FUNCTION ReleaseControlledMotionGestureListener__m_released_1__pO__xMotionGestur
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            jdis = jm_put_4__hSOSU(ReleaseControlledMotionGestureListener__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jgetf_EXCEPTION_LABEL(ReleaseControlledMotionGestureListener__uget_commonStrings((this)))), jm_toString_1__hU(StringUtil__s_getInstance_0, jm_getMotionGesture_0((l_ev))))), (this), jr_str("release"), (l_e))
+            jdis = jm_put_4__hSOSU(ReleaseControlledMotionGestureListener__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jgetf_EXCEPTION_LABEL(ReleaseControlledMotionGestureListener__uget_commonStrings((this)))), jm_toString_1__hU__xMotionGestureInput(StringUtil__s_getInstance_0, jm_getMotionGesture_0((l_ev))))), (this), jr_str("release"), (l_e))
             IF (jexc <> 0) THEN
                 ReleaseControlledMotionGestureListener__m_released_1__pO__xMotionGestureEvent = 0
                 EXIT FUNCTION
@@ -257,22 +257,28 @@ FUNCTION ReleaseControlledMotionGestureListener__m_onMotionGestureEvent_1__pO__x
             ReleaseControlledMotionGestureListener__m_onMotionGestureEvent_1__pO__xMotionGestureEvent = 0
             EXIT FUNCTION
         END IF
-        IF (l_motionGestureInput = jgetf_PRESSED(TouchMotionGestureFactory__s_getInstance_0)) THEN
+        IF ((l_motionGestureInput = jgetf_PRESSED(TouchMotionGestureFactory__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             jdis = jm_onPressedMotionGestureEvent_1__hO__xMotionGestureEvent((this), (l_ev))
             IF (jexc <> 0) THEN
                 ReleaseControlledMotionGestureListener__m_onMotionGestureEvent_1__pO__xMotionGestureEvent = 0
                 EXIT FUNCTION
             END IF
-        ELSEIF (l_motionGestureInput = jgetf_RELEASED(TouchMotionGestureFactory__s_getInstance_0)) THEN
+        ELSEIF (jexc <> 0) THEN
+            ReleaseControlledMotionGestureListener__m_onMotionGestureEvent_1__pO__xMotionGestureEvent = 0
+            EXIT FUNCTION
+        ELSEIF ((l_motionGestureInput = jgetf_RELEASED(TouchMotionGestureFactory__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             jdis = jm_released_1__hO__xMotionGestureEvent((this), (l_ev))
             IF (jexc <> 0) THEN
                 ReleaseControlledMotionGestureListener__m_onMotionGestureEvent_1__pO__xMotionGestureEvent = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ReleaseControlledMotionGestureListener__m_onMotionGestureEvent_1__pO__xMotionGestureEvent = 0
+            EXIT FUNCTION
         ELSE
             IF (ReleaseControlledMotionGestureListener__uget_currentMotionGesture((this)) <> l_motionGestureInput) THEN
                 jdis = ReleaseControlledMotionGestureListener__uset_currentMotionGesture((this), (l_motionGestureInput))
-                jdis = jm_add_1__hU(ReleaseControlledMotionGestureListener__uget_motionGestureCollection((this)), jm_getMotionGesture_0((l_ev)))
+                jdis = jm_add_1__hU__xMotionGestureInput(ReleaseControlledMotionGestureListener__uget_motionGestureCollection((this)), jm_getMotionGesture_0((l_ev)))
                 IF (jexc <> 0) THEN
                     ReleaseControlledMotionGestureListener__m_onMotionGestureEvent_1__pO__xMotionGestureEvent = 0
                     EXIT FUNCTION

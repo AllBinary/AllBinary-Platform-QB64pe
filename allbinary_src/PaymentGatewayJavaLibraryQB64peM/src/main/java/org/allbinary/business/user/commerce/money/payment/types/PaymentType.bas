@@ -132,7 +132,7 @@ FUNCTION PaymentType__m_toVector_0&& (this AS _INTEGER64)
             PaymentType__m_toVector_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addAllList_1__hU((l_vector), jm_toVector_0(jm_getBasicPaymentType_0((this))))
+        jdis = jm_addAllList_1__hU__xBasicArrayList((l_vector), jm_toVector_0(jm_getBasicPaymentType_0((this))))
         IF (jexc <> 0) THEN
             PaymentType__m_toVector_0 = 0
             EXIT FUNCTION
@@ -163,7 +163,7 @@ FUNCTION PaymentType__m_toHashMap_0&& (this AS _INTEGER64)
             PaymentType__m_toHashMap_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_putAll_1__hU((l_hashMap), jm_toHashMap_0(jm_getBasicPaymentType_0((this))))
+        jdis = jm_putAll_1__hU__xHashMap((l_hashMap), jm_toHashMap_0(jm_getBasicPaymentType_0((this))))
         IF (jexc <> 0) THEN
             PaymentType__m_toHashMap_0 = 0
             EXIT FUNCTION

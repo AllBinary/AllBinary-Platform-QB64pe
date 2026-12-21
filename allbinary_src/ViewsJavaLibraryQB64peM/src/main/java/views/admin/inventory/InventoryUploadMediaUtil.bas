@@ -135,19 +135,25 @@ FUNCTION InventoryUploadMediaUtil__m_saveFiles_3__pASO__xbyteA_String_MediaData&
     l_byteArray = p_byteArray
     l_fileName = p_fileName
     l_mediaData = p_mediaData
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(InventoryUploadMediaUtil__uget_logUtil((this)), jr_concat(jr_str("Start FileName: "), (l_fileName)), (this), jr_str("saveFiles()"))
             IF (jexc <> 0) THEN
                 InventoryUploadMediaUtil__m_saveFiles_3__pASO__xbyteA_String_MediaData = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            InventoryUploadMediaUtil__m_saveFiles_3__pASO__xbyteA_String_MediaData = 0
+            EXIT FUNCTION
         END IF
-        IF (jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_fileName)) <> 0) THEN
+        IF ((jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_fileName)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jthrow(Exception__new_1(jr_str("Image File Name Was Null")))
             IF (jexc <> 0) THEN
                 InventoryUploadMediaUtil__m_saveFiles_3__pASO__xbyteA_String_MediaData = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            InventoryUploadMediaUtil__m_saveFiles_3__pASO__xbyteA_String_MediaData = 0
+            EXIT FUNCTION
         END IF
         l_fileUtil = FileUtil__s_getInstance_0
         IF (jexc <> 0) THEN
@@ -184,12 +190,15 @@ FUNCTION InventoryUploadMediaUtil__m_saveFiles_3__pASO__xbyteA_String_MediaData&
             InventoryUploadMediaUtil__m_saveFiles_3__pASO__xbyteA_String_MediaData = 0
             EXIT FUNCTION
         END IF
-        IF (jnot(jm_isDirectory_0((l_imageDirectoryFile))) <> 0) THEN
+        IF ((jnot(jm_isDirectory_0((l_imageDirectoryFile))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jthrow(Exception__new_1(jr_str("Unable to save file to non existant directory")))
             IF (jexc <> 0) THEN
                 InventoryUploadMediaUtil__m_saveFiles_3__pASO__xbyteA_String_MediaData = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            InventoryUploadMediaUtil__m_saveFiles_3__pASO__xbyteA_String_MediaData = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_delete_2__hII((l_stringBuffer), 0, jm_length_0((l_stringBuffer)))
         IF (jexc <> 0) THEN
@@ -221,12 +230,15 @@ FUNCTION InventoryUploadMediaUtil__m_saveFiles_3__pASO__xbyteA_String_MediaData&
             InventoryUploadMediaUtil__m_saveFiles_3__pASO__xbyteA_String_MediaData = 0
             EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(InventoryUploadMediaUtil__uget_logUtil((this)), jr_concat(jr_str("Saving Original Image: "), jr_strOf((l_originalImageFile))), (this), jr_str("saveFiles()"))
             IF (jexc <> 0) THEN
                 InventoryUploadMediaUtil__m_saveFiles_3__pASO__xbyteA_String_MediaData = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            InventoryUploadMediaUtil__m_saveFiles_3__pASO__xbyteA_String_MediaData = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_createNewFile_0((l_originalImageFile))
         IF (jexc <> 0) THEN
@@ -248,7 +260,7 @@ FUNCTION InventoryUploadMediaUtil__m_saveFiles_3__pASO__xbyteA_String_MediaData&
             InventoryUploadMediaUtil__m_saveFiles_3__pASO__xbyteA_String_MediaData = 0
             EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_delete_2__hII((l_stringBuffer), 0, jm_length_0((l_stringBuffer)))
             IF (jexc <> 0) THEN
                 InventoryUploadMediaUtil__m_saveFiles_3__pASO__xbyteA_String_MediaData = 0
@@ -279,6 +291,9 @@ FUNCTION InventoryUploadMediaUtil__m_saveFiles_3__pASO__xbyteA_String_MediaData&
                 InventoryUploadMediaUtil__m_saveFiles_3__pASO__xbyteA_String_MediaData = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            InventoryUploadMediaUtil__m_saveFiles_3__pASO__xbyteA_String_MediaData = 0
+            EXIT FUNCTION
         END IF
         l_defaultMediaData = MediaData__s_getDefault_0
         IF (jexc <> 0) THEN
@@ -296,7 +311,7 @@ FUNCTION InventoryUploadMediaUtil__m_saveFiles_3__pASO__xbyteA_String_MediaData&
                 InventoryUploadMediaUtil__m_saveFiles_3__pASO__xbyteA_String_MediaData = 0
                 EXIT FUNCTION
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_delete_2__hII((l_stringBuffer), 0, jm_length_0((l_stringBuffer)))
                 IF (jexc <> 0) THEN
                     InventoryUploadMediaUtil__m_saveFiles_3__pASO__xbyteA_String_MediaData = 0
@@ -337,14 +352,20 @@ FUNCTION InventoryUploadMediaUtil__m_saveFiles_3__pASO__xbyteA_String_MediaData&
                     InventoryUploadMediaUtil__m_saveFiles_3__pASO__xbyteA_String_MediaData = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                InventoryUploadMediaUtil__m_saveFiles_3__pASO__xbyteA_String_MediaData = 0
+                EXIT FUNCTION
             END IF
             IF (l_isMediaResizable <> 0) THEN
-                IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_putF_3__hSOS(InventoryUploadMediaUtil__uget_logUtil((this)), jr_concat(jr_str("Saving Small Image: "), jm_getSmallImage_0(InventoryUploadMediaUtil__uget_itemInterface((this)))), (this), jr_str("saveFiles()"))
                     IF (jexc <> 0) THEN
                         InventoryUploadMediaUtil__m_saveFiles_3__pASO__xbyteA_String_MediaData = 0
                         EXIT FUNCTION
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    InventoryUploadMediaUtil__m_saveFiles_3__pASO__xbyteA_String_MediaData = 0
+                    EXIT FUNCTION
                 END IF
                 jdis = jm_saveImageFile_6__hOSSOII__xAbFile_String_String_MediaData_int_int(InventoryUploadMediaUtil__uget_mediaUtil((this)), (l_originalImageFile), jm_getSmallImage_0(InventoryUploadMediaUtil__uget_itemInterface((this))), (l_fullPath), (l_mediaData), InventoryUploadMediaUtil__uget_SMALLWIDTH((this)), InventoryUploadMediaUtil__uget_SMALLHEIGHT((this)))
                 IF (jexc <> 0) THEN
@@ -367,7 +388,7 @@ FUNCTION InventoryUploadMediaUtil__m_saveFiles_3__pASO__xbyteA_String_MediaData&
                     InventoryUploadMediaUtil__m_saveFiles_3__pASO__xbyteA_String_MediaData = 0
                     EXIT FUNCTION
                 END IF
-                IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_delete_2__hII((l_stringBuffer), 0, jm_length_0((l_stringBuffer)))
                     IF (jexc <> 0) THEN
                         InventoryUploadMediaUtil__m_saveFiles_3__pASO__xbyteA_String_MediaData = 0
@@ -408,14 +429,20 @@ FUNCTION InventoryUploadMediaUtil__m_saveFiles_3__pASO__xbyteA_String_MediaData&
                         InventoryUploadMediaUtil__m_saveFiles_3__pASO__xbyteA_String_MediaData = 0
                         EXIT FUNCTION
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    InventoryUploadMediaUtil__m_saveFiles_3__pASO__xbyteA_String_MediaData = 0
+                    EXIT FUNCTION
                 END IF
                 IF (l_isConvertable <> 0) THEN
-                    IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                    IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                         jdis = jm_putF_3__hSOS(InventoryUploadMediaUtil__uget_logUtil((this)), jr_concat(jr_str("Saving Small Image: "), jm_getSmallImage_0(InventoryUploadMediaUtil__uget_itemInterface((this)))), (this), jr_str("saveFiles()"))
                         IF (jexc <> 0) THEN
                             InventoryUploadMediaUtil__m_saveFiles_3__pASO__xbyteA_String_MediaData = 0
                             EXIT FUNCTION
                         END IF
+                    ELSEIF (jexc <> 0) THEN
+                        InventoryUploadMediaUtil__m_saveFiles_3__pASO__xbyteA_String_MediaData = 0
+                        EXIT FUNCTION
                     END IF
                     jdis = jm_saveImageFile_6__hOSSOII__xAbFile_String_String_MediaData_int_int(InventoryUploadMediaUtil__uget_mediaUtil((this)), (l_originalImageFile), jm_getSmallImage_0(InventoryUploadMediaUtil__uget_itemInterface((this))), (l_fullPath), (l_defaultMediaData), InventoryUploadMediaUtil__uget_SMALLWIDTH((this)), InventoryUploadMediaUtil__uget_SMALLHEIGHT((this)))
                     IF (jexc <> 0) THEN
@@ -481,7 +508,7 @@ FUNCTION InventoryUploadMediaUtil__m_saveFiles_3__pASO__xbyteA_String_MediaData&
                 END IF
             END IF
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
                 InventoryUploadMediaUtil__m_saveFiles_3__pASO__xbyteA_String_MediaData = 0
@@ -492,6 +519,9 @@ FUNCTION InventoryUploadMediaUtil__m_saveFiles_3__pASO__xbyteA_String_MediaData&
                 InventoryUploadMediaUtil__m_saveFiles_3__pASO__xbyteA_String_MediaData = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            InventoryUploadMediaUtil__m_saveFiles_3__pASO__xbyteA_String_MediaData = 0
+            EXIT FUNCTION
         END IF
         InventoryUploadMediaUtil__m_saveFiles_3__pASO__xbyteA_String_MediaData = InventoryUploadMediaUtil__uget_itemInterface((this))
         EXIT FUNCTION

@@ -79,19 +79,22 @@ FUNCTION MouseInputAutomationProcessor__s_process_1__pO&& (p_mouseActionScriptIn
             MouseInputAutomationProcessor__s_process_1__pO = 0
             EXIT FUNCTION
         END IF
-        IF ((jgetf_x(jm_getPoint_0((l_mouseActionScriptInputInterface))) <> (-1)) _ANDALSO (jgetf_y(jm_getPoint_0((l_mouseActionScriptInputInterface))) <> (-1))) THEN
-            jdis = jm_mouseMove_1__hU((l_inputRobotInterface), jm_getPoint_0((l_mouseActionScriptInputInterface)))
+        IF (((jgetf_x(jm_getPoint_0((l_mouseActionScriptInputInterface))) <> (-1)) _ANDALSO (jgetf_y(jm_getPoint_0((l_mouseActionScriptInputInterface))) <> (-1))) _ANDALSO (jexc = 0)) THEN
+            jdis = jm_mouseMove_1__hU__xPoint((l_inputRobotInterface), jm_getPoint_0((l_mouseActionScriptInputInterface)))
             IF (jexc <> 0) THEN
                 MouseInputAutomationProcessor__s_process_1__pO = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            MouseInputAutomationProcessor__s_process_1__pO = 0
+            EXIT FUNCTION
         END IF
         jdis = Thread__s_sleep_1__hU(jm_getTime_0((l_mouseActionScriptInputInterface)))
         IF (jexc <> 0) THEN
             MouseInputAutomationProcessor__s_process_1__pO = 0
             EXIT FUNCTION
         END IF
-        IF (jm_getButtonClicks_0((l_mouseActionScriptInputInterface)) <> 0) THEN
+        IF ((jm_getButtonClicks_0((l_mouseActionScriptInputInterface)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_mousePress_1__hI((l_inputRobotInterface), jm_getButtonClicks_0((l_mouseActionScriptInputInterface)))
             IF (jexc <> 0) THEN
                 MouseInputAutomationProcessor__s_process_1__pO = 0
@@ -107,6 +110,9 @@ FUNCTION MouseInputAutomationProcessor__s_process_1__pO&& (p_mouseActionScriptIn
                 MouseInputAutomationProcessor__s_process_1__pO = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            MouseInputAutomationProcessor__s_process_1__pO = 0
+            EXIT FUNCTION
         END IF
         jdis = Thread__s_sleep_1__hU(jm_getTime_0((l_mouseActionScriptInputInterface)))
         IF (jexc <> 0) THEN

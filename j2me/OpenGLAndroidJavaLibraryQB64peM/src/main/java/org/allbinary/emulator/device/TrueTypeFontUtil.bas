@@ -173,7 +173,7 @@ FUNCTION TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO__xGL10_String_int_BasicCol
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N84738 AS _INTEGER64
+    DIM jfirst_N84983 AS _INTEGER64
     DIM l_image AS _INTEGER64
     l_gl = p_gl
     l_filename = p_filename
@@ -187,7 +187,7 @@ FUNCTION TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO__xGL10_String_int_BasicCol
             l_cellsPerRow6 = ji((TrueTypeFontUtil__uget_CELLS_PER_ROW((this)) * 6))
             l_cellsPerRow7 = ji((TrueTypeFontUtil__uget_CELLS_PER_ROW((this)) * 7))
             l_typeface = Typeface__sget_DEFAULT
-            l_textureSize = jm_getAsTextureSize_1__hU((this), ji((TrueTypeFontUtil__uget_CELLS_PER_ROW((this)) * l_cellSize)))
+            l_textureSize = jm_getAsTextureSize_1__hI((this), ji((TrueTypeFontUtil__uget_CELLS_PER_ROW((this)) * l_cellSize)))
             IF (jexc <> 0) THEN
                 TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO__xGL10_String_int_BasicColor = 0
                 EXIT FUNCTION
@@ -237,12 +237,12 @@ FUNCTION TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO__xGL10_String_int_BasicCol
             l_y = 0
             
                 l_index = 0
-                jfirst_N84738 = -1
+                jfirst_N84983 = -1
                 DO
-                    IF (NOT jfirst_N84738) THEN
+                    IF (NOT jfirst_N84983) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N84738 = 0
+                    jfirst_N84983 = 0
                     IF (NOT (l_index < TrueTypeFontUtil__uget_size((this)))) THEN
                         EXIT DO
                     END IF
@@ -258,10 +258,18 @@ FUNCTION TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO__xGL10_String_int_BasicCol
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jlsub(jgetf_bottom((l_bounds)), jgetf_top((l_bounds))) > l_biggestHeight) THEN
+                IF ((jlsub(jgetf_bottom((l_bounds)), jgetf_top((l_bounds))) > l_biggestHeight) _ANDALSO (jexc = 0)) THEN
                     l_biggestHeight = jlsub(jgetf_bottom((l_bounds)), jgetf_top((l_bounds)))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 l_x = ji(((jirem((l_index), TrueTypeFontUtil__uget_CELLS_PER_ROW((this)))) * l_cellSize))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
                 l_x = ji((l_x + (jishr((l_cellSize), 1))))
                 l_x = ji((l_x - (jishr(jr_aget(TrueTypeFontUtil__uget__characterWidth((this)), (l_index)), 1))))
                 IF (jexc <> 0) THEN
@@ -331,7 +339,7 @@ FUNCTION TrueTypeFontUtil__m_getFontWidths_2__pSI&& (this AS _INTEGER64, p_filen
     DIM l_paint AS _INTEGER64
     DIM l_bounds AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N86366 AS _INTEGER64
+    DIM jfirst_N86611 AS _INTEGER64
     l_filename = p_filename
     l_fontSize = p_fontSize
         l_typeface = Typeface__sget_DEFAULT
@@ -362,12 +370,12 @@ FUNCTION TrueTypeFontUtil__m_getFontWidths_2__pSI&& (this AS _INTEGER64, p_filen
         END IF
         
             l_index = 0
-            jfirst_N86366 = -1
+            jfirst_N86611 = -1
             DO
-                IF (NOT jfirst_N86366) THEN
+                IF (NOT jfirst_N86611) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N86366 = 0
+                jfirst_N86611 = 0
                 IF (NOT (l_index < TrueTypeFontUtil__uget_size((this)))) THEN
                     EXIT DO
                 END IF
@@ -380,41 +388,55 @@ FUNCTION TrueTypeFontUtil__m_getFontWidths_2__pSI&& (this AS _INTEGER64, p_filen
                 EXIT DO
             END IF
             IF (l_index < TrueTypeFontUtil__uget_lastCapIndex((this))) THEN
-                IF (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 49) THEN
+                IF ((jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 49) _ANDALSO (jexc = 0)) THEN
                     jdis = jr_aset(TrueTypeFontUtil__uget__characterWidth((this)), (l_index), ji((jgetf_right((l_bounds)) + 3)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                ELSEIF (((((((jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 74) _ORELSE (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 86)) _ORELSE (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 50)) _ORELSE (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 57)) _ORELSE (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 73)) _ORELSE (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 78)) _ORELSE (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 85)) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((((((((jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 74) _ORELSE (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 86)) _ORELSE (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 50)) _ORELSE (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 57)) _ORELSE (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 73)) _ORELSE (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 78)) _ORELSE (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 85)) _ANDALSO (jexc = 0)) THEN
                     jdis = jr_aset(TrueTypeFontUtil__uget__characterWidth((this)), (l_index), ji((jgetf_right((l_bounds)) + 1)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                ELSEIF ((((jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 52) _ORELSE (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 67)) _ORELSE (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 69)) _ORELSE (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 79)) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF (((((jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 52) _ORELSE (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 67)) _ORELSE (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 69)) _ORELSE (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 79)) _ANDALSO (jexc = 0)) THEN
                     jdis = jr_aset(TrueTypeFontUtil__uget__characterWidth((this)), (l_index), ji((jgetf_right((l_bounds)) - 2)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                ELSEIF ((((((jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 66) _ORELSE (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 68)) _ORELSE (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 71)) _ORELSE (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 72)) _ORELSE (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 84)) _ORELSE (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 87)) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF (((((((jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 66) _ORELSE (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 68)) _ORELSE (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 71)) _ORELSE (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 72)) _ORELSE (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 84)) _ORELSE (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 87)) _ANDALSO (jexc = 0)) THEN
                     jdis = jr_aset(TrueTypeFontUtil__uget__characterWidth((this)), (l_index), ji((jgetf_right((l_bounds)) - 3)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                ELSEIF (((jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 65) _ORELSE (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 81)) _ORELSE (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 82)) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((((jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 65) _ORELSE (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 81)) _ORELSE (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 82)) _ANDALSO (jexc = 0)) THEN
                     jdis = jr_aset(TrueTypeFontUtil__uget__characterWidth((this)), (l_index), ji((jgetf_right((l_bounds)) - 5)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                ELSEIF (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 77) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 77) _ANDALSO (jexc = 0)) THEN
                     jdis = jr_aset(TrueTypeFontUtil__uget__characterWidth((this)), (l_index), ji((jgetf_right((l_bounds)) - 6)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                ELSEIF (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 109) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 109) _ANDALSO (jexc = 0)) THEN
                     jdis = jr_aset(TrueTypeFontUtil__uget__characterWidth((this)), (l_index), ji((jgetf_right((l_bounds)) - 8)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 ELSE
                     jdis = jr_aset(TrueTypeFontUtil__uget__characterWidth((this)), (l_index), jgetf_right((l_bounds)))
                     IF (jexc <> 0) THEN
@@ -422,41 +444,55 @@ FUNCTION TrueTypeFontUtil__m_getFontWidths_2__pSI&& (this AS _INTEGER64, p_filen
                     END IF
                 END IF
             ELSE
-                IF (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 32) THEN
+                IF ((jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 32) _ANDALSO (jexc = 0)) THEN
                     jdis = jr_aset(TrueTypeFontUtil__uget__characterWidth((this)), (l_index), ji((jgetf_right((l_bounds)) + 10)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                ELSEIF ((((((jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 108) _ORELSE (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 105)) _ORELSE (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 106)) _ORELSE (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 46)) _ORELSE (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 33)) _ORELSE (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 124)) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF (((((((jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 108) _ORELSE (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 105)) _ORELSE (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 106)) _ORELSE (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 46)) _ORELSE (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 33)) _ORELSE (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 124)) _ANDALSO (jexc = 0)) THEN
                     jdis = jr_aset(TrueTypeFontUtil__uget__characterWidth((this)), (l_index), ji((jgetf_right((l_bounds)) + 6)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                ELSEIF ((((jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 102) _ORELSE (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 116)) _ORELSE (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 117)) _ORELSE (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 118)) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF (((((jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 102) _ORELSE (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 116)) _ORELSE (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 117)) _ORELSE (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 118)) _ANDALSO (jexc = 0)) THEN
                     jdis = jr_aset(TrueTypeFontUtil__uget__characterWidth((this)), (l_index), ji((jgetf_right((l_bounds)) + 1)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                ELSEIF (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 114) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 114) _ANDALSO (jexc = 0)) THEN
                     jdis = jr_aset(TrueTypeFontUtil__uget__characterWidth((this)), (l_index), ji((jgetf_right((l_bounds)) + 2)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                ELSEIF ((((jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 97) _ORELSE (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 98)) _ORELSE (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 103)) _ORELSE (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 117)) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF (((((jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 97) _ORELSE (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 98)) _ORELSE (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 103)) _ORELSE (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 117)) _ANDALSO (jexc = 0)) THEN
                     jdis = jr_aset(TrueTypeFontUtil__uget__characterWidth((this)), (l_index), ji((jgetf_right((l_bounds)) - 1)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                ELSEIF ((jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 111) _ORELSE (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 101)) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF (((jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 111) _ORELSE (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 101)) _ANDALSO (jexc = 0)) THEN
                     jdis = jr_aset(TrueTypeFontUtil__uget__characterWidth((this)), (l_index), ji((jgetf_right((l_bounds)) - 2)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                ELSEIF (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 109) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 109) _ANDALSO (jexc = 0)) THEN
                     jdis = jr_aset(TrueTypeFontUtil__uget__characterWidth((this)), (l_index), ji((jgetf_right((l_bounds)) - 7)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 ELSE
                     jdis = jr_aset(TrueTypeFontUtil__uget__characterWidth((this)), (l_index), jgetf_right((l_bounds)))
                     IF (jexc <> 0) THEN

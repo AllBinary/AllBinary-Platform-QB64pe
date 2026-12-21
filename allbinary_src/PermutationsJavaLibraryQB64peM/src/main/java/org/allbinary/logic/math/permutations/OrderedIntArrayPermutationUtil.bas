@@ -90,8 +90,12 @@ FUNCTION OrderedIntArrayPermutationUtil__m_getNext_1__pA__xintA&& (this AS _INTE
     DIM l_j AS _INTEGER64
     l_data = p_data
         l_length = jr_alen((l_data))
+        IF (jexc <> 0) THEN
+            OrderedIntArrayPermutationUtil__m_getNext_1__pA__xintA = 0
+            EXIT FUNCTION
+        END IF
         l_i = ji((l_length - 1))
-        DO WHILE (jr_aget((l_data), ji((l_i - 1))) >= jr_aget((l_data), (l_i)))
+        DO WHILE ((jr_aget((l_data), ji((l_i - 1))) >= jr_aget((l_data), (l_i))) _ANDALSO (jexc = 0))
             l_i = ji((l_i - 1))
         LOOP
         IF (jexc <> 0) THEN
@@ -99,7 +103,7 @@ FUNCTION OrderedIntArrayPermutationUtil__m_getNext_1__pA__xintA&& (this AS _INTE
             EXIT FUNCTION
         END IF
         l_j = l_length
-        DO WHILE (jr_aget((l_data), ji((l_j - 1))) <= jr_aget((l_data), ji((l_i - 1))))
+        DO WHILE ((jr_aget((l_data), ji((l_j - 1))) <= jr_aget((l_data), ji((l_i - 1)))) _ANDALSO (jexc = 0))
             l_j = ji((l_j - 1))
         LOOP
         IF (jexc <> 0) THEN

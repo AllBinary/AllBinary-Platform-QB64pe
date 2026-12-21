@@ -93,8 +93,15 @@ FUNCTION ImagesRatioUtil__m_isEqual_2__pAI__xBufferedImageA_int&& (this AS _INTE
     l_bufferedImageArray = p_bufferedImageArray
     l_totalImages = p_totalImages
         l_end = l_totalImages
-        IF (jr_alen((l_bufferedImageArray)) < l_totalImages) THEN
+        IF ((jr_alen((l_bufferedImageArray)) < l_totalImages) _ANDALSO (jexc = 0)) THEN
             l_end = jr_alen((l_bufferedImageArray))
+        IF (jexc <> 0) THEN
+            ImagesRatioUtil__m_isEqual_2__pAI__xBufferedImageA_int = 0
+            EXIT FUNCTION
+        END IF
+        ELSEIF (jexc <> 0) THEN
+            ImagesRatioUtil__m_isEqual_2__pAI__xBufferedImageA_int = 0
+            EXIT FUNCTION
         END IF
         l_ratio = (jd((jf(jl2d(jm_getWidth_0(jr_aget((l_bufferedImageArray), 0)))) / jf(jl2d(jm_getHeight_0(jr_aget((l_bufferedImageArray), 0)))))))
         IF (jexc <> 0) THEN
@@ -112,9 +119,11 @@ FUNCTION ImagesRatioUtil__m_isEqual_2__pAI__xBufferedImageA_int&& (this AS _INTE
                 IF (NOT (l_index < l_end)) THEN
                     EXIT DO
                 END IF
-            IF (jf((l_ratio)) <> jf((jd((jf(jl2d(jm_getWidth_0(jr_aget((l_bufferedImageArray), (l_index))))) / jf(jl2d(jm_getHeight_0(jr_aget((l_bufferedImageArray), (l_index)))))))))) THEN
+            IF ((jf((l_ratio)) <> jf((jd((jf(jl2d(jm_getWidth_0(jr_aget((l_bufferedImageArray), (l_index))))) / jf(jl2d(jm_getHeight_0(jr_aget((l_bufferedImageArray), (l_index)))))))))) _ANDALSO (jexc = 0)) THEN
                 ImagesRatioUtil__m_isEqual_2__pAI__xBufferedImageA_int = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
@@ -137,8 +146,15 @@ FUNCTION ImagesRatioUtil__m_getAverage_2__pAI__xBufferedImageA_int&& (this AS _I
     l_totalImages = p_totalImages
         l_ratio = jd(0.0#)
         l_end = l_totalImages
-        IF (jr_alen((l_bufferedImageArray)) < l_totalImages) THEN
+        IF ((jr_alen((l_bufferedImageArray)) < l_totalImages) _ANDALSO (jexc = 0)) THEN
             l_end = jr_alen((l_bufferedImageArray))
+        IF (jexc <> 0) THEN
+            ImagesRatioUtil__m_getAverage_2__pAI__xBufferedImageA_int = 0
+            EXIT FUNCTION
+        END IF
+        ELSEIF (jexc <> 0) THEN
+            ImagesRatioUtil__m_getAverage_2__pAI__xBufferedImageA_int = 0
+            EXIT FUNCTION
         END IF
         
             l_index = 0
@@ -247,7 +263,7 @@ FUNCTION ImagesRatioUtil__m_fudge_2__pOD__xBufferedImage_double&& (this AS _INTE
             ImagesRatioUtil__m_fudge_2__pOD__xBufferedImage_double = 0
             EXIT FUNCTION
         END IF
-        IF (jgetf_x((l_point)) > 0) THEN
+        IF ((jgetf_x((l_point)) > 0) _ANDALSO (jexc = 0)) THEN
             l_firstColumnBufferedImage = jm_getSubimage_4__hIIII((l_bufferedImage), 0, 0, 1, jm_getHeight_0((l_bufferedImage)))
             IF (jexc <> 0) THEN
                 ImagesRatioUtil__m_fudge_2__pOD__xBufferedImage_double = 0
@@ -271,7 +287,7 @@ FUNCTION ImagesRatioUtil__m_fudge_2__pOD__xBufferedImage_double&& (this AS _INTE
                         l_index = ji((l_index + 1))
                     END IF
                     jfirst_N71318 = 0
-                    IF (NOT (l_index < jgetf_x((l_point)))) THEN
+                    IF ((jexc <> 0) _ORELSE (NOT (l_index < jgetf_x((l_point))) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
                 jdis = jm_drawImage_4__hOIIN((l_g), (l_firstColumnBufferedImage), (l_index), 0, 0)
@@ -287,8 +303,11 @@ FUNCTION ImagesRatioUtil__m_fudge_2__pOD__xBufferedImage_double&& (this AS _INTE
                 ImagesRatioUtil__m_fudge_2__pOD__xBufferedImage_double = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ImagesRatioUtil__m_fudge_2__pOD__xBufferedImage_double = 0
+            EXIT FUNCTION
         END IF
-        IF (jgetf_y((l_point)) > 0) THEN
+        IF ((jgetf_y((l_point)) > 0) _ANDALSO (jexc = 0)) THEN
             l_firstRowBufferedImage = jm_getSubimage_4__hIIII((l_bufferedImage), 0, 0, jm_getWidth_0((l_bufferedImage)), 1)
             IF (jexc <> 0) THEN
                 ImagesRatioUtil__m_fudge_2__pOD__xBufferedImage_double = 0
@@ -312,7 +331,7 @@ FUNCTION ImagesRatioUtil__m_fudge_2__pOD__xBufferedImage_double&& (this AS _INTE
                         l_index = ji((l_index + 1))
                     END IF
                     jfirst_N71759 = 0
-                    IF (NOT (l_index < jgetf_y((l_point)))) THEN
+                    IF ((jexc <> 0) _ORELSE (NOT (l_index < jgetf_y((l_point))) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
                 jdis = jm_drawImage_4__hOIIN((l_g), (l_firstRowBufferedImage), 0, (l_index), 0)
@@ -328,6 +347,9 @@ FUNCTION ImagesRatioUtil__m_fudge_2__pOD__xBufferedImage_double&& (this AS _INTE
                 ImagesRatioUtil__m_fudge_2__pOD__xBufferedImage_double = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ImagesRatioUtil__m_fudge_2__pOD__xBufferedImage_double = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_drawImage_6__hOIIIIN((l_g), (l_bufferedImage), jgetf_x((l_point)), jgetf_y((l_point)), jm_getWidth_0((l_bufferedImage)), jm_getHeight_0((l_bufferedImage)), 0)
         IF (jexc <> 0) THEN
@@ -351,8 +373,15 @@ FUNCTION ImagesRatioUtil__m_fudge_3__pAID__xBufferedImageA_int_double&& (this AS
     l_totalImages = p_totalImages
     l_ratio = p_ratio
         l_end = l_totalImages
-        IF (jr_alen((l_bufferedImageArray)) < l_totalImages) THEN
+        IF ((jr_alen((l_bufferedImageArray)) < l_totalImages) _ANDALSO (jexc = 0)) THEN
             l_end = jr_alen((l_bufferedImageArray))
+        IF (jexc <> 0) THEN
+            ImagesRatioUtil__m_fudge_3__pAID__xBufferedImageA_int_double = 0
+            EXIT FUNCTION
+        END IF
+        ELSEIF (jexc <> 0) THEN
+            ImagesRatioUtil__m_fudge_3__pAID__xBufferedImageA_int_double = 0
+            EXIT FUNCTION
         END IF
         l_fudgedBufferedImageArray = jr_newArray((l_end))
         IF (jexc <> 0) THEN

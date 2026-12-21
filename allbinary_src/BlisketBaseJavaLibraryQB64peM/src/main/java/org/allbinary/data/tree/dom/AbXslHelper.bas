@@ -104,6 +104,9 @@ FUNCTION AbXslHelper__m_translate_2__pSS&& (this AS _INTEGER64, p_xsltFilePath A
                 EXIT DO
             END IF
             AbXslHelper__m_translate_2__pSS = jm_toString_0(jm_translate_3__hOOO__xStreamSource_StreamSource_StreamResult(XslHelper__s_getInstance_0, StreamSource__new_1((l_xsltFilePath)), StreamSource__new_1((l_xmlFilePath)), StreamResult__new_1((l_outputStream))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP

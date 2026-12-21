@@ -100,18 +100,24 @@ FUNCTION ImageArrayRotationUtil__m_process_3__pOSO__xImageProcessorInput_String_
     l_input = p_input
     l_visitor = p_visitor
         l_totalAngle = 0
-        IF (l_input = jgetf_UP(ImageArrayRotationUtil__uget_commonStrings((this)))) THEN
+        IF ((l_input = jgetf_UP(ImageArrayRotationUtil__uget_commonStrings((this)))) _ANDALSO (jexc = 0)) THEN
             l_totalAngle = Integer__s_valueOf_1__hI((-90))
             IF (jexc <> 0) THEN
                 ImageArrayRotationUtil__m_process_3__pOSO__xImageProcessorInput_String_ImageProcessedVisitor = 0
                 EXIT FUNCTION
             END IF
-        ELSEIF (l_input = jgetf_DOWN(ImageArrayRotationUtil__uget_commonStrings((this)))) THEN
+        ELSEIF (jexc <> 0) THEN
+            ImageArrayRotationUtil__m_process_3__pOSO__xImageProcessorInput_String_ImageProcessedVisitor = 0
+            EXIT FUNCTION
+        ELSEIF ((l_input = jgetf_DOWN(ImageArrayRotationUtil__uget_commonStrings((this)))) _ANDALSO (jexc = 0)) THEN
             l_totalAngle = Integer__s_valueOf_1__hI(90)
             IF (jexc <> 0) THEN
                 ImageArrayRotationUtil__m_process_3__pOSO__xImageProcessorInput_String_ImageProcessedVisitor = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ImageArrayRotationUtil__m_process_3__pOSO__xImageProcessorInput_String_ImageProcessedVisitor = 0
+            EXIT FUNCTION
         ELSE
             l_totalAngle = Integer__s_valueOfString_1((l_input))
             IF (jexc <> 0) THEN
@@ -133,7 +139,7 @@ FUNCTION ImageArrayRotationUtil__m_process_3__pOSO__xImageProcessorInput_String_
                     l_index = ji((l_index + 1))
                 END IF
                 jfirst_N68476 = 0
-                IF (NOT (l_index < jr_alen((l_bufferedImageArray)))) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_bufferedImageArray))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jm_putF_3__hSOS(ImageArrayRotationUtil__uget_logUtil((this)), jr_concat(ImageArrayRotationUtil__uget_TOTAL_ANGLE((this)), jr_strOf((l_totalAngle))), (this), jgetf_RUN(ImageArrayRotationUtil__uget_commonStrings((this))))

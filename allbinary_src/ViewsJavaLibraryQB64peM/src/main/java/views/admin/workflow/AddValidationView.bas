@@ -80,12 +80,15 @@ FUNCTION AddValidationView__m_isValid_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(AddValidationView__uget_logUtil((this)), jr_str("Failed to validate"), (this), jgetf_IS_VALID(AddValidationView__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     AddValidationView__m_isValid_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                AddValidationView__m_isValid_0 = 0
+                EXIT FUNCTION
             END IF
             AddValidationView__m_isValid_0 = 0
             EXIT FUNCTION
@@ -105,31 +108,41 @@ FUNCTION AddValidationView__m_validationInfo_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_get_2__hSS(jm_create2_0(WorkFlowEntityFactory__s_getInstance_0), jm_getName_0(AddValidationView__uget_workFlowInterface((this))), jm_getStoreName_0(jm_getTransformInfoInterface_0((this)))) <> 0) THEN
-                IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_get_2__hSS(jm_create2_0(WorkFlowEntityFactory__s_getInstance_0), jm_getName_0(AddValidationView__uget_workFlowInterface((this))), jm_getStoreName_0(jm_getTransformInfoInterface_0((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
+                IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_putF_3__hSOS(AddValidationView__uget_logUtil((this)), jr_str("Workflow already exist"), (this), jr_str("validationInfo()"))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 jdis = jm_append_1__hS((l_stringBuffer), jr_str("The WorkFlow name you selected is already in use.<br/>  Please select another Name.<br />"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             AddValidationView__m_validationInfo_0 = jm_toString_0((l_stringBuffer))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(AddValidationView__uget_logUtil((this)), jr_str("Failed to generate validation error info"), (this), jr_str("validationInfo()"), (l_e))
                 IF (jexc <> 0) THEN
                     AddValidationView__m_validationInfo_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                AddValidationView__m_validationInfo_0 = 0
+                EXIT FUNCTION
             END IF
             AddValidationView__m_validationInfo_0 = jr_str("Error Getting Validation Info")
             EXIT FUNCTION

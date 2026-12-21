@@ -115,13 +115,16 @@ FUNCTION DbWorkFlowFactory__m_getInstance_2__pOO__xAbeClientInformationInterface
                 EXIT DO
             END IF
             DbWorkFlowFactory__m_getInstance_2__pOO__xAbeClientInformationInterface_HashMap = WorkFlowWrapper__new_1((l_anyType))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_LicensingException)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_commonStrings = CommonStrings__s_getInstance_0
                 IF (jexc <> 0) THEN
                     DbWorkFlowFactory__m_getInstance_2__pOO__xAbeClientInformationInterface_HashMap = 0
@@ -132,6 +135,9 @@ FUNCTION DbWorkFlowFactory__m_getInstance_2__pOO__xAbeClientInformationInterface
                     DbWorkFlowFactory__m_getInstance_2__pOO__xAbeClientInformationInterface_HashMap = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                DbWorkFlowFactory__m_getInstance_2__pOO__xAbeClientInformationInterface_HashMap = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
@@ -141,7 +147,7 @@ FUNCTION DbWorkFlowFactory__m_getInstance_2__pOO__xAbeClientInformationInterface
         ELSEIF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_commonStrings = CommonStrings__s_getInstance_0
                 IF (jexc <> 0) THEN
                     DbWorkFlowFactory__m_getInstance_2__pOO__xAbeClientInformationInterface_HashMap = 0
@@ -152,6 +158,9 @@ FUNCTION DbWorkFlowFactory__m_getInstance_2__pOO__xAbeClientInformationInterface
                     DbWorkFlowFactory__m_getInstance_2__pOO__xAbeClientInformationInterface_HashMap = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                DbWorkFlowFactory__m_getInstance_2__pOO__xAbeClientInformationInterface_HashMap = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN

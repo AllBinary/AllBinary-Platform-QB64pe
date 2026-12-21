@@ -75,12 +75,15 @@ FUNCTION LogoImageFileUtil__m_saveFiles_1__pO__xFileItem&& (this AS _INTEGER64, 
                 EXIT FUNCTION
             END IF
         END IF
-        IF (jnot(jm_create_1__hO(LogoImageFileUtil__uget_directory((this)), LogoImageFileUtil__uget_imageFileAbPath((this)))) <> 0) THEN
+        IF ((jnot(jm_create_1__hO(LogoImageFileUtil__uget_directory((this)), LogoImageFileUtil__uget_imageFileAbPath((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jthrow(Exception__new_1(jr_str("Unable to save file to non creatable directory")))
             IF (jexc <> 0) THEN
                 LogoImageFileUtil__m_saveFiles_1__pO__xFileItem = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            LogoImageFileUtil__m_saveFiles_1__pO__xFileItem = 0
+            EXIT FUNCTION
         END IF
         l_originalImageFile = AbFile__s_createAbFile_1__hS(jr_concat(jm_toString_0(LogoImageFileUtil__uget_imageFileAbPath((this))), LogoImageFileUtil__uget_fileName((this))))
         IF (jexc <> 0) THEN

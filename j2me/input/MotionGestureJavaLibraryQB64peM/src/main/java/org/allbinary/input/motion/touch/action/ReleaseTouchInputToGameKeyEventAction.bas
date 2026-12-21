@@ -51,12 +51,15 @@ FUNCTION ReleaseTouchInputToGameKeyEventAction__initFields&& (this AS _INTEGER64
 END FUNCTION
 FUNCTION ReleaseTouchInputToGameKeyEventAction__s_getInstance_0&&
     jdis = ReleaseTouchInputToGameKeyEventAction__clinit
-        IF (ReleaseTouchInputToGameKeyEventAction__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+        IF ((ReleaseTouchInputToGameKeyEventAction__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             jdis = ReleaseTouchInputToGameKeyEventAction__sset_instance(ReleaseTouchInputToGameKeyEventAction__new_0)
             IF (jexc <> 0) THEN
                 ReleaseTouchInputToGameKeyEventAction__s_getInstance_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ReleaseTouchInputToGameKeyEventAction__s_getInstance_0 = 0
+            EXIT FUNCTION
         END IF
         ReleaseTouchInputToGameKeyEventAction__s_getInstance_0 = ReleaseTouchInputToGameKeyEventAction__sget_instance
         EXIT FUNCTION
@@ -77,7 +80,7 @@ FUNCTION ReleaseTouchInputToGameKeyEventAction__init_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_setGameKeyEvent_1__hU((this), jm_getInstanceForInput_2__hOO(GameKeyEventFactory__s_getInstance_0, (this), ReleaseTouchInputToGameKeyEventAction__uget_NONE((this))))
+            jdis = jm_setGameKeyEvent_1__hU__xGameKeyEvent((this), jm_getInstanceForInput_2__hOO(GameKeyEventFactory__s_getInstance_0, (this), ReleaseTouchInputToGameKeyEventAction__uget_NONE((this))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

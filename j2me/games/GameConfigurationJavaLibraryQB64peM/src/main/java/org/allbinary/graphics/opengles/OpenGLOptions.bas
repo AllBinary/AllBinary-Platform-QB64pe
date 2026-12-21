@@ -61,7 +61,7 @@ FUNCTION OpenGLOptions__m_init_0&& (this AS _INTEGER64)
             OpenGLOptions__m_init_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isFeature_1__hU(Features__s_getInstance_0, jgetf_OPENGL_OPTIONS((l_openGLFeatureFactory))) <> 0) THEN
+        IF ((jm_isFeature_1__hU(Features__s_getInstance_0, jgetf_OPENGL_OPTIONS((l_openGLFeatureFactory))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_openGLMultipleList = BasicArrayListD__new_0
             IF (jexc <> 0) THEN
                 OpenGLOptions__m_init_0 = 0
@@ -117,6 +117,9 @@ FUNCTION OpenGLOptions__m_init_0&& (this AS _INTEGER64)
                 OpenGLOptions__m_init_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            OpenGLOptions__m_init_0 = 0
+            EXIT FUNCTION
         END IF
     OpenGLOptions__m_init_0 = 0
     EXIT FUNCTION

@@ -135,7 +135,7 @@ END FUNCTION
 FUNCTION BasicEmailQueue__m_post_1__pO__xEmailInterface&& (this AS _INTEGER64, p_emailInterface AS _INTEGER64)
     DIM l_emailInterface AS _INTEGER64
     l_emailInterface = p_emailInterface
-        IF (jm_send_1__hO__xEmailInterface((this), (l_emailInterface)) <> 0) THEN
+        IF ((jm_send_1__hO__xEmailInterface((this), (l_emailInterface)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_remove_1__hO__xEmailInterface((this), (l_emailInterface))
             IF (jexc <> 0) THEN
                 BasicEmailQueue__m_post_1__pO__xEmailInterface = 0
@@ -146,6 +146,9 @@ FUNCTION BasicEmailQueue__m_post_1__pO__xEmailInterface&& (this AS _INTEGER64, p
                 BasicEmailQueue__m_post_1__pO__xEmailInterface = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            BasicEmailQueue__m_post_1__pO__xEmailInterface = 0
+            EXIT FUNCTION
         END IF
     BasicEmailQueue__m_post_1__pO__xEmailInterface = 0
     EXIT FUNCTION
@@ -175,7 +178,7 @@ FUNCTION BasicEmailQueue__m_processAllUnsent_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_send_1__hO__xEmailInterface((this), (l_emailInterface)) <> 0) THEN
+            IF ((jm_send_1__hO__xEmailInterface((this), (l_emailInterface)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_remove_1__hO__xEmailInterface((this), (l_emailInterface))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -184,6 +187,8 @@ FUNCTION BasicEmailQueue__m_processAllUnsent_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
@@ -198,21 +203,25 @@ FUNCTION BasicEmailQueue__m_send_1__pO__xEmailInterface&& (this AS _INTEGER64, p
     DIM l_e AS _INTEGER64
     l_emailInterface = p_emailInterface
         DO
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(BasicEmailQueue__uget_logUtil((this)), jr_concat(jr_str("Sending: "), jm_log_0((l_emailInterface))), (this), jr_str("send"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            jdis = Transport__s_send_1__hU(jm_getMimeMessage_0((l_emailInterface)))
+            jdis = Transport__s_send_1__hU__xMimeMessage(jm_getMimeMessage_0((l_emailInterface)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(BasicEmailQueue__uget_logUtil((this)), jr_concat(jr_str("Email Send Debug: "), jm_getDebugInfo_0((l_emailInterface))), (this), jr_str("send"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             BasicEmailQueue__m_send_1__pO__xEmailInterface = 1
             EXIT FUNCTION
@@ -221,12 +230,15 @@ FUNCTION BasicEmailQueue__m_send_1__pO__xEmailInterface&& (this AS _INTEGER64, p
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(BasicEmailQueue__uget_logUtil((this)), jr_concat(jr_str("Failed Email Send Debug: "), jm_getDebugInfo_0((l_emailInterface))), (this), jr_str("send"), (l_e))
                 IF (jexc <> 0) THEN
                     BasicEmailQueue__m_send_1__pO__xEmailInterface = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                BasicEmailQueue__m_send_1__pO__xEmailInterface = 0
+                EXIT FUNCTION
             END IF
             BasicEmailQueue__m_send_1__pO__xEmailInterface = 0
             EXIT FUNCTION

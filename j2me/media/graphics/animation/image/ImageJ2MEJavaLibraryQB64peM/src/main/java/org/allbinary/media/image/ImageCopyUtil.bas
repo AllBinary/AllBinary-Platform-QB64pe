@@ -120,7 +120,7 @@ FUNCTION ImageCopyUtil__m_createImage_1__pO__xImage&& (this AS _INTEGER64, p_ori
     DIM l_originalImage AS _INTEGER64
     DIM l_image AS _INTEGER64
     l_originalImage = p_originalImage
-        IF (jnot(jm_isFeature_1__hU(ImageCopyUtil__uget_features((this)), jgetf_POST_IMAGE_LOADING_MODIFICATION(ImageCopyUtil__uget_gameFeatureFactory((this))))) <> 0) THEN
+        IF ((jnot(jm_isFeature_1__hU(ImageCopyUtil__uget_features((this)), jgetf_POST_IMAGE_LOADING_MODIFICATION(ImageCopyUtil__uget_gameFeatureFactory((this))))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_put_4__hSOSO(ImageCopyUtil__uget_logUtil((this)), ImageCopyUtil__uget_NO_COPY((this)), (this), jgetf_CONSTRUCTOR(ImageCopyUtil__uget_commonStrings((this))), Exception__new_0)
             IF (jexc <> 0) THEN
                 ImageCopyUtil__m_createImage_1__pO__xImage = 0
@@ -128,19 +128,25 @@ FUNCTION ImageCopyUtil__m_createImage_1__pO__xImage&& (this AS _INTEGER64, p_ori
             END IF
             ImageCopyUtil__m_createImage_1__pO__xImage = l_originalImage
             EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            ImageCopyUtil__m_createImage_1__pO__xImage = 0
+            EXIT FUNCTION
         END IF
         l_image = jm_createImageWH_2__hII(ImageCopyUtil__uget_imageCreationUtil((this)), jm_getWidth_0((l_originalImage)), jm_getHeight_0((l_originalImage)))
         IF (jexc <> 0) THEN
             ImageCopyUtil__m_createImage_1__pO__xImage = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isMutable_0((l_image)) <> 0) THEN
+        IF ((jm_isMutable_0((l_image)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_drawImage_4__hOIII__xImage_int_int_int(jm_getGraphics_0((l_image)), (l_originalImage), 0, 0, ImageCopyUtil__uget_anchor((this)))
             IF (jexc <> 0) THEN
                 ImageCopyUtil__m_createImage_1__pO__xImage = 0
                 EXIT FUNCTION
             END IF
             ImageCopyUtil__m_createImage_1__pO__xImage = l_image
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            ImageCopyUtil__m_createImage_1__pO__xImage = 0
             EXIT FUNCTION
         ELSE
             jdis = jthrow(Exception__new_1(jr_str("Not Mutable")))
@@ -165,13 +171,16 @@ FUNCTION ImageCopyUtil__m_createImageScale_3__pODZ__xImage_float_boolean&& (this
     l_originalImage = p_originalImage
     l_canvasScale = p_canvasScale
     l_resize = p_resize
-        IF (jnot(jm_isFeature_1__hU(ImageCopyUtil__uget_features((this)), jgetf_POST_IMAGE_LOADING_MODIFICATION(ImageCopyUtil__uget_gameFeatureFactory((this))))) <> 0) THEN
+        IF ((jnot(jm_isFeature_1__hU(ImageCopyUtil__uget_features((this)), jgetf_POST_IMAGE_LOADING_MODIFICATION(ImageCopyUtil__uget_gameFeatureFactory((this))))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_put_4__hSOSO(ImageCopyUtil__uget_logUtil((this)), ImageCopyUtil__uget_NO_COPY((this)), (this), jgetf_CONSTRUCTOR(ImageCopyUtil__uget_commonStrings((this))), Exception__new_0)
             IF (jexc <> 0) THEN
                 ImageCopyUtil__m_createImageScale_3__pODZ__xImage_float_boolean = 0
                 EXIT FUNCTION
             END IF
             ImageCopyUtil__m_createImageScale_3__pODZ__xImage_float_boolean = l_originalImage
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            ImageCopyUtil__m_createImageScale_3__pODZ__xImage_float_boolean = 0
             EXIT FUNCTION
         END IF
         l_newWidth = jr_d2i((jd2f(jd((jf(jd2f(jl2d(jm_getWidth_0((l_originalImage))))) * jf((l_canvasScale)))))))
@@ -197,7 +206,7 @@ FUNCTION ImageCopyUtil__m_createImageScale_3__pODZ__xImage_float_boolean&& (this
             ImageCopyUtil__m_createImageScale_3__pODZ__xImage_float_boolean = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isMutable_0((l_image)) <> 0) THEN
+        IF ((jm_isMutable_0((l_image)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_halfWidthDelta = jidiv((ji((l_newWidth - jm_getWidth_0((l_originalImage))))), 2)
             IF (jexc <> 0) THEN
                 ImageCopyUtil__m_createImageScale_3__pODZ__xImage_float_boolean = 0
@@ -219,6 +228,9 @@ FUNCTION ImageCopyUtil__m_createImageScale_3__pODZ__xImage_float_boolean&& (this
                 EXIT FUNCTION
             END IF
             ImageCopyUtil__m_createImageScale_3__pODZ__xImage_float_boolean = l_image
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            ImageCopyUtil__m_createImageScale_3__pODZ__xImage_float_boolean = 0
             EXIT FUNCTION
         ELSE
             jdis = jthrow(Exception__new_1(jr_str("Not Mutable")))

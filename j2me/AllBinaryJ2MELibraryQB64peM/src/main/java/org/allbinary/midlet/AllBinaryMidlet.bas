@@ -81,12 +81,15 @@ FUNCTION AllBinaryMidlet__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION AllBinaryMidlet__s_getNullInstance_0&&
     jdis = AllBinaryMidlet__clinit
-        IF (AllBinaryMidlet__sget_NULL_ALLBINARY_MIDLET = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+        IF ((AllBinaryMidlet__sget_NULL_ALLBINARY_MIDLET = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             jdis = AllBinaryMidlet__sset_NULL_ALLBINARY_MIDLET(AllBinaryMidlet__new_0)
             IF (jexc <> 0) THEN
                 AllBinaryMidlet__s_getNullInstance_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            AllBinaryMidlet__s_getNullInstance_0 = 0
+            EXIT FUNCTION
         END IF
         AllBinaryMidlet__s_getNullInstance_0 = AllBinaryMidlet__sget_NULL_ALLBINARY_MIDLET
         EXIT FUNCTION

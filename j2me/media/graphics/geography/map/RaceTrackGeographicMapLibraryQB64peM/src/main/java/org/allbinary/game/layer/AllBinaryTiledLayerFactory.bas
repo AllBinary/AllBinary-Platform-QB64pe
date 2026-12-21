@@ -69,7 +69,7 @@ FUNCTION AllBinaryTiledLayerFactory__m_getInstance_2__pOO__xRaceTrackInfo_RaceTr
             AllBinaryTiledLayerFactory__m_getInstance_2__pOO__xRaceTrackInfo_RaceTrackData = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setCells_1__hU((l_allbinaryTiledLayer), jm_getMapArray_0((l_raceTrackData)))
+        jdis = jm_setCells_1__hU__xintAA((l_allbinaryTiledLayer), jm_getMapArray_0((l_raceTrackData)))
         IF (jexc <> 0) THEN
             AllBinaryTiledLayerFactory__m_getInstance_2__pOO__xRaceTrackInfo_RaceTrackData = 0
             EXIT FUNCTION
@@ -100,7 +100,7 @@ FUNCTION AllBinaryTiledLayerFactory__m_getMiniInstance_1__pO__xRaceTrackData&& (
             AllBinaryTiledLayerFactory__m_getMiniInstance_1__pO__xRaceTrackData = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setCells_1__hU((l_allbinaryTiledLayer), jm_getMapArray_0((l_raceTrackData)))
+        jdis = jm_setCells_1__hU__xintAA((l_allbinaryTiledLayer), jm_getMapArray_0((l_raceTrackData)))
         IF (jexc <> 0) THEN
             AllBinaryTiledLayerFactory__m_getMiniInstance_1__pO__xRaceTrackData = 0
             EXIT FUNCTION

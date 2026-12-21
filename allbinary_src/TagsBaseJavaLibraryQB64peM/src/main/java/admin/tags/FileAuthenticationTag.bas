@@ -156,12 +156,15 @@ FUNCTION FileAuthenticationTag__m_getFormData_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION FileAuthenticationTag__m_nextAttempt_0&& (this AS _INTEGER64)
-        IF ((FileAuthenticationTag__uget_attemptsInteger((this)) <> 0) _ANDALSO (jm_intValue_0(FileAuthenticationTag__uget_attemptsInteger((this))) > 0)) THEN
+        IF (((FileAuthenticationTag__uget_attemptsInteger((this)) <> 0) _ANDALSO (jm_intValue_0(FileAuthenticationTag__uget_attemptsInteger((this))) > 0)) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setAttempts_1__hO__xInteger(FileAuthenticationTag__uget_weblisketSession((this)), Integer__new_1(ji((jm_intValue_0(FileAuthenticationTag__uget_attemptsInteger((this))) + 1))))
             IF (jexc <> 0) THEN
                 FileAuthenticationTag__m_nextAttempt_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            FileAuthenticationTag__m_nextAttempt_0 = 0
+            EXIT FUNCTION
         ELSE
             jdis = jm_setAttempts_1__hO__xInteger(FileAuthenticationTag__uget_weblisketSession((this)), Integer__new_1(1))
             IF (jexc <> 0) THEN
@@ -196,15 +199,17 @@ FUNCTION FileAuthenticationTag__m_changePassword_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_compareTo_1__hS((l_newPassword), (l_newReenteredPassword)) <> 0) THEN
+            IF ((jm_compareTo_1__hS((l_newPassword), (l_newReenteredPassword)) <> 0) _ANDALSO (jexc = 0)) THEN
                 FileAuthenticationTag__m_changePassword_0 = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_installerInfo = InstallerInfo__new_0
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_isValid_2__hSS((l_installerInfo), (l_userName), (l_password)) <> 0) THEN
+            IF ((jm_isValid_2__hSS((l_installerInfo), (l_userName), (l_password)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_setPassword_1__hS((l_installerInfo), (l_newPassword))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -223,6 +228,8 @@ FUNCTION FileAuthenticationTag__m_changePassword_0&& (this AS _INTEGER64)
                 END IF
                 FileAuthenticationTag__m_changePassword_0 = 1
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             FileAuthenticationTag__m_changePassword_0 = 0
             EXIT FUNCTION
@@ -239,12 +246,15 @@ FUNCTION FileAuthenticationTag__m_changePassword_0&& (this AS _INTEGER64)
         ELSEIF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(FileAuthenticationTag__uget_logUtil((this)), jgetf_EXCEPTION(FileAuthenticationTag__uget_commonStrings((this))), (this), jr_str("invalidateSession()"), (l_e))
                 IF (jexc <> 0) THEN
                     FileAuthenticationTag__m_changePassword_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                FileAuthenticationTag__m_changePassword_0 = 0
+                EXIT FUNCTION
             END IF
             FileAuthenticationTag__m_changePassword_0 = 0
             EXIT FUNCTION
@@ -264,18 +274,24 @@ FUNCTION FileAuthenticationTag__m_invalidateSession_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             FileAuthenticationTag__m_invalidateSession_0 = jm_intValue_0(Integer__new_1(TagSupport__sget_EVAL_BODY_INCLUDE))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(FileAuthenticationTag__uget_logUtil((this)), jgetf_EXCEPTION(FileAuthenticationTag__uget_commonStrings((this))), (this), jr_str("invalidateSession()"), (l_e))
                 IF (jexc <> 0) THEN
                     FileAuthenticationTag__m_invalidateSession_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                FileAuthenticationTag__m_invalidateSession_0 = 0
+                EXIT FUNCTION
             END IF
             FileAuthenticationTag__m_invalidateSession_0 = TagSupport__sget_SKIP_BODY
             EXIT FUNCTION
@@ -313,7 +329,7 @@ FUNCTION FileAuthenticationTag__m_isSessionOld_0&& (this AS _INTEGER64)
                     EXIT DO
                 END IF
                 IF (l_timeFirst > l_timeCreated) THEN
-                    IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_AUTHENTICATION(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                    IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_AUTHENTICATION(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                         l_stringBuffer = StringMaker__new_0
                         IF (jexc <> 0) THEN
                             EXIT DO
@@ -346,31 +362,44 @@ FUNCTION FileAuthenticationTag__m_isSessionOld_0&& (this AS _INTEGER64)
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     END IF
                     FileAuthenticationTag__m_isSessionOld_0 = jm_booleanValue_0(1)
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
                     EXIT FUNCTION
                 END IF
             ELSE
-                IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_AUTHENTICATION(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_AUTHENTICATION(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_putF_3__hSOS(FileAuthenticationTag__uget_logUtil((this)), jr_str("Role Is Not In Session"), (this), jr_str("isSessionOld()"))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
             END IF
             FileAuthenticationTag__m_isSessionOld_0 = jm_booleanValue_0(jm_isRarelyUsedSession_0((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(FileAuthenticationTag__uget_logUtil((this)), jgetf_EXCEPTION(FileAuthenticationTag__uget_commonStrings((this))), (this), jr_str("isSessionOld()"), (l_e))
                 IF (jexc <> 0) THEN
                     FileAuthenticationTag__m_isSessionOld_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                FileAuthenticationTag__m_isSessionOld_0 = 0
+                EXIT FUNCTION
             END IF
             FileAuthenticationTag__m_isSessionOld_0 = 0
             EXIT FUNCTION
@@ -415,7 +444,7 @@ FUNCTION FileAuthenticationTag__m_isRarelyUsedSession_0&& (this AS _INTEGER64)
                 FileAuthenticationTag__m_isRarelyUsedSession_0 = 0
                 EXIT FUNCTION
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_AUTHENTICATION(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_AUTHENTICATION(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_stringBuffer = StringMaker__new_0
                 IF (jexc <> 0) THEN
                     FileAuthenticationTag__m_isRarelyUsedSession_0 = 0
@@ -456,14 +485,20 @@ FUNCTION FileAuthenticationTag__m_isRarelyUsedSession_0&& (this AS _INTEGER64)
                     FileAuthenticationTag__m_isRarelyUsedSession_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                FileAuthenticationTag__m_isRarelyUsedSession_0 = 0
+                EXIT FUNCTION
             END IF
         ELSE
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_AUTHENTICATION(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_AUTHENTICATION(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(FileAuthenticationTag__uget_logUtil((this)), jr_str("Role Is Not In Session"), (this), jr_str("isRarelyUsedSession()"))
                 IF (jexc <> 0) THEN
                     FileAuthenticationTag__m_isRarelyUsedSession_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                FileAuthenticationTag__m_isRarelyUsedSession_0 = 0
+                EXIT FUNCTION
             END IF
         END IF
         FileAuthenticationTag__m_isRarelyUsedSession_0 = 0
@@ -479,18 +514,24 @@ FUNCTION FileAuthenticationTag__m_isRoleValid_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             FileAuthenticationTag__m_isRoleValid_0 = jm_booleanValue_0(1)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(FileAuthenticationTag__uget_logUtil((this)), jgetf_EXCEPTION(FileAuthenticationTag__uget_commonStrings((this))), (this), jr_str("isRoleValid()"), (l_e))
                 IF (jexc <> 0) THEN
                     FileAuthenticationTag__m_isRoleValid_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                FileAuthenticationTag__m_isRoleValid_0 = 0
+                EXIT FUNCTION
             END IF
             FileAuthenticationTag__m_isRoleValid_0 = 0
             EXIT FUNCTION
@@ -516,6 +557,9 @@ FUNCTION FileAuthenticationTag__m_validRole_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             FileAuthenticationTag__m_validRole_0 = jm_toString_0((l_stringBuffer))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -523,12 +567,15 @@ FUNCTION FileAuthenticationTag__m_validRole_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to set valid role")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(FileAuthenticationTag__uget_logUtil((this)), jgetf_EXCEPTION(FileAuthenticationTag__uget_commonStrings((this))), (this), jr_str("validRole()"), (l_e))
                 IF (jexc <> 0) THEN
                     FileAuthenticationTag__m_validRole_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                FileAuthenticationTag__m_validRole_0 = 0
+                EXIT FUNCTION
             END IF
             FileAuthenticationTag__m_validRole_0 = l_error
             EXIT FUNCTION
@@ -562,6 +609,9 @@ FUNCTION FileAuthenticationTag__m_invalidRole_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             FileAuthenticationTag__m_invalidRole_0 = jm_toString_0((l_stringBuffer))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -569,12 +619,15 @@ FUNCTION FileAuthenticationTag__m_invalidRole_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to set role invalid")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(FileAuthenticationTag__uget_logUtil((this)), jgetf_EXCEPTION(FileAuthenticationTag__uget_commonStrings((this))), (this), jr_str("invalidRole()"), (l_e))
                 IF (jexc <> 0) THEN
                     FileAuthenticationTag__m_invalidRole_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                FileAuthenticationTag__m_invalidRole_0 = 0
+                EXIT FUNCTION
             END IF
             FileAuthenticationTag__m_invalidRole_0 = l_error
             EXIT FUNCTION
@@ -593,7 +646,7 @@ FUNCTION FileAuthenticationTag__m_isAuthenticationSessionValid_0&& (this AS _INT
     DIM l_mustBeOfRole AS _INTEGER64
     DIM l_e AS _INTEGER64
         DO
-            IF (jm_getFromString_1__hS(BooleanUtil__s_getInstance_0, FileAuthenticationTag__uget_authenticated((this))) <> 0) THEN
+            IF ((jm_getFromString_1__hS(BooleanUtil__s_getInstance_0, FileAuthenticationTag__uget_authenticated((this))) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_size = jm_size_0(FileAuthenticationTag__uget_roles((this)))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -613,30 +666,46 @@ FUNCTION FileAuthenticationTag__m_isAuthenticationSessionValid_0&& (this AS _INT
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    IF ((FileAuthenticationTag__uget_sessionUserName((this)) <> 0) _ANDALSO (jm_equals_1__hO__xBasicUserRole(FileAuthenticationTag__uget_role((this)), (l_mustBeOfRole)) <> 0)) THEN
+                    IF (((FileAuthenticationTag__uget_sessionUserName((this)) <> 0) _ANDALSO (jm_equals_1__hO__xBasicUserRole(FileAuthenticationTag__uget_role((this)), (l_mustBeOfRole)) <> 0)) _ANDALSO (jexc = 0)) THEN
                         FileAuthenticationTag__m_isAuthenticationSessionValid_0 = jm_booleanValue_0(1)
+                        IF (jexc <> 0) THEN
+                            EXIT DO
+                        END IF
                         EXIT FUNCTION
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     END IF
                     LOOP
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
                 FileAuthenticationTag__m_isAuthenticationSessionValid_0 = jm_booleanValue_0(0)
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             FileAuthenticationTag__m_isAuthenticationSessionValid_0 = jm_booleanValue_0(0)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(FileAuthenticationTag__uget_logUtil((this)), jgetf_EXCEPTION(FileAuthenticationTag__uget_commonStrings((this))), (this), jr_str("isAuthenticationSessionValid()"), (l_e))
                 IF (jexc <> 0) THEN
                     FileAuthenticationTag__m_isAuthenticationSessionValid_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                FileAuthenticationTag__m_isAuthenticationSessionValid_0 = 0
+                EXIT FUNCTION
             END IF
             FileAuthenticationTag__m_isAuthenticationSessionValid_0 = 0
             EXIT FUNCTION
@@ -653,55 +722,75 @@ FUNCTION FileAuthenticationTag__m_processIfNewLogin_0&& (this AS _INTEGER64)
     DIM l_installerInfo AS _INTEGER64
     DIM l_e AS _INTEGER64
         DO
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(FileAuthenticationTag__uget_logUtil((this)), jr_concat(jr_concat(jr_concat(jr_str("Starting for User: "), FileAuthenticationTag__uget_userName((this))), jr_str(" Attempt: ")), jr_strOf(jm_getAttempts_0(FileAuthenticationTag__uget_weblisketSession((this))))), (this), jr_str("processIfNewLogin()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF ((((FileAuthenticationTag__uget_userName((this)) <> 0) _ANDALSO (jm_compareTo_1__hS(FileAuthenticationTag__uget_userName((this)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)) <> 0)) _ANDALSO (FileAuthenticationTag__uget_password((this)) <> 0)) _ANDALSO (jm_compareTo_1__hS(FileAuthenticationTag__uget_password((this)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)) <> 0)) THEN
+            IF (((((FileAuthenticationTag__uget_userName((this)) <> 0) _ANDALSO (jm_compareTo_1__hS(FileAuthenticationTag__uget_userName((this)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)) <> 0)) _ANDALSO (FileAuthenticationTag__uget_password((this)) <> 0)) _ANDALSO (jm_compareTo_1__hS(FileAuthenticationTag__uget_password((this)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)) <> 0)) _ANDALSO (jexc = 0)) THEN
                 l_login = 0
                 l_installerInfo = InstallerInfo__new_0
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_isValid_2__hSS((l_installerInfo), FileAuthenticationTag__uget_userName((this)), FileAuthenticationTag__uget_password((this))) <> 0) THEN
+                IF ((jm_isValid_2__hSS((l_installerInfo), FileAuthenticationTag__uget_userName((this)), FileAuthenticationTag__uget_password((this))) <> 0) _ANDALSO (jexc = 0)) THEN
                     l_login = GLOBALS2__sget_LOGINSUCCESS
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 ELSE
                     l_login = GLOBALS2__sget_LOGINFAILED
                 END IF
-                IF (jm_compareTo_1__hS((l_login), GLOBALS2__sget_LOGINSUCCESS) = 0) THEN
+                IF ((jm_compareTo_1__hS((l_login), GLOBALS2__sget_LOGINSUCCESS) = 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_setAttempts_1__hO__xInteger(FileAuthenticationTag__uget_weblisketSession((this)), Integer__new_1(0))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
                     FileAuthenticationTag__m_processIfNewLogin_0 = jm_booleanValue_0(1)
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
                     EXIT FUNCTION
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 jdis = jm_nextAttempt_0((this))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
                 FileAuthenticationTag__m_processIfNewLogin_0 = jm_booleanValue_0(0)
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             jdis = jm_nextAttempt_0((this))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             FileAuthenticationTag__m_processIfNewLogin_0 = jm_booleanValue_0(0)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(FileAuthenticationTag__uget_logUtil((this)), jgetf_EXCEPTION(FileAuthenticationTag__uget_commonStrings((this))), (this), jr_str("processIfNewLogin()"), (l_e))
                 IF (jexc <> 0) THEN
                     FileAuthenticationTag__m_processIfNewLogin_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                FileAuthenticationTag__m_processIfNewLogin_0 = 0
+                EXIT FUNCTION
             END IF
             FileAuthenticationTag__m_processIfNewLogin_0 = 0
             EXIT FUNCTION
@@ -716,13 +805,18 @@ END FUNCTION
 FUNCTION FileAuthenticationTag__m_processInvalidation_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
         DO
-            IF (jm_getFromString_1__hS(BooleanUtil__s_getInstance_0, FileAuthenticationTag__uget_timeout((this))) <> 0) THEN
+            IF ((jm_getFromString_1__hS(BooleanUtil__s_getInstance_0, FileAuthenticationTag__uget_timeout((this))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_invalidateSession_0((this))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
                 FileAuthenticationTag__m_processInvalidation_0 = jm_booleanValue_0(1)
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             
                 jdis = jm_setTimeout_1__hS(FileAuthenticationTag__uget_weblisketSession((this)), jgetf_TRUE_STRING(BooleanFactory__s_getInstance_0))
@@ -730,18 +824,24 @@ FUNCTION FileAuthenticationTag__m_processInvalidation_0&& (this AS _INTEGER64)
                     EXIT DO
                 END IF
                 FileAuthenticationTag__m_processInvalidation_0 = jm_booleanValue_0(0)
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
                 EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(FileAuthenticationTag__uget_logUtil((this)), jgetf_EXCEPTION(FileAuthenticationTag__uget_commonStrings((this))), (this), jr_str("isSetToInvalidate()"), (l_e))
                 IF (jexc <> 0) THEN
                     FileAuthenticationTag__m_processInvalidation_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                FileAuthenticationTag__m_processInvalidation_0 = 0
+                EXIT FUNCTION
             END IF
             FileAuthenticationTag__m_processInvalidation_0 = 0
             EXIT FUNCTION
@@ -774,27 +874,33 @@ FUNCTION FileAuthenticationTag__m_doStartTag_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(FileAuthenticationTag__uget_logUtil((this)), jr_str("Started"), (this), jgetf_DO_START_TAG(FileAuthenticationTag__uget_tagStrings((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             IF (FileAuthenticationTag__uget_command((this)) <> 0) THEN
-                IF (jm_compareTo_1__hS(FileAuthenticationTag__uget_command((this)), GLOBALS2__sget_CHANGEPASSWORD) = 0) THEN
-                    IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                IF ((jm_compareTo_1__hS(FileAuthenticationTag__uget_command((this)), GLOBALS2__sget_CHANGEPASSWORD) = 0) _ANDALSO (jexc = 0)) THEN
+                    IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                         jdis = jm_putF_3__hSOS(FileAuthenticationTag__uget_logUtil((this)), jr_str("Change Password"), (this), jgetf_DO_START_TAG(FileAuthenticationTag__uget_tagStrings((this))))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     END IF
-                    IF (jnot(jm_changePassword_0((this))) <> 0) THEN
+                    IF ((jnot(jm_changePassword_0((this))) <> 0) _ANDALSO (jexc = 0)) THEN
                         jdis = jm_print_1__hS(jm_getOut_0(FileAuthenticationTag__uget_pageContext((this))), jr_str("Password Change Attempt Failed.<p>"))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
                         FileAuthenticationTag__m_doStartTag_0 = FileAuthenticationTag__uget_EVAL_BODY_INCLUDE((this))
                         EXIT FUNCTION
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     ELSE
                         jdis = jm_print_1__hS(jm_getOut_0(FileAuthenticationTag__uget_pageContext((this))), jr_str("Password Changed Successfully.<p>"))
                         IF (jexc <> 0) THEN
@@ -803,125 +909,170 @@ FUNCTION FileAuthenticationTag__m_doStartTag_0&& (this AS _INTEGER64)
                         FileAuthenticationTag__m_doStartTag_0 = FileAuthenticationTag__uget_SKIP_BODY((this))
                         EXIT FUNCTION
                     END IF
-                ELSEIF (jm_compareTo_1__hS(FileAuthenticationTag__uget_command((this)), WeblisketSessionData__sget_INVALIDATESESSION) = 0) THEN
-                    IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jm_compareTo_1__hS(FileAuthenticationTag__uget_command((this)), WeblisketSessionData__sget_INVALIDATESESSION) = 0) _ANDALSO (jexc = 0)) THEN
+                    IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                         jdis = jm_putF_3__hSOS(FileAuthenticationTag__uget_logUtil((this)), jr_str("INVALIDATESESSION"), (this), jgetf_DO_START_TAG(FileAuthenticationTag__uget_tagStrings((this))))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     END IF
                     FileAuthenticationTag__m_doStartTag_0 = jm_invalidateSession_0((this))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
                     EXIT FUNCTION
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 ELSE
-                    IF (jm_isSessionOld_0((this)) <> 0) THEN
-                        IF (jm_processInvalidation_0((this)) <> 0) THEN
-                            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                    IF ((jm_isSessionOld_0((this)) <> 0) _ANDALSO (jexc = 0)) THEN
+                        IF ((jm_processInvalidation_0((this)) <> 0) _ANDALSO (jexc = 0)) THEN
+                            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                                 jdis = jm_putF_3__hSOS(FileAuthenticationTag__uget_logUtil((this)), jr_str("Processing Invalidation"), (this), jgetf_DO_START_TAG(FileAuthenticationTag__uget_tagStrings((this))))
                                 IF (jexc <> 0) THEN
                                     EXIT DO
                                 END IF
+                            ELSEIF (jexc <> 0) THEN
+                                EXIT DO
                             END IF
                             jdis = jm_print_1__hS(jm_getOut_0(FileAuthenticationTag__uget_pageContext((this))), jr_str("Please login again.<p>"))
                             IF (jexc <> 0) THEN
                                 EXIT DO
                             END IF
-                            IF (jm_compareTo_1__hS(FileAuthenticationTag__uget_command((this)), GLOBALS2__sget_PROCESSBODYIFAUTHENTICATED) = 0) THEN
+                            IF ((jm_compareTo_1__hS(FileAuthenticationTag__uget_command((this)), GLOBALS2__sget_PROCESSBODYIFAUTHENTICATED) = 0) _ANDALSO (jexc = 0)) THEN
                                 FileAuthenticationTag__m_doStartTag_0 = TagSupport__sget_SKIP_BODY
                                 EXIT FUNCTION
+                            ELSEIF (jexc <> 0) THEN
+                                EXIT DO
                             ELSE
                                 FileAuthenticationTag__m_doStartTag_0 = TagSupport__sget_EVAL_BODY_INCLUDE
                                 EXIT FUNCTION
                             END IF
+                        ELSEIF (jexc <> 0) THEN
+                            EXIT DO
                         ELSE
-                            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                                 jdis = jm_putF_3__hSOS(FileAuthenticationTag__uget_logUtil((this)), jr_str("Preparing session for invalidation"), (this), jgetf_DO_START_TAG(FileAuthenticationTag__uget_tagStrings((this))))
                                 IF (jexc <> 0) THEN
                                     EXIT DO
                                 END IF
+                            ELSEIF (jexc <> 0) THEN
+                                EXIT DO
                             END IF
-                            IF (jm_compareTo_1__hS(FileAuthenticationTag__uget_command((this)), GLOBALS2__sget_PROCESSBODYIFAUTHENTICATED) = 0) THEN
+                            IF ((jm_compareTo_1__hS(FileAuthenticationTag__uget_command((this)), GLOBALS2__sget_PROCESSBODYIFAUTHENTICATED) = 0) _ANDALSO (jexc = 0)) THEN
                                 FileAuthenticationTag__m_doStartTag_0 = TagSupport__sget_SKIP_BODY
                                 EXIT FUNCTION
+                            ELSEIF (jexc <> 0) THEN
+                                EXIT DO
                             ELSE
                                 FileAuthenticationTag__m_doStartTag_0 = TagSupport__sget_EVAL_BODY_INCLUDE
                                 EXIT FUNCTION
                             END IF
                         END IF
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     END IF
-                    IF ((((((FileAuthenticationTag__uget_userName((this)) = 0) _ORELSE (jm_compareTo_1__hS(FileAuthenticationTag__uget_userName((this)), jgetf_EMPTY_STRING((l_stringUtil))) = 0))) _ANDALSO (((FileAuthenticationTag__uget_password((this)) = 0) _ORELSE (jm_compareTo_1__hS(FileAuthenticationTag__uget_password((this)), jgetf_EMPTY_STRING((l_stringUtil))) = 0)))) _ANDALSO (FileAuthenticationTag__uget_roles((this)) <> 0)) _ANDALSO (jm_isAuthenticationSessionValid_0((this)) <> 0)) THEN
-                        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                    IF (((((((FileAuthenticationTag__uget_userName((this)) = 0) _ORELSE (jm_compareTo_1__hS(FileAuthenticationTag__uget_userName((this)), jgetf_EMPTY_STRING((l_stringUtil))) = 0))) _ANDALSO (((FileAuthenticationTag__uget_password((this)) = 0) _ORELSE (jm_compareTo_1__hS(FileAuthenticationTag__uget_password((this)), jgetf_EMPTY_STRING((l_stringUtil))) = 0)))) _ANDALSO (FileAuthenticationTag__uget_roles((this)) <> 0)) _ANDALSO (jm_isAuthenticationSessionValid_0((this)) <> 0)) _ANDALSO (jexc = 0)) THEN
+                        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                             jdis = jm_putF_3__hSOS(FileAuthenticationTag__uget_logUtil((this)), jr_str("Authenticated session is valid"), (this), jgetf_DO_START_TAG(FileAuthenticationTag__uget_tagStrings((this))))
                             IF (jexc <> 0) THEN
                                 EXIT DO
                             END IF
+                        ELSEIF (jexc <> 0) THEN
+                            EXIT DO
                         END IF
-                        IF (jm_compareTo_1__hS(FileAuthenticationTag__uget_command((this)), GLOBALS2__sget_PROCESSBODYIFAUTHENTICATED) = 0) THEN
+                        IF ((jm_compareTo_1__hS(FileAuthenticationTag__uget_command((this)), GLOBALS2__sget_PROCESSBODYIFAUTHENTICATED) = 0) _ANDALSO (jexc = 0)) THEN
                             FileAuthenticationTag__m_doStartTag_0 = TagSupport__sget_EVAL_BODY_INCLUDE
                             EXIT FUNCTION
+                        ELSEIF (jexc <> 0) THEN
+                            EXIT DO
                         ELSE
                             FileAuthenticationTag__m_doStartTag_0 = TagSupport__sget_SKIP_BODY
                             EXIT FUNCTION
                         END IF
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     END IF
-                    IF (((FileAuthenticationTag__uget_userName((this)) <> 0) _ANDALSO (FileAuthenticationTag__uget_password((this)) <> 0)) _ANDALSO (jm_processIfNewLogin_0((this)) <> 0)) THEN
-                        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                    IF ((((FileAuthenticationTag__uget_userName((this)) <> 0) _ANDALSO (FileAuthenticationTag__uget_password((this)) <> 0)) _ANDALSO (jm_processIfNewLogin_0((this)) <> 0)) _ANDALSO (jexc = 0)) THEN
+                        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                             jdis = jm_putF_3__hSOS(FileAuthenticationTag__uget_logUtil((this)), jr_str("Processing new login."), (this), jgetf_DO_START_TAG(FileAuthenticationTag__uget_tagStrings((this))))
                             IF (jexc <> 0) THEN
                                 EXIT DO
                             END IF
+                        ELSEIF (jexc <> 0) THEN
+                            EXIT DO
                         END IF
-                        IF (jm_isRoleValid_0((this)) <> 0) THEN
-                            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                        IF ((jm_isRoleValid_0((this)) <> 0) _ANDALSO (jexc = 0)) THEN
+                            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                                 jdis = jm_putF_3__hSOS(FileAuthenticationTag__uget_logUtil((this)), jr_str("Role is valid - Processing new login"), (this), jgetf_DO_START_TAG(FileAuthenticationTag__uget_tagStrings((this))))
                                 IF (jexc <> 0) THEN
                                     EXIT DO
                                 END IF
+                            ELSEIF (jexc <> 0) THEN
+                                EXIT DO
                             END IF
-                            jdis = jm_print_1(jm_getOut_0(FileAuthenticationTag__uget_pageContext((this))), jr_strOf(FileAuthenticationTag__u_validRole_0((this))))
+                            jdis = jm_print_1__hS(jm_getOut_0(FileAuthenticationTag__uget_pageContext((this))), FileAuthenticationTag__u_validRole_0((this)))
                             IF (jexc <> 0) THEN
                                 EXIT DO
                             END IF
-                            IF (jm_compareTo_1__hS(FileAuthenticationTag__uget_command((this)), GLOBALS2__sget_PROCESSBODYIFAUTHENTICATED) = 0) THEN
+                            IF ((jm_compareTo_1__hS(FileAuthenticationTag__uget_command((this)), GLOBALS2__sget_PROCESSBODYIFAUTHENTICATED) = 0) _ANDALSO (jexc = 0)) THEN
                                 FileAuthenticationTag__m_doStartTag_0 = FileAuthenticationTag__uget_EVAL_BODY_INCLUDE((this))
                                 EXIT FUNCTION
+                            ELSEIF (jexc <> 0) THEN
+                                EXIT DO
                             ELSE
                                 FileAuthenticationTag__m_doStartTag_0 = FileAuthenticationTag__uget_SKIP_BODY((this))
                                 EXIT FUNCTION
                             END IF
+                        ELSEIF (jexc <> 0) THEN
+                            EXIT DO
                         ELSE
-                            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                                 jdis = jm_putF_3__hSOS(FileAuthenticationTag__uget_logUtil((this)), jr_str("Role is not valid - Processing new login"), (this), jgetf_DO_START_TAG(FileAuthenticationTag__uget_tagStrings((this))))
                                 IF (jexc <> 0) THEN
                                     EXIT DO
                                 END IF
+                            ELSEIF (jexc <> 0) THEN
+                                EXIT DO
                             END IF
-                            jdis = jm_print_1(jm_getOut_0(FileAuthenticationTag__uget_pageContext((this))), jr_strOf(FileAuthenticationTag__u_invalidRole_0((this))))
+                            jdis = jm_print_1__hS(jm_getOut_0(FileAuthenticationTag__uget_pageContext((this))), FileAuthenticationTag__u_invalidRole_0((this)))
                             IF (jexc <> 0) THEN
                                 EXIT DO
                             END IF
-                            IF (jm_compareTo_1__hS(FileAuthenticationTag__uget_command((this)), GLOBALS2__sget_PROCESSBODYIFAUTHENTICATED) = 0) THEN
+                            IF ((jm_compareTo_1__hS(FileAuthenticationTag__uget_command((this)), GLOBALS2__sget_PROCESSBODYIFAUTHENTICATED) = 0) _ANDALSO (jexc = 0)) THEN
                                 FileAuthenticationTag__m_doStartTag_0 = FileAuthenticationTag__uget_SKIP_BODY((this))
                                 EXIT FUNCTION
+                            ELSEIF (jexc <> 0) THEN
+                                EXIT DO
                             ELSE
                                 FileAuthenticationTag__m_doStartTag_0 = FileAuthenticationTag__uget_EVAL_BODY_INCLUDE((this))
                                 EXIT FUNCTION
                             END IF
                         END IF
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     ELSE
-                        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                             jdis = jm_putF_3__hSOS(FileAuthenticationTag__uget_logUtil((this)), jr_str("Invalid Login"), (this), jgetf_DO_START_TAG(FileAuthenticationTag__uget_tagStrings((this))))
                             IF (jexc <> 0) THEN
                                 EXIT DO
                             END IF
+                        ELSEIF (jexc <> 0) THEN
+                            EXIT DO
                         END IF
-                        IF ((((FileAuthenticationTag__uget_userName((this)) <> 0) _ANDALSO (jm_compareTo_1__hS(FileAuthenticationTag__uget_userName((this)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)) <> 0)) _ANDALSO (FileAuthenticationTag__uget_password((this)) <> 0)) _ANDALSO (jm_compareTo_1__hS(FileAuthenticationTag__uget_password((this)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)) <> 0)) THEN
+                        IF (((((FileAuthenticationTag__uget_userName((this)) <> 0) _ANDALSO (jm_compareTo_1__hS(FileAuthenticationTag__uget_userName((this)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)) <> 0)) _ANDALSO (FileAuthenticationTag__uget_password((this)) <> 0)) _ANDALSO (jm_compareTo_1__hS(FileAuthenticationTag__uget_password((this)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)) <> 0)) _ANDALSO (jexc = 0)) THEN
                             jdis = jm_print_1__hS(jm_getOut_0(FileAuthenticationTag__uget_pageContext((this))), jr_str("Sorry your username and/or password is invalid.<p>"))
                             IF (jexc <> 0) THEN
                                 EXIT DO
                             END IF
+                        ELSEIF (jexc <> 0) THEN
+                            EXIT DO
                         END IF
                     END IF
-                    IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                    IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                         l_stringBuffer = StringMaker__new_0
                         IF (jexc <> 0) THEN
                             EXIT DO
@@ -954,10 +1105,14 @@ FUNCTION FileAuthenticationTag__m_doStartTag_0&& (this AS _INTEGER64)
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     END IF
-                    IF (jm_compareTo_1__hS(FileAuthenticationTag__uget_command((this)), GLOBALS2__sget_PROCESSBODYIFAUTHENTICATED) = 0) THEN
+                    IF ((jm_compareTo_1__hS(FileAuthenticationTag__uget_command((this)), GLOBALS2__sget_PROCESSBODYIFAUTHENTICATED) = 0) _ANDALSO (jexc = 0)) THEN
                         FileAuthenticationTag__m_doStartTag_0 = TagSupport__sget_SKIP_BODY
                         EXIT FUNCTION
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     ELSE
                         FileAuthenticationTag__m_doStartTag_0 = TagSupport__sget_EVAL_BODY_INCLUDE
                         EXIT FUNCTION

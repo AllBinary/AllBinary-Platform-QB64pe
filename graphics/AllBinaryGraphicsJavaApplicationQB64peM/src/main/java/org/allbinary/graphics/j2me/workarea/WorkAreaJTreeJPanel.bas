@@ -145,7 +145,7 @@ FUNCTION WorkAreaJTreeJPanel__m_getNode_1__pA__xTreePathA&& (this AS _INTEGER64,
                         l_index = ji((l_index + 1))
                     END IF
                     jfirst_N73773 = 0
-                    IF (NOT (l_index < jr_alen((l_treePathArray)))) THEN
+                    IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_treePathArray))) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
                 jdis = jm_add_1__hO((l_basicArrayList), jm_getNode_1__hO((this), jr_aget((l_treePathArray), (l_index))))
@@ -285,12 +285,15 @@ FUNCTION WorkAreaJTreeJPanel__m_remove_1__pO__xTreePath&& (this AS _INTEGER64, p
             EXIT FUNCTION
         END IF
         IF (l_node <> 0) THEN
-            IF jisa(jclass(jm_getUserObject_0((l_node))), (jcid_CanvasTreeLabel)) THEN
+            IF (jisa(jclass(jm_getUserObject_0((l_node))), (jcid_CanvasTreeLabel)) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_removeCanvas_1__hO__xDefaultMutableTreeNode((this), (l_node))
                 IF (jexc <> 0) THEN
                     WorkAreaJTreeJPanel__m_remove_1__pO__xTreePath = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                WorkAreaJTreeJPanel__m_remove_1__pO__xTreePath = 0
+                EXIT FUNCTION
             ELSE
                 jdis = jm_removeGraphicItem_1__hO__xDefaultMutableTreeNode((this), (l_node))
                 IF (jexc <> 0) THEN
@@ -352,12 +355,15 @@ FUNCTION WorkAreaJTreeJPanel__m_copy_1__pO__xTreePath&& (this AS _INTEGER64, p_t
             EXIT FUNCTION
         END IF
         IF (l_node <> 0) THEN
-            IF jisa(jclass(jm_getUserObject_0((l_node))), (jcid_CanvasTreeLabel)) THEN
+            IF (jisa(jclass(jm_getUserObject_0((l_node))), (jcid_CanvasTreeLabel)) _ANDALSO (jexc = 0)) THEN
                 jdis = MyCanvasEventService__s_fire_1__hO__xMyCanvasEvent(MyCanvasEvent__new_1(MyCanvasEventSource__new_2(MyCanvasEventService__sget_DUPLICATE, (l_node))))
                 IF (jexc <> 0) THEN
                     WorkAreaJTreeJPanel__m_copy_1__pO__xTreePath = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                WorkAreaJTreeJPanel__m_copy_1__pO__xTreePath = 0
+                EXIT FUNCTION
             ELSE
                 jdis = MyGraphicItemEventService__s_fire_1__hO__xMyGraphicItemEvent(MyGraphicItemEvent__new_1(MyGraphicItemEventSource__new_2(MyGraphicItemEventService__sget_DUPLICATE, (l_node))))
                 IF (jexc <> 0) THEN
@@ -381,12 +387,15 @@ FUNCTION WorkAreaJTreeJPanel__m_rotate_2__pOD__xTreePath_double&& (this AS _INTE
             EXIT FUNCTION
         END IF
         IF (l_node <> 0) THEN
-            IF jisa(jclass(jm_getUserObject_0((l_node))), (jcid_CanvasTreeLabel)) THEN
+            IF (jisa(jclass(jm_getUserObject_0((l_node))), (jcid_CanvasTreeLabel)) _ANDALSO (jexc = 0)) THEN
                 jdis = MyCanvasEventService__s_fire_1__hO__xMyCanvasEvent(MyCanvasEvent__new_1(MyCanvasEventSource__new_3(MyCanvasEventService__sget_ROTATE, (l_angle), (l_node))))
                 IF (jexc <> 0) THEN
                     WorkAreaJTreeJPanel__m_rotate_2__pOD__xTreePath_double = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                WorkAreaJTreeJPanel__m_rotate_2__pOD__xTreePath_double = 0
+                EXIT FUNCTION
             ELSE
                 jdis = MyGraphicItemEventService__s_fire_1__hO__xMyGraphicItemEvent(MyGraphicItemEvent__new_1(MyGraphicItemEventSource__new_3(MyGraphicItemEventService__sget_ROTATE, (l_angle), (l_node))))
                 IF (jexc <> 0) THEN
@@ -601,8 +610,8 @@ FUNCTION WorkAreaJTreeJPanel__m_workAreaJTreeMousePressed_1__pO__xMouseEvent&& (
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_size_0((l_list)) > 0) THEN
-                IF (((jm_getModifiers_0((l_evt)) AND jgetf_BUTTON3_MASK((l_evt)))) = jgetf_BUTTON3_MASK((l_evt))) THEN
+            IF ((jm_size_0((l_list)) > 0) _ANDALSO (jexc = 0)) THEN
+                IF ((((jm_getModifiers_0((l_evt)) AND jgetf_BUTTON3_MASK((l_evt)))) = jgetf_BUTTON3_MASK((l_evt))) _ANDALSO (jexc = 0)) THEN
                     
                         l_index = 0
                         jfirst_N78221 = -1
@@ -611,18 +620,20 @@ FUNCTION WorkAreaJTreeJPanel__m_workAreaJTreeMousePressed_1__pO__xMouseEvent&& (
                                 l_index = ji((l_index + 1))
                             END IF
                             jfirst_N78221 = 0
-                            IF (NOT (l_index < jr_alen((l_selectedTreePathArray)))) THEN
+                            IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_selectedTreePathArray))) _ORELSE (jexc <> 0))) THEN
                                 EXIT DO
                             END IF
                         l_defaultMutableTreeNode = jm_get_1__hI((l_list), (l_index))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
-                        IF jisa(jclass(jm_getUserObject_0((l_defaultMutableTreeNode))), (jcid_CanvasTreeLabel)) THEN
+                        IF (jisa(jclass(jm_getUserObject_0((l_defaultMutableTreeNode))), (jcid_CanvasTreeLabel)) _ANDALSO (jexc = 0)) THEN
                             jdis = jm_show_3__hOUU(WorkAreaJTreeJPanel__uget_itemJPopupMenu((this)), (this), jm_getX_0((l_evt)), jm_getY_0((l_evt)))
                             IF (jexc <> 0) THEN
                                 EXIT DO
                             END IF
+                        ELSEIF (jexc <> 0) THEN
+                            EXIT DO
                         ELSE
                             jdis = jm_show_3__hOUU(WorkAreaJTreeJPanel__uget_itemJPopupMenu((this)), (this), jm_getX_0((l_evt)), jm_getY_0((l_evt)))
                             IF (jexc <> 0) THEN
@@ -633,8 +644,10 @@ FUNCTION WorkAreaJTreeJPanel__m_workAreaJTreeMousePressed_1__pO__xMouseEvent&& (
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
-                IF (((jm_getModifiers_0((l_evt)) AND jgetf_BUTTON1_MASK((l_evt)))) = jgetf_BUTTON1_MASK((l_evt))) THEN
+                IF ((((jm_getModifiers_0((l_evt)) AND jgetf_BUTTON1_MASK((l_evt)))) = jgetf_BUTTON1_MASK((l_evt))) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_deselectAll_0((this))
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -647,18 +660,20 @@ FUNCTION WorkAreaJTreeJPanel__m_workAreaJTreeMousePressed_1__pO__xMouseEvent&& (
                                 l_index = ji((l_index + 1))
                             END IF
                             jfirst_N78625 = 0
-                            IF (NOT (l_index < jr_alen((l_selectedTreePathArray)))) THEN
+                            IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_selectedTreePathArray))) _ORELSE (jexc <> 0))) THEN
                                 EXIT DO
                             END IF
                         l_defaultMutableTreeNode = jm_get_1__hI((l_list), (l_index))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
-                        IF jisa(jclass(jm_getUserObject_0((l_defaultMutableTreeNode))), (jcid_CanvasTreeLabel)) THEN
+                        IF (jisa(jclass(jm_getUserObject_0((l_defaultMutableTreeNode))), (jcid_CanvasTreeLabel)) _ANDALSO (jexc = 0)) THEN
                             jdis = MyCanvasEventService__s_fire_1__hO__xMyCanvasEvent(MyCanvasEvent__new_1(MyCanvasEventSource__new_2(MyCanvasEventService__sget_SELECT, (l_defaultMutableTreeNode))))
                             IF (jexc <> 0) THEN
                                 EXIT DO
                             END IF
+                        ELSEIF (jexc <> 0) THEN
+                            EXIT DO
                         ELSE
                             jdis = jm_selectGraphicItem_1__hO__xDefaultMutableTreeNode((this), (l_defaultMutableTreeNode))
                             IF (jexc <> 0) THEN
@@ -669,7 +684,11 @@ FUNCTION WorkAreaJTreeJPanel__m_workAreaJTreeMousePressed_1__pO__xMouseEvent&& (
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EXIT DO
         LOOP
@@ -749,7 +768,7 @@ FUNCTION WorkAreaJTreeJPanel__m_deleteJMenuItemMousePressed_1__pO__xMouseEvent&&
                         l_index = ji((l_index + 1))
                     END IF
                     jfirst_N79462 = 0
-                    IF (NOT (l_index < jr_alen((l_selectedTreePathArray)))) THEN
+                    IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_selectedTreePathArray))) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
                 l_treePath = jr_aget((l_selectedTreePathArray), (l_index))

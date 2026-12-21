@@ -209,11 +209,13 @@ FUNCTION InitInfoEntity__m_get_0&& (this AS _INTEGER64)
                 InitInfoEntity__m_get_0 = 1
                 EXIT FUNCTION
             ELSE
-                IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = PreLogUtil__s_put_3__hSSS(InitInfoEntity__uget_NOT_IN_DB((this)), InitInfoEntity__uget_NAME((this)), InitInfoEntity__uget_METHOD_GET((this)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 InitInfoEntity__m_get_0 = 0
                 EXIT FUNCTION
@@ -223,12 +225,15 @@ FUNCTION InitInfoEntity__m_get_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = PreLogUtil__s_putOE_4__hSSSU(jgetf_EXCEPTION(InitInfoEntity__uget_commonStrings((this))), InitInfoEntity__uget_NAME((this)), InitInfoEntity__uget_METHOD_GET((this)), (l_e))
                 IF (jexc <> 0) THEN
                     InitInfoEntity__m_get_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                InitInfoEntity__m_get_0 = 0
+                EXIT FUNCTION
             END IF
             InitInfoEntity__m_get_0 = 0
             EXIT FUNCTION
@@ -261,11 +266,13 @@ FUNCTION InitInfoEntity__m_is_0&& (this AS _INTEGER64)
                 InitInfoEntity__m_is_0 = 1
                 EXIT FUNCTION
             ELSE
-                IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = PreLogUtil__s_put_3__hSSS(InitInfoEntity__uget_NOT_IN_DB((this)), InitInfoEntity__uget_NAME((this)), InitInfoEntity__uget_METHOD_IS((this)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 InitInfoEntity__m_is_0 = 0
                 EXIT FUNCTION
@@ -275,12 +282,15 @@ FUNCTION InitInfoEntity__m_is_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = PreLogUtil__s_putOE_4__hSSSU(jgetf_EXCEPTION(InitInfoEntity__uget_commonStrings((this))), InitInfoEntity__uget_NAME((this)), InitInfoEntity__uget_METHOD_IS((this)), (l_e))
                 IF (jexc <> 0) THEN
                     InitInfoEntity__m_is_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                InitInfoEntity__m_is_0 = 0
+                EXIT FUNCTION
             END IF
             InitInfoEntity__m_is_0 = 0
             EXIT FUNCTION
@@ -293,7 +303,7 @@ FUNCTION InitInfoEntity__m_is_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InitInfoEntity__m_update_0&& (this AS _INTEGER64)
-        jdis = InitInfoEntity__u_updateWhere_3__hSSU((this), InitInfoEntity__uget_NOTHING((this)), InitInfoEntity__uget_NOTHING((this)), jm_toHashMap_0(InitInfo__s_getInstance_0))
+        jdis = InitInfoEntity__u_updateWhere_3__hSSU__xString_String_HashMap((this), InitInfoEntity__uget_NOTHING((this)), InitInfoEntity__uget_NOTHING((this)), jm_toHashMap_0(InitInfo__s_getInstance_0))
         IF (jexc <> 0) THEN
             InitInfoEntity__m_update_0 = 0
             EXIT FUNCTION
@@ -334,12 +344,15 @@ FUNCTION InitInfoEntity__m_add_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = PreLogUtil__s_putOE_4__hSSSU(jgetf_EXCEPTION(InitInfoEntity__uget_commonStrings((this))), InitInfoEntity__uget_NAME((this)), InitInfoEntity__uget_METHOD_ADD((this)), (l_e))
                 IF (jexc <> 0) THEN
                     InitInfoEntity__m_add_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                InitInfoEntity__m_add_0 = 0
+                EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
@@ -351,8 +364,11 @@ FUNCTION InitInfoEntity__m_add_0&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION InitInfoEntity__m_createTable_0&& (this AS _INTEGER64)
     DIM l_stringBuffer AS _INTEGER64
-        IF (InitSql__m_createTable_1__hS((this), InitInfoEntity__uget_tableData((this))) <> 0) THEN
+        IF ((InitSql__m_createTable_1__hS((this), InitInfoEntity__uget_tableData((this))) <> 0) _ANDALSO (jexc = 0)) THEN
             InitInfoEntity__m_createTable_0 = jr_concat(InitInfoEntity__uget_tableName((this)), InitInfoEntity__uget_CREATED_SUCCESS((this)))
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            InitInfoEntity__m_createTable_0 = 0
             EXIT FUNCTION
         ELSE
             l_stringBuffer = StringMaker__new_0

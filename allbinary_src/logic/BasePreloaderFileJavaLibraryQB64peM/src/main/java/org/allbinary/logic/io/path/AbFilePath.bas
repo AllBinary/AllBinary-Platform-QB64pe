@@ -61,7 +61,7 @@ FUNCTION AbFilePath__init_1&& (this AS _INTEGER64, p_aPath AS _INTEGER64)
             AbFilePath__init_1 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setPath_1__hS((this), jm_adjust_1__hU((l_abPathUtil), jm_getPathFromPath_1__hS((this), jm_toString_0(jm_removeNameFromPath_1__hS((l_abPathUtil), (l_aPath))))))
+        jdis = jm_setPath_1__hS((this), jm_adjust_1__hS((l_abPathUtil), jm_getPathFromPath_1__hS((this), jm_toString_0(jm_removeNameFromPath_1__hS((l_abPathUtil), (l_aPath))))))
         IF (jexc <> 0) THEN
             AbFilePath__init_1 = 0
             EXIT FUNCTION

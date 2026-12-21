@@ -63,9 +63,11 @@ END FUNCTION
 FUNCTION CustomizersValidationView__m_isValid_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
         DO
-            IF (jm_size_0(CustomizersValidationView__uget_customizersVector((this))) > 0) THEN
+            IF ((jm_size_0(CustomizersValidationView__uget_customizersVector((this))) > 0) _ANDALSO (jexc = 0)) THEN
                 CustomizersValidationView__m_isValid_0 = 1
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 CustomizersValidationView__m_isValid_0 = 0
             EXIT FUNCTION
@@ -75,12 +77,15 @@ FUNCTION CustomizersValidationView__m_isValid_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(CustomizersValidationView__uget_logUtil((this)), jr_str("Failed to validate"), (this), jgetf_IS_VALID(CustomizersValidationView__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     CustomizersValidationView__m_isValid_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                CustomizersValidationView__m_isValid_0 = 0
+                EXIT FUNCTION
             END IF
             CustomizersValidationView__m_isValid_0 = 0
             EXIT FUNCTION
@@ -102,12 +107,15 @@ FUNCTION CustomizersValidationView__m_validationInfo_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(CustomizersValidationView__uget_logUtil((this)), jr_str("Failed to generate validation error info"), (this), jr_str("validationInfo()"), (l_e))
                 IF (jexc <> 0) THEN
                     CustomizersValidationView__m_validationInfo_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                CustomizersValidationView__m_validationInfo_0 = 0
+                EXIT FUNCTION
             END IF
             CustomizersValidationView__m_validationInfo_0 = jr_str("Error Getting Validation Info")
             EXIT FUNCTION

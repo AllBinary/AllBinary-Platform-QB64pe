@@ -50,7 +50,7 @@ FUNCTION BasicGameDemoPaintable__init_3&& (this AS _INTEGER64, p_mainDemoStatePa
     END IF
     jdis = BasicGameDemoPaintable__initFields((this))
         jdis = BasicGameDemoPaintable__uset_mainDemoStatePaintable((this), (l_mainDemoStatePaintable))
-        jdis = jm_setCurrentStatePaintable_1__hU((this), NullPaintable__s_getInstance_0)
+        jdis = jm_setCurrentStatePaintable_1__hU__xPaintable((this), NullPaintable__s_getInstance_0)
         IF (jexc <> 0) THEN
             BasicGameDemoPaintable__init_3 = 0
             EXIT FUNCTION

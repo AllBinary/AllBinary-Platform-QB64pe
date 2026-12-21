@@ -41,6 +41,10 @@ FUNCTION BasicUserRole__init_4&& (this AS _INTEGER64, p_aRole AS _INTEGER64, p_a
     l_aSessionTimeout = p_aSessionTimeout
     l_aSessionInactivityTimeout = p_aSessionInactivityTimeout
         jdis = BasicUserRole__init_5((this), (l_aRole), (l_aRole), (l_a_int_RoleId), (l_aSessionTimeout), (l_aSessionInactivityTimeout))
+        IF (jexc <> 0) THEN
+            BasicUserRole__init_4 = 0
+            EXIT FUNCTION
+        END IF
     BasicUserRole__init_4 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -125,8 +129,11 @@ END FUNCTION
 FUNCTION BasicUserRole__m_equals_1__pO__xBasicUserRole&& (this AS _INTEGER64, p_basicUserRole AS _INTEGER64)
     DIM l_basicUserRole AS _INTEGER64
     l_basicUserRole = p_basicUserRole
-        IF (jm_getRoleId_0((this)) = jm_getRoleId_0((l_basicUserRole))) THEN
+        IF ((jm_getRoleId_0((this)) = jm_getRoleId_0((l_basicUserRole))) _ANDALSO (jexc = 0)) THEN
             BasicUserRole__m_equals_1__pO__xBasicUserRole = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            BasicUserRole__m_equals_1__pO__xBasicUserRole = 0
             EXIT FUNCTION
         END IF
         BasicUserRole__m_equals_1__pO__xBasicUserRole = 0

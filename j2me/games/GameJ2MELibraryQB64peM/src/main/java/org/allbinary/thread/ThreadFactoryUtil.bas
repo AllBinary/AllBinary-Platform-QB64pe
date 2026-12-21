@@ -107,7 +107,7 @@ FUNCTION ThreadFactoryUtil__m_getInstanceType_2__pOI__xRunnable_int&& (this AS _
             ThreadFactoryUtil__m_getInstanceType_2__pOI__xRunnable_int = 0
             EXIT FUNCTION
         END IF
-        IF (J2MEUtil__s_isHTML_0 <> 0) THEN
+        IF ((J2MEUtil__s_isHTML_0 <> 0) _ANDALSO (jexc = 0)) THEN
             IF ((l_type = DemoCanvas__sget_TYPE) _ORELSE (l_type = AllBinaryGameCanvas__sget_TYPE)) THEN
                 l_demoGameSingleThreadStartRunnable = RunnableCanvasSingleThreadStartRunnable__new_1((l_runnable))
                 IF (jexc <> 0) THEN
@@ -146,6 +146,9 @@ FUNCTION ThreadFactoryUtil__m_getInstanceType_2__pOI__xRunnable_int&& (this AS _
                     EXIT FUNCTION
                 END IF
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ThreadFactoryUtil__m_getInstanceType_2__pOI__xRunnable_int = 0
+            EXIT FUNCTION
         END IF
         l_thread = Thread__new_2((l_runnable), jm_toString_0((l_runnable)))
         IF (jexc <> 0) THEN

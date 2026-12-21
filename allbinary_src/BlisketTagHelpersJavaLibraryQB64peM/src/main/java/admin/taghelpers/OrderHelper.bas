@@ -60,12 +60,15 @@ FUNCTION OrderHelper__init_2&& (this AS _INTEGER64, p_propertiesHashMap AS _INTE
             OrderHelper__init_2 = 0
             EXIT FUNCTION
         END IF
-        IF (jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_storeName))) <> 0) THEN
+        IF ((jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_storeName))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = OrderHelper__uset_storeFrontInterface((this), StoreFrontFactory__s_getInstance_1__hS((l_storeName)))
             IF (jexc <> 0) THEN
                 OrderHelper__init_2 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            OrderHelper__init_2 = 0
+            EXIT FUNCTION
         END IF
         jdis = OrderHelper__uset_weblisketSession((this), WeblisketSession__new_2(OrderHelper__uget_propertiesHashMap((this)), OrderHelper__uget_pageContext((this))))
         IF (jexc <> 0) THEN
@@ -109,7 +112,7 @@ FUNCTION OrderHelper__m_setPaymentGateway_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_requestPaymentGateway))) <> 0) THEN
+            IF ((jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_requestPaymentGateway))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_setPaymentMethod_1__hS(OrderHelper__uget_weblisketSession((this)), (l_requestPaymentGateway))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -119,6 +122,8 @@ FUNCTION OrderHelper__m_setPaymentGateway_0&& (this AS _INTEGER64)
                     EXIT DO
                 END IF
                 l_paymentGatewayBoolean = 1
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_paymentGatewayEntityInterface = PaymentGatewayEntityFactory__s_getInstance_0
             IF (jexc <> 0) THEN
@@ -128,7 +133,7 @@ FUNCTION OrderHelper__m_setPaymentGateway_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_size_0((l_paymentTypeVector)) = 1) THEN
+            IF ((jm_size_0((l_paymentTypeVector)) = 1) _ANDALSO (jexc = 0)) THEN
                 l_paymentType = jm_get_1__hI((l_paymentTypeVector), 0)
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -150,8 +155,10 @@ FUNCTION OrderHelper__m_setPaymentGateway_0&& (this AS _INTEGER64)
                     EXIT DO
                 END IF
                 l_paymentGatewayBoolean = 1
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_stringBuffer = StringMaker__new_0
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -176,6 +183,8 @@ FUNCTION OrderHelper__m_setPaymentGateway_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             OrderHelper__m_setPaymentGateway_0 = l_paymentGatewayBoolean
             EXIT FUNCTION
@@ -184,7 +193,7 @@ FUNCTION OrderHelper__m_setPaymentGateway_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_stringBuffer = StringMaker__new_0
                 IF (jexc <> 0) THEN
                     OrderHelper__m_setPaymentGateway_0 = 0
@@ -234,6 +243,9 @@ FUNCTION OrderHelper__m_setPaymentGateway_0&& (this AS _INTEGER64)
                     OrderHelper__m_setPaymentGateway_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                OrderHelper__m_setPaymentGateway_0 = 0
+                EXIT FUNCTION
             END IF
             OrderHelper__m_setPaymentGateway_0 = 0
             EXIT FUNCTION
@@ -265,11 +277,13 @@ FUNCTION OrderHelper__m_process_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(OrderHelper__uget_logUtil((this)), jr_concat(jr_str("Successfully Processed Order: "), (l_result)), (this), jr_str("processOrder()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             OrderHelper__m_process_0 = l_result
             EXIT FUNCTION
@@ -313,12 +327,15 @@ FUNCTION OrderHelper__m_process_0&& (this AS _INTEGER64)
                 OrderHelper__m_process_0 = 0
                 EXIT FUNCTION
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(OrderHelper__uget_logUtil((this)), jgetf_EXCEPTION(OrderHelper__uget_commonStrings((this))), (this), jgetf_PROCESS(OrderHelper__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     OrderHelper__m_process_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                OrderHelper__m_process_0 = 0
+                EXIT FUNCTION
             END IF
             OrderHelper__m_process_0 = l_error
             EXIT FUNCTION

@@ -92,7 +92,7 @@ FUNCTION LazyImageRotationAnimation__init_5&& (this AS _INTEGER64, p_layoutIndex
             EXIT FUNCTION
         END IF
         ' local class ActualRotationAnimation
-        jdis = LazyImageRotationAnimation__uset_animation((this), ActualRotationAnimation__initCaptured(ActualRotationAnimation__new_1((this)), (l_animationBehavior)))
+        jdis = LazyImageRotationAnimation__uset_animation((this), ActualRotationAnimation__initCaptured(ActualRotationAnimation__new_2((this), (this)), (l_animationBehavior)))
         IF (jexc <> 0) THEN
             LazyImageRotationAnimation__init_5 = 0
             EXIT FUNCTION
@@ -504,13 +504,13 @@ FUNCTION LazyImageRotationAnimation__m_toString_0&& (this AS _INTEGER64)
             LazyImageRotationAnimation__m_toString_0 = 0
             EXIT FUNCTION
         END IF
-        LazyImageRotationAnimation__m_toString_0 = jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hU(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, RotationAnimation__m_toString_0((this))), jgetf_SPACE((l_commonSeps))), jm_getName_0((l_image))), jgetf_SPACE((l_commonSeps))), ji(jm_getWidth_0((l_image)))), jgetf_SPACE((l_commonSeps))), jm_getHeight_0((l_image))))
+        LazyImageRotationAnimation__m_toString_0 = jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, RotationAnimation__m_toString_0((this))), jgetf_SPACE((l_commonSeps))), jm_getName_0((l_image))), jgetf_SPACE((l_commonSeps))), jm_getWidth_0((l_image))), jgetf_SPACE((l_commonSeps))), jm_getHeight_0((l_image))))
         EXIT FUNCTION
     LazyImageRotationAnimation__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass ActualRotationAnimation extends RotationAnimation
-' jfield ActualRotationAnimation c_animationBehavior lazyImageRotationAnimation index
+' jfield ActualRotationAnimation jouter c_animationBehavior lazyImageRotationAnimation index
 FUNCTION ActualRotationAnimation__initCaptured&& (this AS _INTEGER64, p_c_animationBehavior AS _INTEGER64)
     IF (this = 0) THEN
         ActualRotationAnimation__initCaptured = 0
@@ -536,29 +536,30 @@ FUNCTION ActualRotationAnimation__initFields&& (this AS _INTEGER64)
     ActualRotationAnimation__initFields = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ActualRotationAnimation__init_1&& (this AS _INTEGER64, p_lazyImageRotationAnimation AS _INTEGER64)
+FUNCTION ActualRotationAnimation__init_2&& (this AS _INTEGER64, p_jouter AS _INTEGER64, p_lazyImageRotationAnimation AS _INTEGER64)
     DIM l_lazyImageRotationAnimation AS _INTEGER64
+    jdis = ActualRotationAnimation__uset_jouter((this), (p_jouter))
     l_lazyImageRotationAnimation = p_lazyImageRotationAnimation
                 jdis = RotationAnimation__init_3((this), AngleInfo__s_getInstance_1__hI(jgetf_QUARTER_TOTAL_ANGLE(AngleFactory__s_getInstance_0)), CircularIndexUtil__s_createInstance_1__hI(4), ActualRotationAnimation__uget_c_animationBehavior((this)))
                 IF (jexc <> 0) THEN
-                    ActualRotationAnimation__init_1 = 0
+                    ActualRotationAnimation__init_2 = 0
                     EXIT FUNCTION
                 END IF
                 jdis = ActualRotationAnimation__initFields((this))
                 jdis = ActualRotationAnimation__uset_lazyImageRotationAnimation((this), (l_lazyImageRotationAnimation))
-    ActualRotationAnimation__init_1 = 0
+    ActualRotationAnimation__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ActualRotationAnimation__new_1&& (p_lazyImageRotationAnimation AS _INTEGER64)
+FUNCTION ActualRotationAnimation__new_2&& (p_jouter AS _INTEGER64, p_lazyImageRotationAnimation AS _INTEGER64)
     DIM this AS _INTEGER64
     jdis = ActualRotationAnimation__clinit
     this = jnew((jcid_ActualRotationAnimation), (jsize_ActualRotationAnimation))
-    jdis = ActualRotationAnimation__init_1((this), (p_lazyImageRotationAnimation))
+    jdis = ActualRotationAnimation__init_2((this), (p_jouter), (p_lazyImageRotationAnimation))
     IF (jexc <> 0) THEN
-        ActualRotationAnimation__new_1 = 0
+        ActualRotationAnimation__new_2 = 0
         EXIT FUNCTION
     END IF
-    ActualRotationAnimation__new_1 = this
+    ActualRotationAnimation__new_2 = this
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ActualRotationAnimation__m_setFrame_1__pI&& (this AS _INTEGER64, p_index AS _INTEGER64)
@@ -589,6 +590,9 @@ FUNCTION ActualRotationAnimation__m_paintXY_3__pOII__xGraphics_int_int&& (this A
                         EXIT DO
                     END IF
                     jdis = jsetf_animation(ActualRotationAnimation__uget_lazyImageRotationAnimation((this)), jgetf_NULL_INDEX_ANIMATION(ActualRotationAnimation__uget_lazyImageRotationAnimation((this))))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
                     EXIT DO
                 LOOP
                 IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
@@ -629,6 +633,9 @@ FUNCTION ActualRotationAnimation__m_paintThreedXYZ_4__pOIII__xGraphics_int_int_i
                         EXIT DO
                     END IF
                     jdis = jsetf_animation(ActualRotationAnimation__uget_lazyImageRotationAnimation((this)), jgetf_NULL_INDEX_ANIMATION(ActualRotationAnimation__uget_lazyImageRotationAnimation((this))))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
                     EXIT DO
                 LOOP
                 IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN

@@ -120,7 +120,7 @@ FUNCTION BasicTouchButtonCellPositionFactory__init_0&& (this AS _INTEGER64)
             BasicTouchButtonCellPositionFactory__init_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_getTotalRows_0((l_touchButtonLocationHelper)) > 2) THEN
+        IF ((jm_getTotalRows_0((l_touchButtonLocationHelper)) > 2) _ANDALSO (jexc = 0)) THEN
             jdis = BasicTouchButtonCellPositionFactory__uset_SECOND_FROM_TOP_LEFT((this), jm_getInstanceColRow_2__hII((l_cellPositionFactory), 0, 1))
             IF (jexc <> 0) THEN
                 BasicTouchButtonCellPositionFactory__init_0 = 0
@@ -131,11 +131,22 @@ FUNCTION BasicTouchButtonCellPositionFactory__init_0&& (this AS _INTEGER64)
                 BasicTouchButtonCellPositionFactory__init_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            BasicTouchButtonCellPositionFactory__init_0 = 0
+            EXIT FUNCTION
         ELSE
             jdis = BasicTouchButtonCellPositionFactory__uset_SECOND_FROM_TOP_LEFT((this), jgetf_NONE((l_cellPositionFactory)))
+            IF (jexc <> 0) THEN
+                BasicTouchButtonCellPositionFactory__init_0 = 0
+                EXIT FUNCTION
+            END IF
             jdis = BasicTouchButtonCellPositionFactory__uset_SECOND_FROM_TOP_RIGHT((this), jgetf_NONE((l_cellPositionFactory)))
+            IF (jexc <> 0) THEN
+                BasicTouchButtonCellPositionFactory__init_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        IF (jm_getTotalRows_0((l_touchButtonLocationHelper)) >= 4) THEN
+        IF ((jm_getTotalRows_0((l_touchButtonLocationHelper)) >= 4) _ANDALSO (jexc = 0)) THEN
             jdis = BasicTouchButtonCellPositionFactory__uset_THIRD_FROM_BOTTOM_RIGHT((this), jm_getInstanceColRow_2__hII((l_cellPositionFactory), ji((jm_getTotalColumns_0((l_touchButtonLocationHelper)) - 1)), ji((jm_getTotalRows_0((l_touchButtonLocationHelper)) - 3))))
             IF (jexc <> 0) THEN
                 BasicTouchButtonCellPositionFactory__init_0 = 0
@@ -151,12 +162,27 @@ FUNCTION BasicTouchButtonCellPositionFactory__init_0&& (this AS _INTEGER64)
                 BasicTouchButtonCellPositionFactory__init_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            BasicTouchButtonCellPositionFactory__init_0 = 0
+            EXIT FUNCTION
         ELSE
             jdis = BasicTouchButtonCellPositionFactory__uset_THIRD_FROM_BOTTOM_RIGHT((this), jgetf_NONE((l_cellPositionFactory)))
+            IF (jexc <> 0) THEN
+                BasicTouchButtonCellPositionFactory__init_0 = 0
+                EXIT FUNCTION
+            END IF
             jdis = BasicTouchButtonCellPositionFactory__uset_FOURTH_FROM_BOTTOM_RIGHT((this), jgetf_NONE((l_cellPositionFactory)))
+            IF (jexc <> 0) THEN
+                BasicTouchButtonCellPositionFactory__init_0 = 0
+                EXIT FUNCTION
+            END IF
             jdis = BasicTouchButtonCellPositionFactory__uset_THIRD_FROM_BOTTOM_LEFT((this), jgetf_NONE((l_cellPositionFactory)))
+            IF (jexc <> 0) THEN
+                BasicTouchButtonCellPositionFactory__init_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        IF (jm_getTotalColumns_0((l_touchButtonLocationHelper)) >= 4) THEN
+        IF ((jm_getTotalColumns_0((l_touchButtonLocationHelper)) >= 4) _ANDALSO (jexc = 0)) THEN
             jdis = BasicTouchButtonCellPositionFactory__uset_SECOND_FROM_BOTTOM_THIRD_FROM_RIGHT((this), jm_getInstanceColRow_2__hII((l_cellPositionFactory), ji((jm_getTotalColumns_0((l_touchButtonLocationHelper)) - 3)), ji((jm_getTotalRows_0((l_touchButtonLocationHelper)) - 2))))
             IF (jexc <> 0) THEN
                 BasicTouchButtonCellPositionFactory__init_0 = 0
@@ -187,13 +213,40 @@ FUNCTION BasicTouchButtonCellPositionFactory__init_0&& (this AS _INTEGER64)
                 BasicTouchButtonCellPositionFactory__init_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            BasicTouchButtonCellPositionFactory__init_0 = 0
+            EXIT FUNCTION
         ELSE
             jdis = BasicTouchButtonCellPositionFactory__uset_SECOND_FROM_BOTTOM_THIRD_FROM_RIGHT((this), jgetf_NONE((l_cellPositionFactory)))
+            IF (jexc <> 0) THEN
+                BasicTouchButtonCellPositionFactory__init_0 = 0
+                EXIT FUNCTION
+            END IF
             jdis = BasicTouchButtonCellPositionFactory__uset_SECOND_FROM_BOTTOM_FOURTH_FROM_RIGHT((this), jgetf_NONE((l_cellPositionFactory)))
+            IF (jexc <> 0) THEN
+                BasicTouchButtonCellPositionFactory__init_0 = 0
+                EXIT FUNCTION
+            END IF
             jdis = BasicTouchButtonCellPositionFactory__uset_BOTTOM_THIRD_FROM_RIGHT((this), jgetf_NONE((l_cellPositionFactory)))
+            IF (jexc <> 0) THEN
+                BasicTouchButtonCellPositionFactory__init_0 = 0
+                EXIT FUNCTION
+            END IF
             jdis = BasicTouchButtonCellPositionFactory__uset_BOTTOM_FOURTH_FROM_RIGHT((this), jgetf_NONE((l_cellPositionFactory)))
+            IF (jexc <> 0) THEN
+                BasicTouchButtonCellPositionFactory__init_0 = 0
+                EXIT FUNCTION
+            END IF
             jdis = BasicTouchButtonCellPositionFactory__uset_TOP_SECOND_FROM_LEFT((this), jgetf_NONE((l_cellPositionFactory)))
+            IF (jexc <> 0) THEN
+                BasicTouchButtonCellPositionFactory__init_0 = 0
+                EXIT FUNCTION
+            END IF
             jdis = BasicTouchButtonCellPositionFactory__uset_TOP_SECOND_FROM_RIGHT((this), jgetf_NONE((l_cellPositionFactory)))
+            IF (jexc <> 0) THEN
+                BasicTouchButtonCellPositionFactory__init_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
     BasicTouchButtonCellPositionFactory__init_0 = 0
     EXIT FUNCTION

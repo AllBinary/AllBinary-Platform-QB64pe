@@ -118,12 +118,15 @@ FUNCTION Cpu__m_init_1__pS&& (this AS _INTEGER64, p_filePath AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_OS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_OS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(Cpu__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("Cpu Data: ")), jm_toString_0((this)))), (this), jgetf_CONSTRUCTOR(Cpu__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     Cpu__m_init_1__pS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                Cpu__m_init_1__pS = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
@@ -149,7 +152,7 @@ FUNCTION Cpu__m_init_2__pOS__xLineNumberReader_String&& (this AS _INTEGER64, p_l
     DIM l_key AS _INTEGER64
     DIM l_valueIndex AS _INTEGER64
     DIM l_value AS _INTEGER64
-    DIM jsave_N89445 AS _INTEGER64
+    DIM jsave_N89459 AS _INTEGER64
     l_lineNumberReader = p_lineNumberReader
     l_filePath = p_filePath
         DO
@@ -157,7 +160,7 @@ FUNCTION Cpu__m_init_2__pOS__xLineNumberReader_String&& (this AS _INTEGER64, p_l
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_lineNumberReader = LineNumberReader__new_1((l_fileReader))
+            jdis = jasg(l_lineNumberReader, LineNumberReader__new_1((l_fileReader)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -166,25 +169,29 @@ FUNCTION Cpu__m_init_2__pOS__xLineNumberReader_String&& (this AS _INTEGER64, p_l
                 EXIT DO
             END IF
             IF (l_lineNumberReader = 0) THEN
-                l_fileVector = jm_search_2__hSU(SubDirectory__s_getInstance_0, (l_filePath), AbFile__s_createAbFile_1__hS(jgetf_PATH_START(FilePathData__s_getInstance_0)))
+                l_fileVector = jm_search_2__hSU__xString_AbFile(SubDirectory__s_getInstance_0, (l_filePath), AbFile__s_createAbFile_1__hS(jgetf_PATH_START(FilePathData__s_getInstance_0)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_OS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_OS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_putF_3__hSOS(Cpu__uget_logUtil((this)), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0, jr_str("Cpu File BasicArrayList Size: ")), jm_size_0((l_fileVector)))), (this), jgetf_CONSTRUCTOR(Cpu__uget_commonStrings((this))))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
-                IF (jnot(jm_isEmpty_0((l_fileVector))) <> 0) THEN
+                IF ((jnot(jm_isEmpty_0((l_fileVector))) <> 0) _ANDALSO (jexc = 0)) THEN
                     l_file = jm_get_1__hI((l_fileVector), 0)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    l_lineNumberReader = LineNumberReader__new_1(FileReader__new_1(jm_getPath_0((l_file))))
+                    jdis = jasg(l_lineNumberReader, LineNumberReader__new_1(FileReader__new_1(jm_getPath_0((l_file)))))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
             END IF
             IF (l_lineNumberReader <> 0) THEN
@@ -207,56 +214,72 @@ FUNCTION Cpu__m_init_2__pOS__xLineNumberReader_String&& (this AS _INTEGER64, p_l
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
-                        IF (jm_indexOf_1__hS((l_key), jm_toString_0(CpuInfo__sget_PROCESSOR)) >= 0) THEN
+                        IF ((jm_indexOf_1__hS((l_key), jm_toString_0(CpuInfo__sget_PROCESSOR)) >= 0) _ANDALSO (jexc = 0)) THEN
                             jdis = jm_put_2__hUS(Cpu__uget_cpuHashMap((this)), CpuInfo__sget_PROCESSOR, (l_value))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
+                        ELSEIF (jexc <> 0) THEN
+                            EXIT DO
                         END IF
-                        IF (jm_indexOf_1__hS((l_key), jm_toString_0(CpuInfo__sget_VENDORID)) >= 0) THEN
+                        IF ((jm_indexOf_1__hS((l_key), jm_toString_0(CpuInfo__sget_VENDORID)) >= 0) _ANDALSO (jexc = 0)) THEN
                             jdis = jm_put_2__hUS(Cpu__uget_cpuHashMap((this)), CpuInfo__sget_VENDORID, (l_value))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
+                        ELSEIF (jexc <> 0) THEN
+                            EXIT DO
                         END IF
-                        IF (jm_indexOf_1__hS((l_key), jm_toString_0(CpuInfo__sget_CPUFAMILY)) >= 0) THEN
+                        IF ((jm_indexOf_1__hS((l_key), jm_toString_0(CpuInfo__sget_CPUFAMILY)) >= 0) _ANDALSO (jexc = 0)) THEN
                             jdis = jm_put_2__hUS(Cpu__uget_cpuHashMap((this)), CpuInfo__sget_CPUFAMILY, (l_value))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
+                        ELSEIF (jexc <> 0) THEN
+                            EXIT DO
                         END IF
-                        IF (jm_indexOf_1__hS((l_key), jm_toString_0(CpuInfo__sget_MODEL)) >= 0) THEN
+                        IF ((jm_indexOf_1__hS((l_key), jm_toString_0(CpuInfo__sget_MODEL)) >= 0) _ANDALSO (jexc = 0)) THEN
                             jdis = jm_put_2__hUS(Cpu__uget_cpuHashMap((this)), CpuInfo__sget_MODEL, (l_value))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
+                        ELSEIF (jexc <> 0) THEN
+                            EXIT DO
                         END IF
-                        IF (jm_indexOf_1__hS((l_key), jm_toString_0(CpuInfo__sget_MODELNAME)) >= 0) THEN
+                        IF ((jm_indexOf_1__hS((l_key), jm_toString_0(CpuInfo__sget_MODELNAME)) >= 0) _ANDALSO (jexc = 0)) THEN
                             jdis = jm_put_2__hUS(Cpu__uget_cpuHashMap((this)), CpuInfo__sget_MODELNAME, (l_value))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
+                        ELSEIF (jexc <> 0) THEN
+                            EXIT DO
                         END IF
-                        IF (jm_indexOf_1__hS((l_key), jm_toString_0(CpuInfo__sget_STEPPING)) >= 0) THEN
+                        IF ((jm_indexOf_1__hS((l_key), jm_toString_0(CpuInfo__sget_STEPPING)) >= 0) _ANDALSO (jexc = 0)) THEN
                             jdis = jm_put_2__hUS(Cpu__uget_cpuHashMap((this)), CpuInfo__sget_STEPPING, (l_value))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
+                        ELSEIF (jexc <> 0) THEN
+                            EXIT DO
                         END IF
-                        IF (jm_indexOf_1__hS((l_key), jm_toString_0(CpuInfo__sget_CPUMHZ)) >= 0) THEN
+                        IF ((jm_indexOf_1__hS((l_key), jm_toString_0(CpuInfo__sget_CPUMHZ)) >= 0) _ANDALSO (jexc = 0)) THEN
                             jdis = jm_put_2__hUS(Cpu__uget_cpuHashMap((this)), CpuInfo__sget_CPUMHZ, (l_value))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
+                        ELSEIF (jexc <> 0) THEN
+                            EXIT DO
                         END IF
-                        IF (jm_indexOf_1__hS((l_key), jm_toString_0(CpuInfo__sget_CACHESIZE)) >= 0) THEN
+                        IF ((jm_indexOf_1__hS((l_key), jm_toString_0(CpuInfo__sget_CACHESIZE)) >= 0) _ANDALSO (jexc = 0)) THEN
                             jdis = jm_put_2__hUS(Cpu__uget_cpuHashMap((this)), CpuInfo__sget_CACHESIZE, (l_value))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
+                        ELSEIF (jexc <> 0) THEN
+                            EXIT DO
                         END IF
                     END IF
-                    l_nextLine = jm_readLine_0((l_lineNumberReader))
+                    jdis = jasg(l_nextLine, jm_readLine_0((l_lineNumberReader)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -267,7 +290,7 @@ FUNCTION Cpu__m_init_2__pOS__xLineNumberReader_String&& (this AS _INTEGER64, p_l
             END IF
             EXIT DO
         LOOP
-            jsave_N89445 = jexc
+            jsave_N89459 = jexc
             jexc = 0
             IF (l_lineNumberReader <> 0) THEN
                 jdis = jm_close_0((l_lineNumberReader))
@@ -277,7 +300,7 @@ FUNCTION Cpu__m_init_2__pOS__xLineNumberReader_String&& (this AS _INTEGER64, p_l
             END IF
             END IF
             IF (jexc = 0) THEN
-                jexc = jsave_N89445
+                jexc = jsave_N89459
             END IF
         IF (jexc <> 0) THEN
             Cpu__m_init_2__pOS__xLineNumberReader_String = 0
@@ -369,7 +392,7 @@ FUNCTION Cpu__m_toString_0&& (this AS _INTEGER64)
             Cpu__m_toString_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_append_1(jm_append_1__hS(jm_append_1__hS((l_stringMaker), jm_toString_0(CpuInfo__sget_PROCESSOR)), jgetf_COLON_SEP((l_commonLabels))), jr_strOf(jm_getProcessor_0((this))))
+        jdis = jm_append_1__hS(jm_append_1__hS(jm_append_1__hS((l_stringMaker), jm_toString_0(CpuInfo__sget_PROCESSOR)), jgetf_COLON_SEP((l_commonLabels))), jm_getProcessor_0((this)))
         IF (jexc <> 0) THEN
             Cpu__m_toString_0 = 0
             EXIT FUNCTION
@@ -379,7 +402,7 @@ FUNCTION Cpu__m_toString_0&& (this AS _INTEGER64)
             Cpu__m_toString_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_append_1(jm_append_1__hS(jm_append_1__hS((l_stringMaker), jm_toString_0(CpuInfo__sget_VENDORID)), jgetf_COLON_SEP((l_commonLabels))), jr_strOf(jm_getVendorId_0((this))))
+        jdis = jm_append_1__hS(jm_append_1__hS(jm_append_1__hS((l_stringMaker), jm_toString_0(CpuInfo__sget_VENDORID)), jgetf_COLON_SEP((l_commonLabels))), jm_getVendorId_0((this)))
         IF (jexc <> 0) THEN
             Cpu__m_toString_0 = 0
             EXIT FUNCTION
@@ -389,7 +412,7 @@ FUNCTION Cpu__m_toString_0&& (this AS _INTEGER64)
             Cpu__m_toString_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_append_1(jm_append_1__hS(jm_append_1__hS((l_stringMaker), jm_toString_0(CpuInfo__sget_CPUFAMILY)), jgetf_COLON_SEP((l_commonLabels))), jr_strOf(jm_getCpuFamily_0((this))))
+        jdis = jm_append_1__hS(jm_append_1__hS(jm_append_1__hS((l_stringMaker), jm_toString_0(CpuInfo__sget_CPUFAMILY)), jgetf_COLON_SEP((l_commonLabels))), jm_getCpuFamily_0((this)))
         IF (jexc <> 0) THEN
             Cpu__m_toString_0 = 0
             EXIT FUNCTION
@@ -399,7 +422,7 @@ FUNCTION Cpu__m_toString_0&& (this AS _INTEGER64)
             Cpu__m_toString_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_append_1(jm_append_1__hS(jm_append_1__hS((l_stringMaker), jm_toString_0(CpuInfo__sget_MODEL)), jgetf_COLON_SEP((l_commonLabels))), jr_strOf(jm_getModel_0((this))))
+        jdis = jm_append_1__hS(jm_append_1__hS(jm_append_1__hS((l_stringMaker), jm_toString_0(CpuInfo__sget_MODEL)), jgetf_COLON_SEP((l_commonLabels))), jm_getModel_0((this)))
         IF (jexc <> 0) THEN
             Cpu__m_toString_0 = 0
             EXIT FUNCTION
@@ -409,7 +432,7 @@ FUNCTION Cpu__m_toString_0&& (this AS _INTEGER64)
             Cpu__m_toString_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_append_1(jm_append_1__hS(jm_append_1__hS((l_stringMaker), jm_toString_0(CpuInfo__sget_MODELNAME)), jgetf_COLON_SEP((l_commonLabels))), jr_strOf(jm_getModelName_0((this))))
+        jdis = jm_append_1__hS(jm_append_1__hS(jm_append_1__hS((l_stringMaker), jm_toString_0(CpuInfo__sget_MODELNAME)), jgetf_COLON_SEP((l_commonLabels))), jm_getModelName_0((this)))
         IF (jexc <> 0) THEN
             Cpu__m_toString_0 = 0
             EXIT FUNCTION
@@ -419,7 +442,7 @@ FUNCTION Cpu__m_toString_0&& (this AS _INTEGER64)
             Cpu__m_toString_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_append_1(jm_append_1__hS(jm_append_1__hS((l_stringMaker), jm_toString_0(CpuInfo__sget_STEPPING)), jgetf_COLON_SEP((l_commonLabels))), jr_strOf(jm_getStepping_0((this))))
+        jdis = jm_append_1__hS(jm_append_1__hS(jm_append_1__hS((l_stringMaker), jm_toString_0(CpuInfo__sget_STEPPING)), jgetf_COLON_SEP((l_commonLabels))), jm_getStepping_0((this)))
         IF (jexc <> 0) THEN
             Cpu__m_toString_0 = 0
             EXIT FUNCTION
@@ -429,7 +452,7 @@ FUNCTION Cpu__m_toString_0&& (this AS _INTEGER64)
             Cpu__m_toString_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_append_1(jm_append_1__hS(jm_append_1__hS((l_stringMaker), jm_toString_0(CpuInfo__sget_CPUMHZ)), jgetf_COLON_SEP((l_commonLabels))), jr_strOf(jm_getCpuSpeed_0((this))))
+        jdis = jm_append_1__hS(jm_append_1__hS(jm_append_1__hS((l_stringMaker), jm_toString_0(CpuInfo__sget_CPUMHZ)), jgetf_COLON_SEP((l_commonLabels))), jm_getCpuSpeed_0((this)))
         IF (jexc <> 0) THEN
             Cpu__m_toString_0 = 0
             EXIT FUNCTION
@@ -439,7 +462,7 @@ FUNCTION Cpu__m_toString_0&& (this AS _INTEGER64)
             Cpu__m_toString_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_append_1(jm_append_1__hS(jm_append_1__hS((l_stringMaker), jm_toString_0(CpuInfo__sget_CACHESIZE)), jgetf_COLON_SEP((l_commonLabels))), jr_strOf(jm_getCacheSize_0((this))))
+        jdis = jm_append_1__hS(jm_append_1__hS(jm_append_1__hS((l_stringMaker), jm_toString_0(CpuInfo__sget_CACHESIZE)), jgetf_COLON_SEP((l_commonLabels))), jm_getCacheSize_0((this)))
         IF (jexc <> 0) THEN
             Cpu__m_toString_0 = 0
             EXIT FUNCTION

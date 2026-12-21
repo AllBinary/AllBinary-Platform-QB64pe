@@ -94,7 +94,7 @@ FUNCTION StupidTimer__m_visit_2__pOO__xVisitor_TimeDelayHelper&& (this AS _INTEG
             EXIT FUNCTION
         END IF
         l_index = 0
-        DO WHILE (jm_visitBool_1__hO__xVisitor((this), (l_visitorInterface)) <> 0)
+        DO WHILE ((jm_visitBool_1__hO__xVisitor((this), (l_visitorInterface)) <> 0) _ANDALSO (jexc = 0))
             IF (jirem((l_index), 10) = 0) THEN
                 jdis = PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0, (l_WAITING_FOR)), (l_index))), (this), jgetf_VISIT(StupidTimer__uget_commonStrings((this))))
                 IF (jexc <> 0) THEN
@@ -107,8 +107,10 @@ FUNCTION StupidTimer__m_visit_2__pOO__xVisitor_TimeDelayHelper&& (this AS _INTEG
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-            IF (jm_isTimeTNT_0((l_timeDelayHelper)) <> 0) THEN
+            IF ((jm_isTimeTNT_0((l_timeDelayHelper)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_tookTooLong = 1
+                EXIT DO
+            ELSEIF (jexc <> 0) THEN
                 EXIT DO
             END IF
         LOOP

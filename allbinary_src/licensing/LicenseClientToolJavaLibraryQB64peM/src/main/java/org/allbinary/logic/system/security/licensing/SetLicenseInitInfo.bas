@@ -73,7 +73,7 @@ FUNCTION SetLicenseInitInfo__init_1&& (this AS _INTEGER64, p_options AS _INTEGER
                     l_index = ji((l_index + 1))
                 END IF
                 jfirst_N70439 = 0
-                IF (NOT (l_index < jr_alen((l_options)))) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_options))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jm_add_1__hS(SetLicenseInitInfo__uget_vector((this)), jr_aget((l_options), (l_index)))
@@ -107,8 +107,11 @@ FUNCTION SetLicenseInitInfo__m_getLicenseInitInfo_0&& (this AS _INTEGER64)
             SetLicenseInitInfo__m_getLicenseInitInfo_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isFile_1__hS(FileFactory__s_getInstance_0, jgetf_INITFILENAME((l_licenseInitInfoUtil))) <> 0) THEN
+        IF ((jm_isFile_1__hS(FileFactory__s_getInstance_0, jgetf_INITFILENAME((l_licenseInitInfoUtil))) <> 0) _ANDALSO (jexc = 0)) THEN
             SetLicenseInitInfo__m_getLicenseInitInfo_0 = jm_read_0((l_licenseInitInfoUtil))
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            SetLicenseInitInfo__m_getLicenseInitInfo_0 = 0
             EXIT FUNCTION
         ELSE
             SetLicenseInitInfo__m_getLicenseInitInfo_0 = LicenseInitInfo__new_0
@@ -156,7 +159,7 @@ FUNCTION SetLicenseInitInfo__m_createNewLicenseInitInfo_1__pO__xBasicArrayList&&
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            DO WHILE (jm_ready_0((l_lineNumberReader)) <> 0)
+            DO WHILE ((jm_ready_0((l_lineNumberReader)) <> 0) _ANDALSO (jexc = 0))
                 jdis = jm_addServer_1__hU((l_licenseInitInfo), jm_readLine_0((l_lineNumberReader)))
                 IF (jexc <> 0) THEN
                     EXIT DO

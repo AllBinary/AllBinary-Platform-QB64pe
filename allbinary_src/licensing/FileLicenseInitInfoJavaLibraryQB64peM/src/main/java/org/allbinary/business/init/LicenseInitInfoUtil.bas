@@ -120,12 +120,15 @@ FUNCTION LicenseInitInfoUtil__m_write_1__pO__xLicenseInitInfo&& (this AS _INTEGE
     DIM jfirst_N71648 AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_initData = p_initData
-        IF (LicenseInitInfoUtil__uget_filePath((this)) = jgetf_EMPTY_STRING(LicenseInitInfoUtil__uget_stringUtil((this)))) THEN
+        IF ((LicenseInitInfoUtil__uget_filePath((this)) = jgetf_EMPTY_STRING(LicenseInitInfoUtil__uget_stringUtil((this)))) _ANDALSO (jexc = 0)) THEN
             jdis = LicenseInitInfoUtil__uset_filePath((this), jr_concat(URLGLOBALS__s_getMainPath_0, jgetf_INIT_PATH(PATH_GLOBALS__s_getInstance_0)))
             IF (jexc <> 0) THEN
                 LicenseInitInfoUtil__m_write_1__pO__xLicenseInitInfo = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            LicenseInitInfoUtil__m_write_1__pO__xLicenseInitInfo = 0
+            EXIT FUNCTION
         END IF
         DO
             l_tsUtil = TsUtil__s_getInstance_0
@@ -136,7 +139,7 @@ FUNCTION LicenseInitInfoUtil__m_write_1__pO__xLicenseInitInfo&& (this AS _INTEGE
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_licenseIdCrypted = jm_getByteArray_1__hU((l_tsUtil), jm_encrypt_1__hS(WeakCrypt__new_1(1), jm_getLicenseId_0((l_initData))))
+            l_licenseIdCrypted = jm_getByteArray_1__hS((l_tsUtil), jm_encrypt_1__hS(WeakCrypt__new_1(1), jm_getLicenseId_0((l_initData))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -164,7 +167,7 @@ FUNCTION LicenseInitInfoUtil__m_write_1__pO__xLicenseInitInfo&& (this AS _INTEGE
                     IF (NOT (l_index < l_numberOfLicenseServers)) THEN
                         EXIT DO
                     END IF
-                l_licenseServerCrypted = jm_getByteArray_1__hU((l_tsUtil), jm_encrypt_1__hS(WeakCrypt__new_1(3), jm_getServer_1__hI((l_initData), (l_index))))
+                jdis = jasg(l_licenseServerCrypted, jm_getByteArray_1__hS((l_tsUtil), jm_encrypt_1__hS(WeakCrypt__new_1(3), jm_getServer_1__hI((l_initData), (l_index)))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -228,12 +231,15 @@ FUNCTION LicenseInitInfoUtil__m_readAgain_1__pI&& (this AS _INTEGER64, p_initial
     DIM l_e2 AS _INTEGER64
     l_initializeCounter = p_initializeCounter
         l_METHOD_NAME = jr_str("readAgain")
-        IF (LicenseInitInfoUtil__uget_filePath((this)) = jgetf_EMPTY_STRING(LicenseInitInfoUtil__uget_stringUtil((this)))) THEN
+        IF ((LicenseInitInfoUtil__uget_filePath((this)) = jgetf_EMPTY_STRING(LicenseInitInfoUtil__uget_stringUtil((this)))) _ANDALSO (jexc = 0)) THEN
             jdis = LicenseInitInfoUtil__uset_filePath((this), jr_concat(URLGLOBALS__s_getMainPath_0, jgetf_INIT_PATH(PATH_GLOBALS__s_getInstance_0)))
             IF (jexc <> 0) THEN
                 LicenseInitInfoUtil__m_readAgain_1__pI = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            LicenseInitInfoUtil__m_readAgain_1__pI = 0
+            EXIT FUNCTION
         END IF
         DO
             jdis = jm_putF_3__hSOS(LicenseInitInfoUtil__uget_logUtil((this)), jr_concat(jr_str("LicenseInitInfo File: "), LicenseInitInfoUtil__uget_INITFILENAME((this))), (this), (l_METHOD_NAME))
@@ -265,7 +271,7 @@ FUNCTION LicenseInitInfoUtil__m_readAgain_1__pI&& (this AS _INTEGER64, p_initial
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_setLicenseId_1__hU((l_initInfo), jm_decrypt_1__hS(WeakCrypt__new_1(1), (l_licenseIdDecoded)))
+                jdis = jm_setLicenseId_1__hS((l_initInfo), jm_decrypt_1__hS(WeakCrypt__new_1(1), (l_licenseIdDecoded)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -289,15 +295,15 @@ FUNCTION LicenseInitInfoUtil__m_readAgain_1__pI&& (this AS _INTEGER64, p_initial
                         IF (NOT (l_index < l_numberOfLicenseServers)) THEN
                             EXIT DO
                         END IF
-                    l_decodedByteArray = DatabaseEncoder__s_decode_1__hS(jm_readUTF_0((l_iData)))
+                    jdis = jasg(l_decodedByteArray, DatabaseEncoder__s_decode_1__hS(jm_readUTF_0((l_iData))))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    l_licenseServerDecoded = jr_newString1((l_decodedByteArray))
+                    jdis = jasg(l_licenseServerDecoded, jr_newString1((l_decodedByteArray)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_setServer_2__hUI((l_initInfo), jm_decrypt_1__hS(WeakCrypt__new_1(3), (l_licenseServerDecoded)), (l_index))
+                    jdis = jm_setServer_2__hSI((l_initInfo), jm_decrypt_1__hS(WeakCrypt__new_1(3), (l_licenseServerDecoded)), (l_index))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF

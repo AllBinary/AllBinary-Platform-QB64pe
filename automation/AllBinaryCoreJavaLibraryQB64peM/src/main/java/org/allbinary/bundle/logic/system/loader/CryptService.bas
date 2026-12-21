@@ -98,6 +98,9 @@ FUNCTION CryptService__m_getDecryptedInputStream_3__pOSO__xAbeClientInformationI
                 EXIT DO
             END IF
             CryptService__m_getDecryptedInputStream_3__pOSO__xAbeClientInformationInterface_String_InputStream = ByteArrayInputStream__new_1((l_decrypted))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -150,13 +153,17 @@ FUNCTION CryptService__m_showLicenseDialog_2__pOO__xAbeClientInformationInterfac
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (l_abeLicenseInterface <> AbeNoLicense__s_getInstance_0) THEN
-                    IF (jm_isValid_0((l_abeLicenseInterface)) <> 0) THEN
+                IF ((l_abeLicenseInterface <> AbeNoLicense__s_getInstance_0) _ANDALSO (jexc = 0)) THEN
+                    IF ((jm_isValid_0((l_abeLicenseInterface)) <> 0) _ANDALSO (jexc = 0)) THEN
                         jdis = jm_setText_1__hS((l_basicTextJDialog), jr_str("Subscription Invalid"))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 EXIT DO
             LOOP

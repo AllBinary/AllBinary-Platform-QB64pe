@@ -59,7 +59,7 @@ FUNCTION ColorAtActionScriptCondition__init_1&& (this AS _INTEGER64, p_node AS _
     DIM l_actionNode AS _INTEGER64
     DIM l_nodeList AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N73518 AS _INTEGER64
+    DIM jfirst_N73532 AS _INTEGER64
     DIM l_childNode AS _INTEGER64
     DIM l_locationX AS _INTEGER64
     DIM l_locationY AS _INTEGER64
@@ -89,20 +89,20 @@ FUNCTION ColorAtActionScriptCondition__init_1&& (this AS _INTEGER64, p_node AS _
             END IF
             
                 l_index = 0
-                jfirst_N73518 = -1
+                jfirst_N73532 = -1
                 DO
-                    IF (NOT jfirst_N73518) THEN
+                    IF (NOT jfirst_N73532) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N73518 = 0
-                    IF (NOT (l_index < jm_getLength_0((l_nodeList)))) THEN
+                    jfirst_N73532 = 0
+                    IF ((jexc <> 0) _ORELSE (NOT (l_index < jm_getLength_0((l_nodeList))) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
                 l_childNode = jm_item_1__hI((l_nodeList), (l_index))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_compareTo_1__hS(jm_getNodeName_0((l_childNode)), ColorAtActionScriptConditionData__sget_LOCATION_X) = 0) THEN
+                IF ((jm_compareTo_1__hS(jm_getNodeName_0((l_childNode)), ColorAtActionScriptConditionData__sget_LOCATION_X) = 0) _ANDALSO (jexc = 0)) THEN
                     l_locationX = DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_childNode))
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -111,7 +111,9 @@ FUNCTION ColorAtActionScriptCondition__init_1&& (this AS _INTEGER64, p_node AS _
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                ELSEIF (jm_compareTo_1__hS(jm_getNodeName_0((l_childNode)), ColorAtActionScriptConditionData__sget_LOCATION_Y) = 0) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jm_compareTo_1__hS(jm_getNodeName_0((l_childNode)), ColorAtActionScriptConditionData__sget_LOCATION_Y) = 0) _ANDALSO (jexc = 0)) THEN
                     l_locationY = DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_childNode))
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -120,60 +122,74 @@ FUNCTION ColorAtActionScriptCondition__init_1&& (this AS _INTEGER64, p_node AS _
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                ELSEIF (jm_compareTo_1__hS(jm_getNodeName_0((l_childNode)), ColorAtActionScriptConditionData__sget_MIN_RED) = 0) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jm_compareTo_1__hS(jm_getNodeName_0((l_childNode)), ColorAtActionScriptConditionData__sget_MIN_RED) = 0) _ANDALSO (jexc = 0)) THEN
                     l_string = DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_childNode))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_setMinRed_1__hU(jm_getColorRangeInterface_0((this)), Integer__s_valueOfString_1((l_string)))
+                    jdis = jm_setMinRed_1__hU__xInteger(jm_getColorRangeInterface_0((this)), Integer__s_valueOfString_1((l_string)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                ELSEIF (jm_compareTo_1__hS(jm_getNodeName_0((l_childNode)), ColorAtActionScriptConditionData__sget_MAX_RED) = 0) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jm_compareTo_1__hS(jm_getNodeName_0((l_childNode)), ColorAtActionScriptConditionData__sget_MAX_RED) = 0) _ANDALSO (jexc = 0)) THEN
                     l_string = DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_childNode))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_setMaxRed_1__hU(jm_getColorRangeInterface_0((this)), Integer__s_valueOfString_1((l_string)))
+                    jdis = jm_setMaxRed_1__hU__xInteger(jm_getColorRangeInterface_0((this)), Integer__s_valueOfString_1((l_string)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                ELSEIF (jm_compareTo_1__hS(jm_getNodeName_0((l_childNode)), ColorAtActionScriptConditionData__sget_MIN_GREEN) = 0) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jm_compareTo_1__hS(jm_getNodeName_0((l_childNode)), ColorAtActionScriptConditionData__sget_MIN_GREEN) = 0) _ANDALSO (jexc = 0)) THEN
                     l_string = DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_childNode))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_setMinGreen_1__hU(jm_getColorRangeInterface_0((this)), Integer__s_valueOfString_1((l_string)))
+                    jdis = jm_setMinGreen_1__hU__xInteger(jm_getColorRangeInterface_0((this)), Integer__s_valueOfString_1((l_string)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                ELSEIF (jm_compareTo_1__hS(jm_getNodeName_0((l_childNode)), ColorAtActionScriptConditionData__sget_MAX_GREEN) = 0) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jm_compareTo_1__hS(jm_getNodeName_0((l_childNode)), ColorAtActionScriptConditionData__sget_MAX_GREEN) = 0) _ANDALSO (jexc = 0)) THEN
                     l_string = DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_childNode))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_setMaxGreen_1__hU(jm_getColorRangeInterface_0((this)), Integer__s_valueOfString_1((l_string)))
+                    jdis = jm_setMaxGreen_1__hU__xInteger(jm_getColorRangeInterface_0((this)), Integer__s_valueOfString_1((l_string)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                ELSEIF (jm_compareTo_1__hS(jm_getNodeName_0((l_childNode)), ColorAtActionScriptConditionData__sget_MIN_BLUE) = 0) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jm_compareTo_1__hS(jm_getNodeName_0((l_childNode)), ColorAtActionScriptConditionData__sget_MIN_BLUE) = 0) _ANDALSO (jexc = 0)) THEN
                     l_string = DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_childNode))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_setMinBlue_1__hU(jm_getColorRangeInterface_0((this)), Integer__s_valueOfString_1((l_string)))
+                    jdis = jm_setMinBlue_1__hU__xInteger(jm_getColorRangeInterface_0((this)), Integer__s_valueOfString_1((l_string)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                ELSEIF (jm_compareTo_1__hS(jm_getNodeName_0((l_childNode)), ColorAtActionScriptConditionData__sget_MAX_BLUE) = 0) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jm_compareTo_1__hS(jm_getNodeName_0((l_childNode)), ColorAtActionScriptConditionData__sget_MAX_BLUE) = 0) _ANDALSO (jexc = 0)) THEN
                     l_string = DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_childNode))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_setMaxBlue_1__hU(jm_getColorRangeInterface_0((this)), Integer__s_valueOfString_1((l_string)))
+                    jdis = jm_setMaxBlue_1__hU__xInteger(jm_getColorRangeInterface_0((this)), Integer__s_valueOfString_1((l_string)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
@@ -336,7 +352,7 @@ FUNCTION ColorAtActionScriptCondition__m_toXmlNode_1__pO__xDocument&& (this AS _
             ColorAtActionScriptCondition__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNodeWithValueNodes_3__hOSO((l_document), ColorAtActionScriptConditionData__sget_NAME, jm_toHashMap_0((this))))
+        jdis = jm_appendChild_1__hU__xNode((l_node), ModDomHelper__s_createNodeWithValueNodes_3__hOSO((l_document), ColorAtActionScriptConditionData__sget_NAME, jm_toHashMap_0((this))))
         IF (jexc <> 0) THEN
             ColorAtActionScriptCondition__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
@@ -385,8 +401,11 @@ FUNCTION ColorAtActionScriptCondition__m_shouldProcess_1__pL&& (this AS _INTEGER
             ColorAtActionScriptCondition__m_shouldProcess_1__pL = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isInRange_1__hO__xColor(ColorAtActionScriptCondition__uget_colorRangeInterface((this)), (l_color)) <> 0) THEN
+        IF ((jm_isInRange_1__hO__xColor(ColorAtActionScriptCondition__uget_colorRangeInterface((this)), (l_color)) <> 0) _ANDALSO (jexc = 0)) THEN
             ColorAtActionScriptCondition__m_shouldProcess_1__pL = BasicProfileActionScriptCondition__m_shouldProcess_1__hL((this), (l_frame))
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            ColorAtActionScriptCondition__m_shouldProcess_1__pL = 0
             EXIT FUNCTION
         END IF
         ColorAtActionScriptCondition__m_shouldProcess_1__pL = 0

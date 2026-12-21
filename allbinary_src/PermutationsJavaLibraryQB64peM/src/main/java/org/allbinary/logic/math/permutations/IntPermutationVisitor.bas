@@ -97,6 +97,10 @@ FUNCTION IntPermutationVisitor__m_print_2__pAO__xintA_StringMaker&& (this AS _IN
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_data))
+        IF (jexc <> 0) THEN
+            IntPermutationVisitor__m_print_2__pAO__xintA_StringMaker = 0
+            EXIT FUNCTION
+        END IF
         
             l_i = 0
             jfirst_N67422 = -1

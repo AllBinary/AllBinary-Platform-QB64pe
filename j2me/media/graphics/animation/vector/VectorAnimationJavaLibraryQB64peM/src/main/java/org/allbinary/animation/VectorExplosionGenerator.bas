@@ -206,11 +206,11 @@ FUNCTION VectorExplosionGenerator__m_getInstanceStartFrame_4__pAIOZ__xintAA_int_
             l_tempBasicArrayList = 0
             l_pointBasicArrayList = 0
             DO WHILE (l_frameIndex < l_howMuch)
-                l_tempBasicArrayList = jr_aget(jgetf_objectArray((l_pointsBasicArrayList)), (l_frameIndex))
+                jdis = jasg(l_tempBasicArrayList, jr_aget(jgetf_objectArray((l_pointsBasicArrayList)), (l_frameIndex)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_pointBasicArrayList = jm_createListFromPoints_4__hOAIO__xBasicArrayList_intAA_int_VectorExplosionType((this), (l_tempBasicArrayList), (l_points), (l_howMuch), (l_type))
+                jdis = jasg(l_pointBasicArrayList, jm_createListFromPoints_4__hOAIO__xBasicArrayList_intAA_int_VectorExplosionType((this), (l_tempBasicArrayList), (l_points), (l_howMuch), (l_type)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -271,18 +271,20 @@ FUNCTION VectorExplosionGenerator__m_createListFromPoints_4__pOAIO__xBasicArrayL
             EXIT FUNCTION
         END IF
         l_sectionBasicArrayList = 0
-        DO WHILE (l_index < jr_alen((l_points)))
+        DO WHILE ((l_index < jr_alen((l_points))) _ANDALSO (jexc = 0))
             l_sectionBasicArrayList = BasicArrayListD__new_0
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            DO WHILE (jr_aget(jr_aget((l_points), (l_index)), 0) <> 1000)
+            DO WHILE ((jr_aget(jr_aget((l_points), (l_index)), 0) <> 1000) _ANDALSO (jexc = 0))
                 jdis = jm_add_1__hU((l_sectionBasicArrayList), jr_aget(jgetf_objectArray((l_tempBasicArrayList)), (l_index)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
                 l_index = ji((l_index + 1))
-                IF (l_index >= jr_alen((l_points))) THEN
+                IF ((l_index >= jr_alen((l_points))) _ANDALSO (jexc = 0)) THEN
+                    EXIT DO
+                ELSEIF (jexc <> 0) THEN
                     EXIT DO
                 END IF
             LOOP
@@ -322,14 +324,18 @@ FUNCTION VectorExplosionGenerator__m_createListFromPoints_4__pOAIO__xBasicArrayL
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (l_index >= jr_alen((l_points))) THEN
+            IF ((l_index >= jr_alen((l_points))) _ANDALSO (jexc = 0)) THEN
                 EXIT DO
-            ELSEIF (jr_aget(jr_aget((l_points), (l_index)), 0) = 1000) THEN
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
+            ELSEIF ((jr_aget(jr_aget((l_points), (l_index)), 0) = 1000) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_add_1__hU((l_pointBasicArrayList), jr_aget(jgetf_objectArray((l_tempBasicArrayList)), (l_index)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
                 l_index = ji((l_index + 1))
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
         LOOP
         IF (jexc <> 0) THEN
@@ -348,12 +354,15 @@ FUNCTION VectorExplosionGenerator__m_createPointsBasicArrayList_1__pA__xintAA&& 
     DIM l_index AS _INTEGER64
     DIM jfirst_N70022 AS _INTEGER64
     l_points = p_points
-        IF (jr_alen((l_points)) = 0) THEN
+        IF ((jr_alen((l_points)) = 0) _ANDALSO (jexc = 0)) THEN
             jdis = jthrow(Exception__new_1(jr_str("Not Points Provided")))
             IF (jexc <> 0) THEN
                 VectorExplosionGenerator__m_createPointsBasicArrayList_1__pA__xintAA = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            VectorExplosionGenerator__m_createPointsBasicArrayList_1__pA__xintAA = 0
+            EXIT FUNCTION
         END IF
         l_firstPointBasicArrayList = BasicArrayListS__new_1(jr_alen((l_points)))
         IF (jexc <> 0) THEN
@@ -373,10 +382,10 @@ FUNCTION VectorExplosionGenerator__m_createPointsBasicArrayList_1__pA__xintAA&& 
                     l_index = ji((l_index + 1))
                 END IF
                 jfirst_N70022 = 0
-                IF (NOT (l_index < jr_alen((l_points)))) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_points))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
-            jdis = jm_add_1__hU((l_firstPointBasicArrayList), jm_createXY_2__hUU((l_pointFactory), jr_aget(jr_aget((l_points), (l_index)), 0), jr_aget(jr_aget((l_points), (l_index)), 1)))
+            jdis = jm_add_1__hU__xGPoint((l_firstPointBasicArrayList), jm_createXY_2__hII((l_pointFactory), jr_aget(jr_aget((l_points), (l_index)), 0), jr_aget(jr_aget((l_points), (l_index)), 1)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

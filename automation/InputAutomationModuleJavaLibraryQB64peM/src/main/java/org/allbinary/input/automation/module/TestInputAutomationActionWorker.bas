@@ -87,7 +87,7 @@ FUNCTION TestInputAutomationActionWorker__m_process_0&& (this AS _INTEGER64)
     DIM l_inputTypeNameArray AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N71592 AS _INTEGER64
+    DIM jfirst_N71606 AS _INTEGER64
     DIM l_inputTypeNameString AS _INTEGER64
     DIM l_robot AS _INTEGER64
         jdis = jm_putF_3__hSOS(TestInputAutomationActionWorker__uget_logUtil((this)), jgetf_START(TestInputAutomationActionWorker__uget_commonStrings((this))), (this), jgetf_PROCESS(TestInputAutomationActionWorker__uget_commonStrings((this))))
@@ -111,14 +111,18 @@ FUNCTION TestInputAutomationActionWorker__m_process_0&& (this AS _INTEGER64)
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_inputTypeNameArray))
+        IF (jexc <> 0) THEN
+            TestInputAutomationActionWorker__m_process_0 = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = 0
-            jfirst_N71592 = -1
+            jfirst_N71606 = -1
             DO
-                IF (NOT jfirst_N71592) THEN
+                IF (NOT jfirst_N71606) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N71592 = 0
+                jfirst_N71606 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF

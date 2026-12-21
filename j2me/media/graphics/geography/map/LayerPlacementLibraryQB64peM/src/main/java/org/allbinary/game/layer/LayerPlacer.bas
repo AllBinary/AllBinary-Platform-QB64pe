@@ -69,7 +69,7 @@ FUNCTION LayerPlacer__m_processList_1__pO__xBasicArrayList&& (this AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_layerPlacementInterface AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N70072 AS _INTEGER64
+    DIM jfirst_N70385 AS _INTEGER64
     l_list = p_list
         l_size = jm_size_0((l_list))
         IF (jexc <> 0) THEN
@@ -79,12 +79,12 @@ FUNCTION LayerPlacer__m_processList_1__pO__xBasicArrayList&& (this AS _INTEGER64
         l_layerPlacementInterface = 0
         
             l_index = 0
-            jfirst_N70072 = -1
+            jfirst_N70385 = -1
             DO
-                IF (NOT jfirst_N70072) THEN
+                IF (NOT jfirst_N70385) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N70072 = 0
+                jfirst_N70385 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -143,7 +143,7 @@ FUNCTION LayerPlacer__m_process_1__pO__xLayerPlacementInterface&& (this AS _INTE
         l_y = 0
         l_z = 0
         l_layerInterface = 0
-        DO WHILE (jm_hasMoreElements_1__hO__xEnumeration(LayerPlacer__uget_enumerationUtil((this)), (l_enumeration)) <> 0)
+        DO WHILE ((jm_hasMoreElements_1__hO__xEnumeration(LayerPlacer__uget_enumerationUtil((this)), (l_enumeration)) <> 0) _ANDALSO (jexc = 0))
             l_point = jm_nextElement_1__hO__xEnumeration(LayerPlacer__uget_enumerationUtil((this)), (l_enumeration))
             IF (jexc <> 0) THEN
                 EXIT DO
@@ -199,7 +199,7 @@ FUNCTION LayerPlacer__m_getPoint_1__pO__xLayerPlacementInterface&& (this AS _INT
             LayerPlacer__m_getPoint_1__pO__xLayerPlacementInterface = 0
             EXIT FUNCTION
         END IF
-        IF (l_layerPlacementType = jgetf_MAP(LayerPlacementTypeFactory__s_getInstance_0)) THEN
+        IF ((l_layerPlacementType = jgetf_MAP(LayerPlacementTypeFactory__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             l_width = jm_getWidth_0((l_layerPlacementInterface))
             IF (jexc <> 0) THEN
                 LayerPlacer__m_getPoint_1__pO__xLayerPlacementInterface = 0
@@ -222,7 +222,10 @@ FUNCTION LayerPlacer__m_getPoint_1__pO__xLayerPlacementInterface&& (this AS _INT
             END IF
             LayerPlacer__m_getPoint_1__pO__xLayerPlacementInterface = jm_createXY_2__hII((l_pointFactory), (l_x), (l_y))
             EXIT FUNCTION
-        ELSEIF (l_layerPlacementType = jgetf_UP(LayerPlacementTypeFactory__s_getInstance_0)) THEN
+        ELSEIF (jexc <> 0) THEN
+            LayerPlacer__m_getPoint_1__pO__xLayerPlacementInterface = 0
+            EXIT FUNCTION
+        ELSEIF ((l_layerPlacementType = jgetf_UP(LayerPlacementTypeFactory__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             l_width = jm_getWidth_0((l_layerPlacementInterface))
             IF (jexc <> 0) THEN
                 LayerPlacer__m_getPoint_1__pO__xLayerPlacementInterface = 0
@@ -240,6 +243,9 @@ FUNCTION LayerPlacer__m_getPoint_1__pO__xLayerPlacementInterface&& (this AS _INT
             END IF
             l_y = ji((0 - l_height))
             LayerPlacer__m_getPoint_1__pO__xLayerPlacementInterface = jm_createXY_2__hII((l_pointFactory), (l_x), (l_y))
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            LayerPlacer__m_getPoint_1__pO__xLayerPlacementInterface = 0
             EXIT FUNCTION
         ELSE
             jdis = jthrow(Exception__new_1(jr_str("PlacementType Not Recognized")))

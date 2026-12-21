@@ -94,9 +94,9 @@ FUNCTION PacePatrolAI__m_processAI_1__pO__xAllBinaryLayerManager&& (this AS _INT
             PacePatrolAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
-        IF (l_direction = jgetf_LEFT((l_directionFactory))) THEN
+        IF ((l_direction = jgetf_LEFT((l_directionFactory))) _ANDALSO (jexc = 0)) THEN
             IF ((PacePatrolAI__uget_lastKeyDirection((this)) <> PacePatrolAI__uget_keyDirection((this))) _ORELSE (jnot(PacePatrolAI__uget_isFollowLimitedByTerrain((this))) <> 0)) THEN
-                jdis = BasePatrolAI__m_processKeyAI_1__hU((this), Canvas__sget_LEFT)
+                jdis = BasePatrolAI__m_processKeyAI_1__hI((this), Canvas__sget_LEFT)
                 IF (jexc <> 0) THEN
                     PacePatrolAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
                     EXIT FUNCTION
@@ -110,9 +110,12 @@ FUNCTION PacePatrolAI__m_processAI_1__pO__xAllBinaryLayerManager&& (this AS _INT
                 PacePatrolAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
                 EXIT FUNCTION
             END IF
-        ELSEIF (l_direction = jgetf_RIGHT((l_directionFactory))) THEN
+        ELSEIF (jexc <> 0) THEN
+            PacePatrolAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
+            EXIT FUNCTION
+        ELSEIF ((l_direction = jgetf_RIGHT((l_directionFactory))) _ANDALSO (jexc = 0)) THEN
             IF ((PacePatrolAI__uget_lastKeyDirection((this)) <> PacePatrolAI__uget_keyDirection((this))) _ORELSE (jnot(PacePatrolAI__uget_isFollowLimitedByTerrain((this))) <> 0)) THEN
-                jdis = BasePatrolAI__m_processKeyAI_1__hU((this), Canvas__sget_RIGHT)
+                jdis = BasePatrolAI__m_processKeyAI_1__hI((this), Canvas__sget_RIGHT)
                 IF (jexc <> 0) THEN
                     PacePatrolAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
                     EXIT FUNCTION
@@ -126,8 +129,11 @@ FUNCTION PacePatrolAI__m_processAI_1__pO__xAllBinaryLayerManager&& (this AS _INT
                 PacePatrolAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            PacePatrolAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
+            EXIT FUNCTION
         ELSE
-            jdis = BasePatrolAI__m_processKeyAI_1__hU((this), PacePatrolAI__uget_keyDirection((this)))
+            jdis = BasePatrolAI__m_processKeyAI_1__hI((this), PacePatrolAI__uget_keyDirection((this)))
             IF (jexc <> 0) THEN
                 PacePatrolAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
                 EXIT FUNCTION
@@ -163,6 +169,10 @@ FUNCTION PacePatrolAI__m_setFiringDirectionForTargetIfInRange_0&& (this AS _INTE
             EXIT FUNCTION
         END IF
         l_direction = jgetf_NOT_BORDERED_WITH((l_directionFactory))
+        IF (jexc <> 0) THEN
+            PacePatrolAI__m_setFiringDirectionForTargetIfInRange_0 = 0
+            EXIT FUNCTION
+        END IF
         l_lastTrackingEvent = 0
         l_lastTrackingLayerInterface = 0
         l_directionCompositeInterface = 0
@@ -215,16 +225,28 @@ FUNCTION PacePatrolAI__m_setFiringDirectionForTargetIfInRange_0&& (this AS _INTE
                 EXIT DO
             END IF
             IF (l_absYDistance <= 100) THEN
-                IF (l_absXDistance < jidiv(PacePatrolAI__u_getFiringDistance_0((this)), 2)) THEN
+                IF ((l_absXDistance < jidiv(PacePatrolAI__u_getFiringDistance_0((this)), 2)) _ANDALSO (jexc = 0)) THEN
                     l_directionCompositeInterface = jm_getOwnerLayerInterface_0((this))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    IF ((l_xDistance < 0) _ANDALSO (jm_getDirection_0((l_directionCompositeInterface)) = jgetf_RIGHT((l_directionFactory)))) THEN
+                    IF (((l_xDistance < 0) _ANDALSO (jm_getDirection_0((l_directionCompositeInterface)) = jgetf_RIGHT((l_directionFactory)))) _ANDALSO (jexc = 0)) THEN
                         l_direction = jgetf_RIGHT((l_directionFactory))
-                    ELSEIF ((l_xDistance > 0) _ANDALSO (jm_getDirection_0((l_directionCompositeInterface)) = jgetf_LEFT((l_directionFactory)))) THEN
+                        IF (jexc <> 0) THEN
+                            EXIT DO
+                        END IF
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
+                    ELSEIF (((l_xDistance > 0) _ANDALSO (jm_getDirection_0((l_directionCompositeInterface)) = jgetf_LEFT((l_directionFactory)))) _ANDALSO (jexc = 0)) THEN
                         l_direction = jgetf_LEFT((l_directionFactory))
+                        IF (jexc <> 0) THEN
+                            EXIT DO
+                        END IF
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
             END IF
             LOOP

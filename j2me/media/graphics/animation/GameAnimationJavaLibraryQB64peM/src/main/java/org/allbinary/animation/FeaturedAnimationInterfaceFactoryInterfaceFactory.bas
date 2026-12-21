@@ -89,7 +89,7 @@ FUNCTION FeaturedAnimationInterfaceFactoryInterfaceFactory__m_getRectangleXY_3__
     DIM l_scale AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N69194 AS _INTEGER64
+    DIM jfirst_N69337 AS _INTEGER64
     DIM l_featureInterface AS _INTEGER64
     DIM l_rectangle AS _INTEGER64
     l_resource = p_resource
@@ -117,12 +117,12 @@ FUNCTION FeaturedAnimationInterfaceFactoryInterfaceFactory__m_getRectangleXY_3__
         END IF
         
             l_index = 0
-            jfirst_N69194 = -1
+            jfirst_N69337 = -1
             DO
-                IF (NOT jfirst_N69194) THEN
+                IF (NOT jfirst_N69337) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N69194 = 0
+                jfirst_N69337 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -130,7 +130,7 @@ FUNCTION FeaturedAnimationInterfaceFactoryInterfaceFactory__m_getRectangleXY_3__
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_isFeature_0((l_featureInterface)) <> 0) THEN
+            IF ((jm_isFeature_0((l_featureInterface)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_rectangle = jm_getRectangle_1__hS((l_featureInterface), (l_resource))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -139,6 +139,8 @@ FUNCTION FeaturedAnimationInterfaceFactoryInterfaceFactory__m_getRectangleXY_3__
                     FeaturedAnimationInterfaceFactoryInterfaceFactory__m_getRectangleXY_3__pSII = Rectangle__new_3(jm_createXY_2__hII((l_pointFactory), (l_x), (l_y)), (jishr((ji((jm_getWidth_0((l_rectangle)) * l_scale))), 1)), (jishr((ji((jm_getHeight_0((l_rectangle)) * l_scale))), 1)))
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
@@ -177,7 +179,7 @@ FUNCTION FeaturedAnimationInterfaceFactoryInterfaceFactory__m_getBasicAnimationI
     DIM l_featureInterface AS _INTEGER64
     DIM l_animationInterfaceFactoryInterface AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N70186 AS _INTEGER64
+    DIM jfirst_N70329 AS _INTEGER64
     DIM l_NO_ANIMATION_AVAILABLE_FROM AS _INTEGER64
     DIM l_FOR_FACTORIES AS _INTEGER64
     DIM l_FOR_RESOURCE AS _INTEGER64
@@ -185,9 +187,9 @@ FUNCTION FeaturedAnimationInterfaceFactoryInterfaceFactory__m_getBasicAnimationI
     DIM l_RESOURCES_LABEL AS _INTEGER64
     DIM l_stringBuffer AS _INTEGER64
     DIM l_size2 AS _INTEGER64
-    DIM jfirst_N71431 AS _INTEGER64
-    DIM jfirst_N71672 AS _INTEGER64
-    DIM jfirst_N70550 AS _INTEGER64
+    DIM jfirst_N71574 AS _INTEGER64
+    DIM jfirst_N71815 AS _INTEGER64
+    DIM jfirst_N70693 AS _INTEGER64
     DIM l_result AS _INTEGER64
     l_resource = p_resource
         l_list = jm_getList_0((this))
@@ -209,12 +211,12 @@ FUNCTION FeaturedAnimationInterfaceFactoryInterfaceFactory__m_getBasicAnimationI
         l_animationInterfaceFactoryInterface = 0
         
             l_index = 0
-            jfirst_N70186 = -1
+            jfirst_N70329 = -1
             DO
-                IF (NOT jfirst_N70186) THEN
+                IF (NOT jfirst_N70329) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N70186 = 0
+                jfirst_N70329 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -222,7 +224,7 @@ FUNCTION FeaturedAnimationInterfaceFactoryInterfaceFactory__m_getBasicAnimationI
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_isFeature_0((l_featureInterface)) <> 0) THEN
+            IF ((jm_isFeature_0((l_featureInterface)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_add_1__hO__xFeatureResourceAnimationInterfaceFactoryInterface((l_resourceTypeAvailableList), (l_featureInterface))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -235,13 +237,15 @@ FUNCTION FeaturedAnimationInterfaceFactoryInterfaceFactory__m_getBasicAnimationI
                     FeaturedAnimationInterfaceFactoryInterfaceFactory__m_getBasicAnimationInterfaceFactoryInstance_1__pS = l_animationInterfaceFactoryInterface
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
             FeaturedAnimationInterfaceFactoryInterfaceFactory__m_getBasicAnimationInterfaceFactoryInstance_1__pS = 0
             EXIT FUNCTION
         END IF
-        IF (jm_size_0((l_resourceTypeAvailableList)) > 0) THEN
+        IF ((jm_size_0((l_resourceTypeAvailableList)) > 0) _ANDALSO (jexc = 0)) THEN
             l_NO_ANIMATION_AVAILABLE_FROM = jr_str("No animation available from: ")
             l_FOR_FACTORIES = jr_str(" factories: ")
             l_FOR_RESOURCE = jr_str(" for Resource: ")
@@ -284,12 +288,12 @@ FUNCTION FeaturedAnimationInterfaceFactoryInterfaceFactory__m_getBasicAnimationI
             END IF
             
                 l_index = 0
-                jfirst_N71431 = -1
+                jfirst_N71574 = -1
                 DO
-                    IF (NOT jfirst_N71431) THEN
+                    IF (NOT jfirst_N71574) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N71431 = 0
+                    jfirst_N71574 = 0
                     IF (NOT (l_index < l_size2)) THEN
                         EXIT DO
                     END IF
@@ -318,12 +322,12 @@ FUNCTION FeaturedAnimationInterfaceFactoryInterfaceFactory__m_getBasicAnimationI
             END IF
             
                 l_index = 0
-                jfirst_N71672 = -1
+                jfirst_N71815 = -1
                 DO
-                    IF (NOT jfirst_N71672) THEN
+                    IF (NOT jfirst_N71815) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N71672 = 0
+                    jfirst_N71815 = 0
                     IF (NOT (l_index < l_size)) THEN
                         EXIT DO
                     END IF
@@ -335,7 +339,7 @@ FUNCTION FeaturedAnimationInterfaceFactoryInterfaceFactory__m_getBasicAnimationI
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_isFeature_0((l_featureInterface)) <> 0) THEN
+                IF ((jm_isFeature_0((l_featureInterface)) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_append_1__hS((l_stringBuffer), jm_toString_1__hO__xFeatureResourceAnimationInterfaceFactoryInterface(StringUtil__s_getInstance_0, (l_featureInterface)))
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -352,6 +356,8 @@ FUNCTION FeaturedAnimationInterfaceFactoryInterfaceFactory__m_getBasicAnimationI
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
@@ -363,6 +369,9 @@ FUNCTION FeaturedAnimationInterfaceFactoryInterfaceFactory__m_getBasicAnimationI
                 FeaturedAnimationInterfaceFactoryInterfaceFactory__m_getBasicAnimationInterfaceFactoryInstance_1__pS = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            FeaturedAnimationInterfaceFactoryInterfaceFactory__m_getBasicAnimationInterfaceFactoryInstance_1__pS = 0
+            EXIT FUNCTION
         ELSE
             l_stringBuffer = StringMaker__new_0
             IF (jexc <> 0) THEN
@@ -371,12 +380,12 @@ FUNCTION FeaturedAnimationInterfaceFactoryInterfaceFactory__m_getBasicAnimationI
             END IF
             
                 l_index = 0
-                jfirst_N70550 = -1
+                jfirst_N70693 = -1
                 DO
-                    IF (NOT jfirst_N70550) THEN
+                    IF (NOT jfirst_N70693) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N70550 = 0
+                    jfirst_N70693 = 0
                     IF (NOT (l_index < l_size)) THEN
                         EXIT DO
                     END IF

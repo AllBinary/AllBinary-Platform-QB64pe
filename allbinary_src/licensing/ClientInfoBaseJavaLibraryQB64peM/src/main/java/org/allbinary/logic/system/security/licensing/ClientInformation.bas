@@ -189,7 +189,7 @@ FUNCTION ClientInformation__m_toHashtable_0&& (this AS _INTEGER64)
             ClientInformation__m_toHashtable_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hSO((l_clientInfoHashtable), jgetf_LICENSEID((l_abeClientInformationData)), jm_getLicenseId_0((this)))
+        jdis = jm_put_2__hSS((l_clientInfoHashtable), jgetf_LICENSEID((l_abeClientInformationData)), jm_getLicenseId_0((this)))
         IF (jexc <> 0) THEN
             ClientInformation__m_toHashtable_0 = 0
             EXIT FUNCTION
@@ -204,7 +204,7 @@ FUNCTION ClientInformation__m_toHashtable_0&& (this AS _INTEGER64)
             ClientInformation__m_toHashtable_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hSU((l_clientInfoHashtable), jgetf_OSVERSION((l_abeClientInformationData)), jm_getVersion_0((l_genericOperatingSystem)))
+        jdis = jm_put_2__hSS((l_clientInfoHashtable), jgetf_OSVERSION((l_abeClientInformationData)), jm_getVersion_0((l_genericOperatingSystem)))
         IF (jexc <> 0) THEN
             ClientInformation__m_toHashtable_0 = 0
             EXIT FUNCTION
@@ -237,8 +237,11 @@ END FUNCTION
 FUNCTION ClientInformation__m_isSameId_1__pS&& (this AS _INTEGER64, p_alicenseId AS _INTEGER64)
     DIM l_alicenseId AS _INTEGER64
     l_alicenseId = p_alicenseId
-        IF (jm_compareTo_2__hOS(ClientInformation__uget_tsUtil((this)), jm_getLicenseId_0((this)), (l_alicenseId)) = 0) THEN
+        IF ((jm_compareTo_2__hSS(ClientInformation__uget_tsUtil((this)), jm_getLicenseId_0((this)), (l_alicenseId)) = 0) _ANDALSO (jexc = 0)) THEN
             ClientInformation__m_isSameId_1__pS = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            ClientInformation__m_isSameId_1__pS = 0
             EXIT FUNCTION
         ELSE
             ClientInformation__m_isSameId_1__pS = 0
@@ -302,9 +305,11 @@ FUNCTION ClientInformation__m_isLargerOrDifferentServerList_1__pO__xBasicArrayLi
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_compareTo_2__hSS(ClientInformation__uget_tsUtil((this)), (l_newServerName), (l_nextOldServerName)) <> 0) THEN
+                IF ((jm_compareTo_2__hSS(ClientInformation__uget_tsUtil((this)), (l_newServerName), (l_nextOldServerName)) <> 0) _ANDALSO (jexc = 0)) THEN
                     ClientInformation__m_isLargerOrDifferentServerList_1__pO__xBasicArrayList = 1
                     EXIT FUNCTION
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 LOOP
             IF (jexc <> 0) THEN

@@ -120,7 +120,7 @@ FUNCTION BasicAI__m_processKeyAI_1__pI&& (this AS _INTEGER64, p_key AS _INTEGER6
     DIM l_key AS _INTEGER64
     l_key = p_key
         IF (l_key <> (-1)) THEN
-            jdis = jm_add_1__hU(BasicAI__uget_gameInput((this)), jm_getInstanceForKey_2__hOI(BasicAI__uget_gameKeyEventFactory((this)), (this), (l_key)))
+            jdis = jm_add_1__hU__xGameKeyEvent(BasicAI__uget_gameInput((this)), jm_getInstanceForKey_2__hOI(BasicAI__uget_gameKeyEventFactory((this)), (this), (l_key)))
             IF (jexc <> 0) THEN
                 BasicAI__m_processKeyAI_1__pI = 0
                 EXIT FUNCTION

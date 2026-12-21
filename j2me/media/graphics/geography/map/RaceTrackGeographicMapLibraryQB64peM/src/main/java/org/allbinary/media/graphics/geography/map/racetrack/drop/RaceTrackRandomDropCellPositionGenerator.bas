@@ -197,7 +197,7 @@ FUNCTION RaceTrackRandomDropCellPositionGenerator__m_drop_2__pOI__xAllBinaryLaye
             RaceTrackRandomDropCellPositionGenerator__m_drop_2__pOI__xAllBinaryLayerManager_int = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_append_1((l_allBinaryLayerManager), jr_strOf((l_pickupLayer)))
+        jdis = jm_append_1__hO__xRaceTrackPickupLayer((l_allBinaryLayerManager), (l_pickupLayer))
         IF (jexc <> 0) THEN
             RaceTrackRandomDropCellPositionGenerator__m_drop_2__pOI__xAllBinaryLayerManager_int = 0
             EXIT FUNCTION

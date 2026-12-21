@@ -146,12 +146,15 @@ FUNCTION GameOptionsForm__m_addTextFieldsIfSimulated_0&& (this AS _INTEGER64)
             END IF
             IF (l_listCanBeNull <> 0) THEN
                 l_list = l_listCanBeNull
-                IF (jm_contains_1__hU((l_list), jgetf_SIMULATED_ORIENTATION_SENSORS(SensorFeatureFactory__s_getInstance_0)) <> 0) THEN
+                IF ((jm_contains_1__hU((l_list), jgetf_SIMULATED_ORIENTATION_SENSORS(SensorFeatureFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_addTextFields_0((this))
                     IF (jexc <> 0) THEN
                         GameOptionsForm__m_addTextFieldsIfSimulated_0 = 0
                         EXIT FUNCTION
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    GameOptionsForm__m_addTextFieldsIfSimulated_0 = 0
+                    EXIT FUNCTION
                 END IF
             END IF
         END IF

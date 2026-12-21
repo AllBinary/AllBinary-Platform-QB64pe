@@ -91,7 +91,7 @@ FUNCTION TransformInfoObjectFactory__m_getInstance_2__pOO__xAbeClientInformation
     l_abeClientInformation = p_abeClientInformation
     l_transformInfoInterface = p_transformInfoInterface
         DO
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORY(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORY(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_commonStrings = CommonStrings__s_getInstance_0
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -100,6 +100,8 @@ FUNCTION TransformInfoObjectFactory__m_getInstance_2__pOO__xAbeClientInformation
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_params = jr_newArray(1)
             IF (jexc <> 0) THEN
@@ -169,7 +171,7 @@ FUNCTION TransformInfoObjectFactory__m_getInstance_2__pOO__xAbeClientInformation
                     EXIT FUNCTION
                 END IF
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_commonStrings = CommonStrings__s_getInstance_0
                 IF (jexc <> 0) THEN
                     TransformInfoObjectFactory__m_getInstance_2__pOO__xAbeClientInformationInterface_TransformInfoInterface = 0
@@ -180,6 +182,9 @@ FUNCTION TransformInfoObjectFactory__m_getInstance_2__pOO__xAbeClientInformation
                     TransformInfoObjectFactory__m_getInstance_2__pOO__xAbeClientInformationInterface_TransformInfoInterface = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                TransformInfoObjectFactory__m_getInstance_2__pOO__xAbeClientInformationInterface_TransformInfoInterface = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
@@ -197,7 +202,7 @@ FUNCTION TransformInfoObjectFactory__m_getInstance_2__pOO__xAbeClientInformation
                     EXIT FUNCTION
                 END IF
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_commonStrings = CommonStrings__s_getInstance_0
                 IF (jexc <> 0) THEN
                     TransformInfoObjectFactory__m_getInstance_2__pOO__xAbeClientInformationInterface_TransformInfoInterface = 0
@@ -208,6 +213,9 @@ FUNCTION TransformInfoObjectFactory__m_getInstance_2__pOO__xAbeClientInformation
                     TransformInfoObjectFactory__m_getInstance_2__pOO__xAbeClientInformationInterface_TransformInfoInterface = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                TransformInfoObjectFactory__m_getInstance_2__pOO__xAbeClientInformationInterface_TransformInfoInterface = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN

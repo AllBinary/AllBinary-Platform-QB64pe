@@ -66,13 +66,16 @@ FUNCTION ProductListingFactory__s_getInstance_1__pO&& (p_searchRequest AS _INTEG
         END IF
         DO
             ProductListingFactory__s_getInstance_1__pO = ProductListing__new_1((l_searchRequest))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_commonStrings = CommonStrings__s_getInstance_0
                 IF (jexc <> 0) THEN
                     ProductListingFactory__s_getInstance_1__pO = 0
@@ -83,6 +86,9 @@ FUNCTION ProductListingFactory__s_getInstance_1__pO&& (p_searchRequest AS _INTEG
                     ProductListingFactory__s_getInstance_1__pO = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                ProductListingFactory__s_getInstance_1__pO = 0
+                EXIT FUNCTION
             END IF
             ProductListingFactory__s_getInstance_1__pO = 0
             EXIT FUNCTION

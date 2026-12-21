@@ -75,7 +75,7 @@ FUNCTION BufferedIOUtil__s_copy_2__pOO&& (p_backupFile AS _INTEGER64, p_backupFi
             BufferedIOUtil__s_copy_2__pOO = 0
             EXIT FUNCTION
         END IF
-        DO WHILE (jm_ready_0((l_tmpIn)) <> 0)
+        DO WHILE ((jm_ready_0((l_tmpIn)) <> 0) _ANDALSO (jexc = 0))
             l_line = jm_readLine_0((l_tmpIn))
             IF (jexc <> 0) THEN
                 EXIT DO

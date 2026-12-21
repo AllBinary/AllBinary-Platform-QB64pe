@@ -167,7 +167,7 @@ FUNCTION RequestParams__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_do
     DIM l_keyArray AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_i AS _INTEGER64
-    DIM jfirst_N71672 AS _INTEGER64
+    DIM jfirst_N71706 AS _INTEGER64
     DIM l_key AS _INTEGER64
     DIM l_values AS _INTEGER64
     DIM l_e AS _INTEGER64
@@ -190,14 +190,17 @@ FUNCTION RequestParams__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_do
                 EXIT DO
             END IF
             l_size = jr_alen((l_keyArray))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             
                 l_i = 0
-                jfirst_N71672 = -1
+                jfirst_N71706 = -1
                 DO
-                    IF (NOT jfirst_N71672) THEN
+                    IF (NOT jfirst_N71706) THEN
                         l_i = ji((l_i + 1))
                     END IF
-                    jfirst_N71672 = 0
+                    jfirst_N71706 = 0
                     IF (NOT (l_i < l_size)) THEN
                         EXIT DO
                     END IF
@@ -233,7 +236,7 @@ FUNCTION RequestParams__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_do
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_4__hOSOO__xDocument_String_String_String((l_document), RequestData__sget_PARAMETER, jr_newString1((l_key)), jr_newString1(jr_aget((l_values), 0))))
+                jdis = jm_appendChild_1__hU__xNode((l_node), ModDomHelper__s_createNameValueNodes_4__hOSOO__xDocument_String_String_String((l_document), RequestData__sget_PARAMETER, jr_newString1((l_key)), jr_newString1(jr_aget((l_values), 0))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -270,7 +273,7 @@ FUNCTION RequestParams__m_toHashMap_0&& (this AS _INTEGER64)
     DIM l_size AS _INTEGER64
     DIM l_stringBuffer AS _INTEGER64
     DIM l_i AS _INTEGER64
-    DIM jfirst_N72624 AS _INTEGER64
+    DIM jfirst_N72658 AS _INTEGER64
     DIM l_key AS _INTEGER64
     DIM l_values AS _INTEGER64
         l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0)
@@ -289,6 +292,10 @@ FUNCTION RequestParams__m_toHashMap_0&& (this AS _INTEGER64)
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_keyArray))
+        IF (jexc <> 0) THEN
+            RequestParams__m_toHashMap_0 = 0
+            EXIT FUNCTION
+        END IF
         l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
             RequestParams__m_toHashMap_0 = 0
@@ -296,12 +303,12 @@ FUNCTION RequestParams__m_toHashMap_0&& (this AS _INTEGER64)
         END IF
         
             l_i = 0
-            jfirst_N72624 = -1
+            jfirst_N72658 = -1
             DO
-                IF (NOT jfirst_N72624) THEN
+                IF (NOT jfirst_N72658) THEN
                     l_i = ji((l_i + 1))
                 END IF
-                jfirst_N72624 = 0
+                jfirst_N72658 = 0
                 IF (NOT (l_i < l_size)) THEN
                     EXIT DO
                 END IF

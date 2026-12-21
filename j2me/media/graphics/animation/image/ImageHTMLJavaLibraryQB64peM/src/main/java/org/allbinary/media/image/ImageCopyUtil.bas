@@ -105,13 +105,16 @@ FUNCTION ImageCopyUtil__m_createImage_1__pO__xImage&& (this AS _INTEGER64, p_ori
             ImageCopyUtil__m_createImage_1__pO__xImage = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isMutable_0((l_image)) <> 0) THEN
+        IF ((jm_isMutable_0((l_image)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_drawImage_4__hOIII__xImage_int_int_int(jm_getGraphics_0((l_image)), (l_originalImage), 0, 0, ImageCopyUtil__uget_anchor((this)))
             IF (jexc <> 0) THEN
                 ImageCopyUtil__m_createImage_1__pO__xImage = 0
                 EXIT FUNCTION
             END IF
             ImageCopyUtil__m_createImage_1__pO__xImage = l_image
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            ImageCopyUtil__m_createImage_1__pO__xImage = 0
             EXIT FUNCTION
         ELSE
             jdis = jthrow(Exception__new_1(jr_str("Not Mutable")))
@@ -159,7 +162,7 @@ FUNCTION ImageCopyUtil__m_createImageScale_3__pODZ__xImage_float_boolean&& (this
             ImageCopyUtil__m_createImageScale_3__pODZ__xImage_float_boolean = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isMutable_0((l_image)) <> 0) THEN
+        IF ((jm_isMutable_0((l_image)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_halfWidthDelta = jidiv((ji((l_newWidth - jm_getWidth_0((l_originalImage))))), 2)
             IF (jexc <> 0) THEN
                 ImageCopyUtil__m_createImageScale_3__pODZ__xImage_float_boolean = 0
@@ -181,6 +184,9 @@ FUNCTION ImageCopyUtil__m_createImageScale_3__pODZ__xImage_float_boolean&& (this
                 EXIT FUNCTION
             END IF
             ImageCopyUtil__m_createImageScale_3__pODZ__xImage_float_boolean = l_image
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            ImageCopyUtil__m_createImageScale_3__pODZ__xImage_float_boolean = 0
             EXIT FUNCTION
         ELSE
             jdis = jthrow(Exception__new_1(jr_str("Not Mutable")))

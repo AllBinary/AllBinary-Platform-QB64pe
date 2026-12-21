@@ -103,11 +103,13 @@ FUNCTION DownloadItemsRequestHelper__m_insert_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(DownloadItemsRequestHelper__uget_logUtil((this)), (l_success), (this), jr_str("insert()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             DownloadItemsRequestHelper__m_insert_0 = l_success
             EXIT FUNCTION
@@ -121,12 +123,15 @@ FUNCTION DownloadItemsRequestHelper__m_insert_0&& (this AS _INTEGER64)
                 DownloadItemsRequestHelper__m_insert_0 = 0
                 EXIT FUNCTION
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(DownloadItemsRequestHelper__uget_logUtil((this)), jgetf_EXCEPTION(DownloadItemsRequestHelper__uget_commonStrings((this))), (this), jr_str("inserts()"), (l_e))
                 IF (jexc <> 0) THEN
                     DownloadItemsRequestHelper__m_insert_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                DownloadItemsRequestHelper__m_insert_0 = 0
+                EXIT FUNCTION
             END IF
             DownloadItemsRequestHelper__m_insert_0 = l_error
             EXIT FUNCTION
@@ -148,11 +153,13 @@ FUNCTION DownloadItemsRequestHelper__m_delete_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             l_success = jr_str("Successfully deleted")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(DownloadItemsRequestHelper__uget_logUtil((this)), (l_success), (this), jr_str("delete()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             DownloadItemsRequestHelper__m_delete_0 = l_success
             EXIT FUNCTION
@@ -162,12 +169,15 @@ FUNCTION DownloadItemsRequestHelper__m_delete_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to delete")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(DownloadItemsRequestHelper__uget_logUtil((this)), jgetf_EXCEPTION(DownloadItemsRequestHelper__uget_commonStrings((this))), (this), jr_str("delete()"), (l_e))
                 IF (jexc <> 0) THEN
                     DownloadItemsRequestHelper__m_delete_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                DownloadItemsRequestHelper__m_delete_0 = 0
+                EXIT FUNCTION
             END IF
             DownloadItemsRequestHelper__m_delete_0 = l_error
             EXIT FUNCTION
@@ -194,11 +204,13 @@ FUNCTION DownloadItemsRequestHelper__m_update_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(DownloadItemsRequestHelper__uget_logUtil((this)), jr_concat(jr_concat(jm_getId_0(DownloadItemsRequestHelper__uget_downloadableItem((this))), jgetf_SPACE(CommonSeps__s_getInstance_0)), (l_success)), (this), jr_str("update()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             DownloadItemsRequestHelper__m_update_0 = l_success
             EXIT FUNCTION
@@ -212,12 +224,15 @@ FUNCTION DownloadItemsRequestHelper__m_update_0&& (this AS _INTEGER64)
                 DownloadItemsRequestHelper__m_update_0 = 0
                 EXIT FUNCTION
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(DownloadItemsRequestHelper__uget_logUtil((this)), jgetf_EXCEPTION(DownloadItemsRequestHelper__uget_commonStrings((this))), (this), jr_str("update()"), (l_e))
                 IF (jexc <> 0) THEN
                     DownloadItemsRequestHelper__m_update_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                DownloadItemsRequestHelper__m_update_0 = 0
+                EXIT FUNCTION
             END IF
             DownloadItemsRequestHelper__m_update_0 = l_error
             EXIT FUNCTION

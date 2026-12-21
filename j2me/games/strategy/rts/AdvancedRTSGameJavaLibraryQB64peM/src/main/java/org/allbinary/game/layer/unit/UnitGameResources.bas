@@ -260,8 +260,11 @@ FUNCTION UnitGameResources__m_append_2__pSS&& (this AS _INTEGER64, p_ROOT AS _IN
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UnitGameResources__m_getString_0&& (this AS _INTEGER64)
-        IF (AndroidUtil__s_isAndroid_0 <> 0) THEN
+        IF ((AndroidUtil__s_isAndroid_0 <> 0) _ANDALSO (jexc = 0)) THEN
             UnitGameResources__m_getString_0 = jm_getStringForFeature_1__hU(GameGraphicsResourceUtil__s_getInstance_0, jgetf_SPRITE_QUARTER_ROTATION_GRAPHICS(GraphicsFeatureFactory__s_getInstance_0))
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            UnitGameResources__m_getString_0 = 0
             EXIT FUNCTION
         ELSE
             UnitGameResources__m_getString_0 = BasicGameResources__m_getString_0((this))

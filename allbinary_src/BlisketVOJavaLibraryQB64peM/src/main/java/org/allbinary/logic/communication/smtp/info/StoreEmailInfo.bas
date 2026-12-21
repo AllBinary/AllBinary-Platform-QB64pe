@@ -50,7 +50,7 @@ FUNCTION StoreEmailInfo__init_3&& (this AS _INTEGER64, p_storeFrontInterface AS 
             EXIT FUNCTION
         END IF
         jdis = StoreEmailInfo__initFields((this))
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
                 StoreEmailInfo__init_3 = 0
@@ -61,6 +61,9 @@ FUNCTION StoreEmailInfo__init_3&& (this AS _INTEGER64, p_storeFrontInterface AS 
                 StoreEmailInfo__init_3 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            StoreEmailInfo__init_3 = 0
+            EXIT FUNCTION
         END IF
         jdis = StoreEmailInfo__uset_storeFrontInterface((this), (l_storeFrontInterface))
         jdis = jm_init_0((this))

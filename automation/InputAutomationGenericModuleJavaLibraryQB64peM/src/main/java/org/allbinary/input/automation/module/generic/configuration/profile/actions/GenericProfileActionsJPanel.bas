@@ -293,12 +293,15 @@ FUNCTION GenericProfileActionsJPanel__m_setModel_0&& (this AS _INTEGER64)
             GenericProfileActionsJPanel__m_setModel_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_getSize_0(jm_getListModel_0((l_defaultListModelHelper))) > 0) THEN
-            jdis = jm_setModel_1__hU(GenericProfileActionsJPanel__uget_genericProfileActionsJList((this)), jm_getListModel_0((l_defaultListModelHelper)))
+        IF ((jm_getSize_0(jm_getListModel_0((l_defaultListModelHelper))) > 0) _ANDALSO (jexc = 0)) THEN
+            jdis = jm_setModel_1__hU__xListModel(GenericProfileActionsJPanel__uget_genericProfileActionsJList((this)), jm_getListModel_0((l_defaultListModelHelper)))
             IF (jexc <> 0) THEN
                 GenericProfileActionsJPanel__m_setModel_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            GenericProfileActionsJPanel__m_setModel_0 = 0
+            EXIT FUNCTION
         END IF
     GenericProfileActionsJPanel__m_setModel_0 = 0
     EXIT FUNCTION
@@ -486,7 +489,7 @@ FUNCTION GenericProfileActionsJPanel__m_deleteActionJButtonActionPerformed_1__pO
                         l_index = ji((l_index + 1))
                     END IF
                     jfirst_N75775 = 0
-                    IF (NOT (l_index < jr_alen((l_anyType)))) THEN
+                    IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_anyType))) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
                 l_nextSelectedValueString = jr_aget((l_anyType), (l_index))
@@ -529,7 +532,7 @@ FUNCTION GenericProfileActionsJPanel__m_selectFirstElement_0&& (this AS _INTEGER
             GenericProfileActionsJPanel__m_selectFirstElement_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_getSize_0(jm_getModel_0(GenericProfileActionsJPanel__uget_genericProfileActionsJList((this)))) > 0) THEN
+        IF ((jm_getSize_0(jm_getModel_0(GenericProfileActionsJPanel__uget_genericProfileActionsJList((this)))) > 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setSelectedValue_2__hUZ(GenericProfileActionsJPanel__uget_genericProfileActionsJList((this)), jm_getElementAt_1__hI(jm_getModel_0(GenericProfileActionsJPanel__uget_genericProfileActionsJList((this))), 0), 1)
             IF (jexc <> 0) THEN
                 GenericProfileActionsJPanel__m_selectFirstElement_0 = 0
@@ -540,6 +543,9 @@ FUNCTION GenericProfileActionsJPanel__m_selectFirstElement_0&& (this AS _INTEGER
                 GenericProfileActionsJPanel__m_selectFirstElement_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            GenericProfileActionsJPanel__m_selectFirstElement_0 = 0
+            EXIT FUNCTION
         ELSE
             jdis = jm_removeAll_0(GenericProfileActionsJPanel__uget_blankGenericProfileActionJPanel((this)))
             IF (jexc <> 0) THEN

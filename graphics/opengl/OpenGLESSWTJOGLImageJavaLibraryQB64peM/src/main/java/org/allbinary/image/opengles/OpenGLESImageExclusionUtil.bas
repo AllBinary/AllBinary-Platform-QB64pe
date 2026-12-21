@@ -127,8 +127,10 @@ FUNCTION OpenGLESImageExclusionUtil__m_isCustomScaling_1__pO__xImage&& (this AS 
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_startsWith_1__hS((l_imageName), (l_name)) <> 0) THEN
+                IF ((jm_startsWith_1__hS((l_imageName), (l_name)) <> 0) _ANDALSO (jexc = 0)) THEN
                     l_isNormalScaling = 1
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 LOOP
             IF (jexc <> 0) THEN

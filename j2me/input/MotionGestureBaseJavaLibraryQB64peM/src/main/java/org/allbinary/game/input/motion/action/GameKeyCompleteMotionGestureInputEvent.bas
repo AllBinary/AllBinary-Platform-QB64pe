@@ -100,11 +100,11 @@ FUNCTION GameKeyCompleteMotionGestureInputEvent__m_update_0&& (this AS _INTEGER6
     DIM l_e AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
         DO
-            jdis = jm_setGameKey_1__hU((this), jm_getInstance_1__hI(GameKeyCompleteMotionGestureInputEvent__uget_inputToGameKeyMapping((this)), jm_getId_0(jm_getMotionGestureInput_0((this)))))
+            jdis = jm_setGameKey_1__hU__xGameKey((this), jm_getInstance_1__hI(GameKeyCompleteMotionGestureInputEvent__uget_inputToGameKeyMapping((this)), jm_getId_0(jm_getMotionGestureInput_0((this)))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_setGameKeyEvent_1__hU((this), jm_getInstanceForInput_2__hOO(GameKeyCompleteMotionGestureInputEvent__uget_gameKeyEventFactory((this)), (this), jm_getGameKey_0((this))))
+            jdis = jm_setGameKeyEvent_1__hU__xGameKeyEvent((this), jm_getInstanceForInput_2__hOO(GameKeyCompleteMotionGestureInputEvent__uget_gameKeyEventFactory((this)), (this), jm_getGameKey_0((this))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

@@ -106,8 +106,11 @@ END FUNCTION
 FUNCTION AbeLicenseInterfaceFactory__m_getLicenseInstance_1__pO__xAbeClientInformationInterface&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64)
     DIM l_abeClientInformation AS _INTEGER64
     l_abeClientInformation = p_abeClientInformation
-        IF (AbeLicenseInterfaceFactory__u_isTimeToGetKey_0((this)) <> 0) THEN
+        IF ((AbeLicenseInterfaceFactory__u_isTimeToGetKey_0((this)) <> 0) _ANDALSO (jexc = 0)) THEN
             AbeLicenseInterfaceFactory__m_getLicenseInstance_1__pO__xAbeClientInformationInterface = jm_get_1__hO__xAbeClientInformationInterface((this), (l_abeClientInformation))
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            AbeLicenseInterfaceFactory__m_getLicenseInstance_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         ELSE
             AbeLicenseInterfaceFactory__m_getLicenseInstance_1__pO__xAbeClientInformationInterface = AbeLicenseInterfaceFactory__uget_abeLicenseInterface((this))
@@ -195,10 +198,13 @@ FUNCTION AbeLicenseInterfaceFactory__m_isTimeToGetKey_0&& (this AS _INTEGER64)
             AbeLicenseInterfaceFactory__m_isTimeToGetKey_0 = 0
             EXIT FUNCTION
         END IF
-        IF (((((AbeLicenseInterfaceFactory__uget_abeLicenseInterface((this)) = 0) _ORELSE (AbeLicenseInterfaceFactory__uget_abeLicenseInterface((this)) = AbeNoLicense__s_getInstance_0)) _ORELSE (jnot(jm_hasKey_0(AbeLicenseInterfaceFactory__uget_abeLicenseInterface((this)))) <> 0)) _ORELSE (AbeLicenseInterfaceFactory__u_isCheck_0((this)) <> 0)) _ORELSE (jlsub((l_currentTime), AbeLicenseInterfaceFactory__uget_checkPeriod((this))) > AbeLicenseInterfaceFactory__uget_time((this)))) THEN
+        IF ((((((AbeLicenseInterfaceFactory__uget_abeLicenseInterface((this)) = 0) _ORELSE (AbeLicenseInterfaceFactory__uget_abeLicenseInterface((this)) = AbeNoLicense__s_getInstance_0)) _ORELSE (jnot(jm_hasKey_0(AbeLicenseInterfaceFactory__uget_abeLicenseInterface((this)))) <> 0)) _ORELSE (AbeLicenseInterfaceFactory__u_isCheck_0((this)) <> 0)) _ORELSE (jlsub((l_currentTime), AbeLicenseInterfaceFactory__uget_checkPeriod((this))) > AbeLicenseInterfaceFactory__uget_time((this)))) _ANDALSO (jexc = 0)) THEN
             jdis = AbeLicenseInterfaceFactory__uset_abeLicenseInterface((this), 0)
             jdis = AbeLicenseInterfaceFactory__uset_time((this), (l_currentTime))
             AbeLicenseInterfaceFactory__m_isTimeToGetKey_0 = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            AbeLicenseInterfaceFactory__m_isTimeToGetKey_0 = 0
             EXIT FUNCTION
         ELSE
             AbeLicenseInterfaceFactory__m_isTimeToGetKey_0 = 0

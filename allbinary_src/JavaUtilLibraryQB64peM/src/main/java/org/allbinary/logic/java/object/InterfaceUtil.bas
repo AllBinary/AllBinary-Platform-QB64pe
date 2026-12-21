@@ -95,7 +95,7 @@ FUNCTION InterfaceUtil__s_viewAll_2__pOS&& (p_myClass AS _INTEGER64, p_lineBreak
                     l_index = ji((l_index + 1))
                 END IF
                 jfirst_N66867 = 0
-                IF (NOT (l_index < jr_alen((l_interfaces)))) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_interfaces))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jm_append_1__hS((l_stringBuffer), jr_str("Interface: "))
@@ -128,7 +128,7 @@ FUNCTION InterfaceUtil__s_getClass_2__pSA&& (p_interfaceName AS _INTEGER64, p_in
     jdis = InterfaceUtil__clinit
     l_interfaceName = p_interfaceName
     l_interfaces = p_interfaces
-        IF (((l_interfaceName <> 0) _ANDALSO (l_interfaces <> 0)) _ANDALSO (jr_alen((l_interfaces)) > 0)) THEN
+        IF ((((l_interfaceName <> 0) _ANDALSO (l_interfaces <> 0)) _ANDALSO (jr_alen((l_interfaces)) > 0)) _ANDALSO (jexc = 0)) THEN
             
                 l_index = 0
                 jfirst_N67238 = -1
@@ -137,18 +137,23 @@ FUNCTION InterfaceUtil__s_getClass_2__pSA&& (p_interfaceName AS _INTEGER64, p_in
                         l_index = ji((l_index + 1))
                     END IF
                     jfirst_N67238 = 0
-                    IF (NOT (l_index < jr_alen((l_interfaces)))) THEN
+                    IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_interfaces))) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
-                IF (jm_indexOf_1__hS(jm_getName_0(jr_aget((l_interfaces), (l_index))), (l_interfaceName)) >= 0) THEN
+                IF ((jm_indexOf_1__hS(jm_getName_0(jr_aget((l_interfaces), (l_index))), (l_interfaceName)) >= 0) _ANDALSO (jexc = 0)) THEN
                     InterfaceUtil__s_getClass_2__pSA = jr_aget((l_interfaces), (l_index))
                     EXIT FUNCTION
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
                 InterfaceUtil__s_getClass_2__pSA = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            InterfaceUtil__s_getClass_2__pSA = 0
+            EXIT FUNCTION
         END IF
         InterfaceUtil__s_getClass_2__pSA = 0
         EXIT FUNCTION
@@ -177,12 +182,14 @@ FUNCTION InterfaceUtil__s_isImplemented_2__pOO&& (p_clazz AS _INTEGER64, p_anyTy
                     l_index = ji((l_index + 1))
                 END IF
                 jfirst_N67567 = 0
-                IF (NOT (l_index < jr_alen((l_classes)))) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_classes))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
-            IF (jm_compareTo_1__hS(jm_getName_0((l_clazz)), jm_getName_0(jr_aget((l_classes), (l_index)))) = 0) THEN
+            IF ((jm_compareTo_1__hS(jm_getName_0((l_clazz)), jm_getName_0(jr_aget((l_classes), (l_index)))) = 0) _ANDALSO (jexc = 0)) THEN
                 InterfaceUtil__s_isImplemented_2__pOO = 1
             EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
@@ -216,12 +223,14 @@ FUNCTION InterfaceUtil__s_isImplemented_2__pSO&& (p_className AS _INTEGER64, p_a
                     l_index = ji((l_index + 1))
                 END IF
                 jfirst_N67856 = 0
-                IF (NOT (l_index < jr_alen((l_classes)))) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_classes))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
-            IF (jm_indexOf_1__hS(jm_getName_0(jr_aget((l_classes), (l_index))), (l_className)) = 0) THEN
+            IF ((jm_indexOf_1__hS(jm_getName_0(jr_aget((l_classes), (l_index))), (l_className)) = 0) _ANDALSO (jexc = 0)) THEN
                 InterfaceUtil__s_isImplemented_2__pSO = 1
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
@@ -266,7 +275,7 @@ FUNCTION InterfaceUtil__s_isImplementedView_2__pOO&& (p_clazz AS _INTEGER64, p_a
                     l_index = ji((l_index + 1))
                 END IF
                 jfirst_N68210 = 0
-                IF (NOT (l_index < jr_alen((l_classes)))) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_classes))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jm_append_1__hS((l_stringBuffer), jm_getName_0((l_clazz)))

@@ -83,7 +83,7 @@ FUNCTION InitDbCrypted__m_addUsers_0&& (this AS _INTEGER64)
     DIM l_LOGDBPASSWORD AS _INTEGER64
     DIM l_e AS _INTEGER64
         DO
-            jdis = jm_putF_3__hSOU(InitDbCrypted__uget_logUtil((this)), jgetf_START(InitDbCrypted__uget_commonStrings((this))), (this), InitDbCrypted__uget_METHOD_ADD_USERS((this)))
+            jdis = jm_putF_3__hSOS(InitDbCrypted__uget_logUtil((this)), jgetf_START(InitDbCrypted__uget_commonStrings((this))), (this), InitDbCrypted__uget_METHOD_ADD_USERS((this)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -119,13 +119,15 @@ FUNCTION InitDbCrypted__m_addUsers_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jnot(jm_addDbUser_3__hSSS((this), (l_CUSTOMERDB), (l_CUSTOMERDBUSER), (l_CUSTOMERDBPASSWORD))) <> 0) THEN
-                jdis = jm_putF_3__hSOU(InitDbCrypted__uget_logUtil((this)), jr_concat(jr_strOf(InitDbCrypted__uget_UNABLE_TO_CREATE_USER((this))), (l_CUSTOMERDBUSER)), (this), InitDbCrypted__uget_METHOD_ADD_USERS((this)))
+            IF ((jnot(jm_addDbUser_3__hSSS((this), (l_CUSTOMERDB), (l_CUSTOMERDBUSER), (l_CUSTOMERDBPASSWORD))) <> 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_putF_3__hSOS(InitDbCrypted__uget_logUtil((this)), jr_concat(InitDbCrypted__uget_UNABLE_TO_CREATE_USER((this)), (l_CUSTOMERDBUSER)), (this), InitDbCrypted__uget_METHOD_ADD_USERS((this)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
                 InitDbCrypted__m_addUsers_0 = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_INVENTORYDB = jm_getName_0(InitDbCrypted__uget_inventoryDbInitInfo((this)))
             IF (jexc <> 0) THEN
@@ -139,13 +141,15 @@ FUNCTION InitDbCrypted__m_addUsers_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jnot(jm_addDbUser_3__hSSS((this), (l_INVENTORYDB), (l_INVENTORYDBUSER), (l_INVENTORYDBPASSWORD))) <> 0) THEN
-                jdis = jm_putF_3__hSOU(InitDbCrypted__uget_logUtil((this)), jr_concat(jr_strOf(InitDbCrypted__uget_UNABLE_TO_CREATE_USER((this))), (l_INVENTORYDBUSER)), (this), InitDbCrypted__uget_METHOD_ADD_USERS((this)))
+            IF ((jnot(jm_addDbUser_3__hSSS((this), (l_INVENTORYDB), (l_INVENTORYDBUSER), (l_INVENTORYDBPASSWORD))) <> 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_putF_3__hSOS(InitDbCrypted__uget_logUtil((this)), jr_concat(InitDbCrypted__uget_UNABLE_TO_CREATE_USER((this)), (l_INVENTORYDBUSER)), (this), InitDbCrypted__uget_METHOD_ADD_USERS((this)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
                 InitDbCrypted__m_addUsers_0 = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_HISTORYDB = jm_getName_0(InitDbCrypted__uget_historyDbInitInfo((this)))
             IF (jexc <> 0) THEN
@@ -159,13 +163,15 @@ FUNCTION InitDbCrypted__m_addUsers_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jnot(jm_addDbUser_3__hSSS((this), (l_HISTORYDB), (l_HISTORYDBUSER), (l_HISTORYDBPASSWORD))) <> 0) THEN
-                jdis = jm_putF_3__hSOU(InitDbCrypted__uget_logUtil((this)), jr_concat(jr_strOf(InitDbCrypted__uget_UNABLE_TO_CREATE_USER((this))), (l_HISTORYDBUSER)), (this), InitDbCrypted__uget_METHOD_ADD_USERS((this)))
+            IF ((jnot(jm_addDbUser_3__hSSS((this), (l_HISTORYDB), (l_HISTORYDBUSER), (l_HISTORYDBPASSWORD))) <> 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_putF_3__hSOS(InitDbCrypted__uget_logUtil((this)), jr_concat(InitDbCrypted__uget_UNABLE_TO_CREATE_USER((this)), (l_HISTORYDBUSER)), (this), InitDbCrypted__uget_METHOD_ADD_USERS((this)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
                 InitDbCrypted__m_addUsers_0 = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_STATICPAGESDB = jm_getName_0(InitDbCrypted__uget_staticpagesDbInitInfo((this)))
             IF (jexc <> 0) THEN
@@ -179,13 +185,15 @@ FUNCTION InitDbCrypted__m_addUsers_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jnot(jm_addDbUser_3__hSSS((this), (l_STATICPAGESDB), (l_STATICPAGESDBUSER), (l_STATICPAGESDBPASSWORD))) <> 0) THEN
-                jdis = jm_putF_3__hSOU(InitDbCrypted__uget_logUtil((this)), jr_concat(jr_strOf(InitDbCrypted__uget_UNABLE_TO_CREATE_USER((this))), (l_STATICPAGESDBUSER)), (this), InitDbCrypted__uget_METHOD_ADD_USERS((this)))
+            IF ((jnot(jm_addDbUser_3__hSSS((this), (l_STATICPAGESDB), (l_STATICPAGESDBUSER), (l_STATICPAGESDBPASSWORD))) <> 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_putF_3__hSOS(InitDbCrypted__uget_logUtil((this)), jr_concat(InitDbCrypted__uget_UNABLE_TO_CREATE_USER((this)), (l_STATICPAGESDBUSER)), (this), InitDbCrypted__uget_METHOD_ADD_USERS((this)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
                 InitDbCrypted__m_addUsers_0 = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_LOGDB = jm_getName_0(InitDbCrypted__uget_logDbInitInfo((this)))
             IF (jexc <> 0) THEN
@@ -199,15 +207,17 @@ FUNCTION InitDbCrypted__m_addUsers_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jnot(jm_addDbUser_3__hSSS((this), (l_LOGDB), (l_LOGDBUSER), (l_LOGDBPASSWORD))) <> 0) THEN
-                jdis = jm_putF_3__hSOU(InitDbCrypted__uget_logUtil((this)), jr_concat(jr_strOf(InitDbCrypted__uget_UNABLE_TO_CREATE_USER((this))), (l_LOGDBUSER)), (this), InitDbCrypted__uget_METHOD_ADD_USERS((this)))
+            IF ((jnot(jm_addDbUser_3__hSSS((this), (l_LOGDB), (l_LOGDBUSER), (l_LOGDBPASSWORD))) <> 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_putF_3__hSOS(InitDbCrypted__uget_logUtil((this)), jr_concat(InitDbCrypted__uget_UNABLE_TO_CREATE_USER((this)), (l_LOGDBUSER)), (this), InitDbCrypted__uget_METHOD_ADD_USERS((this)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
                 InitDbCrypted__m_addUsers_0 = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            jdis = jm_putF_3__hSOU(InitDbCrypted__uget_logUtil((this)), jgetf_END(InitDbCrypted__uget_commonStrings((this))), (this), InitDbCrypted__uget_METHOD_ADD_USERS((this)))
+            jdis = jm_putF_3__hSOS(InitDbCrypted__uget_logUtil((this)), jgetf_END(InitDbCrypted__uget_commonStrings((this))), (this), InitDbCrypted__uget_METHOD_ADD_USERS((this)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -218,7 +228,7 @@ FUNCTION InitDbCrypted__m_addUsers_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            jdis = jm_put_4__hSOUU(InitDbCrypted__uget_logUtil((this)), jgetf_EXCEPTION(InitDbCrypted__uget_commonStrings((this))), (this), InitDbCrypted__uget_METHOD_ADD_USERS((this)), (l_e))
+            jdis = jm_put_4__hSOSU(InitDbCrypted__uget_logUtil((this)), jgetf_EXCEPTION(InitDbCrypted__uget_commonStrings((this))), (this), InitDbCrypted__uget_METHOD_ADD_USERS((this)), (l_e))
             IF (jexc <> 0) THEN
                 InitDbCrypted__m_addUsers_0 = 0
                 EXIT FUNCTION
@@ -243,7 +253,7 @@ FUNCTION InitDbCrypted__m_addDatabases_0&& (this AS _INTEGER64)
     DIM l_idOutData AS _INTEGER64
     DIM l_e AS _INTEGER64
         DO
-            jdis = jm_putF_3__hSOU(InitDbCrypted__uget_logUtil((this)), jgetf_START(InitDbCrypted__uget_commonStrings((this))), (this), InitDbCrypted__uget_METHOD_ADD_DATABASES((this)))
+            jdis = jm_putF_3__hSOS(InitDbCrypted__uget_logUtil((this)), jgetf_START(InitDbCrypted__uget_commonStrings((this))), (this), InitDbCrypted__uget_METHOD_ADD_DATABASES((this)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -271,61 +281,71 @@ FUNCTION InitDbCrypted__m_addDatabases_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jnot(jm_addDb_1__hS((this), (l_CUSTOMERDB))) <> 0) THEN
-                jdis = jm_putF_3__hSOU(InitDbCrypted__uget_logUtil((this)), jr_concat(jr_strOf(InitDbCrypted__uget_UNABLE_TO_CREATE_DATABASE((this))), (l_CUSTOMERDB)), (this), InitDbCrypted__uget_METHOD_ADD_DATABASES((this)))
+            IF ((jnot(jm_addDb_1__hS((this), (l_CUSTOMERDB))) <> 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_putF_3__hSOS(InitDbCrypted__uget_logUtil((this)), jr_concat(InitDbCrypted__uget_UNABLE_TO_CREATE_DATABASE((this)), (l_CUSTOMERDB)), (this), InitDbCrypted__uget_METHOD_ADD_DATABASES((this)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
                 InitDbCrypted__m_addDatabases_0 = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_INVENTORYDB = jm_getName_0(InitDbCrypted__uget_inventoryDbInitInfo((this)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jnot(jm_addDb_1__hS((this), (l_INVENTORYDB))) <> 0) THEN
-                jdis = jm_putF_3__hSOU(InitDbCrypted__uget_logUtil((this)), jr_concat(jr_strOf(InitDbCrypted__uget_UNABLE_TO_CREATE_DATABASE((this))), (l_INVENTORYDB)), (this), InitDbCrypted__uget_METHOD_ADD_DATABASES((this)))
+            IF ((jnot(jm_addDb_1__hS((this), (l_INVENTORYDB))) <> 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_putF_3__hSOS(InitDbCrypted__uget_logUtil((this)), jr_concat(InitDbCrypted__uget_UNABLE_TO_CREATE_DATABASE((this)), (l_INVENTORYDB)), (this), InitDbCrypted__uget_METHOD_ADD_DATABASES((this)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
                 InitDbCrypted__m_addDatabases_0 = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_HISTORYDB = jm_getName_0(InitDbCrypted__uget_historyDbInitInfo((this)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jnot(jm_addDb_1__hS((this), (l_HISTORYDB))) <> 0) THEN
-                jdis = jm_putF_3__hSOU(InitDbCrypted__uget_logUtil((this)), jr_concat(jr_strOf(InitDbCrypted__uget_UNABLE_TO_CREATE_DATABASE((this))), (l_HISTORYDB)), (this), InitDbCrypted__uget_METHOD_ADD_DATABASES((this)))
+            IF ((jnot(jm_addDb_1__hS((this), (l_HISTORYDB))) <> 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_putF_3__hSOS(InitDbCrypted__uget_logUtil((this)), jr_concat(InitDbCrypted__uget_UNABLE_TO_CREATE_DATABASE((this)), (l_HISTORYDB)), (this), InitDbCrypted__uget_METHOD_ADD_DATABASES((this)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
                 InitDbCrypted__m_addDatabases_0 = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_STATICPAGESDB = jm_getName_0(InitDbCrypted__uget_staticpagesDbInitInfo((this)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jnot(jm_addDb_1__hS((this), (l_STATICPAGESDB))) <> 0) THEN
-                jdis = jm_putF_3__hSOU(InitDbCrypted__uget_logUtil((this)), jr_concat(jr_strOf(InitDbCrypted__uget_UNABLE_TO_CREATE_DATABASE((this))), (l_STATICPAGESDB)), (this), InitDbCrypted__uget_METHOD_ADD_DATABASES((this)))
+            IF ((jnot(jm_addDb_1__hS((this), (l_STATICPAGESDB))) <> 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_putF_3__hSOS(InitDbCrypted__uget_logUtil((this)), jr_concat(InitDbCrypted__uget_UNABLE_TO_CREATE_DATABASE((this)), (l_STATICPAGESDB)), (this), InitDbCrypted__uget_METHOD_ADD_DATABASES((this)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
                 InitDbCrypted__m_addDatabases_0 = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_LOGDB = jm_getName_0(InitDbCrypted__uget_logDbInitInfo((this)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jnot(jm_addDb_1__hS((this), (l_LOGDB))) <> 0) THEN
-                jdis = jm_putF_3__hSOU(InitDbCrypted__uget_logUtil((this)), jr_concat(jr_strOf(InitDbCrypted__uget_UNABLE_TO_CREATE_DATABASE((this))), (l_LOGDB)), (this), InitDbCrypted__uget_METHOD_ADD_DATABASES((this)))
+            IF ((jnot(jm_addDb_1__hS((this), (l_LOGDB))) <> 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_putF_3__hSOS(InitDbCrypted__uget_logUtil((this)), jr_concat(InitDbCrypted__uget_UNABLE_TO_CREATE_DATABASE((this)), (l_LOGDB)), (this), InitDbCrypted__uget_METHOD_ADD_DATABASES((this)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
                 InitDbCrypted__m_addDatabases_0 = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_file = jm_getInstance_1__hS(FileFactory__s_getInstance_0, InitDbCrypted__uget_SQL_FILE((this)))
             IF (jexc <> 0) THEN
@@ -350,7 +370,7 @@ FUNCTION InitDbCrypted__m_addDatabases_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            jdis = jm_put_4__hSOUU(InitDbCrypted__uget_logUtil((this)), jgetf_EXCEPTION(InitDbCrypted__uget_commonStrings((this))), (this), InitDbCrypted__uget_METHOD_ADD_DATABASES((this)), (l_e))
+            jdis = jm_put_4__hSOSU(InitDbCrypted__uget_logUtil((this)), jgetf_EXCEPTION(InitDbCrypted__uget_commonStrings((this))), (this), InitDbCrypted__uget_METHOD_ADD_DATABASES((this)), (l_e))
             IF (jexc <> 0) THEN
                 InitDbCrypted__m_addDatabases_0 = 0
                 EXIT FUNCTION
@@ -373,7 +393,7 @@ FUNCTION InitDbCrypted__m_addTables_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_putF_3__hSOU(InitDbCrypted__uget_logUtil((this)), jgetf_START(InitDbCrypted__uget_commonStrings((this))), (this), InitDbCrypted__uget_METHOD_ADD_TABLES((this)))
+            jdis = jm_putF_3__hSOS(InitDbCrypted__uget_logUtil((this)), jgetf_START(InitDbCrypted__uget_commonStrings((this))), (this), InitDbCrypted__uget_METHOD_ADD_TABLES((this)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -441,7 +461,7 @@ FUNCTION InitDbCrypted__m_addTables_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_putF_3__hSOU(InitDbCrypted__uget_logUtil((this)), jr_concat(jr_strOf(InitDbCrypted__uget_ADD_TABLES_RESULTS_LABEL((this))), jm_toString_0((l_stringBuffer))), (this), InitDbCrypted__uget_METHOD_ADD_TABLES((this)))
+            jdis = jm_putF_3__hSOS(InitDbCrypted__uget_logUtil((this)), jr_concat(InitDbCrypted__uget_ADD_TABLES_RESULTS_LABEL((this)), jm_toString_0((l_stringBuffer))), (this), InitDbCrypted__uget_METHOD_ADD_TABLES((this)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -452,7 +472,7 @@ FUNCTION InitDbCrypted__m_addTables_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            jdis = jm_put_4__hSOUU(InitDbCrypted__uget_logUtil((this)), jgetf_EXCEPTION(InitDbCrypted__uget_commonStrings((this))), (this), InitDbCrypted__uget_METHOD_ADD_TABLES((this)), (l_e))
+            jdis = jm_put_4__hSOSU(InitDbCrypted__uget_logUtil((this)), jgetf_EXCEPTION(InitDbCrypted__uget_commonStrings((this))), (this), InitDbCrypted__uget_METHOD_ADD_TABLES((this)), (l_e))
             IF (jexc <> 0) THEN
                 InitDbCrypted__m_addTables_0 = 0
                 EXIT FUNCTION

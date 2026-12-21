@@ -125,6 +125,9 @@ FUNCTION XslHelper__m_translate_3__pOOO__xStreamSource_StreamSource_StreamResult
                 EXIT DO
             END IF
             XslHelper__m_translate_3__pOOO__xStreamSource_StreamSource_StreamResult = jm_getOutputStream_0((l_streamResult))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -174,6 +177,9 @@ FUNCTION XslHelper__m_translate_4__pOOOO__xURIResolver_StreamSource_StreamSource
                 EXIT DO
             END IF
             XslHelper__m_translate_4__pOOOO__xURIResolver_StreamSource_StreamSource_StreamResult = jm_getOutputStream_0((l_streamResult))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -215,6 +221,9 @@ FUNCTION XslHelper__m_translateTemplate_2__pOO__xTemplates_StreamSource&& (this 
                 EXIT DO
             END IF
             XslHelper__m_translateTemplate_2__pOO__xTemplates_StreamSource = jm_toString_0(jm_getOutputStream_0((l_streamResult)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -247,6 +256,9 @@ FUNCTION XslHelper__m_translate_2__pOO__xStreamSource_Document&& (this AS _INTEG
                 EXIT DO
             END IF
             XslHelper__m_translate_2__pOO__xStreamSource_Document = jm_toString_0(jm_translate_3__hOOO__xStreamSource_StreamSource_StreamResult((this), (l_xsltStreamSource), StreamSource__new_1(StringBufferInputStream__new_1(XmlDocumentHelper__s_toString_1__hO__xDocument((l_xmlDocument)))), StreamResult__new_1((l_outputStream))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -279,6 +291,9 @@ FUNCTION XslHelper__m_translate_2__pOO__xStreamSource_StreamSource&& (this AS _I
                 EXIT DO
             END IF
             XslHelper__m_translate_2__pOO__xStreamSource_StreamSource = jm_toString_0(jm_translate_3__hOOO__xStreamSource_StreamSource_StreamResult((this), (l_xsltStreamSource), (l_xmlStreamSource), StreamResult__new_1((l_outputStream))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -313,6 +328,9 @@ FUNCTION XslHelper__m_translate_3__pOOO__xURIResolver_StreamSource_StreamSource&
                 EXIT DO
             END IF
             XslHelper__m_translate_3__pOOO__xURIResolver_StreamSource_StreamSource = jm_toString_0(jm_translate_4__hOOOO__xURIResolver_StreamSource_StreamSource_StreamResult((this), (l_resolver), (l_xsltStreamSource), (l_xmlStreamSource), StreamResult__new_1((l_outputStream))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -532,12 +550,15 @@ FUNCTION XslHelper_Processor__s_newQuiXsltFactory_0&&
                 XslHelper_Processor__s_newQuiXsltFactory_0 = 0
                 EXIT FUNCTION
             END IF
-            IF (jm_isEmpty_0((l_factoryClass)) <> 0) THEN
+            IF ((jm_isEmpty_0((l_factoryClass)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jthrow(TransformerFactoryConfigurationError__new_1(jr_concat(jr_concat(jr_str("QuiXSLT requires a JAXP adapter on the classpath. Set "), XslHelper_Processor__uget_QUIXSLT_FACTORY_PROPERTY(0)), jr_str(" to its TransformerFactory class name."))))
                 IF (jexc <> 0) THEN
                     XslHelper_Processor__s_newQuiXsltFactory_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                XslHelper_Processor__s_newQuiXsltFactory_0 = 0
+                EXIT FUNCTION
             END IF
             XslHelper_Processor__s_newQuiXsltFactory_0 = XslHelper_Processor__s_loadFactory_1__hS((l_factoryClass))
             EXIT FUNCTION

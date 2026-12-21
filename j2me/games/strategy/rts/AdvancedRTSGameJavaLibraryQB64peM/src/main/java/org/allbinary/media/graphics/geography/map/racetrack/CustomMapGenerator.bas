@@ -68,12 +68,15 @@ FUNCTION CustomMapGenerator__init_1&& (this AS _INTEGER64, p_raceTrackGeographic
             CustomMapGenerator__init_1 = 0
             EXIT FUNCTION
         END IF
-        IF ((jr_alen((l_mapArray)) <> jr_alen(CustomMapGenerator__uget_customMapArray((this)))) _ORELSE (jr_alen(jr_aget((l_mapArray), 0)) <> jr_alen(jr_aget(CustomMapGenerator__uget_customMapArray((this)), 0)))) THEN
+        IF (((jr_alen((l_mapArray)) <> jr_alen(CustomMapGenerator__uget_customMapArray((this)))) _ORELSE (jr_alen(jr_aget((l_mapArray), 0)) <> jr_alen(jr_aget(CustomMapGenerator__uget_customMapArray((this)), 0)))) _ANDALSO (jexc = 0)) THEN
             jdis = jthrow(Exception__new_1(jr_str("Array Incorrect")))
             IF (jexc <> 0) THEN
                 CustomMapGenerator__init_1 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            CustomMapGenerator__init_1 = 0
+            EXIT FUNCTION
         END IF
     CustomMapGenerator__init_1 = 0
     EXIT FUNCTION
@@ -94,9 +97,9 @@ FUNCTION CustomMapGenerator__m_copyMapIntoCustomMap_0&& (this AS _INTEGER64)
     DIM l_mapArray AS _INTEGER64
     DIM l_startIndex2 AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N77459 AS _INTEGER64
+    DIM jfirst_N77869 AS _INTEGER64
     DIM l_index2 AS _INTEGER64
-    DIM jfirst_N77467 AS _INTEGER64
+    DIM jfirst_N77877 AS _INTEGER64
         l_mapArray = jm_getMapArray_0(jm_getRaceTrackData_0(CustomMapGenerator__uget_raceTrackGeographicMap((this))))
         IF (jexc <> 0) THEN
             CustomMapGenerator__m_copyMapIntoCustomMap_0 = 0
@@ -109,27 +112,27 @@ FUNCTION CustomMapGenerator__m_copyMapIntoCustomMap_0&& (this AS _INTEGER64)
         END IF
         
             l_index = ji((jr_alen((l_mapArray)) - 1))
-            jfirst_N77459 = -1
+            jfirst_N77869 = -1
             DO
-                IF (NOT jfirst_N77459) THEN
+                IF (NOT jfirst_N77869) THEN
                     l_index = ji((l_index - 1))
                 END IF
-                jfirst_N77459 = 0
-                IF (NOT (l_index >= 0)) THEN
+                jfirst_N77869 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (l_index >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             
                 l_index2 = l_startIndex2
-                jfirst_N77467 = -1
+                jfirst_N77877 = -1
                 DO
-                    IF (NOT jfirst_N77467) THEN
+                    IF (NOT jfirst_N77877) THEN
                         l_index2 = ji((l_index2 - 1))
                     END IF
-                    jfirst_N77467 = 0
+                    jfirst_N77877 = 0
                     IF (NOT (l_index2 >= 0)) THEN
                         EXIT DO
                     END IF
-                jdis = jr_aset(jr_aget(CustomMapGenerator__uget_customMapArray((this)), (l_index)), (l_index2), jm_getCustomType_3__hIIU((this), (l_index2), (l_index), jr_aget(jr_aget((l_mapArray), (l_index)), (l_index2))))
+                jdis = jr_aset(jr_aget(CustomMapGenerator__uget_customMapArray((this)), (l_index)), (l_index2), jm_getCustomType_3__hIII((this), (l_index2), (l_index), jr_aget(jr_aget((l_mapArray), (l_index)), (l_index2))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -172,7 +175,7 @@ FUNCTION CustomMapGenerator__m_getCustomType_3__pIII&& (this AS _INTEGER64, p_co
             CustomMapGenerator__m_getCustomType_3__pIII = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isCellPositionWithDrop_1__hO__xCellPosition(CustomMapGenerator__uget_dropCellPositionHistory((this)), (l_cellPosition)) <> 0) THEN
+        IF ((jm_isCellPositionWithDrop_1__hO__xCellPosition(CustomMapGenerator__uget_dropCellPositionHistory((this)), (l_cellPosition)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_layer = jm_getLayerInterface_1__hO__xCellPosition(CustomMapGenerator__uget_dropCellPositionHistory((this)), (l_cellPosition))
             IF (jexc <> 0) THEN
                 CustomMapGenerator__m_getCustomType_3__pIII = 0
@@ -183,10 +186,16 @@ FUNCTION CustomMapGenerator__m_getCustomType_3__pIII&& (this AS _INTEGER64, p_co
                 EXIT FUNCTION
             END IF
             l_rtsLayer = l_layer
-            IF (jnot(((-(jm_getType_0((l_rtsLayer)) = WaypointLayer__s_getStaticType_0)))) <> 0) THEN
+            IF ((jnot(((-(jm_getType_0((l_rtsLayer)) = WaypointLayer__s_getStaticType_0)))) <> 0) _ANDALSO (jexc = 0)) THEN
                 CustomMapGenerator__m_getCustomType_3__pIII = l_emptyType
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                CustomMapGenerator__m_getCustomType_3__pIII = 0
+                EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            CustomMapGenerator__m_getCustomType_3__pIII = 0
+            EXIT FUNCTION
         END IF
         CustomMapGenerator__m_getCustomType_3__pIII = l_currentType
         EXIT FUNCTION

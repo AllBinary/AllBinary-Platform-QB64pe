@@ -92,7 +92,7 @@ FUNCTION RegistrationConfiguration__m_write_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RegistrationConfiguration__m_toString_0&& (this AS _INTEGER64)
-        RegistrationConfiguration__m_toString_0 = jm_toString_0(jm_append_1(jm_append_1__hS(StringMaker__new_0, jr_str("Registration Code: ")), jr_strOf(jm_getRegistrationCode_0((this)))))
+        RegistrationConfiguration__m_toString_0 = jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("Registration Code: ")), jm_getRegistrationCode_0((this))))
         EXIT FUNCTION
     RegistrationConfiguration__m_toString_0 = 0
     EXIT FUNCTION

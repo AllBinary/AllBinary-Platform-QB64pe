@@ -87,7 +87,7 @@ FUNCTION GameNotification__m_add_3__pSOO__xString_Integer_BasicColor&& (this AS 
     l_string = p_string
     l_seconds = p_seconds
     l_basicColor = p_basicColor
-        IF (jnot(jm_contains_1__hS(GameNotification__uget_stringList((this)), (l_string))) <> 0) THEN
+        IF ((jnot(jm_contains_1__hS(GameNotification__uget_stringList((this)), (l_string))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_add_1__hS(GameNotification__uget_stringList((this)), (l_string))
             IF (jexc <> 0) THEN
                 GameNotification__m_add_3__pSOO__xString_Integer_BasicColor = 0
@@ -103,6 +103,9 @@ FUNCTION GameNotification__m_add_3__pSOO__xString_Integer_BasicColor&& (this AS 
                 GameNotification__m_add_3__pSOO__xString_Integer_BasicColor = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            GameNotification__m_add_3__pSOO__xString_Integer_BasicColor = 0
+            EXIT FUNCTION
         END IF
     GameNotification__m_add_3__pSOO__xString_Integer_BasicColor = 0
     EXIT FUNCTION

@@ -71,6 +71,9 @@ FUNCTION StoreFrontFactory__s_getInstance_1__pS&& (p_storeName AS _INTEGER64)
                 EXIT DO
             END IF
             StoreFrontFactory__s_getInstance_1__pS = jm_getStoreFrontInterface_1__hS((l_storeFronts), (l_storeName))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -82,12 +85,15 @@ FUNCTION StoreFrontFactory__s_getInstance_1__pS&& (p_storeName AS _INTEGER64)
                 StoreFrontFactory__s_getInstance_1__pS = 0
                 EXIT FUNCTION
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSSSU((l_logUtil), jgetf_EXCEPTION((l_commonStrings)), jr_str("StoreFrontFactory"), jgetf_GET_INSTANCE((l_commonStrings)), (l_e))
                 IF (jexc <> 0) THEN
                     StoreFrontFactory__s_getInstance_1__pS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                StoreFrontFactory__s_getInstance_1__pS = 0
+                EXIT FUNCTION
             END IF
             StoreFrontFactory__s_getInstance_1__pS = 0
             EXIT FUNCTION

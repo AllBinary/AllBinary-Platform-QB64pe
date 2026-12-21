@@ -45,12 +45,15 @@ FUNCTION DownOrientationInputToGameKeyEventAction__initFields&& (this AS _INTEGE
 END FUNCTION
 FUNCTION DownOrientationInputToGameKeyEventAction__s_getInstance_0&&
     jdis = DownOrientationInputToGameKeyEventAction__clinit
-        IF (DownOrientationInputToGameKeyEventAction__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+        IF ((DownOrientationInputToGameKeyEventAction__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             jdis = DownOrientationInputToGameKeyEventAction__sset_instance(DownOrientationInputToGameKeyEventAction__new_0)
             IF (jexc <> 0) THEN
                 DownOrientationInputToGameKeyEventAction__s_getInstance_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            DownOrientationInputToGameKeyEventAction__s_getInstance_0 = 0
+            EXIT FUNCTION
         END IF
         DownOrientationInputToGameKeyEventAction__s_getInstance_0 = DownOrientationInputToGameKeyEventAction__sget_instance
         EXIT FUNCTION

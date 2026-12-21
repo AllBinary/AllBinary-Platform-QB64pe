@@ -151,9 +151,25 @@ FUNCTION AllBinaryAndroidImageRotationAnimationFactory__m_init_2__pII&& (this AS
     l_dx = p_dx
     l_dy = p_dy
         jdis = jsetf_dx(AllBinaryAndroidImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this)), (l_dx))
+        IF (jexc <> 0) THEN
+            AllBinaryAndroidImageRotationAnimationFactory__m_init_2__pII = 0
+            EXIT FUNCTION
+        END IF
         jdis = jsetf_dy(AllBinaryAndroidImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this)), (l_dy))
+        IF (jexc <> 0) THEN
+            AllBinaryAndroidImageRotationAnimationFactory__m_init_2__pII = 0
+            EXIT FUNCTION
+        END IF
         jdis = jsetf_originalDx(AllBinaryAndroidImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this)), (l_dx))
+        IF (jexc <> 0) THEN
+            AllBinaryAndroidImageRotationAnimationFactory__m_init_2__pII = 0
+            EXIT FUNCTION
+        END IF
         jdis = jsetf_originalDy(AllBinaryAndroidImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this)), (l_dy))
+        IF (jexc <> 0) THEN
+            AllBinaryAndroidImageRotationAnimationFactory__m_init_2__pII = 0
+            EXIT FUNCTION
+        END IF
     AllBinaryAndroidImageRotationAnimationFactory__m_init_2__pII = 0
     EXIT FUNCTION
 END FUNCTION
@@ -200,8 +216,11 @@ FUNCTION AllBinaryAndroidImageRotationAnimationFactory__m_getCanvasImage_0&& (th
             AllBinaryAndroidImageRotationAnimationFactory__m_getCanvasImage_0 = 0
             EXIT FUNCTION
         END IF
-        IF ((AllBinaryAndroidImageRotationAnimationFactory__uget_resizeCanvasForRotation((this)) <> 0) _ANDALSO (jnot(jm_isDefault_1__hU((l_features), jgetf_OPENGL(OpenGLFeatureFactory__s_getInstance_0))) <> 0)) THEN
+        IF (((AllBinaryAndroidImageRotationAnimationFactory__uget_resizeCanvasForRotation((this)) <> 0) _ANDALSO (jnot(jm_isDefault_1__hU((l_features), jgetf_OPENGL(OpenGLFeatureFactory__s_getInstance_0))) <> 0)) _ANDALSO (jexc = 0)) THEN
             AllBinaryAndroidImageRotationAnimationFactory__m_getCanvasImage_0 = jm_createImageScale_3__hUDZ(ImageCopyUtil__s_getInstance_0, jm_getImage_0((this)), jd(1.44#), 0)
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            AllBinaryAndroidImageRotationAnimationFactory__m_getCanvasImage_0 = 0
             EXIT FUNCTION
         ELSE
             AllBinaryAndroidImageRotationAnimationFactory__m_getCanvasImage_0 = jm_getImage_0((this))
@@ -231,13 +250,16 @@ FUNCTION AllBinaryAndroidImageRotationAnimationFactory__m_getInstance_1__pI&& (t
             AllBinaryAndroidImageRotationAnimationFactory__m_getInstance_1__pI = 0
             EXIT FUNCTION
         END IF
-        IF ((jgetf_dx(AllBinaryAndroidImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this))) <> 0) _ORELSE (jgetf_dy(AllBinaryAndroidImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this))) <> 0)) THEN
+        IF (((jgetf_dx(AllBinaryAndroidImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this))) <> 0) _ORELSE (jgetf_dy(AllBinaryAndroidImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this))) <> 0)) _ANDALSO (jexc = 0)) THEN
             jdis = jm_processAdjust_1__hO(AllBinaryAndroidImageRotationAnimationFactory__uget_animationFactoryImageScaleUtil((this)), (this))
             IF (jexc <> 0) THEN
                 AllBinaryAndroidImageRotationAnimationFactory__m_getInstance_1__pI = 0
                 EXIT FUNCTION
             END IF
             AllBinaryAndroidImageRotationAnimationFactory__m_getInstance_1__pI = AllBinaryAdjustedAndroidImageRotationAnimation__new_7((l_scaledImage), (l_copyOfScaledImage), AngleInfo__s_getInstance_1__hI(AllBinaryAndroidImageRotationAnimationFactory__uget_angleIncrement((this))), jgetf_TOTAL_ANGLE(AngleFactory__s_getInstance_0), jgetf_dx(AllBinaryAndroidImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this))), jgetf_dy(AllBinaryAndroidImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this))), jm_getOrCreateInstance_0(AllBinaryAndroidImageRotationAnimationFactory__uget_animationBehaviorFactory((this))))
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            AllBinaryAndroidImageRotationAnimationFactory__m_getInstance_1__pI = 0
             EXIT FUNCTION
         ELSE
             AllBinaryAndroidImageRotationAnimationFactory__m_getInstance_1__pI = AllBinaryFlickerAndroidImageRotationAnimation__new_5((l_scaledImage), (l_copyOfScaledImage), AngleInfo__s_getInstance_1__hI(AllBinaryAndroidImageRotationAnimationFactory__uget_angleIncrement((this))), jgetf_TOTAL_ANGLE(AngleFactory__s_getInstance_0), jm_getOrCreateInstance_0(AllBinaryAndroidImageRotationAnimationFactory__uget_animationBehaviorFactory((this))))

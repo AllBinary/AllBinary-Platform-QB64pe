@@ -73,7 +73,7 @@ FUNCTION AnyRandomDropCellPositionGenerator__m_update_2__pOO__xAllBinaryGameLaye
     DIM l_randomRow AS _INTEGER64
     DIM l_geographicMapCellPosition AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N71238 AS _INTEGER64
+    DIM jfirst_N71551 AS _INTEGER64
     l_allBinaryGameLayerManager = p_allBinaryGameLayerManager
     l_geographicMapInterface = p_geographicMapInterface
         jdis = AnyRandomDropCellPositionGenerator__uset_geographicMapInterface((this), (l_geographicMapInterface))
@@ -102,9 +102,9 @@ FUNCTION AnyRandomDropCellPositionGenerator__m_update_2__pOO__xAllBinaryGameLaye
         l_geographicMapCellPosition = 0
         
             l_index = l_total
-            jfirst_N71238 = -1
+            jfirst_N71551 = -1
             DO
-                jfirst_N71238 = 0
+                jfirst_N71551 = 0
                 IF (NOT (jr_predec(l_index) >= 0)) THEN
                     EXIT DO
                 END IF
@@ -120,11 +120,13 @@ FUNCTION AnyRandomDropCellPositionGenerator__m_update_2__pOO__xAllBinaryGameLaye
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_isDropAllowedAt_1__hO__xGeographicMapCellPosition((this), (l_geographicMapCellPosition)) <> 0) THEN
+            IF ((jm_isDropAllowedAt_1__hO__xGeographicMapCellPosition((this), (l_geographicMapCellPosition)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_add_1__hO__xGeographicMapCellPosition(AnyRandomDropCellPositionGenerator__uget_list((this)), (l_geographicMapCellPosition))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN

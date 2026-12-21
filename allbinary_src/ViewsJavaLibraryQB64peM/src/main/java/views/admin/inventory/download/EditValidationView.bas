@@ -91,11 +91,14 @@ FUNCTION EditValidationView__m_isValid_0&& (this AS _INTEGER64)
     DIM l_downloadable AS _INTEGER64
     DIM l_downloadItemsEntity AS _INTEGER64
     DIM l_vector AS _INTEGER64
-        IF ((EditValidationView__uget_id((this)) = 0) _ORELSE (jnot(jm_isNumber_1__hU(StringValidationUtil__s_getInstance_0, EditValidationView__uget_id((this)))) <> 0)) THEN
+        IF (((EditValidationView__uget_id((this)) = 0) _ORELSE (jnot(jm_isNumber_1__hS(StringValidationUtil__s_getInstance_0, EditValidationView__uget_id((this)))) <> 0)) _ANDALSO (jexc = 0)) THEN
+            EditValidationView__m_isValid_0 = 0
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
             EditValidationView__m_isValid_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = EditValidationView__uset_itemInterface((this), jm_getItem_1__hU(jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0), EditValidationView__uget_id((this))))
+        jdis = EditValidationView__uset_itemInterface((this), jm_getItem_1__hS(jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0), EditValidationView__uget_id((this))))
         IF (jexc <> 0) THEN
             EditValidationView__m_isValid_0 = 0
             EXIT FUNCTION
@@ -115,12 +118,15 @@ FUNCTION EditValidationView__m_isValid_0&& (this AS _INTEGER64)
                 EditValidationView__m_isValid_0 = 0
                 EXIT FUNCTION
             END IF
-            l_vector = jm_getForItem_2__hUS((l_downloadItemsEntity), EditValidationView__uget_id((this)), EditValidationView__uget_downloadItemId((this)))
+            l_vector = jm_getForItem_2__hSS((l_downloadItemsEntity), EditValidationView__uget_id((this)), EditValidationView__uget_downloadItemId((this)))
             IF (jexc <> 0) THEN
                 EditValidationView__m_isValid_0 = 0
                 EXIT FUNCTION
             END IF
-            IF (jm_size_0((l_vector)) <> 1) THEN
+            IF ((jm_size_0((l_vector)) <> 1) _ANDALSO (jexc = 0)) THEN
+                EditValidationView__m_isValid_0 = 0
+                EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
                 EditValidationView__m_isValid_0 = 0
                 EXIT FUNCTION
             END IF
@@ -160,19 +166,25 @@ FUNCTION EditValidationView__m_validationInfo_0&& (this AS _INTEGER64)
             EditValidationView__m_validationInfo_0 = 0
             EXIT FUNCTION
         END IF
-        IF ((EditValidationView__uget_id((this)) = 0) _ORELSE (jnot(jm_isNumber_1__hU(StringValidationUtil__s_getInstance_0, EditValidationView__uget_id((this)))) <> 0)) THEN
+        IF (((EditValidationView__uget_id((this)) = 0) _ORELSE (jnot(jm_isNumber_1__hS(StringValidationUtil__s_getInstance_0, EditValidationView__uget_id((this)))) <> 0)) _ANDALSO (jexc = 0)) THEN
             jdis = jm_append_1__hS((l_stringBuffer), jr_str("Id is not valid.<br />"))
             IF (jexc <> 0) THEN
                 EditValidationView__m_validationInfo_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            EditValidationView__m_validationInfo_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jm_getItem_1__hU(jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0), EditValidationView__uget_id((this))) = 0) THEN
+        IF ((jm_getItem_1__hS(jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0), EditValidationView__uget_id((this))) = 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_append_1__hS((l_stringBuffer), jr_str("Item does not exist.<br />"))
             IF (jexc <> 0) THEN
                 EditValidationView__m_validationInfo_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            EditValidationView__m_validationInfo_0 = 0
+            EXIT FUNCTION
         END IF
         l_downloadable = Integer__s_parseInt_1__hS(jm_getDownloads_0(EditValidationView__uget_itemInterface((this))))
         IF (jexc <> 0) THEN

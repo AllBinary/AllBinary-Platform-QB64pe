@@ -128,12 +128,15 @@ FUNCTION VirtualKeyboardAPI3__m_onVirtualKeyboardEvent_1__pO__xVirtualKeyboardEv
             VirtualKeyboardAPI3__m_onVirtualKeyboardEvent_1__pO__xVirtualKeyboardEvent = 0
             EXIT FUNCTION
         END IF
-        IF (jm_booleanValue_0((l_isShow)) <> 0) THEN
+        IF ((jm_booleanValue_0((l_isShow)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_showVirtualKeyboard_0((this))
             IF (jexc <> 0) THEN
                 VirtualKeyboardAPI3__m_onVirtualKeyboardEvent_1__pO__xVirtualKeyboardEvent = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            VirtualKeyboardAPI3__m_onVirtualKeyboardEvent_1__pO__xVirtualKeyboardEvent = 0
+            EXIT FUNCTION
         ELSE
             jdis = jm_hideVirtualKeyboard_0((this))
             IF (jexc <> 0) THEN

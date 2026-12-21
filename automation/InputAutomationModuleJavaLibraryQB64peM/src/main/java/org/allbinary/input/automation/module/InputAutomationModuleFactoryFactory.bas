@@ -72,7 +72,7 @@ FUNCTION InputAutomationModuleFactoryFactory__init_2&& (this AS _INTEGER64, p_in
             EXIT FUNCTION
         END IF
         l_inputAutomationModuleConfiguration = 0
-        DO WHILE (jm_hasNext_0((l_iterator)) <> 0)
+        DO WHILE ((jm_hasNext_0((l_iterator)) <> 0) _ANDALSO (jexc = 0))
             l_inputAutomationModuleConfiguration = jm_next_0((l_iterator))
             IF (jexc <> 0) THEN
                 EXIT DO
@@ -137,7 +137,7 @@ FUNCTION InputAutomationModuleFactoryFactory__m_add_1__pO__xInputAutomationModul
             InputAutomationModuleFactoryFactory__m_add_1__pO__xInputAutomationModuleConfiguration = 0
             EXIT FUNCTION
         END IF
-        IF (jnot(JavaHelpSetNotifier__s_isNotified_1__hO__xHelpSet((l_helpSet))) <> 0) THEN
+        IF ((jnot(JavaHelpSetNotifier__s_isNotified_1__hO__xHelpSet((l_helpSet))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_helpSetEvent = HelpSetEvent__new_3((this), (l_helpSet), HelpSetEvent__sget_HELPSET_ADDED)
             IF (jexc <> 0) THEN
                 InputAutomationModuleFactoryFactory__m_add_1__pO__xInputAutomationModuleConfiguration = 0
@@ -148,6 +148,9 @@ FUNCTION InputAutomationModuleFactoryFactory__m_add_1__pO__xInputAutomationModul
                 InputAutomationModuleFactoryFactory__m_add_1__pO__xInputAutomationModuleConfiguration = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            InputAutomationModuleFactoryFactory__m_add_1__pO__xInputAutomationModuleConfiguration = 0
+            EXIT FUNCTION
         END IF
     InputAutomationModuleFactoryFactory__m_add_1__pO__xInputAutomationModuleConfiguration = 0
     EXIT FUNCTION

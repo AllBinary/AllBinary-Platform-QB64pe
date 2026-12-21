@@ -189,6 +189,10 @@ FUNCTION NumberStringHud__m_paintXY_3__pOII__xGraphics_int_int&& (this AS _INTEG
         END IF
         l_charArray = NumberStringHud__uget_PREPEND_STRING((this))
         l_len = jr_alen(NumberStringHud__uget_PREPEND_STRING((this)))
+        IF (jexc <> 0) THEN
+            NumberStringHud__m_paintXY_3__pOII__xGraphics_int_int = 0
+            EXIT FUNCTION
+        END IF
         l_charArray2 = NumberStringHud__uget_valueString((this))
         l_len2 = NumberStringHud__uget_valueTotalDigits((this))
         jdis = jm_setBasicColorP_2__hOU(NumberStringHud__uget_basicSetColorUtil((this)), (l_graphics), jm_getBasicColorP_0((this)))

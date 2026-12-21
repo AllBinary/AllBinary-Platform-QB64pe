@@ -126,7 +126,7 @@ FUNCTION DownloadableInventoryItemView__m_getTypeId_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DownloadableInventoryItemView__m_getFormData_0&& (this AS _INTEGER64)
-        jdis = jm_setRequestHashMap_1__hU((this), jm_toHashMap_0(MultipartRequestParams__new_1(DownloadableInventoryItemView__uget_request((this)))))
+        jdis = jm_setRequestHashMap_1__hU__xHashMap((this), jm_toHashMap_0(MultipartRequestParams__new_1(DownloadableInventoryItemView__uget_request((this)))))
         IF (jexc <> 0) THEN
             DownloadableInventoryItemView__m_getFormData_0 = 0
             EXIT FUNCTION
@@ -169,18 +169,24 @@ FUNCTION DownloadableInventoryItemView__m_view_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             DownloadableInventoryItemView__m_view_0 = HttpStoreComponentView__m_view_0((this))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(DownloadableInventoryItemView__uget_logUtil((this)), jgetf_EXCEPTION(DownloadableInventoryItemView__uget_commonStrings((this))), (this), jr_str("view()"), (l_e))
                 IF (jexc <> 0) THEN
                     DownloadableInventoryItemView__m_view_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                DownloadableInventoryItemView__m_view_0 = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN

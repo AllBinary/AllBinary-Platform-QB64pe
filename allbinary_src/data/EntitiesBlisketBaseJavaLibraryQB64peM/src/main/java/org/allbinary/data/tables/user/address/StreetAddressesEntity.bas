@@ -105,23 +105,28 @@ FUNCTION StreetAddressesEntity__m_remove_1__pO__xInteger&& (this AS _INTEGER64, 
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(StreetAddressesEntity__uget_logUtil((this)), jgetf_SUCCESS(StreetAddressesEntity__uget_commonStrings((this))), (this), jr_str("remove"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(StreetAddressesEntity__uget_logUtil((this)), jgetf_FAILURE(StreetAddressesEntity__uget_commonStrings((this))), (this), jr_str("remove"), (l_e))
                 IF (jexc <> 0) THEN
                     StreetAddressesEntity__m_remove_1__pO__xInteger = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                StreetAddressesEntity__m_remove_1__pO__xInteger = 0
+                EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
@@ -208,27 +213,32 @@ FUNCTION StreetAddressesEntity__m_add_2__pOS__xStreetAddress_String&& (this AS _
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_setDefault_1__hO((this), StreetAddressesEntity__u_getLastId_0((this)))
+            jdis = jm_setDefault_1__hS((this), StreetAddressesEntity__u_getLastId_0((this)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(StreetAddressesEntity__uget_logUtil((this)), jgetf_SUCCESS(StreetAddressesEntity__uget_commonStrings((this))), (this), jr_str("add"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(StreetAddressesEntity__uget_logUtil((this)), jgetf_FAILURE(StreetAddressesEntity__uget_commonStrings((this))), (this), jr_str("add"), (l_e))
                 IF (jexc <> 0) THEN
                     StreetAddressesEntity__m_add_2__pOS__xStreetAddress_String = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                StreetAddressesEntity__m_add_2__pOS__xStreetAddress_String = 0
+                EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
@@ -269,23 +279,28 @@ FUNCTION StreetAddressesEntity__m_update_1__pO__xStreetAddress&& (this AS _INTEG
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(StreetAddressesEntity__uget_logUtil((this)), jgetf_SUCCESS(StreetAddressesEntity__uget_commonStrings((this))), (this), jr_str("update"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(StreetAddressesEntity__uget_logUtil((this)), jgetf_FAILURE(StreetAddressesEntity__uget_commonStrings((this))), (this), jr_str("add"), (l_e))
                 IF (jexc <> 0) THEN
                     StreetAddressesEntity__m_update_1__pO__xStreetAddress = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                StreetAddressesEntity__m_update_1__pO__xStreetAddress = 0
+                EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
@@ -307,7 +322,7 @@ FUNCTION StreetAddressesEntity__m_get_0&& (this AS _INTEGER64)
     DIM l_addressList AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N76894 AS _INTEGER64
+    DIM jfirst_N78258 AS _INTEGER64
     DIM l_addressHashMap AS _INTEGER64
     DIM l_streetAddress AS _INTEGER64
     DIM l_e AS _INTEGER64
@@ -334,12 +349,12 @@ FUNCTION StreetAddressesEntity__m_get_0&& (this AS _INTEGER64)
             END IF
             
                 l_index = 0
-                jfirst_N76894 = -1
+                jfirst_N78258 = -1
                 DO
-                    IF (NOT jfirst_N76894) THEN
+                    IF (NOT jfirst_N78258) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N76894 = 0
+                    jfirst_N78258 = 0
                     IF (NOT (l_index < l_size)) THEN
                         EXIT DO
                     END IF
@@ -347,7 +362,7 @@ FUNCTION StreetAddressesEntity__m_get_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_streetAddress = StreetAddress__new_1((l_addressHashMap))
+                l_streetAddress = StreetAddress__new_d_1((l_addressHashMap))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -368,12 +383,15 @@ FUNCTION StreetAddressesEntity__m_get_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(StreetAddressesEntity__uget_logUtil((this)), jgetf_FAILURE(StreetAddressesEntity__uget_commonStrings((this))), (this), jgetf_GET(StreetAddressesEntity__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     StreetAddressesEntity__m_get_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                StreetAddressesEntity__m_get_0 = 0
+                EXIT FUNCTION
             END IF
             StreetAddressesEntity__m_get_0 = 0
             EXIT FUNCTION
@@ -409,7 +427,10 @@ FUNCTION StreetAddressesEntity__m_get_1__pO__xInteger&& (this AS _INTEGER64, p_i
                 EXIT DO
             END IF
             IF (l_addressHashMap <> 0) THEN
-                StreetAddressesEntity__m_get_1__pO__xInteger = StreetAddress__new_1((l_addressHashMap))
+                StreetAddressesEntity__m_get_1__pO__xInteger = StreetAddress__new_d_1((l_addressHashMap))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
                 EXIT FUNCTION
             ELSE
                 StreetAddressesEntity__m_get_1__pO__xInteger = 0
@@ -420,12 +441,15 @@ FUNCTION StreetAddressesEntity__m_get_1__pO__xInteger&& (this AS _INTEGER64, p_i
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(StreetAddressesEntity__uget_logUtil((this)), jgetf_FAILURE(StreetAddressesEntity__uget_commonStrings((this))), (this), jgetf_GET(StreetAddressesEntity__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     StreetAddressesEntity__m_get_1__pO__xInteger = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                StreetAddressesEntity__m_get_1__pO__xInteger = 0
+                EXIT FUNCTION
             END IF
             StreetAddressesEntity__m_get_1__pO__xInteger = 0
             EXIT FUNCTION
@@ -459,29 +483,33 @@ FUNCTION StreetAddressesEntity__m_getDefault_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_addressHashMap = AbSqlBean__m_getRow_1__hO__xHashMap((this), (l_updateKeyAndValue))
+            jdis = jasg(l_addressHashMap, AbSqlBean__m_getRow_1__hO__xHashMap((this), (l_updateKeyAndValue)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             IF (l_addressHashMap <> 0) THEN
-                l_streetAddress = StreetAddress__new_1((l_addressHashMap))
+                l_streetAddress = StreetAddress__new_d_1((l_addressHashMap))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_putF_3__hSOS(StreetAddressesEntity__uget_logUtil((this)), jgetf_SUCCESS(StreetAddressesEntity__uget_commonStrings((this))), (this), jr_str("getDefault"))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 StreetAddressesEntity__m_getDefault_0 = l_streetAddress
                 EXIT FUNCTION
             ELSE
-                IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_putF_3__hSOS(StreetAddressesEntity__uget_logUtil((this)), jr_str("No Default Address Found"), (this), jr_str("getDefault"))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 StreetAddressesEntity__m_getDefault_0 = 0
                 EXIT FUNCTION
@@ -491,12 +519,15 @@ FUNCTION StreetAddressesEntity__m_getDefault_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(StreetAddressesEntity__uget_logUtil((this)), jgetf_FAILURE(StreetAddressesEntity__uget_commonStrings((this))), (this), jr_str("getDefault"), (l_e))
                 IF (jexc <> 0) THEN
                     StreetAddressesEntity__m_getDefault_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                StreetAddressesEntity__m_getDefault_0 = 0
+                EXIT FUNCTION
             END IF
             StreetAddressesEntity__m_getDefault_0 = 0
             EXIT FUNCTION
@@ -558,23 +589,28 @@ FUNCTION StreetAddressesEntity__m_setDefault_1__pS&& (this AS _INTEGER64, p_valu
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(StreetAddressesEntity__uget_logUtil((this)), jgetf_SUCCESS(StreetAddressesEntity__uget_commonStrings((this))), (this), jr_str("setDefault"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(StreetAddressesEntity__uget_logUtil((this)), jgetf_FAILURE(StreetAddressesEntity__uget_commonStrings((this))), (this), jr_str("setShippingAddress"), (l_e))
                 IF (jexc <> 0) THEN
                     StreetAddressesEntity__m_setDefault_1__pS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                StreetAddressesEntity__m_setDefault_1__pS = 0
+                EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
@@ -597,7 +633,7 @@ FUNCTION StreetAddressesEntity__m_createTableStatement_0&& (this AS _INTEGER64)
             StreetAddressesEntity__m_createTableStatement_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hU(jm_append_1__hS((l_stringBuffer), jgetf_CREATE_TABLE(StreetAddressesEntity__uget_sqlStrings((this)))), jm_getTableName_0((this))), jgetf_START(StreetAddressesEntity__uget_sqlStrings((this)))), StreetAddressData__sget_ID), jgetf_MAX_BIG_INT_UNSIGNED_AUTO_INCREMENT_NOT_NULL(StreetAddressesEntity__uget_sqlTypeStrings((this)))), UserData__sget_USERNAME), jgetf_MAX_CHAR_COLUMN_NOT_NULL(StreetAddressesEntity__uget_sqlTypeStrings((this)))), StreetAddressData__sget_DEFAULT), jgetf_MAX_CHAR_COLUMN_NOT_NULL(StreetAddressesEntity__uget_sqlTypeStrings((this)))), StreetAddressData__sget_NAME), jgetf_MAX_CHAR_COLUMN_NOT_NULL(StreetAddressesEntity__uget_sqlTypeStrings((this)))), StreetAddressData__sget_STREET), jgetf_MAX_CHAR_COLUMN(StreetAddressesEntity__uget_sqlTypeStrings((this)))), StreetAddressData__sget_CITY), jgetf_MAX_CHAR_COLUMN(StreetAddressesEntity__uget_sqlTypeStrings((this)))), StreetAddressData__sget_STATE), jgetf_MAX_CHAR_COLUMN(StreetAddressesEntity__uget_sqlTypeStrings((this)))), StreetAddressData__sget_CODE), jgetf_MAX_CHAR_COLUMN(StreetAddressesEntity__uget_sqlTypeStrings((this)))), StreetAddressData__sget_COUNTRY), jgetf_MAX_CHAR_COLUMN(StreetAddressesEntity__uget_sqlTypeStrings((this)))), jgetf_TIMECREATED(EntryData__s_getInstance_0)), jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(StreetAddressesEntity__uget_sqlTypeStrings((this)))), jgetf_PRIMARY_KEY(StreetAddressesEntity__uget_sqlStrings((this)))), StreetAddressData__sget_ID), jgetf_END(StreetAddressesEntity__uget_sqlStrings((this))))
+        jdis = jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS((l_stringBuffer), jgetf_CREATE_TABLE(StreetAddressesEntity__uget_sqlStrings((this)))), jm_getTableName_0((this))), jgetf_START(StreetAddressesEntity__uget_sqlStrings((this)))), StreetAddressData__sget_ID), jgetf_MAX_BIG_INT_UNSIGNED_AUTO_INCREMENT_NOT_NULL(StreetAddressesEntity__uget_sqlTypeStrings((this)))), UserData__sget_USERNAME), jgetf_MAX_CHAR_COLUMN_NOT_NULL(StreetAddressesEntity__uget_sqlTypeStrings((this)))), StreetAddressData__sget_DEFAULT), jgetf_MAX_CHAR_COLUMN_NOT_NULL(StreetAddressesEntity__uget_sqlTypeStrings((this)))), StreetAddressData__sget_NAME), jgetf_MAX_CHAR_COLUMN_NOT_NULL(StreetAddressesEntity__uget_sqlTypeStrings((this)))), StreetAddressData__sget_STREET), jgetf_MAX_CHAR_COLUMN(StreetAddressesEntity__uget_sqlTypeStrings((this)))), StreetAddressData__sget_CITY), jgetf_MAX_CHAR_COLUMN(StreetAddressesEntity__uget_sqlTypeStrings((this)))), StreetAddressData__sget_STATE), jgetf_MAX_CHAR_COLUMN(StreetAddressesEntity__uget_sqlTypeStrings((this)))), StreetAddressData__sget_CODE), jgetf_MAX_CHAR_COLUMN(StreetAddressesEntity__uget_sqlTypeStrings((this)))), StreetAddressData__sget_COUNTRY), jgetf_MAX_CHAR_COLUMN(StreetAddressesEntity__uget_sqlTypeStrings((this)))), jgetf_TIMECREATED(EntryData__s_getInstance_0)), jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(StreetAddressesEntity__uget_sqlTypeStrings((this)))), jgetf_PRIMARY_KEY(StreetAddressesEntity__uget_sqlStrings((this)))), StreetAddressData__sget_ID), jgetf_END(StreetAddressesEntity__uget_sqlStrings((this))))
         IF (jexc <> 0) THEN
             StreetAddressesEntity__m_createTableStatement_0 = 0
             EXIT FUNCTION
@@ -608,7 +644,7 @@ FUNCTION StreetAddressesEntity__m_createTableStatement_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION StreetAddressesEntity__m_createTable_0&& (this AS _INTEGER64)
-        StreetAddressesEntity__m_createTable_0 = AbSqlBean__m_createTable_1__hO((this), jm_createTableStatement_0((this)))
+        StreetAddressesEntity__m_createTable_0 = AbSqlBean__m_createTable_1__hS((this), jm_createTableStatement_0((this)))
         EXIT FUNCTION
     StreetAddressesEntity__m_createTable_0 = 0
     EXIT FUNCTION

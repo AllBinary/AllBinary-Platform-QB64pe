@@ -102,9 +102,25 @@ FUNCTION AllBinaryHTMLImageRotationAnimationFactory__m_init_2__pII&& (this AS _I
     l_dx = p_dx
     l_dy = p_dy
         jdis = jsetf_dx(AllBinaryHTMLImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this)), (l_dx))
+        IF (jexc <> 0) THEN
+            AllBinaryHTMLImageRotationAnimationFactory__m_init_2__pII = 0
+            EXIT FUNCTION
+        END IF
         jdis = jsetf_dy(AllBinaryHTMLImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this)), (l_dy))
+        IF (jexc <> 0) THEN
+            AllBinaryHTMLImageRotationAnimationFactory__m_init_2__pII = 0
+            EXIT FUNCTION
+        END IF
         jdis = jsetf_originalDx(AllBinaryHTMLImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this)), (l_dx))
+        IF (jexc <> 0) THEN
+            AllBinaryHTMLImageRotationAnimationFactory__m_init_2__pII = 0
+            EXIT FUNCTION
+        END IF
         jdis = jsetf_originalDy(AllBinaryHTMLImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this)), (l_dy))
+        IF (jexc <> 0) THEN
+            AllBinaryHTMLImageRotationAnimationFactory__m_init_2__pII = 0
+            EXIT FUNCTION
+        END IF
     AllBinaryHTMLImageRotationAnimationFactory__m_init_2__pII = 0
     EXIT FUNCTION
 END FUNCTION
@@ -123,13 +139,16 @@ FUNCTION AllBinaryHTMLImageRotationAnimationFactory__m_getInstance_1__pI&& (this
             AllBinaryHTMLImageRotationAnimationFactory__m_getInstance_1__pI = 0
             EXIT FUNCTION
         END IF
-        IF ((jgetf_dx(AllBinaryHTMLImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this))) <> 0) _ORELSE (jgetf_dy(AllBinaryHTMLImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this))) <> 0)) THEN
+        IF (((jgetf_dx(AllBinaryHTMLImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this))) <> 0) _ORELSE (jgetf_dy(AllBinaryHTMLImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this))) <> 0)) _ANDALSO (jexc = 0)) THEN
             jdis = jm_processAdjust_1__hO(AllBinaryHTMLImageRotationAnimationFactory__uget_animationFactoryImageScaleUtil((this)), (this))
             IF (jexc <> 0) THEN
                 AllBinaryHTMLImageRotationAnimationFactory__m_getInstance_1__pI = 0
                 EXIT FUNCTION
             END IF
             AllBinaryHTMLImageRotationAnimationFactory__m_getInstance_1__pI = AllBinaryAdjustedHTMLImageRotationAnimation__new_7((l_scaledImage), (l_copyOfScaledImage), AngleInfo__s_getInstance_1__hI(jm_getAngleIncrement_0((this))), jgetf_TOTAL_ANGLE(AngleFactory__s_getInstance_0), jgetf_dx(AllBinaryHTMLImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this))), jgetf_dy(AllBinaryHTMLImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this))), jm_getOrCreateInstance_0(AllBinaryHTMLImageRotationAnimationFactory__uget_animationBehaviorFactory((this))))
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            AllBinaryHTMLImageRotationAnimationFactory__m_getInstance_1__pI = 0
             EXIT FUNCTION
         ELSE
             AllBinaryHTMLImageRotationAnimationFactory__m_getInstance_1__pI = AllBinaryHTMLImageRotationAnimation__new_5((l_scaledImage), (l_copyOfScaledImage), AngleInfo__s_getInstance_1__hI(AllBinaryHTMLImageRotationAnimationFactory__uget_angleIncrement((this))), jgetf_TOTAL_ANGLE(AngleFactory__s_getInstance_0), jm_getOrCreateInstance_0(AllBinaryHTMLImageRotationAnimationFactory__uget_animationBehaviorFactory((this))))

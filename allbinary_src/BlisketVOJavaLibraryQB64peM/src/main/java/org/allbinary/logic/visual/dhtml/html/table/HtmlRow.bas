@@ -117,22 +117,30 @@ FUNCTION HtmlRow__m_toString_0&& (this AS _INTEGER64)
     DIM l_attributeSize AS _INTEGER64
     DIM l_cellSize AS _INTEGER64
     DIM l_i AS _INTEGER64
-    DIM jfirst_N68501 AS _INTEGER64
+    DIM jfirst_N68668 AS _INTEGER64
     DIM l_key AS _INTEGER64
     DIM l_value AS _INTEGER64
-    DIM jfirst_N68896 AS _INTEGER64
+    DIM jfirst_N69063 AS _INTEGER64
         l_stringUtil = StringUtil__s_getInstance_0
         IF (jexc <> 0) THEN
             HtmlRow__m_toString_0 = 0
             EXIT FUNCTION
         END IF
         l_result = jgetf_EMPTY_STRING((l_stringUtil))
+        IF (jexc <> 0) THEN
+            HtmlRow__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
         l_attributeKeys = jm_toArray_0(jm_keySet_0(HtmlRow__uget_otherAttributes((this))))
         IF (jexc <> 0) THEN
             HtmlRow__m_toString_0 = 0
             EXIT FUNCTION
         END IF
         l_attributeSize = jr_alen((l_attributeKeys))
+        IF (jexc <> 0) THEN
+            HtmlRow__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
         l_cellSize = jm_size_0(HtmlRow__uget_htmlCellsVector((this)))
         IF (jexc <> 0) THEN
             HtmlRow__m_toString_0 = 0
@@ -143,12 +151,12 @@ FUNCTION HtmlRow__m_toString_0&& (this AS _INTEGER64)
         l_result = jr_concat((l_result), jr_str(" "))
         
             l_i = 0
-            jfirst_N68501 = -1
+            jfirst_N68668 = -1
             DO
-                IF (NOT jfirst_N68501) THEN
+                IF (NOT jfirst_N68668) THEN
                     l_i = ji((l_i + 1))
                 END IF
-                jfirst_N68501 = 0
+                jfirst_N68668 = 0
                 IF (NOT (l_i < l_attributeSize)) THEN
                     EXIT DO
                 END IF
@@ -160,11 +168,13 @@ FUNCTION HtmlRow__m_toString_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF ((l_value <> 0) _ANDALSO (jm_compareTo_1__hS((l_value), jgetf_EMPTY_STRING((l_stringUtil))) <> 0)) THEN
+            IF (((l_value <> 0) _ANDALSO (jm_compareTo_1__hS((l_value), jgetf_EMPTY_STRING((l_stringUtil))) <> 0)) _ANDALSO (jexc = 0)) THEN
                 l_result = jr_concat((l_result), (l_key))
                 l_result = jr_concat((l_result), jr_str("=" + CHR$(34)))
                 l_result = jr_concat((l_result), (l_value))
                 l_result = jr_concat((l_result), jr_str(CHR$(34) + " "))
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
@@ -174,12 +184,12 @@ FUNCTION HtmlRow__m_toString_0&& (this AS _INTEGER64)
         l_result = jr_concat((l_result), HtmlRow__uget_END((this)))
         
             l_i = 0
-            jfirst_N68896 = -1
+            jfirst_N69063 = -1
             DO
-                IF (NOT jfirst_N68896) THEN
+                IF (NOT jfirst_N69063) THEN
                     l_i = ji((l_i + 1))
                 END IF
-                jfirst_N68896 = 0
+                jfirst_N69063 = 0
                 IF (NOT (l_i < l_cellSize)) THEN
                     EXIT DO
                 END IF

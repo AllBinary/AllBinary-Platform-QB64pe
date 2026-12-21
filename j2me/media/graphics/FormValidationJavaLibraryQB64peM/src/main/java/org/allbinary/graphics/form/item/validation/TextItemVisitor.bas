@@ -57,8 +57,11 @@ FUNCTION TextItemVisitor__m_visit_1__pO__xAny&& (this AS _INTEGER64, p_anyType A
     DIM l_value AS _INTEGER64
     l_anyType = p_anyType
         l_value = l_anyType
-        IF (jm_length_0((l_value)) < 2) THEN
+        IF ((jm_length_0((l_value)) < 2) _ANDALSO (jexc = 0)) THEN
             TextItemVisitor__m_visit_1__pO__xAny = jgetf_TRUE(BooleanFactory__s_getInstance_0)
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            TextItemVisitor__m_visit_1__pO__xAny = 0
             EXIT FUNCTION
         ELSE
             TextItemVisitor__m_visit_1__pO__xAny = jgetf_FALSE(BooleanFactory__s_getInstance_0)

@@ -89,15 +89,26 @@ FUNCTION MathUtil__m_sqrt_1__pI&& (this AS _INTEGER64, p_value AS _INTEGER64)
         END IF
         l_accumulated = jishr((l_value), 1)
         l_result = jishr((ji((l_accumulated + (jidiv((l_value), (l_accumulated)))))), 1)
+        IF (jexc <> 0) THEN
+            MathUtil__m_sqrt_1__pI = 0
+            EXIT FUNCTION
+        END IF
         jfirst_N66096 = -1
         DO
-            IF ((NOT jfirst_N66096) _ANDALSO (NOT (l_accumulated > l_result))) THEN
+            IF ((NOT jfirst_N66096) _ANDALSO ((NOT (l_accumulated > l_result)) _ORELSE (jexc <> 0))) THEN
                 EXIT DO
             END IF
             jfirst_N66096 = 0
             l_accumulated = l_result
             l_result = jishr((ji((l_accumulated + (jidiv((l_value), (l_accumulated)))))), 1)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
         LOOP
+        IF (jexc <> 0) THEN
+            MathUtil__m_sqrt_1__pI = 0
+            EXIT FUNCTION
+        END IF
         MathUtil__m_sqrt_1__pI = l_accumulated
         EXIT FUNCTION
     MathUtil__m_sqrt_1__pI = 0
@@ -130,7 +141,14 @@ FUNCTION MathUtil__m_sqrtd_1__pI&& (this AS _INTEGER64, p_x AS _INTEGER64)
                     EXIT DO
                 END IF
             l_result = jd((jf((jd((jf((l_result)) + jf((jd((jf(jl2d((l_x))) / jf((l_result)))))))))) / jf(jd(2.0#))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             LOOP
+        IF (jexc <> 0) THEN
+            MathUtil__m_sqrtd_1__pI = 0
+            EXIT FUNCTION
+        END IF
         MathUtil__m_sqrtd_1__pI = l_result
         EXIT FUNCTION
     MathUtil__m_sqrtd_1__pI = 0

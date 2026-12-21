@@ -101,7 +101,7 @@ FUNCTION AbFileUploadFactory__m_getFileItemStreamList_1__pO__xHttpServletRequest
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            DO WHILE (jm_hasNext_0((l_iterator)) <> 0)
+            DO WHILE ((jm_hasNext_0((l_iterator)) <> 0) _ANDALSO (jexc = 0))
                 l_fileItemStream = jm_next_0((l_iterator))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -129,7 +129,7 @@ FUNCTION AbFileUploadFactory__m_getFileItemStreamList_1__pO__xHttpServletRequest
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_HTTPERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_HTTPERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_commonStrings = CommonStrings__s_getInstance_0
                 IF (jexc <> 0) THEN
                     AbFileUploadFactory__m_getFileItemStreamList_1__pO__xHttpServletRequest = 0
@@ -140,6 +140,9 @@ FUNCTION AbFileUploadFactory__m_getFileItemStreamList_1__pO__xHttpServletRequest
                     AbFileUploadFactory__m_getFileItemStreamList_1__pO__xHttpServletRequest = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                AbFileUploadFactory__m_getFileItemStreamList_1__pO__xHttpServletRequest = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
@@ -166,6 +169,9 @@ FUNCTION AbFileUploadFactory__m_getFileItemList_1__pO__xHttpServletRequest&& (th
                 EXIT DO
             END IF
             AbFileUploadFactory__m_getFileItemList_1__pO__xHttpServletRequest = jm_parseRequest_1__hO__xHttpServletRequest((l_abFileUpload), (l_httpServletRequest))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -177,12 +183,15 @@ FUNCTION AbFileUploadFactory__m_getFileItemList_1__pO__xHttpServletRequest&& (th
                 AbFileUploadFactory__m_getFileItemList_1__pO__xHttpServletRequest = 0
                 EXIT FUNCTION
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_HTTPERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_HTTPERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(AbFileUploadFactory__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jr_str("get()"), (l_e))
                 IF (jexc <> 0) THEN
                     AbFileUploadFactory__m_getFileItemList_1__pO__xHttpServletRequest = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                AbFileUploadFactory__m_getFileItemList_1__pO__xHttpServletRequest = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN

@@ -83,12 +83,20 @@ FUNCTION Grid__init_1&& (this AS _INTEGER64, p_grid AS _INTEGER64)
     END IF
     jdis = Grid__initFields((this))
         jdis = Grid__uset_grid((this), jgetf_grid((l_grid)))
-        jdis = jm_showGrid_1__hU((this), jgetf_isGridOn((l_grid)))
+        IF (jexc <> 0) THEN
+            Grid__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_showGrid_1__hZ((this), jgetf_isGridOn((l_grid)))
         IF (jexc <> 0) THEN
             Grid__init_1 = 0
             EXIT FUNCTION
         END IF
         jdis = Grid__uset_isGridPossible((this), jgetf_isGridPossible((l_grid)))
+        IF (jexc <> 0) THEN
+            Grid__init_1 = 0
+            EXIT FUNCTION
+        END IF
         jdis = jm_setZoom_1__hI((this), jm_getZoom_0((l_grid)))
         IF (jexc <> 0) THEN
             Grid__init_1 = 0

@@ -95,9 +95,25 @@ FUNCTION BuildingInfoHudPaintable__init_0&& (this AS _INTEGER64)
             EXIT FUNCTION
         END IF
         l_productivityHud = jgetf_NULL_NUMBER_STRING_HUD((l_numberStringHudFactory))
+        IF (jexc <> 0) THEN
+            BuildingInfoHudPaintable__init_0 = 0
+            EXIT FUNCTION
+        END IF
         l_efficiencyHud = jgetf_NULL_NUMBER_STRING_HUD((l_numberStringHudFactory))
+        IF (jexc <> 0) THEN
+            BuildingInfoHudPaintable__init_0 = 0
+            EXIT FUNCTION
+        END IF
         l_healthHud = jgetf_NULL_NUMBER_STRING_HUD((l_numberStringHudFactory))
+        IF (jexc <> 0) THEN
+            BuildingInfoHudPaintable__init_0 = 0
+            EXIT FUNCTION
+        END IF
         l_maxHealthHud = jgetf_NULL_NUMBER_STRING_HUD((l_numberStringHudFactory))
+        IF (jexc <> 0) THEN
+            BuildingInfoHudPaintable__init_0 = 0
+            EXIT FUNCTION
+        END IF
         DO
             l_basicHudFactory = BasicHudFactory__s_getInstance_0
             IF (jexc <> 0) THEN
@@ -109,19 +125,19 @@ FUNCTION BuildingInfoHudPaintable__init_0&& (this AS _INTEGER64)
             END IF
             l_textX = BuildingInfoHudPaintable__uget_textX((this))
             l_y = BuildingInfoHudPaintable__uget_y((this))
-            l_productivityHud = BuildingNumberHud__new_9(jr_str("Productivity:"), 999, (l_basicHudFactory), (l_basicColor), (l_textX), (l_y), 1, 0, 1)
+            jdis = jasg(l_productivityHud, BuildingNumberHud__new_9(jr_str("Productivity:"), 999, (l_basicHudFactory), (l_basicColor), (l_textX), (l_y), 1, 0, 1))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_efficiencyHud = BuildingNumberHud__new_9(jr_str("Efficiency:"), 999, (l_basicHudFactory), (l_basicColor), (l_textX), (l_y), 2, 0, 0)
+            jdis = jasg(l_efficiencyHud, BuildingNumberHud__new_9(jr_str("Efficiency:"), 999, (l_basicHudFactory), (l_basicColor), (l_textX), (l_y), 2, 0, 0))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_healthHud = BuildingNumberHud__new_9(BuildingInfoHudPaintable__uget_HEALTH((this)), 99999&&, (l_basicHudFactory), (l_basicColor), (l_textX), (l_y), 3, 0, 1)
+            jdis = jasg(l_healthHud, BuildingNumberHud__new_9(BuildingInfoHudPaintable__uget_HEALTH((this)), 99999&&, (l_basicHudFactory), (l_basicColor), (l_textX), (l_y), 3, 0, 1))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_maxHealthHud = BuildingNumberHud__new_9(jr_str("/ "), 99999&&, (l_basicHudFactory), (l_basicColor), (l_textX), (l_y), 3, ji((jm_length_0(BuildingInfoHudPaintable__uget_HEALTH((this))) + 1)), 0)
+            jdis = jasg(l_maxHealthHud, BuildingNumberHud__new_9(jr_str("/ "), 99999&&, (l_basicHudFactory), (l_basicColor), (l_textX), (l_y), 3, ji((jm_length_0(BuildingInfoHudPaintable__uget_HEALTH((this))) + 1)), 0))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -179,7 +195,7 @@ FUNCTION BuildingInfoHudPaintable__m_updateMeasurement_1__pO__xGraphics&& (this 
             BuildingInfoHudPaintable__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setX_1__hU(BuildingInfoHudPaintable__uget_maxHealthHud((this)), ji((BuildingInfoHudPaintable__uget_textX((this)) + MyFontProcessor__s_defaultStringWidth_2__hOI__xFont_int((l_font), (l_totalLength)))))
+        jdis = jm_setX_1__hI(BuildingInfoHudPaintable__uget_maxHealthHud((this)), ji((BuildingInfoHudPaintable__uget_textX((this)) + MyFontProcessor__s_defaultStringWidth_2__hOI__xFont_int((l_font), (l_totalLength)))))
         IF (jexc <> 0) THEN
             BuildingInfoHudPaintable__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
@@ -256,7 +272,7 @@ FUNCTION BuildingInfoHudPaintable__m_paint_1__pO__xGraphics&& (this AS _INTEGER6
             BuildingInfoHudPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_paintXY_3__hOUU(jm_getAnimationInterface_0((this)), (l_graphics), BuildingInfoHudPaintable__uget_imageX((this)), BuildingInfoHudPaintable__uget_y((this)))
+        jdis = jm_paintXY_3__hOII__xGraphics_int_int(jm_getAnimationInterface_0((this)), (l_graphics), BuildingInfoHudPaintable__uget_imageX((this)), BuildingInfoHudPaintable__uget_y((this)))
         IF (jexc <> 0) THEN
             BuildingInfoHudPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION

@@ -65,7 +65,10 @@ FUNCTION PaymentFactory__s_getInstance_1__pO&& (p_request AS _INTEGER64)
             EXIT FUNCTION
         END IF
         DO
-            PaymentFactory__s_getInstance_1__pO = Payment__new_1((l_request))
+            PaymentFactory__s_getInstance_1__pO = Payment__new_b_1((l_request))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -77,12 +80,15 @@ FUNCTION PaymentFactory__s_getInstance_1__pO&& (p_request AS _INTEGER64)
                 PaymentFactory__s_getInstance_1__pO = 0
                 EXIT FUNCTION
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSSSU((l_logUtil), jgetf_EXCEPTION((l_commonStrings)), jr_str("PaymentFactory"), jgetf_GET_INSTANCE((l_commonStrings)), (l_e))
                 IF (jexc <> 0) THEN
                     PaymentFactory__s_getInstance_1__pO = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                PaymentFactory__s_getInstance_1__pO = 0
+                EXIT FUNCTION
             END IF
             PaymentFactory__s_getInstance_1__pO = 0
             EXIT FUNCTION

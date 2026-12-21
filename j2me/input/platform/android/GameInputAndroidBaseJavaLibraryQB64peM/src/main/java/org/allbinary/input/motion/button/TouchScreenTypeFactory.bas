@@ -100,13 +100,17 @@ FUNCTION TouchScreenTypeFactory__m_update_1__pO__xActivity&& (this AS _INTEGER64
             EXIT FUNCTION
         END IF
         l_touchScreen = jgetf_touchscreen((l_configuration))
+        IF (jexc <> 0) THEN
+            TouchScreenTypeFactory__m_update_1__pO__xActivity = 0
+            EXIT FUNCTION
+        END IF
         IF (l_touchScreen = Configuration__sget_TOUCHSCREEN_FINGER) THEN
             jdis = jm_setTouchScreenType_1__hU((l_touchScreenFactory), jgetf_FINGER((l_touchScreenTypesFactory)))
             IF (jexc <> 0) THEN
                 TouchScreenTypeFactory__m_update_1__pO__xActivity = 0
                 EXIT FUNCTION
             END IF
-            IF (jnot(jm_isTouch_0((l_touchScreenFactory))) <> 0) THEN
+            IF ((jnot(jm_isTouch_0((l_touchScreenFactory))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = PreLogUtil__s_put_3__hSOS(jr_str("Not Really Exception: This indicates that a touch screen does exist but is not API8 so we will try it"), (this), jgetf_PROCESS((l_commonStrings)))
                 IF (jexc <> 0) THEN
                     TouchScreenTypeFactory__m_update_1__pO__xActivity = 0
@@ -117,6 +121,9 @@ FUNCTION TouchScreenTypeFactory__m_update_1__pO__xActivity&& (this AS _INTEGER64
                     TouchScreenTypeFactory__m_update_1__pO__xActivity = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                TouchScreenTypeFactory__m_update_1__pO__xActivity = 0
+                EXIT FUNCTION
             END IF
         ELSEIF (l_touchScreen = Configuration__sget_TOUCHSCREEN_STYLUS) THEN
             jdis = jm_setTouchScreenType_1__hU((l_touchScreenFactory), jgetf_STYLUS((l_touchScreenTypesFactory)))
@@ -124,7 +131,7 @@ FUNCTION TouchScreenTypeFactory__m_update_1__pO__xActivity&& (this AS _INTEGER64
                 TouchScreenTypeFactory__m_update_1__pO__xActivity = 0
                 EXIT FUNCTION
             END IF
-            IF (jnot(jm_isTouch_0((l_touchScreenFactory))) <> 0) THEN
+            IF ((jnot(jm_isTouch_0((l_touchScreenFactory))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = PreLogUtil__s_put_3__hSOS(jr_str("Not Really Exception: This indicates that a touch screen does exist but is not API8 so we will try it"), (this), jgetf_PROCESS((l_commonStrings)))
                 IF (jexc <> 0) THEN
                     TouchScreenTypeFactory__m_update_1__pO__xActivity = 0
@@ -135,6 +142,9 @@ FUNCTION TouchScreenTypeFactory__m_update_1__pO__xActivity&& (this AS _INTEGER64
                     TouchScreenTypeFactory__m_update_1__pO__xActivity = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                TouchScreenTypeFactory__m_update_1__pO__xActivity = 0
+                EXIT FUNCTION
             END IF
         ELSEIF (l_touchScreen = Configuration__sget_TOUCHSCREEN_NOTOUCH) THEN
             jdis = jm_setTouchScreenType_1__hU((l_touchScreenFactory), jgetf_NOTOUCH((l_touchScreenTypesFactory)))

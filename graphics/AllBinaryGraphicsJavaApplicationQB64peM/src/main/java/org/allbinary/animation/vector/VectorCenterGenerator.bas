@@ -113,6 +113,10 @@ FUNCTION VectorCenterGenerator__m_calculate_1__pO__xHashMap&& (this AS _INTEGER6
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_graphicItemArray))
+        IF (jexc <> 0) THEN
+            VectorCenterGenerator__m_calculate_1__pO__xHashMap = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = 0
             jfirst_N70048 = -1
@@ -128,11 +132,13 @@ FUNCTION VectorCenterGenerator__m_calculate_1__pO__xHashMap&& (this AS _INTEGER6
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_getName_0((l_item)) = LinesGraphicItem__s_getStaticName_0) THEN
+            IF ((jm_getName_0((l_item)) = LinesGraphicItem__s_getStaticName_0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_getInstance_1__hU((this), jm_getPoints_0(jm_getPointsInterface_0((l_item))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
@@ -159,12 +165,15 @@ FUNCTION VectorCenterGenerator__m_calculate_1__pO__xHashMap&& (this AS _INTEGER6
             VectorCenterGenerator__m_calculate_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-        IF (VectorCenterGenerator__u_getHeight_0((this)) > l_max) THEN
+        IF ((VectorCenterGenerator__u_getHeight_0((this)) > l_max) _ANDALSO (jexc = 0)) THEN
             l_max = jm_getHeight_0((this))
             IF (jexc <> 0) THEN
                 VectorCenterGenerator__m_calculate_1__pO__xHashMap = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            VectorCenterGenerator__m_calculate_1__pO__xHashMap = 0
+            EXIT FUNCTION
         END IF
         l_middle = jidiv((l_max), 2)
         l_commonLabels = CommonLabels__s_getInstance_0
@@ -223,6 +232,10 @@ FUNCTION VectorCenterGenerator__m_transform_1__pO__xHashMap&& (this AS _INTEGER6
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_graphicItemArray))
+        IF (jexc <> 0) THEN
+            VectorCenterGenerator__m_transform_1__pO__xHashMap = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = 0
             jfirst_N71514 = -1
@@ -290,29 +303,37 @@ FUNCTION VectorCenterGenerator__m_getInstance_1__pO__xBasicArrayList&& (this AS 
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_getX_0((l_point)) < VectorCenterGenerator__uget_minX((this))) THEN
+                IF ((jm_getX_0((l_point)) < VectorCenterGenerator__uget_minX((this))) _ANDALSO (jexc = 0)) THEN
                     jdis = VectorCenterGenerator__uset_minX((this), jm_getX_0((l_point)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
-                IF (jm_getX_0((l_point)) > VectorCenterGenerator__uget_maxX((this))) THEN
+                IF ((jm_getX_0((l_point)) > VectorCenterGenerator__uget_maxX((this))) _ANDALSO (jexc = 0)) THEN
                     jdis = VectorCenterGenerator__uset_maxX((this), jm_getX_0((l_point)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
-                IF (jm_getY_0((l_point)) < VectorCenterGenerator__uget_minY((this))) THEN
+                IF ((jm_getY_0((l_point)) < VectorCenterGenerator__uget_minY((this))) _ANDALSO (jexc = 0)) THEN
                     jdis = VectorCenterGenerator__uset_minY((this), jm_getY_0((l_point)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
-                IF (jm_getY_0((l_point)) > VectorCenterGenerator__uget_maxY((this))) THEN
+                IF ((jm_getY_0((l_point)) > VectorCenterGenerator__uget_maxY((this))) _ANDALSO (jexc = 0)) THEN
                     jdis = VectorCenterGenerator__uset_maxY((this), jm_getY_0((l_point)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 LOOP
             IF (jexc <> 0) THEN

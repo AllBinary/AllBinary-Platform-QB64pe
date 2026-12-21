@@ -106,27 +106,30 @@ FUNCTION HighScoresCanvas__init_6&& (this AS _INTEGER64, p_commandListener AS _I
             EXIT FUNCTION
         END IF
         jdis = HighScoresCanvas__uset_gameInfo((this), (l_gameInfo))
-        jdis = jm_setBasicColorP_1__hU(HighScoresCanvas__uget_waitPaintable((this)), jm_getForegroundBasicColor_0((l_allBinaryGameLayerManager)))
+        jdis = jm_setBasicColorP_1__hU__xBasicColor(HighScoresCanvas__uget_waitPaintable((this)), jm_getForegroundBasicColor_0((l_allBinaryGameLayerManager)))
         IF (jexc <> 0) THEN
             HighScoresCanvas__init_6 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setBasicColorP_1__hU(jm_getHighScoresPaintable_0((this)), jm_getForegroundBasicColor_0((l_allBinaryGameLayerManager)))
+        jdis = jm_setBasicColorP_1__hU__xBasicColor(jm_getHighScoresPaintable_0((this)), jm_getForegroundBasicColor_0((l_allBinaryGameLayerManager)))
         IF (jexc <> 0) THEN
             HighScoresCanvas__init_6 = 0
             EXIT FUNCTION
         END IF
-        jdis = HighScoresCanvas__uset_colorFillPaintable((this), jm_getInstance_2__hUZ(ColorFillPaintableFactory__s_getInstance_0, jm_getBackgroundBasicColor_0((l_allBinaryGameLayerManager)), 0))
+        jdis = HighScoresCanvas__uset_colorFillPaintable((this), jm_getInstance_2__hUZ__xBasicColor_boolean(ColorFillPaintableFactory__s_getInstance_0, jm_getBackgroundBasicColor_0((l_allBinaryGameLayerManager)), 0))
         IF (jexc <> 0) THEN
             HighScoresCanvas__init_6 = 0
             EXIT FUNCTION
         END IF
-        IF (jr_alen(jm_getHighScoresArray_0(HighScoresCanvas__uget_highScoresHelper((this)))) = jr_alen(jgetf_NO_HIGH_SCORES(NoHighScoresFactory__s_getInstance_0))) THEN
+        IF ((jr_alen(jm_getHighScoresArray_0(HighScoresCanvas__uget_highScoresHelper((this)))) = jr_alen(jgetf_NO_HIGH_SCORES(NoHighScoresFactory__s_getInstance_0))) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setPaintable_1__hO((this), HighScoresCanvas__uget_waitPaintable((this)))
             IF (jexc <> 0) THEN
                 HighScoresCanvas__init_6 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            HighScoresCanvas__init_6 = 0
+            EXIT FUNCTION
         ELSE
             jdis = jm_putF_3__hSOS(HighScoresCanvas__uget_logUtil((this)), jr_str("Show HighScores that are already loaded"), (this), jgetf_CONSTRUCTOR(HighScoresCanvas__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
@@ -336,7 +339,7 @@ FUNCTION HighScoresCanvas__m_updateCommand_1__pO__xCommand&& (this AS _INTEGER64
             HighScoresCanvas__m_updateCommand_1__pO__xCommand = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isHighScoreCommand_1__hO__xCommand(HighScoresCanvas__uget_highScoreCommandsFactory((this)), (l_command)) <> 0) THEN
+        IF ((jm_isHighScoreCommand_1__hO__xCommand(HighScoresCanvas__uget_highScoreCommandsFactory((this)), (l_command)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_index = jm_getIndex_1__hO__xCommand(HighScoresCanvas__uget_highScoreCommandsFactory((this)), (l_command))
             IF (jexc <> 0) THEN
                 HighScoresCanvas__m_updateCommand_1__pO__xCommand = 0
@@ -348,17 +351,23 @@ FUNCTION HighScoresCanvas__m_updateCommand_1__pO__xCommand&& (this AS _INTEGER64
                 HighScoresCanvas__m_updateCommand_1__pO__xCommand = 0
                 EXIT FUNCTION
             END IF
-            IF (l_nextIndex >= jr_alen((l_highScoresArray))) THEN
+            IF ((l_nextIndex >= jr_alen((l_highScoresArray))) _ANDALSO (jexc = 0)) THEN
                 l_nextIndex = 0
+            ELSEIF (jexc <> 0) THEN
+                HighScoresCanvas__m_updateCommand_1__pO__xCommand = 0
+                EXIT FUNCTION
             END IF
-            IF (jr_alen((l_highScoresArray)) > 0) THEN
+            IF ((jr_alen((l_highScoresArray)) > 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_setHighScores_1__hO(jm_getHighScoresPaintable_0((this)), jr_aget((l_highScoresArray), (l_index)))
                 IF (jexc <> 0) THEN
                     HighScoresCanvas__m_updateCommand_1__pO__xCommand = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                HighScoresCanvas__m_updateCommand_1__pO__xCommand = 0
+                EXIT FUNCTION
             ELSE
-                jdis = jm_setHighScores_1__hU(jm_getHighScoresPaintable_0((this)), NullHighScoresSingletonFactory__s_getInstance_0)
+                jdis = jm_setHighScores_1__hU__xHighScores(jm_getHighScoresPaintable_0((this)), NullHighScoresSingletonFactory__s_getInstance_0)
                 IF (jexc <> 0) THEN
                     HighScoresCanvas__m_updateCommand_1__pO__xCommand = 0
                     EXIT FUNCTION
@@ -381,6 +390,9 @@ FUNCTION HighScoresCanvas__m_updateCommand_1__pO__xCommand&& (this AS _INTEGER64
                     EXIT FUNCTION
                 END IF
             END IF
+        ELSEIF (jexc <> 0) THEN
+            HighScoresCanvas__m_updateCommand_1__pO__xCommand = 0
+            EXIT FUNCTION
         END IF
         jdis = HighScoresCanvas__uset_currentCommand((this), (l_command))
         jdis = jm_close_0((this))

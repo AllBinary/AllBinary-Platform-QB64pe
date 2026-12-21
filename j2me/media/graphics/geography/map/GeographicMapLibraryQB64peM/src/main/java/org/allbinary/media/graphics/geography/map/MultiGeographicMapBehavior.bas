@@ -63,6 +63,10 @@ FUNCTION MultiGeographicMapBehavior__m_getCellTypeAt_3__pAAO__xBasicGeographicMa
     l_geographicMapCellTypeArray = p_geographicMapCellTypeArray
     l_geographicMapCellPosition = p_geographicMapCellPosition
         l_size = jr_alen((l_geographicMapInterfaceArray))
+        IF (jexc <> 0) THEN
+            MultiGeographicMapBehavior__m_getCellTypeAt_3__pAAO__xBasicGeographicMapA_GeographicMapCellTypeA_GeographicMapCellPosition = 0
+            EXIT FUNCTION
+        END IF
         l_cellType = GeographicMapCellType__sget_NULL_GEOGRAPHIC_MAP_CELL_TYPE
         
             l_index = l_size

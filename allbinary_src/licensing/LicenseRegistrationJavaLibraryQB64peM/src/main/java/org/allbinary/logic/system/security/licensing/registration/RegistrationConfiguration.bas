@@ -74,11 +74,13 @@ FUNCTION RegistrationConfiguration__init_0&& (this AS _INTEGER64)
     END IF
     jdis = RegistrationConfiguration__initFields((this))
         DO
-            IF (jm_isFile_1__hS(FileFactory__s_getInstance_0, RegistrationConfiguration__uget_FILE((this))) <> 0) THEN
+            IF ((jm_isFile_1__hS(FileFactory__s_getInstance_0, RegistrationConfiguration__uget_FILE((this))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_read_0((this))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 jdis = jm_write_0((this))
                 IF (jexc <> 0) THEN
@@ -178,11 +180,11 @@ FUNCTION RegistrationConfiguration__m_write_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_dataOutputStream = AbDataOutputStream__new_1((l_fileOutputStream))
+            jdis = jasg(l_dataOutputStream, AbDataOutputStream__new_1((l_fileOutputStream)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_writeUTF_1__hO((l_dataOutputStream), jm_getRegistrationCode_0((this)))
+            jdis = jm_writeUTF_1__hS((l_dataOutputStream), jm_getRegistrationCode_0((this)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -210,7 +212,7 @@ FUNCTION RegistrationConfiguration__m_write_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RegistrationConfiguration__m_toString_0&& (this AS _INTEGER64)
-        RegistrationConfiguration__m_toString_0 = jm_toString_0(jm_append_1(jm_append_1__hS(StringMaker__new_0, jr_str("Registration Code: ")), jr_strOf(jm_getRegistrationCode_0((this)))))
+        RegistrationConfiguration__m_toString_0 = jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("Registration Code: ")), jm_getRegistrationCode_0((this))))
         EXIT FUNCTION
     RegistrationConfiguration__m_toString_0 = 0
     EXIT FUNCTION

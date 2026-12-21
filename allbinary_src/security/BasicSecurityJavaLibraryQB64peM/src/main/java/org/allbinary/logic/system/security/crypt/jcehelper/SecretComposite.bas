@@ -112,7 +112,7 @@ FUNCTION SecretComposite__m_mutilate_1__pA__xbyteA&& (this AS _INTEGER64, p_arra
                     l_index = ji((l_index + 1))
                 END IF
                 jfirst_N66844 = 0
-                IF (NOT (l_index < jr_alen(SecretComposite__uget_key((this))))) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen(SecretComposite__uget_key((this)))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_value = jr_aget(SecretComposite__uget_key((this)), (l_index))

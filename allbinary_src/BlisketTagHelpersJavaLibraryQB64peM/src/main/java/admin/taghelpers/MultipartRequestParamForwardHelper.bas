@@ -83,7 +83,7 @@ FUNCTION MultipartRequestParamForwardHelper__m_forward_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
         DO
-            IF (jm_shouldForward_0((this)) <> 0) THEN
+            IF ((jm_shouldForward_0((this)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_params = jm_getParams_0((this))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -104,6 +104,8 @@ FUNCTION MultipartRequestParamForwardHelper__m_forward_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EXIT DO
         LOOP
@@ -115,12 +117,15 @@ FUNCTION MultipartRequestParamForwardHelper__m_forward_0&& (this AS _INTEGER64)
                 MultipartRequestParamForwardHelper__m_forward_0 = 0
                 EXIT FUNCTION
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(MultipartRequestParamForwardHelper__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jr_str("forward()"), (l_e))
                 IF (jexc <> 0) THEN
                     MultipartRequestParamForwardHelper__m_forward_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                MultipartRequestParamForwardHelper__m_forward_0 = 0
+                EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
@@ -148,8 +153,20 @@ FUNCTION MultipartRequestParamForwardHelper__m_getParams_0&& (this AS _INTEGER64
             EXIT FUNCTION
         END IF
         l_AMP = jgetf_AMPERSAND((l_commonSeps))
+        IF (jexc <> 0) THEN
+            MultipartRequestParamForwardHelper__m_getParams_0 = 0
+            EXIT FUNCTION
+        END IF
         l_QUESTION = jgetf_QUESTION((l_commonSeps))
+        IF (jexc <> 0) THEN
+            MultipartRequestParamForwardHelper__m_getParams_0 = 0
+            EXIT FUNCTION
+        END IF
         l_EQUALS = jgetf_EQUALS((l_commonSeps))
+        IF (jexc <> 0) THEN
+            MultipartRequestParamForwardHelper__m_getParams_0 = 0
+            EXIT FUNCTION
+        END IF
         l_hashMap = jm_getRequestHashMap_0(MultipartRequestParamForwardHelper__uget_requestMapInterface((this)))
         IF (jexc <> 0) THEN
             MultipartRequestParamForwardHelper__m_getParams_0 = 0
@@ -230,8 +247,11 @@ FUNCTION MultipartRequestParamForwardHelper__m_shouldForward_0&& (this AS _INTEG
             MultipartRequestParamForwardHelper__m_shouldForward_0 = 0
             EXIT FUNCTION
         END IF
-        IF ((jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, MultipartRequestParamForwardHelper__uget_command((this))) <> 0) _ORELSE (((jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_requestCommand))) <> 0) _ANDALSO (jm_compareTo_1__hS(MultipartRequestParamForwardHelper__uget_command((this)), (l_requestCommand)) = 0)))) THEN
+        IF (((jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, MultipartRequestParamForwardHelper__uget_command((this))) <> 0) _ORELSE (((jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_requestCommand))) <> 0) _ANDALSO (jm_compareTo_1__hS(MultipartRequestParamForwardHelper__uget_command((this)), (l_requestCommand)) = 0)))) _ANDALSO (jexc = 0)) THEN
             MultipartRequestParamForwardHelper__m_shouldForward_0 = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            MultipartRequestParamForwardHelper__m_shouldForward_0 = 0
             EXIT FUNCTION
         END IF
         MultipartRequestParamForwardHelper__m_shouldForward_0 = 0

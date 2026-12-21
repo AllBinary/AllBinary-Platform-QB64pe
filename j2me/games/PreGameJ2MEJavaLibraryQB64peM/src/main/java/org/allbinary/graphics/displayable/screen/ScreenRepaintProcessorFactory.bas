@@ -75,8 +75,11 @@ END FUNCTION
 FUNCTION ScreenRepaintProcessorFactory__m_create_1__pO__xDisplayable&& (this AS _INTEGER64, p_displayable AS _INTEGER64)
     DIM l_displayable AS _INTEGER64
     l_displayable = p_displayable
-        IF (jnot(J2MEUtil__s_isJ2ME_0) <> 0) THEN
+        IF ((jnot(J2MEUtil__s_isJ2ME_0) <> 0) _ANDALSO (jexc = 0)) THEN
             ScreenRepaintProcessorFactory__m_create_1__pO__xDisplayable = ScreenRepaintProcessor__new_1((l_displayable))
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            ScreenRepaintProcessorFactory__m_create_1__pO__xDisplayable = 0
             EXIT FUNCTION
         ELSE
             ScreenRepaintProcessorFactory__m_create_1__pO__xDisplayable = Processor__s_getInstance_0

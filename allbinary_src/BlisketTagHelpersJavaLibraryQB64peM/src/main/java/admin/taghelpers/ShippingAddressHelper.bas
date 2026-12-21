@@ -117,11 +117,13 @@ FUNCTION ShippingAddressHelper__m_drop_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(ShippingAddressHelper__uget_logUtil((this)), (l_success), (this), jgetf_DROP(ShippingAddressHelper__uget_commonStrings((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             ShippingAddressHelper__m_drop_0 = l_success
             EXIT FUNCTION
@@ -131,12 +133,15 @@ FUNCTION ShippingAddressHelper__m_drop_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to drop Admin table")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(ShippingAddressHelper__uget_logUtil((this)), jgetf_EXCEPTION(ShippingAddressHelper__uget_commonStrings((this))), (this), jgetf_DROP(ShippingAddressHelper__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     ShippingAddressHelper__m_drop_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                ShippingAddressHelper__m_drop_0 = 0
+                EXIT FUNCTION
             END IF
             ShippingAddressHelper__m_drop_0 = l_error
             EXIT FUNCTION
@@ -157,11 +162,13 @@ FUNCTION ShippingAddressHelper__m_create_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(ShippingAddressHelper__uget_logUtil((this)), (l_success), (this), jr_str("create()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             ShippingAddressHelper__m_create_0 = l_success
             EXIT FUNCTION
@@ -171,12 +178,15 @@ FUNCTION ShippingAddressHelper__m_create_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to create user table")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(ShippingAddressHelper__uget_logUtil((this)), jgetf_EXCEPTION(ShippingAddressHelper__uget_commonStrings((this))), (this), jr_str("create()"), (l_e))
                 IF (jexc <> 0) THEN
                     ShippingAddressHelper__m_create_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                ShippingAddressHelper__m_create_0 = 0
+                EXIT FUNCTION
             END IF
             ShippingAddressHelper__m_create_0 = l_error
             EXIT FUNCTION
@@ -199,11 +209,13 @@ FUNCTION ShippingAddressHelper__m_restore_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(ShippingAddressHelper__uget_logUtil((this)), (l_success), (this), jr_str("restore()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             ShippingAddressHelper__m_restore_0 = l_result
             EXIT FUNCTION
@@ -213,12 +225,15 @@ FUNCTION ShippingAddressHelper__m_restore_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to restore backup")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(ShippingAddressHelper__uget_logUtil((this)), jgetf_EXCEPTION(ShippingAddressHelper__uget_commonStrings((this))), (this), jr_str("restore()"), (l_e))
                 IF (jexc <> 0) THEN
                     ShippingAddressHelper__m_restore_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                ShippingAddressHelper__m_restore_0 = 0
+                EXIT FUNCTION
             END IF
             ShippingAddressHelper__m_restore_0 = l_error
             EXIT FUNCTION
@@ -241,11 +256,13 @@ FUNCTION ShippingAddressHelper__m_backup_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(ShippingAddressHelper__uget_logUtil((this)), (l_success), (this), jr_str("backup()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             ShippingAddressHelper__m_backup_0 = l_result
             EXIT FUNCTION
@@ -255,12 +272,15 @@ FUNCTION ShippingAddressHelper__m_backup_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to make backup")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(ShippingAddressHelper__uget_logUtil((this)), jgetf_EXCEPTION(ShippingAddressHelper__uget_commonStrings((this))), (this), jr_str("backup()"), (l_e))
                 IF (jexc <> 0) THEN
                     ShippingAddressHelper__m_backup_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                ShippingAddressHelper__m_backup_0 = 0
+                EXIT FUNCTION
             END IF
             ShippingAddressHelper__m_backup_0 = l_error
             EXIT FUNCTION
@@ -282,11 +302,13 @@ FUNCTION ShippingAddressHelper__m_insert_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(ShippingAddressHelper__uget_logUtil((this)), (l_success), (this), jr_str("insert"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             ShippingAddressHelper__m_insert_0 = l_success
             EXIT FUNCTION
@@ -296,12 +318,15 @@ FUNCTION ShippingAddressHelper__m_insert_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to add Shipping streetAddress")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(ShippingAddressHelper__uget_logUtil((this)), jgetf_EXCEPTION(ShippingAddressHelper__uget_commonStrings((this))), (this), jr_str("insert"), (l_e))
                 IF (jexc <> 0) THEN
                     ShippingAddressHelper__m_insert_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                ShippingAddressHelper__m_insert_0 = 0
+                EXIT FUNCTION
             END IF
             ShippingAddressHelper__m_insert_0 = l_error
             EXIT FUNCTION
@@ -323,11 +348,13 @@ FUNCTION ShippingAddressHelper__m_update_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(ShippingAddressHelper__uget_logUtil((this)), jr_str("Successfull update of a Users Shipping Address table"), (this), jr_str("update()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             ShippingAddressHelper__m_update_0 = l_success
             EXIT FUNCTION
@@ -337,12 +364,15 @@ FUNCTION ShippingAddressHelper__m_update_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed update of a Users Shipping Address Table")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(ShippingAddressHelper__uget_logUtil((this)), jgetf_EXCEPTION(ShippingAddressHelper__uget_commonStrings((this))), (this), jr_str("update"), (l_e))
                 IF (jexc <> 0) THEN
                     ShippingAddressHelper__m_update_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                ShippingAddressHelper__m_update_0 = 0
+                EXIT FUNCTION
             END IF
             ShippingAddressHelper__m_update_0 = l_error
             EXIT FUNCTION
@@ -373,6 +403,9 @@ FUNCTION ShippingAddressHelper__m_setToBillingAddress_0&& (this AS _INTEGER64)
                 EXIT FUNCTION
             END IF
             ShippingAddressHelper__m_setToBillingAddress_0 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -380,12 +413,15 @@ FUNCTION ShippingAddressHelper__m_setToBillingAddress_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed Setting Shipping address to Billing Address")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(ShippingAddressHelper__uget_logUtil((this)), jgetf_EXCEPTION(ShippingAddressHelper__uget_commonStrings((this))), (this), jr_str("setToBillingAddress()"), (l_e))
                 IF (jexc <> 0) THEN
                     ShippingAddressHelper__m_setToBillingAddress_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                ShippingAddressHelper__m_setToBillingAddress_0 = 0
+                EXIT FUNCTION
             END IF
             ShippingAddressHelper__m_setToBillingAddress_0 = l_error
             EXIT FUNCTION
@@ -407,11 +443,13 @@ FUNCTION ShippingAddressHelper__m_delete_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(ShippingAddressHelper__uget_logUtil((this)), (l_success), (this), jr_str("remove()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             ShippingAddressHelper__m_delete_0 = l_success
             EXIT FUNCTION
@@ -421,12 +459,15 @@ FUNCTION ShippingAddressHelper__m_delete_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to remove Shipping Address")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(ShippingAddressHelper__uget_logUtil((this)), jgetf_EXCEPTION(ShippingAddressHelper__uget_commonStrings((this))), (this), jr_str("remove()"), (l_e))
                 IF (jexc <> 0) THEN
                     ShippingAddressHelper__m_delete_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                ShippingAddressHelper__m_delete_0 = 0
+                EXIT FUNCTION
             END IF
             ShippingAddressHelper__m_delete_0 = l_error
             EXIT FUNCTION
@@ -448,11 +489,13 @@ FUNCTION ShippingAddressHelper__m_set_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(ShippingAddressHelper__uget_logUtil((this)), (l_success), (this), jr_str("set()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             ShippingAddressHelper__m_set_0 = l_success
             EXIT FUNCTION
@@ -462,12 +505,15 @@ FUNCTION ShippingAddressHelper__m_set_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to set Shipping Address")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(ShippingAddressHelper__uget_logUtil((this)), jgetf_EXCEPTION(ShippingAddressHelper__uget_commonStrings((this))), (this), jr_str("set()"), (l_e))
                 IF (jexc <> 0) THEN
                     ShippingAddressHelper__m_set_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                ShippingAddressHelper__m_set_0 = 0
+                EXIT FUNCTION
             END IF
             ShippingAddressHelper__m_set_0 = l_error
             EXIT FUNCTION

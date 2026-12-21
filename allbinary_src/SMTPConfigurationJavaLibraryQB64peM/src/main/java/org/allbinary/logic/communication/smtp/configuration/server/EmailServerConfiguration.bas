@@ -44,7 +44,7 @@ FUNCTION EmailServerConfiguration__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = EmailServerConfiguration__initFields((this))
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
                 EmailServerConfiguration__init_0 = 0
@@ -55,6 +55,9 @@ FUNCTION EmailServerConfiguration__init_0&& (this AS _INTEGER64)
                 EmailServerConfiguration__init_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            EmailServerConfiguration__init_0 = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_setSmtpServer_1__hS((this), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
         IF (jexc <> 0) THEN
@@ -86,7 +89,7 @@ FUNCTION EmailServerConfiguration__init_1&& (this AS _INTEGER64, p_hashMap AS _I
         EXIT FUNCTION
     END IF
     jdis = EmailServerConfiguration__initFields((this))
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
                 EmailServerConfiguration__init_1 = 0
@@ -97,6 +100,9 @@ FUNCTION EmailServerConfiguration__init_1&& (this AS _INTEGER64, p_hashMap AS _I
                 EmailServerConfiguration__init_1 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            EmailServerConfiguration__init_1 = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_setAccountName_1__hO__xString((this), jm_get_1__hS((l_hashMap), EmailServerConfigurationData__sget_ACCOUNT))
         IF (jexc <> 0) THEN
@@ -147,7 +153,7 @@ FUNCTION EmailServerConfiguration__init_3&& (this AS _INTEGER64, p_account AS _I
         EXIT FUNCTION
     END IF
     jdis = EmailServerConfiguration__initFields((this))
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
                 EmailServerConfiguration__init_3 = 0
@@ -158,6 +164,9 @@ FUNCTION EmailServerConfiguration__init_3&& (this AS _INTEGER64, p_account AS _I
                 EmailServerConfiguration__init_3 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            EmailServerConfiguration__init_3 = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_setAccountName_1__hS((this), (l_account))
         IF (jexc <> 0) THEN
@@ -234,18 +243,21 @@ FUNCTION EmailServerConfiguration__m_setPassword_1__pS&& (this AS _INTEGER64, p_
     EXIT FUNCTION
 END FUNCTION
 FUNCTION EmailServerConfiguration__m_log_0&& (this AS _INTEGER64)
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(EmailServerConfiguration__uget_logUtil((this)), jm_toString_0((this)), (this), jr_str("EmailServerConfiguration"))
             IF (jexc <> 0) THEN
                 EmailServerConfiguration__m_log_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            EmailServerConfiguration__m_log_0 = 0
+            EXIT FUNCTION
         END IF
     EmailServerConfiguration__m_log_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION EmailServerConfiguration__m_toString_0&& (this AS _INTEGER64)
-        EmailServerConfiguration__m_toString_0 = jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_str("Email Server Configuration:" + CHR$(10)), jr_str("Smtp Server: " + CHR$(10))), jr_strOf(jm_getSmtpServer_0((this)))), jr_str(CHR$(10) + "Account Name: ")), jr_strOf(jm_getAccountName_0((this)))), jr_str(CHR$(10) + "Password: ")), jr_strOf(jm_getPassword_0((this))))
+        EmailServerConfiguration__m_toString_0 = jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_str("Email Server Configuration:" + CHR$(10)), jr_str("Smtp Server: " + CHR$(10))), jm_getSmtpServer_0((this))), jr_str(CHR$(10) + "Account Name: ")), jm_getAccountName_0((this))), jr_str(CHR$(10) + "Password: ")), jm_getPassword_0((this)))
         EXIT FUNCTION
     EmailServerConfiguration__m_toString_0 = 0
     EXIT FUNCTION

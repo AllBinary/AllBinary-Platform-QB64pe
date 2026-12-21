@@ -113,12 +113,15 @@ END FUNCTION
 FUNCTION BasicPlayer__m_addPlayerListener_1__pO__xPlayerListener&& (this AS _INTEGER64, p_playerListener AS _INTEGER64)
     DIM l_playerListener AS _INTEGER64
     l_playerListener = p_playerListener
-        IF (jnot(jm_contains_1__hO__xPlayerListener(BasicPlayer__uget_listenersList((this)), (l_playerListener))) <> 0) THEN
+        IF ((jnot(jm_contains_1__hO__xPlayerListener(BasicPlayer__uget_listenersList((this)), (l_playerListener))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_add_1__hO__xPlayerListener(BasicPlayer__uget_listenersList((this)), (l_playerListener))
             IF (jexc <> 0) THEN
                 BasicPlayer__m_addPlayerListener_1__pO__xPlayerListener = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            BasicPlayer__m_addPlayerListener_1__pO__xPlayerListener = 0
+            EXIT FUNCTION
         END IF
     BasicPlayer__m_addPlayerListener_1__pO__xPlayerListener = 0
     EXIT FUNCTION
@@ -193,7 +196,7 @@ FUNCTION BasicPlayer__m_setMediaTime_1__pL&& (this AS _INTEGER64, p_now AS _INTE
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicPlayer__m_start_0&& (this AS _INTEGER64)
-        jdis = jm_setState_1__hU((this), Player__sget_STARTED)
+        jdis = jm_setState_1__hI((this), Player__sget_STARTED)
         IF (jexc <> 0) THEN
             BasicPlayer__m_start_0 = 0
             EXIT FUNCTION

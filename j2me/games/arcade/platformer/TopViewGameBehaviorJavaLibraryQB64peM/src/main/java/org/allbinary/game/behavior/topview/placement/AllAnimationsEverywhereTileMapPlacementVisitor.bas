@@ -63,6 +63,10 @@ FUNCTION AllAnimationsEverywhereTileMapPlacementVisitor__m_visit_2__pOA__xTiledM
     l_lastMap = p_lastMap
     l_mapData = p_mapData
         l_size = jr_alen((l_mapData))
+        IF (jexc <> 0) THEN
+            AllAnimationsEverywhereTileMapPlacementVisitor__m_visit_2__pOA__xTiledMap_intAA = 0
+            EXIT FUNCTION
+        END IF
         l_size2 = ji((jr_alen(jr_aget((l_mapData), 0)) - 7))
         IF (jexc <> 0) THEN
             AllAnimationsEverywhereTileMapPlacementVisitor__m_visit_2__pOA__xTiledMap_intAA = 0

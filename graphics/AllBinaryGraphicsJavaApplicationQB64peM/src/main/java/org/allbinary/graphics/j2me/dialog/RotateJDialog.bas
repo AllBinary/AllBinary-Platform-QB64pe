@@ -194,11 +194,11 @@ FUNCTION RotateJDialog__m_jButton1ActionPerformed_1__pO__xActionEvent&& (this AS
     DIM l_commonStrings AS _INTEGER64
     l_evt = p_evt
         DO
-            jdis = jm_put_2__hUU(RotateJDialog__uget_hashMap((this)), Integer__s_valueOf_1__hI(0), Integer__s_valueOfString_1(jm_getText_0(RotateJDialog__uget_angleIncrementJTextField((this)))))
+            jdis = jm_put_2__hUU__xInteger_Integer(RotateJDialog__uget_hashMap((this)), Integer__s_valueOf_1__hI(0), Integer__s_valueOfString_1(jm_getText_0(RotateJDialog__uget_angleIncrementJTextField((this)))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_put_2__hUU(RotateJDialog__uget_hashMap((this)), Integer__s_valueOf_1__hI(1), Integer__s_valueOfString_1(jm_getText_0(RotateJDialog__uget_totalRotationJTextField((this)))))
+            jdis = jm_put_2__hUU__xInteger_Integer(RotateJDialog__uget_hashMap((this)), Integer__s_valueOf_1__hI(1), Integer__s_valueOfString_1(jm_getText_0(RotateJDialog__uget_totalRotationJTextField((this)))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

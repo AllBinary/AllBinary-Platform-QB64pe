@@ -167,7 +167,7 @@ END FUNCTION
 FUNCTION MyCanvas__m_addCommand_1__pO__xCommand&& (this AS _INTEGER64, p_command AS _INTEGER64)
     DIM l_command AS _INTEGER64
     l_command = p_command
-        IF (jnot(jm_contains_1__hO__xCommand(MyCanvas__uget_commandStack((this)), (l_command))) <> 0) THEN
+        IF ((jnot(jm_contains_1__hO__xCommand(MyCanvas__uget_commandStack((this)), (l_command))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_push_1__hO__xCommand(MyCanvas__uget_commandStack((this)), (l_command))
             IF (jexc <> 0) THEN
                 MyCanvas__m_addCommand_1__pO__xCommand = 0
@@ -178,6 +178,9 @@ FUNCTION MyCanvas__m_addCommand_1__pO__xCommand&& (this AS _INTEGER64, p_command
                 MyCanvas__m_addCommand_1__pO__xCommand = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            MyCanvas__m_addCommand_1__pO__xCommand = 0
+            EXIT FUNCTION
         END IF
     MyCanvas__m_addCommand_1__pO__xCommand = 0
     EXIT FUNCTION
@@ -201,7 +204,7 @@ END FUNCTION
 FUNCTION MyCanvas__m_removeAllCommands_0&& (this AS _INTEGER64)
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N80708 AS _INTEGER64
+    DIM jfirst_N80722 AS _INTEGER64
         l_size = jm_size_0(MyCanvas__uget_commandStack((this)))
         IF (jexc <> 0) THEN
             MyCanvas__m_removeAllCommands_0 = 0
@@ -209,12 +212,12 @@ FUNCTION MyCanvas__m_removeAllCommands_0&& (this AS _INTEGER64)
         END IF
         
             l_index = 0
-            jfirst_N80708 = -1
+            jfirst_N80722 = -1
             DO
-                IF (NOT jfirst_N80708) THEN
+                IF (NOT jfirst_N80722) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N80708 = 0
+                jfirst_N80722 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF

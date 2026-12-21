@@ -93,7 +93,7 @@ FUNCTION SelectableTextItem__m_paintXY_3__pOII__xGraphics_int_int&& (this AS _IN
                 EXIT FUNCTION
             END IF
         END IF
-        jdis = jm_drawString_4__hUIII((l_graphics), jm_getLabel_0((this)), ji((l_x + 2)), (l_y), 0)
+        jdis = jm_drawString_4__hSIII((l_graphics), jm_getLabel_0((this)), ji((l_x + 2)), (l_y), 0)
         IF (jexc <> 0) THEN
             SelectableTextItem__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION

@@ -139,19 +139,27 @@ FUNCTION HtmlForm__m_toString_0&& (this AS _INTEGER64)
     DIM l_inputArray AS _INTEGER64
     DIM l_inputSize AS _INTEGER64
     DIM l_i AS _INTEGER64
-    DIM jfirst_N69034 AS _INTEGER64
+    DIM jfirst_N69187 AS _INTEGER64
         l_stringUtil = StringUtil__s_getInstance_0
         IF (jexc <> 0) THEN
             HtmlForm__m_toString_0 = 0
             EXIT FUNCTION
         END IF
         l_result = jgetf_EMPTY_STRING((l_stringUtil))
+        IF (jexc <> 0) THEN
+            HtmlForm__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
         l_inputArray = jm_toArray_0(HtmlForm__uget_inputs((this)))
         IF (jexc <> 0) THEN
             HtmlForm__m_toString_0 = 0
             EXIT FUNCTION
         END IF
         l_inputSize = jr_alen((l_inputArray))
+        IF (jexc <> 0) THEN
+            HtmlForm__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
         l_result = HtmlForm__uget_FORMBEGIN((this))
         l_result = jr_concat((l_result), HtmlForm__uget_METHOD((this)))
         l_result = jr_concat((l_result), HtmlForm__uget_method((this)))
@@ -162,12 +170,12 @@ FUNCTION HtmlForm__m_toString_0&& (this AS _INTEGER64)
         l_result = jr_concat((l_result), HtmlForm__uget_END((this)))
         
             l_i = 0
-            jfirst_N69034 = -1
+            jfirst_N69187 = -1
             DO
-                IF (NOT jfirst_N69034) THEN
+                IF (NOT jfirst_N69187) THEN
                     l_i = ji((l_i + 1))
                 END IF
-                jfirst_N69034 = 0
+                jfirst_N69187 = 0
                 IF (NOT (l_i < l_inputSize)) THEN
                     EXIT DO
                 END IF

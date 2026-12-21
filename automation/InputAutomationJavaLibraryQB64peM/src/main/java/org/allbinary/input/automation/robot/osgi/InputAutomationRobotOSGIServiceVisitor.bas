@@ -76,7 +76,7 @@ FUNCTION InputAutomationRobotOSGIServiceVisitor__m_visit_1__pO__xOSGIServiceInte
     DIM l_inputAutomationRobotServiceInterface AS _INTEGER64
     DIM l_inputRobotInterfaceArray AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N68955 AS _INTEGER64
+    DIM jfirst_N68969 AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_osgiServiceInterface = p_osgiServiceInterface
         DO
@@ -91,13 +91,13 @@ FUNCTION InputAutomationRobotOSGIServiceVisitor__m_visit_1__pO__xOSGIServiceInte
             END IF
             
                 l_index = 0
-                jfirst_N68955 = -1
+                jfirst_N68969 = -1
                 DO
-                    IF (NOT jfirst_N68955) THEN
+                    IF (NOT jfirst_N68969) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N68955 = 0
-                    IF (NOT (l_index < jr_alen((l_inputRobotInterfaceArray)))) THEN
+                    jfirst_N68969 = 0
+                    IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_inputRobotInterfaceArray))) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
                 jdis = jm_putF_3__hSOS(InputAutomationRobotOSGIServiceVisitor__uget_logUtil((this)), jr_concat(jr_str("Adding: "), jm_getName_0(jr_aget((l_inputRobotInterfaceArray), (l_index)))), (this), jr_str("visit"))

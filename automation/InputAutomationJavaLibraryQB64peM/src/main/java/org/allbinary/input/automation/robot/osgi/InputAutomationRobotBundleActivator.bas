@@ -151,7 +151,7 @@ FUNCTION InputAutomationRobotBundleActivator__m_addRobots_1__pO__xBundleContext&
                             l_index = ji((l_index + 1))
                         END IF
                         jfirst_N69417 = 0
-                        IF (NOT (l_index < jr_alen(jm_getInputRobotInterface_0((this))))) THEN
+                        IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen(jm_getInputRobotInterface_0((this)))) _ORELSE (jexc <> 0))) THEN
                             EXIT DO
                         END IF
                     l_inputAutomationRobotChangeEvent = InputAutomationRobotUtil__s_getChangeEvent_1__hU(jr_aget(jm_getInputRobotInterface_0((this)), (l_index)))
@@ -211,7 +211,7 @@ FUNCTION InputAutomationRobotBundleActivator__m_removeRobots_1__pO__xBundleConte
                             l_index = ji((l_index + 1))
                         END IF
                         jfirst_N69869 = 0
-                        IF (NOT (l_index < jr_alen(jm_getInputRobotInterface_0((this))))) THEN
+                        IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen(jm_getInputRobotInterface_0((this)))) _ORELSE (jexc <> 0))) THEN
                             EXIT DO
                         END IF
                     l_inputAutomationRobotChangeEvent = InputAutomationRobotUtil__s_getChangeEvent_1__hU(jr_aget(jm_getInputRobotInterface_0((this)), (l_index)))

@@ -62,7 +62,7 @@ FUNCTION ImageTypes__init_1&& (this AS _INTEGER64, p_node AS _INTEGER64)
     DIM l_node AS _INTEGER64
     DIM l_nodeList AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N69802 AS _INTEGER64
+    DIM jfirst_N69816 AS _INTEGER64
     DIM l_childNode AS _INTEGER64
     DIM l_nextImageTypeString AS _INTEGER64
     l_node = p_node
@@ -79,28 +79,30 @@ FUNCTION ImageTypes__init_1&& (this AS _INTEGER64, p_node AS _INTEGER64)
         END IF
         
             l_index = 0
-            jfirst_N69802 = -1
+            jfirst_N69816 = -1
             DO
-                IF (NOT jfirst_N69802) THEN
+                IF (NOT jfirst_N69816) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N69802 = 0
-                IF (NOT (l_index < jm_getLength_0((l_nodeList)))) THEN
+                jfirst_N69816 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (l_index < jm_getLength_0((l_nodeList))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_childNode = jm_item_1__hI((l_nodeList), (l_index))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_compareTo_1__hS(jm_getNodeName_0((l_childNode)), ImageActionScriptOutputData__sget_TYPE) = 0) THEN
+            IF ((jm_compareTo_1__hS(jm_getNodeName_0((l_childNode)), ImageActionScriptOutputData__sget_TYPE) = 0) _ANDALSO (jexc = 0)) THEN
                 l_nextImageTypeString = DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_childNode))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_add_1__hU(jm_getVector_0((this)), InputImageType__s_getInstance_1__hS((l_nextImageTypeString)))
+                jdis = jm_add_1__hU__xInputImageType(jm_getVector_0((this)), InputImageType__s_getInstance_1__hS((l_nextImageTypeString)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 jdis = jthrow(Exception__new_1(jr_str("ImageTypes Unknown Node")))
                 IF (jexc <> 0) THEN
@@ -131,7 +133,7 @@ FUNCTION ImageTypes__s_valueOf_1__pA&& (p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     DIM l_imageTypes AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N70230 AS _INTEGER64
+    DIM jfirst_N70244 AS _INTEGER64
     DIM l_imageType AS _INTEGER64
     jdis = ImageTypes__clinit
     l_anyType = p_anyType
@@ -142,13 +144,13 @@ FUNCTION ImageTypes__s_valueOf_1__pA&& (p_anyType AS _INTEGER64)
         END IF
         
             l_index = 0
-            jfirst_N70230 = -1
+            jfirst_N70244 = -1
             DO
-                IF (NOT jfirst_N70230) THEN
+                IF (NOT jfirst_N70244) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N70230 = 0
-                IF (NOT (l_index < jr_alen((l_anyType)))) THEN
+                jfirst_N70244 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_anyType))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_imageType = InputImageType__s_getInstance_1__hO__xString(jr_aget((l_anyType), (l_index)))
@@ -180,7 +182,7 @@ FUNCTION ImageTypes__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_docum
     DIM l_newNode AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N70667 AS _INTEGER64
+    DIM jfirst_N70681 AS _INTEGER64
     DIM l_imageType AS _INTEGER64
     l_document = p_document
         l_newNode = jm_createElement_1__hS((l_document), ImageActionScriptOutputData__sget_TYPES)
@@ -195,12 +197,12 @@ FUNCTION ImageTypes__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_docum
         END IF
         
             l_index = 0
-            jfirst_N70667 = -1
+            jfirst_N70681 = -1
             DO
-                IF (NOT jfirst_N70667) THEN
+                IF (NOT jfirst_N70681) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N70667 = 0
+                jfirst_N70681 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -208,7 +210,7 @@ FUNCTION ImageTypes__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_docum
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hU((l_newNode), ModDomHelper__s_createTextNode_3__hOSS__xDocument_String_String((l_document), ImageActionScriptOutputData__sget_TYPE, jm_getName_0((l_imageType))))
+            jdis = jm_appendChild_1__hU__xNode((l_newNode), ModDomHelper__s_createTextNode_3__hOSS__xDocument_String_String((l_document), ImageActionScriptOutputData__sget_TYPE, jm_getName_0((l_imageType))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -226,7 +228,7 @@ FUNCTION ImageTypes__m_toString_0&& (this AS _INTEGER64)
     DIM l_stringBuffer AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N71087 AS _INTEGER64
+    DIM jfirst_N71101 AS _INTEGER64
     DIM l_imageType AS _INTEGER64
         l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
@@ -245,12 +247,12 @@ FUNCTION ImageTypes__m_toString_0&& (this AS _INTEGER64)
         END IF
         
             l_index = 0
-            jfirst_N71087 = -1
+            jfirst_N71101 = -1
             DO
-                IF (NOT jfirst_N71087) THEN
+                IF (NOT jfirst_N71101) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N71087 = 0
+                jfirst_N71101 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF

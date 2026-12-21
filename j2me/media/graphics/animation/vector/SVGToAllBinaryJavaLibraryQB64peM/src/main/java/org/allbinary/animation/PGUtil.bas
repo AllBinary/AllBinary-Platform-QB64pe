@@ -116,6 +116,9 @@ FUNCTION PGUtil__m_flattenCubicBezier_12__pIIIIIIIIAAAI__xint_int_int_int_int_in
                 EXIT DO
             END IF
             l_mt = ji((jgetf_ONE((l_fixedPoint)) - l_t))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             l_mt3 = jm_mul_2__hII((l_fixedPoint), jm_mul_2__hII((l_fixedPoint), (l_mt), (l_mt)), (l_mt))
             IF (jexc <> 0) THEN
                 EXIT DO
@@ -140,7 +143,7 @@ FUNCTION PGUtil__m_flattenCubicBezier_12__pIIIIIIIIAAAI__xint_int_int_int_int_in
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jr_aget((l_count), 0) < l_maxPoints) THEN
+            IF ((jr_aget((l_count), 0) < l_maxPoints) _ANDALSO (jexc = 0)) THEN
                 jdis = jr_aset((l_outX), jr_aget((l_count), 0), (l_x))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -153,6 +156,8 @@ FUNCTION PGUtil__m_flattenCubicBezier_12__pIIIIIIIIAAAI__xint_int_int_int_int_in
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN

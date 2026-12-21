@@ -150,7 +150,7 @@ FUNCTION BasicHud_1__m_updateMeasurement_1__pO__xGraphics&& (this AS _INTEGER64,
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_setY_1__hU((this), jm_getY_0(jm_getPoint_0(BasicHud_1__uget_hudGraphicsPosition((this)))))
+            jdis = jm_setY_1__hI((this), jm_getY_0(jm_getPoint_0(BasicHud_1__uget_hudGraphicsPosition((this)))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -215,34 +215,55 @@ FUNCTION BasicHud_1__m_getHudGraphicsPositionWH_4__pIIII&& (this AS _INTEGER64, 
             BasicHud_1__m_getHudGraphicsPositionWH_4__pIIII = 0
             EXIT FUNCTION
         END IF
-        IF (jgetf_BOTTOMLEFT((l_basicHudFactory)) = jm_getLocation_0((this))) THEN
+        IF ((jgetf_BOTTOMLEFT((l_basicHudFactory)) = jm_getLocation_0((this))) _ANDALSO (jexc = 0)) THEN
             l_x = ji((BasicHud_1__uget_bufferZone((this)) + 2))
             l_y = ji((ji((l_height - l_maxHeight)) - BasicHud_1__uget_bufferZone((this))))
             l_anchor = (Graphics__sget_BOTTOM AND Graphics__sget_LEFT)
-        ELSEIF (jgetf_BOTTOMRIGHT((l_basicHudFactory)) = jm_getLocation_0((this))) THEN
+        ELSEIF (jexc <> 0) THEN
+            BasicHud_1__m_getHudGraphicsPositionWH_4__pIIII = 0
+            EXIT FUNCTION
+        ELSEIF ((jgetf_BOTTOMRIGHT((l_basicHudFactory)) = jm_getLocation_0((this))) _ANDALSO (jexc = 0)) THEN
             l_x = ji((l_width - l_maxWidth))
             l_y = ji((ji((l_height - l_maxHeight)) - BasicHud_1__uget_bufferZone((this))))
             l_anchor = (Graphics__sget_BOTTOM AND Graphics__sget_RIGHT)
-        ELSEIF (jgetf_TOPLEFT((l_basicHudFactory)) = jm_getLocation_0((this))) THEN
+        ELSEIF (jexc <> 0) THEN
+            BasicHud_1__m_getHudGraphicsPositionWH_4__pIIII = 0
+            EXIT FUNCTION
+        ELSEIF ((jgetf_TOPLEFT((l_basicHudFactory)) = jm_getLocation_0((this))) _ANDALSO (jexc = 0)) THEN
             l_x = ji((BasicHud_1__uget_bufferZone((this)) + 2))
             l_y = ji((BasicHud_1__uget_bufferZone((this)) + 5))
             l_anchor = Anchor__sget_TOP_LEFT
-        ELSEIF (jgetf_TOPRIGHT((l_basicHudFactory)) = jm_getLocation_0((this))) THEN
+        ELSEIF (jexc <> 0) THEN
+            BasicHud_1__m_getHudGraphicsPositionWH_4__pIIII = 0
+            EXIT FUNCTION
+        ELSEIF ((jgetf_TOPRIGHT((l_basicHudFactory)) = jm_getLocation_0((this))) _ANDALSO (jexc = 0)) THEN
             l_x = ji((l_width - l_maxWidth))
             l_y = ji((BasicHud_1__uget_bufferZone((this)) + 5))
             l_anchor = (Graphics__sget_TOP AND Graphics__sget_RIGHT)
-        ELSEIF (jgetf_TOPCENTER((l_basicHudFactory)) = jm_getLocation_0((this))) THEN
+        ELSEIF (jexc <> 0) THEN
+            BasicHud_1__m_getHudGraphicsPositionWH_4__pIIII = 0
+            EXIT FUNCTION
+        ELSEIF ((jgetf_TOPCENTER((l_basicHudFactory)) = jm_getLocation_0((this))) _ANDALSO (jexc = 0)) THEN
             l_x = (jidiv((ji((l_width - l_maxWidth))), 2))
             l_y = ji((BasicHud_1__uget_bufferZone((this)) + 5))
             l_anchor = (Graphics__sget_TOP AND Graphics__sget_HCENTER)
-        ELSEIF (jgetf_BOTTOMCENTER((l_basicHudFactory)) = jm_getLocation_0((this))) THEN
+        ELSEIF (jexc <> 0) THEN
+            BasicHud_1__m_getHudGraphicsPositionWH_4__pIIII = 0
+            EXIT FUNCTION
+        ELSEIF ((jgetf_BOTTOMCENTER((l_basicHudFactory)) = jm_getLocation_0((this))) _ANDALSO (jexc = 0)) THEN
             l_x = (jidiv((ji((l_width - l_maxWidth))), 2))
             l_y = ji((ji((l_height - l_maxHeight)) - BasicHud_1__uget_bufferZone((this))))
             l_anchor = (Graphics__sget_BOTTOM AND Graphics__sget_HCENTER)
-        ELSEIF (jgetf_ABSOLUTE((l_basicHudFactory)) = jm_getLocation_0((this))) THEN
+        ELSEIF (jexc <> 0) THEN
+            BasicHud_1__m_getHudGraphicsPositionWH_4__pIIII = 0
+            EXIT FUNCTION
+        ELSEIF ((jgetf_ABSOLUTE((l_basicHudFactory)) = jm_getLocation_0((this))) _ANDALSO (jexc = 0)) THEN
             l_x = l_maxHeight
             l_y = l_maxWidth
             l_anchor = 0
+        ELSEIF (jexc <> 0) THEN
+            BasicHud_1__m_getHudGraphicsPositionWH_4__pIIII = 0
+            EXIT FUNCTION
         END IF
         BasicHud_1__m_getHudGraphicsPositionWH_4__pIIII = HudGraphicsPosition__new_2(jm_getPoint_2__hII((this), (l_x), (l_y)), (l_anchor))
         EXIT FUNCTION

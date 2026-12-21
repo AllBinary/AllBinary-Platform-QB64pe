@@ -51,12 +51,15 @@ FUNCTION PickupBehavior__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION PickupBehavior__s_getNullInstance_0&&
     jdis = PickupBehavior__clinit
-        IF (PickupBehavior__sget_NULL_PICKUP_BEHAVIOR = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+        IF ((PickupBehavior__sget_NULL_PICKUP_BEHAVIOR = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             jdis = PickupBehavior__sset_NULL_PICKUP_BEHAVIOR(PickupBehavior__new_2(CollidableCompositeLayer__s_getNullInstance_0, 0))
             IF (jexc <> 0) THEN
                 PickupBehavior__s_getNullInstance_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            PickupBehavior__s_getNullInstance_0 = 0
+            EXIT FUNCTION
         END IF
         PickupBehavior__s_getNullInstance_0 = PickupBehavior__sget_NULL_PICKUP_BEHAVIOR
         EXIT FUNCTION
@@ -99,11 +102,13 @@ FUNCTION PickupBehavior__m_doPickup_1__pO__xPickupProcessorInterface&& (this AS 
     l_pickupProcessorInterface = p_pickupProcessorInterface
         DO
             l_healthInterfaceCompositeInterface = PickupBehavior__uget_ownerLayerInterface((this))
-            IF (jm_isAlive_0(jm_getHealthInterface_0((l_healthInterfaceCompositeInterface))) <> 0) THEN
+            IF ((jm_isAlive_0(jm_getHealthInterface_0((l_healthInterfaceCompositeInterface))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_process_1__hO((l_pickupProcessorInterface), PickupBehavior__uget_ownerLayerInterface((this)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EXIT DO
         LOOP
@@ -151,18 +156,24 @@ FUNCTION PickupBehavior__m_doPickupLayer_1__pO__xPickedUpLayerInterface&& (this 
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF ((((l_pickedUpLayerType = jgetf_BEAM((l_pickedUpLayerTypeFactory))) _ORELSE (l_pickedUpLayerType = jgetf_MINE((l_pickedUpLayerTypeFactory)))) _ORELSE (l_pickedUpLayerType = jgetf_PROJECTILE((l_pickedUpLayerTypeFactory)))) _ORELSE (l_pickedUpLayerType = jgetf_ENHANCEMENT((l_pickedUpLayerTypeFactory)))) THEN
+            IF (((((l_pickedUpLayerType = jgetf_BEAM((l_pickedUpLayerTypeFactory))) _ORELSE (l_pickedUpLayerType = jgetf_MINE((l_pickedUpLayerTypeFactory)))) _ORELSE (l_pickedUpLayerType = jgetf_PROJECTILE((l_pickedUpLayerTypeFactory)))) _ORELSE (l_pickedUpLayerType = jgetf_ENHANCEMENT((l_pickedUpLayerTypeFactory)))) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_add_1__hO__xCountedPickedUpLayerInterfaceFactoryInterface((this), (l_pickedUpLayerInterfaceFactoryInterface))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-            ELSEIF (jm_getPickedUpLayerType_0((l_pickedUpLayerInterfaceFactoryInterface)) = jgetf_PART((l_pickedUpLayerTypeFactory))) THEN
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
+            ELSEIF ((jm_getPickedUpLayerType_0((l_pickedUpLayerInterfaceFactoryInterface)) = jgetf_PART((l_pickedUpLayerTypeFactory))) _ANDALSO (jexc = 0)) THEN
                 l_collidableDestroyableDamageableLayer = PickupBehavior__uget_ownerLayerInterface((this))
                 jdis = jm_addPart_1__hO__xPickedUpLayerInterfaceFactoryInterface((l_collidableDestroyableDamageableLayer), (l_pickedUpLayerInterfaceFactoryInterface))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-            ELSEIF (l_pickedUpLayerType = jgetf_NONE((l_pickedUpLayerTypeFactory))) THEN
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
+            ELSEIF ((l_pickedUpLayerType = jgetf_NONE((l_pickedUpLayerTypeFactory))) _ANDALSO (jexc = 0)) THEN
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 l_pickupProcessorInterface = l_pickedUpLayerInterfaceFactoryInterface
                 jdis = jm_doPickup_1__hO__xPickupProcessorInterface((this), (l_pickupProcessorInterface))
@@ -254,6 +265,10 @@ FUNCTION PickupBehavior__m_getFirstAvailableCountedLayerInterfaceFactory_1__pA__
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_partInterfaceArray))
+        IF (jexc <> 0) THEN
+            PickupBehavior__m_getFirstAvailableCountedLayerInterfaceFactory_1__pA__xPickedUpLayerTypeA = 0
+            EXIT FUNCTION
+        END IF
         l_nextCountedLayerInterfaceFactory = 0
         l_countedPickedUpLayerInterfaceFactory = 0
         
@@ -280,14 +295,18 @@ FUNCTION PickupBehavior__m_getFirstAvailableCountedLayerInterfaceFactory_1__pA__
                 jfirst_N74796 = -1
                 DO
                     jfirst_N74796 = 0
-                    IF (NOT (jr_predec(l_index2) >= 0)) THEN
+                    IF ((jexc <> 0) _ORELSE (NOT (jr_predec(l_index2) >= 0) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
-                IF (jm_getPickedUpLayerType_0((l_countedPickedUpLayerInterfaceFactory)) = jr_aget((l_pickedUpLayerTypeArray), (l_index2))) THEN
-                    IF (jm_getTotal_0((l_nextCountedLayerInterfaceFactory)) > 0) THEN
+                IF ((jm_getPickedUpLayerType_0((l_countedPickedUpLayerInterfaceFactory)) = jr_aget((l_pickedUpLayerTypeArray), (l_index2))) _ANDALSO (jexc = 0)) THEN
+                    IF ((jm_getTotal_0((l_nextCountedLayerInterfaceFactory)) > 0) _ANDALSO (jexc = 0)) THEN
                         PickupBehavior__m_getFirstAvailableCountedLayerInterfaceFactory_1__pA__xPickedUpLayerTypeA = l_nextCountedLayerInterfaceFactory
                         EXIT FUNCTION
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
@@ -321,6 +340,10 @@ FUNCTION PickupBehavior__m_getCountedLayerInterfaceFactoryForSlot_1__pI&& (this 
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_partInterfaceArray))
+        IF (jexc <> 0) THEN
+            PickupBehavior__m_getCountedLayerInterfaceFactoryForSlot_1__pI = 0
+            EXIT FUNCTION
+        END IF
         l_nextCountedLayerInterfaceFactory = 0
         
             l_index = PickupBehavior__uget_countedIndex((this))
@@ -337,13 +360,15 @@ FUNCTION PickupBehavior__m_getCountedLayerInterfaceFactoryForSlot_1__pI&& (this 
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_getTotal_0((l_nextCountedLayerInterfaceFactory)) > 0) THEN
+            IF ((jm_getTotal_0((l_nextCountedLayerInterfaceFactory)) > 0) _ANDALSO (jexc = 0)) THEN
                 IF (l_currentSlot = l_slotIndex) THEN
                     PickupBehavior__m_getCountedLayerInterfaceFactoryForSlot_1__pI = l_nextCountedLayerInterfaceFactory
                     EXIT FUNCTION
                 ELSE
                     l_currentSlot = ji((l_currentSlot + 1))
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN

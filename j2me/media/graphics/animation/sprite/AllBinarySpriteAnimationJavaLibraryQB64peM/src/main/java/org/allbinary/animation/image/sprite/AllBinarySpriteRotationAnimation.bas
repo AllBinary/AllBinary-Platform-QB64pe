@@ -43,7 +43,7 @@ FUNCTION AllBinarySpriteRotationAnimation__init_3&& (this AS _INTEGER64, p_sprit
             EXIT FUNCTION
         END IF
         jdis = AllBinarySpriteRotationAnimation__initFields((this))
-        jdis = jm_adjustAngle_1__hU(AllBinarySpriteRotationAnimation__uget_angleInfo((this)), jm_getFrame_0(AllBinarySpriteRotationAnimation__uget_sprite((this))))
+        jdis = jm_adjustAngle_1__hI(AllBinarySpriteRotationAnimation__uget_angleInfo((this)), jm_getFrame_0(AllBinarySpriteRotationAnimation__uget_sprite((this))))
         IF (jexc <> 0) THEN
             AllBinarySpriteRotationAnimation__init_3 = 0
             EXIT FUNCTION
@@ -69,7 +69,7 @@ FUNCTION AllBinarySpriteRotationAnimation__m_nextRotation_0&& (this AS _INTEGER6
             AllBinarySpriteRotationAnimation__m_nextRotation_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_adjustAngle_1__hU(AllBinarySpriteRotationAnimation__uget_angleInfo((this)), jm_getFrame_0(AllBinarySpriteRotationAnimation__uget_sprite((this))))
+        jdis = jm_adjustAngle_1__hI(AllBinarySpriteRotationAnimation__uget_angleInfo((this)), jm_getFrame_0(AllBinarySpriteRotationAnimation__uget_sprite((this))))
         IF (jexc <> 0) THEN
             AllBinarySpriteRotationAnimation__m_nextRotation_0 = 0
             EXIT FUNCTION
@@ -83,7 +83,7 @@ FUNCTION AllBinarySpriteRotationAnimation__m_previousRotation_0&& (this AS _INTE
             AllBinarySpriteRotationAnimation__m_previousRotation_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_adjustAngle_1__hU(AllBinarySpriteRotationAnimation__uget_angleInfo((this)), jm_getFrame_0(AllBinarySpriteRotationAnimation__uget_sprite((this))))
+        jdis = jm_adjustAngle_1__hI(AllBinarySpriteRotationAnimation__uget_angleInfo((this)), jm_getFrame_0(AllBinarySpriteRotationAnimation__uget_sprite((this))))
         IF (jexc <> 0) THEN
             AllBinarySpriteRotationAnimation__m_previousRotation_0 = 0
             EXIT FUNCTION

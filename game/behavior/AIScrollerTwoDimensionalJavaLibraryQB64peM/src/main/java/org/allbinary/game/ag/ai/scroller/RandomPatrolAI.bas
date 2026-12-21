@@ -86,7 +86,7 @@ FUNCTION RandomPatrolAI__m_processAI_1__pO__xAllBinaryLayerManager&& (this AS _I
             RandomPatrolAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
-        jdis = BasePatrolAI__m_processKeyAI_1__hU((this), RandomPatrolAI__uget_keyDirection((this)))
+        jdis = BasePatrolAI__m_processKeyAI_1__hI((this), RandomPatrolAI__uget_keyDirection((this)))
         IF (jexc <> 0) THEN
             RandomPatrolAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION

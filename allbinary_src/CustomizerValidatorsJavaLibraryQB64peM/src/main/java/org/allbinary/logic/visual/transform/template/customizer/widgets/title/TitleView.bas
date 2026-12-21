@@ -103,15 +103,21 @@ FUNCTION TitleView__init_1&& (this AS _INTEGER64, p_node AS _INTEGER64)
             TitleView__init_1 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, TitleView__uget_title((this))) <> 0) THEN
+        IF ((jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, TitleView__uget_title((this))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = TitleView__uset_title((this), TitleView__sget_NAME)
+        ELSEIF (jexc <> 0) THEN
+            TitleView__init_1 = 0
+            EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_putF_3__hSOS(TitleView__uget_logUtil((this)), jr_concat(jr_str("Title: "), jr_strOf(jm_getTitle_0((this)))), (this), jr_str("Consructor()"))
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
+            jdis = jm_putF_3__hSOS(TitleView__uget_logUtil((this)), jr_concat(jr_str("Title: "), jm_getTitle_0((this))), (this), jr_str("Consructor()"))
             IF (jexc <> 0) THEN
                 TitleView__init_1 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            TitleView__init_1 = 0
+            EXIT FUNCTION
         END IF
     TitleView__init_1 = 0
     EXIT FUNCTION
@@ -137,12 +143,15 @@ FUNCTION TitleView__init_b_1&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = TitleView__initFields((this))
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(TitleView__uget_logUtil((this)), jr_concat(jr_str("HashMap: "), jm_toString_0((l_hashMap))), (this), jgetf_CONSTRUCTOR(TitleView__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
                 TitleView__init_b_1 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            TitleView__init_b_1 = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_getFormData_1__hO__xHashMap((this), (l_hashMap))
         IF (jexc <> 0) THEN
@@ -178,8 +187,11 @@ FUNCTION TitleView__m_getFormData_1__pO__xHashMap&& (this AS _INTEGER64, p_hashM
             TitleView__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, TitleView__uget_title((this))) <> 0) THEN
+        IF ((jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, TitleView__uget_title((this))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = TitleView__uset_title((this), TitleView__sget_NAME)
+        ELSEIF (jexc <> 0) THEN
+            TitleView__m_getFormData_1__pO__xHashMap = 0
+            EXIT FUNCTION
         END IF
     TitleView__m_getFormData_1__pO__xHashMap = 0
     EXIT FUNCTION
@@ -191,7 +203,7 @@ FUNCTION TitleView__m_toHashMap_0&& (this AS _INTEGER64)
             TitleView__m_toHashMap_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hSO((l_hashMap), jgetf_TEXT(TitleData__s_getInstance_0), jm_getTitle_0((this)))
+        jdis = jm_put_2__hSS((l_hashMap), jgetf_TEXT(TitleData__s_getInstance_0), jm_getTitle_0((this)))
         IF (jexc <> 0) THEN
             TitleView__m_toHashMap_0 = 0
             EXIT FUNCTION
@@ -210,12 +222,15 @@ FUNCTION TitleView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_docume
             TitleView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(TitleView__uget_logUtil((this)), jr_concat(jr_str("TitleView HashMap: "), jm_toString_0((l_hashMap))), (this), jr_str("toXmlNode()"))
             IF (jexc <> 0) THEN
                 TitleView__m_toXmlNode_1__pO__xDocument = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            TitleView__m_toXmlNode_1__pO__xDocument = 0
+            EXIT FUNCTION
         END IF
         TitleView__m_toXmlNode_1__pO__xDocument = ModDomHelper__s_createNameValueNodes_3__hOSO__xDocument_String_HashMap((l_document), jgetf_NAME(TitleData__s_getInstance_0), (l_hashMap))
         EXIT FUNCTION

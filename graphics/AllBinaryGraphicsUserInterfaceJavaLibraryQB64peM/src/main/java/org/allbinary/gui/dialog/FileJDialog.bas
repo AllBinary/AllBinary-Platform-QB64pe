@@ -170,21 +170,30 @@ FUNCTION FileJDialog__m_jFileChooser1ActionPerformed_1__pO__xActionEvent&& (this
             FileJDialog__m_jFileChooser1ActionPerformed_1__pO__xActionEvent = 0
             EXIT FUNCTION
         END IF
-        IF (jm_getActionCommand_0((l_evt)) = jgetf_CANCEL_SELECTION(jm_getJFileChooser1_0((this)))) THEN
+        IF ((jm_getActionCommand_0((l_evt)) = jgetf_CANCEL_SELECTION(jm_getJFileChooser1_0((this)))) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setVisible_1__hZ((this), 0)
             IF (jexc <> 0) THEN
                 FileJDialog__m_jFileChooser1ActionPerformed_1__pO__xActionEvent = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            FileJDialog__m_jFileChooser1ActionPerformed_1__pO__xActionEvent = 0
+            EXIT FUNCTION
         END IF
-        IF (jm_getActionCommand_0((l_evt)) = jgetf_APPROVE_SELECTION(jm_getJFileChooser1_0((this)))) THEN
-            IF ((l_files <> 0) _ANDALSO (jr_alen((l_files)) > 0)) THEN
+        IF ((jm_getActionCommand_0((l_evt)) = jgetf_APPROVE_SELECTION(jm_getJFileChooser1_0((this)))) _ANDALSO (jexc = 0)) THEN
+            IF (((l_files <> 0) _ANDALSO (jr_alen((l_files)) > 0)) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_onFiles_1__hA__xFileA(FileJDialog__uget_finishedListenerInterface((this)), (l_files))
                 IF (jexc <> 0) THEN
                     FileJDialog__m_jFileChooser1ActionPerformed_1__pO__xActionEvent = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                FileJDialog__m_jFileChooser1ActionPerformed_1__pO__xActionEvent = 0
+                EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            FileJDialog__m_jFileChooser1ActionPerformed_1__pO__xActionEvent = 0
+            EXIT FUNCTION
         END IF
     FileJDialog__m_jFileChooser1ActionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION

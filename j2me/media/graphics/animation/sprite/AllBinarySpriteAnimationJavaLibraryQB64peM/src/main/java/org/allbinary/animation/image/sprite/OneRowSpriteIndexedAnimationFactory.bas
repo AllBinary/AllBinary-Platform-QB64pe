@@ -154,7 +154,15 @@ FUNCTION OneRowSpriteIndexedAnimationFactory__m_init_2__pII&& (this AS _INTEGER6
     l_dx = p_dx
     l_dy = p_dy
         jdis = jsetf_dx(OneRowSpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor((this)), (l_dx))
+        IF (jexc <> 0) THEN
+            OneRowSpriteIndexedAnimationFactory__m_init_2__pII = 0
+            EXIT FUNCTION
+        END IF
         jdis = jsetf_dy(OneRowSpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor((this)), (l_dy))
+        IF (jexc <> 0) THEN
+            OneRowSpriteIndexedAnimationFactory__m_init_2__pII = 0
+            EXIT FUNCTION
+        END IF
     OneRowSpriteIndexedAnimationFactory__m_init_2__pII = 0
     EXIT FUNCTION
 END FUNCTION
@@ -167,6 +175,10 @@ FUNCTION OneRowSpriteIndexedAnimationFactory__m_initW_1__pI&& (this AS _INTEGER6
             EXIT FUNCTION
         END IF
         jdis = jsetf_dx(OneRowSpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor((this)), ji((jgetf_dx(OneRowSpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor((this))) + ji((0 - (jishr(jgetf_width(OneRowSpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor((this))), 2)))))))
+        IF (jexc <> 0) THEN
+            OneRowSpriteIndexedAnimationFactory__m_initW_1__pI = 0
+            EXIT FUNCTION
+        END IF
     OneRowSpriteIndexedAnimationFactory__m_initW_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -179,8 +191,11 @@ FUNCTION OneRowSpriteIndexedAnimationFactory__m_getInstance_1__pI&& (this AS _IN
             OneRowSpriteIndexedAnimationFactory__m_getInstance_1__pI = 0
             EXIT FUNCTION
         END IF
-        IF ((jgetf_dx(OneRowSpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor((this))) <> 0) _ORELSE (jgetf_dy(OneRowSpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor((this))) <> 0)) THEN
+        IF (((jgetf_dx(OneRowSpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor((this))) <> 0) _ORELSE (jgetf_dy(OneRowSpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor((this))) <> 0)) _ANDALSO (jexc = 0)) THEN
             OneRowSpriteIndexedAnimationFactory__m_getInstance_1__pI = AdjustedSpriteIndexedAnimation__new_6((l_sprite), jm_getImage_0((this)), jgetf_ZERO_ARRAY(BasicColorUtil__s_getInstance_0), jgetf_dx(OneRowSpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor((this))), jgetf_dy(OneRowSpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor((this))), jm_getOrCreateInstance_0(OneRowSpriteIndexedAnimationFactory__uget_animationBehaviorFactory((this))))
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            OneRowSpriteIndexedAnimationFactory__m_getInstance_1__pI = 0
             EXIT FUNCTION
         ELSE
             OneRowSpriteIndexedAnimationFactory__m_getInstance_1__pI = SpriteIndexedAnimation__new_4((l_sprite), jm_getImage_0((this)), jgetf_ZERO_ARRAY(BasicColorUtil__s_getInstance_0), jm_getOrCreateInstance_0(OneRowSpriteIndexedAnimationFactory__uget_animationBehaviorFactory((this))))

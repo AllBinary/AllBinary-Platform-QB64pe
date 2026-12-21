@@ -31,12 +31,15 @@ FUNCTION ABCustomItem__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION ABCustomItem__s_getNullInstance_0&&
     jdis = ABCustomItem__clinit
-        IF (ABCustomItem__sget_NULL_CUSTOM_ITEM = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+        IF ((ABCustomItem__sget_NULL_CUSTOM_ITEM = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             jdis = ABCustomItem__sset_NULL_CUSTOM_ITEM(ABCustomItem__new_3(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0), jgetf_BLACK(BasicColorFactory__s_getInstance_0), jgetf_WHITE(BasicColorFactory__s_getInstance_0)))
             IF (jexc <> 0) THEN
                 ABCustomItem__s_getNullInstance_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ABCustomItem__s_getNullInstance_0 = 0
+            EXIT FUNCTION
         END IF
         ABCustomItem__s_getNullInstance_0 = ABCustomItem__sget_NULL_CUSTOM_ITEM
         EXIT FUNCTION

@@ -91,7 +91,7 @@ FUNCTION CategoryComponent__m_toXmlDoc_0&& (this AS _INTEGER64)
             CategoryComponent__m_toXmlDoc_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hU((l_document), jm_toXmlNode_1__hO__xDocument(CategoryView__new_1(jm_getCategoryInterface_0((this))), (l_document)))
+        jdis = jm_appendChild_1__hU__xNode((l_document), jm_toXmlNode_1__hO__xDocument(CategoryView__new_1(jm_getCategoryInterface_0((this))), (l_document)))
         IF (jexc <> 0) THEN
             CategoryComponent__m_toXmlDoc_0 = 0
             EXIT FUNCTION

@@ -61,14 +61,14 @@ END FUNCTION
 FUNCTION SimultaneousCompoundRotationAnimation__m_setFrame_1__pI&& (this AS _INTEGER64, p_frameIndex AS _INTEGER64)
     DIM l_frameIndex AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N69077 AS _INTEGER64
+    DIM jfirst_N69139 AS _INTEGER64
     l_frameIndex = p_frameIndex
         
             l_index = jr_alen(SimultaneousCompoundRotationAnimation__uget_animationInterfaceArray((this)))
-            jfirst_N69077 = -1
+            jfirst_N69139 = -1
             DO
-                jfirst_N69077 = 0
-                IF (NOT (jr_predec(l_index) >= 0)) THEN
+                jfirst_N69139 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (jr_predec(l_index) >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jm_setFrame_1__hI(jr_aget(SimultaneousCompoundRotationAnimation__uget_animationInterfaceArray((this)), (l_index)), (l_frameIndex))
@@ -103,13 +103,13 @@ FUNCTION SimultaneousCompoundRotationAnimation__m_getSize_0&& (this AS _INTEGER6
 END FUNCTION
 FUNCTION SimultaneousCompoundRotationAnimation__m_previousFrame_0&& (this AS _INTEGER64)
     DIM l_index AS _INTEGER64
-    DIM jfirst_N69471 AS _INTEGER64
+    DIM jfirst_N69533 AS _INTEGER64
         
             l_index = jr_alen(SimultaneousCompoundRotationAnimation__uget_animationInterfaceArray((this)))
-            jfirst_N69471 = -1
+            jfirst_N69533 = -1
             DO
-                jfirst_N69471 = 0
-                IF (NOT (jr_predec(l_index) >= 0)) THEN
+                jfirst_N69533 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (jr_predec(l_index) >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jm_previousFrame_0(jr_aget(SimultaneousCompoundRotationAnimation__uget_animationInterfaceArray((this)), (l_index)))
@@ -126,13 +126,13 @@ FUNCTION SimultaneousCompoundRotationAnimation__m_previousFrame_0&& (this AS _IN
 END FUNCTION
 FUNCTION SimultaneousCompoundRotationAnimation__m_nextFrame_0&& (this AS _INTEGER64)
     DIM l_index AS _INTEGER64
-    DIM jfirst_N69616 AS _INTEGER64
+    DIM jfirst_N69678 AS _INTEGER64
         
             l_index = jr_alen(SimultaneousCompoundRotationAnimation__uget_animationInterfaceArray((this)))
-            jfirst_N69616 = -1
+            jfirst_N69678 = -1
             DO
-                jfirst_N69616 = 0
-                IF (NOT (jr_predec(l_index) >= 0)) THEN
+                jfirst_N69678 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (jr_predec(l_index) >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jm_nextFrame_0(jr_aget(SimultaneousCompoundRotationAnimation__uget_animationInterfaceArray((this)), (l_index)))
@@ -149,13 +149,13 @@ FUNCTION SimultaneousCompoundRotationAnimation__m_nextFrame_0&& (this AS _INTEGE
 END FUNCTION
 FUNCTION SimultaneousCompoundRotationAnimation__m_previousRotation_0&& (this AS _INTEGER64)
     DIM l_index AS _INTEGER64
-    DIM jfirst_N69772 AS _INTEGER64
+    DIM jfirst_N69834 AS _INTEGER64
         
             l_index = jr_alen(SimultaneousCompoundRotationAnimation__uget_animationInterfaceArray((this)))
-            jfirst_N69772 = -1
+            jfirst_N69834 = -1
             DO
-                jfirst_N69772 = 0
-                IF (NOT (jr_predec(l_index) >= 0)) THEN
+                jfirst_N69834 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (jr_predec(l_index) >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jm_previousRotation_0(jr_aget(SimultaneousCompoundRotationAnimation__uget_animationInterfaceArray((this)), (l_index)))
@@ -172,13 +172,13 @@ FUNCTION SimultaneousCompoundRotationAnimation__m_previousRotation_0&& (this AS 
 END FUNCTION
 FUNCTION SimultaneousCompoundRotationAnimation__m_nextRotation_0&& (this AS _INTEGER64)
     DIM l_index AS _INTEGER64
-    DIM jfirst_N69917 AS _INTEGER64
+    DIM jfirst_N69979 AS _INTEGER64
         
             l_index = jr_alen(SimultaneousCompoundRotationAnimation__uget_animationInterfaceArray((this)))
-            jfirst_N69917 = -1
+            jfirst_N69979 = -1
             DO
-                jfirst_N69917 = 0
-                IF (NOT (jr_predec(l_index) >= 0)) THEN
+                jfirst_N69979 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (jr_predec(l_index) >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jm_nextRotation_0(jr_aget(SimultaneousCompoundRotationAnimation__uget_animationInterfaceArray((this)), (l_index)))
@@ -210,16 +210,16 @@ FUNCTION SimultaneousCompoundRotationAnimation__m_paintXY_3__pOII__xGraphics_int
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N70184 AS _INTEGER64
+    DIM jfirst_N70246 AS _INTEGER64
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
         
             l_index = jr_alen(SimultaneousCompoundRotationAnimation__uget_animationInterfaceArray((this)))
-            jfirst_N70184 = -1
+            jfirst_N70246 = -1
             DO
-                jfirst_N70184 = 0
-                IF (NOT (jr_predec(l_index) >= 0)) THEN
+                jfirst_N70246 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (jr_predec(l_index) >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jm_paintXY_3__hOII__xGraphics_int_int(jr_aget(SimultaneousCompoundRotationAnimation__uget_animationInterfaceArray((this)), (l_index)), (l_graphics), (l_x), (l_y))
@@ -240,17 +240,17 @@ FUNCTION SimultaneousCompoundRotationAnimation__m_paintThreedXYZ_4__pOIII__xGrap
     DIM l_y AS _INTEGER64
     DIM l_z AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N70423 AS _INTEGER64
+    DIM jfirst_N70485 AS _INTEGER64
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
     l_z = p_z
         
             l_index = jr_alen(SimultaneousCompoundRotationAnimation__uget_animationInterfaceArray((this)))
-            jfirst_N70423 = -1
+            jfirst_N70485 = -1
             DO
-                jfirst_N70423 = 0
-                IF (NOT (jr_predec(l_index) >= 0)) THEN
+                jfirst_N70485 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (jr_predec(l_index) >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jm_paintThreedXYZ_4__hOIII__xGraphics_int_int_int(jr_aget(SimultaneousCompoundRotationAnimation__uget_animationInterfaceArray((this)), (l_index)), (l_graphics), (l_x), (l_y), (l_z))
@@ -268,14 +268,14 @@ END FUNCTION
 FUNCTION SimultaneousCompoundRotationAnimation__m_setFrameByDirection_1__pO__xDirection&& (this AS _INTEGER64, p_direction AS _INTEGER64)
     DIM l_direction AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N70690 AS _INTEGER64
+    DIM jfirst_N70752 AS _INTEGER64
     l_direction = p_direction
         
             l_index = jr_alen(SimultaneousCompoundRotationAnimation__uget_animationInterfaceArray((this)))
-            jfirst_N70690 = -1
+            jfirst_N70752 = -1
             DO
-                jfirst_N70690 = 0
-                IF (NOT (jr_predec(l_index) >= 0)) THEN
+                jfirst_N70752 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (jr_predec(l_index) >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jm_setFrameByDirection_1__hO__xDirection(jr_aget(SimultaneousCompoundRotationAnimation__uget_animationInterfaceArray((this)), (l_index)), (l_direction))
@@ -293,14 +293,14 @@ END FUNCTION
 FUNCTION SimultaneousCompoundRotationAnimation__m_setFrameToAngle_1__pO__xAngle&& (this AS _INTEGER64, p_angle AS _INTEGER64)
     DIM l_angle AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N70873 AS _INTEGER64
+    DIM jfirst_N70935 AS _INTEGER64
     l_angle = p_angle
         
             l_index = jr_alen(SimultaneousCompoundRotationAnimation__uget_animationInterfaceArray((this)))
-            jfirst_N70873 = -1
+            jfirst_N70935 = -1
             DO
-                jfirst_N70873 = 0
-                IF (NOT (jr_predec(l_index) >= 0)) THEN
+                jfirst_N70935 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (jr_predec(l_index) >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jm_setFrameToAngle_1__hO__xAngle(jr_aget(SimultaneousCompoundRotationAnimation__uget_animationInterfaceArray((this)), (l_index)), (l_angle))
@@ -329,14 +329,14 @@ END FUNCTION
 FUNCTION SimultaneousCompoundRotationAnimation__m_adjustFrame_1__pI&& (this AS _INTEGER64, p_angle AS _INTEGER64)
     DIM l_angle AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N71153 AS _INTEGER64
+    DIM jfirst_N71215 AS _INTEGER64
     l_angle = p_angle
         
             l_index = jr_alen(SimultaneousCompoundRotationAnimation__uget_animationInterfaceArray((this)))
-            jfirst_N71153 = -1
+            jfirst_N71215 = -1
             DO
-                jfirst_N71153 = 0
-                IF (NOT (jr_predec(l_index) >= 0)) THEN
+                jfirst_N71215 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (jr_predec(l_index) >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jm_adjustFrame_1__hI(jr_aget(SimultaneousCompoundRotationAnimation__uget_animationInterfaceArray((this)), (l_index)), (l_angle))
@@ -373,14 +373,14 @@ END FUNCTION
 FUNCTION SimultaneousCompoundRotationAnimation__m_set_1__pO__xGL&& (this AS _INTEGER64, p_gl AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N71547 AS _INTEGER64
+    DIM jfirst_N71609 AS _INTEGER64
     l_gl = p_gl
         
             l_index = jr_alen(SimultaneousCompoundRotationAnimation__uget_animationInterfaceArray((this)))
-            jfirst_N71547 = -1
+            jfirst_N71609 = -1
             DO
-                jfirst_N71547 = 0
-                IF (NOT (jr_predec(l_index) >= 0)) THEN
+                jfirst_N71609 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (jr_predec(l_index) >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jm_set_1__hO__xGL(jr_aget(SimultaneousCompoundRotationAnimation__uget_animationInterfaceArray((this)), (l_index)), (l_gl))

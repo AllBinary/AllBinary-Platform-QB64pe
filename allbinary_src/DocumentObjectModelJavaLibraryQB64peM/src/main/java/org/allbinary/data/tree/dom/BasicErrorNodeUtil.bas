@@ -65,7 +65,7 @@ FUNCTION BasicErrorNodeUtil__s_get_2__pOS&& (p_document AS _INTEGER64, p_errorTe
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), jgetf_TEXT(ErrorData__s_getInstance_0), (l_errorText)))
+            jdis = jm_appendChild_1__hU__xNode((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), jgetf_TEXT(ErrorData__s_getInstance_0), (l_errorText)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

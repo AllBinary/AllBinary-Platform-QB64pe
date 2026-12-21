@@ -99,6 +99,9 @@ FUNCTION AbPath__s_createAbPath_0&&
                 EXIT DO
             END IF
             AbPath__s_createAbPath_0 = AbPath__new_2((l_EMPTY_STRING), (l_EMPTY_STRING))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -135,26 +138,32 @@ FUNCTION AbPath__init_2&& (this AS _INTEGER64, p_aPath AS _INTEGER64, p_name AS 
             AbPath__init_2 = 0
             EXIT FUNCTION
         END IF
-        IF (jnot(jm_isEmpty_1__hS((l_stringValidationUtil), (l_aPath))) <> 0) THEN
+        IF ((jnot(jm_isEmpty_1__hS((l_stringValidationUtil), (l_aPath))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = AbPath__uset_schema((this), jm_getSchema_1__hS((this), (l_aPath)))
             IF (jexc <> 0) THEN
                 AbPath__init_2 = 0
                 EXIT FUNCTION
             END IF
             jdis = AbPath__uset_nameP((this), (l_name))
-            jdis = AbPath__uset_path((this), jm_adjustEnd_1__hS(AbPath__uget_abPathUtil((this)), jm_adjust_1__hO(AbPath__uget_abPathUtil((this)), jm_getPathFromPath_1__hS((this), (l_aPath)))))
+            jdis = AbPath__uset_path((this), jm_adjustEnd_1__hS(AbPath__uget_abPathUtil((this)), jm_adjust_1__hS(AbPath__uget_abPathUtil((this)), jm_getPathFromPath_1__hS((this), (l_aPath)))))
             IF (jexc <> 0) THEN
                 AbPath__init_2 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            AbPath__init_2 = 0
+            EXIT FUNCTION
         ELSE
             jdis = jm_init_0((this))
             IF (jexc <> 0) THEN
                 AbPath__init_2 = 0
                 EXIT FUNCTION
             END IF
-            IF (jnot(jm_isEmpty_1__hS((l_stringValidationUtil), (l_name))) <> 0) THEN
+            IF ((jnot(jm_isEmpty_1__hS((l_stringValidationUtil), (l_name))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = AbPath__uset_nameP((this), (l_name))
+            ELSEIF (jexc <> 0) THEN
+                AbPath__init_2 = 0
+                EXIT FUNCTION
             END IF
         END IF
     AbPath__init_2 = 0
@@ -221,12 +230,15 @@ FUNCTION AbPath__m_getPathFromPath_1__pS&& (this AS _INTEGER64, p_aPath AS _INTE
             EXIT FUNCTION
         END IF
         l_tempPath = l_aPath
-        IF (jnot(jm_hasSchema_0((this))) <> 0) THEN
+        IF ((jnot(jm_hasSchema_0((this))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_tempPath = jm_adjustStart_1__hS(AbPath__uget_abPathUtil((this)), (l_tempPath))
             IF (jexc <> 0) THEN
                 AbPath__m_getPathFromPath_1__pS = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            AbPath__m_getPathFromPath_1__pS = 0
+            EXIT FUNCTION
         ELSE
             l_beginIndex = jm_indexOf_1__hS((l_tempPath), jgetf_COLON(AbPath__uget_commonSeps((this))))
             IF (jexc <> 0) THEN
@@ -235,7 +247,7 @@ FUNCTION AbPath__m_getPathFromPath_1__pS&& (this AS _INTEGER64, p_aPath AS _INTE
             END IF
             IF (l_beginIndex >= 0) THEN
                 l_beginIndex = ji((l_beginIndex + 1))
-                DO WHILE ((jm_charAt_1__hI((l_tempPath), (l_beginIndex)) = jgetf_SEPARATORCHAR(AbPath__uget_abPathData((this)))) _ORELSE (jm_charAt_1__hI((l_tempPath), (l_beginIndex)) = jgetf_SEPARATORCHAR((l_filePathData))))
+                DO WHILE (((jm_charAt_1__hI((l_tempPath), (l_beginIndex)) = jgetf_SEPARATORCHAR(AbPath__uget_abPathData((this)))) _ORELSE (jm_charAt_1__hI((l_tempPath), (l_beginIndex)) = jgetf_SEPARATORCHAR((l_filePathData)))) _ANDALSO (jexc = 0))
                     l_beginIndex = ji((l_beginIndex + 1))
                     jdis = AbPath__uset_numberOfSeps((this), ji((AbPath__uget_numberOfSeps((this)) + 1)))
                     IF (AbPath__uget_numberOfSeps((this)) > 2) THEN
@@ -281,7 +293,7 @@ FUNCTION AbPath__m_toString_0&& (this AS _INTEGER64)
             AbPath__m_toString_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_hasSchema_0((this)) <> 0) THEN
+        IF ((jm_hasSchema_0((this)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_append_1__hS((l_stringBuffer), AbPath__uget_schema((this)))
             IF (jexc <> 0) THEN
                 AbPath__m_toString_0 = 0
@@ -292,8 +304,11 @@ FUNCTION AbPath__m_toString_0&& (this AS _INTEGER64)
                 AbPath__m_toString_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            AbPath__m_toString_0 = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_append_1((l_stringBuffer), jr_strOf(jm_getPath_0((this))))
+        jdis = jm_append_1__hS((l_stringBuffer), jm_getPath_0((this)))
         IF (jexc <> 0) THEN
             AbPath__m_toString_0 = 0
             EXIT FUNCTION
@@ -311,7 +326,7 @@ END FUNCTION
 FUNCTION AbPath__m_toFileSystemString_0&& (this AS _INTEGER64)
     DIM l_filePathData AS _INTEGER64
     DIM l_stringBuffer AS _INTEGER64
-        IF (jm_hasSchema_0((this)) <> 0) THEN
+        IF ((jm_hasSchema_0((this)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_filePathData = FilePathData__s_getInstance_0
             IF (jexc <> 0) THEN
                 AbPath__m_toFileSystemString_0 = 0
@@ -337,7 +352,7 @@ FUNCTION AbPath__m_toFileSystemString_0&& (this AS _INTEGER64)
                 AbPath__m_toFileSystemString_0 = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_append_1__hS((l_stringBuffer), FilePathUtil__s_adjust_1__hO(jm_getPath_0((this))))
+            jdis = jm_append_1__hS((l_stringBuffer), FilePathUtil__s_adjust_1__hS(jm_getPath_0((this))))
             IF (jexc <> 0) THEN
                 AbPath__m_toFileSystemString_0 = 0
                 EXIT FUNCTION
@@ -349,8 +364,11 @@ FUNCTION AbPath__m_toFileSystemString_0&& (this AS _INTEGER64)
             END IF
             AbPath__m_toFileSystemString_0 = jm_toString_0((l_stringBuffer))
             EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            AbPath__m_toFileSystemString_0 = 0
+            EXIT FUNCTION
         ELSE
-            AbPath__m_toFileSystemString_0 = jr_concat(FilePathUtil__s_adjust_1__hO(jm_getPath_0((this))), AbPath__uget_nameP((this)))
+            AbPath__m_toFileSystemString_0 = jr_concat(FilePathUtil__s_adjust_1__hS(jm_getPath_0((this))), AbPath__uget_nameP((this)))
             EXIT FUNCTION
         END IF
     AbPath__m_toFileSystemString_0 = 0

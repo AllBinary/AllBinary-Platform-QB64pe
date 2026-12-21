@@ -90,12 +90,15 @@ FUNCTION CategoryView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_doc
             CategoryView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(CategoryView__uget_logUtil((this)), jr_concat(jr_str("Number Of Children: "), jr_strOfLong(jm_size_0((l_childCategoryVector)))), (this), jr_str("toXmlNode"))
             IF (jexc <> 0) THEN
                 CategoryView__m_toXmlNode_1__pO__xDocument = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            CategoryView__m_toXmlNode_1__pO__xDocument = 0
+            EXIT FUNCTION
         END IF
         l_size = jm_size_0((l_childCategoryVector))
         IF (jexc <> 0) THEN
@@ -118,16 +121,20 @@ FUNCTION CategoryView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_doc
                 EXIT DO
             END IF
             l_categoryPropertiesInterface = 0
-            IF (InterfaceUtil__s_isImplemented_2__hSO__xString_Any(jr_str("CategoryPropertiesInterface"), (l_anyType)) <> 0) THEN
+            IF ((InterfaceUtil__s_isImplemented_2__hSO__xString_Any(jr_str("CategoryPropertiesInterface"), (l_anyType)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_categoryPropertiesInterface = l_anyType
-            ELSEIF (InterfaceUtil__s_isImplemented_2__hSO__xString_Any(jr_str("CategoryInterface"), (l_anyType)) <> 0) THEN
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
+            ELSEIF ((InterfaceUtil__s_isImplemented_2__hSO__xString_Any(jr_str("CategoryInterface"), (l_anyType)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_categoryInterface = l_anyType
                 l_categoryPropertiesInterface = jm_getProperties_0((l_categoryInterface))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
-                l_isImpl = InterfaceUtil__s_viewAll_2__hUS(jr_classNameOf((l_anyType)), jgetf_NEW_LINE(CommonSeps__s_getInstance_0))
+                l_isImpl = InterfaceUtil__s_viewAll_2__hUS__xClass_String(jr_classNameOf((l_anyType)), jgetf_NEW_LINE(CommonSeps__s_getInstance_0))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF

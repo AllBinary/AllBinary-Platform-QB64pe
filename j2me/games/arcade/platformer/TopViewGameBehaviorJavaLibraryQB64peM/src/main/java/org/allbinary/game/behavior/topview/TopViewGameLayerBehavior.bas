@@ -154,8 +154,11 @@ END FUNCTION
 FUNCTION TopViewGameLayerBehavior__m_inputFrames_1__pO__xVelocityProperties&& (this AS _INTEGER64, p_velocityProperties AS _INTEGER64)
     DIM l_velocityProperties AS _INTEGER64
     l_velocityProperties = p_velocityProperties
-        IF ((TopViewGameLayerBehavior__uget_gravityActionIndex((this)) > 0) _ANDALSO (jm_getUnscaled_0(jm_getVelocityYBasicDecimalP_0((l_velocityProperties))) > 0)) THEN
+        IF (((TopViewGameLayerBehavior__uget_gravityActionIndex((this)) > 0) _ANDALSO (jm_getUnscaled_0(jm_getVelocityYBasicDecimalP_0((l_velocityProperties))) > 0)) _ANDALSO (jexc = 0)) THEN
             jdis = TopViewGameLayerBehavior__uset_isJumpOver((this), 1)
+        ELSEIF (jexc <> 0) THEN
+            TopViewGameLayerBehavior__m_inputFrames_1__pO__xVelocityProperties = 0
+            EXIT FUNCTION
         END IF
     TopViewGameLayerBehavior__m_inputFrames_1__pO__xVelocityProperties = 0
     EXIT FUNCTION

@@ -65,7 +65,7 @@ FUNCTION BasePathFindingInfoFactory__m_init_3__pOOA__xBasicGeographicMap_PathFin
     l_pathFindingInfo = p_pathFindingInfo
     l_mapArray = p_mapArray
         ' local class RaceTrackGeographicMapCellPositionFactoryInitVisitor
-        jdis = jm_visit_1__hO__xRaceTrackGeographicMapCellPositionFactoryInitVisitor(jm_getGeographicMapCellPositionFactory_0((l_geographicMapInterface)), RaceTrackGeographicMapCellPositionFactoryInitVisitor__new_4((this), (l_geographicMapInterface), (l_pathFindingInfo), (l_mapArray)))
+        jdis = jm_visit_1__hO__xRaceTrackGeographicMapCellPositionFactoryInitVisitor(jm_getGeographicMapCellPositionFactory_0((l_geographicMapInterface)), RaceTrackGeographicMapCellPositionFactoryInitVisitor__new_5((this), (this), (l_geographicMapInterface), (l_pathFindingInfo), (l_mapArray)))
         IF (jexc <> 0) THEN
             BasePathFindingInfoFactory__m_init_3__pOOA__xBasicGeographicMap_PathFindingInfo_intAA = 0
             EXIT FUNCTION
@@ -113,7 +113,7 @@ FUNCTION BasePathFindingInfoFactory__m_getInstancePathFindingInfo_2__pOA__xBasic
     EXIT FUNCTION
 END FUNCTION
 ' jclass RaceTrackGeographicMapCellPositionFactoryInitVisitor extends Object implements GeographicMapCellPositionFactoryInitVisitorInterface
-' jfield RaceTrackGeographicMapCellPositionFactoryInitVisitor startLineId finishLineId pathFindingInfoFactory geographicMapInterface pathFindingInfo mapArray
+' jfield RaceTrackGeographicMapCellPositionFactoryInitVisitor jouter startLineId finishLineId pathFindingInfoFactory geographicMapInterface pathFindingInfo mapArray
 ' jouter RaceTrackGeographicMapCellPositionFactoryInitVisitor BasePathFindingInfoFactory
 DIM SHARED RaceTrackGeographicMapCellPositionFactoryInitVisitor__sinit AS _INTEGER64
 FUNCTION RaceTrackGeographicMapCellPositionFactoryInitVisitor__clinit&&
@@ -130,19 +130,20 @@ FUNCTION RaceTrackGeographicMapCellPositionFactoryInitVisitor__initFields&& (thi
     RaceTrackGeographicMapCellPositionFactoryInitVisitor__initFields = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RaceTrackGeographicMapCellPositionFactoryInitVisitor__init_4&& (this AS _INTEGER64, p_pathFindingInfoFactory AS _INTEGER64, p_geographicMapInterface AS _INTEGER64, p_pathFindingInfo AS _INTEGER64, p_mapArray AS _INTEGER64)
+FUNCTION RaceTrackGeographicMapCellPositionFactoryInitVisitor__init_5&& (this AS _INTEGER64, p_jouter AS _INTEGER64, p_pathFindingInfoFactory AS _INTEGER64, p_geographicMapInterface AS _INTEGER64, p_pathFindingInfo AS _INTEGER64, p_mapArray AS _INTEGER64)
     DIM l_pathFindingInfoFactory AS _INTEGER64
     DIM l_geographicMapInterface AS _INTEGER64
     DIM l_pathFindingInfo AS _INTEGER64
     DIM l_mapArray AS _INTEGER64
     DIM l_raceTrackGeographicMapCellTypeFactory AS _INTEGER64
+    jdis = RaceTrackGeographicMapCellPositionFactoryInitVisitor__uset_jouter((this), (p_jouter))
     l_pathFindingInfoFactory = p_pathFindingInfoFactory
     l_geographicMapInterface = p_geographicMapInterface
     l_pathFindingInfo = p_pathFindingInfo
     l_mapArray = p_mapArray
     jdis = Object__init_0((this))
     IF (jexc <> 0) THEN
-        RaceTrackGeographicMapCellPositionFactoryInitVisitor__init_4 = 0
+        RaceTrackGeographicMapCellPositionFactoryInitVisitor__init_5 = 0
         EXIT FUNCTION
     END IF
     jdis = RaceTrackGeographicMapCellPositionFactoryInitVisitor__initFields((this))
@@ -152,32 +153,32 @@ FUNCTION RaceTrackGeographicMapCellPositionFactoryInitVisitor__init_4&& (this AS
                 jdis = RaceTrackGeographicMapCellPositionFactoryInitVisitor__uset_mapArray((this), (l_mapArray))
                 l_raceTrackGeographicMapCellTypeFactory = jm_getGeographicMapCellTypeFactory_0((l_geographicMapInterface))
                 IF (jexc <> 0) THEN
-                    RaceTrackGeographicMapCellPositionFactoryInitVisitor__init_4 = 0
+                    RaceTrackGeographicMapCellPositionFactoryInitVisitor__init_5 = 0
                     EXIT FUNCTION
                 END IF
                 jdis = RaceTrackGeographicMapCellPositionFactoryInitVisitor__uset_startLineId((this), jm_getStartType_0((l_raceTrackGeographicMapCellTypeFactory)))
                 IF (jexc <> 0) THEN
-                    RaceTrackGeographicMapCellPositionFactoryInitVisitor__init_4 = 0
+                    RaceTrackGeographicMapCellPositionFactoryInitVisitor__init_5 = 0
                     EXIT FUNCTION
                 END IF
                 jdis = RaceTrackGeographicMapCellPositionFactoryInitVisitor__uset_finishLineId((this), jm_getEndType_0((l_raceTrackGeographicMapCellTypeFactory)))
                 IF (jexc <> 0) THEN
-                    RaceTrackGeographicMapCellPositionFactoryInitVisitor__init_4 = 0
+                    RaceTrackGeographicMapCellPositionFactoryInitVisitor__init_5 = 0
                     EXIT FUNCTION
                 END IF
-    RaceTrackGeographicMapCellPositionFactoryInitVisitor__init_4 = 0
+    RaceTrackGeographicMapCellPositionFactoryInitVisitor__init_5 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RaceTrackGeographicMapCellPositionFactoryInitVisitor__new_4&& (p_pathFindingInfoFactory AS _INTEGER64, p_geographicMapInterface AS _INTEGER64, p_pathFindingInfo AS _INTEGER64, p_mapArray AS _INTEGER64)
+FUNCTION RaceTrackGeographicMapCellPositionFactoryInitVisitor__new_5&& (p_jouter AS _INTEGER64, p_pathFindingInfoFactory AS _INTEGER64, p_geographicMapInterface AS _INTEGER64, p_pathFindingInfo AS _INTEGER64, p_mapArray AS _INTEGER64)
     DIM this AS _INTEGER64
     jdis = RaceTrackGeographicMapCellPositionFactoryInitVisitor__clinit
     this = jnew((jcid_RaceTrackGeographicMapCellPositionFactoryInitVisitor), (jsize_RaceTrackGeographicMapCellPositionFactoryInitVisitor))
-    jdis = RaceTrackGeographicMapCellPositionFactoryInitVisitor__init_4((this), (p_pathFindingInfoFactory), (p_geographicMapInterface), (p_pathFindingInfo), (p_mapArray))
+    jdis = RaceTrackGeographicMapCellPositionFactoryInitVisitor__init_5((this), (p_jouter), (p_pathFindingInfoFactory), (p_geographicMapInterface), (p_pathFindingInfo), (p_mapArray))
     IF (jexc <> 0) THEN
-        RaceTrackGeographicMapCellPositionFactoryInitVisitor__new_4 = 0
+        RaceTrackGeographicMapCellPositionFactoryInitVisitor__new_5 = 0
         EXIT FUNCTION
     END IF
-    RaceTrackGeographicMapCellPositionFactoryInitVisitor__new_4 = this
+    RaceTrackGeographicMapCellPositionFactoryInitVisitor__new_5 = this
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RaceTrackGeographicMapCellPositionFactoryInitVisitor__m_visit_2__pOO__xAllBinaryTiledLayer_GeographicMapCellPosition&& (this AS _INTEGER64, p_tiledLayer AS _INTEGER64, p_cellPosition AS _INTEGER64)
@@ -239,11 +240,13 @@ FUNCTION RaceTrackGeographicMapCellPositionFactoryInitVisitor__m_visit_2__pOO__x
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    IF (jm_isPath_1__hU((l_raceTrackGeographicMapCellTypeFactory), jm_get_1__hI((l_geographicMapCellTypeFactory), (l_geographicCellType))) <> 0) THEN
+                    IF ((jm_isPath_1__hU__xGeographicMapCellType((l_raceTrackGeographicMapCellTypeFactory), jm_get_1__hI((l_geographicMapCellTypeFactory), (l_geographicCellType))) <> 0) _ANDALSO (jexc = 0)) THEN
                         jdis = jm_track_1__hO__xGeographicMapCellPosition(RaceTrackRoadsGeographicMapCellHistoryFactory__s_getInstance_0, (l_cellPosition))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     ELSE
                     END IF
                     EXIT DO

@@ -94,7 +94,10 @@ FUNCTION BooleanUtil__m_getFromString_1__pS&& (this AS _INTEGER64, p_booleanStri
             BooleanUtil__m_getFromString_1__pS = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isEmpty_1__hS((l_stringValidationUtil), (l_booleanString)) <> 0) THEN
+        IF ((jm_isEmpty_1__hS((l_stringValidationUtil), (l_booleanString)) <> 0) _ANDALSO (jexc = 0)) THEN
+            BooleanUtil__m_getFromString_1__pS = 0
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
             BooleanUtil__m_getFromString_1__pS = 0
             EXIT FUNCTION
         END IF
@@ -103,10 +106,16 @@ FUNCTION BooleanUtil__m_getFromString_1__pS&& (this AS _INTEGER64, p_booleanStri
             BooleanUtil__m_getFromString_1__pS = 0
             EXIT FUNCTION
         END IF
-        IF (jm_compareTo_2__hSS(BooleanUtil__uget_tsUtil((this)), (l_booleanStringLowerCase), jgetf_TRUE_STRING((l_booleanFactory))) = 0) THEN
+        IF ((jm_compareTo_2__hSS(BooleanUtil__uget_tsUtil((this)), (l_booleanStringLowerCase), jgetf_TRUE_STRING((l_booleanFactory))) = 0) _ANDALSO (jexc = 0)) THEN
             BooleanUtil__m_getFromString_1__pS = 1
             EXIT FUNCTION
-        ELSEIF (jm_compareTo_2__hSS(BooleanUtil__uget_tsUtil((this)), (l_booleanStringLowerCase), jgetf_FALSE_STRING((l_booleanFactory))) = 0) THEN
+        ELSEIF (jexc <> 0) THEN
+            BooleanUtil__m_getFromString_1__pS = 0
+            EXIT FUNCTION
+        ELSEIF ((jm_compareTo_2__hSS(BooleanUtil__uget_tsUtil((this)), (l_booleanStringLowerCase), jgetf_FALSE_STRING((l_booleanFactory))) = 0) _ANDALSO (jexc = 0)) THEN
+            BooleanUtil__m_getFromString_1__pS = 0
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
             BooleanUtil__m_getFromString_1__pS = 0
             EXIT FUNCTION
         ELSE
@@ -134,8 +143,11 @@ FUNCTION BooleanUtil__m_isStringBoolean_1__pS&& (this AS _INTEGER64, p_booleanSt
             BooleanUtil__m_isStringBoolean_1__pS = 0
             EXIT FUNCTION
         END IF
-        IF ((jm_compareTo_1__hS((l_booleanStringLowerCase), jgetf_TRUE_STRING((l_booleanFactory))) = 0) _ORELSE (jm_compareTo_1__hS((l_booleanStringLowerCase), jgetf_FALSE_STRING((l_booleanFactory))) = 0)) THEN
+        IF (((jm_compareTo_1__hS((l_booleanStringLowerCase), jgetf_TRUE_STRING((l_booleanFactory))) = 0) _ORELSE (jm_compareTo_1__hS((l_booleanStringLowerCase), jgetf_FALSE_STRING((l_booleanFactory))) = 0)) _ANDALSO (jexc = 0)) THEN
             BooleanUtil__m_isStringBoolean_1__pS = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            BooleanUtil__m_isStringBoolean_1__pS = 0
             EXIT FUNCTION
         END IF
         BooleanUtil__m_isStringBoolean_1__pS = 0
@@ -156,6 +168,10 @@ FUNCTION BooleanUtil__m_toStringFromBooleanArray_1__pA__xbooleanA&& (this AS _IN
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_booleanArray))
+        IF (jexc <> 0) THEN
+            BooleanUtil__m_toStringFromBooleanArray_1__pA__xbooleanA = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = 0
             jfirst_N67537 = -1

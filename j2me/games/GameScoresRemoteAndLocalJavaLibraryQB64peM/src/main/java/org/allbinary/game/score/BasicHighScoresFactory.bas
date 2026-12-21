@@ -206,16 +206,20 @@ FUNCTION BasicHighScoresFactory_1__m_run_0&& (this AS _INTEGER64)
                         EXIT DO
                     END IF
                     l_gameInfo2 = BasicHighScoresFactory_1__uget_c_gameInfo((this))
-                    IF ((l_gameType = jgetf_SINGLE_PLAYER((l_gameTypeFactory))) _ORELSE (l_gameType = jgetf_BOT((l_gameTypeFactory)))) THEN
-                        l_gameInfo2 = jgetf_SINGLE_PLAYER_SERVER(BasicHighScoresGameInfoFactory__s_getInstance_0)
+                    IF (((l_gameType = jgetf_SINGLE_PLAYER((l_gameTypeFactory))) _ORELSE (l_gameType = jgetf_BOT((l_gameTypeFactory)))) _ANDALSO (jexc = 0)) THEN
+                        jdis = jasg(l_gameInfo2, jgetf_SINGLE_PLAYER_SERVER(BasicHighScoresGameInfoFactory__s_getInstance_0))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
-                    ELSEIF (l_gameType = jgetf_MULTI_PLAYER((l_gameTypeFactory))) THEN
-                        l_gameInfo2 = jgetf_MULTI_PLAYER_SERVER(BasicHighScoresGameInfoFactory__s_getInstance_0)
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
+                    ELSEIF ((l_gameType = jgetf_MULTI_PLAYER((l_gameTypeFactory))) _ANDALSO (jexc = 0)) THEN
+                        jdis = jasg(l_gameInfo2, jgetf_MULTI_PLAYER_SERVER(BasicHighScoresGameInfoFactory__s_getInstance_0))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     END IF
                     jdis = jr_aset(BasicHighScoresFactory_1__uget_highScoresArray((this)), 1, RemoteHighScores__s_getInstancePreload_7__hOOOSSUZ(BasicHighScoresFactory_1__uget_abeClientInformation((this)), BasicHighScoresFactory_1__uget_softwareInformation((this)), (l_gameInfo2), BasicHighScoresFactory_1__uget_WORLD_TOP_SCORES((this)), BasicHighScoresFactory_1__uget_SCORES((this)), jgetf_FALSE(BooleanFactory__s_getInstance_0), BasicHighScoresFactory_1__uget_c_preload((this))))
                     IF (jexc <> 0) THEN

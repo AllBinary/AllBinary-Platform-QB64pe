@@ -59,6 +59,9 @@ FUNCTION AndroidMediaPlayerWrapper__s_createPlayerWrapper_0&&
     jdis = AndroidMediaPlayerWrapper__clinit
         DO
             AndroidMediaPlayerWrapper__s_createPlayerWrapper_0 = AndroidMediaPlayerWrapper__new_1(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -91,13 +94,15 @@ FUNCTION AndroidMediaPlayerWrapper__init_1&& (this AS _INTEGER64, p_resource AS 
     END IF
     jdis = AndroidMediaPlayerWrapper__initFields((this))
         DO
-            IF (l_resource = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)) THEN
+            IF ((l_resource = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 l_resourceUtil = ResourceUtil__s_getInstance_0
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_mediaPlayer = MediaPlayer__s_create_2__hUI(jm_getContext_0((l_resourceUtil)), jm_intValue_0(jm_getResourceId_1__hS((l_resourceUtil), (l_resource))))
+                l_mediaPlayer = MediaPlayer__s_create_2__hUI__xContext_int(jm_getContext_0((l_resourceUtil)), jm_intValue_0(jm_getResourceId_1__hS((l_resourceUtil), (l_resource))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -195,8 +200,11 @@ FUNCTION AndroidMediaPlayerWrapper__m_removePlayerListener_1__pO__xPlayerListene
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AndroidMediaPlayerWrapper__m_getState_0&& (this AS _INTEGER64)
-        IF (jm_isPlaying_0(AndroidMediaPlayerWrapper__uget_mediaPlayer((this))) <> 0) THEN
+        IF ((jm_isPlaying_0(AndroidMediaPlayerWrapper__uget_mediaPlayer((this))) <> 0) _ANDALSO (jexc = 0)) THEN
             AndroidMediaPlayerWrapper__m_getState_0 = Player__sget_STARTED
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            AndroidMediaPlayerWrapper__m_getState_0 = 0
             EXIT FUNCTION
         ELSE
             AndroidMediaPlayerWrapper__m_getState_0 = Player__sget_PREFETCHED
@@ -234,7 +242,7 @@ END FUNCTION
 FUNCTION AndroidMediaPlayerWrapper__m_start_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
         DO
-            IF (jm_isPlaying_0(AndroidMediaPlayerWrapper__uget_mediaPlayer((this))) <> 0) THEN
+            IF ((jm_isPlaying_0(AndroidMediaPlayerWrapper__uget_mediaPlayer((this))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_pause_0(AndroidMediaPlayerWrapper__uget_mediaPlayer((this)))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -243,6 +251,8 @@ FUNCTION AndroidMediaPlayerWrapper__m_start_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             jdis = jm_start_0(AndroidMediaPlayerWrapper__uget_mediaPlayer((this)))
             IF (jexc <> 0) THEN
@@ -307,7 +317,7 @@ FUNCTION AndroidMediaPlayerWrapper__m_update_1__pS&& (this AS _INTEGER64, p_even
     DIM l_event AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N75568 AS _INTEGER64
+    DIM jfirst_N75596 AS _INTEGER64
     DIM l_listener AS _INTEGER64
     l_event = p_event
         jdis = jm_putF_3__hSOS(AndroidMediaPlayerWrapper__uget_logUtil((this)), jr_concat(jr_str("LineEvent: "), (l_event)), (this), jgetf_UPDATE(AndroidMediaPlayerWrapper__uget_commonStrings((this))))
@@ -322,12 +332,12 @@ FUNCTION AndroidMediaPlayerWrapper__m_update_1__pS&& (this AS _INTEGER64, p_even
         END IF
         
             l_index = 0
-            jfirst_N75568 = -1
+            jfirst_N75596 = -1
             DO
-                IF (NOT jfirst_N75568) THEN
+                IF (NOT jfirst_N75596) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N75568 = 0
+                jfirst_N75596 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF

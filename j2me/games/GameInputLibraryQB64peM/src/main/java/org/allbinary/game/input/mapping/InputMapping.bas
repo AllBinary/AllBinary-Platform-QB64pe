@@ -153,7 +153,7 @@ FUNCTION InputMapping__m_remove_2__pOO__xInput_Input&& (this AS _INTEGER64, p_in
             InputMapping__m_remove_2__pOO__xInput_Input = 0
             EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hO__xInput((l_list), (l_mappedToInput)) <> 0) THEN
+        IF ((jm_contains_1__hO__xInput((l_list), (l_mappedToInput)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_remove_1__hO__xInput((l_list), (l_mappedToInput))
             IF (jexc <> 0) THEN
                 InputMapping__m_remove_2__pOO__xInput_Input = 0
@@ -194,6 +194,9 @@ FUNCTION InputMapping__m_remove_2__pOO__xInput_Input&& (this AS _INTEGER64, p_in
                 InputMapping__m_remove_2__pOO__xInput_Input = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            InputMapping__m_remove_2__pOO__xInput_Input = 0
+            EXIT FUNCTION
         ELSE
             jdis = jm_delete_2__hII((l_stringBuffer), 0, jm_length_0((l_stringBuffer)))
             IF (jexc <> 0) THEN
@@ -251,7 +254,7 @@ FUNCTION InputMapping__m_add_2__pOO__xInput_Input&& (this AS _INTEGER64, p_input
             InputMapping__m_add_2__pOO__xInput_Input = 0
             EXIT FUNCTION
         END IF
-        IF (jnot(jm_contains_1__hO__xInput((l_list), (l_mappedToInput))) <> 0) THEN
+        IF ((jnot(jm_contains_1__hO__xInput((l_list), (l_mappedToInput))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_add_1__hO__xInput((l_list), (l_mappedToInput))
             IF (jexc <> 0) THEN
                 InputMapping__m_add_2__pOO__xInput_Input = 0
@@ -262,6 +265,9 @@ FUNCTION InputMapping__m_add_2__pOO__xInput_Input&& (this AS _INTEGER64, p_input
                 InputMapping__m_add_2__pOO__xInput_Input = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            InputMapping__m_add_2__pOO__xInput_Input = 0
+            EXIT FUNCTION
         END IF
     InputMapping__m_add_2__pOO__xInput_Input = 0
     EXIT FUNCTION

@@ -65,10 +65,10 @@ FUNCTION SelectAdvancedRTSLayerVisitor__m_visit_1__pO__xAny&& (this AS _INTEGER6
     DIM l_currentRTSLayer AS _INTEGER64
     DIM l_unitLayer AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N78943 AS _INTEGER64
+    DIM jfirst_N81253 AS _INTEGER64
     l_anyType = p_anyType
         l_selectedLayer = l_anyType
-        IF ((l_selectedLayer <> CollidableDestroyableDamageableLayer__s_getNullInstance_0) _ANDALSO (jm_getType_0((l_selectedLayer)) = BuildingLayer__s_getStaticType_0)) THEN
+        IF (((l_selectedLayer <> CollidableDestroyableDamageableLayer__s_getNullInstance_0) _ANDALSO (jm_getType_0((l_selectedLayer)) = BuildingLayer__s_getStaticType_0)) _ANDALSO (jexc = 0)) THEN
             l_rtsGameLayer = l_selectedLayer
             l_assignWaypointsUtil = AssignWaypointsUtil__s_getInstance_0
             IF (jexc <> 0) THEN
@@ -84,20 +84,20 @@ FUNCTION SelectAdvancedRTSLayerVisitor__m_visit_1__pO__xAny&& (this AS _INTEGER6
             l_unitLayer = 0
             
                 l_index = ji((jm_size_0((l_list)) - 1))
-                jfirst_N78943 = -1
+                jfirst_N81253 = -1
                 DO
-                    IF (NOT jfirst_N78943) THEN
+                    IF (NOT jfirst_N81253) THEN
                         l_index = ji((l_index - 1))
                     END IF
-                    jfirst_N78943 = 0
-                    IF (NOT (l_index >= 0)) THEN
+                    jfirst_N81253 = 0
+                    IF ((jexc <> 0) _ORELSE (NOT (l_index >= 0) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
                 l_currentRTSLayer = jm_get_1__hI((l_list), (l_index))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_getType_0((l_currentRTSLayer)) = UnitLayer__s_getStaticType_0) THEN
+                IF ((jm_getType_0((l_currentRTSLayer)) = UnitLayer__s_getStaticType_0) _ANDALSO (jexc = 0)) THEN
                     l_unitLayer = l_currentRTSLayer
                     jdis = jm_setParentLayer_1__hO__xAdvancedRTSGameLayer((l_unitLayer), (l_rtsGameLayer))
                     IF (jexc <> 0) THEN
@@ -107,12 +107,17 @@ FUNCTION SelectAdvancedRTSLayerVisitor__m_visit_1__pO__xAny&& (this AS _INTEGER6
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
                 SelectAdvancedRTSLayerVisitor__m_visit_1__pO__xAny = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            SelectAdvancedRTSLayerVisitor__m_visit_1__pO__xAny = 0
+            EXIT FUNCTION
         END IF
         SelectAdvancedRTSLayerVisitor__m_visit_1__pO__xAny = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)
         EXIT FUNCTION

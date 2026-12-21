@@ -224,7 +224,7 @@ FUNCTION BasicStoreFront__new_1&& (p_storeHashMap AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicStoreFront__m_getTestHtmlPath_0&& (this AS _INTEGER64)
-        BasicStoreFront__m_getTestHtmlPath_0 = jladd(URLGLOBALS__s_getTestHtmlPath_0, jm_getCurrentHostNamePath_0((this)))
+        BasicStoreFront__m_getTestHtmlPath_0 = jr_concat(URLGLOBALS__s_getTestHtmlPath_0, jm_getCurrentHostNamePath_0((this)))
         EXIT FUNCTION
     BasicStoreFront__m_getTestHtmlPath_0 = 0
     EXIT FUNCTION
@@ -232,12 +232,15 @@ END FUNCTION
 FUNCTION BasicStoreFront__m_getCurrentHostName_0&& (this AS _INTEGER64)
     DIM l_location AS _INTEGER64
         l_location = 0
-        IF (URLGLOBALS__s_isTestingMode_0 <> 0) THEN
+        IF ((URLGLOBALS__s_isTestingMode_0 <> 0) _ANDALSO (jexc = 0)) THEN
             l_location = jm_getTestHostName_0((this))
             IF (jexc <> 0) THEN
                 BasicStoreFront__m_getCurrentHostName_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            BasicStoreFront__m_getCurrentHostName_0 = 0
+            EXIT FUNCTION
         ELSE
             l_location = jm_getHostName_0((this))
             IF (jexc <> 0) THEN
@@ -253,12 +256,15 @@ END FUNCTION
 FUNCTION BasicStoreFront__m_getCurrentHostNamePath_0&& (this AS _INTEGER64)
     DIM l_location AS _INTEGER64
         l_location = 0
-        IF (URLGLOBALS__s_isTestingMode_0 <> 0) THEN
+        IF ((URLGLOBALS__s_isTestingMode_0 <> 0) _ANDALSO (jexc = 0)) THEN
             l_location = jm_getTestHostNamePath_0((this))
             IF (jexc <> 0) THEN
                 BasicStoreFront__m_getCurrentHostNamePath_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            BasicStoreFront__m_getCurrentHostNamePath_0 = 0
+            EXIT FUNCTION
         ELSE
             l_location = jm_getHostNamePath_0((this))
             IF (jexc <> 0) THEN
@@ -274,12 +280,15 @@ END FUNCTION
 FUNCTION BasicStoreFront__m_getCurrentHomeHostName_0&& (this AS _INTEGER64)
     DIM l_location AS _INTEGER64
         l_location = 0
-        IF (URLGLOBALS__s_isTestingMode_0 <> 0) THEN
+        IF ((URLGLOBALS__s_isTestingMode_0 <> 0) _ANDALSO (jexc = 0)) THEN
             l_location = jm_getTestHomeHostName_0((this))
             IF (jexc <> 0) THEN
                 BasicStoreFront__m_getCurrentHomeHostName_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            BasicStoreFront__m_getCurrentHomeHostName_0 = 0
+            EXIT FUNCTION
         ELSE
             l_location = jm_getHomeHostName_0((this))
             IF (jexc <> 0) THEN
@@ -295,12 +304,15 @@ END FUNCTION
 FUNCTION BasicStoreFront__m_getCurrentHomeHostNamePath_0&& (this AS _INTEGER64)
     DIM l_location AS _INTEGER64
         l_location = 0
-        IF (URLGLOBALS__s_isTestingMode_0 <> 0) THEN
+        IF ((URLGLOBALS__s_isTestingMode_0 <> 0) _ANDALSO (jexc = 0)) THEN
             l_location = jm_getTestHomeHostNamePath_0((this))
             IF (jexc <> 0) THEN
                 BasicStoreFront__m_getCurrentHomeHostNamePath_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            BasicStoreFront__m_getCurrentHomeHostNamePath_0 = 0
+            EXIT FUNCTION
         ELSE
             l_location = jm_getHomeHostNamePath_0((this))
             IF (jexc <> 0) THEN

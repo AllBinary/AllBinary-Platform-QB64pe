@@ -109,14 +109,20 @@ FUNCTION ImageCompleteUtil__m_isReady_3__pOSO__xImage_String_TimeDelayHelper&& (
     l_name = p_name
     l_timeDelayHelper = p_timeDelayHelper
         l_playnImage = l_image
-        IF ((jnot(jm_isReady_0(jm_getImage_0((l_playnImage)))) <> 0) _ANDALSO (jladd(jm_width_0(jm_getImage_0((l_playnImage))), jm_height_0(jm_getImage_0((l_playnImage)))) = 0)) THEN
-            IF (jm_isTime_0((l_timeDelayHelper)) <> 0) THEN
+        IF (((jnot(jm_isReady_0(jm_getImage_0((l_playnImage)))) <> 0) _ANDALSO (jladd(jm_width_0(jm_getImage_0((l_playnImage))), jm_height_0(jm_getImage_0((l_playnImage)))) = 0)) _ANDALSO (jexc = 0)) THEN
+            IF ((jm_isTime_0((l_timeDelayHelper)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jthrow(Exception__new_1(jr_concat(jr_str("isReady: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: "), (l_name))))
                 IF (jexc <> 0) THEN
                     ImageCompleteUtil__m_isReady_3__pOSO__xImage_String_TimeDelayHelper = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                ImageCompleteUtil__m_isReady_3__pOSO__xImage_String_TimeDelayHelper = 0
+                EXIT FUNCTION
             END IF
+            ImageCompleteUtil__m_isReady_3__pOSO__xImage_String_TimeDelayHelper = 0
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
             ImageCompleteUtil__m_isReady_3__pOSO__xImage_String_TimeDelayHelper = 0
             EXIT FUNCTION
         END IF
@@ -134,12 +140,14 @@ FUNCTION ImageCompleteUtil__m_waitForATime_3__pOSO__xImage_String_TimeDelayHelpe
     l_name = p_name
     l_timeDelayHelper = p_timeDelayHelper
         l_playnImage = l_image
-        DO WHILE ((jnot(jm_isReady_0(jm_getImage_0((l_playnImage)))) <> 0) _ANDALSO (jladd(jm_width_0(jm_getImage_0((l_playnImage))), jm_height_0(jm_getImage_0((l_playnImage)))) = 0))
-            IF (jm_isTime_0((l_timeDelayHelper)) <> 0) THEN
+        DO WHILE (((jnot(jm_isReady_0(jm_getImage_0((l_playnImage)))) <> 0) _ANDALSO (jladd(jm_width_0(jm_getImage_0((l_playnImage))), jm_height_0(jm_getImage_0((l_playnImage)))) = 0)) _ANDALSO (jexc = 0))
+            IF ((jm_isTime_0((l_timeDelayHelper)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jthrow(Exception__new_1(jr_concat(jr_str("waitFor: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: "), (l_name))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
         LOOP
         IF (jexc <> 0) THEN
@@ -154,7 +162,7 @@ FUNCTION ImageCompleteUtil__m_waitForAll_0&& (this AS _INTEGER64)
     DIM l_objectArray AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N73002 AS _INTEGER64
+    DIM jfirst_N73088 AS _INTEGER64
         jdis = jm_setStartTime_0(ImageCompleteUtil__uget_allTimeDelayHelper((this)))
         IF (jexc <> 0) THEN
             ImageCompleteUtil__m_waitForAll_0 = 0
@@ -171,6 +179,10 @@ FUNCTION ImageCompleteUtil__m_waitForAll_0&& (this AS _INTEGER64)
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_objectArray))
+        IF (jexc <> 0) THEN
+            ImageCompleteUtil__m_waitForAll_0 = 0
+            EXIT FUNCTION
+        END IF
         jdis = PreLogUtil__s_put_3__hSOS(jr_concat(jr_str("Total: "), jr_strOfLong((l_size))), (this), jr_str("waitForAll"))
         IF (jexc <> 0) THEN
             ImageCompleteUtil__m_waitForAll_0 = 0
@@ -178,12 +190,12 @@ FUNCTION ImageCompleteUtil__m_waitForAll_0&& (this AS _INTEGER64)
         END IF
         
             l_index = 0
-            jfirst_N73002 = -1
+            jfirst_N73088 = -1
             DO
-                IF (NOT jfirst_N73002) THEN
+                IF (NOT jfirst_N73088) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N73002 = 0
+                jfirst_N73088 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF

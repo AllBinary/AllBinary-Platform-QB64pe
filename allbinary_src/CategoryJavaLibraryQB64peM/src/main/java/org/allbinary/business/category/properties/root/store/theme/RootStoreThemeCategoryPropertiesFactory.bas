@@ -107,7 +107,7 @@ FUNCTION RootStoreThemeCategoryPropertiesFactory__init_b_2&& (this AS _INTEGER64
         EXIT FUNCTION
     END IF
     jdis = RootStoreThemeCategoryPropertiesFactory__initFields((this))
-        jdis = RootStoreThemeCategoryPropertiesFactory__uset_categoryPropertiesInterface((this), RootStoreThemeCategoryProperties__new_2((l_transformInfoInterface), (l_node)))
+        jdis = RootStoreThemeCategoryPropertiesFactory__uset_categoryPropertiesInterface((this), RootStoreThemeCategoryProperties__new_b_2((l_transformInfoInterface), (l_node)))
         IF (jexc <> 0) THEN
             RootStoreThemeCategoryPropertiesFactory__init_b_2 = 0
             EXIT FUNCTION
@@ -138,7 +138,7 @@ FUNCTION RootStoreThemeCategoryPropertiesFactory__init_c_2&& (this AS _INTEGER64
         EXIT FUNCTION
     END IF
     jdis = RootStoreThemeCategoryPropertiesFactory__initFields((this))
-        jdis = RootStoreThemeCategoryPropertiesFactory__uset_categoryPropertiesInterface((this), RootStoreThemeCategoryProperties__new_2((l_transformInfoInterface), (l_categoryPropertiesHashMap)))
+        jdis = RootStoreThemeCategoryPropertiesFactory__uset_categoryPropertiesInterface((this), RootStoreThemeCategoryProperties__new_c_2((l_transformInfoInterface), (l_categoryPropertiesHashMap)))
         IF (jexc <> 0) THEN
             RootStoreThemeCategoryPropertiesFactory__init_c_2 = 0
             EXIT FUNCTION
@@ -174,12 +174,15 @@ FUNCTION RootStoreThemeCategoryPropertiesFactory__m_getInstance_0&& (this AS _IN
                 RootStoreThemeCategoryPropertiesFactory__m_getInstance_0 = 0
                 EXIT FUNCTION
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(RootStoreThemeCategoryPropertiesFactory__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_GET_INSTANCE((l_commonStrings)), (l_e))
                 IF (jexc <> 0) THEN
                     RootStoreThemeCategoryPropertiesFactory__m_getInstance_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                RootStoreThemeCategoryPropertiesFactory__m_getInstance_0 = 0
+                EXIT FUNCTION
             END IF
             RootStoreThemeCategoryPropertiesFactory__m_getInstance_0 = 0
             EXIT FUNCTION

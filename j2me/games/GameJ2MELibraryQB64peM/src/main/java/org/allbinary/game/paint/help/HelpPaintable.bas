@@ -114,6 +114,10 @@ FUNCTION HelpPaintable__m_updateMeasurement_1__pO__xGraphics&& (this AS _INTEGER
             EXIT FUNCTION
         END IF
         l_size = jr_alen(HelpPaintable__uget_inputInfo((this)))
+        IF (jexc <> 0) THEN
+            HelpPaintable__m_updateMeasurement_1__pO__xGraphics = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = 0
             jfirst_N70491 = -1
@@ -183,6 +187,10 @@ FUNCTION HelpPaintable__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphi
             EXIT FUNCTION
         END IF
         l_size = jr_alen(HelpPaintable__uget_inputInfo((this)))
+        IF (jexc <> 0) THEN
+            HelpPaintable__m_paint_1__pO__xGraphics = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = 0
             jfirst_N71179 = -1

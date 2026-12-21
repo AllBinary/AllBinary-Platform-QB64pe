@@ -57,12 +57,15 @@ FUNCTION ApplicationConfiguration__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION ApplicationConfiguration__s_getInstance_0&&
     jdis = ApplicationConfiguration__clinit
-        IF (ApplicationConfiguration__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+        IF ((ApplicationConfiguration__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             jdis = ApplicationConfiguration__sset_instance(ApplicationConfiguration__new_0)
             IF (jexc <> 0) THEN
                 ApplicationConfiguration__s_getInstance_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ApplicationConfiguration__s_getInstance_0 = 0
+            EXIT FUNCTION
         END IF
         ApplicationConfiguration__s_getInstance_0 = ApplicationConfiguration__sget_instance
         EXIT FUNCTION
@@ -79,11 +82,13 @@ FUNCTION ApplicationConfiguration__init_0&& (this AS _INTEGER64)
     END IF
     jdis = ApplicationConfiguration__initFields((this))
         DO
-            IF (jm_isFile_1__hS(FileFactory__s_getInstance_0, ApplicationConfiguration__uget_FILE((this))) <> 0) THEN
+            IF ((jm_isFile_1__hS(FileFactory__s_getInstance_0, ApplicationConfiguration__uget_FILE((this))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_read_0((this))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 jdis = jm_write_0((this))
                 IF (jexc <> 0) THEN
@@ -233,7 +238,7 @@ FUNCTION ApplicationConfiguration__m_write_0&& (this AS _INTEGER64)
     DIM l_fileOutputStream AS _INTEGER64
     DIM l_dataOutputStream AS _INTEGER64
     DIM l_e AS _INTEGER64
-    DIM jsave_N73196 AS _INTEGER64
+    DIM jsave_N73210 AS _INTEGER64
         l_closeable = NullCloseable__sget_NULL_CLOSEABLE
         DO
             jdis = jm_putF_3__hSOS(ApplicationConfiguration__uget_logUtil((this)), jr_concat(jr_str("Write Configuration: "), jm_toString_0((this))), (this), jr_str("write"))
@@ -253,33 +258,39 @@ FUNCTION ApplicationConfiguration__m_write_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             l_closeable = l_dataOutputStream
-            IF (jm_isFullscreen_0((this)) <> 0) THEN
+            IF ((jm_isFullscreen_0((this)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_writeInt_1__hI((l_dataOutputStream), 1)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 jdis = jm_writeInt_1__hI((l_dataOutputStream), 0)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
             END IF
-            IF (jm_isProgressBarView_0((this)) <> 0) THEN
+            IF ((jm_isProgressBarView_0((this)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_writeInt_1__hI((l_dataOutputStream), 1)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 jdis = jm_writeInt_1__hI((l_dataOutputStream), 0)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
             END IF
-            IF (jm_isShowTitleBar_0((this)) <> 0) THEN
+            IF ((jm_isShowTitleBar_0((this)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_writeInt_1__hI((l_dataOutputStream), 1)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 jdis = jm_writeInt_1__hI((l_dataOutputStream), 0)
                 IF (jexc <> 0) THEN
@@ -292,16 +303,18 @@ FUNCTION ApplicationConfiguration__m_write_0&& (this AS _INTEGER64)
             END IF
             EXIT DO
         LOOP
+        DO
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
-                ApplicationConfiguration__m_write_0 = 0
-                EXIT FUNCTION
+                EXIT DO
             END IF
         END IF
-            jsave_N73196 = jexc
+            EXIT DO
+        LOOP
+            jsave_N73210 = jexc
             jexc = 0
             jdis = jm_close_1__hO__xCloseable(StreamUtil__s_getInstance_0, (l_closeable))
             IF (jexc <> 0) THEN
@@ -309,7 +322,7 @@ FUNCTION ApplicationConfiguration__m_write_0&& (this AS _INTEGER64)
                 EXIT FUNCTION
             END IF
             IF (jexc = 0) THEN
-                jexc = jsave_N73196
+                jexc = jsave_N73210
             END IF
         IF (jexc <> 0) THEN
             ApplicationConfiguration__m_write_0 = 0
@@ -322,14 +335,14 @@ FUNCTION ApplicationConfiguration__m_update_1__pO__xFeature&& (this AS _INTEGER6
     DIM l_gameFeature AS _INTEGER64
     DIM l_features AS _INTEGER64
     l_gameFeature = p_gameFeature
-        IF (l_gameFeature = jgetf_FULL_SCREEN(MainFeatureFactory__s_getInstance_0)) THEN
+        IF ((l_gameFeature = jgetf_FULL_SCREEN(MainFeatureFactory__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             l_features = Features__s_getInstance_0
             IF (jexc <> 0) THEN
                 ApplicationConfiguration__m_update_1__pO__xFeature = 0
                 EXIT FUNCTION
             END IF
-            IF (jm_isFeature_1__hO__xFeature((l_features), (l_gameFeature)) <> 0) THEN
-                IF (jnot(jm_isFullscreen_0((this))) <> 0) THEN
+            IF ((jm_isFeature_1__hO__xFeature((l_features), (l_gameFeature)) <> 0) _ANDALSO (jexc = 0)) THEN
+                IF ((jnot(jm_isFullscreen_0((this))) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_setFullscreen_1__hZ((this), 1)
                     IF (jexc <> 0) THEN
                         ApplicationConfiguration__m_update_1__pO__xFeature = 0
@@ -340,9 +353,15 @@ FUNCTION ApplicationConfiguration__m_update_1__pO__xFeature&& (this AS _INTEGER6
                         ApplicationConfiguration__m_update_1__pO__xFeature = 0
                         EXIT FUNCTION
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    ApplicationConfiguration__m_update_1__pO__xFeature = 0
+                    EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                ApplicationConfiguration__m_update_1__pO__xFeature = 0
+                EXIT FUNCTION
             ELSE
-                IF (jm_isFullscreen_0((this)) <> 0) THEN
+                IF ((jm_isFullscreen_0((this)) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_setFullscreen_1__hZ((this), 0)
                     IF (jexc <> 0) THEN
                         ApplicationConfiguration__m_update_1__pO__xFeature = 0
@@ -353,8 +372,14 @@ FUNCTION ApplicationConfiguration__m_update_1__pO__xFeature&& (this AS _INTEGER6
                         ApplicationConfiguration__m_update_1__pO__xFeature = 0
                         EXIT FUNCTION
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    ApplicationConfiguration__m_update_1__pO__xFeature = 0
+                    EXIT FUNCTION
                 END IF
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ApplicationConfiguration__m_update_1__pO__xFeature = 0
+            EXIT FUNCTION
         END IF
     ApplicationConfiguration__m_update_1__pO__xFeature = 0
     EXIT FUNCTION

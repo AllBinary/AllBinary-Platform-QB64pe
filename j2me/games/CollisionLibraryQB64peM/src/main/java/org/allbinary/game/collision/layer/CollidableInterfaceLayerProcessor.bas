@@ -61,12 +61,15 @@ FUNCTION CollidableInterfaceLayerProcessor__m_processAt_3__pOOI__xAllBinaryLayer
     l_layerInterface = p_layerInterface
     l_index = p_index
         l_collidableInterfaceCompositeInterface = l_layerInterface
-        IF (jm_isCollidable_1__hO__xCollidableCompositeLayer(jm_getCollidableInferface_0((l_collidableInterfaceCompositeInterface)), (l_collidableInterfaceCompositeInterface)) <> 0) THEN
+        IF ((jm_isCollidable_1__hO__xCollidableCompositeLayer(jm_getCollidableInferface_0((l_collidableInterfaceCompositeInterface)), (l_collidableInterfaceCompositeInterface)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_process_3__hUOI(AllBinaryCollisionManager__s_getInstance_0, jm_getLayerManager_0((this)), (l_collidableInterfaceCompositeInterface), (l_index))
             IF (jexc <> 0) THEN
                 CollidableInterfaceLayerProcessor__m_processAt_3__pOOI__xAllBinaryLayerManager_AllBinaryLayer_int = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            CollidableInterfaceLayerProcessor__m_processAt_3__pOOI__xAllBinaryLayerManager_AllBinaryLayer_int = 0
+            EXIT FUNCTION
         END IF
     CollidableInterfaceLayerProcessor__m_processAt_3__pOOI__xAllBinaryLayerManager_AllBinaryLayer_int = 0
     EXIT FUNCTION
@@ -74,8 +77,11 @@ END FUNCTION
 FUNCTION CollidableInterfaceLayerProcessor__m_isProcessorLayer_1__pO__xAllBinaryLayer&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64)
     DIM l_layerInterface AS _INTEGER64
     l_layerInterface = p_layerInterface
-        IF (jm_implmentsCollidableInterface_0((l_layerInterface)) <> 0) THEN
+        IF ((jm_implmentsCollidableInterface_0((l_layerInterface)) <> 0) _ANDALSO (jexc = 0)) THEN
             CollidableInterfaceLayerProcessor__m_isProcessorLayer_1__pO__xAllBinaryLayer = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            CollidableInterfaceLayerProcessor__m_isProcessorLayer_1__pO__xAllBinaryLayer = 0
             EXIT FUNCTION
         ELSE
             CollidableInterfaceLayerProcessor__m_isProcessorLayer_1__pO__xAllBinaryLayer = 0

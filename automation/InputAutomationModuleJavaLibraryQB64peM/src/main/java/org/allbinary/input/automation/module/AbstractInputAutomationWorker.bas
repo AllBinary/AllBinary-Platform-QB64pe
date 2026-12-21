@@ -85,8 +85,11 @@ FUNCTION AbstractInputAutomationWorker__m_setRunning_1__pZ&& (this AS _INTEGER64
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbstractInputAutomationWorker__m_isAnyDataWorkerRunning_0&& (this AS _INTEGER64)
-        IF ((AbstractInputAutomationWorker__uget_captureThread((this)) <> 0) _ANDALSO (((((jm_isAlive_0(AbstractInputAutomationWorker__uget_captureThread((this))) <> 0) _ORELSE (jm_isRunning_0(jm_getCaptureWorker_0((this))) <> 0)) _ORELSE (jm_isRunning_0(jm_getMotionRectanglesWorker_0((this))) <> 0)) _ORELSE (jm_isRunning_0(jm_getImageComparisonWorker_0((this))) <> 0)))) THEN
+        IF (((AbstractInputAutomationWorker__uget_captureThread((this)) <> 0) _ANDALSO (((((jm_isAlive_0(AbstractInputAutomationWorker__uget_captureThread((this))) <> 0) _ORELSE (jm_isRunning_0(jm_getCaptureWorker_0((this))) <> 0)) _ORELSE (jm_isRunning_0(jm_getMotionRectanglesWorker_0((this))) <> 0)) _ORELSE (jm_isRunning_0(jm_getImageComparisonWorker_0((this))) <> 0)))) _ANDALSO (jexc = 0)) THEN
             AbstractInputAutomationWorker__m_isAnyDataWorkerRunning_0 = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            AbstractInputAutomationWorker__m_isAnyDataWorkerRunning_0 = 0
             EXIT FUNCTION
         END IF
         AbstractInputAutomationWorker__m_isAnyDataWorkerRunning_0 = 0
@@ -95,7 +98,7 @@ FUNCTION AbstractInputAutomationWorker__m_isAnyDataWorkerRunning_0&& (this AS _I
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbstractInputAutomationWorker__m_startDataWorkers_0&& (this AS _INTEGER64)
-        IF (jnot(AbstractInputAutomationWorker__u_isAnyDataWorkerRunning_0((this))) <> 0) THEN
+        IF ((jnot(AbstractInputAutomationWorker__u_isAnyDataWorkerRunning_0((this))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = AbstractInputAutomationWorker__uset_captureThread((this), Thread__new_1(jm_getCaptureWorker_0((this))))
             IF (jexc <> 0) THEN
                 AbstractInputAutomationWorker__m_startDataWorkers_0 = 0
@@ -111,12 +114,15 @@ FUNCTION AbstractInputAutomationWorker__m_startDataWorkers_0&& (this AS _INTEGER
                 AbstractInputAutomationWorker__m_startDataWorkers_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            AbstractInputAutomationWorker__m_startDataWorkers_0 = 0
+            EXIT FUNCTION
         END IF
     AbstractInputAutomationWorker__m_startDataWorkers_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbstractInputAutomationWorker__m_waitForDataWorkers_0&& (this AS _INTEGER64)
-        DO WHILE (AbstractInputAutomationWorker__u_isAnyDataWorkerRunning_0((this)) <> 0)
+        DO WHILE ((AbstractInputAutomationWorker__u_isAnyDataWorkerRunning_0((this)) <> 0) _ANDALSO (jexc = 0))
             jdis = jm_putF_3__hSOS(AbstractInputAutomationWorker__uget_logUtil((this)), jr_str("Waiting"), (this), jgetf_RUN(AbstractInputAutomationWorker__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
                 EXIT DO
@@ -167,7 +173,7 @@ FUNCTION AbstractInputAutomationWorker__m_run_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            DO WHILE (jm_isRunning_0((this)) <> 0)
+            DO WHILE ((jm_isRunning_0((this)) <> 0) _ANDALSO (jexc = 0))
                 jdis = jm_setStartTimeTNT_0((l_timeHelper))
                 IF (jexc <> 0) THEN
                     EXIT DO

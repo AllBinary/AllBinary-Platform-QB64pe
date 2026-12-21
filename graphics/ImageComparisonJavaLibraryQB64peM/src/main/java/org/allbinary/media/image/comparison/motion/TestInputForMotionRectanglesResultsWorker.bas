@@ -77,7 +77,7 @@ END FUNCTION
 FUNCTION TestInputForMotionRectanglesResultsWorker__m_onMotionRectanglesImageComparisonResultsEvent_1__pO__xMotionRectanglesResultsEvent&& (this AS _INTEGER64, p_motionRectanglesImageComparisonResultsEvent AS _INTEGER64)
     DIM l_motionRectanglesImageComparisonResultsEvent AS _INTEGER64
     l_motionRectanglesImageComparisonResultsEvent = p_motionRectanglesImageComparisonResultsEvent
-        jdis = jm_add_1__hU(jm_getMotionRectanglesVector_0((this)), jm_getMotionRectangles_0((l_motionRectanglesImageComparisonResultsEvent)))
+        jdis = jm_add_1__hU__xMotionRectangles(jm_getMotionRectanglesVector_0((this)), jm_getMotionRectangles_0((l_motionRectanglesImageComparisonResultsEvent)))
         IF (jexc <> 0) THEN
             TestInputForMotionRectanglesResultsWorker__m_onMotionRectanglesImageComparisonResultsEvent_1__pO__xMotionRectanglesResultsEvent = 0
             EXIT FUNCTION
@@ -123,7 +123,7 @@ FUNCTION TestInputForMotionRectanglesResultsWorker__m_run_0&& (this AS _INTEGER6
     DIM l_inputTypeNameArray AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N72859 AS _INTEGER64
+    DIM jfirst_N72873 AS _INTEGER64
     DIM l_inputTypeNameString AS _INTEGER64
     DIM l_inputRobotInterface AS _INTEGER64
     DIM l_e AS _INTEGER64
@@ -152,7 +152,7 @@ FUNCTION TestInputForMotionRectanglesResultsWorker__m_run_0&& (this AS _INTEGER6
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_size_0((l_motionRectangleVector)) > 0) THEN
+            IF ((jm_size_0((l_motionRectangleVector)) > 0) _ANDALSO (jexc = 0)) THEN
                 l_rectangle = jm_get_1__hI((l_motionRectangleVector), 0)
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -166,14 +166,17 @@ FUNCTION TestInputForMotionRectanglesResultsWorker__m_run_0&& (this AS _INTEGER6
                     EXIT DO
                 END IF
                 l_size = jr_alen((l_inputTypeNameArray))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
                 
                     l_index = 0
-                    jfirst_N72859 = -1
+                    jfirst_N72873 = -1
                     DO
-                        IF (NOT jfirst_N72859) THEN
+                        IF (NOT jfirst_N72873) THEN
                             l_index = ji((l_index + 1))
                         END IF
-                        jfirst_N72859 = 0
+                        jfirst_N72873 = 0
                         IF (NOT (l_index < l_size)) THEN
                             EXIT DO
                         END IF
@@ -189,7 +192,7 @@ FUNCTION TestInputForMotionRectanglesResultsWorker__m_run_0&& (this AS _INTEGER6
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    IF (jm_compareTo_1__hS(jm_getName_0((l_inputRobotInterface)), TempInputRobotNames__sget_DX_NAME) = 0) THEN
+                    IF ((jm_compareTo_1__hS(jm_getName_0((l_inputRobotInterface)), TempInputRobotNames__sget_DX_NAME) = 0) _ANDALSO (jexc = 0)) THEN
                         jdis = jm_mousePress_1__hU((l_inputRobotInterface), InputEvent__sget_BUTTON1_MASK)
                         IF (jexc <> 0) THEN
                             EXIT DO
@@ -286,11 +289,15 @@ FUNCTION TestInputForMotionRectanglesResultsWorker__m_run_0&& (this AS _INTEGER6
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     END IF
                     LOOP
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             jdis = TestInputForMotionRectanglesResultsWorker__uset_index((this), jladd(TestInputForMotionRectanglesResultsWorker__uget_index((this)), 1))
             jdis = jm_remove_1__hO__xMotionRectangles(jm_getMotionRectanglesVector_0((this)), (l_motionRectangles))

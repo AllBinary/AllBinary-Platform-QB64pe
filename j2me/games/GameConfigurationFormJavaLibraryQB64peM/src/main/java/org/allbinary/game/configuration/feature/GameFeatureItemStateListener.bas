@@ -124,12 +124,15 @@ FUNCTION GameFeatureItemStateListener__s_add_1__pO&& (p_gameFeature AS _INTEGER6
     DIM l_gameFeature AS _INTEGER64
     jdis = GameFeatureItemStateListener__clinit
     l_gameFeature = p_gameFeature
-        IF (jnot(jm_contains_1__hO__xGameFeature(GameFeatureItemStateListener__sget_toggleList, (l_gameFeature))) <> 0) THEN
+        IF ((jnot(jm_contains_1__hO__xGameFeature(GameFeatureItemStateListener__sget_toggleList, (l_gameFeature))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_add_1__hO__xGameFeature(GameFeatureItemStateListener__sget_toggleList, (l_gameFeature))
             IF (jexc <> 0) THEN
                 GameFeatureItemStateListener__s_add_1__pO = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            GameFeatureItemStateListener__s_add_1__pO = 0
+            EXIT FUNCTION
         END IF
     GameFeatureItemStateListener__s_add_1__pO = 0
     EXIT FUNCTION
@@ -160,11 +163,13 @@ FUNCTION GameFeatureItemStateListener__m_itemStateChanged_1__pO__xLcduiItem&& (t
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_isExclusive_1__hS((l_gameFeatureUtil), (l_itemLabel)) <> 0) THEN
+                IF ((jm_isExclusive_1__hS((l_gameFeatureUtil), (l_itemLabel)) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_updateExclusiveForChoiceGroup_1__hO__xChoiceGroup((l_gameFeatureUtil), (l_item))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 ELSE
                     jdis = jm_updateMultiple_1__hO__xChoiceGroup((l_gameFeatureUtil), (l_item))
                     IF (jexc <> 0) THEN

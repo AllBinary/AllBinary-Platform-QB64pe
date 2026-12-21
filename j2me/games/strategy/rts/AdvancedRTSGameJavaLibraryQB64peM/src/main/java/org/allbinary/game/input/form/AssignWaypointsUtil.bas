@@ -88,7 +88,7 @@ FUNCTION AssignWaypointsUtil__m_set_2__pOO__xUnitLayer_AdvancedRTSGameLayer&& (t
     DIM l_list AS _INTEGER64
     DIM l_unitWaypointBehavior AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N79164 AS _INTEGER64
+    DIM jfirst_N81474 AS _INTEGER64
     DIM l_ownedWaypointLayer AS _INTEGER64
     DIM l_waypointLayer AS _INTEGER64
     DIM l_e AS _INTEGER64
@@ -106,13 +106,13 @@ FUNCTION AssignWaypointsUtil__m_set_2__pOO__xUnitLayer_AdvancedRTSGameLayer&& (t
             END IF
             
                 l_index = ji((jm_size_0((l_list)) - 1))
-                jfirst_N79164 = -1
+                jfirst_N81474 = -1
                 DO
-                    IF (NOT jfirst_N79164) THEN
+                    IF (NOT jfirst_N81474) THEN
                         l_index = ji((l_index - 1))
                     END IF
-                    jfirst_N79164 = 0
-                    IF (NOT (l_index >= 0)) THEN
+                    jfirst_N81474 = 0
+                    IF ((jexc <> 0) _ORELSE (NOT (l_index >= 0) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
                 l_ownedWaypointLayer = jm_get_1__hI((l_list), (l_index))

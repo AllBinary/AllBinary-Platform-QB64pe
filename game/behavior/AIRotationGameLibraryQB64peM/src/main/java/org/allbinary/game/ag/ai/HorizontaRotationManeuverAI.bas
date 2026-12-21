@@ -162,7 +162,7 @@ FUNCTION HorizontaRotationManeuverAI__m_processAI_1__pO__xAllBinaryLayerManager&
             HorizontaRotationManeuverAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
-        IF ((ji((jm_getXP_0((l_ownerLayerInterface)) - jm_getWidth_0((l_ownerLayerInterface)))) <= 0) _ANDALSO (l_frame = jm_intValue_0(jgetf_LEFT_FRAME((l_angleIncrementInfo))))) THEN
+        IF (((ji((jm_getXP_0((l_ownerLayerInterface)) - jm_getWidth_0((l_ownerLayerInterface)))) <= 0) _ANDALSO (l_frame = jm_intValue_0(jgetf_LEFT_FRAME((l_angleIncrementInfo))))) _ANDALSO (jexc = 0)) THEN
             jdis = jm_reverse_0((this))
             IF (jexc <> 0) THEN
                 HorizontaRotationManeuverAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
@@ -173,13 +173,16 @@ FUNCTION HorizontaRotationManeuverAI__m_processAI_1__pO__xAllBinaryLayerManager&
                 HorizontaRotationManeuverAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            HorizontaRotationManeuverAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
+            EXIT FUNCTION
         END IF
         l_displayInfo = DisplayInfoSingleton__s_getInstance_0
         IF (jexc <> 0) THEN
             HorizontaRotationManeuverAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
-        IF ((ji((jm_getX2_0((l_ownerLayerInterface)) + jm_getWidth_0((l_ownerLayerInterface)))) > jm_getLastWidth_0((l_displayInfo))) _ANDALSO (l_frame = jm_intValue_0(jgetf_RIGHT_FRAME((l_angleIncrementInfo))))) THEN
+        IF (((ji((jm_getX2_0((l_ownerLayerInterface)) + jm_getWidth_0((l_ownerLayerInterface)))) > jm_getLastWidth_0((l_displayInfo))) _ANDALSO (l_frame = jm_intValue_0(jgetf_RIGHT_FRAME((l_angleIncrementInfo))))) _ANDALSO (jexc = 0)) THEN
             jdis = jm_reverse_0((this))
             IF (jexc <> 0) THEN
                 HorizontaRotationManeuverAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
@@ -195,14 +198,17 @@ FUNCTION HorizontaRotationManeuverAI__m_processAI_1__pO__xAllBinaryLayerManager&
                 HorizontaRotationManeuverAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            HorizontaRotationManeuverAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
+            EXIT FUNCTION
         END IF
         l_index = jm_getIndex_0(HorizontaRotationManeuverAI__uget_circularIndexUtil((this)))
         IF (jexc <> 0) THEN
             HorizontaRotationManeuverAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
-        IF ((jirem((l_index), HorizontaRotationManeuverAI__uget_currentSpeedDivisor((this))) = 0) _ANDALSO (jirem((l_index), 2) = 0)) THEN
-            jdis = BasicAI__m_processKeyAI_1__hU((this), Canvas__sget_UP)
+        IF (((jirem((l_index), HorizontaRotationManeuverAI__uget_currentSpeedDivisor((this))) = 0) _ANDALSO (jirem((l_index), 2) = 0)) _ANDALSO (jexc = 0)) THEN
+            jdis = BasicAI__m_processKeyAI_1__hI((this), Canvas__sget_UP)
             IF (jexc <> 0) THEN
                 HorizontaRotationManeuverAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
                 EXIT FUNCTION
@@ -212,24 +218,33 @@ FUNCTION HorizontaRotationManeuverAI__m_processAI_1__pO__xAllBinaryLayerManager&
                 HorizontaRotationManeuverAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            HorizontaRotationManeuverAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_next_0(HorizontaRotationManeuverAI__uget_circularIndexUtil((this)))
         IF (jexc <> 0) THEN
             HorizontaRotationManeuverAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
-        IF (l_frame = jm_intValue_0(jgetf_LEFT_FRAME((l_angleIncrementInfo)))) THEN
+        IF ((l_frame = jm_intValue_0(jgetf_LEFT_FRAME((l_angleIncrementInfo)))) _ANDALSO (jexc = 0)) THEN
             jdis = BasicAI__m_processKeyAI_1__hI((this), Canvas__sget_KEY_NUM0)
             IF (jexc <> 0) THEN
                 HorizontaRotationManeuverAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
                 EXIT FUNCTION
             END IF
-        ELSEIF (l_frame = jm_intValue_0(jgetf_RIGHT_FRAME((l_angleIncrementInfo)))) THEN
+        ELSEIF (jexc <> 0) THEN
+            HorizontaRotationManeuverAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
+            EXIT FUNCTION
+        ELSEIF ((l_frame = jm_intValue_0(jgetf_RIGHT_FRAME((l_angleIncrementInfo)))) _ANDALSO (jexc = 0)) THEN
             jdis = BasicAI__m_processKeyAI_1__hI((this), Canvas__sget_KEY_POUND)
             IF (jexc <> 0) THEN
                 HorizontaRotationManeuverAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            HorizontaRotationManeuverAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
+            EXIT FUNCTION
         END IF
     HorizontaRotationManeuverAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
     EXIT FUNCTION
@@ -250,7 +265,7 @@ FUNCTION HorizontaRotationManeuverAI__m_reverse_0&& (this AS _INTEGER64)
             HorizontaRotationManeuverAI__m_reverse_0 = 0
             EXIT FUNCTION
         END IF
-        IF (l_frame = jm_intValue_0(jgetf_LEFT_FRAME((l_angleIncrementInfo)))) THEN
+        IF ((l_frame = jm_intValue_0(jgetf_LEFT_FRAME((l_angleIncrementInfo)))) _ANDALSO (jexc = 0)) THEN
             l_rotationAnimationInterfaceCompositeInterface = jm_getOwnerLayerInterface_0((this))
             IF (jexc <> 0) THEN
                 HorizontaRotationManeuverAI__m_reverse_0 = 0
@@ -266,7 +281,10 @@ FUNCTION HorizontaRotationManeuverAI__m_reverse_0&& (this AS _INTEGER64)
                 HorizontaRotationManeuverAI__m_reverse_0 = 0
                 EXIT FUNCTION
             END IF
-        ELSEIF (l_frame = jm_intValue_0(jgetf_RIGHT_FRAME((l_angleIncrementInfo)))) THEN
+        ELSEIF (jexc <> 0) THEN
+            HorizontaRotationManeuverAI__m_reverse_0 = 0
+            EXIT FUNCTION
+        ELSEIF ((l_frame = jm_intValue_0(jgetf_RIGHT_FRAME((l_angleIncrementInfo)))) _ANDALSO (jexc = 0)) THEN
             l_rotationAnimationInterfaceCompositeInterface = jm_getOwnerLayerInterface_0((this))
             IF (jexc <> 0) THEN
                 HorizontaRotationManeuverAI__m_reverse_0 = 0
@@ -282,6 +300,9 @@ FUNCTION HorizontaRotationManeuverAI__m_reverse_0&& (this AS _INTEGER64)
                 HorizontaRotationManeuverAI__m_reverse_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            HorizontaRotationManeuverAI__m_reverse_0 = 0
+            EXIT FUNCTION
         END IF
     HorizontaRotationManeuverAI__m_reverse_0 = 0
     EXIT FUNCTION
@@ -312,8 +333,11 @@ FUNCTION HorizontaRotationManeuverAI__m_drop_0&& (this AS _INTEGER64)
             HorizontaRotationManeuverAI__m_drop_0 = 0
             EXIT FUNCTION
         END IF
-        IF (ji((jm_getY2_0((l_ownerLayerInterface)) + jm_getHeight_0((l_ownerLayerInterface)))) > jm_getLastHeight_0((l_displayInfo))) THEN
+        IF ((ji((jm_getY2_0((l_ownerLayerInterface)) + jm_getHeight_0((l_ownerLayerInterface)))) > jm_getLastHeight_0((l_displayInfo))) _ANDALSO (jexc = 0)) THEN
             l_y = 0
+        ELSEIF (jexc <> 0) THEN
+            HorizontaRotationManeuverAI__m_drop_0 = 0
+            EXIT FUNCTION
         ELSE
             l_y = ji((l_y + ji((jm_getHeight_0((l_ownerLayerInterface)) + 1))))
             IF (jexc <> 0) THEN

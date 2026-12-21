@@ -92,7 +92,7 @@ FUNCTION HashtableUtil__m_putAll_2__pOO__xABHashtable_ABHashtable&& (this AS _IN
         END IF
         l_keyCanBeNull = 0
         l_valueCanBeNull = 0
-        DO WHILE (jm_hasMoreElements_1__hO__xEnumeration(HashtableUtil__uget_enumerationUtil((this)), (l_enumeration)) <> 0)
+        DO WHILE ((jm_hasMoreElements_1__hO__xEnumeration(HashtableUtil__uget_enumerationUtil((this)), (l_enumeration)) <> 0) _ANDALSO (jexc = 0))
             l_keyCanBeNull = jm_nextElement_1__hO__xEnumeration(HashtableUtil__uget_enumerationUtil((this)), (l_enumeration))
             IF (jexc <> 0) THEN
                 EXIT DO
@@ -133,7 +133,7 @@ FUNCTION HashtableUtil__m_getKeysAsArray_1__pO__xABHashtable&& (this AS _INTEGER
             HashtableUtil__m_getKeysAsArray_1__pO__xABHashtable = 0
             EXIT FUNCTION
         END IF
-        DO WHILE (jm_hasMoreElements_1__hO__xEnumeration(HashtableUtil__uget_enumerationUtil((this)), (l_enumeration)) <> 0)
+        DO WHILE ((jm_hasMoreElements_1__hO__xEnumeration(HashtableUtil__uget_enumerationUtil((this)), (l_enumeration)) <> 0) _ANDALSO (jexc = 0))
             jdis = jr_aset((l_objectArray), jr_postinc(l_index), jm_nextElement_1__hO__xEnumeration(HashtableUtil__uget_enumerationUtil((this)), (l_enumeration)))
             IF (jexc <> 0) THEN
                 EXIT DO
@@ -163,8 +163,8 @@ FUNCTION HashtableUtil__m_getKeysAsList_1__pO__xABHashtable&& (this AS _INTEGER6
             HashtableUtil__m_getKeysAsList_1__pO__xABHashtable = 0
             EXIT FUNCTION
         END IF
-        DO WHILE (jm_hasMoreElements_1__hO__xEnumeration(HashtableUtil__uget_enumerationUtil((this)), (l_enumeration)) <> 0)
-            jdis = jm_add_1__hU((l_list), jm_nextElement_1__hO__xEnumeration(HashtableUtil__uget_enumerationUtil((this)), (l_enumeration)))
+        DO WHILE ((jm_hasMoreElements_1__hO__xEnumeration(HashtableUtil__uget_enumerationUtil((this)), (l_enumeration)) <> 0) _ANDALSO (jexc = 0))
+            jdis = jm_add_1__hU__xAny((l_list), jm_nextElement_1__hO__xEnumeration(HashtableUtil__uget_enumerationUtil((this)), (l_enumeration)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

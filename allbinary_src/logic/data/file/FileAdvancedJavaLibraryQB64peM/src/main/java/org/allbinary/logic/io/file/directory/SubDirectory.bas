@@ -122,7 +122,7 @@ FUNCTION SubDirectory__s_toString_1__pO&& (p_files AS _INTEGER64)
     DIM l_NEW_LINE AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N68567 AS _INTEGER64
+    DIM jfirst_N68581 AS _INTEGER64
     DIM l_file AS _INTEGER64
     jdis = SubDirectory__clinit
     l_files = p_files
@@ -143,12 +143,12 @@ FUNCTION SubDirectory__s_toString_1__pO&& (p_files AS _INTEGER64)
         END IF
         
             l_index = 0
-            jfirst_N68567 = -1
+            jfirst_N68581 = -1
             DO
-                IF (NOT jfirst_N68567) THEN
+                IF (NOT jfirst_N68581) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N68567 = 0
+                jfirst_N68581 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF

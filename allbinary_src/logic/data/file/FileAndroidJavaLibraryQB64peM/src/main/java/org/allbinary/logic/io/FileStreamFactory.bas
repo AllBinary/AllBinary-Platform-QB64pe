@@ -46,12 +46,15 @@ FUNCTION FileStreamFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION FileStreamFactory__s_getInstance_0&&
     jdis = FileStreamFactory__clinit
-        IF (FileStreamFactory__sget_SINGLETON = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+        IF ((FileStreamFactory__sget_SINGLETON = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             jdis = FileStreamFactory__sset_SINGLETON(FileStreamFactory__new_1(jm_getContext_0(ResourceUtil__s_getInstance_0)))
             IF (jexc <> 0) THEN
                 FileStreamFactory__s_getInstance_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            FileStreamFactory__s_getInstance_0 = 0
+            EXIT FUNCTION
         END IF
         FileStreamFactory__s_getInstance_0 = FileStreamFactory__sget_SINGLETON
         EXIT FUNCTION

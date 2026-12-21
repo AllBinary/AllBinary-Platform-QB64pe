@@ -128,7 +128,7 @@ FUNCTION ImageModifierUtil__m_setAlphaF_4__pOOID__xImage_Image_int_float&& (this
     l_image = p_image
     l_imageIndex = p_imageIndex
     l_alpha = p_alpha
-        IF (jr_aget(ImageModifierUtil__uget_alphaArray((this)), (l_imageIndex)) <> 0) THEN
+        IF ((jr_aget(ImageModifierUtil__uget_alphaArray((this)), (l_imageIndex)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jr_aset(ImageModifierUtil__uget_alphaArray((this)), (l_imageIndex), 0)
             IF (jexc <> 0) THEN
                 ImageModifierUtil__m_setAlphaF_4__pOOID__xImage_Image_int_float = 0
@@ -139,6 +139,9 @@ FUNCTION ImageModifierUtil__m_setAlphaF_4__pOOID__xImage_Image_int_float&& (this
                 ImageModifierUtil__m_setAlphaF_4__pOOID__xImage_Image_int_float = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ImageModifierUtil__m_setAlphaF_4__pOOID__xImage_Image_int_float = 0
+            EXIT FUNCTION
         END IF
     ImageModifierUtil__m_setAlphaF_4__pOOID__xImage_Image_int_float = 0
     EXIT FUNCTION
@@ -226,9 +229,13 @@ FUNCTION ImageModifierUtil__m_getImageArray_1__pA__xImageA&& (this AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_imageArray AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N79889 AS _INTEGER64
+    DIM jfirst_N79912 AS _INTEGER64
     l_originalImageArray = p_originalImageArray
         l_size = jr_alen((l_originalImageArray))
+        IF (jexc <> 0) THEN
+            ImageModifierUtil__m_getImageArray_1__pA__xImageA = 0
+            EXIT FUNCTION
+        END IF
         jdis = ImageModifierUtil__uset_alphaArray((this), jr_newArray((l_size)))
         IF (jexc <> 0) THEN
             ImageModifierUtil__m_getImageArray_1__pA__xImageA = 0
@@ -241,12 +248,12 @@ FUNCTION ImageModifierUtil__m_getImageArray_1__pA__xImageA&& (this AS _INTEGER64
         END IF
         
             l_index = 0
-            jfirst_N79889 = -1
+            jfirst_N79912 = -1
             DO
-                IF (NOT jfirst_N79889) THEN
+                IF (NOT jfirst_N79912) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N79889 = 0
+                jfirst_N79912 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -283,12 +290,15 @@ FUNCTION ImageModifierUtil__m_handleImage_3__pAIO__xImageA_int_Image&& (this AS 
             EXIT FUNCTION
         END IF
         IF (l_image3 <> 0) THEN
-            IF (((jm_isReady_0((l_image3)) <> 0) _ORELSE (jladd(jm_width_0((l_image3)), jm_height_0((l_image3))) <= 0)) _ORELSE (jm_getName_0((l_image)) = jgetf_FROM_DATA(ImageModifierUtil__uget_resourceCallbackStrings((this))))) THEN
+            IF ((((jm_isReady_0((l_image3)) <> 0) _ORELSE (jladd(jm_width_0((l_image3)), jm_height_0((l_image3))) <= 0)) _ORELSE (jm_getName_0((l_image)) = jgetf_FROM_DATA(ImageModifierUtil__uget_resourceCallbackStrings((this))))) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_copy_4__hAIOO__xImageA_int_Image_Image((this), (l_imageArray), (l_index), (l_image), (l_image3))
                 IF (jexc <> 0) THEN
                     ImageModifierUtil__m_handleImage_3__pAIO__xImageA_int_Image = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                ImageModifierUtil__m_handleImage_3__pAIO__xImageA_int_Image = 0
+                EXIT FUNCTION
             ELSE
                 l_callback = ImageModifierUtil_1__new_5((this), (l_image), (l_imageArray), (l_index), (l_image3))
                 IF (jexc <> 0) THEN
@@ -361,16 +371,20 @@ END FUNCTION
 FUNCTION ImageModifierUtil__m_reset_0&& (this AS _INTEGER64)
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N81767 AS _INTEGER64
+    DIM jfirst_N81790 AS _INTEGER64
         l_size = jr_alen(ImageModifierUtil__uget_alphaArray((this)))
+        IF (jexc <> 0) THEN
+            ImageModifierUtil__m_reset_0 = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = 0
-            jfirst_N81767 = -1
+            jfirst_N81790 = -1
             DO
-                IF (NOT jfirst_N81767) THEN
+                IF (NOT jfirst_N81790) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N81767 = 0
+                jfirst_N81790 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF

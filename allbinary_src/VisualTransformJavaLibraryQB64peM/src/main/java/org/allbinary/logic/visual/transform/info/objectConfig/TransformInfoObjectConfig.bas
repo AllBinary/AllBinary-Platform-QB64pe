@@ -57,7 +57,7 @@ FUNCTION TransformInfoObjectConfig__init_1&& (this AS _INTEGER64, p_transformInf
             TransformInfoObjectConfig__init_1 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_stringBuffer = StringMaker__new_0
             IF (jexc <> 0) THEN
                 TransformInfoObjectConfig__init_1 = 0
@@ -96,6 +96,9 @@ FUNCTION TransformInfoObjectConfig__init_1&& (this AS _INTEGER64, p_transformInf
                 TransformInfoObjectConfig__init_1 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            TransformInfoObjectConfig__init_1 = 0
+            EXIT FUNCTION
         END IF
     TransformInfoObjectConfig__init_1 = 0
     EXIT FUNCTION
@@ -139,7 +142,7 @@ FUNCTION TransformInfoObjectConfig__init_2&& (this AS _INTEGER64, p_transformInf
                 EXIT FUNCTION
             END IF
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_stringBuffer = StringMaker__new_0
             IF (jexc <> 0) THEN
                 TransformInfoObjectConfig__init_2 = 0
@@ -178,6 +181,9 @@ FUNCTION TransformInfoObjectConfig__init_2&& (this AS _INTEGER64, p_transformInf
                 TransformInfoObjectConfig__init_2 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            TransformInfoObjectConfig__init_2 = 0
+            EXIT FUNCTION
         END IF
     TransformInfoObjectConfig__init_2 = 0
     EXIT FUNCTION
@@ -236,7 +242,7 @@ FUNCTION TransformInfoObjectConfig__init_3&& (this AS _INTEGER64, p_transformInf
             TransformInfoObjectConfig__init_3 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_stringBuffer = StringMaker__new_0
             IF (jexc <> 0) THEN
                 TransformInfoObjectConfig__init_3 = 0
@@ -275,6 +281,9 @@ FUNCTION TransformInfoObjectConfig__init_3&& (this AS _INTEGER64, p_transformInf
                 TransformInfoObjectConfig__init_3 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            TransformInfoObjectConfig__init_3 = 0
+            EXIT FUNCTION
         END IF
     TransformInfoObjectConfig__init_3 = 0
     EXIT FUNCTION
@@ -336,7 +345,7 @@ FUNCTION TransformInfoObjectConfig__m_containsView_1__pO__xTransformInfoInterfac
     DIM l_viewNodeList AS _INTEGER64
     DIM l_numberOfViews AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N74293 AS _INTEGER64
+    DIM jfirst_N74463 AS _INTEGER64
     DIM l_viewNode AS _INTEGER64
     DIM l_viewAttributes AS _INTEGER64
     DIM l_attrNode AS _INTEGER64
@@ -358,12 +367,12 @@ FUNCTION TransformInfoObjectConfig__m_containsView_1__pO__xTransformInfoInterfac
         END IF
         
             l_index = 0
-            jfirst_N74293 = -1
+            jfirst_N74463 = -1
             DO
-                IF (NOT jfirst_N74293) THEN
+                IF (NOT jfirst_N74463) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N74293 = 0
+                jfirst_N74463 = 0
                 IF (NOT (l_index < l_numberOfViews)) THEN
                     EXIT DO
                 END IF
@@ -379,9 +388,11 @@ FUNCTION TransformInfoObjectConfig__m_containsView_1__pO__xTransformInfoInterfac
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_compareTo_1__hU(jm_getName_0((l_transformInfoInterface)), jm_getValue_0((l_attrNode))) = 0) THEN
+            IF ((jm_compareTo_1__hU(jm_getName_0((l_transformInfoInterface)), jm_getValue_0((l_attrNode))) = 0) _ANDALSO (jexc = 0)) THEN
                 TransformInfoObjectConfig__m_containsView_1__pO__xTransformInfoInterface = 1
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
@@ -446,7 +457,7 @@ FUNCTION TransformInfoObjectConfig__m_getNodeVector_1__pS&& (this AS _INTEGER64,
             TransformInfoObjectConfig__m_getNodeVector_1__pS = 0
             EXIT FUNCTION
         END IF
-        IF ((l_componentsNodeList <> 0) _ANDALSO (jm_getLength_0((l_componentsNodeList)) > 0)) THEN
+        IF (((l_componentsNodeList <> 0) _ANDALSO (jm_getLength_0((l_componentsNodeList)) > 0)) _ANDALSO (jexc = 0)) THEN
             l_viewNodeVector = DomSearchHelper__s_getAllNodes_2__hSU(jgetf_NAME(TransformInfoData__s_getInstance_0), jm_getChildNodes_0(jm_item_1__hI((l_componentsNodeList), 0)))
             IF (jexc <> 0) THEN
                 TransformInfoObjectConfig__m_getNodeVector_1__pS = 0
@@ -457,7 +468,7 @@ FUNCTION TransformInfoObjectConfig__m_getNodeVector_1__pS&& (this AS _INTEGER64,
                 TransformInfoObjectConfig__m_getNodeVector_1__pS = 0
                 EXIT FUNCTION
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_stringBuffer = StringMaker__new_0
                 IF (jexc <> 0) THEN
                     TransformInfoObjectConfig__m_getNodeVector_1__pS = 0
@@ -488,8 +499,14 @@ FUNCTION TransformInfoObjectConfig__m_getNodeVector_1__pS&& (this AS _INTEGER64,
                     TransformInfoObjectConfig__m_getNodeVector_1__pS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                TransformInfoObjectConfig__m_getNodeVector_1__pS = 0
+                EXIT FUNCTION
             END IF
             TransformInfoObjectConfig__m_getNodeVector_1__pS = l_viewNodeVector
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            TransformInfoObjectConfig__m_getNodeVector_1__pS = 0
             EXIT FUNCTION
         END IF
         TransformInfoObjectConfig__m_getNodeVector_1__pS = BasicArrayListD__new_0
@@ -503,7 +520,7 @@ FUNCTION TransformInfoObjectConfig__m_getTransformDomNodes_1__pS&& (this AS _INT
     DIM l_viewNodeVector AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N75885 AS _INTEGER64
+    DIM jfirst_N76055 AS _INTEGER64
     DIM l_viewNode AS _INTEGER64
     l_nodeName = p_nodeName
         l_viewVector = BasicArrayListD__new_0
@@ -523,12 +540,12 @@ FUNCTION TransformInfoObjectConfig__m_getTransformDomNodes_1__pS&& (this AS _INT
         END IF
         
             l_index = 0
-            jfirst_N75885 = -1
+            jfirst_N76055 = -1
             DO
-                IF (NOT jfirst_N75885) THEN
+                IF (NOT jfirst_N76055) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N75885 = 0
+                jfirst_N76055 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -556,7 +573,7 @@ FUNCTION TransformInfoObjectConfig__m_getTransforms_1__pS&& (this AS _INTEGER64,
     DIM l_viewNodeVector AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N76282 AS _INTEGER64
+    DIM jfirst_N76452 AS _INTEGER64
     DIM l_viewNode AS _INTEGER64
     l_nodeName = p_nodeName
         l_viewVector = BasicArrayListD__new_0
@@ -576,12 +593,12 @@ FUNCTION TransformInfoObjectConfig__m_getTransforms_1__pS&& (this AS _INTEGER64,
         END IF
         
             l_index = 0
-            jfirst_N76282 = -1
+            jfirst_N76452 = -1
             DO
-                IF (NOT jfirst_N76282) THEN
+                IF (NOT jfirst_N76452) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N76282 = 0
+                jfirst_N76452 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -589,7 +606,7 @@ FUNCTION TransformInfoObjectConfig__m_getTransforms_1__pS&& (this AS _INTEGER64,
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_add_1__hU((l_viewVector), jm_getTransformInfoInterface_0(TransformInfoDomNode__new_1((l_viewNode))))
+            jdis = jm_add_1__hU__xTransformInfoInterface((l_viewVector), jm_getTransformInfoInterface_0(TransformInfoDomNode__new_1((l_viewNode))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -611,7 +628,7 @@ FUNCTION TransformInfoObjectConfig__m_getTransformsGroup_1__pS&& (this AS _INTEG
     DIM l_componentsNode AS _INTEGER64
     DIM l_length AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N77135 AS _INTEGER64
+    DIM jfirst_N77305 AS _INTEGER64
     DIM l_node AS _INTEGER64
     DIM l_attributes AS _INTEGER64
     DIM l_attrNode AS _INTEGER64
@@ -619,15 +636,18 @@ FUNCTION TransformInfoObjectConfig__m_getTransformsGroup_1__pS&& (this AS _INTEG
     DIM l_viewNodeVector AS _INTEGER64
     DIM l_numberOfViews AS _INTEGER64
     DIM l_size AS _INTEGER64
-    DIM jfirst_N77773 AS _INTEGER64
+    DIM jfirst_N77943 AS _INTEGER64
     DIM l_viewNode AS _INTEGER64
     l_group = p_group
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(TransformInfoObjectConfig__uget_logUtil((this)), jr_concat(jr_str("Started: "), (l_group)), (this), jr_str("getTransformsGroup()"))
             IF (jexc <> 0) THEN
                 TransformInfoObjectConfig__m_getTransformsGroup_1__pS = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            TransformInfoObjectConfig__m_getTransformsGroup_1__pS = 0
+            EXIT FUNCTION
         END IF
         l_viewVector = BasicArrayListD__new_0
         IF (jexc <> 0) THEN
@@ -644,7 +664,7 @@ FUNCTION TransformInfoObjectConfig__m_getTransformsGroup_1__pS&& (this AS _INTEG
             TransformInfoObjectConfig__m_getTransformsGroup_1__pS = 0
             EXIT FUNCTION
         END IF
-        IF ((l_componentsNodeList <> 0) _ANDALSO (jm_getLength_0((l_componentsNodeList)) > 0)) THEN
+        IF (((l_componentsNodeList <> 0) _ANDALSO (jm_getLength_0((l_componentsNodeList)) > 0)) _ANDALSO (jexc = 0)) THEN
             l_componentsNode = jm_item_1__hI((l_componentsNodeList), 0)
             IF (jexc <> 0) THEN
                 TransformInfoObjectConfig__m_getTransformsGroup_1__pS = 0
@@ -657,12 +677,12 @@ FUNCTION TransformInfoObjectConfig__m_getTransformsGroup_1__pS&& (this AS _INTEG
             END IF
             
                 l_index = 0
-                jfirst_N77135 = -1
+                jfirst_N77305 = -1
                 DO
-                    IF (NOT jfirst_N77135) THEN
+                    IF (NOT jfirst_N77305) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N77135 = 0
+                    jfirst_N77305 = 0
                     IF (NOT (l_index < l_length)) THEN
                         EXIT DO
                     END IF
@@ -682,8 +702,10 @@ FUNCTION TransformInfoObjectConfig__m_getTransformsGroup_1__pS&& (this AS _INTEG
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_compareTo_1__hS((l_value), (l_group)) = 0) THEN
+                IF ((jm_compareTo_1__hS((l_value), (l_group)) = 0) _ANDALSO (jexc = 0)) THEN
                     l_componentsNode = l_node
+                    EXIT DO
+                ELSEIF (jexc <> 0) THEN
                     EXIT DO
                 END IF
                 LOOP
@@ -701,12 +723,15 @@ FUNCTION TransformInfoObjectConfig__m_getTransformsGroup_1__pS&& (this AS _INTEG
                 TransformInfoObjectConfig__m_getTransformsGroup_1__pS = 0
                 EXIT FUNCTION
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(TransformInfoObjectConfig__uget_logUtil((this)), jr_concat(jr_str("Number Of Nodes: "), jr_strOfLong((l_numberOfViews))), (this), jr_str("getTransformsGroup()"))
                 IF (jexc <> 0) THEN
                     TransformInfoObjectConfig__m_getTransformsGroup_1__pS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                TransformInfoObjectConfig__m_getTransformsGroup_1__pS = 0
+                EXIT FUNCTION
             END IF
             l_size = jm_size_0((l_viewNodeVector))
             IF (jexc <> 0) THEN
@@ -715,12 +740,12 @@ FUNCTION TransformInfoObjectConfig__m_getTransformsGroup_1__pS&& (this AS _INTEG
             END IF
             
                 l_index = 0
-                jfirst_N77773 = -1
+                jfirst_N77943 = -1
                 DO
-                    IF (NOT jfirst_N77773) THEN
+                    IF (NOT jfirst_N77943) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N77773 = 0
+                    jfirst_N77943 = 0
                     IF (NOT (l_index < l_size)) THEN
                         EXIT DO
                     END IF
@@ -737,8 +762,11 @@ FUNCTION TransformInfoObjectConfig__m_getTransformsGroup_1__pS&& (this AS _INTEG
                 TransformInfoObjectConfig__m_getTransformsGroup_1__pS = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            TransformInfoObjectConfig__m_getTransformsGroup_1__pS = 0
+            EXIT FUNCTION
         ELSE
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 IF (l_componentsNodeList = 0) THEN
                     jdis = jm_putF_3__hSOS(TransformInfoObjectConfig__uget_logUtil((this)), jr_str("Number Of Nodes: NULL"), (this), jr_str("getTransformsGroup()"))
                     IF (jexc <> 0) THEN
@@ -752,6 +780,9 @@ FUNCTION TransformInfoObjectConfig__m_getTransformsGroup_1__pS&& (this AS _INTEG
                         EXIT FUNCTION
                     END IF
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                TransformInfoObjectConfig__m_getTransformsGroup_1__pS = 0
+                EXIT FUNCTION
             END IF
         END IF
         TransformInfoObjectConfig__m_getTransformsGroup_1__pS = l_viewVector
@@ -843,6 +874,9 @@ FUNCTION TransformInfoObjectConfig__m_toString_0&& (this AS _INTEGER64)
         DO
             IF (TransformInfoObjectConfig__uget_document((this)) <> 0) THEN
                 TransformInfoObjectConfig__m_toString_0 = XmlDocumentHelper__s_toString_1__hO(TransformInfoObjectConfig__uget_document((this)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
                 EXIT FUNCTION
             ELSE
                 TransformInfoObjectConfig__m_toString_0 = 0
@@ -853,12 +887,15 @@ FUNCTION TransformInfoObjectConfig__m_toString_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(TransformInfoObjectConfig__uget_logUtil((this)), jr_str("DOM Document error"), (this), jgetf_TOSTRING(TransformInfoObjectConfig__uget_commonStrings((this))))
                 IF (jexc <> 0) THEN
                     TransformInfoObjectConfig__m_toString_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                TransformInfoObjectConfig__m_toString_0 = 0
+                EXIT FUNCTION
             END IF
             TransformInfoObjectConfig__m_toString_0 = 0
             EXIT FUNCTION

@@ -115,7 +115,9 @@ FUNCTION StreamUtil__m_getByteArray_3__pOOA__xInputStream_ByteArrayOutputStream_
     DIM l_outputStream2 AS _INTEGER64
     DIM l_byteArray AS _INTEGER64
     DIM l_outputStream AS _INTEGER64
+    DIM jreturning AS _INTEGER64
     DIM l_e AS _INTEGER64
+    DIM jsaver_N69233 AS _INTEGER64
     DIM jsave_N69233 AS _INTEGER64
     l_inputStream = p_inputStream
     l_outputStream2 = p_outputStream2
@@ -127,18 +129,26 @@ FUNCTION StreamUtil__m_getByteArray_3__pOOA__xInputStream_ByteArrayOutputStream_
                 EXIT DO
             END IF
             StreamUtil__m_getByteArray_3__pOOA__xInputStream_ByteArrayOutputStream_byteA = jm_toByteArray_0((l_outputStream))
-            EXIT FUNCTION
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jreturning = -1
+            EXIT DO
             EXIT DO
         LOOP
+        DO
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
-                StreamUtil__m_getByteArray_3__pOOA__xInputStream_ByteArrayOutputStream_byteA = 0
-                EXIT FUNCTION
+                EXIT DO
             END IF
         END IF
+            EXIT DO
+        LOOP
+            jsaver_N69233 = jreturning
+            jreturning = 0
             jsave_N69233 = jexc
             jexc = 0
             jdis = jm_close_1__hO__xByteArrayOutputStream((this), (l_outputStream))
@@ -148,7 +158,11 @@ FUNCTION StreamUtil__m_getByteArray_3__pOOA__xInputStream_ByteArrayOutputStream_
             END IF
             IF (jexc = 0) THEN
                 jexc = jsave_N69233
+                jreturning = jsaver_N69233
             END IF
+        IF ((jreturning <> 0) _ANDALSO (jexc = 0)) THEN
+            EXIT FUNCTION
+        END IF
         IF (jexc <> 0) THEN
             StreamUtil__m_getByteArray_3__pOOA__xInputStream_ByteArrayOutputStream_byteA = 0
             EXIT FUNCTION

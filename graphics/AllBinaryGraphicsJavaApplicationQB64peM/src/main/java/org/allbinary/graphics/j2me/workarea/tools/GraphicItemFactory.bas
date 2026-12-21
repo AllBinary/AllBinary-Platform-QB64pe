@@ -110,7 +110,7 @@ FUNCTION GraphicItemFactory__m_getInstance_1__pO__xBasicArrayList&& (this AS _IN
     DIM l_numberOfItems AS _INTEGER64
     DIM l_graphicItemHashMap AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N71269 AS _INTEGER64
+    DIM jfirst_N71283 AS _INTEGER64
     DIM l_graphicItem AS _INTEGER64
     l_graphicItemNodeList = p_graphicItemNodeList
         l_numberOfItems = jm_size_0((l_graphicItemNodeList))
@@ -123,16 +123,19 @@ FUNCTION GraphicItemFactory__m_getInstance_1__pO__xBasicArrayList&& (this AS _IN
             GraphicItemFactory__m_getInstance_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
-        IF (LOGGING__s_contains_1__hU(LOGGING__sget_MENUEVENT) <> 0) THEN
+        IF ((LOGGING__s_contains_1__hU(LOGGING__sget_MENUEVENT) <> 0) _ANDALSO (jexc = 0)) THEN
+        ELSEIF (jexc <> 0) THEN
+            GraphicItemFactory__m_getInstance_1__pO__xBasicArrayList = 0
+            EXIT FUNCTION
         END IF
         
             l_index = 0
-            jfirst_N71269 = -1
+            jfirst_N71283 = -1
             DO
-                IF (NOT jfirst_N71269) THEN
+                IF (NOT jfirst_N71283) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N71269 = 0
+                jfirst_N71283 = 0
                 IF (NOT (l_index < l_numberOfItems)) THEN
                     EXIT DO
                 END IF
@@ -140,7 +143,7 @@ FUNCTION GraphicItemFactory__m_getInstance_1__pO__xBasicArrayList&& (this AS _IN
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_put_2__hUO((l_graphicItemHashMap), jm_getTreeNode_0((l_graphicItem)), (l_graphicItem))
+            jdis = jm_put_2__hUO__xMutableTreeNode_GraphicItemInterface((l_graphicItemHashMap), jm_getTreeNode_0((l_graphicItem)), (l_graphicItem))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

@@ -406,8 +406,11 @@ FUNCTION AndroidOS__m_isOverScan_0&& (this AS _INTEGER64)
             AndroidOS__m_isOverScan_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_indexOf_1__hS(jm_toLowerCase_0(jm_getDevice_0((l_properties))), AndroidOS__uget_OUYA((this))) >= 0) THEN
+        IF ((jm_indexOf_1__hS(jm_toLowerCase_0(jm_getDevice_0((l_properties))), AndroidOS__uget_OUYA((this))) >= 0) _ANDALSO (jexc = 0)) THEN
             AndroidOS__m_isOverScan_0 = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            AndroidOS__m_isOverScan_0 = 0
             EXIT FUNCTION
         END IF
         AndroidOS__m_isOverScan_0 = 0

@@ -153,7 +153,7 @@ FUNCTION LineAnimation__m_paintXY_3__pOII__xGraphics_int_int&& (this AS _INTEGER
             LineAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_drawLine_4__hUUUU((l_graphics), jr_aget(jr_aget((l_currentLine), 0), 0), jr_aget(jr_aget((l_currentLine), 0), 1), jr_aget(jr_aget((l_currentLine), 1), 0), jr_aget(jr_aget((l_currentLine), 1), 1))
+        jdis = jm_drawLine_4__hIIII((l_graphics), jr_aget(jr_aget((l_currentLine), 0), 0), jr_aget(jr_aget((l_currentLine), 0), 1), jr_aget(jr_aget((l_currentLine), 1), 0), jr_aget(jr_aget((l_currentLine), 1), 1))
         IF (jexc <> 0) THEN
             LineAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION

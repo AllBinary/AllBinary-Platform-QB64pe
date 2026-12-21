@@ -95,9 +95,11 @@ FUNCTION BasketHelper__m_isBasketEmpty_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_intValue_0(jm_getNumberOfItems_0((l_basket))) <= 0) THEN
+            IF ((jm_intValue_0(jm_getNumberOfItems_0((l_basket))) <= 0) _ANDALSO (jexc = 0)) THEN
                 BasketHelper__m_isBasketEmpty_0 = 1
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 BasketHelper__m_isBasketEmpty_0 = 0
                 EXIT FUNCTION
@@ -107,12 +109,15 @@ FUNCTION BasketHelper__m_isBasketEmpty_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(BasketHelper__uget_logUtil((this)), jgetf_EXCEPTION(BasketHelper__uget_commonStrings((this))), (this), jr_str("isBasketEmpty()"), (l_e))
                 IF (jexc <> 0) THEN
                     BasketHelper__m_isBasketEmpty_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                BasketHelper__m_isBasketEmpty_0 = 0
+                EXIT FUNCTION
             END IF
             BasketHelper__m_isBasketEmpty_0 = 1
             EXIT FUNCTION

@@ -100,7 +100,7 @@ FUNCTION FormInputProcessor__m_keyPressedByDevice_2__pII&& (this AS _INTEGER64, 
     l_keyCode = p_keyCode
     l_deviceId = p_deviceId
         DO
-            jdis = PreLogUtil__s_put_3__hSOU(jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0, jgetf_KEY_CODE_LABEL(FormInputProcessor__uget_inputFactory((this)))), (l_keyCode)), jgetf_SPACE(CommonSeps__s_getInstance_0)), jgetf_DEVICE_ID_LABEL(FormInputProcessor__uget_inputFactory((this)))), (l_deviceId))), (this), jgetf_KEY_PRESSED(FormInputProcessor__uget_gameInputStrings((this))))
+            jdis = PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0, jgetf_KEY_CODE_LABEL(FormInputProcessor__uget_inputFactory((this)))), (l_keyCode)), jgetf_SPACE(CommonSeps__s_getInstance_0)), jgetf_DEVICE_ID_LABEL(FormInputProcessor__uget_inputFactory((this)))), (l_deviceId))), (this), jgetf_KEY_PRESSED(FormInputProcessor__uget_gameInputStrings((this))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -151,8 +151,8 @@ FUNCTION FormInputProcessor__m_keyReleasedByDevice_3__pOII__xCanvas_int_int&& (t
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_isEnter_1__hO__xInput(FormInputProcessor__uget_platformKeyFactory((this)), (l_input)) <> 0) THEN
-                jdis = PreLogUtil__s_put_3__hSOU(jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0, jgetf_KEY_CODE_LABEL(FormInputProcessor__uget_inputFactory((this)))), (l_keyCode)), jgetf_SPACE(CommonSeps__s_getInstance_0)), jgetf_DEVICE_ID_LABEL(FormInputProcessor__uget_inputFactory((this)))), (l_deviceId))), (this), jgetf_KEY_RELEASED(FormInputProcessor__uget_gameInputStrings((this))))
+            IF ((jm_isEnter_1__hO__xInput(FormInputProcessor__uget_platformKeyFactory((this)), (l_input)) <> 0) _ANDALSO (jexc = 0)) THEN
+                jdis = PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0, jgetf_KEY_CODE_LABEL(FormInputProcessor__uget_inputFactory((this)))), (l_keyCode)), jgetf_SPACE(CommonSeps__s_getInstance_0)), jgetf_DEVICE_ID_LABEL(FormInputProcessor__uget_inputFactory((this)))), (l_deviceId))), (this), jgetf_KEY_RELEASED(FormInputProcessor__uget_gameInputStrings((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -173,6 +173,8 @@ FUNCTION FormInputProcessor__m_keyReleasedByDevice_3__pOII__xCanvas_int_int&& (t
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EXIT DO
         LOOP

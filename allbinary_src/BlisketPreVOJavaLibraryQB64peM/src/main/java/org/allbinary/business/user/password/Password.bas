@@ -85,20 +85,26 @@ FUNCTION Password__m_isValid_0&& (this AS _INTEGER64)
         END IF
         DO
             l_valid = 1
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VALIDATION(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VALIDATION(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(Password__uget_logUtil((this)), jr_concat(jr_str("Password: "), Password__uget_password((this))), (this), jgetf_IS_VALID((l_commonStrings)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (jnot(jm_isValidRequired_3__hSII(StringValidationUtil__s_getInstance_0, Password__uget_password((this)), 6, UserData__sget_MAXLEN)) <> 0) THEN
-                IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VALIDATION(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jnot(jm_isValidRequired_3__hSII(StringValidationUtil__s_getInstance_0, Password__uget_password((this)), 6, UserData__sget_MAXLEN)) <> 0) _ANDALSO (jexc = 0)) THEN
+                IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VALIDATION(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_putF_3__hSOS(Password__uget_logUtil((this)), jr_str("Password is invalid"), (this), jgetf_IS_VALID((l_commonStrings)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 l_valid = 0
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             Password__m_isValid_0 = l_valid
             EXIT FUNCTION
@@ -107,12 +113,15 @@ FUNCTION Password__m_isValid_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VALIDATIONERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VALIDATIONERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSSSU(Password__uget_logUtil((this)), jr_str("Failed to validate form"), jr_str("Password"), jgetf_IS_VALID((l_commonStrings)), (l_e))
                 IF (jexc <> 0) THEN
                     Password__m_isValid_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                Password__m_isValid_0 = 0
+                EXIT FUNCTION
             END IF
             Password__m_isValid_0 = 0
             EXIT FUNCTION
@@ -126,8 +135,11 @@ FUNCTION Password__m_isValid_0&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION Password__m_getValidationInfo_0&& (this AS _INTEGER64)
     DIM l_stringUtil AS _INTEGER64
-        IF (jnot(jm_isValidRequired_3__hSII(StringValidationUtil__s_getInstance_0, Password__uget_password((this)), 6, UserData__sget_MAXLEN)) <> 0) THEN
+        IF ((jnot(jm_isValidRequired_3__hSII(StringValidationUtil__s_getInstance_0, Password__uget_password((this)), 6, UserData__sget_MAXLEN)) <> 0) _ANDALSO (jexc = 0)) THEN
             Password__m_getValidationInfo_0 = jr_str("Please enter a Password with more than 6 characters.<br />")
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            Password__m_getValidationInfo_0 = 0
             EXIT FUNCTION
         END IF
         l_stringUtil = StringUtil__s_getInstance_0
@@ -170,7 +182,7 @@ FUNCTION Password__m_toVector_1__pS&& (this AS _INTEGER64, p_secret AS _INTEGER6
             Password__m_toVector_1__pS = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_add_1__hU((l_vector), jm_encrypt_1__hS(SuperCrypt__new_1((l_random)), Password__uget_password((this))))
+        jdis = jm_add_1__hS((l_vector), jm_encrypt_1__hS(SuperCrypt__new_1((l_random)), Password__uget_password((this))))
         IF (jexc <> 0) THEN
             Password__m_toVector_1__pS = 0
             EXIT FUNCTION
@@ -210,7 +222,7 @@ FUNCTION Password__m_toHashMap_1__pS&& (this AS _INTEGER64, p_secret AS _INTEGER
             Password__m_toHashMap_1__pS = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hSU((l_values), UserData__sget_PASSWORD, jm_encrypt_1__hS(SuperCrypt__new_1((l_random)), Password__uget_password((this))))
+        jdis = jm_put_2__hSS((l_values), UserData__sget_PASSWORD, jm_encrypt_1__hS(SuperCrypt__new_1((l_random)), Password__uget_password((this))))
         IF (jexc <> 0) THEN
             Password__m_toHashMap_1__pS = 0
             EXIT FUNCTION

@@ -51,12 +51,15 @@ FUNCTION CancelTouchButtonInputFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION CancelTouchButtonInputFactory__s_getInstance_0&&
     jdis = CancelTouchButtonInputFactory__clinit
-        IF (CancelTouchButtonInputFactory__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+        IF ((CancelTouchButtonInputFactory__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             jdis = CancelTouchButtonInputFactory__sset_instance(CancelTouchButtonInputFactory__new_0)
             IF (jexc <> 0) THEN
                 CancelTouchButtonInputFactory__s_getInstance_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            CancelTouchButtonInputFactory__s_getInstance_0 = 0
+            EXIT FUNCTION
         END IF
         CancelTouchButtonInputFactory__s_getInstance_0 = CancelTouchButtonInputFactory__sget_instance
         EXIT FUNCTION
@@ -86,7 +89,7 @@ FUNCTION CancelTouchButtonInputFactory__init_0&& (this AS _INTEGER64)
                     l_index = ji((l_index - 1))
                 END IF
                 jfirst_N67580 = 0
-                IF (NOT (l_index >= 0)) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jr_aset(CancelTouchButtonInputFactory__uget_cancelInputArray((this)), (l_index), jgetf_NONE((l_basicTouchInputFactory)))

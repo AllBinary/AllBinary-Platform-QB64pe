@@ -188,6 +188,9 @@ FUNCTION DomHelper__m_toString_1__pO__xDocument&& (this AS _INTEGER64, p_documen
                 EXIT DO
             END IF
             DomHelper__m_toString_1__pO__xDocument = jm_toString_0((l_byteArrayOutputStream))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -265,7 +268,7 @@ FUNCTION DomHelper__m_getChildNodeList_2__pSO__xString_NodeList&& (this AS _INTE
     DIM l_nodeList AS _INTEGER64
     DIM l_numberOfNodes AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N71514 AS _INTEGER64
+    DIM jfirst_N71528 AS _INTEGER64
     DIM l_node AS _INTEGER64
     l_nodeName = p_nodeName
     l_nodeList = p_nodeList
@@ -276,12 +279,12 @@ FUNCTION DomHelper__m_getChildNodeList_2__pSO__xString_NodeList&& (this AS _INTE
         END IF
         
             l_index = 0
-            jfirst_N71514 = -1
+            jfirst_N71528 = -1
             DO
-                IF (NOT jfirst_N71514) THEN
+                IF (NOT jfirst_N71528) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N71514 = 0
+                jfirst_N71528 = 0
                 IF (NOT (l_index < l_numberOfNodes)) THEN
                     EXIT DO
                 END IF
@@ -289,9 +292,11 @@ FUNCTION DomHelper__m_getChildNodeList_2__pSO__xString_NodeList&& (this AS _INTE
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_compareTo_1__hS(jm_getNodeName_0((l_node)), (l_nodeName)) = 0) THEN
+            IF ((jm_compareTo_1__hS(jm_getNodeName_0((l_node)), (l_nodeName)) = 0) _ANDALSO (jexc = 0)) THEN
                 DomHelper__m_getChildNodeList_2__pSO__xString_NodeList = jm_getChildNodes_0((l_node))
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
@@ -313,7 +318,7 @@ FUNCTION DomHelper__m_getChildrenWithoutTextNodes_2__pSO__xString_NodeList&& (th
     DIM l_childNodeList AS _INTEGER64
     DIM l_numberOfChildren AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N71966 AS _INTEGER64
+    DIM jfirst_N71980 AS _INTEGER64
     DIM l_node AS _INTEGER64
     l_nodeName = p_nodeName
     l_nodeList = p_nodeList
@@ -334,12 +339,12 @@ FUNCTION DomHelper__m_getChildrenWithoutTextNodes_2__pSO__xString_NodeList&& (th
         END IF
         
             l_index = 0
-            jfirst_N71966 = -1
+            jfirst_N71980 = -1
             DO
-                IF (NOT jfirst_N71966) THEN
+                IF (NOT jfirst_N71980) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N71966 = 0
+                jfirst_N71980 = 0
                 IF (NOT (l_index < l_numberOfChildren)) THEN
                     EXIT DO
                 END IF
@@ -347,11 +352,13 @@ FUNCTION DomHelper__m_getChildrenWithoutTextNodes_2__pSO__xString_NodeList&& (th
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_getNodeType_0((l_node)) <> Node__sget_TEXT_NODE) THEN
+            IF ((jm_getNodeType_0((l_node)) <> Node__sget_TEXT_NODE) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_add_1__hO__xNode((l_list), (l_node))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
@@ -368,7 +375,7 @@ FUNCTION DomHelper__m_getWithoutTextNodes_1__pO__xNodeList&& (this AS _INTEGER64
     DIM l_list AS _INTEGER64
     DIM l_numberOfChildren AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N72341 AS _INTEGER64
+    DIM jfirst_N72355 AS _INTEGER64
     DIM l_node AS _INTEGER64
     l_nodeList = p_nodeList
         l_list = BasicArrayListD__new_0
@@ -383,12 +390,12 @@ FUNCTION DomHelper__m_getWithoutTextNodes_1__pO__xNodeList&& (this AS _INTEGER64
         END IF
         
             l_index = 0
-            jfirst_N72341 = -1
+            jfirst_N72355 = -1
             DO
-                IF (NOT jfirst_N72341) THEN
+                IF (NOT jfirst_N72355) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N72341 = 0
+                jfirst_N72355 = 0
                 IF (NOT (l_index < l_numberOfChildren)) THEN
                     EXIT DO
                 END IF
@@ -396,11 +403,13 @@ FUNCTION DomHelper__m_getWithoutTextNodes_1__pO__xNodeList&& (this AS _INTEGER64
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_getNodeType_0((l_node)) <> Node__sget_TEXT_NODE) THEN
+            IF ((jm_getNodeType_0((l_node)) <> Node__sget_TEXT_NODE) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_add_1__hO__xNode((l_list), (l_node))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
@@ -417,7 +426,7 @@ FUNCTION DomHelper__m_searchNodeList_2__pSO__xString_NodeList&& (this AS _INTEGE
     DIM l_nodeList AS _INTEGER64
     DIM l_numberOfNodes AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N72660 AS _INTEGER64
+    DIM jfirst_N72674 AS _INTEGER64
     DIM l_node AS _INTEGER64
     l_nodeName = p_nodeName
     l_nodeList = p_nodeList
@@ -428,12 +437,12 @@ FUNCTION DomHelper__m_searchNodeList_2__pSO__xString_NodeList&& (this AS _INTEGE
         END IF
         
             l_index = 0
-            jfirst_N72660 = -1
+            jfirst_N72674 = -1
             DO
-                IF (NOT jfirst_N72660) THEN
+                IF (NOT jfirst_N72674) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N72660 = 0
+                jfirst_N72674 = 0
                 IF (NOT (l_index < l_numberOfNodes)) THEN
                     EXIT DO
                 END IF
@@ -445,9 +454,11 @@ FUNCTION DomHelper__m_searchNodeList_2__pSO__xString_NodeList&& (this AS _INTEGE
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_compareTo_1__hS(jm_getNodeName_0((l_node)), (l_nodeName)) = 0) THEN
+            IF ((jm_compareTo_1__hS(jm_getNodeName_0((l_node)), (l_nodeName)) = 0) _ANDALSO (jexc = 0)) THEN
                 DomHelper__m_searchNodeList_2__pSO__xString_NodeList = l_node
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
@@ -467,7 +478,7 @@ FUNCTION DomHelper__m_searchNodeList_2__pSO__xString_BasicArrayList&& (this AS _
     DIM l_nodeList AS _INTEGER64
     DIM l_numberOfNodes AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N73066 AS _INTEGER64
+    DIM jfirst_N73080 AS _INTEGER64
     DIM l_node AS _INTEGER64
     l_nodeName = p_nodeName
     l_nodeList = p_nodeList
@@ -478,12 +489,12 @@ FUNCTION DomHelper__m_searchNodeList_2__pSO__xString_BasicArrayList&& (this AS _
         END IF
         
             l_index = 0
-            jfirst_N73066 = -1
+            jfirst_N73080 = -1
             DO
-                IF (NOT jfirst_N73066) THEN
+                IF (NOT jfirst_N73080) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N73066 = 0
+                jfirst_N73080 = 0
                 IF (NOT (l_index < l_numberOfNodes)) THEN
                     EXIT DO
                 END IF
@@ -495,9 +506,11 @@ FUNCTION DomHelper__m_searchNodeList_2__pSO__xString_BasicArrayList&& (this AS _
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_compareTo_1__hS(jm_getNodeName_0((l_node)), (l_nodeName)) = 0) THEN
+            IF ((jm_compareTo_1__hS(jm_getNodeName_0((l_node)), (l_nodeName)) = 0) _ANDALSO (jexc = 0)) THEN
                 DomHelper__m_searchNodeList_2__pSO__xString_BasicArrayList = l_node
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN

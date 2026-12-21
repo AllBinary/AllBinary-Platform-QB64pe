@@ -192,12 +192,15 @@ FUNCTION GameDifficultyOptions__m_add_3__pOSI__xBasicArrayList_String_int&& (thi
             GameDifficultyOptions__m_add_3__pOSI__xBasicArrayList_String_int = 0
             EXIT FUNCTION
         END IF
-        IF (jm_size_0((l_list)) > 0) THEN
+        IF ((jm_size_0((l_list)) > 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setSelectedIndex_2__hIZ((l_choiceGroup), 0, 1)
             IF (jexc <> 0) THEN
                 GameDifficultyOptions__m_add_3__pOSI__xBasicArrayList_String_int = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            GameDifficultyOptions__m_add_3__pOSI__xBasicArrayList_String_int = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_appendItem_2__hOO(GameDifficultyOptions__uget_meUtil((this)), (this), (l_choiceGroup))
         IF (jexc <> 0) THEN

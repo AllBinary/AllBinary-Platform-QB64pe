@@ -83,7 +83,7 @@ FUNCTION CacheType__m_toString_0&& (this AS _INTEGER64)
             CacheType__m_toString_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_append_1((l_stringBuffer), jr_strOf(jm_getVendor_0((this))))
+        jdis = jm_append_1__hS((l_stringBuffer), jm_getVendor_0((this)))
         IF (jexc <> 0) THEN
             CacheType__m_toString_0 = 0
             EXIT FUNCTION
@@ -93,7 +93,7 @@ FUNCTION CacheType__m_toString_0&& (this AS _INTEGER64)
             CacheType__m_toString_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_append_1((l_stringBuffer), jr_strOf(jm_getType_0((this))))
+        jdis = jm_append_1__hS((l_stringBuffer), jm_getType_0((this)))
         IF (jexc <> 0) THEN
             CacheType__m_toString_0 = 0
             EXIT FUNCTION

@@ -71,6 +71,10 @@ FUNCTION PaymentGateway__m_getFormData_1__pO__xHashMap&& (this AS _INTEGER64, p_
             EXIT FUNCTION
         END IF
         l_empty = jgetf_EMPTY_STRING((l_stringUtil))
+        IF (jexc <> 0) THEN
+            PaymentGateway__m_getFormData_1__pO__xHashMap = 0
+            EXIT FUNCTION
+        END IF
         jdis = PaymentGateway__uset_storeName((this), jm_get_1__hS((l_hashMap), jm_toString_0(jgetf_NAME(StoreFrontData__s_getInstance_0))))
         IF (jexc <> 0) THEN
             PaymentGateway__m_getFormData_1__pO__xHashMap = 0
@@ -851,12 +855,12 @@ FUNCTION PaymentGateway__m_toHashMap_1__pZ&& (this AS _INTEGER64, p_isEncrypted 
                 PaymentGateway__m_toHashMap_1__pZ = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_put_2__hSU((l_paymentGatewayHashMap), jm_toString_0(UserData__sget_USERNAME), jm_encrypt_1__hS((l_superCrypt), PaymentGateway__uget_userName((this))))
+            jdis = jm_put_2__hSS((l_paymentGatewayHashMap), jm_toString_0(UserData__sget_USERNAME), jm_encrypt_1__hS((l_superCrypt), PaymentGateway__uget_userName((this))))
             IF (jexc <> 0) THEN
                 PaymentGateway__m_toHashMap_1__pZ = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_put_2__hSU((l_paymentGatewayHashMap), jm_toString_0(UserData__sget_PASSWORD), jm_encrypt_1__hS((l_superCrypt), PaymentGateway__uget_password((this))))
+            jdis = jm_put_2__hSS((l_paymentGatewayHashMap), jm_toString_0(UserData__sget_PASSWORD), jm_encrypt_1__hS((l_superCrypt), PaymentGateway__uget_password((this))))
             IF (jexc <> 0) THEN
                 PaymentGateway__m_toHashMap_1__pZ = 0
                 EXIT FUNCTION
@@ -919,42 +923,42 @@ FUNCTION PaymentGateway__m_toHashMap_1__pZ&& (this AS _INTEGER64, p_isEncrypted 
                 PaymentGateway__m_toHashMap_1__pZ = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_put_2__hSU((l_paymentGatewayHashMap), jm_toString_0(PaymentGatewayData__sget_SPECIAL1), jm_encrypt_1__hS((l_superCrypt), PaymentGateway__uget_special1((this))))
+            jdis = jm_put_2__hSS((l_paymentGatewayHashMap), jm_toString_0(PaymentGatewayData__sget_SPECIAL1), jm_encrypt_1__hS((l_superCrypt), PaymentGateway__uget_special1((this))))
             IF (jexc <> 0) THEN
                 PaymentGateway__m_toHashMap_1__pZ = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_put_2__hSU((l_paymentGatewayHashMap), jm_toString_0(PaymentGatewayData__sget_SPECIAL2), jm_encrypt_1__hS((l_superCrypt), PaymentGateway__uget_special2((this))))
+            jdis = jm_put_2__hSS((l_paymentGatewayHashMap), jm_toString_0(PaymentGatewayData__sget_SPECIAL2), jm_encrypt_1__hS((l_superCrypt), PaymentGateway__uget_special2((this))))
             IF (jexc <> 0) THEN
                 PaymentGateway__m_toHashMap_1__pZ = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_put_2__hSU((l_paymentGatewayHashMap), jm_toString_0(PaymentGatewayData__sget_SPECIAL3), jm_encrypt_1__hS((l_superCrypt), PaymentGateway__uget_special3((this))))
+            jdis = jm_put_2__hSS((l_paymentGatewayHashMap), jm_toString_0(PaymentGatewayData__sget_SPECIAL3), jm_encrypt_1__hS((l_superCrypt), PaymentGateway__uget_special3((this))))
             IF (jexc <> 0) THEN
                 PaymentGateway__m_toHashMap_1__pZ = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_put_2__hSU((l_paymentGatewayHashMap), jm_toString_0(PaymentGatewayData__sget_SPECIAL4), jm_encrypt_1__hS((l_superCrypt), PaymentGateway__uget_special4((this))))
+            jdis = jm_put_2__hSS((l_paymentGatewayHashMap), jm_toString_0(PaymentGatewayData__sget_SPECIAL4), jm_encrypt_1__hS((l_superCrypt), PaymentGateway__uget_special4((this))))
             IF (jexc <> 0) THEN
                 PaymentGateway__m_toHashMap_1__pZ = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_put_2__hSU((l_paymentGatewayHashMap), jm_toString_0(PaymentGatewayData__sget_SPECIAL5), jm_encrypt_1__hS((l_superCrypt), PaymentGateway__uget_special5((this))))
+            jdis = jm_put_2__hSS((l_paymentGatewayHashMap), jm_toString_0(PaymentGatewayData__sget_SPECIAL5), jm_encrypt_1__hS((l_superCrypt), PaymentGateway__uget_special5((this))))
             IF (jexc <> 0) THEN
                 PaymentGateway__m_toHashMap_1__pZ = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_put_2__hSU((l_paymentGatewayHashMap), jm_toString_0(PaymentGatewayData__sget_SPECIAL6), jm_encrypt_1__hS((l_superCrypt), PaymentGateway__uget_special6((this))))
+            jdis = jm_put_2__hSS((l_paymentGatewayHashMap), jm_toString_0(PaymentGatewayData__sget_SPECIAL6), jm_encrypt_1__hS((l_superCrypt), PaymentGateway__uget_special6((this))))
             IF (jexc <> 0) THEN
                 PaymentGateway__m_toHashMap_1__pZ = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_put_2__hSU((l_paymentGatewayHashMap), jm_toString_0(PaymentGatewayData__sget_SPECIAL7), jm_encrypt_1__hS((l_superCrypt), PaymentGateway__uget_special7((this))))
+            jdis = jm_put_2__hSS((l_paymentGatewayHashMap), jm_toString_0(PaymentGatewayData__sget_SPECIAL7), jm_encrypt_1__hS((l_superCrypt), PaymentGateway__uget_special7((this))))
             IF (jexc <> 0) THEN
                 PaymentGateway__m_toHashMap_1__pZ = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_put_2__hSU((l_paymentGatewayHashMap), jm_toString_0(PaymentGatewayData__sget_SPECIAL8), jm_encrypt_1__hS((l_superCrypt), PaymentGateway__uget_special8((this))))
+            jdis = jm_put_2__hSS((l_paymentGatewayHashMap), jm_toString_0(PaymentGatewayData__sget_SPECIAL8), jm_encrypt_1__hS((l_superCrypt), PaymentGateway__uget_special8((this))))
             IF (jexc <> 0) THEN
                 PaymentGateway__m_toHashMap_1__pZ = 0
                 EXIT FUNCTION
@@ -1103,12 +1107,12 @@ FUNCTION PaymentGateway__m_toVector_1__pZ&& (this AS _INTEGER64, p_isEncrypted A
                 PaymentGateway__m_toVector_1__pZ = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_add_1__hU((l_updateVector), jm_encrypt_1__hS((l_superCrypt), PaymentGateway__uget_userName((this))))
+            jdis = jm_add_1__hS((l_updateVector), jm_encrypt_1__hS((l_superCrypt), PaymentGateway__uget_userName((this))))
             IF (jexc <> 0) THEN
                 PaymentGateway__m_toVector_1__pZ = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_add_1__hU((l_updateVector), jm_encrypt_1__hS((l_superCrypt), PaymentGateway__uget_password((this))))
+            jdis = jm_add_1__hS((l_updateVector), jm_encrypt_1__hS((l_superCrypt), PaymentGateway__uget_password((this))))
             IF (jexc <> 0) THEN
                 PaymentGateway__m_toVector_1__pZ = 0
                 EXIT FUNCTION
@@ -1171,47 +1175,47 @@ FUNCTION PaymentGateway__m_toVector_1__pZ&& (this AS _INTEGER64, p_isEncrypted A
                 PaymentGateway__m_toVector_1__pZ = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_add_1__hU((l_updateVector), jm_encrypt_1__hS((l_superCrypt), PaymentGateway__uget_special1((this))))
+            jdis = jm_add_1__hS((l_updateVector), jm_encrypt_1__hS((l_superCrypt), PaymentGateway__uget_special1((this))))
             IF (jexc <> 0) THEN
                 PaymentGateway__m_toVector_1__pZ = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_add_1__hU((l_updateVector), jm_encrypt_1__hS((l_superCrypt), PaymentGateway__uget_special2((this))))
+            jdis = jm_add_1__hS((l_updateVector), jm_encrypt_1__hS((l_superCrypt), PaymentGateway__uget_special2((this))))
             IF (jexc <> 0) THEN
                 PaymentGateway__m_toVector_1__pZ = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_add_1__hU((l_updateVector), jm_encrypt_1__hS((l_superCrypt), PaymentGateway__uget_special3((this))))
+            jdis = jm_add_1__hS((l_updateVector), jm_encrypt_1__hS((l_superCrypt), PaymentGateway__uget_special3((this))))
             IF (jexc <> 0) THEN
                 PaymentGateway__m_toVector_1__pZ = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_add_1__hU((l_updateVector), jm_encrypt_1__hS((l_superCrypt), PaymentGateway__uget_special4((this))))
+            jdis = jm_add_1__hS((l_updateVector), jm_encrypt_1__hS((l_superCrypt), PaymentGateway__uget_special4((this))))
             IF (jexc <> 0) THEN
                 PaymentGateway__m_toVector_1__pZ = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_add_1__hU((l_updateVector), jm_encrypt_1__hS((l_superCrypt), PaymentGateway__uget_special5((this))))
+            jdis = jm_add_1__hS((l_updateVector), jm_encrypt_1__hS((l_superCrypt), PaymentGateway__uget_special5((this))))
             IF (jexc <> 0) THEN
                 PaymentGateway__m_toVector_1__pZ = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_add_1__hU((l_updateVector), jm_encrypt_1__hS((l_superCrypt), PaymentGateway__uget_special6((this))))
+            jdis = jm_add_1__hS((l_updateVector), jm_encrypt_1__hS((l_superCrypt), PaymentGateway__uget_special6((this))))
             IF (jexc <> 0) THEN
                 PaymentGateway__m_toVector_1__pZ = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_add_1__hU((l_updateVector), jm_encrypt_1__hS((l_superCrypt), PaymentGateway__uget_special7((this))))
+            jdis = jm_add_1__hS((l_updateVector), jm_encrypt_1__hS((l_superCrypt), PaymentGateway__uget_special7((this))))
             IF (jexc <> 0) THEN
                 PaymentGateway__m_toVector_1__pZ = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_add_1__hU((l_updateVector), jm_encrypt_1__hS((l_superCrypt), PaymentGateway__uget_special8((this))))
+            jdis = jm_add_1__hS((l_updateVector), jm_encrypt_1__hS((l_superCrypt), PaymentGateway__uget_special8((this))))
             IF (jexc <> 0) THEN
                 PaymentGateway__m_toVector_1__pZ = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_add_1__hU((l_updateVector), jm_encrypt_1__hS((l_superCrypt), PaymentGateway__uget_special9((this))))
+            jdis = jm_add_1__hS((l_updateVector), jm_encrypt_1__hS((l_superCrypt), PaymentGateway__uget_special9((this))))
             IF (jexc <> 0) THEN
                 PaymentGateway__m_toVector_1__pZ = 0
                 EXIT FUNCTION

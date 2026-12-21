@@ -70,12 +70,15 @@ FUNCTION PathFindingNodeCost__init_3&& (this AS _INTEGER64, p_parent AS _INTEGER
                 EXIT FUNCTION
             END IF
         END IF
-        IF (jm_getPathFindingNodeCostInfo_0((this)) = 0) THEN
+        IF ((jm_getPathFindingNodeCostInfo_0((this)) = 0) _ANDALSO (jexc = 0)) THEN
             jdis = jthrow(Exception__new_1(jr_str("No PathFindingNodeCostInfo")))
             IF (jexc <> 0) THEN
                 PathFindingNodeCost__init_3 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            PathFindingNodeCost__init_3 = 0
+            EXIT FUNCTION
         END IF
     PathFindingNodeCost__init_3 = 0
     EXIT FUNCTION
@@ -157,6 +160,9 @@ FUNCTION PathFindingNodeCost__m_toString_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             l_pathFindingNode = jgetf_parent((l_pathFindingNode))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
         LOOP
         IF (jexc <> 0) THEN
             PathFindingNodeCost__m_toString_0 = 0

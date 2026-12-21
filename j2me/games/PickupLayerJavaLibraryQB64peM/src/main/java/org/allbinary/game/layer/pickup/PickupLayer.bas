@@ -62,7 +62,7 @@ FUNCTION PickupLayer__init_7&& (this AS _INTEGER64, p_name AS _INTEGER64, p_remo
             EXIT FUNCTION
         END IF
         jdis = PickupLayer__initFields((this))
-        jdis = jm_setCollidableInferface_1__hU((this), jm_createBehavior_0(CollidableAlwaysPickupNeverCollideBehaviorFactory__s_getInstance_0))
+        jdis = jm_setCollidableInferface_1__hU__xCollidableBaseBehavior((this), jm_createBehavior_0(CollidableAlwaysPickupNeverCollideBehaviorFactory__s_getInstance_0))
         IF (jexc <> 0) THEN
             PickupLayer__init_7 = 0
             EXIT FUNCTION
@@ -210,12 +210,15 @@ FUNCTION PickupLayer__m_setDestroyed_1__pZ&& (this AS _INTEGER64, p_destroyed AS
     DIM l_destroyed AS _INTEGER64
     l_destroyed = p_destroyed
         jdis = PickupLayer__uset_destroyed((this), (l_destroyed))
-        IF (jm_isDestroyed_0((this)) <> 0) THEN
+        IF ((jm_isDestroyed_0((this)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_add_1__hO(DestroyedLayerProcessor__s_getInstance_0, (this))
             IF (jexc <> 0) THEN
                 PickupLayer__m_setDestroyed_1__pZ = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            PickupLayer__m_setDestroyed_1__pZ = 0
+            EXIT FUNCTION
         END IF
     PickupLayer__m_setDestroyed_1__pZ = 0
     EXIT FUNCTION

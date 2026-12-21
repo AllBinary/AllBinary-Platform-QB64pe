@@ -148,7 +148,7 @@ END FUNCTION
 FUNCTION DiveAndDirectionalTrackingAI__m_processAI_1__pO__xAllBinaryLayerManager&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
     DIM l_allBinaryLayerManager AS _INTEGER64
     l_allBinaryLayerManager = p_allBinaryLayerManager
-        IF (jm_isBeyondTarget_0((this)) <> 0) THEN
+        IF ((jm_isBeyondTarget_0((this)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_init_0((this))
             IF (jexc <> 0) THEN
                 DiveAndDirectionalTrackingAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
@@ -159,6 +159,9 @@ FUNCTION DiveAndDirectionalTrackingAI__m_processAI_1__pO__xAllBinaryLayerManager
                 DiveAndDirectionalTrackingAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            DiveAndDirectionalTrackingAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
+            EXIT FUNCTION
         END IF
         IF (jnot(DiveAndDirectionalTrackingAI__uget_diveP((this))) <> 0) THEN
             jdis = jm_target_1__hO__xAllBinaryLayerManager((this), (l_allBinaryLayerManager))
@@ -214,7 +217,10 @@ FUNCTION DiveAndDirectionalTrackingAI__m_target_1__pO__xAllBinaryLayerManager&& 
     DIM l_xDistance AS _INTEGER64
     DIM l_directionFactory AS _INTEGER64
     l_allBinaryLayerManager = p_allBinaryLayerManager
-        IF (jm_size_0(DiveAndDirectionalTrackingAI__uget_list((this))) = 0) THEN
+        IF ((jm_size_0(DiveAndDirectionalTrackingAI__uget_list((this))) = 0) _ANDALSO (jexc = 0)) THEN
+            DiveAndDirectionalTrackingAI__m_target_1__pO__xAllBinaryLayerManager = 0
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
             DiveAndDirectionalTrackingAI__m_target_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
@@ -273,39 +279,67 @@ FUNCTION DiveAndDirectionalTrackingAI__m_target_1__pO__xAllBinaryLayerManager&& 
             DiveAndDirectionalTrackingAI__m_target_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
-        IF (jm_abs_1__hI(DiveAndDirectionalTrackingAI__uget_mathUtil((this)), (l_yDistance)) > jm_abs_1__hI(DiveAndDirectionalTrackingAI__uget_mathUtil((this)), (l_xDistance))) THEN
+        IF ((jm_abs_1__hI(DiveAndDirectionalTrackingAI__uget_mathUtil((this)), (l_yDistance)) > jm_abs_1__hI(DiveAndDirectionalTrackingAI__uget_mathUtil((this)), (l_xDistance))) _ANDALSO (jexc = 0)) THEN
             IF (l_yDistance > DiveAndDirectionalTrackingAI__uget_MIN_DISTANCE((this))) THEN
                 jdis = DiveAndDirectionalTrackingAI__uset_directionOfTarget((this), jgetf_UP((l_directionFactory)))
+                IF (jexc <> 0) THEN
+                    DiveAndDirectionalTrackingAI__m_target_1__pO__xAllBinaryLayerManager = 0
+                    EXIT FUNCTION
+                END IF
             ELSEIF (l_yDistance < ji((0 - DiveAndDirectionalTrackingAI__uget_MIN_DISTANCE((this))))) THEN
                 jdis = DiveAndDirectionalTrackingAI__uset_directionOfTarget((this), jgetf_DOWN((l_directionFactory)))
+                IF (jexc <> 0) THEN
+                    DiveAndDirectionalTrackingAI__m_target_1__pO__xAllBinaryLayerManager = 0
+                    EXIT FUNCTION
+                END IF
             END IF
+        ELSEIF (jexc <> 0) THEN
+            DiveAndDirectionalTrackingAI__m_target_1__pO__xAllBinaryLayerManager = 0
+            EXIT FUNCTION
         ELSE
             IF (l_xDistance > DiveAndDirectionalTrackingAI__uget_MIN_DISTANCE((this))) THEN
                 jdis = DiveAndDirectionalTrackingAI__uset_directionOfTarget((this), jgetf_LEFT((l_directionFactory)))
+                IF (jexc <> 0) THEN
+                    DiveAndDirectionalTrackingAI__m_target_1__pO__xAllBinaryLayerManager = 0
+                    EXIT FUNCTION
+                END IF
             ELSEIF (l_xDistance < ji((0 - DiveAndDirectionalTrackingAI__uget_MIN_DISTANCE((this))))) THEN
                 jdis = DiveAndDirectionalTrackingAI__uset_directionOfTarget((this), jgetf_RIGHT((l_directionFactory)))
+                IF (jexc <> 0) THEN
+                    DiveAndDirectionalTrackingAI__m_target_1__pO__xAllBinaryLayerManager = 0
+                    EXIT FUNCTION
+                END IF
             END IF
         END IF
-        IF ((jnot(DiveAndDirectionalTrackingAI__uget_initialDropped((this))) <> 0) _ANDALSO (DiveAndDirectionalTrackingAI__uget_directionOfTarget((this)) <> jgetf_NOT_BORDERED_WITH((l_directionFactory)))) THEN
+        IF (((jnot(DiveAndDirectionalTrackingAI__uget_initialDropped((this))) <> 0) _ANDALSO (DiveAndDirectionalTrackingAI__uget_directionOfTarget((this)) <> jgetf_NOT_BORDERED_WITH((l_directionFactory)))) _ANDALSO (jexc = 0)) THEN
             jdis = jm_drop_0((this))
             IF (jexc <> 0) THEN
                 DiveAndDirectionalTrackingAI__m_target_1__pO__xAllBinaryLayerManager = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            DiveAndDirectionalTrackingAI__m_target_1__pO__xAllBinaryLayerManager = 0
+            EXIT FUNCTION
         END IF
         IF (DiveAndDirectionalTrackingAI__uget_initialDropped((this)) <> 0) THEN
-            IF ((DiveAndDirectionalTrackingAI__uget_directionOfTarget((this)) = jgetf_UP((l_directionFactory))) _ORELSE (DiveAndDirectionalTrackingAI__uget_directionOfTarget((this)) = jgetf_DOWN((l_directionFactory)))) THEN
+            IF (((DiveAndDirectionalTrackingAI__uget_directionOfTarget((this)) = jgetf_UP((l_directionFactory))) _ORELSE (DiveAndDirectionalTrackingAI__uget_directionOfTarget((this)) = jgetf_DOWN((l_directionFactory)))) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_verticalTargeting_1__hI((this), (l_x))
                 IF (jexc <> 0) THEN
                     DiveAndDirectionalTrackingAI__m_target_1__pO__xAllBinaryLayerManager = 0
                     EXIT FUNCTION
                 END IF
-            ELSEIF ((DiveAndDirectionalTrackingAI__uget_directionOfTarget((this)) = jgetf_LEFT((l_directionFactory))) _ORELSE (DiveAndDirectionalTrackingAI__uget_directionOfTarget((this)) = jgetf_RIGHT((l_directionFactory)))) THEN
+            ELSEIF (jexc <> 0) THEN
+                DiveAndDirectionalTrackingAI__m_target_1__pO__xAllBinaryLayerManager = 0
+                EXIT FUNCTION
+            ELSEIF (((DiveAndDirectionalTrackingAI__uget_directionOfTarget((this)) = jgetf_LEFT((l_directionFactory))) _ORELSE (DiveAndDirectionalTrackingAI__uget_directionOfTarget((this)) = jgetf_RIGHT((l_directionFactory)))) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_horizontalTargeting_1__hI((this), (l_y))
                 IF (jexc <> 0) THEN
                     DiveAndDirectionalTrackingAI__m_target_1__pO__xAllBinaryLayerManager = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                DiveAndDirectionalTrackingAI__m_target_1__pO__xAllBinaryLayerManager = 0
+                EXIT FUNCTION
             ELSE
                 jdis = jm_processAI_1__hO__xAllBinaryLayerManager(DiveAndDirectionalTrackingAI__uget_artificialIntelligenceInterface((this)), (l_allBinaryLayerManager))
                 IF (jexc <> 0) THEN
@@ -326,26 +360,35 @@ FUNCTION DiveAndDirectionalTrackingAI__m_verticalTargeting_1__pI&& (this AS _INT
             DiveAndDirectionalTrackingAI__m_verticalTargeting_1__pI = 0
             EXIT FUNCTION
         END IF
-        IF (jm_getXP_0((l_ownerLayerInterface)) < l_x) THEN
+        IF ((jm_getXP_0((l_ownerLayerInterface)) < l_x) _ANDALSO (jexc = 0)) THEN
             jdis = jm_moveRight_0((this))
             IF (jexc <> 0) THEN
                 DiveAndDirectionalTrackingAI__m_verticalTargeting_1__pI = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            DiveAndDirectionalTrackingAI__m_verticalTargeting_1__pI = 0
+            EXIT FUNCTION
         END IF
-        IF (jm_getXP_0((l_ownerLayerInterface)) > l_x) THEN
+        IF ((jm_getXP_0((l_ownerLayerInterface)) > l_x) _ANDALSO (jexc = 0)) THEN
             jdis = jm_moveLeft_0((this))
             IF (jexc <> 0) THEN
                 DiveAndDirectionalTrackingAI__m_verticalTargeting_1__pI = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            DiveAndDirectionalTrackingAI__m_verticalTargeting_1__pI = 0
+            EXIT FUNCTION
         END IF
-        IF ((jm_getXP_0((l_ownerLayerInterface)) > ji((l_x - 3))) _ANDALSO (jm_getXP_0((l_ownerLayerInterface)) < ji((l_x + 3)))) THEN
+        IF (((jm_getXP_0((l_ownerLayerInterface)) > ji((l_x - 3))) _ANDALSO (jm_getXP_0((l_ownerLayerInterface)) < ji((l_x + 3)))) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setDive_0((this))
             IF (jexc <> 0) THEN
                 DiveAndDirectionalTrackingAI__m_verticalTargeting_1__pI = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            DiveAndDirectionalTrackingAI__m_verticalTargeting_1__pI = 0
+            EXIT FUNCTION
         END IF
     DiveAndDirectionalTrackingAI__m_verticalTargeting_1__pI = 0
     EXIT FUNCTION
@@ -359,26 +402,35 @@ FUNCTION DiveAndDirectionalTrackingAI__m_horizontalTargeting_1__pI&& (this AS _I
             DiveAndDirectionalTrackingAI__m_horizontalTargeting_1__pI = 0
             EXIT FUNCTION
         END IF
-        IF (jm_getYP_0((l_ownerLayerInterface)) < l_y) THEN
+        IF ((jm_getYP_0((l_ownerLayerInterface)) < l_y) _ANDALSO (jexc = 0)) THEN
             jdis = jm_moveDown_0((this))
             IF (jexc <> 0) THEN
                 DiveAndDirectionalTrackingAI__m_horizontalTargeting_1__pI = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            DiveAndDirectionalTrackingAI__m_horizontalTargeting_1__pI = 0
+            EXIT FUNCTION
         END IF
-        IF (jm_getYP_0((l_ownerLayerInterface)) > l_y) THEN
+        IF ((jm_getYP_0((l_ownerLayerInterface)) > l_y) _ANDALSO (jexc = 0)) THEN
             jdis = jm_moveUp_0((this))
             IF (jexc <> 0) THEN
                 DiveAndDirectionalTrackingAI__m_horizontalTargeting_1__pI = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            DiveAndDirectionalTrackingAI__m_horizontalTargeting_1__pI = 0
+            EXIT FUNCTION
         END IF
-        IF ((jm_getYP_0((l_ownerLayerInterface)) > ji((l_y - 3))) _ANDALSO (jm_getYP_0((l_ownerLayerInterface)) < ji((l_y + 3)))) THEN
+        IF (((jm_getYP_0((l_ownerLayerInterface)) > ji((l_y - 3))) _ANDALSO (jm_getYP_0((l_ownerLayerInterface)) < ji((l_y + 3)))) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setDive_0((this))
             IF (jexc <> 0) THEN
                 DiveAndDirectionalTrackingAI__m_horizontalTargeting_1__pI = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            DiveAndDirectionalTrackingAI__m_horizontalTargeting_1__pI = 0
+            EXIT FUNCTION
         END IF
     DiveAndDirectionalTrackingAI__m_horizontalTargeting_1__pI = 0
     EXIT FUNCTION
@@ -498,50 +550,77 @@ FUNCTION DiveAndDirectionalTrackingAI__m_attack_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DiveAndDirectionalTrackingAI__m_drop_0&& (this AS _INTEGER64)
-        IF (jm_isTime_1__hL(DiveAndDirectionalTrackingAI__uget_timeDelayHelper((this)), jgetf_startTime(DiveAndDirectionalTrackingAI__uget_gameTickTimeDelayHelper((this)))) <> 0) THEN
+        IF ((jm_isTime_1__hL(DiveAndDirectionalTrackingAI__uget_timeDelayHelper((this)), jgetf_startTime(DiveAndDirectionalTrackingAI__uget_gameTickTimeDelayHelper((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = DiveAndDirectionalTrackingAI__uset_initialDropped((this), 1)
             jdis = jm_visit_1__hO(DiveAndDirectionalTrackingAI__uget_aiVistor((this)), (this))
             IF (jexc <> 0) THEN
                 DiveAndDirectionalTrackingAI__m_drop_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            DiveAndDirectionalTrackingAI__m_drop_0 = 0
+            EXIT FUNCTION
         END IF
     DiveAndDirectionalTrackingAI__m_drop_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DiveAndDirectionalTrackingAI__m_isBeyondTarget_0&& (this AS _INTEGER64)
-        IF (DiveAndDirectionalTrackingAI__uget_directionOfTarget((this)) = jgetf_DOWN(DiveAndDirectionalTrackingAI__uget_directionFactory((this)))) THEN
-            IF (jm_getYP_0(jm_getOwnerLayerInterface_0((this))) > ji((jm_getYP_0(DiveAndDirectionalTrackingAI__uget_lastTrackingLayerInterface((this))) + DiveAndDirectionalTrackingAI__uget_MIN_DISTANCE((this))))) THEN
+        IF ((DiveAndDirectionalTrackingAI__uget_directionOfTarget((this)) = jgetf_DOWN(DiveAndDirectionalTrackingAI__uget_directionFactory((this)))) _ANDALSO (jexc = 0)) THEN
+            IF ((jm_getYP_0(jm_getOwnerLayerInterface_0((this))) > ji((jm_getYP_0(DiveAndDirectionalTrackingAI__uget_lastTrackingLayerInterface((this))) + DiveAndDirectionalTrackingAI__uget_MIN_DISTANCE((this))))) _ANDALSO (jexc = 0)) THEN
                 DiveAndDirectionalTrackingAI__m_isBeyondTarget_0 = 1
+                EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                DiveAndDirectionalTrackingAI__m_isBeyondTarget_0 = 0
                 EXIT FUNCTION
             ELSE
                 DiveAndDirectionalTrackingAI__m_isBeyondTarget_0 = 0
                 EXIT FUNCTION
             END IF
-        ELSEIF (DiveAndDirectionalTrackingAI__uget_directionOfTarget((this)) = jgetf_UP(DiveAndDirectionalTrackingAI__uget_directionFactory((this)))) THEN
-            IF (jm_getYP_0(jm_getOwnerLayerInterface_0((this))) < ji((jm_getYP_0(DiveAndDirectionalTrackingAI__uget_lastTrackingLayerInterface((this))) + DiveAndDirectionalTrackingAI__uget_MIN_DISTANCE((this))))) THEN
+        ELSEIF (jexc <> 0) THEN
+            DiveAndDirectionalTrackingAI__m_isBeyondTarget_0 = 0
+            EXIT FUNCTION
+        ELSEIF ((DiveAndDirectionalTrackingAI__uget_directionOfTarget((this)) = jgetf_UP(DiveAndDirectionalTrackingAI__uget_directionFactory((this)))) _ANDALSO (jexc = 0)) THEN
+            IF ((jm_getYP_0(jm_getOwnerLayerInterface_0((this))) < ji((jm_getYP_0(DiveAndDirectionalTrackingAI__uget_lastTrackingLayerInterface((this))) + DiveAndDirectionalTrackingAI__uget_MIN_DISTANCE((this))))) _ANDALSO (jexc = 0)) THEN
                 DiveAndDirectionalTrackingAI__m_isBeyondTarget_0 = 1
+                EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                DiveAndDirectionalTrackingAI__m_isBeyondTarget_0 = 0
                 EXIT FUNCTION
             ELSE
                 DiveAndDirectionalTrackingAI__m_isBeyondTarget_0 = 0
                 EXIT FUNCTION
             END IF
-        ELSEIF (DiveAndDirectionalTrackingAI__uget_directionOfTarget((this)) = jgetf_RIGHT(DiveAndDirectionalTrackingAI__uget_directionFactory((this)))) THEN
-            IF (jm_getXP_0(jm_getOwnerLayerInterface_0((this))) > ji((jm_getXP_0(DiveAndDirectionalTrackingAI__uget_lastTrackingLayerInterface((this))) + DiveAndDirectionalTrackingAI__uget_MIN_DISTANCE((this))))) THEN
+        ELSEIF (jexc <> 0) THEN
+            DiveAndDirectionalTrackingAI__m_isBeyondTarget_0 = 0
+            EXIT FUNCTION
+        ELSEIF ((DiveAndDirectionalTrackingAI__uget_directionOfTarget((this)) = jgetf_RIGHT(DiveAndDirectionalTrackingAI__uget_directionFactory((this)))) _ANDALSO (jexc = 0)) THEN
+            IF ((jm_getXP_0(jm_getOwnerLayerInterface_0((this))) > ji((jm_getXP_0(DiveAndDirectionalTrackingAI__uget_lastTrackingLayerInterface((this))) + DiveAndDirectionalTrackingAI__uget_MIN_DISTANCE((this))))) _ANDALSO (jexc = 0)) THEN
                 DiveAndDirectionalTrackingAI__m_isBeyondTarget_0 = 1
+                EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                DiveAndDirectionalTrackingAI__m_isBeyondTarget_0 = 0
                 EXIT FUNCTION
             ELSE
                 DiveAndDirectionalTrackingAI__m_isBeyondTarget_0 = 0
                 EXIT FUNCTION
             END IF
-        ELSEIF (DiveAndDirectionalTrackingAI__uget_directionOfTarget((this)) = jgetf_LEFT(DiveAndDirectionalTrackingAI__uget_directionFactory((this)))) THEN
-            IF (jm_getXP_0(jm_getOwnerLayerInterface_0((this))) < ji((jm_getXP_0(DiveAndDirectionalTrackingAI__uget_lastTrackingLayerInterface((this))) + DiveAndDirectionalTrackingAI__uget_MIN_DISTANCE((this))))) THEN
+        ELSEIF (jexc <> 0) THEN
+            DiveAndDirectionalTrackingAI__m_isBeyondTarget_0 = 0
+            EXIT FUNCTION
+        ELSEIF ((DiveAndDirectionalTrackingAI__uget_directionOfTarget((this)) = jgetf_LEFT(DiveAndDirectionalTrackingAI__uget_directionFactory((this)))) _ANDALSO (jexc = 0)) THEN
+            IF ((jm_getXP_0(jm_getOwnerLayerInterface_0((this))) < ji((jm_getXP_0(DiveAndDirectionalTrackingAI__uget_lastTrackingLayerInterface((this))) + DiveAndDirectionalTrackingAI__uget_MIN_DISTANCE((this))))) _ANDALSO (jexc = 0)) THEN
                 DiveAndDirectionalTrackingAI__m_isBeyondTarget_0 = 1
+                EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                DiveAndDirectionalTrackingAI__m_isBeyondTarget_0 = 0
                 EXIT FUNCTION
             ELSE
                 DiveAndDirectionalTrackingAI__m_isBeyondTarget_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            DiveAndDirectionalTrackingAI__m_isBeyondTarget_0 = 0
+            EXIT FUNCTION
         ELSE
             DiveAndDirectionalTrackingAI__m_isBeyondTarget_0 = 0
             EXIT FUNCTION
@@ -574,7 +653,7 @@ END FUNCTION
 FUNCTION DiveAndDirectionalTrackingAI__m_onDestroyed_1__pO__xDestroyedEvent&& (this AS _INTEGER64, p_destroyedEvent AS _INTEGER64)
     DIM l_destroyedEvent AS _INTEGER64
     l_destroyedEvent = p_destroyedEvent
-        IF (jm_getOwnerLayerInterface_0((this)) = jm_getLayerInterface_0((l_destroyedEvent))) THEN
+        IF ((jm_getOwnerLayerInterface_0((this)) = jm_getLayerInterface_0((l_destroyedEvent))) _ANDALSO (jexc = 0)) THEN
             jdis = jm_removeListener_1__hO(TrackingEventHandler__s_getInstance_0, (this))
             IF (jexc <> 0) THEN
                 DiveAndDirectionalTrackingAI__m_onDestroyed_1__pO__xDestroyedEvent = 0
@@ -590,6 +669,9 @@ FUNCTION DiveAndDirectionalTrackingAI__m_onDestroyed_1__pO__xDestroyedEvent&& (t
                 DiveAndDirectionalTrackingAI__m_onDestroyed_1__pO__xDestroyedEvent = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            DiveAndDirectionalTrackingAI__m_onDestroyed_1__pO__xDestroyedEvent = 0
+            EXIT FUNCTION
         END IF
     DiveAndDirectionalTrackingAI__m_onDestroyed_1__pO__xDestroyedEvent = 0
     EXIT FUNCTION
@@ -622,30 +704,42 @@ FUNCTION DiveAndDirectionalTrackingAI__m_setLastKey_1__pI&& (this AS _INTEGER64,
             DiveAndDirectionalTrackingAI__m_setLastKey_1__pI = 0
             EXIT FUNCTION
         END IF
-        IF (jm_getLastKey_0((this)) = Canvas__sget_LEFT) THEN
+        IF ((jm_getLastKey_0((this)) = Canvas__sget_LEFT) _ANDALSO (jexc = 0)) THEN
             jdis = DiveAndDirectionalTrackingAI__uset_lastDirection((this), jgetf_LEFT(DirectionFactory__s_getInstance_0))
             IF (jexc <> 0) THEN
                 DiveAndDirectionalTrackingAI__m_setLastKey_1__pI = 0
                 EXIT FUNCTION
             END IF
-        ELSEIF (jm_getLastKey_0((this)) = Canvas__sget_DOWN) THEN
+        ELSEIF (jexc <> 0) THEN
+            DiveAndDirectionalTrackingAI__m_setLastKey_1__pI = 0
+            EXIT FUNCTION
+        ELSEIF ((jm_getLastKey_0((this)) = Canvas__sget_DOWN) _ANDALSO (jexc = 0)) THEN
             jdis = DiveAndDirectionalTrackingAI__uset_lastDirection((this), jgetf_DOWN(DirectionFactory__s_getInstance_0))
             IF (jexc <> 0) THEN
                 DiveAndDirectionalTrackingAI__m_setLastKey_1__pI = 0
                 EXIT FUNCTION
             END IF
-        ELSEIF (jm_getLastKey_0((this)) = Canvas__sget_UP) THEN
+        ELSEIF (jexc <> 0) THEN
+            DiveAndDirectionalTrackingAI__m_setLastKey_1__pI = 0
+            EXIT FUNCTION
+        ELSEIF ((jm_getLastKey_0((this)) = Canvas__sget_UP) _ANDALSO (jexc = 0)) THEN
             jdis = DiveAndDirectionalTrackingAI__uset_lastDirection((this), jgetf_UP(DirectionFactory__s_getInstance_0))
             IF (jexc <> 0) THEN
                 DiveAndDirectionalTrackingAI__m_setLastKey_1__pI = 0
                 EXIT FUNCTION
             END IF
-        ELSEIF (jm_getLastKey_0((this)) = Canvas__sget_RIGHT) THEN
+        ELSEIF (jexc <> 0) THEN
+            DiveAndDirectionalTrackingAI__m_setLastKey_1__pI = 0
+            EXIT FUNCTION
+        ELSEIF ((jm_getLastKey_0((this)) = Canvas__sget_RIGHT) _ANDALSO (jexc = 0)) THEN
             jdis = DiveAndDirectionalTrackingAI__uset_lastDirection((this), jgetf_RIGHT(DirectionFactory__s_getInstance_0))
             IF (jexc <> 0) THEN
                 DiveAndDirectionalTrackingAI__m_setLastKey_1__pI = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            DiveAndDirectionalTrackingAI__m_setLastKey_1__pI = 0
+            EXIT FUNCTION
         END IF
     DiveAndDirectionalTrackingAI__m_setLastKey_1__pI = 0
     EXIT FUNCTION

@@ -117,23 +117,28 @@ FUNCTION TransformHttpRequestDocument__init_2&& (this AS _INTEGER64, p_pageConte
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-                jdis = jm_putF_3__hOOS(TransformHttpRequestDocument__uget_logUtil((this)), jm_log_0((this)), (this), jgetf_CONSTRUCTOR(TransformHttpRequestDocument__uget_commonStrings((this))))
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_putF_3__hSOS(TransformHttpRequestDocument__uget_logUtil((this)), jm_log_0((this)), (this), jgetf_CONSTRUCTOR(TransformHttpRequestDocument__uget_commonStrings((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(TransformHttpRequestDocument__uget_logUtil((this)), jgetf_EXCEPTION(TransformHttpRequestDocument__uget_commonStrings((this))), (this), jgetf_CONSTRUCTOR(TransformHttpRequestDocument__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     TransformHttpRequestDocument__init_2 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                TransformHttpRequestDocument__init_2 = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
@@ -213,12 +218,15 @@ FUNCTION TransformHttpRequestDocument__init_1&& (this AS _INTEGER64, p_searchReq
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(TransformHttpRequestDocument__uget_logUtil((this)), jgetf_EXCEPTION(TransformHttpRequestDocument__uget_commonStrings((this))), (this), jgetf_CONSTRUCTOR(TransformHttpRequestDocument__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     TransformHttpRequestDocument__init_1 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                TransformHttpRequestDocument__init_1 = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN

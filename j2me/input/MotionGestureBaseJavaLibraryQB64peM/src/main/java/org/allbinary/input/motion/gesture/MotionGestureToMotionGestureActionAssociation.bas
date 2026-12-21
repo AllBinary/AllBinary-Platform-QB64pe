@@ -96,7 +96,10 @@ FUNCTION MotionGestureToMotionGestureActionAssociation__m_isMotionGestureArrayEq
             MotionGestureToMotionGestureActionAssociation__m_isMotionGestureArrayEquals_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
-        IF (jm_size_0(MotionGestureToMotionGestureActionAssociation__uget_list((this))) <> l_size) THEN
+        IF ((jm_size_0(MotionGestureToMotionGestureActionAssociation__uget_list((this))) <> l_size) _ANDALSO (jexc = 0)) THEN
+            MotionGestureToMotionGestureActionAssociation__m_isMotionGestureArrayEquals_1__pO__xBasicArrayList = 0
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
             MotionGestureToMotionGestureActionAssociation__m_isMotionGestureArrayEquals_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
@@ -111,9 +114,11 @@ FUNCTION MotionGestureToMotionGestureActionAssociation__m_isMotionGestureArrayEq
                 IF (NOT (l_i >= 0)) THEN
                     EXIT DO
                 END IF
-            IF (jr_aget(jgetf_objectArray((l_aList)), (l_i)) <> jr_aget(jgetf_objectArray(MotionGestureToMotionGestureActionAssociation__uget_list((this))), (l_i))) THEN
+            IF ((jr_aget(jgetf_objectArray((l_aList)), (l_i)) <> jr_aget(jgetf_objectArray(MotionGestureToMotionGestureActionAssociation__uget_list((this))), (l_i))) _ANDALSO (jexc = 0)) THEN
                 MotionGestureToMotionGestureActionAssociation__m_isMotionGestureArrayEquals_1__pO__xBasicArrayList = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN

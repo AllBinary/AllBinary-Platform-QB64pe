@@ -81,6 +81,10 @@ FUNCTION StoreThemeCategoryPathView__m_toXmlNode_1__pO__xDocument&& (this AS _IN
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_themeArray))
+        IF (jexc <> 0) THEN
+            StoreThemeCategoryPathView__m_toXmlNode_1__pO__xDocument = 0
+            EXIT FUNCTION
+        END IF
         
             l_i = 0
             jfirst_N69909 = -1
@@ -100,7 +104,7 @@ FUNCTION StoreThemeCategoryPathView__m_toXmlNode_1__pO__xDocument&& (this AS _IN
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO__xDocument((l_domNodeInterface), (l_document)))
+            jdis = jm_appendChild_1__hU__xNode((l_node), jm_toXmlNode_1__hO__xDocument((l_domNodeInterface), (l_document)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

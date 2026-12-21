@@ -73,11 +73,11 @@ FUNCTION CommandTextItemArrayFactory__m_getInstance_3__pOOO__xAny_BasicColor_Bas
     DIM l_isLargeEnoughDisplayForBigMenu AS _INTEGER64
     DIM l_command AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N73899 AS _INTEGER64
+    DIM jfirst_N74212 AS _INTEGER64
     DIM l_aBoolean AS _INTEGER64
     DIM l_textItemArray AS _INTEGER64
     DIM l_size2 AS _INTEGER64
-    DIM jfirst_N74434 AS _INTEGER64
+    DIM jfirst_N74747 AS _INTEGER64
     l_vector = p_vector
     l_backgroundBasicColor = p_backgroundBasicColor
     l_foregroundBasicColor = p_foregroundBasicColor
@@ -114,12 +114,12 @@ FUNCTION CommandTextItemArrayFactory__m_getInstance_3__pOOO__xAny_BasicColor_Bas
         l_command = 0
         
             l_index = 0
-            jfirst_N73899 = -1
+            jfirst_N74212 = -1
             DO
-                IF (NOT jfirst_N73899) THEN
+                IF (NOT jfirst_N74212) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N73899 = 0
+                jfirst_N74212 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -127,12 +127,12 @@ FUNCTION CommandTextItemArrayFactory__m_getInstance_3__pOOO__xAny_BasicColor_Bas
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_getPriority_0((l_command)) < l_priorityLimit) THEN
+            IF ((jm_getPriority_0((l_command)) < l_priorityLimit) _ANDALSO (jexc = 0)) THEN
                 l_aBoolean = jm_visit_1__hO__xCommand(CommandTextItemArrayFactory__uget_visitorInterface((this)), (l_command))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_booleanValue_0((l_aBoolean)) <> 0) THEN
+                IF ((jm_booleanValue_0((l_aBoolean)) <> 0) _ANDALSO (jexc = 0)) THEN
                     l_textItem = CommandTextItem__new_5((l_command), LcduiImageItem__sget_LAYOUT_DEFAULT, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0), (l_backgroundBasicColor), (l_foregroundBasicColor))
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -141,7 +141,11 @@ FUNCTION CommandTextItemArrayFactory__m_getInstance_3__pOOO__xAny_BasicColor_Bas
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
@@ -154,14 +158,18 @@ FUNCTION CommandTextItemArrayFactory__m_getInstance_3__pOOO__xAny_BasicColor_Bas
             EXIT FUNCTION
         END IF
         l_size2 = jr_alen((l_textItemArray))
+        IF (jexc <> 0) THEN
+            CommandTextItemArrayFactory__m_getInstance_3__pOOO__xAny_BasicColor_BasicColor = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = 0
-            jfirst_N74434 = -1
+            jfirst_N74747 = -1
             DO
-                IF (NOT jfirst_N74434) THEN
+                IF (NOT jfirst_N74747) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N74434 = 0
+                jfirst_N74747 = 0
                 IF (NOT (l_index < l_size2)) THEN
                     EXIT DO
                 END IF

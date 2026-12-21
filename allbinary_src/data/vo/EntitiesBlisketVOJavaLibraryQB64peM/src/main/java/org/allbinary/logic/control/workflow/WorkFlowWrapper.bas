@@ -99,12 +99,15 @@ FUNCTION WorkFlowWrapper__m_getName_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Reflection Exception")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(WorkFlowWrapper__uget_logUtil((this)), jgetf_EXCEPTION(WorkFlowWrapper__uget_commonStrings((this))), (this), jr_str("getName()"), (l_e))
                 IF (jexc <> 0) THEN
                     WorkFlowWrapper__m_getName_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                WorkFlowWrapper__m_getName_0 = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow(Exception__new_1((l_error)))
             IF (jexc <> 0) THEN
@@ -146,12 +149,15 @@ FUNCTION WorkFlowWrapper__m_getStoreName_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Reflection Exception")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(WorkFlowWrapper__uget_logUtil((this)), jgetf_EXCEPTION(WorkFlowWrapper__uget_commonStrings((this))), (this), jr_str("getStoreName()"), (l_e))
                 IF (jexc <> 0) THEN
                     WorkFlowWrapper__m_getStoreName_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                WorkFlowWrapper__m_getStoreName_0 = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow(Exception__new_1((l_error)))
             IF (jexc <> 0) THEN
@@ -193,12 +199,15 @@ FUNCTION WorkFlowWrapper__m_process_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Reflection Exception")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(WorkFlowWrapper__uget_logUtil((this)), jgetf_EXCEPTION(WorkFlowWrapper__uget_commonStrings((this))), (this), jgetf_PROCESS(WorkFlowWrapper__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     WorkFlowWrapper__m_process_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                WorkFlowWrapper__m_process_0 = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow(Exception__new_1((l_error)))
             IF (jexc <> 0) THEN

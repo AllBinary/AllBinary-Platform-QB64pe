@@ -105,15 +105,37 @@ FUNCTION FrameUtil__m_adjustAngleToFrameAngle_1__pI&& (this AS _INTEGER64, p_cur
         END IF
         IF (l_currentAngle > 359) THEN
             l_currentAngle = (ji((l_currentAngle - jgetf_TOTAL_ANGLE((l_angleFactory)))))
+            IF (jexc <> 0) THEN
+                FrameUtil__m_adjustAngleToFrameAngle_1__pI = 0
+                EXIT FUNCTION
+            END IF
             DO WHILE (l_currentAngle > 359)
                 l_currentAngle = (ji((l_currentAngle - jgetf_TOTAL_ANGLE((l_angleFactory)))))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
             LOOP
+            IF (jexc <> 0) THEN
+                FrameUtil__m_adjustAngleToFrameAngle_1__pI = 0
+                EXIT FUNCTION
+            END IF
         END IF
         IF (l_currentAngle < 0) THEN
             l_currentAngle = (ji((l_currentAngle + jgetf_TOTAL_ANGLE((l_angleFactory)))))
+            IF (jexc <> 0) THEN
+                FrameUtil__m_adjustAngleToFrameAngle_1__pI = 0
+                EXIT FUNCTION
+            END IF
             DO WHILE (l_currentAngle < 0)
                 l_currentAngle = (ji((l_currentAngle + jgetf_TOTAL_ANGLE((l_angleFactory)))))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
             LOOP
+            IF (jexc <> 0) THEN
+                FrameUtil__m_adjustAngleToFrameAngle_1__pI = 0
+                EXIT FUNCTION
+            END IF
         END IF
         FrameUtil__m_adjustAngleToFrameAngle_1__pI = l_currentAngle
         EXIT FUNCTION

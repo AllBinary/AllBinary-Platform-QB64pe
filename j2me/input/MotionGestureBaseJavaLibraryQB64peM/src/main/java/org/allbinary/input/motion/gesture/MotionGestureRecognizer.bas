@@ -88,15 +88,15 @@ FUNCTION MotionGestureRecognizer__init_1&& (this AS _INTEGER64, p_id AS _INTEGER
         l_movedMotionGesturesHandler = l_motionGesturesHandler
         l_scrolledMotionGesturesHandler = l_motionGesturesHandler
         DO
-            l_motionGesturesHandler = BasicMotionGesturesHandler__s_getInstance_0
+            jdis = jasg(l_motionGesturesHandler, BasicMotionGesturesHandler__s_getInstance_0)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_movedMotionGesturesHandler = MovedMotionGesturesHandler__s_getInstance_0
+            jdis = jasg(l_movedMotionGesturesHandler, MovedMotionGesturesHandler__s_getInstance_0)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_scrolledMotionGesturesHandler = ScrolledMotionGesturesHandler__s_getInstance_0
+            jdis = jasg(l_scrolledMotionGesturesHandler, ScrolledMotionGesturesHandler__s_getInstance_0)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -243,8 +243,11 @@ FUNCTION MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII__xGPoint_i
             MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII__xGPoint_int_int = 0
             EXIT FUNCTION
         END IF
-        IF ((jm_abs_1__hD(MotionGestureRecognizer__uget_j2seMath((this)), jd2f(jm_getDeltaX_0(MotionGestureRecognizer__uget_line((this))))) < l_minimumMotionGesture) _ANDALSO (jm_abs_1__hD(MotionGestureRecognizer__uget_j2seMath((this)), jd2f(jm_getDeltaY_0(MotionGestureRecognizer__uget_line((this))))) < l_minimumMotionGesture)) THEN
+        IF (((jf(jm_abs_1__hD(MotionGestureRecognizer__uget_j2seMath((this)), jd2f(jm_getDeltaX_0(MotionGestureRecognizer__uget_line((this)))))) < jf(jd2f(jl2d((l_minimumMotionGesture))))) _ANDALSO (jf(jm_abs_1__hD(MotionGestureRecognizer__uget_j2seMath((this)), jd2f(jm_getDeltaY_0(MotionGestureRecognizer__uget_line((this)))))) < jf(jd2f(jl2d((l_minimumMotionGesture)))))) _ANDALSO (jexc = 0)) THEN
             jdis = MotionGestureRecognizer__uset_intermediate((this), (l_current))
+            MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII__xGPoint_int_int = 0
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
             MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII__xGPoint_int_int = 0
             EXIT FUNCTION
         END IF
@@ -253,7 +256,7 @@ FUNCTION MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII__xGPoint_i
             MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII__xGPoint_int_int = 0
             EXIT FUNCTION
         END IF
-        l_absGradient = jl2d(jm_abs_1__hD(MotionGestureRecognizer__uget_j2seMath((this)), jd2f((l_gradient))))
+        l_absGradient = jm_abs_1__hD(MotionGestureRecognizer__uget_j2seMath((this)), jd2f((l_gradient)))
         IF (jexc <> 0) THEN
             MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII__xGPoint_int_int = 0
             EXIT FUNCTION
@@ -269,9 +272,13 @@ FUNCTION MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII__xGPoint_i
             EXIT FUNCTION
         END IF
         l_newMotionGesture = jgetf_NO_MOTION((l_touchMotionGestureFactory))
+        IF (jexc <> 0) THEN
+            MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII__xGPoint_int_int = 0
+            EXIT FUNCTION
+        END IF
         l_diagonalToleranceHigher = jd(12.0#)
         l_diagonalToleranceLower = jd(12.0#)
-        IF (jm_isDiagonalMotionGestureAllowed_0((l_conf)) <> 0) THEN
+        IF ((jm_isDiagonalMotionGestureAllowed_0((l_conf)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_diagonalToleranceHigher = jl2d((ji((90 - jm_getDiagonalTolerance_0((l_conf))))))
             IF (jexc <> 0) THEN
                 MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII__xGPoint_int_int = 0
@@ -282,32 +289,85 @@ FUNCTION MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII__xGPoint_i
                 MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII__xGPoint_int_int = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII__xGPoint_int_int = 0
+            EXIT FUNCTION
         END IF
-        IF (jf((l_absGradient)) > jf(Math__s_tan_1(Math__s_toRadians_1((l_diagonalToleranceHigher))))) THEN
-            IF (jf(jm_getDeltaY_0(MotionGestureRecognizer__uget_line((this)))) > jf(jd(0.0#))) THEN
+        IF ((jf((l_absGradient)) > jf(Math__s_tan_1(Math__s_toRadians_1((l_diagonalToleranceHigher))))) _ANDALSO (jexc = 0)) THEN
+            IF ((jf(jm_getDeltaY_0(MotionGestureRecognizer__uget_line((this)))) > jf(jd(0.0#))) _ANDALSO (jexc = 0)) THEN
                 l_newMotionGesture = jgetf_UP((l_touchMotionGestureFactory))
+                IF (jexc <> 0) THEN
+                    MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII__xGPoint_int_int = 0
+                    EXIT FUNCTION
+                END IF
+            ELSEIF (jexc <> 0) THEN
+                MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII__xGPoint_int_int = 0
+                EXIT FUNCTION
             ELSE
                 l_newMotionGesture = jgetf_DOWN((l_touchMotionGestureFactory))
+                IF (jexc <> 0) THEN
+                    MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII__xGPoint_int_int = 0
+                    EXIT FUNCTION
+                END IF
             END IF
+        ELSEIF (jexc <> 0) THEN
+            MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII__xGPoint_int_int = 0
+            EXIT FUNCTION
         ELSE
-            IF (jf((l_absGradient)) < jf(Math__s_tan_1(Math__s_toRadians_1((l_diagonalToleranceLower))))) THEN
-                IF (jf(jm_getDeltaX_0(MotionGestureRecognizer__uget_line((this)))) > jf(jd(0.0#))) THEN
+            IF ((jf((l_absGradient)) < jf(Math__s_tan_1(Math__s_toRadians_1((l_diagonalToleranceLower))))) _ANDALSO (jexc = 0)) THEN
+                IF ((jf(jm_getDeltaX_0(MotionGestureRecognizer__uget_line((this)))) > jf(jd(0.0#))) _ANDALSO (jexc = 0)) THEN
                     l_newMotionGesture = jgetf_LEFT((l_touchMotionGestureFactory))
+                    IF (jexc <> 0) THEN
+                        MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII__xGPoint_int_int = 0
+                        EXIT FUNCTION
+                    END IF
+                ELSEIF (jexc <> 0) THEN
+                    MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII__xGPoint_int_int = 0
+                    EXIT FUNCTION
                 ELSE
                     l_newMotionGesture = jgetf_RIGHT((l_touchMotionGestureFactory))
+                    IF (jexc <> 0) THEN
+                        MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII__xGPoint_int_int = 0
+                        EXIT FUNCTION
+                    END IF
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII__xGPoint_int_int = 0
+                EXIT FUNCTION
             ELSE
                 IF (jf((l_gradient)) > jf(jd(0.0#))) THEN
-                    IF (jf(jm_getDeltaX_0(MotionGestureRecognizer__uget_line((this)))) > jf(jd(0.0#))) THEN
+                    IF ((jf(jm_getDeltaX_0(MotionGestureRecognizer__uget_line((this)))) > jf(jd(0.0#))) _ANDALSO (jexc = 0)) THEN
                         l_newMotionGesture = jgetf_DIAGONAL_UP_LEFT((l_touchMotionGestureFactory))
+                        IF (jexc <> 0) THEN
+                            MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII__xGPoint_int_int = 0
+                            EXIT FUNCTION
+                        END IF
+                    ELSEIF (jexc <> 0) THEN
+                        MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII__xGPoint_int_int = 0
+                        EXIT FUNCTION
                     ELSE
                         l_newMotionGesture = jgetf_DIAGONAL_DOWN_RIGHT((l_touchMotionGestureFactory))
+                        IF (jexc <> 0) THEN
+                            MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII__xGPoint_int_int = 0
+                            EXIT FUNCTION
+                        END IF
                     END IF
                 ELSE
-                    IF (jf(jm_getDeltaX_0(MotionGestureRecognizer__uget_line((this)))) > jf(jd(0.0#))) THEN
+                    IF ((jf(jm_getDeltaX_0(MotionGestureRecognizer__uget_line((this)))) > jf(jd(0.0#))) _ANDALSO (jexc = 0)) THEN
                         l_newMotionGesture = jgetf_DIAGONAL_DOWN_LEFT((l_touchMotionGestureFactory))
+                        IF (jexc <> 0) THEN
+                            MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII__xGPoint_int_int = 0
+                            EXIT FUNCTION
+                        END IF
+                    ELSEIF (jexc <> 0) THEN
+                        MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII__xGPoint_int_int = 0
+                        EXIT FUNCTION
                     ELSE
                         l_newMotionGesture = jgetf_DIAGONAL_UP_RIGHT((l_touchMotionGestureFactory))
+                        IF (jexc <> 0) THEN
+                            MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII__xGPoint_int_int = 0
+                            EXIT FUNCTION
+                        END IF
                     END IF
                 END IF
             END IF
@@ -388,10 +448,22 @@ FUNCTION MotionGestureRecognizer__m_processScrolledMotionEvent_3__pOII__xGPoint_
             EXIT FUNCTION
         END IF
         l_newMotionGesture = jgetf_NO_MOTION((l_touchMotionGestureFactory))
+        IF (jexc <> 0) THEN
+            MotionGestureRecognizer__m_processScrolledMotionEvent_3__pOII__xGPoint_int_int = 0
+            EXIT FUNCTION
+        END IF
         IF (l_button > 0) THEN
             l_newMotionGesture = jgetf_SCROLL_UP((l_touchMotionGestureFactory))
+            IF (jexc <> 0) THEN
+                MotionGestureRecognizer__m_processScrolledMotionEvent_3__pOII__xGPoint_int_int = 0
+                EXIT FUNCTION
+            END IF
         ELSEIF (l_button < 0) THEN
             l_newMotionGesture = jgetf_SCROLL_DOWN((l_touchMotionGestureFactory))
+            IF (jexc <> 0) THEN
+                MotionGestureRecognizer__m_processScrolledMotionEvent_3__pOII__xGPoint_int_int = 0
+                EXIT FUNCTION
+            END IF
         END IF
         l_event = jm_getInstance_1__hO__xMotionGestureInput(MotionGestureRecognizer__uget_motionEventCircularPool((this)), (l_newMotionGesture))
         IF (jexc <> 0) THEN

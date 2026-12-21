@@ -194,8 +194,11 @@ FUNCTION RunnableCanvas__m_initCommands_1__pO__xCommandListener&& (this AS _INTE
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RunnableCanvas__m_isMainCanvas_0&& (this AS _INTEGER64)
-        IF (jm_getCustomCommandListener_0((this)) <> 0) THEN
+        IF ((jm_getCustomCommandListener_0((this)) <> 0) _ANDALSO (jexc = 0)) THEN
             RunnableCanvas__m_isMainCanvas_0 = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            RunnableCanvas__m_isMainCanvas_0 = 0
             EXIT FUNCTION
         ELSE
             RunnableCanvas__m_isMainCanvas_0 = 0
@@ -288,6 +291,10 @@ FUNCTION RunnableCanvas__m_setWait_1__pI&& (this AS _INTEGER64, p_wait AS _INTEG
     DIM l_wait AS _INTEGER64
     l_wait = p_wait
         jdis = jsetf_delay(RunnableCanvas__uget_loopTimeHelper((this)), (l_wait))
+        IF (jexc <> 0) THEN
+            RunnableCanvas__m_setWait_1__pI = 0
+            EXIT FUNCTION
+        END IF
         jdis = RunnableCanvas__uset_pauseWait((this), jlmul((l_wait), 3))
         jdis = jm_putF_3__hSOS(RunnableCanvas__uget_logUtil((this)), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0, jr_str("setWait - delay: ")), jgetf_delay(RunnableCanvas__uget_loopTimeHelper((this))))), (this), jgetf_CONSTRUCTOR(RunnableCanvas__uget_commonStrings((this))))
         IF (jexc <> 0) THEN
@@ -415,13 +422,13 @@ FUNCTION RunnableCanvas__m_processLoopSleep_0&& (this AS _INTEGER64)
             RunnableCanvas__m_processLoopSleep_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isPaused_0((this)) <> 0) THEN
+        IF ((jm_isPaused_0((this)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_stringMaker = StringMaker__new_0
             IF (jexc <> 0) THEN
                 RunnableCanvas__m_processLoopSleep_0 = 0
                 EXIT FUNCTION
             END IF
-            IF ((jm_isRunning_0((this)) <> 0) _ANDALSO (jnot(jm_isSingleThread_0((this))) <> 0)) THEN
+            IF (((jm_isRunning_0((this)) <> 0) _ANDALSO (jnot(jm_isSingleThread_0((this))) <> 0)) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_delete_2__hII((l_stringMaker), 0, jm_length_0((l_stringMaker)))
                 IF (jexc <> 0) THEN
                     RunnableCanvas__m_processLoopSleep_0 = 0
@@ -437,12 +444,12 @@ FUNCTION RunnableCanvas__m_processLoopSleep_0&& (this AS _INTEGER64)
                     RunnableCanvas__m_processLoopSleep_0 = 0
                     EXIT FUNCTION
                 END IF
-                DO WHILE (((jm_isPaused_0((this)) <> 0) _ANDALSO (jm_isRunning_0((this)) <> 0)) _ANDALSO (jnot(jm_isSingleThread_0((this))) <> 0))
+                DO WHILE ((((jm_isPaused_0((this)) <> 0) _ANDALSO (jm_isRunning_0((this)) <> 0)) _ANDALSO (jnot(jm_isSingleThread_0((this))) <> 0)) _ANDALSO (jexc = 0))
                     jdis = jm_processSleep_0((this))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    IF (jnot(jm_isPausable_0((this))) <> 0) THEN
+                    IF ((jnot(jm_isPausable_0((this))) <> 0) _ANDALSO (jexc = 0)) THEN
                         jdis = jm_delete_2__hII((l_stringMaker), 0, jm_length_0((l_stringMaker)))
                         IF (jexc <> 0) THEN
                             EXIT DO
@@ -453,13 +460,21 @@ FUNCTION RunnableCanvas__m_processLoopSleep_0&& (this AS _INTEGER64)
                         END IF
                         RunnableCanvas__m_processLoopSleep_0 = 0
                         EXIT FUNCTION
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     END IF
                 LOOP
                 IF (jexc <> 0) THEN
                     RunnableCanvas__m_processLoopSleep_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                RunnableCanvas__m_processLoopSleep_0 = 0
+                EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            RunnableCanvas__m_processLoopSleep_0 = 0
+            EXIT FUNCTION
         END IF
         l_elapsedTime = jm_getElapsedTNT_0(RunnableCanvas__uget_loopTimeHelper((this)))
         IF (jexc <> 0) THEN
@@ -467,6 +482,10 @@ FUNCTION RunnableCanvas__m_processLoopSleep_0&& (this AS _INTEGER64)
             EXIT FUNCTION
         END IF
         l_wait = jgetf_delay(RunnableCanvas__uget_loopTimeHelper((this)))
+        IF (jexc <> 0) THEN
+            RunnableCanvas__m_processLoopSleep_0 = 0
+            EXIT FUNCTION
+        END IF
         IF (l_elapsedTime > l_wait) THEN
             l_elapsedTime = l_wait
         ELSE

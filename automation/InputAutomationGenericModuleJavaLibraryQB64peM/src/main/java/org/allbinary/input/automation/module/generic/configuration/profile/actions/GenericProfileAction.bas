@@ -160,7 +160,7 @@ FUNCTION GenericProfileAction__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER6
             GenericProfileAction__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO__xDocument(GenericProfileAction__u_getGenericProfileActionScript_0((this)), (l_document)))
+        jdis = jm_appendChild_1__hU__xNode((l_node), jm_toXmlNode_1__hO__xDocument(GenericProfileAction__u_getGenericProfileActionScript_0((this)), (l_document)))
         IF (jexc <> 0) THEN
             GenericProfileAction__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION

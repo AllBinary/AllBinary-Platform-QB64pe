@@ -83,12 +83,22 @@ FUNCTION HardwareFactory__s_getInstance_1__pO&& (p_os AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_compareTo_1__hS(jm_getName_0((l_os)), jgetf_LINUX((l_operatingSystems))) = 0) THEN
+            IF ((jm_compareTo_1__hS(jm_getName_0((l_os)), jgetf_LINUX((l_operatingSystems))) = 0) _ANDALSO (jexc = 0)) THEN
                 HardwareFactory__s_getInstance_1__pO = LinuxHardware__new_0
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
                 EXIT FUNCTION
-            ELSEIF (jm_indexOf_1__hS(jm_getName_0((l_os)), jgetf_WINDOWS((l_operatingSystems))) >= 0) THEN
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
+            ELSEIF ((jm_indexOf_1__hS(jm_getName_0((l_os)), jgetf_WINDOWS((l_operatingSystems))) >= 0) _ANDALSO (jexc = 0)) THEN
                 HardwareFactory__s_getInstance_1__pO = WindowsHardware__new_0
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             jdis = jthrow(Exception__new_1(jr_concat(jr_str("No Hardware Imp for: "), jm_getName_0((l_os)))))
             IF (jexc <> 0) THEN

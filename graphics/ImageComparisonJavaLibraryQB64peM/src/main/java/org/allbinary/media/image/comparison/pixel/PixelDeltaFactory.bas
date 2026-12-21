@@ -139,7 +139,7 @@ FUNCTION PixelDeltaFactory__s_getInstance_4__pIIII&& (p_x AS _INTEGER64, p_y AS 
             PixelDeltaFactory__s_getInstance_4__pIIII = 0
             EXIT FUNCTION
         END IF
-        l_pixelDelta = jm_get_1__hU(PixelDeltaFactory__sget_cacheInterface, PixelDelta__s_getKey_2__hOO__xGPoint_ColorDelta((l_point), (l_colorDelta)))
+        l_pixelDelta = jm_get_1__hU__xAny(PixelDeltaFactory__sget_cacheInterface, PixelDelta__s_getKey_2__hOO__xGPoint_ColorDelta((l_point), (l_colorDelta)))
         IF (jexc <> 0) THEN
             PixelDeltaFactory__s_getInstance_4__pIIII = 0
             EXIT FUNCTION

@@ -125,12 +125,16 @@ FUNCTION AbeHttpRequestInfo__init_b_1&& (this AS _INTEGER64, p_httpServletReques
             EXIT FUNCTION
         END IF
         jdis = AbeHttpRequestInfo__uset_httpUserAgent((this), jgetf_EMPTY_STRING((l_stringUtil)))
+        IF (jexc <> 0) THEN
+            AbeHttpRequestInfo__init_b_1 = 0
+            EXIT FUNCTION
+        END IF
         l_enumuration = jm_getHeaderNames_0((l_httpServletRequest))
         IF (jexc <> 0) THEN
             AbeHttpRequestInfo__init_b_1 = 0
             EXIT FUNCTION
         END IF
-        DO WHILE (jm_hasMoreElements_0((l_enumuration)) <> 0)
+        DO WHILE ((jm_hasMoreElements_0((l_enumuration)) <> 0) _ANDALSO (jexc = 0))
             l_key = jm_nextElement_0((l_enumuration))
             IF (jexc <> 0) THEN
                 EXIT DO
@@ -139,8 +143,10 @@ FUNCTION AbeHttpRequestInfo__init_b_1&& (this AS _INTEGER64, p_httpServletReques
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_indexOf_1__hS((l_key), jr_str("user")) >= 0) THEN
+            IF ((jm_indexOf_1__hS((l_key), jr_str("user")) >= 0) _ANDALSO (jexc = 0)) THEN
                 jdis = AbeHttpRequestInfo__uset_httpUserAgent((this), jr_concat(jr_concat(jr_concat(jr_str("key: "), (l_key)), jr_str(" value: ")), (l_value)))
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
         LOOP
         IF (jexc <> 0) THEN
@@ -148,6 +154,10 @@ FUNCTION AbeHttpRequestInfo__init_b_1&& (this AS _INTEGER64, p_httpServletReques
             EXIT FUNCTION
         END IF
         jdis = AbeHttpRequestInfo__uset_remoteHostByAddr((this), jgetf_EMPTY_STRING((l_stringUtil)))
+        IF (jexc <> 0) THEN
+            AbeHttpRequestInfo__init_b_1 = 0
+            EXIT FUNCTION
+        END IF
         jdis = AbeHttpRequestInfo__uset_remoteAddress((this), jm_getRemoteAddr_0((l_httpServletRequest)))
         IF (jexc <> 0) THEN
             AbeHttpRequestInfo__init_b_1 = 0

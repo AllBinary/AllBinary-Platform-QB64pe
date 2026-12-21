@@ -75,8 +75,20 @@ FUNCTION MathData__init_0&& (this AS _INTEGER64)
             EXIT FUNCTION
         END IF
         jdis = MathData__uset_EQUALS((this), jgetf_EQUALS((l_commonSeps)))
+        IF (jexc <> 0) THEN
+            MathData__init_0 = 0
+            EXIT FUNCTION
+        END IF
         jdis = MathData__uset_MINUS((this), jgetf_DASH((l_commonSeps)))
+        IF (jexc <> 0) THEN
+            MathData__init_0 = 0
+            EXIT FUNCTION
+        END IF
         jdis = MathData__uset_DIVIDE((this), jgetf_FORWARD_SLASH((l_commonSeps)))
+        IF (jexc <> 0) THEN
+            MathData__init_0 = 0
+            EXIT FUNCTION
+        END IF
         jdis = MathData__uset_MULTIPLY((this), jgetf_STAR(CommonPhoneStrings__s_getInstance_0))
         IF (jexc <> 0) THEN
             MathData__init_0 = 0

@@ -88,7 +88,7 @@ FUNCTION TransformInfoObjectConfigGeneratorFactory__m_getInstance_1__pO__xTransf
             TransformInfoObjectConfigGeneratorFactory__m_getInstance_1__pO__xTransformInfoInterface = 0
             EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
                 TransformInfoObjectConfigGeneratorFactory__m_getInstance_1__pO__xTransformInfoInterface = 0
@@ -99,12 +99,21 @@ FUNCTION TransformInfoObjectConfigGeneratorFactory__m_getInstance_1__pO__xTransf
                 TransformInfoObjectConfigGeneratorFactory__m_getInstance_1__pO__xTransformInfoInterface = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            TransformInfoObjectConfigGeneratorFactory__m_getInstance_1__pO__xTransformInfoInterface = 0
+            EXIT FUNCTION
         END IF
-        IF (((l_type = 0) _ORELSE (jm_compareTo_1__hS((l_type), jgetf_RESPONSE(InputOutputTypeData__s_getInstance_0)) = 0)) _ORELSE (jm_isChild_0((l_transformInfoInterface)) <> 0)) THEN
+        IF ((((l_type = 0) _ORELSE (jm_compareTo_1__hS((l_type), jgetf_RESPONSE(InputOutputTypeData__s_getInstance_0)) = 0)) _ORELSE (jm_isChild_0((l_transformInfoInterface)) <> 0)) _ANDALSO (jexc = 0)) THEN
             TransformInfoObjectConfigGeneratorFactory__m_getInstance_1__pO__xTransformInfoInterface = BasicGenerator__new_0
             EXIT FUNCTION
-        ELSEIF (jm_compareTo_1__hS((l_type), jgetf_FILE(InputOutputTypeData__s_getInstance_0)) = 0) THEN
+        ELSEIF (jexc <> 0) THEN
+            TransformInfoObjectConfigGeneratorFactory__m_getInstance_1__pO__xTransformInfoInterface = 0
+            EXIT FUNCTION
+        ELSEIF ((jm_compareTo_1__hS((l_type), jgetf_FILE(InputOutputTypeData__s_getInstance_0)) = 0) _ANDALSO (jexc = 0)) THEN
             TransformInfoObjectConfigGeneratorFactory__m_getInstance_1__pO__xTransformInfoInterface = StoreFileGenerator__new_1((l_transformInfoInterface))
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            TransformInfoObjectConfigGeneratorFactory__m_getInstance_1__pO__xTransformInfoInterface = 0
             EXIT FUNCTION
         ELSE
             jdis = jthrow(Exception__new_1(jr_str("No Such TransformInfoObjectConfigGenerator Type")))

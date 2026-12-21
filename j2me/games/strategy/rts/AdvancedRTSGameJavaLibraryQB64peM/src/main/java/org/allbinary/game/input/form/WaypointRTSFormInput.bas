@@ -126,32 +126,32 @@ FUNCTION WaypointRTSFormInput__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryG
             WaypointRTSFormInput__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setBasicColorP_1__hU(WaypointRTSFormInput__uget_dragToSpotGameNotificationEvent((this)), jm_getForegroundBasicColor_0((l_geographicMapInterface)))
+        jdis = jm_setBasicColorP_1__hU__xBasicColor(WaypointRTSFormInput__uget_dragToSpotGameNotificationEvent((this)), jm_getForegroundBasicColor_0((l_geographicMapInterface)))
         IF (jexc <> 0) THEN
             WaypointRTSFormInput__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setBasicColorP_1__hU(WaypointRTSFormInput__uget_spotTakenGameNotificationEvent((this)), jm_getForegroundBasicColor_0((l_geographicMapInterface)))
+        jdis = jm_setBasicColorP_1__hU__xBasicColor(WaypointRTSFormInput__uget_spotTakenGameNotificationEvent((this)), jm_getForegroundBasicColor_0((l_geographicMapInterface)))
         IF (jexc <> 0) THEN
             WaypointRTSFormInput__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setBasicColorP_1__hU(WaypointRTSFormInput__uget_buildingCollisionGameNotificationEvent((this)), jm_getForegroundBasicColor_0((l_geographicMapInterface)))
+        jdis = jm_setBasicColorP_1__hU__xBasicColor(WaypointRTSFormInput__uget_buildingCollisionGameNotificationEvent((this)), jm_getForegroundBasicColor_0((l_geographicMapInterface)))
         IF (jexc <> 0) THEN
             WaypointRTSFormInput__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setBasicColorP_1__hU(WaypointRTSFormInput__uget_roadCollisionGameNotificationEvent((this)), jm_getForegroundBasicColor_0((l_geographicMapInterface)))
+        jdis = jm_setBasicColorP_1__hU__xBasicColor(WaypointRTSFormInput__uget_roadCollisionGameNotificationEvent((this)), jm_getForegroundBasicColor_0((l_geographicMapInterface)))
         IF (jexc <> 0) THEN
             WaypointRTSFormInput__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setBasicColorP_1__hU(WaypointRTSFormInput__uget_newWaypointGameNotificationEvent((this)), jm_getForegroundBasicColor_0((l_geographicMapInterface)))
+        jdis = jm_setBasicColorP_1__hU__xBasicColor(WaypointRTSFormInput__uget_newWaypointGameNotificationEvent((this)), jm_getForegroundBasicColor_0((l_geographicMapInterface)))
         IF (jexc <> 0) THEN
             WaypointRTSFormInput__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setBasicColorP_1__hU(WaypointRTSFormInput__uget_noMoneyGameNotificationEvent((this)), jm_getForegroundBasicColor_0((l_geographicMapInterface)))
+        jdis = jm_setBasicColorP_1__hU__xBasicColor(WaypointRTSFormInput__uget_noMoneyGameNotificationEvent((this)), jm_getForegroundBasicColor_0((l_geographicMapInterface)))
         IF (jexc <> 0) THEN
             WaypointRTSFormInput__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager = 0
             EXIT FUNCTION
@@ -179,8 +179,8 @@ FUNCTION WaypointRTSFormInput__m_processAtPoint_4__pOOOO__xCollidableDestroyable
             WaypointRTSFormInput__m_processAtPoint_4__pOOOO__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_GPoint = 0
             EXIT FUNCTION
         END IF
-        IF ((jm_isStickyItemSelected_0((this)) <> 0) _ORELSE (l_associatedRtsLayer = CollidableDestroyableDamageableLayer__s_getNullInstance_0)) THEN
-            IF ((jm_isStickyItemSelected_0((this)) <> 0) _ANDALSO (l_associatedRtsLayer = CollidableDestroyableDamageableLayer__s_getNullInstance_0)) THEN
+        IF (((jm_isStickyItemSelected_0((this)) <> 0) _ORELSE (l_associatedRtsLayer = CollidableDestroyableDamageableLayer__s_getNullInstance_0)) _ANDALSO (jexc = 0)) THEN
+            IF (((jm_isStickyItemSelected_0((this)) <> 0) _ANDALSO (l_associatedRtsLayer = CollidableDestroyableDamageableLayer__s_getNullInstance_0)) _ANDALSO (jexc = 0)) THEN
                 l_geographicMapCompositeInterface = l_layerManager
                 l_geographicMapInterface = jr_aget(jm_getGeographicMapInterface_0((l_geographicMapCompositeInterface)), 0)
                 IF (jexc <> 0) THEN
@@ -212,22 +212,34 @@ FUNCTION WaypointRTSFormInput__m_processAtPoint_4__pOOOO__xCollidableDestroyable
                     WaypointRTSFormInput__m_processAtPoint_4__pOOOO__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_GPoint = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                WaypointRTSFormInput__m_processAtPoint_4__pOOOO__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_GPoint = 0
+                EXIT FUNCTION
             ELSE
-                IF (jnot(jm_implmentsArtificialIntelligenceCompositeInterface_0((l_rtsPlayerLayerInterface))) <> 0) THEN
+                IF ((jnot(jm_implmentsArtificialIntelligenceCompositeInterface_0((l_rtsPlayerLayerInterface))) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_fireEvent_1__hO(GameNotificationEventHandler__s_getInstance_0, WaypointRTSFormInput__uget_dragToSpotGameNotificationEvent((this)))
                     IF (jexc <> 0) THEN
                         WaypointRTSFormInput__m_processAtPoint_4__pOOOO__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_GPoint = 0
                         EXIT FUNCTION
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    WaypointRTSFormInput__m_processAtPoint_4__pOOOO__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_GPoint = 0
+                    EXIT FUNCTION
                 END IF
             END IF
+        ELSEIF (jexc <> 0) THEN
+            WaypointRTSFormInput__m_processAtPoint_4__pOOOO__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_GPoint = 0
+            EXIT FUNCTION
         ELSE
-            IF (jnot(jm_implmentsArtificialIntelligenceCompositeInterface_0((l_rtsPlayerLayerInterface))) <> 0) THEN
+            IF ((jnot(jm_implmentsArtificialIntelligenceCompositeInterface_0((l_rtsPlayerLayerInterface))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_fireEvent_1__hO(GameNotificationEventHandler__s_getInstance_0, WaypointRTSFormInput__uget_spotTakenGameNotificationEvent((this)))
                 IF (jexc <> 0) THEN
                     WaypointRTSFormInput__m_processAtPoint_4__pOOOO__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_GPoint = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                WaypointRTSFormInput__m_processAtPoint_4__pOOOO__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_GPoint = 0
+                EXIT FUNCTION
             END IF
         END IF
     WaypointRTSFormInput__m_processAtPoint_4__pOOOO__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_GPoint = 0
@@ -250,12 +262,15 @@ FUNCTION WaypointRTSFormInput__m_processCellPosition_3__pOOO__xRTSPlayerLayerInt
             WaypointRTSFormInput__m_processCellPosition_3__pOOO__xRTSPlayerLayerInterface_AllBinaryLayerManager_GeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
-        IF (jr_aget(WaypointRTSFormInput__uget_newUnconstructedRTSLayerInterfaceArray((this)), (l_itemIndex)) = CollidableDestroyableDamageableLayer__s_getNullInstance_0) THEN
+        IF ((jr_aget(WaypointRTSFormInput__uget_newUnconstructedRTSLayerInterfaceArray((this)), (l_itemIndex)) = CollidableDestroyableDamageableLayer__s_getNullInstance_0) _ANDALSO (jexc = 0)) THEN
             jdis = jr_aset(WaypointRTSFormInput__uget_newUnconstructedRTSLayerInterfaceArray((this)), (l_itemIndex), jm_getInstance_3__hOUO((this), (l_layerManager), jm_getSelectedStickyItem_0((this)), (l_geographicMapCellPosition)))
             IF (jexc <> 0) THEN
                 WaypointRTSFormInput__m_processCellPosition_3__pOOO__xRTSPlayerLayerInterface_AllBinaryLayerManager_GeographicMapCellPosition = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            WaypointRTSFormInput__m_processCellPosition_3__pOOO__xRTSPlayerLayerInterface_AllBinaryLayerManager_GeographicMapCellPosition = 0
+            EXIT FUNCTION
         ELSE
             l_cellPoint = jm_getPoint_0((l_geographicMapCellPosition))
             IF (jexc <> 0) THEN
@@ -273,6 +288,10 @@ FUNCTION WaypointRTSFormInput__m_processCellPosition_3__pOOO__xRTSPlayerLayerInt
                 EXIT FUNCTION
             END IF
             l_geographicMapCompositeInterface = jgetf_allBinaryGameLayerManagerP((l_rtsLayer))
+            IF (jexc <> 0) THEN
+                WaypointRTSFormInput__m_processCellPosition_3__pOOO__xRTSPlayerLayerInterface_AllBinaryLayerManager_GeographicMapCellPosition = 0
+                EXIT FUNCTION
+            END IF
             l_geographicMapInterface = jr_aget(jm_getGeographicMapInterface_0((l_geographicMapCompositeInterface)), 0)
             IF (jexc <> 0) THEN
                 WaypointRTSFormInput__m_processCellPosition_3__pOOO__xRTSPlayerLayerInterface_AllBinaryLayerManager_GeographicMapCellPosition = 0
@@ -344,7 +363,7 @@ FUNCTION WaypointRTSFormInput__m_attemptBuild_4__pOOOI__xRTSPlayerLayerInterface
     DIM l_raceTrackGeographicMapCellTypeFactory AS _INTEGER64
     DIM l_geographicMapCellType AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N93664 AS _INTEGER64
+    DIM jfirst_N94074 AS _INTEGER64
     DIM l_cost AS _INTEGER64
     DIM l_capital AS _INTEGER64
     DIM l_stringBuffer AS _INTEGER64
@@ -372,24 +391,34 @@ FUNCTION WaypointRTSFormInput__m_attemptBuild_4__pOOOI__xRTSPlayerLayerInterface
             EXIT FUNCTION
         END IF
         l_geographicMapCellPositionArea = jgetf_geographicMapCellPositionAreaBase((l_layerInterface))
+        IF (jexc <> 0) THEN
+            WaypointRTSFormInput__m_attemptBuild_4__pOOOI__xRTSPlayerLayerInterface_AllBinaryLayerManager_RTSLayer_int = 0
+            EXIT FUNCTION
+        END IF
         l_list = jm_getOccupyingGeographicMapCellPositionList_0((l_geographicMapCellPositionArea))
         IF (jexc <> 0) THEN
             WaypointRTSFormInput__m_attemptBuild_4__pOOOI__xRTSPlayerLayerInterface_AllBinaryLayerManager_RTSLayer_int = 0
             EXIT FUNCTION
         END IF
-        IF ((jm_anyCellPositionWithDrop_1__hO__xBasicArrayList(DropCellPositionHistory__s_getInstance_0, (l_list)) <> 0) _ORELSE (jm_anyCellPositionWithDrop_1__hO__xBasicArrayList(WaypointCellPositionHistory__s_getInstance_0, (l_list)) <> 0)) THEN
-            jdis = jm_add_1__hU((l_rtsPlayerLayerInterface), ErrorSound__s_getInstance_0)
+        IF (((jm_anyCellPositionWithDrop_1__hO__xBasicArrayList(DropCellPositionHistory__s_getInstance_0, (l_list)) <> 0) _ORELSE (jm_anyCellPositionWithDrop_1__hO__xBasicArrayList(WaypointCellPositionHistory__s_getInstance_0, (l_list)) <> 0)) _ANDALSO (jexc = 0)) THEN
+            jdis = jm_add_1__hU__xSound((l_rtsPlayerLayerInterface), ErrorSound__s_getInstance_0)
             IF (jexc <> 0) THEN
                 WaypointRTSFormInput__m_attemptBuild_4__pOOOI__xRTSPlayerLayerInterface_AllBinaryLayerManager_RTSLayer_int = 0
                 EXIT FUNCTION
             END IF
-            IF (jnot(jm_implmentsArtificialIntelligenceCompositeInterface_0((l_rtsPlayerLayerInterface))) <> 0) THEN
+            IF ((jnot(jm_implmentsArtificialIntelligenceCompositeInterface_0((l_rtsPlayerLayerInterface))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_fireEvent_1__hO(GameNotificationEventHandler__s_getInstance_0, WaypointRTSFormInput__uget_buildingCollisionGameNotificationEvent((this)))
                 IF (jexc <> 0) THEN
                     WaypointRTSFormInput__m_attemptBuild_4__pOOOI__xRTSPlayerLayerInterface_AllBinaryLayerManager_RTSLayer_int = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                WaypointRTSFormInput__m_attemptBuild_4__pOOOI__xRTSPlayerLayerInterface_AllBinaryLayerManager_RTSLayer_int = 0
+                EXIT FUNCTION
             END IF
+            WaypointRTSFormInput__m_attemptBuild_4__pOOOI__xRTSPlayerLayerInterface_AllBinaryLayerManager_RTSLayer_int = 0
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
             WaypointRTSFormInput__m_attemptBuild_4__pOOOI__xRTSPlayerLayerInterface_AllBinaryLayerManager_RTSLayer_int = 0
             EXIT FUNCTION
         END IF
@@ -407,29 +436,33 @@ FUNCTION WaypointRTSFormInput__m_attemptBuild_4__pOOOI__xRTSPlayerLayerInterface
         l_geographicMapCellType = 0
         
             l_index = jm_size_0((l_list))
-            jfirst_N93664 = -1
+            jfirst_N94074 = -1
             DO
-                jfirst_N93664 = 0
-                IF (NOT (jr_predec(l_index) >= 0)) THEN
+                jfirst_N94074 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (jr_predec(l_index) >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_geographicMapCellType = jm_getCellTypeAt_1__hO__xGeographicMapCellPosition((l_geographicMapInterface), jm_get_1__hI((l_list), (l_index)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_isPath_1__hO__xGeographicMapCellType((l_raceTrackGeographicMapCellTypeFactory), (l_geographicMapCellType)) <> 0) THEN
-                jdis = jm_add_1__hU((l_rtsPlayerLayerInterface), ErrorSound__s_getInstance_0)
+            IF ((jm_isPath_1__hO__xGeographicMapCellType((l_raceTrackGeographicMapCellTypeFactory), (l_geographicMapCellType)) <> 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_add_1__hU__xSound((l_rtsPlayerLayerInterface), ErrorSound__s_getInstance_0)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jnot(jm_implmentsArtificialIntelligenceCompositeInterface_0((l_rtsPlayerLayerInterface))) <> 0) THEN
+                IF ((jnot(jm_implmentsArtificialIntelligenceCompositeInterface_0((l_rtsPlayerLayerInterface))) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_fireEvent_1__hO(GameNotificationEventHandler__s_getInstance_0, WaypointRTSFormInput__uget_roadCollisionGameNotificationEvent((this)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 WaypointRTSFormInput__m_attemptBuild_4__pOOOI__xRTSPlayerLayerInterface_AllBinaryLayerManager_RTSLayer_int = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
@@ -486,7 +519,7 @@ FUNCTION WaypointRTSFormInput__m_attemptBuild_4__pOOOI__xRTSPlayerLayerInterface
             WaypointRTSFormInput__m_attemptBuild_4__pOOOI__xRTSPlayerLayerInterface_AllBinaryLayerManager_RTSLayer_int = 0
             EXIT FUNCTION
         END IF
-        IF (l_cost <= jm_getTotalMoney_0((l_capital))) THEN
+        IF ((l_cost <= jm_getTotalMoney_0((l_capital))) _ANDALSO (jexc = 0)) THEN
             jdis = jm_construct_1__hO__xRTSPlayerLayerInterface((l_layerInterface), (l_rtsPlayerLayerInterface))
             IF (jexc <> 0) THEN
                 WaypointRTSFormInput__m_attemptBuild_4__pOOOI__xRTSPlayerLayerInterface_AllBinaryLayerManager_RTSLayer_int = 0
@@ -534,7 +567,7 @@ FUNCTION WaypointRTSFormInput__m_attemptBuild_4__pOOOI__xRTSPlayerLayerInterface
                 WaypointRTSFormInput__m_attemptBuild_4__pOOOI__xRTSPlayerLayerInterface_AllBinaryLayerManager_RTSLayer_int = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_append_1((l_layerManager), jr_strOf((l_layerInterface)))
+            jdis = jm_append_1__hO__xRTSLayer((l_layerManager), (l_layerInterface))
             IF (jexc <> 0) THEN
                 WaypointRTSFormInput__m_attemptBuild_4__pOOOI__xRTSPlayerLayerInterface_AllBinaryLayerManager_RTSLayer_int = 0
                 EXIT FUNCTION
@@ -545,27 +578,36 @@ FUNCTION WaypointRTSFormInput__m_attemptBuild_4__pOOOI__xRTSPlayerLayerInterface
                 WaypointRTSFormInput__m_attemptBuild_4__pOOOI__xRTSPlayerLayerInterface_AllBinaryLayerManager_RTSLayer_int = 0
                 EXIT FUNCTION
             END IF
-            IF (jnot(jm_implmentsArtificialIntelligenceCompositeInterface_0((l_rtsPlayerLayerInterface))) <> 0) THEN
+            IF ((jnot(jm_implmentsArtificialIntelligenceCompositeInterface_0((l_rtsPlayerLayerInterface))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_fireEvent_1__hO(GameNotificationEventHandler__s_getInstance_0, WaypointRTSFormInput__uget_newWaypointGameNotificationEvent((this)))
                 IF (jexc <> 0) THEN
                     WaypointRTSFormInput__m_attemptBuild_4__pOOOI__xRTSPlayerLayerInterface_AllBinaryLayerManager_RTSLayer_int = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                WaypointRTSFormInput__m_attemptBuild_4__pOOOI__xRTSPlayerLayerInterface_AllBinaryLayerManager_RTSLayer_int = 0
+                EXIT FUNCTION
             END IF
             WaypointRTSFormInput__m_attemptBuild_4__pOOOI__xRTSPlayerLayerInterface_AllBinaryLayerManager_RTSLayer_int = 1
             EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            WaypointRTSFormInput__m_attemptBuild_4__pOOOI__xRTSPlayerLayerInterface_AllBinaryLayerManager_RTSLayer_int = 0
+            EXIT FUNCTION
         ELSE
-            jdis = jm_add_1__hU((l_rtsPlayerLayerInterface), ErrorSound__s_getInstance_0)
+            jdis = jm_add_1__hU__xSound((l_rtsPlayerLayerInterface), ErrorSound__s_getInstance_0)
             IF (jexc <> 0) THEN
                 WaypointRTSFormInput__m_attemptBuild_4__pOOOI__xRTSPlayerLayerInterface_AllBinaryLayerManager_RTSLayer_int = 0
                 EXIT FUNCTION
             END IF
-            IF (jnot(jm_implmentsArtificialIntelligenceCompositeInterface_0((l_rtsPlayerLayerInterface))) <> 0) THEN
+            IF ((jnot(jm_implmentsArtificialIntelligenceCompositeInterface_0((l_rtsPlayerLayerInterface))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_fireEvent_1__hO(GameNotificationEventHandler__s_getInstance_0, WaypointRTSFormInput__uget_noMoneyGameNotificationEvent((this)))
                 IF (jexc <> 0) THEN
                     WaypointRTSFormInput__m_attemptBuild_4__pOOOI__xRTSPlayerLayerInterface_AllBinaryLayerManager_RTSLayer_int = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                WaypointRTSFormInput__m_attemptBuild_4__pOOOI__xRTSPlayerLayerInterface_AllBinaryLayerManager_RTSLayer_int = 0
+                EXIT FUNCTION
             END IF
             WaypointRTSFormInput__m_attemptBuild_4__pOOOI__xRTSPlayerLayerInterface_AllBinaryLayerManager_RTSLayer_int = 0
             EXIT FUNCTION

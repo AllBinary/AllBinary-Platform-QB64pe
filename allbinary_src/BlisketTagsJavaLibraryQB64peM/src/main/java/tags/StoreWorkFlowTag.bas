@@ -43,12 +43,15 @@ FUNCTION StoreWorkFlowTag__init_0&& (this AS _INTEGER64)
             EXIT FUNCTION
         END IF
         jdis = StoreWorkFlowTag__initFields((this))
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(StoreWorkFlowTag__uget_logUtil((this)), jgetf_START(StoreWorkFlowTag__uget_commonStrings((this))), (this), jgetf_CONSTRUCTOR(StoreWorkFlowTag__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
                 StoreWorkFlowTag__init_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            StoreWorkFlowTag__init_0 = 0
+            EXIT FUNCTION
         END IF
     StoreWorkFlowTag__init_0 = 0
     EXIT FUNCTION
@@ -83,11 +86,13 @@ FUNCTION StoreWorkFlowTag__m_process_0&& (this AS _INTEGER64)
     DIM l_result AS _INTEGER64
     DIM l_e AS _INTEGER64
         DO
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(StoreWorkFlowTag__uget_logUtil((this)), jgetf_START(StoreWorkFlowTag__uget_commonStrings((this))), (this), jgetf_PROCESS(StoreWorkFlowTag__uget_commonStrings((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_helperClass = jr_classNameOf(jm_getHelper_0((this)))
             IF (jexc <> 0) THEN
@@ -102,18 +107,24 @@ FUNCTION StoreWorkFlowTag__m_process_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             StoreWorkFlowTag__m_process_0 = jm_intValue_0((l_result))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(StoreWorkFlowTag__uget_logUtil((this)), jgetf_EXCEPTION(StoreWorkFlowTag__uget_commonStrings((this))), (this), jgetf_PROCESS(StoreWorkFlowTag__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     StoreWorkFlowTag__m_process_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                StoreWorkFlowTag__m_process_0 = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
@@ -131,17 +142,22 @@ END FUNCTION
 FUNCTION StoreWorkFlowTag__m_doStartTag_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
         DO
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(StoreWorkFlowTag__uget_logUtil((this)), jgetf_START(StoreWorkFlowTag__uget_commonStrings((this))), (this), jgetf_DO_START_TAG(StoreWorkFlowTag__uget_tagStrings((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             jdis = jm_setHelper_0((this))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             StoreWorkFlowTag__m_doStartTag_0 = jm_process_0((this))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP

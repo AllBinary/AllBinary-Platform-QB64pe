@@ -140,7 +140,7 @@ FUNCTION InputAutomationModuleBundleActivator__m_addModules_1__pO__xBundleContex
                             l_index = ji((l_index + 1))
                         END IF
                         jfirst_N68921 = 0
-                        IF (NOT (l_index < jr_alen(jm_getInputAutomationModuleInterface_0((this))))) THEN
+                        IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen(jm_getInputAutomationModuleInterface_0((this)))) _ORELSE (jexc <> 0))) THEN
                             EXIT DO
                         END IF
                     l_inputAutomationConfigurationModuleChangeEvent = InputAutomationConfigurationUtil__s_getChangeEvent_1__hU(jr_aget(jm_getInputAutomationModuleInterface_0((this)), (l_index)))
@@ -211,7 +211,7 @@ FUNCTION InputAutomationModuleBundleActivator__m_removeModules_1__pO__xBundleCon
                             l_index = ji((l_index + 1))
                         END IF
                         jfirst_N69488 = 0
-                        IF (NOT (l_index < jr_alen(jm_getInputAutomationModuleInterface_0((this))))) THEN
+                        IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen(jm_getInputAutomationModuleInterface_0((this)))) _ORELSE (jexc <> 0))) THEN
                             EXIT DO
                         END IF
                     l_inputAutomationConfigurationModuleChangeEvent = InputAutomationConfigurationUtil__s_getChangeEvent_1__hU(jr_aget(jm_getInputAutomationModuleInterface_0((this)), (l_index)))

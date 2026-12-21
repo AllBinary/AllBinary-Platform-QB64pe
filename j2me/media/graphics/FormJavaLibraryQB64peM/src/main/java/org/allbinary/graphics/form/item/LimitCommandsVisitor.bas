@@ -75,8 +75,11 @@ FUNCTION LimitCommandsVisitor__m_visit_1__pO__xAny&& (this AS _INTEGER64, p_anyT
             LimitCommandsVisitor__m_visit_1__pO__xAny = 0
             EXIT FUNCTION
         END IF
-        IF ((((LimitCommandsVisitor__uget_isNotSmallDisplay((this)) <> 0) _ORELSE (jm_getPriority_0((l_command)) = 1)) _ORELSE (l_command = jgetf_EXIT_COMMAND(GameCommandsFactory__s_getInstance_0))) _ORELSE (l_command = jgetf_EXIT_WITHOUT_PROGRESS_COMMAND(GameCommandsFactory__s_getInstance_0))) THEN
+        IF (((((LimitCommandsVisitor__uget_isNotSmallDisplay((this)) <> 0) _ORELSE (jm_getPriority_0((l_command)) = 1)) _ORELSE (l_command = jgetf_EXIT_COMMAND(GameCommandsFactory__s_getInstance_0))) _ORELSE (l_command = jgetf_EXIT_WITHOUT_PROGRESS_COMMAND(GameCommandsFactory__s_getInstance_0))) _ANDALSO (jexc = 0)) THEN
             LimitCommandsVisitor__m_visit_1__pO__xAny = jgetf_TRUE((l_booleanFactory))
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            LimitCommandsVisitor__m_visit_1__pO__xAny = 0
             EXIT FUNCTION
         ELSE
             LimitCommandsVisitor__m_visit_1__pO__xAny = jgetf_FALSE((l_booleanFactory))

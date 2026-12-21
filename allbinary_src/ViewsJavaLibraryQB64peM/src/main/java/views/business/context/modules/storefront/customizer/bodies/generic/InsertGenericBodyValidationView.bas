@@ -51,7 +51,7 @@ FUNCTION InsertGenericBodyValidationView__init_1&& (this AS _INTEGER64, p_transf
             InsertGenericBodyValidationView__init_1 = 0
             EXIT FUNCTION
         END IF
-        jdis = InsertGenericBodyValidationView__uset_body((this), GenericBodyValidation__new_1((l_requestHashMap)))
+        jdis = InsertGenericBodyValidationView__uset_body((this), GenericBodyValidation__new_b_1((l_requestHashMap)))
         IF (jexc <> 0) THEN
             InsertGenericBodyValidationView__init_1 = 0
             EXIT FUNCTION
@@ -81,11 +81,13 @@ FUNCTION InsertGenericBodyValidationView__m_isValid_0&& (this AS _INTEGER64)
     DIM l_isValid AS _INTEGER64
     DIM l_e AS _INTEGER64
         DO
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(InsertGenericBodyValidationView__uget_logUtil((this)), jr_str("Started Validation"), (this), jgetf_IS_VALID(InsertGenericBodyValidationView__uget_commonStrings((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_isValid = jm_isValid_0(InsertGenericBodyValidationView__uget_body((this)))
             IF (jexc <> 0) THEN
@@ -104,12 +106,15 @@ FUNCTION InsertGenericBodyValidationView__m_isValid_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(InsertGenericBodyValidationView__uget_logUtil((this)), jr_str("Failed to validate"), (this), jgetf_IS_VALID(InsertGenericBodyValidationView__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     InsertGenericBodyValidationView__m_isValid_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                InsertGenericBodyValidationView__m_isValid_0 = 0
+                EXIT FUNCTION
             END IF
             InsertGenericBodyValidationView__m_isValid_0 = 0
             EXIT FUNCTION
@@ -129,23 +134,29 @@ FUNCTION InsertGenericBodyValidationView__m_validationInfo_0&& (this AS _INTEGER
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_append_1__hU((l_stringBuffer), jm_validationInfo_0(InsertGenericBodyValidationView__uget_body((this))))
+            jdis = jm_append_1__hS((l_stringBuffer), jm_validationInfo_0(InsertGenericBodyValidationView__uget_body((this))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             InsertGenericBodyValidationView__m_validationInfo_0 = jm_toString_0((l_stringBuffer))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(InsertGenericBodyValidationView__uget_logUtil((this)), jr_str("Failed to generate validation error info"), (this), jr_str("validationInfo()"), (l_e))
                 IF (jexc <> 0) THEN
                     InsertGenericBodyValidationView__m_validationInfo_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                InsertGenericBodyValidationView__m_validationInfo_0 = 0
+                EXIT FUNCTION
             END IF
             InsertGenericBodyValidationView__m_validationInfo_0 = jr_str("Error Getting Validation Info")
             EXIT FUNCTION
@@ -175,18 +186,24 @@ FUNCTION InsertGenericBodyValidationView__m_view_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
         DO
             InsertGenericBodyValidationView__m_view_0 = jm_generate_2__hUO(StoreCustomizerComponentUtil__s_getInstance_0, InsertGenericBodyValidationView__uget_abeClientInformation((this)), jm_getTransformInfoInterface_0((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(InsertGenericBodyValidationView__uget_logUtil((this)), jgetf_EXCEPTION(InsertGenericBodyValidationView__uget_commonStrings((this))), (this), jr_str("view()"), (l_e))
                 IF (jexc <> 0) THEN
                     InsertGenericBodyValidationView__m_view_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                InsertGenericBodyValidationView__m_view_0 = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN

@@ -163,7 +163,7 @@ FUNCTION CustomTextBox__m_keyPressedByDevice_2__pII&& (this AS _INTEGER64, p_key
     l_keyCode = p_keyCode
     l_deviceId = p_deviceId
         DO
-            jdis = jm_putF_3__hSOU(CustomTextBox__uget_logUtil((this)), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0, jgetf_SPACE(CommonSeps__s_getInstance_0)), (l_keyCode))), (this), jgetf_KEY_PRESSED(CustomTextBox__uget_gameInputStrings((this))))
+            jdis = jm_putF_3__hSOS(CustomTextBox__uget_logUtil((this)), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0, jgetf_SPACE(CommonSeps__s_getInstance_0)), (l_keyCode))), (this), jgetf_KEY_PRESSED(CustomTextBox__uget_gameInputStrings((this))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -175,11 +175,13 @@ FUNCTION CustomTextBox__m_keyPressedByDevice_2__pII&& (this AS _INTEGER64, p_key
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_isSubmission_1__hO__xInput((l_platformKeyFactory), (l_input)) <> 0) THEN
+            IF ((jm_isSubmission_1__hO__xInput((l_platformKeyFactory), (l_input)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_submit_0((this))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 jdis = jm_keyPressed_1__hI(CustomTextBox__uget_textFieldItem((this)), (l_keyCode))
                 IF (jexc <> 0) THEN
@@ -191,7 +193,7 @@ FUNCTION CustomTextBox__m_keyPressedByDevice_2__pII&& (this AS _INTEGER64, p_key
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            jdis = jm_put_4__hSOUU(CustomTextBox__uget_logUtil((this)), jgetf_EXCEPTION(CustomTextBox__uget_commonStrings((this))), (this), jgetf_KEY_PRESSED(CustomTextBox__uget_gameInputStrings((this))), (l_e))
+            jdis = jm_put_4__hSOSU(CustomTextBox__uget_logUtil((this)), jgetf_EXCEPTION(CustomTextBox__uget_commonStrings((this))), (this), jgetf_KEY_PRESSED(CustomTextBox__uget_gameInputStrings((this))), (l_e))
             IF (jexc <> 0) THEN
                 CustomTextBox__m_keyPressedByDevice_2__pII = 0
                 EXIT FUNCTION
@@ -215,7 +217,7 @@ END FUNCTION
 FUNCTION CustomTextBox__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-        jdis = jm_setColor_1__hU((l_graphics), CustomTextBox__uget_backgroundColor((this)))
+        jdis = jm_setColor_1__hI((l_graphics), CustomTextBox__uget_backgroundColor((this)))
         IF (jexc <> 0) THEN
             CustomTextBox__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
@@ -225,17 +227,20 @@ FUNCTION CustomTextBox__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphi
             CustomTextBox__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setColor_1__hU((l_graphics), CustomTextBox__uget_foregroundColor((this)))
+        jdis = jm_setColor_1__hI((l_graphics), CustomTextBox__uget_foregroundColor((this)))
         IF (jexc <> 0) THEN
             CustomTextBox__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        IF (jnot(J2MEUtil__s_isJ2ME_0) <> 0) THEN
-            jdis = jm_drawString_4__hUIII((l_graphics), jm_getTitle_0((this)), 8, 1, 0)
+        IF ((jnot(J2MEUtil__s_isJ2ME_0) <> 0) _ANDALSO (jexc = 0)) THEN
+            jdis = jm_drawString_4__hSIII((l_graphics), jm_getTitle_0((this)), 8, 1, 0)
             IF (jexc <> 0) THEN
                 CustomTextBox__m_paint_1__pO__xGraphics = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            CustomTextBox__m_paint_1__pO__xGraphics = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_paintXY_3__hOII__xGraphics_int_int((this), (l_graphics), 8, ji((jm_getHeight_0(jm_getFont_0((l_graphics))) + 2)))
         IF (jexc <> 0) THEN

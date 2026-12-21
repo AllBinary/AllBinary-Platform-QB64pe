@@ -44,7 +44,7 @@ END FUNCTION
 FUNCTION LicenseClientAndServerTest__init_1&& (this AS _INTEGER64, p_options AS _INTEGER64)
     DIM l_options AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N69568 AS _INTEGER64
+    DIM jfirst_N69582 AS _INTEGER64
     DIM l_file AS _INTEGER64
     DIM l_reader AS _INTEGER64
     DIM l_lineNumberReader AS _INTEGER64
@@ -62,13 +62,13 @@ FUNCTION LicenseClientAndServerTest__init_1&& (this AS _INTEGER64, p_options AS 
         END IF
         
             l_index = 1
-            jfirst_N69568 = -1
+            jfirst_N69582 = -1
             DO
-                IF (NOT jfirst_N69568) THEN
+                IF (NOT jfirst_N69582) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N69568 = 0
-                IF (NOT (l_index < jr_alen((l_options)))) THEN
+                jfirst_N69582 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_options))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jm_add_1__hS(LicenseClientAndServerTest__uget_vector((this)), jr_aget((l_options), (l_index)))
@@ -80,7 +80,7 @@ FUNCTION LicenseClientAndServerTest__init_1&& (this AS _INTEGER64, p_options AS 
             LicenseClientAndServerTest__init_1 = 0
             EXIT FUNCTION
         END IF
-        IF (jr_alen((l_options)) < 2) THEN
+        IF ((jr_alen((l_options)) < 2) _ANDALSO (jexc = 0)) THEN
             l_file = File__new_1(jr_concat(PrintLicenseInitInfo__sget_PATH, jr_str("testlicenseservers.txt")))
             IF (jexc <> 0) THEN
                 LicenseClientAndServerTest__init_1 = 0
@@ -96,7 +96,7 @@ FUNCTION LicenseClientAndServerTest__init_1&& (this AS _INTEGER64, p_options AS 
                 LicenseClientAndServerTest__init_1 = 0
                 EXIT FUNCTION
             END IF
-            DO WHILE (jm_ready_0((l_lineNumberReader)) <> 0)
+            DO WHILE ((jm_ready_0((l_lineNumberReader)) <> 0) _ANDALSO (jexc = 0))
                 jdis = jm_add_1__hU(LicenseClientAndServerTest__uget_vector((this)), jm_readLine_0((l_lineNumberReader)))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -106,6 +106,9 @@ FUNCTION LicenseClientAndServerTest__init_1&& (this AS _INTEGER64, p_options AS 
                 LicenseClientAndServerTest__init_1 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            LicenseClientAndServerTest__init_1 = 0
+            EXIT FUNCTION
         END IF
     LicenseClientAndServerTest__init_1 = 0
     EXIT FUNCTION
@@ -131,7 +134,7 @@ FUNCTION LicenseClientAndServerTest__m_test_0&& (this AS _INTEGER64)
     DIM l_RESULT AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N70317 AS _INTEGER64
+    DIM jfirst_N70331 AS _INTEGER64
     DIM l_serverName AS _INTEGER64
     DIM l_licenseInitInfo AS _INTEGER64
     DIM l_abeClientInformation AS _INTEGER64
@@ -158,12 +161,12 @@ FUNCTION LicenseClientAndServerTest__m_test_0&& (this AS _INTEGER64)
             END IF
             
                 l_index = 0
-                jfirst_N70317 = -1
+                jfirst_N70331 = -1
                 DO
-                    IF (NOT jfirst_N70317) THEN
+                    IF (NOT jfirst_N70331) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N70317 = 0
+                    jfirst_N70331 = 0
                     IF (NOT (l_index < l_size)) THEN
                         EXIT DO
                     END IF

@@ -45,7 +45,7 @@ FUNCTION CreateIconImagesJPanel__init_1&& (this AS _INTEGER64, p_imageProcessorI
     DIM l_imageProcessorInput AS _INTEGER64
     DIM l_numberStringArray AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N72981 AS _INTEGER64
+    DIM jfirst_N73308 AS _INTEGER64
     DIM l_araster AS _INTEGER64
     l_imageProcessorInput = p_imageProcessorInput
         jdis = JPanel__init_0((this))
@@ -72,12 +72,12 @@ FUNCTION CreateIconImagesJPanel__init_1&& (this AS _INTEGER64, p_imageProcessorI
         END IF
         
             l_index = 1
-            jfirst_N72981 = -1
+            jfirst_N73308 = -1
             DO
-                IF (NOT jfirst_N72981) THEN
+                IF (NOT jfirst_N73308) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N72981 = 0
+                jfirst_N73308 = 0
                 IF (NOT (l_index < 100)) THEN
                     EXIT DO
                 END IF
@@ -238,11 +238,11 @@ FUNCTION CreateIconImagesJPanel_1__m_run_0&& (this AS _INTEGER64)
     DIM l_width AS _INTEGER64
     DIM l_height AS _INTEGER64
     DIM l_index2 AS _INTEGER64
-    DIM jfirst_N73960 AS _INTEGER64
+    DIM jfirst_N74287 AS _INTEGER64
     DIM l_generatedBufferedImageArray AS _INTEGER64
     DIM l_imagePersistanceUtil AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N74241 AS _INTEGER64
+    DIM jfirst_N74568 AS _INTEGER64
     DIM l_filePath AS _INTEGER64
     DIM l_endIndex AS _INTEGER64
     DIM l_path AS _INTEGER64
@@ -296,24 +296,24 @@ FUNCTION CreateIconImagesJPanel_1__m_run_0&& (this AS _INTEGER64)
                     l_height = 0
                     
                         l_index2 = 0
-                        jfirst_N73960 = -1
+                        jfirst_N74287 = -1
                         DO
-                            IF (NOT jfirst_N73960) THEN
+                            IF (NOT jfirst_N74287) THEN
                                 l_index2 = ji((l_index2 + 1))
                             END IF
-                            jfirst_N73960 = 0
+                            jfirst_N74287 = 0
                             IF (NOT (l_index2 < l_size)) THEN
                                 EXIT DO
                             END IF
-                        l_width = jm_intValue_0((jm_get_1__hI((l_iconWidthList), (l_index2))))
+                        jdis = jasg(l_width, jm_intValue_0((jm_get_1__hI((l_iconWidthList), (l_index2)))))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
-                        l_height = jm_intValue_0((jm_get_1__hI((l_iconHeightList), (l_index2))))
+                        jdis = jasg(l_height, jm_intValue_0((jm_get_1__hI((l_iconHeightList), (l_index2)))))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
-                        l_generatedBufferedImageArray = jm_createBufferedImage3_4__hUIIZ((l_imageUtil), jm_getBufferedImageArray_0((l_imageProcessorInput)), (l_width), (l_height), 1)
+                        l_generatedBufferedImageArray = jm_createBufferedImage3_4__hUIIZ__xBufferedImageA_int_int_boolean((l_imageUtil), jm_getBufferedImageArray_0((l_imageProcessorInput)), (l_width), (l_height), 1)
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
@@ -323,13 +323,13 @@ FUNCTION CreateIconImagesJPanel_1__m_run_0&& (this AS _INTEGER64)
                         END IF
                         
                             l_index = 0
-                            jfirst_N74241 = -1
+                            jfirst_N74568 = -1
                             DO
-                                IF (NOT jfirst_N74241) THEN
+                                IF (NOT jfirst_N74568) THEN
                                     l_index = ji((l_index + 1))
                                 END IF
-                                jfirst_N74241 = 0
-                                IF (NOT (l_index < jr_alen((l_generatedBufferedImageArray)))) THEN
+                                jfirst_N74568 = 0
+                                IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_generatedBufferedImageArray))) _ORELSE (jexc <> 0))) THEN
                                     EXIT DO
                                 END IF
                             l_filePath = jm_getAbsolutePath_0(jr_aget((l_files), (l_index)))
@@ -368,7 +368,7 @@ FUNCTION CreateIconImagesJPanel_1__m_run_0&& (this AS _INTEGER64)
                             IF (jexc <> 0) THEN
                                 EXIT DO
                             END IF
-                            l_newFilePath = jm_toString_0((l_stringMaker))
+                            jdis = jasg(l_newFilePath, jm_toString_0((l_stringMaker)))
                             IF (jexc <> 0) THEN
                                 EXIT DO
                             END IF

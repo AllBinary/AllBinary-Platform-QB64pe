@@ -69,7 +69,7 @@ FUNCTION InputPersistance__m_loadAll_1__pO__xAbeClientInformationInterface&& (th
     DIM l_smallIntegerSingletonFactory AS _INTEGER64
     DIM l_id AS _INTEGER64
     l_abeClientInformation = p_abeClientInformation
-        l_recordStore = RecordStore__s_openRecordStore_2__hUZ(jm_getRecordId_1__hO__xAbeClientInformationInterface((this), (l_abeClientInformation)), 1)
+        l_recordStore = RecordStore__s_openRecordStore_2__hSZ(jm_getRecordId_1__hO__xAbeClientInformationInterface((this), (l_abeClientInformation)), 1)
         IF (jexc <> 0) THEN
             InputPersistance__m_loadAll_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
@@ -91,7 +91,7 @@ FUNCTION InputPersistance__m_loadAll_1__pO__xAbeClientInformationInterface&& (th
             EXIT FUNCTION
         END IF
         l_id = 0
-        DO WHILE (jm_hasNextElement_0((l_recordEnum)) <> 0)
+        DO WHILE ((jm_hasNextElement_0((l_recordEnum)) <> 0) _ANDALSO (jexc = 0))
             l_id = jm_nextRecordId_0((l_recordEnum))
             IF (jexc <> 0) THEN
                 EXIT DO
@@ -112,7 +112,7 @@ FUNCTION InputPersistance__m_loadAll_1__pO__xAbeClientInformationInterface&& (th
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_add_1__hU(InputPersistance__uget_idList((this)), jm_getAt_1__hI((l_smallIntegerSingletonFactory), (l_id)))
+            jdis = jm_add_1__hU__xInteger(InputPersistance__uget_idList((this)), jm_getAt_1__hI((l_smallIntegerSingletonFactory), (l_id)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -149,7 +149,7 @@ FUNCTION InputPersistance__m_save_2__pOO__xAbeClientInformationInterface_ABHasht
             InputPersistance__m_save_2__pOO__xAbeClientInformationInterface_ABHashtable = 0
             EXIT FUNCTION
         END IF
-        l_recordStore = RecordStore__s_openRecordStore_2__hUZ(jm_getRecordId_1__hO__xAbeClientInformationInterface((this), (l_abeClientInformation)), 1)
+        l_recordStore = RecordStore__s_openRecordStore_2__hSZ(jm_getRecordId_1__hO__xAbeClientInformationInterface((this), (l_abeClientInformation)), 1)
         IF (jexc <> 0) THEN
             InputPersistance__m_save_2__pOO__xAbeClientInformationInterface_ABHashtable = 0
             EXIT FUNCTION
@@ -163,6 +163,10 @@ FUNCTION InputPersistance__m_save_2__pOO__xAbeClientInformationInterface_ABHasht
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_inputObjectArray))
+        IF (jexc <> 0) THEN
+            InputPersistance__m_save_2__pOO__xAbeClientInformationInterface_ABHashtable = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = 0
             jfirst_N71338 = -1
@@ -190,7 +194,7 @@ FUNCTION InputPersistance__m_save_2__pOO__xAbeClientInformationInterface_ABHasht
                         l_index2 = ji((l_index2 + 1))
                     END IF
                     jfirst_N71463 = 0
-                    IF (NOT (l_index2 < jm_size_0((l_list)))) THEN
+                    IF ((jexc <> 0) _ORELSE (NOT (l_index2 < jm_size_0((l_list))) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
                 l_input = jm_get_1__hI((l_list), (l_index2))

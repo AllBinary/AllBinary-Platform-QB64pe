@@ -712,7 +712,7 @@ FUNCTION ImageToolJFrame__m_onFiles_1__pA__xFileA&& (this AS _INTEGER64, p_files
     DIM l_files AS _INTEGER64
     DIM l_bufferedImageArray AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N82111 AS _INTEGER64
+    DIM jfirst_N82187 AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_files = p_files
         DO
@@ -730,24 +730,26 @@ FUNCTION ImageToolJFrame__m_onFiles_1__pA__xFileA&& (this AS _INTEGER64, p_files
             END IF
             
                 l_index = 0
-                jfirst_N82111 = -1
+                jfirst_N82187 = -1
                 DO
-                    IF (NOT jfirst_N82111) THEN
+                    IF (NOT jfirst_N82187) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N82111 = 0
-                    IF (NOT (l_index < jr_alen((l_files)))) THEN
+                    jfirst_N82187 = 0
+                    IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_files))) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
                 jdis = jr_aset((l_bufferedImageArray), (l_index), ImageIO__s_read_1__hO(jr_aget((l_files), (l_index))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jr_aget((l_bufferedImageArray), (l_index)) = 0) THEN
+                IF ((jr_aget((l_bufferedImageArray), (l_index)) = 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jthrow(Exception__new_1(jr_concat(jr_str("Unable to read file: "), jr_strOf(jm_getPath_0(jr_aget((l_files), (l_index)))))))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
@@ -1920,7 +1922,7 @@ FUNCTION ImageToolJFrame_15__m_extractIndexNumberIfAnyFromFileName_1__pS&& (this
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
-                        l_i = Integer__s_parseInt_1__hS((l_number))
+                        jdis = jasg(l_i, Integer__s_parseInt_1__hS((l_number)))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF

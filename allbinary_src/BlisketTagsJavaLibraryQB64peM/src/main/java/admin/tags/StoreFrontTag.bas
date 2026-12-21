@@ -107,12 +107,15 @@ FUNCTION StoreFrontTag__m_getCurrentLocation_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to retrieve current location")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(StoreFrontTag__uget_logUtil((this)), jgetf_EXCEPTION(StoreFrontTag__uget_commonStrings((this))), (this), jr_str("getCurrentLocation()"), (l_e))
                 IF (jexc <> 0) THEN
                     StoreFrontTag__m_getCurrentLocation_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                StoreFrontTag__m_getCurrentLocation_0 = 0
+                EXIT FUNCTION
             END IF
             StoreFrontTag__m_getCurrentLocation_0 = l_error
             EXIT FUNCTION
@@ -159,12 +162,15 @@ FUNCTION StoreFrontTag__m_getCurrentHomeLocation_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to retrieve current home location")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(StoreFrontTag__uget_logUtil((this)), jgetf_EXCEPTION(StoreFrontTag__uget_commonStrings((this))), (this), jr_str("getCurrentHomeLocation()"), (l_e))
                 IF (jexc <> 0) THEN
                     StoreFrontTag__m_getCurrentHomeLocation_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                StoreFrontTag__m_getCurrentHomeLocation_0 = 0
+                EXIT FUNCTION
             END IF
             StoreFrontTag__m_getCurrentHomeLocation_0 = l_error
             EXIT FUNCTION
@@ -188,16 +194,20 @@ FUNCTION StoreFrontTag__m_doStartTag_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_compareTo_1__hS(StoreFrontTag__uget_command((this)), GLOBALS2__sget_GETCURRENTLOCATION) = 0) THEN
-                    jdis = jm_print_1(jm_getOut_0(StoreFrontTag__uget_pageContext((this))), jr_strOf(jm_getCurrentLocation_0((this))))
+                IF ((jm_compareTo_1__hS(StoreFrontTag__uget_command((this)), GLOBALS2__sget_GETCURRENTLOCATION) = 0) _ANDALSO (jexc = 0)) THEN
+                    jdis = jm_print_1__hS(jm_getOut_0(StoreFrontTag__uget_pageContext((this))), jm_getCurrentLocation_0((this)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                ELSEIF (jm_compareTo_1__hS(StoreFrontTag__uget_command((this)), GLOBALS2__sget_GETCURRENTHOMELOCATION) = 0) THEN
-                    jdis = jm_print_1(jm_getOut_0(StoreFrontTag__uget_pageContext((this))), jr_strOf(jm_getCurrentHomeLocation_0((this))))
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jm_compareTo_1__hS(StoreFrontTag__uget_command((this)), GLOBALS2__sget_GETCURRENTHOMELOCATION) = 0) _ANDALSO (jexc = 0)) THEN
+                    jdis = jm_print_1__hS(jm_getOut_0(StoreFrontTag__uget_pageContext((this))), jm_getCurrentHomeLocation_0((this)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
             END IF
             StoreFrontTag__m_doStartTag_0 = StoreFrontTag__uget_SKIP_BODY((this))

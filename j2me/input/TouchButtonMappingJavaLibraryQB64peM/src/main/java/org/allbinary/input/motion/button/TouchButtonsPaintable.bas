@@ -95,7 +95,7 @@ FUNCTION TouchButtonsPaintable__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, 
             jfirst_N68982 = -1
             DO
                 jfirst_N68982 = 0
-                IF (NOT (jr_predec(l_index) >= 0)) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (jr_predec(l_index) >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_touchButton = jr_aget(jgetf_objectArray((l_list)), (l_index))
@@ -116,7 +116,7 @@ FUNCTION TouchButtonsPaintable__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, 
             jfirst_N69141 = -1
             DO
                 jfirst_N69141 = 0
-                IF (NOT (jr_predec(l_index) >= 0)) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (jr_predec(l_index) >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_touchButton = jr_aget(jgetf_objectArray((l_list)), (l_index))

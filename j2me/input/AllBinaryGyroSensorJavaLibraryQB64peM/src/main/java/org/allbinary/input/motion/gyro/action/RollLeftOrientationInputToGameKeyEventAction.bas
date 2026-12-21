@@ -45,12 +45,15 @@ FUNCTION RollLeftOrientationInputToGameKeyEventAction__initFields&& (this AS _IN
 END FUNCTION
 FUNCTION RollLeftOrientationInputToGameKeyEventAction__s_getInstance_0&&
     jdis = RollLeftOrientationInputToGameKeyEventAction__clinit
-        IF (RollLeftOrientationInputToGameKeyEventAction__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+        IF ((RollLeftOrientationInputToGameKeyEventAction__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             jdis = RollLeftOrientationInputToGameKeyEventAction__sset_instance(RollLeftOrientationInputToGameKeyEventAction__new_0)
             IF (jexc <> 0) THEN
                 RollLeftOrientationInputToGameKeyEventAction__s_getInstance_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            RollLeftOrientationInputToGameKeyEventAction__s_getInstance_0 = 0
+            EXIT FUNCTION
         END IF
         RollLeftOrientationInputToGameKeyEventAction__s_getInstance_0 = RollLeftOrientationInputToGameKeyEventAction__sget_instance
         EXIT FUNCTION

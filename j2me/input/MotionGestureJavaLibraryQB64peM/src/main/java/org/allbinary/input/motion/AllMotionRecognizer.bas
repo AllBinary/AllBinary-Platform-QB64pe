@@ -110,8 +110,11 @@ FUNCTION AllMotionRecognizer__m_processStartMotionEvent_4__pIIII&& (this AS _INT
     l_y = p_y
     l_deviceId = p_deviceId
     l_modifiers = p_modifiers
-        IF (jm_pressTouchButtonInput_3__hIII(AllMotionRecognizer__uget_touchButtonRecognizer((this)), (l_x), (l_y), (l_deviceId)) <> 0) THEN
+        IF ((jm_pressTouchButtonInput_3__hIII(AllMotionRecognizer__uget_touchButtonRecognizer((this)), (l_x), (l_y), (l_deviceId)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = AllMotionRecognizer__uset_touchButtonProcessing((this), 1)
+        ELSEIF (jexc <> 0) THEN
+            AllMotionRecognizer__m_processStartMotionEvent_4__pIIII = 0
+            EXIT FUNCTION
         END IF
         IF (jnot(AllMotionRecognizer__uget_touchButtonProcessing((this))) <> 0) THEN
             l_point = jm_getNextInstance_0(AllMotionRecognizer__sget_pointCircularPool)
@@ -148,7 +151,10 @@ FUNCTION AllMotionRecognizer__m_processEndMotionEvent_4__pIIII&& (this AS _INTEG
     l_y = p_y
     l_deviceId = p_deviceId
     l_modifiers = p_modifiers
-        IF (jm_releaseTouchButtonInput_3__hIII(AllMotionRecognizer__uget_touchButtonRecognizer((this)), (l_x), (l_y), (l_deviceId)) <> 0) THEN
+        IF ((jm_releaseTouchButtonInput_3__hIII(AllMotionRecognizer__uget_touchButtonRecognizer((this)), (l_x), (l_y), (l_deviceId)) <> 0) _ANDALSO (jexc = 0)) THEN
+        ELSEIF (jexc <> 0) THEN
+            AllMotionRecognizer__m_processEndMotionEvent_4__pIIII = 0
+            EXIT FUNCTION
         END IF
         IF (jnot(AllMotionRecognizer__uget_touchButtonProcessing((this))) <> 0) THEN
             l_point = jm_getNextInstance_0(AllMotionRecognizer__sget_pointCircularPool)

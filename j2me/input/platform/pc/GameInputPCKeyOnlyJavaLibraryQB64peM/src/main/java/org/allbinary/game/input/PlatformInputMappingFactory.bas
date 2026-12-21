@@ -86,11 +86,13 @@ FUNCTION PlatformInputMappingFactory__m_getPersistentInputMappingInstance_0&& (t
     DIM l_e AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
         DO
-            IF (PlatformInputMappingFactory__uget_inputToGameKeyMapping((this)) = PersistentInputMapping__s_getNullInstance_0) THEN
+            IF ((PlatformInputMappingFactory__uget_inputToGameKeyMapping((this)) = PersistentInputMapping__s_getNullInstance_0) _ANDALSO (jexc = 0)) THEN
                 jdis = PlatformInputMappingFactory__uset_inputToGameKeyMapping((this), LaptopGameInputMapping__new_0)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EXIT DO
         LOOP

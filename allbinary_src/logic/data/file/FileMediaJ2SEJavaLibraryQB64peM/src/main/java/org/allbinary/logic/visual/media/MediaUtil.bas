@@ -85,12 +85,15 @@ FUNCTION MediaUtil__m_saveImageFile_6__pOSSOII__xAbFile_String_String_MediaData_
     l_mediaData = p_mediaData
     l_newWidth = p_newWidth
     l_newHeight = p_newHeight
-        IF ((l_originalImageFile = 0) _ORELSE (jnot(jm_isFile_0((l_originalImageFile))) <> 0)) THEN
+        IF (((l_originalImageFile = 0) _ORELSE (jnot(jm_isFile_0((l_originalImageFile))) <> 0)) _ANDALSO (jexc = 0)) THEN
             jdis = jthrow(Exception__new_1(jr_str("Original Image File Does Not Exist.")))
             IF (jexc <> 0) THEN
                 MediaUtil__m_saveImageFile_6__pOSSOII__xAbFile_String_String_MediaData_int_int = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            MediaUtil__m_saveImageFile_6__pOSSOII__xAbFile_String_String_MediaData_int_int = 0
+            EXIT FUNCTION
         END IF
         l_bufferedImage = ImageIOUtil__s_read_1__hO__xAbFile((l_originalImageFile))
         IF (jexc <> 0) THEN
@@ -104,7 +107,7 @@ FUNCTION MediaUtil__m_saveImageFile_6__pOSSOII__xAbFile_String_String_MediaData_
                 EXIT FUNCTION
             END IF
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_hashMap = jm_getImageBufferPropertyHashMap_1__hO__xBufferedImage((this), (l_bufferedImage))
             IF (jexc <> 0) THEN
                 MediaUtil__m_saveImageFile_6__pOSSOII__xAbFile_String_String_MediaData_int_int = 0
@@ -115,6 +118,9 @@ FUNCTION MediaUtil__m_saveImageFile_6__pOSSOII__xAbFile_String_String_MediaData_
                 MediaUtil__m_saveImageFile_6__pOSSOII__xAbFile_String_String_MediaData_int_int = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            MediaUtil__m_saveImageFile_6__pOSSOII__xAbFile_String_String_MediaData_int_int = 0
+            EXIT FUNCTION
         END IF
         l_imageFile = AbFile__s_createAbFile_1__hS(jr_concat((l_category), (l_newImageFileName)))
         IF (jexc <> 0) THEN
@@ -148,7 +154,7 @@ FUNCTION MediaUtil__m_saveImageFile_6__pOSSOII__xAbFile_String_String_MediaData_
                 EXIT FUNCTION
             END IF
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_commonLabels = CommonLabels__s_getInstance_0
             IF (jexc <> 0) THEN
                 MediaUtil__m_saveImageFile_6__pOSSOII__xAbFile_String_String_MediaData_int_int = 0
@@ -224,7 +230,7 @@ FUNCTION MediaUtil__m_saveImageFile_6__pOSSOII__xAbFile_String_String_MediaData_
                 MediaUtil__m_saveImageFile_6__pOSSOII__xAbFile_String_String_MediaData_int_int = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_appendlong_1__hI((l_stringBuffer), jm_length_0((l_originalImageFile)))
+            jdis = jm_appendlong_1__hL((l_stringBuffer), jm_length_0((l_originalImageFile)))
             IF (jexc <> 0) THEN
                 MediaUtil__m_saveImageFile_6__pOSSOII__xAbFile_String_String_MediaData_int_int = 0
                 EXIT FUNCTION
@@ -234,7 +240,7 @@ FUNCTION MediaUtil__m_saveImageFile_6__pOSSOII__xAbFile_String_String_MediaData_
                 MediaUtil__m_saveImageFile_6__pOSSOII__xAbFile_String_String_MediaData_int_int = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_appendlong_1__hI((l_stringBuffer), jm_length_0((l_imageFile)))
+            jdis = jm_appendlong_1__hL((l_stringBuffer), jm_length_0((l_imageFile)))
             IF (jexc <> 0) THEN
                 MediaUtil__m_saveImageFile_6__pOSSOII__xAbFile_String_String_MediaData_int_int = 0
                 EXIT FUNCTION
@@ -244,6 +250,9 @@ FUNCTION MediaUtil__m_saveImageFile_6__pOSSOII__xAbFile_String_String_MediaData_
                 MediaUtil__m_saveImageFile_6__pOSSOII__xAbFile_String_String_MediaData_int_int = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            MediaUtil__m_saveImageFile_6__pOSSOII__xAbFile_String_String_MediaData_int_int = 0
+            EXIT FUNCTION
         END IF
     MediaUtil__m_saveImageFile_6__pOSSOII__xAbFile_String_String_MediaData_int_int = 0
     EXIT FUNCTION
@@ -253,7 +262,7 @@ FUNCTION MediaUtil__s_getImageBufferPropertyHashMap_1__pO&& (p_bufferedImage AS 
     DIM l_hashMap AS _INTEGER64
     DIM l_propertyStringArray AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N73765 AS _INTEGER64
+    DIM jfirst_N73779 AS _INTEGER64
     DIM l_propertyObject AS _INTEGER64
     jdis = MediaUtil__clinit
     l_bufferedImage = p_bufferedImage
@@ -270,13 +279,13 @@ FUNCTION MediaUtil__s_getImageBufferPropertyHashMap_1__pO&& (p_bufferedImage AS 
         IF (l_propertyStringArray <> 0) THEN
             
                 l_index = 0
-                jfirst_N73765 = -1
+                jfirst_N73779 = -1
                 DO
-                    IF (NOT jfirst_N73765) THEN
+                    IF (NOT jfirst_N73779) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N73765 = 0
-                    IF (NOT (l_index < jr_alen((l_propertyStringArray)))) THEN
+                    jfirst_N73779 = 0
+                    IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_propertyStringArray))) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
                 l_propertyObject = jm_getProperty_1__hS((l_bufferedImage), jr_aget((l_propertyStringArray), (l_index)))

@@ -82,7 +82,7 @@ FUNCTION EndGameInfo__m_update_2__pOO__xGameInfo_MyCanvas&& (this AS _INTEGER64,
     DIM l_myCanvas AS _INTEGER64
     l_gameInfo = p_gameInfo
     l_myCanvas = p_myCanvas
-        IF (jm_isLastLevel_0((l_gameInfo)) <> 0) THEN
+        IF ((jm_isLastLevel_0((l_gameInfo)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setWinStr_1__hS((this), EndGameInfo__uget_TEASER_DEMO_GAME_END_LAST_LEVEL((this)))
             IF (jexc <> 0) THEN
                 EndGameInfo__m_update_2__pOO__xGameInfo_MyCanvas = 0
@@ -93,6 +93,9 @@ FUNCTION EndGameInfo__m_update_2__pOO__xGameInfo_MyCanvas&& (this AS _INTEGER64,
                 EndGameInfo__m_update_2__pOO__xGameInfo_MyCanvas = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            EndGameInfo__m_update_2__pOO__xGameInfo_MyCanvas = 0
+            EXIT FUNCTION
         ELSE
             jdis = jm_setWinStr_1__hS((this), EndGameInfo__uget_NORMAL_GAME_OVER_WIN((this)))
             IF (jexc <> 0) THEN

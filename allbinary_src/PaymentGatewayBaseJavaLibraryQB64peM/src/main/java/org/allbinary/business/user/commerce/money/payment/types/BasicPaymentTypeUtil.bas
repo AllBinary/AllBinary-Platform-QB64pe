@@ -93,7 +93,7 @@ FUNCTION BasicPaymentTypeUtil__m_get_1__pS&& (this AS _INTEGER64, p_paymentTypeS
     DIM l_paymentTypeString AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_i AS _INTEGER64
-    DIM jfirst_N67760 AS _INTEGER64
+    DIM jfirst_N68242 AS _INTEGER64
     DIM l_paymentType AS _INTEGER64
     l_paymentTypeString = p_paymentTypeString
         l_size = jm_size_0(BasicPaymentTypeUtil__uget_paymentTypeVector((this)))
@@ -103,12 +103,12 @@ FUNCTION BasicPaymentTypeUtil__m_get_1__pS&& (this AS _INTEGER64, p_paymentTypeS
         END IF
         
             l_i = 0
-            jfirst_N67760 = -1
+            jfirst_N68242 = -1
             DO
-                IF (NOT jfirst_N67760) THEN
+                IF (NOT jfirst_N68242) THEN
                     l_i = ji((l_i + 1))
                 END IF
-                jfirst_N67760 = 0
+                jfirst_N68242 = 0
                 IF (NOT (l_i < l_size)) THEN
                     EXIT DO
                 END IF
@@ -116,9 +116,11 @@ FUNCTION BasicPaymentTypeUtil__m_get_1__pS&& (this AS _INTEGER64, p_paymentTypeS
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_compareTo_1__hS(jm_getName_0((l_paymentType)), (l_paymentTypeString)) = 0) THEN
+            IF ((jm_compareTo_1__hS(jm_getName_0((l_paymentType)), (l_paymentTypeString)) = 0) _ANDALSO (jexc = 0)) THEN
                 BasicPaymentTypeUtil__m_get_1__pS = l_paymentType
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
@@ -146,7 +148,7 @@ FUNCTION BasicPaymentTypeUtil__m_difference_1__pO__xBasicArrayList&& (this AS _I
     DIM l_diff AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_i AS _INTEGER64
-    DIM jfirst_N68228 AS _INTEGER64
+    DIM jfirst_N68710 AS _INTEGER64
     DIM l_paymentType AS _INTEGER64
     l_a_PaymentTypeVector = p_a_PaymentTypeVector
         l_diff = BasicArrayListD__new_0
@@ -161,12 +163,12 @@ FUNCTION BasicPaymentTypeUtil__m_difference_1__pO__xBasicArrayList&& (this AS _I
         END IF
         
             l_i = 0
-            jfirst_N68228 = -1
+            jfirst_N68710 = -1
             DO
-                IF (NOT jfirst_N68228) THEN
+                IF (NOT jfirst_N68710) THEN
                     l_i = ji((l_i + 1))
                 END IF
-                jfirst_N68228 = 0
+                jfirst_N68710 = 0
                 IF (NOT (l_i < l_size)) THEN
                     EXIT DO
                 END IF
@@ -174,11 +176,13 @@ FUNCTION BasicPaymentTypeUtil__m_difference_1__pO__xBasicArrayList&& (this AS _I
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jnot(jm_contains_1__hO__xBasicPaymentType((l_a_PaymentTypeVector), (l_paymentType))) <> 0) THEN
+            IF ((jnot(jm_contains_1__hO__xBasicPaymentType((l_a_PaymentTypeVector), (l_paymentType))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_add_1__hO__xBasicPaymentType((l_diff), (l_paymentType))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN

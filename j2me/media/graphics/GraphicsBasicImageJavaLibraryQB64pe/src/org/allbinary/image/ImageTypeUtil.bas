@@ -120,16 +120,18 @@ FUNCTION ImageTypeUtil__m_isSupported_1__pS&& (this AS _INTEGER64, p_mediaFileTy
                     l_index = ji((l_index - 1))
                 END IF
                 jfirst_N66647 = 0
-                IF (NOT (l_index >= 0)) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_name = jr_aget(jgetf_objectArray(ImageTypeUtil__uget_list((this))), (l_index))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_compareTo_1__hS((l_mediaFileType), (l_name)) = 0) THEN
+            IF ((jm_compareTo_1__hS((l_mediaFileType), (l_name)) = 0) _ANDALSO (jexc = 0)) THEN
                 ImageTypeUtil__m_isSupported_1__pS = 1
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN

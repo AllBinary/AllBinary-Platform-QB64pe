@@ -170,11 +170,13 @@ FUNCTION LogUtil__m_put_4__pSOSO__xString_Any_String_Any&& (this AS _INTEGER64, 
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_getName_0((l_clazz)) <> 0) THEN
-                l_className = jm_getName_0((l_clazz))
+            IF ((jm_getName_0((l_clazz)) <> 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jasg(l_className, jm_getName_0((l_clazz)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_message = jm_getS_3__hSSS(LogUtil__uget_logFormatUtil((this)), (l_className), (l_functionName), (l_specialMessage))
             IF (jexc <> 0) THEN

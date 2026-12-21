@@ -58,7 +58,7 @@ FUNCTION InputAutomationTypeDefaultComboBoxModelFactory__s_getInstance_0&&
     DIM l_nameArray AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N67200 AS _INTEGER64
+    DIM jfirst_N67348 AS _INTEGER64
     jdis = InputAutomationTypeDefaultComboBoxModelFactory__clinit
         l_defaultComboBoxModel = DefaultComboBoxModel__new_0
         IF (jexc <> 0) THEN
@@ -76,14 +76,18 @@ FUNCTION InputAutomationTypeDefaultComboBoxModelFactory__s_getInstance_0&&
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_nameArray))
+        IF (jexc <> 0) THEN
+            InputAutomationTypeDefaultComboBoxModelFactory__s_getInstance_0 = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = 0
-            jfirst_N67200 = -1
+            jfirst_N67348 = -1
             DO
-                IF (NOT jfirst_N67200) THEN
+                IF (NOT jfirst_N67348) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N67200 = 0
+                jfirst_N67348 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF

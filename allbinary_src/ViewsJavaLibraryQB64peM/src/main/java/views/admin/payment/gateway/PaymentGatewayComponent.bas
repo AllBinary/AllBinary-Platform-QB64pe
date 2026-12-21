@@ -99,6 +99,9 @@ FUNCTION PaymentGatewayComponent__m_view_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             PaymentGatewayComponent__m_view_0 = HttpStoreComponentView__m_view_0((this))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -106,12 +109,15 @@ FUNCTION PaymentGatewayComponent__m_view_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to view payment gateway")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(PaymentGatewayComponent__uget_logUtil((this)), jgetf_EXCEPTION(PaymentGatewayComponent__uget_commonStrings((this))), (this), jr_str("view()"), (l_e))
                 IF (jexc <> 0) THEN
                     PaymentGatewayComponent__m_view_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                PaymentGatewayComponent__m_view_0 = 0
+                EXIT FUNCTION
             END IF
             PaymentGatewayComponent__m_view_0 = l_error
             EXIT FUNCTION

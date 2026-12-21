@@ -86,7 +86,7 @@ FUNCTION RealTimeStoreFrontStatisticsView__m_toXmlNode_1__pO__xDocument&& (this 
             RealTimeStoreFrontStatisticsView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO__xDocument((l_storeFrontAdvertisementsStatisticsDomNodeInterface), (l_document)))
+        jdis = jm_appendChild_1__hU__xNode((l_node), jm_toXmlNode_1__hO__xDocument((l_storeFrontAdvertisementsStatisticsDomNodeInterface), (l_document)))
         IF (jexc <> 0) THEN
             RealTimeStoreFrontStatisticsView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
@@ -101,7 +101,7 @@ FUNCTION RealTimeStoreFrontStatisticsView__m_toXmlNode_1__pO__xDocument&& (this 
             RealTimeStoreFrontStatisticsView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO__xDocument((l_storeFrontInventoryStatisticsDomNodeInterface), (l_document)))
+        jdis = jm_appendChild_1__hU__xNode((l_node), jm_toXmlNode_1__hO__xDocument((l_storeFrontInventoryStatisticsDomNodeInterface), (l_document)))
         IF (jexc <> 0) THEN
             RealTimeStoreFrontStatisticsView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
@@ -116,12 +116,12 @@ FUNCTION RealTimeStoreFrontStatisticsView__m_toXmlNode_1__pO__xDocument&& (this 
             RealTimeStoreFrontStatisticsView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO__xDocument((l_storeFrontOrdersHistoryStatisticsDomNodeInterface), (l_document)))
+        jdis = jm_appendChild_1__hU__xNode((l_node), jm_toXmlNode_1__hO__xDocument((l_storeFrontOrdersHistoryStatisticsDomNodeInterface), (l_document)))
         IF (jexc <> 0) THEN
             RealTimeStoreFrontStatisticsView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        IF (RealTimeStoreFrontStatisticsView__uget_userRole((this)) = jgetf_ADMINISTRATOR(UserRoleFactory__s_getInstance_0)) THEN
+        IF ((RealTimeStoreFrontStatisticsView__uget_userRole((this)) = jgetf_ADMINISTRATOR(UserRoleFactory__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             l_storeFrontUsersStatisticsInterface = jm_getUsers_0(RealTimeStoreFrontStatisticsView__uget_storeFrontStatisticsInterface((this)))
             IF (jexc <> 0) THEN
                 RealTimeStoreFrontStatisticsView__m_toXmlNode_1__pO__xDocument = 0
@@ -132,11 +132,14 @@ FUNCTION RealTimeStoreFrontStatisticsView__m_toXmlNode_1__pO__xDocument&& (this 
                 RealTimeStoreFrontStatisticsView__m_toXmlNode_1__pO__xDocument = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO__xDocument((l_storeFrontUsersStatisticsDomNodeInterface), (l_document)))
+            jdis = jm_appendChild_1__hU__xNode((l_node), jm_toXmlNode_1__hO__xDocument((l_storeFrontUsersStatisticsDomNodeInterface), (l_document)))
             IF (jexc <> 0) THEN
                 RealTimeStoreFrontStatisticsView__m_toXmlNode_1__pO__xDocument = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            RealTimeStoreFrontStatisticsView__m_toXmlNode_1__pO__xDocument = 0
+            EXIT FUNCTION
         END IF
         RealTimeStoreFrontStatisticsView__m_toXmlNode_1__pO__xDocument = l_node
         EXIT FUNCTION

@@ -114,7 +114,7 @@ FUNCTION PopupMenuInputProcessor__m_processInputList_0&& (this AS _INTEGER64)
     DIM l_key AS _INTEGER64
     DIM l_gameKeyEvent AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N82909 AS _INTEGER64
+    DIM jfirst_N82937 AS _INTEGER64
     DIM l_e AS _INTEGER64
         DO
             l_motionInputsIndex = jm_processMotionInputs_0((this))
@@ -133,25 +133,27 @@ FUNCTION PopupMenuInputProcessor__m_processInputList_0&& (this AS _INTEGER64)
             l_gameKeyEvent = 0
             
                 l_index = 0
-                jfirst_N82909 = -1
+                jfirst_N82937 = -1
                 DO
-                    IF (NOT jfirst_N82909) THEN
+                    IF (NOT jfirst_N82937) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N82909 = 0
+                    jfirst_N82937 = 0
                     IF (NOT (l_index < l_size)) THEN
                         EXIT DO
                     END IF
-                l_gameKeyEvent = jr_aget(jgetf_objectArray((l_list)), (l_index))
+                jdis = jasg(l_gameKeyEvent, jr_aget(jgetf_objectArray((l_list)), (l_index)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
                 IF (l_gameKeyEvent <> 0) THEN
-                    l_key = jm_getKey_0((l_gameKeyEvent))
+                    jdis = jasg(l_key, jm_getKey_0((l_gameKeyEvent)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    IF (jm_processInput_1__hI((this), (l_key)) = 1) THEN
+                    IF ((jm_processInput_1__hI((this), (l_key)) = 1) _ANDALSO (jexc = 0)) THEN
+                        EXIT DO
+                    ELSEIF (jexc <> 0) THEN
                         EXIT DO
                     END IF
                 END IF
@@ -247,7 +249,7 @@ FUNCTION PopupMenuInputProcessor__m_processMotionInput_1__pO__xMotionGestureEven
             PopupMenuInputProcessor__m_processMotionInput_1__pO__xMotionGestureEvent = 0
             EXIT FUNCTION
         END IF
-        IF (l_motionGestureInput = jgetf_RELEASED((l_touchMotionGestureFactory))) THEN
+        IF ((l_motionGestureInput = jgetf_RELEASED((l_touchMotionGestureFactory))) _ANDALSO (jexc = 0)) THEN
             l_point = jm_getCurrentPoint_0((l_motionGestureEvent))
             IF (jexc <> 0) THEN
                 PopupMenuInputProcessor__m_processMotionInput_1__pO__xMotionGestureEvent = 0
@@ -258,8 +260,8 @@ FUNCTION PopupMenuInputProcessor__m_processMotionInput_1__pO__xMotionGestureEven
                 PopupMenuInputProcessor__m_processMotionInput_1__pO__xMotionGestureEvent = 0
                 EXIT FUNCTION
             END IF
-            IF (jm_isInside_6__hIIIIII(PopupMenuInputProcessor__uget_rectangleCollisionUtil((this)), jm_getX_0((l_rectPoint)), jm_getY_0((l_rectPoint)), ji((jm_getMaxX_0(PopupMenuInputProcessor__uget_rectangle((this))) + 20)), jm_getMaxY_0(PopupMenuInputProcessor__uget_rectangle((this))), jm_getX_0((l_point)), jm_getY_0((l_point))) <> 0) THEN
-                IF (jm_isTimeTNT_0(PopupMenuInputProcessor__uget_clickTimeHelper((this))) <> 0) THEN
+            IF ((jm_isInside_6__hIIIIII(PopupMenuInputProcessor__uget_rectangleCollisionUtil((this)), jm_getX_0((l_rectPoint)), jm_getY_0((l_rectPoint)), ji((jm_getMaxX_0(PopupMenuInputProcessor__uget_rectangle((this))) + 20)), jm_getMaxY_0(PopupMenuInputProcessor__uget_rectangle((this))), jm_getX_0((l_point)), jm_getY_0((l_point))) <> 0) _ANDALSO (jexc = 0)) THEN
+                IF ((jm_isTimeTNT_0(PopupMenuInputProcessor__uget_clickTimeHelper((this))) <> 0) _ANDALSO (jexc = 0)) THEN
                     l_gameCanvas = jm_getCanvas_0((this))
                     IF (jexc <> 0) THEN
                         PopupMenuInputProcessor__m_processMotionInput_1__pO__xMotionGestureEvent = 0
@@ -270,8 +272,17 @@ FUNCTION PopupMenuInputProcessor__m_processMotionInput_1__pO__xMotionGestureEven
                         PopupMenuInputProcessor__m_processMotionInput_1__pO__xMotionGestureEvent = 0
                         EXIT FUNCTION
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    PopupMenuInputProcessor__m_processMotionInput_1__pO__xMotionGestureEvent = 0
+                    EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                PopupMenuInputProcessor__m_processMotionInput_1__pO__xMotionGestureEvent = 0
+                EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            PopupMenuInputProcessor__m_processMotionInput_1__pO__xMotionGestureEvent = 0
+            EXIT FUNCTION
         END IF
     PopupMenuInputProcessor__m_processMotionInput_1__pO__xMotionGestureEvent = 0
     EXIT FUNCTION

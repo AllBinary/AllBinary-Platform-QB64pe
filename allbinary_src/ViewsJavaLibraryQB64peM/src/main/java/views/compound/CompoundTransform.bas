@@ -62,12 +62,15 @@ FUNCTION CompoundTransform__init_1&& (this AS _INTEGER64, p_transformInfoInterfa
             CompoundTransform__init_1 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(CompoundTransform__uget_logUtil((this)), jr_concat(jr_str(CHR$(10) + "ObjectConfig: " + CHR$(10)), jm_toString_0((l_objectConfig))), (this), jgetf_CONSTRUCTOR(CompoundTransform__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
                 CompoundTransform__init_1 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            CompoundTransform__init_1 = 0
+            EXIT FUNCTION
         END IF
         l_templateInputStream = jm_createInputStream_0((l_objectConfig))
         IF (jexc <> 0) THEN

@@ -56,12 +56,15 @@ FUNCTION GameInputMotionEventProcessorAPI5__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION GameInputMotionEventProcessorAPI5__s_getInstance_0&&
     jdis = GameInputMotionEventProcessorAPI5__clinit
-        IF (GameInputMotionEventProcessorAPI5__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+        IF ((GameInputMotionEventProcessorAPI5__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             jdis = GameInputMotionEventProcessorAPI5__sset_instance(GameInputMotionEventProcessorAPI5__new_0)
             IF (jexc <> 0) THEN
                 GameInputMotionEventProcessorAPI5__s_getInstance_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            GameInputMotionEventProcessorAPI5__s_getInstance_0 = 0
+            EXIT FUNCTION
         END IF
         GameInputMotionEventProcessorAPI5__s_getInstance_0 = GameInputMotionEventProcessorAPI5__sget_instance
         EXIT FUNCTION
@@ -166,11 +169,16 @@ FUNCTION GameInputMotionEventProcessorAPI5__m_process_1__pO__xMotionEvent&& (thi
                 EXIT DO
             END IF
             l_total = jr_alen(GameInputMotionEventProcessorAPI5__uget_motionRecognizerArray((this)))
-            IF (l_total > jm_getPointerCount_0((l_motionEvent))) THEN
-                l_total = jm_getPointerCount_0((l_motionEvent))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            IF ((l_total > jm_getPointerCount_0((l_motionEvent))) _ANDALSO (jexc = 0)) THEN
+                jdis = jasg(l_total, jm_getPointerCount_0((l_motionEvent)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 l_message = jr_str("Log that Android has more pointers than I have expected so increase it motionEvent.getPointerCount(): ")
                 jdis = ForcedLogUtil__s_log_2__hSO(jr_concat((l_message), jr_strOf(jm_getPointerCount_0((l_motionEvent)))), (this))
@@ -195,7 +203,7 @@ FUNCTION GameInputMotionEventProcessorAPI5__m_process_1__pO__xMotionEvent&& (thi
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    IF (jm_isValid_1__hI((this), (l_pointerId)) <> 0) THEN
+                    IF ((jm_isValid_1__hI((this), (l_pointerId)) <> 0) _ANDALSO (jexc = 0)) THEN
                         l_scalableListener = jm_getScalableListener_0(GameInputMotionEventProcessorAPI5__uget_displayInfo((this)))
                         IF (jexc <> 0) THEN
                             EXIT DO
@@ -212,6 +220,8 @@ FUNCTION GameInputMotionEventProcessorAPI5__m_process_1__pO__xMotionEvent&& (thi
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     END IF
                     LOOP
                 IF (jexc <> 0) THEN
@@ -233,7 +243,7 @@ FUNCTION GameInputMotionEventProcessorAPI5__m_process_1__pO__xMotionEvent&& (thi
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    IF (jm_isValid_1__hI((this), (l_pointerId)) <> 0) THEN
+                    IF ((jm_isValid_1__hI((this), (l_pointerId)) <> 0) _ANDALSO (jexc = 0)) THEN
                         l_scalableListener = jm_getScalableListener_0(GameInputMotionEventProcessorAPI5__uget_displayInfo((this)))
                         IF (jexc <> 0) THEN
                             EXIT DO
@@ -250,6 +260,8 @@ FUNCTION GameInputMotionEventProcessorAPI5__m_process_1__pO__xMotionEvent&& (thi
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     END IF
                     LOOP
                 IF (jexc <> 0) THEN
@@ -271,7 +283,7 @@ FUNCTION GameInputMotionEventProcessorAPI5__m_process_1__pO__xMotionEvent&& (thi
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    IF (jm_isValid_1__hI((this), (l_pointerId)) <> 0) THEN
+                    IF ((jm_isValid_1__hI((this), (l_pointerId)) <> 0) _ANDALSO (jexc = 0)) THEN
                         l_scalableListener = jm_getScalableListener_0(GameInputMotionEventProcessorAPI5__uget_displayInfo((this)))
                         IF (jexc <> 0) THEN
                             EXIT DO
@@ -288,6 +300,8 @@ FUNCTION GameInputMotionEventProcessorAPI5__m_process_1__pO__xMotionEvent&& (thi
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     END IF
                     LOOP
                 IF (jexc <> 0) THEN

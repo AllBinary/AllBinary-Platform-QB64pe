@@ -70,7 +70,7 @@ FUNCTION MotionInputMappingEventListener__m_onInputMappingEvent_1__pO__xInputMap
             MotionInputMappingEventListener__m_onInputMappingEvent_1__pO__xInputMappingEvent = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_updateAll_1__hU(BasicTouchInputFactory__s_getInstance_0, jm_getInputToGameKeyMapping_0((l_inputMappingEvent)))
+        jdis = jm_updateAll_1__hU__xInputToGameKeyMapping(BasicTouchInputFactory__s_getInstance_0, jm_getInputToGameKeyMapping_0((l_inputMappingEvent)))
         IF (jexc <> 0) THEN
             MotionInputMappingEventListener__m_onInputMappingEvent_1__pO__xInputMappingEvent = 0
             EXIT FUNCTION

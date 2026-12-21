@@ -92,23 +92,28 @@ FUNCTION TransactionEntity__m_remove_2__pSS&& (this AS _INTEGER64, p_userName AS
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(TransactionEntity__uget_logUtil((this)), jgetf_SUCCESS(TransactionEntity__uget_commonStrings((this))), (this), jr_str("remove"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(TransactionEntity__uget_logUtil((this)), jgetf_FAILURE(TransactionEntity__uget_commonStrings((this))), (this), jr_str("remove"), (l_e))
                 IF (jexc <> 0) THEN
                     TransactionEntity__m_remove_2__pSS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                TransactionEntity__m_remove_2__pSS = 0
+                EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
@@ -166,23 +171,28 @@ FUNCTION TransactionEntity__m_add_3__pSSO__xString_String_PaymentTransactionInte
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(TransactionEntity__uget_logUtil((this)), jgetf_SUCCESS(TransactionEntity__uget_commonStrings((this))), (this), jr_str("add"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(TransactionEntity__uget_logUtil((this)), jgetf_FAILURE(TransactionEntity__uget_commonStrings((this))), (this), jr_str("add"), (l_e))
                 IF (jexc <> 0) THEN
                     TransactionEntity__m_add_3__pSSO__xString_String_PaymentTransactionInterface = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                TransactionEntity__m_add_3__pSSO__xString_String_PaymentTransactionInterface = 0
+                EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
@@ -231,7 +241,7 @@ FUNCTION TransactionEntity__m_createTableStatement_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TransactionEntity__m_createTable_0&& (this AS _INTEGER64)
-        TransactionEntity__m_createTable_0 = AbSqlBean__m_createTable_1__hO((this), jm_createTableStatement_0((this)))
+        TransactionEntity__m_createTable_0 = AbSqlBean__m_createTable_1__hS((this), jm_createTableStatement_0((this)))
         EXIT FUNCTION
     TransactionEntity__m_createTable_0 = 0
     EXIT FUNCTION

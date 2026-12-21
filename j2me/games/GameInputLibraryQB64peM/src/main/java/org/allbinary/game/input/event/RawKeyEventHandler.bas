@@ -161,12 +161,15 @@ END FUNCTION
 FUNCTION RawKeyEventHandler__m_addListenerSingleThreaded_1__pO__xRawKeyEventListener&& (this AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
     DIM l_eventListenerInterface AS _INTEGER64
     l_eventListenerInterface = p_eventListenerInterface
-        IF (jnot(jm_contains_1__hO__xRawKeyEventListener(RawKeyEventHandler__uget_eventListenerInterfaceList((this)), (l_eventListenerInterface))) <> 0) THEN
+        IF ((jnot(jm_contains_1__hO__xRawKeyEventListener(RawKeyEventHandler__uget_eventListenerInterfaceList((this)), (l_eventListenerInterface))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_add_1__hO__xRawKeyEventListener(RawKeyEventHandler__uget_eventListenerInterfaceList((this)), (l_eventListenerInterface))
             IF (jexc <> 0) THEN
                 RawKeyEventHandler__m_addListenerSingleThreaded_1__pO__xRawKeyEventListener = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            RawKeyEventHandler__m_addListenerSingleThreaded_1__pO__xRawKeyEventListener = 0
+            EXIT FUNCTION
         END IF
     RawKeyEventHandler__m_addListenerSingleThreaded_1__pO__xRawKeyEventListener = 0
     EXIT FUNCTION
@@ -174,12 +177,15 @@ END FUNCTION
 FUNCTION RawKeyEventHandler__m_addListener_1__pO__xRawKeyEventListener&& (this AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
     DIM l_eventListenerInterface AS _INTEGER64
     l_eventListenerInterface = p_eventListenerInterface
-        IF (jnot(jm_contains_1__hO__xRawKeyEventListener(RawKeyEventHandler__uget_eventListenerInterfaceList((this)), (l_eventListenerInterface))) <> 0) THEN
+        IF ((jnot(jm_contains_1__hO__xRawKeyEventListener(RawKeyEventHandler__uget_eventListenerInterfaceList((this)), (l_eventListenerInterface))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_add_1__hO__xRawKeyEventListener(RawKeyEventHandler__uget_eventListenerInterfaceList((this)), (l_eventListenerInterface))
             IF (jexc <> 0) THEN
                 RawKeyEventHandler__m_addListener_1__pO__xRawKeyEventListener = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            RawKeyEventHandler__m_addListener_1__pO__xRawKeyEventListener = 0
+            EXIT FUNCTION
         END IF
     RawKeyEventHandler__m_addListener_1__pO__xRawKeyEventListener = 0
     EXIT FUNCTION
@@ -219,9 +225,9 @@ FUNCTION RawKeyEventHandler__m_fireEvent_3__pIIZ&& (this AS _INTEGER64, p_keyCod
     l_repeated = p_repeated
         l_eventListenerInterface = 0
         l_index = 0
-        DO WHILE (l_index < jm_size_0(RawKeyEventHandler__uget_eventListenerInterfaceList((this))))
+        DO WHILE ((l_index < jm_size_0(RawKeyEventHandler__uget_eventListenerInterfaceList((this)))) _ANDALSO (jexc = 0))
             DO
-                l_eventListenerInterface = jm_get_1__hI(RawKeyEventHandler__uget_eventListenerInterfaceList((this)), (l_index))
+                jdis = jasg(l_eventListenerInterface, jm_get_1__hI(RawKeyEventHandler__uget_eventListenerInterfaceList((this)), (l_index)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -301,9 +307,9 @@ FUNCTION RawKeyEventHandler__m_toString_0&& (this AS _INTEGER64)
         END IF
         l_eventListenerInterface = 0
         l_index = 0
-        DO WHILE (l_index < jm_size_0(RawKeyEventHandler__uget_eventListenerInterfaceList((this))))
+        DO WHILE ((l_index < jm_size_0(RawKeyEventHandler__uget_eventListenerInterfaceList((this)))) _ANDALSO (jexc = 0))
             DO
-                l_eventListenerInterface = jm_get_1__hI(RawKeyEventHandler__uget_eventListenerInterfaceList((this)), (l_index))
+                jdis = jasg(l_eventListenerInterface, jm_get_1__hI(RawKeyEventHandler__uget_eventListenerInterfaceList((this)), (l_index)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF

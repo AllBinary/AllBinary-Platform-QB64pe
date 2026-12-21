@@ -80,7 +80,7 @@ END FUNCTION
 FUNCTION GameStatisticsFactory__m_add_1__pS&& (this AS _INTEGER64, p_string AS _INTEGER64)
     DIM l_string AS _INTEGER64
     l_string = p_string
-        IF (jm_length_0(GameStatisticsFactory__uget_stringBuffer((this))) > 12000&&) THEN
+        IF ((jm_length_0(GameStatisticsFactory__uget_stringBuffer((this))) > 12000&&) _ANDALSO (jexc = 0)) THEN
             jdis = jm_delete_2__hII(GameStatisticsFactory__uget_stringBuffer((this)), 0, jm_length_0(GameStatisticsFactory__uget_stringBuffer((this))))
             IF (jexc <> 0) THEN
                 GameStatisticsFactory__m_add_1__pS = 0
@@ -91,6 +91,9 @@ FUNCTION GameStatisticsFactory__m_add_1__pS&& (this AS _INTEGER64, p_string AS _
                 GameStatisticsFactory__m_add_1__pS = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            GameStatisticsFactory__m_add_1__pS = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS(GameStatisticsFactory__uget_stringBuffer((this)), (l_string))
         IF (jexc <> 0) THEN

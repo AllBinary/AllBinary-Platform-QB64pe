@@ -79,11 +79,13 @@ FUNCTION LicenseServerInitFileUtil__m_init_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_isFile_1__hS(FileFactory__s_getInstance_0, (l_filePath)) <> 0) THEN
+            IF ((jm_isFile_1__hS(FileFactory__s_getInstance_0, (l_filePath)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(LicenseServerInitFileUtil__uget_logUtil((this)), jr_str("Using Existing License File"), (this), jgetf_INIT(LicenseServerInitFileUtil__uget_commonStrings((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 jdis = jm_write_0((this))
                 IF (jexc <> 0) THEN
@@ -117,7 +119,7 @@ FUNCTION LicenseServerInitFileUtil__m_write_0&& (this AS _INTEGER64)
     DIM l_b AS _INTEGER64
     DIM l_index AS _INTEGER64
     DIM l_e AS _INTEGER64
-    DIM jsave_N72461 AS _INTEGER64
+    DIM jsave_N73918 AS _INTEGER64
         l_fileOutputStream = LicenseServerInitFileUtil__uget_NULL_OUTPUT_STREAM((this))
         DO
             l_resourceUtil = ResourceUtil__s_getInstance_0
@@ -140,14 +142,14 @@ FUNCTION LicenseServerInitFileUtil__m_write_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_fileOutputStream = jm_getFileOutputStreamInstance_2__hSS((l_fileStreamFactory), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0), (l_filePath))
+            jdis = jasg(l_fileOutputStream, jm_getFileOutputStreamInstance_2__hSS((l_fileStreamFactory), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0), (l_filePath)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             l_b = 0
             l_index = 0
             DO WHILE (1 <> 0)
-                l_b = jm_read_0((l_inputStream))
+                jdis = jasg(l_b, jm_read_0((l_inputStream)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -173,16 +175,18 @@ FUNCTION LicenseServerInitFileUtil__m_write_0&& (this AS _INTEGER64)
             END IF
             EXIT DO
         LOOP
+        DO
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
             jdis = jm_put_4__hSOSU(LicenseServerInitFileUtil__uget_logUtil((this)), jgetf_EXCEPTION(LicenseServerInitFileUtil__uget_commonStrings((this))), (this), jgetf_INIT(LicenseServerInitFileUtil__uget_commonStrings((this))), (l_e))
             IF (jexc <> 0) THEN
-                LicenseServerInitFileUtil__m_write_0 = 0
-                EXIT FUNCTION
+                EXIT DO
             END IF
         END IF
-            jsave_N72461 = jexc
+            EXIT DO
+        LOOP
+            jsave_N73918 = jexc
             jexc = 0
             jdis = jm_close_1__hO__xOutputStream(StreamUtil__s_getInstance_0, (l_fileOutputStream))
             IF (jexc <> 0) THEN
@@ -190,7 +194,7 @@ FUNCTION LicenseServerInitFileUtil__m_write_0&& (this AS _INTEGER64)
                 EXIT FUNCTION
             END IF
             IF (jexc = 0) THEN
-                jexc = jsave_N72461
+                jexc = jsave_N73918
             END IF
         IF (jexc <> 0) THEN
             LicenseServerInitFileUtil__m_write_0 = 0

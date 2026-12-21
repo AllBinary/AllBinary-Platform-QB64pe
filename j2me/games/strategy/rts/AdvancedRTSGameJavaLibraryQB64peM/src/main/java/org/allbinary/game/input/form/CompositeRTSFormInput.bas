@@ -82,7 +82,7 @@ FUNCTION CompositeRTSFormInput__m_setAllBinaryGameLayerManager_1__pO__xAllBinary
     DIM l_geographicMapInterface AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N81682 AS _INTEGER64
+    DIM jfirst_N81995 AS _INTEGER64
     l_allBinaryGameLayerManager = p_allBinaryGameLayerManager
         jdis = RTSFormInput__m_setAllBinaryGameLayerManager_1__hO__xAllBinaryGameLayerManager((this), (l_allBinaryGameLayerManager))
         IF (jexc <> 0) THEN
@@ -96,14 +96,18 @@ FUNCTION CompositeRTSFormInput__m_setAllBinaryGameLayerManager_1__pO__xAllBinary
             EXIT FUNCTION
         END IF
         l_size = jr_alen(CompositeRTSFormInput__uget_rtsFormInputArray((this)))
+        IF (jexc <> 0) THEN
+            CompositeRTSFormInput__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = 0
-            jfirst_N81682 = -1
+            jfirst_N81995 = -1
             DO
-                IF (NOT jfirst_N81682) THEN
+                IF (NOT jfirst_N81995) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N81682 = 0
+                jfirst_N81995 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -140,20 +144,29 @@ FUNCTION CompositeRTSFormInput__m_processAtPoint_4__pOOOO__xCollidableDestroyabl
             CompositeRTSFormInput__m_processAtPoint_4__pOOOO__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_GPoint = 0
             EXIT FUNCTION
         END IF
-        IF ((jm_isStickyItemSelected_0((this)) <> 0) _ANDALSO (l_associatedRtsLayer = CollidableDestroyableDamageableLayer__s_getNullInstance_0)) THEN
-            IF (jm_getSelectedStickyItemIndex_0((this)) <= jr_aget(CompositeRTSFormInput__uget_itemIndex((this)), 0)) THEN
+        IF (((jm_isStickyItemSelected_0((this)) <> 0) _ANDALSO (l_associatedRtsLayer = CollidableDestroyableDamageableLayer__s_getNullInstance_0)) _ANDALSO (jexc = 0)) THEN
+            IF ((jm_getSelectedStickyItemIndex_0((this)) <= jr_aget(CompositeRTSFormInput__uget_itemIndex((this)), 0)) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_processAtPoint_4__hOOOO__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_GPoint(jr_aget(CompositeRTSFormInput__uget_rtsFormInputArray((this)), 0), (l_associatedRtsLayer), (l_rtsPlayerLayerInterface), (l_layerManager), (l_point))
                 IF (jexc <> 0) THEN
                     CompositeRTSFormInput__m_processAtPoint_4__pOOOO__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_GPoint = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                CompositeRTSFormInput__m_processAtPoint_4__pOOOO__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_GPoint = 0
+                EXIT FUNCTION
             END IF
-        ELSEIF (l_index > jr_aget(CompositeRTSFormInput__uget_itemIndex((this)), 0)) THEN
+        ELSEIF (jexc <> 0) THEN
+            CompositeRTSFormInput__m_processAtPoint_4__pOOOO__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_GPoint = 0
+            EXIT FUNCTION
+        ELSEIF ((l_index > jr_aget(CompositeRTSFormInput__uget_itemIndex((this)), 0)) _ANDALSO (jexc = 0)) THEN
             jdis = jm_processAtPoint_4__hOOOO__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_GPoint(jr_aget(CompositeRTSFormInput__uget_rtsFormInputArray((this)), 1), (l_associatedRtsLayer), (l_rtsPlayerLayerInterface), (l_layerManager), (l_point))
             IF (jexc <> 0) THEN
                 CompositeRTSFormInput__m_processAtPoint_4__pOOOO__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_GPoint = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            CompositeRTSFormInput__m_processAtPoint_4__pOOOO__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_GPoint = 0
+            EXIT FUNCTION
         END IF
     CompositeRTSFormInput__m_processAtPoint_4__pOOOO__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_GPoint = 0
     EXIT FUNCTION
@@ -180,20 +193,29 @@ FUNCTION CompositeRTSFormInput__m_processGameSpecific_5__pOOOOI__xCollidableDest
             CompositeRTSFormInput__m_processGameSpecific_5__pOOOOI__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_ABCustomItem_int = 0
             EXIT FUNCTION
         END IF
-        IF ((jm_isStickyItemSelected_0((this)) <> 0) _ANDALSO (l_associatedRtsLayer = CollidableDestroyableDamageableLayer__s_getNullInstance_0)) THEN
-            IF (jm_getSelectedStickyItemIndex_0((this)) <= jr_aget(CompositeRTSFormInput__uget_itemIndex((this)), 0)) THEN
+        IF (((jm_isStickyItemSelected_0((this)) <> 0) _ANDALSO (l_associatedRtsLayer = CollidableDestroyableDamageableLayer__s_getNullInstance_0)) _ANDALSO (jexc = 0)) THEN
+            IF ((jm_getSelectedStickyItemIndex_0((this)) <= jr_aget(CompositeRTSFormInput__uget_itemIndex((this)), 0)) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_processGameSpecific_5__hOOOOI__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_ABCustomItem_int(jr_aget(CompositeRTSFormInput__uget_rtsFormInputArray((this)), 0), (l_associatedRtsLayer), (l_rtsPlayerLayerInterface), (l_layerManager), (l_item), (l_index))
                 IF (jexc <> 0) THEN
                     CompositeRTSFormInput__m_processGameSpecific_5__pOOOOI__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_ABCustomItem_int = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                CompositeRTSFormInput__m_processGameSpecific_5__pOOOOI__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_ABCustomItem_int = 0
+                EXIT FUNCTION
             END IF
-        ELSEIF (l_index > jr_aget(CompositeRTSFormInput__uget_itemIndex((this)), 0)) THEN
+        ELSEIF (jexc <> 0) THEN
+            CompositeRTSFormInput__m_processGameSpecific_5__pOOOOI__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_ABCustomItem_int = 0
+            EXIT FUNCTION
+        ELSEIF ((l_index > jr_aget(CompositeRTSFormInput__uget_itemIndex((this)), 0)) _ANDALSO (jexc = 0)) THEN
             jdis = jm_processGameSpecific_5__hOOOOI__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_ABCustomItem_int(jr_aget(CompositeRTSFormInput__uget_rtsFormInputArray((this)), 1), (l_associatedRtsLayer), (l_rtsPlayerLayerInterface), (l_layerManager), (l_item), (l_index))
             IF (jexc <> 0) THEN
                 CompositeRTSFormInput__m_processGameSpecific_5__pOOOOI__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_ABCustomItem_int = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            CompositeRTSFormInput__m_processGameSpecific_5__pOOOOI__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_ABCustomItem_int = 0
+            EXIT FUNCTION
         END IF
     CompositeRTSFormInput__m_processGameSpecific_5__pOOOOI__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_ABCustomItem_int = 0
     EXIT FUNCTION

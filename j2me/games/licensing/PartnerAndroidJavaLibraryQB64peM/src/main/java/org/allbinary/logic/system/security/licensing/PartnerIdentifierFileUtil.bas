@@ -117,7 +117,7 @@ FUNCTION PartnerIdentifierFileUtil__m_get_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             IF (l_size > 0) THEN
-                l_partnerString = jr_newString3((l_chars), 0, (l_size))
+                jdis = jasg(l_partnerString, jr_newString3((l_chars), 0, (l_size)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF

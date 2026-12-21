@@ -122,12 +122,15 @@ FUNCTION TransformInfoPropertiesFactory__m_getInstance_1__pO__xNode&& (this AS _
             TransformInfoPropertiesFactory__m_getInstance_1__pO__xNode = 0
             EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(TransformInfoPropertiesFactory__uget_logUtil((this)), jr_concat(jr_concat(jgetf_NEXT(CommonLabels__s_getInstance_0), jr_str(" View Name: ")), (l_name)), (this), jr_str("toTransformInfoPropertiesHashMap()"))
             IF (jexc <> 0) THEN
                 TransformInfoPropertiesFactory__m_getInstance_1__pO__xNode = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            TransformInfoPropertiesFactory__m_getInstance_1__pO__xNode = 0
+            EXIT FUNCTION
         END IF
         l_labelNode = DomSearchHelper__s_getNodeNoThrow_2__hSO__xString_NodeList(jgetf_LABEL((l_transformInfoData)), (l_transformInfoChildNodeList))
         IF (jexc <> 0) THEN

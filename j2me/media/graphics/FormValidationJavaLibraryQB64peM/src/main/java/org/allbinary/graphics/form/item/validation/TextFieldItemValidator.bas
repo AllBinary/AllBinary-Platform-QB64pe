@@ -76,6 +76,10 @@ FUNCTION TextFieldItemValidator__m_isValid_0&& (this AS _INTEGER64)
             EXIT FUNCTION
         END IF
         l_result = jgetf_TRUE((l_booleanFactory))
+        IF (jexc <> 0) THEN
+            TextFieldItemValidator__m_isValid_0 = 0
+            EXIT FUNCTION
+        END IF
         l_string = jm_getString_0(TextFieldItemValidator__uget_textFieldItem((this)))
         IF (jexc <> 0) THEN
             TextFieldItemValidator__m_isValid_0 = 0
@@ -90,8 +94,16 @@ FUNCTION TextFieldItemValidator__m_isValid_0&& (this AS _INTEGER64)
         ELSE
             IF (l_textLength < TextFieldItemValidator__uget_min((this))) THEN
                 l_result = jgetf_FALSE((l_booleanFactory))
+                IF (jexc <> 0) THEN
+                    TextFieldItemValidator__m_isValid_0 = 0
+                    EXIT FUNCTION
+                END IF
             ELSEIF (l_textLength > TextFieldItemValidator__uget_max((this))) THEN
                 l_result = jgetf_FALSE((l_booleanFactory))
+                IF (jexc <> 0) THEN
+                    TextFieldItemValidator__m_isValid_0 = 0
+                    EXIT FUNCTION
+                END IF
             END IF
         END IF
         TextFieldItemValidator__m_isValid_0 = l_result

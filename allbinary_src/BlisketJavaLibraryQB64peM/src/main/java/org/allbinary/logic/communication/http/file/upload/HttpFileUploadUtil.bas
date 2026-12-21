@@ -185,12 +185,15 @@ FUNCTION HttpFileUploadUtil__s_log_1__pO__xFileItemStream&& (p_fileItem AS _INTE
             HttpFileUploadUtil__s_log_1__pO__xFileItemStream = 0
             EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_HTTP(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_HTTP(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS((l_logUtil), jm_toString_0((l_stringBuffer)), HttpFileUploadUtil__s_getInstance_0, jr_str("log()"))
             IF (jexc <> 0) THEN
                 HttpFileUploadUtil__s_log_1__pO__xFileItemStream = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            HttpFileUploadUtil__s_log_1__pO__xFileItemStream = 0
+            EXIT FUNCTION
         END IF
     HttpFileUploadUtil__s_log_1__pO__xFileItemStream = 0
     EXIT FUNCTION
@@ -282,12 +285,15 @@ FUNCTION HttpFileUploadUtil__s_log_1__pO__xFileItem&& (p_fileItem AS _INTEGER64)
             HttpFileUploadUtil__s_log_1__pO__xFileItem = 0
             EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_HTTPREQUEST(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_HTTPREQUEST(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS((l_logUtil), jm_toString_0((l_stringBuffer)), HttpFileUploadUtil__s_getInstance_0, jr_str("log()"))
             IF (jexc <> 0) THEN
                 HttpFileUploadUtil__s_log_1__pO__xFileItem = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            HttpFileUploadUtil__s_log_1__pO__xFileItem = 0
+            EXIT FUNCTION
         END IF
     HttpFileUploadUtil__s_log_1__pO__xFileItem = 0
     EXIT FUNCTION

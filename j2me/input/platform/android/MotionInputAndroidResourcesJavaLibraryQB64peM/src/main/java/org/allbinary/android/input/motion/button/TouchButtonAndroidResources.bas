@@ -78,7 +78,7 @@ FUNCTION TouchButtonAndroidResources__m_init_0&& (this AS _INTEGER64)
             TouchButtonAndroidResources__m_init_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jgetf_STANDARD_BUTTON_SIZE(CommonButtons__s_getInstance_0) = 128) THEN
+        IF ((jgetf_STANDARD_BUTTON_SIZE(CommonButtons__s_getInstance_0) = 128) _ANDALSO (jexc = 0)) THEN
             jdis = jr_aset((l_RESOURCE_ARRAY), 0, jgetf_touch_button_128_by_128(jgetf_raw((l_androidResources))))
             IF (jexc <> 0) THEN
                 TouchButtonAndroidResources__m_init_0 = 0
@@ -124,13 +124,19 @@ FUNCTION TouchButtonAndroidResources__m_init_0&& (this AS _INTEGER64)
                 TouchButtonAndroidResources__m_init_0 = 0
                 EXIT FUNCTION
             END IF
-            IF (jm_isOverScan_0(jm_getOperatingSystemInstance_0(OperatingSystemFactory__s_getInstance_0)) <> 0) THEN
-                jdis = jm_addResource_2__hSU((l_resourceUtil), jgetf_HINT(jr_aget((l_RESOURCE_STRING_ARRAY), 2)), Integer__s_valueOf_1__hI(jgetf_ouya_o(jgetf_raw((l_androidResources)))))
+            IF ((jm_isOverScan_0(jm_getOperatingSystemInstance_0(OperatingSystemFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_addResource_2__hSU__xString_Integer((l_resourceUtil), jgetf_HINT(jr_aget((l_RESOURCE_STRING_ARRAY), 2)), Integer__s_valueOf_1__hI(jgetf_ouya_o(jgetf_raw((l_androidResources)))))
                 IF (jexc <> 0) THEN
                     TouchButtonAndroidResources__m_init_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                TouchButtonAndroidResources__m_init_0 = 0
+                EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            TouchButtonAndroidResources__m_init_0 = 0
+            EXIT FUNCTION
         ELSE
             jdis = jr_aset((l_RESOURCE_ARRAY), 0, jgetf_touch_button_64_by_64(jgetf_raw((l_androidResources))))
             IF (jexc <> 0) THEN
@@ -189,7 +195,7 @@ FUNCTION TouchButtonAndroidResources__m_init_0&& (this AS _INTEGER64)
                 IF (NOT (l_index < jr_alen((l_RESOURCE_ARRAY)))) THEN
                     EXIT DO
                 END IF
-            jdis = jm_addResource_2__hSU((l_resourceUtil), jgetf_RESOURCE(jr_aget((l_RESOURCE_STRING_ARRAY), (l_index))), Integer__s_valueOf_1__hI(jr_aget((l_RESOURCE_ARRAY), (l_index))))
+            jdis = jm_addResource_2__hSU__xString_Integer((l_resourceUtil), jgetf_RESOURCE(jr_aget((l_RESOURCE_STRING_ARRAY), (l_index))), Integer__s_valueOf_1__hI(jr_aget((l_RESOURCE_ARRAY), (l_index))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

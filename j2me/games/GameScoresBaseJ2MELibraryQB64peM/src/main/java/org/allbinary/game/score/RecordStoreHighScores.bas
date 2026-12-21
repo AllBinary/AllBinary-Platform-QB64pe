@@ -178,7 +178,7 @@ FUNCTION RecordStoreHighScores__m_addHighScore_1__pO__xHighScore&& (this AS _INT
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_isTooManyHighScores_0((this)) <> 0) THEN
+            IF ((jm_isTooManyHighScores_0((this)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(RecordStoreHighScores__uget_logUtil((this)), jr_str("Removing Lowest Score"), (this), jgetf_ADD(RecordStoreHighScores__uget_commonStrings((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -187,8 +187,10 @@ FUNCTION RecordStoreHighScores__m_addHighScore_1__pO__xHighScore&& (this AS _INT
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            l_recordStore = RecordStore__s_openRecordStore_2__hOZ(jm_getRecordId_1__hO((this), RecordStoreHighScores__uget_abeClientInformation((this))), 1)
+            jdis = jasg(l_recordStore, RecordStore__s_openRecordStore_2__hSZ(jm_getRecordId_1__hO((this), RecordStoreHighScores__uget_abeClientInformation((this))), 1))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -206,31 +208,31 @@ FUNCTION RecordStoreHighScores__m_addHighScore_1__pO__xHighScore&& (this AS _INT
             END IF
             EXIT DO
         LOOP
+        DO
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_RecordStoreException)))) THEN
             l_e = jexc
             jexc = 0
             jdis = jm_put_4__hSOSU(RecordStoreHighScores__uget_logUtil((this)), jgetf_EXCEPTION(RecordStoreHighScores__uget_commonStrings((this))), (this), jgetf_ADD(RecordStoreHighScores__uget_commonStrings((this))), (l_e))
             IF (jexc <> 0) THEN
-                RecordStoreHighScores__m_addHighScore_1__pO__xHighScore = 0
-                EXIT FUNCTION
+                EXIT DO
             END IF
         ELSEIF ((jexc <> 0) _ANDALSO (jr_catch((jcid_IOException)))) THEN
             l_e = jexc
             jexc = 0
             jdis = jm_put_4__hSOSU(RecordStoreHighScores__uget_logUtil((this)), jgetf_EXCEPTION(RecordStoreHighScores__uget_commonStrings((this))), (this), jgetf_ADD(RecordStoreHighScores__uget_commonStrings((this))), (l_e))
             IF (jexc <> 0) THEN
-                RecordStoreHighScores__m_addHighScore_1__pO__xHighScore = 0
-                EXIT FUNCTION
+                EXIT DO
             END IF
         ELSEIF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
             jdis = jm_put_4__hSOSU(RecordStoreHighScores__uget_logUtil((this)), jgetf_EXCEPTION(RecordStoreHighScores__uget_commonStrings((this))), (this), jgetf_ADD(RecordStoreHighScores__uget_commonStrings((this))), (l_e))
             IF (jexc <> 0) THEN
-                RecordStoreHighScores__m_addHighScore_1__pO__xHighScore = 0
-                EXIT FUNCTION
+                EXIT DO
             END IF
         END IF
+            EXIT DO
+        LOOP
             jsave_N74249 = jexc
             jexc = 0
             DO
@@ -285,7 +287,7 @@ FUNCTION RecordStoreHighScores__m_removeLowestHighScore_0&& (this AS _INTEGER64)
     DIM jsave_N75331 AS _INTEGER64
         l_recordStore = NullRecordStore__sget_NULL_RECORD_STORE
         DO
-            l_recordStore = RecordStore__s_openRecordStore_2__hOZ(jm_getRecordId_1__hO((this), RecordStoreHighScores__uget_abeClientInformation((this))), 1)
+            jdis = jasg(l_recordStore, RecordStore__s_openRecordStore_2__hSZ(jm_getRecordId_1__hO((this), RecordStoreHighScores__uget_abeClientInformation((this))), 1))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -301,21 +303,21 @@ FUNCTION RecordStoreHighScores__m_removeLowestHighScore_0&& (this AS _INTEGER64)
             l_recordAsBytes = 0
             l_byteArrayInputStream = 0
             l_inputStream = 0
-            DO WHILE (jm_hasNextElement_0((l_recordEnum)) <> 0)
+            DO WHILE ((jm_hasNextElement_0((l_recordEnum)) <> 0) _ANDALSO (jexc = 0))
                 l_id = jm_nextRecordId_0((l_recordEnum))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_recordAsBytes = jm_getRecord_2__hOI__xRecordStore_int(RecordStoreHighScores__uget_tsUtil((this)), (l_recordStore), (l_id))
+                jdis = jasg(l_recordAsBytes, jm_getRecord_2__hOI__xRecordStore_int(RecordStoreHighScores__uget_tsUtil((this)), (l_recordStore), (l_id)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
                 IF (l_recordAsBytes <> 0) THEN
-                    l_byteArrayInputStream = ByteArrayInputStream__new_1((l_recordAsBytes))
+                    jdis = jasg(l_byteArrayInputStream, ByteArrayInputStream__new_1((l_recordAsBytes)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    l_inputStream = DataInputStream__new_1((l_byteArrayInputStream))
+                    jdis = jasg(l_inputStream, DataInputStream__new_1((l_byteArrayInputStream)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -331,15 +333,17 @@ FUNCTION RecordStoreHighScores__m_removeLowestHighScore_0&& (this AS _INTEGER64)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    IF (jm_compare_2__hUU(RecordStoreHighScores__uget_recordComparatorInterface((this)), jm_getAsBytes_0((l_nextCurrentHighScore)), jm_getAsBytes_0((l_bestHighScore))) = RecordComparator__sget_FOLLOWS) THEN
+                    IF ((jm_compare_2__hUU__xbyteA_byteA(RecordStoreHighScores__uget_recordComparatorInterface((this)), jm_getAsBytes_0((l_nextCurrentHighScore)), jm_getAsBytes_0((l_bestHighScore))) = RecordComparator__sget_FOLLOWS) _ANDALSO (jexc = 0)) THEN
                         l_bestHighScore = l_nextCurrentHighScore
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     END IF
                 END IF
             LOOP
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_getId_0((l_bestHighScore)) <> (-1)) THEN
+            IF ((jm_getId_0((l_bestHighScore)) <> (-1)) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(RecordStoreHighScores__uget_logUtil((this)), jm_toString_0(jm_appendlong_1__hL(jm_append_1__hS(StringMaker__new_0, jr_str("Removing Lowest HighScore: ")), jm_getScore_0((l_bestHighScore)))), (this), jgetf_LOAD(RecordStoreHighScores__uget_commonStrings((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -348,26 +352,29 @@ FUNCTION RecordStoreHighScores__m_removeLowestHighScore_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EXIT DO
         LOOP
+        DO
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_RecordStoreException)))) THEN
             l_e = jexc
             jexc = 0
             jdis = jm_put_4__hSOSU(RecordStoreHighScores__uget_logUtil((this)), jgetf_EXCEPTION(RecordStoreHighScores__uget_commonStrings((this))), (this), jr_str("removeLowestHighScore"), (l_e))
             IF (jexc <> 0) THEN
-                RecordStoreHighScores__m_removeLowestHighScore_0 = 0
-                EXIT FUNCTION
+                EXIT DO
             END IF
         ELSEIF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
             jdis = jm_put_4__hSOSU(RecordStoreHighScores__uget_logUtil((this)), jgetf_EXCEPTION(RecordStoreHighScores__uget_commonStrings((this))), (this), jr_str("removeLowestHighScore"), (l_e))
             IF (jexc <> 0) THEN
-                RecordStoreHighScores__m_removeLowestHighScore_0 = 0
-                EXIT FUNCTION
+                EXIT DO
             END IF
         END IF
+            EXIT DO
+        LOOP
             jsave_N75331 = jexc
             jexc = 0
             DO
@@ -426,7 +433,7 @@ FUNCTION RecordStoreHighScores__m_load_0&& (this AS _INTEGER64)
     DIM jsave_N76894 AS _INTEGER64
         l_recordStore = NullRecordStore__sget_NULL_RECORD_STORE
         DO
-            l_recordStore = RecordStore__s_openRecordStore_2__hOZ(jm_getRecordId_1__hO((this), RecordStoreHighScores__uget_abeClientInformation((this))), 1)
+            jdis = jasg(l_recordStore, RecordStore__s_openRecordStore_2__hSZ(jm_getRecordId_1__hO((this), RecordStoreHighScores__uget_abeClientInformation((this))), 1))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -441,21 +448,21 @@ FUNCTION RecordStoreHighScores__m_load_0&& (this AS _INTEGER64)
             l_recordAsBytes = 0
             l_byteArrayInputStream = 0
             l_inputStream = 0
-            DO WHILE (jm_hasNextElement_0((l_recordEnum)) <> 0)
+            DO WHILE ((jm_hasNextElement_0((l_recordEnum)) <> 0) _ANDALSO (jexc = 0))
                 l_id = jm_nextRecordId_0((l_recordEnum))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_recordAsBytes = jm_getRecord_2__hOI__xRecordStore_int(RecordStoreHighScores__uget_tsUtil((this)), (l_recordStore), (l_id))
+                jdis = jasg(l_recordAsBytes, jm_getRecord_2__hOI__xRecordStore_int(RecordStoreHighScores__uget_tsUtil((this)), (l_recordStore), (l_id)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
                 IF (l_recordAsBytes <> 0) THEN
-                    l_byteArrayInputStream = ByteArrayInputStream__new_1((l_recordAsBytes))
+                    jdis = jasg(l_byteArrayInputStream, ByteArrayInputStream__new_1((l_recordAsBytes)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    l_inputStream = DataInputStream__new_1((l_byteArrayInputStream))
+                    jdis = jasg(l_inputStream, DataInputStream__new_1((l_byteArrayInputStream)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -496,8 +503,10 @@ FUNCTION RecordStoreHighScores__m_load_0&& (this AS _INTEGER64)
                             IF (jexc <> 0) THEN
                                 EXIT DO
                             END IF
-                            IF (jm_compare_2__hUU(RecordStoreHighScores__uget_recordComparatorInterface((this)), jm_getAsBytes_0((l_newHighScore)), jm_getAsBytes_0((l_highScore))) = RecordComparator__sget_PRECEDES) THEN
+                            IF ((jm_compare_2__hUU__xbyteA_byteA(RecordStoreHighScores__uget_recordComparatorInterface((this)), jm_getAsBytes_0((l_newHighScore)), jm_getAsBytes_0((l_highScore))) = RecordComparator__sget_PRECEDES) _ANDALSO (jexc = 0)) THEN
                                 l_lastIndex = l_index
+                                EXIT DO
+                            ELSEIF (jexc <> 0) THEN
                                 EXIT DO
                             END IF
                             LOOP
@@ -532,39 +541,38 @@ FUNCTION RecordStoreHighScores__m_load_0&& (this AS _INTEGER64)
             END IF
             EXIT DO
         LOOP
+        DO
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_RecordStoreNotFoundException)))) THEN
             l_e = jexc
             jexc = 0
             jdis = jm_put_4__hSOSU(RecordStoreHighScores__uget_logUtil((this)), jr_str("No High Scores"), (this), jgetf_LOAD(RecordStoreHighScores__uget_commonStrings((this))), (l_e))
             IF (jexc <> 0) THEN
-                RecordStoreHighScores__m_load_0 = 0
-                EXIT FUNCTION
+                EXIT DO
             END IF
         ELSEIF ((jexc <> 0) _ANDALSO (jr_catch((jcid_RecordStoreException)))) THEN
             l_e = jexc
             jexc = 0
             jdis = jm_put_4__hSOSU(RecordStoreHighScores__uget_logUtil((this)), jgetf_UNKNOWN(RecordStoreHighScores__uget_commonStrings((this))), (this), jgetf_LOAD(RecordStoreHighScores__uget_commonStrings((this))), (l_e))
             IF (jexc <> 0) THEN
-                RecordStoreHighScores__m_load_0 = 0
-                EXIT FUNCTION
+                EXIT DO
             END IF
         ELSEIF ((jexc <> 0) _ANDALSO (jr_catch((jcid_IOException)))) THEN
             l_e = jexc
             jexc = 0
             jdis = jm_put_4__hSOSU(RecordStoreHighScores__uget_logUtil((this)), jgetf_UNKNOWN(RecordStoreHighScores__uget_commonStrings((this))), (this), jgetf_LOAD(RecordStoreHighScores__uget_commonStrings((this))), (l_e))
             IF (jexc <> 0) THEN
-                RecordStoreHighScores__m_load_0 = 0
-                EXIT FUNCTION
+                EXIT DO
             END IF
         ELSEIF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
             jdis = jm_put_4__hSOSU(RecordStoreHighScores__uget_logUtil((this)), jgetf_UNKNOWN(RecordStoreHighScores__uget_commonStrings((this))), (this), jgetf_LOAD(RecordStoreHighScores__uget_commonStrings((this))), (l_e))
             IF (jexc <> 0) THEN
-                RecordStoreHighScores__m_load_0 = 0
-                EXIT FUNCTION
+                EXIT DO
             END IF
         END IF
+            EXIT DO
+        LOOP
             jsave_N76894 = jexc
             jexc = 0
             DO
@@ -604,7 +612,10 @@ FUNCTION RecordStoreHighScores__m_load_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RecordStoreHighScores__m_isTooManyHighScores_0&& (this AS _INTEGER64)
-        IF ((jm_getList_0((this)) <> 0) _ANDALSO (jm_size_0(jm_getList_0((this))) < RecordStoreHighScores__uget_MAXHIGHSCORES((this)))) THEN
+        IF (((jm_getList_0((this)) <> 0) _ANDALSO (jm_size_0(jm_getList_0((this))) < RecordStoreHighScores__uget_MAXHIGHSCORES((this)))) _ANDALSO (jexc = 0)) THEN
+            RecordStoreHighScores__m_isTooManyHighScores_0 = 0
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
             RecordStoreHighScores__m_isTooManyHighScores_0 = 0
             EXIT FUNCTION
         ELSE
@@ -629,13 +640,15 @@ FUNCTION RecordStoreHighScores__m_isBestScore_1__pO__xHighScore&& (this AS _INTE
     DIM l_e AS _INTEGER64
     l_newHighScore = p_newHighScore
         DO
-            IF (jnot(jm_isTooManyHighScores_0((this))) <> 0) THEN
+            IF ((jnot(jm_isTooManyHighScores_0((this))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(RecordStoreHighScores__uget_logUtil((this)), jr_str("Slot Available for a High Score"), (this), jr_str("isBestScore"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
                 RecordStoreHighScores__m_isBestScore_1__pO__xHighScore = 1
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 l_list = jm_getList_0((this))
                 IF (jexc <> 0) THEN
@@ -660,13 +673,15 @@ FUNCTION RecordStoreHighScores__m_isBestScore_1__pO__xHighScore&& (this AS _INTE
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    IF (jm_compare_2__hUU(RecordStoreHighScores__uget_recordComparatorInterface((this)), jm_getAsBytes_0((l_newHighScore)), jm_getAsBytes_0((l_highScore))) = RecordComparator__sget_FOLLOWS) THEN
+                    IF ((jm_compare_2__hUU__xbyteA_byteA(RecordStoreHighScores__uget_recordComparatorInterface((this)), jm_getAsBytes_0((l_newHighScore)), jm_getAsBytes_0((l_highScore))) = RecordComparator__sget_FOLLOWS) _ANDALSO (jexc = 0)) THEN
                         jdis = jm_putF_3__hSOS(RecordStoreHighScores__uget_logUtil((this)), jr_str("Obtained a High Score"), (this), jr_str("isBestScore"))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
                         RecordStoreHighScores__m_isBestScore_1__pO__xHighScore = 1
                         EXIT FUNCTION
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     END IF
                     LOOP
                 IF (jexc <> 0) THEN

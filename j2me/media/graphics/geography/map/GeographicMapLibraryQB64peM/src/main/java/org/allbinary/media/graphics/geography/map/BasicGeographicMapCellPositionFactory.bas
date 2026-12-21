@@ -98,9 +98,9 @@ FUNCTION BasicGeographicMapCellPositionFactory__m_init_0&& (this AS _INTEGER64)
     DIM l_width AS _INTEGER64
     DIM l_height AS _INTEGER64
     DIM l_column AS _INTEGER64
-    DIM jfirst_N70566 AS _INTEGER64
+    DIM jfirst_N70879 AS _INTEGER64
     DIM l_row AS _INTEGER64
-    DIM jfirst_N70574 AS _INTEGER64
+    DIM jfirst_N70887 AS _INTEGER64
         l_tiledLayer = BasicGeographicMapCellPositionFactory__uget_tiledLayer((this))
         l_columns = jm_getColumns_0((this))
         IF (jexc <> 0) THEN
@@ -124,23 +124,23 @@ FUNCTION BasicGeographicMapCellPositionFactory__m_init_0&& (this AS _INTEGER64)
         END IF
         
             l_column = 0
-            jfirst_N70566 = -1
+            jfirst_N70879 = -1
             DO
-                IF (NOT jfirst_N70566) THEN
+                IF (NOT jfirst_N70879) THEN
                     l_column = ji((l_column + 1))
                 END IF
-                jfirst_N70566 = 0
+                jfirst_N70879 = 0
                 IF (NOT (l_column < l_columns)) THEN
                     EXIT DO
                 END IF
             
                 l_row = 0
-                jfirst_N70574 = -1
+                jfirst_N70887 = -1
                 DO
-                    IF (NOT jfirst_N70574) THEN
+                    IF (NOT jfirst_N70887) THEN
                         l_row = ji((l_row + 1))
                     END IF
-                    jfirst_N70574 = 0
+                    jfirst_N70887 = 0
                     IF (NOT (l_row < l_rows)) THEN
                         EXIT DO
                     END IF
@@ -167,9 +167,9 @@ FUNCTION BasicGeographicMapCellPositionFactory__m_visit_1__pO__xGeographicMapCel
     DIM l_rows AS _INTEGER64
     DIM l_cellPosition AS _INTEGER64
     DIM l_column AS _INTEGER64
-    DIM jfirst_N70970 AS _INTEGER64
+    DIM jfirst_N71283 AS _INTEGER64
     DIM l_row AS _INTEGER64
-    DIM jfirst_N70978 AS _INTEGER64
+    DIM jfirst_N71291 AS _INTEGER64
     DIM l_e AS _INTEGER64
     DIM l_commonSeps AS _INTEGER64
     l_geographicMapCelPositionFactoryInitVisitorInterface = p_geographicMapCelPositionFactoryInitVisitorInterface
@@ -188,27 +188,27 @@ FUNCTION BasicGeographicMapCellPositionFactory__m_visit_1__pO__xGeographicMapCel
             l_cellPosition = 0
             
                 l_column = 0
-                jfirst_N70970 = -1
+                jfirst_N71283 = -1
                 DO
-                    IF (NOT jfirst_N70970) THEN
+                    IF (NOT jfirst_N71283) THEN
                         l_column = ji((l_column + 1))
                     END IF
-                    jfirst_N70970 = 0
+                    jfirst_N71283 = 0
                     IF (NOT (l_column < l_columns)) THEN
                         EXIT DO
                     END IF
                 
                     l_row = 0
-                    jfirst_N70978 = -1
+                    jfirst_N71291 = -1
                     DO
-                        IF (NOT jfirst_N70978) THEN
+                        IF (NOT jfirst_N71291) THEN
                             l_row = ji((l_row + 1))
                         END IF
-                        jfirst_N70978 = 0
+                        jfirst_N71291 = 0
                         IF (NOT (l_row < l_rows)) THEN
                             EXIT DO
                         END IF
-                    l_cellPosition = jm_getAt_2__hII((this), (l_column), (l_row))
+                    jdis = jasg(l_cellPosition, jm_getAt_2__hII((this), (l_column), (l_row)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF

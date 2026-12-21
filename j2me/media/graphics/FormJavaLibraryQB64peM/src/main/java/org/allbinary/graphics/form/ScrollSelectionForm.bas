@@ -134,9 +134,14 @@ FUNCTION ScrollSelectionForm__s_createForm_6__pSAOIOO&& (p_title AS _INTEGER64, 
     l_backgroundBasicColor = p_backgroundBasicColor
     l_foregroundBasicColor = p_foregroundBasicColor
         DO
-            IF (l_formPaintableFactory = ItemPaintableFactory__s_getInstance_0) THEN
+            IF ((l_formPaintableFactory = ItemPaintableFactory__s_getInstance_0) _ANDALSO (jexc = 0)) THEN
                 ScrollSelectionForm__s_createForm_6__pSAOIOO = ScrollSelectionForm__new_7((l_title), (l_items), (l_formPaintableFactory), (l_border), (-3), (l_backgroundBasicColor), (l_foregroundBasicColor))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 l_commonStrings = CommonStrings__s_getInstance_0
                 IF (jexc <> 0) THEN
@@ -151,6 +156,9 @@ FUNCTION ScrollSelectionForm__s_createForm_6__pSAOIOO&& (p_title AS _INTEGER64, 
                     EXIT DO
                 END IF
                 ScrollSelectionForm__s_createForm_6__pSAOIOO = PaintableForm__s_getNullPaintableForm_0
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
                 EXIT FUNCTION
             END IF
             EXIT DO
@@ -185,12 +193,15 @@ FUNCTION ScrollSelectionForm__s_createForm_6__pSAOIOO&& (p_title AS _INTEGER64, 
 END FUNCTION
 FUNCTION ScrollSelectionForm__s_getNullScrollSelectionForm_0&&
     jdis = ScrollSelectionForm__clinit
-        IF (ScrollSelectionForm__sget_NULL_SCROLL_SELECTION_FORM = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+        IF ((ScrollSelectionForm__sget_NULL_SCROLL_SELECTION_FORM = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             jdis = ScrollSelectionForm__sset_NULL_SCROLL_SELECTION_FORM(ScrollSelectionForm__s_createForm_6__hSAUIUU(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0), jr_newArray(0), ItemPaintableFactory__s_getInstance_0, 0, jgetf_BLACK(BasicColorFactory__s_getInstance_0), jgetf_WHITE(BasicColorFactory__s_getInstance_0)))
             IF (jexc <> 0) THEN
                 ScrollSelectionForm__s_getNullScrollSelectionForm_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ScrollSelectionForm__s_getNullScrollSelectionForm_0 = 0
+            EXIT FUNCTION
         END IF
         ScrollSelectionForm__s_getNullScrollSelectionForm_0 = ScrollSelectionForm__sget_NULL_SCROLL_SELECTION_FORM
         EXIT FUNCTION
@@ -199,12 +210,15 @@ FUNCTION ScrollSelectionForm__s_getNullScrollSelectionForm_0&&
 END FUNCTION
 FUNCTION ScrollSelectionForm__s_getNullScrollSelectionFormHorizontal_0&&
     jdis = ScrollSelectionForm__clinit
-        IF (ScrollSelectionForm__sget_NULL_SCROLL_SELECTION_HORIZONTAL_FORM = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+        IF ((ScrollSelectionForm__sget_NULL_SCROLL_SELECTION_HORIZONTAL_FORM = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             jdis = ScrollSelectionForm__sset_NULL_SCROLL_SELECTION_HORIZONTAL_FORM(ScrollSelectionForm__s_createForm_6__hSAUIUU(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0), jr_newArray(0), ItemPaintableFactory__s_getInstance_0, 0, jgetf_BLACK(BasicColorFactory__s_getInstance_0), jgetf_WHITE(BasicColorFactory__s_getInstance_0)))
             IF (jexc <> 0) THEN
                 ScrollSelectionForm__s_getNullScrollSelectionFormHorizontal_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ScrollSelectionForm__s_getNullScrollSelectionFormHorizontal_0 = 0
+            EXIT FUNCTION
         END IF
         ScrollSelectionForm__s_getNullScrollSelectionFormHorizontal_0 = ScrollSelectionForm__sget_NULL_SCROLL_SELECTION_HORIZONTAL_FORM
         EXIT FUNCTION
@@ -272,7 +286,7 @@ FUNCTION ScrollSelectionForm__m_init_2__pOO__xRectangle_FormType&& (this AS _INT
             ScrollSelectionForm__m_init_2__pOO__xRectangle_FormType = 0
             EXIT FUNCTION
         END IF
-        IF (l_formType = jgetf_HORIZONTAL_FORM((l_formTypeFactory))) THEN
+        IF ((l_formType = jgetf_HORIZONTAL_FORM((l_formTypeFactory))) _ANDALSO (jexc = 0)) THEN
             jdis = ScrollSelectionForm__uset_scrollSelectionFormFormTypeItemIndexPaintable((this), ScrollSelectionFormHorizontalPaintable__new_1((this)))
             IF (jexc <> 0) THEN
                 ScrollSelectionForm__m_init_2__pOO__xRectangle_FormType = 0
@@ -283,7 +297,10 @@ FUNCTION ScrollSelectionForm__m_init_2__pOO__xRectangle_FormType&& (this AS _INT
                 ScrollSelectionForm__m_init_2__pOO__xRectangle_FormType = 0
                 EXIT FUNCTION
             END IF
-        ELSEIF (l_formType = jgetf_VERTICAL_CENTER_FORM((l_formTypeFactory))) THEN
+        ELSEIF (jexc <> 0) THEN
+            ScrollSelectionForm__m_init_2__pOO__xRectangle_FormType = 0
+            EXIT FUNCTION
+        ELSEIF ((l_formType = jgetf_VERTICAL_CENTER_FORM((l_formTypeFactory))) _ANDALSO (jexc = 0)) THEN
             jdis = ScrollSelectionForm__uset_scrollSelectionFormFormTypeItemIndexPaintable((this), ScrollSelectionFormVerticalPaintable__new_1((this)))
             IF (jexc <> 0) THEN
                 ScrollSelectionForm__m_init_2__pOO__xRectangle_FormType = 0
@@ -294,7 +311,10 @@ FUNCTION ScrollSelectionForm__m_init_2__pOO__xRectangle_FormType&& (this AS _INT
                 ScrollSelectionForm__m_init_2__pOO__xRectangle_FormType = 0
                 EXIT FUNCTION
             END IF
-        ELSEIF (l_formType = jgetf_TEMP_HORIZONTAL_FORM((l_formTypeFactory))) THEN
+        ELSEIF (jexc <> 0) THEN
+            ScrollSelectionForm__m_init_2__pOO__xRectangle_FormType = 0
+            EXIT FUNCTION
+        ELSEIF ((l_formType = jgetf_TEMP_HORIZONTAL_FORM((l_formTypeFactory))) _ANDALSO (jexc = 0)) THEN
             jdis = ScrollSelectionForm__uset_scrollSelectionFormFormTypeItemIndexPaintable((this), ScrollSelectionFormTempHorizontalPaintable__new_1((this)))
             IF (jexc <> 0) THEN
                 ScrollSelectionForm__m_init_2__pOO__xRectangle_FormType = 0
@@ -305,7 +325,13 @@ FUNCTION ScrollSelectionForm__m_init_2__pOO__xRectangle_FormType&& (this AS _INT
                 ScrollSelectionForm__m_init_2__pOO__xRectangle_FormType = 0
                 EXIT FUNCTION
             END IF
-        ELSEIF (l_formType = jgetf_NULL_FORM_TYPE((l_formTypeFactory))) THEN
+        ELSEIF (jexc <> 0) THEN
+            ScrollSelectionForm__m_init_2__pOO__xRectangle_FormType = 0
+            EXIT FUNCTION
+        ELSEIF ((l_formType = jgetf_NULL_FORM_TYPE((l_formTypeFactory))) _ANDALSO (jexc = 0)) THEN
+        ELSEIF (jexc <> 0) THEN
+            ScrollSelectionForm__m_init_2__pOO__xRectangle_FormType = 0
+            EXIT FUNCTION
         ELSE
             jdis = jthrow(Exception__new_1(jgetf_UNK((l_formTypeFactory))))
             IF (jexc <> 0) THEN
@@ -450,7 +476,7 @@ FUNCTION ScrollSelectionForm__m_getItemIndex_1__pO__xABCustomItem&& (this AS _IN
     DIM l_nextItem AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N84507 AS _INTEGER64
+    DIM jfirst_N84804 AS _INTEGER64
     l_item = p_item
         l_nextItem = 0
         l_size = jm_size_0((this))
@@ -460,12 +486,12 @@ FUNCTION ScrollSelectionForm__m_getItemIndex_1__pO__xABCustomItem&& (this AS _IN
         END IF
         
             l_index = 0
-            jfirst_N84507 = -1
+            jfirst_N84804 = -1
             DO
-                IF (NOT jfirst_N84507) THEN
+                IF (NOT jfirst_N84804) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N84507 = 0
+                jfirst_N84804 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -507,7 +533,7 @@ FUNCTION ScrollSelectionForm__m_getSelectedIndexForPoint_1__pO__xGPoint&& (this 
     DIM l_height AS _INTEGER64
     DIM l_diffX AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N85469 AS _INTEGER64
+    DIM jfirst_N85766 AS _INTEGER64
     l_point = p_point
         l_start = jm_getStartIndex_0((this))
         IF (jexc <> 0) THEN
@@ -580,12 +606,12 @@ FUNCTION ScrollSelectionForm__m_getSelectedIndexForPoint_1__pO__xGPoint&& (this 
         l_diffX = 0
         
             l_index = l_start
-            jfirst_N85469 = -1
+            jfirst_N85766 = -1
             DO
-                IF (NOT jfirst_N85469) THEN
+                IF (NOT jfirst_N85766) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N85469 = 0
+                jfirst_N85766 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -605,7 +631,7 @@ FUNCTION ScrollSelectionForm__m_getSelectedIndexForPoint_1__pO__xGPoint&& (this 
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_isInside_6__hIIIIII(ScrollSelectionForm__uget_rectangleCollisionUtil((this)), (l_diffX), ji((l_dy - ScrollSelectionForm__uget_halfBorder((this)))), ji((ji((l_diffX + l_width)) + ScrollSelectionForm__uget_border((this)))), ji((ji((ji((l_dy + l_height)) + ScrollSelectionForm__uget_halfBorder((this)))) + 1)), jm_getX_0((l_point)), jm_getY_0((l_point))) <> 0) THEN
+            IF ((jm_isInside_6__hIIIIII(ScrollSelectionForm__uget_rectangleCollisionUtil((this)), (l_diffX), ji((l_dy - ScrollSelectionForm__uget_halfBorder((this)))), ji((ji((l_diffX + l_width)) + ScrollSelectionForm__uget_border((this)))), ji((ji((ji((l_dy + l_height)) + ScrollSelectionForm__uget_halfBorder((this)))) + 1)), jm_getX_0((l_point)), jm_getY_0((l_point))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_delete_2__hII((l_stringBuffer), 0, jm_length_0((l_stringBuffer)))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -636,18 +662,30 @@ FUNCTION ScrollSelectionForm__m_getSelectedIndexForPoint_1__pO__xGPoint&& (this 
                 END IF
                 ScrollSelectionForm__m_getSelectedIndexForPoint_1__pO__xGPoint = l_index
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (ScrollSelectionForm__uget_formType((this)) = jgetf_HORIZONTAL_FORM((l_formTypeFactory))) THEN
+            IF ((ScrollSelectionForm__uget_formType((this)) = jgetf_HORIZONTAL_FORM((l_formTypeFactory))) _ANDALSO (jexc = 0)) THEN
                 l_dx = ji((ji((l_dx + l_width)) + ScrollSelectionForm__uget_border((this))))
-                IF (l_dx > jm_getMaxX_0(ScrollSelectionForm__uget_rectangle((this)))) THEN
+                IF ((l_dx > jm_getMaxX_0(ScrollSelectionForm__uget_rectangle((this)))) _ANDALSO (jexc = 0)) THEN
+                    EXIT DO
+                ELSEIF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-            ELSEIF (ScrollSelectionForm__uget_formType((this)) = jgetf_VERTICAL_CENTER_FORM((l_formTypeFactory))) THEN
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
+            ELSEIF ((ScrollSelectionForm__uget_formType((this)) = jgetf_VERTICAL_CENTER_FORM((l_formTypeFactory))) _ANDALSO (jexc = 0)) THEN
                 l_dy = ji((ji((l_dy + l_height)) + ScrollSelectionForm__uget_border((this))))
-                IF (l_dy > jm_getMaxY_0(ScrollSelectionForm__uget_rectangle((this)))) THEN
+                IF ((l_dy > jm_getMaxY_0(ScrollSelectionForm__uget_rectangle((this)))) _ANDALSO (jexc = 0)) THEN
+                    EXIT DO
+                ELSEIF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-            ELSEIF (ScrollSelectionForm__uget_formType((this)) = jgetf_NULL_FORM_TYPE((l_formTypeFactory))) THEN
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
+            ELSEIF ((ScrollSelectionForm__uget_formType((this)) = jgetf_NULL_FORM_TYPE((l_formTypeFactory))) _ANDALSO (jexc = 0)) THEN
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 jdis = jthrow(Exception__new_1(jgetf_UNK((l_formTypeFactory))))
                 IF (jexc <> 0) THEN
@@ -675,8 +713,11 @@ FUNCTION ScrollSelectionForm__m_processInputKey_1__pI&& (this AS _INTEGER64, p_g
             ScrollSelectionForm__m_processInputKey_1__pI = 0
             EXIT FUNCTION
         END IF
-        IF (jm_size_0((this)) = 0) THEN
+        IF ((jm_size_0((this)) = 0) _ANDALSO (jexc = 0)) THEN
             ScrollSelectionForm__m_processInputKey_1__pI = (-1)
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            ScrollSelectionForm__m_processInputKey_1__pI = 0
             EXIT FUNCTION
         END IF
         l_index = jm_getSelectedIndex_0((this))
@@ -684,19 +725,28 @@ FUNCTION ScrollSelectionForm__m_processInputKey_1__pI&& (this AS _INTEGER64, p_g
             ScrollSelectionForm__m_processInputKey_1__pI = 0
             EXIT FUNCTION
         END IF
-        IF ((ScrollSelectionForm__uget_formType((this)) = jgetf_HORIZONTAL_FORM((l_formTypeFactory))) _ORELSE (ScrollSelectionForm__uget_formType((this)) = jgetf_TEMP_HORIZONTAL_FORM((l_formTypeFactory)))) THEN
+        IF (((ScrollSelectionForm__uget_formType((this)) = jgetf_HORIZONTAL_FORM((l_formTypeFactory))) _ORELSE (ScrollSelectionForm__uget_formType((this)) = jgetf_TEMP_HORIZONTAL_FORM((l_formTypeFactory)))) _ANDALSO (jexc = 0)) THEN
             IF (l_gameKeyCode = Canvas__sget_RIGHT) THEN
                 l_index = ji((l_index + 1))
             ELSEIF (l_gameKeyCode = Canvas__sget_LEFT) THEN
                 l_index = ji((l_index - 1))
             END IF
-        ELSEIF (ScrollSelectionForm__uget_formType((this)) = jgetf_VERTICAL_CENTER_FORM((l_formTypeFactory))) THEN
+        ELSEIF (jexc <> 0) THEN
+            ScrollSelectionForm__m_processInputKey_1__pI = 0
+            EXIT FUNCTION
+        ELSEIF ((ScrollSelectionForm__uget_formType((this)) = jgetf_VERTICAL_CENTER_FORM((l_formTypeFactory))) _ANDALSO (jexc = 0)) THEN
             IF (l_gameKeyCode = Canvas__sget_DOWN) THEN
                 l_index = ji((l_index + 1))
             ELSEIF (l_gameKeyCode = Canvas__sget_UP) THEN
                 l_index = ji((l_index - 1))
             END IF
-        ELSEIF (ScrollSelectionForm__uget_formType((this)) = jgetf_NULL_FORM_TYPE((l_formTypeFactory))) THEN
+        ELSEIF (jexc <> 0) THEN
+            ScrollSelectionForm__m_processInputKey_1__pI = 0
+            EXIT FUNCTION
+        ELSEIF ((ScrollSelectionForm__uget_formType((this)) = jgetf_NULL_FORM_TYPE((l_formTypeFactory))) _ANDALSO (jexc = 0)) THEN
+        ELSEIF (jexc <> 0) THEN
+            ScrollSelectionForm__m_processInputKey_1__pI = 0
+            EXIT FUNCTION
         ELSE
             jdis = jthrow(Exception__new_1(jgetf_UNK((l_formTypeFactory))))
             IF (jexc <> 0) THEN
@@ -736,13 +786,16 @@ END FUNCTION
 FUNCTION ScrollSelectionForm__m_isInForm_1__pO__xGPoint&& (this AS _INTEGER64, p_point AS _INTEGER64)
     DIM l_point AS _INTEGER64
     l_point = p_point
-        IF (jm_isInside_6__hUUIIII(ScrollSelectionForm__uget_rectangleCollisionUtil((this)), ScrollSelectionForm__uget_x((this)), ji((ScrollSelectionForm__uget_y((this)) - ScrollSelectionForm__uget_halfBorder((this)))), ji((jm_getMaxX_0(ScrollSelectionForm__uget_rectangle((this))) + ScrollSelectionForm__uget_border((this)))), ji((jm_getMaxY_0(ScrollSelectionForm__uget_rectangle((this))) + ScrollSelectionForm__uget_border((this)))), jm_getX_0((l_point)), jm_getY_0((l_point))) <> 0) THEN
+        IF ((jm_isInside_6__hIIIIII(ScrollSelectionForm__uget_rectangleCollisionUtil((this)), ScrollSelectionForm__uget_x((this)), ji((ScrollSelectionForm__uget_y((this)) - ScrollSelectionForm__uget_halfBorder((this)))), ji((jm_getMaxX_0(ScrollSelectionForm__uget_rectangle((this))) + ScrollSelectionForm__uget_border((this)))), ji((jm_getMaxY_0(ScrollSelectionForm__uget_rectangle((this))) + ScrollSelectionForm__uget_border((this)))), jm_getX_0((l_point)), jm_getY_0((l_point))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(ScrollSelectionForm__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jm_toString_1__hO__xGPoint(StringUtil__s_getInstance_0, (l_point))), ScrollSelectionForm__sget_INSIDE_FORM)), (this), ScrollSelectionForm__sget_IS_IN_FORM)
             IF (jexc <> 0) THEN
                 ScrollSelectionForm__m_isInForm_1__pO__xGPoint = 0
                 EXIT FUNCTION
             END IF
             ScrollSelectionForm__m_isInForm_1__pO__xGPoint = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            ScrollSelectionForm__m_isInForm_1__pO__xGPoint = 0
             EXIT FUNCTION
         END IF
         ScrollSelectionForm__m_isInForm_1__pO__xGPoint = 0

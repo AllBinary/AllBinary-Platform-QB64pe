@@ -106,8 +106,11 @@ FUNCTION CountedLayersHudPaintable__m_updateMeasurement_1__pO__xGraphics&& (this
             CountedLayersHudPaintable__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        IF (CountedLayersHudPaintable__uget_dropSize((this)) > jm_getHeight_0((l_font))) THEN
+        IF ((CountedLayersHudPaintable__uget_dropSize((this)) > jm_getHeight_0((l_font))) _ANDALSO (jexc = 0)) THEN
             jdis = CountedLayersHudPaintable__uset_height((this), CountedLayersHudPaintable__uget_dropSize((this)))
+        ELSEIF (jexc <> 0) THEN
+            CountedLayersHudPaintable__m_updateMeasurement_1__pO__xGraphics = 0
+            EXIT FUNCTION
         END IF
         IF (CountedLayersHudPaintable__sget_XXStringWidth = 0) THEN
             l_XXString = jr_str("XX")
@@ -151,6 +154,10 @@ FUNCTION CountedLayersHudPaintable__m_paint_1__pO__xGraphics&& (this AS _INTEGER
         END IF
         l_widthEdge = ji((l_lastWidth - CountedLayersHudPaintable__uget_dropSize((this))))
         l_size = jr_alen(CountedLayersHudPaintable__uget_partInterfaceArray((this)))
+        IF (jexc <> 0) THEN
+            CountedLayersHudPaintable__m_paint_1__pO__xGraphics = 0
+            EXIT FUNCTION
+        END IF
         l_count = 0
         l_y = 0
         l_countedLayerInterfaceFactory = 0
@@ -172,7 +179,7 @@ FUNCTION CountedLayersHudPaintable__m_paint_1__pO__xGraphics&& (this AS _INTEGER
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_getTotal_0((l_countedLayerInterfaceFactory)) > 0) THEN
+            IF ((jm_getTotal_0((l_countedLayerInterfaceFactory)) > 0) _ANDALSO (jexc = 0)) THEN
                 l_pickedUpLayerInterfaceFactoryInterface = jm_getCountedPickedUpLayerInterfaceFactory_0((l_countedLayerInterfaceFactory))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -207,6 +214,8 @@ FUNCTION CountedLayersHudPaintable__m_paint_1__pO__xGraphics&& (this AS _INTEGER
                     EXIT DO
                 END IF
                 l_count = ji((l_count + 1))
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN

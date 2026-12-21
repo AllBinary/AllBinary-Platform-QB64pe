@@ -115,12 +115,15 @@ FUNCTION QuoteRequestTag__m_email_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to send QuoteRequest emails")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(QuoteRequestTag__uget_logUtil((this)), jgetf_EXCEPTION(QuoteRequestTag__uget_commonStrings((this))), (this), jr_str("sendEmail()"), (l_e))
                 IF (jexc <> 0) THEN
                     QuoteRequestTag__m_email_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                QuoteRequestTag__m_email_0 = 0
+                EXIT FUNCTION
             END IF
             QuoteRequestTag__m_email_0 = l_error
             EXIT FUNCTION
@@ -135,22 +138,29 @@ END FUNCTION
 FUNCTION QuoteRequestTag__m_doStartTag_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
         DO
-            IF (jm_getCommand_0((this)) <> 0) THEN
+            IF ((jm_getCommand_0((this)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_2__hSS(jm_getPropertiesHashMap_0((this)), jgetf_NAME(StoreFrontData__s_getInstance_0), QuoteRequestTag__uget_storeName((this)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_compareTo_1__hS(jm_getCommand_0((this)), jr_str("EMAIL")) = 0) THEN
+                IF ((jm_compareTo_1__hS(jm_getCommand_0((this)), jr_str("EMAIL")) = 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_email_0((this))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
                     QuoteRequestTag__m_doStartTag_0 = QuoteRequestTag__uget_EVAL_BODY_INCLUDE((this))
                     EXIT FUNCTION
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 ELSE
                     QuoteRequestTag__m_doStartTag_0 = TableTag__m_doStartTag_0((this))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             QuoteRequestTag__m_doStartTag_0 = QuoteRequestTag__uget_SKIP_BODY((this))
             EXIT FUNCTION

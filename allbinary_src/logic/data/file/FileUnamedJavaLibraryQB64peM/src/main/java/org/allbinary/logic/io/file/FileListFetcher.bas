@@ -83,7 +83,7 @@ FUNCTION FileListFetcher__m_getFiles_1__pS&& (this AS _INTEGER64, p_path AS _INT
     DIM l_e AS _INTEGER64
     l_path = p_path
         DO
-            l_files = jm_search_1__hU(FileListFetcher__uget_subDirectory((this)), AbFile__s_createAbFile_1__hS((l_path)))
+            l_files = jm_search_1__hU__xAbFile(FileListFetcher__uget_subDirectory((this)), AbFile__s_createAbFile_1__hS((l_path)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -132,6 +132,9 @@ FUNCTION FileListFetcher__m_getFiles_2__pSA__xString_StringA&& (this AS _INTEGER
                 EXIT DO
             END IF
             l_size = jr_alen((l_includeExtensions))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             
                 l_index = 0
                 jfirst_N69323 = -1
@@ -155,7 +158,7 @@ FUNCTION FileListFetcher__m_getFiles_2__pSA__xString_StringA&& (this AS _INTEGER
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_files = jm_search_2__hOU(FileListFetcher__uget_subDirectory((this)), (l_visitorFileFilter), AbFile__s_createAbFile_1__hS((l_path)))
+            l_files = jm_search_2__hOU__xVisitorFileFilter_AbFile(FileListFetcher__uget_subDirectory((this)), (l_visitorFileFilter), AbFile__s_createAbFile_1__hS((l_path)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -208,7 +211,7 @@ FUNCTION FileListFetcher__m_getFiles_2__pSS&& (this AS _INTEGER64, p_path AS _IN
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_files = jm_search_2__hOU(FileListFetcher__uget_subDirectory((this)), (l_visitorFileFilter), AbFile__s_createAbFile_1__hS((l_path)))
+            l_files = jm_search_2__hOU__xVisitorFileFilter_AbFile(FileListFetcher__uget_subDirectory((this)), (l_visitorFileFilter), AbFile__s_createAbFile_1__hS((l_path)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -263,7 +266,7 @@ FUNCTION FileListFetcher__m_getFiles_3__pSSS&& (this AS _INTEGER64, p_path AS _I
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_files = jm_search_2__hOU(FileListFetcher__uget_subDirectory((this)), (l_visitorFileFilter), AbFile__s_createAbFile_1__hS((l_path)))
+            l_files = jm_search_2__hOU__xVisitorFileFilter_AbFile(FileListFetcher__uget_subDirectory((this)), (l_visitorFileFilter), AbFile__s_createAbFile_1__hS((l_path)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -312,6 +315,9 @@ FUNCTION FileListFetcher__m_getTrackedFiles_2__pSA__xString_StringA&& (this AS _
                 EXIT DO
             END IF
             l_size = jr_alen((l_includeExtensions))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             
                 l_index = 0
                 jfirst_N70932 = -1
@@ -335,7 +341,7 @@ FUNCTION FileListFetcher__m_getTrackedFiles_2__pSA__xString_StringA&& (this AS _
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_files = jm_search_2__hOU(FileListFetcher__uget_subDirectory((this)), (l_visitorFileFilter), AbFile__s_createAbFile_1__hS((l_path)))
+            l_files = jm_search_2__hOU__xVisitorFileFilter_AbFile(FileListFetcher__uget_subDirectory((this)), (l_visitorFileFilter), AbFile__s_createAbFile_1__hS((l_path)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -388,7 +394,7 @@ FUNCTION FileListFetcher__m_getTrackedFiles_2__pSS&& (this AS _INTEGER64, p_path
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_files = jm_search_2__hOU(FileListFetcher__uget_subDirectory((this)), (l_visitorFileFilter), AbFile__s_createAbFile_1__hS((l_path)))
+            l_files = jm_search_2__hOU__xVisitorFileFilter_AbFile(FileListFetcher__uget_subDirectory((this)), (l_visitorFileFilter), AbFile__s_createAbFile_1__hS((l_path)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -430,7 +436,7 @@ FUNCTION FileListFetcher__m_getDirectories_1__pS&& (this AS _INTEGER64, p_path A
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_files = jm_search_2__hOU(FileListFetcher__uget_subDirectory((this)), (l_visitorFileFilter), AbFile__s_createAbFile_1__hS((l_path)))
+            l_files = jm_search_2__hOU__xVisitorFileFilter_AbFile(FileListFetcher__uget_subDirectory((this)), (l_visitorFileFilter), AbFile__s_createAbFile_1__hS((l_path)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

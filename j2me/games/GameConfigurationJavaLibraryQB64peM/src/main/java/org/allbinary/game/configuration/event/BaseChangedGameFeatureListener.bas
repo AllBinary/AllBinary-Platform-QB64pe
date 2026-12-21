@@ -91,7 +91,7 @@ FUNCTION BaseChangedGameFeatureListener__m_onGameFeatureChange_1__pO__xGameFeatu
             BaseChangedGameFeatureListener__m_onGameFeatureChange_1__pO__xGameFeatureEvent = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_add_1__hU(BaseChangedGameFeatureListener__uget_list((this)), jm_getGameOption_0((l_gameFeatureEvent)))
+        jdis = jm_add_1__hU__xAny(BaseChangedGameFeatureListener__uget_list((this)), jm_getGameOption_0((l_gameFeatureEvent)))
         IF (jexc <> 0) THEN
             BaseChangedGameFeatureListener__m_onGameFeatureChange_1__pO__xGameFeatureEvent = 0
             EXIT FUNCTION
@@ -130,12 +130,15 @@ FUNCTION BaseChangedGameFeatureListener__m_setChanged_1__pZ&& (this AS _INTEGER6
     DIM l_initialized AS _INTEGER64
     l_initialized = p_initialized
         jdis = BaseChangedGameFeatureListener__uset_changed((this), (l_initialized))
-        IF (jnot(jm_isChanged_0((this))) <> 0) THEN
+        IF ((jnot(jm_isChanged_0((this))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_clear_0(BaseChangedGameFeatureListener__uget_list((this)))
             IF (jexc <> 0) THEN
                 BaseChangedGameFeatureListener__m_setChanged_1__pZ = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            BaseChangedGameFeatureListener__m_setChanged_1__pZ = 0
+            EXIT FUNCTION
         END IF
     BaseChangedGameFeatureListener__m_setChanged_1__pZ = 0
     EXIT FUNCTION

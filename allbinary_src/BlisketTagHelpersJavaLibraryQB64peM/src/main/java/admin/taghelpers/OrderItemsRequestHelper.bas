@@ -106,11 +106,13 @@ FUNCTION OrderItemsRequestHelper__m_setOrderStatus_1__pS&& (this AS _INTEGER64, 
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(OrderItemsRequestHelper__uget_logUtil((this)), (l_success), (this), jr_str("setOrderStatus(newStatus)"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             OrderItemsRequestHelper__m_setOrderStatus_1__pS = l_success
             EXIT FUNCTION
@@ -120,12 +122,15 @@ FUNCTION OrderItemsRequestHelper__m_setOrderStatus_1__pS&& (this AS _INTEGER64, 
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to view order table")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(OrderItemsRequestHelper__uget_logUtil((this)), jgetf_EXCEPTION(OrderItemsRequestHelper__uget_commonStrings((this))), (this), jr_str("setOrderStatus(newStatus)"), (l_e))
                 IF (jexc <> 0) THEN
                     OrderItemsRequestHelper__m_setOrderStatus_1__pS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                OrderItemsRequestHelper__m_setOrderStatus_1__pS = 0
+                EXIT FUNCTION
             END IF
             OrderItemsRequestHelper__m_setOrderStatus_1__pS = l_error
             EXIT FUNCTION
@@ -147,11 +152,13 @@ FUNCTION OrderItemsRequestHelper__m_setOrderStatus_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(OrderItemsRequestHelper__uget_logUtil((this)), (l_success), (this), jr_str("setOrderStatus(newStatus)"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             OrderItemsRequestHelper__m_setOrderStatus_0 = l_success
             EXIT FUNCTION
@@ -161,12 +168,15 @@ FUNCTION OrderItemsRequestHelper__m_setOrderStatus_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to view order table")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(OrderItemsRequestHelper__uget_logUtil((this)), jgetf_EXCEPTION(OrderItemsRequestHelper__uget_commonStrings((this))), (this), jr_str("setOrderStatus(newStatus)"), (l_e))
                 IF (jexc <> 0) THEN
                     OrderItemsRequestHelper__m_setOrderStatus_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                OrderItemsRequestHelper__m_setOrderStatus_0 = 0
+                EXIT FUNCTION
             END IF
             OrderItemsRequestHelper__m_setOrderStatus_0 = l_error
             EXIT FUNCTION

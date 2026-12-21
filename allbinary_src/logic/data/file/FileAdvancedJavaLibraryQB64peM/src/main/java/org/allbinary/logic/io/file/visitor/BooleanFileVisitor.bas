@@ -84,7 +84,7 @@ FUNCTION BooleanFileVisitor__m_visit_1__pO__xAbFile&& (this AS _INTEGER64, p_fil
     DIM l_size AS _INTEGER64
     DIM l_nextFileFilterString AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N68408 AS _INTEGER64
+    DIM jfirst_N68422 AS _INTEGER64
     l_file = p_file
         l_list = jm_getFilterStringBasicArrayList_0((this))
         IF (jexc <> 0) THEN
@@ -99,12 +99,12 @@ FUNCTION BooleanFileVisitor__m_visit_1__pO__xAbFile&& (this AS _INTEGER64, p_fil
         l_nextFileFilterString = 0
         
             l_index = 0
-            jfirst_N68408 = -1
+            jfirst_N68422 = -1
             DO
-                IF (NOT jfirst_N68408) THEN
+                IF (NOT jfirst_N68422) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N68408 = 0
+                jfirst_N68422 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -112,9 +112,11 @@ FUNCTION BooleanFileVisitor__m_visit_1__pO__xAbFile&& (this AS _INTEGER64, p_fil
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_booleanValue_0(jm_visit_2__hOS__xAbFile_String((this), (l_file), (l_nextFileFilterString))) <> 0) THEN
+            IF ((jm_booleanValue_0(jm_visit_2__hOS__xAbFile_String((this), (l_file), (l_nextFileFilterString))) <> 0) _ANDALSO (jexc = 0)) THEN
                 BooleanFileVisitor__m_visit_1__pO__xAbFile = 1
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN

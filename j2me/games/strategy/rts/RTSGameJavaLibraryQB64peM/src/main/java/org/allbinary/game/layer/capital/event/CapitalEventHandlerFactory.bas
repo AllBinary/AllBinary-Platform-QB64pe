@@ -46,7 +46,7 @@ FUNCTION CapitalEventHandlerFactory__clinit&&
                     l_index = ji((l_index - 1))
                 END IF
                 jfirst_N68855 = 0
-                IF (NOT (l_index >= 0)) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jr_aset(CapitalEventHandlerFactory__sget_capitalEventHandlerArray, (l_index), CapitalEventHandler__new_0)
@@ -113,7 +113,7 @@ FUNCTION CapitalEventHandlerFactory__s_removeAll_0&&
                     l_index = ji((l_index - 1))
                 END IF
                 jfirst_N69154 = 0
-                IF (NOT (l_index >= 0)) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jm_removeAllListeners_0(jr_aget(CapitalEventHandlerFactory__sget_capitalEventHandlerArray, (l_index)))

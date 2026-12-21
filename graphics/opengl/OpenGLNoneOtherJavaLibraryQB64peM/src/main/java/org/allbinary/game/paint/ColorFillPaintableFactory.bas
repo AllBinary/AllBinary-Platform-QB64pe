@@ -82,8 +82,11 @@ FUNCTION ColorFillPaintableFactory__m_getInstance_2__pOZ__xBasicColor_boolean&& 
             ColorFillPaintableFactory__m_getInstance_2__pOZ__xBasicColor_boolean = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isOverScan_0((l_operatingSystem)) <> 0) THEN
+        IF ((jm_isOverScan_0((l_operatingSystem)) <> 0) _ANDALSO (jexc = 0)) THEN
             ColorFillPaintableFactory__m_getInstance_2__pOZ__xBasicColor_boolean = OverScanColorFillPaintable__new_1((l_basicColor))
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            ColorFillPaintableFactory__m_getInstance_2__pOZ__xBasicColor_boolean = 0
             EXIT FUNCTION
         ELSE
             ColorFillPaintableFactory__m_getInstance_2__pOZ__xBasicColor_boolean = ColorFillPaintable__new_1((l_basicColor))

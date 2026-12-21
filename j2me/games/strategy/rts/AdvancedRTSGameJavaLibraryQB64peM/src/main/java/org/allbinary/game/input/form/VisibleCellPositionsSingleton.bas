@@ -187,6 +187,8 @@ FUNCTION VisibleCellPositionsSingleton__m_addStationaryCellPositions_1__pO__xBas
     DIM l_index AS _INTEGER64
     DIM jfirst_N71092 AS _INTEGER64
     DIM l_cellPosition AS _INTEGER64
+    DIM jta_N71173 AS _INTEGER64
+    DIM jti_N71173 AS _INTEGER64
     l_list = p_list
         
             l_index = ji((jm_size_0((l_list)) - 1))
@@ -196,14 +198,14 @@ FUNCTION VisibleCellPositionsSingleton__m_addStationaryCellPositions_1__pO__xBas
                     l_index = ji((l_index - 1))
                 END IF
                 jfirst_N71092 = 0
-                IF (NOT (l_index >= 0)) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_cellPosition = jm_get_1__hI((l_list), (l_index))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jr_aset(jr_aget(VisibleCellPositionsSingleton__uget_stationaryVisibleCellPositions((this)), jm_getRow_0((l_cellPosition))), jm_getColumn_0((l_cellPosition)), ji((jr_aget(jr_aget(VisibleCellPositionsSingleton__uget_stationaryVisibleCellPositions((this)), jm_getRow_0((l_cellPosition))), jm_getColumn_0((l_cellPosition))) + 1)))
+            jdis = jr_aset(jasg(jta_N71173, jr_aget(VisibleCellPositionsSingleton__uget_stationaryVisibleCellPositions((this)), jm_getRow_0((l_cellPosition)))), jasg(jti_N71173, jm_getColumn_0((l_cellPosition))), jr_i16((jr_aget((jta_N71173), (jti_N71173)) + 1)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -220,6 +222,8 @@ FUNCTION VisibleCellPositionsSingleton__m_removeStationaryCellPositions_1__pO__x
     DIM l_index AS _INTEGER64
     DIM jfirst_N71354 AS _INTEGER64
     DIM l_cellPosition AS _INTEGER64
+    DIM jta_N71435 AS _INTEGER64
+    DIM jti_N71435 AS _INTEGER64
     l_list = p_list
         
             l_index = ji((jm_size_0((l_list)) - 1))
@@ -229,14 +233,14 @@ FUNCTION VisibleCellPositionsSingleton__m_removeStationaryCellPositions_1__pO__x
                     l_index = ji((l_index - 1))
                 END IF
                 jfirst_N71354 = 0
-                IF (NOT (l_index >= 0)) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_cellPosition = jm_get_1__hI((l_list), (l_index))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jr_aset(jr_aget(VisibleCellPositionsSingleton__uget_stationaryVisibleCellPositions((this)), jm_getRow_0((l_cellPosition))), jm_getColumn_0((l_cellPosition)), ji((jr_aget(jr_aget(VisibleCellPositionsSingleton__uget_stationaryVisibleCellPositions((this)), jm_getRow_0((l_cellPosition))), jm_getColumn_0((l_cellPosition))) - 1)))
+            jdis = jr_aset(jasg(jta_N71435, jr_aget(VisibleCellPositionsSingleton__uget_stationaryVisibleCellPositions((this)), jm_getRow_0((l_cellPosition)))), jasg(jti_N71435, jm_getColumn_0((l_cellPosition))), jr_i16((jr_aget((jta_N71435), (jti_N71435)) - 1)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -266,7 +270,7 @@ FUNCTION VisibleCellPositionsSingleton__m_update_0&& (this AS _INTEGER64)
                         l_index = ji((l_index - 1))
                     END IF
                     jfirst_N71754 = 0
-                    IF (NOT (l_index >= 0)) THEN
+                    IF ((jexc <> 0) _ORELSE (NOT (l_index >= 0) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
                 
@@ -277,7 +281,7 @@ FUNCTION VisibleCellPositionsSingleton__m_update_0&& (this AS _INTEGER64)
                             l_index2 = ji((l_index2 - 1))
                         END IF
                         jfirst_N71762 = 0
-                        IF (NOT (l_index2 >= 0)) THEN
+                        IF ((jexc <> 0) _ORELSE (NOT (l_index2 >= 0) _ORELSE (jexc <> 0))) THEN
                             EXIT DO
                         END IF
                     jdis = jr_aset(jr_aget(VisibleCellPositionsSingleton__uget_visibleCellPositions((this)), (l_index)), (l_index2), jr_aget(jr_aget(VisibleCellPositionsSingleton__uget_stationaryVisibleCellPositions((this)), (l_index)), (l_index2)))
@@ -317,6 +321,8 @@ FUNCTION VisibleCellPositionsSingleton__m_addCellPositions_1__pO__xBasicArrayLis
     DIM l_index AS _INTEGER64
     DIM jfirst_N72216 AS _INTEGER64
     DIM l_cellPosition AS _INTEGER64
+    DIM jta_N72297 AS _INTEGER64
+    DIM jti_N72297 AS _INTEGER64
     l_list = p_list
         
             l_index = ji((jm_size_0((l_list)) - 1))
@@ -326,14 +332,14 @@ FUNCTION VisibleCellPositionsSingleton__m_addCellPositions_1__pO__xBasicArrayLis
                     l_index = ji((l_index - 1))
                 END IF
                 jfirst_N72216 = 0
-                IF (NOT (l_index >= 0)) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_cellPosition = jm_get_1__hI((l_list), (l_index))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jr_aset(jr_aget(VisibleCellPositionsSingleton__uget_visibleCellPositions((this)), jm_getRow_0((l_cellPosition))), jm_getColumn_0((l_cellPosition)), ji((jr_aget(jr_aget(VisibleCellPositionsSingleton__uget_visibleCellPositions((this)), jm_getRow_0((l_cellPosition))), jm_getColumn_0((l_cellPosition))) + 1)))
+            jdis = jr_aset(jasg(jta_N72297, jr_aget(VisibleCellPositionsSingleton__uget_visibleCellPositions((this)), jm_getRow_0((l_cellPosition)))), jasg(jti_N72297, jm_getColumn_0((l_cellPosition))), jr_i16((jr_aget((jta_N72297), (jti_N72297)) + 1)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -348,8 +354,11 @@ END FUNCTION
 FUNCTION VisibleCellPositionsSingleton__m_isVisible_1__pO__xCellPosition&& (this AS _INTEGER64, p_cellPosition AS _INTEGER64)
     DIM l_cellPosition AS _INTEGER64
     l_cellPosition = p_cellPosition
-        IF (jr_aget(jr_aget(VisibleCellPositionsSingleton__uget_visibleCellPositions((this)), jm_getRow_0((l_cellPosition))), jm_getColumn_0((l_cellPosition))) > 0) THEN
+        IF ((jr_aget(jr_aget(VisibleCellPositionsSingleton__uget_visibleCellPositions((this)), jm_getRow_0((l_cellPosition))), jm_getColumn_0((l_cellPosition))) > 0) _ANDALSO (jexc = 0)) THEN
             VisibleCellPositionsSingleton__m_isVisible_1__pO__xCellPosition = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            VisibleCellPositionsSingleton__m_isVisible_1__pO__xCellPosition = 0
             EXIT FUNCTION
         ELSE
             VisibleCellPositionsSingleton__m_isVisible_1__pO__xCellPosition = 0

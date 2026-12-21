@@ -52,12 +52,15 @@ FUNCTION ValidationViewHelper__init_2&& (this AS _INTEGER64, p_hashMap AS _INTEG
             ValidationViewHelper__init_2 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(ValidationViewHelper__uget_logUtil((this)), jgetf_START(ValidationViewHelper__uget_commonStrings((this))), (this), jgetf_CONSTRUCTOR(ValidationViewHelper__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
                 ValidationViewHelper__init_2 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ValidationViewHelper__init_2 = 0
+            EXIT FUNCTION
         END IF
     ValidationViewHelper__init_2 = 0
     EXIT FUNCTION
@@ -77,25 +80,33 @@ END FUNCTION
 FUNCTION ValidationViewHelper__m_isValid_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
         DO
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(ValidationViewHelper__uget_logUtil((this)), jr_str("Started"), (this), jgetf_IS_VALID(ValidationViewHelper__uget_commonStrings((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             ValidationViewHelper__m_isValid_0 = jm_isValid_0(ValidationViewHelper__uget_viewInterface((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(ValidationViewHelper__uget_logUtil((this)), jgetf_EXCEPTION(ValidationViewHelper__uget_commonStrings((this))), (this), jgetf_IS_VALID(ValidationViewHelper__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     ValidationViewHelper__m_isValid_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                ValidationViewHelper__m_isValid_0 = 0
+                EXIT FUNCTION
             END IF
             ValidationViewHelper__m_isValid_0 = 0
             EXIT FUNCTION
@@ -111,18 +122,24 @@ FUNCTION ValidationViewHelper__m_validationInfo_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
         DO
             ValidationViewHelper__m_validationInfo_0 = jm_validationInfo_0(ValidationViewHelper__uget_viewInterface((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(ValidationViewHelper__uget_logUtil((this)), jgetf_EXCEPTION(ValidationViewHelper__uget_commonStrings((this))), (this), jr_str("validationInfo()"), (l_e))
                 IF (jexc <> 0) THEN
                     ValidationViewHelper__m_validationInfo_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                ValidationViewHelper__m_validationInfo_0 = 0
+                EXIT FUNCTION
             END IF
             ValidationViewHelper__m_validationInfo_0 = jr_str("Unknown Validation Error")
             EXIT FUNCTION
@@ -138,18 +155,24 @@ FUNCTION ValidationViewHelper__m_toValidationInfoDoc_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
         DO
             ValidationViewHelper__m_toValidationInfoDoc_0 = jm_toValidationInfoDoc_0(ValidationViewHelper__uget_viewInterface((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(ValidationViewHelper__uget_logUtil((this)), jgetf_EXCEPTION(ValidationViewHelper__uget_commonStrings((this))), (this), jr_str("toValidationInfoDoc()"), (l_e))
                 IF (jexc <> 0) THEN
                     ValidationViewHelper__m_toValidationInfoDoc_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                ValidationViewHelper__m_toValidationInfoDoc_0 = 0
+                EXIT FUNCTION
             END IF
             ValidationViewHelper__m_toValidationInfoDoc_0 = 0
             EXIT FUNCTION
@@ -167,18 +190,24 @@ FUNCTION ValidationViewHelper__m_toValidationInfoNode_1__pO__xDocument&& (this A
     l_document = p_document
         DO
             ValidationViewHelper__m_toValidationInfoNode_1__pO__xDocument = jm_toValidationInfoNode_1__hO__xDocument(ValidationViewHelper__uget_viewInterface((this)), (l_document))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(ValidationViewHelper__uget_logUtil((this)), jgetf_EXCEPTION(ValidationViewHelper__uget_commonStrings((this))), (this), jr_str("toValidationInfoNode()"), (l_e))
                 IF (jexc <> 0) THEN
                     ValidationViewHelper__m_toValidationInfoNode_1__pO__xDocument = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                ValidationViewHelper__m_toValidationInfoNode_1__pO__xDocument = 0
+                EXIT FUNCTION
             END IF
             ValidationViewHelper__m_toValidationInfoNode_1__pO__xDocument = 0
             EXIT FUNCTION

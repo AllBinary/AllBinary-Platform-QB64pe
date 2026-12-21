@@ -90,9 +90,14 @@ END FUNCTION
 FUNCTION UserTag__m_doStartTag_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
         DO
-            IF (jm_isEnabled_0((this)) <> 0) THEN
+            IF ((jm_isEnabled_0((this)) <> 0) _ANDALSO (jexc = 0)) THEN
                 UserTag__m_doStartTag_0 = TableTag__m_doStartTag_0((this))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             UserTag__m_doStartTag_0 = UserTag__uget_SKIP_BODY((this))
             EXIT FUNCTION

@@ -103,12 +103,15 @@ FUNCTION SpecialMessageUtil__m_get_0&& (this AS _INTEGER64)
             SpecialMessageUtil__m_get_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isDefault_1__hU(Features__s_getInstance_0, jgetf_OPENGL_AUTO_SELECT(OpenGLFeatureFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_isDefault_1__hU(Features__s_getInstance_0, jgetf_OPENGL_AUTO_SELECT(OpenGLFeatureFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_append_1__hS((l_stringBuffer), jm_getName_0(jgetf_OPENGL_AUTO_SELECT(OpenGLFeatureFactory__s_getInstance_0)))
             IF (jexc <> 0) THEN
                 SpecialMessageUtil__m_get_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            SpecialMessageUtil__m_get_0 = 0
+            EXIT FUNCTION
         ELSE
             jdis = jm_append_1__hS((l_stringBuffer), jm_getName_0(jgetf_OPENGL_MINIMUM(OpenGLFeatureFactory__s_getInstance_0)))
             IF (jexc <> 0) THEN

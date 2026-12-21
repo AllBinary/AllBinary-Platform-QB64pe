@@ -131,7 +131,7 @@ FUNCTION SpriteSplitterUtil__m_process_9__pOIIIIIISO__xImageProcessorInput_int_i
     DIM l_generatedBufferedImageArray AS _INTEGER64
     DIM l_bufferedImageArray AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N70170 AS _INTEGER64
+    DIM jfirst_N70232 AS _INTEGER64
     DIM l_cellHeight AS _INTEGER64
     DIM l_cellWidth AS _INTEGER64
     DIM l_columns AS _INTEGER64
@@ -141,20 +141,20 @@ FUNCTION SpriteSplitterUtil__m_process_9__pOIIIIIISO__xImageProcessorInput_int_i
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
     DIM l_index2 AS _INTEGER64
-    DIM jfirst_N73134 AS _INTEGER64
+    DIM jfirst_N73196 AS _INTEGER64
     DIM l_index3 AS _INTEGER64
-    DIM jfirst_N73180 AS _INTEGER64
+    DIM jfirst_N73242 AS _INTEGER64
     DIM l_imageUnifierProperties AS _INTEGER64
     DIM l_imageUnifierCell AS _INTEGER64
-    DIM jfirst_N74276 AS _INTEGER64
+    DIM jfirst_N74338 AS _INTEGER64
     DIM l_tempBufferedImageArray AS _INTEGER64
-    DIM jfirst_N74388 AS _INTEGER64
+    DIM jfirst_N74450 AS _INTEGER64
     DIM l_generatedBufferedImage AS _INTEGER64
     DIM l_totalFrames2 AS _INTEGER64
-    DIM jfirst_N70774 AS _INTEGER64
-    DIM jfirst_N70820 AS _INTEGER64
-    DIM jfirst_N71973 AS _INTEGER64
-    DIM jfirst_N72085 AS _INTEGER64
+    DIM jfirst_N70836 AS _INTEGER64
+    DIM jfirst_N70882 AS _INTEGER64
+    DIM jfirst_N72035 AS _INTEGER64
+    DIM jfirst_N72147 AS _INTEGER64
     l_imageProcessorInput = p_imageProcessorInput
     l_totalFrames = p_totalFrames
     l_totalAnimations = p_totalAnimations
@@ -173,13 +173,13 @@ FUNCTION SpriteSplitterUtil__m_process_9__pOIIIIIISO__xImageProcessorInput_int_i
         END IF
         
             l_index = 0
-            jfirst_N70170 = -1
+            jfirst_N70232 = -1
             DO
-                IF (NOT jfirst_N70170) THEN
+                IF (NOT jfirst_N70232) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N70170 = 0
-                IF (NOT (l_index < jr_alen((l_bufferedImageArray)))) THEN
+                jfirst_N70232 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_bufferedImageArray))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_bufferedImage = jr_aget((l_bufferedImageArray), (l_index))
@@ -222,24 +222,24 @@ FUNCTION SpriteSplitterUtil__m_process_9__pOIIIIIISO__xImageProcessorInput_int_i
                 l_y = 0
                 
                     l_index2 = 0
-                    jfirst_N73134 = -1
+                    jfirst_N73196 = -1
                     DO
-                        IF (NOT jfirst_N73134) THEN
+                        IF (NOT jfirst_N73196) THEN
                             l_index2 = ji((l_index2 + 1))
                         END IF
-                        jfirst_N73134 = 0
+                        jfirst_N73196 = 0
                         IF (NOT (l_index2 < l_rows)) THEN
                             EXIT DO
                         END IF
                     l_y = ji((l_cellHeight * l_index2))
                     
                         l_index3 = 0
-                        jfirst_N73180 = -1
+                        jfirst_N73242 = -1
                         DO
-                            IF (NOT jfirst_N73180) THEN
+                            IF (NOT jfirst_N73242) THEN
                                 l_index3 = ji((l_index3 + 1))
                             END IF
-                            jfirst_N73180 = 0
+                            jfirst_N73242 = 0
                             IF (NOT (l_index3 < l_columns)) THEN
                                 EXIT DO
                             END IF
@@ -278,11 +278,11 @@ FUNCTION SpriteSplitterUtil__m_process_9__pOIIIIIISO__xImageProcessorInput_int_i
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_setRows_1__hU((l_imageUnifierProperties), Integer__s_valueOf_1__hI(1))
+                jdis = jm_setRows_1__hU__xInteger((l_imageUnifierProperties), Integer__s_valueOf_1__hI(1))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_setColumns_1__hU((l_imageUnifierProperties), Integer__s_valueOf_1__hI((l_columns)))
+                jdis = jm_setColumns_1__hU__xInteger((l_imageUnifierProperties), Integer__s_valueOf_1__hI((l_columns)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -296,12 +296,12 @@ FUNCTION SpriteSplitterUtil__m_process_9__pOIIIIIISO__xImageProcessorInput_int_i
                 END IF
                 
                     l_index2 = 0
-                    jfirst_N74276 = -1
+                    jfirst_N74338 = -1
                     DO
-                        IF (NOT jfirst_N74276) THEN
+                        IF (NOT jfirst_N74338) THEN
                             l_index2 = ji((l_index2 + 1))
                         END IF
-                        jfirst_N74276 = 0
+                        jfirst_N74338 = 0
                         IF (NOT (l_index2 < l_rows)) THEN
                             EXIT DO
                         END IF
@@ -312,12 +312,12 @@ FUNCTION SpriteSplitterUtil__m_process_9__pOIIIIIISO__xImageProcessorInput_int_i
                     END IF
                     
                         l_index3 = 0
-                        jfirst_N74388 = -1
+                        jfirst_N74450 = -1
                         DO
-                            IF (NOT jfirst_N74388) THEN
+                            IF (NOT jfirst_N74450) THEN
                                 l_index3 = ji((l_index3 + 1))
                             END IF
-                            jfirst_N74388 = 0
+                            jfirst_N74450 = 0
                             IF (NOT (l_index3 < l_columns)) THEN
                                 EXIT DO
                             END IF
@@ -371,24 +371,24 @@ FUNCTION SpriteSplitterUtil__m_process_9__pOIIIIIISO__xImageProcessorInput_int_i
                 l_y = 0
                 
                     l_index2 = 0
-                    jfirst_N70774 = -1
+                    jfirst_N70836 = -1
                     DO
-                        IF (NOT jfirst_N70774) THEN
+                        IF (NOT jfirst_N70836) THEN
                             l_index2 = ji((l_index2 + 1))
                         END IF
-                        jfirst_N70774 = 0
+                        jfirst_N70836 = 0
                         IF (NOT (l_index2 < l_rows)) THEN
                             EXIT DO
                         END IF
                     l_y = ji((l_cellHeight * l_index2))
                     
                         l_index3 = 0
-                        jfirst_N70820 = -1
+                        jfirst_N70882 = -1
                         DO
-                            IF (NOT jfirst_N70820) THEN
+                            IF (NOT jfirst_N70882) THEN
                                 l_index3 = ji((l_index3 + 1))
                             END IF
-                            jfirst_N70820 = 0
+                            jfirst_N70882 = 0
                             IF (NOT (l_index3 < l_columns)) THEN
                                 EXIT DO
                             END IF
@@ -403,7 +403,7 @@ FUNCTION SpriteSplitterUtil__m_process_9__pOIIIIIISO__xImageProcessorInput_int_i
                                 EXIT DO
                             END IF
                         END IF
-                        l_nameEnding = jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hU(StringMaker__new_0, jr_aget(jgetf_DIRECTION_NAME(SpriteSplitterUtil__uget_commonStrings((this))), (l_index2))), jgetf_UNDERSCORE(SpriteSplitterUtil__uget_commonSeps((this)))), (l_index3)))
+                        l_nameEnding = jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_aget(jgetf_DIRECTION_NAME(SpriteSplitterUtil__uget_commonStrings((this))), (l_index2))), jgetf_UNDERSCORE(SpriteSplitterUtil__uget_commonSeps((this)))), (l_index3)))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
@@ -423,11 +423,11 @@ FUNCTION SpriteSplitterUtil__m_process_9__pOIIIIIISO__xImageProcessorInput_int_i
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_setRows_1__hU((l_imageUnifierProperties), Integer__s_valueOf_1__hI(1))
+                jdis = jm_setRows_1__hU__xInteger((l_imageUnifierProperties), Integer__s_valueOf_1__hI(1))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_setColumns_1__hU((l_imageUnifierProperties), Integer__s_valueOf_1__hI((l_columns)))
+                jdis = jm_setColumns_1__hU__xInteger((l_imageUnifierProperties), Integer__s_valueOf_1__hI((l_columns)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -445,12 +445,12 @@ FUNCTION SpriteSplitterUtil__m_process_9__pOIIIIIISO__xImageProcessorInput_int_i
                 END IF
                 
                     l_index2 = 0
-                    jfirst_N71973 = -1
+                    jfirst_N72035 = -1
                     DO
-                        IF (NOT jfirst_N71973) THEN
+                        IF (NOT jfirst_N72035) THEN
                             l_index2 = ji((l_index2 + 1))
                         END IF
-                        jfirst_N71973 = 0
+                        jfirst_N72035 = 0
                         IF (NOT (l_index2 < l_rows)) THEN
                             EXIT DO
                         END IF
@@ -461,12 +461,12 @@ FUNCTION SpriteSplitterUtil__m_process_9__pOIIIIIISO__xImageProcessorInput_int_i
                     END IF
                     
                         l_index3 = 0
-                        jfirst_N72085 = -1
+                        jfirst_N72147 = -1
                         DO
-                            IF (NOT jfirst_N72085) THEN
+                            IF (NOT jfirst_N72147) THEN
                                 l_index3 = ji((l_index3 + 1))
                             END IF
-                            jfirst_N72085 = 0
+                            jfirst_N72147 = 0
                             IF (NOT (l_index3 < l_columns)) THEN
                                 EXIT DO
                             END IF
@@ -474,7 +474,7 @@ FUNCTION SpriteSplitterUtil__m_process_9__pOIIIIIISO__xImageProcessorInput_int_i
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
-                        l_nameEnding = jm_toString_0(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hU(StringMaker__new_0, jr_aget(jgetf_DIRECTION_NAME(SpriteSplitterUtil__uget_commonStrings((this))), (l_index2))), jgetf_UNDERSCORE(SpriteSplitterUtil__uget_commonSeps((this)))), 1), SpriteSplitterUtil__uget__ROW((this))))
+                        l_nameEnding = jm_toString_0(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_aget(jgetf_DIRECTION_NAME(SpriteSplitterUtil__uget_commonStrings((this))), (l_index2))), jgetf_UNDERSCORE(SpriteSplitterUtil__uget_commonSeps((this)))), 1), SpriteSplitterUtil__uget__ROW((this))))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF

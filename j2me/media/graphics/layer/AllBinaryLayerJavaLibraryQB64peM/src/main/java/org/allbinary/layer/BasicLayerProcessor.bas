@@ -79,12 +79,15 @@ END FUNCTION
 FUNCTION BasicLayerProcessor__m_add_1__pO__xAllBinaryLayer&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64)
     DIM l_layerInterface AS _INTEGER64
     l_layerInterface = p_layerInterface
-        IF (jnot(jm_contains_1__hO__xAllBinaryLayer(BasicLayerProcessor__uget_list((this)), (l_layerInterface))) <> 0) THEN
+        IF ((jnot(jm_contains_1__hO__xAllBinaryLayer(BasicLayerProcessor__uget_list((this)), (l_layerInterface))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_add_1__hO__xAllBinaryLayer(BasicLayerProcessor__uget_list((this)), (l_layerInterface))
             IF (jexc <> 0) THEN
                 BasicLayerProcessor__m_add_1__pO__xAllBinaryLayer = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            BasicLayerProcessor__m_add_1__pO__xAllBinaryLayer = 0
+            EXIT FUNCTION
         END IF
     BasicLayerProcessor__m_add_1__pO__xAllBinaryLayer = 0
     EXIT FUNCTION

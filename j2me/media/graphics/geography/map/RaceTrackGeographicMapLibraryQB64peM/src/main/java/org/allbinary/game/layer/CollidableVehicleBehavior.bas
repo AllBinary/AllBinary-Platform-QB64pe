@@ -78,19 +78,25 @@ FUNCTION CollidableVehicleBehavior__m_collide_2__pOO__xCollidableCompositeLayer_
             CollidableVehicleBehavior__m_collide_2__pOO__xCollidableCompositeLayer_CollidableCompositeLayer = 0
             EXIT FUNCTION
         END IF
-        IF (l_collisionType = jgetf_PICKUP((l_collisionTypeFactory))) THEN
+        IF ((l_collisionType = jgetf_PICKUP((l_collisionTypeFactory))) _ANDALSO (jexc = 0)) THEN
             l_collidableDestroyableDamageableLayer = (l_ownerLayer)
             jdis = jm_doPickupLayer_1__hO__xPickedUpLayerInterface(jm_getPickupBehavior_0((l_collidableDestroyableDamageableLayer)), (l_collidableInterfaceCompositeInterface))
             IF (jexc <> 0) THEN
                 CollidableVehicleBehavior__m_collide_2__pOO__xCollidableCompositeLayer_CollidableCompositeLayer = 0
                 EXIT FUNCTION
             END IF
-        ELSEIF (l_collisionType = jgetf_COLLISION((l_collisionTypeFactory))) THEN
+        ELSEIF (jexc <> 0) THEN
+            CollidableVehicleBehavior__m_collide_2__pOO__xCollidableCompositeLayer_CollidableCompositeLayer = 0
+            EXIT FUNCTION
+        ELSEIF ((l_collisionType = jgetf_COLLISION((l_collisionTypeFactory))) _ANDALSO (jexc = 0)) THEN
             jdis = CollidableDestroyableDamageableBehavior__m_collide_2__hOO__xCollidableCompositeLayer_CollidableCompositeLayer((this), (l_ownerLayer), (l_collidableInterfaceCompositeInterface))
             IF (jexc <> 0) THEN
                 CollidableVehicleBehavior__m_collide_2__pOO__xCollidableCompositeLayer_CollidableCompositeLayer = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            CollidableVehicleBehavior__m_collide_2__pOO__xCollidableCompositeLayer_CollidableCompositeLayer = 0
+            EXIT FUNCTION
         ELSE
             jdis = jm_collideVehicle_2__hOO__xCollidableCompositeLayer_VehiclePropertiesCompositeInterface((this), (l_ownerLayer), (l_collidableInterfaceCompositeInterface))
             IF (jexc <> 0) THEN

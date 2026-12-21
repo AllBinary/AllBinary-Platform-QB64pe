@@ -91,11 +91,13 @@ FUNCTION TransformGeneratorUtil__m_generate_3__pOOO__xAbeClientInformationInterf
     l_transformInfoInterface = p_transformInfoInterface
     l_ownerTransformInfoInterface = p_ownerTransformInfoInterface
         DO
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(TransformGeneratorUtil__uget_logUtil((this)), jr_concat(jr_str("Generating View: "), jm_getName_0((l_transformInfoInterface))), (this), jr_str("generate()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_componentInterface = jm_getInstance_3__hOSO__xAbeClientInformationInterface_String_TransformInfoInterface(TransformFactory__s_getInstance_0, (l_abeClientInformation), jm_getName_0((l_transformInfoInterface)), (l_ownerTransformInfoInterface))
             IF (jexc <> 0) THEN
@@ -113,11 +115,13 @@ FUNCTION TransformGeneratorUtil__m_generate_3__pOOO__xAbeClientInformationInterf
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_indexOf_1__hS((l_result), jr_str("<HTML>")) >= 0) THEN
+            IF ((jm_indexOf_1__hS((l_result), jr_str("<HTML>")) >= 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_2__hSS(jm_getPropertiesHashMap_0((l_httpTransformInfoInterface)), jgetf_NAME((l_inputOutputTypeData)), jgetf_DEFAULT((l_inputOutputTypeData)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 jdis = jm_put_2__hSS(jm_getPropertiesHashMap_0((l_httpTransformInfoInterface)), jgetf_NAME((l_inputOutputTypeData)), jgetf_DEFAULT_FRAGMENT((l_inputOutputTypeData)))
                 IF (jexc <> 0) THEN
@@ -133,12 +137,15 @@ FUNCTION TransformGeneratorUtil__m_generate_3__pOOO__xAbeClientInformationInterf
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(TransformGeneratorUtil__uget_logUtil((this)), jr_str("Failed to generate a view"), (this), jr_str("generate()"), (l_e))
                 IF (jexc <> 0) THEN
                     TransformGeneratorUtil__m_generate_3__pOOO__xAbeClientInformationInterface_TransformInfoInterface_TransformInfoInterface = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                TransformGeneratorUtil__m_generate_3__pOOO__xAbeClientInformationInterface_TransformInfoInterface_TransformInfoInterface = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
@@ -160,7 +167,7 @@ FUNCTION TransformGeneratorUtil__m_generate_3__pOOO__xAbeClientInformationInterf
     l_abeClientInformation = p_abeClientInformation
     l_transformInfoDomNode = p_transformInfoDomNode
     l_ownerTransformInfoInterface = p_ownerTransformInfoInterface
-        jdis = jm_generate_3__hOUO((this), (l_abeClientInformation), jm_getTransformInfoInterface_0((l_transformInfoDomNode)), (l_ownerTransformInfoInterface))
+        jdis = jm_generate_3__hOUO__xAbeClientInformationInterface_TransformInfoInterface_TransformInfoInterface((this), (l_abeClientInformation), jm_getTransformInfoInterface_0((l_transformInfoDomNode)), (l_ownerTransformInfoInterface))
         IF (jexc <> 0) THEN
             TransformGeneratorUtil__m_generate_3__pOOO__xAbeClientInformationInterface_TransformInfoDomNode_TransformInfoInterface = 0
             EXIT FUNCTION

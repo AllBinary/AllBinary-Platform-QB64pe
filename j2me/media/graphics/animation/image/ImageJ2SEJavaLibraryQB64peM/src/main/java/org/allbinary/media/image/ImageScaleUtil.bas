@@ -141,7 +141,15 @@ FUNCTION ImageScaleUtil__m_createImage3_8__pOODDDDZZ__xImageCache_Image_float_fl
             EXIT FUNCTION
         END IF
         l_scaleX = jd2f(jd((jf((l_scaleNominatorX)) / jf((l_scaleDenominatorX)))))
+        IF (jexc <> 0) THEN
+            ImageScaleUtil__m_createImage3_8__pOODDDDZZ__xImageCache_Image_float_float_float_float_boolean_boolean = 0
+            EXIT FUNCTION
+        END IF
         l_scaleY = jd2f(jd((jf((l_scaleNominatorY)) / jf((l_scaleDenominatorY)))))
+        IF (jexc <> 0) THEN
+            ImageScaleUtil__m_createImage3_8__pOODDDDZZ__xImageCache_Image_float_float_float_float_boolean_boolean = 0
+            EXIT FUNCTION
+        END IF
         l_image = 0
         IF (l_cached <> 0) THEN
             l_image = jm_get_3__hSII((l_imageCache), jr_classNameOf((this)), jr_d2i((jd2f(jd((jf(jd2f(jl2d((l_width)))) * jf((l_scaleX))))))), jr_d2i((jd2f(jd((jf(jd2f(jl2d((l_height)))) * jf((l_scaleY))))))))
@@ -183,12 +191,15 @@ FUNCTION ImageScaleUtil__m_scale2_8__pOAAIDDDD__xImage_ImageA_ImageA_int_float_f
     l_scaleY = p_scaleY
     l_maxScaleX = p_maxScaleX
     l_maxScaleY = p_maxScaleY
-        IF ((jf(jd2f(jd((jf((l_maxScaleX)) * jf(jd2f(jl2d(jm_getWidth_0((l_originalImage))))))))) > jf(jd2f(jl2d(jm_getWidth_0(jr_aget((l_originalImageArray), 0)))))) _ORELSE (jf(jd2f(jd((jf((l_maxScaleY)) * jf(jd2f(jl2d(jm_getHeight_0((l_originalImage))))))))) > jf(jd2f(jl2d(jm_getHeight_0(jr_aget((l_originalImageArray), 0))))))) THEN
+        IF (((jf(jd2f(jd((jf((l_maxScaleX)) * jf(jd2f(jl2d(jm_getWidth_0((l_originalImage))))))))) > jf(jd2f(jl2d(jm_getWidth_0(jr_aget((l_originalImageArray), 0)))))) _ORELSE (jf(jd2f(jd((jf((l_maxScaleY)) * jf(jd2f(jl2d(jm_getHeight_0((l_originalImage))))))))) > jf(jd2f(jl2d(jm_getHeight_0(jr_aget((l_originalImageArray), 0))))))) _ANDALSO (jexc = 0)) THEN
             jdis = jr_aset((l_originalImageArray), 0, jm_createImage_4__hIIDD(ImageScaleUtil__uget_imageCreationUtil((this)), jm_getWidth_0((l_originalImage)), jm_getHeight_0((l_originalImage)), (l_maxScaleX), (l_maxScaleY)))
             IF (jexc <> 0) THEN
                 ImageScaleUtil__m_scale2_8__pOAAIDDDD__xImage_ImageA_ImageA_int_float_float_float_float = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ImageScaleUtil__m_scale2_8__pOAAIDDDD__xImage_ImageA_ImageA_int_float_float_float_float = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_scale_5__hOODDZ((this), (l_originalImage), jr_aget((l_originalImageArray), 0), (l_scaleX), (l_scaleY), 0)
         IF (jexc <> 0) THEN

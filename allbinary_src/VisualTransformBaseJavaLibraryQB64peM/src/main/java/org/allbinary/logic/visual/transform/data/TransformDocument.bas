@@ -64,23 +64,28 @@ FUNCTION TransformDocument__init_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-                jdis = jm_putF_3__hOOS(TransformDocument__uget_logUtil((this)), jm_log_0((this)), (this), jgetf_CONSTRUCTOR(TransformDocument__uget_commonStrings((this))))
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_putF_3__hSOS(TransformDocument__uget_logUtil((this)), jm_log_0((this)), (this), jgetf_CONSTRUCTOR(TransformDocument__uget_commonStrings((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(TransformDocument__uget_logUtil((this)), jgetf_EXCEPTION(TransformDocument__uget_commonStrings((this))), (this), jgetf_CONSTRUCTOR(TransformDocument__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     TransformDocument__init_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                TransformDocument__init_0 = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN

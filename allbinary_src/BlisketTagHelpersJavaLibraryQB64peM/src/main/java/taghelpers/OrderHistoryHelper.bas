@@ -130,19 +130,27 @@ FUNCTION OrderHistoryHelper__m_setOrderStatus_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_compareTo_1__hS((l_status), OrderHistoryData__sget_CANCELLED) = 0) THEN
+            IF ((jm_compareTo_1__hS((l_status), OrderHistoryData__sget_CANCELLED) = 0) _ANDALSO (jexc = 0)) THEN
                 OrderHistoryHelper__m_setOrderStatus_0 = jr_concat(jr_concat(jr_str("Order "), OrderHistoryHelper__uget_id((this))), jr_str(" Already Cancelled<br/>"))
                 EXIT FUNCTION
-            ELSEIF (jm_compareTo_1__hS((l_status), OrderHistoryData__sget_SHIPPED) = 0) THEN
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
+            ELSEIF ((jm_compareTo_1__hS((l_status), OrderHistoryData__sget_SHIPPED) = 0) _ANDALSO (jexc = 0)) THEN
                 OrderHistoryHelper__m_setOrderStatus_0 = jr_concat(jr_concat(jr_str("Order "), OrderHistoryHelper__uget_id((this))), jr_str(" Already Shipped. You can't cancel a shipped order.<br/>"))
                 EXIT FUNCTION
-            ELSEIF (jm_compareTo_1__hS((l_status), OrderHistoryData__sget_PREPROCESSING) = 0) THEN
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
+            ELSEIF ((jm_compareTo_1__hS((l_status), OrderHistoryData__sget_PREPROCESSING) = 0) _ANDALSO (jexc = 0)) THEN
                 OrderHistoryHelper__m_setOrderStatus_0 = jr_concat(jr_concat(jr_str("Order "), OrderHistoryHelper__uget_id((this))), jr_str(" has been cancelled.<br/>"))
                 EXIT FUNCTION
-            ELSEIF (jm_compareTo_1__hS((l_status), OrderHistoryData__sget_PARTIALLYSHIPPED) = 0) THEN
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
+            ELSEIF ((jm_compareTo_1__hS((l_status), OrderHistoryData__sget_PARTIALLYSHIPPED) = 0) _ANDALSO (jexc = 0)) THEN
                 OrderHistoryHelper__m_setOrderStatus_0 = jr_concat(jr_concat(jr_str("Order "), OrderHistoryHelper__uget_id((this))), jr_str(" Partially Shipped. You can cancel unshipped items, but not the whole order.<br/>"))
                 EXIT FUNCTION
-            ELSEIF (jm_compareTo_1__hS((l_status), OrderHistoryData__sget_PROCESSING) = 0) THEN
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
+            ELSEIF ((jm_compareTo_1__hS((l_status), OrderHistoryData__sget_PROCESSING) = 0) _ANDALSO (jexc = 0)) THEN
                 l_orderHistoryEntityInterface = OrderHistoryEntityFactory__s_getInstance_0
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -153,12 +161,16 @@ FUNCTION OrderHistoryHelper__m_setOrderStatus_0&& (this AS _INTEGER64)
                 END IF
                 OrderHistoryHelper__m_setOrderStatus_0 = jr_concat(jr_concat(jr_str("Order "), OrderHistoryHelper__uget_id((this))), jr_str(" has been cancelled.<br/>"))
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(OrderHistoryHelper__uget_logUtil((this)), (l_success), (this), jr_str("setOrderStatus()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             OrderHistoryHelper__m_setOrderStatus_0 = jr_str("Error Setting Order Status")
             EXIT FUNCTION
@@ -168,12 +180,15 @@ FUNCTION OrderHistoryHelper__m_setOrderStatus_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to set order status")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(OrderHistoryHelper__uget_logUtil((this)), jgetf_EXCEPTION(OrderHistoryHelper__uget_commonStrings((this))), (this), jr_str("setOrderStatus()"), (l_e))
                 IF (jexc <> 0) THEN
                     OrderHistoryHelper__m_setOrderStatus_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                OrderHistoryHelper__m_setOrderStatus_0 = 0
+                EXIT FUNCTION
             END IF
             OrderHistoryHelper__m_setOrderStatus_0 = jr_concat(jr_concat(jr_concat(jr_concat((l_error), jr_str("<br/>")), jr_str("Exception: ")), jr_strOf((l_e))), jr_str("<br/>"))
             EXIT FUNCTION

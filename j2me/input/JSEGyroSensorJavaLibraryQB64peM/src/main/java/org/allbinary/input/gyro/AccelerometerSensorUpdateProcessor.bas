@@ -58,24 +58,33 @@ FUNCTION AccelerometerSensorUpdateProcessor__m_process_0&& (this AS _INTEGER64)
             AccelerometerSensorUpdateProcessor__m_process_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isFeature_1__hU(Features__s_getInstance_0, jgetf_ORIENTATION_SENSORS((l_sensorFeatureFactory))) <> 0) THEN
+        IF ((jm_isFeature_1__hU(Features__s_getInstance_0, jgetf_ORIENTATION_SENSORS((l_sensorFeatureFactory))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setCompleteMotionGestureInputEventListener_1__hO__xSingleKeyPressGameKeyFromMotionGestureEventListener(AccelerometerSensorFactory__s_getInstance_0, SingleKeyPressGameKeyFromMotionGestureEventListener__new_0)
             IF (jexc <> 0) THEN
                 AccelerometerSensorUpdateProcessor__m_process_0 = 0
                 EXIT FUNCTION
             END IF
-        ELSEIF (jm_isFeature_1__hU(Features__s_getInstance_0, jgetf_SIMULATED_ORIENTATION_SENSORS((l_sensorFeatureFactory))) <> 0) THEN
+        ELSEIF (jexc <> 0) THEN
+            AccelerometerSensorUpdateProcessor__m_process_0 = 0
+            EXIT FUNCTION
+        ELSEIF ((jm_isFeature_1__hU(Features__s_getInstance_0, jgetf_SIMULATED_ORIENTATION_SENSORS((l_sensorFeatureFactory))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setCompleteMotionGestureInputEventListener_1__hO__xSingleKeyPressGameKeyFromMotionGestureEventListener(AccelerometerSensorFactory__s_getInstance_0, SingleKeyPressGameKeyFromMotionGestureEventListener__new_0)
             IF (jexc <> 0) THEN
                 AccelerometerSensorUpdateProcessor__m_process_0 = 0
                 EXIT FUNCTION
             END IF
-        ELSEIF (jm_isFeature_1__hU(Features__s_getInstance_0, jgetf_NO_ORIENTATION((l_sensorFeatureFactory))) <> 0) THEN
-            jdis = jm_setCompleteMotionGestureInputEventListener_1__hU(AccelerometerSensorFactory__s_getInstance_0, NoCompleteMotionGestureInputEventListener__s_getInstance_0)
+        ELSEIF (jexc <> 0) THEN
+            AccelerometerSensorUpdateProcessor__m_process_0 = 0
+            EXIT FUNCTION
+        ELSEIF ((jm_isFeature_1__hU(Features__s_getInstance_0, jgetf_NO_ORIENTATION((l_sensorFeatureFactory))) <> 0) _ANDALSO (jexc = 0)) THEN
+            jdis = jm_setCompleteMotionGestureInputEventListener_1__hU__xNoCompleteMotionGestureInputEventListener(AccelerometerSensorFactory__s_getInstance_0, NoCompleteMotionGestureInputEventListener__s_getInstance_0)
             IF (jexc <> 0) THEN
                 AccelerometerSensorUpdateProcessor__m_process_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            AccelerometerSensorUpdateProcessor__m_process_0 = 0
+            EXIT FUNCTION
         ELSE
             jdis = jthrow(Exception__new_1(jr_str("Sensor Feature Not Set")))
             IF (jexc <> 0) THEN

@@ -70,7 +70,7 @@ FUNCTION SimultaneousCompoundIndexedAnimation__m_setFrame_1__pI&& (this AS _INTE
             jfirst_N68138 = -1
             DO
                 jfirst_N68138 = 0
-                IF (NOT (jr_predec(l_index) >= 0)) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (jr_predec(l_index) >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_indexedAnimation = jr_aget(SimultaneousCompoundIndexedAnimation__uget_animationInterfaceArray((this)), (l_index))
@@ -123,7 +123,7 @@ FUNCTION SimultaneousCompoundIndexedAnimation__m_previousFrame_0&& (this AS _INT
             jfirst_N68625 = -1
             DO
                 jfirst_N68625 = 0
-                IF (NOT (jr_predec(l_index) >= 0)) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (jr_predec(l_index) >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_indexedAnimation = jr_aget(SimultaneousCompoundIndexedAnimation__uget_animationInterfaceArray((this)), (l_index))
@@ -162,7 +162,7 @@ FUNCTION SimultaneousCompoundIndexedAnimation__m_nextFrame_0&& (this AS _INTEGER
             jfirst_N68929 = -1
             DO
                 jfirst_N68929 = 0
-                IF (NOT (jr_predec(l_index) >= 0)) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (jr_predec(l_index) >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jm_nextFrame_0(jr_aget(SimultaneousCompoundIndexedAnimation__uget_animationInterfaceArray((this)), (l_index)))
@@ -188,6 +188,10 @@ FUNCTION SimultaneousCompoundIndexedAnimation__m_paintXY_3__pOII__xGraphics_int_
     l_x = p_x
     l_y = p_y
         l_size = jr_alen(SimultaneousCompoundIndexedAnimation__uget_animationInterfaceArray((this)))
+        IF (jexc <> 0) THEN
+            SimultaneousCompoundIndexedAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = 0
             jfirst_N69127 = -1
@@ -224,6 +228,10 @@ FUNCTION SimultaneousCompoundIndexedAnimation__m_paintThreedXYZ_4__pOIII__xGraph
     l_y = p_y
     l_z = p_z
         l_size = jr_alen(SimultaneousCompoundIndexedAnimation__uget_animationInterfaceArray((this)))
+        IF (jexc <> 0) THEN
+            SimultaneousCompoundIndexedAnimation__m_paintThreedXYZ_4__pOIII__xGraphics_int_int_int = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = 0
             jfirst_N69408 = -1

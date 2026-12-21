@@ -75,12 +75,15 @@ END FUNCTION
 FUNCTION DelayedConstantVelocityMovement__m_process_1__pO__xAllBinaryGameLayer&& (this AS _INTEGER64, p_layer AS _INTEGER64)
     DIM l_layer AS _INTEGER64
     l_layer = p_layer
-        IF (jm_isTime_1__hL(DelayedConstantVelocityMovement__uget_timeDelayHelper((this)), jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_isTime_1__hL(DelayedConstantVelocityMovement__uget_timeDelayHelper((this)), jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = BasicConstantVelocityMovement__m_process_1__hO__xAllBinaryGameLayer((this), (l_layer))
             IF (jexc <> 0) THEN
                 DelayedConstantVelocityMovement__m_process_1__pO__xAllBinaryGameLayer = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            DelayedConstantVelocityMovement__m_process_1__pO__xAllBinaryGameLayer = 0
+            EXIT FUNCTION
         END IF
     DelayedConstantVelocityMovement__m_process_1__pO__xAllBinaryGameLayer = 0
     EXIT FUNCTION

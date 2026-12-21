@@ -64,7 +64,7 @@ FUNCTION TransformInfoHttpStoreNoManipulation__m_setObjectConfigFile_1__pS&& (th
             TransformInfoHttpStoreNoManipulation__m_setObjectConfigFile_1__pS = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setObjectConfigInterface_1__hU((this), jm_getInstance_2__hOU(TransformInfoObjectConfigNoManipulationFactory__s_getInstance_0, (this), jm_getObjectConfigFilePath_0((this))))
+        jdis = jm_setObjectConfigInterface_1__hU__xTransformInfoObjectConfigInterface((this), jm_getInstance_2__hOU(TransformInfoObjectConfigNoManipulationFactory__s_getInstance_0, (this), jm_getObjectConfigFilePath_0((this))))
         IF (jexc <> 0) THEN
             TransformInfoHttpStoreNoManipulation__m_setObjectConfigFile_1__pS = 0
             EXIT FUNCTION

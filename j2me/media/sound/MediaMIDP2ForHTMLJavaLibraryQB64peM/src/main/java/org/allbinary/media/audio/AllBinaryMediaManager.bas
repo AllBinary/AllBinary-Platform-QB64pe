@@ -146,14 +146,20 @@ FUNCTION AllBinaryMediaManager__s_createPlayer_1__pS&& (p_resource AS _INTEGER64
     DIM l_resource AS _INTEGER64
     jdis = AllBinaryMediaManager__clinit
     l_resource = p_resource
-        IF (jm_isFeature_1__hU(Features__s_getInstance_0, jgetf_SOUND(GameFeatureFactory__s_getInstance_0)) <> 0) THEN
-            IF (jm_compareTo_2__hSS(TsUtil__s_getInstance_0, (l_resource), Manager__sget_TONE_DEVICE_LOCATOR) = 0) THEN
+        IF ((jm_isFeature_1__hU(Features__s_getInstance_0, jgetf_SOUND(GameFeatureFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
+            IF ((jm_compareTo_2__hSS(TsUtil__s_getInstance_0, (l_resource), Manager__sget_TONE_DEVICE_LOCATOR) = 0) _ANDALSO (jexc = 0)) THEN
                 AllBinaryMediaManager__s_createPlayer_1__pS = Manager__s_createPlayer_1__hS((l_resource))
+                EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                AllBinaryMediaManager__s_createPlayer_1__pS = 0
                 EXIT FUNCTION
             ELSE
                 AllBinaryMediaManager__s_createPlayer_1__pS = Manager__s_createPlayer_1__hS(jm_substring_2__hII((l_resource), 0, ji((jm_length_0((l_resource)) - 4))))
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            AllBinaryMediaManager__s_createPlayer_1__pS = 0
+            EXIT FUNCTION
         ELSE
             AllBinaryMediaManager__s_createPlayer_1__pS = NoPlayer__sget_NO_PLAYER
             EXIT FUNCTION
@@ -169,12 +175,15 @@ FUNCTION AllBinaryMediaManager__s_playTone_3__pIII&& (p_frequency AS _INTEGER64,
     l_frequency = p_frequency
     l_time = p_time
     l_volume = p_volume
-        IF (jm_isFeature_1__hU(Features__s_getInstance_0, jgetf_SOUND(GameFeatureFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_isFeature_1__hU(Features__s_getInstance_0, jgetf_SOUND(GameFeatureFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = Manager__s_playTone_3__hIII((l_frequency), (l_time), (l_volume))
             IF (jexc <> 0) THEN
                 AllBinaryMediaManager__s_playTone_3__pIII = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            AllBinaryMediaManager__s_playTone_3__pIII = 0
+            EXIT FUNCTION
         END IF
     AllBinaryMediaManager__s_playTone_3__pIII = 0
     EXIT FUNCTION

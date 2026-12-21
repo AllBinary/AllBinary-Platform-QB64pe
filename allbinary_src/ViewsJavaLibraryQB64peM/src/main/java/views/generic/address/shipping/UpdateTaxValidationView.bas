@@ -61,7 +61,7 @@ FUNCTION UpdateTaxValidationView__m_isValid_0&& (this AS _INTEGER64)
     DIM l_count AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N75202 AS _INTEGER64
+    DIM jfirst_N75222 AS _INTEGER64
     DIM l_aStreetAddress AS _INTEGER64
         jdis = UpdateTaxValidationView__uset_streetAddress((this), StreetAddress__new_1(jm_getRequest_0((this))))
         IF (jexc <> 0) THEN
@@ -73,7 +73,10 @@ FUNCTION UpdateTaxValidationView__m_isValid_0&& (this AS _INTEGER64)
             UpdateTaxValidationView__m_isValid_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isValid_2__hUO(jm_getInstance_2__hUO(TaxFactory__s_getInstance_0, UpdateTaxValidationView__uget_abeClientInformation((this)), (l_storeFrontInterface)), UpdateTaxValidationView__uget_streetAddress((this)), (l_storeFrontInterface)) = 0) THEN
+        IF ((jm_isValid_2__hUO(jm_getInstance_2__hUO(TaxFactory__s_getInstance_0, UpdateTaxValidationView__uget_abeClientInformation((this)), (l_storeFrontInterface)), UpdateTaxValidationView__uget_streetAddress((this)), (l_storeFrontInterface)) = 0) _ANDALSO (jexc = 0)) THEN
+            UpdateTaxValidationView__m_isValid_0 = 0
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
             UpdateTaxValidationView__m_isValid_0 = 0
             EXIT FUNCTION
         END IF
@@ -99,12 +102,12 @@ FUNCTION UpdateTaxValidationView__m_isValid_0&& (this AS _INTEGER64)
         END IF
         
             l_index = 0
-            jfirst_N75202 = -1
+            jfirst_N75222 = -1
             DO
-                IF (NOT jfirst_N75202) THEN
+                IF (NOT jfirst_N75222) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N75202 = 0
+                jfirst_N75222 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -112,8 +115,10 @@ FUNCTION UpdateTaxValidationView__m_isValid_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_compareTo_1__hS(jm_getName_0((l_aStreetAddress)), ShippingAddressData__sget_TAX) = 0) THEN
+            IF ((jm_compareTo_1__hS(jm_getName_0((l_aStreetAddress)), ShippingAddressData__sget_TAX) = 0) _ANDALSO (jexc = 0)) THEN
                 l_count = ji((l_count + 1))
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN

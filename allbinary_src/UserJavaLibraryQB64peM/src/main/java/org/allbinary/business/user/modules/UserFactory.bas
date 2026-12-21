@@ -55,7 +55,7 @@ END FUNCTION
 FUNCTION UserFactory__m_getInstance_1__pO__xHashMap&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
     DIM l_hashMap AS _INTEGER64
     l_hashMap = p_hashMap
-        UserFactory__m_getInstance_1__pO__xHashMap = User__new_1((l_hashMap))
+        UserFactory__m_getInstance_1__pO__xHashMap = User__new_b_1((l_hashMap))
         EXIT FUNCTION
     UserFactory__m_getInstance_1__pO__xHashMap = 0
     EXIT FUNCTION

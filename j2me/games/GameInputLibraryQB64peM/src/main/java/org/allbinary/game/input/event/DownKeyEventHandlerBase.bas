@@ -87,12 +87,15 @@ END FUNCTION
 FUNCTION DownKeyEventHandlerBase__m_addListener_1__pO__xPlayerGameInput&& (this AS _INTEGER64, p_playerGameInput AS _INTEGER64)
     DIM l_playerGameInput AS _INTEGER64
     l_playerGameInput = p_playerGameInput
-        IF (jnot(jm_contains_1__hO__xPlayerGameInput(DownKeyEventHandlerBase__uget_list((this)), (l_playerGameInput))) <> 0) THEN
+        IF ((jnot(jm_contains_1__hO__xPlayerGameInput(DownKeyEventHandlerBase__uget_list((this)), (l_playerGameInput))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_add_1__hO__xPlayerGameInput(DownKeyEventHandlerBase__uget_list((this)), (l_playerGameInput))
             IF (jexc <> 0) THEN
                 DownKeyEventHandlerBase__m_addListener_1__pO__xPlayerGameInput = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            DownKeyEventHandlerBase__m_addListener_1__pO__xPlayerGameInput = 0
+            EXIT FUNCTION
         END IF
     DownKeyEventHandlerBase__m_addListener_1__pO__xPlayerGameInput = 0
     EXIT FUNCTION
@@ -156,7 +159,7 @@ FUNCTION DownKeyEventHandlerBase__m_fireEventI_1__pO__xInteger&& (this AS _INTEG
             jfirst_N68394 = -1
             DO
                 jfirst_N68394 = 0
-                IF (NOT (jr_predec(l_index) >= 0)) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (jr_predec(l_index) >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             DO
@@ -188,9 +191,9 @@ FUNCTION DownKeyEventHandlerBase__m_fireEventI_1__pO__xInteger&& (this AS _INTEG
         END IF
         l_index = 0
         l_eventListenerInterface = 0
-        DO WHILE (l_index < jm_size_0(DownKeyEventHandlerBase__uget_eventListenerInterfaceList((this))))
+        DO WHILE ((l_index < jm_size_0(DownKeyEventHandlerBase__uget_eventListenerInterfaceList((this)))) _ANDALSO (jexc = 0))
             DO
-                l_eventListenerInterface = jm_get_1__hI(DownKeyEventHandlerBase__uget_eventListenerInterfaceList((this)), (l_index))
+                jdis = jasg(l_eventListenerInterface, jm_get_1__hI(DownKeyEventHandlerBase__uget_eventListenerInterfaceList((this)), (l_index)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -271,9 +274,9 @@ FUNCTION DownKeyEventHandlerBase__m_fireEventForGameKeyEvent_1__pO__xGameKeyEven
         END IF
         l_index = 0
         l_eventListenerInterface = 0
-        DO WHILE (l_index < jm_size_0(DownKeyEventHandlerBase__uget_eventListenerInterfaceList((this))))
+        DO WHILE ((l_index < jm_size_0(DownKeyEventHandlerBase__uget_eventListenerInterfaceList((this)))) _ANDALSO (jexc = 0))
             DO
-                l_eventListenerInterface = jm_get_1__hI(DownKeyEventHandlerBase__uget_eventListenerInterfaceList((this)), (l_index))
+                jdis = jasg(l_eventListenerInterface, jm_get_1__hI(DownKeyEventHandlerBase__uget_eventListenerInterfaceList((this)), (l_index)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -368,11 +371,11 @@ FUNCTION DownKeyEventHandlerBase__m_toString_0&& (this AS _INTEGER64)
                     l_index = ji((l_index + 1))
                 END IF
                 jfirst_N70442 = 0
-                IF (NOT (l_index < jm_size_0(DownKeyEventHandlerBase__uget_list((this))))) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index < jm_size_0(DownKeyEventHandlerBase__uget_list((this)))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             DO
-                l_eventListenerInterface = jm_get_1__hI(DownKeyEventHandlerBase__uget_list((this)), (l_index))
+                jdis = jasg(l_eventListenerInterface, jm_get_1__hI(DownKeyEventHandlerBase__uget_list((this)), (l_index)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF

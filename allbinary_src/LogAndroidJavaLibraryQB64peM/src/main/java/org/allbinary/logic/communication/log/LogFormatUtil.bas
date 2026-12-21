@@ -153,7 +153,7 @@ FUNCTION LogFormatUtil__m_get_4__pSSSO__xString_String_String_Any&& (this AS _IN
             LogFormatUtil__m_get_4__pSSSO__xString_String_String_Any = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_append_1((l_stringBuffer), jr_strOf(jm_getO_1__hO__xAny((this), (l_exception))))
+        jdis = jm_append_1__hS((l_stringBuffer), jm_getO_1__hO__xAny((this), (l_exception)))
         IF (jexc <> 0) THEN
             LogFormatUtil__m_get_4__pSSSO__xString_String_String_Any = 0
             EXIT FUNCTION
@@ -265,7 +265,7 @@ FUNCTION LogFormatUtil__m_getO_1__pO__xAny&& (this AS _INTEGER64, p_exception AS
     DIM l_stringBuffer AS _INTEGER64
     DIM l_exceptionAsString AS _INTEGER64
     l_exception = p_exception
-        IF (l_exception <> jgetf_NULL_OBJECT(LogFormatUtil__uget_nullUtil((this)))) THEN
+        IF ((l_exception <> jgetf_NULL_OBJECT(LogFormatUtil__uget_nullUtil((this)))) _ANDALSO (jexc = 0)) THEN
             l_stringBuffer = StringMaker__new_0
             IF (jexc <> 0) THEN
                 LogFormatUtil__m_getO_1__pO__xAny = 0
@@ -299,12 +299,15 @@ FUNCTION LogFormatUtil__m_getO_1__pO__xAny&& (this AS _INTEGER64, p_exception AS
                 LogFormatUtil__m_getO_1__pO__xAny = 0
                 EXIT FUNCTION
             END IF
-            IF (l_exception <> jgetf_NULL_OBJECT(LogFormatUtil__uget_nullUtil((this)))) THEN
+            IF ((l_exception <> jgetf_NULL_OBJECT(LogFormatUtil__uget_nullUtil((this)))) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jm_getStackTrace_1__hO__xThrowable(LogFormatUtil__uget_exceptionUtil((this)), (l_exception)))
                 IF (jexc <> 0) THEN
                     LogFormatUtil__m_getO_1__pO__xAny = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                LogFormatUtil__m_getO_1__pO__xAny = 0
+                EXIT FUNCTION
             ELSE
                 jdis = jm_append_1__hS((l_stringBuffer), jgetf_NULL_STRING(LogFormatUtil__uget_stringUtil((this))))
                 IF (jexc <> 0) THEN
@@ -313,6 +316,9 @@ FUNCTION LogFormatUtil__m_getO_1__pO__xAny&& (this AS _INTEGER64, p_exception AS
                 END IF
             END IF
             LogFormatUtil__m_getO_1__pO__xAny = jm_toString_0((l_stringBuffer))
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            LogFormatUtil__m_getO_1__pO__xAny = 0
             EXIT FUNCTION
         ELSE
             LogFormatUtil__m_getO_1__pO__xAny = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)

@@ -123,18 +123,24 @@ FUNCTION AbFileItem__m_getString_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
         DO
             AbFileItem__m_getString_0 = jm_getString_1__hA(FileItemUtil__s_getInstance_0, AbFileItem__uget_byteArray((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_HTTPERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_HTTPERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(AbFileItem__uget_logUtil((this)), jgetf_EXCEPTION(AbFileItem__uget_commonStrings((this))), (this), jr_str("getString"), (l_e))
                 IF (jexc <> 0) THEN
                     AbFileItem__m_getString_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                AbFileItem__m_getString_0 = 0
+                EXIT FUNCTION
             END IF
             AbFileItem__m_getString_0 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
             EXIT FUNCTION
@@ -191,7 +197,10 @@ FUNCTION AbFileItem__m_setFieldName_1__pS&& (this AS _INTEGER64, p_name AS _INTE
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbFileItem__m_isFormField_0&& (this AS _INTEGER64)
-        IF (jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, AbFileItem__uget_fieldName((this))) <> 0) THEN
+        IF ((jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, AbFileItem__uget_fieldName((this))) <> 0) _ANDALSO (jexc = 0)) THEN
+            AbFileItem__m_isFormField_0 = 0
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
             AbFileItem__m_isFormField_0 = 0
             EXIT FUNCTION
         ELSE

@@ -130,6 +130,10 @@ FUNCTION AboutPaintable__m_updateMeasurement_1__pO__xGraphics&& (this AS _INTEGE
             EXIT FUNCTION
         END IF
         l_infoSize = jr_alen(AboutPaintable__uget_info((this)))
+        IF (jexc <> 0) THEN
+            AboutPaintable__m_updateMeasurement_1__pO__xGraphics = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = 0
             jfirst_N70383 = -1
@@ -151,6 +155,10 @@ FUNCTION AboutPaintable__m_updateMeasurement_1__pO__xGraphics&& (this AS _INTEGE
             EXIT FUNCTION
         END IF
         l_size = jr_alen(AboutPaintable__uget_developers((this)))
+        IF (jexc <> 0) THEN
+            AboutPaintable__m_updateMeasurement_1__pO__xGraphics = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = 0
             jfirst_N70593 = -1
@@ -210,6 +218,10 @@ FUNCTION AboutPaintable__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graph
             EXIT FUNCTION
         END IF
         l_infoSize = jr_alen(AboutPaintable__uget_info((this)))
+        IF (jexc <> 0) THEN
+            AboutPaintable__m_paint_1__pO__xGraphics = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = 0
             jfirst_N71124 = -1
@@ -231,6 +243,10 @@ FUNCTION AboutPaintable__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graph
             EXIT FUNCTION
         END IF
         l_size = jr_alen(AboutPaintable__uget_developers((this)))
+        IF (jexc <> 0) THEN
+            AboutPaintable__m_paint_1__pO__xGraphics = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = 0
             jfirst_N71377 = -1

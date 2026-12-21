@@ -49,6 +49,9 @@ FUNCTION Life__s_createLife_0&&
     jdis = Life__clinit
         DO
             Life__s_createLife_0 = Life__new_2(jr_i16(0), jr_i16(0))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -125,9 +128,12 @@ END FUNCTION
 FUNCTION Life__m_add_1__pI&& (this AS _INTEGER64, p_lives AS _INTEGER64)
     DIM l_lives AS _INTEGER64
     l_lives = p_lives
-        IF (jnot(jm_reachedLimit_0((this))) <> 0) THEN
-            IF (ji((Life__uget_lives((this)) + l_lives)) <= jm_getMaxlives_0((this))) THEN
+        IF ((jnot(jm_reachedLimit_0((this))) <> 0) _ANDALSO (jexc = 0)) THEN
+            IF ((ji((Life__uget_lives((this)) + l_lives)) <= jm_getMaxlives_0((this))) _ANDALSO (jexc = 0)) THEN
                 jdis = Life__uset_lives((this), jr_i16((ji((Life__uget_lives((this)) + l_lives)))))
+            ELSEIF (jexc <> 0) THEN
+                Life__m_add_1__pI = 0
+                EXIT FUNCTION
             ELSE
                 jdis = Life__uset_lives((this), jm_getMaxlives_0((this)))
                 IF (jexc <> 0) THEN
@@ -135,6 +141,9 @@ FUNCTION Life__m_add_1__pI&& (this AS _INTEGER64, p_lives AS _INTEGER64)
                     EXIT FUNCTION
                 END IF
             END IF
+        ELSEIF (jexc <> 0) THEN
+            Life__m_add_1__pI = 0
+            EXIT FUNCTION
         END IF
     Life__m_add_1__pI = 0
     EXIT FUNCTION
@@ -170,12 +179,15 @@ END FUNCTION
 FUNCTION Life__m_deaths_1__pI&& (this AS _INTEGER64, p_lives AS _INTEGER64)
     DIM l_lives AS _INTEGER64
     l_lives = p_lives
-        IF (jnot(jm_reachedLimit_0((this))) <> 0) THEN
+        IF ((jnot(jm_reachedLimit_0((this))) <> 0) _ANDALSO (jexc = 0)) THEN
             IF (ji((Life__uget_lives((this)) - l_lives)) >= 0) THEN
                 jdis = Life__uset_lives((this), jr_i16((ji((Life__uget_lives((this)) - l_lives)))))
             ELSE
                 jdis = Life__uset_lives((this), 0)
             END IF
+        ELSEIF (jexc <> 0) THEN
+            Life__m_deaths_1__pI = 0
+            EXIT FUNCTION
         END IF
     Life__m_deaths_1__pI = 0
     EXIT FUNCTION

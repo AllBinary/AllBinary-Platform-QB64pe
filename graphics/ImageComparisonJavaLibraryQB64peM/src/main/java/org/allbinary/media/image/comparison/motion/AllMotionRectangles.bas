@@ -152,7 +152,7 @@ FUNCTION AllMotionRectangles__m_addPixelDeltaToExistingMotionRectangle_1__pO__xP
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (AllMotionRectangles__u_shouldPixelDeltaPartOfMotionRectangle_2__hOO__xMotionRectangle_PixelDelta((this), (l_motionRectangle), (l_pixelDelta)) <> 0) THEN
+            IF ((AllMotionRectangles__u_shouldPixelDeltaPartOfMotionRectangle_2__hOO__xMotionRectangle_PixelDelta((this), (l_motionRectangle), (l_pixelDelta)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_newWidth = ji((jm_getX_0(jm_getPoint_0((l_pixelDelta))) - jgetf_x(jm_getRectangle_0((l_motionRectangle)))))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -161,17 +161,21 @@ FUNCTION AllMotionRectangles__m_addPixelDeltaToExistingMotionRectangle_1__pO__xP
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (l_newWidth < jgetf_width(jm_getRectangle_0((l_motionRectangle)))) THEN
+                IF ((l_newWidth < jgetf_width(jm_getRectangle_0((l_motionRectangle)))) _ANDALSO (jexc = 0)) THEN
                     l_newWidth = jgetf_width(jm_getRectangle_0((l_motionRectangle)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
-                IF (l_newHeight < jgetf_height(jm_getRectangle_0((l_motionRectangle)))) THEN
+                IF ((l_newHeight < jgetf_height(jm_getRectangle_0((l_motionRectangle)))) _ANDALSO (jexc = 0)) THEN
                     l_newHeight = jgetf_height(jm_getRectangle_0((l_motionRectangle)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 jdis = jm_setSize_2__hII(jm_getRectangle_0((l_motionRectangle)), (l_newWidth), (l_newHeight))
                 IF (jexc <> 0) THEN
@@ -179,6 +183,8 @@ FUNCTION AllMotionRectangles__m_addPixelDeltaToExistingMotionRectangle_1__pO__xP
                 END IF
                 AllMotionRectangles__m_addPixelDeltaToExistingMotionRectangle_1__pO__xPixelDelta = 1
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
@@ -195,7 +201,7 @@ FUNCTION AllMotionRectangles__m_addPixelDeltaToAMotionRectangle_1__pO__xPixelDel
     DIM l_newRectangle AS _INTEGER64
     DIM l_motionRectangle AS _INTEGER64
     l_pixelDelta = p_pixelDelta
-        IF (jnot(AllMotionRectangles__u_addPixelDeltaToExistingMotionRectangle_1__hO__xPixelDelta((this), (l_pixelDelta))) <> 0) THEN
+        IF ((jnot(AllMotionRectangles__u_addPixelDeltaToExistingMotionRectangle_1__hO__xPixelDelta((this), (l_pixelDelta))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_newRectangle = Rectangle__new_4(jm_getX_0(jm_getPoint_0((l_pixelDelta))), jm_getY_0(jm_getPoint_0((l_pixelDelta))), 1, 1)
             IF (jexc <> 0) THEN
                 AllMotionRectangles__m_addPixelDeltaToAMotionRectangle_1__pO__xPixelDelta = 0
@@ -216,6 +222,9 @@ FUNCTION AllMotionRectangles__m_addPixelDeltaToAMotionRectangle_1__pO__xPixelDel
                 AllMotionRectangles__m_addPixelDeltaToAMotionRectangle_1__pO__xPixelDelta = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            AllMotionRectangles__m_addPixelDeltaToAMotionRectangle_1__pO__xPixelDelta = 0
+            EXIT FUNCTION
         END IF
     AllMotionRectangles__m_addPixelDeltaToAMotionRectangle_1__pO__xPixelDelta = 0
     EXIT FUNCTION
@@ -227,15 +236,21 @@ FUNCTION AllMotionRectangles__m_shouldPixelDeltaPartOfMotionRectangle_2__pOO__xM
     l_motionRectangle = p_motionRectangle
     l_pixelDelta = p_pixelDelta
         l_isPixelLeftOfTheRectangle = 0
-        IF (jgetf_y(jm_getRectangle_0((l_motionRectangle))) > jm_getY_0(jm_getPoint_0((l_pixelDelta)))) THEN
+        IF ((jgetf_y(jm_getRectangle_0((l_motionRectangle))) > jm_getY_0(jm_getPoint_0((l_pixelDelta)))) _ANDALSO (jexc = 0)) THEN
             jdis = jthrow(Exception__new_1(jr_str("PixelAboveTheRectangle")))
             IF (jexc <> 0) THEN
                 AllMotionRectangles__m_shouldPixelDeltaPartOfMotionRectangle_2__pOO__xMotionRectangle_PixelDelta = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            AllMotionRectangles__m_shouldPixelDeltaPartOfMotionRectangle_2__pOO__xMotionRectangle_PixelDelta = 0
+            EXIT FUNCTION
         END IF
-        IF (jgetf_x(jm_getRectangle_0((l_motionRectangle))) > jm_getX_0(jm_getPoint_0((l_pixelDelta)))) THEN
+        IF ((jgetf_x(jm_getRectangle_0((l_motionRectangle))) > jm_getX_0(jm_getPoint_0((l_pixelDelta)))) _ANDALSO (jexc = 0)) THEN
             l_isPixelLeftOfTheRectangle = 1
+        ELSEIF (jexc <> 0) THEN
+            AllMotionRectangles__m_shouldPixelDeltaPartOfMotionRectangle_2__pOO__xMotionRectangle_PixelDelta = 0
+            EXIT FUNCTION
         END IF
         IF (jnot((l_isPixelLeftOfTheRectangle)) <> 0) THEN
             AllMotionRectangles__m_shouldPixelDeltaPartOfMotionRectangle_2__pOO__xMotionRectangle_PixelDelta = jm_isPixelDeltaLikelyPartOfMotionRectangle_2__hOO__xMotionRectangle_PixelDelta((this), (l_motionRectangle), (l_pixelDelta))

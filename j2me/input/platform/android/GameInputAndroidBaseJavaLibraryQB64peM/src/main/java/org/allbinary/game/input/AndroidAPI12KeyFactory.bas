@@ -31,12 +31,15 @@ FUNCTION AndroidAPI12KeyFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION AndroidAPI12KeyFactory__s_getAPI12Instance_0&&
     jdis = AndroidAPI12KeyFactory__clinit
-        IF (AndroidAPI12KeyFactory__sget_instance12 = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+        IF ((AndroidAPI12KeyFactory__sget_instance12 = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             jdis = AndroidAPI12KeyFactory__sset_instance12(AndroidAPI12KeyFactory__new_0)
             IF (jexc <> 0) THEN
                 AndroidAPI12KeyFactory__s_getAPI12Instance_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            AndroidAPI12KeyFactory__s_getAPI12Instance_0 = 0
+            EXIT FUNCTION
         END IF
         AndroidAPI12KeyFactory__s_getAPI12Instance_0 = AndroidAPI12KeyFactory__sget_instance12
         EXIT FUNCTION

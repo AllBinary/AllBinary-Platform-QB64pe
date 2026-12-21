@@ -89,25 +89,33 @@ FUNCTION ValidationOnlyTempUtil__m_view_1__pO__xValidationComponentInterface&& (
             EXIT FUNCTION
         END IF
         DO
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(ValidationOnlyTempUtil__uget_logUtil((this)), jr_concat(jr_str("View Name: "), jm_getName_0(jm_getTransformInfoInterface_0((l_validationComponentInterface)))), (this), jr_str("view()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             ValidationOnlyTempUtil__m_view_1__pO__xValidationComponentInterface = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(ValidationOnlyTempUtil__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jr_str("view()"), (l_e))
                 IF (jexc <> 0) THEN
                     ValidationOnlyTempUtil__m_view_1__pO__xValidationComponentInterface = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                ValidationOnlyTempUtil__m_view_1__pO__xValidationComponentInterface = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN

@@ -84,7 +84,7 @@ FUNCTION ImageJ2MEScaleUtil__m_scaleArray_3__pAII__xImageA_int_int&& (this AS _I
     DIM l_height AS _INTEGER64
     DIM l_scaledImages AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N77229 AS _INTEGER64
+    DIM jfirst_N77252 AS _INTEGER64
     l_images = p_images
     l_width = p_width
     l_height = p_height
@@ -95,10 +95,10 @@ FUNCTION ImageJ2MEScaleUtil__m_scaleArray_3__pAII__xImageA_int_int&& (this AS _I
         END IF
         
             l_index = jr_alen((l_images))
-            jfirst_N77229 = -1
+            jfirst_N77252 = -1
             DO
-                jfirst_N77229 = 0
-                IF (NOT (jr_predec(l_index) >= 0)) THEN
+                jfirst_N77252 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (jr_predec(l_index) >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jr_aset((l_scaledImages), (l_index), jm_scale_3__hOII((this), jr_aget((l_images), (l_index)), (l_width), (l_height)))
@@ -129,13 +129,16 @@ FUNCTION ImageJ2MEScaleUtil__m_scale_3__pOII__xImage_int_int&& (this AS _INTEGER
     l_width = p_width
     l_height = p_height
         l_originalPlayNImage = 0
-        IF (jm_isMutable_0((l_image)) <> 0) THEN
+        IF ((jm_isMutable_0((l_image)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_originalHTMLImage = l_image
             l_originalPlayNImage = jm_getImage_0((l_originalHTMLImage))
             IF (jexc <> 0) THEN
                 ImageJ2MEScaleUtil__m_scale_3__pOII__xImage_int_int = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ImageJ2MEScaleUtil__m_scale_3__pOII__xImage_int_int = 0
+            EXIT FUNCTION
         ELSE
             l_originalHTMLImage = l_image
             l_originalPlayNImage = jm_getImage_0((l_originalHTMLImage))

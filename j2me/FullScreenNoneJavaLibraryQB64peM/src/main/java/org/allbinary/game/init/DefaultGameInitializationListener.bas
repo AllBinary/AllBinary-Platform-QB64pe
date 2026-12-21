@@ -112,7 +112,7 @@ FUNCTION DefaultGameInitializationListener__m_onGameInitialized_1__pO__xGameInit
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            DO WHILE (jnot(jm_isHolderCreated_0(DefaultGameInitializationListener__uget_swtJOGLProcessor((this)))) <> 0)
+            DO WHILE ((jnot(jm_isHolderCreated_0(DefaultGameInitializationListener__uget_swtJOGLProcessor((this)))) <> 0) _ANDALSO (jexc = 0))
                 jdis = jm_putF_3__hSOS(DefaultGameInitializationListener__uget_logUtil((this)), jgetf_UPDATE((l_commonStrings)), (this), (l_ON_GAME_INITIALIZED))
                 IF (jexc <> 0) THEN
                     EXIT DO

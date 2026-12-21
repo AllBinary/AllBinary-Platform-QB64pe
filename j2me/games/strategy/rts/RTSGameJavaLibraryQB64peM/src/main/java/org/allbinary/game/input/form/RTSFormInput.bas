@@ -65,7 +65,7 @@ FUNCTION RTSFormInput__init_1&& (this AS _INTEGER64, p_groupInterfaceArray AS _I
     DIM l_groupInterfaceArray AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N84411 AS _INTEGER64
+    DIM jfirst_N84724 AS _INTEGER64
     l_groupInterfaceArray = p_groupInterfaceArray
     jdis = Object__init_0((this))
     IF (jexc <> 0) THEN
@@ -74,14 +74,18 @@ FUNCTION RTSFormInput__init_1&& (this AS _INTEGER64, p_groupInterfaceArray AS _I
     END IF
     jdis = RTSFormInput__initFields((this))
         l_size = jr_alen(RTSFormInput__uget_newUnconstructedRTSLayerInterfaceArray((this)))
+        IF (jexc <> 0) THEN
+            RTSFormInput__init_1 = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = 0
-            jfirst_N84411 = -1
+            jfirst_N84724 = -1
             DO
-                IF (NOT jfirst_N84411) THEN
+                IF (NOT jfirst_N84724) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N84411 = 0
+                jfirst_N84724 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF

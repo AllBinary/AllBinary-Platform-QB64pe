@@ -142,6 +142,10 @@ FUNCTION ImageUtil__m_createBufferedImageForResize_3__pAIZ__xBufferedImageA_int_
     l_percent = p_percent
     l_scale = p_scale
         l_size = jr_alen((l_bufferedImageArray))
+        IF (jexc <> 0) THEN
+            ImageUtil__m_createBufferedImageForResize_3__pAIZ__xBufferedImageA_int_boolean = 0
+            EXIT FUNCTION
+        END IF
         l_scaledBufferedImageArray = jr_newArray((l_size))
         IF (jexc <> 0) THEN
             ImageUtil__m_createBufferedImageForResize_3__pAIZ__xBufferedImageA_int_boolean = 0
@@ -200,6 +204,10 @@ FUNCTION ImageUtil__m_createBufferedImage2_3__pADZ__xBufferedImageA_float_boolea
     l_percent = p_percent
     l_scale = p_scale
         l_size = jr_alen((l_bufferedImageArray))
+        IF (jexc <> 0) THEN
+            ImageUtil__m_createBufferedImage2_3__pADZ__xBufferedImageA_float_boolean = 0
+            EXIT FUNCTION
+        END IF
         l_scaledBufferedImageArray = jr_newArray((l_size))
         IF (jexc <> 0) THEN
             ImageUtil__m_createBufferedImage2_3__pADZ__xBufferedImageA_float_boolean = 0
@@ -257,6 +265,10 @@ FUNCTION ImageUtil__m_createBufferedImage3_4__pAIIZ__xBufferedImageA_int_int_boo
     l_height = p_height
     l_scale = p_scale
         l_size = jr_alen((l_bufferedImageArray))
+        IF (jexc <> 0) THEN
+            ImageUtil__m_createBufferedImage3_4__pAIIZ__xBufferedImageA_int_int_boolean = 0
+            EXIT FUNCTION
+        END IF
         l_scaledBufferedImageArray = jr_newArray((l_size))
         IF (jexc <> 0) THEN
             ImageUtil__m_createBufferedImage3_4__pAIIZ__xBufferedImageA_int_int_boolean = 0
@@ -350,7 +362,15 @@ FUNCTION ImageUtil__m_createBufferedImageAllowTranslate_5__pOIIZZ__xBufferedImag
         l_d_newWidth = jl2d((l_newWidth))
         l_d_newHeight = jl2d((l_newHeight))
         l_widthRatio = jd((jf((l_d_newWidth)) / jf((l_width))))
+        IF (jexc <> 0) THEN
+            ImageUtil__m_createBufferedImageAllowTranslate_5__pOIIZZ__xBufferedImage_int_int_boolean_boolean = 0
+            EXIT FUNCTION
+        END IF
         l_heightRatio = jd((jf((l_d_newHeight)) / jf((l_height))))
+        IF (jexc <> 0) THEN
+            ImageUtil__m_createBufferedImageAllowTranslate_5__pOIIZZ__xBufferedImage_int_int_boolean_boolean = 0
+            EXIT FUNCTION
+        END IF
         l_ratioX = jd(1.0#)
         l_ratioY = jd(1.0#)
         IF (l_scale <> 0) THEN
@@ -425,7 +445,15 @@ FUNCTION ImageUtil__m_createBufferedImageWithLargerCanvas_3__pOII__xBufferedImag
         l_d_newWidth = jl2d((l_newWidth))
         l_d_newHeight = jl2d((l_newHeight))
         l_widthRatio = jd((jf((l_d_newWidth)) / jf((l_width))))
+        IF (jexc <> 0) THEN
+            ImageUtil__m_createBufferedImageWithLargerCanvas_3__pOII__xBufferedImage_int_int = 0
+            EXIT FUNCTION
+        END IF
         l_heightRatio = jd((jf((l_d_newHeight)) / jf((l_height))))
+        IF (jexc <> 0) THEN
+            ImageUtil__m_createBufferedImageWithLargerCanvas_3__pOII__xBufferedImage_int_int = 0
+            EXIT FUNCTION
+        END IF
         l_dx2 = jr_d2i((jd((jf(jl2d((l_newWidth))) - jf((l_width))))))
         l_dy2 = jr_d2i((jd((jf(jl2d((l_newHeight))) - jf((l_height))))))
         l_dx = jidiv((l_dx2), 2)
@@ -492,13 +520,16 @@ FUNCTION ImageUtil__m_getBufferedImage_1__pO__xImage&& (this AS _INTEGER64, p_im
     DIM l_j2seImage AS _INTEGER64
     l_image = p_image
         l_bufferedImage = 0
-        IF (jm_isMutable_0((l_image)) <> 0) THEN
+        IF ((jm_isMutable_0((l_image)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_j2seImage = l_image
             l_bufferedImage = jm_getImage_0((l_j2seImage))
             IF (jexc <> 0) THEN
                 ImageUtil__m_getBufferedImage_1__pO__xImage = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ImageUtil__m_getBufferedImage_1__pO__xImage = 0
+            EXIT FUNCTION
         ELSE
             l_j2seImage = l_image
             l_bufferedImage = jm_getImage_0((l_j2seImage))

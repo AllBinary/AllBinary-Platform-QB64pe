@@ -100,29 +100,37 @@ FUNCTION CategoryAbstractFactory__m_getInstance_1__pS&& (this AS _INTEGER64, p_c
     DIM l_e AS _INTEGER64
     l_categoryName = p_categoryName
         DO
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(CategoryAbstractFactory__uget_logUtil((this)), jgetf_START(CategoryAbstractFactory__uget_commonStrings((this))), (this), jr_str("getInstance(String)"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_categoryPropertiesFactoryInterface = CategoryPropertiesFactory__new_1((l_categoryName))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             CategoryAbstractFactory__m_getInstance_1__pS = Category__new_1((l_categoryPropertiesFactoryInterface))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(CategoryAbstractFactory__uget_logUtil((this)), jgetf_EXCEPTION(CategoryAbstractFactory__uget_commonStrings((this))), (this), jr_str("getInstance(String, int)"), (l_e))
                 IF (jexc <> 0) THEN
                     CategoryAbstractFactory__m_getInstance_1__pS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                CategoryAbstractFactory__m_getInstance_1__pS = 0
+                EXIT FUNCTION
             END IF
             CategoryAbstractFactory__m_getInstance_1__pS = 0
             EXIT FUNCTION
@@ -144,29 +152,37 @@ FUNCTION CategoryAbstractFactory__m_getInstance_3__pOOS__xCategoryInterface_Cate
     l_parentCategoryInterface = p_parentCategoryInterface
     l_categoryName = p_categoryName
         DO
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(CategoryAbstractFactory__uget_logUtil((this)), jgetf_START(CategoryAbstractFactory__uget_commonStrings((this))), (this), jr_str("getInstance(CategoryInterface, CategoryInterface, String)"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_categoryPropertiesFactoryInterface = CategoryPropertiesFactory__new_1((l_categoryName))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             CategoryAbstractFactory__m_getInstance_3__pOOS__xCategoryInterface_CategoryInterface_String = Category__new_3((l_rootCategoryInterface), (l_parentCategoryInterface), (l_categoryPropertiesFactoryInterface))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(CategoryAbstractFactory__uget_logUtil((this)), jgetf_EXCEPTION(CategoryAbstractFactory__uget_commonStrings((this))), (this), jr_str("getInstance(CategoryInterface, CategoryInterface , String, int)"), (l_e))
                 IF (jexc <> 0) THEN
                     CategoryAbstractFactory__m_getInstance_3__pOOS__xCategoryInterface_CategoryInterface_String = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                CategoryAbstractFactory__m_getInstance_3__pOOS__xCategoryInterface_CategoryInterface_String = 0
+                EXIT FUNCTION
             END IF
             CategoryAbstractFactory__m_getInstance_3__pOOS__xCategoryInterface_CategoryInterface_String = 0
             EXIT FUNCTION
@@ -184,29 +200,37 @@ FUNCTION CategoryAbstractFactory__m_getInstance_1__pO__xNode&& (this AS _INTEGER
     DIM l_e AS _INTEGER64
     l_node = p_node
         DO
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(CategoryAbstractFactory__uget_logUtil((this)), jgetf_START(CategoryAbstractFactory__uget_commonStrings((this))), (this), jr_str("getInstance(Node)"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            l_categoryPropertiesFactoryInterface = CategoryPropertiesFactory__new_1((l_node))
+            l_categoryPropertiesFactoryInterface = CategoryPropertiesFactory__new_b_1((l_node))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             CategoryAbstractFactory__m_getInstance_1__pO__xNode = Category__new_1((l_categoryPropertiesFactoryInterface))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(CategoryAbstractFactory__uget_logUtil((this)), jgetf_EXCEPTION(CategoryAbstractFactory__uget_commonStrings((this))), (this), jr_str("getInstance(Node, int)"), (l_e))
                 IF (jexc <> 0) THEN
                     CategoryAbstractFactory__m_getInstance_1__pO__xNode = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                CategoryAbstractFactory__m_getInstance_1__pO__xNode = 0
+                EXIT FUNCTION
             END IF
             CategoryAbstractFactory__m_getInstance_1__pO__xNode = 0
             EXIT FUNCTION
@@ -228,29 +252,37 @@ FUNCTION CategoryAbstractFactory__m_getInstance_3__pOOO__xCategoryInterface_Cate
     l_parentCategoryInterface = p_parentCategoryInterface
     l_node = p_node
         DO
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(CategoryAbstractFactory__uget_logUtil((this)), jgetf_START(CategoryAbstractFactory__uget_commonStrings((this))), (this), jr_str("getInstance(CategoryInterface, CategoryInterface, Node)"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            l_categoryPropertiesFactoryInterface = CategoryPropertiesFactory__new_1((l_node))
+            l_categoryPropertiesFactoryInterface = CategoryPropertiesFactory__new_b_1((l_node))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             CategoryAbstractFactory__m_getInstance_3__pOOO__xCategoryInterface_CategoryInterface_Node = Category__new_3((l_rootCategoryInterface), (l_parentCategoryInterface), (l_categoryPropertiesFactoryInterface))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(CategoryAbstractFactory__uget_logUtil((this)), jgetf_EXCEPTION(CategoryAbstractFactory__uget_commonStrings((this))), (this), jr_str("getInstance(CategoryInterface, CategoryInterface, Node, int)"), (l_e))
                 IF (jexc <> 0) THEN
                     CategoryAbstractFactory__m_getInstance_3__pOOO__xCategoryInterface_CategoryInterface_Node = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                CategoryAbstractFactory__m_getInstance_3__pOOO__xCategoryInterface_CategoryInterface_Node = 0
+                EXIT FUNCTION
             END IF
             CategoryAbstractFactory__m_getInstance_3__pOOO__xCategoryInterface_CategoryInterface_Node = 0
             EXIT FUNCTION
@@ -272,29 +304,37 @@ FUNCTION CategoryAbstractFactory__m_getInstance_3__pOOO__xCategoryInterface_Cate
     l_parentCategoryInterface = p_parentCategoryInterface
     l_categoryPropertiesHashMap = p_categoryPropertiesHashMap
         DO
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(CategoryAbstractFactory__uget_logUtil((this)), jgetf_START(CategoryAbstractFactory__uget_commonStrings((this))), (this), jr_str("getInstance(CategoryInterface, CategoryInterface, HashMap)"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            l_categoryPropertiesFactoryInterface = CategoryPropertiesFactory__new_1((l_categoryPropertiesHashMap))
+            l_categoryPropertiesFactoryInterface = CategoryPropertiesFactory__new_c_1((l_categoryPropertiesHashMap))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             CategoryAbstractFactory__m_getInstance_3__pOOO__xCategoryInterface_CategoryInterface_HashMap = Category__new_3((l_rootCategoryInterface), (l_parentCategoryInterface), (l_categoryPropertiesFactoryInterface))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_CATEGORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_CATEGORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(CategoryAbstractFactory__uget_logUtil((this)), jgetf_EXCEPTION(CategoryAbstractFactory__uget_commonStrings((this))), (this), jr_str("getInstance(CategoryInterface, CategoryInterface, HashMap)"), (l_e))
                 IF (jexc <> 0) THEN
                     CategoryAbstractFactory__m_getInstance_3__pOOO__xCategoryInterface_CategoryInterface_HashMap = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                CategoryAbstractFactory__m_getInstance_3__pOOO__xCategoryInterface_CategoryInterface_HashMap = 0
+                EXIT FUNCTION
             END IF
             CategoryAbstractFactory__m_getInstance_3__pOOO__xCategoryInterface_CategoryInterface_HashMap = 0
             EXIT FUNCTION

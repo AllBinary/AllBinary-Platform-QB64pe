@@ -114,11 +114,13 @@ FUNCTION BasicGraphicsPipeline__m_translate_2__pII&& (this AS _INTEGER64, p_x AS
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_getX_0((l_secondPoint)) <> 1000) THEN
-                jdis = jm_add_1__hU((l_newBasicArrayList), jm_createXY_2__hII((l_pointFactory), ji((jm_getX_0((l_secondPoint)) + l_x)), ji((jm_getY_0((l_secondPoint)) + l_y))))
+            IF ((jm_getX_0((l_secondPoint)) <> 1000) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_add_1__hU__xGPoint((l_newBasicArrayList), jm_createXY_2__hII((l_pointFactory), ji((jm_getX_0((l_secondPoint)) + l_x)), ji((jm_getY_0((l_secondPoint)) + l_y))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 jdis = jm_add_1__hO__xGPoint((l_newBasicArrayList), (l_secondPoint))
                 IF (jexc <> 0) THEN
@@ -197,7 +199,7 @@ FUNCTION BasicGraphicsPipeline__m_rotate_1__pI&& (this AS _INTEGER64, p_angle AS
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_getX_0((l_secondPoint)) <> 1000) THEN
+            IF ((jm_getX_0((l_secondPoint)) <> 1000) _ANDALSO (jexc = 0)) THEN
                 l_sin = jm_sin_1__hI(BasicGraphicsPipeline__uget_noDecimalTrigTable((this)), (l_angle))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -226,6 +228,8 @@ FUNCTION BasicGraphicsPipeline__m_rotate_1__pI&& (this AS _INTEGER64, p_angle AS
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 jdis = jm_add_1__hO__xGPoint((l_newBasicArrayList), (l_secondPoint))
                 IF (jexc <> 0) THEN
@@ -287,13 +291,15 @@ FUNCTION BasicGraphicsPipeline__m_mirror_1__pI&& (this AS _INTEGER64, p_width AS
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_getX_0((l_secondPoint)) <> 1000) THEN
+            IF ((jm_getX_0((l_secondPoint)) <> 1000) _ANDALSO (jexc = 0)) THEN
                 l_newX = 0
-                IF (jm_getX_0((l_secondPoint)) > l_halfWidth) THEN
+                IF ((jm_getX_0((l_secondPoint)) > l_halfWidth) _ANDALSO (jexc = 0)) THEN
                     l_newX = ji((l_halfWidth - (ji((jm_getX_0((l_secondPoint)) - l_halfWidth)))))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 ELSE
                     l_newX = ji((l_halfWidth + (ji((l_halfWidth - jm_getX_0((l_secondPoint)))))))
                     IF (jexc <> 0) THEN
@@ -308,6 +314,8 @@ FUNCTION BasicGraphicsPipeline__m_mirror_1__pI&& (this AS _INTEGER64, p_width AS
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 jdis = jm_add_1__hO__xGPoint((l_newBasicArrayList), (l_secondPoint))
                 IF (jexc <> 0) THEN

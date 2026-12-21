@@ -157,7 +157,7 @@ FUNCTION AllBinaryMediaManager__s_shutdown_1__pO&& (p_soundsFactoryInterface AS 
     DIM l_player2 AS _INTEGER64
     DIM l_androidMediaPlayerWrapper AS _INTEGER64
     DIM l_i AS _INTEGER64
-    DIM jfirst_N76318 AS _INTEGER64
+    DIM jfirst_N76389 AS _INTEGER64
     jdis = AllBinaryMediaManager__clinit
     l_soundsFactoryInterface = p_soundsFactoryInterface
         l_logUtil = LogUtil__s_getInstance_0
@@ -175,7 +175,7 @@ FUNCTION AllBinaryMediaManager__s_shutdown_1__pO&& (p_soundsFactoryInterface AS 
             AllBinaryMediaManager__s_shutdown_1__pO = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isInitialized_0((l_soundsFactoryInterface)) <> 0) THEN
+        IF ((jm_isInitialized_0((l_soundsFactoryInterface)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_stopAll_0(Sounds__new_1((l_soundsFactoryInterface)))
             IF (jexc <> 0) THEN
                 AllBinaryMediaManager__s_shutdown_1__pO = 0
@@ -191,16 +191,16 @@ FUNCTION AllBinaryMediaManager__s_shutdown_1__pO&& (p_soundsFactoryInterface AS 
             l_androidMediaPlayerWrapper = 0
             
                 l_i = 0
-                jfirst_N76318 = -1
+                jfirst_N76389 = -1
                 DO
-                    IF (NOT jfirst_N76318) THEN
+                    IF (NOT jfirst_N76389) THEN
                         l_i = ji((l_i + 1))
                     END IF
-                    jfirst_N76318 = 0
-                    IF (NOT (l_i < jr_alen((l_soundInterfaceArray)))) THEN
+                    jfirst_N76389 = 0
+                    IF ((jexc <> 0) _ORELSE (NOT (l_i < jr_alen((l_soundInterfaceArray))) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
-                IF (jr_aget((l_soundInterfaceArray), (l_i)) <> 0) THEN
+                IF ((jr_aget((l_soundInterfaceArray), (l_i)) <> 0) _ANDALSO (jexc = 0)) THEN
                     l_player = jm_getPlayerP_0(jr_aget((l_soundInterfaceArray), (l_i)))
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -212,7 +212,7 @@ FUNCTION AllBinaryMediaManager__s_shutdown_1__pO&& (p_soundsFactoryInterface AS 
                         END IF
                         IF jisa(jclass((l_player2)), (jcid_AndroidMediaPlayerWrapper)) THEN
                             l_androidMediaPlayerWrapper = l_player2
-                            jdis = jm_waitForMediaPlayer_1__hU(MediaPlayerUtil__s_getInstance_0, jm_getMediaPlayer_0((l_androidMediaPlayerWrapper)))
+                            jdis = jm_waitForMediaPlayer_1__hU__xMediaPlayer(MediaPlayerUtil__s_getInstance_0, jm_getMediaPlayer_0((l_androidMediaPlayerWrapper)))
                             IF (jexc <> 0) THEN
                                 EXIT DO
                             END IF
@@ -223,6 +223,8 @@ FUNCTION AllBinaryMediaManager__s_shutdown_1__pO&& (p_soundsFactoryInterface AS 
                             END IF
                         END IF
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
@@ -245,6 +247,9 @@ FUNCTION AllBinaryMediaManager__s_shutdown_1__pO&& (p_soundsFactoryInterface AS 
                 EXIT FUNCTION
             END IF
             jdis = AllBinaryMediaManager__sset_mostUsedTotal(0)
+        ELSEIF (jexc <> 0) THEN
+            AllBinaryMediaManager__s_shutdown_1__pO = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_putF_3__hSSS((l_logUtil), jgetf_START((l_commonString)), AllBinaryMediaManager__sget_THIS, jr_str("shutdown"))
         IF (jexc <> 0) THEN
@@ -266,9 +271,12 @@ FUNCTION AllBinaryMediaManager__s_createPlayer_1__pS&& (p_resource AS _INTEGER64
             AllBinaryMediaManager__s_createPlayer_1__pS = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isFeature_1__hU(Features__s_getInstance_0, jgetf_SOUND(GameFeatureFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_isFeature_1__hU(Features__s_getInstance_0, jgetf_SOUND(GameFeatureFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             DO
                 AllBinaryMediaManager__s_createPlayer_1__pS = AndroidMediaPlayerWrapper__new_1((l_resource))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
                 EXIT FUNCTION
                 EXIT DO
             LOOP
@@ -287,6 +295,9 @@ FUNCTION AllBinaryMediaManager__s_createPlayer_1__pS&& (p_resource AS _INTEGER64
                 AllBinaryMediaManager__s_createPlayer_1__pS = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            AllBinaryMediaManager__s_createPlayer_1__pS = 0
+            EXIT FUNCTION
         ELSE
             AllBinaryMediaManager__s_createPlayer_1__pS = NoPlayer__sget_NO_PLAYER
             EXIT FUNCTION

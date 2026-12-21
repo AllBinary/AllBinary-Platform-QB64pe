@@ -98,7 +98,7 @@ FUNCTION TaxFactory__m_getInstance_2__pOO__xAbeClientInformationInterface_StoreF
     DIM l_document AS _INTEGER64
     DIM l_taxNameNodeList AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N74206 AS _INTEGER64
+    DIM jfirst_N74322 AS _INTEGER64
     DIM l_node AS _INTEGER64
     DIM l_nodeList AS _INTEGER64
     DIM l_classNameNode AS _INTEGER64
@@ -177,13 +177,13 @@ FUNCTION TaxFactory__m_getInstance_2__pOO__xAbeClientInformationInterface_StoreF
         END IF
         
             l_index = 0
-            jfirst_N74206 = -1
+            jfirst_N74322 = -1
             DO
-                IF (NOT jfirst_N74206) THEN
+                IF (NOT jfirst_N74322) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N74206 = 0
-                IF (NOT (l_index < jm_getLength_0((l_taxNameNodeList)))) THEN
+                jfirst_N74322 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (l_index < jm_getLength_0((l_taxNameNodeList))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_node = jm_item_1__hI((l_taxNameNodeList), (l_index))
@@ -207,19 +207,23 @@ FUNCTION TaxFactory__m_getInstance_2__pOO__xAbeClientInformationInterface_StoreF
                     TaxFactory__m_getInstance_2__pOO__xAbeClientInformationInterface_StoreFrontInterface = jm_getInstance_2__hOS__xAbeClientInformationInterface_String(AbeFactory__s_getInstance_0, (l_abeClientInformation), (l_className))
                     EXIT FUNCTION
                 ELSE
-                    IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAX(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                    IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAX(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                         jdis = jm_putF_3__hSOS(TaxFactory__uget_logUtil((this)), jr_str("Class Node Null"), (this), jgetf_GET_INSTANCE(TaxFactory__uget_commonStrings((this))))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     END IF
                 END IF
             ELSE
-                IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAX(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAX(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_putF_3__hSOS(TaxFactory__uget_logUtil((this)), jr_str("Tax Name Node Node Children"), (this), jgetf_GET_INSTANCE(TaxFactory__uget_commonStrings((this))))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
             END IF
             LOOP

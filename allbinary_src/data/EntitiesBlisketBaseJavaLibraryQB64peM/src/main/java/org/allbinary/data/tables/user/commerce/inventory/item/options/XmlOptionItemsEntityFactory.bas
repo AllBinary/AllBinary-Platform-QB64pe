@@ -83,6 +83,9 @@ FUNCTION XmlOptionItemsEntityFactory__m_getXmlOptionItemsEntityInstance_0&& (thi
     DIM l_commonStrings AS _INTEGER64
         DO
             XmlOptionItemsEntityFactory__m_getXmlOptionItemsEntityInstance_0 = XmlOptionItemsEntity__new_0
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -94,12 +97,15 @@ FUNCTION XmlOptionItemsEntityFactory__m_getXmlOptionItemsEntityInstance_0&& (thi
                 XmlOptionItemsEntityFactory__m_getXmlOptionItemsEntityInstance_0 = 0
                 EXIT FUNCTION
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(XmlOptionItemsEntityFactory__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_GET_INSTANCE((l_commonStrings)), (l_e))
                 IF (jexc <> 0) THEN
                     XmlOptionItemsEntityFactory__m_getXmlOptionItemsEntityInstance_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                XmlOptionItemsEntityFactory__m_getXmlOptionItemsEntityInstance_0 = 0
+                EXIT FUNCTION
             END IF
             XmlOptionItemsEntityFactory__m_getXmlOptionItemsEntityInstance_0 = 0
             EXIT FUNCTION

@@ -78,19 +78,25 @@ FUNCTION NumberOnOwnGroupSequenceAI__m_processAI_1__pO__xAllBinaryLayerManager&&
             NumberOnOwnGroupSequenceAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
-        IF (jr_alen(NumberOnOwnGroupSequenceAI__uget_numberOnSameTeam((this))) > l_index) THEN
+        IF ((jr_alen(NumberOnOwnGroupSequenceAI__uget_numberOnSameTeam((this))) > l_index) _ANDALSO (jexc = 0)) THEN
             l_size = jm_getGroupSizeFromInterface_1__hO__xAllBinaryLayer(GroupLayerManagerListener__s_getInstance_0, (l_layerInterface))
             IF (jexc <> 0) THEN
                 NumberOnOwnGroupSequenceAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
                 EXIT FUNCTION
             END IF
-            IF (jm_intValue_0(jr_aget(NumberOnOwnGroupSequenceAI__uget_numberOnSameTeam((this)), (l_index))) > l_size) THEN
+            IF ((jm_intValue_0(jr_aget(NumberOnOwnGroupSequenceAI__uget_numberOnSameTeam((this)), (l_index))) > l_size) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_next_0((this))
                 IF (jexc <> 0) THEN
                     NumberOnOwnGroupSequenceAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                NumberOnOwnGroupSequenceAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
+                EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            NumberOnOwnGroupSequenceAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
+            EXIT FUNCTION
         END IF
         jdis = SequenceAI__m_processAI_1__hO__xAllBinaryLayerManager((this), (l_allBinaryLayerManager))
         IF (jexc <> 0) THEN

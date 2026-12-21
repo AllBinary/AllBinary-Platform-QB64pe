@@ -65,8 +65,11 @@ FUNCTION CollidableDestroyableDamageableBehavior__m_isCollision_2__pOO__xCollida
     DIM l_collisionLayer AS _INTEGER64
     l_ownerLayer = p_ownerLayer
     l_collisionLayer = p_collisionLayer
-        IF (jr_aget(jm_getGroupInterface_0((l_ownerLayer)), 0) <> jr_aget(jm_getGroupInterface_0((l_collisionLayer)), 0)) THEN
+        IF ((jr_aget(jm_getGroupInterface_0((l_ownerLayer)), 0) <> jr_aget(jm_getGroupInterface_0((l_collisionLayer)), 0)) _ANDALSO (jexc = 0)) THEN
             CollidableDestroyableDamageableBehavior__m_isCollision_2__pOO__xCollidableCompositeLayer_CollidableCompositeLayer = CollidableBaseBehavior__m_isCollision_2__hOO__xCollidableCompositeLayer_CollidableCompositeLayer((this), (l_ownerLayer), (l_collisionLayer))
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            CollidableDestroyableDamageableBehavior__m_isCollision_2__pOO__xCollidableCompositeLayer_CollidableCompositeLayer = 0
             EXIT FUNCTION
         END IF
         CollidableDestroyableDamageableBehavior__m_isCollision_2__pOO__xCollidableCompositeLayer_CollidableCompositeLayer = 0

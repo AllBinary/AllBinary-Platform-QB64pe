@@ -107,7 +107,7 @@ FUNCTION ShippingMethodsFactory__init_2&& (this AS _INTEGER64, p_abeClientInform
     DIM l_data AS _INTEGER64
     DIM l_nodeList AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N73852 AS _INTEGER64
+    DIM jfirst_N73968 AS _INTEGER64
     DIM l_node AS _INTEGER64
     DIM l_shippingMethodNodeChildren AS _INTEGER64
     DIM l_shippingMethodNameNode AS _INTEGER64
@@ -186,13 +186,13 @@ FUNCTION ShippingMethodsFactory__init_2&& (this AS _INTEGER64, p_abeClientInform
         END IF
         
             l_index = 0
-            jfirst_N73852 = -1
+            jfirst_N73968 = -1
             DO
-                IF (NOT jfirst_N73852) THEN
+                IF (NOT jfirst_N73968) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N73852 = 0
-                IF (NOT (l_index < jm_getLength_0((l_nodeList)))) THEN
+                jfirst_N73968 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (l_index < jm_getLength_0((l_nodeList))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_node = jm_item_1__hI((l_nodeList), (l_index))
@@ -231,15 +231,17 @@ FUNCTION ShippingMethodsFactory__init_2&& (this AS _INTEGER64, p_abeClientInform
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF ((l_defaultShippingMethodNameNodeValue <> 0) _ANDALSO (jm_compareTo_1__hS((l_defaultShippingMethodNameNodeValue), ShippingMethodData__sget_DEFAULT) = 0)) THEN
+            IF (((l_defaultShippingMethodNameNodeValue <> 0) _ANDALSO (jm_compareTo_1__hS((l_defaultShippingMethodNameNodeValue), ShippingMethodData__sget_DEFAULT) = 0)) _ANDALSO (jexc = 0)) THEN
                 jdis = ShippingMethodsFactory__uset_defaultShippingMethodInterface((this), (l_shippingMethodInterface))
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
             ShippingMethodsFactory__init_2 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_size_0(ShippingMethodsFactory__uget_shippingVector((this))) < 1) THEN
+        IF ((jm_size_0(ShippingMethodsFactory__uget_shippingVector((this))) < 1) _ANDALSO (jexc = 0)) THEN
             jdis = ShippingMethodsFactory__uset_defaultShippingMethodInterface((this), BasicWeightShippingModuleView__new_0)
             IF (jexc <> 0) THEN
                 ShippingMethodsFactory__init_2 = 0
@@ -255,6 +257,9 @@ FUNCTION ShippingMethodsFactory__init_2&& (this AS _INTEGER64, p_abeClientInform
                 ShippingMethodsFactory__init_2 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ShippingMethodsFactory__init_2 = 0
+            EXIT FUNCTION
         END IF
     ShippingMethodsFactory__init_2 = 0
     EXIT FUNCTION

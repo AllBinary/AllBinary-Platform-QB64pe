@@ -61,12 +61,15 @@ END FUNCTION
 FUNCTION BasicGenerator__m_process_1__pS&& (this AS _INTEGER64, p_input AS _INTEGER64)
     DIM l_input AS _INTEGER64
     l_input = p_input
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(BasicGenerator__uget_logUtil((this)), jr_str("Processing"), (this), jgetf_PROCESS(BasicGenerator__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
                 BasicGenerator__m_process_1__pS = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            BasicGenerator__m_process_1__pS = 0
+            EXIT FUNCTION
         END IF
         BasicGenerator__m_process_1__pS = l_input
         EXIT FUNCTION

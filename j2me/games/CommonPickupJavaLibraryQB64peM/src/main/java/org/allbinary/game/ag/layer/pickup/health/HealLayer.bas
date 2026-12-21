@@ -61,12 +61,15 @@ END FUNCTION
 FUNCTION HealLayer__m_visit_1__pO__xHealthInterface&& (this AS _INTEGER64, p_healthInterface AS _INTEGER64)
     DIM l_healthInterface AS _INTEGER64
     l_healthInterface = p_healthInterface
-        IF (jm_isAlive_0((l_healthInterface)) <> 0) THEN
+        IF ((jm_isAlive_0((l_healthInterface)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_healMax_0((l_healthInterface))
             IF (jexc <> 0) THEN
                 HealLayer__m_visit_1__pO__xHealthInterface = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            HealLayer__m_visit_1__pO__xHealthInterface = 0
+            EXIT FUNCTION
         ELSE
             jdis = jm_putF_3__hSOS(HealLayer__uget_logUtil((this)), jr_str("Heal attempt on dead: Does not currently occur"), (this), jr_str("visit"))
             IF (jexc <> 0) THEN

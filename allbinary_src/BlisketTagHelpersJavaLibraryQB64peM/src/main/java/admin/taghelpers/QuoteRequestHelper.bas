@@ -118,11 +118,13 @@ FUNCTION QuoteRequestHelper__m_insert_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             l_success = jr_str("New QuoteRequest Successfully added to the QuoteRequest Table")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(QuoteRequestHelper__uget_logUtil((this)), (l_success), (this), jr_str("add()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             QuoteRequestHelper__m_insert_0 = l_success
             EXIT FUNCTION
@@ -132,12 +134,15 @@ FUNCTION QuoteRequestHelper__m_insert_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to add QuoteRequest")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(QuoteRequestHelper__uget_logUtil((this)), jgetf_EXCEPTION(QuoteRequestHelper__uget_commonStrings((this))), (this), jr_str("add()"), (l_e))
                 IF (jexc <> 0) THEN
                     QuoteRequestHelper__m_insert_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                QuoteRequestHelper__m_insert_0 = 0
+                EXIT FUNCTION
             END IF
             QuoteRequestHelper__m_insert_0 = l_error
             EXIT FUNCTION
@@ -164,11 +169,13 @@ FUNCTION QuoteRequestHelper__m_update_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             l_success = jr_str("New QuoteRequest Successfully updated")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(QuoteRequestHelper__uget_logUtil((this)), (l_success), (this), jr_str("update()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             QuoteRequestHelper__m_update_0 = l_success
             EXIT FUNCTION
@@ -178,12 +185,15 @@ FUNCTION QuoteRequestHelper__m_update_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to update QuoteRequest")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(QuoteRequestHelper__uget_logUtil((this)), jgetf_EXCEPTION(QuoteRequestHelper__uget_commonStrings((this))), (this), jr_str("update()"), (l_e))
                 IF (jexc <> 0) THEN
                     QuoteRequestHelper__m_update_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                QuoteRequestHelper__m_update_0 = 0
+                EXIT FUNCTION
             END IF
             QuoteRequestHelper__m_update_0 = l_error
             EXIT FUNCTION

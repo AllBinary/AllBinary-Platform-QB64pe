@@ -84,11 +84,13 @@ FUNCTION PlayerQueue__m_add_1__pO__xSound&& (this AS _INTEGER64, p_sound AS _INT
     DIM l_e AS _INTEGER64
     l_sound = p_sound
         DO
-            IF (jnot(jm_contains_1__hO__xSound(PlayerQueue__uget_list((this)), (l_sound))) <> 0) THEN
+            IF ((jnot(jm_contains_1__hO__xSound(PlayerQueue__uget_list((this)), (l_sound))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_add_1__hO__xSound(PlayerQueue__uget_list((this)), (l_sound))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EXIT DO
         LOOP
@@ -120,8 +122,8 @@ FUNCTION PlayerQueue__m_process_0&& (this AS _INTEGER64)
         END IF
         DO
             l_played = 0
-            IF (jm_size_0(PlayerQueue__uget_list((this))) > 0) THEN
-                l_sound = jm_removeAt_1__hI(PlayerQueue__uget_list((this)), 0)
+            IF ((jm_size_0(PlayerQueue__uget_list((this))) > 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jasg(l_sound, jm_removeAt_1__hI(PlayerQueue__uget_list((this)), 0))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -131,7 +133,7 @@ FUNCTION PlayerQueue__m_process_0&& (this AS _INTEGER64)
                         EXIT DO
                     END IF
                 END IF
-                DO WHILE (jm_size_0(PlayerQueue__uget_list((this))) > PlayerQueue__uget_max((this)))
+                DO WHILE ((jm_size_0(PlayerQueue__uget_list((this))) > PlayerQueue__uget_max((this))) _ANDALSO (jexc = 0))
                     jdis = jm_removeAt_1__hI(PlayerQueue__uget_list((this)), 0)
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -141,6 +143,8 @@ FUNCTION PlayerQueue__m_process_0&& (this AS _INTEGER64)
                     EXIT DO
                 END IF
                 l_played = 1
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             PlayerQueue__m_process_0 = l_played
             EXIT FUNCTION

@@ -86,7 +86,7 @@ FUNCTION PolygonRasterizer__m_getPixelBuffer_6__pSAAAII__xString_intA_intA_intA_
                     l_i = ji((l_i + 1))
                 END IF
                 jfirst_N66157 = 0
-                IF (NOT (l_i < jr_alen((l_pixelBuffer)))) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_i < jr_alen((l_pixelBuffer))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jr_aset((l_pixelBuffer), (l_i), ji(&HFFFFFFFF&&))
@@ -191,17 +191,21 @@ FUNCTION PolygonRasterizer__m_fillPolygon_7__pAAIAIII__xintA_intA_int_intA_int_i
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jr_aget((l_y), (l_i)) < l_minY) THEN
+            IF ((jr_aget((l_y), (l_i)) < l_minY) _ANDALSO (jexc = 0)) THEN
                 l_minY = jr_aget((l_y), (l_i))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (jr_aget((l_y), (l_i)) > l_maxY) THEN
+            IF ((jr_aget((l_y), (l_i)) > l_maxY) _ANDALSO (jexc = 0)) THEN
                 l_maxY = jr_aget((l_y), (l_i))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
@@ -243,6 +247,9 @@ FUNCTION PolygonRasterizer__m_fillPolygon_7__pAAIAIII__xintA_intA_int_intA_int_i
                         EXIT DO
                     END IF
                 l_next = jirem((ji((l_i + 1))), (l_numPoints))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
                 l_x1 = jr_aget((l_x), (l_i))
                 l_y1 = jr_aget((l_y), (l_i))
                 IF (jexc <> 0) THEN
@@ -256,6 +263,9 @@ FUNCTION PolygonRasterizer__m_fillPolygon_7__pAAIAIII__xintA_intA_int_intA_int_i
                 IF ((((l_y1 < l_scanY) _ANDALSO (l_y2 >= l_scanY))) _ORELSE (((l_y2 < l_scanY) _ANDALSO (l_y1 >= l_scanY)))) THEN
                     IF (l_y2 <> l_y1) THEN
                         l_interX = ji((l_x1 + jidiv(ji(((ji((l_scanY - l_y1))) * (ji((l_x2 - l_x1))))), (ji((l_y2 - l_y1))))))
+                        IF (jexc <> 0) THEN
+                            EXIT DO
+                        END IF
                         jdis = jr_aset((l_scanlineX), jr_postinc(l_intersectCount), (l_interX))
                         IF (jexc <> 0) THEN
                             EXIT DO
@@ -288,7 +298,7 @@ FUNCTION PolygonRasterizer__m_fillPolygon_7__pAAIAIII__xintA_intA_int_intA_int_i
                         IF (NOT (l_j < l_intersectCount)) THEN
                             EXIT DO
                         END IF
-                    IF (jr_aget((l_scanlineX), (l_i)) > jr_aget((l_scanlineX), (l_j))) THEN
+                    IF ((jr_aget((l_scanlineX), (l_i)) > jr_aget((l_scanlineX), (l_j))) _ANDALSO (jexc = 0)) THEN
                         l_temp = jr_aget((l_scanlineX), (l_i))
                         IF (jexc <> 0) THEN
                             EXIT DO
@@ -301,6 +311,8 @@ FUNCTION PolygonRasterizer__m_fillPolygon_7__pAAIAIII__xintA_intA_int_intA_int_i
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     END IF
                     LOOP
                 IF (jexc <> 0) THEN

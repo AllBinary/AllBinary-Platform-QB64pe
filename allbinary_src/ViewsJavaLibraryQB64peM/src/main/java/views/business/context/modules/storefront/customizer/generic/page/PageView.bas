@@ -45,12 +45,15 @@ FUNCTION PageView__init_1&& (this AS _INTEGER64, p_transformInfoInterface AS _IN
             EXIT FUNCTION
         END IF
         jdis = PageView__initFields((this))
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(PageView__uget_logUtil((this)), jr_concat(jr_str("View Name: "), jm_getName_0((l_transformInfoInterface))), (this), jgetf_CONSTRUCTOR(PageView__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
                 PageView__init_1 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            PageView__init_1 = 0
+            EXIT FUNCTION
         END IF
     PageView__init_1 = 0
     EXIT FUNCTION
@@ -71,18 +74,24 @@ FUNCTION PageView__m_view_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
         DO
             PageView__m_view_0 = HttpStoreComponentView__m_view_0((this))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(PageView__uget_logUtil((this)), jgetf_EXCEPTION(PageView__uget_commonStrings((this))), (this), jr_str("view()"), (l_e))
                 IF (jexc <> 0) THEN
                     PageView__m_view_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                PageView__m_view_0 = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN

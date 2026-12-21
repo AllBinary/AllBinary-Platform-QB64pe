@@ -53,12 +53,15 @@ FUNCTION UserEmailConfigurationView__init_1&& (this AS _INTEGER64, p_node AS _IN
         EXIT FUNCTION
     END IF
     jdis = UserEmailConfigurationView__initFields((this))
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(UserEmailConfigurationView__uget_logUtil((this)), jgetf_CONSTRUCTOR(UserEmailConfigurationView__uget_commonStrings((this))), (this), jgetf_CONSTRUCTOR(UserEmailConfigurationView__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
                 UserEmailConfigurationView__init_1 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            UserEmailConfigurationView__init_1 = 0
+            EXIT FUNCTION
         END IF
         jdis = UserEmailConfigurationView__uset_userEmailConfigurationInterface((this), UserEmailConfiguration__new_0)
         IF (jexc <> 0) THEN
@@ -80,7 +83,7 @@ FUNCTION UserEmailConfigurationView__init_1&& (this AS _INTEGER64, p_node AS _IN
             UserEmailConfigurationView__init_1 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setUserEmailEventsConfigurationInterface_1__hU(UserEmailConfigurationView__uget_userEmailConfigurationInterface((this)), jm_getUserEmailEventsConfigurationInterface_0((l_userEmailEventsConfigurationView)))
+        jdis = jm_setUserEmailEventsConfigurationInterface_1__hU__xUserEmailEventsConfigurationInterface(UserEmailConfigurationView__uget_userEmailConfigurationInterface((this)), jm_getUserEmailEventsConfigurationInterface_0((l_userEmailEventsConfigurationView)))
         IF (jexc <> 0) THEN
             UserEmailConfigurationView__init_1 = 0
             EXIT FUNCTION
@@ -165,12 +168,12 @@ FUNCTION UserEmailConfigurationView__m_toXmlNode_1__pO__xDocument&& (this AS _IN
             UserEmailConfigurationView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        l_userEmailEventsConfigurationView = UserEmailEventsConfigurationView__new_1((l_userEmailEventsConfigurationInterface))
+        l_userEmailEventsConfigurationView = UserEmailEventsConfigurationView__new_b_1((l_userEmailEventsConfigurationInterface))
         IF (jexc <> 0) THEN
             UserEmailConfigurationView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO__xDocument((l_userEmailEventsConfigurationView), (l_document)))
+        jdis = jm_appendChild_1__hU__xNode((l_node), jm_toXmlNode_1__hO__xDocument((l_userEmailEventsConfigurationView), (l_document)))
         IF (jexc <> 0) THEN
             UserEmailConfigurationView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION

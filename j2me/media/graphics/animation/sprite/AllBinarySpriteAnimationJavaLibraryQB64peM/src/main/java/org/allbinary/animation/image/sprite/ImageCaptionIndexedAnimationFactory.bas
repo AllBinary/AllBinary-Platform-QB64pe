@@ -75,12 +75,15 @@ FUNCTION ImageCaptionIndexedAnimationFactory__init_11&& (this AS _INTEGER64, p_c
         EXIT FUNCTION
     END IF
     jdis = ImageCaptionIndexedAnimationFactory__initFields((this))
-        IF (l_animationBehaviorFactory = AnimationBehaviorFactory__s_getInstance_0) THEN
+        IF ((l_animationBehaviorFactory = AnimationBehaviorFactory__s_getInstance_0) _ANDALSO (jexc = 0)) THEN
             jdis = ForcedLogUtil__s_log_2__hSO(jr_str("Using default AnimationBehaviorFactory with IndexedAnimationFactory"), (this))
             IF (jexc <> 0) THEN
                 ImageCaptionIndexedAnimationFactory__init_11 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ImageCaptionIndexedAnimationFactory__init_11 = 0
+            EXIT FUNCTION
         END IF
         jdis = ImageCaptionIndexedAnimationFactory__uset_captionImage((this), (l_captionImage))
         jdis = ImageCaptionIndexedAnimationFactory__uset_spriteMovieImage((this), (l_spriteMovieImage))

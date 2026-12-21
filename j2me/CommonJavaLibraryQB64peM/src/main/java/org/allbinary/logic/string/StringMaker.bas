@@ -265,6 +265,10 @@ FUNCTION StringMaker__m_ensureCapacity_1__pI&& (this AS _INTEGER64, p_minSize AS
     DIM l_min AS _INTEGER64
     l_minSize = p_minSize
         l_oldCapacity = jr_alen(StringMaker__uget_charArray((this)))
+        IF (jexc <> 0) THEN
+            StringMaker__m_ensureCapacity_1__pI = 0
+            EXIT FUNCTION
+        END IF
         IF (l_minSize > l_oldCapacity) THEN
             l_newCapacity = ji((l_oldCapacity * 3))
             IF (l_newCapacity < l_minSize) THEN

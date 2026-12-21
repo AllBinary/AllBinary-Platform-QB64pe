@@ -72,13 +72,13 @@ FUNCTION DeleteCloud__m_delete_3__pSII&& (this AS _INTEGER64, p_prePath AS _INTE
     DIM l_end AS _INTEGER64
     DIM l_nextFile AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N70285 AS _INTEGER64
+    DIM jfirst_N70299 AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_prePath = p_prePath
     l_current = p_current
     l_total = p_total
         DO
-            IF (jm_isType_1__hS(AbIOSystem__s_getInstance_0, jr_str("com.vobject.appengine.java.io")) <> 0) THEN
+            IF ((jm_isType_1__hS(AbIOSystem__s_getInstance_0, jr_str("com.vobject.appengine.java.io")) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_stringBuffer = StringMaker__new_0
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -128,6 +128,9 @@ FUNCTION DeleteCloud__m_delete_3__pSII&& (this AS _INTEGER64, p_prePath AS _INTE
                     EXIT DO
                 END IF
                 l_portion = ji((jidiv((l_size), (l_total)) + 1))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
                 l_start = ji((l_portion * l_current))
                 l_end = ji((l_start + l_portion))
                 IF (l_end > l_size) THEN
@@ -156,25 +159,27 @@ FUNCTION DeleteCloud__m_delete_3__pSII&& (this AS _INTEGER64, p_prePath AS _INTE
                 l_nextFile = 0
                 
                     l_index = l_start
-                    jfirst_N70285 = -1
+                    jfirst_N70299 = -1
                     DO
-                        IF (NOT jfirst_N70285) THEN
+                        IF (NOT jfirst_N70299) THEN
                             l_index = ji((l_index + 1))
                         END IF
-                        jfirst_N70285 = 0
+                        jfirst_N70299 = 0
                         IF (NOT (l_index < l_end)) THEN
                             EXIT DO
                         END IF
-                    l_nextFile = jm_get_1__hI((l_fileBasicArrayList), (l_index))
+                    jdis = jasg(l_nextFile, jm_get_1__hI((l_fileBasicArrayList), (l_index)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
                     DO
-                        IF (jm_indexOf_1__hS(jm_getPath_0((l_nextFile)), jgetf_FILE(FileUploadData__s_getInstance_0)) < 0) THEN
+                        IF ((jm_indexOf_1__hS(jm_getPath_0((l_nextFile)), jgetf_FILE(FileUploadData__s_getInstance_0)) < 0) _ANDALSO (jexc = 0)) THEN
                             jdis = jm_delete_0((l_nextFile))
                             IF (jexc <> 0) THEN
                                 EXIT DO
                             END IF
+                        ELSEIF (jexc <> 0) THEN
+                            EXIT DO
                         END IF
                         EXIT DO
                     LOOP
@@ -193,6 +198,8 @@ FUNCTION DeleteCloud__m_delete_3__pSII&& (this AS _INTEGER64, p_prePath AS _INTE
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             DeleteCloud__m_delete_3__pSII = 1
             EXIT FUNCTION

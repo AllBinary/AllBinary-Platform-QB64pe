@@ -45,12 +45,15 @@ FUNCTION OverrideObjectConfigRootContextView__init_1&& (this AS _INTEGER64, p_tr
             EXIT FUNCTION
         END IF
         jdis = OverrideObjectConfigRootContextView__initFields((this))
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(OverrideObjectConfigRootContextView__uget_logUtil((this)), jr_concat(jr_str("View Name: "), jm_getName_0((l_transformInfoInterface))), (this), jr_str("OverrideObjectRootContextView()"))
             IF (jexc <> 0) THEN
                 OverrideObjectConfigRootContextView__init_1 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            OverrideObjectConfigRootContextView__init_1 = 0
+            EXIT FUNCTION
         END IF
     OverrideObjectConfigRootContextView__init_1 = 0
     EXIT FUNCTION
@@ -79,11 +82,13 @@ FUNCTION OverrideObjectConfigRootContextView__m_view_0&& (this AS _INTEGER64)
     DIM l_transformInfoObjectConfigInterface AS _INTEGER64
     DIM l_e AS _INTEGER64
         DO
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(OverrideObjectConfigRootContextView__uget_logUtil((this)), jr_concat(jr_str("View Name: "), jm_getName_0(jm_getTransformInfoInterface_0((this)))), (this), jr_str("view()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_rootTransformInfoInterface = TransformInfoHttp__new_1(jm_getTransformInfoInterface_0((this)))
             IF (jexc <> 0) THEN
@@ -105,16 +110,20 @@ FUNCTION OverrideObjectConfigRootContextView__m_view_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_indexOf_1__hS(jm_getName_0(jm_getTransformInfoInterface_0((this))), GeneratorTransformInfoData__sget_NAME) > 0) THEN
+            IF ((jm_indexOf_1__hS(jm_getName_0(jm_getTransformInfoInterface_0((this))), GeneratorTransformInfoData__sget_NAME) > 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_setName_1__hS((l_rootTransformInfoInterface), jr_concat((l_nameStart), GeneratorTransformInfoData__sget_NAME))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-            ELSEIF (jm_indexOf_1__hS(jm_getName_0(jm_getTransformInfoInterface_0((this))), RootTransformInfoData__sget_NAME) > 0) THEN
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
+            ELSEIF ((jm_indexOf_1__hS(jm_getName_0(jm_getTransformInfoInterface_0((this))), RootTransformInfoData__sget_NAME) > 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_setName_1__hS((l_rootTransformInfoInterface), jr_concat((l_nameStart), RootTransformInfoData__sget_NAME))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 jdis = jthrow(Exception__new_1(jr_str("Override Currently Not Supported")))
                 IF (jexc <> 0) THEN
@@ -125,11 +134,13 @@ FUNCTION OverrideObjectConfigRootContextView__m_view_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(OverrideObjectConfigRootContextView__uget_logUtil((this)), jr_concat(jr_str("Retrieved OverrideObjectConfig: "), XmlDocumentHelper__s_toString_1__hO__xDocument((l_overrideObjectConfigDocument))), (this), jr_str("view()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_transformFactory = TransformFactory__s_getInstance_0
             IF (jexc <> 0) THEN
@@ -152,25 +163,33 @@ FUNCTION OverrideObjectConfigRootContextView__m_view_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(OverrideObjectConfigRootContextView__uget_logUtil((this)), jr_concat(jr_str("Set OverrideObjectConfig: "), jm_toString_0(jm_getObjectConfigInterface_0(jm_getTransformInfoInterface_0((l_componentInterface))))), (this), jr_str("view()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             OverrideObjectConfigRootContextView__m_view_0 = jm_view_0((l_componentInterface))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(OverrideObjectConfigRootContextView__uget_logUtil((this)), jgetf_EXCEPTION(OverrideObjectConfigRootContextView__uget_commonStrings((this))), (this), jr_str("view()"), (l_e))
                 IF (jexc <> 0) THEN
                     OverrideObjectConfigRootContextView__m_view_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                OverrideObjectConfigRootContextView__m_view_0 = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN

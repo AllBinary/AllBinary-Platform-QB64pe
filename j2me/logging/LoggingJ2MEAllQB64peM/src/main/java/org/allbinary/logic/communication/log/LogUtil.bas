@@ -132,12 +132,15 @@ FUNCTION LogUtil__m_putF_3__pSOS__xString_Any_String&& (this AS _INTEGER64, p_sp
             LogUtil__m_putF_3__pSOS__xString_Any_String = 0
             EXIT FUNCTION
         END IF
-        IF (jr_classNameOf((l_anyType)) <> 0) THEN
+        IF ((jr_classNameOf((l_anyType)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_className = jr_newString1(jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_classNameOf((l_anyType))), jgetf_COLON(CommonSeps__s_getInstance_0)), Integer__s_toHexString_1__hI(jm_hashCode_1__hO__xAny(TsUtil__s_getInstance_0, (l_anyType))))))
             IF (jexc <> 0) THEN
                 LogUtil__m_putF_3__pSOS__xString_Any_String = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            LogUtil__m_putF_3__pSOS__xString_Any_String = 0
+            EXIT FUNCTION
         END IF
         l_message = jm_getS_3__hSSS(LogUtil__uget_logFormatUtil((this)), (l_className), (l_functionName), (l_specialMessage))
         IF (jexc <> 0) THEN
@@ -201,7 +204,7 @@ FUNCTION LogUtil__m_put_4__pSOSO__xString_Any_String_Any&& (this AS _INTEGER64, 
             LogUtil__m_put_4__pSOSO__xString_Any_String_Any = 0
             EXIT FUNCTION
         END IF
-        IF (jr_classNameOf((l_anyType)) <> 0) THEN
+        IF ((jr_classNameOf((l_anyType)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_hashCodeValue = jm_hashCode_1__hO__xAny(TsUtil__s_getInstance_0, (l_anyType))
             IF (jexc <> 0) THEN
                 LogUtil__m_put_4__pSOSO__xString_Any_String_Any = 0
@@ -217,6 +220,9 @@ FUNCTION LogUtil__m_put_4__pSOSO__xString_Any_String_Any&& (this AS _INTEGER64, 
                 LogUtil__m_put_4__pSOSO__xString_Any_String_Any = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            LogUtil__m_put_4__pSOSO__xString_Any_String_Any = 0
+            EXIT FUNCTION
         END IF
         l_message = jm_get_4__hSSSO__xString_String_String_Any(LogUtil__uget_logFormatUtil((this)), (l_className), (l_functionName), (l_specialMessage), (l_exception))
         IF (jexc <> 0) THEN

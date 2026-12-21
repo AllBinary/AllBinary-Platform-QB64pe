@@ -91,11 +91,13 @@ FUNCTION WorkFlowRequestHelper__m_delete_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(WorkFlowRequestHelper__uget_logUtil((this)), (l_success), (this), jr_str("delete()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             WorkFlowRequestHelper__m_delete_0 = l_success
             EXIT FUNCTION
@@ -109,11 +111,13 @@ FUNCTION WorkFlowRequestHelper__m_delete_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_put_4__hSOSU(WorkFlowRequestHelper__uget_logUtil((this)), jgetf_EXCEPTION(WorkFlowRequestHelper__uget_commonStrings((this))), (this), jr_str("delete()"), (l_e))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 jdis = jthrow(Exception__new_1((l_e)))
                 IF (jexc <> 0) THEN
@@ -125,12 +129,15 @@ FUNCTION WorkFlowRequestHelper__m_delete_0&& (this AS _INTEGER64)
                 l_e2 = jexc
                 jexc = 0
                 l_error = jr_str("Failed to get data from workflowinterface to set error string")
-                IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_put_4__hSOSU(WorkFlowRequestHelper__uget_logUtil((this)), jgetf_EXCEPTION(WorkFlowRequestHelper__uget_commonStrings((this))), (this), jr_str("delete()"), (l_e2))
                     IF (jexc <> 0) THEN
                         WorkFlowRequestHelper__m_delete_0 = 0
                         EXIT FUNCTION
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    WorkFlowRequestHelper__m_delete_0 = 0
+                    EXIT FUNCTION
                 END IF
                 WorkFlowRequestHelper__m_delete_0 = l_error
                 EXIT FUNCTION
@@ -153,11 +160,13 @@ FUNCTION WorkFlowRequestHelper__m_insert_0&& (this AS _INTEGER64)
     DIM l_error AS _INTEGER64
         DO
             l_success = jr_str("New User Successfully added to the Users Table")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(WorkFlowRequestHelper__uget_logUtil((this)), (l_success), (this), jr_str("add()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             WorkFlowRequestHelper__m_insert_0 = l_success
             EXIT FUNCTION
@@ -167,12 +176,15 @@ FUNCTION WorkFlowRequestHelper__m_insert_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to add User")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(WorkFlowRequestHelper__uget_logUtil((this)), jgetf_EXCEPTION(WorkFlowRequestHelper__uget_commonStrings((this))), (this), jr_str("add()"), (l_e))
                 IF (jexc <> 0) THEN
                     WorkFlowRequestHelper__m_insert_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                WorkFlowRequestHelper__m_insert_0 = 0
+                EXIT FUNCTION
             END IF
             WorkFlowRequestHelper__m_insert_0 = l_error
             EXIT FUNCTION
@@ -190,11 +202,13 @@ FUNCTION WorkFlowRequestHelper__m_update_0&& (this AS _INTEGER64)
     DIM l_error AS _INTEGER64
         DO
             l_success = jr_str("Updated WorkFlow Successfully")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(WorkFlowRequestHelper__uget_logUtil((this)), (l_success), (this), jr_str("update()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             WorkFlowRequestHelper__m_update_0 = l_success
             EXIT FUNCTION
@@ -204,12 +218,15 @@ FUNCTION WorkFlowRequestHelper__m_update_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to update WorkFlow")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(WorkFlowRequestHelper__uget_logUtil((this)), jgetf_EXCEPTION(WorkFlowRequestHelper__uget_commonStrings((this))), (this), jr_str("update()"), (l_e))
                 IF (jexc <> 0) THEN
                     WorkFlowRequestHelper__m_update_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                WorkFlowRequestHelper__m_update_0 = 0
+                EXIT FUNCTION
             END IF
             WorkFlowRequestHelper__m_update_0 = l_error
             EXIT FUNCTION

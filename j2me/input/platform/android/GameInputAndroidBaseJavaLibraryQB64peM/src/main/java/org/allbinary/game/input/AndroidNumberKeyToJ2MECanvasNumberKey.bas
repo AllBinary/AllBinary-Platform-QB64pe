@@ -111,7 +111,7 @@ FUNCTION AndroidNumberKeyToJ2MECanvasNumberKey__s_getKey_1__pI&& (p_key AS _INTE
     DIM l_value AS _INTEGER64
     jdis = AndroidNumberKeyToJ2MECanvasNumberKey__clinit
     l_key = p_key
-        IF (l_key < jr_alen(AndroidNumberKeyToJ2MECanvasNumberKey__sget_androidtoJavaMicroEditionKeyMap)) THEN
+        IF ((l_key < jr_alen(AndroidNumberKeyToJ2MECanvasNumberKey__sget_androidtoJavaMicroEditionKeyMap)) _ANDALSO (jexc = 0)) THEN
             l_value = jr_aget(AndroidNumberKeyToJ2MECanvasNumberKey__sget_androidtoJavaMicroEditionKeyMap, (l_key))
             IF (jexc <> 0) THEN
                 AndroidNumberKeyToJ2MECanvasNumberKey__s_getKey_1__pI = 0
@@ -121,6 +121,9 @@ FUNCTION AndroidNumberKeyToJ2MECanvasNumberKey__s_getKey_1__pI&& (p_key AS _INTE
                 AndroidNumberKeyToJ2MECanvasNumberKey__s_getKey_1__pI = l_value
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            AndroidNumberKeyToJ2MECanvasNumberKey__s_getKey_1__pI = 0
+            EXIT FUNCTION
         END IF
         AndroidNumberKeyToJ2MECanvasNumberKey__s_getKey_1__pI = l_key
         EXIT FUNCTION

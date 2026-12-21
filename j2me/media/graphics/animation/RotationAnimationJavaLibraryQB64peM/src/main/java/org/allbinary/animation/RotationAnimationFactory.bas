@@ -75,7 +75,7 @@ END FUNCTION
 FUNCTION RotationAnimationFactory__m_getInstance_1__pI&& (this AS _INTEGER64, p_instanceId AS _INTEGER64)
     DIM l_instanceId AS _INTEGER64
     l_instanceId = p_instanceId
-        RotationAnimationFactory__m_getInstance_1__pI = NullRotationAnimation__s_createTotalAngle_3__hUIU(AngleInfo__s_getInstance_1__hI(RotationAnimationFactory__uget_angleIncrement((this))), RotationAnimationFactory__uget_totalAngle((this)), AnimationBehavior__s_getInstance_0)
+        RotationAnimationFactory__m_getInstance_1__pI = NullRotationAnimation__s_createTotalAngle_3__hUIU__xAngleInfo_short_AnimationBehavior(AngleInfo__s_getInstance_1__hI(RotationAnimationFactory__uget_angleIncrement((this))), RotationAnimationFactory__uget_totalAngle((this)), AnimationBehavior__s_getInstance_0)
         EXIT FUNCTION
     RotationAnimationFactory__m_getInstance_1__pI = 0
     EXIT FUNCTION
@@ -83,7 +83,7 @@ END FUNCTION
 FUNCTION RotationAnimationFactory__m_getInstanceAnimation_1__pO__xAnimation&& (this AS _INTEGER64, p_animationInterface AS _INTEGER64)
     DIM l_animationInterface AS _INTEGER64
     l_animationInterface = p_animationInterface
-        RotationAnimationFactory__m_getInstanceAnimation_1__pO__xAnimation = NullRotationAnimation__s_createTotalAngle_3__hUIU(AngleInfo__s_getInstance_1__hI(RotationAnimationFactory__uget_angleIncrement((this))), RotationAnimationFactory__uget_totalAngle((this)), AnimationBehavior__s_getInstance_0)
+        RotationAnimationFactory__m_getInstanceAnimation_1__pO__xAnimation = NullRotationAnimation__s_createTotalAngle_3__hUIU__xAngleInfo_short_AnimationBehavior(AngleInfo__s_getInstance_1__hI(RotationAnimationFactory__uget_angleIncrement((this))), RotationAnimationFactory__uget_totalAngle((this)), AnimationBehavior__s_getInstance_0)
         EXIT FUNCTION
     RotationAnimationFactory__m_getInstanceAnimation_1__pO__xAnimation = 0
     EXIT FUNCTION

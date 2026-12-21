@@ -129,19 +129,34 @@ FUNCTION UpgradableRTSLayerHudPaintable__m_update_0&& (this AS _INTEGER64)
             EXIT FUNCTION
         END IF
         jdis = UpgradableRTSLayerHudPaintable__uset_costY((this), (ji((UpgradableRTSLayerHudPaintable__uget_y((this)) + jgetf_STANDARD_BUTTON_SIZE((l_commonButtons))))))
+        IF (jexc <> 0) THEN
+            UpgradableRTSLayerHudPaintable__m_update_0 = 0
+            EXIT FUNCTION
+        END IF
         jdis = UpgradableRTSLayerHudPaintable__uset_costY1((this), (ji((ji((UpgradableRTSLayerHudPaintable__uget_y((this)) + jgetf_STANDARD_BUTTON_SIZE((l_commonButtons)))) - UpgradableRTSLayerHudPaintable__uget_charHeight((this))))))
+        IF (jexc <> 0) THEN
+            UpgradableRTSLayerHudPaintable__m_update_0 = 0
+            EXIT FUNCTION
+        END IF
         jdis = UpgradableRTSLayerHudPaintable__uset_percentCompleteX2((this), ji((ji((UpgradableRTSLayerHudPaintable__uget_imageX((this)) + jgetf_STANDARD_BUTTON_SIZE((l_commonButtons)))) - UpgradableRTSLayerHudPaintable__uget_charWidth((this)))))
+        IF (jexc <> 0) THEN
+            UpgradableRTSLayerHudPaintable__m_update_0 = 0
+            EXIT FUNCTION
+        END IF
         l_displayInfoSingleton = DisplayInfoSingleton__s_getInstance_0
         IF (jexc <> 0) THEN
             UpgradableRTSLayerHudPaintable__m_update_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_getLastWidth_0((l_displayInfoSingleton)) > 320) THEN
+        IF ((jm_getLastWidth_0((l_displayInfoSingleton)) > 320) _ANDALSO (jexc = 0)) THEN
             jdis = UpgradableRTSLayerHudPaintable__uset_rtsLayerCompositePaintableLateInit((this), UpgradableWideRTSLayerPaintable__new_1((this)))
             IF (jexc <> 0) THEN
                 UpgradableRTSLayerHudPaintable__m_update_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            UpgradableRTSLayerHudPaintable__m_update_0 = 0
+            EXIT FUNCTION
         ELSE
             jdis = UpgradableRTSLayerHudPaintable__uset_rtsLayerCompositePaintableLateInit((this), RTSLayerCompositePaintable__new_1((this)))
             IF (jexc <> 0) THEN
@@ -164,7 +179,7 @@ FUNCTION UpgradableRTSLayerHudPaintable__m_updateSelectionInfo_0&& (this AS _INT
             UpgradableRTSLayerHudPaintable__m_updateSelectionInfo_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setAnimationInterface_1__hU((this), jm_getVerticleBuildAnimationInterface_0((l_rtsLayer)))
+        jdis = jm_setAnimationInterface_1__hU__xAnimation((this), jm_getVerticleBuildAnimationInterface_0((l_rtsLayer)))
         IF (jexc <> 0) THEN
             UpgradableRTSLayerHudPaintable__m_updateSelectionInfo_0 = 0
             EXIT FUNCTION
@@ -222,7 +237,7 @@ FUNCTION UpgradableRTSLayerHudPaintable__m_paint_1__pO__xGraphics&& (this AS _IN
             UpgradableRTSLayerHudPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_drawChars_6__hAIIUII((l_graphics), UpgradableRTSLayerHudPaintable__uget_percentCompleteArray((this)), 0, UpgradableRTSLayerHudPaintable__uget_currentTotalDigits((this)), ji((UpgradableRTSLayerHudPaintable__uget_imageX((this)) + UpgradableRTSLayerHudPaintable__uget_percentCompleteX((this)))), UpgradableRTSLayerHudPaintable__uget_costY((this)), 0)
+        jdis = jm_drawChars_6__hAIIIII((l_graphics), UpgradableRTSLayerHudPaintable__uget_percentCompleteArray((this)), 0, UpgradableRTSLayerHudPaintable__uget_currentTotalDigits((this)), ji((UpgradableRTSLayerHudPaintable__uget_imageX((this)) + UpgradableRTSLayerHudPaintable__uget_percentCompleteX((this)))), UpgradableRTSLayerHudPaintable__uget_costY((this)), 0)
         IF (jexc <> 0) THEN
             UpgradableRTSLayerHudPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
@@ -232,7 +247,7 @@ FUNCTION UpgradableRTSLayerHudPaintable__m_paint_1__pO__xGraphics&& (this AS _IN
             UpgradableRTSLayerHudPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_paintXY_3__hOUU(jm_getAnimationInterface_0((this)), (l_graphics), UpgradableRTSLayerHudPaintable__uget_imageX((this)), UpgradableRTSLayerHudPaintable__uget_y((this)))
+        jdis = jm_paintXY_3__hOII__xGraphics_int_int(jm_getAnimationInterface_0((this)), (l_graphics), UpgradableRTSLayerHudPaintable__uget_imageX((this)), UpgradableRTSLayerHudPaintable__uget_y((this)))
         IF (jexc <> 0) THEN
             UpgradableRTSLayerHudPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION

@@ -142,7 +142,7 @@ FUNCTION NativeLibraryHelperWrapper__m_unload_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NativeLibraryHelperWrapper__m_toString_0&& (this AS _INTEGER64)
-        NativeLibraryHelperWrapper__m_toString_0 = jr_concat(jr_str("Library: "), jr_strOf(jm_getLibraryName_0((this))))
+        NativeLibraryHelperWrapper__m_toString_0 = jr_concat(jr_str("Library: "), jm_getLibraryName_0((this)))
         EXIT FUNCTION
     NativeLibraryHelperWrapper__m_toString_0 = 0
     EXIT FUNCTION

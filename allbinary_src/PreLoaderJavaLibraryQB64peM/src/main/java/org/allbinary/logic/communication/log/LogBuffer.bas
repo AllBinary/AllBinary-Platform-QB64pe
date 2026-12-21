@@ -77,7 +77,7 @@ END FUNCTION
 FUNCTION LogBuffer__m_logAll_0&& (this AS _INTEGER64)
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N68526 AS _INTEGER64
+    DIM jfirst_N68540 AS _INTEGER64
     DIM l_log AS _INTEGER64
         l_size = jm_size_0(LogBuffer__uget_logEntryVector((this)))
         IF (jexc <> 0) THEN
@@ -86,12 +86,12 @@ FUNCTION LogBuffer__m_logAll_0&& (this AS _INTEGER64)
         END IF
         
             l_index = 0
-            jfirst_N68526 = -1
+            jfirst_N68540 = -1
             DO
-                IF (NOT jfirst_N68526) THEN
+                IF (NOT jfirst_N68540) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N68526 = 0
+                jfirst_N68540 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF

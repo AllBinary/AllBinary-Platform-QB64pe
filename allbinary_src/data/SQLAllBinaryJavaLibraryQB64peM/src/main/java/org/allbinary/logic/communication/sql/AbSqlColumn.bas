@@ -119,7 +119,7 @@ FUNCTION AbSqlColumn__m_getLargestIntegerInColumnWhere_3__pSSS&& (this AS _INTEG
             AbSqlColumn__m_getLargestIntegerInColumnWhere_3__pSSS = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_append_1__hU((l_stringBuffer), jm_getTableName_0((this)))
+        jdis = jm_append_1__hS((l_stringBuffer), jm_getTableName_0((this)))
         IF (jexc <> 0) THEN
             AbSqlColumn__m_getLargestIntegerInColumnWhere_3__pSSS = 0
             EXIT FUNCTION
@@ -160,7 +160,7 @@ FUNCTION AbSqlColumn__m_getLargestIntegerInColumnWhere_3__pSSS&& (this AS _INTEG
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            DO WHILE (jm_next_0((l_rset)) <> 0)
+            DO WHILE ((jm_next_0((l_rset)) <> 0) _ANDALSO (jexc = 0))
                 l_intValue = jm_getInt_1__hS((l_rset), (l_columnName))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -176,7 +176,7 @@ FUNCTION AbSqlColumn__m_getLargestIntegerInColumnWhere_3__pSSS&& (this AS _INTEG
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_delete_2__hII((l_stringBuffer), 0, jm_length_0((l_stringBuffer)))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -201,6 +201,8 @@ FUNCTION AbSqlColumn__m_getLargestIntegerInColumnWhere_3__pSSS&& (this AS _INTEG
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             AbSqlColumn__m_getLargestIntegerInColumnWhere_3__pSSS = l_largestAsString
             EXIT FUNCTION
@@ -209,12 +211,15 @@ FUNCTION AbSqlColumn__m_getLargestIntegerInColumnWhere_3__pSSS&& (this AS _INTEG
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-                jdis = jm_put_4__hSOSU(AbSqlColumn__uget_logUtil((this)), jr_concat(jr_strOf(AbSqlColumn__uget_FAILED_SQL_STATEMENT((this))), (l_sqlStatement)), (this), AbSqlColumn__uget_METHOD_GET_LARGETS_INTEGER_IN_COLUMN((this)), (l_e))
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_put_4__hSOSU(AbSqlColumn__uget_logUtil((this)), jr_concat(AbSqlColumn__uget_FAILED_SQL_STATEMENT((this)), (l_sqlStatement)), (this), AbSqlColumn__uget_METHOD_GET_LARGETS_INTEGER_IN_COLUMN((this)), (l_e))
                 IF (jexc <> 0) THEN
                     AbSqlColumn__m_getLargestIntegerInColumnWhere_3__pSSS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                AbSqlColumn__m_getLargestIntegerInColumnWhere_3__pSSS = 0
+                EXIT FUNCTION
             END IF
             AbSqlColumn__m_getLargestIntegerInColumnWhere_3__pSSS = AbSqlColumn__uget_INVALID_RESULT((this))
             EXIT FUNCTION
@@ -260,7 +265,7 @@ FUNCTION AbSqlColumn__m_getColumn_1__pS&& (this AS _INTEGER64, p_columnName AS _
             AbSqlColumn__m_getColumn_1__pS = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_append_1__hU((l_stringBuffer), jm_getTableName_0((this)))
+        jdis = jm_append_1__hS((l_stringBuffer), jm_getTableName_0((this)))
         IF (jexc <> 0) THEN
             AbSqlColumn__m_getColumn_1__pS = 0
             EXIT FUNCTION
@@ -275,7 +280,7 @@ FUNCTION AbSqlColumn__m_getColumn_1__pS&& (this AS _INTEGER64, p_columnName AS _
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            DO WHILE (jm_next_0((l_rset)) <> 0)
+            DO WHILE ((jm_next_0((l_rset)) <> 0) _ANDALSO (jexc = 0))
                 l_field = jm_toString_0(jm_getObject_1__hS((l_rset), (l_columnName)))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -288,7 +293,7 @@ FUNCTION AbSqlColumn__m_getColumn_1__pS&& (this AS _INTEGER64, p_columnName AS _
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_delete_2__hII((l_stringBuffer), 0, jm_length_0((l_stringBuffer)))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -313,6 +318,8 @@ FUNCTION AbSqlColumn__m_getColumn_1__pS&& (this AS _INTEGER64, p_columnName AS _
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             AbSqlColumn__m_getColumn_1__pS = l_column
             EXIT FUNCTION
@@ -321,12 +328,15 @@ FUNCTION AbSqlColumn__m_getColumn_1__pS&& (this AS _INTEGER64, p_columnName AS _
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-                jdis = jm_put_4__hSOSU(AbSqlColumn__uget_logUtil((this)), jr_concat(jr_strOf(AbSqlColumn__uget_FAILED_SQL_STATEMENT((this))), (l_sqlStatement)), (this), AbSqlColumn__uget_METHOD_GET_COLUMN((this)), (l_e))
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_put_4__hSOSU(AbSqlColumn__uget_logUtil((this)), jr_concat(AbSqlColumn__uget_FAILED_SQL_STATEMENT((this)), (l_sqlStatement)), (this), AbSqlColumn__uget_METHOD_GET_COLUMN((this)), (l_e))
                 IF (jexc <> 0) THEN
                     AbSqlColumn__m_getColumn_1__pS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                AbSqlColumn__m_getColumn_1__pS = 0
+                EXIT FUNCTION
             END IF
             AbSqlColumn__m_getColumn_1__pS = l_column
             EXIT FUNCTION
@@ -371,7 +381,7 @@ FUNCTION AbSqlColumn__m_getColumnWhere_3__pSSS&& (this AS _INTEGER64, p_columnNa
             AbSqlColumn__m_getColumnWhere_3__pSSS = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_append_1__hU((l_stringBuffer), jm_getTableName_0((this)))
+        jdis = jm_append_1__hS((l_stringBuffer), jm_getTableName_0((this)))
         IF (jexc <> 0) THEN
             AbSqlColumn__m_getColumnWhere_3__pSSS = 0
             EXIT FUNCTION
@@ -414,12 +424,12 @@ FUNCTION AbSqlColumn__m_getColumnWhere_3__pSSS&& (this AS _INTEGER64, p_columnNa
         l_rset = 0
         l_field = 0
         DO
-            l_rset = AbSqlColumn__u_executeSQLStatement_1__hS((this), (l_sqlStatement))
+            jdis = jasg(l_rset, AbSqlColumn__u_executeSQLStatement_1__hS((this), (l_sqlStatement)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            DO WHILE (jm_next_0((l_rset)) <> 0)
-                l_field = jm_toString_0(jm_getObject_1__hS((l_rset), (l_columnName)))
+            DO WHILE ((jm_next_0((l_rset)) <> 0) _ANDALSO (jexc = 0))
+                jdis = jasg(l_field, jm_toString_0(jm_getObject_1__hS((l_rset), (l_columnName))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -431,7 +441,7 @@ FUNCTION AbSqlColumn__m_getColumnWhere_3__pSSS&& (this AS _INTEGER64, p_columnNa
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_delete_2__hII((l_stringBuffer), 0, jm_length_0((l_stringBuffer)))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -456,6 +466,8 @@ FUNCTION AbSqlColumn__m_getColumnWhere_3__pSSS&& (this AS _INTEGER64, p_columnNa
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             AbSqlColumn__m_getColumnWhere_3__pSSS = l_column
             EXIT FUNCTION
@@ -464,12 +476,15 @@ FUNCTION AbSqlColumn__m_getColumnWhere_3__pSSS&& (this AS _INTEGER64, p_columnNa
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-                jdis = jm_put_4__hSOSU(AbSqlColumn__uget_logUtil((this)), jr_concat(jr_strOf(AbSqlColumn__uget_FAILED_SQL_STATEMENT((this))), (l_sqlStatement)), (this), AbSqlColumn__uget_METHOD_GET_COLUMN_WHERE((this)), (l_e))
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_put_4__hSOSU(AbSqlColumn__uget_logUtil((this)), jr_concat(AbSqlColumn__uget_FAILED_SQL_STATEMENT((this)), (l_sqlStatement)), (this), AbSqlColumn__uget_METHOD_GET_COLUMN_WHERE((this)), (l_e))
                 IF (jexc <> 0) THEN
                     AbSqlColumn__m_getColumnWhere_3__pSSS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                AbSqlColumn__m_getColumnWhere_3__pSSS = 0
+                EXIT FUNCTION
             END IF
             AbSqlColumn__m_getColumnWhere_3__pSSS = l_column
             EXIT FUNCTION

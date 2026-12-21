@@ -70,12 +70,15 @@ END FUNCTION
 FUNCTION Advertisements__m_addPage_1__pO__xAdvertisementProcessorInterface&& (this AS _INTEGER64, p_advertisementProcessorInterface AS _INTEGER64)
     DIM l_advertisementProcessorInterface AS _INTEGER64
     l_advertisementProcessorInterface = p_advertisementProcessorInterface
-        IF (jnot(jm_contains_1__hO__xAdvertisementProcessorInterface(Advertisements__uget_pageList((this)), (l_advertisementProcessorInterface))) <> 0) THEN
+        IF ((jnot(jm_contains_1__hO__xAdvertisementProcessorInterface(Advertisements__uget_pageList((this)), (l_advertisementProcessorInterface))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_add_1__hO__xAdvertisementProcessorInterface(Advertisements__uget_pageList((this)), (l_advertisementProcessorInterface))
             IF (jexc <> 0) THEN
                 Advertisements__m_addPage_1__pO__xAdvertisementProcessorInterface = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            Advertisements__m_addPage_1__pO__xAdvertisementProcessorInterface = 0
+            EXIT FUNCTION
         END IF
     Advertisements__m_addPage_1__pO__xAdvertisementProcessorInterface = 0
     EXIT FUNCTION
@@ -113,7 +116,7 @@ FUNCTION Advertisements__m_processRandomPage_0&& (this AS _INTEGER64)
     DIM l_size AS _INTEGER64
     DIM l_random AS _INTEGER64
     DIM l_advertisementProcessorInterface AS _INTEGER64
-        IF (jm_isLocked_0(LockedUtil__s_getInstance_0) <> 0) THEN
+        IF ((jm_isLocked_0(LockedUtil__s_getInstance_0) <> 0) _ANDALSO (jexc = 0)) THEN
             l_size = jm_size_0(Advertisements__uget_pageList((this)))
             IF (jexc <> 0) THEN
                 Advertisements__m_processRandomPage_0 = 0
@@ -136,20 +139,23 @@ FUNCTION Advertisements__m_processRandomPage_0&& (this AS _INTEGER64)
                     EXIT FUNCTION
                 END IF
             END IF
+        ELSEIF (jexc <> 0) THEN
+            Advertisements__m_processRandomPage_0 = 0
+            EXIT FUNCTION
         END IF
     Advertisements__m_processRandomPage_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Advertisements__m_stopAllPage_0&& (this AS _INTEGER64)
     DIM l_index AS _INTEGER64
-    DIM jfirst_N67521 AS _INTEGER64
+    DIM jfirst_N67549 AS _INTEGER64
     DIM l_advertisementProcessorInterface AS _INTEGER64
         
             l_index = jm_size_0(Advertisements__uget_pageList((this)))
-            jfirst_N67521 = -1
+            jfirst_N67549 = -1
             DO
-                jfirst_N67521 = 0
-                IF (NOT (jr_predec(l_index) >= 0)) THEN
+                jfirst_N67549 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (jr_predec(l_index) >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_advertisementProcessorInterface = jr_aget(jgetf_objectArray(Advertisements__uget_pageList((this))), (l_index))
@@ -171,26 +177,29 @@ END FUNCTION
 FUNCTION Advertisements__m_addBanner_1__pO__xAdvertisementProcessorInterface&& (this AS _INTEGER64, p_advertisementProcessorInterface AS _INTEGER64)
     DIM l_advertisementProcessorInterface AS _INTEGER64
     l_advertisementProcessorInterface = p_advertisementProcessorInterface
-        IF (jnot(jm_contains_1__hO__xAdvertisementProcessorInterface(Advertisements__uget_bannerList((this)), (l_advertisementProcessorInterface))) <> 0) THEN
+        IF ((jnot(jm_contains_1__hO__xAdvertisementProcessorInterface(Advertisements__uget_bannerList((this)), (l_advertisementProcessorInterface))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_add_1__hO__xAdvertisementProcessorInterface(Advertisements__uget_bannerList((this)), (l_advertisementProcessorInterface))
             IF (jexc <> 0) THEN
                 Advertisements__m_addBanner_1__pO__xAdvertisementProcessorInterface = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            Advertisements__m_addBanner_1__pO__xAdvertisementProcessorInterface = 0
+            EXIT FUNCTION
         END IF
     Advertisements__m_addBanner_1__pO__xAdvertisementProcessorInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Advertisements__m_startAll_0&& (this AS _INTEGER64)
     DIM l_index AS _INTEGER64
-    DIM jfirst_N67835 AS _INTEGER64
+    DIM jfirst_N67863 AS _INTEGER64
     DIM l_advertisementProcessorInterface AS _INTEGER64
         
             l_index = jm_size_0(Advertisements__uget_bannerList((this)))
-            jfirst_N67835 = -1
+            jfirst_N67863 = -1
             DO
-                jfirst_N67835 = 0
-                IF (NOT (jr_predec(l_index) >= 0)) THEN
+                jfirst_N67863 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (jr_predec(l_index) >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_advertisementProcessorInterface = jr_aget(jgetf_objectArray(Advertisements__uget_bannerList((this))), (l_index))
@@ -211,14 +220,14 @@ FUNCTION Advertisements__m_startAll_0&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION Advertisements__m_stopAllBanner_0&& (this AS _INTEGER64)
     DIM l_index AS _INTEGER64
-    DIM jfirst_N68024 AS _INTEGER64
+    DIM jfirst_N68052 AS _INTEGER64
     DIM l_advertisementProcessorInterface AS _INTEGER64
         
             l_index = jm_size_0(Advertisements__uget_bannerList((this)))
-            jfirst_N68024 = -1
+            jfirst_N68052 = -1
             DO
-                jfirst_N68024 = 0
-                IF (NOT (jr_predec(l_index) >= 0)) THEN
+                jfirst_N68052 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (jr_predec(l_index) >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_advertisementProcessorInterface = jr_aget(jgetf_objectArray(Advertisements__uget_bannerList((this))), (l_index))

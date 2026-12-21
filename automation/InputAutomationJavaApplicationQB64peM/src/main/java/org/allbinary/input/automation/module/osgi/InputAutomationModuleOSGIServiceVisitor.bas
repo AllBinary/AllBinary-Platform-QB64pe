@@ -93,10 +93,10 @@ FUNCTION InputAutomationModuleOSGIServiceVisitor__m_visit_1__pO__xOSGIServiceInt
                         l_index = ji((l_index + 1))
                     END IF
                     jfirst_N68828 = 0
-                    IF (NOT (l_index < jr_alen((l_inputAutomationModuleInterfaceArray)))) THEN
+                    IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_inputAutomationModuleInterfaceArray))) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
-                jdis = jm_onAdd_1__hU(InputAutomationJFrame__s_getInstance_0, InputAutomationConfigurationUtil__s_getChangeEvent_1__hO(jr_aget((l_inputAutomationModuleInterfaceArray), (l_index))))
+                jdis = jm_onAdd_1__hU__xInputAutomationConfigurationModuleChangeEvent(InputAutomationJFrame__s_getInstance_0, InputAutomationConfigurationUtil__s_getChangeEvent_1__hO(jr_aget((l_inputAutomationModuleInterfaceArray), (l_index))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF

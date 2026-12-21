@@ -80,6 +80,9 @@ FUNCTION NullGameCanvas__s_createNull_0&&
     jdis = NullGameCanvas__clinit
         DO
             NullGameCanvas__s_createNull_0 = NullGameCanvas__new_1(AllBinaryGameLayerManager__s_getNullInstance_0)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -106,12 +109,15 @@ FUNCTION NullGameCanvas__s_createNull_0&&
 END FUNCTION
 FUNCTION NullGameCanvas__s_getInstance_0&&
     jdis = NullGameCanvas__clinit
-        IF (NullGameCanvas__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+        IF ((NullGameCanvas__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             jdis = NullGameCanvas__sset_instance(NullGameCanvas__s_createNull_0)
             IF (jexc <> 0) THEN
                 NullGameCanvas__s_getInstance_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            NullGameCanvas__s_getInstance_0 = 0
+            EXIT FUNCTION
         END IF
         NullGameCanvas__s_getInstance_0 = NullGameCanvas__sget_instance
         EXIT FUNCTION

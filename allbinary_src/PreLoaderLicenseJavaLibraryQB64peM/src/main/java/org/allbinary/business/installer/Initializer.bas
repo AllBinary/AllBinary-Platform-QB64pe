@@ -96,7 +96,7 @@ FUNCTION Initializer__init_1&& (this AS _INTEGER64, p_map AS _INTEGER64)
     DIM l_keyArray AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N72888 AS _INTEGER64
+    DIM jfirst_N72967 AS _INTEGER64
     DIM l_key AS _INTEGER64
     DIM l_values AS _INTEGER64
     l_map = p_map
@@ -127,14 +127,18 @@ FUNCTION Initializer__init_1&& (this AS _INTEGER64, p_map AS _INTEGER64)
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_keyArray))
+        IF (jexc <> 0) THEN
+            Initializer__init_1 = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = 0
-            jfirst_N72888 = -1
+            jfirst_N72967 = -1
             DO
-                IF (NOT jfirst_N72888) THEN
+                IF (NOT jfirst_N72967) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N72888 = 0
+                jfirst_N72967 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -413,7 +417,7 @@ FUNCTION Initializer__m_isJdbcDriverValid_1__pS&& (this AS _INTEGER64, p_jdbcDri
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_commonStrings = CommonStrings__s_getInstance_0
                 IF (jexc <> 0) THEN
                     Initializer__m_isJdbcDriverValid_1__pS = 0
@@ -424,6 +428,9 @@ FUNCTION Initializer__m_isJdbcDriverValid_1__pS&& (this AS _INTEGER64, p_jdbcDri
                     Initializer__m_isJdbcDriverValid_1__pS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                Initializer__m_isJdbcDriverValid_1__pS = 0
+                EXIT FUNCTION
             END IF
             Initializer__m_isJdbcDriverValid_1__pS = 0
             EXIT FUNCTION
@@ -439,70 +446,130 @@ FUNCTION Initializer__m_isValid_0&& (this AS _INTEGER64)
     DIM l_isValid AS _INTEGER64
     DIM l_stringValidationUtil AS _INTEGER64
         l_isValid = 1
-        IF (jnot(jm_isJdbcDriverValid_1__hS((this), Initializer__uget_userJdbcDriver((this)))) <> 0) THEN
+        IF ((jnot(jm_isJdbcDriverValid_1__hS((this), Initializer__uget_userJdbcDriver((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_isValid = 0
+        ELSEIF (jexc <> 0) THEN
+            Initializer__m_isValid_0 = 0
+            EXIT FUNCTION
         END IF
         l_stringValidationUtil = StringValidationUtil__s_getInstance_0
         IF (jexc <> 0) THEN
             Initializer__m_isValid_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), Initializer__uget_userName((this)), Initializer__sget_MIN, Initializer__sget_MAXDB)) <> 0) THEN
+        IF ((jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), Initializer__uget_userName((this)), Initializer__sget_MIN, Initializer__sget_MAXDB)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_isValid = 0
+        ELSEIF (jexc <> 0) THEN
+            Initializer__m_isValid_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), Initializer__uget_userUserName((this)), Initializer__sget_MIN, Initializer__sget_MAX)) <> 0) THEN
+        IF ((jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), Initializer__uget_userUserName((this)), Initializer__sget_MIN, Initializer__sget_MAX)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_isValid = 0
+        ELSEIF (jexc <> 0) THEN
+            Initializer__m_isValid_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), Initializer__uget_userPassword((this)), Initializer__sget_MINPASSWORD, Initializer__sget_MAX)) <> 0) THEN
+        IF ((jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), Initializer__uget_userPassword((this)), Initializer__sget_MINPASSWORD, Initializer__sget_MAX)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_isValid = 0
+        ELSEIF (jexc <> 0) THEN
+            Initializer__m_isValid_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isJdbcDriverValid_1__hS((this), Initializer__uget_historyJdbcDriver((this)))) <> 0) THEN
+        IF ((jnot(jm_isJdbcDriverValid_1__hS((this), Initializer__uget_historyJdbcDriver((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_isValid = 0
+        ELSEIF (jexc <> 0) THEN
+            Initializer__m_isValid_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), Initializer__uget_historyName((this)), Initializer__sget_MIN, Initializer__sget_MAXDB)) <> 0) THEN
+        IF ((jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), Initializer__uget_historyName((this)), Initializer__sget_MIN, Initializer__sget_MAXDB)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_isValid = 0
+        ELSEIF (jexc <> 0) THEN
+            Initializer__m_isValid_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), Initializer__uget_historyUserName((this)), Initializer__sget_MIN, Initializer__sget_MAX)) <> 0) THEN
+        IF ((jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), Initializer__uget_historyUserName((this)), Initializer__sget_MIN, Initializer__sget_MAX)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_isValid = 0
+        ELSEIF (jexc <> 0) THEN
+            Initializer__m_isValid_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), Initializer__uget_historyPassword((this)), Initializer__sget_MINPASSWORD, Initializer__sget_MAX)) <> 0) THEN
+        IF ((jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), Initializer__uget_historyPassword((this)), Initializer__sget_MINPASSWORD, Initializer__sget_MAX)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_isValid = 0
+        ELSEIF (jexc <> 0) THEN
+            Initializer__m_isValid_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isJdbcDriverValid_1__hS((this), Initializer__uget_logJdbcDriver((this)))) <> 0) THEN
+        IF ((jnot(jm_isJdbcDriverValid_1__hS((this), Initializer__uget_logJdbcDriver((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_isValid = 0
+        ELSEIF (jexc <> 0) THEN
+            Initializer__m_isValid_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), Initializer__uget_logName((this)), Initializer__sget_MIN, Initializer__sget_MAXDB)) <> 0) THEN
+        IF ((jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), Initializer__uget_logName((this)), Initializer__sget_MIN, Initializer__sget_MAXDB)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_isValid = 0
+        ELSEIF (jexc <> 0) THEN
+            Initializer__m_isValid_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), Initializer__uget_logUserName((this)), Initializer__sget_MIN, Initializer__sget_MAX)) <> 0) THEN
+        IF ((jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), Initializer__uget_logUserName((this)), Initializer__sget_MIN, Initializer__sget_MAX)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_isValid = 0
+        ELSEIF (jexc <> 0) THEN
+            Initializer__m_isValid_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), Initializer__uget_logPassword((this)), Initializer__sget_MINPASSWORD, Initializer__sget_MAX)) <> 0) THEN
+        IF ((jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), Initializer__uget_logPassword((this)), Initializer__sget_MINPASSWORD, Initializer__sget_MAX)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_isValid = 0
+        ELSEIF (jexc <> 0) THEN
+            Initializer__m_isValid_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isJdbcDriverValid_1__hS((this), Initializer__uget_inventoryJdbcDriver((this)))) <> 0) THEN
+        IF ((jnot(jm_isJdbcDriverValid_1__hS((this), Initializer__uget_inventoryJdbcDriver((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_isValid = 0
+        ELSEIF (jexc <> 0) THEN
+            Initializer__m_isValid_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), Initializer__uget_inventoryName((this)), Initializer__sget_MIN, Initializer__sget_MAXDB)) <> 0) THEN
+        IF ((jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), Initializer__uget_inventoryName((this)), Initializer__sget_MIN, Initializer__sget_MAXDB)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_isValid = 0
+        ELSEIF (jexc <> 0) THEN
+            Initializer__m_isValid_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), Initializer__uget_inventoryUserName((this)), Initializer__sget_MIN, Initializer__sget_MAX)) <> 0) THEN
+        IF ((jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), Initializer__uget_inventoryUserName((this)), Initializer__sget_MIN, Initializer__sget_MAX)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_isValid = 0
+        ELSEIF (jexc <> 0) THEN
+            Initializer__m_isValid_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), Initializer__uget_inventoryPassword((this)), Initializer__sget_MINPASSWORD, Initializer__sget_MAX)) <> 0) THEN
+        IF ((jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), Initializer__uget_inventoryPassword((this)), Initializer__sget_MINPASSWORD, Initializer__sget_MAX)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_isValid = 0
+        ELSEIF (jexc <> 0) THEN
+            Initializer__m_isValid_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isJdbcDriverValid_1__hS((this), Initializer__uget_staticPagesJdbcDriver((this)))) <> 0) THEN
+        IF ((jnot(jm_isJdbcDriverValid_1__hS((this), Initializer__uget_staticPagesJdbcDriver((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_isValid = 0
+        ELSEIF (jexc <> 0) THEN
+            Initializer__m_isValid_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), Initializer__uget_staticPagesName((this)), Initializer__sget_MIN, Initializer__sget_MAXDB)) <> 0) THEN
+        IF ((jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), Initializer__uget_staticPagesName((this)), Initializer__sget_MIN, Initializer__sget_MAXDB)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_isValid = 0
+        ELSEIF (jexc <> 0) THEN
+            Initializer__m_isValid_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), Initializer__uget_staticPagesUserName((this)), Initializer__sget_MIN, Initializer__sget_MAX)) <> 0) THEN
+        IF ((jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), Initializer__uget_staticPagesUserName((this)), Initializer__sget_MIN, Initializer__sget_MAX)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_isValid = 0
+        ELSEIF (jexc <> 0) THEN
+            Initializer__m_isValid_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), Initializer__uget_staticPagesPassword((this)), Initializer__sget_MINPASSWORD, Initializer__sget_MAX)) <> 0) THEN
+        IF ((jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), Initializer__uget_staticPagesPassword((this)), Initializer__sget_MINPASSWORD, Initializer__sget_MAX)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_isValid = 0
+        ELSEIF (jexc <> 0) THEN
+            Initializer__m_isValid_0 = 0
+            EXIT FUNCTION
         END IF
         Initializer__m_isValid_0 = l_isValid
         EXIT FUNCTION
@@ -605,158 +672,218 @@ FUNCTION Initializer__m_getInvalidInfo_0&& (this AS _INTEGER64)
             Initializer__m_getInvalidInfo_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jnot(jm_isJdbcDriverValid_1__hS((this), Initializer__uget_userJdbcDriver((this)))) <> 0) THEN
+        IF ((jnot(jm_isJdbcDriverValid_1__hS((this), Initializer__uget_userJdbcDriver((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_isJdbcDriversValid = 0
-            jdis = jm_append_1((l_stringBuffer), jr_strOf(jm_getJdbcDriverValidationInfo_1__hS((this), Initializer__uget_userJdbcDriver((this)))))
+            jdis = jm_append_1__hS((l_stringBuffer), jm_getJdbcDriverValidationInfo_1__hS((this), Initializer__uget_userJdbcDriver((this))))
             IF (jexc <> 0) THEN
                 Initializer__m_getInvalidInfo_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            Initializer__m_getInvalidInfo_0 = 0
+            EXIT FUNCTION
         END IF
         l_stringValidationUtil = StringValidationUtil__s_getInstance_0
         IF (jexc <> 0) THEN
             Initializer__m_getInvalidInfo_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), Initializer__uget_userName((this)), Initializer__sget_MIN, Initializer__sget_MAXDB)) <> 0) THEN
+        IF ((jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), Initializer__uget_userName((this)), Initializer__sget_MIN, Initializer__sget_MAXDB)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_concat(jr_concat(jr_concat(jr_str("User db name should be < "), jr_strOfLong(Initializer__sget_MAXDB)), jr_str(" and > ")), jr_strOfLong(Initializer__sget_MIN)), jr_str(" characters in length.<br />")))
             IF (jexc <> 0) THEN
                 Initializer__m_getInvalidInfo_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            Initializer__m_getInvalidInfo_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), Initializer__uget_userUserName((this)), Initializer__sget_MIN, Initializer__sget_MAX)) <> 0) THEN
+        IF ((jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), Initializer__uget_userUserName((this)), Initializer__sget_MIN, Initializer__sget_MAX)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_concat(jr_concat(jr_concat(jr_str("User db username should be < "), jr_strOfLong(Initializer__sget_MAX)), jr_str(" and > ")), jr_strOfLong(Initializer__sget_MIN)), jr_str(" characters in length.<br />")))
             IF (jexc <> 0) THEN
                 Initializer__m_getInvalidInfo_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            Initializer__m_getInvalidInfo_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), Initializer__uget_userPassword((this)), Initializer__sget_MINPASSWORD, Initializer__sget_MAX)) <> 0) THEN
+        IF ((jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), Initializer__uget_userPassword((this)), Initializer__sget_MINPASSWORD, Initializer__sget_MAX)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_concat(jr_concat(jr_concat(jr_str("User DB password should be < "), jr_strOfLong(Initializer__sget_MAX)), jr_str(" and > ")), jr_strOfLong(Initializer__sget_MINPASSWORD)), jr_str(" characters in length.<br />")))
             IF (jexc <> 0) THEN
                 Initializer__m_getInvalidInfo_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            Initializer__m_getInvalidInfo_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isJdbcDriverValid_1__hS((this), Initializer__uget_historyJdbcDriver((this)))) <> 0) THEN
+        IF ((jnot(jm_isJdbcDriverValid_1__hS((this), Initializer__uget_historyJdbcDriver((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_isJdbcDriversValid = 0
-            jdis = jm_append_1((l_stringBuffer), jr_strOf(jm_getJdbcDriverValidationInfo_1__hS((this), Initializer__uget_historyJdbcDriver((this)))))
+            jdis = jm_append_1__hS((l_stringBuffer), jm_getJdbcDriverValidationInfo_1__hS((this), Initializer__uget_historyJdbcDriver((this))))
             IF (jexc <> 0) THEN
                 Initializer__m_getInvalidInfo_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            Initializer__m_getInvalidInfo_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), Initializer__uget_historyName((this)), Initializer__sget_MIN, Initializer__sget_MAXDB)) <> 0) THEN
+        IF ((jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), Initializer__uget_historyName((this)), Initializer__sget_MIN, Initializer__sget_MAXDB)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_concat(jr_concat(jr_concat(jr_str("History db should be < "), jr_strOfLong(Initializer__sget_MAXDB)), jr_str(" and > ")), jr_strOfLong(Initializer__sget_MIN)), jr_str(" characters in length.<br />")))
             IF (jexc <> 0) THEN
                 Initializer__m_getInvalidInfo_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            Initializer__m_getInvalidInfo_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), Initializer__uget_historyUserName((this)), Initializer__sget_MIN, Initializer__sget_MAX)) <> 0) THEN
+        IF ((jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), Initializer__uget_historyUserName((this)), Initializer__sget_MIN, Initializer__sget_MAX)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_concat(jr_concat(jr_concat(jr_str("History db username should be < "), jr_strOfLong(Initializer__sget_MAX)), jr_str(" and > ")), jr_strOfLong(Initializer__sget_MIN)), jr_str(" characters in length.<br />")))
             IF (jexc <> 0) THEN
                 Initializer__m_getInvalidInfo_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            Initializer__m_getInvalidInfo_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), Initializer__uget_historyPassword((this)), Initializer__sget_MINPASSWORD, Initializer__sget_MAX)) <> 0) THEN
+        IF ((jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), Initializer__uget_historyPassword((this)), Initializer__sget_MINPASSWORD, Initializer__sget_MAX)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_concat(jr_concat(jr_concat(jr_str("History db password should be < "), jr_strOfLong(Initializer__sget_MAX)), jr_str(" and > ")), jr_strOfLong(Initializer__sget_MINPASSWORD)), jr_str(" characters in length.<br />")))
             IF (jexc <> 0) THEN
                 Initializer__m_getInvalidInfo_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            Initializer__m_getInvalidInfo_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isJdbcDriverValid_1__hS((this), Initializer__uget_logJdbcDriver((this)))) <> 0) THEN
+        IF ((jnot(jm_isJdbcDriverValid_1__hS((this), Initializer__uget_logJdbcDriver((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_isJdbcDriversValid = 0
-            jdis = jm_append_1((l_stringBuffer), jr_strOf(jm_getJdbcDriverValidationInfo_1__hS((this), Initializer__uget_logJdbcDriver((this)))))
+            jdis = jm_append_1__hS((l_stringBuffer), jm_getJdbcDriverValidationInfo_1__hS((this), Initializer__uget_logJdbcDriver((this))))
             IF (jexc <> 0) THEN
                 Initializer__m_getInvalidInfo_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            Initializer__m_getInvalidInfo_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), Initializer__uget_logName((this)), Initializer__sget_MIN, Initializer__sget_MAXDB)) <> 0) THEN
+        IF ((jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), Initializer__uget_logName((this)), Initializer__sget_MIN, Initializer__sget_MAXDB)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_concat(jr_concat(jr_concat(jr_str("Log db should be < "), jr_strOfLong(Initializer__sget_MAXDB)), jr_str(" and > ")), jr_strOfLong(Initializer__sget_MIN)), jr_str(" characters in length.<br />")))
             IF (jexc <> 0) THEN
                 Initializer__m_getInvalidInfo_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            Initializer__m_getInvalidInfo_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), Initializer__uget_logUserName((this)), Initializer__sget_MIN, Initializer__sget_MAX)) <> 0) THEN
+        IF ((jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), Initializer__uget_logUserName((this)), Initializer__sget_MIN, Initializer__sget_MAX)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_concat(jr_concat(jr_concat(jr_str("Log db username should be < "), jr_strOfLong(Initializer__sget_MAX)), jr_str(" and > ")), jr_strOfLong(Initializer__sget_MIN)), jr_str(" characters in length.<br />")))
             IF (jexc <> 0) THEN
                 Initializer__m_getInvalidInfo_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            Initializer__m_getInvalidInfo_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), Initializer__uget_logPassword((this)), Initializer__sget_MINPASSWORD, Initializer__sget_MAX)) <> 0) THEN
+        IF ((jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), Initializer__uget_logPassword((this)), Initializer__sget_MINPASSWORD, Initializer__sget_MAX)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_concat(jr_concat(jr_concat(jr_str("Log db password should be < "), jr_strOfLong(Initializer__sget_MAX)), jr_str(" and > ")), jr_strOfLong(Initializer__sget_MINPASSWORD)), jr_str(" characters in length.<br />")))
             IF (jexc <> 0) THEN
                 Initializer__m_getInvalidInfo_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            Initializer__m_getInvalidInfo_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isJdbcDriverValid_1__hS((this), Initializer__uget_inventoryJdbcDriver((this)))) <> 0) THEN
+        IF ((jnot(jm_isJdbcDriverValid_1__hS((this), Initializer__uget_inventoryJdbcDriver((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_isJdbcDriversValid = 0
-            jdis = jm_append_1((l_stringBuffer), jr_strOf(jm_getJdbcDriverValidationInfo_1__hS((this), Initializer__uget_inventoryJdbcDriver((this)))))
+            jdis = jm_append_1__hS((l_stringBuffer), jm_getJdbcDriverValidationInfo_1__hS((this), Initializer__uget_inventoryJdbcDriver((this))))
             IF (jexc <> 0) THEN
                 Initializer__m_getInvalidInfo_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            Initializer__m_getInvalidInfo_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), Initializer__uget_inventoryName((this)), Initializer__sget_MIN, Initializer__sget_MAXDB)) <> 0) THEN
+        IF ((jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), Initializer__uget_inventoryName((this)), Initializer__sget_MIN, Initializer__sget_MAXDB)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_concat(jr_concat(jr_concat(jr_str("Inventory db should be < "), jr_strOfLong(Initializer__sget_MAXDB)), jr_str(" and > ")), jr_strOfLong(Initializer__sget_MIN)), jr_str(" characters in length.<br />")))
             IF (jexc <> 0) THEN
                 Initializer__m_getInvalidInfo_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            Initializer__m_getInvalidInfo_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), Initializer__uget_inventoryUserName((this)), Initializer__sget_MIN, Initializer__sget_MAX)) <> 0) THEN
+        IF ((jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), Initializer__uget_inventoryUserName((this)), Initializer__sget_MIN, Initializer__sget_MAX)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_concat(jr_concat(jr_concat(jr_str("Inventory db username should be < "), jr_strOfLong(Initializer__sget_MAX)), jr_str(" and > ")), jr_strOfLong(Initializer__sget_MIN)), jr_str(" characters in length.<br />")))
             IF (jexc <> 0) THEN
                 Initializer__m_getInvalidInfo_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            Initializer__m_getInvalidInfo_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), Initializer__uget_inventoryPassword((this)), Initializer__sget_MINPASSWORD, Initializer__sget_MAX)) <> 0) THEN
+        IF ((jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), Initializer__uget_inventoryPassword((this)), Initializer__sget_MINPASSWORD, Initializer__sget_MAX)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_concat(jr_concat(jr_concat(jr_str("Inventory DB password should be < "), jr_strOfLong(Initializer__sget_MAX)), jr_str(" and > ")), jr_strOfLong(Initializer__sget_MINPASSWORD)), jr_str(" characters in length.<br />")))
             IF (jexc <> 0) THEN
                 Initializer__m_getInvalidInfo_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            Initializer__m_getInvalidInfo_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isJdbcDriverValid_1__hS((this), Initializer__uget_staticPagesJdbcDriver((this)))) <> 0) THEN
+        IF ((jnot(jm_isJdbcDriverValid_1__hS((this), Initializer__uget_staticPagesJdbcDriver((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_isJdbcDriversValid = 0
-            jdis = jm_append_1((l_stringBuffer), jr_strOf(jm_getJdbcDriverValidationInfo_1__hS((this), Initializer__uget_staticPagesJdbcDriver((this)))))
+            jdis = jm_append_1__hS((l_stringBuffer), jm_getJdbcDriverValidationInfo_1__hS((this), Initializer__uget_staticPagesJdbcDriver((this))))
             IF (jexc <> 0) THEN
                 Initializer__m_getInvalidInfo_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            Initializer__m_getInvalidInfo_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), Initializer__uget_staticPagesName((this)), Initializer__sget_MIN, Initializer__sget_MAXDB)) <> 0) THEN
+        IF ((jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), Initializer__uget_staticPagesName((this)), Initializer__sget_MIN, Initializer__sget_MAXDB)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_concat(jr_concat(jr_concat(jr_str("Static Pages db should be < "), jr_strOfLong(Initializer__sget_MAXDB)), jr_str(" and > ")), jr_strOfLong(Initializer__sget_MIN)), jr_str(" characters in length.<br />")))
             IF (jexc <> 0) THEN
                 Initializer__m_getInvalidInfo_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            Initializer__m_getInvalidInfo_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), Initializer__uget_staticPagesUserName((this)), Initializer__sget_MIN, Initializer__sget_MAX)) <> 0) THEN
+        IF ((jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), Initializer__uget_staticPagesUserName((this)), Initializer__sget_MIN, Initializer__sget_MAX)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_concat(jr_concat(jr_concat(jr_str("Static Pages db username should be < "), jr_strOfLong(Initializer__sget_MAX)), jr_str(" and > ")), jr_strOfLong(Initializer__sget_MIN)), jr_str(" characters in length.<br />")))
             IF (jexc <> 0) THEN
                 Initializer__m_getInvalidInfo_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            Initializer__m_getInvalidInfo_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), Initializer__uget_staticPagesPassword((this)), Initializer__sget_MINPASSWORD, Initializer__sget_MAX)) <> 0) THEN
+        IF ((jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), Initializer__uget_staticPagesPassword((this)), Initializer__sget_MINPASSWORD, Initializer__sget_MAX)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_concat(jr_concat(jr_concat(jr_str("Static Pages DB password should be < "), jr_strOfLong(Initializer__sget_MAX)), jr_str(" and > ")), jr_strOfLong(Initializer__sget_MINPASSWORD)), jr_str(" characters in length.<br />")))
             IF (jexc <> 0) THEN
                 Initializer__m_getInvalidInfo_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            Initializer__m_getInvalidInfo_0 = 0
+            EXIT FUNCTION
         END IF
         IF (jnot((l_isJdbcDriversValid)) <> 0) THEN
-            jdis = jm_append_1((l_stringBuffer), jr_strOf(Initializer__u_getJdbcDriverSolutionInfo_0((this))))
+            jdis = jm_append_1__hS((l_stringBuffer), Initializer__u_getJdbcDriverSolutionInfo_0((this)))
             IF (jexc <> 0) THEN
                 Initializer__m_getInvalidInfo_0 = 0
                 EXIT FUNCTION

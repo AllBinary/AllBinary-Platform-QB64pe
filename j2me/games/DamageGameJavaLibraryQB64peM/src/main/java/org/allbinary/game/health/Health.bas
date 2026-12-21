@@ -131,12 +131,15 @@ FUNCTION Health__m_heal_1__pI&& (this AS _INTEGER64, p_ahealth AS _INTEGER64)
             Health__m_heal_1__pI = 0
             EXIT FUNCTION
         END IF
-        IF (l_newHealth > jm_getMaxHealth_0((this))) THEN
+        IF ((l_newHealth > jm_getMaxHealth_0((this))) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setHealth_1__hI((this), jm_getMaxHealth_0((this)))
             IF (jexc <> 0) THEN
                 Health__m_heal_1__pI = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            Health__m_heal_1__pI = 0
+            EXIT FUNCTION
         ELSE
             jdis = jm_setHealth_1__hI((this), (l_newHealth))
             IF (jexc <> 0) THEN
@@ -157,8 +160,11 @@ FUNCTION Health__m_healMax_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Health__m_isDamaged_0&& (this AS _INTEGER64)
-        IF (jm_getHealth_0((this)) <> jm_getMaxHealth_0((this))) THEN
+        IF ((jm_getHealth_0((this)) <> jm_getMaxHealth_0((this))) _ANDALSO (jexc = 0)) THEN
             Health__m_isDamaged_0 = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            Health__m_isDamaged_0 = 0
             EXIT FUNCTION
         ELSE
             Health__m_isDamaged_0 = 0
@@ -220,7 +226,10 @@ FUNCTION Health__m_damage_1__pI&& (this AS _INTEGER64, p_ahealth AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Health__m_isAlive_0&& (this AS _INTEGER64)
-        IF (jm_getHealth_0((this)) <= 0) THEN
+        IF ((jm_getHealth_0((this)) <= 0) _ANDALSO (jexc = 0)) THEN
+            Health__m_isAlive_0 = 0
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
             Health__m_isAlive_0 = 0
             EXIT FUNCTION
         ELSE
@@ -246,12 +255,15 @@ END FUNCTION
 FUNCTION Health__m_setHealth_1__pI&& (this AS _INTEGER64, p_health AS _INTEGER64)
     DIM l_health AS _INTEGER64
     l_health = p_health
-        IF (l_health > jm_getMaxHealth_0((this))) THEN
+        IF ((l_health > jm_getMaxHealth_0((this))) _ANDALSO (jexc = 0)) THEN
             jdis = Health__uset_health((this), jm_getMaxHealth_0((this)))
             IF (jexc <> 0) THEN
                 Health__m_setHealth_1__pI = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            Health__m_setHealth_1__pI = 0
+            EXIT FUNCTION
         ELSEIF (l_health < 0) THEN
             jdis = Health__uset_health((this), 0)
         ELSE

@@ -103,23 +103,35 @@ FUNCTION ImageArraySpecialAnimation__m_reset_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageArraySpecialAnimation__m_nextFrame_0&& (this AS _INTEGER64)
-        IF (jm_getFrame_0((this)) > 0) THEN
-            IF (jm_isTime_1__hL(ImageArraySpecialAnimation__uget_timeDelayHelper((this)), jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_getFrame_0((this)) > 0) _ANDALSO (jexc = 0)) THEN
+            IF ((jm_isTime_1__hL(ImageArraySpecialAnimation__uget_timeDelayHelper((this)), jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_previousFrame_0((this))
                 IF (jexc <> 0) THEN
                     ImageArraySpecialAnimation__m_nextFrame_0 = 0
                     EXIT FUNCTION
                 END IF
-                IF (jm_getFrame_0((this)) = 0) THEN
+                IF ((jm_getFrame_0((this)) = 0) _ANDALSO (jexc = 0)) THEN
                     jdis = ImageArraySpecialAnimation__uset_loopCount((this), ji((ImageArraySpecialAnimation__uget_loopCount((this)) + 1)))
+                ELSEIF (jexc <> 0) THEN
+                    ImageArraySpecialAnimation__m_nextFrame_0 = 0
+                    EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                ImageArraySpecialAnimation__m_nextFrame_0 = 0
+                EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ImageArraySpecialAnimation__m_nextFrame_0 = 0
+            EXIT FUNCTION
         END IF
     ImageArraySpecialAnimation__m_nextFrame_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageArraySpecialAnimation__m_isComplete_0&& (this AS _INTEGER64)
-        IF ((ImageArraySpecialAnimation__uget_loopCount((this)) < ImageArraySpecialAnimation__uget_loopCountTotal((this))) _ORELSE (jm_getFrame_0((this)) <> 0)) THEN
+        IF (((ImageArraySpecialAnimation__uget_loopCount((this)) < ImageArraySpecialAnimation__uget_loopCountTotal((this))) _ORELSE (jm_getFrame_0((this)) <> 0)) _ANDALSO (jexc = 0)) THEN
+            ImageArraySpecialAnimation__m_isComplete_0 = 0
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
             ImageArraySpecialAnimation__m_isComplete_0 = 0
             EXIT FUNCTION
         ELSE

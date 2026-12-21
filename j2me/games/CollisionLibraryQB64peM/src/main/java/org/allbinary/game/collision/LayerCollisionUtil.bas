@@ -70,12 +70,15 @@ FUNCTION LayerCollisionUtil__init_0&& (this AS _INTEGER64)
             LayerCollisionUtil__init_0 = 0
             EXIT FUNCTION
         END IF
-        IF ((jm_isAnyThreed_0(OpenGLFeatureUtil__s_getInstance_0) <> 0) _ANDALSO (jnot(jm_isFeature_1__hU((l_features), jgetf_COLLISIONS_FORCED_TWO_DIMENSIONAL((l_gameFeatureFactory)))) <> 0)) THEN
+        IF (((jm_isAnyThreed_0(OpenGLFeatureUtil__s_getInstance_0) <> 0) _ANDALSO (jnot(jm_isFeature_1__hU((l_features), jgetf_COLLISIONS_FORCED_TWO_DIMENSIONAL((l_gameFeatureFactory)))) <> 0)) _ANDALSO (jexc = 0)) THEN
             jdis = LayerCollisionUtil__uset_collisionProcessor((this), CollisionThreedProcessor__new_0)
             IF (jexc <> 0) THEN
                 LayerCollisionUtil__init_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            LayerCollisionUtil__init_0 = 0
+            EXIT FUNCTION
         ELSE
             jdis = LayerCollisionUtil__uset_collisionProcessor((this), Collision2DProcessor__new_0)
             IF (jexc <> 0) THEN

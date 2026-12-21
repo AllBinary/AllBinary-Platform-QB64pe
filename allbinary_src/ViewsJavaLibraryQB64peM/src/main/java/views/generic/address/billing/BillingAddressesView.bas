@@ -87,7 +87,7 @@ FUNCTION BillingAddressesView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER6
     DIM l_e AS _INTEGER64
     l_document = p_document
         DO
-            l_billingAddressesNode = jm_createElement_1__hU((l_document), BillingAddressData__sget_MULTIPLE)
+            l_billingAddressesNode = jm_createElement_1__hS((l_document), BillingAddressData__sget_MULTIPLE)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -110,7 +110,7 @@ FUNCTION BillingAddressesView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER6
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_appendChild_1__hU((l_billingAddressesNode), jm_toXmlNode_1__hO__xDocument((l_streetAddress), (l_document)))
+                jdis = jm_appendChild_1__hU__xNode((l_billingAddressesNode), jm_toXmlNode_1__hO__xDocument((l_streetAddress), (l_document)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -118,7 +118,7 @@ FUNCTION BillingAddressesView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER6
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hU((l_billingAddressesNode), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), StreetAddressData__sget_NUMBEROFADDRESSES, jm_toString_0(Integer__new_1(jm_size_0(BillingAddressesView__uget_streetAddresses((this)))))))
+            jdis = jm_appendChild_1__hU__xNode((l_billingAddressesNode), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), StreetAddressData__sget_NUMBEROFADDRESSES, jm_toString_0(Integer__new_1(jm_size_0(BillingAddressesView__uget_streetAddresses((this)))))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -129,12 +129,15 @@ FUNCTION BillingAddressesView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER6
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_XSLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_XSLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(BillingAddressesView__uget_logUtil((this)), jgetf_FAILURE(BillingAddressesView__uget_commonStrings((this))), (this), jr_str("toXmlNode"), (l_e))
                 IF (jexc <> 0) THEN
                     BillingAddressesView__m_toXmlNode_1__pO__xDocument = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                BillingAddressesView__m_toXmlNode_1__pO__xDocument = 0
+                EXIT FUNCTION
             END IF
             BillingAddressesView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
@@ -163,18 +166,24 @@ FUNCTION BillingAddressesView__m_view_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             BillingAddressesView__m_view_0 = HttpStoreComponentView__m_view_0((this))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(BillingAddressesView__uget_logUtil((this)), jgetf_EXCEPTION(BillingAddressesView__uget_commonStrings((this))), (this), jr_str("view()"), (l_e))
                 IF (jexc <> 0) THEN
                     BillingAddressesView__m_view_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                BillingAddressesView__m_view_0 = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN

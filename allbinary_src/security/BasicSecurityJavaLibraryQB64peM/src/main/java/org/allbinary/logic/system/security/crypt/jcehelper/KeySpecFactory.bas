@@ -101,12 +101,22 @@ FUNCTION KeySpecFactory__m_getInstance_2__pSA__xString_byteA&& (this AS _INTEGER
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_compareTo_2__hSS((l_tsUtil), (l_algorithm), KeySpecFactory__uget_DES((this))) = 0) THEN
+            IF ((jm_compareTo_2__hSS((l_tsUtil), (l_algorithm), KeySpecFactory__uget_DES((this))) = 0) _ANDALSO (jexc = 0)) THEN
                 KeySpecFactory__m_getInstance_2__pSA__xString_byteA = DESKeySpec__new_1((l_keyData))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
                 EXIT FUNCTION
-            ELSEIF (jm_compareTo_2__hSS((l_tsUtil), (l_algorithm), KeySpecFactory__uget_DESEDE((this))) = 0) THEN
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
+            ELSEIF ((jm_compareTo_2__hSS((l_tsUtil), (l_algorithm), KeySpecFactory__uget_DESEDE((this))) = 0) _ANDALSO (jexc = 0)) THEN
                 KeySpecFactory__m_getInstance_2__pSA__xString_byteA = DESedeKeySpec__new_1((l_keyData))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 jdis = jthrow(RuntimeException__new_0)
                 IF (jexc <> 0) THEN

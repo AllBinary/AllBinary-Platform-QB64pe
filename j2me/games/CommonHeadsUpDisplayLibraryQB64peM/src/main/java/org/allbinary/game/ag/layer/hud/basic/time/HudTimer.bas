@@ -89,6 +89,10 @@ END FUNCTION
 FUNCTION HudTimer__m_start_0&& (this AS _INTEGER64)
         jdis = HudTimer__uset_hundredthTime((this), 0)
         jdis = HudTimer__uset_startTime((this), jgetf_startTime(HudTimer__uget_gameTickTimeDelayHelper((this))))
+        IF (jexc <> 0) THEN
+            HudTimer__m_start_0 = 0
+            EXIT FUNCTION
+        END IF
     HudTimer__m_start_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -103,6 +107,10 @@ FUNCTION HudTimer__m_update_0&& (this AS _INTEGER64)
     DIM l_currentTime AS _INTEGER64
         l_lastLowerTime = HudTimer__uget_hundredthTime((this))
         l_currentTime = (jlsub((jladd(HudTimer__uget_modifier((this)), jgetf_startTime(HudTimer__uget_gameTickTimeDelayHelper((this))))), HudTimer__uget_startTime((this))))
+        IF (jexc <> 0) THEN
+            HudTimer__m_update_0 = 0
+            EXIT FUNCTION
+        END IF
         IF (l_currentTime < 0) THEN
             l_currentTime = 0
         END IF

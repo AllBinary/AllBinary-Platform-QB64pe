@@ -94,7 +94,7 @@ FUNCTION BasePathFinderGraphVisitor__m_fixPath_3__pOOO__xBasicArrayList_BasicArr
                     l_index = ji((l_index - 1))
                 END IF
                 jfirst_N68980 = 0
-                IF (NOT (l_index >= 0)) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_startPathFindingNode = jm_get_1__hI((l_startPathFindingNodeList), (l_index))

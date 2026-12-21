@@ -113,7 +113,7 @@ FUNCTION SelectionHudPaintable__m_updateMeasurement_1__pO__xGraphics&& (this AS 
             SelectionHudPaintable__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setHeight_1__hU((this), ji((jgetf_STANDARD_BUTTON_SIZE((l_commonButtons)) + jm_getHeight_0((l_font)))))
+        jdis = jm_setHeight_1__hI((this), ji((jgetf_STANDARD_BUTTON_SIZE((l_commonButtons)) + jm_getHeight_0((l_font)))))
         IF (jexc <> 0) THEN
             SelectionHudPaintable__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION

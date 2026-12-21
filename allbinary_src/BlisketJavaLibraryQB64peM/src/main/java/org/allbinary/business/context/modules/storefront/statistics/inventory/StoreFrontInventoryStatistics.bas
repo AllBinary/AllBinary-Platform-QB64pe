@@ -37,7 +37,7 @@ FUNCTION StoreFrontInventoryStatistics__init_1&& (this AS _INTEGER64, p_storeFro
     DIM l_itemVector AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N69906 AS _INTEGER64
+    DIM jfirst_N69920 AS _INTEGER64
     DIM l_itemInterface AS _INTEGER64
     DIM l_numberInStock AS _INTEGER64
     DIM l_itemPriceMoney AS _INTEGER64
@@ -70,12 +70,12 @@ FUNCTION StoreFrontInventoryStatistics__init_1&& (this AS _INTEGER64, p_storeFro
         END IF
         
             l_index = 0
-            jfirst_N69906 = -1
+            jfirst_N69920 = -1
             DO
-                IF (NOT jfirst_N69906) THEN
+                IF (NOT jfirst_N69920) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N69906 = 0
+                jfirst_N69920 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -83,7 +83,7 @@ FUNCTION StoreFrontInventoryStatistics__init_1&& (this AS _INTEGER64, p_storeFro
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_numberInStock = jm_intValue_0(Integer__s_valueOf_1__hU(jm_getNumber_0((l_itemInterface))))
+            l_numberInStock = jm_intValue_0(Integer__s_valueOfString_1(jm_getNumber_0((l_itemInterface))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

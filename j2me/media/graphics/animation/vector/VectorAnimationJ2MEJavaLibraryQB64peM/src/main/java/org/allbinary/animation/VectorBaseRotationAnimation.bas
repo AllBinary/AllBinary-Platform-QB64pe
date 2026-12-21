@@ -165,21 +165,24 @@ FUNCTION VectorBaseRotationAnimation__m_paintXY_3__pOII__xGraphics_int_int&& (th
                 EXIT DO
             END IF
             l_size = jr_alen((l_currentPointsFrame))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             l_index = ji((l_size - 2))
             DO WHILE (jr_predec(l_index) >= 0)
-                l_nextPoint = jr_aget((l_currentPointsFrame), (l_index))
+                jdis = jasg(l_nextPoint, jr_aget((l_currentPointsFrame), (l_index)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_point = jr_aget((l_currentPointsFrame), ji((l_index + 1)))
+                jdis = jasg(l_point, jr_aget((l_currentPointsFrame), ji((l_index + 1))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_nextPointX = jr_aget((l_nextPoint), 0)
+                jdis = jasg(l_nextPointX, jr_aget((l_nextPoint), 0))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_nextPointY = jr_aget((l_nextPoint), 1)
+                jdis = jasg(l_nextPointY, jr_aget((l_nextPoint), 1))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF

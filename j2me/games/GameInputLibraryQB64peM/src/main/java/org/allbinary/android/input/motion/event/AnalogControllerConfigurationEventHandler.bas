@@ -81,12 +81,15 @@ END FUNCTION
 FUNCTION AnalogControllerConfigurationEventHandler__m_addListener_1__pO__xAnalogControllerConfigurationEventListenerInterface&& (this AS _INTEGER64, p_analogControllerConfigurationEventListenerInterface AS _INTEGER64)
     DIM l_analogControllerConfigurationEventListenerInterface AS _INTEGER64
     l_analogControllerConfigurationEventListenerInterface = p_analogControllerConfigurationEventListenerInterface
-        IF (jnot(jm_contains_1__hO__xAnalogControllerConfigurationEventListenerInterface(AnalogControllerConfigurationEventHandler__uget_list((this)), (l_analogControllerConfigurationEventListenerInterface))) <> 0) THEN
+        IF ((jnot(jm_contains_1__hO__xAnalogControllerConfigurationEventListenerInterface(AnalogControllerConfigurationEventHandler__uget_list((this)), (l_analogControllerConfigurationEventListenerInterface))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_add_1__hO__xAnalogControllerConfigurationEventListenerInterface(AnalogControllerConfigurationEventHandler__uget_list((this)), (l_analogControllerConfigurationEventListenerInterface))
             IF (jexc <> 0) THEN
                 AnalogControllerConfigurationEventHandler__m_addListener_1__pO__xAnalogControllerConfigurationEventListenerInterface = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            AnalogControllerConfigurationEventHandler__m_addListener_1__pO__xAnalogControllerConfigurationEventListenerInterface = 0
+            EXIT FUNCTION
         END IF
     AnalogControllerConfigurationEventHandler__m_addListener_1__pO__xAnalogControllerConfigurationEventListenerInterface = 0
     EXIT FUNCTION
@@ -133,7 +136,7 @@ FUNCTION AnalogControllerConfigurationEventHandler__m_fireEvent_1__pO__xAllBinar
             jfirst_N67668 = -1
             DO
                 jfirst_N67668 = 0
-                IF (NOT (jr_predec(l_index) >= 0)) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (jr_predec(l_index) >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             DO

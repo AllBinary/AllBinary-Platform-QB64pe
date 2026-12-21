@@ -196,7 +196,7 @@ FUNCTION StoreThemeCategory__m_addThemes_1__pO__xNode&& (this AS _INTEGER64, p_n
     DIM l_themesNode AS _INTEGER64
     DIM l_nodeList AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N72576 AS _INTEGER64
+    DIM jfirst_N72590 AS _INTEGER64
     DIM l_themeNode AS _INTEGER64
     l_node = p_node
         l_themesNode = DomSearchHelper__s_getNode_2__hSU(jgetf_NAME(ThemesData__s_getInstance_0), jm_getChildNodes_0((l_node)))
@@ -211,24 +211,26 @@ FUNCTION StoreThemeCategory__m_addThemes_1__pO__xNode&& (this AS _INTEGER64, p_n
         END IF
         
             l_index = 0
-            jfirst_N72576 = -1
+            jfirst_N72590 = -1
             DO
-                IF (NOT jfirst_N72576) THEN
+                IF (NOT jfirst_N72590) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N72576 = 0
-                IF (NOT (l_index < jm_getLength_0((l_nodeList)))) THEN
+                jfirst_N72590 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (l_index < jm_getLength_0((l_nodeList))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_themeNode = jm_item_1__hI((l_nodeList), (l_index))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_compareTo_1__hS(jm_getNodeName_0((l_themeNode)), jgetf_NAME(ThemeData__s_getInstance_0)) = 0) THEN
-                jdis = jm_add_1__hO__xThemeValidation(StoreThemeCategory__uget_themeVector((this)), ThemeValidation__new_2((this), (l_themeNode)))
+            IF ((jm_compareTo_1__hS(jm_getNodeName_0((l_themeNode)), jgetf_NAME(ThemeData__s_getInstance_0)) = 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_add_1__hO__xThemeValidation(StoreThemeCategory__uget_themeVector((this)), ThemeValidation__new_b_2((this), (l_themeNode)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
@@ -256,7 +258,10 @@ FUNCTION StoreThemeCategory__m_getThemes_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION StoreThemeCategory__m_isValid_0&& (this AS _INTEGER64)
-        IF (jnot(jm_booleanValue_0(Category__m_isValid_0((this)))) <> 0) THEN
+        IF ((jnot(jm_booleanValue_0(Category__m_isValid_0((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
+            StoreThemeCategory__m_isValid_0 = 0
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
             StoreThemeCategory__m_isValid_0 = 0
             EXIT FUNCTION
         END IF

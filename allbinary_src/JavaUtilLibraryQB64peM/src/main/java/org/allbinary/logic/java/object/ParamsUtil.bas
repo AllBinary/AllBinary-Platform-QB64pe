@@ -73,7 +73,7 @@ FUNCTION ParamsUtil__s_viewParams_1__pA&& (p_params AS _INTEGER64)
                         l_index = ji((l_index + 1))
                     END IF
                     jfirst_N66550 = 0
-                    IF (NOT (l_index < jr_alen((l_params)))) THEN
+                    IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_params))) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
                 jdis = jm_append_1__hS((l_stringBuffer), jr_str(" "))

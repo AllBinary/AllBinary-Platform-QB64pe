@@ -69,15 +69,15 @@ FUNCTION RTSTouchButtonsBuilder__m_getList_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_addAllList_1__hU((l_list), jm_getList_0(BasicTouchButtonsBuilder__new_0))
+            jdis = jm_addAllList_1__hU__xBasicArrayList((l_list), jm_getList_0(BasicTouchButtonsBuilder__new_0))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_addAllList_1__hU((l_list), jm_getList_0(BuildingScrollTouchButtonsBuilder__new_0))
+            jdis = jm_addAllList_1__hU__xBasicArrayList((l_list), jm_getList_0(BuildingScrollTouchButtonsBuilder__new_0))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_addAllList_1__hU((l_list), jm_getList_0(UpgradeDowngradeTouchButtonsBuilder__new_0))
+            jdis = jm_addAllList_1__hU__xBasicArrayList((l_list), jm_getList_0(UpgradeDowngradeTouchButtonsBuilder__new_0))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

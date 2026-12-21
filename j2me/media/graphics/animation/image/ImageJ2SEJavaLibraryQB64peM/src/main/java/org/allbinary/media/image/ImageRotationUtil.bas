@@ -89,7 +89,7 @@ FUNCTION ImageRotationUtil__m_rotateImage_3__pOOI__xImage_Image_int&& (this AS _
     l_originalImage = p_originalImage
     l_image = p_image
     l_totalAngle = p_totalAngle
-        IF (jm_isMutable_0((l_image)) <> 0) THEN
+        IF ((jm_isMutable_0((l_image)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_j2seImage = l_image
             l_newBufferedImage = jm_getImage_0((l_j2seImage))
             IF (jexc <> 0) THEN
@@ -97,13 +97,16 @@ FUNCTION ImageRotationUtil__m_rotateImage_3__pOOI__xImage_Image_int&& (this AS _
                 EXIT FUNCTION
             END IF
             l_originalAwtImage = 0
-            IF (jm_isMutable_0((l_originalImage)) <> 0) THEN
+            IF ((jm_isMutable_0((l_originalImage)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_originalJ2SEImage = l_originalImage
                 l_originalAwtImage = jm_getImage_0((l_originalJ2SEImage))
                 IF (jexc <> 0) THEN
                     ImageRotationUtil__m_rotateImage_3__pOOI__xImage_Image_int = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                ImageRotationUtil__m_rotateImage_3__pOOI__xImage_Image_int = 0
+                EXIT FUNCTION
             ELSE
                 l_originalJ2SEImage = l_originalImage
                 l_originalAwtImage = jm_getImage_0((l_originalJ2SEImage))
@@ -117,6 +120,9 @@ FUNCTION ImageRotationUtil__m_rotateImage_3__pOOI__xImage_Image_int&& (this AS _
                 ImageRotationUtil__m_rotateImage_3__pOOI__xImage_Image_int = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ImageRotationUtil__m_rotateImage_3__pOOI__xImage_Image_int = 0
+            EXIT FUNCTION
         ELSE
             jdis = PreLogUtil__s_putOE_4__hSOSO(jr_str("Not Mutable"), (this), jr_str("getRotatedImage"), Exception__new_0)
             IF (jexc <> 0) THEN
@@ -143,15 +149,18 @@ FUNCTION ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int&& (this AS _
             ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isMutable_0((l_image)) <> 0) THEN
+        IF ((jm_isMutable_0((l_image)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_originalAwtImage = 0
-            IF (jm_isMutable_0((l_originalImage)) <> 0) THEN
+            IF ((jm_isMutable_0((l_originalImage)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_originalJ2SEImage = l_originalImage
                 l_originalAwtImage = jm_getImage_0((l_originalJ2SEImage))
                 IF (jexc <> 0) THEN
                     ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int = 0
+                EXIT FUNCTION
             ELSE
                 l_originalJ2SEImage = l_originalImage
                 l_originalAwtImage = jm_getImage_0((l_originalJ2SEImage))
@@ -172,6 +181,9 @@ FUNCTION ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int&& (this AS _
                 EXIT FUNCTION
             END IF
             ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int = l_image
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int = 0
             EXIT FUNCTION
         ELSE
             jdis = jthrow(Exception__new_1(jr_str("Not Mutable")))

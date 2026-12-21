@@ -85,11 +85,11 @@ FUNCTION SmallDelete__m_deleteAtStart_2__pSS&& (this AS _INTEGER64, p_start AS _
         DO
             l_beginIndex = 0
             l_endIndex = 0
-            l_beginIndex = jm_indexOf_1__hS(SmallDelete__uget_string((this)), (l_start))
+            jdis = jasg(l_beginIndex, jm_indexOf_1__hS(SmallDelete__uget_string((this)), (l_start)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_endIndex = jm_indexOf_1__hS(SmallDelete__uget_string((this)), (l_end))
+            jdis = jasg(l_endIndex, jm_indexOf_1__hS(SmallDelete__uget_string((this)), (l_end)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -120,12 +120,15 @@ FUNCTION SmallDelete__m_deleteAtStart_2__pSS&& (this AS _INTEGER64, p_start AS _
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_IDLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_IDLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(SmallDelete__uget_logUtil((this)), jgetf_EXCEPTION(SmallDelete__uget_commonStrings((this))), (this), jr_str("deleteAtStart"), (l_e))
                 IF (jexc <> 0) THEN
                     SmallDelete__m_deleteAtStart_2__pSS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                SmallDelete__m_deleteAtStart_2__pSS = 0
+                EXIT FUNCTION
             END IF
             SmallDelete__m_deleteAtStart_2__pSS = 0
             EXIT FUNCTION
@@ -154,11 +157,11 @@ FUNCTION SmallDelete__m_deleteBetween_3__pSSS&& (this AS _INTEGER64, p_start AS 
         DO
             l_beginIndex = 0
             l_endIndex = 0
-            l_beginIndex = jm_indexOf_1__hS(SmallDelete__uget_string((this)), (l_start))
+            jdis = jasg(l_beginIndex, jm_indexOf_1__hS(SmallDelete__uget_string((this)), (l_start)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_endIndex = jm_indexOf_1__hS(SmallDelete__uget_string((this)), (l_end))
+            jdis = jasg(l_endIndex, jm_indexOf_1__hS(SmallDelete__uget_string((this)), (l_end)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -193,12 +196,15 @@ FUNCTION SmallDelete__m_deleteBetween_3__pSSS&& (this AS _INTEGER64, p_start AS 
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_IDLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_IDLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(SmallDelete__uget_logUtil((this)), jgetf_EXCEPTION(SmallDelete__uget_commonStrings((this))), (this), jr_str("deleteAtStart"), (l_e))
                 IF (jexc <> 0) THEN
                     SmallDelete__m_deleteBetween_3__pSSS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                SmallDelete__m_deleteBetween_3__pSSS = 0
+                EXIT FUNCTION
             END IF
             SmallDelete__m_deleteBetween_3__pSSS = 0
             EXIT FUNCTION

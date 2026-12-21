@@ -96,7 +96,7 @@ FUNCTION BaseGameBehavior__m_pause_1__pO__xAllBinaryGameCanvas&& (this AS _INTEG
             BaseGameBehavior__m_pause_1__pO__xAllBinaryGameCanvas = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isDefault_1__hU((l_features), jgetf_OPENGL_AS_GAME_THREAD(OpenGLFeatureFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_isDefault_1__hU((l_features), jgetf_OPENGL_AS_GAME_THREAD(OpenGLFeatureFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_currentDisplayableFactory = CurrentDisplayableFactory__s_getInstance_0
             IF (jexc <> 0) THEN
                 BaseGameBehavior__m_pause_1__pO__xAllBinaryGameCanvas = 0
@@ -107,6 +107,9 @@ FUNCTION BaseGameBehavior__m_pause_1__pO__xAllBinaryGameCanvas&& (this AS _INTEG
                 BaseGameBehavior__m_pause_1__pO__xAllBinaryGameCanvas = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            BaseGameBehavior__m_pause_1__pO__xAllBinaryGameCanvas = 0
+            EXIT FUNCTION
         END IF
     BaseGameBehavior__m_pause_1__pO__xAllBinaryGameCanvas = 0
     EXIT FUNCTION
@@ -115,7 +118,7 @@ FUNCTION BaseGameBehavior__m_unPause_1__pO__xAllBinaryGameCanvas&& (this AS _INT
     DIM l_allBinaryGameCanvas AS _INTEGER64
     DIM l_currentDisplayableFactory AS _INTEGER64
     l_allBinaryGameCanvas = p_allBinaryGameCanvas
-        IF (jm_isDefault_1__hU(Features__s_getInstance_0, jgetf_OPENGL_AS_GAME_THREAD(OpenGLFeatureFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_isDefault_1__hU(Features__s_getInstance_0, jgetf_OPENGL_AS_GAME_THREAD(OpenGLFeatureFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_currentDisplayableFactory = CurrentDisplayableFactory__s_getInstance_0
             IF (jexc <> 0) THEN
                 BaseGameBehavior__m_unPause_1__pO__xAllBinaryGameCanvas = 0
@@ -131,6 +134,9 @@ FUNCTION BaseGameBehavior__m_unPause_1__pO__xAllBinaryGameCanvas&& (this AS _INT
                 BaseGameBehavior__m_unPause_1__pO__xAllBinaryGameCanvas = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            BaseGameBehavior__m_unPause_1__pO__xAllBinaryGameCanvas = 0
+            EXIT FUNCTION
         END IF
     BaseGameBehavior__m_unPause_1__pO__xAllBinaryGameCanvas = 0
     EXIT FUNCTION

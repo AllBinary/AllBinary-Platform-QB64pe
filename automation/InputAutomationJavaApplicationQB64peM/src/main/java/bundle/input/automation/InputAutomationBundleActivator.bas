@@ -174,12 +174,15 @@ FUNCTION InputAutomationBundleActivator__m_stop_1__pO__xBundleContext&& (this AS
             InputAutomationBundleActivator__m_stop_1__pO__xBundleContext = 0
             EXIT FUNCTION
         END IF
-        IF (InputAutomationJFrame__s_getInstance_0 <> 0) THEN
+        IF ((InputAutomationJFrame__s_getInstance_0 <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = InputAutomationJFrame__s_destroy_0
             IF (jexc <> 0) THEN
                 InputAutomationBundleActivator__m_stop_1__pO__xBundleContext = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            InputAutomationBundleActivator__m_stop_1__pO__xBundleContext = 0
+            EXIT FUNCTION
         ELSE
             jdis = jm_putF_3__hSOS(InputAutomationBundleActivator__uget_logUtil((this)), jr_str("Nothing to stop"), (this), jr_str("stop"))
             IF (jexc <> 0) THEN

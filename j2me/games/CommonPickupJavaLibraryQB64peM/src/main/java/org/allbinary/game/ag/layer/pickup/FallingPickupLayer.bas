@@ -70,7 +70,7 @@ END FUNCTION
 FUNCTION FallingPickupLayer__m_processTick_1__pO__xAllBinaryLayerManager&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
     DIM l_allBinaryLayerManager AS _INTEGER64
     l_allBinaryLayerManager = p_allBinaryLayerManager
-        jdis = jm_setPosition_3__hUUU((this), FallingPickupLayer__uget_x((this)), ji((FallingPickupLayer__uget_y((this)) + 1)), FallingPickupLayer__uget_z((this)))
+        jdis = jm_setPosition_3__hIII((this), FallingPickupLayer__uget_x((this)), ji((FallingPickupLayer__uget_y((this)) + 1)), FallingPickupLayer__uget_z((this)))
         IF (jexc <> 0) THEN
             FallingPickupLayer__m_processTick_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION

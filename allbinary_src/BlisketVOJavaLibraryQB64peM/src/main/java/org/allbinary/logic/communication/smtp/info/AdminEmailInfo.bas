@@ -48,7 +48,7 @@ FUNCTION AdminEmailInfo__init_2&& (this AS _INTEGER64, p_subject AS _INTEGER64, 
             EXIT FUNCTION
         END IF
         jdis = AdminEmailInfo__initFields((this))
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
                 AdminEmailInfo__init_2 = 0
@@ -59,6 +59,9 @@ FUNCTION AdminEmailInfo__init_2&& (this AS _INTEGER64, p_subject AS _INTEGER64, 
                 AdminEmailInfo__init_2 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            AdminEmailInfo__init_2 = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_init_0((this))
         IF (jexc <> 0) THEN

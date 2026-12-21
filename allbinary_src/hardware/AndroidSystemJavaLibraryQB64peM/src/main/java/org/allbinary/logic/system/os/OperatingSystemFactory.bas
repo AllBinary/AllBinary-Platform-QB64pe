@@ -109,7 +109,7 @@ FUNCTION OperatingSystemFactory__m_getOperatingSystemInstance_0&& (this AS _INTE
             END IF
             IF (jnot(OperatingSystemFactory__uget_hasDetected((this))) <> 0) THEN
                 jdis = OperatingSystemFactory__uset_hasDetected((this), 1)
-                IF (jm_indexOf_1__hS((l_osName), jgetf_ANDROID(OperatingSystems__s_getInstance_0)) >= 0) THEN
+                IF ((jm_indexOf_1__hS((l_osName), jgetf_ANDROID(OperatingSystems__s_getInstance_0)) >= 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_putF_3__hSOS(OperatingSystemFactory__uget_logUtil((this)), jr_str("Found a Android OS"), (this), jgetf_GET_INSTANCE((l_commonStrings)))
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -122,7 +122,9 @@ FUNCTION OperatingSystemFactory__m_getOperatingSystemInstance_0&& (this AS _INTE
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                ELSEIF (jm_indexOf_1__hS((l_osName), jgetf_HARMONY(OperatingSystems__s_getInstance_0)) >= 0) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jm_indexOf_1__hS((l_osName), jgetf_HARMONY(OperatingSystems__s_getInstance_0)) >= 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_putF_3__hSOS(OperatingSystemFactory__uget_logUtil((this)), jr_str("Found a Harmony OS"), (this), jgetf_GET_INSTANCE((l_commonStrings)))
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -135,6 +137,8 @@ FUNCTION OperatingSystemFactory__m_getOperatingSystemInstance_0&& (this AS _INTE
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 ELSE
                     jdis = jthrow(Exception__new_1(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("OS Not Supported: ")), (l_osName)))))
                     IF (jexc <> 0) THEN

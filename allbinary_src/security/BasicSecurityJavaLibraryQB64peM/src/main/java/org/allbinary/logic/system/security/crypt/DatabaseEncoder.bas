@@ -76,24 +76,29 @@ FUNCTION DatabaseEncoder__s_encode_1__pA&& (p_value AS _INTEGER64)
                         l_index = ji((l_index + 1))
                     END IF
                     jfirst_N69125 = 0
-                    IF (NOT (l_index < jr_alen((l_array)))) THEN
+                    IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_array))) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
                 jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0(Byte__new_1(jr_aget((l_array), (l_index)))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (l_index < ji((jr_alen((l_array)) - 1))) THEN
+                IF ((l_index < ji((jr_alen((l_array)) - 1))) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_append_1__hS((l_stringBuffer), jgetf_SPACE(CommonSeps__s_getInstance_0))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             DatabaseEncoder__s_encode_1__pA = jm_toString_0((l_stringBuffer))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -162,7 +167,7 @@ FUNCTION DatabaseEncoder__s_decode_1__pS&& (p_value AS _INTEGER64)
                     IF (NOT (l_index < l_size)) THEN
                         EXIT DO
                     END IF
-                l_byteOfData = jr_aget(jgetf_objectArray((l_vector)), (l_index))
+                jdis = jasg(l_byteOfData, jr_aget(jgetf_objectArray((l_vector)), (l_index)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF

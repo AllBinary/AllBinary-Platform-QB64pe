@@ -85,7 +85,7 @@ FUNCTION TouchButtonsListBuilder__m_addList_1__pO__xBasicArrayList&& (this AS _I
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_addAllList_1__hU((l_list), jm_getList_0((l_baseTouchInput)))
+            jdis = jm_addAllList_1__hU__xBasicArrayList((l_list), jm_getList_0((l_baseTouchInput)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

@@ -90,7 +90,7 @@ FUNCTION WaypointPathRunnable__m_run_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = Thread__s_sleep_1__hU(jladd(15, (ji((WaypointPathRunnable__uget_priorityP((this)) * 2)))))
+            jdis = Thread__s_sleep_1__hL(jladd(15, (ji((WaypointPathRunnable__uget_priorityP((this)) * 2)))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

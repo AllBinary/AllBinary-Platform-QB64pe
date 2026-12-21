@@ -257,6 +257,10 @@ FUNCTION BasicDecimal__m_divideint_1__pI&& (this AS _INTEGER64, p_value AS _INTE
     DIM l_value AS _INTEGER64
     l_value = p_value
         jdis = BasicDecimal__uset_units((this), jldiv(BasicDecimal__uget_units((this)), (l_value)))
+        IF (jexc <> 0) THEN
+            BasicDecimal__m_divideint_1__pI = 0
+            EXIT FUNCTION
+        END IF
         jdis = jm_updateScaled_0((this))
         IF (jexc <> 0) THEN
             BasicDecimal__m_divideint_1__pI = 0
@@ -269,6 +273,10 @@ FUNCTION BasicDecimal__m_dividelong_1__pL&& (this AS _INTEGER64, p_value AS _INT
     DIM l_value AS _INTEGER64
     l_value = p_value
         jdis = BasicDecimal__uset_units((this), jldiv(BasicDecimal__uget_units((this)), (l_value)))
+        IF (jexc <> 0) THEN
+            BasicDecimal__m_dividelong_1__pL = 0
+            EXIT FUNCTION
+        END IF
         jdis = jm_updateScaled_0((this))
         IF (jexc <> 0) THEN
             BasicDecimal__m_dividelong_1__pL = 0
@@ -301,6 +309,10 @@ FUNCTION BasicDecimal__m_getUnscaled_0&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION BasicDecimal__m_updateScaled_0&& (this AS _INTEGER64)
         jdis = BasicDecimal__uset_scaled((this), ji((jldiv(BasicDecimal__uget_units((this)), BasicDecimal__uget_factorValue((this))))))
+        IF (jexc <> 0) THEN
+            BasicDecimal__m_updateScaled_0 = 0
+            EXIT FUNCTION
+        END IF
     BasicDecimal__m_updateScaled_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -86,11 +86,27 @@ FUNCTION BaseImageAnimationFactory__init_7&& (this AS _INTEGER64, p_image AS _IN
         END IF
         jdis = BaseImageAnimationFactory__uset_image((this), (l_image))
         jdis = jsetf_width(BaseImageAnimationFactory__uget_animationFactoryInitializationVisitor((this)), (l_width))
+        IF (jexc <> 0) THEN
+            BaseImageAnimationFactory__init_7 = 0
+            EXIT FUNCTION
+        END IF
         jdis = jsetf_height(BaseImageAnimationFactory__uget_animationFactoryInitializationVisitor((this)), (l_height))
+        IF (jexc <> 0) THEN
+            BaseImageAnimationFactory__init_7 = 0
+            EXIT FUNCTION
+        END IF
         jdis = BaseImageAnimationFactory__uset_animationBehaviorFactory((this), (l_animationBehaviorFactory))
         jdis = BaseImageAnimationFactory__uset_sequenceArray((this), (l_sequenceArray))
         jdis = jsetf_dx(BaseImageAnimationFactory__uget_animationFactoryInitializationVisitor((this)), (l_dx))
+        IF (jexc <> 0) THEN
+            BaseImageAnimationFactory__init_7 = 0
+            EXIT FUNCTION
+        END IF
         jdis = jsetf_dy(BaseImageAnimationFactory__uget_animationFactoryInitializationVisitor((this)), (l_dy))
+        IF (jexc <> 0) THEN
+            BaseImageAnimationFactory__init_7 = 0
+            EXIT FUNCTION
+        END IF
     BaseImageAnimationFactory__init_7 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -130,9 +146,20 @@ FUNCTION BaseImageAnimationFactory__m_setInitialScale_1__pO__xScaleProperties&& 
     DIM l_scaleProperties AS _INTEGER64
     l_scaleProperties = p_scaleProperties
         jdis = BaseImageAnimationFactory__uset_scaleProperties((this), (l_scaleProperties))
-        IF (jgetf_shouldScale(BaseImageAnimationFactory__uget_scaleProperties((this))) <> 0) THEN
+        IF ((jgetf_shouldScale(BaseImageAnimationFactory__uget_scaleProperties((this))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jsetf_scaleWidth(BaseImageAnimationFactory__uget_scaleProperties((this)), jr_d2i((jd2f(jd((jf(jd2f(jl2d(jgetf_width(BaseImageAnimationFactory__uget_animationFactoryInitializationVisitor((this)))))) * jf(jgetf_scaleX(BaseImageAnimationFactory__uget_scaleProperties((this))))))))))
+            IF (jexc <> 0) THEN
+                BaseImageAnimationFactory__m_setInitialScale_1__pO__xScaleProperties = 0
+                EXIT FUNCTION
+            END IF
             jdis = jsetf_scaleHeight(BaseImageAnimationFactory__uget_scaleProperties((this)), jr_d2i((jd2f(jd((jf(jd2f(jl2d(jgetf_height(BaseImageAnimationFactory__uget_animationFactoryInitializationVisitor((this)))))) * jf(jgetf_scaleY(BaseImageAnimationFactory__uget_scaleProperties((this))))))))))
+            IF (jexc <> 0) THEN
+                BaseImageAnimationFactory__m_setInitialScale_1__pO__xScaleProperties = 0
+                EXIT FUNCTION
+            END IF
+        ELSEIF (jexc <> 0) THEN
+            BaseImageAnimationFactory__m_setInitialScale_1__pO__xScaleProperties = 0
+            EXIT FUNCTION
         ELSE
         END IF
     BaseImageAnimationFactory__m_setInitialScale_1__pO__xScaleProperties = 0

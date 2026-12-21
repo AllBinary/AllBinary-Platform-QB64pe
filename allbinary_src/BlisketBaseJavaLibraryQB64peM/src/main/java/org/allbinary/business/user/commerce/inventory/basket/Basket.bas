@@ -67,7 +67,7 @@ FUNCTION Basket__m_addItem_2__pSS&& (this AS _INTEGER64, p_id AS _INTEGER64, p_n
     DIM l_newNumInt AS _INTEGER64
     l_id = p_id
     l_num = p_num
-        IF (jm_containsKey_1__hS(Basket__uget_items((this)), (l_id)) <> 0) THEN
+        IF ((jm_containsKey_1__hS(Basket__uget_items((this)), (l_id)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_oldNumStr = jr_newString1(jm_get_1__hS(Basket__uget_items((this)), (l_id)))
             IF (jexc <> 0) THEN
                 Basket__m_addItem_2__pSS = 0
@@ -93,6 +93,9 @@ FUNCTION Basket__m_addItem_2__pSS&& (this AS _INTEGER64, p_id AS _INTEGER64, p_n
                 Basket__m_addItem_2__pSS = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            Basket__m_addItem_2__pSS = 0
+            EXIT FUNCTION
         ELSE
             jdis = jm_put_2__hSS(Basket__uget_items((this)), (l_id), (l_num))
             IF (jexc <> 0) THEN
@@ -119,12 +122,15 @@ FUNCTION Basket__m_adjustItem_2__pSS&& (this AS _INTEGER64, p_id AS _INTEGER64, 
     DIM l_num AS _INTEGER64
     l_id = p_id
     l_num = p_num
-        IF (jm_intValue_0(Integer__s_valueOfString_1((l_num))) > 0) THEN
+        IF ((jm_intValue_0(Integer__s_valueOfString_1((l_num))) > 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_put_2__hSS(Basket__uget_items((this)), (l_id), (l_num))
             IF (jexc <> 0) THEN
                 Basket__m_adjustItem_2__pSS = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            Basket__m_adjustItem_2__pSS = 0
+            EXIT FUNCTION
         ELSE
             jdis = jm_remove_1__hS(Basket__uget_items((this)), (l_id))
             IF (jexc <> 0) THEN
@@ -144,7 +150,7 @@ FUNCTION Basket__m_getTotalWeight_0&& (this AS _INTEGER64)
     DIM l_itemArray AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N73207 AS _INTEGER64
+    DIM jfirst_N74449 AS _INTEGER64
         l_itemsAndNumberInBasket = jm_getItems_0((this))
         IF (jexc <> 0) THEN
             Basket__m_getTotalWeight_0 = 0
@@ -155,7 +161,7 @@ FUNCTION Basket__m_getTotalWeight_0&& (this AS _INTEGER64)
             Basket__m_getTotalWeight_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_size_0((l_itemsAndNumberInBasket)) > 0) THEN
+        IF ((jm_size_0((l_itemsAndNumberInBasket)) > 0) _ANDALSO (jexc = 0)) THEN
             l_items = jm_keySet_0((l_itemsAndNumberInBasket))
             IF (jexc <> 0) THEN
                 Basket__m_getTotalWeight_0 = 0
@@ -169,14 +175,18 @@ FUNCTION Basket__m_getTotalWeight_0&& (this AS _INTEGER64)
                 EXIT FUNCTION
             END IF
             l_size = jr_alen((l_itemArray))
+            IF (jexc <> 0) THEN
+                Basket__m_getTotalWeight_0 = 0
+                EXIT FUNCTION
+            END IF
             
                 l_index = 0
-                jfirst_N73207 = -1
+                jfirst_N74449 = -1
                 DO
-                    IF (NOT jfirst_N73207) THEN
+                    IF (NOT jfirst_N74449) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N73207 = 0
+                    jfirst_N74449 = 0
                     IF (NOT (l_index < l_size)) THEN
                         EXIT DO
                     END IF
@@ -201,6 +211,9 @@ FUNCTION Basket__m_getTotalWeight_0&& (this AS _INTEGER64)
                 Basket__m_getTotalWeight_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            Basket__m_getTotalWeight_0 = 0
+            EXIT FUNCTION
         END IF
         Basket__m_getTotalWeight_0 = jm_toString_0((l_totalWeight))
         EXIT FUNCTION
@@ -254,7 +267,7 @@ FUNCTION Basket__m_getSubTotal_0&& (this AS _INTEGER64)
     DIM l_itemArray AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N74283 AS _INTEGER64
+    DIM jfirst_N75525 AS _INTEGER64
     DIM l_product AS _INTEGER64
     DIM l_itemInterface AS _INTEGER64
     DIM l_productTotal AS _INTEGER64
@@ -268,7 +281,7 @@ FUNCTION Basket__m_getSubTotal_0&& (this AS _INTEGER64)
             Basket__m_getSubTotal_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_size_0((l_itemsAndNumberInBasket)) > 0) THEN
+        IF ((jm_size_0((l_itemsAndNumberInBasket)) > 0) _ANDALSO (jexc = 0)) THEN
             l_items = jm_keySet_0((l_itemsAndNumberInBasket))
             IF (jexc <> 0) THEN
                 Basket__m_getSubTotal_0 = 0
@@ -290,14 +303,18 @@ FUNCTION Basket__m_getSubTotal_0&& (this AS _INTEGER64)
                 EXIT FUNCTION
             END IF
             l_size = jr_alen((l_itemArray))
+            IF (jexc <> 0) THEN
+                Basket__m_getSubTotal_0 = 0
+                EXIT FUNCTION
+            END IF
             
                 l_index = 0
-                jfirst_N74283 = -1
+                jfirst_N75525 = -1
                 DO
-                    IF (NOT jfirst_N74283) THEN
+                    IF (NOT jfirst_N75525) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N74283 = 0
+                    jfirst_N75525 = 0
                     IF (NOT (l_index < l_size)) THEN
                         EXIT DO
                     END IF
@@ -326,6 +343,9 @@ FUNCTION Basket__m_getSubTotal_0&& (this AS _INTEGER64)
                 Basket__m_getSubTotal_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            Basket__m_getSubTotal_0 = 0
+            EXIT FUNCTION
         END IF
         Basket__m_getSubTotal_0 = l_subTotal
         EXIT FUNCTION

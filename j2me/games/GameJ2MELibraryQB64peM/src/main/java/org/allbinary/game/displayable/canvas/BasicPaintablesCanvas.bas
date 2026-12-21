@@ -47,7 +47,7 @@ FUNCTION BasicPaintablesCanvas__init_4&& (this AS _INTEGER64, p_cmdListener AS _
         END IF
         jdis = BasicPaintablesCanvas__initFields((this))
         jdis = BasicPaintablesCanvas__uset_paintableArray((this), (l_paintableArray))
-        jdis = BasicPaintablesCanvas__uset_colorFillPaintable((this), jm_getInstance_2__hUZ(ColorFillPaintableFactory__s_getInstance_0, jm_getBackgroundBasicColor_0((l_allBinaryGameLayerManager)), 0))
+        jdis = BasicPaintablesCanvas__uset_colorFillPaintable((this), jm_getInstance_2__hUZ__xBasicColor_boolean(ColorFillPaintableFactory__s_getInstance_0, jm_getBackgroundBasicColor_0((l_allBinaryGameLayerManager)), 0))
         IF (jexc <> 0) THEN
             BasicPaintablesCanvas__init_4 = 0
             EXIT FUNCTION
@@ -70,27 +70,27 @@ END FUNCTION
 FUNCTION BasicPaintablesCanvas__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N79104 AS _INTEGER64
+    DIM jfirst_N79182 AS _INTEGER64
     l_graphics = p_graphics
         jdis = jm_paint_1__hO__xGraphics(BasicPaintablesCanvas__uget_colorFillPaintable((this)), (l_graphics))
         IF (jexc <> 0) THEN
             BasicPaintablesCanvas__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setColor_1__hU((l_graphics), BasicPaintablesCanvas__uget_foregroundColor((this)))
+        jdis = jm_setColor_1__hI((l_graphics), BasicPaintablesCanvas__uget_foregroundColor((this)))
         IF (jexc <> 0) THEN
             BasicPaintablesCanvas__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         
             l_index = ji((jr_alen(BasicPaintablesCanvas__uget_paintableArray((this))) - 1))
-            jfirst_N79104 = -1
+            jfirst_N79182 = -1
             DO
-                IF (NOT jfirst_N79104) THEN
+                IF (NOT jfirst_N79182) THEN
                     l_index = ji((l_index - 1))
                 END IF
-                jfirst_N79104 = 0
-                IF (NOT (l_index >= 0)) THEN
+                jfirst_N79182 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (l_index >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jm_paint_1__hO__xGraphics(jr_aget(BasicPaintablesCanvas__uget_paintableArray((this)), (l_index)), (l_graphics))

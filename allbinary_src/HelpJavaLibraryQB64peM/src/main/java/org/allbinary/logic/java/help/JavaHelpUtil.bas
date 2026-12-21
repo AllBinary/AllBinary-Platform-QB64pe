@@ -114,6 +114,9 @@ FUNCTION JavaHelpUtil__m_getHelpSet_1__pS&& (this AS _INTEGER64, p_filePath AS _
                 EXIT DO
             END IF
             JavaHelpUtil__m_getHelpSet_1__pS = jm_getHelpSet_1__hO__xURL((this), (l_helpSetURL))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -141,6 +144,9 @@ FUNCTION JavaHelpUtil__m_getHelpSet_1__pO__xURL&& (this AS _INTEGER64, p_url AS 
     l_url = p_url
         DO
             JavaHelpUtil__m_getHelpSet_1__pO__xURL = HelpSet__new_2(0, (l_url))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -217,7 +223,7 @@ FUNCTION JavaHelpUtil__s_main_1__pA&& (p_args AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_show_1__hO((l_javaHelpUtil), jm_getHelpSet_1__hS((l_javaHelpUtil), jr_str("G:/mnt/bc/mydev/working/automation/InputAutomationJavaApplication/AllBinaryInputAutomationHelp/AllBinaryInputAutomation.hs")))
+            jdis = jm_show_1__hO__xHelpSet((l_javaHelpUtil), jm_getHelpSet_1__hS((l_javaHelpUtil), jr_str("G:/mnt/bc/mydev/working/automation/InputAutomationJavaApplication/AllBinaryInputAutomationHelp/AllBinaryInputAutomation.hs")))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

@@ -83,6 +83,9 @@ FUNCTION StoreFrontsEntityFactory__m_getStoreFrontsEntityInstance_0&& (this AS _
     DIM l_commonStrings AS _INTEGER64
         DO
             StoreFrontsEntityFactory__m_getStoreFrontsEntityInstance_0 = StoreFrontsEntity__new_0
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -94,12 +97,15 @@ FUNCTION StoreFrontsEntityFactory__m_getStoreFrontsEntityInstance_0&& (this AS _
                 StoreFrontsEntityFactory__m_getStoreFrontsEntityInstance_0 = 0
                 EXIT FUNCTION
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(StoreFrontsEntityFactory__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_GET_INSTANCE((l_commonStrings)), (l_e))
                 IF (jexc <> 0) THEN
                     StoreFrontsEntityFactory__m_getStoreFrontsEntityInstance_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                StoreFrontsEntityFactory__m_getStoreFrontsEntityInstance_0 = 0
+                EXIT FUNCTION
             END IF
             StoreFrontsEntityFactory__m_getStoreFrontsEntityInstance_0 = 0
             EXIT FUNCTION

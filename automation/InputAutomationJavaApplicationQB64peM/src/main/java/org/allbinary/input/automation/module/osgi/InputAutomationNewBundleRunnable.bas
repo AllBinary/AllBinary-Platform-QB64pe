@@ -147,7 +147,7 @@ FUNCTION InputAutomationNewBundleRunnable__m_updateModules_0&& (this AS _INTEGER
     DIM l_size AS _INTEGER64
     DIM l_bundle AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N73647 AS _INTEGER64
+    DIM jfirst_N73706 AS _INTEGER64
         jdis = jm_putF_3__hSOS(InputAutomationNewBundleRunnable__uget_logUtil((this)), jgetf_START(InputAutomationNewBundleRunnable__uget_commonStrings((this))), (this), jr_str("updateModules"))
         IF (jexc <> 0) THEN
             InputAutomationNewBundleRunnable__m_updateModules_0 = 0
@@ -166,12 +166,12 @@ FUNCTION InputAutomationNewBundleRunnable__m_updateModules_0&& (this AS _INTEGER
         l_bundle = 0
         
             l_index = 0
-            jfirst_N73647 = -1
+            jfirst_N73706 = -1
             DO
-                IF (NOT jfirst_N73647) THEN
+                IF (NOT jfirst_N73706) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N73647 = 0
+                jfirst_N73706 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -199,7 +199,7 @@ FUNCTION InputAutomationNewBundleRunnable__m_getAllJarSymbolicNameHashMap_0&& (t
     DIM l_size AS _INTEGER64
     DIM l_file AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N74175 AS _INTEGER64
+    DIM jfirst_N74234 AS _INTEGER64
     DIM l_fileInputStream AS _INTEGER64
     DIM l_jarInputStream AS _INTEGER64
     DIM l_manifest AS _INTEGER64
@@ -232,12 +232,12 @@ FUNCTION InputAutomationNewBundleRunnable__m_getAllJarSymbolicNameHashMap_0&& (t
         l_file = 0
         
             l_index = 0
-            jfirst_N74175 = -1
+            jfirst_N74234 = -1
             DO
-                IF (NOT jfirst_N74175) THEN
+                IF (NOT jfirst_N74234) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N74175 = 0
+                jfirst_N74234 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -245,7 +245,7 @@ FUNCTION InputAutomationNewBundleRunnable__m_getAllJarSymbolicNameHashMap_0&& (t
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jnot(jm_isDirectory_0((l_file))) <> 0) THEN
+            IF ((jnot(jm_isDirectory_0((l_file))) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_fileInputStream = FileInputStream__new_1((l_file))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -271,6 +271,8 @@ FUNCTION InputAutomationNewBundleRunnable__m_getAllJarSymbolicNameHashMap_0&& (t
                     END IF
                     END IF
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
@@ -297,12 +299,15 @@ FUNCTION InputAutomationNewBundleRunnable__m_getJarModuleFileBasicArrayList_0&& 
             InputAutomationNewBundleRunnable__m_getJarModuleFileBasicArrayList_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_startsWith_1__hS((l_baseJarPath), InputAutomationNewBundleRunnable__sget_FILE) <> 0) THEN
+        IF ((jm_startsWith_1__hS((l_baseJarPath), InputAutomationNewBundleRunnable__sget_FILE) <> 0) _ANDALSO (jexc = 0)) THEN
             l_baseJarPath = jm_substring_1__hI((l_baseJarPath), jm_length_0(InputAutomationNewBundleRunnable__sget_FILE))
             IF (jexc <> 0) THEN
                 InputAutomationNewBundleRunnable__m_getJarModuleFileBasicArrayList_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            InputAutomationNewBundleRunnable__m_getJarModuleFileBasicArrayList_0 = 0
+            EXIT FUNCTION
         END IF
         l_jarFileFilter = BasicFileFilterUtil__s_getInstance_1__hS(jr_str(".jar"))
         IF (jexc <> 0) THEN
@@ -325,7 +330,7 @@ FUNCTION InputAutomationNewBundleRunnable__m_getJarModuleFileBasicArrayList_0&& 
             InputAutomationNewBundleRunnable__m_getJarModuleFileBasicArrayList_0 = 0
             EXIT FUNCTION
         END IF
-        InputAutomationNewBundleRunnable__m_getJarModuleFileBasicArrayList_0 = jm_search_2__hOU(SubDirectory__s_getInstance_0, (l_jarFileFilter), FileWrapperUtil__s_wrapFile_1__hO__xFile((l_file)))
+        InputAutomationNewBundleRunnable__m_getJarModuleFileBasicArrayList_0 = jm_search_2__hOU__xFileFilter_AbFile(SubDirectory__s_getInstance_0, (l_jarFileFilter), FileWrapperUtil__s_wrapFile_1__hO__xFile((l_file)))
         EXIT FUNCTION
     InputAutomationNewBundleRunnable__m_getJarModuleFileBasicArrayList_0 = 0
     EXIT FUNCTION
@@ -335,7 +340,7 @@ FUNCTION InputAutomationNewBundleRunnable__m_getInstalledJarSymbolicNameBasicArr
     DIM l_bundleContext AS _INTEGER64
     DIM l_bundleArray AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N75623 AS _INTEGER64
+    DIM jfirst_N75682 AS _INTEGER64
     DIM l_bundle AS _INTEGER64
         jdis = jm_putF_3__hSOS(InputAutomationNewBundleRunnable__uget_logUtil((this)), jgetf_START(InputAutomationNewBundleRunnable__uget_commonStrings((this))), (this), jr_str("getInstalledJarSymbolicNameBasicArrayList"))
         IF (jexc <> 0) THEN
@@ -365,13 +370,13 @@ FUNCTION InputAutomationNewBundleRunnable__m_getInstalledJarSymbolicNameBasicArr
             END IF
             
                 l_index = 0
-                jfirst_N75623 = -1
+                jfirst_N75682 = -1
                 DO
-                    IF (NOT jfirst_N75623) THEN
+                    IF (NOT jfirst_N75682) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N75623 = 0
-                    IF (NOT (l_index < jr_alen((l_bundleArray)))) THEN
+                    jfirst_N75682 = 0
+                    IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_bundleArray))) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
                 l_bundle = jr_aget((l_bundleArray), (l_index))
@@ -399,7 +404,7 @@ FUNCTION InputAutomationNewBundleRunnable__m_isInstalled_1__pS&& (this AS _INTEG
     DIM l_size AS _INTEGER64
     DIM l_nextSymbolicName AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N76035 AS _INTEGER64
+    DIM jfirst_N76094 AS _INTEGER64
     l_symbolicName = p_symbolicName
         jdis = jm_putF_3__hSOS(InputAutomationNewBundleRunnable__uget_logUtil((this)), jr_concat(jgetf_START(CommonLabels__s_getInstance_0), (l_symbolicName)), (this), jr_str("isInstalled"))
         IF (jexc <> 0) THEN
@@ -419,12 +424,12 @@ FUNCTION InputAutomationNewBundleRunnable__m_isInstalled_1__pS&& (this AS _INTEG
         l_nextSymbolicName = 0
         
             l_index = 0
-            jfirst_N76035 = -1
+            jfirst_N76094 = -1
             DO
-                IF (NOT jfirst_N76035) THEN
+                IF (NOT jfirst_N76094) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N76035 = 0
+                jfirst_N76094 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -432,9 +437,11 @@ FUNCTION InputAutomationNewBundleRunnable__m_isInstalled_1__pS&& (this AS _INTEG
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_compareTo_1__hS((l_nextSymbolicName), (l_symbolicName)) = 0) THEN
+            IF ((jm_compareTo_1__hS((l_nextSymbolicName), (l_symbolicName)) = 0) _ANDALSO (jexc = 0)) THEN
                 InputAutomationNewBundleRunnable__m_isInstalled_1__pS = 1
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
@@ -453,7 +460,7 @@ FUNCTION InputAutomationNewBundleRunnable__m_findNewModules_0&& (this AS _INTEGE
     DIM l_symbolicNameArray AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N76608 AS _INTEGER64
+    DIM jfirst_N76667 AS _INTEGER64
     DIM l_symbolicName AS _INTEGER64
         jdis = jm_putF_3__hSOS(InputAutomationNewBundleRunnable__uget_logUtil((this)), jgetf_START(InputAutomationNewBundleRunnable__uget_commonStrings((this))), (this), jr_str("findNewModules"))
         IF (jexc <> 0) THEN
@@ -486,14 +493,18 @@ FUNCTION InputAutomationNewBundleRunnable__m_findNewModules_0&& (this AS _INTEGE
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_symbolicNameArray))
+        IF (jexc <> 0) THEN
+            InputAutomationNewBundleRunnable__m_findNewModules_0 = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = 0
-            jfirst_N76608 = -1
+            jfirst_N76667 = -1
             DO
-                IF (NOT jfirst_N76608) THEN
+                IF (NOT jfirst_N76667) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N76608 = 0
+                jfirst_N76667 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -501,11 +512,13 @@ FUNCTION InputAutomationNewBundleRunnable__m_findNewModules_0&& (this AS _INTEGE
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jnot(jm_isInstalled_1__hS((this), (l_symbolicName))) <> 0) THEN
+            IF ((jnot(jm_isInstalled_1__hS((this), (l_symbolicName))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_add_1__hU((l_vector), jm_get_1__hS((l_hashMap), (l_symbolicName)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
@@ -552,7 +565,7 @@ FUNCTION InputAutomationNewBundleRunnable__m_run_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            DO WHILE (jm_isRunning_0((this)) <> 0)
+            DO WHILE ((jm_isRunning_0((this)) <> 0) _ANDALSO (jexc = 0))
                 jdis = jm_setStartTimeTNT_0((l_timeHelper))
                 IF (jexc <> 0) THEN
                     EXIT DO

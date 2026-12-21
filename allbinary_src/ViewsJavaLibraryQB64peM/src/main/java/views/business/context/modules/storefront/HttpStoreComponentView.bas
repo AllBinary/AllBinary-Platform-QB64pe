@@ -50,14 +50,17 @@ FUNCTION HttpStoreComponentView__init_1&& (this AS _INTEGER64, p_transformInfoIn
             EXIT FUNCTION
         END IF
         jdis = HttpStoreComponentView__initFields((this))
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(HttpStoreComponentView__uget_logUtil((this)), jr_concat(jr_str("View Name: "), jm_getName_0((l_transformInfoInterface))), (this), jgetf_CONSTRUCTOR(HttpStoreComponentView__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
                 HttpStoreComponentView__init_1 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            HttpStoreComponentView__init_1 = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_setTransformDocumentInterface_1__hU((this), TransformStoreDocumentFactory__s_getInstance_2__hUU(jm_getPageContext_0((this)), jm_getWeblisketSession_0((this))))
+        jdis = jm_setTransformDocumentInterface_1__hU__xTransformDocumentInterface((this), TransformStoreDocumentFactory__s_getInstance_2__hUU(jm_getPageContext_0((this)), jm_getWeblisketSession_0((this))))
         IF (jexc <> 0) THEN
             HttpStoreComponentView__init_1 = 0
             EXIT FUNCTION
@@ -82,11 +85,13 @@ FUNCTION HttpStoreComponentView__m_view_0&& (this AS _INTEGER64)
     DIM l_result AS _INTEGER64
     DIM l_e AS _INTEGER64
         DO
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(HttpStoreComponentView__uget_logUtil((this)), jgetf_START(HttpStoreComponentView__uget_commonStrings((this))), (this), jr_str("view"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             jdis = jm_toXmlDoc_0((this))
             IF (jexc <> 0) THEN
@@ -107,12 +112,15 @@ FUNCTION HttpStoreComponentView__m_view_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(HttpStoreComponentView__uget_logUtil((this)), jgetf_EXCEPTION(HttpStoreComponentView__uget_commonStrings((this))), (this), jr_str("view"), (l_e))
                 IF (jexc <> 0) THEN
                     HttpStoreComponentView__m_view_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                HttpStoreComponentView__m_view_0 = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN

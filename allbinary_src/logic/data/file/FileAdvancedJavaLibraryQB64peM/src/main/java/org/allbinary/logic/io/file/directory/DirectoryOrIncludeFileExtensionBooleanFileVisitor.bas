@@ -86,12 +86,18 @@ END FUNCTION
 FUNCTION DirectoryOrIncludeFileExtensionBooleanFileVisitor__m_visit_1__pO__xAbFile&& (this AS _INTEGER64, p_file AS _INTEGER64)
     DIM l_file AS _INTEGER64
     l_file = p_file
-        IF (jm_isDirectory_0((l_file)) <> 0) THEN
+        IF ((jm_isDirectory_0((l_file)) <> 0) _ANDALSO (jexc = 0)) THEN
             DirectoryOrIncludeFileExtensionBooleanFileVisitor__m_visit_1__pO__xAbFile = 1
             EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            DirectoryOrIncludeFileExtensionBooleanFileVisitor__m_visit_1__pO__xAbFile = 0
+            EXIT FUNCTION
         END IF
-        IF ((DirectoryOrIncludeFileExtensionBooleanFileVisitor__uget_includesString((this)) = 0) _ORELSE (jm_indexOf_1__hS(jm_getAbsolutePath_0((l_file)), DirectoryOrIncludeFileExtensionBooleanFileVisitor__uget_includesString((this))) >= 0)) THEN
+        IF (((DirectoryOrIncludeFileExtensionBooleanFileVisitor__uget_includesString((this)) = 0) _ORELSE (jm_indexOf_1__hS(jm_getAbsolutePath_0((l_file)), DirectoryOrIncludeFileExtensionBooleanFileVisitor__uget_includesString((this))) >= 0)) _ANDALSO (jexc = 0)) THEN
             DirectoryOrIncludeFileExtensionBooleanFileVisitor__m_visit_1__pO__xAbFile = IncludeFileExtensionsBooleanFileVisitor__m_visit_1__hO__xAbFile((this), (l_file))
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            DirectoryOrIncludeFileExtensionBooleanFileVisitor__m_visit_1__pO__xAbFile = 0
             EXIT FUNCTION
         ELSE
             DirectoryOrIncludeFileExtensionBooleanFileVisitor__m_visit_1__pO__xAbFile = 0

@@ -87,7 +87,7 @@ FUNCTION AdminConfiguration__init_1&& (this AS _INTEGER64, p_request AS _INTEGER
             AdminConfiguration__init_1 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_getFormData_1__hU((this), jm_toHashMap_0(RequestParams__new_1((l_request))))
+        jdis = jm_getFormData_1__hU__xHashMap((this), jm_toHashMap_0(RequestParams__new_1((l_request))))
         IF (jexc <> 0) THEN
             AdminConfiguration__init_1 = 0
             EXIT FUNCTION
@@ -170,7 +170,7 @@ FUNCTION AdminConfiguration__m_write_0&& (this AS _INTEGER64)
             AdminConfiguration__m_write_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_write_2__hUU((l_cryptFileWriter), ContextConfigurationPathUtil__s_getAbPath_1__hS(AdminConfigurationData__sget_CONTEXTNAME), jm_toXmlDoc_0((l_contextConfigurationDomDocumentMapping)))
+        jdis = jm_write_2__hUU__xAbPath_Document((l_cryptFileWriter), ContextConfigurationPathUtil__s_getAbPath_1__hS(AdminConfigurationData__sget_CONTEXTNAME), jm_toXmlDoc_0((l_contextConfigurationDomDocumentMapping)))
         IF (jexc <> 0) THEN
             AdminConfiguration__m_write_0 = 0
             EXIT FUNCTION

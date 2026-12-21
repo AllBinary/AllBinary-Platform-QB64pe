@@ -46,12 +46,15 @@ FUNCTION InsertCustomizerValidationView__init_1&& (this AS _INTEGER64, p_transfo
             EXIT FUNCTION
         END IF
         jdis = InsertCustomizerValidationView__initFields((this))
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(InsertCustomizerValidationView__uget_logUtil((this)), jr_concat(jr_str("View Name: "), jm_getName_0((l_transformInfoInterface))), (this), jgetf_CONSTRUCTOR(InsertCustomizerValidationView__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
                 InsertCustomizerValidationView__init_1 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            InsertCustomizerValidationView__init_1 = 0
+            EXIT FUNCTION
         END IF
         l_requestHashMap = jm_toHashMap_0(RequestParams__new_1(jm_getPageContext_0((this))))
         IF (jexc <> 0) THEN
@@ -85,7 +88,7 @@ FUNCTION InsertCustomizerValidationView__m_isValid_0&& (this AS _INTEGER64)
     DIM l_size AS _INTEGER64
     DIM l_stringBuffer AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N74795 AS _INTEGER64
+    DIM jfirst_N74809 AS _INTEGER64
     DIM l_transformInfo AS _INTEGER64
     DIM l_transformInfoName AS _INTEGER64
     DIM l_componentInterface AS _INTEGER64
@@ -101,15 +104,19 @@ FUNCTION InsertCustomizerValidationView__m_isValid_0&& (this AS _INTEGER64)
     DIM l_updatedTransformInfoHashMap AS _INTEGER64
     DIM l_e AS _INTEGER64
         DO
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(InsertCustomizerValidationView__uget_logUtil((this)), jr_str("Started Validation"), (this), jgetf_IS_VALID(InsertCustomizerValidationView__uget_commonStrings((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_isValid = 1
-            IF (jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, InsertCustomizerValidationView__uget_viewName((this))) <> 0) THEN
+            IF ((jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, InsertCustomizerValidationView__uget_viewName((this))) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_isValid = 0
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 l_objectConfig = NoTemplateTransformInfoObjectConfig__new_2(jm_getTransformInfoInterface_0((this)), jm_toXmlDoc_0(jm_getObjectConfigInterface_0(jm_getTransformInfoInterface_0((this)))))
                 IF (jexc <> 0) THEN
@@ -123,7 +130,7 @@ FUNCTION InsertCustomizerValidationView__m_isValid_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                     l_stringBuffer = StringMaker__new_0
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -144,15 +151,17 @@ FUNCTION InsertCustomizerValidationView__m_isValid_0&& (this AS _INTEGER64)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 
                     l_index = 0
-                    jfirst_N74795 = -1
+                    jfirst_N74809 = -1
                     DO
-                        IF (NOT jfirst_N74795) THEN
+                        IF (NOT jfirst_N74809) THEN
                             l_index = ji((l_index + 1))
                         END IF
-                        jfirst_N74795 = 0
+                        jfirst_N74809 = 0
                         IF (NOT (l_index < l_size)) THEN
                             EXIT DO
                         END IF
@@ -164,11 +173,13 @@ FUNCTION InsertCustomizerValidationView__m_isValid_0&& (this AS _INTEGER64)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                    IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                         jdis = jm_putF_3__hSOS(InsertCustomizerValidationView__uget_logUtil((this)), jr_concat(jr_str("Setting Template Component with ViewName: "), (l_transformInfoName)), (this), jgetf_IS_VALID(InsertCustomizerValidationView__uget_commonStrings((this))))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     END IF
                     l_componentInterface = jm_getInstance_3__hUSO(TransformFactory__s_getInstance_0, InsertCustomizerValidationView__uget_abeClientInformation((this)), (l_transformInfoName), jm_getTransformInfoInterface_0((this)))
                     IF (jexc <> 0) THEN
@@ -210,7 +221,7 @@ FUNCTION InsertCustomizerValidationView__m_isValid_0&& (this AS _INTEGER64)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    IF (jm_indexOf_1__hS((l_transformInfoName), jgetf_SMALL_PREVIEW((l_transformInfosData))) >= 0) THEN
+                    IF ((jm_indexOf_1__hS((l_transformInfoName), jgetf_SMALL_PREVIEW((l_transformInfosData))) >= 0) _ANDALSO (jexc = 0)) THEN
                         jdis = jm_append_1__hS((l_newViewNameStringBuffer), jgetf_SPACE((l_commonSeps)))
                         IF (jexc <> 0) THEN
                             EXIT DO
@@ -219,7 +230,9 @@ FUNCTION InsertCustomizerValidationView__m_isValid_0&& (this AS _INTEGER64)
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
-                    ELSEIF (jm_indexOf_1__hS((l_transformInfoName), jgetf_PREVIEW((l_transformInfosData))) >= 0) THEN
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
+                    ELSEIF ((jm_indexOf_1__hS((l_transformInfoName), jgetf_PREVIEW((l_transformInfosData))) >= 0) _ANDALSO (jexc = 0)) THEN
                         jdis = jm_append_1__hS((l_newViewNameStringBuffer), jgetf_SPACE((l_commonSeps)))
                         IF (jexc <> 0) THEN
                             EXIT DO
@@ -228,6 +241,8 @@ FUNCTION InsertCustomizerValidationView__m_isValid_0&& (this AS _INTEGER64)
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     END IF
                     jdis = jm_append_1__hS((l_newViewNameStringBuffer), jgetf_SPACE((l_commonSeps)))
                     IF (jexc <> 0) THEN
@@ -237,7 +252,7 @@ FUNCTION InsertCustomizerValidationView__m_isValid_0&& (this AS _INTEGER64)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    IF (jm_indexOf_1__hS((l_transformInfoName), GeneratorTransformInfoData__sget_NAME) >= 0) THEN
+                    IF ((jm_indexOf_1__hS((l_transformInfoName), GeneratorTransformInfoData__sget_NAME) >= 0) _ANDALSO (jexc = 0)) THEN
                         jdis = jm_append_1__hS((l_newViewNameStringBuffer), jgetf_SPACE((l_commonSeps)))
                         IF (jexc <> 0) THEN
                             EXIT DO
@@ -246,12 +261,14 @@ FUNCTION InsertCustomizerValidationView__m_isValid_0&& (this AS _INTEGER64)
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     END IF
                     l_newViewName = jm_toString_0((l_newViewNameStringBuffer))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                    IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                         l_stringBuffer = StringMaker__new_0
                         IF (jexc <> 0) THEN
                             EXIT DO
@@ -276,12 +293,14 @@ FUNCTION InsertCustomizerValidationView__m_isValid_0&& (this AS _INTEGER64)
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     END IF
                     jdis = jm_set_1__hS((l_templateViewObjectConfig), (l_newViewName))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                    IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                         l_stringBuffer = StringMaker__new_0
                         IF (jexc <> 0) THEN
                             EXIT DO
@@ -306,6 +325,8 @@ FUNCTION InsertCustomizerValidationView__m_isValid_0&& (this AS _INTEGER64)
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     END IF
                     jdis = jm_setObjectConfigInterface_1__hO__xInsertTemplateCustomizerTransformInfoObjectConfig(jm_getTransformInfoInterface_0((l_componentInterface)), (l_templateViewObjectConfig))
                     IF (jexc <> 0) THEN
@@ -331,12 +352,15 @@ FUNCTION InsertCustomizerValidationView__m_isValid_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(InsertCustomizerValidationView__uget_logUtil((this)), jr_str("Failed to validate"), (this), jgetf_IS_VALID(InsertCustomizerValidationView__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     InsertCustomizerValidationView__m_isValid_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                InsertCustomizerValidationView__m_isValid_0 = 0
+                EXIT FUNCTION
             END IF
             InsertCustomizerValidationView__m_isValid_0 = 0
             EXIT FUNCTION
@@ -361,18 +385,24 @@ FUNCTION InsertCustomizerValidationView__m_validationInfo_0&& (this AS _INTEGER6
                 EXIT DO
             END IF
             InsertCustomizerValidationView__m_validationInfo_0 = jm_toString_0((l_stringBuffer))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(InsertCustomizerValidationView__uget_logUtil((this)), jr_str("Failed to generate validation error info"), (this), jr_str("validationInfo()"), (l_e))
                 IF (jexc <> 0) THEN
                     InsertCustomizerValidationView__m_validationInfo_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                InsertCustomizerValidationView__m_validationInfo_0 = 0
+                EXIT FUNCTION
             END IF
             InsertCustomizerValidationView__m_validationInfo_0 = jr_str("Error Getting Validation Info")
             EXIT FUNCTION

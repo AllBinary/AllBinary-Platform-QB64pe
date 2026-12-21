@@ -87,7 +87,7 @@ FUNCTION TechRTSFormInput__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameL
             TechRTSFormInput__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setBasicColorP_1__hU(TechRTSFormInput__uget_noMoneyGameNotificationEvent((this)), jm_getForegroundBasicColor_0((l_geographicMapInterface)))
+        jdis = jm_setBasicColorP_1__hU__xBasicColor(TechRTSFormInput__uget_noMoneyGameNotificationEvent((this)), jm_getForegroundBasicColor_0((l_geographicMapInterface)))
         IF (jexc <> 0) THEN
             TechRTSFormInput__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager = 0
             EXIT FUNCTION
@@ -138,7 +138,7 @@ FUNCTION TechRTSFormInput__m_processGameSpecific_5__pOOOOI__xCollidableDestroyab
             TechRTSFormInput__m_processGameSpecific_5__pOOOOI__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_ABCustomItem_int = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isUpgradeable_0((l_rtsInterface)) <> 0) THEN
+        IF ((jm_isUpgradeable_0((l_rtsInterface)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_cost = jm_getUpgradeCost_0((l_rtsInterface))
             IF (jexc <> 0) THEN
                 TechRTSFormInput__m_processGameSpecific_5__pOOOOI__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_ABCustomItem_int = 0
@@ -159,8 +159,8 @@ FUNCTION TechRTSFormInput__m_processGameSpecific_5__pOOOOI__xCollidableDestroyab
                 TechRTSFormInput__m_processGameSpecific_5__pOOOOI__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_ABCustomItem_int = 0
                 EXIT FUNCTION
             END IF
-            IF (l_cost <= jm_getTotalMoney_0((l_capital))) THEN
-                jdis = jm_add_1__hU((l_rtsPlayerLayerInterface), BuildingSound__s_getInstance_0)
+            IF ((l_cost <= jm_getTotalMoney_0((l_capital))) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_add_1__hU__xSound((l_rtsPlayerLayerInterface), BuildingSound__s_getInstance_0)
                 IF (jexc <> 0) THEN
                     TechRTSFormInput__m_processGameSpecific_5__pOOOOI__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_ABCustomItem_int = 0
                     EXIT FUNCTION
@@ -185,20 +185,29 @@ FUNCTION TechRTSFormInput__m_processGameSpecific_5__pOOOOI__xCollidableDestroyab
                     TechRTSFormInput__m_processGameSpecific_5__pOOOOI__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_ABCustomItem_int = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                TechRTSFormInput__m_processGameSpecific_5__pOOOOI__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_ABCustomItem_int = 0
+                EXIT FUNCTION
             ELSE
-                jdis = jm_add_1__hU((l_rtsPlayerLayerInterface), ErrorSound__s_getInstance_0)
+                jdis = jm_add_1__hU__xSound((l_rtsPlayerLayerInterface), ErrorSound__s_getInstance_0)
                 IF (jexc <> 0) THEN
                     TechRTSFormInput__m_processGameSpecific_5__pOOOOI__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_ABCustomItem_int = 0
                     EXIT FUNCTION
                 END IF
-                IF (jnot(jm_implmentsArtificialIntelligenceCompositeInterface_0((l_rtsPlayerLayerInterface))) <> 0) THEN
+                IF ((jnot(jm_implmentsArtificialIntelligenceCompositeInterface_0((l_rtsPlayerLayerInterface))) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_fireEvent_1__hO(GameNotificationEventHandler__s_getInstance_0, TechRTSFormInput__uget_noMoneyGameNotificationEvent((this)))
                     IF (jexc <> 0) THEN
                         TechRTSFormInput__m_processGameSpecific_5__pOOOOI__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_ABCustomItem_int = 0
                         EXIT FUNCTION
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    TechRTSFormInput__m_processGameSpecific_5__pOOOOI__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_ABCustomItem_int = 0
+                    EXIT FUNCTION
                 END IF
             END IF
+        ELSEIF (jexc <> 0) THEN
+            TechRTSFormInput__m_processGameSpecific_5__pOOOOI__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_ABCustomItem_int = 0
+            EXIT FUNCTION
         END IF
     TechRTSFormInput__m_processGameSpecific_5__pOOOOI__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_ABCustomItem_int = 0
     EXIT FUNCTION

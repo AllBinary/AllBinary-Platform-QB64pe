@@ -135,17 +135,29 @@ FUNCTION AngleIncrementInfo__m_getClosestGeneralDirection_1__pI&& (this AS _INTE
             AngleIncrementInfo__m_getClosestGeneralDirection_1__pI = 0
             EXIT FUNCTION
         END IF
-        IF (ji((jm_intValue_0(AngleIncrementInfo__uget_UP_FRAME((this))) - l_angle)) < ji((jm_intValue_0((l_closestDirection)) - l_angle))) THEN
+        IF ((ji((jm_intValue_0(AngleIncrementInfo__uget_UP_FRAME((this))) - l_angle)) < ji((jm_intValue_0((l_closestDirection)) - l_angle))) _ANDALSO (jexc = 0)) THEN
             l_closestDirection = AngleIncrementInfo__uget_UP_FRAME((this))
+        ELSEIF (jexc <> 0) THEN
+            AngleIncrementInfo__m_getClosestGeneralDirection_1__pI = 0
+            EXIT FUNCTION
         END IF
-        IF (ji((jm_intValue_0(AngleIncrementInfo__uget_DOWN_FRAME((this))) - l_angle)) < ji((jm_intValue_0((l_closestDirection)) - l_angle))) THEN
+        IF ((ji((jm_intValue_0(AngleIncrementInfo__uget_DOWN_FRAME((this))) - l_angle)) < ji((jm_intValue_0((l_closestDirection)) - l_angle))) _ANDALSO (jexc = 0)) THEN
             l_closestDirection = AngleIncrementInfo__uget_DOWN_FRAME((this))
+        ELSEIF (jexc <> 0) THEN
+            AngleIncrementInfo__m_getClosestGeneralDirection_1__pI = 0
+            EXIT FUNCTION
         END IF
-        IF (ji((jm_intValue_0(AngleIncrementInfo__uget_LEFT_FRAME((this))) - l_angle)) < ji((jm_intValue_0((l_closestDirection)) - l_angle))) THEN
+        IF ((ji((jm_intValue_0(AngleIncrementInfo__uget_LEFT_FRAME((this))) - l_angle)) < ji((jm_intValue_0((l_closestDirection)) - l_angle))) _ANDALSO (jexc = 0)) THEN
             l_closestDirection = AngleIncrementInfo__uget_LEFT_FRAME((this))
+        ELSEIF (jexc <> 0) THEN
+            AngleIncrementInfo__m_getClosestGeneralDirection_1__pI = 0
+            EXIT FUNCTION
         END IF
-        IF (ji((jm_intValue_0(AngleIncrementInfo__uget_RIGHT_FRAME((this))) - l_angle)) < ji((jm_intValue_0((l_closestDirection)) - l_angle))) THEN
+        IF ((ji((jm_intValue_0(AngleIncrementInfo__uget_RIGHT_FRAME((this))) - l_angle)) < ji((jm_intValue_0((l_closestDirection)) - l_angle))) _ANDALSO (jexc = 0)) THEN
             l_closestDirection = AngleIncrementInfo__uget_RIGHT_FRAME((this))
+        ELSEIF (jexc <> 0) THEN
+            AngleIncrementInfo__m_getClosestGeneralDirection_1__pI = 0
+            EXIT FUNCTION
         END IF
         AngleIncrementInfo__m_getClosestGeneralDirection_1__pI = jm_intValue_0((l_closestDirection))
         EXIT FUNCTION

@@ -71,20 +71,27 @@ FUNCTION UsersTag__m_doStartTag_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_getCommand_0((this)) <> 0) THEN
+            IF ((jm_getCommand_0((this)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_2__hSS(jm_getPropertiesHashMap_0((this)), UserRoleData__sget_NAME, UsersTag__uget_role((this)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_compareTo_1__hS(jm_getCommand_0((this)), GLOBALS2__sget_VIEW) = 0) THEN
+                IF ((jm_compareTo_1__hS(jm_getCommand_0((this)), GLOBALS2__sget_VIEW) = 0) _ANDALSO (jexc = 0)) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 ELSE
-                    jdis = jthrow(Exception__new_1(jr_concat(jr_str("No Such View Command: "), jr_strOf(jm_getCommand_0((this))))))
+                    jdis = jthrow(Exception__new_1(jr_concat(jr_str("No Such View Command: "), jm_getCommand_0((this)))))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
                 END IF
                 UsersTag__m_doStartTag_0 = StoreValidationTransformTag__m_doStartTag_0((this))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             jdis = jthrow(Exception__new_1(jr_str("Command Null")))
             IF (jexc <> 0) THEN

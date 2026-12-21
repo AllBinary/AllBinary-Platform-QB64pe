@@ -131,11 +131,13 @@ FUNCTION InputAutomationServiceConsumer__m_process_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jnot(jm_visit_1__hO__xOSGIServiceInterface(InputAutomationServiceConsumer__u_getOsgiServiceVisitorInterface_0((this)), (l_osgiServiceInterface))) <> 0) THEN
+            IF ((jnot(jm_visit_1__hO__xOSGIServiceInterface(InputAutomationServiceConsumer__u_getOsgiServiceVisitorInterface_0((this)), (l_osgiServiceInterface))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jthrow(Exception__new_1(jr_concat(jr_str("Unable to process service: "), jr_strOf((l_osgiServiceInterface)))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
@@ -146,7 +148,7 @@ FUNCTION InputAutomationServiceConsumer__m_process_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputAutomationServiceConsumer__m_getServiceReferences_0&& (this AS _INTEGER64)
-        InputAutomationServiceConsumer__m_getServiceReferences_0 = jm_getServiceReferences_2__hON(jm_getBundleContext_0((this)), jm_getRegistryName_0((this)), 0)
+        InputAutomationServiceConsumer__m_getServiceReferences_0 = jm_getServiceReferences_2__hSN(jm_getBundleContext_0((this)), jm_getRegistryName_0((this)), 0)
         EXIT FUNCTION
     InputAutomationServiceConsumer__m_getServiceReferences_0 = 0
     EXIT FUNCTION

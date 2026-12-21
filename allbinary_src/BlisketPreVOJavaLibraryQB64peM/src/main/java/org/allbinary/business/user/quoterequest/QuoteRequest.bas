@@ -93,12 +93,15 @@ FUNCTION QuoteRequest__init_2&& (this AS _INTEGER64, p_userName AS _INTEGER64, p
             QuoteRequest__init_2 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(QuoteRequest__uget_logUtil((this)), jr_concat(jr_str("Created with: "), jr_strOf(jm_toHashMap_0((this)))), (this), jgetf_CONSTRUCTOR(QuoteRequest__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
                 QuoteRequest__init_2 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            QuoteRequest__init_2 = 0
+            EXIT FUNCTION
         END IF
     QuoteRequest__init_2 = 0
     EXIT FUNCTION
@@ -165,12 +168,15 @@ FUNCTION QuoteRequest__init_1&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
             QuoteRequest__init_1 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(QuoteRequest__uget_logUtil((this)), jr_concat(jr_str("Created with: "), jr_strOf(jm_toHashMap_0((this)))), (this), jgetf_CONSTRUCTOR(QuoteRequest__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
                 QuoteRequest__init_1 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            QuoteRequest__init_1 = 0
+            EXIT FUNCTION
         END IF
     QuoteRequest__init_1 = 0
     EXIT FUNCTION
@@ -192,23 +198,35 @@ FUNCTION QuoteRequest__m_isValid_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
         DO
             l_valid = 1
-            IF (((QuoteRequest__uget_userName((this)) = 0) _ORELSE (jm_length_0(QuoteRequest__uget_userName((this))) < 4)) _ORELSE (jm_length_0(QuoteRequest__uget_userName((this))) > 250)) THEN
+            IF ((((QuoteRequest__uget_userName((this)) = 0) _ORELSE (jm_length_0(QuoteRequest__uget_userName((this))) < 4)) _ORELSE (jm_length_0(QuoteRequest__uget_userName((this))) > 250)) _ANDALSO (jexc = 0)) THEN
                 l_valid = 0
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (((QuoteRequest__uget_projectInfo((this)) = 0) _ORELSE (jm_length_0(QuoteRequest__uget_projectInfo((this))) < 0)) _ORELSE (jm_length_0(QuoteRequest__uget_projectInfo((this))) > AbSqlData__sget_MAXBLOB)) THEN
+            IF ((((QuoteRequest__uget_projectInfo((this)) = 0) _ORELSE (jm_length_0(QuoteRequest__uget_projectInfo((this))) < 0)) _ORELSE (jm_length_0(QuoteRequest__uget_projectInfo((this))) > AbSqlData__sget_MAXBLOB)) _ANDALSO (jexc = 0)) THEN
                 l_valid = 0
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (((QuoteRequest__uget_userComments((this)) = 0) _ORELSE (jm_length_0(QuoteRequest__uget_userComments((this))) < 0)) _ORELSE (jm_length_0(QuoteRequest__uget_userComments((this))) > AbSqlData__sget_MAXBLOB)) THEN
+            IF ((((QuoteRequest__uget_userComments((this)) = 0) _ORELSE (jm_length_0(QuoteRequest__uget_userComments((this))) < 0)) _ORELSE (jm_length_0(QuoteRequest__uget_userComments((this))) > AbSqlData__sget_MAXBLOB)) _ANDALSO (jexc = 0)) THEN
                 l_valid = 0
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (((QuoteRequest__uget_budget((this)) = 0) _ORELSE (jm_length_0(QuoteRequest__uget_budget((this))) < 0)) _ORELSE (jm_length_0(QuoteRequest__uget_budget((this))) > AbSqlData__sget_MAXBLOB)) THEN
+            IF ((((QuoteRequest__uget_budget((this)) = 0) _ORELSE (jm_length_0(QuoteRequest__uget_budget((this))) < 0)) _ORELSE (jm_length_0(QuoteRequest__uget_budget((this))) > AbSqlData__sget_MAXBLOB)) _ANDALSO (jexc = 0)) THEN
                 l_valid = 0
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (((QuoteRequest__uget_timeFrame((this)) = 0) _ORELSE (jm_length_0(QuoteRequest__uget_timeFrame((this))) < 0)) _ORELSE (jm_length_0(QuoteRequest__uget_timeFrame((this))) > AbSqlData__sget_MAXBLOB)) THEN
+            IF ((((QuoteRequest__uget_timeFrame((this)) = 0) _ORELSE (jm_length_0(QuoteRequest__uget_timeFrame((this))) < 0)) _ORELSE (jm_length_0(QuoteRequest__uget_timeFrame((this))) > AbSqlData__sget_MAXBLOB)) _ANDALSO (jexc = 0)) THEN
                 l_valid = 0
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (((QuoteRequest__uget_comments((this)) = 0) _ORELSE (jm_length_0(QuoteRequest__uget_comments((this))) < 0)) _ORELSE (jm_length_0(QuoteRequest__uget_comments((this))) > AbSqlData__sget_MAXBLOB)) THEN
+            IF ((((QuoteRequest__uget_comments((this)) = 0) _ORELSE (jm_length_0(QuoteRequest__uget_comments((this))) < 0)) _ORELSE (jm_length_0(QuoteRequest__uget_comments((this))) > AbSqlData__sget_MAXBLOB)) _ANDALSO (jexc = 0)) THEN
                 l_valid = 0
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             QuoteRequest__m_isValid_0 = l_valid
             EXIT FUNCTION
@@ -217,12 +235,15 @@ FUNCTION QuoteRequest__m_isValid_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(QuoteRequest__uget_logUtil((this)), jr_str("Failed to validate form"), (this), jgetf_IS_VALID(QuoteRequest__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     QuoteRequest__m_isValid_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                QuoteRequest__m_isValid_0 = 0
+                EXIT FUNCTION
             END IF
             QuoteRequest__m_isValid_0 = 0
             EXIT FUNCTION
@@ -242,55 +263,73 @@ FUNCTION QuoteRequest__m_validationInfo_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (((QuoteRequest__uget_userName((this)) = 0) _ORELSE (jm_length_0(QuoteRequest__uget_userName((this))) < 4)) _ORELSE (jm_length_0(QuoteRequest__uget_userName((this))) > 250)) THEN
+            IF ((((QuoteRequest__uget_userName((this)) = 0) _ORELSE (jm_length_0(QuoteRequest__uget_userName((this))) < 4)) _ORELSE (jm_length_0(QuoteRequest__uget_userName((this))) > 250)) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_str("Please enter a User Name with more than 4 characters.<br>"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (((QuoteRequest__uget_projectInfo((this)) = 0) _ORELSE (jm_length_0(QuoteRequest__uget_projectInfo((this))) < 0)) _ORELSE (jm_length_0(QuoteRequest__uget_projectInfo((this))) > AbSqlData__sget_MAXBLOB)) THEN
+            IF ((((QuoteRequest__uget_projectInfo((this)) = 0) _ORELSE (jm_length_0(QuoteRequest__uget_projectInfo((this))) < 0)) _ORELSE (jm_length_0(QuoteRequest__uget_projectInfo((this))) > AbSqlData__sget_MAXBLOB)) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_concat(jr_str("Please enter Project Info with less than "), jr_strOfLong(AbSqlData__sget_MAXBLOB)), jr_str(" characters.<br>")))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (((QuoteRequest__uget_userComments((this)) = 0) _ORELSE (jm_length_0(QuoteRequest__uget_userComments((this))) < 0)) _ORELSE (jm_length_0(QuoteRequest__uget_userComments((this))) > AbSqlData__sget_MAXBLOB)) THEN
+            IF ((((QuoteRequest__uget_userComments((this)) = 0) _ORELSE (jm_length_0(QuoteRequest__uget_userComments((this))) < 0)) _ORELSE (jm_length_0(QuoteRequest__uget_userComments((this))) > AbSqlData__sget_MAXBLOB)) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_concat(jr_str("Please enter User Comments with less than "), jr_strOfLong(AbSqlData__sget_MAXBLOB)), jr_str(" characters.<br>")))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (((QuoteRequest__uget_budget((this)) = 0) _ORELSE (jm_length_0(QuoteRequest__uget_budget((this))) < 0)) _ORELSE (jm_length_0(QuoteRequest__uget_budget((this))) > AbSqlData__sget_MAXBLOB)) THEN
+            IF ((((QuoteRequest__uget_budget((this)) = 0) _ORELSE (jm_length_0(QuoteRequest__uget_budget((this))) < 0)) _ORELSE (jm_length_0(QuoteRequest__uget_budget((this))) > AbSqlData__sget_MAXBLOB)) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_concat(jr_str("Please enter Budget with less than "), jr_strOfLong(AbSqlData__sget_MAXBLOB)), jr_str(" characters.<br>")))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (((QuoteRequest__uget_timeFrame((this)) = 0) _ORELSE (jm_length_0(QuoteRequest__uget_timeFrame((this))) < 0)) _ORELSE (jm_length_0(QuoteRequest__uget_timeFrame((this))) > AbSqlData__sget_MAXBLOB)) THEN
+            IF ((((QuoteRequest__uget_timeFrame((this)) = 0) _ORELSE (jm_length_0(QuoteRequest__uget_timeFrame((this))) < 0)) _ORELSE (jm_length_0(QuoteRequest__uget_timeFrame((this))) > AbSqlData__sget_MAXBLOB)) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_concat(jr_str("Please enter time frame with less than "), jr_strOfLong(AbSqlData__sget_MAXBLOB)), jr_str(" characters.<br>")))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (((QuoteRequest__uget_comments((this)) = 0) _ORELSE (jm_length_0(QuoteRequest__uget_comments((this))) < 0)) _ORELSE (jm_length_0(QuoteRequest__uget_comments((this))) > AbSqlData__sget_MAXBLOB)) THEN
+            IF ((((QuoteRequest__uget_comments((this)) = 0) _ORELSE (jm_length_0(QuoteRequest__uget_comments((this))) < 0)) _ORELSE (jm_length_0(QuoteRequest__uget_comments((this))) > AbSqlData__sget_MAXBLOB)) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_concat(jr_str("Please enter comments with less than "), jr_strOfLong(AbSqlData__sget_MAXBLOB)), jr_str(" characters.<br>")))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             QuoteRequest__m_validationInfo_0 = jm_toString_0((l_stringBuffer))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(QuoteRequest__uget_logUtil((this)), jr_str("Failed to generate validation error info"), (this), jr_str("validationInfo()"), (l_e))
                 IF (jexc <> 0) THEN
                     QuoteRequest__m_validationInfo_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                QuoteRequest__m_validationInfo_0 = 0
+                EXIT FUNCTION
             END IF
             QuoteRequest__m_validationInfo_0 = jr_str("Error Validating Form")
             EXIT FUNCTION
@@ -483,6 +522,10 @@ FUNCTION QuoteRequest__m_setComments_1__pS&& (this AS _INTEGER64, p_value AS _IN
         END IF
         IF (QuoteRequest__uget_comments((this)) = 0) THEN
             jdis = QuoteRequest__uset_comments((this), jgetf_EMPTY_STRING((l_stringUtil)))
+        IF (jexc <> 0) THEN
+            QuoteRequest__m_setComments_1__pS = 0
+            EXIT FUNCTION
+        END IF
         END IF
     QuoteRequest__m_setComments_1__pS = 0
     EXIT FUNCTION

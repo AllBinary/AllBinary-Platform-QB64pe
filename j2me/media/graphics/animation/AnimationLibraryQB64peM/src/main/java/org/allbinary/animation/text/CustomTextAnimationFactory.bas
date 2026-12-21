@@ -70,7 +70,15 @@ FUNCTION CustomTextAnimationFactory__s_createDXY_5__pSIIIO&& (p_text AS _INTEGER
             EXIT FUNCTION
         END IF
         jdis = jsetf_dx((l_customTextAnimationFactory), (l_dx))
+        IF (jexc <> 0) THEN
+            CustomTextAnimationFactory__s_createDXY_5__pSIIIO = 0
+            EXIT FUNCTION
+        END IF
         jdis = jsetf_dy((l_customTextAnimationFactory), (l_dy))
+        IF (jexc <> 0) THEN
+            CustomTextAnimationFactory__s_createDXY_5__pSIIIO = 0
+            EXIT FUNCTION
+        END IF
         CustomTextAnimationFactory__s_createDXY_5__pSIIIO = l_customTextAnimationFactory
         EXIT FUNCTION
     CustomTextAnimationFactory__s_createDXY_5__pSIIIO = 0
@@ -96,7 +104,15 @@ FUNCTION CustomTextAnimationFactory__init_3&& (this AS _INTEGER64, p_text AS _IN
         END IF
         jdis = CustomTextAnimationFactory__uset_text((this), (l_text))
         jdis = jsetf_scaleHeight(CustomTextAnimationFactory__uget_scaleProperties((this)), ji((l_fontSize - (jidiv((l_fontSize), 4)))))
+        IF (jexc <> 0) THEN
+            CustomTextAnimationFactory__init_3 = 0
+            EXIT FUNCTION
+        END IF
         jdis = CustomTextAnimationFactory__uset_initScaleHeight((this), jgetf_scaleHeight(CustomTextAnimationFactory__uget_scaleProperties((this))))
+        IF (jexc <> 0) THEN
+            CustomTextAnimationFactory__init_3 = 0
+            EXIT FUNCTION
+        END IF
         jdis = CustomTextAnimationFactory__uset_animationBehaviorFactory((this), (l_animationBehaviorFactory))
         jdis = CustomTextAnimationFactory__uset_font((this), Font__s_getFont_3__hIII(Font__sget_FACE_SYSTEM, Font__sget_STYLE_PLAIN, CustomTextAnimationFactory__uget_initScaleHeight((this))))
         IF (jexc <> 0) THEN

@@ -63,8 +63,11 @@ END FUNCTION
 FUNCTION DirectoryBooleanFileVisitor__m_visit_1__pO__xAbFile&& (this AS _INTEGER64, p_file AS _INTEGER64)
     DIM l_file AS _INTEGER64
     l_file = p_file
-        IF (jm_isDirectory_0((l_file)) <> 0) THEN
+        IF ((jm_isDirectory_0((l_file)) <> 0) _ANDALSO (jexc = 0)) THEN
             DirectoryBooleanFileVisitor__m_visit_1__pO__xAbFile = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            DirectoryBooleanFileVisitor__m_visit_1__pO__xAbFile = 0
             EXIT FUNCTION
         END IF
         DirectoryBooleanFileVisitor__m_visit_1__pO__xAbFile = 0

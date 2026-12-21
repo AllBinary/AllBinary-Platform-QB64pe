@@ -60,7 +60,7 @@ FUNCTION GenericProfileActionScript__init_2&& (this AS _INTEGER64, p_genericProf
     DIM l_actionScriptNode AS _INTEGER64
     DIM l_nodeList AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N71719 AS _INTEGER64
+    DIM jfirst_N71778 AS _INTEGER64
     DIM l_actionConditionNode AS _INTEGER64
     l_genericProfileActionJPanel = p_genericProfileActionJPanel
     l_node = p_node
@@ -89,24 +89,26 @@ FUNCTION GenericProfileActionScript__init_2&& (this AS _INTEGER64, p_genericProf
             END IF
             
                 l_index = 0
-                jfirst_N71719 = -1
+                jfirst_N71778 = -1
                 DO
-                    IF (NOT jfirst_N71719) THEN
+                    IF (NOT jfirst_N71778) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N71719 = 0
-                    IF (NOT (l_index < jm_getLength_0((l_nodeList)))) THEN
+                    jfirst_N71778 = 0
+                    IF ((jexc <> 0) _ORELSE (NOT (l_index < jm_getLength_0((l_nodeList))) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
                 l_actionConditionNode = jm_item_1__hI((l_nodeList), (l_index))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_getNodeType_0((l_actionConditionNode)) = Node__sget_ELEMENT_NODE) THEN
-                    jdis = jm_addCondition_1__hU((this), ProfileActionScriptConditionFactory__s_getInstance_1__hO__xNode((l_actionConditionNode)))
+                IF ((jm_getNodeType_0((l_actionConditionNode)) = Node__sget_ELEMENT_NODE) _ANDALSO (jexc = 0)) THEN
+                    jdis = jm_addCondition_1__hU__xProfileActionScriptConditionInterface((this), ProfileActionScriptConditionFactory__s_getInstance_1__hO__xNode((l_actionConditionNode)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
@@ -243,7 +245,7 @@ FUNCTION GenericProfileActionScript__m_toXmlNode_1__pO__xDocument&& (this AS _IN
     DIM l_vector AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N72868 AS _INTEGER64
+    DIM jfirst_N72927 AS _INTEGER64
     DIM l_profileActionConditionInterface AS _INTEGER64
     l_document = p_document
         l_node = jm_createElement_1__hS((l_document), GenericProfileActionData__sget_SCRIPT)
@@ -263,12 +265,12 @@ FUNCTION GenericProfileActionScript__m_toXmlNode_1__pO__xDocument&& (this AS _IN
         END IF
         
             l_index = 0
-            jfirst_N72868 = -1
+            jfirst_N72927 = -1
             DO
-                IF (NOT jfirst_N72868) THEN
+                IF (NOT jfirst_N72927) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N72868 = 0
+                jfirst_N72927 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF

@@ -114,7 +114,7 @@ FUNCTION ResolveCompleteMotionGestureListener__m_onMotionGestureCompleted_1__pO_
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_isMotionGestureArrayEquals_1__hO__xBasicArrayList((l_association), (l_list)) = 1) THEN
+            IF ((jm_isMotionGestureArrayEquals_1__hO__xBasicArrayList((l_association), (l_list)) = 1) _ANDALSO (jexc = 0)) THEN
                 l_completeMotionGestureInputEvent = jm_getCommandAction_0((l_association))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -123,6 +123,8 @@ FUNCTION ResolveCompleteMotionGestureListener__m_onMotionGestureCompleted_1__pO_
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+                EXIT DO
+            ELSEIF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP

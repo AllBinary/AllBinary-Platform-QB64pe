@@ -61,12 +61,15 @@ FUNCTION BasicTouchInputFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION BasicTouchInputFactory__s_getInstance_0&&
     jdis = BasicTouchInputFactory__clinit
-        IF (BasicTouchInputFactory__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+        IF ((BasicTouchInputFactory__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             jdis = BasicTouchInputFactory__sset_instance(BasicTouchInputFactory__new_0)
             IF (jexc <> 0) THEN
                 BasicTouchInputFactory__s_getInstance_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            BasicTouchInputFactory__s_getInstance_0 = 0
+            EXIT FUNCTION
         END IF
         BasicTouchInputFactory__s_getInstance_0 = BasicTouchInputFactory__sget_instance
         EXIT FUNCTION
@@ -278,7 +281,7 @@ FUNCTION BasicTouchInputFactory__m_updateAllFromList_2__pOO__xBasicArrayList_Inp
                     l_index = ji((l_index - 1))
                 END IF
                 jfirst_N71622 = 0
-                IF (NOT (l_index >= 0)) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_touchButtonInput = jr_aget(jgetf_objectArray((l_list)), (l_index))

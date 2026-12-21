@@ -85,8 +85,11 @@ END FUNCTION
 FUNCTION ThreadUtil__m_isRunning_1__pO__xThread&& (this AS _INTEGER64, p_thread AS _INTEGER64)
     DIM l_thread AS _INTEGER64
     l_thread = p_thread
-        IF ((l_thread <> 0) _ANDALSO (jm_isAlive_0((l_thread)) <> 0)) THEN
+        IF (((l_thread <> 0) _ANDALSO (jm_isAlive_0((l_thread)) <> 0)) _ANDALSO (jexc = 0)) THEN
             ThreadUtil__m_isRunning_1__pO__xThread = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            ThreadUtil__m_isRunning_1__pO__xThread = 0
             EXIT FUNCTION
         ELSE
             ThreadUtil__m_isRunning_1__pO__xThread = 0
@@ -98,7 +101,7 @@ END FUNCTION
 FUNCTION ThreadUtil__m_join_1__pO__xThread&& (this AS _INTEGER64, p_thread AS _INTEGER64)
     DIM l_thread AS _INTEGER64
     l_thread = p_thread
-        IF (jm_isRunning_1__hO__xThread(ThreadUtil__s_getInstance_0, (l_thread)) <> 0) THEN
+        IF ((jm_isRunning_1__hO__xThread(ThreadUtil__s_getInstance_0, (l_thread)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(ThreadUtil__uget_logUtil((this)), jr_str("Waiting for Thread To Join/End"), (this), ThreadUtil__uget_JOIN((this)))
             IF (jexc <> 0) THEN
                 ThreadUtil__m_join_1__pO__xThread = 0
@@ -109,6 +112,9 @@ FUNCTION ThreadUtil__m_join_1__pO__xThread&& (this AS _INTEGER64, p_thread AS _I
                 ThreadUtil__m_join_1__pO__xThread = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ThreadUtil__m_join_1__pO__xThread = 0
+            EXIT FUNCTION
         END IF
     ThreadUtil__m_join_1__pO__xThread = 0
     EXIT FUNCTION

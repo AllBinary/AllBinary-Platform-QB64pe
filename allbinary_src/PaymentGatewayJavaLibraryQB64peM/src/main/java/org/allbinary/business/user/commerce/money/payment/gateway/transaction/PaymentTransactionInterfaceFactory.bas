@@ -117,7 +117,7 @@ FUNCTION PaymentTransactionInterfaceFactory__m_getInstance_1__pO__xOrderHistory&
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PAYMENTERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PAYMENTERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_commonStrings = CommonStrings__s_getInstance_0
                 IF (jexc <> 0) THEN
                     PaymentTransactionInterfaceFactory__m_getInstance_1__pO__xOrderHistory = 0
@@ -128,6 +128,9 @@ FUNCTION PaymentTransactionInterfaceFactory__m_getInstance_1__pO__xOrderHistory&
                     PaymentTransactionInterfaceFactory__m_getInstance_1__pO__xOrderHistory = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                PaymentTransactionInterfaceFactory__m_getInstance_1__pO__xOrderHistory = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN

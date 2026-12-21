@@ -196,7 +196,7 @@ FUNCTION TimeTypeTest__m_getHourOfDay_long_converts_epoch_to_local_hour_0&& (thi
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = Assertions__s_assertEquals_3__hIUS((l_h), jm_getHourOfDay_1__hL((l_util), (l_millis)), jr_concat(jr_str("Hour mismatch for h="), jr_strOfLong((l_h))))
+            jdis = Assertions__s_assertEquals_3__hIIS((l_h), jm_getHourOfDay_1__hL((l_util), (l_millis)), jr_concat(jr_str("Hour mismatch for h="), jr_strOfLong((l_h))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

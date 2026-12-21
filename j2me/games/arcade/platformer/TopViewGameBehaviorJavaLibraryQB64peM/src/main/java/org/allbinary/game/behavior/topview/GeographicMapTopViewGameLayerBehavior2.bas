@@ -368,7 +368,7 @@ FUNCTION GeographicMapTopViewGameLayerBehavior2__m_getGeographicMapCellPositionI
                 GeographicMapTopViewGameLayerBehavior2__m_getGeographicMapCellPositionIfNotSolidBlockOrOffMap_5__pAAOOO__xBasicGeographicMapA_GeographicMapCellTypeA_GeographicMapCellPosition_VelocityProperties_AllBinaryLayer = 0
                 EXIT FUNCTION
             END IF
-            IF ((((jm_getColumn_0((l_possibleStepGeographicMapCellPosition)) > 0) _ANDALSO (jm_getRow_0((l_possibleStepGeographicMapCellPosition)) > 0)) _ANDALSO (jm_getColumn_0((l_possibleStepGeographicMapCellPosition)) < jm_getColumns_0((l_tiledLayer)))) _ANDALSO (jm_getRow_0((l_possibleStepGeographicMapCellPosition)) < jm_getRows_0((l_tiledLayer)))) THEN
+            IF (((((jm_getColumn_0((l_possibleStepGeographicMapCellPosition)) > 0) _ANDALSO (jm_getRow_0((l_possibleStepGeographicMapCellPosition)) > 0)) _ANDALSO (jm_getColumn_0((l_possibleStepGeographicMapCellPosition)) < jm_getColumns_0((l_tiledLayer)))) _ANDALSO (jm_getRow_0((l_possibleStepGeographicMapCellPosition)) < jm_getRows_0((l_tiledLayer)))) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_getCellTypeAt_3__hAAO__xBasicGeographicMapA_GeographicMapCellTypeA_GeographicMapCellPosition(GeographicMapTopViewGameLayerBehavior2__uget_geographicMapBehavior((this)), (l_geographicMapInterfaceArray), (l_geographicMapCellTypeArray), (l_possibleStepGeographicMapCellPosition))
                 IF (jexc <> 0) THEN
                     GeographicMapTopViewGameLayerBehavior2__m_getGeographicMapCellPositionIfNotSolidBlockOrOffMap_5__pAAOOO__xBasicGeographicMapA_GeographicMapCellTypeA_GeographicMapCellPosition_VelocityProperties_AllBinaryLayer = 0
@@ -393,6 +393,9 @@ FUNCTION GeographicMapTopViewGameLayerBehavior2__m_getGeographicMapCellPositionI
                     GeographicMapTopViewGameLayerBehavior2__m_getGeographicMapCellPositionIfNotSolidBlockOrOffMap_5__pAAOOO__xBasicGeographicMapA_GeographicMapCellTypeA_GeographicMapCellPosition_VelocityProperties_AllBinaryLayer = l_possibleStepGeographicMapCellPosition
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                GeographicMapTopViewGameLayerBehavior2__m_getGeographicMapCellPositionIfNotSolidBlockOrOffMap_5__pAAOOO__xBasicGeographicMapA_GeographicMapCellTypeA_GeographicMapCellPosition_VelocityProperties_AllBinaryLayer = 0
+                EXIT FUNCTION
             END IF
         ELSE
         END IF

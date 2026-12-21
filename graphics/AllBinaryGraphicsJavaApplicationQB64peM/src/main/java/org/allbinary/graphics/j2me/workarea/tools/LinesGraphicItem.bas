@@ -206,7 +206,7 @@ FUNCTION LinesGraphicItem__init_1&& (this AS _INTEGER64, p_linesNode AS _INTEGER
     DIM l_lineNodes AS _INTEGER64
     DIM l_numberOfLines AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N78886 AS _INTEGER64
+    DIM jfirst_N78945 AS _INTEGER64
     DIM l_lineNode AS _INTEGER64
     DIM l_pointNodes AS _INTEGER64
     DIM l_pointOneNode AS _INTEGER64
@@ -241,12 +241,12 @@ FUNCTION LinesGraphicItem__init_1&& (this AS _INTEGER64, p_linesNode AS _INTEGER
         END IF
         
             l_index = 0
-            jfirst_N78886 = -1
+            jfirst_N78945 = -1
             DO
-                IF (NOT jfirst_N78886) THEN
+                IF (NOT jfirst_N78945) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N78886 = 0
+                jfirst_N78945 = 0
                 IF (NOT (l_index < l_numberOfLines)) THEN
                     EXIT DO
                 END IF
@@ -354,7 +354,7 @@ FUNCTION LinesGraphicItem__m_translate_2__pII&& (this AS _INTEGER64, p_x AS _INT
             LinesGraphicItem__m_translate_2__pII = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addPoints_1__hU(LinesGraphicItem__uget_points((this)), jm_getMatrix_0((l_basicGraphicsPipeline)))
+        jdis = jm_addPoints_1__hU__xBasicArrayList(LinesGraphicItem__uget_points((this)), jm_getMatrix_0((l_basicGraphicsPipeline)))
         IF (jexc <> 0) THEN
             LinesGraphicItem__m_translate_2__pII = 0
             EXIT FUNCTION
@@ -517,7 +517,7 @@ FUNCTION LinesGraphicItem__m_removePoint_0&& (this AS _INTEGER64)
     DIM l_lastPoint AS _INTEGER64
     DIM l_index AS _INTEGER64
         l_point = 0
-        IF (jm_getSize_0(LinesGraphicItem__uget_points((this))) > 0) THEN
+        IF ((jm_getSize_0(LinesGraphicItem__uget_points((this))) > 0) _ANDALSO (jexc = 0)) THEN
             l_lastPoint = ji((jm_getSize_0(LinesGraphicItem__uget_points((this))) - 1))
             IF (jexc <> 0) THEN
                 LinesGraphicItem__m_removePoint_0 = 0
@@ -539,12 +539,15 @@ FUNCTION LinesGraphicItem__m_removePoint_0&& (this AS _INTEGER64)
                     LinesGraphicItem__m_removePoint_0 = 0
                     EXIT FUNCTION
                 END IF
-                jdis = jm_removeAt_1(LinesGraphicItem__uget_pointTreeNodeVector((this)), (l_index))
+                jdis = jm_remove_1__hI(LinesGraphicItem__uget_pointTreeNodeVector((this)), (l_index))
                 IF (jexc <> 0) THEN
                     LinesGraphicItem__m_removePoint_0 = 0
                     EXIT FUNCTION
                 END IF
             END IF
+        ELSEIF (jexc <> 0) THEN
+            LinesGraphicItem__m_removePoint_0 = 0
+            EXIT FUNCTION
         END IF
         LinesGraphicItem__m_removePoint_0 = l_point
         EXIT FUNCTION
@@ -571,7 +574,7 @@ FUNCTION LinesGraphicItem__m_duplicatePoints_1__pO__xBasicArrayList&& (this AS _
     DIM l_list AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N82219 AS _INTEGER64
+    DIM jfirst_N82278 AS _INTEGER64
     DIM l_point AS _INTEGER64
     l_list = p_list
         l_size = jm_size_0((l_list))
@@ -581,12 +584,12 @@ FUNCTION LinesGraphicItem__m_duplicatePoints_1__pO__xBasicArrayList&& (this AS _
         END IF
         
             l_index = 0
-            jfirst_N82219 = -1
+            jfirst_N82278 = -1
             DO
-                IF (NOT jfirst_N82219) THEN
+                IF (NOT jfirst_N82278) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N82219 = 0
+                jfirst_N82278 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -595,7 +598,7 @@ FUNCTION LinesGraphicItem__m_duplicatePoints_1__pO__xBasicArrayList&& (this AS _
                 EXIT DO
             END IF
             IF (l_point <> 0) THEN
-                jdis = jm_add_1__hU(jm_getPoints_0(LinesGraphicItem__uget_points((this))), jm_createXY_2__hII(PointFactory__s_getInstance_0, jm_getX_0((l_point)), jm_getY_0((l_point))))
+                jdis = jm_add_1__hU__xGPoint(jm_getPoints_0(LinesGraphicItem__uget_points((this))), jm_createXY_2__hII(PointFactory__s_getInstance_0, jm_getX_0((l_point)), jm_getY_0((l_point))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -623,7 +626,7 @@ FUNCTION LinesGraphicItem__m_duplicate_0&& (this AS _INTEGER64)
             LinesGraphicItem__m_duplicate_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_duplicatePoints_1__hU((l_linesGraphicItem), jm_getPoints_0(LinesGraphicItem__uget_points((this))))
+        jdis = jm_duplicatePoints_1__hU__xBasicArrayList((l_linesGraphicItem), jm_getPoints_0(LinesGraphicItem__uget_points((this))))
         IF (jexc <> 0) THEN
             LinesGraphicItem__m_duplicate_0 = 0
             EXIT FUNCTION
@@ -662,7 +665,7 @@ FUNCTION LinesGraphicItem__m_paint_5__pOOOII__xGraphics_Double_IntegerDimension_
     DIM l_size AS _INTEGER64
     DIM l_firstPoint AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N83615 AS _INTEGER64
+    DIM jfirst_N83674 AS _INTEGER64
     DIM l_secondPoint AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_g = p_g
@@ -680,21 +683,25 @@ FUNCTION LinesGraphicItem__m_paint_5__pOOOII__xGraphics_Double_IntegerDimension_
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF ((jm_isActive_0((this)) <> 0) _ANDALSO (LinesGraphicItem__uget_currentMousePoint((this)) <> 0)) THEN
+            IF (((jm_isActive_0((this)) <> 0) _ANDALSO (LinesGraphicItem__uget_currentMousePoint((this)) <> 0)) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_add_1__hO(jm_getPoints_0(LinesGraphicItem__uget_points((this))), LinesGraphicItem__uget_currentMousePoint((this)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            l_tempPointVector = jm_doTransforms_3__hUOU(PointsUtil__s_getInstance_0, jm_getPoints_0(LinesGraphicItem__uget_points((this))), (l_canvasAngle), jm_createXY_2__hII(PointFactory__s_getInstance_0, jm_getWidth_0((l_dimension)), jm_getHeight_0((l_dimension))))
+            l_tempPointVector = jm_doTransforms_3__hUOU__xBasicArrayList_Double_GPoint(PointsUtil__s_getInstance_0, jm_getPoints_0(LinesGraphicItem__uget_points((this))), (l_canvasAngle), jm_createXY_2__hII(PointFactory__s_getInstance_0, jm_getWidth_0((l_dimension)), jm_getHeight_0((l_dimension))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF ((jm_isActive_0((this)) <> 0) _ANDALSO (LinesGraphicItem__uget_currentMousePoint((this)) <> 0)) THEN
+            IF (((jm_isActive_0((this)) <> 0) _ANDALSO (LinesGraphicItem__uget_currentMousePoint((this)) <> 0)) _ANDALSO (jexc = 0)) THEN
                 jdis = LinesGraphicItem__uset_currentMousePoint((this), jm_removeAt_1__hI(jm_getPoints_0(LinesGraphicItem__uget_points((this))), ji((jm_getSize_0(LinesGraphicItem__uget_points((this))) - 1))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_size = jm_size_0((l_tempPointVector))
             IF (jexc <> 0) THEN
@@ -702,19 +709,19 @@ FUNCTION LinesGraphicItem__m_paint_5__pOOOII__xGraphics_Double_IntegerDimension_
             END IF
             l_firstPoint = 0
             IF (l_size > 0) THEN
-                l_firstPoint = jm_get_1__hI((l_tempPointVector), 0)
+                jdis = jasg(l_firstPoint, jm_get_1__hI((l_tempPointVector), 0))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
             END IF
             
                 l_index = 1
-                jfirst_N83615 = -1
+                jfirst_N83674 = -1
                 DO
-                    IF (NOT jfirst_N83615) THEN
+                    IF (NOT jfirst_N83674) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N83615 = 0
+                    jfirst_N83674 = 0
                     IF (NOT (l_index < l_size)) THEN
                         EXIT DO
                     END IF
@@ -752,7 +759,7 @@ END FUNCTION
 FUNCTION LinesGraphicItem__m_toDom_1__pO__xCanvasDom&& (this AS _INTEGER64, p_canvasDom AS _INTEGER64)
     DIM l_canvasDom AS _INTEGER64
     l_canvasDom = p_canvasDom
-        LinesGraphicItem__m_toDom_1__pO__xCanvasDom = jm_toDom_2__hOU(PointsDomUtil__s_getInstance_0, (l_canvasDom), jm_getPoints_0(LinesGraphicItem__uget_points((this))))
+        LinesGraphicItem__m_toDom_1__pO__xCanvasDom = jm_toDom_2__hOU__xCanvasDom_BasicArrayList(PointsDomUtil__s_getInstance_0, (l_canvasDom), jm_getPoints_0(LinesGraphicItem__uget_points((this))))
         EXIT FUNCTION
     LinesGraphicItem__m_toDom_1__pO__xCanvasDom = 0
     EXIT FUNCTION
@@ -804,7 +811,7 @@ FUNCTION LinesGraphicItem__m_mouseClicked_3__pOII__xMouseEvent_int_int&& (this A
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (((jm_getModifiers_0((l_mouseEvent)) AND jgetf_BUTTON1_MASK((l_mouseEvent)))) = jgetf_BUTTON1_MASK((l_mouseEvent))) THEN
+            IF ((((jm_getModifiers_0((l_mouseEvent)) AND jgetf_BUTTON1_MASK((l_mouseEvent)))) = jgetf_BUTTON1_MASK((l_mouseEvent))) _ANDALSO (jexc = 0)) THEN
                 l_point = jm_createXY_2__hII(PointFactory__s_getInstance_0, jidiv(jm_getX_0((l_mousePoint)), (l_x)), jidiv(jm_getY_0((l_mousePoint)), (l_y)))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -817,7 +824,9 @@ FUNCTION LinesGraphicItem__m_mouseClicked_3__pOII__xMouseEvent_int_int&& (this A
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-            ELSEIF (((jm_getModifiers_0((l_mouseEvent)) AND jgetf_BUTTON3_MASK((l_mouseEvent)))) = jgetf_BUTTON3_MASK((l_mouseEvent))) THEN
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
+            ELSEIF ((((jm_getModifiers_0((l_mouseEvent)) AND jgetf_BUTTON3_MASK((l_mouseEvent)))) = jgetf_BUTTON3_MASK((l_mouseEvent))) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_setStatus_1__hS(StatusFactory__s_getInstance_0, jr_str("Line Point Removed"))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -826,6 +835,8 @@ FUNCTION LinesGraphicItem__m_mouseClicked_3__pOII__xMouseEvent_int_int&& (this A
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             jdis = LinesGraphicItem__uset_currentMousePoint((this), (l_mousePoint))
             EXIT DO
@@ -936,7 +947,7 @@ FUNCTION LinesGraphicItem__m_keyPressed_1__pO__xAwtKeyEvent&& (this AS _INTEGER6
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (l_keyCode = jgetf_VK_ESCAPE((l_keyEvent))) THEN
+            IF ((l_keyCode = jgetf_VK_ESCAPE((l_keyEvent))) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_setStatus_1__hS(StatusFactory__s_getInstance_0, jr_str("Deactivated"))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -945,33 +956,43 @@ FUNCTION LinesGraphicItem__m_keyPressed_1__pO__xAwtKeyEvent&& (this AS _INTEGER6
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-            ELSEIF (l_keyCode = jgetf_VK_UP((l_keyEvent))) THEN
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
+            ELSEIF ((l_keyCode = jgetf_VK_UP((l_keyEvent))) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_translate_2__hII((this), 0, (-1))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-            ELSEIF (l_keyCode = jgetf_VK_DOWN((l_keyEvent))) THEN
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
+            ELSEIF ((l_keyCode = jgetf_VK_DOWN((l_keyEvent))) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_translate_2__hII((this), 0, 1)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-            ELSEIF (l_keyCode = jgetf_VK_LEFT((l_keyEvent))) THEN
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
+            ELSEIF ((l_keyCode = jgetf_VK_LEFT((l_keyEvent))) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_translate_2__hII((this), (-1), 0)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-            ELSEIF (l_keyCode = jgetf_VK_RIGHT((l_keyEvent))) THEN
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
+            ELSEIF ((l_keyCode = jgetf_VK_RIGHT((l_keyEvent))) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_translate_2__hII((this), 1, 0)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            jdis = jm_put_4__hSOUU(LinesGraphicItem__uget_logUtil((this)), jgetf_EXCEPTION(LinesGraphicItem__uget_commonStrings((this))), (this), jgetf_KEY_PRESSED(LinesGraphicItem__uget_gameInputStrings((this))), (l_e))
+            jdis = jm_put_4__hSOSU(LinesGraphicItem__uget_logUtil((this)), jgetf_EXCEPTION(LinesGraphicItem__uget_commonStrings((this))), (this), jgetf_KEY_PRESSED(LinesGraphicItem__uget_gameInputStrings((this))), (l_e))
             IF (jexc <> 0) THEN
                 LinesGraphicItem__m_keyPressed_1__pO__xAwtKeyEvent = 0
                 EXIT FUNCTION

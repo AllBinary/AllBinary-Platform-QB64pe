@@ -112,11 +112,11 @@ FUNCTION CategoryEntity__m_insert_1__pO__xCategory&& (this AS _INTEGER64, p_cate
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_add_1__hU((l_values), jm_get_1__hI((l_categoryVector), 0))
+            jdis = jm_add_1__hU__xAny((l_values), jm_get_1__hI((l_categoryVector), 0))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_add_1__hU((l_values), jm_get_1__hI((l_categoryVector), 1))
+            jdis = jm_add_1__hU__xAny((l_values), jm_get_1__hI((l_categoryVector), 1))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -124,23 +124,28 @@ FUNCTION CategoryEntity__m_insert_1__pO__xCategory&& (this AS _INTEGER64, p_cate
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-                jdis = jm_putF_3__hSOU(CategoryEntity__uget_logUtil((this)), jgetf_SUCCESS(CategoryEntity__uget_commonStrings((this))), (this), CategoryEntity__uget_INSERT((this)))
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_putF_3__hSOS(CategoryEntity__uget_logUtil((this)), jgetf_SUCCESS(CategoryEntity__uget_commonStrings((this))), (this), CategoryEntity__uget_INSERT((this)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-                jdis = jm_put_4__hSOUU(CategoryEntity__uget_logUtil((this)), jgetf_FAILURE(CategoryEntity__uget_commonStrings((this))), (this), CategoryEntity__uget_INSERT((this)), (l_e))
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_put_4__hSOSU(CategoryEntity__uget_logUtil((this)), jgetf_FAILURE(CategoryEntity__uget_commonStrings((this))), (this), CategoryEntity__uget_INSERT((this)), (l_e))
                 IF (jexc <> 0) THEN
                     CategoryEntity__m_insert_1__pO__xCategory = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                CategoryEntity__m_insert_1__pO__xCategory = 0
+                EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
@@ -159,23 +164,28 @@ FUNCTION CategoryEntity__m_delete_1__pS&& (this AS _INTEGER64, p_value AS _INTEG
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(CategoryEntity__uget_logUtil((this)), jgetf_SUCCESS(CategoryEntity__uget_commonStrings((this))), (this), jgetf_delete(CategoryEntity__uget_commonStrings((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(CategoryEntity__uget_logUtil((this)), jgetf_FAILURE(CategoryEntity__uget_commonStrings((this))), (this), jgetf_delete(CategoryEntity__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     CategoryEntity__m_delete_1__pS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                CategoryEntity__m_delete_1__pS = 0
+                EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
@@ -248,7 +258,7 @@ FUNCTION CategoryEntity__m_createTableStatement_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CategoryEntity__m_createTable_0&& (this AS _INTEGER64)
-        CategoryEntity__m_createTable_0 = AbSqlBean__m_createTable_1__hO((this), jm_createTableStatement_0((this)))
+        CategoryEntity__m_createTable_0 = AbSqlBean__m_createTable_1__hS((this), jm_createTableStatement_0((this)))
         EXIT FUNCTION
     CategoryEntity__m_createTable_0 = 0
     EXIT FUNCTION

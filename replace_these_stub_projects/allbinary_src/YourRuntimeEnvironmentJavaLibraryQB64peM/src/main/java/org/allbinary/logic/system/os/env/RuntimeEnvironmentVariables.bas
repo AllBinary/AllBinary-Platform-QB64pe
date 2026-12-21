@@ -106,21 +106,27 @@ FUNCTION RuntimeEnvironmentVariables__m_get_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_compareTo_1__hS((l_osName), jgetf_LINUX((l_operatingSystems))) = 0) THEN
-                l_process = jm_exec_1__hS(Runtime__s_getRuntime_0, (l_linuxCommand))
+            IF ((jm_compareTo_1__hS((l_osName), jgetf_LINUX((l_operatingSystems))) = 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jasg(l_process, jm_exec_1__hS(Runtime__s_getRuntime_0, (l_linuxCommand)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-            ELSEIF (jm_indexOf_1__hS((l_osName), jgetf_WINDOWS((l_operatingSystems))) >= 0) THEN
-                l_process = jm_exec_1__hS(Runtime__s_getRuntime_0, (l_windowsCommand))
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
+            ELSEIF ((jm_indexOf_1__hS((l_osName), jgetf_WINDOWS((l_operatingSystems))) >= 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jasg(l_process, jm_exec_1__hS(Runtime__s_getRuntime_0, (l_windowsCommand)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-            ELSEIF (jm_compareTo_1__hS((l_osName), jgetf_SOLARIS((l_operatingSystems))) = 0) THEN
-                l_process = jm_exec_1__hS(Runtime__s_getRuntime_0, (l_solarisCommand))
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
+            ELSEIF ((jm_compareTo_1__hS((l_osName), jgetf_SOLARIS((l_operatingSystems))) = 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jasg(l_process, jm_exec_1__hS(Runtime__s_getRuntime_0, (l_solarisCommand)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 jdis = jthrow(Exception__new_0)
                 IF (jexc <> 0) THEN
@@ -136,7 +142,7 @@ FUNCTION RuntimeEnvironmentVariables__m_get_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             l_keyValuePair = 0
-            DO WHILE ((jasg(l_keyValuePair, jm_readLine_0((l_bufferedReader)))) <> 0)
+            DO WHILE (((jasg(l_keyValuePair, jm_readLine_0((l_bufferedReader)))) <> 0) _ANDALSO (jexc = 0))
                 l_index = String__m_indexOfChar_1((l_keyValuePair), 61)
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -164,12 +170,15 @@ FUNCTION RuntimeEnvironmentVariables__m_get_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(RuntimeEnvironmentVariables__uget_logUtil((this)), jgetf_EXCEPTION(RuntimeEnvironmentVariables__uget_commonStrings((this))), (this), jr_str("get()"), (l_e))
                 IF (jexc <> 0) THEN
                     RuntimeEnvironmentVariables__m_get_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                RuntimeEnvironmentVariables__m_get_0 = 0
+                EXIT FUNCTION
             END IF
             RuntimeEnvironmentVariables__m_get_0 = 0
             EXIT FUNCTION
@@ -185,18 +194,24 @@ FUNCTION RuntimeEnvironmentVariables__m_getTempDir_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
         DO
             RuntimeEnvironmentVariables__m_getTempDir_0 = System__s_getProperty_1__hS(jr_str("java.io.tmpdir"))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(RuntimeEnvironmentVariables__uget_logUtil((this)), jgetf_EXCEPTION(RuntimeEnvironmentVariables__uget_commonStrings((this))), (this), jr_str("getTempDir()"), (l_e))
                 IF (jexc <> 0) THEN
                     RuntimeEnvironmentVariables__m_getTempDir_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                RuntimeEnvironmentVariables__m_getTempDir_0 = 0
+                EXIT FUNCTION
             END IF
             RuntimeEnvironmentVariables__m_getTempDir_0 = 0
             EXIT FUNCTION
@@ -212,18 +227,24 @@ FUNCTION RuntimeEnvironmentVariables__m_getLibraryPath_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
         DO
             RuntimeEnvironmentVariables__m_getLibraryPath_0 = System__s_getProperty_1__hS(jr_str("java.library.path"))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(RuntimeEnvironmentVariables__uget_logUtil((this)), jgetf_EXCEPTION(RuntimeEnvironmentVariables__uget_commonStrings((this))), (this), jr_str("getLibraryPath()"), (l_e))
                 IF (jexc <> 0) THEN
                     RuntimeEnvironmentVariables__m_getLibraryPath_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                RuntimeEnvironmentVariables__m_getLibraryPath_0 = 0
+                EXIT FUNCTION
             END IF
             RuntimeEnvironmentVariables__m_getLibraryPath_0 = 0
             EXIT FUNCTION
@@ -239,18 +260,24 @@ FUNCTION RuntimeEnvironmentVariables__m_getClassPath_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
         DO
             RuntimeEnvironmentVariables__m_getClassPath_0 = System__s_getProperty_1__hS(jr_str("java.class.path"))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(RuntimeEnvironmentVariables__uget_logUtil((this)), jgetf_EXCEPTION(RuntimeEnvironmentVariables__uget_commonStrings((this))), (this), jr_str("getClassPath()"), (l_e))
                 IF (jexc <> 0) THEN
                     RuntimeEnvironmentVariables__m_getClassPath_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                RuntimeEnvironmentVariables__m_getClassPath_0 = 0
+                EXIT FUNCTION
             END IF
             RuntimeEnvironmentVariables__m_getClassPath_0 = 0
             EXIT FUNCTION
@@ -281,12 +308,15 @@ FUNCTION RuntimeEnvironmentVariables__m_updateLibraryPath_1__pS&& (this AS _INTE
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(RuntimeEnvironmentVariables__uget_logUtil((this)), jgetf_EXCEPTION(RuntimeEnvironmentVariables__uget_commonStrings((this))), (this), jr_str("updateLibraryPath()"), (l_e))
                 IF (jexc <> 0) THEN
                     RuntimeEnvironmentVariables__m_updateLibraryPath_1__pS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                RuntimeEnvironmentVariables__m_updateLibraryPath_1__pS = 0
+                EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
@@ -300,18 +330,24 @@ FUNCTION RuntimeEnvironmentVariables__m_getUserHome_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
         DO
             RuntimeEnvironmentVariables__m_getUserHome_0 = System__s_getProperty_1__hS(jr_str("user.home"))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(RuntimeEnvironmentVariables__uget_logUtil((this)), jgetf_EXCEPTION(RuntimeEnvironmentVariables__uget_commonStrings((this))), (this), jr_str("getUserHome()"), (l_e))
                 IF (jexc <> 0) THEN
                     RuntimeEnvironmentVariables__m_getUserHome_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                RuntimeEnvironmentVariables__m_getUserHome_0 = 0
+                EXIT FUNCTION
             END IF
             RuntimeEnvironmentVariables__m_getUserHome_0 = 0
             EXIT FUNCTION
@@ -327,18 +363,24 @@ FUNCTION RuntimeEnvironmentVariables__m_getUserDir_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
         DO
             RuntimeEnvironmentVariables__m_getUserDir_0 = System__s_getProperty_1__hS(jr_str("user.dir"))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(RuntimeEnvironmentVariables__uget_logUtil((this)), jgetf_EXCEPTION(RuntimeEnvironmentVariables__uget_commonStrings((this))), (this), jr_str("getUserDir()"), (l_e))
                 IF (jexc <> 0) THEN
                     RuntimeEnvironmentVariables__m_getUserDir_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                RuntimeEnvironmentVariables__m_getUserDir_0 = 0
+                EXIT FUNCTION
             END IF
             RuntimeEnvironmentVariables__m_getUserDir_0 = 0
             EXIT FUNCTION
@@ -358,12 +400,15 @@ FUNCTION RuntimeEnvironmentVariables__m_set_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(RuntimeEnvironmentVariables__uget_logUtil((this)), jgetf_EXCEPTION(RuntimeEnvironmentVariables__uget_commonStrings((this))), (this), jr_str("get()"), (l_e))
                 IF (jexc <> 0) THEN
                     RuntimeEnvironmentVariables__m_set_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                RuntimeEnvironmentVariables__m_set_0 = 0
+                EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
@@ -399,21 +444,27 @@ FUNCTION RuntimeEnvironmentVariables__m_setVariable_2__pSS&& (this AS _INTEGER64
                 EXIT DO
             END IF
             l_windowsCommand = jr_concat(jr_concat(jr_concat(jr_str("cmd.exe /c set"), (l_var)), jr_str("=")), (l_val))
-            IF (jm_compareTo_1__hS((l_osName), jgetf_LINUX((l_operatingSystems))) = 0) THEN
+            IF ((jm_compareTo_1__hS((l_osName), jgetf_LINUX((l_operatingSystems))) = 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jthrow(Exception__new_0)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-            ELSEIF (jm_indexOf_1__hS((l_osName), jgetf_WINDOWS((l_operatingSystems))) >= 0) THEN
-                l_process = jm_exec_1__hS(Runtime__s_getRuntime_0, (l_windowsCommand))
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
+            ELSEIF ((jm_indexOf_1__hS((l_osName), jgetf_WINDOWS((l_operatingSystems))) >= 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jasg(l_process, jm_exec_1__hS(Runtime__s_getRuntime_0, (l_windowsCommand)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-            ELSEIF (jm_compareTo_1__hS((l_osName), jgetf_SOLARIS((l_operatingSystems))) = 0) THEN
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
+            ELSEIF ((jm_compareTo_1__hS((l_osName), jgetf_SOLARIS((l_operatingSystems))) = 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jthrow(Exception__new_0)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 jdis = jthrow(Exception__new_0)
                 IF (jexc <> 0) THEN
@@ -425,12 +476,15 @@ FUNCTION RuntimeEnvironmentVariables__m_setVariable_2__pSS&& (this AS _INTEGER64
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(RuntimeEnvironmentVariables__uget_logUtil((this)), jgetf_EXCEPTION(RuntimeEnvironmentVariables__uget_commonStrings((this))), (this), jr_str("setVariable()"), (l_e))
                 IF (jexc <> 0) THEN
                     RuntimeEnvironmentVariables__m_setVariable_2__pSS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                RuntimeEnvironmentVariables__m_setVariable_2__pSS = 0
+                EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN

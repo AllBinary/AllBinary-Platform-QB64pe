@@ -88,7 +88,7 @@ FUNCTION ConstrainedMotionRectangles__m_applyMotionRectangleConstraints_1__pO__x
     DIM l_vector2 AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N69605 AS _INTEGER64
+    DIM jfirst_N69700 AS _INTEGER64
     DIM l_motionRectangle AS _INTEGER64
     DIM l_rectangle AS _INTEGER64
     DIM l_isTooSmall AS _INTEGER64
@@ -128,12 +128,12 @@ FUNCTION ConstrainedMotionRectangles__m_applyMotionRectangleConstraints_1__pO__x
         END IF
         
             l_index = 0
-            jfirst_N69605 = -1
+            jfirst_N69700 = -1
             DO
-                IF (NOT jfirst_N69605) THEN
+                IF (NOT jfirst_N69700) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N69605 = 0
+                jfirst_N69700 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF

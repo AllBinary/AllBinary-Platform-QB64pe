@@ -86,13 +86,13 @@ FUNCTION EmailEventHandlerUtil__m_getEventHandler_3__pOOO__xAbeClientInformation
     DIM l_userEmailEventHandler AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N71346 AS _INTEGER64
+    DIM jfirst_N71360 AS _INTEGER64
     DIM l_userInterface AS _INTEGER64
     DIM l_vector AS _INTEGER64
     l_abeClientInformation = p_abeClientInformation
     l_userEmailEventNameData = p_userEmailEventNameData
     l_userVector = p_userVector
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_stringBuffer = StringMaker__new_0
             IF (jexc <> 0) THEN
                 EmailEventHandlerUtil__m_getEventHandler_3__pOOO__xAbeClientInformationInterface_UserEmailEventNameData_BasicArrayList = 0
@@ -118,6 +118,9 @@ FUNCTION EmailEventHandlerUtil__m_getEventHandler_3__pOOO__xAbeClientInformation
                 EmailEventHandlerUtil__m_getEventHandler_3__pOOO__xAbeClientInformationInterface_UserEmailEventNameData_BasicArrayList = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            EmailEventHandlerUtil__m_getEventHandler_3__pOOO__xAbeClientInformationInterface_UserEmailEventNameData_BasicArrayList = 0
+            EXIT FUNCTION
         END IF
         l_userEmailEventHandler = UserEmailEventHandler__new_0
         IF (jexc <> 0) THEN
@@ -136,12 +139,12 @@ FUNCTION EmailEventHandlerUtil__m_getEventHandler_3__pOOO__xAbeClientInformation
         END IF
         
             l_index = 0
-            jfirst_N71346 = -1
+            jfirst_N71360 = -1
             DO
-                IF (NOT jfirst_N71346) THEN
+                IF (NOT jfirst_N71360) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N71346 = 0
+                jfirst_N71360 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF

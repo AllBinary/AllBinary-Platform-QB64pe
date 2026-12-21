@@ -98,7 +98,7 @@ FUNCTION ProductListing__m_getHashSet_1__pO__xStoreFrontInterface&& (this AS _IN
     DIM l_subStoreVector AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N79492 AS _INTEGER64
+    DIM jfirst_N80689 AS _INTEGER64
     DIM l_subStore AS _INTEGER64
     DIM l_substoreKeywords AS _INTEGER64
     DIM l_uniqueTokens AS _INTEGER64
@@ -126,12 +126,12 @@ FUNCTION ProductListing__m_getHashSet_1__pO__xStoreFrontInterface&& (this AS _IN
         END IF
         
             l_index = 0
-            jfirst_N79492 = -1
+            jfirst_N80689 = -1
             DO
-                IF (NOT jfirst_N79492) THEN
+                IF (NOT jfirst_N80689) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N79492 = 0
+                jfirst_N80689 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -139,7 +139,7 @@ FUNCTION ProductListing__m_getHashSet_1__pO__xStoreFrontInterface&& (this AS _IN
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_substoreKeywords = jm_getColumnWhereLike_3__hOSU((l_inventoryColumnUtil), ProductListing__uget_inventory((this)), jr_concat(jgetf_SEPARATOR(AbPathData__s_getInstance_0), (l_subStore)), jgetf_CATEGORY(ProductListing__uget_basicItemData((this))))
+            l_substoreKeywords = jm_getColumnWhereLike_3__hOSS((l_inventoryColumnUtil), ProductListing__uget_inventory((this)), jr_concat(jgetf_SEPARATOR(AbPathData__s_getInstance_0), (l_subStore)), jgetf_CATEGORY(ProductListing__uget_basicItemData((this))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -174,31 +174,37 @@ FUNCTION ProductListing__m_savePage_2__pSS&& (this AS _INTEGER64, p_file AS _INT
     DIM l_idOutData AS _INTEGER64
     l_file = p_file
     l_data = p_data
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_STATICPAGEGENERATIONLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_STATICPAGEGENERATIONLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(ProductListing__uget_logUtil((this)), jr_concat(jr_str("Creating File: "), (l_file)), (this), jr_str("generateAll()"))
             IF (jexc <> 0) THEN
                 ProductListing__m_savePage_2__pSS = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ProductListing__m_savePage_2__pSS = 0
+            EXIT FUNCTION
         END IF
         l_newFile = AbFile__s_createAbFile_1__hS((l_file))
         IF (jexc <> 0) THEN
             ProductListing__m_savePage_2__pSS = 0
             EXIT FUNCTION
         END IF
-        IF (jm_exists_0((l_newFile)) <> 0) THEN
+        IF ((jm_exists_0((l_newFile)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_delete_0((l_newFile))
             IF (jexc <> 0) THEN
                 ProductListing__m_savePage_2__pSS = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ProductListing__m_savePage_2__pSS = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_createNewFile_0((l_newFile))
         IF (jexc <> 0) THEN
             ProductListing__m_savePage_2__pSS = 0
             EXIT FUNCTION
         END IF
-        IF (jm_exists_0((l_newFile)) <> 0) THEN
+        IF ((jm_exists_0((l_newFile)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_idOutData = jm_getInstanceForAbFile_1__hO__xAbFile(DataOutputStreamFactory__s_getInstance_0, (l_newFile))
             IF (jexc <> 0) THEN
                 ProductListing__m_savePage_2__pSS = 0
@@ -219,13 +225,19 @@ FUNCTION ProductListing__m_savePage_2__pSS&& (this AS _INTEGER64, p_file AS _INT
                 ProductListing__m_savePage_2__pSS = 0
                 EXIT FUNCTION
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_STATICPAGEGENERATIONLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_STATICPAGEGENERATIONLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(ProductListing__uget_logUtil((this)), jr_concat(jr_str("Wrote Total Bytes: "), jr_strOfLong(jm_length_0((l_newFile)))), (this), jr_str("generateAll()"))
                 IF (jexc <> 0) THEN
                     ProductListing__m_savePage_2__pSS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                ProductListing__m_savePage_2__pSS = 0
+                EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ProductListing__m_savePage_2__pSS = 0
+            EXIT FUNCTION
         ELSE
             jdis = jthrow(Exception__new_1(jr_concat(jr_str("Could Not Create: "), (l_file))))
             IF (jexc <> 0) THEN
@@ -249,7 +261,7 @@ FUNCTION ProductListing__m_create_4__pSOOO__xString_HashMap_BasicArrayList_AbPat
     DIM l_inventorySearchUtil AS _INTEGER64
     DIM l_productListingPages AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N81220 AS _INTEGER64
+    DIM jfirst_N82417 AS _INTEGER64
     DIM l_indexStr AS _INTEGER64
     DIM l_file AS _INTEGER64
     l_keywordData = p_keywordData
@@ -318,23 +330,27 @@ FUNCTION ProductListing__m_create_4__pSOOO__xString_HashMap_BasicArrayList_AbPat
         END IF
         
             l_index = 0
-            jfirst_N81220 = -1
+            jfirst_N82417 = -1
             DO
-                IF (NOT jfirst_N81220) THEN
+                IF (NOT jfirst_N82417) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N81220 = 0
-                IF (NOT (l_index < jr_alen((l_productListingPages)))) THEN
+                jfirst_N82417 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_productListingPages))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
-            IF (jr_aget((l_productListingPages), (l_index)) = 0) THEN
+            IF ((jr_aget((l_productListingPages), (l_index)) = 0) _ANDALSO (jexc = 0)) THEN
+                EXIT DO
+            ELSEIF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_STATICPAGEGENERATIONLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_STATICPAGEGENERATIONLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(ProductListing__uget_logUtil((this)), jr_concat(jr_str("Saving Listing: "), jr_strOfLong((l_index))), (this), jr_str("generateAll()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_indexStr = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
             IF (jexc <> 0) THEN
@@ -378,11 +394,13 @@ FUNCTION ProductListing__m_create_4__pSOOO__xString_HashMap_BasicArrayList_AbPat
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jnot(jm_create_1__hO__xAbPath(ProductListing__uget_directory((this)), (l_staticPath))) <> 0) THEN
+            IF ((jnot(jm_create_1__hO__xAbPath(ProductListing__uget_directory((this)), (l_staticPath))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jthrow(Exception__new_1(jr_concat(jr_str("Could Not Create Directory: "), jr_strOf((l_staticPath)))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             jdis = jm_savePage_2__hSS((this), (l_file), jr_aget((l_productListingPages), (l_index)))
             IF (jexc <> 0) THEN
@@ -403,7 +421,7 @@ FUNCTION ProductListing__m_addStaticPageInfoToDatabase_2__pOO__xStoreFrontInterf
     DIM l_keywordArray AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N82303 AS _INTEGER64
+    DIM jfirst_N83500 AS _INTEGER64
     DIM l_insertVector AS _INTEGER64
     DIM l_keywordData AS _INTEGER64
     DIM l_fileName AS _INTEGER64
@@ -420,14 +438,18 @@ FUNCTION ProductListing__m_addStaticPageInfoToDatabase_2__pOO__xStoreFrontInterf
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_keywordArray))
+        IF (jexc <> 0) THEN
+            ProductListing__m_addStaticPageInfoToDatabase_2__pOO__xStoreFrontInterface_HashMap = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = 0
-            jfirst_N82303 = -1
+            jfirst_N83500 = -1
             DO
-                IF (NOT jfirst_N82303) THEN
+                IF (NOT jfirst_N83500) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N82303 = 0
+                jfirst_N83500 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -478,7 +500,7 @@ FUNCTION ProductListing__m_generateAll_0&& (this AS _INTEGER64)
     DIM l_inventorySearchUtil AS _INTEGER64
     DIM l_vector AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N83728 AS _INTEGER64
+    DIM jfirst_N84925 AS _INTEGER64
     DIM l_keywordData AS _INTEGER64
     DIM l_e AS _INTEGER64
         DO
@@ -510,11 +532,13 @@ FUNCTION ProductListing__m_generateAll_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_STATICPAGEGENERATIONLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_STATICPAGEGENERATIONLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(ProductListing__uget_logUtil((this)), jr_concat(jr_str("Store Static Pages Path: "), jr_strOf((l_staticPath))), (this), jr_str("generateAll()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_keywordHashSet = jm_getHashSet_1__hO__xStoreFrontInterface((this), (l_storeFront))
             IF (jexc <> 0) THEN
@@ -525,6 +549,9 @@ FUNCTION ProductListing__m_generateAll_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             l_size = jr_alen((l_keywordArray))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             l_keywordFilenameHashMap = jm_createHashMap_0(StdUtil__s_getInstance_0)
             IF (jexc <> 0) THEN
                 EXIT DO
@@ -547,6 +574,9 @@ FUNCTION ProductListing__m_generateAll_0&& (this AS _INTEGER64)
                     EXIT DO
                 END IF
                 ProductListing__m_generateAll_0 = jm_toString_0((l_stringBuffer))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
                 EXIT FUNCTION
             END IF
             l_inventorySearchUtil = InventorySearchUtil__s_getInstance_0
@@ -559,12 +589,12 @@ FUNCTION ProductListing__m_generateAll_0&& (this AS _INTEGER64)
             END IF
             
                 l_index = 0
-                jfirst_N83728 = -1
+                jfirst_N84925 = -1
                 DO
-                    IF (NOT jfirst_N83728) THEN
+                    IF (NOT jfirst_N84925) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N83728 = 0
+                    jfirst_N84925 = 0
                     IF (NOT (l_index < l_size)) THEN
                         EXIT DO
                     END IF
@@ -572,11 +602,13 @@ FUNCTION ProductListing__m_generateAll_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_length_0((l_keywordData)) > 1) THEN
+                IF ((jm_length_0((l_keywordData)) > 1) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_create_4__hSOOO__xString_HashMap_BasicArrayList_AbPath((this), (l_keywordData), (l_keywordFilenameHashMap), (l_vector), (l_staticPath))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
@@ -611,6 +643,9 @@ FUNCTION ProductListing__m_generateAll_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             ProductListing__m_generateAll_0 = jm_toString_0((l_stringBuffer))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -636,7 +671,7 @@ FUNCTION ProductListing__m_generateAll_1__pS&& (this AS _INTEGER64, p_storeName 
     DIM l_storeFrontVector AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N84527 AS _INTEGER64
+    DIM jfirst_N85724 AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_storeName = p_storeName
         DO
@@ -645,12 +680,12 @@ FUNCTION ProductListing__m_generateAll_1__pS&& (this AS _INTEGER64, p_storeName 
                 EXIT DO
             END IF
             IF (l_storeName <> 0) THEN
-                IF (jm_compareTo_1__hS((l_storeName), GLOBALS2__sget_GENERATEALLSTORES) <> 0) THEN
-                    jdis = jm_setStoreFront_1__hU(ProductListing__uget_searchRequest((this)), jm_getStoreFrontInterface_1__hS(ProductListing__uget_storeFronts((this)), (l_storeName)))
+                IF ((jm_compareTo_1__hS((l_storeName), GLOBALS2__sget_GENERATEALLSTORES) <> 0) _ANDALSO (jexc = 0)) THEN
+                    jdis = jm_setStoreFront_1__hU__xStoreFront(ProductListing__uget_searchRequest((this)), jm_getStoreFrontInterface_1__hS(ProductListing__uget_storeFronts((this)), (l_storeName)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_append_1((l_stringBuffer), jr_strOf(jm_generateAll_0((this))))
+                    jdis = jm_append_1__hS((l_stringBuffer), jm_generateAll_0((this)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -658,6 +693,8 @@ FUNCTION ProductListing__m_generateAll_1__pS&& (this AS _INTEGER64, p_storeName 
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 ELSE
                     l_storeFrontVector = jm_getStoreFrontNames_0(ProductListing__uget_storeFronts((this)))
                     IF (jexc <> 0) THEN
@@ -669,24 +706,24 @@ FUNCTION ProductListing__m_generateAll_1__pS&& (this AS _INTEGER64, p_storeName 
                     END IF
                     
                         l_index = 0
-                        jfirst_N84527 = -1
+                        jfirst_N85724 = -1
                         DO
-                            IF (NOT jfirst_N84527) THEN
+                            IF (NOT jfirst_N85724) THEN
                                 l_index = ji((l_index + 1))
                             END IF
-                            jfirst_N84527 = 0
+                            jfirst_N85724 = 0
                             IF (NOT (l_index < l_size)) THEN
                                 EXIT DO
                             END IF
-                        l_storeName = jm_get_1__hI((l_storeFrontVector), (l_index))
+                        jdis = jasg(l_storeName, jm_get_1__hI((l_storeFrontVector), (l_index)))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
-                        jdis = jm_setStoreFront_1__hU(ProductListing__uget_searchRequest((this)), jm_getStoreFrontInterface_1__hS(ProductListing__uget_storeFronts((this)), (l_storeName)))
+                        jdis = jm_setStoreFront_1__hU__xStoreFront(ProductListing__uget_searchRequest((this)), jm_getStoreFrontInterface_1__hS(ProductListing__uget_storeFronts((this)), (l_storeName)))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
-                        jdis = jm_append_1((l_stringBuffer), jr_strOf(jm_generateAll_0((this))))
+                        jdis = jm_append_1__hS((l_stringBuffer), jm_generateAll_0((this)))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
@@ -708,6 +745,9 @@ FUNCTION ProductListing__m_generateAll_1__pS&& (this AS _INTEGER64, p_storeName 
                 EXIT DO
             END IF
             ProductListing__m_generateAll_1__pS = jm_toString_0((l_stringBuffer))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP

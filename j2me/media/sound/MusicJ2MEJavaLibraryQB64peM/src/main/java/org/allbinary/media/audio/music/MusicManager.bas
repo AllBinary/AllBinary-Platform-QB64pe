@@ -136,7 +136,7 @@ FUNCTION MusicManager__new_2&& (p_musicServiceClass AS _INTEGER64, p_songList AS
 END FUNCTION
 FUNCTION MusicManager__m_startNewSong_0&& (this AS _INTEGER64)
     DIM l_randomSongSound AS _INTEGER64
-        IF (MusicManager__uget_nextSongSound((this)) = NoSound__s_getInstance_0) THEN
+        IF ((MusicManager__uget_nextSongSound((this)) = NoSound__s_getInstance_0) _ANDALSO (jexc = 0)) THEN
             l_randomSongSound = jm_getRandom_1__hO(MusicManager__uget_basicArrayListUtil((this)), MusicManager__uget_songList((this)))
             IF (jexc <> 0) THEN
                 MusicManager__m_startNewSong_0 = 0
@@ -147,6 +147,9 @@ FUNCTION MusicManager__m_startNewSong_0&& (this AS _INTEGER64)
                 MusicManager__m_startNewSong_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            MusicManager__m_startNewSong_0 = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_process_0((this))
         IF (jexc <> 0) THEN
@@ -196,11 +199,13 @@ FUNCTION MusicManager__m_process_0&& (this AS _INTEGER64)
                 MusicManager__m_process_0 = 0
                 EXIT FUNCTION
             END IF
-            IF (jm_size_0(MusicManager__uget_songList((this))) = 0) THEN
+            IF ((jm_size_0(MusicManager__uget_songList((this))) = 0) _ANDALSO (jexc = 0)) THEN
                 MusicManager__m_process_0 = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF ((((jm_isTime_1__hL(MusicManager__uget_timeDelayHelper((this)), jgetf_startTime(MusicManager__uget_gameTickTimeDelayHelper((this)))) <> 0) _ANDALSO (jnot(MusicManager__uget_noDuration((this))) <> 0))) _ORELSE (MusicManager__uget_reset((this)) <> 0)) THEN
+            IF (((((jm_isTime_1__hL(MusicManager__uget_timeDelayHelper((this)), jgetf_startTime(MusicManager__uget_gameTickTimeDelayHelper((this)))) <> 0) _ANDALSO (jnot(MusicManager__uget_noDuration((this))) <> 0))) _ORELSE (MusicManager__uget_reset((this)) <> 0)) _ANDALSO (jexc = 0)) THEN
                 jdis = MusicManager__uset_reset((this), 0)
                 jdis = MusicManager__uset_noDuration((this), 0)
                 l_endingCurrentSongSound = MusicManager__uget_currentSongSound((this))
@@ -209,11 +214,13 @@ FUNCTION MusicManager__m_process_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (l_nextSongSound = NoSound__s_getInstance_0) THEN
+                IF ((l_nextSongSound = NoSound__s_getInstance_0) _ANDALSO (jexc = 0)) THEN
                     jdis = MusicManager__uset_currentSongSound((this), jm_getRandom_1__hO(BasicArrayListUtil__s_getInstance_0, MusicManager__uget_songList((this))))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 ELSE
                     jdis = MusicManager__uset_currentSongSound((this), (l_nextSongSound))
                 END IF
@@ -223,6 +230,9 @@ FUNCTION MusicManager__m_process_0&& (this AS _INTEGER64)
                     EXIT DO
                 END IF
                 jdis = jsetf_delay(MusicManager__uget_timeDelayHelper((this)), ji((l_duration)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
                 IF (l_duration <= 0) THEN
                     l_NO_DURATION_FOR = jr_str("No Duration for: ")
                     jdis = PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, (l_NO_DURATION_FOR)), jm_getResource_0(MusicManager__uget_currentSongSound((this))))), (this), jgetf_PROCESS(MusicManager__uget_commonStrings((this))))
@@ -235,8 +245,8 @@ FUNCTION MusicManager__m_process_0&& (this AS _INTEGER64)
                     END IF
                     jdis = MusicManager__uset_noDuration((this), 1)
                 END IF
-                IF (l_endingCurrentSongSound <> NoSound__s_getInstance_0) THEN
-                    IF ((l_endingCurrentSongSound = l_startingCurrentSongSound) _ANDALSO (jm_getState_0(jm_getPlayerP_0((l_endingCurrentSongSound))) = Player__sget_STARTED)) THEN
+                IF ((l_endingCurrentSongSound <> NoSound__s_getInstance_0) _ANDALSO (jexc = 0)) THEN
+                    IF (((l_endingCurrentSongSound = l_startingCurrentSongSound) _ANDALSO (jm_getState_0(jm_getPlayerP_0((l_endingCurrentSongSound))) = Player__sget_STARTED)) _ANDALSO (jexc = 0)) THEN
                         jdis = PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, MusicManager__uget_ALREADY_PLAYING((this))), jm_getResource_0((l_endingCurrentSongSound)))), (this), jgetf_PROCESS(MusicManager__uget_commonStrings((this))))
                         IF (jexc <> 0) THEN
                             EXIT DO
@@ -253,8 +263,10 @@ FUNCTION MusicManager__m_process_0&& (this AS _INTEGER64)
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     ELSE
-                        IF (jm_getState_0(jm_getPlayerP_0((l_endingCurrentSongSound))) = Player__sget_STARTED) THEN
+                        IF ((jm_getState_0(jm_getPlayerP_0((l_endingCurrentSongSound))) = Player__sget_STARTED) _ANDALSO (jexc = 0)) THEN
                             jdis = PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_appendlong_1__hL(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, MusicManager__uget_STOPPING((this))), jm_getResource_0((l_endingCurrentSongSound))), MusicManager__uget_SONG((this))), (l_duration))), (this), jgetf_PROCESS(MusicManager__uget_commonStrings((this))))
                             IF (jexc <> 0) THEN
                                 EXIT DO
@@ -267,12 +279,14 @@ FUNCTION MusicManager__m_process_0&& (this AS _INTEGER64)
                             IF (jexc <> 0) THEN
                                 EXIT DO
                             END IF
+                        ELSEIF (jexc <> 0) THEN
+                            EXIT DO
                         ELSE
                             jdis = PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, MusicManager__uget_ALREADY_ENDED((this))), MusicManager__uget_PLAY((this))), jm_getResource_0((l_startingCurrentSongSound)))), (this), jgetf_PROCESS(MusicManager__uget_commonStrings((this))))
                             IF (jexc <> 0) THEN
                                 EXIT DO
                             END IF
-                            IF (AvianUtil__s_isAvian_0 <> 0) THEN
+                            IF ((AvianUtil__s_isAvian_0 <> 0) _ANDALSO (jexc = 0)) THEN
                                 jdis = jm_stop_0(jm_getPlayerP_0((l_endingCurrentSongSound)))
                                 IF (jexc <> 0) THEN
                                     EXIT DO
@@ -281,6 +295,8 @@ FUNCTION MusicManager__m_process_0&& (this AS _INTEGER64)
                                 IF (jexc <> 0) THEN
                                     EXIT DO
                                 END IF
+                            ELSEIF (jexc <> 0) THEN
+                                EXIT DO
                             END IF
                             jdis = jm_start_0(jm_getPlayerP_0((l_startingCurrentSongSound)))
                             IF (jexc <> 0) THEN
@@ -288,6 +304,8 @@ FUNCTION MusicManager__m_process_0&& (this AS _INTEGER64)
                             END IF
                         END IF
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 ELSE
                     jdis = PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_appendlong_1__hL(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, MusicManager__uget_PLAY((this))), jm_getResource_0(MusicManager__uget_currentSongSound((this)))), MusicManager__uget_SONG((this))), (l_duration))), (this), jgetf_PROCESS(MusicManager__uget_commonStrings((this))))
                     IF (jexc <> 0) THEN
@@ -298,6 +316,8 @@ FUNCTION MusicManager__m_process_0&& (this AS _INTEGER64)
                         EXIT DO
                     END IF
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EXIT DO
         LOOP
@@ -309,12 +329,15 @@ FUNCTION MusicManager__m_process_0&& (this AS _INTEGER64)
                 MusicManager__m_process_0 = 0
                 EXIT FUNCTION
             END IF
-            IF (MusicManager__uget_currentSongSound((this)) <> NoSound__s_getInstance_0) THEN
+            IF ((MusicManager__uget_currentSongSound((this)) <> NoSound__s_getInstance_0) _ANDALSO (jexc = 0)) THEN
                 l_resource = jm_getResource_0(MusicManager__uget_currentSongSound((this)))
                 IF (jexc <> 0) THEN
                     MusicManager__m_process_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                MusicManager__m_process_0 = 0
+                EXIT FUNCTION
             END IF
             jdis = PreLogUtil__s_putOE_4__hSOSU(jr_concat(jgetf_EXCEPTION_LABEL(MusicManager__uget_commonStrings((this))), (l_resource)), (this), jgetf_PROCESS(MusicManager__uget_commonStrings((this))), (l_e))
             IF (jexc <> 0) THEN
@@ -334,7 +357,7 @@ FUNCTION MusicManager__m_waitForStateChange_2__pOO__xSound_Sound&& (this AS _INT
     DIM l_startingCurrentSongSound AS _INTEGER64
     l_endingCurrentSongSound = p_endingCurrentSongSound
     l_startingCurrentSongSound = p_startingCurrentSongSound
-        DO WHILE (jm_getState_0(jm_getPlayerP_0((l_endingCurrentSongSound))) = Player__sget_STARTED)
+        DO WHILE ((jm_getState_0(jm_getPlayerP_0((l_endingCurrentSongSound))) = Player__sget_STARTED) _ANDALSO (jexc = 0))
             jdis = PreLogUtil__s_put_3__hSOS(MusicManager__uget_WAITING_FOR_MEDIA_TO_END((this)), (this), jgetf_PROCESS(MusicManager__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
                 EXIT DO
@@ -367,7 +390,7 @@ FUNCTION MusicManager__m_stop_0&& (this AS _INTEGER64)
     DIM l_resource AS _INTEGER64
         DO
             l_currentSongSound = MusicManager__uget_currentSongSound((this))
-            IF (l_currentSongSound <> NoSound__s_getInstance_0) THEN
+            IF ((l_currentSongSound <> NoSound__s_getInstance_0) _ANDALSO (jexc = 0)) THEN
                 jdis = MusicManager__uset_stopped((this), 1)
                 jdis = PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, MusicManager__uget_ENDING((this))), jm_getResource_0((l_currentSongSound)))), (this), jgetf_PROCESS(MusicManager__uget_commonStrings((this))))
                 IF (jexc <> 0) THEN
@@ -377,6 +400,8 @@ FUNCTION MusicManager__m_stop_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             jdis = jm_setStartTime_1__hI(MusicManager__uget_timeDelayHelper((this)), 0)
             IF (jexc <> 0) THEN
@@ -396,12 +421,15 @@ FUNCTION MusicManager__m_stop_0&& (this AS _INTEGER64)
                 MusicManager__m_stop_0 = 0
                 EXIT FUNCTION
             END IF
-            IF (MusicManager__uget_currentSongSound((this)) <> NoSound__s_getInstance_0) THEN
+            IF ((MusicManager__uget_currentSongSound((this)) <> NoSound__s_getInstance_0) _ANDALSO (jexc = 0)) THEN
                 l_resource = jm_getResource_0(MusicManager__uget_currentSongSound((this)))
                 IF (jexc <> 0) THEN
                     MusicManager__m_stop_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                MusicManager__m_stop_0 = 0
+                EXIT FUNCTION
             END IF
             jdis = PreLogUtil__s_putOE_4__hSOSU(jr_concat(jgetf_EXCEPTION_LABEL(MusicManager__uget_commonStrings((this))), (l_resource)), (this), jgetf_END(MusicManager__uget_commonStrings((this))), (l_e))
             IF (jexc <> 0) THEN

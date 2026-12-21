@@ -91,7 +91,7 @@ FUNCTION KeyboardInputAutomationProcessor__s_process_1__pO&& (p_keyActionScriptI
             KeyboardInputAutomationProcessor__s_process_1__pO = 0
             EXIT FUNCTION
         END IF
-        IF (jm_getDelayBetweenKeys_0((l_keyActionScriptInputInterface)) = 0) THEN
+        IF ((jm_getDelayBetweenKeys_0((l_keyActionScriptInputInterface)) = 0) _ANDALSO (jexc = 0)) THEN
             
                 l_index = 0
                 jfirst_N70651 = -1
@@ -100,14 +100,16 @@ FUNCTION KeyboardInputAutomationProcessor__s_process_1__pO&& (p_keyActionScriptI
                         l_index = ji((l_index + 1))
                     END IF
                     jfirst_N70651 = 0
-                    IF (NOT (l_index < jr_alen(jm_getKeyArray_0((l_keyActionScriptInputInterface))))) THEN
+                    IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen(jm_getKeyArray_0((l_keyActionScriptInputInterface)))) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
-                IF (jm_isPress_0((l_keyActionScriptInputInterface)) <> 0) THEN
+                IF ((jm_isPress_0((l_keyActionScriptInputInterface)) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_keyPress_1__hO((l_inputRobotInterface), jr_aget((l_integer), (l_index)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
@@ -127,20 +129,25 @@ FUNCTION KeyboardInputAutomationProcessor__s_process_1__pO&& (p_keyActionScriptI
                         l_index = ji((l_index - 1))
                     END IF
                     jfirst_N70850 = 0
-                    IF (NOT (l_index >= 0)) THEN
+                    IF ((jexc <> 0) _ORELSE (NOT (l_index >= 0) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
-                IF (jm_isRelease_0((l_keyActionScriptInputInterface)) <> 0) THEN
+                IF ((jm_isRelease_0((l_keyActionScriptInputInterface)) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_keyRelease_1__hO((l_inputRobotInterface), jr_aget((l_integer), (l_index)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
                 KeyboardInputAutomationProcessor__s_process_1__pO = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            KeyboardInputAutomationProcessor__s_process_1__pO = 0
+            EXIT FUNCTION
         ELSE
             
                 l_index = 0
@@ -150,31 +157,35 @@ FUNCTION KeyboardInputAutomationProcessor__s_process_1__pO&& (p_keyActionScriptI
                         l_index = ji((l_index + 1))
                     END IF
                     jfirst_N70192 = 0
-                    IF (NOT (l_index < jr_alen(jm_getKeyArray_0((l_keyActionScriptInputInterface))))) THEN
+                    IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen(jm_getKeyArray_0((l_keyActionScriptInputInterface)))) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
-                IF (jm_isPress_0((l_keyActionScriptInputInterface)) <> 0) THEN
+                IF ((jm_isPress_0((l_keyActionScriptInputInterface)) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_keyPress_1__hO((l_inputRobotInterface), jr_aget((l_integer), (l_index)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 jdis = Thread__s_sleep_1__hU(jm_getTime_0((l_keyActionScriptInputInterface)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_isRelease_0((l_keyActionScriptInputInterface)) <> 0) THEN
+                IF ((jm_isRelease_0((l_keyActionScriptInputInterface)) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_keyRelease_1__hO((l_inputRobotInterface), jr_aget((l_integer), (l_index)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 l_timeHelper = TimeDelayHelper__new_1(jm_getDelayBetweenKeys_0((l_keyActionScriptInputInterface)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
                 l_toLong = 0
-                DO WHILE ((jnot(jm_isTimeTNT_0((l_timeHelper))) <> 0) _ORELSE (l_toLong > 6000))
+                DO WHILE (((jnot(jm_isTimeTNT_0((l_timeHelper))) <> 0) _ORELSE (l_toLong > 6000)) _ANDALSO (jexc = 0))
                     l_toLong = ji((l_toLong + 1))
                     jdis = Thread__s_sleep_1__hI(50)
                     IF (jexc <> 0) THEN

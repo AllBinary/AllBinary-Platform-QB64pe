@@ -114,9 +114,14 @@ FUNCTION PaymentTransactionInterfaceRequestFactory__m_getInstance_1__pO__xTransf
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF ((l_command <> 0) _ANDALSO (jm_compareTo_1__hS((l_command), GLOBALS2__sget_AUTHORIZEFORMEVALBODYONERROR) = 0)) THEN
+            IF (((l_command <> 0) _ANDALSO (jm_compareTo_1__hS((l_command), GLOBALS2__sget_AUTHORIZEFORMEVALBODYONERROR) = 0)) _ANDALSO (jexc = 0)) THEN
                 PaymentTransactionInterfaceRequestFactory__m_getInstance_1__pO__xTransformInfoInterface = jm_generateFromTestData_1__hO__xTransformInfoInterface((this), (l_transformInfoInterface))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 l_propertiesHashMap = jm_getPropertiesHashMap_0((l_httpTransformInfoInterface))
                 IF (jexc <> 0) THEN
@@ -162,11 +167,13 @@ FUNCTION PaymentTransactionInterfaceRequestFactory__m_getInstance_1__pO__xTransf
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PAYMENT(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PAYMENT(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_putF_3__hSOS(PaymentTransactionInterfaceRequestFactory__uget_logUtil((this)), jm_getId_0((l_orderReview)), (this), jr_str("getPaymentTransactionInterface()"))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 l_paymentTransactionInterface = jm_getInstance_1__hO__xOrderHistory(PaymentTransactionInterfaceFactory__s_getInstance_0, (l_orderReview))
                 IF (jexc <> 0) THEN
@@ -180,12 +187,15 @@ FUNCTION PaymentTransactionInterfaceRequestFactory__m_getInstance_1__pO__xTransf
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PAYMENTERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PAYMENTERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(PaymentTransactionInterfaceRequestFactory__uget_logUtil((this)), jgetf_EXCEPTION(PaymentTransactionInterfaceRequestFactory__uget_commonStrings((this))), (this), jr_str("getPaymentTransactionInterface()"), (l_e))
                 IF (jexc <> 0) THEN
                     PaymentTransactionInterfaceRequestFactory__m_getInstance_1__pO__xTransformInfoInterface = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                PaymentTransactionInterfaceRequestFactory__m_getInstance_1__pO__xTransformInfoInterface = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
@@ -258,11 +268,13 @@ FUNCTION PaymentTransactionInterfaceRequestFactory__m_generateFromTestData_1__pO
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_gatewayName)) <> 0) THEN
-                l_gatewayName = jm_getParameter_1__hS((l_httpServletRequest), jm_toString_0(PaymentGatewayData__sget_NAME))
+            IF ((jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_gatewayName)) <> 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jasg(l_gatewayName, jm_getParameter_1__hS((l_httpServletRequest), jm_toString_0(PaymentGatewayData__sget_NAME)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_transactionType = jm_getParameter_1__hS((l_httpServletRequest), PaymentData__sget_TRANSACTIONTYPE)
             IF (jexc <> 0) THEN
@@ -304,8 +316,8 @@ FUNCTION PaymentTransactionInterfaceRequestFactory__m_generateFromTestData_1__pO
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF ((l_orderId = 0) _ORELSE (jm_compareTo_1__hS((l_orderId), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)) = 0)) THEN
-                l_orderId = jm_getNext_0(OrderIdGenerator__new_0)
+            IF (((l_orderId = 0) _ORELSE (jm_compareTo_1__hS((l_orderId), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)) = 0)) _ANDALSO (jexc = 0)) THEN
+                jdis = jasg(l_orderId, jm_getNext_0(OrderIdGenerator__new_0))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -425,7 +437,7 @@ FUNCTION PaymentTransactionInterfaceRequestFactory__m_generateFromTestData_1__pO
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_setTotal_1__hO__xMoney((l_orderReview), Money__new_1((l_amount)))
+                jdis = jm_setTotal_1__hO__xMoney((l_orderReview), Money__new_b_1((l_amount)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -433,6 +445,8 @@ FUNCTION PaymentTransactionInterfaceRequestFactory__m_generateFromTestData_1__pO
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 jdis = jm_setId_1__hS((l_orderReview), (l_orderId))
                 IF (jexc <> 0) THEN
@@ -454,12 +468,15 @@ FUNCTION PaymentTransactionInterfaceRequestFactory__m_generateFromTestData_1__pO
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PAYMENTERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PAYMENTERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(PaymentTransactionInterfaceRequestFactory__uget_logUtil((this)), jgetf_EXCEPTION(PaymentTransactionInterfaceRequestFactory__uget_commonStrings((this))), (this), jr_str("generatePaymentTransactionInterfaceFromTestData()"), (l_e))
                 IF (jexc <> 0) THEN
                     PaymentTransactionInterfaceRequestFactory__m_generateFromTestData_1__pO__xTransformInfoInterface = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                PaymentTransactionInterfaceRequestFactory__m_generateFromTestData_1__pO__xTransformInfoInterface = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN

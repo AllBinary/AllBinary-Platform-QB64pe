@@ -50,12 +50,15 @@ FUNCTION TopToBottomImageAnimation__init_3&& (this AS _INTEGER64, p_image AS _IN
         END IF
         jdis = TopToBottomImageAnimation__initFields((this))
         jdis = TopToBottomImageAnimation__uset_currentHeight((this), 0)
-        IF (jr_aget(jm_getSequence_0((this)), 0) = (-1)) THEN
+        IF ((jr_aget(jm_getSequence_0((this)), 0) = (-1)) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setFrame_1__hI((this), ji((jm_getSize_0((this)) - 1)))
             IF (jexc <> 0) THEN
                 TopToBottomImageAnimation__init_3 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            TopToBottomImageAnimation__init_3 = 0
+            EXIT FUNCTION
         END IF
     TopToBottomImageAnimation__init_3 = 0
     EXIT FUNCTION
@@ -73,12 +76,15 @@ FUNCTION TopToBottomImageAnimation__new_3&& (p_image AS _INTEGER64, p_sequenceAr
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TopToBottomImageAnimation__m_nextFrame_0&& (this AS _INTEGER64)
-        IF (jr_aget(jm_getSequence_0((this)), 0) = (-1)) THEN
+        IF ((jr_aget(jm_getSequence_0((this)), 0) = (-1)) _ANDALSO (jexc = 0)) THEN
             jdis = ImageSegmentAnimation__m_previousFrame_0((this))
             IF (jexc <> 0) THEN
                 TopToBottomImageAnimation__m_nextFrame_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            TopToBottomImageAnimation__m_nextFrame_0 = 0
+            EXIT FUNCTION
         ELSE
             jdis = ImageSegmentAnimation__m_nextFrame_0((this))
             IF (jexc <> 0) THEN
@@ -95,12 +101,15 @@ FUNCTION TopToBottomImageAnimation__m_nextFrame_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TopToBottomImageAnimation__m_previousFrame_0&& (this AS _INTEGER64)
-        IF (jr_aget(jm_getSequence_0((this)), 0) = (-1)) THEN
+        IF ((jr_aget(jm_getSequence_0((this)), 0) = (-1)) _ANDALSO (jexc = 0)) THEN
             jdis = ImageSegmentAnimation__m_nextFrame_0((this))
             IF (jexc <> 0) THEN
                 TopToBottomImageAnimation__m_previousFrame_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            TopToBottomImageAnimation__m_previousFrame_0 = 0
+            EXIT FUNCTION
         ELSE
             jdis = ImageSegmentAnimation__m_previousFrame_0((this))
             IF (jexc <> 0) THEN

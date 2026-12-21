@@ -56,9 +56,25 @@ FUNCTION AllBinaryJ2SEImageRotationAnimationFactory__s_createDXY_8__pOIIIIIOZ&& 
             EXIT FUNCTION
         END IF
         jdis = jsetf_dx(jgetf_animationFactoryInitializationVisitor((l_imageRotationAnimationFactory)), (l_dx))
+        IF (jexc <> 0) THEN
+            AllBinaryJ2SEImageRotationAnimationFactory__s_createDXY_8__pOIIIIIOZ = 0
+            EXIT FUNCTION
+        END IF
         jdis = jsetf_dy(jgetf_animationFactoryInitializationVisitor((l_imageRotationAnimationFactory)), (l_dy))
+        IF (jexc <> 0) THEN
+            AllBinaryJ2SEImageRotationAnimationFactory__s_createDXY_8__pOIIIIIOZ = 0
+            EXIT FUNCTION
+        END IF
         jdis = jsetf_originalDx(jgetf_animationFactoryInitializationVisitor((l_imageRotationAnimationFactory)), (l_dx))
+        IF (jexc <> 0) THEN
+            AllBinaryJ2SEImageRotationAnimationFactory__s_createDXY_8__pOIIIIIOZ = 0
+            EXIT FUNCTION
+        END IF
         jdis = jsetf_originalDy(jgetf_animationFactoryInitializationVisitor((l_imageRotationAnimationFactory)), (l_dy))
+        IF (jexc <> 0) THEN
+            AllBinaryJ2SEImageRotationAnimationFactory__s_createDXY_8__pOIIIIIOZ = 0
+            EXIT FUNCTION
+        END IF
         AllBinaryJ2SEImageRotationAnimationFactory__s_createDXY_8__pOIIIIIOZ = l_imageRotationAnimationFactory
         EXIT FUNCTION
     AllBinaryJ2SEImageRotationAnimationFactory__s_createDXY_8__pOIIIIIOZ = 0
@@ -107,8 +123,11 @@ FUNCTION AllBinaryJ2SEImageRotationAnimationFactory__m_getCanvasImage_0&& (this 
             AllBinaryJ2SEImageRotationAnimationFactory__m_getCanvasImage_0 = 0
             EXIT FUNCTION
         END IF
-        IF ((AllBinaryJ2SEImageRotationAnimationFactory__uget_resizeCanvasForRotation((this)) <> 0) _ANDALSO (jnot(jm_isDefault_1__hU((l_features), jgetf_OPENGL(OpenGLFeatureFactory__s_getInstance_0))) <> 0)) THEN
+        IF (((AllBinaryJ2SEImageRotationAnimationFactory__uget_resizeCanvasForRotation((this)) <> 0) _ANDALSO (jnot(jm_isDefault_1__hU((l_features), jgetf_OPENGL(OpenGLFeatureFactory__s_getInstance_0))) <> 0)) _ANDALSO (jexc = 0)) THEN
             AllBinaryJ2SEImageRotationAnimationFactory__m_getCanvasImage_0 = jm_createImageScale_3__hUDZ(ImageCopyUtil__s_getInstance_0, jm_getImage_0((this)), jd(1.44#), 0)
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            AllBinaryJ2SEImageRotationAnimationFactory__m_getCanvasImage_0 = 0
             EXIT FUNCTION
         ELSE
             AllBinaryJ2SEImageRotationAnimationFactory__m_getCanvasImage_0 = jm_getImage_0((this))
@@ -155,13 +174,16 @@ FUNCTION AllBinaryJ2SEImageRotationAnimationFactory__m_getInstance_1__pI&& (this
             AllBinaryJ2SEImageRotationAnimationFactory__m_getInstance_1__pI = 0
             EXIT FUNCTION
         END IF
-        IF ((jgetf_dx(AllBinaryJ2SEImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this))) <> 0) _ORELSE (jgetf_dy(AllBinaryJ2SEImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this))) <> 0)) THEN
+        IF (((jgetf_dx(AllBinaryJ2SEImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this))) <> 0) _ORELSE (jgetf_dy(AllBinaryJ2SEImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this))) <> 0)) _ANDALSO (jexc = 0)) THEN
             jdis = jm_processAdjust_1__hO(AllBinaryJ2SEImageRotationAnimationFactory__uget_animationFactoryImageScaleUtil((this)), (this))
             IF (jexc <> 0) THEN
                 AllBinaryJ2SEImageRotationAnimationFactory__m_getInstance_1__pI = 0
                 EXIT FUNCTION
             END IF
             AllBinaryJ2SEImageRotationAnimationFactory__m_getInstance_1__pI = AllBinaryAdjustedJ2SEImageRotationAnimation__new_7((l_scaledImage), (l_copyOfScaledImage), AngleInfo__s_getInstance_1__hI(AllBinaryJ2SEImageRotationAnimationFactory__uget_angleIncrementP((this))), jgetf_TOTAL_ANGLE(AngleFactory__s_getInstance_0), jgetf_dx(AllBinaryJ2SEImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this))), jgetf_dy(AllBinaryJ2SEImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this))), jm_getOrCreateInstance_0(AllBinaryJ2SEImageRotationAnimationFactory__uget_animationBehaviorFactory((this))))
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            AllBinaryJ2SEImageRotationAnimationFactory__m_getInstance_1__pI = 0
             EXIT FUNCTION
         ELSE
             AllBinaryJ2SEImageRotationAnimationFactory__m_getInstance_1__pI = AllBinaryJ2SEImageRotationAnimation__new_5((l_scaledImage), (l_copyOfScaledImage), AngleInfo__s_getInstance_1__hI(AllBinaryJ2SEImageRotationAnimationFactory__uget_angleIncrementP((this))), jgetf_TOTAL_ANGLE(AngleFactory__s_getInstance_0), jm_getOrCreateInstance_0(AllBinaryJ2SEImageRotationAnimationFactory__uget_animationBehaviorFactory((this))))

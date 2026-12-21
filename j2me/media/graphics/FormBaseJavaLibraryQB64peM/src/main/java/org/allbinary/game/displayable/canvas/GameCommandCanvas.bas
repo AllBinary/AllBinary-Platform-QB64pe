@@ -299,7 +299,7 @@ FUNCTION GameCommandCanvas__m_initMenu_0&& (this AS _INTEGER64)
             EXIT FUNCTION
         END IF
         jdis = GameCommandCanvas__uset_menuForm((this), (l_form))
-        IF (l_form <> ScrollSelectionFormNoneFactory__s_getInstance_0) THEN
+        IF ((l_form <> ScrollSelectionFormNoneFactory__s_getInstance_0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setMenuInputProcessor_1__hO__xImmediateCommandFormInputProcessor((this), ImmediateCommandFormInputProcessor__new_4(BasicArrayListD__new_0, (-1), (this), (l_form)))
             IF (jexc <> 0) THEN
                 GameCommandCanvas__m_initMenu_0 = 0
@@ -310,6 +310,9 @@ FUNCTION GameCommandCanvas__m_initMenu_0&& (this AS _INTEGER64)
                 GameCommandCanvas__m_initMenu_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            GameCommandCanvas__m_initMenu_0 = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_onChangeRepaint_1__hO(GameCommandCanvas__uget_repaintBehavior((this)), (this))
         IF (jexc <> 0) THEN
@@ -466,7 +469,7 @@ FUNCTION GameCommandCanvas__m_keyPressedByDevice_2__pII&& (this AS _INTEGER64, p
     DIM l_deviceId AS _INTEGER64
     l_keyCode = p_keyCode
     l_deviceId = p_deviceId
-        jdis = jm_putF_3__hSOU(GameCommandCanvas__uget_logUtil((this)), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0, jgetf_SPACE(CommonSeps__s_getInstance_0)), (l_keyCode))), (this), jgetf_KEY_PRESSED(GameCommandCanvas__uget_gameInputStrings((this))))
+        jdis = jm_putF_3__hSOS(GameCommandCanvas__uget_logUtil((this)), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0, jgetf_SPACE(CommonSeps__s_getInstance_0)), (l_keyCode))), (this), jgetf_KEY_PRESSED(GameCommandCanvas__uget_gameInputStrings((this))))
         IF (jexc <> 0) THEN
             GameCommandCanvas__m_keyPressedByDevice_2__pII = 0
             EXIT FUNCTION
@@ -522,7 +525,7 @@ FUNCTION GameCommandCanvas__m_addGameKeyEvent_3__pIIZ&& (this AS _INTEGER64, p_k
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (l_gameKey <> jgetf_NONE(GameCommandCanvas__uget_gameKeyFactory((this)))) THEN
+            IF ((l_gameKey <> jgetf_NONE(GameCommandCanvas__uget_gameKeyFactory((this)))) _ANDALSO (jexc = 0)) THEN
                 l_gameKeyEvent = jm_getInstanceForInput_2__hOO(GameCommandCanvas__uget_gameKeyEventFactory((this)), (this), (l_gameKey))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -535,6 +538,8 @@ FUNCTION GameCommandCanvas__m_addGameKeyEvent_3__pIIZ&& (this AS _INTEGER64, p_k
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 jdis = jm_putF_3__hSOS(GameCommandCanvas__uget_logUtil((this)), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0, jgetf_NO_KEY(GameCommandCanvas__uget_gameInputStrings((this)))), (l_keyCode))), (this), jgetf_ADD_KEY_EVENT(GameCommandCanvas__uget_gameInputStrings((this))))
                 IF (jexc <> 0) THEN
@@ -574,7 +579,7 @@ FUNCTION GameCommandCanvas__m_removeGameKeyEvent_3__pIIZ&& (this AS _INTEGER64, 
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (l_gameKey <> jgetf_NONE(GameCommandCanvas__uget_gameKeyFactory((this)))) THEN
+            IF ((l_gameKey <> jgetf_NONE(GameCommandCanvas__uget_gameKeyFactory((this)))) _ANDALSO (jexc = 0)) THEN
                 l_gameKeyEvent = jm_getInstanceForInput_2__hOO(GameCommandCanvas__uget_gameKeyEventFactory((this)), (this), (l_gameKey))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -587,6 +592,8 @@ FUNCTION GameCommandCanvas__m_removeGameKeyEvent_3__pIIZ&& (this AS _INTEGER64, 
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 jdis = jm_putF_3__hSOS(GameCommandCanvas__uget_logUtil((this)), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0, jgetf_NO_KEY(GameCommandCanvas__uget_gameInputStrings((this)))), (l_keyCode))), (this), jgetf_REMOVE_KEY_EVENT(GameCommandCanvas__uget_gameInputStrings((this))))
                 IF (jexc <> 0) THEN

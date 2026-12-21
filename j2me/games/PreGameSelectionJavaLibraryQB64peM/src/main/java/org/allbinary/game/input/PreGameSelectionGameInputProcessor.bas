@@ -98,7 +98,7 @@ FUNCTION PreGameSelectionGameInputProcessor__m_onInput_1__pO__xBasicArrayList&& 
     DIM l_list AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N85179 AS _INTEGER64
+    DIM jfirst_N87545 AS _INTEGER64
     DIM l_anyType AS _INTEGER64
     DIM l_key AS _INTEGER64
     DIM l_selectedIndex AS _INTEGER64
@@ -110,12 +110,12 @@ FUNCTION PreGameSelectionGameInputProcessor__m_onInput_1__pO__xBasicArrayList&& 
         END IF
         
             l_index = 0
-            jfirst_N85179 = -1
+            jfirst_N87545 = -1
             DO
-                IF (NOT jfirst_N85179) THEN
+                IF (NOT jfirst_N87545) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N85179 = 0
+                jfirst_N87545 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -128,8 +128,8 @@ FUNCTION PreGameSelectionGameInputProcessor__m_onInput_1__pO__xBasicArrayList&& 
                 EXIT DO
             END IF
             IF ((((l_key = Canvas__sget_LEFT) _ORELSE (l_key = Canvas__sget_RIGHT)) _ORELSE (l_key = Canvas__sget_UP)) _ORELSE (l_key = Canvas__sget_DOWN)) THEN
-                IF (jm_isTimeTNT_0(PreGameSelectionGameInputProcessor__uget_inputTimeHelper((this))) <> 0) THEN
-                    jdis = jm_add_1__hU(SecondaryPlayerQueueFactory__s_getInstance_0, SelectSound__s_getInstance_0)
+                IF ((jm_isTimeTNT_0(PreGameSelectionGameInputProcessor__uget_inputTimeHelper((this))) <> 0) _ANDALSO (jexc = 0)) THEN
+                    jdis = jm_add_1__hU__xSound(SecondaryPlayerQueueFactory__s_getInstance_0, SelectSound__s_getInstance_0)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -138,14 +138,16 @@ FUNCTION PreGameSelectionGameInputProcessor__m_onInput_1__pO__xBasicArrayList&& 
                         EXIT DO
                     END IF
                     EXIT DO
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
             ELSEIF (l_key = Canvas__sget_KEY_NUM0) THEN
                 l_selectedIndex = jm_getSelectedIndex_0(jm_getPreGameSelectionForm_0(PreGameSelectionGameInputProcessor__uget_preGameSelectorPaintable((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF ((l_selectedIndex < PreGameSelectionGameInputProcessor__uget_lockedIndex((this))) _ORELSE (jnot(jm_isLocked_0(LockedUtil__s_getInstance_0)) <> 0)) THEN
-                    IF (jnot(jm_isRunning_0(PreGameSelectionGameInputProcessor__uget_abRunnable((this)))) <> 0) THEN
+                IF (((l_selectedIndex < PreGameSelectionGameInputProcessor__uget_lockedIndex((this))) _ORELSE (jnot(jm_isLocked_0(LockedUtil__s_getInstance_0)) <> 0)) _ANDALSO (jexc = 0)) THEN
+                    IF ((jnot(jm_isRunning_0(PreGameSelectionGameInputProcessor__uget_abRunnable((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
                         jdis = jm_setRunning_1__hZ(PreGameSelectionGameInputProcessor__uget_abRunnable((this)), 1)
                         IF (jexc <> 0) THEN
                             EXIT DO
@@ -154,7 +156,11 @@ FUNCTION PreGameSelectionGameInputProcessor__m_onInput_1__pO__xBasicArrayList&& 
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     END IF
+                    EXIT DO
+                ELSEIF (jexc <> 0) THEN
                     EXIT DO
                 ELSE
                     jdis = jm_fire_0(LockedFeatureNotificationUtil__s_getInstance_0)
@@ -257,7 +263,7 @@ FUNCTION PreGameSelectionRunnable__m_run_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_add_1__hU(SecondaryPlayerQueueFactory__s_getInstance_0, SelectSound__s_getInstance_0)
+                jdis = jm_add_1__hU__xSound(SecondaryPlayerQueueFactory__s_getInstance_0, SelectSound__s_getInstance_0)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -265,7 +271,7 @@ FUNCTION PreGameSelectionRunnable__m_run_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_removeListener_1__hU(GameKeyEventHandler__s_getInstance_0, jm_getPlayerGameInput_0(PreGameSelectionRunnable__uget_inputProcessor((this))))
+                jdis = jm_removeListener_1__hU__xPlayerGameInput(GameKeyEventHandler__s_getInstance_0, jm_getPlayerGameInput_0(PreGameSelectionRunnable__uget_inputProcessor((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF

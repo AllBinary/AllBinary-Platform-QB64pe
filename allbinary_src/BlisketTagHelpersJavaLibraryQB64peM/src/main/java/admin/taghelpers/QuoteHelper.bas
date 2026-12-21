@@ -281,7 +281,7 @@ FUNCTION QuoteHelper__m_email_0&& (this AS _INTEGER64)
     DIM l_id AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N79599 AS _INTEGER64
+    DIM jfirst_N80796 AS _INTEGER64
     DIM l_nextId AS _INTEGER64
     DIM l_quoteRequest AS _INTEGER64
     DIM l_e AS _INTEGER64
@@ -305,12 +305,12 @@ FUNCTION QuoteHelper__m_email_0&& (this AS _INTEGER64)
             END IF
             
                 l_index = 0
-                jfirst_N79599 = -1
+                jfirst_N80796 = -1
                 DO
-                    IF (NOT jfirst_N79599) THEN
+                    IF (NOT jfirst_N80796) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N79599 = 0
+                    jfirst_N80796 = 0
                     IF (NOT (l_index < l_size)) THEN
                         EXIT DO
                     END IF
@@ -351,12 +351,15 @@ FUNCTION QuoteHelper__m_email_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(QuoteHelper__uget_logUtil((this)), jgetf_FAILURE(QuoteHelper__uget_commonStrings((this))), (this), jr_str("email"), (l_e))
                 IF (jexc <> 0) THEN
                     QuoteHelper__m_email_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                QuoteHelper__m_email_0 = 0
+                EXIT FUNCTION
             END IF
             QuoteHelper__m_email_0 = jr_str("Thank You For Your Business.<p>")
             EXIT FUNCTION
@@ -377,11 +380,13 @@ FUNCTION QuoteHelper__m_drop_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(QuoteHelper__uget_logUtil((this)), (l_success), (this), jgetf_DROP(QuoteHelper__uget_commonStrings((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             QuoteHelper__m_drop_0 = l_success
             EXIT FUNCTION
@@ -391,12 +396,15 @@ FUNCTION QuoteHelper__m_drop_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to drop QuoteRequest table")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-                jdis = jm_put_4__hUOSU(QuoteHelper__uget_logUtil((this)), jgetf_EXCEPTION(QuoteHelper__uget_commonStrings((this))), (this), jgetf_DROP(QuoteHelper__uget_commonStrings((this))), (l_e))
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_put_4__hSOSU(QuoteHelper__uget_logUtil((this)), jgetf_EXCEPTION(QuoteHelper__uget_commonStrings((this))), (this), jgetf_DROP(QuoteHelper__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     QuoteHelper__m_drop_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                QuoteHelper__m_drop_0 = 0
+                EXIT FUNCTION
             END IF
             QuoteHelper__m_drop_0 = l_error
             EXIT FUNCTION
@@ -417,11 +425,13 @@ FUNCTION QuoteHelper__m_create_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(QuoteHelper__uget_logUtil((this)), (l_success), (this), jr_str("create()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             QuoteHelper__m_create_0 = l_success
             EXIT FUNCTION
@@ -431,12 +441,15 @@ FUNCTION QuoteHelper__m_create_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to create new QuoteRequest table")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-                jdis = jm_put_4__hUOSU(QuoteHelper__uget_logUtil((this)), jgetf_EXCEPTION(QuoteHelper__uget_commonStrings((this))), (this), jr_str("create()"), (l_e))
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_put_4__hSOSU(QuoteHelper__uget_logUtil((this)), jgetf_EXCEPTION(QuoteHelper__uget_commonStrings((this))), (this), jr_str("create()"), (l_e))
                 IF (jexc <> 0) THEN
                     QuoteHelper__m_create_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                QuoteHelper__m_create_0 = 0
+                EXIT FUNCTION
             END IF
             QuoteHelper__m_create_0 = l_error
             EXIT FUNCTION
@@ -455,15 +468,17 @@ FUNCTION QuoteHelper__m_restore_0&& (this AS _INTEGER64)
     DIM l_error AS _INTEGER64
         DO
             l_success = jr_str("Restore Successful")
-            l_result = jm_restoreTable_2__hUO(AbSqlTableUtil__s_getInstance_0, jm_getQuoteRequestEntityInstance_0(QuoteRequestEntityFactory__s_getInstance_0), QuoteHelper__uget_portion((this)))
+            l_result = jm_restoreTable_2__hUO__xQuoteRequestEntity_Portion(AbSqlTableUtil__s_getInstance_0, jm_getQuoteRequestEntityInstance_0(QuoteRequestEntityFactory__s_getInstance_0), QuoteHelper__uget_portion((this)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(QuoteHelper__uget_logUtil((this)), (l_success), (this), jr_str("restore()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             QuoteHelper__m_restore_0 = l_result
             EXIT FUNCTION
@@ -473,12 +488,15 @@ FUNCTION QuoteHelper__m_restore_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to restore backup")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-                jdis = jm_put_4__hUOSU(QuoteHelper__uget_logUtil((this)), jgetf_EXCEPTION(QuoteHelper__uget_commonStrings((this))), (this), jr_str("restore()"), (l_e))
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_put_4__hSOSU(QuoteHelper__uget_logUtil((this)), jgetf_EXCEPTION(QuoteHelper__uget_commonStrings((this))), (this), jr_str("restore()"), (l_e))
                 IF (jexc <> 0) THEN
                     QuoteHelper__m_restore_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                QuoteHelper__m_restore_0 = 0
+                EXIT FUNCTION
             END IF
             QuoteHelper__m_restore_0 = l_error
             EXIT FUNCTION
@@ -497,15 +515,17 @@ FUNCTION QuoteHelper__m_backup_0&& (this AS _INTEGER64)
     DIM l_error AS _INTEGER64
         DO
             l_success = jr_str("Restore Successful")
-            l_result = jm_backupTable_1__hU(AbSqlTableUtil__s_getInstance_0, jm_getQuoteRequestEntityInstance_0(QuoteRequestEntityFactory__s_getInstance_0))
+            l_result = jm_backupTable_1__hU__xQuoteRequestEntity(AbSqlTableUtil__s_getInstance_0, jm_getQuoteRequestEntityInstance_0(QuoteRequestEntityFactory__s_getInstance_0))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(QuoteHelper__uget_logUtil((this)), (l_success), (this), jr_str("backup()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             QuoteHelper__m_backup_0 = l_result
             EXIT FUNCTION
@@ -515,12 +535,15 @@ FUNCTION QuoteHelper__m_backup_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to make backup")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-                jdis = jm_put_4__hUOSU(QuoteHelper__uget_logUtil((this)), jgetf_EXCEPTION(QuoteHelper__uget_commonStrings((this))), (this), jr_str("backup()"), (l_e))
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_put_4__hSOSU(QuoteHelper__uget_logUtil((this)), jgetf_EXCEPTION(QuoteHelper__uget_commonStrings((this))), (this), jr_str("backup()"), (l_e))
                 IF (jexc <> 0) THEN
                     QuoteHelper__m_backup_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                QuoteHelper__m_backup_0 = 0
+                EXIT FUNCTION
             END IF
             QuoteHelper__m_backup_0 = l_error
             EXIT FUNCTION

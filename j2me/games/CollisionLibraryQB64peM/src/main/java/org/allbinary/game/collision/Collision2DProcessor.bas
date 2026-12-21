@@ -42,7 +42,10 @@ FUNCTION Collision2DProcessor__m_isCollision_2__pOO__xAllBinaryLayer_AllBinaryLa
     DIM l_myLayer2 AS _INTEGER64
     l_myLayer = p_myLayer
     l_myLayer2 = p_myLayer2
-        IF ((((jm_getXP_0((l_myLayer2)) >= jm_getX2_0((l_myLayer))) _ORELSE (jm_getYP_0((l_myLayer2)) >= jm_getY2_0((l_myLayer)))) _ORELSE (jm_getX2_0((l_myLayer2)) <= jm_getXP_0((l_myLayer)))) _ORELSE (jm_getY2_0((l_myLayer2)) <= jm_getYP_0((l_myLayer)))) THEN
+        IF (((((jm_getXP_0((l_myLayer2)) >= jm_getX2_0((l_myLayer))) _ORELSE (jm_getYP_0((l_myLayer2)) >= jm_getY2_0((l_myLayer)))) _ORELSE (jm_getX2_0((l_myLayer2)) <= jm_getXP_0((l_myLayer)))) _ORELSE (jm_getY2_0((l_myLayer2)) <= jm_getYP_0((l_myLayer)))) _ANDALSO (jexc = 0)) THEN
+            Collision2DProcessor__m_isCollision_2__pOO__xAllBinaryLayer_AllBinaryLayer = 0
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
             Collision2DProcessor__m_isCollision_2__pOO__xAllBinaryLayer_AllBinaryLayer = 0
             EXIT FUNCTION
         ELSE

@@ -188,6 +188,9 @@ FUNCTION CellPositionFactory__m_getInstanceColRow_2__pII&& (this AS _INTEGER64, 
     l_i_row = p_i_row
         DO
             CellPositionFactory__m_getInstanceColRow_2__pII = jr_aget(jr_aget(CellPositionFactory__uget_cellPositionArray((this)), (l_i_column)), (l_i_row))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP

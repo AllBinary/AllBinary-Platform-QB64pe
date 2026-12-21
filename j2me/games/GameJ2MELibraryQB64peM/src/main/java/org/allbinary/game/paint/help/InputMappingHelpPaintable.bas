@@ -144,10 +144,21 @@ FUNCTION InputMappingHelpPaintable__init_3&& (this AS _INTEGER64, p_gameInputMap
             InputMappingHelpPaintable__init_3 = 0
             EXIT FUNCTION
         END IF
-        IF ((l_backgroundBasicColor = jgetf_WHITE(InputMappingHelpPaintable__uget_basicColorFactory((this)))) _ORELSE (l_basicColor = jgetf_WHITE(InputMappingHelpPaintable__uget_basicColorFactory((this))))) THEN
+        IF (((l_backgroundBasicColor = jgetf_WHITE(InputMappingHelpPaintable__uget_basicColorFactory((this)))) _ORELSE (l_basicColor = jgetf_WHITE(InputMappingHelpPaintable__uget_basicColorFactory((this))))) _ANDALSO (jexc = 0)) THEN
             jdis = InputMappingHelpPaintable__uset_selectedBasicColor((this), jgetf_RED(InputMappingHelpPaintable__uget_basicColorFactory((this))))
+            IF (jexc <> 0) THEN
+                InputMappingHelpPaintable__init_3 = 0
+                EXIT FUNCTION
+            END IF
+        ELSEIF (jexc <> 0) THEN
+            InputMappingHelpPaintable__init_3 = 0
+            EXIT FUNCTION
         ELSE
             jdis = InputMappingHelpPaintable__uset_selectedBasicColor((this), jgetf_WHITE(InputMappingHelpPaintable__uget_basicColorFactory((this))))
+            IF (jexc <> 0) THEN
+                InputMappingHelpPaintable__init_3 = 0
+                EXIT FUNCTION
+            END IF
         END IF
     InputMappingHelpPaintable__init_3 = 0
     EXIT FUNCTION
@@ -177,9 +188,9 @@ FUNCTION InputMappingHelpPaintable__m_updateMeasurement_1__pO__xGraphics&& (this
     DIM l_input AS _INTEGER64
     DIM l_size2 AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N73813 AS _INTEGER64
+    DIM jfirst_N73827 AS _INTEGER64
     DIM l_index2 AS _INTEGER64
-    DIM jfirst_N74608 AS _INTEGER64
+    DIM jfirst_N74622 AS _INTEGER64
     l_graphics = p_graphics
         l_font = jm_getFont_0((l_graphics))
         IF (jexc <> 0) THEN
@@ -203,6 +214,10 @@ FUNCTION InputMappingHelpPaintable__m_updateMeasurement_1__pO__xGraphics&& (this
         END IF
         l_inputInfo = InputMappingHelpPaintable__uget_inputInfo((this))
         l_size = jr_alen((l_inputInfo))
+        IF (jexc <> 0) THEN
+            InputMappingHelpPaintable__m_updateMeasurement_1__pO__xGraphics = 0
+            EXIT FUNCTION
+        END IF
         jdis = jsetf_actionStringArray((l_updateMyFontProperties), jr_newArray((l_size)))
         IF (jexc <> 0) THEN
             InputMappingHelpPaintable__m_updateMeasurement_1__pO__xGraphics = 0
@@ -240,12 +255,12 @@ FUNCTION InputMappingHelpPaintable__m_updateMeasurement_1__pO__xGraphics&& (this
         l_size2 = 0
         
             l_index = 0
-            jfirst_N73813 = -1
+            jfirst_N73827 = -1
             DO
-                IF (NOT jfirst_N73813) THEN
+                IF (NOT jfirst_N73827) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N73813 = 0
+                jfirst_N73827 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -273,7 +288,7 @@ FUNCTION InputMappingHelpPaintable__m_updateMeasurement_1__pO__xGraphics&& (this
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jr_aset(jgetf_keymappingBeginWidthArray((l_updateMyFontProperties)), (l_index), (jishr(jm_stringWidth_1__hS((l_font), jm_toString_0(jm_append_1__hS(jm_append_1__hU((l_stringMaker), jr_aget(jgetf_actionStringArray((l_updateMyFontProperties)), (l_index))), (l_keyMappings)))), 1)))
+            jdis = jr_aset(jgetf_keymappingBeginWidthArray((l_updateMyFontProperties)), (l_index), (jishr(jm_stringWidth_1__hS((l_font), jm_toString_0(jm_append_1__hS(jm_append_1__hS((l_stringMaker), jr_aget(jgetf_actionStringArray((l_updateMyFontProperties)), (l_index))), (l_keyMappings)))), 1)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -299,12 +314,12 @@ FUNCTION InputMappingHelpPaintable__m_updateMeasurement_1__pO__xGraphics&& (this
             END IF
             
                 l_index2 = 0
-                jfirst_N74608 = -1
+                jfirst_N74622 = -1
                 DO
-                    IF (NOT jfirst_N74608) THEN
+                    IF (NOT jfirst_N74622) THEN
                         l_index2 = ji((l_index2 + 1))
                     END IF
-                    jfirst_N74608 = 0
+                    jfirst_N74622 = 0
                     IF (NOT (l_index2 < l_size2)) THEN
                         EXIT DO
                     END IF
@@ -320,18 +335,22 @@ FUNCTION InputMappingHelpPaintable__m_updateMeasurement_1__pO__xGraphics&& (this
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (ji((l_index2 + 1)) < jm_size_0((l_list))) THEN
-                    IF (jm_size_0((l_list)) = 2) THEN
+                IF ((ji((l_index2 + 1)) < jm_size_0((l_list))) _ANDALSO (jexc = 0)) THEN
+                    IF ((jm_size_0((l_list)) = 2) _ANDALSO (jexc = 0)) THEN
                         jdis = jr_aset(jr_aget(jgetf_sepArray((l_updateMyFontProperties)), (l_index)), (l_index2), InputMappingHelpPaintable__sget_AND)
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     ELSE
-                        IF (ji((l_index2 + 2)) = jm_size_0((l_list))) THEN
+                        IF ((ji((l_index2 + 2)) = jm_size_0((l_list))) _ANDALSO (jexc = 0)) THEN
                             jdis = jr_aset(jr_aget(jgetf_sepArray((l_updateMyFontProperties)), (l_index)), (l_index2), InputMappingHelpPaintable__sget_MORE_THAN_TWO_IN_LIST_AND)
                             IF (jexc <> 0) THEN
                                 EXIT DO
                             END IF
+                        ELSEIF (jexc <> 0) THEN
+                            EXIT DO
                         ELSE
                             jdis = jr_aset(jr_aget(jgetf_sepArray((l_updateMyFontProperties)), (l_index)), (l_index2), InputMappingHelpPaintable__sget_SEP)
                             IF (jexc <> 0) THEN
@@ -339,12 +358,16 @@ FUNCTION InputMappingHelpPaintable__m_updateMeasurement_1__pO__xGraphics&& (this
                             END IF
                         END IF
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
-                IF (jr_aget(jr_aget(jgetf_sepArray((l_updateMyFontProperties)), (l_index)), (l_index2)) <> InputMappingHelpPaintable__uget_EMPTY_STRING((this))) THEN
-                    jdis = jr_aset(jr_aget(jgetf_sepWidthArray((l_updateMyFontProperties)), (l_index)), (l_index2), jm_stringWidth_1__hU((l_font), jr_aget(jr_aget(jgetf_sepArray((l_updateMyFontProperties)), (l_index)), (l_index2))))
+                IF ((jr_aget(jr_aget(jgetf_sepArray((l_updateMyFontProperties)), (l_index)), (l_index2)) <> InputMappingHelpPaintable__uget_EMPTY_STRING((this))) _ANDALSO (jexc = 0)) THEN
+                    jdis = jr_aset(jr_aget(jgetf_sepWidthArray((l_updateMyFontProperties)), (l_index)), (l_index2), jm_stringWidth_1__hS((l_font), jr_aget(jr_aget(jgetf_sepArray((l_updateMyFontProperties)), (l_index)), (l_index2))))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
@@ -378,10 +401,10 @@ FUNCTION InputMappingHelpPaintable__m_update_2__pOO__xGameKey_Input&& (this AS _
     DIM l_gameKey AS _INTEGER64
     DIM l_list AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N76295 AS _INTEGER64
+    DIM jfirst_N76309 AS _INTEGER64
     DIM l_size2 AS _INTEGER64
     DIM l_index2 AS _INTEGER64
-    DIM jfirst_N76523 AS _INTEGER64
+    DIM jfirst_N76537 AS _INTEGER64
     DIM l_indexOfSelectedInput AS _INTEGER64
     l_selectedGameKey = p_selectedGameKey
     l_selectedInput = p_selectedInput
@@ -401,6 +424,10 @@ FUNCTION InputMappingHelpPaintable__m_update_2__pOO__xGameKey_Input&& (this AS _
             EXIT FUNCTION
         END IF
         l_size = jr_alen(InputMappingHelpPaintable__uget_gameInputMappingArray((this)))
+        IF (jexc <> 0) THEN
+            InputMappingHelpPaintable__m_update_2__pOO__xGameKey_Input = 0
+            EXIT FUNCTION
+        END IF
         l_keyInfo = jr_newArray((l_size))
         IF (jexc <> 0) THEN
             InputMappingHelpPaintable__m_update_2__pOO__xGameKey_Input = 0
@@ -426,12 +453,12 @@ FUNCTION InputMappingHelpPaintable__m_update_2__pOO__xGameKey_Input&& (this AS _
         l_list = 0
         
             l_index = 0
-            jfirst_N76295 = -1
+            jfirst_N76309 = -1
             DO
-                IF (NOT jfirst_N76295) THEN
+                IF (NOT jfirst_N76309) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N76295 = 0
+                jfirst_N76309 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -457,12 +484,12 @@ FUNCTION InputMappingHelpPaintable__m_update_2__pOO__xGameKey_Input&& (this AS _
             END IF
             
                 l_index2 = 0
-                jfirst_N76523 = -1
+                jfirst_N76537 = -1
                 DO
-                    IF (NOT jfirst_N76523) THEN
+                    IF (NOT jfirst_N76537) THEN
                         l_index2 = ji((l_index2 + 1))
                     END IF
-                    jfirst_N76523 = 0
+                    jfirst_N76537 = 0
                     IF (NOT (l_index2 < l_size2)) THEN
                         EXIT DO
                     END IF
@@ -542,7 +569,7 @@ FUNCTION InputMappingHelpPaintable__m_get_1__pO__xBasicArrayList&& (this AS _INT
     DIM l_key AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N77712 AS _INTEGER64
+    DIM jfirst_N77726 AS _INTEGER64
     l_keyList = p_keyList
         l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
@@ -557,12 +584,12 @@ FUNCTION InputMappingHelpPaintable__m_get_1__pO__xBasicArrayList&& (this AS _INT
         END IF
         
             l_index = 0
-            jfirst_N77712 = -1
+            jfirst_N77726 = -1
             DO
-                IF (NOT jfirst_N77712) THEN
+                IF (NOT jfirst_N77726) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N77712 = 0
+                jfirst_N77726 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -574,18 +601,22 @@ FUNCTION InputMappingHelpPaintable__m_get_1__pO__xBasicArrayList&& (this AS _INT
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (ji((l_index + 1)) < jm_size_0((l_keyList))) THEN
-                IF (jm_size_0((l_keyList)) = 2) THEN
+            IF ((ji((l_index + 1)) < jm_size_0((l_keyList))) _ANDALSO (jexc = 0)) THEN
+                IF ((jm_size_0((l_keyList)) = 2) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_append_1__hS((l_stringBuffer), InputMappingHelpPaintable__sget_AND)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 ELSE
-                    IF (ji((l_index + 2)) = jm_size_0((l_keyList))) THEN
+                    IF ((ji((l_index + 2)) = jm_size_0((l_keyList))) _ANDALSO (jexc = 0)) THEN
                         jdis = jm_append_1__hS((l_stringBuffer), InputMappingHelpPaintable__sget_MORE_THAN_TWO_IN_LIST_AND)
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     ELSE
                         jdis = jm_append_1__hS((l_stringBuffer), InputMappingHelpPaintable__sget_SEP)
                         IF (jexc <> 0) THEN
@@ -593,6 +624,8 @@ FUNCTION InputMappingHelpPaintable__m_get_1__pO__xBasicArrayList&& (this AS _INT
                         END IF
                     END IF
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
@@ -618,9 +651,9 @@ FUNCTION InputMappingHelpPaintable__m_paint_1__pO__xGraphics&& (this AS _INTEGER
     DIM l_sep AS _INTEGER64
     DIM l_beginWidth AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N78746 AS _INTEGER64
+    DIM jfirst_N78760 AS _INTEGER64
     DIM l_index2 AS _INTEGER64
-    DIM jfirst_N79208 AS _INTEGER64
+    DIM jfirst_N79222 AS _INTEGER64
     l_graphics = p_graphics
         jdis = jm_process_1__hO__xGraphics(InputMappingHelpPaintable__uget_myFontProcessor((this)), (l_graphics))
         IF (jexc <> 0) THEN
@@ -637,13 +670,17 @@ FUNCTION InputMappingHelpPaintable__m_paint_1__pO__xGraphics&& (this AS _INTEGER
             InputMappingHelpPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_drawString_4__hUUIU((l_graphics), InputMappingHelpPaintable__uget_title((this)), ji((l_halfWidth - InputMappingHelpPaintable__uget_titleBeginWidth((this)))), jgetf_charHeight(InputMappingHelpPaintable__uget_updateMyFontProperties((this))), InputMappingHelpPaintable__uget_anchor((this)))
+        jdis = jm_drawString_4__hSIII((l_graphics), InputMappingHelpPaintable__uget_title((this)), ji((l_halfWidth - InputMappingHelpPaintable__uget_titleBeginWidth((this)))), jgetf_charHeight(InputMappingHelpPaintable__uget_updateMyFontProperties((this))), InputMappingHelpPaintable__uget_anchor((this)))
         IF (jexc <> 0) THEN
             InputMappingHelpPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_inputInfo = InputMappingHelpPaintable__uget_inputInfo((this))
         l_size = jr_alen((l_inputInfo))
+        IF (jexc <> 0) THEN
+            InputMappingHelpPaintable__m_paint_1__pO__xGraphics = 0
+            EXIT FUNCTION
+        END IF
         l_y = 0
         l_deltaX = 0
         l_size2 = 0
@@ -654,16 +691,19 @@ FUNCTION InputMappingHelpPaintable__m_paint_1__pO__xGraphics&& (this AS _INTEGER
         l_beginWidth = 0
         
             l_index = 0
-            jfirst_N78746 = -1
+            jfirst_N78760 = -1
             DO
-                IF (NOT jfirst_N78746) THEN
+                IF (NOT jfirst_N78760) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N78746 = 0
+                jfirst_N78760 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
             l_y = ji(((ji((l_index + 3))) * jgetf_charHeight(InputMappingHelpPaintable__uget_updateMyFontProperties((this)))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             l_deltaX = 0
             l_list = jr_aget(InputMappingHelpPaintable__uget_keyMappingArray((this)), (l_index))
             IF (jexc <> 0) THEN
@@ -685,7 +725,7 @@ FUNCTION InputMappingHelpPaintable__m_paint_1__pO__xGraphics&& (this AS _INTEGER
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_drawString_4__hSIIU((l_graphics), (l_actionString), ji((ji((l_halfWidth - l_beginWidth)) + l_deltaX)), (l_y), InputMappingHelpPaintable__uget_anchor((this)))
+            jdis = jm_drawString_4__hSIII((l_graphics), (l_actionString), ji((ji((l_halfWidth - l_beginWidth)) + l_deltaX)), (l_y), InputMappingHelpPaintable__uget_anchor((this)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -695,12 +735,12 @@ FUNCTION InputMappingHelpPaintable__m_paint_1__pO__xGraphics&& (this AS _INTEGER
             END IF
             
                 l_index2 = 0
-                jfirst_N79208 = -1
+                jfirst_N79222 = -1
                 DO
-                    IF (NOT jfirst_N79208) THEN
+                    IF (NOT jfirst_N79222) THEN
                         l_index2 = ji((l_index2 + 1))
                     END IF
-                    jfirst_N79208 = 0
+                    jfirst_N79222 = 0
                     IF (NOT (l_index2 < l_size2)) THEN
                         EXIT DO
                     END IF
@@ -712,7 +752,7 @@ FUNCTION InputMappingHelpPaintable__m_paint_1__pO__xGraphics&& (this AS _INTEGER
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_drawString_4__hSIIU((l_graphics), jm_getName_0((l_input)), ji((ji((l_halfWidth - l_beginWidth)) + l_deltaX)), (l_y), InputMappingHelpPaintable__uget_anchor((this)))
+                jdis = jm_drawString_4__hSIII((l_graphics), jm_getName_0((l_input)), ji((ji((l_halfWidth - l_beginWidth)) + l_deltaX)), (l_y), InputMappingHelpPaintable__uget_anchor((this)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -728,7 +768,7 @@ FUNCTION InputMappingHelpPaintable__m_paint_1__pO__xGraphics&& (this AS _INTEGER
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_drawString_4__hSIIU((l_graphics), (l_sep), ji((ji((l_halfWidth - l_beginWidth)) + l_deltaX)), (l_y), InputMappingHelpPaintable__uget_anchor((this)))
+                jdis = jm_drawString_4__hSIII((l_graphics), (l_sep), ji((ji((l_halfWidth - l_beginWidth)) + l_deltaX)), (l_y), InputMappingHelpPaintable__uget_anchor((this)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF

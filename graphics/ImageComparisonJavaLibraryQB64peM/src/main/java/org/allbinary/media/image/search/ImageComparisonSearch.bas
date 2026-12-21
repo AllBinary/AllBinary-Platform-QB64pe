@@ -90,27 +90,39 @@ FUNCTION ImageComparisonSearch__init_3&& (this AS _INTEGER64, p_bufferedImage AS
             ImageComparisonSearch__init_3 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_getHeight_0((l_bufferedImage)) <> jm_getHeight_0((l_bufferedImage2))) THEN
+        IF ((jm_getHeight_0((l_bufferedImage)) <> jm_getHeight_0((l_bufferedImage2))) _ANDALSO (jexc = 0)) THEN
             jdis = ImageComparisonSearch__uset_isSameHeight((this), 0)
-            IF (ImageComparisonSearch__uget_imageHeight((this)) > jm_getHeight_0((l_bufferedImage2))) THEN
+            IF ((ImageComparisonSearch__uget_imageHeight((this)) > jm_getHeight_0((l_bufferedImage2))) _ANDALSO (jexc = 0)) THEN
                 jdis = ImageComparisonSearch__uset_imageHeight((this), jm_getHeight_0((l_bufferedImage2)))
                 IF (jexc <> 0) THEN
                     ImageComparisonSearch__init_3 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                ImageComparisonSearch__init_3 = 0
+                EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ImageComparisonSearch__init_3 = 0
+            EXIT FUNCTION
         ELSE
             jdis = ImageComparisonSearch__uset_isSameHeight((this), 1)
         END IF
-        IF (jm_getWidth_0((l_bufferedImage)) <> jm_getWidth_0((l_bufferedImage2))) THEN
+        IF ((jm_getWidth_0((l_bufferedImage)) <> jm_getWidth_0((l_bufferedImage2))) _ANDALSO (jexc = 0)) THEN
             jdis = ImageComparisonSearch__uset_isSameWidth((this), 0)
-            IF (ImageComparisonSearch__uget_imageWidth((this)) > jm_getWidth_0((l_bufferedImage2))) THEN
+            IF ((ImageComparisonSearch__uget_imageWidth((this)) > jm_getWidth_0((l_bufferedImage2))) _ANDALSO (jexc = 0)) THEN
                 jdis = ImageComparisonSearch__uset_imageWidth((this), jm_getWidth_0((l_bufferedImage2)))
                 IF (jexc <> 0) THEN
                     ImageComparisonSearch__init_3 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                ImageComparisonSearch__init_3 = 0
+                EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ImageComparisonSearch__init_3 = 0
+            EXIT FUNCTION
         ELSE
             jdis = ImageComparisonSearch__uset_isSameWidth((this), 1)
         END IF
@@ -154,6 +166,10 @@ END FUNCTION
 FUNCTION ImageComparisonSearch__m_getMatchingPercent_0&& (this AS _INTEGER64)
         IF (jf(ImageComparisonSearch__uget_matchingPercent((this))) = jf(jd2f(jl2d((-1))))) THEN
             jdis = ImageComparisonSearch__uset_matchingPercent((this), jd2f(jd((jf(jd2f(jl2d(ImageComparisonSearch__uget_pixelsThatMatch((this))))) / jf(jd2f(jl2d((ji((ImageComparisonSearch__uget_imageWidth((this)) * ImageComparisonSearch__uget_imageHeight((this))))))))))))
+            IF (jexc <> 0) THEN
+                ImageComparisonSearch__m_getMatchingPercent_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
         ImageComparisonSearch__m_getMatchingPercent_0 = ImageComparisonSearch__uget_matchingPercent((this))
         EXIT FUNCTION

@@ -81,12 +81,15 @@ END FUNCTION
 FUNCTION GeographicMapEventHandler__m_addListener_1__pO__xAllBinaryGameLayer&& (this AS _INTEGER64, p_gameLayer AS _INTEGER64)
     DIM l_gameLayer AS _INTEGER64
     l_gameLayer = p_gameLayer
-        IF (jnot(jm_contains_1__hO__xAllBinaryGameLayer(GeographicMapEventHandler__uget_list((this)), (l_gameLayer))) <> 0) THEN
+        IF ((jnot(jm_contains_1__hO__xAllBinaryGameLayer(GeographicMapEventHandler__uget_list((this)), (l_gameLayer))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_add_1__hO__xAllBinaryGameLayer(GeographicMapEventHandler__uget_list((this)), (l_gameLayer))
             IF (jexc <> 0) THEN
                 GeographicMapEventHandler__m_addListener_1__pO__xAllBinaryGameLayer = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            GeographicMapEventHandler__m_addListener_1__pO__xAllBinaryGameLayer = 0
+            EXIT FUNCTION
         END IF
     GeographicMapEventHandler__m_addListener_1__pO__xAllBinaryGameLayer = 0
     EXIT FUNCTION
@@ -123,15 +126,15 @@ FUNCTION GeographicMapEventHandler__m_removeListener_1__pO__xEventListenerInterf
 END FUNCTION
 FUNCTION GeographicMapEventHandler__m_fireEvent_0&& (this AS _INTEGER64)
     DIM l_index AS _INTEGER64
-    DIM jfirst_N69982 AS _INTEGER64
+    DIM jfirst_N70295 AS _INTEGER64
     DIM l_gameLayer AS _INTEGER64
     DIM l_e AS _INTEGER64
         
             l_index = jm_size_0(GeographicMapEventHandler__uget_list((this)))
-            jfirst_N69982 = -1
+            jfirst_N70295 = -1
             DO
-                jfirst_N69982 = 0
-                IF (NOT (jr_predec(l_index) >= 0)) THEN
+                jfirst_N70295 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (jr_predec(l_index) >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             DO

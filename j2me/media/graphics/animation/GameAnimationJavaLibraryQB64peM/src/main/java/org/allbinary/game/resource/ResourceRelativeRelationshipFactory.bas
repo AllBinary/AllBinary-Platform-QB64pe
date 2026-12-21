@@ -102,12 +102,15 @@ FUNCTION ResourceRelativeRelationshipFactory__m_addResourceRelativeRelationship_
             ResourceRelativeRelationshipFactory__m_addResourceRelativeRelationship_2__pSO__xString_RelativeRelationship = 0
             EXIT FUNCTION
         END IF
-        IF (l_list = jm_getImmutableInstance_0(ResourceRelativeRelationshipFactory__uget_basicArrayListUtil((this)))) THEN
+        IF ((l_list = jm_getImmutableInstance_0(ResourceRelativeRelationshipFactory__uget_basicArrayListUtil((this)))) _ANDALSO (jexc = 0)) THEN
             l_list = BasicArrayListD__new_0
             IF (jexc <> 0) THEN
                 ResourceRelativeRelationshipFactory__m_addResourceRelativeRelationship_2__pSO__xString_RelativeRelationship = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ResourceRelativeRelationshipFactory__m_addResourceRelativeRelationship_2__pSO__xString_RelativeRelationship = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_add_1__hO__xRelativeRelationship((l_list), (l_hardPoint))
         IF (jexc <> 0) THEN

@@ -97,14 +97,21 @@ FUNCTION ImageRotationUtil__m_rotateImage_3__pOOI__xImage_Image_int&& (this AS _
     l_image = p_image
     l_totalAngle = p_totalAngle
         l_originalImage2 = l_originalImage
-        IF (jm_isFeature_1__hU(ImageRotationUtil__uget_features((this)), jgetf_OPENGL(OpenGLFeatureFactory__s_getInstance_0)) <> 0) THEN
-            IF (jm_getType_0((l_image)) >= OpenGLESImage__sget_TYPE) THEN
+        IF ((jm_isFeature_1__hU(ImageRotationUtil__uget_features((this)), jgetf_OPENGL(OpenGLFeatureFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
+            IF ((jm_getType_0((l_image)) >= OpenGLESImage__sget_TYPE) _ANDALSO (jexc = 0)) THEN
                 l_openGLESImage = SwtOpenGLESImageBridge__s_getOpenGLESImage_1__hO__xImage((l_image))
                 IF (jexc <> 0) THEN
                     ImageRotationUtil__m_rotateImage_3__pOOI__xImage_Image_int = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jsetf_angle(jgetf_openGLESImageProperties((l_openGLESImage)), (l_totalAngle))
+                IF (jexc <> 0) THEN
+                    ImageRotationUtil__m_rotateImage_3__pOOI__xImage_Image_int = 0
+                    EXIT FUNCTION
+                END IF
+                ImageRotationUtil__m_rotateImage_3__pOOI__xImage_Image_int = 0
+                EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
                 ImageRotationUtil__m_rotateImage_3__pOOI__xImage_Image_int = 0
                 EXIT FUNCTION
             ELSE
@@ -114,6 +121,9 @@ FUNCTION ImageRotationUtil__m_rotateImage_3__pOOI__xImage_Image_int&& (this AS _
                     EXIT FUNCTION
                 END IF
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ImageRotationUtil__m_rotateImage_3__pOOI__xImage_Image_int = 0
+            EXIT FUNCTION
         END IF
         l_originalSwtImage = (jm_getImage_0((l_originalImage2)))
         IF (jexc <> 0) THEN
@@ -122,7 +132,7 @@ FUNCTION ImageRotationUtil__m_rotateImage_3__pOOI__xImage_Image_int&& (this AS _
         END IF
         l_gc = 0
         l_copySwtImage = 0
-        IF (jm_isMutable_0((l_image)) <> 0) THEN
+        IF ((jm_isMutable_0((l_image)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_swtImage = l_image
             l_copySwtImage = jm_getImage_0((l_swtImage))
             IF (jexc <> 0) THEN
@@ -139,6 +149,9 @@ FUNCTION ImageRotationUtil__m_rotateImage_3__pOOI__xImage_Image_int&& (this AS _
                 ImageRotationUtil__m_rotateImage_3__pOOI__xImage_Image_int = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ImageRotationUtil__m_rotateImage_3__pOOI__xImage_Image_int = 0
+            EXIT FUNCTION
         ELSE
             jdis = PreLogUtil__s_put_3__hSOS(jr_concat(jr_str("No rotation for: "), jm_toString_0((l_image))), (this), jr_str("rotateImage"))
             IF (jexc <> 0) THEN

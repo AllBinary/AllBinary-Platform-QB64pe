@@ -85,8 +85,11 @@ FUNCTION Points__m_addPoints_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_vec
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Points__m_isValid_0&& (this AS _INTEGER64)
-        IF (jm_size_0(Points__uget_pointVector((this))) > 1) THEN
+        IF ((jm_size_0(Points__uget_pointVector((this))) > 1) _ANDALSO (jexc = 0)) THEN
             Points__m_isValid_0 = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            Points__m_isValid_0 = 0
             EXIT FUNCTION
         ELSE
             Points__m_isValid_0 = 0

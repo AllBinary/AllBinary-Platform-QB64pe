@@ -117,11 +117,13 @@ FUNCTION BillingAddressHelper__m_drop_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(BillingAddressHelper__uget_logUtil((this)), (l_success), (this), jgetf_DROP(BillingAddressHelper__uget_commonStrings((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             BillingAddressHelper__m_drop_0 = l_success
             EXIT FUNCTION
@@ -131,12 +133,15 @@ FUNCTION BillingAddressHelper__m_drop_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to drop Admin table")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(BillingAddressHelper__uget_logUtil((this)), jgetf_EXCEPTION(BillingAddressHelper__uget_commonStrings((this))), (this), jgetf_DROP(BillingAddressHelper__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     BillingAddressHelper__m_drop_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                BillingAddressHelper__m_drop_0 = 0
+                EXIT FUNCTION
             END IF
             BillingAddressHelper__m_drop_0 = l_error
             EXIT FUNCTION
@@ -157,11 +162,13 @@ FUNCTION BillingAddressHelper__m_create_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(BillingAddressHelper__uget_logUtil((this)), (l_success), (this), jr_str("create()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             BillingAddressHelper__m_create_0 = l_success
             EXIT FUNCTION
@@ -171,12 +178,15 @@ FUNCTION BillingAddressHelper__m_create_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to create user table")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(BillingAddressHelper__uget_logUtil((this)), jgetf_EXCEPTION(BillingAddressHelper__uget_commonStrings((this))), (this), jr_str("create()"), (l_e))
                 IF (jexc <> 0) THEN
                     BillingAddressHelper__m_create_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                BillingAddressHelper__m_create_0 = 0
+                EXIT FUNCTION
             END IF
             BillingAddressHelper__m_create_0 = l_error
             EXIT FUNCTION
@@ -204,11 +214,13 @@ FUNCTION BillingAddressHelper__m_restore_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(BillingAddressHelper__uget_logUtil((this)), (l_success), (this), jr_str("restore()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             BillingAddressHelper__m_restore_0 = l_result
             EXIT FUNCTION
@@ -218,12 +230,15 @@ FUNCTION BillingAddressHelper__m_restore_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to restore backup")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(BillingAddressHelper__uget_logUtil((this)), jgetf_EXCEPTION(BillingAddressHelper__uget_commonStrings((this))), (this), jr_str("restore()"), (l_e))
                 IF (jexc <> 0) THEN
                     BillingAddressHelper__m_restore_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                BillingAddressHelper__m_restore_0 = 0
+                EXIT FUNCTION
             END IF
             BillingAddressHelper__m_restore_0 = l_error
             EXIT FUNCTION
@@ -246,11 +261,13 @@ FUNCTION BillingAddressHelper__m_backup_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(BillingAddressHelper__uget_logUtil((this)), (l_success), (this), jr_str("backup()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             BillingAddressHelper__m_backup_0 = l_result
             EXIT FUNCTION
@@ -260,12 +277,15 @@ FUNCTION BillingAddressHelper__m_backup_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to make backup")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(BillingAddressHelper__uget_logUtil((this)), jgetf_EXCEPTION(BillingAddressHelper__uget_commonStrings((this))), (this), jr_str("backup()"), (l_e))
                 IF (jexc <> 0) THEN
                     BillingAddressHelper__m_backup_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                BillingAddressHelper__m_backup_0 = 0
+                EXIT FUNCTION
             END IF
             BillingAddressHelper__m_backup_0 = l_error
             EXIT FUNCTION
@@ -287,11 +307,13 @@ FUNCTION BillingAddressHelper__m_insert_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(BillingAddressHelper__uget_logUtil((this)), (l_success), (this), jr_str("add()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             BillingAddressHelper__m_insert_0 = l_success
             EXIT FUNCTION
@@ -301,12 +323,15 @@ FUNCTION BillingAddressHelper__m_insert_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to add Billing Address")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(BillingAddressHelper__uget_logUtil((this)), jgetf_EXCEPTION(BillingAddressHelper__uget_commonStrings((this))), (this), jr_str("add()"), (l_e))
                 IF (jexc <> 0) THEN
                     BillingAddressHelper__m_insert_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                BillingAddressHelper__m_insert_0 = 0
+                EXIT FUNCTION
             END IF
             BillingAddressHelper__m_insert_0 = l_error
             EXIT FUNCTION
@@ -328,11 +353,13 @@ FUNCTION BillingAddressHelper__m_update_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(BillingAddressHelper__uget_logUtil((this)), jr_str("Successfull update of a user Billing Address table"), (this), jr_str("update()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             BillingAddressHelper__m_update_0 = l_success
             EXIT FUNCTION
@@ -342,12 +369,15 @@ FUNCTION BillingAddressHelper__m_update_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed update of a User Billing Address Table")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(BillingAddressHelper__uget_logUtil((this)), jgetf_EXCEPTION(BillingAddressHelper__uget_commonStrings((this))), (this), jr_str("update()"), (l_e))
                 IF (jexc <> 0) THEN
                     BillingAddressHelper__m_update_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                BillingAddressHelper__m_update_0 = 0
+                EXIT FUNCTION
             END IF
             BillingAddressHelper__m_update_0 = l_error
             EXIT FUNCTION
@@ -383,6 +413,9 @@ FUNCTION BillingAddressHelper__m_setToShippingAddress_0&& (this AS _INTEGER64)
                 EXIT FUNCTION
             END IF
             BillingAddressHelper__m_setToShippingAddress_0 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -390,12 +423,15 @@ FUNCTION BillingAddressHelper__m_setToShippingAddress_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to Set Billing address to Shipping Address")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(BillingAddressHelper__uget_logUtil((this)), jgetf_EXCEPTION(BillingAddressHelper__uget_commonStrings((this))), (this), jr_str("setToShippingAddress()"), (l_e))
                 IF (jexc <> 0) THEN
                     BillingAddressHelper__m_setToShippingAddress_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                BillingAddressHelper__m_setToShippingAddress_0 = 0
+                EXIT FUNCTION
             END IF
             BillingAddressHelper__m_setToShippingAddress_0 = l_error
             EXIT FUNCTION
@@ -417,11 +453,13 @@ FUNCTION BillingAddressHelper__m_delete_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(BillingAddressHelper__uget_logUtil((this)), (l_success), (this), jr_str("delete()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             BillingAddressHelper__m_delete_0 = l_success
             EXIT FUNCTION
@@ -431,12 +469,15 @@ FUNCTION BillingAddressHelper__m_delete_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to remove Billing Address")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(BillingAddressHelper__uget_logUtil((this)), jgetf_EXCEPTION(BillingAddressHelper__uget_commonStrings((this))), (this), jr_str("delete()"), (l_e))
                 IF (jexc <> 0) THEN
                     BillingAddressHelper__m_delete_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                BillingAddressHelper__m_delete_0 = 0
+                EXIT FUNCTION
             END IF
             BillingAddressHelper__m_delete_0 = l_error
             EXIT FUNCTION
@@ -458,11 +499,13 @@ FUNCTION BillingAddressHelper__m_set_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(BillingAddressHelper__uget_logUtil((this)), (l_success), (this), jr_str("set()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             BillingAddressHelper__m_set_0 = l_success
             EXIT FUNCTION
@@ -472,12 +515,15 @@ FUNCTION BillingAddressHelper__m_set_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to set billing Address")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(BillingAddressHelper__uget_logUtil((this)), jgetf_EXCEPTION(BillingAddressHelper__uget_commonStrings((this))), (this), jr_str("set()"), (l_e))
                 IF (jexc <> 0) THEN
                     BillingAddressHelper__m_set_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                BillingAddressHelper__m_set_0 = 0
+                EXIT FUNCTION
             END IF
             BillingAddressHelper__m_set_0 = l_error
             EXIT FUNCTION

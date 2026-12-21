@@ -89,7 +89,7 @@ END FUNCTION
 FUNCTION BasicPersitance__m_deleteRecoreStore_1__pO__xAbeClientInformationInterface&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64)
     DIM l_abeClientInformation AS _INTEGER64
     l_abeClientInformation = p_abeClientInformation
-        jdis = RecordStore__s_deleteRecordStore_1__hO(jm_getRecordId_1__hO__xAbeClientInformationInterface((this), (l_abeClientInformation)))
+        jdis = RecordStore__s_deleteRecordStore_1__hS(jm_getRecordId_1__hO__xAbeClientInformationInterface((this), (l_abeClientInformation)))
         IF (jexc <> 0) THEN
             BasicPersitance__m_deleteRecoreStore_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
@@ -101,7 +101,7 @@ FUNCTION BasicPersitance__m_deleteAll_1__pO__xAbeClientInformationInterface&& (t
     DIM l_abeClientInformation AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N69509 AS _INTEGER64
+    DIM jfirst_N69523 AS _INTEGER64
     DIM l_integer AS _INTEGER64
     l_abeClientInformation = p_abeClientInformation
         l_size = jm_size_0(BasicPersitance__uget_idList((this)))
@@ -111,12 +111,12 @@ FUNCTION BasicPersitance__m_deleteAll_1__pO__xAbeClientInformationInterface&& (t
         END IF
         
             l_index = 0
-            jfirst_N69509 = -1
+            jfirst_N69523 = -1
             DO
-                IF (NOT jfirst_N69509) THEN
+                IF (NOT jfirst_N69523) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N69509 = 0
+                jfirst_N69523 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -146,7 +146,7 @@ FUNCTION BasicPersitance__m_delete_2__pOI__xAbeClientInformationInterface_int&& 
     DIM l_deleteId AS _INTEGER64
     DIM l_recordStore AS _INTEGER64
     DIM l_e AS _INTEGER64
-    DIM jsave_N69820 AS _INTEGER64
+    DIM jsave_N69834 AS _INTEGER64
     l_abeClientInformation = p_abeClientInformation
     l_deleteId = p_deleteId
         l_recordStore = NullRecordStore__sget_NULL_RECORD_STORE
@@ -155,7 +155,7 @@ FUNCTION BasicPersitance__m_delete_2__pOI__xAbeClientInformationInterface_int&& 
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_recordStore = RecordStore__s_openRecordStore_2__hOZ(jm_getRecordId_1__hO__xAbeClientInformationInterface((this), (l_abeClientInformation)), 1)
+            jdis = jasg(l_recordStore, RecordStore__s_openRecordStore_2__hSZ(jm_getRecordId_1__hO__xAbeClientInformationInterface((this), (l_abeClientInformation)), 1))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -165,16 +165,18 @@ FUNCTION BasicPersitance__m_delete_2__pOI__xAbeClientInformationInterface_int&& 
             END IF
             EXIT DO
         LOOP
+        DO
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
-                BasicPersitance__m_delete_2__pOI__xAbeClientInformationInterface_int = 0
-                EXIT FUNCTION
+                EXIT DO
             END IF
         END IF
-            jsave_N69820 = jexc
+            EXIT DO
+        LOOP
+            jsave_N69834 = jexc
             jexc = 0
             IF (l_recordStore <> 0) THEN
                 jdis = PreLogUtil__s_put_3__hSOS(jgetf_CLOSING_RECORDSTORE(BasicPersitance__uget_persistanceStrings((this))), (this), jgetf_delete(BasicPersitance__uget_commonStrings((this))))
@@ -189,7 +191,7 @@ FUNCTION BasicPersitance__m_delete_2__pOI__xAbeClientInformationInterface_int&& 
                 END IF
             END IF
             IF (jexc = 0) THEN
-                jexc = jsave_N69820
+                jexc = jsave_N69834
             END IF
         IF (jexc <> 0) THEN
             BasicPersitance__m_delete_2__pOI__xAbeClientInformationInterface_int = 0

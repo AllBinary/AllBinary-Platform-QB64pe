@@ -63,7 +63,7 @@ FUNCTION LineReader__init_1&& (this AS _INTEGER64, p_fileName AS _INTEGER64)
                 EXIT DO
             END IF
             jdis = LineReader__uset_fileName((this), (l_fileName))
-            jdis = LineReader__uset_idFile((this), AbFileInputStream__new_1((l_fileName)))
+            jdis = LineReader__uset_idFile((this), AbFileInputStream__new_b_1((l_fileName)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

@@ -161,7 +161,7 @@ FUNCTION ChangedPixelsUtil__s_generateBufferedImageChacheables_1__pO&& (p_imageC
                     l_index = ji((l_index + 1))
                 END IF
                 jfirst_N68472 = 0
-                IF (NOT (l_index < jr_alen((l_bufferedImageCacheables)))) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_bufferedImageCacheables))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_bufferedImageCacheable = jm_remove_1__hO__xBufferedImageInfo((l_poolInterface), (l_bufferedImageInfo))
@@ -206,7 +206,7 @@ FUNCTION ChangedPixelsUtil__s_generateBufferedImageChacheables_1__pO&& (p_imageC
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_getColorDelta_0((l_pixelDelta)) = 0) THEN
+            IF ((jm_getColorDelta_0((l_pixelDelta)) = 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jr_print(jr_str("ColorDelta"))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -215,6 +215,8 @@ FUNCTION ChangedPixelsUtil__s_generateBufferedImageChacheables_1__pO&& (p_imageC
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             jdis = jm_setRGB_3__hIII(jm_getBufferedImage_0(jr_aget((l_bufferedImageCacheables), 0)), jm_getX_0(jm_getPoint_0((l_pixelDelta))), jm_getY_0(jm_getPoint_0((l_pixelDelta))), jm_getRgb1_0(jm_getColorDelta_0((l_pixelDelta))))
             IF (jexc <> 0) THEN

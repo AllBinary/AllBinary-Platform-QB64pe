@@ -114,19 +114,25 @@ FUNCTION LayerPartialCellPositionsUtil__m_getAll_3__pOOO__xBasicGeographicMap_Al
                 EXIT FUNCTION
             END IF
         END IF
-        IF ((l_bottomLeftGeographicMapCellPosition <> SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION) _ANDALSO (jnot(jm_contains_1__hO__xGeographicMapCellPosition((l_reusableList), (l_bottomLeftGeographicMapCellPosition))) <> 0)) THEN
+        IF (((l_bottomLeftGeographicMapCellPosition <> SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION) _ANDALSO (jnot(jm_contains_1__hO__xGeographicMapCellPosition((l_reusableList), (l_bottomLeftGeographicMapCellPosition))) <> 0)) _ANDALSO (jexc = 0)) THEN
             jdis = jm_add_1__hO__xGeographicMapCellPosition((l_reusableList), (l_bottomLeftGeographicMapCellPosition))
             IF (jexc <> 0) THEN
                 LayerPartialCellPositionsUtil__m_getAll_3__pOOO__xBasicGeographicMap_AllBinaryLayer_BasicArrayList = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            LayerPartialCellPositionsUtil__m_getAll_3__pOOO__xBasicGeographicMap_AllBinaryLayer_BasicArrayList = 0
+            EXIT FUNCTION
         END IF
-        IF ((l_bottomRightGeographicMapCellPosition <> SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION) _ANDALSO (jnot(jm_contains_1__hO__xGeographicMapCellPosition((l_reusableList), (l_bottomRightGeographicMapCellPosition))) <> 0)) THEN
+        IF (((l_bottomRightGeographicMapCellPosition <> SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION) _ANDALSO (jnot(jm_contains_1__hO__xGeographicMapCellPosition((l_reusableList), (l_bottomRightGeographicMapCellPosition))) <> 0)) _ANDALSO (jexc = 0)) THEN
             jdis = jm_add_1__hO__xGeographicMapCellPosition((l_reusableList), (l_bottomRightGeographicMapCellPosition))
             IF (jexc <> 0) THEN
                 LayerPartialCellPositionsUtil__m_getAll_3__pOOO__xBasicGeographicMap_AllBinaryLayer_BasicArrayList = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            LayerPartialCellPositionsUtil__m_getAll_3__pOOO__xBasicGeographicMap_AllBinaryLayer_BasicArrayList = 0
+            EXIT FUNCTION
         END IF
         LayerPartialCellPositionsUtil__m_getAll_3__pOOO__xBasicGeographicMap_AllBinaryLayer_BasicArrayList = l_reusableList
         EXIT FUNCTION
@@ -187,19 +193,25 @@ FUNCTION LayerPartialCellPositionsUtil__m_getAllDXY_5__pOOIIO__xBasicGeographicM
                 EXIT FUNCTION
             END IF
         END IF
-        IF ((l_bottomLeftGeographicMapCellPosition <> SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION) _ANDALSO (jnot(jm_contains_1__hO__xGeographicMapCellPosition((l_reusableList), (l_bottomLeftGeographicMapCellPosition))) <> 0)) THEN
+        IF (((l_bottomLeftGeographicMapCellPosition <> SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION) _ANDALSO (jnot(jm_contains_1__hO__xGeographicMapCellPosition((l_reusableList), (l_bottomLeftGeographicMapCellPosition))) <> 0)) _ANDALSO (jexc = 0)) THEN
             jdis = jm_add_1__hO__xGeographicMapCellPosition((l_reusableList), (l_bottomLeftGeographicMapCellPosition))
             IF (jexc <> 0) THEN
                 LayerPartialCellPositionsUtil__m_getAllDXY_5__pOOIIO__xBasicGeographicMap_AllBinaryLayer_int_int_BasicArrayList = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            LayerPartialCellPositionsUtil__m_getAllDXY_5__pOOIIO__xBasicGeographicMap_AllBinaryLayer_int_int_BasicArrayList = 0
+            EXIT FUNCTION
         END IF
-        IF ((l_bottomRightGeographicMapCellPosition <> SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION) _ANDALSO (jnot(jm_contains_1__hO__xGeographicMapCellPosition((l_reusableList), (l_bottomRightGeographicMapCellPosition))) <> 0)) THEN
+        IF (((l_bottomRightGeographicMapCellPosition <> SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION) _ANDALSO (jnot(jm_contains_1__hO__xGeographicMapCellPosition((l_reusableList), (l_bottomRightGeographicMapCellPosition))) <> 0)) _ANDALSO (jexc = 0)) THEN
             jdis = jm_add_1__hO__xGeographicMapCellPosition((l_reusableList), (l_bottomRightGeographicMapCellPosition))
             IF (jexc <> 0) THEN
                 LayerPartialCellPositionsUtil__m_getAllDXY_5__pOOIIO__xBasicGeographicMap_AllBinaryLayer_int_int_BasicArrayList = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            LayerPartialCellPositionsUtil__m_getAllDXY_5__pOOIIO__xBasicGeographicMap_AllBinaryLayer_int_int_BasicArrayList = 0
+            EXIT FUNCTION
         END IF
         LayerPartialCellPositionsUtil__m_getAllDXY_5__pOOIIO__xBasicGeographicMap_AllBinaryLayer_int_int_BasicArrayList = l_reusableList
         EXIT FUNCTION

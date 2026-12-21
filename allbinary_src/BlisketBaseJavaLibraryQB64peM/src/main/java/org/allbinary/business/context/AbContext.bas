@@ -52,12 +52,15 @@ FUNCTION AbContext__init_2&& (this AS _INTEGER64, p_propertiesHashMap AS _INTEGE
         EXIT FUNCTION
     END IF
     jdis = AbContext__initFields((this))
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(AbContext__uget_logUtil((this)), jr_concat(jr_str("Properties HashMap: "), jm_toString_0((l_propertiesHashMap))), (this), jgetf_CONSTRUCTOR(AbContext__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
                 AbContext__init_2 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            AbContext__init_2 = 0
+            EXIT FUNCTION
         END IF
         jdis = AbContext__uset_propertiesHashMap((this), (l_propertiesHashMap))
         jdis = AbContext__uset_pageContext((this), (l_pageContext))

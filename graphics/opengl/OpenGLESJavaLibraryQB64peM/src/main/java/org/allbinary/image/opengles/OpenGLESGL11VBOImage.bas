@@ -158,7 +158,7 @@ FUNCTION OpenGLESGL11VBOImage__m_set_1__pO__xGL&& (this AS _INTEGER64, p_gl AS _
     DIM l_gl10 AS _INTEGER64
     l_gl = p_gl
         l_gl10 = l_gl
-        IF (OpenGLESImage__m_initTexture_1__hO__xGL10((this), (l_gl10)) <> 0) THEN
+        IF ((OpenGLESImage__m_initTexture_1__hO__xGL10((this), (l_gl10)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_load_6__hOIIOIZ(OpenGLESGL11VBOImage__uget_textureFactory((this)), (l_gl10), GL10__sget_GL_TEXTURE_2D, 0, (this), 0, 1)
             IF (jexc <> 0) THEN
                 OpenGLESGL11VBOImage__m_set_1__pO__xGL = 0
@@ -174,6 +174,9 @@ FUNCTION OpenGLESGL11VBOImage__m_set_1__pO__xGL&& (this AS _INTEGER64, p_gl AS _
                 OpenGLESGL11VBOImage__m_set_1__pO__xGL = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            OpenGLESGL11VBOImage__m_set_1__pO__xGL = 0
+            EXIT FUNCTION
         END IF
     OpenGLESGL11VBOImage__m_set_1__pO__xGL = 0
     EXIT FUNCTION

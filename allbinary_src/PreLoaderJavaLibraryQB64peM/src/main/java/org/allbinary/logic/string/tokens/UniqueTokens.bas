@@ -187,12 +187,12 @@ FUNCTION UniqueTokens__m_getWhithoutDashesAndSkipNumberOnlyTokens_1__pO__xBasicA
     DIM l_tokenizer AS _INTEGER64
     DIM l_keywordVector AS _INTEGER64
     DIM l_forIndex AS _INTEGER64
-    DIM jfirst_N69998 AS _INTEGER64
+    DIM jfirst_N70012 AS _INTEGER64
     DIM l_cleanString AS _INTEGER64
     DIM l_spaceTokenizer AS _INTEGER64
     DIM l_subKeywordVector AS _INTEGER64
     DIM l_spaceIndex AS _INTEGER64
-    DIM jfirst_N70417 AS _INTEGER64
+    DIM jfirst_N70431 AS _INTEGER64
     DIM l_subCleanString AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_stringVector = p_stringVector
@@ -206,7 +206,7 @@ FUNCTION UniqueTokens__m_getWhithoutDashesAndSkipNumberOnlyTokens_1__pO__xBasicA
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            DO WHILE (l_index < jm_size_0((l_stringVector)))
+            DO WHILE ((l_index < jm_size_0((l_stringVector))) _ANDALSO (jexc = 0))
                 l_keywords = jm_get_1__hI((l_stringVector), (l_index))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -221,34 +221,36 @@ FUNCTION UniqueTokens__m_getWhithoutDashesAndSkipNumberOnlyTokens_1__pO__xBasicA
                 END IF
                 
                     l_forIndex = 0
-                    jfirst_N69998 = -1
+                    jfirst_N70012 = -1
                     DO
-                        IF (NOT jfirst_N69998) THEN
+                        IF (NOT jfirst_N70012) THEN
                             l_forIndex = ji((l_forIndex + 1))
                         END IF
-                        jfirst_N69998 = 0
-                        IF (NOT (l_forIndex < jm_size_0((l_keywordVector)))) THEN
+                        jfirst_N70012 = 0
+                        IF ((jexc <> 0) _ORELSE (NOT (l_forIndex < jm_size_0((l_keywordVector))) _ORELSE (jexc <> 0))) THEN
                             EXIT DO
                         END IF
                     l_cleanString = jm_get_1__hI((l_keywordVector), (l_forIndex))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    l_cleanString = jm_trim_0((l_cleanString))
+                    jdis = jasg(l_cleanString, jm_trim_0((l_cleanString)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    IF (String__m_indexOfChar_1((l_cleanString), 45) <> (-1)) THEN
-                        l_cleanString = jm_all_1__hS(Replace__new_2(jr_str("-"), jgetf_SPACE((l_commonSeps))), (l_cleanString))
+                    IF ((String__m_indexOfChar_1((l_cleanString), 45) <> (-1)) _ANDALSO (jexc = 0)) THEN
+                        jdis = jasg(l_cleanString, jm_all_1__hS(Replace__new_2(jr_str("-"), jgetf_SPACE((l_commonSeps))), (l_cleanString)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     END IF
                     jdis = jm_add_1__hS((l_hashSet), (l_cleanString))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    IF (String__m_indexOfChar_1((l_cleanString), 32) <> (-1)) THEN
+                    IF ((String__m_indexOfChar_1((l_cleanString), 32) <> (-1)) _ANDALSO (jexc = 0)) THEN
                         l_spaceTokenizer = Tokenizer__new_1(jgetf_SPACE((l_commonSeps)))
                         IF (jexc <> 0) THEN
                             EXIT DO
@@ -259,29 +261,33 @@ FUNCTION UniqueTokens__m_getWhithoutDashesAndSkipNumberOnlyTokens_1__pO__xBasicA
                         END IF
                         
                             l_spaceIndex = 0
-                            jfirst_N70417 = -1
+                            jfirst_N70431 = -1
                             DO
-                                IF (NOT jfirst_N70417) THEN
+                                IF (NOT jfirst_N70431) THEN
                                     l_spaceIndex = ji((l_spaceIndex + 1))
                                 END IF
-                                jfirst_N70417 = 0
-                                IF (NOT (l_spaceIndex < jm_size_0((l_subKeywordVector)))) THEN
+                                jfirst_N70431 = 0
+                                IF ((jexc <> 0) _ORELSE (NOT (l_spaceIndex < jm_size_0((l_subKeywordVector))) _ORELSE (jexc <> 0))) THEN
                                     EXIT DO
                                 END IF
                             l_subCleanString = jm_get_1__hI((l_subKeywordVector), (l_spaceIndex))
                             IF (jexc <> 0) THEN
                                 EXIT DO
                             END IF
-                            IF ((jnot(UniqueTokens__u_isSpecialCharacter_1__hS((this), (l_subCleanString))) <> 0) _ANDALSO (jnot(UniqueTokens__u_numberOnly_1__hS((this), (l_subCleanString))) <> 0)) THEN
+                            IF (((jnot(UniqueTokens__u_isSpecialCharacter_1__hS((this), (l_subCleanString))) <> 0) _ANDALSO (jnot(UniqueTokens__u_numberOnly_1__hS((this), (l_subCleanString))) <> 0)) _ANDALSO (jexc = 0)) THEN
                                 jdis = jm_add_1__hS((l_hashSet), (l_subCleanString))
                                 IF (jexc <> 0) THEN
                                     EXIT DO
                                 END IF
+                            ELSEIF (jexc <> 0) THEN
+                                EXIT DO
                             END IF
                             LOOP
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     END IF
                     LOOP
                 IF (jexc <> 0) THEN
@@ -341,22 +347,24 @@ END FUNCTION
 FUNCTION UniqueTokens__m_isSpecialCharacter_1__pS&& (this AS _INTEGER64, p_subCleaningString AS _INTEGER64)
     DIM l_subCleaningString AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N71047 AS _INTEGER64
+    DIM jfirst_N71061 AS _INTEGER64
     l_subCleaningString = p_subCleaningString
         
             l_index = 0
-            jfirst_N71047 = -1
+            jfirst_N71061 = -1
             DO
-                IF (NOT jfirst_N71047) THEN
+                IF (NOT jfirst_N71061) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N71047 = 0
-                IF (NOT (l_index < jm_size_0(UniqueTokens__uget_specialCharacters((this))))) THEN
+                jfirst_N71061 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (l_index < jm_size_0(UniqueTokens__uget_specialCharacters((this)))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
-            IF (jm_compareTo_1__hO__xString((l_subCleaningString), jm_get_1__hI(UniqueTokens__uget_specialCharacters((this)), (l_index))) = 0) THEN
+            IF ((jm_compareTo_1__hO__xString((l_subCleaningString), jm_get_1__hI(UniqueTokens__uget_specialCharacters((this)), (l_index))) = 0) _ANDALSO (jexc = 0)) THEN
                 UniqueTokens__m_isSpecialCharacter_1__pS = 1
             EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN

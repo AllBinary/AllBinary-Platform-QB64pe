@@ -131,20 +131,24 @@ FUNCTION BasketRequestHelper__m_addItemToBasket_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_getItem_1__hS(jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0), BasketRequestHelper__uget_id((this))) = 0) THEN
+                IF ((jm_getItem_1__hS(jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0), BasketRequestHelper__uget_id((this))) = 0) _ANDALSO (jexc = 0)) THEN
                     BasketRequestHelper__m_addItemToBasket_0 = 0
                     EXIT FUNCTION
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 jdis = jm_addItem_2__hSS((l_basket), BasketRequestHelper__uget_id((this)), BasketRequestHelper__uget_num((this)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(BasketRequestHelper__uget_logUtil((this)), jr_str("Successfully added item to Basket"), (this), jr_str("addItemToBasket()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             BasketRequestHelper__m_addItemToBasket_0 = 1
             EXIT FUNCTION
@@ -153,12 +157,15 @@ FUNCTION BasketRequestHelper__m_addItemToBasket_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(BasketRequestHelper__uget_logUtil((this)), jgetf_EXCEPTION(BasketRequestHelper__uget_commonStrings((this))), (this), jr_str("addItemToBasket()"), (l_e))
                 IF (jexc <> 0) THEN
                     BasketRequestHelper__m_addItemToBasket_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                BasketRequestHelper__m_addItemToBasket_0 = 0
+                EXIT FUNCTION
             END IF
             BasketRequestHelper__m_addItemToBasket_0 = 0
             EXIT FUNCTION
@@ -184,11 +191,13 @@ FUNCTION BasketRequestHelper__m_removeItemFromBasket_0&& (this AS _INTEGER64)
                     EXIT DO
                 END IF
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(BasketRequestHelper__uget_logUtil((this)), jr_str("Successfully removed item from Basket"), (this), jr_str("removeItemFromBasket()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             BasketRequestHelper__m_removeItemFromBasket_0 = 1
             EXIT FUNCTION
@@ -197,12 +206,15 @@ FUNCTION BasketRequestHelper__m_removeItemFromBasket_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(BasketRequestHelper__uget_logUtil((this)), jgetf_EXCEPTION(BasketRequestHelper__uget_commonStrings((this))), (this), jr_str("removeItemFromBasket()"), (l_e))
                 IF (jexc <> 0) THEN
                     BasketRequestHelper__m_removeItemFromBasket_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                BasketRequestHelper__m_removeItemFromBasket_0 = 0
+                EXIT FUNCTION
             END IF
             BasketRequestHelper__m_removeItemFromBasket_0 = 0
             EXIT FUNCTION
@@ -228,11 +240,13 @@ FUNCTION BasketRequestHelper__m_adjustBasket_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(BasketRequestHelper__uget_logUtil((this)), jr_str("Successfull Adjusted Basket"), (this), jr_str("adjustBasket()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             BasketRequestHelper__m_adjustBasket_0 = 1
             EXIT FUNCTION
@@ -241,12 +255,15 @@ FUNCTION BasketRequestHelper__m_adjustBasket_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(BasketRequestHelper__uget_logUtil((this)), jgetf_EXCEPTION(BasketRequestHelper__uget_commonStrings((this))), (this), jr_str("adjustBasket()"), (l_e))
                 IF (jexc <> 0) THEN
                     BasketRequestHelper__m_adjustBasket_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                BasketRequestHelper__m_adjustBasket_0 = 0
+                EXIT FUNCTION
             END IF
             BasketRequestHelper__m_adjustBasket_0 = 0
             EXIT FUNCTION

@@ -45,12 +45,15 @@ FUNCTION Unit2DecalGameResources__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION Unit2DecalGameResources__s_getInstance_0&&
     jdis = Unit2DecalGameResources__clinit
-        IF (Unit2DecalGameResources__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+        IF ((Unit2DecalGameResources__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             jdis = Unit2DecalGameResources__sset_instance(Unit2DecalGameResources__new_0)
             IF (jexc <> 0) THEN
                 Unit2DecalGameResources__s_getInstance_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            Unit2DecalGameResources__s_getInstance_0 = 0
+            EXIT FUNCTION
         END IF
         Unit2DecalGameResources__s_getInstance_0 = Unit2DecalGameResources__sget_instance
         EXIT FUNCTION
@@ -112,8 +115,11 @@ FUNCTION Unit2DecalGameResources__m_append_2__pSS&& (this AS _INTEGER64, p_ROOT 
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Unit2DecalGameResources__m_getString_0&& (this AS _INTEGER64)
-        IF (AndroidUtil__s_isAndroid_0 <> 0) THEN
+        IF ((AndroidUtil__s_isAndroid_0 <> 0) _ANDALSO (jexc = 0)) THEN
             Unit2DecalGameResources__m_getString_0 = jm_getStringForFeature_1__hU(GameGraphicsResourceUtil__s_getInstance_0, jgetf_SPRITE_QUARTER_ROTATION_GRAPHICS(GraphicsFeatureFactory__s_getInstance_0))
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            Unit2DecalGameResources__m_getString_0 = 0
             EXIT FUNCTION
         ELSE
             Unit2DecalGameResources__m_getString_0 = BasicGameResources__m_getString_0((this))

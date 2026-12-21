@@ -99,6 +99,10 @@ FUNCTION MyRandomFactory__m_getNextInt_1__pI&& (this AS _INTEGER64, p_range AS _
     DIM l_div AS _INTEGER64
     l_range = p_range
         l_div = ji(((jidiv(Integer__sget_MAX_VALUE, (l_range))) + 1))
+        IF (jexc <> 0) THEN
+            MyRandomFactory__m_getNextInt_1__pI = 0
+            EXIT FUNCTION
+        END IF
         MyRandomFactory__m_getNextInt_1__pI = (jidiv(jm_nextInt_0(MyRandomFactory__uget_rand((this))), (l_div)))
         EXIT FUNCTION
     MyRandomFactory__m_getNextInt_1__pI = 0
@@ -148,6 +152,10 @@ FUNCTION MyRandomFactory__m_shuffleTotal_2__pAI__xintA_int&& (this AS _INTEGER64
     l_intArray = p_intArray
     l_shuffleTotal = p_shuffleTotal
         l_size = jr_alen((l_intArray))
+        IF (jexc <> 0) THEN
+            MyRandomFactory__m_shuffleTotal_2__pAI__xintA_int = 0
+            EXIT FUNCTION
+        END IF
         l_randomIndex = 0
         l_randomIndex2 = 0
         l_value = 0
@@ -218,6 +226,10 @@ FUNCTION MyRandomFactory__m_shuffle2Total_3__pAAI__xintA_intA_int&& (this AS _IN
     l_intArray2 = p_intArray2
     l_shuffleTotal = p_shuffleTotal
         l_size = jr_alen((l_intArray))
+        IF (jexc <> 0) THEN
+            MyRandomFactory__m_shuffle2Total_3__pAAI__xintA_intA_int = 0
+            EXIT FUNCTION
+        END IF
         l_randomIndex = 0
         l_randomIndex2 = 0
         l_value = 0
@@ -350,6 +362,10 @@ FUNCTION MyRandomFactory__s_main_1__pA&& (p_args AS _INTEGER64)
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_intArray))
+        IF (jexc <> 0) THEN
+            MyRandomFactory__s_main_1__pA = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = 0
             jfirst_N69761 = -1
@@ -458,8 +474,10 @@ FUNCTION MyRandomFactory__s_main_1__pA&& (p_args AS _INTEGER64)
                     IF (NOT (l_index2 < l_size)) THEN
                         EXIT DO
                     END IF
-                IF (jr_aget((l_intArray), (l_index2)) = l_index) THEN
+                IF ((jr_aget((l_intArray), (l_index2)) = l_index) _ANDALSO (jexc = 0)) THEN
                     l_found = 1
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 LOOP
             IF (jexc <> 0) THEN

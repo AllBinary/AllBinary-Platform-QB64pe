@@ -94,7 +94,7 @@ FUNCTION NoCacheWaypoint__m_getEndGeographicMapCellPosition_1__pO__xGeographicMa
     DIM l_endList AS _INTEGER64
     DIM l_endGeographicMapCellPosition AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N79739 AS _INTEGER64
+    DIM jfirst_N80102 AS _INTEGER64
     l_startGeographicMapCellPosition = p_startGeographicMapCellPosition
         l_endList = jm_getEndGeographicMapCellPositionList_0(NoCacheWaypoint__uget_ownerLayer((this)))
         IF (jexc <> 0) THEN
@@ -109,13 +109,13 @@ FUNCTION NoCacheWaypoint__m_getEndGeographicMapCellPosition_1__pO__xGeographicMa
         IF (l_startGeographicMapCellPosition = l_endGeographicMapCellPosition) THEN
             
                 l_index = ji((jm_size_0((l_endList)) - 1))
-                jfirst_N79739 = -1
+                jfirst_N80102 = -1
                 DO
-                    IF (NOT jfirst_N79739) THEN
+                    IF (NOT jfirst_N80102) THEN
                         l_index = ji((l_index - 1))
                     END IF
-                    jfirst_N79739 = 0
-                    IF (NOT (l_index >= 0)) THEN
+                    jfirst_N80102 = 0
+                    IF ((jexc <> 0) _ORELSE (NOT (l_index >= 0) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
                 l_endGeographicMapCellPosition = jm_get_1__hI((l_endList), (l_index))
@@ -158,8 +158,11 @@ FUNCTION NoCacheWaypoint__m_createPaths_1__pO__xGeographicMapCellPosition&& (thi
             EXIT FUNCTION
         END IF
         IF (l_startGeographicMapCellPosition = l_endGeographicMapCellPosition) THEN
-            IF (jm_shouldHandleStartSameAsEnd_0(NoCacheWaypoint__uget_ownerLayer((this))) <> 0) THEN
+            IF ((jm_shouldHandleStartSameAsEnd_0(NoCacheWaypoint__uget_ownerLayer((this))) <> 0) _ANDALSO (jexc = 0)) THEN
                 NoCacheWaypoint__m_createPaths_1__pO__xGeographicMapCellPosition = jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0)
+                EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                NoCacheWaypoint__m_createPaths_1__pO__xGeographicMapCellPosition = 0
                 EXIT FUNCTION
             ELSE
                 jdis = jthrow(Exception__new_1(jr_concat(jr_str("Start should not be End: "), jr_strOf((l_endGeographicMapCellPosition)))))
@@ -216,12 +219,15 @@ FUNCTION NoCacheWaypoint__m_createPaths_1__pO__xGeographicMapCellPosition&& (thi
             NoCacheWaypoint__m_createPaths_1__pO__xGeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
-        IF (jm_size_0((l_list)) < 1) THEN
+        IF ((jm_size_0((l_list)) < 1) _ANDALSO (jexc = 0)) THEN
             jdis = jthrow(Exception__new_1(jr_str("Path may have been cleared by clearing caching")))
             IF (jexc <> 0) THEN
                 NoCacheWaypoint__m_createPaths_1__pO__xGeographicMapCellPosition = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            NoCacheWaypoint__m_createPaths_1__pO__xGeographicMapCellPosition = 0
+            EXIT FUNCTION
         END IF
         NoCacheWaypoint__m_createPaths_1__pO__xGeographicMapCellPosition = l_list
         EXIT FUNCTION
@@ -260,7 +266,10 @@ FUNCTION NoCacheWaypoint__m_visit_1__pO__xPathFindingLayerInterface&& (this AS _
     DIM l_unitWaypointBehavior AS _INTEGER64
     DIM l_rtsLayer AS _INTEGER64
     l_unitLayer = p_unitLayer
-        IF (jr_aget(jm_getGroupInterface_0((l_unitLayer)), 0) <> jr_aget(jm_getGroupInterface_0(NoCacheWaypoint__uget_ownerLayer((this))), 0)) THEN
+        IF ((jr_aget(jm_getGroupInterface_0((l_unitLayer)), 0) <> jr_aget(jm_getGroupInterface_0(NoCacheWaypoint__uget_ownerLayer((this))), 0)) _ANDALSO (jexc = 0)) THEN
+            NoCacheWaypoint__m_visit_1__pO__xPathFindingLayerInterface = 0
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
             NoCacheWaypoint__m_visit_1__pO__xPathFindingLayerInterface = 0
             EXIT FUNCTION
         END IF
@@ -275,16 +284,18 @@ FUNCTION NoCacheWaypoint__m_visit_1__pO__xPathFindingLayerInterface&& (this AS _
                 NoCacheWaypoint__m_visit_1__pO__xPathFindingLayerInterface = 0
                 EXIT FUNCTION
             END IF
-            DO WHILE (jm_size_0(jm_getConnectedWaypointList_0((this))) > 0)
+            DO WHILE ((jm_size_0(jm_getConnectedWaypointList_0((this))) > 0) _ANDALSO (jexc = 0))
                 l_rtsLayer = jm_get_1__hI(jm_getConnectedWaypointList_0((this)), 0)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_isDestroyed_0((l_rtsLayer)) <> 0) THEN
+                IF ((jm_isDestroyed_0((l_rtsLayer)) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_remove_1__hO__xCollidableDestroyableDamageableLayer(jm_getConnectedWaypointList_0((this)), (l_rtsLayer))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 ELSE
                     jdis = jm_handleCost_1__hO((l_unitLayer), NoCacheWaypoint__uget_ownerLayer((this)))
                     IF (jexc <> 0) THEN

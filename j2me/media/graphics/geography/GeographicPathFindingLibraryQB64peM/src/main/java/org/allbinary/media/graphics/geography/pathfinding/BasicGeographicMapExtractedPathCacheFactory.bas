@@ -94,8 +94,11 @@ FUNCTION BasicGeographicMapExtractedPathCacheFactory__m_init_2__pII&& (this AS _
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicGeographicMapExtractedPathCacheFactory__m_getPath_0&& (this AS _INTEGER64)
-        IF (jm_size_0(BasicGeographicMapExtractedPathCacheFactory__uget_list((this))) > 0) THEN
+        IF ((jm_size_0(BasicGeographicMapExtractedPathCacheFactory__uget_list((this))) > 0) _ANDALSO (jexc = 0)) THEN
             BasicGeographicMapExtractedPathCacheFactory__m_getPath_0 = jm_removeAt_1__hI(BasicGeographicMapExtractedPathCacheFactory__uget_list((this)), 0)
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            BasicGeographicMapExtractedPathCacheFactory__m_getPath_0 = 0
             EXIT FUNCTION
         ELSE
             BasicGeographicMapExtractedPathCacheFactory__m_getPath_0 = BasicArrayListS__new_1(BasicGeographicMapExtractedPathCacheFactory__uget_maxPaths((this)))

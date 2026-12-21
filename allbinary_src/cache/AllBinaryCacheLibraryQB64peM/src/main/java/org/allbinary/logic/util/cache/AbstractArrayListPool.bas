@@ -110,7 +110,7 @@ FUNCTION AbstractArrayListPool__m_addArray_1__pA__xCacheableInterfaceA&& (this A
                     l_index = ji((l_index + 1))
                 END IF
                 jfirst_N67341 = 0
-                IF (NOT (l_index < jr_alen((l_cacheableInterfaces)))) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_cacheableInterfaces))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jm_add_1__hO(AbstractArrayListPool__uget_buffers((this)), jr_aget((l_cacheableInterfaces), (l_index)))

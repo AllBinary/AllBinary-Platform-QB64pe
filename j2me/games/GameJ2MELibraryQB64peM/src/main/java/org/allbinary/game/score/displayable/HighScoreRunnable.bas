@@ -82,9 +82,15 @@ FUNCTION HighScoreRunnable__m_run_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             IF (jnot((l_isHTML)) <> 0) THEN
-                DO WHILE (jnot(jgetf_hasPainted((l_highScoresCanvas))) <> 0)
+                DO WHILE ((jnot(jgetf_hasPainted((l_highScoresCanvas))) <> 0) _ANDALSO (jexc = 0))
                 LOOP
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
                 jdis = jsetf_hasPainted((l_highScoresCanvas), 0)
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
             END IF
             l_stringMaker = StringMaker__new_0
             IF (jexc <> 0) THEN
@@ -107,8 +113,11 @@ FUNCTION HighScoreRunnable__m_run_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             IF (jnot((l_isHTML)) <> 0) THEN
-                DO WHILE (jnot(jgetf_hasPainted((l_highScoresCanvas))) <> 0)
+                DO WHILE ((jnot(jgetf_hasPainted((l_highScoresCanvas))) <> 0) _ANDALSO (jexc = 0))
                 LOOP
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
             END IF
             jdis = jm_delete_2__hII((l_stringMaker), 0, jm_length_0((l_stringMaker)))
             IF (jexc <> 0) THEN

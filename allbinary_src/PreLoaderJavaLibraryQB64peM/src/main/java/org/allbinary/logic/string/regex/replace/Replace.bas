@@ -171,7 +171,7 @@ FUNCTION Replace__m_upTo_2__pSI&& (this AS _INTEGER64, p_replace AS _INTEGER64, 
     DIM l_keyArray AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index2 AS _INTEGER64
-    DIM jfirst_N70822 AS _INTEGER64
+    DIM jfirst_N70978 AS _INTEGER64
     DIM l_foundTotal AS _INTEGER64
     DIM l_index AS _INTEGER64
     DIM l_nextKey AS _INTEGER64
@@ -196,14 +196,18 @@ FUNCTION Replace__m_upTo_2__pSI&& (this AS _INTEGER64, p_replace AS _INTEGER64, 
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_keyArray))
+        IF (jexc <> 0) THEN
+            Replace__m_upTo_2__pSI = 0
+            EXIT FUNCTION
+        END IF
         
             l_index2 = 0
-            jfirst_N70822 = -1
+            jfirst_N70978 = -1
             DO
-                IF (NOT jfirst_N70822) THEN
+                IF (NOT jfirst_N70978) THEN
                     l_index2 = ji((l_index2 + 1))
                 END IF
-                jfirst_N70822 = 0
+                jfirst_N70978 = 0
                 IF (NOT (l_index2 < l_size)) THEN
                     EXIT DO
                 END IF
@@ -221,7 +225,7 @@ FUNCTION Replace__m_upTo_2__pSI&& (this AS _INTEGER64, p_replace AS _INTEGER64, 
             l_end = 0
             l_nextSecondKey = 0
             l_begin2 = 0
-            DO WHILE (l_index < jm_length_0((l_replace)))
+            DO WHILE ((l_index < jm_length_0((l_replace))) _ANDALSO (jexc = 0))
                 l_begin = jm_indexOf_2__hSI((l_replace), jr_aget((l_keys), 0), (l_index))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -266,7 +270,7 @@ FUNCTION Replace__m_upTo_2__pSI&& (this AS _INTEGER64, p_replace AS _INTEGER64, 
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    IF (jr_alen((l_keys)) > 1) THEN
+                    IF ((jr_alen((l_keys)) > 1) _ANDALSO (jexc = 0)) THEN
                         l_nextSecondKey = jr_aget((l_keys), 1)
                         IF (jexc <> 0) THEN
                             EXIT DO
@@ -305,6 +309,8 @@ FUNCTION Replace__m_upTo_2__pSI&& (this AS _INTEGER64, p_replace AS _INTEGER64, 
                                 EXIT DO
                             END IF
                         END IF
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     END IF
                     l_totalNumberOfReplaces = ji((l_totalNumberOfReplaces + 1))
                     IF ((l_total <> Integer__sget_MIN_VALUE) _ANDALSO (l_totalNumberOfReplaces >= l_total)) THEN
@@ -323,12 +329,15 @@ FUNCTION Replace__m_upTo_2__pSI&& (this AS _INTEGER64, p_replace AS _INTEGER64, 
             EXIT FUNCTION
         END IF
         IF (l_totalNumberOfReplaces > 0) THEN
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_REPLACE(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_REPLACE(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(Replace__uget_logUtil((this)), jr_concat(jr_str("Total Number Of Replaces: "), jr_strOfLong((l_totalNumberOfReplaces))), (this), Replace__uget_ALL((this)))
                 IF (jexc <> 0) THEN
                     Replace__m_upTo_2__pSI = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                Replace__m_upTo_2__pSI = 0
+                EXIT FUNCTION
             END IF
         END IF
         Replace__m_upTo_2__pSI = l_replace
@@ -345,7 +354,7 @@ FUNCTION Replace__m_line_1__pS&& (this AS _INTEGER64, p_replace AS _INTEGER64)
     DIM l_keyArray AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index2 AS _INTEGER64
-    DIM jfirst_N72830 AS _INTEGER64
+    DIM jfirst_N72986 AS _INTEGER64
     DIM l_index AS _INTEGER64
     DIM l_begin AS _INTEGER64
     DIM l_end AS _INTEGER64
@@ -364,14 +373,18 @@ FUNCTION Replace__m_line_1__pS&& (this AS _INTEGER64, p_replace AS _INTEGER64)
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_keyArray))
+        IF (jexc <> 0) THEN
+            Replace__m_line_1__pS = 0
+            EXIT FUNCTION
+        END IF
         
             l_index2 = 0
-            jfirst_N72830 = -1
+            jfirst_N72986 = -1
             DO
-                IF (NOT jfirst_N72830) THEN
+                IF (NOT jfirst_N72986) THEN
                     l_index2 = ji((l_index2 + 1))
                 END IF
-                jfirst_N72830 = 0
+                jfirst_N72986 = 0
                 IF (NOT (l_index2 < l_size)) THEN
                     EXIT DO
                 END IF
@@ -384,7 +397,7 @@ FUNCTION Replace__m_line_1__pS&& (this AS _INTEGER64, p_replace AS _INTEGER64)
                 EXIT DO
             END IF
             l_index = 0
-            DO WHILE (l_index < jm_length_0((l_replace)))
+            DO WHILE ((l_index < jm_length_0((l_replace))) _ANDALSO (jexc = 0))
                 jdis = jm_delete_2__hII((l_newStringBuffer), 0, jm_length_0((l_newStringBuffer)))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -433,12 +446,15 @@ FUNCTION Replace__m_line_1__pS&& (this AS _INTEGER64, p_replace AS _INTEGER64)
             Replace__m_line_1__pS = 0
             EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_REPLACE(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_REPLACE(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(Replace__uget_logUtil((this)), jr_concat(jr_str("Total Number Of Replaces: "), jr_strOfLong((l_totalNumberOfReplaces))), (this), Replace__uget_ALL((this)))
             IF (jexc <> 0) THEN
                 Replace__m_line_1__pS = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            Replace__m_line_1__pS = 0
+            EXIT FUNCTION
         END IF
         Replace__m_line_1__pS = l_replace
         EXIT FUNCTION
@@ -481,7 +497,7 @@ FUNCTION Replace__s_main_1__pA&& (p_args AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_testString = jm_all_1__hS((l_replace), (l_testString))
+            jdis = jasg(l_testString, jm_all_1__hS((l_replace), (l_testString)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -493,7 +509,7 @@ FUNCTION Replace__s_main_1__pA&& (p_args AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_testString = jm_all_1__hS((l_replaceCat), (l_testString))
+            jdis = jasg(l_testString, jm_all_1__hS((l_replaceCat), (l_testString)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

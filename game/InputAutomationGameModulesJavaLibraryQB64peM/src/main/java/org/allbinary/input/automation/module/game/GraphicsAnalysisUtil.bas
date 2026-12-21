@@ -89,7 +89,7 @@ FUNCTION GraphicsAnalysisUtil__s_getNominator_4__pOOOO&& (p_bufferedImage AS _IN
                     l_index = ji((l_index - 1))
                 END IF
                 jfirst_N67176 = 0
-                IF (NOT (l_index > jm_intValue_0((l_min_x)))) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index > jm_intValue_0((l_min_x))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_colorInteger = Integer__s_valueOf_1__hU(jm_getRGB_2__hII((l_bufferedImage), (l_index), jm_intValue_0((l_y))))
@@ -108,7 +108,9 @@ FUNCTION GraphicsAnalysisUtil__s_getNominator_4__pOOOO&& (p_bufferedImage AS _IN
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (((jm_getRed_0((l_color)) < GraphicsAnalysisUtil__sget_MAX) _ANDALSO (jm_getGreen_0((l_color)) < GraphicsAnalysisUtil__sget_MAX)) _ANDALSO (jm_getBlue_0((l_color)) < GraphicsAnalysisUtil__sget_MAX)) THEN
+            IF ((((jm_getRed_0((l_color)) < GraphicsAnalysisUtil__sget_MAX) _ANDALSO (jm_getGreen_0((l_color)) < GraphicsAnalysisUtil__sget_MAX)) _ANDALSO (jm_getBlue_0((l_color)) < GraphicsAnalysisUtil__sget_MAX)) _ANDALSO (jexc = 0)) THEN
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 GraphicsAnalysisUtil__s_getNominator_4__pOOOO = jl2d(ji((l_index - jm_intValue_0((l_min_x)))))
                 EXIT FUNCTION

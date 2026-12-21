@@ -93,7 +93,7 @@ FUNCTION NumberOnOwnGroupSequenceAIFactory__m_getInstance_4__pOAOO__xABHashtable
                     l_index = ji((l_index + 1))
                 END IF
                 jfirst_N71284 = 0
-                IF (NOT (l_index < jr_alen((l_integerArray)))) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_integerArray))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_integerCanBeNull = jm_get_1__hO__xAny((l_hashtable), jr_aget((l_integerArray), (l_index)))
@@ -152,19 +152,25 @@ FUNCTION NumberOnOwnGroupSequenceAIFactory__m_getInstance_4__pOAOO__xABHashtable
             NumberOnOwnGroupSequenceAIFactory__m_getInstance_4__pOAOO__xABHashtable_ArtificialIntelligenceInterfaceA_AllBinaryLayer_GameInput = 0
             EXIT FUNCTION
         END IF
-        IF (ji((jr_alen((l_artificialIntelligenceInterface)) - 1)) > jm_size_0((l_list))) THEN
+        IF ((ji((jr_alen((l_artificialIntelligenceInterface)) - 1)) > jm_size_0((l_list))) _ANDALSO (jexc = 0)) THEN
             jdis = jthrow(Exception__new_1(jr_str("Not enough AI properties.")))
             IF (jexc <> 0) THEN
                 NumberOnOwnGroupSequenceAIFactory__m_getInstance_4__pOAOO__xABHashtable_ArtificialIntelligenceInterfaceA_AllBinaryLayer_GameInput = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            NumberOnOwnGroupSequenceAIFactory__m_getInstance_4__pOAOO__xABHashtable_ArtificialIntelligenceInterfaceA_AllBinaryLayer_GameInput = 0
+            EXIT FUNCTION
         END IF
-        IF (ji((jr_alen((l_artificialIntelligenceInterface)) - 1)) < jm_size_0((l_list))) THEN
+        IF ((ji((jr_alen((l_artificialIntelligenceInterface)) - 1)) < jm_size_0((l_list))) _ANDALSO (jexc = 0)) THEN
             jdis = jthrow(Exception__new_1(jr_str("Too Many AI properties.")))
             IF (jexc <> 0) THEN
                 NumberOnOwnGroupSequenceAIFactory__m_getInstance_4__pOAOO__xABHashtable_ArtificialIntelligenceInterfaceA_AllBinaryLayer_GameInput = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            NumberOnOwnGroupSequenceAIFactory__m_getInstance_4__pOAOO__xABHashtable_ArtificialIntelligenceInterfaceA_AllBinaryLayer_GameInput = 0
+            EXIT FUNCTION
         END IF
         l_numberOnSameTeam = jr_newArray(jm_size_0((l_list)))
         IF (jexc <> 0) THEN
@@ -179,7 +185,7 @@ FUNCTION NumberOnOwnGroupSequenceAIFactory__m_getInstance_4__pOAOO__xABHashtable
                     l_index = ji((l_index + 1))
                 END IF
                 jfirst_N72048 = 0
-                IF (NOT (l_index < jr_alen((l_numberOnSameTeam)))) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_numberOnSameTeam))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jr_aset((l_numberOnSameTeam), (l_index), jr_aget(jgetf_objectArray((l_list)), (l_index)))

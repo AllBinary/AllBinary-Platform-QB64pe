@@ -94,17 +94,21 @@ FUNCTION LinuxOperatingSystemFactory__m_getOperatingSystemInstance_0&& (this AS 
                 EXIT DO
             END IF
             l_operatingSystemInterface = 0
-            IF (jm_compareTo_1__hS((l_osName), jgetf_LINUX((l_operatingSystems))) = 0) THEN
-                l_operatingSystemInterface = LinuxOS__new_0
+            IF ((jm_compareTo_1__hS((l_osName), jgetf_LINUX((l_operatingSystems))) = 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jasg(l_operatingSystemInterface, LinuxOS__new_0)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
-                IF (jm_isUnknownSpecificOSAllowed_0((l_operatingSystems)) <> 0) THEN
-                    l_operatingSystemInterface = LinuxOS__new_0
+                IF ((jm_isUnknownSpecificOSAllowed_0((l_operatingSystems)) <> 0) _ANDALSO (jexc = 0)) THEN
+                    jdis = jasg(l_operatingSystemInterface, LinuxOS__new_0)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 ELSE
                     jdis = jthrow(Exception__new_1(jr_concat(jr_str("Specific Linux OS Not Supported: "), (l_osName))))
                     IF (jexc <> 0) THEN
@@ -119,7 +123,7 @@ FUNCTION LinuxOperatingSystemFactory__m_getOperatingSystemInstance_0&& (this AS 
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_commonStrings = CommonStrings__s_getInstance_0
                 IF (jexc <> 0) THEN
                     LinuxOperatingSystemFactory__m_getOperatingSystemInstance_0 = 0
@@ -130,6 +134,9 @@ FUNCTION LinuxOperatingSystemFactory__m_getOperatingSystemInstance_0&& (this AS 
                     LinuxOperatingSystemFactory__m_getOperatingSystemInstance_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                LinuxOperatingSystemFactory__m_getOperatingSystemInstance_0 = 0
+                EXIT FUNCTION
             END IF
             LinuxOperatingSystemFactory__m_getOperatingSystemInstance_0 = NoOperatingSystem__sget_NO_OPERATING_SYSTEM
             EXIT FUNCTION

@@ -48,12 +48,15 @@ FUNCTION WorkflowProperties__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = WorkflowProperties__initFields((this))
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(WorkflowProperties__uget_logUtil((this)), jr_str("Start/Tag"), (this), jgetf_CONSTRUCTOR(WorkflowProperties__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
                 WorkflowProperties__init_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            WorkflowProperties__init_0 = 0
+            EXIT FUNCTION
         END IF
         jdis = WorkflowProperties__uset_propertiesHashMap((this), jm_createHashMap_0(StdUtil__s_getInstance_0))
         IF (jexc <> 0) THEN
@@ -82,12 +85,15 @@ FUNCTION WorkflowProperties__m_getPropertiesHashMap_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION WorkflowProperties__m_doEndTag_0&& (this AS _INTEGER64)
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(WorkflowProperties__uget_logUtil((this)), jr_str("Tag Ended"), (this), jr_str("doEndTag"))
             IF (jexc <> 0) THEN
                 WorkflowProperties__m_doEndTag_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            WorkflowProperties__m_doEndTag_0 = 0
+            EXIT FUNCTION
         END IF
         jdis = WorkflowProperties__uset_propertiesHashMap((this), jm_createHashMap_0(StdUtil__s_getInstance_0))
         IF (jexc <> 0) THEN

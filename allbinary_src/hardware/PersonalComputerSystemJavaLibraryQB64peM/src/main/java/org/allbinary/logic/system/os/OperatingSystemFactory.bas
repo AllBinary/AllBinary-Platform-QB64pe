@@ -128,39 +128,51 @@ FUNCTION OperatingSystemFactory__m_getOperatingSystemInstance_0&& (this AS _INTE
                     EXIT DO
                 END IF
                 jdis = OperatingSystemFactory__uset_hasDetected((this), 1)
-                IF (jm_indexOf_1__hS((l_osName), jgetf_LINUX((l_operatingSystems))) >= 0) THEN
-                    IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                IF ((jm_indexOf_1__hS((l_osName), jgetf_LINUX((l_operatingSystems))) >= 0) _ANDALSO (jexc = 0)) THEN
+                    IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                         jdis = jm_putF_3__hSOS(OperatingSystemFactory__uget_logUtil((this)), jr_str("Found a Linux OS"), (this), jgetf_GET_INSTANCE(OperatingSystemFactory__uget_commonStrings((this))))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     END IF
                     jdis = OperatingSystemFactory__uset_genericOperatingSystem((this), jm_getOperatingSystemInstance_0(LinuxOperatingSystemFactory__s_getInstance_0))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                ELSEIF (jm_indexOf_1__hS((l_osName), jgetf_WINDOWS((l_operatingSystems))) >= 0) THEN
-                    IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jm_indexOf_1__hS((l_osName), jgetf_WINDOWS((l_operatingSystems))) >= 0) _ANDALSO (jexc = 0)) THEN
+                    IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                         jdis = jm_putF_3__hSOS(OperatingSystemFactory__uget_logUtil((this)), jr_str("Found a Windows OS"), (this), jgetf_GET_INSTANCE(OperatingSystemFactory__uget_commonStrings((this))))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     END IF
                     jdis = OperatingSystemFactory__uset_genericOperatingSystem((this), jm_getOperatingSystemInstance_0(WindowsOperatingSystemFactory__s_getInstance_0))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                ELSEIF (jm_indexOf_1__hS((l_osName), jgetf_SOLARIS((l_operatingSystems))) >= 0) THEN
-                    IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jm_indexOf_1__hS((l_osName), jgetf_SOLARIS((l_operatingSystems))) >= 0) _ANDALSO (jexc = 0)) THEN
+                    IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                         jdis = jm_putF_3__hSOS(OperatingSystemFactory__uget_logUtil((this)), jr_str("Found a Solaris OS"), (this), jgetf_GET_INSTANCE(OperatingSystemFactory__uget_commonStrings((this))))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     END IF
                     jdis = OperatingSystemFactory__uset_genericOperatingSystem((this), jm_getOperatingSystemInstance_0(SolarisOperatingSystemFactory__s_getInstance_0))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 ELSE
                     jdis = jthrow(Exception__new_1(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("OS Not Supported: ")), (l_osName)))))
                     IF (jexc <> 0) THEN
@@ -187,12 +199,15 @@ FUNCTION OperatingSystemFactory__m_getOperatingSystemInstance_0&& (this AS _INTE
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(OperatingSystemFactory__uget_logUtil((this)), jgetf_EXCEPTION(OperatingSystemFactory__uget_commonStrings((this))), (this), jgetf_GET_INSTANCE(OperatingSystemFactory__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     OperatingSystemFactory__m_getOperatingSystemInstance_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                OperatingSystemFactory__m_getOperatingSystemInstance_0 = 0
+                EXIT FUNCTION
             END IF
             OperatingSystemFactory__m_getOperatingSystemInstance_0 = NoOperatingSystem__sget_NO_OPERATING_SYSTEM
             EXIT FUNCTION

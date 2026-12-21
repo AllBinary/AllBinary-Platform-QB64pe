@@ -132,7 +132,7 @@ FUNCTION ImageCopyUtil__m_createImageForRotation_1__pO__xImage&& (this AS _INTEG
     DIM l_originalImage AS _INTEGER64
     DIM l_image AS _INTEGER64
     l_originalImage = p_originalImage
-        IF (jm_isFeature_1__hU(ImageCopyUtil__uget_features((this)), jgetf_OPENGL(ImageCopyUtil__uget_openGLFeatureFactory((this)))) <> 0) THEN
+        IF ((jm_isFeature_1__hU(ImageCopyUtil__uget_features((this)), jgetf_OPENGL(ImageCopyUtil__uget_openGLFeatureFactory((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_image = l_originalImage
             l_image = SwtOpenGLESImageBridge__s_addImage_2__hOO(ImageCopyUtil__uget_openGLUtil((this)), (l_image))
             IF (jexc <> 0) THEN
@@ -140,6 +140,9 @@ FUNCTION ImageCopyUtil__m_createImageForRotation_1__pO__xImage&& (this AS _INTEG
                 EXIT FUNCTION
             END IF
             ImageCopyUtil__m_createImageForRotation_1__pO__xImage = l_image
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            ImageCopyUtil__m_createImageForRotation_1__pO__xImage = 0
             EXIT FUNCTION
         ELSE
             ImageCopyUtil__m_createImageForRotation_1__pO__xImage = jm_createImage_1__hO__xImage((this), (l_originalImage))
@@ -156,7 +159,7 @@ FUNCTION ImageCopyUtil__m_createImage_1__pO__xImage&& (this AS _INTEGER64, p_ori
     DIM l_originalMutableImage AS _INTEGER64
     DIM l_originalImmutableImage AS _INTEGER64
     l_originalImage = p_originalImage
-        IF (jnot(jm_isFeature_1__hU(ImageCopyUtil__uget_features((this)), jgetf_POST_IMAGE_LOADING_MODIFICATION(ImageCopyUtil__uget_gameFeatureFactory((this))))) <> 0) THEN
+        IF ((jnot(jm_isFeature_1__hU(ImageCopyUtil__uget_features((this)), jgetf_POST_IMAGE_LOADING_MODIFICATION(ImageCopyUtil__uget_gameFeatureFactory((this))))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(ImageCopyUtil__uget_logUtil((this)), ImageCopyUtil__uget_NO_COPY((this)), (this), jgetf_CONSTRUCTOR(ImageCopyUtil__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
                 ImageCopyUtil__m_createImage_1__pO__xImage = 0
@@ -164,10 +167,13 @@ FUNCTION ImageCopyUtil__m_createImage_1__pO__xImage&& (this AS _INTEGER64, p_ori
             END IF
             ImageCopyUtil__m_createImage_1__pO__xImage = l_originalImage
             EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            ImageCopyUtil__m_createImage_1__pO__xImage = 0
+            EXIT FUNCTION
         END IF
         l_originalImage2 = l_originalImage
-        IF (jm_isFeature_1__hU(ImageCopyUtil__uget_features((this)), jgetf_OPENGL(ImageCopyUtil__uget_openGLFeatureFactory((this)))) <> 0) THEN
-            IF (jm_getType_0((l_originalImage)) >= OpenGLESImage__sget_TYPE) THEN
+        IF ((jm_isFeature_1__hU(ImageCopyUtil__uget_features((this)), jgetf_OPENGL(ImageCopyUtil__uget_openGLFeatureFactory((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
+            IF ((jm_getType_0((l_originalImage)) >= OpenGLESImage__sget_TYPE) _ANDALSO (jexc = 0)) THEN
                 l_openGLESImage = SwtOpenGLESImageBridge__s_getOpenGLESImage_1__hO__xImage((l_originalImage))
                 IF (jexc <> 0) THEN
                     ImageCopyUtil__m_createImage_1__pO__xImage = 0
@@ -178,19 +184,28 @@ FUNCTION ImageCopyUtil__m_createImage_1__pO__xImage&& (this AS _INTEGER64, p_ori
                     ImageCopyUtil__m_createImage_1__pO__xImage = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                ImageCopyUtil__m_createImage_1__pO__xImage = 0
+                EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ImageCopyUtil__m_createImage_1__pO__xImage = 0
+            EXIT FUNCTION
         END IF
         l_image = 0
-        IF (jm_isMutable_0((l_originalImage2)) <> 0) THEN
+        IF ((jm_isMutable_0((l_originalImage2)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_originalMutableImage = l_originalImage2
-            l_image = SwtMutableImage__new_1(SwtDeviceComponent__s_createImage_1__hU(jm_getImageData_0(jgetf_image((l_originalMutableImage)))))
+            l_image = SwtMutableImage__new_b_1(SwtDeviceComponent__s_createImage_1__hU(jm_getImageData_0(jgetf_image((l_originalMutableImage)))))
             IF (jexc <> 0) THEN
                 ImageCopyUtil__m_createImage_1__pO__xImage = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ImageCopyUtil__m_createImage_1__pO__xImage = 0
+            EXIT FUNCTION
         ELSE
             l_originalImmutableImage = l_originalImage2
-            l_image = SwtMutableImage__new_1(SwtDeviceComponent__s_createImage_1__hU(jm_getImageData_0(jgetf_image((l_originalImmutableImage)))))
+            l_image = SwtMutableImage__new_b_1(SwtDeviceComponent__s_createImage_1__hU(jm_getImageData_0(jgetf_image((l_originalImmutableImage)))))
             IF (jexc <> 0) THEN
                 ImageCopyUtil__m_createImage_1__pO__xImage = 0
                 EXIT FUNCTION
@@ -223,7 +238,7 @@ FUNCTION ImageCopyUtil__m_createImageWH_4__pOIIZ__xImage_int_int_boolean&& (this
     l_height = p_height
     l_mutable = p_mutable
         l_originalImage2 = l_originalImage
-        IF (jnot(jm_isFeature_1__hU(ImageCopyUtil__uget_features((this)), jgetf_POST_IMAGE_LOADING_MODIFICATION(ImageCopyUtil__uget_gameFeatureFactory((this))))) <> 0) THEN
+        IF ((jnot(jm_isFeature_1__hU(ImageCopyUtil__uget_features((this)), jgetf_POST_IMAGE_LOADING_MODIFICATION(ImageCopyUtil__uget_gameFeatureFactory((this))))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(ImageCopyUtil__uget_logUtil((this)), ImageCopyUtil__uget_NO_COPY((this)), (this), jgetf_CONSTRUCTOR(ImageCopyUtil__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
                 ImageCopyUtil__m_createImageWH_4__pOIIZ__xImage_int_int_boolean = 0
@@ -231,13 +246,19 @@ FUNCTION ImageCopyUtil__m_createImageWH_4__pOIIZ__xImage_int_int_boolean&& (this
             END IF
             ImageCopyUtil__m_createImageWH_4__pOIIZ__xImage_int_int_boolean = l_originalImage
             EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            ImageCopyUtil__m_createImageWH_4__pOIIZ__xImage_int_int_boolean = 0
+            EXIT FUNCTION
         END IF
-        IF (jm_isFeature_1__hU(ImageCopyUtil__uget_features((this)), jgetf_OPENGL(ImageCopyUtil__uget_openGLFeatureFactory((this)))) <> 0) THEN
-            IF (SwtOpenGLESImageBridge__s_isCustomScaling_2__hOO(ImageCopyUtil__uget_openGLESImageExclusionUtil((this)), (l_originalImage)) <> 0) THEN
+        IF ((jm_isFeature_1__hU(ImageCopyUtil__uget_features((this)), jgetf_OPENGL(ImageCopyUtil__uget_openGLFeatureFactory((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
+            IF ((SwtOpenGLESImageBridge__s_isCustomScaling_2__hOO(ImageCopyUtil__uget_openGLESImageExclusionUtil((this)), (l_originalImage)) <> 0) _ANDALSO (jexc = 0)) THEN
                 ImageCopyUtil__m_createImageWH_4__pOIIZ__xImage_int_int_boolean = jm_createImage2_4__hOIIZ__xImage_int_int_boolean((this), (l_originalImage), (l_width), (l_height), (l_mutable))
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                ImageCopyUtil__m_createImageWH_4__pOIIZ__xImage_int_int_boolean = 0
+                EXIT FUNCTION
             END IF
-            IF (jm_getType_0((l_originalImage)) >= OpenGLESImage__sget_TYPE) THEN
+            IF ((jm_getType_0((l_originalImage)) >= OpenGLESImage__sget_TYPE) _ANDALSO (jexc = 0)) THEN
                 l_openGLESImage = SwtOpenGLESImageBridge__s_getOpenGLESImage_1__hO__xImage((l_originalImage))
                 IF (jexc <> 0) THEN
                     ImageCopyUtil__m_createImageWH_4__pOIIZ__xImage_int_int_boolean = 0
@@ -248,12 +269,18 @@ FUNCTION ImageCopyUtil__m_createImageWH_4__pOIIZ__xImage_int_int_boolean&& (this
                     ImageCopyUtil__m_createImageWH_4__pOIIZ__xImage_int_int_boolean = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                ImageCopyUtil__m_createImageWH_4__pOIIZ__xImage_int_int_boolean = 0
+                EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ImageCopyUtil__m_createImageWH_4__pOIIZ__xImage_int_int_boolean = 0
+            EXIT FUNCTION
         END IF
         l_image = 0
-        IF ((jm_isMutable_0((l_originalImage2)) <> 0) _ANDALSO (l_mutable <> 0)) THEN
+        IF (((jm_isMutable_0((l_originalImage2)) <> 0) _ANDALSO (l_mutable <> 0)) _ANDALSO (jexc = 0)) THEN
             l_originalMutableImage = l_originalImage2
-            IF (jm_getImage_0((l_originalMutableImage)) <> 0) THEN
+            IF ((jm_getImage_0((l_originalMutableImage)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_imageData2 = jm_getImageData_0(jgetf_image((l_originalMutableImage)))
                 IF (jexc <> 0) THEN
                     ImageCopyUtil__m_createImageWH_4__pOIIZ__xImage_int_int_boolean = 0
@@ -264,11 +291,14 @@ FUNCTION ImageCopyUtil__m_createImageWH_4__pOIIZ__xImage_int_int_boolean&& (this
                     ImageCopyUtil__m_createImageWH_4__pOIIZ__xImage_int_int_boolean = 0
                     EXIT FUNCTION
                 END IF
-                l_image = SwtMutableImage__new_1(SwtDeviceComponent__s_createImage_1__hO__xImageData((l_imageData)))
+                l_image = SwtMutableImage__new_b_1(SwtDeviceComponent__s_createImage_1__hO__xImageData((l_imageData)))
                 IF (jexc <> 0) THEN
                     ImageCopyUtil__m_createImageWH_4__pOIIZ__xImage_int_int_boolean = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                ImageCopyUtil__m_createImageWH_4__pOIIZ__xImage_int_int_boolean = 0
+                EXIT FUNCTION
             ELSE
                 l_image = SwtMutableImage__new_2(jm_getName_0((l_originalMutableImage)), PostLoadSwtMutableImageProcessor__new_1((l_originalMutableImage)))
                 IF (jexc <> 0) THEN
@@ -276,9 +306,12 @@ FUNCTION ImageCopyUtil__m_createImageWH_4__pOIIZ__xImage_int_int_boolean&& (this
                     EXIT FUNCTION
                 END IF
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ImageCopyUtil__m_createImageWH_4__pOIIZ__xImage_int_int_boolean = 0
+            EXIT FUNCTION
         ELSE
             l_originalImmutableImage = l_originalImage2
-            IF (jm_getImage_0((l_originalImmutableImage)) <> 0) THEN
+            IF ((jm_getImage_0((l_originalImmutableImage)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_imageData2 = jm_getImageData_0(jgetf_image((l_originalImmutableImage)))
                 IF (jexc <> 0) THEN
                     ImageCopyUtil__m_createImageWH_4__pOIIZ__xImage_int_int_boolean = 0
@@ -290,7 +323,7 @@ FUNCTION ImageCopyUtil__m_createImageWH_4__pOIIZ__xImage_int_int_boolean&& (this
                         ImageCopyUtil__m_createImageWH_4__pOIIZ__xImage_int_int_boolean = 0
                         EXIT FUNCTION
                     END IF
-                    l_image = SwtImmutableImage__new_2(jm_getName_0((l_originalImage)), SwtDeviceComponent__s_createImage_1__hO__xImageData((l_imageData)))
+                    l_image = SwtImmutableImage__new_b_2(jm_getName_0((l_originalImage)), SwtDeviceComponent__s_createImage_1__hO__xImageData((l_imageData)))
                     IF (jexc <> 0) THEN
                         ImageCopyUtil__m_createImageWH_4__pOIIZ__xImage_int_int_boolean = 0
                         EXIT FUNCTION
@@ -307,6 +340,9 @@ FUNCTION ImageCopyUtil__m_createImageWH_4__pOIIZ__xImage_int_int_boolean&& (this
                         EXIT FUNCTION
                     END IF
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                ImageCopyUtil__m_createImageWH_4__pOIIZ__xImage_int_int_boolean = 0
+                EXIT FUNCTION
             ELSE
                 l_image = SwtImmutableImage__new_2(jm_getName_0((l_originalImmutableImage)), PostLoadSwtImmutableImageProcessor__new_1((l_originalImmutableImage)))
                 IF (jexc <> 0) THEN
@@ -347,7 +383,7 @@ FUNCTION ImageCopyUtil__m_createImage2_4__pOIIZ__xImage_int_int_boolean&& (this 
     l_height = p_height
     l_mutable = p_mutable
         l_originalImage2 = l_originalImage
-        IF (jnot(jm_isFeature_1__hU(ImageCopyUtil__uget_features((this)), jgetf_POST_IMAGE_LOADING_MODIFICATION(ImageCopyUtil__uget_gameFeatureFactory((this))))) <> 0) THEN
+        IF ((jnot(jm_isFeature_1__hU(ImageCopyUtil__uget_features((this)), jgetf_POST_IMAGE_LOADING_MODIFICATION(ImageCopyUtil__uget_gameFeatureFactory((this))))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(ImageCopyUtil__uget_logUtil((this)), ImageCopyUtil__uget_NO_COPY((this)), (this), jgetf_CONSTRUCTOR(ImageCopyUtil__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
                 ImageCopyUtil__m_createImage2_4__pOIIZ__xImage_int_int_boolean = 0
@@ -355,21 +391,28 @@ FUNCTION ImageCopyUtil__m_createImage2_4__pOIIZ__xImage_int_int_boolean&& (this 
             END IF
             ImageCopyUtil__m_createImage2_4__pOIIZ__xImage_int_int_boolean = l_originalImage
             EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            ImageCopyUtil__m_createImage2_4__pOIIZ__xImage_int_int_boolean = 0
+            EXIT FUNCTION
         END IF
         l_image = 0
-        IF (jm_isFeature_1__hU(ImageCopyUtil__uget_features((this)), jgetf_OPENGL(ImageCopyUtil__uget_openGLFeatureFactory((this)))) <> 0) THEN
+        IF ((jm_isFeature_1__hU(ImageCopyUtil__uget_features((this)), jgetf_OPENGL(ImageCopyUtil__uget_openGLFeatureFactory((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_displayInfoSingleton = DisplayInfoSingleton__s_getInstance_0
             IF (jexc <> 0) THEN
                 ImageCopyUtil__m_createImage2_4__pOIIZ__xImage_int_int_boolean = 0
                 EXIT FUNCTION
             END IF
-            IF (jm_getType_0((l_originalImage)) >= OpenGLESImage__sget_TYPE) THEN
+            IF ((jm_getType_0((l_originalImage)) >= OpenGLESImage__sget_TYPE) _ANDALSO (jexc = 0)) THEN
                 l_openGLESImage = SwtOpenGLESImageBridge__s_getOpenGLESImage_1__hO__xImage((l_originalImage))
                 IF (jexc <> 0) THEN
                     ImageCopyUtil__m_createImage2_4__pOIIZ__xImage_int_int_boolean = 0
                     EXIT FUNCTION
                 END IF
                 l_openGLESImageProperties = jgetf_openGLESImageProperties((l_openGLESImage))
+                IF (jexc <> 0) THEN
+                    ImageCopyUtil__m_createImage2_4__pOIIZ__xImage_int_int_boolean = 0
+                    EXIT FUNCTION
+                END IF
                 l_openGLWidth = jm_getWidth_0(jgetf_openGLBitmap((l_openGLESImage)))
                 IF (jexc <> 0) THEN
                     ImageCopyUtil__m_createImage2_4__pOIIZ__xImage_int_int_boolean = 0
@@ -380,48 +423,82 @@ FUNCTION ImageCopyUtil__m_createImage2_4__pOIIZ__xImage_int_int_boolean&& (this 
                     ImageCopyUtil__m_createImage2_4__pOIIZ__xImage_int_int_boolean = 0
                     EXIT FUNCTION
                 END IF
-                jdis = jsetf_scaleX2((l_openGLESImageProperties), (jd2f(jd((jf((jd2f(jl2d((l_width))))) / jf(jd2f(jl2d((l_openGLWidth)))))))))
-                jsetf_scaleX((l_openGLESImageProperties), jgetf_scaleX2((l_openGLESImageProperties)))
-                jdis = jsetf_scaleY2((l_openGLESImageProperties), (jd2f(jd((jf((jd2f(jl2d((l_height))))) / jf(jd2f(jl2d((l_openGLHeight)))))))))
-                jsetf_scaleY((l_openGLESImageProperties), jgetf_scaleY2((l_openGLESImageProperties)))
+                jdis = jsetf_scaleX((l_openGLESImageProperties), jsetf_scaleX2((l_openGLESImageProperties), (jd2f(jd((jf((jd2f(jl2d((l_width))))) / jf(jd2f(jl2d((l_openGLWidth))))))))))
+                IF (jexc <> 0) THEN
+                    ImageCopyUtil__m_createImage2_4__pOIIZ__xImage_int_int_boolean = 0
+                    EXIT FUNCTION
+                END IF
+                jdis = jsetf_scaleY((l_openGLESImageProperties), jsetf_scaleY2((l_openGLESImageProperties), (jd2f(jd((jf((jd2f(jl2d((l_height))))) / jf(jd2f(jl2d((l_openGLHeight))))))))))
+                IF (jexc <> 0) THEN
+                    ImageCopyUtil__m_createImage2_4__pOIIZ__xImage_int_int_boolean = 0
+                    EXIT FUNCTION
+                END IF
                 jdis = jsetf_scaleX((l_openGLESImageProperties), jd2f(jd((jf(jgetf_scaleX((l_openGLESImageProperties))) * jf(jd(0.75#))))))
+                IF (jexc <> 0) THEN
+                    ImageCopyUtil__m_createImage2_4__pOIIZ__xImage_int_int_boolean = 0
+                    EXIT FUNCTION
+                END IF
                 jdis = jsetf_scaleY((l_openGLESImageProperties), jd2f(jd((jf(jgetf_scaleY((l_openGLESImageProperties))) * jf(jd(0.75#))))))
-                IF (jirem(jm_getHeight_0((l_originalImage)), 2) <> 0) THEN
+                IF (jexc <> 0) THEN
+                    ImageCopyUtil__m_createImage2_4__pOIIZ__xImage_int_int_boolean = 0
+                    EXIT FUNCTION
+                END IF
+                IF ((jirem(jm_getHeight_0((l_originalImage)), 2) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jsetf_scaleX2((l_openGLESImageProperties), jd2f(jd((jf(jgetf_scaleX2((l_openGLESImageProperties))) + jf(jd2f(jd((jf(jd(1.0#)) / jf(jd2f(jl2d((l_openGLWidth))))))))))))
+                    IF (jexc <> 0) THEN
+                        ImageCopyUtil__m_createImage2_4__pOIIZ__xImage_int_int_boolean = 0
+                        EXIT FUNCTION
+                    END IF
                     jdis = jsetf_scaleY2((l_openGLESImageProperties), jd2f(jd((jf(jgetf_scaleY2((l_openGLESImageProperties))) + jf(jd2f(jd((jf(jd(1.0#)) / jf(jd2f(jl2d((l_openGLHeight))))))))))))
+                    IF (jexc <> 0) THEN
+                        ImageCopyUtil__m_createImage2_4__pOIIZ__xImage_int_int_boolean = 0
+                        EXIT FUNCTION
+                    END IF
+                ELSEIF (jexc <> 0) THEN
+                    ImageCopyUtil__m_createImage2_4__pOIIZ__xImage_int_int_boolean = 0
+                    EXIT FUNCTION
                 END IF
                 l_image = SwtOpenGLESImageBridge__s_asImage_1__hO__xOpenGLESImage((l_openGLESImage))
                 IF (jexc <> 0) THEN
                     ImageCopyUtil__m_createImage2_4__pOIIZ__xImage_int_int_boolean = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                ImageCopyUtil__m_createImage2_4__pOIIZ__xImage_int_int_boolean = 0
+                EXIT FUNCTION
             ELSE
                 l_image = l_originalImage
-                l_openGLESImage = SwtOpenGLESImageBridge__s_getOpenGLESImage_1__hU(SwtOpenGLESImageBridge__s_addImage_2__hOO(ImageCopyUtil__uget_openGLUtil((this)), (l_image)))
+                l_openGLESImage = SwtOpenGLESImageBridge__s_getOpenGLESImage_1__hU__xImage(SwtOpenGLESImageBridge__s_addImage_2__hOO(ImageCopyUtil__uget_openGLUtil((this)), (l_image)))
                 IF (jexc <> 0) THEN
                     ImageCopyUtil__m_createImage2_4__pOIIZ__xImage_int_int_boolean = 0
                     EXIT FUNCTION
                 END IF
                 l_openGLESImageProperties = jgetf_openGLESImageProperties((l_openGLESImage))
-                jdis = jsetf_scaleX2((l_openGLESImageProperties), (jd2f(jd((jf((jd2f(jl2d((l_width))))) / jf(jd2f(jl2d(jm_getWidth_0((l_openGLESImage))))))))))
-                jsetf_scaleX((l_openGLESImageProperties), jgetf_scaleX2((l_openGLESImageProperties)))
                 IF (jexc <> 0) THEN
                     ImageCopyUtil__m_createImage2_4__pOIIZ__xImage_int_int_boolean = 0
                     EXIT FUNCTION
                 END IF
-                jdis = jsetf_scaleY2((l_openGLESImageProperties), (jd2f(jd((jf((jd2f(jl2d((l_height))))) / jf(jd2f(jl2d(jm_getHeight_0((l_openGLESImage))))))))))
-                jsetf_scaleY((l_openGLESImageProperties), jgetf_scaleY2((l_openGLESImageProperties)))
+                jdis = jsetf_scaleX((l_openGLESImageProperties), jsetf_scaleX2((l_openGLESImageProperties), (jd2f(jd((jf((jd2f(jl2d((l_width))))) / jf(jd2f(jl2d(jm_getWidth_0((l_openGLESImage)))))))))))
                 IF (jexc <> 0) THEN
                     ImageCopyUtil__m_createImage2_4__pOIIZ__xImage_int_int_boolean = 0
                     EXIT FUNCTION
                 END IF
-                IF (jm_startsWith_1__hS(jm_getName_0((l_image)), ImageCopyUtil__uget_INFORMATION((this))) <> 0) THEN
+                jdis = jsetf_scaleY((l_openGLESImageProperties), jsetf_scaleY2((l_openGLESImageProperties), (jd2f(jd((jf((jd2f(jl2d((l_height))))) / jf(jd2f(jl2d(jm_getHeight_0((l_openGLESImage)))))))))))
+                IF (jexc <> 0) THEN
+                    ImageCopyUtil__m_createImage2_4__pOIIZ__xImage_int_int_boolean = 0
+                    EXIT FUNCTION
+                END IF
+                IF ((jm_startsWith_1__hS(jm_getName_0((l_image)), ImageCopyUtil__uget_INFORMATION((this))) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jsetf_openGLESImageTranslate((l_openGLESImage), OpenGLESDeviceImageTranslate__new_0)
                     IF (jexc <> 0) THEN
                         ImageCopyUtil__m_createImage2_4__pOIIZ__xImage_int_int_boolean = 0
                         EXIT FUNCTION
                     END IF
                     l_openGLESDeviceImageTranslate = jgetf_openGLESImageTranslate((l_openGLESImage))
+                    IF (jexc <> 0) THEN
+                        ImageCopyUtil__m_createImage2_4__pOIIZ__xImage_int_int_boolean = 0
+                        EXIT FUNCTION
+                    END IF
                     jdis = jsetf_translateX((l_openGLESDeviceImageTranslate), jd2f(jd((jf(jd2f(jd((jf(jd2f(jl2d(jm_getLastWidth_0((l_displayInfoSingleton))))) / jf(jd(1.4#)))))) / jf(jgetf_scaleX((l_openGLESImageProperties)))))))
                     IF (jexc <> 0) THEN
                         ImageCopyUtil__m_createImage2_4__pOIIZ__xImage_int_int_boolean = 0
@@ -433,27 +510,64 @@ FUNCTION ImageCopyUtil__m_createImage2_4__pOIIZ__xImage_int_int_boolean&& (this 
                         EXIT FUNCTION
                     END IF
                     jdis = jsetf_scaleX((l_openGLESImageProperties), jd2f(jd((jf(jgetf_scaleX((l_openGLESImageProperties))) * jf(jd(0.25#))))))
+                    IF (jexc <> 0) THEN
+                        ImageCopyUtil__m_createImage2_4__pOIIZ__xImage_int_int_boolean = 0
+                        EXIT FUNCTION
+                    END IF
                     jdis = jsetf_scaleY((l_openGLESImageProperties), jd2f(jd((jf(jgetf_scaleY((l_openGLESImageProperties))) * jf(jd(0.25#))))))
+                    IF (jexc <> 0) THEN
+                        ImageCopyUtil__m_createImage2_4__pOIIZ__xImage_int_int_boolean = 0
+                        EXIT FUNCTION
+                    END IF
+                ELSEIF (jexc <> 0) THEN
+                    ImageCopyUtil__m_createImage2_4__pOIIZ__xImage_int_int_boolean = 0
+                    EXIT FUNCTION
                 ELSE
                     jdis = jsetf_scaleX((l_openGLESImageProperties), jd2f(jd((jf(jgetf_scaleX((l_openGLESImageProperties))) * jf(jd(0.75#))))))
+                    IF (jexc <> 0) THEN
+                        ImageCopyUtil__m_createImage2_4__pOIIZ__xImage_int_int_boolean = 0
+                        EXIT FUNCTION
+                    END IF
                     jdis = jsetf_scaleY((l_openGLESImageProperties), jd2f(jd((jf(jgetf_scaleY((l_openGLESImageProperties))) * jf(jd(0.75#))))))
-                    IF (jm_startsWith_1__hS(jm_getName_0((l_image)), ImageCopyUtil__uget_LEADERBOARD((this))) <> 0) THEN
+                    IF (jexc <> 0) THEN
+                        ImageCopyUtil__m_createImage2_4__pOIIZ__xImage_int_int_boolean = 0
+                        EXIT FUNCTION
+                    END IF
+                    IF ((jm_startsWith_1__hS(jm_getName_0((l_image)), ImageCopyUtil__uget_LEADERBOARD((this))) <> 0) _ANDALSO (jexc = 0)) THEN
                         jdis = jsetf_openGLESImageTranslate((l_openGLESImage), OpenGLESDeviceImageTranslate__new_0)
                         IF (jexc <> 0) THEN
                             ImageCopyUtil__m_createImage2_4__pOIIZ__xImage_int_int_boolean = 0
                             EXIT FUNCTION
                         END IF
                         l_openGLESDeviceImageTranslate = jgetf_openGLESImageTranslate((l_openGLESImage))
+                        IF (jexc <> 0) THEN
+                            ImageCopyUtil__m_createImage2_4__pOIIZ__xImage_int_int_boolean = 0
+                            EXIT FUNCTION
+                        END IF
                         jdis = jsetf_translateX((l_openGLESDeviceImageTranslate), jd2f(jd((jf(jd2f(jl2d(jidiv(ji((0 - jm_getLastWidth_0((l_displayInfoSingleton)))), 40)))) / jf(jgetf_scaleX((l_openGLESImageProperties)))))))
                         IF (jexc <> 0) THEN
                             ImageCopyUtil__m_createImage2_4__pOIIZ__xImage_int_int_boolean = 0
                             EXIT FUNCTION
                         END IF
+                    ELSEIF (jexc <> 0) THEN
+                        ImageCopyUtil__m_createImage2_4__pOIIZ__xImage_int_int_boolean = 0
+                        EXIT FUNCTION
                     END IF
-                    IF (jm_startsWith_1__hS(jm_getName_0((l_image)), ImageCopyUtil__uget_LEADERBOARD((this))) <> 0) THEN
+                    IF ((jm_startsWith_1__hS(jm_getName_0((l_image)), ImageCopyUtil__uget_LEADERBOARD((this))) <> 0) _ANDALSO (jexc = 0)) THEN
+                    ELSEIF (jexc <> 0) THEN
+                        ImageCopyUtil__m_createImage2_4__pOIIZ__xImage_int_int_boolean = 0
+                        EXIT FUNCTION
                     ELSE
                         jdis = jsetf_scaleX((l_openGLESImageProperties), jd(1.0#))
+                        IF (jexc <> 0) THEN
+                            ImageCopyUtil__m_createImage2_4__pOIIZ__xImage_int_int_boolean = 0
+                            EXIT FUNCTION
+                        END IF
                         jdis = jsetf_scaleY((l_openGLESImageProperties), jd(1.0#))
+                        IF (jexc <> 0) THEN
+                            ImageCopyUtil__m_createImage2_4__pOIIZ__xImage_int_int_boolean = 0
+                            EXIT FUNCTION
+                        END IF
                     END IF
                 END IF
                 l_image = SwtOpenGLESImageBridge__s_asImage_1__hO__xOpenGLESImage((l_openGLESImage))
@@ -462,10 +576,13 @@ FUNCTION ImageCopyUtil__m_createImage2_4__pOIIZ__xImage_int_int_boolean&& (this 
                     EXIT FUNCTION
                 END IF
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ImageCopyUtil__m_createImage2_4__pOIIZ__xImage_int_int_boolean = 0
+            EXIT FUNCTION
         ELSE
-            IF ((jm_isMutable_0((l_originalImage2)) <> 0) _ANDALSO (l_mutable <> 0)) THEN
+            IF (((jm_isMutable_0((l_originalImage2)) <> 0) _ANDALSO (l_mutable <> 0)) _ANDALSO (jexc = 0)) THEN
                 l_originalMutableImage = l_originalImage2
-                IF (jm_getImage_0((l_originalMutableImage)) <> 0) THEN
+                IF ((jm_getImage_0((l_originalMutableImage)) <> 0) _ANDALSO (jexc = 0)) THEN
                     l_imageData2 = jm_getImageData_0(jgetf_image((l_originalMutableImage)))
                     IF (jexc <> 0) THEN
                         ImageCopyUtil__m_createImage2_4__pOIIZ__xImage_int_int_boolean = 0
@@ -476,11 +593,14 @@ FUNCTION ImageCopyUtil__m_createImage2_4__pOIIZ__xImage_int_int_boolean&& (this 
                         ImageCopyUtil__m_createImage2_4__pOIIZ__xImage_int_int_boolean = 0
                         EXIT FUNCTION
                     END IF
-                    l_image = SwtMutableImage__new_1(SwtDeviceComponent__s_createImage_1__hO__xImageData((l_imageData)))
+                    l_image = SwtMutableImage__new_b_1(SwtDeviceComponent__s_createImage_1__hO__xImageData((l_imageData)))
                     IF (jexc <> 0) THEN
                         ImageCopyUtil__m_createImage2_4__pOIIZ__xImage_int_int_boolean = 0
                         EXIT FUNCTION
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    ImageCopyUtil__m_createImage2_4__pOIIZ__xImage_int_int_boolean = 0
+                    EXIT FUNCTION
                 ELSE
                     l_image = SwtMutableImage__new_2(jm_getName_0((l_originalMutableImage)), PostLoadSwtMutableImageProcessor__new_1((l_originalMutableImage)))
                     IF (jexc <> 0) THEN
@@ -488,9 +608,12 @@ FUNCTION ImageCopyUtil__m_createImage2_4__pOIIZ__xImage_int_int_boolean&& (this 
                         EXIT FUNCTION
                     END IF
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                ImageCopyUtil__m_createImage2_4__pOIIZ__xImage_int_int_boolean = 0
+                EXIT FUNCTION
             ELSE
                 l_originalImmutableImage = l_originalImage2
-                IF (jm_getImage_0((l_originalImmutableImage)) <> 0) THEN
+                IF ((jm_getImage_0((l_originalImmutableImage)) <> 0) _ANDALSO (jexc = 0)) THEN
                     l_imageData2 = jm_getImageData_0(jgetf_image((l_originalImmutableImage)))
                     IF (jexc <> 0) THEN
                         ImageCopyUtil__m_createImage2_4__pOIIZ__xImage_int_int_boolean = 0
@@ -501,11 +624,14 @@ FUNCTION ImageCopyUtil__m_createImage2_4__pOIIZ__xImage_int_int_boolean&& (this 
                         ImageCopyUtil__m_createImage2_4__pOIIZ__xImage_int_int_boolean = 0
                         EXIT FUNCTION
                     END IF
-                    l_image = SwtImmutableImage__new_2(jm_getName_0((l_originalImage)), SwtDeviceComponent__s_createImage_1__hO__xImageData((l_imageData)))
+                    l_image = SwtImmutableImage__new_b_2(jm_getName_0((l_originalImage)), SwtDeviceComponent__s_createImage_1__hO__xImageData((l_imageData)))
                     IF (jexc <> 0) THEN
                         ImageCopyUtil__m_createImage2_4__pOIIZ__xImage_int_int_boolean = 0
                         EXIT FUNCTION
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    ImageCopyUtil__m_createImage2_4__pOIIZ__xImage_int_int_boolean = 0
+                    EXIT FUNCTION
                 ELSE
                     l_image = SwtImmutableImage__new_2(jm_getName_0((l_originalImmutableImage)), PostLoadSwtImmutableImageProcessor__new_1((l_originalImmutableImage)))
                     IF (jexc <> 0) THEN
@@ -553,13 +679,16 @@ FUNCTION ImageCopyUtil__m_createImageScale_3__pODZ__xImage_float_boolean&& (this
     l_originalImage = p_originalImage
     l_canvasScale = p_canvasScale
     l_resize = p_resize
-        IF (jnot(jm_isFeature_1__hU(ImageCopyUtil__uget_features((this)), jgetf_POST_IMAGE_LOADING_MODIFICATION(ImageCopyUtil__uget_gameFeatureFactory((this))))) <> 0) THEN
+        IF ((jnot(jm_isFeature_1__hU(ImageCopyUtil__uget_features((this)), jgetf_POST_IMAGE_LOADING_MODIFICATION(ImageCopyUtil__uget_gameFeatureFactory((this))))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(ImageCopyUtil__uget_logUtil((this)), ImageCopyUtil__uget_NO_COPY((this)), (this), jgetf_CONSTRUCTOR(ImageCopyUtil__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
                 ImageCopyUtil__m_createImageScale_3__pODZ__xImage_float_boolean = 0
                 EXIT FUNCTION
             END IF
             ImageCopyUtil__m_createImageScale_3__pODZ__xImage_float_boolean = l_originalImage
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            ImageCopyUtil__m_createImageScale_3__pODZ__xImage_float_boolean = 0
             EXIT FUNCTION
         END IF
         l_newWidth = jr_d2i((jd2f(jd((jf(jd2f(jl2d(jm_getWidth_0((l_originalImage))))) * jf((l_canvasScale)))))))
@@ -585,7 +714,7 @@ FUNCTION ImageCopyUtil__m_createImageScale_3__pODZ__xImage_float_boolean&& (this
             ImageCopyUtil__m_createImageScale_3__pODZ__xImage_float_boolean = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isMutable_0((l_image)) <> 0) THEN
+        IF ((jm_isMutable_0((l_image)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_originalImageData = jm_getImageData_0((jm_getImage_0((l_originalImage))))
             IF (jexc <> 0) THEN
                 ImageCopyUtil__m_createImageScale_3__pODZ__xImage_float_boolean = 0
@@ -683,6 +812,9 @@ FUNCTION ImageCopyUtil__m_createImageScale_3__pODZ__xImage_float_boolean&& (this
                 EXIT FUNCTION
             END IF
             ImageCopyUtil__m_createImageScale_3__pODZ__xImage_float_boolean = l_image
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            ImageCopyUtil__m_createImageScale_3__pODZ__xImage_float_boolean = 0
             EXIT FUNCTION
         ELSE
             l_originalImmutableImage = l_image

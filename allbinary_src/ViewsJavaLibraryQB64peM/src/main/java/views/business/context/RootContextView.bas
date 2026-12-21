@@ -45,12 +45,15 @@ FUNCTION RootContextView__init_1&& (this AS _INTEGER64, p_transformInfoInterface
             EXIT FUNCTION
         END IF
         jdis = RootContextView__initFields((this))
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(RootContextView__uget_logUtil((this)), jr_concat(jr_str("View Name: "), jm_getName_0((l_transformInfoInterface))), (this), jr_str("RootContextView()"))
             IF (jexc <> 0) THEN
                 RootContextView__init_1 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            RootContextView__init_1 = 0
+            EXIT FUNCTION
         END IF
     RootContextView__init_1 = 0
     EXIT FUNCTION
@@ -72,11 +75,13 @@ FUNCTION RootContextView__m_view_0&& (this AS _INTEGER64)
     DIM l_componentInterface AS _INTEGER64
     DIM l_e AS _INTEGER64
         DO
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(RootContextView__uget_logUtil((this)), jr_concat(jr_str("View Name: "), jm_getName_0(jm_getTransformInfoInterface_0((this)))), (this), jr_str("view()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_viewName = jm_getName_0((this))
             IF (jexc <> 0) THEN
@@ -87,18 +92,24 @@ FUNCTION RootContextView__m_view_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             RootContextView__m_view_0 = jm_view_0((l_componentInterface))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(RootContextView__uget_logUtil((this)), jgetf_EXCEPTION(RootContextView__uget_commonStrings((this))), (this), jr_str("view()"), (l_e))
                 IF (jexc <> 0) THEN
                     RootContextView__m_view_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                RootContextView__m_view_0 = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
@@ -128,17 +139,21 @@ FUNCTION RootContextView__m_getName_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_size_0((l_componentsVector)) = 0) THEN
+            IF ((jm_size_0((l_componentsVector)) = 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jthrow(Exception__new_1(jr_str("Template View Not Set - No Components")))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (jm_size_0((l_componentsVector)) > 1) THEN
+            IF ((jm_size_0((l_componentsVector)) > 1) _ANDALSO (jexc = 0)) THEN
                 jdis = jthrow(Exception__new_1(jr_concat(jr_str("To Many Root Template Views: "), jr_strOfLong(jm_size_0((l_componentsVector))))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_transformInfoInterface = jm_get_1__hI((l_componentsVector), 0)
             IF (jexc <> 0) THEN
@@ -148,17 +163,21 @@ FUNCTION RootContextView__m_getName_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(RootContextView__uget_logUtil((this)), jr_concat(jr_str("Root Template With View Name: "), (l_viewName)), (this), jr_str("getName()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_viewName)) <> 0) THEN
+            IF ((jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_viewName)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jthrow(Exception__new_1(jr_str("Template View Not Set - No View Name")))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             RootContextView__m_getName_0 = l_viewName
             EXIT FUNCTION
@@ -167,12 +186,15 @@ FUNCTION RootContextView__m_getName_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(RootContextView__uget_logUtil((this)), jgetf_EXCEPTION(RootContextView__uget_commonStrings((this))), (this), jr_str("getName()"), (l_e))
                 IF (jexc <> 0) THEN
                     RootContextView__m_getName_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                RootContextView__m_getName_0 = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN

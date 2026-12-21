@@ -64,7 +64,7 @@ FUNCTION ImageActionScriptOutput__init_1&& (this AS _INTEGER64, p_node AS _INTEG
     DIM l_actionNode AS _INTEGER64
     DIM l_nodeList AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N71757 AS _INTEGER64
+    DIM jfirst_N71771 AS _INTEGER64
     DIM l_childNode AS _INTEGER64
     DIM l_booleanString AS _INTEGER64
     l_node = p_node
@@ -92,20 +92,20 @@ FUNCTION ImageActionScriptOutput__init_1&& (this AS _INTEGER64, p_node AS _INTEG
             END IF
             
                 l_index = 0
-                jfirst_N71757 = -1
+                jfirst_N71771 = -1
                 DO
-                    IF (NOT jfirst_N71757) THEN
+                    IF (NOT jfirst_N71771) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N71757 = 0
-                    IF (NOT (l_index < jm_getLength_0((l_nodeList)))) THEN
+                    jfirst_N71771 = 0
+                    IF ((jexc <> 0) _ORELSE (NOT (l_index < jm_getLength_0((l_nodeList))) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
                 l_childNode = jm_item_1__hI((l_nodeList), (l_index))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_compareTo_1__hS(jm_getNodeName_0((l_childNode)), ImageActionScriptOutputData__sget_SAVE) = 0) THEN
+                IF ((jm_compareTo_1__hS(jm_getNodeName_0((l_childNode)), ImageActionScriptOutputData__sget_SAVE) = 0) _ANDALSO (jexc = 0)) THEN
                     l_booleanString = DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_childNode))
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -114,7 +114,9 @@ FUNCTION ImageActionScriptOutput__init_1&& (this AS _INTEGER64, p_node AS _INTEG
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                ELSEIF (jm_compareTo_1__hS(jm_getNodeName_0((l_childNode)), ImageActionScriptOutputData__sget_DISPLAY) = 0) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jm_compareTo_1__hS(jm_getNodeName_0((l_childNode)), ImageActionScriptOutputData__sget_DISPLAY) = 0) _ANDALSO (jexc = 0)) THEN
                     l_booleanString = DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_childNode))
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -123,11 +125,15 @@ FUNCTION ImageActionScriptOutput__init_1&& (this AS _INTEGER64, p_node AS _INTEG
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                ELSEIF (jm_compareTo_1__hS(jm_getNodeName_0((l_childNode)), ImageActionScriptOutputData__sget_TYPES) = 0) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jm_compareTo_1__hS(jm_getNodeName_0((l_childNode)), ImageActionScriptOutputData__sget_TYPES) = 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_setImageTypes_1__hO__xImageTypes((this), ImageTypes__new_1((l_childNode)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 ELSE
                     jdis = jthrow(Exception__new_1(jr_str("Action Script Output Unknown Node")))
                     IF (jexc <> 0) THEN
@@ -256,7 +262,7 @@ FUNCTION ImageActionScriptOutput__m_toXmlNode_1__pO__xDocument&& (this AS _INTEG
             ImageActionScriptOutput__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hU((l_newNode), jm_toXmlNode_1__hO__xDocument(jm_getImageTypes_0((this)), (l_document)))
+        jdis = jm_appendChild_1__hU__xNode((l_newNode), jm_toXmlNode_1__hO__xDocument(jm_getImageTypes_0((this)), (l_document)))
         IF (jexc <> 0) THEN
             ImageActionScriptOutput__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
@@ -360,7 +366,7 @@ FUNCTION ImageActionScriptOutput__m_future_toString_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageActionScriptOutput__m_log_0&& (this AS _INTEGER64)
-        jdis = jm_putF_3__hOOS(ImageActionScriptOutput__uget_logUtil((this)), jm_future_toString_0((this)), (this), jr_str("log"))
+        jdis = jm_putF_3__hSOS(ImageActionScriptOutput__uget_logUtil((this)), jm_future_toString_0((this)), (this), jr_str("log"))
         IF (jexc <> 0) THEN
             ImageActionScriptOutput__m_log_0 = 0
             EXIT FUNCTION

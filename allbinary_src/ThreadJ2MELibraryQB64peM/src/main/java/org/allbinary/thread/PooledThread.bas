@@ -93,12 +93,18 @@ FUNCTION PooledThread__m_run_0&& (this AS _INTEGER64)
         END IF
         DO WHILE (1 <> 0)
             l_task2 = jgetf_NULL_PRIORITY_RUNNABLE(PooledThread__uget_threadObjectUtil((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             DO
-                l_task2 = jm_getTask_0(PooledThread__uget_threadPool((this)))
+                jdis = jasg(l_task2, jm_getTask_0(PooledThread__uget_threadPool((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
                 jdis = jsetf_runningTask(PooledThread__uget_threadPool((this)), 1)
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
                 jdis = jm_startTask_1__hO__xRunnable(PooledThread__uget_threadPool((this)), (l_task2))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -121,7 +127,9 @@ FUNCTION PooledThread__m_run_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (l_task2 = jgetf_NULL_PRIORITY_RUNNABLE(PooledThread__uget_threadObjectUtil((this)))) THEN
+            IF ((l_task2 = jgetf_NULL_PRIORITY_RUNNABLE(PooledThread__uget_threadObjectUtil((this)))) _ANDALSO (jexc = 0)) THEN
+                EXIT DO
+            ELSEIF (jexc <> 0) THEN
                 EXIT DO
             END IF
             DO
@@ -134,6 +142,9 @@ FUNCTION PooledThread__m_run_0&& (this AS _INTEGER64)
                     EXIT DO
                 END IF
                 jdis = jsetf_runningTask(PooledThread__uget_threadPool((this)), 0)
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
                 EXIT DO
             LOOP
             IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN

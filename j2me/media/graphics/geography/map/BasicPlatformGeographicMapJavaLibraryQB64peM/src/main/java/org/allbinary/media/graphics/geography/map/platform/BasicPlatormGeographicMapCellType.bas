@@ -42,7 +42,7 @@ FUNCTION BasicPlatormGeographicMapCellType__s_createType_1__pI&& (p_type AS _INT
             BasicPlatormGeographicMapCellType__s_createType_1__pI = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_add_1__hU((l_types), jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0, (l_type)))
+        jdis = jm_add_1__hU__xInteger((l_types), jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0, (l_type)))
         IF (jexc <> 0) THEN
             BasicPlatormGeographicMapCellType__s_createType_1__pI = 0
             EXIT FUNCTION
@@ -147,6 +147,10 @@ FUNCTION BasicPlatormGeographicMapCellType__m_hasType_1__pI&& (this AS _INTEGER6
     DIM jfirst_N67657 AS _INTEGER64
     l_type = p_type
         l_size = jr_alen(BasicPlatormGeographicMapCellType__uget_types((this)))
+        IF (jexc <> 0) THEN
+            BasicPlatormGeographicMapCellType__m_hasType_1__pI = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = 0
             jfirst_N67657 = -1
@@ -158,9 +162,11 @@ FUNCTION BasicPlatormGeographicMapCellType__m_hasType_1__pI&& (this AS _INTEGER6
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
-            IF (jr_aget(BasicPlatormGeographicMapCellType__uget_types((this)), (l_index)) = l_type) THEN
+            IF ((jr_aget(BasicPlatormGeographicMapCellType__uget_types((this)), (l_index)) = l_type) _ANDALSO (jexc = 0)) THEN
                 BasicPlatormGeographicMapCellType__m_hasType_1__pI = 1
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN

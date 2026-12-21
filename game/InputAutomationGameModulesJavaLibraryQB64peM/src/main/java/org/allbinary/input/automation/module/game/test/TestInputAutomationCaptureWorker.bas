@@ -114,7 +114,7 @@ FUNCTION TestInputAutomationCaptureWorker__m_processDataWorkerResults_0&& (this 
             TestInputAutomationCaptureWorker__m_processDataWorkerResults_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_size_0(jm_keySet_0((l_cacheInterface))) > 0) THEN
+        IF ((jm_size_0(jm_keySet_0((l_cacheInterface))) > 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(TestInputAutomationCaptureWorker__uget_logUtil((this)), TestInputAutomationCaptureWorker__uget_IMAGE_AVAILABLE_SO_PROCESSING((this)), (this), TestInputAutomationCaptureWorker__uget_PROCESS_DATA_WORKER_RESULTS((this)))
             IF (jexc <> 0) THEN
                 TestInputAutomationCaptureWorker__m_processDataWorkerResults_0 = 0
@@ -141,6 +141,10 @@ FUNCTION TestInputAutomationCaptureWorker__m_processDataWorkerResults_0&& (this 
                 EXIT FUNCTION
             END IF
             l_size = jr_alen((l_actionNameArray))
+            IF (jexc <> 0) THEN
+                TestInputAutomationCaptureWorker__m_processDataWorkerResults_0 = 0
+                EXIT FUNCTION
+            END IF
             
                 l_index = 0
                 jfirst_N72089 = -1
@@ -178,6 +182,9 @@ FUNCTION TestInputAutomationCaptureWorker__m_processDataWorkerResults_0&& (this 
                 TestInputAutomationCaptureWorker__m_processDataWorkerResults_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            TestInputAutomationCaptureWorker__m_processDataWorkerResults_0 = 0
+            EXIT FUNCTION
         ELSE
             jdis = jm_putF_3__hSOS(TestInputAutomationCaptureWorker__uget_logUtil((this)), TestInputAutomationCaptureWorker__uget_IMAGE_NOT_AVAILABLE((this)), (this), TestInputAutomationCaptureWorker__uget_PROCESS_DATA_WORKER_RESULTS((this)))
             IF (jexc <> 0) THEN

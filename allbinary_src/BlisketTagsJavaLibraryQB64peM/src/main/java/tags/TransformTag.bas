@@ -43,12 +43,15 @@ FUNCTION TransformTag__init_0&& (this AS _INTEGER64)
             EXIT FUNCTION
         END IF
         jdis = TransformTag__initFields((this))
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(TransformTag__uget_logUtil((this)), jgetf_START(TransformTag__uget_commonStrings((this))), (this), jgetf_CONSTRUCTOR(TransformTag__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
                 TransformTag__init_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            TransformTag__init_0 = 0
+            EXIT FUNCTION
         END IF
     TransformTag__init_0 = 0
     EXIT FUNCTION
@@ -74,12 +77,15 @@ FUNCTION TransformTag__init_1&& (this AS _INTEGER64, p_tagHelperFactoryInterface
             EXIT FUNCTION
         END IF
         jdis = TransformTag__initFields((this))
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(TransformTag__uget_logUtil((this)), jgetf_START(TransformTag__uget_commonStrings((this))), (this), jgetf_CONSTRUCTOR(TransformTag__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
                 TransformTag__init_1 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            TransformTag__init_1 = 0
+            EXIT FUNCTION
         END IF
     TransformTag__init_1 = 0
     EXIT FUNCTION
@@ -111,12 +117,15 @@ FUNCTION TransformTag__m_view_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(TransformTag__uget_logUtil((this)), jgetf_EXCEPTION(TransformTag__uget_commonStrings((this))), (this), jr_str("view()"), (l_e))
                 IF (jexc <> 0) THEN
                     TransformTag__m_view_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                TransformTag__m_view_0 = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
@@ -135,13 +144,15 @@ FUNCTION TransformTag__m_doStartTag_0&& (this AS _INTEGER64)
     DIM l_stringBuffer AS _INTEGER64
     DIM l_e AS _INTEGER64
         DO
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(TransformTag__uget_logUtil((this)), jr_concat(jr_str("Creating with: " + CHR$(10)), jm_toString_0(jm_getPropertiesHashMap_0((this)))), (this), jgetf_DO_START_TAG(TransformTag__uget_tagStrings((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_stringBuffer = StringMaker__new_0
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -158,7 +169,7 @@ FUNCTION TransformTag__m_doStartTag_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_append_1__hU((l_stringBuffer), jm_getObjectFile_0((this)))
+                jdis = jm_append_1__hS((l_stringBuffer), jm_getObjectFile_0((this)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -166,20 +177,24 @@ FUNCTION TransformTag__m_doStartTag_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             jdis = jm_setHelper_0((this))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_print_1(jm_getOut_0(TransformTag__uget_pageContext((this))), jr_strOf(jm_view_0((this))))
+            jdis = jm_print_1__hS(jm_getOut_0(TransformTag__uget_pageContext((this))), jm_view_0((this)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(TransformTag__uget_logUtil((this)), jr_str("Tag End"), (this), jgetf_DO_START_TAG(TransformTag__uget_tagStrings((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             TransformTag__m_doStartTag_0 = TransformTag__uget_SKIP_BODY((this))
             EXIT FUNCTION

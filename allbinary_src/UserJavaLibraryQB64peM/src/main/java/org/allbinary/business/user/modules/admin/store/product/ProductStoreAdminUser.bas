@@ -95,7 +95,7 @@ END FUNCTION
 FUNCTION ProductStoreAdminUser__m_updateSession_1__pO__xWeblisketSessionInterface&& (this AS _INTEGER64, p_weblisketSession AS _INTEGER64)
     DIM l_weblisketSession AS _INTEGER64
     l_weblisketSession = p_weblisketSession
-        jdis = jm_setStoreName_1__hU((l_weblisketSession), jm_getPermissions_0((this)))
+        jdis = jm_setStoreName_1__hS((l_weblisketSession), jm_getPermissions_0((this)))
         IF (jexc <> 0) THEN
             ProductStoreAdminUser__m_updateSession_1__pO__xWeblisketSessionInterface = 0
             EXIT FUNCTION

@@ -96,7 +96,7 @@ FUNCTION EnumerationUtil__m_getAsArray_1__pO__xEnumeration&& (this AS _INTEGER64
             EnumerationUtil__m_getAsArray_1__pO__xEnumeration = 0
             EXIT FUNCTION
         END IF
-        DO WHILE (jm_hasMoreElements_1__hO__xEnumeration((this), (l_enumeration)) <> 0)
+        DO WHILE ((jm_hasMoreElements_1__hO__xEnumeration((this), (l_enumeration)) <> 0) _ANDALSO (jexc = 0))
             jdis = jm_add_1__hO((l_basicArrayList), jm_nextElement_1__hO__xEnumeration((this), (l_enumeration)))
             IF (jexc <> 0) THEN
                 EXIT DO

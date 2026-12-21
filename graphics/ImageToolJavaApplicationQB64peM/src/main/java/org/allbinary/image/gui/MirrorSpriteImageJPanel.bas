@@ -357,7 +357,7 @@ FUNCTION MirrorSpriteImageJPanel_1__m_run_0&& (this AS _INTEGER64)
     DIM l_imageProcessorInput AS _INTEGER64
     DIM l_bufferedImageArray AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N71631 AS _INTEGER64
+    DIM jfirst_N71707 AS _INTEGER64
     DIM l_file AS _INTEGER64
     DIM l_filePath AS _INTEGER64
     DIM l_extensionIndex AS _INTEGER64
@@ -380,16 +380,16 @@ FUNCTION MirrorSpriteImageJPanel_1__m_run_0&& (this AS _INTEGER64)
                     END IF
                     
                         l_index = 0
-                        jfirst_N71631 = -1
+                        jfirst_N71707 = -1
                         DO
-                            IF (NOT jfirst_N71631) THEN
+                            IF (NOT jfirst_N71707) THEN
                                 l_index = ji((l_index + 1))
                             END IF
-                            jfirst_N71631 = 0
-                            IF (NOT (l_index < jr_alen((l_bufferedImageArray)))) THEN
+                            jfirst_N71707 = 0
+                            IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_bufferedImageArray))) _ORELSE (jexc <> 0))) THEN
                                 EXIT DO
                             END IF
-                        l_generatedBufferedImageArray = jm_getImages_3__hOUU(MirrorImageUtil__s_getInstance_0, jr_aget((l_bufferedImageArray), (l_index)), jm_isSelected_0(MirrorSpriteImageJPanel_1__uget_verticleJCheckBox((this))), jm_isSelected_0(MirrorSpriteImageJPanel_1__uget_horizontalJCheckBox((this))))
+                        jdis = jasg(l_generatedBufferedImageArray, jm_getImages_3__hOUU(MirrorImageUtil__s_getInstance_0, jr_aget((l_bufferedImageArray), (l_index)), jm_isSelected_0(MirrorSpriteImageJPanel_1__uget_verticleJCheckBox((this))), jm_isSelected_0(MirrorSpriteImageJPanel_1__uget_horizontalJCheckBox((this)))))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
@@ -405,7 +405,7 @@ FUNCTION MirrorSpriteImageJPanel_1__m_run_0&& (this AS _INTEGER64)
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
-                        IF (jnot(jm_isSelected_0(MirrorSpriteImageJPanel_1__uget_writeOverOriginalJCheckBox((this)))) <> 0) THEN
+                        IF ((jnot(jm_isSelected_0(MirrorSpriteImageJPanel_1__uget_writeOverOriginalJCheckBox((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
                             l_filePath = jm_getAbsolutePath_0((l_file))
                             IF (jexc <> 0) THEN
                                 EXIT DO
@@ -414,7 +414,7 @@ FUNCTION MirrorSpriteImageJPanel_1__m_run_0&& (this AS _INTEGER64)
                             IF (jexc <> 0) THEN
                                 EXIT DO
                             END IF
-                            l_filePath = jr_concat(jr_concat(jm_substring_2__hII((l_filePath), 0, (l_extensionIndex)), jr_str("_mirror")), jgetf_PNG_EXTENSION(MirrorSpriteImageJPanel_1__uget_imageStrings((this))))
+                            jdis = jasg(l_filePath, jr_concat(jr_concat(jm_substring_2__hII((l_filePath), 0, (l_extensionIndex)), jr_str("_mirror")), jgetf_PNG_EXTENSION(MirrorSpriteImageJPanel_1__uget_imageStrings((this)))))
                             IF (jexc <> 0) THEN
                                 EXIT DO
                             END IF
@@ -422,10 +422,12 @@ FUNCTION MirrorSpriteImageJPanel_1__m_run_0&& (this AS _INTEGER64)
                             IF (jexc <> 0) THEN
                                 EXIT DO
                             END IF
-                            l_file = File__new_1((l_filePath))
+                            jdis = jasg(l_file, File__new_1((l_filePath)))
                             IF (jexc <> 0) THEN
                                 EXIT DO
                             END IF
+                        ELSEIF (jexc <> 0) THEN
+                            EXIT DO
                         END IF
                         l_isWritten = ImageIO__s_write_3__hOSO__xRenderedImage_String_File(MirrorSpriteImageJPanel_1__uget_result((this)), jgetf_PNG(MirrorSpriteImageJPanel_1__uget_imageStrings((this))), (l_file))
                         IF (jexc <> 0) THEN

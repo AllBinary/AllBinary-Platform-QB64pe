@@ -150,12 +150,15 @@ FUNCTION MetasValidation__m_isValid_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(MetasValidation__uget_logUtil((this)), jr_str("Failed to validate form"), (this), jgetf_IS_VALID(MetasValidation__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     MetasValidation__m_isValid_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                MetasValidation__m_isValid_0 = 0
+                EXIT FUNCTION
             END IF
             MetasValidation__m_isValid_0 = 0
             EXIT FUNCTION
@@ -176,18 +179,24 @@ FUNCTION MetasValidation__m_validationInfo_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             MetasValidation__m_validationInfo_0 = jm_toString_0((l_stringBuffer))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(MetasValidation__uget_logUtil((this)), jr_str("Failed to generate validation error info"), (this), jr_str("validationInfo()"), (l_e))
                 IF (jexc <> 0) THEN
                     MetasValidation__m_validationInfo_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                MetasValidation__m_validationInfo_0 = 0
+                EXIT FUNCTION
             END IF
             MetasValidation__m_validationInfo_0 = jr_str("Error Validating Form")
             EXIT FUNCTION
@@ -219,7 +228,7 @@ FUNCTION MetasValidation__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_
     DIM l_metaArray AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_i AS _INTEGER64
-    DIM jfirst_N74583 AS _INTEGER64
+    DIM jfirst_N74597 AS _INTEGER64
     DIM l_metaValidation AS _INTEGER64
     l_document = p_document
         l_node = jm_createElement_1__hS((l_document), jgetf_NAME(HtmlMetasData__s_getInstance_0))
@@ -233,14 +242,18 @@ FUNCTION MetasValidation__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_metaArray))
+        IF (jexc <> 0) THEN
+            MetasValidation__m_toXmlNode_1__pO__xDocument = 0
+            EXIT FUNCTION
+        END IF
         
             l_i = 0
-            jfirst_N74583 = -1
+            jfirst_N74597 = -1
             DO
-                IF (NOT jfirst_N74583) THEN
+                IF (NOT jfirst_N74597) THEN
                     l_i = ji((l_i + 1))
                 END IF
-                jfirst_N74583 = 0
+                jfirst_N74597 = 0
                 IF (NOT (l_i < l_size)) THEN
                     EXIT DO
                 END IF
@@ -248,7 +261,7 @@ FUNCTION MetasValidation__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO__xDocument((l_metaValidation), (l_document)))
+            jdis = jm_appendChild_1__hU__xNode((l_node), jm_toXmlNode_1__hO__xDocument((l_metaValidation), (l_document)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

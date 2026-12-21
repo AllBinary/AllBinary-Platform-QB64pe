@@ -137,12 +137,15 @@ FUNCTION BasicTouchInputFactory__new_0&&
 END FUNCTION
 FUNCTION BasicTouchInputFactory__s_getInstance_0&&
     jdis = BasicTouchInputFactory__clinit
-        IF (BasicTouchInputFactory__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+        IF ((BasicTouchInputFactory__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             jdis = BasicTouchInputFactory__sset_instance(BasicTouchInputFactory__new_0)
             IF (jexc <> 0) THEN
                 BasicTouchInputFactory__s_getInstance_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            BasicTouchInputFactory__s_getInstance_0 = 0
+            EXIT FUNCTION
         END IF
         BasicTouchInputFactory__s_getInstance_0 = BasicTouchInputFactory__sget_instance
         EXIT FUNCTION
@@ -228,7 +231,7 @@ FUNCTION BasicTouchInputFactory__m_updateAllList_2__pOO__xBasicArrayList_InputTo
     DIM l_list AS _INTEGER64
     DIM l_inputToGameKeyMapping AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N71159 AS _INTEGER64
+    DIM jfirst_N71173 AS _INTEGER64
     DIM l_touchButtonInput AS _INTEGER64
     l_list = p_list
     l_inputToGameKeyMapping = p_inputToGameKeyMapping
@@ -239,13 +242,13 @@ FUNCTION BasicTouchInputFactory__m_updateAllList_2__pOO__xBasicArrayList_InputTo
         END IF
         
             l_index = ji((jm_size_0((l_list)) - 1))
-            jfirst_N71159 = -1
+            jfirst_N71173 = -1
             DO
-                IF (NOT jfirst_N71159) THEN
+                IF (NOT jfirst_N71173) THEN
                     l_index = ji((l_index - 1))
                 END IF
-                jfirst_N71159 = 0
-                IF (NOT (l_index >= 0)) THEN
+                jfirst_N71173 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (l_index >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_touchButtonInput = jm_get_1__hI((l_list), (l_index))

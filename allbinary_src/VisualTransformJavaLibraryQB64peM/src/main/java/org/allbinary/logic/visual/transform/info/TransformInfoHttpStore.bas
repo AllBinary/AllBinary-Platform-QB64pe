@@ -47,12 +47,15 @@ FUNCTION TransformInfoHttpStore__init_2&& (this AS _INTEGER64, p_propertiesHashM
             EXIT FUNCTION
         END IF
         jdis = TransformInfoHttpStore__initFields((this))
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(TransformInfoHttpStore__uget_logUtil((this)), jr_concat(jr_str("Properties HashMap: "), jm_toString_0((l_propertiesHashMap))), (this), jgetf_CONSTRUCTOR(TransformInfoHttpStore__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
                 TransformInfoHttpStore__init_2 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            TransformInfoHttpStore__init_2 = 0
+            EXIT FUNCTION
         END IF
     TransformInfoHttpStore__init_2 = 0
     EXIT FUNCTION
@@ -83,7 +86,7 @@ FUNCTION TransformInfoHttpStore__init_3&& (this AS _INTEGER64, p_databaseHashMap
             EXIT FUNCTION
         END IF
         jdis = TransformInfoHttpStore__initFields((this))
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_stringBuffer = StringMaker__new_0
             IF (jexc <> 0) THEN
                 TransformInfoHttpStore__init_3 = 0
@@ -114,6 +117,9 @@ FUNCTION TransformInfoHttpStore__init_3&& (this AS _INTEGER64, p_databaseHashMap
                 TransformInfoHttpStore__init_3 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            TransformInfoHttpStore__init_3 = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_setStoreName_1__hO__xString((this), jm_get_1__hS((l_databaseHashMap), jgetf_NAME(StoreFrontData__s_getInstance_0)))
         IF (jexc <> 0) THEN
@@ -148,12 +154,15 @@ FUNCTION TransformInfoHttpStore__init_b_3&& (this AS _INTEGER64, p_storeFrontInt
             EXIT FUNCTION
         END IF
         jdis = TransformInfoHttpStore__initFields((this))
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(TransformInfoHttpStore__uget_logUtil((this)), jr_concat(jr_str("Properties HashMap: "), jm_toString_0((l_propertiesHashMap))), (this), jgetf_CONSTRUCTOR(TransformInfoHttpStore__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
                 TransformInfoHttpStore__init_b_3 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            TransformInfoHttpStore__init_b_3 = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_setStoreName_1__hS((this), jm_getName_0((l_storeFrontInterface)))
         IF (jexc <> 0) THEN
@@ -192,7 +201,7 @@ FUNCTION TransformInfoHttpStore__m_getPath_0&& (this AS _INTEGER64)
             TransformInfoHttpStore__m_getPath_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_append_1((l_stringBuffer), jr_strOf(jm_getStoreName_0((this))))
+        jdis = jm_append_1__hS((l_stringBuffer), jm_getStoreName_0((this)))
         IF (jexc <> 0) THEN
             TransformInfoHttpStore__m_getPath_0 = 0
             EXIT FUNCTION

@@ -94,7 +94,7 @@ FUNCTION ItemView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_documen
             ItemView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO__xDocument((l_basicItemView), (l_document)))
+        jdis = jm_appendChild_1__hU__xNode((l_node), jm_toXmlNode_1__hO__xDocument((l_basicItemView), (l_document)))
         IF (jexc <> 0) THEN
             ItemView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
@@ -110,6 +110,10 @@ FUNCTION ItemView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_documen
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_nameArray))
+        IF (jexc <> 0) THEN
+            ItemView__m_toXmlNode_1__pO__xDocument = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = 0
             jfirst_N70714 = -1
@@ -133,7 +137,7 @@ FUNCTION ItemView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_documen
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), (l_name), (l_value)))
+            jdis = jm_appendChild_1__hU__xNode((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), (l_name), (l_value)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

@@ -142,7 +142,7 @@ FUNCTION XmlDocumentHelper__m_createTransformer_2__pIZ&& (this AS _INTEGER64, p_
             XmlDocumentHelper__m_createTransformer_2__pIZ = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setOutputProperty_2__hUU((l_transformer), OutputKeys__sget_OMIT_XML_DECLARATION, _IIF((l_ignoreDeclaration <> 0), jgetf_YES((l_booleanFactory)), jgetf_NO((l_booleanFactory))))
+        jdis = jm_setOutputProperty_2__hUS((l_transformer), OutputKeys__sget_OMIT_XML_DECLARATION, _IIF((l_ignoreDeclaration <> 0), jgetf_YES((l_booleanFactory)), jgetf_NO((l_booleanFactory))))
         IF (jexc <> 0) THEN
             XmlDocumentHelper__m_createTransformer_2__pIZ = 0
             EXIT FUNCTION
@@ -247,6 +247,9 @@ FUNCTION XmlDocumentHelper__s_toString_1__pO&& (p_document AS _INTEGER64)
                 EXIT DO
             END IF
             XmlDocumentHelper__s_toString_1__pO = jm_toString_0((l_byteArrayOutputStream))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP

@@ -95,7 +95,7 @@ FUNCTION GameScrollMenuPaintable__m_setColor_1__pO__xBasicColor&& (this AS _INTE
     DIM l_item AS _INTEGER64
     DIM l_stringComponent AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N74595 AS _INTEGER64
+    DIM jfirst_N74908 AS _INTEGER64
     l_basicColor = p_basicColor
         l_mainGameDemoStatePaintable = jm_getMainDemoStatePaintable_0((this))
         IF (jexc <> 0) THEN
@@ -126,13 +126,13 @@ FUNCTION GameScrollMenuPaintable__m_setColor_1__pO__xBasicColor&& (this AS _INTE
         l_stringComponent = 0
         
             l_index = ji((jm_size_0((l_scrollSelectionForm)) - 1))
-            jfirst_N74595 = -1
+            jfirst_N74908 = -1
             DO
-                IF (NOT jfirst_N74595) THEN
+                IF (NOT jfirst_N74908) THEN
                     l_index = ji((l_index - 1))
                 END IF
-                jfirst_N74595 = 0
-                IF (NOT (l_index >= 0)) THEN
+                jfirst_N74908 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (l_index >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_item = jm_get_1__hI((l_scrollSelectionForm), (l_index))

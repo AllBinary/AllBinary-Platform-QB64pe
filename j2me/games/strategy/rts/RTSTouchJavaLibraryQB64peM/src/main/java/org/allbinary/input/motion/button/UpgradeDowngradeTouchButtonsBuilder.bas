@@ -87,7 +87,7 @@ FUNCTION UpgradeDowngradeTouchButtonsBuilder__m_getList_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF ((jgetf_SECOND_FROM_TOP_LEFT((l_basicTouchButtonCellPositionFactory)) <> jgetf_NONE((l_cellPositionFactory))) _ANDALSO (jgetf_SECOND_FROM_TOP_RIGHT((l_basicTouchButtonCellPositionFactory)) <> jgetf_NONE((l_cellPositionFactory)))) THEN
+            IF (((jgetf_SECOND_FROM_TOP_LEFT((l_basicTouchButtonCellPositionFactory)) <> jgetf_NONE((l_cellPositionFactory))) _ANDALSO (jgetf_SECOND_FROM_TOP_RIGHT((l_basicTouchButtonCellPositionFactory)) <> jgetf_NONE((l_cellPositionFactory)))) _ANDALSO (jexc = 0)) THEN
                 l_commonButtons = CommonButtons__s_getInstance_0
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -108,6 +108,8 @@ FUNCTION UpgradeDowngradeTouchButtonsBuilder__m_getList_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             UpgradeDowngradeTouchButtonsBuilder__m_getList_0 = l_list
             EXIT FUNCTION

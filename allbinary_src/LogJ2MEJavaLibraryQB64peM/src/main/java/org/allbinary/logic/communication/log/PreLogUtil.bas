@@ -98,12 +98,15 @@ FUNCTION PreLogUtil__s_putOE_4__pSOSO&& (p_specialMessage AS _INTEGER64, p_anyTy
             PreLogUtil__s_putOE_4__pSOSO = 0
             EXIT FUNCTION
         END IF
-        IF (jr_classNameOf((l_anyType)) <> 0) THEN
+        IF ((jr_classNameOf((l_anyType)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_className = jr_newString1(jr_classNameOf((l_anyType)))
             IF (jexc <> 0) THEN
                 PreLogUtil__s_putOE_4__pSOSO = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            PreLogUtil__s_putOE_4__pSOSO = 0
+            EXIT FUNCTION
         END IF
         l_message = jm_get_4__hSSSO__xString_String_String_Any(LogFormatUtil__s_getInstance_0, (l_className), (l_functionName), (l_specialMessage), (l_exception))
         IF (jexc <> 0) THEN

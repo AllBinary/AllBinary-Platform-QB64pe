@@ -58,12 +58,15 @@ FUNCTION PlatformKeyFactory__new_0&&
 END FUNCTION
 FUNCTION PlatformKeyFactory__s_getInstance_0&&
     jdis = PlatformKeyFactory__clinit
-        IF (PlatformKeyFactory__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+        IF ((PlatformKeyFactory__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             jdis = PlatformKeyFactory__sset_instance(PlatformKeyFactory__new_0)
             IF (jexc <> 0) THEN
                 PlatformKeyFactory__s_getInstance_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            PlatformKeyFactory__s_getInstance_0 = 0
+            EXIT FUNCTION
         END IF
         PlatformKeyFactory__s_getInstance_0 = PlatformKeyFactory__sget_instance
         EXIT FUNCTION

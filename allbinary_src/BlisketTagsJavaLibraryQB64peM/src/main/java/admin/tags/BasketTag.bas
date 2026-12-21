@@ -91,6 +91,9 @@ FUNCTION BasketTag__m_isBasketEmpty_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             BasketTag__m_isBasketEmpty_0 = jm_booleanValue_0((l_emptyBoolean))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -105,12 +108,15 @@ FUNCTION BasketTag__m_isBasketEmpty_0&& (this AS _INTEGER64)
         ELSEIF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(BasketTag__uget_logUtil((this)), jgetf_EXCEPTION(BasketTag__uget_commonStrings((this))), (this), jr_str("isBasketEmpty()"), (l_e))
                 IF (jexc <> 0) THEN
                     BasketTag__m_isBasketEmpty_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                BasketTag__m_isBasketEmpty_0 = 0
+                EXIT FUNCTION
             END IF
             BasketTag__m_isBasketEmpty_0 = 1
             EXIT FUNCTION
@@ -142,6 +148,9 @@ FUNCTION BasketTag__m_addItemToBasket_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             BasketTag__m_addItemToBasket_0 = jm_booleanValue_0((l_emptyBoolean))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -157,12 +166,15 @@ FUNCTION BasketTag__m_addItemToBasket_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to add item from Basket")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(BasketTag__uget_logUtil((this)), jgetf_EXCEPTION(BasketTag__uget_commonStrings((this))), (this), jr_str("addItemToBasket()"), (l_e))
                 IF (jexc <> 0) THEN
                     BasketTag__m_addItemToBasket_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                BasketTag__m_addItemToBasket_0 = 0
+                EXIT FUNCTION
             END IF
             BasketTag__m_addItemToBasket_0 = 0
             EXIT FUNCTION
@@ -194,6 +206,9 @@ FUNCTION BasketTag__m_removeItemFromBasket_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             BasketTag__m_removeItemFromBasket_0 = jm_booleanValue_0((l_emptyBoolean))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -209,12 +224,15 @@ FUNCTION BasketTag__m_removeItemFromBasket_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to remove item from Basket")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(BasketTag__uget_logUtil((this)), jgetf_EXCEPTION(BasketTag__uget_commonStrings((this))), (this), jr_str("removeItemFromBasket()"), (l_e))
                 IF (jexc <> 0) THEN
                     BasketTag__m_removeItemFromBasket_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                BasketTag__m_removeItemFromBasket_0 = 0
+                EXIT FUNCTION
             END IF
             BasketTag__m_removeItemFromBasket_0 = 0
             EXIT FUNCTION
@@ -246,6 +264,9 @@ FUNCTION BasketTag__m_adjustBasket_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             BasketTag__m_adjustBasket_0 = jm_booleanValue_0((l_emptyBoolean))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -261,12 +282,15 @@ FUNCTION BasketTag__m_adjustBasket_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to Adjust Basket")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(BasketTag__uget_logUtil((this)), jgetf_EXCEPTION(BasketTag__uget_commonStrings((this))), (this), jr_str("adjustBasket()"), (l_e))
                 IF (jexc <> 0) THEN
                     BasketTag__m_adjustBasket_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                BasketTag__m_adjustBasket_0 = 0
+                EXIT FUNCTION
             END IF
             BasketTag__m_adjustBasket_0 = 0
             EXIT FUNCTION
@@ -290,31 +314,43 @@ FUNCTION BasketTag__m_doStartTag_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_compareTo_1__hS(BasketTag__uget_command((this)), BasketData__sget_INSERT) = 0) THEN
-                    IF (jnot(jm_addItemToBasket_0((this))) <> 0) THEN
+                IF ((jm_compareTo_1__hS(BasketTag__uget_command((this)), BasketData__sget_INSERT) = 0) _ANDALSO (jexc = 0)) THEN
+                    IF ((jnot(jm_addItemToBasket_0((this))) <> 0) _ANDALSO (jexc = 0)) THEN
                         jdis = jm_println_1__hS(jm_getOut_0(BasketTag__uget_pageContext((this))), jr_str("Item is not currently being sold.<p/>"))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     END IF
-                ELSEIF (jm_compareTo_1__hS(BasketTag__uget_command((this)), BasketData__sget_DELETE) = 0) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jm_compareTo_1__hS(BasketTag__uget_command((this)), BasketData__sget_DELETE) = 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_removeItemFromBasket_0((this))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                ELSEIF (jm_compareTo_1__hS(BasketTag__uget_command((this)), BasketData__sget_ADJUST) = 0) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jm_compareTo_1__hS(BasketTag__uget_command((this)), BasketData__sget_ADJUST) = 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_adjustBasket_0((this))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                ELSEIF (jm_compareTo_1__hS(BasketTag__uget_command((this)), BasketData__sget_ISEMPTY) = 0) THEN
-                    IF (jm_isBasketEmpty_0((this)) <> 0) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jm_compareTo_1__hS(BasketTag__uget_command((this)), BasketData__sget_ISEMPTY) = 0) _ANDALSO (jexc = 0)) THEN
+                    IF ((jm_isBasketEmpty_0((this)) <> 0) _ANDALSO (jexc = 0)) THEN
                         BasketTag__m_doStartTag_0 = BasketTag__uget_EVAL_BODY_INCLUDE((this))
                     EXIT FUNCTION
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     ELSE
                         BasketTag__m_doStartTag_0 = BasketTag__uget_SKIP_BODY((this))
                     EXIT FUNCTION
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
             END IF
             BasketTag__m_doStartTag_0 = BasketTag__uget_SKIP_BODY((this))

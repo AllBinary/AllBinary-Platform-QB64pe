@@ -87,9 +87,11 @@ FUNCTION AddTaxValidationView__m_isValid_0&& (this AS _INTEGER64)
                 AddTaxValidationView__m_isValid_0 = 0
                 EXIT FUNCTION
             END IF
-            IF (jm_isValid_2__hUO((l_taxInterface), AddTaxValidationView__uget_streetAddress((this)), (l_storeFrontInterface)) = 0) THEN
+            IF ((jm_isValid_2__hUO((l_taxInterface), AddTaxValidationView__uget_streetAddress((this)), (l_storeFrontInterface)) = 0) _ANDALSO (jexc = 0)) THEN
                 AddTaxValidationView__m_isValid_0 = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_billingAddressesEntity = ShippingAddressesEntity__new_1(jm_getUserName_0(jm_getWeblisketSession_0((this))))
             IF (jexc <> 0) THEN
@@ -122,9 +124,11 @@ FUNCTION AddTaxValidationView__m_isValid_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_compareTo_1__hU(jm_getName_0((l_aStreetAddress)), ShippingAddressData__sget_TAX) = 0) THEN
+                IF ((jm_compareTo_1__hS(jm_getName_0((l_aStreetAddress)), ShippingAddressData__sget_TAX) = 0) _ANDALSO (jexc = 0)) THEN
                     AddTaxValidationView__m_isValid_0 = 0
                     EXIT FUNCTION
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
@@ -137,12 +141,15 @@ FUNCTION AddTaxValidationView__m_isValid_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(AddTaxValidationView__uget_logUtil((this)), jr_str("Failed to validate"), (this), jgetf_IS_VALID(AddTaxValidationView__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     AddTaxValidationView__m_isValid_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                AddTaxValidationView__m_isValid_0 = 0
+                EXIT FUNCTION
             END IF
             AddTaxValidationView__m_isValid_0 = 0
             EXIT FUNCTION
@@ -184,11 +191,13 @@ FUNCTION AddTaxValidationView__m_validationInfo_0&& (this AS _INTEGER64)
                     EXIT DO
                 END IF
             ELSE
-                IF (jm_isValid_2__hUO((l_taxInterface), AddTaxValidationView__uget_streetAddress((this)), (l_storeFrontInterface)) = 0) THEN
+                IF ((jm_isValid_2__hUO((l_taxInterface), AddTaxValidationView__uget_streetAddress((this)), (l_storeFrontInterface)) = 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_append_1__hS((l_stringBuffer), jr_str("Unable to validate address with Tax Component<br/>"))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
             END IF
             l_billingAddressesEntity = ShippingAddressesEntity__new_1(jm_getUserName_0(jm_getWeblisketSession_0((this))))
@@ -218,29 +227,37 @@ FUNCTION AddTaxValidationView__m_validationInfo_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_compareTo_1__hU(jm_getName_0((l_aStreetAddress)), ShippingAddressData__sget_TAX) = 0) THEN
+                IF ((jm_compareTo_1__hS(jm_getName_0((l_aStreetAddress)), ShippingAddressData__sget_TAX) = 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_append_1__hS((l_stringBuffer), jr_str("Not a valid tax location<br/>"))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             AddTaxValidationView__m_validationInfo_0 = jm_toString_0((l_stringBuffer))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(AddTaxValidationView__uget_logUtil((this)), jr_str("Failed to create validateInfo"), (this), jr_str("validationInfo()"), (l_e))
                 IF (jexc <> 0) THEN
                     AddTaxValidationView__m_validationInfo_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                AddTaxValidationView__m_validationInfo_0 = 0
+                EXIT FUNCTION
             END IF
             AddTaxValidationView__m_validationInfo_0 = jr_str("Error Creating ValidationInfo")
             EXIT FUNCTION

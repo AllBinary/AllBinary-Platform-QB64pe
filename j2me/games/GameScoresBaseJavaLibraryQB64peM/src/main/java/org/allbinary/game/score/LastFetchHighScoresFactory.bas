@@ -72,12 +72,15 @@ FUNCTION LastFetchHighScoresFactory__new_0&&
 END FUNCTION
 FUNCTION LastFetchHighScoresFactory__s_getInstance_0&&
     jdis = LastFetchHighScoresFactory__clinit
-        IF (LastFetchHighScoresFactory__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+        IF ((LastFetchHighScoresFactory__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             jdis = LastFetchHighScoresFactory__sset_instance(LastFetchHighScoresFactory__new_0)
             IF (jexc <> 0) THEN
                 LastFetchHighScoresFactory__s_getInstance_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            LastFetchHighScoresFactory__s_getInstance_0 = 0
+            EXIT FUNCTION
         END IF
         LastFetchHighScoresFactory__s_getInstance_0 = LastFetchHighScoresFactory__sget_instance
         EXIT FUNCTION

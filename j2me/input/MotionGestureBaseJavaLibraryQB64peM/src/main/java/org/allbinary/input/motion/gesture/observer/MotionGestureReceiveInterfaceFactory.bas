@@ -59,8 +59,11 @@ FUNCTION MotionGestureReceiveInterfaceFactory__s_getInstance_0&&
             MotionGestureReceiveInterfaceFactory__s_getInstance_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jnot(jm_isExecutingActionsAllowed_0((l_configuration))) <> 0) THEN
+        IF ((jnot(jm_isExecutingActionsAllowed_0((l_configuration))) <> 0) _ANDALSO (jexc = 0)) THEN
             MotionGestureReceiveInterfaceFactory__s_getInstance_0 = NullCompleteMotionGestureReceiver__new_0
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            MotionGestureReceiveInterfaceFactory__s_getInstance_0 = 0
             EXIT FUNCTION
         ELSE
             MotionGestureReceiveInterfaceFactory__s_getInstance_0 = ResolveCompleteMotionGestureListener__new_0

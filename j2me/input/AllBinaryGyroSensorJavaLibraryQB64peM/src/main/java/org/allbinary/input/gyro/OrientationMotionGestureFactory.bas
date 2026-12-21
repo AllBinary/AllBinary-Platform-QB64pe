@@ -46,12 +46,15 @@ FUNCTION OrientationMotionGestureFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION OrientationMotionGestureFactory__s_getInstance_0&&
     jdis = OrientationMotionGestureFactory__clinit
-        IF (OrientationMotionGestureFactory__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+        IF ((OrientationMotionGestureFactory__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             jdis = OrientationMotionGestureFactory__sset_instance(OrientationMotionGestureFactory__new_0)
             IF (jexc <> 0) THEN
                 OrientationMotionGestureFactory__s_getInstance_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            OrientationMotionGestureFactory__s_getInstance_0 = 0
+            EXIT FUNCTION
         END IF
         OrientationMotionGestureFactory__s_getInstance_0 = OrientationMotionGestureFactory__sget_instance
         EXIT FUNCTION

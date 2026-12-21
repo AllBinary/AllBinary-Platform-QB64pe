@@ -84,7 +84,7 @@ FUNCTION FeaturedResourceRelativeRelationshipFactory__m_getRelativeRelationshipL
     DIM l_featureReleaseList AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N69865 AS _INTEGER64
+    DIM jfirst_N70178 AS _INTEGER64
     DIM l_featureInterface AS _INTEGER64
     DIM l_list AS _INTEGER64
     l_resource = p_resource
@@ -101,12 +101,12 @@ FUNCTION FeaturedResourceRelativeRelationshipFactory__m_getRelativeRelationshipL
         END IF
         
             l_index = 0
-            jfirst_N69865 = -1
+            jfirst_N70178 = -1
             DO
-                IF (NOT jfirst_N69865) THEN
+                IF (NOT jfirst_N70178) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N69865 = 0
+                jfirst_N70178 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -114,15 +114,19 @@ FUNCTION FeaturedResourceRelativeRelationshipFactory__m_getRelativeRelationshipL
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_isFeature_0((l_featureInterface)) <> 0) THEN
+            IF ((jm_isFeature_0((l_featureInterface)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_list = jm_getResourceRelativeRelationshipList_1__hS((l_featureInterface), (l_resource))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (l_list <> jm_getImmutableInstance_0(FeaturedResourceRelativeRelationshipFactory__uget_basicArrayListUtil((this)))) THEN
+                IF ((l_list <> jm_getImmutableInstance_0(FeaturedResourceRelativeRelationshipFactory__uget_basicArrayListUtil((this)))) _ANDALSO (jexc = 0)) THEN
                     FeaturedResourceRelativeRelationshipFactory__m_getRelativeRelationshipList_2__pSO__xString_AllBinaryLayer = jm_duplicate_2__hOO__xBasicArrayList_AllBinaryLayer((this), (l_list), (l_layer))
                     EXIT FUNCTION
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
@@ -144,7 +148,7 @@ FUNCTION FeaturedResourceRelativeRelationshipFactory__m_duplicate_2__pOO__xBasic
     DIM l_newList AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N70457 AS _INTEGER64
+    DIM jfirst_N70770 AS _INTEGER64
     DIM l_relativeRelationship AS _INTEGER64
     l_list = p_list
     l_layer = p_layer
@@ -165,12 +169,12 @@ FUNCTION FeaturedResourceRelativeRelationshipFactory__m_duplicate_2__pOO__xBasic
         END IF
         
             l_index = 0
-            jfirst_N70457 = -1
+            jfirst_N70770 = -1
             DO
-                IF (NOT jfirst_N70457) THEN
+                IF (NOT jfirst_N70770) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N70457 = 0
+                jfirst_N70770 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF

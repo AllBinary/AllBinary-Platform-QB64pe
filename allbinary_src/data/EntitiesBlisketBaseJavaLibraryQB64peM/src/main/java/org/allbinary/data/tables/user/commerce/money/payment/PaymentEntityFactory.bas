@@ -83,6 +83,9 @@ FUNCTION PaymentEntityFactory__m_getPaymentEntityInstance_0&& (this AS _INTEGER6
     DIM l_commonStrings AS _INTEGER64
         DO
             PaymentEntityFactory__m_getPaymentEntityInstance_0 = PaymentEntity__new_0
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -94,12 +97,15 @@ FUNCTION PaymentEntityFactory__m_getPaymentEntityInstance_0&& (this AS _INTEGER6
                 PaymentEntityFactory__m_getPaymentEntityInstance_0 = 0
                 EXIT FUNCTION
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(PaymentEntityFactory__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_GET_INSTANCE((l_commonStrings)), (l_e))
                 IF (jexc <> 0) THEN
                     PaymentEntityFactory__m_getPaymentEntityInstance_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                PaymentEntityFactory__m_getPaymentEntityInstance_0 = 0
+                EXIT FUNCTION
             END IF
             PaymentEntityFactory__m_getPaymentEntityInstance_0 = 0
             EXIT FUNCTION

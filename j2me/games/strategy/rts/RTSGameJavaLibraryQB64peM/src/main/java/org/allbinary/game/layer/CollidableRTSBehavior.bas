@@ -71,12 +71,21 @@ FUNCTION CollidableRTSBehavior__m_isCollision_2__pOO__xCollidableCompositeLayer_
             CollidableRTSBehavior__m_isCollision_2__pOO__xCollidableCompositeLayer_CollidableCompositeLayer = 0
             EXIT FUNCTION
         END IF
-        IF (l_collisionType = jgetf_PICKUP((l_collisionTypeFactory))) THEN
-        ELSEIF (l_collisionType = jgetf_COLLISION((l_collisionTypeFactory))) THEN
+        IF ((l_collisionType = jgetf_PICKUP((l_collisionTypeFactory))) _ANDALSO (jexc = 0)) THEN
+        ELSEIF (jexc <> 0) THEN
+            CollidableRTSBehavior__m_isCollision_2__pOO__xCollidableCompositeLayer_CollidableCompositeLayer = 0
+            EXIT FUNCTION
+        ELSEIF ((l_collisionType = jgetf_COLLISION((l_collisionTypeFactory))) _ANDALSO (jexc = 0)) THEN
             CollidableRTSBehavior__m_isCollision_2__pOO__xCollidableCompositeLayer_CollidableCompositeLayer = CollidableDestroyableDamageableBehavior__m_isCollision_2__hOO__xCollidableCompositeLayer_CollidableCompositeLayer((this), (l_ownerLayer), (l_collidableInterfaceCompositeInterface))
             EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            CollidableRTSBehavior__m_isCollision_2__pOO__xCollidableCompositeLayer_CollidableCompositeLayer = 0
+            EXIT FUNCTION
         ELSE
-            IF ((((jm_getX2_0((l_collidableInterfaceCompositeInterface)) <= jm_getXP_0((l_ownerLayer))) _ORELSE (jm_getY2_0((l_collidableInterfaceCompositeInterface)) <= jm_getYP_0((l_ownerLayer)))) _ORELSE (jm_getYP_0((l_collidableInterfaceCompositeInterface)) >= jm_getY2_0((l_ownerLayer)))) _ORELSE (jm_getXP_0((l_collidableInterfaceCompositeInterface)) >= jm_getX2_0((l_ownerLayer)))) THEN
+            IF (((((jm_getX2_0((l_collidableInterfaceCompositeInterface)) <= jm_getXP_0((l_ownerLayer))) _ORELSE (jm_getY2_0((l_collidableInterfaceCompositeInterface)) <= jm_getYP_0((l_ownerLayer)))) _ORELSE (jm_getYP_0((l_collidableInterfaceCompositeInterface)) >= jm_getY2_0((l_ownerLayer)))) _ORELSE (jm_getXP_0((l_collidableInterfaceCompositeInterface)) >= jm_getX2_0((l_ownerLayer)))) _ANDALSO (jexc = 0)) THEN
+                CollidableRTSBehavior__m_isCollision_2__pOO__xCollidableCompositeLayer_CollidableCompositeLayer = 0
+                EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
                 CollidableRTSBehavior__m_isCollision_2__pOO__xCollidableCompositeLayer_CollidableCompositeLayer = 0
                 EXIT FUNCTION
             ELSE
@@ -106,13 +115,19 @@ FUNCTION CollidableRTSBehavior__m_collide_2__pOO__xCollidableCompositeLayer_Coll
             CollidableRTSBehavior__m_collide_2__pOO__xCollidableCompositeLayer_CollidableCompositeLayer = 0
             EXIT FUNCTION
         END IF
-        IF (l_collisionType = jgetf_PICKUP((l_collisionTypeFactory))) THEN
-        ELSEIF (l_collisionType = jgetf_COLLISION((l_collisionTypeFactory))) THEN
+        IF ((l_collisionType = jgetf_PICKUP((l_collisionTypeFactory))) _ANDALSO (jexc = 0)) THEN
+        ELSEIF (jexc <> 0) THEN
+            CollidableRTSBehavior__m_collide_2__pOO__xCollidableCompositeLayer_CollidableCompositeLayer = 0
+            EXIT FUNCTION
+        ELSEIF ((l_collisionType = jgetf_COLLISION((l_collisionTypeFactory))) _ANDALSO (jexc = 0)) THEN
             jdis = CollidableDestroyableDamageableBehavior__m_collide_2__hOO__xCollidableCompositeLayer_CollidableCompositeLayer((this), (l_ownerLayer), (l_collidableInterfaceCompositeInterface))
             IF (jexc <> 0) THEN
                 CollidableRTSBehavior__m_collide_2__pOO__xCollidableCompositeLayer_CollidableCompositeLayer = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            CollidableRTSBehavior__m_collide_2__pOO__xCollidableCompositeLayer_CollidableCompositeLayer = 0
+            EXIT FUNCTION
         ELSE
             jdis = jm_collideNone_2__hOO__xCollidableCompositeLayer_CollidableCompositeLayer((this), (l_ownerLayer), (l_collidableInterfaceCompositeInterface))
             IF (jexc <> 0) THEN

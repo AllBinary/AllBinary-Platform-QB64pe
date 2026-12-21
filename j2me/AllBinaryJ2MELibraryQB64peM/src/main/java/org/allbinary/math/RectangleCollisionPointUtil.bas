@@ -79,16 +79,18 @@ FUNCTION RectangleCollisionPointUtil__s_allPointsInside_5__pIIIIO&& (p_rectX1 AS
             jfirst_N66480 = -1
             DO
                 jfirst_N66480 = 0
-                IF (NOT (jr_predec(l_index) >= 0)) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (jr_predec(l_index) >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_point = jr_aget(jgetf_objectArray((l_list)), (l_index))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jnot(jm_isInside_6__hIIIIII((l_rectangleCollisionUtil), (l_rectX1), (l_rectY1), (l_rectX2), (l_rectY2), jm_getX_0((l_point)), jm_getY_0((l_point)))) <> 0) THEN
+            IF ((jnot(jm_isInside_6__hIIIIII((l_rectangleCollisionUtil), (l_rectX1), (l_rectY1), (l_rectX2), (l_rectY2), jm_getX_0((l_point)), jm_getY_0((l_point)))) <> 0) _ANDALSO (jexc = 0)) THEN
                 RectangleCollisionPointUtil__s_allPointsInside_5__pIIIIO = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
@@ -131,16 +133,18 @@ FUNCTION RectangleCollisionPointUtil__s_allPointsInsideCell_7__pIIIIOII&& (p_rec
             jfirst_N66902 = -1
             DO
                 jfirst_N66902 = 0
-                IF (NOT (jr_predec(l_index) >= 0)) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (jr_predec(l_index) >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_point = jr_aget(jgetf_objectArray((l_list)), (l_index))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jnot(jm_isInside_6__hIIIIII((l_rectangleCollisionUtil), (l_rectX1), (l_rectY1), (l_rectX2), (l_rectY2), ji((jm_getX_0((l_point)) * l_xCellSize)), ji((jm_getY_0((l_point)) * l_yCellSize)))) <> 0) THEN
+            IF ((jnot(jm_isInside_6__hIIIIII((l_rectangleCollisionUtil), (l_rectX1), (l_rectY1), (l_rectX2), (l_rectY2), ji((jm_getX_0((l_point)) * l_xCellSize)), ji((jm_getY_0((l_point)) * l_yCellSize)))) <> 0) _ANDALSO (jexc = 0)) THEN
                 RectangleCollisionPointUtil__s_allPointsInsideCell_7__pIIIIOII = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN

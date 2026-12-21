@@ -5556,6 +5556,10 @@ FUNCTION NoDecimalTrigTable__m_antiTan_2__pII&& (this AS _INTEGER64, p_dx AS _IN
         IF (l_dy <> 0) THEN
             l_dxl = (l_dx)
             l_ratio = jldiv(jlmul(NoDecimalTrigTable__uget_SCALE((this)), (l_dxl)), (l_dy))
+            IF (jexc <> 0) THEN
+                NoDecimalTrigTable__m_antiTan_2__pII = 0
+                EXIT FUNCTION
+            END IF
             IF ((l_dx <= 0) _ANDALSO (l_dy < 0)) THEN
                 l_ratio = jm_abslong_1__hL(NoDecimalTrigTable__uget_mathUtil((this)), (l_ratio))
                 IF (jexc <> 0) THEN
@@ -5576,14 +5580,20 @@ FUNCTION NoDecimalTrigTable__m_antiTan_2__pII&& (this AS _INTEGER64, p_dx AS _IN
                     IF (NOT (l_index > 90)) THEN
                         EXIT DO
                     END IF
-                IF (l_ratio <= jr_aget(NoDecimalTrigTable__uget_noDecimalTan((this)), (l_index))) THEN
-                    IF (l_ratio > jr_aget(NoDecimalTrigTable__uget_noDecimalTan((this)), ji((l_index - 1)))) THEN
+                IF ((l_ratio <= jr_aget(NoDecimalTrigTable__uget_noDecimalTan((this)), (l_index))) _ANDALSO (jexc = 0)) THEN
+                    IF ((l_ratio > jr_aget(NoDecimalTrigTable__uget_noDecimalTan((this)), ji((l_index - 1)))) _ANDALSO (jexc = 0)) THEN
                         NoDecimalTrigTable__m_antiTan_2__pII = (jr_i16((l_index)))
                         EXIT FUNCTION
-                    ELSEIF ((jr_aget(NoDecimalTrigTable__uget_noDecimalTan((this)), ji((l_index - 1))) = l_MAX_VALUE) _ANDALSO (l_ratio > l_MIN_VALUE)) THEN
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
+                    ELSEIF (((jr_aget(NoDecimalTrigTable__uget_noDecimalTan((this)), ji((l_index - 1))) = l_MAX_VALUE) _ANDALSO (l_ratio > l_MIN_VALUE)) _ANDALSO (jexc = 0)) THEN
                         NoDecimalTrigTable__m_antiTan_2__pII = (jr_i16((l_index)))
                         EXIT FUNCTION
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
@@ -5602,9 +5612,11 @@ FUNCTION NoDecimalTrigTable__m_antiTan_2__pII&& (this AS _INTEGER64, p_dx AS _IN
                     IF (NOT (l_index > 180)) THEN
                         EXIT DO
                     END IF
-                IF ((l_ratio < jr_aget(NoDecimalTrigTable__uget_noDecimalTan((this)), (l_index))) _ANDALSO (l_ratio >= jr_aget(NoDecimalTrigTable__uget_noDecimalTan((this)), ji((l_index - 1))))) THEN
+                IF (((l_ratio < jr_aget(NoDecimalTrigTable__uget_noDecimalTan((this)), (l_index))) _ANDALSO (l_ratio >= jr_aget(NoDecimalTrigTable__uget_noDecimalTan((this)), ji((l_index - 1))))) _ANDALSO (jexc = 0)) THEN
                     NoDecimalTrigTable__m_antiTan_2__pII = (jr_i16((l_index)))
                     EXIT FUNCTION
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
@@ -5620,17 +5632,23 @@ FUNCTION NoDecimalTrigTable__m_antiTan_2__pII&& (this AS _INTEGER64, p_dx AS _IN
                         l_index = ji((l_index - 1))
                     END IF
                     jfirst_N106089 = 0
-                    IF (NOT (l_index > 270)) THEN
+                    IF ((jexc <> 0) _ORELSE (NOT (l_index > 270) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
-                IF (l_ratio < jr_aget(NoDecimalTrigTable__uget_noDecimalTan((this)), (l_index))) THEN
-                    IF (l_ratio >= jr_aget(NoDecimalTrigTable__uget_noDecimalTan((this)), ji((l_index - 1)))) THEN
+                IF ((l_ratio < jr_aget(NoDecimalTrigTable__uget_noDecimalTan((this)), (l_index))) _ANDALSO (jexc = 0)) THEN
+                    IF ((l_ratio >= jr_aget(NoDecimalTrigTable__uget_noDecimalTan((this)), ji((l_index - 1)))) _ANDALSO (jexc = 0)) THEN
                         NoDecimalTrigTable__m_antiTan_2__pII = (jr_i16((l_index)))
                         EXIT FUNCTION
-                    ELSEIF ((jr_aget(NoDecimalTrigTable__uget_noDecimalTan((this)), ji((l_index - 1))) = l_MAX_VALUE) _ANDALSO (l_ratio >= l_MIN_VALUE)) THEN
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
+                    ELSEIF (((jr_aget(NoDecimalTrigTable__uget_noDecimalTan((this)), ji((l_index - 1))) = l_MAX_VALUE) _ANDALSO (l_ratio >= l_MIN_VALUE)) _ANDALSO (jexc = 0)) THEN
                         NoDecimalTrigTable__m_antiTan_2__pII = (jr_i16((l_index)))
                         EXIT FUNCTION
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
@@ -5649,9 +5667,11 @@ FUNCTION NoDecimalTrigTable__m_antiTan_2__pII&& (this AS _INTEGER64, p_dx AS _IN
                     IF (NOT (l_index > 0)) THEN
                         EXIT DO
                     END IF
-                IF ((l_ratio < jr_aget(NoDecimalTrigTable__uget_noDecimalTan((this)), (l_index))) _ANDALSO (l_ratio >= jr_aget(NoDecimalTrigTable__uget_noDecimalTan((this)), ji((l_index - 1))))) THEN
+                IF (((l_ratio < jr_aget(NoDecimalTrigTable__uget_noDecimalTan((this)), (l_index))) _ANDALSO (l_ratio >= jr_aget(NoDecimalTrigTable__uget_noDecimalTan((this)), ji((l_index - 1))))) _ANDALSO (jexc = 0)) THEN
                     NoDecimalTrigTable__m_antiTan_2__pII = (jr_i16((l_index)))
                     EXIT FUNCTION
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
@@ -5818,7 +5838,7 @@ FUNCTION NoDecimalTrigTable__m_antiTanDebug_4__pIIII&& (this AS _INTEGER64, p_sc
                     l_index = ji((l_index + 1))
                 END IF
                 jfirst_N108493 = 0
-                IF (NOT (l_index < jr_alen((l_dx)))) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_dx))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             
@@ -5829,7 +5849,7 @@ FUNCTION NoDecimalTrigTable__m_antiTanDebug_4__pIIII&& (this AS _INTEGER64, p_sc
                         l_index2 = ji((l_index2 + 1))
                     END IF
                     jfirst_N108501 = 0
-                    IF (NOT (l_index2 < jr_alen((l_dy)))) THEN
+                    IF ((jexc <> 0) _ORELSE (NOT (l_index2 < jr_alen((l_dy))) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
                 l_angleOfTarget = jm_antiTan_2__hII((this), jr_aget((l_dx), (l_index)), jr_aget((l_dy), (l_index2)))

@@ -119,12 +119,15 @@ FUNCTION PathCacheFactory__m_removeAll_0&& (this AS _INTEGER64)
             PathCacheFactory__m_removeAll_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_size_0(PathCacheFactory__uget_hashtable((this))) > 0) THEN
+        IF ((jm_size_0(PathCacheFactory__uget_hashtable((this))) > 0) _ANDALSO (jexc = 0)) THEN
             jdis = jthrow(Exception__new_1(jr_str("Did not clear")))
             IF (jexc <> 0) THEN
                 PathCacheFactory__m_removeAll_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            PathCacheFactory__m_removeAll_0 = 0
+            EXIT FUNCTION
         END IF
     PathCacheFactory__m_removeAll_0 = 0
     EXIT FUNCTION

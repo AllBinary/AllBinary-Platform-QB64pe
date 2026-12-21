@@ -120,12 +120,14 @@ FUNCTION ResourceLoadingLevelFactory__m_getLevelString_1__pI&& (this AS _INTEGER
                     l_index = ji((l_index + 1))
                 END IF
                 jfirst_N66737 = 0
-                IF (NOT (l_index < jr_alen(ResourceLoadingLevelFactory__uget_RESOURCE_LOADING_LEVEL_ARRAY((this))))) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen(ResourceLoadingLevelFactory__uget_RESOURCE_LOADING_LEVEL_ARRAY((this)))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
-            IF (l_level = jm_getLevel_0(jr_aget(ResourceLoadingLevelFactory__uget_RESOURCE_LOADING_LEVEL_ARRAY((this)), (l_index)))) THEN
+            IF ((l_level = jm_getLevel_0(jr_aget(ResourceLoadingLevelFactory__uget_RESOURCE_LOADING_LEVEL_ARRAY((this)), (l_index)))) _ANDALSO (jexc = 0)) THEN
                 ResourceLoadingLevelFactory__m_getLevelString_1__pI = jm_getName_0(jr_aget(ResourceLoadingLevelFactory__uget_RESOURCE_LOADING_LEVEL_ARRAY((this)), (l_index)))
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN

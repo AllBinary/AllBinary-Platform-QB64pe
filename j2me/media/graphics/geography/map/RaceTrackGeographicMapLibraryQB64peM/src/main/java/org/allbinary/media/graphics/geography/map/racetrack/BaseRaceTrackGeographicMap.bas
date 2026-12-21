@@ -68,7 +68,7 @@ FUNCTION BaseRaceTrackGeographicMap__init_7&& (this AS _INTEGER64, p_raceTrackIn
             BaseRaceTrackGeographicMap__init_7 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_getColumns_0((l_miniTiledLayer)) <> jm_getColumns_0(jm_getGeographicMapCellPositionFactory_0((this)))) THEN
+        IF ((jm_getColumns_0((l_miniTiledLayer)) <> jm_getColumns_0(jm_getGeographicMapCellPositionFactory_0((this)))) _ANDALSO (jexc = 0)) THEN
             l_error = jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0, jr_str("RaceTrackMap has incorrect Mini Map columns: ")), jm_getColumns_0((l_miniTiledLayer))), jr_str(" != ")), jm_getColumns_0(jm_getGeographicMapCellPositionFactory_0((this)))))
             IF (jexc <> 0) THEN
                 BaseRaceTrackGeographicMap__init_7 = 0
@@ -89,8 +89,11 @@ FUNCTION BaseRaceTrackGeographicMap__init_7&& (this AS _INTEGER64, p_raceTrackIn
                 BaseRaceTrackGeographicMap__init_7 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            BaseRaceTrackGeographicMap__init_7 = 0
+            EXIT FUNCTION
         END IF
-        IF (jm_getRows_0((l_miniTiledLayer)) <> jm_getRows_0(jm_getGeographicMapCellPositionFactory_0((this)))) THEN
+        IF ((jm_getRows_0((l_miniTiledLayer)) <> jm_getRows_0(jm_getGeographicMapCellPositionFactory_0((this)))) _ANDALSO (jexc = 0)) THEN
             l_error = jr_str("RaceTrackMap has incorrect Mini Map rows")
             l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
@@ -107,6 +110,9 @@ FUNCTION BaseRaceTrackGeographicMap__init_7&& (this AS _INTEGER64, p_raceTrackIn
                 BaseRaceTrackGeographicMap__init_7 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            BaseRaceTrackGeographicMap__init_7 = 0
+            EXIT FUNCTION
         END IF
     BaseRaceTrackGeographicMap__init_7 = 0
     EXIT FUNCTION

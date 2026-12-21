@@ -134,8 +134,8 @@ FUNCTION AllBinaryCollisionManager__m_collide_3__pOOO__xLayerManager_CollidableI
             AllBinaryCollisionManager__m_collide_3__pOOO__xLayerManager_CollidableInterfaceCompositeInterface_CollidableInterfaceCompositeInterface = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isCollidable_1__hO__xCollidableCompositeLayer((l_collidableBase2), (l_collidableInterfaceCompositeInterface)) <> 0) THEN
-            IF (jm_isCollisionInterface_2__hOO__xCollidableCompositeLayer_CollidableInterfaceCompositeInterface((l_collidableBase), (l_collidableInterfaceCompositeInterface), (l_collidableInterfaceCompositeInterface2)) <> 0) THEN
+        IF ((jm_isCollidable_1__hO__xCollidableCompositeLayer((l_collidableBase2), (l_collidableInterfaceCompositeInterface)) <> 0) _ANDALSO (jexc = 0)) THEN
+            IF ((jm_isCollisionInterface_2__hOO__xCollidableCompositeLayer_CollidableInterfaceCompositeInterface((l_collidableBase), (l_collidableInterfaceCompositeInterface), (l_collidableInterfaceCompositeInterface2)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_collideInterface_2__hOO__xCollidableCompositeLayer_CollidableInterfaceCompositeInterface((l_collidableBase), (l_collidableInterfaceCompositeInterface), (l_collidableInterfaceCompositeInterface2))
                 IF (jexc <> 0) THEN
                     AllBinaryCollisionManager__m_collide_3__pOOO__xLayerManager_CollidableInterfaceCompositeInterface_CollidableInterfaceCompositeInterface = 0
@@ -146,7 +146,13 @@ FUNCTION AllBinaryCollisionManager__m_collide_3__pOOO__xLayerManager_CollidableI
                     AllBinaryCollisionManager__m_collide_3__pOOO__xLayerManager_CollidableInterfaceCompositeInterface_CollidableInterfaceCompositeInterface = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                AllBinaryCollisionManager__m_collide_3__pOOO__xLayerManager_CollidableInterfaceCompositeInterface_CollidableInterfaceCompositeInterface = 0
+                EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            AllBinaryCollisionManager__m_collide_3__pOOO__xLayerManager_CollidableInterfaceCompositeInterface_CollidableInterfaceCompositeInterface = 0
+            EXIT FUNCTION
         END IF
     AllBinaryCollisionManager__m_collide_3__pOOO__xLayerManager_CollidableInterfaceCompositeInterface_CollidableInterfaceCompositeInterface = 0
     EXIT FUNCTION

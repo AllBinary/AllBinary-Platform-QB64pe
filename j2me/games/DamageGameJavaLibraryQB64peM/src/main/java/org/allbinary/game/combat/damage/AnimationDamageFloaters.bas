@@ -62,7 +62,7 @@ FUNCTION AnimationDamageFloaters__init_4&& (this AS _INTEGER64, p_layerInterface
                     l_index = ji((l_index - 1))
                 END IF
                 jfirst_N71441 = 0
-                IF (NOT (l_index >= 0)) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jm_setFrame_1__hI(jr_aget(AnimationDamageFloaters__uget_animationInterfaceArray((this)), (l_index)), ji((jm_getSize_0(jr_aget(AnimationDamageFloaters__uget_animationInterfaceArray((this)), (l_index))) - 1)))
@@ -153,14 +153,14 @@ FUNCTION AnimationDamageFloaters__m_paint_1__pO__xGraphics&& (this AS _INTEGER64
                         l_index = ji((l_index + 1))
                     END IF
                     jfirst_N72169 = 0
-                    IF (NOT (l_index < jr_alen(AnimationDamageFloaters__uget_animationInterfaceArray((this))))) THEN
+                    IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen(AnimationDamageFloaters__uget_animationInterfaceArray((this)))) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
                 l_animationInterface = jr_aget(AnimationDamageFloaters__uget_animationInterfaceArray((this)), (l_index))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_getFrame_0((l_animationInterface)) < ji((jm_getAnimationSize_0((l_animationInterface)) - 1))) THEN
+                IF ((jm_getFrame_0((l_animationInterface)) < ji((jm_getAnimationSize_0((l_animationInterface)) - 1))) _ANDALSO (jexc = 0)) THEN
                     l_delta = ji((jm_getFrame_0((l_animationInterface)) * 20))
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -173,6 +173,8 @@ FUNCTION AnimationDamageFloaters__m_paint_1__pO__xGraphics&& (this AS _INTEGER64
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 LOOP
             IF (jexc <> 0) THEN

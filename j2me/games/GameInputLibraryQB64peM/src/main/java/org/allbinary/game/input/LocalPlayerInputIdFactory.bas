@@ -96,7 +96,7 @@ FUNCTION LocalPlayerInputIdFactory__init_0&& (this AS _INTEGER64)
                     l_index = ji((l_index - 1))
                 END IF
                 jfirst_N67697 = 0
-                IF (NOT (l_index >= 0)) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jr_aset(LocalPlayerInputIdFactory__uget_deviceIdToplayerId((this)), (l_index), (-1))
@@ -167,9 +167,11 @@ FUNCTION LocalPlayerInputIdFactory__m_getPlayerForDevice_1__pI&& (this AS _INTEG
                     IF (NOT (l_index >= 0)) THEN
                         EXIT DO
                     END IF
-                IF (jr_aget(LocalPlayerInputIdFactory__uget_playerIdToDeviceId((this)), (l_index)) = l_deviceId) THEN
+                IF ((jr_aget(LocalPlayerInputIdFactory__uget_playerIdToDeviceId((this)), (l_index)) = l_deviceId) _ANDALSO (jexc = 0)) THEN
                     LocalPlayerInputIdFactory__m_getPlayerForDevice_1__pI = l_index
                     EXIT FUNCTION
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
@@ -228,8 +230,10 @@ FUNCTION LocalPlayerInputIdFactory__m_getTotalDevicesInPlay_0&& (this AS _INTEGE
                 IF (NOT (l_index >= 0)) THEN
                     EXIT DO
                 END IF
-            IF (jr_aget(LocalPlayerInputIdFactory__uget_playersInPlay((this)), (l_index)) = 1) THEN
+            IF ((jr_aget(LocalPlayerInputIdFactory__uget_playersInPlay((this)), (l_index)) = 1) _ANDALSO (jexc = 0)) THEN
                 l_total = ji((l_total + 1))
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN

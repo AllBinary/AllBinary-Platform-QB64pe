@@ -45,12 +45,15 @@ FUNCTION DownTouchInputToGameKeyEventAction__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION DownTouchInputToGameKeyEventAction__s_getInstance_0&&
     jdis = DownTouchInputToGameKeyEventAction__clinit
-        IF (DownTouchInputToGameKeyEventAction__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+        IF ((DownTouchInputToGameKeyEventAction__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             jdis = DownTouchInputToGameKeyEventAction__sset_instance(DownTouchInputToGameKeyEventAction__new_0)
             IF (jexc <> 0) THEN
                 DownTouchInputToGameKeyEventAction__s_getInstance_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            DownTouchInputToGameKeyEventAction__s_getInstance_0 = 0
+            EXIT FUNCTION
         END IF
         DownTouchInputToGameKeyEventAction__s_getInstance_0 = DownTouchInputToGameKeyEventAction__sget_instance
         EXIT FUNCTION

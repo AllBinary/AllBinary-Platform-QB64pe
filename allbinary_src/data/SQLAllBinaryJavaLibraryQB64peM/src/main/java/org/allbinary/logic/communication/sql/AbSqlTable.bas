@@ -102,25 +102,33 @@ FUNCTION AbSqlTable__m_createTable_1__pS&& (this AS _INTEGER64, p_data AS _INTEG
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(AbSqlTable__uget_logUtil((this)), jr_concat(jr_concat(jr_concat(AbSqlTable__uget_TABLE_CREATION_SUCCESS((this)), AbSqlTable__uget_tableName((this))), jr_str(" with statement: ")), (l_data)), (this), AbSqlTable__uget_METHOD_CREATED_TABLE((this)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             AbSqlTable__m_createTable_1__pS = jr_concat(AbSqlTable__uget_tableName((this)), jgetf_CREATE_RETURN(AbSqlTable__uget_sqlStrings((this))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(AbSqlTable__uget_logUtil((this)), jr_concat(jr_concat(jr_concat(jr_str("Table Creation Failed: "), AbSqlTable__uget_tableName((this))), jr_str(" with statement: ")), (l_data)), (this), AbSqlTable__uget_METHOD_CREATED_TABLE((this)), (l_e))
                 IF (jexc <> 0) THEN
                     AbSqlTable__m_createTable_1__pS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                AbSqlTable__m_createTable_1__pS = 0
+                EXIT FUNCTION
             END IF
             AbSqlTable__m_createTable_1__pS = jr_concat(jr_concat(jr_str("Failed to Create "), AbSqlTable__uget_tableName((this))), jr_str(" table."))
             EXIT FUNCTION
@@ -136,16 +144,22 @@ FUNCTION AbSqlTable__m_dropTable_0&& (this AS _INTEGER64)
     DIM l_sqlStatement AS _INTEGER64
     DIM l_e AS _INTEGER64
         l_sqlStatement = jr_concat(jgetf_DROP_TABLE(AbSqlTable__uget_sqlStrings((this))), AbSqlTable__uget_tableName((this)))
+        IF (jexc <> 0) THEN
+            AbSqlTable__m_dropTable_0 = 0
+            EXIT FUNCTION
+        END IF
         DO
             jdis = jm_executeSQLStatement_1__hS((this), (l_sqlStatement))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-                jdis = jm_putF_3__hSOS(AbSqlTable__uget_logUtil((this)), jr_concat(jr_strOf(AbSqlTable__uget_SUCCESS_SQL_STATEMENT((this))), (l_sqlStatement)), (this), AbSqlTable__uget_METHOD_DROP_TABLE((this)))
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_putF_3__hSOS(AbSqlTable__uget_logUtil((this)), jr_concat(AbSqlTable__uget_SUCCESS_SQL_STATEMENT((this)), (l_sqlStatement)), (this), AbSqlTable__uget_METHOD_DROP_TABLE((this)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             AbSqlTable__m_dropTable_0 = jr_concat(AbSqlTable__uget_tableName((this)), AbSqlTable__uget_DROPPED_SUCCESS((this)))
             EXIT FUNCTION
@@ -154,12 +168,15 @@ FUNCTION AbSqlTable__m_dropTable_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-                jdis = jm_put_4__hSOSU(AbSqlTable__uget_logUtil((this)), jr_concat(jr_strOf(AbSqlTable__uget_FAILED_SQL_STATEMENT((this))), (l_sqlStatement)), (this), AbSqlTable__uget_METHOD_DROP_TABLE((this)), (l_e))
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_put_4__hSOSU(AbSqlTable__uget_logUtil((this)), jr_concat(AbSqlTable__uget_FAILED_SQL_STATEMENT((this)), (l_sqlStatement)), (this), AbSqlTable__uget_METHOD_DROP_TABLE((this)), (l_e))
                 IF (jexc <> 0) THEN
                     AbSqlTable__m_dropTable_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                AbSqlTable__m_dropTable_0 = 0
+                EXIT FUNCTION
             END IF
             AbSqlTable__m_dropTable_0 = jr_concat(jr_concat(jr_str("Failed to Drop "), AbSqlTable__uget_tableName((this))), jr_str(" table."))
             EXIT FUNCTION

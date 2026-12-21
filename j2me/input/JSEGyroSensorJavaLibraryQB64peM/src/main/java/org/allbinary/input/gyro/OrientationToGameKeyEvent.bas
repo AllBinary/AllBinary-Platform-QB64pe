@@ -43,12 +43,15 @@ FUNCTION OrientationToGameKeyEvent__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = OrientationToGameKeyEvent__initFields((this))
-        IF (jm_isFeature_1__hU(Features__s_getInstance_0, jgetf_NO_ORIENTATION(SensorFeatureFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_isFeature_1__hU(Features__s_getInstance_0, jgetf_NO_ORIENTATION(SensorFeatureFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = OrientationToGameKeyEvent__uset_allBinaryGyroSensor((this), NoGyroSensor__new_0)
             IF (jexc <> 0) THEN
                 OrientationToGameKeyEvent__init_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            OrientationToGameKeyEvent__init_0 = 0
+            EXIT FUNCTION
         ELSE
             jdis = jthrow(Exception__new_1(jr_str("Not Such Feature")))
             IF (jexc <> 0) THEN

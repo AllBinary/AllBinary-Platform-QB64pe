@@ -208,7 +208,7 @@ FUNCTION FeaturedResourceFactory__m_init_1__pI&& (this AS _INTEGER64, p_level AS
             FeaturedResourceFactory__m_init_1__pI = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isFeature_1__hU((l_features), jgetf_IMAGE_GRAPHICS((l_graphicsFeatureFactory))) <> 0) THEN
+        IF ((jm_isFeature_1__hU((l_features), jgetf_IMAGE_GRAPHICS((l_graphicsFeatureFactory))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_delete_2__hII((l_stringBuffer), 0, jm_length_0((l_stringBuffer)))
             IF (jexc <> 0) THEN
                 FeaturedResourceFactory__m_init_1__pI = 0
@@ -259,6 +259,9 @@ FUNCTION FeaturedResourceFactory__m_init_1__pI&& (this AS _INTEGER64, p_level AS
                 FeaturedResourceFactory__m_init_1__pI = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            FeaturedResourceFactory__m_init_1__pI = 0
+            EXIT FUNCTION
         END IF
     FeaturedResourceFactory__m_init_1__pI = 0
     EXIT FUNCTION

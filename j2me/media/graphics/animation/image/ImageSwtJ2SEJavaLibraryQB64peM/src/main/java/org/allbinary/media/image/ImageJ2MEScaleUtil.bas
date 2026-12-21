@@ -92,7 +92,7 @@ FUNCTION ImageJ2MEScaleUtil__m_scaleArray_3__pAII__xImageA_int_int&& (this AS _I
             jfirst_N71474 = -1
             DO
                 jfirst_N71474 = 0
-                IF (NOT (jr_predec(l_index) >= 0)) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (jr_predec(l_index) >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jr_aset((l_scaledImages), (l_index), jm_scale_3__hOII((this), jr_aget((l_images), (l_index)), (l_width), (l_height)))

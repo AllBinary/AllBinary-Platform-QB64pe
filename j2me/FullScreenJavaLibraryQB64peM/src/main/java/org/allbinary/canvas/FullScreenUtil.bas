@@ -106,12 +106,15 @@ FUNCTION FullScreenUtil__m_init_1__pO__xCanvas&& (this AS _INTEGER64, p_fullScre
             FullScreenUtil__m_init_1__pO__xCanvas = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isFeature_1__hU((l_features), jgetf_FULL_SCREEN((l_mainFeatureFactory))) <> 0) THEN
+        IF ((jm_isFeature_1__hU((l_features), jgetf_FULL_SCREEN((l_mainFeatureFactory))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setFullScreenMode_1__hZ((l_fullScreenInterface), 1)
             IF (jexc <> 0) THEN
                 FullScreenUtil__m_init_1__pO__xCanvas = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            FullScreenUtil__m_init_1__pO__xCanvas = 0
+            EXIT FUNCTION
         ELSE
             jdis = jm_setFullScreenMode_1__hZ((l_fullScreenInterface), 0)
             IF (jexc <> 0) THEN
@@ -137,8 +140,11 @@ FUNCTION FullScreenUtil__m_isScreenChange_1__pZ&& (this AS _INTEGER64, p_isFullS
             FullScreenUtil__m_isScreenChange_1__pZ = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isFeature_1__hU((l_features), jgetf_FULL_SCREEN((l_mainFeatureFactory))) <> l_isFullScreen) THEN
+        IF ((jm_isFeature_1__hU((l_features), jgetf_FULL_SCREEN((l_mainFeatureFactory))) <> l_isFullScreen) _ANDALSO (jexc = 0)) THEN
             FullScreenUtil__m_isScreenChange_1__pZ = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            FullScreenUtil__m_isScreenChange_1__pZ = 0
             EXIT FUNCTION
         END IF
         FullScreenUtil__m_isScreenChange_1__pZ = 0

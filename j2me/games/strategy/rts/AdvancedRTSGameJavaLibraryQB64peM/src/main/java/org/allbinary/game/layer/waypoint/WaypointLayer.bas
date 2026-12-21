@@ -102,12 +102,15 @@ END FUNCTION
 FUNCTION WaypointLayer__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-        IF (jm_isVisible_0((this)) <> 0) THEN
+        IF ((jm_isVisible_0((this)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = AdvancedRTSGameLayer__m_paint_1__hO__xGraphics((this), (l_graphics))
             IF (jexc <> 0) THEN
                 WaypointLayer__m_paint_1__pO__xGraphics = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            WaypointLayer__m_paint_1__pO__xGraphics = 0
+            EXIT FUNCTION
         END IF
     WaypointLayer__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
@@ -163,12 +166,15 @@ FUNCTION WaypointLayer__m_setDestroyed_1__pZ&& (this AS _INTEGER64, p_destroyed 
             WaypointLayer__m_setDestroyed_1__pZ = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isDestroyed_0((this)) <> 0) THEN
+        IF ((jm_isDestroyed_0((this)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_removeLayer_1__hO(WaypointCellPositionHistory__s_getInstance_0, (this))
             IF (jexc <> 0) THEN
                 WaypointLayer__m_setDestroyed_1__pZ = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            WaypointLayer__m_setDestroyed_1__pZ = 0
+            EXIT FUNCTION
         END IF
     WaypointLayer__m_setDestroyed_1__pZ = 0
     EXIT FUNCTION

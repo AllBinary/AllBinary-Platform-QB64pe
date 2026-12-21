@@ -124,7 +124,7 @@ FUNCTION HighScoresCanvasLevelChangeInputProcessor__m_update_0&& (this AS _INTEG
     DIM l_list AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N80030 AS _INTEGER64
+    DIM jfirst_N80108 AS _INTEGER64
     DIM l_anyType AS _INTEGER64
     DIM l_key AS _INTEGER64
         l_list = jm_getGameKeyEventList_0((this))
@@ -139,12 +139,12 @@ FUNCTION HighScoresCanvasLevelChangeInputProcessor__m_update_0&& (this AS _INTEG
         END IF
         
             l_index = 0
-            jfirst_N80030 = -1
+            jfirst_N80108 = -1
             DO
-                IF (NOT jfirst_N80030) THEN
+                IF (NOT jfirst_N80108) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N80030 = 0
+                jfirst_N80108 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF

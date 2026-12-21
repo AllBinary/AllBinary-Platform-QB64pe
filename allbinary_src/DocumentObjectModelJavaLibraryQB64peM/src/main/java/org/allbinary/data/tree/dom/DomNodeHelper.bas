@@ -65,7 +65,7 @@ FUNCTION DomNodeHelper__s_getFirstChildElement_1__pO&& (p_parentNode AS _INTEGER
             DomNodeHelper__s_getFirstChildElement_1__pO = 0
             EXIT FUNCTION
         END IF
-        IF ((l_node <> 0) _ANDALSO (jm_getNodeType_0((l_node)) <> Node__sget_ELEMENT_NODE)) THEN
+        IF (((l_node <> 0) _ANDALSO (jm_getNodeType_0((l_node)) <> Node__sget_ELEMENT_NODE)) _ANDALSO (jexc = 0)) THEN
             l_nodeList = jm_getChildNodes_0((l_parentNode))
             IF (jexc <> 0) THEN
                 DomNodeHelper__s_getFirstChildElement_1__pO = 0
@@ -79,14 +79,16 @@ FUNCTION DomNodeHelper__s_getFirstChildElement_1__pO&& (p_parentNode AS _INTEGER
                         l_index = ji((l_index + 1))
                     END IF
                     jfirst_N68371 = 0
-                    IF (NOT (l_index < jm_getLength_0((l_nodeList)))) THEN
+                    IF ((jexc <> 0) _ORELSE (NOT (l_index < jm_getLength_0((l_nodeList))) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
                 l_node = jm_item_1__hI((l_nodeList), (l_index))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_getNodeType_0((l_node)) = 1) THEN
+                IF ((jm_getNodeType_0((l_node)) = 1) _ANDALSO (jexc = 0)) THEN
+                    EXIT DO
+                ELSEIF (jexc <> 0) THEN
                     EXIT DO
                 END IF
                 LOOP
@@ -94,6 +96,9 @@ FUNCTION DomNodeHelper__s_getFirstChildElement_1__pO&& (p_parentNode AS _INTEGER
                 DomNodeHelper__s_getFirstChildElement_1__pO = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            DomNodeHelper__s_getFirstChildElement_1__pO = 0
+            EXIT FUNCTION
         END IF
         DomNodeHelper__s_getFirstChildElement_1__pO = l_node
         EXIT FUNCTION
@@ -164,20 +169,22 @@ FUNCTION DomNodeHelper__s_getTextNodesValue_1__pO&& (p_node AS _INTEGER64)
                     l_index = ji((l_index + 1))
                 END IF
                 jfirst_N69045 = 0
-                IF (NOT (l_index < jm_getLength_0((l_nodeList)))) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index < jm_getLength_0((l_nodeList))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_nodeTextNode = jm_item_1__hI((l_nodeList), (l_index))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_getNodeType_0((l_nodeTextNode)) = Node__sget_TEXT_NODE) THEN
+            IF ((jm_getNodeType_0((l_nodeTextNode)) = Node__sget_TEXT_NODE) _ANDALSO (jexc = 0)) THEN
                 IF (l_nodeTextNode <> 0) THEN
                     jdis = jm_append_1__hU((l_stringBuffer), jm_getNodeValue_0((l_nodeTextNode)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN

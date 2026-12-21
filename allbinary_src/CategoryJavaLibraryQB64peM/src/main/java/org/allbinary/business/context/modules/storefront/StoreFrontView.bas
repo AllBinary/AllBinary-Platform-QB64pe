@@ -46,7 +46,7 @@ FUNCTION StoreFrontView__init_1&& (this AS _INTEGER64, p_storeFrontInterface AS 
         EXIT FUNCTION
     END IF
     jdis = StoreFrontView__initFields((this))
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
                 StoreFrontView__init_1 = 0
@@ -57,6 +57,9 @@ FUNCTION StoreFrontView__init_1&& (this AS _INTEGER64, p_storeFrontInterface AS 
                 StoreFrontView__init_1 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            StoreFrontView__init_1 = 0
+            EXIT FUNCTION
         END IF
         jdis = StoreFrontView__uset_storeFrontInterface((this), (l_storeFrontInterface))
     StoreFrontView__init_1 = 0

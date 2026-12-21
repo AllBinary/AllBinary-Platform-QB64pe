@@ -166,7 +166,7 @@ FUNCTION TextAnimation__m_paintXYNoUpdate_3__pOII__xGraphics_int_int&& (this AS 
     DIM l_y AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N77461 AS _INTEGER64
+    DIM jfirst_N77475 AS _INTEGER64
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
@@ -176,14 +176,18 @@ FUNCTION TextAnimation__m_paintXYNoUpdate_3__pOII__xGraphics_int_int&& (this AS 
             EXIT FUNCTION
         END IF
         l_size = jr_alen(TextAnimation__uget_textArrayP((this)))
+        IF (jexc <> 0) THEN
+            TextAnimation__m_paintXYNoUpdate_3__pOII__xGraphics_int_int = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = 0
-            jfirst_N77461 = -1
+            jfirst_N77475 = -1
             DO
-                IF (NOT jfirst_N77461) THEN
+                IF (NOT jfirst_N77475) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N77461 = 0
+                jfirst_N77475 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -221,14 +225,14 @@ FUNCTION TextAnimation__m_setText_1__pS&& (this AS _INTEGER64, p_text AS _INTEGE
     DIM l_endIndex AS _INTEGER64
     DIM l_textArray AS _INTEGER64
     DIM l_size AS _INTEGER64
-    DIM jfirst_N78534 AS _INTEGER64
+    DIM jfirst_N78548 AS _INTEGER64
     l_text = p_text
         l_list = BasicArrayListD__new_0
         IF (jexc <> 0) THEN
             TextAnimation__m_setText_1__pS = 0
             EXIT FUNCTION
         END IF
-        IF (jm_length_0((l_text)) > 0) THEN
+        IF ((jm_length_0((l_text)) > 0) _ANDALSO (jexc = 0)) THEN
             l_index = 0
             l_startIndex = 0
             l_endIndex = 0
@@ -258,8 +262,11 @@ FUNCTION TextAnimation__m_setText_1__pS&& (this AS _INTEGER64, p_text AS _INTEGE
                 TextAnimation__m_setText_1__pS = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            TextAnimation__m_setText_1__pS = 0
+            EXIT FUNCTION
         END IF
-        IF (jm_size_0((l_list)) > 0) THEN
+        IF ((jm_size_0((l_list)) > 0) _ANDALSO (jexc = 0)) THEN
             l_textArray = jr_newArray(jm_size_0((l_list)))
             IF (jexc <> 0) THEN
                 TextAnimation__m_setText_1__pS = 0
@@ -272,12 +279,12 @@ FUNCTION TextAnimation__m_setText_1__pS&& (this AS _INTEGER64, p_text AS _INTEGE
             END IF
             
                 l_index = 0
-                jfirst_N78534 = -1
+                jfirst_N78548 = -1
                 DO
-                    IF (NOT jfirst_N78534) THEN
+                    IF (NOT jfirst_N78548) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N78534 = 0
+                    jfirst_N78548 = 0
                     IF (NOT (l_index < l_size)) THEN
                         EXIT DO
                     END IF
@@ -291,6 +298,9 @@ FUNCTION TextAnimation__m_setText_1__pS&& (this AS _INTEGER64, p_text AS _INTEGE
                 EXIT FUNCTION
             END IF
             jdis = TextAnimation__uset_textArrayP((this), (l_textArray))
+        ELSEIF (jexc <> 0) THEN
+            TextAnimation__m_setText_1__pS = 0
+            EXIT FUNCTION
         ELSE
             jdis = TextAnimation__uset_textArrayP((this), jgetf_ONE_EMPTY_STRING_ARRAY(StringUtil__s_getInstance_0))
             IF (jexc <> 0) THEN

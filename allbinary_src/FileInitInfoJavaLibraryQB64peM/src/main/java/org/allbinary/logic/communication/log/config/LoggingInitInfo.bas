@@ -165,7 +165,7 @@ FUNCTION LoggingInitInfo__s_read_0&&
     DIM l_logConfigNodeVector AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_i AS _INTEGER64
-    DIM jfirst_N73116 AS _INTEGER64
+    DIM jfirst_N73130 AS _INTEGER64
     DIM l_node AS _INTEGER64
     DIM l_logConfigInfo AS _INTEGER64
     DIM l_e AS _INTEGER64
@@ -197,12 +197,12 @@ FUNCTION LoggingInitInfo__s_read_0&&
             END IF
             
                 l_i = 0
-                jfirst_N73116 = -1
+                jfirst_N73130 = -1
                 DO
-                    IF (NOT jfirst_N73116) THEN
+                    IF (NOT jfirst_N73130) THEN
                         l_i = ji((l_i + 1))
                     END IF
-                    jfirst_N73116 = 0
+                    jfirst_N73130 = 0
                     IF (NOT (l_i < l_size)) THEN
                         EXIT DO
                     END IF
@@ -308,7 +308,7 @@ FUNCTION LoggingInitInfo__s_getTypeNameList_0&&
     DIM l_allLogTypeVector AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N74075 AS _INTEGER64
+    DIM jfirst_N74089 AS _INTEGER64
     DIM l_logConfigInfo AS _INTEGER64
     DIM l_logTypeVector AS _INTEGER64
     jdis = LoggingInitInfo__clinit
@@ -329,12 +329,12 @@ FUNCTION LoggingInitInfo__s_getTypeNameList_0&&
         END IF
         
             l_index = 0
-            jfirst_N74075 = -1
+            jfirst_N74089 = -1
             DO
-                IF (NOT jfirst_N74075) THEN
+                IF (NOT jfirst_N74089) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N74075 = 0
+                jfirst_N74089 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -346,11 +346,13 @@ FUNCTION LoggingInitInfo__s_getTypeNameList_0&&
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_isEnabled_0((l_logConfigInfo)) <> 0) THEN
+            IF ((jm_isEnabled_0((l_logConfigInfo)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_addAllList_1__hO__xBasicArrayList((l_allLogTypeVector), (l_logTypeVector))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
@@ -366,7 +368,7 @@ FUNCTION LoggingInitInfo__s_getTypeList_0&&
     DIM l_allLogTypeVector AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N74509 AS _INTEGER64
+    DIM jfirst_N74523 AS _INTEGER64
     DIM l_logConfigInfo AS _INTEGER64
     DIM l_logTypeVector AS _INTEGER64
     jdis = LoggingInitInfo__clinit
@@ -387,12 +389,12 @@ FUNCTION LoggingInitInfo__s_getTypeList_0&&
         END IF
         
             l_index = 0
-            jfirst_N74509 = -1
+            jfirst_N74523 = -1
             DO
-                IF (NOT jfirst_N74509) THEN
+                IF (NOT jfirst_N74523) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N74509 = 0
+                jfirst_N74523 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -404,11 +406,13 @@ FUNCTION LoggingInitInfo__s_getTypeList_0&&
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_isEnabled_0((l_logConfigInfo)) <> 0) THEN
+            IF ((jm_isEnabled_0((l_logConfigInfo)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_addAllList_1__hO__xBasicArrayList((l_allLogTypeVector), (l_logTypeVector))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
@@ -435,6 +439,9 @@ FUNCTION LoggingInitInfo__m_toString_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             LoggingInitInfo__m_toString_0 = XmlDocumentHelper__s_toString_1__hO__xDocument((l_document))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP

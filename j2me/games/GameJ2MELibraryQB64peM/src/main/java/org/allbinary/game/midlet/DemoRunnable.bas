@@ -82,7 +82,7 @@ FUNCTION DemoRunnable__m_run_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_setGameCanvasRunnableInterface_1__hU(DemoRunnable__uget_demoGameMidlet((this)), jm_createDemoGameCanvasRunnableInterface_0(DemoRunnable__uget_demoGameMidlet((this))))
+            jdis = jm_setGameCanvasRunnableInterface_1__hU__xGameCanvasRunnableInterface(DemoRunnable__uget_demoGameMidlet((this)), jm_createDemoGameCanvasRunnableInterface_0(DemoRunnable__uget_demoGameMidlet((this))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

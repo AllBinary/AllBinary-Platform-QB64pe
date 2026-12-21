@@ -313,11 +313,13 @@ FUNCTION TransactionResult__m_getValues_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_containsKey_1__hS(TransactionResult__uget_keyValuePairs((this)), (l_key)) <> 0) THEN
+            IF ((jm_containsKey_1__hS(TransactionResult__uget_keyValuePairs((this)), (l_key)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_add_1__hU((l_valueVector), jm_get_1__hS(TransactionResult__uget_keyValuePairs((this)), (l_key)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 l_stringUtil = StringUtil__s_getInstance_0
                 IF (jexc <> 0) THEN

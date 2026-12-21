@@ -85,7 +85,7 @@ FUNCTION OrderItemsEntity__m_insert_2__pSO__xString_OrderInterface&& (this AS _I
     DIM l_itemsArray AS _INTEGER64
     DIM l_itemsSize AS _INTEGER64
     DIM l_i AS _INTEGER64
-    DIM jfirst_N79556 AS _INTEGER64
+    DIM jfirst_N81143 AS _INTEGER64
     DIM l_item AS _INTEGER64
     DIM l_itemInterface AS _INTEGER64
     DIM l_e AS _INTEGER64
@@ -122,14 +122,17 @@ FUNCTION OrderItemsEntity__m_insert_2__pSO__xString_OrderInterface&& (this AS _I
                 EXIT DO
             END IF
             l_itemsSize = jr_alen((l_itemsArray))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             
                 l_i = 0
-                jfirst_N79556 = -1
+                jfirst_N81143 = -1
                 DO
-                    IF (NOT jfirst_N79556) THEN
+                    IF (NOT jfirst_N81143) THEN
                         l_i = ji((l_i + 1))
                     END IF
-                    jfirst_N79556 = 0
+                    jfirst_N81143 = 0
                     IF (NOT (l_i < l_itemsSize)) THEN
                         EXIT DO
                     END IF
@@ -141,7 +144,7 @@ FUNCTION OrderItemsEntity__m_insert_2__pSO__xString_OrderInterface&& (this AS _I
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_vector = BasicArrayListD__new_0
+                jdis = jasg(l_vector, BasicArrayListD__new_0)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -213,7 +216,7 @@ FUNCTION OrderItemsEntity__m_insert_2__pSO__xString_OrderInterface&& (this AS _I
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_add_1__hU((l_vector), jm_getType_0((l_itemInterface)))
+                jdis = jm_add_1__hS((l_vector), jm_getType_0((l_itemInterface)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -325,23 +328,28 @@ FUNCTION OrderItemsEntity__m_insert_2__pSO__xString_OrderInterface&& (this AS _I
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-                jdis = jm_putF_3__hSOU(OrderItemsEntity__uget_logUtil((this)), jr_concat(jr_str("Command Success Added: "), jr_strOfLong(jm_size_0((l_items)))), (this), OrderItemsEntity__uget_INSERT((this)))
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_putF_3__hSOS(OrderItemsEntity__uget_logUtil((this)), jr_concat(jr_str("Command Success Added: "), jr_strOfLong(jm_size_0((l_items)))), (this), OrderItemsEntity__uget_INSERT((this)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-                jdis = jm_put_4__hSOUU(OrderItemsEntity__uget_logUtil((this)), jr_concat(jr_str("Command Failed: "), jm_toString_0((l_vector))), (this), OrderItemsEntity__uget_INSERT((this)), (l_e))
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_put_4__hSOSU(OrderItemsEntity__uget_logUtil((this)), jr_concat(jr_str("Command Failed: "), jm_toString_0((l_vector))), (this), OrderItemsEntity__uget_INSERT((this)), (l_e))
                 IF (jexc <> 0) THEN
                     OrderItemsEntity__m_insert_2__pSO__xString_OrderInterface = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                OrderItemsEntity__m_insert_2__pSO__xString_OrderInterface = 0
+                EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
@@ -391,12 +399,15 @@ FUNCTION OrderItemsEntity__m_setStatus_3__pSSS&& (this AS _INTEGER64, p_orderId 
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(OrderItemsEntity__uget_logUtil((this)), jgetf_FAILURE(OrderItemsEntity__uget_commonStrings((this))), (this), jr_str("setStatus"), (l_e))
                 IF (jexc <> 0) THEN
                     OrderItemsEntity__m_setStatus_3__pSSS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                OrderItemsEntity__m_setStatus_3__pSSS = 0
+                EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
@@ -411,7 +422,7 @@ FUNCTION OrderItemsEntity__m_isEverythingShipped_1__pS&& (this AS _INTEGER64, p_
     DIM l_itemStatusVector AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N82396 AS _INTEGER64
+    DIM jfirst_N83983 AS _INTEGER64
     DIM l_status AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_orderId = p_orderId
@@ -426,12 +437,12 @@ FUNCTION OrderItemsEntity__m_isEverythingShipped_1__pS&& (this AS _INTEGER64, p_
             END IF
             
                 l_index = 0
-                jfirst_N82396 = -1
+                jfirst_N83983 = -1
                 DO
-                    IF (NOT jfirst_N82396) THEN
+                    IF (NOT jfirst_N83983) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N82396 = 0
+                    jfirst_N83983 = 0
                     IF (NOT (l_index < l_size)) THEN
                         EXIT DO
                     END IF
@@ -439,9 +450,11 @@ FUNCTION OrderItemsEntity__m_isEverythingShipped_1__pS&& (this AS _INTEGER64, p_
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_compareTo_1__hS((l_status), OrderHistoryData__sget_SHIPPED) <> 0) THEN
+                IF ((jm_compareTo_1__hS((l_status), OrderHistoryData__sget_SHIPPED) <> 0) _ANDALSO (jexc = 0)) THEN
                     OrderItemsEntity__m_isEverythingShipped_1__pS = 0
                     EXIT FUNCTION
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
@@ -454,12 +467,15 @@ FUNCTION OrderItemsEntity__m_isEverythingShipped_1__pS&& (this AS _INTEGER64, p_
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(OrderItemsEntity__uget_logUtil((this)), jgetf_FAILURE(OrderItemsEntity__uget_commonStrings((this))), (this), jr_str("isEverythingShipped"), (l_e))
                 IF (jexc <> 0) THEN
                     OrderItemsEntity__m_isEverythingShipped_1__pS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                OrderItemsEntity__m_isEverythingShipped_1__pS = 0
+                EXIT FUNCTION
             END IF
             OrderItemsEntity__m_isEverythingShipped_1__pS = 0
             EXIT FUNCTION
@@ -481,7 +497,7 @@ FUNCTION OrderItemsEntity__m_getBasketReview_1__pS&& (this AS _INTEGER64, p_orde
     DIM l_itemsArray AS _INTEGER64
     DIM l_itemsSize AS _INTEGER64
     DIM l_i AS _INTEGER64
-    DIM jfirst_N83267 AS _INTEGER64
+    DIM jfirst_N84854 AS _INTEGER64
     DIM l_itemHashMap AS _INTEGER64
     DIM l_item AS _INTEGER64
     DIM l_e AS _INTEGER64
@@ -507,7 +523,7 @@ FUNCTION OrderItemsEntity__m_getBasketReview_1__pS&& (this AS _INTEGER64, p_orde
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF ((l_items <> 0) _ANDALSO (jm_size_0((l_items)) > 0)) THEN
+            IF (((l_items <> 0) _ANDALSO (jm_size_0((l_items)) > 0)) _ANDALSO (jexc = 0)) THEN
                 l_EMPTY_STRING = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -517,14 +533,17 @@ FUNCTION OrderItemsEntity__m_getBasketReview_1__pS&& (this AS _INTEGER64, p_orde
                     EXIT DO
                 END IF
                 l_itemsSize = jr_alen((l_itemsArray))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
                 
                     l_i = 0
-                    jfirst_N83267 = -1
+                    jfirst_N84854 = -1
                     DO
-                        IF (NOT jfirst_N83267) THEN
+                        IF (NOT jfirst_N84854) THEN
                             l_i = ji((l_i + 1))
                         END IF
-                        jfirst_N83267 = 0
+                        jfirst_N84854 = 0
                         IF (NOT (l_i < l_itemsSize)) THEN
                             EXIT DO
                         END IF
@@ -578,6 +597,8 @@ FUNCTION OrderItemsEntity__m_getBasketReview_1__pS&& (this AS _INTEGER64, p_orde
                 END IF
                 OrderItemsEntity__m_getBasketReview_1__pS = l_basketReview
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 OrderItemsEntity__m_getBasketReview_1__pS = 0
                 EXIT FUNCTION
@@ -587,12 +608,15 @@ FUNCTION OrderItemsEntity__m_getBasketReview_1__pS&& (this AS _INTEGER64, p_orde
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(OrderItemsEntity__uget_logUtil((this)), jgetf_FAILURE(OrderItemsEntity__uget_commonStrings((this))), (this), jr_str("getBasketReview"), (l_e))
                 IF (jexc <> 0) THEN
                     OrderItemsEntity__m_getBasketReview_1__pS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                OrderItemsEntity__m_getBasketReview_1__pS = 0
+                EXIT FUNCTION
             END IF
             OrderItemsEntity__m_getBasketReview_1__pS = 0
             EXIT FUNCTION
@@ -792,7 +816,7 @@ FUNCTION OrderItemsEntity__m_createTableStatement_0&& (this AS _INTEGER64)
             OrderItemsEntity__m_createTableStatement_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_append_1__hU((l_stringBuffer), jgetf_CATEGORY(OrderItemsEntity__uget_basicItemData((this))))
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_CATEGORY(OrderItemsEntity__uget_basicItemData((this))))
         IF (jexc <> 0) THEN
             OrderItemsEntity__m_createTableStatement_0 = 0
             EXIT FUNCTION
@@ -802,7 +826,7 @@ FUNCTION OrderItemsEntity__m_createTableStatement_0&& (this AS _INTEGER64)
             OrderItemsEntity__m_createTableStatement_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_append_1__hU((l_stringBuffer), jgetf_TYPE(OrderItemsEntity__uget_basicItemData((this))))
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_TYPE(OrderItemsEntity__uget_basicItemData((this))))
         IF (jexc <> 0) THEN
             OrderItemsEntity__m_createTableStatement_0 = 0
             EXIT FUNCTION
@@ -902,7 +926,7 @@ FUNCTION OrderItemsEntity__m_createTableStatement_0&& (this AS _INTEGER64)
             OrderItemsEntity__m_createTableStatement_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_append_1__hU((l_stringBuffer), OrderHistoryData__sget_TAX)
+        jdis = jm_append_1__hS((l_stringBuffer), OrderHistoryData__sget_TAX)
         IF (jexc <> 0) THEN
             OrderItemsEntity__m_createTableStatement_0 = 0
             EXIT FUNCTION
@@ -1083,7 +1107,7 @@ FUNCTION OrderItemsEntity__m_createTableStatement_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OrderItemsEntity__m_createTable_0&& (this AS _INTEGER64)
-        OrderItemsEntity__m_createTable_0 = AbSqlBean__m_createTable_1__hO((this), jm_createTableStatement_0((this)))
+        OrderItemsEntity__m_createTable_0 = AbSqlBean__m_createTable_1__hS((this), jm_createTableStatement_0((this)))
         EXIT FUNCTION
     OrderItemsEntity__m_createTable_0 = 0
     EXIT FUNCTION

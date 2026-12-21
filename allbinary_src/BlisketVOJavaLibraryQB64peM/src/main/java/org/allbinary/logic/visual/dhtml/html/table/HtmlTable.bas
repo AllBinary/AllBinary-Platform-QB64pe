@@ -183,12 +183,15 @@ END FUNCTION
 FUNCTION HtmlTable__m_addRow_1__pO__xHtmlRow&& (this AS _INTEGER64, p_htmlRow AS _INTEGER64)
     DIM l_htmlRow AS _INTEGER64
     l_htmlRow = p_htmlRow
-        IF (HtmlTable__uget_numberOfColumns((this)) < jm_getNumberOfColumns_0((l_htmlRow))) THEN
+        IF ((HtmlTable__uget_numberOfColumns((this)) < jm_getNumberOfColumns_0((l_htmlRow))) _ANDALSO (jexc = 0)) THEN
             jdis = HtmlTable__uset_numberOfColumns((this), jm_getNumberOfColumns_0((l_htmlRow)))
         IF (jexc <> 0) THEN
             HtmlTable__m_addRow_1__pO__xHtmlRow = 0
             EXIT FUNCTION
         END IF
+        ELSEIF (jexc <> 0) THEN
+            HtmlTable__m_addRow_1__pO__xHtmlRow = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_add_1__hO__xHtmlRow(HtmlTable__uget_htmlRowsVector((this)), (l_htmlRow))
         IF (jexc <> 0) THEN
@@ -203,17 +206,21 @@ FUNCTION HtmlTable__m_toString_0&& (this AS _INTEGER64)
     DIM l_result AS _INTEGER64
     DIM l_attributeKeys AS _INTEGER64
     DIM l_i AS _INTEGER64
-    DIM jfirst_N69551 AS _INTEGER64
+    DIM jfirst_N69718 AS _INTEGER64
     DIM l_key AS _INTEGER64
     DIM l_value AS _INTEGER64
     DIM l_size AS _INTEGER64
-    DIM jfirst_N70003 AS _INTEGER64
+    DIM jfirst_N70170 AS _INTEGER64
         l_stringUtil = StringUtil__s_getInstance_0
         IF (jexc <> 0) THEN
             HtmlTable__m_toString_0 = 0
             EXIT FUNCTION
         END IF
         l_result = jgetf_EMPTY_STRING((l_stringUtil))
+        IF (jexc <> 0) THEN
+            HtmlTable__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
         l_attributeKeys = jm_toArray_0(jm_keySet_0(HtmlTable__uget_otherAttributes((this))))
         IF (jexc <> 0) THEN
             HtmlTable__m_toString_0 = 0
@@ -224,13 +231,13 @@ FUNCTION HtmlTable__m_toString_0&& (this AS _INTEGER64)
         l_result = jr_concat((l_result), jr_str(" "))
         
             l_i = 0
-            jfirst_N69551 = -1
+            jfirst_N69718 = -1
             DO
-                IF (NOT jfirst_N69551) THEN
+                IF (NOT jfirst_N69718) THEN
                     l_i = ji((l_i + 1))
                 END IF
-                jfirst_N69551 = 0
-                IF (NOT (l_i < jr_alen((l_attributeKeys)))) THEN
+                jfirst_N69718 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (l_i < jr_alen((l_attributeKeys))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_key = jr_aget((l_attributeKeys), (l_i))
@@ -241,11 +248,13 @@ FUNCTION HtmlTable__m_toString_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF ((l_value <> 0) _ANDALSO (jm_compareTo_1__hS((l_value), jgetf_EMPTY_STRING((l_stringUtil))) <> 0)) THEN
+            IF (((l_value <> 0) _ANDALSO (jm_compareTo_1__hS((l_value), jgetf_EMPTY_STRING((l_stringUtil))) <> 0)) _ANDALSO (jexc = 0)) THEN
                 l_result = jr_concat((l_result), (l_key))
                 l_result = jr_concat((l_result), jr_str("=" + CHR$(34)))
                 l_result = jr_concat((l_result), (l_value))
                 l_result = jr_concat((l_result), jr_str(CHR$(34) + " "))
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
@@ -260,12 +269,12 @@ FUNCTION HtmlTable__m_toString_0&& (this AS _INTEGER64)
         END IF
         
             l_i = 0
-            jfirst_N70003 = -1
+            jfirst_N70170 = -1
             DO
-                IF (NOT jfirst_N70003) THEN
+                IF (NOT jfirst_N70170) THEN
                     l_i = ji((l_i + 1))
                 END IF
-                jfirst_N70003 = 0
+                jfirst_N70170 = 0
                 IF (NOT (l_i < l_size)) THEN
                     EXIT DO
                 END IF

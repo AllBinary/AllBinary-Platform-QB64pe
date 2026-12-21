@@ -107,8 +107,11 @@ FUNCTION FullScreenUtil__m_isScreenChange_1__pZ&& (this AS _INTEGER64, p_isFullS
             FullScreenUtil__m_isScreenChange_1__pZ = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isFeature_1__hU((l_features), jgetf_FULL_SCREEN((l_mainFeatureFactory))) <> l_isFullScreen) THEN
+        IF ((jm_isFeature_1__hU((l_features), jgetf_FULL_SCREEN((l_mainFeatureFactory))) <> l_isFullScreen) _ANDALSO (jexc = 0)) THEN
             FullScreenUtil__m_isScreenChange_1__pZ = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            FullScreenUtil__m_isScreenChange_1__pZ = 0
             EXIT FUNCTION
         END IF
         FullScreenUtil__m_isScreenChange_1__pZ = 0

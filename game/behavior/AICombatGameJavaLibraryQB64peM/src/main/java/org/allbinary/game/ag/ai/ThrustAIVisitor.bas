@@ -71,7 +71,7 @@ FUNCTION ThrustAIVisitor__m_visit_1__pO__xAny&& (this AS _INTEGER64, p_anyType A
     l_anyType = p_anyType
         DO
             l_basicAI = l_anyType
-            jdis = jm_processKeyAI_1__hU((l_basicAI), Canvas__sget_UP)
+            jdis = jm_processKeyAI_1__hI((l_basicAI), Canvas__sget_UP)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

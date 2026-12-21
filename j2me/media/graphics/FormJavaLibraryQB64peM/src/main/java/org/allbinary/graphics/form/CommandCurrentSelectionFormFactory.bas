@@ -70,7 +70,7 @@ FUNCTION CommandCurrentSelectionFormFactory__s_getInstance_8__pSAOOIZOO&& (p_tit
     l_moveForSmallScreen = p_moveForSmallScreen
     l_backgroundBasicColor = p_backgroundBasicColor
     l_foregroundBasicColor = p_foregroundBasicColor
-        IF (jm_isFeature_1__hU(Features__s_getInstance_0, jgetf_TOUCH_ENABLED(TouchFeatureFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_isFeature_1__hU(Features__s_getInstance_0, jgetf_TOUCH_ENABLED(TouchFeatureFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_scrollSelectionForm = CommandCurrentSelectionForm__new_6((l_title), (l_items), (l_border), (l_moveForSmallScreen), (l_backgroundBasicColor), (l_foregroundBasicColor))
             IF (jexc <> 0) THEN
                 CommandCurrentSelectionFormFactory__s_getInstance_8__pSAOOIZOO = 0
@@ -82,6 +82,9 @@ FUNCTION CommandCurrentSelectionFormFactory__s_getInstance_8__pSAOOIZOO&& (p_tit
                 EXIT FUNCTION
             END IF
             CommandCurrentSelectionFormFactory__s_getInstance_8__pSAOOIZOO = l_scrollSelectionForm
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            CommandCurrentSelectionFormFactory__s_getInstance_8__pSAOOIZOO = 0
             EXIT FUNCTION
         ELSE
             CommandCurrentSelectionFormFactory__s_getInstance_8__pSAOOIZOO = ScrollSelectionFormNoneFactory__s_getInstance_0

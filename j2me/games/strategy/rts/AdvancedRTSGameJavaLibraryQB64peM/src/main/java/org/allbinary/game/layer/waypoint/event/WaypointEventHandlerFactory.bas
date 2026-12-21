@@ -91,7 +91,7 @@ FUNCTION WaypointEventHandlerFactory__s_removeAll_0&&
                     l_index = ji((l_index - 1))
                 END IF
                 jfirst_N69105 = 0
-                IF (NOT (l_index >= 0)) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jm_removeAllListeners_0(jr_aget(WaypointEventHandlerFactory__sget_eventHandlerArray, (l_index)))

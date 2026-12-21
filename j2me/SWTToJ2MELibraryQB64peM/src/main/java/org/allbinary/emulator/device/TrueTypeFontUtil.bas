@@ -68,12 +68,15 @@ FUNCTION TrueTypeFontUtil__init_0&& (this AS _INTEGER64)
             EXIT FUNCTION
         END IF
         jdis = TrueTypeFontUtil__initFields((this))
-        IF (AvianUtil__s_isAvian_0 <> 0) THEN
+        IF ((AvianUtil__s_isAvian_0 <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = TrueTypeFontUtil__uset_widthFloatArray((this), jr_ainCat(jr_ainCat(jr_ainCat(jr_ainCat(jr_ainCat(jr_ain4(jr_newArray(4), 0, jd(1504.0#), jd(967.0#), jd(527.0#), jd(961.0#)), jr_ain4(jr_newArray(4), 0, jd(957.0#), jd(1087.0#), jd(920.0#), jd(954.0#))), jr_ainCat(jr_ain4(jr_newArray(4), 0, jd(973.0#), jd(961.0#), jd(955.0#), jd(1296.0#)), jr_ain4(jr_newArray(4), 0, jd(1013.0#), jd(1106.0#), jd(1167.0#), jd(815.0#)))), jr_ainCat(jr_ainCat(jr_ain4(jr_newArray(4), 0, jd(815.0#), jd(1216.0#), jd(1110.0#), jd(170.0#)), jr_ain4(jr_newArray(4), 0, jd(520.0#), jd(1056.0#), jd(815.0#), jd(1448.0#))), jr_ainCat(jr_ain4(jr_newArray(4), 0, jd(1142.0#), jd(1345.0#), jd(927.0#), jd(1345.0#)), jr_ain4(jr_newArray(4), 0, jd(1030.0#), jd(920.0#), jd(1096.0#), jd(1119.0#))))), jr_ainCat(jr_ainCat(jr_ainCat(jr_ain4(jr_newArray(4), 0, jd(1219.0#), jd(1841.0#), jd(1166.0#), jd(1147.0#)), jr_ain4(jr_newArray(4), 0, jd(1005.0#), jd(879.0#), jd(965.0#), jd(792.0#))), jr_ainCat(jr_ain4(jr_newArray(4), 0, jd(964.0#), jd(927.0#), jd(753.0#), jd(1034.0#)), jr_ain4(jr_newArray(4), 0, jd(916.0#), jd(196.0#), jd(469.0#), jd(877.0#)))), jr_ainCat(jr_ainCat(jr_ain4(jr_newArray(4), 0, jd(166.0#), jd(1563.0#), jd(916.0#), jd(1007.0#)), jr_ain4(jr_newArray(4), 0, jd(965.0#), jd(964.0#), jd(631.0#), jd(777.0#))), jr_ainCat(jr_ain4(jr_newArray(4), 0, jd(649.0#), jd(917.0#), jd(1026.0#), jd(1548.0#)), jr_ain4(jr_newArray(4), 0, jd(993.0#), jd(1028.0#), jd(795.0#), jd(241.0#)))))), jr_ainCat(jr_ainCat(jr_ainCat(jr_ainCat(jr_ain4(jr_newArray(4), 0, jd(798.0#), jd(241.0#), jd(905.0#), jd(1477.0#)), jr_ain4(jr_newArray(4), 0, jd(393.0#), jd(961.0#), jd(961.0#), jd(961.0#))), jr_ainCat(jr_ain4(jr_newArray(4), 0, jd(961.0#), jd(555.0#), jd(1029.0#), jd(1010.0#)), jr_ain4(jr_newArray(4), 0, jd(1378.0#), jd(952.0#), jd(952.0#), jd(952.0#)))), jr_ainCat(jr_ainCat(jr_ain4(jr_newArray(4), 0, jd(952.0#), jd(463.0#), jd(463.0#), jd(926.0#)), jr_ain4(jr_newArray(4), 0, jd(961.0#), jd(491.0#), jd(930.0#), jd(457.0#))), jr_ainCat(jr_ain4(jr_newArray(4), 0, jd(457.0#), jd(644.0#), jd(643.0#), jd(326.0#)), jr_ain4(jr_newArray(4), 0, jd(186.0#), jd(1219.0#), jd(241.0#), jd(1599.0#))))), jr_ainCat(jr_ainCat(jr_ain4(jr_newArray(4), 0, jd(961.0#), jd(302.0#), jd(711.0#), jd(961.0#)), jr_ain4(jr_newArray(4), 0, jd(961.0#), jd(710.0#), jd(141.0#), jd(1504.0#))), jr_ainCat(jr_ain4(jr_newArray(4), 0, jd(1504.0#), jd(1504.0#), jd(1504.0#), jd(1504.0#)), jr_ain4(jr_newArray(3), 0, jd(1504.0#), jd(1504.0#), jd(1504.0#), 0))))))
             IF (jexc <> 0) THEN
                 TrueTypeFontUtil__init_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            TrueTypeFontUtil__init_0 = 0
+            EXIT FUNCTION
         ELSE
             jdis = TrueTypeFontUtil__uset_widthFloatArray((this), jr_ainCat(jr_ainCat(jr_ainCat(jr_ainCat(jr_ainCat(jr_ain4(jr_newArray(4), 0, jd(1504.0#), jd(967.0#), jd(527.0#), jd(961.0#)), jr_ain4(jr_newArray(4), 0, jd(957.0#), jd(1087.0#), jd(920.0#), jd(954.0#))), jr_ainCat(jr_ain4(jr_newArray(4), 0, jd(973.0#), jd(961.0#), jd(955.0#), jd(1296.0#)), jr_ain4(jr_newArray(4), 0, jd(1013.0#), jd(1106.0#), jd(1167.0#), jd(815.0#)))), jr_ainCat(jr_ainCat(jr_ain4(jr_newArray(4), 0, jd(815.0#), jd(1216.0#), jd(1110.0#), jd(170.0#)), jr_ain4(jr_newArray(4), 0, jd(520.0#), jd(1056.0#), jd(815.0#), jd(1448.0#))), jr_ainCat(jr_ain4(jr_newArray(4), 0, jd(1142.0#), jd(1345.0#), jd(927.0#), jd(1345.0#)), jr_ain4(jr_newArray(4), 0, jd(1030.0#), jd(920.0#), jd(1096.0#), jd(1119.0#))))), jr_ainCat(jr_ainCat(jr_ainCat(jr_ain4(jr_newArray(4), 0, jd(1219.0#), jd(1841.0#), jd(1166.0#), jd(1147.0#)), jr_ain4(jr_newArray(4), 0, jd(1005.0#), jd(879.0#), jd(965.0#), jd(792.0#))), jr_ainCat(jr_ain4(jr_newArray(4), 0, jd(964.0#), jd(927.0#), jd(753.0#), jd(1034.0#)), jr_ain4(jr_newArray(4), 0, jd(916.0#), jd(196.0#), jd(469.0#), jd(877.0#)))), jr_ainCat(jr_ainCat(jr_ain4(jr_newArray(4), 0, jd(166.0#), jd(1563.0#), jd(916.0#), jd(1007.0#)), jr_ain4(jr_newArray(4), 0, jd(965.0#), jd(964.0#), jd(631.0#), jd(777.0#))), jr_ainCat(jr_ain4(jr_newArray(4), 0, jd(649.0#), jd(917.0#), jd(1026.0#), jd(1548.0#)), jr_ain4(jr_newArray(4), 0, jd(993.0#), jd(1028.0#), jd(795.0#), jd(241.0#)))))), jr_ainCat(jr_ainCat(jr_ainCat(jr_ainCat(jr_ain4(jr_newArray(4), 0, jd(798.0#), jd(241.0#), jd(905.0#), jd(1477.0#)), jr_ain4(jr_newArray(4), 0, jd(393.0#), jd(961.0#), jd(555.0#), jd(1029.0#))), jr_ainCat(jr_ain4(jr_newArray(4), 0, jd(1010.0#), jd(1378.0#), jd(952.0#), jd(463.0#)), jr_ain4(jr_newArray(4), 0, jd(463.0#), jd(926.0#), jd(961.0#), jd(491.0#)))), jr_ainCat(jr_ainCat(jr_ain4(jr_newArray(4), 0, jd(930.0#), jd(457.0#), jd(457.0#), jd(644.0#)), jr_ain4(jr_newArray(4), 0, jd(643.0#), jd(326.0#), jd(186.0#), jd(1219.0#))), jr_ainCat(jr_ain4(jr_newArray(4), 0, jd(241.0#), jd(1599.0#), jd(961.0#), jd(302.0#)), jr_ain4(jr_newArray(4), 0, jd(711.0#), jd(961.0#), jd(961.0#), jd(710.0#))))), jr_ain4(jr_newArray(3), 0, jd(141.0#), jd(1504.0#), jd(1504.0#), 0))))
             IF (jexc <> 0) THEN
@@ -123,9 +126,9 @@ FUNCTION TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO__xGL10_String_int_BasicCol
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF ((jm_isTextureSizeValid_1__hI((l_openGLCapabilities), 1024) <> 0) _ANDALSO (TrueTypeFontUtil__uget_scale((this)) = 2)) THEN
+                IF (((jm_isTextureSizeValid_1__hI((l_openGLCapabilities), 1024) <> 0) _ANDALSO (TrueTypeFontUtil__uget_scale((this)) = 2)) _ANDALSO (jexc = 0)) THEN
                     l_FONT_ATLAS_1024 = jr_str("/font_1024.png")
-                    l_image = Image__s_createImageFromInputStream_1__hU(jm_getResourceAsStream_1__hS(ResourceUtil__s_getInstance_0, (l_FONT_ATLAS_1024)))
+                    l_image = Image__s_createImageFromInputStream_1__hU__xInputStream(jm_getResourceAsStream_1__hS(ResourceUtil__s_getInstance_0, (l_FONT_ATLAS_1024)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -137,9 +140,11 @@ FUNCTION TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO__xGL10_String_int_BasicCol
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                ELSEIF (jm_isTextureSizeValid_1__hI((l_openGLCapabilities), 512) <> 0) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jm_isTextureSizeValid_1__hI((l_openGLCapabilities), 512) <> 0) _ANDALSO (jexc = 0)) THEN
                     l_FONT_ATLAS_512 = jr_str("/font_512.png")
-                    l_image = Image__s_createImageFromInputStream_1__hU(jm_getResourceAsStream_1__hS(ResourceUtil__s_getInstance_0, (l_FONT_ATLAS_512)))
+                    l_image = Image__s_createImageFromInputStream_1__hU__xInputStream(jm_getResourceAsStream_1__hS(ResourceUtil__s_getInstance_0, (l_FONT_ATLAS_512)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -151,9 +156,11 @@ FUNCTION TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO__xGL10_String_int_BasicCol
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 ELSE
                     l_FONT_ATLAS_512 = jr_str("/font_512.png")
-                    l_image = Image__s_createImageFromInputStream_1__hU(jm_getResourceAsStream_1__hS(ResourceUtil__s_getInstance_0, (l_FONT_ATLAS_512)))
+                    l_image = Image__s_createImageFromInputStream_1__hU__xInputStream(jm_getResourceAsStream_1__hS(ResourceUtil__s_getInstance_0, (l_FONT_ATLAS_512)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -208,10 +215,10 @@ FUNCTION TrueTypeFontUtil__m_saveFontAtlasAsFile_0&& (this AS _INTEGER64)
     DIM l_pixels AS _INTEGER64
     DIM l_imageData AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N81961 AS _INTEGER64
+    DIM jfirst_N82155 AS _INTEGER64
     DIM l_row AS _INTEGER64
-    DIM jfirst_N82076 AS _INTEGER64
-        l_image = jm_getFontBitmap_3__hNUU((this), 0, TrueTypeFontUtil__uget_cellSize((this)), jgetf_WHITE(BasicColorFactory__s_getInstance_0))
+    DIM jfirst_N82270 AS _INTEGER64
+        l_image = jm_getFontBitmap_3__hNIU((this), 0, TrueTypeFontUtil__uget_cellSize((this)), jgetf_WHITE(BasicColorFactory__s_getInstance_0))
         IF (jexc <> 0) THEN
             TrueTypeFontUtil__m_saveFontAtlasAsFile_0 = 0
             EXIT FUNCTION
@@ -248,13 +255,13 @@ FUNCTION TrueTypeFontUtil__m_saveFontAtlasAsFile_0&& (this AS _INTEGER64)
         END IF
         
             l_index = 0
-            jfirst_N81961 = -1
+            jfirst_N82155 = -1
             DO
-                IF (NOT jfirst_N81961) THEN
+                IF (NOT jfirst_N82155) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N81961 = 0
-                IF (NOT (l_index < jr_alen((l_pixels)))) THEN
+                jfirst_N82155 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_pixels))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jr_aset((l_pixels), (l_index), (jr_aget((l_pixels), (l_index)) AND &HFFFFFF&&))
@@ -268,12 +275,12 @@ FUNCTION TrueTypeFontUtil__m_saveFontAtlasAsFile_0&& (this AS _INTEGER64)
         END IF
         
             l_row = 0
-            jfirst_N82076 = -1
+            jfirst_N82270 = -1
             DO
-                IF (NOT jfirst_N82076) THEN
+                IF (NOT jfirst_N82270) THEN
                     l_row = ji((l_row + 1))
                 END IF
-                jfirst_N82076 = 0
+                jfirst_N82270 = 0
                 IF (NOT (l_row < l_height)) THEN
                     EXIT DO
                 END IF
@@ -321,7 +328,7 @@ FUNCTION TrueTypeFontUtil__m_getFontBitmap_3__pSIO__xString_int_BasicColor&& (th
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N83096 AS _INTEGER64
+    DIM jfirst_N83290 AS _INTEGER64
     l_filename = p_filename
     l_cellSize = p_cellSize
     l_basicColor = p_basicColor
@@ -356,12 +363,12 @@ FUNCTION TrueTypeFontUtil__m_getFontBitmap_3__pSIO__xString_int_BasicColor&& (th
         l_y = 0
         
             l_index = 0
-            jfirst_N83096 = -1
+            jfirst_N83290 = -1
             DO
-                IF (NOT jfirst_N83096) THEN
+                IF (NOT jfirst_N83290) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N83096 = 0
+                jfirst_N83290 = 0
                 IF (NOT (l_index < TrueTypeFontUtil__uget_size((this)))) THEN
                     EXIT DO
                 END IF
@@ -373,13 +380,18 @@ FUNCTION TrueTypeFontUtil__m_getFontBitmap_3__pSIO__xString_int_BasicColor&& (th
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (ji((jm_getMaxY_0((l_bounds)) - jm_getX_0(jm_getPoint_0((l_bounds))))) > l_biggestHeight) THEN
+            IF ((ji((jm_getMaxY_0((l_bounds)) - jm_getX_0(jm_getPoint_0((l_bounds))))) > l_biggestHeight) _ANDALSO (jexc = 0)) THEN
                 l_biggestHeight = ji((jm_getMaxY_0((l_bounds)) - jm_getX_0(jm_getPoint_0((l_bounds)))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_x = ji(((jirem((l_index), TrueTypeFontUtil__uget_CELLS_PER_ROW((this)))) * l_cellSize))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             l_x = ji((l_x + (jishr((l_cellSize), 1))))
             l_x = ji((l_x - (jishr(jr_aget(TrueTypeFontUtil__uget__characterWidth((this)), (l_index)), 1))))
             IF (jexc <> 0) THEN
@@ -409,7 +421,7 @@ FUNCTION TrueTypeFontUtil__m_getFontBitmap_3__pSIO__xString_int_BasicColor&& (th
             END IF
             l_y = ji((l_y + l_cellSize))
             l_y = ji((l_y - (jishr((l_cellSize), 2))))
-            jdis = jm_drawChar_4__hUIII((l_graphics), jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0), (l_x), (l_y), 0)
+            jdis = jm_drawChar_4__hCIII((l_graphics), jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0), (l_x), (l_y), 0)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -428,7 +440,7 @@ FUNCTION TrueTypeFontUtil__m_getFontWidths_2__pSI&& (this AS _INTEGER64, p_filen
     DIM l_fontSize AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N84244 AS _INTEGER64
+    DIM jfirst_N84438 AS _INTEGER64
     DIM l_shortPatternIndex AS _INTEGER64
     DIM l_w AS _INTEGER64
     l_filename = p_filename
@@ -440,12 +452,12 @@ FUNCTION TrueTypeFontUtil__m_getFontWidths_2__pSI&& (this AS _INTEGER64, p_filen
         END IF
         
             l_index = 0
-            jfirst_N84244 = -1
+            jfirst_N84438 = -1
             DO
-                IF (NOT jfirst_N84244) THEN
+                IF (NOT jfirst_N84438) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N84244 = 0
+                jfirst_N84438 = 0
                 IF (NOT (l_index < TrueTypeFontUtil__uget_size((this)))) THEN
                     EXIT DO
                 END IF
@@ -453,13 +465,15 @@ FUNCTION TrueTypeFontUtil__m_getFontWidths_2__pSI&& (this AS _INTEGER64, p_filen
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 32) THEN
+            IF ((jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 32) _ANDALSO (jexc = 0)) THEN
                 jdis = jr_aset(TrueTypeFontUtil__uget__characterWidth((this)), (l_index), (jidiv((l_fontSize), 4)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
-                l_shortPatternIndex = jm_indexOf_1__hU(TrueTypeFontUtil__uget_shortPattern((this)), jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0))
+                l_shortPatternIndex = String__m_indexOfChar_1(TrueTypeFontUtil__uget_shortPattern((this)), jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -471,44 +485,56 @@ FUNCTION TrueTypeFontUtil__m_getFontWidths_2__pSI&& (this AS _INTEGER64, p_filen
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF ((jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 46) _ORELSE (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 49)) THEN
-                    jdis = jr_aset(TrueTypeFontUtil__uget__characterWidth((this)), (l_index), jladd(jr_aget(TrueTypeFontUtil__uget__characterWidth((this)), (l_index)), 4))
+                IF (((jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 46) _ORELSE (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 49)) _ANDALSO (jexc = 0)) THEN
+                    jdis = jr_aset(TrueTypeFontUtil__uget__characterWidth((this)), (l_index), ji((jr_aget(TrueTypeFontUtil__uget__characterWidth((this)), (l_index)) + 4)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
-                IF ((jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) >= 97) _ANDALSO (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) < 107)) THEN
-                    jdis = jr_aset(TrueTypeFontUtil__uget__characterWidth((this)), (l_index), jlsub(jr_aget(TrueTypeFontUtil__uget__characterWidth((this)), (l_index)), 2))
+                IF (((jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) >= 97) _ANDALSO (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) < 107)) _ANDALSO (jexc = 0)) THEN
+                    jdis = jr_aset(TrueTypeFontUtil__uget__characterWidth((this)), (l_index), ji((jr_aget(TrueTypeFontUtil__uget__characterWidth((this)), (l_index)) - 2)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
-                IF ((jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) >= 107) _ANDALSO (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) < 118)) THEN
-                    jdis = jr_aset(TrueTypeFontUtil__uget__characterWidth((this)), (l_index), jlsub(jr_aget(TrueTypeFontUtil__uget__characterWidth((this)), (l_index)), 4))
+                IF (((jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) >= 107) _ANDALSO (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) < 118)) _ANDALSO (jexc = 0)) THEN
+                    jdis = jr_aset(TrueTypeFontUtil__uget__characterWidth((this)), (l_index), ji((jr_aget(TrueTypeFontUtil__uget__characterWidth((this)), (l_index)) - 4)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
-                IF ((jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) >= 118) _ANDALSO (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) < 122)) THEN
-                    jdis = jr_aset(TrueTypeFontUtil__uget__characterWidth((this)), (l_index), jlsub(jr_aget(TrueTypeFontUtil__uget__characterWidth((this)), (l_index)), 8))
+                IF (((jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) >= 118) _ANDALSO (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) < 122)) _ANDALSO (jexc = 0)) THEN
+                    jdis = jr_aset(TrueTypeFontUtil__uget__characterWidth((this)), (l_index), ji((jr_aget(TrueTypeFontUtil__uget__characterWidth((this)), (l_index)) - 8)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
-                IF (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 68) THEN
-                    jdis = jr_aset(TrueTypeFontUtil__uget__characterWidth((this)), (l_index), jlsub(jr_aget(TrueTypeFontUtil__uget__characterWidth((this)), (l_index)), 4))
+                IF ((jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) = 68) _ANDALSO (jexc = 0)) THEN
+                    jdis = jr_aset(TrueTypeFontUtil__uget__characterWidth((this)), (l_index), ji((jr_aget(TrueTypeFontUtil__uget__characterWidth((this)), (l_index)) - 4)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
-                IF ((jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) >= 65) _ANDALSO (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) <= 90)) THEN
-                    jdis = jr_aset(TrueTypeFontUtil__uget__characterWidth((this)), (l_index), jlsub(jr_aget(TrueTypeFontUtil__uget__characterWidth((this)), (l_index)), 2))
+                IF (((jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) >= 65) _ANDALSO (jr_aget(TrueTypeFontUtil__uget_characterArray((this)), 0) <= 90)) _ANDALSO (jexc = 0)) THEN
+                    jdis = jr_aset(TrueTypeFontUtil__uget__characterWidth((this)), (l_index), ji((jr_aget(TrueTypeFontUtil__uget__characterWidth((this)), (l_index)) - 2)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
             END IF
-            jdis = jr_aset(TrueTypeFontUtil__uget__characterWidth((this)), (l_index), ji((jd2f(jd((jf(jr_aget(TrueTypeFontUtil__uget__characterWidth((this)), (l_index))) * jf(TrueTypeFontUtil__uget_widthScale((this)))))))))
+            jdis = jr_aset(TrueTypeFontUtil__uget__characterWidth((this)), (l_index), jr_d2i((jd2f(jd((jf(jd2f(jl2d(jr_aget(TrueTypeFontUtil__uget__characterWidth((this)), (l_index))))) * jf(TrueTypeFontUtil__uget_widthScale((this)))))))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

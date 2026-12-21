@@ -1313,7 +1313,7 @@ END FUNCTION
 FUNCTION MyFrame__m_onFiles_1__pA__xFileA&& (this AS _INTEGER64, p_files AS _INTEGER64)
     DIM l_files AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N89371 AS _INTEGER64
+    DIM jfirst_N89385 AS _INTEGER64
     DIM l_document AS _INTEGER64
     DIM l_workAreaJPanel AS _INTEGER64
     DIM l_e AS _INTEGER64
@@ -1325,13 +1325,13 @@ FUNCTION MyFrame__m_onFiles_1__pA__xFileA&& (this AS _INTEGER64, p_files AS _INT
             END IF
             
                 l_index = 0
-                jfirst_N89371 = -1
+                jfirst_N89385 = -1
                 DO
-                    IF (NOT jfirst_N89371) THEN
+                    IF (NOT jfirst_N89385) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N89371 = 0
-                    IF (NOT (l_index < jr_alen((l_files)))) THEN
+                    jfirst_N89385 = 0
+                    IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_files))) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
                 l_document = jm_createDocument_1__hO(DomHelper__s_getInstance_0, jr_aget((l_files), (l_index)))
@@ -1396,12 +1396,15 @@ FUNCTION MyFrame__m_newGraphics_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (LOGGING__s_contains_1__hU(LOGGING__sget_MENUEVENT) <> 0) THEN
+            IF ((LOGGING__s_contains_1__hU(LOGGING__sget_MENUEVENT) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(MyFrame__uget_guiLog((this)), jgetf_EXCEPTION(MyFrame__uget_commonStrings((this))), (this), jr_str("newJMenuItemActionPerformed"), (l_e))
                 IF (jexc <> 0) THEN
                     MyFrame__m_newGraphics_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                MyFrame__m_newGraphics_0 = 0
+                EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
@@ -1427,12 +1430,15 @@ FUNCTION MyFrame__m_openGraphics_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (LOGGING__s_contains_1__hU(LOGGING__sget_MENUEVENT) <> 0) THEN
+            IF ((LOGGING__s_contains_1__hU(LOGGING__sget_MENUEVENT) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(MyFrame__uget_guiLog((this)), jgetf_EXCEPTION(MyFrame__uget_commonStrings((this))), (this), jr_str("open"), (l_e))
                 IF (jexc <> 0) THEN
                     MyFrame__m_openGraphics_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                MyFrame__m_openGraphics_0 = 0
+                EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
@@ -1473,12 +1479,15 @@ FUNCTION MyFrame__m_export_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (LOGGING__s_contains_1__hU(LOGGING__sget_MENUEVENT) <> 0) THEN
+            IF ((LOGGING__s_contains_1__hU(LOGGING__sget_MENUEVENT) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(MyFrame__uget_guiLog((this)), jgetf_EXCEPTION(MyFrame__uget_commonStrings((this))), (this), jr_str("export"), (l_e))
                 IF (jexc <> 0) THEN
                     MyFrame__m_export_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                MyFrame__m_export_0 = 0
+                EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
@@ -1496,7 +1505,7 @@ FUNCTION MyFrame__m_save_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_save_2__hOU(DomHelper__s_getInstance_0, File__new_1(jr_concat(jr_concat(jr_concat(MyFrame__uget_SAVE_PATH((this)), jr_str("/")), jm_getName_0((l_workAreaJPanel))), MyFrame__uget_SAVEEXTENSION((this)))), jm_toDocument_0((l_workAreaJPanel)))
+            jdis = jm_save_2__hOU__xFile_Document(DomHelper__s_getInstance_0, File__new_1(jr_concat(jr_concat(jr_concat(MyFrame__uget_SAVE_PATH((this)), jr_str("/")), jm_getName_0((l_workAreaJPanel))), MyFrame__uget_SAVEEXTENSION((this)))), jm_toDocument_0((l_workAreaJPanel)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -1505,12 +1514,15 @@ FUNCTION MyFrame__m_save_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (LOGGING__s_contains_1__hU(LOGGING__sget_MENUEVENT) <> 0) THEN
+            IF ((LOGGING__s_contains_1__hU(LOGGING__sget_MENUEVENT) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(MyFrame__uget_guiLog((this)), jgetf_EXCEPTION(MyFrame__uget_commonStrings((this))), (this), jgetf_SAVE(MyFrame__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     MyFrame__m_save_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                MyFrame__m_save_0 = 0
+                EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
@@ -1525,12 +1537,12 @@ FUNCTION MyFrame__m_onHashMap_1__pO__xHashMap&& (this AS _INTEGER64, p_hashMap A
     DIM l_angleIncrementInteger AS _INTEGER64
     DIM l_totalRotationInteger AS _INTEGER64
     l_hashMap = p_hashMap
-        l_angleIncrementInteger = jm_get_1__hU((l_hashMap), Integer__s_valueOf_1__hI(0))
+        l_angleIncrementInteger = jm_get_1__hU__xInteger((l_hashMap), Integer__s_valueOf_1__hI(0))
         IF (jexc <> 0) THEN
             MyFrame__m_onHashMap_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-        l_totalRotationInteger = jm_get_1__hU((l_hashMap), Integer__s_valueOf_1__hI(1))
+        l_totalRotationInteger = jm_get_1__hU__xInteger((l_hashMap), Integer__s_valueOf_1__hI(1))
         IF (jexc <> 0) THEN
             MyFrame__m_onHashMap_1__pO__xHashMap = 0
             EXIT FUNCTION
@@ -1552,7 +1564,7 @@ END FUNCTION
 FUNCTION MyFrame__m_updateSelectedWorkArea_0&& (this AS _INTEGER64)
     DIM l_numberOfTabs AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N91714 AS _INTEGER64
+    DIM jfirst_N91728 AS _INTEGER64
     DIM l_workAreaJPanel AS _INTEGER64
         l_numberOfTabs = jm_getTabCount_0(MyFrame__uget_jTabbedPane((this)))
         IF (jexc <> 0) THEN
@@ -1561,12 +1573,12 @@ FUNCTION MyFrame__m_updateSelectedWorkArea_0&& (this AS _INTEGER64)
         END IF
         
             l_index = 0
-            jfirst_N91714 = -1
+            jfirst_N91728 = -1
             DO
-                IF (NOT jfirst_N91714) THEN
+                IF (NOT jfirst_N91728) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N91714 = 0
+                jfirst_N91728 = 0
                 IF (NOT (l_index < l_numberOfTabs)) THEN
                     EXIT DO
                 END IF
@@ -1636,12 +1648,15 @@ FUNCTION MyFrame__m_add_1__pO__xWorkAreaJPanelInterface&& (this AS _INTEGER64, p
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (LOGGING__s_contains_1__hU(LOGGING__sget_GRAPHICSCREATION) <> 0) THEN
+            IF ((LOGGING__s_contains_1__hU(LOGGING__sget_GRAPHICSCREATION) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(MyFrame__uget_guiLog((this)), jgetf_EXCEPTION(MyFrame__uget_commonStrings((this))), (this), jr_str("addNewCanvas"), (l_e))
                 IF (jexc <> 0) THEN
                     MyFrame__m_add_1__pO__xWorkAreaJPanelInterface = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                MyFrame__m_add_1__pO__xWorkAreaJPanelInterface = 0
+                EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN

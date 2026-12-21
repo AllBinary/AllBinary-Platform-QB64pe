@@ -103,10 +103,21 @@ FUNCTION RTSLayerHudPaintable__m_updateMeasurement_1__pO__xGraphics&& (this AS _
             EXIT FUNCTION
         END IF
         jdis = RTSLayerHudPaintable__uset_costY1((this), (ji((RTSLayerHudPaintable__uget_y((this)) + (ji(((ji((jr_alen(RTSLayerHudPaintable__uget_weaponProperties((this))) + 1))) * RTSLayerHudPaintable__uget_fontHeight((this)))))))))
-        IF (jnot(AndroidUtil__s_isAndroid_0) <> 0) THEN
+        IF (jexc <> 0) THEN
+            RTSLayerHudPaintable__m_updateMeasurement_1__pO__xGraphics = 0
+            EXIT FUNCTION
+        END IF
+        IF ((jnot(AndroidUtil__s_isAndroid_0) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = RTSLayerHudPaintable__uset_costY((this), RTSLayerHudPaintable__uget_costY1((this)))
+        ELSEIF (jexc <> 0) THEN
+            RTSLayerHudPaintable__m_updateMeasurement_1__pO__xGraphics = 0
+            EXIT FUNCTION
         ELSE
             jdis = RTSLayerHudPaintable__uset_costY((this), (ji((RTSLayerHudPaintable__uget_y((this)) + (ji(((ji((jr_alen(RTSLayerHudPaintable__uget_weaponProperties((this))) + 2))) * RTSLayerHudPaintable__uget_fontHeight((this)))))))))
+            IF (jexc <> 0) THEN
+                RTSLayerHudPaintable__m_updateMeasurement_1__pO__xGraphics = 0
+                EXIT FUNCTION
+            END IF
         END IF
     RTSLayerHudPaintable__m_updateMeasurement_1__pO__xGraphics = 0
     EXIT FUNCTION
@@ -144,6 +155,10 @@ FUNCTION RTSLayerHudPaintable__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p
             EXIT FUNCTION
         END IF
         l_size = jr_alen(RTSLayerHudPaintable__uget_weaponProperties((this)))
+        IF (jexc <> 0) THEN
+            RTSLayerHudPaintable__m_paint_1__pO__xGraphics = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = 0
             jfirst_N77879 = -1
@@ -155,7 +170,7 @@ FUNCTION RTSLayerHudPaintable__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
-            jdis = jm_drawString_4__hSUUI((l_graphics), jr_aget(RTSLayerHudPaintable__uget_weaponProperties((this)), (l_index)), RTSLayerHudPaintable__uget_textX((this)), ji((RTSLayerHudPaintable__uget_y((this)) + (ji(((ji((l_index + 1))) * RTSLayerHudPaintable__uget_fontHeight((this))))))), 0)
+            jdis = jm_drawString_4__hSIII((l_graphics), jr_aget(RTSLayerHudPaintable__uget_weaponProperties((this)), (l_index)), RTSLayerHudPaintable__uget_textX((this)), ji((RTSLayerHudPaintable__uget_y((this)) + (ji(((ji((l_index + 1))) * RTSLayerHudPaintable__uget_fontHeight((this))))))), 0)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

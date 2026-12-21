@@ -87,12 +87,15 @@ FUNCTION TransformsGeneratorUtil__m_generateComponentsFromObjectConfig_3__pOOS__
     l_abeClientInformation = p_abeClientInformation
     l_transformInfoInterface = p_transformInfoInterface
     l_group = p_group
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(TransformsGeneratorUtil__uget_logUtil((this)), jr_concat(jr_str("Started Group: "), (l_group)), (this), jr_str("generateComponentsFromObjectConfig(2)"))
             IF (jexc <> 0) THEN
                 TransformsGeneratorUtil__m_generateComponentsFromObjectConfig_3__pOOS__xAbeClientInformationInterface_TransformInfoInterface_String = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            TransformsGeneratorUtil__m_generateComponentsFromObjectConfig_3__pOOS__xAbeClientInformationInterface_TransformInfoInterface_String = 0
+            EXIT FUNCTION
         END IF
         l_transformInfoObjectConfigInterface = jm_getObjectConfigInterface_0((l_transformInfoInterface))
         IF (jexc <> 0) THEN
@@ -104,12 +107,15 @@ FUNCTION TransformsGeneratorUtil__m_generateComponentsFromObjectConfig_3__pOOS__
             TransformsGeneratorUtil__m_generateComponentsFromObjectConfig_3__pOOS__xAbeClientInformationInterface_TransformInfoInterface_String = 0
             EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(TransformsGeneratorUtil__uget_logUtil((this)), jr_concat(jr_str("End Group: "), (l_group)), (this), jr_str("generateComponentsFromObjectConfig(2)"))
             IF (jexc <> 0) THEN
                 TransformsGeneratorUtil__m_generateComponentsFromObjectConfig_3__pOOS__xAbeClientInformationInterface_TransformInfoInterface_String = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            TransformsGeneratorUtil__m_generateComponentsFromObjectConfig_3__pOOS__xAbeClientInformationInterface_TransformInfoInterface_String = 0
+            EXIT FUNCTION
         END IF
         TransformsGeneratorUtil__m_generateComponentsFromObjectConfig_3__pOOS__xAbeClientInformationInterface_TransformInfoInterface_String = l_result
         EXIT FUNCTION
@@ -125,25 +131,28 @@ FUNCTION TransformsGeneratorUtil__m_generateComponentsFromObjectConfig_4__pOOOS_
     DIM l_stringBuffer AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N70744 AS _INTEGER64
+    DIM jfirst_N70758 AS _INTEGER64
     DIM l_transformInfoObjectConfigComponent AS _INTEGER64
     l_abeClientInformation = p_abeClientInformation
     l_transformInfoObjectConfigInterface = p_transformInfoObjectConfigInterface
     l_transformInfoInterface = p_transformInfoInterface
     l_group = p_group
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(TransformsGeneratorUtil__uget_logUtil((this)), jr_concat(jr_str("Started Group: "), (l_group)), (this), jr_str("generateComponentsFromObjectConfig()"))
             IF (jexc <> 0) THEN
                 TransformsGeneratorUtil__m_generateComponentsFromObjectConfig_4__pOOOS__xAbeClientInformationInterface_TransformInfoObjectConfigInterface_TransformInfoInterface_String = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            TransformsGeneratorUtil__m_generateComponentsFromObjectConfig_4__pOOOS__xAbeClientInformationInterface_TransformInfoObjectConfigInterface_TransformInfoInterface_String = 0
+            EXIT FUNCTION
         END IF
         l_transformInfoObjectConfigComponentVector = jm_getTransformsGroup_1__hS((l_transformInfoObjectConfigInterface), (l_group))
         IF (jexc <> 0) THEN
             TransformsGeneratorUtil__m_generateComponentsFromObjectConfig_4__pOOOS__xAbeClientInformationInterface_TransformInfoObjectConfigInterface_TransformInfoInterface_String = 0
             EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_stringBuffer = StringMaker__new_0
             IF (jexc <> 0) THEN
                 TransformsGeneratorUtil__m_generateComponentsFromObjectConfig_4__pOOOS__xAbeClientInformationInterface_TransformInfoObjectConfigInterface_TransformInfoInterface_String = 0
@@ -174,13 +183,19 @@ FUNCTION TransformsGeneratorUtil__m_generateComponentsFromObjectConfig_4__pOOOS_
                 TransformsGeneratorUtil__m_generateComponentsFromObjectConfig_4__pOOOS__xAbeClientInformationInterface_TransformInfoObjectConfigInterface_TransformInfoInterface_String = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            TransformsGeneratorUtil__m_generateComponentsFromObjectConfig_4__pOOOS__xAbeClientInformationInterface_TransformInfoObjectConfigInterface_TransformInfoInterface_String = 0
+            EXIT FUNCTION
         END IF
-        IF (jm_size_0((l_transformInfoObjectConfigComponentVector)) < 1) THEN
+        IF ((jm_size_0((l_transformInfoObjectConfigComponentVector)) < 1) _ANDALSO (jexc = 0)) THEN
             jdis = jthrow(Exception__new_1(jr_str("No Pages Generated For Template.")))
             IF (jexc <> 0) THEN
                 TransformsGeneratorUtil__m_generateComponentsFromObjectConfig_4__pOOOS__xAbeClientInformationInterface_TransformInfoObjectConfigInterface_TransformInfoInterface_String = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            TransformsGeneratorUtil__m_generateComponentsFromObjectConfig_4__pOOOS__xAbeClientInformationInterface_TransformInfoObjectConfigInterface_TransformInfoInterface_String = 0
+            EXIT FUNCTION
         END IF
         l_size = jm_size_0((l_transformInfoObjectConfigComponentVector))
         IF (jexc <> 0) THEN
@@ -189,12 +204,12 @@ FUNCTION TransformsGeneratorUtil__m_generateComponentsFromObjectConfig_4__pOOOS_
         END IF
         
             l_index = 0
-            jfirst_N70744 = -1
+            jfirst_N70758 = -1
             DO
-                IF (NOT jfirst_N70744) THEN
+                IF (NOT jfirst_N70758) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N70744 = 0
+                jfirst_N70758 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -211,12 +226,15 @@ FUNCTION TransformsGeneratorUtil__m_generateComponentsFromObjectConfig_4__pOOOS_
             TransformsGeneratorUtil__m_generateComponentsFromObjectConfig_4__pOOOS__xAbeClientInformationInterface_TransformInfoObjectConfigInterface_TransformInfoInterface_String = 0
             EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(TransformsGeneratorUtil__uget_logUtil((this)), jr_concat(jr_str("Done Group: "), (l_group)), (this), jr_str("generateComponentsFromObjectConfig()"))
             IF (jexc <> 0) THEN
                 TransformsGeneratorUtil__m_generateComponentsFromObjectConfig_4__pOOOS__xAbeClientInformationInterface_TransformInfoObjectConfigInterface_TransformInfoInterface_String = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            TransformsGeneratorUtil__m_generateComponentsFromObjectConfig_4__pOOOS__xAbeClientInformationInterface_TransformInfoObjectConfigInterface_TransformInfoInterface_String = 0
+            EXIT FUNCTION
         END IF
         l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN

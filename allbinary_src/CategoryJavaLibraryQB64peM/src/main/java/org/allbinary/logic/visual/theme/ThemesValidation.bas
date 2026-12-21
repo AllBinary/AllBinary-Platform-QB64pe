@@ -137,7 +137,7 @@ FUNCTION ThemesValidation__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p
     DIM l_node AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_i AS _INTEGER64
-    DIM jfirst_N70219 AS _INTEGER64
+    DIM jfirst_N70233 AS _INTEGER64
     DIM l_themeDomNodeInterface AS _INTEGER64
     l_document = p_document
         l_node = jm_createElement_1__hS((l_document), jgetf_NAME(ThemesData__s_getInstance_0))
@@ -152,12 +152,12 @@ FUNCTION ThemesValidation__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p
         END IF
         
             l_i = 0
-            jfirst_N70219 = -1
+            jfirst_N70233 = -1
             DO
-                IF (NOT jfirst_N70219) THEN
+                IF (NOT jfirst_N70233) THEN
                     l_i = ji((l_i + 1))
                 END IF
-                jfirst_N70219 = 0
+                jfirst_N70233 = 0
                 IF (NOT (l_i < l_size)) THEN
                     EXIT DO
                 END IF
@@ -165,7 +165,7 @@ FUNCTION ThemesValidation__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO__xDocument((l_themeDomNodeInterface), (l_document)))
+            jdis = jm_appendChild_1__hU__xNode((l_node), jm_toXmlNode_1__hO__xDocument((l_themeDomNodeInterface), (l_document)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

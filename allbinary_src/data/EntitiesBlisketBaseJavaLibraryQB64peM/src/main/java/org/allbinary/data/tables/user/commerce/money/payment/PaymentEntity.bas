@@ -128,23 +128,28 @@ FUNCTION PaymentEntity__m_setDefault_2__pSO__xString_Integer&& (this AS _INTEGER
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(PaymentEntity__uget_logUtil((this)), jgetf_SUCCESS(PaymentEntity__uget_commonStrings((this))), (this), jr_str("setDefault"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(PaymentEntity__uget_logUtil((this)), jgetf_FAILURE(PaymentEntity__uget_commonStrings((this))), (this), jr_str("setDefault"), (l_e))
                 IF (jexc <> 0) THEN
                     PaymentEntity__m_setDefault_2__pSO__xString_Integer = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                PaymentEntity__m_setDefault_2__pSO__xString_Integer = 0
+                EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
@@ -161,7 +166,7 @@ FUNCTION PaymentEntity__m_get_1__pS&& (this AS _INTEGER64, p_userName AS _INTEGE
     DIM l_paymentList AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N77012 AS _INTEGER64
+    DIM jfirst_N78376 AS _INTEGER64
     DIM l_paymentHashMap AS _INTEGER64
     DIM l_payment AS _INTEGER64
     DIM l_e AS _INTEGER64
@@ -189,12 +194,12 @@ FUNCTION PaymentEntity__m_get_1__pS&& (this AS _INTEGER64, p_userName AS _INTEGE
             END IF
             
                 l_index = 0
-                jfirst_N77012 = -1
+                jfirst_N78376 = -1
                 DO
-                    IF (NOT jfirst_N77012) THEN
+                    IF (NOT jfirst_N78376) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N77012 = 0
+                    jfirst_N78376 = 0
                     IF (NOT (l_index < l_size)) THEN
                         EXIT DO
                     END IF
@@ -223,12 +228,15 @@ FUNCTION PaymentEntity__m_get_1__pS&& (this AS _INTEGER64, p_userName AS _INTEGE
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(PaymentEntity__uget_logUtil((this)), jgetf_FAILURE(PaymentEntity__uget_commonStrings((this))), (this), jgetf_GET(PaymentEntity__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     PaymentEntity__m_get_1__pS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                PaymentEntity__m_get_1__pS = 0
+                EXIT FUNCTION
             END IF
             PaymentEntity__m_get_1__pS = 0
             EXIT FUNCTION
@@ -264,7 +272,7 @@ FUNCTION PaymentEntity__m_getDefault_1__pS&& (this AS _INTEGER64, p_userName AS 
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_paymentHashMap = AbSqlBean__m_getRow_1__hO__xHashMap((this), (l_updateKeyAndValue))
+            jdis = jasg(l_paymentHashMap, AbSqlBean__m_getRow_1__hO__xHashMap((this), (l_updateKeyAndValue)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -273,11 +281,13 @@ FUNCTION PaymentEntity__m_getDefault_1__pS&& (this AS _INTEGER64, p_userName AS 
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_putF_3__hSOS(PaymentEntity__uget_logUtil((this)), jgetf_SUCCESS(PaymentEntity__uget_commonStrings((this))), (this), jr_str("getDefault"))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 PaymentEntity__m_getDefault_1__pS = l_payment
                 EXIT FUNCTION
@@ -290,12 +300,15 @@ FUNCTION PaymentEntity__m_getDefault_1__pS&& (this AS _INTEGER64, p_userName AS 
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(PaymentEntity__uget_logUtil((this)), jgetf_FAILURE(PaymentEntity__uget_commonStrings((this))), (this), jr_str("getDefault"), (l_e))
                 IF (jexc <> 0) THEN
                     PaymentEntity__m_getDefault_1__pS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                PaymentEntity__m_getDefault_1__pS = 0
+                EXIT FUNCTION
             END IF
             PaymentEntity__m_getDefault_1__pS = 0
             EXIT FUNCTION
@@ -331,23 +344,28 @@ FUNCTION PaymentEntity__m_remove_2__pSO__xString_Integer&& (this AS _INTEGER64, 
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(PaymentEntity__uget_logUtil((this)), jgetf_SUCCESS(PaymentEntity__uget_commonStrings((this))), (this), jr_str("remove"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(PaymentEntity__uget_logUtil((this)), jgetf_FAILURE(PaymentEntity__uget_commonStrings((this))), (this), jr_str("remove"), (l_e))
                 IF (jexc <> 0) THEN
                     PaymentEntity__m_remove_2__pSO__xString_Integer = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                PaymentEntity__m_remove_2__pSO__xString_Integer = 0
+                EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
@@ -392,7 +410,7 @@ FUNCTION PaymentEntity__m_add_2__pSO__xString_PaymentInterface&& (this AS _INTEG
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_add_1__hU((l_vector), jm_getExpiration_0((l_paymentInterface)))
+            jdis = jm_add_1__hS((l_vector), jm_getExpiration_0((l_paymentInterface)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -400,7 +418,7 @@ FUNCTION PaymentEntity__m_add_2__pSO__xString_PaymentInterface&& (this AS _INTEG
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_add_1__hU((l_vector), jm_encrypt_1__hS(SuperCrypt__new_1((l_random)), jm_getNumber_0((l_paymentInterface))))
+            jdis = jm_add_1__hS((l_vector), jm_encrypt_1__hS(SuperCrypt__new_1((l_random)), jm_getNumber_0((l_paymentInterface))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -424,23 +442,28 @@ FUNCTION PaymentEntity__m_add_2__pSO__xString_PaymentInterface&& (this AS _INTEG
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(PaymentEntity__uget_logUtil((this)), jgetf_SUCCESS(PaymentEntity__uget_commonStrings((this))), (this), jr_str("add"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(PaymentEntity__uget_logUtil((this)), jgetf_FAILURE(PaymentEntity__uget_commonStrings((this))), (this), jr_str("add"), (l_e))
                 IF (jexc <> 0) THEN
                     PaymentEntity__m_add_2__pSO__xString_PaymentInterface = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                PaymentEntity__m_add_2__pSO__xString_PaymentInterface = 0
+                EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
@@ -474,7 +497,7 @@ FUNCTION PaymentEntity__m_createTableStatement_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PaymentEntity__m_createTable_0&& (this AS _INTEGER64)
-        PaymentEntity__m_createTable_0 = AbSqlBean__m_createTable_1__hO((this), jm_createTableStatement_0((this)))
+        PaymentEntity__m_createTable_0 = AbSqlBean__m_createTable_1__hS((this), jm_createTableStatement_0((this)))
         EXIT FUNCTION
     PaymentEntity__m_createTable_0 = 0
     EXIT FUNCTION

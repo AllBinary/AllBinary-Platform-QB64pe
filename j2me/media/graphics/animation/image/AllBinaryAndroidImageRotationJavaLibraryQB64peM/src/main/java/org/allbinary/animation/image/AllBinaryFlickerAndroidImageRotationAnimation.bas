@@ -99,13 +99,16 @@ FUNCTION AllBinaryFlickerAndroidImageRotationAnimation__m_setBasicColorP_1__pO__
     DIM l_changed AS _INTEGER64
     l_basicColor = p_basicColor
         l_changed = 0
-        IF ((jm_getBasicColorP_0((this)) = 0) _ORELSE (jm_intValue_0(jm_getBasicColorP_0((this))) <> jm_intValue_0((l_basicColor)))) THEN
+        IF (((jm_getBasicColorP_0((this)) = 0) _ORELSE (jm_intValue_0(jm_getBasicColorP_0((this))) <> jm_intValue_0((l_basicColor)))) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setColor_4__hOUIO(AllBinaryFlickerAndroidImageRotationAnimation__uget_imageModifierUtil((this)), AllBinaryFlickerAndroidImageRotationAnimation__uget_originalImage((this)), jm_getImage_0((this)), 0, (l_basicColor))
             IF (jexc <> 0) THEN
                 AllBinaryFlickerAndroidImageRotationAnimation__m_setBasicColorP_1__pO__xBasicColor = 0
                 EXIT FUNCTION
             END IF
             l_changed = 1
+        ELSEIF (jexc <> 0) THEN
+            AllBinaryFlickerAndroidImageRotationAnimation__m_setBasicColorP_1__pO__xBasicColor = 0
+            EXIT FUNCTION
         END IF
         jdis = ImageBaseRotationAnimation__m_setBasicColorP_1__hO__xBasicColor((this), (l_basicColor))
         IF (jexc <> 0) THEN
@@ -151,7 +154,7 @@ FUNCTION AllBinaryFlickerAndroidImageRotationAnimation__m_setAlpha_1__pI&& (this
             AllBinaryFlickerAndroidImageRotationAnimation__m_setAlpha_1__pI = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setAlpha_4__hOUIU(AllBinaryFlickerAndroidImageRotationAnimation__uget_imageModifierUtil((this)), AllBinaryFlickerAndroidImageRotationAnimation__uget_originalImage((this)), jm_getImage_0((this)), 0, AllBinaryFlickerAndroidImageRotationAnimation__uget_alphaP((this)))
+        jdis = jm_setAlpha_4__hOUII(AllBinaryFlickerAndroidImageRotationAnimation__uget_imageModifierUtil((this)), AllBinaryFlickerAndroidImageRotationAnimation__uget_originalImage((this)), jm_getImage_0((this)), 0, AllBinaryFlickerAndroidImageRotationAnimation__uget_alphaP((this)))
         IF (jexc <> 0) THEN
             AllBinaryFlickerAndroidImageRotationAnimation__m_setAlpha_1__pI = 0
             EXIT FUNCTION

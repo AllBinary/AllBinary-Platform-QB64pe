@@ -59,8 +59,11 @@ END FUNCTION
 FUNCTION TenderType__m_isEqual_1__pO__xTenderType&& (this AS _INTEGER64, p_tenderType AS _INTEGER64)
     DIM l_tenderType AS _INTEGER64
     l_tenderType = p_tenderType
-        IF (jm_compareTo_1__hS(jm_toString_0((this)), jm_toString_0((l_tenderType))) = 0) THEN
+        IF ((jm_compareTo_1__hS(jm_toString_0((this)), jm_toString_0((l_tenderType))) = 0) _ANDALSO (jexc = 0)) THEN
             TenderType__m_isEqual_1__pO__xTenderType = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            TenderType__m_isEqual_1__pO__xTenderType = 0
             EXIT FUNCTION
         ELSE
             TenderType__m_isEqual_1__pO__xTenderType = 0

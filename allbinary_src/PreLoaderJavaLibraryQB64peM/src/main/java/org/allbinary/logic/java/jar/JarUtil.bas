@@ -86,12 +86,12 @@ FUNCTION JarUtil__m_show_0&& (this AS _INTEGER64)
                     EXIT DO
                 END IF
                 IF (l_entry <> 0) THEN
-                    IF (jnot(jm_isDirectory_0((l_entry))) <> 0) THEN
+                    IF ((jnot(jm_isDirectory_0((l_entry))) <> 0) _ANDALSO (jexc = 0)) THEN
                         l_offset = 0
                         l_i = 0
-                        DO WHILE ((jasg(l_i, jm_read_3__hAII__xbyteA_int_int((l_jis), (l_cache), (l_offset), ji((jr_alen((l_cache)) - l_offset))))) <> (-1))
+                        DO WHILE (((jasg(l_i, jm_read_3__hAII__xbyteA_int_int((l_jis), (l_cache), (l_offset), ji((jr_alen((l_cache)) - l_offset))))) <> (-1)) _ANDALSO (jexc = 0))
                             l_offset = ji((l_offset + l_i))
-                            IF (l_offset >= jr_alen((l_cache))) THEN
+                            IF ((l_offset >= jr_alen((l_cache))) _ANDALSO (jexc = 0)) THEN
                                 l_newcache = jr_newArray(ji((jr_alen((l_cache)) + 1024)))
                                 IF (jexc <> 0) THEN
                                     EXIT DO
@@ -101,6 +101,8 @@ FUNCTION JarUtil__m_show_0&& (this AS _INTEGER64)
                                     EXIT DO
                                 END IF
                                 l_cache = l_newcache
+                            ELSEIF (jexc <> 0) THEN
+                                EXIT DO
                             END IF
                         LOOP
                         IF (jexc <> 0) THEN
@@ -118,6 +120,8 @@ FUNCTION JarUtil__m_show_0&& (this AS _INTEGER64)
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     END IF
                 ELSE
                     EXIT DO

@@ -60,12 +60,15 @@ FUNCTION TransformInfoDomNode__init_1&& (this AS _INTEGER64, p_node AS _INTEGER6
         EXIT FUNCTION
     END IF
     jdis = TransformInfoDomNode__initFields((this))
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(TransformInfoDomNode__uget_logUtil((this)), jr_concat(jr_str("Constructing TransformInfo From TransformInfoDomNode: "), jr_strOf(jm_getNodeName_0((l_node)))), (this), jr_str("TransformInfoDomNode(Node node)"))
             IF (jexc <> 0) THEN
                 TransformInfoDomNode__init_1 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            TransformInfoDomNode__init_1 = 0
+            EXIT FUNCTION
         END IF
         l_transformInfoData = TransformInfoData__s_getInstance_0
         IF (jexc <> 0) THEN
@@ -92,8 +95,8 @@ FUNCTION TransformInfoDomNode__init_1&& (this AS _INTEGER64, p_node AS _INTEGER6
             TransformInfoDomNode__init_1 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_getLength_0((l_nodeList)) > 1) THEN
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_getLength_0((l_nodeList)) > 1) _ANDALSO (jexc = 0)) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_stringBuffer = StringMaker__new_0
                 IF (jexc <> 0) THEN
                     TransformInfoDomNode__init_1 = 0
@@ -129,6 +132,9 @@ FUNCTION TransformInfoDomNode__init_1&& (this AS _INTEGER64, p_node AS _INTEGER6
                     TransformInfoDomNode__init_1 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                TransformInfoDomNode__init_1 = 0
+                EXIT FUNCTION
             END IF
             l_objectFileNameNode = DomSearchHelper__s_getNode_2__hSO__xString_NodeList(jgetf_OBJECTFILENAME((l_transformInfoData)), (l_nodeList))
             IF (jexc <> 0) THEN
@@ -175,8 +181,11 @@ FUNCTION TransformInfoDomNode__init_1&& (this AS _INTEGER64, p_node AS _INTEGER6
                 TransformInfoDomNode__init_1 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            TransformInfoDomNode__init_1 = 0
+            EXIT FUNCTION
         ELSE
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_stringBuffer = StringMaker__new_0
                 IF (jexc <> 0) THEN
                     TransformInfoDomNode__init_1 = 0
@@ -212,6 +221,9 @@ FUNCTION TransformInfoDomNode__init_1&& (this AS _INTEGER64, p_node AS _INTEGER6
                     TransformInfoDomNode__init_1 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                TransformInfoDomNode__init_1 = 0
+                EXIT FUNCTION
             END IF
             jdis = TransformInfoDomNode__uset_transformInfoInterface((this), TransformInfo__new_1((l_name)))
             IF (jexc <> 0) THEN
@@ -382,12 +394,15 @@ FUNCTION TransformInfoDomNode__m_getReplaceKey_0&& (this AS _INTEGER64)
             TransformInfoDomNode__m_getReplaceKey_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(TransformInfoDomNode__uget_logUtil((this)), jr_concat(jr_str("Component Key: "), (l_key)), (this), jr_str("getReplaceKey()"))
             IF (jexc <> 0) THEN
                 TransformInfoDomNode__m_getReplaceKey_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            TransformInfoDomNode__m_getReplaceKey_0 = 0
+            EXIT FUNCTION
         END IF
         TransformInfoDomNode__m_getReplaceKey_0 = l_key
         EXIT FUNCTION

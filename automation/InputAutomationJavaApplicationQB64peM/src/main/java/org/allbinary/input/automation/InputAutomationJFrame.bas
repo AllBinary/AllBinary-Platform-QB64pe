@@ -157,7 +157,7 @@ FUNCTION InputAutomationJFrame__m_init_0&& (this AS _INTEGER64)
             InputAutomationJFrame__m_init_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_init_1__hU((l_inputAutomationConfigurationFactory), InputAutomationClientInformationFactory__s_getInstance_0)
+        jdis = jm_init_1__hU__xInputAutomationClientInformation((l_inputAutomationConfigurationFactory), InputAutomationClientInformationFactory__s_getInstance_0)
         IF (jexc <> 0) THEN
             InputAutomationJFrame__m_init_0 = 0
             EXIT FUNCTION
@@ -766,7 +766,7 @@ END FUNCTION
 FUNCTION InputAutomationJFrame__m_formWindowGainedFocus_1__pO__xAwtWindowEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-        IF (jm_isSelected_0(InputAutomationJFrame__uget_stopOnFocusJCheckBoxMenuItem((this))) <> 0) THEN
+        IF ((jm_isSelected_0(InputAutomationJFrame__uget_stopOnFocusJCheckBoxMenuItem((this))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(InputAutomationJFrame__uget_logUtil((this)), jr_str("Stopping"), (this), jr_str("focusGained"))
             IF (jexc <> 0) THEN
                 InputAutomationJFrame__m_formWindowGainedFocus_1__pO__xAwtWindowEvent = 0
@@ -779,6 +779,9 @@ FUNCTION InputAutomationJFrame__m_formWindowGainedFocus_1__pO__xAwtWindowEvent&&
                     EXIT FUNCTION
                 END IF
             END IF
+        ELSEIF (jexc <> 0) THEN
+            InputAutomationJFrame__m_formWindowGainedFocus_1__pO__xAwtWindowEvent = 0
+            EXIT FUNCTION
         END IF
     InputAutomationJFrame__m_formWindowGainedFocus_1__pO__xAwtWindowEvent = 0
     EXIT FUNCTION
@@ -1111,7 +1114,7 @@ FUNCTION InputAutomationJFrame__m_onAdd_1__pO__xInputAutomationConfigurationModu
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_add_1__hU(InputAutomationJFrame__uget_inputAutomationModuleConfigurations((this)), jm_getInputAutomationModuleConfiguration_0((l_inputAutomationConfigurationChangeEvent)))
+            jdis = jm_add_1__hU__xInputAutomationModuleConfiguration(InputAutomationJFrame__uget_inputAutomationModuleConfigurations((this)), jm_getInputAutomationModuleConfiguration_0((l_inputAutomationConfigurationChangeEvent)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -1181,7 +1184,7 @@ FUNCTION InputAutomationJFrame__m_onRemove_1__pO__xInputAutomationConfigurationM
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_remove_1__hU((l_inputAutomationModuleConfigurations), jm_getInputAutomationModuleConfiguration_0((l_inputAutomationConfigurationChangeEvent)))
+            jdis = jm_remove_1__hU__xInputAutomationModuleConfiguration((l_inputAutomationModuleConfigurations), jm_getInputAutomationModuleConfiguration_0((l_inputAutomationConfigurationChangeEvent)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -1749,7 +1752,7 @@ FUNCTION InputAutomationJFrame_13__m_run_0&& (this AS _INTEGER64)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_addListener_1__hU(InputRobotFactory__s_getInstance_0, InputAutomationJFrame__s_getInstance_0)
+                    jdis = jm_addListener_1__hU__xInputAutomationJFrame(InputRobotFactory__s_getInstance_0, InputAutomationJFrame__s_getInstance_0)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF

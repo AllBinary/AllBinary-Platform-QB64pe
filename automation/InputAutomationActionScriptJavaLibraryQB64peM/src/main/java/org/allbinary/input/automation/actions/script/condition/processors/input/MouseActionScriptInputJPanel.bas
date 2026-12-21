@@ -119,12 +119,15 @@ FUNCTION MouseActionScriptInputJPanel__m_set_0&& (this AS _INTEGER64)
             MouseActionScriptInputJPanel__m_set_0 = 0
             EXIT FUNCTION
         END IF
-        IF (((jm_getButtonClicks_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface((this))) AND InputEvent__sget_BUTTON1_MASK)) <> 0) THEN
+        IF ((((jm_getButtonClicks_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface((this))) AND InputEvent__sget_BUTTON1_MASK)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setSelected_1__hZ(MouseActionScriptInputJPanel__uget_button1JCheckBox((this)), 1)
             IF (jexc <> 0) THEN
                 MouseActionScriptInputJPanel__m_set_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            MouseActionScriptInputJPanel__m_set_0 = 0
+            EXIT FUNCTION
         ELSE
             jdis = jm_setSelected_1__hZ(MouseActionScriptInputJPanel__uget_button1JCheckBox((this)), 0)
             IF (jexc <> 0) THEN
@@ -132,12 +135,15 @@ FUNCTION MouseActionScriptInputJPanel__m_set_0&& (this AS _INTEGER64)
                 EXIT FUNCTION
             END IF
         END IF
-        IF (((jm_getButtonClicks_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface((this))) AND InputEvent__sget_BUTTON2_MASK)) <> 0) THEN
+        IF ((((jm_getButtonClicks_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface((this))) AND InputEvent__sget_BUTTON2_MASK)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setSelected_1__hZ(MouseActionScriptInputJPanel__uget_button2JCheckBox((this)), 1)
             IF (jexc <> 0) THEN
                 MouseActionScriptInputJPanel__m_set_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            MouseActionScriptInputJPanel__m_set_0 = 0
+            EXIT FUNCTION
         ELSE
             jdis = jm_setSelected_1__hZ(MouseActionScriptInputJPanel__uget_button2JCheckBox((this)), 0)
             IF (jexc <> 0) THEN
@@ -181,12 +187,15 @@ FUNCTION MouseActionScriptInputJPanel__m_updateInputType_0&& (this AS _INTEGER64
             MouseActionScriptInputJPanel__m_updateInputType_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_selectedItem))) <> 0) THEN
-            jdis = jm_setInputRobotInterface_1__hU(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface((this)), jm_get_1__hS(InputRobotFactory__s_getInstance_0, (l_selectedItem)))
+        IF ((jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_selectedItem))) <> 0) _ANDALSO (jexc = 0)) THEN
+            jdis = jm_setInputRobotInterface_1__hU__xInputRobotInterface(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface((this)), jm_get_1__hS(InputRobotFactory__s_getInstance_0, (l_selectedItem)))
             IF (jexc <> 0) THEN
                 MouseActionScriptInputJPanel__m_updateInputType_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            MouseActionScriptInputJPanel__m_updateInputType_0 = 0
+            EXIT FUNCTION
         END IF
     MouseActionScriptInputJPanel__m_updateInputType_0 = 0
     EXIT FUNCTION
@@ -199,7 +208,7 @@ FUNCTION MouseActionScriptInputJPanel__m_update_0&& (this AS _INTEGER64)
             MouseActionScriptInputJPanel__m_update_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setTime_1__hU(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface((this)), Integer__s_valueOfString_1(jm_getText_0(MouseActionScriptInputJPanel__uget_mouseDelayJTextField((this)))))
+        jdis = jm_setTime_1__hU__xInteger(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface((this)), Integer__s_valueOfString_1(jm_getText_0(MouseActionScriptInputJPanel__uget_mouseDelayJTextField((this)))))
         IF (jexc <> 0) THEN
             MouseActionScriptInputJPanel__m_update_0 = 0
             EXIT FUNCTION
@@ -209,8 +218,8 @@ FUNCTION MouseActionScriptInputJPanel__m_update_0&& (this AS _INTEGER64)
             MouseActionScriptInputJPanel__m_update_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isSelected_0(MouseActionScriptInputJPanel__uget_button1JCheckBox((this))) <> 0) THEN
-            IF (((jm_getButtonClicks_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface((this))) AND InputEvent__sget_BUTTON1_MASK)) = 0) THEN
+        IF ((jm_isSelected_0(MouseActionScriptInputJPanel__uget_button1JCheckBox((this))) <> 0) _ANDALSO (jexc = 0)) THEN
+            IF ((((jm_getButtonClicks_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface((this))) AND InputEvent__sget_BUTTON1_MASK)) = 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_setButtonClicks_1__hU(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface((this)), (jm_getButtonClicks_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface((this))) OR InputEvent__sget_BUTTON1_MASK))
                 IF (jexc <> 0) THEN
                     MouseActionScriptInputJPanel__m_update_0 = 0
@@ -221,9 +230,15 @@ FUNCTION MouseActionScriptInputJPanel__m_update_0&& (this AS _INTEGER64)
                     MouseActionScriptInputJPanel__m_update_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                MouseActionScriptInputJPanel__m_update_0 = 0
+                EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            MouseActionScriptInputJPanel__m_update_0 = 0
+            EXIT FUNCTION
         ELSE
-            IF (((jm_getButtonClicks_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface((this))) AND InputEvent__sget_BUTTON1_MASK)) <> 0) THEN
+            IF ((((jm_getButtonClicks_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface((this))) AND InputEvent__sget_BUTTON1_MASK)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_setButtonClicks_1__hU(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface((this)), (jm_getButtonClicks_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface((this))) XOR InputEvent__sget_BUTTON1_MASK))
                 IF (jexc <> 0) THEN
                     MouseActionScriptInputJPanel__m_update_0 = 0
@@ -234,10 +249,13 @@ FUNCTION MouseActionScriptInputJPanel__m_update_0&& (this AS _INTEGER64)
                     MouseActionScriptInputJPanel__m_update_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                MouseActionScriptInputJPanel__m_update_0 = 0
+                EXIT FUNCTION
             END IF
         END IF
-        IF (jm_isSelected_0(MouseActionScriptInputJPanel__uget_button2JCheckBox((this))) <> 0) THEN
-            IF (((jm_getButtonClicks_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface((this))) AND InputEvent__sget_BUTTON2_MASK)) = 0) THEN
+        IF ((jm_isSelected_0(MouseActionScriptInputJPanel__uget_button2JCheckBox((this))) <> 0) _ANDALSO (jexc = 0)) THEN
+            IF ((((jm_getButtonClicks_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface((this))) AND InputEvent__sget_BUTTON2_MASK)) = 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_setButtonClicks_1__hU(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface((this)), (jm_getButtonClicks_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface((this))) OR InputEvent__sget_BUTTON2_MASK))
                 IF (jexc <> 0) THEN
                     MouseActionScriptInputJPanel__m_update_0 = 0
@@ -248,9 +266,15 @@ FUNCTION MouseActionScriptInputJPanel__m_update_0&& (this AS _INTEGER64)
                     MouseActionScriptInputJPanel__m_update_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                MouseActionScriptInputJPanel__m_update_0 = 0
+                EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            MouseActionScriptInputJPanel__m_update_0 = 0
+            EXIT FUNCTION
         ELSE
-            IF (((jm_getButtonClicks_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface((this))) AND InputEvent__sget_BUTTON2_MASK)) <> 0) THEN
+            IF ((((jm_getButtonClicks_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface((this))) AND InputEvent__sget_BUTTON2_MASK)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_setButtonClicks_1__hU(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface((this)), (jm_getButtonClicks_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface((this))) XOR InputEvent__sget_BUTTON2_MASK))
                 IF (jexc <> 0) THEN
                     MouseActionScriptInputJPanel__m_update_0 = 0
@@ -261,6 +285,9 @@ FUNCTION MouseActionScriptInputJPanel__m_update_0&& (this AS _INTEGER64)
                     MouseActionScriptInputJPanel__m_update_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                MouseActionScriptInputJPanel__m_update_0 = 0
+                EXIT FUNCTION
             END IF
         END IF
         l_mouseXString = jm_getText_0(MouseActionScriptInputJPanel__uget_mouseXJTextField((this)))
@@ -268,24 +295,30 @@ FUNCTION MouseActionScriptInputJPanel__m_update_0&& (this AS _INTEGER64)
             MouseActionScriptInputJPanel__m_update_0 = 0
             EXIT FUNCTION
         END IF
-        IF ((jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_mouseXString))) <> 0) _ANDALSO (jm_isNumber_1__hS(StringValidationUtil__s_getInstance_0, (l_mouseXString)) <> 0)) THEN
+        IF (((jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_mouseXString))) <> 0) _ANDALSO (jm_isNumber_1__hS(StringValidationUtil__s_getInstance_0, (l_mouseXString)) <> 0)) _ANDALSO (jexc = 0)) THEN
             jdis = jsetf_x(jm_getPoint_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface((this))), Integer__s_parseInt_1__hS((l_mouseXString)))
             IF (jexc <> 0) THEN
                 MouseActionScriptInputJPanel__m_update_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            MouseActionScriptInputJPanel__m_update_0 = 0
+            EXIT FUNCTION
         END IF
         l_mouseYString = jm_getText_0(MouseActionScriptInputJPanel__uget_mouseYJTextField((this)))
         IF (jexc <> 0) THEN
             MouseActionScriptInputJPanel__m_update_0 = 0
             EXIT FUNCTION
         END IF
-        IF ((jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_mouseYString))) <> 0) _ANDALSO (jm_isNumber_1__hS(StringValidationUtil__s_getInstance_0, (l_mouseYString)) <> 0)) THEN
+        IF (((jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_mouseYString))) <> 0) _ANDALSO (jm_isNumber_1__hS(StringValidationUtil__s_getInstance_0, (l_mouseYString)) <> 0)) _ANDALSO (jexc = 0)) THEN
             jdis = jsetf_y(jm_getPoint_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface((this))), Integer__s_parseInt_1__hS((l_mouseYString)))
             IF (jexc <> 0) THEN
                 MouseActionScriptInputJPanel__m_update_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            MouseActionScriptInputJPanel__m_update_0 = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_log_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface((this)))
         IF (jexc <> 0) THEN

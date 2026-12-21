@@ -56,12 +56,15 @@ FUNCTION Features__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION Features__s_getInstance_0&&
     jdis = Features__clinit
-        IF (Features__sget_SINGLETON = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+        IF ((Features__sget_SINGLETON = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             jdis = Features__sset_SINGLETON(Features__new_0)
             IF (jexc <> 0) THEN
                 Features__s_getInstance_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            Features__s_getInstance_0 = 0
+            EXIT FUNCTION
         END IF
         Features__s_getInstance_0 = Features__sget_SINGLETON
         EXIT FUNCTION
@@ -113,12 +116,15 @@ FUNCTION Features__m_addDefault_1__pO__xFeature&& (this AS _INTEGER64, p_gameFea
             Features__m_addDefault_1__pO__xFeature = 0
             EXIT FUNCTION
         END IF
-        IF (jnot(jm_contains_1__hO__xFeature(Features__uget_defaultList((this)), (l_gameFeature))) <> 0) THEN
+        IF ((jnot(jm_contains_1__hO__xFeature(Features__uget_defaultList((this)), (l_gameFeature))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_add_1__hO__xFeature(Features__uget_defaultList((this)), (l_gameFeature))
             IF (jexc <> 0) THEN
                 Features__m_addDefault_1__pO__xFeature = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            Features__m_addDefault_1__pO__xFeature = 0
+            EXIT FUNCTION
         END IF
     Features__m_addDefault_1__pO__xFeature = 0
     EXIT FUNCTION
@@ -126,7 +132,7 @@ END FUNCTION
 FUNCTION Features__m_add_1__pO__xFeature&& (this AS _INTEGER64, p_gameFeature AS _INTEGER64)
     DIM l_gameFeature AS _INTEGER64
     l_gameFeature = p_gameFeature
-        IF (jnot(jm_contains_1__hO__xFeature(Features__uget_list((this)), (l_gameFeature))) <> 0) THEN
+        IF ((jnot(jm_contains_1__hO__xFeature(Features__uget_list((this)), (l_gameFeature))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(Features__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jgetf_START_LABEL(CommonLabels__s_getInstance_0)), jm_toString_0((l_gameFeature)))), (this), jgetf_ADD(Features__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
                 Features__m_add_1__pO__xFeature = 0
@@ -142,6 +148,9 @@ FUNCTION Features__m_add_1__pO__xFeature&& (this AS _INTEGER64, p_gameFeature AS
                 Features__m_add_1__pO__xFeature = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            Features__m_add_1__pO__xFeature = 0
+            EXIT FUNCTION
         END IF
     Features__m_add_1__pO__xFeature = 0
     EXIT FUNCTION
@@ -170,7 +179,7 @@ END FUNCTION
 FUNCTION Features__m_remove_1__pO__xFeature&& (this AS _INTEGER64, p_gameFeature AS _INTEGER64)
     DIM l_gameFeature AS _INTEGER64
     l_gameFeature = p_gameFeature
-        IF (jm_contains_1__hO__xFeature(Features__uget_list((this)), (l_gameFeature)) <> 0) THEN
+        IF ((jm_contains_1__hO__xFeature(Features__uget_list((this)), (l_gameFeature)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(Features__uget_logUtil((this)), jgetf_START(Features__uget_commonStrings((this))), (this), jgetf_REMOVE(Features__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
                 Features__m_remove_1__pO__xFeature = 0
@@ -186,6 +195,9 @@ FUNCTION Features__m_remove_1__pO__xFeature&& (this AS _INTEGER64, p_gameFeature
                 Features__m_remove_1__pO__xFeature = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            Features__m_remove_1__pO__xFeature = 0
+            EXIT FUNCTION
         END IF
     Features__m_remove_1__pO__xFeature = 0
     EXIT FUNCTION
@@ -250,7 +262,7 @@ FUNCTION Features__m_init_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_isOverScan_0((l_operatingSystemInterface)) <> 0) THEN
+            IF ((jm_isOverScan_0((l_operatingSystemInterface)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_addDefault_1__hU((this), jgetf_NO_ORIENTATION((l_sensorFeatureFactory)))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -259,6 +271,8 @@ FUNCTION Features__m_init_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 jdis = jm_addDefault_1__hU((this), jgetf_ORIENTATION_SENSORS((l_sensorFeatureFactory)))
                 IF (jexc <> 0) THEN
@@ -318,12 +332,15 @@ END FUNCTION
 FUNCTION Features__m_toggle_1__pO__xFeature&& (this AS _INTEGER64, p_gameFeature AS _INTEGER64)
     DIM l_gameFeature AS _INTEGER64
     l_gameFeature = p_gameFeature
-        IF (jm_isFeature_1__hO__xFeature((this), (l_gameFeature)) <> 0) THEN
+        IF ((jm_isFeature_1__hO__xFeature((this), (l_gameFeature)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_remove_1__hO__xFeature((this), (l_gameFeature))
             IF (jexc <> 0) THEN
                 Features__m_toggle_1__pO__xFeature = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            Features__m_toggle_1__pO__xFeature = 0
+            EXIT FUNCTION
         ELSE
             jdis = jm_add_1__hO__xFeature((this), (l_gameFeature))
             IF (jexc <> 0) THEN

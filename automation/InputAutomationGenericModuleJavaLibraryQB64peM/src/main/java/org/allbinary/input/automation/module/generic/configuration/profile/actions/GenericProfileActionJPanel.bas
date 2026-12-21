@@ -86,7 +86,7 @@ FUNCTION GenericProfileActionJPanel__m_updateProfileActionUI_0&& (this AS _INTEG
             GenericProfileActionJPanel__m_updateProfileActionUI_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setGenericProfileActionScript_1__hU(jm_getGenericProfileActionScriptJPanel_0((this)), jm_getGenericProfileActionScript_0(jm_getGenericProfileAction_0((this))))
+        jdis = jm_setGenericProfileActionScript_1__hU__xGenericProfileActionScript(jm_getGenericProfileActionScriptJPanel_0((this)), jm_getGenericProfileActionScript_0(jm_getGenericProfileAction_0((this))))
         IF (jexc <> 0) THEN
             GenericProfileActionJPanel__m_updateProfileActionUI_0 = 0
             EXIT FUNCTION

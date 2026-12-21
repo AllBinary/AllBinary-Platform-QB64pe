@@ -140,12 +140,15 @@ FUNCTION NoTemplateTransformInfoObjectConfig__m_generate_1__pO__xDocument&& (thi
             NoTemplateTransformInfoObjectConfig__m_generate_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(NoTemplateTransformInfoObjectConfig__uget_logUtil((this)), jr_concat(jr_str("Initial ObjectConfig: "), (l_docString)), (this), jr_str("generate()"))
             IF (jexc <> 0) THEN
                 NoTemplateTransformInfoObjectConfig__m_generate_1__pO__xDocument = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            NoTemplateTransformInfoObjectConfig__m_generate_1__pO__xDocument = 0
+            EXIT FUNCTION
         END IF
         l_storeName = jm_getStoreName_0(jm_getTransformInfoInterface_0((this)))
         IF (jexc <> 0) THEN
@@ -197,12 +200,15 @@ FUNCTION NoTemplateTransformInfoObjectConfig__m_generate_1__pO__xDocument&& (thi
             NoTemplateTransformInfoObjectConfig__m_generate_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(NoTemplateTransformInfoObjectConfig__uget_logUtil((this)), jr_concat(jr_str("Final ObjectConfig: "), XmlDocumentHelper__s_toString_1__hO__xDocument((l_newObjectConfigDocument))), (this), jr_str("generate()"))
             IF (jexc <> 0) THEN
                 NoTemplateTransformInfoObjectConfig__m_generate_1__pO__xDocument = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            NoTemplateTransformInfoObjectConfig__m_generate_1__pO__xDocument = 0
+            EXIT FUNCTION
         END IF
         NoTemplateTransformInfoObjectConfig__m_generate_1__pO__xDocument = l_newObjectConfigDocument
         EXIT FUNCTION

@@ -78,12 +78,15 @@ FUNCTION DecalAnimationInterfaceFactory__m_getAnimationFactory_2__pOO__xBasicGam
     l_basicGameResources = p_basicGameResources
     l_basicColor = p_basicColor
         l_animationInterfaceFactoryInterface = 0
-        IF (l_basicColor = jgetf_RED(BasicColorFactory__s_getInstance_0)) THEN
+        IF ((l_basicColor = jgetf_RED(BasicColorFactory__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             l_animationInterfaceFactoryInterface = jm_get_1__hS(FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0, jgetf_RESOURCE((l_basicGameResources)))
             IF (jexc <> 0) THEN
                 DecalAnimationInterfaceFactory__m_getAnimationFactory_2__pOO__xBasicGameResources_BasicColor = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            DecalAnimationInterfaceFactory__m_getAnimationFactory_2__pOO__xBasicGameResources_BasicColor = 0
+            EXIT FUNCTION
         ELSE
             l_animationInterfaceFactoryInterface = NullRotationAnimationFactory__s_getFactoryInstance_0
             IF (jexc <> 0) THEN

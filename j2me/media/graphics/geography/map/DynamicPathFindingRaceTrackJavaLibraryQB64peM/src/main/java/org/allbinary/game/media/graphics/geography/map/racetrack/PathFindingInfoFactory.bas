@@ -194,7 +194,7 @@ FUNCTION PathFindingInfoFactory__m_buildPathFindingNodesForCellPosition_4__pOOAO
     DIM l_costFromStart AS _INTEGER64
     DIM l_costToEnd AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N72838 AS _INTEGER64
+    DIM jfirst_N73151 AS _INTEGER64
     l_geographicMapInterface = p_geographicMapInterface
     l_pathFindingInfo = p_pathFindingInfo
     l_mapArray = p_mapArray
@@ -237,12 +237,12 @@ FUNCTION PathFindingInfoFactory__m_buildPathFindingNodesForCellPosition_4__pOOAO
         l_costToEnd = 0
         
             l_index = 0
-            jfirst_N72838 = -1
+            jfirst_N73151 = -1
             DO
-                IF (NOT jfirst_N72838) THEN
+                IF (NOT jfirst_N73151) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N72838 = 0
+                jfirst_N73151 = 0
                 IF (NOT (l_index < PathFindingInfoFactory__uget_MAX_DIRECTIONS((this)))) THEN
                     EXIT DO
                 END IF
@@ -254,7 +254,7 @@ FUNCTION PathFindingInfoFactory__m_buildPathFindingNodesForCellPosition_4__pOOAO
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF ((((l_row < jm_getRows_0((l_allBinaryTiledLayer))) _ANDALSO (l_column < jm_getColumns_0((l_allBinaryTiledLayer)))) _ANDALSO (l_row >= 0)) _ANDALSO (l_column >= 0)) THEN
+            IF (((((l_row < jm_getRows_0((l_allBinaryTiledLayer))) _ANDALSO (l_column < jm_getColumns_0((l_allBinaryTiledLayer)))) _ANDALSO (l_row >= 0)) _ANDALSO (l_column >= 0)) _ANDALSO (jexc = 0)) THEN
                 l_goingToGeographicMapCellPosition = jm_getAt_2__hII((l_geographicMapCellPositionFactory), (l_column), (l_row))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -268,6 +268,8 @@ FUNCTION PathFindingInfoFactory__m_buildPathFindingNodesForCellPosition_4__pOOAO
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
@@ -286,9 +288,9 @@ FUNCTION PathFindingInfoFactory__m_buildPathFindingNodes_3__pOOA__xBasicGeograph
     DIM l_totalColumns AS _INTEGER64
     DIM l_totalRows AS _INTEGER64
     DIM l_column AS _INTEGER64
-    DIM jfirst_N73667 AS _INTEGER64
+    DIM jfirst_N73980 AS _INTEGER64
     DIM l_row AS _INTEGER64
-    DIM jfirst_N73675 AS _INTEGER64
+    DIM jfirst_N73988 AS _INTEGER64
     l_geographicMapInterface = p_geographicMapInterface
     l_pathFindingInfo = p_pathFindingInfo
     l_mapArray = p_mapArray
@@ -314,27 +316,27 @@ FUNCTION PathFindingInfoFactory__m_buildPathFindingNodes_3__pOOA__xBasicGeograph
         END IF
         
             l_column = 0
-            jfirst_N73667 = -1
+            jfirst_N73980 = -1
             DO
-                IF (NOT jfirst_N73667) THEN
+                IF (NOT jfirst_N73980) THEN
                     l_column = ji((l_column + 1))
                 END IF
-                jfirst_N73667 = 0
+                jfirst_N73980 = 0
                 IF (NOT (l_column < l_totalColumns)) THEN
                     EXIT DO
                 END IF
             
                 l_row = 0
-                jfirst_N73675 = -1
+                jfirst_N73988 = -1
                 DO
-                    IF (NOT jfirst_N73675) THEN
+                    IF (NOT jfirst_N73988) THEN
                         l_row = ji((l_row + 1))
                     END IF
-                    jfirst_N73675 = 0
+                    jfirst_N73988 = 0
                     IF (NOT (l_row < l_totalRows)) THEN
                         EXIT DO
                     END IF
-                jdis = jm_buildPathFindingNodesForCellPosition_4__hOOAU((this), (l_geographicMapInterface), (l_pathFindingInfo), (l_mapArray), jm_getAt_2__hII((l_geographicMapCellPositionFactory), (l_column), (l_row)))
+                jdis = jm_buildPathFindingNodesForCellPosition_4__hOOAU__xBasicGeographicMap_PathFindingInfo_intAA_GeographicMapCellPosition((this), (l_geographicMapInterface), (l_pathFindingInfo), (l_mapArray), jm_getAt_2__hII((l_geographicMapCellPositionFactory), (l_column), (l_row)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF

@@ -64,6 +64,9 @@ FUNCTION UrlGlobalsViewFactory__s_getInstance_0&&
         END IF
         DO
             UrlGlobalsViewFactory__s_getInstance_0 = UrlGlobalsView__new_0
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -75,12 +78,15 @@ FUNCTION UrlGlobalsViewFactory__s_getInstance_0&&
                 UrlGlobalsViewFactory__s_getInstance_0 = 0
                 EXIT FUNCTION
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSSSU((l_logUtil), jgetf_EXCEPTION((l_commonStrings)), jr_str("GlobalsViewFactory"), jgetf_GET_INSTANCE((l_commonStrings)), (l_e))
                 IF (jexc <> 0) THEN
                     UrlGlobalsViewFactory__s_getInstance_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                UrlGlobalsViewFactory__s_getInstance_0 = 0
+                EXIT FUNCTION
             END IF
             UrlGlobalsViewFactory__s_getInstance_0 = 0
             EXIT FUNCTION

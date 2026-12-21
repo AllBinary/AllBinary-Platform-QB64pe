@@ -98,7 +98,7 @@ FUNCTION RandomRotationFactory__m_getInstanceList_2__pOI__xBasicArrayList_int&& 
             RandomRotationFactory__m_getInstanceList_2__pOI__xBasicArrayList_int = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_rotateToAngle_1__hU((l_graphicsPipe), jm_getAt_1__hI(RandomRotationFactory__uget_angleFactory((this)), jm_getNextRandomAngle_1__hI((this), (l_howMuch))))
+        jdis = jm_rotateToAngle_1__hU__xAngle((l_graphicsPipe), jm_getAt_1__hI(RandomRotationFactory__uget_angleFactory((this)), jm_getNextRandomAngle_1__hI((this), (l_howMuch))))
         IF (jexc <> 0) THEN
             RandomRotationFactory__m_getInstanceList_2__pOI__xBasicArrayList_int = 0
             EXIT FUNCTION

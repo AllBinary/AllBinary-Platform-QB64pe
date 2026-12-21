@@ -141,11 +141,17 @@ END FUNCTION
 FUNCTION PathUtil__m_isValid_1__pS&& (this AS _INTEGER64, p_path AS _INTEGER64)
     DIM l_path AS _INTEGER64
     l_path = p_path
-        IF (jm_isValidStart_1__hS((this), (l_path)) <> 0) THEN
-            IF (jm_isValidEnd_1__hS((this), (l_path)) <> 0) THEN
+        IF ((jm_isValidStart_1__hS((this), (l_path)) <> 0) _ANDALSO (jexc = 0)) THEN
+            IF ((jm_isValidEnd_1__hS((this), (l_path)) <> 0) _ANDALSO (jexc = 0)) THEN
                 PathUtil__m_isValid_1__pS = 1
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                PathUtil__m_isValid_1__pS = 0
+                EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            PathUtil__m_isValid_1__pS = 0
+            EXIT FUNCTION
         END IF
         PathUtil__m_isValid_1__pS = 0
         EXIT FUNCTION
@@ -155,8 +161,11 @@ END FUNCTION
 FUNCTION PathUtil__m_isValidStart_1__pS&& (this AS _INTEGER64, p_path AS _INTEGER64)
     DIM l_path AS _INTEGER64
     l_path = p_path
-        IF ((jm_charAt_1__hI((l_path), 0) = jgetf_SEPARATORCHAR(PathUtil__uget_abPathData((this)))) _ORELSE (jm_charAt_1__hI((l_path), 0) = 46)) THEN
+        IF (((jm_charAt_1__hI((l_path), 0) = jgetf_SEPARATORCHAR(PathUtil__uget_abPathData((this)))) _ORELSE (jm_charAt_1__hI((l_path), 0) = 46)) _ANDALSO (jexc = 0)) THEN
             PathUtil__m_isValidStart_1__pS = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            PathUtil__m_isValidStart_1__pS = 0
             EXIT FUNCTION
         ELSE
             PathUtil__m_isValidStart_1__pS = 0
@@ -174,12 +183,18 @@ FUNCTION PathUtil__m_isValidEnd_1__pS&& (this AS _INTEGER64, p_path AS _INTEGER6
             PathUtil__m_isValidEnd_1__pS = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isEmpty_1__hS((l_stringValidationUtil), (l_path)) <> 0) THEN
+        IF ((jm_isEmpty_1__hS((l_stringValidationUtil), (l_path)) <> 0) _ANDALSO (jexc = 0)) THEN
+            PathUtil__m_isValidEnd_1__pS = 0
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
             PathUtil__m_isValidEnd_1__pS = 0
             EXIT FUNCTION
         END IF
-        IF (jm_charAt_1__hI((l_path), ji((jm_length_0((l_path)) - 1))) = jgetf_SEPARATORCHAR(PathUtil__uget_abPathData((this)))) THEN
+        IF ((jm_charAt_1__hI((l_path), ji((jm_length_0((l_path)) - 1))) = jgetf_SEPARATORCHAR(PathUtil__uget_abPathData((this)))) _ANDALSO (jexc = 0)) THEN
             PathUtil__m_isValidEnd_1__pS = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            PathUtil__m_isValidEnd_1__pS = 0
             EXIT FUNCTION
         ELSE
             PathUtil__m_isValidEnd_1__pS = 0
@@ -191,8 +206,15 @@ END FUNCTION
 FUNCTION PathUtil__m_adjustStart_1__pS&& (this AS _INTEGER64, p_path AS _INTEGER64)
     DIM l_path AS _INTEGER64
     l_path = p_path
-        IF (jnot(jm_isValidStart_1__hS((this), (l_path))) <> 0) THEN
+        IF ((jnot(jm_isValidStart_1__hS((this), (l_path))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_path = jr_concat(jgetf_SEPARATOR(PathUtil__uget_abPathData((this))), (l_path))
+            IF (jexc <> 0) THEN
+                PathUtil__m_adjustStart_1__pS = 0
+                EXIT FUNCTION
+            END IF
+        ELSEIF (jexc <> 0) THEN
+            PathUtil__m_adjustStart_1__pS = 0
+            EXIT FUNCTION
         END IF
         PathUtil__m_adjustStart_1__pS = l_path
         EXIT FUNCTION
@@ -202,8 +224,15 @@ END FUNCTION
 FUNCTION PathUtil__m_adjustEnd_1__pS&& (this AS _INTEGER64, p_path AS _INTEGER64)
     DIM l_path AS _INTEGER64
     l_path = p_path
-        IF (jnot(jm_isValidEnd_1__hS((this), (l_path))) <> 0) THEN
+        IF ((jnot(jm_isValidEnd_1__hS((this), (l_path))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_path = jr_concat((l_path), jgetf_SEPARATOR(PathUtil__uget_abPathData((this))))
+            IF (jexc <> 0) THEN
+                PathUtil__m_adjustEnd_1__pS = 0
+                EXIT FUNCTION
+            END IF
+        ELSEIF (jexc <> 0) THEN
+            PathUtil__m_adjustEnd_1__pS = 0
+            EXIT FUNCTION
         END IF
         PathUtil__m_adjustEnd_1__pS = l_path
         EXIT FUNCTION
@@ -219,16 +248,22 @@ FUNCTION PathUtil__m_adjust_1__pS&& (this AS _INTEGER64, p_path AS _INTEGER64)
             PathUtil__m_adjust_1__pS = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isEmpty_1__hS((l_stringValidationUtil), (l_path)) <> 0) THEN
+        IF ((jm_isEmpty_1__hS((l_stringValidationUtil), (l_path)) <> 0) _ANDALSO (jexc = 0)) THEN
             PathUtil__m_adjust_1__pS = jgetf_SEPARATOR(PathUtil__uget_abPathData((this)))
             EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            PathUtil__m_adjust_1__pS = 0
+            EXIT FUNCTION
         END IF
-        IF (jm_indexOf_1__hS((l_path), jr_str("\")) >= 0) THEN
+        IF ((jm_indexOf_1__hS((l_path), jr_str("\")) >= 0) _ANDALSO (jexc = 0)) THEN
             l_path = String__m_replaceChar_2((l_path), 92, jgetf_SEPARATORCHAR(PathUtil__uget_abPathData((this))))
             IF (jexc <> 0) THEN
                 PathUtil__m_adjust_1__pS = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            PathUtil__m_adjust_1__pS = 0
+            EXIT FUNCTION
         END IF
         PathUtil__m_adjust_1__pS = l_path
         EXIT FUNCTION
@@ -256,8 +291,11 @@ FUNCTION PathUtil__m_removeNameFromPath_1__pS&& (this AS _INTEGER64, p_path AS _
             PathUtil__m_removeNameFromPath_1__pS = AbPath__s_createAbPath_0
             EXIT FUNCTION
         END IF
-        IF (jm_length_0((l_path)) = ji((l_endIndex + 1))) THEN
+        IF ((jm_length_0((l_path)) = ji((l_endIndex + 1))) _ANDALSO (jexc = 0)) THEN
             PathUtil__m_removeNameFromPath_1__pS = jm_removeNameFromPath_1__hS((this), jm_substring_2__hII((l_path), 0, ji((l_endIndex - 1))))
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            PathUtil__m_removeNameFromPath_1__pS = 0
             EXIT FUNCTION
         ELSE
             l_pathWithoutName = jm_substring_2__hII((l_path), 0, (l_endIndex))

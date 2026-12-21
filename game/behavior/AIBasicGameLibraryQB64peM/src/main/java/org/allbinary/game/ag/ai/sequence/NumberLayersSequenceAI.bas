@@ -65,14 +65,20 @@ END FUNCTION
 FUNCTION NumberLayersSequenceAI__m_processAI_1__pO__xAllBinaryLayerManager&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
     DIM l_allBinaryLayerManager AS _INTEGER64
     l_allBinaryLayerManager = p_allBinaryLayerManager
-        IF (jm_getIndex_0((this)) = 0) THEN
-            IF (jm_getSize_0((l_allBinaryLayerManager)) < NumberLayersSequenceAI__uget_numberOfLayersLeft((this))) THEN
+        IF ((jm_getIndex_0((this)) = 0) _ANDALSO (jexc = 0)) THEN
+            IF ((jm_getSize_0((l_allBinaryLayerManager)) < NumberLayersSequenceAI__uget_numberOfLayersLeft((this))) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_setIndex_1__hI((this), 1)
                 IF (jexc <> 0) THEN
                     NumberLayersSequenceAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                NumberLayersSequenceAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
+                EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            NumberLayersSequenceAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
+            EXIT FUNCTION
         END IF
         jdis = SequenceAI__m_processAI_1__hO__xAllBinaryLayerManager((this), (l_allBinaryLayerManager))
         IF (jexc <> 0) THEN

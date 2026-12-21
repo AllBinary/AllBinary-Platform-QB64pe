@@ -96,12 +96,15 @@ FUNCTION ImageArrayRotationAnimation__m_initImageArray_3__pAOI__xImageA_AngleInf
             ImageArrayRotationAnimation__m_initImageArray_3__pAOI__xImageA_AngleInfo_int = 0
             EXIT FUNCTION
         END IF
-        IF (ImageArrayRotationAnimation__uget_expectedTotalFrames((this)) <> jm_getSize_0((this))) THEN
+        IF ((ImageArrayRotationAnimation__uget_expectedTotalFrames((this)) <> jm_getSize_0((this))) _ANDALSO (jexc = 0)) THEN
             jdis = jthrow(Exception__new_1(jr_str("Wrong Number of Frames")))
             IF (jexc <> 0) THEN
                 ImageArrayRotationAnimation__m_initImageArray_3__pAOI__xImageA_AngleInfo_int = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ImageArrayRotationAnimation__m_initImageArray_3__pAOI__xImageA_AngleInfo_int = 0
+            EXIT FUNCTION
         END IF
     ImageArrayRotationAnimation__m_initImageArray_3__pAOI__xImageA_AngleInfo_int = 0
     EXIT FUNCTION

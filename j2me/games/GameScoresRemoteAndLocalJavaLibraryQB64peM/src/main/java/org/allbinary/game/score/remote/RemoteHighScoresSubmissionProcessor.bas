@@ -117,7 +117,7 @@ FUNCTION RemoteHighScoresSubmissionProcessor__m_process_3__pOOO__xRemoteHighScor
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_put_2__hUS((l_hashtable), jgetf_ORIENTATION((l_displayInfoSingleton)), jm_toStringb_1__hZ(BooleanFactory__s_getInstance_0, jm_isPortrait_0((l_displayInfoSingleton))))
+            jdis = jm_put_2__hSS((l_hashtable), jgetf_ORIENTATION((l_displayInfoSingleton)), jm_toStringb_1__hZ(BooleanFactory__s_getInstance_0, jm_isPortrait_0((l_displayInfoSingleton))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

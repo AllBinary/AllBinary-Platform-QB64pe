@@ -163,12 +163,16 @@ FUNCTION SimpleFileUtil__m_loadFileAsListReturnLine_4__pOIAI__xInputStream_int_b
             EXIT FUNCTION
         END IF
         l_byteArray = jgetf_NULL_BYTE_ARRAY(SimpleFileUtil__uget_nullUtil((this)))
+        IF (jexc <> 0) THEN
+            SimpleFileUtil__m_loadFileAsListReturnLine_4__pOIAI__xInputStream_int_byteA_int = 0
+            EXIT FUNCTION
+        END IF
         DO
             l_outputStream2 = ByteArrayOutputStream__new_1((l_max))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_byteArray = jm_getByteArray_3__hOOA__xInputStream_ByteArrayOutputStream_byteA(SimpleFileUtil__uget_streamUtil((this)), (l_inputStream), (l_outputStream2), (l_byteArray1))
+            jdis = jasg(l_byteArray, jm_getByteArray_3__hOOA__xInputStream_ByteArrayOutputStream_byteA(SimpleFileUtil__uget_streamUtil((this)), (l_inputStream), (l_outputStream2), (l_byteArray1)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -201,20 +205,26 @@ FUNCTION SimpleFileUtil__m_loadFileAsListReturnLine_4__pOIAI__xInputStream_int_b
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_byteArray))
+        IF (jexc <> 0) THEN
+            SimpleFileUtil__m_loadFileAsListReturnLine_4__pOIAI__xInputStream_int_byteA_int = 0
+            EXIT FUNCTION
+        END IF
         l_index = 0
         l_startIndex = 0
         l_returnLine = 0
         DO WHILE (l_index < l_size)
             l_startIndex = l_index
-            DO WHILE ((l_index < ji((l_size - 1))) _ANDALSO (jr_aget((l_byteArray), (l_index)) <> jr_i8(10)))
+            DO WHILE (((l_index < ji((l_size - 1))) _ANDALSO (jr_aget((l_byteArray), (l_index)) <> jr_i8(10))) _ANDALSO (jexc = 0))
                 l_index = ji((l_index + 1))
             LOOP
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             IF (l_includeReturnLine = 0) THEN
-                IF ((l_index > 0) _ANDALSO (jr_aget((l_byteArray), ji((l_index - 1))) = jr_i8(13))) THEN
+                IF (((l_index > 0) _ANDALSO (jr_aget((l_byteArray), ji((l_index - 1))) = jr_i8(13))) _ANDALSO (jexc = 0)) THEN
                     l_returnLine = 1
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 ELSE
                     l_returnLine = 0
                 END IF
@@ -251,6 +261,10 @@ FUNCTION SimpleFileUtil__m_createStringFromArrayOfStrings_1__pA__xStringA&& (thi
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_stringArray))
+        IF (jexc <> 0) THEN
+            SimpleFileUtil__m_createStringFromArrayOfStrings_1__pA__xStringA = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = 0
             jfirst_N73413 = -1

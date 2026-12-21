@@ -71,12 +71,15 @@ FUNCTION GameStateFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION GameStateFactory__s_getInstance_0&&
     jdis = GameStateFactory__clinit
-        IF (GameStateFactory__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+        IF ((GameStateFactory__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             jdis = GameStateFactory__sset_instance(GameStateFactory__new_0)
             IF (jexc <> 0) THEN
                 GameStateFactory__s_getInstance_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            GameStateFactory__s_getInstance_0 = 0
+            EXIT FUNCTION
         END IF
         GameStateFactory__s_getInstance_0 = GameStateFactory__sget_instance
         EXIT FUNCTION

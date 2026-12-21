@@ -88,12 +88,15 @@ FUNCTION AuthenticationHelperUtil__m_isAuthorized_2__pOS__xAuthenticationHelper_
     DIM l_basicUserRole AS _INTEGER64
     l_authenticationHelper = p_authenticationHelper
     l_filePath = p_filePath
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(AuthenticationHelperUtil__uget_logUtil((this)), jr_concat(jgetf_START(CommonLabels__s_getInstance_0), (l_filePath)), (this), jr_str("isAuthorized()"))
             IF (jexc <> 0) THEN
                 AuthenticationHelperUtil__m_isAuthorized_2__pOS__xAuthenticationHelper_String = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            AuthenticationHelperUtil__m_isAuthorized_2__pOS__xAuthenticationHelper_String = 0
+            EXIT FUNCTION
         END IF
         l_endIndex = jm_getLastSeparatorIndex_1__hS(HttpRequestUtil__s_getInstance_0, (l_filePath))
         IF (jexc <> 0) THEN
@@ -125,23 +128,32 @@ FUNCTION AuthenticationHelperUtil__m_isAuthorized_2__pOS__xAuthenticationHelper_
             AuthenticationHelperUtil__m_isAuthorized_2__pOS__xAuthenticationHelper_String = 0
             EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hO__xBasicUserRole((l_userRoles), (l_basicUserRole)) <> 0) THEN
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hO__xBasicUserRole((l_userRoles), (l_basicUserRole)) <> 0) _ANDALSO (jexc = 0)) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(AuthenticationHelperUtil__uget_logUtil((this)), jr_str("Authorized"), (this), jr_str("isAuthorized()"))
                 IF (jexc <> 0) THEN
                     AuthenticationHelperUtil__m_isAuthorized_2__pOS__xAuthenticationHelper_String = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                AuthenticationHelperUtil__m_isAuthorized_2__pOS__xAuthenticationHelper_String = 0
+                EXIT FUNCTION
             END IF
             AuthenticationHelperUtil__m_isAuthorized_2__pOS__xAuthenticationHelper_String = 1
             EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            AuthenticationHelperUtil__m_isAuthorized_2__pOS__xAuthenticationHelper_String = 0
+            EXIT FUNCTION
         ELSE
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(AuthenticationHelperUtil__uget_logUtil((this)), jr_concat(jr_str("Not Authorized: "), jm_toString_0((l_basicUserRole))), (this), jr_str("isAuthorized()"))
                 IF (jexc <> 0) THEN
                     AuthenticationHelperUtil__m_isAuthorized_2__pOS__xAuthenticationHelper_String = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                AuthenticationHelperUtil__m_isAuthorized_2__pOS__xAuthenticationHelper_String = 0
+                EXIT FUNCTION
             END IF
             AuthenticationHelperUtil__m_isAuthorized_2__pOS__xAuthenticationHelper_String = 0
             EXIT FUNCTION

@@ -103,11 +103,13 @@ FUNCTION WindowsHardware__init_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_size_0(WindowsHardware__uget_componentInterfaceVector((this))) < WindowsHardware__uget_MINHARDWARE((this))) THEN
+            IF ((jm_size_0(WindowsHardware__uget_componentInterfaceVector((this))) < WindowsHardware__uget_MINHARDWARE((this))) _ANDALSO (jexc = 0)) THEN
                 jdis = jthrow(Exception__new_1(jr_str("Not Enough Data For A Valid License On Windows")))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EXIT DO
         LOOP
@@ -142,26 +144,47 @@ END FUNCTION
 FUNCTION WindowsHardware__m_getComponentType_1__pS&& (this AS _INTEGER64, p_component AS _INTEGER64)
     DIM l_component AS _INTEGER64
     l_component = p_component
-        IF (jm_indexOf_1__hS((l_component), jm_toString_0(jgetf_ETHERNET(WindowsHardware__uget_componentFactory((this))))) >= 0) THEN
+        IF ((jm_indexOf_1__hS((l_component), jm_toString_0(jgetf_ETHERNET(WindowsHardware__uget_componentFactory((this))))) >= 0) _ANDALSO (jexc = 0)) THEN
             WindowsHardware__m_getComponentType_1__pS = jm_toString_0(jgetf_ETHERNET(WindowsHardware__uget_componentFactory((this))))
             EXIT FUNCTION
-        ELSEIF (jm_indexOf_1__hS((l_component), jm_toString_0(jgetf_BRIDGE(WindowsHardware__uget_componentFactory((this))))) >= 0) THEN
+        ELSEIF (jexc <> 0) THEN
+            WindowsHardware__m_getComponentType_1__pS = 0
+            EXIT FUNCTION
+        ELSEIF ((jm_indexOf_1__hS((l_component), jm_toString_0(jgetf_BRIDGE(WindowsHardware__uget_componentFactory((this))))) >= 0) _ANDALSO (jexc = 0)) THEN
             WindowsHardware__m_getComponentType_1__pS = jm_toString_0(jgetf_BRIDGE(WindowsHardware__uget_componentFactory((this))))
             EXIT FUNCTION
-        ELSEIF (jm_indexOf_1__hS((l_component), jm_toString_0(jgetf_IDE(WindowsHardware__uget_componentFactory((this))))) >= 0) THEN
+        ELSEIF (jexc <> 0) THEN
+            WindowsHardware__m_getComponentType_1__pS = 0
+            EXIT FUNCTION
+        ELSEIF ((jm_indexOf_1__hS((l_component), jm_toString_0(jgetf_IDE(WindowsHardware__uget_componentFactory((this))))) >= 0) _ANDALSO (jexc = 0)) THEN
             WindowsHardware__m_getComponentType_1__pS = jm_toString_0(jgetf_IDE(WindowsHardware__uget_componentFactory((this))))
             EXIT FUNCTION
-        ELSEIF (jm_indexOf_1__hS((l_component), jm_toString_0(jgetf_MULTIMEDIA(WindowsHardware__uget_componentFactory((this))))) >= 0) THEN
+        ELSEIF (jexc <> 0) THEN
+            WindowsHardware__m_getComponentType_1__pS = 0
+            EXIT FUNCTION
+        ELSEIF ((jm_indexOf_1__hS((l_component), jm_toString_0(jgetf_MULTIMEDIA(WindowsHardware__uget_componentFactory((this))))) >= 0) _ANDALSO (jexc = 0)) THEN
             WindowsHardware__m_getComponentType_1__pS = jm_toString_0(jgetf_MULTIMEDIA(WindowsHardware__uget_componentFactory((this))))
             EXIT FUNCTION
-        ELSEIF (jm_indexOf_1__hS((l_component), jm_toString_0(jgetf_SCSI(WindowsHardware__uget_componentFactory((this))))) >= 0) THEN
+        ELSEIF (jexc <> 0) THEN
+            WindowsHardware__m_getComponentType_1__pS = 0
+            EXIT FUNCTION
+        ELSEIF ((jm_indexOf_1__hS((l_component), jm_toString_0(jgetf_SCSI(WindowsHardware__uget_componentFactory((this))))) >= 0) _ANDALSO (jexc = 0)) THEN
             WindowsHardware__m_getComponentType_1__pS = jm_toString_0(jgetf_SCSI(WindowsHardware__uget_componentFactory((this))))
             EXIT FUNCTION
-        ELSEIF (jm_indexOf_1__hS((l_component), jm_toString_0(jgetf_USB(WindowsHardware__uget_componentFactory((this))))) >= 0) THEN
+        ELSEIF (jexc <> 0) THEN
+            WindowsHardware__m_getComponentType_1__pS = 0
+            EXIT FUNCTION
+        ELSEIF ((jm_indexOf_1__hS((l_component), jm_toString_0(jgetf_USB(WindowsHardware__uget_componentFactory((this))))) >= 0) _ANDALSO (jexc = 0)) THEN
             WindowsHardware__m_getComponentType_1__pS = jm_toString_0(jgetf_USB(WindowsHardware__uget_componentFactory((this))))
             EXIT FUNCTION
-        ELSEIF (jm_indexOf_1__hS((l_component), jm_toString_0(jgetf_VGA(WindowsHardware__uget_componentFactory((this))))) >= 0) THEN
+        ELSEIF (jexc <> 0) THEN
+            WindowsHardware__m_getComponentType_1__pS = 0
+            EXIT FUNCTION
+        ELSEIF ((jm_indexOf_1__hS((l_component), jm_toString_0(jgetf_VGA(WindowsHardware__uget_componentFactory((this))))) >= 0) _ANDALSO (jexc = 0)) THEN
             WindowsHardware__m_getComponentType_1__pS = jm_toString_0(jgetf_VGA(WindowsHardware__uget_componentFactory((this))))
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            WindowsHardware__m_getComponentType_1__pS = 0
             EXIT FUNCTION
         ELSE
             WindowsHardware__m_getComponentType_1__pS = 0

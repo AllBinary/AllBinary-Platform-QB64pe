@@ -192,7 +192,7 @@ FUNCTION WeaponLayer__m_init_5__pOIIOO__xAllBinaryLayer_int_int_WeaponProperties
             WeaponLayer__m_init_5__pOIIOO__xAllBinaryLayer_int_int_WeaponProperties_ScoreableInterface = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_init_3__hUII(WeaponLayer__uget_movement((this)), jm_getSpeed_0((l_weaponProperties)), (l_angle), (l_otherAngle))
+        jdis = jm_init_3__hUII__xBasicDecimal_int_int(WeaponLayer__uget_movement((this)), jm_getSpeed_0((l_weaponProperties)), (l_angle), (l_otherAngle))
         IF (jexc <> 0) THEN
             WeaponLayer__m_init_5__pOIIOO__xAllBinaryLayer_int_int_WeaponProperties_ScoreableInterface = 0
             EXIT FUNCTION
@@ -207,14 +207,17 @@ FUNCTION WeaponLayer__m_setGroupInterfaces_0&& (this AS _INTEGER64)
             WeaponLayer__m_setGroupInterfaces_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jr_aget(jm_getGroupInterface_0(WeaponLayer__uget_sourceLayerInterface((this))), 0) = jgetf_ENEMY((l_basicGroupFactory))) THEN
+        IF ((jr_aget(jm_getGroupInterface_0(WeaponLayer__uget_sourceLayerInterface((this))), 0) = jgetf_ENEMY((l_basicGroupFactory))) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setGroupInterface_1__hU((this), jgetf_ENEMY_ARRAY((l_basicGroupFactory)))
             IF (jexc <> 0) THEN
                 WeaponLayer__m_setGroupInterfaces_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            WeaponLayer__m_setGroupInterfaces_0 = 0
+            EXIT FUNCTION
         ELSE
-            jdis = jm_setGroupInterface_1__hU((this), jm_getGroupInterface_0(WeaponLayer__uget_sourceLayerInterface((this))))
+            jdis = jm_setGroupInterface_1__hU__xGroupA((this), jm_getGroupInterface_0(WeaponLayer__uget_sourceLayerInterface((this))))
             IF (jexc <> 0) THEN
                 WeaponLayer__m_setGroupInterfaces_0 = 0
                 EXIT FUNCTION
@@ -229,8 +232,8 @@ FUNCTION WeaponLayer__m_processTick_1__pO__xAllBinaryLayerManager&& (this AS _IN
     DIM l_currentFrame AS _INTEGER64
     DIM l_collidableWeaponBehavior AS _INTEGER64
     l_allBinaryLayerManager = p_allBinaryLayerManager
-        IF ((jm_isExhausted_0((this)) <> 0) _ANDALSO (jnot(jm_isDestroyed_0((this))) <> 0)) THEN
-            IF (jm_isReadyForExplosion_0((this)) <> 0) THEN
+        IF (((jm_isExhausted_0((this)) <> 0) _ANDALSO (jnot(jm_isDestroyed_0((this))) <> 0)) _ANDALSO (jexc = 0)) THEN
+            IF ((jm_isReadyForExplosion_0((this)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_indexedAnimationInterface = jm_getAnimationInterface_0((this))
                 IF (jexc <> 0) THEN
                     WeaponLayer__m_processTick_1__pO__xAllBinaryLayerManager = 0
@@ -241,12 +244,15 @@ FUNCTION WeaponLayer__m_processTick_1__pO__xAllBinaryLayerManager&& (this AS _IN
                     WeaponLayer__m_processTick_1__pO__xAllBinaryLayerManager = 0
                     EXIT FUNCTION
                 END IF
-                IF (l_currentFrame < ji((jm_getAnimationSize_0((l_indexedAnimationInterface)) - 1))) THEN
+                IF ((l_currentFrame < ji((jm_getAnimationSize_0((l_indexedAnimationInterface)) - 1))) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_nextFrame_0((l_indexedAnimationInterface))
                     IF (jexc <> 0) THEN
                         WeaponLayer__m_processTick_1__pO__xAllBinaryLayerManager = 0
                         EXIT FUNCTION
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    WeaponLayer__m_processTick_1__pO__xAllBinaryLayerManager = 0
+                    EXIT FUNCTION
                 ELSE
                     jdis = jm_setDestroyed_1__hZ((this), 1)
                     IF (jexc <> 0) THEN
@@ -254,13 +260,16 @@ FUNCTION WeaponLayer__m_processTick_1__pO__xAllBinaryLayerManager&& (this AS _IN
                         EXIT FUNCTION
                     END IF
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                WeaponLayer__m_processTick_1__pO__xAllBinaryLayerManager = 0
+                EXIT FUNCTION
             ELSE
                 l_collidableWeaponBehavior = jm_getCollidableInferface_0((this))
                 IF (jexc <> 0) THEN
                     WeaponLayer__m_processTick_1__pO__xAllBinaryLayerManager = 0
                     EXIT FUNCTION
                 END IF
-                IF (jm_isCollided_0((l_collidableWeaponBehavior)) <> 0) THEN
+                IF ((jm_isCollided_0((l_collidableWeaponBehavior)) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_setAnimationInterface_1__hO((this), WeaponLayer__uget_destroyedAnimationInterface((this)))
                     IF (jexc <> 0) THEN
                         WeaponLayer__m_processTick_1__pO__xAllBinaryLayerManager = 0
@@ -276,6 +285,9 @@ FUNCTION WeaponLayer__m_processTick_1__pO__xAllBinaryLayerManager&& (this AS _IN
                         WeaponLayer__m_processTick_1__pO__xAllBinaryLayerManager = 0
                         EXIT FUNCTION
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    WeaponLayer__m_processTick_1__pO__xAllBinaryLayerManager = 0
+                    EXIT FUNCTION
                 ELSE
                     jdis = jm_setDestroyed_1__hZ((this), 1)
                     IF (jexc <> 0) THEN
@@ -284,6 +296,9 @@ FUNCTION WeaponLayer__m_processTick_1__pO__xAllBinaryLayerManager&& (this AS _IN
                     END IF
                 END IF
             END IF
+        ELSEIF (jexc <> 0) THEN
+            WeaponLayer__m_processTick_1__pO__xAllBinaryLayerManager = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_process_1__hO(WeaponLayer__uget_movement((this)), (this))
         IF (jexc <> 0) THEN
@@ -325,8 +340,11 @@ FUNCTION WeaponLayer__m_givePoints_1__pI&& (this AS _INTEGER64, p_total AS _INTE
     EXIT FUNCTION
 END FUNCTION
 FUNCTION WeaponLayer__m_isExhausted_0&& (this AS _INTEGER64)
-        IF ((WeaponLayer__uget_totalDamage((this)) > jm_getInitDamage_0((this))) _ORELSE (WeaponLayer__uget_totalDamage((this)) < 0)) THEN
+        IF (((WeaponLayer__uget_totalDamage((this)) > jm_getInitDamage_0((this))) _ORELSE (WeaponLayer__uget_totalDamage((this)) < 0)) _ANDALSO (jexc = 0)) THEN
             WeaponLayer__m_isExhausted_0 = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            WeaponLayer__m_isExhausted_0 = 0
             EXIT FUNCTION
         ELSE
             WeaponLayer__m_isExhausted_0 = 0
@@ -339,7 +357,7 @@ FUNCTION WeaponLayer__m_getDamage_1__pI&& (this AS _INTEGER64, p_damageType AS _
     DIM l_damageType AS _INTEGER64
     DIM l_total AS _INTEGER64
     l_damageType = p_damageType
-        IF (jnot(jm_isExhausted_0((this))) <> 0) THEN
+        IF ((jnot(jm_isExhausted_0((this))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_total = ji((jm_getInitDamage_0((this)) - WeaponLayer__uget_totalDamage((this))))
             IF (jexc <> 0) THEN
                 WeaponLayer__m_getDamage_1__pI = 0
@@ -352,6 +370,9 @@ FUNCTION WeaponLayer__m_getDamage_1__pI&& (this AS _INTEGER64, p_damageType AS _
             END IF
             WeaponLayer__m_getDamage_1__pI = l_total
             EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            WeaponLayer__m_getDamage_1__pI = 0
+            EXIT FUNCTION
         END IF
         WeaponLayer__m_getDamage_1__pI = 0
         EXIT FUNCTION
@@ -362,7 +383,7 @@ FUNCTION WeaponLayer__m_setDestroyed_1__pZ&& (this AS _INTEGER64, p_destroyed AS
     DIM l_destroyed AS _INTEGER64
     l_destroyed = p_destroyed
         jdis = WeaponLayer__uset_destroyed((this), (l_destroyed))
-        IF (jm_isDestroyed_0((this)) <> 0) THEN
+        IF ((jm_isDestroyed_0((this)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = WeaponLayer__uset_scoreableInterface((this), NoScoreable__s_getInstance_0)
             IF (jexc <> 0) THEN
                 WeaponLayer__m_setDestroyed_1__pZ = 0
@@ -373,6 +394,9 @@ FUNCTION WeaponLayer__m_setDestroyed_1__pZ&& (this AS _INTEGER64, p_destroyed AS
                 WeaponLayer__m_setDestroyed_1__pZ = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            WeaponLayer__m_setDestroyed_1__pZ = 0
+            EXIT FUNCTION
         END IF
     WeaponLayer__m_setDestroyed_1__pZ = 0
     EXIT FUNCTION

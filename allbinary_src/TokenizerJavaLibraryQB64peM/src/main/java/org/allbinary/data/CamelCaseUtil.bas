@@ -86,7 +86,7 @@ FUNCTION CamelCaseUtil__m_getAsCamelCase_2__pSO__xString_StringMaker&& (this AS 
     DIM l_size AS _INTEGER64
     DIM l_word AS _INTEGER64
     DIM l_i AS _INTEGER64
-    DIM jfirst_N69269 AS _INTEGER64
+    DIM jfirst_N69283 AS _INTEGER64
     l_string = p_string
     l_stringBuilder = p_stringBuilder
         l_stringValidationUtil = StringValidationUtil__s_getInstance_0
@@ -122,12 +122,12 @@ FUNCTION CamelCaseUtil__m_getAsCamelCase_2__pSO__xString_StringMaker&& (this AS 
         l_word = 0
         
             l_i = 0
-            jfirst_N69269 = -1
+            jfirst_N69283 = -1
             DO
-                IF (NOT jfirst_N69269) THEN
+                IF (NOT jfirst_N69283) THEN
                     l_i = ji((l_i + 1))
                 END IF
-                jfirst_N69269 = 0
+                jfirst_N69283 = 0
                 IF (NOT (l_i < l_size)) THEN
                     EXIT DO
                 END IF
@@ -135,7 +135,7 @@ FUNCTION CamelCaseUtil__m_getAsCamelCase_2__pSO__xString_StringMaker&& (this AS 
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_word = _IIF((jm_isEmpty_1__hS((l_stringValidationUtil), (l_word)) <> 0), l_word, jm_toString_0(jm_append_1__hS(jm_appendchar_1__hS(StringMaker__new_0, Character__s_toUpperCase_1__hC(jm_charAt_1__hI((l_word), 0))), jm_toLowerCase_0(jm_substring_1__hI((l_word), 1)))))
+            l_word = _IIF((jm_isEmpty_1__hS((l_stringValidationUtil), (l_word)) <> 0), l_word, jm_toString_0(jm_append_1__hS(jm_appendchar_1__hC(StringMaker__new_0, Character__s_toUpperCase_1__hC(jm_charAt_1__hI((l_word), 0))), jm_toLowerCase_0(jm_substring_1__hI((l_word), 1)))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

@@ -45,12 +45,15 @@ FUNCTION UpTrackballInputToGameKeyEventAction__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION UpTrackballInputToGameKeyEventAction__s_getInstance_0&&
     jdis = UpTrackballInputToGameKeyEventAction__clinit
-        IF (UpTrackballInputToGameKeyEventAction__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+        IF ((UpTrackballInputToGameKeyEventAction__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             jdis = UpTrackballInputToGameKeyEventAction__sset_instance(UpTrackballInputToGameKeyEventAction__new_0)
             IF (jexc <> 0) THEN
                 UpTrackballInputToGameKeyEventAction__s_getInstance_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            UpTrackballInputToGameKeyEventAction__s_getInstance_0 = 0
+            EXIT FUNCTION
         END IF
         UpTrackballInputToGameKeyEventAction__s_getInstance_0 = UpTrackballInputToGameKeyEventAction__sget_instance
         EXIT FUNCTION

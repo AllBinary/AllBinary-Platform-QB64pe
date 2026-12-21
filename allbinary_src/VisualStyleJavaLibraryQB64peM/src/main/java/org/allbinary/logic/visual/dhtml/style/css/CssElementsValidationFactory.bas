@@ -59,7 +59,7 @@ FUNCTION CssElementsValidationFactory__s_getInstance_1__pO__xBasicArrayList&& (p
     DIM l_cssElementStyleNode AS _INTEGER64
     DIM l_cssValidationInterface AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N69471 AS _INTEGER64
+    DIM jfirst_N69485 AS _INTEGER64
     jdis = CssElementsValidationFactory__clinit
     l_cssElementStyleNodeList = p_cssElementStyleNodeList
         l_styles = BasicArrayListD__new_0
@@ -76,12 +76,12 @@ FUNCTION CssElementsValidationFactory__s_getInstance_1__pO__xBasicArrayList&& (p
         l_cssValidationInterface = 0
         
             l_index = 0
-            jfirst_N69471 = -1
+            jfirst_N69485 = -1
             DO
-                IF (NOT jfirst_N69471) THEN
+                IF (NOT jfirst_N69485) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N69471 = 0
+                jfirst_N69485 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF

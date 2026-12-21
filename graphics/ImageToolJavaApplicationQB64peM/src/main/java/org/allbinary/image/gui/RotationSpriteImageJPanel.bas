@@ -332,7 +332,7 @@ FUNCTION RotationSpriteImageJPanel_1__m_run_0&& (this AS _INTEGER64)
     DIM l_imageProcessorInput AS _INTEGER64
     DIM l_bufferedImageArray AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N71768 AS _INTEGER64
+    DIM jfirst_N71844 AS _INTEGER64
     DIM l_totalFrames AS _INTEGER64
     DIM l_totalAngle AS _INTEGER64
     DIM l_file AS _INTEGER64
@@ -357,13 +357,13 @@ FUNCTION RotationSpriteImageJPanel_1__m_run_0&& (this AS _INTEGER64)
                     END IF
                     
                         l_index = 0
-                        jfirst_N71768 = -1
+                        jfirst_N71844 = -1
                         DO
-                            IF (NOT jfirst_N71768) THEN
+                            IF (NOT jfirst_N71844) THEN
                                 l_index = ji((l_index + 1))
                             END IF
-                            jfirst_N71768 = 0
-                            IF (NOT (l_index < jr_alen((l_bufferedImageArray)))) THEN
+                            jfirst_N71844 = 0
+                            IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_bufferedImageArray))) _ORELSE (jexc <> 0))) THEN
                                 EXIT DO
                             END IF
                         l_totalFrames = Integer__s_valueOf_1__hO__xString(jm_getSelectedItem_0(RotationSpriteImageJPanel_1__uget_totalFramesJComboBox((this))))
@@ -374,7 +374,7 @@ FUNCTION RotationSpriteImageJPanel_1__m_run_0&& (this AS _INTEGER64)
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
-                        l_generatedBufferedImageArray = jm_getRotatedImages_3__hOOO(ImageJ2SERotationUtil__s_getInstance_0, jr_aget((l_bufferedImageArray), (l_index)), (l_totalFrames), (l_totalAngle))
+                        jdis = jasg(l_generatedBufferedImageArray, jm_getRotatedImages_3__hOOO(ImageJ2SERotationUtil__s_getInstance_0, jr_aget((l_bufferedImageArray), (l_index)), (l_totalFrames), (l_totalAngle)))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
@@ -390,7 +390,7 @@ FUNCTION RotationSpriteImageJPanel_1__m_run_0&& (this AS _INTEGER64)
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
-                        IF (jnot(jm_isSelected_0(RotationSpriteImageJPanel_1__uget_writeOverOriginalJCheckBox((this)))) <> 0) THEN
+                        IF ((jnot(jm_isSelected_0(RotationSpriteImageJPanel_1__uget_writeOverOriginalJCheckBox((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
                             l_filePath = jm_getAbsolutePath_0((l_file))
                             IF (jexc <> 0) THEN
                                 EXIT DO
@@ -399,7 +399,7 @@ FUNCTION RotationSpriteImageJPanel_1__m_run_0&& (this AS _INTEGER64)
                             IF (jexc <> 0) THEN
                                 EXIT DO
                             END IF
-                            l_filePath = jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jm_substring_2__hII((l_filePath), 0, (l_extensionIndex))), jgetf_UNDERSCORE(CommonSeps__s_getInstance_0)), jr_str("sprite")), jgetf_PNG_EXTENSION(RotationSpriteImageJPanel_1__uget_imageStrings((this)))))
+                            jdis = jasg(l_filePath, jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jm_substring_2__hII((l_filePath), 0, (l_extensionIndex))), jgetf_UNDERSCORE(CommonSeps__s_getInstance_0)), jr_str("sprite")), jgetf_PNG_EXTENSION(RotationSpriteImageJPanel_1__uget_imageStrings((this))))))
                             IF (jexc <> 0) THEN
                                 EXIT DO
                             END IF
@@ -407,10 +407,12 @@ FUNCTION RotationSpriteImageJPanel_1__m_run_0&& (this AS _INTEGER64)
                             IF (jexc <> 0) THEN
                                 EXIT DO
                             END IF
-                            l_file = File__new_1((l_filePath))
+                            jdis = jasg(l_file, File__new_1((l_filePath)))
                             IF (jexc <> 0) THEN
                                 EXIT DO
                             END IF
+                        ELSEIF (jexc <> 0) THEN
+                            EXIT DO
                         END IF
                         l_isWritten = ImageIO__s_write_3__hOSO__xRenderedImage_String_File(RotationSpriteImageJPanel_1__uget_result((this)), jgetf_PNG(RotationSpriteImageJPanel_1__uget_imageStrings((this))), (l_file))
                         IF (jexc <> 0) THEN

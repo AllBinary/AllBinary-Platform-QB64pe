@@ -187,12 +187,15 @@ FUNCTION GameKeyFactory__new_0&&
 END FUNCTION
 FUNCTION GameKeyFactory__s_getInstance_0&&
     jdis = GameKeyFactory__clinit
-        IF (GameKeyFactory__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+        IF ((GameKeyFactory__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             jdis = GameKeyFactory__sset_instance(GameKeyFactory__new_0)
             IF (jexc <> 0) THEN
                 GameKeyFactory__s_getInstance_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            GameKeyFactory__s_getInstance_0 = 0
+            EXIT FUNCTION
         END IF
         GameKeyFactory__s_getInstance_0 = GameKeyFactory__sget_instance
         EXIT FUNCTION

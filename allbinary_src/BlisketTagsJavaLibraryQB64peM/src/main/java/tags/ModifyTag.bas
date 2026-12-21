@@ -45,12 +45,15 @@ FUNCTION ModifyTag__init_1&& (this AS _INTEGER64, p_tagHelperFactoryInterface AS
             EXIT FUNCTION
         END IF
         jdis = ModifyTag__initFields((this))
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(ModifyTag__uget_logUtil((this)), jgetf_START(ModifyTag__uget_commonStrings((this))), (this), jgetf_CONSTRUCTOR(ModifyTag__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
                 ModifyTag__init_1 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ModifyTag__init_1 = 0
+            EXIT FUNCTION
         END IF
     ModifyTag__init_1 = 0
     EXIT FUNCTION
@@ -94,12 +97,15 @@ FUNCTION ModifyTag__m_insert_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to insert")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(ModifyTag__uget_logUtil((this)), jgetf_EXCEPTION(ModifyTag__uget_commonStrings((this))), (this), jr_str("insert()"), (l_e))
                 IF (jexc <> 0) THEN
                     ModifyTag__m_insert_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                ModifyTag__m_insert_0 = 0
+                EXIT FUNCTION
             END IF
             ModifyTag__m_insert_0 = l_error
             EXIT FUNCTION
@@ -138,12 +144,15 @@ FUNCTION ModifyTag__m_delete_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to delete")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(ModifyTag__uget_logUtil((this)), jgetf_EXCEPTION(ModifyTag__uget_commonStrings((this))), (this), jr_str("delete()"), (l_e))
                 IF (jexc <> 0) THEN
                     ModifyTag__m_delete_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                ModifyTag__m_delete_0 = 0
+                EXIT FUNCTION
             END IF
             ModifyTag__m_delete_0 = l_error
             EXIT FUNCTION
@@ -182,12 +191,15 @@ FUNCTION ModifyTag__m_update_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to update")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(ModifyTag__uget_logUtil((this)), jgetf_EXCEPTION(ModifyTag__uget_commonStrings((this))), (this), jr_str("update()"), (l_e))
                 IF (jexc <> 0) THEN
                     ModifyTag__m_update_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                ModifyTag__m_update_0 = 0
+                EXIT FUNCTION
             END IF
             ModifyTag__m_update_0 = l_error
             EXIT FUNCTION
@@ -206,7 +218,7 @@ FUNCTION ModifyTag__m_doStartTag_0&& (this AS _INTEGER64)
     DIM l_output AS _INTEGER64
     DIM l_e AS _INTEGER64
         DO
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_request = jm_getRequest_0(ModifyTag__uget_pageContext((this)))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -219,7 +231,7 @@ FUNCTION ModifyTag__m_doStartTag_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_append_1__hU((l_stringBuffer), jm_getCommand_0((this)))
+                jdis = jm_append_1__hS((l_stringBuffer), jm_getCommand_0((this)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -235,10 +247,14 @@ FUNCTION ModifyTag__m_doStartTag_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (jm_getCommand_0((this)) <> 0) THEN
+            IF ((jm_getCommand_0((this)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_setHelper_0((this))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -247,40 +263,54 @@ FUNCTION ModifyTag__m_doStartTag_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_compareTo_1__hS(jm_getCommand_0((this)), jgetf_INSERT((l_commonStrings))) = 0) THEN
+                IF ((jm_compareTo_1__hS(jm_getCommand_0((this)), jgetf_INSERT((l_commonStrings))) = 0) _ANDALSO (jexc = 0)) THEN
                     l_output = jm_insert_0((this))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAGEXTRAOUTPUT(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                    IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAGEXTRAOUTPUT(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                         jdis = jm_print_1__hS(jm_getOut_0(ModifyTag__uget_pageContext((this))), jr_concat((l_output), jr_str("<br />")))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     END IF
-                ELSEIF (jm_compareTo_1__hS(jm_getCommand_0((this)), jgetf_DELETE((l_commonStrings))) = 0) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jm_compareTo_1__hS(jm_getCommand_0((this)), jgetf_DELETE((l_commonStrings))) = 0) _ANDALSO (jexc = 0)) THEN
                     l_output = jm_delete_0((this))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAGEXTRAOUTPUT(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                    IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAGEXTRAOUTPUT(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                         jdis = jm_print_1__hS(jm_getOut_0(ModifyTag__uget_pageContext((this))), jr_concat((l_output), jr_str("<br />")))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     END IF
-                ELSEIF (jm_compareTo_1__hS(jm_getCommand_0((this)), jgetf_UPDATE((l_commonStrings))) = 0) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jm_compareTo_1__hS(jm_getCommand_0((this)), jgetf_UPDATE((l_commonStrings))) = 0) _ANDALSO (jexc = 0)) THEN
                     l_output = jm_update_0((this))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAGEXTRAOUTPUT(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                    IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAGEXTRAOUTPUT(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                         jdis = jm_print_1__hS(jm_getOut_0(ModifyTag__uget_pageContext((this))), jr_concat((l_output), jr_str("<br />")))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             ModifyTag__m_doStartTag_0 = ModifyTag__uget_EVAL_BODY_INCLUDE((this))
             EXIT FUNCTION

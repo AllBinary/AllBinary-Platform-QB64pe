@@ -89,11 +89,13 @@ FUNCTION GameFrameRunnable__m_run_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF ((jnot(jm_isRunning_0((l_allBinaryGameCanvas))) <> 0) _ORELSE (jm_isPaused_0((l_allBinaryGameCanvas)) <> 0)) THEN
+            IF (((jnot(jm_isRunning_0((l_allBinaryGameCanvas))) <> 0) _ORELSE (jm_isPaused_0((l_allBinaryGameCanvas)) <> 0)) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_notifyDonePainting_0((l_allBinaryGameCanvas))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EXIT DO
         LOOP

@@ -386,8 +386,11 @@ FUNCTION StreetAddress__init_d_1&& (this AS _INTEGER64, p_address AS _INTEGER64)
             StreetAddress__init_d_1 = 0
             EXIT FUNCTION
         END IF
-        IF ((l_def <> 0) _ANDALSO (jm_compareTo_1__hS((l_def), StreetAddressData__sget_DEFAULT) = 0)) THEN
+        IF (((l_def <> 0) _ANDALSO (jm_compareTo_1__hS((l_def), StreetAddressData__sget_DEFAULT) = 0)) _ANDALSO (jexc = 0)) THEN
             jdis = StreetAddress__uset_isDefault((this), 1)
+        ELSEIF (jexc <> 0) THEN
+            StreetAddress__init_d_1 = 0
+            EXIT FUNCTION
         ELSE
             jdis = StreetAddress__uset_isDefault((this), 0)
         END IF
@@ -412,12 +415,15 @@ FUNCTION StreetAddress__new_d_1&& (p_address AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION StreetAddress__m_log_0&& (this AS _INTEGER64)
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(StreetAddress__uget_logUtil((this)), jr_concat(jr_str("Created Address: " + CHR$(10)), jr_strOf(jm_toHashMap_0((this)))), (this), jr_str("log"))
             IF (jexc <> 0) THEN
                 StreetAddress__m_log_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            StreetAddress__m_log_0 = 0
+            EXIT FUNCTION
         END IF
     StreetAddress__m_log_0 = 0
     EXIT FUNCTION
@@ -526,8 +532,11 @@ FUNCTION StreetAddress__m_isEmpty_0&& (this AS _INTEGER64)
             StreetAddress__m_isEmpty_0 = 0
             EXIT FUNCTION
         END IF
-        IF ((((((((((((jm_getName_0((this)) = 0) _ANDALSO (jm_compareTo_1__hS(jm_getName_0((this)), (l_EMPTY_STRING)) = 0)) _ANDALSO (jm_getStreet_0((this)) = 0)) _ANDALSO (jm_compareTo_1__hS(jm_getStreet_0((this)), (l_EMPTY_STRING)) = 0)) _ANDALSO (jm_getCity_0((this)) = 0)) _ANDALSO (jm_compareTo_1__hS(jm_getCity_0((this)), (l_EMPTY_STRING)) = 0)) _ANDALSO (jm_getState_0((this)) = 0)) _ANDALSO (jm_compareTo_1__hS(jm_getState_0((this)), (l_EMPTY_STRING)) = 0)) _ANDALSO (jm_getCode_0((this)) = 0)) _ANDALSO (jm_compareTo_1__hS(jm_getCode_0((this)), (l_EMPTY_STRING)) = 0)) _ANDALSO (jm_getCountry_0((this)) = 0)) _ANDALSO (jm_compareTo_1__hS(jm_getCountry_0((this)), (l_EMPTY_STRING)) = 0)) THEN
+        IF (((((((((((((jm_getName_0((this)) = 0) _ANDALSO (jm_compareTo_1__hS(jm_getName_0((this)), (l_EMPTY_STRING)) = 0)) _ANDALSO (jm_getStreet_0((this)) = 0)) _ANDALSO (jm_compareTo_1__hS(jm_getStreet_0((this)), (l_EMPTY_STRING)) = 0)) _ANDALSO (jm_getCity_0((this)) = 0)) _ANDALSO (jm_compareTo_1__hS(jm_getCity_0((this)), (l_EMPTY_STRING)) = 0)) _ANDALSO (jm_getState_0((this)) = 0)) _ANDALSO (jm_compareTo_1__hS(jm_getState_0((this)), (l_EMPTY_STRING)) = 0)) _ANDALSO (jm_getCode_0((this)) = 0)) _ANDALSO (jm_compareTo_1__hS(jm_getCode_0((this)), (l_EMPTY_STRING)) = 0)) _ANDALSO (jm_getCountry_0((this)) = 0)) _ANDALSO (jm_compareTo_1__hS(jm_getCountry_0((this)), (l_EMPTY_STRING)) = 0)) _ANDALSO (jexc = 0)) THEN
             StreetAddress__m_isEmpty_0 = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            StreetAddress__m_isEmpty_0 = 0
             EXIT FUNCTION
         END IF
         StreetAddress__m_isEmpty_0 = 0
@@ -542,7 +551,10 @@ FUNCTION StreetAddress__m_isValid_0&& (this AS _INTEGER64)
             StreetAddress__m_isValid_0 = 0
             EXIT FUNCTION
         END IF
-        IF ((((((((((((jm_getName_0((this)) = 0) _ORELSE (jm_compareTo_1__hS(jm_getName_0((this)), (l_EMPTY_STRING)) = 0)) _ORELSE (jm_getStreet_0((this)) = 0)) _ORELSE (jm_compareTo_1__hS(jm_getStreet_0((this)), (l_EMPTY_STRING)) = 0)) _ORELSE (jm_getCity_0((this)) = 0)) _ORELSE (jm_compareTo_1__hS(jm_getCity_0((this)), (l_EMPTY_STRING)) = 0)) _ORELSE (jm_getState_0((this)) = 0)) _ORELSE (jm_compareTo_1__hS(jm_getState_0((this)), (l_EMPTY_STRING)) = 0)) _ORELSE (jm_getCode_0((this)) = 0)) _ORELSE (jm_compareTo_1__hS(jm_getCode_0((this)), (l_EMPTY_STRING)) = 0)) _ORELSE (jm_getCountry_0((this)) = 0)) _ORELSE (jm_compareTo_1__hS(jm_getCountry_0((this)), (l_EMPTY_STRING)) = 0)) THEN
+        IF (((((((((((((jm_getName_0((this)) = 0) _ORELSE (jm_compareTo_1__hS(jm_getName_0((this)), (l_EMPTY_STRING)) = 0)) _ORELSE (jm_getStreet_0((this)) = 0)) _ORELSE (jm_compareTo_1__hS(jm_getStreet_0((this)), (l_EMPTY_STRING)) = 0)) _ORELSE (jm_getCity_0((this)) = 0)) _ORELSE (jm_compareTo_1__hS(jm_getCity_0((this)), (l_EMPTY_STRING)) = 0)) _ORELSE (jm_getState_0((this)) = 0)) _ORELSE (jm_compareTo_1__hS(jm_getState_0((this)), (l_EMPTY_STRING)) = 0)) _ORELSE (jm_getCode_0((this)) = 0)) _ORELSE (jm_compareTo_1__hS(jm_getCode_0((this)), (l_EMPTY_STRING)) = 0)) _ORELSE (jm_getCountry_0((this)) = 0)) _ORELSE (jm_compareTo_1__hS(jm_getCountry_0((this)), (l_EMPTY_STRING)) = 0)) _ANDALSO (jexc = 0)) THEN
+            StreetAddress__m_isValid_0 = 0
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
             StreetAddress__m_isValid_0 = 0
             EXIT FUNCTION
         END IF
@@ -569,7 +581,7 @@ FUNCTION StreetAddress__m_validationInfo_0&& (this AS _INTEGER64)
             StreetAddress__m_validationInfo_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), jm_getName_0((this)), StreetAddressData__sget_MIN, StreetAddressData__sget_MAX)) <> 0) THEN
+        IF ((jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), jm_getName_0((this)), StreetAddressData__sget_MIN, StreetAddressData__sget_MAX)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_append_1__hS((l_stringBuffer), jr_str("Please enter a valid name"))
             IF (jexc <> 0) THEN
                 StreetAddress__m_validationInfo_0 = 0
@@ -580,8 +592,11 @@ FUNCTION StreetAddress__m_validationInfo_0&& (this AS _INTEGER64)
                 StreetAddress__m_validationInfo_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            StreetAddress__m_validationInfo_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidRequired_3__hOII((l_stringValidationUtil), jm_getStreet_0((this)), StreetAddressData__sget_MIN, StreetAddressData__sget_MAX)) <> 0) THEN
+        IF ((jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), jm_getStreet_0((this)), StreetAddressData__sget_MIN, StreetAddressData__sget_MAX)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_append_1__hS((l_stringBuffer), jr_str("Please enter a valid street"))
             IF (jexc <> 0) THEN
                 StreetAddress__m_validationInfo_0 = 0
@@ -592,8 +607,11 @@ FUNCTION StreetAddress__m_validationInfo_0&& (this AS _INTEGER64)
                 StreetAddress__m_validationInfo_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            StreetAddress__m_validationInfo_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidRequired_3__hOII((l_stringValidationUtil), jm_getCity_0((this)), StreetAddressData__sget_MIN, StreetAddressData__sget_MAX)) <> 0) THEN
+        IF ((jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), jm_getCity_0((this)), StreetAddressData__sget_MIN, StreetAddressData__sget_MAX)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_append_1__hS((l_stringBuffer), jr_str("Please enter a valid city"))
             IF (jexc <> 0) THEN
                 StreetAddress__m_validationInfo_0 = 0
@@ -604,8 +622,11 @@ FUNCTION StreetAddress__m_validationInfo_0&& (this AS _INTEGER64)
                 StreetAddress__m_validationInfo_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            StreetAddress__m_validationInfo_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidRequired_3__hOII((l_stringValidationUtil), jm_getState_0((this)), StreetAddressData__sget_MIN, StreetAddressData__sget_MAX)) <> 0) THEN
+        IF ((jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), jm_getState_0((this)), StreetAddressData__sget_MIN, StreetAddressData__sget_MAX)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_append_1__hS((l_stringBuffer), jr_str("Please enter a valid state"))
             IF (jexc <> 0) THEN
                 StreetAddress__m_validationInfo_0 = 0
@@ -616,8 +637,11 @@ FUNCTION StreetAddress__m_validationInfo_0&& (this AS _INTEGER64)
                 StreetAddress__m_validationInfo_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            StreetAddress__m_validationInfo_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidRequired_3__hOII((l_stringValidationUtil), jm_getCode_0((this)), StreetAddressData__sget_MIN, StreetAddressData__sget_MAX)) <> 0) THEN
+        IF ((jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), jm_getCode_0((this)), StreetAddressData__sget_MIN, StreetAddressData__sget_MAX)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_append_1__hS((l_stringBuffer), jr_str("Please enter a valid zipcode"))
             IF (jexc <> 0) THEN
                 StreetAddress__m_validationInfo_0 = 0
@@ -628,8 +652,11 @@ FUNCTION StreetAddress__m_validationInfo_0&& (this AS _INTEGER64)
                 StreetAddress__m_validationInfo_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            StreetAddress__m_validationInfo_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidRequired_3__hOII((l_stringValidationUtil), jm_getCountry_0((this)), StreetAddressData__sget_MIN, StreetAddressData__sget_MAX)) <> 0) THEN
+        IF ((jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), jm_getCountry_0((this)), StreetAddressData__sget_MIN, StreetAddressData__sget_MAX)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_append_1__hS((l_stringBuffer), jr_str("Please enter a valid country"))
             IF (jexc <> 0) THEN
                 StreetAddress__m_validationInfo_0 = 0
@@ -640,6 +667,9 @@ FUNCTION StreetAddress__m_validationInfo_0&& (this AS _INTEGER64)
                 StreetAddress__m_validationInfo_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            StreetAddress__m_validationInfo_0 = 0
+            EXIT FUNCTION
         END IF
         StreetAddress__m_validationInfo_0 = jm_toString_0((l_stringBuffer))
         EXIT FUNCTION
@@ -674,7 +704,7 @@ FUNCTION StreetAddress__m_toValidationInfoNode_1__pO__xDocument&& (this AS _INTE
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_commonStrings = CommonStrings__s_getInstance_0
                 IF (jexc <> 0) THEN
                     StreetAddress__m_toValidationInfoNode_1__pO__xDocument = 0
@@ -685,6 +715,9 @@ FUNCTION StreetAddress__m_toValidationInfoNode_1__pO__xDocument&& (this AS _INTE
                     StreetAddress__m_toValidationInfoNode_1__pO__xDocument = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                StreetAddress__m_toValidationInfoNode_1__pO__xDocument = 0
+                EXIT FUNCTION
             END IF
             StreetAddress__m_toValidationInfoNode_1__pO__xDocument = 0
             EXIT FUNCTION
@@ -752,7 +785,7 @@ FUNCTION StreetAddress__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_do
     DIM l_size AS _INTEGER64
     DIM l_node AS _INTEGER64
     DIM l_i AS _INTEGER64
-    DIM jfirst_N79255 AS _INTEGER64
+    DIM jfirst_N79269 AS _INTEGER64
     DIM l_name AS _INTEGER64
     DIM l_value AS _INTEGER64
     l_document = p_document
@@ -777,6 +810,10 @@ FUNCTION StreetAddress__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_do
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_keyArray))
+        IF (jexc <> 0) THEN
+            StreetAddress__m_toXmlNode_1__pO__xDocument = 0
+            EXIT FUNCTION
+        END IF
         l_node = jm_createElement_1__hS((l_document), StreetAddressData__sget_ADDRESS)
         IF (jexc <> 0) THEN
             StreetAddress__m_toXmlNode_1__pO__xDocument = 0
@@ -784,12 +821,12 @@ FUNCTION StreetAddress__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_do
         END IF
         
             l_i = 0
-            jfirst_N79255 = -1
+            jfirst_N79269 = -1
             DO
-                IF (NOT jfirst_N79255) THEN
+                IF (NOT jfirst_N79269) THEN
                     l_i = ji((l_i + 1))
                 END IF
-                jfirst_N79255 = 0
+                jfirst_N79269 = 0
                 IF (NOT (l_i < l_size)) THEN
                     EXIT DO
                 END IF
@@ -801,7 +838,7 @@ FUNCTION StreetAddress__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_do
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), (l_name), (l_value)))
+            jdis = jm_appendChild_1__hU__xNode((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), (l_name), (l_value)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

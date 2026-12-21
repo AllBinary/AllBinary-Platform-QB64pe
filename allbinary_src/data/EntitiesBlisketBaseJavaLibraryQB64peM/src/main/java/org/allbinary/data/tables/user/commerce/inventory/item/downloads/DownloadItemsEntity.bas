@@ -82,23 +82,28 @@ FUNCTION DownloadItemsEntity__m_insert_1__pO__xBasicArrayList&& (this AS _INTEGE
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-                jdis = jm_putF_3__hSOU(DownloadItemsEntity__uget_logUtil((this)), jgetf_SUCCESS(DownloadItemsEntity__uget_commonStrings((this))), (this), DownloadItemsEntity__uget_INSERT((this)))
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_putF_3__hSOS(DownloadItemsEntity__uget_logUtil((this)), jgetf_SUCCESS(DownloadItemsEntity__uget_commonStrings((this))), (this), DownloadItemsEntity__uget_INSERT((this)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-                jdis = jm_put_4__hSOUU(DownloadItemsEntity__uget_logUtil((this)), jgetf_FAILURE(DownloadItemsEntity__uget_commonStrings((this))), (this), DownloadItemsEntity__uget_INSERT((this)), (l_e))
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_put_4__hSOSU(DownloadItemsEntity__uget_logUtil((this)), jgetf_FAILURE(DownloadItemsEntity__uget_commonStrings((this))), (this), DownloadItemsEntity__uget_INSERT((this)), (l_e))
                 IF (jexc <> 0) THEN
                     DownloadItemsEntity__m_insert_1__pO__xBasicArrayList = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                DownloadItemsEntity__m_insert_1__pO__xBasicArrayList = 0
+                EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
@@ -117,23 +122,28 @@ FUNCTION DownloadItemsEntity__m_delete_1__pS&& (this AS _INTEGER64, p_value AS _
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(DownloadItemsEntity__uget_logUtil((this)), jgetf_SUCCESS(DownloadItemsEntity__uget_commonStrings((this))), (this), jgetf_delete(DownloadItemsEntity__uget_commonStrings((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(DownloadItemsEntity__uget_logUtil((this)), jgetf_FAILURE(DownloadItemsEntity__uget_commonStrings((this))), (this), jgetf_delete(DownloadItemsEntity__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     DownloadItemsEntity__m_delete_1__pS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                DownloadItemsEntity__m_delete_1__pS = 0
+                EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
@@ -161,7 +171,7 @@ FUNCTION DownloadItemsEntity__m_getForItem_1__pS&& (this AS _INTEGER64, p_id AS 
     DIM l_vector AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N74605 AS _INTEGER64
+    DIM jfirst_N75924 AS _INTEGER64
     DIM l_hashMap AS _INTEGER64
     l_id = p_id
         l_returnVector = BasicArrayListD__new_0
@@ -191,12 +201,12 @@ FUNCTION DownloadItemsEntity__m_getForItem_1__pS&& (this AS _INTEGER64, p_id AS 
         END IF
         
             l_index = 0
-            jfirst_N74605 = -1
+            jfirst_N75924 = -1
             DO
-                IF (NOT jfirst_N74605) THEN
+                IF (NOT jfirst_N75924) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N74605 = 0
+                jfirst_N75924 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -204,7 +214,7 @@ FUNCTION DownloadItemsEntity__m_getForItem_1__pS&& (this AS _INTEGER64, p_id AS 
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_add_1__hO__xDownloadableItem((l_returnVector), DownloadableItem__new_1((l_hashMap)))
+            jdis = jm_add_1__hO__xDownloadableItem((l_returnVector), DownloadableItem__new_b_1((l_hashMap)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -213,12 +223,15 @@ FUNCTION DownloadItemsEntity__m_getForItem_1__pS&& (this AS _INTEGER64, p_id AS 
             DownloadItemsEntity__m_getForItem_1__pS = 0
             EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(DownloadItemsEntity__uget_logUtil((this)), jr_concat(jr_str("Found: "), jr_strOfLong((l_size))), (this), jr_str("getForItem"))
             IF (jexc <> 0) THEN
                 DownloadItemsEntity__m_getForItem_1__pS = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            DownloadItemsEntity__m_getForItem_1__pS = 0
+            EXIT FUNCTION
         END IF
         DownloadItemsEntity__m_getForItem_1__pS = l_returnVector
         EXIT FUNCTION
@@ -233,7 +246,7 @@ FUNCTION DownloadItemsEntity__m_getForItem_2__pSS&& (this AS _INTEGER64, p_id AS
     DIM l_vector AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N75244 AS _INTEGER64
+    DIM jfirst_N76563 AS _INTEGER64
     DIM l_hashMap AS _INTEGER64
     l_id = p_id
     l_downloadItemId = p_downloadItemId
@@ -269,12 +282,12 @@ FUNCTION DownloadItemsEntity__m_getForItem_2__pSS&& (this AS _INTEGER64, p_id AS
         END IF
         
             l_index = 0
-            jfirst_N75244 = -1
+            jfirst_N76563 = -1
             DO
-                IF (NOT jfirst_N75244) THEN
+                IF (NOT jfirst_N76563) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N75244 = 0
+                jfirst_N76563 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -282,7 +295,7 @@ FUNCTION DownloadItemsEntity__m_getForItem_2__pSS&& (this AS _INTEGER64, p_id AS
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_add_1__hO__xDownloadableItem((l_returnVector), DownloadableItem__new_1((l_hashMap)))
+            jdis = jm_add_1__hO__xDownloadableItem((l_returnVector), DownloadableItem__new_b_1((l_hashMap)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -291,12 +304,15 @@ FUNCTION DownloadItemsEntity__m_getForItem_2__pSS&& (this AS _INTEGER64, p_id AS
             DownloadItemsEntity__m_getForItem_2__pSS = 0
             EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(DownloadItemsEntity__uget_logUtil((this)), jr_concat(jr_str("Found: "), jr_strOfLong((l_size))), (this), jr_str("getForItem"))
             IF (jexc <> 0) THEN
                 DownloadItemsEntity__m_getForItem_2__pSS = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            DownloadItemsEntity__m_getForItem_2__pSS = 0
+            EXIT FUNCTION
         END IF
         DownloadItemsEntity__m_getForItem_2__pSS = l_returnVector
         EXIT FUNCTION
@@ -315,7 +331,7 @@ FUNCTION DownloadItemsEntity__m_createTableStatement_0&& (this AS _INTEGER64)
             DownloadItemsEntity__m_createTableStatement_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hU((l_stringBuffer), DownloadItemData__sget_FILE), jgetf_MAX_CHAR_COLUMN_NOT_NULL(DownloadItemsEntity__uget_sqlTypeStrings((this)))), DownloadItemData__sget_SIZE), jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(DownloadItemsEntity__uget_sqlTypeStrings((this)))), DownloadItemData__sget_VALID_TIME), jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(DownloadItemsEntity__uget_sqlTypeStrings((this)))), DownloadItemData__sget_RETRIES), jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(DownloadItemsEntity__uget_sqlTypeStrings((this)))), jgetf_TIMECREATED(EntryData__s_getInstance_0)), jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(DownloadItemsEntity__uget_sqlTypeStrings((this)))), jgetf_LASTMODIFIED(EntryData__s_getInstance_0)), jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(DownloadItemsEntity__uget_sqlTypeStrings((this)))), jgetf_PRIMARY_KEY(DownloadItemsEntity__uget_sqlStrings((this)))), DownloadItemData__sget_ID), jgetf_END(DownloadItemsEntity__uget_sqlStrings((this))))
+        jdis = jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS((l_stringBuffer), DownloadItemData__sget_FILE), jgetf_MAX_CHAR_COLUMN_NOT_NULL(DownloadItemsEntity__uget_sqlTypeStrings((this)))), DownloadItemData__sget_SIZE), jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(DownloadItemsEntity__uget_sqlTypeStrings((this)))), DownloadItemData__sget_VALID_TIME), jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(DownloadItemsEntity__uget_sqlTypeStrings((this)))), DownloadItemData__sget_RETRIES), jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(DownloadItemsEntity__uget_sqlTypeStrings((this)))), jgetf_TIMECREATED(EntryData__s_getInstance_0)), jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(DownloadItemsEntity__uget_sqlTypeStrings((this)))), jgetf_LASTMODIFIED(EntryData__s_getInstance_0)), jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(DownloadItemsEntity__uget_sqlTypeStrings((this)))), jgetf_PRIMARY_KEY(DownloadItemsEntity__uget_sqlStrings((this)))), DownloadItemData__sget_ID), jgetf_END(DownloadItemsEntity__uget_sqlStrings((this))))
         IF (jexc <> 0) THEN
             DownloadItemsEntity__m_createTableStatement_0 = 0
             EXIT FUNCTION
@@ -326,7 +342,7 @@ FUNCTION DownloadItemsEntity__m_createTableStatement_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DownloadItemsEntity__m_createTable_0&& (this AS _INTEGER64)
-        DownloadItemsEntity__m_createTable_0 = AbSqlBean__m_createTable_1__hO((this), jm_createTableStatement_0((this)))
+        DownloadItemsEntity__m_createTable_0 = AbSqlBean__m_createTable_1__hS((this), jm_createTableStatement_0((this)))
         EXIT FUNCTION
     DownloadItemsEntity__m_createTable_0 = 0
     EXIT FUNCTION

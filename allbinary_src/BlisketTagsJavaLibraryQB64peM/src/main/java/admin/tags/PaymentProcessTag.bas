@@ -88,12 +88,15 @@ FUNCTION PaymentProcessTag__m_process_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_LicensingException)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_LICENSINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_LICENSINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(PaymentProcessTag__uget_logUtil((this)), jr_str("LicensingException"), (this), jgetf_PROCESS(PaymentProcessTag__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     PaymentProcessTag__m_process_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                PaymentProcessTag__m_process_0 = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
@@ -103,12 +106,15 @@ FUNCTION PaymentProcessTag__m_process_0&& (this AS _INTEGER64)
         ELSEIF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(PaymentProcessTag__uget_logUtil((this)), jgetf_EXCEPTION(PaymentProcessTag__uget_commonStrings((this))), (this), jgetf_PROCESS(PaymentProcessTag__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     PaymentProcessTag__m_process_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                PaymentProcessTag__m_process_0 = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
@@ -126,18 +132,22 @@ END FUNCTION
 FUNCTION PaymentProcessTag__m_doStartTag_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
         DO
-            IF (((jm_compareTo_1__hS(jm_getCommand_0((this)), GLOBALS2__sget_AUTHORIZEORDEREVALBODYONERROR) = 0) _ORELSE (jm_compareTo_1__hS(jm_getCommand_0((this)), GLOBALS2__sget_AUTHORIZEORDERANDEVALBODY) = 0)) _ORELSE (jm_compareTo_1__hS(jm_getCommand_0((this)), GLOBALS2__sget_AUTHORIZEFORMEVALBODYONERROR) = 0)) THEN
-                jdis = jm_print_1__hS(jm_getOut_0(PaymentProcessTag__uget_pageContext((this))), jr_concat(jr_strOf(jm_process_0((this))), jr_str("<br />")))
+            IF ((((jm_compareTo_1__hS(jm_getCommand_0((this)), GLOBALS2__sget_AUTHORIZEORDEREVALBODYONERROR) = 0) _ORELSE (jm_compareTo_1__hS(jm_getCommand_0((this)), GLOBALS2__sget_AUTHORIZEORDERANDEVALBODY) = 0)) _ORELSE (jm_compareTo_1__hS(jm_getCommand_0((this)), GLOBALS2__sget_AUTHORIZEFORMEVALBODYONERROR) = 0)) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_print_1__hS(jm_getOut_0(PaymentProcessTag__uget_pageContext((this))), jr_concat(jm_process_0((this)), jr_str("<br />")))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_compareTo_1__hS(jm_getCommand_0((this)), GLOBALS2__sget_AUTHORIZEORDEREVALBODYONERROR) = 0) THEN
+                IF ((jm_compareTo_1__hS(jm_getCommand_0((this)), GLOBALS2__sget_AUTHORIZEORDEREVALBODYONERROR) = 0) _ANDALSO (jexc = 0)) THEN
                     PaymentProcessTag__m_doStartTag_0 = PaymentProcessTag__uget_SKIP_BODY((this))
                 EXIT FUNCTION
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 ELSE
                     PaymentProcessTag__m_doStartTag_0 = PaymentProcessTag__uget_EVAL_BODY_INCLUDE((this))
                 EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 jdis = jthrow(Exception__new_1(jr_str("No Such Payment Processing Command")))
                 IF (jexc <> 0) THEN

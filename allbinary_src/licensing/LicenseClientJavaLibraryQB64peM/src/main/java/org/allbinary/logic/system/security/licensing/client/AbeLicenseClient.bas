@@ -107,11 +107,15 @@ FUNCTION AbeLicenseClient__m_get_1__pO__xAbeClientInformationInterface&& (this A
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF ((jm_isEmpty_1__hS((l_stringValidationUtil), jm_getLicenseId_0((l_abeClientInformation))) <> 0) _ANDALSO (jnot(jm_isSameId_1__hS((l_abeClientInformation), (l_licenseId))) <> 0)) THEN
+            IF (((jm_isEmpty_1__hS((l_stringValidationUtil), jm_getLicenseId_0((l_abeClientInformation))) <> 0) _ANDALSO (jnot(jm_isSameId_1__hS((l_abeClientInformation), (l_licenseId))) <> 0)) _ANDALSO (jexc = 0)) THEN
                 l_isNewLicenseId = 1
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF ((jm_size_0((l_servers)) >= AbeLicenseClient__uget_MINSERVERS((this))) _ANDALSO (jm_isLargerOrDifferentServerList_1__hO__xBasicArrayList((l_abeClientInformation), (l_servers)) <> 0)) THEN
+            IF (((jm_size_0((l_servers)) >= AbeLicenseClient__uget_MINSERVERS((this))) _ANDALSO (jm_isLargerOrDifferentServerList_1__hO__xBasicArrayList((l_abeClientInformation), (l_servers)) <> 0)) _ANDALSO (jexc = 0)) THEN
                 l_isBetterServerList = 1
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             IF ((l_isBetterServerList <> 0) _ORELSE (l_isNewLicenseId <> 0)) THEN
                 l_initInfo = jm_read_0(LicenseInitInfoUtil__s_getInstance_0)

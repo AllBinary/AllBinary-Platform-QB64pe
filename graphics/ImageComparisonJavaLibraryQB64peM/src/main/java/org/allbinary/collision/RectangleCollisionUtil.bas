@@ -58,7 +58,10 @@ FUNCTION RectangleCollisionUtil__s_isCollision_2__pOO__xRectangle_GPoint&& (p_re
     jdis = RectangleCollisionUtil__clinit
     l_rectangle = p_rectangle
     l_point = p_point
-        IF ((((jm_getX_0((l_point)) > (ji((jgetf_x((l_rectangle)) + jm_getWidth_0((l_rectangle)))))) _ORELSE (jm_getY_0((l_point)) > (ji((jgetf_y((l_rectangle)) + jm_getHeight_0((l_rectangle))))))) _ORELSE (jm_getX_0((l_point)) < jgetf_x((l_rectangle)))) _ORELSE (jm_getY_0((l_point)) < jgetf_y((l_rectangle)))) THEN
+        IF (((((jm_getX_0((l_point)) > (ji((jgetf_x((l_rectangle)) + jm_getWidth_0((l_rectangle)))))) _ORELSE (jm_getY_0((l_point)) > (ji((jgetf_y((l_rectangle)) + jm_getHeight_0((l_rectangle))))))) _ORELSE (jm_getX_0((l_point)) < jgetf_x((l_rectangle)))) _ORELSE (jm_getY_0((l_point)) < jgetf_y((l_rectangle)))) _ANDALSO (jexc = 0)) THEN
+            RectangleCollisionUtil__s_isCollision_2__pOO__xRectangle_GPoint = 0
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
             RectangleCollisionUtil__s_isCollision_2__pOO__xRectangle_GPoint = 0
             EXIT FUNCTION
         ELSE

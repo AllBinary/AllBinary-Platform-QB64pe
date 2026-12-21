@@ -115,12 +115,15 @@ FUNCTION StaticPagesTag__m_generateStaticPages_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to generate staticpages table")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(StaticPagesTag__uget_logUtil((this)), jgetf_EXCEPTION(StaticPagesTag__uget_commonStrings((this))), (this), jr_str("generateStaticPages()"), (l_e))
                 IF (jexc <> 0) THEN
                     StaticPagesTag__m_generateStaticPages_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                StaticPagesTag__m_generateStaticPages_0 = 0
+                EXIT FUNCTION
             END IF
             StaticPagesTag__m_generateStaticPages_0 = l_error
             EXIT FUNCTION
@@ -172,12 +175,15 @@ FUNCTION StaticPagesTag__m_makePublic_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to makePublic")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(StaticPagesTag__uget_logUtil((this)), jgetf_EXCEPTION(StaticPagesTag__uget_commonStrings((this))), (this), jr_str("makePublic()"), (l_e))
                 IF (jexc <> 0) THEN
                     StaticPagesTag__m_makePublic_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                StaticPagesTag__m_makePublic_0 = 0
+                EXIT FUNCTION
             END IF
             StaticPagesTag__m_makePublic_0 = l_error
             EXIT FUNCTION
@@ -193,9 +199,9 @@ FUNCTION StaticPagesTag__m_doStartTag_0&& (this AS _INTEGER64)
     DIM l_output AS _INTEGER64
     DIM l_e AS _INTEGER64
         DO
-            IF (jm_isEnabled_0((this)) <> 0) THEN
-                IF (jm_getCommand_0((this)) <> 0) THEN
-                    IF (jm_compareTo_1__hS(jm_getCommand_0((this)), SearchData__sget_GENERATESTATICPAGES) = 0) THEN
+            IF ((jm_isEnabled_0((this)) <> 0) _ANDALSO (jexc = 0)) THEN
+                IF ((jm_getCommand_0((this)) <> 0) _ANDALSO (jexc = 0)) THEN
+                    IF ((jm_compareTo_1__hS(jm_getCommand_0((this)), SearchData__sget_GENERATESTATICPAGES) = 0) _ANDALSO (jexc = 0)) THEN
                         jdis = jm_put_2__hSS(jm_getPropertiesHashMap_0((this)), jgetf_TEMPLATEFILENAME(TransformInfoData__s_getInstance_0), StaticPagesTag__uget_xslFile((this)))
                         IF (jexc <> 0) THEN
                             EXIT DO
@@ -204,28 +210,43 @@ FUNCTION StaticPagesTag__m_doStartTag_0&& (this AS _INTEGER64)
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
-                        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAGEXTRAOUTPUT(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAGEXTRAOUTPUT(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                             jdis = jm_print_1__hS(jm_getOut_0(StaticPagesTag__uget_pageContext((this))), (l_output))
                             IF (jexc <> 0) THEN
                                 EXIT DO
                             END IF
+                        ELSEIF (jexc <> 0) THEN
+                            EXIT DO
                         END IF
-                    ELSEIF (jm_compareTo_1__hS(jm_getCommand_0((this)), SearchData__sget_MAKEPUBLIC) = 0) THEN
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
+                    ELSEIF ((jm_compareTo_1__hS(jm_getCommand_0((this)), SearchData__sget_MAKEPUBLIC) = 0) _ANDALSO (jexc = 0)) THEN
                         l_output = jm_makePublic_0((this))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
-                        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAGEXTRAOUTPUT(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAGEXTRAOUTPUT(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                             jdis = jm_print_1__hS(jm_getOut_0(StaticPagesTag__uget_pageContext((this))), (l_output))
                             IF (jexc <> 0) THEN
                                 EXIT DO
                             END IF
+                        ELSEIF (jexc <> 0) THEN
+                            EXIT DO
                         END IF
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     ELSE
                         StaticPagesTag__m_doStartTag_0 = TableTag__m_doStartTag_0((this))
+                        IF (jexc <> 0) THEN
+                            EXIT DO
+                        END IF
                         EXIT FUNCTION
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             StaticPagesTag__m_doStartTag_0 = StaticPagesTag__uget_SKIP_BODY((this))
             EXIT FUNCTION

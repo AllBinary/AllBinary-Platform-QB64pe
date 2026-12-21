@@ -92,13 +92,16 @@ FUNCTION SequenceAI__m_next_0&& (this AS _INTEGER64)
             SequenceAI__m_next_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_getId_0((l_artificialIntelligenceInterface)) = ArtificialIntelligence__sget_AI_ID) THEN
+        IF ((jm_getId_0((l_artificialIntelligenceInterface)) = ArtificialIntelligence__sget_AI_ID) _ANDALSO (jexc = 0)) THEN
             l_artificialIntelligenceTransitionInterface = l_artificialIntelligenceInterface
             jdis = jm_transition_0((l_artificialIntelligenceTransitionInterface))
             IF (jexc <> 0) THEN
                 SequenceAI__m_next_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            SequenceAI__m_next_0 = 0
+            EXIT FUNCTION
         END IF
     SequenceAI__m_next_0 = 0
     EXIT FUNCTION

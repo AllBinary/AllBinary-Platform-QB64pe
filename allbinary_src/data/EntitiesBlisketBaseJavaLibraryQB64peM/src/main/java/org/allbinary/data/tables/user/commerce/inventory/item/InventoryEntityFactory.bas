@@ -83,6 +83,9 @@ FUNCTION InventoryEntityFactory__m_getInventoryEntityInstance_0&& (this AS _INTE
     DIM l_commonStrings AS _INTEGER64
         DO
             InventoryEntityFactory__m_getInventoryEntityInstance_0 = InventoryEntity__new_0
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -94,12 +97,15 @@ FUNCTION InventoryEntityFactory__m_getInventoryEntityInstance_0&& (this AS _INTE
                 InventoryEntityFactory__m_getInventoryEntityInstance_0 = 0
                 EXIT FUNCTION
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(InventoryEntityFactory__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jr_str("getInventoryEntityInstance()"), (l_e))
                 IF (jexc <> 0) THEN
                     InventoryEntityFactory__m_getInventoryEntityInstance_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                InventoryEntityFactory__m_getInventoryEntityInstance_0 = 0
+                EXIT FUNCTION
             END IF
             InventoryEntityFactory__m_getInventoryEntityInstance_0 = 0
             EXIT FUNCTION

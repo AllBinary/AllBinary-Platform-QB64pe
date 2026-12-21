@@ -71,12 +71,15 @@ FUNCTION DestroyableSimpleBehavior__m_setDestroyed_1__pZ&& (this AS _INTEGER64, 
     DIM l_destroyed AS _INTEGER64
     l_destroyed = p_destroyed
         jdis = DestroyableSimpleBehavior__uset_destroyed((this), (l_destroyed))
-        IF (jm_isDestroyed_0((this)) <> 0) THEN
+        IF ((jm_isDestroyed_0((this)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_add_1__hO(DestroyedLayerProcessor__s_getInstance_0, DestroyableSimpleBehavior__uget_ownerLayer((this)))
             IF (jexc <> 0) THEN
                 DestroyableSimpleBehavior__m_setDestroyed_1__pZ = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            DestroyableSimpleBehavior__m_setDestroyed_1__pZ = 0
+            EXIT FUNCTION
         END IF
     DestroyableSimpleBehavior__m_setDestroyed_1__pZ = 0
     EXIT FUNCTION

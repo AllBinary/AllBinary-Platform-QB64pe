@@ -59,6 +59,9 @@ FUNCTION IdGeneratorEntityFactory__s_getInstance_0&&
     jdis = IdGeneratorEntityFactory__clinit
         DO
             IdGeneratorEntityFactory__s_getInstance_0 = IdGeneratorEntity__new_0
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP

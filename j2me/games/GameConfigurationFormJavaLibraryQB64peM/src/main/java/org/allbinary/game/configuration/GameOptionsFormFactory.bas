@@ -91,6 +91,9 @@ FUNCTION GameOptionsFormFactory__m_init_4__pOSOO__xCommandListener_String_BasicC
     l_foregroundBasicColor = p_foregroundBasicColor
         DO
             GameOptionsFormFactory__m_init_4__pOSOO__xCommandListener_String_BasicColor_BasicColor = GameOptionsForm__new_4((l_commandListener), (l_title), (l_backgrounBasicColor), (l_foregroundBasicColor))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP

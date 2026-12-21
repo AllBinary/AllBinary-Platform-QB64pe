@@ -82,7 +82,7 @@ END FUNCTION
 FUNCTION BaseMenuBehavior__m_initSpecialPaint_1__pO__xAllBinaryGameCanvas&& (this AS _INTEGER64, p_allBinaryGameCanvas AS _INTEGER64)
     DIM l_allBinaryGameCanvas AS _INTEGER64
     l_allBinaryGameCanvas = p_allBinaryGameCanvas
-        jdis = jm_setNonBotPaintableP_1__hU((l_allBinaryGameCanvas), NullPaintable__s_getInstance_0)
+        jdis = jm_setNonBotPaintableP_1__hU__xPaintable((l_allBinaryGameCanvas), NullPaintable__s_getInstance_0)
         IF (jexc <> 0) THEN
             BaseMenuBehavior__m_initSpecialPaint_1__pO__xAllBinaryGameCanvas = 0
             EXIT FUNCTION

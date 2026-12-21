@@ -91,7 +91,7 @@ END FUNCTION
 FUNCTION VectorRotationGenerator__m_getInstance_1__pO__xVectorInfo&& (this AS _INTEGER64, p_vectorRotationInfo AS _INTEGER64)
     DIM l_vectorRotationInfo AS _INTEGER64
     l_vectorRotationInfo = p_vectorRotationInfo
-        VectorRotationGenerator__m_getInstance_1__pO__xVectorInfo = jm_getInstanceFrames_4__hIIUI((this), jm_getWidth_0((l_vectorRotationInfo)), jm_getHeight_0((l_vectorRotationInfo)), jm_getPoints_0((l_vectorRotationInfo)), jm_getTotalFrames_0((l_vectorRotationInfo)))
+        VectorRotationGenerator__m_getInstance_1__pO__xVectorInfo = jm_getInstanceFrames_4__hIIUI__xint_int_intAA_int((this), jm_getWidth_0((l_vectorRotationInfo)), jm_getHeight_0((l_vectorRotationInfo)), jm_getPoints_0((l_vectorRotationInfo)), jm_getTotalFrames_0((l_vectorRotationInfo)))
         EXIT FUNCTION
     VectorRotationGenerator__m_getInstance_1__pO__xVectorInfo = 0
     EXIT FUNCTION
@@ -118,7 +118,13 @@ FUNCTION VectorRotationGenerator__m_getInstanceFrames_4__pIIAI__xint_int_intAA_i
     l_frames = p_frames
         DO
             l_totalAngle = jgetf_TOTAL_ANGLE(VectorRotationGenerator__uget_angleFactory((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             l_angleIncrement = jidiv((l_totalAngle), (l_frames))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             l_pointsBasicArrayList = BasicArrayListS__new_1(jidiv((l_totalAngle), (l_angleIncrement)))
             IF (jexc <> 0) THEN
                 EXIT DO
@@ -132,6 +138,9 @@ FUNCTION VectorRotationGenerator__m_getInstanceFrames_4__pIIAI__xint_int_intAA_i
                 EXIT DO
             END IF
             l_size = jr_alen((l_points))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             
                 l_index = 0
                 jfirst_N69311 = -1
@@ -143,7 +152,7 @@ FUNCTION VectorRotationGenerator__m_getInstanceFrames_4__pIIAI__xint_int_intAA_i
                     IF (NOT (l_index < l_size)) THEN
                         EXIT DO
                     END IF
-                jdis = jm_add_1__hU((l_pointBasicArrayList), jm_createXY_2__hUU((l_pointFactory), jr_aget(jr_aget((l_points), (l_index)), 0), jr_aget(jr_aget((l_points), (l_index)), 1)))
+                jdis = jm_add_1__hU__xGPoint((l_pointBasicArrayList), jm_createXY_2__hII((l_pointFactory), jr_aget(jr_aget((l_points), (l_index)), 0), jr_aget(jr_aget((l_points), (l_index)), 1)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -153,7 +162,7 @@ FUNCTION VectorRotationGenerator__m_getInstanceFrames_4__pIIAI__xint_int_intAA_i
             END IF
             l_index = 0
             DO WHILE (l_index < l_totalAngle)
-                jdis = jm_add_1__hO((l_pointsBasicArrayList), jm_getListAtAngle_4__hIIOU((this), (l_width), (l_height), (l_pointBasicArrayList), jm_getAt_1__hI(VectorRotationGenerator__uget_angleFactory((this)), (l_index))))
+                jdis = jm_add_1__hO((l_pointsBasicArrayList), jm_getListAtAngle_4__hIIOU__xint_int_BasicArrayList_Angle((this), (l_width), (l_height), (l_pointBasicArrayList), jm_getAt_1__hI(VectorRotationGenerator__uget_angleFactory((this)), (l_index))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF

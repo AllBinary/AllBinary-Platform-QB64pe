@@ -131,7 +131,7 @@ FUNCTION InventoryItemView__m_getFormData_0&& (this AS _INTEGER64)
     DIM l_pathData AS _INTEGER64
     DIM l_pathUtil AS _INTEGER64
     DIM l_stringBuffer AS _INTEGER64
-        jdis = jm_setRequestHashMap_1__hU((this), jm_toHashMap_0(MultipartRequestParams__new_1(InventoryItemView__uget_request((this)))))
+        jdis = jm_setRequestHashMap_1__hU__xHashMap((this), jm_toHashMap_0(MultipartRequestParams__new_1(InventoryItemView__uget_request((this)))))
         IF (jexc <> 0) THEN
             InventoryItemView__m_getFormData_0 = 0
             EXIT FUNCTION
@@ -141,9 +141,9 @@ FUNCTION InventoryItemView__m_getFormData_0&& (this AS _INTEGER64)
             InventoryItemView__m_getFormData_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isValid_1__hO__xAny(HttpFileUploadUtil__s_getInstance_0, (l_imageFileItemObject)) <> 0) THEN
+        IF ((jm_isValid_1__hO__xAny(HttpFileUploadUtil__s_getInstance_0, (l_imageFileItemObject)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_fileItem = l_imageFileItemObject
-            IF ((l_fileItem <> 0) _ANDALSO (jm_getSize_0((l_fileItem)) > 1)) THEN
+            IF (((l_fileItem <> 0) _ANDALSO (jm_getSize_0((l_fileItem)) > 1)) _ANDALSO (jexc = 0)) THEN
                 jdis = InventoryItemView__uset_imageFileName((this), jm_generateFileName_1__hS(HttpRequestUtil__s_getInstance_0, jm_getName_0((l_fileItem))))
                 IF (jexc <> 0) THEN
                     InventoryItemView__m_getFormData_0 = 0
@@ -169,7 +169,7 @@ FUNCTION InventoryItemView__m_getFormData_0&& (this AS _INTEGER64)
                     InventoryItemView__m_getFormData_0 = 0
                     EXIT FUNCTION
                 END IF
-                IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                     l_stringBuffer = StringMaker__new_0
                     IF (jexc <> 0) THEN
                         InventoryItemView__m_getFormData_0 = 0
@@ -200,8 +200,17 @@ FUNCTION InventoryItemView__m_getFormData_0&& (this AS _INTEGER64)
                         InventoryItemView__m_getFormData_0 = 0
                         EXIT FUNCTION
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    InventoryItemView__m_getFormData_0 = 0
+                    EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                InventoryItemView__m_getFormData_0 = 0
+                EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            InventoryItemView__m_getFormData_0 = 0
+            EXIT FUNCTION
         END IF
         jdis = InventoryItemView__uset_itemInterface((this), BasicItem__new_1(jm_getRequestHashMap_0((this))))
         IF (jexc <> 0) THEN
@@ -216,7 +225,7 @@ FUNCTION InventoryItemView__m_addDomNodeInterfaces_0&& (this AS _INTEGER64)
     DIM l_downloadableItem AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N76619 AS _INTEGER64
+    DIM jfirst_N76678 AS _INTEGER64
         l_vector = BasicArrayListD__new_0
         IF (jexc <> 0) THEN
             InventoryItemView__m_addDomNodeInterfaces_0 = 0
@@ -230,12 +239,12 @@ FUNCTION InventoryItemView__m_addDomNodeInterfaces_0&& (this AS _INTEGER64)
         END IF
         
             l_index = 0
-            jfirst_N76619 = -1
+            jfirst_N76678 = -1
             DO
-                IF (NOT jfirst_N76619) THEN
+                IF (NOT jfirst_N76678) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N76619 = 0
+                jfirst_N76678 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -274,18 +283,24 @@ FUNCTION InventoryItemView__m_view_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             InventoryItemView__m_view_0 = HttpStoreComponentView__m_view_0((this))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(InventoryItemView__uget_logUtil((this)), jgetf_EXCEPTION(InventoryItemView__uget_commonStrings((this))), (this), jr_str("view()"), (l_e))
                 IF (jexc <> 0) THEN
                     InventoryItemView__m_view_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                InventoryItemView__m_view_0 = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
@@ -305,7 +320,7 @@ FUNCTION InventoryItemView__m_processImageFiles_0&& (this AS _INTEGER64)
     DIM l_fieldNameArray AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N77318 AS _INTEGER64
+    DIM jfirst_N77377 AS _INTEGER64
     DIM l_fieldName AS _INTEGER64
     DIM l_storeFrontInterface AS _INTEGER64
     DIM l_inventoryUploadMediaUtil AS _INTEGER64
@@ -321,14 +336,18 @@ FUNCTION InventoryItemView__m_processImageFiles_0&& (this AS _INTEGER64)
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_fieldNameArray))
+        IF (jexc <> 0) THEN
+            InventoryItemView__m_processImageFiles_0 = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = 0
-            jfirst_N77318 = -1
+            jfirst_N77377 = -1
             DO
-                IF (NOT jfirst_N77318) THEN
+                IF (NOT jfirst_N77377) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N77318 = 0
+                jfirst_N77377 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -336,7 +355,7 @@ FUNCTION InventoryItemView__m_processImageFiles_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_compareTo_1__hS((l_fieldName), jgetf_IMAGE(InventoryItemView__uget_basicItemData((this)))) = 0) THEN
+            IF ((jm_compareTo_1__hS((l_fieldName), jgetf_IMAGE(InventoryItemView__uget_basicItemData((this)))) = 0) _ANDALSO (jexc = 0)) THEN
                 l_storeFrontInterface = StoreFrontFactory__s_getInstance_1__hS(jm_getStoreName_0(jm_getWeblisketSession_0((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -353,6 +372,8 @@ FUNCTION InventoryItemView__m_processImageFiles_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN

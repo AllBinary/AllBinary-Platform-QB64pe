@@ -112,6 +112,10 @@ FUNCTION CanvasTrimUtil__m_process_6__pOIIIIO__xImageProcessorInput_int_int_int_
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_bufferedImageArray))
+        IF (jexc <> 0) THEN
+            CanvasTrimUtil__m_process_6__pOIIIIO__xImageProcessorInput_int_int_int_int_ImageProcessedVisitor = 0
+            EXIT FUNCTION
+        END IF
         l_bufferedImage = 0
         
             l_index = 0

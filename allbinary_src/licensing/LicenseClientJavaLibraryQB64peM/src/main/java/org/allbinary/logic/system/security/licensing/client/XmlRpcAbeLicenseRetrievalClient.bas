@@ -83,7 +83,7 @@ FUNCTION XmlRpcAbeLicenseRetrievalClient__m_get_2__pOO__xAny_CryptInterface&& (t
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_append_1__hU((l_stringBuffer), XmlRpcAbeLicenseRetrievalClient__uget_TRYING((this)))
+            jdis = jm_append_1__hS((l_stringBuffer), XmlRpcAbeLicenseRetrievalClient__uget_TRYING((this)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -91,7 +91,7 @@ FUNCTION XmlRpcAbeLicenseRetrievalClient__m_get_2__pOO__xAny_CryptInterface&& (t
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_append_1__hU((l_stringBuffer), XmlRpcAbeLicenseRetrievalClient__uget_SEP((this)))
+            jdis = jm_append_1__hS((l_stringBuffer), XmlRpcAbeLicenseRetrievalClient__uget_SEP((this)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -123,7 +123,7 @@ FUNCTION XmlRpcAbeLicenseRetrievalClient__m_get_2__pOO__xAny_CryptInterface&& (t
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_putF_3__hSOS(XmlRpcAbeLicenseRetrievalClient__uget_logUtil((this)), jr_concat(jr_strOf(XmlRpcAbeLicenseRetrievalClient__uget_CLIENT_INFO((this))), jm_toString_0((l_hashtable))), (this), jgetf_GET(XmlRpcAbeLicenseRetrievalClient__uget_commonStrings((this))))
+            jdis = jm_putF_3__hSOS(XmlRpcAbeLicenseRetrievalClient__uget_logUtil((this)), jr_concat(XmlRpcAbeLicenseRetrievalClient__uget_CLIENT_INFO((this)), jm_toString_0((l_hashtable))), (this), jgetf_GET(XmlRpcAbeLicenseRetrievalClient__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -131,22 +131,27 @@ FUNCTION XmlRpcAbeLicenseRetrievalClient__m_get_2__pOO__xAny_CryptInterface&& (t
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_result = jm_executeWithCrypt_3__hUOO((l_xmlRpcClient), jm_getRemoteMethod_0((this)), (l_param), (l_cryptInterface))
+            l_result = jm_executeWithCrypt_3__hSOO__xString_BasicArrayList_CryptInterface((l_xmlRpcClient), jm_getRemoteMethod_0((this)), (l_param), (l_cryptInterface))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_putF_3__hSOS(XmlRpcAbeLicenseRetrievalClient__uget_logUtil((this)), jr_concat(jr_strOf(XmlRpcAbeLicenseRetrievalClient__uget_RESULT((this))), jm_toString_0((l_result))), (this), jgetf_GET(XmlRpcAbeLicenseRetrievalClient__uget_commonStrings((this))))
+            jdis = jm_putF_3__hSOS(XmlRpcAbeLicenseRetrievalClient__uget_logUtil((this)), jr_concat(XmlRpcAbeLicenseRetrievalClient__uget_RESULT((this)), jm_toString_0((l_result))), (this), jgetf_GET(XmlRpcAbeLicenseRetrievalClient__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             l_resultHashtable = l_result
-            IF (jnot(AbeClientLicense__s_hasRequiredKeys_1__hO__xABHashtable((l_resultHashtable))) <> 0) THEN
-                jdis = jm_putF_3__hUOS(XmlRpcAbeLicenseRetrievalClient__uget_logUtil((this)), XmlRpcAbeLicenseRetrievalClient__uget_INVALID((this)), (this), jgetf_GET(XmlRpcAbeLicenseRetrievalClient__uget_commonStrings((this))))
+            IF ((jnot(AbeClientLicense__s_hasRequiredKeys_1__hO__xABHashtable((l_resultHashtable))) <> 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_putF_3__hSOS(XmlRpcAbeLicenseRetrievalClient__uget_logUtil((this)), XmlRpcAbeLicenseRetrievalClient__uget_INVALID((this)), (this), jgetf_GET(XmlRpcAbeLicenseRetrievalClient__uget_commonStrings((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
                 XmlRpcAbeLicenseRetrievalClient__m_get_2__pOO__xAny_CryptInterface = jm_tryAnother_1__hO__xAny((this), (l_anyType))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_abeLicenseInterface = AbeClientLicense__new_1((l_resultHashtable))
             IF (jexc <> 0) THEN
@@ -164,18 +169,21 @@ FUNCTION XmlRpcAbeLicenseRetrievalClient__m_get_2__pOO__xAny_CryptInterface&& (t
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_IOException)))) THEN
             l_e = jexc
             jexc = 0
-            jdis = jm_put_4__hUOSU(XmlRpcAbeLicenseRetrievalClient__uget_logUtil((this)), XmlRpcAbeLicenseRetrievalClient__uget_EXCEPTION_IN_CLIENT((this)), (this), jgetf_GET(XmlRpcAbeLicenseRetrievalClient__uget_commonStrings((this))), (l_e))
+            jdis = jm_put_4__hSOSU(XmlRpcAbeLicenseRetrievalClient__uget_logUtil((this)), XmlRpcAbeLicenseRetrievalClient__uget_EXCEPTION_IN_CLIENT((this)), (this), jgetf_GET(XmlRpcAbeLicenseRetrievalClient__uget_commonStrings((this))), (l_e))
             IF (jexc <> 0) THEN
                 XmlRpcAbeLicenseRetrievalClient__m_get_2__pOO__xAny_CryptInterface = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_putF_3__hSOS(XmlRpcAbeLicenseRetrievalClient__uget_logUtil((this)), jr_concat(jr_strOf(XmlRpcAbeLicenseRetrievalClient__uget_TRYING_OTHER_SERVERS((this))), jm_getStackTrace_1__hU(ExceptionUtil__s_getInstance_0, (l_e))), (this), jgetf_GET(XmlRpcAbeLicenseRetrievalClient__uget_commonStrings((this))))
+            jdis = jm_putF_3__hSOS(XmlRpcAbeLicenseRetrievalClient__uget_logUtil((this)), jr_concat(XmlRpcAbeLicenseRetrievalClient__uget_TRYING_OTHER_SERVERS((this)), jm_getStackTrace_1__hU(ExceptionUtil__s_getInstance_0, (l_e))), (this), jgetf_GET(XmlRpcAbeLicenseRetrievalClient__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
                 XmlRpcAbeLicenseRetrievalClient__m_get_2__pOO__xAny_CryptInterface = 0
                 EXIT FUNCTION
             END IF
-            IF (jnot(jm_startsWith_1__hU(jm_getMessage_0((l_e)), XmlRpcAbeLicenseRetrievalClient__uget_HOST_NOT_RESOLVED((this)))) <> 0) THEN
+            IF ((jnot(jm_startsWith_1__hS(jm_getMessage_0((l_e)), XmlRpcAbeLicenseRetrievalClient__uget_HOST_NOT_RESOLVED((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
                 XmlRpcAbeLicenseRetrievalClient__m_get_2__pOO__xAny_CryptInterface = jm_tryAnother_1__hO__xAny((this), (l_anyType))
+                EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                XmlRpcAbeLicenseRetrievalClient__m_get_2__pOO__xAny_CryptInterface = 0
                 EXIT FUNCTION
             ELSE
                 jdis = XmlRpcAbeLicenseRetrievalClient__uset_isOnline((this), 0)
@@ -188,7 +196,7 @@ FUNCTION XmlRpcAbeLicenseRetrievalClient__m_get_2__pOO__xAny_CryptInterface&& (t
         ELSEIF ((jexc <> 0) _ANDALSO (jr_catch((jcid_XmlRpcException)))) THEN
             l_e = jexc
             jexc = 0
-            jdis = jm_put_4__hUOSU(XmlRpcAbeLicenseRetrievalClient__uget_logUtil((this)), XmlRpcAbeLicenseRetrievalClient__uget_SERVER_REPORTED_ERROR((this)), (this), jgetf_GET(XmlRpcAbeLicenseRetrievalClient__uget_commonStrings((this))), (l_e))
+            jdis = jm_put_4__hSOSU(XmlRpcAbeLicenseRetrievalClient__uget_logUtil((this)), XmlRpcAbeLicenseRetrievalClient__uget_SERVER_REPORTED_ERROR((this)), (this), jgetf_GET(XmlRpcAbeLicenseRetrievalClient__uget_commonStrings((this))), (l_e))
             IF (jexc <> 0) THEN
                 XmlRpcAbeLicenseRetrievalClient__m_get_2__pOO__xAny_CryptInterface = 0
                 EXIT FUNCTION
@@ -198,7 +206,7 @@ FUNCTION XmlRpcAbeLicenseRetrievalClient__m_get_2__pOO__xAny_CryptInterface&& (t
         ELSEIF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            jdis = jm_put_4__hUOSU(XmlRpcAbeLicenseRetrievalClient__uget_logUtil((this)), XmlRpcAbeLicenseRetrievalClient__uget_UNKNOWN_ERROR((this)), (this), jgetf_GET(XmlRpcAbeLicenseRetrievalClient__uget_commonStrings((this))), (l_e))
+            jdis = jm_put_4__hSOSU(XmlRpcAbeLicenseRetrievalClient__uget_logUtil((this)), XmlRpcAbeLicenseRetrievalClient__uget_UNKNOWN_ERROR((this)), (this), jgetf_GET(XmlRpcAbeLicenseRetrievalClient__uget_commonStrings((this))), (l_e))
             IF (jexc <> 0) THEN
                 XmlRpcAbeLicenseRetrievalClient__m_get_2__pOO__xAny_CryptInterface = 0
                 EXIT FUNCTION

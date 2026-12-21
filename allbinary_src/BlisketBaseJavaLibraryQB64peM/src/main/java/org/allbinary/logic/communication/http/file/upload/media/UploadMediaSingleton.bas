@@ -59,15 +59,15 @@ FUNCTION UploadMediaSingleton__init_0&& (this AS _INTEGER64)
     DIM l_mediaDataNameArray AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N70017 AS _INTEGER64
+    DIM jfirst_N70076 AS _INTEGER64
     DIM l_mediaDataName AS _INTEGER64
     DIM l_mediaData AS _INTEGER64
     DIM l_mediaIOUtil AS _INTEGER64
     DIM l_RESIZABLE_MEDIA AS _INTEGER64
     DIM l_readerFileTypes AS _INTEGER64
-    DIM jfirst_N70423 AS _INTEGER64
+    DIM jfirst_N70482 AS _INTEGER64
     DIM l_writerFileTypes AS _INTEGER64
-    DIM jfirst_N70611 AS _INTEGER64
+    DIM jfirst_N70670 AS _INTEGER64
     DIM l_stringBuffer AS _INTEGER64
     jdis = Object__init_0((this))
     IF (jexc <> 0) THEN
@@ -101,14 +101,18 @@ FUNCTION UploadMediaSingleton__init_0&& (this AS _INTEGER64)
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_mediaDataNameArray))
+        IF (jexc <> 0) THEN
+            UploadMediaSingleton__init_0 = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = 0
-            jfirst_N70017 = -1
+            jfirst_N70076 = -1
             DO
-                IF (NOT jfirst_N70017) THEN
+                IF (NOT jfirst_N70076) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N70017 = 0
+                jfirst_N70076 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -146,13 +150,13 @@ FUNCTION UploadMediaSingleton__init_0&& (this AS _INTEGER64)
         END IF
         
             l_index = 0
-            jfirst_N70423 = -1
+            jfirst_N70482 = -1
             DO
-                IF (NOT jfirst_N70423) THEN
+                IF (NOT jfirst_N70482) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N70423 = 0
-                IF (NOT (l_index < jr_alen((l_readerFileTypes)))) THEN
+                jfirst_N70482 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_readerFileTypes))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jm_put_2__hSS(UploadMediaSingleton__uget_readerFileTypesHashMap((this)), jr_aget((l_readerFileTypes), (l_index)), (l_RESIZABLE_MEDIA))
@@ -171,13 +175,13 @@ FUNCTION UploadMediaSingleton__init_0&& (this AS _INTEGER64)
         END IF
         
             l_index = 0
-            jfirst_N70611 = -1
+            jfirst_N70670 = -1
             DO
-                IF (NOT jfirst_N70611) THEN
+                IF (NOT jfirst_N70670) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N70611 = 0
-                IF (NOT (l_index < jr_alen((l_writerFileTypes)))) THEN
+                jfirst_N70670 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_writerFileTypes))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jm_put_2__hSS(UploadMediaSingleton__uget_writerFileTypesHashMap((this)), jr_aget((l_writerFileTypes), (l_index)), (l_RESIZABLE_MEDIA))
@@ -189,7 +193,7 @@ FUNCTION UploadMediaSingleton__init_0&& (this AS _INTEGER64)
             UploadMediaSingleton__init_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_HTTPREQUEST(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_HTTPREQUEST(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_stringBuffer = StringMaker__new_0
             IF (jexc <> 0) THEN
                 UploadMediaSingleton__init_0 = 0
@@ -220,6 +224,9 @@ FUNCTION UploadMediaSingleton__init_0&& (this AS _INTEGER64)
                 UploadMediaSingleton__init_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            UploadMediaSingleton__init_0 = 0
+            EXIT FUNCTION
         END IF
     UploadMediaSingleton__init_0 = 0
     EXIT FUNCTION
@@ -312,19 +319,25 @@ FUNCTION UploadMediaSingleton__m_isMedia_3__pSSO__xString_String_HashMap&& (this
     l_mediaFileType = p_mediaFileType
     l_aMediaType = p_aMediaType
     l_hashMap = p_hashMap
-        IF (jm_containsKey_1__hS((l_hashMap), (l_mediaFileType)) <> 0) THEN
+        IF ((jm_containsKey_1__hS((l_hashMap), (l_mediaFileType)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_mediaType = jm_get_1__hS((l_hashMap), (l_mediaFileType))
             IF (jexc <> 0) THEN
                 UploadMediaSingleton__m_isMedia_3__pSSO__xString_String_HashMap = 0
                 EXIT FUNCTION
             END IF
-            IF (jm_compareTo_1__hS((l_mediaType), (l_aMediaType)) = 0) THEN
+            IF ((jm_compareTo_1__hS((l_mediaType), (l_aMediaType)) = 0) _ANDALSO (jexc = 0)) THEN
                 UploadMediaSingleton__m_isMedia_3__pSSO__xString_String_HashMap = 1
+                EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                UploadMediaSingleton__m_isMedia_3__pSSO__xString_String_HashMap = 0
                 EXIT FUNCTION
             ELSE
                 UploadMediaSingleton__m_isMedia_3__pSSO__xString_String_HashMap = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            UploadMediaSingleton__m_isMedia_3__pSSO__xString_String_HashMap = 0
+            EXIT FUNCTION
         ELSE
             UploadMediaSingleton__m_isMedia_3__pSSO__xString_String_HashMap = 0
             EXIT FUNCTION

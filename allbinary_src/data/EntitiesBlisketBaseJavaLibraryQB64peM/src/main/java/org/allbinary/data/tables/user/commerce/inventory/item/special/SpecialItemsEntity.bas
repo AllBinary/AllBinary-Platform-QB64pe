@@ -82,23 +82,28 @@ FUNCTION SpecialItemsEntity__m_insert_1__pO__xBasicArrayList&& (this AS _INTEGER
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-                jdis = jm_putF_3__hSOU(SpecialItemsEntity__uget_logUtil((this)), jgetf_SUCCESS(SpecialItemsEntity__uget_commonStrings((this))), (this), SpecialItemsEntity__uget_INSERT((this)))
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_putF_3__hSOS(SpecialItemsEntity__uget_logUtil((this)), jgetf_SUCCESS(SpecialItemsEntity__uget_commonStrings((this))), (this), SpecialItemsEntity__uget_INSERT((this)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-                jdis = jm_put_4__hSOUU(SpecialItemsEntity__uget_logUtil((this)), jgetf_FAILURE(SpecialItemsEntity__uget_commonStrings((this))), (this), SpecialItemsEntity__uget_INSERT((this)), (l_e))
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_put_4__hSOSU(SpecialItemsEntity__uget_logUtil((this)), jgetf_FAILURE(SpecialItemsEntity__uget_commonStrings((this))), (this), SpecialItemsEntity__uget_INSERT((this)), (l_e))
                 IF (jexc <> 0) THEN
                     SpecialItemsEntity__m_insert_1__pO__xBasicArrayList = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                SpecialItemsEntity__m_insert_1__pO__xBasicArrayList = 0
+                EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
@@ -117,23 +122,28 @@ FUNCTION SpecialItemsEntity__m_delete_1__pS&& (this AS _INTEGER64, p_value AS _I
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(SpecialItemsEntity__uget_logUtil((this)), jgetf_SUCCESS(SpecialItemsEntity__uget_commonStrings((this))), (this), jgetf_delete(SpecialItemsEntity__uget_commonStrings((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(SpecialItemsEntity__uget_logUtil((this)), jgetf_FAILURE(SpecialItemsEntity__uget_commonStrings((this))), (this), jgetf_delete(SpecialItemsEntity__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     SpecialItemsEntity__m_delete_1__pS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                SpecialItemsEntity__m_delete_1__pS = 0
+                EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
@@ -161,7 +171,7 @@ FUNCTION SpecialItemsEntity__m_createTableStatement_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SpecialItemsEntity__m_createTable_0&& (this AS _INTEGER64)
-        SpecialItemsEntity__m_createTable_0 = AbSqlBean__m_createTable_1__hO((this), jm_createTableStatement_0((this)))
+        SpecialItemsEntity__m_createTable_0 = AbSqlBean__m_createTable_1__hS((this), jm_createTableStatement_0((this)))
         EXIT FUNCTION
     SpecialItemsEntity__m_createTable_0 = 0
     EXIT FUNCTION

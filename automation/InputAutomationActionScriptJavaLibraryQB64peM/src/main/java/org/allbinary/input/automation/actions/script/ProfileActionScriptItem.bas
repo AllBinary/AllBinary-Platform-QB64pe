@@ -337,12 +337,15 @@ END FUNCTION
 FUNCTION ProfileActionScriptItem__m_actionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_actionEvent AS _INTEGER64)
     DIM l_actionEvent AS _INTEGER64
     l_actionEvent = p_actionEvent
-        IF (jm_compareTo_1__hS(jm_getActionCommand_0((l_actionEvent)), ProfileActionScriptItem__sget_EDIT) = 0) THEN
+        IF ((jm_compareTo_1__hS(jm_getActionCommand_0((l_actionEvent)), ProfileActionScriptItem__sget_EDIT) = 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_showDialog_0((this))
             IF (jexc <> 0) THEN
                 ProfileActionScriptItem__m_actionPerformed_1__pO__xActionEvent = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ProfileActionScriptItem__m_actionPerformed_1__pO__xActionEvent = 0
+            EXIT FUNCTION
         END IF
     ProfileActionScriptItem__m_actionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION

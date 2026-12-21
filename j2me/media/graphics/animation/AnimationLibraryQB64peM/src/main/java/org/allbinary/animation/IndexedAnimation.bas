@@ -118,8 +118,11 @@ FUNCTION IndexedAnimation__m_previousFrame_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION IndexedAnimation__m_isLastFrame_0&& (this AS _INTEGER64)
-        IF (jm_getFrame_0((this)) = ji((jm_getSize_0((this)) - 1))) THEN
+        IF ((jm_getFrame_0((this)) = ji((jm_getSize_0((this)) - 1))) _ANDALSO (jexc = 0)) THEN
             IndexedAnimation__m_isLastFrame_0 = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            IndexedAnimation__m_isLastFrame_0 = 0
             EXIT FUNCTION
         ELSE
             IndexedAnimation__m_isLastFrame_0 = 0

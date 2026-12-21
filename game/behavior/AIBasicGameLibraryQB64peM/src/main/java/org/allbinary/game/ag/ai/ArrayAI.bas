@@ -67,6 +67,10 @@ FUNCTION ArrayAI__m_processAI_1__pO__xAllBinaryLayerManager&& (this AS _INTEGER6
     DIM jfirst_N70215 AS _INTEGER64
     l_allBinaryLayerManager = p_allBinaryLayerManager
         l_size = jr_alen(ArrayAI__uget_artificialIntelligenceInterfaceArray((this)))
+        IF (jexc <> 0) THEN
+            ArrayAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = 0
             jfirst_N70215 = -1

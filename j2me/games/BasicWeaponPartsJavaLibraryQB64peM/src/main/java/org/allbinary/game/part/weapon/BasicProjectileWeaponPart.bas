@@ -94,7 +94,7 @@ FUNCTION BasicProjectileWeaponPart__m_processScore_5__pOIIOO__xAllBinaryLayerMan
             BasicProjectileWeaponPart__m_processScore_5__pOIIOO__xAllBinaryLayerManager_short_short_WeaponProperties_ScoreableInterface = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_append_1((l_allbinaryLayerManager), jr_strOf((l_weaponLayer)))
+        jdis = jm_append_1__hO__xWeaponLayer((l_allbinaryLayerManager), (l_weaponLayer))
         IF (jexc <> 0) THEN
             BasicProjectileWeaponPart__m_processScore_5__pOIIOO__xAllBinaryLayerManager_short_short_WeaponProperties_ScoreableInterface = 0
             EXIT FUNCTION

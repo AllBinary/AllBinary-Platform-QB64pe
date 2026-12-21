@@ -382,7 +382,7 @@ FUNCTION AllBinaryLayer__m_toStringAppend_1__pO__xStringMaker&& (this AS _INTEGE
             AllBinaryLayer__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_append_1((l_stringBuffer), jr_strOf(AllBinaryLayer__sget_TYPE))
+        jdis = jm_append_1__hS((l_stringBuffer), AllBinaryLayer__sget_TYPE)
         IF (jexc <> 0) THEN
             AllBinaryLayer__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION

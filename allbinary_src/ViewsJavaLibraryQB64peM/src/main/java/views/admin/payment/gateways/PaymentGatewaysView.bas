@@ -69,7 +69,7 @@ FUNCTION PaymentGatewaysView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64
     DIM l_paymentGatewaysNode AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N72447 AS _INTEGER64
+    DIM jfirst_N72875 AS _INTEGER64
     DIM l_paymentType AS _INTEGER64
     DIM l_hashMap AS _INTEGER64
     DIM l_paymentGatewayNode AS _INTEGER64
@@ -80,7 +80,7 @@ FUNCTION PaymentGatewaysView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_paymentGatewaysNode = jm_createElement_1__hU((l_document), PaymentGatewaysData__sget_NAME)
+            l_paymentGatewaysNode = jm_createElement_1__hS((l_document), PaymentGatewaysData__sget_NAME)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -90,12 +90,12 @@ FUNCTION PaymentGatewaysView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64
             END IF
             
                 l_index = 0
-                jfirst_N72447 = -1
+                jfirst_N72875 = -1
                 DO
-                    IF (NOT jfirst_N72447) THEN
+                    IF (NOT jfirst_N72875) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N72447 = 0
+                    jfirst_N72875 = 0
                     IF (NOT (l_index < l_size)) THEN
                         EXIT DO
                     END IF
@@ -130,12 +130,15 @@ FUNCTION PaymentGatewaysView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_XSLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_XSLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(PaymentGatewaysView__uget_logUtil((this)), jgetf_FAILURE(PaymentGatewaysView__uget_commonStrings((this))), (this), jr_str("toXmlNode"), (l_e))
                 IF (jexc <> 0) THEN
                     PaymentGatewaysView__m_toXmlNode_1__pO__xDocument = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                PaymentGatewaysView__m_toXmlNode_1__pO__xDocument = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
@@ -168,6 +171,9 @@ FUNCTION PaymentGatewaysView__m_view_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             PaymentGatewaysView__m_view_0 = HttpStoreComponentView__m_view_0((this))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -175,12 +181,15 @@ FUNCTION PaymentGatewaysView__m_view_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to view payment gateways")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(PaymentGatewaysView__uget_logUtil((this)), jgetf_EXCEPTION(PaymentGatewaysView__uget_commonStrings((this))), (this), jr_str("view()"), (l_e))
                 IF (jexc <> 0) THEN
                     PaymentGatewaysView__m_view_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                PaymentGatewaysView__m_view_0 = 0
+                EXIT FUNCTION
             END IF
             PaymentGatewaysView__m_view_0 = l_error
             EXIT FUNCTION

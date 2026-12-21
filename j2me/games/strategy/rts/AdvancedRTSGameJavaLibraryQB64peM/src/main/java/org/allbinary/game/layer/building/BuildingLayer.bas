@@ -112,6 +112,10 @@ FUNCTION BuildingLayer__init_17&& (this AS _INTEGER64, p_remoteInfo AS _INTEGER6
             EXIT FUNCTION
         END IF
         jdis = BuildingLayer__uset_damageFloatersPaintableInterface((this), jgetf_damageFloatersPaintableInterface((l_buildingPropertiesFactory)))
+        IF (jexc <> 0) THEN
+            BuildingLayer__init_17 = 0
+            EXIT FUNCTION
+        END IF
         jdis = BuildingLayer__uset_healthBar((this), jm_getHealthBar_1__hO((l_buildingPropertiesFactory), (this)))
         IF (jexc <> 0) THEN
             BuildingLayer__init_17 = 0
@@ -173,13 +177,16 @@ FUNCTION BuildingLayer__m_initVisibility_1__pO__xRTSPlayerLayerInterface&& (this
     DIM l_advancedRTSPlayerLayerInterface AS _INTEGER64
     l_rtsPlayerLayerInterface = p_rtsPlayerLayerInterface
         l_advancedRTSPlayerLayerInterface = l_rtsPlayerLayerInterface
-        IF (jm_isLocalPlayer_0((l_advancedRTSPlayerLayerInterface)) <> 0) THEN
+        IF ((jm_isLocalPlayer_0((l_advancedRTSPlayerLayerInterface)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = BuildingLayer__uset_local((this), 1)
             jdis = jm_addVisibility_0((this))
             IF (jexc <> 0) THEN
                 BuildingLayer__m_initVisibility_1__pO__xRTSPlayerLayerInterface = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            BuildingLayer__m_initVisibility_1__pO__xRTSPlayerLayerInterface = 0
+            EXIT FUNCTION
         ELSE
             jdis = BuildingLayer__uset_local((this), 0)
         END IF
@@ -217,11 +224,13 @@ FUNCTION BuildingLayer__m_onMovement_1__pO__xTrackingEvent&& (this AS _INTEGER64
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jr_aget(jm_getGroupInterface_0((l_layerInterface)), 0) <> jr_aget(jm_getGroupInterface_0((this)), 0)) THEN
+            IF ((jr_aget(jm_getGroupInterface_0((l_layerInterface)), 0) <> jr_aget(jm_getGroupInterface_0((this)), 0)) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_onMovementFound_1__hO((l_layerInterface), BuildingLayer__uget_trackingEvent((this)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EXIT DO
         LOOP
@@ -246,15 +255,18 @@ FUNCTION BuildingLayer__m_processBuiltTick_1__pO__xAllBinaryLayerManager&& (this
     DIM l_currentFrame AS _INTEGER64
     DIM l_size AS _INTEGER64
     l_allBinaryLayerManager = p_allBinaryLayerManager
-        IF (jm_isDamaged_0(jm_getHealthInterface_0((this))) <> 0) THEN
+        IF ((jm_isDamaged_0(jm_getHealthInterface_0((this))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setAnimationInterface_1__hU((this), BuildingLayer__uget_destroyAnimationInterface((this)))
             IF (jexc <> 0) THEN
                 BuildingLayer__m_processBuiltTick_1__pO__xAllBinaryLayerManager = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            BuildingLayer__m_processBuiltTick_1__pO__xAllBinaryLayerManager = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isAlive_0(jm_getHealthInterface_0((this)))) <> 0) THEN
-            IF (jm_isReadyForExplosion_0((this)) <> 0) THEN
+        IF ((jnot(jm_isAlive_0(jm_getHealthInterface_0((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
+            IF ((jm_isReadyForExplosion_0((this)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_currentFrame = jm_getFrame_0(BuildingLayer__uget_destroyAnimationInterface((this)))
                 IF (jexc <> 0) THEN
                     BuildingLayer__m_processBuiltTick_1__pO__xAllBinaryLayerManager = 0
@@ -265,14 +277,20 @@ FUNCTION BuildingLayer__m_processBuiltTick_1__pO__xAllBinaryLayerManager&& (this
                     BuildingLayer__m_processBuiltTick_1__pO__xAllBinaryLayerManager = 0
                     EXIT FUNCTION
                 END IF
-                IF ((l_currentFrame = l_size) _ANDALSO (jnot(jm_isTimeTNT_0(BuildingLayer__uget_timeDelayHelper((this)))) <> 0)) THEN
-                    IF (jnot(jm_isAlive_0(jm_getHealthInterface_0((this)))) <> 0) THEN
+                IF (((l_currentFrame = l_size) _ANDALSO (jnot(jm_isTimeTNT_0(BuildingLayer__uget_timeDelayHelper((this)))) <> 0)) _ANDALSO (jexc = 0)) THEN
+                    IF ((jnot(jm_isAlive_0(jm_getHealthInterface_0((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
                         jdis = jm_setDestroyed_1__hZ((this), 1)
                         IF (jexc <> 0) THEN
                             BuildingLayer__m_processBuiltTick_1__pO__xAllBinaryLayerManager = 0
                             EXIT FUNCTION
                         END IF
+                    ELSEIF (jexc <> 0) THEN
+                        BuildingLayer__m_processBuiltTick_1__pO__xAllBinaryLayerManager = 0
+                        EXIT FUNCTION
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    BuildingLayer__m_processBuiltTick_1__pO__xAllBinaryLayerManager = 0
+                    EXIT FUNCTION
                 ELSE
                     jdis = jm_nextFrame_0(BuildingLayer__uget_destroyAnimationInterface((this)))
                     IF (jexc <> 0) THEN
@@ -280,13 +298,16 @@ FUNCTION BuildingLayer__m_processBuiltTick_1__pO__xAllBinaryLayerManager&& (this
                         EXIT FUNCTION
                     END IF
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                BuildingLayer__m_processBuiltTick_1__pO__xAllBinaryLayerManager = 0
+                EXIT FUNCTION
             ELSE
                 jdis = jm_setAnimationInterface_1__hU((this), BuildingLayer__uget_destroyAnimationInterface((this)))
                 IF (jexc <> 0) THEN
                     BuildingLayer__m_processBuiltTick_1__pO__xAllBinaryLayerManager = 0
                     EXIT FUNCTION
                 END IF
-                jdis = jm_add_1__hU(SecondaryPlayerQueueFactory__s_getInstance_0, ExplosionBasicSound__s_getInstance_0)
+                jdis = jm_add_1__hU__xSound(SecondaryPlayerQueueFactory__s_getInstance_0, ExplosionBasicSound__s_getInstance_0)
                 IF (jexc <> 0) THEN
                     BuildingLayer__m_processBuiltTick_1__pO__xAllBinaryLayerManager = 0
                     EXIT FUNCTION
@@ -296,7 +317,7 @@ FUNCTION BuildingLayer__m_processBuiltTick_1__pO__xAllBinaryLayerManager&& (this
                     BuildingLayer__m_processBuiltTick_1__pO__xAllBinaryLayerManager = 0
                     EXIT FUNCTION
                 END IF
-                jdis = jm_vibrate_3__hUII(BuildingLayer__uget_vibration((this)), BuildingLayer__uget_duration((this)), 0, 0)
+                jdis = jm_vibrate_3__hIII(BuildingLayer__uget_vibration((this)), BuildingLayer__uget_duration((this)), 0, 0)
                 IF (jexc <> 0) THEN
                     BuildingLayer__m_processBuiltTick_1__pO__xAllBinaryLayerManager = 0
                     EXIT FUNCTION
@@ -312,6 +333,9 @@ FUNCTION BuildingLayer__m_processBuiltTick_1__pO__xAllBinaryLayerManager&& (this
                     EXIT FUNCTION
                 END IF
             END IF
+        ELSEIF (jexc <> 0) THEN
+            BuildingLayer__m_processBuiltTick_1__pO__xAllBinaryLayerManager = 0
+            EXIT FUNCTION
         ELSE
             jdis = AdvancedRTSGameLayer__m_processBuiltTick_1__hO__xAllBinaryLayerManager((this), (l_allBinaryLayerManager))
             IF (jexc <> 0) THEN
@@ -506,7 +530,7 @@ FUNCTION BuildingLayer__m_generateMoveOutOfBuildAreaPaths_0&& (this AS _INTEGER6
                     l_index2 = ji((l_index2 - 1))
                 END IF
                 jfirst_N91567 = 0
-                IF (NOT (l_index2 >= 0)) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index2 >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_pathsList = BasicArrayListD__new_0
@@ -525,14 +549,14 @@ FUNCTION BuildingLayer__m_generateMoveOutOfBuildAreaPaths_0&& (this AS _INTEGER6
                         l_index = ji((l_index - 1))
                     END IF
                     jfirst_N91660 = 0
-                    IF (NOT (l_index >= 0)) THEN
+                    IF ((jexc <> 0) _ORELSE (NOT (l_index >= 0) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
                 l_surroundGeographicMapCellPosition = jm_get_1__hI((l_surroundList), (l_index))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_getEightDirectionFromCellPositionToAdjacentCellPosition_2__hOO__xGeographicMapCellPosition_GeographicMapCellPosition((l_geographicMapDirectionUtil), (l_surroundGeographicMapCellPosition), (l_occupyGeographicMapCellPosition)) <> l_NO_DIRECTION) THEN
+                IF ((jm_getEightDirectionFromCellPositionToAdjacentCellPosition_2__hOO__xGeographicMapCellPosition_GeographicMapCellPosition((l_geographicMapDirectionUtil), (l_surroundGeographicMapCellPosition), (l_occupyGeographicMapCellPosition)) <> l_NO_DIRECTION) _ANDALSO (jexc = 0)) THEN
                     l_list = BasicArrayListS__new_1(1)
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -545,6 +569,8 @@ FUNCTION BuildingLayer__m_generateMoveOutOfBuildAreaPaths_0&& (this AS _INTEGER6
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
@@ -591,7 +617,7 @@ END FUNCTION
 FUNCTION BuildingLayer__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-        IF (jm_isVisible_0((this)) <> 0) THEN
+        IF ((jm_isVisible_0((this)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = AdvancedRTSGameLayer__m_paint_1__hO__xGraphics((this), (l_graphics))
             IF (jexc <> 0) THEN
                 BuildingLayer__m_paint_1__pO__xGraphics = 0
@@ -607,6 +633,9 @@ FUNCTION BuildingLayer__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphi
                 BuildingLayer__m_paint_1__pO__xGraphics = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            BuildingLayer__m_paint_1__pO__xGraphics = 0
+            EXIT FUNCTION
         END IF
     BuildingLayer__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
@@ -707,7 +736,7 @@ FUNCTION BuildingLayer__m_setDestroyed_1__pZ&& (this AS _INTEGER64, p_destroyed 
             BuildingLayer__m_setDestroyed_1__pZ = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isDestroyed_0((this)) <> 0) THEN
+        IF ((jm_isDestroyed_0((this)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_removeAll_1__hO(DropCellPositionHistory__s_getInstance_0, (this))
             IF (jexc <> 0) THEN
                 BuildingLayer__m_setDestroyed_1__pZ = 0
@@ -725,14 +754,14 @@ FUNCTION BuildingLayer__m_setDestroyed_1__pZ&& (this AS _INTEGER64, p_destroyed 
                     EXIT FUNCTION
                 END IF
             END IF
-            IF (jnot(jm_isAlive_0(jm_getHealthInterface_0((this)))) <> 0) THEN
+            IF ((jnot(jm_isAlive_0(jm_getHealthInterface_0((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_damage = jm_getMaxHealth_0(jm_getHealthInterface_0((this)))
                 IF (jexc <> 0) THEN
                     BuildingLayer__m_setDestroyed_1__pZ = 0
                     EXIT FUNCTION
                 END IF
                 IF (l_damage > 10) THEN
-                    jdis = jm_add_1__hU(SecondaryPlayerQueueFactory__s_getInstance_0, ExplosionBasicSound__s_getInstance_0)
+                    jdis = jm_add_1__hU__xSound(SecondaryPlayerQueueFactory__s_getInstance_0, ExplosionBasicSound__s_getInstance_0)
                     IF (jexc <> 0) THEN
                         BuildingLayer__m_setDestroyed_1__pZ = 0
                         EXIT FUNCTION
@@ -743,7 +772,7 @@ FUNCTION BuildingLayer__m_setDestroyed_1__pZ&& (this AS _INTEGER64, p_destroyed 
                             BuildingLayer__m_setDestroyed_1__pZ = 0
                             EXIT FUNCTION
                         END IF
-                        jdis = jm_vibrate_3__hUII(BuildingLayer__uget_vibration((this)), BuildingLayer__uget_duration((this)), 0, 0)
+                        jdis = jm_vibrate_3__hIII(BuildingLayer__uget_vibration((this)), BuildingLayer__uget_duration((this)), 0, 0)
                         IF (jexc <> 0) THEN
                             BuildingLayer__m_setDestroyed_1__pZ = 0
                             EXIT FUNCTION
@@ -754,7 +783,7 @@ FUNCTION BuildingLayer__m_setDestroyed_1__pZ&& (this AS _INTEGER64, p_destroyed 
                             BuildingLayer__m_setDestroyed_1__pZ = 0
                             EXIT FUNCTION
                         END IF
-                        jdis = jm_vibrate_3__hUII(BuildingLayer__uget_vibration((this)), ji((BuildingLayer__uget_duration((this)) * 2)), 0, 0)
+                        jdis = jm_vibrate_3__hIII(BuildingLayer__uget_vibration((this)), ji((BuildingLayer__uget_duration((this)) * 2)), 0, 0)
                         IF (jexc <> 0) THEN
                             BuildingLayer__m_setDestroyed_1__pZ = 0
                             EXIT FUNCTION
@@ -765,14 +794,20 @@ FUNCTION BuildingLayer__m_setDestroyed_1__pZ&& (this AS _INTEGER64, p_destroyed 
                             BuildingLayer__m_setDestroyed_1__pZ = 0
                             EXIT FUNCTION
                         END IF
-                        jdis = jm_vibrate_3__hUII(BuildingLayer__uget_vibration((this)), ji((BuildingLayer__uget_duration((this)) * 4)), 0, 0)
+                        jdis = jm_vibrate_3__hIII(BuildingLayer__uget_vibration((this)), ji((BuildingLayer__uget_duration((this)) * 4)), 0, 0)
                         IF (jexc <> 0) THEN
                             BuildingLayer__m_setDestroyed_1__pZ = 0
                             EXIT FUNCTION
                         END IF
                     END IF
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                BuildingLayer__m_setDestroyed_1__pZ = 0
+                EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            BuildingLayer__m_setDestroyed_1__pZ = 0
+            EXIT FUNCTION
         END IF
     BuildingLayer__m_setDestroyed_1__pZ = 0
     EXIT FUNCTION

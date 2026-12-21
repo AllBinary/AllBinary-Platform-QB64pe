@@ -182,7 +182,7 @@ FUNCTION AbBasicCrypt__m_encrypt_1__pA__xbyteA&& (this AS _INTEGER64, p_array AS
                         l_index = ji((l_index + 1))
                     END IF
                     jfirst_N67833 = 0
-                    IF (NOT (l_index < jr_alen((l_ivArray)))) THEN
+                    IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_ivArray))) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
                 jdis = jr_aset((l_result), (l_index), jr_aget((l_ivArray), (l_index)))
@@ -201,7 +201,7 @@ FUNCTION AbBasicCrypt__m_encrypt_1__pA__xbyteA&& (this AS _INTEGER64, p_array AS
                         l_index = ji((l_index + 1))
                     END IF
                     jfirst_N67968 = 0
-                    IF (NOT (l_index < jr_alen((l_encrypted)))) THEN
+                    IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_encrypted))) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
                 jdis = jr_aset((l_result), ji((l_index + jr_alen((l_ivArray)))), jr_aget((l_encrypted), (l_index)))
@@ -288,7 +288,7 @@ FUNCTION AbBasicCrypt__m_decrypt_1__pA__xbyteA&& (this AS _INTEGER64, p_array AS
                         l_index = ji((l_index + 1))
                     END IF
                     jfirst_N68642 = 0
-                    IF (NOT (l_index < jr_alen((l_array)))) THEN
+                    IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_array))) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
                 jdis = jr_aset((l_result), ji((l_index - jr_alen((l_ivArray)))), jr_aget((l_array), (l_index)))

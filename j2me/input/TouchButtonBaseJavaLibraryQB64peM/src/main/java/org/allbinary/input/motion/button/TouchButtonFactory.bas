@@ -108,11 +108,14 @@ FUNCTION TouchButtonFactory__m_toggle_2__pZO__xboolean_BasicArrayList&& (this AS
     DIM l_list AS _INTEGER64
     l_save = p_save
     l_list = p_list
-        IF (l_list <> jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0)) THEN
+        IF ((l_list <> jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             jdis = TouchButtonFactory__uset_savedList((this), (l_list))
             IF (jnot(TouchButtonFactory__uget_saved((this))) <> 0) THEN
                 jdis = TouchButtonFactory__uset_list((this), TouchButtonFactory__uget_savedList((this)))
             END IF
+        ELSEIF (jexc <> 0) THEN
+            TouchButtonFactory__m_toggle_2__pZO__xboolean_BasicArrayList = 0
+            EXIT FUNCTION
         ELSE
             IF (l_save <> 0) THEN
                 IF (jnot(TouchButtonFactory__uget_saved((this))) <> 0) THEN

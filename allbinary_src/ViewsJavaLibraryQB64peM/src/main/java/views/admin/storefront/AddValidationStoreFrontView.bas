@@ -50,12 +50,15 @@ FUNCTION AddValidationStoreFrontView__init_1&& (this AS _INTEGER64, p_transformI
             AddValidationStoreFrontView__init_1 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_getName_0(AddValidationStoreFrontView__uget_newStoreFrontInterface((this))) = 0) THEN
+        IF ((jm_getName_0(AddValidationStoreFrontView__uget_newStoreFrontInterface((this))) = 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setName_1__hS(AddValidationStoreFrontView__uget_newStoreFrontInterface((this)), jm_getStoreName_0(jm_getWeblisketSession_0((this))))
         IF (jexc <> 0) THEN
             AddValidationStoreFrontView__init_1 = 0
             EXIT FUNCTION
         END IF
+        ELSEIF (jexc <> 0) THEN
+            AddValidationStoreFrontView__init_1 = 0
+            EXIT FUNCTION
         END IF
     AddValidationStoreFrontView__init_1 = 0
     EXIT FUNCTION
@@ -77,14 +80,20 @@ FUNCTION AddValidationStoreFrontView__m_isValid_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
         DO
             l_valid = 1
-            IF (jm_isValid_0(AddValidationStoreFrontView__uget_newStoreFrontInterface((this))) = 0) THEN
+            IF ((jm_isValid_0(AddValidationStoreFrontView__uget_newStoreFrontInterface((this))) = 0) _ANDALSO (jexc = 0)) THEN
                 l_valid = 0
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (StoreFrontFactory__s_getInstance_1__hS(jm_getName_0(AddValidationStoreFrontView__uget_newStoreFrontInterface((this)))) <> 0) THEN
+            IF ((StoreFrontFactory__s_getInstance_1__hS(jm_getName_0(AddValidationStoreFrontView__uget_newStoreFrontInterface((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_valid = 0
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (jm_isFile_0(AbFile__s_createAbFileFromAbPath_1__hO__xAbPath(AbPath__new_2(jm_getStoreViewsPath_0((this)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)))) <> 0) THEN
+            IF ((jm_isFile_0(AbFile__s_createAbFileFromAbPath_1__hO__xAbPath(AbPath__new_2(jm_getStoreViewsPath_0((this)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)))) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_valid = 0
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             AddValidationStoreFrontView__m_isValid_0 = l_valid
             EXIT FUNCTION
@@ -93,12 +102,15 @@ FUNCTION AddValidationStoreFrontView__m_isValid_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(AddValidationStoreFrontView__uget_logUtil((this)), jr_str("Failed to validate form"), (this), jgetf_IS_VALID(AddValidationStoreFrontView__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     AddValidationStoreFrontView__m_isValid_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                AddValidationStoreFrontView__m_isValid_0 = 0
+                EXIT FUNCTION
             END IF
             AddValidationStoreFrontView__m_isValid_0 = 0
             EXIT FUNCTION
@@ -145,37 +157,49 @@ FUNCTION AddValidationStoreFrontView__m_validationInfo_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_isValid_0(AddValidationStoreFrontView__uget_newStoreFrontInterface((this))) = 0) THEN
-                jdis = jm_append_1__hU((l_stringBuffer), jm_validationInfo_0(AddValidationStoreFrontView__uget_newStoreFrontInterface((this))))
+            IF ((jm_isValid_0(AddValidationStoreFrontView__uget_newStoreFrontInterface((this))) = 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_append_1__hS((l_stringBuffer), jm_validationInfo_0(AddValidationStoreFrontView__uget_newStoreFrontInterface((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (StoreFrontFactory__s_getInstance_1__hS(jm_getName_0(AddValidationStoreFrontView__uget_newStoreFrontInterface((this)))) <> 0) THEN
+            IF ((StoreFrontFactory__s_getInstance_1__hS(jm_getName_0(AddValidationStoreFrontView__uget_newStoreFrontInterface((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_str("Store name already used<br/>"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (jm_isFile_0(AbFile__s_createAbFileFromAbPath_1__hO__xAbPath(AbPath__new_2(jm_getStoreViewsPath_0((this)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)))) <> 0) THEN
+            IF ((jm_isFile_0(AbFile__s_createAbFileFromAbPath_1__hO__xAbPath(AbPath__new_2(jm_getStoreViewsPath_0((this)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_str("Store name clashes with template name<br/>"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             AddValidationStoreFrontView__m_validationInfo_0 = jm_toString_0((l_stringBuffer))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(AddValidationStoreFrontView__uget_logUtil((this)), jr_str("Failed to generate validation error info"), (this), jr_str("validationInfo()"), (l_e))
                 IF (jexc <> 0) THEN
                     AddValidationStoreFrontView__m_validationInfo_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                AddValidationStoreFrontView__m_validationInfo_0 = 0
+                EXIT FUNCTION
             END IF
             AddValidationStoreFrontView__m_validationInfo_0 = jr_str("Error Validating Form")
             EXIT FUNCTION

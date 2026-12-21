@@ -65,7 +65,7 @@ FUNCTION PathParser__s_tokenize_1__pS&& (p_d AS _INTEGER64)
                     l_i = ji((l_i + 1))
                 END IF
                 jfirst_N67749 = 0
-                IF (NOT (l_i < jm_length_0((l_d)))) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_i < jm_length_0((l_d))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_c = jm_charAt_1__hI((l_d), (l_i))
@@ -73,7 +73,7 @@ FUNCTION PathParser__s_tokenize_1__pS&& (p_d AS _INTEGER64)
                 EXIT DO
             END IF
             IF (((((l_c = 32) _ORELSE (l_c = 44)) _ORELSE (l_c = 9)) _ORELSE (l_c = 10)) _ORELSE (l_c = 13)) THEN
-                IF (jm_length_0((l_sb)) > 0) THEN
+                IF ((jm_length_0((l_sb)) > 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_add_1__hS((l_tokens), jm_toString_0((l_sb)))
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -82,9 +82,11 @@ FUNCTION PathParser__s_tokenize_1__pS&& (p_d AS _INTEGER64)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
             ELSEIF ((((((((((l_c = 77) _ORELSE (l_c = 109)) _ORELSE (l_c = 76)) _ORELSE (l_c = 108)) _ORELSE (l_c = 86)) _ORELSE (l_c = 118)) _ORELSE (l_c = 67)) _ORELSE (l_c = 99)) _ORELSE (l_c = 90)) _ORELSE (l_c = 122)) THEN
-                IF (jm_length_0((l_sb)) > 0) THEN
+                IF ((jm_length_0((l_sb)) > 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_add_1__hS((l_tokens), jm_toString_0((l_sb)))
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -93,6 +95,8 @@ FUNCTION PathParser__s_tokenize_1__pS&& (p_d AS _INTEGER64)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 jdis = jm_add_1__hS((l_tokens), jr_strOfChar((l_c)))
                 IF (jexc <> 0) THEN
@@ -109,12 +113,15 @@ FUNCTION PathParser__s_tokenize_1__pS&& (p_d AS _INTEGER64)
             PathParser__s_tokenize_1__pS = 0
             EXIT FUNCTION
         END IF
-        IF (jm_length_0((l_sb)) > 0) THEN
+        IF ((jm_length_0((l_sb)) > 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_add_1__hS((l_tokens), jm_toString_0((l_sb)))
         IF (jexc <> 0) THEN
             PathParser__s_tokenize_1__pS = 0
             EXIT FUNCTION
         END IF
+        ELSEIF (jexc <> 0) THEN
+            PathParser__s_tokenize_1__pS = 0
+            EXIT FUNCTION
         END IF
         l_res = jr_newArray(jm_size_0((l_tokens)))
         IF (jexc <> 0) THEN
@@ -179,7 +186,7 @@ FUNCTION PathParser__s_parsePath_4__pSAAI&& (p_d AS _INTEGER64, p_outX AS _INTEG
         l_startX = 0
         l_startY = 0
         l_idx = 0
-        DO WHILE (l_idx < jr_alen((l_tokens)))
+        DO WHILE ((l_idx < jr_alen((l_tokens))) _ANDALSO (jexc = 0))
             l_tok = jr_aget((l_tokens), jr_postinc(l_idx))
             IF (jexc <> 0) THEN
                 EXIT DO
@@ -320,7 +327,7 @@ FUNCTION PathParser__s_parsePath_4__pSAAI&& (p_d AS _INTEGER64, p_outX AS _INTEG
                     EXIT DO
                 END IF
             END IF
-            DO WHILE ((l_idx < jr_alen((l_tokens))) _ANDALSO (jnot(PathParser__s_isCommand_1__hS(jr_aget((l_tokens), (l_idx)))) <> 0))
+            DO WHILE (((l_idx < jr_alen((l_tokens))) _ANDALSO (jnot(PathParser__s_isCommand_1__hS(jr_aget((l_tokens), (l_idx)))) <> 0)) _ANDALSO (jexc = 0))
                 IF ((((l_cmd = 77) _ORELSE (l_cmd = 109)) _ORELSE (l_cmd = 76)) _ORELSE (l_cmd = 108)) THEN
                     l_x = jm_toFixed_1__hD((l_fixedPoint), Double__s_parseDouble_1__hS(jr_aget((l_tokens), jr_postinc(l_idx))))
                     IF (jexc <> 0) THEN

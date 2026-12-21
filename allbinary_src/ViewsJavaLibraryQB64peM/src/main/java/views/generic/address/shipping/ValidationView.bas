@@ -94,18 +94,23 @@ FUNCTION ValidationView__m_isValid_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_isValid_0((l_streetAddress)) = 0) THEN
+            IF ((jm_isValid_0((l_streetAddress)) = 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_remove_1__hO__xStreetAddress(ValidationView__uget_streetAddressList((this)), (l_streetAddress))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
             ValidationView__m_isValid_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_size_0(ValidationView__uget_streetAddressList((this))) < 1) THEN
+        IF ((jm_size_0(ValidationView__uget_streetAddressList((this))) < 1) _ANDALSO (jexc = 0)) THEN
+            ValidationView__m_isValid_0 = 0
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
             ValidationView__m_isValid_0 = 0
             EXIT FUNCTION
         END IF

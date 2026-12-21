@@ -98,7 +98,7 @@ FUNCTION ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int&& (this AS _
             ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isMutable_0((l_image)) <> 0) THEN
+        IF ((jm_isMutable_0((l_image)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_bitmap = jm_getBitmap_0((l_image))
             IF (jexc <> 0) THEN
                 ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int = 0
@@ -135,6 +135,9 @@ FUNCTION ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int&& (this AS _
                 EXIT FUNCTION
             END IF
             ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int = l_image
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int = 0
             EXIT FUNCTION
         ELSE
             jdis = jthrow(Exception__new_1(jr_str("Not Mutable")))

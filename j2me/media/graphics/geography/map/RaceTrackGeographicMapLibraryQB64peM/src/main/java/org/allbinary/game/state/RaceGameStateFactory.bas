@@ -82,12 +82,15 @@ FUNCTION RaceGameStateFactory__new_0&&
 END FUNCTION
 FUNCTION RaceGameStateFactory__s_getInstance_0&&
     jdis = RaceGameStateFactory__clinit
-        IF (RaceGameStateFactory__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+        IF ((RaceGameStateFactory__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             jdis = RaceGameStateFactory__sset_instance(RaceGameStateFactory__new_0)
             IF (jexc <> 0) THEN
                 RaceGameStateFactory__s_getInstance_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            RaceGameStateFactory__s_getInstance_0 = 0
+            EXIT FUNCTION
         END IF
         RaceGameStateFactory__s_getInstance_0 = RaceGameStateFactory__sget_instance
         EXIT FUNCTION

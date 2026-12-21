@@ -211,7 +211,7 @@ FUNCTION GLUtil__m_makeFloatBuffer_1__pO__xByteBuffer&& (this AS _INTEGER64, p_b
         END IF
         l_unsigned = 0
         l_v = 0
-        DO WHILE (jm_hasRemaining_0((l_byteBuffer)) <> 0)
+        DO WHILE ((jm_hasRemaining_0((l_byteBuffer)) <> 0) _ANDALSO (jexc = 0))
             l_unsigned = ((ji(jm_get_0((l_byteBuffer)))) AND &HFF&&)
             IF (jexc <> 0) THEN
                 EXIT DO
@@ -289,7 +289,7 @@ FUNCTION GLUtil__m_rotateUVs_4__pADDD__xfloatA_float_float_float&& (this AS _INT
                     l_i = ji((l_i + 2))
                 END IF
                 jfirst_N67646 = 0
-                IF (NOT (l_i < jr_alen((l_uvs)))) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_i < jr_alen((l_uvs))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_u = jr_aget((l_uvs), (l_i))

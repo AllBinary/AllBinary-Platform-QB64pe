@@ -98,8 +98,11 @@ FUNCTION FileFactory__m_isFile_1__pS&& (this AS _INTEGER64, p_path AS _INTEGER64
             FileFactory__m_isFile_1__pS = 0
             EXIT FUNCTION
         END IF
-        IF (jm_exists_0((l_file)) <> 0) THEN
+        IF ((jm_exists_0((l_file)) <> 0) _ANDALSO (jexc = 0)) THEN
             FileFactory__m_isFile_1__pS = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            FileFactory__m_isFile_1__pS = 0
             EXIT FUNCTION
         ELSE
             FileFactory__m_isFile_1__pS = 0

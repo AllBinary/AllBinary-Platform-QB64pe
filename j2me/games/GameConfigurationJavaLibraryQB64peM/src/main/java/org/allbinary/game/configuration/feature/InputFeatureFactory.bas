@@ -105,8 +105,11 @@ FUNCTION InputFeatureFactory__m_isSingleKeyProcessing_0&& (this AS _INTEGER64)
             InputFeatureFactory__m_isSingleKeyProcessing_0 = 0
             EXIT FUNCTION
         END IF
-        IF ((jm_isFeature_1__hO((l_features), InputFeatureFactory__uget_SINGLE_KEY_REPEAT_PRESS((this))) <> 0) _ORELSE (jm_isFeature_1__hO((l_features), InputFeatureFactory__uget_SINGLE_KEY_PRESS((this))) <> 0)) THEN
+        IF (((jm_isFeature_1__hO((l_features), InputFeatureFactory__uget_SINGLE_KEY_REPEAT_PRESS((this))) <> 0) _ORELSE (jm_isFeature_1__hO((l_features), InputFeatureFactory__uget_SINGLE_KEY_PRESS((this))) <> 0)) _ANDALSO (jexc = 0)) THEN
             InputFeatureFactory__m_isSingleKeyProcessing_0 = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            InputFeatureFactory__m_isSingleKeyProcessing_0 = 0
             EXIT FUNCTION
         ELSE
             InputFeatureFactory__m_isSingleKeyProcessing_0 = 0

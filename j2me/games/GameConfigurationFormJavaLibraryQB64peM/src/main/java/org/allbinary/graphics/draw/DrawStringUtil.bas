@@ -134,7 +134,7 @@ FUNCTION DrawStringUtil__m_drawCenterStrings_6__pOAIIII__xGraphics_StringA_int_i
     DIM l_y AS _INTEGER64
     DIM l_extraLines AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N69122 AS _INTEGER64
+    DIM jfirst_N69136 AS _INTEGER64
     DIM l_string AS _INTEGER64
     DIM l_width AS _INTEGER64
     DIM l_minTotalLines AS _INTEGER64
@@ -151,13 +151,13 @@ FUNCTION DrawStringUtil__m_drawCenterStrings_6__pOAIIII__xGraphics_StringA_int_i
         l_extraLines = 0
         
             l_index = 0
-            jfirst_N69122 = -1
+            jfirst_N69136 = -1
             DO
-                IF (NOT jfirst_N69122) THEN
+                IF (NOT jfirst_N69136) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N69122 = 0
-                IF (NOT (l_index < jr_alen((l_stringArray)))) THEN
+                jfirst_N69136 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_stringArray))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_string = jr_aget((l_stringArray), (l_index))
@@ -172,6 +172,9 @@ FUNCTION DrawStringUtil__m_drawCenterStrings_6__pOAIIII__xGraphics_StringA_int_i
                 l_minTotalLines = 1
                 IF (l_width > l_maxWidth) THEN
                     l_minTotalLines = ji(((jidiv((l_width), (l_maxWidth))) + 1))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
                 END IF
                 l_linePortion = jidiv(jm_length_0((l_string)), (l_minTotalLines))
                 IF (jexc <> 0) THEN
@@ -188,7 +191,7 @@ FUNCTION DrawStringUtil__m_drawCenterStrings_6__pOAIIII__xGraphics_StringA_int_i
                         l_currentLength = ji((l_size - l_offset))
                     END IF
                     IF (ji((l_offset + l_currentLength)) <> l_size) THEN
-                        DO WHILE ((l_currentLength > 0) _ANDALSO (jm_charAt_1__hI(jr_aget((l_stringArray), (l_index)), ji((l_offset + l_currentLength))) <> 32))
+                        DO WHILE (((l_currentLength > 0) _ANDALSO (jm_charAt_1__hI(jr_aget((l_stringArray), (l_index)), ji((l_offset + l_currentLength))) <> 32)) _ANDALSO (jexc = 0))
                             l_currentLength = ji((l_currentLength - 1))
                         LOOP
                         IF (jexc <> 0) THEN

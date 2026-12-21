@@ -83,7 +83,7 @@ FUNCTION ImageRotationUtil__m_rotateImage_3__pOOI__xImage_Image_int&& (this AS _
     l_originalImage = p_originalImage
     l_image = p_image
     l_totalAngle = p_totalAngle
-        IF (jm_isMutable_0((l_image)) <> 0) THEN
+        IF ((jm_isMutable_0((l_image)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_htmlImage = l_image
             l_canvasImage = jm_getImage_0((l_htmlImage))
             IF (jexc <> 0) THEN
@@ -112,6 +112,9 @@ FUNCTION ImageRotationUtil__m_rotateImage_3__pOOI__xImage_Image_int&& (this AS _
             END IF
             ImageRotationUtil__m_rotateImage_3__pOOI__xImage_Image_int = l_image2
             EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            ImageRotationUtil__m_rotateImage_3__pOOI__xImage_Image_int = 0
+            EXIT FUNCTION
         ELSE
             ImageRotationUtil__m_rotateImage_3__pOOI__xImage_Image_int = 0
             EXIT FUNCTION
@@ -128,7 +131,7 @@ FUNCTION ImageRotationUtil__m_rotateImageCanvasSurfaceClear_4__pOOOI__xImage_Ima
     l_image = p_image
     l_canvasSurface = p_canvasSurface
     l_totalAngle = p_totalAngle
-        IF (jm_isMutable_0((l_image)) <> 0) THEN
+        IF ((jm_isMutable_0((l_image)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_translate_2__hII((l_canvasSurface), jidiv(ji((0 - jm_getWidth_0((l_originalImage)))), 2), jidiv(ji((0 - jm_getHeight_0((l_originalImage)))), 2))
             IF (jexc <> 0) THEN
                 ImageRotationUtil__m_rotateImageCanvasSurfaceClear_4__pOOOI__xImage_Image_CanvasSurface_int = 0
@@ -146,6 +149,9 @@ FUNCTION ImageRotationUtil__m_rotateImageCanvasSurfaceClear_4__pOOOI__xImage_Ima
             END IF
             ImageRotationUtil__m_rotateImageCanvasSurfaceClear_4__pOOOI__xImage_Image_CanvasSurface_int = jm_rotateImageCanvasSurface_4__hOOOI__xImage_Image_CanvasSurface_int((this), (l_originalImage), (l_image), (l_canvasSurface), (l_totalAngle))
             EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            ImageRotationUtil__m_rotateImageCanvasSurfaceClear_4__pOOOI__xImage_Image_CanvasSurface_int = 0
+            EXIT FUNCTION
         ELSE
             ImageRotationUtil__m_rotateImageCanvasSurfaceClear_4__pOOOI__xImage_Image_CanvasSurface_int = 0
             EXIT FUNCTION
@@ -162,13 +168,16 @@ FUNCTION ImageRotationUtil__m_rotateImageCanvasSurface_4__pOOOI__xImage_Image_Ca
     l_image = p_image
     l_canvasSurface = p_canvasSurface
     l_totalAngle = p_totalAngle
-        IF (jm_isMutable_0((l_image)) <> 0) THEN
+        IF ((jm_isMutable_0((l_image)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_rotate_1__hD((l_canvasSurface), jd2f(Math__s_toRadians_1(jl2d((l_totalAngle)))))
             IF (jexc <> 0) THEN
                 ImageRotationUtil__m_rotateImageCanvasSurface_4__pOOOI__xImage_Image_CanvasSurface_int = 0
                 EXIT FUNCTION
             END IF
             ImageRotationUtil__m_rotateImageCanvasSurface_4__pOOOI__xImage_Image_CanvasSurface_int = l_image
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            ImageRotationUtil__m_rotateImageCanvasSurface_4__pOOOI__xImage_Image_CanvasSurface_int = 0
             EXIT FUNCTION
         ELSE
             ImageRotationUtil__m_rotateImageCanvasSurface_4__pOOOI__xImage_Image_CanvasSurface_int = 0
@@ -187,13 +196,16 @@ FUNCTION ImageRotationUtil__m_drawImage_3__pOOO__xImage_Image_CanvasSurface&& (t
     l_image = p_image
     l_canvasSurface = p_canvasSurface
         l_originalPlayNImage = 0
-        IF (jm_isMutable_0((l_originalImage)) <> 0) THEN
+        IF ((jm_isMutable_0((l_originalImage)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_originalHTMLImage = l_originalImage
             l_originalPlayNImage = jm_getImage_0((l_originalHTMLImage))
             IF (jexc <> 0) THEN
                 ImageRotationUtil__m_drawImage_3__pOOO__xImage_Image_CanvasSurface = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ImageRotationUtil__m_drawImage_3__pOOO__xImage_Image_CanvasSurface = 0
+            EXIT FUNCTION
         ELSE
             l_originalHTMLImage = l_originalImage
             l_originalPlayNImage = jm_getImage_0((l_originalHTMLImage))

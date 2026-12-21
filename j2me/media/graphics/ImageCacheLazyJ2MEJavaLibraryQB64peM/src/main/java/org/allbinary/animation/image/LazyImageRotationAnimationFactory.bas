@@ -56,12 +56,15 @@ FUNCTION LazyImageRotationAnimationFactory__init_3&& (this AS _INTEGER64, p_layo
             LazyImageRotationAnimationFactory__init_3 = 0
             EXIT FUNCTION
         END IF
-        IF (jgetf_animationBehaviorFactory(LazyImageRotationAnimationFactory__uget_animationInterfaceFactoryInterface((this))) = AnimationBehaviorFactory__s_getInstance_0) THEN
+        IF ((jgetf_animationBehaviorFactory(LazyImageRotationAnimationFactory__uget_animationInterfaceFactoryInterface((this))) = AnimationBehaviorFactory__s_getInstance_0) _ANDALSO (jexc = 0)) THEN
             jdis = ForcedLogUtil__s_log_2__hSO(jr_str("Using default AnimationBehaviorFactory with IndexedAnimationFactory"), (this))
             IF (jexc <> 0) THEN
                 LazyImageRotationAnimationFactory__init_3 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            LazyImageRotationAnimationFactory__init_3 = 0
+            EXIT FUNCTION
         END IF
     LazyImageRotationAnimationFactory__init_3 = 0
     EXIT FUNCTION
@@ -81,13 +84,16 @@ END FUNCTION
 FUNCTION LazyImageRotationAnimationFactory__m_getInstance_1__pI&& (this AS _INTEGER64, p_instanceId AS _INTEGER64)
     DIM l_instanceId AS _INTEGER64
     l_instanceId = p_instanceId
-        IF (jm_isReady_0(jm_getImage_0(LazyImageRotationAnimationFactory__uget_animationInterfaceFactoryInterface((this)))) <> 0) THEN
+        IF ((jm_isReady_0(jm_getImage_0(LazyImageRotationAnimationFactory__uget_animationInterfaceFactoryInterface((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setInitialScale_1__hO(LazyImageRotationAnimationFactory__uget_animationInterfaceFactoryInterface((this)), LazyImageRotationAnimationFactory__uget_scaleProperties((this)))
             IF (jexc <> 0) THEN
                 LazyImageRotationAnimationFactory__m_getInstance_1__pI = 0
                 EXIT FUNCTION
             END IF
             LazyImageRotationAnimationFactory__m_getInstance_1__pI = jm_getInstance_1__hI(LazyImageRotationAnimationFactory__uget_animationInterfaceFactoryInterface((this)), (l_instanceId))
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            LazyImageRotationAnimationFactory__m_getInstance_1__pI = 0
             EXIT FUNCTION
         ELSE
             LazyImageRotationAnimationFactory__m_getInstance_1__pI = LazyImageRotationAnimation__new_5(LazyImageRotationAnimationFactory__uget_layoutIndex((this)), (l_instanceId), LazyImageRotationAnimationFactory__uget_scaleProperties((this)), LazyImageRotationAnimationFactory__uget_animationInterfaceFactoryInterface((this)), jm_getOrCreateInstance_0(jgetf_animationBehaviorFactory(LazyImageRotationAnimationFactory__uget_animationInterfaceFactoryInterface((this)))))

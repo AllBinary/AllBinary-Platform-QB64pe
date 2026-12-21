@@ -82,12 +82,15 @@ FUNCTION AlwaysActionScriptConditionJPanel__new_1&& (p_alwaysActionScriptConditi
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AlwaysActionScriptConditionJPanel__m_set_0&& (this AS _INTEGER64)
-        IF (jm_isIsOn_0(AlwaysActionScriptConditionJPanel__uget_alwaysActionScriptConditionInterface((this))) <> 0) THEN
+        IF ((jm_isIsOn_0(AlwaysActionScriptConditionJPanel__uget_alwaysActionScriptConditionInterface((this))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setSelectedIndex_1__hI(AlwaysActionScriptConditionJPanel__uget_alwaysJComboBox((this)), 0)
             IF (jexc <> 0) THEN
                 AlwaysActionScriptConditionJPanel__m_set_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            AlwaysActionScriptConditionJPanel__m_set_0 = 0
+            EXIT FUNCTION
         ELSE
             jdis = jm_setSelectedIndex_1__hI(AlwaysActionScriptConditionJPanel__uget_alwaysJComboBox((this)), 1)
             IF (jexc <> 0) THEN
@@ -104,12 +107,15 @@ FUNCTION AlwaysActionScriptConditionJPanel__m_set_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AlwaysActionScriptConditionJPanel__m_update_0&& (this AS _INTEGER64)
-        IF (jm_getSelectedIndex_0(AlwaysActionScriptConditionJPanel__uget_alwaysJComboBox((this))) = 0) THEN
+        IF ((jm_getSelectedIndex_0(AlwaysActionScriptConditionJPanel__uget_alwaysJComboBox((this))) = 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setIsOn_1__hZ(AlwaysActionScriptConditionJPanel__uget_alwaysActionScriptConditionInterface((this)), 1)
             IF (jexc <> 0) THEN
                 AlwaysActionScriptConditionJPanel__m_update_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            AlwaysActionScriptConditionJPanel__m_update_0 = 0
+            EXIT FUNCTION
         ELSE
             jdis = jm_setIsOn_1__hZ(AlwaysActionScriptConditionJPanel__uget_alwaysActionScriptConditionInterface((this)), 0)
             IF (jexc <> 0) THEN

@@ -129,7 +129,7 @@ FUNCTION GameInputMappingCanvas__init_4&& (this AS _INTEGER64, p_abeClientInform
             GameInputMappingCanvas__init_4 = 0
             EXIT FUNCTION
         END IF
-        jdis = GameInputMappingCanvas__uset_colorFillPaintable((this), jm_getInstance_2__hUZ(ColorFillPaintableFactory__s_getInstance_0, jm_getBackgroundBasicColor_0((l_allBinaryGameLayerManager)), 0))
+        jdis = GameInputMappingCanvas__uset_colorFillPaintable((this), jm_getInstance_2__hUZ__xBasicColor_boolean(ColorFillPaintableFactory__s_getInstance_0, jm_getBackgroundBasicColor_0((l_allBinaryGameLayerManager)), 0))
         IF (jexc <> 0) THEN
             GameInputMappingCanvas__init_4 = 0
             EXIT FUNCTION
@@ -443,12 +443,15 @@ FUNCTION GameInputMappingCanvas__m_gameActionCrud_2__pOO__xGameKey_Input&& (this
                     EXIT FUNCTION
                 END IF
             END IF
-        ELSEIF (jm_isDelete_1__hO__xInput(GameInputMappingCanvas__uget_inputMapping((this)), (l_input)) <> 0) THEN
+        ELSEIF ((jm_isDelete_1__hO__xInput(GameInputMappingCanvas__uget_inputMapping((this)), (l_input)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_deleteCurrentMapping_0((this))
             IF (jexc <> 0) THEN
                 GameInputMappingCanvas__m_gameActionCrud_2__pOO__xGameKey_Input = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            GameInputMappingCanvas__m_gameActionCrud_2__pOO__xGameKey_Input = 0
+            EXIT FUNCTION
         ELSE
             jdis = jm_setSelectedAction_1__hO__xGameKey((this), (l_gameKey))
             IF (jexc <> 0) THEN
@@ -478,7 +481,7 @@ FUNCTION GameInputMappingCanvas__m_addNewMapping_2__pOO__xGameKey_Input&& (this 
             GameInputMappingCanvas__m_addNewMapping_2__pOO__xGameKey_Input = 0
             EXIT FUNCTION
         END IF
-        IF ((jnot((l_isInputAlreadyMapped)) <> 0) _ANDALSO (jnot(jm_isSystemInput_1__hO__xInput(GameInputMappingCanvas__uget_inputMapping((this)), (l_input))) <> 0)) THEN
+        IF (((jnot((l_isInputAlreadyMapped)) <> 0) _ANDALSO (jnot(jm_isSystemInput_1__hO__xInput(GameInputMappingCanvas__uget_inputMapping((this)), (l_input))) <> 0)) _ANDALSO (jexc = 0)) THEN
             l_stringBuffer = StringMaker__new_0
             IF (jexc <> 0) THEN
                 GameInputMappingCanvas__m_addNewMapping_2__pOO__xGameKey_Input = 0
@@ -520,6 +523,9 @@ FUNCTION GameInputMappingCanvas__m_addNewMapping_2__pOO__xGameKey_Input&& (this 
                 GameInputMappingCanvas__m_addNewMapping_2__pOO__xGameKey_Input = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            GameInputMappingCanvas__m_addNewMapping_2__pOO__xGameKey_Input = 0
+            EXIT FUNCTION
         ELSE
             jdis = jm_putF_3__hSOS(GameInputMappingCanvas__uget_logUtil((this)), jr_str("Unable to add Mapping since one already exists or is MENU, HOME, or BACK key and setting selected action to what it is already mapped to"), (this), (l_METHOD_NAME))
             IF (jexc <> 0) THEN
@@ -545,7 +551,7 @@ FUNCTION GameInputMappingCanvas__m_deleteCurrentMapping_0&& (this AS _INTEGER64)
             GameInputMappingCanvas__m_deleteCurrentMapping_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_size_0((l_list)) > 1) THEN
+        IF ((jm_size_0((l_list)) > 1) _ANDALSO (jexc = 0)) THEN
             l_stringBuffer = StringMaker__new_0
             IF (jexc <> 0) THEN
                 GameInputMappingCanvas__m_deleteCurrentMapping_0 = 0
@@ -592,6 +598,9 @@ FUNCTION GameInputMappingCanvas__m_deleteCurrentMapping_0&& (this AS _INTEGER64)
                 GameInputMappingCanvas__m_deleteCurrentMapping_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            GameInputMappingCanvas__m_deleteCurrentMapping_0 = 0
+            EXIT FUNCTION
         ELSE
             jdis = jm_putF_3__hSOS(GameInputMappingCanvas__uget_logUtil((this)), jr_str("Can't Remove Last Key Mapping"), (this), (l_METHOD_NAME))
             IF (jexc <> 0) THEN

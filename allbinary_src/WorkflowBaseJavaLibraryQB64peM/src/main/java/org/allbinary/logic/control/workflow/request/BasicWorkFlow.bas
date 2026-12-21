@@ -107,7 +107,7 @@ FUNCTION BasicWorkFlow__init_2&& (this AS _INTEGER64, p_hashMap AS _INTEGER64, p
             BasicWorkFlow__init_2 = 0
             EXIT FUNCTION
         END IF
-        l_requestHashMap = jm_toHashMap_0(RequestParams__new_1((l_pageContext)))
+        l_requestHashMap = jm_toHashMap_0(RequestParams__new_b_1((l_pageContext)))
         IF (jexc <> 0) THEN
             BasicWorkFlow__init_2 = 0
             EXIT FUNCTION
@@ -295,7 +295,7 @@ FUNCTION BasicWorkFlow__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_do
     DIM l_nameArray AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N76093 AS _INTEGER64
+    DIM jfirst_N76243 AS _INTEGER64
     DIM l_name AS _INTEGER64
     DIM l_value AS _INTEGER64
     DIM l_e AS _INTEGER64
@@ -318,14 +318,17 @@ FUNCTION BasicWorkFlow__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_do
                 EXIT DO
             END IF
             l_size = jr_alen((l_nameArray))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             
                 l_index = 0
-                jfirst_N76093 = -1
+                jfirst_N76243 = -1
                 DO
-                    IF (NOT jfirst_N76093) THEN
+                    IF (NOT jfirst_N76243) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N76093 = 0
+                    jfirst_N76243 = 0
                     IF (NOT (l_index < l_size)) THEN
                         EXIT DO
                     END IF
@@ -337,7 +340,7 @@ FUNCTION BasicWorkFlow__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_do
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), (l_name), (l_value)))
+                jdis = jm_appendChild_1__hU__xNode((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), (l_name), (l_value)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -352,12 +355,15 @@ FUNCTION BasicWorkFlow__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_do
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(BasicWorkFlow__uget_logUtil((this)), jgetf_EXCEPTION(BasicWorkFlow__uget_commonStrings((this))), (this), jr_str("toXmlNode()"), (l_e))
                 IF (jexc <> 0) THEN
                     BasicWorkFlow__m_toXmlNode_1__pO__xDocument = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                BasicWorkFlow__m_toXmlNode_1__pO__xDocument = 0
+                EXIT FUNCTION
             END IF
             BasicWorkFlow__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
@@ -379,12 +385,15 @@ FUNCTION BasicWorkFlow__m_toXmlDoc_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(BasicWorkFlow__uget_logUtil((this)), jgetf_EXCEPTION(BasicWorkFlow__uget_commonStrings((this))), (this), jr_str("toXmlDoc()"), (l_e))
                 IF (jexc <> 0) THEN
                     BasicWorkFlow__m_toXmlDoc_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                BasicWorkFlow__m_toXmlDoc_0 = 0
+                EXIT FUNCTION
             END IF
             BasicWorkFlow__m_toXmlDoc_0 = 0
             EXIT FUNCTION
@@ -411,12 +420,15 @@ FUNCTION BasicWorkFlow__m_isValid_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(BasicWorkFlow__uget_logUtil((this)), jr_str("Failed to validate"), (this), jgetf_IS_VALID(BasicWorkFlow__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     BasicWorkFlow__m_isValid_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                BasicWorkFlow__m_isValid_0 = 0
+                EXIT FUNCTION
             END IF
             BasicWorkFlow__m_isValid_0 = 0
             EXIT FUNCTION
@@ -443,18 +455,24 @@ FUNCTION BasicWorkFlow__m_validationInfo_0&& (this AS _INTEGER64)
             END IF
             END IF
             BasicWorkFlow__m_validationInfo_0 = jm_toString_0((l_stringBuffer))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(BasicWorkFlow__uget_logUtil((this)), jr_str("Failed to generate validation error info"), (this), jr_str("validationInfo()"), (l_e))
                 IF (jexc <> 0) THEN
                     BasicWorkFlow__m_validationInfo_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                BasicWorkFlow__m_validationInfo_0 = 0
+                EXIT FUNCTION
             END IF
             BasicWorkFlow__m_validationInfo_0 = jr_str("Error Getting Validation Info")
             EXIT FUNCTION

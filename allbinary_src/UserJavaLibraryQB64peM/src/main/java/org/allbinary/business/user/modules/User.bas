@@ -77,7 +77,7 @@ FUNCTION User__init_1&& (this AS _INTEGER64, p_request AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = User__initFields((this))
-        jdis = jm_getFormData_1__hU((this), jm_toHashMap_0(RequestParams__new_1((l_request))))
+        jdis = jm_getFormData_1__hU__xHashMap((this), jm_toHashMap_0(RequestParams__new_1((l_request))))
         IF (jexc <> 0) THEN
             User__init_1 = 0
             EXIT FUNCTION
@@ -164,7 +164,7 @@ FUNCTION User__m_getFormData_1__pO__xHashMap&& (this AS _INTEGER64, p_userHashMa
             User__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-        IF ((jm_isEmpty_1__hS((l_stringValidationUtil), User__uget_userName((this))) <> 0) _ANDALSO (jm_isEmpty_1__hS((l_stringValidationUtil), (l_passwordString)) <> 0)) THEN
+        IF (((jm_isEmpty_1__hS((l_stringValidationUtil), User__uget_userName((this))) <> 0) _ANDALSO (jm_isEmpty_1__hS((l_stringValidationUtil), (l_passwordString)) <> 0)) _ANDALSO (jexc = 0)) THEN
             jdis = User__uset_userName((this), jm_getNonNull_1__hO__xString((l_stringUtil), jm_get_1__hS((l_userHashMap), WeblisketSessionData__sget_REMOVABLEUSERNAME)))
             IF (jexc <> 0) THEN
                 User__m_getFormData_1__pO__xHashMap = 0
@@ -175,6 +175,9 @@ FUNCTION User__m_getFormData_1__pO__xHashMap&& (this AS _INTEGER64, p_userHashMa
                 User__m_getFormData_1__pO__xHashMap = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            User__m_getFormData_1__pO__xHashMap = 0
+            EXIT FUNCTION
         END IF
         l_encryption = jm_getNonNull_1__hO__xString((l_stringUtil), jm_get_1__hS((l_userHashMap), jgetf_ENCRYPTION(EntryData__s_getInstance_0)))
         IF (jexc <> 0) THEN
@@ -276,12 +279,15 @@ FUNCTION User__m_getFormData_1__pO__xHashMap&& (this AS _INTEGER64, p_userHashMa
             User__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-        IF ((jnot(jm_isEmpty_1__hS((l_stringValidationUtil), User__uget_permissions((this)))) <> 0) _ANDALSO (jm_compareTo_1__hS(User__uget_permissions((this)), jgetf_NAME(StoreFrontData__s_getInstance_0)) = 0)) THEN
+        IF (((jnot(jm_isEmpty_1__hS((l_stringValidationUtil), User__uget_permissions((this)))) <> 0) _ANDALSO (jm_compareTo_1__hS(User__uget_permissions((this)), jgetf_NAME(StoreFrontData__s_getInstance_0)) = 0)) _ANDALSO (jexc = 0)) THEN
             jdis = User__uset_permissions((this), jm_getNonNull_1__hO__xString((l_stringUtil), jm_get_1__hS((l_userHashMap), jgetf_NAME(StoreFrontData__s_getInstance_0))))
         IF (jexc <> 0) THEN
             User__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
+        ELSEIF (jexc <> 0) THEN
+            User__m_getFormData_1__pO__xHashMap = 0
+            EXIT FUNCTION
         ELSEIF (User__uget_permissions((this)) = 0) THEN
             jdis = User__uset_permissions((this), jr_str("No Permissions"))
         END IF
@@ -300,24 +306,34 @@ FUNCTION User__m_isValid_0&& (this AS _INTEGER64)
     DIM l_commonStrings AS _INTEGER64
         DO
             l_valid = 1
-            IF (jnot(jm_booleanValue_0(jm_isValid_1__hS(UserName__s_getInstance_0, User__uget_userName((this))))) <> 0) THEN
+            IF ((jnot(jm_booleanValue_0(jm_isValid_1__hS(UserName__s_getInstance_0, User__uget_userName((this))))) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_valid = 0
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (jnot(jm_booleanValue_0(jm_isValid_0(User__uget_password((this))))) <> 0) THEN
+            IF ((jnot(jm_booleanValue_0(jm_isValid_0(User__uget_password((this))))) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_valid = 0
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_stringValidationUtil = StringValidationUtil__s_getInstance_0
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), User__uget_firstName((this)), 1, UserData__sget_MAXLEN)) <> 0) THEN
+            IF ((jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), User__uget_firstName((this)), 1, UserData__sget_MAXLEN)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_valid = 0
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), User__uget_lastName((this)), 1, UserData__sget_MAXLEN)) <> 0) THEN
+            IF ((jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), User__uget_lastName((this)), 1, UserData__sget_MAXLEN)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_valid = 0
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF ((jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), User__uget_mainEmail((this)), 1, UserData__sget_MAXLEN)) <> 0) _ORELSE (jm_indexOf_1__hS(User__uget_mainEmail((this)), jr_str("@")) = (-1))) THEN
+            IF (((jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), User__uget_mainEmail((this)), 1, UserData__sget_MAXLEN)) <> 0) _ORELSE (jm_indexOf_1__hS(User__uget_mainEmail((this)), jr_str("@")) = (-1))) _ANDALSO (jexc = 0)) THEN
                 l_valid = 0
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             User__m_isValid_0 = l_valid
             EXIT FUNCTION
@@ -326,7 +342,7 @@ FUNCTION User__m_isValid_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VALIDATIONERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VALIDATIONERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_commonStrings = CommonStrings__s_getInstance_0
                 IF (jexc <> 0) THEN
                     User__m_isValid_0 = 0
@@ -337,6 +353,9 @@ FUNCTION User__m_isValid_0&& (this AS _INTEGER64)
                     User__m_isValid_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                User__m_isValid_0 = 0
+                EXIT FUNCTION
             END IF
             User__m_isValid_0 = 0
             EXIT FUNCTION
@@ -369,37 +388,49 @@ FUNCTION User__m_validationInfo_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), User__uget_firstName((this)), 1, UserData__sget_MAXLEN)) <> 0) THEN
+            IF ((jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), User__uget_firstName((this)), 1, UserData__sget_MAXLEN)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_str("Please enter a valid First Name.<br />"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), User__uget_lastName((this)), 1, UserData__sget_MAXLEN)) <> 0) THEN
+            IF ((jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), User__uget_lastName((this)), 1, UserData__sget_MAXLEN)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_str("Please enter a valid Last Name.<br />"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF ((jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), User__uget_mainEmail((this)), 1, UserData__sget_MAXLEN)) <> 0) _ORELSE (jm_indexOf_1__hS(User__uget_mainEmail((this)), jr_str("@")) = (-1))) THEN
+            IF (((jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), User__uget_mainEmail((this)), 1, UserData__sget_MAXLEN)) <> 0) _ORELSE (jm_indexOf_1__hS(User__uget_mainEmail((this)), jr_str("@")) = (-1))) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_str("Please enter a valid email address.<br />"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             User__m_validationInfo_0 = jm_toString_0((l_stringBuffer))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(User__uget_logUtil((this)), jr_str("Failed to generate validation error info"), (this), jr_str("validationInfo()"), (l_e))
                 IF (jexc <> 0) THEN
                     User__m_validationInfo_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                User__m_validationInfo_0 = 0
+                EXIT FUNCTION
             END IF
             User__m_validationInfo_0 = jr_str("Error Validating Form")
             EXIT FUNCTION
@@ -823,7 +854,7 @@ FUNCTION User__m_toVector_0&& (this AS _INTEGER64)
             User__m_toVector_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addAllList_1__hU((l_values), jm_toVector_1__hS(User__uget_password((this)), User__uget_secret((this))))
+        jdis = jm_addAllList_1__hU__xBasicArrayList((l_values), jm_toVector_1__hS(User__uget_password((this)), User__uget_secret((this))))
         IF (jexc <> 0) THEN
             User__m_toVector_0 = 0
             EXIT FUNCTION
@@ -948,12 +979,15 @@ FUNCTION User__m_toHashMap_0&& (this AS _INTEGER64)
             User__m_toHashMap_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_getRole_0((this)) <> 0) THEN
+        IF ((jm_getRole_0((this)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_put_2__hSS((l_values), jm_toString_0(UserRoleData__sget_NAME), jm_toString_0(jm_getRole_0((this))))
             IF (jexc <> 0) THEN
                 User__m_toHashMap_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            User__m_toHashMap_0 = 0
+            EXIT FUNCTION
         END IF
         l_userConfigurationDomDocumentMapping = UserConfigurationDomDocumentMapping__new_1(jm_getUserConfigurationInterface_0((this)))
         IF (jexc <> 0) THEN
@@ -970,7 +1004,7 @@ FUNCTION User__m_toHashMap_0&& (this AS _INTEGER64)
             User__m_toHashMap_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_putAll_1__hU((l_values), jm_toHashMap_1__hS(User__uget_password((this)), User__uget_secret((this))))
+        jdis = jm_putAll_1__hU__xHashMap((l_values), jm_toHashMap_1__hS(User__uget_password((this)), User__uget_secret((this))))
         IF (jexc <> 0) THEN
             User__m_toHashMap_0 = 0
             EXIT FUNCTION
@@ -1019,7 +1053,7 @@ FUNCTION User__m_validateSession_1__pO__xWeblisketSessionInterface&& (this AS _I
             User__m_validateSession_1__pO__xWeblisketSessionInterface = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setUserName_1__hO((l_weblisketSession), jm_getUserName_0((this)))
+        jdis = jm_setUserName_1__hS((l_weblisketSession), jm_getUserName_0((this)))
         IF (jexc <> 0) THEN
             User__m_validateSession_1__pO__xWeblisketSessionInterface = 0
             EXIT FUNCTION

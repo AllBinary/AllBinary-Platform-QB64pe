@@ -92,19 +92,25 @@ FUNCTION TransformInfoObjectConfigAndManipulatorFactory__m_getInstance_3__pOOO__
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            TransformInfoObjectConfigAndManipulatorFactory__m_getInstance_3__pOOO__xAbeClientInformationInterface_TransformInfoInterface_AbPath = jm_getInstance_3__hOOU((this), (l_abeClientInformation), (l_transformInfoInterface), DomDocumentHelper__s_create_1__hS((l_data)))
+            TransformInfoObjectConfigAndManipulatorFactory__m_getInstance_3__pOOO__xAbeClientInformationInterface_TransformInfoInterface_AbPath = jm_getInstance_3__hOOU__xAbeClientInformationInterface_TransformInfoInterface_Document((this), (l_abeClientInformation), (l_transformInfoInterface), DomDocumentHelper__s_create_1__hS((l_data)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(TransformInfoObjectConfigAndManipulatorFactory__uget_logUtil((this)), jr_str("Could Not Load Object Config"), TransformInfoObjectConfigAndManipulatorFactory__s_getInstance_0, jgetf_GET_INSTANCE(TransformInfoObjectConfigAndManipulatorFactory__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     TransformInfoObjectConfigAndManipulatorFactory__m_getInstance_3__pOOO__xAbeClientInformationInterface_TransformInfoInterface_AbPath = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                TransformInfoObjectConfigAndManipulatorFactory__m_getInstance_3__pOOO__xAbeClientInformationInterface_TransformInfoInterface_AbPath = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
@@ -132,11 +138,19 @@ FUNCTION TransformInfoObjectConfigAndManipulatorFactory__m_getInstance_2__pOO__x
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF ((l_transformInfoInterface <> 0) _ANDALSO (jnot(jm_isEmpty_1__hS((l_stringValidationUtil), jm_getStoreName_0((l_transformInfoInterface)))) <> 0)) THEN
+            IF (((l_transformInfoInterface <> 0) _ANDALSO (jnot(jm_isEmpty_1__hS((l_stringValidationUtil), jm_getStoreName_0((l_transformInfoInterface)))) <> 0)) _ANDALSO (jexc = 0)) THEN
                 TransformInfoObjectConfigAndManipulatorFactory__m_getInstance_2__pOO__xAbeClientInformationInterface_TransformInfoInterface = GenericStoreTransformInfoObjectConfig__new_2((l_abeClientInformation), (l_transformInfoInterface))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 TransformInfoObjectConfigAndManipulatorFactory__m_getInstance_2__pOO__xAbeClientInformationInterface_TransformInfoInterface = TransformInfoObjectConfig__new_1((l_transformInfoInterface))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
                 EXIT FUNCTION
             END IF
             EXIT DO
@@ -152,12 +166,15 @@ FUNCTION TransformInfoObjectConfigAndManipulatorFactory__m_getInstance_2__pOO__x
                     EXIT FUNCTION
                 END IF
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(TransformInfoObjectConfigAndManipulatorFactory__uget_logUtil((this)), jgetf_EXCEPTION(TransformInfoObjectConfigAndManipulatorFactory__uget_commonStrings((this))), TransformInfoObjectConfigAndManipulatorFactory__s_getInstance_0, jgetf_GET_INSTANCE(TransformInfoObjectConfigAndManipulatorFactory__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     TransformInfoObjectConfigAndManipulatorFactory__m_getInstance_2__pOO__xAbeClientInformationInterface_TransformInfoInterface = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                TransformInfoObjectConfigAndManipulatorFactory__m_getInstance_2__pOO__xAbeClientInformationInterface_TransformInfoInterface = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
@@ -187,11 +204,19 @@ FUNCTION TransformInfoObjectConfigAndManipulatorFactory__m_getInstance_3__pOOO__
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF ((l_transformInfoInterface <> 0) _ANDALSO (jnot(jm_isEmpty_1__hS((l_stringValidationUtil), jm_getStoreName_0((l_transformInfoInterface)))) <> 0)) THEN
+            IF (((l_transformInfoInterface <> 0) _ANDALSO (jnot(jm_isEmpty_1__hS((l_stringValidationUtil), jm_getStoreName_0((l_transformInfoInterface)))) <> 0)) _ANDALSO (jexc = 0)) THEN
                 TransformInfoObjectConfigAndManipulatorFactory__m_getInstance_3__pOOO__xAbeClientInformationInterface_TransformInfoInterface_Document = GenericStoreTransformInfoObjectConfig__new_3((l_abeClientInformation), (l_transformInfoInterface), (l_document))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 TransformInfoObjectConfigAndManipulatorFactory__m_getInstance_3__pOOO__xAbeClientInformationInterface_TransformInfoInterface_Document = TransformInfoObjectConfig__new_2((l_transformInfoInterface), (l_document))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
                 EXIT FUNCTION
             END IF
             EXIT DO
@@ -207,12 +232,15 @@ FUNCTION TransformInfoObjectConfigAndManipulatorFactory__m_getInstance_3__pOOO__
                     EXIT FUNCTION
                 END IF
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(TransformInfoObjectConfigAndManipulatorFactory__uget_logUtil((this)), jgetf_EXCEPTION(TransformInfoObjectConfigAndManipulatorFactory__uget_commonStrings((this))), TransformInfoObjectConfigAndManipulatorFactory__s_getInstance_0, jr_str("getInstance(document)"), (l_e))
                 IF (jexc <> 0) THEN
                     TransformInfoObjectConfigAndManipulatorFactory__m_getInstance_3__pOOO__xAbeClientInformationInterface_TransformInfoInterface_Document = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                TransformInfoObjectConfigAndManipulatorFactory__m_getInstance_3__pOOO__xAbeClientInformationInterface_TransformInfoInterface_Document = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN

@@ -92,7 +92,7 @@ FUNCTION EditThemeValidationView__m_isValid_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_isValid = jm_isValid_0(EditThemeValidationView__uget_validationInterface((this)))
+            jdis = jasg(l_isValid, jm_isValid_0(EditThemeValidationView__uget_validationInterface((this))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -101,7 +101,7 @@ FUNCTION EditThemeValidationView__m_isValid_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hU((l_document), jm_toXmlNode_1__hO__xDocument((l_domNodeInterface), (l_document)))
+            jdis = jm_appendChild_1__hU__xNode((l_document), jm_toXmlNode_1__hO__xDocument((l_domNodeInterface), (l_document)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -109,11 +109,13 @@ FUNCTION EditThemeValidationView__m_isValid_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(EditThemeValidationView__uget_logUtil((this)), jr_concat(jr_str("Setting Data: "), (l_documentString)), (this), jgetf_CONSTRUCTOR(EditThemeValidationView__uget_commonStrings((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             jdis = jm_setData_1__hS(jm_getTransformInfoInterface_0((this)), (l_documentString))
             IF (jexc <> 0) THEN
@@ -126,12 +128,15 @@ FUNCTION EditThemeValidationView__m_isValid_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(EditThemeValidationView__uget_logUtil((this)), jr_str("Failed to validate"), (this), jgetf_IS_VALID(EditThemeValidationView__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     EditThemeValidationView__m_isValid_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EditThemeValidationView__m_isValid_0 = 0
+                EXIT FUNCTION
             END IF
             EditThemeValidationView__m_isValid_0 = 0
             EXIT FUNCTION
@@ -151,23 +156,29 @@ FUNCTION EditThemeValidationView__m_validationInfo_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_append_1__hU((l_stringBuffer), jm_validationInfo_0(EditThemeValidationView__uget_validationInterface((this))))
+            jdis = jm_append_1__hS((l_stringBuffer), jm_validationInfo_0(EditThemeValidationView__uget_validationInterface((this))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             EditThemeValidationView__m_validationInfo_0 = jm_toString_0((l_stringBuffer))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(EditThemeValidationView__uget_logUtil((this)), jr_str("Failed to generate validation error info"), (this), jr_str("validationInfo()"), (l_e))
                 IF (jexc <> 0) THEN
                     EditThemeValidationView__m_validationInfo_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EditThemeValidationView__m_validationInfo_0 = 0
+                EXIT FUNCTION
             END IF
             EditThemeValidationView__m_validationInfo_0 = jr_str("Error Getting Validation Info")
             EXIT FUNCTION

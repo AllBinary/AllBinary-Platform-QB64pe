@@ -90,6 +90,10 @@ FUNCTION ImageToRotationImageArrayUtil__m_generate_3__pOII__xImage_int_int&& (th
             EXIT FUNCTION
         END IF
         l_totalFrames = jidiv((l_totalAngle), (l_angleIncrement))
+        IF (jexc <> 0) THEN
+            ImageToRotationImageArrayUtil__m_generate_3__pOII__xImage_int_int = 0
+            EXIT FUNCTION
+        END IF
         l_imageArray = jr_newArray((l_totalFrames))
         IF (jexc <> 0) THEN
             ImageToRotationImageArrayUtil__m_generate_3__pOII__xImage_int_int = 0

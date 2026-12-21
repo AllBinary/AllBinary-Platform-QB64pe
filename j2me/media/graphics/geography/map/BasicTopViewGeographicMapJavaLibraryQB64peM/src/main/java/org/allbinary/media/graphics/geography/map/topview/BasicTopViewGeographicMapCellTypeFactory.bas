@@ -88,12 +88,15 @@ FUNCTION BasicTopViewGeographicMapCellTypeFactory__init_2&& (this AS _INTEGER64,
             EXIT FUNCTION
         END IF
         l_type = 0
-        IF (jr_aget((l_geographicMapCellTypeArray), (l_type)) = 0) THEN
+        IF ((jr_aget((l_geographicMapCellTypeArray), (l_type)) = 0) _ANDALSO (jexc = 0)) THEN
             jdis = RaceTrackGeographicMapCellType__new_4(jgetf_UNKNOWN(CommonStrings__s_getInstance_0), (l_type), 999, 0)
             IF (jexc <> 0) THEN
                 BasicTopViewGeographicMapCellTypeFactory__init_2 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            BasicTopViewGeographicMapCellTypeFactory__init_2 = 0
+            EXIT FUNCTION
         ELSE
         END IF
         l_BLOCK_CELL_TYPE = BasicTopViewGeographicMapCellType__s_createType_3__hSII(jgetf_DEFAULT((l_basicTopViewGeographicMapStrings)), 1, 1)
@@ -113,6 +116,10 @@ FUNCTION BasicTopViewGeographicMapCellTypeFactory__init_2&& (this AS _INTEGER64,
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_keyArray))
+        IF (jexc <> 0) THEN
+            BasicTopViewGeographicMapCellTypeFactory__init_2 = 0
+            EXIT FUNCTION
+        END IF
         l_idsWithTypeList = 0
         l_key = 0
         l_basicPlatormGeographicMapCellType = 0
@@ -135,48 +142,62 @@ FUNCTION BasicTopViewGeographicMapCellTypeFactory__init_2&& (this AS _INTEGER64,
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_equals_1__hS((l_key), jgetf_WALL((l_basicTopViewGeographicMapStrings))) <> 0) THEN
+            IF ((jm_equals_1__hS((l_key), jgetf_WALL((l_basicTopViewGeographicMapStrings))) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_basicPlatormGeographicMapCellType = BasicTopViewGeographicMapCellType__new_3(jgetf_WALL((l_basicTopViewGeographicMapStrings)), (l_idsWithTypeList), 1000)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
                 l_BLOCK_CELL_TYPE = l_basicPlatormGeographicMapCellType
-            ELSEIF (jm_equals_1__hS((l_key), jgetf_OFF_MAP((l_basicTopViewGeographicMapStrings))) <> 0) THEN
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
+            ELSEIF ((jm_equals_1__hS((l_key), jgetf_OFF_MAP((l_basicTopViewGeographicMapStrings))) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_basicPlatormGeographicMapCellType = BasicTopViewGeographicMapCellType__new_3(jgetf_OFF_MAP((l_basicTopViewGeographicMapStrings)), (l_idsWithTypeList), 1001)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
                 l_OFF_MAP_CELL_TYPE = l_basicPlatormGeographicMapCellType
-            ELSEIF (jm_equals_1__hS((l_key), jgetf_FLOOR((l_basicTopViewGeographicMapStrings))) <> 0) THEN
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
+            ELSEIF ((jm_equals_1__hS((l_key), jgetf_FLOOR((l_basicTopViewGeographicMapStrings))) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_basicPlatormGeographicMapCellType = BasicTopViewGeographicMapCellType__new_3(jgetf_FLOOR((l_basicTopViewGeographicMapStrings)), (l_idsWithTypeList), 1)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
                 l_FLOOR_CELL_TYPE = l_basicPlatormGeographicMapCellType
-            ELSEIF (jm_equals_1__hS((l_key), jgetf_DOOR((l_basicTopViewGeographicMapStrings))) <> 0) THEN
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
+            ELSEIF ((jm_equals_1__hS((l_key), jgetf_DOOR((l_basicTopViewGeographicMapStrings))) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_basicPlatormGeographicMapCellType = BasicTopViewGeographicMapCellType__new_3(jgetf_DOOR((l_basicTopViewGeographicMapStrings)), (l_idsWithTypeList), 1)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
                 l_DOOR_CELL_TYPE = l_basicPlatormGeographicMapCellType
-            ELSEIF (jm_equals_1__hS((l_key), jgetf_STAIRS_UP((l_basicTopViewGeographicMapStrings))) <> 0) THEN
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
+            ELSEIF ((jm_equals_1__hS((l_key), jgetf_STAIRS_UP((l_basicTopViewGeographicMapStrings))) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_basicPlatormGeographicMapCellType = BasicTopViewGeographicMapCellType__new_3(jgetf_STAIRS_UP((l_basicTopViewGeographicMapStrings)), (l_idsWithTypeList), 1)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
                 l_STAIRS_UP_CELL_TYPE = l_basicPlatormGeographicMapCellType
-            ELSEIF (jm_equals_1__hS((l_key), jgetf_STAIRS_DOWN((l_basicTopViewGeographicMapStrings))) <> 0) THEN
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
+            ELSEIF ((jm_equals_1__hS((l_key), jgetf_STAIRS_DOWN((l_basicTopViewGeographicMapStrings))) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_basicPlatormGeographicMapCellType = BasicTopViewGeographicMapCellType__new_3(jgetf_STAIRS_DOWN((l_basicTopViewGeographicMapStrings)), (l_idsWithTypeList), 1)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
                 l_STAIRS_DOWN_CELL_TYPE = l_basicPlatormGeographicMapCellType
-            ELSEIF (jm_equals_1__hS((l_key), jgetf_OTHER((l_basicTopViewGeographicMapStrings))) <> 0) THEN
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
+            ELSEIF ((jm_equals_1__hS((l_key), jgetf_OTHER((l_basicTopViewGeographicMapStrings))) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_basicPlatormGeographicMapCellType = BasicTopViewGeographicMapCellType__new_3(jgetf_OTHER((l_basicTopViewGeographicMapStrings)), (l_idsWithTypeList), 1)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
                 l_OTHER_CELL_TYPE = l_basicPlatormGeographicMapCellType
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
@@ -191,21 +212,27 @@ FUNCTION BasicTopViewGeographicMapCellTypeFactory__init_2&& (this AS _INTEGER64,
         jdis = BasicTopViewGeographicMapCellTypeFactory__uset_STAIRS_DOWN_CELL_TYPE((this), (l_STAIRS_DOWN_CELL_TYPE))
         jdis = BasicTopViewGeographicMapCellTypeFactory__uset_OTHER_CELL_TYPE((this), (l_OTHER_CELL_TYPE))
         l_type = ji((BasicTopViewGeographicMapCellTypeFactory__uget_maxTileId((this)) - 1))
-        IF (jr_aget((l_geographicMapCellTypeArray), (l_type)) = 0) THEN
+        IF ((jr_aget((l_geographicMapCellTypeArray), (l_type)) = 0) _ANDALSO (jexc = 0)) THEN
             jdis = RaceTrackGeographicMapCellType__new_4(jgetf_START((l_commonStrings)), (l_type), 1, 0)
             IF (jexc <> 0) THEN
                 BasicTopViewGeographicMapCellTypeFactory__init_2 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            BasicTopViewGeographicMapCellTypeFactory__init_2 = 0
+            EXIT FUNCTION
         ELSE
         END IF
         l_type = ji((BasicTopViewGeographicMapCellTypeFactory__uget_maxTileId((this)) - 2))
-        IF (jr_aget((l_geographicMapCellTypeArray), (l_type)) = 0) THEN
+        IF ((jr_aget((l_geographicMapCellTypeArray), (l_type)) = 0) _ANDALSO (jexc = 0)) THEN
             jdis = RaceTrackGeographicMapCellType__new_4(jgetf_START((l_commonStrings)), (l_type), 1, 0)
             IF (jexc <> 0) THEN
                 BasicTopViewGeographicMapCellTypeFactory__init_2 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            BasicTopViewGeographicMapCellTypeFactory__init_2 = 0
+            EXIT FUNCTION
         ELSE
         END IF
     BasicTopViewGeographicMapCellTypeFactory__init_2 = 0
@@ -244,8 +271,11 @@ END FUNCTION
 FUNCTION BasicTopViewGeographicMapCellTypeFactory__m_isPath_1__pO__xGeographicMapCellType&& (this AS _INTEGER64, p_cellType AS _INTEGER64)
     DIM l_cellType AS _INTEGER64
     l_cellType = p_cellType
-        IF (jm_isType_1__hO__xGeographicMapCellType(BasicTopViewGeographicMapCellTypeFactory__uget_FLOOR_CELL_TYPE((this)), (l_cellType)) <> 0) THEN
+        IF ((jm_isType_1__hO__xGeographicMapCellType(BasicTopViewGeographicMapCellTypeFactory__uget_FLOOR_CELL_TYPE((this)), (l_cellType)) <> 0) _ANDALSO (jexc = 0)) THEN
             BasicTopViewGeographicMapCellTypeFactory__m_isPath_1__pO__xGeographicMapCellType = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            BasicTopViewGeographicMapCellTypeFactory__m_isPath_1__pO__xGeographicMapCellType = 0
             EXIT FUNCTION
         END IF
         BasicTopViewGeographicMapCellTypeFactory__m_isPath_1__pO__xGeographicMapCellType = 0

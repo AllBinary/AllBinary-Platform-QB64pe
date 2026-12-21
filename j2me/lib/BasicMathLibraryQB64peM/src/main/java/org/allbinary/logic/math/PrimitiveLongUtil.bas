@@ -143,6 +143,9 @@ FUNCTION PrimitiveLongUtil__m_getCharArray_1__pI&& (this AS _INTEGER64, p_value 
         l_lastValue = 0
         DO WHILE (l_div >= 1)
             l_digit = jidiv((ji((l_value - l_lastValue))), (l_div))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             IF ((l_digit >= 0) _ANDALSO (l_digit < 10)) THEN
                 IF ((l_digit = 0) _ANDALSO (l_index = 0)) THEN
                 ELSE

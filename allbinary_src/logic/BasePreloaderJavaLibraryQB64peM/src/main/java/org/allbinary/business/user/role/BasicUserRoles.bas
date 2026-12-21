@@ -110,9 +110,11 @@ FUNCTION BasicUserRoles__m_getRole_1__pS&& (this AS _INTEGER64, p_role AS _INTEG
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_compareTo_1__hS((l_role), jm_toString_0((l_userRole))) = 0) THEN
+            IF ((jm_compareTo_1__hS((l_role), jm_toString_0((l_userRole))) = 0) _ANDALSO (jexc = 0)) THEN
                 BasicUserRoles__m_getRole_1__pS = l_userRole
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN

@@ -82,11 +82,11 @@ FUNCTION DynamicRaceTracksPathPrinter__m_printAllPaths_3__pOOI__xRaceTrackGeogra
                     IF (NOT (l_index < l_size)) THEN
                         EXIT DO
                     END IF
-                l_geographicMapInterface = jm_getTrackInstance_1__hU((l_raceTrackGeographicMapInterfaceFactoryInterface), jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0, (l_index)))
+                l_geographicMapInterface = jm_getTrackInstance_1__hU__xInteger((l_raceTrackGeographicMapInterfaceFactoryInterface), jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0, (l_index)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_list = jm_createList_4__hOUOI(PathGenerator__s_getInstance_0, (l_geographicMapInterface), RaceTrackRoadsGeographicMapCellHistoryFactory__s_getInstance_0, (l_pathFindingInfo), 10)
+                l_list = jm_createList_4__hOUOI__xBasicGeographicMap_GeographicMapCellHistory_PathFindingInfo_int(PathGenerator__s_getInstance_0, (l_geographicMapInterface), RaceTrackRoadsGeographicMapCellHistoryFactory__s_getInstance_0, (l_pathFindingInfo), 10)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF

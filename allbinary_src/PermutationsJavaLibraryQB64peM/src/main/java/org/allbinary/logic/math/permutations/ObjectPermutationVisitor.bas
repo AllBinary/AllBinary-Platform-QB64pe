@@ -97,6 +97,10 @@ FUNCTION ObjectPermutationVisitor__m_print_2__pAO__xAnyA_StringMaker&& (this AS 
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_data))
+        IF (jexc <> 0) THEN
+            ObjectPermutationVisitor__m_print_2__pAO__xAnyA_StringMaker = 0
+            EXIT FUNCTION
+        END IF
         
             l_i = 0
             jfirst_N67577 = -1

@@ -84,7 +84,7 @@ FUNCTION FileLockUtil__m_getAll_2__pOZ__xBasicArrayList_boolean&& (this AS _INTE
     DIM l_fileLockVector AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N69532 AS _INTEGER64
+    DIM jfirst_N69546 AS _INTEGER64
     DIM l_file AS _INTEGER64
     DIM l_fileLock AS _INTEGER64
     l_vector = p_vector
@@ -101,12 +101,12 @@ FUNCTION FileLockUtil__m_getAll_2__pOZ__xBasicArrayList_boolean&& (this AS _INTE
         END IF
         
             l_index = 0
-            jfirst_N69532 = -1
+            jfirst_N69546 = -1
             DO
-                IF (NOT jfirst_N69532) THEN
+                IF (NOT jfirst_N69546) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N69532 = 0
+                jfirst_N69546 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -167,8 +167,11 @@ FUNCTION FileLockUtil__m_getAllOrNone_1__pO__xBasicArrayList&& (this AS _INTEGER
             FileLockUtil__m_getAllOrNone_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
-        IF (jm_size_0((l_vector)) <> jm_size_0((l_fileLockVector))) THEN
+        IF ((jm_size_0((l_vector)) <> jm_size_0((l_fileLockVector))) _ANDALSO (jexc = 0)) THEN
             FileLockUtil__m_getAllOrNone_1__pO__xBasicArrayList = BasicArrayListD__new_0
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            FileLockUtil__m_getAllOrNone_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         ELSE
             FileLockUtil__m_getAllOrNone_1__pO__xBasicArrayList = l_fileLockVector
@@ -179,30 +182,45 @@ FUNCTION FileLockUtil__m_getAllOrNone_1__pO__xBasicArrayList&& (this AS _INTEGER
 END FUNCTION
 FUNCTION FileLockUtil__m_getLock_1__pO__xAbFile&& (this AS _INTEGER64, p_file AS _INTEGER64)
     DIM l_file AS _INTEGER64
+    DIM jreturning AS _INTEGER64
     DIM l_e AS _INTEGER64
-    DIM jsave_N70358 AS _INTEGER64
+    DIM jsaver_N70372 AS _INTEGER64
+    DIM jsave_N70372 AS _INTEGER64
     l_file = p_file
         DO
-            FileLockUtil__m_getLock_1__pO__xAbFile = jm_getLock_1__hU((this), AbFileOutputStream__s_createFromAbFileAppend_2__hOZ__xAbFile_boolean((l_file), 1))
-            EXIT FUNCTION
+            FileLockUtil__m_getLock_1__pO__xAbFile = jm_getLock_1__hU__xAbFileOutputStream((this), AbFileOutputStream__s_createFromAbFileAppend_2__hOZ__xAbFile_boolean((l_file), 1))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jreturning = -1
+            EXIT DO
             EXIT DO
         LOOP
+        DO
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
             jdis = jm_put_4__hSOSU(FileLockUtil__uget_logUtil((this)), jr_str("Exception returns null"), (this), jr_str("getLock"), (l_e))
             IF (jexc <> 0) THEN
-                FileLockUtil__m_getLock_1__pO__xAbFile = 0
-                EXIT FUNCTION
+                EXIT DO
             END IF
             FileLockUtil__m_getLock_1__pO__xAbFile = 0
-            EXIT FUNCTION
+            jreturning = -1
+            EXIT DO
         END IF
-            jsave_N70358 = jexc
+            EXIT DO
+        LOOP
+            jsaver_N70372 = jreturning
+            jreturning = 0
+            jsave_N70372 = jexc
             jexc = 0
             IF (jexc = 0) THEN
-                jexc = jsave_N70358
+                jexc = jsave_N70372
+                jreturning = jsaver_N70372
             END IF
+        IF ((jreturning <> 0) _ANDALSO (jexc = 0)) THEN
+            EXIT FUNCTION
+        END IF
         IF (jexc <> 0) THEN
             FileLockUtil__m_getLock_1__pO__xAbFile = 0
             EXIT FUNCTION
@@ -213,30 +231,38 @@ END FUNCTION
 FUNCTION FileLockUtil__m_getLock_1__pO__xAbFileOutputStream&& (this AS _INTEGER64, p_fileOutputStream AS _INTEGER64)
     DIM l_fileOutputStream AS _INTEGER64
     DIM l_fileLock AS _INTEGER64
+    DIM jreturning AS _INTEGER64
     DIM l_e AS _INTEGER64
-    DIM jsave_N70565 AS _INTEGER64
+    DIM jsaver_N70579 AS _INTEGER64
+    DIM jsave_N70579 AS _INTEGER64
     l_fileOutputStream = p_fileOutputStream
         DO
-            l_fileLock = jm_getLock_1__hU((this), jm_getChannel_0((l_fileOutputStream)))
+            l_fileLock = jm_getLock_1__hU__xFileChannel((this), jm_getChannel_0((l_fileOutputStream)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             FileLockUtil__m_getLock_1__pO__xAbFileOutputStream = l_fileLock
-            EXIT FUNCTION
+            jreturning = -1
+            EXIT DO
             EXIT DO
         LOOP
+        DO
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
             jdis = jm_put_4__hSOSU(FileLockUtil__uget_logUtil((this)), jr_str("Exception returns null"), (this), jr_str("getLock"), (l_e))
             IF (jexc <> 0) THEN
-                FileLockUtil__m_getLock_1__pO__xAbFileOutputStream = 0
-                EXIT FUNCTION
+                EXIT DO
             END IF
             FileLockUtil__m_getLock_1__pO__xAbFileOutputStream = 0
-            EXIT FUNCTION
+            jreturning = -1
+            EXIT DO
         END IF
-            jsave_N70565 = jexc
+            EXIT DO
+        LOOP
+            jsaver_N70579 = jreturning
+            jreturning = 0
+            jsave_N70579 = jexc
             jexc = 0
             jdis = jm_putF_3__hSOS(FileLockUtil__uget_logUtil((this)), jr_str("Finally - Closing FileOutputStream"), (this), jr_str("getLock"))
             IF (jexc <> 0) THEN
@@ -249,8 +275,12 @@ FUNCTION FileLockUtil__m_getLock_1__pO__xAbFileOutputStream&& (this AS _INTEGER6
                 EXIT FUNCTION
             END IF
             IF (jexc = 0) THEN
-                jexc = jsave_N70565
+                jexc = jsave_N70579
+                jreturning = jsaver_N70579
             END IF
+        IF ((jreturning <> 0) _ANDALSO (jexc = 0)) THEN
+            EXIT FUNCTION
+        END IF
         IF (jexc <> 0) THEN
             FileLockUtil__m_getLock_1__pO__xAbFileOutputStream = 0
             EXIT FUNCTION
@@ -261,8 +291,10 @@ END FUNCTION
 FUNCTION FileLockUtil__m_getLock_1__pO__xFileChannel&& (this AS _INTEGER64, p_fileChannel AS _INTEGER64)
     DIM l_fileChannel AS _INTEGER64
     DIM l_fileLock AS _INTEGER64
+    DIM jreturning AS _INTEGER64
     DIM l_e AS _INTEGER64
-    DIM jsave_N70872 AS _INTEGER64
+    DIM jsaver_N70886 AS _INTEGER64
+    DIM jsave_N70886 AS _INTEGER64
     l_fileChannel = p_fileChannel
         DO
             l_fileLock = jm_tryLock_0((l_fileChannel))
@@ -270,21 +302,27 @@ FUNCTION FileLockUtil__m_getLock_1__pO__xFileChannel&& (this AS _INTEGER64, p_fi
                 EXIT DO
             END IF
             FileLockUtil__m_getLock_1__pO__xFileChannel = l_fileLock
-            EXIT FUNCTION
+            jreturning = -1
+            EXIT DO
             EXIT DO
         LOOP
+        DO
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
             jdis = jm_put_4__hSOSU(FileLockUtil__uget_logUtil((this)), jr_str("Exception returns null"), (this), jr_str("getLock"), (l_e))
             IF (jexc <> 0) THEN
-                FileLockUtil__m_getLock_1__pO__xFileChannel = 0
-                EXIT FUNCTION
+                EXIT DO
             END IF
             FileLockUtil__m_getLock_1__pO__xFileChannel = 0
-            EXIT FUNCTION
+            jreturning = -1
+            EXIT DO
         END IF
-            jsave_N70872 = jexc
+            EXIT DO
+        LOOP
+            jsaver_N70886 = jreturning
+            jreturning = 0
+            jsave_N70886 = jexc
             jexc = 0
             jdis = jm_putF_3__hSOS(FileLockUtil__uget_logUtil((this)), jr_str("Finally - Closing FileChannel"), (this), jr_str("getLock"))
             IF (jexc <> 0) THEN
@@ -297,8 +335,12 @@ FUNCTION FileLockUtil__m_getLock_1__pO__xFileChannel&& (this AS _INTEGER64, p_fi
                 EXIT FUNCTION
             END IF
             IF (jexc = 0) THEN
-                jexc = jsave_N70872
+                jexc = jsave_N70886
+                jreturning = jsaver_N70886
             END IF
+        IF ((jreturning <> 0) _ANDALSO (jexc = 0)) THEN
+            EXIT FUNCTION
+        END IF
         IF (jexc <> 0) THEN
             FileLockUtil__m_getLock_1__pO__xFileChannel = 0
             EXIT FUNCTION

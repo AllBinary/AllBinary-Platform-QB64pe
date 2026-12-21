@@ -155,6 +155,10 @@ FUNCTION ImageArrayAnimation__m_setImageArray_1__pA__xImageA&& (this AS _INTEGER
     l_imageArray = p_imageArray
         jdis = ImageArrayAnimation__uset_imageArray((this), (l_imageArray))
         jdis = ImageArrayAnimation__uset_totalFrames((this), jr_alen((l_imageArray)))
+        IF (jexc <> 0) THEN
+            ImageArrayAnimation__m_setImageArray_1__pA__xImageA = 0
+            EXIT FUNCTION
+        END IF
         jdis = ImageArrayAnimation__uset_circularIndexUtil((this), CircularIndexUtil__s_createInstance_1__hI(ImageArrayAnimation__uget_totalFrames((this))))
         IF (jexc <> 0) THEN
             ImageArrayAnimation__m_setImageArray_1__pA__xImageA = 0

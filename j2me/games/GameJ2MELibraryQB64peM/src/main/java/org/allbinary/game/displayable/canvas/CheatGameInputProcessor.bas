@@ -84,7 +84,7 @@ FUNCTION CheatGameInputProcessor__m_update_0&& (this AS _INTEGER64)
     DIM l_list AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N83214 AS _INTEGER64
+    DIM jfirst_N83264 AS _INTEGER64
     DIM l_anyType AS _INTEGER64
     DIM l_key AS _INTEGER64
     DIM l_e AS _INTEGER64
@@ -103,12 +103,12 @@ FUNCTION CheatGameInputProcessor__m_update_0&& (this AS _INTEGER64)
             END IF
             
                 l_index = 0
-                jfirst_N83214 = -1
+                jfirst_N83264 = -1
                 DO
-                    IF (NOT jfirst_N83214) THEN
+                    IF (NOT jfirst_N83264) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N83214 = 0
+                    jfirst_N83264 = 0
                     IF (NOT (l_index < l_size)) THEN
                         EXIT DO
                     END IF
@@ -120,54 +120,70 @@ FUNCTION CheatGameInputProcessor__m_update_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (l_key = jm_getId_0(jgetf_LEVEL_DOWN(CheatGameInputProcessor__uget_gameKeyFactory((this))))) THEN
+                IF ((l_key = jm_getId_0(jgetf_LEVEL_DOWN(CheatGameInputProcessor__uget_gameKeyFactory((this))))) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_strafeLeft_0(CheatGameInputProcessor__sget_inputProcessor)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
                     EXIT DO
-                ELSEIF (l_key = jm_getId_0(jgetf_LEVEL_UP(CheatGameInputProcessor__uget_gameKeyFactory((this))))) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((l_key = jm_getId_0(jgetf_LEVEL_UP(CheatGameInputProcessor__uget_gameKeyFactory((this))))) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_strafeRight_0(CheatGameInputProcessor__sget_inputProcessor)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
                     EXIT DO
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
-                IF (l_key = jm_getId_0(jgetf_LEFT(CheatGameInputProcessor__uget_gameKeyFactory((this))))) THEN
+                IF ((l_key = jm_getId_0(jgetf_LEFT(CheatGameInputProcessor__uget_gameKeyFactory((this))))) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_left_0(CheatGameInputProcessor__sget_inputProcessor)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
                     EXIT DO
-                ELSEIF (l_key = jm_getId_0(jgetf_RIGHT(CheatGameInputProcessor__uget_gameKeyFactory((this))))) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((l_key = jm_getId_0(jgetf_RIGHT(CheatGameInputProcessor__uget_gameKeyFactory((this))))) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_right_0(CheatGameInputProcessor__sget_inputProcessor)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
                     EXIT DO
-                ELSEIF (l_key = jm_getId_0(jgetf_UP(CheatGameInputProcessor__uget_gameKeyFactory((this))))) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((l_key = jm_getId_0(jgetf_UP(CheatGameInputProcessor__uget_gameKeyFactory((this))))) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_up_0(CheatGameInputProcessor__sget_inputProcessor)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
                     EXIT DO
-                ELSEIF (l_key = jm_getId_0(jgetf_DOWN(CheatGameInputProcessor__uget_gameKeyFactory((this))))) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((l_key = jm_getId_0(jgetf_DOWN(CheatGameInputProcessor__uget_gameKeyFactory((this))))) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_down_0(CheatGameInputProcessor__sget_inputProcessor)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
                     EXIT DO
-                ELSEIF (l_key = jm_getId_0(jgetf_KEY_NUM1(CheatGameInputProcessor__uget_gameKeyFactory((this))))) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((l_key = jm_getId_0(jgetf_KEY_NUM1(CheatGameInputProcessor__uget_gameKeyFactory((this))))) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_special1_2__hOU(CheatGameInputProcessor__sget_inputProcessor, (l_gameLayerManager), GameKeyEvent__sget_NONE)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
                     EXIT DO
-                ELSEIF (l_key = jm_getId_0(jgetf_KEY_NUM3(CheatGameInputProcessor__uget_gameKeyFactory((this))))) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((l_key = jm_getId_0(jgetf_KEY_NUM3(CheatGameInputProcessor__uget_gameKeyFactory((this))))) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_special2_2__hOU(CheatGameInputProcessor__sget_inputProcessor, (l_gameLayerManager), GameKeyEvent__sget_NONE)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                    EXIT DO
+                ELSEIF (jexc <> 0) THEN
                     EXIT DO
                 END IF
                 LOOP

@@ -113,6 +113,10 @@ FUNCTION ScreenRelationalUtil__m_getScaleWHA_3__pIII&& (this AS _INTEGER64, p_aW
             l_largestSize = l_height
         END IF
         l_scale = jd2f(jd((jf((l_largestSize)) / jf(jd2f(jl2d((l_aWidth)))))))
+        IF (jexc <> 0) THEN
+            ScreenRelationalUtil__m_getScaleWHA_3__pIII = 0
+            EXIT FUNCTION
+        END IF
         ScreenRelationalUtil__m_getScaleWHA_3__pIII = l_scale
         EXIT FUNCTION
     ScreenRelationalUtil__m_getScaleWHA_3__pIII = 0

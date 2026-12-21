@@ -96,6 +96,10 @@ FUNCTION OSGIServiceUtil__m_getServicesObjectVector_2__pOA__xBundleContext_Servi
         END IF
         IF (l_serviceReferences <> 0) THEN
             l_size = jr_alen((l_serviceReferences))
+            IF (jexc <> 0) THEN
+                OSGIServiceUtil__m_getServicesObjectVector_2__pOA__xBundleContext_ServiceReferenceA = 0
+                EXIT FUNCTION
+            END IF
             jdis = jm_putF_3__hSOS(OSGIServiceUtil__uget_logUtil((this)), jr_concat(jr_str("Service References: "), jr_strOfLong((l_size))), (this), jr_str("getServicesObjectVector"))
             IF (jexc <> 0) THEN
                 OSGIServiceUtil__m_getServicesObjectVector_2__pOA__xBundleContext_ServiceReferenceA = 0

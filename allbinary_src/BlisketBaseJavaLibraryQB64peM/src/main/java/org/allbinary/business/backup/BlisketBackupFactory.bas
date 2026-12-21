@@ -180,7 +180,7 @@ FUNCTION BlisketBackupFactory__m_backupViews_0&& (this AS _INTEGER64)
     DIM l_nextStore AS _INTEGER64
     DIM l_viewsPath AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N75444 AS _INTEGER64
+    DIM jfirst_N76641 AS _INTEGER64
     DIM l_e AS _INTEGER64
         DO
             jdis = jm_putF_3__hSOS(BlisketBackupFactory__uget_logUtil((this)), jgetf_START(BlisketBackupFactory__uget_commonStrings((this))), (this), jr_str("backupViews()"))
@@ -227,16 +227,16 @@ FUNCTION BlisketBackupFactory__m_backupViews_0&& (this AS _INTEGER64)
             l_viewsPath = 0
             
                 l_index = 0
-                jfirst_N75444 = -1
+                jfirst_N76641 = -1
                 DO
-                    IF (NOT jfirst_N75444) THEN
+                    IF (NOT jfirst_N76641) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N75444 = 0
+                    jfirst_N76641 = 0
                     IF (NOT (l_index < l_size)) THEN
                         EXIT DO
                     END IF
-                l_nextStore = jm_get_1__hI((l_storeFrontNamesBasicArrayList), (l_index))
+                jdis = jasg(l_nextStore, jm_get_1__hI((l_storeFrontNamesBasicArrayList), (l_index)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -256,7 +256,7 @@ FUNCTION BlisketBackupFactory__m_backupViews_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_viewsPath = jm_toString_0((l_stringBuffer))
+                jdis = jasg(l_viewsPath, jm_toString_0((l_stringBuffer)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -326,7 +326,7 @@ FUNCTION BlisketBackupFactory__m_backupResources_0&& (this AS _INTEGER64)
     DIM l_storeFrontInterface AS _INTEGER64
     DIM l_resourcesPath AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N76794 AS _INTEGER64
+    DIM jfirst_N77991 AS _INTEGER64
     DIM l_e AS _INTEGER64
         DO
             jdis = jm_putF_3__hSOS(BlisketBackupFactory__uget_logUtil((this)), jgetf_START(BlisketBackupFactory__uget_commonStrings((this))), (this), jr_str("backupResources()"))
@@ -374,20 +374,20 @@ FUNCTION BlisketBackupFactory__m_backupResources_0&& (this AS _INTEGER64)
             l_resourcesPath = 0
             
                 l_index = 0
-                jfirst_N76794 = -1
+                jfirst_N77991 = -1
                 DO
-                    IF (NOT jfirst_N76794) THEN
+                    IF (NOT jfirst_N77991) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N76794 = 0
+                    jfirst_N77991 = 0
                     IF (NOT (l_index < l_size)) THEN
                         EXIT DO
                     END IF
-                l_nextStore = jm_get_1__hI((l_storeFrontNamesBasicArrayList), (l_index))
+                jdis = jasg(l_nextStore, jm_get_1__hI((l_storeFrontNamesBasicArrayList), (l_index)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_storeFrontInterface = jm_getStoreFrontInterface_1__hS((l_storeFrontsEntity), (l_nextStore))
+                jdis = jasg(l_storeFrontInterface, jm_getStoreFrontInterface_1__hS((l_storeFrontsEntity), (l_nextStore)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -407,7 +407,7 @@ FUNCTION BlisketBackupFactory__m_backupResources_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_resourcesPath = jm_toString_0((l_stringBuffer))
+                jdis = jasg(l_resourcesPath, jm_toString_0((l_stringBuffer)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -475,7 +475,7 @@ FUNCTION BlisketBackupFactory__m_backupJsps_0&& (this AS _INTEGER64)
     DIM l_size AS _INTEGER64
     DIM l_nextStore AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N78134 AS _INTEGER64
+    DIM jfirst_N79331 AS _INTEGER64
     DIM l_e AS _INTEGER64
         DO
             jdis = jm_putF_3__hSOS(BlisketBackupFactory__uget_logUtil((this)), jgetf_START(BlisketBackupFactory__uget_commonStrings((this))), (this), jr_str("backupJsps()"))
@@ -521,16 +521,16 @@ FUNCTION BlisketBackupFactory__m_backupJsps_0&& (this AS _INTEGER64)
             l_nextStore = 0
             
                 l_index = 0
-                jfirst_N78134 = -1
+                jfirst_N79331 = -1
                 DO
-                    IF (NOT jfirst_N78134) THEN
+                    IF (NOT jfirst_N79331) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N78134 = 0
+                    jfirst_N79331 = 0
                     IF (NOT (l_index < l_size)) THEN
                         EXIT DO
                     END IF
-                l_nextStore = jm_get_1__hI((l_storeFrontNamesBasicArrayList), (l_index))
+                jdis = jasg(l_nextStore, jm_get_1__hI((l_storeFrontNamesBasicArrayList), (l_index)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF

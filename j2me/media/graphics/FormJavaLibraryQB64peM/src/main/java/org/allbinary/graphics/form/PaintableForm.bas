@@ -47,12 +47,15 @@ FUNCTION PaintableForm__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION PaintableForm__s_getNullPaintableForm_0&&
     jdis = PaintableForm__clinit
-        IF (PaintableForm__sget_NULL_PAINTABLE_FORM = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+        IF ((PaintableForm__sget_NULL_PAINTABLE_FORM = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             jdis = PaintableForm__sset_NULL_PAINTABLE_FORM(PaintableForm__new_4(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0), jr_newArray(0), jgetf_BLACK(BasicColorFactory__s_getInstance_0), jgetf_WHITE(BasicColorFactory__s_getInstance_0)))
             IF (jexc <> 0) THEN
                 PaintableForm__s_getNullPaintableForm_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            PaintableForm__s_getNullPaintableForm_0 = 0
+            EXIT FUNCTION
         END IF
         PaintableForm__s_getNullPaintableForm_0 = PaintableForm__sget_NULL_PAINTABLE_FORM
         EXIT FUNCTION

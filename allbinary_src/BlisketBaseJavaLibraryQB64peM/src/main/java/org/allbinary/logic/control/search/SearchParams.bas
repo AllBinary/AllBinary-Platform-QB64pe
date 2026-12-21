@@ -282,7 +282,7 @@ FUNCTION SearchParams__m_getFieldsNode_1__pO__xDocument&& (this AS _INTEGER64, p
     DIM l_searchValueArray AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N72169 AS _INTEGER64
+    DIM jfirst_N72228 AS _INTEGER64
     DIM l_key AS _INTEGER64
     DIM l_searchValue AS _INTEGER64
     l_document = p_document
@@ -302,14 +302,18 @@ FUNCTION SearchParams__m_getFieldsNode_1__pO__xDocument&& (this AS _INTEGER64, p
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_searchValueArray))
+        IF (jexc <> 0) THEN
+            SearchParams__m_getFieldsNode_1__pO__xDocument = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = 0
-            jfirst_N72169 = -1
+            jfirst_N72228 = -1
             DO
-                IF (NOT jfirst_N72169) THEN
+                IF (NOT jfirst_N72228) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N72169 = 0
+                jfirst_N72228 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -321,7 +325,7 @@ FUNCTION SearchParams__m_getFieldsNode_1__pO__xDocument&& (this AS _INTEGER64, p
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hU((l_fieldsNode), ModDomHelper__s_createNameValueNodes_4__hOSSS__xDocument_String_String_String((l_document), SearchData__sget_FIELD, (l_key), ToDomHelper__s_convertNull_1__hS((l_searchValue))))
+            jdis = jm_appendChild_1__hU__xNode((l_fieldsNode), ModDomHelper__s_createNameValueNodes_4__hOSSS__xDocument_String_String_String((l_document), SearchData__sget_FIELD, (l_key), ToDomHelper__s_convertNull_1__hS((l_searchValue))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -338,7 +342,7 @@ END FUNCTION
 FUNCTION SearchParams__m_getOrderNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-        SearchParams__m_getOrderNode_1__pO__xDocument = ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), SearchData__sget_ORDER, ToDomHelper__s_convertNull_1__hO(jm_getOrder_0((this))))
+        SearchParams__m_getOrderNode_1__pO__xDocument = ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), SearchData__sget_ORDER, ToDomHelper__s_convertNull_1__hS(jm_getOrder_0((this))))
         EXIT FUNCTION
     SearchParams__m_getOrderNode_1__pO__xDocument = 0
     EXIT FUNCTION
@@ -346,7 +350,7 @@ END FUNCTION
 FUNCTION SearchParams__m_getSortByNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-        SearchParams__m_getSortByNode_1__pO__xDocument = ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), SearchData__sget_SORTBY, ToDomHelper__s_convertNull_1__hO(jm_getSortBy_0((this))))
+        SearchParams__m_getSortByNode_1__pO__xDocument = ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), SearchData__sget_SORTBY, ToDomHelper__s_convertNull_1__hS(jm_getSortBy_0((this))))
         EXIT FUNCTION
     SearchParams__m_getSortByNode_1__pO__xDocument = 0
     EXIT FUNCTION
@@ -354,7 +358,7 @@ END FUNCTION
 FUNCTION SearchParams__m_getLengthNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-        SearchParams__m_getLengthNode_1__pO__xDocument = ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), SearchData__sget_LENGTH, ToDomHelper__s_convertNull_1__hO(jm_getLength_0((this))))
+        SearchParams__m_getLengthNode_1__pO__xDocument = ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), SearchData__sget_LENGTH, ToDomHelper__s_convertNull_1__hS(jm_getLength_0((this))))
         EXIT FUNCTION
     SearchParams__m_getLengthNode_1__pO__xDocument = 0
     EXIT FUNCTION

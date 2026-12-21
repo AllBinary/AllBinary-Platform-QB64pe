@@ -120,7 +120,7 @@ FUNCTION FrameLog__m_addActions_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_
     DIM l_vectorOfStrings AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N67990 AS _INTEGER64
+    DIM jfirst_N68004 AS _INTEGER64
     l_vectorOfStrings = p_vectorOfStrings
         l_size = jm_size_0((l_vectorOfStrings))
         IF (jexc <> 0) THEN
@@ -129,12 +129,12 @@ FUNCTION FrameLog__m_addActions_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_
         END IF
         
             l_index = 0
-            jfirst_N67990 = -1
+            jfirst_N68004 = -1
             DO
-                IF (NOT jfirst_N67990) THEN
+                IF (NOT jfirst_N68004) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N67990 = 0
+                jfirst_N68004 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -205,7 +205,7 @@ FUNCTION FrameLog__m_write_0&& (this AS _INTEGER64)
             FrameLog__m_write_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_write_1__hU((l_fileOutputStream), jm_getBytes_0(jm_toString_0(FrameLog__u_getFrame_0((this)))))
+        jdis = jm_write_1__hU__xbyteA((l_fileOutputStream), jm_getBytes_0(jm_toString_0(FrameLog__u_getFrame_0((this)))))
         IF (jexc <> 0) THEN
             FrameLog__m_write_0 = 0
             EXIT FUNCTION
@@ -220,7 +220,7 @@ FUNCTION FrameLog__m_write_0&& (this AS _INTEGER64)
             FrameLog__m_write_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_write_1__hU((l_fileOutputStream), jm_getBytes_0(jm_toString_0(FrameLog__uget_infoStringBuffer((this)))))
+        jdis = jm_write_1__hU__xbyteA((l_fileOutputStream), jm_getBytes_0(jm_toString_0(FrameLog__uget_infoStringBuffer((this)))))
         IF (jexc <> 0) THEN
             FrameLog__m_write_0 = 0
             EXIT FUNCTION
@@ -235,7 +235,7 @@ FUNCTION FrameLog__m_write_0&& (this AS _INTEGER64)
             FrameLog__m_write_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_write_1__hU((l_fileOutputStream), jm_getBytes_0(jm_toString_0(FrameLog__uget_actionsStringBuffer((this)))))
+        jdis = jm_write_1__hU__xbyteA((l_fileOutputStream), jm_getBytes_0(jm_toString_0(FrameLog__uget_actionsStringBuffer((this)))))
         IF (jexc <> 0) THEN
             FrameLog__m_write_0 = 0
             EXIT FUNCTION

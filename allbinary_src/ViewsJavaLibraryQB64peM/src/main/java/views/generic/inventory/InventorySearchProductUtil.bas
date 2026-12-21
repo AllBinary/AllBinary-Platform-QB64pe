@@ -114,11 +114,11 @@ FUNCTION InventorySearchProductUtil__m_getProduct_3__pOOS__xAbeClientInformation
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_appendChild_1__hU(jm_getBaseNode_0((l_viewDocumentInterface)), jm_toXmlNode_1__hU(BasicItemView__new_2((l_itemInterface), BasicArrayListD__new_0), jm_getDoc_0((l_viewDocumentInterface))))
+                jdis = jm_appendChild_1__hU__xNode(jm_getBaseNode_0((l_viewDocumentInterface)), jm_toXmlNode_1__hU__xDocument(BasicItemView__new_2((l_itemInterface), BasicArrayListD__new_0), jm_getDoc_0((l_viewDocumentInterface))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_success = XmlDocumentHelper__s_toString_1__hU(jm_getDoc_0((l_viewDocumentInterface)))
+                l_success = XmlDocumentHelper__s_toString_1__hU__xDocument(jm_getDoc_0((l_viewDocumentInterface)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -137,12 +137,15 @@ FUNCTION InventorySearchProductUtil__m_getProduct_3__pOOS__xAbeClientInformation
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRODUCTSEARCHLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRODUCTSEARCHLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(InventorySearchProductUtil__uget_logUtil((this)), jgetf_FAILURE(InventorySearchProductUtil__uget_commonStrings((this))), (this), jr_str("getProduct"), (l_e))
                 IF (jexc <> 0) THEN
                     InventorySearchProductUtil__m_getProduct_3__pOOS__xAbeClientInformationInterface_SearchRequest_String = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                InventorySearchProductUtil__m_getProduct_3__pOOS__xAbeClientInformationInterface_SearchRequest_String = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow(Exception__new_1(jr_str("Failed to getProduct")))
             IF (jexc <> 0) THEN

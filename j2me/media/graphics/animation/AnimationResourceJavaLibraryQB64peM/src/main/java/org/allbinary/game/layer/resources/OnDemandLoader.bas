@@ -76,8 +76,11 @@ FUNCTION OnDemandLoader__m_init_3__pOIS__xImageCache_int_String&& (this AS _INTE
             OnDemandLoader__m_init_3__pOIS__xImageCache_int_String = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isFeature_1__hU(Features__s_getInstance_0, jgetf_LOAD_ALL(MainFeatureFactory__s_getInstance_0)) <> 0) THEN
-            IF (jm_isInitialized_0(OnDemandLoader__uget_resourceAnimationInterfaceFactoryInterfaceFactory((this))) <> 0) THEN
+        IF ((jm_isFeature_1__hU(Features__s_getInstance_0, jgetf_LOAD_ALL(MainFeatureFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
+            IF ((jm_isInitialized_0(OnDemandLoader__uget_resourceAnimationInterfaceFactoryInterfaceFactory((this))) <> 0) _ANDALSO (jexc = 0)) THEN
+                OnDemandLoader__m_init_3__pOIS__xImageCache_int_String = 0
+                EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
                 OnDemandLoader__m_init_3__pOIS__xImageCache_int_String = 0
                 EXIT FUNCTION
             END IF
@@ -86,7 +89,10 @@ FUNCTION OnDemandLoader__m_init_3__pOIS__xImageCache_int_String&& (this AS _INTE
                 OnDemandLoader__m_init_3__pOIS__xImageCache_int_String = 0
                 EXIT FUNCTION
             END IF
-        ELSEIF (l_level <> jm_getLevel_0(jgetf_LOAD_ALL((l_resourceLoadingLevelFactory)))) THEN
+        ELSEIF (jexc <> 0) THEN
+            OnDemandLoader__m_init_3__pOIS__xImageCache_int_String = 0
+            EXIT FUNCTION
+        ELSEIF ((l_level <> jm_getLevel_0(jgetf_LOAD_ALL((l_resourceLoadingLevelFactory)))) _ANDALSO (jexc = 0)) THEN
             l_layerPlacementInterfaceBasicArrayListFactoryInterface = jm_getInstance_1__hI(OnDemandLoader__uget_gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory((this)), (l_level))
             IF (jexc <> 0) THEN
                 OnDemandLoader__m_init_3__pOIS__xImageCache_int_String = 0
@@ -97,6 +103,9 @@ FUNCTION OnDemandLoader__m_init_3__pOIS__xImageCache_int_String&& (this AS _INTE
                 OnDemandLoader__m_init_3__pOIS__xImageCache_int_String = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            OnDemandLoader__m_init_3__pOIS__xImageCache_int_String = 0
+            EXIT FUNCTION
         END IF
     OnDemandLoader__m_init_3__pOIS__xImageCache_int_String = 0
     EXIT FUNCTION
@@ -108,7 +117,7 @@ FUNCTION OnDemandLoader__m_initAll_2__pOS__xImageCache_String&& (this AS _INTEGE
     DIM l_portion AS _INTEGER64
     DIM l_onDemandResources AS _INTEGER64
     DIM l_onDemandIndex AS _INTEGER64
-    DIM jfirst_N70819 AS _INTEGER64
+    DIM jfirst_N70833 AS _INTEGER64
     l_imageCache = p_imageCache
     l_loadingString = p_loadingString
         l_index = 0
@@ -116,13 +125,13 @@ FUNCTION OnDemandLoader__m_initAll_2__pOS__xImageCache_String&& (this AS _INTEGE
         l_onDemandResources = 0
         
             l_onDemandIndex = jm_size_0(OnDemandLoader__uget_onDemandResourcesFactory((this)))
-            jfirst_N70819 = -1
+            jfirst_N70833 = -1
             DO
-                jfirst_N70819 = 0
-                IF (NOT (jr_predec(l_onDemandIndex) >= 0)) THEN
+                jfirst_N70833 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (jr_predec(l_onDemandIndex) >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
-            l_onDemandResources = jm_removeAt_1(OnDemandLoader__uget_onDemandResourcesFactory((this)), (l_onDemandIndex))
+            l_onDemandResources = jm_remove_1__hI(OnDemandLoader__uget_onDemandResourcesFactory((this)), (l_onDemandIndex))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -151,7 +160,7 @@ FUNCTION OnDemandLoader__m_initLevel_4__pOOIS__xLayerPlacementInterfaceBasicArra
     DIM l_onDemandArray AS _INTEGER64
     DIM l_onDemandResources AS _INTEGER64
     DIM l_onDemandIndex AS _INTEGER64
-    DIM jfirst_N71443 AS _INTEGER64
+    DIM jfirst_N71457 AS _INTEGER64
     l_layerPlacementInterfaceBasicArrayListFactoryInterface = p_layerPlacementInterfaceBasicArrayListFactoryInterface
     l_imageCache = p_imageCache
     l_level = p_level
@@ -176,13 +185,13 @@ FUNCTION OnDemandLoader__m_initLevel_4__pOOIS__xLayerPlacementInterfaceBasicArra
         l_onDemandResources = 0
         
             l_onDemandIndex = jr_alen((l_onDemandArray))
-            jfirst_N71443 = -1
+            jfirst_N71457 = -1
             DO
-                jfirst_N71443 = 0
-                IF (NOT (jr_predec(l_onDemandIndex) >= 0)) THEN
+                jfirst_N71457 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (jr_predec(l_onDemandIndex) >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
-            l_onDemandResources = jm_removeAt_1(OnDemandLoader__uget_onDemandResourcesFactory((this)), jr_aget((l_onDemandArray), (l_onDemandIndex)))
+            l_onDemandResources = jm_remove_1__hI(OnDemandLoader__uget_onDemandResourcesFactory((this)), jr_aget((l_onDemandArray), (l_onDemandIndex)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

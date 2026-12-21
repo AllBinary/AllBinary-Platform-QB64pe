@@ -104,6 +104,10 @@ FUNCTION PrimitiveLongSingleton__m_getNumberFromChar_1__pC&& (this AS _INTEGER64
     DIM jfirst_N66717 AS _INTEGER64
     l_numberAsChar = p_numberAsChar
         l_size = jr_alen(PrimitiveLongSingleton__uget_NUMBER_CHAR_ARRAY((this)))
+        IF (jexc <> 0) THEN
+            PrimitiveLongSingleton__m_getNumberFromChar_1__pC = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = 0
             jfirst_N66717 = -1
@@ -115,9 +119,11 @@ FUNCTION PrimitiveLongSingleton__m_getNumberFromChar_1__pC&& (this AS _INTEGER64
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
-            IF (jr_aget(PrimitiveLongSingleton__uget_NUMBER_CHAR_ARRAY((this)), (l_index)) = l_numberAsChar) THEN
+            IF ((jr_aget(PrimitiveLongSingleton__uget_NUMBER_CHAR_ARRAY((this)), (l_index)) = l_numberAsChar) _ANDALSO (jexc = 0)) THEN
                 PrimitiveLongSingleton__m_getNumberFromChar_1__pC = jr_aget(PrimitiveLongSingleton__uget_NUMBER_ARRAY((this)), (l_index))
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN

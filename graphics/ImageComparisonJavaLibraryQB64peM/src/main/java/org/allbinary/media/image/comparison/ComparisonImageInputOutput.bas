@@ -94,7 +94,7 @@ FUNCTION ComparisonImageInputOutput__m_save_1__pO__xLong&& (this AS _INTEGER64, 
                     ComparisonImageInputOutput__m_save_1__pO__xLong = 0
                     EXIT FUNCTION
                 END IF
-                jdis = jm_save_2__hOU((this), (l_imageComparisonResult), jm_getFrame_0((l_imageComparisonResultFrameCacheable)))
+                jdis = jm_save_2__hOU__xImageComparisonResult_Long((this), (l_imageComparisonResult), jm_getFrame_0((l_imageComparisonResultFrameCacheable)))
                 IF (jexc <> 0) THEN
                     ComparisonImageInputOutput__m_save_1__pO__xLong = 0
                     EXIT FUNCTION

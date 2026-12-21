@@ -297,12 +297,15 @@ FUNCTION DemoCanvas__init_7&& (this AS _INTEGER64, p_abeClientInformation AS _IN
                 EXIT FUNCTION
             END IF
         END IF
-        IF (jm_isChangedFeature_1__hU(ChangedGameFeatureListener__s_getInstance_0, jgetf_SOUND(GameFeatureFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_isChangedFeature_1__hU(ChangedGameFeatureListener__s_getInstance_0, jgetf_SOUND(GameFeatureFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_mediaInit_0((this))
             IF (jexc <> 0) THEN
                 DemoCanvas__init_7 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            DemoCanvas__init_7 = 0
+            EXIT FUNCTION
         END IF
         jdis = DemoCanvas__uset_demoGameRunnable((this), DemoGameStartupRunnable__new_1((this)))
         IF (jexc <> 0) THEN
@@ -405,13 +408,16 @@ FUNCTION DemoCanvas__m_getCustomCommands_0&& (this AS _INTEGER64)
             DemoCanvas__m_getCustomCommands_0 = 0
             EXIT FUNCTION
         END IF
-        IF (J2MEUtil__s_isHTML_0 <> 0) THEN
+        IF ((J2MEUtil__s_isHTML_0 <> 0) _ANDALSO (jexc = 0)) THEN
             l_commandArray = jr_ain4(jr_newArray(4), 0, jgetf_START_COMMAND((l_gameCommandsFactory)), jgetf_DISPLAY(HighScoreCommands__s_getInstance_0), GameInputMappingCanvas__sget_DISPLAY, jgetf_DISPLAY_ABOUT((l_gameCommandsFactory)))
             IF (jexc <> 0) THEN
                 DemoCanvas__m_getCustomCommands_0 = 0
                 EXIT FUNCTION
             END IF
             DemoCanvas__m_getCustomCommands_0 = l_commandArray
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            DemoCanvas__m_getCustomCommands_0 = 0
             EXIT FUNCTION
         ELSE
             l_commandList = BasicArrayListD__new_0
@@ -429,19 +435,25 @@ FUNCTION DemoCanvas__m_getCustomCommands_0&& (this AS _INTEGER64)
                 DemoCanvas__m_getCustomCommands_0 = 0
                 EXIT FUNCTION
             END IF
-            IF (jm_isEnabled_0((l_inApplicationPurchaseFactory)) <> 0) THEN
+            IF ((jm_isEnabled_0((l_inApplicationPurchaseFactory)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_list = jm_getList_0(LockableFeatureFactory__s_getInstance_0)
                 IF (jexc <> 0) THEN
                     DemoCanvas__m_getCustomCommands_0 = 0
                     EXIT FUNCTION
                 END IF
-                IF ((jm_size_0((l_list)) > 0) _ANDALSO (jnot(jm_isPurchased_1__hO__xLockableFeature((l_inApplicationPurchaseFactory), jm_get_1__hI((l_list), 0))) <> 0)) THEN
+                IF (((jm_size_0((l_list)) > 0) _ANDALSO (jnot(jm_isPurchased_1__hO__xLockableFeature((l_inApplicationPurchaseFactory), jm_get_1__hI((l_list), 0))) <> 0)) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_add_1__hU((l_commandList), jgetf_BUY_COMMAND((l_gameCommandsFactory)))
                     IF (jexc <> 0) THEN
                         DemoCanvas__m_getCustomCommands_0 = 0
                         EXIT FUNCTION
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    DemoCanvas__m_getCustomCommands_0 = 0
+                    EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                DemoCanvas__m_getCustomCommands_0 = 0
+                EXIT FUNCTION
             END IF
             jdis = jm_add_1__hU((l_commandList), jgetf_DISPLAY(HighScoreCommands__s_getInstance_0))
             IF (jexc <> 0) THEN
@@ -503,7 +515,7 @@ FUNCTION DemoCanvas__m_initCommands_1__pO__xCommandListener&& (this AS _INTEGER6
     DIM l_commandArray AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N106765 AS _INTEGER64
+    DIM jfirst_N107076 AS _INTEGER64
     l_cmdListener = p_cmdListener
         jdis = jm_removeAllCommands_0((this))
         IF (jexc <> 0) THEN
@@ -516,14 +528,18 @@ FUNCTION DemoCanvas__m_initCommands_1__pO__xCommandListener&& (this AS _INTEGER6
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_commandArray))
+        IF (jexc <> 0) THEN
+            DemoCanvas__m_initCommands_1__pO__xCommandListener = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = 0
-            jfirst_N106765 = -1
+            jfirst_N107076 = -1
             DO
-                IF (NOT jfirst_N106765) THEN
+                IF (NOT jfirst_N107076) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N106765 = 0
+                jfirst_N107076 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -554,7 +570,7 @@ FUNCTION DemoCanvas__m_initPostPaint_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DemoCanvas__m_mediaInit_0&& (this AS _INTEGER64)
-        jdis = AllBinaryMediaManager__s_init_1__hU(EarlySoundsFactory__s_getInstance_0)
+        jdis = AllBinaryMediaManager__s_init_1__hU__xEarlySoundsFactory(EarlySoundsFactory__s_getInstance_0)
         IF (jexc <> 0) THEN
             DemoCanvas__m_mediaInit_0 = 0
             EXIT FUNCTION
@@ -636,12 +652,15 @@ FUNCTION DemoCanvas__m_initMenu_0&& (this AS _INTEGER64)
             DemoCanvas__m_initMenu_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_getMenuForm_0((this)) <> ScrollSelectionFormNoneFactory__s_getInstance_0) THEN
+        IF ((jm_getMenuForm_0((this)) <> ScrollSelectionFormNoneFactory__s_getInstance_0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setMenuInputProcessor_1__hO__xCommandFormInputProcessor((this), CommandFormInputProcessor__new_4(BasicArrayListD__new_0, (-1), (this), jm_getMenuForm_0((this))))
             IF (jexc <> 0) THEN
                 DemoCanvas__m_initMenu_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            DemoCanvas__m_initMenu_0 = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_open_0((this))
         IF (jexc <> 0) THEN
@@ -890,6 +909,10 @@ FUNCTION DemoCanvas__m_unPause_0&& (this AS _INTEGER64)
             EXIT FUNCTION
         END IF
         jdis = DemoCanvas__uset_gameRunnable((this), jgetf_gameRunnable(DemoCanvas__uget_gameCanvas((this))))
+        IF (jexc <> 0) THEN
+            DemoCanvas__m_unPause_0 = 0
+            EXIT FUNCTION
+        END IF
         jdis = jm_setPaused_1__hZ((this), 0)
         IF (jexc <> 0) THEN
             DemoCanvas__m_unPause_0 = 0
@@ -899,8 +922,11 @@ FUNCTION DemoCanvas__m_unPause_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DemoCanvas__m_isPausable_0&& (this AS _INTEGER64)
-        IF (jm_getUsedRunnable_0(CurrentDisplayableFactory__s_getInstance_0) = NullWaitGameRunnable__s_getInstance_0) THEN
+        IF ((jm_getUsedRunnable_0(CurrentDisplayableFactory__s_getInstance_0) = NullWaitGameRunnable__s_getInstance_0) _ANDALSO (jexc = 0)) THEN
             DemoCanvas__m_isPausable_0 = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            DemoCanvas__m_isPausable_0 = 0
             EXIT FUNCTION
         ELSE
             DemoCanvas__m_isPausable_0 = 0
@@ -1032,16 +1058,22 @@ FUNCTION DemoCanvas__m_demoStateChange_0&& (this AS _INTEGER64)
         IF (l_newState > 2) THEN
             l_newState = 0
         ELSEIF (l_newState = 2) THEN
-            IF (jnot(jm_isAnyHighScores_0(DemoCanvas__uget_highScoresHelper((this)))) <> 0) THEN
+            IF ((jnot(jm_isAnyHighScores_0(DemoCanvas__uget_highScoresHelper((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_newState = 0
+            ELSEIF (jexc <> 0) THEN
+                DemoCanvas__m_demoStateChange_0 = 0
+                EXIT FUNCTION
             ELSE
                 l_highScores = jm_getNextHighScores_0(DemoCanvas__uget_highScoresHelper((this)))
                 IF (jexc <> 0) THEN
                     DemoCanvas__m_demoStateChange_0 = 0
                     EXIT FUNCTION
                 END IF
-                IF (l_highScores = NullHighScoresSingletonFactory__s_getInstance_0) THEN
+                IF ((l_highScores = NullHighScoresSingletonFactory__s_getInstance_0) _ANDALSO (jexc = 0)) THEN
                     l_newState = 0
+                ELSEIF (jexc <> 0) THEN
+                    DemoCanvas__m_demoStateChange_0 = 0
+                    EXIT FUNCTION
                 ELSE
                     jdis = jm_setHighScores_1__hO__xHighScores(jm_getRealHighScoresPaintable_0((this)), (l_highScores))
                     IF (jexc <> 0) THEN
@@ -1087,12 +1119,15 @@ FUNCTION DemoCanvas__m_updateDemoState_0&& (this AS _INTEGER64)
                 DemoCanvas__m_updateDemoState_0 = 0
                 EXIT FUNCTION
             END IF
-            IF ((jnot(jm_isRunning_0(DemoCanvas__uget_demoGameRunnable((this)))) <> 0) _ANDALSO (jm_isInitialized_0(DemoCanvas__uget_gameCanvas((this))) <> 0)) THEN
+            IF (((jnot(jm_isRunning_0(DemoCanvas__uget_demoGameRunnable((this)))) <> 0) _ANDALSO (jm_isInitialized_0(DemoCanvas__uget_gameCanvas((this))) <> 0)) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_reset_0(jm_getSpecialAnimationInterface_0((this)))
                 IF (jexc <> 0) THEN
                     DemoCanvas__m_updateDemoState_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                DemoCanvas__m_updateDemoState_0 = 0
+                EXIT FUNCTION
             END IF
         ELSEIF (DemoCanvas__uget_state((this)) = 1) THEN
             jdis = DemoCanvas__uset_paintedSpecialAnimationInterface((this), SpecialAnimation__s_getInstance_0)
@@ -1225,27 +1260,39 @@ FUNCTION DemoCanvas__m_start_0&& (this AS _INTEGER64)
             DemoCanvas__m_start_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_getWait_0((this)) = jgetf_WAIT(NullWaitGameRunnable__s_getInstance_0)) THEN
+        IF ((jm_getWait_0((this)) = jgetf_WAIT(NullWaitGameRunnable__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setWait_1__hI((this), jm_getTempWait_0((this)))
             IF (jexc <> 0) THEN
                 DemoCanvas__m_start_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            DemoCanvas__m_start_0 = 0
+            EXIT FUNCTION
         END IF
     DemoCanvas__m_start_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DemoCanvas__m_preDemoProcess_0&& (this AS _INTEGER64)
-        IF ((jnot(jm_isInitialized_0(DemoCanvas__uget_gameCanvas((this)))) <> 0) _ORELSE (jm_getTitle_0(DemoCanvas__uget_gameCanvas((this))) = NullGameCanvas__sget_NO_GAME)) THEN
-            IF (AllBinaryMediaManager__s_update_0 <> 0) THEN
-                IF (jnot(jm_process_0(PrimaryPlayerQueueFactory__s_getInstance_0)) <> 0) THEN
+        IF (((jnot(jm_isInitialized_0(DemoCanvas__uget_gameCanvas((this)))) <> 0) _ORELSE (jm_getTitle_0(DemoCanvas__uget_gameCanvas((this))) = NullGameCanvas__sget_NO_GAME)) _ANDALSO (jexc = 0)) THEN
+            IF ((AllBinaryMediaManager__s_update_0 <> 0) _ANDALSO (jexc = 0)) THEN
+                IF ((jnot(jm_process_0(PrimaryPlayerQueueFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_process_0(SecondaryPlayerQueueFactory__s_getInstance_0)
                     IF (jexc <> 0) THEN
                         DemoCanvas__m_preDemoProcess_0 = 0
                         EXIT FUNCTION
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    DemoCanvas__m_preDemoProcess_0 = 0
+                    EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                DemoCanvas__m_preDemoProcess_0 = 0
+                EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            DemoCanvas__m_preDemoProcess_0 = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_update_0(DemoCanvas__uget_overlayPaintable((this)))
         IF (jexc <> 0) THEN
@@ -1282,19 +1329,22 @@ FUNCTION DemoCanvas__m_process_0&& (this AS _INTEGER64)
                 DemoCanvas__m_process_0 = 0
                 EXIT FUNCTION
             END IF
-            IF (jgetf_loopIndex((l_indexedAnimationBehavior)) < 1) THEN
+            IF ((jgetf_loopIndex((l_indexedAnimationBehavior)) < 1) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_setStartTimeTNT_0(DemoCanvas__uget_timeDelayHelper((this)))
                 IF (jexc <> 0) THEN
                     DemoCanvas__m_process_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                DemoCanvas__m_process_0 = 0
+                EXIT FUNCTION
             END IF
             l_demoGameMidlet = jm_getCustomCommandListener_0((this))
             IF (jexc <> 0) THEN
                 DemoCanvas__m_process_0 = 0
                 EXIT FUNCTION
             END IF
-            IF ((DemoCanvas__uget_gameCanvas((this)) <> NullGameCanvas__s_getInstance_0) _ANDALSO (jm_isGameOver_0(DemoCanvas__uget_gameCanvas((this))) <> 0)) THEN
+            IF (((DemoCanvas__uget_gameCanvas((this)) <> NullGameCanvas__s_getInstance_0) _ANDALSO (jm_isGameOver_0(DemoCanvas__uget_gameCanvas((this))) <> 0)) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_stopGameDemo_0((this))
                 IF (jexc <> 0) THEN
                     DemoCanvas__m_process_0 = 0
@@ -1325,8 +1375,11 @@ FUNCTION DemoCanvas__m_process_0&& (this AS _INTEGER64)
                     DemoCanvas__m_process_0 = 0
                     EXIT FUNCTION
                 END IF
-            ELSEIF ((DemoCanvas__uget_gameCanvas((this)) = NullGameCanvas__s_getInstance_0) _ANDALSO (jm_isReady_0((l_demoGameMidlet)) <> 0)) THEN
-                IF (jnot(jm_isRunning_0(DemoCanvas__uget_demoGameRunnable((this)))) <> 0) THEN
+            ELSEIF (jexc <> 0) THEN
+                DemoCanvas__m_process_0 = 0
+                EXIT FUNCTION
+            ELSEIF (((DemoCanvas__uget_gameCanvas((this)) = NullGameCanvas__s_getInstance_0) _ANDALSO (jm_isReady_0((l_demoGameMidlet)) <> 0)) _ANDALSO (jexc = 0)) THEN
+                IF ((jnot(jm_isRunning_0(DemoCanvas__uget_demoGameRunnable((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_startDemoGame_0((this))
                     IF (jexc <> 0) THEN
                         DemoCanvas__m_process_0 = 0
@@ -1352,7 +1405,13 @@ FUNCTION DemoCanvas__m_process_0&& (this AS _INTEGER64)
                         DemoCanvas__m_process_0 = 0
                         EXIT FUNCTION
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    DemoCanvas__m_process_0 = 0
+                    EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                DemoCanvas__m_process_0 = 0
+                EXIT FUNCTION
             END IF
         END IF
     DemoCanvas__m_process_0 = 0
@@ -1368,7 +1427,7 @@ FUNCTION DemoCanvas__m_startDemoGame_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DemoCanvas__m_stopGameDemo_0&& (this AS _INTEGER64)
-        IF (DemoCanvas__uget_gameCanvas((this)) <> NullGameCanvas__s_getInstance_0) THEN
+        IF ((DemoCanvas__uget_gameCanvas((this)) <> NullGameCanvas__s_getInstance_0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(DemoCanvas__uget_logUtil((this)), jr_str("Set Running False"), (this), jr_str("stopGameDemo"))
             IF (jexc <> 0) THEN
                 DemoCanvas__m_stopGameDemo_0 = 0
@@ -1379,6 +1438,9 @@ FUNCTION DemoCanvas__m_stopGameDemo_0&& (this AS _INTEGER64)
                 DemoCanvas__m_stopGameDemo_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            DemoCanvas__m_stopGameDemo_0 = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_join_1__hO(ThreadUtil__s_getInstance_0, DemoCanvas__uget_canvasThread((this)))
         IF (jexc <> 0) THEN
@@ -1402,8 +1464,12 @@ FUNCTION DemoCanvas__m_showGamePaintable_0&& (this AS _INTEGER64)
             DemoCanvas__m_showGamePaintable_0 = 0
             EXIT FUNCTION
         END IF
-        IF (((DemoCanvas__uget_gameCanvas((this)) <> NullGameCanvas__s_getInstance_0) _ANDALSO ((((jm_isRunning_0(DemoCanvas__uget_gameCanvas((this))) <> 0) _ORELSE (l_isDefault <> 0)) _ORELSE (SWTUtil__sget_isSWT <> 0)))) _ANDALSO (jnot(((-(jm_getType_0(DemoCanvas__uget_gameCanvas((this))) = NullGameCanvas__sget_TYPE)))) <> 0)) THEN
+        IF ((((DemoCanvas__uget_gameCanvas((this)) <> NullGameCanvas__s_getInstance_0) _ANDALSO ((((jm_isRunning_0(DemoCanvas__uget_gameCanvas((this))) <> 0) _ORELSE (l_isDefault <> 0)) _ORELSE (SWTUtil__sget_isSWT <> 0)))) _ANDALSO (jnot(((-(jm_getType_0(DemoCanvas__uget_gameCanvas((this))) = NullGameCanvas__sget_TYPE)))) <> 0)) _ANDALSO (jexc = 0)) THEN
             jdis = DemoCanvas__uset_gameRunnable((this), jgetf_gameRunnable(DemoCanvas__uget_gameCanvas((this))))
+            IF (jexc <> 0) THEN
+                DemoCanvas__m_showGamePaintable_0 = 0
+                EXIT FUNCTION
+            END IF
             jdis = PreLogUtil__s_put_3__hSOS(jr_str("Showing Game"), (this), (l_METHOD_NAME))
             IF (jexc <> 0) THEN
                 DemoCanvas__m_showGamePaintable_0 = 0
@@ -1414,6 +1480,9 @@ FUNCTION DemoCanvas__m_showGamePaintable_0&& (this AS _INTEGER64)
                 DemoCanvas__m_showGamePaintable_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            DemoCanvas__m_showGamePaintable_0 = 0
+            EXIT FUNCTION
         ELSE
             jdis = DemoCanvas__uset_gameRunnable((this), NullWaitGameRunnable__s_getInstance_0)
             IF (jexc <> 0) THEN
@@ -1446,19 +1515,25 @@ FUNCTION DemoCanvas__m_processGame_0&& (this AS _INTEGER64)
             DemoCanvas__m_processGame_0 = 0
             EXIT FUNCTION
         END IF
-        IF ((jnot(jm_isComplete_0(DemoCanvas__uget_specialAnimationInterface((this)))) <> 0) _ANDALSO (jm_isReadyForStateChange_0((this)) <> 0)) THEN
+        IF (((jnot(jm_isComplete_0(DemoCanvas__uget_specialAnimationInterface((this)))) <> 0) _ANDALSO (jm_isReadyForStateChange_0((this)) <> 0)) _ANDALSO (jexc = 0)) THEN
             jdis = jm_nextFrame_0(DemoCanvas__uget_specialAnimationInterface((this)))
             IF (jexc <> 0) THEN
                 DemoCanvas__m_processGame_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            DemoCanvas__m_processGame_0 = 0
+            EXIT FUNCTION
         END IF
-        IF ((jm_isTimeTNT_0(DemoCanvas__uget_timeDelayHelper((this))) <> 0) _ANDALSO (jm_isReadyForStateChange_0((this)) <> 0)) THEN
+        IF (((jm_isTimeTNT_0(DemoCanvas__uget_timeDelayHelper((this))) <> 0) _ANDALSO (jm_isReadyForStateChange_0((this)) <> 0)) _ANDALSO (jexc = 0)) THEN
             jdis = jm_demoStateChange_0((this))
             IF (jexc <> 0) THEN
                 DemoCanvas__m_processGame_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            DemoCanvas__m_processGame_0 = 0
+            EXIT FUNCTION
         ELSE
             jdis = jm_process_0((this))
             IF (jexc <> 0) THEN
@@ -1506,11 +1581,13 @@ FUNCTION DemoCanvas__m_run_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_isFeature_1__hU((l_features), jgetf_LOAD_ONDEMAND(MainFeatureFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_isFeature_1__hU((l_features), jgetf_LOAD_ONDEMAND(MainFeatureFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_end_0((l_progressCanvas))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 jdis = jm_addNormalPortion_2__hIS((l_progressCanvas), 50, jr_str("Demo Thread Running"))
                 IF (jexc <> 0) THEN
@@ -1533,8 +1610,8 @@ FUNCTION DemoCanvas__m_run_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_isDefault_1__hU((l_features), jgetf_OPENGL_AS_GAME_THREAD((l_openGLFeatureFactory))) <> 0) THEN
-                DO WHILE ((DemoCanvas__uget_gameCanvas((this)) = NullGameCanvas__s_getInstance_0) _ORELSE (jnot(jm_isInitialized_0(DemoCanvas__uget_gameCanvas((this)))) <> 0))
+            IF ((jm_isDefault_1__hU((l_features), jgetf_OPENGL_AS_GAME_THREAD((l_openGLFeatureFactory))) <> 0) _ANDALSO (jexc = 0)) THEN
+                DO WHILE (((DemoCanvas__uget_gameCanvas((this)) = NullGameCanvas__s_getInstance_0) _ORELSE (jnot(jm_isInitialized_0(DemoCanvas__uget_gameCanvas((this)))) <> 0)) _ANDALSO (jexc = 0))
                     jdis = jm_setStartTimeTNT_0(DemoCanvas__uget_loopTimeHelper((this)))
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -1571,8 +1648,10 @@ FUNCTION DemoCanvas__m_run_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF ((jm_isDefault_1__hU((l_features), jgetf_OPENGL_AS_GAME_THREAD((l_openGLFeatureFactory))) <> 0) _ORELSE (J2MEUtil__s_isHTML_0 <> 0)) THEN
+            IF (((jm_isDefault_1__hU((l_features), jgetf_OPENGL_AS_GAME_THREAD((l_openGLFeatureFactory))) <> 0) _ORELSE (J2MEUtil__s_isHTML_0 <> 0)) _ANDALSO (jexc = 0)) THEN
                 l_demoGameRunnable = DemoGameRunnable__new_1((this))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -1589,6 +1668,8 @@ FUNCTION DemoCanvas__m_run_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 jdis = jm_runCanvasLoop_0((this))
                 IF (jexc <> 0) THEN
@@ -1619,7 +1700,7 @@ FUNCTION DemoCanvas__m_run_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DemoCanvas__m_runCanvasLoop_0&& (this AS _INTEGER64)
-        DO WHILE (jm_isRunning_0((this)) <> 0)
+        DO WHILE ((jm_isRunning_0((this)) <> 0) _ANDALSO (jexc = 0))
             jdis = jm_run3_0((this))
             IF (jexc <> 0) THEN
                 EXIT DO
@@ -1679,7 +1760,7 @@ FUNCTION DemoCanvas__m_setRunning_1__pZ&& (this AS _INTEGER64, p_running AS _INT
             END IF
             IF (l_running <> 0) THEN
             ELSE
-                IF ((((jm_isDefault_1__hU((l_features), jgetf_OPENGL((l_openGLFeatureFactory))) <> 0) _ORELSE (J2MEUtil__s_isHTML_0 <> 0))) _ORELSE (SWTUtil__sget_isSWT <> 0)) THEN
+                IF (((((jm_isDefault_1__hU((l_features), jgetf_OPENGL((l_openGLFeatureFactory))) <> 0) _ORELSE (J2MEUtil__s_isHTML_0 <> 0))) _ORELSE (SWTUtil__sget_isSWT <> 0)) _ANDALSO (jexc = 0)) THEN
                     l_currentDisplayableFactory = CurrentDisplayableFactory__s_getInstance_0
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -1692,6 +1773,8 @@ FUNCTION DemoCanvas__m_setRunning_1__pZ&& (this AS _INTEGER64, p_running AS _INT
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
             END IF
             EXIT DO
@@ -1699,7 +1782,7 @@ FUNCTION DemoCanvas__m_setRunning_1__pZ&& (this AS _INTEGER64, p_running AS _INT
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            jdis = jm_put_4__hSOUU(DemoCanvas__uget_logUtil((this)), jgetf_EXCEPTION(DemoCanvas__uget_commonStrings((this))), (this), DemoCanvas__uget_SET_RUNNING((this)), (l_e))
+            jdis = jm_put_4__hSOSU(DemoCanvas__uget_logUtil((this)), jgetf_EXCEPTION(DemoCanvas__uget_commonStrings((this))), (this), DemoCanvas__uget_SET_RUNNING((this)), (l_e))
             IF (jexc <> 0) THEN
                 DemoCanvas__m_setRunning_1__pZ = 0
                 EXIT FUNCTION
@@ -1735,12 +1818,15 @@ FUNCTION DemoCanvas__m_end_0&& (this AS _INTEGER64)
             DemoCanvas__m_end_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isFeature_1__hU((l_features), jgetf_LOAD_ONDEMAND(MainFeatureFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_isFeature_1__hU((l_features), jgetf_LOAD_ONDEMAND(MainFeatureFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_start_0((l_progressCanvas))
             IF (jexc <> 0) THEN
                 DemoCanvas__m_end_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            DemoCanvas__m_end_0 = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_putF_3__hSOS(DemoCanvas__uget_logUtil((this)), jr_str("Demo End"), (this), jgetf_RUN(DemoCanvas__uget_commonStrings((this))))
         IF (jexc <> 0) THEN
@@ -1786,10 +1872,16 @@ END FUNCTION
 FUNCTION DemoCanvas__m_isDemoLoading_0&& (this AS _INTEGER64)
     DIM l_gameCanvas AS _INTEGER64
         l_gameCanvas = DemoCanvas__uget_gameCanvas((this))
-        IF (l_gameCanvas = NullGameCanvas__s_getInstance_0) THEN
+        IF ((l_gameCanvas = NullGameCanvas__s_getInstance_0) _ANDALSO (jexc = 0)) THEN
             DemoCanvas__m_isDemoLoading_0 = 1
             EXIT FUNCTION
-        ELSEIF (jm_isInitialized_0((l_gameCanvas)) <> 0) THEN
+        ELSEIF (jexc <> 0) THEN
+            DemoCanvas__m_isDemoLoading_0 = 0
+            EXIT FUNCTION
+        ELSEIF ((jm_isInitialized_0((l_gameCanvas)) <> 0) _ANDALSO (jexc = 0)) THEN
+            DemoCanvas__m_isDemoLoading_0 = 0
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
             DemoCanvas__m_isDemoLoading_0 = 0
             EXIT FUNCTION
         END IF
@@ -1961,8 +2053,11 @@ FUNCTION DemoCanvas__m_isRunningInAnotherThread_0&& (this AS _INTEGER64)
             DemoCanvas__m_isRunningInAnotherThread_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isDefault_1__hU((l_features), jgetf_OPENGL_AS_GAME_THREAD((l_openGLFeatureFactory))) <> 0) THEN
+        IF ((jm_isDefault_1__hU((l_features), jgetf_OPENGL_AS_GAME_THREAD((l_openGLFeatureFactory))) <> 0) _ANDALSO (jexc = 0)) THEN
             DemoCanvas__m_isRunningInAnotherThread_0 = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            DemoCanvas__m_isRunningInAnotherThread_0 = 0
             EXIT FUNCTION
         ELSE
             DemoCanvas__m_isRunningInAnotherThread_0 = jm_isRunning_0((this))

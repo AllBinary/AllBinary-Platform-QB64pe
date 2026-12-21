@@ -95,7 +95,7 @@ FUNCTION ImageUnifierJPanel__m_init_0&& (this AS _INTEGER64)
     DIM l_bufferedImageArray AS _INTEGER64
     DIM l_defaultListModel AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N72706 AS _INTEGER64
+    DIM jfirst_N72782 AS _INTEGER64
     DIM l_width AS _INTEGER64
     DIM l_height AS _INTEGER64
     DIM l_newWidth AS _INTEGER64
@@ -122,13 +122,13 @@ FUNCTION ImageUnifierJPanel__m_init_0&& (this AS _INTEGER64)
             END IF
             
                 l_index = 0
-                jfirst_N72706 = -1
+                jfirst_N72782 = -1
                 DO
-                    IF (NOT jfirst_N72706) THEN
+                    IF (NOT jfirst_N72782) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N72706 = 0
-                    IF (NOT (l_index < jr_alen((l_bufferedImageArray)))) THEN
+                    jfirst_N72782 = 0
+                    IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_bufferedImageArray))) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
                 l_width = jm_getWidth_0(jr_aget((l_bufferedImageArray), (l_index)))
@@ -141,7 +141,13 @@ FUNCTION ImageUnifierJPanel__m_init_0&& (this AS _INTEGER64)
                 END IF
                 l_newWidth = 52
                 l_oldRatio = jd((jf((l_width)) / jf((l_height))))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
                 l_newHeight = jr_d2i((jd((jf(jl2d((l_newWidth))) / jf((l_oldRatio))))))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
                 l_iconBufferedImage = jm_createBufferedImage_4__hOIIZ(ImageUtil__s_getInstance_0, jr_aget((l_bufferedImageArray), (l_index)), (l_newWidth), (l_newHeight), 1)
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -188,7 +194,7 @@ FUNCTION ImageUnifierJPanel__m_updateImage_0&& (this AS _INTEGER64)
     DIM l_bufferedImageArray AS _INTEGER64
     DIM l_tempBufferedImageArray AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N73585 AS _INTEGER64
+    DIM jfirst_N73661 AS _INTEGER64
     DIM l_indexedImageIcon AS _INTEGER64
     DIM l_bufferedImage AS _INTEGER64
     DIM l_totalImages AS _INTEGER64
@@ -206,13 +212,13 @@ FUNCTION ImageUnifierJPanel__m_updateImage_0&& (this AS _INTEGER64)
             END IF
             
                 l_index = 0
-                jfirst_N73585 = -1
+                jfirst_N73661 = -1
                 DO
-                    IF (NOT jfirst_N73585) THEN
+                    IF (NOT jfirst_N73661) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N73585 = 0
-                    IF (NOT (l_index < jr_alen((l_bufferedImageArray)))) THEN
+                    jfirst_N73661 = 0
+                    IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_bufferedImageArray))) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
                 l_indexedImageIcon = jm_getElementAt_1__hI(jm_getModel_0(ImageUnifierJPanel__uget_imageJList((this))), (l_index))
@@ -243,11 +249,13 @@ FUNCTION ImageUnifierJPanel__m_updateImage_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_length_0((l_averageRatioString)) > 4) THEN
-                l_averageRatioString = jm_substring_2__hII((l_averageRatioString), 0, 4)
+            IF ((jm_length_0((l_averageRatioString)) > 4) _ANDALSO (jexc = 0)) THEN
+                jdis = jasg(l_averageRatioString, jm_substring_2__hII((l_averageRatioString), 0, 4))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             jdis = jm_setText_1__hS(ImageUnifierJPanel__uget_avgRatioJTextField((this)), (l_averageRatioString))
             IF (jexc <> 0) THEN
@@ -257,13 +265,15 @@ FUNCTION ImageUnifierJPanel__m_updateImage_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jnot(jm_isEqual_2__hAI__xBufferedImageA_int(ImageUnifierJPanel__uget_imagesRatioUtil((this)), (l_tempBufferedImageArray), (l_totalImages))) <> 0) THEN
+            IF ((jnot(jm_isEqual_2__hAI__xBufferedImageA_int(ImageUnifierJPanel__uget_imagesRatioUtil((this)), (l_tempBufferedImageArray), (l_totalImages))) <> 0) _ANDALSO (jexc = 0)) THEN
                 IF (ImageUnifierJPanel__uget_isImageFillIn((this)) <> 0) THEN
                     jdis = jm_setEnabled_1__hZ(ImageUnifierJPanel__uget_fudgeItJButton((this)), 1)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             jdis = jm_updateImage_1__hA__xBufferedImageA((this), (l_tempBufferedImageArray))
             IF (jexc <> 0) THEN
@@ -291,7 +301,7 @@ FUNCTION ImageUnifierJPanel__m_updateImageWithFudgedImages_0&& (this AS _INTEGER
     DIM l_bufferedImageArray AS _INTEGER64
     DIM l_tempBufferedImageArray AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N74663 AS _INTEGER64
+    DIM jfirst_N74739 AS _INTEGER64
     DIM l_indexedImageIcon AS _INTEGER64
     DIM l_bufferedImage AS _INTEGER64
     DIM l_totalImages AS _INTEGER64
@@ -309,13 +319,13 @@ FUNCTION ImageUnifierJPanel__m_updateImageWithFudgedImages_0&& (this AS _INTEGER
             END IF
             
                 l_index = 0
-                jfirst_N74663 = -1
+                jfirst_N74739 = -1
                 DO
-                    IF (NOT jfirst_N74663) THEN
+                    IF (NOT jfirst_N74739) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N74663 = 0
-                    IF (NOT (l_index < jr_alen((l_bufferedImageArray)))) THEN
+                    jfirst_N74739 = 0
+                    IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_bufferedImageArray))) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
                 l_indexedImageIcon = jm_getElementAt_1__hI(jm_getModel_0(ImageUnifierJPanel__uget_imageJList((this))), (l_index))
@@ -405,7 +415,7 @@ FUNCTION ImageUnifierJPanel__m_updateOnPropertiesChange_0&& (this AS _INTEGER64)
     DIM l_imageUnifierCell AS _INTEGER64
     DIM l_cellRatio AS _INTEGER64
     DIM l_cellRatioString AS _INTEGER64
-        IF ((((jm_length_0(jm_getText_0(ImageUnifierJPanel__uget_rowsJTextField((this)))) > 0) _ANDALSO (jm_length_0(jm_getText_0(ImageUnifierJPanel__uget_columnsJTextField((this)))) > 0)) _ANDALSO (jm_length_0(jm_getText_0(ImageUnifierJPanel__uget_cellWidthJTextField((this)))) > 0)) _ANDALSO (jm_length_0(jm_getText_0(ImageUnifierJPanel__uget_cellHeightJTextField((this)))) > 0)) THEN
+        IF (((((jm_length_0(jm_getText_0(ImageUnifierJPanel__uget_rowsJTextField((this)))) > 0) _ANDALSO (jm_length_0(jm_getText_0(ImageUnifierJPanel__uget_columnsJTextField((this)))) > 0)) _ANDALSO (jm_length_0(jm_getText_0(ImageUnifierJPanel__uget_cellWidthJTextField((this)))) > 0)) _ANDALSO (jm_length_0(jm_getText_0(ImageUnifierJPanel__uget_cellHeightJTextField((this)))) > 0)) _ANDALSO (jexc = 0)) THEN
             jdis = ImageUnifierJPanel__uset_imageUnifierProperties((this), ImageUnifierProperties__new_0)
             IF (jexc <> 0) THEN
                 ImageUnifierJPanel__m_updateOnPropertiesChange_0 = 0
@@ -441,12 +451,15 @@ FUNCTION ImageUnifierJPanel__m_updateOnPropertiesChange_0&& (this AS _INTEGER64)
                 ImageUnifierJPanel__m_updateOnPropertiesChange_0 = 0
                 EXIT FUNCTION
             END IF
-            IF (jm_length_0((l_cellRatioString)) > 4) THEN
+            IF ((jm_length_0((l_cellRatioString)) > 4) _ANDALSO (jexc = 0)) THEN
                 l_cellRatioString = jm_substring_2__hII((l_cellRatioString), 0, 4)
                 IF (jexc <> 0) THEN
                     ImageUnifierJPanel__m_updateOnPropertiesChange_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                ImageUnifierJPanel__m_updateOnPropertiesChange_0 = 0
+                EXIT FUNCTION
             END IF
             jdis = jm_setText_1__hS(ImageUnifierJPanel__uget_cellRatioJTextField((this)), (l_cellRatioString))
             IF (jexc <> 0) THEN
@@ -458,6 +471,9 @@ FUNCTION ImageUnifierJPanel__m_updateOnPropertiesChange_0&& (this AS _INTEGER64)
                 ImageUnifierJPanel__m_updateOnPropertiesChange_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ImageUnifierJPanel__m_updateOnPropertiesChange_0 = 0
+            EXIT FUNCTION
         END IF
     ImageUnifierJPanel__m_updateOnPropertiesChange_0 = 0
     EXIT FUNCTION
@@ -904,7 +920,7 @@ FUNCTION ImageUnifierJPanel__m_jButton1ActionPerformed_1__pO__xActionEvent&& (th
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_filePath = jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_appendint_1__hU(jm_append_1__hS(jm_appendint_1__hU(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jm_substring_2__hII((l_filePath), 0, (l_extensionIndex))), jgetf_UNDERSCORE(CommonSeps__s_getInstance_0)), ji(jm_getColumns_0(ImageUnifierJPanel__uget_imageUnifierProperties((this))))), jr_str("_By_")), ji(jm_getRows_0(ImageUnifierJPanel__uget_imageUnifierProperties((this))))), jr_str("_Unified")), jgetf_PNG_EXTENSION(ImageUnifierJPanel__uget_imageStrings((this)))))
+            jdis = jasg(l_filePath, jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_appendint_1__hU__xInteger(jm_append_1__hS(jm_appendint_1__hU__xInteger(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jm_substring_2__hII((l_filePath), 0, (l_extensionIndex))), jgetf_UNDERSCORE(CommonSeps__s_getInstance_0)), ji(jm_getColumns_0(ImageUnifierJPanel__uget_imageUnifierProperties((this))))), jr_str("_By_")), ji(jm_getRows_0(ImageUnifierJPanel__uget_imageUnifierProperties((this))))), jr_str("_Unified")), jgetf_PNG_EXTENSION(ImageUnifierJPanel__uget_imageStrings((this))))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -954,8 +970,8 @@ FUNCTION ImageUnifierJPanel__m_downJButtonActionPerformed_1__pO__xActionEvent&& 
             ImageUnifierJPanel__m_downJButtonActionPerformed_1__pO__xActionEvent = 0
             EXIT FUNCTION
         END IF
-        IF ((l_index >= 0) _ANDALSO (ji((l_index + 1)) < jm_size_0((l_defaultListModel)))) THEN
-            l_indexedImageIcon = jm_removeAt_1((l_defaultListModel), (l_index))
+        IF (((l_index >= 0) _ANDALSO (ji((l_index + 1)) < jm_size_0((l_defaultListModel)))) _ANDALSO (jexc = 0)) THEN
+            l_indexedImageIcon = jm_remove_1__hI((l_defaultListModel), (l_index))
             IF (jexc <> 0) THEN
                 ImageUnifierJPanel__m_downJButtonActionPerformed_1__pO__xActionEvent = 0
                 EXIT FUNCTION
@@ -975,6 +991,9 @@ FUNCTION ImageUnifierJPanel__m_downJButtonActionPerformed_1__pO__xActionEvent&& 
                 ImageUnifierJPanel__m_downJButtonActionPerformed_1__pO__xActionEvent = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ImageUnifierJPanel__m_downJButtonActionPerformed_1__pO__xActionEvent = 0
+            EXIT FUNCTION
         END IF
     ImageUnifierJPanel__m_downJButtonActionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
@@ -996,7 +1015,7 @@ FUNCTION ImageUnifierJPanel__m_upJButtonActionPerformed_1__pO__xActionEvent&& (t
                 ImageUnifierJPanel__m_upJButtonActionPerformed_1__pO__xActionEvent = 0
                 EXIT FUNCTION
             END IF
-            l_indexedImageIcon = jm_removeAt_1((l_defaultListModel), (l_index))
+            l_indexedImageIcon = jm_remove_1__hI((l_defaultListModel), (l_index))
             IF (jexc <> 0) THEN
                 ImageUnifierJPanel__m_upJButtonActionPerformed_1__pO__xActionEvent = 0
                 EXIT FUNCTION
@@ -1026,7 +1045,7 @@ FUNCTION ImageUnifierJPanel__m_jButtonOrderActionPerformed_1__pO__xActionEvent&&
     DIM l_size AS _INTEGER64
     DIM l_last AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N85838 AS _INTEGER64
+    DIM jfirst_N85914 AS _INTEGER64
     DIM l_indexedImageIcon AS _INTEGER64
     l_evt = p_evt
         l_defaultListModel = jm_getModel_0(ImageUnifierJPanel__uget_imageJList((this)))
@@ -1042,16 +1061,16 @@ FUNCTION ImageUnifierJPanel__m_jButtonOrderActionPerformed_1__pO__xActionEvent&&
         l_last = ji((l_size - 1))
         
             l_index = l_last
-            jfirst_N85838 = -1
+            jfirst_N85914 = -1
             DO
-                IF (NOT jfirst_N85838) THEN
+                IF (NOT jfirst_N85914) THEN
                     l_index = ji((l_index - 1))
                 END IF
-                jfirst_N85838 = 0
+                jfirst_N85914 = 0
                 IF (NOT (l_index >= 0)) THEN
                     EXIT DO
                 END IF
-            l_indexedImageIcon = jm_removeAt_1((l_defaultListModel), (l_last))
+            l_indexedImageIcon = jm_remove_1__hI((l_defaultListModel), (l_last))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

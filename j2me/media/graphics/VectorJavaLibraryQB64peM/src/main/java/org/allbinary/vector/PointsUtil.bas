@@ -86,6 +86,10 @@ FUNCTION PointsUtil__m_adjustXY_3__pAII__xintAAA_int_int&& (this AS _INTEGER64, 
     l_x = p_x
     l_y = p_y
         l_size = jr_alen((l_points))
+        IF (jexc <> 0) THEN
+            PointsUtil__m_adjustXY_3__pAII__xintAAA_int_int = 0
+            EXIT FUNCTION
+        END IF
         l_newPoints = jr_newArray3((l_size), 0, 0)
         IF (jexc <> 0) THEN
             PointsUtil__m_adjustXY_3__pAII__xintAAA_int_int = 0
@@ -121,7 +125,7 @@ FUNCTION PointsUtil__m_adjustXY_3__pAII__xintAAA_int_int&& (this AS _INTEGER64, 
                     IF (NOT (l_index2 < l_size2)) THEN
                         EXIT DO
                     END IF
-                IF (jr_aget(jr_aget(jr_aget((l_points), (l_index)), (l_index2)), 0) <> 1000) THEN
+                IF ((jr_aget(jr_aget(jr_aget((l_points), (l_index)), (l_index2)), 0) <> 1000) _ANDALSO (jexc = 0)) THEN
                     jdis = jr_aset(jr_aget(jr_aget((l_newPoints), (l_index)), (l_index2)), 0, ji((jr_aget(jr_aget(jr_aget((l_points), (l_index)), (l_index2)), 0) + l_x)))
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -130,6 +134,8 @@ FUNCTION PointsUtil__m_adjustXY_3__pAII__xintAAA_int_int&& (this AS _INTEGER64, 
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 ELSE
                     jdis = jr_aset(jr_aget(jr_aget((l_newPoints), (l_index)), (l_index2)), 0, 1000)
                     IF (jexc <> 0) THEN
@@ -187,10 +193,10 @@ FUNCTION PointsUtil__m_adjust_3__pAII__xintAA_int_int&& (this AS _INTEGER64, p_p
                     l_index2 = ji((l_index2 + 1))
                 END IF
                 jfirst_N67001 = 0
-                IF (NOT (l_index2 < jr_alen((l_points)))) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index2 < jr_alen((l_points))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
-            IF (jr_aget(jr_aget((l_points), (l_index2)), 0) <> 1000) THEN
+            IF ((jr_aget(jr_aget((l_points), (l_index2)), 0) <> 1000) _ANDALSO (jexc = 0)) THEN
                 jdis = jr_aset(jr_aget((l_newPoints), (l_index2)), 0, ji((jr_aget(jr_aget((l_points), (l_index2)), 0) + l_x)))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -199,6 +205,8 @@ FUNCTION PointsUtil__m_adjust_3__pAII__xintAA_int_int&& (this AS _INTEGER64, p_p
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 jdis = jr_aset(jr_aget((l_newPoints), (l_index2)), 0, 1000)
                 IF (jexc <> 0) THEN

@@ -71,6 +71,10 @@ FUNCTION ComboSequenceAI__m_processAI_1__pO__xAllBinaryLayerManager&& (this AS _
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_artificialIntelligenceInterfaceArray))
+        IF (jexc <> 0) THEN
+            ComboSequenceAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = 0
             jfirst_N70265 = -1

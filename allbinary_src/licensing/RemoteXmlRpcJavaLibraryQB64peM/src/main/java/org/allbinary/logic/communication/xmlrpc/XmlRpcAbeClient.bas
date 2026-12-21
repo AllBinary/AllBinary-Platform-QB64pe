@@ -138,7 +138,7 @@ FUNCTION XmlRpcAbeClient__init_2&& (this AS _INTEGER64, p_clientInfo AS _INTEGER
     jdis = XmlRpcAbeClient__initFields((this))
         jdis = XmlRpcAbeClient__uset_remoteMethod((this), (l_remoteMethod))
         jdis = XmlRpcAbeClient__uset_clientInfo((this), (l_clientInfo))
-        IF (jm_getNumberOfLicenseServers_0((l_clientInfo)) > 1) THEN
+        IF ((jm_getNumberOfLicenseServers_0((l_clientInfo)) > 1) _ANDALSO (jexc = 0)) THEN
             jdis = XmlRpcAbeClient__uset_maxServers((this), ji((jm_getNumberOfLicenseServers_0((l_clientInfo)) - 2)))
             IF (jexc <> 0) THEN
                 XmlRpcAbeClient__init_2 = 0
@@ -149,9 +149,15 @@ FUNCTION XmlRpcAbeClient__init_2&& (this AS _INTEGER64, p_clientInfo AS _INTEGER
                 XmlRpcAbeClient__init_2 = 0
                 EXIT FUNCTION
             END IF
-        ELSEIF (jm_getNumberOfLicenseServers_0((l_clientInfo)) = 1) THEN
+        ELSEIF (jexc <> 0) THEN
+            XmlRpcAbeClient__init_2 = 0
+            EXIT FUNCTION
+        ELSEIF ((jm_getNumberOfLicenseServers_0((l_clientInfo)) = 1) _ANDALSO (jexc = 0)) THEN
             jdis = XmlRpcAbeClient__uset_maxServers((this), 0)
             jdis = XmlRpcAbeClient__uset_start((this), 0)
+        ELSEIF (jexc <> 0) THEN
+            XmlRpcAbeClient__init_2 = 0
+            EXIT FUNCTION
         END IF
         jdis = XmlRpcAbeClient__uset_isDone((this), 0)
         jdis = XmlRpcAbeClient__uset_server((this), XmlRpcAbeClient__uget_start((this)))
@@ -216,12 +222,15 @@ END FUNCTION
 FUNCTION XmlRpcAbeClient__m_tryAnother_1__pO__xAny&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     l_anyType = p_anyType
-        IF (XmlRpcAbeClient__u_getServer_0((this)) < XmlRpcAbeClient__u_getMaxServers_0((this))) THEN
+        IF ((XmlRpcAbeClient__u_getServer_0((this)) < XmlRpcAbeClient__u_getMaxServers_0((this))) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setServer_1__hI((this), ji((XmlRpcAbeClient__u_getServer_0((this)) + 1)))
             IF (jexc <> 0) THEN
                 XmlRpcAbeClient__m_tryAnother_1__pO__xAny = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            XmlRpcAbeClient__m_tryAnother_1__pO__xAny = 0
+            EXIT FUNCTION
         ELSE
             jdis = jm_setServer_1__hI((this), 0)
             IF (jexc <> 0) THEN
@@ -229,8 +238,11 @@ FUNCTION XmlRpcAbeClient__m_tryAnother_1__pO__xAny&& (this AS _INTEGER64, p_anyT
                 EXIT FUNCTION
             END IF
         END IF
-        IF ((XmlRpcAbeClient__u_getServer_0((this)) <> XmlRpcAbeClient__u_getStart_0((this))) _ANDALSO (jnot(XmlRpcAbeClient__u_isIsDone_0((this))) <> 0)) THEN
+        IF (((XmlRpcAbeClient__u_getServer_0((this)) <> XmlRpcAbeClient__u_getStart_0((this))) _ANDALSO (jnot(XmlRpcAbeClient__u_isIsDone_0((this))) <> 0)) _ANDALSO (jexc = 0)) THEN
             XmlRpcAbeClient__m_tryAnother_1__pO__xAny = jm_get_1__hO__xAny((this), (l_anyType))
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            XmlRpcAbeClient__m_tryAnother_1__pO__xAny = 0
             EXIT FUNCTION
         ELSE
             jdis = jm_setIsDone_1__hZ((this), 1)

@@ -116,7 +116,7 @@ FUNCTION CommandCurrentSelectionForm__m_initAnimations_0&& (this AS _INTEGER64)
             jfirst_N75437 = -1
             DO
                 jfirst_N75437 = 0
-                IF (NOT (jr_predec(l_index) >= 0)) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (jr_predec(l_index) >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jr_aset(CommandCurrentSelectionForm__uget_selectedAnimationArray((this)), (l_index), (l_nullAnimation))
@@ -133,7 +133,7 @@ FUNCTION CommandCurrentSelectionForm__m_initAnimations_0&& (this AS _INTEGER64)
             jfirst_N75551 = -1
             DO
                 jfirst_N75551 = 0
-                IF (NOT (jr_predec(l_index) >= 0)) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (jr_predec(l_index) >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jr_aset(CommandCurrentSelectionForm__uget_unSelectedAnimationArray((this)), (l_index), (l_nullAnimation))
@@ -158,7 +158,7 @@ FUNCTION CommandCurrentSelectionForm__m_addAll_1__pA__xABCustomItemA&& (this AS 
             jfirst_N75690 = -1
             DO
                 jfirst_N75690 = 0
-                IF (NOT (jr_predec(l_index) >= 0)) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (jr_predec(l_index) >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jm_addAt_2__hIO((this), (l_index), jr_aget((l_items), (l_index)))
@@ -193,7 +193,15 @@ FUNCTION CommandCurrentSelectionForm__m_addAt_2__pIO__xint_ABCustomItem&& (this 
             EXIT FUNCTION
         END IF
         l_buttonColor = jgetf_TRANSPARENT_GREY((l_basicColorFactory))
+        IF (jexc <> 0) THEN
+            CommandCurrentSelectionForm__m_addAt_2__pIO__xint_ABCustomItem = 0
+            EXIT FUNCTION
+        END IF
         l_selectedButtonColor = jgetf_TRANSPARENT_RED((l_basicColorFactory))
+        IF (jexc <> 0) THEN
+            CommandCurrentSelectionForm__m_addAt_2__pIO__xint_ABCustomItem = 0
+            EXIT FUNCTION
+        END IF
         l_width = jm_getMinimumWidth_0((l_item))
         IF (jexc <> 0) THEN
             CommandCurrentSelectionForm__m_addAt_2__pIO__xint_ABCustomItem = 0
@@ -208,12 +216,15 @@ FUNCTION CommandCurrentSelectionForm__m_addAt_2__pIO__xint_ABCustomItem&& (this 
         l_offset = ji((0 - (ji((CommandCurrentSelectionForm__uget_halfBorder((this)) + l_adjustedBorder)))))
         l_rectWidth = ji((ji((l_width + CommandCurrentSelectionForm__uget_border((this)))) - l_adjustedBorder))
         l_rectHeight = ji((ji((l_height + CommandCurrentSelectionForm__uget_border((this)))) - l_adjustedBorder))
-        IF ((J2MEUtil__s_isJ2ME_0 <> 0) _ORELSE (J2MEUtil__s_isHTML_0 <> 0)) THEN
+        IF (((J2MEUtil__s_isJ2ME_0 <> 0) _ORELSE (J2MEUtil__s_isHTML_0 <> 0)) _ANDALSO (jexc = 0)) THEN
             jdis = jr_aset(CommandCurrentSelectionForm__uget_selectedAnimationArray((this)), (l_index), RectangleAdjustedAnimation__new_5((l_rectWidth), (l_rectHeight), (l_offset), (l_offset), (l_selectedButtonColor)))
             IF (jexc <> 0) THEN
                 CommandCurrentSelectionForm__m_addAt_2__pIO__xint_ABCustomItem = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            CommandCurrentSelectionForm__m_addAt_2__pIO__xint_ABCustomItem = 0
+            EXIT FUNCTION
         ELSE
             jdis = jr_aset(CommandCurrentSelectionForm__uget_selectedAnimationArray((this)), (l_index), RectangleFilledAdjustedAnimation__new_5((l_rectWidth), (l_rectHeight), (l_offset), (l_offset), (l_selectedButtonColor)))
             IF (jexc <> 0) THEN
@@ -222,12 +233,15 @@ FUNCTION CommandCurrentSelectionForm__m_addAt_2__pIO__xint_ABCustomItem&& (this 
             END IF
         END IF
         l_adjustedBorder = 4
-        IF ((J2MEUtil__s_isJ2ME_0 <> 0) _ORELSE (J2MEUtil__s_isHTML_0 <> 0)) THEN
+        IF (((J2MEUtil__s_isJ2ME_0 <> 0) _ORELSE (J2MEUtil__s_isHTML_0 <> 0)) _ANDALSO (jexc = 0)) THEN
             jdis = jr_aset(CommandCurrentSelectionForm__uget_unSelectedAnimationArray((this)), (l_index), RectangleAdjustedAnimation__new_5((l_rectWidth), (l_rectHeight), (l_offset), (l_offset), (l_buttonColor)))
             IF (jexc <> 0) THEN
                 CommandCurrentSelectionForm__m_addAt_2__pIO__xint_ABCustomItem = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            CommandCurrentSelectionForm__m_addAt_2__pIO__xint_ABCustomItem = 0
+            EXIT FUNCTION
         ELSE
             jdis = jr_aset(CommandCurrentSelectionForm__uget_unSelectedAnimationArray((this)), (l_index), RectangleFilledAdjustedAnimation__new_5((l_rectWidth), (l_rectHeight), (l_offset), (l_offset), (l_buttonColor)))
             IF (jexc <> 0) THEN
@@ -250,7 +264,7 @@ FUNCTION CommandCurrentSelectionForm__m_updateAll_2__pOA__xGraphics_ABCustomItem
             jfirst_N76875 = -1
             DO
                 jfirst_N76875 = 0
-                IF (NOT (jr_predec(l_index) >= 0)) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (jr_predec(l_index) >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jm_preMeasurement_1__hO__xGraphics(jr_aget((l_items), (l_index)), (l_graphics))
@@ -290,7 +304,15 @@ FUNCTION CommandCurrentSelectionForm__m_updateAt_2__pIO__xint_ABCustomItem&& (th
             EXIT FUNCTION
         END IF
         l_buttonColor = jgetf_TRANSPARENT_GREY((l_basicColorFactory))
+        IF (jexc <> 0) THEN
+            CommandCurrentSelectionForm__m_updateAt_2__pIO__xint_ABCustomItem = 0
+            EXIT FUNCTION
+        END IF
         l_selectedButtonColor = jgetf_TRANSPARENT_RED((l_basicColorFactory))
+        IF (jexc <> 0) THEN
+            CommandCurrentSelectionForm__m_updateAt_2__pIO__xint_ABCustomItem = 0
+            EXIT FUNCTION
+        END IF
         l_width = jm_getMinimumWidth_0((l_item))
         IF (jexc <> 0) THEN
             CommandCurrentSelectionForm__m_updateAt_2__pIO__xint_ABCustomItem = 0
@@ -305,7 +327,7 @@ FUNCTION CommandCurrentSelectionForm__m_updateAt_2__pIO__xint_ABCustomItem&& (th
         l_offset = ji((0 - (ji((CommandCurrentSelectionForm__uget_halfBorder((this)) + l_adjustedBorder)))))
         l_rectWidth = ji((ji((l_width + CommandCurrentSelectionForm__uget_border((this)))) - l_adjustedBorder))
         l_rectHeight = ji((ji((l_height + CommandCurrentSelectionForm__uget_border((this)))) - l_adjustedBorder))
-        IF ((J2MEUtil__s_isJ2ME_0 <> 0) _ORELSE (J2MEUtil__s_isHTML_0 <> 0)) THEN
+        IF (((J2MEUtil__s_isJ2ME_0 <> 0) _ORELSE (J2MEUtil__s_isHTML_0 <> 0)) _ANDALSO (jexc = 0)) THEN
             l_rectangleAdjustedAnimation = jr_aget(CommandCurrentSelectionForm__uget_selectedAnimationArray((this)), (l_index))
             IF (jexc <> 0) THEN
                 CommandCurrentSelectionForm__m_updateAt_2__pIO__xint_ABCustomItem = 0
@@ -336,6 +358,9 @@ FUNCTION CommandCurrentSelectionForm__m_updateAt_2__pIO__xint_ABCustomItem&& (th
                 CommandCurrentSelectionForm__m_updateAt_2__pIO__xint_ABCustomItem = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            CommandCurrentSelectionForm__m_updateAt_2__pIO__xint_ABCustomItem = 0
+            EXIT FUNCTION
         ELSE
             l_rectangleAdjustedAnimation = jr_aget(CommandCurrentSelectionForm__uget_selectedAnimationArray((this)), (l_index))
             IF (jexc <> 0) THEN
@@ -369,7 +394,7 @@ FUNCTION CommandCurrentSelectionForm__m_updateAt_2__pIO__xint_ABCustomItem&& (th
             END IF
         END IF
         l_adjustedBorder = 4
-        IF ((J2MEUtil__s_isJ2ME_0 <> 0) _ORELSE (J2MEUtil__s_isHTML_0 <> 0)) THEN
+        IF (((J2MEUtil__s_isJ2ME_0 <> 0) _ORELSE (J2MEUtil__s_isHTML_0 <> 0)) _ANDALSO (jexc = 0)) THEN
             l_rectangleAdjustedAnimation = jr_aget(CommandCurrentSelectionForm__uget_unSelectedAnimationArray((this)), (l_index))
             IF (jexc <> 0) THEN
                 CommandCurrentSelectionForm__m_updateAt_2__pIO__xint_ABCustomItem = 0
@@ -400,6 +425,9 @@ FUNCTION CommandCurrentSelectionForm__m_updateAt_2__pIO__xint_ABCustomItem&& (th
                 CommandCurrentSelectionForm__m_updateAt_2__pIO__xint_ABCustomItem = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            CommandCurrentSelectionForm__m_updateAt_2__pIO__xint_ABCustomItem = 0
+            EXIT FUNCTION
         ELSE
             l_rectangleAdjustedAnimation = jr_aget(CommandCurrentSelectionForm__uget_unSelectedAnimationArray((this)), (l_index))
             IF (jexc <> 0) THEN

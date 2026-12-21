@@ -43,12 +43,15 @@ FUNCTION GenericViewTag__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = GenericViewTag__initFields((this))
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(GenericViewTag__uget_logUtil((this)), jgetf_START(GenericViewTag__uget_commonStrings((this))), (this), jgetf_CONSTRUCTOR(GenericViewTag__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
                 GenericViewTag__init_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            GenericViewTag__init_0 = 0
+            EXIT FUNCTION
         END IF
     GenericViewTag__init_0 = 0
     EXIT FUNCTION

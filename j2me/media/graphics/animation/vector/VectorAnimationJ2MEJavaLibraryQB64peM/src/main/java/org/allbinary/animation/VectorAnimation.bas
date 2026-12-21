@@ -59,6 +59,10 @@ FUNCTION VectorAnimation__s_createVectorAnimation_3__pAOO&& (p_currentPoints2 AS
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_currentPoints2))
+        IF (jexc <> 0) THEN
+            VectorAnimation__s_createVectorAnimation_3__pAOO = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = 0
             jfirst_N69151 = -1
@@ -131,8 +135,11 @@ FUNCTION VectorAnimation__m_setBasicColorP_1__pO__xBasicColor&& (this AS _INTEGE
     DIM l_changed AS _INTEGER64
     l_basicColor = p_basicColor
         l_changed = 0
-        IF ((jm_getBasicColorP_0((this)) = 0) _ORELSE (jm_intValue_0(jm_getBasicColorP_0((this))) <> jm_intValue_0((l_basicColor)))) THEN
+        IF (((jm_getBasicColorP_0((this)) = 0) _ORELSE (jm_intValue_0(jm_getBasicColorP_0((this))) <> jm_intValue_0((l_basicColor)))) _ANDALSO (jexc = 0)) THEN
             l_changed = 1
+        ELSEIF (jexc <> 0) THEN
+            VectorAnimation__m_setBasicColorP_1__pO__xBasicColor = 0
+            EXIT FUNCTION
         END IF
         jdis = IndexedAnimation__m_setBasicColorP_1__hO__xBasicColor((this), (l_basicColor))
         IF (jexc <> 0) THEN
@@ -154,8 +161,11 @@ FUNCTION VectorAnimation__m_changeBasicColor_1__pO__xBasicColor&& (this AS _INTE
     DIM l_changed AS _INTEGER64
     l_basicColor = p_basicColor
         l_changed = 0
-        IF ((jm_getChangeBasicColor_0((this)) = 0) _ORELSE (jm_intValue_0(jm_getChangeBasicColor_0((this))) <> jm_intValue_0((l_basicColor)))) THEN
+        IF (((jm_getChangeBasicColor_0((this)) = 0) _ORELSE (jm_intValue_0(jm_getChangeBasicColor_0((this))) <> jm_intValue_0((l_basicColor)))) _ANDALSO (jexc = 0)) THEN
             l_changed = 1
+        ELSEIF (jexc <> 0) THEN
+            VectorAnimation__m_changeBasicColor_1__pO__xBasicColor = 0
+            EXIT FUNCTION
         END IF
         jdis = IndexedAnimation__m_changeBasicColor_1__hO__xBasicColor((this), (l_basicColor))
         IF (jexc <> 0) THEN
@@ -282,21 +292,24 @@ FUNCTION VectorAnimation__m_paintVectors_3__pOII__xGraphics_int_int&& (this AS _
                 EXIT DO
             END IF
             l_size = jr_alen((l_currentPointsFrame))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             l_index = ji((l_size - 2))
             DO WHILE (jr_predec(l_index) >= 0)
-                l_nextPoint = jr_aget((l_currentPointsFrame), (l_index))
+                jdis = jasg(l_nextPoint, jr_aget((l_currentPointsFrame), (l_index)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_point = jr_aget((l_currentPointsFrame), ji((l_index + 1)))
+                jdis = jasg(l_point, jr_aget((l_currentPointsFrame), ji((l_index + 1))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_nextPointX = jr_aget((l_nextPoint), 0)
+                jdis = jasg(l_nextPointX, jr_aget((l_nextPoint), 0))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_nextPointY = jr_aget((l_nextPoint), 1)
+                jdis = jasg(l_nextPointY, jr_aget((l_nextPoint), 1))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF

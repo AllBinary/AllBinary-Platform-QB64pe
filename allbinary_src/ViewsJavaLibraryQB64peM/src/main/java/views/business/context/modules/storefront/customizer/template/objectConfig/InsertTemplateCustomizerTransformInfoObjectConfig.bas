@@ -133,12 +133,15 @@ FUNCTION InsertTemplateCustomizerTransformInfoObjectConfig__m_set_1__pS&& (this 
     DIM l_parentComponentsNode AS _INTEGER64
     DIM l_transformInfoDomNodeView AS _INTEGER64
     l_aParentViewName = p_aParentViewName
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(InsertTemplateCustomizerTransformInfoObjectConfig__uget_logUtil((this)), jr_concat(jr_str("Setting: "), (l_aParentViewName)), (this), jr_str("set()"))
             IF (jexc <> 0) THEN
                 InsertTemplateCustomizerTransformInfoObjectConfig__m_set_1__pS = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            InsertTemplateCustomizerTransformInfoObjectConfig__m_set_1__pS = 0
+            EXIT FUNCTION
         END IF
         l_document = jm_toXmlDoc_0((this))
         IF (jexc <> 0) THEN
@@ -150,13 +153,16 @@ FUNCTION InsertTemplateCustomizerTransformInfoObjectConfig__m_set_1__pS&& (this 
             InsertTemplateCustomizerTransformInfoObjectConfig__m_set_1__pS = 0
             EXIT FUNCTION
         END IF
-        IF ((l_parentComponentsNodeList <> 0) _ANDALSO (jm_getLength_0((l_parentComponentsNodeList)) > 0)) THEN
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF (((l_parentComponentsNodeList <> 0) _ANDALSO (jm_getLength_0((l_parentComponentsNodeList)) > 0)) _ANDALSO (jexc = 0)) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(InsertTemplateCustomizerTransformInfoObjectConfig__uget_logUtil((this)), jr_str("Replacing"), (this), jr_str("set()"))
                 IF (jexc <> 0) THEN
                     InsertTemplateCustomizerTransformInfoObjectConfig__m_set_1__pS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                InsertTemplateCustomizerTransformInfoObjectConfig__m_set_1__pS = 0
+                EXIT FUNCTION
             END IF
             l_componentNode = jm_item_1__hI(jm_getChildNodes_0(jm_item_1__hI((l_parentComponentsNodeList), 0)), 0)
             IF (jexc <> 0) THEN
@@ -170,18 +176,24 @@ FUNCTION InsertTemplateCustomizerTransformInfoObjectConfig__m_set_1__pS&& (this 
                     EXIT FUNCTION
                 END IF
             END IF
-            jdis = jm_appendChild_1__hU(jm_item_1__hI((l_parentComponentsNodeList), 0), jm_toXmlNode_1__hO__xDocument(TransformInfoDomNodeView__new_1((l_aParentViewName)), (l_document)))
+            jdis = jm_appendChild_1__hU__xNode(jm_item_1__hI((l_parentComponentsNodeList), 0), jm_toXmlNode_1__hO__xDocument(TransformInfoDomNodeView__new_b_1((l_aParentViewName)), (l_document)))
             IF (jexc <> 0) THEN
                 InsertTemplateCustomizerTransformInfoObjectConfig__m_set_1__pS = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            InsertTemplateCustomizerTransformInfoObjectConfig__m_set_1__pS = 0
+            EXIT FUNCTION
         ELSE
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(InsertTemplateCustomizerTransformInfoObjectConfig__uget_logUtil((this)), jr_str("Setting"), (this), jr_str("set()"))
                 IF (jexc <> 0) THEN
                     InsertTemplateCustomizerTransformInfoObjectConfig__m_set_1__pS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                InsertTemplateCustomizerTransformInfoObjectConfig__m_set_1__pS = 0
+                EXIT FUNCTION
             END IF
             l_objectConfigNode = jm_item_1__hI(jm_getElementsByTagName_1__hS((l_document), jgetf_NAME(TransformInfoObjectConfigData__s_getInstance_0)), 0)
             IF (jexc <> 0) THEN
@@ -198,12 +210,12 @@ FUNCTION InsertTemplateCustomizerTransformInfoObjectConfig__m_set_1__pS&& (this 
                 InsertTemplateCustomizerTransformInfoObjectConfig__m_set_1__pS = 0
                 EXIT FUNCTION
             END IF
-            l_transformInfoDomNodeView = TransformInfoDomNodeView__new_1((l_aParentViewName))
+            l_transformInfoDomNodeView = TransformInfoDomNodeView__new_b_1((l_aParentViewName))
             IF (jexc <> 0) THEN
                 InsertTemplateCustomizerTransformInfoObjectConfig__m_set_1__pS = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_appendChild_1__hU((l_parentComponentsNode), jm_toXmlNode_1__hO__xDocument((l_transformInfoDomNodeView), (l_document)))
+            jdis = jm_appendChild_1__hU__xNode((l_parentComponentsNode), jm_toXmlNode_1__hO__xDocument((l_transformInfoDomNodeView), (l_document)))
             IF (jexc <> 0) THEN
                 InsertTemplateCustomizerTransformInfoObjectConfig__m_set_1__pS = 0
                 EXIT FUNCTION

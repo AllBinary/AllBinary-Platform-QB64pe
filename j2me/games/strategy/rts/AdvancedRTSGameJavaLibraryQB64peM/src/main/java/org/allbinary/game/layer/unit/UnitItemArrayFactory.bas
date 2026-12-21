@@ -87,6 +87,10 @@ FUNCTION UnitItemArrayFactory__m_createFlagItem_2__pOO__xFlagGameResources_Layer
     l_flagResources = p_flagResources
     l_layerInterfaceFactoryInterface = p_layerInterfaceFactoryInterface
         l_name = jgetf_NAME((l_flagResources))
+        IF (jexc <> 0) THEN
+            UnitItemArrayFactory__m_createFlagItem_2__pOO__xFlagGameResources_LayerInterfaceFactoryInterface = 0
+            EXIT FUNCTION
+        END IF
         l_index = jm_indexOf_1__hS((l_name), jgetf_SPACE(UnitItemArrayFactory__uget_commonSeps((this))))
         IF (jexc <> 0) THEN
             UnitItemArrayFactory__m_createFlagItem_2__pOO__xFlagGameResources_LayerInterfaceFactoryInterface = 0
@@ -159,12 +163,14 @@ FUNCTION UnitItemArrayFactory__m_indexOf_1__pO__xBasicGameResources&& (this AS _
                     l_index = ji((l_index - 1))
                 END IF
                 jfirst_N79080 = 0
-                IF (NOT (l_index >= 0)) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
-            IF (jr_aget(UnitItemArrayFactory__uget_resources((this)), (l_index)) = l_basicGameResources) THEN
+            IF ((jr_aget(UnitItemArrayFactory__uget_resources((this)), (l_index)) = l_basicGameResources) _ANDALSO (jexc = 0)) THEN
                 UnitItemArrayFactory__m_indexOf_1__pO__xBasicGameResources = l_index
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN

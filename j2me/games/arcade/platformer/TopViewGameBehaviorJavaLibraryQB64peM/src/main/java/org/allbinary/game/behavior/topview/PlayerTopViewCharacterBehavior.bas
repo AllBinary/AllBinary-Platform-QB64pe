@@ -70,7 +70,7 @@ FUNCTION PlayerTopViewCharacterBehavior__m_terrainEvent_6__pOOIIAO__xAllBinaryLa
     l_y = p_y
     l_geographicMapInterfaceArray = p_geographicMapInterfaceArray
     l_geographicMapCellPosition = p_geographicMapCellPosition
-        jdis = jm_fireEvent_1__hU(TrackingEventHandler__s_getInstance_0, jm_getNextInstance_1__hO__xAllBinaryLayer(TrackingEventCircularStaticPool__s_getInstance_0, (l_layer)))
+        jdis = jm_fireEvent_1__hU__xTrackingEvent(TrackingEventHandler__s_getInstance_0, jm_getNextInstance_1__hO__xAllBinaryLayer(TrackingEventCircularStaticPool__s_getInstance_0, (l_layer)))
         IF (jexc <> 0) THEN
             PlayerTopViewCharacterBehavior__m_terrainEvent_6__pOOIIAO__xAllBinaryLayer_Direction_int_int_BasicGeographicMapA_GeographicMapCellPosition = 0
             EXIT FUNCTION

@@ -138,7 +138,7 @@ END FUNCTION
 FUNCTION SearchRequest__m_getFileBaseNameNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-        SearchRequest__m_getFileBaseNameNode_1__pO__xDocument = ModDomHelper__s_createNameValueNodes_3__hOSO((l_document), SearchData__sget_FILENAME, jm_getFileBaseName_0((this)))
+        SearchRequest__m_getFileBaseNameNode_1__pO__xDocument = ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), SearchData__sget_FILENAME, jm_getFileBaseName_0((this)))
         EXIT FUNCTION
     SearchRequest__m_getFileBaseNameNode_1__pO__xDocument = 0
     EXIT FUNCTION

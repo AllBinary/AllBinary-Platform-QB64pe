@@ -60,7 +60,10 @@ FUNCTION UpdateValidationView__m_isValid_0&& (this AS _INTEGER64)
             UpdateValidationView__m_isValid_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isValid_0(UpdateValidationView__uget_streetAddress((this))) = 0) THEN
+        IF ((jm_isValid_0(UpdateValidationView__uget_streetAddress((this))) = 0) _ANDALSO (jexc = 0)) THEN
+            UpdateValidationView__m_isValid_0 = 0
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
             UpdateValidationView__m_isValid_0 = 0
             EXIT FUNCTION
         END IF

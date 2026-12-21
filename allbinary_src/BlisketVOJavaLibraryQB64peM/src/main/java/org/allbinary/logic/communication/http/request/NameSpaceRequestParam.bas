@@ -99,12 +99,15 @@ FUNCTION NameSpaceRequestParam__init_2&& (this AS _INTEGER64, p_nameSpace AS _IN
             NameSpaceRequestParam__init_2 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_HTTPREQUEST(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_HTTPREQUEST(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(NameSpaceRequestParam__uget_logUtil((this)), jr_concat(jr_str(CHR$(10) + "Sep Tokens: "), jm_toString_0((l_nameSpaceWithPropertiesVector))), (this), jr_str("NameSpaceRequestParam()"))
             IF (jexc <> 0) THEN
                 NameSpaceRequestParam__init_2 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            NameSpaceRequestParam__init_2 = 0
+            EXIT FUNCTION
         END IF
         l_nameSpaceAndPropertiesTokenizer = Tokenizer__new_1(NameSpaceRequestParamData__sget_PROPERTIES)
         IF (jexc <> 0) THEN
@@ -136,13 +139,15 @@ FUNCTION NameSpaceRequestParam__init_2&& (this AS _INTEGER64, p_nameSpace AS _IN
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_HTTPREQUEST(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_HTTPREQUEST(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(NameSpaceRequestParam__uget_logUtil((this)), jr_concat(jr_str(CHR$(10) + "PackageName and PackageName Properties Tokens: "), jm_toString_0((l_nameSpaceAndPropertiesVector))), (this), jr_str("NameSpaceRequestParam()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (jm_size_0((l_nameSpaceAndPropertiesVector)) > 0) THEN
+            IF ((jm_size_0((l_nameSpaceAndPropertiesVector)) > 0) _ANDALSO (jexc = 0)) THEN
                 l_packageName = jm_get_1__hI((l_nameSpaceAndPropertiesVector), 0)
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -157,7 +162,7 @@ FUNCTION NameSpaceRequestParam__init_2&& (this AS _INTEGER64, p_nameSpace AS _IN
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_size_0((l_nameSpaceAndPropertiesVector)) > 1) THEN
+                IF ((jm_size_0((l_nameSpaceAndPropertiesVector)) > 1) _ANDALSO (jexc = 0)) THEN
                     l_properties = jm_get_1__hI((l_nameSpaceAndPropertiesVector), 1)
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -170,20 +175,27 @@ FUNCTION NameSpaceRequestParam__init_2&& (this AS _INTEGER64, p_nameSpace AS _IN
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 l_packageIndex = ji((l_packageIndex + 1))
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
         LOOP
         IF (jexc <> 0) THEN
             NameSpaceRequestParam__init_2 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_HTTPREQUEST(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_HTTPREQUEST(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(NameSpaceRequestParam__uget_logUtil((this)), jr_concat(jr_str("NameSpace: "), jm_toString_0(NameSpaceRequestParam__uget_nameSpaceVector((this)))), (this), jr_str("NameSpaceRequestParam()"))
             IF (jexc <> 0) THEN
                 NameSpaceRequestParam__init_2 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            NameSpaceRequestParam__init_2 = 0
+            EXIT FUNCTION
         END IF
     NameSpaceRequestParam__init_2 = 0
     EXIT FUNCTION
@@ -201,12 +213,15 @@ FUNCTION NameSpaceRequestParam__new_2&& (p_nameSpace AS _INTEGER64, p_value AS _
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NameSpaceRequestParam__m_getPackages_0&& (this AS _INTEGER64)
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_HTTPREQUEST(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_HTTPREQUEST(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(NameSpaceRequestParam__uget_logUtil((this)), jr_concat(jr_str("NameSpace: "), jm_toString_0(NameSpaceRequestParam__uget_nameSpaceVector((this)))), (this), jr_str("getPackages()"))
             IF (jexc <> 0) THEN
                 NameSpaceRequestParam__m_getPackages_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            NameSpaceRequestParam__m_getPackages_0 = 0
+            EXIT FUNCTION
         END IF
         NameSpaceRequestParam__m_getPackages_0 = NameSpaceRequestParam__uget_nameSpaceVector((this))
         EXIT FUNCTION
@@ -229,12 +244,15 @@ FUNCTION NameSpaceRequestParam__m_getPackageProperties_1__pI&& (this AS _INTEGER
                 EXIT FUNCTION
             END IF
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_HTTPREQUEST(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_HTTPREQUEST(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(NameSpaceRequestParam__uget_logUtil((this)), jr_concat(jr_str("Package Properties: "), jm_toString_0((l_packagePropertiesHashMap))), (this), jr_str("getPackagesProperties()"))
             IF (jexc <> 0) THEN
                 NameSpaceRequestParam__m_getPackageProperties_1__pI = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            NameSpaceRequestParam__m_getPackageProperties_1__pI = 0
+            EXIT FUNCTION
         END IF
         NameSpaceRequestParam__m_getPackageProperties_1__pI = l_packagePropertiesHashMap
         EXIT FUNCTION
@@ -242,12 +260,15 @@ FUNCTION NameSpaceRequestParam__m_getPackageProperties_1__pI&& (this AS _INTEGER
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NameSpaceRequestParam__m_getValue_0&& (this AS _INTEGER64)
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_HTTPREQUEST(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_HTTPREQUEST(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(NameSpaceRequestParam__uget_logUtil((this)), jr_concat(jr_str(CHR$(10) + "Value: "), NameSpaceRequestParam__uget_value((this))), (this), jr_str("getValue()"))
             IF (jexc <> 0) THEN
                 NameSpaceRequestParam__m_getValue_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            NameSpaceRequestParam__m_getValue_0 = 0
+            EXIT FUNCTION
         END IF
         NameSpaceRequestParam__m_getValue_0 = NameSpaceRequestParam__uget_value((this))
         EXIT FUNCTION
@@ -314,26 +335,30 @@ FUNCTION NameSpaceRequestParam__m_generatePackagePropertiesHashMap_1__pS&& (this
                 EXIT DO
             END IF
             l_index2 = 0
-            DO WHILE (l_index2 < jm_size_0((l_propertyNameValueVector)))
+            DO WHILE ((l_index2 < jm_size_0((l_propertyNameValueVector))) _ANDALSO (jexc = 0))
                 l_propertyName = jm_get_1__hI((l_propertyNameValueVector), jr_postinc(l_index2))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_size_0((l_propertyNameValueVector)) > 1) THEN
+                IF ((jm_size_0((l_propertyNameValueVector)) > 1) _ANDALSO (jexc = 0)) THEN
                     l_propertyValue = jm_get_1__hI((l_propertyNameValueVector), jr_postinc(l_index2))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_HTTPREQUEST(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                    IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_HTTPREQUEST(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                         jdis = jm_putF_3__hSOS(NameSpaceRequestParam__uget_logUtil((this)), jr_concat(jr_concat(jr_concat(jr_str(CHR$(10) + "Property Name: "), (l_propertyName)), jr_str(CHR$(10) + "Property Value: ")), (l_propertyValue)), (this), jr_str("generatePackagePropertiesHashMap()"))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     END IF
                     jdis = jm_put_2__hSS((l_packagePropertiesHashMap), (l_propertyName), (l_propertyValue))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 ELSE
                     jdis = jm_put_2__hSS((l_packagePropertiesHashMap), (l_propertyName), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
                     IF (jexc <> 0) THEN

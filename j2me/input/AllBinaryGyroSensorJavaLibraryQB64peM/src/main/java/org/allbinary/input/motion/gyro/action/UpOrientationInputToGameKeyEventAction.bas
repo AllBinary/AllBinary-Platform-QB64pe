@@ -45,12 +45,15 @@ FUNCTION UpOrientationInputToGameKeyEventAction__initFields&& (this AS _INTEGER6
 END FUNCTION
 FUNCTION UpOrientationInputToGameKeyEventAction__s_getInstance_0&&
     jdis = UpOrientationInputToGameKeyEventAction__clinit
-        IF (UpOrientationInputToGameKeyEventAction__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+        IF ((UpOrientationInputToGameKeyEventAction__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             jdis = UpOrientationInputToGameKeyEventAction__sset_instance(UpOrientationInputToGameKeyEventAction__new_0)
             IF (jexc <> 0) THEN
                 UpOrientationInputToGameKeyEventAction__s_getInstance_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            UpOrientationInputToGameKeyEventAction__s_getInstance_0 = 0
+            EXIT FUNCTION
         END IF
         UpOrientationInputToGameKeyEventAction__s_getInstance_0 = UpOrientationInputToGameKeyEventAction__sget_instance
         EXIT FUNCTION

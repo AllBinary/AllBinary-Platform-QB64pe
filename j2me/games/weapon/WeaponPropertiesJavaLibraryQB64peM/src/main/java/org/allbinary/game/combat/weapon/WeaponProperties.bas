@@ -184,6 +184,10 @@ FUNCTION WeaponProperties__init_5&& (this AS _INTEGER64, p_reloadTime AS _INTEGE
                 EXIT FUNCTION
             END IF
             l_value = (jldiv((l_unscaledDamage), (l_scaledDissipation)))
+            IF (jexc <> 0) THEN
+                WeaponProperties__init_5 = 0
+                EXIT FUNCTION
+            END IF
             jdis = jm_setRange_1__hI((this), jidiv(ji((jlmul((l_value), 9))), 10))
             IF (jexc <> 0) THEN
                 WeaponProperties__init_5 = 0

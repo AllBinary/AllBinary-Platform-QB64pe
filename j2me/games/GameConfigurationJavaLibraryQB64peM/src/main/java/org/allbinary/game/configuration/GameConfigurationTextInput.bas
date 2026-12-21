@@ -101,7 +101,7 @@ FUNCTION GameConfigurationTextInput__init_2&& (this AS _INTEGER64, p_label AS _I
             GameConfigurationTextInput__init_2 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hOO(GameConfigurationTextInput__sget_hashtable, jm_getLabel_0((this)), (this))
+        jdis = jm_put_2__hSO(GameConfigurationTextInput__sget_hashtable, jm_getLabel_0((this)), (this))
         IF (jexc <> 0) THEN
             GameConfigurationTextInput__init_2 = 0
             EXIT FUNCTION

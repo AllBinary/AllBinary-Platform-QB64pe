@@ -95,8 +95,11 @@ FUNCTION SmallIntegerSingletonFactory__m_getMin_0&& (this AS _INTEGER64)
             EXIT FUNCTION
         END IF
         IF (SmallIntegerSingletonFactory__uget_MIN((this)) <= l_minAllowed) THEN
-            IF (J2MEUtil__s_isJ2ME_0 <> 0) THEN
-            ELSEIF (AndroidUtil__s_isAndroid_0 <> 0) THEN
+            IF ((J2MEUtil__s_isJ2ME_0 <> 0) _ANDALSO (jexc = 0)) THEN
+            ELSEIF (jexc <> 0) THEN
+                SmallIntegerSingletonFactory__m_getMin_0 = 0
+                EXIT FUNCTION
+            ELSEIF ((AndroidUtil__s_isAndroid_0 <> 0) _ANDALSO (jexc = 0)) THEN
                 l_logUtil = LogUtil__s_getInstance_0
                 IF (jexc <> 0) THEN
                     SmallIntegerSingletonFactory__m_getMin_0 = 0
@@ -112,6 +115,9 @@ FUNCTION SmallIntegerSingletonFactory__m_getMin_0&& (this AS _INTEGER64)
                     SmallIntegerSingletonFactory__m_getMin_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                SmallIntegerSingletonFactory__m_getMin_0 = 0
+                EXIT FUNCTION
             ELSE
                 l_logUtil = LogUtil__s_getInstance_0
                 IF (jexc <> 0) THEN
@@ -148,12 +154,18 @@ FUNCTION SmallIntegerSingletonFactory__m_getMin_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SmallIntegerSingletonFactory__m_getMinAllowed_0&& (this AS _INTEGER64)
-        IF (J2MEUtil__s_isJ2ME_0 <> 0) THEN
+        IF ((J2MEUtil__s_isJ2ME_0 <> 0) _ANDALSO (jexc = 0)) THEN
+            SmallIntegerSingletonFactory__m_getMinAllowed_0 = 0
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
             SmallIntegerSingletonFactory__m_getMinAllowed_0 = 0
             EXIT FUNCTION
         ELSE
-            IF (AndroidUtil__s_isAndroid_0 <> 0) THEN
+            IF ((AndroidUtil__s_isAndroid_0 <> 0) _ANDALSO (jexc = 0)) THEN
                 SmallIntegerSingletonFactory__m_getMinAllowed_0 = &H101&&
+                EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                SmallIntegerSingletonFactory__m_getMinAllowed_0 = 0
                 EXIT FUNCTION
             ELSE
                 SmallIntegerSingletonFactory__m_getMinAllowed_0 = 23
@@ -311,8 +323,11 @@ END FUNCTION
 FUNCTION SmallIntegerSingletonFactory__m_getAtNoThrow_1__pI&& (this AS _INTEGER64, p_index AS _INTEGER64)
     DIM l_index AS _INTEGER64
     l_index = p_index
-        IF (ji((l_index + SmallIntegerSingletonFactory__uget_NEGATIVE_MAX((this)))) > ji((jr_alen(SmallIntegerSingletonFactory__uget_INTEGER_ARRAY((this))) - 1))) THEN
+        IF ((ji((l_index + SmallIntegerSingletonFactory__uget_NEGATIVE_MAX((this)))) > ji((jr_alen(SmallIntegerSingletonFactory__uget_INTEGER_ARRAY((this))) - 1))) _ANDALSO (jexc = 0)) THEN
             SmallIntegerSingletonFactory__m_getAtNoThrow_1__pI = jr_aget(SmallIntegerSingletonFactory__uget_INTEGER_ARRAY((this)), ji(((-1) + SmallIntegerSingletonFactory__uget_NEGATIVE_MAX((this)))))
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            SmallIntegerSingletonFactory__m_getAtNoThrow_1__pI = 0
             EXIT FUNCTION
         END IF
         SmallIntegerSingletonFactory__m_getAtNoThrow_1__pI = jr_aget(SmallIntegerSingletonFactory__uget_INTEGER_ARRAY((this)), ji((l_index + SmallIntegerSingletonFactory__uget_NEGATIVE_MAX((this)))))
@@ -346,12 +361,15 @@ FUNCTION SmallIntegerSingletonFactory__m_getString_1__pI&& (this AS _INTEGER64, 
     DIM l_i AS _INTEGER64
     l_index = p_index
         l_i = ji((l_index + SmallIntegerSingletonFactory__uget_NEGATIVE_MAX((this))))
-        IF (jr_aget(SmallIntegerSingletonFactory__uget_STRING_ARRAY((this)), (l_i)) = 0) THEN
+        IF ((jr_aget(SmallIntegerSingletonFactory__uget_STRING_ARRAY((this)), (l_i)) = 0) _ANDALSO (jexc = 0)) THEN
             jdis = jr_aset(SmallIntegerSingletonFactory__uget_STRING_ARRAY((this)), (l_i), jm_toString_0(jr_aget(SmallIntegerSingletonFactory__uget_INTEGER_ARRAY((this)), (l_i))))
             IF (jexc <> 0) THEN
                 SmallIntegerSingletonFactory__m_getString_1__pI = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            SmallIntegerSingletonFactory__m_getString_1__pI = 0
+            EXIT FUNCTION
         END IF
         SmallIntegerSingletonFactory__m_getString_1__pI = jr_aget(SmallIntegerSingletonFactory__uget_STRING_ARRAY((this)), (l_i))
         EXIT FUNCTION

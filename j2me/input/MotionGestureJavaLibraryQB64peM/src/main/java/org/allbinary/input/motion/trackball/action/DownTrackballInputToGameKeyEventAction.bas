@@ -45,12 +45,15 @@ FUNCTION DownTrackballInputToGameKeyEventAction__initFields&& (this AS _INTEGER6
 END FUNCTION
 FUNCTION DownTrackballInputToGameKeyEventAction__s_getInstance_0&&
     jdis = DownTrackballInputToGameKeyEventAction__clinit
-        IF (DownTrackballInputToGameKeyEventAction__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+        IF ((DownTrackballInputToGameKeyEventAction__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             jdis = DownTrackballInputToGameKeyEventAction__sset_instance(DownTrackballInputToGameKeyEventAction__new_0)
             IF (jexc <> 0) THEN
                 DownTrackballInputToGameKeyEventAction__s_getInstance_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            DownTrackballInputToGameKeyEventAction__s_getInstance_0 = 0
+            EXIT FUNCTION
         END IF
         DownTrackballInputToGameKeyEventAction__s_getInstance_0 = DownTrackballInputToGameKeyEventAction__sget_instance
         EXIT FUNCTION

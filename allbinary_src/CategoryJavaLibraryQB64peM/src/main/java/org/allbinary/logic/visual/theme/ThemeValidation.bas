@@ -139,7 +139,7 @@ FUNCTION ThemeValidation__init_2&& (this AS _INTEGER64, p_transformInfoInterface
             ThemeValidation__init_2 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_stringBuffer = StringMaker__new_0
             IF (jexc <> 0) THEN
                 ThemeValidation__init_2 = 0
@@ -180,6 +180,9 @@ FUNCTION ThemeValidation__init_2&& (this AS _INTEGER64, p_transformInfoInterface
                 ThemeValidation__init_2 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ThemeValidation__init_2 = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_init_0((this))
         IF (jexc <> 0) THEN
@@ -369,7 +372,7 @@ FUNCTION ThemeValidation__m_getCssStyleValidation_0&& (this AS _INTEGER64)
                 ThemeValidation__m_getCssStyleValidation_0 = 0
                 EXIT FUNCTION
             END IF
-            l_document = DomDocumentHelper__s_create_1__hU(jm_get_1__hO__xAbPath((l_cryptFileReader), (l_cssStyleFileAbPath)))
+            l_document = DomDocumentHelper__s_create_1__hS(jm_get_1__hO__xAbPath((l_cryptFileReader), (l_cssStyleFileAbPath)))
             IF (jexc <> 0) THEN
                 ThemeValidation__m_getCssStyleValidation_0 = 0
                 EXIT FUNCTION
@@ -390,26 +393,36 @@ FUNCTION ThemeValidation__m_isValid_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
         DO
             l_isValid = 1
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(ThemeValidation__uget_logUtil((this)), jgetf_START(ThemeValidation__uget_commonStrings((this))), (this), jgetf_IS_VALID(ThemeValidation__uget_commonStrings((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (jnot(jm_isValidRequired_3__hSII(StringValidationUtil__s_getInstance_0, jm_toString_0(ThemeValidation__uget_categoryAbPath((this))), AbSqlData__sget_MINSTRING, AbSqlData__sget_MAXSTRING)) <> 0) THEN
+            IF ((jnot(jm_isValidRequired_3__hSII(StringValidationUtil__s_getInstance_0, jm_toString_0(ThemeValidation__uget_categoryAbPath((this))), AbSqlData__sget_MINSTRING, AbSqlData__sget_MAXSTRING)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_isValid = 0
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (jnot(jm_isValidRequired_3__hSII(StringValidationUtil__s_getInstance_0, ThemeValidation__uget_themeName((this)), AbSqlData__sget_MINSTRING, AbSqlData__sget_MAXSTRING)) <> 0) THEN
+            IF ((jnot(jm_isValidRequired_3__hSII(StringValidationUtil__s_getInstance_0, ThemeValidation__uget_themeName((this)), AbSqlData__sget_MINSTRING, AbSqlData__sget_MAXSTRING)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_isValid = 0
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (jnot(jm_booleanValue_0(jm_isValid_0(jm_getCssStyleValidation_0((this))))) <> 0) THEN
+            IF ((jnot(jm_booleanValue_0(jm_isValid_0(jm_getCssStyleValidation_0((this))))) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_isValid = 0
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(ThemeValidation__uget_logUtil((this)), jr_concat(jr_str("End: "), jr_strOf((l_isValid))), (this), jgetf_IS_VALID(ThemeValidation__uget_commonStrings((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             ThemeValidation__m_isValid_0 = l_isValid
             EXIT FUNCTION
@@ -418,12 +431,15 @@ FUNCTION ThemeValidation__m_isValid_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(ThemeValidation__uget_logUtil((this)), jr_str("Failed to validate form"), (this), jgetf_IS_VALID(ThemeValidation__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     ThemeValidation__m_isValid_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                ThemeValidation__m_isValid_0 = 0
+                EXIT FUNCTION
             END IF
             ThemeValidation__m_isValid_0 = 0
             EXIT FUNCTION
@@ -448,18 +464,24 @@ FUNCTION ThemeValidation__m_validationInfo_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             ThemeValidation__m_validationInfo_0 = jm_toString_0((l_stringBuffer))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(ThemeValidation__uget_logUtil((this)), jr_str("Failed to generate validation error info"), (this), jr_str("validationInfo()"), (l_e))
                 IF (jexc <> 0) THEN
                     ThemeValidation__m_validationInfo_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                ThemeValidation__m_validationInfo_0 = 0
+                EXIT FUNCTION
             END IF
             ThemeValidation__m_validationInfo_0 = jr_str("Error Validating Form")
             EXIT FUNCTION
@@ -503,17 +525,17 @@ FUNCTION ThemeValidation__m_toVector_0&& (this AS _INTEGER64)
             ThemeValidation__m_toVector_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_add_1__hO((l_vector), jm_getPath_0((this)))
+        jdis = jm_add_1__hS((l_vector), jm_getPath_0((this)))
         IF (jexc <> 0) THEN
             ThemeValidation__m_toVector_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_add_1__hO((l_vector), jm_getPreviewImageName_0((this)))
+        jdis = jm_add_1__hS((l_vector), jm_getPreviewImageName_0((this)))
         IF (jexc <> 0) THEN
             ThemeValidation__m_toVector_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_add_1__hO((l_vector), jm_getPreviewImagePath_0((this)))
+        jdis = jm_add_1__hS((l_vector), jm_getPreviewImagePath_0((this)))
         IF (jexc <> 0) THEN
             ThemeValidation__m_toVector_0 = 0
             EXIT FUNCTION
@@ -541,17 +563,17 @@ FUNCTION ThemeValidation__m_toHashMap_0&& (this AS _INTEGER64)
             ThemeValidation__m_toHashMap_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hSO((l_hashMap), jgetf_PATH((l_themeData)), jm_getPath_0((this)))
+        jdis = jm_put_2__hSS((l_hashMap), jgetf_PATH((l_themeData)), jm_getPath_0((this)))
         IF (jexc <> 0) THEN
             ThemeValidation__m_toHashMap_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hSO((l_hashMap), jgetf_PREVIEW_IMAGE_NAME((l_themeData)), jm_getPreviewImageName_0((this)))
+        jdis = jm_put_2__hSS((l_hashMap), jgetf_PREVIEW_IMAGE_NAME((l_themeData)), jm_getPreviewImageName_0((this)))
         IF (jexc <> 0) THEN
             ThemeValidation__m_toHashMap_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hSO((l_hashMap), jgetf_PREVIEW_IMAGE_PATH((l_themeData)), jm_getPreviewImagePath_0((this)))
+        jdis = jm_put_2__hSS((l_hashMap), jgetf_PREVIEW_IMAGE_PATH((l_themeData)), jm_getPreviewImagePath_0((this)))
         IF (jexc <> 0) THEN
             ThemeValidation__m_toHashMap_0 = 0
             EXIT FUNCTION
@@ -576,7 +598,7 @@ FUNCTION ThemeValidation__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_
             ThemeValidation__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO__xDocument((l_domNodeInterface), (l_document)))
+        jdis = jm_appendChild_1__hU__xNode((l_node), jm_toXmlNode_1__hO__xDocument((l_domNodeInterface), (l_document)))
         IF (jexc <> 0) THEN
             ThemeValidation__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION

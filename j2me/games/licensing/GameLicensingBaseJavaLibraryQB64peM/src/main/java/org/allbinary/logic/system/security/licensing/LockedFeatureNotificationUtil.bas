@@ -78,7 +78,7 @@ FUNCTION LockedFeatureNotificationUtil__s_getInstance_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LockedFeatureNotificationUtil__m_fire_0&& (this AS _INTEGER64)
-        jdis = jm_add_1__hU(PrimaryPlayerQueueFactory__s_getInstance_0, ErrorSound__s_getInstance_0)
+        jdis = jm_add_1__hU__xSound(PrimaryPlayerQueueFactory__s_getInstance_0, ErrorSound__s_getInstance_0)
         IF (jexc <> 0) THEN
             LockedFeatureNotificationUtil__m_fire_0 = 0
             EXIT FUNCTION
@@ -94,7 +94,7 @@ END FUNCTION
 FUNCTION LockedFeatureNotificationUtil__m_fireWithColor_1__pO__xBasicColor&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
     DIM l_basicColor AS _INTEGER64
     l_basicColor = p_basicColor
-        jdis = jm_add_1__hU(PrimaryPlayerQueueFactory__s_getInstance_0, ErrorSound__s_getInstance_0)
+        jdis = jm_add_1__hU__xSound(PrimaryPlayerQueueFactory__s_getInstance_0, ErrorSound__s_getInstance_0)
         IF (jexc <> 0) THEN
             LockedFeatureNotificationUtil__m_fireWithColor_1__pO__xBasicColor = 0
             EXIT FUNCTION

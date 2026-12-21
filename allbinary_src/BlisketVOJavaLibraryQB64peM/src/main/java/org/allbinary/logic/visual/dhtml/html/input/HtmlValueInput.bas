@@ -60,6 +60,10 @@ FUNCTION HtmlValueInput__init_5&& (this AS _INTEGER64, p_before AS _INTEGER64, p
             EXIT FUNCTION
         END IF
         jdis = HtmlValueInput__uset_value((this), jgetf_EMPTY_STRING((l_stringUtil)))
+        IF (jexc <> 0) THEN
+            HtmlValueInput__init_5 = 0
+            EXIT FUNCTION
+        END IF
         jdis = HtmlValueInput__u_addAttribute_2__hSS((this), HtmlValueInput__uget_VALUE((this)), (l_value))
         IF (jexc <> 0) THEN
             HtmlValueInput__init_5 = 0

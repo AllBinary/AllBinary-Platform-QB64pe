@@ -73,15 +73,18 @@ FUNCTION DirectoryFileVisitor__m_visit_1__pO__xAny&& (this AS _INTEGER64, p_anyT
             DirectoryFileVisitor__m_visit_1__pO__xAny = 0
             EXIT FUNCTION
         END IF
-        DO WHILE ((jasg(l_aFile, jm_getParentFile_0((l_aFile)))) <> 0)
+        DO WHILE (((jasg(l_aFile, jm_getParentFile_0((l_aFile)))) <> 0) _ANDALSO (jexc = 0))
             l_index = ji((l_index + 1))
         LOOP
         IF (jexc <> 0) THEN
             DirectoryFileVisitor__m_visit_1__pO__xAny = 0
             EXIT FUNCTION
         END IF
-        IF ((jm_isDirectory_0((l_file)) <> 0) _ANDALSO (l_index < 5)) THEN
+        IF (((jm_isDirectory_0((l_file)) <> 0) _ANDALSO (l_index < 5)) _ANDALSO (jexc = 0)) THEN
             DirectoryFileVisitor__m_visit_1__pO__xAny = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            DirectoryFileVisitor__m_visit_1__pO__xAny = 0
             EXIT FUNCTION
         END IF
         DirectoryFileVisitor__m_visit_1__pO__xAny = 0

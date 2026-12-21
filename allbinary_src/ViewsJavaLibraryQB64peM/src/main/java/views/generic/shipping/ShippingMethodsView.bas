@@ -80,7 +80,7 @@ FUNCTION ShippingMethodsView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64
     DIM l_shippingVector AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N74878 AS _INTEGER64
+    DIM jfirst_N75504 AS _INTEGER64
     DIM l_shippingMethodNode AS _INTEGER64
     DIM l_shipping AS _INTEGER64
     DIM l_shippingView AS _INTEGER64
@@ -122,12 +122,12 @@ FUNCTION ShippingMethodsView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64
             END IF
             
                 l_index = 0
-                jfirst_N74878 = -1
+                jfirst_N75504 = -1
                 DO
-                    IF (NOT jfirst_N74878) THEN
+                    IF (NOT jfirst_N75504) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N74878 = 0
+                    jfirst_N75504 = 0
                     IF (NOT (l_index < l_size)) THEN
                         EXIT DO
                     END IF
@@ -140,7 +140,7 @@ FUNCTION ShippingMethodsView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64
                     EXIT DO
                 END IF
                 l_shippingView = l_shipping
-                jdis = jm_appendChild_1__hU((l_shippingMethodNode), jm_toXmlNode_1__hO__xDocument((l_shippingView), (l_document)))
+                jdis = jm_appendChild_1__hU__xNode((l_shippingMethodNode), jm_toXmlNode_1__hO__xDocument((l_shippingView), (l_document)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -184,27 +184,27 @@ FUNCTION ShippingMethodsView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_appendChild_1__hU((l_shippingMethodNode), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), ShippingMethodsData__sget_SHIPPINGCOST, jm_toString_0((l_shippingCost))))
+                jdis = jm_appendChild_1__hU__xNode((l_shippingMethodNode), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), ShippingMethodsData__sget_SHIPPINGCOST, jm_toString_0((l_shippingCost))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_appendChild_1__hU((l_shippingMethodNode), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), ShippingMethodsData__sget_TAXRATE, jm_toString_0((l_taxRate))))
+                jdis = jm_appendChild_1__hU__xNode((l_shippingMethodNode), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), ShippingMethodsData__sget_TAXRATE, jm_toString_0((l_taxRate))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_appendChild_1__hU((l_shippingMethodNode), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), ShippingMethodsData__sget_SUBTOTAL, jm_toString_0((l_subTotal))))
+                jdis = jm_appendChild_1__hU__xNode((l_shippingMethodNode), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), ShippingMethodsData__sget_SUBTOTAL, jm_toString_0((l_subTotal))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_appendChild_1__hU((l_shippingMethodNode), ModDomHelper__s_createNameValueNodes_3__hOUS((l_document), ShippingMethodsData__sget_TAX, jm_toString_0((l_tax))))
+                jdis = jm_appendChild_1__hU__xNode((l_shippingMethodNode), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), ShippingMethodsData__sget_TAX, jm_toString_0((l_tax))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_appendChild_1__hU((l_shippingMethodNode), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), ShippingMethodsData__sget_TOTAL, jm_toString_0((l_total))))
+                jdis = jm_appendChild_1__hU__xNode((l_shippingMethodNode), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), ShippingMethodsData__sget_TOTAL, jm_toString_0((l_total))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_appendChild_1__hU((l_shippingMethodNode), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), jgetf_DEFAULT(EntryData__s_getInstance_0), jm_getName_0(jm_getDefault_0(ShippingMethodsView__uget_shippingMethods((this))))))
+                jdis = jm_appendChild_1__hU__xNode((l_shippingMethodNode), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), jgetf_DEFAULT(EntryData__s_getInstance_0), jm_getName_0(jm_getDefault_0(ShippingMethodsView__uget_shippingMethods((this))))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -223,12 +223,15 @@ FUNCTION ShippingMethodsView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_XSLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_XSLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(ShippingMethodsView__uget_logUtil((this)), jgetf_FAILURE(ShippingMethodsView__uget_commonStrings((this))), (this), jr_str("toXmlNode"), (l_e))
                 IF (jexc <> 0) THEN
                     ShippingMethodsView__m_toXmlNode_1__pO__xDocument = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                ShippingMethodsView__m_toXmlNode_1__pO__xDocument = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
@@ -261,6 +264,9 @@ FUNCTION ShippingMethodsView__m_view_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             ShippingMethodsView__m_view_0 = HttpStoreComponentView__m_view_0((this))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -268,12 +274,15 @@ FUNCTION ShippingMethodsView__m_view_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to view ShippingMethods")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(ShippingMethodsView__uget_logUtil((this)), jgetf_EXCEPTION(ShippingMethodsView__uget_commonStrings((this))), (this), jr_str("view()"), (l_e))
                 IF (jexc <> 0) THEN
                     ShippingMethodsView__m_view_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                ShippingMethodsView__m_view_0 = 0
+                EXIT FUNCTION
             END IF
             ShippingMethodsView__m_view_0 = l_error
             EXIT FUNCTION

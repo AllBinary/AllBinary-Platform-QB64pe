@@ -60,7 +60,7 @@ FUNCTION KeyboardActionScriptInput__init_1&& (this AS _INTEGER64, p_node AS _INT
     DIM l_nodeList AS _INTEGER64
     DIM l_vector AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N72777 AS _INTEGER64
+    DIM jfirst_N72791 AS _INTEGER64
     DIM l_childNode AS _INTEGER64
     DIM l_keyString AS _INTEGER64
     DIM l_time AS _INTEGER64
@@ -95,29 +95,31 @@ FUNCTION KeyboardActionScriptInput__init_1&& (this AS _INTEGER64, p_node AS _INT
             END IF
             
                 l_index = 0
-                jfirst_N72777 = -1
+                jfirst_N72791 = -1
                 DO
-                    IF (NOT jfirst_N72777) THEN
+                    IF (NOT jfirst_N72791) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N72777 = 0
-                    IF (NOT (l_index < jm_getLength_0((l_nodeList)))) THEN
+                    jfirst_N72791 = 0
+                    IF ((jexc <> 0) _ORELSE (NOT (l_index < jm_getLength_0((l_nodeList))) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
                 l_childNode = jm_item_1__hI((l_nodeList), (l_index))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_startsWith_1__hS(jm_getNodeName_0((l_childNode)), KeyboardActionScriptInputData__sget_KEY) <> 0) THEN
+                IF ((jm_startsWith_1__hS(jm_getNodeName_0((l_childNode)), KeyboardActionScriptInputData__sget_KEY) <> 0) _ANDALSO (jexc = 0)) THEN
                     l_keyString = DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_childNode))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_add_1__hU((l_vector), Integer__s_valueOfString_1((l_keyString)))
+                    jdis = jm_add_1__hU__xInteger((l_vector), Integer__s_valueOfString_1((l_keyString)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                ELSEIF (jm_compareTo_1__hS(jm_getNodeName_0((l_childNode)), KeyboardActionScriptInputData__sget_DELAY_BETWEEN_KEYS) = 0) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jm_compareTo_1__hS(jm_getNodeName_0((l_childNode)), KeyboardActionScriptInputData__sget_DELAY_BETWEEN_KEYS) = 0) _ANDALSO (jexc = 0)) THEN
                     l_time = DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_childNode))
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -126,7 +128,9 @@ FUNCTION KeyboardActionScriptInput__init_1&& (this AS _INTEGER64, p_node AS _INT
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                ELSEIF (jm_compareTo_1__hS(jm_getNodeName_0((l_childNode)), KeyboardActionScriptInputData__sget_PRESS) = 0) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jm_compareTo_1__hS(jm_getNodeName_0((l_childNode)), KeyboardActionScriptInputData__sget_PRESS) = 0) _ANDALSO (jexc = 0)) THEN
                     l_value = DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_childNode))
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -135,7 +139,9 @@ FUNCTION KeyboardActionScriptInput__init_1&& (this AS _INTEGER64, p_node AS _INT
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                ELSEIF (jm_compareTo_1__hS(jm_getNodeName_0((l_childNode)), KeyboardActionScriptInputData__sget_RELEASE) = 0) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jm_compareTo_1__hS(jm_getNodeName_0((l_childNode)), KeyboardActionScriptInputData__sget_RELEASE) = 0) _ANDALSO (jexc = 0)) THEN
                     l_value = DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_childNode))
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -144,6 +150,8 @@ FUNCTION KeyboardActionScriptInput__init_1&& (this AS _INTEGER64, p_node AS _INT
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 ELSE
                     jdis = jthrow(Exception__new_1(jr_str("Action Script Input Unknown Node")))
                     IF (jexc <> 0) THEN
@@ -172,12 +180,15 @@ FUNCTION KeyboardActionScriptInput__init_1&& (this AS _INTEGER64, p_node AS _INT
             KeyboardActionScriptInput__init_1 = 0
             EXIT FUNCTION
         END IF
-        IF ((jnot(jm_isPress_0((this))) <> 0) _ANDALSO (jnot(jm_isRelease_0((this))) <> 0)) THEN
+        IF (((jnot(jm_isPress_0((this))) <> 0) _ANDALSO (jnot(jm_isRelease_0((this))) <> 0)) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setNormal_0((this))
             IF (jexc <> 0) THEN
                 KeyboardActionScriptInput__init_1 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            KeyboardActionScriptInput__init_1 = 0
+            EXIT FUNCTION
         END IF
         jdis = KeyboardActionScriptInput__uset_keyboardActionScriptInputJPanel((this), KeyboardActionScriptInputJPanel__new_1((this)))
         IF (jexc <> 0) THEN
@@ -206,12 +217,15 @@ FUNCTION KeyboardActionScriptInput__init_0&& (this AS _INTEGER64)
             EXIT FUNCTION
         END IF
         jdis = KeyboardActionScriptInput__initFields((this))
-        IF ((jnot(jm_isPress_0((this))) <> 0) _ANDALSO (jnot(jm_isRelease_0((this))) <> 0)) THEN
+        IF (((jnot(jm_isPress_0((this))) <> 0) _ANDALSO (jnot(jm_isRelease_0((this))) <> 0)) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setNormal_0((this))
             IF (jexc <> 0) THEN
                 KeyboardActionScriptInput__init_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            KeyboardActionScriptInput__init_0 = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_setAllowsChildren_1__hZ((this), 0)
         IF (jexc <> 0) THEN
@@ -372,16 +386,18 @@ FUNCTION KeyboardActionScriptInput__s_getText_1__pA&& (p_integerArray AS _INTEGE
             KeyboardActionScriptInput__s_getText_1__pA = 0
             EXIT FUNCTION
         END IF
-        DO WHILE (l_index < jr_alen((l_integerArray)))
+        DO WHILE ((l_index < jr_alen((l_integerArray))) _ANDALSO (jexc = 0))
             l_nextInteger = jr_aget((l_integerArray), (l_index))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (KeyUtil__s_isNormallyDisplayed_1__hO__xInteger((l_nextInteger)) <> 0) THEN
+            IF ((KeyUtil__s_isNormallyDisplayed_1__hO__xInteger((l_nextInteger)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hU((l_stringBuffer), AwtKeyEvent__s_getKeyText_1__hO__xInteger((l_nextInteger)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_concat(jr_str("&#"), jr_strOf((l_nextInteger))), jr_str(";")))
                 IF (jexc <> 0) THEN
@@ -419,13 +435,13 @@ FUNCTION KeyboardActionScriptInput__m_integerArrayValue_1__pS&& (this AS _INTEGE
             EXIT FUNCTION
         END IF
         l_index = 0
-        DO WHILE (l_index < jm_length_0((l_text)))
+        DO WHILE ((l_index < jm_length_0((l_text))) _ANDALSO (jexc = 0))
             l_aChar = jm_charAt_1__hI((l_text), (l_index))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             IF (l_aChar = 38) THEN
-                IF (jm_charAt_1__hI((l_text), ji((l_index + 1))) = 35) THEN
+                IF ((jm_charAt_1__hI((l_text), ji((l_index + 1))) = 35) _ANDALSO (jexc = 0)) THEN
                     l_endIndex = String__m_indexOfChar_2((l_text), 59, ji((l_index + 1)))
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -439,7 +455,7 @@ FUNCTION KeyboardActionScriptInput__m_integerArrayValue_1__pS&& (this AS _INTEGE
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
-                        jdis = jm_add_1__hU((l_vector), Integer__s_valueOfString_1(jm_substring_2__hII((l_nextCharString), (l_index), jm_length_0((l_nextCharString)))))
+                        jdis = jm_add_1__hU__xInteger((l_vector), Integer__s_valueOfString_1(jm_substring_2__hII((l_nextCharString), (l_index), jm_length_0((l_nextCharString)))))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
@@ -449,6 +465,8 @@ FUNCTION KeyboardActionScriptInput__m_integerArrayValue_1__pS&& (this AS _INTEGE
                         END IF
                         _CONTINUE
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
             END IF
             jdis = jm_add_1__hU((l_vector), jm_get_1__hS(KeySingletonFactory__s_getHashtable_0, jr_strOfChar((l_aChar))))
@@ -474,7 +492,7 @@ END FUNCTION
 FUNCTION KeyboardActionScriptInput__m_toHashMap_0&& (this AS _INTEGER64)
     DIM l_hashMap AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N76463 AS _INTEGER64
+    DIM jfirst_N76477 AS _INTEGER64
         l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0)
         IF (jexc <> 0) THEN
             KeyboardActionScriptInput__m_toHashMap_0 = 0
@@ -482,13 +500,13 @@ FUNCTION KeyboardActionScriptInput__m_toHashMap_0&& (this AS _INTEGER64)
         END IF
         
             l_index = 0
-            jfirst_N76463 = -1
+            jfirst_N76477 = -1
             DO
-                IF (NOT jfirst_N76463) THEN
+                IF (NOT jfirst_N76477) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N76463 = 0
-                IF (NOT (l_index < jr_alen(jm_getKeyArray_0((this))))) THEN
+                jfirst_N76477 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen(jm_getKeyArray_0((this)))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jm_put_2__hSS((l_hashMap), jr_concat(KeyboardActionScriptInputData__sget_KEY, jr_strOfLong((l_index))), jr_strOfLong(jr_aget(jm_getKeyArray_0((this)), (l_index))))
@@ -534,7 +552,7 @@ FUNCTION KeyboardActionScriptInput__m_toXmlNode_1__pO__xDocument&& (this AS _INT
             KeyboardActionScriptInput__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNodeWithValueNodes_3__hOSO((l_document), KeyboardActionScriptInputData__sget_NAME, jm_toHashMap_0((this))))
+        jdis = jm_appendChild_1__hU__xNode((l_node), ModDomHelper__s_createNodeWithValueNodes_3__hOSO((l_document), KeyboardActionScriptInputData__sget_NAME, jm_toHashMap_0((this))))
         IF (jexc <> 0) THEN
             KeyboardActionScriptInput__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
@@ -581,7 +599,7 @@ FUNCTION KeyboardActionScriptInput__m_toString_0&& (this AS _INTEGER64)
             KeyboardActionScriptInput__m_toString_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_append_1((l_stringBuffer), jr_strOf(jm_getText_0((this))))
+        jdis = jm_append_1__hS((l_stringBuffer), jm_getText_0((this)))
         IF (jexc <> 0) THEN
             KeyboardActionScriptInput__m_toString_0 = 0
             EXIT FUNCTION

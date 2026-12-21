@@ -78,7 +78,7 @@ FUNCTION InventoryItemViewParentTagHelper__m_getInventoryItemView_1__pO__xHelper
     DIM l_stringBuffer AS _INTEGER64
     l_inventoryTag = p_inventoryTag
         IF (l_inventoryTag <> 0) THEN
-            jdis = jm_checkForValidationViewHelper_1__hU((this), jm_getHelper_0((l_inventoryTag)))
+            jdis = jm_checkForValidationViewHelper_1__hU__xAny((this), jm_getHelper_0((l_inventoryTag)))
             IF (jexc <> 0) THEN
                 InventoryItemViewParentTagHelper__m_getInventoryItemView_1__pO__xHelperTag = 0
                 EXIT FUNCTION
@@ -93,7 +93,7 @@ FUNCTION InventoryItemViewParentTagHelper__m_getInventoryItemView_1__pO__xHelper
                 InventoryItemViewParentTagHelper__m_getInventoryItemView_1__pO__xHelperTag = 0
                 EXIT FUNCTION
             END IF
-            IF (jm_getTypeId_0((l_viewObject)) <> InventoryItemView__sget_TYPE_ID) THEN
+            IF ((jm_getTypeId_0((l_viewObject)) <> InventoryItemView__sget_TYPE_ID) _ANDALSO (jexc = 0)) THEN
                 l_stringBuffer = StringMaker__new_0
                 IF (jexc <> 0) THEN
                     InventoryItemViewParentTagHelper__m_getInventoryItemView_1__pO__xHelperTag = 0
@@ -119,6 +119,9 @@ FUNCTION InventoryItemViewParentTagHelper__m_getInventoryItemView_1__pO__xHelper
                     InventoryItemViewParentTagHelper__m_getInventoryItemView_1__pO__xHelperTag = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                InventoryItemViewParentTagHelper__m_getInventoryItemView_1__pO__xHelperTag = 0
+                EXIT FUNCTION
             END IF
             InventoryItemViewParentTagHelper__m_getInventoryItemView_1__pO__xHelperTag = l_viewObject
             EXIT FUNCTION
@@ -139,7 +142,7 @@ FUNCTION InventoryItemViewParentTagHelper__m_getDownloadableInventoryItemView_1_
     DIM l_stringBuffer AS _INTEGER64
     l_inventoryTag = p_inventoryTag
         IF (l_inventoryTag <> 0) THEN
-            jdis = jm_checkForValidationViewHelper_1__hU((this), jm_getHelper_0((l_inventoryTag)))
+            jdis = jm_checkForValidationViewHelper_1__hU__xAny((this), jm_getHelper_0((l_inventoryTag)))
             IF (jexc <> 0) THEN
                 InventoryItemViewParentTagHelper__m_getDownloadableInventoryItemView_1__pO__xHelperTag = 0
                 EXIT FUNCTION
@@ -154,7 +157,7 @@ FUNCTION InventoryItemViewParentTagHelper__m_getDownloadableInventoryItemView_1_
                 InventoryItemViewParentTagHelper__m_getDownloadableInventoryItemView_1__pO__xHelperTag = 0
                 EXIT FUNCTION
             END IF
-            IF (jm_getTypeId_0((l_viewObject)) <> DownloadableInventoryItemView__sget_TYPE_ID) THEN
+            IF ((jm_getTypeId_0((l_viewObject)) <> DownloadableInventoryItemView__sget_TYPE_ID) _ANDALSO (jexc = 0)) THEN
                 l_stringBuffer = StringMaker__new_0
                 IF (jexc <> 0) THEN
                     InventoryItemViewParentTagHelper__m_getDownloadableInventoryItemView_1__pO__xHelperTag = 0
@@ -180,6 +183,9 @@ FUNCTION InventoryItemViewParentTagHelper__m_getDownloadableInventoryItemView_1_
                     InventoryItemViewParentTagHelper__m_getDownloadableInventoryItemView_1__pO__xHelperTag = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                InventoryItemViewParentTagHelper__m_getDownloadableInventoryItemView_1__pO__xHelperTag = 0
+                EXIT FUNCTION
             END IF
             InventoryItemViewParentTagHelper__m_getDownloadableInventoryItemView_1__pO__xHelperTag = l_viewObject
             EXIT FUNCTION
@@ -200,7 +206,7 @@ FUNCTION InventoryItemViewParentTagHelper__m_getRequestMapInterface_1__pO__xHelp
     DIM l_stringBuffer AS _INTEGER64
     l_inventoryTag = p_inventoryTag
         IF (l_inventoryTag <> 0) THEN
-            jdis = jm_checkForValidationViewHelper_1__hU((this), jm_getHelper_0((l_inventoryTag)))
+            jdis = jm_checkForValidationViewHelper_1__hU__xAny((this), jm_getHelper_0((l_inventoryTag)))
             IF (jexc <> 0) THEN
                 InventoryItemViewParentTagHelper__m_getRequestMapInterface_1__pO__xHelperTag = 0
                 EXIT FUNCTION
@@ -215,7 +221,7 @@ FUNCTION InventoryItemViewParentTagHelper__m_getRequestMapInterface_1__pO__xHelp
                 InventoryItemViewParentTagHelper__m_getRequestMapInterface_1__pO__xHelperTag = 0
                 EXIT FUNCTION
             END IF
-            IF ((jm_getTypeId_0((l_viewObject)) <> InventoryItemView__sget_TYPE_ID) _ANDALSO (jm_getTypeId_0((l_viewObject)) <> DownloadableInventoryItemView__sget_TYPE_ID)) THEN
+            IF (((jm_getTypeId_0((l_viewObject)) <> InventoryItemView__sget_TYPE_ID) _ANDALSO (jm_getTypeId_0((l_viewObject)) <> DownloadableInventoryItemView__sget_TYPE_ID)) _ANDALSO (jexc = 0)) THEN
                 l_stringBuffer = StringMaker__new_0
                 IF (jexc <> 0) THEN
                     InventoryItemViewParentTagHelper__m_getRequestMapInterface_1__pO__xHelperTag = 0
@@ -241,6 +247,9 @@ FUNCTION InventoryItemViewParentTagHelper__m_getRequestMapInterface_1__pO__xHelp
                     InventoryItemViewParentTagHelper__m_getRequestMapInterface_1__pO__xHelperTag = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                InventoryItemViewParentTagHelper__m_getRequestMapInterface_1__pO__xHelperTag = 0
+                EXIT FUNCTION
             END IF
             InventoryItemViewParentTagHelper__m_getRequestMapInterface_1__pO__xHelperTag = l_viewObject
             EXIT FUNCTION

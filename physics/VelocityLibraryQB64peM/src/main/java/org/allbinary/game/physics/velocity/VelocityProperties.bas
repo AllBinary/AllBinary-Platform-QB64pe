@@ -205,12 +205,15 @@ END FUNCTION
 FUNCTION VelocityProperties__m_limitMaxPositiveYVelocity_1__pI&& (this AS _INTEGER64, p_maxVelocity AS _INTEGER64)
     DIM l_maxVelocity AS _INTEGER64
     l_maxVelocity = p_maxVelocity
-        IF (jm_getUnscaled_0(VelocityProperties__uget_velocityYBasicDecimal((this))) > l_maxVelocity) THEN
+        IF ((jm_getUnscaled_0(VelocityProperties__uget_velocityYBasicDecimal((this))) > l_maxVelocity) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setint_1__hI(VelocityProperties__uget_velocityYBasicDecimal((this)), (l_maxVelocity))
             IF (jexc <> 0) THEN
                 VelocityProperties__m_limitMaxPositiveYVelocity_1__pI = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            VelocityProperties__m_limitMaxPositiveYVelocity_1__pI = 0
+            EXIT FUNCTION
         END IF
     VelocityProperties__m_limitMaxPositiveYVelocity_1__pI = 0
     EXIT FUNCTION
@@ -218,12 +221,15 @@ END FUNCTION
 FUNCTION VelocityProperties__m_limitMaxNegativeYVelocity_1__pI&& (this AS _INTEGER64, p_maxVelocity AS _INTEGER64)
     DIM l_maxVelocity AS _INTEGER64
     l_maxVelocity = p_maxVelocity
-        IF (jm_getUnscaled_0(VelocityProperties__uget_velocityYBasicDecimal((this))) < ji((0 - l_maxVelocity))) THEN
+        IF ((jm_getUnscaled_0(VelocityProperties__uget_velocityYBasicDecimal((this))) < ji((0 - l_maxVelocity))) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setint_1__hI(VelocityProperties__uget_velocityYBasicDecimal((this)), ji((0 - l_maxVelocity)))
             IF (jexc <> 0) THEN
                 VelocityProperties__m_limitMaxNegativeYVelocity_1__pI = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            VelocityProperties__m_limitMaxNegativeYVelocity_1__pI = 0
+            EXIT FUNCTION
         END IF
     VelocityProperties__m_limitMaxNegativeYVelocity_1__pI = 0
     EXIT FUNCTION
@@ -247,19 +253,25 @@ END FUNCTION
 FUNCTION VelocityProperties__m_limitMaxXVelocity_1__pI&& (this AS _INTEGER64, p_maxVelocity AS _INTEGER64)
     DIM l_maxVelocity AS _INTEGER64
     l_maxVelocity = p_maxVelocity
-        IF (jm_getUnscaled_0(VelocityProperties__uget_velocityXBasicDecimal((this))) > l_maxVelocity) THEN
+        IF ((jm_getUnscaled_0(VelocityProperties__uget_velocityXBasicDecimal((this))) > l_maxVelocity) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setint_1__hI(VelocityProperties__uget_velocityXBasicDecimal((this)), (l_maxVelocity))
             IF (jexc <> 0) THEN
                 VelocityProperties__m_limitMaxXVelocity_1__pI = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            VelocityProperties__m_limitMaxXVelocity_1__pI = 0
+            EXIT FUNCTION
         END IF
-        IF (jm_getUnscaled_0(VelocityProperties__uget_velocityXBasicDecimal((this))) < ji((0 - l_maxVelocity))) THEN
+        IF ((jm_getUnscaled_0(VelocityProperties__uget_velocityXBasicDecimal((this))) < ji((0 - l_maxVelocity))) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setint_1__hI(VelocityProperties__uget_velocityXBasicDecimal((this)), ji((0 - l_maxVelocity)))
             IF (jexc <> 0) THEN
                 VelocityProperties__m_limitMaxXVelocity_1__pI = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            VelocityProperties__m_limitMaxXVelocity_1__pI = 0
+            EXIT FUNCTION
         END IF
     VelocityProperties__m_limitMaxXVelocity_1__pI = 0
     EXIT FUNCTION
@@ -267,20 +279,32 @@ END FUNCTION
 FUNCTION VelocityProperties__m_isOverXYMaxVelocity_1__pI&& (this AS _INTEGER64, p_maxVelocity AS _INTEGER64)
     DIM l_maxVelocity AS _INTEGER64
     l_maxVelocity = p_maxVelocity
-        IF (jm_getUnscaled_0(VelocityProperties__uget_velocityXBasicDecimal((this))) > l_maxVelocity) THEN
+        IF ((jm_getUnscaled_0(VelocityProperties__uget_velocityXBasicDecimal((this))) > l_maxVelocity) _ANDALSO (jexc = 0)) THEN
             VelocityProperties__m_isOverXYMaxVelocity_1__pI = 1
             EXIT FUNCTION
-        END IF
-        IF (jm_getUnscaled_0(VelocityProperties__uget_velocityXBasicDecimal((this))) < ji((0 - l_maxVelocity))) THEN
-            VelocityProperties__m_isOverXYMaxVelocity_1__pI = 1
+        ELSEIF (jexc <> 0) THEN
+            VelocityProperties__m_isOverXYMaxVelocity_1__pI = 0
             EXIT FUNCTION
         END IF
-        IF (jm_getUnscaled_0(VelocityProperties__uget_velocityYBasicDecimal((this))) > l_maxVelocity) THEN
+        IF ((jm_getUnscaled_0(VelocityProperties__uget_velocityXBasicDecimal((this))) < ji((0 - l_maxVelocity))) _ANDALSO (jexc = 0)) THEN
             VelocityProperties__m_isOverXYMaxVelocity_1__pI = 1
             EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            VelocityProperties__m_isOverXYMaxVelocity_1__pI = 0
+            EXIT FUNCTION
         END IF
-        IF (jm_getUnscaled_0(VelocityProperties__uget_velocityYBasicDecimal((this))) < ji((0 - l_maxVelocity))) THEN
+        IF ((jm_getUnscaled_0(VelocityProperties__uget_velocityYBasicDecimal((this))) > l_maxVelocity) _ANDALSO (jexc = 0)) THEN
             VelocityProperties__m_isOverXYMaxVelocity_1__pI = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            VelocityProperties__m_isOverXYMaxVelocity_1__pI = 0
+            EXIT FUNCTION
+        END IF
+        IF ((jm_getUnscaled_0(VelocityProperties__uget_velocityYBasicDecimal((this))) < ji((0 - l_maxVelocity))) _ANDALSO (jexc = 0)) THEN
+            VelocityProperties__m_isOverXYMaxVelocity_1__pI = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            VelocityProperties__m_isOverXYMaxVelocity_1__pI = 0
             EXIT FUNCTION
         END IF
         VelocityProperties__m_isOverXYMaxVelocity_1__pI = 0

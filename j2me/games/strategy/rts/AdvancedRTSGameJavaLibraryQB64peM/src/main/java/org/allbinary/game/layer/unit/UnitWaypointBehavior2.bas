@@ -197,8 +197,11 @@ FUNCTION UnitWaypointBehavior2__m_getNextUnvisitedPathGeographicMapCellPosition_
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UnitWaypointBehavior2__m_isRunning_0&& (this AS _INTEGER64)
-        IF (jm_isRunning_0(UnitWaypointBehavior2__uget_waypointPathRunnable((this))) <> 0) THEN
+        IF ((jm_isRunning_0(UnitWaypointBehavior2__uget_waypointPathRunnable((this))) <> 0) _ANDALSO (jexc = 0)) THEN
             UnitWaypointBehavior2__m_isRunning_0 = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            UnitWaypointBehavior2__m_isRunning_0 = 0
             EXIT FUNCTION
         ELSE
             UnitWaypointBehavior2__m_isRunning_0 = 0
@@ -210,7 +213,7 @@ END FUNCTION
 FUNCTION UnitWaypointBehavior2__m_processTick_1__pO__xAllBinaryLayerManager&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
     DIM l_allBinaryLayerManager AS _INTEGER64
     l_allBinaryLayerManager = p_allBinaryLayerManager
-        IF (jm_isRunning_0(UnitWaypointBehavior2__uget_waypointPathRunnable((this))) <> 0) THEN
+        IF ((jm_isRunning_0(UnitWaypointBehavior2__uget_waypointPathRunnable((this))) <> 0) _ANDALSO (jexc = 0)) THEN
             IF (UnitWaypointBehavior2__uget_waypointPathsListP((this)) <> UnitWaypointBehavior2__sget_runningWaypointPathList) THEN
                 jdis = jm_setRunning_1__hZ(UnitWaypointBehavior2__uget_waypointPathRunnable((this)), 0)
                 IF (jexc <> 0) THEN
@@ -240,38 +243,50 @@ FUNCTION UnitWaypointBehavior2__m_processTick_1__pO__xAllBinaryLayerManager&& (t
                 UnitWaypointBehavior2__m_processTick_1__pO__xAllBinaryLayerManager = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            UnitWaypointBehavior2__m_processTick_1__pO__xAllBinaryLayerManager = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_processTargetList_0((this))
         IF (jexc <> 0) THEN
             UnitWaypointBehavior2__m_processTick_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
-        IF (jnot(jm_isRunning_0(UnitWaypointBehavior2__uget_waypointPathRunnable((this)))) <> 0) THEN
+        IF ((jnot(jm_isRunning_0(UnitWaypointBehavior2__uget_waypointPathRunnable((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_processWaypoint_0((this))
             IF (jexc <> 0) THEN
                 UnitWaypointBehavior2__m_processTick_1__pO__xAllBinaryLayerManager = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            UnitWaypointBehavior2__m_processTick_1__pO__xAllBinaryLayerManager = 0
+            EXIT FUNCTION
         ELSE
             UnitWaypointBehavior2__m_processTick_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
-        IF (jnot(jm_isRunning_0(UnitWaypointBehavior2__uget_waypointPathRunnable((this)))) <> 0) THEN
+        IF ((jnot(jm_isRunning_0(UnitWaypointBehavior2__uget_waypointPathRunnable((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_processTargeting_0((this))
             IF (jexc <> 0) THEN
                 UnitWaypointBehavior2__m_processTick_1__pO__xAllBinaryLayerManager = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            UnitWaypointBehavior2__m_processTick_1__pO__xAllBinaryLayerManager = 0
+            EXIT FUNCTION
         ELSE
             UnitWaypointBehavior2__m_processTick_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
-        IF (jnot(jm_isRunning_0(UnitWaypointBehavior2__uget_waypointPathRunnable((this)))) <> 0) THEN
+        IF ((jnot(jm_isRunning_0(UnitWaypointBehavior2__uget_waypointPathRunnable((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_teleportIfNoProgress_0((this))
             IF (jexc <> 0) THEN
                 UnitWaypointBehavior2__m_processTick_1__pO__xAllBinaryLayerManager = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            UnitWaypointBehavior2__m_processTick_1__pO__xAllBinaryLayerManager = 0
+            EXIT FUNCTION
         ELSE
             UnitWaypointBehavior2__m_processTick_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
@@ -326,7 +341,7 @@ FUNCTION UnitWaypointBehavior2__m_processPossibleTarget_2__pOI__xAdvancedRTSGame
             UnitWaypointBehavior2__m_processPossibleTarget_2__pOI__xAdvancedRTSGameLayer_int = 0
             EXIT FUNCTION
         END IF
-        IF (((jm_isWaypointListEmptyOrOnlyTargets_0((this)) <> 0) _ANDALSO (jm_isInSensorRange_2__hOI__xAdvancedRTSGameLayer_int((this), (l_layerInterface), (l_anotherTargetDistance)) <> 0)) _ANDALSO (((l_isShorterThanCurrentTargetDistance <> 0) _ORELSE (l_isCurrentTargetDestroyed <> 0)))) THEN
+        IF ((((jm_isWaypointListEmptyOrOnlyTargets_0((this)) <> 0) _ANDALSO (jm_isInSensorRange_2__hOI__xAdvancedRTSGameLayer_int((this), (l_layerInterface), (l_anotherTargetDistance)) <> 0)) _ANDALSO (((l_isShorterThanCurrentTargetDistance <> 0) _ORELSE (l_isCurrentTargetDestroyed <> 0)))) _ANDALSO (jexc = 0)) THEN
             jdis = jm_processSetTarget_4__hUOOI(jgetf_waypoint2LogHelperP(UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer((this))), UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer((this)), (this), (l_layerInterface), (l_anotherTargetDistance))
             IF (jexc <> 0) THEN
                 UnitWaypointBehavior2__m_processPossibleTarget_2__pOI__xAdvancedRTSGameLayer_int = 0
@@ -337,7 +352,10 @@ FUNCTION UnitWaypointBehavior2__m_processPossibleTarget_2__pOI__xAdvancedRTSGame
                 UnitWaypointBehavior2__m_processPossibleTarget_2__pOI__xAdvancedRTSGameLayer_int = 0
                 EXIT FUNCTION
             END IF
-        ELSEIF ((jm_isCloseRange_2__hOI__xAdvancedRTSGameLayer_int((this), (l_layerInterface), (l_anotherTargetDistance)) <> 0) _ANDALSO (((l_isShorterThanCurrentTargetDistance <> 0) _ORELSE (l_isCurrentTargetDestroyed <> 0)))) THEN
+        ELSEIF (jexc <> 0) THEN
+            UnitWaypointBehavior2__m_processPossibleTarget_2__pOI__xAdvancedRTSGameLayer_int = 0
+            EXIT FUNCTION
+        ELSEIF (((jm_isCloseRange_2__hOI__xAdvancedRTSGameLayer_int((this), (l_layerInterface), (l_anotherTargetDistance)) <> 0) _ANDALSO (((l_isShorterThanCurrentTargetDistance <> 0) _ORELSE (l_isCurrentTargetDestroyed <> 0)))) _ANDALSO (jexc = 0)) THEN
             jdis = jm_processPossibleTargetCloser_4__hUOOI(jgetf_waypoint2LogHelperP(UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer((this))), UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer((this)), (this), (l_layerInterface), (l_anotherTargetDistance))
             IF (jexc <> 0) THEN
                 UnitWaypointBehavior2__m_processPossibleTarget_2__pOI__xAdvancedRTSGameLayer_int = 0
@@ -348,21 +366,27 @@ FUNCTION UnitWaypointBehavior2__m_processPossibleTarget_2__pOI__xAdvancedRTSGame
                 UnitWaypointBehavior2__m_processPossibleTarget_2__pOI__xAdvancedRTSGameLayer_int = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            UnitWaypointBehavior2__m_processPossibleTarget_2__pOI__xAdvancedRTSGameLayer_int = 0
+            EXIT FUNCTION
         END IF
     UnitWaypointBehavior2__m_processPossibleTarget_2__pOI__xAdvancedRTSGameLayer_int = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UnitWaypointBehavior2__m_teleportIfNoProgress_0&& (this AS _INTEGER64)
     DIM l_geographicMapCellPosition AS _INTEGER64
-        IF ((jm_isTrackingWaypoint_0((this)) <> 0) _ORELSE (jm_isDestroyed_0(jm_getParentLayer_0(UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer((this)))) <> 0)) THEN
-            IF ((jm_isTimeTNT_0(UnitWaypointBehavior2__uget_progressTimeDelayHelper((this))) <> 0) _ANDALSO (UnitWaypointBehavior2__uget_nextUnvisitedPathGeographicMapCellPosition((this)) <> SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION)) THEN
+        IF (((jm_isTrackingWaypoint_0((this)) <> 0) _ORELSE (jm_isDestroyed_0(jm_getParentLayer_0(UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer((this)))) <> 0)) _ANDALSO (jexc = 0)) THEN
+            IF (((jm_isTimeTNT_0(UnitWaypointBehavior2__uget_progressTimeDelayHelper((this))) <> 0) _ANDALSO (UnitWaypointBehavior2__uget_nextUnvisitedPathGeographicMapCellPosition((this)) <> SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION)) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_teleportTo_1__hO(UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer((this)), UnitWaypointBehavior2__uget_nextUnvisitedPathGeographicMapCellPosition((this)))
                 IF (jexc <> 0) THEN
                     UnitWaypointBehavior2__m_teleportIfNoProgress_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                UnitWaypointBehavior2__m_teleportIfNoProgress_0 = 0
+                EXIT FUNCTION
             END IF
-            IF (jm_isTimeTNT_0(jm_getCompleteTimeDelayHelper_0((this))) <> 0) THEN
+            IF ((jm_isTimeTNT_0(jm_getCompleteTimeDelayHelper_0((this))) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_geographicMapCellPosition = jm_get_1__hI(jm_getTracked_0(UnitWaypointBehavior2__uget_currentGeographicMapCellHistoryP((this))), ji((jm_getSize_0(UnitWaypointBehavior2__uget_currentGeographicMapCellHistoryP((this))) - 1)))
                 IF (jexc <> 0) THEN
                     UnitWaypointBehavior2__m_teleportIfNoProgress_0 = 0
@@ -373,7 +397,13 @@ FUNCTION UnitWaypointBehavior2__m_teleportIfNoProgress_0&& (this AS _INTEGER64)
                     UnitWaypointBehavior2__m_teleportIfNoProgress_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                UnitWaypointBehavior2__m_teleportIfNoProgress_0 = 0
+                EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            UnitWaypointBehavior2__m_teleportIfNoProgress_0 = 0
+            EXIT FUNCTION
         END IF
     UnitWaypointBehavior2__m_teleportIfNoProgress_0 = 0
     EXIT FUNCTION
@@ -422,7 +452,7 @@ FUNCTION UnitWaypointBehavior2__m_setTarget_2__pOI__xAdvancedRTSGameLayer_int&& 
             UnitWaypointBehavior2__m_setTarget_2__pOI__xAdvancedRTSGameLayer_int = 0
             EXIT FUNCTION
         END IF
-        IF ((jnot(jm_isCloseRange_2__hOI__xAdvancedRTSGameLayer_int((this), (l_layerInterface), (l_anotherTargetDistance))) <> 0) _ANDALSO (jm_canInsertWaypoint_2__hIU((this), 0, UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP((this))) <> 0)) THEN
+        IF (((jnot(jm_isCloseRange_2__hOI__xAdvancedRTSGameLayer_int((this), (l_layerInterface), (l_anotherTargetDistance))) <> 0) _ANDALSO (jm_canInsertWaypoint_2__hIU((this), 0, UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP((this))) <> 0)) _ANDALSO (jexc = 0)) THEN
             l_geographicMapCellPosition = jm_getCurrentGeographicMapCellPosition_0(UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer((this)))
             IF (jexc <> 0) THEN
                 UnitWaypointBehavior2__m_setTarget_2__pOI__xAdvancedRTSGameLayer_int = 0
@@ -446,20 +476,26 @@ FUNCTION UnitWaypointBehavior2__m_setTarget_2__pOI__xAdvancedRTSGameLayer_int&& 
             END IF
             IF (UnitWaypointBehavior2__uget_waypointPathsListP((this)) = 0) THEN
                 jdis = UnitWaypointBehavior2__uset_targetWithoutCachedPathLayerInterface((this), UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP((this)))
-            ELSEIF (jm_size_0(UnitWaypointBehavior2__uget_waypointPathsListP((this))) <> 0) THEN
+            ELSEIF ((jm_size_0(UnitWaypointBehavior2__uget_waypointPathsListP((this))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_setTargetPath_0((this))
                 IF (jexc <> 0) THEN
                     UnitWaypointBehavior2__m_setTarget_2__pOI__xAdvancedRTSGameLayer_int = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                UnitWaypointBehavior2__m_setTarget_2__pOI__xAdvancedRTSGameLayer_int = 0
+                EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            UnitWaypointBehavior2__m_setTarget_2__pOI__xAdvancedRTSGameLayer_int = 0
+            EXIT FUNCTION
         END IF
     UnitWaypointBehavior2__m_setTarget_2__pOI__xAdvancedRTSGameLayer_int = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UnitWaypointBehavior2__m_setTargetPath_0&& (this AS _INTEGER64)
-        IF (UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP((this)) <> CollidableDestroyableDamageableLayer__s_getNullInstance_0) THEN
-            IF (jm_isDestroyed_0(UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP((this))) <> 0) THEN
+        IF ((UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP((this)) <> CollidableDestroyableDamageableLayer__s_getNullInstance_0) _ANDALSO (jexc = 0)) THEN
+            IF ((jm_isDestroyed_0(UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP((this))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_setTargetPath_1__hU(jgetf_waypoint2LogHelperP(UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer((this))), UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer((this)))
                 IF (jexc <> 0) THEN
                     UnitWaypointBehavior2__m_setTargetPath_0 = 0
@@ -477,8 +513,11 @@ FUNCTION UnitWaypointBehavior2__m_setTargetPath_0&& (this AS _INTEGER64)
                 END IF
                 UnitWaypointBehavior2__m_setTargetPath_0 = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                UnitWaypointBehavior2__m_setTargetPath_0 = 0
+                EXIT FUNCTION
             END IF
-            IF (UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP((this)) = jm_getTargetLayer_0(UnitWaypointBehavior2__uget_waypointPathRunnable((this)))) THEN
+            IF ((UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP((this)) = jm_getTargetLayer_0(UnitWaypointBehavior2__uget_waypointPathRunnable((this)))) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_setTargetPathIgnoreNewPath_2__hUO(jgetf_waypoint2LogHelperP(UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer((this))), UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer((this)), (this))
                 IF (jexc <> 0) THEN
                     UnitWaypointBehavior2__m_setTargetPath_0 = 0
@@ -494,7 +533,13 @@ FUNCTION UnitWaypointBehavior2__m_setTargetPath_0&& (this AS _INTEGER64)
                     UnitWaypointBehavior2__m_setTargetPath_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                UnitWaypointBehavior2__m_setTargetPath_0 = 0
+                EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            UnitWaypointBehavior2__m_setTargetPath_0 = 0
+            EXIT FUNCTION
         END IF
     UnitWaypointBehavior2__m_setTargetPath_0 = 0
     EXIT FUNCTION
@@ -538,7 +583,7 @@ FUNCTION UnitWaypointBehavior2__m_processWaypoint_0&& (this AS _INTEGER64)
                 UnitWaypointBehavior2__m_processWaypoint_0 = 0
                 EXIT FUNCTION
             END IF
-            IF (jm_isDestroyed_0((l_targetLayer)) <> 0) THEN
+            IF ((jm_isDestroyed_0((l_targetLayer)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_update_2__hSU(jm_getCaptionAnimationHelper_0(UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer((this))), jgetf_WAYPOINT_DESTROYED_SHORT(UnitWaypointBehavior2__uget_unitWaypointStrings((this))), jgetf_YELLOW(UnitWaypointBehavior2__uget_basicColorFactory((this))))
                 IF (jexc <> 0) THEN
                     UnitWaypointBehavior2__m_processWaypoint_0 = 0
@@ -549,26 +594,32 @@ FUNCTION UnitWaypointBehavior2__m_processWaypoint_0&& (this AS _INTEGER64)
                     UnitWaypointBehavior2__m_processWaypoint_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                UnitWaypointBehavior2__m_processWaypoint_0 = 0
+                EXIT FUNCTION
             ELSE
                 l_geographicMapCellPosition = jm_getCurrentGeographicMapCellPosition_0(UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer((this)))
                 IF (jexc <> 0) THEN
                     UnitWaypointBehavior2__m_processWaypoint_0 = 0
                     EXIT FUNCTION
                 END IF
-                IF (jm_isTrackingWaypoint_0((this)) <> 0) THEN
+                IF ((jm_isTrackingWaypoint_0((this)) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_processWaypointTracked_2__hUO(jgetf_waypoint2LogHelperP(UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer((this))), UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer((this)), (this))
                     IF (jexc <> 0) THEN
                         UnitWaypointBehavior2__m_processWaypoint_0 = 0
                         EXIT FUNCTION
                     END IF
-                    IF (jm_visitIfAtMidPoint_1__hO__xGeographicMapCellPosition((this), (l_geographicMapCellPosition)) <> 0) THEN
+                    IF ((jm_visitIfAtMidPoint_1__hO__xGeographicMapCellPosition((this), (l_geographicMapCellPosition)) <> 0) _ANDALSO (jexc = 0)) THEN
                         jdis = jm_processWaypointTrackedVisit_2__hUO(jgetf_waypoint2LogHelperP(UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer((this))), UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer((this)), (l_geographicMapCellPosition))
                         IF (jexc <> 0) THEN
                             UnitWaypointBehavior2__m_processWaypoint_0 = 0
                             EXIT FUNCTION
                         END IF
+                    ELSEIF (jexc <> 0) THEN
+                        UnitWaypointBehavior2__m_processWaypoint_0 = 0
+                        EXIT FUNCTION
                     END IF
-                    IF ((jm_isAllVisited2_0(UnitWaypointBehavior2__uget_currentGeographicMapCellHistoryP((this))) <> 0) _ANDALSO (UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP((this)) <> CollidableDestroyableDamageableLayer__s_getNullInstance_0)) THEN
+                    IF (((jm_isAllVisited2_0(UnitWaypointBehavior2__uget_currentGeographicMapCellHistoryP((this))) <> 0) _ANDALSO (UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP((this)) <> CollidableDestroyableDamageableLayer__s_getNullInstance_0)) _ANDALSO (jexc = 0)) THEN
                         l_oldWaypointLayer = UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP((this))
                         jdis = jm_visit_1__hU(jm_getWaypoint_0(jm_getWaypointBehavior_0((l_oldWaypointLayer))), UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer((this)))
                         IF (jexc <> 0) THEN
@@ -585,7 +636,13 @@ FUNCTION UnitWaypointBehavior2__m_processWaypoint_0&& (this AS _INTEGER64)
                             UnitWaypointBehavior2__m_processWaypoint_0 = 0
                             EXIT FUNCTION
                         END IF
+                    ELSEIF (jexc <> 0) THEN
+                        UnitWaypointBehavior2__m_processWaypoint_0 = 0
+                        EXIT FUNCTION
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    UnitWaypointBehavior2__m_processWaypoint_0 = 0
+                    EXIT FUNCTION
                 ELSEIF ((UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP((this)) = 0) _ORELSE (UnitWaypointBehavior2__uget_waypointOverridesAttacking((this)) <> 0)) THEN
                     l_list = jm_getPathsListFromCacheOnly_1__hO__xGeographicMapCellPosition(jm_getWaypoint_0(jm_getWaypointBehavior_0((l_targetLayer))), (l_geographicMapCellPosition))
                     IF (jexc <> 0) THEN
@@ -624,7 +681,7 @@ FUNCTION UnitWaypointBehavior2__m_processWaypoint_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UnitWaypointBehavior2__m_wander_0&& (this AS _INTEGER64)
-        IF (jm_isAllVisited2_0(UnitWaypointBehavior2__uget_currentGeographicMapCellHistoryP((this))) <> 0) THEN
+        IF ((jm_isAllVisited2_0(UnitWaypointBehavior2__uget_currentGeographicMapCellHistoryP((this))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_wander_1__hU(jgetf_waypoint2LogHelperP(UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer((this))), UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer((this)))
             IF (jexc <> 0) THEN
                 UnitWaypointBehavior2__m_wander_0 = 0
@@ -650,6 +707,9 @@ FUNCTION UnitWaypointBehavior2__m_wander_0&& (this AS _INTEGER64)
                 UnitWaypointBehavior2__m_wander_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            UnitWaypointBehavior2__m_wander_0 = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_visitIfAtMidPoint_1__hU((this), jm_getCurrentPathGeographicMapCellPosition_0((this)))
         IF (jexc <> 0) THEN
@@ -689,24 +749,48 @@ FUNCTION UnitWaypointBehavior2__m_visitIfAtMidPoint_1__pO__xGeographicMapCellPos
                 EXIT FUNCTION
             END IF
             l_beyondMidPoint = 1
-            IF (jm_getColumn_0((l_geographicMapCellPosition)) = jm_getColumn_0(UnitWaypointBehavior2__uget_afterNextUnvisitedPathGeographicMapCellPosition((this)))) THEN
-            ELSEIF (jm_getX_0((l_point)) < jm_getX_0((l_afterNextPoint))) THEN
-                IF (ji((jm_getXP_0((l_unitLayer)) + jm_getHalfWidth_0((l_unitLayer)))) < jm_getX_0((l_point))) THEN
+            IF ((jm_getColumn_0((l_geographicMapCellPosition)) = jm_getColumn_0(UnitWaypointBehavior2__uget_afterNextUnvisitedPathGeographicMapCellPosition((this)))) _ANDALSO (jexc = 0)) THEN
+            ELSEIF (jexc <> 0) THEN
+                UnitWaypointBehavior2__m_visitIfAtMidPoint_1__pO__xGeographicMapCellPosition = 0
+                EXIT FUNCTION
+            ELSEIF ((jm_getX_0((l_point)) < jm_getX_0((l_afterNextPoint))) _ANDALSO (jexc = 0)) THEN
+                IF ((ji((jm_getXP_0((l_unitLayer)) + jm_getHalfWidth_0((l_unitLayer)))) < jm_getX_0((l_point))) _ANDALSO (jexc = 0)) THEN
                     l_beyondMidPoint = 0
+                ELSEIF (jexc <> 0) THEN
+                    UnitWaypointBehavior2__m_visitIfAtMidPoint_1__pO__xGeographicMapCellPosition = 0
+                    EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                UnitWaypointBehavior2__m_visitIfAtMidPoint_1__pO__xGeographicMapCellPosition = 0
+                EXIT FUNCTION
             ELSE
-                IF (ji((jm_getXP_0((l_unitLayer)) + jm_getHalfWidth_0((l_unitLayer)))) > jm_getX_0((l_point))) THEN
+                IF ((ji((jm_getXP_0((l_unitLayer)) + jm_getHalfWidth_0((l_unitLayer)))) > jm_getX_0((l_point))) _ANDALSO (jexc = 0)) THEN
                     l_beyondMidPoint = 0
+                ELSEIF (jexc <> 0) THEN
+                    UnitWaypointBehavior2__m_visitIfAtMidPoint_1__pO__xGeographicMapCellPosition = 0
+                    EXIT FUNCTION
                 END IF
             END IF
-            IF (jm_getRow_0((l_geographicMapCellPosition)) = jm_getRow_0(UnitWaypointBehavior2__uget_afterNextUnvisitedPathGeographicMapCellPosition((this)))) THEN
-            ELSEIF (jm_getY_0((l_point)) < jm_getY_0((l_afterNextPoint))) THEN
-                IF (ji((jm_getYP_0((l_unitLayer)) + jm_getHalfHeight_0((l_unitLayer)))) < jm_getY_0((l_point))) THEN
+            IF ((jm_getRow_0((l_geographicMapCellPosition)) = jm_getRow_0(UnitWaypointBehavior2__uget_afterNextUnvisitedPathGeographicMapCellPosition((this)))) _ANDALSO (jexc = 0)) THEN
+            ELSEIF (jexc <> 0) THEN
+                UnitWaypointBehavior2__m_visitIfAtMidPoint_1__pO__xGeographicMapCellPosition = 0
+                EXIT FUNCTION
+            ELSEIF ((jm_getY_0((l_point)) < jm_getY_0((l_afterNextPoint))) _ANDALSO (jexc = 0)) THEN
+                IF ((ji((jm_getYP_0((l_unitLayer)) + jm_getHalfHeight_0((l_unitLayer)))) < jm_getY_0((l_point))) _ANDALSO (jexc = 0)) THEN
                     l_beyondMidPoint = 0
+                ELSEIF (jexc <> 0) THEN
+                    UnitWaypointBehavior2__m_visitIfAtMidPoint_1__pO__xGeographicMapCellPosition = 0
+                    EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                UnitWaypointBehavior2__m_visitIfAtMidPoint_1__pO__xGeographicMapCellPosition = 0
+                EXIT FUNCTION
             ELSE
-                IF (ji((jm_getYP_0((l_unitLayer)) + jm_getHalfHeight_0((l_unitLayer)))) > jm_getY_0((l_point))) THEN
+                IF ((ji((jm_getYP_0((l_unitLayer)) + jm_getHalfHeight_0((l_unitLayer)))) > jm_getY_0((l_point))) _ANDALSO (jexc = 0)) THEN
                     l_beyondMidPoint = 0
+                ELSEIF (jexc <> 0) THEN
+                    UnitWaypointBehavior2__m_visitIfAtMidPoint_1__pO__xGeographicMapCellPosition = 0
+                    EXIT FUNCTION
                 END IF
             END IF
             IF (l_beyondMidPoint <> 0) THEN
@@ -721,7 +805,7 @@ FUNCTION UnitWaypointBehavior2__m_visitIfAtMidPoint_1__pO__xGeographicMapCellPos
 END FUNCTION
 FUNCTION UnitWaypointBehavior2__m_processTargetList_0&& (this AS _INTEGER64)
     DIM l_index AS _INTEGER64
-    DIM jfirst_N88535 AS _INTEGER64
+    DIM jfirst_N91158 AS _INTEGER64
     DIM l_layerInterface AS _INTEGER64
         jdis = UnitWaypointBehavior2__uset_targetWithoutCachedPathLayerInterface((this), CollidableDestroyableDamageableLayer__s_getNullInstance_0)
         IF (jexc <> 0) THEN
@@ -730,24 +814,26 @@ FUNCTION UnitWaypointBehavior2__m_processTargetList_0&& (this AS _INTEGER64)
         END IF
         
             l_index = ji((jm_size_0(jm_getPossibleTargetList_0((this))) - 1))
-            jfirst_N88535 = -1
+            jfirst_N91158 = -1
             DO
-                IF (NOT jfirst_N88535) THEN
+                IF (NOT jfirst_N91158) THEN
                     l_index = ji((l_index - 1))
                 END IF
-                jfirst_N88535 = 0
-                IF (NOT (l_index >= 0)) THEN
+                jfirst_N91158 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (l_index >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_layerInterface = jm_get_1__hI(jm_getPossibleTargetList_0((this)), (l_index))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_isDestroyed_0((l_layerInterface)) <> 0) THEN
+            IF ((jm_isDestroyed_0((l_layerInterface)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_remove_1__hO__xAdvancedRTSGameLayer(jm_getPossibleTargetList_0((this)), (l_layerInterface))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 jdis = jm_onEnemyMovement_1__hO__xAdvancedRTSGameLayer((this), (l_layerInterface))
                 IF (jexc <> 0) THEN
@@ -759,7 +845,7 @@ FUNCTION UnitWaypointBehavior2__m_processTargetList_0&& (this AS _INTEGER64)
             UnitWaypointBehavior2__m_processTargetList_0 = 0
             EXIT FUNCTION
         END IF
-        IF (UnitWaypointBehavior2__uget_targetWithoutCachedPathLayerInterface((this)) <> CollidableDestroyableDamageableLayer__s_getNullInstance_0) THEN
+        IF ((UnitWaypointBehavior2__uget_targetWithoutCachedPathLayerInterface((this)) <> CollidableDestroyableDamageableLayer__s_getNullInstance_0) _ANDALSO (jexc = 0)) THEN
             jdis = UnitWaypointBehavior2__uset_waitingOnTargetPath((this), 1)
             jdis = jm_update_2__hSU(jm_getCaptionAnimationHelper_0(UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer((this))), jgetf_THINKING_ABOUT_TARGET(UnitWaypointBehavior2__uget_unitWaypointStrings((this))), jgetf_GREEN(UnitWaypointBehavior2__uget_basicColorFactory((this))))
             IF (jexc <> 0) THEN
@@ -771,6 +857,9 @@ FUNCTION UnitWaypointBehavior2__m_processTargetList_0&& (this AS _INTEGER64)
                 UnitWaypointBehavior2__m_processTargetList_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            UnitWaypointBehavior2__m_processTargetList_0 = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_clear_0(jm_getPossibleTargetList_0((this)))
         IF (jexc <> 0) THEN
@@ -784,8 +873,8 @@ FUNCTION UnitWaypointBehavior2__m_processTargeting_0&& (this AS _INTEGER64)
     DIM l_dx AS _INTEGER64
     DIM l_dy AS _INTEGER64
     DIM l_point AS _INTEGER64
-        IF ((UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP((this)) <> CollidableDestroyableDamageableLayer__s_getNullInstance_0) _ANDALSO (((jm_isInSensorRange_2__hUI((this), UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP((this)), jm_getCurrentTargetDistance_0((this))) <> 0) _ORELSE (jm_isTrackingWaypoint_0((this)) <> 0)))) THEN
-            IF (jm_isDestroyed_0(UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP((this))) <> 0) THEN
+        IF (((UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP((this)) <> CollidableDestroyableDamageableLayer__s_getNullInstance_0) _ANDALSO (((jm_isInSensorRange_2__hUI((this), UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP((this)), jm_getCurrentTargetDistance_0((this))) <> 0) _ORELSE (jm_isTrackingWaypoint_0((this)) <> 0)))) _ANDALSO (jexc = 0)) THEN
+            IF ((jm_isDestroyed_0(UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP((this))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_targetDestroyed_1__hU(jgetf_waypoint2LogHelperP(UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer((this))), UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer((this)))
                 IF (jexc <> 0) THEN
                     UnitWaypointBehavior2__m_processTargeting_0 = 0
@@ -803,10 +892,13 @@ FUNCTION UnitWaypointBehavior2__m_processTargeting_0&& (this AS _INTEGER64)
                 END IF
                 UnitWaypointBehavior2__m_processTargeting_0 = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                UnitWaypointBehavior2__m_processTargeting_0 = 0
+                EXIT FUNCTION
             END IF
             l_dx = 0
             l_dy = 0
-            IF (jm_isTrackingWaypoint_0((this)) <> 0) THEN
+            IF ((jm_isTrackingWaypoint_0((this)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_updateCurrentPathGeographicMapCellPosition_0((this))
                 IF (jexc <> 0) THEN
                     UnitWaypointBehavior2__m_processTargeting_0 = 0
@@ -832,6 +924,9 @@ FUNCTION UnitWaypointBehavior2__m_processTargeting_0&& (this AS _INTEGER64)
                     UnitWaypointBehavior2__m_processTargeting_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                UnitWaypointBehavior2__m_processTargeting_0 = 0
+                EXIT FUNCTION
             ELSE
                 jdis = jm_processTargetingNonWayPoint_3__hUII(jgetf_waypoint2LogHelperP(UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer((this))), UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer((this)), (l_dx), (l_dy))
                 IF (jexc <> 0) THEN
@@ -854,20 +949,29 @@ FUNCTION UnitWaypointBehavior2__m_processTargeting_0&& (this AS _INTEGER64)
                 UnitWaypointBehavior2__m_processTargeting_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            UnitWaypointBehavior2__m_processTargeting_0 = 0
+            EXIT FUNCTION
         ELSE
-            IF (jm_isDestroyed_0(jm_getParentLayer_0(UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer((this)))) <> 0) THEN
+            IF ((jm_isDestroyed_0(jm_getParentLayer_0(UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_wander_0((this))
                 IF (jexc <> 0) THEN
                     UnitWaypointBehavior2__m_processTargeting_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                UnitWaypointBehavior2__m_processTargeting_0 = 0
+                EXIT FUNCTION
             ELSE
-                IF (jgetf_showMoreCaptionStates(UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer((this))) <> 0) THEN
+                IF ((jgetf_showMoreCaptionStates(UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer((this))) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_update_2__hSU(jm_getCaptionAnimationHelper_0(UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer((this))), jgetf_STOP(UnitWaypointBehavior2__uget_unitWaypointStrings((this))), jgetf_YELLOW(UnitWaypointBehavior2__uget_basicColorFactory((this))))
                     IF (jexc <> 0) THEN
                         UnitWaypointBehavior2__m_processTargeting_0 = 0
                         EXIT FUNCTION
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    UnitWaypointBehavior2__m_processTargeting_0 = 0
+                    EXIT FUNCTION
                 END IF
                 jdis = jm_allStop_0(UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer((this)))
                 IF (jexc <> 0) THEN
@@ -900,12 +1004,15 @@ FUNCTION UnitWaypointBehavior2__m_updateCurrentPathGeographicMapCellPosition_0&&
             UnitWaypointBehavior2__m_updateCurrentPathGeographicMapCellPosition_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_getCurrentPathGeographicMapCellPosition_0((this)) <> UnitWaypointBehavior2__uget_nextUnvisitedPathGeographicMapCellPosition((this))) THEN
+        IF ((jm_getCurrentPathGeographicMapCellPosition_0((this)) <> UnitWaypointBehavior2__uget_nextUnvisitedPathGeographicMapCellPosition((this))) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setStartTimeTNT_0(UnitWaypointBehavior2__uget_progressTimeDelayHelper((this)))
             IF (jexc <> 0) THEN
                 UnitWaypointBehavior2__m_updateCurrentPathGeographicMapCellPosition_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            UnitWaypointBehavior2__m_updateCurrentPathGeographicMapCellPosition_0 = 0
+            EXIT FUNCTION
         END IF
     UnitWaypointBehavior2__m_updateCurrentPathGeographicMapCellPosition_0 = 0
     EXIT FUNCTION
@@ -914,7 +1021,7 @@ FUNCTION UnitWaypointBehavior2__m_setWaypointPath_1__pO__xAdvancedRTSGameLayer&&
     DIM l_waypointLayer AS _INTEGER64
     DIM l_MAX AS _INTEGER64
     l_waypointLayer = p_waypointLayer
-        IF (jm_size_0(UnitWaypointBehavior2__uget_waypointPathsListP((this))) <> 0) THEN
+        IF ((jm_size_0(UnitWaypointBehavior2__uget_waypointPathsListP((this))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setCurrentTargetLayerInterface_1__hO__xAdvancedRTSGameLayer((this), (l_waypointLayer))
             IF (jexc <> 0) THEN
                 UnitWaypointBehavior2__m_setWaypointPath_1__pO__xAdvancedRTSGameLayer = 0
@@ -931,6 +1038,9 @@ FUNCTION UnitWaypointBehavior2__m_setWaypointPath_1__pO__xAdvancedRTSGameLayer&&
                 UnitWaypointBehavior2__m_setWaypointPath_1__pO__xAdvancedRTSGameLayer = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            UnitWaypointBehavior2__m_setWaypointPath_1__pO__xAdvancedRTSGameLayer = 0
+            EXIT FUNCTION
         ELSE
             jdis = jm_visit_1__hU(jm_getWaypoint_0(jm_getWaypointBehavior_0((l_waypointLayer))), UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer((this)))
             IF (jexc <> 0) THEN
@@ -959,12 +1069,15 @@ FUNCTION UnitWaypointBehavior2__m_runWaypointPathTask_1__pO__xAdvancedRTSGameLay
             UnitWaypointBehavior2__m_runWaypointPathTask_1__pO__xAdvancedRTSGameLayer = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isRunning_0(UnitWaypointBehavior2__uget_waypointPathRunnable((this))) <> 0) THEN
+        IF ((jm_isRunning_0(UnitWaypointBehavior2__uget_waypointPathRunnable((this))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jthrow(Exception__new_1(jr_str("Should never be running here")))
             IF (jexc <> 0) THEN
                 UnitWaypointBehavior2__m_runWaypointPathTask_1__pO__xAdvancedRTSGameLayer = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            UnitWaypointBehavior2__m_runWaypointPathTask_1__pO__xAdvancedRTSGameLayer = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_setRunning_1__hZ(UnitWaypointBehavior2__uget_waypointPathRunnable((this)), 1)
         IF (jexc <> 0) THEN
@@ -1031,7 +1144,7 @@ FUNCTION UnitWaypointBehavior2__m_clearTarget_0&& (this AS _INTEGER64)
             UnitWaypointBehavior2__m_clearTarget_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setCurrentTargetLayerInterface_1__hU((this), CollidableDestroyableDamageableLayer__s_getNullInstance_0)
+        jdis = jm_setCurrentTargetLayerInterface_1__hU__xCollidableDestroyableDamageableLayer((this), CollidableDestroyableDamageableLayer__s_getNullInstance_0)
         IF (jexc <> 0) THEN
             UnitWaypointBehavior2__m_clearTarget_0 = 0
             EXIT FUNCTION
@@ -1058,31 +1171,36 @@ END FUNCTION
 FUNCTION UnitWaypointBehavior2__m_isWaypointListEmptyOrOnlyTargets_0&& (this AS _INTEGER64)
     DIM l_list AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N91955 AS _INTEGER64
+    DIM jfirst_N94578 AS _INTEGER64
     DIM l_layerInterface AS _INTEGER64
         l_list = UnitWaypointBehavior2__uget_targetList((this))
-        IF (jm_size_0((l_list)) = 0) THEN
+        IF ((jm_size_0((l_list)) = 0) _ANDALSO (jexc = 0)) THEN
             UnitWaypointBehavior2__m_isWaypointListEmptyOrOnlyTargets_0 = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            UnitWaypointBehavior2__m_isWaypointListEmptyOrOnlyTargets_0 = 0
             EXIT FUNCTION
         END IF
         
             l_index = ji((jm_size_0((l_list)) - 1))
-            jfirst_N91955 = -1
+            jfirst_N94578 = -1
             DO
-                IF (NOT jfirst_N91955) THEN
+                IF (NOT jfirst_N94578) THEN
                     l_index = ji((l_index - 1))
                 END IF
-                jfirst_N91955 = 0
-                IF (NOT (l_index >= 0)) THEN
+                jfirst_N94578 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (l_index >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_layerInterface = jm_get_1__hI((l_list), (l_index))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_isWaypointListEmptyOrOnlyTargets_0((l_layerInterface)) <> 0) THEN
+            IF ((jm_isWaypointListEmptyOrOnlyTargets_0((l_layerInterface)) <> 0) _ANDALSO (jexc = 0)) THEN
                 UnitWaypointBehavior2__m_isWaypointListEmptyOrOnlyTargets_0 = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
@@ -1121,7 +1239,7 @@ FUNCTION UnitWaypointBehavior2__m_getCurrentTargetingStateString_0&& (this AS _I
             UnitWaypointBehavior2__m_getCurrentTargetingStateString_0 = 0
             EXIT FUNCTION
         END IF
-        IF (UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP((this)) <> CollidableDestroyableDamageableLayer__s_getNullInstance_0) THEN
+        IF ((UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP((this)) <> CollidableDestroyableDamageableLayer__s_getNullInstance_0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_append_1__hS((l_stringBuffer), UnitWaypointBehavior2__sget_TARGET_LAYER)
             IF (jexc <> 0) THEN
                 UnitWaypointBehavior2__m_getCurrentTargetingStateString_0 = 0
@@ -1157,6 +1275,9 @@ FUNCTION UnitWaypointBehavior2__m_getCurrentTargetingStateString_0&& (this AS _I
                 UnitWaypointBehavior2__m_getCurrentTargetingStateString_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            UnitWaypointBehavior2__m_getCurrentTargetingStateString_0 = 0
+            EXIT FUNCTION
         END IF
         UnitWaypointBehavior2__m_getCurrentTargetingStateString_0 = jm_toString_0((l_stringBuffer))
         EXIT FUNCTION
@@ -1166,12 +1287,15 @@ END FUNCTION
 FUNCTION UnitWaypointBehavior2__m_addWaypointFromUser_1__pO__xAdvancedRTSGameLayer&& (this AS _INTEGER64, p_advancedRTSGameLayer AS _INTEGER64)
     DIM l_advancedRTSGameLayer AS _INTEGER64
     l_advancedRTSGameLayer = p_advancedRTSGameLayer
-        IF (jm_isDestroyed_0((l_advancedRTSGameLayer)) <> 0) THEN
+        IF ((jm_isDestroyed_0((l_advancedRTSGameLayer)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jthrow(Exception__new_1(jr_concat(jr_str("Trying to add a dead: "), jr_strOf((l_advancedRTSGameLayer)))))
             IF (jexc <> 0) THEN
                 UnitWaypointBehavior2__m_addWaypointFromUser_1__pO__xAdvancedRTSGameLayer = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            UnitWaypointBehavior2__m_addWaypointFromUser_1__pO__xAdvancedRTSGameLayer = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_addWaypointFromUser_2__hUO(jgetf_waypoint2LogHelperP(UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer((this))), UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer((this)), (l_advancedRTSGameLayer))
         IF (jexc <> 0) THEN
@@ -1201,7 +1325,7 @@ FUNCTION UnitWaypointBehavior2__m_addBuildingChase_2__pOO__xAllBinaryLayer_Geogr
     DIM l_cellPosition AS _INTEGER64
     l_allbinaryLayer = p_allbinaryLayer
     l_cellPosition = p_cellPosition
-        IF (jnot(jm_contains_1__hO__xAllBinaryLayer(jm_getList_0(UnitWaypointBehavior2__uget_buildingSteeringVisitor((this))), (l_allbinaryLayer))) <> 0) THEN
+        IF ((jnot(jm_contains_1__hO__xAllBinaryLayer(jm_getList_0(UnitWaypointBehavior2__uget_buildingSteeringVisitor((this))), (l_allbinaryLayer))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_add_1__hO__xAllBinaryLayer(jm_getList_0(UnitWaypointBehavior2__uget_buildingSteeringVisitor((this))), (l_allbinaryLayer))
             IF (jexc <> 0) THEN
                 UnitWaypointBehavior2__m_addBuildingChase_2__pOO__xAllBinaryLayer_GeographicMapCellPosition = 0
@@ -1212,13 +1336,19 @@ FUNCTION UnitWaypointBehavior2__m_addBuildingChase_2__pOO__xAllBinaryLayer_Geogr
                 UnitWaypointBehavior2__m_addBuildingChase_2__pOO__xAllBinaryLayer_GeographicMapCellPosition = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            UnitWaypointBehavior2__m_addBuildingChase_2__pOO__xAllBinaryLayer_GeographicMapCellPosition = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_contains_1__hO(jm_getSteeringVisitorList_0((this)), UnitWaypointBehavior2__uget_buildingSteeringVisitor((this)))) <> 0) THEN
+        IF ((jnot(jm_contains_1__hO(jm_getSteeringVisitorList_0((this)), UnitWaypointBehavior2__uget_buildingSteeringVisitor((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_add_1__hO(jm_getSteeringVisitorList_0((this)), UnitWaypointBehavior2__uget_buildingSteeringVisitor((this)))
             IF (jexc <> 0) THEN
                 UnitWaypointBehavior2__m_addBuildingChase_2__pOO__xAllBinaryLayer_GeographicMapCellPosition = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            UnitWaypointBehavior2__m_addBuildingChase_2__pOO__xAllBinaryLayer_GeographicMapCellPosition = 0
+            EXIT FUNCTION
         END IF
     UnitWaypointBehavior2__m_addBuildingChase_2__pOO__xAllBinaryLayer_GeographicMapCellPosition = 0
     EXIT FUNCTION
@@ -1293,7 +1423,7 @@ FUNCTION BuildingSteeringVisitor__m_visit_1__pO__xAny&& (this AS _INTEGER64, p_a
                 EXIT FUNCTION
             END IF
             DO
-                IF (jm_size_0(jm_getList_0((this))) > 0) THEN
+                IF ((jm_size_0(jm_getList_0((this))) > 0) _ANDALSO (jexc = 0)) THEN
                     l_allbinaryLayer = jm_get_1__hI(jm_getList_0((this)), 0)
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -1316,12 +1446,23 @@ FUNCTION BuildingSteeringVisitor__m_visit_1__pO__xAny&& (this AS _INTEGER64, p_a
                             EXIT DO
                         END IF
                         BuildingSteeringVisitor__m_visit_1__pO__xAny = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)
+                        IF (jexc <> 0) THEN
+                            EXIT DO
+                        END IF
                         EXIT FUNCTION
                     END IF
                     BuildingSteeringVisitor__m_visit_1__pO__xAny = jgetf_FALSE(BooleanFactory__s_getInstance_0)
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
                     EXIT FUNCTION
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 BuildingSteeringVisitor__m_visit_1__pO__xAny = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
                 EXIT FUNCTION
                 EXIT DO
             LOOP

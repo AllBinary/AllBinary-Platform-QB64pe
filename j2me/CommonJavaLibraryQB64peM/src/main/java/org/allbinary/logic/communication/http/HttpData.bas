@@ -70,8 +70,20 @@ FUNCTION HttpData__init_0&& (this AS _INTEGER64)
             EXIT FUNCTION
         END IF
         jdis = HttpData__uset_EQUALS((this), jgetf_EQUALS((l_commonSeps)))
+        IF (jexc <> 0) THEN
+            HttpData__init_0 = 0
+            EXIT FUNCTION
+        END IF
         jdis = HttpData__uset_PARAM_SEP((this), jgetf_AMPERSAND((l_commonSeps)))
+        IF (jexc <> 0) THEN
+            HttpData__init_0 = 0
+            EXIT FUNCTION
+        END IF
         jdis = HttpData__uset_URL_PARAM_SEP((this), jgetf_QUESTION((l_commonSeps)))
+        IF (jexc <> 0) THEN
+            HttpData__init_0 = 0
+            EXIT FUNCTION
+        END IF
     HttpData__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

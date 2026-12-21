@@ -234,7 +234,7 @@ FUNCTION CanvasDom__init_1&& (this AS _INTEGER64, p_canvasNode AS _INTEGER64)
             CanvasDom__init_1 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_compareTo_1__hS((l_name), CanvasDom__sget_FRAME) = 0) THEN
+        IF ((jm_compareTo_1__hS((l_name), CanvasDom__sget_FRAME) = 0) _ANDALSO (jexc = 0)) THEN
             jdis = CanvasDom__uset_graphicItemHashMap((this), jm_createHashMap_0(StdUtil__s_getInstance_0))
             IF (jexc <> 0) THEN
                 CanvasDom__init_1 = 0
@@ -402,6 +402,9 @@ FUNCTION CanvasDom__init_1&& (this AS _INTEGER64, p_canvasNode AS _INTEGER64)
                     EXIT FUNCTION
                 END IF
             END IF
+        ELSEIF (jexc <> 0) THEN
+            CanvasDom__init_1 = 0
+            EXIT FUNCTION
         ELSE
             jdis = jthrow(Exception__new_1(jr_concat(jr_str("Frame Element Not Found but Found: "), (l_name))))
             IF (jexc <> 0) THEN
@@ -608,7 +611,7 @@ FUNCTION CanvasDom__m_toDom_0&& (this AS _INTEGER64)
     DIM l_graphicItemArray AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N79764 AS _INTEGER64
+    DIM jfirst_N79778 AS _INTEGER64
     DIM l_item AS _INTEGER64
         l_document = WorkAreaJPanel__s_getDocument_0
         IF (jexc <> 0) THEN
@@ -635,7 +638,7 @@ FUNCTION CanvasDom__m_toDom_0&& (this AS _INTEGER64)
             CanvasDom__m_toDom_0 = 0
             EXIT FUNCTION
         END IF
-        l_sizeNode = jm_getPointNode_2__hUS((this), jm_createXY_2__hII(PointFactory__s_getInstance_0, jm_getWidth_0(jm_getDimension_0((this))), jm_getHeight_0(jm_getDimension_0((this)))), CanvasDom__uget_SIZE((this)))
+        l_sizeNode = jm_getPointNode_2__hUS__xGPoint_String((this), jm_createXY_2__hII(PointFactory__s_getInstance_0, jm_getWidth_0(jm_getDimension_0((this))), jm_getHeight_0(jm_getDimension_0((this)))), CanvasDom__uget_SIZE((this)))
         IF (jexc <> 0) THEN
             CanvasDom__m_toDom_0 = 0
             EXIT FUNCTION
@@ -801,14 +804,18 @@ FUNCTION CanvasDom__m_toDom_0&& (this AS _INTEGER64)
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_graphicItemArray))
+        IF (jexc <> 0) THEN
+            CanvasDom__m_toDom_0 = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = 0
-            jfirst_N79764 = -1
+            jfirst_N79778 = -1
             DO
-                IF (NOT jfirst_N79764) THEN
+                IF (NOT jfirst_N79778) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N79764 = 0
+                jfirst_N79778 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -816,13 +823,17 @@ FUNCTION CanvasDom__m_toDom_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_getName_0((l_item)) = LinesGraphicItem__s_getStaticName_0) THEN
-                IF (jm_isValid_0((l_item)) <> 0) THEN
-                    jdis = jm_appendChild_1__hU((l_graphicItemNode), jm_toDom_1__hO((l_item), (this)))
+            IF ((jm_getName_0((l_item)) = LinesGraphicItem__s_getStaticName_0) _ANDALSO (jexc = 0)) THEN
+                IF ((jm_isValid_0((l_item)) <> 0) _ANDALSO (jexc = 0)) THEN
+                    jdis = jm_appendChild_1__hU__xNode((l_graphicItemNode), jm_toDom_1__hO((l_item), (this)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN

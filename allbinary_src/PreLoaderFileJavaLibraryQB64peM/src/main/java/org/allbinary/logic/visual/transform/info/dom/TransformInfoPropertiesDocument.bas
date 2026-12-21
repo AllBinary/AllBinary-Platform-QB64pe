@@ -80,7 +80,7 @@ FUNCTION TransformInfoPropertiesDocument__m_toTransformInfoPropertiesHashMap_0&&
     DIM l_node AS _INTEGER64
     DIM l_transformInfoProperties AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N73143 AS _INTEGER64
+    DIM jfirst_N73157 AS _INTEGER64
     DIM l_e AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
         DO
@@ -100,11 +100,13 @@ FUNCTION TransformInfoPropertiesDocument__m_toTransformInfoPropertiesHashMap_0&&
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(TransformInfoPropertiesDocument__uget_logUtil((this)), jr_concat(jr_str("Size: "), jr_strOfLong(jm_size_0((l_transformInfoNodeVector)))), (this), jr_str("toTransformInfoPropertiesHashMap()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_size = jm_size_0((l_transformInfoNodeVector))
             IF (jexc <> 0) THEN
@@ -114,20 +116,20 @@ FUNCTION TransformInfoPropertiesDocument__m_toTransformInfoPropertiesHashMap_0&&
             l_transformInfoProperties = 0
             
                 l_index = 0
-                jfirst_N73143 = -1
+                jfirst_N73157 = -1
                 DO
-                    IF (NOT jfirst_N73143) THEN
+                    IF (NOT jfirst_N73157) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N73143 = 0
+                    jfirst_N73157 = 0
                     IF (NOT (l_index < l_size)) THEN
                         EXIT DO
                     END IF
-                l_node = jm_get_1__hI((l_transformInfoNodeVector), (l_index))
+                jdis = jasg(l_node, jm_get_1__hI((l_transformInfoNodeVector), (l_index)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_transformInfoProperties = jm_getInstance_1__hO__xNode(TransformInfoPropertiesFactory__s_getInstance_0, (l_node))
+                jdis = jasg(l_transformInfoProperties, jm_getInstance_1__hO__xNode(TransformInfoPropertiesFactory__s_getInstance_0, (l_node)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -146,7 +148,7 @@ FUNCTION TransformInfoPropertiesDocument__m_toTransformInfoPropertiesHashMap_0&&
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_commonStrings = CommonStrings__s_getInstance_0
                 IF (jexc <> 0) THEN
                     TransformInfoPropertiesDocument__m_toTransformInfoPropertiesHashMap_0 = 0
@@ -157,6 +159,9 @@ FUNCTION TransformInfoPropertiesDocument__m_toTransformInfoPropertiesHashMap_0&&
                     TransformInfoPropertiesDocument__m_toTransformInfoPropertiesHashMap_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                TransformInfoPropertiesDocument__m_toTransformInfoPropertiesHashMap_0 = 0
+                EXIT FUNCTION
             END IF
             TransformInfoPropertiesDocument__m_toTransformInfoPropertiesHashMap_0 = 0
             EXIT FUNCTION

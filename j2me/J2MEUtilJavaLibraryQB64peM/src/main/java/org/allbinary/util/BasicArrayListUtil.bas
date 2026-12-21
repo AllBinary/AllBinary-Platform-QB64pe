@@ -142,7 +142,7 @@ FUNCTION BasicArrayListUtil__m_reverse_1__pO__xBasicArrayList&& (this AS _INTEGE
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_addAt_2__hIU((l_list), (l_index), jm_removeAt_1__hI((l_list), (l_secondSwapIndex)))
+            jdis = jm_addAt_2__hIU__xint_Any((l_list), (l_index), jm_removeAt_1__hI((l_list), (l_secondSwapIndex)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

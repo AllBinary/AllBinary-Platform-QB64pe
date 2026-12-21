@@ -94,13 +94,16 @@ FUNCTION BuildingPropertiesFactory__m_getDamageFloaters_1__pO__xBuildingLayer&& 
             BuildingPropertiesFactory__m_getDamageFloaters_1__pO__xBuildingLayer = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isFeature_1__hU(Features__s_getInstance_0, jgetf_DAMAGE_FLOATERS(GameFeatureFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_isFeature_1__hU(Features__s_getInstance_0, jgetf_DAMAGE_FLOATERS(GameFeatureFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_damageFloaters = PtsDamageFloaters__new_1((l_buildingLayer))
             IF (jexc <> 0) THEN
                 BuildingPropertiesFactory__m_getDamageFloaters_1__pO__xBuildingLayer = 0
                 EXIT FUNCTION
             END IF
             jdis = BuildingPropertiesFactory__uset_damageFloatersPaintableInterface((this), (l_damageFloaters))
+        ELSEIF (jexc <> 0) THEN
+            BuildingPropertiesFactory__m_getDamageFloaters_1__pO__xBuildingLayer = 0
+            EXIT FUNCTION
         ELSE
             l_damageFloaters = DamageFloaters__new_0
             IF (jexc <> 0) THEN
@@ -122,12 +125,15 @@ FUNCTION BuildingPropertiesFactory__m_getHealthBar_1__pO__xBuildingLayer&& (this
             BuildingPropertiesFactory__m_getHealthBar_1__pO__xBuildingLayer = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isFeature_1__hU(Features__s_getInstance_0, jgetf_HEALTH_BARS(GameFeatureFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_isFeature_1__hU(Features__s_getInstance_0, jgetf_HEALTH_BARS(GameFeatureFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_healthBar = HealthBar__new_4((l_buildingLayer), jm_getHealthInterface_0((l_buildingLayer)), HealthBarTwodAnimation__new_2((l_buildingLayer), jgetf_BOTTOMLEFT(BasicHudFactory__s_getInstance_0)), (-1))
             IF (jexc <> 0) THEN
                 BuildingPropertiesFactory__m_getHealthBar_1__pO__xBuildingLayer = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            BuildingPropertiesFactory__m_getHealthBar_1__pO__xBuildingLayer = 0
+            EXIT FUNCTION
         END IF
         BuildingPropertiesFactory__m_getHealthBar_1__pO__xBuildingLayer = l_healthBar
         EXIT FUNCTION

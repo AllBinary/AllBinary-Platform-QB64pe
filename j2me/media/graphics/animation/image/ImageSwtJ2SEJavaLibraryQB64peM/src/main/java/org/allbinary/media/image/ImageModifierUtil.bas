@@ -111,21 +111,24 @@ FUNCTION ImageModifierUtil__m_setColor_4__pOOIO__xImage_Image_int_BasicColor&& (
     DIM l_bx AS _INTEGER64
     DIM l_index3 AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N75098 AS _INTEGER64
+    DIM jfirst_N75292 AS _INTEGER64
     DIM l_index2 AS _INTEGER64
-    DIM jfirst_N75106 AS _INTEGER64
+    DIM jfirst_N75300 AS _INTEGER64
     l_unusedOriginalImage = p_unusedOriginalImage
     l_image = p_image
     l_imageIndex = p_imageIndex
     l_basicColor = p_basicColor
         l_newBufferedImage = 0
-        IF (jm_isMutable_0((l_image)) <> 0) THEN
+        IF ((jm_isMutable_0((l_image)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_swtImage = l_image
             l_newBufferedImage = jm_getImage_0((l_swtImage))
             IF (jexc <> 0) THEN
                 ImageModifierUtil__m_setColor_4__pOOIO__xImage_Image_int_BasicColor = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ImageModifierUtil__m_setColor_4__pOOIO__xImage_Image_int_BasicColor = 0
+            EXIT FUNCTION
         ELSE
             l_swtImage = l_image
             l_newBufferedImage = jm_getImage_0((l_swtImage))
@@ -135,8 +138,20 @@ FUNCTION ImageModifierUtil__m_setColor_4__pOOIO__xImage_Image_int_BasicColor&& (
             END IF
         END IF
         l_r = jgetf_red((l_basicColor))
+        IF (jexc <> 0) THEN
+            ImageModifierUtil__m_setColor_4__pOOIO__xImage_Image_int_BasicColor = 0
+            EXIT FUNCTION
+        END IF
         l_g = jgetf_green((l_basicColor))
+        IF (jexc <> 0) THEN
+            ImageModifierUtil__m_setColor_4__pOOIO__xImage_Image_int_BasicColor = 0
+            EXIT FUNCTION
+        END IF
         l_b = jgetf_blue((l_basicColor))
+        IF (jexc <> 0) THEN
+            ImageModifierUtil__m_setColor_4__pOOIO__xImage_Image_int_BasicColor = 0
+            EXIT FUNCTION
+        END IF
         l_width = jm_getWidth_0((l_image))
         IF (jexc <> 0) THEN
             ImageModifierUtil__m_setColor_4__pOOIO__xImage_Image_int_BasicColor = 0
@@ -152,34 +167,37 @@ FUNCTION ImageModifierUtil__m_setColor_4__pOOIO__xImage_Image_int_BasicColor&& (
             ImageModifierUtil__m_setColor_4__pOOIO__xImage_Image_int_BasicColor = 0
             EXIT FUNCTION
         END IF
-        IF (jgetf_depth((l_imageData)) = 24) THEN
+        IF ((jgetf_depth((l_imageData)) = 24) _ANDALSO (jexc = 0)) THEN
             l_rx = 0
             l_gx = 0
             l_bx = 0
             l_index3 = 0
             
                 l_index = 0
-                jfirst_N75098 = -1
+                jfirst_N75292 = -1
                 DO
-                    IF (NOT jfirst_N75098) THEN
+                    IF (NOT jfirst_N75292) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N75098 = 0
+                    jfirst_N75292 = 0
                     IF (NOT (l_index < l_width)) THEN
                         EXIT DO
                     END IF
                 
                     l_index2 = 0
-                    jfirst_N75106 = -1
+                    jfirst_N75300 = -1
                     DO
-                        IF (NOT jfirst_N75106) THEN
+                        IF (NOT jfirst_N75300) THEN
                             l_index2 = ji((l_index2 + 1))
                         END IF
-                        jfirst_N75106 = 0
+                        jfirst_N75300 = 0
                         IF (NOT (l_index2 < l_height)) THEN
                             EXIT DO
                         END IF
                     l_index3 = ji(((ji((l_index2 * jgetf_bytesPerLine((l_imageData))))) + (ji((l_index * 4)))))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
                     l_rx = jishl(((jr_aget(jgetf_data((l_imageData)), (l_index3)) AND &HFF&&)), 16)
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -215,6 +233,9 @@ FUNCTION ImageModifierUtil__m_setColor_4__pOOIO__xImage_Image_int_BasicColor&& (
                 ImageModifierUtil__m_setColor_4__pOOIO__xImage_Image_int_BasicColor = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ImageModifierUtil__m_setColor_4__pOOIO__xImage_Image_int_BasicColor = 0
+            EXIT FUNCTION
         END IF
     ImageModifierUtil__m_setColor_4__pOOIO__xImage_Image_int_BasicColor = 0
     EXIT FUNCTION
@@ -237,13 +258,13 @@ FUNCTION ImageModifierUtil__m_changeColor_4__pOOIO__xImage_Image_int_BasicColor&
     DIM l_imageData AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N77093 AS _INTEGER64
+    DIM jfirst_N77287 AS _INTEGER64
     l_unusedOriginalImage = p_unusedOriginalImage
     l_image = p_image
     l_imageIndex = p_imageIndex
     l_basicColor = p_basicColor
-        IF (jm_isFeature_1__hU(ImageModifierUtil__uget_features((this)), jgetf_OPENGL(OpenGLFeatureFactory__s_getInstance_0)) <> 0) THEN
-            IF (jm_getType_0((l_image)) >= OpenGLESImage__sget_TYPE) THEN
+        IF ((jm_isFeature_1__hU(ImageModifierUtil__uget_features((this)), jgetf_OPENGL(OpenGLFeatureFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
+            IF ((jm_getType_0((l_image)) >= OpenGLESImage__sget_TYPE) _ANDALSO (jexc = 0)) THEN
                 l_openGLESImage = SwtOpenGLESImageBridge__s_getOpenGLESImage_1__hO__xImage((l_image))
                 IF (jexc <> 0) THEN
                     ImageModifierUtil__m_changeColor_4__pOOIO__xImage_Image_int_BasicColor = 0
@@ -271,16 +292,25 @@ FUNCTION ImageModifierUtil__m_changeColor_4__pOOIO__xImage_Image_int_BasicColor&
                 END IF
                 ImageModifierUtil__m_changeColor_4__pOOIO__xImage_Image_int_BasicColor = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                ImageModifierUtil__m_changeColor_4__pOOIO__xImage_Image_int_BasicColor = 0
+                EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ImageModifierUtil__m_changeColor_4__pOOIO__xImage_Image_int_BasicColor = 0
+            EXIT FUNCTION
         END IF
         l_newBufferedImage = 0
-        IF (jm_isMutable_0((l_image)) <> 0) THEN
+        IF ((jm_isMutable_0((l_image)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_swtImage = l_image
             l_newBufferedImage = jm_getImage_0((l_swtImage))
             IF (jexc <> 0) THEN
                 ImageModifierUtil__m_changeColor_4__pOOIO__xImage_Image_int_BasicColor = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ImageModifierUtil__m_changeColor_4__pOOIO__xImage_Image_int_BasicColor = 0
+            EXIT FUNCTION
         ELSE
             l_swtImage = l_image
             l_newBufferedImage = jm_getImage_0((l_swtImage))
@@ -291,8 +321,20 @@ FUNCTION ImageModifierUtil__m_changeColor_4__pOOIO__xImage_Image_int_BasicColor&
         END IF
         l_MAX = jd(255.0#)
         l_r = jd2f(jd((jf((jd2f(jl2d(jgetf_red((l_basicColor)))))) / jf((l_MAX)))))
+        IF (jexc <> 0) THEN
+            ImageModifierUtil__m_changeColor_4__pOOIO__xImage_Image_int_BasicColor = 0
+            EXIT FUNCTION
+        END IF
         l_g = jd2f(jd((jf((jd2f(jl2d(jgetf_green((l_basicColor)))))) / jf((l_MAX)))))
+        IF (jexc <> 0) THEN
+            ImageModifierUtil__m_changeColor_4__pOOIO__xImage_Image_int_BasicColor = 0
+            EXIT FUNCTION
+        END IF
         l_b = jd2f(jd((jf((jd2f(jl2d(jgetf_blue((l_basicColor)))))) / jf((l_MAX)))))
+        IF (jexc <> 0) THEN
+            ImageModifierUtil__m_changeColor_4__pOOIO__xImage_Image_int_BasicColor = 0
+            EXIT FUNCTION
+        END IF
         l_rx = 0
         l_gx = 0
         l_bx = 0
@@ -301,16 +343,20 @@ FUNCTION ImageModifierUtil__m_changeColor_4__pOOIO__xImage_Image_int_BasicColor&
             ImageModifierUtil__m_changeColor_4__pOOIO__xImage_Image_int_BasicColor = 0
             EXIT FUNCTION
         END IF
-        IF (jgetf_depth((l_imageData)) = 24) THEN
+        IF ((jgetf_depth((l_imageData)) = 24) _ANDALSO (jexc = 0)) THEN
             l_size = jr_alen(jgetf_data((l_imageData)))
+            IF (jexc <> 0) THEN
+                ImageModifierUtil__m_changeColor_4__pOOIO__xImage_Image_int_BasicColor = 0
+                EXIT FUNCTION
+            END IF
             
                 l_index = 0
-                jfirst_N77093 = -1
+                jfirst_N77287 = -1
                 DO
-                    IF (NOT jfirst_N77093) THEN
+                    IF (NOT jfirst_N77287) THEN
                         l_index = ji((l_index + 4))
                     END IF
-                    jfirst_N77093 = 0
+                    jfirst_N77287 = 0
                     IF (NOT (l_index < l_size)) THEN
                         EXIT DO
                     END IF
@@ -326,9 +372,9 @@ FUNCTION ImageModifierUtil__m_changeColor_4__pOOIO__xImage_Image_int_BasicColor&
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_rx = jr_d2i(jd2f(jd((jf((l_rx)) * jf((l_r))))))
-                l_gx = jr_d2i(jd2f(jd((jf((l_gx)) * jf((l_g))))))
-                l_bx = jr_d2i(jd2f(jd((jf((l_bx)) * jf((l_b))))))
+                l_rx = jr_d2i(jd2f(jd((jf(jd2f(jl2d((l_rx)))) * jf((l_r))))))
+                l_gx = jr_d2i(jd2f(jd((jf(jd2f(jl2d((l_gx)))) * jf((l_g))))))
+                l_bx = jr_d2i(jd2f(jd((jf(jd2f(jl2d((l_bx)))) * jf((l_b))))))
                 jdis = jr_aset(jgetf_data((l_imageData)), (l_index), jr_i8((l_rx)))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -346,6 +392,9 @@ FUNCTION ImageModifierUtil__m_changeColor_4__pOOIO__xImage_Image_int_BasicColor&
                 ImageModifierUtil__m_changeColor_4__pOOIO__xImage_Image_int_BasicColor = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ImageModifierUtil__m_changeColor_4__pOOIO__xImage_Image_int_BasicColor = 0
+            EXIT FUNCTION
         END IF
     ImageModifierUtil__m_changeColor_4__pOOIO__xImage_Image_int_BasicColor = 0
     EXIT FUNCTION
@@ -360,8 +409,8 @@ FUNCTION ImageModifierUtil__m_setAlpha_4__pOOII__xImage_Image_int_int&& (this AS
     l_image = p_image
     l_imageIndex = p_imageIndex
     l_alphaInt = p_alphaInt
-        IF (jm_isFeature_1__hU(ImageModifierUtil__uget_features((this)), jgetf_OPENGL(OpenGLFeatureFactory__s_getInstance_0)) <> 0) THEN
-            IF (jm_getType_0((l_image)) >= OpenGLESImage__sget_TYPE) THEN
+        IF ((jm_isFeature_1__hU(ImageModifierUtil__uget_features((this)), jgetf_OPENGL(OpenGLFeatureFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
+            IF ((jm_getType_0((l_image)) >= OpenGLESImage__sget_TYPE) _ANDALSO (jexc = 0)) THEN
                 l_openGLESImage = SwtOpenGLESImageBridge__s_getOpenGLESImage_1__hO__xImage((l_image))
                 IF (jexc <> 0) THEN
                     ImageModifierUtil__m_setAlpha_4__pOOII__xImage_Image_int_int = 0
@@ -373,9 +422,19 @@ FUNCTION ImageModifierUtil__m_setAlpha_4__pOOII__xImage_Image_int_int&& (this AS
                     EXIT FUNCTION
                 END IF
                 jdis = jsetf_alphaf(jgetf_openGLESImageProperties((l_openGLESImage)), jd2f(jd((jf((jd2f(jl2d((l_alphaInt))))) / jf(jd(255.0#))))))
+                IF (jexc <> 0) THEN
+                    ImageModifierUtil__m_setAlpha_4__pOOII__xImage_Image_int_int = 0
+                    EXIT FUNCTION
+                END IF
+                ImageModifierUtil__m_setAlpha_4__pOOII__xImage_Image_int_int = 0
+                EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
                 ImageModifierUtil__m_setAlpha_4__pOOII__xImage_Image_int_int = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ImageModifierUtil__m_setAlpha_4__pOOII__xImage_Image_int_int = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_setAlphaSWT_2__hOI__xImage_int((this), (l_image), (l_alphaInt))
         IF (jexc <> 0) THEN
@@ -395,13 +454,16 @@ FUNCTION ImageModifierUtil__m_setAlphaSWT_2__pOI__xImage_int&& (this AS _INTEGER
     l_alphaInt = p_alphaInt
         l_alpha = jr_i8((l_alphaInt))
         l_newBufferedImage = 0
-        IF (jm_isMutable_0((l_image)) <> 0) THEN
+        IF ((jm_isMutable_0((l_image)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_swtImage = l_image
             l_newBufferedImage = jm_getImage_0((l_swtImage))
             IF (jexc <> 0) THEN
                 ImageModifierUtil__m_setAlphaSWT_2__pOI__xImage_int = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ImageModifierUtil__m_setAlphaSWT_2__pOI__xImage_int = 0
+            EXIT FUNCTION
         ELSE
             l_swtImage = l_image
             l_newBufferedImage = jm_getImage_0((l_swtImage))
@@ -424,7 +486,7 @@ FUNCTION ImageModifierUtil__m_getImageArray_1__pA__xImageA&& (this AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_originalImage AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N78856 AS _INTEGER64
+    DIM jfirst_N79050 AS _INTEGER64
     DIM l_image AS _INTEGER64
     DIM l_e AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
@@ -435,19 +497,22 @@ FUNCTION ImageModifierUtil__m_getImageArray_1__pA__xImageA&& (this AS _INTEGER64
                 EXIT DO
             END IF
             l_size = jr_alen((l_newImageArray))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             l_originalImage = 0
             
                 l_index = 0
-                jfirst_N78856 = -1
+                jfirst_N79050 = -1
                 DO
-                    IF (NOT jfirst_N78856) THEN
+                    IF (NOT jfirst_N79050) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N78856 = 0
+                    jfirst_N79050 = 0
                     IF (NOT (l_index < l_size)) THEN
                         EXIT DO
                     END IF
-                l_originalImage = jr_aget((l_originalImageArray), (l_index))
+                jdis = jasg(l_originalImage, jr_aget((l_originalImageArray), (l_index)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF

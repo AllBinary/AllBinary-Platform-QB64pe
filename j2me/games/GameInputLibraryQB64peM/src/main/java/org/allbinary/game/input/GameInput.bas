@@ -77,7 +77,10 @@ END FUNCTION
 FUNCTION GameInput__m_add_1__pO__xGameKeyEvent&& (this AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
     DIM l_gameKeyEvent AS _INTEGER64
     l_gameKeyEvent = p_gameKeyEvent
-        IF ((GameInput__uget_isRemoveDuplicateKeyPresses((this)) <> 0) _ANDALSO (jm_contains_1__hO__xGameKeyEvent(GameInput__uget_gameKeyEventList((this)), (l_gameKeyEvent)) <> 0)) THEN
+        IF (((GameInput__uget_isRemoveDuplicateKeyPresses((this)) <> 0) _ANDALSO (jm_contains_1__hO__xGameKeyEvent(GameInput__uget_gameKeyEventList((this)), (l_gameKeyEvent)) <> 0)) _ANDALSO (jexc = 0)) THEN
+            GameInput__m_add_1__pO__xGameKeyEvent = 0
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
             GameInput__m_add_1__pO__xGameKeyEvent = 0
             EXIT FUNCTION
         END IF
@@ -137,18 +140,20 @@ FUNCTION GameInput__m_removeNonAIInputGameKeyEvents_0&& (this AS _INTEGER64)
             jfirst_N69046 = -1
             DO
                 jfirst_N69046 = 0
-                IF (NOT (jr_predec(l_index) >= 0)) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (jr_predec(l_index) >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_gameKeyEvent = jr_aget(jgetf_objectArray((l_list)), (l_index))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_getSourceId_0((l_gameKeyEvent)) <> 1) THEN
+            IF ((jm_getSourceId_0((l_gameKeyEvent)) <> 1) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_removeAt_1__hI((l_list), (l_index))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
@@ -194,14 +199,16 @@ FUNCTION GameInput__m_update_0&& (this AS _INTEGER64)
                 jfirst_N69452 = -1
                 DO
                     jfirst_N69452 = 0
-                    IF (NOT (jr_predec(l_index2) >= 0)) THEN
+                    IF ((jexc <> 0) _ORELSE (NOT (jr_predec(l_index2) >= 0) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
-                IF (jr_aget(jgetf_objectArray((l_list)), (l_index2)) = l_anyType) THEN
+                IF ((jr_aget(jgetf_objectArray((l_list)), (l_index2)) = l_anyType) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_removeAt_1__hI((l_list), (l_index2))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 LOOP
             IF (jexc <> 0) THEN

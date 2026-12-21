@@ -164,10 +164,13 @@ FUNCTION AllBinaryMediaManager__s_createPlayer_1__pS&& (p_resource AS _INTEGER64
     DIM l_commonString AS _INTEGER64
     jdis = AllBinaryMediaManager__clinit
     l_resource = p_resource
-        IF (((l_resource <> 0) _ANDALSO (Manager__sget_TONE_DEVICE_LOCATOR <> 0)) _ANDALSO (jm_startsWith_1__hS((l_resource), Manager__sget_TONE_DEVICE_LOCATOR) <> 0)) THEN
+        IF ((((l_resource <> 0) _ANDALSO (Manager__sget_TONE_DEVICE_LOCATOR <> 0)) _ANDALSO (jm_startsWith_1__hS((l_resource), Manager__sget_TONE_DEVICE_LOCATOR) <> 0)) _ANDALSO (jexc = 0)) THEN
             AllBinaryMediaManager__s_createPlayer_1__pS = AllBinaryMediaManager__s_createPlayerFromInputStream_2__hOS__xByteArrayInputStream_String(ByteArrayInputStream__new_1(jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0)), jm_getName_0(jgetf_MIME_AUDIO_TONE(AudioContentTypeDataFactory__s_getInstance_0)))
             EXIT FUNCTION
-        ELSEIF (jm_isFeature_1__hU(Features__s_getInstance_0, jgetf_SOUND(GameFeatureFactory__s_getInstance_0)) <> 0) THEN
+        ELSEIF (jexc <> 0) THEN
+            AllBinaryMediaManager__s_createPlayer_1__pS = 0
+            EXIT FUNCTION
+        ELSEIF ((jm_isFeature_1__hU(Features__s_getInstance_0, jgetf_SOUND(GameFeatureFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             DO
                 l_inputStream = jm_getResourceAsStream_1__hS(ResourceUtil__s_getInstance_0, (l_resource))
                 IF (jexc <> 0) THEN
@@ -178,6 +181,9 @@ FUNCTION AllBinaryMediaManager__s_createPlayer_1__pS&& (p_resource AS _INTEGER64
                     EXIT DO
                 END IF
                 AllBinaryMediaManager__s_createPlayer_1__pS = PCClipWavPlayer__new_1((l_bufferedInputStream))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
                 EXIT FUNCTION
                 EXIT DO
             LOOP
@@ -206,6 +212,9 @@ FUNCTION AllBinaryMediaManager__s_createPlayer_1__pS&& (p_resource AS _INTEGER64
                 AllBinaryMediaManager__s_createPlayer_1__pS = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            AllBinaryMediaManager__s_createPlayer_1__pS = 0
+            EXIT FUNCTION
         ELSE
             AllBinaryMediaManager__s_createPlayer_1__pS = NoPlayer__sget_NO_PLAYER
             EXIT FUNCTION

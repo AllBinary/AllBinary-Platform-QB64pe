@@ -130,13 +130,16 @@ FUNCTION LoadGameForm__m_update_0&& (this AS _INTEGER64)
             LoadGameForm__m_update_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_size_0((l_list)) > 0) THEN
+        IF ((jm_size_0((l_list)) > 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_add_3__hOSI__xBasicArrayList_String_int((this), (l_list), jr_str("Select A Saved Game"), Choice__sget_EXCLUSIVE)
             IF (jexc <> 0) THEN
                 LoadGameForm__m_update_0 = 0
                 EXIT FUNCTION
             END IF
             jdis = LoadGameForm__uset_areChoices((this), 1)
+        ELSEIF (jexc <> 0) THEN
+            LoadGameForm__m_update_0 = 0
+            EXIT FUNCTION
         ELSE
             jdis = jm_appendItem_2__hOO(LoadGameForm__uget_meUtil((this)), (this), StringItem__new_3(jr_str("No Saved Games"), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0), LcduiItem__sget_PLAIN))
             IF (jexc <> 0) THEN
@@ -166,12 +169,15 @@ FUNCTION LoadGameForm__m_add_3__pOSI__xBasicArrayList_String_int&& (this AS _INT
             LoadGameForm__m_add_3__pOSI__xBasicArrayList_String_int = 0
             EXIT FUNCTION
         END IF
-        IF (jm_size_0((l_list)) > 0) THEN
+        IF ((jm_size_0((l_list)) > 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setSelectedIndex_2__hIZ((l_choiceGroup), 0, 1)
             IF (jexc <> 0) THEN
                 LoadGameForm__m_add_3__pOSI__xBasicArrayList_String_int = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            LoadGameForm__m_add_3__pOSI__xBasicArrayList_String_int = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_appendItem_2__hOO(LoadGameForm__uget_meUtil((this)), (this), (l_choiceGroup))
         IF (jexc <> 0) THEN
@@ -190,7 +196,7 @@ FUNCTION LoadGameForm__m_getChoiceGroup_3__pOSI__xBasicArrayList_String_int&& (t
     DIM l_choiceGroup AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N81226 AS _INTEGER64
+    DIM jfirst_N81240 AS _INTEGER64
     DIM l_anyType AS _INTEGER64
     l_list = p_list
     l_name = p_name
@@ -209,12 +215,12 @@ FUNCTION LoadGameForm__m_getChoiceGroup_3__pOSI__xBasicArrayList_String_int&& (t
         END IF
         
             l_index = 0
-            jfirst_N81226 = -1
+            jfirst_N81240 = -1
             DO
-                IF (NOT jfirst_N81226) THEN
+                IF (NOT jfirst_N81240) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N81226 = 0
+                jfirst_N81240 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF

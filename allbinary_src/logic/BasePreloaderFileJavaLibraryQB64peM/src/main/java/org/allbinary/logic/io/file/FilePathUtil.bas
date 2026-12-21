@@ -74,8 +74,11 @@ FUNCTION FilePathUtil__s_adjust_1__pS&& (p_path AS _INTEGER64)
             FilePathUtil__s_adjust_1__pS = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isEmpty_1__hS((l_stringValidationUtil), (l_path)) <> 0) THEN
+        IF ((jm_isEmpty_1__hS((l_stringValidationUtil), (l_path)) <> 0) _ANDALSO (jexc = 0)) THEN
             FilePathUtil__s_adjust_1__pS = jgetf_PATH_START((l_filePathData))
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            FilePathUtil__s_adjust_1__pS = 0
             EXIT FUNCTION
         END IF
         l_path = String__m_replaceChar_2((l_path), jgetf_SEPARATORCHAR((l_abPathData)), jgetf_SEPARATORCHAR((l_filePathData)))

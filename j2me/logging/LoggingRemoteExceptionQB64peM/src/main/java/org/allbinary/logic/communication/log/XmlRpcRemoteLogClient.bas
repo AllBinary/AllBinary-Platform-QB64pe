@@ -83,7 +83,7 @@ FUNCTION XmlRpcRemoteLogClient__m_get_1__pO__xAny&& (this AS _INTEGER64, p_anyTy
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_serverUrl = jr_concat(jm_substring_2__hII((l_serverUrl), 0, ji((l_index + 1))), jr_str("logservssl.php"))
+            jdis = jasg(l_serverUrl, jr_concat(jm_substring_2__hII((l_serverUrl), 0, ji((l_index + 1))), jr_str("logservssl.php")))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -104,7 +104,7 @@ FUNCTION XmlRpcRemoteLogClient__m_get_1__pO__xAny&& (this AS _INTEGER64, p_anyTy
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_result = jm_executeWithCrypt_3__hUOO((l_xmlRpcClient), jm_getRemoteMethod_0((this)), (l_param), XmlRpcRemoteLogClient__uget_noCrypt((this)))
+            l_result = jm_executeWithCrypt_3__hSOO((l_xmlRpcClient), jm_getRemoteMethod_0((this)), (l_param), XmlRpcRemoteLogClient__uget_noCrypt((this)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -124,8 +124,11 @@ FUNCTION XmlRpcRemoteLogClient__m_get_1__pO__xAny&& (this AS _INTEGER64, p_anyTy
                 XmlRpcRemoteLogClient__m_get_1__pO__xAny = 0
                 EXIT FUNCTION
             END IF
-            IF (jnot(jm_startsWith_1__hU(jm_getMessage_0((l_e)), XmlRpcRemoteLogClient__uget_HOST_NOT_RESOLVED((this)))) <> 0) THEN
+            IF ((jnot(jm_startsWith_1__hS(jm_getMessage_0((l_e)), XmlRpcRemoteLogClient__uget_HOST_NOT_RESOLVED((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
                 XmlRpcRemoteLogClient__m_get_1__pO__xAny = jm_tryAnother_1__hO__xAny((this), (l_anyType))
+                EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                XmlRpcRemoteLogClient__m_get_1__pO__xAny = 0
                 EXIT FUNCTION
             ELSE
                 jdis = jthrow(Exception__new_1(XmlRpcRemoteLogClient__uget_HOST_NOT_RESOLVED_MSG((this))))

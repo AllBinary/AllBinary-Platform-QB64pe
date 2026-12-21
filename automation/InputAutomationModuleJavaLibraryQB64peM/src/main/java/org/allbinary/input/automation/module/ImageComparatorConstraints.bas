@@ -122,8 +122,10 @@ FUNCTION ImageComparatorConstraints__m_isCollisionWithAvoidRectangles_1__pO__xRe
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (RectangleCollisionUtil__s_isCollision_2__hOO__xRectangle_Rectangle((l_avoidRectangle), (l_rectangle)) <> 0) THEN
+            IF ((RectangleCollisionUtil__s_isCollision_2__hOO__xRectangle_Rectangle((l_avoidRectangle), (l_rectangle)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_isCollsionWithAvoidRectangles = 1
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
@@ -170,8 +172,10 @@ FUNCTION ImageComparatorConstraints__m_isCollisionWithAvoidRectangles_1__pO__xGP
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (RectangleCollisionUtil__s_isCollision_2__hOO__xRectangle_GPoint((l_avoidRectangle), (l_point)) <> 0) THEN
+            IF ((RectangleCollisionUtil__s_isCollision_2__hOO__xRectangle_GPoint((l_avoidRectangle), (l_point)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_isCollsionWithAvoidRectangles = 1
+                EXIT DO
+            ELSEIF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
@@ -209,6 +213,10 @@ FUNCTION ImageComparatorConstraints__m_isFrameAllowed_1__pI&& (this AS _INTEGER6
     DIM l_remainder AS _INTEGER64
     l_frame = p_frame
         l_remainder = (jirem((ji((l_frame + 1))), ImageComparatorConstraints__uget_doImageComparisonEveryNthFrame((this))))
+        IF (jexc <> 0) THEN
+            ImageComparatorConstraints__m_isFrameAllowed_1__pI = 0
+            EXIT FUNCTION
+        END IF
         jdis = jm_putF_3__hSOS(ImageComparatorConstraints__uget_logUtil((this)), jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_str(" Frame: "), jr_strOfLong((l_frame))), jr_str(" remainder: ")), jr_strOfLong((l_remainder))), jr_str(" this.doImageComparisonEveryNthFrame: ")), jr_strOfLong(ImageComparatorConstraints__uget_doImageComparisonEveryNthFrame((this)))), (this), jr_str("isCollisionWithAvoidRectangles"))
         IF (jexc <> 0) THEN
             ImageComparatorConstraints__m_isFrameAllowed_1__pI = 0

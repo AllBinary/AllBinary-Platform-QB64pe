@@ -87,13 +87,16 @@ FUNCTION TrueTypeFontUtilBase__init_1&& (this AS _INTEGER64, p_scale AS _INTEGER
             TrueTypeFontUtilBase__init_1 = 0
             EXIT FUNCTION
         END IF
-        IF (AvianUtil__s_isAvian_0 <> 0) THEN
+        IF ((AvianUtil__s_isAvian_0 <> 0) _ANDALSO (jexc = 0)) THEN
             l_shortPatterAsByteArray = jr_ainCat(jr_ainCat(jr_ainCat(jr_ainCat(jr_ainCat(jr_ain4(jr_newArray(4), 0, 32, 48, 49, 50), jr_ain4(jr_newArray(4), 0, 51, 52, 53, 54)), jr_ainCat(jr_ain4(jr_newArray(4), 0, 55, 56, 57, 65), jr_ain4(jr_newArray(4), 0, 66, 67, 68, 69))), jr_ainCat(jr_ainCat(jr_ain4(jr_newArray(4), 0, 70, 71, 72, 73), jr_ain4(jr_newArray(4), 0, 74, 75, 76, 77)), jr_ainCat(jr_ain4(jr_newArray(4), 0, 78, 79, 80, 81), jr_ain4(jr_newArray(4), 0, 82, 83, 84, 85)))), jr_ainCat(jr_ainCat(jr_ainCat(jr_ain4(jr_newArray(4), 0, 86, 87, 88, 89), jr_ain4(jr_newArray(4), 0, 90, 97, 98, 99)), jr_ainCat(jr_ain4(jr_newArray(4), 0, 100, 101, 102, 103), jr_ain4(jr_newArray(4), 0, 104, 105, 106, 107))), jr_ainCat(jr_ainCat(jr_ain4(jr_newArray(4), 0, 108, 109, 110, 111), jr_ain4(jr_newArray(4), 0, 112, 113, 114, 115)), jr_ainCat(jr_ain4(jr_newArray(4), 0, 116, 117, 118, 119), jr_ain4(jr_newArray(4), 0, 120, 121, 122, 46))))), jr_ainCat(jr_ainCat(jr_ainCat(jr_ainCat(jr_ain4(jr_newArray(4), 0, 63, 33, 36, 37), jr_ain4(jr_newArray(4), 0, 96, jr_i8((-62)), jr_i8((-84)), jr_i8((-62)))), jr_ainCat(jr_ain4(jr_newArray(4), 0, jr_i8((-84)), 34, jr_i8((-62)), jr_i8((-93))), jr_ain4(jr_newArray(4), 0, jr_i8((-62)), jr_i8((-93)), 94, 38))), jr_ainCat(jr_ainCat(jr_ain4(jr_newArray(4), 0, 42, 40, 41, 95), jr_ain4(jr_newArray(4), 0, 43, 45, 61, 91)), jr_ainCat(jr_ain4(jr_newArray(4), 0, 93, 123, 125, 59), jr_ain4(jr_newArray(4), 0, 39, 35, 58, 64)))), jr_ainCat(jr_ainCat(jr_ain4(jr_newArray(4), 0, 126, 44, 47, 60), jr_ain4(jr_newArray(4), 0, 62, 92, 124, jr_i8((-62)))), jr_ainCat(jr_ain4(jr_newArray(4), 0, jr_i8((-82)), jr_i8((-62)), jr_i8((-82)), jr_i8((-62))), jr_ain4(jr_newArray(3), 0, jr_i8((-87)), jr_i8((-62)), jr_i8((-87)), 0)))))
             l_shortPattern = jr_newString1((l_shortPatterAsByteArray))
             IF (jexc <> 0) THEN
                 TrueTypeFontUtilBase__init_1 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            TrueTypeFontUtilBase__init_1 = 0
+            EXIT FUNCTION
         ELSE
             l_shortPatterAsByteArray = jr_ainCat(jr_ainCat(jr_ainCat(jr_ainCat(jr_ainCat(jr_ain4(jr_newArray(4), 0, 32, 48, 49, 50), jr_ain4(jr_newArray(4), 0, 51, 52, 53, 54)), jr_ainCat(jr_ain4(jr_newArray(4), 0, 55, 56, 57, 65), jr_ain4(jr_newArray(4), 0, 66, 67, 68, 69))), jr_ainCat(jr_ainCat(jr_ain4(jr_newArray(4), 0, 70, 71, 72, 73), jr_ain4(jr_newArray(4), 0, 74, 75, 76, 77)), jr_ainCat(jr_ain4(jr_newArray(4), 0, 78, 79, 80, 81), jr_ain4(jr_newArray(4), 0, 82, 83, 84, 85)))), jr_ainCat(jr_ainCat(jr_ainCat(jr_ain4(jr_newArray(4), 0, 86, 87, 88, 89), jr_ain4(jr_newArray(4), 0, 90, 97, 98, 99)), jr_ainCat(jr_ain4(jr_newArray(4), 0, 100, 101, 102, 103), jr_ain4(jr_newArray(4), 0, 104, 105, 106, 107))), jr_ainCat(jr_ainCat(jr_ain4(jr_newArray(4), 0, 108, 109, 110, 111), jr_ain4(jr_newArray(4), 0, 112, 113, 114, 115)), jr_ainCat(jr_ain4(jr_newArray(4), 0, 116, 117, 118, 119), jr_ain4(jr_newArray(4), 0, 120, 121, 122, 46))))), jr_ainCat(jr_ainCat(jr_ainCat(jr_ainCat(jr_ain4(jr_newArray(4), 0, 63, 33, 36, 37), jr_ain4(jr_newArray(4), 0, 96, jr_i8((-62)), jr_i8((-84)), 34)), jr_ainCat(jr_ain4(jr_newArray(4), 0, jr_i8((-62)), jr_i8((-93)), 94, 38), jr_ain4(jr_newArray(4), 0, 42, 40, 41, 95))), jr_ainCat(jr_ainCat(jr_ain4(jr_newArray(4), 0, 43, 45, 61, 91), jr_ain4(jr_newArray(4), 0, 93, 123, 125, 59)), jr_ainCat(jr_ain4(jr_newArray(4), 0, 39, 35, 58, 64), jr_ain4(jr_newArray(4), 0, 126, 44, 47, 60)))), jr_ainCat(jr_ain4(jr_newArray(4), 0, 62, 92, 124, jr_i8((-62))), jr_ain4(jr_newArray(3), 0, jr_i8((-82)), jr_i8((-62)), jr_i8((-87)), 0))))
             l_shortPattern = jr_newString1((l_shortPatterAsByteArray))
@@ -114,6 +117,10 @@ FUNCTION TrueTypeFontUtilBase__init_1&& (this AS _INTEGER64, p_scale AS _INTEGER
             EXIT FUNCTION
         END IF
         jdis = TrueTypeFontUtilBase__uset_actualCellsPerRow((this), jidiv(TrueTypeFontUtilBase__uget_textureSize((this)), TrueTypeFontUtilBase__uget_cellSize((this))))
+        IF (jexc <> 0) THEN
+            TrueTypeFontUtilBase__init_1 = 0
+            EXIT FUNCTION
+        END IF
     TrueTypeFontUtilBase__init_1 = 0
     EXIT FUNCTION
 END FUNCTION

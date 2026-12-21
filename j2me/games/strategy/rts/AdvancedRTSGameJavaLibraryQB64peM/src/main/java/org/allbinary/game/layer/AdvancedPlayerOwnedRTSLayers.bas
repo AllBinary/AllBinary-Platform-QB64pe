@@ -317,36 +317,51 @@ FUNCTION AdvancedPlayerOwnedRTSLayers__m_removeBuilding_1__pO__xAllBinaryGameLay
             AdvancedPlayerOwnedRTSLayers__m_removeBuilding_1__pO__xAllBinaryGameLayer = 0
             EXIT FUNCTION
         END IF
-        IF (jm_remove_1__hO__xAllBinaryGameLayer(jm_getBaseList_0((this)), (l_layerInterface)) <> 0) THEN
+        IF ((jm_remove_1__hO__xAllBinaryGameLayer(jm_getBaseList_0((this)), (l_layerInterface)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_remove_1__hO__xAllBinaryGameLayer(AdvancedPlayerOwnedRTSLayers__uget_rtsLayerList((this)), (l_layerInterface))
             IF (jexc <> 0) THEN
                 AdvancedPlayerOwnedRTSLayers__m_removeBuilding_1__pO__xAllBinaryGameLayer = 0
                 EXIT FUNCTION
             END IF
-        ELSEIF (jm_remove_1__hO__xAllBinaryGameLayer(jm_getFactoryList_0((this)), (l_layerInterface)) <> 0) THEN
+        ELSEIF (jexc <> 0) THEN
+            AdvancedPlayerOwnedRTSLayers__m_removeBuilding_1__pO__xAllBinaryGameLayer = 0
+            EXIT FUNCTION
+        ELSEIF ((jm_remove_1__hO__xAllBinaryGameLayer(jm_getFactoryList_0((this)), (l_layerInterface)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_remove_1__hO__xAllBinaryGameLayer(AdvancedPlayerOwnedRTSLayers__uget_rtsLayerList((this)), (l_layerInterface))
             IF (jexc <> 0) THEN
                 AdvancedPlayerOwnedRTSLayers__m_removeBuilding_1__pO__xAllBinaryGameLayer = 0
                 EXIT FUNCTION
             END IF
-        ELSEIF (jm_remove_1__hO__xAllBinaryGameLayer(jm_getGarrisonList_0((this)), (l_layerInterface)) <> 0) THEN
+        ELSEIF (jexc <> 0) THEN
+            AdvancedPlayerOwnedRTSLayers__m_removeBuilding_1__pO__xAllBinaryGameLayer = 0
+            EXIT FUNCTION
+        ELSEIF ((jm_remove_1__hO__xAllBinaryGameLayer(jm_getGarrisonList_0((this)), (l_layerInterface)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_remove_1__hO__xAllBinaryGameLayer(AdvancedPlayerOwnedRTSLayers__uget_rtsLayerList((this)), (l_layerInterface))
             IF (jexc <> 0) THEN
                 AdvancedPlayerOwnedRTSLayers__m_removeBuilding_1__pO__xAllBinaryGameLayer = 0
                 EXIT FUNCTION
             END IF
-        ELSEIF (jm_remove_1__hO__xAllBinaryGameLayer(jm_getLabList_0((this)), (l_layerInterface)) <> 0) THEN
+        ELSEIF (jexc <> 0) THEN
+            AdvancedPlayerOwnedRTSLayers__m_removeBuilding_1__pO__xAllBinaryGameLayer = 0
+            EXIT FUNCTION
+        ELSEIF ((jm_remove_1__hO__xAllBinaryGameLayer(jm_getLabList_0((this)), (l_layerInterface)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_remove_1__hO__xAllBinaryGameLayer(AdvancedPlayerOwnedRTSLayers__uget_rtsLayerList((this)), (l_layerInterface))
             IF (jexc <> 0) THEN
                 AdvancedPlayerOwnedRTSLayers__m_removeBuilding_1__pO__xAllBinaryGameLayer = 0
                 EXIT FUNCTION
             END IF
-        ELSEIF (jm_remove_1__hO__xAllBinaryGameLayer(jm_getHouseList_0((this)), (l_layerInterface)) <> 0) THEN
+        ELSEIF (jexc <> 0) THEN
+            AdvancedPlayerOwnedRTSLayers__m_removeBuilding_1__pO__xAllBinaryGameLayer = 0
+            EXIT FUNCTION
+        ELSEIF ((jm_remove_1__hO__xAllBinaryGameLayer(jm_getHouseList_0((this)), (l_layerInterface)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_remove_1__hO__xAllBinaryGameLayer(AdvancedPlayerOwnedRTSLayers__uget_rtsLayerList((this)), (l_layerInterface))
             IF (jexc <> 0) THEN
                 AdvancedPlayerOwnedRTSLayers__m_removeBuilding_1__pO__xAllBinaryGameLayer = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            AdvancedPlayerOwnedRTSLayers__m_removeBuilding_1__pO__xAllBinaryGameLayer = 0
+            EXIT FUNCTION
         END IF
     AdvancedPlayerOwnedRTSLayers__m_removeBuilding_1__pO__xAllBinaryGameLayer = 0
     EXIT FUNCTION

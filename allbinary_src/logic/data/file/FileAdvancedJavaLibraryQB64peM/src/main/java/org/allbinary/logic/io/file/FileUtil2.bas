@@ -99,7 +99,7 @@ FUNCTION FileUtil2__m_loadFileAsList_3__pOIA__xAbFile_int_byteA&& (this AS _INTE
     l_byteArray1 = p_byteArray1
         l_inputStream = 0
         DO
-            l_inputStream = AbFileInputStream__s_createFromAbFile_1__hO__xAbFile((l_file))
+            jdis = jasg(l_inputStream, AbFileInputStream__s_createFromAbFile_1__hO__xAbFile((l_file)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

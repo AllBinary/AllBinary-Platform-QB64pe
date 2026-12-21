@@ -163,12 +163,15 @@ FUNCTION DownloadableItem__init_b_1&& (this AS _INTEGER64, p_hashMap AS _INTEGER
             DownloadableItem__init_b_1 = 0
             EXIT FUNCTION
         END IF
-        IF (jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_value))) <> 0) THEN
+        IF ((jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_value))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = DownloadableItem__uset_size((this), Long__s_valueOf_1__hS((l_value)))
             IF (jexc <> 0) THEN
                 DownloadableItem__init_b_1 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            DownloadableItem__init_b_1 = 0
+            EXIT FUNCTION
         ELSE
             jdis = DownloadableItem__uset_size((this), Long__new_1(0))
             IF (jexc <> 0) THEN
@@ -181,12 +184,15 @@ FUNCTION DownloadableItem__init_b_1&& (this AS _INTEGER64, p_hashMap AS _INTEGER
             DownloadableItem__init_b_1 = 0
             EXIT FUNCTION
         END IF
-        IF (jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_validTime))) <> 0) THEN
+        IF ((jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_validTime))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = DownloadableItem__uset_validTime((this), Long__s_valueOf_1__hS((l_validTime)))
             IF (jexc <> 0) THEN
                 DownloadableItem__init_b_1 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            DownloadableItem__init_b_1 = 0
+            EXIT FUNCTION
         ELSE
             l_totalYears = jm_get_1__hS((l_hashMap), DownloadItemData__sget_VALID_TIME_YEARS)
             IF (jexc <> 0) THEN
@@ -268,7 +274,7 @@ FUNCTION DownloadableItem__m_toVector_0&& (this AS _INTEGER64)
             DownloadableItem__m_toVector_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_add_1__hO((l_values), DownloadableItem__u_getId_0((this)))
+        jdis = jm_add_1__hS((l_values), DownloadableItem__u_getId_0((this)))
         IF (jexc <> 0) THEN
             DownloadableItem__m_toVector_0 = 0
             EXIT FUNCTION
@@ -283,37 +289,37 @@ FUNCTION DownloadableItem__m_toVector_0&& (this AS _INTEGER64)
             DownloadableItem__m_toVector_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_add_1__hO((l_values), jm_getSpecialName_0((this)))
+        jdis = jm_add_1__hS((l_values), jm_getSpecialName_0((this)))
         IF (jexc <> 0) THEN
             DownloadableItem__m_toVector_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_add_1__hO((l_values), jm_getVersion_0((this)))
+        jdis = jm_add_1__hS((l_values), jm_getVersion_0((this)))
         IF (jexc <> 0) THEN
             DownloadableItem__m_toVector_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_add_1__hO((l_values), jm_getChanges_0((this)))
+        jdis = jm_add_1__hS((l_values), jm_getChanges_0((this)))
         IF (jexc <> 0) THEN
             DownloadableItem__m_toVector_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_add_1__hO((l_values), jm_getSystem_0((this)))
+        jdis = jm_add_1__hS((l_values), jm_getSystem_0((this)))
         IF (jexc <> 0) THEN
             DownloadableItem__m_toVector_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_add_1__hO((l_values), jm_getPlatform_0((this)))
+        jdis = jm_add_1__hS((l_values), jm_getPlatform_0((this)))
         IF (jexc <> 0) THEN
             DownloadableItem__m_toVector_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_add_1__hO((l_values), jm_getLicenseFile_0((this)))
+        jdis = jm_add_1__hS((l_values), jm_getLicenseFile_0((this)))
         IF (jexc <> 0) THEN
             DownloadableItem__m_toVector_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_add_1__hO((l_values), jm_getFile_0((this)))
+        jdis = jm_add_1__hS((l_values), jm_getFile_0((this)))
         IF (jexc <> 0) THEN
             DownloadableItem__m_toVector_0 = 0
             EXIT FUNCTION
@@ -328,7 +334,7 @@ FUNCTION DownloadableItem__m_toVector_0&& (this AS _INTEGER64)
             DownloadableItem__m_toVector_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_add_1__hO((l_values), jm_getRetries_0((this)))
+        jdis = jm_add_1__hS((l_values), jm_getRetries_0((this)))
         IF (jexc <> 0) THEN
             DownloadableItem__m_toVector_0 = 0
             EXIT FUNCTION
@@ -357,7 +363,7 @@ FUNCTION DownloadableItem__m_toHashMap_0&& (this AS _INTEGER64)
             DownloadableItem__m_toHashMap_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hSO((l_values), DownloadItemData__sget_ID, jm_getId_0((this)))
+        jdis = jm_put_2__hSS((l_values), DownloadItemData__sget_ID, jm_getId_0((this)))
         IF (jexc <> 0) THEN
             DownloadableItem__m_toHashMap_0 = 0
             EXIT FUNCTION
@@ -372,37 +378,37 @@ FUNCTION DownloadableItem__m_toHashMap_0&& (this AS _INTEGER64)
             DownloadableItem__m_toHashMap_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hSO((l_values), DownloadItemData__sget_SYSTEM, jm_getSystem_0((this)))
+        jdis = jm_put_2__hSS((l_values), DownloadItemData__sget_SYSTEM, jm_getSystem_0((this)))
         IF (jexc <> 0) THEN
             DownloadableItem__m_toHashMap_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hSO((l_values), DownloadItemData__sget_PLATFORM, jm_getPlatform_0((this)))
+        jdis = jm_put_2__hSS((l_values), DownloadItemData__sget_PLATFORM, jm_getPlatform_0((this)))
         IF (jexc <> 0) THEN
             DownloadableItem__m_toHashMap_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hSO((l_values), DownloadItemData__sget_SPECIAL_NAME, jm_getSpecialName_0((this)))
+        jdis = jm_put_2__hSS((l_values), DownloadItemData__sget_SPECIAL_NAME, jm_getSpecialName_0((this)))
         IF (jexc <> 0) THEN
             DownloadableItem__m_toHashMap_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hSO((l_values), DownloadItemData__sget_VERSION, jm_getVersion_0((this)))
+        jdis = jm_put_2__hSS((l_values), DownloadItemData__sget_VERSION, jm_getVersion_0((this)))
         IF (jexc <> 0) THEN
             DownloadableItem__m_toHashMap_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hSO((l_values), DownloadItemData__sget_CHANGES, jm_getChanges_0((this)))
+        jdis = jm_put_2__hSS((l_values), DownloadItemData__sget_CHANGES, jm_getChanges_0((this)))
         IF (jexc <> 0) THEN
             DownloadableItem__m_toHashMap_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hSO((l_values), DownloadItemData__sget_LICENSE_FILE, jm_getLicenseFile_0((this)))
+        jdis = jm_put_2__hSS((l_values), DownloadItemData__sget_LICENSE_FILE, jm_getLicenseFile_0((this)))
         IF (jexc <> 0) THEN
             DownloadableItem__m_toHashMap_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hSO((l_values), DownloadItemData__sget_FILE, jm_getFile_0((this)))
+        jdis = jm_put_2__hSS((l_values), DownloadItemData__sget_FILE, jm_getFile_0((this)))
         IF (jexc <> 0) THEN
             DownloadableItem__m_toHashMap_0 = 0
             EXIT FUNCTION
@@ -417,7 +423,7 @@ FUNCTION DownloadableItem__m_toHashMap_0&& (this AS _INTEGER64)
             DownloadableItem__m_toHashMap_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hSO((l_values), DownloadItemData__sget_RETRIES, jm_getRetries_0((this)))
+        jdis = jm_put_2__hSS((l_values), DownloadItemData__sget_RETRIES, jm_getRetries_0((this)))
         IF (jexc <> 0) THEN
             DownloadableItem__m_toHashMap_0 = 0
             EXIT FUNCTION

@@ -92,23 +92,28 @@ FUNCTION TransactionResultEntity__m_remove_2__pSS&& (this AS _INTEGER64, p_userN
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(TransactionResultEntity__uget_logUtil((this)), jgetf_SUCCESS(TransactionResultEntity__uget_commonStrings((this))), (this), jr_str("remove"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(TransactionResultEntity__uget_logUtil((this)), jgetf_FAILURE(TransactionResultEntity__uget_commonStrings((this))), (this), jr_str("remove"), (l_e))
                 IF (jexc <> 0) THEN
                     TransactionResultEntity__m_remove_2__pSS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                TransactionResultEntity__m_remove_2__pSS = 0
+                EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
@@ -142,7 +147,7 @@ FUNCTION TransactionResultEntity__m_add_3__pSSO__xString_String_TransactionResul
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_addAllList_1__hU((l_values), jm_getValues_0((l_transactionResultInterface)))
+            jdis = jm_addAllList_1__hU__xBasicArrayList((l_values), jm_getValues_0((l_transactionResultInterface)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -166,23 +171,28 @@ FUNCTION TransactionResultEntity__m_add_3__pSSO__xString_String_TransactionResul
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(TransactionResultEntity__uget_logUtil((this)), jgetf_SUCCESS(TransactionResultEntity__uget_commonStrings((this))), (this), jr_str("add"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(TransactionResultEntity__uget_logUtil((this)), jgetf_FAILURE(TransactionResultEntity__uget_commonStrings((this))), (this), jr_str("add"), (l_e))
                 IF (jexc <> 0) THEN
                     TransactionResultEntity__m_add_3__pSSO__xString_String_TransactionResultInterface = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                TransactionResultEntity__m_add_3__pSSO__xString_String_TransactionResultInterface = 0
+                EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
@@ -212,20 +222,22 @@ FUNCTION TransactionResultEntity__m_getTransactionResultInterface_1__pS&& (this 
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_resultHashMap = AbSqlBean__m_getRow_1__hO__xHashMap((this), (l_updateKeyAndValue))
+            jdis = jasg(l_resultHashMap, AbSqlBean__m_getRow_1__hO__xHashMap((this), (l_updateKeyAndValue)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             IF (l_resultHashMap <> 0) THEN
-                l_transactionResult = TransactionResult__new_1((l_resultHashMap))
+                l_transactionResult = TransactionResult__new_b_1((l_resultHashMap))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_putF_3__hSOS(TransactionResultEntity__uget_logUtil((this)), jgetf_SUCCESS(TransactionResultEntity__uget_commonStrings((this))), (this), jr_str("getTransactionResultInterface"))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 TransactionResultEntity__m_getTransactionResultInterface_1__pS = l_transactionResult
                 EXIT FUNCTION
@@ -238,12 +250,15 @@ FUNCTION TransactionResultEntity__m_getTransactionResultInterface_1__pS&& (this 
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(TransactionResultEntity__uget_logUtil((this)), jgetf_FAILURE(TransactionResultEntity__uget_commonStrings((this))), (this), jr_str("getTransactionResultInterface"), (l_e))
                 IF (jexc <> 0) THEN
                     TransactionResultEntity__m_getTransactionResultInterface_1__pS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                TransactionResultEntity__m_getTransactionResultInterface_1__pS = 0
+                EXIT FUNCTION
             END IF
             TransactionResultEntity__m_getTransactionResultInterface_1__pS = 0
             EXIT FUNCTION
@@ -324,7 +339,7 @@ FUNCTION TransactionResultEntity__m_createTableStatement_0&& (this AS _INTEGER64
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TransactionResultEntity__m_createTable_0&& (this AS _INTEGER64)
-        TransactionResultEntity__m_createTable_0 = AbSqlBean__m_createTable_1__hO((this), jm_createTableStatement_0((this)))
+        TransactionResultEntity__m_createTable_0 = AbSqlBean__m_createTable_1__hS((this), jm_createTableStatement_0((this)))
         EXIT FUNCTION
     TransactionResultEntity__m_createTable_0 = 0
     EXIT FUNCTION

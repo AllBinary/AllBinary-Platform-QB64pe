@@ -62,7 +62,10 @@ FUNCTION EditValidationView__new_1&& (p_transformInfoInterface AS _INTEGER64)
 END FUNCTION
 FUNCTION EditValidationView__m_isValid_0&& (this AS _INTEGER64)
     DIM l_billingAddressesEntity AS _INTEGER64
-        IF (jm_getUserName_0(jm_getWeblisketSession_0((this))) <> 0) THEN
+        IF ((jm_getUserName_0(jm_getWeblisketSession_0((this))) <> 0) _ANDALSO (jexc = 0)) THEN
+            EditValidationView__m_isValid_0 = 0
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
             EditValidationView__m_isValid_0 = 0
             EXIT FUNCTION
         END IF

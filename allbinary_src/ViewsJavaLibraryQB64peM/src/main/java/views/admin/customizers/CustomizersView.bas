@@ -76,10 +76,10 @@ FUNCTION CustomizersView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_
     DIM l_unsortedCustomizerViewVector AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N74451 AS _INTEGER64
+    DIM jfirst_N74465 AS _INTEGER64
     DIM l_viewName AS _INTEGER64
     DIM l_objectArray AS _INTEGER64
-    DIM jfirst_N74973 AS _INTEGER64
+    DIM jfirst_N74987 AS _INTEGER64
     DIM l_viewNameNode AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_document = p_document
@@ -98,12 +98,12 @@ FUNCTION CustomizersView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_
             END IF
             
                 l_index = 0
-                jfirst_N74451 = -1
+                jfirst_N74465 = -1
                 DO
-                    IF (NOT jfirst_N74451) THEN
+                    IF (NOT jfirst_N74465) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N74451 = 0
+                    jfirst_N74465 = 0
                     IF (NOT (l_index < l_size)) THEN
                         EXIT DO
                     END IF
@@ -111,11 +111,13 @@ FUNCTION CustomizersView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF ((((jm_indexOf_1__hS((l_viewName), CustomizerTransformInfoData__sget_NAME) > 0) _ANDALSO (jm_indexOf_1__hS((l_viewName), GLOBALS2__sget_EDIT) > 0)) _ANDALSO (jm_indexOf_1__hS((l_viewName), jgetf_VIEWNAMEKEY(BodyData__s_getInstance_0)) > 0)) _ANDALSO (jm_indexOf_1__hS((l_viewName), jgetf_VIEWNAMEKEY(TitleData__s_getInstance_0)) > 0)) THEN
+                IF (((((jm_indexOf_1__hS((l_viewName), CustomizerTransformInfoData__sget_NAME) > 0) _ANDALSO (jm_indexOf_1__hS((l_viewName), GLOBALS2__sget_EDIT) > 0)) _ANDALSO (jm_indexOf_1__hS((l_viewName), jgetf_VIEWNAMEKEY(BodyData__s_getInstance_0)) > 0)) _ANDALSO (jm_indexOf_1__hS((l_viewName), jgetf_VIEWNAMEKEY(TitleData__s_getInstance_0)) > 0)) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_add_1__hS((l_unsortedCustomizerViewVector), (l_viewName))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
@@ -131,13 +133,13 @@ FUNCTION CustomizersView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_
             END IF
             
                 l_index = 0
-                jfirst_N74973 = -1
+                jfirst_N74987 = -1
                 DO
-                    IF (NOT jfirst_N74973) THEN
+                    IF (NOT jfirst_N74987) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N74973 = 0
-                    IF (NOT (l_index < jr_alen((l_objectArray)))) THEN
+                    jfirst_N74987 = 0
+                    IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_objectArray))) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
                 l_viewName = jr_aget((l_objectArray), (l_index))
@@ -163,12 +165,15 @@ FUNCTION CustomizersView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_XSLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_XSLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(CustomizersView__uget_logUtil((this)), jgetf_FAILURE(CustomizersView__uget_commonStrings((this))), (this), jr_str("toXmlNode"), (l_e))
                 IF (jexc <> 0) THEN
                     CustomizersView__m_toXmlNode_1__pO__xDocument = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                CustomizersView__m_toXmlNode_1__pO__xDocument = 0
+                EXIT FUNCTION
             END IF
             CustomizersView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
@@ -197,18 +202,24 @@ FUNCTION CustomizersView__m_view_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             CustomizersView__m_view_0 = HttpStoreComponentView__m_view_0((this))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(CustomizersView__uget_logUtil((this)), jgetf_EXCEPTION(CustomizersView__uget_commonStrings((this))), (this), jr_str("view()"), (l_e))
                 IF (jexc <> 0) THEN
                     CustomizersView__m_view_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                CustomizersView__m_view_0 = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN

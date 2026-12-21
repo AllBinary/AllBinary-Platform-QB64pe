@@ -124,7 +124,7 @@ FUNCTION VectorAnimationUtil__m_toAnimationArrayFromListOfPointListWithPointsPer
                         l_pointIndex = ji((l_pointIndex + 1))
                     END IF
                     jfirst_N66784 = 0
-                    IF (NOT (l_pointIndex < jr_alen((l_framePoints)))) THEN
+                    IF ((jexc <> 0) _ORELSE (NOT (l_pointIndex < jr_alen((l_framePoints))) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
                 jdis = jr_aset(jr_aget(jr_aget((l_points), (l_index)), (l_pointIndex)), 0, jr_aget(jr_aget((l_framePoints), (l_pointIndex)), 0))
@@ -203,7 +203,7 @@ FUNCTION VectorAnimationUtil__m_toAnimationArrayFromListOfPointList_1__pO__xBasi
                         l_pointIndex = ji((l_pointIndex + 1))
                     END IF
                     jfirst_N67548 = 0
-                    IF (NOT (l_pointIndex < jr_alen((l_framePoints)))) THEN
+                    IF ((jexc <> 0) _ORELSE (NOT (l_pointIndex < jr_alen((l_framePoints))) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
                 jdis = jr_aset(jr_aget(jr_aget((l_points), (l_index)), (l_pointIndex)), 0, jr_aget(jr_aget((l_framePoints), (l_pointIndex)), 0))

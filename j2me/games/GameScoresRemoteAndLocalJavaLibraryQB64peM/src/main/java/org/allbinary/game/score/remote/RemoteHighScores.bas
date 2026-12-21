@@ -159,7 +159,7 @@ FUNCTION RemoteHighScores__s_getInstancePreload_7__pOOOSSOZ&& (p_abeClientInform
                 EXIT DO
             END IF
             IF (l_highScores = 0) THEN
-                l_highScores = RemoteHighScores__new_7((l_abeClientInformation), (l_softwareInformation), (l_gameInfo), (l_heading), (l_columnTwoHeading), (l_isAscending), (l_preload))
+                jdis = jasg(l_highScores, RemoteHighScores__new_7((l_abeClientInformation), (l_softwareInformation), (l_gameInfo), (l_heading), (l_columnTwoHeading), (l_isAscending), (l_preload)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -295,7 +295,7 @@ FUNCTION RemoteHighScores__m_update_1__pO__xABHashtable&& (this AS _INTEGER64, p
                 EXIT FUNCTION
             END IF
             l_nextElement = 0
-            DO WHILE (jm_hasMoreElements_1__hO__xEnumeration(RemoteHighScores__uget_enumerationUtil((this)), (l_enumeration)) <> 0)
+            DO WHILE ((jm_hasMoreElements_1__hO__xEnumeration(RemoteHighScores__uget_enumerationUtil((this)), (l_enumeration)) <> 0) _ANDALSO (jexc = 0))
                 l_nextElement = jm_nextElement_1__hO__xEnumeration(RemoteHighScores__uget_enumerationUtil((this)), (l_enumeration))
                 IF (jexc <> 0) THEN
                     EXIT DO

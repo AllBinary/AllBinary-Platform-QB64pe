@@ -76,12 +76,15 @@ FUNCTION PersistentInputMapping__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION PersistentInputMapping__s_getNullInstance_0&&
     jdis = PersistentInputMapping__clinit
-        IF (PersistentInputMapping__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+        IF ((PersistentInputMapping__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             jdis = PersistentInputMapping__sset_instance(PersistentInputMapping__new_1(jgetf_SAVED_INPUT_CONFIGURATION_RECORD_ID(GamePersistanceStrings__s_getInstance_0)))
             IF (jexc <> 0) THEN
                 PersistentInputMapping__s_getNullInstance_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            PersistentInputMapping__s_getNullInstance_0 = 0
+            EXIT FUNCTION
         END IF
         PersistentInputMapping__s_getNullInstance_0 = PersistentInputMapping__sget_instance
         EXIT FUNCTION
@@ -185,12 +188,15 @@ FUNCTION PersistentInputMapping__m_save_1__pO__xAbeClientInformationInterface&& 
             PersistentInputMapping__m_save_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
-        IF (jm_getInputMappingEventListenerInterface_0((this)) <> 0) THEN
+        IF ((jm_getInputMappingEventListenerInterface_0((this)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_onInputMappingEvent_1__hO(jm_getInputMappingEventListenerInterface_0((this)), PersistentInputMapping__uget_inputMappingEvent((this)))
             IF (jexc <> 0) THEN
                 PersistentInputMapping__m_save_1__pO__xAbeClientInformationInterface = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            PersistentInputMapping__m_save_1__pO__xAbeClientInformationInterface = 0
+            EXIT FUNCTION
         END IF
     PersistentInputMapping__m_save_1__pO__xAbeClientInformationInterface = 0
     EXIT FUNCTION
@@ -283,7 +289,7 @@ FUNCTION PersistentInputMapping__m_init_1__pO__xAbeClientInformationInterface&& 
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            DO WHILE (jm_hasMoreElements_1__hO__xEnumeration(PersistentInputMapping__uget_enumerationUtil((this)), (l_enumeration)) <> 0)
+            DO WHILE ((jm_hasMoreElements_1__hO__xEnumeration(PersistentInputMapping__uget_enumerationUtil((this)), (l_enumeration)) <> 0) _ANDALSO (jexc = 0))
                 l_mappedToInput = jm_nextElement_1__hO__xEnumeration(PersistentInputMapping__uget_enumerationUtil((this)), (l_enumeration))
                 IF (jexc <> 0) THEN
                     EXIT DO

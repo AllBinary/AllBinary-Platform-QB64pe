@@ -84,12 +84,15 @@ FUNCTION CollidableDestroyableDamageableLayer__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION CollidableDestroyableDamageableLayer__s_getNullInstance_0&&
     jdis = CollidableDestroyableDamageableLayer__clinit
-        IF (CollidableDestroyableDamageableLayer__sget_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+        IF ((CollidableDestroyableDamageableLayer__sget_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             jdis = CollidableDestroyableDamageableLayer__sset_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER(CollidableDestroyableDamageableLayer__new_4(jgetf_NONE_ARRAY(BasicGroupFactory__s_getInstance_0), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0), RectangleFactory__sget_SINGLETON, ViewPositionBase__sget_NULL_VIEW_POSITION))
             IF (jexc <> 0) THEN
                 CollidableDestroyableDamageableLayer__s_getNullInstance_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            CollidableDestroyableDamageableLayer__s_getNullInstance_0 = 0
+            EXIT FUNCTION
         END IF
         CollidableDestroyableDamageableLayer__s_getNullInstance_0 = CollidableDestroyableDamageableLayer__sget_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER
         EXIT FUNCTION
@@ -462,6 +465,10 @@ FUNCTION CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO__xStringMa
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_groupInterfaceArray))
+        IF (jexc <> 0) THEN
+            CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO__xStringMaker = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = 0
             jfirst_N82088 = -1

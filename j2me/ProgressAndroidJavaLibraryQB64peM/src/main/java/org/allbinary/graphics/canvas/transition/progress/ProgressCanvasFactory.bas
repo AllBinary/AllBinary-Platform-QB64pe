@@ -66,12 +66,15 @@ FUNCTION ProgressCanvasFactory__new_0&&
 END FUNCTION
 FUNCTION ProgressCanvasFactory__s_getInstance_0&&
     jdis = ProgressCanvasFactory__clinit
-        IF (ProgressCanvasFactory__sget_PROGRESS_FORM_SCREEN = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+        IF ((ProgressCanvasFactory__sget_PROGRESS_FORM_SCREEN = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             jdis = ProgressCanvasFactory__sset_PROGRESS_FORM_SCREEN(AndroidBasicTitleProgressBar__new_3(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0), jgetf_BLACK(BasicColorFactory__s_getInstance_0), jgetf_WHITE(BasicColorFactory__s_getInstance_0)))
             IF (jexc <> 0) THEN
                 ProgressCanvasFactory__s_getInstance_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ProgressCanvasFactory__s_getInstance_0 = 0
+            EXIT FUNCTION
         END IF
         ProgressCanvasFactory__s_getInstance_0 = ProgressCanvasFactory__sget_PROGRESS_FORM_SCREEN
         EXIT FUNCTION

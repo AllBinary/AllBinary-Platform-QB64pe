@@ -46,12 +46,15 @@ FUNCTION TouchMotionGestureFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION TouchMotionGestureFactory__s_getInstance_0&&
     jdis = TouchMotionGestureFactory__clinit
-        IF (TouchMotionGestureFactory__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+        IF ((TouchMotionGestureFactory__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             jdis = TouchMotionGestureFactory__sset_instance(TouchMotionGestureFactory__new_0)
             IF (jexc <> 0) THEN
                 TouchMotionGestureFactory__s_getInstance_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            TouchMotionGestureFactory__s_getInstance_0 = 0
+            EXIT FUNCTION
         END IF
         TouchMotionGestureFactory__s_getInstance_0 = TouchMotionGestureFactory__sget_instance
         EXIT FUNCTION

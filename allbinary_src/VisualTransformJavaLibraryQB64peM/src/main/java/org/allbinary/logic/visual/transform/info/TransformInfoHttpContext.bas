@@ -50,7 +50,7 @@ FUNCTION TransformInfoHttpContext__init_3&& (this AS _INTEGER64, p_databaseHashM
             EXIT FUNCTION
         END IF
         jdis = TransformInfoHttpContext__initFields((this))
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_stringBuffer = StringMaker__new_0
             IF (jexc <> 0) THEN
                 TransformInfoHttpContext__init_3 = 0
@@ -81,6 +81,9 @@ FUNCTION TransformInfoHttpContext__init_3&& (this AS _INTEGER64, p_databaseHashM
                 TransformInfoHttpContext__init_3 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            TransformInfoHttpContext__init_3 = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_setStoreName_1__hS((this), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
         IF (jexc <> 0) THEN
@@ -113,12 +116,15 @@ FUNCTION TransformInfoHttpContext__init_2&& (this AS _INTEGER64, p_propertiesHas
             EXIT FUNCTION
         END IF
         jdis = TransformInfoHttpContext__initFields((this))
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(TransformInfoHttpContext__uget_logUtil((this)), jr_concat(jr_str("Properties HashMap: "), jm_toString_0((l_propertiesHashMap))), (this), jgetf_CONSTRUCTOR(TransformInfoHttpContext__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
                 TransformInfoHttpContext__init_2 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            TransformInfoHttpContext__init_2 = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_setStoreName_1__hS((this), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
         IF (jexc <> 0) THEN
@@ -162,7 +168,7 @@ FUNCTION TransformInfoHttpContext__m_getPath_0&& (this AS _INTEGER64)
             TransformInfoHttpContext__m_getPath_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_append_1__hU((l_stringBuffer), jm_getStoreName_0((this)))
+        jdis = jm_append_1__hS((l_stringBuffer), jm_getStoreName_0((this)))
         IF (jexc <> 0) THEN
             TransformInfoHttpContext__m_getPath_0 = 0
             EXIT FUNCTION

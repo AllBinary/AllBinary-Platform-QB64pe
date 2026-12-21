@@ -66,18 +66,24 @@ FUNCTION StoreTagWorkFlowHelperFactory__m_getInstance_2__pOO__xHashMap_PageConte
     l_pageContext = p_pageContext
         DO
             StoreTagWorkFlowHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = StoreTagWorkFlowHelper__new_2((l_hashMap), (l_pageContext))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(StoreTagWorkFlowHelperFactory__uget_logUtil((this)), jgetf_EXCEPTION(StoreTagWorkFlowHelperFactory__uget_commonStrings((this))), (this), jgetf_GET_INSTANCE(StoreTagWorkFlowHelperFactory__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     StoreTagWorkFlowHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                StoreTagWorkFlowHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = 0
+                EXIT FUNCTION
             END IF
             StoreTagWorkFlowHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = 0
             EXIT FUNCTION

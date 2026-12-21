@@ -45,12 +45,15 @@ FUNCTION TrackingEvent__init_1&& (this AS _INTEGER64, p_allBinaryLayerInterface 
             EXIT FUNCTION
         END IF
         jdis = TrackingEvent__initFields((this))
-        IF (l_allBinaryLayerInterface <> TrackingEventHandler__s_getInstance_0) THEN
+        IF ((l_allBinaryLayerInterface <> TrackingEventHandler__s_getInstance_0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setLayerInterface_1__hO__xAllBinaryLayer((this), (l_allBinaryLayerInterface))
             IF (jexc <> 0) THEN
                 TrackingEvent__init_1 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            TrackingEvent__init_1 = 0
+            EXIT FUNCTION
         END IF
     TrackingEvent__init_1 = 0
     EXIT FUNCTION

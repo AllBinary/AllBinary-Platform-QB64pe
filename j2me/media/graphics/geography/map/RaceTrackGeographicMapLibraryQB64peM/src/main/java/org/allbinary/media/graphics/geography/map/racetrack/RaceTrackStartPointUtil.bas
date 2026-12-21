@@ -74,6 +74,10 @@ FUNCTION RaceTrackStartPointUtil__s_get_3__pOOI&& (p_geographicMapInterface AS _
             EXIT FUNCTION
         END IF
         l_geographicMapCellPosition = jgetf_geographicMapCellPosition((l_startPathFindingNode))
+        IF (jexc <> 0) THEN
+            RaceTrackStartPointUtil__s_get_3__pOOI = 0
+            EXIT FUNCTION
+        END IF
         l_point = jm_getPoint_0((l_geographicMapCellPosition))
         IF (jexc <> 0) THEN
             RaceTrackStartPointUtil__s_get_3__pOOI = 0

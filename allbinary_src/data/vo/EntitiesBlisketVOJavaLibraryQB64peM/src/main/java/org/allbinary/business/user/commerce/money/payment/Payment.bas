@@ -81,8 +81,11 @@ FUNCTION Payment__init_1&& (this AS _INTEGER64, p_payment AS _INTEGER64)
             Payment__init_1 = 0
             EXIT FUNCTION
         END IF
-        IF ((l_def <> 0) _ANDALSO (jm_compareTo_1__hS((l_def), jgetf_DEFAULT(EntryData__s_getInstance_0)) = 0)) THEN
+        IF (((l_def <> 0) _ANDALSO (jm_compareTo_1__hS((l_def), jgetf_DEFAULT(EntryData__s_getInstance_0)) = 0)) _ANDALSO (jexc = 0)) THEN
             jdis = Payment__uset_isDefault((this), 1)
+        ELSEIF (jexc <> 0) THEN
+            Payment__init_1 = 0
+            EXIT FUNCTION
         ELSE
             jdis = Payment__uset_isDefault((this), 0)
         END IF
@@ -276,24 +279,39 @@ FUNCTION Payment__m_isValid_0&& (this AS _INTEGER64)
             EXIT FUNCTION
         END IF
         l_aFalse = 0
-        IF ((Payment__uget_name((this)) = 0) _ORELSE (jm_compareTo_1__hS(Payment__uget_name((this)), jgetf_EMPTY_STRING((l_stringUtil))) = 0)) THEN
+        IF (((Payment__uget_name((this)) = 0) _ORELSE (jm_compareTo_1__hS(Payment__uget_name((this)), jgetf_EMPTY_STRING((l_stringUtil))) = 0)) _ANDALSO (jexc = 0)) THEN
             Payment__m_isValid_0 = l_aFalse
             EXIT FUNCTION
-        END IF
-        IF ((Payment__uget_type((this)) = 0) _ORELSE (jm_compareTo_1__hS(Payment__uget_type((this)), jgetf_EMPTY_STRING((l_stringUtil))) = 0)) THEN
-            Payment__m_isValid_0 = l_aFalse
+        ELSEIF (jexc <> 0) THEN
+            Payment__m_isValid_0 = 0
             EXIT FUNCTION
         END IF
-        IF ((Payment__uget_expiration((this)) = 0) _ORELSE (jm_compareTo_1__hS(Payment__uget_expiration((this)), jgetf_EMPTY_STRING((l_stringUtil))) = 0)) THEN
+        IF (((Payment__uget_type((this)) = 0) _ORELSE (jm_compareTo_1__hS(Payment__uget_type((this)), jgetf_EMPTY_STRING((l_stringUtil))) = 0)) _ANDALSO (jexc = 0)) THEN
             Payment__m_isValid_0 = l_aFalse
             EXIT FUNCTION
-        END IF
-        IF ((Payment__uget_number((this)) = 0) _ORELSE (jm_compareTo_1__hS(Payment__uget_number((this)), jgetf_EMPTY_STRING((l_stringUtil))) = 0)) THEN
-            Payment__m_isValid_0 = l_aFalse
+        ELSEIF (jexc <> 0) THEN
+            Payment__m_isValid_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_length_0(Payment__uget_number((this))) > CreditCardType__sget_MAXLEN) THEN
+        IF (((Payment__uget_expiration((this)) = 0) _ORELSE (jm_compareTo_1__hS(Payment__uget_expiration((this)), jgetf_EMPTY_STRING((l_stringUtil))) = 0)) _ANDALSO (jexc = 0)) THEN
             Payment__m_isValid_0 = l_aFalse
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            Payment__m_isValid_0 = 0
+            EXIT FUNCTION
+        END IF
+        IF (((Payment__uget_number((this)) = 0) _ORELSE (jm_compareTo_1__hS(Payment__uget_number((this)), jgetf_EMPTY_STRING((l_stringUtil))) = 0)) _ANDALSO (jexc = 0)) THEN
+            Payment__m_isValid_0 = l_aFalse
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            Payment__m_isValid_0 = 0
+            EXIT FUNCTION
+        END IF
+        IF ((jm_length_0(Payment__uget_number((this))) > CreditCardType__sget_MAXLEN) _ANDALSO (jexc = 0)) THEN
+            Payment__m_isValid_0 = l_aFalse
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            Payment__m_isValid_0 = 0
             EXIT FUNCTION
         END IF
         Payment__m_isValid_0 = 1
@@ -489,8 +507,11 @@ FUNCTION Payment__m_getMagneticInkCheckReader_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Payment__m_getLastFour_0&& (this AS _INTEGER64)
-        IF ((jm_length_0(Payment__uget_number((this))) > PaymentData__sget_MIN) _ANDALSO (jm_length_0(Payment__uget_number((this))) <= PaymentData__sget_MAX)) THEN
+        IF (((jm_length_0(Payment__uget_number((this))) > PaymentData__sget_MIN) _ANDALSO (jm_length_0(Payment__uget_number((this))) <= PaymentData__sget_MAX)) _ANDALSO (jexc = 0)) THEN
             Payment__m_getLastFour_0 = jm_substring_1__hI(Payment__uget_number((this)), ji((jm_length_0(Payment__uget_number((this))) - 4)))
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            Payment__m_getLastFour_0 = 0
             EXIT FUNCTION
         ELSE
             Payment__m_getLastFour_0 = jr_str("Invalid #")
@@ -527,7 +548,7 @@ FUNCTION Payment__m_toHashMap_0&& (this AS _INTEGER64)
             Payment__m_toHashMap_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hSO((l_hashMap), PaymentData__sget_NUMBER, jm_getLastFour_0((this)))
+        jdis = jm_put_2__hSS((l_hashMap), PaymentData__sget_NUMBER, jm_getLastFour_0((this)))
         IF (jexc <> 0) THEN
             Payment__m_toHashMap_0 = 0
             EXIT FUNCTION

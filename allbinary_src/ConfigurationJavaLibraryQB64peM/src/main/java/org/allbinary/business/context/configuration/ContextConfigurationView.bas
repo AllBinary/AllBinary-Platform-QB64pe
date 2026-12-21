@@ -124,12 +124,12 @@ FUNCTION ContextConfigurationView__m_toXmlNode_1__pO__xDocument&& (this AS _INTE
             ContextConfigurationView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        l_emailServerConfigurationView = EmailServerConfigurationView__new_1(jm_getEmailServerConfigurationInterface_0(jm_getContextConfigurationInterface_0((this))))
+        l_emailServerConfigurationView = EmailServerConfigurationView__new_b_1(jm_getEmailServerConfigurationInterface_0(jm_getContextConfigurationInterface_0((this))))
         IF (jexc <> 0) THEN
             ContextConfigurationView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO__xDocument((l_emailServerConfigurationView), (l_document)))
+        jdis = jm_appendChild_1__hU__xNode((l_node), jm_toXmlNode_1__hO__xDocument((l_emailServerConfigurationView), (l_document)))
         IF (jexc <> 0) THEN
             ContextConfigurationView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION

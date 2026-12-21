@@ -122,19 +122,33 @@ FUNCTION ImageComparator__m_process_2__pOO__xImageComparisonResult_GPoint&& (thi
                 ImageComparator__m_process_2__pOO__xImageComparisonResult_GPoint = 0
                 EXIT FUNCTION
             END IF
-            IF ((jm_isColorAllowed_3__hIOO__xint_GPoint_Color(ImageComparator__uget_imageComparatorConstraintsInterface((this)), 0, (l_point), (l_color)) <> 0) _ORELSE (jm_isColorAllowed_3__hIOO__xint_GPoint_Color(ImageComparator__uget_imageComparatorConstraintsInterface((this)), 1, (l_point), (l_color2)) <> 0)) THEN
-                IF (jr_iabs(ji((l_rgb1 - l_rgb2))) <= jm_getTolerance_0((l_imageComparisonInfo))) THEN
+            IF (((jm_isColorAllowed_3__hIOO__xint_GPoint_Color(ImageComparator__uget_imageComparatorConstraintsInterface((this)), 0, (l_point), (l_color)) <> 0) _ORELSE (jm_isColorAllowed_3__hIOO__xint_GPoint_Color(ImageComparator__uget_imageComparatorConstraintsInterface((this)), 1, (l_point), (l_color2)) <> 0)) _ANDALSO (jexc = 0)) THEN
+                IF ((jr_iabs(ji((l_rgb1 - l_rgb2))) <= jm_getTolerance_0((l_imageComparisonInfo))) _ANDALSO (jexc = 0)) THEN
                     jdis = jsetf_pixelsThatMatch((l_imageComparisonInfo), ji((jgetf_pixelsThatMatch((l_imageComparisonInfo)) + 1)))
+                    IF (jexc <> 0) THEN
+                        ImageComparator__m_process_2__pOO__xImageComparisonResult_GPoint = 0
+                        EXIT FUNCTION
+                    END IF
+                ELSEIF (jexc <> 0) THEN
+                    ImageComparator__m_process_2__pOO__xImageComparisonResult_GPoint = 0
+                    EXIT FUNCTION
                 ELSE
-                    jdis = jm_add_1__hU((l_imageComparisonInfo), PixelDeltaFactory__s_getInstance_4__hIIII(jm_getX_0((l_point)), jm_getY_0((l_point)), (l_rgb1), (l_rgb2)))
+                    jdis = jm_add_1__hU__xPixelDelta((l_imageComparisonInfo), PixelDeltaFactory__s_getInstance_4__hIIII(jm_getX_0((l_point)), jm_getY_0((l_point)), (l_rgb1), (l_rgb2)))
                     IF (jexc <> 0) THEN
                         ImageComparator__m_process_2__pOO__xImageComparisonResult_GPoint = 0
                         EXIT FUNCTION
                     END IF
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                ImageComparator__m_process_2__pOO__xImageComparisonResult_GPoint = 0
+                EXIT FUNCTION
             END IF
         ELSE
             jdis = jsetf_pixelsIgnored((l_imageComparisonInfo), ji((jgetf_pixelsIgnored((l_imageComparisonInfo)) + 1)))
+            IF (jexc <> 0) THEN
+                ImageComparator__m_process_2__pOO__xImageComparisonResult_GPoint = 0
+                EXIT FUNCTION
+            END IF
         END IF
     ImageComparator__m_process_2__pOO__xImageComparisonResult_GPoint = 0
     EXIT FUNCTION
@@ -193,7 +207,7 @@ FUNCTION ImageComparator__m_compare_6__pOOOOIS__xBufferedImage_BufferedImage_Lon
                     l_indexY = ji((l_indexY + 1))
                 END IF
                 jfirst_N70214 = 0
-                IF (NOT (l_indexY < jgetf_imageHeight((l_imageComparisonInfo)))) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_indexY < jgetf_imageHeight((l_imageComparisonInfo))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             
@@ -204,14 +218,16 @@ FUNCTION ImageComparator__m_compare_6__pOOOOIS__xBufferedImage_BufferedImage_Lon
                         l_indexX = ji((l_indexX + 1))
                     END IF
                     jfirst_N70222 = 0
-                    IF (NOT (l_indexX < jgetf_imageWidth((l_imageComparisonInfo)))) THEN
+                    IF ((jexc <> 0) _ORELSE (NOT (l_indexX < jgetf_imageWidth((l_imageComparisonInfo))) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
-                jdis = jm_process_2__hOU((this), (l_imageComparisonInfo), jm_createXY_2__hII(PointFactory__s_getInstance_0, (l_indexX), (l_indexY)))
+                jdis = jm_process_2__hOU__xImageComparisonResult_GPoint((this), (l_imageComparisonInfo), jm_createXY_2__hII(PointFactory__s_getInstance_0, (l_indexX), (l_indexY)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_size_0(jm_getNonMatchingPixelVector_0((l_imageComparisonInfo))) > jm_getMaxNonMatchingPixelDeltas_0(ImageComparator__uget_imageComparatorConstraintsInterface((this)))) THEN
+                IF ((jm_size_0(jm_getNonMatchingPixelVector_0((l_imageComparisonInfo))) > jm_getMaxNonMatchingPixelDeltas_0(ImageComparator__uget_imageComparatorConstraintsInterface((this)))) _ANDALSO (jexc = 0)) THEN
+                    EXIT DO
+                ELSEIF (jexc <> 0) THEN
                     EXIT DO
                 END IF
                 LOOP

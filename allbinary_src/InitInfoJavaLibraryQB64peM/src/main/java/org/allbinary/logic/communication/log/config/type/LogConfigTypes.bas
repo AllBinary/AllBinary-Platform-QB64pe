@@ -196,9 +196,11 @@ FUNCTION LogConfigTypes__s_getInstance_1__pO&& (p_node AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_compareTo_1__hS(jm_getName_0((l_logConfigType)), (l_name)) = 0) THEN
+            IF ((jm_compareTo_1__hS(jm_getName_0((l_logConfigType)), (l_name)) = 0) _ANDALSO (jexc = 0)) THEN
                 LogConfigTypes__s_getInstance_1__pO = l_logConfigType
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN

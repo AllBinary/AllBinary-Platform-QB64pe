@@ -181,7 +181,7 @@ FUNCTION AbPathData__m_getNameFromPath_1__pS&& (this AS _INTEGER64, p_path AS _I
             EXIT FUNCTION
         END IF
         IF (l_endIndex < 0) THEN
-            l_endIndex = jm_lastIndexOf_1__hU((l_path), jgetf_SEPARATORCHAR(FilePathData__s_getInstance_0))
+            l_endIndex = String__m_lastIndexOfChar_1((l_path), jgetf_SEPARATORCHAR(FilePathData__s_getInstance_0))
             IF (jexc <> 0) THEN
                 AbPathData__m_getNameFromPath_1__pS = 0
                 EXIT FUNCTION
@@ -191,13 +191,16 @@ FUNCTION AbPathData__m_getNameFromPath_1__pS&& (this AS _INTEGER64, p_path AS _I
             AbPathData__m_getNameFromPath_1__pS = l_path
             EXIT FUNCTION
         END IF
-        IF (jm_length_0((l_path)) = ji((l_endIndex + 1))) THEN
+        IF ((jm_length_0((l_path)) = ji((l_endIndex + 1))) _ANDALSO (jexc = 0)) THEN
             l_categoryName = jm_substring_2__hII((l_path), 0, (l_endIndex))
             IF (jexc <> 0) THEN
                 AbPathData__m_getNameFromPath_1__pS = 0
                 EXIT FUNCTION
             END IF
             AbPathData__m_getNameFromPath_1__pS = jm_getNameFromPath_1__hS((this), (l_categoryName))
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            AbPathData__m_getNameFromPath_1__pS = 0
             EXIT FUNCTION
         ELSE
             l_categoryName = jm_substring_1__hI((l_path), ji((l_endIndex + 1)))
@@ -222,7 +225,7 @@ FUNCTION AbPathData__m_removeNameFromPath_1__pS&& (this AS _INTEGER64, p_path AS
             EXIT FUNCTION
         END IF
         IF (l_endIndex < 0) THEN
-            l_endIndex = jm_lastIndexOf_1__hU((l_path), jgetf_SEPARATORCHAR(FilePathData__s_getInstance_0))
+            l_endIndex = String__m_lastIndexOfChar_1((l_path), jgetf_SEPARATORCHAR(FilePathData__s_getInstance_0))
             IF (jexc <> 0) THEN
                 AbPathData__m_removeNameFromPath_1__pS = 0
                 EXIT FUNCTION
@@ -232,8 +235,11 @@ FUNCTION AbPathData__m_removeNameFromPath_1__pS&& (this AS _INTEGER64, p_path AS
             AbPathData__m_removeNameFromPath_1__pS = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
             EXIT FUNCTION
         END IF
-        IF (jm_length_0((l_path)) = ji((l_endIndex + 1))) THEN
+        IF ((jm_length_0((l_path)) = ji((l_endIndex + 1))) _ANDALSO (jexc = 0)) THEN
             AbPathData__m_removeNameFromPath_1__pS = jm_removeNameFromPath_1__hS((this), jm_substring_2__hII((l_path), 0, ji((l_endIndex - 1))))
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            AbPathData__m_removeNameFromPath_1__pS = 0
             EXIT FUNCTION
         ELSE
             l_pathWithoutName = jm_substring_2__hII((l_path), 0, (l_endIndex))

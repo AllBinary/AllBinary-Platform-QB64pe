@@ -103,7 +103,7 @@ FUNCTION AbeClientLicense__init_1&& (this AS _INTEGER64, p_hashtable AS _INTEGER
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
-            jdis = jm_add_1__hU(AbeClientLicense__uget_servers((this)), jm_get_1__hI((l_vector), (l_index)))
+            jdis = jm_add_1__hU__xAny(AbeClientLicense__uget_servers((this)), jm_get_1__hI((l_vector), (l_index)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -157,8 +157,11 @@ FUNCTION AbeClientLicense__s_hasRequiredKeys_1__pO&& (p_resultHashtable AS _INTE
             AbeClientLicense__s_hasRequiredKeys_1__pO = 0
             EXIT FUNCTION
         END IF
-        IF ((((jm_containsKey_1__hS((l_resultHashtable), jgetf_LICENSEID((l_abeClientInformationData))) <> 0) _ANDALSO (jm_containsKey_1__hS((l_resultHashtable), jgetf_LICENSESERVERS((l_abeClientInformationData))) <> 0)) _ANDALSO (jm_containsKey_1__hS((l_resultHashtable), jgetf_KEY((l_abeClientInformationData))) <> 0)) _ANDALSO (jm_containsKey_1__hS((l_resultHashtable), jgetf_LICENSE_TYPE((l_abeClientInformationData))) <> 0)) THEN
+        IF (((((jm_containsKey_1__hS((l_resultHashtable), jgetf_LICENSEID((l_abeClientInformationData))) <> 0) _ANDALSO (jm_containsKey_1__hS((l_resultHashtable), jgetf_LICENSESERVERS((l_abeClientInformationData))) <> 0)) _ANDALSO (jm_containsKey_1__hS((l_resultHashtable), jgetf_KEY((l_abeClientInformationData))) <> 0)) _ANDALSO (jm_containsKey_1__hS((l_resultHashtable), jgetf_LICENSE_TYPE((l_abeClientInformationData))) <> 0)) _ANDALSO (jexc = 0)) THEN
             AbeClientLicense__s_hasRequiredKeys_1__pO = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            AbeClientLicense__s_hasRequiredKeys_1__pO = 0
             EXIT FUNCTION
         ELSE
             AbeClientLicense__s_hasRequiredKeys_1__pO = 0
@@ -200,8 +203,11 @@ FUNCTION AbeClientLicense__m_isValid_0&& (this AS _INTEGER64)
             AbeClientLicense__m_isValid_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jnot(jm_isEmpty_1__hO((l_stringValidationUtil), jm_getKey_1__hS((this), jgetf_KEY(AbeClientInformationData__s_getInstance_0)))) <> 0) THEN
+        IF ((jnot(jm_isEmpty_1__hS((l_stringValidationUtil), jm_getKey_1__hS((this), jgetf_KEY(AbeClientInformationData__s_getInstance_0)))) <> 0) _ANDALSO (jexc = 0)) THEN
             AbeClientLicense__m_isValid_0 = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            AbeClientLicense__m_isValid_0 = 0
             EXIT FUNCTION
         END IF
         AbeClientLicense__m_isValid_0 = 0
@@ -228,7 +234,7 @@ FUNCTION AbeClientLicense__m_toString_0&& (this AS _INTEGER64)
             AbeClientLicense__m_toString_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_append_1((l_stringBuffer), jr_strOf(jm_getLicenseId_0((this))))
+        jdis = jm_append_1__hS((l_stringBuffer), jm_getLicenseId_0((this)))
         IF (jexc <> 0) THEN
             AbeClientLicense__m_toString_0 = 0
             EXIT FUNCTION

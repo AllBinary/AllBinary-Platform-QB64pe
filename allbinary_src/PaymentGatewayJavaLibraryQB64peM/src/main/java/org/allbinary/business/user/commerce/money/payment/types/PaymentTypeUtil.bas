@@ -195,7 +195,7 @@ FUNCTION PaymentTypeUtil__m_get_1__pS&& (this AS _INTEGER64, p_paymentTypeString
     DIM l_paymentTypeString AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_i AS _INTEGER64
-    DIM jfirst_N74245 AS _INTEGER64
+    DIM jfirst_N74429 AS _INTEGER64
     DIM l_paymentType AS _INTEGER64
     l_paymentTypeString = p_paymentTypeString
         l_size = jm_size_0(PaymentTypeUtil__uget_paymentTypeVector((this)))
@@ -205,12 +205,12 @@ FUNCTION PaymentTypeUtil__m_get_1__pS&& (this AS _INTEGER64, p_paymentTypeString
         END IF
         
             l_i = 0
-            jfirst_N74245 = -1
+            jfirst_N74429 = -1
             DO
-                IF (NOT jfirst_N74245) THEN
+                IF (NOT jfirst_N74429) THEN
                     l_i = ji((l_i + 1))
                 END IF
-                jfirst_N74245 = 0
+                jfirst_N74429 = 0
                 IF (NOT (l_i < l_size)) THEN
                     EXIT DO
                 END IF
@@ -218,9 +218,11 @@ FUNCTION PaymentTypeUtil__m_get_1__pS&& (this AS _INTEGER64, p_paymentTypeString
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_compareTo_1__hS(jm_getName_0(jm_getBasicPaymentType_0((l_paymentType))), (l_paymentTypeString)) = 0) THEN
+            IF ((jm_compareTo_1__hS(jm_getName_0(jm_getBasicPaymentType_0((l_paymentType))), (l_paymentTypeString)) = 0) _ANDALSO (jexc = 0)) THEN
                 PaymentTypeUtil__m_get_1__pS = l_paymentType
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
@@ -243,19 +245,22 @@ FUNCTION PaymentTypeUtil__m_initDefault_1__pS&& (this AS _INTEGER64, p_storeName
     DIM l_document AS _INTEGER64
     DIM l_nodeList AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N75264 AS _INTEGER64
+    DIM jfirst_N75448 AS _INTEGER64
     DIM l_node AS _INTEGER64
     DIM l_defaultPaymentGatewayNode AS _INTEGER64
     DIM l_defaultPaymentGatewayNodeValue AS _INTEGER64
     l_storeName = p_storeName
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PAYMENT(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PAYMENT(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(PaymentTypeUtil__uget_logUtil((this)), jr_concat(jr_str("initDefault Payment: "), PaymentTypeUtil__uget_defaultName((this))), (this), jr_str("initDefault"))
             IF (jexc <> 0) THEN
                 PaymentTypeUtil__m_initDefault_1__pS = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            PaymentTypeUtil__m_initDefault_1__pS = 0
+            EXIT FUNCTION
         END IF
-        IF (jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, PaymentTypeUtil__uget_defaultName((this))) <> 0) THEN
+        IF ((jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, PaymentTypeUtil__uget_defaultName((this))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_stringBuffer = StringMaker__new_0
             IF (jexc <> 0) THEN
                 PaymentTypeUtil__m_initDefault_1__pS = 0
@@ -308,13 +313,13 @@ FUNCTION PaymentTypeUtil__m_initDefault_1__pS&& (this AS _INTEGER64, p_storeName
             END IF
             
                 l_index = 0
-                jfirst_N75264 = -1
+                jfirst_N75448 = -1
                 DO
-                    IF (NOT jfirst_N75264) THEN
+                    IF (NOT jfirst_N75448) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N75264 = 0
-                    IF (NOT (l_index < jm_getLength_0((l_nodeList)))) THEN
+                    jfirst_N75448 = 0
+                    IF ((jexc <> 0) _ORELSE (NOT (l_index < jm_getLength_0((l_nodeList))) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
                 l_node = jm_item_1__hI((l_nodeList), (l_index))
@@ -329,20 +334,27 @@ FUNCTION PaymentTypeUtil__m_initDefault_1__pS&& (this AS _INTEGER64, p_storeName
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PAYMENT(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PAYMENT(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_putF_3__hSOS(PaymentTypeUtil__uget_logUtil((this)), jr_concat(jr_str("DefaultPaymentGatewayNodeValue: "), (l_defaultPaymentGatewayNodeValue)), (this), jr_str("initDefault"))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
-                IF (jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_defaultPaymentGatewayNodeValue))) <> 0) THEN
+                IF ((jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_defaultPaymentGatewayNodeValue))) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = PaymentTypeUtil__uset_defaultName((this), (l_defaultPaymentGatewayNodeValue))
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
                 PaymentTypeUtil__m_initDefault_1__pS = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            PaymentTypeUtil__m_initDefault_1__pS = 0
+            EXIT FUNCTION
         END IF
     PaymentTypeUtil__m_initDefault_1__pS = 0
     EXIT FUNCTION
@@ -350,20 +362,26 @@ END FUNCTION
 FUNCTION PaymentTypeUtil__m_getDefault_1__pS&& (this AS _INTEGER64, p_storeName AS _INTEGER64)
     DIM l_storeName AS _INTEGER64
     l_storeName = p_storeName
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PAYMENT(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PAYMENT(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(PaymentTypeUtil__uget_logUtil((this)), jgetf_START(PaymentTypeUtil__uget_commonStrings((this))), (this), jr_str("getDefault"))
             IF (jexc <> 0) THEN
                 PaymentTypeUtil__m_getDefault_1__pS = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            PaymentTypeUtil__m_getDefault_1__pS = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_initDefault_1__hS((this), (l_storeName))
         IF (jexc <> 0) THEN
             PaymentTypeUtil__m_getDefault_1__pS = 0
             EXIT FUNCTION
         END IF
-        IF (jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, PaymentTypeUtil__uget_defaultName((this)))) <> 0) THEN
+        IF ((jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, PaymentTypeUtil__uget_defaultName((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
             PaymentTypeUtil__m_getDefault_1__pS = jm_get_1__hS((this), PaymentTypeUtil__uget_defaultName((this)))
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            PaymentTypeUtil__m_getDefault_1__pS = 0
             EXIT FUNCTION
         END IF
         jdis = jthrow(Exception__new_1(jr_concat(jr_str("No Default: "), PaymentTypeUtil__uget_defaultName((this)))))
@@ -387,7 +405,7 @@ FUNCTION PaymentTypeUtil__m_difference_1__pO__xBasicArrayList&& (this AS _INTEGE
     DIM l_diff AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_i AS _INTEGER64
-    DIM jfirst_N76282 AS _INTEGER64
+    DIM jfirst_N76466 AS _INTEGER64
     DIM l_paymentType AS _INTEGER64
     l_a_PaymentTypeVector = p_a_PaymentTypeVector
         l_diff = BasicArrayListD__new_0
@@ -402,12 +420,12 @@ FUNCTION PaymentTypeUtil__m_difference_1__pO__xBasicArrayList&& (this AS _INTEGE
         END IF
         
             l_i = 0
-            jfirst_N76282 = -1
+            jfirst_N76466 = -1
             DO
-                IF (NOT jfirst_N76282) THEN
+                IF (NOT jfirst_N76466) THEN
                     l_i = ji((l_i + 1))
                 END IF
-                jfirst_N76282 = 0
+                jfirst_N76466 = 0
                 IF (NOT (l_i < l_size)) THEN
                     EXIT DO
                 END IF
@@ -415,11 +433,13 @@ FUNCTION PaymentTypeUtil__m_difference_1__pO__xBasicArrayList&& (this AS _INTEGE
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jnot(jm_contains_1__hO__xPaymentType((l_a_PaymentTypeVector), (l_paymentType))) <> 0) THEN
+            IF ((jnot(jm_contains_1__hO__xPaymentType((l_a_PaymentTypeVector), (l_paymentType))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_add_1__hO__xPaymentType((l_diff), (l_paymentType))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN

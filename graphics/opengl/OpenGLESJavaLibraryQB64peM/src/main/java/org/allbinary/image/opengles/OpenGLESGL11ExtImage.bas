@@ -115,7 +115,7 @@ FUNCTION OpenGLESGL11ExtImage__m_set_1__pO__xGL&& (this AS _INTEGER64, p_gl AS _
             EXIT FUNCTION
         END IF
         l_gl11 = l_gl
-        IF (OpenGLESImage__m_initTexture_1__hO__xGL11((this), (l_gl11)) <> 0) THEN
+        IF ((OpenGLESImage__m_initTexture_1__hO__xGL11((this), (l_gl11)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_load_6__hOIIOIZ(OpenGLESGL11ExtImage__uget_textureFactory((this)), (l_gl11), GL10__sget_GL_TEXTURE_2D, 0, (this), 0, 1)
             IF (jexc <> 0) THEN
                 OpenGLESGL11ExtImage__m_set_1__pO__xGL = 0
@@ -136,6 +136,9 @@ FUNCTION OpenGLESGL11ExtImage__m_set_1__pO__xGL&& (this AS _INTEGER64, p_gl AS _
                 OpenGLESGL11ExtImage__m_set_1__pO__xGL = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            OpenGLESGL11ExtImage__m_set_1__pO__xGL = 0
+            EXIT FUNCTION
         END IF
     OpenGLESGL11ExtImage__m_set_1__pO__xGL = 0
     EXIT FUNCTION

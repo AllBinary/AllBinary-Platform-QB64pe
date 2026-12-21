@@ -93,14 +93,23 @@ FUNCTION PreciseConstantVelocityMovement__m_process_1__pO__xAllBinaryGameLayer&&
             PreciseConstantVelocityMovement__m_process_1__pO__xAllBinaryGameLayer = 0
             EXIT FUNCTION
         END IF
-        IF (jm_abs_1__hI((l_mathUtil), PreciseConstantVelocityMovement__uget_accumulatedX((this))) > PreciseConstantVelocityMovement__uget_factorValue((this))) THEN
+        IF ((jm_abs_1__hI((l_mathUtil), PreciseConstantVelocityMovement__uget_accumulatedX((this))) > PreciseConstantVelocityMovement__uget_factorValue((this))) _ANDALSO (jexc = 0)) THEN
             jdis = PreciseConstantVelocityMovement__uset_accumulatedX((this), 0)
+        ELSEIF (jexc <> 0) THEN
+            PreciseConstantVelocityMovement__m_process_1__pO__xAllBinaryGameLayer = 0
+            EXIT FUNCTION
         END IF
-        IF (jm_abs_1__hI((l_mathUtil), PreciseConstantVelocityMovement__uget_accumulatedY((this))) > PreciseConstantVelocityMovement__uget_factorValue((this))) THEN
+        IF ((jm_abs_1__hI((l_mathUtil), PreciseConstantVelocityMovement__uget_accumulatedY((this))) > PreciseConstantVelocityMovement__uget_factorValue((this))) _ANDALSO (jexc = 0)) THEN
             jdis = PreciseConstantVelocityMovement__uset_accumulatedY((this), 0)
+        ELSEIF (jexc <> 0) THEN
+            PreciseConstantVelocityMovement__m_process_1__pO__xAllBinaryGameLayer = 0
+            EXIT FUNCTION
         END IF
-        IF (jm_abs_1__hI((l_mathUtil), PreciseConstantVelocityMovement__uget_accumulatedZ((this))) > PreciseConstantVelocityMovement__uget_factorValue((this))) THEN
+        IF ((jm_abs_1__hI((l_mathUtil), PreciseConstantVelocityMovement__uget_accumulatedZ((this))) > PreciseConstantVelocityMovement__uget_factorValue((this))) _ANDALSO (jexc = 0)) THEN
             jdis = PreciseConstantVelocityMovement__uset_accumulatedZ((this), 0)
+        ELSEIF (jexc <> 0) THEN
+            PreciseConstantVelocityMovement__m_process_1__pO__xAllBinaryGameLayer = 0
+            EXIT FUNCTION
         END IF
     PreciseConstantVelocityMovement__m_process_1__pO__xAllBinaryGameLayer = 0
     EXIT FUNCTION

@@ -66,9 +66,11 @@ FUNCTION InitHelper__m_drop_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
     DIM l_error AS _INTEGER64
         DO
-            IF (jm_dropTable_0(InitInfoEntity__new_0) <> 0) THEN
+            IF ((jm_dropTable_0(InitInfoEntity__new_0) <> 0) _ANDALSO (jexc = 0)) THEN
                 InitHelper__m_drop_0 = jr_str("Table Dropped Successfully")
             EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 InitHelper__m_drop_0 = jr_str("Failed To Drop Table")
             EXIT FUNCTION
@@ -79,12 +81,15 @@ FUNCTION InitHelper__m_drop_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to drop log table")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(InitHelper__uget_logUtil((this)), jgetf_EXCEPTION(InitHelper__uget_commonStrings((this))), (this), jgetf_DROP(InitHelper__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     InitHelper__m_drop_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                InitHelper__m_drop_0 = 0
+                EXIT FUNCTION
             END IF
             InitHelper__m_drop_0 = l_error
             EXIT FUNCTION
@@ -101,6 +106,9 @@ FUNCTION InitHelper__m_create_0&& (this AS _INTEGER64)
     DIM l_error AS _INTEGER64
         DO
             InitHelper__m_create_0 = jm_createTable_0(InitInfoEntity__new_0)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -108,12 +116,15 @@ FUNCTION InitHelper__m_create_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to create new log table")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(InitHelper__uget_logUtil((this)), jgetf_EXCEPTION(InitHelper__uget_commonStrings((this))), (this), jr_str("create()"), (l_e))
                 IF (jexc <> 0) THEN
                     InitHelper__m_create_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                InitHelper__m_create_0 = 0
+                EXIT FUNCTION
             END IF
             InitHelper__m_create_0 = l_error
             EXIT FUNCTION
@@ -131,11 +142,13 @@ FUNCTION InitHelper__m_view_0&& (this AS _INTEGER64)
     DIM l_error AS _INTEGER64
         DO
             l_success = jr_str("Fix Me")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(InitHelper__uget_logUtil((this)), (l_success), (this), jr_str("view()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             InitHelper__m_view_0 = l_success
             EXIT FUNCTION
@@ -145,12 +158,15 @@ FUNCTION InitHelper__m_view_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to view Log table")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(InitHelper__uget_logUtil((this)), jgetf_EXCEPTION(InitHelper__uget_commonStrings((this))), (this), jr_str("view()"), (l_e))
                 IF (jexc <> 0) THEN
                     InitHelper__m_view_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                InitHelper__m_view_0 = 0
+                EXIT FUNCTION
             END IF
             InitHelper__m_view_0 = l_error
             EXIT FUNCTION
@@ -170,11 +186,13 @@ FUNCTION InitHelper__m_restore_0&& (this AS _INTEGER64)
         DO
             l_success = jr_str("Restore Successful")
             l_result = jr_str("Fix Me")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(InitHelper__uget_logUtil((this)), (l_success), (this), jr_str("restore()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             InitHelper__m_restore_0 = l_result
             EXIT FUNCTION
@@ -184,12 +202,15 @@ FUNCTION InitHelper__m_restore_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to restore backup")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(InitHelper__uget_logUtil((this)), jgetf_EXCEPTION(InitHelper__uget_commonStrings((this))), (this), jr_str("restore()"), (l_e))
                 IF (jexc <> 0) THEN
                     InitHelper__m_restore_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                InitHelper__m_restore_0 = 0
+                EXIT FUNCTION
             END IF
             InitHelper__m_restore_0 = l_error
             EXIT FUNCTION
@@ -209,11 +230,13 @@ FUNCTION InitHelper__m_backup_0&& (this AS _INTEGER64)
         DO
             l_success = jr_str("Restore Successful")
             l_result = jr_str("Fix Me")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(InitHelper__uget_logUtil((this)), (l_success), (this), jr_str("backup()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             InitHelper__m_backup_0 = l_result
             EXIT FUNCTION
@@ -223,12 +246,15 @@ FUNCTION InitHelper__m_backup_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to make backup")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(InitHelper__uget_logUtil((this)), jgetf_EXCEPTION(InitHelper__uget_commonStrings((this))), (this), jr_str("backup()"), (l_e))
                 IF (jexc <> 0) THEN
                     InitHelper__m_backup_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                InitHelper__m_backup_0 = 0
+                EXIT FUNCTION
             END IF
             InitHelper__m_backup_0 = l_error
             EXIT FUNCTION

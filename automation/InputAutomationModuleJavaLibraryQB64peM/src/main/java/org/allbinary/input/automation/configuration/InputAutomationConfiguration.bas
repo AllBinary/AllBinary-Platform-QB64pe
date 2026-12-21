@@ -142,7 +142,7 @@ FUNCTION InputAutomationConfiguration__m_save_0&& (this AS _INTEGER64)
             InputAutomationConfiguration__m_save_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = DomDocumentFileHelper__s_save_2__hUO(FileWrapperUtil__s_wrapFile_1__hO__xFile((l_file)), (l_document))
+        jdis = DomDocumentFileHelper__s_save_2__hUO__xAbFile_Document(FileWrapperUtil__s_wrapFile_1__hO__xFile((l_file)), (l_document))
         IF (jexc <> 0) THEN
             InputAutomationConfiguration__m_save_0 = 0
             EXIT FUNCTION

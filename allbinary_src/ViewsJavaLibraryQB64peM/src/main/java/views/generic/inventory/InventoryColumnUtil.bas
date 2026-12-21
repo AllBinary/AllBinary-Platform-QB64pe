@@ -90,7 +90,7 @@ FUNCTION InventoryColumnUtil__m_getColumnWhereLike_3__pOSS__xInventoryEntity_Str
     DIM l_vectorOfHashMaps AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N71716 AS _INTEGER64
+    DIM jfirst_N72899 AS _INTEGER64
     DIM l_hashMap AS _INTEGER64
     DIM l_categoryName AS _INTEGER64
     l_inventoryEntity = p_inventoryEntity
@@ -118,12 +118,12 @@ FUNCTION InventoryColumnUtil__m_getColumnWhereLike_3__pOSS__xInventoryEntity_Str
         END IF
         
             l_index = 0
-            jfirst_N71716 = -1
+            jfirst_N72899 = -1
             DO
-                IF (NOT jfirst_N71716) THEN
+                IF (NOT jfirst_N72899) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N71716 = 0
+                jfirst_N72899 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -135,11 +135,13 @@ FUNCTION InventoryColumnUtil__m_getColumnWhereLike_3__pOSS__xInventoryEntity_Str
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF ((jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_categoryName))) <> 0) _ANDALSO (jm_startsWith_1__hS((l_categoryName), (l_category)) <> 0)) THEN
+            IF (((jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_categoryName))) <> 0) _ANDALSO (jm_startsWith_1__hS((l_categoryName), (l_category)) <> 0)) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_add_1__hU((l_keywords), jm_get_1__hS((l_hashMap), (l_column)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN

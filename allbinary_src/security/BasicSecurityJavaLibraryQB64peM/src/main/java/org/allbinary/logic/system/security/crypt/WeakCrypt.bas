@@ -79,7 +79,7 @@ FUNCTION WeakCrypt__init_1&& (this AS _INTEGER64, p_key AS _INTEGER64)
     END IF
     jdis = WeakCrypt__initFields((this))
         DO
-            jdis = jm_init_1__hU(WeakCrypt__uget_abCrypt((this)), jr_aget(WeakCrypt__sget_keys, (l_key)))
+            jdis = jm_init_1__hS(WeakCrypt__uget_abCrypt((this)), jr_aget(WeakCrypt__sget_keys, (l_key)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -124,11 +124,14 @@ FUNCTION WeakCrypt__m_encrypt_1__pS&& (this AS _INTEGER64, p_value AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_value = p_value
         DO
-            l_crypted = jm_encrypt_1__hU(WeakCrypt__uget_abCrypt((this)), jm_getByteArray_1__hS(WeakCrypt__uget_tsUtil((this)), (l_value)))
+            l_crypted = jm_encrypt_1__hU__xbyteA(WeakCrypt__uget_abCrypt((this)), jm_getByteArray_1__hS(WeakCrypt__uget_tsUtil((this)), (l_value)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             WeakCrypt__m_encrypt_1__pS = DatabaseEncoder__s_encode_1__hA__xbyteA((l_crypted))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -156,11 +159,14 @@ FUNCTION WeakCrypt__m_decrypt_1__pS&& (this AS _INTEGER64, p_value AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_value = p_value
         DO
-            l_decrypted = jm_decrypt_1__hU(WeakCrypt__uget_abCrypt((this)), DatabaseEncoder__s_decode_1__hS((l_value)))
+            l_decrypted = jm_decrypt_1__hU__xbyteA(WeakCrypt__uget_abCrypt((this)), DatabaseEncoder__s_decode_1__hS((l_value)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             WeakCrypt__m_decrypt_1__pS = jr_newString1((l_decrypted))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP

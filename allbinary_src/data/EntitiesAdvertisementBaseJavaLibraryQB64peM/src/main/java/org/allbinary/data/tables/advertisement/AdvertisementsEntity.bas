@@ -82,23 +82,28 @@ FUNCTION AdvertisementsEntity__m_delete_1__pS&& (this AS _INTEGER64, p_value AS 
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(AdvertisementsEntity__uget_logUtil((this)), jgetf_SUCCESS(AdvertisementsEntity__uget_commonStrings((this))), (this), jgetf_delete(AdvertisementsEntity__uget_commonStrings((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(AdvertisementsEntity__uget_logUtil((this)), jgetf_FAILURE(AdvertisementsEntity__uget_commonStrings((this))), (this), jgetf_delete(AdvertisementsEntity__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     AdvertisementsEntity__m_delete_1__pS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                AdvertisementsEntity__m_delete_1__pS = 0
+                EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
@@ -115,7 +120,7 @@ FUNCTION AdvertisementsEntity__m_get_1__pS&& (this AS _INTEGER64, p_storeName AS
     DIM l_vector AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N74112 AS _INTEGER64
+    DIM jfirst_N75431 AS _INTEGER64
     DIM l_hashMap AS _INTEGER64
     l_storeName = p_storeName
         l_keysAndValues = jm_createHashMap_0(StdUtil__s_getInstance_0)
@@ -145,12 +150,12 @@ FUNCTION AdvertisementsEntity__m_get_1__pS&& (this AS _INTEGER64, p_storeName AS
         END IF
         
             l_index = 0
-            jfirst_N74112 = -1
+            jfirst_N75431 = -1
             DO
-                IF (NOT jfirst_N74112) THEN
+                IF (NOT jfirst_N75431) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N74112 = 0
+                jfirst_N75431 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -218,7 +223,7 @@ FUNCTION AdvertisementsEntity__m_createTableStatement_0&& (this AS _INTEGER64)
             AdvertisementsEntity__m_createTableStatement_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hU((l_stringBuffer), jm_getTableName_0((this))), jgetf_START(AdvertisementsEntity__uget_sqlStrings((this)))), jgetf_NAME((l_advertisementData))), AdvertisementsEntity__uget__INDEX((this))), jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(AdvertisementsEntity__uget_sqlTypeStrings((this)))), jgetf_NAME((l_advertisementData))), jgetf_MAX_CHAR_COLUMN_NOT_NULL(AdvertisementsEntity__uget_sqlTypeStrings((this)))), jgetf_NAME(StoreFrontData__s_getInstance_0)), jgetf_MAX_CHAR_COLUMN_NOT_NULL(AdvertisementsEntity__uget_sqlTypeStrings((this)))), jgetf_DESCRIPTION((l_advertisementData))), jgetf_MAX_CHAR_COLUMN_NOT_NULL(AdvertisementsEntity__uget_sqlTypeStrings((this))))
+        jdis = jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS((l_stringBuffer), jm_getTableName_0((this))), jgetf_START(AdvertisementsEntity__uget_sqlStrings((this)))), jgetf_NAME((l_advertisementData))), AdvertisementsEntity__uget__INDEX((this))), jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(AdvertisementsEntity__uget_sqlTypeStrings((this)))), jgetf_NAME((l_advertisementData))), jgetf_MAX_CHAR_COLUMN_NOT_NULL(AdvertisementsEntity__uget_sqlTypeStrings((this)))), jgetf_NAME(StoreFrontData__s_getInstance_0)), jgetf_MAX_CHAR_COLUMN_NOT_NULL(AdvertisementsEntity__uget_sqlTypeStrings((this)))), jgetf_DESCRIPTION((l_advertisementData))), jgetf_MAX_CHAR_COLUMN_NOT_NULL(AdvertisementsEntity__uget_sqlTypeStrings((this))))
         IF (jexc <> 0) THEN
             AdvertisementsEntity__m_createTableStatement_0 = 0
             EXIT FUNCTION
@@ -235,7 +240,7 @@ FUNCTION AdvertisementsEntity__m_createTableStatement_0&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION AdvertisementsEntity__m_createTable_0&& (this AS _INTEGER64)
     DIM l_returnStr AS _INTEGER64
-        l_returnStr = AbSqlBean__m_createTable_1__hO((this), jm_createTableStatement_0((this)))
+        l_returnStr = AbSqlBean__m_createTable_1__hS((this), jm_createTableStatement_0((this)))
         IF (jexc <> 0) THEN
             AdvertisementsEntity__m_createTable_0 = 0
             EXIT FUNCTION

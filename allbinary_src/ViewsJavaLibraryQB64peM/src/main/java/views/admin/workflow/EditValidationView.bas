@@ -78,15 +78,19 @@ FUNCTION EditValidationView__m_isValid_0&& (this AS _INTEGER64)
                 EditValidationView__m_isValid_0 = 0
                 EXIT FUNCTION
             END IF
-            IF (jm_get_2__hSS(jm_create2_0(WorkFlowEntityFactory__s_getInstance_0), EditValidationView__uget_workFlowName((this)), jm_getStoreName_0(jm_getTransformInfoInterface_0((this)))) = 0) THEN
-                IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_get_2__hSS(jm_create2_0(WorkFlowEntityFactory__s_getInstance_0), EditValidationView__uget_workFlowName((this)), jm_getStoreName_0(jm_getTransformInfoInterface_0((this)))) = 0) _ANDALSO (jexc = 0)) THEN
+                IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_putF_3__hSOS(EditValidationView__uget_logUtil((this)), jr_str("WorkFlow does not exist."), (this), jgetf_IS_VALID(EditValidationView__uget_commonStrings((this))))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 EditValidationView__m_isValid_0 = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EditValidationView__m_isValid_0 = 1
             EXIT FUNCTION
@@ -95,12 +99,15 @@ FUNCTION EditValidationView__m_isValid_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(EditValidationView__uget_logUtil((this)), jr_str("Failed to validate form"), (this), jgetf_IS_VALID(EditValidationView__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     EditValidationView__m_isValid_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EditValidationView__m_isValid_0 = 0
+                EXIT FUNCTION
             END IF
             EditValidationView__m_isValid_0 = 0
             EXIT FUNCTION
@@ -126,31 +133,41 @@ FUNCTION EditValidationView__m_validationInfo_0&& (this AS _INTEGER64)
                     EXIT DO
                 END IF
             END IF
-            IF (jm_get_2__hSS(jm_create2_0(WorkFlowEntityFactory__s_getInstance_0), EditValidationView__uget_workFlowName((this)), jm_getStoreName_0(jm_getTransformInfoInterface_0((this)))) = 0) THEN
-                IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_get_2__hSS(jm_create2_0(WorkFlowEntityFactory__s_getInstance_0), EditValidationView__uget_workFlowName((this)), jm_getStoreName_0(jm_getTransformInfoInterface_0((this)))) = 0) _ANDALSO (jexc = 0)) THEN
+                IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_putF_3__hSOS(EditValidationView__uget_logUtil((this)), jr_str("WorkFlow does not exist."), (this), jr_str("validationInfo()"))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 jdis = jm_append_1__hS((l_stringBuffer), jr_str("WorkFlow does not exist<br />"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EditValidationView__m_validationInfo_0 = jm_toString_0((l_stringBuffer))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(EditValidationView__uget_logUtil((this)), jr_str("Failed to generate validation error info"), (this), jr_str("validationInfo()"), (l_e))
                 IF (jexc <> 0) THEN
                     EditValidationView__m_validationInfo_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EditValidationView__m_validationInfo_0 = 0
+                EXIT FUNCTION
             END IF
             EditValidationView__m_validationInfo_0 = jr_str("Error Validating Form")
             EXIT FUNCTION

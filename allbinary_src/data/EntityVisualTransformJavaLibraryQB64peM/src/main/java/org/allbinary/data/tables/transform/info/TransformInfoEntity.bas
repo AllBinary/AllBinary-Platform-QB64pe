@@ -91,23 +91,28 @@ FUNCTION TransformInfoEntity__m_insert_1__pO__xBasicArrayList&& (this AS _INTEGE
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-                jdis = jm_putF_3__hSOU(TransformInfoEntity__uget_logUtil((this)), jgetf_SUCCESS(TransformInfoEntity__uget_commonStrings((this))), (this), TransformInfoEntity__uget_INSERT((this)))
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_putF_3__hSOS(TransformInfoEntity__uget_logUtil((this)), jgetf_SUCCESS(TransformInfoEntity__uget_commonStrings((this))), (this), TransformInfoEntity__uget_INSERT((this)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-                jdis = jm_put_4__hSOUU(TransformInfoEntity__uget_logUtil((this)), jgetf_FAILURE(TransformInfoEntity__uget_commonStrings((this))), (this), TransformInfoEntity__uget_INSERT((this)), (l_e))
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_put_4__hSOSU(TransformInfoEntity__uget_logUtil((this)), jgetf_FAILURE(TransformInfoEntity__uget_commonStrings((this))), (this), TransformInfoEntity__uget_INSERT((this)), (l_e))
                 IF (jexc <> 0) THEN
                     TransformInfoEntity__m_insert_1__pO__xBasicArrayList = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                TransformInfoEntity__m_insert_1__pO__xBasicArrayList = 0
+                EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
@@ -126,23 +131,28 @@ FUNCTION TransformInfoEntity__m_delete_1__pS&& (this AS _INTEGER64, p_value AS _
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(TransformInfoEntity__uget_logUtil((this)), jgetf_SUCCESS(TransformInfoEntity__uget_commonStrings((this))), (this), jgetf_delete(TransformInfoEntity__uget_commonStrings((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(TransformInfoEntity__uget_logUtil((this)), jgetf_FAILURE(TransformInfoEntity__uget_commonStrings((this))), (this), jgetf_delete(TransformInfoEntity__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     TransformInfoEntity__m_delete_1__pS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                TransformInfoEntity__m_delete_1__pS = 0
+                EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
@@ -227,7 +237,7 @@ FUNCTION TransformInfoEntity__m_getObjectConfigs_1__pS&& (this AS _INTEGER64, p_
     DIM l_objectConfigColumnVector AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_i AS _INTEGER64
-    DIM jfirst_N76870 AS _INTEGER64
+    DIM jfirst_N78189 AS _INTEGER64
     DIM l_objectConfigString AS _INTEGER64
     l_storeName = p_storeName
         l_objectConfigVector = BasicArrayListD__new_0
@@ -247,12 +257,12 @@ FUNCTION TransformInfoEntity__m_getObjectConfigs_1__pS&& (this AS _INTEGER64, p_
         END IF
         
             l_i = 0
-            jfirst_N76870 = -1
+            jfirst_N78189 = -1
             DO
-                IF (NOT jfirst_N76870) THEN
+                IF (NOT jfirst_N78189) THEN
                     l_i = ji((l_i + 1))
                 END IF
-                jfirst_N76870 = 0
+                jfirst_N78189 = 0
                 IF (NOT (l_i < l_size)) THEN
                     EXIT DO
                 END IF
@@ -264,7 +274,7 @@ FUNCTION TransformInfoEntity__m_getObjectConfigs_1__pS&& (this AS _INTEGER64, p_
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_add_1__hU((l_objectConfigVector), jm_getInstance_3__hOOU(TransformInfoEntity__uget_transformInfoObjectConfigAndManipulatorFactoryInterface((this)), TransformInfoEntity__uget_abeClientInformation((this)), (this), DomDocumentHelper__s_create_1__hS((l_objectConfigString))))
+            jdis = jm_add_1__hU__xTransformInfoObjectConfigInterface((l_objectConfigVector), jm_getInstance_3__hOOU(TransformInfoEntity__uget_transformInfoObjectConfigAndManipulatorFactoryInterface((this)), TransformInfoEntity__uget_abeClientInformation((this)), (this), DomDocumentHelper__s_create_1__hS((l_objectConfigString))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -284,7 +294,7 @@ FUNCTION TransformInfoEntity__m_getNames_1__pS&& (this AS _INTEGER64, p_storeNam
     DIM l_columnVector AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_i AS _INTEGER64
-    DIM jfirst_N77419 AS _INTEGER64
+    DIM jfirst_N78738 AS _INTEGER64
     DIM l_viewNameString AS _INTEGER64
     l_storeName = p_storeName
         l_viewNameVector = BasicArrayListD__new_0
@@ -304,12 +314,12 @@ FUNCTION TransformInfoEntity__m_getNames_1__pS&& (this AS _INTEGER64, p_storeNam
         END IF
         
             l_i = 0
-            jfirst_N77419 = -1
+            jfirst_N78738 = -1
             DO
-                IF (NOT jfirst_N77419) THEN
+                IF (NOT jfirst_N78738) THEN
                     l_i = ji((l_i + 1))
                 END IF
-                jfirst_N77419 = 0
+                jfirst_N78738 = 0
                 IF (NOT (l_i < l_size)) THEN
                     EXIT DO
                 END IF
@@ -495,7 +505,7 @@ FUNCTION TransformInfoEntity__m_createTableStatement_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TransformInfoEntity__m_createTable_0&& (this AS _INTEGER64)
-        TransformInfoEntity__m_createTable_0 = AbSqlBean__m_createTable_1__hO((this), jm_createTableStatement_0((this)))
+        TransformInfoEntity__m_createTable_0 = AbSqlBean__m_createTable_1__hS((this), jm_createTableStatement_0((this)))
         EXIT FUNCTION
     TransformInfoEntity__m_createTable_0 = 0
     EXIT FUNCTION

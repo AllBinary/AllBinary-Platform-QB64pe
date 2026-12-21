@@ -107,19 +107,25 @@ FUNCTION ScrollOverXImmediateYStopAI__m_processAI_1__pO__xAllBinaryLayerManager&
             ScrollOverXImmediateYStopAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
-        IF (l_x2 > jm_getLastWidth_0((l_displayInfo))) THEN
+        IF ((l_x2 > jm_getLastWidth_0((l_displayInfo))) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setPosition_3__hIII((l_ownerLayerInterface), 0, (l_y), jm_getZP_0((l_ownerLayerInterface)))
             IF (jexc <> 0) THEN
                 ScrollOverXImmediateYStopAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ScrollOverXImmediateYStopAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
+            EXIT FUNCTION
         END IF
-        IF (l_y2 > jm_getLastHeight_0((l_displayInfo))) THEN
+        IF ((l_y2 > jm_getLastHeight_0((l_displayInfo))) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setPosition_3__hIII((l_ownerLayerInterface), (l_x), ji((jm_getLastHeight_0((l_displayInfo)) - l_height)), jm_getZP_0((l_ownerLayerInterface)))
             IF (jexc <> 0) THEN
                 ScrollOverXImmediateYStopAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ScrollOverXImmediateYStopAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
+            EXIT FUNCTION
         END IF
         IF (l_x < 0) THEN
             jdis = jm_setPosition_3__hIII((l_ownerLayerInterface), ji((jm_getLastWidth_0((l_displayInfo)) - l_width)), (l_y), jm_getZP_0((l_ownerLayerInterface)))

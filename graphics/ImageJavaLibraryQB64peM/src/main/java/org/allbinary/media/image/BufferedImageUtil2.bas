@@ -76,14 +76,32 @@ FUNCTION BufferedImageUtil2__m_createSpriteImage_1__pA__xBufferedImageA&& (this 
     DIM jfirst_N68820 AS _INTEGER64
     l_bufferedImageArray = p_bufferedImageArray
         l_columns = jr_alen((l_bufferedImageArray))
+        IF (jexc <> 0) THEN
+            BufferedImageUtil2__m_createSpriteImage_1__pA__xBufferedImageA = 0
+            EXIT FUNCTION
+        END IF
         l_max = l_columns
         l_rows = 0
-        IF (jr_alen((l_bufferedImageArray)) < l_columns) THEN
+        IF ((jr_alen((l_bufferedImageArray)) < l_columns) _ANDALSO (jexc = 0)) THEN
             l_columns = jr_alen((l_bufferedImageArray))
+            IF (jexc <> 0) THEN
+                BufferedImageUtil2__m_createSpriteImage_1__pA__xBufferedImageA = 0
+                EXIT FUNCTION
+            END IF
+        ELSEIF (jexc <> 0) THEN
+            BufferedImageUtil2__m_createSpriteImage_1__pA__xBufferedImageA = 0
+            EXIT FUNCTION
         END IF
         l_rows = (jidiv(jr_alen((l_bufferedImageArray)), (l_columns)))
-        IF (jirem(jr_alen((l_bufferedImageArray)), (l_columns)) <> 0) THEN
+        IF (jexc <> 0) THEN
+            BufferedImageUtil2__m_createSpriteImage_1__pA__xBufferedImageA = 0
+            EXIT FUNCTION
+        END IF
+        IF ((jirem(jr_alen((l_bufferedImageArray)), (l_columns)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_rows = ji((l_rows + 1))
+        ELSEIF (jexc <> 0) THEN
+            BufferedImageUtil2__m_createSpriteImage_1__pA__xBufferedImageA = 0
+            EXIT FUNCTION
         END IF
         l_bufferedImage = jm_create_2__hUU(BufferedImageUtil2__uget_imageUtil((this)), ji((jm_getWidth_1__hN(jr_aget((l_bufferedImageArray), 0), 0) * l_columns)), ji((jm_getHeight_1__hN(jr_aget((l_bufferedImageArray), 0), 0) * l_rows)))
         IF (jexc <> 0) THEN
@@ -105,12 +123,14 @@ FUNCTION BufferedImageUtil2__m_createSpriteImage_1__pA__xBufferedImageA&& (this 
                     l_index = ji((l_index + 1))
                 END IF
                 jfirst_N68820 = 0
-                IF (NOT (l_index < jr_alen((l_bufferedImageArray)))) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_bufferedImageArray))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
-            IF ((jidiv((l_index), (l_max)) <> 0) _ANDALSO (jirem((l_index), (l_max)) = 0)) THEN
+            IF (((jidiv((l_index), (l_max)) <> 0) _ANDALSO (jirem((l_index), (l_max)) = 0)) _ANDALSO (jexc = 0)) THEN
                 l_rowIndex = ji((l_rowIndex + 1))
                 l_columnIndex = 0
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             jdis = jm_drawImage_6__hOUUUUN((l_g), jr_aget((l_bufferedImageArray), (l_index)), ji((jm_getWidth_1__hN(jr_aget((l_bufferedImageArray), (l_index)), 0) * l_columnIndex)), ji((jm_getHeight_1__hN(jr_aget((l_bufferedImageArray), (l_index)), 0) * l_rowIndex)), jm_getWidth_1__hN(jr_aget((l_bufferedImageArray), (l_index)), 0), jm_getHeight_1__hN(jr_aget((l_bufferedImageArray), (l_index)), 0), 0)
             IF (jexc <> 0) THEN

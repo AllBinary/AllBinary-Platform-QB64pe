@@ -73,18 +73,20 @@ FUNCTION EmailsNotUsed__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_do
     DIM l_node AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N72063 AS _INTEGER64
+    DIM jfirst_N72077 AS _INTEGER64
     DIM l_email AS _INTEGER64
     DIM l_emailNode AS _INTEGER64
     DIM l_e AS _INTEGER64
     DIM l_error AS _INTEGER64
     l_document = p_document
         DO
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PAYMENT(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PAYMENT(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(EmailsNotUsed__uget_logUtil((this)), jgetf_START(EmailsNotUsed__uget_commonStrings((this))), (this), jr_str("toXmlNode"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_node = jm_createElement_1__hS((l_document), EmailData__sget_NAME)
             IF (jexc <> 0) THEN
@@ -96,12 +98,12 @@ FUNCTION EmailsNotUsed__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_do
             END IF
             
                 l_index = 0
-                jfirst_N72063 = -1
+                jfirst_N72077 = -1
                 DO
-                    IF (NOT jfirst_N72063) THEN
+                    IF (NOT jfirst_N72077) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N72063 = 0
+                    jfirst_N72077 = 0
                     IF (NOT (l_index < l_size)) THEN
                         EXIT DO
                     END IF
@@ -123,11 +125,13 @@ FUNCTION EmailsNotUsed__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_do
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PAYMENT(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PAYMENT(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(EmailsNotUsed__uget_logUtil((this)), jgetf_END(EmailsNotUsed__uget_commonStrings((this))), (this), jr_str("toXmlNode()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EmailsNotUsed__m_toXmlNode_1__pO__xDocument = l_node
             EXIT FUNCTION
@@ -136,12 +140,15 @@ FUNCTION EmailsNotUsed__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_do
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(EmailsNotUsed__uget_logUtil((this)), jgetf_EXCEPTION(EmailsNotUsed__uget_commonStrings((this))), (this), jr_str("toXmlNode()"), (l_e))
                 IF (jexc <> 0) THEN
                     EmailsNotUsed__m_toXmlNode_1__pO__xDocument = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EmailsNotUsed__m_toXmlNode_1__pO__xDocument = 0
+                EXIT FUNCTION
             END IF
             l_error = jr_str("Error Processing Order.  Please contact us if error persists.<p/>")
             EmailsNotUsed__m_toXmlNode_1__pO__xDocument = BasicErrorNodeUtil__s_get_2__hOS__xDocument_String((l_document), (l_error))

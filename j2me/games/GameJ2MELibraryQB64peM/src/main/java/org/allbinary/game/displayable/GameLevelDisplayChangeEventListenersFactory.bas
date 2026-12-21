@@ -109,7 +109,7 @@ FUNCTION GameLevelDisplayChangeEventListenersFactory__m_clear_0&& (this AS _INTE
             jfirst_N67390 = -1
             DO
                 jfirst_N67390 = 0
-                IF (NOT (jr_predec(l_index) >= 0)) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (jr_predec(l_index) >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_displayChangeEventListener = jr_aget(jgetf_objectArray(GameLevelDisplayChangeEventListenersFactory__uget_list((this))), (l_index))

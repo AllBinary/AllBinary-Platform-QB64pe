@@ -103,7 +103,10 @@ FUNCTION Order__new_6&& (p_storeName AS _INTEGER64, p_basket AS _INTEGER64, p_id
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Order__m_isIdValid_0&& (this AS _INTEGER64)
-        IF ((((jm_getId_0((this)) = 0) _ORELSE (jm_compareTo_1__hS(jm_getId_0((this)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)) = 0)) _ORELSE (jm_length_0(jm_getId_0((this))) > OrderHistoryData__sget_MAXIDLEN)) _ORELSE (jnot(jm_isNumber_1__hO(StringValidationUtil__s_getInstance_0, jm_getId_0((this)))) <> 0)) THEN
+        IF (((((jm_getId_0((this)) = 0) _ORELSE (jm_compareTo_1__hS(jm_getId_0((this)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)) = 0)) _ORELSE (jm_length_0(jm_getId_0((this))) > OrderHistoryData__sget_MAXIDLEN)) _ORELSE (jnot(jm_isNumber_1__hS(StringValidationUtil__s_getInstance_0, jm_getId_0((this)))) <> 0)) _ANDALSO (jexc = 0)) THEN
+            Order__m_isIdValid_0 = 0
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
             Order__m_isIdValid_0 = 0
             EXIT FUNCTION
         END IF
@@ -125,8 +128,11 @@ FUNCTION Order__m_getIdValidationInfo_0&& (this AS _INTEGER64)
             Order__m_getIdValidationInfo_0 = 0
             EXIT FUNCTION
         END IF
-        IF ((((jm_getId_0((this)) = 0) _ORELSE (jm_compareTo_1__hS(jm_getId_0((this)), (l_EMPTY_STRING)) = 0)) _ORELSE (jm_length_0(jm_getId_0((this))) > OrderHistoryData__sget_MAXIDLEN)) _ORELSE (jnot(jm_isNumber_1__hO(StringValidationUtil__s_getInstance_0, jm_getId_0((this)))) <> 0)) THEN
+        IF (((((jm_getId_0((this)) = 0) _ORELSE (jm_compareTo_1__hS(jm_getId_0((this)), (l_EMPTY_STRING)) = 0)) _ORELSE (jm_length_0(jm_getId_0((this))) > OrderHistoryData__sget_MAXIDLEN)) _ORELSE (jnot(jm_isNumber_1__hS(StringValidationUtil__s_getInstance_0, jm_getId_0((this)))) <> 0)) _ANDALSO (jexc = 0)) THEN
             Order__m_getIdValidationInfo_0 = jr_concat(jr_concat(jr_str("Please enter a valid order Id < "), jr_strOfLong(OrderHistoryData__sget_MAXIDLEN)), jr_str(" digits in length.<br>"))
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            Order__m_getIdValidationInfo_0 = 0
             EXIT FUNCTION
         END IF
         Order__m_getIdValidationInfo_0 = l_EMPTY_STRING
@@ -350,7 +356,7 @@ FUNCTION Order__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document A
     DIM l_size AS _INTEGER64
     DIM l_node AS _INTEGER64
     DIM l_i AS _INTEGER64
-    DIM jfirst_N75109 AS _INTEGER64
+    DIM jfirst_N75123 AS _INTEGER64
     DIM l_name AS _INTEGER64
     DIM l_value AS _INTEGER64
     l_document = p_document
@@ -370,6 +376,10 @@ FUNCTION Order__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document A
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_keyArray))
+        IF (jexc <> 0) THEN
+            Order__m_toXmlNode_1__pO__xDocument = 0
+            EXIT FUNCTION
+        END IF
         l_node = jm_createElement_1__hS((l_document), OrderData__sget_ORDER)
         IF (jexc <> 0) THEN
             Order__m_toXmlNode_1__pO__xDocument = 0
@@ -377,12 +387,12 @@ FUNCTION Order__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document A
         END IF
         
             l_i = 0
-            jfirst_N75109 = -1
+            jfirst_N75123 = -1
             DO
-                IF (NOT jfirst_N75109) THEN
+                IF (NOT jfirst_N75123) THEN
                     l_i = ji((l_i + 1))
                 END IF
-                jfirst_N75109 = 0
+                jfirst_N75123 = 0
                 IF (NOT (l_i < l_size)) THEN
                     EXIT DO
                 END IF
@@ -398,7 +408,7 @@ FUNCTION Order__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document A
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), (l_name), (l_value)))
+            jdis = jm_appendChild_1__hU__xNode((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), (l_name), (l_value)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

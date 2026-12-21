@@ -89,6 +89,10 @@ FUNCTION GeographicMapCellHistoryProgress__m_isAnyProgress_0&& (this AS _INTEGER
     DIM jfirst_N67496 AS _INTEGER64
         l_isProgressing = 0
         l_size = jr_alen(GeographicMapCellHistoryProgress__uget_geographicMapCellHistoryArray((this)))
+        IF (jexc <> 0) THEN
+            GeographicMapCellHistoryProgress__m_isAnyProgress_0 = 0
+            EXIT FUNCTION
+        END IF
         l_currentTotalVisited = 0
         l_totalVisited = 0
         

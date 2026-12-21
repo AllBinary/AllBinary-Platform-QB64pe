@@ -59,7 +59,7 @@ FUNCTION ClassUtil__s_viewAll_2__pOS__xAny_String&& (p_anyType AS _INTEGER64, p_
     l_anyType = p_anyType
     l_lineBreak = p_lineBreak
         IF (l_anyType <> 0) THEN
-            ClassUtil__s_viewAll_2__pOS__xAny_String = ClassUtil__s_viewAll_2__hUS(jr_classNameOf((l_anyType)), (l_lineBreak))
+            ClassUtil__s_viewAll_2__pOS__xAny_String = ClassUtil__s_viewAll_2__hUS__xClass_String(jr_classNameOf((l_anyType)), (l_lineBreak))
             EXIT FUNCTION
         ELSE
             ClassUtil__s_viewAll_2__pOS__xAny_String = jr_str("Object Null")
@@ -147,7 +147,7 @@ FUNCTION ClassUtil__s_viewAll_2__pOS__xClass_String&& (p_myClass AS _INTEGER64, 
                         l_index = ji((l_index + 1))
                     END IF
                     jfirst_N67262 = 0
-                    IF (NOT (l_index < jr_alen((l_classes)))) THEN
+                    IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_classes))) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
                 jdis = jm_append_1__hS((l_stringBuffer), jr_str("Class: "))
@@ -167,7 +167,7 @@ FUNCTION ClassUtil__s_viewAll_2__pOS__xClass_String&& (p_myClass AS _INTEGER64, 
                 ClassUtil__s_viewAll_2__pOS__xClass_String = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_append_1__hU((l_stringBuffer), InterfaceUtil__s_viewAll_2__hOS__xClass_String((l_myClass), (l_lineBreak)))
+            jdis = jm_append_1__hS((l_stringBuffer), InterfaceUtil__s_viewAll_2__hOS__xClass_String((l_myClass), (l_lineBreak)))
             IF (jexc <> 0) THEN
                 ClassUtil__s_viewAll_2__pOS__xClass_String = 0
                 EXIT FUNCTION
@@ -177,7 +177,7 @@ FUNCTION ClassUtil__s_viewAll_2__pOS__xClass_String&& (p_myClass AS _INTEGER64, 
                 ClassUtil__s_viewAll_2__pOS__xClass_String = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_append_1__hU((l_stringBuffer), ConstructorUtil__s_viewAll_2__hOS__xClass_String((l_myClass), (l_lineBreak)))
+            jdis = jm_append_1__hS((l_stringBuffer), ConstructorUtil__s_viewAll_2__hOS__xClass_String((l_myClass), (l_lineBreak)))
             IF (jexc <> 0) THEN
                 ClassUtil__s_viewAll_2__pOS__xClass_String = 0
                 EXIT FUNCTION
@@ -187,7 +187,7 @@ FUNCTION ClassUtil__s_viewAll_2__pOS__xClass_String&& (p_myClass AS _INTEGER64, 
                 ClassUtil__s_viewAll_2__pOS__xClass_String = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_append_1__hU((l_stringBuffer), MethodUtil__s_viewAll_2__hOS__xClass_String((l_myClass), (l_lineBreak)))
+            jdis = jm_append_1__hS((l_stringBuffer), MethodUtil__s_viewAll_2__hOS__xClass_String((l_myClass), (l_lineBreak)))
             IF (jexc <> 0) THEN
                 ClassUtil__s_viewAll_2__pOS__xClass_String = 0
                 EXIT FUNCTION

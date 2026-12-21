@@ -168,12 +168,15 @@ FUNCTION AllBinarySpriteRotationAnimationFactory__init_7&& (this AS _INTEGER64, 
             EXIT FUNCTION
         END IF
         jdis = AllBinarySpriteRotationAnimationFactory__initFields((this))
-        IF (l_animationBehaviorFactory = AnimationBehaviorFactory__s_getInstance_0) THEN
+        IF ((l_animationBehaviorFactory = AnimationBehaviorFactory__s_getInstance_0) _ANDALSO (jexc = 0)) THEN
             jdis = ForcedLogUtil__s_log_2__hSO(jr_str("Using default AnimationBehaviorFactory with IndexedAnimationFactory"), (this))
             IF (jexc <> 0) THEN
                 AllBinarySpriteRotationAnimationFactory__init_7 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            AllBinarySpriteRotationAnimationFactory__init_7 = 0
+            EXIT FUNCTION
         END IF
     AllBinarySpriteRotationAnimationFactory__init_7 = 0
     EXIT FUNCTION
@@ -196,7 +199,15 @@ FUNCTION AllBinarySpriteRotationAnimationFactory__m_init_2__pII&& (this AS _INTE
     l_dx = p_dx
     l_dy = p_dy
         jdis = jsetf_dx(AllBinarySpriteRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this)), (l_dx))
+        IF (jexc <> 0) THEN
+            AllBinarySpriteRotationAnimationFactory__m_init_2__pII = 0
+            EXIT FUNCTION
+        END IF
         jdis = jsetf_dy(AllBinarySpriteRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this)), (l_dy))
+        IF (jexc <> 0) THEN
+            AllBinarySpriteRotationAnimationFactory__m_init_2__pII = 0
+            EXIT FUNCTION
+        END IF
     AllBinarySpriteRotationAnimationFactory__m_init_2__pII = 0
     EXIT FUNCTION
 END FUNCTION
@@ -211,7 +222,15 @@ FUNCTION AllBinarySpriteRotationAnimationFactory__m_initWH_2__pII&& (this AS _IN
             EXIT FUNCTION
         END IF
         jdis = jsetf_dx(AllBinarySpriteRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this)), ji((jgetf_dx(AllBinarySpriteRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this))) + jidiv(ji((0 - jgetf_width(AllBinarySpriteRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this))))), 5))))
+        IF (jexc <> 0) THEN
+            AllBinarySpriteRotationAnimationFactory__m_initWH_2__pII = 0
+            EXIT FUNCTION
+        END IF
         jdis = jsetf_dy(AllBinarySpriteRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this)), ji((jgetf_dy(AllBinarySpriteRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this))) + jidiv(ji((0 - jgetf_height(AllBinarySpriteRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this))))), 5))))
+        IF (jexc <> 0) THEN
+            AllBinarySpriteRotationAnimationFactory__m_initWH_2__pII = 0
+            EXIT FUNCTION
+        END IF
     AllBinarySpriteRotationAnimationFactory__m_initWH_2__pII = 0
     EXIT FUNCTION
 END FUNCTION
@@ -224,8 +243,11 @@ FUNCTION AllBinarySpriteRotationAnimationFactory__m_getInstance_1__pI&& (this AS
             AllBinarySpriteRotationAnimationFactory__m_getInstance_1__pI = 0
             EXIT FUNCTION
         END IF
-        IF ((jgetf_dx(AllBinarySpriteRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this))) <> 0) _ORELSE (jgetf_dy(AllBinarySpriteRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this))) <> 0)) THEN
+        IF (((jgetf_dx(AllBinarySpriteRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this))) <> 0) _ORELSE (jgetf_dy(AllBinarySpriteRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this))) <> 0)) _ANDALSO (jexc = 0)) THEN
             AllBinarySpriteRotationAnimationFactory__m_getInstance_1__pI = AllBinaryAdjustedSpriteRotationAnimation__new_5((l_sprite), jm_getImage_0((this)), jgetf_dx(AllBinarySpriteRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this))), jgetf_dy(AllBinarySpriteRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this))), jm_getOrCreateInstance_0(AllBinarySpriteRotationAnimationFactory__uget_animationBehaviorFactory((this))))
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            AllBinarySpriteRotationAnimationFactory__m_getInstance_1__pI = 0
             EXIT FUNCTION
         ELSE
             AllBinarySpriteRotationAnimationFactory__m_getInstance_1__pI = AllBinarySpriteRotationAnimation__new_3((l_sprite), jm_getImage_0((this)), jm_getOrCreateInstance_0(AllBinarySpriteRotationAnimationFactory__uget_animationBehaviorFactory((this))))

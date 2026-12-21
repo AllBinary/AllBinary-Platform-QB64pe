@@ -45,12 +45,15 @@ FUNCTION HelperTag__init_1&& (this AS _INTEGER64, p_tagHelperFactoryInterface AS
         EXIT FUNCTION
     END IF
     jdis = HelperTag__initFields((this))
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(HelperTag__uget_logUtil((this)), jgetf_START(HelperTag__uget_commonStrings((this))), (this), jgetf_CONSTRUCTOR(HelperTag__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
                 HelperTag__init_1 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            HelperTag__init_1 = 0
+            EXIT FUNCTION
         END IF
         jdis = HelperTag__uset_tagHelperFactoryInterface((this), (l_tagHelperFactoryInterface))
     HelperTag__init_1 = 0
@@ -70,12 +73,15 @@ FUNCTION HelperTag__new_1&& (p_tagHelperFactoryInterface AS _INTEGER64)
 END FUNCTION
 FUNCTION HelperTag__m_setHelper_0&& (this AS _INTEGER64)
         IF (HelperTag__uget_anyType((this)) = 0) THEN
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(HelperTag__uget_logUtil((this)), jr_concat(jr_str("Creating TagHelper with: " + CHR$(10)), jm_toString_0(jm_getPropertiesHashMap_0((this)))), (this), jr_str("doStartTag"))
                 IF (jexc <> 0) THEN
                     HelperTag__m_setHelper_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                HelperTag__m_setHelper_0 = 0
+                EXIT FUNCTION
             END IF
             jdis = HelperTag__uset_anyType((this), jm_getInstance_2__hUU(HelperTag__uget_tagHelperFactoryInterface((this)), jm_getPropertiesHashMap_0((this)), HelperTag__uget_pageContext((this))))
             IF (jexc <> 0) THEN
@@ -93,12 +99,15 @@ FUNCTION HelperTag__m_getHelper_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HelperTag__m_doEndTag_0&& (this AS _INTEGER64)
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(HelperTag__uget_logUtil((this)), jr_str("Tag Ended"), (this), jr_str("doEndTag"))
             IF (jexc <> 0) THEN
                 HelperTag__m_doEndTag_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            HelperTag__m_doEndTag_0 = 0
+            EXIT FUNCTION
         END IF
         jdis = HelperTag__uset_anyType((this), 0)
         HelperTag__m_doEndTag_0 = PropertiesTag__m_doEndTag_0((this))

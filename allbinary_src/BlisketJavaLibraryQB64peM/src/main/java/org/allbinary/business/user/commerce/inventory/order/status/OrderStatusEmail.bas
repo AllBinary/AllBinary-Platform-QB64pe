@@ -111,11 +111,13 @@ FUNCTION OrderStatusEmail__m_notifyStoreAdmin_0&& (this AS _INTEGER64)
     DIM l_storeAdminUserEmailEventHandler AS _INTEGER64
     DIM l_e AS _INTEGER64
         DO
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(OrderStatusEmail__uget_logUtil((this)), jr_str("Order Email"), (this), jr_str("emailStoreAdmin"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_adminEmailSubject = jr_concat(jr_concat(jr_str("Order "), jm_getStatus_0(OrderStatusEmail__uget_orderHistory((this)))), jr_str(" Attempt"))
             IF (jexc <> 0) THEN
@@ -166,12 +168,15 @@ FUNCTION OrderStatusEmail__m_notifyStoreAdmin_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-                jdis = jm_put_4__hUOSU(OrderStatusEmail__uget_logUtil((this)), jgetf_EXCEPTION(OrderStatusEmail__uget_commonStrings((this))), (this), jr_str("emailAdmin"), (l_e))
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_put_4__hSOSU(OrderStatusEmail__uget_logUtil((this)), jgetf_EXCEPTION(OrderStatusEmail__uget_commonStrings((this))), (this), jr_str("emailAdmin"), (l_e))
                 IF (jexc <> 0) THEN
                     OrderStatusEmail__m_notifyStoreAdmin_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                OrderStatusEmail__m_notifyStoreAdmin_0 = 0
+                EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
@@ -190,11 +195,13 @@ FUNCTION OrderStatusEmail__m_notifyUser_0&& (this AS _INTEGER64)
     DIM l_userEmailEventHandler AS _INTEGER64
     DIM l_e AS _INTEGER64
         DO
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(OrderStatusEmail__uget_logUtil((this)), jr_str("Email User"), (this), jr_str("notifyUser()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_subject = jr_concat(jr_concat(jr_str("Order "), jm_getStatus_0(OrderStatusEmail__uget_orderHistory((this)))), jr_str(" Attempt"))
             IF (jexc <> 0) THEN
@@ -229,12 +236,15 @@ FUNCTION OrderStatusEmail__m_notifyUser_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-                jdis = jm_put_4__hUOSU(OrderStatusEmail__uget_logUtil((this)), jgetf_EXCEPTION(OrderStatusEmail__uget_commonStrings((this))), (this), jr_str("notifyUser"), (l_e))
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_put_4__hSOSU(OrderStatusEmail__uget_logUtil((this)), jgetf_EXCEPTION(OrderStatusEmail__uget_commonStrings((this))), (this), jr_str("notifyUser"), (l_e))
                 IF (jexc <> 0) THEN
                     OrderStatusEmail__m_notifyUser_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                OrderStatusEmail__m_notifyUser_0 = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN

@@ -117,11 +117,13 @@ FUNCTION StoreFrontsRequestHelper__m_update_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(StoreFrontsRequestHelper__uget_logUtil((this)), (l_success), (this), jr_str("update()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             StoreFrontsRequestHelper__m_update_0 = l_success
             EXIT FUNCTION
@@ -131,12 +133,15 @@ FUNCTION StoreFrontsRequestHelper__m_update_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to update storefronts table")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-                jdis = jm_put_4__hUOSU(StoreFrontsRequestHelper__uget_logUtil((this)), jgetf_EXCEPTION(StoreFrontsRequestHelper__uget_commonStrings((this))), (this), jr_str("update()"), (l_e))
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_put_4__hSOSU(StoreFrontsRequestHelper__uget_logUtil((this)), jgetf_EXCEPTION(StoreFrontsRequestHelper__uget_commonStrings((this))), (this), jr_str("update()"), (l_e))
                 IF (jexc <> 0) THEN
                     StoreFrontsRequestHelper__m_update_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                StoreFrontsRequestHelper__m_update_0 = 0
+                EXIT FUNCTION
             END IF
             StoreFrontsRequestHelper__m_update_0 = l_error
             EXIT FUNCTION
@@ -321,11 +326,13 @@ FUNCTION StoreFrontsRequestHelper__m_install_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(StoreFrontsRequestHelper__uget_logUtil((this)), (l_success), (this), jr_str("install()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             StoreFrontsRequestHelper__m_install_0 = l_success
             EXIT FUNCTION
@@ -335,12 +342,15 @@ FUNCTION StoreFrontsRequestHelper__m_install_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to Install storefront")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-                jdis = jm_put_4__hUOSU(StoreFrontsRequestHelper__uget_logUtil((this)), jgetf_EXCEPTION(StoreFrontsRequestHelper__uget_commonStrings((this))), (this), jr_str("install()"), (l_e))
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_put_4__hSOSU(StoreFrontsRequestHelper__uget_logUtil((this)), jgetf_EXCEPTION(StoreFrontsRequestHelper__uget_commonStrings((this))), (this), jr_str("install()"), (l_e))
                 IF (jexc <> 0) THEN
                     StoreFrontsRequestHelper__m_install_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                StoreFrontsRequestHelper__m_install_0 = 0
+                EXIT FUNCTION
             END IF
             StoreFrontsRequestHelper__m_install_0 = l_error
             EXIT FUNCTION
@@ -367,11 +377,13 @@ FUNCTION StoreFrontsRequestHelper__m_insert_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(StoreFrontsRequestHelper__uget_logUtil((this)), (l_success), (this), jr_str("insert()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             StoreFrontsRequestHelper__m_insert_0 = l_success
             EXIT FUNCTION
@@ -381,12 +393,15 @@ FUNCTION StoreFrontsRequestHelper__m_insert_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to add storefront")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-                jdis = jm_put_4__hUOSU(StoreFrontsRequestHelper__uget_logUtil((this)), jgetf_EXCEPTION(StoreFrontsRequestHelper__uget_commonStrings((this))), (this), jr_str("insert()"), (l_e))
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_put_4__hSOSU(StoreFrontsRequestHelper__uget_logUtil((this)), jgetf_EXCEPTION(StoreFrontsRequestHelper__uget_commonStrings((this))), (this), jr_str("insert()"), (l_e))
                 IF (jexc <> 0) THEN
                     StoreFrontsRequestHelper__m_insert_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                StoreFrontsRequestHelper__m_insert_0 = 0
+                EXIT FUNCTION
             END IF
             StoreFrontsRequestHelper__m_insert_0 = l_error
             EXIT FUNCTION
@@ -408,11 +423,13 @@ FUNCTION StoreFrontsRequestHelper__m_delete_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(StoreFrontsRequestHelper__uget_logUtil((this)), (l_success), (this), jr_str("delete()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             StoreFrontsRequestHelper__m_delete_0 = l_success
             EXIT FUNCTION
@@ -422,12 +439,15 @@ FUNCTION StoreFrontsRequestHelper__m_delete_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to delete storefronts table")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-                jdis = jm_put_4__hUOSU(StoreFrontsRequestHelper__uget_logUtil((this)), jgetf_EXCEPTION(StoreFrontsRequestHelper__uget_commonStrings((this))), (this), jr_str("delete()"), (l_e))
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_put_4__hSOSU(StoreFrontsRequestHelper__uget_logUtil((this)), jgetf_EXCEPTION(StoreFrontsRequestHelper__uget_commonStrings((this))), (this), jr_str("delete()"), (l_e))
                 IF (jexc <> 0) THEN
                     StoreFrontsRequestHelper__m_delete_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                StoreFrontsRequestHelper__m_delete_0 = 0
+                EXIT FUNCTION
             END IF
             StoreFrontsRequestHelper__m_delete_0 = l_error
             EXIT FUNCTION

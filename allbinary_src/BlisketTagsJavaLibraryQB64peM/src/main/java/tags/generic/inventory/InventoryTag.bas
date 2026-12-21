@@ -101,12 +101,15 @@ FUNCTION InventoryTag__m_search_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to search Inventory by keyword")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(InventoryTag__uget_logUtil((this)), jgetf_EXCEPTION(InventoryTag__uget_commonStrings((this))), (this), jr_str("search()"), (l_e))
                 IF (jexc <> 0) THEN
                     InventoryTag__m_search_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                InventoryTag__m_search_0 = 0
+                EXIT FUNCTION
             END IF
             DO
                 jdis = jm_print_1__hS(jm_getOut_0(InventoryTag__uget_pageContext((this))), jr_concat((l_error), jr_str("<br>")))
@@ -122,12 +125,15 @@ FUNCTION InventoryTag__m_search_0&& (this AS _INTEGER64)
             IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
                 l_e2 = jexc
                 jexc = 0
-                IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_LICENSINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_LICENSINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_put_4__hSOSU(InventoryTag__uget_logUtil((this)), jr_str("Exception in Exception Handling"), (this), jr_str("search()"), (l_e))
                     IF (jexc <> 0) THEN
                         InventoryTag__m_search_0 = 0
                         EXIT FUNCTION
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    InventoryTag__m_search_0 = 0
+                    EXIT FUNCTION
                 END IF
             END IF
             IF (jexc <> 0) THEN
@@ -185,12 +191,15 @@ FUNCTION InventoryTag__m_viewSummary_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to View Summary")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(InventoryTag__uget_logUtil((this)), jgetf_EXCEPTION(InventoryTag__uget_commonStrings((this))), (this), jr_str("viewSummary()"), (l_e))
                 IF (jexc <> 0) THEN
                     InventoryTag__m_viewSummary_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                InventoryTag__m_viewSummary_0 = 0
+                EXIT FUNCTION
             END IF
             DO
                 jdis = jm_print_1__hS(jm_getOut_0(InventoryTag__uget_pageContext((this))), jr_concat((l_error), jr_str("<br>")))
@@ -206,12 +215,15 @@ FUNCTION InventoryTag__m_viewSummary_0&& (this AS _INTEGER64)
             IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
                 l_e2 = jexc
                 jexc = 0
-                IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_LICENSINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_LICENSINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_put_4__hSOSU(InventoryTag__uget_logUtil((this)), jr_str("Exception in Exception Handling"), (this), jr_str("viewSummary())"), (l_e))
                     IF (jexc <> 0) THEN
                         InventoryTag__m_viewSummary_0 = 0
                         EXIT FUNCTION
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    InventoryTag__m_viewSummary_0 = 0
+                    EXIT FUNCTION
                 END IF
             END IF
             IF (jexc <> 0) THEN
@@ -229,8 +241,8 @@ END FUNCTION
 FUNCTION InventoryTag__m_doStartTag_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
         DO
-            IF (jm_getCommand_0((this)) <> 0) THEN
-                IF (jm_compareTo_1__hS(jm_getCommand_0((this)), GLOBALS2__sget_SEARCH) = 0) THEN
+            IF ((jm_getCommand_0((this)) <> 0) _ANDALSO (jexc = 0)) THEN
+                IF ((jm_compareTo_1__hS(jm_getCommand_0((this)), GLOBALS2__sget_SEARCH) = 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_setName_1__hS((this), jr_str("Basic Search Inventory View"))
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -245,7 +257,9 @@ FUNCTION InventoryTag__m_doStartTag_0&& (this AS _INTEGER64)
                     END IF
                     InventoryTag__m_doStartTag_0 = InventoryTag__uget_EVAL_BODY_INCLUDE((this))
                     EXIT FUNCTION
-                ELSEIF (jm_compareTo_1__hS(jm_getCommand_0((this)), GLOBALS2__sget_VIEWSUMMARY) = 0) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jm_compareTo_1__hS(jm_getCommand_0((this)), GLOBALS2__sget_VIEWSUMMARY) = 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_setName_1__hS((this), jr_str("Basic Inventory View"))
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -260,7 +274,9 @@ FUNCTION InventoryTag__m_doStartTag_0&& (this AS _INTEGER64)
                     END IF
                     InventoryTag__m_doStartTag_0 = InventoryTag__uget_EVAL_BODY_INCLUDE((this))
                     EXIT FUNCTION
-                ELSEIF (jm_compareTo_1__hU(jm_getCommand_0((this)), GLOBALS2__sget_VIEW) = 0) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jm_compareTo_1__hS(jm_getCommand_0((this)), GLOBALS2__sget_VIEW) = 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_setName_1__hS((this), jr_str("Basic Inventory View"))
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -270,13 +286,20 @@ FUNCTION InventoryTag__m_doStartTag_0&& (this AS _INTEGER64)
                         EXIT DO
                     END IF
                     InventoryTag__m_doStartTag_0 = StoreValidationTransformTag__m_doStartTag_0((this))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
                     EXIT FUNCTION
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 ELSE
-                    jdis = jthrow(Exception__new_1(jr_concat(jr_str("No Such View Command: "), jr_strOf(jm_getCommand_0((this))))))
+                    jdis = jthrow(Exception__new_1(jr_concat(jr_str("No Such View Command: "), jm_getCommand_0((this)))))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             jdis = jthrow(Exception__new_1(jr_str("Command Null")))
             IF (jexc <> 0) THEN

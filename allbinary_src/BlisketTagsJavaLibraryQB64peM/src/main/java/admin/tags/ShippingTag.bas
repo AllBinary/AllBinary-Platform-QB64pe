@@ -112,12 +112,15 @@ FUNCTION ShippingTag__m_setShippingType_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to view Shipping Type")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(ShippingTag__uget_logUtil((this)), jgetf_EXCEPTION(ShippingTag__uget_commonStrings((this))), (this), jr_str("setShippingType()"), (l_e))
                 IF (jexc <> 0) THEN
                     ShippingTag__m_setShippingType_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                ShippingTag__m_setShippingType_0 = 0
+                EXIT FUNCTION
             END IF
             ShippingTag__m_setShippingType_0 = l_error
             EXIT FUNCTION
@@ -141,11 +144,13 @@ FUNCTION ShippingTag__m_doStartTag_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_compareTo_1__hS(ShippingTag__uget_command((this)), GLOBALS2__sget_SETSHIPPINGTYPE) = 0) THEN
+                IF ((jm_compareTo_1__hS(ShippingTag__uget_command((this)), GLOBALS2__sget_SETSHIPPINGTYPE) = 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_setShippingType_0((this))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
             END IF
             ShippingTag__m_doStartTag_0 = ShippingTag__uget_SKIP_BODY((this))

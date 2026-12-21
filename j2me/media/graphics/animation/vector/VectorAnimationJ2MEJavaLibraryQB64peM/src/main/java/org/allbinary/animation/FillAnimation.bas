@@ -55,8 +55,11 @@ FUNCTION FillAnimation__m_setBasicColorP_1__pO__xBasicColor&& (this AS _INTEGER6
     DIM l_changed AS _INTEGER64
     l_basicColor = p_basicColor
         l_changed = 0
-        IF ((jm_getBasicColorP_0((this)) = 0) _ORELSE (jm_intValue_0(jm_getBasicColorP_0((this))) <> jm_intValue_0((l_basicColor)))) THEN
+        IF (((jm_getBasicColorP_0((this)) = 0) _ORELSE (jm_intValue_0(jm_getBasicColorP_0((this))) <> jm_intValue_0((l_basicColor)))) _ANDALSO (jexc = 0)) THEN
             l_changed = 1
+        ELSEIF (jexc <> 0) THEN
+            FillAnimation__m_setBasicColorP_1__pO__xBasicColor = 0
+            EXIT FUNCTION
         END IF
         jdis = IndexedAnimation__m_setBasicColorP_1__hO__xBasicColor((this), (l_basicColor))
         IF (jexc <> 0) THEN
@@ -78,8 +81,11 @@ FUNCTION FillAnimation__m_changeBasicColor_1__pO__xBasicColor&& (this AS _INTEGE
     DIM l_changed AS _INTEGER64
     l_basicColor = p_basicColor
         l_changed = 0
-        IF ((jm_getChangeBasicColor_0((this)) = 0) _ORELSE (jm_intValue_0(jm_getChangeBasicColor_0((this))) <> jm_intValue_0((l_basicColor)))) THEN
+        IF (((jm_getChangeBasicColor_0((this)) = 0) _ORELSE (jm_intValue_0(jm_getChangeBasicColor_0((this))) <> jm_intValue_0((l_basicColor)))) _ANDALSO (jexc = 0)) THEN
             l_changed = 1
+        ELSEIF (jexc <> 0) THEN
+            FillAnimation__m_changeBasicColor_1__pO__xBasicColor = 0
+            EXIT FUNCTION
         END IF
         jdis = IndexedAnimation__m_changeBasicColor_1__hO__xBasicColor((this), (l_basicColor))
         IF (jexc <> 0) THEN

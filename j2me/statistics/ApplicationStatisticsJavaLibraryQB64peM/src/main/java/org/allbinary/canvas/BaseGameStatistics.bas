@@ -154,6 +154,10 @@ FUNCTION BaseGameStatistics__m_getRefreshRate_0&& (this AS _INTEGER64)
         END IF
         IF (l_elapsed > 1) THEN
             l_time = jr_i16((jldiv(BaseGameStatistics__uget_totalRefreshes((this)), (jlshr((l_elapsed), BaseGameStatistics__uget_DEFAULT_SCALE_FACTOR((this)))))))
+            IF (jexc <> 0) THEN
+                BaseGameStatistics__m_getRefreshRate_0 = 0
+                EXIT FUNCTION
+            END IF
             BaseGameStatistics__m_getRefreshRate_0 = l_time
             EXIT FUNCTION
         ELSE
@@ -181,8 +185,12 @@ FUNCTION BaseGameStatistics__m_to2DCharArray_0&& (this AS _INTEGER64)
             EXIT FUNCTION
         END IF
         l_totalTime = (jlshr((l_totalTime), BaseGameStatistics__uget_DEFAULT_SCALE_FACTOR((this))))
-        IF ((l_totalTime > 0) _ANDALSO (jm_isTime_1__hL(BaseGameStatistics__uget_updateDelayHelper((this)), jgetf_startTime(BaseGameStatistics__uget_gameTickTimeDelayHelper((this)))) <> 0)) THEN
+        IF (((l_totalTime > 0) _ANDALSO (jm_isTime_1__hL(BaseGameStatistics__uget_updateDelayHelper((this)), jgetf_startTime(BaseGameStatistics__uget_gameTickTimeDelayHelper((this)))) <> 0)) _ANDALSO (jexc = 0)) THEN
             l_framesPerSec = ji((jldiv(BaseGameStatistics__uget_totalFrames((this)), (l_totalTime))))
+            IF (jexc <> 0) THEN
+                BaseGameStatistics__m_to2DCharArray_0 = 0
+                EXIT FUNCTION
+            END IF
             IF (l_framesPerSec < 10) THEN
                 jdis = jr_aset(jr_aget(BaseGameStatistics__uget_CHAR_ARRAY((this)), 1), 0, BaseGameStatistics__uget_SPACE_CHAR((this)))
                 IF (jexc <> 0) THEN
@@ -220,6 +228,10 @@ FUNCTION BaseGameStatistics__m_to2DCharArray_0&& (this AS _INTEGER64)
                 END IF
             END IF
             l_refreshesPerSec = ji((jldiv(BaseGameStatistics__uget_totalRefreshes((this)), (l_totalTime))))
+            IF (jexc <> 0) THEN
+                BaseGameStatistics__m_to2DCharArray_0 = 0
+                EXIT FUNCTION
+            END IF
             IF (l_refreshesPerSec < 10) THEN
                 jdis = jr_aset(jr_aget(BaseGameStatistics__uget_CHAR_ARRAY((this)), 3), 0, BaseGameStatistics__uget_X_CHAR((this)))
                 IF (jexc <> 0) THEN
@@ -256,6 +268,9 @@ FUNCTION BaseGameStatistics__m_to2DCharArray_0&& (this AS _INTEGER64)
                     EXIT FUNCTION
                 END IF
             END IF
+        ELSEIF (jexc <> 0) THEN
+            BaseGameStatistics__m_to2DCharArray_0 = 0
+            EXIT FUNCTION
         END IF
         BaseGameStatistics__m_to2DCharArray_0 = BaseGameStatistics__uget_CHAR_ARRAY((this))
         EXIT FUNCTION

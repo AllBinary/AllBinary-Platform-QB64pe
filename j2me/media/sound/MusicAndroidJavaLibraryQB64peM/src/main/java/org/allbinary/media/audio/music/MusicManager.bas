@@ -157,15 +157,22 @@ FUNCTION MusicManager__m_nextSong_3__pOII__xSound_int_int&& (this AS _INTEGER64,
 END FUNCTION
 FUNCTION MusicManager__m_reset_0&& (this AS _INTEGER64)
         jdis = jsetf_delay(MusicManager__uget_timeDelayHelper((this)), 0)
+        IF (jexc <> 0) THEN
+            MusicManager__m_reset_0 = 0
+            EXIT FUNCTION
+        END IF
     MusicManager__m_reset_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MusicManager__m_process_0&& (this AS _INTEGER64)
-        IF (jm_size_0(MusicManager__uget_songList((this))) = 0) THEN
+        IF ((jm_size_0(MusicManager__uget_songList((this))) = 0) _ANDALSO (jexc = 0)) THEN
+            MusicManager__m_process_0 = 0
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
             MusicManager__m_process_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isTime_1__hL(MusicManager__uget_timeDelayHelper((this)), jgetf_startTime(MusicManager__uget_gameTickTimeDelayHelper((this)))) <> 0) THEN
+        IF ((jm_isTime_1__hL(MusicManager__uget_timeDelayHelper((this)), jgetf_startTime(MusicManager__uget_gameTickTimeDelayHelper((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_startNewSong_0((this))
             IF (jexc <> 0) THEN
                 MusicManager__m_process_0 = 0
@@ -173,9 +180,15 @@ FUNCTION MusicManager__m_process_0&& (this AS _INTEGER64)
             END IF
             MusicManager__m_process_0 = 0
             EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            MusicManager__m_process_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jm_isTime_1__hL(MusicManager__uget_timeDelayHelper2((this)), jgetf_startTime(MusicManager__uget_gameTickTimeDelayHelper((this)))) <> 0) THEN
-            IF (jm_isServiceRunning_1__hS(MusicManager__uget_androidServicesUtil((this)), jm_getName_0(MusicManager__uget_musicServiceClass((this)))) <> 0) THEN
+        IF ((jm_isTime_1__hL(MusicManager__uget_timeDelayHelper2((this)), jgetf_startTime(MusicManager__uget_gameTickTimeDelayHelper((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
+            IF ((jm_isServiceRunning_1__hS(MusicManager__uget_androidServicesUtil((this)), jm_getName_0(MusicManager__uget_musicServiceClass((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
+            ELSEIF (jexc <> 0) THEN
+                MusicManager__m_process_0 = 0
+                EXIT FUNCTION
             ELSE
                 jdis = jm_startNewSong_0((this))
                 IF (jexc <> 0) THEN
@@ -183,21 +196,24 @@ FUNCTION MusicManager__m_process_0&& (this AS _INTEGER64)
                     EXIT FUNCTION
                 END IF
             END IF
+        ELSEIF (jexc <> 0) THEN
+            MusicManager__m_process_0 = 0
+            EXIT FUNCTION
         END IF
     MusicManager__m_process_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MusicManager__m_show_0&& (this AS _INTEGER64)
     DIM l_index AS _INTEGER64
-    DIM jfirst_N72810 AS _INTEGER64
+    DIM jfirst_N72824 AS _INTEGER64
     DIM l_sound AS _INTEGER64
     DIM l_duration AS _INTEGER64
         
             l_index = jm_size_0(MusicManager__uget_songList((this)))
-            jfirst_N72810 = -1
+            jfirst_N72824 = -1
             DO
-                jfirst_N72810 = 0
-                IF (NOT (jr_predec(l_index) >= 0)) THEN
+                jfirst_N72824 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (jr_predec(l_index) >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_sound = jm_get_1__hI(MusicManager__uget_songList((this)), (l_index))
@@ -229,11 +245,13 @@ FUNCTION MusicManager__m_startNewSong_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (MusicManager__uget_nextSongSound((this)) = NoSound__s_getInstance_0) THEN
+            IF ((MusicManager__uget_nextSongSound((this)) = NoSound__s_getInstance_0) _ANDALSO (jexc = 0)) THEN
                 jdis = MusicManager__uset_currentSongSound((this), jm_getRandom_1__hO(MusicManager__uget_basicArrayListUtil((this)), MusicManager__uget_songList((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 jdis = MusicManager__uset_currentSongSound((this), MusicManager__uget_nextSongSound((this)))
                 jdis = MusicManager__uset_nextSongSound((this), NoSound__s_getInstance_0)
@@ -250,6 +268,9 @@ FUNCTION MusicManager__m_startNewSong_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             jdis = jsetf_delay(MusicManager__uget_timeDelayHelper((this)), ji((l_duration)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             jdis = jm_putExtra_2__hSI(MusicManager__uget_currentIntent((this)), jgetf_SONG_EXTRA(MusicManager__uget_musicStrings((this))), jm_intValue_0(jm_getResourceId_1__hS(MusicManager__uget_resourceUtil((this)), jm_getResource_0(MusicManager__uget_currentSongSound((this))))))
             IF (jexc <> 0) THEN
                 EXIT DO
@@ -344,7 +365,7 @@ FUNCTION MusicManager__s_resume_2__pOO&& (p_activity AS _INTEGER64, p_musicServi
     jdis = MusicManager__clinit
     l_activity = p_activity
     l_musicServiceClass = p_musicServiceClass
-        IF (jm_isServiceRunning_1__hS(AndroidServicesUtil__s_getInstance_0, jm_getName_0((l_musicServiceClass))) <> 0) THEN
+        IF ((jm_isServiceRunning_1__hS(AndroidServicesUtil__s_getInstance_0, jm_getName_0((l_musicServiceClass))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_commonStateStrings = CommonStateStrings__s_getInstance_0
             IF (jexc <> 0) THEN
                 MusicManager__s_resume_2__pOO = 0
@@ -365,6 +386,9 @@ FUNCTION MusicManager__s_resume_2__pOO&& (p_activity AS _INTEGER64, p_musicServi
                 MusicManager__s_resume_2__pOO = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            MusicManager__s_resume_2__pOO = 0
+            EXIT FUNCTION
         END IF
     MusicManager__s_resume_2__pOO = 0
     EXIT FUNCTION

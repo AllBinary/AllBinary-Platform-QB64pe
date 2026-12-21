@@ -85,6 +85,10 @@ FUNCTION StoreThemeCategoryView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGE
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_themeValidationArray))
+        IF (jexc <> 0) THEN
+            StoreThemeCategoryView__m_toXmlNode_1__pO__xDocument = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = 0
             jfirst_N69871 = -1
@@ -100,7 +104,7 @@ FUNCTION StoreThemeCategoryView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGE
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO__xDocument((l_themeValidation), (l_document)))
+            jdis = jm_appendChild_1__hU__xNode((l_node), jm_toXmlNode_1__hO__xDocument((l_themeValidation), (l_document)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

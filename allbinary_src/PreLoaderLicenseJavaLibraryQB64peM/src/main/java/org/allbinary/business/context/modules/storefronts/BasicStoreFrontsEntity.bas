@@ -95,12 +95,15 @@ FUNCTION BasicStoreFrontsEntity__m_getStoreFrontInterface_1__pS&& (this AS _INTE
             EXIT FUNCTION
         END IF
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(BasicStoreFrontsEntity__uget_logUtil((this)), jr_concat(jr_str("StoreFront: "), jm_toString_0((l_storeHashMap))), (this), jr_str("getStore()"))
             IF (jexc <> 0) THEN
                 BasicStoreFrontsEntity__m_getStoreFrontInterface_1__pS = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            BasicStoreFrontsEntity__m_getStoreFrontInterface_1__pS = 0
+            EXIT FUNCTION
         END IF
         BasicStoreFrontsEntity__m_getStoreFrontInterface_1__pS = BasicStoreFront__new_1((l_storeHashMap))
         EXIT FUNCTION

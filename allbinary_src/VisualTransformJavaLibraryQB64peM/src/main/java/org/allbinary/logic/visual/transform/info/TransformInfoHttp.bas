@@ -54,12 +54,15 @@ FUNCTION TransformInfoHttp__init_3&& (this AS _INTEGER64, p_propertiesHashMap AS
             TransformInfoHttp__init_3 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(TransformInfoHttp__uget_logUtil((this)), jr_concat(jr_str("Properties HashMap: "), jm_toString_0((l_propertiesHashMap))), (this), jr_str("Constructor(HashMap, PageContext, boolean)"))
             IF (jexc <> 0) THEN
                 TransformInfoHttp__init_3 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            TransformInfoHttp__init_3 = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_override_1__hO__xHashMap((this), (l_propertiesHashMap))
         IF (jexc <> 0) THEN
@@ -99,14 +102,17 @@ FUNCTION TransformInfoHttp__init_b_3&& (this AS _INTEGER64, p_request AS _INTEGE
             TransformInfoHttp__init_b_3 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(TransformInfoHttp__uget_logUtil((this)), jr_concat(jr_str("Properties HashMap: "), jm_toString_0((l_propertiesHashMap))), (this), jr_str("Constructor(HttpServletRequest, HashMap, PageContext)"))
             IF (jexc <> 0) THEN
                 TransformInfoHttp__init_b_3 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            TransformInfoHttp__init_b_3 = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_set_1__hU((this), jm_toHashMap_0(RequestParams__new_1((l_request))))
+        jdis = jm_set_1__hU__xHashMap((this), jm_toHashMap_0(RequestParams__new_1((l_request))))
         IF (jexc <> 0) THEN
             TransformInfoHttp__init_b_3 = 0
             EXIT FUNCTION
@@ -149,12 +155,15 @@ FUNCTION TransformInfoHttp__init_c_3&& (this AS _INTEGER64, p_databaseHashMap AS
             TransformInfoHttp__init_c_3 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(TransformInfoHttp__uget_logUtil((this)), jr_concat(jr_str("Properties HashMap: "), jm_toString_0((l_propertiesHashMap))), (this), jr_str("Constructor(HashMap, HashMap, PageContext)"))
             IF (jexc <> 0) THEN
                 TransformInfoHttp__init_c_3 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            TransformInfoHttp__init_c_3 = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_set_1__hO__xHashMap((this), (l_databaseHashMap))
         IF (jexc <> 0) THEN
@@ -192,12 +201,15 @@ FUNCTION TransformInfoHttp__init_2&& (this AS _INTEGER64, p_propertiesHashMap AS
             TransformInfoHttp__init_2 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(TransformInfoHttp__uget_logUtil((this)), jr_concat(jr_str("Properties HashMap: "), jm_toString_0((l_propertiesHashMap))), (this), jr_str("Constructor(HashMap, PageContext)"))
             IF (jexc <> 0) THEN
                 TransformInfoHttp__init_2 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            TransformInfoHttp__init_2 = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_set_1__hO__xHashMap((this), (l_propertiesHashMap))
         IF (jexc <> 0) THEN
@@ -254,12 +266,15 @@ FUNCTION TransformInfoHttp__m_set_1__pO__xHashMap&& (this AS _INTEGER64, p_hashM
     DIM l_stringValidationUtil AS _INTEGER64
     DIM l_objectConfigString AS _INTEGER64
     l_hashMap = p_hashMap
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(TransformInfoHttp__uget_logUtil((this)), jr_concat(jr_str("Properties HashMap: "), jm_toString_0((l_hashMap))), (this), jr_str("set()"))
             IF (jexc <> 0) THEN
                 TransformInfoHttp__m_set_1__pO__xHashMap = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            TransformInfoHttp__m_set_1__pO__xHashMap = 0
+            EXIT FUNCTION
         END IF
         l_transformInfoData = TransformInfoData__s_getInstance_0
         IF (jexc <> 0) THEN
@@ -296,12 +311,15 @@ FUNCTION TransformInfoHttp__m_set_1__pO__xHashMap&& (this AS _INTEGER64, p_hashM
             TransformInfoHttp__m_set_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isValidRequired_3__hSII((l_stringValidationUtil), (l_objectConfigString), 10, AbSqlData__sget_MAXBLOB) <> 0) THEN
+        IF ((jm_isValidRequired_3__hSII((l_stringValidationUtil), (l_objectConfigString), 10, AbSqlData__sget_MAXBLOB) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setObjectConfig_1__hS((this), (l_objectConfigString))
             IF (jexc <> 0) THEN
                 TransformInfoHttp__m_set_1__pO__xHashMap = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            TransformInfoHttp__m_set_1__pO__xHashMap = 0
+            EXIT FUNCTION
         ELSE
             jdis = jm_setObjectConfig_1__hS((this), jm_toString_0(TransformInfoObjectConfig__new_1((this))))
             IF (jexc <> 0) THEN
@@ -309,12 +327,15 @@ FUNCTION TransformInfoHttp__m_set_1__pO__xHashMap&& (this AS _INTEGER64, p_hashM
                 EXIT FUNCTION
             END IF
         END IF
-        IF (jnot(jm_isEmpty_1__hO__xString((l_stringValidationUtil), jm_get_1__hS((l_hashMap), jgetf_OBJECTCONFIGFILENAME((l_transformInfoData))))) <> 0) THEN
+        IF ((jnot(jm_isEmpty_1__hO__xString((l_stringValidationUtil), jm_get_1__hS((l_hashMap), jgetf_OBJECTCONFIGFILENAME((l_transformInfoData))))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setObjectConfigFile_1__hO__xString((this), jm_get_1__hS((l_hashMap), jgetf_OBJECTCONFIGFILENAME((l_transformInfoData))))
             IF (jexc <> 0) THEN
                 TransformInfoHttp__m_set_1__pO__xHashMap = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            TransformInfoHttp__m_set_1__pO__xHashMap = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_setTemplateFile_1__hO__xString((this), jm_get_1__hS((l_hashMap), jgetf_TEMPLATEFILENAME((l_transformInfoData))))
         IF (jexc <> 0) THEN
@@ -336,12 +357,15 @@ FUNCTION TransformInfoHttp__m_set_1__pO__xHashMap&& (this AS _INTEGER64, p_hashM
             TransformInfoHttp__m_set_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORY(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_putF_3__hUOS(TransformInfoHttp__uget_logUtil((this)), jm_log_0((this)), (this), jr_str("set()"))
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORY(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
+            jdis = jm_putF_3__hSOS(TransformInfoHttp__uget_logUtil((this)), jm_log_0((this)), (this), jr_str("set()"))
             IF (jexc <> 0) THEN
                 TransformInfoHttp__m_set_1__pO__xHashMap = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            TransformInfoHttp__m_set_1__pO__xHashMap = 0
+            EXIT FUNCTION
         END IF
     TransformInfoHttp__m_set_1__pO__xHashMap = 0
     EXIT FUNCTION

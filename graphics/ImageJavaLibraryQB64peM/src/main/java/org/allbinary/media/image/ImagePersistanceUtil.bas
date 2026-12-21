@@ -79,7 +79,7 @@ FUNCTION ImagePersistanceUtil__m_saveWithBatik_2__pOO__xAbFile_BufferedImage&& (
     DIM l_bufferedImage AS _INTEGER64
     DIM l_batikPNGImageWriter AS _INTEGER64
     DIM l_fileOutputStream AS _INTEGER64
-    DIM jsave_N69347 AS _INTEGER64
+    DIM jsave_N69361 AS _INTEGER64
     l_file = p_file
     l_bufferedImage = p_bufferedImage
         l_batikPNGImageWriter = PNGImageWriter__new_0
@@ -99,7 +99,7 @@ FUNCTION ImagePersistanceUtil__m_saveWithBatik_2__pOO__xAbFile_BufferedImage&& (
             END IF
             EXIT DO
         LOOP
-            jsave_N69347 = jexc
+            jsave_N69361 = jexc
             jexc = 0
             jdis = jm_flush_0((l_fileOutputStream))
             IF (jexc <> 0) THEN
@@ -112,7 +112,7 @@ FUNCTION ImagePersistanceUtil__m_saveWithBatik_2__pOO__xAbFile_BufferedImage&& (
                 EXIT FUNCTION
             END IF
             IF (jexc = 0) THEN
-                jexc = jsave_N69347
+                jexc = jsave_N69361
             END IF
         IF (jexc <> 0) THEN
             ImagePersistanceUtil__m_saveWithBatik_2__pOO__xAbFile_BufferedImage = 0
@@ -145,9 +145,11 @@ FUNCTION ImagePersistanceUtil__m_saveWithImageIO_2__pOO__xFile_BufferedImage&& (
     DIM l_writer AS _INTEGER64
     DIM l_ios AS _INTEGER64
     DIM l_iter AS _INTEGER64
+    DIM jreturning AS _INTEGER64
     DIM l_iwp AS _INTEGER64
     DIM l_e AS _INTEGER64
-    DIM jsave_N69812 AS _INTEGER64
+    DIM jsaver_N69826 AS _INTEGER64
+    DIM jsave_N69826 AS _INTEGER64
     DIM l_e2 AS _INTEGER64
     l_file = p_file
     l_bufferedImage = p_bufferedImage
@@ -158,19 +160,22 @@ FUNCTION ImagePersistanceUtil__m_saveWithImageIO_2__pOO__xFile_BufferedImage&& (
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jnot(jm_hasNext_0((l_iter))) <> 0) THEN
+            IF ((jnot(jm_hasNext_0((l_iter))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(ImagePersistanceUtil__uget_logUtil((this)), jr_str("Unable to save image to jpeg file type."), (this), jgetf_SAVE(ImagePersistanceUtil__uget_commonStrings((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
                 ImagePersistanceUtil__m_saveWithImageIO_2__pOO__xFile_BufferedImage = 0
-                EXIT FUNCTION
+                jreturning = -1
+                EXIT DO
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            l_writer = jm_next_0((l_iter))
+            jdis = jasg(l_writer, jm_next_0((l_iter)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_ios = ImageIO__s_createImageOutputStream_1__hO__xFile((l_file))
+            jdis = jasg(l_ios, ImageIO__s_createImageOutputStream_1__hO__xFile((l_file)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -200,16 +205,20 @@ FUNCTION ImagePersistanceUtil__m_saveWithImageIO_2__pOO__xFile_BufferedImage&& (
             END IF
             EXIT DO
         LOOP
+        DO
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
             jdis = jm_put_4__hSOSU(ImagePersistanceUtil__uget_logUtil((this)), jgetf_EXCEPTION(ImagePersistanceUtil__uget_commonStrings((this))), (this), jgetf_SAVE(ImagePersistanceUtil__uget_commonStrings((this))), (l_e))
             IF (jexc <> 0) THEN
-                ImagePersistanceUtil__m_saveWithImageIO_2__pOO__xFile_BufferedImage = 0
-                EXIT FUNCTION
+                EXIT DO
             END IF
         END IF
-            jsave_N69812 = jexc
+            EXIT DO
+        LOOP
+            jsaver_N69826 = jreturning
+            jreturning = 0
+            jsave_N69826 = jexc
             jexc = 0
             DO
                 IF (l_ios <> 0) THEN
@@ -264,8 +273,12 @@ FUNCTION ImagePersistanceUtil__m_saveWithImageIO_2__pOO__xFile_BufferedImage&& (
                 EXIT FUNCTION
             END IF
             IF (jexc = 0) THEN
-                jexc = jsave_N69812
+                jexc = jsave_N69826
+                jreturning = jsaver_N69826
             END IF
+        IF ((jreturning <> 0) _ANDALSO (jexc = 0)) THEN
+            EXIT FUNCTION
+        END IF
         IF (jexc <> 0) THEN
             ImagePersistanceUtil__m_saveWithImageIO_2__pOO__xFile_BufferedImage = 0
             EXIT FUNCTION

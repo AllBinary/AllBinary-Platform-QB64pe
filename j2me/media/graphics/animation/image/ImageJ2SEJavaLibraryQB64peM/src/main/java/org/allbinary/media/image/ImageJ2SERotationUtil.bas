@@ -209,6 +209,10 @@ FUNCTION ImageJ2SERotationUtil__m_getRotatedImages_3__pOII__xImage_int_int&& (th
         END IF
         l_arc = jd((jf(jd((jf((ImageJ2SERotationUtil__uget_TWO_PIE((this)))) * jf(jl2d((l_totalAngle)))))) / jf(jd(360.0#))))
         l_size = jr_alen((l_bufferedImageArray))
+        IF (jexc <> 0) THEN
+            ImageJ2SERotationUtil__m_getRotatedImages_3__pOII__xImage_int_int = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = 0
             jfirst_N72973 = -1
@@ -221,6 +225,9 @@ FUNCTION ImageJ2SERotationUtil__m_getRotatedImages_3__pOII__xImage_int_int&& (th
                     EXIT DO
                 END IF
             l_radians = jd((jf((jd((jf((l_arc)) / jf(jl2d((l_size))))))) * jf(jl2d((l_index)))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             jdis = jr_aset((l_bufferedImageArray), (l_index), jm_getRotatedImageRadians_2__hOD__xImage_double((this), (l_bufferedImage), (l_radians)))
             IF (jexc <> 0) THEN
                 EXIT DO
@@ -252,12 +259,23 @@ FUNCTION ImageJ2SERotationUtil__m_createSpriteImage_1__pA__xBufferedImageA&& (th
         l_columns = 9
         l_rows = 0
         l_size = jr_alen((l_bufferedImageArray))
+        IF (jexc <> 0) THEN
+            ImageJ2SERotationUtil__m_createSpriteImage_1__pA__xBufferedImageA = 0
+            EXIT FUNCTION
+        END IF
         IF (l_size < l_columns) THEN
             l_columns = l_size
         END IF
         l_rows = (jidiv((l_size), (l_columns)))
-        IF (jirem((l_size), (l_columns)) <> 0) THEN
+        IF (jexc <> 0) THEN
+            ImageJ2SERotationUtil__m_createSpriteImage_1__pA__xBufferedImageA = 0
+            EXIT FUNCTION
+        END IF
+        IF ((jirem((l_size), (l_columns)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_rows = ji((l_rows + 1))
+        ELSEIF (jexc <> 0) THEN
+            ImageJ2SERotationUtil__m_createSpriteImage_1__pA__xBufferedImageA = 0
+            EXIT FUNCTION
         END IF
         l_firstBufferedImage = jr_aget((l_bufferedImageArray), 0)
         IF (jexc <> 0) THEN

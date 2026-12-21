@@ -102,7 +102,7 @@ FUNCTION AbSqlBean__m_getField_3__pSSS&& (this AS _INTEGER64, p_key AS _INTEGER6
             AbSqlBean__m_getField_3__pSSS = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_append_1__hU((l_stringBuffer), jm_getTableName_0((this)))
+        jdis = jm_append_1__hS((l_stringBuffer), jm_getTableName_0((this)))
         IF (jexc <> 0) THEN
             AbSqlBean__m_getField_3__pSSS = 0
             EXIT FUNCTION
@@ -139,16 +139,19 @@ FUNCTION AbSqlBean__m_getField_3__pSSS&& (this AS _INTEGER64, p_key AS _INTEGER6
         END IF
         DO
             l_field = jgetf_EMPTY_STRING(AbSqlBean__uget_stringUtil((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             l_rset = AbSqlBean__u_executeSQLStatement_1__hS((this), (l_sqlStatement))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            DO WHILE (jm_next_0((l_rset)) <> 0)
-                l_field = jm_getString_1__hS((l_rset), (l_requestedField))
+            DO WHILE ((jm_next_0((l_rset)) <> 0) _ANDALSO (jexc = 0))
+                jdis = jasg(l_field, jm_getString_1__hS((l_rset), (l_requestedField)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_delete_2__hII((l_stringBuffer), 0, jm_length_0((l_stringBuffer)))
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -173,6 +176,8 @@ FUNCTION AbSqlBean__m_getField_3__pSSS&& (this AS _INTEGER64, p_key AS _INTEGER6
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 AbSqlBean__m_getField_3__pSSS = l_field
                 EXIT FUNCTION
@@ -187,14 +192,17 @@ FUNCTION AbSqlBean__m_getField_3__pSSS&& (this AS _INTEGER64, p_key AS _INTEGER6
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-                jdis = jm_put_4__hSOSU(AbSqlBean__uget_logUtil((this)), jr_concat(jr_strOf(AbSqlBean__uget_FAILED_SQL_STATEMENT((this))), (l_sqlStatement)), (this), AbSqlBean__uget_METHOD_GET_FIELD((this)), (l_e))
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_put_4__hSOSU(AbSqlBean__uget_logUtil((this)), jr_concat(AbSqlBean__uget_FAILED_SQL_STATEMENT((this)), (l_sqlStatement)), (this), AbSqlBean__uget_METHOD_GET_FIELD((this)), (l_e))
                 IF (jexc <> 0) THEN
                     AbSqlBean__m_getField_3__pSSS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                AbSqlBean__m_getField_3__pSSS = 0
+                EXIT FUNCTION
             END IF
-            AbSqlBean__m_getField_3__pSSS = jr_concat(jr_strOf(AbSqlBean__uget_FAILED_SQL_STATEMENT((this))), (l_sqlStatement))
+            AbSqlBean__m_getField_3__pSSS = jr_concat(AbSqlBean__uget_FAILED_SQL_STATEMENT((this)), (l_sqlStatement))
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
@@ -241,7 +249,7 @@ FUNCTION AbSqlBean__m_getField_2__pOS__xHashMap_String&& (this AS _INTEGER64, p_
             AbSqlBean__m_getField_2__pOS__xHashMap_String = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_append_1__hU((l_stringBuffer), jm_getTableName_0((this)))
+        jdis = jm_append_1__hS((l_stringBuffer), jm_getTableName_0((this)))
         IF (jexc <> 0) THEN
             AbSqlBean__m_getField_2__pOS__xHashMap_String = 0
             EXIT FUNCTION
@@ -253,6 +261,9 @@ FUNCTION AbSqlBean__m_getField_2__pOS__xHashMap_String&& (this AS _INTEGER64, p_
         END IF
         DO
             l_field = jgetf_EMPTY_STRING(AbSqlBean__uget_stringUtil((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             l_set = jm_keySet_0((l_keysAndValues))
             IF (jexc <> 0) THEN
                 EXIT DO
@@ -262,6 +273,9 @@ FUNCTION AbSqlBean__m_getField_2__pOS__xHashMap_String&& (this AS _INTEGER64, p_
                 EXIT DO
             END IF
             l_size = jr_alen((l_keyArray))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             l_key = 0
             l_value = 0
             
@@ -275,11 +289,11 @@ FUNCTION AbSqlBean__m_getField_2__pOS__xHashMap_String&& (this AS _INTEGER64, p_
                     IF (NOT (l_i < l_size)) THEN
                         EXIT DO
                     END IF
-                l_key = jr_aget((l_keyArray), (l_i))
+                jdis = jasg(l_key, jr_aget((l_keyArray), (l_i)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_value = jr_newString1(jm_get_1__hS((l_keysAndValues), (l_key)))
+                jdis = jasg(l_value, jr_newString1(jm_get_1__hS((l_keysAndValues), (l_key))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -317,12 +331,12 @@ FUNCTION AbSqlBean__m_getField_2__pOS__xHashMap_String&& (this AS _INTEGER64, p_
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            DO WHILE (jm_next_0((l_rset)) <> 0)
-                l_field = jm_getString_1__hS((l_rset), (l_requestedField))
+            DO WHILE ((jm_next_0((l_rset)) <> 0) _ANDALSO (jexc = 0))
+                jdis = jasg(l_field, jm_getString_1__hS((l_rset), (l_requestedField)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_delete_2__hII((l_stringBuffer), 0, jm_length_0((l_stringBuffer)))
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -347,6 +361,8 @@ FUNCTION AbSqlBean__m_getField_2__pOS__xHashMap_String&& (this AS _INTEGER64, p_
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 AbSqlBean__m_getField_2__pOS__xHashMap_String = l_field
                 EXIT FUNCTION
@@ -366,14 +382,17 @@ FUNCTION AbSqlBean__m_getField_2__pOS__xHashMap_String&& (this AS _INTEGER64, p_
                 AbSqlBean__m_getField_2__pOS__xHashMap_String = 0
                 EXIT FUNCTION
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-                jdis = jm_put_4__hSOSU(AbSqlBean__uget_logUtil((this)), jr_concat(jr_strOf(AbSqlBean__uget_FAILED_SQL_STATEMENT((this))), (l_sqlStatement)), (this), AbSqlBean__uget_METHOD_GET_FIELD((this)), (l_e))
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_put_4__hSOSU(AbSqlBean__uget_logUtil((this)), jr_concat(AbSqlBean__uget_FAILED_SQL_STATEMENT((this)), (l_sqlStatement)), (this), AbSqlBean__uget_METHOD_GET_FIELD((this)), (l_e))
                 IF (jexc <> 0) THEN
                     AbSqlBean__m_getField_2__pOS__xHashMap_String = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                AbSqlBean__m_getField_2__pOS__xHashMap_String = 0
+                EXIT FUNCTION
             END IF
-            AbSqlBean__m_getField_2__pOS__xHashMap_String = jr_concat(jr_strOf(AbSqlBean__uget_FAILED_SQL_STATEMENT((this))), (l_sqlStatement))
+            AbSqlBean__m_getField_2__pOS__xHashMap_String = jr_concat(AbSqlBean__uget_FAILED_SQL_STATEMENT((this)), (l_sqlStatement))
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
@@ -419,6 +438,9 @@ FUNCTION AbSqlBean__m_isSubsetOfEntry_3__pSSO__xString_String_HashMap&& (this AS
                 EXIT DO
             END IF
             l_size = jr_alen((l_keyArray))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             jdis = jm_append_1__hS((l_stringBuffer), jgetf_SPACE(AbSqlBean__uget_commonSeps((this))))
             IF (jexc <> 0) THEN
                 EXIT DO
@@ -454,7 +476,7 @@ FUNCTION AbSqlBean__m_isSubsetOfEntry_3__pSSO__xString_String_HashMap&& (this AS
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_append_1__hU((l_stringBuffer), jm_getTableName_0((this)))
+            jdis = jm_append_1__hS((l_stringBuffer), jm_getTableName_0((this)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -488,12 +510,15 @@ FUNCTION AbSqlBean__m_isSubsetOfEntry_3__pSSO__xString_String_HashMap&& (this AS
             END IF
             l_columnName = 0
             l_field = 0
-            DO WHILE (jm_next_0((l_rset)) <> 0)
+            DO WHILE ((jm_next_0((l_rset)) <> 0) _ANDALSO (jexc = 0))
                 l_keyArray2 = jm_toArray_0(jm_keySet_0((l_columnsAndValues)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
                 l_size2 = jr_alen((l_keyArray2))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
                 
                     l_i = 0
                     jfirst_N75537 = -1
@@ -505,17 +530,19 @@ FUNCTION AbSqlBean__m_isSubsetOfEntry_3__pSSO__xString_String_HashMap&& (this AS
                         IF (NOT (l_i < l_size2)) THEN
                             EXIT DO
                         END IF
-                    l_columnName = jm_toString_0(jr_aget((l_keyArray2), (l_i)))
+                    jdis = jasg(l_columnName, jm_toString_0(jr_aget((l_keyArray2), (l_i))))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    l_field = jm_toString_0(jm_getObject_1__hS((l_rset), (l_columnName)))
+                    jdis = jasg(l_field, jm_toString_0(jm_getObject_1__hS((l_rset), (l_columnName))))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    IF (jm_compareTo_1__hO__xString((l_field), jm_get_1__hS((l_columnsAndValues), (l_columnName))) <> 0) THEN
+                    IF ((jm_compareTo_1__hO__xString((l_field), jm_get_1__hS((l_columnsAndValues), (l_columnName))) <> 0) _ANDALSO (jexc = 0)) THEN
                         AbSqlBean__m_isSubsetOfEntry_3__pSSO__xString_String_HashMap = GLOBALS2__sget_NOTASUBSET
                         EXIT FUNCTION
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     END IF
                     LOOP
                 IF (jexc <> 0) THEN
@@ -525,9 +552,11 @@ FUNCTION AbSqlBean__m_isSubsetOfEntry_3__pSSO__xString_String_HashMap&& (this AS
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_getRow_0((l_rset)) <> 1) THEN
+            IF ((jm_getRow_0((l_rset)) <> 1) _ANDALSO (jexc = 0)) THEN
                 AbSqlBean__m_isSubsetOfEntry_3__pSSO__xString_String_HashMap = GLOBALS2__sget_NOTASUBSET
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 AbSqlBean__m_isSubsetOfEntry_3__pSSO__xString_String_HashMap = GLOBALS2__sget_ISASUBSET
                 EXIT FUNCTION
@@ -542,14 +571,17 @@ FUNCTION AbSqlBean__m_isSubsetOfEntry_3__pSSO__xString_String_HashMap&& (this AS
                 AbSqlBean__m_isSubsetOfEntry_3__pSSO__xString_String_HashMap = 0
                 EXIT FUNCTION
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-                jdis = jm_put_4__hSOSU(AbSqlBean__uget_logUtil((this)), jr_concat(jr_strOf(AbSqlBean__uget_FAILED_SQL_STATEMENT((this))), (l_sqlStatement)), (this), AbSqlBean__uget_METHOD_IS_SUBSET_OF_ENTRY((this)), (l_e))
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_put_4__hSOSU(AbSqlBean__uget_logUtil((this)), jr_concat(AbSqlBean__uget_FAILED_SQL_STATEMENT((this)), (l_sqlStatement)), (this), AbSqlBean__uget_METHOD_IS_SUBSET_OF_ENTRY((this)), (l_e))
                 IF (jexc <> 0) THEN
                     AbSqlBean__m_isSubsetOfEntry_3__pSSO__xString_String_HashMap = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                AbSqlBean__m_isSubsetOfEntry_3__pSSO__xString_String_HashMap = 0
+                EXIT FUNCTION
             END IF
-            AbSqlBean__m_isSubsetOfEntry_3__pSSO__xString_String_HashMap = jr_concat(jr_strOf(AbSqlBean__uget_FAILED_SQL_STATEMENT((this))), (l_sqlStatement))
+            AbSqlBean__m_isSubsetOfEntry_3__pSSO__xString_String_HashMap = jr_concat(AbSqlBean__uget_FAILED_SQL_STATEMENT((this)), (l_sqlStatement))
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN

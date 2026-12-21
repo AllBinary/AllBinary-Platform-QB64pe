@@ -51,9 +51,12 @@ END FUNCTION
 FUNCTION OpenGLBitmap__m_getDepth_0&& (this AS _INTEGER64)
     DIM l_mutableImage AS _INTEGER64
     DIM l_immutableImage AS _INTEGER64
-        IF (jm_isMutable_0(OpenGLBitmap__uget_image((this))) <> 0) THEN
+        IF ((jm_isMutable_0(OpenGLBitmap__uget_image((this))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_mutableImage = OpenGLBitmap__uget_image((this))
             OpenGLBitmap__m_getDepth_0 = jm_getDepth_0((l_mutableImage))
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            OpenGLBitmap__m_getDepth_0 = 0
             EXIT FUNCTION
         ELSE
             l_immutableImage = OpenGLBitmap__uget_image((this))
@@ -80,13 +83,16 @@ FUNCTION OpenGLBitmap__m_getPixels_7__pAIIIIII__xintA_int_int_int_int_int_int&& 
     l_y = p_y
     l_width = p_width
     l_height = p_height
-        IF (jm_isMutable_0(OpenGLBitmap__uget_image((this))) <> 0) THEN
+        IF ((jm_isMutable_0(OpenGLBitmap__uget_image((this))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_mutableImage = OpenGLBitmap__uget_image((this))
             jdis = jm_getRGB_7__hAIIIIII__xintA_int_int_int_int_int_int((l_mutableImage), (l_pixels), (l_offset), (l_stride), (l_x), (l_y), (l_width), (l_height))
             IF (jexc <> 0) THEN
                 OpenGLBitmap__m_getPixels_7__pAIIIIII__xintA_int_int_int_int_int_int = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            OpenGLBitmap__m_getPixels_7__pAIIIIII__xintA_int_int_int_int_int_int = 0
+            EXIT FUNCTION
         ELSE
             l_immutableImage = OpenGLBitmap__uget_image((this))
             jdis = jm_getRGB_7__hAIIIIII__xintA_int_int_int_int_int_int((l_immutableImage), (l_pixels), (l_offset), (l_stride), (l_x), (l_y), (l_width), (l_height))

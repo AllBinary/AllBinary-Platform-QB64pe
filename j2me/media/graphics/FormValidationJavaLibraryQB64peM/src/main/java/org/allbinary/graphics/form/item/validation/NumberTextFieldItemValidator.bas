@@ -193,7 +193,7 @@ FUNCTION NumberTextFieldItemValidator__m_toList_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_intValue_0((l_number)) > NumberTextFieldItemValidator__uget_min((this))) THEN
+                IF ((jm_intValue_0((l_number)) > NumberTextFieldItemValidator__uget_min((this))) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_delete_2__hII((l_stringMaker), 0, jm_length_0((l_stringMaker)))
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -202,7 +202,9 @@ FUNCTION NumberTextFieldItemValidator__m_toList_0&& (this AS _INTEGER64)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                ELSEIF (jm_intValue_0((l_number)) > NumberTextFieldItemValidator__uget_max((this))) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jm_intValue_0((l_number)) > NumberTextFieldItemValidator__uget_max((this))) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_delete_2__hII((l_stringMaker), 0, jm_length_0((l_stringMaker)))
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -211,6 +213,8 @@ FUNCTION NumberTextFieldItemValidator__m_toList_0&& (this AS _INTEGER64)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 EXIT DO
             LOOP

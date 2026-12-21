@@ -225,92 +225,92 @@ FUNCTION BasicOptionItemsRequestHelper__m_getHashMap_0&& (this AS _INTEGER64)
             BasicOptionItemsRequestHelper__m_getHashMap_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hSU((l_values), BasicOptionItemData__sget_OPTION_ONE_ONE_ITEM, jm_get_1__hI(BasicOptionItemsRequestHelper__uget_optionItem((this)), 0))
+        jdis = jm_put_2__hSU__xString_Any((l_values), BasicOptionItemData__sget_OPTION_ONE_ONE_ITEM, jm_get_1__hI(BasicOptionItemsRequestHelper__uget_optionItem((this)), 0))
         IF (jexc <> 0) THEN
             BasicOptionItemsRequestHelper__m_getHashMap_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hSU((l_values), BasicOptionItemData__sget_OPTION_ONE_ONE_VALUE, jm_get_1__hI(BasicOptionItemsRequestHelper__uget_optionValue((this)), 0))
+        jdis = jm_put_2__hSU__xString_Any((l_values), BasicOptionItemData__sget_OPTION_ONE_ONE_VALUE, jm_get_1__hI(BasicOptionItemsRequestHelper__uget_optionValue((this)), 0))
         IF (jexc <> 0) THEN
             BasicOptionItemsRequestHelper__m_getHashMap_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hSU((l_values), BasicOptionItemData__sget_OPTION_ONE_TWO_ITEM, jm_get_1__hI(BasicOptionItemsRequestHelper__uget_optionItem((this)), 1))
+        jdis = jm_put_2__hSU__xString_Any((l_values), BasicOptionItemData__sget_OPTION_ONE_TWO_ITEM, jm_get_1__hI(BasicOptionItemsRequestHelper__uget_optionItem((this)), 1))
         IF (jexc <> 0) THEN
             BasicOptionItemsRequestHelper__m_getHashMap_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hSU((l_values), BasicOptionItemData__sget_OPTION_ONE_TWO_VALUE, jm_get_1__hI(BasicOptionItemsRequestHelper__uget_optionValue((this)), 1))
+        jdis = jm_put_2__hSU__xString_Any((l_values), BasicOptionItemData__sget_OPTION_ONE_TWO_VALUE, jm_get_1__hI(BasicOptionItemsRequestHelper__uget_optionValue((this)), 1))
         IF (jexc <> 0) THEN
             BasicOptionItemsRequestHelper__m_getHashMap_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hSU((l_values), BasicOptionItemData__sget_OPTION_ONE_THREE_ITEM, jm_get_1__hI(BasicOptionItemsRequestHelper__uget_optionItem((this)), 2))
+        jdis = jm_put_2__hSU__xString_Any((l_values), BasicOptionItemData__sget_OPTION_ONE_THREE_ITEM, jm_get_1__hI(BasicOptionItemsRequestHelper__uget_optionItem((this)), 2))
         IF (jexc <> 0) THEN
             BasicOptionItemsRequestHelper__m_getHashMap_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hSU((l_values), BasicOptionItemData__sget_OPTION_ONE_THREE_VALUE, jm_get_1__hI(BasicOptionItemsRequestHelper__uget_optionValue((this)), 2))
+        jdis = jm_put_2__hSU__xString_Any((l_values), BasicOptionItemData__sget_OPTION_ONE_THREE_VALUE, jm_get_1__hI(BasicOptionItemsRequestHelper__uget_optionValue((this)), 2))
         IF (jexc <> 0) THEN
             BasicOptionItemsRequestHelper__m_getHashMap_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hSU((l_values), BasicOptionItemData__sget_OPTION_ONE_FOUR_ITEM, jm_get_1__hI(BasicOptionItemsRequestHelper__uget_optionItem((this)), 3))
+        jdis = jm_put_2__hSU__xString_Any((l_values), BasicOptionItemData__sget_OPTION_ONE_FOUR_ITEM, jm_get_1__hI(BasicOptionItemsRequestHelper__uget_optionItem((this)), 3))
         IF (jexc <> 0) THEN
             BasicOptionItemsRequestHelper__m_getHashMap_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hSU((l_values), BasicOptionItemData__sget_OPTION_ONE_FOUR_VALUE, jm_get_1__hI(BasicOptionItemsRequestHelper__uget_optionValue((this)), 3))
+        jdis = jm_put_2__hSU__xString_Any((l_values), BasicOptionItemData__sget_OPTION_ONE_FOUR_VALUE, jm_get_1__hI(BasicOptionItemsRequestHelper__uget_optionValue((this)), 3))
         IF (jexc <> 0) THEN
             BasicOptionItemsRequestHelper__m_getHashMap_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hSU((l_values), BasicOptionItemData__sget_OPTION_ONE_FIVE_ITEM, jm_get_1__hI(BasicOptionItemsRequestHelper__uget_optionItem((this)), 4))
+        jdis = jm_put_2__hSU__xString_Any((l_values), BasicOptionItemData__sget_OPTION_ONE_FIVE_ITEM, jm_get_1__hI(BasicOptionItemsRequestHelper__uget_optionItem((this)), 4))
         IF (jexc <> 0) THEN
             BasicOptionItemsRequestHelper__m_getHashMap_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hSU((l_values), BasicOptionItemData__sget_OPTION_ONE_FIVE_VALUE, jm_get_1__hI(BasicOptionItemsRequestHelper__uget_optionValue((this)), 4))
+        jdis = jm_put_2__hSU__xString_Any((l_values), BasicOptionItemData__sget_OPTION_ONE_FIVE_VALUE, jm_get_1__hI(BasicOptionItemsRequestHelper__uget_optionValue((this)), 4))
         IF (jexc <> 0) THEN
             BasicOptionItemsRequestHelper__m_getHashMap_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hSU((l_values), BasicOptionItemData__sget_OPTION_ONE_SIX_ITEM, jm_get_1__hI(BasicOptionItemsRequestHelper__uget_optionItem((this)), 5))
+        jdis = jm_put_2__hSU__xString_Any((l_values), BasicOptionItemData__sget_OPTION_ONE_SIX_ITEM, jm_get_1__hI(BasicOptionItemsRequestHelper__uget_optionItem((this)), 5))
         IF (jexc <> 0) THEN
             BasicOptionItemsRequestHelper__m_getHashMap_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hSU((l_values), BasicOptionItemData__sget_OPTION_ONE_SIX_VALUE, jm_get_1__hI(BasicOptionItemsRequestHelper__uget_optionValue((this)), 5))
+        jdis = jm_put_2__hSU__xString_Any((l_values), BasicOptionItemData__sget_OPTION_ONE_SIX_VALUE, jm_get_1__hI(BasicOptionItemsRequestHelper__uget_optionValue((this)), 5))
         IF (jexc <> 0) THEN
             BasicOptionItemsRequestHelper__m_getHashMap_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hSU((l_values), BasicOptionItemData__sget_OPTION_ONE_SEVEN_ITEM, jm_get_1__hI(BasicOptionItemsRequestHelper__uget_optionItem((this)), 6))
+        jdis = jm_put_2__hSU__xString_Any((l_values), BasicOptionItemData__sget_OPTION_ONE_SEVEN_ITEM, jm_get_1__hI(BasicOptionItemsRequestHelper__uget_optionItem((this)), 6))
         IF (jexc <> 0) THEN
             BasicOptionItemsRequestHelper__m_getHashMap_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hSU((l_values), BasicOptionItemData__sget_OPTION_ONE_SEVEN_VALUE, jm_get_1__hI(BasicOptionItemsRequestHelper__uget_optionValue((this)), 6))
+        jdis = jm_put_2__hSU__xString_Any((l_values), BasicOptionItemData__sget_OPTION_ONE_SEVEN_VALUE, jm_get_1__hI(BasicOptionItemsRequestHelper__uget_optionValue((this)), 6))
         IF (jexc <> 0) THEN
             BasicOptionItemsRequestHelper__m_getHashMap_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hSU((l_values), BasicOptionItemData__sget_OPTION_ONE_EIGHT_ITEM, jm_get_1__hI(BasicOptionItemsRequestHelper__uget_optionItem((this)), 7))
+        jdis = jm_put_2__hSU__xString_Any((l_values), BasicOptionItemData__sget_OPTION_ONE_EIGHT_ITEM, jm_get_1__hI(BasicOptionItemsRequestHelper__uget_optionItem((this)), 7))
         IF (jexc <> 0) THEN
             BasicOptionItemsRequestHelper__m_getHashMap_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hSU((l_values), BasicOptionItemData__sget_OPTION_ONE_EIGHT_VALUE, jm_get_1__hI(BasicOptionItemsRequestHelper__uget_optionValue((this)), 7))
+        jdis = jm_put_2__hSU__xString_Any((l_values), BasicOptionItemData__sget_OPTION_ONE_EIGHT_VALUE, jm_get_1__hI(BasicOptionItemsRequestHelper__uget_optionValue((this)), 7))
         IF (jexc <> 0) THEN
             BasicOptionItemsRequestHelper__m_getHashMap_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hSU((l_values), BasicOptionItemData__sget_OPTION_ONE_NINE_ITEM, jm_get_1__hI(BasicOptionItemsRequestHelper__uget_optionItem((this)), 8))
+        jdis = jm_put_2__hSU__xString_Any((l_values), BasicOptionItemData__sget_OPTION_ONE_NINE_ITEM, jm_get_1__hI(BasicOptionItemsRequestHelper__uget_optionItem((this)), 8))
         IF (jexc <> 0) THEN
             BasicOptionItemsRequestHelper__m_getHashMap_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hSU((l_values), BasicOptionItemData__sget_OPTION_ONE_NINE_VALUE, jm_get_1__hI(BasicOptionItemsRequestHelper__uget_optionValue((this)), 8))
+        jdis = jm_put_2__hSU__xString_Any((l_values), BasicOptionItemData__sget_OPTION_ONE_NINE_VALUE, jm_get_1__hI(BasicOptionItemsRequestHelper__uget_optionValue((this)), 8))
         IF (jexc <> 0) THEN
             BasicOptionItemsRequestHelper__m_getHashMap_0 = 0
             EXIT FUNCTION
@@ -341,7 +341,7 @@ FUNCTION BasicOptionItemsRequestHelper__m_insert_0&& (this AS _INTEGER64)
     DIM l_values AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N75182 AS _INTEGER64
+    DIM jfirst_N75318 AS _INTEGER64
     DIM l_success AS _INTEGER64
     DIM l_e AS _INTEGER64
     DIM l_error AS _INTEGER64
@@ -368,20 +368,20 @@ FUNCTION BasicOptionItemsRequestHelper__m_insert_0&& (this AS _INTEGER64)
             END IF
             
                 l_index = 0
-                jfirst_N75182 = -1
+                jfirst_N75318 = -1
                 DO
-                    IF (NOT jfirst_N75182) THEN
+                    IF (NOT jfirst_N75318) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N75182 = 0
+                    jfirst_N75318 = 0
                     IF (NOT (l_index < l_size)) THEN
                         EXIT DO
                     END IF
-                jdis = jm_add_1__hU((l_values), jm_get_1__hI(BasicOptionItemsRequestHelper__uget_optionValue((this)), (l_index)))
+                jdis = jm_add_1__hU__xAny((l_values), jm_get_1__hI(BasicOptionItemsRequestHelper__uget_optionValue((this)), (l_index)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_add_1__hU((l_values), jm_get_1__hI(BasicOptionItemsRequestHelper__uget_optionItem((this)), (l_index)))
+                jdis = jm_add_1__hU__xAny((l_values), jm_get_1__hI(BasicOptionItemsRequestHelper__uget_optionItem((this)), (l_index)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -402,11 +402,13 @@ FUNCTION BasicOptionItemsRequestHelper__m_insert_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             l_success = jr_concat(jr_concat(jr_str("Successfully inserted "), BasicOptionItemsRequestHelper__uget_id((this))), jr_str(" into items table"))
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(BasicOptionItemsRequestHelper__uget_logUtil((this)), (l_success), (this), jr_str("insert()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             BasicOptionItemsRequestHelper__m_insert_0 = l_success
             EXIT FUNCTION
@@ -416,12 +418,15 @@ FUNCTION BasicOptionItemsRequestHelper__m_insert_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_concat(jr_concat(jr_str("Failed to insert "), BasicOptionItemsRequestHelper__uget_id((this))), jr_str(" into items table"))
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(BasicOptionItemsRequestHelper__uget_logUtil((this)), jgetf_EXCEPTION(BasicOptionItemsRequestHelper__uget_commonStrings((this))), (this), jr_str("inserts()"), (l_e))
                 IF (jexc <> 0) THEN
                     BasicOptionItemsRequestHelper__m_insert_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                BasicOptionItemsRequestHelper__m_insert_0 = 0
+                EXIT FUNCTION
             END IF
             BasicOptionItemsRequestHelper__m_insert_0 = l_error
             EXIT FUNCTION
@@ -443,11 +448,13 @@ FUNCTION BasicOptionItemsRequestHelper__m_delete_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             l_success = jr_str("Successfully deleted")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(BasicOptionItemsRequestHelper__uget_logUtil((this)), (l_success), (this), jr_str("delete()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             BasicOptionItemsRequestHelper__m_delete_0 = l_success
             EXIT FUNCTION
@@ -457,12 +464,15 @@ FUNCTION BasicOptionItemsRequestHelper__m_delete_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to delete")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(BasicOptionItemsRequestHelper__uget_logUtil((this)), jgetf_EXCEPTION(BasicOptionItemsRequestHelper__uget_commonStrings((this))), (this), jr_str("delete()"), (l_e))
                 IF (jexc <> 0) THEN
                     BasicOptionItemsRequestHelper__m_delete_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                BasicOptionItemsRequestHelper__m_delete_0 = 0
+                EXIT FUNCTION
             END IF
             BasicOptionItemsRequestHelper__m_delete_0 = l_error
             EXIT FUNCTION
@@ -489,11 +499,13 @@ FUNCTION BasicOptionItemsRequestHelper__m_update_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(BasicOptionItemsRequestHelper__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, BasicOptionItemsRequestHelper__uget_id((this))), jgetf_SPACE(CommonSeps__s_getInstance_0)), (l_success))), (this), jr_str("update()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             BasicOptionItemsRequestHelper__m_update_0 = l_success
             EXIT FUNCTION
@@ -503,12 +515,15 @@ FUNCTION BasicOptionItemsRequestHelper__m_update_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_concat(jr_str("Failed to update: "), BasicOptionItemsRequestHelper__uget_id((this)))
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(BasicOptionItemsRequestHelper__uget_logUtil((this)), jgetf_EXCEPTION(BasicOptionItemsRequestHelper__uget_commonStrings((this))), (this), jr_str("update()"), (l_e))
                 IF (jexc <> 0) THEN
                     BasicOptionItemsRequestHelper__m_update_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                BasicOptionItemsRequestHelper__m_update_0 = 0
+                EXIT FUNCTION
             END IF
             BasicOptionItemsRequestHelper__m_update_0 = l_error
             EXIT FUNCTION

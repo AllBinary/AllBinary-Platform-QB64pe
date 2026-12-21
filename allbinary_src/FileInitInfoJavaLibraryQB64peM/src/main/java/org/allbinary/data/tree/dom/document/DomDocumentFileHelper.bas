@@ -58,7 +58,10 @@ FUNCTION DomDocumentFileHelper__s_createDocument_1__pO&& (p_xmlFile AS _INTEGER6
     jdis = DomDocumentFileHelper__clinit
     l_xmlFile = p_xmlFile
         DO
-            DomDocumentFileHelper__s_createDocument_1__pO = DomDocumentHelper__s_create_1__hU(AbFileInputStream__s_createFromAbFile_1__hO__xAbFile((l_xmlFile)))
+            DomDocumentFileHelper__s_createDocument_1__pO = DomDocumentHelper__s_create_1__hU__xAbFileInputStream(AbFileInputStream__s_createFromAbFile_1__hO__xAbFile((l_xmlFile)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -105,17 +108,19 @@ FUNCTION DomDocumentFileHelper__s_save_2__pOO&& (p_file AS _INTEGER64, p_documen
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_isFile_0((l_file)) <> 0) THEN
+            IF ((jm_isFile_0((l_file)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_delete_0((l_file))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             jdis = jm_createNewFile_0((l_file))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_dataOutputStream = jm_getInstanceForAbFile_1__hO__xAbFile(DataOutputStreamFactory__s_getInstance_0, (l_file))
+            jdis = jasg(l_dataOutputStream, jm_getInstanceForAbFile_1__hO__xAbFile(DataOutputStreamFactory__s_getInstance_0, (l_file)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -133,15 +138,17 @@ FUNCTION DomDocumentFileHelper__s_save_2__pOO&& (p_file AS _INTEGER64, p_documen
             END IF
             EXIT DO
         LOOP
+        DO
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
-                DomDocumentFileHelper__s_save_2__pOO = 0
-                EXIT FUNCTION
+                EXIT DO
             END IF
         END IF
+            EXIT DO
+        LOOP
             jsave_N71470 = jexc
             jexc = 0
             jdis = jm_close_1__hO__xAbDataOutputStream(StreamUtil__s_getInstance_0, (l_dataOutputStream))

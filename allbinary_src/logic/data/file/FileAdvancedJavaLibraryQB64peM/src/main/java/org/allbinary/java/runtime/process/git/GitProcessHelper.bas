@@ -118,7 +118,7 @@ FUNCTION GitProcessHelper__m_trackedFiles_3__pSSS&& (this AS _INTEGER64, p_rootA
     DIM l_start AS _INTEGER64
     DIM l_relativePath AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N78436 AS _INTEGER64
+    DIM jfirst_N78450 AS _INTEGER64
     l_rootAsString = p_rootAsString
     l_pathspec = p_pathspec
     l_suffix = p_suffix
@@ -153,27 +153,31 @@ FUNCTION GitProcessHelper__m_trackedFiles_3__pSSS&& (this AS _INTEGER64, p_rootA
         l_relativePath = 0
         
             l_index = 0
-            jfirst_N78436 = -1
+            jfirst_N78450 = -1
             DO
-                IF (NOT jfirst_N78436) THEN
+                IF (NOT jfirst_N78450) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N78436 = 0
-                IF (NOT (l_index < jr_alen((l_output)))) THEN
+                jfirst_N78450 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_output))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
-            IF (jr_aget((l_output), (l_index)) = 0) THEN
+            IF ((jr_aget((l_output), (l_index)) = 0) _ANDALSO (jexc = 0)) THEN
                 l_relativePath = jr_newString1((l_output))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_endsWith_1__hS((l_relativePath), (l_suffix)) <> 0) THEN
+                IF ((jm_endsWith_1__hS((l_relativePath), (l_suffix)) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_add_1__hS((l_files), (l_relativePath))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 l_start = ji((l_index + 1))
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
@@ -210,6 +214,9 @@ FUNCTION GitProcessHelper__m_isTracked_1__pO__xAbFile&& (this AS _INTEGER64, p_f
                 EXIT DO
             END IF
             GitProcessHelper__m_isTracked_1__pO__xAbFile = (-(jm_waitFor_0((l_process)) = 0))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP

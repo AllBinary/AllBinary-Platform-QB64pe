@@ -94,7 +94,7 @@ FUNCTION LayerInterfaceFactoryImageItem__m_paintXY_3__pOII__xGraphics_int_int&& 
             jfirst_N76073 = -1
             DO
                 jfirst_N76073 = 0
-                IF (NOT (jr_predec(l_index) >= 0)) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (jr_predec(l_index) >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jm_paintXY_3__hOII__xGraphics_int_int(jr_aget(LayerInterfaceFactoryImageItem__uget_animationArray((this)), (l_index)), (l_graphics), (l_x), (l_y))

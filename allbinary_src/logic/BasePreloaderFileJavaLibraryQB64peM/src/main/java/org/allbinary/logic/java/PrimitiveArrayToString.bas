@@ -71,7 +71,7 @@ FUNCTION PrimitiveArrayToString__s_toString_1__pA&& (p_floats AS _INTEGER64)
                     l_index = ji((l_index + 1))
                 END IF
                 jfirst_N66068 = 0
-                IF (NOT (l_index < jr_alen((l_floats)))) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_floats))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jm_appendfloat_1__hD((l_stringBuffer), jr_aget((l_floats), (l_index)))

@@ -166,8 +166,11 @@ FUNCTION TimeDelayHelper__m_isElapsed_2__pLL&& (this AS _INTEGER64, p_currentTim
     DIM l_time AS _INTEGER64
     l_currentTime = p_currentTime
     l_time = p_time
-        IF (jm_getElapsed_1__hL((this), (l_currentTime)) > l_time) THEN
+        IF ((jm_getElapsed_1__hL((this), (l_currentTime)) > l_time) _ANDALSO (jexc = 0)) THEN
             TimeDelayHelper__m_isElapsed_2__pLL = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            TimeDelayHelper__m_isElapsed_2__pLL = 0
             EXIT FUNCTION
         ELSE
             TimeDelayHelper__m_isElapsed_2__pLL = 0
@@ -179,8 +182,11 @@ END FUNCTION
 FUNCTION TimeDelayHelper__m_isElapsedTNT_1__pL&& (this AS _INTEGER64, p_time AS _INTEGER64)
     DIM l_time AS _INTEGER64
     l_time = p_time
-        IF (jm_getElapsedTNT_0((this)) > l_time) THEN
+        IF ((jm_getElapsedTNT_0((this)) > l_time) _ANDALSO (jexc = 0)) THEN
             TimeDelayHelper__m_isElapsedTNT_1__pL = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            TimeDelayHelper__m_isElapsedTNT_1__pL = 0
             EXIT FUNCTION
         ELSE
             TimeDelayHelper__m_isElapsedTNT_1__pL = 0

@@ -81,12 +81,15 @@ FUNCTION InputFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION InputFactory__s_getInstance_0&&
     jdis = InputFactory__clinit
-        IF (InputFactory__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+        IF ((InputFactory__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             jdis = InputFactory__sset_instance(InputFactory__new_0)
             IF (jexc <> 0) THEN
                 InputFactory__s_getInstance_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            InputFactory__s_getInstance_0 = 0
+            EXIT FUNCTION
         END IF
         InputFactory__s_getInstance_0 = InputFactory__sget_instance
         EXIT FUNCTION
@@ -104,6 +107,10 @@ FUNCTION InputFactory__init_0&& (this AS _INTEGER64)
     END IF
     jdis = InputFactory__initFields((this))
         l_size = jr_alen(InputFactory__uget_inputIntegerArray((this)))
+        IF (jexc <> 0) THEN
+            InputFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = 0
             jfirst_N68488 = -1
@@ -158,13 +165,16 @@ FUNCTION InputFactory__m_getInstanceById_1__pI&& (this AS _INTEGER64, p_id AS _I
         IF (l_id < 0) THEN
             l_id = ji((0 - l_id))
         END IF
-        IF (l_id > jr_alen(InputFactory__uget_inputIntegerArray((this)))) THEN
+        IF ((l_id > jr_alen(InputFactory__uget_inputIntegerArray((this)))) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(InputFactory__uget_logUtil((this)), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0, jr_str("Warning id: ")), (l_id))), (this), jgetf_GET_INSTANCE(InputFactory__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
                 InputFactory__m_getInstanceById_1__pI = 0
                 EXIT FUNCTION
             END IF
             InputFactory__m_getInstanceById_1__pI = InputFactory__uget_NO_INPUT((this))
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            InputFactory__m_getInstanceById_1__pI = 0
             EXIT FUNCTION
         END IF
         InputFactory__m_getInstanceById_1__pI = jr_aget(InputFactory__uget_inputIntegerArray((this)), (l_id))

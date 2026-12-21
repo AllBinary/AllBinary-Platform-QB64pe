@@ -366,7 +366,7 @@ FUNCTION ProgressCanvas__m_addEarlyPortion_3__pISI&& (this AS _INTEGER64, p_valu
             ProgressCanvas__m_addEarlyPortion_3__pISI = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setValue_1__hU(ProgressCanvas__uget_gauge((this)), jd2f(jd((jf(jm_getValue_0(ProgressCanvas__uget_gauge((this)))) + jf(jd2f(jd((jf(jm_getMaxValue_0((this))) / jf(jd2f(jl2d((l_value))))))))))))
+        jdis = jm_setValue_1__hD(ProgressCanvas__uget_gauge((this)), jd2f(jd((jf(jm_getValue_0(ProgressCanvas__uget_gauge((this)))) + jf(jd2f(jd((jf(jm_getMaxValue_0((this))) / jf(jd2f(jl2d((l_value))))))))))))
         IF (jexc <> 0) THEN
             ProgressCanvas__m_addEarlyPortion_3__pISI = 0
             EXIT FUNCTION
@@ -391,7 +391,7 @@ FUNCTION ProgressCanvas__m_addPortion_3__pISI&& (this AS _INTEGER64, p_value AS 
             ProgressCanvas__m_addPortion_3__pISI = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setValue_1__hU(ProgressCanvas__uget_gauge((this)), jd2f(jd((jf(jm_getValue_0(ProgressCanvas__uget_gauge((this)))) + jf(jd2f(jd((jf(jm_getMaxValue_0((this))) / jf(jd2f(jl2d((l_value))))))))))))
+        jdis = jm_setValue_1__hD(ProgressCanvas__uget_gauge((this)), jd2f(jd((jf(jm_getValue_0(ProgressCanvas__uget_gauge((this)))) + jf(jd2f(jd((jf(jm_getMaxValue_0((this))) / jf(jd2f(jl2d((l_value))))))))))))
         IF (jexc <> 0) THEN
             ProgressCanvas__m_addPortion_3__pISI = 0
             EXIT FUNCTION
@@ -416,7 +416,7 @@ FUNCTION ProgressCanvas__m_addNormalPortion_2__pIS&& (this AS _INTEGER64, p_valu
             ProgressCanvas__m_addNormalPortion_2__pIS = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setValue_1__hU(ProgressCanvas__uget_gauge((this)), jd2f(jd((jf(jm_getValue_0(ProgressCanvas__uget_gauge((this)))) + jf(jd2f(jd((jf(jm_getMaxValue_0((this))) / jf(jd2f(jl2d((l_value))))))))))))
+        jdis = jm_setValue_1__hD(ProgressCanvas__uget_gauge((this)), jd2f(jd((jf(jm_getValue_0(ProgressCanvas__uget_gauge((this)))) + jf(jd2f(jd((jf(jm_getMaxValue_0((this))) / jf(jd2f(jl2d((l_value))))))))))))
         IF (jexc <> 0) THEN
             ProgressCanvas__m_addNormalPortion_2__pIS = 0
             EXIT FUNCTION

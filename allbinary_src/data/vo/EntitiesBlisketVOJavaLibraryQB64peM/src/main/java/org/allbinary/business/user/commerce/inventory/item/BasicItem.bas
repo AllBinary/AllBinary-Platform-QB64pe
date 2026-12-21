@@ -55,12 +55,15 @@ FUNCTION BasicItem__init_1&& (this AS _INTEGER64, p_itemHashMap AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = BasicItem__initFields((this))
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRODUCTSEARCHLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRODUCTSEARCHLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(BasicItem__uget_logUtil((this)), jgetf_START(BasicItem__uget_commonStrings((this))), (this), jr_str("Constructor(HashMap)"))
             IF (jexc <> 0) THEN
                 BasicItem__init_1 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            BasicItem__init_1 = 0
+            EXIT FUNCTION
         END IF
         jdis = BasicItem__uset_itemId((this), jm_get_1__hS((l_itemHashMap), jgetf_ID(BasicItem__uget_basicItemData((this)))))
         IF (jexc <> 0) THEN
@@ -132,7 +135,7 @@ FUNCTION BasicItem__init_1&& (this AS _INTEGER64, p_itemHashMap AS _INTEGER64)
             BasicItem__init_1 = 0
             EXIT FUNCTION
         END IF
-        jdis = BasicItem__uset_category((this), jm_get_1__hU((l_itemHashMap), jgetf_CATEGORY(BasicItem__uget_basicItemData((this)))))
+        jdis = BasicItem__uset_category((this), jm_get_1__hS((l_itemHashMap), jgetf_CATEGORY(BasicItem__uget_basicItemData((this)))))
         IF (jexc <> 0) THEN
             BasicItem__init_1 = 0
             EXIT FUNCTION
@@ -167,7 +170,7 @@ FUNCTION BasicItem__init_1&& (this AS _INTEGER64, p_itemHashMap AS _INTEGER64)
             BasicItem__init_1 = 0
             EXIT FUNCTION
         END IF
-        jdis = BasicItem__uset_price((this), Money__new_1(jm_get_1__hS((l_itemHashMap), jgetf_PRICE(BasicItem__uget_basicItemData((this))))))
+        jdis = BasicItem__uset_price((this), Money__new_b_1(jm_get_1__hS((l_itemHashMap), jgetf_PRICE(BasicItem__uget_basicItemData((this))))))
         IF (jexc <> 0) THEN
             BasicItem__init_1 = 0
             EXIT FUNCTION
@@ -230,12 +233,15 @@ FUNCTION BasicItem__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = BasicItem__initFields((this))
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRODUCTSEARCHLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRODUCTSEARCHLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(BasicItem__uget_logUtil((this)), jgetf_START(BasicItem__uget_commonStrings((this))), (this), jgetf_CONSTRUCTOR(BasicItem__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
                 BasicItem__init_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            BasicItem__init_0 = 0
+            EXIT FUNCTION
         END IF
         l_EMPTY = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
         IF (jexc <> 0) THEN
@@ -468,19 +474,25 @@ FUNCTION BasicItem__m_setDownloads_1__pS&& (this AS _INTEGER64, p_value AS _INTE
     DIM l_downloadInteger AS _INTEGER64
     l_value = p_value
         jdis = BasicItem__uset_downloads((this), (l_value))
-        IF (jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, BasicItem__uget_downloads((this)))) <> 0) THEN
+        IF ((jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, BasicItem__uget_downloads((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_downloadInteger = Integer__s_valueOfString_1(BasicItem__uget_downloads((this)))
             IF (jexc <> 0) THEN
                 BasicItem__m_setDownloads_1__pS = 0
                 EXIT FUNCTION
             END IF
-            IF (jm_intValue_0((l_downloadInteger)) <> 0) THEN
+            IF ((jm_intValue_0((l_downloadInteger)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_setDownloadable_1__hZ((this), 1)
                 IF (jexc <> 0) THEN
                     BasicItem__m_setDownloads_1__pS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                BasicItem__m_setDownloads_1__pS = 0
+                EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            BasicItem__m_setDownloads_1__pS = 0
+            EXIT FUNCTION
         END IF
     BasicItem__m_setDownloads_1__pS = 0
     EXIT FUNCTION
@@ -728,12 +740,15 @@ FUNCTION BasicItem__m_toHashMap_0&& (this AS _INTEGER64)
     DIM l_hashMap AS _INTEGER64
     DIM l_calendar AS _INTEGER64
     DIM l_time AS _INTEGER64
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRODUCTSEARCHLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRODUCTSEARCHLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(BasicItem__uget_logUtil((this)), jgetf_START(BasicItem__uget_commonStrings((this))), (this), jr_str("toHashMap"))
             IF (jexc <> 0) THEN
                 BasicItem__m_toHashMap_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            BasicItem__m_toHashMap_0 = 0
+            EXIT FUNCTION
         END IF
         l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0)
         IF (jexc <> 0) THEN
@@ -810,7 +825,7 @@ FUNCTION BasicItem__m_toHashMap_0&& (this AS _INTEGER64)
             BasicItem__m_toHashMap_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hUS((l_hashMap), jgetf_CATEGORY(BasicItem__uget_basicItemData((this))), BasicItem__uget_category((this)))
+        jdis = jm_put_2__hSS((l_hashMap), jgetf_CATEGORY(BasicItem__uget_basicItemData((this))), BasicItem__uget_category((this)))
         IF (jexc <> 0) THEN
             BasicItem__m_toHashMap_0 = 0
             EXIT FUNCTION
@@ -865,7 +880,7 @@ FUNCTION BasicItem__m_toHashMap_0&& (this AS _INTEGER64)
             BasicItem__m_toHashMap_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hSO((l_hashMap), jgetf_DOWNLOADS(BasicItem__uget_basicItemData((this))), jm_getDownloads_0((this)))
+        jdis = jm_put_2__hSS((l_hashMap), jgetf_DOWNLOADS(BasicItem__uget_basicItemData((this))), jm_getDownloads_0((this)))
         IF (jexc <> 0) THEN
             BasicItem__m_toHashMap_0 = 0
             EXIT FUNCTION
@@ -899,12 +914,15 @@ FUNCTION BasicItem__m_toVector_0&& (this AS _INTEGER64)
     DIM l_values AS _INTEGER64
     DIM l_calendar AS _INTEGER64
     DIM l_time AS _INTEGER64
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRODUCTSEARCHLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRODUCTSEARCHLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(BasicItem__uget_logUtil((this)), jgetf_START(BasicItem__uget_commonStrings((this))), (this), jr_str("toVector"))
             IF (jexc <> 0) THEN
                 BasicItem__m_toVector_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            BasicItem__m_toVector_0 = 0
+            EXIT FUNCTION
         END IF
         l_values = BasicArrayListD__new_0
         IF (jexc <> 0) THEN
@@ -991,17 +1009,17 @@ FUNCTION BasicItem__m_toVector_0&& (this AS _INTEGER64)
             BasicItem__m_toVector_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_add_1__hO((l_values), jm_getSmallImage_0((this)))
+        jdis = jm_add_1__hS((l_values), jm_getSmallImage_0((this)))
         IF (jexc <> 0) THEN
             BasicItem__m_toVector_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_add_1__hO((l_values), jm_getMediumImage_0((this)))
+        jdis = jm_add_1__hS((l_values), jm_getMediumImage_0((this)))
         IF (jexc <> 0) THEN
             BasicItem__m_toVector_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_add_1__hO((l_values), jm_getLargeImage_0((this)))
+        jdis = jm_add_1__hS((l_values), jm_getLargeImage_0((this)))
         IF (jexc <> 0) THEN
             BasicItem__m_toVector_0 = 0
             EXIT FUNCTION
@@ -1041,7 +1059,7 @@ FUNCTION BasicItem__m_toVector_0&& (this AS _INTEGER64)
             BasicItem__m_toVector_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_add_1__hO((l_values), jm_getDownloads_0((this)))
+        jdis = jm_add_1__hS((l_values), jm_getDownloads_0((this)))
         IF (jexc <> 0) THEN
             BasicItem__m_toVector_0 = 0
             EXIT FUNCTION

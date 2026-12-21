@@ -55,19 +55,22 @@ FUNCTION HttpComponentView__init_1&& (this AS _INTEGER64, p_transformInfoInterfa
             EXIT FUNCTION
         END IF
         jdis = HttpComponentView__initFields((this))
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(HttpComponentView__uget_logUtil((this)), jr_concat(jr_str("View Name: "), jm_getName_0((l_transformInfoInterface))), (this), jgetf_CONSTRUCTOR(HttpComponentView__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
                 HttpComponentView__init_1 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            HttpComponentView__init_1 = 0
+            EXIT FUNCTION
         END IF
         jdis = HttpComponentView__uset_domNodeInterfaceVector((this), BasicArrayListD__new_0)
         IF (jexc <> 0) THEN
             HttpComponentView__init_1 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setTransformDocumentInterface_1__hU((this), TransformHttpRequestDocumentFactory__s_getInstance_2__hUU(jm_getPageContext_0((this)), jm_getWeblisketSession_0((this))))
+        jdis = jm_setTransformDocumentInterface_1__hU__xTransformDocumentInterface((this), TransformHttpRequestDocumentFactory__s_getInstance_2__hUU(jm_getPageContext_0((this)), jm_getWeblisketSession_0((this))))
         IF (jexc <> 0) THEN
             HttpComponentView__init_1 = 0
             EXIT FUNCTION
@@ -120,7 +123,7 @@ END FUNCTION
 FUNCTION HttpComponentView__m_toXmlDoc_0&& (this AS _INTEGER64)
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N73569 AS _INTEGER64
+    DIM jfirst_N73685 AS _INTEGER64
     DIM l_domNodeInterface AS _INTEGER64
     DIM l_e AS _INTEGER64
         DO
@@ -130,12 +133,12 @@ FUNCTION HttpComponentView__m_toXmlDoc_0&& (this AS _INTEGER64)
             END IF
             
                 l_index = 0
-                jfirst_N73569 = -1
+                jfirst_N73685 = -1
                 DO
-                    IF (NOT jfirst_N73569) THEN
+                    IF (NOT jfirst_N73685) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N73569 = 0
+                    jfirst_N73685 = 0
                     IF (NOT (l_index < l_size)) THEN
                         EXIT DO
                     END IF
@@ -143,7 +146,7 @@ FUNCTION HttpComponentView__m_toXmlDoc_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_appendChild_1__hU(jm_getBaseNode_0(HttpComponentView__uget_transformDocumentInterface((this))), jm_toXmlNode_1__hU((l_domNodeInterface), jm_getDoc_0(HttpComponentView__uget_transformDocumentInterface((this)))))
+                jdis = jm_appendChild_1__hU__xNode(jm_getBaseNode_0(HttpComponentView__uget_transformDocumentInterface((this))), jm_toXmlNode_1__hU__xDocument((l_domNodeInterface), jm_getDoc_0(HttpComponentView__uget_transformDocumentInterface((this)))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -152,18 +155,24 @@ FUNCTION HttpComponentView__m_toXmlDoc_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             HttpComponentView__m_toXmlDoc_0 = jm_getDoc_0(jm_getTransformDocumentInterface_0((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(HttpComponentView__uget_logUtil((this)), jgetf_EXCEPTION(HttpComponentView__uget_commonStrings((this))), (this), jr_str("toXmlDoc()"), (l_e))
                 IF (jexc <> 0) THEN
                     HttpComponentView__m_toXmlDoc_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                HttpComponentView__m_toXmlDoc_0 = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
@@ -235,12 +244,15 @@ FUNCTION HttpComponentView__m_view_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(HttpComponentView__uget_logUtil((this)), jgetf_EXCEPTION(HttpComponentView__uget_commonStrings((this))), (this), jr_str("view()"), (l_e))
                 IF (jexc <> 0) THEN
                     HttpComponentView__m_view_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                HttpComponentView__m_view_0 = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN

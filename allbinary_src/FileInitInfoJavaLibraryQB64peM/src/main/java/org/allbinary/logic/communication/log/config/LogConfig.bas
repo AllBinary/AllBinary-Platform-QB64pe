@@ -227,7 +227,7 @@ FUNCTION LogConfig__m_getDoc_0&& (this AS _INTEGER64)
             LogConfig__m_getDoc_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_append_1((l_stringBuffer), jr_strOf(jm_getFileName_0((this))))
+        jdis = jm_append_1__hS((l_stringBuffer), jm_getFileName_0((this)))
         IF (jexc <> 0) THEN
             LogConfig__m_getDoc_0 = 0
             EXIT FUNCTION
@@ -255,7 +255,7 @@ FUNCTION LogConfig__m_getTypeVector_0&& (this AS _INTEGER64)
     DIM l_logConfigTypeNodeVector AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_i AS _INTEGER64
-    DIM jfirst_N74381 AS _INTEGER64
+    DIM jfirst_N74395 AS _INTEGER64
     DIM l_node AS _INTEGER64
     DIM l_logType AS _INTEGER64
         l_logKeyVector = BasicArrayListD__new_0
@@ -290,12 +290,12 @@ FUNCTION LogConfig__m_getTypeVector_0&& (this AS _INTEGER64)
         END IF
         
             l_i = 0
-            jfirst_N74381 = -1
+            jfirst_N74395 = -1
             DO
-                IF (NOT jfirst_N74381) THEN
+                IF (NOT jfirst_N74395) THEN
                     l_i = ji((l_i + 1))
                 END IF
-                jfirst_N74381 = 0
+                jfirst_N74395 = 0
                 IF (NOT (l_i < l_size)) THEN
                     EXIT DO
                 END IF

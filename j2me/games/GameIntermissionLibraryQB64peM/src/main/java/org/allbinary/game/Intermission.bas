@@ -80,12 +80,15 @@ FUNCTION Intermission__m_setEnabled_1__pZ&& (this AS _INTEGER64, p_enabled AS _I
     DIM l_enabled AS _INTEGER64
     l_enabled = p_enabled
         jdis = Intermission__uset_enabled((this), (l_enabled))
-        IF (jm_isEnabled_0((this)) <> 0) THEN
+        IF ((jm_isEnabled_0((this)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setStartTimeTNT_0(jm_getTimeDelayHelper_0((this)))
             IF (jexc <> 0) THEN
                 Intermission__m_setEnabled_1__pZ = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            Intermission__m_setEnabled_1__pZ = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_notifyIntermission_1__hZ(Intermission__uget_intermissionEnableListener((this)), (l_enabled))
         IF (jexc <> 0) THEN

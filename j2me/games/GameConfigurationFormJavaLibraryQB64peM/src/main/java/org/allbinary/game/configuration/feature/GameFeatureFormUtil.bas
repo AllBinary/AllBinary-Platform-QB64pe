@@ -153,11 +153,13 @@ FUNCTION GameFeatureFormUtil__m_getChoiceGroup_3__pOSI__xABHashtable_String_int&
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_isFeature_1__hO__xFeature((l_features), (l_gameFeature)) <> 0) THEN
+            IF ((jm_isFeature_1__hO__xFeature((l_features), (l_gameFeature)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_setSelectedIndex_2__hIZ((l_choiceGroup), (l_index), 1)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN

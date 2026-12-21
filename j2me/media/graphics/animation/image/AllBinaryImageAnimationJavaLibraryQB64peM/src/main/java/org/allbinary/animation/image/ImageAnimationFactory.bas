@@ -93,13 +93,16 @@ FUNCTION ImageAnimationFactory__m_getInstance_1__pI&& (this AS _INTEGER64, p_ins
             ImageAnimationFactory__m_getInstance_1__pI = 0
             EXIT FUNCTION
         END IF
-        IF ((jgetf_dx(ImageAnimationFactory__uget_animationFactoryInitializationVisitor((this))) <> 0) _ORELSE (jgetf_dy(ImageAnimationFactory__uget_animationFactoryInitializationVisitor((this))) <> 0)) THEN
+        IF (((jgetf_dx(ImageAnimationFactory__uget_animationFactoryInitializationVisitor((this))) <> 0) _ORELSE (jgetf_dy(ImageAnimationFactory__uget_animationFactoryInitializationVisitor((this))) <> 0)) _ANDALSO (jexc = 0)) THEN
             jdis = jm_processAdjust_1__hO(ImageAnimationFactory__uget_animationFactoryImageScaleUtil((this)), (this))
             IF (jexc <> 0) THEN
                 ImageAnimationFactory__m_getInstance_1__pI = 0
                 EXIT FUNCTION
             END IF
             ImageAnimationFactory__m_getInstance_1__pI = AdjustedImageAnimation__new_4((l_scaledImage), jgetf_dx(ImageAnimationFactory__uget_animationFactoryInitializationVisitor((this))), jgetf_dy(ImageAnimationFactory__uget_animationFactoryInitializationVisitor((this))), jm_getOrCreateInstance_0(ImageAnimationFactory__uget_animationBehaviorFactory((this))))
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            ImageAnimationFactory__m_getInstance_1__pI = 0
             EXIT FUNCTION
         ELSE
             ImageAnimationFactory__m_getInstance_1__pI = ImageAnimation__new_2((l_scaledImage), jm_getOrCreateInstance_0(ImageAnimationFactory__uget_animationBehaviorFactory((this))))

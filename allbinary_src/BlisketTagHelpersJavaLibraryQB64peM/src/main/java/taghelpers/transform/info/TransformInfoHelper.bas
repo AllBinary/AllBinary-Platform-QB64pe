@@ -72,6 +72,9 @@ FUNCTION TransformInfoHelper__m_drop_0&& (this AS _INTEGER64)
     DIM l_error AS _INTEGER64
         DO
             TransformInfoHelper__m_drop_0 = jm_dropTable_0(TransformInfoEntityBuilder__s_getInstance_0)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -79,12 +82,15 @@ FUNCTION TransformInfoHelper__m_drop_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to drop view info table")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(TransformInfoHelper__uget_logUtil((this)), jgetf_EXCEPTION(TransformInfoHelper__uget_commonStrings((this))), (this), jgetf_DROP(TransformInfoHelper__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     TransformInfoHelper__m_drop_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                TransformInfoHelper__m_drop_0 = 0
+                EXIT FUNCTION
             END IF
             TransformInfoHelper__m_drop_0 = l_error
             EXIT FUNCTION
@@ -101,6 +107,9 @@ FUNCTION TransformInfoHelper__m_create_0&& (this AS _INTEGER64)
     DIM l_error AS _INTEGER64
         DO
             TransformInfoHelper__m_create_0 = jm_createTable_0(TransformInfoEntityBuilder__s_getInstance_0)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -108,12 +117,15 @@ FUNCTION TransformInfoHelper__m_create_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to create view info table")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(TransformInfoHelper__uget_logUtil((this)), jgetf_EXCEPTION(TransformInfoHelper__uget_commonStrings((this))), (this), jr_str("create()"), (l_e))
                 IF (jexc <> 0) THEN
                     TransformInfoHelper__m_create_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                TransformInfoHelper__m_create_0 = 0
+                EXIT FUNCTION
             END IF
             TransformInfoHelper__m_create_0 = l_error
             EXIT FUNCTION
@@ -136,11 +148,13 @@ FUNCTION TransformInfoHelper__m_restore_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(TransformInfoHelper__uget_logUtil((this)), (l_success), (this), jr_str("restore()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             TransformInfoHelper__m_restore_0 = l_result
             EXIT FUNCTION
@@ -150,12 +164,15 @@ FUNCTION TransformInfoHelper__m_restore_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to restore backup")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(TransformInfoHelper__uget_logUtil((this)), jgetf_EXCEPTION(TransformInfoHelper__uget_commonStrings((this))), (this), jr_str("restore()"), (l_e))
                 IF (jexc <> 0) THEN
                     TransformInfoHelper__m_restore_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                TransformInfoHelper__m_restore_0 = 0
+                EXIT FUNCTION
             END IF
             TransformInfoHelper__m_restore_0 = l_error
             EXIT FUNCTION
@@ -174,15 +191,17 @@ FUNCTION TransformInfoHelper__m_backup_0&& (this AS _INTEGER64)
     DIM l_error AS _INTEGER64
         DO
             l_success = jr_str("Backup Successful")
-            l_result = jm_backupTable_1__hU(AbSqlTableUtil__s_getInstance_0, TransformInfoEntityBuilder__s_getInstance_0)
+            l_result = jm_backupTable_1__hU__xTransformInfoEntity(AbSqlTableUtil__s_getInstance_0, TransformInfoEntityBuilder__s_getInstance_0)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(TransformInfoHelper__uget_logUtil((this)), (l_success), (this), jr_str("backup()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             TransformInfoHelper__m_backup_0 = l_result
             EXIT FUNCTION
@@ -192,12 +211,15 @@ FUNCTION TransformInfoHelper__m_backup_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to make backup")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(TransformInfoHelper__uget_logUtil((this)), jgetf_EXCEPTION(TransformInfoHelper__uget_commonStrings((this))), (this), jr_str("backup()"), (l_e))
                 IF (jexc <> 0) THEN
                     TransformInfoHelper__m_backup_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                TransformInfoHelper__m_backup_0 = 0
+                EXIT FUNCTION
             END IF
             TransformInfoHelper__m_backup_0 = l_error
             EXIT FUNCTION

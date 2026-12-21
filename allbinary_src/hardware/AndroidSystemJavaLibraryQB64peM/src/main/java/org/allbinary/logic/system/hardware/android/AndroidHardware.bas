@@ -109,26 +109,27 @@ FUNCTION AndroidHardware__m_init_1__pS&& (this AS _INTEGER64, p_filePath AS _INT
     l_filePath = p_filePath
         l_lineNumberReader = NullCloseable__sget_NULL_CLOSEABLE
         DO
-            l_lineNumberReader = jm_get_1__hS((this), (l_filePath))
+            jdis = jasg(l_lineNumberReader, jm_get_1__hS((this), (l_filePath)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             EXIT DO
         LOOP
+        DO
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
             jdis = jm_put_4__hSOSU(AndroidHardware__uget_logUtil((this)), jr_concat(jr_str("Hardware Data: "), jm_toString_0((this))), (this), jgetf_INIT(AndroidHardware__uget_commonStrings((this))), (l_e))
             IF (jexc <> 0) THEN
-                AndroidHardware__m_init_1__pS = 0
-                EXIT FUNCTION
+                EXIT DO
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
-                AndroidHardware__m_init_1__pS = 0
-                EXIT FUNCTION
+                EXIT DO
             END IF
         END IF
+            EXIT DO
+        LOOP
             jsave_N69982 = jexc
             jexc = 0
             IF (l_lineNumberReader <> 0) THEN

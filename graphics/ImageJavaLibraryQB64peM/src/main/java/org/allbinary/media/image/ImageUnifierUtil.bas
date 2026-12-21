@@ -110,7 +110,7 @@ FUNCTION ImageUnifierUtil__m_getImage_2__pAO__xBufferedImageA_ImageUnifierProper
     DIM l_columnIndex AS _INTEGER64
     DIM l_rowIndex AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N69965 AS _INTEGER64
+    DIM jfirst_N70027 AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
     DIM l_totalColumnsMinusOne AS _INTEGER64
@@ -140,13 +140,13 @@ FUNCTION ImageUnifierUtil__m_getImage_2__pAO__xBufferedImageA_ImageUnifierProper
         l_rowIndex = 0
         
             l_index = 0
-            jfirst_N69965 = -1
+            jfirst_N70027 = -1
             DO
-                IF (NOT jfirst_N69965) THEN
+                IF (NOT jfirst_N70027) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N69965 = 0
-                IF (NOT (l_index < jr_alen((l_bufferedImageArray)))) THEN
+                jfirst_N70027 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_bufferedImageArray))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_x = ji((jm_intValue_0(jm_getWidth_0(jm_getImageUnifierCell_0((l_imageUnifierProperties)))) * jr_postinc(l_columnIndex)))

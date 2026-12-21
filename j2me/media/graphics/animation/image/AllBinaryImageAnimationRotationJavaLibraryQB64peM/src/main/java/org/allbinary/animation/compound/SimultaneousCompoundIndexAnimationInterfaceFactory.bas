@@ -67,6 +67,10 @@ FUNCTION SimultaneousCompoundIndexAnimationInterfaceFactory__m_getInstance_1__pI
     DIM jfirst_N67747 AS _INTEGER64
     l_instanceId = p_instanceId
         l_size = jr_alen(SimultaneousCompoundIndexAnimationInterfaceFactory__uget_basicAnimationInterfaceFactoryInterfaceArray((this)))
+        IF (jexc <> 0) THEN
+            SimultaneousCompoundIndexAnimationInterfaceFactory__m_getInstance_1__pI = 0
+            EXIT FUNCTION
+        END IF
         l_animationInterfaceArray = jr_newArray((l_size))
         IF (jexc <> 0) THEN
             SimultaneousCompoundIndexAnimationInterfaceFactory__m_getInstance_1__pI = 0

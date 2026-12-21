@@ -45,12 +45,15 @@ FUNCTION LeftTrackballInputToGameKeyEventAction__initFields&& (this AS _INTEGER6
 END FUNCTION
 FUNCTION LeftTrackballInputToGameKeyEventAction__s_getInstance_0&&
     jdis = LeftTrackballInputToGameKeyEventAction__clinit
-        IF (LeftTrackballInputToGameKeyEventAction__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+        IF ((LeftTrackballInputToGameKeyEventAction__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             jdis = LeftTrackballInputToGameKeyEventAction__sset_instance(LeftTrackballInputToGameKeyEventAction__new_0)
             IF (jexc <> 0) THEN
                 LeftTrackballInputToGameKeyEventAction__s_getInstance_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            LeftTrackballInputToGameKeyEventAction__s_getInstance_0 = 0
+            EXIT FUNCTION
         END IF
         LeftTrackballInputToGameKeyEventAction__s_getInstance_0 = LeftTrackballInputToGameKeyEventAction__sget_instance
         EXIT FUNCTION

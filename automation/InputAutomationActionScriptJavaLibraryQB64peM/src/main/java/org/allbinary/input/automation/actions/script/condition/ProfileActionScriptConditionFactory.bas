@@ -58,24 +58,33 @@ FUNCTION ProfileActionScriptConditionFactory__s_getInstance_1__pO&& (p_node AS _
     jdis = ProfileActionScriptConditionFactory__clinit
     l_node = p_node
         l_profileActionScriptConditionInterface = 0
-        IF (DomSearchHelper__s_getNodeNoThrow_2__hSU(ColorAtActionScriptConditionData__sget_NAME, jm_getChildNodes_0((l_node))) <> 0) THEN
+        IF ((DomSearchHelper__s_getNodeNoThrow_2__hSU(ColorAtActionScriptConditionData__sget_NAME, jm_getChildNodes_0((l_node))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_profileActionScriptConditionInterface = ColorAtActionScriptCondition__new_1((l_node))
             IF (jexc <> 0) THEN
                 ProfileActionScriptConditionFactory__s_getInstance_1__pO = 0
                 EXIT FUNCTION
             END IF
-        ELSEIF (DomSearchHelper__s_getNodeNoThrow_2__hSU(TimeIntervalActionScriptConditionData__sget_NAME, jm_getChildNodes_0((l_node))) <> 0) THEN
+        ELSEIF (jexc <> 0) THEN
+            ProfileActionScriptConditionFactory__s_getInstance_1__pO = 0
+            EXIT FUNCTION
+        ELSEIF ((DomSearchHelper__s_getNodeNoThrow_2__hSU(TimeIntervalActionScriptConditionData__sget_NAME, jm_getChildNodes_0((l_node))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_profileActionScriptConditionInterface = TimeIntervalActionScriptCondition__new_1((l_node))
             IF (jexc <> 0) THEN
                 ProfileActionScriptConditionFactory__s_getInstance_1__pO = 0
                 EXIT FUNCTION
             END IF
-        ELSEIF (DomSearchHelper__s_getNodeNoThrow_2__hSU(AlwaysActionScriptConditionData__sget_NAME, jm_getChildNodes_0((l_node))) <> 0) THEN
+        ELSEIF (jexc <> 0) THEN
+            ProfileActionScriptConditionFactory__s_getInstance_1__pO = 0
+            EXIT FUNCTION
+        ELSEIF ((DomSearchHelper__s_getNodeNoThrow_2__hSU(AlwaysActionScriptConditionData__sget_NAME, jm_getChildNodes_0((l_node))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_profileActionScriptConditionInterface = AlwaysActionScriptCondition__new_1((l_node))
             IF (jexc <> 0) THEN
                 ProfileActionScriptConditionFactory__s_getInstance_1__pO = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ProfileActionScriptConditionFactory__s_getInstance_1__pO = 0
+            EXIT FUNCTION
         END IF
         ProfileActionScriptConditionFactory__s_getInstance_1__pO = l_profileActionScriptConditionInterface
         EXIT FUNCTION

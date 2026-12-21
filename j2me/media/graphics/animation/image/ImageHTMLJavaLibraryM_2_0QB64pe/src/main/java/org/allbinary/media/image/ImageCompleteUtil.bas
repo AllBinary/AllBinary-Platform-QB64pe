@@ -106,7 +106,7 @@ FUNCTION ImageCompleteUtil__m_isReady_3__pOSO__xImage_String_TimeDelayHelper&& (
             ImageCompleteUtil__m_isReady_3__pOSO__xImage_String_TimeDelayHelper = 0
             EXIT FUNCTION
         END IF
-        IF ((jnot(jm_isReady_0((l_playnCoreImage))) <> 0) _ORELSE (jladd(jm_width_0((l_playnCoreImage)), jm_height_0((l_playnCoreImage))) <= 0)) THEN
+        IF (((jnot(jm_isReady_0((l_playnCoreImage))) <> 0) _ORELSE (jladd(jm_width_0((l_playnCoreImage)), jm_height_0((l_playnCoreImage))) <= 0)) _ANDALSO (jexc = 0)) THEN
             jdis = jm_handleTimeout_1__hS((this), (l_name))
             IF (jexc <> 0) THEN
                 ImageCompleteUtil__m_isReady_3__pOSO__xImage_String_TimeDelayHelper = 0
@@ -114,20 +114,29 @@ FUNCTION ImageCompleteUtil__m_isReady_3__pOSO__xImage_String_TimeDelayHelper&& (
             END IF
             ImageCompleteUtil__m_isReady_3__pOSO__xImage_String_TimeDelayHelper = 0
             EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            ImageCompleteUtil__m_isReady_3__pOSO__xImage_String_TimeDelayHelper = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isReady_0((l_image))) <> 0) THEN
-            jdis = jm_init_1__hU((l_image), jm_getImage_0((l_image)))
+        IF ((jnot(jm_isReady_0((l_image))) <> 0) _ANDALSO (jexc = 0)) THEN
+            jdis = jm_init_1__hU__xAny((l_image), jm_getImage_0((l_image)))
             IF (jexc <> 0) THEN
                 ImageCompleteUtil__m_isReady_3__pOSO__xImage_String_TimeDelayHelper = 0
                 EXIT FUNCTION
             END IF
-            IF (jnot(jm_isReady_0((l_image))) <> 0) THEN
+            IF ((jnot(jm_isReady_0((l_image))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = PreLogUtil__s_put_3__hSOS(jr_concat(jr_str("Waiting for Not Ready Image: "), jm_getName_0((l_image))), (this), ImageCompleteUtil__uget_ISREADY((this)))
                 IF (jexc <> 0) THEN
                     ImageCompleteUtil__m_isReady_3__pOSO__xImage_String_TimeDelayHelper = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                ImageCompleteUtil__m_isReady_3__pOSO__xImage_String_TimeDelayHelper = 0
+                EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ImageCompleteUtil__m_isReady_3__pOSO__xImage_String_TimeDelayHelper = 0
+            EXIT FUNCTION
         END IF
         l_commonStrings = CommonStrings__s_getInstance_0
         IF (jexc <> 0) THEN

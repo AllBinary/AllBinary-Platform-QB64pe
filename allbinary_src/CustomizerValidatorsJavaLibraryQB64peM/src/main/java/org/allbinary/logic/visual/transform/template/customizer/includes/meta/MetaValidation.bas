@@ -52,10 +52,16 @@ FUNCTION MetaValidation__init_4&& (this AS _INTEGER64, p_htmlMetaAttributeData A
     END IF
     jdis = MetaValidation__initFields((this))
         jdis = MetaValidation__uset_label((this), (l_label))
-        IF (jm_equals_1__hU((l_htmlMetaAttributeData), jgetf_HTTP_EQUIV(HtmlMetaAttributeDataFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_equals_1__hU((l_htmlMetaAttributeData), jgetf_HTTP_EQUIV(HtmlMetaAttributeDataFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = MetaValidation__uset_httpEquiv((this), (l_attributeValue))
-        ELSEIF (jm_equals_1__hU((l_htmlMetaAttributeData), jgetf_NAME(HtmlMetaAttributeDataFactory__s_getInstance_0)) <> 0) THEN
+        ELSEIF (jexc <> 0) THEN
+            MetaValidation__init_4 = 0
+            EXIT FUNCTION
+        ELSEIF ((jm_equals_1__hU((l_htmlMetaAttributeData), jgetf_NAME(HtmlMetaAttributeDataFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = MetaValidation__uset_name((this), (l_attributeValue))
+        ELSEIF (jexc <> 0) THEN
+            MetaValidation__init_4 = 0
+            EXIT FUNCTION
         END IF
         jdis = MetaValidation__uset_content((this), (l_contentValue))
     MetaValidation__init_4 = 0
@@ -114,12 +120,15 @@ FUNCTION MetaValidation__m_isValid_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(MetaValidation__uget_logUtil((this)), jr_str("Failed to validate form"), (this), jgetf_IS_VALID(MetaValidation__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     MetaValidation__m_isValid_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                MetaValidation__m_isValid_0 = 0
+                EXIT FUNCTION
             END IF
             MetaValidation__m_isValid_0 = 0
             EXIT FUNCTION
@@ -140,18 +149,24 @@ FUNCTION MetaValidation__m_validationInfo_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             MetaValidation__m_validationInfo_0 = jm_toString_0((l_stringBuffer))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(MetaValidation__uget_logUtil((this)), jr_str("Failed to generate validation error info"), (this), jr_str("validationInfo()"), (l_e))
                 IF (jexc <> 0) THEN
                     MetaValidation__m_validationInfo_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                MetaValidation__m_validationInfo_0 = 0
+                EXIT FUNCTION
             END IF
             MetaValidation__m_validationInfo_0 = jr_str("Error Validating Form")
             EXIT FUNCTION

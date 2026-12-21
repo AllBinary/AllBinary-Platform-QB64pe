@@ -166,27 +166,36 @@ FUNCTION LogUtil__m_put_4__pSOSO__xString_Any_String_Any&& (this AS _INTEGER64, 
     l_functionName = p_functionName
     l_exception = p_exception
         IF (l_exception <> 0) THEN
-            IF (jm_compareTo_1__hS(jr_classNameOf((l_exception)), jm_getName_0(jr_str("XmlRpcException"))) = 0) THEN
+            IF ((jm_compareTo_1__hS(jr_classNameOf((l_exception)), jm_getName_0(jr_str("XmlRpcException"))) = 0) _ANDALSO (jexc = 0)) THEN
+                LogUtil__m_put_4__pSOSO__xString_Any_String_Any = 0
+                EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
                 LogUtil__m_put_4__pSOSO__xString_Any_String_Any = 0
                 EXIT FUNCTION
             END IF
-            IF (jm_compareTo_1__hS(jr_classNameOf((l_exception)), jm_getName_0(jr_str("IOException"))) = 0) THEN
+            IF ((jm_compareTo_1__hS(jr_classNameOf((l_exception)), jm_getName_0(jr_str("IOException"))) = 0) _ANDALSO (jexc = 0)) THEN
+                LogUtil__m_put_4__pSOSO__xString_Any_String_Any = 0
+                EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
                 LogUtil__m_put_4__pSOSO__xString_Any_String_Any = 0
                 EXIT FUNCTION
             END IF
-            IF ((LogUtil__uget_isFirstException((this)) <> 0) _ORELSE (jm_isTimeTNT_0(LogUtil__uget_timeDelayHelper((this))) <> 0)) THEN
+            IF (((LogUtil__uget_isFirstException((this)) <> 0) _ORELSE (jm_isTimeTNT_0(LogUtil__uget_timeDelayHelper((this))) <> 0)) _ANDALSO (jexc = 0)) THEN
                 l_className = jgetf_EMPTY(CommonStrings__s_getInstance_0)
                 IF (jexc <> 0) THEN
                     LogUtil__m_put_4__pSOSO__xString_Any_String_Any = 0
                     EXIT FUNCTION
                 END IF
                 jdis = LogUtil__uset_isFirstException((this), 0)
-                IF ((l_anyType <> 0) _ANDALSO (jr_classNameOf((l_anyType)) <> 0)) THEN
+                IF (((l_anyType <> 0) _ANDALSO (jr_classNameOf((l_anyType)) <> 0)) _ANDALSO (jexc = 0)) THEN
                     l_className = jr_newString1(jr_classNameOf((l_anyType)))
                     IF (jexc <> 0) THEN
                         LogUtil__m_put_4__pSOSO__xString_Any_String_Any = 0
                         EXIT FUNCTION
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    LogUtil__m_put_4__pSOSO__xString_Any_String_Any = 0
+                    EXIT FUNCTION
                 END IF
                 l_message = jm_get_4__hSSSO__xString_String_String_Any(LogFormatUtil__s_getInstance_0, (l_className), (l_functionName), (l_specialMessage), (l_exception))
                 IF (jexc <> 0) THEN
@@ -252,6 +261,9 @@ FUNCTION LogUtil__m_put_4__pSOSO__xString_Any_String_Any&& (this AS _INTEGER64, 
                     LogUtil__m_put_4__pSOSO__xString_Any_String_Any = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                LogUtil__m_put_4__pSOSO__xString_Any_String_Any = 0
+                EXIT FUNCTION
             END IF
         END IF
     LogUtil__m_put_4__pSOSO__xString_Any_String_Any = 0

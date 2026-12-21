@@ -88,9 +88,21 @@ FUNCTION TransformTemplateCustomizerUtil__init_0&& (this AS _INTEGER64)
         END IF
         jdis = TransformTemplateCustomizerUtil__uset_GLOBALS_NEW((this), jr_concat(GLOBALS2__sget_NEW, (l_SPACE)))
         jdis = TransformTemplateCustomizerUtil__uset_GLOBALS_INSERT((this), jr_concat(jgetf_INSERT((l_commonStrings)), (l_SPACE)))
+        IF (jexc <> 0) THEN
+            TransformTemplateCustomizerUtil__init_0 = 0
+            EXIT FUNCTION
+        END IF
         jdis = TransformTemplateCustomizerUtil__uset_GLOBALS_DELETE((this), jr_concat(jgetf_DELETE((l_commonStrings)), (l_SPACE)))
+        IF (jexc <> 0) THEN
+            TransformTemplateCustomizerUtil__init_0 = 0
+            EXIT FUNCTION
+        END IF
         jdis = TransformTemplateCustomizerUtil__uset_GLOBALS_EDIT((this), jr_concat(GLOBALS2__sget_EDIT, (l_SPACE)))
         jdis = TransformTemplateCustomizerUtil__uset_GLOBALS_UPDATE((this), jr_concat(jgetf_UPDATE((l_commonStrings)), (l_SPACE)))
+        IF (jexc <> 0) THEN
+            TransformTemplateCustomizerUtil__init_0 = 0
+            EXIT FUNCTION
+        END IF
     TransformTemplateCustomizerUtil__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -187,12 +199,15 @@ FUNCTION TransformTemplateCustomizerUtil__m_getPageNameHack_2__pSS&& (this AS _I
             TransformTemplateCustomizerUtil__m_getPageNameHack_2__pSS = 0
             EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(TransformTemplateCustomizerUtil__uget_logUtil((this)), jr_concat(jr_str("RootViewName for ObjectConfig: "), (l_rootViewName)), (this), jr_str("getPageNameHack"))
             IF (jexc <> 0) THEN
                 TransformTemplateCustomizerUtil__m_getPageNameHack_2__pSS = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            TransformTemplateCustomizerUtil__m_getPageNameHack_2__pSS = 0
+            EXIT FUNCTION
         END IF
         TransformTemplateCustomizerUtil__m_getPageNameHack_2__pSS = l_rootViewName
         EXIT FUNCTION

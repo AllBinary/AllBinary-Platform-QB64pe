@@ -103,12 +103,15 @@ FUNCTION UserEmailEventsConfiguration__m_init_0&& (this AS _INTEGER64)
             UserEmailEventsConfiguration__m_init_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(UserEmailEventsConfiguration__uget_logUtil((this)), jgetf_CONSTRUCTOR(UserEmailEventsConfiguration__uget_commonStrings((this))), (this), jr_str(" Constructor"))
             IF (jexc <> 0) THEN
                 UserEmailEventsConfiguration__m_init_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            UserEmailEventsConfiguration__m_init_0 = 0
+            EXIT FUNCTION
         END IF
     UserEmailEventsConfiguration__m_init_0 = 0
     EXIT FUNCTION
@@ -122,12 +125,15 @@ END FUNCTION
 FUNCTION UserEmailEventsConfiguration__m_addUserEmailEventConfiguration_1__pO__xUserEmailEventConfigurationInterface&& (this AS _INTEGER64, p_userEmailEventConfigurationInterface AS _INTEGER64)
     DIM l_userEmailEventConfigurationInterface AS _INTEGER64
     l_userEmailEventConfigurationInterface = p_userEmailEventConfigurationInterface
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(UserEmailEventsConfiguration__uget_logUtil((this)), jr_concat(jr_str("Adding: "), jm_log_0((l_userEmailEventConfigurationInterface))), (this), jr_str("addUserEmailEventConfiguration"))
             IF (jexc <> 0) THEN
                 UserEmailEventsConfiguration__m_addUserEmailEventConfiguration_1__pO__xUserEmailEventConfigurationInterface = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            UserEmailEventsConfiguration__m_addUserEmailEventConfiguration_1__pO__xUserEmailEventConfigurationInterface = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_put_2__hSO__xString_UserEmailEventConfigurationInterface(UserEmailEventsConfiguration__uget_emailEventHashMap((this)), jm_getName_0((l_userEmailEventConfigurationInterface)), (l_userEmailEventConfigurationInterface))
         IF (jexc <> 0) THEN

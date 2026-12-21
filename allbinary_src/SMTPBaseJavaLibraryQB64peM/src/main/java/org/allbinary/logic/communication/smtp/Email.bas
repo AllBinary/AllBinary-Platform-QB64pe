@@ -242,7 +242,7 @@ FUNCTION Email__m_init_7__pSSSSSSS&& (this AS _INTEGER64, p_from AS _INTEGER64, 
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jnot(jm_isEmpty_1__hS((l_stringValidationUtil), (l_htmlAttachment))) <> 0) THEN
+            IF ((jnot(jm_isEmpty_1__hS((l_stringValidationUtil), (l_htmlAttachment))) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_internetHeaders = InternetHeaders__new_0
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -251,16 +251,20 @@ FUNCTION Email__m_init_7__pSSSSSSS&& (this AS _INTEGER64, p_from AS _INTEGER64, 
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jnot(jm_isEmpty_1__hS((l_stringValidationUtil), (l_contentBase))) <> 0) THEN
+                IF ((jnot(jm_isEmpty_1__hS((l_stringValidationUtil), (l_contentBase))) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_addHeader_2__hSS((l_internetHeaders), jr_str("Content-Base"), (l_contentBase))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 jdis = jr_aset((l_mimeBodyParts), 1, MimeBodyPart__new_2((l_internetHeaders), jm_getBytes_0((l_htmlAttachment))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             jdis = jm_init_8__hSOAAAASA((this), (l_server), 0, jr_ain4(jr_newArray(1), 0, InternetAddress__new_1((l_from)), 0, 0, 0), jr_ain4(jr_newArray(1), 0, InternetAddress__new_1((l_to)), 0, 0, 0), 0, 0, (l_subject), (l_mimeBodyParts))
             IF (jexc <> 0) THEN
@@ -271,7 +275,7 @@ FUNCTION Email__m_init_7__pSSSSSSS&& (this AS _INTEGER64, p_from AS _INTEGER64, 
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_commonStrings = CommonStrings__s_getInstance_0
                 IF (jexc <> 0) THEN
                     Email__m_init_7__pSSSSSSS = 0
@@ -282,6 +286,9 @@ FUNCTION Email__m_init_7__pSSSSSSS&& (this AS _INTEGER64, p_from AS _INTEGER64, 
                     Email__m_init_7__pSSSSSSS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                Email__m_init_7__pSSSSSSS = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
@@ -311,7 +318,7 @@ FUNCTION Email__m_init_8__pSOAAAASA__xString_Authenticator_InternetAddressA_Inte
     DIM l_printStream AS _INTEGER64
     DIM l_mimeMultipart AS _INTEGER64
     DIM l_i AS _INTEGER64
-    DIM jfirst_N76150 AS _INTEGER64
+    DIM jfirst_N76164 AS _INTEGER64
     l_server = p_server
     l_authenticator = p_authenticator
     l_addresses_from = p_addresses_from
@@ -335,29 +342,36 @@ FUNCTION Email__m_init_8__pSOAAAASA__xString_Authenticator_InternetAddressA_Inte
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_hostName)) <> 0) THEN
-                IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_hostName)) <> 0) _ANDALSO (jexc = 0)) THEN
+                IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_putF_3__hSOS(Email__uget_logUtil((this)), jr_str("Unable to get HostName so using fake"), (this), jr_str("init()"))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 jdis = jm_put_2__hSS(Email__uget_properties((this)), Email__sget_SMTP_LOCAL_HOST, jr_str("FakeHostName"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(Email__uget_logUtil((this)), jr_str("Continuing on Exception: Unable to get HostName"), (this), jr_str("init()"), (l_e))
                 IF (jexc <> 0) THEN
                     Email__m_init_8__pSOAAAASA__xString_Authenticator_InternetAddressA_InternetAddressA_InternetAddressA_InternetAddressA_String_MimeBodyPartA = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                Email__m_init_8__pSOAAAASA__xString_Authenticator_InternetAddressA_InternetAddressA_InternetAddressA_InternetAddressA_String_MimeBodyPartA = 0
+                EXIT FUNCTION
             END IF
             jdis = jm_put_2__hSS(Email__uget_properties((this)), Email__sget_SMTP_LOCAL_HOST, jr_str("FakeHostName"))
             IF (jexc <> 0) THEN
@@ -440,13 +454,13 @@ FUNCTION Email__m_init_8__pSOAAAASA__xString_Authenticator_InternetAddressA_Inte
         END IF
         
             l_i = 0
-            jfirst_N76150 = -1
+            jfirst_N76164 = -1
             DO
-                IF (NOT jfirst_N76150) THEN
+                IF (NOT jfirst_N76164) THEN
                     l_i = ji((l_i + 1))
                 END IF
-                jfirst_N76150 = 0
-                IF (NOT (l_i < jr_alen((l_mimeBodyParts)))) THEN
+                jfirst_N76164 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (l_i < jr_alen((l_mimeBodyParts))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jm_addBodyPart_1__hO((l_mimeMultipart), jr_aget((l_mimeBodyParts), (l_i)))
@@ -493,12 +507,12 @@ FUNCTION Email__m_toHashMap_0&& (this AS _INTEGER64)
     DIM l_hashMap AS _INTEGER64
     DIM l_addresses AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N76968 AS _INTEGER64
-    DIM jfirst_N77207 AS _INTEGER64
-    DIM jfirst_N77446 AS _INTEGER64
-    DIM jfirst_N77685 AS _INTEGER64
+    DIM jfirst_N76982 AS _INTEGER64
+    DIM jfirst_N77221 AS _INTEGER64
+    DIM jfirst_N77460 AS _INTEGER64
+    DIM jfirst_N77699 AS _INTEGER64
     DIM l_mimeMultipart AS _INTEGER64
-    DIM jfirst_N77974 AS _INTEGER64
+    DIM jfirst_N77988 AS _INTEGER64
     DIM l_content AS _INTEGER64
     DIM l_e AS _INTEGER64
         DO
@@ -517,13 +531,13 @@ FUNCTION Email__m_toHashMap_0&& (this AS _INTEGER64)
             IF (l_addresses <> 0) THEN
                 
                     l_index = 0
-                    jfirst_N76968 = -1
+                    jfirst_N76982 = -1
                     DO
-                        IF (NOT jfirst_N76968) THEN
+                        IF (NOT jfirst_N76982) THEN
                             l_index = ji((l_index + 1))
                         END IF
-                        jfirst_N76968 = 0
-                        IF (NOT (l_index < jr_alen((l_addresses)))) THEN
+                        jfirst_N76982 = 0
+                        IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_addresses))) _ORELSE (jexc <> 0))) THEN
                             EXIT DO
                         END IF
                     jdis = jm_put_2__hSS((l_hashMap), EmailData__sget_FROM, jm_toString_0(jr_aget((l_addresses), (l_index))))
@@ -535,20 +549,20 @@ FUNCTION Email__m_toHashMap_0&& (this AS _INTEGER64)
                     EXIT DO
                 END IF
             END IF
-            l_addresses = jm_getRecipients_1__hS(Email__uget_msg((this)), jgetf_TO(Message__sget_RecipientType))
+            jdis = jasg(l_addresses, jm_getRecipients_1__hS(Email__uget_msg((this)), jgetf_TO(Message__sget_RecipientType)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             IF (l_addresses <> 0) THEN
                 
                     l_index = 0
-                    jfirst_N77207 = -1
+                    jfirst_N77221 = -1
                     DO
-                        IF (NOT jfirst_N77207) THEN
+                        IF (NOT jfirst_N77221) THEN
                             l_index = ji((l_index + 1))
                         END IF
-                        jfirst_N77207 = 0
-                        IF (NOT (l_index < jr_alen((l_addresses)))) THEN
+                        jfirst_N77221 = 0
+                        IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_addresses))) _ORELSE (jexc <> 0))) THEN
                             EXIT DO
                         END IF
                     jdis = jm_put_2__hSS((l_hashMap), EmailData__sget_TO, jm_toString_0(jr_aget((l_addresses), (l_index))))
@@ -560,20 +574,20 @@ FUNCTION Email__m_toHashMap_0&& (this AS _INTEGER64)
                     EXIT DO
                 END IF
             END IF
-            l_addresses = jm_getRecipients_1__hS(Email__uget_msg((this)), jgetf_CC(Message__sget_RecipientType))
+            jdis = jasg(l_addresses, jm_getRecipients_1__hS(Email__uget_msg((this)), jgetf_CC(Message__sget_RecipientType)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             IF (l_addresses <> 0) THEN
                 
                     l_index = 0
-                    jfirst_N77446 = -1
+                    jfirst_N77460 = -1
                     DO
-                        IF (NOT jfirst_N77446) THEN
+                        IF (NOT jfirst_N77460) THEN
                             l_index = ji((l_index + 1))
                         END IF
-                        jfirst_N77446 = 0
-                        IF (NOT (l_index < jr_alen((l_addresses)))) THEN
+                        jfirst_N77460 = 0
+                        IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_addresses))) _ORELSE (jexc <> 0))) THEN
                             EXIT DO
                         END IF
                     jdis = jm_put_2__hSS((l_hashMap), EmailData__sget_CC, jm_toString_0(jr_aget((l_addresses), (l_index))))
@@ -585,20 +599,20 @@ FUNCTION Email__m_toHashMap_0&& (this AS _INTEGER64)
                     EXIT DO
                 END IF
             END IF
-            l_addresses = jm_getRecipients_1__hS(Email__uget_msg((this)), jgetf_BCC(Message__sget_RecipientType))
+            jdis = jasg(l_addresses, jm_getRecipients_1__hS(Email__uget_msg((this)), jgetf_BCC(Message__sget_RecipientType)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             IF (l_addresses <> 0) THEN
                 
                     l_index = 0
-                    jfirst_N77685 = -1
+                    jfirst_N77699 = -1
                     DO
-                        IF (NOT jfirst_N77685) THEN
+                        IF (NOT jfirst_N77699) THEN
                             l_index = ji((l_index + 1))
                         END IF
-                        jfirst_N77685 = 0
-                        IF (NOT (l_index < jr_alen((l_addresses)))) THEN
+                        jfirst_N77699 = 0
+                        IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_addresses))) _ORELSE (jexc <> 0))) THEN
                             EXIT DO
                         END IF
                     jdis = jm_put_2__hSS((l_hashMap), EmailData__sget_BCC, jm_toString_0(jr_aget((l_addresses), (l_index))))
@@ -621,13 +635,13 @@ FUNCTION Email__m_toHashMap_0&& (this AS _INTEGER64)
             IF (l_mimeMultipart <> 0) THEN
                 
                     l_index = 0
-                    jfirst_N77974 = -1
+                    jfirst_N77988 = -1
                     DO
-                        IF (NOT jfirst_N77974) THEN
+                        IF (NOT jfirst_N77988) THEN
                             l_index = ji((l_index + 1))
                         END IF
-                        jfirst_N77974 = 0
-                        IF (NOT (l_index < jm_getCount_0((l_mimeMultipart)))) THEN
+                        jfirst_N77988 = 0
+                        IF ((jexc <> 0) _ORELSE (NOT (l_index < jm_getCount_0((l_mimeMultipart))) _ORELSE (jexc <> 0))) THEN
                             EXIT DO
                         END IF
                     l_content = jm_getContent_0(jm_getBodyPart_1__hI((l_mimeMultipart), (l_index)))
@@ -650,12 +664,15 @@ FUNCTION Email__m_toHashMap_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(Email__uget_logUtil((this)), jgetf_EXCEPTION(Email__uget_commonStrings((this))), (this), jr_str("toHashMap()"), (l_e))
                 IF (jexc <> 0) THEN
                     Email__m_toHashMap_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                Email__m_toHashMap_0 = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN

@@ -88,15 +88,18 @@ FUNCTION ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int&& (this AS _
             ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isMutable_0((l_image)) <> 0) THEN
+        IF ((jm_isMutable_0((l_image)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_originalPlayNImage = 0
-            IF (jm_isMutable_0((l_originalImage)) <> 0) THEN
+            IF ((jm_isMutable_0((l_originalImage)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_originalHTMLImage = l_originalImage
                 l_originalPlayNImage = jm_getImage_0((l_originalHTMLImage))
                 IF (jexc <> 0) THEN
                     ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int = 0
+                EXIT FUNCTION
             ELSE
                 l_originalHTMLImage = l_originalImage
                 l_originalPlayNImage = jm_getImage_0((l_originalHTMLImage))
@@ -132,6 +135,9 @@ FUNCTION ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int&& (this AS _
                 EXIT FUNCTION
             END IF
             ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int = l_image
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int = 0
             EXIT FUNCTION
         ELSE
             jdis = jthrow(Exception__new_1(jr_str("Not Mutable")))

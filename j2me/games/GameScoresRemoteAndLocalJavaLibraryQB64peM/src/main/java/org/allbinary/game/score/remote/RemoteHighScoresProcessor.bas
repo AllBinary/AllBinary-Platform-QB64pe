@@ -94,7 +94,7 @@ FUNCTION RemoteHighScoresProcessor__m_process_3__pOOO__xRemoteHighScores_AbeClie
             RemoteHighScoresProcessor__m_process_3__pOOO__xRemoteHighScores_AbeClientInformationInterface_GameInfo = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_putAll_2__hUO(HashtableUtil__s_getInstance_0, jm_toHashtable_0((l_gameInfo)), (l_hashtable))
+        jdis = jm_putAll_2__hUO__xABHashtable_ABHashtable(HashtableUtil__s_getInstance_0, jm_toHashtable_0((l_gameInfo)), (l_hashtable))
         IF (jexc <> 0) THEN
             RemoteHighScoresProcessor__m_process_3__pOOO__xRemoteHighScores_AbeClientInformationInterface_GameInfo = 0
             EXIT FUNCTION
@@ -114,7 +114,7 @@ FUNCTION RemoteHighScoresProcessor__m_process_3__pOOO__xRemoteHighScores_AbeClie
             RemoteHighScoresProcessor__m_process_3__pOOO__xRemoteHighScores_AbeClientInformationInterface_GameInfo = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hUS((l_hashtable), jgetf_ORIENTATION((l_displayInfoSingleton)), jm_toStringb_1__hZ(BooleanFactory__s_getInstance_0, jm_isPortrait_0((l_displayInfoSingleton))))
+        jdis = jm_put_2__hSS((l_hashtable), jgetf_ORIENTATION((l_displayInfoSingleton)), jm_toStringb_1__hZ(BooleanFactory__s_getInstance_0, jm_isPortrait_0((l_displayInfoSingleton))))
         IF (jexc <> 0) THEN
             RemoteHighScoresProcessor__m_process_3__pOOO__xRemoteHighScores_AbeClientInformationInterface_GameInfo = 0
             EXIT FUNCTION

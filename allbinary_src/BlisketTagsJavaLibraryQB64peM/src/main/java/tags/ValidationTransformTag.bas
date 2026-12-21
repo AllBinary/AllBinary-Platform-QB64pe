@@ -97,18 +97,24 @@ FUNCTION ValidationTransformTag__m_isValid_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             ValidationTransformTag__m_isValid_0 = jm_booleanValue_0((l_result))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(ValidationTransformTag__uget_logUtil((this)), jgetf_EXCEPTION(ValidationTransformTag__uget_commonStrings((this))), (this), jgetf_IS_VALID(ValidationTransformTag__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     ValidationTransformTag__m_isValid_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                ValidationTransformTag__m_isValid_0 = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
@@ -148,12 +154,15 @@ FUNCTION ValidationTransformTag__m_validationInfo_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(ValidationTransformTag__uget_logUtil((this)), jgetf_EXCEPTION(ValidationTransformTag__uget_commonStrings((this))), (this), jr_str("validationInfo()"), (l_e))
                 IF (jexc <> 0) THEN
                     ValidationTransformTag__m_validationInfo_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                ValidationTransformTag__m_validationInfo_0 = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
@@ -173,7 +182,7 @@ FUNCTION ValidationTransformTag__m_doStartTag_0&& (this AS _INTEGER64)
     DIM l_request AS _INTEGER64
     DIM l_e AS _INTEGER64
         DO
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_stringBuffer = StringMaker__new_0
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -194,7 +203,7 @@ FUNCTION ValidationTransformTag__m_doStartTag_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_append_1__hU((l_stringBuffer), jm_getObjectFile_0((this)))
+                jdis = jm_append_1__hS((l_stringBuffer), jm_getObjectFile_0((this)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -210,17 +219,19 @@ FUNCTION ValidationTransformTag__m_doStartTag_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             jdis = jm_setHelper_0((this))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_isValid_0((this)) <> 0) THEN
+            IF ((jm_isValid_0((this)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = TransformTag__m_doStartTag_0((this))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                     l_stringBuffer = StringMaker__new_0
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -229,7 +240,7 @@ FUNCTION ValidationTransformTag__m_doStartTag_0&& (this AS _INTEGER64)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_append_1__hU((l_stringBuffer), jm_getObjectFile_0((this)))
+                    jdis = jm_append_1__hS((l_stringBuffer), jm_getObjectFile_0((this)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -245,6 +256,8 @@ FUNCTION ValidationTransformTag__m_doStartTag_0&& (this AS _INTEGER64)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 IF (ValidationTransformTag__uget_logic((this)) <> 0) THEN
                     ValidationTransformTag__m_doStartTag_0 = ValidationTransformTag__uget_EVAL_BODY_INCLUDE((this))
@@ -253,12 +266,14 @@ FUNCTION ValidationTransformTag__m_doStartTag_0&& (this AS _INTEGER64)
                     ValidationTransformTag__m_doStartTag_0 = ValidationTransformTag__uget_SKIP_BODY((this))
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
-                jdis = jm_print_1(jm_getOut_0(ValidationTransformTag__uget_pageContext((this))), jr_strOf(jm_validationInfo_0((this))))
+                jdis = jm_print_1__hS(jm_getOut_0(ValidationTransformTag__uget_pageContext((this))), jm_validationInfo_0((this)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                     l_stringBuffer = StringMaker__new_0
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -267,7 +282,7 @@ FUNCTION ValidationTransformTag__m_doStartTag_0&& (this AS _INTEGER64)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_append_1__hU((l_stringBuffer), jm_getObjectFile_0((this)))
+                    jdis = jm_append_1__hS((l_stringBuffer), jm_getObjectFile_0((this)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -287,6 +302,8 @@ FUNCTION ValidationTransformTag__m_doStartTag_0&& (this AS _INTEGER64)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 IF (ValidationTransformTag__uget_logic((this)) <> 0) THEN
                     ValidationTransformTag__m_doStartTag_0 = ValidationTransformTag__uget_SKIP_BODY((this))
@@ -327,12 +344,15 @@ FUNCTION ValidationTransformTag__m_doStartTag_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ValidationTransformTag__m_doEndTag_0&& (this AS _INTEGER64)
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(ValidationTransformTag__uget_logUtil((this)), jr_str("Tag Ended"), (this), jr_str("doEndTag"))
             IF (jexc <> 0) THEN
                 ValidationTransformTag__m_doEndTag_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ValidationTransformTag__m_doEndTag_0 = 0
+            EXIT FUNCTION
         END IF
         jdis = ValidationTransformTag__uset_logic((this), 1)
         ValidationTransformTag__m_doEndTag_0 = TransformTag__m_doEndTag_0((this))

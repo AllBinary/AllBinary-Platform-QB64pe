@@ -37,6 +37,10 @@ FUNCTION WeblisketSession__init_2&& (this AS _INTEGER64, p_hashMap AS _INTEGER64
     l_hashMap = p_hashMap
     l_pageContext = p_pageContext
         jdis = WeblisketSession__init_b_2((this), (l_hashMap), jm_getRequest_0((l_pageContext)))
+        IF (jexc <> 0) THEN
+            WeblisketSession__init_2 = 0
+            EXIT FUNCTION
+        END IF
     WeblisketSession__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -72,12 +76,15 @@ FUNCTION WeblisketSession__init_b_2&& (this AS _INTEGER64, p_hashMap AS _INTEGER
             WeblisketSession__init_b_2 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_getStoreName_0((this)) = 0) THEN
+        IF ((jm_getStoreName_0((this)) = 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setStoreName_1__hO__xString((this), jm_get_1__hS((l_propertiesHashMap), jgetf_NAME(StoreFrontData__s_getInstance_0)))
             IF (jexc <> 0) THEN
                 WeblisketSession__init_b_2 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            WeblisketSession__init_b_2 = 0
+            EXIT FUNCTION
         END IF
     WeblisketSession__init_b_2 = 0
     EXIT FUNCTION
@@ -167,7 +174,7 @@ END FUNCTION
 FUNCTION WeblisketSession__m_setTimeout_1__pS&& (this AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     l_value = p_value
-        jdis = jm_setAttribute_2__hUS(WeblisketSession__uget_session((this)), WeblisketSessionData__sget_TIMEOUT, (l_value))
+        jdis = jm_setAttribute_2__hSS(WeblisketSession__uget_session((this)), WeblisketSessionData__sget_TIMEOUT, (l_value))
         IF (jexc <> 0) THEN
             WeblisketSession__m_setTimeout_1__pS = 0
             EXIT FUNCTION
@@ -223,7 +230,7 @@ FUNCTION WeblisketSession__m_getAttempts_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION WeblisketSession__m_getTimeout_0&& (this AS _INTEGER64)
-        WeblisketSession__m_getTimeout_0 = jm_getAttribute_1__hU(WeblisketSession__uget_session((this)), WeblisketSessionData__sget_TIMEOUT)
+        WeblisketSession__m_getTimeout_0 = jm_getAttribute_1__hS(WeblisketSession__uget_session((this)), WeblisketSessionData__sget_TIMEOUT)
         EXIT FUNCTION
     WeblisketSession__m_getTimeout_0 = 0
     EXIT FUNCTION
@@ -242,7 +249,7 @@ FUNCTION WeblisketSession__m_getRole_0&& (this AS _INTEGER64)
             EXIT FUNCTION
         END IF
         IF (l_userRole <> 0) THEN
-            WeblisketSession__m_getRole_0 = UserRoleB__s_getRole_1__hU(jm_getRole_0(jm_getBasicUserRole_0((l_userRole))))
+            WeblisketSession__m_getRole_0 = UserRoleB__s_getRole_1__hS(jm_getRole_0(jm_getBasicUserRole_0((l_userRole))))
             EXIT FUNCTION
         ELSE
             WeblisketSession__m_getRole_0 = 0
@@ -255,7 +262,7 @@ FUNCTION WeblisketSession__m_getOrder_0&& (this AS _INTEGER64)
     DIM l_storeFrontInterface AS _INTEGER64
     DIM l_basketName AS _INTEGER64
     DIM l_orderInterface AS _INTEGER64
-        l_storeFrontInterface = StoreFrontFactory__s_getInstance_1__hO(jm_getStoreName_0((this)))
+        l_storeFrontInterface = StoreFrontFactory__s_getInstance_1__hS(jm_getStoreName_0((this)))
         IF (jexc <> 0) THEN
             WeblisketSession__m_getOrder_0 = 0
             EXIT FUNCTION
@@ -265,7 +272,7 @@ FUNCTION WeblisketSession__m_getOrder_0&& (this AS _INTEGER64)
             WeblisketSession__m_getOrder_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_basketName))) <> 0) THEN
+        IF ((jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_basketName))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_orderInterface = jm_getAttribute_1__hS(WeblisketSession__uget_session((this)), (l_basketName))
             IF (jexc <> 0) THEN
                 WeblisketSession__m_getOrder_0 = 0
@@ -284,6 +291,9 @@ FUNCTION WeblisketSession__m_getOrder_0&& (this AS _INTEGER64)
                 EXIT FUNCTION
             END IF
             WeblisketSession__m_getOrder_0 = l_orderInterface
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            WeblisketSession__m_getOrder_0 = 0
             EXIT FUNCTION
         ELSE
             jdis = jthrow(Exception__new_1(jr_str("Basket Name Not Found")))
@@ -312,7 +322,7 @@ FUNCTION WeblisketSession__m_clear_0&& (this AS _INTEGER64)
             WeblisketSession__m_clear_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_removeAttribute_1__hU(WeblisketSession__uget_session((this)), WeblisketSessionData__sget_TIMEOUT)
+        jdis = jm_removeAttribute_1__hS(WeblisketSession__uget_session((this)), WeblisketSessionData__sget_TIMEOUT)
         IF (jexc <> 0) THEN
             WeblisketSession__m_clear_0 = 0
             EXIT FUNCTION
@@ -345,7 +355,7 @@ END FUNCTION
 FUNCTION WeblisketSession__m_removeBasket_0&& (this AS _INTEGER64)
     DIM l_storeFrontInterface AS _INTEGER64
     DIM l_basketName AS _INTEGER64
-        l_storeFrontInterface = StoreFrontFactory__s_getInstance_1__hO(jm_getStoreName_0((this)))
+        l_storeFrontInterface = StoreFrontFactory__s_getInstance_1__hS(jm_getStoreName_0((this)))
         IF (jexc <> 0) THEN
             WeblisketSession__m_removeBasket_0 = 0
             EXIT FUNCTION
@@ -355,12 +365,15 @@ FUNCTION WeblisketSession__m_removeBasket_0&& (this AS _INTEGER64)
             WeblisketSession__m_removeBasket_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_basketName))) <> 0) THEN
+        IF ((jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_basketName))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_removeAttribute_1__hS(WeblisketSession__uget_session((this)), (l_basketName))
             IF (jexc <> 0) THEN
                 WeblisketSession__m_removeBasket_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            WeblisketSession__m_removeBasket_0 = 0
+            EXIT FUNCTION
         END IF
     WeblisketSession__m_removeBasket_0 = 0
     EXIT FUNCTION

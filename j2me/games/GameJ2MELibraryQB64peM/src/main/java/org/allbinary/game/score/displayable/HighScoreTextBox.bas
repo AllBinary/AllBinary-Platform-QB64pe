@@ -88,7 +88,7 @@ FUNCTION HighScoreTextBox__init_9&& (this AS _INTEGER64, p_highScoresFactoryInte
             HighScoreTextBox__init_9 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isOverScan_0((l_operatingSystemInterface)) <> 0) THEN
+        IF ((jm_isOverScan_0((l_operatingSystemInterface)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_username = jm_getUserName_0(InApplicationPurchaseFactory__s_getInstance_0)
             IF (jexc <> 0) THEN
                 HighScoreTextBox__init_9 = 0
@@ -99,6 +99,9 @@ FUNCTION HighScoreTextBox__init_9&& (this AS _INTEGER64, p_highScoresFactoryInte
                 HighScoreTextBox__init_9 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            HighScoreTextBox__init_9 = 0
+            EXIT FUNCTION
         END IF
     HighScoreTextBox__init_9 = 0
     EXIT FUNCTION

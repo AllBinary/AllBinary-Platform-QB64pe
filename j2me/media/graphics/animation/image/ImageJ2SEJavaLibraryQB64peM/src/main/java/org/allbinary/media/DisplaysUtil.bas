@@ -107,6 +107,10 @@ FUNCTION DisplaysUtil__m_getScreenSizesAsRectangleArray_0&& (this AS _INTEGER64)
         l_displayMode = 0
         l_rectangle = 0
         l_size = jr_alen((l_graphicsDeviceArray))
+        IF (jexc <> 0) THEN
+            DisplaysUtil__m_getScreenSizesAsRectangleArray_0 = 0
+            EXIT FUNCTION
+        END IF
         l_rectangleArray = jr_newArray((l_size))
         IF (jexc <> 0) THEN
             DisplaysUtil__m_getScreenSizesAsRectangleArray_0 = 0

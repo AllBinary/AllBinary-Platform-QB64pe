@@ -101,8 +101,11 @@ END FUNCTION
 FUNCTION MediaData__m_isConvertableTo_1__pO__xMediaData&& (this AS _INTEGER64, p_mediaData AS _INTEGER64)
     DIM l_mediaData AS _INTEGER64
     l_mediaData = p_mediaData
-        IF ((this = jgetf_GIF(MediaDataFactory__s_getInstance_0)) _ANDALSO (l_mediaData = jgetf_JPG(MediaDataFactory__s_getInstance_0))) THEN
+        IF (((this = jgetf_GIF(MediaDataFactory__s_getInstance_0)) _ANDALSO (l_mediaData = jgetf_JPG(MediaDataFactory__s_getInstance_0))) _ANDALSO (jexc = 0)) THEN
             MediaData__m_isConvertableTo_1__pO__xMediaData = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            MediaData__m_isConvertableTo_1__pO__xMediaData = 0
             EXIT FUNCTION
         END IF
         MediaData__m_isConvertableTo_1__pO__xMediaData = 0

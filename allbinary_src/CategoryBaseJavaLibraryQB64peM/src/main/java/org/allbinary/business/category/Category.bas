@@ -83,12 +83,15 @@ FUNCTION Category__init_1&& (this AS _INTEGER64, p_categoryPropertiesFactoryInte
         EXIT FUNCTION
     END IF
     jdis = Category__initFields((this))
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(Category__uget_logUtil((this)), jgetf_CONSTRUCTOR(Category__uget_commonStrings((this))), (this), jr_str("Category(CategoryPropertiesFactoryInterface)"))
             IF (jexc <> 0) THEN
                 Category__init_1 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            Category__init_1 = 0
+            EXIT FUNCTION
         END IF
         jdis = Category__uset_categoryPropertiesInterface((this), jm_getInstance_0((l_categoryPropertiesFactoryInterface)))
         IF (jexc <> 0) THEN
@@ -224,7 +227,7 @@ FUNCTION Category__m_getRootFilePath_0&& (this AS _INTEGER64)
             Category__m_getRootFilePath_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isRoot_0(jm_getProperties_0((l_categoryInterface))) <> 0) THEN
+        IF ((jm_isRoot_0(jm_getProperties_0((l_categoryInterface))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_rootCategoryPropertiesInterface = jm_getProperties_0((l_categoryInterface))
             IF (jexc <> 0) THEN
                 Category__m_getRootFilePath_0 = 0
@@ -235,6 +238,9 @@ FUNCTION Category__m_getRootFilePath_0&& (this AS _INTEGER64)
                 Category__m_getRootFilePath_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            Category__m_getRootFilePath_0 = 0
+            EXIT FUNCTION
         END IF
         Category__m_getRootFilePath_0 = l_rootAbPath
         EXIT FUNCTION
@@ -287,12 +293,15 @@ FUNCTION Category__m_addChild_1__pO__xCategoryInterface&& (this AS _INTEGER64, p
             Category__m_addChild_1__pO__xCategoryInterface = 0
             EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(Category__uget_logUtil((this)), jr_str("adding"), (this), jr_str("addChild"))
             IF (jexc <> 0) THEN
                 Category__m_addChild_1__pO__xCategoryInterface = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            Category__m_addChild_1__pO__xCategoryInterface = 0
+            EXIT FUNCTION
         END IF
         l_childCategoryHierarchyInterface = jm_getHierarchy_0((l_categoryInterface))
         IF (jexc <> 0) THEN
@@ -304,7 +313,7 @@ FUNCTION Category__m_addChild_1__pO__xCategoryInterface&& (this AS _INTEGER64, p
             Category__m_addChild_1__pO__xCategoryInterface = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setRoot_1__hU((l_childCategoryHierarchyInterface), jm_getRoot_0(jm_getHierarchy_0((this))))
+        jdis = jm_setRoot_1__hU__xCategoryInterface((l_childCategoryHierarchyInterface), jm_getRoot_0(jm_getHierarchy_0((this))))
         IF (jexc <> 0) THEN
             Category__m_addChild_1__pO__xCategoryInterface = 0
             EXIT FUNCTION
@@ -336,7 +345,7 @@ FUNCTION Category__m_removeChild_1__pO__xCategoryInterface&& (this AS _INTEGER64
     DIM l_bool_return AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N75123 AS _INTEGER64
+    DIM jfirst_N75182 AS _INTEGER64
     DIM l_anyType AS _INTEGER64
     DIM l_currentCategoryInterface AS _INTEGER64
     l_categoryInterface = p_categoryInterface
@@ -353,28 +362,32 @@ FUNCTION Category__m_removeChild_1__pO__xCategoryInterface&& (this AS _INTEGER64
         END IF
         
             l_index = 0
-            jfirst_N75123 = -1
+            jfirst_N75182 = -1
             DO
-                IF (NOT jfirst_N75123) THEN
+                IF (NOT jfirst_N75182) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N75123 = 0
+                jfirst_N75182 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
-            IF (Category__uget_CATEGORY((this)) = jm_get_1__hI(Category__uget_typeVector((this)), (l_index))) THEN
+            IF ((Category__uget_CATEGORY((this)) = jm_get_1__hI(Category__uget_typeVector((this)), (l_index))) _ANDALSO (jexc = 0)) THEN
                 l_anyType = jm_get_1__hI(Category__uget_childCategoryVector((this)), (l_index))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
                 l_currentCategoryInterface = l_anyType
-                IF (jm_compareTo_1__hS(jm_getValue_0(jm_getProperties_0((l_currentCategoryInterface))), jm_getValue_0(jm_getProperties_0((l_categoryInterface)))) = 0) THEN
+                IF ((jm_compareTo_1__hS(jm_getValue_0(jm_getProperties_0((l_currentCategoryInterface))), jm_getValue_0(jm_getProperties_0((l_categoryInterface)))) = 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_add_1__hO__xCategoryInterface((l_removalVector), (l_currentCategoryInterface))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
                     l_bool_return = 1
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
@@ -395,7 +408,7 @@ FUNCTION Category__m_removal_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_rem
     DIM l_removalVector AS _INTEGER64
     DIM l_removalSize AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N75627 AS _INTEGER64
+    DIM jfirst_N75686 AS _INTEGER64
     DIM l_anyType AS _INTEGER64
     DIM l_objectIndex AS _INTEGER64
     l_removalVector = p_removalVector
@@ -406,12 +419,12 @@ FUNCTION Category__m_removal_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_rem
         END IF
         
             l_index = 0
-            jfirst_N75627 = -1
+            jfirst_N75686 = -1
             DO
-                IF (NOT jfirst_N75627) THEN
+                IF (NOT jfirst_N75686) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N75627 = 0
+                jfirst_N75686 = 0
                 IF (NOT (l_index < l_removalSize)) THEN
                     EXIT DO
                 END IF
@@ -423,11 +436,11 @@ FUNCTION Category__m_removal_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_rem
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_removeAt_1(Category__uget_typeVector((this)), (l_objectIndex))
+            jdis = jm_remove_1__hI(Category__uget_typeVector((this)), (l_objectIndex))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_removeAt_1(Category__uget_childCategoryVector((this)), (l_objectIndex))
+            jdis = jm_remove_1__hI(Category__uget_childCategoryVector((this)), (l_objectIndex))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -445,7 +458,7 @@ FUNCTION Category__m_removeDuplicateChild_1__pO__xCategoryInterface&& (this AS _
     DIM l_bool_return AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N76047 AS _INTEGER64
+    DIM jfirst_N76106 AS _INTEGER64
     DIM l_anyType AS _INTEGER64
     DIM l_categoryPropertiesInterface AS _INTEGER64
     DIM l_existingCategoryInterface AS _INTEGER64
@@ -463,12 +476,12 @@ FUNCTION Category__m_removeDuplicateChild_1__pO__xCategoryInterface&& (this AS _
         END IF
         
             l_index = 0
-            jfirst_N76047 = -1
+            jfirst_N76106 = -1
             DO
-                IF (NOT jfirst_N76047) THEN
+                IF (NOT jfirst_N76106) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N76047 = 0
+                jfirst_N76106 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -476,30 +489,38 @@ FUNCTION Category__m_removeDuplicateChild_1__pO__xCategoryInterface&& (this AS _
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (Category__uget_PROPERTIES((this)) = jm_get_1__hI(Category__uget_typeVector((this)), (l_index))) THEN
+            IF ((Category__uget_PROPERTIES((this)) = jm_get_1__hI(Category__uget_typeVector((this)), (l_index))) _ANDALSO (jexc = 0)) THEN
                 l_categoryPropertiesInterface = l_anyType
-                IF (jm_compareTo_1__hS(jm_getValue_0(jm_getProperties_0((l_categoryInterface))), jm_getValue_0((l_categoryPropertiesInterface))) = 0) THEN
+                IF ((jm_compareTo_1__hS(jm_getValue_0(jm_getProperties_0((l_categoryInterface))), jm_getValue_0((l_categoryPropertiesInterface))) = 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_add_1__hO__xCategoryPropertiesInterface((l_removalVector), (l_categoryPropertiesInterface))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
                     l_bool_return = 1
                     EXIT DO
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
-            ELSEIF (Category__uget_CATEGORY((this)) = jm_get_1__hI(Category__uget_typeVector((this)), (l_index))) THEN
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
+            ELSEIF ((Category__uget_CATEGORY((this)) = jm_get_1__hI(Category__uget_typeVector((this)), (l_index))) _ANDALSO (jexc = 0)) THEN
                 l_existingCategoryInterface = l_anyType
                 l_categoryPropertiesInterface = jm_getProperties_0((l_existingCategoryInterface))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_compareTo_1__hS(jm_getValue_0(jm_getProperties_0((l_categoryInterface))), jm_getValue_0((l_categoryPropertiesInterface))) = 0) THEN
+                IF ((jm_compareTo_1__hS(jm_getValue_0(jm_getProperties_0((l_categoryInterface))), jm_getValue_0((l_categoryPropertiesInterface))) = 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_add_1__hO__xCategoryInterface((l_removalVector), (l_existingCategoryInterface))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
                     l_bool_return = 1
                     EXIT DO
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
@@ -524,8 +545,11 @@ FUNCTION Category__m_isLeaf_0&& (this AS _INTEGER64)
                 EXIT FUNCTION
             END IF
         END IF
-        IF (jm_size_0(Category__uget_childCategoryVector((this))) = 0) THEN
+        IF ((jm_size_0(Category__uget_childCategoryVector((this))) = 0) _ANDALSO (jexc = 0)) THEN
             Category__m_isLeaf_0 = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            Category__m_isLeaf_0 = 0
             EXIT FUNCTION
         ELSE
             Category__m_isLeaf_0 = 0
@@ -563,11 +587,14 @@ END FUNCTION
 FUNCTION Category__m_isValid_0&& (this AS _INTEGER64)
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N77269 AS _INTEGER64
+    DIM jfirst_N77328 AS _INTEGER64
     DIM l_anyType AS _INTEGER64
     DIM l_categoryPropertiesInterface AS _INTEGER64
     DIM l_categoryInterface AS _INTEGER64
-        IF (jnot(jm_booleanValue_0(jm_isValid_0(Category__uget_categoryPropertiesInterface((this))))) <> 0) THEN
+        IF ((jnot(jm_booleanValue_0(jm_isValid_0(Category__uget_categoryPropertiesInterface((this))))) <> 0) _ANDALSO (jexc = 0)) THEN
+            Category__m_isValid_0 = 0
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
             Category__m_isValid_0 = 0
             EXIT FUNCTION
         END IF
@@ -578,12 +605,12 @@ FUNCTION Category__m_isValid_0&& (this AS _INTEGER64)
         END IF
         
             l_index = 0
-            jfirst_N77269 = -1
+            jfirst_N77328 = -1
             DO
-                IF (NOT jfirst_N77269) THEN
+                IF (NOT jfirst_N77328) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N77269 = 0
+                jfirst_N77328 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -591,18 +618,26 @@ FUNCTION Category__m_isValid_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (Category__uget_PROPERTIES((this)) = jm_get_1__hI(Category__uget_typeVector((this)), (l_index))) THEN
+            IF ((Category__uget_PROPERTIES((this)) = jm_get_1__hI(Category__uget_typeVector((this)), (l_index))) _ANDALSO (jexc = 0)) THEN
                 l_categoryPropertiesInterface = l_anyType
-                IF (jnot(jm_booleanValue_0(jm_isValid_0((l_categoryPropertiesInterface)))) <> 0) THEN
+                IF ((jnot(jm_booleanValue_0(jm_isValid_0((l_categoryPropertiesInterface)))) <> 0) _ANDALSO (jexc = 0)) THEN
                     Category__m_isValid_0 = 0
                     EXIT FUNCTION
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
-            ELSEIF (Category__uget_CATEGORY((this)) = jm_get_1__hI(Category__uget_typeVector((this)), (l_index))) THEN
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
+            ELSEIF ((Category__uget_CATEGORY((this)) = jm_get_1__hI(Category__uget_typeVector((this)), (l_index))) _ANDALSO (jexc = 0)) THEN
                 l_categoryInterface = l_anyType
-                IF (jnot(jm_booleanValue_0(jm_isValid_0((l_categoryInterface)))) <> 0) THEN
+                IF ((jnot(jm_booleanValue_0(jm_isValid_0((l_categoryInterface)))) <> 0) _ANDALSO (jexc = 0)) THEN
                     Category__m_isValid_0 = 0
                     EXIT FUNCTION
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
@@ -665,7 +700,7 @@ FUNCTION Category__m_toVector_0&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION Category__m_log_0&& (this AS _INTEGER64)
     DIM l_stringBuffer AS _INTEGER64
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_stringBuffer = StringMaker__new_0
             IF (jexc <> 0) THEN
                 Category__m_log_0 = 0
@@ -706,6 +741,9 @@ FUNCTION Category__m_log_0&& (this AS _INTEGER64)
                 Category__m_log_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            Category__m_log_0 = 0
+            EXIT FUNCTION
         END IF
     Category__m_log_0 = 0
     EXIT FUNCTION

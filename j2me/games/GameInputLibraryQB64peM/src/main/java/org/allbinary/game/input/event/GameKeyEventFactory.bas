@@ -71,12 +71,15 @@ FUNCTION GameKeyEventFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION GameKeyEventFactory__s_getInstance_0&&
     jdis = GameKeyEventFactory__clinit
-        IF (GameKeyEventFactory__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+        IF ((GameKeyEventFactory__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             jdis = GameKeyEventFactory__sset_instance(GameKeyEventFactory__new_0)
             IF (jexc <> 0) THEN
                 GameKeyEventFactory__s_getInstance_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            GameKeyEventFactory__s_getInstance_0 = 0
+            EXIT FUNCTION
         END IF
         GameKeyEventFactory__s_getInstance_0 = GameKeyEventFactory__sget_instance
         EXIT FUNCTION

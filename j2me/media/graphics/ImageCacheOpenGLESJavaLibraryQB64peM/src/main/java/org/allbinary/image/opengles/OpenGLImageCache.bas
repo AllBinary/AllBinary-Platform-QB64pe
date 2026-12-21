@@ -93,20 +93,20 @@ END FUNCTION
 FUNCTION OpenGLImageCache__m_update_1__pO__xGL10&& (this AS _INTEGER64, p_gl AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N77617 AS _INTEGER64
+    DIM jfirst_N77631 AS _INTEGER64
     DIM l_openGLESImage AS _INTEGER64
     l_gl = p_gl
         jdis = OpenGLImageCache__uset_gl((this), (l_gl))
         
             
                 l_index = ji((jm_size_0(OpenGLImageCache__uget_list((this))) - 1))
-                jfirst_N77617 = -1
+                jfirst_N77631 = -1
                 DO
-                    IF (NOT jfirst_N77617) THEN
+                    IF (NOT jfirst_N77631) THEN
                         l_index = ji((l_index - 1))
                     END IF
-                    jfirst_N77617 = 0
-                    IF (NOT (l_index >= 0)) THEN
+                    jfirst_N77631 = 0
+                    IF ((jexc <> 0) _ORELSE (NOT (l_index >= 0) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
                 l_openGLESImage = (jr_aget(jgetf_objectArray(OpenGLImageCache__uget_list((this))), (l_index)))
@@ -211,11 +211,13 @@ FUNCTION OpenGLImageCache__m_init_1__pO__xImage&& (this AS _INTEGER64, p_image A
     l_image = p_image
         DO
             
-                IF (jm_contains_1__hO__xImage(OpenGLImageCache__uget_list((this)), (l_image)) <> 0) THEN
+                IF ((jm_contains_1__hO__xImage(OpenGLImageCache__uget_list((this)), (l_image)) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jthrow(RuntimeException__new_0)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 jdis = jm_add_1__hO__xImage(OpenGLImageCache__uget_list((this)), (l_image))
                 IF (jexc <> 0) THEN

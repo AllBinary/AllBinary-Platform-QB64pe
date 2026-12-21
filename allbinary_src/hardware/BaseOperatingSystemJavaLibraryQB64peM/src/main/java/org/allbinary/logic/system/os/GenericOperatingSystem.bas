@@ -66,8 +66,11 @@ FUNCTION GenericOperatingSystem__init_0&& (this AS _INTEGER64)
             GenericOperatingSystem__init_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isEmpty_1__hS((l_stringValidationUtil), jm_getName_0((l_systemProperties))) <> 0) THEN
+        IF ((jm_isEmpty_1__hS((l_stringValidationUtil), jm_getName_0((l_systemProperties))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = GenericOperatingSystem__uset_osName((this), (l_EMPTY_STRING))
+        ELSEIF (jexc <> 0) THEN
+            GenericOperatingSystem__init_0 = 0
+            EXIT FUNCTION
         ELSE
             jdis = GenericOperatingSystem__uset_osName((this), jm_getName_0((l_systemProperties)))
             IF (jexc <> 0) THEN
@@ -75,8 +78,11 @@ FUNCTION GenericOperatingSystem__init_0&& (this AS _INTEGER64)
                 EXIT FUNCTION
             END IF
         END IF
-        IF (jm_isEmpty_1__hU((l_stringValidationUtil), jm_getArch_0((l_systemProperties))) <> 0) THEN
+        IF ((jm_isEmpty_1__hS((l_stringValidationUtil), jm_getArch_0((l_systemProperties))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = GenericOperatingSystem__uset_osArch((this), (l_EMPTY_STRING))
+        ELSEIF (jexc <> 0) THEN
+            GenericOperatingSystem__init_0 = 0
+            EXIT FUNCTION
         ELSE
             jdis = GenericOperatingSystem__uset_osArch((this), jm_getArch_0((l_systemProperties)))
             IF (jexc <> 0) THEN
@@ -84,8 +90,11 @@ FUNCTION GenericOperatingSystem__init_0&& (this AS _INTEGER64)
                 EXIT FUNCTION
             END IF
         END IF
-        IF (jm_isEmpty_1__hU((l_stringValidationUtil), jm_getVersion_0((l_systemProperties))) <> 0) THEN
+        IF ((jm_isEmpty_1__hS((l_stringValidationUtil), jm_getVersion_0((l_systemProperties))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = GenericOperatingSystem__uset_osVersion((this), (l_EMPTY_STRING))
+        ELSEIF (jexc <> 0) THEN
+            GenericOperatingSystem__init_0 = 0
+            EXIT FUNCTION
         ELSE
             jdis = GenericOperatingSystem__uset_osVersion((this), jm_getVersion_0((l_systemProperties)))
             IF (jexc <> 0) THEN
@@ -190,7 +199,7 @@ FUNCTION GenericOperatingSystem__m_toString_0&& (this AS _INTEGER64)
             GenericOperatingSystem__m_toString_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_append_1((l_osBuffer), jr_strOf(jm_getArch_0((this))))
+        jdis = jm_append_1__hS((l_osBuffer), jm_getArch_0((this)))
         IF (jexc <> 0) THEN
             GenericOperatingSystem__m_toString_0 = 0
             EXIT FUNCTION
@@ -200,7 +209,7 @@ FUNCTION GenericOperatingSystem__m_toString_0&& (this AS _INTEGER64)
             GenericOperatingSystem__m_toString_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_append_1((l_osBuffer), jr_strOf(jm_getVersion_0((this))))
+        jdis = jm_append_1__hS((l_osBuffer), jm_getVersion_0((this)))
         IF (jexc <> 0) THEN
             GenericOperatingSystem__m_toString_0 = 0
             EXIT FUNCTION

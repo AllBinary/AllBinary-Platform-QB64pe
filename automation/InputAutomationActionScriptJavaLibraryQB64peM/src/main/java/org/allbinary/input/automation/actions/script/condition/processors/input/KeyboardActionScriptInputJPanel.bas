@@ -82,17 +82,17 @@ FUNCTION KeyboardActionScriptInputJPanel__init_1&& (this AS _INTEGER64, p_keyAct
             KeyboardActionScriptInputJPanel__init_1 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setModel_1__hU(KeyboardActionScriptInputJPanel__uget_keyNameJComboBox((this)), KeyNameDefaultComboBoxModelFactory__s_getInstance_0)
+        jdis = jm_setModel_1__hU__xDefaultComboBoxModel(KeyboardActionScriptInputJPanel__uget_keyNameJComboBox((this)), KeyNameDefaultComboBoxModelFactory__s_getInstance_0)
         IF (jexc <> 0) THEN
             KeyboardActionScriptInputJPanel__init_1 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setModel_1__hU(KeyboardActionScriptInputJPanel__uget_keyIntegerJComboBox((this)), KeyCharDefaultComboBoxModelFactory__s_getInstance_0)
+        jdis = jm_setModel_1__hU__xDefaultComboBoxModel(KeyboardActionScriptInputJPanel__uget_keyIntegerJComboBox((this)), KeyCharDefaultComboBoxModelFactory__s_getInstance_0)
         IF (jexc <> 0) THEN
             KeyboardActionScriptInputJPanel__init_1 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isNormal_0(KeyboardActionScriptInputJPanel__uget_keyActionScriptInputInterface((this))) <> 0) THEN
+        IF ((jm_isNormal_0(KeyboardActionScriptInputJPanel__uget_keyActionScriptInputInterface((this))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setSelected_1__hZ(KeyboardActionScriptInputJPanel__uget_normalJRadioButton((this)), 1)
             IF (jexc <> 0) THEN
                 KeyboardActionScriptInputJPanel__init_1 = 0
@@ -108,7 +108,10 @@ FUNCTION KeyboardActionScriptInputJPanel__init_1&& (this AS _INTEGER64, p_keyAct
                 KeyboardActionScriptInputJPanel__init_1 = 0
                 EXIT FUNCTION
             END IF
-        ELSEIF (jm_isPress_0(KeyboardActionScriptInputJPanel__uget_keyActionScriptInputInterface((this))) <> 0) THEN
+        ELSEIF (jexc <> 0) THEN
+            KeyboardActionScriptInputJPanel__init_1 = 0
+            EXIT FUNCTION
+        ELSEIF ((jm_isPress_0(KeyboardActionScriptInputJPanel__uget_keyActionScriptInputInterface((this))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setSelected_1__hZ(KeyboardActionScriptInputJPanel__uget_normalJRadioButton((this)), 0)
             IF (jexc <> 0) THEN
                 KeyboardActionScriptInputJPanel__init_1 = 0
@@ -124,7 +127,10 @@ FUNCTION KeyboardActionScriptInputJPanel__init_1&& (this AS _INTEGER64, p_keyAct
                 KeyboardActionScriptInputJPanel__init_1 = 0
                 EXIT FUNCTION
             END IF
-        ELSEIF (jm_isRelease_0(KeyboardActionScriptInputJPanel__uget_keyActionScriptInputInterface((this))) <> 0) THEN
+        ELSEIF (jexc <> 0) THEN
+            KeyboardActionScriptInputJPanel__init_1 = 0
+            EXIT FUNCTION
+        ELSEIF ((jm_isRelease_0(KeyboardActionScriptInputJPanel__uget_keyActionScriptInputInterface((this))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setSelected_1__hZ(KeyboardActionScriptInputJPanel__uget_normalJRadioButton((this)), 0)
             IF (jexc <> 0) THEN
                 KeyboardActionScriptInputJPanel__init_1 = 0
@@ -140,6 +146,9 @@ FUNCTION KeyboardActionScriptInputJPanel__init_1&& (this AS _INTEGER64, p_keyAct
                 KeyboardActionScriptInputJPanel__init_1 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            KeyboardActionScriptInputJPanel__init_1 = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_set_0((this))
         IF (jexc <> 0) THEN
@@ -209,12 +218,15 @@ FUNCTION KeyboardActionScriptInputJPanel__m_updateInputType_0&& (this AS _INTEGE
             KeyboardActionScriptInputJPanel__m_updateInputType_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_selectedItem))) <> 0) THEN
-            jdis = jm_setInputRobotInterface_1__hU(KeyboardActionScriptInputJPanel__uget_keyActionScriptInputInterface((this)), jm_get_1__hS(InputRobotFactory__s_getInstance_0, (l_selectedItem)))
+        IF ((jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_selectedItem))) <> 0) _ANDALSO (jexc = 0)) THEN
+            jdis = jm_setInputRobotInterface_1__hU__xInputRobotInterface(KeyboardActionScriptInputJPanel__uget_keyActionScriptInputInterface((this)), jm_get_1__hS(InputRobotFactory__s_getInstance_0, (l_selectedItem)))
             IF (jexc <> 0) THEN
                 KeyboardActionScriptInputJPanel__m_updateInputType_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            KeyboardActionScriptInputJPanel__m_updateInputType_0 = 0
+            EXIT FUNCTION
         END IF
     KeyboardActionScriptInputJPanel__m_updateInputType_0 = 0
     EXIT FUNCTION
@@ -232,8 +244,11 @@ FUNCTION KeyboardActionScriptInputJPanel__m_getSelectedKey_0&& (this AS _INTEGER
             KeyboardActionScriptInputJPanel__m_getSelectedKey_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_selectedItem))) <> 0) THEN
+        IF ((jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_selectedItem))) <> 0) _ANDALSO (jexc = 0)) THEN
             KeyboardActionScriptInputJPanel__m_getSelectedKey_0 = jm_get_1__hS(KeySingletonFactory__s_getHashtable_0, (l_selectedItem))
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            KeyboardActionScriptInputJPanel__m_getSelectedKey_0 = 0
             EXIT FUNCTION
         END IF
         KeyboardActionScriptInputJPanel__m_getSelectedKey_0 = 0
@@ -702,7 +717,7 @@ END FUNCTION
 FUNCTION KeyboardActionScriptInputJPanel__m_sequenceJRadioButtonActionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-        IF (jm_isSelected_0(KeyboardActionScriptInputJPanel__uget_sequenceJRadioButton((this))) <> 0) THEN
+        IF ((jm_isSelected_0(KeyboardActionScriptInputJPanel__uget_sequenceJRadioButton((this))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setText_1__hS(KeyboardActionScriptInputJPanel__uget_delayJTextField((this)), jgetf_ONE(CommonPhoneStrings__s_getInstance_0))
             IF (jexc <> 0) THEN
                 KeyboardActionScriptInputJPanel__m_sequenceJRadioButtonActionPerformed_1__pO__xActionEvent = 0
@@ -713,6 +728,9 @@ FUNCTION KeyboardActionScriptInputJPanel__m_sequenceJRadioButtonActionPerformed_
                 KeyboardActionScriptInputJPanel__m_sequenceJRadioButtonActionPerformed_1__pO__xActionEvent = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            KeyboardActionScriptInputJPanel__m_sequenceJRadioButtonActionPerformed_1__pO__xActionEvent = 0
+            EXIT FUNCTION
         END IF
     KeyboardActionScriptInputJPanel__m_sequenceJRadioButtonActionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
@@ -720,7 +738,7 @@ END FUNCTION
 FUNCTION KeyboardActionScriptInputJPanel__m_simultaneousJRadioButtonActionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-        IF (jm_isSelected_0(KeyboardActionScriptInputJPanel__uget_simultaneousJRadioButton((this))) <> 0) THEN
+        IF ((jm_isSelected_0(KeyboardActionScriptInputJPanel__uget_simultaneousJRadioButton((this))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setText_1__hS(KeyboardActionScriptInputJPanel__uget_delayJTextField((this)), jgetf_ZERO(CommonPhoneStrings__s_getInstance_0))
             IF (jexc <> 0) THEN
                 KeyboardActionScriptInputJPanel__m_simultaneousJRadioButtonActionPerformed_1__pO__xActionEvent = 0
@@ -731,6 +749,9 @@ FUNCTION KeyboardActionScriptInputJPanel__m_simultaneousJRadioButtonActionPerfor
                 KeyboardActionScriptInputJPanel__m_simultaneousJRadioButtonActionPerformed_1__pO__xActionEvent = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            KeyboardActionScriptInputJPanel__m_simultaneousJRadioButtonActionPerformed_1__pO__xActionEvent = 0
+            EXIT FUNCTION
         END IF
     KeyboardActionScriptInputJPanel__m_simultaneousJRadioButtonActionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
@@ -802,7 +823,7 @@ END FUNCTION
 FUNCTION KeyboardActionScriptInputJPanel__m_normalJRadioButtonActionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-        IF (jm_isSelected_0(KeyboardActionScriptInputJPanel__uget_normalJRadioButton((this))) <> 0) THEN
+        IF ((jm_isSelected_0(KeyboardActionScriptInputJPanel__uget_normalJRadioButton((this))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setNormal_0(KeyboardActionScriptInputJPanel__uget_keyActionScriptInputInterface((this)))
             IF (jexc <> 0) THEN
                 KeyboardActionScriptInputJPanel__m_normalJRadioButtonActionPerformed_1__pO__xActionEvent = 0
@@ -818,6 +839,9 @@ FUNCTION KeyboardActionScriptInputJPanel__m_normalJRadioButtonActionPerformed_1_
                 KeyboardActionScriptInputJPanel__m_normalJRadioButtonActionPerformed_1__pO__xActionEvent = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            KeyboardActionScriptInputJPanel__m_normalJRadioButtonActionPerformed_1__pO__xActionEvent = 0
+            EXIT FUNCTION
         END IF
     KeyboardActionScriptInputJPanel__m_normalJRadioButtonActionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
@@ -825,7 +849,7 @@ END FUNCTION
 FUNCTION KeyboardActionScriptInputJPanel__m_releaseJRadioButtonActionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-        IF (jm_isSelected_0(KeyboardActionScriptInputJPanel__uget_releaseJRadioButton((this))) <> 0) THEN
+        IF ((jm_isSelected_0(KeyboardActionScriptInputJPanel__uget_releaseJRadioButton((this))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setRelease_1__hZ(KeyboardActionScriptInputJPanel__uget_keyActionScriptInputInterface((this)), 1)
             IF (jexc <> 0) THEN
                 KeyboardActionScriptInputJPanel__m_releaseJRadioButtonActionPerformed_1__pO__xActionEvent = 0
@@ -846,6 +870,9 @@ FUNCTION KeyboardActionScriptInputJPanel__m_releaseJRadioButtonActionPerformed_1
                 KeyboardActionScriptInputJPanel__m_releaseJRadioButtonActionPerformed_1__pO__xActionEvent = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            KeyboardActionScriptInputJPanel__m_releaseJRadioButtonActionPerformed_1__pO__xActionEvent = 0
+            EXIT FUNCTION
         END IF
     KeyboardActionScriptInputJPanel__m_releaseJRadioButtonActionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
@@ -853,7 +880,7 @@ END FUNCTION
 FUNCTION KeyboardActionScriptInputJPanel__m_pressJRadioButtonActionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-        IF (jm_isSelected_0(KeyboardActionScriptInputJPanel__uget_pressJRadioButton((this))) <> 0) THEN
+        IF ((jm_isSelected_0(KeyboardActionScriptInputJPanel__uget_pressJRadioButton((this))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setPress_1__hZ(KeyboardActionScriptInputJPanel__uget_keyActionScriptInputInterface((this)), 1)
             IF (jexc <> 0) THEN
                 KeyboardActionScriptInputJPanel__m_pressJRadioButtonActionPerformed_1__pO__xActionEvent = 0
@@ -874,6 +901,9 @@ FUNCTION KeyboardActionScriptInputJPanel__m_pressJRadioButtonActionPerformed_1__
                 KeyboardActionScriptInputJPanel__m_pressJRadioButtonActionPerformed_1__pO__xActionEvent = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            KeyboardActionScriptInputJPanel__m_pressJRadioButtonActionPerformed_1__pO__xActionEvent = 0
+            EXIT FUNCTION
         END IF
     KeyboardActionScriptInputJPanel__m_pressJRadioButtonActionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION

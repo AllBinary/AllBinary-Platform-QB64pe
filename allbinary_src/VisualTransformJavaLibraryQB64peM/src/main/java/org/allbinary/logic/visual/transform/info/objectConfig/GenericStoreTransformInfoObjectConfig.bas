@@ -140,7 +140,7 @@ FUNCTION GenericStoreTransformInfoObjectConfig__m_generate_1__pO__xDocument&& (t
     DIM l_objectConfigDocumentString AS _INTEGER64
     DIM l_replaceHashMap AS _INTEGER64
     l_objectConfigDocument = p_objectConfigDocument
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_stringBuffer = StringMaker__new_0
             IF (jexc <> 0) THEN
                 GenericStoreTransformInfoObjectConfig__m_generate_1__pO__xDocument = 0
@@ -151,12 +151,15 @@ FUNCTION GenericStoreTransformInfoObjectConfig__m_generate_1__pO__xDocument&& (t
                 GenericStoreTransformInfoObjectConfig__m_generate_1__pO__xDocument = 0
                 EXIT FUNCTION
             END IF
-            IF (jm_getTransformInfoInterface_0((this)) <> 0) THEN
+            IF ((jm_getTransformInfoInterface_0((this)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jm_getName_0(jm_getTransformInfoInterface_0((this))))
                 IF (jexc <> 0) THEN
                     GenericStoreTransformInfoObjectConfig__m_generate_1__pO__xDocument = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                GenericStoreTransformInfoObjectConfig__m_generate_1__pO__xDocument = 0
+                EXIT FUNCTION
             ELSE
                 jdis = jm_append_1__hS((l_stringBuffer), jr_str("No Owner!?#@"))
                 IF (jexc <> 0) THEN
@@ -169,6 +172,9 @@ FUNCTION GenericStoreTransformInfoObjectConfig__m_generate_1__pO__xDocument&& (t
                 GenericStoreTransformInfoObjectConfig__m_generate_1__pO__xDocument = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            GenericStoreTransformInfoObjectConfig__m_generate_1__pO__xDocument = 0
+            EXIT FUNCTION
         END IF
         l_transformInfoHttpStoreInterface = jm_getTransformInfoInterface_0((this))
         IF (jexc <> 0) THEN
@@ -267,12 +273,15 @@ FUNCTION GenericStoreTransformInfoObjectConfig__m_createHashMap_2__pOS__xTransfo
             GenericStoreTransformInfoObjectConfig__m_createHashMap_2__pOS__xTransformInfoHttp_String = 0
             EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(GenericStoreTransformInfoObjectConfig__uget_logUtil((this)), jr_concat(jr_str("TemplateNameOverride: "), (l_templateNameOverride)), (this), jr_str("generate()"))
             IF (jexc <> 0) THEN
                 GenericStoreTransformInfoObjectConfig__m_createHashMap_2__pOS__xTransformInfoHttp_String = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            GenericStoreTransformInfoObjectConfig__m_createHashMap_2__pOS__xTransformInfoHttp_String = 0
+            EXIT FUNCTION
         END IF
         l_templateNameStringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
@@ -304,7 +313,7 @@ FUNCTION GenericStoreTransformInfoObjectConfig__m_createHashMap_2__pOS__xTransfo
             GenericStoreTransformInfoObjectConfig__m_createHashMap_2__pOS__xTransformInfoHttp_String = 0
             EXIT FUNCTION
         END IF
-        IF (jm_indexOf_1__hS((l_objectConfigDocumentString), (l_templateNameKey)) <> (-1)) THEN
+        IF ((jm_indexOf_1__hS((l_objectConfigDocumentString), (l_templateNameKey)) <> (-1)) _ANDALSO (jexc = 0)) THEN
             l_templateInterface = jm_getInstance_4__hOSUU(TransformTemplateFactory__s_getInstance_0, GenericStoreTransformInfoObjectConfig__uget_abeClientInformation((this)), jm_toString_0((l_templateNameStringBuffer)), jm_getPropertiesHashMap_0((l_transformInfoHttpStoreInterface)), jm_getPageContext_0((l_transformInfoHttpStoreInterface)))
             IF (jexc <> 0) THEN
                 GenericStoreTransformInfoObjectConfig__m_createHashMap_2__pOS__xTransformInfoHttp_String = 0
@@ -320,6 +329,9 @@ FUNCTION GenericStoreTransformInfoObjectConfig__m_createHashMap_2__pOS__xTransfo
                 GenericStoreTransformInfoObjectConfig__m_createHashMap_2__pOS__xTransformInfoHttp_String = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            GenericStoreTransformInfoObjectConfig__m_createHashMap_2__pOS__xTransformInfoHttp_String = 0
+            EXIT FUNCTION
         END IF
         GenericStoreTransformInfoObjectConfig__m_createHashMap_2__pOS__xTransformInfoHttp_String = l_hashMap
         EXIT FUNCTION
@@ -343,12 +355,15 @@ FUNCTION GenericStoreTransformInfoObjectConfig__m_generate_2__pSO__xString_HashM
             GenericStoreTransformInfoObjectConfig__m_generate_2__pSO__xString_HashMap = 0
             EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(GenericStoreTransformInfoObjectConfig__uget_logUtil((this)), jr_concat(jr_str("Final ObjectConfig: "), XmlDocumentHelper__s_toString_1__hO__xDocument((l_newObjectConfigDocument))), (this), jr_str("generate()"))
             IF (jexc <> 0) THEN
                 GenericStoreTransformInfoObjectConfig__m_generate_2__pSO__xString_HashMap = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            GenericStoreTransformInfoObjectConfig__m_generate_2__pSO__xString_HashMap = 0
+            EXIT FUNCTION
         END IF
         GenericStoreTransformInfoObjectConfig__m_generate_2__pSO__xString_HashMap = l_newObjectConfigDocument
         EXIT FUNCTION

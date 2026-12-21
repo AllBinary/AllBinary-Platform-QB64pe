@@ -64,7 +64,7 @@ END FUNCTION
 FUNCTION TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_init_1__pI&& (this AS _INTEGER64, p_level AS _INTEGER64)
     DIM l_level AS _INTEGER64
     l_level = p_level
-        jdis = jm_initImageCache_2__hUI((this), ImageCacheFactory__s_getInstance_0, (l_level))
+        jdis = jm_initImageCache_2__hUI__xImageCache_int((this), ImageCacheFactory__s_getInstance_0, (l_level))
         IF (jexc <> 0) THEN
             TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_init_1__pI = 0
             EXIT FUNCTION
@@ -102,7 +102,10 @@ FUNCTION TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_initIma
     DIM l_touchButtonStartHintResource AS _INTEGER64
     l_imageCache = p_imageCache
     l_level = p_level
-        IF (jm_isInitialized_0((this)) <> 0) THEN
+        IF ((jm_isInitialized_0((this)) <> 0) _ANDALSO (jexc = 0)) THEN
+            TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_initImageCache_2__pOI__xImageCache_int = 0
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
             TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_initImageCache_2__pOI__xImageCache_int = 0
             EXIT FUNCTION
         END IF
@@ -218,12 +221,15 @@ FUNCTION TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_initIma
             TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_initImageCache_2__pOI__xImageCache_int = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isOverScan_0(jm_getOperatingSystemInstance_0(OperatingSystemFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_isOverScan_0(jm_getOperatingSystemInstance_0(OperatingSystemFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_getWithKey_1__hS((l_imageCache), jgetf_HINT(TouchButtonStartResource__s_getInstance_0))
             IF (jexc <> 0) THEN
                 TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_initImageCache_2__pOI__xImageCache_int = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_initImageCache_2__pOI__xImageCache_int = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_addPortion_3__hISI((l_progressCanvas), (l_portion), (l_loadingString), jr_postinc(l_index))
         IF (jexc <> 0) THEN
@@ -245,7 +251,7 @@ FUNCTION TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_initIma
             TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_initImageCache_2__pOI__xImageCache_int = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_add_2__hSU((this), jgetf_RESOURCE((l_touchButtonBlankResource)), OneRowSpriteIndexedAnimationFactory__s_createFactory_2__hOU((l_touchButtonBlankResourceImage), AnimationBehaviorFactory__s_getInstance_0))
+        jdis = jm_add_2__hSU__xString_OneRowSpriteIndexedAnimationFactory((this), jgetf_RESOURCE((l_touchButtonBlankResource)), OneRowSpriteIndexedAnimationFactory__s_createFactory_2__hOU__xImage_AnimationBehaviorFactory((l_touchButtonBlankResourceImage), AnimationBehaviorFactory__s_getInstance_0))
         IF (jexc <> 0) THEN
             TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_initImageCache_2__pOI__xImageCache_int = 0
             EXIT FUNCTION
@@ -265,7 +271,7 @@ FUNCTION TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_initIma
             TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_initImageCache_2__pOI__xImageCache_int = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_add_2__hSU((this), jgetf_RESOURCE((l_touchButtonGenericActionResource)), OneRowSpriteIndexedAnimationFactory__s_createFactory_2__hOU((l_touchButtonGenericActionResourceImage), AnimationBehaviorFactory__s_getInstance_0))
+        jdis = jm_add_2__hSU__xString_OneRowSpriteIndexedAnimationFactory((this), jgetf_RESOURCE((l_touchButtonGenericActionResource)), OneRowSpriteIndexedAnimationFactory__s_createFactory_2__hOU__xImage_AnimationBehaviorFactory((l_touchButtonGenericActionResourceImage), AnimationBehaviorFactory__s_getInstance_0))
         IF (jexc <> 0) THEN
             TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_initImageCache_2__pOI__xImageCache_int = 0
             EXIT FUNCTION
@@ -285,7 +291,7 @@ FUNCTION TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_initIma
             TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_initImageCache_2__pOI__xImageCache_int = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_add_2__hSU((this), jgetf_RESOURCE((l_touchButtonStartResource)), OneRowSpriteIndexedAnimationFactory__s_createFactory_2__hOU((l_touchButtonStartResourceImage), AnimationBehaviorFactory__s_getInstance_0))
+        jdis = jm_add_2__hSU__xString_OneRowSpriteIndexedAnimationFactory((this), jgetf_RESOURCE((l_touchButtonStartResource)), OneRowSpriteIndexedAnimationFactory__s_createFactory_2__hOU__xImage_AnimationBehaviorFactory((l_touchButtonStartResourceImage), AnimationBehaviorFactory__s_getInstance_0))
         IF (jexc <> 0) THEN
             TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_initImageCache_2__pOI__xImageCache_int = 0
             EXIT FUNCTION
@@ -300,7 +306,7 @@ FUNCTION TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_initIma
             TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_initImageCache_2__pOI__xImageCache_int = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_add_2__hSU((this), jgetf_RESOURCE((l_touchButtonUpResource)), OneRowSpriteIndexedAnimationFactory__s_createFactory_2__hOU((l_touchButtonUpResourceImage), AnimationBehaviorFactory__s_getInstance_0))
+        jdis = jm_add_2__hSU__xString_OneRowSpriteIndexedAnimationFactory((this), jgetf_RESOURCE((l_touchButtonUpResource)), OneRowSpriteIndexedAnimationFactory__s_createFactory_2__hOU__xImage_AnimationBehaviorFactory((l_touchButtonUpResourceImage), AnimationBehaviorFactory__s_getInstance_0))
         IF (jexc <> 0) THEN
             TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_initImageCache_2__pOI__xImageCache_int = 0
             EXIT FUNCTION
@@ -320,7 +326,7 @@ FUNCTION TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_initIma
             TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_initImageCache_2__pOI__xImageCache_int = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_add_2__hSU((this), jgetf_RESOURCE((l_touchButtonDownResource)), OneRowSpriteIndexedAnimationFactory__s_createFactory_2__hOU((l_touchButtonDownResourceImage), AnimationBehaviorFactory__s_getInstance_0))
+        jdis = jm_add_2__hSU__xString_OneRowSpriteIndexedAnimationFactory((this), jgetf_RESOURCE((l_touchButtonDownResource)), OneRowSpriteIndexedAnimationFactory__s_createFactory_2__hOU__xImage_AnimationBehaviorFactory((l_touchButtonDownResourceImage), AnimationBehaviorFactory__s_getInstance_0))
         IF (jexc <> 0) THEN
             TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_initImageCache_2__pOI__xImageCache_int = 0
             EXIT FUNCTION
@@ -340,7 +346,7 @@ FUNCTION TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_initIma
             TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_initImageCache_2__pOI__xImageCache_int = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_add_2__hSU((this), jgetf_RESOURCE((l_touchButtonTurnLeftResource)), OneRowSpriteIndexedAnimationFactory__s_createFactory_2__hOU((l_touchButtonTurnLeftResourceImage), AnimationBehaviorFactory__s_getInstance_0))
+        jdis = jm_add_2__hSU__xString_OneRowSpriteIndexedAnimationFactory((this), jgetf_RESOURCE((l_touchButtonTurnLeftResource)), OneRowSpriteIndexedAnimationFactory__s_createFactory_2__hOU__xImage_AnimationBehaviorFactory((l_touchButtonTurnLeftResourceImage), AnimationBehaviorFactory__s_getInstance_0))
         IF (jexc <> 0) THEN
             TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_initImageCache_2__pOI__xImageCache_int = 0
             EXIT FUNCTION
@@ -360,7 +366,7 @@ FUNCTION TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_initIma
             TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_initImageCache_2__pOI__xImageCache_int = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_add_2__hSU((this), jgetf_RESOURCE((l_touchButtonTurnRightResource)), OneRowSpriteIndexedAnimationFactory__s_createFactory_2__hOU((l_touchButtonTurnRightResourceImage), AnimationBehaviorFactory__s_getInstance_0))
+        jdis = jm_add_2__hSU__xString_OneRowSpriteIndexedAnimationFactory((this), jgetf_RESOURCE((l_touchButtonTurnRightResource)), OneRowSpriteIndexedAnimationFactory__s_createFactory_2__hOU__xImage_AnimationBehaviorFactory((l_touchButtonTurnRightResourceImage), AnimationBehaviorFactory__s_getInstance_0))
         IF (jexc <> 0) THEN
             TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_initImageCache_2__pOI__xImageCache_int = 0
             EXIT FUNCTION
@@ -380,7 +386,7 @@ FUNCTION TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_initIma
             TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_initImageCache_2__pOI__xImageCache_int = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_add_2__hSU((this), jgetf_RESOURCE((l_touchButtonStrafeLeftResource)), OneRowSpriteIndexedAnimationFactory__s_createFactory_2__hOU((l_touchButtonStrafeLeftResourceImage), AnimationBehaviorFactory__s_getInstance_0))
+        jdis = jm_add_2__hSU__xString_OneRowSpriteIndexedAnimationFactory((this), jgetf_RESOURCE((l_touchButtonStrafeLeftResource)), OneRowSpriteIndexedAnimationFactory__s_createFactory_2__hOU__xImage_AnimationBehaviorFactory((l_touchButtonStrafeLeftResourceImage), AnimationBehaviorFactory__s_getInstance_0))
         IF (jexc <> 0) THEN
             TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_initImageCache_2__pOI__xImageCache_int = 0
             EXIT FUNCTION
@@ -400,7 +406,7 @@ FUNCTION TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_initIma
             TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_initImageCache_2__pOI__xImageCache_int = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_add_2__hSU((this), jgetf_RESOURCE((l_touchButtonStrafeRightResource)), OneRowSpriteIndexedAnimationFactory__s_createFactory_2__hOU((l_touchButtonStrafeRightResourceImage), AnimationBehaviorFactory__s_getInstance_0))
+        jdis = jm_add_2__hSU__xString_OneRowSpriteIndexedAnimationFactory((this), jgetf_RESOURCE((l_touchButtonStrafeRightResource)), OneRowSpriteIndexedAnimationFactory__s_createFactory_2__hOU__xImage_AnimationBehaviorFactory((l_touchButtonStrafeRightResourceImage), AnimationBehaviorFactory__s_getInstance_0))
         IF (jexc <> 0) THEN
             TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_initImageCache_2__pOI__xImageCache_int = 0
             EXIT FUNCTION
@@ -410,17 +416,20 @@ FUNCTION TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_initIma
             TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_initImageCache_2__pOI__xImageCache_int = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isOverScan_0(jm_getOperatingSystemInstance_0(OperatingSystemFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_isOverScan_0(jm_getOperatingSystemInstance_0(OperatingSystemFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_touchButtonStartHintResource = jm_getWithKey_1__hS((l_imageCache), jgetf_HINT(TouchButtonStartResource__s_getInstance_0))
             IF (jexc <> 0) THEN
                 TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_initImageCache_2__pOI__xImageCache_int = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_add_2__hSU((this), jgetf_HINT((l_touchButtonStartResource)), OneRowSpriteIndexedAnimationFactory__s_createFactory_2__hOU((l_touchButtonStartHintResource), AnimationBehaviorFactory__s_getInstance_0))
+            jdis = jm_add_2__hSU__xString_OneRowSpriteIndexedAnimationFactory((this), jgetf_HINT((l_touchButtonStartResource)), OneRowSpriteIndexedAnimationFactory__s_createFactory_2__hOU__xImage_AnimationBehaviorFactory((l_touchButtonStartHintResource), AnimationBehaviorFactory__s_getInstance_0))
             IF (jexc <> 0) THEN
                 TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_initImageCache_2__pOI__xImageCache_int = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_initImageCache_2__pOI__xImageCache_int = 0
+            EXIT FUNCTION
         ELSE
             jdis = jm_add_2__hSO__xString_NullAnimationFactory((this), jgetf_HINT((l_touchButtonStartResource)), (l_nullAnimationFactory))
             IF (jexc <> 0) THEN
@@ -445,8 +454,11 @@ FUNCTION TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_isLoadi
             TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_isLoadingLevel_1__pI = 0
             EXIT FUNCTION
         END IF
-        IF (l_level = jm_getLevel_0(jgetf_LOAD_TOUCH((l_resourceLoadingLevelFactory)))) THEN
+        IF ((l_level = jm_getLevel_0(jgetf_LOAD_TOUCH((l_resourceLoadingLevelFactory)))) _ANDALSO (jexc = 0)) THEN
             TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_isLoadingLevel_1__pI = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_isLoadingLevel_1__pI = 0
             EXIT FUNCTION
         ELSE
             TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_isLoadingLevel_1__pI = BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_isLoadingLevel_1__hI((this), (l_level))
@@ -456,8 +468,11 @@ FUNCTION TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_isLoadi
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_isFeature_0&& (this AS _INTEGER64)
-        IF (jnot(jm_isDefault_1__hU(Features__s_getInstance_0, jgetf_OPENGL(OpenGLFeatureFactory__s_getInstance_0))) <> 0) THEN
+        IF ((jnot(jm_isDefault_1__hU(Features__s_getInstance_0, jgetf_OPENGL(OpenGLFeatureFactory__s_getInstance_0))) <> 0) _ANDALSO (jexc = 0)) THEN
             TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_isFeature_0 = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_isFeature_0 = 0
             EXIT FUNCTION
         ELSE
             TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_isFeature_0 = 0

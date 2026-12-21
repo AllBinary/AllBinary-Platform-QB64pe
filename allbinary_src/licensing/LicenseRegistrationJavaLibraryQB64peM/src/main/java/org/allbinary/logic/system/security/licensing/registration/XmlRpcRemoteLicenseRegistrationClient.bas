@@ -93,7 +93,7 @@ FUNCTION XmlRpcRemoteLicenseRegistrationClient__m_get_2__pOO__xAny_CryptInterfac
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_append_1__hU((l_stringBuffer), XmlRpcRemoteLicenseRegistrationClient__uget_TRYING((this)))
+            jdis = jm_append_1__hS((l_stringBuffer), XmlRpcRemoteLicenseRegistrationClient__uget_TRYING((this)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -101,7 +101,7 @@ FUNCTION XmlRpcRemoteLicenseRegistrationClient__m_get_2__pOO__xAny_CryptInterfac
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_append_1__hU((l_stringBuffer), XmlRpcRemoteLicenseRegistrationClient__uget_SEP((this)))
+            jdis = jm_append_1__hS((l_stringBuffer), XmlRpcRemoteLicenseRegistrationClient__uget_SEP((this)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -125,7 +125,7 @@ FUNCTION XmlRpcRemoteLicenseRegistrationClient__m_get_2__pOO__xAny_CryptInterfac
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_serverUrl = jr_concat(jm_substring_2__hII((l_serverUrl), 0, ji((l_index + 1))), XmlRpcRemoteLicenseRegistrationClient__uget_PAGE((this)))
+            jdis = jasg(l_serverUrl, jr_concat(jm_substring_2__hII((l_serverUrl), 0, ji((l_index + 1))), XmlRpcRemoteLicenseRegistrationClient__uget_PAGE((this))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -142,7 +142,7 @@ FUNCTION XmlRpcRemoteLicenseRegistrationClient__m_get_2__pOO__xAny_CryptInterfac
                 EXIT DO
             END IF
             l_hashtable = l_anyType
-            jdis = jm_putF_3__hSOS(XmlRpcRemoteLicenseRegistrationClient__uget_logUtil((this)), jr_concat(jr_strOf(XmlRpcRemoteLicenseRegistrationClient__uget_CLIENT_INFO((this))), jm_toString_0((l_hashtable))), (this), jgetf_GET(XmlRpcRemoteLicenseRegistrationClient__uget_commonStrings((this))))
+            jdis = jm_putF_3__hSOS(XmlRpcRemoteLicenseRegistrationClient__uget_logUtil((this)), jr_concat(XmlRpcRemoteLicenseRegistrationClient__uget_CLIENT_INFO((this)), jm_toString_0((l_hashtable))), (this), jgetf_GET(XmlRpcRemoteLicenseRegistrationClient__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -150,11 +150,11 @@ FUNCTION XmlRpcRemoteLicenseRegistrationClient__m_get_2__pOO__xAny_CryptInterfac
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_result = jm_executeWithCrypt_3__hUOO((l_xmlRpcClient), jm_getRemoteMethod_0((this)), (l_param), (l_cryptInterface))
+            l_result = jm_executeWithCrypt_3__hSOO__xString_BasicArrayList_CryptInterface((l_xmlRpcClient), jm_getRemoteMethod_0((this)), (l_param), (l_cryptInterface))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_putF_3__hSOS(XmlRpcRemoteLicenseRegistrationClient__uget_logUtil((this)), jr_concat(jr_strOf(XmlRpcRemoteLicenseRegistrationClient__uget_RESULT((this))), jm_toString_0((l_result))), (this), jgetf_GET(XmlRpcRemoteLicenseRegistrationClient__uget_commonStrings((this))))
+            jdis = jm_putF_3__hSOS(XmlRpcRemoteLicenseRegistrationClient__uget_logUtil((this)), jr_concat(XmlRpcRemoteLicenseRegistrationClient__uget_RESULT((this)), jm_toString_0((l_result))), (this), jgetf_GET(XmlRpcRemoteLicenseRegistrationClient__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -166,13 +166,16 @@ FUNCTION XmlRpcRemoteLicenseRegistrationClient__m_get_2__pOO__xAny_CryptInterfac
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_IOException)))) THEN
             l_e = jexc
             jexc = 0
-            jdis = jm_putF_3__hSOS(XmlRpcRemoteLicenseRegistrationClient__uget_logUtil((this)), jr_concat(jr_strOf(XmlRpcRemoteLicenseRegistrationClient__uget_TRYING_OTHER_SERVERS((this))), jm_getStackTrace_1__hU(ExceptionUtil__s_getInstance_0, (l_e))), (this), jgetf_GET(XmlRpcRemoteLicenseRegistrationClient__uget_commonStrings((this))))
+            jdis = jm_putF_3__hSOS(XmlRpcRemoteLicenseRegistrationClient__uget_logUtil((this)), jr_concat(XmlRpcRemoteLicenseRegistrationClient__uget_TRYING_OTHER_SERVERS((this)), jm_getStackTrace_1__hU(ExceptionUtil__s_getInstance_0, (l_e))), (this), jgetf_GET(XmlRpcRemoteLicenseRegistrationClient__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
                 XmlRpcRemoteLicenseRegistrationClient__m_get_2__pOO__xAny_CryptInterface = 0
                 EXIT FUNCTION
             END IF
-            IF (jnot(jm_startsWith_1__hU(jm_getMessage_0((l_e)), XmlRpcRemoteLicenseRegistrationClient__uget_HOST_NOT_RESOLVED((this)))) <> 0) THEN
+            IF ((jnot(jm_startsWith_1__hS(jm_getMessage_0((l_e)), XmlRpcRemoteLicenseRegistrationClient__uget_HOST_NOT_RESOLVED((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
                 XmlRpcRemoteLicenseRegistrationClient__m_get_2__pOO__xAny_CryptInterface = jm_tryAnother_1__hO__xAny((this), (l_anyType))
+                EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                XmlRpcRemoteLicenseRegistrationClient__m_get_2__pOO__xAny_CryptInterface = 0
                 EXIT FUNCTION
             ELSE
                 jdis = jthrow(Exception__new_1(XmlRpcRemoteLicenseRegistrationClient__uget_HOST_NOT_RESOLVED_MSG((this))))
@@ -184,7 +187,7 @@ FUNCTION XmlRpcRemoteLicenseRegistrationClient__m_get_2__pOO__xAny_CryptInterfac
         ELSEIF ((jexc <> 0) _ANDALSO (jr_catch((jcid_XmlRpcException)))) THEN
             l_e = jexc
             jexc = 0
-            jdis = jm_put_4__hUOSU(XmlRpcRemoteLicenseRegistrationClient__uget_logUtil((this)), XmlRpcRemoteLicenseRegistrationClient__uget_SERVER_REPORTED_ERROR((this)), (this), jgetf_GET(XmlRpcRemoteLicenseRegistrationClient__uget_commonStrings((this))), (l_e))
+            jdis = jm_put_4__hSOSU(XmlRpcRemoteLicenseRegistrationClient__uget_logUtil((this)), XmlRpcRemoteLicenseRegistrationClient__uget_SERVER_REPORTED_ERROR((this)), (this), jgetf_GET(XmlRpcRemoteLicenseRegistrationClient__uget_commonStrings((this))), (l_e))
             IF (jexc <> 0) THEN
                 XmlRpcRemoteLicenseRegistrationClient__m_get_2__pOO__xAny_CryptInterface = 0
                 EXIT FUNCTION
@@ -194,7 +197,7 @@ FUNCTION XmlRpcRemoteLicenseRegistrationClient__m_get_2__pOO__xAny_CryptInterfac
         ELSEIF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            jdis = jm_put_4__hUOSU(XmlRpcRemoteLicenseRegistrationClient__uget_logUtil((this)), XmlRpcRemoteLicenseRegistrationClient__uget_UNKNOWN_ERROR((this)), (this), jgetf_GET(XmlRpcRemoteLicenseRegistrationClient__uget_commonStrings((this))), (l_e))
+            jdis = jm_put_4__hSOSU(XmlRpcRemoteLicenseRegistrationClient__uget_logUtil((this)), XmlRpcRemoteLicenseRegistrationClient__uget_UNKNOWN_ERROR((this)), (this), jgetf_GET(XmlRpcRemoteLicenseRegistrationClient__uget_commonStrings((this))), (l_e))
             IF (jexc <> 0) THEN
                 XmlRpcRemoteLicenseRegistrationClient__m_get_2__pOO__xAny_CryptInterface = 0
                 EXIT FUNCTION

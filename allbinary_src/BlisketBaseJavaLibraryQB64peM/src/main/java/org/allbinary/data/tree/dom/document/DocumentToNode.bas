@@ -177,7 +177,7 @@ FUNCTION DocumentToNode__s_remove_3__pSSS&& (p_documentString AS _INTEGER64, p_s
     l_start = p_start
     l_end = p_end
         l_startIndex = 0
-        DO WHILE ((jasg(l_startIndex, jm_indexOf_1__hS((l_documentString), (l_start)))) <> (-1))
+        DO WHILE (((jasg(l_startIndex, jm_indexOf_1__hS((l_documentString), (l_start)))) <> (-1)) _ANDALSO (jexc = 0))
             IF (l_startIndex >= 0) THEN
                 l_endIndex = jm_indexOf_2__hSI((l_documentString), (l_end), (l_startIndex))
                 IF (jexc <> 0) THEN

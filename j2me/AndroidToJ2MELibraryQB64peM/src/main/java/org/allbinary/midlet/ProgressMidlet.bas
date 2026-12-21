@@ -40,7 +40,7 @@ FUNCTION ProgressMidlet__init_1&& (this AS _INTEGER64, p_clientInformationFactor
         EXIT FUNCTION
     END IF
     jdis = ProgressMidlet__initFields((this))
-        jdis = jm_init_2__hUS(Globals__s_getInstance_0, jm_getClassClassLoader_1__hO(TsUtil__s_getInstance_0, (this)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
+        jdis = jm_init_2__hUS__xClassLoader_String(Globals__s_getInstance_0, jm_getClassClassLoader_1__hO(TsUtil__s_getInstance_0, (this)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
         IF (jexc <> 0) THEN
             ProgressMidlet__init_1 = 0
             EXIT FUNCTION

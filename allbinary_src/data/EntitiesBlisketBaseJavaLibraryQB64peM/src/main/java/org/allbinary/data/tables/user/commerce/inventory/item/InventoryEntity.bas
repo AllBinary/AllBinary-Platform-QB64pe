@@ -82,23 +82,28 @@ FUNCTION InventoryEntity__m_insert_1__pO__xBasicArrayList&& (this AS _INTEGER64,
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-                jdis = jm_putF_3__hSOU(InventoryEntity__uget_logUtil((this)), jgetf_SUCCESS(InventoryEntity__uget_commonStrings((this))), (this), InventoryEntity__uget_INSERT((this)))
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_putF_3__hSOS(InventoryEntity__uget_logUtil((this)), jgetf_SUCCESS(InventoryEntity__uget_commonStrings((this))), (this), InventoryEntity__uget_INSERT((this)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-                jdis = jm_put_4__hSOUU(InventoryEntity__uget_logUtil((this)), jgetf_FAILURE(InventoryEntity__uget_commonStrings((this))), (this), InventoryEntity__uget_INSERT((this)), (l_e))
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_put_4__hSOSU(InventoryEntity__uget_logUtil((this)), jgetf_FAILURE(InventoryEntity__uget_commonStrings((this))), (this), InventoryEntity__uget_INSERT((this)), (l_e))
                 IF (jexc <> 0) THEN
                     InventoryEntity__m_insert_1__pO__xBasicArrayList = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                InventoryEntity__m_insert_1__pO__xBasicArrayList = 0
+                EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
@@ -117,23 +122,28 @@ FUNCTION InventoryEntity__m_delete_1__pS&& (this AS _INTEGER64, p_value AS _INTE
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(InventoryEntity__uget_logUtil((this)), jgetf_SUCCESS(InventoryEntity__uget_commonStrings((this))), (this), jgetf_delete(InventoryEntity__uget_commonStrings((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(InventoryEntity__uget_logUtil((this)), jgetf_FAILURE(InventoryEntity__uget_commonStrings((this))), (this), jgetf_delete(InventoryEntity__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     InventoryEntity__m_delete_1__pS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                InventoryEntity__m_delete_1__pS = 0
+                EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
@@ -150,16 +160,19 @@ FUNCTION InventoryEntity__m_getItems_1__pO__xStoreFrontInterface&& (this AS _INT
     DIM l_itemHashMapVector AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_i AS _INTEGER64
-    DIM jfirst_N76006 AS _INTEGER64
+    DIM jfirst_N77325 AS _INTEGER64
     DIM l_itemHashMap AS _INTEGER64
     DIM l_category AS _INTEGER64
     l_storeFrontInterface = p_storeFrontInterface
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(InventoryEntity__uget_logUtil((this)), jr_concat(jr_str("Getting Items For: "), jm_getName_0((l_storeFrontInterface))), (this), jr_str("getItems"))
             IF (jexc <> 0) THEN
                 InventoryEntity__m_getItems_1__pO__xStoreFrontInterface = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            InventoryEntity__m_getItems_1__pO__xStoreFrontInterface = 0
+            EXIT FUNCTION
         END IF
         l_itemVector = BasicArrayListD__new_0
         IF (jexc <> 0) THEN
@@ -183,12 +196,12 @@ FUNCTION InventoryEntity__m_getItems_1__pO__xStoreFrontInterface&& (this AS _INT
         END IF
         
             l_i = 0
-            jfirst_N76006 = -1
+            jfirst_N77325 = -1
             DO
-                IF (NOT jfirst_N76006) THEN
+                IF (NOT jfirst_N77325) THEN
                     l_i = ji((l_i + 1))
                 END IF
-                jfirst_N76006 = 0
+                jfirst_N77325 = 0
                 IF (NOT (l_i < l_size)) THEN
                     EXIT DO
                 END IF
@@ -197,15 +210,17 @@ FUNCTION InventoryEntity__m_getItems_1__pO__xStoreFrontInterface&& (this AS _INT
                 EXIT DO
             END IF
             IF (l_itemHashMap <> 0) THEN
-                l_category = jm_get_1__hU((l_itemHashMap), jgetf_CATEGORY(InventoryEntity__uget_basicItemData((this))))
+                l_category = jm_get_1__hS((l_itemHashMap), jgetf_CATEGORY(InventoryEntity__uget_basicItemData((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF ((jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_category))) <> 0) _ANDALSO (jm_startsWith_1__hS((l_category), jm_getCategoryPath_0((l_storeFrontInterface))) <> 0)) THEN
+                IF (((jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_category))) <> 0) _ANDALSO (jm_startsWith_1__hS((l_category), jm_getCategoryPath_0((l_storeFrontInterface))) <> 0)) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_add_1__hO__xBasicItem((l_itemVector), BasicItem__new_1((l_itemHashMap)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
             END IF
             LOOP
@@ -418,7 +433,7 @@ FUNCTION InventoryEntity__m_createTableStatement_0&& (this AS _INTEGER64)
             InventoryEntity__m_createTableStatement_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_append_1__hU((l_stringBuffer), jgetf_CATEGORY(InventoryEntity__uget_basicItemData((this))))
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_CATEGORY(InventoryEntity__uget_basicItemData((this))))
         IF (jexc <> 0) THEN
             InventoryEntity__m_createTableStatement_0 = 0
             EXIT FUNCTION
@@ -589,7 +604,7 @@ FUNCTION InventoryEntity__m_createTableStatement_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InventoryEntity__m_createTable_0&& (this AS _INTEGER64)
-        InventoryEntity__m_createTable_0 = AbSqlBean__m_createTable_1__hO((this), jm_createTableStatement_0((this)))
+        InventoryEntity__m_createTable_0 = AbSqlBean__m_createTable_1__hS((this), jm_createTableStatement_0((this)))
         EXIT FUNCTION
     InventoryEntity__m_createTable_0 = 0
     EXIT FUNCTION

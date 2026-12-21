@@ -200,46 +200,62 @@ FUNCTION MyCanvasEventService__s_fire_1__pO&& (p_evt AS _INTEGER64)
                     l_i = ji((l_i + 2))
                 END IF
                 jfirst_N67262 = 0
-                IF (NOT (l_i < jr_alen((l_listeners)))) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_i < jr_alen((l_listeners))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
-            IF (jr_aget((l_listeners), (l_i)) = jr_classNameOf(jr_aget((l_listeners), ji((l_i + 1))))) THEN
-                IF (jm_compareTo_1__hS(jm_getCommand_0((l_evt)), MyCanvasEventService__sget_DELETE) = 0) THEN
+            IF ((jr_aget((l_listeners), (l_i)) = jr_classNameOf(jr_aget((l_listeners), ji((l_i + 1))))) _ANDALSO (jexc = 0)) THEN
+                IF ((jm_compareTo_1__hS(jm_getCommand_0((l_evt)), MyCanvasEventService__sget_DELETE) = 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_delete_1__hO__xMyCanvasEvent((jr_aget((l_listeners), ji((l_i + 1)))), (l_evt))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                ELSEIF (jm_compareTo_1__hS(jm_getCommand_0((l_evt)), MyCanvasEventService__sget_DUPLICATE) = 0) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jm_compareTo_1__hS(jm_getCommand_0((l_evt)), MyCanvasEventService__sget_DUPLICATE) = 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_duplicate_1__hO__xMyCanvasEvent((jr_aget((l_listeners), ji((l_i + 1)))), (l_evt))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                ELSEIF (jm_compareTo_1__hS(jm_getCommand_0((l_evt)), MyCanvasEventService__sget_SELECT) = 0) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jm_compareTo_1__hS(jm_getCommand_0((l_evt)), MyCanvasEventService__sget_SELECT) = 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_select_1__hO__xMyCanvasEvent((jr_aget((l_listeners), ji((l_i + 1)))), (l_evt))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                ELSEIF (jm_compareTo_1__hS(jm_getCommand_0((l_evt)), MyCanvasEventService__sget_ROTATE) = 0) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jm_compareTo_1__hS(jm_getCommand_0((l_evt)), MyCanvasEventService__sget_ROTATE) = 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_rotate_1__hO__xMyCanvasEvent((jr_aget((l_listeners), ji((l_i + 1)))), (l_evt))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                ELSEIF (jm_compareTo_1__hS(jm_getCommand_0((l_evt)), MyCanvasEventService__sget_EXPLODE) = 0) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jm_compareTo_1__hS(jm_getCommand_0((l_evt)), MyCanvasEventService__sget_EXPLODE) = 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_explode_1__hO__xMyCanvasEvent((jr_aget((l_listeners), ji((l_i + 1)))), (l_evt))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                ELSEIF (jm_compareTo_1__hS(jm_getCommand_0((l_evt)), MyCanvasEventService__sget_AUTOEXPLODE) = 0) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jm_compareTo_1__hS(jm_getCommand_0((l_evt)), MyCanvasEventService__sget_AUTOEXPLODE) = 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_autoExplode_1__hO__xMyCanvasEvent((jr_aget((l_listeners), ji((l_i + 1)))), (l_evt))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                ELSEIF (jm_compareTo_1__hS(jm_getCommand_0((l_evt)), MyCanvasEventService__sget_CENTER) = 0) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jm_compareTo_1__hS(jm_getCommand_0((l_evt)), MyCanvasEventService__sget_CENTER) = 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_center_1__hO__xMyCanvasEvent((jr_aget((l_listeners), ji((l_i + 1)))), (l_evt))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN

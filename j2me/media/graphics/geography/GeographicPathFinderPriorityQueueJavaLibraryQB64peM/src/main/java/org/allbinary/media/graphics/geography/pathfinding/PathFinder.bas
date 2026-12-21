@@ -95,9 +95,9 @@ FUNCTION PathFinder__m_init_1__pO__xBasicGeographicMap&& (this AS _INTEGER64, p_
     DIM l_sizeX AS _INTEGER64
     DIM l_sizeY AS _INTEGER64
     DIM l_column AS _INTEGER64
-    DIM jfirst_N71817 AS _INTEGER64
+    DIM jfirst_N72130 AS _INTEGER64
     DIM l_row AS _INTEGER64
-    DIM jfirst_N71825 AS _INTEGER64
+    DIM jfirst_N72138 AS _INTEGER64
     DIM l_geographicMapCellType AS _INTEGER64
     DIM l_raceTrackGeographicMapCellType AS _INTEGER64
     l_geographicMapInterface = p_geographicMapInterface
@@ -119,6 +119,10 @@ FUNCTION PathFinder__m_init_1__pO__xBasicGeographicMap&& (this AS _INTEGER64, p_
         END IF
         l_node = 0
         l_sizeX = jr_alen(PathFinder__uget_costArray((this)))
+        IF (jexc <> 0) THEN
+            PathFinder__m_init_1__pO__xBasicGeographicMap = 0
+            EXIT FUNCTION
+        END IF
         l_sizeY = jr_alen(jr_aget(PathFinder__uget_costArray((this)), 0))
         IF (jexc <> 0) THEN
             PathFinder__m_init_1__pO__xBasicGeographicMap = 0
@@ -126,27 +130,27 @@ FUNCTION PathFinder__m_init_1__pO__xBasicGeographicMap&& (this AS _INTEGER64, p_
         END IF
         
             l_column = 0
-            jfirst_N71817 = -1
+            jfirst_N72130 = -1
             DO
-                IF (NOT jfirst_N71817) THEN
+                IF (NOT jfirst_N72130) THEN
                     l_column = ji((l_column + 1))
                 END IF
-                jfirst_N71817 = 0
+                jfirst_N72130 = 0
                 IF (NOT (l_column < l_sizeX)) THEN
                     EXIT DO
                 END IF
             
                 l_row = 0
-                jfirst_N71825 = -1
+                jfirst_N72138 = -1
                 DO
-                    IF (NOT jfirst_N71825) THEN
+                    IF (NOT jfirst_N72138) THEN
                         l_row = ji((l_row + 1))
                     END IF
-                    jfirst_N71825 = 0
+                    jfirst_N72138 = 0
                     IF (NOT (l_row < l_sizeY)) THEN
                         EXIT DO
                     END IF
-                l_geographicMapCellType = jm_getCellTypeAt_1__hU((l_geographicMapInterface), jm_getAt_2__hII((l_basicGeographicMapCellPositionFactory), (l_column), (l_row)))
+                l_geographicMapCellType = jm_getCellTypeAt_1__hU__xGeographicMapCellPosition((l_geographicMapInterface), jm_getAt_2__hII((l_basicGeographicMapCellPositionFactory), (l_column), (l_row)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -182,6 +186,9 @@ FUNCTION PathFinder__m_searchTotalPath_3__pOOI__xBasicArrayList_BasicArrayList_i
     l_totalPaths = p_totalPaths
         DO
             PathFinder__m_searchTotalPath_3__pOOI__xBasicArrayList_BasicArrayList_int = jm_search_2__hOO__xPathFindingNode_PathFindingNode((this), jm_get_1__hI((l_startPathFindingNodeList), 0), jm_get_1__hI((l_endPathFindingNodeList), 0))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -217,16 +224,29 @@ FUNCTION PathFinder__m_searchTotalPathN_4__pOOIO__xBasicArrayList_BasicArrayList
     l_endPathFindingNodeList = p_endPathFindingNodeList
     l_totalPaths = p_totalPaths
     l_multipassState = p_multipassState
-        IF (jgetf_step((l_multipassState)) = 0) THEN
+        IF ((jgetf_step((l_multipassState)) = 0) _ANDALSO (jexc = 0)) THEN
             jdis = jsetf_step((l_multipassState), ji((jgetf_step((l_multipassState)) + 1)))
-        ELSEIF (jgetf_step((l_multipassState)) = 1) THEN
+            IF (jexc <> 0) THEN
+                PathFinder__m_searchTotalPathN_4__pOOIO__xBasicArrayList_BasicArrayList_int_MultipassState = 0
+                EXIT FUNCTION
+            END IF
+        ELSEIF (jexc <> 0) THEN
+            PathFinder__m_searchTotalPathN_4__pOOIO__xBasicArrayList_BasicArrayList_int_MultipassState = 0
+            EXIT FUNCTION
+        ELSEIF ((jgetf_step((l_multipassState)) = 1) _ANDALSO (jexc = 0)) THEN
             jdis = jm_searchStart_3__hOOO__xPathFindingNode_PathFindingNode_MultipassState((this), jm_get_1__hI((l_startPathFindingNodeList), 0), jm_get_1__hI((l_endPathFindingNodeList), 0), (l_multipassState))
             IF (jexc <> 0) THEN
                 PathFinder__m_searchTotalPathN_4__pOOIO__xBasicArrayList_BasicArrayList_int_MultipassState = 0
                 EXIT FUNCTION
             END IF
-        ELSEIF (jgetf_step((l_multipassState)) = 2) THEN
+        ELSEIF (jexc <> 0) THEN
+            PathFinder__m_searchTotalPathN_4__pOOIO__xBasicArrayList_BasicArrayList_int_MultipassState = 0
+            EXIT FUNCTION
+        ELSEIF ((jgetf_step((l_multipassState)) = 2) _ANDALSO (jexc = 0)) THEN
             PathFinder__m_searchTotalPathN_4__pOOIO__xBasicArrayList_BasicArrayList_int_MultipassState = jm_searchN_3__hOOO__xPathFindingNode_PathFindingNode_MultipassState((this), jm_get_1__hI((l_startPathFindingNodeList), 0), jm_get_1__hI((l_endPathFindingNodeList), 0), (l_multipassState))
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            PathFinder__m_searchTotalPathN_4__pOOIO__xBasicArrayList_BasicArrayList_int_MultipassState = 0
             EXIT FUNCTION
         END IF
         PathFinder__m_searchTotalPathN_4__pOOIO__xBasicArrayList_BasicArrayList_int_MultipassState = jm_getImmutableInstance_0(PathFinder__uget_basicArrayListUtil((this)))
@@ -305,7 +325,15 @@ FUNCTION PathFinder__m_searchN_3__pOOO__xPathFindingNode_PathFindingNode_Multipa
             EXIT FUNCTION
         END IF
         jdis = jsetf_iteration((l_multipassState), 0)
+        IF (jexc <> 0) THEN
+            PathFinder__m_searchN_3__pOOO__xPathFindingNode_PathFindingNode_MultipassState = 0
+            EXIT FUNCTION
+        END IF
         jdis = jsetf_step((l_multipassState), 0)
+        IF (jexc <> 0) THEN
+            PathFinder__m_searchN_3__pOOO__xPathFindingNode_PathFindingNode_MultipassState = 0
+            EXIT FUNCTION
+        END IF
         PathFinder__m_searchN_3__pOOO__xPathFindingNode_PathFindingNode_MultipassState = l_pathList
         EXIT FUNCTION
     PathFinder__m_searchN_3__pOOO__xPathFindingNode_PathFindingNode_MultipassState = 0
@@ -321,21 +349,21 @@ FUNCTION PathFinder__m_findPath_2__pOO__xGeographicMapCellPosition_GeographicMap
     DIM l_sizeX AS _INTEGER64
     DIM l_sizeY AS _INTEGER64
     DIM l_column AS _INTEGER64
-    DIM jfirst_N74381 AS _INTEGER64
+    DIM jfirst_N74694 AS _INTEGER64
     DIM l_row AS _INTEGER64
-    DIM jfirst_N74389 AS _INTEGER64
+    DIM jfirst_N74702 AS _INTEGER64
     DIM l_startNode AS _INTEGER64
     DIM l_geographicMapInterface AS _INTEGER64
     DIM l_basicGeographicMapCellPositionFactory AS _INTEGER64
     DIM l_allBinaryTiledLayer AS _INTEGER64
     DIM l_targetNode AS _INTEGER64
     DIM l_current AS _INTEGER64
-    DIM jfirst_N75163 AS _INTEGER64
+    DIM jfirst_N75476 AS _INTEGER64
     DIM l_neighbor AS _INTEGER64
     DIM l_neighborInfo AS _INTEGER64
     DIM l_calculatedCost AS _INTEGER64
-    DIM jfirst_N75390 AS _INTEGER64
-    DIM jfirst_N75398 AS _INTEGER64
+    DIM jfirst_N75703 AS _INTEGER64
+    DIM jfirst_N75711 AS _INTEGER64
     l_start = p_start
     l_target = p_target
         jdis = jm_clear_0(PathFinder__uget_openPriorityQueue((this)))
@@ -361,6 +389,10 @@ FUNCTION PathFinder__m_findPath_2__pOO__xGeographicMapCellPosition_GeographicMap
             EXIT FUNCTION
         END IF
         l_sizeX = jr_alen(PathFinder__uget_costArray((this)))
+        IF (jexc <> 0) THEN
+            PathFinder__m_findPath_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = 0
+            EXIT FUNCTION
+        END IF
         l_sizeY = jr_alen(jr_aget(PathFinder__uget_costArray((this)), 0))
         IF (jexc <> 0) THEN
             PathFinder__m_findPath_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = 0
@@ -368,23 +400,23 @@ FUNCTION PathFinder__m_findPath_2__pOO__xGeographicMapCellPosition_GeographicMap
         END IF
         
             l_column = 0
-            jfirst_N74381 = -1
+            jfirst_N74694 = -1
             DO
-                IF (NOT jfirst_N74381) THEN
+                IF (NOT jfirst_N74694) THEN
                     l_column = ji((l_column + 1))
                 END IF
-                jfirst_N74381 = 0
+                jfirst_N74694 = 0
                 IF (NOT (l_column < l_sizeX)) THEN
                     EXIT DO
                 END IF
             
                 l_row = 0
-                jfirst_N74389 = -1
+                jfirst_N74702 = -1
                 DO
-                    IF (NOT jfirst_N74389) THEN
+                    IF (NOT jfirst_N74702) THEN
                         l_row = ji((l_row + 1))
                     END IF
-                    jfirst_N74389 = 0
+                    jfirst_N74702 = 0
                     IF (NOT (l_row < l_sizeY)) THEN
                         EXIT DO
                     END IF
@@ -397,7 +429,13 @@ FUNCTION PathFinder__m_findPath_2__pOO__xGeographicMapCellPosition_GeographicMap
                     EXIT DO
                 END IF
                 jdis = jsetf_totalCostP(jgetf_pathFindingNodeCostInfoP((l_node)), 0)
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
                 jdis = jsetf_costToEndP(jgetf_pathFindingNodeCostInfoP((l_node)), (l_discoveryCalculation))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
                 LOOP
             IF (jexc <> 0) THEN
                 EXIT DO
@@ -434,12 +472,12 @@ FUNCTION PathFinder__m_findPath_2__pOO__xGeographicMapCellPosition_GeographicMap
             EXIT FUNCTION
         END IF
         l_current = 0
-        jfirst_N75163 = -1
+        jfirst_N75476 = -1
         DO
-            IF ((NOT jfirst_N75163) _ANDALSO (NOT (jnot(jm_isEmpty_0(PathFinder__uget_openPriorityQueue((this)))) <> 0))) THEN
+            IF ((NOT jfirst_N75476) _ANDALSO ((NOT (jnot(jm_isEmpty_0(PathFinder__uget_openPriorityQueue((this)))) <> 0)) _ORELSE (jexc <> 0))) THEN
                 EXIT DO
             END IF
-            jfirst_N75163 = 0
+            jfirst_N75476 = 0
             l_current = jm_poll_0(PathFinder__uget_openPriorityQueue((this)))
             IF (jexc <> 0) THEN
                 EXIT DO
@@ -448,57 +486,81 @@ FUNCTION PathFinder__m_findPath_2__pOO__xGeographicMapCellPosition_GeographicMap
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_equals_1__hO__xPathFindingNodeCost((l_current), (l_targetNode)) <> 0) THEN
+            IF ((jm_equals_1__hO__xPathFindingNodeCost((l_current), (l_targetNode)) <> 0) _ANDALSO (jexc = 0)) THEN
                 PathFinder__m_findPath_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = jm_extractPath_2__hOO__xGeographicMapCellPosition_PathFindingNodeCost((this), (l_start), (l_current))
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_neighbor = 0
             l_neighborInfo = 0
             l_calculatedCost = 0
             
                 l_column = ji((jm_getColumn_0(jgetf_geographicMapCellPosition((l_current))) - 1))
-                jfirst_N75390 = -1
+                jfirst_N75703 = -1
                 DO
-                    IF (NOT jfirst_N75390) THEN
+                    IF (NOT jfirst_N75703) THEN
                         l_column = ji((l_column + 1))
                     END IF
-                    jfirst_N75390 = 0
-                    IF (NOT (l_column < ji((jm_getColumn_0(jgetf_geographicMapCellPosition((l_current))) + 2)))) THEN
+                    jfirst_N75703 = 0
+                    IF ((jexc <> 0) _ORELSE (NOT (l_column < ji((jm_getColumn_0(jgetf_geographicMapCellPosition((l_current))) + 2))) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
                 
                     l_row = ji((jm_getRow_0(jgetf_geographicMapCellPosition((l_current))) - 1))
-                    jfirst_N75398 = -1
+                    jfirst_N75711 = -1
                     DO
-                        IF (NOT jfirst_N75398) THEN
+                        IF (NOT jfirst_N75711) THEN
                             l_row = ji((l_row + 1))
                         END IF
-                        jfirst_N75398 = 0
-                        IF (NOT (l_row < ji((jm_getRow_0(jgetf_geographicMapCellPosition((l_current))) + 2)))) THEN
+                        jfirst_N75711 = 0
+                        IF ((jexc <> 0) _ORELSE (NOT (l_row < ji((jm_getRow_0(jgetf_geographicMapCellPosition((l_current))) + 2))) _ORELSE (jexc <> 0))) THEN
                             EXIT DO
                         END IF
-                    IF (((((l_column > 0) _ANDALSO (l_row > 0)) _ANDALSO (l_column < jm_getColumns_0((l_allBinaryTiledLayer)))) _ANDALSO (l_row < jm_getRows_0((l_allBinaryTiledLayer)))) _ANDALSO (jm_isOnMap_1__hU((l_geographicMapInterface), jm_getAt_2__hII((l_basicGeographicMapCellPositionFactory), (l_column), (l_row))) <> 0)) THEN
+                    IF ((((((l_column > 0) _ANDALSO (l_row > 0)) _ANDALSO (l_column < jm_getColumns_0((l_allBinaryTiledLayer)))) _ANDALSO (l_row < jm_getRows_0((l_allBinaryTiledLayer)))) _ANDALSO (jm_isOnMap_1__hU__xGeographicMapCellPosition((l_geographicMapInterface), jm_getAt_2__hII((l_basicGeographicMapCellPositionFactory), (l_column), (l_row))) <> 0)) _ANDALSO (jexc = 0)) THEN
                         l_neighbor = jr_aget(jr_aget(PathFinder__uget_costArray((this)), (l_column)), (l_row))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
-                        IF (jm_contains_1__hO__xPathFindingNodeCost(PathFinder__uget_closedSet((this)), (l_neighbor)) <> 0) THEN
+                        IF ((jm_contains_1__hO__xPathFindingNodeCost(PathFinder__uget_closedSet((this)), (l_neighbor)) <> 0) _ANDALSO (jexc = 0)) THEN
                             _CONTINUE
+                        ELSEIF (jexc <> 0) THEN
+                            EXIT DO
                         END IF
                         l_neighborInfo = jgetf_pathFindingNodeCostInfoP((l_neighbor))
+                        IF (jexc <> 0) THEN
+                            EXIT DO
+                        END IF
                         l_calculatedCost = jladd(jladd(jgetf_costToEndP((l_neighborInfo)), jgetf_costFromStartP((l_neighborInfo))), jgetf_totalCostP(jgetf_pathFindingNodeCostInfoP((l_current))))
-                        IF ((l_calculatedCost < jgetf_totalCostP((l_neighborInfo))) _ORELSE (jnot(jm_contains_1__hO__xPathFindingNodeCost(PathFinder__uget_openPriorityQueue((this)), (l_neighbor))) <> 0)) THEN
+                        IF (jexc <> 0) THEN
+                            EXIT DO
+                        END IF
+                        IF (((l_calculatedCost < jgetf_totalCostP((l_neighborInfo))) _ORELSE (jnot(jm_contains_1__hO__xPathFindingNodeCost(PathFinder__uget_openPriorityQueue((this)), (l_neighbor))) <> 0)) _ANDALSO (jexc = 0)) THEN
                             jdis = jsetf_totalCostP((l_neighborInfo), (l_calculatedCost))
+                            IF (jexc <> 0) THEN
+                                EXIT DO
+                            END IF
                             jdis = jsetf_parent((l_neighbor), (l_current))
-                            IF (jnot(jm_contains_1__hO__xPathFindingNodeCost(PathFinder__uget_openPriorityQueue((this)), (l_neighbor))) <> 0) THEN
-                                IF (jm_isOfFourDirections_2__hUU((l_geographicMapInterface), jgetf_geographicMapCellPosition((l_current)), jgetf_geographicMapCellPosition((l_neighbor))) <> 0) THEN
+                            IF (jexc <> 0) THEN
+                                EXIT DO
+                            END IF
+                            IF ((jnot(jm_contains_1__hO__xPathFindingNodeCost(PathFinder__uget_openPriorityQueue((this)), (l_neighbor))) <> 0) _ANDALSO (jexc = 0)) THEN
+                                IF ((jm_isOfFourDirections_2__hUU((l_geographicMapInterface), jgetf_geographicMapCellPosition((l_current)), jgetf_geographicMapCellPosition((l_neighbor))) <> 0) _ANDALSO (jexc = 0)) THEN
                                     jdis = jm_add_1__hO__xPathFindingNodeCost(PathFinder__uget_openPriorityQueue((this)), (l_neighbor))
                                     IF (jexc <> 0) THEN
                                         EXIT DO
                                     END IF
+                                ELSEIF (jexc <> 0) THEN
+                                    EXIT DO
                                 END IF
+                            ELSEIF (jexc <> 0) THEN
+                                EXIT DO
                             END IF
+                        ELSEIF (jexc <> 0) THEN
+                            EXIT DO
                         END IF
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     END IF
                     LOOP
                 IF (jexc <> 0) THEN
@@ -532,9 +594,9 @@ FUNCTION PathFinder__m_findPathStart_3__pOOO__xGeographicMapCellPosition_Geograp
     DIM l_sizeX AS _INTEGER64
     DIM l_sizeY AS _INTEGER64
     DIM l_column AS _INTEGER64
-    DIM jfirst_N76756 AS _INTEGER64
+    DIM jfirst_N77069 AS _INTEGER64
     DIM l_row AS _INTEGER64
-    DIM jfirst_N76764 AS _INTEGER64
+    DIM jfirst_N77077 AS _INTEGER64
     DIM l_startNode AS _INTEGER64
     l_start = p_start
     l_target = p_target
@@ -562,6 +624,10 @@ FUNCTION PathFinder__m_findPathStart_3__pOOO__xGeographicMapCellPosition_Geograp
             EXIT FUNCTION
         END IF
         l_sizeX = jr_alen(PathFinder__uget_costArray((this)))
+        IF (jexc <> 0) THEN
+            PathFinder__m_findPathStart_3__pOOO__xGeographicMapCellPosition_GeographicMapCellPosition_MultipassState = 0
+            EXIT FUNCTION
+        END IF
         l_sizeY = jr_alen(jr_aget(PathFinder__uget_costArray((this)), 0))
         IF (jexc <> 0) THEN
             PathFinder__m_findPathStart_3__pOOO__xGeographicMapCellPosition_GeographicMapCellPosition_MultipassState = 0
@@ -569,23 +635,23 @@ FUNCTION PathFinder__m_findPathStart_3__pOOO__xGeographicMapCellPosition_Geograp
         END IF
         
             l_column = 0
-            jfirst_N76756 = -1
+            jfirst_N77069 = -1
             DO
-                IF (NOT jfirst_N76756) THEN
+                IF (NOT jfirst_N77069) THEN
                     l_column = ji((l_column + 1))
                 END IF
-                jfirst_N76756 = 0
+                jfirst_N77069 = 0
                 IF (NOT (l_column < l_sizeX)) THEN
                     EXIT DO
                 END IF
             
                 l_row = 0
-                jfirst_N76764 = -1
+                jfirst_N77077 = -1
                 DO
-                    IF (NOT jfirst_N76764) THEN
+                    IF (NOT jfirst_N77077) THEN
                         l_row = ji((l_row + 1))
                     END IF
-                    jfirst_N76764 = 0
+                    jfirst_N77077 = 0
                     IF (NOT (l_row < l_sizeY)) THEN
                         EXIT DO
                     END IF
@@ -598,7 +664,13 @@ FUNCTION PathFinder__m_findPathStart_3__pOOO__xGeographicMapCellPosition_Geograp
                     EXIT DO
                 END IF
                 jdis = jsetf_totalCostP(jgetf_pathFindingNodeCostInfoP((l_node)), 0)
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
                 jdis = jsetf_costToEndP(jgetf_pathFindingNodeCostInfoP((l_node)), (l_discoveryCalculation))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
                 LOOP
             IF (jexc <> 0) THEN
                 EXIT DO
@@ -619,6 +691,10 @@ FUNCTION PathFinder__m_findPathStart_3__pOOO__xGeographicMapCellPosition_Geograp
             EXIT FUNCTION
         END IF
         jdis = jsetf_step((l_multipassState), ji((jgetf_step((l_multipassState)) + 1)))
+        IF (jexc <> 0) THEN
+            PathFinder__m_findPathStart_3__pOOO__xGeographicMapCellPosition_GeographicMapCellPosition_MultipassState = 0
+            EXIT FUNCTION
+        END IF
     PathFinder__m_findPathStart_3__pOOO__xGeographicMapCellPosition_GeographicMapCellPosition_MultipassState = 0
     EXIT FUNCTION
 END FUNCTION
@@ -632,14 +708,14 @@ FUNCTION PathFinder__m_findPathEnd_3__pOOO__xGeographicMapCellPosition_Geographi
     DIM l_targetNode AS _INTEGER64
     DIM l_current AS _INTEGER64
     DIM l_total AS _INTEGER64
-    DIM jfirst_N77709 AS _INTEGER64
+    DIM jfirst_N78022 AS _INTEGER64
     DIM l_neighbor AS _INTEGER64
     DIM l_neighborInfo AS _INTEGER64
     DIM l_calculatedCost AS _INTEGER64
     DIM l_column AS _INTEGER64
-    DIM jfirst_N77936 AS _INTEGER64
+    DIM jfirst_N78249 AS _INTEGER64
     DIM l_row AS _INTEGER64
-    DIM jfirst_N77944 AS _INTEGER64
+    DIM jfirst_N78257 AS _INTEGER64
     l_start = p_start
     l_target = p_target
     l_multipassState = p_multipassState
@@ -661,12 +737,12 @@ FUNCTION PathFinder__m_findPathEnd_3__pOOO__xGeographicMapCellPosition_Geographi
         END IF
         l_current = 0
         l_total = 0
-        jfirst_N77709 = -1
+        jfirst_N78022 = -1
         DO
-            IF ((NOT jfirst_N77709) _ANDALSO (NOT (jnot(jm_isEmpty_0(PathFinder__uget_openPriorityQueue((this)))) <> 0))) THEN
+            IF ((NOT jfirst_N78022) _ANDALSO ((NOT (jnot(jm_isEmpty_0(PathFinder__uget_openPriorityQueue((this)))) <> 0)) _ORELSE (jexc <> 0))) THEN
                 EXIT DO
             END IF
-            jfirst_N77709 = 0
+            jfirst_N78022 = 0
             l_current = jm_poll_0(PathFinder__uget_openPriorityQueue((this)))
             IF (jexc <> 0) THEN
                 EXIT DO
@@ -675,57 +751,81 @@ FUNCTION PathFinder__m_findPathEnd_3__pOOO__xGeographicMapCellPosition_Geographi
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_equals_1__hO__xPathFindingNodeCost((l_current), (l_targetNode)) <> 0) THEN
+            IF ((jm_equals_1__hO__xPathFindingNodeCost((l_current), (l_targetNode)) <> 0) _ANDALSO (jexc = 0)) THEN
                 PathFinder__m_findPathEnd_3__pOOO__xGeographicMapCellPosition_GeographicMapCellPosition_MultipassState = jm_extractPath_2__hOO__xGeographicMapCellPosition_PathFindingNodeCost((this), (l_start), (l_current))
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_neighbor = 0
             l_neighborInfo = 0
             l_calculatedCost = 0
             
                 l_column = ji((jm_getColumn_0(jgetf_geographicMapCellPosition((l_current))) - 1))
-                jfirst_N77936 = -1
+                jfirst_N78249 = -1
                 DO
-                    IF (NOT jfirst_N77936) THEN
+                    IF (NOT jfirst_N78249) THEN
                         l_column = ji((l_column + 1))
                     END IF
-                    jfirst_N77936 = 0
-                    IF (NOT (l_column < ji((jm_getColumn_0(jgetf_geographicMapCellPosition((l_current))) + 2)))) THEN
+                    jfirst_N78249 = 0
+                    IF ((jexc <> 0) _ORELSE (NOT (l_column < ji((jm_getColumn_0(jgetf_geographicMapCellPosition((l_current))) + 2))) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
                 
                     l_row = ji((jm_getRow_0(jgetf_geographicMapCellPosition((l_current))) - 1))
-                    jfirst_N77944 = -1
+                    jfirst_N78257 = -1
                     DO
-                        IF (NOT jfirst_N77944) THEN
+                        IF (NOT jfirst_N78257) THEN
                             l_row = ji((l_row + 1))
                         END IF
-                        jfirst_N77944 = 0
-                        IF (NOT (l_row < ji((jm_getRow_0(jgetf_geographicMapCellPosition((l_current))) + 2)))) THEN
+                        jfirst_N78257 = 0
+                        IF ((jexc <> 0) _ORELSE (NOT (l_row < ji((jm_getRow_0(jgetf_geographicMapCellPosition((l_current))) + 2))) _ORELSE (jexc <> 0))) THEN
                             EXIT DO
                         END IF
-                    IF (((((l_column > 0) _ANDALSO (l_row > 0)) _ANDALSO (l_column < jm_getColumns_0((l_allBinaryTiledLayer)))) _ANDALSO (l_row < jm_getRows_0((l_allBinaryTiledLayer)))) _ANDALSO (jm_isOnMap_1__hU((l_geographicMapInterface), jm_getAt_2__hII((l_basicGeographicMapCellPositionFactory), (l_column), (l_row))) <> 0)) THEN
+                    IF ((((((l_column > 0) _ANDALSO (l_row > 0)) _ANDALSO (l_column < jm_getColumns_0((l_allBinaryTiledLayer)))) _ANDALSO (l_row < jm_getRows_0((l_allBinaryTiledLayer)))) _ANDALSO (jm_isOnMap_1__hU__xGeographicMapCellPosition((l_geographicMapInterface), jm_getAt_2__hII((l_basicGeographicMapCellPositionFactory), (l_column), (l_row))) <> 0)) _ANDALSO (jexc = 0)) THEN
                         l_neighbor = jr_aget(jr_aget(PathFinder__uget_costArray((this)), (l_column)), (l_row))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
-                        IF (jm_contains_1__hO__xPathFindingNodeCost(PathFinder__uget_closedSet((this)), (l_neighbor)) <> 0) THEN
+                        IF ((jm_contains_1__hO__xPathFindingNodeCost(PathFinder__uget_closedSet((this)), (l_neighbor)) <> 0) _ANDALSO (jexc = 0)) THEN
                             _CONTINUE
+                        ELSEIF (jexc <> 0) THEN
+                            EXIT DO
                         END IF
                         l_neighborInfo = jgetf_pathFindingNodeCostInfoP((l_neighbor))
+                        IF (jexc <> 0) THEN
+                            EXIT DO
+                        END IF
                         l_calculatedCost = jladd(jladd(jgetf_costToEndP((l_neighborInfo)), jgetf_costFromStartP((l_neighborInfo))), jgetf_totalCostP(jgetf_pathFindingNodeCostInfoP((l_current))))
-                        IF ((l_calculatedCost < jgetf_totalCostP((l_neighborInfo))) _ORELSE (jnot(jm_contains_1__hO__xPathFindingNodeCost(PathFinder__uget_openPriorityQueue((this)), (l_neighbor))) <> 0)) THEN
+                        IF (jexc <> 0) THEN
+                            EXIT DO
+                        END IF
+                        IF (((l_calculatedCost < jgetf_totalCostP((l_neighborInfo))) _ORELSE (jnot(jm_contains_1__hO__xPathFindingNodeCost(PathFinder__uget_openPriorityQueue((this)), (l_neighbor))) <> 0)) _ANDALSO (jexc = 0)) THEN
                             jdis = jsetf_totalCostP((l_neighborInfo), (l_calculatedCost))
+                            IF (jexc <> 0) THEN
+                                EXIT DO
+                            END IF
                             jdis = jsetf_parent((l_neighbor), (l_current))
-                            IF (jnot(jm_contains_1__hO__xPathFindingNodeCost(PathFinder__uget_openPriorityQueue((this)), (l_neighbor))) <> 0) THEN
-                                IF (jm_isOfFourDirections_2__hUU((l_geographicMapInterface), jgetf_geographicMapCellPosition((l_current)), jgetf_geographicMapCellPosition((l_neighbor))) <> 0) THEN
+                            IF (jexc <> 0) THEN
+                                EXIT DO
+                            END IF
+                            IF ((jnot(jm_contains_1__hO__xPathFindingNodeCost(PathFinder__uget_openPriorityQueue((this)), (l_neighbor))) <> 0) _ANDALSO (jexc = 0)) THEN
+                                IF ((jm_isOfFourDirections_2__hUU((l_geographicMapInterface), jgetf_geographicMapCellPosition((l_current)), jgetf_geographicMapCellPosition((l_neighbor))) <> 0) _ANDALSO (jexc = 0)) THEN
                                     jdis = jm_add_1__hO__xPathFindingNodeCost(PathFinder__uget_openPriorityQueue((this)), (l_neighbor))
                                     IF (jexc <> 0) THEN
                                         EXIT DO
                                     END IF
+                                ELSEIF (jexc <> 0) THEN
+                                    EXIT DO
                                 END IF
+                            ELSEIF (jexc <> 0) THEN
+                                EXIT DO
                             END IF
+                        ELSEIF (jexc <> 0) THEN
+                            EXIT DO
                         END IF
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     END IF
                     LOOP
                 IF (jexc <> 0) THEN
@@ -764,12 +864,15 @@ FUNCTION PathFinder__m_extractPath_2__pOO__xGeographicMapCellPosition_PathFindin
             PathFinder__m_extractPath_2__pOO__xGeographicMapCellPosition_PathFindingNodeCost = 0
             EXIT FUNCTION
         END IF
-        DO WHILE (jgetf_parent((l_current)) <> jgetf_NULL_OBJECT(NullUtil__s_getInstance_0))
+        DO WHILE ((jgetf_parent((l_current)) <> jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) _ANDALSO (jexc = 0))
             jdis = jm_add_1__hU((l_path), jgetf_geographicMapCellPosition((l_current)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             l_current = jgetf_parent((l_current))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
         LOOP
         IF (jexc <> 0) THEN
             PathFinder__m_extractPath_2__pOO__xGeographicMapCellPosition_PathFindingNodeCost = 0

@@ -61,7 +61,7 @@ FUNCTION AllBinaryRendererBase3__m_update_1__pO__xGL10&& (this AS _INTEGER64, p_
     DIM l_gl AS _INTEGER64
     DIM l_openGLESImage AS _INTEGER64
     l_gl = p_gl
-        DO WHILE (jm_size_0(AllBinaryRendererBase3__uget_list((this))) > 0)
+        DO WHILE ((jm_size_0(AllBinaryRendererBase3__uget_list((this))) > 0) _ANDALSO (jexc = 0))
             l_openGLESImage = jm_removeAt_1__hI(AllBinaryRendererBase3__uget_list((this)), 0)
             IF (jexc <> 0) THEN
                 EXIT DO

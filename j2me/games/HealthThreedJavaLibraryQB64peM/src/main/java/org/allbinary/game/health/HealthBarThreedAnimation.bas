@@ -53,12 +53,16 @@ FUNCTION HealthBarThreedAnimation__init_2&& (this AS _INTEGER64, p_layerInterfac
         END IF
         jdis = HealthBarThreedAnimation__initFields((this))
         jdis = HealthBarThreedAnimation__uset_basicColor((this), jgetf_GREEN(HealthBarThreedAnimation__uget_basicColorFactory((this))))
+        IF (jexc <> 0) THEN
+            HealthBarThreedAnimation__init_2 = 0
+            EXIT FUNCTION
+        END IF
         jdis = HealthBarThreedAnimation__uset_colorP((this), jm_intValue_0(HealthBarThreedAnimation__uget_basicColor((this))))
         IF (jexc <> 0) THEN
             HealthBarThreedAnimation__init_2 = 0
             EXIT FUNCTION
         END IF
-        jdis = HealthBarThreedAnimation__uset_rectangle((this), Rectangle__new_5(0, 0, 1, 1, HealthBarThreedAnimation__uget_basicColor((this))))
+        jdis = HealthBarThreedAnimation__uset_rectangle((this), Rectangle__new_5(jd2f(jl2d(0)), jd2f(jl2d(0)), 1, 1, HealthBarThreedAnimation__uget_basicColor((this))))
         IF (jexc <> 0) THEN
             HealthBarThreedAnimation__init_2 = 0
             EXIT FUNCTION
@@ -97,7 +101,7 @@ FUNCTION HealthBarThreedAnimation__m_updateColor_0&& (this AS _INTEGER64)
     DIM l_colorBufferList AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N73516 AS _INTEGER64
+    DIM jfirst_N73986 AS _INTEGER64
         l_colorBufferList = jm_getColor4BufferList_0(jm_getVertices_0(HealthBarThreedAnimation__uget_rectangle((this))))
         IF (jexc <> 0) THEN
             HealthBarThreedAnimation__m_updateColor_0 = 0
@@ -110,9 +114,9 @@ FUNCTION HealthBarThreedAnimation__m_updateColor_0&& (this AS _INTEGER64)
         END IF
         
             l_index = l_size
-            jfirst_N73516 = -1
+            jfirst_N73986 = -1
             DO
-                jfirst_N73516 = 0
+                jfirst_N73986 = 0
                 IF (NOT (jr_predec(l_index) >= 0)) THEN
                     EXIT DO
                 END IF
@@ -141,8 +145,8 @@ FUNCTION HealthBarThreedAnimation__m_updateSize_0&& (this AS _INTEGER64)
     DIM l_width5 AS _INTEGER64
     DIM l_height5 AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N74079 AS _INTEGER64
-    DIM jfirst_N74087 AS _INTEGER64
+    DIM jfirst_N74549 AS _INTEGER64
+    DIM jfirst_N74557 AS _INTEGER64
         l_number3dBufferList = jm_getPointsOnFacesNumber3dBufferList_0(jm_getVertices_0(HealthBarThreedAnimation__uget_rectangle((this))))
         IF (jexc <> 0) THEN
             HealthBarThreedAnimation__m_updateSize_0 = 0
@@ -155,29 +159,37 @@ FUNCTION HealthBarThreedAnimation__m_updateSize_0&& (this AS _INTEGER64)
         l_row = 0
         l_col = 0
         l_w = jd2f(jl2d(jidiv((l_width), (l_segsW))))
+        IF (jexc <> 0) THEN
+            HealthBarThreedAnimation__m_updateSize_0 = 0
+            EXIT FUNCTION
+        END IF
         l_h = jd2f(jl2d(jidiv((l_height), (l_segsH))))
+        IF (jexc <> 0) THEN
+            HealthBarThreedAnimation__m_updateSize_0 = 0
+            EXIT FUNCTION
+        END IF
         l_width5 = jd2f(jd((jf(jd2f(jl2d((l_width)))) / jf(jd(2.0#)))))
         l_height5 = jd2f(jd((jf(jd2f(jl2d((l_height)))) / jf(jd(2.0#)))))
         l_index = 0
         
             l_row = 0
-            jfirst_N74079 = -1
+            jfirst_N74549 = -1
             DO
-                IF (NOT jfirst_N74079) THEN
+                IF (NOT jfirst_N74549) THEN
                     l_row = ji((l_row + 1))
                 END IF
-                jfirst_N74079 = 0
+                jfirst_N74549 = 0
                 IF (NOT (l_row <= l_segsH)) THEN
                     EXIT DO
                 END IF
             
                 l_col = 0
-                jfirst_N74087 = -1
+                jfirst_N74557 = -1
                 DO
-                    IF (NOT jfirst_N74087) THEN
+                    IF (NOT jfirst_N74557) THEN
                         l_col = ji((l_col + 1))
                     END IF
-                    jfirst_N74087 = 0
+                    jfirst_N74557 = 0
                     IF (NOT (l_col <= l_segsW)) THEN
                         EXIT DO
                     END IF

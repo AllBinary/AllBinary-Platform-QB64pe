@@ -164,12 +164,15 @@ FUNCTION VelocityWidget__m_set_1__pI&& (this AS _INTEGER64, p_value AS _INTEGER6
                 VelocityWidget__m_set_1__pI = 0
                 EXIT FUNCTION
             END IF
-            IF (jm_isAnyThreed_0(OpenGLFeatureUtil__s_getInstance_0) <> 0) THEN
+            IF ((jm_isAnyThreed_0(OpenGLFeatureUtil__s_getInstance_0) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = VelocityWidget__uset_totalDigits((this), ji((jm_getCurrentTotalDigits_0(VelocityWidget__uget_primitiveLongUtil((this))) + 1)))
                 IF (jexc <> 0) THEN
                     VelocityWidget__m_set_1__pI = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                VelocityWidget__m_set_1__pI = 0
+                EXIT FUNCTION
             ELSE
                 jdis = VelocityWidget__uset_totalDigits((this), jm_getCurrentTotalDigits_0(VelocityWidget__uget_primitiveLongUtil((this))))
                 IF (jexc <> 0) THEN

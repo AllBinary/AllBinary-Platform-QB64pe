@@ -185,7 +185,7 @@ FUNCTION AllBinaryTiledLayer__m_setCells_1__pA__xintAA&& (this AS _INTEGER64, p_
                     IF (NOT (l_row < l_rows)) THEN
                         EXIT DO
                     END IF
-                jdis = jm_setCell_3__hIIU((this), (l_col), (l_row), jr_aget(jr_aget((l_mapTwoDArray), (l_row)), (l_col)))
+                jdis = jm_setCell_3__hIII((this), (l_col), (l_row), jr_aget(jr_aget((l_mapTwoDArray), (l_row)), (l_col)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -246,15 +246,17 @@ FUNCTION AllBinaryTiledLayer__m_updateCells_3__pAII__xintAA_int_int&& (this AS _
                     IF (NOT (l_row < l_rows)) THEN
                         EXIT DO
                     END IF
-                IF (l_fromTileId = jr_aget(jr_aget((l_mapTwoDArray), (l_row)), (l_col))) THEN
+                IF ((l_fromTileId = jr_aget(jr_aget((l_mapTwoDArray), (l_row)), (l_col))) _ANDALSO (jexc = 0)) THEN
                     jdis = jr_aset(jr_aget((l_mapTwoDArray), (l_row)), (l_col), (l_toTileId))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_setCell_3__hIIU((this), (l_col), (l_row), jr_aget(jr_aget((l_mapTwoDArray), (l_row)), (l_col)))
+                    jdis = jm_setCell_3__hIII((this), (l_col), (l_row), jr_aget(jr_aget((l_mapTwoDArray), (l_row)), (l_col)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
@@ -383,8 +385,11 @@ FUNCTION AllBinaryTiledLayer__m_isOnTileLayer_2__pII&& (this AS _INTEGER64, p_co
     DIM l_row AS _INTEGER64
     l_column = p_column
     l_row = p_row
-        IF ((((jm_getColumns_0((this)) > l_column) _ANDALSO (jm_getRows_0((this)) > l_row)) _ANDALSO (l_row >= 0)) _ANDALSO (l_column >= 0)) THEN
+        IF (((((jm_getColumns_0((this)) > l_column) _ANDALSO (jm_getRows_0((this)) > l_row)) _ANDALSO (l_row >= 0)) _ANDALSO (l_column >= 0)) _ANDALSO (jexc = 0)) THEN
             AllBinaryTiledLayer__m_isOnTileLayer_2__pII = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            AllBinaryTiledLayer__m_isOnTileLayer_2__pII = 0
             EXIT FUNCTION
         ELSE
             AllBinaryTiledLayer__m_isOnTileLayer_2__pII = 0

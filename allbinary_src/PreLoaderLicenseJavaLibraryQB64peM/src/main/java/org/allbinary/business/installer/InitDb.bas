@@ -174,6 +174,9 @@ FUNCTION InitDb__m_addUsers_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             InitDb__m_addUsers_0 = jm_booleanValue_0((l_result))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -209,6 +212,9 @@ FUNCTION InitDb__m_addDatabases_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             InitDb__m_addDatabases_0 = jm_booleanValue_0((l_result))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -244,6 +250,9 @@ FUNCTION InitDb__m_addTables_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             InitDb__m_addTables_0 = jm_booleanValue_0((l_result))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -279,6 +288,9 @@ FUNCTION InitDb__m_useTemporaryMainPath_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             InitDb__m_useTemporaryMainPath_0 = jm_booleanValue_0((l_result))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -314,6 +326,9 @@ FUNCTION InitDb__m_useNormalMainPath_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             InitDb__m_useNormalMainPath_0 = jm_booleanValue_0((l_result))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP

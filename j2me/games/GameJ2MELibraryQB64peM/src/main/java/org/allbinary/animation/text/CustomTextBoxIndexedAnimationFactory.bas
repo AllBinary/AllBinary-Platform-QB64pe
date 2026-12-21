@@ -53,6 +53,10 @@ FUNCTION CustomTextBoxIndexedAnimationFactory__init_2&& (this AS _INTEGER64, p_f
             EXIT FUNCTION
         END IF
         jdis = jsetf_scaleHeight(CustomTextBoxIndexedAnimationFactory__uget_scaleProperties((this)), (l_fontSize))
+        IF (jexc <> 0) THEN
+            CustomTextBoxIndexedAnimationFactory__init_2 = 0
+            EXIT FUNCTION
+        END IF
         jdis = CustomTextBoxIndexedAnimationFactory__uset_maxLength((this), (l_maxLength))
     CustomTextBoxIndexedAnimationFactory__init_2 = 0
     EXIT FUNCTION
@@ -82,6 +86,10 @@ FUNCTION CustomTextBoxIndexedAnimationFactory__m_getInstance_1__pI&& (this AS _I
             EXIT FUNCTION
         END IF
         l_abCanvas = jgetf_abCanvas((l_abToGBUtil))
+        IF (jexc <> 0) THEN
+            CustomTextBoxIndexedAnimationFactory__m_getInstance_1__pI = 0
+            EXIT FUNCTION
+        END IF
         l_font = Font__s_getFont_3__hIII(Font__sget_FACE_SYSTEM, Font__sget_STYLE_PLAIN, jgetf_scaleHeight(CustomTextBoxIndexedAnimationFactory__uget_scaleProperties((this))))
         IF (jexc <> 0) THEN
             CustomTextBoxIndexedAnimationFactory__m_getInstance_1__pI = 0
@@ -102,9 +110,20 @@ FUNCTION CustomTextBoxIndexedAnimationFactory__m_setInitialScale_1__pO__xScalePr
     DIM l_fontSize AS _INTEGER64
     l_scaleProperties = p_scaleProperties
         l_fontSize = jgetf_scaleHeight(CustomTextBoxIndexedAnimationFactory__uget_scaleProperties((this)))
+        IF (jexc <> 0) THEN
+            CustomTextBoxIndexedAnimationFactory__m_setInitialScale_1__pO__xScaleProperties = 0
+            EXIT FUNCTION
+        END IF
         jdis = CustomTextBoxIndexedAnimationFactory__uset_scaleProperties((this), (l_scaleProperties))
-        IF (jgetf_scaleHeight(CustomTextBoxIndexedAnimationFactory__uget_scaleProperties((this))) < 6) THEN
+        IF ((jgetf_scaleHeight(CustomTextBoxIndexedAnimationFactory__uget_scaleProperties((this))) < 6) _ANDALSO (jexc = 0)) THEN
             jdis = jsetf_scaleHeight(CustomTextBoxIndexedAnimationFactory__uget_scaleProperties((this)), (l_fontSize))
+            IF (jexc <> 0) THEN
+                CustomTextBoxIndexedAnimationFactory__m_setInitialScale_1__pO__xScaleProperties = 0
+                EXIT FUNCTION
+            END IF
+        ELSEIF (jexc <> 0) THEN
+            CustomTextBoxIndexedAnimationFactory__m_setInitialScale_1__pO__xScaleProperties = 0
+            EXIT FUNCTION
         END IF
     CustomTextBoxIndexedAnimationFactory__m_setInitialScale_1__pO__xScaleProperties = 0
     EXIT FUNCTION

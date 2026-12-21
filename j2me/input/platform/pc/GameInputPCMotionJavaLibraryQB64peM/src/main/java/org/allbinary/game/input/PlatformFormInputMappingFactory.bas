@@ -77,12 +77,15 @@ FUNCTION PlatformFormInputMappingFactory__new_0&&
 END FUNCTION
 FUNCTION PlatformFormInputMappingFactory__s_getInstance_0&&
     jdis = PlatformFormInputMappingFactory__clinit
-        IF (PlatformFormInputMappingFactory__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+        IF ((PlatformFormInputMappingFactory__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             jdis = PlatformFormInputMappingFactory__sset_instance(PlatformFormInputMappingFactory__new_0)
             IF (jexc <> 0) THEN
                 PlatformFormInputMappingFactory__s_getInstance_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            PlatformFormInputMappingFactory__s_getInstance_0 = 0
+            EXIT FUNCTION
         END IF
         PlatformFormInputMappingFactory__s_getInstance_0 = PlatformFormInputMappingFactory__sget_instance
         EXIT FUNCTION
@@ -97,7 +100,7 @@ FUNCTION PlatformFormInputMappingFactory__m_getOrCreate_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
         DO
-            IF (PlatformFormInputMappingFactory__uget_inputToGameKeyMapping((this)) = InputToGameKeyMapping__s_getNullInstance_0) THEN
+            IF ((PlatformFormInputMappingFactory__uget_inputToGameKeyMapping((this)) = InputToGameKeyMapping__s_getNullInstance_0) _ANDALSO (jexc = 0)) THEN
                 l_pcKeyFactory = PCKeyFactory__s_getInstance_0
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -151,6 +154,8 @@ FUNCTION PlatformFormInputMappingFactory__m_getOrCreate_0&& (this AS _INTEGER64)
                     EXIT DO
                 END IF
                 jdis = PlatformFormInputMappingFactory__uset_inputToGameKeyMapping((this), (l_inputToGameKeyMapping))
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EXIT DO
         LOOP

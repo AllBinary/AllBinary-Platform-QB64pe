@@ -142,8 +142,11 @@ FUNCTION AllBinaryHTMLImageRotationAnimation__m_setBasicColorP_1__pO__xBasicColo
     DIM l_changed AS _INTEGER64
     l_basicColor = p_basicColor
         l_changed = 0
-        IF ((jm_getBasicColorP_0((this)) = 0) _ORELSE (jm_intValue_0(jm_getBasicColorP_0((this))) <> jm_intValue_0((l_basicColor)))) THEN
+        IF (((jm_getBasicColorP_0((this)) = 0) _ORELSE (jm_intValue_0(jm_getBasicColorP_0((this))) <> jm_intValue_0((l_basicColor)))) _ANDALSO (jexc = 0)) THEN
             l_changed = 1
+        ELSEIF (jexc <> 0) THEN
+            AllBinaryHTMLImageRotationAnimation__m_setBasicColorP_1__pO__xBasicColor = 0
+            EXIT FUNCTION
         END IF
         jdis = ImageBaseRotationAnimation__m_setBasicColorP_1__hO__xBasicColor((this), (l_basicColor))
         IF (jexc <> 0) THEN
@@ -233,7 +236,7 @@ FUNCTION AllBinaryHTMLImageRotationAnimation__m_updateImage_0&& (this AS _INTEGE
             AllBinaryHTMLImageRotationAnimation__m_updateImage_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setAlpha_4__hOOOU(AllBinaryHTMLImageRotationAnimation__uget_alphaProcessor((this)), AllBinaryHTMLImageRotationAnimation__uget_imageModifierUtil((this)), AllBinaryHTMLImageRotationAnimation__uget_originalImage((this)), jr_aget(AllBinaryHTMLImageRotationAnimation__uget_twoImages((this)), AllBinaryHTMLImageRotationAnimation__uget_bufferedImageIndex((this))), AllBinaryHTMLImageRotationAnimation__uget_alphaP((this)))
+        jdis = jm_setAlpha_4__hOOOI(AllBinaryHTMLImageRotationAnimation__uget_alphaProcessor((this)), AllBinaryHTMLImageRotationAnimation__uget_imageModifierUtil((this)), AllBinaryHTMLImageRotationAnimation__uget_originalImage((this)), jr_aget(AllBinaryHTMLImageRotationAnimation__uget_twoImages((this)), AllBinaryHTMLImageRotationAnimation__uget_bufferedImageIndex((this))), AllBinaryHTMLImageRotationAnimation__uget_alphaP((this)))
         IF (jexc <> 0) THEN
             AllBinaryHTMLImageRotationAnimation__m_updateImage_0 = 0
             EXIT FUNCTION
@@ -293,7 +296,7 @@ FUNCTION AllBinaryHTMLImageRotationAnimation__m_paintXY_3__pOII__xGraphics_int_i
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-        jdis = jm_drawImage_4__hOIIU((l_graphics), AllBinaryHTMLImageRotationAnimation__uget_imageToShow((this)), (l_x), (l_y), AllBinaryHTMLImageRotationAnimation__uget_anchor((this)))
+        jdis = jm_drawImage_4__hOIII((l_graphics), AllBinaryHTMLImageRotationAnimation__uget_imageToShow((this)), (l_x), (l_y), AllBinaryHTMLImageRotationAnimation__uget_anchor((this)))
         IF (jexc <> 0) THEN
             AllBinaryHTMLImageRotationAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION

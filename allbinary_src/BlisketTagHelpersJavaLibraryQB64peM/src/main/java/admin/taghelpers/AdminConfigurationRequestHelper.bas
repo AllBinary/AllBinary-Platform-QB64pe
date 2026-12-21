@@ -47,12 +47,15 @@ FUNCTION AdminConfigurationRequestHelper__init_2&& (this AS _INTEGER64, p_hashMa
         EXIT FUNCTION
     END IF
     jdis = AdminConfigurationRequestHelper__initFields((this))
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(AdminConfigurationRequestHelper__uget_logUtil((this)), jgetf_CONSTRUCTOR(AdminConfigurationRequestHelper__uget_commonStrings((this))), (this), jgetf_CONSTRUCTOR(AdminConfigurationRequestHelper__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
                 AdminConfigurationRequestHelper__init_2 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            AdminConfigurationRequestHelper__init_2 = 0
+            EXIT FUNCTION
         END IF
         jdis = AdminConfigurationRequestHelper__uset_request((this), jm_getRequest_0((l_pageContext)))
         IF (jexc <> 0) THEN
@@ -80,11 +83,13 @@ FUNCTION AdminConfigurationRequestHelper__m_insert_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
     DIM l_error AS _INTEGER64
         DO
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(AdminConfigurationRequestHelper__uget_logUtil((this)), jgetf_START(AdminConfigurationRequestHelper__uget_commonStrings((this))), (this), jr_str("insert()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_success = jr_str("Successfully inserted AdminConfiguration")
             l_adminConfigurationInterface = AdminConfiguration__new_1(AdminConfigurationRequestHelper__uget_request((this)))
@@ -95,11 +100,13 @@ FUNCTION AdminConfigurationRequestHelper__m_insert_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(AdminConfigurationRequestHelper__uget_logUtil((this)), (l_success), (this), jr_str("insert()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             AdminConfigurationRequestHelper__m_insert_0 = l_success
             EXIT FUNCTION
@@ -109,12 +116,15 @@ FUNCTION AdminConfigurationRequestHelper__m_insert_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to created AdminConfiguration")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(AdminConfigurationRequestHelper__uget_logUtil((this)), jgetf_EXCEPTION(AdminConfigurationRequestHelper__uget_commonStrings((this))), (this), jr_str("insert()"), (l_e))
                 IF (jexc <> 0) THEN
                     AdminConfigurationRequestHelper__m_insert_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                AdminConfigurationRequestHelper__m_insert_0 = 0
+                EXIT FUNCTION
             END IF
             AdminConfigurationRequestHelper__m_insert_0 = l_error
             EXIT FUNCTION
@@ -132,11 +142,13 @@ FUNCTION AdminConfigurationRequestHelper__m_delete_0&& (this AS _INTEGER64)
     DIM l_error AS _INTEGER64
         DO
             l_success = jr_str("Successfully deleted AdminConfiguration")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(AdminConfigurationRequestHelper__uget_logUtil((this)), (l_success), (this), jr_str("delete()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             AdminConfigurationRequestHelper__m_delete_0 = l_success
             EXIT FUNCTION
@@ -146,12 +158,15 @@ FUNCTION AdminConfigurationRequestHelper__m_delete_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to delete")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(AdminConfigurationRequestHelper__uget_logUtil((this)), jgetf_EXCEPTION(AdminConfigurationRequestHelper__uget_commonStrings((this))), (this), jr_str("delete()"), (l_e))
                 IF (jexc <> 0) THEN
                     AdminConfigurationRequestHelper__m_delete_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                AdminConfigurationRequestHelper__m_delete_0 = 0
+                EXIT FUNCTION
             END IF
             AdminConfigurationRequestHelper__m_delete_0 = l_error
             EXIT FUNCTION
@@ -174,11 +189,13 @@ FUNCTION AdminConfigurationRequestHelper__m_update_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(AdminConfigurationRequestHelper__uget_logUtil((this)), (l_success), (this), jr_str("update()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             AdminConfigurationRequestHelper__m_update_0 = l_success
             EXIT FUNCTION
@@ -188,12 +205,15 @@ FUNCTION AdminConfigurationRequestHelper__m_update_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to update")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(AdminConfigurationRequestHelper__uget_logUtil((this)), jgetf_EXCEPTION(AdminConfigurationRequestHelper__uget_commonStrings((this))), (this), jr_str("update()"), (l_e))
                 IF (jexc <> 0) THEN
                     AdminConfigurationRequestHelper__m_update_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                AdminConfigurationRequestHelper__m_update_0 = 0
+                EXIT FUNCTION
             END IF
             AdminConfigurationRequestHelper__m_update_0 = l_error
             EXIT FUNCTION

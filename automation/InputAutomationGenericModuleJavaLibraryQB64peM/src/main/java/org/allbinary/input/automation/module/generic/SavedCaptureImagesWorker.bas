@@ -129,7 +129,7 @@ FUNCTION SavedCaptureImagesWorker__m_run_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            DO WHILE (jm_isRunning_0((this)) <> 0)
+            DO WHILE ((jm_isRunning_0((this)) <> 0) _ANDALSO (jexc = 0))
                 jdis = jm_setStartTimeTNT_0((l_timeHelper))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -166,7 +166,7 @@ FUNCTION SavedCaptureImagesWorker__m_run_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_isFile_0((l_file)) <> 0) THEN
+                IF ((jm_isFile_0((l_file)) <> 0) _ANDALSO (jexc = 0)) THEN
                     l_bufferedImage = ImageIO__s_read_1__hO__xFile((l_file))
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -184,6 +184,8 @@ FUNCTION SavedCaptureImagesWorker__m_run_0&& (this AS _INTEGER64)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 ELSE
                     jdis = jm_putF_3__hSOS(SavedCaptureImagesWorker__uget_logUtil((this)), jr_concat(jr_str("Could Not Load File: "), (l_filePath)), (this), jgetf_RUN(SavedCaptureImagesWorker__uget_commonStrings((this))))
                     IF (jexc <> 0) THEN

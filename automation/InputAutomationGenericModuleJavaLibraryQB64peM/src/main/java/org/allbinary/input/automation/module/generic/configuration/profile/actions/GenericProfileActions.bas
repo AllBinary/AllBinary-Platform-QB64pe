@@ -228,6 +228,10 @@ FUNCTION GenericProfileActions__m_getFile_1__pS&& (this AS _INTEGER64, p_name AS
     DIM l_fileName AS _INTEGER64
     l_name = p_name
         l_fileName = jr_concat(jr_concat(GenericProfileActions__uget_DEFAULT_PROFILE_ACTIONS_PATH((this)), (l_name)), jgetf__XML(GenericProfileActions__uget_commonFileStrings((this))))
+        IF (jexc <> 0) THEN
+            GenericProfileActions__m_getFile_1__pS = 0
+            EXIT FUNCTION
+        END IF
         GenericProfileActions__m_getFile_1__pS = File__new_1((l_fileName))
         EXIT FUNCTION
     GenericProfileActions__m_getFile_1__pS = 0
@@ -241,7 +245,7 @@ FUNCTION GenericProfileActions__m_load_0&& (this AS _INTEGER64)
             GenericProfileActions__m_load_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isFile_0((l_file)) <> 0) THEN
+        IF ((jm_isFile_0((l_file)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_idFile = FileInputStream__new_1((l_file))
             IF (jexc <> 0) THEN
                 GenericProfileActions__m_load_0 = 0
@@ -252,6 +256,9 @@ FUNCTION GenericProfileActions__m_load_0&& (this AS _INTEGER64)
                 GenericProfileActions__m_load_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            GenericProfileActions__m_load_0 = 0
+            EXIT FUNCTION
         ELSE
             jdis = jm_putF_3__hSOS(GenericProfileActions__uget_logUtil((this)), jr_concat(jr_str("No Profile: "), jr_strOf(jm_getAbsolutePath_0((l_file)))), (this), jr_str("Contructor"))
             IF (jexc <> 0) THEN
@@ -271,7 +278,7 @@ FUNCTION GenericProfileActions__m_fileInit_1__pO__xFileInputStream&& (this AS _I
     DIM l_document AS _INTEGER64
     DIM l_nameNodeList AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N75436 AS _INTEGER64
+    DIM jfirst_N75495 AS _INTEGER64
     DIM l_node AS _INTEGER64
     DIM l_nodeList AS _INTEGER64
     l_fileInputStream = p_fileInputStream
@@ -312,13 +319,13 @@ FUNCTION GenericProfileActions__m_fileInit_1__pO__xFileInputStream&& (this AS _I
         END IF
         
             l_index = 0
-            jfirst_N75436 = -1
+            jfirst_N75495 = -1
             DO
-                IF (NOT jfirst_N75436) THEN
+                IF (NOT jfirst_N75495) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N75436 = 0
-                IF (NOT (l_index < jm_getLength_0((l_nameNodeList)))) THEN
+                jfirst_N75495 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (l_index < jm_getLength_0((l_nameNodeList))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_node = jm_item_1__hI((l_nameNodeList), (l_index))
@@ -361,19 +368,19 @@ END FUNCTION
 FUNCTION GenericProfileActions__m_initActions_1__pO__xNodeList&& (this AS _INTEGER64, p_nodeList AS _INTEGER64)
     DIM l_nodeList AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N75868 AS _INTEGER64
+    DIM jfirst_N75927 AS _INTEGER64
     DIM l_actionNode AS _INTEGER64
     DIM l_genericConfigurationProfileAction AS _INTEGER64
     l_nodeList = p_nodeList
         
             l_index = 0
-            jfirst_N75868 = -1
+            jfirst_N75927 = -1
             DO
-                IF (NOT jfirst_N75868) THEN
+                IF (NOT jfirst_N75927) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N75868 = 0
-                IF (NOT (l_index < jm_getLength_0((l_nodeList)))) THEN
+                jfirst_N75927 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (l_index < jm_getLength_0((l_nodeList))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_actionNode = jm_item_1__hI((l_nodeList), (l_index))
@@ -503,7 +510,7 @@ FUNCTION GenericProfileActions__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER
     DIM l_actionNameArray AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N77202 AS _INTEGER64
+    DIM jfirst_N77261 AS _INTEGER64
     DIM l_nextActionName AS _INTEGER64
     DIM l_nextGenericProfileAction AS _INTEGER64
     l_document = p_document
@@ -523,14 +530,18 @@ FUNCTION GenericProfileActions__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_actionNameArray))
+        IF (jexc <> 0) THEN
+            GenericProfileActions__m_toXmlNode_1__pO__xDocument = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = 0
-            jfirst_N77202 = -1
+            jfirst_N77261 = -1
             DO
-                IF (NOT jfirst_N77202) THEN
+                IF (NOT jfirst_N77261) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N77202 = 0
+                jfirst_N77261 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -542,7 +553,7 @@ FUNCTION GenericProfileActions__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO__xDocument((l_nextGenericProfileAction), (l_document)))
+            jdis = jm_appendChild_1__hU__xNode((l_node), jm_toXmlNode_1__hO__xDocument((l_nextGenericProfileAction), (l_document)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

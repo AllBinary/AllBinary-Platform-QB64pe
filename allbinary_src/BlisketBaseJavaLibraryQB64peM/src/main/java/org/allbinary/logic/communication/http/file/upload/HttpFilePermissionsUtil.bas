@@ -80,12 +80,15 @@ FUNCTION HttpFilePermissionsUtil__m_create_1__pO__xAbPath&& (this AS _INTEGER64,
             HttpFilePermissionsUtil__m_create_1__pO__xAbPath = 0
             EXIT FUNCTION
         END IF
-        IF (jnot(jm_isFile_0((l_file))) <> 0) THEN
+        IF ((jnot(jm_isFile_0((l_file))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_createNewFile_0((l_file))
             IF (jexc <> 0) THEN
                 HttpFilePermissionsUtil__m_create_1__pO__xAbPath = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            HttpFilePermissionsUtil__m_create_1__pO__xAbPath = 0
+            EXIT FUNCTION
         END IF
     HttpFilePermissionsUtil__m_create_1__pO__xAbPath = 0
     EXIT FUNCTION

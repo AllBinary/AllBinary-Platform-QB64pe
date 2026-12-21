@@ -93,12 +93,15 @@ FUNCTION CustomLoaderTag__m_setCustomLoaderWebappPath_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(CustomLoaderTag__uget_logUtil((this)), jgetf_EXCEPTION(CustomLoaderTag__uget_commonStrings((this))), (this), jr_str("setCustomLoaderWebappPath()"), (l_e))
                 IF (jexc <> 0) THEN
                     CustomLoaderTag__m_setCustomLoaderWebappPath_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                CustomLoaderTag__m_setCustomLoaderWebappPath_0 = 0
+                EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
@@ -111,18 +114,22 @@ END FUNCTION
 FUNCTION CustomLoaderTag__m_doStartTag_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
         DO
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(CustomLoaderTag__uget_logUtil((this)), jgetf_START(CustomLoaderTag__uget_commonStrings((this))), (this), jgetf_DO_START_TAG(CustomLoaderTag__uget_tagStrings((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             IF (CustomLoaderTag__uget_command((this)) <> 0) THEN
-                IF (jm_compareTo_1__hS(CustomLoaderTag__uget_command((this)), GLOBALS2__sget_SET) = 0) THEN
+                IF ((jm_compareTo_1__hS(CustomLoaderTag__uget_command((this)), GLOBALS2__sget_SET) = 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_setCustomLoaderWebappPath_0((this))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
             END IF
             CustomLoaderTag__m_doStartTag_0 = CustomLoaderTag__uget_SKIP_BODY((this))

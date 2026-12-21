@@ -105,12 +105,15 @@ FUNCTION OrderHistoryTag__m_setOrderStatus_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to view order table")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(OrderHistoryTag__uget_logUtil((this)), jgetf_EXCEPTION(OrderHistoryTag__uget_commonStrings((this))), (this), jr_str("setOrderStatus()"), (l_e))
                 IF (jexc <> 0) THEN
                     OrderHistoryTag__m_setOrderStatus_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                OrderHistoryTag__m_setOrderStatus_0 = 0
+                EXIT FUNCTION
             END IF
             OrderHistoryTag__m_setOrderStatus_0 = l_error
             EXIT FUNCTION
@@ -133,25 +136,34 @@ FUNCTION OrderHistoryTag__m_doStartTag_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_getCommand_0((this)) <> 0) THEN
-                IF (jm_compareTo_1__hS(jm_getCommand_0((this)), OrderHistoryData__sget_SETSTATUS) = 0) THEN
+            IF ((jm_getCommand_0((this)) <> 0) _ANDALSO (jexc = 0)) THEN
+                IF ((jm_compareTo_1__hS(jm_getCommand_0((this)), OrderHistoryData__sget_SETSTATUS) = 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_put_2__hSS(jm_getPropertiesHashMap_0((this)), OrderHistoryData__sget_STATUS, OrderHistoryTag__uget_status((this)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_print_1(jm_getOut_0(OrderHistoryTag__uget_pageContext((this))), jr_strOf(jm_setOrderStatus_0((this))))
+                    jdis = jm_print_1__hS(jm_getOut_0(OrderHistoryTag__uget_pageContext((this))), jm_setOrderStatus_0((this)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                ELSEIF (jm_compareTo_1__hU(jm_getCommand_0((this)), GLOBALS2__sget_VIEW) = 0) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jm_compareTo_1__hS(jm_getCommand_0((this)), GLOBALS2__sget_VIEW) = 0) _ANDALSO (jexc = 0)) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 ELSE
-                    jdis = jthrow(Exception__new_1(jr_concat(jr_str("No Such View Command: "), jr_strOf(jm_getCommand_0((this))))))
+                    jdis = jthrow(Exception__new_1(jr_concat(jr_str("No Such View Command: "), jm_getCommand_0((this)))))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
                 END IF
                 OrderHistoryTag__m_doStartTag_0 = StoreValidationTransformTag__m_doStartTag_0((this))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             jdis = jthrow(Exception__new_1(jr_str("Command Null")))
             IF (jexc <> 0) THEN

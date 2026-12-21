@@ -111,11 +111,11 @@ FUNCTION ScoreComparator__m_compare_2__pAA__xbyteA_byteA&& (this AS _INTEGER64, 
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_scoreOne = jm_readLong_0((l_inputStreamOne))
+            jdis = jasg(l_scoreOne, jm_readLong_0((l_inputStreamOne)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_scoreTwo = jm_readLong_0((l_inputStreamTwo))
+            jdis = jasg(l_scoreTwo, jm_readLong_0((l_inputStreamTwo)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

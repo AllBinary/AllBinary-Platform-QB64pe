@@ -68,8 +68,11 @@ END FUNCTION
 FUNCTION MotionRectangleConstraints__m_isTooSmall_1__pO__xRectangle&& (this AS _INTEGER64, p_rectangle AS _INTEGER64)
     DIM l_rectangle AS _INTEGER64
     l_rectangle = p_rectangle
-        IF ((jgetf_width((l_rectangle)) < jgetf_width(jm_getMinDimension_0((this)))) _ORELSE (jgetf_height((l_rectangle)) < jgetf_height(jm_getMinDimension_0((this))))) THEN
+        IF (((jgetf_width((l_rectangle)) < jgetf_width(jm_getMinDimension_0((this)))) _ORELSE (jgetf_height((l_rectangle)) < jgetf_height(jm_getMinDimension_0((this))))) _ANDALSO (jexc = 0)) THEN
             MotionRectangleConstraints__m_isTooSmall_1__pO__xRectangle = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            MotionRectangleConstraints__m_isTooSmall_1__pO__xRectangle = 0
             EXIT FUNCTION
         ELSE
             MotionRectangleConstraints__m_isTooSmall_1__pO__xRectangle = 0
@@ -81,8 +84,11 @@ END FUNCTION
 FUNCTION MotionRectangleConstraints__m_isAreaTooSmall_1__pO__xRectangle&& (this AS _INTEGER64, p_rectangle AS _INTEGER64)
     DIM l_rectangle AS _INTEGER64
     l_rectangle = p_rectangle
-        IF (ji((jgetf_width((l_rectangle)) * jgetf_height((l_rectangle)))) < jm_getMinArea_0((this))) THEN
+        IF ((ji((jgetf_width((l_rectangle)) * jgetf_height((l_rectangle)))) < jm_getMinArea_0((this))) _ANDALSO (jexc = 0)) THEN
             MotionRectangleConstraints__m_isAreaTooSmall_1__pO__xRectangle = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            MotionRectangleConstraints__m_isAreaTooSmall_1__pO__xRectangle = 0
             EXIT FUNCTION
         ELSE
             MotionRectangleConstraints__m_isAreaTooSmall_1__pO__xRectangle = 0
@@ -94,8 +100,11 @@ END FUNCTION
 FUNCTION MotionRectangleConstraints__m_isTooBig_1__pO__xRectangle&& (this AS _INTEGER64, p_rectangle AS _INTEGER64)
     DIM l_rectangle AS _INTEGER64
     l_rectangle = p_rectangle
-        IF ((jgetf_width((l_rectangle)) > jgetf_width(jm_getMaxDimension_0((this)))) _ORELSE (jgetf_height((l_rectangle)) > jgetf_height(jm_getMaxDimension_0((this))))) THEN
+        IF (((jgetf_width((l_rectangle)) > jgetf_width(jm_getMaxDimension_0((this)))) _ORELSE (jgetf_height((l_rectangle)) > jgetf_height(jm_getMaxDimension_0((this))))) _ANDALSO (jexc = 0)) THEN
             MotionRectangleConstraints__m_isTooBig_1__pO__xRectangle = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            MotionRectangleConstraints__m_isTooBig_1__pO__xRectangle = 0
             EXIT FUNCTION
         ELSE
             MotionRectangleConstraints__m_isTooBig_1__pO__xRectangle = 0

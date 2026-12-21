@@ -155,7 +155,7 @@ FUNCTION Item__m_setData_1__pO__xHashMap&& (this AS _INTEGER64, p_itemHashMap AS
             Item__m_setData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-        jdis = Item__uset_shippingAddress((this), StreetAddress__new_1((l_itemHashMap)))
+        jdis = Item__uset_shippingAddress((this), StreetAddress__new_d_1((l_itemHashMap)))
         IF (jexc <> 0) THEN
             Item__m_setData_1__pO__xHashMap = 0
             EXIT FUNCTION

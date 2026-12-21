@@ -140,7 +140,7 @@ END FUNCTION
 FUNCTION BasicWeblisketSession__m_setTimeout_1__pS&& (this AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     l_value = p_value
-        jdis = jm_setAttribute_2__hUS(BasicWeblisketSession__uget_session((this)), WeblisketSessionData__sget_TIMEOUT, (l_value))
+        jdis = jm_setAttribute_2__hSS(BasicWeblisketSession__uget_session((this)), WeblisketSessionData__sget_TIMEOUT, (l_value))
         IF (jexc <> 0) THEN
             BasicWeblisketSession__m_setTimeout_1__pS = 0
             EXIT FUNCTION
@@ -196,7 +196,7 @@ FUNCTION BasicWeblisketSession__m_getAttempts_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicWeblisketSession__m_getTimeout_0&& (this AS _INTEGER64)
-        BasicWeblisketSession__m_getTimeout_0 = jm_getAttribute_1__hU(BasicWeblisketSession__uget_session((this)), WeblisketSessionData__sget_TIMEOUT)
+        BasicWeblisketSession__m_getTimeout_0 = jm_getAttribute_1__hS(BasicWeblisketSession__uget_session((this)), WeblisketSessionData__sget_TIMEOUT)
         EXIT FUNCTION
     BasicWeblisketSession__m_getTimeout_0 = 0
     EXIT FUNCTION
@@ -224,7 +224,7 @@ FUNCTION BasicWeblisketSession__m_clear_0&& (this AS _INTEGER64)
             BasicWeblisketSession__m_clear_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_removeAttribute_1__hU(BasicWeblisketSession__uget_session((this)), WeblisketSessionData__sget_TIMEOUT)
+        jdis = jm_removeAttribute_1__hS(BasicWeblisketSession__uget_session((this)), WeblisketSessionData__sget_TIMEOUT)
         IF (jexc <> 0) THEN
             BasicWeblisketSession__m_clear_0 = 0
             EXIT FUNCTION

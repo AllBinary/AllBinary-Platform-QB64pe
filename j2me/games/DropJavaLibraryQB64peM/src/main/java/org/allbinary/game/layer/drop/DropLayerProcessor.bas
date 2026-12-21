@@ -113,7 +113,7 @@ FUNCTION DropLayerProcessor__m_process_1__pO__xAllBinaryLayerManager&& (this AS 
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_append_1((l_allBinaryLayerManager), jr_strOf((l_layerInterface)))
+            jdis = jm_append_1__hO__xAllBinaryLayer((l_allBinaryLayerManager), (l_layerInterface))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

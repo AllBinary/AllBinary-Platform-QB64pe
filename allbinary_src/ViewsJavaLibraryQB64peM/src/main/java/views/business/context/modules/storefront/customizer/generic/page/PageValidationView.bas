@@ -45,12 +45,15 @@ FUNCTION PageValidationView__init_1&& (this AS _INTEGER64, p_transformInfoInterf
             EXIT FUNCTION
         END IF
         jdis = PageValidationView__initFields((this))
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(PageValidationView__uget_logUtil((this)), jr_concat(jr_str("View Name: "), jm_getName_0((l_transformInfoInterface))), (this), jr_str("PageViewValidation()"))
             IF (jexc <> 0) THEN
                 PageValidationView__init_1 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            PageValidationView__init_1 = 0
+            EXIT FUNCTION
         END IF
     PageValidationView__init_1 = 0
     EXIT FUNCTION
@@ -74,7 +77,7 @@ FUNCTION PageValidationView__m_isValid_0&& (this AS _INTEGER64)
     DIM l_allViewsToBeModifiedVector AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N77062 AS _INTEGER64
+    DIM jfirst_N77109 AS _INTEGER64
     DIM l_transformInfoInterface AS _INTEGER64
     DIM l_viewNameOfViewToBeModified AS _INTEGER64
     DIM l_stringBuffer AS _INTEGER64
@@ -88,11 +91,13 @@ FUNCTION PageValidationView__m_isValid_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
         DO
             l_isValid = 1
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(PageValidationView__uget_logUtil((this)), jgetf_START(PageValidationView__uget_commonStrings((this))), (this), jgetf_IS_VALID(PageValidationView__uget_commonStrings((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_transformInfoEntityInterface = TransformInfoEntityBuilder__s_getInstance_0
             IF (jexc <> 0) THEN
@@ -106,11 +111,13 @@ FUNCTION PageValidationView__m_isValid_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(PageValidationView__uget_logUtil((this)), jr_concat(jr_str("Views To Be Modified: "), jr_strOfLong(jm_size_0((l_allViewsToBeModifiedVector)))), (this), jr_str("get(transformInfoInterface)"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_size = jm_size_0((l_allViewsToBeModifiedVector))
             IF (jexc <> 0) THEN
@@ -118,12 +125,12 @@ FUNCTION PageValidationView__m_isValid_0&& (this AS _INTEGER64)
             END IF
             
                 l_index = 0
-                jfirst_N77062 = -1
+                jfirst_N77109 = -1
                 DO
-                    IF (NOT jfirst_N77062) THEN
+                    IF (NOT jfirst_N77109) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N77062 = 0
+                    jfirst_N77109 = 0
                     IF (NOT (l_index < l_size)) THEN
                         EXIT DO
                     END IF
@@ -135,7 +142,7 @@ FUNCTION PageValidationView__m_isValid_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                     l_stringBuffer = StringMaker__new_0
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -156,16 +163,18 @@ FUNCTION PageValidationView__m_isValid_0&& (this AS _INTEGER64)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 l_httpTransformInfoInterface = jm_getTransformInfoInterface_0((this))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_specifiedTransformInfoInterface = jm_get_3__hSUU((l_transformInfoEntityInterface), (l_viewNameOfViewToBeModified), jm_getPropertiesHashMap_0((l_httpTransformInfoInterface)), jm_getPageContext_0((l_httpTransformInfoInterface)))
+                l_specifiedTransformInfoInterface = jm_get_3__hSUU__xString_HashMap_PageContext((l_transformInfoEntityInterface), (l_viewNameOfViewToBeModified), jm_getPropertiesHashMap_0((l_httpTransformInfoInterface)), jm_getPageContext_0((l_httpTransformInfoInterface)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                     l_stringBuffer = StringMaker__new_0
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -186,6 +195,8 @@ FUNCTION PageValidationView__m_isValid_0&& (this AS _INTEGER64)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0)
                 IF (jexc <> 0) THEN
@@ -195,30 +206,34 @@ FUNCTION PageValidationView__m_isValid_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_compareTo_1__hS((l_title), jr_str("index")) = 0) THEN
+                IF ((jm_compareTo_1__hS((l_title), jr_str("index")) = 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_put_2__hSS((l_hashMap), jgetf_TEXT(TitleData__s_getInstance_0), jr_concat(jm_getStoreName_0(jm_getTransformInfoInterface_0((this))), jr_str(" - Home Page")))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 ELSE
                     jdis = jm_put_2__hSS((l_hashMap), jgetf_TEXT(TitleData__s_getInstance_0), jr_concat(jr_concat(jm_getStoreName_0(jm_getTransformInfoInterface_0((this))), jr_str(" -")), (l_title)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
                 END IF
-                l_pageValidation = PageValidation__new_1((l_hashMap))
+                l_pageValidation = PageValidation__new_b_1((l_hashMap))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_isValid_0((l_pageValidation)) = 0) THEN
+                IF ((jm_isValid_0((l_pageValidation)) = 0) _ANDALSO (jexc = 0)) THEN
                     l_isValid = 0
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 IF (l_isValid = 1) THEN
                     l_document = DomDocumentHelper__s_create_0
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_appendChild_1__hU((l_document), jm_toXmlNode_1__hO__xDocument((l_pageValidation), (l_document)))
+                    jdis = jm_appendChild_1__hU__xNode((l_document), jm_toXmlNode_1__hO__xDocument((l_pageValidation), (l_document)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -226,7 +241,7 @@ FUNCTION PageValidationView__m_isValid_0&& (this AS _INTEGER64)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                    IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                         l_stringBuffer = StringMaker__new_0
                         IF (jexc <> 0) THEN
                             EXIT DO
@@ -255,6 +270,8 @@ FUNCTION PageValidationView__m_isValid_0&& (this AS _INTEGER64)
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     END IF
                     jdis = jm_write_2__hOS__xTransformInfoInterface_String(CustomizerUtil__s_getInstance_0, (l_specifiedTransformInfoInterface), (l_documentString))
                     IF (jexc <> 0) THEN
@@ -272,12 +289,15 @@ FUNCTION PageValidationView__m_isValid_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(PageValidationView__uget_logUtil((this)), jr_str("Failed to validate"), (this), jgetf_IS_VALID(PageValidationView__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     PageValidationView__m_isValid_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                PageValidationView__m_isValid_0 = 0
+                EXIT FUNCTION
             END IF
             PageValidationView__m_isValid_0 = 0
             EXIT FUNCTION
@@ -297,7 +317,7 @@ FUNCTION PageValidationView__m_validationInfo_0&& (this AS _INTEGER64)
     DIM l_allViewsToBeModifiedVector AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N79420 AS _INTEGER64
+    DIM jfirst_N79467 AS _INTEGER64
     DIM l_transformInfoInterface AS _INTEGER64
     DIM l_viewNameOfViewToBeModified AS _INTEGER64
     DIM l_specifiedTransformInfoInterface AS _INTEGER64
@@ -332,12 +352,12 @@ FUNCTION PageValidationView__m_validationInfo_0&& (this AS _INTEGER64)
             END IF
             
                 l_index = 0
-                jfirst_N79420 = -1
+                jfirst_N79467 = -1
                 DO
-                    IF (NOT jfirst_N79420) THEN
+                    IF (NOT jfirst_N79467) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N79420 = 0
+                    jfirst_N79467 = 0
                     IF (NOT (l_index < l_size)) THEN
                         EXIT DO
                     END IF
@@ -349,7 +369,7 @@ FUNCTION PageValidationView__m_validationInfo_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_specifiedTransformInfoInterface = jm_get_3__hSUU((l_transformInfoEntityInterface), (l_viewNameOfViewToBeModified), jm_getPropertiesHashMap_0((l_httpTransformInfoInterface)), jm_getPageContext_0((l_httpTransformInfoInterface)))
+                l_specifiedTransformInfoInterface = jm_get_3__hSUU__xString_HashMap_PageContext((l_transformInfoEntityInterface), (l_viewNameOfViewToBeModified), jm_getPropertiesHashMap_0((l_httpTransformInfoInterface)), jm_getPageContext_0((l_httpTransformInfoInterface)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -361,22 +381,24 @@ FUNCTION PageValidationView__m_validationInfo_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_compareTo_1__hS((l_title), jr_str("index")) = 0) THEN
+                IF ((jm_compareTo_1__hS((l_title), jr_str("index")) = 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_put_2__hSS((l_hashMap), jgetf_TEXT(TitleData__s_getInstance_0), jr_concat(jm_getStoreName_0(jm_getTransformInfoInterface_0((this))), jr_str(" - Home Page")))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 ELSE
                     jdis = jm_put_2__hSS((l_hashMap), jgetf_TEXT(TitleData__s_getInstance_0), jr_concat(jr_concat(jm_getStoreName_0(jm_getTransformInfoInterface_0((this))), jr_str(" -")), (l_title)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
                 END IF
-                l_pageValidation = PageValidation__new_1((l_hashMap))
+                l_pageValidation = PageValidation__new_b_1((l_hashMap))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_isValid_0((l_pageValidation)) = 0) THEN
+                IF ((jm_isValid_0((l_pageValidation)) = 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_str("TransformInfo Name for PageValidation:"), jm_getName_0((l_specifiedTransformInfoInterface))))
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -385,28 +407,36 @@ FUNCTION PageValidationView__m_validationInfo_0&& (this AS _INTEGER64)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_str("PageValidation Info:"), jr_strOf(jm_validationInfo_0((l_pageValidation)))))
+                    jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_str("PageValidation Info:"), jm_validationInfo_0((l_pageValidation))))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             PageValidationView__m_validationInfo_0 = jm_toString_0((l_stringBuffer))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(PageValidationView__uget_logUtil((this)), jr_str("Failed to generate validation error info"), (this), jr_str("validationInfo()"), (l_e))
                 IF (jexc <> 0) THEN
                     PageValidationView__m_validationInfo_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                PageValidationView__m_validationInfo_0 = 0
+                EXIT FUNCTION
             END IF
             PageValidationView__m_validationInfo_0 = jr_str("An auto generated page name was invalid.")
             EXIT FUNCTION

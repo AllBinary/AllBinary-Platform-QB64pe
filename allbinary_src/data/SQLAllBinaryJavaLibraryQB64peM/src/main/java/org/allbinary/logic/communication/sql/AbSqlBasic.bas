@@ -209,12 +209,15 @@ FUNCTION AbSqlBasic__m_executeSQLStatement_1__pS&& (this AS _INTEGER64, p_statem
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_SQLException)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(AbSqlBasic__uget_logUtil((this)), jr_concat(AbSqlBasic__uget_FAILED_SQL_STATEMENT((this)), (l_statement)), (this), AbSqlBasic__uget_METHOD_EXECUTED_SQL_STATEMENT((this)), (l_e))
                 IF (jexc <> 0) THEN
                     AbSqlBasic__m_executeSQLStatement_1__pS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                AbSqlBasic__m_executeSQLStatement_1__pS = 0
+                EXIT FUNCTION
             END IF
             jdis = jm_close_0(AbSqlBasic__uget_conn((this)))
             IF (jexc <> 0) THEN
@@ -244,25 +247,33 @@ FUNCTION AbSqlBasic__m_create_1__pS&& (this AS _INTEGER64, p_databaseName AS _IN
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(AbSqlBasic__uget_logUtil((this)), jr_concat(AbSqlBasic__uget_DATABASE_CREATED_LABEL((this)), (l_databaseName)), (this), AbSqlBasic__uget_METHOD_CREATE((this)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             AbSqlBasic__m_create_1__pS = jr_concat((l_databaseName), jgetf_CREATE_RETURN(AbSqlBasic__uget_sqlStrings((this))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(AbSqlBasic__uget_logUtil((this)), jr_concat(AbSqlBasic__uget_DATABASE_CREATION_FAILED_LABEL((this)), (l_databaseName)), (this), AbSqlBasic__uget_METHOD_CREATE((this)), (l_e))
                 IF (jexc <> 0) THEN
                     AbSqlBasic__m_create_1__pS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                AbSqlBasic__m_create_1__pS = 0
+                EXIT FUNCTION
             END IF
             AbSqlBasic__m_create_1__pS = jr_concat(AbSqlBasic__uget_DATABASE_CREATION_FAILED_LABEL((this)), (l_databaseName))
             EXIT FUNCTION
@@ -287,12 +298,15 @@ FUNCTION AbSqlBasic__m_createConnection_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_SQLException)))) THEN
             l_se = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(AbSqlBasic__uget_logUtil((this)), AbSqlBasic__uget_SQL_CONNECTION_RETRYING((this)), (this), AbSqlBasic__uget_METHOD_CREATE_CONNECTION((this)), (l_se))
                 IF (jexc <> 0) THEN
                     AbSqlBasic__m_createConnection_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                AbSqlBasic__m_createConnection_0 = 0
+                EXIT FUNCTION
             END IF
             DO
                 jdis = jm_sleep_1__hI(Thread__s_currentThread_0, 2000)
@@ -311,12 +325,15 @@ FUNCTION AbSqlBasic__m_createConnection_0&& (this AS _INTEGER64)
             IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
                 l_e = jexc
                 jexc = 0
-                IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_put_4__hSOSU(AbSqlBasic__uget_logUtil((this)), jr_concat(AbSqlBasic__uget_SQL_CONNECTION_RETRY((this)), jm_getMessage_0((l_se))), (this), AbSqlBasic__uget_METHOD_CREATE_CONNECTION((this)), (l_e))
                     IF (jexc <> 0) THEN
                         AbSqlBasic__m_createConnection_0 = 0
                         EXIT FUNCTION
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    AbSqlBasic__m_createConnection_0 = 0
+                    EXIT FUNCTION
                 END IF
             END IF
             IF (jexc <> 0) THEN
@@ -356,11 +373,13 @@ FUNCTION AbSqlBasic__m_initialize_0&& (this AS _INTEGER64)
                 IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
                     l_e = jexc
                     jexc = 0
-                    IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                    IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                         jdis = jm_put_4__hSOSU(AbSqlBasic__uget_logUtil((this)), jr_concat(AbSqlBasic__uget_LOAD_JDBC_DRIVER_FAILED_LABEL((this)), jm_getJdbcDriver_0(jm_getDatabaseConnectionInfoInterface_0((this)))), (this), AbSqlBasic__uget_METHOD_INITIALIZE((this)), (l_e))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     END IF
                 END IF
                 IF (jexc <> 0) THEN
@@ -375,12 +394,15 @@ FUNCTION AbSqlBasic__m_initialize_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_se = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(AbSqlBasic__uget_logUtil((this)), AbSqlBasic__uget_SQL_CONNECTION_FAILED((this)), (this), AbSqlBasic__uget_METHOD_INITIALIZE((this)), (l_se))
                 IF (jexc <> 0) THEN
                     AbSqlBasic__m_initialize_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                AbSqlBasic__m_initialize_0 = 0
+                EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN

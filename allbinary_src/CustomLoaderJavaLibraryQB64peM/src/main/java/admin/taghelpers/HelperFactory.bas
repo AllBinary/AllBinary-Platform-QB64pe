@@ -127,12 +127,15 @@ FUNCTION HelperFactory__s_getInstance_5__pOSSOO__xAbeClientInformationInterface_
                 HelperFactory__s_getInstance_5__pOSSOO__xAbeClientInformationInterface_String_String_HashMap_HttpServletRequest = 0
                 EXIT FUNCTION
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSSSU((l_logUtil), (l_error), jr_concat((l_factoryName), jr_str("->HelperFactory")), jr_str("getInstance(String, String, HashMap, PageContext)"), (l_e))
                 IF (jexc <> 0) THEN
                     HelperFactory__s_getInstance_5__pOSSOO__xAbeClientInformationInterface_String_String_HashMap_HttpServletRequest = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                HelperFactory__s_getInstance_5__pOSSOO__xAbeClientInformationInterface_String_String_HashMap_HttpServletRequest = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
@@ -143,12 +146,15 @@ FUNCTION HelperFactory__s_getInstance_5__pOSSOO__xAbeClientInformationInterface_
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed To Get Instance")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSSSU((l_logUtil), (l_error), jr_concat((l_factoryName), jr_str("->HelperFactory")), jr_str("getInstance(String, String, HashMap, PageContext)"), (l_e))
                 IF (jexc <> 0) THEN
                     HelperFactory__s_getInstance_5__pOSSOO__xAbeClientInformationInterface_String_String_HashMap_HttpServletRequest = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                HelperFactory__s_getInstance_5__pOSSOO__xAbeClientInformationInterface_String_String_HashMap_HttpServletRequest = 0
+                EXIT FUNCTION
             END IF
             HelperFactory__s_getInstance_5__pOSSOO__xAbeClientInformationInterface_String_String_HashMap_HttpServletRequest = 0
             EXIT FUNCTION
@@ -225,7 +231,7 @@ FUNCTION HelperFactory__s_getInstance_5__pOSSOO__xAbeClientInformationInterface_
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_LicensingException)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_error = jr_concat(jr_concat(jr_concat(jr_str("Failed To Get Instance Args: HashMap="), jm_toString_0((l_hashMap))), jr_str(" PageContext=")), jr_strOf((l_pageContext)))
                 IF (jexc <> 0) THEN
                     HelperFactory__s_getInstance_5__pOSSOO__xAbeClientInformationInterface_String_String_HashMap_PageContext = 0
@@ -236,6 +242,9 @@ FUNCTION HelperFactory__s_getInstance_5__pOSSOO__xAbeClientInformationInterface_
                     HelperFactory__s_getInstance_5__pOSSOO__xAbeClientInformationInterface_String_String_HashMap_PageContext = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                HelperFactory__s_getInstance_5__pOSSOO__xAbeClientInformationInterface_String_String_HashMap_PageContext = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
@@ -245,7 +254,7 @@ FUNCTION HelperFactory__s_getInstance_5__pOSSOO__xAbeClientInformationInterface_
         ELSEIF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_commonStrings = CommonStrings__s_getInstance_0
                 IF (jexc <> 0) THEN
                     HelperFactory__s_getInstance_5__pOSSOO__xAbeClientInformationInterface_String_String_HashMap_PageContext = 0
@@ -256,6 +265,9 @@ FUNCTION HelperFactory__s_getInstance_5__pOSSOO__xAbeClientInformationInterface_
                     HelperFactory__s_getInstance_5__pOSSOO__xAbeClientInformationInterface_String_String_HashMap_PageContext = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                HelperFactory__s_getInstance_5__pOSSOO__xAbeClientInformationInterface_String_String_HashMap_PageContext = 0
+                EXIT FUNCTION
             END IF
             HelperFactory__s_getInstance_5__pOSSOO__xAbeClientInformationInterface_String_String_HashMap_PageContext = 0
             EXIT FUNCTION
@@ -342,7 +354,7 @@ FUNCTION HelperFactory__s_getInstance_6__pOSSOOO&& (p_abeClientInformation AS _I
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_LicensingException)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_error = jr_concat(jr_concat(jr_concat(jr_str("Failed To Get Instance Args: HashMap="), jm_toString_0((l_hashMap))), jr_str(" PageContext=")), jr_strOf((l_pageContext)))
                 IF (jexc <> 0) THEN
                     HelperFactory__s_getInstance_6__pOSSOOO = 0
@@ -353,6 +365,9 @@ FUNCTION HelperFactory__s_getInstance_6__pOSSOOO&& (p_abeClientInformation AS _I
                     HelperFactory__s_getInstance_6__pOSSOOO = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                HelperFactory__s_getInstance_6__pOSSOOO = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
@@ -362,7 +377,7 @@ FUNCTION HelperFactory__s_getInstance_6__pOSSOOO&& (p_abeClientInformation AS _I
         ELSEIF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_commonStrings = CommonStrings__s_getInstance_0
                 IF (jexc <> 0) THEN
                     HelperFactory__s_getInstance_6__pOSSOOO = 0
@@ -373,6 +388,9 @@ FUNCTION HelperFactory__s_getInstance_6__pOSSOOO&& (p_abeClientInformation AS _I
                     HelperFactory__s_getInstance_6__pOSSOOO = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                HelperFactory__s_getInstance_6__pOSSOOO = 0
+                EXIT FUNCTION
             END IF
             HelperFactory__s_getInstance_6__pOSSOOO = 0
             EXIT FUNCTION
@@ -413,7 +431,7 @@ FUNCTION HelperFactory__s_getInstance_3__pOSS&& (p_abeClientInformation AS _INTE
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_LicensingException)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_commonStrings = CommonStrings__s_getInstance_0
                 IF (jexc <> 0) THEN
                     HelperFactory__s_getInstance_3__pOSS = 0
@@ -424,6 +442,9 @@ FUNCTION HelperFactory__s_getInstance_3__pOSS&& (p_abeClientInformation AS _INTE
                     HelperFactory__s_getInstance_3__pOSS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                HelperFactory__s_getInstance_3__pOSS = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
@@ -433,7 +454,7 @@ FUNCTION HelperFactory__s_getInstance_3__pOSS&& (p_abeClientInformation AS _INTE
         ELSEIF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_commonStrings = CommonStrings__s_getInstance_0
                 IF (jexc <> 0) THEN
                     HelperFactory__s_getInstance_3__pOSS = 0
@@ -444,6 +465,9 @@ FUNCTION HelperFactory__s_getInstance_3__pOSS&& (p_abeClientInformation AS _INTE
                     HelperFactory__s_getInstance_3__pOSS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                HelperFactory__s_getInstance_3__pOSS = 0
+                EXIT FUNCTION
             END IF
             HelperFactory__s_getInstance_3__pOSS = 0
             EXIT FUNCTION

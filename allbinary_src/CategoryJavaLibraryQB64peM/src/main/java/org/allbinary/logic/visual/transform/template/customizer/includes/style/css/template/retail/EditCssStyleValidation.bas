@@ -150,7 +150,7 @@ FUNCTION EditCssStyleValidation__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGE
             EditCssStyleValidation__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hU((l_styleNode), jm_toXmlNode_1__hO__xDocument(ColorsView__new_0, (l_document)))
+        jdis = jm_appendChild_1__hU__xNode((l_styleNode), jm_toXmlNode_1__hO__xDocument(ColorsView__new_0, (l_document)))
         IF (jexc <> 0) THEN
             EditCssStyleValidation__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
@@ -175,7 +175,7 @@ FUNCTION EditCssStyleValidation__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGE
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hU((l_styleNode), jm_toXmlNode_1__hO__xDocument((l_styleDomNodeInterface), (l_document)))
+            jdis = jm_appendChild_1__hU__xNode((l_styleNode), jm_toXmlNode_1__hO__xDocument((l_styleDomNodeInterface), (l_document)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

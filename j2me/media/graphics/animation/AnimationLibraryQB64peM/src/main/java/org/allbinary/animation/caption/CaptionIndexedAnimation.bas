@@ -101,26 +101,35 @@ FUNCTION CaptionIndexedAnimation__new_9&& (p_animationInterface AS _INTEGER64, p
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CaptionIndexedAnimation__m_nextFrame_0&& (this AS _INTEGER64)
-        IF (jm_isTime_1__hL(CaptionIndexedAnimation__uget_timeDelayHelper((this)), jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_isTime_1__hL(CaptionIndexedAnimation__uget_timeDelayHelper((this)), jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_nextFrame_0(CaptionIndexedAnimation__uget_movieIndexedAnimationInterface((this)))
             IF (jexc <> 0) THEN
                 CaptionIndexedAnimation__m_nextFrame_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            CaptionIndexedAnimation__m_nextFrame_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jm_isLastFrame_0((this)) <> 0) THEN
+        IF ((jm_isLastFrame_0((this)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_fireEvent_1__hO(AnimationEventHandler__s_getInstance_0, CaptionIndexedAnimation__uget_END_EVENT((this)))
             IF (jexc <> 0) THEN
                 CaptionIndexedAnimation__m_nextFrame_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            CaptionIndexedAnimation__m_nextFrame_0 = 0
+            EXIT FUNCTION
         END IF
     CaptionIndexedAnimation__m_nextFrame_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CaptionIndexedAnimation__m_isLastFrame_0&& (this AS _INTEGER64)
-        IF (jm_getFrame_0(CaptionIndexedAnimation__uget_movieIndexedAnimationInterface((this))) = ji((jm_getSize_0((this)) - 1))) THEN
+        IF ((jm_getFrame_0(CaptionIndexedAnimation__uget_movieIndexedAnimationInterface((this))) = ji((jm_getSize_0((this)) - 1))) _ANDALSO (jexc = 0)) THEN
             CaptionIndexedAnimation__m_isLastFrame_0 = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            CaptionIndexedAnimation__m_isLastFrame_0 = 0
             EXIT FUNCTION
         ELSE
             CaptionIndexedAnimation__m_isLastFrame_0 = 0

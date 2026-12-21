@@ -113,8 +113,11 @@ FUNCTION AbFileSystem__m_getFilesAsStringArrayForPath_1__pS&& (this AS _INTEGER6
             AbFileSystem__m_getFilesAsStringArrayForPath_1__pS = 0
             EXIT FUNCTION
         END IF
-        IF (jm_exists_0((l_file)) <> 0) THEN
+        IF ((jm_exists_0((l_file)) <> 0) _ANDALSO (jexc = 0)) THEN
             AbFileSystem__m_getFilesAsStringArrayForPath_1__pS = jm_list_0((l_file))
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            AbFileSystem__m_getFilesAsStringArrayForPath_1__pS = 0
             EXIT FUNCTION
         ELSE
             AbFileSystem__m_getFilesAsStringArrayForPath_1__pS = jm_getArrayInstance_0(StringUtil__s_getInstance_0)
@@ -143,8 +146,10 @@ FUNCTION AbFileSystem__m_readAsString_2__pSA__xString_byteA&& (this AS _INTEGER6
     DIM l_closeable AS _INTEGER64
     DIM l_idFile AS _INTEGER64
     DIM l_size AS _INTEGER64
+    DIM jreturning AS _INTEGER64
     DIM l_e AS _INTEGER64
-    DIM jsave_N70261 AS _INTEGER64
+    DIM jsaver_N70275 AS _INTEGER64
+    DIM jsave_N70275 AS _INTEGER64
     l_fileName = p_fileName
     l_bytes = p_bytes
         l_closeable = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)
@@ -164,20 +169,28 @@ FUNCTION AbFileSystem__m_readAsString_2__pSA__xString_byteA&& (this AS _INTEGER6
             END IF
             IF (l_size > 0) THEN
                 AbFileSystem__m_readAsString_2__pSA__xString_byteA = jr_newString3((l_bytes), 0, (l_size))
-                EXIT FUNCTION
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jreturning = -1
+                EXIT DO
             END IF
             EXIT DO
         LOOP
+        DO
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
             jdis = jm_put_4__hSOSU(AbFileSystem__uget_logUtil((this)), jgetf_EXCEPTION(AbFileSystem__uget_commonStrings((this))), (this), jr_str("readAsString"), (l_e))
             IF (jexc <> 0) THEN
-                AbFileSystem__m_readAsString_2__pSA__xString_byteA = 0
-                EXIT FUNCTION
+                EXIT DO
             END IF
         END IF
-            jsave_N70261 = jexc
+            EXIT DO
+        LOOP
+            jsaver_N70275 = jreturning
+            jreturning = 0
+            jsave_N70275 = jexc
             jexc = 0
             jdis = jm_close_1__hO__xAny((this), (l_closeable))
             IF (jexc <> 0) THEN
@@ -185,8 +198,12 @@ FUNCTION AbFileSystem__m_readAsString_2__pSA__xString_byteA&& (this AS _INTEGER6
                 EXIT FUNCTION
             END IF
             IF (jexc = 0) THEN
-                jexc = jsave_N70261
+                jexc = jsave_N70275
+                jreturning = jsaver_N70275
             END IF
+        IF ((jreturning <> 0) _ANDALSO (jexc = 0)) THEN
+            EXIT FUNCTION
+        END IF
         IF (jexc <> 0) THEN
             AbFileSystem__m_readAsString_2__pSA__xString_byteA = 0
             EXIT FUNCTION

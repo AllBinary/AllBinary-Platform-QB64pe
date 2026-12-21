@@ -66,7 +66,7 @@ END FUNCTION
 FUNCTION DefaultListModelHelper__m_initDefaultModelList_0&& (this AS _INTEGER64)
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N67593 AS _INTEGER64
+    DIM jfirst_N67652 AS _INTEGER64
     DIM l_moduleName AS _INTEGER64
         jdis = DefaultListModelHelper__uset_defaultListModel((this), DefaultListModel__new_0)
         IF (jexc <> 0) THEN
@@ -80,12 +80,12 @@ FUNCTION DefaultListModelHelper__m_initDefaultModelList_0&& (this AS _INTEGER64)
         END IF
         
             l_index = 0
-            jfirst_N67593 = -1
+            jfirst_N67652 = -1
             DO
-                IF (NOT jfirst_N67593) THEN
+                IF (NOT jfirst_N67652) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N67593 = 0
+                jfirst_N67652 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF

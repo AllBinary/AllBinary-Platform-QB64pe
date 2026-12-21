@@ -132,7 +132,7 @@ FUNCTION HorizontalScreenPatrolAI__m_processAI_1__pO__xAllBinaryLayerManager&& (
             HorizontalScreenPatrolAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isTimeTNT_0(HorizontalScreenPatrolAI__uget_timeDelayHelper((this))) <> 0) THEN
+        IF ((jm_isTimeTNT_0(HorizontalScreenPatrolAI__uget_timeDelayHelper((this))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_layerInterface = jm_getOwnerLayerInterface_0((this))
             IF (jexc <> 0) THEN
                 HorizontalScreenPatrolAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
@@ -143,7 +143,7 @@ FUNCTION HorizontalScreenPatrolAI__m_processAI_1__pO__xAllBinaryLayerManager&& (
                 HorizontalScreenPatrolAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
                 EXIT FUNCTION
             END IF
-            IF (l_currentOwnerLayerX < ji((0 - jm_getWidth_0((l_layerInterface))))) THEN
+            IF ((l_currentOwnerLayerX < ji((0 - jm_getWidth_0((l_layerInterface))))) _ANDALSO (jexc = 0)) THEN
                 l_y = jm_getAbsoluteNextIntAllowZero_1__hI(MyRandomFactory__s_getInstance_0, 50)
                 IF (jexc <> 0) THEN
                     HorizontalScreenPatrolAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
@@ -165,8 +165,11 @@ FUNCTION HorizontalScreenPatrolAI__m_processAI_1__pO__xAllBinaryLayerManager&& (
                     HorizontalScreenPatrolAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                HorizontalScreenPatrolAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
+                EXIT FUNCTION
             END IF
-            IF ((l_currentOwnerLayerX < HorizontalScreenPatrolAI__uget_firingX((this))) _ANDALSO (l_currentOwnerLayerX > ji((0 - jm_getWidth_0((l_layerInterface)))))) THEN
+            IF (((l_currentOwnerLayerX < HorizontalScreenPatrolAI__uget_firingX((this))) _ANDALSO (l_currentOwnerLayerX > ji((0 - jm_getWidth_0((l_layerInterface)))))) _ANDALSO (jexc = 0)) THEN
                 jdis = BasicAI__m_processKeyAI_1__hI((this), Canvas__sget_KEY_NUM1)
                 IF (jexc <> 0) THEN
                     HorizontalScreenPatrolAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
@@ -186,7 +189,13 @@ FUNCTION HorizontalScreenPatrolAI__m_processAI_1__pO__xAllBinaryLayerManager&& (
                     jdis = HorizontalScreenPatrolAI__uset_firingX((this), Integer__sget_MIN_VALUE)
                 END IF
                 jdis = HorizontalScreenPatrolAI__uset_firedIndex((this), ji((HorizontalScreenPatrolAI__uget_firedIndex((this)) + 1)))
+            ELSEIF (jexc <> 0) THEN
+                HorizontalScreenPatrolAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
+                EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            HorizontalScreenPatrolAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
+            EXIT FUNCTION
         END IF
     HorizontalScreenPatrolAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
     EXIT FUNCTION

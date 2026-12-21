@@ -181,9 +181,9 @@ FUNCTION MirrorImageUtil__m_getImages_3__pOZZ__xBufferedImage_boolean_boolean&& 
     DIM l_bufferedImageArray AS _INTEGER64
     DIM l_y AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N70448 AS _INTEGER64
+    DIM jfirst_N70510 AS _INTEGER64
     DIM l_x AS _INTEGER64
-    DIM jfirst_N70646 AS _INTEGER64
+    DIM jfirst_N70708 AS _INTEGER64
     l_bufferedImage = p_bufferedImage
     l_verticle = p_verticle
     l_horizontal = p_horizontal
@@ -200,6 +200,10 @@ FUNCTION MirrorImageUtil__m_getImages_3__pOZZ__xBufferedImage_boolean_boolean&& 
         l_cellHeight = l_height
         l_cellWidth = l_height
         l_numberOfFramesPerOrientation = jidiv((l_width), (l_cellWidth))
+        IF (jexc <> 0) THEN
+            MirrorImageUtil__m_getImages_3__pOZZ__xBufferedImage_boolean_boolean = 0
+            EXIT FUNCTION
+        END IF
         l_numberOfFrames = l_numberOfFramesPerOrientation
         IF (l_verticle <> 0) THEN
             l_numberOfFrames = ji((l_numberOfFrames * 2))
@@ -220,12 +224,12 @@ FUNCTION MirrorImageUtil__m_getImages_3__pOZZ__xBufferedImage_boolean_boolean&& 
         l_y = 0
         
             l_index = 0
-            jfirst_N70448 = -1
+            jfirst_N70510 = -1
             DO
-                IF (NOT jfirst_N70448) THEN
+                IF (NOT jfirst_N70510) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N70448 = 0
+                jfirst_N70510 = 0
                 IF (NOT (l_index < l_numberOfFramesPerOrientation)) THEN
                     EXIT DO
                 END IF
@@ -241,12 +245,12 @@ FUNCTION MirrorImageUtil__m_getImages_3__pOZZ__xBufferedImage_boolean_boolean&& 
         END IF
         
             l_index = 0
-            jfirst_N70646 = -1
+            jfirst_N70708 = -1
             DO
-                IF (NOT jfirst_N70646) THEN
+                IF (NOT jfirst_N70708) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N70646 = 0
+                jfirst_N70708 = 0
                 IF (NOT (l_index < l_numberOfFramesPerOrientation)) THEN
                     EXIT DO
                 END IF

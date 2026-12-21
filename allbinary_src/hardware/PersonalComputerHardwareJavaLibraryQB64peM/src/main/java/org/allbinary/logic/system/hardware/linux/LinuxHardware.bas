@@ -106,12 +106,15 @@ FUNCTION LinuxHardware__init_0&& (this AS _INTEGER64)
             LinuxHardware__init_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_size_0(LinuxHardware__uget_componentInterfaceVector((this))) < LinuxHardware__uget_MINHARDWARE((this))) THEN
+        IF ((jm_size_0(LinuxHardware__uget_componentInterfaceVector((this))) < LinuxHardware__uget_MINHARDWARE((this))) _ANDALSO (jexc = 0)) THEN
             jdis = jthrow(Exception__new_1(jr_str("Not Enough Data For A Valid License On Linux")))
             IF (jexc <> 0) THEN
                 LinuxHardware__init_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            LinuxHardware__init_0 = 0
+            EXIT FUNCTION
         END IF
         l_cpu = Cpu__new_0
         IF (jexc <> 0) THEN
@@ -130,12 +133,15 @@ FUNCTION LinuxHardware__init_0&& (this AS _INTEGER64)
                 EXIT FUNCTION
             END IF
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_OS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_OS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(LinuxHardware__uget_logUtil((this)), jr_concat(jr_str("Hardware Data: "), jm_toString_0((this))), (this), jgetf_CONSTRUCTOR(LinuxHardware__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
                 LinuxHardware__init_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            LinuxHardware__init_0 = 0
+            EXIT FUNCTION
         END IF
     LinuxHardware__init_0 = 0
     EXIT FUNCTION
@@ -168,12 +174,15 @@ FUNCTION LinuxHardware__m_init_1__pS&& (this AS _INTEGER64, p_filePath AS _INTEG
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_OS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_OS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(LinuxHardware__uget_logUtil((this)), jr_concat(jr_str("Hardware Data: "), jm_toString_0((this))), (this), jgetf_CONSTRUCTOR(LinuxHardware__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     LinuxHardware__m_init_1__pS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                LinuxHardware__m_init_1__pS = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
@@ -254,24 +263,26 @@ FUNCTION LinuxHardware__m_init_2__pOS__xLineNumberReader_String&& (this AS _INTE
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_lineNumberReader = LineNumberReader__new_1((l_pciFile))
+            jdis = jasg(l_lineNumberReader, LineNumberReader__new_1((l_pciFile)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             IF (l_lineNumberReader = 0) THEN
-                l_fileVector = jm_search_2__hSU(SubDirectory__s_getInstance_0, (l_filePath), AbFile__s_createAbFile_1__hS(jgetf_PATH_START(FilePathData__s_getInstance_0)))
+                l_fileVector = jm_search_2__hSU__xString_AbFile(SubDirectory__s_getInstance_0, (l_filePath), AbFile__s_createAbFile_1__hS(jgetf_PATH_START(FilePathData__s_getInstance_0)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jnot(jm_isEmpty_0((l_fileVector))) <> 0) THEN
+                IF ((jnot(jm_isEmpty_0((l_fileVector))) <> 0) _ANDALSO (jexc = 0)) THEN
                     l_file = jm_get_1__hI((l_fileVector), 0)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    l_lineNumberReader = LineNumberReader__new_1(FileReader__new_1(jm_getPath_0((l_file))))
+                    jdis = jasg(l_lineNumberReader, LineNumberReader__new_1(FileReader__new_1(jm_getPath_0((l_file)))))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 IF (l_lineNumberReader = 0) THEN
                     jdis = jthrow(Exception__new_1(jr_str("No Linux File Data")))
@@ -281,21 +292,25 @@ FUNCTION LinuxHardware__m_init_2__pOS__xLineNumberReader_String&& (this AS _INTE
                 END IF
             END IF
             IF (l_lineNumberReader <> 0) THEN
-                IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_OS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_OS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_putF_3__hSOS(LinuxHardware__uget_logUtil((this)), jr_str("PCI File Found"), (this), jgetf_CONSTRUCTOR(LinuxHardware__uget_commonStrings((this))))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 l_nextLine = jm_readLine_0((l_lineNumberReader))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
                 DO WHILE (l_nextLine <> 0)
-                    IF (jm_isNextHardware_1__hS((this), (l_nextLine)) <> 0) THEN
+                    IF ((jm_isNextHardware_1__hS((this), (l_nextLine)) <> 0) _ANDALSO (jexc = 0)) THEN
+                        EXIT DO
+                    ELSEIF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    l_nextLine = jm_readLine_0((l_lineNumberReader))
+                    jdis = jasg(l_nextLine, jm_readLine_0((l_lineNumberReader)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -303,16 +318,18 @@ FUNCTION LinuxHardware__m_init_2__pOS__xLineNumberReader_String&& (this AS _INTE
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                DO WHILE (jm_isNextHardware_1__hS((this), (l_nextLine)) <> 0)
+                DO WHILE ((jm_isNextHardware_1__hS((this), (l_nextLine)) <> 0) _ANDALSO (jexc = 0))
                     l_componentData = StringMaker__new_0
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_OS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                    IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_OS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                         jdis = jm_putF_3__hSOS(LinuxHardware__uget_logUtil((this)), jr_concat(jr_str("Found Hardware Device: "), jr_strOfLong(jm_size_0(LinuxHardware__uget_componentInterfaceVector((this))))), (this), jgetf_CONSTRUCTOR(LinuxHardware__uget_commonStrings((this))))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     END IF
                     jdis = jm_append_1__hS((l_componentData), (l_nextLine))
                     IF (jexc <> 0) THEN
@@ -322,7 +339,7 @@ FUNCTION LinuxHardware__m_init_2__pOS__xLineNumberReader_String&& (this AS _INTE
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    l_nextLine = jm_readLine_0((l_lineNumberReader))
+                    jdis = jasg(l_nextLine, jm_readLine_0((l_lineNumberReader)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -339,11 +356,13 @@ FUNCTION LinuxHardware__m_init_2__pOS__xLineNumberReader_String&& (this AS _INTE
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
-                        l_nextLine = jm_readLine_0((l_lineNumberReader))
+                        jdis = jasg(l_nextLine, jm_readLine_0((l_lineNumberReader)))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
-                        IF ((l_nextLine = 0) _ORELSE (jm_isNextHardware_1__hS((this), (l_nextLine)) <> 0)) THEN
+                        IF (((l_nextLine = 0) _ORELSE (jm_isNextHardware_1__hS((this), (l_nextLine)) <> 0)) _ANDALSO (jexc = 0)) THEN
+                            EXIT DO
+                        ELSEIF (jexc <> 0) THEN
                             EXIT DO
                         END IF
                     LOOP
@@ -365,11 +384,13 @@ FUNCTION LinuxHardware__m_init_2__pOS__xLineNumberReader_String&& (this AS _INTE
                     EXIT DO
                 END IF
             ELSE
-                IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_OS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_OS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_putF_3__hSOS(LinuxHardware__uget_logUtil((this)), jr_str("Could not load PCI File"), (this), jgetf_CONSTRUCTOR(LinuxHardware__uget_commonStrings((this))))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
             END IF
             jdis = jm_close_0((l_lineNumberReader))

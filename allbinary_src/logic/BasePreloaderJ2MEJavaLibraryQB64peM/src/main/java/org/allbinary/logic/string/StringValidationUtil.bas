@@ -86,8 +86,11 @@ END FUNCTION
 FUNCTION StringValidationUtil__m_containsSpaces_1__pS&& (this AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     l_value = p_value
-        IF (String__m_indexOfChar_1((l_value), 32) >= 0) THEN
+        IF ((String__m_indexOfChar_1((l_value), 32) >= 0) _ANDALSO (jexc = 0)) THEN
             StringValidationUtil__m_containsSpaces_1__pS = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            StringValidationUtil__m_containsSpaces_1__pS = 0
             EXIT FUNCTION
         END IF
         StringValidationUtil__m_containsSpaces_1__pS = 0
@@ -111,16 +114,18 @@ FUNCTION StringValidationUtil__m_isNumber_1__pS&& (this AS _INTEGER64, p_value A
                     l_index = ji((l_index + 1))
                 END IF
                 jfirst_N66526 = 0
-                IF (NOT (l_index < jm_length_0((l_value)))) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index < jm_length_0((l_value))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_digit = jm_charAt_1__hI((l_value), (l_index))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF ((jnot(jm_isNumberFromChar_1__hC((this), (l_digit))) <> 0) _ANDALSO (l_digit <> 46)) THEN
+            IF (((jnot(jm_isNumberFromChar_1__hC((this), (l_digit))) <> 0) _ANDALSO (l_digit <> 46)) _ANDALSO (jexc = 0)) THEN
                 StringValidationUtil__m_isNumber_1__pS = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             IF (l_digit = 46) THEN
                 l_numberOfDecimalPoints = ji((l_numberOfDecimalPoints + 1))
@@ -158,7 +163,10 @@ FUNCTION StringValidationUtil__m_isValidRequired_3__pSII&& (this AS _INTEGER64, 
     l_value = p_value
     l_min = p_min
     l_max = p_max
-        IF ((jm_length_0((l_value)) < l_min) _ORELSE (jm_length_0((l_value)) > l_max)) THEN
+        IF (((jm_length_0((l_value)) < l_min) _ORELSE (jm_length_0((l_value)) > l_max)) _ANDALSO (jexc = 0)) THEN
+            StringValidationUtil__m_isValidRequired_3__pSII = 0
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
             StringValidationUtil__m_isValidRequired_3__pSII = 0
             EXIT FUNCTION
         END IF
@@ -174,11 +182,17 @@ FUNCTION StringValidationUtil__m_isValidRequiredNumber_3__pSII&& (this AS _INTEG
     l_value = p_value
     l_min = p_min
     l_max = p_max
-        IF (((jm_isEmpty_1__hS((this), (l_value)) <> 0) _ORELSE (jm_length_0((l_value)) < l_min)) _ORELSE (jm_length_0((l_value)) > l_max)) THEN
+        IF ((((jm_isEmpty_1__hS((this), (l_value)) <> 0) _ORELSE (jm_length_0((l_value)) < l_min)) _ORELSE (jm_length_0((l_value)) > l_max)) _ANDALSO (jexc = 0)) THEN
+            StringValidationUtil__m_isValidRequiredNumber_3__pSII = 0
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
             StringValidationUtil__m_isValidRequiredNumber_3__pSII = 0
             EXIT FUNCTION
         END IF
-        IF (jnot(jm_isNumber_1__hS((this), (l_value))) <> 0) THEN
+        IF ((jnot(jm_isNumber_1__hS((this), (l_value))) <> 0) _ANDALSO (jexc = 0)) THEN
+            StringValidationUtil__m_isValidRequiredNumber_3__pSII = 0
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
             StringValidationUtil__m_isValidRequiredNumber_3__pSII = 0
             EXIT FUNCTION
         END IF
@@ -194,11 +208,17 @@ FUNCTION StringValidationUtil__m_isValidNotRequired_3__pSII&& (this AS _INTEGER6
     l_value = p_value
     l_min = p_min
     l_max = p_max
-        IF (jm_length_0((l_value)) > 0) THEN
-            IF ((jm_length_0((l_value)) < l_min) _ORELSE (jm_length_0((l_value)) > l_max)) THEN
+        IF ((jm_length_0((l_value)) > 0) _ANDALSO (jexc = 0)) THEN
+            IF (((jm_length_0((l_value)) < l_min) _ORELSE (jm_length_0((l_value)) > l_max)) _ANDALSO (jexc = 0)) THEN
+                StringValidationUtil__m_isValidNotRequired_3__pSII = 0
+                EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
                 StringValidationUtil__m_isValidNotRequired_3__pSII = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            StringValidationUtil__m_isValidNotRequired_3__pSII = 0
+            EXIT FUNCTION
         END IF
         StringValidationUtil__m_isValidNotRequired_3__pSII = 1
         EXIT FUNCTION
@@ -212,15 +232,24 @@ FUNCTION StringValidationUtil__m_isValidNotRequiredNumber_3__pSII&& (this AS _IN
     l_value = p_value
     l_min = p_min
     l_max = p_max
-        IF (jm_length_0((l_value)) > 0) THEN
-            IF (((jm_compareTo_2__hSS(StringValidationUtil__uget_tsUtil((this)), (l_value), jgetf_NULL_STRING(StringValidationUtil__uget_stringUtil((this)))) = 0) _ORELSE (jm_length_0((l_value)) < l_min)) _ORELSE (jm_length_0((l_value)) > l_max)) THEN
+        IF ((jm_length_0((l_value)) > 0) _ANDALSO (jexc = 0)) THEN
+            IF ((((jm_compareTo_2__hSS(StringValidationUtil__uget_tsUtil((this)), (l_value), jgetf_NULL_STRING(StringValidationUtil__uget_stringUtil((this)))) = 0) _ORELSE (jm_length_0((l_value)) < l_min)) _ORELSE (jm_length_0((l_value)) > l_max)) _ANDALSO (jexc = 0)) THEN
+                StringValidationUtil__m_isValidNotRequiredNumber_3__pSII = 0
+                EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
                 StringValidationUtil__m_isValidNotRequiredNumber_3__pSII = 0
                 EXIT FUNCTION
             END IF
-            IF (jnot(jm_isNumber_1__hS((this), (l_value))) <> 0) THEN
+            IF ((jnot(jm_isNumber_1__hS((this), (l_value))) <> 0) _ANDALSO (jexc = 0)) THEN
+                StringValidationUtil__m_isValidNotRequiredNumber_3__pSII = 0
+                EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
                 StringValidationUtil__m_isValidNotRequiredNumber_3__pSII = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            StringValidationUtil__m_isValidNotRequiredNumber_3__pSII = 0
+            EXIT FUNCTION
         END IF
         StringValidationUtil__m_isValidNotRequiredNumber_3__pSII = 1
         EXIT FUNCTION
@@ -230,7 +259,10 @@ END FUNCTION
 FUNCTION StringValidationUtil__m_isEmpty_1__pS&& (this AS _INTEGER64, p_string AS _INTEGER64)
     DIM l_string AS _INTEGER64
     l_string = p_string
-        IF ((jm_compareTo_2__hSS(StringValidationUtil__uget_tsUtil((this)), (l_string), jgetf_NULL_STRING(StringValidationUtil__uget_stringUtil((this)))) <> 0) _ANDALSO (jm_compareTo_2__hSS(StringValidationUtil__uget_tsUtil((this)), (l_string), jgetf_EMPTY_STRING(StringValidationUtil__uget_stringUtil((this)))) <> 0)) THEN
+        IF (((jm_compareTo_2__hSS(StringValidationUtil__uget_tsUtil((this)), (l_string), jgetf_NULL_STRING(StringValidationUtil__uget_stringUtil((this)))) <> 0) _ANDALSO (jm_compareTo_2__hSS(StringValidationUtil__uget_tsUtil((this)), (l_string), jgetf_EMPTY_STRING(StringValidationUtil__uget_stringUtil((this)))) <> 0)) _ANDALSO (jexc = 0)) THEN
+            StringValidationUtil__m_isEmpty_1__pS = 0
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
             StringValidationUtil__m_isEmpty_1__pS = 0
             EXIT FUNCTION
         ELSE

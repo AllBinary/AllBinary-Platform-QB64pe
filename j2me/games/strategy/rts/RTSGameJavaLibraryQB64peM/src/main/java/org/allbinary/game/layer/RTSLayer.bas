@@ -239,7 +239,7 @@ FUNCTION RTSLayer__init_16&& (this AS _INTEGER64, p_remoteInfo AS _INTEGER64, p_
         jdis = RTSLayer__uset_rootName((this), (l_rootName))
         jdis = RTSLayer__uset_healthInterface((this), (l_healthInterface))
         jdis = RTSLayer__uset_rtsFormInput((this), (l_rtsFormInput))
-        jdis = jm_setPosition_3__hIIU((this), (l_x), (l_y), RTSLayer__uget_z((this)))
+        jdis = jm_setPosition_3__hIII((this), (l_x), (l_y), RTSLayer__uget_z((this)))
         IF (jexc <> 0) THEN
             RTSLayer__init_16 = 0
             EXIT FUNCTION
@@ -444,11 +444,13 @@ FUNCTION RTSLayer__m_processTick_1__pO__xAllBinaryLayerManager&& (this AS _INTEG
     DIM l_e AS _INTEGER64
     l_allBinaryLayerManager = p_allBinaryLayerManager
         DO
-            IF (jm_isCompleted_0((this)) <> 0) THEN
+            IF ((jm_isCompleted_0((this)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_processBuiltTick_1__hO__xAllBinaryLayerManager((this), (l_allBinaryLayerManager))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 jdis = jm_build_0((this))
                 IF (jexc <> 0) THEN
@@ -573,7 +575,7 @@ FUNCTION RTSLayer__m_isCompleted_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RTSLayer__m_build_0&& (this AS _INTEGER64)
-        IF (jm_isTimeTNT_0(RTSLayer__uget_buildFrameTimeHelper((this))) <> 0) THEN
+        IF ((jm_isTimeTNT_0(RTSLayer__uget_buildFrameTimeHelper((this))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = RTSLayer__uset_animationInterface((this), RTSLayer__uget_buildAnimationInterface((this)))
             jdis = jm_nextFrame_0(RTSLayer__uget_verticleBuildAnimationInterface((this)))
             IF (jexc <> 0) THEN
@@ -581,8 +583,15 @@ FUNCTION RTSLayer__m_build_0&& (this AS _INTEGER64)
                 EXIT FUNCTION
             END IF
             jdis = RTSLayer__uset_hackVerticleBuild((this), ji((RTSLayer__uget_hackVerticleBuild((this)) + 1)))
+        ELSEIF (jexc <> 0) THEN
+            RTSLayer__m_build_0 = 0
+            EXIT FUNCTION
         END IF
         jdis = RTSLayer__uset_percentCompleteP((this), jidiv(ji((100 * RTSLayer__uget_hackVerticleBuild((this)))), RTSLayer__uget_BUILD_VALUE((this))))
+        IF (jexc <> 0) THEN
+            RTSLayer__m_build_0 = 0
+            EXIT FUNCTION
+        END IF
         jdis = jm_updateInfo_0(jm_getHudPaintable_0((this)))
         IF (jexc <> 0) THEN
             RTSLayer__m_build_0 = 0
@@ -616,8 +625,11 @@ FUNCTION RTSLayer__m_getUpgradeCost_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RTSLayer__m_isUpgradeable_0&& (this AS _INTEGER64)
-        IF (jm_getLevel_0((this)) < jm_getMaxLevel_0((this))) THEN
+        IF ((jm_getLevel_0((this)) < jm_getMaxLevel_0((this))) _ANDALSO (jexc = 0)) THEN
             RTSLayer__m_isUpgradeable_0 = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            RTSLayer__m_isUpgradeable_0 = 0
             EXIT FUNCTION
         ELSE
             RTSLayer__m_isUpgradeable_0 = 0
@@ -627,8 +639,11 @@ FUNCTION RTSLayer__m_isUpgradeable_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RTSLayer__m_isDowngradeable_0&& (this AS _INTEGER64)
-        IF (jm_getLevel_0((this)) > 1) THEN
+        IF ((jm_getLevel_0((this)) > 1) _ANDALSO (jexc = 0)) THEN
             RTSLayer__m_isDowngradeable_0 = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            RTSLayer__m_isDowngradeable_0 = 0
             EXIT FUNCTION
         ELSE
             RTSLayer__m_isDowngradeable_0 = 0
@@ -752,7 +767,7 @@ FUNCTION RTSLayer__m_setDestroyed_1__pZ&& (this AS _INTEGER64, p_destroyed AS _I
     DIM l_destroyed AS _INTEGER64
     l_destroyed = p_destroyed
         jdis = RTSLayer__uset_destroyed((this), (l_destroyed))
-        IF (jm_isDestroyed_0((this)) <> 0) THEN
+        IF ((jm_isDestroyed_0((this)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_add_1__hO(DestroyedLayerProcessor__s_getInstance_0, (this))
             IF (jexc <> 0) THEN
                 RTSLayer__m_setDestroyed_1__pZ = 0
@@ -763,6 +778,9 @@ FUNCTION RTSLayer__m_setDestroyed_1__pZ&& (this AS _INTEGER64, p_destroyed AS _I
                 RTSLayer__m_setDestroyed_1__pZ = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            RTSLayer__m_setDestroyed_1__pZ = 0
+            EXIT FUNCTION
         END IF
     RTSLayer__m_setDestroyed_1__pZ = 0
     EXIT FUNCTION
@@ -979,8 +997,11 @@ FUNCTION RTSLayer__s_isRTSLayer_1__pO&& (p_layerInterface AS _INTEGER64)
     DIM l_layerInterface AS _INTEGER64
     jdis = RTSLayer__clinit
     l_layerInterface = p_layerInterface
-        IF ((jm_getType_0((l_layerInterface)) >= RTSLayer__s_getMinStaticType_0) _ANDALSO (jm_getType_0((l_layerInterface)) <= RTSLayer__s_getMaxStaticType_0)) THEN
+        IF (((jm_getType_0((l_layerInterface)) >= RTSLayer__s_getMinStaticType_0) _ANDALSO (jm_getType_0((l_layerInterface)) <= RTSLayer__s_getMaxStaticType_0)) _ANDALSO (jexc = 0)) THEN
             RTSLayer__s_isRTSLayer_1__pO = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            RTSLayer__s_isRTSLayer_1__pO = 0
             EXIT FUNCTION
         END IF
         RTSLayer__s_isRTSLayer_1__pO = 0

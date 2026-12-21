@@ -56,12 +56,15 @@ FUNCTION GameConfigurationCentral__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION GameConfigurationCentral__s_getInstance_0&&
     jdis = GameConfigurationCentral__clinit
-        IF (GameConfigurationCentral__sget_SINGLETON = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+        IF ((GameConfigurationCentral__sget_SINGLETON = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             jdis = GameConfigurationCentral__sset_SINGLETON(GameConfigurationCentral__new_0)
             IF (jexc <> 0) THEN
                 GameConfigurationCentral__s_getInstance_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            GameConfigurationCentral__s_getInstance_0 = 0
+            EXIT FUNCTION
         END IF
         GameConfigurationCentral__s_getInstance_0 = GameConfigurationCentral__sget_SINGLETON
         EXIT FUNCTION
@@ -208,7 +211,7 @@ FUNCTION GameConfigurationCentral__m_load_1__pO__xAbeClientInformationInterface&
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_size_0((l_list)) > 0) THEN
+            IF ((jm_size_0((l_list)) > 0) _ANDALSO (jexc = 0)) THEN
                 l_hashtable = jm_get_1__hI((l_keyValuePersistance), 0)
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -221,10 +224,12 @@ FUNCTION GameConfigurationCentral__m_load_1__pO__xAbeClientInformationInterface&
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_setValue_1__hU(GameConfigurationCentral__uget_SCALE((this)), jm_getAt_1__hI((l_smallIntegerSingletonFactory), jm_intValue_0(Integer__s_valueOfString_1((l_value)))))
+                jdis = jm_setValue_1__hU__xInteger(GameConfigurationCentral__uget_SCALE((this)), jm_getAt_1__hI((l_smallIntegerSingletonFactory), jm_intValue_0(Integer__s_valueOfString_1((l_value)))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 jdis = jm_putF_3__hSOS(GameConfigurationCentral__uget_logUtil((this)), jr_str("No Game Configuration To Load"), (this), jgetf_LOAD((l_commonStrings)))
                 IF (jexc <> 0) THEN

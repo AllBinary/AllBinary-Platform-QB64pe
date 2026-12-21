@@ -78,24 +78,33 @@ FUNCTION AccelerometerSensorFactory__s_init_0&&
             AccelerometerSensorFactory__s_init_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isFeature_1__hU((l_features), jgetf_ORIENTATION_SENSORS((l_sensorFeatureFactory))) <> 0) THEN
+        IF ((jm_isFeature_1__hU((l_features), jgetf_ORIENTATION_SENSORS((l_sensorFeatureFactory))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jthrow(Exception__new_1(jr_str("No Orientation Sensors")))
             IF (jexc <> 0) THEN
                 AccelerometerSensorFactory__s_init_0 = 0
                 EXIT FUNCTION
             END IF
-        ELSEIF (jm_isFeature_1__hU((l_features), jgetf_SIMULATED_ORIENTATION_SENSORS((l_sensorFeatureFactory))) <> 0) THEN
+        ELSEIF (jexc <> 0) THEN
+            AccelerometerSensorFactory__s_init_0 = 0
+            EXIT FUNCTION
+        ELSEIF ((jm_isFeature_1__hU((l_features), jgetf_SIMULATED_ORIENTATION_SENSORS((l_sensorFeatureFactory))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jthrow(Exception__new_1(jr_str("No Simulation Sensors")))
             IF (jexc <> 0) THEN
                 AccelerometerSensorFactory__s_init_0 = 0
                 EXIT FUNCTION
             END IF
-        ELSEIF (jm_isFeature_1__hU((l_features), jgetf_NO_ORIENTATION((l_sensorFeatureFactory))) <> 0) THEN
+        ELSEIF (jexc <> 0) THEN
+            AccelerometerSensorFactory__s_init_0 = 0
+            EXIT FUNCTION
+        ELSEIF ((jm_isFeature_1__hU((l_features), jgetf_NO_ORIENTATION((l_sensorFeatureFactory))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = AccelerometerSensorFactory__sset_allBinaryAccelerometerSensor(NoAccelerometerSensor__new_0)
             IF (jexc <> 0) THEN
                 AccelerometerSensorFactory__s_init_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            AccelerometerSensorFactory__s_init_0 = 0
+            EXIT FUNCTION
         ELSE
             jdis = jthrow(Exception__new_1(jr_str("Not Such SensorFeature")))
             IF (jexc <> 0) THEN

@@ -61,8 +61,11 @@ FUNCTION DemoGameMidlet__m_isContinue_0&& (this AS _INTEGER64)
             DemoGameMidlet__m_isContinue_0 = 0
             EXIT FUNCTION
         END IF
-        IF ((l_hashtable <> 0) _ANDALSO (jm_size_0((l_hashtable)) > 0)) THEN
+        IF (((l_hashtable <> 0) _ANDALSO (jm_size_0((l_hashtable)) > 0)) _ANDALSO (jexc = 0)) THEN
             DemoGameMidlet__m_isContinue_0 = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            DemoGameMidlet__m_isContinue_0 = 0
             EXIT FUNCTION
         ELSE
             DemoGameMidlet__m_isContinue_0 = 0

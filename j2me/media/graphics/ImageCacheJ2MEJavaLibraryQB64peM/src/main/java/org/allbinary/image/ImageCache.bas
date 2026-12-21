@@ -88,7 +88,7 @@ FUNCTION ImageCache__m_getIndex_1__pO__xAny&& (this AS _INTEGER64, p_key AS _INT
     DIM l_resourceStringArray AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N75597 AS _INTEGER64
+    DIM jfirst_N75805 AS _INTEGER64
     l_key = p_key
         l_gdResources = GDResources__s_getInstance_0
         IF (jexc <> 0) THEN
@@ -96,21 +96,31 @@ FUNCTION ImageCache__m_getIndex_1__pO__xAny&& (this AS _INTEGER64, p_key AS _INT
             EXIT FUNCTION
         END IF
         l_resourceStringArray = jgetf_resourceStringArray((l_gdResources))
+        IF (jexc <> 0) THEN
+            ImageCache__m_getIndex_1__pO__xAny = 0
+            EXIT FUNCTION
+        END IF
         l_size = jr_alen((l_resourceStringArray))
+        IF (jexc <> 0) THEN
+            ImageCache__m_getIndex_1__pO__xAny = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = 0
-            jfirst_N75597 = -1
+            jfirst_N75805 = -1
             DO
-                IF (NOT jfirst_N75597) THEN
+                IF (NOT jfirst_N75805) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N75597 = 0
+                jfirst_N75805 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
-            IF (jr_aget((l_resourceStringArray), (l_index)) = l_key) THEN
+            IF ((jr_aget((l_resourceStringArray), (l_index)) = l_key) _ANDALSO (jexc = 0)) THEN
                 ImageCache__m_getIndex_1__pO__xAny = l_index
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
@@ -151,7 +161,7 @@ FUNCTION ImageCache__m_get_3__pSII&& (this AS _INTEGER64, p_caller AS _INTEGER64
             EXIT FUNCTION
         END IF
         IF (l_image = NullImage__sget_NULL_IMAGE) THEN
-            jdis = ImageCache__uset_volume((this), jladd(ImageCache__uget_volume((this)), ji((l_width * l_height))))
+            jdis = ImageCache__uset_volume((this), ji((ImageCache__uget_volume((this)) + ji((l_width * l_height)))))
             IF (ImageCache__uget_volume((this)) > 32000&&) THEN
                 jdis = jm_gc_0(ImageCache__uget_tsUtil((this)))
                 IF (jexc <> 0) THEN
@@ -166,7 +176,7 @@ FUNCTION ImageCache__m_get_3__pSII&& (this AS _INTEGER64, p_caller AS _INTEGER64
                 EXIT FUNCTION
             END IF
             l_widths = ImageCache__uget_widths((this))
-            IF (ImageCache__uget_nextIndex((this)) > ji((jr_alen((l_widths)) - 1))) THEN
+            IF ((ImageCache__uget_nextIndex((this)) > ji((jr_alen((l_widths)) - 1))) _ANDALSO (jexc = 0)) THEN
                 IF (l_foundIndex = (-1)) THEN
                     l_foundIndex = ImageCache__uget_nextIndex((this))
                     jdis = jr_aset((l_widths), ImageCache__uget_nextIndex((this)), (l_width))
@@ -186,6 +196,9 @@ FUNCTION ImageCache__m_get_3__pSII&& (this AS _INTEGER64, p_caller AS _INTEGER64
                     ImageCache__m_get_3__pSII = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                ImageCache__m_get_3__pSII = 0
+                EXIT FUNCTION
             END IF
         END IF
         ImageCache__m_get_3__pSII = l_image
@@ -224,7 +237,7 @@ FUNCTION ImageCache__m_getWithKey_1__pO__xAny&& (this AS _INTEGER64, p_key AS _I
                 END IF
             END IF
             DO
-                l_image = jm_createImageFromInputStream_2__hOO__xAny_InputStream((this), (l_key), (l_resourceInputStream))
+                jdis = jasg(l_image, jm_createImageFromInputStream_2__hOO__xAny_InputStream((this), (l_key), (l_resourceInputStream)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -273,7 +286,10 @@ FUNCTION ImageCache__m_getWithKey_1__pO__xAny&& (this AS _INTEGER64, p_key AS _I
                 ImageCache__m_getWithKey_1__pO__xAny = 0
                 EXIT FUNCTION
             END IF
-            IF (J2MEUtil__s_isHTML_0 <> 0) THEN
+            IF ((J2MEUtil__s_isHTML_0 <> 0) _ANDALSO (jexc = 0)) THEN
+            ELSEIF (jexc <> 0) THEN
+                ImageCache__m_getWithKey_1__pO__xAny = 0
+                EXIT FUNCTION
             ELSE
                 jdis = jm_close_0((l_resourceInputStream))
                 IF (jexc <> 0) THEN

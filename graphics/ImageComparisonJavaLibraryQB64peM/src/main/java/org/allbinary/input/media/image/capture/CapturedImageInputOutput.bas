@@ -77,7 +77,7 @@ FUNCTION CapturedImageInputOutput__m_save_1__pO__xLong&& (this AS _INTEGER64, p_
             CapturedImageInputOutput__m_save_1__pO__xLong = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_save_2__hUO((this), jm_getBufferedImage_0((l_capturedBufferedImageCacheable)), (l_frame))
+        jdis = jm_save_2__hUO__xBufferedImage_Long((this), jm_getBufferedImage_0((l_capturedBufferedImageCacheable)), (l_frame))
         IF (jexc <> 0) THEN
             CapturedImageInputOutput__m_save_1__pO__xLong = 0
             EXIT FUNCTION

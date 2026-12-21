@@ -107,12 +107,15 @@ FUNCTION ImageModifierUtil__m_setAlpha_4__pOOII__xImage_Image_int_int&& (this AS
     l_image = p_image
     l_imageIndex = p_imageIndex
     l_alphaInt = p_alphaInt
-        IF (l_alphaInt <> jm_getAlpha_0(ImageModifierUtil__uget_paint((this)))) THEN
+        IF ((l_alphaInt <> jm_getAlpha_0(ImageModifierUtil__uget_paint((this)))) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setAlpha_1__hI(ImageModifierUtil__uget_paint((this)), (l_alphaInt))
             IF (jexc <> 0) THEN
                 ImageModifierUtil__m_setAlpha_4__pOOII__xImage_Image_int_int = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ImageModifierUtil__m_setAlpha_4__pOOII__xImage_Image_int_int = 0
+            EXIT FUNCTION
         END IF
     ImageModifierUtil__m_setAlpha_4__pOOII__xImage_Image_int_int = 0
     EXIT FUNCTION

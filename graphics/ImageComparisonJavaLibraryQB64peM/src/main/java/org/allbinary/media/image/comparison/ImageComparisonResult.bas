@@ -106,27 +106,39 @@ FUNCTION ImageComparisonResult__init_6&& (this AS _INTEGER64, p_name AS _INTEGER
             ImageComparisonResult__init_6 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_getHeight_0((l_bufferedImage)) <> jm_getHeight_0((l_bufferedImage2))) THEN
+        IF ((jm_getHeight_0((l_bufferedImage)) <> jm_getHeight_0((l_bufferedImage2))) _ANDALSO (jexc = 0)) THEN
             jdis = ImageComparisonResult__uset_isSameHeight((this), 0)
-            IF (l_imageHeight > jm_getHeight_0((l_bufferedImage2))) THEN
+            IF ((l_imageHeight > jm_getHeight_0((l_bufferedImage2))) _ANDALSO (jexc = 0)) THEN
                 l_imageHeight = jm_getHeight_0((l_bufferedImage2))
                 IF (jexc <> 0) THEN
                     ImageComparisonResult__init_6 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                ImageComparisonResult__init_6 = 0
+                EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ImageComparisonResult__init_6 = 0
+            EXIT FUNCTION
         ELSE
             jdis = ImageComparisonResult__uset_isSameHeight((this), 1)
         END IF
-        IF (jm_getWidth_0((l_bufferedImage)) <> jm_getWidth_0((l_bufferedImage2))) THEN
+        IF ((jm_getWidth_0((l_bufferedImage)) <> jm_getWidth_0((l_bufferedImage2))) _ANDALSO (jexc = 0)) THEN
             jdis = ImageComparisonResult__uset_isSameWidth((this), 0)
-            IF (l_imageWidth > jm_getWidth_0((l_bufferedImage2))) THEN
+            IF ((l_imageWidth > jm_getWidth_0((l_bufferedImage2))) _ANDALSO (jexc = 0)) THEN
                 l_imageWidth = jm_getWidth_0((l_bufferedImage2))
                 IF (jexc <> 0) THEN
                     ImageComparisonResult__init_6 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                ImageComparisonResult__init_6 = 0
+                EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ImageComparisonResult__init_6 = 0
+            EXIT FUNCTION
         ELSE
             jdis = ImageComparisonResult__uset_isSameWidth((this), 1)
         END IF
@@ -172,6 +184,10 @@ END FUNCTION
 FUNCTION ImageComparisonResult__m_getMatchingPercent_0&& (this AS _INTEGER64)
         IF (jf(ImageComparisonResult__uget_matchingPercent((this))) = jf(jd2f(jl2d((-1))))) THEN
             jdis = ImageComparisonResult__uset_matchingPercent((this), jd2f(jd((jf(jd2f(jl2d(ImageComparisonResult__uget_pixelsThatMatch((this))))) / jf(jd2f(jl2d((ji((ImageComparisonResult__uget_imageWidth((this)) * ImageComparisonResult__uget_imageHeight((this))))))))))))
+            IF (jexc <> 0) THEN
+                ImageComparisonResult__m_getMatchingPercent_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
         ImageComparisonResult__m_getMatchingPercent_0 = ImageComparisonResult__uget_matchingPercent((this))
         EXIT FUNCTION

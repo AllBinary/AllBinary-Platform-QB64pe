@@ -45,12 +45,15 @@ FUNCTION RightTrackballInputToGameKeyEventAction__initFields&& (this AS _INTEGER
 END FUNCTION
 FUNCTION RightTrackballInputToGameKeyEventAction__s_getInstance_0&&
     jdis = RightTrackballInputToGameKeyEventAction__clinit
-        IF (RightTrackballInputToGameKeyEventAction__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+        IF ((RightTrackballInputToGameKeyEventAction__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             jdis = RightTrackballInputToGameKeyEventAction__sset_instance(RightTrackballInputToGameKeyEventAction__new_0)
             IF (jexc <> 0) THEN
                 RightTrackballInputToGameKeyEventAction__s_getInstance_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            RightTrackballInputToGameKeyEventAction__s_getInstance_0 = 0
+            EXIT FUNCTION
         END IF
         RightTrackballInputToGameKeyEventAction__s_getInstance_0 = RightTrackballInputToGameKeyEventAction__sget_instance
         EXIT FUNCTION

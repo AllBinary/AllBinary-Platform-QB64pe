@@ -102,7 +102,7 @@ FUNCTION DirectoryDataModel__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64,
     DIM l_nextFile AS _INTEGER64
     DIM l_fileNode AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N70985 AS _INTEGER64
+    DIM jfirst_N70999 AS _INTEGER64
     l_document = p_document
         l_dirNode = jm_createElement_1__hS((l_document), jr_str("dir"))
         IF (jexc <> 0) THEN
@@ -118,12 +118,12 @@ FUNCTION DirectoryDataModel__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64,
         l_fileNode = 0
         
             l_index = 0
-            jfirst_N70985 = -1
+            jfirst_N70999 = -1
             DO
-                IF (NOT jfirst_N70985) THEN
+                IF (NOT jfirst_N70999) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N70985 = 0
+                jfirst_N70999 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -157,7 +157,7 @@ FUNCTION DirectoryDataModel__m_toXmlDoc_0&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION DirectoryDataModel__m_view_0&& (this AS _INTEGER64)
     DIM l_node AS _INTEGER64
-        l_node = jm_toXmlNode_1__hU((this), jm_getDoc_0(jm_getTransformDocumentInterface_0((this))))
+        l_node = jm_toXmlNode_1__hU__xDocument((this), jm_getDoc_0(jm_getTransformDocumentInterface_0((this))))
         IF (jexc <> 0) THEN
             DirectoryDataModel__m_view_0 = 0
             EXIT FUNCTION
@@ -167,7 +167,7 @@ FUNCTION DirectoryDataModel__m_view_0&& (this AS _INTEGER64)
             DirectoryDataModel__m_view_0 = 0
             EXIT FUNCTION
         END IF
-        DirectoryDataModel__m_view_0 = XmlDocumentHelper__s_toString_1__hU(jm_getDoc_0(jm_getTransformDocumentInterface_0((this))))
+        DirectoryDataModel__m_view_0 = XmlDocumentHelper__s_toString_1__hU__xDocument(jm_getDoc_0(jm_getTransformDocumentInterface_0((this))))
         EXIT FUNCTION
     DirectoryDataModel__m_view_0 = 0
     EXIT FUNCTION

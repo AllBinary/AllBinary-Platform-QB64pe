@@ -64,6 +64,9 @@ FUNCTION ViewCustomizersTag__m_doStartTag_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             ViewCustomizersTag__m_doStartTag_0 = StoreValidationTransformTag__m_doStartTag_0((this))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP

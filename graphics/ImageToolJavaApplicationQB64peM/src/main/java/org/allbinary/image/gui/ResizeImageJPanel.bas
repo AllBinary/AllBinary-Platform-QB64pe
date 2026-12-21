@@ -45,7 +45,7 @@ FUNCTION ResizeImageJPanel__init_1&& (this AS _INTEGER64, p_imageProcessorInput 
     DIM l_imageProcessorInput AS _INTEGER64
     DIM l_numberStringArray AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N72797 AS _INTEGER64
+    DIM jfirst_N72873 AS _INTEGER64
     DIM l_araster AS _INTEGER64
     l_imageProcessorInput = p_imageProcessorInput
         jdis = JPanel__init_0((this))
@@ -72,12 +72,12 @@ FUNCTION ResizeImageJPanel__init_1&& (this AS _INTEGER64, p_imageProcessorInput 
         END IF
         
             l_index = 1
-            jfirst_N72797 = -1
+            jfirst_N72873 = -1
             DO
-                IF (NOT jfirst_N72797) THEN
+                IF (NOT jfirst_N72873) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N72797 = 0
+                jfirst_N72873 = 0
                 IF (NOT (l_index < 100)) THEN
                     EXIT DO
                 END IF
@@ -412,7 +412,7 @@ FUNCTION ResizeImageJPanel_1__m_run_0&& (this AS _INTEGER64)
     DIM l_araster AS _INTEGER64
     DIM l_imagePersistanceUtil AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N74331 AS _INTEGER64
+    DIM jfirst_N74407 AS _INTEGER64
     DIM l_e AS _INTEGER64
                 l_logUtil = LogUtil__s_getInstance_0
                 IF (jexc <> 0) THEN
@@ -441,16 +441,20 @@ FUNCTION ResizeImageJPanel_1__m_run_0&& (this AS _INTEGER64)
                         EXIT DO
                     END IF
                     l_generatedBufferedImageArray = 0
-                    IF (jm_intValue_0((l_percentAsFloat)) <> (-1)) THEN
-                        l_generatedBufferedImageArray = jm_createBufferedImage2_3__hUOZ((l_imageUtil), jm_getBufferedImageArray_0((l_imageProcessorInput)), (l_percentAsFloat), 1)
+                    IF ((jm_intValue_0((l_percentAsFloat)) <> (-1)) _ANDALSO (jexc = 0)) THEN
+                        jdis = jasg(l_generatedBufferedImageArray, jm_createBufferedImage2_3__hUOZ__xBufferedImageA_Float_boolean((l_imageUtil), jm_getBufferedImageArray_0((l_imageProcessorInput)), (l_percentAsFloat), 1))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
-                    ELSEIF (jm_intValue_0((l_percent)) <> (-1)) THEN
-                        l_generatedBufferedImageArray = jm_createBufferedImageForResize_3__hUOZ((l_imageUtil), jm_getBufferedImageArray_0((l_imageProcessorInput)), (l_percent), 1)
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
+                    ELSEIF ((jm_intValue_0((l_percent)) <> (-1)) _ANDALSO (jexc = 0)) THEN
+                        jdis = jasg(l_generatedBufferedImageArray, jm_createBufferedImageForResize_3__hUOZ__xBufferedImageA_Integer_boolean((l_imageUtil), jm_getBufferedImageArray_0((l_imageProcessorInput)), (l_percent), 1))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     ELSE
                         l_width = Integer__s_valueOf_1__hO__xString(jm_getText_0(ResizeImageJPanel_1__uget_jTextField1((this))))
                         IF (jexc <> 0) THEN
@@ -460,7 +464,7 @@ FUNCTION ResizeImageJPanel_1__m_run_0&& (this AS _INTEGER64)
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
-                        l_generatedBufferedImageArray = jm_createBufferedImage3_4__hUOOZ((l_imageUtil), jm_getBufferedImageArray_0((l_imageProcessorInput)), (l_width), (l_height), 1)
+                        jdis = jasg(l_generatedBufferedImageArray, jm_createBufferedImage3_4__hUOOZ__xBufferedImageA_Integer_Integer_boolean((l_imageUtil), jm_getBufferedImageArray_0((l_imageProcessorInput)), (l_width), (l_height), 1))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
@@ -486,13 +490,13 @@ FUNCTION ResizeImageJPanel_1__m_run_0&& (this AS _INTEGER64)
                     END IF
                     
                         l_index = 0
-                        jfirst_N74331 = -1
+                        jfirst_N74407 = -1
                         DO
-                            IF (NOT jfirst_N74331) THEN
+                            IF (NOT jfirst_N74407) THEN
                                 l_index = ji((l_index + 1))
                             END IF
-                            jfirst_N74331 = 0
-                            IF (NOT (l_index < jr_alen((l_generatedBufferedImageArray)))) THEN
+                            jfirst_N74407 = 0
+                            IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_generatedBufferedImageArray))) _ORELSE (jexc <> 0))) THEN
                                 EXIT DO
                             END IF
                         jdis = jm_saveWithBatik_2__hUO((l_imagePersistanceUtil), FileWrapperUtil__s_wrapFile_1__hO(jr_aget((l_files), (l_index))), jr_aget((l_generatedBufferedImageArray), (l_index)))
@@ -560,7 +564,7 @@ FUNCTION ResizeImageJPanel_2__m_run_0&& (this AS _INTEGER64)
     DIM l_bufferedImageArray AS _INTEGER64
     DIM l_bufferedImage AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N74955 AS _INTEGER64
+    DIM jfirst_N75031 AS _INTEGER64
     DIM l_e AS _INTEGER64
                 l_logUtil = LogUtil__s_getInstance_0
                 IF (jexc <> 0) THEN
@@ -583,16 +587,16 @@ FUNCTION ResizeImageJPanel_2__m_run_0&& (this AS _INTEGER64)
                     l_bufferedImage = 0
                     
                         l_index = 0
-                        jfirst_N74955 = -1
+                        jfirst_N75031 = -1
                         DO
-                            IF (NOT jfirst_N74955) THEN
+                            IF (NOT jfirst_N75031) THEN
                                 l_index = ji((l_index + 1))
                             END IF
-                            jfirst_N74955 = 0
+                            jfirst_N75031 = 0
                             IF (NOT (l_index < l_size)) THEN
                                 EXIT DO
                             END IF
-                        l_bufferedImage = jr_aget((l_bufferedImageArray), 0)
+                        jdis = jasg(l_bufferedImage, jr_aget((l_bufferedImageArray), 0))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
@@ -665,7 +669,7 @@ FUNCTION ResizeImageJPanel_3__m_run_0&& (this AS _INTEGER64)
     DIM l_bufferedImageArray AS _INTEGER64
     DIM l_bufferedImage AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N75654 AS _INTEGER64
+    DIM jfirst_N75730 AS _INTEGER64
     DIM l_e AS _INTEGER64
                 l_logUtil = LogUtil__s_getInstance_0
                 IF (jexc <> 0) THEN
@@ -688,16 +692,16 @@ FUNCTION ResizeImageJPanel_3__m_run_0&& (this AS _INTEGER64)
                     l_bufferedImage = 0
                     
                         l_index = 0
-                        jfirst_N75654 = -1
+                        jfirst_N75730 = -1
                         DO
-                            IF (NOT jfirst_N75654) THEN
+                            IF (NOT jfirst_N75730) THEN
                                 l_index = ji((l_index + 1))
                             END IF
-                            jfirst_N75654 = 0
+                            jfirst_N75730 = 0
                             IF (NOT (l_index < l_size)) THEN
                                 EXIT DO
                             END IF
-                        l_bufferedImage = jr_aget((l_bufferedImageArray), 0)
+                        jdis = jasg(l_bufferedImage, jr_aget((l_bufferedImageArray), 0))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
@@ -770,7 +774,7 @@ FUNCTION ResizeImageJPanel_4__m_run_0&& (this AS _INTEGER64)
     DIM l_bufferedImageArray AS _INTEGER64
     DIM l_bufferedImage AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N76389 AS _INTEGER64
+    DIM jfirst_N76465 AS _INTEGER64
     DIM l_e AS _INTEGER64
                 l_logUtil = LogUtil__s_getInstance_0
                 IF (jexc <> 0) THEN
@@ -793,16 +797,16 @@ FUNCTION ResizeImageJPanel_4__m_run_0&& (this AS _INTEGER64)
                     l_bufferedImage = 0
                     
                         l_index = 0
-                        jfirst_N76389 = -1
+                        jfirst_N76465 = -1
                         DO
-                            IF (NOT jfirst_N76389) THEN
+                            IF (NOT jfirst_N76465) THEN
                                 l_index = ji((l_index + 1))
                             END IF
-                            jfirst_N76389 = 0
+                            jfirst_N76465 = 0
                             IF (NOT (l_index < l_size)) THEN
                                 EXIT DO
                             END IF
-                        l_bufferedImage = jr_aget((l_bufferedImageArray), 0)
+                        jdis = jasg(l_bufferedImage, jr_aget((l_bufferedImageArray), 0))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF

@@ -77,6 +77,10 @@ FUNCTION StoreThemeCategoriesView__m_toXmlNode_1__pO__xDocument&& (this AS _INTE
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_childArray))
+        IF (jexc <> 0) THEN
+            StoreThemeCategoriesView__m_toXmlNode_1__pO__xDocument = 0
+            EXIT FUNCTION
+        END IF
         
             l_i = 0
             jfirst_N69236 = -1

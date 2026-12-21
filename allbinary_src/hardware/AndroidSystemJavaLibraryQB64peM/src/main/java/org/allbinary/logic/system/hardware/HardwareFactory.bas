@@ -94,12 +94,22 @@ FUNCTION HardwareFactory__m_getInstance_1__pO__xGenericOperatingSystem&& (this A
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_compareTo_2__hSS(HardwareFactory__uget_tsUtil((this)), jm_getName_0((l_os)), jgetf_ANDROID((l_operatingSystems))) = 0) THEN
+            IF ((jm_compareTo_2__hSS(HardwareFactory__uget_tsUtil((this)), jm_getName_0((l_os)), jgetf_ANDROID((l_operatingSystems))) = 0) _ANDALSO (jexc = 0)) THEN
                 HardwareFactory__m_getInstance_1__pO__xGenericOperatingSystem = AndroidHardware__new_0
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
                 EXIT FUNCTION
-            ELSEIF (jm_compareTo_2__hSS(HardwareFactory__uget_tsUtil((this)), jm_getName_0((l_os)), jgetf_HARMONY((l_operatingSystems))) = 0) THEN
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
+            ELSEIF ((jm_compareTo_2__hSS(HardwareFactory__uget_tsUtil((this)), jm_getName_0((l_os)), jgetf_HARMONY((l_operatingSystems))) = 0) _ANDALSO (jexc = 0)) THEN
                 HardwareFactory__m_getInstance_1__pO__xGenericOperatingSystem = AndroidHardware__new_0
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             jdis = jthrow(Exception__new_1(jr_concat(jr_str("No Hardware Imp for: "), jm_getName_0((l_os)))))
             IF (jexc <> 0) THEN

@@ -66,14 +66,17 @@ FUNCTION TextItemNumberVisitor__m_visit_1__pO__xAny&& (this AS _INTEGER64, p_any
     DIM l_commonStrings AS _INTEGER64
     l_anyType = p_anyType
         l_value = l_anyType
-        IF (jm_length_0((l_value)) < 2) THEN
+        IF ((jm_length_0((l_value)) < 2) _ANDALSO (jexc = 0)) THEN
             l_stringValidationUtil = StringValidationUtil__s_getInstance_0
             IF (jexc <> 0) THEN
                 TextItemNumberVisitor__m_visit_1__pO__xAny = 0
                 EXIT FUNCTION
             END IF
-            IF (jm_isNumber_1__hS((l_stringValidationUtil), (l_value)) <> 0) THEN
+            IF ((jm_isNumber_1__hS((l_stringValidationUtil), (l_value)) <> 0) _ANDALSO (jexc = 0)) THEN
                 TextItemNumberVisitor__m_visit_1__pO__xAny = jgetf_TRUE(BooleanFactory__s_getInstance_0)
+                EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                TextItemNumberVisitor__m_visit_1__pO__xAny = 0
                 EXIT FUNCTION
             ELSE
                 DO
@@ -104,6 +107,9 @@ FUNCTION TextItemNumberVisitor__m_visit_1__pO__xAny&& (this AS _INTEGER64, p_any
                 TextItemNumberVisitor__m_visit_1__pO__xAny = jgetf_FALSE(BooleanFactory__s_getInstance_0)
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            TextItemNumberVisitor__m_visit_1__pO__xAny = 0
+            EXIT FUNCTION
         ELSE
             TextItemNumberVisitor__m_visit_1__pO__xAny = jgetf_FALSE(BooleanFactory__s_getInstance_0)
             EXIT FUNCTION

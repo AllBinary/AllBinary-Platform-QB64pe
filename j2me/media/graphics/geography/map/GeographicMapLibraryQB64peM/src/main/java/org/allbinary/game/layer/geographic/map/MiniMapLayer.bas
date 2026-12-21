@@ -98,7 +98,7 @@ FUNCTION MiniMapLayer__new_2&& (p_geographicMapInterface AS _INTEGER64, p_viewPo
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MiniMapLayer__m_init_0&& (this AS _INTEGER64)
-        jdis = jm_setPosition_3__hUUU(MiniMapLayer__uget_allBinaryTiledLayer((this)), MiniMapLayer__uget_x((this)), MiniMapLayer__uget_y((this)), MiniMapLayer__uget_z((this)))
+        jdis = jm_setPosition_3__hIII(MiniMapLayer__uget_allBinaryTiledLayer((this)), MiniMapLayer__uget_x((this)), MiniMapLayer__uget_y((this)), MiniMapLayer__uget_z((this)))
         IF (jexc <> 0) THEN
             MiniMapLayer__m_init_0 = 0
             EXIT FUNCTION
@@ -200,7 +200,7 @@ FUNCTION MiniMapLayer__m_onGeographicMapCellPositionEvent_1__pO__xGeographicMapC
             MiniMapLayer__m_onGeographicMapCellPositionEvent_1__pO__xGeographicMapCellPositionEvent = 0
             EXIT FUNCTION
         END IF
-        l_geographicMapCellPosition = jm_getInstance_1__hU(MiniMapLayer__uget_geographicMapCellPositionFactory((this)), jm_getGeographicMapCellPosition_0((l_geographicMapCellPositionEvent)))
+        l_geographicMapCellPosition = jm_getInstance_1__hU__xGeographicMapCellPosition(MiniMapLayer__uget_geographicMapCellPositionFactory((this)), jm_getGeographicMapCellPosition_0((l_geographicMapCellPositionEvent)))
         IF (jexc <> 0) THEN
             MiniMapLayer__m_onGeographicMapCellPositionEvent_1__pO__xGeographicMapCellPositionEvent = 0
             EXIT FUNCTION
@@ -289,7 +289,7 @@ FUNCTION MiniMapLayer__m_paintDots_1__pO__xGraphics&& (this AS _INTEGER64, p_gra
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_paintXY_3__hOUU(MiniMapLayer__uget_animationInterface((this)), (l_graphics), ji((jm_getX_0((l_point)) + MiniMapLayer__uget_x((this)))), ji((jm_getY_0((l_point)) + MiniMapLayer__uget_y((this)))))
+            jdis = jm_paintXY_3__hOII__xGraphics_int_int(MiniMapLayer__uget_animationInterface((this)), (l_graphics), ji((jm_getX_0((l_point)) + MiniMapLayer__uget_x((this)))), ji((jm_getY_0((l_point)) + MiniMapLayer__uget_y((this)))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

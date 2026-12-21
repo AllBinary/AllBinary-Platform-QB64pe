@@ -44,12 +44,15 @@ FUNCTION TitleBodyValidation__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = TitleBodyValidation__initFields((this))
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(TitleBodyValidation__uget_logUtil((this)), jgetf_START(TitleBodyValidation__uget_commonStrings((this))), (this), jgetf_CONSTRUCTOR(TitleBodyValidation__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
                 TitleBodyValidation__init_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            TitleBodyValidation__init_0 = 0
+            EXIT FUNCTION
         END IF
         l_stringUtil = StringUtil__s_getInstance_0
         IF (jexc <> 0) THEN
@@ -57,6 +60,10 @@ FUNCTION TitleBodyValidation__init_0&& (this AS _INTEGER64)
             EXIT FUNCTION
         END IF
         jdis = TitleBodyValidation__uset_body((this), jgetf_EMPTY_STRING((l_stringUtil)))
+        IF (jexc <> 0) THEN
+            TitleBodyValidation__init_0 = 0
+            EXIT FUNCTION
+        END IF
         jdis = TitleBodyValidation__uset_titleValidation((this), TitleNotRequiredValidation__new_0)
         IF (jexc <> 0) THEN
             TitleBodyValidation__init_0 = 0
@@ -92,12 +99,15 @@ FUNCTION TitleBodyValidation__init_1&& (this AS _INTEGER64, p_document AS _INTEG
         EXIT FUNCTION
     END IF
     jdis = TitleBodyValidation__initFields((this))
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(TitleBodyValidation__uget_logUtil((this)), jgetf_CONSTRUCTOR(TitleBodyValidation__uget_commonStrings((this))), (this), jr_str("Constructor(document)"))
             IF (jexc <> 0) THEN
                 TitleBodyValidation__init_1 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            TitleBodyValidation__init_1 = 0
+            EXIT FUNCTION
         END IF
         l_nodeList = jm_getElementsByTagName_1__hS((l_document), jgetf_NAME(BodyData__s_getInstance_0))
         IF (jexc <> 0) THEN
@@ -112,7 +122,7 @@ FUNCTION TitleBodyValidation__init_1&& (this AS _INTEGER64, p_document AS _INTEG
                     l_index = ji((l_index + 1))
                 END IF
                 jfirst_N71918 = 0
-                IF (NOT (l_index < jm_getLength_0((l_nodeList)))) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index < jm_getLength_0((l_nodeList))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_aBodyNode = jm_item_1__hI((l_nodeList), (l_index))
@@ -136,11 +146,13 @@ FUNCTION TitleBodyValidation__init_1&& (this AS _INTEGER64, p_document AS _INTEG
                 EXIT DO
             END IF
             IF (l_index > 1) THEN
-                IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_putF_3__hSOS(TitleBodyValidation__uget_logUtil((this)), jr_str("To Many Body Nodes"), (this), jgetf_CONSTRUCTOR(TitleBodyValidation__uget_commonStrings((this))))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
             END IF
             LOOP
@@ -172,12 +184,15 @@ FUNCTION TitleBodyValidation__init_b_1&& (this AS _INTEGER64, p_hashMap AS _INTE
         EXIT FUNCTION
     END IF
     jdis = TitleBodyValidation__initFields((this))
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(TitleBodyValidation__uget_logUtil((this)), jgetf_START(TitleBodyValidation__uget_commonStrings((this))), (this), jr_str("Constructor(hashmap)"))
             IF (jexc <> 0) THEN
                 TitleBodyValidation__init_b_1 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            TitleBodyValidation__init_b_1 = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_getFormData_1__hO__xHashMap((this), (l_hashMap))
         IF (jexc <> 0) THEN
@@ -207,7 +222,7 @@ FUNCTION TitleBodyValidation__m_getFormData_1__pO__xHashMap&& (this AS _INTEGER6
             TitleBodyValidation__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-        jdis = TitleBodyValidation__uset_titleValidation((this), TitleNotRequiredValidation__new_1((l_hashMap)))
+        jdis = TitleBodyValidation__uset_titleValidation((this), TitleNotRequiredValidation__new_b_1((l_hashMap)))
         IF (jexc <> 0) THEN
             TitleBodyValidation__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
@@ -220,23 +235,31 @@ FUNCTION TitleBodyValidation__m_isValid_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
         DO
             l_isValid = 1
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(TitleBodyValidation__uget_logUtil((this)), jr_str("TitleBodyValidation"), (this), jgetf_IS_VALID(TitleBodyValidation__uget_commonStrings((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (jnot(jm_isValidNotRequired_3__hSII(StringValidationUtil__s_getInstance_0, TitleBodyValidation__uget_body((this)), jgetf_MIN(BodyData__s_getInstance_0), AbSqlData__sget_MAXBLOB)) <> 0) THEN
+            IF ((jnot(jm_isValidNotRequired_3__hSII(StringValidationUtil__s_getInstance_0, TitleBodyValidation__uget_body((this)), jgetf_MIN(BodyData__s_getInstance_0), AbSqlData__sget_MAXBLOB)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_isValid = 0
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (jnot(jm_booleanValue_0(jm_isValid_0(TitleBodyValidation__uget_titleValidation((this))))) <> 0) THEN
+            IF ((jnot(jm_booleanValue_0(jm_isValid_0(TitleBodyValidation__uget_titleValidation((this))))) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_isValid = 0
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(TitleBodyValidation__uget_logUtil((this)), jr_concat(jr_str("TitleBodyValidation: "), jr_strOf((l_isValid))), (this), jgetf_IS_VALID(TitleBodyValidation__uget_commonStrings((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             TitleBodyValidation__m_isValid_0 = l_isValid
             EXIT FUNCTION
@@ -245,12 +268,15 @@ FUNCTION TitleBodyValidation__m_isValid_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(TitleBodyValidation__uget_logUtil((this)), jr_str("Failed to validate form"), (this), jgetf_IS_VALID(TitleBodyValidation__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     TitleBodyValidation__m_isValid_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                TitleBodyValidation__m_isValid_0 = 0
+                EXIT FUNCTION
             END IF
             TitleBodyValidation__m_isValid_0 = 0
             EXIT FUNCTION
@@ -288,18 +314,24 @@ FUNCTION TitleBodyValidation__m_validationInfo_0&& (this AS _INTEGER64)
                     EXIT DO
                 END IF
             TitleBodyValidation__m_validationInfo_0 = jm_toString_0((l_stringBuffer))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(TitleBodyValidation__uget_logUtil((this)), jr_str("Failed to generate validation error info"), (this), jr_str("validationInfo()"), (l_e))
                 IF (jexc <> 0) THEN
                     TitleBodyValidation__m_validationInfo_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                TitleBodyValidation__m_validationInfo_0 = 0
+                EXIT FUNCTION
             END IF
             TitleBodyValidation__m_validationInfo_0 = jr_str("Error Validating Form")
             EXIT FUNCTION
@@ -329,12 +361,15 @@ FUNCTION TitleBodyValidation__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64
     DIM l_document AS _INTEGER64
     DIM l_node AS _INTEGER64
     l_document = p_document
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(TitleBodyValidation__uget_logUtil((this)), jr_concat(jr_str("Title Body: "), TitleBodyValidation__uget_body((this))), (this), jr_str("toXmlNode(document)"))
             IF (jexc <> 0) THEN
                 TitleBodyValidation__m_toXmlNode_1__pO__xDocument = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            TitleBodyValidation__m_toXmlNode_1__pO__xDocument = 0
+            EXIT FUNCTION
         END IF
         l_node = ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), jgetf_NAME(BodyData__s_getInstance_0), TitleBodyValidation__uget_body((this)))
         IF (jexc <> 0) THEN

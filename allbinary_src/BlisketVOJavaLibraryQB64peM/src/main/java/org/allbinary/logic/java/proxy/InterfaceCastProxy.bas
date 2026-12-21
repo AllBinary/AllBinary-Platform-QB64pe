@@ -84,12 +84,15 @@ FUNCTION InterfaceCastProxy__m_invoke_3__pOOA__xAny_Method_AnyA&& (this AS _INTE
             InterfaceCastProxy__m_invoke_3__pOOA__xAny_Method_AnyA = 0
             EXIT FUNCTION
         END IF
-        IF (jnot(jm_isAccessible_0((l_realMethod))) <> 0) THEN
+        IF ((jnot(jm_isAccessible_0((l_realMethod))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setAccessible_1__hZ((l_realMethod), 1)
         IF (jexc <> 0) THEN
             InterfaceCastProxy__m_invoke_3__pOOA__xAny_Method_AnyA = 0
             EXIT FUNCTION
         END IF
+        ELSEIF (jexc <> 0) THEN
+            InterfaceCastProxy__m_invoke_3__pOOA__xAny_Method_AnyA = 0
+            EXIT FUNCTION
         END IF
         InterfaceCastProxy__m_invoke_3__pOOA__xAny_Method_AnyA = jm_invoke_2__hOA((l_proxyMethod), InterfaceCastProxy__uget_anyType((this)), (l_proxyArgs))
         EXIT FUNCTION

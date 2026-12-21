@@ -183,7 +183,7 @@ END FUNCTION
 FUNCTION GameMotionGestureListener__m_onPressedMotionGestureEvent_1__pO__xMotionGestureEvent&& (this AS _INTEGER64, p_ev AS _INTEGER64)
     DIM l_ev AS _INTEGER64
     l_ev = p_ev
-        jdis = jm_add_1__hU(GameMotionGestureListener__uget_touchGestureCollection((this)), jm_getMotionGesture_0((l_ev)))
+        jdis = jm_add_1__hU__xMotionGestureInput(GameMotionGestureListener__uget_touchGestureCollection((this)), jm_getMotionGesture_0((l_ev)))
         IF (jexc <> 0) THEN
             GameMotionGestureListener__m_onPressedMotionGestureEvent_1__pO__xMotionGestureEvent = 0
             EXIT FUNCTION
@@ -197,7 +197,7 @@ FUNCTION GameMotionGestureListener__m_released_1__pO__xMotionGestureEvent&& (thi
     DIM l_stringBuffer AS _INTEGER64
     l_ev = p_ev
         DO
-            jdis = jm_add_1__hU(GameMotionGestureListener__uget_touchGestureCollection((this)), jm_getMotionGesture_0((l_ev)))
+            jdis = jm_add_1__hU__xMotionGestureInput(GameMotionGestureListener__uget_touchGestureCollection((this)), jm_getMotionGesture_0((l_ev)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -224,7 +224,7 @@ FUNCTION GameMotionGestureListener__m_released_1__pO__xMotionGestureEvent&& (thi
                 GameMotionGestureListener__m_released_1__pO__xMotionGestureEvent = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_append_1__hS((l_stringBuffer), jm_toString_1__hU(StringUtil__s_getInstance_0, jm_getMotionGesture_0((l_ev))))
+            jdis = jm_append_1__hS((l_stringBuffer), jm_toString_1__hU__xMotionGestureInput(StringUtil__s_getInstance_0, jm_getMotionGesture_0((l_ev))))
             IF (jexc <> 0) THEN
                 GameMotionGestureListener__m_released_1__pO__xMotionGestureEvent = 0
                 EXIT FUNCTION
@@ -259,16 +259,20 @@ FUNCTION GameMotionGestureListener__m_onMotionGestureEvent_1__pO__xMotionGesture
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (l_motionGestureInput = jgetf_PRESSED(TouchMotionGestureFactory__s_getInstance_0)) THEN
+            IF ((l_motionGestureInput = jgetf_PRESSED(TouchMotionGestureFactory__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_onPressedMotionGestureEvent_1__hO__xMotionGestureEvent((this), (l_ev))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-            ELSEIF (l_motionGestureInput = jgetf_RELEASED(TouchMotionGestureFactory__s_getInstance_0)) THEN
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
+            ELSEIF ((l_motionGestureInput = jgetf_RELEASED(TouchMotionGestureFactory__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_released_1__hO__xMotionGestureEvent((this), (l_ev))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 jdis = jm_add_1__hO__xMotionGestureInput(GameMotionGestureListener__uget_motionGestureCollection((this)), (l_motionGestureInput))
                 IF (jexc <> 0) THEN
@@ -302,7 +306,7 @@ FUNCTION GameMotionGestureListener__m_onMotionGestureEvent_1__pO__xMotionGesture
                 GameMotionGestureListener__m_onMotionGestureEvent_1__pO__xMotionGestureEvent = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_append_1__hS((l_stringBuffer), jm_toString_1__hU(StringUtil__s_getInstance_0, jm_getMotionGesture_0((l_ev))))
+            jdis = jm_append_1__hS((l_stringBuffer), jm_toString_1__hU__xMotionGestureInput(StringUtil__s_getInstance_0, jm_getMotionGesture_0((l_ev))))
             IF (jexc <> 0) THEN
                 GameMotionGestureListener__m_onMotionGestureEvent_1__pO__xMotionGestureEvent = 0
                 EXIT FUNCTION

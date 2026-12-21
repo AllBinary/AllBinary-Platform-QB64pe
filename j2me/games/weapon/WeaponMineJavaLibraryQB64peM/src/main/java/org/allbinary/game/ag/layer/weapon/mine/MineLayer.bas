@@ -90,7 +90,7 @@ FUNCTION MineLayer__m_initXYZ_3__pIII&& (this AS _INTEGER64, p_x AS _INTEGER64, 
             MineLayer__m_initXYZ_3__pIII = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_add_1__hU(SecondaryPlayerQueueFactory__s_getInstance_0, DropWeaponSound__s_getInstance_0)
+        jdis = jm_add_1__hU__xSound(SecondaryPlayerQueueFactory__s_getInstance_0, DropWeaponSound__s_getInstance_0)
         IF (jexc <> 0) THEN
             MineLayer__m_initXYZ_3__pIII = 0
             EXIT FUNCTION
@@ -132,12 +132,15 @@ FUNCTION MineLayer__m_setDestroyed_1__pZ&& (this AS _INTEGER64, p_destroyed AS _
             MineLayer__m_setDestroyed_1__pZ = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isDestroyed_0((this)) <> 0) THEN
+        IF ((jm_isDestroyed_0((this)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_removeListener_1__hO(MineLayer__uget_viewPositionEventHandler((this)), (this))
             IF (jexc <> 0) THEN
                 MineLayer__m_setDestroyed_1__pZ = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            MineLayer__m_setDestroyed_1__pZ = 0
+            EXIT FUNCTION
         END IF
     MineLayer__m_setDestroyed_1__pZ = 0
     EXIT FUNCTION

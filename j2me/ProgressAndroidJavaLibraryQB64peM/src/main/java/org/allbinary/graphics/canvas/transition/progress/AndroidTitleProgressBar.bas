@@ -196,7 +196,7 @@ FUNCTION AndroidTitleProgressBar__m_addPortion_3__pISI&& (this AS _INTEGER64, p_
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            jdis = jm_put_4__hSOUU(AndroidTitleProgressBar__uget_logUtil((this)), jgetf_EXCEPTION(AndroidTitleProgressBar__uget_commonStrings((this))), (this), AndroidTitleProgressBar__uget_ADD_PORTION((this)), (l_e))
+            jdis = jm_put_4__hSOSU(AndroidTitleProgressBar__uget_logUtil((this)), jgetf_EXCEPTION(AndroidTitleProgressBar__uget_commonStrings((this))), (this), AndroidTitleProgressBar__uget_ADD_PORTION((this)), (l_e))
             IF (jexc <> 0) THEN
                 AndroidTitleProgressBar__m_addPortion_3__pISI = 0
                 EXIT FUNCTION
@@ -230,7 +230,7 @@ FUNCTION AndroidTitleProgressBar__m_addNormalPortion_2__pIS&& (this AS _INTEGER6
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            jdis = jm_put_4__hSOUU(AndroidTitleProgressBar__uget_logUtil((this)), jgetf_EXCEPTION(AndroidTitleProgressBar__uget_commonStrings((this))), (this), AndroidTitleProgressBar__uget_ADD_PORTION((this)), (l_e))
+            jdis = jm_put_4__hSOSU(AndroidTitleProgressBar__uget_logUtil((this)), jgetf_EXCEPTION(AndroidTitleProgressBar__uget_commonStrings((this))), (this), AndroidTitleProgressBar__uget_ADD_PORTION((this)), (l_e))
             IF (jexc <> 0) THEN
                 AndroidTitleProgressBar__m_addNormalPortion_2__pIS = 0
                 EXIT FUNCTION
@@ -430,7 +430,7 @@ FUNCTION AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable__m_r
                 EXIT FUNCTION
             END IF
             DO
-                l_value = ji((jd2f(jd((jf(jm_getValue_0(AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable__uget_androidTitleProgressBar((this)))) + jf(jd2f(jd((jf(jm_getMaxValue_0(AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable__uget_androidTitleProgressBar((this)))) / jf(jgetf_portion(AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable__uget_androidTitleProgressBar((this)))))))))))))
+                l_value = jr_d2i((jd2f(jd((jf(jm_getValue_0(AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable__uget_androidTitleProgressBar((this)))) + jf(jd2f(jd((jf(jm_getMaxValue_0(AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable__uget_androidTitleProgressBar((this)))) / jf(jd2f(jl2d(jgetf_portion(AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable__uget_androidTitleProgressBar((this)))))))))))))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF

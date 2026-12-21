@@ -91,7 +91,7 @@ END FUNCTION
 FUNCTION ImageMiniMapLayer__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-        jdis = jm_drawImage_4__hOUUI((l_graphics), ImageMiniMapLayer__uget_image((this)), ImageMiniMapLayer__uget_x((this)), ImageMiniMapLayer__uget_y((this)), ImageMiniMapLayer__uget_anchor((this)))
+        jdis = jm_drawImage_4__hOIII((l_graphics), ImageMiniMapLayer__uget_image((this)), ImageMiniMapLayer__uget_x((this)), ImageMiniMapLayer__uget_y((this)), ImageMiniMapLayer__uget_anchor((this)))
         IF (jexc <> 0) THEN
             ImageMiniMapLayer__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION

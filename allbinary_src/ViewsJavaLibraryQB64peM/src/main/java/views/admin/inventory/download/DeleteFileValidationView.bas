@@ -93,15 +93,17 @@ FUNCTION DeleteFileValidationView__m_isValid_0&& (this AS _INTEGER64)
     DIM l_vector AS _INTEGER64
     DIM l_e AS _INTEGER64
         DO
-            IF ((DeleteFileValidationView__uget_id((this)) = 0) _ORELSE (jnot(jm_isNumber_1__hU(StringValidationUtil__s_getInstance_0, DeleteFileValidationView__uget_id((this)))) <> 0)) THEN
+            IF (((DeleteFileValidationView__uget_id((this)) = 0) _ORELSE (jnot(jm_isNumber_1__hS(StringValidationUtil__s_getInstance_0, DeleteFileValidationView__uget_id((this)))) <> 0)) _ANDALSO (jexc = 0)) THEN
                 DeleteFileValidationView__m_isValid_0 = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_inventoryEntity = jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = DeleteFileValidationView__uset_itemInterface((this), jm_getItem_1__hU((l_inventoryEntity), DeleteFileValidationView__uget_id((this))))
+            jdis = DeleteFileValidationView__uset_itemInterface((this), jm_getItem_1__hS((l_inventoryEntity), DeleteFileValidationView__uget_id((this))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -113,13 +115,15 @@ FUNCTION DeleteFileValidationView__m_isValid_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_vector = jm_getForItem_2__hUS((l_downloadItemsEntity), DeleteFileValidationView__uget_id((this)), DeleteFileValidationView__uget_downloadItemId((this)))
+            l_vector = jm_getForItem_2__hSS((l_downloadItemsEntity), DeleteFileValidationView__uget_id((this)), DeleteFileValidationView__uget_downloadItemId((this)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_size_0((l_vector)) <> 1) THEN
+            IF ((jm_size_0((l_vector)) <> 1) _ANDALSO (jexc = 0)) THEN
                 DeleteFileValidationView__m_isValid_0 = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             DeleteFileValidationView__m_isValid_0 = 1
             EXIT FUNCTION
@@ -162,39 +166,50 @@ FUNCTION DeleteFileValidationView__m_validationInfo_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF ((DeleteFileValidationView__uget_id((this)) = 0) _ORELSE (jnot(jm_isNumber_1__hU(StringValidationUtil__s_getInstance_0, DeleteFileValidationView__uget_id((this)))) <> 0)) THEN
+            IF (((DeleteFileValidationView__uget_id((this)) = 0) _ORELSE (jnot(jm_isNumber_1__hS(StringValidationUtil__s_getInstance_0, DeleteFileValidationView__uget_id((this)))) <> 0)) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_str("Id is not valid.<br />"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (jm_getItem_1__hU(jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0), DeleteFileValidationView__uget_id((this))) = 0) THEN
+            IF ((jm_getItem_1__hS(jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0), DeleteFileValidationView__uget_id((this))) = 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_str("Item does not exist.<br />"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_downloadItemsEntity = jm_getDownloadItemsEntityInstance_0(DownloadItemsEntityFactory__s_getInstance_0)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_vector = jm_getForItem_2__hUS((l_downloadItemsEntity), DeleteFileValidationView__uget_id((this)), DeleteFileValidationView__uget_downloadItemId((this)))
+            l_vector = jm_getForItem_2__hSS((l_downloadItemsEntity), DeleteFileValidationView__uget_id((this)), DeleteFileValidationView__uget_downloadItemId((this)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_size_0((l_vector)) = 0) THEN
+            IF ((jm_size_0((l_vector)) = 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_str("DownloadItem does not exist.<br />"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (jm_size_0((l_vector)) > 1) THEN
+            IF ((jm_size_0((l_vector)) > 1) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_str("To Many DownloadItems exist.<br />"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             DeleteFileValidationView__m_validationInfo_0 = jm_toString_0((l_stringBuffer))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP

@@ -180,6 +180,9 @@ FUNCTION AbDatabaseManagement__m_getHostName_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             AbDatabaseManagement__m_getHostName_0 = jm_getHostName_0((l_addr))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -340,6 +343,9 @@ FUNCTION AbDatabaseManagement__m_addDb_1__pS&& (this AS _INTEGER64, p_db AS _INT
     l_db = p_db
         DO
             l_sqlStatement = jr_concat(jgetf_CREATE_DATABASE(AbDatabaseManagement__uget_sqlStrings((this))), (l_db))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             jdis = jm_append_1__hS(AbDatabaseManagement__uget_sqlCommandLog((this)), (l_sqlStatement))
             IF (jexc <> 0) THEN
                 EXIT DO

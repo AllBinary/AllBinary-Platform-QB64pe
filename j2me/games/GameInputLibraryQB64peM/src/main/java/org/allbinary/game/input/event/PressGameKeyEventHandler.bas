@@ -81,12 +81,15 @@ END FUNCTION
 FUNCTION PressGameKeyEventHandler__m_addListener_1__pO__xPlayerGameInput&& (this AS _INTEGER64, p_playerGameInput AS _INTEGER64)
     DIM l_playerGameInput AS _INTEGER64
     l_playerGameInput = p_playerGameInput
-        IF (jnot(jm_contains_1__hO__xPlayerGameInput(PressGameKeyEventHandler__uget_list((this)), (l_playerGameInput))) <> 0) THEN
+        IF ((jnot(jm_contains_1__hO__xPlayerGameInput(PressGameKeyEventHandler__uget_list((this)), (l_playerGameInput))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_add_1__hO__xPlayerGameInput(PressGameKeyEventHandler__uget_list((this)), (l_playerGameInput))
             IF (jexc <> 0) THEN
                 PressGameKeyEventHandler__m_addListener_1__pO__xPlayerGameInput = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            PressGameKeyEventHandler__m_addListener_1__pO__xPlayerGameInput = 0
+            EXIT FUNCTION
         END IF
     PressGameKeyEventHandler__m_addListener_1__pO__xPlayerGameInput = 0
     EXIT FUNCTION
@@ -133,7 +136,7 @@ FUNCTION PressGameKeyEventHandler__m_fireEvent_1__pO__xAllBinaryEventObject&& (t
             jfirst_N68945 = -1
             DO
                 jfirst_N68945 = 0
-                IF (NOT (jr_predec(l_index) >= 0)) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (jr_predec(l_index) >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             DO

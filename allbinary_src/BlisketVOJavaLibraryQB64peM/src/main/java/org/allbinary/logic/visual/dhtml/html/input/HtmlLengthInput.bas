@@ -81,7 +81,7 @@ FUNCTION HtmlLengthInput__m_setMaxLength_1__pO__xInteger&& (this AS _INTEGER64, 
             HtmlLengthInput__m_setMaxLength_1__pO__xInteger = 0
             EXIT FUNCTION
         END IF
-        jdis = HtmlLengthInput__u_addAttribute_2__hSI((this), HtmlLengthInput__uget_MAXLENGTH((this)), HtmlLengthInput__uget_length((this)))
+        jdis = HtmlLengthInput__u_addAttribute_2__hSS((this), HtmlLengthInput__uget_MAXLENGTH((this)), HtmlLengthInput__uget_length((this)))
         IF (jexc <> 0) THEN
             HtmlLengthInput__m_setMaxLength_1__pO__xInteger = 0
             EXIT FUNCTION
@@ -97,7 +97,7 @@ FUNCTION HtmlLengthInput__m_setSize_1__pO__xInteger&& (this AS _INTEGER64, p_siz
             HtmlLengthInput__m_setSize_1__pO__xInteger = 0
             EXIT FUNCTION
         END IF
-        jdis = HtmlLengthInput__u_addAttribute_2__hSO((this), HtmlLengthInput__uget_MAXLENGTH((this)), HtmlLengthInput__uget_size((this)))
+        jdis = HtmlLengthInput__u_addAttribute_2__hSS((this), HtmlLengthInput__uget_MAXLENGTH((this)), HtmlLengthInput__uget_size((this)))
         IF (jexc <> 0) THEN
             HtmlLengthInput__m_setSize_1__pO__xInteger = 0
             EXIT FUNCTION

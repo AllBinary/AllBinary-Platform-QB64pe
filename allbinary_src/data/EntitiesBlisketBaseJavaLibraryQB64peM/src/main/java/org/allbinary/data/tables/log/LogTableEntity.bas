@@ -87,7 +87,7 @@ FUNCTION LogTableEntity__m_createTableStatement_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LogTableEntity__m_createTable_0&& (this AS _INTEGER64)
-        LogTableEntity__m_createTable_0 = AbSqlBean__m_createTable_1__hO((this), jm_createTableStatement_0((this)))
+        LogTableEntity__m_createTable_0 = AbSqlBean__m_createTable_1__hS((this), jm_createTableStatement_0((this)))
         EXIT FUNCTION
     LogTableEntity__m_createTable_0 = 0
     EXIT FUNCTION

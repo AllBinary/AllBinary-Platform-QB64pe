@@ -230,7 +230,7 @@ FUNCTION InputAutomationModuleConfiguration__m_init_1__pO__xAbeClientInformation
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_setInputAutomationModuleInterface_1__hO__xInputAutomationModuleFactoryInterface((this), jm_getInstance_2__hOO(jm_getInstance_0(AbeFactory__s_getInstance_0), (l_abeClientInformation), InputAutomationModuleConfiguration__u_getClassName_0((this))))
+            jdis = jm_setInputAutomationModuleInterface_1__hO__xInputAutomationModuleFactoryInterface((this), jm_getInstance_2__hOS__xAbeClientInformationInterface_String(jm_getInstance_0(AbeFactory__s_getInstance_0), (l_abeClientInformation), InputAutomationModuleConfiguration__u_getClassName_0((this))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -267,7 +267,7 @@ FUNCTION InputAutomationModuleConfiguration__m_toDomNode_1__pO__xDocument&& (thi
             InputAutomationModuleConfiguration__m_toDomNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        l_classNameNode = ModDomHelper__s_createTextNode_3__hOSO((l_document), DynamicObjectData__sget_NAME, jm_getClassName_0((this)))
+        l_classNameNode = ModDomHelper__s_createTextNode_3__hOSS__xDocument_String_String((l_document), DynamicObjectData__sget_NAME, jm_getClassName_0((this)))
         IF (jexc <> 0) THEN
             InputAutomationModuleConfiguration__m_toDomNode_1__pO__xDocument = 0
             EXIT FUNCTION

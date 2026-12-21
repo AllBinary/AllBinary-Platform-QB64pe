@@ -95,12 +95,15 @@ FUNCTION CaptionAnimationHelper__m_isShowing_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CaptionAnimationHelper__m_tick_0&& (this AS _INTEGER64)
-        IF (jm_isTime_1__hL(CaptionAnimationHelper__uget_timeHelper((this)), jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_isTime_1__hL(CaptionAnimationHelper__uget_timeHelper((this)), jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = CaptionAnimationHelper__uset_animation((this), jm_getInstance_1__hI(NullAnimationFactory__s_getFactoryInstance_0, 0))
             IF (jexc <> 0) THEN
                 CaptionAnimationHelper__m_tick_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            CaptionAnimationHelper__m_tick_0 = 0
+            EXIT FUNCTION
         END IF
     CaptionAnimationHelper__m_tick_0 = 0
     EXIT FUNCTION

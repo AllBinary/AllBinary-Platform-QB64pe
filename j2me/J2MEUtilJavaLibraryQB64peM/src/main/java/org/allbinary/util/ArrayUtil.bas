@@ -273,6 +273,10 @@ FUNCTION ArrayUtil__m_reverse_1__pA__xintA&& (this AS _INTEGER64, p_intArray AS 
     DIM jfirst_N70021 AS _INTEGER64
     l_intArray = p_intArray
         l_length = ji((jr_alen((l_intArray)) - 1))
+        IF (jexc <> 0) THEN
+            ArrayUtil__m_reverse_1__pA__xintA = 0
+            EXIT FUNCTION
+        END IF
         l_temp = 0
         l_size = jidiv((l_length), 2)
         
@@ -395,6 +399,10 @@ FUNCTION ArrayUtil__m_toStringFromTwoDimensionaArray_1__pA__xintAA&& (this AS _I
             EXIT FUNCTION
         END IF
         l_endIndex = jr_alen((l_twoDimensionalIntArray))
+        IF (jexc <> 0) THEN
+            ArrayUtil__m_toStringFromTwoDimensionaArray_1__pA__xintAA = 0
+            EXIT FUNCTION
+        END IF
         l_endIndex2 = jr_alen(jr_aget((l_twoDimensionalIntArray), 0))
         IF (jexc <> 0) THEN
             ArrayUtil__m_toStringFromTwoDimensionaArray_1__pA__xintAA = 0
@@ -426,7 +434,7 @@ FUNCTION ArrayUtil__m_toStringFromTwoDimensionaArray_1__pA__xintAA&& (this AS _I
                     IF (NOT (l_index2 < l_endIndex2)) THEN
                         EXIT DO
                     END IF
-                jdis = jm_appendint_1__hU((l_stringBuffer), ji(jr_aget(jr_aget((l_twoDimensionalIntArray), (l_index)), (l_index2))))
+                jdis = jm_appendint_1__hI((l_stringBuffer), jr_aget(jr_aget((l_twoDimensionalIntArray), (l_index)), (l_index2)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -481,7 +489,7 @@ FUNCTION ArrayUtil__m_toStringFromObjectArray_1__pA__xAnyA&& (this AS _INTEGER64
                     l_index = ji((l_index + 1))
                 END IF
                 jfirst_N71693 = 0
-                IF (NOT (l_index < jr_alen((l_objectArray)))) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_objectArray))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jm_append_1__hS((l_stringBuffer), jm_toString_1__hO(StringUtil__s_getInstance_0, jr_aget((l_objectArray), (l_index))))
@@ -527,7 +535,7 @@ FUNCTION ArrayUtil__m_toStringFromByteArray_1__pA__xbyteA&& (this AS _INTEGER64,
                     l_index = ji((l_index + 1))
                 END IF
                 jfirst_N72073 = 0
-                IF (NOT (l_index < jr_alen((l_byteArray)))) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_byteArray))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jm_appendbyte_1__hI((l_stringBuffer), jr_aget((l_byteArray), (l_index)))

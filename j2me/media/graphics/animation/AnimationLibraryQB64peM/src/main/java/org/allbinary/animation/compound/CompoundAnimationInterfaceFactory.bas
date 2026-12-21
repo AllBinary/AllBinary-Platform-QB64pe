@@ -67,6 +67,10 @@ FUNCTION CompoundAnimationInterfaceFactory__m_getInstance_1__pI&& (this AS _INTE
     DIM jfirst_N67160 AS _INTEGER64
     l_instanceId = p_instanceId
         l_size = jr_alen(CompoundAnimationInterfaceFactory__uget_basicAnimationInterfaceFactoryInterfaceArrayP((this)))
+        IF (jexc <> 0) THEN
+            CompoundAnimationInterfaceFactory__m_getInstance_1__pI = 0
+            EXIT FUNCTION
+        END IF
         l_animationInterfaceArray = jm_createArray_1__hI((this), (l_size))
         IF (jexc <> 0) THEN
             CompoundAnimationInterfaceFactory__m_getInstance_1__pI = 0
@@ -126,6 +130,10 @@ FUNCTION CompoundAnimationInterfaceFactory__m_setInitialScale_1__pO__xScalePrope
     DIM jfirst_N67688 AS _INTEGER64
     l_scaleProperties = p_scaleProperties
         l_size = jr_alen(CompoundAnimationInterfaceFactory__uget_basicAnimationInterfaceFactoryInterfaceArrayP((this)))
+        IF (jexc <> 0) THEN
+            CompoundAnimationInterfaceFactory__m_setInitialScale_1__pO__xScaleProperties = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = 0
             jfirst_N67688 = -1

@@ -37,7 +37,7 @@ FUNCTION StoreFrontUsersStatistics__init_1&& (this AS _INTEGER64, p_storeFrontIn
     DIM l_userVector AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N70131 AS _INTEGER64
+    DIM jfirst_N70145 AS _INTEGER64
     DIM l_userInterface AS _INTEGER64
     DIM l_nextUserRole AS _INTEGER64
     DIM l_currentNumberOfUsersForRole AS _INTEGER64
@@ -75,12 +75,12 @@ FUNCTION StoreFrontUsersStatistics__init_1&& (this AS _INTEGER64, p_storeFrontIn
         END IF
         
             l_index = 0
-            jfirst_N70131 = -1
+            jfirst_N70145 = -1
             DO
-                IF (NOT jfirst_N70131) THEN
+                IF (NOT jfirst_N70145) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N70131 = 0
+                jfirst_N70145 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -168,7 +168,7 @@ FUNCTION StoreFrontUsersStatistics__m_toHashMap_0&& (this AS _INTEGER64)
     DIM l_userRoleArray AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N71151 AS _INTEGER64
+    DIM jfirst_N71165 AS _INTEGER64
     DIM l_totalForRole AS _INTEGER64
         l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0)
         IF (jexc <> 0) THEN
@@ -192,14 +192,18 @@ FUNCTION StoreFrontUsersStatistics__m_toHashMap_0&& (this AS _INTEGER64)
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_userRoleArray))
+        IF (jexc <> 0) THEN
+            StoreFrontUsersStatistics__m_toHashMap_0 = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = 0
-            jfirst_N71151 = -1
+            jfirst_N71165 = -1
             DO
-                IF (NOT jfirst_N71151) THEN
+                IF (NOT jfirst_N71165) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N71151 = 0
+                jfirst_N71165 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF

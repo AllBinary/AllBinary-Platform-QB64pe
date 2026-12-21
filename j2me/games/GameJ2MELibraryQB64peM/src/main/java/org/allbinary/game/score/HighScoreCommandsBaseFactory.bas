@@ -74,12 +74,14 @@ FUNCTION HighScoreCommandsBaseFactory__m_isHighScoreCommand_1__pO__xCommand&& (t
                     l_index = ji((l_index - 1))
                 END IF
                 jfirst_N69178 = 0
-                IF (NOT (l_index >= 0)) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
-            IF (l_command = jr_aget(HighScoreCommandsBaseFactory__uget_HIGH_SCORE_COMMANDS((this)), (l_index))) THEN
+            IF ((l_command = jr_aget(HighScoreCommandsBaseFactory__uget_HIGH_SCORE_COMMANDS((this)), (l_index))) _ANDALSO (jexc = 0)) THEN
                 HighScoreCommandsBaseFactory__m_isHighScoreCommand_1__pO__xCommand = 1
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
@@ -104,12 +106,14 @@ FUNCTION HighScoreCommandsBaseFactory__m_getIndex_1__pO__xCommand&& (this AS _IN
                     l_index = ji((l_index - 1))
                 END IF
                 jfirst_N69381 = 0
-                IF (NOT (l_index >= 0)) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
-            IF (l_command = jr_aget(HighScoreCommandsBaseFactory__uget_HIGH_SCORE_COMMANDS((this)), (l_index))) THEN
+            IF ((l_command = jr_aget(HighScoreCommandsBaseFactory__uget_HIGH_SCORE_COMMANDS((this)), (l_index))) _ANDALSO (jexc = 0)) THEN
                 HighScoreCommandsBaseFactory__m_getIndex_1__pO__xCommand = l_index
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN

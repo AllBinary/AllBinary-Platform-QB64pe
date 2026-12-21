@@ -277,7 +277,7 @@ FUNCTION FileLog__s_createLogFileBackup_0&&
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            DO WHILE (jm_isFile_0(FileLog__sget_logFileBak) <> 0)
+            DO WHILE ((jm_isFile_0(FileLog__sget_logFileBak) <> 0) _ANDALSO (jexc = 0))
                 jdis = FileLog__sset_backupIndex(ji((FileLog__sget_backupIndex + 1)))
                 jdis = jm_delete_2__hII((l_stringMaker), 0, jm_length_0((l_stringMaker)))
                 IF (jexc <> 0) THEN
@@ -303,8 +303,8 @@ FUNCTION FileLog__s_createLogFileBackup_0&&
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            DO WHILE (jm_ready_0((l_tmpIn)) <> 0)
-                l_line = jm_readLine_0((l_tmpIn))
+            DO WHILE ((jm_ready_0((l_tmpIn)) <> 0) _ANDALSO (jexc = 0))
+                jdis = jasg(l_line, jm_readLine_0((l_tmpIn)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -391,9 +391,14 @@ FUNCTION FileLog__s_put_4__pSOSO&& (p_specialMessage AS _INTEGER64, p_anyType AS
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (FileLog__s_createLogFile_0 = 0) THEN
+                IF ((FileLog__s_createLogFile_0 = 0) _ANDALSO (jexc = 0)) THEN
                     FileLog__s_put_4__pSOSO = jr_newString1(jr_str("Log File Creation Error"))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
                     EXIT FUNCTION
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
             END IF
             l_length = jm_length_0(FileLog__sget_logFile)
@@ -401,9 +406,14 @@ FUNCTION FileLog__s_put_4__pSOSO&& (p_specialMessage AS _INTEGER64, p_anyType AS
                 EXIT DO
             END IF
             IF (l_length > FileLog__sget_logLength) THEN
-                IF ((jnot((FileLog__s_createLogFileBackup_0)) <> 0) _ORELSE (FileLog__s_createLogFile_0 = 0)) THEN
+                IF (((jnot((FileLog__s_createLogFileBackup_0)) <> 0) _ORELSE (FileLog__s_createLogFile_0 = 0)) _ANDALSO (jexc = 0)) THEN
                     FileLog__s_put_4__pSOSO = jr_newString1(jr_str("Couldn't Create a Backup file"))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
                     EXIT FUNCTION
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
             END IF
             l_className = jr_newString1(jgetf_NULL_STRING(FileLog__uget_stringUtil(0)))
@@ -411,22 +421,24 @@ FUNCTION FileLog__s_put_4__pSOSO&& (p_specialMessage AS _INTEGER64, p_anyType AS
                 EXIT DO
             END IF
             IF (l_functionName = 0) THEN
-                l_functionName = jr_newString1(jgetf_NULL_STRING(FileLog__sget_stringUtil))
+                jdis = jasg(l_functionName, jr_newString1(jgetf_NULL_STRING(FileLog__sget_stringUtil)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             END IF
             IF (l_specialMessage = 0) THEN
-                l_specialMessage = jr_newString1(jgetf_NULL_STRING(FileLog__sget_stringUtil))
+                jdis = jasg(l_specialMessage, jr_newString1(jgetf_NULL_STRING(FileLog__sget_stringUtil)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             END IF
-            IF (jr_classNameOf((l_anyType)) <> 0) THEN
-                l_className = jr_newString1(jr_classNameOf((l_anyType)))
+            IF ((jr_classNameOf((l_anyType)) <> 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jasg(l_className, jr_newString1(jr_classNameOf((l_anyType))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_message = jm_get_4__hSSSO__xString_String_String_Throwable(LogFormatUtil__s_getInstance_0, (l_className), (l_functionName), (l_specialMessage), (l_exception))
             IF (jexc <> 0) THEN
@@ -445,6 +457,9 @@ FUNCTION FileLog__s_put_4__pSOSO&& (p_specialMessage AS _INTEGER64, p_anyType AS
                 EXIT DO
             END IF
             FileLog__s_put_4__pSOSO = jr_newString1(jr_concat(FileLog__sget_ORG_ALLBINARY, (l_message)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -493,9 +508,14 @@ FUNCTION FileLog__s_put_4__pSSSO&& (p_specialMessage AS _INTEGER64, p_className 
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (FileLog__s_createLogFile_0 = 0) THEN
+                IF ((FileLog__s_createLogFile_0 = 0) _ANDALSO (jexc = 0)) THEN
                     FileLog__s_put_4__pSSSO = jr_newString1(jr_str("Log File Creation Error"))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
                     EXIT FUNCTION
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
             END IF
             l_length = jm_length_0(FileLog__sget_logFile)
@@ -503,19 +523,24 @@ FUNCTION FileLog__s_put_4__pSSSO&& (p_specialMessage AS _INTEGER64, p_className 
                 EXIT DO
             END IF
             IF (l_length > FileLog__sget_logLength) THEN
-                IF ((jnot((FileLog__s_createLogFileBackup_0)) <> 0) _ORELSE (FileLog__s_createLogFile_0 = 0)) THEN
+                IF (((jnot((FileLog__s_createLogFileBackup_0)) <> 0) _ORELSE (FileLog__s_createLogFile_0 = 0)) _ANDALSO (jexc = 0)) THEN
                     FileLog__s_put_4__pSSSO = jr_newString1(jr_str("Couldn't Create a Backup file"))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
                     EXIT FUNCTION
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
             END IF
             IF (l_functionName = 0) THEN
-                l_functionName = jr_newString1(jgetf_NULL_STRING(FileLog__sget_stringUtil))
+                jdis = jasg(l_functionName, jr_newString1(jgetf_NULL_STRING(FileLog__sget_stringUtil)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             END IF
             IF (l_specialMessage = 0) THEN
-                l_specialMessage = jr_newString1(jgetf_NULL_STRING(FileLog__sget_stringUtil))
+                jdis = jasg(l_specialMessage, jr_newString1(jgetf_NULL_STRING(FileLog__sget_stringUtil)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -537,6 +562,9 @@ FUNCTION FileLog__s_put_4__pSSSO&& (p_specialMessage AS _INTEGER64, p_className 
                 EXIT DO
             END IF
             FileLog__s_put_4__pSSSO = jr_newString1(jr_concat(FileLog__sget_ORG_ALLBINARY, (l_message)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP

@@ -65,12 +65,15 @@ FUNCTION TimedVectorAnimation__new_3&& (p_currentPoints AS _INTEGER64, p_basicCo
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TimedVectorAnimation__m_nextFrame_0&& (this AS _INTEGER64)
-        IF (jm_isTime_1__hL(TimedVectorAnimation__uget_timeElapsedHelper((this)), jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_isTime_1__hL(TimedVectorAnimation__uget_timeElapsedHelper((this)), jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = VectorAnimation__m_nextFrame_0((this))
             IF (jexc <> 0) THEN
                 TimedVectorAnimation__m_nextFrame_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            TimedVectorAnimation__m_nextFrame_0 = 0
+            EXIT FUNCTION
         END IF
     TimedVectorAnimation__m_nextFrame_0 = 0
     EXIT FUNCTION

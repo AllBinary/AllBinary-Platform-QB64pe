@@ -60,7 +60,7 @@ FUNCTION ImageArrayBaseRotationAnimation__init_3&& (this AS _INTEGER64, p_origin
         END IF
         jdis = ImageArrayBaseRotationAnimation__initFields((this))
         jdis = ImageArrayBaseRotationAnimation__uset_originalImageArray((this), (l_originalImageArray))
-        jdis = jm_setImageArray_1__hU((this), jm_getImageArray_1__hA__xImageA(ImageArrayBaseRotationAnimation__uget_imageModifierUtil((this)), (l_originalImageArray)))
+        jdis = jm_setImageArray_1__hU__xImageA((this), jm_getImageArray_1__hA__xImageA(ImageArrayBaseRotationAnimation__uget_imageModifierUtil((this)), (l_originalImageArray)))
         IF (jexc <> 0) THEN
             ImageArrayBaseRotationAnimation__init_3 = 0
             EXIT FUNCTION
@@ -111,7 +111,7 @@ FUNCTION ImageArrayBaseRotationAnimation__m_setAlpha_1__pI&& (this AS _INTEGER64
                 ImageArrayBaseRotationAnimation__m_setAlpha_1__pI = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_setAlpha_4__hOOIU(ImageArrayBaseRotationAnimation__uget_imageModifierUtil((this)), jr_aget(ImageArrayBaseRotationAnimation__uget_originalImageArray((this)), (l_index)), jr_aget(ImageArrayBaseRotationAnimation__uget_imageArray((this)), (l_index)), (l_index), ImageArrayBaseRotationAnimation__uget_alphaP((this)))
+            jdis = jm_setAlpha_4__hOOII(ImageArrayBaseRotationAnimation__uget_imageModifierUtil((this)), jr_aget(ImageArrayBaseRotationAnimation__uget_originalImageArray((this)), (l_index)), jr_aget(ImageArrayBaseRotationAnimation__uget_imageArray((this)), (l_index)), (l_index), ImageArrayBaseRotationAnimation__uget_alphaP((this)))
             IF (jexc <> 0) THEN
                 ImageArrayBaseRotationAnimation__m_setAlpha_1__pI = 0
                 EXIT FUNCTION
@@ -132,7 +132,7 @@ FUNCTION ImageArrayBaseRotationAnimation__m_nextRotation_0&& (this AS _INTEGER64
             ImageArrayBaseRotationAnimation__m_nextRotation_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setAlpha_4__hOOIU(ImageArrayBaseRotationAnimation__uget_imageModifierUtil((this)), jr_aget(ImageArrayBaseRotationAnimation__uget_originalImageArray((this)), (l_index)), jr_aget(ImageArrayBaseRotationAnimation__uget_imageArray((this)), (l_index)), (l_index), ImageArrayBaseRotationAnimation__uget_alphaP((this)))
+        jdis = jm_setAlpha_4__hOOII(ImageArrayBaseRotationAnimation__uget_imageModifierUtil((this)), jr_aget(ImageArrayBaseRotationAnimation__uget_originalImageArray((this)), (l_index)), jr_aget(ImageArrayBaseRotationAnimation__uget_imageArray((this)), (l_index)), (l_index), ImageArrayBaseRotationAnimation__uget_alphaP((this)))
         IF (jexc <> 0) THEN
             ImageArrayBaseRotationAnimation__m_nextRotation_0 = 0
             EXIT FUNCTION
@@ -157,7 +157,7 @@ FUNCTION ImageArrayBaseRotationAnimation__m_previousRotation_0&& (this AS _INTEG
             ImageArrayBaseRotationAnimation__m_previousRotation_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setAlpha_4__hOOIU(ImageArrayBaseRotationAnimation__uget_imageModifierUtil((this)), jr_aget(ImageArrayBaseRotationAnimation__uget_originalImageArray((this)), (l_index)), jr_aget(ImageArrayBaseRotationAnimation__uget_imageArray((this)), (l_index)), (l_index), ImageArrayBaseRotationAnimation__uget_alphaP((this)))
+        jdis = jm_setAlpha_4__hOOII(ImageArrayBaseRotationAnimation__uget_imageModifierUtil((this)), jr_aget(ImageArrayBaseRotationAnimation__uget_originalImageArray((this)), (l_index)), jr_aget(ImageArrayBaseRotationAnimation__uget_imageArray((this)), (l_index)), (l_index), ImageArrayBaseRotationAnimation__uget_alphaP((this)))
         IF (jexc <> 0) THEN
             ImageArrayBaseRotationAnimation__m_previousRotation_0 = 0
             EXIT FUNCTION
@@ -184,7 +184,7 @@ FUNCTION ImageArrayBaseRotationAnimation__m_setFrame_1__pI&& (this AS _INTEGER64
             ImageArrayBaseRotationAnimation__m_setFrame_1__pI = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setAlpha_4__hOOIU(ImageArrayBaseRotationAnimation__uget_imageModifierUtil((this)), jr_aget(ImageArrayBaseRotationAnimation__uget_originalImageArray((this)), (l_index)), jr_aget(ImageArrayBaseRotationAnimation__uget_imageArray((this)), (l_index)), (l_index), ImageArrayBaseRotationAnimation__uget_alphaP((this)))
+        jdis = jm_setAlpha_4__hOOII(ImageArrayBaseRotationAnimation__uget_imageModifierUtil((this)), jr_aget(ImageArrayBaseRotationAnimation__uget_originalImageArray((this)), (l_index)), jr_aget(ImageArrayBaseRotationAnimation__uget_imageArray((this)), (l_index)), (l_index), ImageArrayBaseRotationAnimation__uget_alphaP((this)))
         IF (jexc <> 0) THEN
             ImageArrayBaseRotationAnimation__m_setFrame_1__pI = 0
             EXIT FUNCTION
@@ -214,6 +214,10 @@ FUNCTION ImageArrayBaseRotationAnimation__m_setImageArray_1__pA__xImageA&& (this
     l_imageArray = p_imageArray
         jdis = ImageArrayBaseRotationAnimation__uset_imageArray((this), (l_imageArray))
         jdis = ImageArrayBaseRotationAnimation__uset_totalFrames((this), jr_alen((l_imageArray)))
+        IF (jexc <> 0) THEN
+            ImageArrayBaseRotationAnimation__m_setImageArray_1__pA__xImageA = 0
+            EXIT FUNCTION
+        END IF
         jdis = ImageArrayBaseRotationAnimation__uset_circularIndexUtil((this), CircularIndexUtil__s_createInstance_1__hI(ImageArrayBaseRotationAnimation__uget_totalFrames((this))))
         IF (jexc <> 0) THEN
             ImageArrayBaseRotationAnimation__m_setImageArray_1__pA__xImageA = 0
@@ -250,6 +254,10 @@ FUNCTION ImageArrayBaseRotationAnimation__m_close_0&& (this AS _INTEGER64)
             EXIT FUNCTION
         END IF
         l_size2 = jr_alen(ImageArrayBaseRotationAnimation__uget_imageArray((this)))
+        IF (jexc <> 0) THEN
+            ImageArrayBaseRotationAnimation__m_close_0 = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = 0
             jfirst_N75223 = -1
@@ -271,6 +279,10 @@ FUNCTION ImageArrayBaseRotationAnimation__m_close_0&& (this AS _INTEGER64)
             EXIT FUNCTION
         END IF
         l_size = jr_alen(ImageArrayBaseRotationAnimation__uget_originalImageArray((this)))
+        IF (jexc <> 0) THEN
+            ImageArrayBaseRotationAnimation__m_close_0 = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = 0
             jfirst_N75392 = -1
@@ -312,6 +324,10 @@ FUNCTION ImageArrayBaseRotationAnimation__m_finalize_0&& (this AS _INTEGER64)
             EXIT FUNCTION
         END IF
         l_size2 = jr_alen(ImageArrayBaseRotationAnimation__uget_imageArray((this)))
+        IF (jexc <> 0) THEN
+            ImageArrayBaseRotationAnimation__m_finalize_0 = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = 0
             jfirst_N75681 = -1
@@ -333,6 +349,10 @@ FUNCTION ImageArrayBaseRotationAnimation__m_finalize_0&& (this AS _INTEGER64)
             EXIT FUNCTION
         END IF
         l_size = jr_alen(ImageArrayBaseRotationAnimation__uget_originalImageArray((this)))
+        IF (jexc <> 0) THEN
+            ImageArrayBaseRotationAnimation__m_finalize_0 = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = 0
             jfirst_N75850 = -1

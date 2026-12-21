@@ -91,12 +91,15 @@ FUNCTION InGameFeatures__m_init_0&& (this AS _INTEGER64)
                 END IF
             ELSE
                 l_inGameExclusiveOrientationSensorVector = l_inGameExclusiveOrientationSensorVectorCanBeNull
-                IF (jm_size_0((l_inGameExclusiveOrientationSensorVector)) = 0) THEN
+                IF ((jm_size_0((l_inGameExclusiveOrientationSensorVector)) = 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_addToInGameMenu_0((this))
                     IF (jexc <> 0) THEN
                         InGameFeatures__m_init_0 = 0
                         EXIT FUNCTION
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    InGameFeatures__m_init_0 = 0
+                    EXIT FUNCTION
                 END IF
             END IF
         END IF
@@ -105,7 +108,7 @@ FUNCTION InGameFeatures__m_init_0&& (this AS _INTEGER64)
             InGameFeatures__m_init_0 = 0
             EXIT FUNCTION
         END IF
-        IF (((jm_isFeature_1__hU((l_features), jgetf_SHOW_SCREEN_BUTTONS(TouchFeatureFactory__s_getInstance_0)) <> 0) _ORELSE (jm_isFeature_1__hU((l_features), jgetf_AUTO_HIDE_SHOW_SCREEN_BUTTONS(TouchFeatureFactory__s_getInstance_0)) <> 0)) _ORELSE (jm_isFeature_1__hU((l_features), jgetf_HIDE_SCREEN_BUTTONS(TouchFeatureFactory__s_getInstance_0)) <> 0)) THEN
+        IF ((((jm_isFeature_1__hU((l_features), jgetf_SHOW_SCREEN_BUTTONS(TouchFeatureFactory__s_getInstance_0)) <> 0) _ORELSE (jm_isFeature_1__hU((l_features), jgetf_AUTO_HIDE_SHOW_SCREEN_BUTTONS(TouchFeatureFactory__s_getInstance_0)) <> 0)) _ORELSE (jm_isFeature_1__hU((l_features), jgetf_HIDE_SCREEN_BUTTONS(TouchFeatureFactory__s_getInstance_0)) <> 0)) _ANDALSO (jexc = 0)) THEN
             l_exclusiveScreenButtonsVector = BasicArrayListD__new_0
             IF (jexc <> 0) THEN
                 InGameFeatures__m_init_0 = 0
@@ -136,6 +139,9 @@ FUNCTION InGameFeatures__m_init_0&& (this AS _INTEGER64)
                 InGameFeatures__m_init_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            InGameFeatures__m_init_0 = 0
+            EXIT FUNCTION
         END IF
     InGameFeatures__m_init_0 = 0
     EXIT FUNCTION
@@ -185,8 +191,11 @@ FUNCTION InGameFeatures__m_isAny_0&& (this AS _INTEGER64)
             InGameFeatures__m_isAny_0 = 0
             EXIT FUNCTION
         END IF
-        IF (((jm_isFeature_1__hU((l_features), jgetf_SHOW_SCREEN_BUTTONS((l_touchFeatureFactory))) <> 0) _ORELSE (jm_isFeature_1__hU((l_features), jgetf_AUTO_HIDE_SHOW_SCREEN_BUTTONS((l_touchFeatureFactory))) <> 0)) _ORELSE (jm_isFeature_1__hU((l_features), jgetf_HIDE_SCREEN_BUTTONS((l_touchFeatureFactory))) <> 0)) THEN
+        IF ((((jm_isFeature_1__hU((l_features), jgetf_SHOW_SCREEN_BUTTONS((l_touchFeatureFactory))) <> 0) _ORELSE (jm_isFeature_1__hU((l_features), jgetf_AUTO_HIDE_SHOW_SCREEN_BUTTONS((l_touchFeatureFactory))) <> 0)) _ORELSE (jm_isFeature_1__hU((l_features), jgetf_HIDE_SCREEN_BUTTONS((l_touchFeatureFactory))) <> 0)) _ANDALSO (jexc = 0)) THEN
             InGameFeatures__m_isAny_0 = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            InGameFeatures__m_isAny_0 = 0
             EXIT FUNCTION
         END IF
         l_exclusiveOrientationSensorVector = jm_get_1__hO__xAny(jm_get_0(GameFeatureChoiceGroups__s_getExclusiveInstance_0), jgetf_ORIENTATION_SENSOR_INPUT(OrientationData__s_getInstance_0))

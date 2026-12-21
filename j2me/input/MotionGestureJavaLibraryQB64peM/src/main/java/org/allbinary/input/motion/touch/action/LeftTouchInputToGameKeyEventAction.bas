@@ -45,12 +45,15 @@ FUNCTION LeftTouchInputToGameKeyEventAction__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION LeftTouchInputToGameKeyEventAction__s_getInstance_0&&
     jdis = LeftTouchInputToGameKeyEventAction__clinit
-        IF (LeftTouchInputToGameKeyEventAction__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+        IF ((LeftTouchInputToGameKeyEventAction__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             jdis = LeftTouchInputToGameKeyEventAction__sset_instance(LeftTouchInputToGameKeyEventAction__new_0)
             IF (jexc <> 0) THEN
                 LeftTouchInputToGameKeyEventAction__s_getInstance_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            LeftTouchInputToGameKeyEventAction__s_getInstance_0 = 0
+            EXIT FUNCTION
         END IF
         LeftTouchInputToGameKeyEventAction__s_getInstance_0 = LeftTouchInputToGameKeyEventAction__sget_instance
         EXIT FUNCTION

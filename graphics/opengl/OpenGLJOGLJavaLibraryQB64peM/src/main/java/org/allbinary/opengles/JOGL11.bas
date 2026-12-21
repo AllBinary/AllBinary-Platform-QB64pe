@@ -35,6 +35,10 @@ FUNCTION JOGL11__init_1&& (this AS _INTEGER64, p_gl AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     l_gl = p_gl
         jdis = JOGL11__init_2((this), (l_gl), (l_gl))
+        IF (jexc <> 0) THEN
+            JOGL11__init_1 = 0
+            EXIT FUNCTION
+        END IF
     JOGL11__init_1 = 0
     EXIT FUNCTION
 END FUNCTION

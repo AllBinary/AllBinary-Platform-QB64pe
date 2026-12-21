@@ -229,6 +229,10 @@ FUNCTION SelectionTool__m_makeSelection_0&& (this AS _INTEGER64)
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_graphicItemArray))
+        IF (jexc <> 0) THEN
+            SelectionTool__m_makeSelection_0 = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = 0
             jfirst_N78300 = -1
@@ -244,8 +248,8 @@ FUNCTION SelectionTool__m_makeSelection_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_getName_0((l_item)) = LinesGraphicItem__s_getStaticName_0) THEN
-                IF (RectangleCollisionPointUtil__s_allPointsInsideCell_7__hIIIIUII((l_xRect), (l_yRect), (l_xRect2), (l_yRect2), jm_getPoints_0(jm_getPointsInterface_0((l_item))), jm_getXPixelsPerWorkAreaPixel_0(SelectionTool__uget_canvasJPanel((this))), jm_getYPixelsPerWorkAreaPixel_0(SelectionTool__uget_canvasJPanel((this)))) <> 0) THEN
+            IF ((jm_getName_0((l_item)) = LinesGraphicItem__s_getStaticName_0) _ANDALSO (jexc = 0)) THEN
+                IF ((RectangleCollisionPointUtil__s_allPointsInsideCell_7__hIIIIUII((l_xRect), (l_yRect), (l_xRect2), (l_yRect2), jm_getPoints_0(jm_getPointsInterface_0((l_item))), jm_getXPixelsPerWorkAreaPixel_0(SelectionTool__uget_canvasJPanel((this))), jm_getYPixelsPerWorkAreaPixel_0(SelectionTool__uget_canvasJPanel((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_setColor_1__hU((l_item), Color__sget_YELLOW)
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -254,6 +258,8 @@ FUNCTION SelectionTool__m_makeSelection_0&& (this AS _INTEGER64)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 ELSEIF (jnot(SelectionTool__uget_controlIdDown((this))) <> 0) THEN
                     jdis = jm_setColor_1__hU((l_item), Color__sget_WHITE)
                     IF (jexc <> 0) THEN
@@ -264,6 +270,8 @@ FUNCTION SelectionTool__m_makeSelection_0&& (this AS _INTEGER64)
                         EXIT DO
                     END IF
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
@@ -501,8 +509,11 @@ END FUNCTION
 FUNCTION SelectionTool__m_keyPressed_1__pO__xAwtKeyEvent&& (this AS _INTEGER64, p_keyEvent AS _INTEGER64)
     DIM l_keyEvent AS _INTEGER64
     l_keyEvent = p_keyEvent
-        IF (jm_getKeyCode_0((l_keyEvent)) = jgetf_VK_CONTROL((l_keyEvent))) THEN
+        IF ((jm_getKeyCode_0((l_keyEvent)) = jgetf_VK_CONTROL((l_keyEvent))) _ANDALSO (jexc = 0)) THEN
             jdis = SelectionTool__uset_controlIdDown((this), 1)
+        ELSEIF (jexc <> 0) THEN
+            SelectionTool__m_keyPressed_1__pO__xAwtKeyEvent = 0
+            EXIT FUNCTION
         END IF
     SelectionTool__m_keyPressed_1__pO__xAwtKeyEvent = 0
     EXIT FUNCTION
@@ -510,8 +521,11 @@ END FUNCTION
 FUNCTION SelectionTool__m_keyReleased_1__pO__xAwtKeyEvent&& (this AS _INTEGER64, p_keyEvent AS _INTEGER64)
     DIM l_keyEvent AS _INTEGER64
     l_keyEvent = p_keyEvent
-        IF (jm_getKeyCode_0((l_keyEvent)) = jgetf_VK_CONTROL((l_keyEvent))) THEN
+        IF ((jm_getKeyCode_0((l_keyEvent)) = jgetf_VK_CONTROL((l_keyEvent))) _ANDALSO (jexc = 0)) THEN
             jdis = SelectionTool__uset_controlIdDown((this), 0)
+        ELSEIF (jexc <> 0) THEN
+            SelectionTool__m_keyReleased_1__pO__xAwtKeyEvent = 0
+            EXIT FUNCTION
         END IF
     SelectionTool__m_keyReleased_1__pO__xAwtKeyEvent = 0
     EXIT FUNCTION

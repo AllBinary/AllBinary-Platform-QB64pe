@@ -66,18 +66,24 @@ FUNCTION XmlOptionItemsHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext
     l_pageContext = p_pageContext
         DO
             XmlOptionItemsHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = XmlOptionItemsHelper__new_2((l_hashMap), (l_pageContext))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(XmlOptionItemsHelperFactory__uget_logUtil((this)), jgetf_EXCEPTION(XmlOptionItemsHelperFactory__uget_commonStrings((this))), (this), jgetf_GET_INSTANCE(XmlOptionItemsHelperFactory__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     XmlOptionItemsHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                XmlOptionItemsHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = 0
+                EXIT FUNCTION
             END IF
             XmlOptionItemsHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = 0
             EXIT FUNCTION

@@ -71,7 +71,7 @@ FUNCTION GenericInputAutomationWorker__init_4&& (this AS _INTEGER64, p_inputAuto
             GenericInputAutomationWorker__init_4 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setCaptureWorker_1__hU((this), GenericProfileCaptureWorkerFactory__s_getInstance_1__hO__xGenericProfile((l_genericProfile)))
+        jdis = jm_setCaptureWorker_1__hU__xCaptureWorkerInterface((this), GenericProfileCaptureWorkerFactory__s_getInstance_1__hO__xGenericProfile((l_genericProfile)))
         IF (jexc <> 0) THEN
             GenericInputAutomationWorker__init_4 = 0
             EXIT FUNCTION
@@ -189,7 +189,7 @@ FUNCTION GenericInputAutomationWorker__m_processDataWorkerResults_0&& (this AS _
             GenericInputAutomationWorker__m_processDataWorkerResults_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jr_alen((l_keyArray)) > 0) THEN
+        IF ((jr_alen((l_keyArray)) > 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(GenericInputAutomationWorker__uget_logUtil((this)), jr_str("Image Available"), (this), GenericInputAutomationWorker__uget_PROCESS_DATA_WORKER_RESULTS((this)))
             IF (jexc <> 0) THEN
                 GenericInputAutomationWorker__m_processDataWorkerResults_0 = 0
@@ -200,7 +200,7 @@ FUNCTION GenericInputAutomationWorker__m_processDataWorkerResults_0&& (this AS _
                 GenericInputAutomationWorker__m_processDataWorkerResults_0 = 0
                 EXIT FUNCTION
             END IF
-            IF (GenericInputAutomationWorker__u_getFrame_0((this)) > GenericInputAutomationWorker__uget_lastFrame((this))) THEN
+            IF ((GenericInputAutomationWorker__u_getFrame_0((this)) > GenericInputAutomationWorker__uget_lastFrame((this))) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(GenericInputAutomationWorker__uget_logUtil((this)), jr_concat(jr_str("Processing new frame: "), jr_strOf(GenericInputAutomationWorker__u_getFrame_0((this)))), (this), GenericInputAutomationWorker__uget_PROCESS_DATA_WORKER_RESULTS((this)))
                 IF (jexc <> 0) THEN
                     GenericInputAutomationWorker__m_processDataWorkerResults_0 = 0
@@ -227,6 +227,10 @@ FUNCTION GenericInputAutomationWorker__m_processDataWorkerResults_0&& (this AS _
                     EXIT FUNCTION
                 END IF
                 l_size = jr_alen((l_actionNameArray))
+                IF (jexc <> 0) THEN
+                    GenericInputAutomationWorker__m_processDataWorkerResults_0 = 0
+                    EXIT FUNCTION
+                END IF
                 
                     l_index = 0
                     jfirst_N72197 = -1
@@ -272,7 +276,13 @@ FUNCTION GenericInputAutomationWorker__m_processDataWorkerResults_0&& (this AS _
                     GenericInputAutomationWorker__m_processDataWorkerResults_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                GenericInputAutomationWorker__m_processDataWorkerResults_0 = 0
+                EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            GenericInputAutomationWorker__m_processDataWorkerResults_0 = 0
+            EXIT FUNCTION
         ELSE
             jdis = jm_putF_3__hSOS(GenericInputAutomationWorker__uget_logUtil((this)), jr_str("Image Not Available"), (this), GenericInputAutomationWorker__uget_PROCESS_DATA_WORKER_RESULTS((this)))
             IF (jexc <> 0) THEN

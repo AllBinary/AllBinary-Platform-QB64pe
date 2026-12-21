@@ -45,12 +45,15 @@ FUNCTION FileStreamFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION FileStreamFactory__s_getInstance_0&&
     jdis = FileStreamFactory__clinit
-        IF (FileStreamFactory__sget_SINGLETON = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+        IF ((FileStreamFactory__sget_SINGLETON = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             jdis = FileStreamFactory__sset_SINGLETON(FileStreamFactory__new_0)
             IF (jexc <> 0) THEN
                 FileStreamFactory__s_getInstance_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            FileStreamFactory__s_getInstance_0 = 0
+            EXIT FUNCTION
         END IF
         FileStreamFactory__s_getInstance_0 = FileStreamFactory__sget_SINGLETON
         EXIT FUNCTION
@@ -118,7 +121,7 @@ FUNCTION FileStreamFactory__m_getFileOutputStreamInstance_2__pSS&& (this AS _INT
             FileStreamFactory__m_getFileOutputStreamInstance_2__pSS = 0
             EXIT FUNCTION
         END IF
-        IF (jm_exists_0((l_file)) <> 0) THEN
+        IF ((jm_exists_0((l_file)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_delete_0((l_file))
             IF (jexc <> 0) THEN
                 FileStreamFactory__m_getFileOutputStreamInstance_2__pSS = 0
@@ -129,6 +132,9 @@ FUNCTION FileStreamFactory__m_getFileOutputStreamInstance_2__pSS&& (this AS _INT
                 FileStreamFactory__m_getFileOutputStreamInstance_2__pSS = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            FileStreamFactory__m_getFileOutputStreamInstance_2__pSS = 0
+            EXIT FUNCTION
         END IF
         FileStreamFactory__m_getFileOutputStreamInstance_2__pSS = AbFileOutputStream__s_createFromAbFile_1__hO__xAbFile((l_file))
         EXIT FUNCTION

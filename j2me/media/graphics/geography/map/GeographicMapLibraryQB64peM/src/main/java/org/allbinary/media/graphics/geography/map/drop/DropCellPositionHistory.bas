@@ -109,18 +109,18 @@ FUNCTION DropCellPositionHistory__m_addAll_2__pOO__xBasicArrayList_AllBinaryLaye
     DIM l_list AS _INTEGER64
     DIM l_layerInterface AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N69169 AS _INTEGER64
+    DIM jfirst_N69482 AS _INTEGER64
     l_list = p_list
     l_layerInterface = p_layerInterface
         
             l_index = ji((jm_size_0((l_list)) - 1))
-            jfirst_N69169 = -1
+            jfirst_N69482 = -1
             DO
-                IF (NOT jfirst_N69169) THEN
+                IF (NOT jfirst_N69482) THEN
                     l_index = ji((l_index - 1))
                 END IF
-                jfirst_N69169 = 0
-                IF (NOT (l_index >= 0)) THEN
+                jfirst_N69482 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (l_index >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jm_add_2__hOO__xCellPosition_AllBinaryLayer((this), jm_get_1__hI((l_list), (l_index)), (l_layerInterface))
@@ -212,22 +212,24 @@ END FUNCTION
 FUNCTION DropCellPositionHistory__m_anyCellPositionWithDrop_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_list AS _INTEGER64)
     DIM l_list AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N70015 AS _INTEGER64
+    DIM jfirst_N70328 AS _INTEGER64
     l_list = p_list
         
             l_index = ji((jm_size_0((l_list)) - 1))
-            jfirst_N70015 = -1
+            jfirst_N70328 = -1
             DO
-                IF (NOT jfirst_N70015) THEN
+                IF (NOT jfirst_N70328) THEN
                     l_index = ji((l_index - 1))
                 END IF
-                jfirst_N70015 = 0
-                IF (NOT (l_index >= 0)) THEN
+                jfirst_N70328 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (l_index >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
-            IF (jm_isCellPositionWithDrop_1__hO__xCellPosition((this), jm_get_1__hI((l_list), (l_index))) <> 0) THEN
+            IF ((jm_isCellPositionWithDrop_1__hO__xCellPosition((this), jm_get_1__hI((l_list), (l_index))) <> 0) _ANDALSO (jexc = 0)) THEN
                 DropCellPositionHistory__m_anyCellPositionWithDrop_1__pO__xBasicArrayList = 1
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
@@ -243,27 +245,29 @@ FUNCTION DropCellPositionHistory__m_getCellPositionWithDrop_1__pO__xBasicArrayLi
     DIM l_list AS _INTEGER64
     DIM l_cellPosition AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N70266 AS _INTEGER64
+    DIM jfirst_N70579 AS _INTEGER64
     l_list = p_list
         l_cellPosition = 0
         
             l_index = ji((jm_size_0((l_list)) - 1))
-            jfirst_N70266 = -1
+            jfirst_N70579 = -1
             DO
-                IF (NOT jfirst_N70266) THEN
+                IF (NOT jfirst_N70579) THEN
                     l_index = ji((l_index - 1))
                 END IF
-                jfirst_N70266 = 0
-                IF (NOT (l_index >= 0)) THEN
+                jfirst_N70579 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (l_index >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_cellPosition = jm_get_1__hI((l_list), (l_index))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_isCellPositionWithDrop_1__hO__xCellPosition((this), (l_cellPosition)) <> 0) THEN
+            IF ((jm_isCellPositionWithDrop_1__hO__xCellPosition((this), (l_cellPosition)) <> 0) _ANDALSO (jexc = 0)) THEN
                 DropCellPositionHistory__m_getCellPositionWithDrop_1__pO__xBasicArrayList = l_cellPosition
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN

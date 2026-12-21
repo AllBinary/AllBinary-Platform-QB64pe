@@ -307,11 +307,13 @@ FUNCTION BasicGroupItemsRequestHelper__m_insert_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             l_success = jr_concat(jr_concat(jr_str("Successfully inserted "), BasicGroupItemsRequestHelper__uget_id((this))), jr_str(" into items table"))
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(BasicGroupItemsRequestHelper__uget_logUtil((this)), (l_success), (this), jr_str("insert()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             BasicGroupItemsRequestHelper__m_insert_0 = l_success
             EXIT FUNCTION
@@ -321,12 +323,15 @@ FUNCTION BasicGroupItemsRequestHelper__m_insert_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_concat(jr_concat(jr_str("Failed to insert "), BasicGroupItemsRequestHelper__uget_id((this))), jr_str(" into items table"))
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(BasicGroupItemsRequestHelper__uget_logUtil((this)), jgetf_EXCEPTION(BasicGroupItemsRequestHelper__uget_commonStrings((this))), (this), jr_str("inserts()"), (l_e))
                 IF (jexc <> 0) THEN
                     BasicGroupItemsRequestHelper__m_insert_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                BasicGroupItemsRequestHelper__m_insert_0 = 0
+                EXIT FUNCTION
             END IF
             BasicGroupItemsRequestHelper__m_insert_0 = l_error
             EXIT FUNCTION
@@ -348,11 +353,13 @@ FUNCTION BasicGroupItemsRequestHelper__m_delete_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             l_success = jr_str("Successfully deleted")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(BasicGroupItemsRequestHelper__uget_logUtil((this)), (l_success), (this), jr_str("delete()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             BasicGroupItemsRequestHelper__m_delete_0 = l_success
             EXIT FUNCTION
@@ -362,12 +369,15 @@ FUNCTION BasicGroupItemsRequestHelper__m_delete_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to delete")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(BasicGroupItemsRequestHelper__uget_logUtil((this)), jgetf_EXCEPTION(BasicGroupItemsRequestHelper__uget_commonStrings((this))), (this), jr_str("delete()"), (l_e))
                 IF (jexc <> 0) THEN
                     BasicGroupItemsRequestHelper__m_delete_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                BasicGroupItemsRequestHelper__m_delete_0 = 0
+                EXIT FUNCTION
             END IF
             BasicGroupItemsRequestHelper__m_delete_0 = l_error
             EXIT FUNCTION
@@ -394,11 +404,13 @@ FUNCTION BasicGroupItemsRequestHelper__m_update_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(BasicGroupItemsRequestHelper__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, BasicGroupItemsRequestHelper__uget_id((this))), jgetf_SPACE(CommonSeps__s_getInstance_0)), (l_success))), (this), jr_str("update()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             BasicGroupItemsRequestHelper__m_update_0 = l_success
             EXIT FUNCTION
@@ -408,12 +420,15 @@ FUNCTION BasicGroupItemsRequestHelper__m_update_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_concat(jr_str("Failed to update: "), BasicGroupItemsRequestHelper__uget_id((this)))
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(BasicGroupItemsRequestHelper__uget_logUtil((this)), jgetf_EXCEPTION(BasicGroupItemsRequestHelper__uget_commonStrings((this))), (this), jr_str("update()"), (l_e))
                 IF (jexc <> 0) THEN
                     BasicGroupItemsRequestHelper__m_update_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                BasicGroupItemsRequestHelper__m_update_0 = 0
+                EXIT FUNCTION
             END IF
             BasicGroupItemsRequestHelper__m_update_0 = l_error
             EXIT FUNCTION

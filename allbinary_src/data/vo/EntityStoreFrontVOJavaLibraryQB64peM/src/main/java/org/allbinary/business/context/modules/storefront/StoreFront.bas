@@ -265,19 +265,22 @@ FUNCTION StoreFront__init_1&& (this AS _INTEGER64, p_request AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = StoreFront__initFields((this))
-        jdis = jm_getFormData_1__hU((this), jm_toHashMap_0(RequestParams__new_1((l_request))))
+        jdis = jm_getFormData_1__hU__xHashMap((this), jm_toHashMap_0(RequestParams__new_1((l_request))))
         IF (jexc <> 0) THEN
             StoreFront__init_1 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(StoreFront__uget_logUtil((this)), jr_str("TWB- needs update for adding and updating context configuration - currently defaults to admin context config"), (this), jr_str("StoreFront"))
             IF (jexc <> 0) THEN
                 StoreFront__init_1 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            StoreFront__init_1 = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_setContextConfigurationInterface_1__hU((this), jm_getInstance_1__hS(ContextConfigurationInterfaceFactory__s_getInstance_0, jr_str("Admin")))
+        jdis = jm_setContextConfigurationInterface_1__hU__xContextConfigurationInterface((this), jm_getInstance_1__hS(ContextConfigurationInterfaceFactory__s_getInstance_0, jr_str("Admin")))
         IF (jexc <> 0) THEN
             StoreFront__init_1 = 0
             EXIT FUNCTION
@@ -324,7 +327,7 @@ FUNCTION StoreFront__init_b_1&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
                 StoreFront__init_b_1 = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_setContextConfigurationInterface_1__hU((this), jm_getInstance_1__hO__xDocument(ContextConfigurationInterfaceFactory__s_getInstance_0, (l_document)))
+            jdis = jm_setContextConfigurationInterface_1__hU__xContextConfigurationInterface((this), jm_getInstance_1__hO__xDocument(ContextConfigurationInterfaceFactory__s_getInstance_0, (l_document)))
             IF (jexc <> 0) THEN
                 StoreFront__init_b_1 = 0
                 EXIT FUNCTION
@@ -348,8 +351,11 @@ END FUNCTION
 FUNCTION StoreFront__m_isColumn_1__pS&& (this AS _INTEGER64, p_columnName AS _INTEGER64)
     DIM l_columnName AS _INTEGER64
     l_columnName = p_columnName
-        IF ((jm_compareTo_1__hS((l_columnName), jgetf_NAME(StoreFrontData__s_getInstance_0)) = 0) _ORELSE (jm_compareTo_1__hS((l_columnName), UserData__sget_MAINEMAIL) = 0)) THEN
+        IF (((jm_compareTo_1__hS((l_columnName), jgetf_NAME(StoreFrontData__s_getInstance_0)) = 0) _ORELSE (jm_compareTo_1__hS((l_columnName), UserData__sget_MAINEMAIL) = 0)) _ANDALSO (jexc = 0)) THEN
             StoreFront__m_isColumn_1__pS = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            StoreFront__m_isColumn_1__pS = 0
             EXIT FUNCTION
         ELSE
             StoreFront__m_isColumn_1__pS = 0
@@ -403,12 +409,18 @@ FUNCTION StoreFront__m_create_3__pSSO__xString_String_HashMap&& (this AS _INTEGE
             StoreFront__m_create_3__pSSO__xString_String_HashMap = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_path)) <> 0) THEN
+        IF ((jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_path)) <> 0) _ANDALSO (jexc = 0)) THEN
             StoreFront__m_create_3__pSSO__xString_String_HashMap = StoreFront__uget_EMPTY_STRING((this))
             EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            StoreFront__m_create_3__pSSO__xString_String_HashMap = 0
+            EXIT FUNCTION
         ELSE
-            IF (jm_isColumn_1__hS((this), (l_path)) <> 0) THEN
+            IF ((jm_isColumn_1__hS((this), (l_path)) <> 0) _ANDALSO (jexc = 0)) THEN
                 StoreFront__m_create_3__pSSO__xString_String_HashMap = jr_concat(jr_strOf(jm_get_1__hS((l_hashMap), (l_path))), (l_append))
+                EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                StoreFront__m_create_3__pSSO__xString_String_HashMap = 0
                 EXIT FUNCTION
             ELSE
                 StoreFront__m_create_3__pSSO__xString_String_HashMap = l_path
@@ -571,7 +583,10 @@ FUNCTION StoreFront__m_isNameValid_0&& (this AS _INTEGER64)
     DIM l_stringValidationUtil AS _INTEGER64
     DIM l_isSpacesContained AS _INTEGER64
     DIM l_hashMap AS _INTEGER64
-        IF (jnot(jm_isValidRequired_3__hSII(StringValidationUtil__s_getInstance_0, StoreFront__uget_name((this)), StoreFront__uget_MINSTORENAMELENGTH((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) THEN
+        IF ((jnot(jm_isValidRequired_3__hSII(StringValidationUtil__s_getInstance_0, StoreFront__uget_name((this)), StoreFront__uget_MINSTORENAMELENGTH((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
+            StoreFront__m_isNameValid_0 = 0
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
             StoreFront__m_isNameValid_0 = 0
             EXIT FUNCTION
         ELSE
@@ -581,8 +596,11 @@ FUNCTION StoreFront__m_isNameValid_0&& (this AS _INTEGER64)
                 StoreFront__m_isNameValid_0 = 0
                 EXIT FUNCTION
             END IF
-            IF (jm_compareTo_1__hS(StoreFront__uget_name((this)), (l_storeNameEscaped)) <> 0) THEN
+            IF ((jm_compareTo_1__hS(StoreFront__uget_name((this)), (l_storeNameEscaped)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_isEscapedCharactersContained = 1
+            ELSEIF (jexc <> 0) THEN
+                StoreFront__m_isNameValid_0 = 0
+                EXIT FUNCTION
             END IF
             l_stringValidationUtil = StringValidationUtil__s_getInstance_0
             IF (jexc <> 0) THEN
@@ -590,8 +608,11 @@ FUNCTION StoreFront__m_isNameValid_0&& (this AS _INTEGER64)
                 EXIT FUNCTION
             END IF
             l_isSpacesContained = 0
-            IF (jm_containsSpaces_1__hS((l_stringValidationUtil), StoreFront__uget_name((this))) <> 0) THEN
+            IF ((jm_containsSpaces_1__hS((l_stringValidationUtil), StoreFront__uget_name((this))) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_isSpacesContained = 1
+            ELSEIF (jexc <> 0) THEN
+                StoreFront__m_isNameValid_0 = 0
+                EXIT FUNCTION
             END IF
             IF ((l_isSpacesContained <> 0) _ORELSE (l_isEscapedCharactersContained <> 0)) THEN
                 l_hashMap = SpecialCharacterUtil__s_getHashMap_0
@@ -630,80 +651,155 @@ FUNCTION StoreFront__m_isValid_0&& (this AS _INTEGER64)
             StoreFront__m_isValid_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_basketName((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) THEN
+        IF ((jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_basketName((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_valid = 0
+        ELSEIF (jexc <> 0) THEN
+            StoreFront__m_isValid_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_homeHostName((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) THEN
+        IF ((jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_homeHostName((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_valid = 0
+        ELSEIF (jexc <> 0) THEN
+            StoreFront__m_isValid_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), jm_toString_0(StoreFront__uget_homeHostNamePath((this))), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) THEN
+        IF ((jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), jm_toString_0(StoreFront__uget_homeHostNamePath((this))), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_valid = 0
+        ELSEIF (jexc <> 0) THEN
+            StoreFront__m_isValid_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_hostName((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) THEN
+        IF ((jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_hostName((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_valid = 0
+        ELSEIF (jexc <> 0) THEN
+            StoreFront__m_isValid_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), jm_toString_0(StoreFront__uget_hostNamePath((this))), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) THEN
+        IF ((jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), jm_toString_0(StoreFront__uget_hostNamePath((this))), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_valid = 0
+        ELSEIF (jexc <> 0) THEN
+            StoreFront__m_isValid_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_testHomeHostName((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) THEN
+        IF ((jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_testHomeHostName((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_valid = 0
+        ELSEIF (jexc <> 0) THEN
+            StoreFront__m_isValid_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), jm_toString_0(StoreFront__uget_testHomeHostNamePath((this))), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) THEN
+        IF ((jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), jm_toString_0(StoreFront__uget_testHomeHostNamePath((this))), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_valid = 0
+        ELSEIF (jexc <> 0) THEN
+            StoreFront__m_isValid_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_testHostName((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) THEN
+        IF ((jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_testHostName((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_valid = 0
+        ELSEIF (jexc <> 0) THEN
+            StoreFront__m_isValid_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), jm_toString_0(StoreFront__uget_testHostNamePath((this))), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) THEN
+        IF ((jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), jm_toString_0(StoreFront__uget_testHostNamePath((this))), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_valid = 0
+        ELSEIF (jexc <> 0) THEN
+            StoreFront__m_isValid_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), jm_toString_0(StoreFront__uget_imagePath((this))), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) THEN
+        IF ((jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), jm_toString_0(StoreFront__uget_imagePath((this))), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_valid = 0
+        ELSEIF (jexc <> 0) THEN
+            StoreFront__m_isValid_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), jm_toString_0(StoreFront__uget_staticPath((this))), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) THEN
+        IF ((jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), jm_toString_0(StoreFront__uget_staticPath((this))), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_valid = 0
+        ELSEIF (jexc <> 0) THEN
+            StoreFront__m_isValid_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), jm_toString_0(StoreFront__uget_categoryPath((this))), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) THEN
+        IF ((jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), jm_toString_0(StoreFront__uget_categoryPath((this))), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_valid = 0
+        ELSEIF (jexc <> 0) THEN
+            StoreFront__m_isValid_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_inventoryControl((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) THEN
+        IF ((jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_inventoryControl((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_valid = 0
+        ELSEIF (jexc <> 0) THEN
+            StoreFront__m_isValid_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_subStores((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) THEN
+        IF ((jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_subStores((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_valid = 0
+        ELSEIF (jexc <> 0) THEN
+            StoreFront__m_isValid_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_tagLocation((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) THEN
+        IF ((jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_tagLocation((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_valid = 0
+        ELSEIF (jexc <> 0) THEN
+            StoreFront__m_isValid_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_packageLocation((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) THEN
+        IF ((jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_packageLocation((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_valid = 0
+        ELSEIF (jexc <> 0) THEN
+            StoreFront__m_isValid_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_ftp((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) THEN
+        IF ((jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_ftp((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_valid = 0
+        ELSEIF (jexc <> 0) THEN
+            StoreFront__m_isValid_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), jm_toString_0(StoreFront__uget_ftpPath((this))), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) THEN
+        IF ((jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), jm_toString_0(StoreFront__uget_ftpPath((this))), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_valid = 0
+        ELSEIF (jexc <> 0) THEN
+            StoreFront__m_isValid_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_ftpUserName((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) THEN
+        IF ((jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_ftpUserName((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_valid = 0
+        ELSEIF (jexc <> 0) THEN
+            StoreFront__m_isValid_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_ftpPassword((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) THEN
+        IF ((jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_ftpPassword((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_valid = 0
+        ELSEIF (jexc <> 0) THEN
+            StoreFront__m_isValid_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_testFtp((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) THEN
+        IF ((jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_testFtp((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_valid = 0
+        ELSEIF (jexc <> 0) THEN
+            StoreFront__m_isValid_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), jm_toString_0(StoreFront__uget_testFtpPath((this))), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) THEN
+        IF ((jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), jm_toString_0(StoreFront__uget_testFtpPath((this))), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_valid = 0
+        ELSEIF (jexc <> 0) THEN
+            StoreFront__m_isValid_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_testFtpUserName((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) THEN
+        IF ((jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_testFtpUserName((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_valid = 0
+        ELSEIF (jexc <> 0) THEN
+            StoreFront__m_isValid_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_testFtpPassword((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) THEN
+        IF ((jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_testFtpPassword((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_valid = 0
+        ELSEIF (jexc <> 0) THEN
+            StoreFront__m_isValid_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jm_booleanValue_0((l_valid)) = 1) THEN
+        IF ((jm_booleanValue_0((l_valid)) = 1) _ANDALSO (jexc = 0)) THEN
             StoreFront__m_isValid_0 = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            StoreFront__m_isValid_0 = 0
             EXIT FUNCTION
         ELSE
             StoreFront__m_isValid_0 = 0
@@ -720,7 +816,7 @@ FUNCTION StoreFront__m_nameValidationInfo_0&& (this AS _INTEGER64)
             StoreFront__m_nameValidationInfo_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_name((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) THEN
+        IF ((jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_name((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_stringBuffer = StringMaker__new_0
             IF (jexc <> 0) THEN
                 StoreFront__m_nameValidationInfo_0 = 0
@@ -743,6 +839,9 @@ FUNCTION StoreFront__m_nameValidationInfo_0&& (this AS _INTEGER64)
             END IF
             StoreFront__m_nameValidationInfo_0 = jm_toString_0((l_stringBuffer))
             EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            StoreFront__m_nameValidationInfo_0 = 0
+            EXIT FUNCTION
         END IF
         StoreFront__m_nameValidationInfo_0 = StoreFront__uget_EMPTY_STRING((this))
         EXIT FUNCTION
@@ -762,11 +861,11 @@ FUNCTION StoreFront__m_validationInfo_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_append_1((l_stringBuffer), jr_strOf(jm_nameValidationInfo_0((this))))
+            jdis = jm_append_1__hS((l_stringBuffer), jm_nameValidationInfo_0((this)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_basketName((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) THEN
+            IF ((jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_basketName((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_str("Basket name is invalid. Must be < "))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -779,8 +878,10 @@ FUNCTION StoreFront__m_validationInfo_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_homeHostName((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) THEN
+            IF ((jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_homeHostName((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_str("Home host name is invalid. Must be < "))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -793,8 +894,10 @@ FUNCTION StoreFront__m_validationInfo_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), jm_toString_0(StoreFront__uget_homeHostNamePath((this))), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) THEN
+            IF ((jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), jm_toString_0(StoreFront__uget_homeHostNamePath((this))), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_str("Home host name path is invalid. Must be < "))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -807,8 +910,10 @@ FUNCTION StoreFront__m_validationInfo_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_hostName((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) THEN
+            IF ((jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_hostName((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_str("Host name is invalid. Must be < "))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -821,8 +926,10 @@ FUNCTION StoreFront__m_validationInfo_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), jm_toString_0(StoreFront__uget_hostNamePath((this))), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) THEN
+            IF ((jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), jm_toString_0(StoreFront__uget_hostNamePath((this))), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_str("Host name path is invalid. Must be < "))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -835,134 +942,180 @@ FUNCTION StoreFront__m_validationInfo_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_testHomeHostName((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) THEN
+            IF ((jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_testHomeHostName((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_concat(jr_str("Test home host name is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR((this)))), jr_str(" and > 0 characters.<br>")))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), jm_toString_0(StoreFront__uget_testHomeHostNamePath((this))), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) THEN
+            IF ((jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), jm_toString_0(StoreFront__uget_testHomeHostNamePath((this))), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_concat(jr_str("Test home host name path is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR((this)))), jr_str(" and > 0 characters.<br>")))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_testHostName((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) THEN
+            IF ((jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_testHostName((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_concat(jr_str("Test host name is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR((this)))), jr_str(" and > 0 characters.<br>")))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), jm_toString_0(StoreFront__uget_testHostNamePath((this))), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) THEN
+            IF ((jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), jm_toString_0(StoreFront__uget_testHostNamePath((this))), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_concat(jr_str("Test host name path is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR((this)))), jr_str(" and > 0 characters.<br>")))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), jm_toString_0(StoreFront__uget_imagePath((this))), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) THEN
+            IF ((jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), jm_toString_0(StoreFront__uget_imagePath((this))), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_concat(jr_str("Image path is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR((this)))), jr_str(" and > 0 characters.<br>")))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), jm_toString_0(StoreFront__uget_staticPath((this))), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) THEN
+            IF ((jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), jm_toString_0(StoreFront__uget_staticPath((this))), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_concat(jr_str("Static path is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR((this)))), jr_str(" and > 0 characters.<br>")))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), jm_toString_0(StoreFront__uget_categoryPath((this))), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) THEN
+            IF ((jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), jm_toString_0(StoreFront__uget_categoryPath((this))), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_concat(jr_str("Category path is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR((this)))), jr_str(" and > 0 characters.<br>")))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_inventoryControl((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) THEN
+            IF ((jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_inventoryControl((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_concat(jr_str("Inventory control is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR((this)))), jr_str(" and > 0 characters.<br>")))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_subStores((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) THEN
+            IF ((jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_subStores((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_concat(jr_str("Sub stores is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR((this)))), jr_str(" and > 0 characters.<br>")))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_tagLocation((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) THEN
+            IF ((jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_tagLocation((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_concat(jr_str("Tag location is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR((this)))), jr_str(" and > 0 characters.<br>")))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_packageLocation((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) THEN
+            IF ((jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_packageLocation((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_concat(jr_str("Package location is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR((this)))), jr_str(" and > 0 characters.<br>")))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_ftp((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) THEN
+            IF ((jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_ftp((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_concat(jr_str("Ftp is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR((this)))), jr_str(" and > 0 characters.<br>")))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), jm_toString_0(StoreFront__uget_ftpPath((this))), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) THEN
+            IF ((jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), jm_toString_0(StoreFront__uget_ftpPath((this))), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_concat(jr_str("Ftp path is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR((this)))), jr_str(" and > 0 characters.<br>")))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_ftpUserName((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) THEN
+            IF ((jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_ftpUserName((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_concat(jr_str("Ftp username is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR((this)))), jr_str(" and > 0 characters.<br>")))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_ftpPassword((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) THEN
+            IF ((jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_ftpPassword((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_concat(jr_str("Ftp password is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR((this)))), jr_str(" and > 0 characters.<br>")))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_testFtp((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) THEN
+            IF ((jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_testFtp((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_concat(jr_str("Test ftp is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR((this)))), jr_str(" and > 0 characters.<br>")))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), jm_toString_0(StoreFront__uget_testFtpPath((this))), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) THEN
+            IF ((jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), jm_toString_0(StoreFront__uget_testFtpPath((this))), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_concat(jr_str("Test ftp Path is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR((this)))), jr_str(" and > 0 characters.<br>")))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_testFtpUserName((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) THEN
+            IF ((jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_testFtpUserName((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_concat(jr_str("Test ftp username is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR((this)))), jr_str(" and > 0 characters.<br>")))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_testFtpPassword((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) THEN
+            IF ((jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), StoreFront__uget_testFtpPassword((this)), StoreFront__uget_MINCHAR((this)), StoreFront__uget_MAXCHAR((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_concat(jr_str("Test ftp password is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR((this)))), jr_str(" and > 0 characters.<br>")))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             StoreFront__m_validationInfo_0 = jm_toString_0((l_stringBuffer))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(StoreFront__uget_logUtil((this)), jr_str("Failed to generate validation error info"), (this), jr_str("validationInfo()"), (l_e))
                 IF (jexc <> 0) THEN
                     StoreFront__m_validationInfo_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                StoreFront__m_validationInfo_0 = 0
+                EXIT FUNCTION
             END IF
             StoreFront__m_validationInfo_0 = jr_str("Error Validating Form")
             EXIT FUNCTION
@@ -975,7 +1128,7 @@ FUNCTION StoreFront__m_validationInfo_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION StoreFront__m_getTestHtmlPath_0&& (this AS _INTEGER64)
-        StoreFront__m_getTestHtmlPath_0 = jladd(URLGLOBALS__s_getTestHtmlPath_0, jm_getCurrentHostNamePath_0((this)))
+        StoreFront__m_getTestHtmlPath_0 = jr_concat(URLGLOBALS__s_getTestHtmlPath_0, jm_getCurrentHostNamePath_0((this)))
         EXIT FUNCTION
     StoreFront__m_getTestHtmlPath_0 = 0
     EXIT FUNCTION
@@ -983,12 +1136,15 @@ END FUNCTION
 FUNCTION StoreFront__m_getCurrentHostName_0&& (this AS _INTEGER64)
     DIM l_location AS _INTEGER64
         l_location = StoreFront__uget_EMPTY_STRING((this))
-        IF (URLGLOBALS__s_isTestingMode_0 <> 0) THEN
+        IF ((URLGLOBALS__s_isTestingMode_0 <> 0) _ANDALSO (jexc = 0)) THEN
             l_location = jm_getTestHostName_0((this))
             IF (jexc <> 0) THEN
                 StoreFront__m_getCurrentHostName_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            StoreFront__m_getCurrentHostName_0 = 0
+            EXIT FUNCTION
         ELSE
             l_location = jm_getHostName_0((this))
             IF (jexc <> 0) THEN
@@ -1004,12 +1160,15 @@ END FUNCTION
 FUNCTION StoreFront__m_getCurrentHostNamePath_0&& (this AS _INTEGER64)
     DIM l_location AS _INTEGER64
         l_location = StoreFront__uget_EMPTY_STRING((this))
-        IF (URLGLOBALS__s_isTestingMode_0 <> 0) THEN
+        IF ((URLGLOBALS__s_isTestingMode_0 <> 0) _ANDALSO (jexc = 0)) THEN
             l_location = jm_getTestHostNamePath_0((this))
             IF (jexc <> 0) THEN
                 StoreFront__m_getCurrentHostNamePath_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            StoreFront__m_getCurrentHostNamePath_0 = 0
+            EXIT FUNCTION
         ELSE
             l_location = jm_getHostNamePath_0((this))
             IF (jexc <> 0) THEN
@@ -1025,12 +1184,15 @@ END FUNCTION
 FUNCTION StoreFront__m_getCurrentHomeHostName_0&& (this AS _INTEGER64)
     DIM l_location AS _INTEGER64
         l_location = StoreFront__uget_EMPTY_STRING((this))
-        IF (URLGLOBALS__s_isTestingMode_0 <> 0) THEN
+        IF ((URLGLOBALS__s_isTestingMode_0 <> 0) _ANDALSO (jexc = 0)) THEN
             l_location = jm_getTestHomeHostName_0((this))
             IF (jexc <> 0) THEN
                 StoreFront__m_getCurrentHomeHostName_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            StoreFront__m_getCurrentHomeHostName_0 = 0
+            EXIT FUNCTION
         ELSE
             l_location = jm_getHomeHostName_0((this))
             IF (jexc <> 0) THEN
@@ -1046,12 +1208,15 @@ END FUNCTION
 FUNCTION StoreFront__m_getCurrentHomeHostNamePath_0&& (this AS _INTEGER64)
     DIM l_location AS _INTEGER64
         l_location = StoreFront__uget_EMPTY_STRING((this))
-        IF (URLGLOBALS__s_isTestingMode_0 <> 0) THEN
+        IF ((URLGLOBALS__s_isTestingMode_0 <> 0) _ANDALSO (jexc = 0)) THEN
             l_location = jm_getTestHomeHostNamePath_0((this))
             IF (jexc <> 0) THEN
                 StoreFront__m_getCurrentHomeHostNamePath_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            StoreFront__m_getCurrentHomeHostNamePath_0 = 0
+            EXIT FUNCTION
         ELSE
             l_location = jm_getHomeHostNamePath_0((this))
             IF (jexc <> 0) THEN
@@ -1481,20 +1646,29 @@ FUNCTION StoreFront__m_setTestFtpPath_1__pS&& (this AS _INTEGER64, p_value AS _I
 END FUNCTION
 FUNCTION StoreFront__m_createDirectories_0&& (this AS _INTEGER64)
     DIM l_storeAbPath AS _INTEGER64
-        l_storeAbPath = AbPath__new_2(jr_concat(URLGLOBALS__s_getWebappPath_0, jr_strOf(jm_getCurrentHomeHostNamePath_0((this)))), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
+        l_storeAbPath = AbPath__new_2(jr_concat(URLGLOBALS__s_getWebappPath_0, jm_getCurrentHomeHostNamePath_0((this))), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
         IF (jexc <> 0) THEN
             StoreFront__m_createDirectories_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jnot(jm_create_1__hO__xAbPath(StoreFront__uget_directory((this)), (l_storeAbPath))) <> 0) THEN
+        IF ((jnot(jm_create_1__hO__xAbPath(StoreFront__uget_directory((this)), (l_storeAbPath))) <> 0) _ANDALSO (jexc = 0)) THEN
+            StoreFront__m_createDirectories_0 = 0
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
             StoreFront__m_createDirectories_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jnot(jm_create_1__hO__xAbPath(StoreFront__uget_directory((this)), AbPath__new_2(jladd((l_storeAbPath), jm_getCategoryPath_0((this))), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)))) <> 0) THEN
+        IF ((jnot(jm_create_1__hO__xAbPath(StoreFront__uget_directory((this)), AbPath__new_2(jr_concat(jr_strOf((l_storeAbPath)), jm_getCategoryPath_0((this))), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)))) <> 0) _ANDALSO (jexc = 0)) THEN
+            StoreFront__m_createDirectories_0 = 0
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
             StoreFront__m_createDirectories_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jnot(jm_create_1__hO__xAbPath(StoreFront__uget_directory((this)), AbPath__new_2(jladd((l_storeAbPath), jm_getStaticPath_0((this))), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)))) <> 0) THEN
+        IF ((jnot(jm_create_1__hO__xAbPath(StoreFront__uget_directory((this)), AbPath__new_2(jr_concat(jr_strOf((l_storeAbPath)), jm_getStaticPath_0((this))), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)))) <> 0) _ANDALSO (jexc = 0)) THEN
+            StoreFront__m_createDirectories_0 = 0
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
             StoreFront__m_createDirectories_0 = 0
             EXIT FUNCTION
         END IF
@@ -1519,11 +1693,13 @@ FUNCTION StoreFront__m_install_2__pII&& (this AS _INTEGER64, p_current AS _INTEG
     l_current = p_current
     l_total = p_total
         DO
-            IF (jnot(jm_createDirectories_0((this))) <> 0) THEN
+            IF ((jnot(jm_createDirectories_0((this))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jthrow(Exception__new_1(jr_str("Unable to create store directories")))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_stringBuffer = StringMaker__new_0
             IF (jexc <> 0) THEN
@@ -1602,11 +1778,13 @@ FUNCTION StoreFront__m_install_2__pII&& (this AS _INTEGER64, p_current AS _INTEG
                 EXIT DO
             END IF
             IF (l_current = 0) THEN
-                IF (jnot(jm_create_1__hO__xAbPath(StoreFront__uget_directory((this)), (l_toDirectoryAbPath))) <> 0) THEN
+                IF ((jnot(jm_create_1__hO__xAbPath(StoreFront__uget_directory((this)), (l_toDirectoryAbPath))) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jthrow(Exception__new_1(jr_concat(jr_str("Unable to create store view directory: "), jm_toString_0((l_toDirectoryAbPath)))))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
             END IF
             l_viewTotal = jidiv((ji((l_total * 85))), 100)
@@ -1616,7 +1794,7 @@ FUNCTION StoreFront__m_install_2__pII&& (this AS _INTEGER64, p_current AS _INTEG
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_isDirectory_0((l_file)) <> 0) THEN
+                IF ((jm_isDirectory_0((l_file)) <> 0) _ANDALSO (jexc = 0)) THEN
                     l_halfViewTotal = jidiv((l_viewTotal), 2)
                     IF (l_current < l_halfViewTotal) THEN
                         jdis = jm_installViews_4__hOOII__xAbPath_AbPath_int_int((this), (l_fromSpecialDirectoryAbPath), (l_toDirectoryAbPath), (l_current), (l_halfViewTotal))
@@ -1629,6 +1807,8 @@ FUNCTION StoreFront__m_install_2__pII&& (this AS _INTEGER64, p_current AS _INTEG
                             EXIT DO
                         END IF
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 ELSE
                     jdis = jm_installViews_4__hOOII__xAbPath_AbPath_int_int((this), (l_fromDirectoryAbPath), (l_toDirectoryAbPath), (l_current), (l_viewTotal))
                     IF (jexc <> 0) THEN
@@ -1651,12 +1831,15 @@ FUNCTION StoreFront__m_install_2__pII&& (this AS _INTEGER64, p_current AS _INTEG
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(StoreFront__uget_logUtil((this)), jgetf_EXCEPTION(StoreFront__uget_commonStrings((this))), (this), jr_str("install()"), (l_e))
                 IF (jexc <> 0) THEN
                     StoreFront__m_install_2__pII = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                StoreFront__m_install_2__pII = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
@@ -1738,7 +1921,7 @@ FUNCTION StoreFront__m_installResources_3__pOII__xAbPath_int_int&& (this AS _INT
             StoreFront__m_installResources_3__pOII__xAbPath_int_int = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_append_1((l_stringBuffer), jr_strOf(jm_getCurrentHomeHostNamePath_0((this))))
+        jdis = jm_append_1__hS((l_stringBuffer), jm_getCurrentHomeHostNamePath_0((this)))
         IF (jexc <> 0) THEN
             StoreFront__m_installResources_3__pOII__xAbPath_int_int = 0
             EXIT FUNCTION
@@ -1748,7 +1931,7 @@ FUNCTION StoreFront__m_installResources_3__pOII__xAbPath_int_int&& (this AS _INT
             StoreFront__m_installResources_3__pOII__xAbPath_int_int = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_append_1((l_stringBuffer), jr_strOf(jm_getCategoryPath_0((this))))
+        jdis = jm_append_1__hS((l_stringBuffer), jm_getCategoryPath_0((this)))
         IF (jexc <> 0) THEN
             StoreFront__m_installResources_3__pOII__xAbPath_int_int = 0
             EXIT FUNCTION
@@ -1811,7 +1994,7 @@ FUNCTION StoreFront__m_installMedia_3__pOII__xAbPath_int_int&& (this AS _INTEGER
             StoreFront__m_installMedia_3__pOII__xAbPath_int_int = 0
             EXIT FUNCTION
         END IF
-        l_storeAbPath = AbPath__new_2(jr_concat(URLGLOBALS__s_getWebappPath_0, jr_strOf(jm_getCurrentHomeHostNamePath_0((this)))), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
+        l_storeAbPath = AbPath__new_2(jr_concat(URLGLOBALS__s_getWebappPath_0, jm_getCurrentHomeHostNamePath_0((this))), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
         IF (jexc <> 0) THEN
             StoreFront__m_installMedia_3__pOII__xAbPath_int_int = 0
             EXIT FUNCTION

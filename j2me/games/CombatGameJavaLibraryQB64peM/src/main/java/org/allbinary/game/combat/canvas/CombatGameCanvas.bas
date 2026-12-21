@@ -130,7 +130,7 @@ FUNCTION CombatGameCanvas__m_initConfigurablePortion_1__pI&& (this AS _INTEGER64
             CombatGameCanvas__m_initConfigurablePortion_1__pI = 0
             EXIT FUNCTION
         END IF
-        IF ((jm_isFeature_1__hU((l_features), jgetf_DROPPED_ITEMS((l_gameFeatureFactory))) <> 0) _ANDALSO (jm_isFeature_1__hU((l_features), jgetf_DROPPED_ITEMS_FROM_DEATH((l_gameFeatureFactory))) <> 0)) THEN
+        IF (((jm_isFeature_1__hU((l_features), jgetf_DROPPED_ITEMS((l_gameFeatureFactory))) <> 0) _ANDALSO (jm_isFeature_1__hU((l_features), jgetf_DROPPED_ITEMS_FROM_DEATH((l_gameFeatureFactory))) <> 0)) _ANDALSO (jexc = 0)) THEN
             jdis = CombatGameCanvas__sset_basicLayerProcessor(jr_newArray(2))
             IF (jexc <> 0) THEN
                 CombatGameCanvas__m_initConfigurablePortion_1__pI = 0
@@ -146,6 +146,9 @@ FUNCTION CombatGameCanvas__m_initConfigurablePortion_1__pI&& (this AS _INTEGER64
                 CombatGameCanvas__m_initConfigurablePortion_1__pI = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            CombatGameCanvas__m_initConfigurablePortion_1__pI = 0
+            EXIT FUNCTION
         ELSE
             jdis = CombatGameCanvas__sset_basicLayerProcessor(jr_newArray(1))
             IF (jexc <> 0) THEN
@@ -174,7 +177,7 @@ FUNCTION CombatGameCanvas__m_processPlayingGame_0&& (this AS _INTEGER64)
             jfirst_N84503 = -1
             DO
                 jfirst_N84503 = 0
-                IF (NOT (jr_predec(l_index) >= 0)) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (jr_predec(l_index) >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jm_process_1__hU(jr_aget(CombatGameCanvas__sget_basicLayerProcessor, (l_index)), CombatGameCanvas__uget_gameLayerManager((this)))
@@ -202,7 +205,7 @@ FUNCTION CombatGameCanvas__m_cleanupGame_0&& (this AS _INTEGER64)
             jfirst_N84698 = -1
             DO
                 jfirst_N84698 = 0
-                IF (NOT (jr_predec(l_index) >= 0)) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (jr_predec(l_index) >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jm_clear_0(jm_getList_0(jr_aget(CombatGameCanvas__sget_basicLayerProcessor, (l_index))))

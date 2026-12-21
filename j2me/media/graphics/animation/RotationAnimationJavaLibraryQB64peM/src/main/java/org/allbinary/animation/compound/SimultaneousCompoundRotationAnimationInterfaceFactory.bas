@@ -41,12 +41,15 @@ FUNCTION SimultaneousCompoundRotationAnimationInterfaceFactory__init_2&& (this A
             EXIT FUNCTION
         END IF
         jdis = SimultaneousCompoundRotationAnimationInterfaceFactory__initFields((this))
-        IF (l_animationBehaviorFactory = AnimationBehaviorFactory__s_getInstance_0) THEN
+        IF ((l_animationBehaviorFactory = AnimationBehaviorFactory__s_getInstance_0) _ANDALSO (jexc = 0)) THEN
             jdis = ForcedLogUtil__s_log_2__hSO(jr_str("Using default AnimationBehaviorFactory with IndexedAnimationFactory"), (this))
             IF (jexc <> 0) THEN
                 SimultaneousCompoundRotationAnimationInterfaceFactory__init_2 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            SimultaneousCompoundRotationAnimationInterfaceFactory__init_2 = 0
+            EXIT FUNCTION
         END IF
     SimultaneousCompoundRotationAnimationInterfaceFactory__init_2 = 0
     EXIT FUNCTION

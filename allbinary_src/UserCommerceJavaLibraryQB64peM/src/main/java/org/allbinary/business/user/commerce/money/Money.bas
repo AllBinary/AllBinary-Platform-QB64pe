@@ -101,12 +101,15 @@ FUNCTION Money__init_b_1&& (this AS _INTEGER64, p_usDollarStr AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = Money__initFields((this))
-        IF ((l_usDollarStr <> 0) _ANDALSO (jm_isNumber_1__hS(StringValidationUtil__s_getInstance_0, (l_usDollarStr)) <> 0)) THEN
+        IF (((l_usDollarStr <> 0) _ANDALSO (jm_isNumber_1__hS(StringValidationUtil__s_getInstance_0, (l_usDollarStr)) <> 0)) _ANDALSO (jexc = 0)) THEN
             jdis = Money__uset_units((this), Long__new_1(Money__u_convertUsdToUnits_1__hS((this), (l_usDollarStr))))
             IF (jexc <> 0) THEN
                 Money__init_b_1 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            Money__init_b_1 = 0
+            EXIT FUNCTION
         END IF
     Money__init_b_1 = 0
     EXIT FUNCTION
@@ -153,8 +156,11 @@ FUNCTION Money__new_c_1&& (p_units AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Money__m_isValid_0&& (this AS _INTEGER64)
-        IF (((Money__uget_units((this)) <> 0) _ANDALSO (jm_longValue_0(Money__uget_units((this))) > 0)) _ANDALSO (jm_longValue_0(Money__uget_units((this))) < Long__sget_MAX_VALUE)) THEN
+        IF ((((Money__uget_units((this)) <> 0) _ANDALSO (jm_longValue_0(Money__uget_units((this))) > 0)) _ANDALSO (jm_longValue_0(Money__uget_units((this))) < Long__sget_MAX_VALUE)) _ANDALSO (jexc = 0)) THEN
             Money__m_isValid_0 = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            Money__m_isValid_0 = 0
             EXIT FUNCTION
         ELSE
             Money__m_isValid_0 = 0
@@ -229,7 +235,7 @@ FUNCTION Money__m_convertUnitsTo_1__pS&& (this AS _INTEGER64, p_currency AS _INT
             Money__m_convertUnitsTo_1__pS = 0
             EXIT FUNCTION
         END IF
-        IF (jm_compareTo_1__hS((l_currency), Money__uget_DEFAULT_CURRENCY((this))) = 0) THEN
+        IF ((jm_compareTo_1__hS((l_currency), Money__uget_DEFAULT_CURRENCY((this))) = 0) _ANDALSO (jexc = 0)) THEN
             l_dollar = jldiv(jm_longValue_0(Money__uget_units((this))), 100)
             IF (jexc <> 0) THEN
                 Money__m_convertUnitsTo_1__pS = 0
@@ -262,6 +268,9 @@ FUNCTION Money__m_convertUnitsTo_1__pS&& (this AS _INTEGER64, p_currency AS _INT
                 Money__m_convertUnitsTo_1__pS = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            Money__m_convertUnitsTo_1__pS = 0
+            EXIT FUNCTION
         END IF
         Money__m_convertUnitsTo_1__pS = jm_toString_0((l_stringBuffer))
         EXIT FUNCTION
@@ -288,7 +297,15 @@ FUNCTION Money__m_convertUsdToUnits_1__pS&& (this AS _INTEGER64, p_usDollarStr A
             EXIT FUNCTION
         END IF
         l_dollarStr = jgetf_EMPTY_STRING((l_stringUtil))
+        IF (jexc <> 0) THEN
+            Money__m_convertUsdToUnits_1__pS = 0
+            EXIT FUNCTION
+        END IF
         l_centsStr = jgetf_EMPTY_STRING((l_stringUtil))
+        IF (jexc <> 0) THEN
+            Money__m_convertUsdToUnits_1__pS = 0
+            EXIT FUNCTION
+        END IF
         IF (l_index < 1) THEN
             l_dollarStr = jr_newString1((l_usDollarStr))
             IF (jexc <> 0) THEN

@@ -86,12 +86,15 @@ FUNCTION PostGameCommandFactory__m_addCommands_1__pO__xMyCanvas&& (this AS _INTE
             PostGameCommandFactory__m_addCommands_1__pO__xMyCanvas = 0
             EXIT FUNCTION
         END IF
-        IF (jnot(jm_isOverScan_0((l_operatingSystemInterface))) <> 0) THEN
+        IF ((jnot(jm_isOverScan_0((l_operatingSystemInterface))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_addCommand_1__hU((l_canvas), jgetf_TOGGLE_KEYBOARD((l_gameCommandsFactory)))
             IF (jexc <> 0) THEN
                 PostGameCommandFactory__m_addCommands_1__pO__xMyCanvas = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            PostGameCommandFactory__m_addCommands_1__pO__xMyCanvas = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_addCommands_1__hO__xMyCanvas(MultiPlayerGameFeatureFactory__s_getInstance_0, (l_canvas))
         IF (jexc <> 0) THEN

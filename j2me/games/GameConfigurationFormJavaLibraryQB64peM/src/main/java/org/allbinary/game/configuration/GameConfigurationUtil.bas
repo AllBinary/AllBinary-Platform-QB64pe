@@ -155,7 +155,7 @@ FUNCTION GameConfigurationUtil__m_update_1__pO__xGameConfigurationGauge&& (this 
             GameConfigurationUtil__m_update_1__pO__xGameConfigurationGauge = 0
             EXIT FUNCTION
         END IF
-        l_value = jm_getAt_1__hU((l_smallIntegerSingletonFactory), ji((jm_getValue_0((l_gauge)) + jm_intValue_0(jm_getMinValue_0((l_gameConfiguration))))))
+        l_value = jm_getAt_1__hI((l_smallIntegerSingletonFactory), ji((jm_getValue_0((l_gauge)) + jm_intValue_0(jm_getMinValue_0((l_gameConfiguration))))))
         IF (jexc <> 0) THEN
             GameConfigurationUtil__m_update_1__pO__xGameConfigurationGauge = 0
             EXIT FUNCTION
@@ -259,7 +259,7 @@ FUNCTION GameConfigurationUtil__m_setDefault_1__pO__xGameConfigurationGauge&& (t
             GameConfigurationUtil__m_setDefault_1__pO__xGameConfigurationGauge = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setValue_1__hU((l_gameConfiguration), jm_getDefaultValue_0((l_gameConfiguration)))
+        jdis = jm_setValue_1__hU__xInteger((l_gameConfiguration), jm_getDefaultValue_0((l_gameConfiguration)))
         IF (jexc <> 0) THEN
             GameConfigurationUtil__m_setDefault_1__pO__xGameConfigurationGauge = 0
             EXIT FUNCTION
@@ -274,7 +274,7 @@ FUNCTION GameConfigurationUtil__m_updateChallange_2__pOO__xGameOptionsForm_GameC
     DIM l_gameConfigurationCentral AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N81035 AS _INTEGER64
+    DIM jfirst_N81049 AS _INTEGER64
     DIM l_item AS _INTEGER64
     DIM l_gauge AS _INTEGER64
     DIM l_name AS _INTEGER64
@@ -291,28 +291,28 @@ FUNCTION GameConfigurationUtil__m_updateChallange_2__pOO__xGameOptionsForm_GameC
             GameConfigurationUtil__m_updateChallange_2__pOO__xGameOptionsForm_GameConfiguration = 0
             EXIT FUNCTION
         END IF
-        IF (l_gameConfiguration = jgetf_CHALLENGE_LEVEL((l_gameConfigurationCentral))) THEN
+        IF ((l_gameConfiguration = jgetf_CHALLENGE_LEVEL((l_gameConfigurationCentral))) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(GameConfigurationUtil__uget_logUtil((this)), jgetf_START(GameConfigurationUtil__uget_commonStrings((this))), (this), jr_str("updateChallange"))
             IF (jexc <> 0) THEN
                 GameConfigurationUtil__m_updateChallange_2__pOO__xGameOptionsForm_GameConfiguration = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_setValue_1__hU(jgetf_COLLIDE_DAMAGE((l_gameConfigurationCentral)), jm_getValue_0((l_gameConfiguration)))
+            jdis = jm_setValue_1__hU__xInteger(jgetf_COLLIDE_DAMAGE((l_gameConfigurationCentral)), jm_getValue_0((l_gameConfiguration)))
             IF (jexc <> 0) THEN
                 GameConfigurationUtil__m_updateChallange_2__pOO__xGameOptionsForm_GameConfiguration = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_setValue_1__hU(jgetf_ATTACK_CHALLENGE_LEVEL((l_gameConfigurationCentral)), jm_getValue_0((l_gameConfiguration)))
+            jdis = jm_setValue_1__hU__xInteger(jgetf_ATTACK_CHALLENGE_LEVEL((l_gameConfigurationCentral)), jm_getValue_0((l_gameConfiguration)))
             IF (jexc <> 0) THEN
                 GameConfigurationUtil__m_updateChallange_2__pOO__xGameOptionsForm_GameConfiguration = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_setValue_1__hU(jgetf_DURABILITY_CHALLENGE_LEVEL((l_gameConfigurationCentral)), jm_getValue_0((l_gameConfiguration)))
+            jdis = jm_setValue_1__hU__xInteger(jgetf_DURABILITY_CHALLENGE_LEVEL((l_gameConfigurationCentral)), jm_getValue_0((l_gameConfiguration)))
             IF (jexc <> 0) THEN
                 GameConfigurationUtil__m_updateChallange_2__pOO__xGameOptionsForm_GameConfiguration = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_setValue_1__hU(jgetf_SPEED_CHALLENGE_LEVEL((l_gameConfigurationCentral)), jm_getValue_0((l_gameConfiguration)))
+            jdis = jm_setValue_1__hU__xInteger(jgetf_SPEED_CHALLENGE_LEVEL((l_gameConfigurationCentral)), jm_getValue_0((l_gameConfiguration)))
             IF (jexc <> 0) THEN
                 GameConfigurationUtil__m_updateChallange_2__pOO__xGameOptionsForm_GameConfiguration = 0
                 EXIT FUNCTION
@@ -324,12 +324,12 @@ FUNCTION GameConfigurationUtil__m_updateChallange_2__pOO__xGameOptionsForm_GameC
             END IF
             
                 l_index = 0
-                jfirst_N81035 = -1
+                jfirst_N81049 = -1
                 DO
-                    IF (NOT jfirst_N81035) THEN
+                    IF (NOT jfirst_N81049) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N81035 = 0
+                    jfirst_N81049 = 0
                     IF (NOT (l_index < l_size)) THEN
                         EXIT DO
                     END IF
@@ -347,26 +347,34 @@ FUNCTION GameConfigurationUtil__m_updateChallange_2__pOO__xGameOptionsForm_GameC
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    IF (l_nextGameConfiguration = jgetf_COLLIDE_DAMAGE((l_gameConfigurationCentral))) THEN
+                    IF ((l_nextGameConfiguration = jgetf_COLLIDE_DAMAGE((l_gameConfigurationCentral))) _ANDALSO (jexc = 0)) THEN
                         jdis = jm_setValue_1__hI((l_gauge), ji((jm_intValue_0(jm_getValue_0(jgetf_COLLIDE_DAMAGE((l_gameConfigurationCentral)))) - jm_intValue_0(jm_getMinValue_0((l_gameConfiguration))))))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
-                    ELSEIF (l_nextGameConfiguration = jgetf_DURABILITY_CHALLENGE_LEVEL((l_gameConfigurationCentral))) THEN
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
+                    ELSEIF ((l_nextGameConfiguration = jgetf_DURABILITY_CHALLENGE_LEVEL((l_gameConfigurationCentral))) _ANDALSO (jexc = 0)) THEN
                         jdis = jm_setValue_1__hI((l_gauge), ji((jm_intValue_0(jm_getValue_0(jgetf_DURABILITY_CHALLENGE_LEVEL((l_gameConfigurationCentral)))) - jm_intValue_0(jm_getMinValue_0((l_gameConfiguration))))))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
-                    ELSEIF (l_nextGameConfiguration = jgetf_ATTACK_CHALLENGE_LEVEL((l_gameConfigurationCentral))) THEN
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
+                    ELSEIF ((l_nextGameConfiguration = jgetf_ATTACK_CHALLENGE_LEVEL((l_gameConfigurationCentral))) _ANDALSO (jexc = 0)) THEN
                         jdis = jm_setValue_1__hI((l_gauge), ji((jm_intValue_0(jm_getValue_0(jgetf_ATTACK_CHALLENGE_LEVEL((l_gameConfigurationCentral)))) - jm_intValue_0(jm_getMinValue_0((l_gameConfiguration))))))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
-                    ELSEIF (l_nextGameConfiguration = jgetf_SPEED_CHALLENGE_LEVEL((l_gameConfigurationCentral))) THEN
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
+                    ELSEIF ((l_nextGameConfiguration = jgetf_SPEED_CHALLENGE_LEVEL((l_gameConfigurationCentral))) _ANDALSO (jexc = 0)) THEN
                         jdis = jm_setValue_1__hI((l_gauge), ji((jm_intValue_0(jm_getValue_0(jgetf_SPEED_CHALLENGE_LEVEL((l_gameConfigurationCentral)))) - jm_intValue_0(jm_getMinValue_0((l_gameConfiguration))))))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     END IF
                 END IF
                 LOOP
@@ -374,6 +382,9 @@ FUNCTION GameConfigurationUtil__m_updateChallange_2__pOO__xGameOptionsForm_GameC
                 GameConfigurationUtil__m_updateChallange_2__pOO__xGameOptionsForm_GameConfiguration = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            GameConfigurationUtil__m_updateChallange_2__pOO__xGameOptionsForm_GameConfiguration = 0
+            EXIT FUNCTION
         END IF
     GameConfigurationUtil__m_updateChallange_2__pOO__xGameOptionsForm_GameConfiguration = 0
     EXIT FUNCTION

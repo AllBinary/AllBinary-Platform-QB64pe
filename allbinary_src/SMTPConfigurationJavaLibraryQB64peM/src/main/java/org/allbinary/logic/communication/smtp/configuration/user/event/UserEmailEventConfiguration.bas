@@ -53,12 +53,15 @@ FUNCTION UserEmailEventConfiguration__init_0&& (this AS _INTEGER64)
             UserEmailEventConfiguration__init_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(UserEmailEventConfiguration__uget_logUtil((this)), jr_str("New"), (this), jr_str(" Constructor"))
             IF (jexc <> 0) THEN
                 UserEmailEventConfiguration__init_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            UserEmailEventConfiguration__init_0 = 0
+            EXIT FUNCTION
         END IF
     UserEmailEventConfiguration__init_0 = 0
     EXIT FUNCTION
@@ -94,12 +97,15 @@ FUNCTION UserEmailEventConfiguration__init_1&& (this AS _INTEGER64, p_hashMap AS
             UserEmailEventConfiguration__init_1 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_putF_3__hSOS(UserEmailEventConfiguration__uget_logUtil((this)), jr_concat(jr_str("Log: "), jr_strOf(jm_log_0((this)))), (this), jr_str(" Constructor"))
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
+            jdis = jm_putF_3__hSOS(UserEmailEventConfiguration__uget_logUtil((this)), jr_concat(jr_str("Log: "), jm_log_0((this))), (this), jr_str(" Constructor"))
             IF (jexc <> 0) THEN
                 UserEmailEventConfiguration__init_1 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            UserEmailEventConfiguration__init_1 = 0
+            EXIT FUNCTION
         END IF
     UserEmailEventConfiguration__init_1 = 0
     EXIT FUNCTION
@@ -143,7 +149,7 @@ FUNCTION UserEmailEventConfiguration__m_setEventListenerClassPath_1__pS&& (this 
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UserEmailEventConfiguration__m_log_0&& (this AS _INTEGER64)
-        UserEmailEventConfiguration__m_log_0 = jr_concat(jr_concat(jr_concat(jr_concat(jr_str(CHR$(10) + "User Email Event Log Info:"), jr_str(CHR$(10) + "Name: ")), jm_getName_0((this))), jr_str(CHR$(10) + "EventListenerClassPath: ")), jr_strOf(jm_getEventListenerClassPath_0((this))))
+        UserEmailEventConfiguration__m_log_0 = jr_concat(jr_concat(jr_concat(jr_concat(jr_str(CHR$(10) + "User Email Event Log Info:"), jr_str(CHR$(10) + "Name: ")), jm_getName_0((this))), jr_str(CHR$(10) + "EventListenerClassPath: ")), jm_getEventListenerClassPath_0((this)))
         EXIT FUNCTION
     UserEmailEventConfiguration__m_log_0 = 0
     EXIT FUNCTION

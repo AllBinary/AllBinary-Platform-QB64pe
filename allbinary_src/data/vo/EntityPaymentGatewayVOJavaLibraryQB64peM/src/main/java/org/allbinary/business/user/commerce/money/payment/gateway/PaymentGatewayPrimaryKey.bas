@@ -115,7 +115,7 @@ FUNCTION PaymentGatewayPrimaryKey__m_toString_0&& (this AS _INTEGER64)
             PaymentGatewayPrimaryKey__m_toString_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_append_1((l_stringBuffer), jr_strOf(jm_getStoreName_0((this))))
+        jdis = jm_append_1__hS((l_stringBuffer), jm_getStoreName_0((this)))
         IF (jexc <> 0) THEN
             PaymentGatewayPrimaryKey__m_toString_0 = 0
             EXIT FUNCTION

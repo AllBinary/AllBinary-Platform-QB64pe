@@ -107,7 +107,7 @@ FUNCTION BufferedWriterUtil__m_overwrite_2__pSS&& (this AS _INTEGER64, p_path AS
             BufferedWriterUtil__m_overwrite_2__pSS = 0
             EXIT FUNCTION
         END IF
-        IF (jm_exists_0((l_abFile)) <> 0) THEN
+        IF ((jm_exists_0((l_abFile)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(BufferedWriterUtil__uget_logUtil((this)), jr_concat(BufferedWriterUtil__uget_REMOVING_OLD((this)), (l_path)), (this), jgetf_CREATE(BufferedWriterUtil__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
                 BufferedWriterUtil__m_overwrite_2__pSS = 0
@@ -118,6 +118,9 @@ FUNCTION BufferedWriterUtil__m_overwrite_2__pSS&& (this AS _INTEGER64, p_path AS
                 BufferedWriterUtil__m_overwrite_2__pSS = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            BufferedWriterUtil__m_overwrite_2__pSS = 0
+            EXIT FUNCTION
         ELSE
             l_name = jm_removeNameFromPath_1__hS(AbPathData__s_getInstance_0, (l_path))
             IF (jexc <> 0) THEN
@@ -129,7 +132,10 @@ FUNCTION BufferedWriterUtil__m_overwrite_2__pSS&& (this AS _INTEGER64, p_path AS
                 BufferedWriterUtil__m_overwrite_2__pSS = 0
                 EXIT FUNCTION
             END IF
-            IF (jm_exists_0((l_abFileDirectory)) <> 0) THEN
+            IF ((jm_exists_0((l_abFileDirectory)) <> 0) _ANDALSO (jexc = 0)) THEN
+            ELSEIF (jexc <> 0) THEN
+                BufferedWriterUtil__m_overwrite_2__pSS = 0
+                EXIT FUNCTION
             ELSE
                 l_stringBuilder = StringMaker__new_0
                 IF (jexc <> 0) THEN
@@ -175,7 +181,7 @@ FUNCTION BufferedWriterUtil__m_overwrite_2__pOS__xAbFile_String&& (this AS _INTE
     DIM l_result AS _INTEGER64
     l_abFile = p_abFile
     l_data = p_data
-        IF (jm_exists_0((l_abFile)) <> 0) THEN
+        IF ((jm_exists_0((l_abFile)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(BufferedWriterUtil__uget_logUtil((this)), jr_concat(BufferedWriterUtil__uget_REMOVING_OLD((this)), jm_getPath_0((l_abFile))), (this), jgetf_CREATE(BufferedWriterUtil__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
                 BufferedWriterUtil__m_overwrite_2__pOS__xAbFile_String = 0
@@ -186,6 +192,9 @@ FUNCTION BufferedWriterUtil__m_overwrite_2__pOS__xAbFile_String&& (this AS _INTE
                 BufferedWriterUtil__m_overwrite_2__pOS__xAbFile_String = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            BufferedWriterUtil__m_overwrite_2__pOS__xAbFile_String = 0
+            EXIT FUNCTION
         ELSE
             l_name = jm_removeNameFromPath_1__hS(AbPathData__s_getInstance_0, jm_getAbsolutePath_0((l_abFile)))
             IF (jexc <> 0) THEN
@@ -197,7 +206,10 @@ FUNCTION BufferedWriterUtil__m_overwrite_2__pOS__xAbFile_String&& (this AS _INTE
                 BufferedWriterUtil__m_overwrite_2__pOS__xAbFile_String = 0
                 EXIT FUNCTION
             END IF
-            IF (jm_exists_0((l_abFileDirectory)) <> 0) THEN
+            IF ((jm_exists_0((l_abFileDirectory)) <> 0) _ANDALSO (jexc = 0)) THEN
+            ELSEIF (jexc <> 0) THEN
+                BufferedWriterUtil__m_overwrite_2__pOS__xAbFile_String = 0
+                EXIT FUNCTION
             ELSE
                 l_stringBuilder = StringMaker__new_0
                 IF (jexc <> 0) THEN

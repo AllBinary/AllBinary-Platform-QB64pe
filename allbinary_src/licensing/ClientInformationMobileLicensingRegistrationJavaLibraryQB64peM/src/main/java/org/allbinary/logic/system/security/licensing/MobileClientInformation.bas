@@ -84,24 +84,30 @@ FUNCTION MobileClientInformation__init_4&& (this AS _INTEGER64, p_name AS _INTEG
             MobileClientInformation__init_4 = 0
             EXIT FUNCTION
         END IF
-        IF (Integer__s_getInteger_1__hS((l_number)) = 0) THEN
+        IF ((Integer__s_getInteger_1__hS((l_number)) = 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setHardSale_1__hZ((this), 0)
             IF (jexc <> 0) THEN
                 MobileClientInformation__init_4 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            MobileClientInformation__init_4 = 0
+            EXIT FUNCTION
         END IF
         l_commonStrings = CommonStrings__s_getInstance_0
         IF (jexc <> 0) THEN
             MobileClientInformation__init_4 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isHardSale_0((this)) <> 0) THEN
+        IF ((jm_isHardSale_0((this)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(MobileClientInformation__uget_logUtil((this)), jr_str("Use Hard Coded Selling"), (this), jgetf_CONSTRUCTOR((l_commonStrings)))
             IF (jexc <> 0) THEN
                 MobileClientInformation__init_4 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            MobileClientInformation__init_4 = 0
+            EXIT FUNCTION
         ELSE
             jdis = jm_putF_3__hSOS(MobileClientInformation__uget_logUtil((this)), jr_str("Don't Use Hard Coded Selling"), (this), jgetf_CONSTRUCTOR((l_commonStrings)))
             IF (jexc <> 0) THEN

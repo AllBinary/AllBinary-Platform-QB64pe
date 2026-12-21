@@ -132,8 +132,11 @@ END FUNCTION
 FUNCTION CompositeGroup__m_isInGroup_1__pO__xGroup&& (this AS _INTEGER64, p_groupInterface AS _INTEGER64)
     DIM l_groupInterface AS _INTEGER64
     l_groupInterface = p_groupInterface
-        IF (jm_contains_1__hO__xGroup(CompositeGroup__uget_list((this)), (l_groupInterface)) <> 0) THEN
+        IF ((jm_contains_1__hO__xGroup(CompositeGroup__uget_list((this)), (l_groupInterface)) <> 0) _ANDALSO (jexc = 0)) THEN
             CompositeGroup__m_isInGroup_1__pO__xGroup = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            CompositeGroup__m_isInGroup_1__pO__xGroup = 0
             EXIT FUNCTION
         ELSE
             CompositeGroup__m_isInGroup_1__pO__xGroup = 0

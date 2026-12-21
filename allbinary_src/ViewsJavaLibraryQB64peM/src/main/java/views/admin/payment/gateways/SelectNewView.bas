@@ -79,18 +79,24 @@ FUNCTION SelectNewView__m_view_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             SelectNewView__m_view_0 = jm_view_0(PaymentGatewaysView__new_2(jm_getTransformInfoInterface_0((this)), (l_allGatewaysLessExisting)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(SelectNewView__uget_logUtil((this)), jgetf_EXCEPTION(SelectNewView__uget_commonStrings((this))), (this), jr_str("view"), (l_e))
                 IF (jexc <> 0) THEN
                     SelectNewView__m_view_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                SelectNewView__m_view_0 = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN

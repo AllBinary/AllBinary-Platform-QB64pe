@@ -74,7 +74,10 @@ END FUNCTION
 FUNCTION ColorUtil__m_isGreyishOrWhiteLike_1__pO__xColor&& (this AS _INTEGER64, p_color AS _INTEGER64)
     DIM l_color AS _INTEGER64
     l_color = p_color
-        IF (((jr_iabs(ji((jm_getRed_0((l_color)) - jm_getGreen_0((l_color))))) > 20) _ORELSE (jr_iabs(ji((jm_getRed_0((l_color)) - jm_getBlue_0((l_color))))) > 20)) _ORELSE (jr_iabs(ji((jm_getGreen_0((l_color)) - jm_getBlue_0((l_color))))) > 20)) THEN
+        IF ((((jr_iabs(ji((jm_getRed_0((l_color)) - jm_getGreen_0((l_color))))) > 20) _ORELSE (jr_iabs(ji((jm_getRed_0((l_color)) - jm_getBlue_0((l_color))))) > 20)) _ORELSE (jr_iabs(ji((jm_getGreen_0((l_color)) - jm_getBlue_0((l_color))))) > 20)) _ANDALSO (jexc = 0)) THEN
+            ColorUtil__m_isGreyishOrWhiteLike_1__pO__xColor = 0
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
             ColorUtil__m_isGreyishOrWhiteLike_1__pO__xColor = 0
             EXIT FUNCTION
         END IF
@@ -86,8 +89,11 @@ END FUNCTION
 FUNCTION ColorUtil__m_isDark_1__pO__xColor&& (this AS _INTEGER64, p_color AS _INTEGER64)
     DIM l_color AS _INTEGER64
     l_color = p_color
-        IF (((jm_getRed_0((l_color)) < &H77&&) _ANDALSO (jm_getRed_0((l_color)) < &H77&&)) _ANDALSO (jm_getRed_0((l_color)) < &H77&&)) THEN
+        IF ((((jm_getRed_0((l_color)) < &H77&&) _ANDALSO (jm_getRed_0((l_color)) < &H77&&)) _ANDALSO (jm_getRed_0((l_color)) < &H77&&)) _ANDALSO (jexc = 0)) THEN
             ColorUtil__m_isDark_1__pO__xColor = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            ColorUtil__m_isDark_1__pO__xColor = 0
             EXIT FUNCTION
         END IF
         ColorUtil__m_isDark_1__pO__xColor = 0

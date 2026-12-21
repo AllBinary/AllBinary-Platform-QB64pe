@@ -107,12 +107,15 @@ FUNCTION Log__m_toString_0&& (this AS _INTEGER64)
             Log__m_toString_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_getName_0((l_clazz)) <> 0) THEN
+        IF ((jm_getName_0((l_clazz)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_className = jm_getName_0((l_clazz))
             IF (jexc <> 0) THEN
                 Log__m_toString_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            Log__m_toString_0 = 0
+            EXIT FUNCTION
         END IF
         Log__m_toString_0 = jm_get_4__hSSSO(Log__uget_logFormatUtil((this)), (l_className), Log__uget_functionName((this)), Log__uget_specialMessage((this)), Log__uget_exception((this)))
         EXIT FUNCTION

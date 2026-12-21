@@ -101,23 +101,29 @@ FUNCTION OrderHistoryRequestHelper__m_setOrderStatus_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
     DIM l_error AS _INTEGER64
         DO
-            IF (jm_compareTo_1__hS(OrderHistoryRequestHelper__uget_groupId((this)), jgetf_ZERO(CommonPhoneStrings__s_getInstance_0)) <> 0) THEN
-                IF (jm_isEverythingShipped_1__hS(OrderItemsEntityFactory__s_getInstance_0, OrderHistoryRequestHelper__uget_id((this))) <> 0) THEN
+            IF ((jm_compareTo_1__hS(OrderHistoryRequestHelper__uget_groupId((this)), jgetf_ZERO(CommonPhoneStrings__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
+                IF ((jm_isEverythingShipped_1__hS(OrderItemsEntityFactory__s_getInstance_0, OrderHistoryRequestHelper__uget_id((this))) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = OrderHistoryRequestHelper__uset_status((this), OrderHistoryData__sget_SHIPPED)
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 ELSE
                     jdis = OrderHistoryRequestHelper__uset_status((this), OrderHistoryData__sget_PARTIALLYSHIPPED)
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_success = jr_concat(jr_str("Status successfully set to: "), OrderHistoryRequestHelper__uget_status((this)))
             jdis = jm_setStatus_2__hSS(OrderHistoryEntityFactory__s_getInstance_0, OrderHistoryRequestHelper__uget_id((this)), OrderHistoryRequestHelper__uget_status((this)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(OrderHistoryRequestHelper__uget_logUtil((this)), jr_str("Success"), (this), jr_str("setOrderStatus()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             OrderHistoryRequestHelper__m_setOrderStatus_0 = l_success
             EXIT FUNCTION
@@ -127,12 +133,15 @@ FUNCTION OrderHistoryRequestHelper__m_setOrderStatus_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to set order status")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(OrderHistoryRequestHelper__uget_logUtil((this)), jgetf_EXCEPTION(OrderHistoryRequestHelper__uget_commonStrings((this))), (this), jr_str("setOrderStatus()"), (l_e))
                 IF (jexc <> 0) THEN
                     OrderHistoryRequestHelper__m_setOrderStatus_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                OrderHistoryRequestHelper__m_setOrderStatus_0 = 0
+                EXIT FUNCTION
             END IF
             OrderHistoryRequestHelper__m_setOrderStatus_0 = l_error
             EXIT FUNCTION
@@ -168,11 +177,13 @@ FUNCTION OrderHistoryRequestHelper__m_setOrderStatus_1__pS&& (this AS _INTEGER64
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(OrderHistoryRequestHelper__uget_logUtil((this)), jr_str("Success"), (this), jr_str("setOrderStatus()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             OrderHistoryRequestHelper__m_setOrderStatus_1__pS = l_success
             EXIT FUNCTION
@@ -182,12 +193,15 @@ FUNCTION OrderHistoryRequestHelper__m_setOrderStatus_1__pS&& (this AS _INTEGER64
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to view order table")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(OrderHistoryRequestHelper__uget_logUtil((this)), jgetf_EXCEPTION(OrderHistoryRequestHelper__uget_commonStrings((this))), (this), jr_str("setOrderStatus(newStatus)"), (l_e))
                 IF (jexc <> 0) THEN
                     OrderHistoryRequestHelper__m_setOrderStatus_1__pS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                OrderHistoryRequestHelper__m_setOrderStatus_1__pS = 0
+                EXIT FUNCTION
             END IF
             OrderHistoryRequestHelper__m_setOrderStatus_1__pS = l_error
             EXIT FUNCTION

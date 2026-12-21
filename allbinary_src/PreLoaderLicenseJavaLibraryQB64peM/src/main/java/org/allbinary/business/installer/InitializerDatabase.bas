@@ -97,7 +97,7 @@ FUNCTION InitializerDatabase__init_2&& (this AS _INTEGER64, p_abeClientInformati
     DIM l_keyArray AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N71897 AS _INTEGER64
+    DIM jfirst_N71931 AS _INTEGER64
     DIM l_key AS _INTEGER64
     DIM l_values AS _INTEGER64
     l_abeClientInformation = p_abeClientInformation
@@ -129,14 +129,18 @@ FUNCTION InitializerDatabase__init_2&& (this AS _INTEGER64, p_abeClientInformati
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_keyArray))
+        IF (jexc <> 0) THEN
+            InitializerDatabase__init_2 = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = 0
-            jfirst_N71897 = -1
+            jfirst_N71931 = -1
             DO
-                IF (NOT jfirst_N71897) THEN
+                IF (NOT jfirst_N71931) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N71897 = 0
+                jfirst_N71931 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -278,7 +282,7 @@ FUNCTION InitializerDatabase__m_getFormData_2__pOO__xAbeClientInformationInterfa
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_setJdbcDriver_1__hO((l_dbConnectionInfo), InitializerDatabase__u_getAdminJdbcDriver_0((this)))
+            jdis = jm_setJdbcDriver_1__hS((l_dbConnectionInfo), InitializerDatabase__u_getAdminJdbcDriver_0((this)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -286,23 +290,23 @@ FUNCTION InitializerDatabase__m_getFormData_2__pOO__xAbeClientInformationInterfa
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_setUserName_1__hO((l_dbConnectionInfo), InitializerDatabase__u_getAdminDbUserName_0((this)))
+            jdis = jm_setUserName_1__hS((l_dbConnectionInfo), InitializerDatabase__u_getAdminDbUserName_0((this)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_setPassword_1__hO((l_dbConnectionInfo), InitializerDatabase__u_getAdminDbPassword_0((this)))
+            jdis = jm_setPassword_1__hS((l_dbConnectionInfo), InitializerDatabase__u_getAdminDbPassword_0((this)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_setSchema_1__hO((l_dbConnectionInfo), InitializerDatabase__u_getAdminSchema_0((this)))
+            jdis = jm_setSchema_1__hS((l_dbConnectionInfo), InitializerDatabase__u_getAdminSchema_0((this)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_setServer_1__hO((l_dbConnectionInfo), InitializerDatabase__u_getAdminServer_0((this)))
+            jdis = jm_setServer_1__hS((l_dbConnectionInfo), InitializerDatabase__u_getAdminServer_0((this)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_setPort_1__hO((l_dbConnectionInfo), InitializerDatabase__u_getAdminPort_0((this)))
+            jdis = jm_setPort_1__hS((l_dbConnectionInfo), InitializerDatabase__u_getAdminPort_0((this)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -345,7 +349,7 @@ FUNCTION InitializerDatabase__m_isJdbcDriverValid_1__pS&& (this AS _INTEGER64, p
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_commonStrings = CommonStrings__s_getInstance_0
                 IF (jexc <> 0) THEN
                     InitializerDatabase__m_isJdbcDriverValid_1__pS = 0
@@ -356,6 +360,9 @@ FUNCTION InitializerDatabase__m_isJdbcDriverValid_1__pS&& (this AS _INTEGER64, p
                     InitializerDatabase__m_isJdbcDriverValid_1__pS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                InitializerDatabase__m_isJdbcDriverValid_1__pS = 0
+                EXIT FUNCTION
             END IF
             InitializerDatabase__m_isJdbcDriverValid_1__pS = 0
             EXIT FUNCTION
@@ -371,19 +378,28 @@ FUNCTION InitializerDatabase__m_isValid_0&& (this AS _INTEGER64)
     DIM l_isValid AS _INTEGER64
     DIM l_stringValidationUtil AS _INTEGER64
         l_isValid = 1
-        IF (jnot(jm_isJdbcDriverValid_1__hS((this), InitializerDatabase__uget_adminJdbcDriver((this)))) <> 0) THEN
+        IF ((jnot(jm_isJdbcDriverValid_1__hS((this), InitializerDatabase__uget_adminJdbcDriver((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_isValid = 0
+        ELSEIF (jexc <> 0) THEN
+            InitializerDatabase__m_isValid_0 = 0
+            EXIT FUNCTION
         END IF
         l_stringValidationUtil = StringValidationUtil__s_getInstance_0
         IF (jexc <> 0) THEN
             InitializerDatabase__m_isValid_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), InitializerDatabase__uget_adminDbUserName((this)), InitializerDatabase__sget_MIN, InitializerDatabase__sget_MAX)) <> 0) THEN
+        IF ((jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), InitializerDatabase__uget_adminDbUserName((this)), InitializerDatabase__sget_MIN, InitializerDatabase__sget_MAX)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_isValid = 0
+        ELSEIF (jexc <> 0) THEN
+            InitializerDatabase__m_isValid_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), InitializerDatabase__uget_adminDbPassword((this)), InitializerDatabase__sget_MINPASSWORD, InitializerDatabase__sget_MAX)) <> 0) THEN
+        IF ((jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), InitializerDatabase__uget_adminDbPassword((this)), InitializerDatabase__sget_MINPASSWORD, InitializerDatabase__sget_MAX)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_isValid = 0
+        ELSEIF (jexc <> 0) THEN
+            InitializerDatabase__m_isValid_0 = 0
+            EXIT FUNCTION
         END IF
         InitializerDatabase__m_isValid_0 = l_isValid
         EXIT FUNCTION
@@ -431,32 +447,41 @@ FUNCTION InitializerDatabase__m_getInvalidInfo_0&& (this AS _INTEGER64)
             InitializerDatabase__m_getInvalidInfo_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jnot(jm_isJdbcDriverValid_1__hS((this), InitializerDatabase__uget_adminJdbcDriver((this)))) <> 0) THEN
+        IF ((jnot(jm_isJdbcDriverValid_1__hS((this), InitializerDatabase__uget_adminJdbcDriver((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_isJdbcDriversValid = 0
-            jdis = jm_append_1((l_stringBuffer), jr_strOf(jm_getJdbcDriverValidationInfo_1__hO((this), jm_getAdminJdbcDriver_0((this)))))
+            jdis = jm_append_1__hS((l_stringBuffer), jm_getJdbcDriverValidationInfo_1__hS((this), jm_getAdminJdbcDriver_0((this))))
             IF (jexc <> 0) THEN
                 InitializerDatabase__m_getInvalidInfo_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            InitializerDatabase__m_getInvalidInfo_0 = 0
+            EXIT FUNCTION
         END IF
         l_stringValidationUtil = StringValidationUtil__s_getInstance_0
         IF (jexc <> 0) THEN
             InitializerDatabase__m_getInvalidInfo_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), InitializerDatabase__uget_adminDbUserName((this)), InitializerDatabase__sget_MIN, InitializerDatabase__sget_MAX)) <> 0) THEN
+        IF ((jnot(jm_isValidRequired_3__hSII((l_stringValidationUtil), InitializerDatabase__uget_adminDbUserName((this)), InitializerDatabase__sget_MIN, InitializerDatabase__sget_MAX)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_concat(jr_concat(jr_concat(jr_str("Admin username should be < "), jr_strOfLong(InitializerDatabase__sget_MAX)), jr_str(" and > ")), jr_strOfLong(InitializerDatabase__sget_MIN)), jr_str(" characters in length.<br />")))
             IF (jexc <> 0) THEN
                 InitializerDatabase__m_getInvalidInfo_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            InitializerDatabase__m_getInvalidInfo_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), InitializerDatabase__uget_adminDbPassword((this)), InitializerDatabase__sget_MINPASSWORD, InitializerDatabase__sget_MAX)) <> 0) THEN
+        IF ((jnot(jm_isValidNotRequired_3__hSII((l_stringValidationUtil), InitializerDatabase__uget_adminDbPassword((this)), InitializerDatabase__sget_MINPASSWORD, InitializerDatabase__sget_MAX)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_concat(jr_concat(jr_concat(jr_str("Admin password should be < "), jr_strOfLong(InitializerDatabase__sget_MAX)), jr_str(" and > ")), jr_strOfLong(InitializerDatabase__sget_MINPASSWORD)), jr_str(" characters in length.<br />")))
             IF (jexc <> 0) THEN
                 InitializerDatabase__m_getInvalidInfo_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            InitializerDatabase__m_getInvalidInfo_0 = 0
+            EXIT FUNCTION
         END IF
         IF (jnot((l_isJdbcDriversValid)) <> 0) THEN
             jdis = jm_append_1__hS((l_stringBuffer), jm_getJdbcDriverSolutionInfo_0(InitializerData__s_getInstance_0))

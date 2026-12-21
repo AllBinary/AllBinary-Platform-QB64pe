@@ -145,13 +145,16 @@ FUNCTION ImageScaleUtil__m_createImage3_8__pOODDDDZZ__xImageCache_Image_float_fl
     l_scaleDenominatorY = p_scaleDenominatorY
     l_cached = p_cached
     l_mutable = p_mutable
-        IF (jnot(jm_isFeature_1__hU(ImageScaleUtil__uget_features((this)), jgetf_POST_IMAGE_LOADING_MODIFICATION(ImageScaleUtil__uget_gameFeatureFactory((this))))) <> 0) THEN
+        IF ((jnot(jm_isFeature_1__hU(ImageScaleUtil__uget_features((this)), jgetf_POST_IMAGE_LOADING_MODIFICATION(ImageScaleUtil__uget_gameFeatureFactory((this))))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(ImageScaleUtil__uget_logUtil((this)), ImageScaleUtil__uget_NO_COPY((this)), (this), jgetf_CONSTRUCTOR(ImageScaleUtil__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
                 ImageScaleUtil__m_createImage3_8__pOODDDDZZ__xImageCache_Image_float_float_float_float_boolean_boolean = 0
                 EXIT FUNCTION
             END IF
             ImageScaleUtil__m_createImage3_8__pOODDDDZZ__xImageCache_Image_float_float_float_float_boolean_boolean = l_originalImage
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            ImageScaleUtil__m_createImage3_8__pOODDDDZZ__xImageCache_Image_float_float_float_float_boolean_boolean = 0
             EXIT FUNCTION
         END IF
         l_width = jm_getWidth_0((l_originalImage))
@@ -165,7 +168,15 @@ FUNCTION ImageScaleUtil__m_createImage3_8__pOODDDDZZ__xImageCache_Image_float_fl
             EXIT FUNCTION
         END IF
         l_scaleX = jd2f(jd((jf((l_scaleNominatorX)) / jf((l_scaleDenominatorX)))))
+        IF (jexc <> 0) THEN
+            ImageScaleUtil__m_createImage3_8__pOODDDDZZ__xImageCache_Image_float_float_float_float_boolean_boolean = 0
+            EXIT FUNCTION
+        END IF
         l_scaleY = jd2f(jd((jf((l_scaleNominatorY)) / jf((l_scaleDenominatorY)))))
+        IF (jexc <> 0) THEN
+            ImageScaleUtil__m_createImage3_8__pOODDDDZZ__xImageCache_Image_float_float_float_float_boolean_boolean = 0
+            EXIT FUNCTION
+        END IF
         l_scaledImage = jm_createImageWH_4__hOIIZ__xImage_int_int_boolean(ImageScaleUtil__uget_imageCopyUtil((this)), (l_originalImage), jr_d2i((jd2f(jd((jf((l_scaleX)) * jf(jd2f(jl2d((l_width))))))))), jr_d2i((jd2f(jd((jf((l_scaleY)) * jf(jd2f(jl2d((l_height))))))))), (l_mutable))
         IF (jexc <> 0) THEN
             ImageScaleUtil__m_createImage3_8__pOODDDDZZ__xImageCache_Image_float_float_float_float_boolean_boolean = 0

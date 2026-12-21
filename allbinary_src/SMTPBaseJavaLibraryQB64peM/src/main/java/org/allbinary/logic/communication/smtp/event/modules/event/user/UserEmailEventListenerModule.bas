@@ -89,12 +89,15 @@ FUNCTION UserEmailEventListenerModule__m_onEmailSendRequest_1__pO__xEmailEvent&&
     DIM l_to AS _INTEGER64
     DIM l_email AS _INTEGER64
     l_emailEvent = p_emailEvent
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(UserEmailEventListenerModule__uget_logUtil((this)), jr_concat(jr_str("Add Email To Que For Sending: "), jm_toString_0((l_emailEvent))), (this), jr_str("onEmailSendRequest"))
             IF (jexc <> 0) THEN
                 UserEmailEventListenerModule__m_onEmailSendRequest_1__pO__xEmailEvent = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            UserEmailEventListenerModule__m_onEmailSendRequest_1__pO__xEmailEvent = 0
+            EXIT FUNCTION
         END IF
         l_to = jm_getMainEmail_0(UserEmailEventListenerModule__uget_userInterface((this)))
         IF (jexc <> 0) THEN

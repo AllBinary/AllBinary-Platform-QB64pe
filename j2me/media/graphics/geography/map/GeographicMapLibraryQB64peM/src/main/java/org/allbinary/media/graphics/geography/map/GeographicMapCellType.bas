@@ -87,12 +87,15 @@ FUNCTION GeographicMapCellType__init_2&& (this AS _INTEGER64, p_type AS _INTEGER
                 GeographicMapCellType__init_2 = 0
                 EXIT FUNCTION
             END IF
-            IF ((jr_aget((l_geographicMapCellTypeArray), (l_type)) = 0) _ORELSE (l_reset = 1)) THEN
+            IF (((jr_aget((l_geographicMapCellTypeArray), (l_type)) = 0) _ORELSE (l_reset = 1)) _ANDALSO (jexc = 0)) THEN
                 jdis = jr_aset((l_geographicMapCellTypeArray), (l_type), (this))
                 IF (jexc <> 0) THEN
                     GeographicMapCellType__init_2 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                GeographicMapCellType__init_2 = 0
+                EXIT FUNCTION
             ELSE
                 IF (l_reset <> (-1)) THEN
                     jdis = jthrow(RuntimeException__new_0)

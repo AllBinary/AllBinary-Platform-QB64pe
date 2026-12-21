@@ -74,7 +74,7 @@ FUNCTION AndroidGameStatistics__init_0&& (this AS _INTEGER64)
                     l_index = ji((l_index + 1))
                 END IF
                 jfirst_N66951 = 0
-                IF (NOT (l_index < jr_alen(AndroidGameStatistics__uget_ANDROID_STRING_ARRAY((this))))) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen(AndroidGameStatistics__uget_ANDROID_STRING_ARRAY((this)))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jr_aset(AndroidGameStatistics__uget_ANDROID_STRING_ARRAY((this)), (l_index), jgetf_EMPTY_STRING((l_stringUtil)))
@@ -150,7 +150,7 @@ FUNCTION AndroidGameStatistics__m_toStringArray_0&& (this AS _INTEGER64)
                     l_index = ji((l_index + 1))
                 END IF
                 jfirst_N67467 = 0
-                IF (NOT (l_index < jr_alen((l_stringArray)))) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_stringArray))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jr_aset(AndroidGameStatistics__uget_ANDROID_STRING_ARRAY((this)), (l_index), jr_aget((l_stringArray), (l_index)))

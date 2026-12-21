@@ -93,6 +93,9 @@ FUNCTION ViewHelper__m_view_0&& (this AS _INTEGER64)
     DIM l_error AS _INTEGER64
         DO
             ViewHelper__m_view_0 = jm_view_0(ViewHelper__uget_componentInterface((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -109,12 +112,15 @@ FUNCTION ViewHelper__m_view_0&& (this AS _INTEGER64)
             ELSE
                 l_error = jr_concat((l_error), jr_str("Unknown"))
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(ViewHelper__uget_logUtil((this)), jgetf_EXCEPTION(ViewHelper__uget_commonStrings((this))), (this), jr_str("view()"), (l_e))
                 IF (jexc <> 0) THEN
                     ViewHelper__m_view_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                ViewHelper__m_view_0 = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
@@ -152,12 +158,15 @@ FUNCTION ViewHelper__m_toXmlDoc_0&& (this AS _INTEGER64)
             ELSE
                 l_error = jr_concat((l_error), jr_str("Unknown"))
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(ViewHelper__uget_logUtil((this)), jgetf_EXCEPTION(ViewHelper__uget_commonStrings((this))), (this), jr_str("view()"), (l_e))
                 IF (jexc <> 0) THEN
                     ViewHelper__m_toXmlDoc_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                ViewHelper__m_toXmlDoc_0 = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN

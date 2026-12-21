@@ -100,7 +100,7 @@ FUNCTION UniqueIdGenerator__m_initialize_1__pI&& (this AS _INTEGER64, p_value AS
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_IDLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_IDLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_commonStrings = CommonStrings__s_getInstance_0
                 IF (jexc <> 0) THEN
                     UniqueIdGenerator__m_initialize_1__pI = 0
@@ -111,6 +111,9 @@ FUNCTION UniqueIdGenerator__m_initialize_1__pI&& (this AS _INTEGER64, p_value AS
                     UniqueIdGenerator__m_initialize_1__pI = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                UniqueIdGenerator__m_initialize_1__pI = 0
+                EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
@@ -139,9 +142,11 @@ FUNCTION UniqueIdGenerator__m_getNext_0&& (this AS _INTEGER64)
     DIM l_idFile AS _INTEGER64
     DIM l_idOutFile AS _INTEGER64
     DIM l_idLong AS _INTEGER64
+    DIM jreturning AS _INTEGER64
     DIM l_e AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
-    DIM jsave_N73346 AS _INTEGER64
+    DIM jsaver_N73360 AS _INTEGER64
+    DIM jsave_N73360 AS _INTEGER64
         l_idData = 0
         l_idOutData = 0
         DO
@@ -149,7 +154,7 @@ FUNCTION UniqueIdGenerator__m_getNext_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_idData = AbDataInputStream__new_1((l_idFile))
+            jdis = jasg(l_idData, AbDataInputStream__new_1((l_idFile)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -161,7 +166,7 @@ FUNCTION UniqueIdGenerator__m_getNext_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_idOutData = AbDataOutputStream__new_1((l_idOutFile))
+            jdis = jasg(l_idOutData, AbDataOutputStream__new_1((l_idOutFile)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -174,28 +179,38 @@ FUNCTION UniqueIdGenerator__m_getNext_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             UniqueIdGenerator__m_getNext_0 = jm_toString_0((l_idLong))
-            EXIT FUNCTION
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jreturning = -1
+            EXIT DO
             EXIT DO
         LOOP
+        DO
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_IDLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_IDLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_commonStrings = CommonStrings__s_getInstance_0
                 IF (jexc <> 0) THEN
-                    UniqueIdGenerator__m_getNext_0 = 0
-                    EXIT FUNCTION
+                    EXIT DO
                 END IF
                 jdis = jm_put_4__hSOSU(UniqueIdGenerator__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jr_str("getNext"), (l_e))
                 IF (jexc <> 0) THEN
-                    UniqueIdGenerator__m_getNext_0 = 0
-                    EXIT FUNCTION
+                    EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             UniqueIdGenerator__m_getNext_0 = jr_str("Error")
-            EXIT FUNCTION
+            jreturning = -1
+            EXIT DO
         END IF
-            jsave_N73346 = jexc
+            EXIT DO
+        LOOP
+            jsaver_N73360 = jreturning
+            jreturning = 0
+            jsave_N73360 = jexc
             jexc = 0
             jdis = jm_close_1__hO__xAbDataInputStream(StreamUtil__s_getInstance_0, (l_idData))
             IF (jexc <> 0) THEN
@@ -208,8 +223,12 @@ FUNCTION UniqueIdGenerator__m_getNext_0&& (this AS _INTEGER64)
                 EXIT FUNCTION
             END IF
             IF (jexc = 0) THEN
-                jexc = jsave_N73346
+                jexc = jsave_N73360
+                jreturning = jsaver_N73360
             END IF
+        IF ((jreturning <> 0) _ANDALSO (jexc = 0)) THEN
+            EXIT FUNCTION
+        END IF
         IF (jexc <> 0) THEN
             UniqueIdGenerator__m_getNext_0 = 0
             EXIT FUNCTION

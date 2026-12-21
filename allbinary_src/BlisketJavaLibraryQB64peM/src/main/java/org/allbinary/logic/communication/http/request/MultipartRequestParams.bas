@@ -111,7 +111,7 @@ FUNCTION MultipartRequestParams__m_processMultipartRequest_1__pO__xHttpServletRe
     DIM l_fileItemArray AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N79245 AS _INTEGER64
+    DIM jfirst_N79259 AS _INTEGER64
     DIM l_fileItem AS _INTEGER64
     DIM l_name AS _INTEGER64
     DIM l_e AS _INTEGER64
@@ -126,25 +126,30 @@ FUNCTION MultipartRequestParams__m_processMultipartRequest_1__pO__xHttpServletRe
                 EXIT DO
             END IF
             IF (l_multipartRequestList <> 0) THEN
-                IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_HTTPREQUEST(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_HTTPREQUEST(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_putF_3__hSOS(MultipartRequestParams__uget_logUtil((this)), jr_concat(jr_str("FileItem List Size: "), jr_strOfLong(jm_size_0((l_multipartRequestList)))), (this), jr_str("processMultipartRequest()"))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 l_fileItemArray = jm_toArray_0((l_multipartRequestList))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
                 l_size = jr_alen((l_fileItemArray))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
                 
                     l_index = 0
-                    jfirst_N79245 = -1
+                    jfirst_N79259 = -1
                     DO
-                        IF (NOT jfirst_N79245) THEN
+                        IF (NOT jfirst_N79259) THEN
                             l_index = ji((l_index + 1))
                         END IF
-                        jfirst_N79245 = 0
+                        jfirst_N79259 = 0
                         IF (NOT (l_index < l_size)) THEN
                             EXIT DO
                         END IF
@@ -156,11 +161,13 @@ FUNCTION MultipartRequestParams__m_processMultipartRequest_1__pO__xHttpServletRe
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    IF (jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_name)) <> 0) THEN
+                    IF ((jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_name)) <> 0) _ANDALSO (jexc = 0)) THEN
                         jdis = jm_put_2__hUS((l_specialRequest), jm_getFieldName_0((l_fileItem)), jm_getString_0((l_fileItem)))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     ELSE
                         jdis = jm_put_2__hUO((l_specialRequest), jm_getFieldName_0((l_fileItem)), (l_fileItem))
                         IF (jexc <> 0) THEN
@@ -171,11 +178,13 @@ FUNCTION MultipartRequestParams__m_processMultipartRequest_1__pO__xHttpServletRe
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_HTTPREQUEST(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_HTTPREQUEST(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_putF_3__hSOS(MultipartRequestParams__uget_logUtil((this)), jr_concat(jr_str("Special Request Data: "), jm_toString_0((l_specialRequest))), (this), jr_str("processMultipartRequest()"))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 jdis = jm_setSpecial_0((this))
                 IF (jexc <> 0) THEN
@@ -191,12 +200,15 @@ FUNCTION MultipartRequestParams__m_processMultipartRequest_1__pO__xHttpServletRe
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_InvalidContentTypeException)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_HTTPREQUEST(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_HTTPREQUEST(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(MultipartRequestParams__uget_logUtil((this)), jr_str("Using Normal RequestParams"), (this), jr_str("processMultipartRequest()"))
                 IF (jexc <> 0) THEN
                     MultipartRequestParams__m_processMultipartRequest_1__pO__xHttpServletRequest = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                MultipartRequestParams__m_processMultipartRequest_1__pO__xHttpServletRequest = 0
+                EXIT FUNCTION
             END IF
             jdis = RequestParams__m_setMap_1__hU((this), jm_getParameterMap_0((l_request)))
             IF (jexc <> 0) THEN
@@ -206,12 +218,15 @@ FUNCTION MultipartRequestParams__m_processMultipartRequest_1__pO__xHttpServletRe
         ELSEIF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_HTTPREQUESTERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_HTTPREQUESTERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(MultipartRequestParams__uget_logUtil((this)), jr_str("Should Not Occur"), (this), jr_str("processMultipartRequest()"))
                 IF (jexc <> 0) THEN
                     MultipartRequestParams__m_processMultipartRequest_1__pO__xHttpServletRequest = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                MultipartRequestParams__m_processMultipartRequest_1__pO__xHttpServletRequest = 0
+                EXIT FUNCTION
             END IF
             jdis = RequestParams__m_setMap_1__hU((this), jm_getParameterMap_0((l_request)))
             IF (jexc <> 0) THEN

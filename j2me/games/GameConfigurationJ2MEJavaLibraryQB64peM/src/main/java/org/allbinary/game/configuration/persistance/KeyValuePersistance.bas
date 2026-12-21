@@ -93,7 +93,7 @@ FUNCTION KeyValuePersistance__m_loadAllSize_2__pOI__xAbeClientInformationInterfa
     l_size = p_size
         l_recordStore = NullRecordStore__sget_NULL_RECORD_STORE
         DO
-            l_recordStore = RecordStore__s_openRecordStore_2__hUZ(jm_getRecordId_1__hO__xAbeClientInformationInterface((this), (l_abeClientInformation)), 1)
+            jdis = jasg(l_recordStore, RecordStore__s_openRecordStore_2__hSZ(jm_getRecordId_1__hO__xAbeClientInformationInterface((this), (l_abeClientInformation)), 1))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -115,7 +115,7 @@ FUNCTION KeyValuePersistance__m_loadAllSize_2__pOI__xAbeClientInformationInterfa
             l_recordAsBytes = 0
             l_byteArrayInputStream = 0
             l_inputStream = 0
-            DO WHILE (jm_hasNextElement_0((l_recordEnum)) <> 0)
+            DO WHILE ((jm_hasNextElement_0((l_recordEnum)) <> 0) _ANDALSO (jexc = 0))
                 l_id = jm_nextRecordId_0((l_recordEnum))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -128,20 +128,20 @@ FUNCTION KeyValuePersistance__m_loadAllSize_2__pOI__xAbeClientInformationInterfa
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_recordAsBytes = jm_getRecord_2__hOI__xRecordStore_int(KeyValuePersistance__uget_tsUtil((this)), (l_recordStore), (l_id))
+                jdis = jasg(l_recordAsBytes, jm_getRecord_2__hOI__xRecordStore_int(KeyValuePersistance__uget_tsUtil((this)), (l_recordStore), (l_id)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
                 IF (l_recordAsBytes <> 0) THEN
-                    l_byteArrayInputStream = ByteArrayInputStream__new_1((l_recordAsBytes))
+                    jdis = jasg(l_byteArrayInputStream, ByteArrayInputStream__new_1((l_recordAsBytes)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    l_inputStream = DataInputStream__new_1((l_byteArrayInputStream))
+                    jdis = jasg(l_inputStream, DataInputStream__new_1((l_byteArrayInputStream)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    l_hashtable = ABHashtable__new_0
+                    jdis = jasg(l_hashtable, ABHashtable__new_0)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -156,7 +156,7 @@ FUNCTION KeyValuePersistance__m_loadAllSize_2__pOI__xAbeClientInformationInterfa
                             IF (NOT (l_index < l_size)) THEN
                                 EXIT DO
                             END IF
-                        l_name = jm_readUTF_0((l_inputStream))
+                        jdis = jasg(l_name, jm_readUTF_0((l_inputStream)))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
@@ -164,7 +164,7 @@ FUNCTION KeyValuePersistance__m_loadAllSize_2__pOI__xAbeClientInformationInterfa
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
-                        l_value = jm_readUTF_0((l_inputStream))
+                        jdis = jasg(l_value, jm_readUTF_0((l_inputStream)))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
@@ -180,7 +180,7 @@ FUNCTION KeyValuePersistance__m_loadAllSize_2__pOI__xAbeClientInformationInterfa
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_add_1__hU(KeyValuePersistance__uget_idList((this)), jm_getAt_1__hI((l_smallIntegerSingletonFactory), (l_id)))
+                    jdis = jm_add_1__hU__xInteger(KeyValuePersistance__uget_idList((this)), jm_getAt_1__hI((l_smallIntegerSingletonFactory), (l_id)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -191,15 +191,17 @@ FUNCTION KeyValuePersistance__m_loadAllSize_2__pOI__xAbeClientInformationInterfa
             END IF
             EXIT DO
         LOOP
+        DO
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
-                KeyValuePersistance__m_loadAllSize_2__pOI__xAbeClientInformationInterface_int = 0
-                EXIT FUNCTION
+                EXIT DO
             END IF
         END IF
+            EXIT DO
+        LOOP
             jsave_N71900 = jexc
             jexc = 0
             IF (l_recordStore <> 0) THEN
@@ -249,7 +251,7 @@ FUNCTION KeyValuePersistance__m_save_2__pOO__xAbeClientInformationInterface_ABHa
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_recordStore = RecordStore__s_openRecordStore_2__hUZ(jm_getRecordId_1__hO__xAbeClientInformationInterface((this), (l_abeClientInformation)), 1)
+            jdis = jasg(l_recordStore, RecordStore__s_openRecordStore_2__hSZ(jm_getRecordId_1__hO__xAbeClientInformationInterface((this), (l_abeClientInformation)), 1))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -272,6 +274,9 @@ FUNCTION KeyValuePersistance__m_save_2__pOO__xAbeClientInformationInterface_ABHa
             END IF
             l_anyType = 0
             l_size = jr_alen((l_objectArray))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             
                 l_index = 0
                 jfirst_N74004 = -1
@@ -291,11 +296,11 @@ FUNCTION KeyValuePersistance__m_save_2__pOO__xAbeClientInformationInterface_ABHa
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_anyType = jr_aget((l_objectArray), (l_index))
+                jdis = jasg(l_anyType, jr_aget((l_objectArray), (l_index)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_value = jm_get_1__hO__xAny((l_hashtable), (l_anyType))
+                jdis = jasg(l_value, jm_get_1__hO__xAny((l_hashtable), (l_anyType)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -321,15 +326,17 @@ FUNCTION KeyValuePersistance__m_save_2__pOO__xAbeClientInformationInterface_ABHa
             END IF
             EXIT DO
         LOOP
+        DO
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
-                KeyValuePersistance__m_save_2__pOO__xAbeClientInformationInterface_ABHashtable = 0
-                EXIT FUNCTION
+                EXIT DO
             END IF
         END IF
+            EXIT DO
+        LOOP
             jsave_N73345 = jexc
             jexc = 0
             IF (l_recordStore <> 0) THEN

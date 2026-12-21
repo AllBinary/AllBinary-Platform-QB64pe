@@ -62,7 +62,7 @@ FUNCTION LogUserEmailEventListenerModule__m_onEmailSendRequest_1__pO__xEmailEven
     DIM l_userEmailInfoEvent AS _INTEGER64
     DIM l_message AS _INTEGER64
     l_userEmailInfoEvent = p_userEmailInfoEvent
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_message = jr_concat(jr_str("Logging EmailEvent - Temporary Listener for debugging." + CHR$(10) + CHR$(10)), jm_toString_0((l_userEmailInfoEvent)))
             IF (jexc <> 0) THEN
                 LogUserEmailEventListenerModule__m_onEmailSendRequest_1__pO__xEmailEvent = 0
@@ -73,6 +73,9 @@ FUNCTION LogUserEmailEventListenerModule__m_onEmailSendRequest_1__pO__xEmailEven
                 LogUserEmailEventListenerModule__m_onEmailSendRequest_1__pO__xEmailEvent = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            LogUserEmailEventListenerModule__m_onEmailSendRequest_1__pO__xEmailEvent = 0
+            EXIT FUNCTION
         END IF
     LogUserEmailEventListenerModule__m_onEmailSendRequest_1__pO__xEmailEvent = 0
     EXIT FUNCTION

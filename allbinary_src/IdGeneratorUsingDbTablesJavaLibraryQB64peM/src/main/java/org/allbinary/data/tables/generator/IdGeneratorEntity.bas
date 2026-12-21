@@ -104,12 +104,15 @@ FUNCTION IdGeneratorEntity__m_get_1__pS&& (this AS _INTEGER64, p_name AS _INTEGE
             IdGeneratorEntity__m_get_1__pS = 0
             EXIT FUNCTION
         END IF
-        IF (jm_compareTo_1__hS((jm_get_1__hS((l_hashMap), IdGeneratorEntity__uget_NAME((this)))), (l_name)) <> 0) THEN
+        IF ((jm_compareTo_1__hS((jm_get_1__hS((l_hashMap), IdGeneratorEntity__uget_NAME((this)))), (l_name)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jthrow(Exception__new_1(jr_str("results do not match")))
             IF (jexc <> 0) THEN
                 IdGeneratorEntity__m_get_1__pS = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            IdGeneratorEntity__m_get_1__pS = 0
+            EXIT FUNCTION
         END IF
         l_value = jm_get_1__hS((l_hashMap), IdGeneratorEntity__uget_VALUE((this)))
         IF (jexc <> 0) THEN
@@ -130,7 +133,7 @@ FUNCTION IdGeneratorEntity__m_insert_1__pO__xBasicArrayList&& (this AS _INTEGER6
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_putF_3__hSOU(IdGeneratorEntity__uget_logUtil((this)), jgetf_SUCCESS(IdGeneratorEntity__uget_commonStrings((this))), (this), IdGeneratorEntity__uget_INSERT((this)))
+            jdis = jm_putF_3__hSOS(IdGeneratorEntity__uget_logUtil((this)), jgetf_SUCCESS(IdGeneratorEntity__uget_commonStrings((this))), (this), IdGeneratorEntity__uget_INSERT((this)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -139,7 +142,7 @@ FUNCTION IdGeneratorEntity__m_insert_1__pO__xBasicArrayList&& (this AS _INTEGER6
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            jdis = jm_put_4__hSOUU(IdGeneratorEntity__uget_logUtil((this)), jgetf_FAILURE(IdGeneratorEntity__uget_commonStrings((this))), (this), IdGeneratorEntity__uget_INSERT((this)), (l_e))
+            jdis = jm_put_4__hSOSU(IdGeneratorEntity__uget_logUtil((this)), jgetf_FAILURE(IdGeneratorEntity__uget_commonStrings((this))), (this), IdGeneratorEntity__uget_INSERT((this)), (l_e))
             IF (jexc <> 0) THEN
                 IdGeneratorEntity__m_insert_1__pO__xBasicArrayList = 0
                 EXIT FUNCTION

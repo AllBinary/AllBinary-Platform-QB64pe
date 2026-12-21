@@ -97,12 +97,15 @@ FUNCTION SmallInsert__m_atBeginning_1__pS&& (this AS _INTEGER64, p_text AS _INTE
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_IDLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_IDLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(SmallInsert__uget_logUtil((this)), jgetf_EXCEPTION(SmallInsert__uget_commonStrings((this))), (this), jr_str("insertAtBeginning"), (l_e))
                 IF (jexc <> 0) THEN
                     SmallInsert__m_atBeginning_1__pS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                SmallInsert__m_atBeginning_1__pS = 0
+                EXIT FUNCTION
             END IF
             SmallInsert__m_atBeginning_1__pS = 0
             EXIT FUNCTION
@@ -138,7 +141,7 @@ FUNCTION SmallInsert__m_after_2__pSS&& (this AS _INTEGER64, p_text AS _INTEGER64
                 SmallInsert__m_after_2__pSS = 0
                 EXIT FUNCTION
             END IF
-            l_index = ji((l_index + jm_length_0((l_after))))
+            jdis = jasg(l_index, ji((l_index + jm_length_0((l_after)))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -177,12 +180,15 @@ FUNCTION SmallInsert__m_after_2__pSS&& (this AS _INTEGER64, p_text AS _INTEGER64
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_IDLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_IDLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(SmallInsert__uget_logUtil((this)), jgetf_EXCEPTION(SmallInsert__uget_commonStrings((this))), (this), jr_str("after"), (l_e))
                 IF (jexc <> 0) THEN
                     SmallInsert__m_after_2__pSS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                SmallInsert__m_after_2__pSS = 0
+                EXIT FUNCTION
             END IF
             SmallInsert__m_after_2__pSS = 0
             EXIT FUNCTION
@@ -220,12 +226,15 @@ FUNCTION SmallInsert__m_atEnd_1__pS&& (this AS _INTEGER64, p_text AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_IDLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_IDLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(SmallInsert__uget_logUtil((this)), jgetf_EXCEPTION(SmallInsert__uget_commonStrings((this))), (this), jr_str("insertAtEnd"), (l_e))
                 IF (jexc <> 0) THEN
                     SmallInsert__m_atEnd_1__pS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                SmallInsert__m_atEnd_1__pS = 0
+                EXIT FUNCTION
             END IF
             SmallInsert__m_atEnd_1__pS = 0
             EXIT FUNCTION

@@ -55,7 +55,7 @@ END FUNCTION
 FUNCTION FontFamilyView__init_1&& (this AS _INTEGER64, p_node AS _INTEGER64)
     DIM l_node AS _INTEGER64
     l_node = p_node
-        jdis = CssPropertyView__init_1((this), CssProperty__new_1((l_node)))
+        jdis = CssPropertyView__init_1((this), CssProperty__new_b_1((l_node)))
         IF (jexc <> 0) THEN
             FontFamilyView__init_1 = 0
             EXIT FUNCTION

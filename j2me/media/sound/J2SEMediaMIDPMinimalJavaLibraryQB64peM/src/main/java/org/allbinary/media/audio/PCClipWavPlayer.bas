@@ -59,11 +59,11 @@ FUNCTION PCClipWavPlayer__init_1&& (this AS _INTEGER64, p_inputStream AS _INTEGE
             EXIT FUNCTION
         END IF
         DO
-            l_audioInputStream = AudioSystem__s_getAudioInputStream_1__hO__xInputStream((l_inputStream))
+            jdis = jasg(l_audioInputStream, AudioSystem__s_getAudioInputStream_1__hO__xInputStream((l_inputStream)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_clip = jm_create_1__hO__xAudioInputStream((this), (l_audioInputStream))
+            jdis = jasg(l_clip, jm_create_1__hO__xAudioInputStream((this), (l_audioInputStream)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -296,10 +296,10 @@ FUNCTION PCClipWavPlayer__m_update_1__pO__xLineEvent&& (this AS _INTEGER64, p_ev
     DIM l_event AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N85875 AS _INTEGER64
+    DIM jfirst_N86094 AS _INTEGER64
     DIM l_listener AS _INTEGER64
     l_event = p_event
-        IF (jm_equals_1__hU(jm_getType_0((l_event)), jgetf_STOP(LineEvent__sget_Type)) <> 0) THEN
+        IF ((jm_equals_1__hU(jm_getType_0((l_event)), jgetf_STOP(LineEvent__sget_Type)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_size = jm_size_0(PCClipWavPlayer__uget_listenersList((this)))
             IF (jexc <> 0) THEN
                 PCClipWavPlayer__m_update_1__pO__xLineEvent = 0
@@ -307,12 +307,12 @@ FUNCTION PCClipWavPlayer__m_update_1__pO__xLineEvent&& (this AS _INTEGER64, p_ev
             END IF
             
                 l_index = 0
-                jfirst_N85875 = -1
+                jfirst_N86094 = -1
                 DO
-                    IF (NOT jfirst_N85875) THEN
+                    IF (NOT jfirst_N86094) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N85875 = 0
+                    jfirst_N86094 = 0
                     IF (NOT (l_index < l_size)) THEN
                         EXIT DO
                     END IF
@@ -329,6 +329,9 @@ FUNCTION PCClipWavPlayer__m_update_1__pO__xLineEvent&& (this AS _INTEGER64, p_ev
                 PCClipWavPlayer__m_update_1__pO__xLineEvent = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            PCClipWavPlayer__m_update_1__pO__xLineEvent = 0
+            EXIT FUNCTION
         END IF
     PCClipWavPlayer__m_update_1__pO__xLineEvent = 0
     EXIT FUNCTION

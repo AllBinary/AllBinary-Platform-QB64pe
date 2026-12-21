@@ -62,8 +62,11 @@ END FUNCTION
 FUNCTION HtmlMetaAttributeData__m_equals_1__pO__xHtmlMetaAttributeData&& (this AS _INTEGER64, p_htmlMetaAttributeData AS _INTEGER64)
     DIM l_htmlMetaAttributeData AS _INTEGER64
     l_htmlMetaAttributeData = p_htmlMetaAttributeData
-        IF (jgetf_id((l_htmlMetaAttributeData)) = HtmlMetaAttributeData__uget_id((this))) THEN
+        IF ((jgetf_id((l_htmlMetaAttributeData)) = HtmlMetaAttributeData__uget_id((this))) _ANDALSO (jexc = 0)) THEN
             HtmlMetaAttributeData__m_equals_1__pO__xHtmlMetaAttributeData = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            HtmlMetaAttributeData__m_equals_1__pO__xHtmlMetaAttributeData = 0
             EXIT FUNCTION
         ELSE
             HtmlMetaAttributeData__m_equals_1__pO__xHtmlMetaAttributeData = 0

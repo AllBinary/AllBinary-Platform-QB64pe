@@ -142,7 +142,7 @@ FUNCTION HtmlSelect__m_addOptions_1__pS&& (this AS _INTEGER64, p_fileName AS _IN
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            DO WHILE (jm_hasNext_0((l_lineReader)) <> 0)
+            DO WHILE ((jm_hasNext_0((l_lineReader)) <> 0) _ANDALSO (jexc = 0))
                 l_option = jm_next_0((l_lineReader))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -199,7 +199,7 @@ FUNCTION HtmlSelect__m_getOptions_0&& (this AS _INTEGER64)
     DIM l_optionsArray AS _INTEGER64
     DIM l_optionsSize AS _INTEGER64
     DIM l_i AS _INTEGER64
-    DIM jfirst_N70350 AS _INTEGER64
+    DIM jfirst_N70364 AS _INTEGER64
     DIM l_value AS _INTEGER64
         l_stringUtil = StringUtil__s_getInstance_0
         IF (jexc <> 0) THEN
@@ -207,20 +207,28 @@ FUNCTION HtmlSelect__m_getOptions_0&& (this AS _INTEGER64)
             EXIT FUNCTION
         END IF
         l_result = jgetf_EMPTY_STRING((l_stringUtil))
+        IF (jexc <> 0) THEN
+            HtmlSelect__m_getOptions_0 = 0
+            EXIT FUNCTION
+        END IF
         l_optionsArray = jm_toArray_0(HtmlSelect__uget_options((this)))
         IF (jexc <> 0) THEN
             HtmlSelect__m_getOptions_0 = 0
             EXIT FUNCTION
         END IF
         l_optionsSize = jr_alen((l_optionsArray))
+        IF (jexc <> 0) THEN
+            HtmlSelect__m_getOptions_0 = 0
+            EXIT FUNCTION
+        END IF
         
             l_i = 0
-            jfirst_N70350 = -1
+            jfirst_N70364 = -1
             DO
-                IF (NOT jfirst_N70350) THEN
+                IF (NOT jfirst_N70364) THEN
                     l_i = ji((l_i + 1))
                 END IF
-                jfirst_N70350 = 0
+                jfirst_N70364 = 0
                 IF (NOT (l_i < l_optionsSize)) THEN
                     EXIT DO
                 END IF
@@ -228,11 +236,13 @@ FUNCTION HtmlSelect__m_getOptions_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF ((l_value <> 0) _ANDALSO (jm_compareTo_1__hS((l_value), jgetf_EMPTY_STRING((l_stringUtil))) <> 0)) THEN
+            IF (((l_value <> 0) _ANDALSO (jm_compareTo_1__hS((l_value), jgetf_EMPTY_STRING((l_stringUtil))) <> 0)) _ANDALSO (jexc = 0)) THEN
                 l_result = jr_concat((l_result), HtmlSelect__uget_STARTOPTION((this)))
                 l_result = jr_concat((l_result), HtmlSelect__uget_END((this)))
                 l_result = jr_concat((l_result), (l_value))
                 l_result = jr_concat((l_result), HtmlSelect__uget_ENDOPTION((this)))
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
@@ -250,7 +260,7 @@ FUNCTION HtmlSelect__m_toString_0&& (this AS _INTEGER64)
     DIM l_attributeKeys AS _INTEGER64
     DIM l_attributeSize AS _INTEGER64
     DIM l_i AS _INTEGER64
-    DIM jfirst_N71111 AS _INTEGER64
+    DIM jfirst_N71125 AS _INTEGER64
     DIM l_key AS _INTEGER64
     DIM l_value AS _INTEGER64
         l_stringUtil = StringUtil__s_getInstance_0
@@ -259,12 +269,20 @@ FUNCTION HtmlSelect__m_toString_0&& (this AS _INTEGER64)
             EXIT FUNCTION
         END IF
         l_result = jgetf_EMPTY_STRING((l_stringUtil))
+        IF (jexc <> 0) THEN
+            HtmlSelect__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
         l_attributeKeys = jm_toArray_0(jm_keySet_0(HtmlSelect__uget_otherAttributes((this))))
         IF (jexc <> 0) THEN
             HtmlSelect__m_toString_0 = 0
             EXIT FUNCTION
         END IF
         l_attributeSize = jr_alen((l_attributeKeys))
+        IF (jexc <> 0) THEN
+            HtmlSelect__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
         l_result = HtmlSelect__uget_before((this))
         l_result = jr_concat((l_result), HtmlSelect__uget_STARTSELECT((this)))
         l_result = jr_concat((l_result), HtmlSelect__uget_NAME((this)))
@@ -275,12 +293,12 @@ FUNCTION HtmlSelect__m_toString_0&& (this AS _INTEGER64)
         l_result = jr_concat((l_result), jr_str(CHR$(34) + " "))
         
             l_i = 0
-            jfirst_N71111 = -1
+            jfirst_N71125 = -1
             DO
-                IF (NOT jfirst_N71111) THEN
+                IF (NOT jfirst_N71125) THEN
                     l_i = ji((l_i + 1))
                 END IF
-                jfirst_N71111 = 0
+                jfirst_N71125 = 0
                 IF (NOT (l_i < l_attributeSize)) THEN
                     EXIT DO
                 END IF
@@ -292,22 +310,27 @@ FUNCTION HtmlSelect__m_toString_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF ((l_value <> 0) _ANDALSO (jm_compareTo_1__hS((l_value), jgetf_EMPTY_STRING((l_stringUtil))) <> 0)) THEN
+            IF (((l_value <> 0) _ANDALSO (jm_compareTo_1__hS((l_value), jgetf_EMPTY_STRING((l_stringUtil))) <> 0)) _ANDALSO (jexc = 0)) THEN
                 l_result = jr_concat((l_result), (l_key))
                 l_result = jr_concat((l_result), jr_str("=" + CHR$(34)))
                 l_result = jr_concat((l_result), (l_value))
                 l_result = jr_concat((l_result), jr_str(CHR$(34) + " "))
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
             HtmlSelect__m_toString_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isMultiple_0((this)) <> 0) THEN
+        IF ((jm_isMultiple_0((this)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_result = jr_concat((l_result), jr_concat(jr_concat(jr_str(" "), HtmlSelect__uget_multiple((this))), jr_str(" ")))
+        ELSEIF (jexc <> 0) THEN
+            HtmlSelect__m_toString_0 = 0
+            EXIT FUNCTION
         END IF
         l_result = jr_concat((l_result), HtmlSelect__uget_END((this)))
-        l_result = jr_concat((l_result), jr_strOf(jm_getOptions_0((this))))
+        l_result = jr_concat((l_result), jm_getOptions_0((this)))
         IF (jexc <> 0) THEN
             HtmlSelect__m_toString_0 = 0
             EXIT FUNCTION

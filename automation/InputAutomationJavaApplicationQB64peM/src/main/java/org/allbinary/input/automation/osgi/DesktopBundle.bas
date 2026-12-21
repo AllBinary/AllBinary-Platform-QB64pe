@@ -77,7 +77,7 @@ FUNCTION DesktopBundle__init_0&& (this AS _INTEGER64)
                         l_index = ji((l_index + 1))
                     END IF
                     jfirst_N67271 = 0
-                    IF (NOT (l_index < jr_alen((l_bundleArray)))) THEN
+                    IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_bundleArray))) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
                 l_bundle = jr_aget((l_bundleArray), (l_index))
@@ -88,8 +88,10 @@ FUNCTION DesktopBundle__init_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_compareTo_1__hS((l_symbolicName), DesktopBundle__sget_DESKTOP_SYMBOLIC_NAME) = 0) THEN
+                IF ((jm_compareTo_1__hS((l_symbolicName), DesktopBundle__sget_DESKTOP_SYMBOLIC_NAME) = 0) _ANDALSO (jexc = 0)) THEN
                     jdis = DesktopBundle__uset_bundle((this), (l_bundle))
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 LOOP
             IF (jexc <> 0) THEN

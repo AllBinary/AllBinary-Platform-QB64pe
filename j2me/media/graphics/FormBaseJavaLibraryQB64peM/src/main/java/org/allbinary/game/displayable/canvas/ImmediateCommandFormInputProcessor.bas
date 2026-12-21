@@ -76,7 +76,7 @@ FUNCTION ImmediateCommandFormInputProcessor__m_onPressGameKeyEvent_1__pO__xGameK
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_isTimeTNT_0(ImmediateCommandFormInputProcessor__uget_timeHelper((this))) <> 0) THEN
+            IF ((jm_isTimeTNT_0(ImmediateCommandFormInputProcessor__uget_timeHelper((this))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_processInputList_0((this))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -85,6 +85,8 @@ FUNCTION ImmediateCommandFormInputProcessor__m_onPressGameKeyEvent_1__pO__xGameK
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EXIT DO
         LOOP
@@ -113,7 +115,7 @@ FUNCTION ImmediateCommandFormInputProcessor__m_onDownGameKeyEvent_1__pO__xGameKe
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_isTimeTNT_0(ImmediateCommandFormInputProcessor__uget_timeHelper((this))) <> 0) THEN
+            IF ((jm_isTimeTNT_0(ImmediateCommandFormInputProcessor__uget_timeHelper((this))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_processInputList_0((this))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -122,6 +124,8 @@ FUNCTION ImmediateCommandFormInputProcessor__m_onDownGameKeyEvent_1__pO__xGameKe
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EXIT DO
         LOOP
@@ -150,7 +154,7 @@ FUNCTION ImmediateCommandFormInputProcessor__m_onUpGameKeyEvent_1__pO__xGameKeyE
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_isTimeTNT_0(ImmediateCommandFormInputProcessor__uget_timeHelper((this))) <> 0) THEN
+            IF ((jm_isTimeTNT_0(ImmediateCommandFormInputProcessor__uget_timeHelper((this))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_processInputList_0((this))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -159,6 +163,8 @@ FUNCTION ImmediateCommandFormInputProcessor__m_onUpGameKeyEvent_1__pO__xGameKeyE
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EXIT DO
         LOOP
@@ -187,7 +193,7 @@ FUNCTION ImmediateCommandFormInputProcessor__m_onMotionGestureEvent_1__pO__xMoti
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_isTimeTNT_0(ImmediateCommandFormInputProcessor__uget_timeHelper((this))) <> 0) THEN
+            IF ((jm_isTimeTNT_0(ImmediateCommandFormInputProcessor__uget_timeHelper((this))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_processInputList_0((this))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -196,6 +202,8 @@ FUNCTION ImmediateCommandFormInputProcessor__m_onMotionGestureEvent_1__pO__xMoti
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EXIT DO
         LOOP

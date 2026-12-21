@@ -101,12 +101,15 @@ FUNCTION RaceTrackPickupLayer__m_setDestroyed_1__pZ&& (this AS _INTEGER64, p_des
             RaceTrackPickupLayer__m_setDestroyed_1__pZ = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isDestroyed_0((this)) <> 0) THEN
+        IF ((jm_isDestroyed_0((this)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_removeListener_1__hO(RaceTrackPickupLayer__uget_viewPositionEventHandler((this)), (this))
             IF (jexc <> 0) THEN
                 RaceTrackPickupLayer__m_setDestroyed_1__pZ = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            RaceTrackPickupLayer__m_setDestroyed_1__pZ = 0
+            EXIT FUNCTION
         END IF
     RaceTrackPickupLayer__m_setDestroyed_1__pZ = 0
     EXIT FUNCTION

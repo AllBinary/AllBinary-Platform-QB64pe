@@ -28,7 +28,7 @@ FUNCTION CircleAnimation__clinit&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CircleAnimation__initFields&& (this AS _INTEGER64)
-    jdis = CircleAnimation__uset_TOTAL_ANGLE((this), ji(jgetf_TOTAL_ANGLE(AngleFactory__s_getInstance_0)))
+    jdis = CircleAnimation__uset_TOTAL_ANGLE((this), jgetf_TOTAL_ANGLE(AngleFactory__s_getInstance_0))
     IF (jexc <> 0) THEN
         CircleAnimation__initFields = 0
         EXIT FUNCTION

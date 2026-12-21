@@ -85,9 +85,11 @@ END FUNCTION
 FUNCTION DeleteFileValidationView__m_isValid_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
         DO
-            IF ((DeleteFileValidationView__uget_id((this)) = 0) _ORELSE (jnot(jm_isNumber_1__hS(StringValidationUtil__s_getInstance_0, DeleteFileValidationView__uget_id((this)))) <> 0)) THEN
+            IF (((DeleteFileValidationView__uget_id((this)) = 0) _ORELSE (jnot(jm_isNumber_1__hS(StringValidationUtil__s_getInstance_0, DeleteFileValidationView__uget_id((this)))) <> 0)) _ANDALSO (jexc = 0)) THEN
                 DeleteFileValidationView__m_isValid_0 = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             jdis = DeleteFileValidationView__uset_itemInterface((this), jm_getItem_1__hS(jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0), DeleteFileValidationView__uget_id((this))))
             IF (jexc <> 0) THEN
@@ -136,19 +138,26 @@ FUNCTION DeleteFileValidationView__m_validationInfo_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF ((DeleteFileValidationView__uget_id((this)) = 0) _ORELSE (jnot(jm_isNumber_1__hS(StringValidationUtil__s_getInstance_0, DeleteFileValidationView__uget_id((this)))) <> 0)) THEN
+            IF (((DeleteFileValidationView__uget_id((this)) = 0) _ORELSE (jnot(jm_isNumber_1__hS(StringValidationUtil__s_getInstance_0, DeleteFileValidationView__uget_id((this)))) <> 0)) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_str("Id is not valid.<br />"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (jm_getItem_1__hS(jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0), DeleteFileValidationView__uget_id((this))) = 0) THEN
+            IF ((jm_getItem_1__hS(jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0), DeleteFileValidationView__uget_id((this))) = 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_str("Item does not exist.<br />"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             DeleteFileValidationView__m_validationInfo_0 = jm_toString_0((l_stringBuffer))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP

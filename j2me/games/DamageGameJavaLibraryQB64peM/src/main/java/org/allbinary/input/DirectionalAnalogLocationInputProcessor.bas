@@ -157,7 +157,7 @@ FUNCTION DirectionalAnalogLocationInputProcessor__m_process_2__pOO__xAllBinaryLa
     l_analogLocationInput = p_analogLocationInput
         DO
             l_customGPoint = 0
-            l_customGPoint = jm_getCustomGPoint_0((l_analogLocationInput))
+            jdis = jasg(l_customGPoint, jm_getCustomGPoint_0((l_analogLocationInput)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

@@ -66,7 +66,7 @@ FUNCTION LongUtil__s_fillIn_1__pS&& (p_end AS _INTEGER64)
             LongUtil__s_fillIn_1__pS = 0
             EXIT FUNCTION
         END IF
-        IF (jm_length_0((l_frameStringBuffer)) < LongData__sget_MAX_LONG_LENGTH) THEN
+        IF ((jm_length_0((l_frameStringBuffer)) < LongData__sget_MAX_LONG_LENGTH) _ANDALSO (jexc = 0)) THEN
             l_commonPhoneStrings = CommonPhoneStrings__s_getInstance_0
             IF (jexc <> 0) THEN
                 LongUtil__s_fillIn_1__pS = 0
@@ -97,6 +97,9 @@ FUNCTION LongUtil__s_fillIn_1__pS&& (p_end AS _INTEGER64)
                 LongUtil__s_fillIn_1__pS = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            LongUtil__s_fillIn_1__pS = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_frameStringBuffer), (l_end))
         IF (jexc <> 0) THEN

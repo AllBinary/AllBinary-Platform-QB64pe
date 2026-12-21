@@ -58,12 +58,15 @@ FUNCTION ProfileActionScriptOutputFactory__s_getInstance_1__pO&& (p_node AS _INT
     jdis = ProfileActionScriptOutputFactory__clinit
     l_node = p_node
         l_profileActionScriptOutputInterface = 0
-        IF (DomSearchHelper__s_getNodeNoThrow_2__hSU(ImageActionScriptOutputData__sget_NAME, jm_getChildNodes_0((l_node))) <> 0) THEN
+        IF ((DomSearchHelper__s_getNodeNoThrow_2__hSU(ImageActionScriptOutputData__sget_NAME, jm_getChildNodes_0((l_node))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_profileActionScriptOutputInterface = ImageActionScriptOutput__new_1((l_node))
             IF (jexc <> 0) THEN
                 ProfileActionScriptOutputFactory__s_getInstance_1__pO = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ProfileActionScriptOutputFactory__s_getInstance_1__pO = 0
+            EXIT FUNCTION
         ELSE
             jdis = jthrow(Exception__new_1(jr_str("No Such ActionScript Output")))
             IF (jexc <> 0) THEN

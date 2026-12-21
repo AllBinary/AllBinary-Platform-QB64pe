@@ -143,8 +143,10 @@ FUNCTION StringUtil__m_count_2__pSC&& (this AS _INTEGER64, p_string AS _INTEGER6
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
-            IF (jm_charAt_1__hI((l_string), (l_index)) = l_aChar) THEN
+            IF ((jm_charAt_1__hI((l_string), (l_index)) = l_aChar) _ANDALSO (jexc = 0)) THEN
                 l_count = ji((l_count + 1))
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN

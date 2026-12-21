@@ -116,12 +116,15 @@ FUNCTION BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_add_2__pSO__xS
     DIM l_animationInterfaceFactoryInterface AS _INTEGER64
     l_resource = p_resource
     l_animationInterfaceFactoryInterface = p_animationInterfaceFactoryInterface
-        IF (jm_containsKey_1__hO__xAny(BaseResourceAnimationInterfaceFactoryInterfaceFactory__uget_hashtable((this)), (l_resource)) <> 0) THEN
+        IF ((jm_containsKey_1__hO__xAny(BaseResourceAnimationInterfaceFactoryInterfaceFactory__uget_hashtable((this)), (l_resource)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jthrow(Exception__new_1(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("Resource Already Created: ")), (l_resource)))))
             IF (jexc <> 0) THEN
                 BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_add_2__pSO__xString_BasicAnimationInterfaceFactoryInterface = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_add_2__pSO__xString_BasicAnimationInterfaceFactoryInterface = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_put_2__hSO__xString_BasicAnimationInterfaceFactoryInterface(BaseResourceAnimationInterfaceFactoryInterfaceFactory__uget_hashtable((this)), (l_resource), (l_animationInterfaceFactoryInterface))
         IF (jexc <> 0) THEN
@@ -229,8 +232,11 @@ FUNCTION BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_isLoadingLevel
             BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_isLoadingLevel_1__pI = 0
             EXIT FUNCTION
         END IF
-        IF (l_level = jm_getLevel_0(jgetf_LOAD_ALL((l_resourceLoadingLevelFactory)))) THEN
+        IF ((l_level = jm_getLevel_0(jgetf_LOAD_ALL((l_resourceLoadingLevelFactory)))) _ANDALSO (jexc = 0)) THEN
             BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_isLoadingLevel_1__pI = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_isLoadingLevel_1__pI = 0
             EXIT FUNCTION
         ELSE
             BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_isLoadingLevel_1__pI = 0

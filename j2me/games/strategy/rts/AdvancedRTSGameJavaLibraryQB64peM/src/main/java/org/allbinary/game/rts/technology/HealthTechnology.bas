@@ -109,8 +109,11 @@ FUNCTION HealthTechnology__m_getUpgradeCost_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HealthTechnology__m_isUpgradeable_0&& (this AS _INTEGER64)
-        IF (jm_getLevel_0((this)) < jm_getMaxLevel_0((this))) THEN
+        IF ((jm_getLevel_0((this)) < jm_getMaxLevel_0((this))) _ANDALSO (jexc = 0)) THEN
             HealthTechnology__m_isUpgradeable_0 = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            HealthTechnology__m_isUpgradeable_0 = 0
             EXIT FUNCTION
         ELSE
             HealthTechnology__m_isUpgradeable_0 = 0

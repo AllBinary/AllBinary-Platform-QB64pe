@@ -133,7 +133,7 @@ FUNCTION OpenGLESGL10Image__m_set_1__pO__xGL&& (this AS _INTEGER64, p_gl AS _INT
     DIM l_gl10 AS _INTEGER64
     l_gl = p_gl
         l_gl10 = l_gl
-        IF (OpenGLESImage__m_initTexture_1__hO__xGL10((this), (l_gl10)) <> 0) THEN
+        IF ((OpenGLESImage__m_initTexture_1__hO__xGL10((this), (l_gl10)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_load_6__hOIIOIZ(OpenGLESGL10Image__uget_textureFactory((this)), (l_gl10), GL10__sget_GL_TEXTURE_2D, 0, (this), 0, 1)
             IF (jexc <> 0) THEN
                 OpenGLESGL10Image__m_set_1__pO__xGL = 0
@@ -150,6 +150,9 @@ FUNCTION OpenGLESGL10Image__m_set_1__pO__xGL&& (this AS _INTEGER64, p_gl AS _INT
                 OpenGLESGL10Image__m_set_1__pO__xGL = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            OpenGLESGL10Image__m_set_1__pO__xGL = 0
+            EXIT FUNCTION
         END IF
     OpenGLESGL10Image__m_set_1__pO__xGL = 0
     EXIT FUNCTION
@@ -330,17 +333,17 @@ FUNCTION OpenGLESGL10Image_1__m_drawRegion_9__pOIDDDDIII__xGL10_int_float_float_
                 OpenGLESGL10Image_1__m_drawRegion_9__pOIDDDDIII__xGL10_int_float_float_float_float_int_int_int = 0
                 EXIT FUNCTION
             END IF
-            jdis = jr_aset(OpenGLESGL10Image_1__uget_regionTextureRectangleFloatArray((this)), 0, jidiv((l_x_src), (l_imageWidth)))
+            jdis = jr_aset(OpenGLESGL10Image_1__uget_regionTextureRectangleFloatArray((this)), 0, jd2f(jd((jf((l_x_src)) / jf(jd2f(jl2d((l_imageWidth))))))))
             IF (jexc <> 0) THEN
                 OpenGLESGL10Image_1__m_drawRegion_9__pOIDDDDIII__xGL10_int_float_float_float_float_int_int_int = 0
                 EXIT FUNCTION
             END IF
-            jdis = jr_aset(OpenGLESGL10Image_1__uget_regionTextureRectangleFloatArray((this)), 1, jidiv((ji((l_y_src + l_height))), (l_imageHeight)))
+            jdis = jr_aset(OpenGLESGL10Image_1__uget_regionTextureRectangleFloatArray((this)), 1, jd2f(jd((jf((jd2f(jd((jf((l_y_src)) + jf(jd2f(jl2d((l_height))))))))) / jf(jd2f(jl2d((l_imageHeight))))))))
             IF (jexc <> 0) THEN
                 OpenGLESGL10Image_1__m_drawRegion_9__pOIDDDDIII__xGL10_int_float_float_float_float_int_int_int = 0
                 EXIT FUNCTION
             END IF
-            jdis = jr_aset(OpenGLESGL10Image_1__uget_regionTextureRectangleFloatArray((this)), 2, jidiv((ji((l_x_src + l_width))), (l_imageWidth)))
+            jdis = jr_aset(OpenGLESGL10Image_1__uget_regionTextureRectangleFloatArray((this)), 2, jd2f(jd((jf((jd2f(jd((jf((l_x_src)) + jf(jd2f(jl2d((l_width))))))))) / jf(jd2f(jl2d((l_imageWidth))))))))
             IF (jexc <> 0) THEN
                 OpenGLESGL10Image_1__m_drawRegion_9__pOIDDDDIII__xGL10_int_float_float_float_float_int_int_int = 0
                 EXIT FUNCTION
@@ -355,7 +358,7 @@ FUNCTION OpenGLESGL10Image_1__m_drawRegion_9__pOIDDDDIII__xGL10_int_float_float_
                 OpenGLESGL10Image_1__m_drawRegion_9__pOIDDDDIII__xGL10_int_float_float_float_float_int_int_int = 0
                 EXIT FUNCTION
             END IF
-            jdis = jr_aset(OpenGLESGL10Image_1__uget_regionTextureRectangleFloatArray((this)), 5, jidiv((l_y_src), (l_imageHeight)))
+            jdis = jr_aset(OpenGLESGL10Image_1__uget_regionTextureRectangleFloatArray((this)), 5, jd2f(jd((jf((l_y_src)) / jf(jd2f(jl2d((l_imageHeight))))))))
             IF (jexc <> 0) THEN
                 OpenGLESGL10Image_1__m_drawRegion_9__pOIDDDDIII__xGL10_int_float_float_float_float_int_int_int = 0
                 EXIT FUNCTION

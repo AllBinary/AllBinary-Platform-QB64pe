@@ -131,7 +131,7 @@ FUNCTION HealthHudWidget__m_update_0&& (this AS _INTEGER64)
                         l_index = ji((l_index + 1))
                     END IF
                     jfirst_N70183 = 0
-                    IF (NOT (l_index < jr_alen(HealthHudWidget__uget_xArray((this))))) THEN
+                    IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen(HealthHudWidget__uget_xArray((this)))) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
                 jdis = jr_aset(HealthHudWidget__uget_xArray((this)), (l_index), ji((jm_getX_0((this)) + (ji((l_index * 16))))))
@@ -170,15 +170,24 @@ FUNCTION HealthHudWidget__m_onHealthChange_0&& (this AS _INTEGER64)
             EXIT FUNCTION
         END IF
         jdis = HealthHudWidget__uset_timeDelayHelper((this), NoTimeDelayHelper__sget_SINGLETON)
-        IF ((HealthHudWidget__uget_max((this)) <= 1) _ANDALSO (jm_isAlive_0(HealthHudWidget__uget_healthInterface((this))) <> 0)) THEN
+        IF (((HealthHudWidget__uget_max((this)) <= 1) _ANDALSO (jm_isAlive_0(HealthHudWidget__uget_healthInterface((this))) <> 0)) _ANDALSO (jexc = 0)) THEN
             jdis = HealthHudWidget__uset_max((this), 1)
-            IF (ji((HealthHudWidget__uget_healthScale((this)) - jm_getHealth_0(HealthHudWidget__uget_healthInterface((this))))) > jidiv((ji((HealthHudWidget__uget_healthScale((this)) * 2))), 3)) THEN
+            IF ((ji((HealthHudWidget__uget_healthScale((this)) - jm_getHealth_0(HealthHudWidget__uget_healthInterface((this))))) > jidiv((ji((HealthHudWidget__uget_healthScale((this)) * 2))), 3)) _ANDALSO (jexc = 0)) THEN
                 jdis = HealthHudWidget__uset_timeDelayHelper((this), HealthHudWidget__uget_slowBeatTimeDelayHelper((this)))
-            ELSEIF (ji((HealthHudWidget__uget_healthScale((this)) - jm_getHealth_0(HealthHudWidget__uget_healthInterface((this))))) > jidiv(HealthHudWidget__uget_healthScale((this)), 3)) THEN
+            ELSEIF (jexc <> 0) THEN
+                HealthHudWidget__m_onHealthChange_0 = 0
+                EXIT FUNCTION
+            ELSEIF ((ji((HealthHudWidget__uget_healthScale((this)) - jm_getHealth_0(HealthHudWidget__uget_healthInterface((this))))) > jidiv(HealthHudWidget__uget_healthScale((this)), 3)) _ANDALSO (jexc = 0)) THEN
                 jdis = HealthHudWidget__uset_timeDelayHelper((this), HealthHudWidget__uget_mediumBeatTimeDelayHelper((this)))
+            ELSEIF (jexc <> 0) THEN
+                HealthHudWidget__m_onHealthChange_0 = 0
+                EXIT FUNCTION
             ELSE
                 jdis = HealthHudWidget__uset_timeDelayHelper((this), HealthHudWidget__uget_fastBeatTimeDelayHelper((this)))
             END IF
+        ELSEIF (jexc <> 0) THEN
+            HealthHudWidget__m_onHealthChange_0 = 0
+            EXIT FUNCTION
         END IF
     HealthHudWidget__m_onHealthChange_0 = 0
     EXIT FUNCTION
@@ -204,11 +213,13 @@ FUNCTION HealthHudWidget__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_grap
                 IF (NOT (l_index < HealthHudWidget__uget_max((this)))) THEN
                     EXIT DO
                 END IF
-            IF (jm_isTime_1__hL(HealthHudWidget__uget_timeDelayHelper((this)), jgetf_startTime(HealthHudWidget__uget_gameTickTimeDelayHelper((this)))) <> 0) THEN
+            IF ((jm_isTime_1__hL(HealthHudWidget__uget_timeDelayHelper((this)), jgetf_startTime(HealthHudWidget__uget_gameTickTimeDelayHelper((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_paintXY_3__hOII__xGraphics_int_int(HealthHudWidget__uget_animationInterface((this)), (l_graphics), jr_aget(HealthHudWidget__uget_xArray((this)), (l_index)), jm_getY_0((this)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN

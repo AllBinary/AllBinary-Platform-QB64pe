@@ -105,13 +105,16 @@ FUNCTION RootStoreCategoryProperties__init_2&& (this AS _INTEGER64, p_transformI
             RootStoreCategoryProperties__init_2 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, RootStoreCategoryProperties__uget_category((this))) <> 0) THEN
+        IF ((jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, RootStoreCategoryProperties__uget_category((this))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = RootStoreCategoryProperties__uset_isRealRoot((this), 1)
             jdis = RootStoreCategoryProperties__uset_category((this), jgetf_ROOTCATEGORY(CategoryData__s_getInstance_0))
             IF (jexc <> 0) THEN
                 RootStoreCategoryProperties__init_2 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            RootStoreCategoryProperties__init_2 = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_initPath_0((this))
         IF (jexc <> 0) THEN
@@ -166,13 +169,16 @@ FUNCTION RootStoreCategoryProperties__init_b_2&& (this AS _INTEGER64, p_transfor
             RootStoreCategoryProperties__init_b_2 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, RootStoreCategoryProperties__uget_category((this))) <> 0) THEN
+        IF ((jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, RootStoreCategoryProperties__uget_category((this))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = RootStoreCategoryProperties__uset_isRealRoot((this), 1)
             jdis = RootStoreCategoryProperties__uset_category((this), jgetf_ROOTCATEGORY(CategoryData__s_getInstance_0))
             IF (jexc <> 0) THEN
                 RootStoreCategoryProperties__init_b_2 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            RootStoreCategoryProperties__init_b_2 = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_initPath_0((this))
         IF (jexc <> 0) THEN
@@ -227,13 +233,16 @@ FUNCTION RootStoreCategoryProperties__init_c_2&& (this AS _INTEGER64, p_transfor
             RootStoreCategoryProperties__init_c_2 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, RootStoreCategoryProperties__uget_category((this))) <> 0) THEN
+        IF ((jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, RootStoreCategoryProperties__uget_category((this))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = RootStoreCategoryProperties__uset_isRealRoot((this), 1)
             jdis = RootStoreCategoryProperties__uset_category((this), jgetf_ROOTCATEGORY(CategoryData__s_getInstance_0))
             IF (jexc <> 0) THEN
                 RootStoreCategoryProperties__init_c_2 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            RootStoreCategoryProperties__init_c_2 = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_initPath_0((this))
         IF (jexc <> 0) THEN
@@ -353,7 +362,7 @@ FUNCTION RootStoreCategoryProperties__m_getPath_1__pO__xCategoryHierarchyInterfa
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RootStoreCategoryProperties__m_getFileName_0&& (this AS _INTEGER64)
-        RootStoreCategoryProperties__m_getFileName_0 = jr_concat(jr_concat(jr_strOf(jm_getValue_0((this))), jgetf_EXTENSION_SEP(AbPathData__s_getInstance_0)), jgetf_UNCRYPTED_EXTENSION(CategoryData__s_getInstance_0))
+        RootStoreCategoryProperties__m_getFileName_0 = jr_concat(jr_concat(jm_getValue_0((this)), jgetf_EXTENSION_SEP(AbPathData__s_getInstance_0)), jgetf_UNCRYPTED_EXTENSION(CategoryData__s_getInstance_0))
         EXIT FUNCTION
     RootStoreCategoryProperties__m_getFileName_0 = 0
     EXIT FUNCTION
@@ -378,7 +387,7 @@ FUNCTION RootStoreCategoryProperties__m_toHashMap_0&& (this AS _INTEGER64)
             RootStoreCategoryProperties__m_toHashMap_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hSO((l_categoryHashMap), jgetf_NAME(CategoryData__s_getInstance_0), jm_getValue_0((this)))
+        jdis = jm_put_2__hSS((l_categoryHashMap), jgetf_NAME(CategoryData__s_getInstance_0), jm_getValue_0((this)))
         IF (jexc <> 0) THEN
             RootStoreCategoryProperties__m_toHashMap_0 = 0
             EXIT FUNCTION
@@ -395,7 +404,7 @@ FUNCTION RootStoreCategoryProperties__m_toVector_0&& (this AS _INTEGER64)
             RootStoreCategoryProperties__m_toVector_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_add_1__hO((l_categoryVector), jm_getValue_0((this)))
+        jdis = jm_add_1__hS((l_categoryVector), jm_getValue_0((this)))
         IF (jexc <> 0) THEN
             RootStoreCategoryProperties__m_toVector_0 = 0
             EXIT FUNCTION
@@ -426,12 +435,15 @@ FUNCTION RootStoreCategoryProperties__m_validationInfo_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RootStoreCategoryProperties__m_log_0&& (this AS _INTEGER64)
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(RootStoreCategoryProperties__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("filePath = ")), jm_toString_0(RootStoreCategoryProperties__uget_fileAbPath((this)))), jr_str(CHR$(10) + "path = ")), jm_toString_0(RootStoreCategoryProperties__uget_abPath((this)))), jr_str(CHR$(10) + "category = ")), RootStoreCategoryProperties__uget_category((this)))), (this), jr_str("log()"))
             IF (jexc <> 0) THEN
                 RootStoreCategoryProperties__m_log_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            RootStoreCategoryProperties__m_log_0 = 0
+            EXIT FUNCTION
         END IF
     RootStoreCategoryProperties__m_log_0 = 0
     EXIT FUNCTION

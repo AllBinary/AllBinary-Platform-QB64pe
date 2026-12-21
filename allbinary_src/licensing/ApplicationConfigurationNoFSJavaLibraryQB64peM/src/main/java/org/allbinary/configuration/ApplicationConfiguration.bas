@@ -52,12 +52,15 @@ FUNCTION ApplicationConfiguration__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION ApplicationConfiguration__s_getInstance_0&&
     jdis = ApplicationConfiguration__clinit
-        IF (ApplicationConfiguration__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+        IF ((ApplicationConfiguration__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             jdis = ApplicationConfiguration__sset_instance(ApplicationConfiguration__new_0)
             IF (jexc <> 0) THEN
                 ApplicationConfiguration__s_getInstance_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ApplicationConfiguration__s_getInstance_0 = 0
+            EXIT FUNCTION
         END IF
         ApplicationConfiguration__s_getInstance_0 = ApplicationConfiguration__sget_instance
         EXIT FUNCTION
@@ -145,14 +148,14 @@ FUNCTION ApplicationConfiguration__m_update_1__pO__xFeature&& (this AS _INTEGER6
     DIM l_gameFeature AS _INTEGER64
     DIM l_features AS _INTEGER64
     l_gameFeature = p_gameFeature
-        IF (l_gameFeature = jgetf_FULL_SCREEN(MainFeatureFactory__s_getInstance_0)) THEN
+        IF ((l_gameFeature = jgetf_FULL_SCREEN(MainFeatureFactory__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             l_features = Features__s_getInstance_0
             IF (jexc <> 0) THEN
                 ApplicationConfiguration__m_update_1__pO__xFeature = 0
                 EXIT FUNCTION
             END IF
-            IF (jm_isFeature_1__hO__xFeature((l_features), (l_gameFeature)) <> 0) THEN
-                IF (jnot(jm_isFullscreen_0((this))) <> 0) THEN
+            IF ((jm_isFeature_1__hO__xFeature((l_features), (l_gameFeature)) <> 0) _ANDALSO (jexc = 0)) THEN
+                IF ((jnot(jm_isFullscreen_0((this))) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_setFullscreen_1__hZ((this), 1)
                     IF (jexc <> 0) THEN
                         ApplicationConfiguration__m_update_1__pO__xFeature = 0
@@ -163,9 +166,15 @@ FUNCTION ApplicationConfiguration__m_update_1__pO__xFeature&& (this AS _INTEGER6
                         ApplicationConfiguration__m_update_1__pO__xFeature = 0
                         EXIT FUNCTION
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    ApplicationConfiguration__m_update_1__pO__xFeature = 0
+                    EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                ApplicationConfiguration__m_update_1__pO__xFeature = 0
+                EXIT FUNCTION
             ELSE
-                IF (jm_isFullscreen_0((this)) <> 0) THEN
+                IF ((jm_isFullscreen_0((this)) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_setFullscreen_1__hZ((this), 0)
                     IF (jexc <> 0) THEN
                         ApplicationConfiguration__m_update_1__pO__xFeature = 0
@@ -176,8 +185,14 @@ FUNCTION ApplicationConfiguration__m_update_1__pO__xFeature&& (this AS _INTEGER6
                         ApplicationConfiguration__m_update_1__pO__xFeature = 0
                         EXIT FUNCTION
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    ApplicationConfiguration__m_update_1__pO__xFeature = 0
+                    EXIT FUNCTION
                 END IF
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ApplicationConfiguration__m_update_1__pO__xFeature = 0
+            EXIT FUNCTION
         END IF
     ApplicationConfiguration__m_update_1__pO__xFeature = 0
     EXIT FUNCTION

@@ -61,7 +61,7 @@ FUNCTION AdvancedRTSLayerFormFactory__init_2&& (this AS _INTEGER64, p_label AS _
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_scrollSelectionForm = RTSScrollSelectionFormFactory__s_getInstance_2__hSA__xString_ABCustomItemA((l_label), (l_items))
+            jdis = jasg(l_scrollSelectionForm, RTSScrollSelectionFormFactory__s_getInstance_2__hSA__xString_ABCustomItemA((l_label), (l_items)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

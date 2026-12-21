@@ -124,7 +124,7 @@ FUNCTION AndroidImageUtil__m_paint_3__pOOO__xImage_Image_Paint&& (this AS _INTEG
             EXIT FUNCTION
         END IF
         l_originalAndroidImage = l_originalImage
-        jdis = jm_drawBitmap_4__hUDDO((l_canvas), jm_getBitmap_0((l_originalAndroidImage)), jd(0.0#), jd(0.0#), (l_paint))
+        jdis = jm_drawBitmap_4__hUDDO__xBitmap_float_float_Paint((l_canvas), jm_getBitmap_0((l_originalAndroidImage)), jd(0.0#), jd(0.0#), (l_paint))
         IF (jexc <> 0) THEN
             AndroidImageUtil__m_paint_3__pOOO__xImage_Image_Paint = 0
             EXIT FUNCTION
@@ -161,7 +161,7 @@ FUNCTION AndroidImageUtil__m_rotate_4__pOOOO__xImage_Image_Matrix_Paint&& (this 
             EXIT FUNCTION
         END IF
         l_originalAndroidImage = l_originalImage
-        jdis = jm_drawBitmap_4__hUDDO((l_canvas), jm_getBitmap_0((l_originalAndroidImage)), jd(0.0#), jd(0.0#), (l_paint))
+        jdis = jm_drawBitmap_4__hUDDO__xBitmap_float_float_Paint((l_canvas), jm_getBitmap_0((l_originalAndroidImage)), jd(0.0#), jd(0.0#), (l_paint))
         IF (jexc <> 0) THEN
             AndroidImageUtil__m_rotate_4__pOOOO__xImage_Image_Matrix_Paint = 0
             EXIT FUNCTION

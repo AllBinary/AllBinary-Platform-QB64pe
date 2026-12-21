@@ -173,7 +173,7 @@ FUNCTION CustomTextAnimation__m_getText_0&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION CustomTextAnimation__m_getWidth_0&& (this AS _INTEGER64)
         IF (CustomTextAnimation__uget_hasChanged((this)) <> 0) THEN
-            jdis = CustomTextAnimation__uset_textWidth((this), jm_stringWidth_1__hU(CustomTextAnimation__uget_font((this)), jr_aget(CustomTextAnimation__uget_textArrayP((this)), 0)))
+            jdis = CustomTextAnimation__uset_textWidth((this), jm_stringWidth_1__hS(CustomTextAnimation__uget_font((this)), jr_aget(CustomTextAnimation__uget_textArrayP((this)), 0)))
             IF (jexc <> 0) THEN
                 CustomTextAnimation__m_getWidth_0 = 0
                 EXIT FUNCTION

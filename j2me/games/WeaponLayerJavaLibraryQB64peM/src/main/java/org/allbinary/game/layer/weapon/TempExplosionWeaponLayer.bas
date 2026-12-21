@@ -47,6 +47,10 @@ FUNCTION TempExplosionWeaponLayer__init_6&& (this AS _INTEGER64, p_name AS _INTE
         END IF
         jdis = TempExplosionWeaponLayer__initFields((this))
         jdis = jsetf_delay(TempExplosionWeaponLayer__uget_timeDelayHelper((this)), (l_timeDelay))
+        IF (jexc <> 0) THEN
+            TempExplosionWeaponLayer__init_6 = 0
+            EXIT FUNCTION
+        END IF
     TempExplosionWeaponLayer__init_6 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -65,7 +69,7 @@ END FUNCTION
 FUNCTION TempExplosionWeaponLayer__m_processTick_1__pO__xAllBinaryLayerManager&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
     DIM l_allBinaryLayerManager AS _INTEGER64
     l_allBinaryLayerManager = p_allBinaryLayerManager
-        IF (jm_isTime_1__hL(TempExplosionWeaponLayer__uget_timeDelayHelper((this)), jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_isTime_1__hL(TempExplosionWeaponLayer__uget_timeDelayHelper((this)), jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_collide_2__hOO(jm_getCollidableInferface_0((this)), (this), (this))
             IF (jexc <> 0) THEN
                 TempExplosionWeaponLayer__m_processTick_1__pO__xAllBinaryLayerManager = 0
@@ -76,6 +80,9 @@ FUNCTION TempExplosionWeaponLayer__m_processTick_1__pO__xAllBinaryLayerManager&&
                 TempExplosionWeaponLayer__m_processTick_1__pO__xAllBinaryLayerManager = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            TempExplosionWeaponLayer__m_processTick_1__pO__xAllBinaryLayerManager = 0
+            EXIT FUNCTION
         END IF
         jdis = SimpleWeaponLayer__m_processTick_1__hO__xAllBinaryLayerManager((this), (l_allBinaryLayerManager))
         IF (jexc <> 0) THEN

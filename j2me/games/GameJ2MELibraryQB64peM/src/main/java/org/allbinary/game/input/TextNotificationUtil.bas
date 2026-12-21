@@ -90,7 +90,7 @@ END FUNCTION
 FUNCTION TextNotificationUtil__m_fireError_1__pS&& (this AS _INTEGER64, p_message AS _INTEGER64)
     DIM l_message AS _INTEGER64
     l_message = p_message
-        jdis = jm_add_1__hU(PrimaryPlayerQueueFactory__s_getInstance_0, ErrorSound__s_getInstance_0)
+        jdis = jm_add_1__hU__xSound(PrimaryPlayerQueueFactory__s_getInstance_0, ErrorSound__s_getInstance_0)
         IF (jexc <> 0) THEN
             TextNotificationUtil__m_fireError_1__pS = 0
             EXIT FUNCTION
@@ -106,7 +106,7 @@ END FUNCTION
 FUNCTION TextNotificationUtil__m_fireNew_1__pS&& (this AS _INTEGER64, p_message AS _INTEGER64)
     DIM l_message AS _INTEGER64
     l_message = p_message
-        jdis = jm_add_1__hU(PrimaryPlayerQueueFactory__s_getInstance_0, SelectSound__s_getInstance_0)
+        jdis = jm_add_1__hU__xSound(PrimaryPlayerQueueFactory__s_getInstance_0, SelectSound__s_getInstance_0)
         IF (jexc <> 0) THEN
             TextNotificationUtil__m_fireNew_1__pS = 0
             EXIT FUNCTION
@@ -122,7 +122,7 @@ END FUNCTION
 FUNCTION TextNotificationUtil__m_fireSuccess_1__pS&& (this AS _INTEGER64, p_message AS _INTEGER64)
     DIM l_message AS _INTEGER64
     l_message = p_message
-        jdis = jm_add_1__hU(PrimaryPlayerQueueFactory__s_getInstance_0, SelectSound__s_getInstance_0)
+        jdis = jm_add_1__hU__xSound(PrimaryPlayerQueueFactory__s_getInstance_0, SelectSound__s_getInstance_0)
         IF (jexc <> 0) THEN
             TextNotificationUtil__m_fireSuccess_1__pS = 0
             EXIT FUNCTION

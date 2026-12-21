@@ -87,7 +87,7 @@ FUNCTION ImageArrayRotationAnimationPool__m_remove_1__pO__xAny&& (this AS _INTEG
         END IF
         l_allBinaryImageRotationAnimationInfo = l_key
         l_imageArrayRotationAnimationCacheable = (l_cacheableInterface)
-        jdis = jm_setImageArray_1__hU((l_imageArrayRotationAnimationCacheable), jm_getImageArray_0((l_allBinaryImageRotationAnimationInfo)))
+        jdis = jm_setImageArray_1__hU__xImageA((l_imageArrayRotationAnimationCacheable), jm_getImageArray_0((l_allBinaryImageRotationAnimationInfo)))
         IF (jexc <> 0) THEN
             ImageArrayRotationAnimationPool__m_remove_1__pO__xAny = 0
             EXIT FUNCTION

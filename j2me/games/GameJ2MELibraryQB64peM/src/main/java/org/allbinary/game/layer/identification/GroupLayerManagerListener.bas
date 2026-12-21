@@ -293,6 +293,9 @@ FUNCTION GroupLayerManagerListener__m_isIdInList_2__pIO__xint_BasicArrayList&& (
                 EXIT DO
             END IF
             l_size2 = jr_alen((l_groupInterfaceArray))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             
                 l_index2 = 0
                 jfirst_N74194 = -1
@@ -355,7 +358,7 @@ FUNCTION GroupLayerManagerListener__m_areAllOtherGroupsLessThan_2__pOI__xBasicAr
                 IF (NOT (l_index >= 0)) THEN
                     EXIT DO
                 END IF
-            IF (jnot(jm_isIdInList_2__hIO__xint_BasicArrayList((this), (l_index), (l_excludeGroupList))) <> 0) THEN
+            IF ((jnot(jm_isIdInList_2__hIO__xint_BasicArrayList((this), (l_index), (l_excludeGroupList))) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_groupSize = jm_getGroupSizeById_1__hI((this), (l_index))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -364,6 +367,8 @@ FUNCTION GroupLayerManagerListener__m_areAllOtherGroupsLessThan_2__pOI__xBasicAr
                     GroupLayerManagerListener__m_areAllOtherGroupsLessThan_2__pOI__xBasicArrayList_int = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
@@ -378,7 +383,7 @@ END FUNCTION
 FUNCTION GroupLayerManagerListener__m_init_1__pI&& (this AS _INTEGER64, p_total AS _INTEGER64)
     DIM l_total AS _INTEGER64
     l_total = p_total
-        DO WHILE (jm_size_0(GroupLayerManagerListener__uget_list((this))) <= ji((l_total + 1)))
+        DO WHILE ((jm_size_0(GroupLayerManagerListener__uget_list((this))) <= ji((l_total + 1))) _ANDALSO (jexc = 0))
             jdis = jm_add_1__hO__xBasicArrayListD(GroupLayerManagerListener__uget_list((this)), BasicArrayListD__new_0)
             IF (jexc <> 0) THEN
                 EXIT DO
@@ -423,6 +428,10 @@ FUNCTION GroupLayerManagerListener__m_onCreateLayerManagerEvent_1__pO__xLayerMan
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_groupInterfaceArray))
+        IF (jexc <> 0) THEN
+            GroupLayerManagerListener__m_onCreateLayerManagerEvent_1__pO__xLayerManagerEvent = 0
+            EXIT FUNCTION
+        END IF
         l_id = 0
         l_groupList = 0
         
@@ -450,11 +459,13 @@ FUNCTION GroupLayerManagerListener__m_onCreateLayerManagerEvent_1__pO__xLayerMan
                     EXIT DO
                 END IF
             END IF
-            IF (jnot(jm_contains_1__hO__xAllBinaryLayer((l_groupList), (l_layerInterface))) <> 0) THEN
+            IF ((jnot(jm_contains_1__hO__xAllBinaryLayer((l_groupList), (l_layerInterface))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_add_1__hO__xAllBinaryLayer((l_groupList), (l_layerInterface))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
             END IF
             LOOP
@@ -486,6 +497,10 @@ FUNCTION GroupLayerManagerListener__m_onDeleteLayerManagerEvent_1__pO__xLayerMan
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_groupInterfaceArray))
+        IF (jexc <> 0) THEN
+            GroupLayerManagerListener__m_onDeleteLayerManagerEvent_1__pO__xLayerManagerEvent = 0
+            EXIT FUNCTION
+        END IF
         l_id = 0
         l_groupList = 0
         

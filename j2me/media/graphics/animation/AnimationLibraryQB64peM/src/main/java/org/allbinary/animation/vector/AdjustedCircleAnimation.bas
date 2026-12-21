@@ -127,10 +127,13 @@ FUNCTION AdjustedCircleAnimation__m_init_1__pI&& (this AS _INTEGER64, p_innerWid
     DIM l_innerWidth AS _INTEGER64
     DIM l_widthPortion AS _INTEGER64
     l_innerWidth = p_innerWidth
-        IF (AndroidUtil__s_isAndroid_0 <> 0) THEN
+        IF ((AndroidUtil__s_isAndroid_0 <> 0) _ANDALSO (jexc = 0)) THEN
             l_widthPortion = (jidiv((ji(((jidiv((l_innerWidth), 3)) * 10))), 7))
             jdis = AdjustedCircleAnimation__uset_xAdjustment((this), ji((0 - (ji(((jishr(AdjustedCircleAnimation__uget_width((this)), 1)) - l_widthPortion))))))
             jdis = AdjustedCircleAnimation__uset_yAdjustment((this), AdjustedCircleAnimation__uget_xAdjustment((this)))
+        ELSEIF (jexc <> 0) THEN
+            AdjustedCircleAnimation__m_init_1__pI = 0
+            EXIT FUNCTION
         ELSE
             jdis = AdjustedCircleAnimation__uset_xAdjustment((this), ji((0 - (ji(((jishr(AdjustedCircleAnimation__uget_width((this)), 1)) - l_innerWidth))))))
             jdis = AdjustedCircleAnimation__uset_yAdjustment((this), AdjustedCircleAnimation__uget_xAdjustment((this)))
@@ -150,7 +153,7 @@ FUNCTION AdjustedCircleAnimation__m_paintXY_3__pOII__xGraphics_int_int&& (this A
             AdjustedCircleAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_drawArc_6__hIIUUIU((l_graphics), ji((l_x + AdjustedCircleAnimation__uget_xAdjustment((this)))), ji((l_y + AdjustedCircleAnimation__uget_yAdjustment((this)))), AdjustedCircleAnimation__uget_width((this)), AdjustedCircleAnimation__uget_height((this)), 0, AdjustedCircleAnimation__uget_TOTAL_ANGLE((this)))
+        jdis = jm_drawArc_6__hIIIIII((l_graphics), ji((l_x + AdjustedCircleAnimation__uget_xAdjustment((this)))), ji((l_y + AdjustedCircleAnimation__uget_yAdjustment((this)))), AdjustedCircleAnimation__uget_width((this)), AdjustedCircleAnimation__uget_height((this)), 0, AdjustedCircleAnimation__uget_TOTAL_ANGLE((this)))
         IF (jexc <> 0) THEN
             AdjustedCircleAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION

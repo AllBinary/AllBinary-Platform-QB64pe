@@ -74,7 +74,7 @@ END FUNCTION
 FUNCTION ImageComparisonSearchWorker__m_onImageComparisonResultsEvent_1__pO__xImageComparisonResultsEvent&& (this AS _INTEGER64, p_imageComparisonResultsEvent AS _INTEGER64)
     DIM l_imageComparisonResultsEvent AS _INTEGER64
     l_imageComparisonResultsEvent = p_imageComparisonResultsEvent
-        jdis = jm_add_1__hU(ImageComparisonSearchWorker__uget_imageComparisonInfoVector((this)), jm_getImageComparisonResult_0((l_imageComparisonResultsEvent)))
+        jdis = jm_add_1__hU__xImageComparisonResult(ImageComparisonSearchWorker__uget_imageComparisonInfoVector((this)), jm_getImageComparisonResult_0((l_imageComparisonResultsEvent)))
         IF (jexc <> 0) THEN
             ImageComparisonSearchWorker__m_onImageComparisonResultsEvent_1__pO__xImageComparisonResultsEvent = 0
             EXIT FUNCTION

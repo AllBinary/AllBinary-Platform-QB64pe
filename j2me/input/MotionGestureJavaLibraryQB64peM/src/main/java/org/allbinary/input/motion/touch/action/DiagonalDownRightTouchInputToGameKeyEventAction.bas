@@ -45,12 +45,15 @@ FUNCTION DiagonalDownRightTouchInputToGameKeyEventAction__initFields&& (this AS 
 END FUNCTION
 FUNCTION DiagonalDownRightTouchInputToGameKeyEventAction__s_getInstance_0&&
     jdis = DiagonalDownRightTouchInputToGameKeyEventAction__clinit
-        IF (DiagonalDownRightTouchInputToGameKeyEventAction__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+        IF ((DiagonalDownRightTouchInputToGameKeyEventAction__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             jdis = DiagonalDownRightTouchInputToGameKeyEventAction__sset_instance(DiagonalDownRightTouchInputToGameKeyEventAction__new_0)
             IF (jexc <> 0) THEN
                 DiagonalDownRightTouchInputToGameKeyEventAction__s_getInstance_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            DiagonalDownRightTouchInputToGameKeyEventAction__s_getInstance_0 = 0
+            EXIT FUNCTION
         END IF
         DiagonalDownRightTouchInputToGameKeyEventAction__s_getInstance_0 = DiagonalDownRightTouchInputToGameKeyEventAction__sget_instance
         EXIT FUNCTION

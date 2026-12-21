@@ -106,12 +106,15 @@ FUNCTION GlobalsValidation__m_isValid_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(GlobalsValidation__uget_logUtil((this)), jr_str("Failed to validate form"), (this), jgetf_IS_VALID(GlobalsValidation__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     GlobalsValidation__m_isValid_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                GlobalsValidation__m_isValid_0 = 0
+                EXIT FUNCTION
             END IF
             GlobalsValidation__m_isValid_0 = 0
             EXIT FUNCTION
@@ -132,18 +135,24 @@ FUNCTION GlobalsValidation__m_validationInfo_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             GlobalsValidation__m_validationInfo_0 = jm_toString_0((l_stringBuffer))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(GlobalsValidation__uget_logUtil((this)), jr_str("Failed to generate validation error info"), (this), jr_str("validationInfo()"), (l_e))
                 IF (jexc <> 0) THEN
                     GlobalsValidation__m_validationInfo_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                GlobalsValidation__m_validationInfo_0 = 0
+                EXIT FUNCTION
             END IF
             GlobalsValidation__m_validationInfo_0 = jr_str("Error Validating Form")
             EXIT FUNCTION
@@ -178,7 +187,7 @@ FUNCTION GlobalsValidation__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, 
             GlobalsValidation__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO__xDocument(StoreFrontView__new_1(GlobalsValidation__uget_storeFrontInterface((this))), (l_document)))
+        jdis = jm_appendChild_1__hU__xNode((l_node), jm_toXmlNode_1__hO__xDocument(StoreFrontView__new_1(GlobalsValidation__uget_storeFrontInterface((this))), (l_document)))
         IF (jexc <> 0) THEN
             GlobalsValidation__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION

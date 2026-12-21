@@ -305,7 +305,7 @@ FUNCTION RotationImageJPanel__m_visit_3__pOSI__xBufferedImage_String_int&& (this
             RotationImageJPanel__m_visit_3__pOSI__xBufferedImage_String_int = 0
             EXIT FUNCTION
         END IF
-        IF (jnot(jm_isSelected_0(RotationImageJPanel__uget_writeOverOriginalJCheckBox((this)))) <> 0) THEN
+        IF ((jnot(jm_isSelected_0(RotationImageJPanel__uget_writeOverOriginalJCheckBox((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_filePath = jm_getAbsolutePath_0((l_file))
             IF (jexc <> 0) THEN
                 RotationImageJPanel__m_visit_3__pOSI__xBufferedImage_String_int = 0
@@ -326,6 +326,9 @@ FUNCTION RotationImageJPanel__m_visit_3__pOSI__xBufferedImage_String_int&& (this
                 RotationImageJPanel__m_visit_3__pOSI__xBufferedImage_String_int = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            RotationImageJPanel__m_visit_3__pOSI__xBufferedImage_String_int = 0
+            EXIT FUNCTION
         END IF
         l_isWritten = ImageIO__s_write_3__hOSO__xRenderedImage_String_File(RotationImageJPanel__uget_result((this)), jgetf_PNG(RotationImageJPanel__uget_imageStrings((this))), (l_file))
         IF (jexc <> 0) THEN

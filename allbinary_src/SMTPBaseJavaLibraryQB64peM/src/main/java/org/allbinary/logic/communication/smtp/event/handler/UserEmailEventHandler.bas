@@ -77,7 +77,7 @@ FUNCTION UserEmailEventHandler__m_addListener_1__pO__xBasicArrayList&& (this AS 
     DIM l_vector AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N68325 AS _INTEGER64
+    DIM jfirst_N68384 AS _INTEGER64
     DIM l_userEmailEventListenerInterface AS _INTEGER64
     l_vector = p_vector
         l_size = jm_size_0((l_vector))
@@ -87,12 +87,12 @@ FUNCTION UserEmailEventHandler__m_addListener_1__pO__xBasicArrayList&& (this AS 
         END IF
         
             l_index = 0
-            jfirst_N68325 = -1
+            jfirst_N68384 = -1
             DO
-                IF (NOT jfirst_N68325) THEN
+                IF (NOT jfirst_N68384) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N68325 = 0
+                jfirst_N68384 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -138,7 +138,7 @@ FUNCTION UserEmailEventHandler__m_fireEmailEvent_0&& (this AS _INTEGER64)
     DIM l_emailEvent AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N68826 AS _INTEGER64
+    DIM jfirst_N68885 AS _INTEGER64
     DIM l_emailEventListenerInterface AS _INTEGER64
         l_emailEvent = EmailEvent__new_4((this), UserEmailEventHandler__uget_userEmailEventNameData((this)), UserEmailEventHandler__uget_emailInfo((this)), 0)
         IF (jexc <> 0) THEN
@@ -152,12 +152,12 @@ FUNCTION UserEmailEventHandler__m_fireEmailEvent_0&& (this AS _INTEGER64)
         END IF
         
             l_index = 0
-            jfirst_N68826 = -1
+            jfirst_N68885 = -1
             DO
-                IF (NOT jfirst_N68826) THEN
+                IF (NOT jfirst_N68885) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N68826 = 0
+                jfirst_N68885 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF

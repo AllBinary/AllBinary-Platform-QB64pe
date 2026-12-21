@@ -96,9 +96,11 @@ FUNCTION InventorySearch__m_searchSingleStaticPage_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_file)) <> 0) THEN
+            IF ((jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_file)) <> 0) _ANDALSO (jexc = 0)) THEN
                 InventorySearch__m_searchSingleStaticPage_0 = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 l_stringBuffer = StringMaker__new_0
                 IF (jexc <> 0) THEN
@@ -144,12 +146,15 @@ FUNCTION InventorySearch__m_searchSingleStaticPage_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRODUCTSEARCHLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRODUCTSEARCHLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(InventorySearch__uget_logUtil((this)), jgetf_FAILURE(InventorySearch__uget_commonStrings((this))), (this), jr_str("searchSingleStaticPage"), (l_e))
                 IF (jexc <> 0) THEN
                     InventorySearch__m_searchSingleStaticPage_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                InventorySearch__m_searchSingleStaticPage_0 = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow(Exception__new_1(jr_str("Failed retrieve Single Product Page Static")))
             IF (jexc <> 0) THEN
@@ -173,18 +178,24 @@ FUNCTION InventorySearch__m_searchSingleDynamicPage_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             InventorySearch__m_searchSingleDynamicPage_0 = jr_aget((l_str), jm_intValue_0(jm_getStartPageInt_0(jm_getParams_0(InventorySearch__uget_searchRequest((this))))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRODUCTSEARCHLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRODUCTSEARCHLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(InventorySearch__uget_logUtil((this)), jgetf_FAILURE(InventorySearch__uget_commonStrings((this))), (this), jr_str("searchSingleDynamicPage"), (l_e))
                 IF (jexc <> 0) THEN
                     InventorySearch__m_searchSingleDynamicPage_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                InventorySearch__m_searchSingleDynamicPage_0 = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow(Exception__new_1(jr_str("Failed retrieve Single Product Page Dynamically")))
             IF (jexc <> 0) THEN

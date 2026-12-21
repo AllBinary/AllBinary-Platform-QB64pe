@@ -111,45 +111,57 @@ FUNCTION AbTransformer__m_translate_1__pS&& (this AS _INTEGER64, p_xmlDocumentSt
     DIM l_e AS _INTEGER64
     l_xmlDocumentStr = p_xmlDocumentStr
         DO
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_XMLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_XMLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(AbTransformer__uget_logUtil((this)), jr_concat(jr_str("xml: " + CHR$(10)), (l_xmlDocumentStr)), (this), jr_str("translate(String xmlDocumentStr)"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (jm_getURIResolver_0((this)) = 0) THEN
+            IF ((jm_getURIResolver_0((this)) = 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jthrow(Exception__new_1(jr_str("No URIResolver")))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_result = jm_translate_3__hOOO(XslHelper__s_getInstance_0, jm_getURIResolver_0((this)), StreamSource__new_1(jm_getInputStream_0((this))), StreamSource__new_1(StringBufferInputStream__new_1((l_xmlDocumentStr))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_XSLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_XSLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(AbTransformer__uget_logUtil((this)), jr_concat(jr_str("translated xml: "), (l_result)), (this), jr_str("translate(String xmlDocumentStr)"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_transformInfoObjectConfigGeneratorInterface = jm_getInstance_1__hO(TransformInfoObjectConfigGeneratorFactory__s_getInstance_0, jm_getTransformInfoInterface_0((this)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             AbTransformer__m_translate_1__pS = jm_process_1__hS((l_transformInfoObjectConfigGeneratorInterface), (l_result))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(AbTransformer__uget_logUtil((this)), jm_log_0(AbTransformer__uget_transformInfoInterface((this))), (this), jr_str("translate(document)"), (l_e))
                 IF (jexc <> 0) THEN
                     AbTransformer__m_translate_1__pS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                AbTransformer__m_translate_1__pS = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN

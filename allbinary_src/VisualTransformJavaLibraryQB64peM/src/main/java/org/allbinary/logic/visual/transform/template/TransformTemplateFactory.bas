@@ -101,6 +101,9 @@ FUNCTION TransformTemplateFactory__m_getInstance_4__pOSOO__xAbeClientInformation
                 EXIT DO
             END IF
             TransformTemplateFactory__m_getInstance_4__pOSOO__xAbeClientInformationInterface_String_HashMap_PageContext = jm_getInstance_2__hOO__xAbeClientInformationInterface_TransformInfoInterface(TransformInfoObjectFactory__s_getInstance_0, (l_abeClientInformation), (l_transformInfoInterface))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -108,12 +111,15 @@ FUNCTION TransformTemplateFactory__m_getInstance_4__pOSOO__xAbeClientInformation
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed To Get Instance")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(TransformTemplateFactory__uget_logUtil((this)), jr_concat(jr_concat((l_error), (l_templateName)), jr_str("->TemplateFactory")), (this), jr_str("getInstance(viewName, HashMap, PageContext)"), (l_e))
                 IF (jexc <> 0) THEN
                     TransformTemplateFactory__m_getInstance_4__pOSOO__xAbeClientInformationInterface_String_HashMap_PageContext = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                TransformTemplateFactory__m_getInstance_4__pOSOO__xAbeClientInformationInterface_String_HashMap_PageContext = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN

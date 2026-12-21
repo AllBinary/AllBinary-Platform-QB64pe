@@ -63,23 +63,36 @@ FUNCTION PaymentTag__m_doStartTag_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_getCommand_0((this)) <> 0) THEN
-                IF (((jm_compareTo_1__hS(jm_getCommand_0((this)), PaymentData__sget_VIEW) = 0) _ORELSE (jm_compareTo_1__hS(jm_getCommand_0((this)), PaymentData__sget_CHANGE) = 0)) _ORELSE (jm_compareTo_1__hS(jm_getCommand_0((this)), PaymentData__sget_ADDNEW) = 0)) THEN
-                ELSEIF (jm_compareTo_1__hS(jm_getCommand_0((this)), jgetf_INSERT(PaymentTag__uget_commonStrings((this)))) = 0) THEN
-                ELSEIF (jm_compareTo_1__hS(jm_getCommand_0((this)), jgetf_DELETE(PaymentTag__uget_commonStrings((this)))) = 0) THEN
+            IF ((jm_getCommand_0((this)) <> 0) _ANDALSO (jexc = 0)) THEN
+                IF ((((jm_compareTo_1__hS(jm_getCommand_0((this)), PaymentData__sget_VIEW) = 0) _ORELSE (jm_compareTo_1__hS(jm_getCommand_0((this)), PaymentData__sget_CHANGE) = 0)) _ORELSE (jm_compareTo_1__hS(jm_getCommand_0((this)), PaymentData__sget_ADDNEW) = 0)) _ANDALSO (jexc = 0)) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jm_compareTo_1__hS(jm_getCommand_0((this)), jgetf_INSERT(PaymentTag__uget_commonStrings((this)))) = 0) _ANDALSO (jexc = 0)) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jm_compareTo_1__hS(jm_getCommand_0((this)), jgetf_DELETE(PaymentTag__uget_commonStrings((this)))) = 0) _ANDALSO (jexc = 0)) THEN
                     PaymentTag__m_doStartTag_0 = PaymentTag__uget_EVAL_BODY_INCLUDE((this))
                     EXIT FUNCTION
-                ELSEIF (jm_compareTo_1__hS(jm_getCommand_0((this)), PaymentData__sget_SELECT) = 0) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jm_compareTo_1__hS(jm_getCommand_0((this)), PaymentData__sget_SELECT) = 0) _ANDALSO (jexc = 0)) THEN
                     PaymentTag__m_doStartTag_0 = PaymentTag__uget_EVAL_BODY_INCLUDE((this))
                     EXIT FUNCTION
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 ELSE
-                    jdis = jthrow(Exception__new_1(jr_concat(jr_str("No Such View Command: "), jr_strOf(jm_getCommand_0((this))))))
+                    jdis = jthrow(Exception__new_1(jr_concat(jr_str("No Such View Command: "), jm_getCommand_0((this)))))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
                 END IF
                 PaymentTag__m_doStartTag_0 = StoreValidationTransformTag__m_doStartTag_0((this))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             jdis = jthrow(Exception__new_1(jr_str("Command Null")))
             IF (jexc <> 0) THEN

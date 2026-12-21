@@ -75,7 +75,7 @@ FUNCTION ReleaseHelper__m_release_2__pOI__xTouchButtonInput_int&& (this AS _INTE
                     l_index = ji((l_index - 1))
                 END IF
                 jfirst_N67207 = 0
-                IF (NOT (l_index >= 0)) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_nextTouchButtonInput = jm_get_1__hI(jgetf_currentlyPressedTouchButtonSingleton(ReleaseHelper__uget_touchButtonRecognizer((this))), (l_index))

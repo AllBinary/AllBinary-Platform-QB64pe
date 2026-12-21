@@ -140,13 +140,13 @@ FUNCTION OpenGLESImage__new_3&& (p_image AS _INTEGER64, p_bitmapFactory AS _INTE
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OpenGLESImage__m_getHeight_0&& (this AS _INTEGER64)
-        OpenGLESImage__m_getHeight_0 = ji((jd2f(jd((jf(jm_getHeight_0(OpenGLESImage__uget_openGLBitmap((this)))) * jf(jgetf_scaleY2(OpenGLESImage__uget_openGLESImageProperties((this)))))))))
+        OpenGLESImage__m_getHeight_0 = jr_d2i((jd2f(jd((jf(jd2f(jl2d(jm_getHeight_0(OpenGLESImage__uget_openGLBitmap((this)))))) * jf(jgetf_scaleY2(OpenGLESImage__uget_openGLESImageProperties((this)))))))))
         EXIT FUNCTION
     OpenGLESImage__m_getHeight_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OpenGLESImage__m_getWidth_0&& (this AS _INTEGER64)
-        OpenGLESImage__m_getWidth_0 = ji((jd2f(jd((jf(jm_getWidth_0(OpenGLESImage__uget_openGLBitmap((this)))) * jf(jgetf_scaleX2(OpenGLESImage__uget_openGLESImageProperties((this)))))))))
+        OpenGLESImage__m_getWidth_0 = jr_d2i((jd2f(jd((jf(jd2f(jl2d(jm_getWidth_0(OpenGLESImage__uget_openGLBitmap((this)))))) * jf(jgetf_scaleX2(OpenGLESImage__uget_openGLESImageProperties((this)))))))))
         EXIT FUNCTION
     OpenGLESImage__m_getWidth_0 = 0
     EXIT FUNCTION
@@ -166,7 +166,7 @@ FUNCTION OpenGLESImage__m_initTexture_1__pO__xGL10&& (this AS _INTEGER64, p_gl A
     DIM l_gl AS _INTEGER64
     DIM l_textures AS _INTEGER64
     l_gl = p_gl
-        IF (jnot(jm_contains_1__hO(OpenGLESImage__sget_texture2dList, (this))) <> 0) THEN
+        IF ((jnot(jm_contains_1__hO(OpenGLESImage__sget_texture2dList, (this))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_add_1__hO(OpenGLESImage__sget_texture2dList, (this))
             IF (jexc <> 0) THEN
                 OpenGLESImage__m_initTexture_1__pO__xGL10 = 0
@@ -182,7 +182,7 @@ FUNCTION OpenGLESImage__m_initTexture_1__pO__xGL10&& (this AS _INTEGER64, p_gl A
                 OpenGLESImage__m_initTexture_1__pO__xGL10 = 0
                 EXIT FUNCTION
             END IF
-            IF (jgetf_textureID(OpenGLESImage__uget_openGLESImageProperties((this))) <> (-1)) THEN
+            IF ((jgetf_textureID(OpenGLESImage__uget_openGLESImageProperties((this))) <> (-1)) _ANDALSO (jexc = 0)) THEN
                 jdis = jr_aset((l_textures), 0, jgetf_textureID(OpenGLESImage__uget_openGLESImageProperties((this))))
                 IF (jexc <> 0) THEN
                     OpenGLESImage__m_initTexture_1__pO__xGL10 = 0
@@ -193,6 +193,9 @@ FUNCTION OpenGLESImage__m_initTexture_1__pO__xGL10&& (this AS _INTEGER64, p_gl A
                     OpenGLESImage__m_initTexture_1__pO__xGL10 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                OpenGLESImage__m_initTexture_1__pO__xGL10 = 0
+                EXIT FUNCTION
             END IF
             jdis = jm_glGenTextures_3__hIAI__xint_intA_int((l_gl), 1, (l_textures), 0)
             IF (jexc <> 0) THEN
@@ -225,6 +228,9 @@ FUNCTION OpenGLESImage__m_initTexture_1__pO__xGL10&& (this AS _INTEGER64, p_gl A
                 EXIT FUNCTION
             END IF
             OpenGLESImage__m_initTexture_1__pO__xGL10 = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            OpenGLESImage__m_initTexture_1__pO__xGL10 = 0
             EXIT FUNCTION
         END IF
         OpenGLESImage__m_initTexture_1__pO__xGL10 = 0

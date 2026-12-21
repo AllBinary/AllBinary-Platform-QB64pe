@@ -55,8 +55,8 @@ END FUNCTION
 FUNCTION BillingAddressTag__m_doStartTag_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
         DO
-            IF (jm_getCommand_0((this)) <> 0) THEN
-                IF (jm_compareTo_1__hS(jm_getCommand_0((this)), GLOBALS2__sget_VIEW) = 0) THEN
+            IF ((jm_getCommand_0((this)) <> 0) _ANDALSO (jexc = 0)) THEN
+                IF ((jm_compareTo_1__hS(jm_getCommand_0((this)), GLOBALS2__sget_VIEW) = 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_setName_1__hS((this), jr_str("Basic Billing Address View"))
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -65,7 +65,9 @@ FUNCTION BillingAddressTag__m_doStartTag_0&& (this AS _INTEGER64)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                ELSEIF (jm_compareTo_1__hS(jm_getCommand_0((this)), GLOBALS2__sget_EDIT) = 0) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jm_compareTo_1__hS(jm_getCommand_0((this)), GLOBALS2__sget_EDIT) = 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_setName_1__hS((this), jr_str("Basic Billing Address View"))
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -74,7 +76,9 @@ FUNCTION BillingAddressTag__m_doStartTag_0&& (this AS _INTEGER64)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                ELSEIF (jm_compareTo_1__hS(jm_getCommand_0((this)), GLOBALS2__sget_NEW) = 0) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jm_compareTo_1__hS(jm_getCommand_0((this)), GLOBALS2__sget_NEW) = 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_setName_1__hS((this), jr_str("Basic Billing Address View"))
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -83,7 +87,9 @@ FUNCTION BillingAddressTag__m_doStartTag_0&& (this AS _INTEGER64)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                ELSEIF (jm_compareTo_1__hS(jm_getCommand_0((this)), jgetf_INSERT(BillingAddressTag__uget_commonStrings((this)))) = 0) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jm_compareTo_1__hS(jm_getCommand_0((this)), jgetf_INSERT(BillingAddressTag__uget_commonStrings((this)))) = 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_setName_1__hS((this), jr_str("Basic Billing Address View"))
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -92,7 +98,9 @@ FUNCTION BillingAddressTag__m_doStartTag_0&& (this AS _INTEGER64)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                ELSEIF (jm_compareTo_1__hS(jm_getCommand_0((this)), jgetf_DELETE(BillingAddressTag__uget_commonStrings((this)))) = 0) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jm_compareTo_1__hS(jm_getCommand_0((this)), jgetf_DELETE(BillingAddressTag__uget_commonStrings((this)))) = 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_setName_1__hS((this), jr_str("Basic Billing Address View"))
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -101,7 +109,9 @@ FUNCTION BillingAddressTag__m_doStartTag_0&& (this AS _INTEGER64)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                ELSEIF (jm_compareTo_1__hS(jm_getCommand_0((this)), BillingAddressData__sget_SELECT) = 0) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jm_compareTo_1__hS(jm_getCommand_0((this)), BillingAddressData__sget_SELECT) = 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_setName_1__hS((this), jr_str("Basic Billing Address View"))
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -110,7 +120,9 @@ FUNCTION BillingAddressTag__m_doStartTag_0&& (this AS _INTEGER64)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                ELSEIF (jm_compareTo_1__hS(jm_getCommand_0((this)), BillingAddressData__sget_SETTOSHIPPINGADDRESS) = 0) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jm_compareTo_1__hS(jm_getCommand_0((this)), BillingAddressData__sget_SETTOSHIPPINGADDRESS) = 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_setName_1__hS((this), jr_str("Basic Billing Address View"))
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -119,14 +131,21 @@ FUNCTION BillingAddressTag__m_doStartTag_0&& (this AS _INTEGER64)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 ELSE
-                    jdis = jthrow(Exception__new_1(jr_concat(jr_str("No Such View Command: "), jr_strOf(jm_getCommand_0((this))))))
+                    jdis = jthrow(Exception__new_1(jr_concat(jr_str("No Such View Command: "), jm_getCommand_0((this)))))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
                 END IF
                 BillingAddressTag__m_doStartTag_0 = StoreValidationTransformTag__m_doStartTag_0((this))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             jdis = jthrow(Exception__new_1(jr_str("Command Null")))
             IF (jexc <> 0) THEN

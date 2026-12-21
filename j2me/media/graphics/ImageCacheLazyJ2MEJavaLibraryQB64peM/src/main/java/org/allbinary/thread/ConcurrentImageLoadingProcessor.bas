@@ -66,12 +66,15 @@ FUNCTION ConcurrentImageLoadingProcessor__new_1&& (p_imageCache AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ConcurrentImageLoadingProcessor__m_runTask_0&& (this AS _INTEGER64)
-        IF (jnot(jm_isRunning_0(ConcurrentImageLoadingProcessor__uget_runnable((this)))) <> 0) THEN
+        IF ((jnot(jm_isRunning_0(ConcurrentImageLoadingProcessor__uget_runnable((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_runTask_1__hO(ImageThreadPool__s_getInstance_0, ConcurrentImageLoadingProcessor__uget_runnable((this)))
             IF (jexc <> 0) THEN
                 ConcurrentImageLoadingProcessor__m_runTask_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ConcurrentImageLoadingProcessor__m_runTask_0 = 0
+            EXIT FUNCTION
         END IF
     ConcurrentImageLoadingProcessor__m_runTask_0 = 0
     EXIT FUNCTION
@@ -155,11 +158,13 @@ FUNCTION ImageCacheRunnable__m_run_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jnot(jgetf_inProgress((l_progressCanvas))) <> 0) THEN
+                IF ((jnot(jgetf_inProgress((l_progressCanvas))) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_endFromInitialLazyLoadingComplete_0((l_progressCanvas))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 EXIT DO
             LOOP

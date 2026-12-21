@@ -57,33 +57,45 @@ END FUNCTION
 FUNCTION RectangleLayerBounds__m_visit_1__pO__xBoundsVisitorInterface&& (this AS _INTEGER64, p_boundsVisitorInterface AS _INTEGER64)
     DIM l_boundsVisitorInterface AS _INTEGER64
     l_boundsVisitorInterface = p_boundsVisitorInterface
-        IF (jm_getX_0((l_boundsVisitorInterface)) > jm_getMaxX_0(RectangleLayerBounds__uget_rectangle((this)))) THEN
+        IF ((jm_getX_0((l_boundsVisitorInterface)) > jm_getMaxX_0(RectangleLayerBounds__uget_rectangle((this)))) _ANDALSO (jexc = 0)) THEN
             jdis = jm_maxX_0((l_boundsVisitorInterface))
             IF (jexc <> 0) THEN
                 RectangleLayerBounds__m_visit_1__pO__xBoundsVisitorInterface = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            RectangleLayerBounds__m_visit_1__pO__xBoundsVisitorInterface = 0
+            EXIT FUNCTION
         END IF
-        IF (jm_getY_0((l_boundsVisitorInterface)) > jm_getMaxY_0(RectangleLayerBounds__uget_rectangle((this)))) THEN
+        IF ((jm_getY_0((l_boundsVisitorInterface)) > jm_getMaxY_0(RectangleLayerBounds__uget_rectangle((this)))) _ANDALSO (jexc = 0)) THEN
             jdis = jm_maxY_0((l_boundsVisitorInterface))
             IF (jexc <> 0) THEN
                 RectangleLayerBounds__m_visit_1__pO__xBoundsVisitorInterface = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            RectangleLayerBounds__m_visit_1__pO__xBoundsVisitorInterface = 0
+            EXIT FUNCTION
         END IF
-        IF (jm_getX_0((l_boundsVisitorInterface)) < jm_getX_0(jm_getPoint_0(RectangleLayerBounds__uget_rectangle((this))))) THEN
+        IF ((jm_getX_0((l_boundsVisitorInterface)) < jm_getX_0(jm_getPoint_0(RectangleLayerBounds__uget_rectangle((this))))) _ANDALSO (jexc = 0)) THEN
             jdis = jm_minX_0((l_boundsVisitorInterface))
             IF (jexc <> 0) THEN
                 RectangleLayerBounds__m_visit_1__pO__xBoundsVisitorInterface = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            RectangleLayerBounds__m_visit_1__pO__xBoundsVisitorInterface = 0
+            EXIT FUNCTION
         END IF
-        IF (jm_getY_0((l_boundsVisitorInterface)) < jm_getY_0(jm_getPoint_0(RectangleLayerBounds__uget_rectangle((this))))) THEN
+        IF ((jm_getY_0((l_boundsVisitorInterface)) < jm_getY_0(jm_getPoint_0(RectangleLayerBounds__uget_rectangle((this))))) _ANDALSO (jexc = 0)) THEN
             jdis = jm_minY_0((l_boundsVisitorInterface))
             IF (jexc <> 0) THEN
                 RectangleLayerBounds__m_visit_1__pO__xBoundsVisitorInterface = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            RectangleLayerBounds__m_visit_1__pO__xBoundsVisitorInterface = 0
+            EXIT FUNCTION
         END IF
     RectangleLayerBounds__m_visit_1__pO__xBoundsVisitorInterface = 0
     EXIT FUNCTION

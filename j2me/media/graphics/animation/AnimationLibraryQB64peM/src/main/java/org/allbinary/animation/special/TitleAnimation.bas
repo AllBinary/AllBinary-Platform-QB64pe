@@ -93,6 +93,10 @@ FUNCTION TitleAnimation__init_7&& (this AS _INTEGER64, p_animationInterfaceArray
         END IF
         jdis = TitleAnimation__uset_animationInterfaceArray((this), (l_animationInterfaceArray))
         jdis = TitleAnimation__uset_sizeP((this), jr_alen(TitleAnimation__uget_animationInterfaceArray((this))))
+        IF (jexc <> 0) THEN
+            TitleAnimation__init_7 = 0
+            EXIT FUNCTION
+        END IF
         jdis = TitleAnimation__uset_basicColorArray((this), (l_basicColorArray))
         jdis = TitleAnimation__uset_dxArray((this), (l_dxArray))
         jdis = TitleAnimation__uset_dyArray((this), (l_dyArray))
@@ -133,16 +137,26 @@ FUNCTION TitleAnimation__m_nextFrame_0&& (this AS _INTEGER64)
             TitleAnimation__m_nextFrame_0 = 0
             EXIT FUNCTION
         END IF
-        IF (l_totalTimeElapsed > jgetf_frameDelayTime((l_indexedAnimationBehavior))) THEN
+        IF ((l_totalTimeElapsed > jgetf_frameDelayTime((l_indexedAnimationBehavior))) _ANDALSO (jexc = 0)) THEN
             jdis = jm_previousFrame_0((this))
             IF (jexc <> 0) THEN
                 TitleAnimation__m_nextFrame_0 = 0
                 EXIT FUNCTION
             END IF
             jdis = TitleAnimation__uset_lastFrameStartTime((this), (l_currentTime))
+        ELSEIF (jexc <> 0) THEN
+            TitleAnimation__m_nextFrame_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jm_getFrame_0(jr_aget(TitleAnimation__uget_animationInterfaceArray((this)), 0)) = 0) THEN
+        IF ((jm_getFrame_0(jr_aget(TitleAnimation__uget_animationInterfaceArray((this)), 0)) = 0) _ANDALSO (jexc = 0)) THEN
             jdis = jsetf_loopIndex((l_indexedAnimationBehavior), ji((jgetf_loopIndex((l_indexedAnimationBehavior)) + 1)))
+            IF (jexc <> 0) THEN
+                TitleAnimation__m_nextFrame_0 = 0
+                EXIT FUNCTION
+            END IF
+        ELSEIF (jexc <> 0) THEN
+            TitleAnimation__m_nextFrame_0 = 0
+            EXIT FUNCTION
         END IF
     TitleAnimation__m_nextFrame_0 = 0
     EXIT FUNCTION
@@ -154,7 +168,10 @@ FUNCTION TitleAnimation__m_isComplete_0&& (this AS _INTEGER64)
             TitleAnimation__m_isComplete_0 = 0
             EXIT FUNCTION
         END IF
-        IF (((jgetf_loopTotal((l_indexedAnimationBehavior)) = (-1)) _ORELSE (jgetf_loopIndex((l_indexedAnimationBehavior)) < jgetf_loopTotal((l_indexedAnimationBehavior)))) _ORELSE (jm_getFrame_0((this)) <> 0)) THEN
+        IF ((((jgetf_loopTotal((l_indexedAnimationBehavior)) = (-1)) _ORELSE (jgetf_loopIndex((l_indexedAnimationBehavior)) < jgetf_loopTotal((l_indexedAnimationBehavior)))) _ORELSE (jm_getFrame_0((this)) <> 0)) _ANDALSO (jexc = 0)) THEN
+            TitleAnimation__m_isComplete_0 = 0
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
             TitleAnimation__m_isComplete_0 = 0
             EXIT FUNCTION
         ELSE
@@ -334,11 +351,13 @@ FUNCTION TitleAnimation__m_paintXY_3__pOII__xGraphics_int_int&& (this AS _INTEGE
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jr_aget(TitleAnimation__uget_basicColorArray((this)), (l_index)) <> TitleAnimation__uget_CLEAR_COLOR((this))) THEN
+            IF ((jr_aget(TitleAnimation__uget_basicColorArray((this)), (l_index)) <> TitleAnimation__uget_CLEAR_COLOR((this))) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_setBasicColorP_2__hOO(TitleAnimation__uget_basicSetColorUtil((this)), (l_graphics), jr_aget(TitleAnimation__uget_basicColorArray((this)), (l_index)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             jdis = jm_paintXY_3__hOII__xGraphics_int_int(jr_aget(TitleAnimation__uget_animationInterfaceArray((this)), (l_index)), (l_graphics), (l_deltaX), (l_deltaY))
             IF (jexc <> 0) THEN

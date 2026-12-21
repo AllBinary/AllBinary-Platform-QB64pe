@@ -45,12 +45,15 @@ FUNCTION Tokenizer__init_1&& (this AS _INTEGER64, p_sep AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = Tokenizer__initFields((this))
-        IF (jm_compareTo_2__hSS(TsUtil__s_getInstance_0, (l_sep), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)) = 0) THEN
+        IF ((jm_compareTo_2__hSS(TsUtil__s_getInstance_0, (l_sep), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)) = 0) _ANDALSO (jexc = 0)) THEN
             jdis = jthrow(Exception__new_1(jr_str("Sep provided is not valid")))
             IF (jexc <> 0) THEN
                 Tokenizer__init_1 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            Tokenizer__init_1 = 0
+            EXIT FUNCTION
         END IF
         jdis = Tokenizer__uset_sep((this), (l_sep))
     Tokenizer__init_1 = 0
@@ -143,7 +146,7 @@ FUNCTION Tokenizer__m_getTokensFromString_2__pSO__xString_BasicArrayList&& (this
     l_tokenVector = p_tokenVector
         l_index = 0
         l_end = 0
-        DO WHILE (l_index < jm_length_0((l_string)))
+        DO WHILE ((l_index < jm_length_0((l_string))) _ANDALSO (jexc = 0))
             l_end = jm_indexOf_2__hSI((l_string), Tokenizer__uget_sep((this)), (l_index))
             IF (jexc <> 0) THEN
                 EXIT DO

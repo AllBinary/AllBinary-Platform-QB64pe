@@ -62,7 +62,7 @@ FUNCTION HealthBarFactory__m_getInstance_4__pOOII__xAllBinaryLayer_Health_int_in
     l_healthInterface = p_healthInterface
     l_location = p_location
     l_direction = p_direction
-        IF (jm_isAnyThreed_0(OpenGLFeatureUtil__s_getInstance_0) <> 0) THEN
+        IF ((jm_isAnyThreed_0(OpenGLFeatureUtil__s_getInstance_0) <> 0) _ANDALSO (jexc = 0)) THEN
             l_featuredAnimationInterfaceFactoryInterfaceFactory = FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0
             IF (jexc <> 0) THEN
                 HealthBarFactory__m_getInstance_4__pOOII__xAllBinaryLayer_Health_int_int = 0
@@ -74,6 +74,9 @@ FUNCTION HealthBarFactory__m_getInstance_4__pOOII__xAllBinaryLayer_Health_int_in
                 EXIT FUNCTION
             END IF
             HealthBarFactory__m_getInstance_4__pOOII__xAllBinaryLayer_Health_int_int = HealthBar__new_4((l_layerInterface), (l_healthInterface), jm_getInstanceByLocation_2__hOI__xAllBinaryLayer_int((l_healthBarAnimationInterfaceFactory), (l_layerInterface), (l_location)), (l_direction))
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            HealthBarFactory__m_getInstance_4__pOOII__xAllBinaryLayer_Health_int_int = 0
             EXIT FUNCTION
         ELSE
             HealthBarFactory__m_getInstance_4__pOOII__xAllBinaryLayer_Health_int_int = HealthBar__new_4((l_layerInterface), (l_healthInterface), HealthBarTwodAnimation__new_2((l_layerInterface), (l_location)), (l_direction))

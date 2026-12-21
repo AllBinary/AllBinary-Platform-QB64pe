@@ -266,7 +266,7 @@ FUNCTION OpenGLUtil__m_addRunnable_1__pO__xRunnable&& (this AS _INTEGER64, p_run
     DIM l_runnable AS _INTEGER64
     l_runnable = p_runnable
         
-            IF (jnot(jm_contains_1__hO__xRunnable(OpenGLUtil__uget_runnableList((this)), (l_runnable))) <> 0) THEN
+            IF ((jnot(jm_contains_1__hO__xRunnable(OpenGLUtil__uget_runnableList((this)), (l_runnable))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_add_1__hO__xRunnable(OpenGLUtil__uget_runnableList((this)), (l_runnable))
                 IF (jexc <> 0) THEN
                     OpenGLUtil__m_addRunnable_1__pO__xRunnable = 0
@@ -277,6 +277,9 @@ FUNCTION OpenGLUtil__m_addRunnable_1__pO__xRunnable&& (this AS _INTEGER64, p_run
                     OpenGLUtil__m_addRunnable_1__pO__xRunnable = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                OpenGLUtil__m_addRunnable_1__pO__xRunnable = 0
+                EXIT FUNCTION
             END IF
     OpenGLUtil__m_addRunnable_1__pO__xRunnable = 0
     EXIT FUNCTION
@@ -285,7 +288,7 @@ FUNCTION OpenGLUtil__m_processRunnables_0&& (this AS _INTEGER64)
     DIM l_runnable AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N88972 AS _INTEGER64
+    DIM jfirst_N88986 AS _INTEGER64
         
             l_runnable = 0
             l_size = jm_size_0(OpenGLUtil__uget_runnableList((this)))
@@ -295,12 +298,12 @@ FUNCTION OpenGLUtil__m_processRunnables_0&& (this AS _INTEGER64)
             END IF
             
                 l_index = 0
-                jfirst_N88972 = -1
+                jfirst_N88986 = -1
                 DO
-                    IF (NOT jfirst_N88972) THEN
+                    IF (NOT jfirst_N88986) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N88972 = 0
+                    jfirst_N88986 = 0
                     IF (NOT (l_index < l_size)) THEN
                         EXIT DO
                     END IF
@@ -330,7 +333,7 @@ FUNCTION OpenGLUtil__m_set_1__pO__xGL10&& (this AS _INTEGER64, p_gl AS _INTEGER6
     DIM l_size AS _INTEGER64
     DIM l_image AS _INTEGER64
     DIM l_index2 AS _INTEGER64
-    DIM jfirst_N89271 AS _INTEGER64
+    DIM jfirst_N89285 AS _INTEGER64
     l_gl = p_gl
         l_size = jm_size_0(OpenGLUtil__uget_list((this)))
         IF (jexc <> 0) THEN
@@ -340,12 +343,12 @@ FUNCTION OpenGLUtil__m_set_1__pO__xGL10&& (this AS _INTEGER64, p_gl AS _INTEGER6
         l_image = 0
         
             l_index2 = 0
-            jfirst_N89271 = -1
+            jfirst_N89285 = -1
             DO
-                IF (NOT jfirst_N89271) THEN
+                IF (NOT jfirst_N89285) THEN
                     l_index2 = ji((l_index2 + 1))
                 END IF
-                jfirst_N89271 = 0
+                jfirst_N89285 = 0
                 IF (NOT (l_index2 < l_size)) THEN
                     EXIT DO
                 END IF

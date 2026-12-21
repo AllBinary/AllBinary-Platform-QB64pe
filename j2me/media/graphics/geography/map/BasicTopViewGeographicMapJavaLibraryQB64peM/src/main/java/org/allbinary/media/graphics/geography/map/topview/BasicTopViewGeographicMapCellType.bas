@@ -110,11 +110,13 @@ FUNCTION BasicTopViewGeographicMapCellType__init_3&& (this AS _INTEGER64, p_name
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jr_aget(jm_getGeographicMapCellTypeArray_0(GeographicMapCellTypeFactory__s_getInstance_0), (l_type)) = 0) THEN
+            IF ((jr_aget(jm_getGeographicMapCellTypeArray_0(GeographicMapCellTypeFactory__s_getInstance_0), (l_type)) = 0) _ANDALSO (jexc = 0)) THEN
                 jdis = RaceTrackGeographicMapCellType__new_4((l_name), (l_type), (l_cost), 0)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
             END IF
             jdis = jr_aset((l_typeArray), (l_index), (l_type))
@@ -159,6 +161,10 @@ FUNCTION BasicTopViewGeographicMapCellType__m_hasType_1__pI&& (this AS _INTEGER6
     DIM jfirst_N68949 AS _INTEGER64
     l_type = p_type
         l_size = jr_alen(BasicTopViewGeographicMapCellType__uget_types((this)))
+        IF (jexc <> 0) THEN
+            BasicTopViewGeographicMapCellType__m_hasType_1__pI = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = 0
             jfirst_N68949 = -1
@@ -170,9 +176,11 @@ FUNCTION BasicTopViewGeographicMapCellType__m_hasType_1__pI&& (this AS _INTEGER6
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
-            IF (jr_aget(BasicTopViewGeographicMapCellType__uget_types((this)), (l_index)) = l_type) THEN
+            IF ((jr_aget(BasicTopViewGeographicMapCellType__uget_types((this)), (l_index)) = l_type) _ANDALSO (jexc = 0)) THEN
                 BasicTopViewGeographicMapCellType__m_hasType_1__pI = 1
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
@@ -201,6 +209,10 @@ FUNCTION BasicTopViewGeographicMapCellType__m_toString_0&& (this AS _INTEGER64)
             EXIT FUNCTION
         END IF
         l_size = jr_alen(BasicTopViewGeographicMapCellType__uget_types((this)))
+        IF (jexc <> 0) THEN
+            BasicTopViewGeographicMapCellType__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = 0
             jfirst_N69276 = -1

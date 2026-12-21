@@ -93,7 +93,7 @@ FUNCTION BasePathFinderGraphVisitor__m_fixPath_3__pOOO__xBasicArrayList_BasicArr
                     l_index = ji((l_index - 1))
                 END IF
                 jfirst_N70307 = 0
-                IF (NOT (l_index >= 0)) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_startPathFindingNode = jm_get_1__hI((l_startPathFindingNodeList), (l_index))
@@ -119,8 +119,11 @@ END FUNCTION
 FUNCTION BasePathFinderGraphVisitor__m_isValid_1__pO__xGraphPath&& (this AS _INTEGER64, p_graphPath AS _INTEGER64)
     DIM l_graphPath AS _INTEGER64
     l_graphPath = p_graphPath
-        IF (((jm_size_0(jm_getEdgeList_0((l_graphPath))) > BasePathFinderGraphVisitor__uget_edgeMinimum((this))) _ANDALSO (jm_getWeight_0((l_graphPath)) < BasePathFinderGraphVisitor__uget_maxPathWeight((this)))) _ANDALSO (jm_getWeight_0((l_graphPath)) > BasePathFinderGraphVisitor__uget_minPathWeight((this)))) THEN
+        IF ((((jm_size_0(jm_getEdgeList_0((l_graphPath))) > BasePathFinderGraphVisitor__uget_edgeMinimum((this))) _ANDALSO (jm_getWeight_0((l_graphPath)) < BasePathFinderGraphVisitor__uget_maxPathWeight((this)))) _ANDALSO (jm_getWeight_0((l_graphPath)) > BasePathFinderGraphVisitor__uget_minPathWeight((this)))) _ANDALSO (jexc = 0)) THEN
             BasePathFinderGraphVisitor__m_isValid_1__pO__xGraphPath = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            BasePathFinderGraphVisitor__m_isValid_1__pO__xGraphPath = 0
             EXIT FUNCTION
         ELSE
             BasePathFinderGraphVisitor__m_isValid_1__pO__xGraphPath = 0
@@ -138,26 +141,35 @@ FUNCTION BasePathFinderGraphVisitor__m_getInvalidReason_1__pO__xGraphPath&& (thi
             BasePathFinderGraphVisitor__m_getInvalidReason_1__pO__xGraphPath = 0
             EXIT FUNCTION
         END IF
-        IF (jm_size_0(jm_getEdgeList_0((l_graphPath))) < BasePathFinderGraphVisitor__uget_edgeMinimum((this))) THEN
+        IF ((jm_size_0(jm_getEdgeList_0((l_graphPath))) < BasePathFinderGraphVisitor__uget_edgeMinimum((this))) _ANDALSO (jexc = 0)) THEN
             jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_str("Ignoring Small: "), jr_strOfLong(jm_size_0(jm_getEdgeList_0((l_graphPath))))))
             IF (jexc <> 0) THEN
                 BasePathFinderGraphVisitor__m_getInvalidReason_1__pO__xGraphPath = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            BasePathFinderGraphVisitor__m_getInvalidReason_1__pO__xGraphPath = 0
+            EXIT FUNCTION
         END IF
-        IF (jm_getWeight_0((l_graphPath)) <= BasePathFinderGraphVisitor__uget_minPathWeight((this))) THEN
+        IF ((jm_getWeight_0((l_graphPath)) <= BasePathFinderGraphVisitor__uget_minPathWeight((this))) _ANDALSO (jexc = 0)) THEN
             jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_str(" Low Weighted Path: "), jr_strOfLong(jm_getWeight_0((l_graphPath)))))
             IF (jexc <> 0) THEN
                 BasePathFinderGraphVisitor__m_getInvalidReason_1__pO__xGraphPath = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            BasePathFinderGraphVisitor__m_getInvalidReason_1__pO__xGraphPath = 0
+            EXIT FUNCTION
         END IF
-        IF (jm_getWeight_0((l_graphPath)) >= BasePathFinderGraphVisitor__uget_maxPathWeight((this))) THEN
+        IF ((jm_getWeight_0((l_graphPath)) >= BasePathFinderGraphVisitor__uget_maxPathWeight((this))) _ANDALSO (jexc = 0)) THEN
             jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_str(" To High Weighted Path: "), jr_strOfLong(jm_getWeight_0((l_graphPath)))))
             IF (jexc <> 0) THEN
                 BasePathFinderGraphVisitor__m_getInvalidReason_1__pO__xGraphPath = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            BasePathFinderGraphVisitor__m_getInvalidReason_1__pO__xGraphPath = 0
+            EXIT FUNCTION
         END IF
         BasePathFinderGraphVisitor__m_getInvalidReason_1__pO__xGraphPath = jm_toString_0((l_stringBuffer))
         EXIT FUNCTION

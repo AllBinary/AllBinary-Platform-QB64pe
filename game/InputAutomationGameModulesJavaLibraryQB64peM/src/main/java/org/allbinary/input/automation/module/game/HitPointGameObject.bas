@@ -71,12 +71,15 @@ FUNCTION HitPointGameObject__init_4&& (this AS _INTEGER64, p_bufferedImage AS _I
             EXIT FUNCTION
         END IF
         jdis = HitPointGameObject__initFields((this))
-        IF (jf(jm_doubleValue_0(jr_aget(jm_getRatios_0((this)), ji((jr_alen((l_bufferedImage)) - 1))))) < jf(jd(1.0#))) THEN
+        IF ((jf(jm_doubleValue_0(jr_aget(jm_getRatios_0((this)), ji((jr_alen((l_bufferedImage)) - 1))))) < jf(jd(1.0#))) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setDamaged_1__hZ((this), 1)
             IF (jexc <> 0) THEN
                 HitPointGameObject__init_4 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            HitPointGameObject__init_4 = 0
+            EXIT FUNCTION
         ELSE
             jdis = jm_setDamaged_1__hZ((this), 0)
             IF (jexc <> 0) THEN
@@ -84,8 +87,11 @@ FUNCTION HitPointGameObject__init_4&& (this AS _INTEGER64, p_bufferedImage AS _I
                 EXIT FUNCTION
             END IF
         END IF
-        IF (jf(jm_doubleValue_0(jr_aget(jm_getRatios_0((this)), ji((jr_alen((l_bufferedImage)) - 1))))) > jf(jd(0.25#))) THEN
+        IF ((jf(jm_doubleValue_0(jr_aget(jm_getRatios_0((this)), ji((jr_alen((l_bufferedImage)) - 1))))) > jf(jd(0.25#))) _ANDALSO (jexc = 0)) THEN
             jdis = HitPointGameObject__uset_closeDeath((this), 0)
+        ELSEIF (jexc <> 0) THEN
+            HitPointGameObject__init_4 = 0
+            EXIT FUNCTION
         ELSE
             jdis = HitPointGameObject__uset_closeDeath((this), 1)
         END IF
@@ -107,8 +113,11 @@ END FUNCTION
 FUNCTION HitPointGameObject__m_isMoreThan_1__pD&& (this AS _INTEGER64, p_aFloat AS _INTEGER64)
     DIM l_aFloat AS _INTEGER64
     l_aFloat = p_aFloat
-        IF (jf(jm_doubleValue_0(jr_aget(jm_getRatios_0((this)), ji((jr_alen(jm_getRatios_0((this))) - 1))))) > jf((l_aFloat))) THEN
+        IF ((jf(jm_doubleValue_0(jr_aget(jm_getRatios_0((this)), ji((jr_alen(jm_getRatios_0((this))) - 1))))) > jf((l_aFloat))) _ANDALSO (jexc = 0)) THEN
             HitPointGameObject__m_isMoreThan_1__pD = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            HitPointGameObject__m_isMoreThan_1__pD = 0
             EXIT FUNCTION
         ELSE
             HitPointGameObject__m_isMoreThan_1__pD = 0

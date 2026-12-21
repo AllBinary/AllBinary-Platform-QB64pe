@@ -180,24 +180,30 @@ FUNCTION ColorAtActionScriptConditionJPanel__m_update_0&& (this AS _INTEGER64)
             ColorAtActionScriptConditionJPanel__m_update_0 = 0
             EXIT FUNCTION
         END IF
-        IF ((jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_xString))) <> 0) _ANDALSO (jm_isNumber_1__hS(StringValidationUtil__s_getInstance_0, (l_xString)) <> 0)) THEN
+        IF (((jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_xString))) <> 0) _ANDALSO (jm_isNumber_1__hS(StringValidationUtil__s_getInstance_0, (l_xString)) <> 0)) _ANDALSO (jexc = 0)) THEN
             jdis = jsetf_x(jm_getPoint_0(ColorAtActionScriptConditionJPanel__uget_colorAtActionScriptConditionInterface((this))), Integer__s_parseInt_1__hS((l_xString)))
             IF (jexc <> 0) THEN
                 ColorAtActionScriptConditionJPanel__m_update_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ColorAtActionScriptConditionJPanel__m_update_0 = 0
+            EXIT FUNCTION
         END IF
         l_yString = jm_getText_0(jm_getColorAtYJTextField_0((this)))
         IF (jexc <> 0) THEN
             ColorAtActionScriptConditionJPanel__m_update_0 = 0
             EXIT FUNCTION
         END IF
-        IF ((jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_yString))) <> 0) _ANDALSO (jm_isNumber_1__hS(StringValidationUtil__s_getInstance_0, (l_yString)) <> 0)) THEN
+        IF (((jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_yString))) <> 0) _ANDALSO (jm_isNumber_1__hS(StringValidationUtil__s_getInstance_0, (l_yString)) <> 0)) _ANDALSO (jexc = 0)) THEN
             jdis = jsetf_y(jm_getPoint_0(ColorAtActionScriptConditionJPanel__uget_colorAtActionScriptConditionInterface((this))), Integer__s_parseInt_1__hS((l_xString)))
             IF (jexc <> 0) THEN
                 ColorAtActionScriptConditionJPanel__m_update_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ColorAtActionScriptConditionJPanel__m_update_0 = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_log_0(ColorAtActionScriptConditionJPanel__uget_colorAtActionScriptConditionInterface((this)))
         IF (jexc <> 0) THEN

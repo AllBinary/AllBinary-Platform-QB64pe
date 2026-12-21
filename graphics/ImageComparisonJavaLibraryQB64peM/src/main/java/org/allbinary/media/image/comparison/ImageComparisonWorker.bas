@@ -97,12 +97,15 @@ FUNCTION ImageComparisonWorker__m_onCaptureEvent_1__pO__xCapturedImageWorkerResu
             ImageComparisonWorker__m_onCaptureEvent_1__pO__xCapturedImageWorkerResultsEvent = 0
             EXIT FUNCTION
         END IF
-        IF (jm_size_0(ImageComparisonWorker__uget_bufferedImageVector((this))) > 1) THEN
+        IF ((jm_size_0(ImageComparisonWorker__uget_bufferedImageVector((this))) > 1) _ANDALSO (jexc = 0)) THEN
             jdis = jm_run_0((this))
             IF (jexc <> 0) THEN
                 ImageComparisonWorker__m_onCaptureEvent_1__pO__xCapturedImageWorkerResultsEvent = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ImageComparisonWorker__m_onCaptureEvent_1__pO__xCapturedImageWorkerResultsEvent = 0
+            EXIT FUNCTION
         END IF
     ImageComparisonWorker__m_onCaptureEvent_1__pO__xCapturedImageWorkerResultsEvent = 0
     EXIT FUNCTION
@@ -143,7 +146,7 @@ FUNCTION ImageComparisonWorker__m_run_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_isFrameAllowed_1__hI(ImageComparisonWorker__uget_imageComparatorConstraintsInterface((this)), ImageComparisonWorker__uget_index2((this))) <> 0) THEN
+            IF ((jm_isFrameAllowed_1__hI(ImageComparisonWorker__uget_imageComparatorConstraintsInterface((this)), ImageComparisonWorker__uget_index2((this))) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_capturedImageWorkerResultsEvent = jr_newArray(2)
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -156,7 +159,7 @@ FUNCTION ImageComparisonWorker__m_run_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF ((jm_isImageValid_1__hU(ImageComparisonWorker__uget_imageComparatorConstraintsInterface((this)), jm_getBufferedImage_0(jr_aget((l_capturedImageWorkerResultsEvent), 0))) <> 0) _ANDALSO (jm_isImageValid_1__hU(ImageComparisonWorker__uget_imageComparatorConstraintsInterface((this)), jm_getBufferedImage_0(jr_aget((l_capturedImageWorkerResultsEvent), 1))) <> 0)) THEN
+                IF (((jm_isImageValid_1__hU(ImageComparisonWorker__uget_imageComparatorConstraintsInterface((this)), jm_getBufferedImage_0(jr_aget((l_capturedImageWorkerResultsEvent), 0))) <> 0) _ANDALSO (jm_isImageValid_1__hU(ImageComparisonWorker__uget_imageComparatorConstraintsInterface((this)), jm_getBufferedImage_0(jr_aget((l_capturedImageWorkerResultsEvent), 1))) <> 0)) _ANDALSO (jexc = 0)) THEN
                     l_imageComparisonResult = jm_compare_5__hUUUUI(ImageComparisonWorker__uget_imageComparator((this)), jm_getBufferedImage_0(jr_aget((l_capturedImageWorkerResultsEvent), 0)), jm_getBufferedImage_0(jr_aget((l_capturedImageWorkerResultsEvent), 1)), jm_getFrame_0(jr_aget((l_capturedImageWorkerResultsEvent), 0)), jm_getFrame_0(jr_aget((l_capturedImageWorkerResultsEvent), 1)), 0)
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -181,14 +184,18 @@ FUNCTION ImageComparisonWorker__m_run_0&& (this AS _INTEGER64)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 ELSE
                     jdis = jm_putF_3__hSOS(ImageComparisonWorker__uget_logUtil((this)), jr_str("An Image Was Not Valid: Image Worker Event Processing terminated"), (this), jgetf_RUN(ImageComparisonWorker__uget_commonStrings((this))))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            jdis = jm_removeAt_1(ImageComparisonWorker__uget_bufferedImageVector((this)), 0)
+            jdis = jm_remove_1__hI(ImageComparisonWorker__uget_bufferedImageVector((this)), 0)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

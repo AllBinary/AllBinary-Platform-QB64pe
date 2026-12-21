@@ -70,12 +70,15 @@ FUNCTION LockablePaintable__m_paint_4__pOIII__xGraphics_int_int_int&& (this AS _
     l_currentIndex = p_currentIndex
     l_x = p_x
     l_y = p_y
-        IF ((jm_isLocked_0(LockedUtil__s_getInstance_0) <> 0) _ANDALSO (l_currentIndex >= jm_getLockedIndex_0((this)))) THEN
+        IF (((jm_isLocked_0(LockedUtil__s_getInstance_0) <> 0) _ANDALSO (l_currentIndex >= jm_getLockedIndex_0((this)))) _ANDALSO (jexc = 0)) THEN
             jdis = jm_paintXY_3__hOII__xGraphics_int_int(jm_getAnimation_0((this)), (l_graphics), (l_x), (l_y))
             IF (jexc <> 0) THEN
                 LockablePaintable__m_paint_4__pOIII__xGraphics_int_int_int = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            LockablePaintable__m_paint_4__pOIII__xGraphics_int_int_int = 0
+            EXIT FUNCTION
         END IF
     LockablePaintable__m_paint_4__pOIII__xGraphics_int_int_int = 0
     EXIT FUNCTION

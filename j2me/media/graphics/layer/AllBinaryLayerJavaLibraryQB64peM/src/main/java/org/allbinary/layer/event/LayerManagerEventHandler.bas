@@ -91,12 +91,15 @@ END FUNCTION
 FUNCTION LayerManagerEventHandler__m_addListener_1__pO__xLayerManagerEventListener&& (this AS _INTEGER64, p_layerManagerEventListener AS _INTEGER64)
     DIM l_layerManagerEventListener AS _INTEGER64
     l_layerManagerEventListener = p_layerManagerEventListener
-        IF (jnot(jm_contains_1__hO__xLayerManagerEventListener(LayerManagerEventHandler__uget_list((this)), (l_layerManagerEventListener))) <> 0) THEN
+        IF ((jnot(jm_contains_1__hO__xLayerManagerEventListener(LayerManagerEventHandler__uget_list((this)), (l_layerManagerEventListener))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_add_1__hO__xLayerManagerEventListener(LayerManagerEventHandler__uget_list((this)), (l_layerManagerEventListener))
             IF (jexc <> 0) THEN
                 LayerManagerEventHandler__m_addListener_1__pO__xLayerManagerEventListener = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            LayerManagerEventHandler__m_addListener_1__pO__xLayerManagerEventListener = 0
+            EXIT FUNCTION
         END IF
     LayerManagerEventHandler__m_addListener_1__pO__xLayerManagerEventListener = 0
     EXIT FUNCTION
@@ -143,7 +146,7 @@ FUNCTION LayerManagerEventHandler__m_fireEvent_1__pO__xAllBinaryEventObject&& (t
             jfirst_N68384 = -1
             DO
                 jfirst_N68384 = 0
-                IF (NOT (jr_predec(l_index) >= 0)) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (jr_predec(l_index) >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             DO
@@ -197,7 +200,7 @@ FUNCTION LayerManagerEventHandler__m_fireDeleteEvent_1__pO__xAllBinaryEventObjec
             jfirst_N68876 = -1
             DO
                 jfirst_N68876 = 0
-                IF (NOT (jr_predec(l_index) >= 0)) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (jr_predec(l_index) >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             DO
@@ -231,9 +234,9 @@ FUNCTION LayerManagerEventHandler__m_fireDeleteEvent_1__pO__xAllBinaryEventObjec
         l_eventListenerInterface = 0
         l_layerManagerEventListenerInterface = 0
         l_listenerIndex = 0
-        DO WHILE (l_listenerIndex < jm_size_0((l_eventListenerInterfaceList)))
+        DO WHILE ((l_listenerIndex < jm_size_0((l_eventListenerInterfaceList))) _ANDALSO (jexc = 0))
             DO
-                l_eventListenerInterface = jr_aget(jgetf_objectArray((l_eventListenerInterfaceList)), (l_listenerIndex))
+                jdis = jasg(l_eventListenerInterface, jr_aget(jgetf_objectArray((l_eventListenerInterfaceList)), (l_listenerIndex)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF

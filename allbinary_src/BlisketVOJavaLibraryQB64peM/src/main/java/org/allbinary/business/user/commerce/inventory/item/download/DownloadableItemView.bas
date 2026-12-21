@@ -93,12 +93,15 @@ FUNCTION DownloadableItemView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER6
     DIM l_name AS _INTEGER64
     DIM l_value AS _INTEGER64
     l_document = p_document
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRODUCTSEARCHLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRODUCTSEARCHLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(DownloadableItemView__uget_logUtil((this)), jgetf_START(DownloadableItemView__uget_commonStrings((this))), (this), jr_str("toXmlNode"))
             IF (jexc <> 0) THEN
                 DownloadableItemView__m_toXmlNode_1__pO__xDocument = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            DownloadableItemView__m_toXmlNode_1__pO__xDocument = 0
+            EXIT FUNCTION
         END IF
         l_hashMap = jm_toHashMap_0(DownloadableItemView__uget_downloadableItem((this)))
         IF (jexc <> 0) THEN
@@ -180,32 +183,32 @@ FUNCTION DownloadableItemView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER6
             DownloadableItemView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hSU((l_hashMap), DownloadItemData__sget_VALID_TIME_YEARS, Integer__s_valueOf_1__hI(ji((l_yearDelta - l_year))))
+        jdis = jm_put_2__hSU__xString_Integer((l_hashMap), DownloadItemData__sget_VALID_TIME_YEARS, Integer__s_valueOf_1__hI(ji((l_yearDelta - l_year))))
         IF (jexc <> 0) THEN
             DownloadableItemView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hSU((l_hashMap), DownloadItemData__sget_VALID_TIME_MONTHS, Integer__s_valueOf_1__hI(ji((l_monthDelta - l_month))))
+        jdis = jm_put_2__hSU__xString_Integer((l_hashMap), DownloadItemData__sget_VALID_TIME_MONTHS, Integer__s_valueOf_1__hI(ji((l_monthDelta - l_month))))
         IF (jexc <> 0) THEN
             DownloadableItemView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hSU((l_hashMap), DownloadItemData__sget_VALID_TIME_DAYS, Integer__s_valueOf_1__hI(ji((l_dayDelta - l_day))))
+        jdis = jm_put_2__hSU__xString_Integer((l_hashMap), DownloadItemData__sget_VALID_TIME_DAYS, Integer__s_valueOf_1__hI(ji((l_dayDelta - l_day))))
         IF (jexc <> 0) THEN
             DownloadableItemView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hSU((l_hashMap), DownloadItemData__sget_VALID_TIME_HOURS, Integer__s_valueOf_1__hI(ji((l_hourDelta - l_hour))))
+        jdis = jm_put_2__hSU__xString_Integer((l_hashMap), DownloadItemData__sget_VALID_TIME_HOURS, Integer__s_valueOf_1__hI(ji((l_hourDelta - l_hour))))
         IF (jexc <> 0) THEN
             DownloadableItemView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hSU((l_hashMap), DownloadItemData__sget_VALID_TIME_MINUTES, Integer__s_valueOf_1__hI(ji((l_minuteDelta - l_minute))))
+        jdis = jm_put_2__hSU__xString_Integer((l_hashMap), DownloadItemData__sget_VALID_TIME_MINUTES, Integer__s_valueOf_1__hI(ji((l_minuteDelta - l_minute))))
         IF (jexc <> 0) THEN
             DownloadableItemView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hSU((l_hashMap), DownloadItemData__sget_VALID_TIME_SECONDS, Integer__s_valueOf_1__hI(ji((l_secondDelta - l_second))))
+        jdis = jm_put_2__hSU__xString_Integer((l_hashMap), DownloadItemData__sget_VALID_TIME_SECONDS, Integer__s_valueOf_1__hI(ji((l_secondDelta - l_second))))
         IF (jexc <> 0) THEN
             DownloadableItemView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
@@ -231,6 +234,10 @@ FUNCTION DownloadableItemView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER6
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_nameArray))
+        IF (jexc <> 0) THEN
+            DownloadableItemView__m_toXmlNode_1__pO__xDocument = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = 0
             jfirst_N73221 = -1
@@ -254,7 +261,7 @@ FUNCTION DownloadableItemView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER6
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), (l_name), (l_value)))
+            jdis = jm_appendChild_1__hU__xNode((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), (l_name), (l_value)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

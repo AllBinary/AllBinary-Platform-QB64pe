@@ -94,7 +94,7 @@ FUNCTION RequestHandler__m_processRequest_2__pOO__xHttpServletRequest_HttpServle
                 EXIT DO
             END IF
             IF (l_workflowInterface <> 0) THEN
-                jdis = jm_print_1__hU((l_out), jm_process_0((l_workflowInterface)))
+                jdis = jm_print_1__hU__xInteger((l_out), jm_process_0((l_workflowInterface)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -112,12 +112,15 @@ FUNCTION RequestHandler__m_processRequest_2__pOO__xHttpServletRequest_HttpServle
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_LicensingException)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SERVLETERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SERVLETERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(RequestHandler__uget_logUtil((this)), jr_str("Servlet LicensingException"), (this), jr_str("processRequest()"), (l_e))
                 IF (jexc <> 0) THEN
                     RequestHandler__m_processRequest_2__pOO__xHttpServletRequest_HttpServletResponse = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                RequestHandler__m_processRequest_2__pOO__xHttpServletRequest_HttpServletResponse = 0
+                EXIT FUNCTION
             END IF
             jdis = jm_sendRedirect_1__hU((l_response), jgetf_LICENSEERRORPAGE(jgetf_URLGLOBALS(jgetf_globals(RequestHandler__uget_abcs((this))))))
             IF (jexc <> 0) THEN
@@ -127,12 +130,15 @@ FUNCTION RequestHandler__m_processRequest_2__pOO__xHttpServletRequest_HttpServle
         ELSEIF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SERVLETERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SERVLETERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(RequestHandler__uget_logUtil((this)), jr_str("Servlet Exception"), (this), jr_str("processRequest()"), (l_e))
                 IF (jexc <> 0) THEN
                     RequestHandler__m_processRequest_2__pOO__xHttpServletRequest_HttpServletResponse = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                RequestHandler__m_processRequest_2__pOO__xHttpServletRequest_HttpServletResponse = 0
+                EXIT FUNCTION
             END IF
             jdis = jm_sendRedirect_1__hU((l_response), jgetf_ERRORPAGE(jgetf_URLGLOBALS(jgetf_globals(RequestHandler__uget_abcs((this))))))
             IF (jexc <> 0) THEN

@@ -81,12 +81,15 @@ END FUNCTION
 FUNCTION DestroyedEventHandler__m_addListener_1__pO__xCollidableDestroyableDamageableLayer&& (this AS _INTEGER64, p_collidableDestroyableDamageableLayer AS _INTEGER64)
     DIM l_collidableDestroyableDamageableLayer AS _INTEGER64
     l_collidableDestroyableDamageableLayer = p_collidableDestroyableDamageableLayer
-        IF (jnot(jm_contains_1__hO__xCollidableDestroyableDamageableLayer(DestroyedEventHandler__uget_list((this)), (l_collidableDestroyableDamageableLayer))) <> 0) THEN
+        IF ((jnot(jm_contains_1__hO__xCollidableDestroyableDamageableLayer(DestroyedEventHandler__uget_list((this)), (l_collidableDestroyableDamageableLayer))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_add_1__hO__xCollidableDestroyableDamageableLayer(DestroyedEventHandler__uget_list((this)), (l_collidableDestroyableDamageableLayer))
             IF (jexc <> 0) THEN
                 DestroyedEventHandler__m_addListener_1__pO__xCollidableDestroyableDamageableLayer = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            DestroyedEventHandler__m_addListener_1__pO__xCollidableDestroyableDamageableLayer = 0
+            EXIT FUNCTION
         END IF
     DestroyedEventHandler__m_addListener_1__pO__xCollidableDestroyableDamageableLayer = 0
     EXIT FUNCTION
@@ -133,7 +136,7 @@ FUNCTION DestroyedEventHandler__m_fireEvent_1__pO__xAllBinaryEventObject&& (this
             jfirst_N74351 = -1
             DO
                 jfirst_N74351 = 0
-                IF (NOT (jr_predec(l_index) >= 0)) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (jr_predec(l_index) >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             DO

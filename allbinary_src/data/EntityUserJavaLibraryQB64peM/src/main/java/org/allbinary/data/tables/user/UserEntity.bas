@@ -112,23 +112,28 @@ FUNCTION UserEntity__m_insert_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_va
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-                jdis = jm_putF_3__hSOU(UserEntity__uget_logUtil((this)), jgetf_SUCCESS(UserEntity__uget_commonStrings((this))), (this), UserEntity__uget_INSERT((this)))
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_putF_3__hSOS(UserEntity__uget_logUtil((this)), jgetf_SUCCESS(UserEntity__uget_commonStrings((this))), (this), UserEntity__uget_INSERT((this)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-                jdis = jm_put_4__hSOUU(UserEntity__uget_logUtil((this)), jgetf_FAILURE(UserEntity__uget_commonStrings((this))), (this), UserEntity__uget_INSERT((this)), (l_e))
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_put_4__hSOSU(UserEntity__uget_logUtil((this)), jgetf_FAILURE(UserEntity__uget_commonStrings((this))), (this), UserEntity__uget_INSERT((this)), (l_e))
                 IF (jexc <> 0) THEN
                     UserEntity__m_insert_1__pO__xBasicArrayList = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                UserEntity__m_insert_1__pO__xBasicArrayList = 0
+                EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
@@ -151,7 +156,7 @@ FUNCTION UserEntity__m_getStoreManagers_1__pO__xStoreFrontInterface&& (this AS _
     DIM l_usersHashMapVector AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_i AS _INTEGER64
-    DIM jfirst_N79284 AS _INTEGER64
+    DIM jfirst_N79420 AS _INTEGER64
     DIM l_userHashMap AS _INTEGER64
     l_storeFrontInterface = p_storeFrontInterface
         l_keysAndValues = jm_createHashMap_0(StdUtil__s_getInstance_0)
@@ -186,12 +191,12 @@ FUNCTION UserEntity__m_getStoreManagers_1__pO__xStoreFrontInterface&& (this AS _
         END IF
         
             l_i = 0
-            jfirst_N79284 = -1
+            jfirst_N79420 = -1
             DO
-                IF (NOT jfirst_N79284) THEN
+                IF (NOT jfirst_N79420) THEN
                     l_i = ji((l_i + 1))
                 END IF
-                jfirst_N79284 = 0
+                jfirst_N79420 = 0
                 IF (NOT (l_i < l_size)) THEN
                     EXIT DO
                 END IF
@@ -200,7 +205,7 @@ FUNCTION UserEntity__m_getStoreManagers_1__pO__xStoreFrontInterface&& (this AS _
                 EXIT DO
             END IF
             IF (l_userHashMap <> 0) THEN
-                jdis = jm_add_1__hO__xUser((l_usersVector), User__new_1((l_userHashMap)))
+                jdis = jm_add_1__hO__xUser((l_usersVector), User__new_b_1((l_userHashMap)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -228,7 +233,7 @@ FUNCTION UserEntity__m_getUsersWithRole_1__pO__xUserRole&& (this AS _INTEGER64, 
     DIM l_usersHashMapVector AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N79894 AS _INTEGER64
+    DIM jfirst_N80030 AS _INTEGER64
     DIM l_userHashMap AS _INTEGER64
     l_userRole = p_userRole
         l_keysAndValues = jm_createHashMap_0(StdUtil__s_getInstance_0)
@@ -258,12 +263,12 @@ FUNCTION UserEntity__m_getUsersWithRole_1__pO__xUserRole&& (this AS _INTEGER64, 
         END IF
         
             l_index = 0
-            jfirst_N79894 = -1
+            jfirst_N80030 = -1
             DO
-                IF (NOT jfirst_N79894) THEN
+                IF (NOT jfirst_N80030) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N79894 = 0
+                jfirst_N80030 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -272,7 +277,7 @@ FUNCTION UserEntity__m_getUsersWithRole_1__pO__xUserRole&& (this AS _INTEGER64, 
                 EXIT DO
             END IF
             IF (l_userHashMap <> 0) THEN
-                jdis = jm_add_1__hO__xUser((l_usersVector), User__new_1((l_userHashMap)))
+                jdis = jm_add_1__hO__xUser((l_usersVector), User__new_b_1((l_userHashMap)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -294,7 +299,7 @@ FUNCTION UserEntity__m_getUsers_1__pO__xStoreFrontInterface&& (this AS _INTEGER6
     DIM l_usersHashMapVector AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N80421 AS _INTEGER64
+    DIM jfirst_N80557 AS _INTEGER64
     DIM l_userHashMap AS _INTEGER64
     l_storeFrontInterface = p_storeFrontInterface
         l_keysAndValues = jm_createHashMap_0(StdUtil__s_getInstance_0)
@@ -324,12 +329,12 @@ FUNCTION UserEntity__m_getUsers_1__pO__xStoreFrontInterface&& (this AS _INTEGER6
         END IF
         
             l_index = 0
-            jfirst_N80421 = -1
+            jfirst_N80557 = -1
             DO
-                IF (NOT jfirst_N80421) THEN
+                IF (NOT jfirst_N80557) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N80421 = 0
+                jfirst_N80557 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -338,7 +343,7 @@ FUNCTION UserEntity__m_getUsers_1__pO__xStoreFrontInterface&& (this AS _INTEGER6
                 EXIT DO
             END IF
             IF (l_userHashMap <> 0) THEN
-                jdis = jm_add_1__hO__xUser((l_usersVector), User__new_1((l_userHashMap)))
+                jdis = jm_add_1__hO__xUser((l_usersVector), User__new_b_1((l_userHashMap)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -394,23 +399,28 @@ FUNCTION UserEntity__m_deleteWhere_2__pSS&& (this AS _INTEGER64, p_key AS _INTEG
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(UserEntity__uget_logUtil((this)), jgetf_SUCCESS(UserEntity__uget_commonStrings((this))), (this), jr_str("deleteWhere"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(UserEntity__uget_logUtil((this)), jgetf_FAILURE(UserEntity__uget_commonStrings((this))), (this), jr_str("deleteWhere"), (l_e))
                 IF (jexc <> 0) THEN
                     UserEntity__m_deleteWhere_2__pSS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                UserEntity__m_deleteWhere_2__pSS = 0
+                EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
@@ -440,23 +450,27 @@ FUNCTION UserEntity__m_login_2__pSS&& (this AS _INTEGER64, p_userName AS _INTEGE
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF ((l_encryption <> 0) _ANDALSO (jm_compareTo_1__hS((l_encryption), jgetf_EMPTY_STRING(UserEntity__uget_stringUtil((this)))) <> 0)) THEN
-                l_isUserNameAndPasswordCorrect = jm_compareTo_1__hU((l_result), jm_encrypt_1__hS(SuperCrypt__new_1(jm_intValue_0(Integer__new_1((l_encryption)))), (l_password)))
+            IF (((l_encryption <> 0) _ANDALSO (jm_compareTo_1__hS((l_encryption), jgetf_EMPTY_STRING(UserEntity__uget_stringUtil((this)))) <> 0)) _ANDALSO (jexc = 0)) THEN
+                jdis = jasg(l_isUserNameAndPasswordCorrect, jm_compareTo_1__hS((l_result), jm_encrypt_1__hS(SuperCrypt__new_1(jm_intValue_0(Integer__new_1((l_encryption)))), (l_password))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
-                IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_putF_3__hSOS(UserEntity__uget_logUtil((this)), jr_concat(jr_concat(jr_str("Command Success but login failed for user: "), (l_userName)), jr_str(" because user did not exist")), (this), jr_str("login"))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 UserEntity__m_login_2__pSS = GLOBALS2__sget_LOGINFAILED
                 EXIT FUNCTION
             END IF
             IF (l_isUserNameAndPasswordCorrect = 0) THEN
-                IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                     l_stringBuffer = StringMaker__new_0
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -489,11 +503,13 @@ FUNCTION UserEntity__m_login_2__pSS&& (this AS _INTEGER64, p_userName AS _INTEGE
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 UserEntity__m_login_2__pSS = GLOBALS2__sget_LOGINSUCCESS
                 EXIT FUNCTION
             ELSE
-                IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                     l_stringBuffer = StringMaker__new_0
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -510,7 +526,7 @@ FUNCTION UserEntity__m_login_2__pSS&& (this AS _INTEGER64, p_userName AS _INTEGE
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_append_1__hU((l_stringBuffer), jm_encrypt_1__hS(SuperCrypt__new_1(jm_intValue_0(Integer__new_1((l_encryption)))), (l_password)))
+                    jdis = jm_append_1__hS((l_stringBuffer), jm_encrypt_1__hS(SuperCrypt__new_1(jm_intValue_0(Integer__new_1((l_encryption)))), (l_password)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -530,6 +546,8 @@ FUNCTION UserEntity__m_login_2__pSS&& (this AS _INTEGER64, p_userName AS _INTEGE
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 UserEntity__m_login_2__pSS = GLOBALS2__sget_LOGINFAILED
                 EXIT FUNCTION
@@ -539,12 +557,15 @@ FUNCTION UserEntity__m_login_2__pSS&& (this AS _INTEGER64, p_userName AS _INTEGE
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(UserEntity__uget_logUtil((this)), jgetf_FAILURE(UserEntity__uget_commonStrings((this))), (this), jr_str("login"), (l_e))
                 IF (jexc <> 0) THEN
                     UserEntity__m_login_2__pSS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                UserEntity__m_login_2__pSS = 0
+                EXIT FUNCTION
             END IF
             UserEntity__m_login_2__pSS = jr_str("Error")
             EXIT FUNCTION
@@ -599,7 +620,7 @@ FUNCTION UserEntity__m_createTableStatement_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UserEntity__m_createTable_0&& (this AS _INTEGER64)
-        UserEntity__m_createTable_0 = AbSqlBean__m_createTable_1__hO((this), jm_createTableStatement_0((this)))
+        UserEntity__m_createTable_0 = AbSqlBean__m_createTable_1__hS((this), jm_createTableStatement_0((this)))
         EXIT FUNCTION
     UserEntity__m_createTable_0 = 0
     EXIT FUNCTION

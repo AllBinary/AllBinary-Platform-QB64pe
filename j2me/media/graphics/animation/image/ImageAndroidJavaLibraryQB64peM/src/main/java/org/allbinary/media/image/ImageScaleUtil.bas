@@ -148,7 +148,15 @@ FUNCTION ImageScaleUtil__m_createImage3_8__pOODDDDZZ__xImageCache_Image_float_fl
     l_cached = p_cached
     l_mutable = p_mutable
         l_scaleX = jd2f(jd((jf((l_scaleNominatorX)) / jf((l_scaleDenominatorX)))))
+        IF (jexc <> 0) THEN
+            ImageScaleUtil__m_createImage3_8__pOODDDDZZ__xImageCache_Image_float_float_float_float_boolean_boolean = 0
+            EXIT FUNCTION
+        END IF
         l_scaleY = jd2f(jd((jf((l_scaleNominatorY)) / jf((l_scaleDenominatorY)))))
+        IF (jexc <> 0) THEN
+            ImageScaleUtil__m_createImage3_8__pOODDDDZZ__xImageCache_Image_float_float_float_float_boolean_boolean = 0
+            EXIT FUNCTION
+        END IF
         ImageScaleUtil__m_createImage3_8__pOODDDDZZ__xImageCache_Image_float_float_float_float_boolean_boolean = jm_createImage_5__hOODDZ__xImageCache_Image_float_float_boolean((this), (l_imageCache), (l_originalImage), (l_scaleX), (l_scaleY), (l_cached))
         EXIT FUNCTION
     ImageScaleUtil__m_createImage3_8__pOODDDDZZ__xImageCache_Image_float_float_float_float_boolean_boolean = 0
@@ -289,7 +297,7 @@ FUNCTION ImageScaleUtil__m_getScaledImage_7__pOODDIIZ__xImageCache_Image_float_f
                 EXIT FUNCTION
             END IF
         END IF
-        IF (jm_isMutable_0((l_image)) <> 0) THEN
+        IF ((jm_isMutable_0((l_image)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_matrix = Matrix__new_0
             IF (jexc <> 0) THEN
                 ImageScaleUtil__m_getScaledImage_7__pOODDIIZ__xImageCache_Image_float_float_int_int_boolean = 0
@@ -306,6 +314,9 @@ FUNCTION ImageScaleUtil__m_getScaledImage_7__pOODDIIZ__xImageCache_Image_float_f
                 EXIT FUNCTION
             END IF
             ImageScaleUtil__m_getScaledImage_7__pOODDIIZ__xImageCache_Image_float_float_int_int_boolean = l_image
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            ImageScaleUtil__m_getScaledImage_7__pOODDIIZ__xImageCache_Image_float_float_int_int_boolean = 0
             EXIT FUNCTION
         ELSE
             jdis = jthrow(Exception__new_1(jr_str("Not Mutable")))

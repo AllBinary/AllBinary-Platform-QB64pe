@@ -72,12 +72,15 @@ FUNCTION PreGameLockablePaintable__m_paint_4__pOIII__xGraphics_int_int_int&& (th
     l_currentIndex = p_currentIndex
     l_x = p_x
     l_y = p_y
-        IF ((jm_isLocked_0(LockedUtil__s_getInstance_0) <> 0) _ANDALSO (jm_getSelectedIndex_0(jm_getPaintableForm_0((this))) >= jm_getLockedIndex_0((this)))) THEN
+        IF (((jm_isLocked_0(LockedUtil__s_getInstance_0) <> 0) _ANDALSO (jm_getSelectedIndex_0(jm_getPaintableForm_0((this))) >= jm_getLockedIndex_0((this)))) _ANDALSO (jexc = 0)) THEN
             jdis = jm_paintXY_3__hOII__xGraphics_int_int(jm_getAnimation_0((this)), (l_graphics), ji((jm_getDx_0(jm_getPaintableForm_0((this))) - PreGameLockablePaintable__uget_halfWidth((this)))), ji((jm_getDy_0(jm_getPaintableForm_0((this))) + 34)))
             IF (jexc <> 0) THEN
                 PreGameLockablePaintable__m_paint_4__pOIII__xGraphics_int_int_int = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            PreGameLockablePaintable__m_paint_4__pOIII__xGraphics_int_int_int = 0
+            EXIT FUNCTION
         END IF
     PreGameLockablePaintable__m_paint_4__pOIII__xGraphics_int_int_int = 0
     EXIT FUNCTION

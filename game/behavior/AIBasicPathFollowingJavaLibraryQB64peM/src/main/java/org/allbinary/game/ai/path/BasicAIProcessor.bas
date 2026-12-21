@@ -149,12 +149,15 @@ FUNCTION BasicAIProcessor__m_goTowardNextChosenOnPathPosition_1__pO__xGeographic
             BasicAIProcessor__m_goTowardNextChosenOnPathPosition_1__pO__xGeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
-        IF (l_geographicMapDirectionData = jgetf_NOT_BORDERED_WITH(DirectionFactory__s_getInstance_0)) THEN
+        IF ((l_geographicMapDirectionData = jgetf_NOT_BORDERED_WITH(DirectionFactory__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             l_geographicMapDirectionData = jm_getDirectionFromCellPositionToCellPosition_2__hOO__xGeographicMapCellPosition_GeographicMapCellPosition(BasicAIProcessor__uget_geographicMapDirectionUtil((this)), (l_currentGeographicMapCellPosition), (l_goToGeographicMapCellPosition))
             IF (jexc <> 0) THEN
                 BasicAIProcessor__m_goTowardNextChosenOnPathPosition_1__pO__xGeographicMapCellPosition = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            BasicAIProcessor__m_goTowardNextChosenOnPathPosition_1__pO__xGeographicMapCellPosition = 0
+            EXIT FUNCTION
         END IF
         l_keyDirection = jm_getAIKeyPressedFromDirection_1__hO__xDirection(BasicAIProcessor__uget_basicAI((this)), (l_geographicMapDirectionData))
         IF (jexc <> 0) THEN
@@ -167,12 +170,12 @@ FUNCTION BasicAIProcessor__m_goTowardNextChosenOnPathPosition_1__pO__xGeographic
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicAIProcessor__m_update_0&& (this AS _INTEGER64)
-        jdis = jm_setNextUnvisitedOnPathGeographicMapCellPosition_1__hU(BasicAIProcessor__uget_geographicMapCellPathHistoryInfo((this)), jm_getFirstUnvisited_0(jm_getGeographicMapCellHistory_0((this))))
+        jdis = jm_setNextUnvisitedOnPathGeographicMapCellPosition_1__hU__xGeographicMapCellPosition(BasicAIProcessor__uget_geographicMapCellPathHistoryInfo((this)), jm_getFirstUnvisited_0(jm_getGeographicMapCellHistory_0((this))))
         IF (jexc <> 0) THEN
             BasicAIProcessor__m_update_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setNextChosenOnPathGeographicMapCellPosition_1__hU(BasicAIProcessor__uget_geographicMapCellPathHistoryInfo((this)), jm_getNextUnvisitedOnPathGeographicMapCellPosition_0(BasicAIProcessor__uget_geographicMapCellPathHistoryInfo((this))))
+        jdis = jm_setNextChosenOnPathGeographicMapCellPosition_1__hU__xGeographicMapCellPosition(BasicAIProcessor__uget_geographicMapCellPathHistoryInfo((this)), jm_getNextUnvisitedOnPathGeographicMapCellPosition_0(BasicAIProcessor__uget_geographicMapCellPathHistoryInfo((this))))
         IF (jexc <> 0) THEN
             BasicAIProcessor__m_update_0 = 0
             EXIT FUNCTION
@@ -187,7 +190,7 @@ FUNCTION BasicAIProcessor__m_processAI_2__pOO__xAllBinaryLayerManager_Geographic
     l_myManager = p_myManager
     l_currentGeographicMapCellPosition = p_currentGeographicMapCellPosition
         l_keyDirection = (-1)
-        IF (jm_contains_1__hO__xGeographicMapCellPosition(BasicAIProcessor__uget_geographicMapCellPositionBasicArrayList((this)), (l_currentGeographicMapCellPosition)) <> 0) THEN
+        IF ((jm_contains_1__hO__xGeographicMapCellPosition(BasicAIProcessor__uget_geographicMapCellPositionBasicArrayList((this)), (l_currentGeographicMapCellPosition)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_update_0((this))
             IF (jexc <> 0) THEN
                 BasicAIProcessor__m_processAI_2__pOO__xAllBinaryLayerManager_GeographicMapCellPosition = 0
@@ -203,6 +206,9 @@ FUNCTION BasicAIProcessor__m_processAI_2__pOO__xAllBinaryLayerManager_Geographic
                 BasicAIProcessor__m_processAI_2__pOO__xAllBinaryLayerManager_GeographicMapCellPosition = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            BasicAIProcessor__m_processAI_2__pOO__xAllBinaryLayerManager_GeographicMapCellPosition = 0
+            EXIT FUNCTION
         ELSE
             l_keyDirection = jm_goTowardNextChosenOnPathPosition_1__hO__xGeographicMapCellPosition((this), (l_currentGeographicMapCellPosition))
             IF (jexc <> 0) THEN

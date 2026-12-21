@@ -45,12 +45,15 @@ FUNCTION RightOrientationInputToGameKeyEventAction__initFields&& (this AS _INTEG
 END FUNCTION
 FUNCTION RightOrientationInputToGameKeyEventAction__s_getInstance_0&&
     jdis = RightOrientationInputToGameKeyEventAction__clinit
-        IF (RightOrientationInputToGameKeyEventAction__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+        IF ((RightOrientationInputToGameKeyEventAction__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             jdis = RightOrientationInputToGameKeyEventAction__sset_instance(RightOrientationInputToGameKeyEventAction__new_0)
             IF (jexc <> 0) THEN
                 RightOrientationInputToGameKeyEventAction__s_getInstance_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            RightOrientationInputToGameKeyEventAction__s_getInstance_0 = 0
+            EXIT FUNCTION
         END IF
         RightOrientationInputToGameKeyEventAction__s_getInstance_0 = RightOrientationInputToGameKeyEventAction__sget_instance
         EXIT FUNCTION

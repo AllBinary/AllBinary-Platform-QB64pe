@@ -162,7 +162,7 @@ FUNCTION StartIntermissionPaintable__m_paint_1__pO__xGraphics&& (this AS _INTEGE
     DIM l_displayInfo AS _INTEGER64
     DIM l_beginWidth AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N83800 AS _INTEGER64
+    DIM jfirst_N84009 AS _INTEGER64
     l_graphics = p_graphics
         jdis = jm_process_1__hO__xGraphics(StartIntermissionPaintable__uget_myFontProcessor((this)), (l_graphics))
         IF (jexc <> 0) THEN
@@ -192,13 +192,13 @@ FUNCTION StartIntermissionPaintable__m_paint_1__pO__xGraphics&& (this AS _INTEGE
         l_beginWidth = 0
         
             l_index = ji((jr_alen(StartIntermissionPaintable__uget_lineYOffsetArray((this))) - 1))
-            jfirst_N83800 = -1
+            jfirst_N84009 = -1
             DO
-                IF (NOT jfirst_N83800) THEN
+                IF (NOT jfirst_N84009) THEN
                     l_index = ji((l_index - 1))
                 END IF
-                jfirst_N83800 = 0
-                IF (NOT (l_index >= 0)) THEN
+                jfirst_N84009 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (l_index >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             IF (StartIntermissionPaintable__uget_hasChanged((this)) <> 0) THEN
@@ -232,7 +232,7 @@ END FUNCTION
 FUNCTION StartIntermissionPaintable__m_update_0&& (this AS _INTEGER64)
     DIM l_level AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N84546 AS _INTEGER64
+    DIM jfirst_N84755 AS _INTEGER64
         l_level = jm_getCurrentLevel_0(jm_getGameInfo_0(jm_getLayerManager_0(StartIntermissionPaintable__uget_gameCanvas((this)))))
         IF (jexc <> 0) THEN
             StartIntermissionPaintable__m_update_0 = 0
@@ -245,13 +245,13 @@ FUNCTION StartIntermissionPaintable__m_update_0&& (this AS _INTEGER64)
         END IF
         
             l_index = ji((jr_alen(StartIntermissionPaintable__uget_stringArray((this))) - 1))
-            jfirst_N84546 = -1
+            jfirst_N84755 = -1
             DO
-                IF (NOT jfirst_N84546) THEN
+                IF (NOT jfirst_N84755) THEN
                     l_index = ji((l_index - 1))
                 END IF
-                jfirst_N84546 = 0
-                IF (NOT (l_index >= 1)) THEN
+                jfirst_N84755 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (l_index >= 1) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jr_aset(StartIntermissionPaintable__uget_stringArray((this)), (l_index), StartIntermissionPaintable__uget_EMPTY_STRING((this)))

@@ -90,10 +90,10 @@ FUNCTION ConstructorUtil__s_viewAll_2__pOS&& (p_myClass AS _INTEGER64, p_lineBre
                     l_index = ji((l_index + 1))
                 END IF
                 jfirst_N66843 = 0
-                IF (NOT (l_index < jr_alen((l_constructor)))) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_constructor))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
-            jdis = jm_append_1__hU((l_stringBuffer), ConstructorUtil__s_view_2__hOS(jr_aget((l_constructor), (l_index)), (l_lineBreak)))
+            jdis = jm_append_1__hS((l_stringBuffer), ConstructorUtil__s_view_2__hOS(jr_aget((l_constructor), (l_index)), (l_lineBreak)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -147,7 +147,7 @@ FUNCTION ConstructorUtil__s_view_2__pOS&& (p_constructor AS _INTEGER64, p_lineBr
                         l_index = ji((l_index + 1))
                     END IF
                     jfirst_N67322 = 0
-                    IF (NOT (l_index < jr_alen((l_classes)))) THEN
+                    IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_classes))) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
                 jdis = jm_append_1__hS((l_stringBuffer), jgetf_SPACE((l_commonSeps)))

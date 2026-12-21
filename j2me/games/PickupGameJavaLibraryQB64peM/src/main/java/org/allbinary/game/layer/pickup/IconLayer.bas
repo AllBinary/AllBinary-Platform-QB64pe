@@ -76,7 +76,7 @@ END FUNCTION
 FUNCTION IconLayer__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-        jdis = jm_paintXY_3__hOUU(IconLayer__uget_animationInterface((this)), (l_graphics), IconLayer__uget_x((this)), IconLayer__uget_y((this)))
+        jdis = jm_paintXY_3__hOII__xGraphics_int_int(IconLayer__uget_animationInterface((this)), (l_graphics), IconLayer__uget_x((this)), IconLayer__uget_y((this)))
         IF (jexc <> 0) THEN
             IconLayer__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
@@ -87,7 +87,7 @@ END FUNCTION
 FUNCTION IconLayer__m_paintThreed_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-        jdis = jm_paintThreedXYZ_4__hOUUU(IconLayer__uget_animationInterface((this)), (l_graphics), IconLayer__uget_x((this)), IconLayer__uget_y((this)), IconLayer__uget_z((this)))
+        jdis = jm_paintThreedXYZ_4__hOIII__xGraphics_int_int_int(IconLayer__uget_animationInterface((this)), (l_graphics), IconLayer__uget_x((this)), IconLayer__uget_y((this)), IconLayer__uget_z((this)))
         IF (jexc <> 0) THEN
             IconLayer__m_paintThreed_1__pO__xGraphics = 0
             EXIT FUNCTION

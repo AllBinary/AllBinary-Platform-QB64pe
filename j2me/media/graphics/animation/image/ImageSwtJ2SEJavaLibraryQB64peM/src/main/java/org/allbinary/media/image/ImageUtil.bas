@@ -144,13 +144,17 @@ FUNCTION ImageUtil__m_createBufferedImage_3__pAIZ__xSwtGraphicsImageA_int_boolea
     DIM l_bufferedImage AS _INTEGER64
     DIM l_imageData AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N97010 AS _INTEGER64
+    DIM jfirst_N97337 AS _INTEGER64
     DIM l_newWidth AS _INTEGER64
     DIM l_newHeight AS _INTEGER64
     l_bufferedImageArray = p_bufferedImageArray
     l_percent = p_percent
     l_scale = p_scale
         l_size = jr_alen((l_bufferedImageArray))
+        IF (jexc <> 0) THEN
+            ImageUtil__m_createBufferedImage_3__pAIZ__xSwtGraphicsImageA_int_boolean = 0
+            EXIT FUNCTION
+        END IF
         l_scaledBufferedImageArray = jr_newArray((l_size))
         IF (jexc <> 0) THEN
             ImageUtil__m_createBufferedImage_3__pAIZ__xSwtGraphicsImageA_int_boolean = 0
@@ -160,12 +164,12 @@ FUNCTION ImageUtil__m_createBufferedImage_3__pAIZ__xSwtGraphicsImageA_int_boolea
         l_imageData = 0
         
             l_index = 0
-            jfirst_N97010 = -1
+            jfirst_N97337 = -1
             DO
-                IF (NOT jfirst_N97010) THEN
+                IF (NOT jfirst_N97337) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N97010 = 0
+                jfirst_N97337 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -178,7 +182,13 @@ FUNCTION ImageUtil__m_createBufferedImage_3__pAIZ__xSwtGraphicsImageA_int_boolea
                 EXIT DO
             END IF
             l_newWidth = (jidiv(ji((jgetf_width((l_imageData)) * l_percent)), 100))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             l_newHeight = (jidiv(ji((jgetf_height((l_imageData)) * l_percent)), 100))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             jdis = jr_aset((l_scaledBufferedImageArray), (l_index), jm_createBufferedImage5_4__hOIIZ__xSwtGraphicsImage_int_int_boolean((this), (l_bufferedImage), (l_newWidth), (l_newHeight), (l_scale)))
             IF (jexc <> 0) THEN
                 EXIT DO
@@ -202,13 +212,17 @@ FUNCTION ImageUtil__m_createBufferedImage2_3__pADZ__xSwtGraphicsImageA_float_boo
     DIM l_bufferedImage AS _INTEGER64
     DIM l_imageData AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N97685 AS _INTEGER64
+    DIM jfirst_N98012 AS _INTEGER64
     DIM l_newWidth AS _INTEGER64
     DIM l_newHeight AS _INTEGER64
     l_bufferedImageArray = p_bufferedImageArray
     l_percent = p_percent
     l_scale = p_scale
         l_size = jr_alen((l_bufferedImageArray))
+        IF (jexc <> 0) THEN
+            ImageUtil__m_createBufferedImage2_3__pADZ__xSwtGraphicsImageA_float_boolean = 0
+            EXIT FUNCTION
+        END IF
         l_scaledBufferedImageArray = jr_newArray((l_size))
         IF (jexc <> 0) THEN
             ImageUtil__m_createBufferedImage2_3__pADZ__xSwtGraphicsImageA_float_boolean = 0
@@ -218,12 +232,12 @@ FUNCTION ImageUtil__m_createBufferedImage2_3__pADZ__xSwtGraphicsImageA_float_boo
         l_imageData = 0
         
             l_index = 0
-            jfirst_N97685 = -1
+            jfirst_N98012 = -1
             DO
-                IF (NOT jfirst_N97685) THEN
+                IF (NOT jfirst_N98012) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N97685 = 0
+                jfirst_N98012 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -236,7 +250,13 @@ FUNCTION ImageUtil__m_createBufferedImage2_3__pADZ__xSwtGraphicsImageA_float_boo
                 EXIT DO
             END IF
             l_newWidth = jr_d2i((jd2f(jd((jf(jd2f(jl2d(jgetf_width((l_imageData))))) * jf((l_percent)))))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             l_newHeight = jr_d2i((jd2f(jd((jf(jd2f(jl2d(jgetf_height((l_imageData))))) * jf((l_percent)))))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             jdis = jr_aset((l_scaledBufferedImageArray), (l_index), jm_createBufferedImage5_4__hOIIZ__xSwtGraphicsImage_int_int_boolean((this), (l_bufferedImage), (l_newWidth), (l_newHeight), (l_scale)))
             IF (jexc <> 0) THEN
                 EXIT DO
@@ -259,12 +279,16 @@ FUNCTION ImageUtil__m_createBufferedImage3_4__pAIIZ__xSwtGraphicsImageA_int_int_
     DIM l_size AS _INTEGER64
     DIM l_scaledBufferedImageArray AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N98288 AS _INTEGER64
+    DIM jfirst_N98615 AS _INTEGER64
     l_bufferedImageArray = p_bufferedImageArray
     l_width = p_width
     l_height = p_height
     l_scale = p_scale
         l_size = jr_alen((l_bufferedImageArray))
+        IF (jexc <> 0) THEN
+            ImageUtil__m_createBufferedImage3_4__pAIIZ__xSwtGraphicsImageA_int_int_boolean = 0
+            EXIT FUNCTION
+        END IF
         l_scaledBufferedImageArray = jr_newArray((l_size))
         IF (jexc <> 0) THEN
             ImageUtil__m_createBufferedImage3_4__pAIIZ__xSwtGraphicsImageA_int_int_boolean = 0
@@ -272,12 +296,12 @@ FUNCTION ImageUtil__m_createBufferedImage3_4__pAIIZ__xSwtGraphicsImageA_int_int_
         END IF
         
             l_index = 0
-            jfirst_N98288 = -1
+            jfirst_N98615 = -1
             DO
-                IF (NOT jfirst_N98288) THEN
+                IF (NOT jfirst_N98615) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N98288 = 0
+                jfirst_N98615 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -352,11 +376,27 @@ FUNCTION ImageUtil__m_createBufferedImage6_5__pOIIZZ__xSwtGraphicsImage_int_int_
             EXIT FUNCTION
         END IF
         l_width = jd2f(jl2d(jgetf_width((l_imageData))))
+        IF (jexc <> 0) THEN
+            ImageUtil__m_createBufferedImage6_5__pOIIZZ__xSwtGraphicsImage_int_int_boolean_boolean = 0
+            EXIT FUNCTION
+        END IF
         l_height = jd2f(jl2d(jgetf_height((l_imageData))))
+        IF (jexc <> 0) THEN
+            ImageUtil__m_createBufferedImage6_5__pOIIZZ__xSwtGraphicsImage_int_int_boolean_boolean = 0
+            EXIT FUNCTION
+        END IF
         l_d_newWidth = jd2f(jl2d((l_newWidth)))
         l_d_newHeight = jd2f(jl2d((l_newHeight)))
         l_widthRatio = jd2f(jd((jf((l_d_newWidth)) / jf((l_width)))))
+        IF (jexc <> 0) THEN
+            ImageUtil__m_createBufferedImage6_5__pOIIZZ__xSwtGraphicsImage_int_int_boolean_boolean = 0
+            EXIT FUNCTION
+        END IF
         l_heightRatio = jd2f(jd((jf((l_d_newHeight)) / jf((l_height)))))
+        IF (jexc <> 0) THEN
+            ImageUtil__m_createBufferedImage6_5__pOIIZZ__xSwtGraphicsImage_int_int_boolean_boolean = 0
+            EXIT FUNCTION
+        END IF
         l_ratioX = jd(1.0#)
         l_ratioY = jd(1.0#)
         IF (l_scale <> 0) THEN
@@ -419,7 +459,7 @@ FUNCTION ImageUtil__m_createBufferedImage6_5__pOIIZZ__xSwtGraphicsImage_int_int_
             ImageUtil__m_createBufferedImage6_5__pOIIZZ__xSwtGraphicsImage_int_int_boolean_boolean = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_drawImage_9__hOIIUUIIII((l_gc), (l_bufferedImage), 0, 0, jgetf_width(jm_getBounds_0((l_bufferedImage))), jgetf_height(jm_getBounds_0((l_bufferedImage))), 0, 0, (l_newWidth), (l_newHeight))
+        jdis = jm_drawImage_9__hOIIIIIIII__xSwtGraphicsImage_int_int_int_int_int_int_int_int((l_gc), (l_bufferedImage), 0, 0, jgetf_width(jm_getBounds_0((l_bufferedImage))), jgetf_height(jm_getBounds_0((l_bufferedImage))), 0, 0, (l_newWidth), (l_newHeight))
         IF (jexc <> 0) THEN
             ImageUtil__m_createBufferedImage6_5__pOIIZZ__xSwtGraphicsImage_int_int_boolean_boolean = 0
             EXIT FUNCTION
@@ -563,6 +603,10 @@ FUNCTION ImageUtil_1__m_paintControl_1__pO__xPaintEvent&& (this AS _INTEGER64, p
     DIM l_affineTransform AS _INTEGER64
     l_event = p_event
                 l_gc = jgetf_gc((l_event))
+                IF (jexc <> 0) THEN
+                    ImageUtil_1__m_paintControl_1__pO__xPaintEvent = 0
+                    EXIT FUNCTION
+                END IF
                 l_affineTransform = Transform__new_1(jm_getDevice_0((l_gc)))
                 IF (jexc <> 0) THEN
                     ImageUtil_1__m_paintControl_1__pO__xPaintEvent = 0
@@ -583,7 +627,7 @@ FUNCTION ImageUtil_1__m_paintControl_1__pO__xPaintEvent&& (this AS _INTEGER64, p
                     ImageUtil_1__m_paintControl_1__pO__xPaintEvent = 0
                     EXIT FUNCTION
                 END IF
-                jdis = jm_drawImage_9__hOIIUUIIII((l_gc), ImageUtil_1__uget_c_image((this)), 0, 0, jgetf_width(jm_getBounds_0(ImageUtil_1__uget_c_image((this)))), jgetf_height(jm_getBounds_0(ImageUtil_1__uget_c_image((this)))), 0, 0, ImageUtil_1__uget_c_width((this)), ImageUtil_1__uget_c_height((this)))
+                jdis = jm_drawImage_9__hOIIIIIIII__xSwtGraphicsImage_int_int_int_int_int_int_int_int((l_gc), ImageUtil_1__uget_c_image((this)), 0, 0, jgetf_width(jm_getBounds_0(ImageUtil_1__uget_c_image((this)))), jgetf_height(jm_getBounds_0(ImageUtil_1__uget_c_image((this)))), 0, 0, ImageUtil_1__uget_c_width((this)), ImageUtil_1__uget_c_height((this)))
                 IF (jexc <> 0) THEN
                     ImageUtil_1__m_paintControl_1__pO__xPaintEvent = 0
                     EXIT FUNCTION

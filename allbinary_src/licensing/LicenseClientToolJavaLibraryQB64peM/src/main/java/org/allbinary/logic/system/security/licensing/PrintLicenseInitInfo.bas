@@ -79,8 +79,11 @@ FUNCTION PrintLicenseInitInfo__m_getLicenseInitInfo_0&& (this AS _INTEGER64)
             PrintLicenseInitInfo__m_getLicenseInitInfo_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isFile_1__hS(FileFactory__s_getInstance_0, jm_getFilePath_0((l_licenseInitInfoUtil))) <> 0) THEN
+        IF ((jm_isFile_1__hS(FileFactory__s_getInstance_0, jm_getFilePath_0((l_licenseInitInfoUtil))) <> 0) _ANDALSO (jexc = 0)) THEN
             PrintLicenseInitInfo__m_getLicenseInitInfo_0 = jm_read_0((l_licenseInitInfoUtil))
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            PrintLicenseInitInfo__m_getLicenseInitInfo_0 = 0
             EXIT FUNCTION
         ELSE
             jdis = jr_println(jr_concat(jr_str("No Licence File at: "), jm_getFilePath_0((l_licenseInitInfoUtil))))

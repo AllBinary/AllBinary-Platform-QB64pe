@@ -50,12 +50,15 @@ FUNCTION TransformInfoHttpComposite__init_1&& (this AS _INTEGER64, p_transformIn
         EXIT FUNCTION
     END IF
     jdis = TransformInfoHttpComposite__initFields((this))
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(TransformInfoHttpComposite__uget_logUtil((this)), jr_concat(jr_str("View Name: "), jm_getName_0((l_transformInfoInterface))), (this), jgetf_CONSTRUCTOR(TransformInfoHttpComposite__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
                 TransformInfoHttpComposite__init_1 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            TransformInfoHttpComposite__init_1 = 0
+            EXIT FUNCTION
         END IF
         jdis = TransformInfoHttpComposite__uset_transformInfoInterface((this), (l_transformInfoInterface))
     TransformInfoHttpComposite__init_1 = 0

@@ -49,12 +49,15 @@ FUNCTION SpriteIndexedAnimation__init_4&& (this AS _INTEGER64, p_sprite AS _INTE
         jdis = SpriteIndexedAnimation__uset_sprite((this), (l_sprite))
         jdis = SpriteIndexedAnimation__uset_image((this), (l_image))
         jdis = SpriteIndexedAnimation__uset_basicColorArray((this), (l_basicColorArray))
-        IF ((jr_alen(SpriteIndexedAnimation__uget_basicColorArray((this))) <> 0) _ANDALSO (jm_getSize_0((this)) <> jr_alen(SpriteIndexedAnimation__uget_basicColorArray((this))))) THEN
+        IF (((jr_alen(SpriteIndexedAnimation__uget_basicColorArray((this))) <> 0) _ANDALSO (jm_getSize_0((this)) <> jr_alen(SpriteIndexedAnimation__uget_basicColorArray((this))))) _ANDALSO (jexc = 0)) THEN
             jdis = jthrow(Exception__new_1(jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0, jgetf_TOTAL_LABEL(CommonLabels__s_getInstance_0)), jm_getSize_0((this))), jr_str("!=")), jr_alen(SpriteIndexedAnimation__uget_basicColorArray((this)))))))
             IF (jexc <> 0) THEN
                 SpriteIndexedAnimation__init_4 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            SpriteIndexedAnimation__init_4 = 0
+            EXIT FUNCTION
         END IF
     SpriteIndexedAnimation__init_4 = 0
     EXIT FUNCTION
@@ -90,14 +93,16 @@ FUNCTION SpriteIndexedAnimation__m_setBasicColorP_1__pO__xBasicColor&& (this AS 
                     l_index = ji((l_index + 1))
                 END IF
                 jfirst_N73830 = 0
-                IF (NOT (l_index < jr_alen(SpriteIndexedAnimation__uget_basicColorArray((this))))) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen(SpriteIndexedAnimation__uget_basicColorArray((this)))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
-            IF (l_basicColor = jr_aget(SpriteIndexedAnimation__uget_basicColorArray((this)), (l_index))) THEN
+            IF ((l_basicColor = jr_aget(SpriteIndexedAnimation__uget_basicColorArray((this)), (l_index))) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_setFrame_1__hI((this), (l_index))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+                EXIT DO
+            ELSEIF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
@@ -109,8 +114,11 @@ FUNCTION SpriteIndexedAnimation__m_setBasicColorP_1__pO__xBasicColor&& (this AS 
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SpriteIndexedAnimation__m_getBasicColorP_0&& (this AS _INTEGER64)
-        IF (jr_alen(SpriteIndexedAnimation__uget_basicColorArray((this))) < jm_getFrame_0((this))) THEN
+        IF ((jr_alen(SpriteIndexedAnimation__uget_basicColorArray((this))) < jm_getFrame_0((this))) _ANDALSO (jexc = 0)) THEN
             SpriteIndexedAnimation__m_getBasicColorP_0 = jr_aget(SpriteIndexedAnimation__uget_basicColorArray((this)), jm_getFrame_0((this)))
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            SpriteIndexedAnimation__m_getBasicColorP_0 = 0
             EXIT FUNCTION
         ELSE
             SpriteIndexedAnimation__m_getBasicColorP_0 = jgetf_WHITE(BasicColorFactory__s_getInstance_0)
@@ -219,8 +227,11 @@ FUNCTION SpriteIndexedAnimation__m_getFrame_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SpriteIndexedAnimation__m_isLastFrame_0&& (this AS _INTEGER64)
-        IF (jm_getFrame_0(SpriteIndexedAnimation__uget_sprite((this))) = ji((jm_getSize_0((this)) - 1))) THEN
+        IF ((jm_getFrame_0(SpriteIndexedAnimation__uget_sprite((this))) = ji((jm_getSize_0((this)) - 1))) _ANDALSO (jexc = 0)) THEN
             SpriteIndexedAnimation__m_isLastFrame_0 = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            SpriteIndexedAnimation__m_isLastFrame_0 = 0
             EXIT FUNCTION
         ELSE
             SpriteIndexedAnimation__m_isLastFrame_0 = 0

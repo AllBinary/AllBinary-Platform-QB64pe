@@ -40,7 +40,7 @@ FUNCTION GenericProfile__init_1&& (this AS _INTEGER64, p_node AS _INTEGER64)
     DIM l_node AS _INTEGER64
     DIM l_nodeList AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N72417 AS _INTEGER64
+    DIM jfirst_N72476 AS _INTEGER64
     DIM l_profileNode AS _INTEGER64
     DIM l_genericProfileDataWorkerType AS _INTEGER64
     l_node = p_node
@@ -72,20 +72,20 @@ FUNCTION GenericProfile__init_1&& (this AS _INTEGER64, p_node AS _INTEGER64)
         END IF
         
             l_index = 0
-            jfirst_N72417 = -1
+            jfirst_N72476 = -1
             DO
-                IF (NOT jfirst_N72417) THEN
+                IF (NOT jfirst_N72476) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N72417 = 0
-                IF (NOT (l_index < jm_getLength_0((l_nodeList)))) THEN
+                jfirst_N72476 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (l_index < jm_getLength_0((l_nodeList))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_profileNode = jm_item_1__hI((l_nodeList), (l_index))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_compareTo_1__hS(jm_getNodeName_0((l_profileNode)), GenericProfileDataWorkerData__sget_NAME) = 0) THEN
+            IF ((jm_compareTo_1__hS(jm_getNodeName_0((l_profileNode)), GenericProfileDataWorkerData__sget_NAME) = 0) _ANDALSO (jexc = 0)) THEN
                 l_genericProfileDataWorkerType = GenericProfileDataWorkerType__s_getInstance_1__hO__xNode((l_profileNode))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -98,6 +98,8 @@ FUNCTION GenericProfile__init_1&& (this AS _INTEGER64, p_node AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
@@ -162,12 +164,15 @@ END FUNCTION
 FUNCTION GenericProfile__m_add_1__pO__xGenericProfileDataWorkerType&& (this AS _INTEGER64, p_genericProfileDataWorkerType AS _INTEGER64)
     DIM l_genericProfileDataWorkerType AS _INTEGER64
     l_genericProfileDataWorkerType = p_genericProfileDataWorkerType
-        IF (jnot(jm_contains_1__hO__xGenericProfileDataWorkerType(GenericProfile__uget_vector((this)), (l_genericProfileDataWorkerType))) <> 0) THEN
+        IF ((jnot(jm_contains_1__hO__xGenericProfileDataWorkerType(GenericProfile__uget_vector((this)), (l_genericProfileDataWorkerType))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_add_1__hO__xGenericProfileDataWorkerType(GenericProfile__uget_vector((this)), (l_genericProfileDataWorkerType))
         IF (jexc <> 0) THEN
             GenericProfile__m_add_1__pO__xGenericProfileDataWorkerType = 0
             EXIT FUNCTION
         END IF
+        ELSEIF (jexc <> 0) THEN
+            GenericProfile__m_add_1__pO__xGenericProfileDataWorkerType = 0
+            EXIT FUNCTION
         END IF
     GenericProfile__m_add_1__pO__xGenericProfileDataWorkerType = 0
     EXIT FUNCTION
@@ -188,7 +193,7 @@ FUNCTION GenericProfile__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_d
     DIM l_node AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N73276 AS _INTEGER64
+    DIM jfirst_N73335 AS _INTEGER64
     DIM l_genericProfileDataWorkerType AS _INTEGER64
     l_document = p_document
         l_node = ModDomHelper__s_createTextNode_3__hOSS__xDocument_String_String((l_document), GenericProfileData__sget_NAME, GenericProfile__uget_name((this)))
@@ -203,12 +208,12 @@ FUNCTION GenericProfile__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_d
         END IF
         
             l_index = 0
-            jfirst_N73276 = -1
+            jfirst_N73335 = -1
             DO
-                IF (NOT jfirst_N73276) THEN
+                IF (NOT jfirst_N73335) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N73276 = 0
+                jfirst_N73335 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -216,7 +221,7 @@ FUNCTION GenericProfile__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_d
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO__xDocument((l_genericProfileDataWorkerType), (l_document)))
+            jdis = jm_appendChild_1__hU__xNode((l_node), jm_toXmlNode_1__hO__xDocument((l_genericProfileDataWorkerType), (l_document)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

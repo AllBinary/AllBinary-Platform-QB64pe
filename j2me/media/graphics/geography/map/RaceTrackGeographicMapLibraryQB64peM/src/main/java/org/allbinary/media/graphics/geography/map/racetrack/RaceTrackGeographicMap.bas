@@ -88,7 +88,7 @@ FUNCTION RaceTrackGeographicMap__m_isValid_1__pO__xGeographicMapCellPosition&& (
             RaceTrackGeographicMap__m_isValid_1__pO__xGeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
-        IF (jm_getColumn_0((l_geographicMapCellPosition)) >= jr_alen(jr_aget((l_customMapArray), 0))) THEN
+        IF ((jm_getColumn_0((l_geographicMapCellPosition)) >= jr_alen(jr_aget((l_customMapArray), 0))) _ANDALSO (jexc = 0)) THEN
             l_stringBuffer = StringMaker__new_0
             IF (jexc <> 0) THEN
                 RaceTrackGeographicMap__m_isValid_1__pO__xGeographicMapCellPosition = 0
@@ -119,14 +119,20 @@ FUNCTION RaceTrackGeographicMap__m_isValid_1__pO__xGeographicMapCellPosition&& (
                 RaceTrackGeographicMap__m_isValid_1__pO__xGeographicMapCellPosition = 0
                 EXIT FUNCTION
             END IF
-            IF (jm_getColumn_0((l_geographicMapCellPosition)) = jr_alen(jr_aget((l_customMapArray), 0))) THEN
+            IF ((jm_getColumn_0((l_geographicMapCellPosition)) = jr_alen(jr_aget((l_customMapArray), 0))) _ANDALSO (jexc = 0)) THEN
                 RaceTrackGeographicMap__m_isValid_1__pO__xGeographicMapCellPosition = 1
+                EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                RaceTrackGeographicMap__m_isValid_1__pO__xGeographicMapCellPosition = 0
                 EXIT FUNCTION
             ELSE
                 RaceTrackGeographicMap__m_isValid_1__pO__xGeographicMapCellPosition = 0
                 EXIT FUNCTION
             END IF
-        ELSEIF (jm_getRow_0((l_geographicMapCellPosition)) > jr_alen((l_customMapArray))) THEN
+        ELSEIF (jexc <> 0) THEN
+            RaceTrackGeographicMap__m_isValid_1__pO__xGeographicMapCellPosition = 0
+            EXIT FUNCTION
+        ELSEIF ((jm_getRow_0((l_geographicMapCellPosition)) > jr_alen((l_customMapArray))) _ANDALSO (jexc = 0)) THEN
             l_stringBuffer = StringMaker__new_0
             IF (jexc <> 0) THEN
                 RaceTrackGeographicMap__m_isValid_1__pO__xGeographicMapCellPosition = 0
@@ -157,13 +163,19 @@ FUNCTION RaceTrackGeographicMap__m_isValid_1__pO__xGeographicMapCellPosition&& (
                 RaceTrackGeographicMap__m_isValid_1__pO__xGeographicMapCellPosition = 0
                 EXIT FUNCTION
             END IF
-            IF (jm_getRow_0((l_geographicMapCellPosition)) = jr_alen((l_customMapArray))) THEN
+            IF ((jm_getRow_0((l_geographicMapCellPosition)) = jr_alen((l_customMapArray))) _ANDALSO (jexc = 0)) THEN
                 RaceTrackGeographicMap__m_isValid_1__pO__xGeographicMapCellPosition = 1
+                EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                RaceTrackGeographicMap__m_isValid_1__pO__xGeographicMapCellPosition = 0
                 EXIT FUNCTION
             ELSE
                 RaceTrackGeographicMap__m_isValid_1__pO__xGeographicMapCellPosition = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            RaceTrackGeographicMap__m_isValid_1__pO__xGeographicMapCellPosition = 0
+            EXIT FUNCTION
         END IF
         RaceTrackGeographicMap__m_isValid_1__pO__xGeographicMapCellPosition = 1
         EXIT FUNCTION

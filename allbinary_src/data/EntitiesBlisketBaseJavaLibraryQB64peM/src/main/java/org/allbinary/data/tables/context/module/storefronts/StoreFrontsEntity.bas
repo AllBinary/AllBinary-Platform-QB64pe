@@ -77,23 +77,28 @@ FUNCTION StoreFrontsEntity__m_insert_1__pO__xBasicArrayList&& (this AS _INTEGER6
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-                jdis = jm_putF_3__hSOU(StoreFrontsEntity__uget_logUtil((this)), jgetf_SUCCESS(StoreFrontsEntity__uget_commonStrings((this))), (this), StoreFrontsEntity__uget_INSERT((this)))
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_putF_3__hSOS(StoreFrontsEntity__uget_logUtil((this)), jgetf_SUCCESS(StoreFrontsEntity__uget_commonStrings((this))), (this), StoreFrontsEntity__uget_INSERT((this)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-                jdis = jm_put_4__hSOUU(StoreFrontsEntity__uget_logUtil((this)), jgetf_FAILURE(StoreFrontsEntity__uget_commonStrings((this))), (this), StoreFrontsEntity__uget_INSERT((this)), (l_e))
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_put_4__hSOSU(StoreFrontsEntity__uget_logUtil((this)), jgetf_FAILURE(StoreFrontsEntity__uget_commonStrings((this))), (this), StoreFrontsEntity__uget_INSERT((this)), (l_e))
                 IF (jexc <> 0) THEN
                     StoreFrontsEntity__m_insert_1__pO__xBasicArrayList = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                StoreFrontsEntity__m_insert_1__pO__xBasicArrayList = 0
+                EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
@@ -112,23 +117,28 @@ FUNCTION StoreFrontsEntity__m_delete_1__pS&& (this AS _INTEGER64, p_value AS _IN
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(StoreFrontsEntity__uget_logUtil((this)), jgetf_SUCCESS(StoreFrontsEntity__uget_commonStrings((this))), (this), jgetf_delete(StoreFrontsEntity__uget_commonStrings((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(StoreFrontsEntity__uget_logUtil((this)), jgetf_FAILURE(StoreFrontsEntity__uget_commonStrings((this))), (this), jgetf_delete(StoreFrontsEntity__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     StoreFrontsEntity__m_delete_1__pS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                StoreFrontsEntity__m_delete_1__pS = 0
+                EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
@@ -159,7 +169,7 @@ FUNCTION StoreFrontsEntity__m_getStoreFrontInterface_1__pS&& (this AS _INTEGER64
             EXIT FUNCTION
         END IF
         IF (l_storeHashMap <> 0) THEN
-            StoreFrontsEntity__m_getStoreFrontInterface_1__pS = StoreFront__new_1((l_storeHashMap))
+            StoreFrontsEntity__m_getStoreFrontInterface_1__pS = StoreFront__new_b_1((l_storeHashMap))
             EXIT FUNCTION
         ELSE
             StoreFrontsEntity__m_getStoreFrontInterface_1__pS = StoreFront__new_0
@@ -510,7 +520,7 @@ FUNCTION StoreFrontsEntity__m_createTableStatement_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION StoreFrontsEntity__m_createTable_0&& (this AS _INTEGER64)
-        StoreFrontsEntity__m_createTable_0 = AbSqlBean__m_createTable_1__hO((this), jm_createTableStatement_0((this)))
+        StoreFrontsEntity__m_createTable_0 = AbSqlBean__m_createTable_1__hS((this), jm_createTableStatement_0((this)))
         EXIT FUNCTION
     StoreFrontsEntity__m_createTable_0 = 0
     EXIT FUNCTION

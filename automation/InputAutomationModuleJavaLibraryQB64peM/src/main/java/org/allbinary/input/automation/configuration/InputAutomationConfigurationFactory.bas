@@ -96,7 +96,7 @@ FUNCTION InputAutomationConfigurationFactory__m_init_1__pO__xAbeClientInformatio
     DIM l_size AS _INTEGER64
     DIM l_inputAutomationModuleConfiguration AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N78414 AS _INTEGER64
+    DIM jfirst_N78530 AS _INTEGER64
     l_abeClientInformation = p_abeClientInformation
         l_logUtil = LogUtil__s_getInstance_0
         IF (jexc <> 0) THEN
@@ -114,7 +114,7 @@ FUNCTION InputAutomationConfigurationFactory__m_init_1__pO__xAbeClientInformatio
             InputAutomationConfigurationFactory__m_init_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isFile_0((l_file)) <> 0) THEN
+        IF ((jm_isFile_0((l_file)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSSS((l_logUtil), jr_str("LoadingConfiguration"), (l_INPUT_AUTOMATION_CONFIGURATION), jgetf_INIT((l_commonStrings)))
             IF (jexc <> 0) THEN
                 InputAutomationConfigurationFactory__m_init_1__pO__xAbeClientInformationInterface = 0
@@ -159,12 +159,12 @@ FUNCTION InputAutomationConfigurationFactory__m_init_1__pO__xAbeClientInformatio
                 l_inputAutomationModuleConfiguration = 0
                 
                     l_index = 0
-                    jfirst_N78414 = -1
+                    jfirst_N78530 = -1
                     DO
-                        IF (NOT jfirst_N78414) THEN
+                        IF (NOT jfirst_N78530) THEN
                             l_index = ji((l_index + 1))
                         END IF
-                        jfirst_N78414 = 0
+                        jfirst_N78530 = 0
                         IF (NOT (l_index < l_size)) THEN
                             EXIT DO
                         END IF
@@ -187,6 +187,9 @@ FUNCTION InputAutomationConfigurationFactory__m_init_1__pO__xAbeClientInformatio
                 InputAutomationConfigurationFactory__m_init_1__pO__xAbeClientInformationInterface = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            InputAutomationConfigurationFactory__m_init_1__pO__xAbeClientInformationInterface = 0
+            EXIT FUNCTION
         ELSE
             jdis = jm_putF_3__hSSS((l_logUtil), jr_str("New Configuration"), (l_INPUT_AUTOMATION_CONFIGURATION), jgetf_INIT((l_commonStrings)))
             IF (jexc <> 0) THEN

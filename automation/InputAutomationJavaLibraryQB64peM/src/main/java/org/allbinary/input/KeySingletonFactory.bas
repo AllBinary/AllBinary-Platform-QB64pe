@@ -77,7 +77,7 @@ FUNCTION KeySingletonFactory__clinit&&
                         l_index = ji((l_index + 1))
                     END IF
                     jfirst_N72173 = 0
-                    IF (NOT (l_index < jr_alen(KeySingletonFactory__uget_keyArray(0)))) THEN
+                    IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen(KeySingletonFactory__uget_keyArray(0))) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
                 l_keyAsString = AwtKeyEvent__s_getKeyText_1__hO(jr_aget(KeySingletonFactory__uget_keyArray(0), (l_index)))

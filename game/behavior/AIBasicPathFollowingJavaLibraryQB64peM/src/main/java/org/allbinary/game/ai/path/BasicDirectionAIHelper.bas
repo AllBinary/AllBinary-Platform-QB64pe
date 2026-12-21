@@ -109,8 +109,11 @@ FUNCTION BasicDirectionAIHelper__m_getAIKeyPressed_1__pO__xInteger&& (this AS _I
             BasicDirectionAIHelper__m_getAIKeyPressed_1__pO__xInteger = 0
             EXIT FUNCTION
         END IF
-        IF (jm_getAngle_0(BasicDirectionAIHelper__uget_angleInfo((this))) <> l_angle) THEN
+        IF ((jm_getAngle_0(BasicDirectionAIHelper__uget_angleInfo((this))) <> l_angle) _ANDALSO (jexc = 0)) THEN
             BasicDirectionAIHelper__m_getAIKeyPressed_1__pO__xInteger = jm_turnAI_1__hI((this), jm_intValue_0((l_frame)))
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            BasicDirectionAIHelper__m_getAIKeyPressed_1__pO__xInteger = 0
             EXIT FUNCTION
         ELSE
             BasicDirectionAIHelper__m_getAIKeyPressed_1__pO__xInteger = Canvas__sget_UP
@@ -136,30 +139,42 @@ FUNCTION BasicDirectionAIHelper__m_getAIKeyPressedFromDirection_1__pO__xDirectio
             BasicDirectionAIHelper__m_getAIKeyPressedFromDirection_1__pO__xDirection = 0
             EXIT FUNCTION
         END IF
-        IF (l_geographicMapDirectionData = jgetf_DOWN((l_directionFactory))) THEN
+        IF ((l_geographicMapDirectionData = jgetf_DOWN((l_directionFactory))) _ANDALSO (jexc = 0)) THEN
             l_keyDirection = jm_getAIKeyPressed_1__hU((this), jgetf_DOWN_FRAME((l_angleIncrementInfo)))
             IF (jexc <> 0) THEN
                 BasicDirectionAIHelper__m_getAIKeyPressedFromDirection_1__pO__xDirection = 0
                 EXIT FUNCTION
             END IF
-        ELSEIF (l_geographicMapDirectionData = jgetf_UP((l_directionFactory))) THEN
+        ELSEIF (jexc <> 0) THEN
+            BasicDirectionAIHelper__m_getAIKeyPressedFromDirection_1__pO__xDirection = 0
+            EXIT FUNCTION
+        ELSEIF ((l_geographicMapDirectionData = jgetf_UP((l_directionFactory))) _ANDALSO (jexc = 0)) THEN
             l_keyDirection = jm_getAIKeyPressed_1__hU((this), jgetf_UP_FRAME((l_angleIncrementInfo)))
             IF (jexc <> 0) THEN
                 BasicDirectionAIHelper__m_getAIKeyPressedFromDirection_1__pO__xDirection = 0
                 EXIT FUNCTION
             END IF
-        ELSEIF (l_geographicMapDirectionData = jgetf_LEFT((l_directionFactory))) THEN
+        ELSEIF (jexc <> 0) THEN
+            BasicDirectionAIHelper__m_getAIKeyPressedFromDirection_1__pO__xDirection = 0
+            EXIT FUNCTION
+        ELSEIF ((l_geographicMapDirectionData = jgetf_LEFT((l_directionFactory))) _ANDALSO (jexc = 0)) THEN
             l_keyDirection = jm_getAIKeyPressed_1__hU((this), jgetf_LEFT_FRAME((l_angleIncrementInfo)))
             IF (jexc <> 0) THEN
                 BasicDirectionAIHelper__m_getAIKeyPressedFromDirection_1__pO__xDirection = 0
                 EXIT FUNCTION
             END IF
-        ELSEIF (l_geographicMapDirectionData = jgetf_RIGHT((l_directionFactory))) THEN
+        ELSEIF (jexc <> 0) THEN
+            BasicDirectionAIHelper__m_getAIKeyPressedFromDirection_1__pO__xDirection = 0
+            EXIT FUNCTION
+        ELSEIF ((l_geographicMapDirectionData = jgetf_RIGHT((l_directionFactory))) _ANDALSO (jexc = 0)) THEN
             l_keyDirection = jm_getAIKeyPressed_1__hU((this), jgetf_RIGHT_FRAME((l_angleIncrementInfo)))
             IF (jexc <> 0) THEN
                 BasicDirectionAIHelper__m_getAIKeyPressedFromDirection_1__pO__xDirection = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            BasicDirectionAIHelper__m_getAIKeyPressedFromDirection_1__pO__xDirection = 0
+            EXIT FUNCTION
         END IF
         BasicDirectionAIHelper__m_getAIKeyPressedFromDirection_1__pO__xDirection = l_keyDirection
         EXIT FUNCTION

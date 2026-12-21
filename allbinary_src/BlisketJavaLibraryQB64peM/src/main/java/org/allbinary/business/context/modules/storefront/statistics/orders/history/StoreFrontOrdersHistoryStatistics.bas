@@ -39,7 +39,7 @@ FUNCTION StoreFrontOrdersHistoryStatistics__init_1&& (this AS _INTEGER64, p_stor
     DIM l_orderHistoryInterface AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N71042 AS _INTEGER64
+    DIM jfirst_N71056 AS _INTEGER64
     l_storeFrontInterface = p_storeFrontInterface
     jdis = Object__init_0((this))
     IF (jexc <> 0) THEN
@@ -86,12 +86,12 @@ FUNCTION StoreFrontOrdersHistoryStatistics__init_1&& (this AS _INTEGER64, p_stor
         END IF
         
             l_index = 0
-            jfirst_N71042 = -1
+            jfirst_N71056 = -1
             DO
-                IF (NOT jfirst_N71042) THEN
+                IF (NOT jfirst_N71056) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N71042 = 0
+                jfirst_N71056 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -100,19 +100,19 @@ FUNCTION StoreFrontOrdersHistoryStatistics__init_1&& (this AS _INTEGER64, p_stor
                 EXIT DO
             END IF
             l_numberOfOrders = jladd((l_numberOfOrders), 1)
-            jdis = jm_add_1__hU(StoreFrontOrdersHistoryStatistics__uget_subTotalMoney((this)), jm_getSubTotal_0((l_orderHistoryInterface)))
+            jdis = jm_add_1__hU__xMoney(StoreFrontOrdersHistoryStatistics__uget_subTotalMoney((this)), jm_getSubTotal_0((l_orderHistoryInterface)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_add_1__hU(StoreFrontOrdersHistoryStatistics__uget_shippingCostMoney((this)), jm_getShippingCost_0((l_orderHistoryInterface)))
+            jdis = jm_add_1__hU__xMoney(StoreFrontOrdersHistoryStatistics__uget_shippingCostMoney((this)), jm_getShippingCost_0((l_orderHistoryInterface)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_add_1__hU(StoreFrontOrdersHistoryStatistics__uget_taxesMoney((this)), jm_getTaxes_0((l_orderHistoryInterface)))
+            jdis = jm_add_1__hU__xMoney(StoreFrontOrdersHistoryStatistics__uget_taxesMoney((this)), jm_getTaxes_0((l_orderHistoryInterface)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_add_1__hU(StoreFrontOrdersHistoryStatistics__uget_totalMoney((this)), jm_getTotal_0((l_orderHistoryInterface)))
+            jdis = jm_add_1__hU__xMoney(StoreFrontOrdersHistoryStatistics__uget_totalMoney((this)), jm_getTotal_0((l_orderHistoryInterface)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

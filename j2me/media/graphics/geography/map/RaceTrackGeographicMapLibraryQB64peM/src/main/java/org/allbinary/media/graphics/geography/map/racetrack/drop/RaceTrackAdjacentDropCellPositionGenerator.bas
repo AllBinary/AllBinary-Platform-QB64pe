@@ -108,7 +108,7 @@ FUNCTION RaceTrackAdjacentDropCellPositionGenerator__m_getFirstNonRoadAdjacentCe
     DIM l_geographicMapCellPosition AS _INTEGER64
     DIM l_raceTrackGeographicMapCellType AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N75534 AS _INTEGER64
+    DIM jfirst_N75847 AS _INTEGER64
     l_column = p_column
     l_row = p_row
         l_nonRoadGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION
@@ -147,10 +147,10 @@ FUNCTION RaceTrackAdjacentDropCellPositionGenerator__m_getFirstNonRoadAdjacentCe
         l_raceTrackGeographicMapCellType = 0
         
             l_index = jr_alen(RaceTrackAdjacentDropCellPositionGenerator__uget_surroundingCellPositions((this)))
-            jfirst_N75534 = -1
+            jfirst_N75847 = -1
             DO
-                jfirst_N75534 = 0
-                IF (NOT (jr_predec(l_index) >= 0)) THEN
+                jfirst_N75847 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (jr_predec(l_index) >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_geographicMapCellPosition = jr_aget(RaceTrackAdjacentDropCellPositionGenerator__uget_surroundingCellPositions((this)), (l_index))
@@ -161,8 +161,10 @@ FUNCTION RaceTrackAdjacentDropCellPositionGenerator__m_getFirstNonRoadAdjacentCe
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jnot(jm_isPath_1__hO__xRaceTrackGeographicMapCellType((l_raceTrackGeographicMapCellTypeFactory), (l_raceTrackGeographicMapCellType))) <> 0) THEN
+            IF ((jnot(jm_isPath_1__hO__xRaceTrackGeographicMapCellType((l_raceTrackGeographicMapCellTypeFactory), (l_raceTrackGeographicMapCellType))) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_nonRoadGeographicMapCellPosition = l_geographicMapCellPosition
+                EXIT DO
+            ELSEIF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
@@ -210,7 +212,7 @@ FUNCTION RaceTrackAdjacentDropCellPositionGenerator__m_drop_2__pOI__xAllBinaryLa
     DIM l_list AS _INTEGER64
     DIM l_geographicMapCellType AS _INTEGER64
     DIM l_index2 AS _INTEGER64
-    DIM jfirst_N77290 AS _INTEGER64
+    DIM jfirst_N77603 AS _INTEGER64
     l_allBinaryLayerManager = p_allBinaryLayerManager
     l_index = p_index
         l_geographicMapCellPosition = jm_get_1__hI(RaceTrackAdjacentDropCellPositionGenerator__uget_list((this)), (l_index))
@@ -232,7 +234,7 @@ FUNCTION RaceTrackAdjacentDropCellPositionGenerator__m_drop_2__pOI__xAllBinaryLa
             RaceTrackAdjacentDropCellPositionGenerator__m_drop_2__pOI__xAllBinaryLayerManager_int = 0
             EXIT FUNCTION
         END IF
-        IF (jnot(jm_isCellPositionWithDrop_1__hO__xGeographicMapCellPosition((l_dropCellPositionHistory), (l_geographicMapCellPosition))) <> 0) THEN
+        IF ((jnot(jm_isCellPositionWithDrop_1__hO__xGeographicMapCellPosition((l_dropCellPositionHistory), (l_geographicMapCellPosition))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_direction = jm_getDirectionFromCellPositionToAdjacentCellPosition_2__hOO__xGeographicMapCellPosition_GeographicMapCellPosition(RaceTrackAdjacentDropCellPositionGenerator__uget_geographicMapDirectionUtil((this)), (l_randomGeographicMapCellPosition), (l_geographicMapCellPosition))
             IF (jexc <> 0) THEN
                 RaceTrackAdjacentDropCellPositionGenerator__m_drop_2__pOI__xAllBinaryLayerManager_int = 0
@@ -287,26 +289,31 @@ FUNCTION RaceTrackAdjacentDropCellPositionGenerator__m_drop_2__pOI__xAllBinaryLa
                 RaceTrackAdjacentDropCellPositionGenerator__m_drop_2__pOI__xAllBinaryLayerManager_int = 0
                 EXIT FUNCTION
             END IF
-            IF (jm_anyCellPositionWithDrop_1__hO__xBasicArrayList((l_dropCellPositionHistory), (l_list)) <> 0) THEN
+            IF ((jm_anyCellPositionWithDrop_1__hO__xBasicArrayList((l_dropCellPositionHistory), (l_list)) <> 0) _ANDALSO (jexc = 0)) THEN
+                RaceTrackAdjacentDropCellPositionGenerator__m_drop_2__pOI__xAllBinaryLayerManager_int = 0
+                EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
                 RaceTrackAdjacentDropCellPositionGenerator__m_drop_2__pOI__xAllBinaryLayerManager_int = 0
                 EXIT FUNCTION
             END IF
             l_geographicMapCellType = 0
             
                 l_index2 = jm_size_0((l_list))
-                jfirst_N77290 = -1
+                jfirst_N77603 = -1
                 DO
-                    jfirst_N77290 = 0
-                    IF (NOT (jr_predec(l_index2) >= 0)) THEN
+                    jfirst_N77603 = 0
+                    IF ((jexc <> 0) _ORELSE (NOT (jr_predec(l_index2) >= 0) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
                 l_geographicMapCellType = jm_getCellTypeAt_1__hO__xGeographicMapCellPosition(RaceTrackAdjacentDropCellPositionGenerator__uget_raceTrackGeographicMap((this)), jm_get_1__hI((l_list), (l_index2)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_isPath_1__hO__xGeographicMapCellType(RaceTrackAdjacentDropCellPositionGenerator__uget_raceTrackGeographicMapCellTypeFactory((this)), (l_geographicMapCellType)) <> 0) THEN
+                IF ((jm_isPath_1__hO__xGeographicMapCellType(RaceTrackAdjacentDropCellPositionGenerator__uget_raceTrackGeographicMapCellTypeFactory((this)), (l_geographicMapCellType)) <> 0) _ANDALSO (jexc = 0)) THEN
                     RaceTrackAdjacentDropCellPositionGenerator__m_drop_2__pOI__xAllBinaryLayerManager_int = 0
                     EXIT FUNCTION
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
@@ -318,11 +325,14 @@ FUNCTION RaceTrackAdjacentDropCellPositionGenerator__m_drop_2__pOI__xAllBinaryLa
                 RaceTrackAdjacentDropCellPositionGenerator__m_drop_2__pOI__xAllBinaryLayerManager_int = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_append_1((l_allBinaryLayerManager), jr_strOf((l_layerInterface)))
+            jdis = jm_append_1__hO__xAllBinaryLayer((l_allBinaryLayerManager), (l_layerInterface))
             IF (jexc <> 0) THEN
                 RaceTrackAdjacentDropCellPositionGenerator__m_drop_2__pOI__xAllBinaryLayerManager_int = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            RaceTrackAdjacentDropCellPositionGenerator__m_drop_2__pOI__xAllBinaryLayerManager_int = 0
+            EXIT FUNCTION
         END IF
     RaceTrackAdjacentDropCellPositionGenerator__m_drop_2__pOI__xAllBinaryLayerManager_int = 0
     EXIT FUNCTION

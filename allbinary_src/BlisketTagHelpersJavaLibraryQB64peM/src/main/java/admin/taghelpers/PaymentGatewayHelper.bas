@@ -66,12 +66,15 @@ FUNCTION PaymentGatewayHelper__init_2&& (this AS _INTEGER64, p_hashMap AS _INTEG
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PAYMENTERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PAYMENTERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(PaymentGatewayHelper__uget_logUtil((this)), jgetf_EXCEPTION(PaymentGatewayHelper__uget_commonStrings((this))), (this), jgetf_CONSTRUCTOR(PaymentGatewayHelper__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     PaymentGatewayHelper__init_2 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                PaymentGatewayHelper__init_2 = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
@@ -117,11 +120,13 @@ FUNCTION PaymentGatewayHelper__m_insert_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             l_success = jr_str("Successfully Added New Payment Gateway")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(PaymentGatewayHelper__uget_logUtil((this)), (l_success), (this), jr_str("insert()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             PaymentGatewayHelper__m_insert_0 = jr_concat((l_success), jr_str("<br/>"))
             EXIT FUNCTION
@@ -131,12 +136,15 @@ FUNCTION PaymentGatewayHelper__m_insert_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to add")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(PaymentGatewayHelper__uget_logUtil((this)), jgetf_EXCEPTION(PaymentGatewayHelper__uget_commonStrings((this))), (this), jr_str("add()"), (l_e))
                 IF (jexc <> 0) THEN
                     PaymentGatewayHelper__m_insert_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                PaymentGatewayHelper__m_insert_0 = 0
+                EXIT FUNCTION
             END IF
             PaymentGatewayHelper__m_insert_0 = jr_concat(jr_concat(jr_concat(jr_concat((l_error), jr_str("<br>")), jr_str("Exception: ")), jr_strOf((l_e))), jr_str("<br>"))
             EXIT FUNCTION
@@ -163,7 +171,7 @@ FUNCTION PaymentGatewayHelper__m_update_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_stringBuffer = StringMaker__new_0
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -188,17 +196,21 @@ FUNCTION PaymentGatewayHelper__m_update_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             jdis = jm_update_1__hO__xPaymentGatewayInterface(PaymentGatewayEntityFactory__s_getInstance_0, (l_paymentGatewayInterface))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             l_success = jr_str("Successfully Updated Payment Gateway information")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(PaymentGatewayHelper__uget_logUtil((this)), (l_success), (this), jr_str("update()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             PaymentGatewayHelper__m_update_0 = jr_concat((l_success), jr_str("<br/>"))
             EXIT FUNCTION
@@ -208,12 +220,15 @@ FUNCTION PaymentGatewayHelper__m_update_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to update payment gateway information")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(PaymentGatewayHelper__uget_logUtil((this)), jgetf_EXCEPTION(PaymentGatewayHelper__uget_commonStrings((this))), (this), jr_str("update()"), (l_e))
                 IF (jexc <> 0) THEN
                     PaymentGatewayHelper__m_update_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                PaymentGatewayHelper__m_update_0 = 0
+                EXIT FUNCTION
             END IF
             PaymentGatewayHelper__m_update_0 = jr_concat(jr_concat(jr_concat(jr_concat((l_error), jr_str("<br/>")), jr_str("Exception: ")), jr_strOf((l_e))), jr_str("<br/>"))
             EXIT FUNCTION
@@ -250,7 +265,7 @@ FUNCTION PaymentGatewayHelper__m_delete_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_remove_2__hSU(PaymentGatewayEntityFactory__s_getInstance_0, (l_storeName), jm_get_1__hS(BasicPaymentTypeUtil__s_getInstance_0, (l_gatewayName)))
+            jdis = jm_remove_2__hSU__xString_BasicPaymentType(PaymentGatewayEntityFactory__s_getInstance_0, (l_storeName), jm_get_1__hS(BasicPaymentTypeUtil__s_getInstance_0, (l_gatewayName)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -278,11 +293,13 @@ FUNCTION PaymentGatewayHelper__m_delete_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(PaymentGatewayHelper__uget_logUtil((this)), (l_success), (this), jr_str("delete()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             PaymentGatewayHelper__m_delete_0 = jr_concat((l_success), jr_str("<br/>"))
             EXIT FUNCTION
@@ -292,12 +309,15 @@ FUNCTION PaymentGatewayHelper__m_delete_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to remove payment gateway from table")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(PaymentGatewayHelper__uget_logUtil((this)), jgetf_EXCEPTION(PaymentGatewayHelper__uget_commonStrings((this))), (this), jr_str("remove()"), (l_e))
                 IF (jexc <> 0) THEN
                     PaymentGatewayHelper__m_delete_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                PaymentGatewayHelper__m_delete_0 = 0
+                EXIT FUNCTION
             END IF
             PaymentGatewayHelper__m_delete_0 = jr_concat(jr_concat(jr_concat(jr_concat((l_error), jr_str("<br/>")), jr_str("Exception: ")), jr_strOf((l_e))), jr_str("<br>"))
             EXIT FUNCTION
@@ -318,11 +338,13 @@ FUNCTION PaymentGatewayHelper__m_drop_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(PaymentGatewayHelper__uget_logUtil((this)), (l_success), (this), jgetf_DROP(PaymentGatewayHelper__uget_commonStrings((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             PaymentGatewayHelper__m_drop_0 = l_success
             EXIT FUNCTION
@@ -332,12 +354,15 @@ FUNCTION PaymentGatewayHelper__m_drop_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to drop payment transaction result table")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(PaymentGatewayHelper__uget_logUtil((this)), jgetf_EXCEPTION(PaymentGatewayHelper__uget_commonStrings((this))), (this), jgetf_DROP(PaymentGatewayHelper__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     PaymentGatewayHelper__m_drop_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                PaymentGatewayHelper__m_drop_0 = 0
+                EXIT FUNCTION
             END IF
             PaymentGatewayHelper__m_drop_0 = l_error
             EXIT FUNCTION
@@ -358,11 +383,13 @@ FUNCTION PaymentGatewayHelper__m_create_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(PaymentGatewayHelper__uget_logUtil((this)), (l_success), (this), jr_str("create()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             PaymentGatewayHelper__m_create_0 = l_success
             EXIT FUNCTION
@@ -372,12 +399,15 @@ FUNCTION PaymentGatewayHelper__m_create_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to create payment transaction result table")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(PaymentGatewayHelper__uget_logUtil((this)), jgetf_EXCEPTION(PaymentGatewayHelper__uget_commonStrings((this))), (this), jr_str("create()"), (l_e))
                 IF (jexc <> 0) THEN
                     PaymentGatewayHelper__m_create_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                PaymentGatewayHelper__m_create_0 = 0
+                EXIT FUNCTION
             END IF
             PaymentGatewayHelper__m_create_0 = l_error
             EXIT FUNCTION
@@ -400,11 +430,13 @@ FUNCTION PaymentGatewayHelper__m_restore_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(PaymentGatewayHelper__uget_logUtil((this)), (l_success), (this), jr_str("restore()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             PaymentGatewayHelper__m_restore_0 = l_result
             EXIT FUNCTION
@@ -414,12 +446,15 @@ FUNCTION PaymentGatewayHelper__m_restore_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to restore backup")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(PaymentGatewayHelper__uget_logUtil((this)), jgetf_EXCEPTION(PaymentGatewayHelper__uget_commonStrings((this))), (this), jr_str("restore()"), (l_e))
                 IF (jexc <> 0) THEN
                     PaymentGatewayHelper__m_restore_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                PaymentGatewayHelper__m_restore_0 = 0
+                EXIT FUNCTION
             END IF
             PaymentGatewayHelper__m_restore_0 = l_error
             EXIT FUNCTION
@@ -438,15 +473,17 @@ FUNCTION PaymentGatewayHelper__m_backup_0&& (this AS _INTEGER64)
     DIM l_error AS _INTEGER64
         DO
             l_success = jr_str("Restore Successful")
-            l_result = jm_backupTable_1__hU(AbSqlTableUtil__s_getInstance_0, PaymentGatewayEntityFactory__s_getInstance_0)
+            l_result = jm_backupTable_1__hU__xPaymentGatewayEntity(AbSqlTableUtil__s_getInstance_0, PaymentGatewayEntityFactory__s_getInstance_0)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(PaymentGatewayHelper__uget_logUtil((this)), (l_success), (this), jr_str("backup()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             PaymentGatewayHelper__m_backup_0 = l_result
             EXIT FUNCTION
@@ -456,12 +493,15 @@ FUNCTION PaymentGatewayHelper__m_backup_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to make backup")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(PaymentGatewayHelper__uget_logUtil((this)), jgetf_EXCEPTION(PaymentGatewayHelper__uget_commonStrings((this))), (this), jr_str("backup()"), (l_e))
                 IF (jexc <> 0) THEN
                     PaymentGatewayHelper__m_backup_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                PaymentGatewayHelper__m_backup_0 = 0
+                EXIT FUNCTION
             END IF
             PaymentGatewayHelper__m_backup_0 = l_error
             EXIT FUNCTION

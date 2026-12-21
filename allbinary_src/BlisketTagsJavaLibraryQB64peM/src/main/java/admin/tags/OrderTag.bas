@@ -112,12 +112,15 @@ FUNCTION OrderTag__m_process_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to Process Order: ")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(OrderTag__uget_logUtil((this)), jgetf_EXCEPTION(OrderTag__uget_commonStrings((this))), (this), jgetf_PROCESS(OrderTag__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     OrderTag__m_process_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                OrderTag__m_process_0 = 0
+                EXIT FUNCTION
             END IF
             OrderTag__m_process_0 = l_error
             EXIT FUNCTION
@@ -169,12 +172,15 @@ FUNCTION OrderTag__m_setPaymentGateway_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to setPaymentGateway for Order")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(OrderTag__uget_logUtil((this)), jgetf_EXCEPTION(OrderTag__uget_commonStrings((this))), (this), jr_str("setPaymentGateway()"), (l_e))
                 IF (jexc <> 0) THEN
                     OrderTag__m_setPaymentGateway_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                OrderTag__m_setPaymentGateway_0 = 0
+                EXIT FUNCTION
             END IF
             OrderTag__m_setPaymentGateway_0 = 0
             EXIT FUNCTION
@@ -198,16 +204,22 @@ FUNCTION OrderTag__m_doStartTag_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_compareTo_1__hS(OrderTag__uget_command((this)), GLOBALS2__sget_PROCESS) = 0) THEN
+                IF ((jm_compareTo_1__hS(OrderTag__uget_command((this)), GLOBALS2__sget_PROCESS) = 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_process_0((this))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                ELSEIF (jm_compareTo_1__hS(OrderTag__uget_command((this)), jm_toString_0(PaymentGatewayData__sget_NAME)) = 0) THEN
-                    IF (jm_setPaymentGateway_0((this)) = 1) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jm_compareTo_1__hS(OrderTag__uget_command((this)), jm_toString_0(PaymentGatewayData__sget_NAME)) = 0) _ANDALSO (jexc = 0)) THEN
+                    IF ((jm_setPaymentGateway_0((this)) = 1) _ANDALSO (jexc = 0)) THEN
                         OrderTag__m_doStartTag_0 = TagSupport__sget_EVAL_BODY_INCLUDE
                         EXIT FUNCTION
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
             END IF
             OrderTag__m_doStartTag_0 = TagSupport__sget_SKIP_BODY

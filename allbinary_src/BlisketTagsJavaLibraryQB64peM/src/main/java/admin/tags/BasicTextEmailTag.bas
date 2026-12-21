@@ -111,12 +111,15 @@ FUNCTION BasicTextEmailTag__m_send_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to Send Email.")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(BasicTextEmailTag__uget_logUtil((this)), jgetf_EXCEPTION(BasicTextEmailTag__uget_commonStrings((this))), (this), jr_str("send()"), (l_e))
                 IF (jexc <> 0) THEN
                     BasicTextEmailTag__m_send_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                BasicTextEmailTag__m_send_0 = 0
+                EXIT FUNCTION
             END IF
             BasicTextEmailTag__m_send_0 = l_error
             EXIT FUNCTION
@@ -131,7 +134,7 @@ END FUNCTION
 FUNCTION BasicTextEmailTag__m_doStartTag_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
         DO
-            jdis = jm_print_1(jm_getOut_0(BasicTextEmailTag__uget_pageContext((this))), jr_strOf(jm_send_0((this))))
+            jdis = jm_print_1__hS(jm_getOut_0(BasicTextEmailTag__uget_pageContext((this))), jm_send_0((this)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

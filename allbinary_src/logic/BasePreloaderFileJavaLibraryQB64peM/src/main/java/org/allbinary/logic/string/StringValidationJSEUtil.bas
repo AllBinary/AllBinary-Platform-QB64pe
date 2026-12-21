@@ -80,9 +80,11 @@ FUNCTION StringValidationJSEUtil__s_isBlank_1__pS&& (p_string AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (Character__s_isWhitespace_1__hC((l_c)) = 0) THEN
+            IF ((Character__s_isWhitespace_1__hC((l_c)) = 0) _ANDALSO (jexc = 0)) THEN
                 StringValidationJSEUtil__s_isBlank_1__pS = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN

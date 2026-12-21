@@ -79,7 +79,7 @@ FUNCTION UserRoleB__s_getRole_1__pS&& (p_role AS _INTEGER64)
     DIM l_roleVector AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N68735 AS _INTEGER64
+    DIM jfirst_N68749 AS _INTEGER64
     DIM l_userRole AS _INTEGER64
     jdis = UserRoleB__clinit
     l_role = p_role
@@ -88,7 +88,7 @@ FUNCTION UserRoleB__s_getRole_1__pS&& (p_role AS _INTEGER64)
             UserRoleB__s_getRole_1__pS = 0
             EXIT FUNCTION
         END IF
-        IF (jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_role))) <> 0) THEN
+        IF ((jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_role))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_roleVector = UserRoleB__s_getAll_0
             IF (jexc <> 0) THEN
                 UserRoleB__s_getRole_1__pS = 0
@@ -101,12 +101,12 @@ FUNCTION UserRoleB__s_getRole_1__pS&& (p_role AS _INTEGER64)
             END IF
             
                 l_index = 0
-                jfirst_N68735 = -1
+                jfirst_N68749 = -1
                 DO
-                    IF (NOT jfirst_N68735) THEN
+                    IF (NOT jfirst_N68749) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N68735 = 0
+                    jfirst_N68749 = 0
                     IF (NOT (l_index < l_size)) THEN
                         EXIT DO
                     END IF
@@ -114,15 +114,20 @@ FUNCTION UserRoleB__s_getRole_1__pS&& (p_role AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_compareTo_1__hS((l_role), jm_toString_0((l_userRole))) = 0) THEN
+                IF ((jm_compareTo_1__hS((l_role), jm_toString_0((l_userRole))) = 0) _ANDALSO (jexc = 0)) THEN
                     UserRoleB__s_getRole_1__pS = l_userRole
                     EXIT FUNCTION
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
                 UserRoleB__s_getRole_1__pS = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            UserRoleB__s_getRole_1__pS = 0
+            EXIT FUNCTION
         END IF
         jdis = jthrow(Exception__new_1(jr_concat(jr_str("Unable to get role - Unknown Role = "), (l_role))))
         IF (jexc <> 0) THEN

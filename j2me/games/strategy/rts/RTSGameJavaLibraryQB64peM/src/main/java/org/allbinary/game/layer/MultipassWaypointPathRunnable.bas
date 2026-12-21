@@ -167,8 +167,20 @@ FUNCTION MultipassWaypointPathRunnable__m_run_0&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION MultipassWaypointPathRunnable__m_reset2_0&& (this AS _INTEGER64)
         jdis = jsetf_step(MultipassWaypointPathRunnable__uget_multipassState((this)), 0)
+        IF (jexc <> 0) THEN
+            MultipassWaypointPathRunnable__m_reset2_0 = 0
+            EXIT FUNCTION
+        END IF
         jdis = jsetf_iteration(MultipassWaypointPathRunnable__uget_multipassState((this)), 0)
+        IF (jexc <> 0) THEN
+            MultipassWaypointPathRunnable__m_reset2_0 = 0
+            EXIT FUNCTION
+        END IF
         jdis = jsetf_iteration2(MultipassWaypointPathRunnable__uget_multipassState((this)), 0)
+        IF (jexc <> 0) THEN
+            MultipassWaypointPathRunnable__m_reset2_0 = 0
+            EXIT FUNCTION
+        END IF
         jdis = MultipassWaypointPathRunnable__uset_pathFindingInfo((this), jgetf_NULL_OBJECT(NullUtil__s_getInstance_0))
         IF (jexc <> 0) THEN
             MultipassWaypointPathRunnable__m_reset2_0 = 0
@@ -238,11 +250,13 @@ FUNCTION MultipassWaypointPathRunnable__m_processFirstRunnable_0&& (this AS _INT
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (MultipassWaypointPathRunnable__uget_list((this)) <> jm_getImmutableInstance_0(MultipassWaypointPathRunnable__uget_basicArrayListUtil((this)))) THEN
+            IF ((MultipassWaypointPathRunnable__uget_list((this)) <> jm_getImmutableInstance_0(MultipassWaypointPathRunnable__uget_basicArrayListUtil((this)))) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_run_0(MultipassWaypointPathRunnable__uget_END_RUNNABLE((this)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 jdis = MultipassWaypointPathRunnable__uset_currentPassRunnable((this), MultipassWaypointPathRunnable__uget_SECOND_RUNNABLE((this)))
             END IF
@@ -294,11 +308,13 @@ FUNCTION MultipassWaypointPathRunnable__m_processSecondRunnable_0&& (this AS _IN
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (MultipassWaypointPathRunnable__uget_list((this)) <> jm_getImmutableInstance_0(MultipassWaypointPathRunnable__uget_basicArrayListUtil((this)))) THEN
+            IF ((MultipassWaypointPathRunnable__uget_list((this)) <> jm_getImmutableInstance_0(MultipassWaypointPathRunnable__uget_basicArrayListUtil((this)))) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_run_0(MultipassWaypointPathRunnable__uget_END_RUNNABLE((this)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EXIT DO
         LOOP

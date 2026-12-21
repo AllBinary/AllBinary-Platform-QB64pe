@@ -77,12 +77,15 @@ FUNCTION InGameOptionsFormFactory__new_0&&
 END FUNCTION
 FUNCTION InGameOptionsFormFactory__s_getInstance_0&&
     jdis = InGameOptionsFormFactory__clinit
-        IF (InGameOptionsFormFactory__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+        IF ((InGameOptionsFormFactory__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             jdis = InGameOptionsFormFactory__sset_instance(InGameOptionsFormFactory__new_0)
             IF (jexc <> 0) THEN
                 InGameOptionsFormFactory__s_getInstance_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            InGameOptionsFormFactory__s_getInstance_0 = 0
+            EXIT FUNCTION
         END IF
         InGameOptionsFormFactory__s_getInstance_0 = InGameOptionsFormFactory__sget_instance
         EXIT FUNCTION
@@ -103,7 +106,7 @@ FUNCTION InGameOptionsFormFactory__m_init_5__pOOSOO__xCommandListener_Init_Strin
     l_backgrounBasicColor = p_backgrounBasicColor
     l_foregroundBasicColor = p_foregroundBasicColor
         DO
-            IF (InGameOptionsFormFactory__uget_SINGLETON((this)) = CommandForm__s_getNullCommandForm_0) THEN
+            IF ((InGameOptionsFormFactory__uget_SINGLETON((this)) = CommandForm__s_getNullCommandForm_0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_init_0((l_initInterface))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -112,6 +115,8 @@ FUNCTION InGameOptionsFormFactory__m_init_5__pOOSOO__xCommandListener_Init_Strin
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EXIT DO
         LOOP

@@ -120,13 +120,15 @@ FUNCTION LayerManager__m_update_1__pO__xAllBinaryLayer&& (this AS _INTEGER64, p_
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_getZP_0((l_layerInterface)) > jm_getZP_0((l_nextLayerInterface))) THEN
+                IF ((jm_getZP_0((l_layerInterface)) > jm_getZP_0((l_nextLayerInterface))) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_addAt_2__hIO__xint_AllBinaryLayer(LayerManager__uget_list((this)), (l_index), (l_layerInterface))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
                     LayerManager__m_update_1__pO__xAllBinaryLayer = 0
                     EXIT FUNCTION
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
@@ -170,13 +172,15 @@ FUNCTION LayerManager__m_insert_1__pO__xAllBinaryLayer&& (this AS _INTEGER64, p_
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_getZP_0((l_layerInterface)) > jm_getZP_0((l_nextLayerInterface))) THEN
+            IF ((jm_getZP_0((l_layerInterface)) > jm_getZP_0((l_nextLayerInterface))) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_appendAt_2__hOI__xAllBinaryLayer_int((this), (l_layerInterface), (l_index))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
                 LayerManager__m_insert_1__pO__xAllBinaryLayer = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
@@ -304,18 +308,20 @@ FUNCTION LayerManager__m_paint_3__pOII__xGraphics_int_int&& (this AS _INTEGER64,
                 jfirst_N73107 = -1
                 DO
                     jfirst_N73107 = 0
-                    IF (NOT (jr_predec(l_index) >= 0)) THEN
+                    IF ((jexc <> 0) _ORELSE (NOT (jr_predec(l_index) >= 0) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
                 l_comp = jr_aget(jgetf_objectArray(LayerManager__uget_list((this))), (l_index))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF ((l_comp <> 0) _ANDALSO (jm_isVisible_0((l_comp)) <> 0)) THEN
+                IF (((l_comp <> 0) _ANDALSO (jm_isVisible_0((l_comp)) <> 0)) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_paint_1__hO__xGraphics((l_comp), (l_g))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 LOOP
             IF (jexc <> 0) THEN

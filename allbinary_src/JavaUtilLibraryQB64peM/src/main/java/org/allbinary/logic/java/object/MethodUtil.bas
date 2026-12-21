@@ -90,7 +90,7 @@ FUNCTION MethodUtil__s_viewAll_2__pOS&& (p_myClass AS _INTEGER64, p_lineBreak AS
                     l_index = ji((l_index + 1))
                 END IF
                 jfirst_N67170 = 0
-                IF (NOT (l_index < jr_alen((l_method)))) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_method))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jm_append_1__hS((l_stringBuffer), jm_getName_0(jm_getReturnType_0(jr_aget((l_method), (l_index)))))

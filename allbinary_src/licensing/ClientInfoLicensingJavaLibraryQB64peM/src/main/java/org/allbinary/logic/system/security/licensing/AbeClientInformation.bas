@@ -74,7 +74,7 @@ FUNCTION AbeClientInformation__m_init_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
     DIM l_logUtil AS _INTEGER64
         DO
-            jdis = jm_setOperatingSystemInterface_1__hU((this), jm_getOperatingSystemInstance_0(OperatingSystemFactory__s_getInstance_0))
+            jdis = jm_setOperatingSystemInterface_1__hU__xGenericOperatingSystem((this), jm_getOperatingSystemInstance_0(OperatingSystemFactory__s_getInstance_0))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -86,7 +86,7 @@ FUNCTION AbeClientInformation__m_init_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_setLicenseServers_1__hU((this), jm_getServerList_0((l_licenseInitInfo)))
+            jdis = jm_setLicenseServers_1__hU__xBasicArrayList((this), jm_getServerList_0((l_licenseInitInfo)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -94,18 +94,20 @@ FUNCTION AbeClientInformation__m_init_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_isEmpty_1__hU((l_stringValidationUtil), jm_getLicenseId_0((this))) <> 0) THEN
+            IF ((jm_isEmpty_1__hS((l_stringValidationUtil), jm_getLicenseId_0((this))) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_NONE = jr_str("No License Id")
                 jdis = jm_setLicenseId_1__hS((this), (l_NONE))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hU(jm_append_1__hS(StringMaker__new_0, jr_str("Special Name: ")), jm_getSpecialName_0((this)))), (this), jgetf_CONSTRUCTOR((l_commonStrings)))
+            jdis = PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("Special Name: ")), jm_getSpecialName_0((this)))), (this), jgetf_CONSTRUCTOR((l_commonStrings)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

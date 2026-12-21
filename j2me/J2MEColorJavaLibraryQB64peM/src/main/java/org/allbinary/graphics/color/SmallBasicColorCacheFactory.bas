@@ -129,9 +129,11 @@ FUNCTION SmallBasicColorCacheFactory__m_getAndOrCreate_1__pI&& (this AS _INTEGER
                 IF (NOT (l_index < SmallBasicColorCacheFactory__uget_SIZE((this)))) THEN
                     EXIT DO
                 END IF
-            IF (jr_aget(SmallBasicColorCacheFactory__uget_INDEX_TO_COLOR((this)), (l_index)) = l_colorAsInt) THEN
+            IF ((jr_aget(SmallBasicColorCacheFactory__uget_INDEX_TO_COLOR((this)), (l_index)) = l_colorAsInt) _ANDALSO (jexc = 0)) THEN
                 SmallBasicColorCacheFactory__m_getAndOrCreate_1__pI = jr_aget(SmallBasicColorCacheFactory__uget_BASIC_COLOR_ARRAY((this)), (l_index))
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN

@@ -68,19 +68,25 @@ END FUNCTION
 FUNCTION AddValidationUserView__m_isValid_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
         DO
-            IF (jm_getUser_1__hS(UserEntityFactory__s_getInstance_0, jm_getUserName_0(AddValidationUserView__uget_user((this)))) <> 0) THEN
-                IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_getUser_1__hS(UserEntityFactory__s_getInstance_0, jm_getUserName_0(AddValidationUserView__uget_user((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
+                IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_putF_3__hSOS(AddValidationUserView__uget_logUtil((this)), jr_str("User already in existance."), (this), jgetf_IS_VALID(AddValidationUserView__uget_commonStrings((this))))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 AddValidationUserView__m_isValid_0 = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (jm_isValid_0(AddValidationUserView__uget_user((this))) = 0) THEN
+            IF ((jm_isValid_0(AddValidationUserView__uget_user((this))) = 0) _ANDALSO (jexc = 0)) THEN
                 AddValidationUserView__m_isValid_0 = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             AddValidationUserView__m_isValid_0 = 1
             EXIT FUNCTION
@@ -89,12 +95,15 @@ FUNCTION AddValidationUserView__m_isValid_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(AddValidationUserView__uget_logUtil((this)), jr_str("Failed to validate"), (this), jgetf_IS_VALID(AddValidationUserView__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     AddValidationUserView__m_isValid_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                AddValidationUserView__m_isValid_0 = 0
+                EXIT FUNCTION
             END IF
             AddValidationUserView__m_isValid_0 = 0
             EXIT FUNCTION
@@ -114,37 +123,49 @@ FUNCTION AddValidationUserView__m_validationInfo_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_getUser_1__hS(UserEntityFactory__s_getInstance_0, jm_getUserName_0(AddValidationUserView__uget_user((this)))) <> 0) THEN
-                IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_getUser_1__hS(UserEntityFactory__s_getInstance_0, jm_getUserName_0(AddValidationUserView__uget_user((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
+                IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_putF_3__hSOS(AddValidationUserView__uget_logUtil((this)), jr_str("User already exists"), (this), jr_str("validationInfo()"))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 jdis = jm_append_1__hS((l_stringBuffer), jr_str("The User Name you selected is already in use.<br/>  Please select another User Name.<br />"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (jm_isValid_0(AddValidationUserView__uget_user((this))) = 0) THEN
+            IF ((jm_isValid_0(AddValidationUserView__uget_user((this))) = 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hU((l_stringBuffer), jm_validationInfo_0(AddValidationUserView__uget_user((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             AddValidationUserView__m_validationInfo_0 = jm_toString_0((l_stringBuffer))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(AddValidationUserView__uget_logUtil((this)), jr_str("Failed to generate validation error info"), (this), jr_str("validationInfo()"), (l_e))
                 IF (jexc <> 0) THEN
                     AddValidationUserView__m_validationInfo_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                AddValidationUserView__m_validationInfo_0 = 0
+                EXIT FUNCTION
             END IF
             AddValidationUserView__m_validationInfo_0 = jr_str("Error Getting Validation Info")
             EXIT FUNCTION

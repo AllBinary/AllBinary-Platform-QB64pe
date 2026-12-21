@@ -82,23 +82,28 @@ FUNCTION StaticPagesEntity__m_insert_1__pO__xBasicArrayList&& (this AS _INTEGER6
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-                jdis = jm_putF_3__hSOU(StaticPagesEntity__uget_logUtil((this)), jgetf_SUCCESS(StaticPagesEntity__uget_commonStrings((this))), (this), StaticPagesEntity__uget_INSERT((this)))
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_putF_3__hSOS(StaticPagesEntity__uget_logUtil((this)), jgetf_SUCCESS(StaticPagesEntity__uget_commonStrings((this))), (this), StaticPagesEntity__uget_INSERT((this)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-                jdis = jm_put_4__hSOUU(StaticPagesEntity__uget_logUtil((this)), jgetf_FAILURE(StaticPagesEntity__uget_commonStrings((this))), (this), StaticPagesEntity__uget_INSERT((this)), (l_e))
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_put_4__hSOSU(StaticPagesEntity__uget_logUtil((this)), jgetf_FAILURE(StaticPagesEntity__uget_commonStrings((this))), (this), StaticPagesEntity__uget_INSERT((this)), (l_e))
                 IF (jexc <> 0) THEN
                     StaticPagesEntity__m_insert_1__pO__xBasicArrayList = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                StaticPagesEntity__m_insert_1__pO__xBasicArrayList = 0
+                EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
@@ -192,7 +197,7 @@ FUNCTION StaticPagesEntity__m_createTableStatement_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION StaticPagesEntity__m_createTable_0&& (this AS _INTEGER64)
-        StaticPagesEntity__m_createTable_0 = AbSqlBean__m_createTable_1__hO((this), jm_createTableStatement_0((this)))
+        StaticPagesEntity__m_createTable_0 = AbSqlBean__m_createTable_1__hS((this), jm_createTableStatement_0((this)))
         EXIT FUNCTION
     StaticPagesEntity__m_createTable_0 = 0
     EXIT FUNCTION

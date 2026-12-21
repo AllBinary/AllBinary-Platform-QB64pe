@@ -73,11 +73,13 @@ FUNCTION InventoryView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_do
     DIM l_e AS _INTEGER64
     l_document = p_document
         DO
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(InventoryView__uget_logUtil((this)), jr_str("Starting"), (this), jr_str("toXmlNode"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_inventoryEntityInterface = jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0)
             IF (jexc <> 0) THEN
@@ -87,11 +89,11 @@ FUNCTION InventoryView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_do
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_itemVector = jm_getItems_1__hU((l_inventoryEntityInterface), StoreFrontFactory__s_getInstance_1__hS(jm_getStoreName_0(jm_getTransformInfoInterface_0((this)))))
+            l_itemVector = jm_getItems_1__hU__xStoreFront((l_inventoryEntityInterface), StoreFrontFactory__s_getInstance_1__hS(jm_getStoreName_0(jm_getTransformInfoInterface_0((this)))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hU((l_inventoryNode), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), SearchData__sget_TOTAL_NUMBER_ITEMS_ON_THIS_PAGE, jm_toString_0(Integer__new_1(jm_size_0((l_itemVector))))))
+            jdis = jm_appendChild_1__hU__xNode((l_inventoryNode), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), SearchData__sget_TOTAL_NUMBER_ITEMS_ON_THIS_PAGE, jm_toString_0(Integer__new_1(jm_size_0((l_itemVector))))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -140,12 +142,15 @@ FUNCTION InventoryView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_do
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(InventoryView__uget_logUtil((this)), jgetf_FAILURE(InventoryView__uget_commonStrings((this))), (this), jr_str("toXmlNode"), (l_e))
                 IF (jexc <> 0) THEN
                     InventoryView__m_toXmlNode_1__pO__xDocument = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                InventoryView__m_toXmlNode_1__pO__xDocument = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
@@ -178,6 +183,9 @@ FUNCTION InventoryView__m_view_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             InventoryView__m_view_0 = HttpStoreComponentView__m_view_0((this))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -185,12 +193,15 @@ FUNCTION InventoryView__m_view_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to view Inventory")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(InventoryView__uget_logUtil((this)), jgetf_EXCEPTION(InventoryView__uget_commonStrings((this))), (this), jr_str("view()"), (l_e))
                 IF (jexc <> 0) THEN
                     InventoryView__m_view_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                InventoryView__m_view_0 = 0
+                EXIT FUNCTION
             END IF
             InventoryView__m_view_0 = l_error
             EXIT FUNCTION

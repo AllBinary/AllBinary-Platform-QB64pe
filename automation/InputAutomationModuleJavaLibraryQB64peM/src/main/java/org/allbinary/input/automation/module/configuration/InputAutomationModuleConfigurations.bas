@@ -48,7 +48,7 @@ FUNCTION InputAutomationModuleConfigurations__init_2&& (this AS _INTEGER64, p_ab
     DIM l_nodeList AS _INTEGER64
     DIM l_nameNodeList AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N78409 AS _INTEGER64
+    DIM jfirst_N79090 AS _INTEGER64
     DIM l_node AS _INTEGER64
     l_abeClientInformation = p_abeClientInformation
     l_file = p_file
@@ -98,7 +98,7 @@ FUNCTION InputAutomationModuleConfigurations__init_2&& (this AS _INTEGER64, p_ab
             InputAutomationModuleConfigurations__init_2 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_getLength_0((l_nodeList)) > 0) THEN
+        IF ((jm_getLength_0((l_nodeList)) > 0) _ANDALSO (jexc = 0)) THEN
             l_nameNodeList = jm_getElementsByTagName_1__hS((l_document), InputAutomationModuleData__sget_NAME)
             IF (jexc <> 0) THEN
                 InputAutomationModuleConfigurations__init_2 = 0
@@ -111,13 +111,13 @@ FUNCTION InputAutomationModuleConfigurations__init_2&& (this AS _INTEGER64, p_ab
             END IF
             
                 l_index = 0
-                jfirst_N78409 = -1
+                jfirst_N79090 = -1
                 DO
-                    IF (NOT jfirst_N78409) THEN
+                    IF (NOT jfirst_N79090) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N78409 = 0
-                    IF (NOT (l_index < jm_getLength_0((l_nameNodeList)))) THEN
+                    jfirst_N79090 = 0
+                    IF ((jexc <> 0) _ORELSE (NOT (l_index < jm_getLength_0((l_nameNodeList))) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
                 l_node = jm_item_1__hI((l_nameNodeList), (l_index))
@@ -133,6 +133,9 @@ FUNCTION InputAutomationModuleConfigurations__init_2&& (this AS _INTEGER64, p_ab
                 InputAutomationModuleConfigurations__init_2 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            InputAutomationModuleConfigurations__init_2 = 0
+            EXIT FUNCTION
         END IF
     InputAutomationModuleConfigurations__init_2 = 0
     EXIT FUNCTION
@@ -154,7 +157,7 @@ FUNCTION InputAutomationModuleConfigurations__init_b_2&& (this AS _INTEGER64, p_
     DIM l_document AS _INTEGER64
     DIM l_nameNodeList AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N78845 AS _INTEGER64
+    DIM jfirst_N79526 AS _INTEGER64
     DIM l_node AS _INTEGER64
     l_abeClientInformation = p_abeClientInformation
     l_document = p_document
@@ -181,13 +184,13 @@ FUNCTION InputAutomationModuleConfigurations__init_b_2&& (this AS _INTEGER64, p_
         END IF
         
             l_index = 0
-            jfirst_N78845 = -1
+            jfirst_N79526 = -1
             DO
-                IF (NOT jfirst_N78845) THEN
+                IF (NOT jfirst_N79526) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N78845 = 0
-                IF (NOT (l_index < jm_getLength_0((l_nameNodeList)))) THEN
+                jfirst_N79526 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (l_index < jm_getLength_0((l_nameNodeList))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_node = jm_item_1__hI((l_nameNodeList), (l_index))
@@ -223,7 +226,7 @@ FUNCTION InputAutomationModuleConfigurations__init_1&& (this AS _INTEGER64, p_in
     DIM l_size AS _INTEGER64
     DIM l_inputAutomationModuleConfiguration AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N79217 AS _INTEGER64
+    DIM jfirst_N79898 AS _INTEGER64
     l_inputAutomationModuleConfigurationList = p_inputAutomationModuleConfigurationList
     jdis = Object__init_0((this))
     IF (jexc <> 0) THEN
@@ -244,12 +247,12 @@ FUNCTION InputAutomationModuleConfigurations__init_1&& (this AS _INTEGER64, p_in
         l_inputAutomationModuleConfiguration = 0
         
             l_index = 0
-            jfirst_N79217 = -1
+            jfirst_N79898 = -1
             DO
-                IF (NOT jfirst_N79217) THEN
+                IF (NOT jfirst_N79898) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N79217 = 0
+                jfirst_N79898 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF

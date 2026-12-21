@@ -123,7 +123,7 @@ FUNCTION ScreenCaptureImagesWorker__m_run_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            DO WHILE (ScreenCaptureImagesWorker__u_isRunning_0((this)) <> 0)
+            DO WHILE ((ScreenCaptureImagesWorker__u_isRunning_0((this)) <> 0) _ANDALSO (jexc = 0))
                 jdis = jm_setStartTimeTNT_0((l_timeHelper))
                 IF (jexc <> 0) THEN
                     EXIT DO

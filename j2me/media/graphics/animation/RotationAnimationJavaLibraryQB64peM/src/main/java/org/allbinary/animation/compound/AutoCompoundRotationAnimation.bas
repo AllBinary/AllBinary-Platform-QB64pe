@@ -316,14 +316,14 @@ END FUNCTION
 FUNCTION AutoCompoundRotationAnimation__m_set_1__pO__xGL&& (this AS _INTEGER64, p_gl AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N71643 AS _INTEGER64
+    DIM jfirst_N71705 AS _INTEGER64
     l_gl = p_gl
         
             l_index = jr_alen(AutoCompoundRotationAnimation__uget_animationInterfaceArray((this)))
-            jfirst_N71643 = -1
+            jfirst_N71705 = -1
             DO
-                jfirst_N71643 = 0
-                IF (NOT (jr_predec(l_index) >= 0)) THEN
+                jfirst_N71705 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (jr_predec(l_index) >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jm_set_1__hO__xGL(jr_aget(AutoCompoundRotationAnimation__uget_animationInterfaceArray((this)), (l_index)), (l_gl))

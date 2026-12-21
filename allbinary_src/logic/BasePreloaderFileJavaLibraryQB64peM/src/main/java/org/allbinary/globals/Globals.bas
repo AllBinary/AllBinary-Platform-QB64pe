@@ -147,7 +147,7 @@ FUNCTION Globals__m_init_2__pOS__xClassLoader_String&& (this AS _INTEGER64, p_cl
             Globals__m_init_2__pOS__xClassLoader_String = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isEmpty_1__hS((l_stringValidationUtil), (l_pathString)) <> 0) THEN
+        IF ((jm_isEmpty_1__hS((l_stringValidationUtil), (l_pathString)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_delete_2__hII((l_stringBuffer), 0, jm_length_0((l_stringBuffer)))
             IF (jexc <> 0) THEN
                 Globals__m_init_2__pOS__xClassLoader_String = 0
@@ -188,6 +188,9 @@ FUNCTION Globals__m_init_2__pOS__xClassLoader_String&& (this AS _INTEGER64, p_cl
                 Globals__m_init_2__pOS__xClassLoader_String = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            Globals__m_init_2__pOS__xClassLoader_String = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_delete_2__hII((l_stringBuffer), 0, jm_length_0((l_stringBuffer)))
         IF (jexc <> 0) THEN

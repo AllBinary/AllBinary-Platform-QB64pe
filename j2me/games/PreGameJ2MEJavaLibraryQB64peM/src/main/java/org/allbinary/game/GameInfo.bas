@@ -173,8 +173,11 @@ FUNCTION GameInfo__m_setCurrentLevel_1__pI&& (this AS _INTEGER64, p_currentLevel
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameInfo__m_nextGameLevel_0&& (this AS _INTEGER64)
-        IF (jm_getCurrentLevel_0((this)) < jm_getHighestLevel_0((this))) THEN
+        IF ((jm_getCurrentLevel_0((this)) < jm_getHighestLevel_0((this))) _ANDALSO (jexc = 0)) THEN
             jdis = GameInfo__uset_currentLevel((this), ji((GameInfo__uget_currentLevel((this)) + 1)))
+        ELSEIF (jexc <> 0) THEN
+            GameInfo__m_nextGameLevel_0 = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_putF_3__hSOS(GameInfo__uget_logUtil((this)), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jgetf_NEXT(CommonLabels__s_getInstance_0)), jgetf_SPACE(CommonSeps__s_getInstance_0)), GameInfo__uget_NEW_LEVEL((this))), jm_getCurrentLevel_0((this)))), (this), GameInfo__uget_NEXT_GAME_LEVEL((this)))
         IF (jexc <> 0) THEN
@@ -185,15 +188,21 @@ FUNCTION GameInfo__m_nextGameLevel_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameInfo__m_previousGameLevel_0&& (this AS _INTEGER64)
-        IF (jm_getCurrentLevel_0((this)) > 1) THEN
+        IF ((jm_getCurrentLevel_0((this)) > 1) _ANDALSO (jexc = 0)) THEN
             jdis = GameInfo__uset_currentLevel((this), ji((GameInfo__uget_currentLevel((this)) - 1)))
+        ELSEIF (jexc <> 0) THEN
+            GameInfo__m_previousGameLevel_0 = 0
+            EXIT FUNCTION
         END IF
     GameInfo__m_previousGameLevel_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameInfo__m_isLastLevel_0&& (this AS _INTEGER64)
-        IF (jm_getCurrentLevel_0((this)) >= jm_getHighestLevel_0((this))) THEN
+        IF ((jm_getCurrentLevel_0((this)) >= jm_getHighestLevel_0((this))) _ANDALSO (jexc = 0)) THEN
             GameInfo__m_isLastLevel_0 = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            GameInfo__m_isLastLevel_0 = 0
             EXIT FUNCTION
         ELSE
             GameInfo__m_isLastLevel_0 = 0

@@ -113,7 +113,7 @@ FUNCTION WaypointSelectedLogHelper__m_onWaypointEvent_2__pOO__xPathFindingLayerI
             WaypointSelectedLogHelper__m_onWaypointEvent_2__pOO__xPathFindingLayerInterface_PathFindingLayerInterface = 0
             EXIT FUNCTION
         END IF
-        IF (jm_getParentLayer_0((l_advancedRTSGameLayer)) <> 0) THEN
+        IF ((jm_getParentLayer_0((l_advancedRTSGameLayer)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_append_1__hS((l_stringBuffer), jr_str(" With Parent: "))
             IF (jexc <> 0) THEN
                 WaypointSelectedLogHelper__m_onWaypointEvent_2__pOO__xPathFindingLayerInterface_PathFindingLayerInterface = 0
@@ -124,6 +124,9 @@ FUNCTION WaypointSelectedLogHelper__m_onWaypointEvent_2__pOO__xPathFindingLayerI
                 WaypointSelectedLogHelper__m_onWaypointEvent_2__pOO__xPathFindingLayerInterface_PathFindingLayerInterface = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            WaypointSelectedLogHelper__m_onWaypointEvent_2__pOO__xPathFindingLayerInterface_PathFindingLayerInterface = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_putF_3__hSOS(WaypointSelectedLogHelper__uget_logUtil((this)), jm_toString_0((l_stringBuffer)), (this), jr_str("onWaypointEvent"))
         IF (jexc <> 0) THEN
@@ -159,7 +162,7 @@ FUNCTION WaypointSelectedLogHelper__m_addWaypointFromBuilding_2__pOO__xPathFindi
             WaypointSelectedLogHelper__m_addWaypointFromBuilding_2__pOO__xPathFindingLayerInterface_PathFindingLayerInterface = 0
             EXIT FUNCTION
         END IF
-        IF (jm_getParentLayer_0((l_advancedRTSGameLayer)) <> 0) THEN
+        IF ((jm_getParentLayer_0((l_advancedRTSGameLayer)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_append_1__hS((l_stringBuffer), jr_str(" With Parent: "))
             IF (jexc <> 0) THEN
                 WaypointSelectedLogHelper__m_addWaypointFromBuilding_2__pOO__xPathFindingLayerInterface_PathFindingLayerInterface = 0
@@ -170,6 +173,9 @@ FUNCTION WaypointSelectedLogHelper__m_addWaypointFromBuilding_2__pOO__xPathFindi
                 WaypointSelectedLogHelper__m_addWaypointFromBuilding_2__pOO__xPathFindingLayerInterface_PathFindingLayerInterface = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            WaypointSelectedLogHelper__m_addWaypointFromBuilding_2__pOO__xPathFindingLayerInterface_PathFindingLayerInterface = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_putF_3__hSOS(WaypointSelectedLogHelper__uget_logUtil((this)), jm_toString_0((l_stringBuffer)), (this), jr_str("selected: onWaypointEvent"))
         IF (jexc <> 0) THEN

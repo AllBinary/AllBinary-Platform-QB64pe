@@ -122,7 +122,7 @@ FUNCTION PointsDomUtil__m_toDom_2__pOO__xCanvasDom_BasicArrayList&& (this AS _IN
     DIM l_rotatedPointTwoNode AS _INTEGER64
     l_canvasDom = p_canvasDom
     l_pointVector = p_pointVector
-        l_tempPointVector = jm_doTransforms_3__hOOU(PointsUtil__s_getInstance_0, (l_pointVector), Double__new_1(jm_getAngle_0((l_canvasDom))), jm_createXY_2__hUU(PointFactory__s_getInstance_0, jm_getWidth_0(jm_getDimension_0((l_canvasDom))), jm_getHeight_0(jm_getDimension_0((l_canvasDom)))))
+        l_tempPointVector = jm_doTransforms_3__hOOU__xBasicArrayList_Double_GPoint(PointsUtil__s_getInstance_0, (l_pointVector), Double__new_1(jm_getAngle_0((l_canvasDom))), jm_createXY_2__hII(PointFactory__s_getInstance_0, jm_getWidth_0(jm_getDimension_0((l_canvasDom))), jm_getHeight_0(jm_getDimension_0((l_canvasDom)))))
         IF (jexc <> 0) THEN
             PointsDomUtil__m_toDom_2__pOO__xCanvasDom_BasicArrayList = 0
             EXIT FUNCTION

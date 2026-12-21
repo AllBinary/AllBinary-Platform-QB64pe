@@ -100,12 +100,15 @@ FUNCTION Waypoint__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerMana
             Waypoint__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager = 0
             EXIT FUNCTION
         END IF
-        IF (Waypoint__uget_paths((this)) <> jgetf_NULL_ARRAY_OF_ARRAY(Waypoint__uget_basicArrayListUtil((this)))) THEN
+        IF ((Waypoint__uget_paths((this)) <> jgetf_NULL_ARRAY_OF_ARRAY(Waypoint__uget_basicArrayListUtil((this)))) _ANDALSO (jexc = 0)) THEN
             jdis = jthrow(RuntimeException__new_0)
             IF (jexc <> 0) THEN
                 Waypoint__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            Waypoint__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager = 0
+            EXIT FUNCTION
         END IF
         jdis = Waypoint__uset_endList((this), jm_getEndGeographicMapCellPositionList_0(Waypoint__uget_ownerLayer((this))))
         IF (jexc <> 0) THEN
@@ -127,35 +130,37 @@ FUNCTION Waypoint__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerMana
 END FUNCTION
 FUNCTION Waypoint__m_releaseCachedPaths_0&& (this AS _INTEGER64)
     DIM l_columnIndex AS _INTEGER64
-    DIM jfirst_N80683 AS _INTEGER64
+    DIM jfirst_N81046 AS _INTEGER64
     DIM l_rowIndex AS _INTEGER64
-    DIM jfirst_N80691 AS _INTEGER64
+    DIM jfirst_N81054 AS _INTEGER64
     DIM l_pathsList AS _INTEGER64
         
             l_columnIndex = jr_alen(Waypoint__uget_paths((this)))
-            jfirst_N80683 = -1
+            jfirst_N81046 = -1
             DO
-                jfirst_N80683 = 0
-                IF (NOT (jr_predec(l_columnIndex) >= 0)) THEN
+                jfirst_N81046 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (jr_predec(l_columnIndex) >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             
                 l_rowIndex = jr_alen(Waypoint__uget_paths((this)))
-                jfirst_N80691 = -1
+                jfirst_N81054 = -1
                 DO
-                    jfirst_N80691 = 0
-                    IF (NOT (jr_predec(l_rowIndex) >= 0)) THEN
+                    jfirst_N81054 = 0
+                    IF ((jexc <> 0) _ORELSE (NOT (jr_predec(l_rowIndex) >= 0) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
                 l_pathsList = jr_aget(jr_aget(Waypoint__uget_paths((this)), (l_columnIndex)), (l_rowIndex))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (l_pathsList <> jm_getImmutableInstance_0(Waypoint__uget_basicArrayListUtil((this)))) THEN
+                IF ((l_pathsList <> jm_getImmutableInstance_0(Waypoint__uget_basicArrayListUtil((this)))) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_release_1__hO__xBasicArrayList(BasicGeographicMapExtractedPathsCacheFactory__s_getInstance_0, (l_pathsList))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
@@ -186,7 +191,7 @@ FUNCTION Waypoint__m_getPathsListRunnable_1__pO__xGeographicMapCellPosition&& (t
             Waypoint__m_getPathsListRunnable_1__pO__xGeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
-        IF (l_pathsList = jm_getImmutableInstance_0(Waypoint__uget_basicArrayListUtil((this)))) THEN
+        IF ((l_pathsList = jm_getImmutableInstance_0(Waypoint__uget_basicArrayListUtil((this)))) _ANDALSO (jexc = 0)) THEN
             l_pathsList = jm_createPaths_1__hO__xGeographicMapCellPosition((this), (l_geographicMapCellPosition))
             IF (jexc <> 0) THEN
                 Waypoint__m_getPathsListRunnable_1__pO__xGeographicMapCellPosition = 0
@@ -197,6 +202,9 @@ FUNCTION Waypoint__m_getPathsListRunnable_1__pO__xGeographicMapCellPosition&& (t
                 Waypoint__m_getPathsListRunnable_1__pO__xGeographicMapCellPosition = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            Waypoint__m_getPathsListRunnable_1__pO__xGeographicMapCellPosition = 0
+            EXIT FUNCTION
         END IF
         Waypoint__m_getPathsListRunnable_1__pO__xGeographicMapCellPosition = l_pathsList
         EXIT FUNCTION
@@ -207,7 +215,7 @@ FUNCTION Waypoint__m_getEndGeographicMapCellPosition_1__pO__xGeographicMapCellPo
     DIM l_startGeographicMapCellPosition AS _INTEGER64
     DIM l_endGeographicMapCellPosition AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N81561 AS _INTEGER64
+    DIM jfirst_N81924 AS _INTEGER64
     l_startGeographicMapCellPosition = p_startGeographicMapCellPosition
         l_endGeographicMapCellPosition = jm_getRandom_1__hO(Waypoint__uget_basicArrayListUtil((this)), Waypoint__uget_endList((this)))
         IF (jexc <> 0) THEN
@@ -217,13 +225,13 @@ FUNCTION Waypoint__m_getEndGeographicMapCellPosition_1__pO__xGeographicMapCellPo
         IF (l_startGeographicMapCellPosition = l_endGeographicMapCellPosition) THEN
             
                 l_index = ji((jm_size_0(Waypoint__uget_endList((this))) - 1))
-                jfirst_N81561 = -1
+                jfirst_N81924 = -1
                 DO
-                    IF (NOT jfirst_N81561) THEN
+                    IF (NOT jfirst_N81924) THEN
                         l_index = ji((l_index - 1))
                     END IF
-                    jfirst_N81561 = 0
-                    IF (NOT (l_index >= 0)) THEN
+                    jfirst_N81924 = 0
+                    IF ((jexc <> 0) _ORELSE (NOT (l_index >= 0) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
                 l_endGeographicMapCellPosition = jm_get_1__hI(Waypoint__uget_endList((this)), (l_index))
@@ -256,8 +264,11 @@ FUNCTION Waypoint__m_createPaths_1__pO__xGeographicMapCellPosition&& (this AS _I
     DIM l_pathFindingInfo AS _INTEGER64
     DIM l_list AS _INTEGER64
     l_startGeographicMapCellPosition = p_startGeographicMapCellPosition
-        IF (jm_size_0(Waypoint__uget_endList((this))) = 0) THEN
+        IF ((jm_size_0(Waypoint__uget_endList((this))) = 0) _ANDALSO (jexc = 0)) THEN
             Waypoint__m_createPaths_1__pO__xGeographicMapCellPosition = jm_getImmutableInstance_0(Waypoint__uget_basicArrayListUtil((this)))
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            Waypoint__m_createPaths_1__pO__xGeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
         l_endGeographicMapCellPosition = jm_getEndGeographicMapCellPosition_1__hO__xGeographicMapCellPosition((this), (l_startGeographicMapCellPosition))
@@ -270,8 +281,11 @@ FUNCTION Waypoint__m_createPaths_1__pO__xGeographicMapCellPosition&& (this AS _I
             EXIT FUNCTION
         END IF
         IF (l_startGeographicMapCellPosition = l_endGeographicMapCellPosition) THEN
-            IF (jm_shouldHandleStartSameAsEnd_0(Waypoint__uget_ownerLayer((this))) <> 0) THEN
+            IF ((jm_shouldHandleStartSameAsEnd_0(Waypoint__uget_ownerLayer((this))) <> 0) _ANDALSO (jexc = 0)) THEN
                 Waypoint__m_createPaths_1__pO__xGeographicMapCellPosition = jm_getImmutableInstance_0(Waypoint__uget_basicArrayListUtil((this)))
+                EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                Waypoint__m_createPaths_1__pO__xGeographicMapCellPosition = 0
                 EXIT FUNCTION
             ELSE
                 jdis = jthrow(Exception__new_1(jr_concat(jr_str("Start should not be End: "), jr_strOfLong(jm_size_0(Waypoint__uget_endList((this)))))))
@@ -328,12 +342,15 @@ FUNCTION Waypoint__m_createPaths_1__pO__xGeographicMapCellPosition&& (this AS _I
             Waypoint__m_createPaths_1__pO__xGeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
-        IF (jm_size_0((l_list)) < 1) THEN
+        IF ((jm_size_0((l_list)) < 1) _ANDALSO (jexc = 0)) THEN
             jdis = jthrow(Exception__new_1(jr_str("Path may have been cleared by clearing caching")))
             IF (jexc <> 0) THEN
                 Waypoint__m_createPaths_1__pO__xGeographicMapCellPosition = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            Waypoint__m_createPaths_1__pO__xGeographicMapCellPosition = 0
+            EXIT FUNCTION
         END IF
         Waypoint__m_createPaths_1__pO__xGeographicMapCellPosition = l_list
         EXIT FUNCTION
@@ -364,23 +381,23 @@ FUNCTION Waypoint__m_onBuildingEvent_1__pO__xRTSLayerEvent&& (this AS _INTEGER64
 END FUNCTION
 FUNCTION Waypoint__m_clearPaths_0&& (this AS _INTEGER64)
     DIM l_columnIndex AS _INTEGER64
-    DIM jfirst_N83182 AS _INTEGER64
+    DIM jfirst_N83545 AS _INTEGER64
     DIM l_rowIndex AS _INTEGER64
-    DIM jfirst_N83190 AS _INTEGER64
+    DIM jfirst_N83553 AS _INTEGER64
         
             l_columnIndex = jr_alen(Waypoint__uget_paths((this)))
-            jfirst_N83182 = -1
+            jfirst_N83545 = -1
             DO
-                jfirst_N83182 = 0
-                IF (NOT (jr_predec(l_columnIndex) >= 0)) THEN
+                jfirst_N83545 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (jr_predec(l_columnIndex) >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             
                 l_rowIndex = jr_alen(Waypoint__uget_paths((this)))
-                jfirst_N83190 = -1
+                jfirst_N83553 = -1
                 DO
-                    jfirst_N83190 = 0
-                    IF (NOT (jr_predec(l_rowIndex) >= 0)) THEN
+                    jfirst_N83553 = 0
+                    IF ((jexc <> 0) _ORELSE (NOT (jr_predec(l_rowIndex) >= 0) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
                 jdis = jr_aset(jr_aget(Waypoint__uget_paths((this)), (l_columnIndex)), (l_rowIndex), jm_getImmutableInstance_0(Waypoint__uget_basicArrayListUtil((this))))
@@ -419,7 +436,10 @@ FUNCTION Waypoint__m_visit_1__pO__xPathFindingLayerInterface&& (this AS _INTEGER
     DIM l_unitWaypointBehavior AS _INTEGER64
     DIM l_rtsLayer AS _INTEGER64
     l_unitLayer = p_unitLayer
-        IF (jr_aget(jm_getGroupInterface_0((l_unitLayer)), 0) <> jr_aget(jm_getGroupInterface_0(Waypoint__uget_ownerLayer((this))), 0)) THEN
+        IF ((jr_aget(jm_getGroupInterface_0((l_unitLayer)), 0) <> jr_aget(jm_getGroupInterface_0(Waypoint__uget_ownerLayer((this))), 0)) _ANDALSO (jexc = 0)) THEN
+            Waypoint__m_visit_1__pO__xPathFindingLayerInterface = 0
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
             Waypoint__m_visit_1__pO__xPathFindingLayerInterface = 0
             EXIT FUNCTION
         END IF
@@ -434,16 +454,18 @@ FUNCTION Waypoint__m_visit_1__pO__xPathFindingLayerInterface&& (this AS _INTEGER
                 Waypoint__m_visit_1__pO__xPathFindingLayerInterface = 0
                 EXIT FUNCTION
             END IF
-            DO WHILE (jm_size_0(jm_getConnectedWaypointList_0((this))) > 0)
+            DO WHILE ((jm_size_0(jm_getConnectedWaypointList_0((this))) > 0) _ANDALSO (jexc = 0))
                 l_rtsLayer = jm_get_1__hI(jm_getConnectedWaypointList_0((this)), 0)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_isDestroyed_0((l_rtsLayer)) <> 0) THEN
+                IF ((jm_isDestroyed_0((l_rtsLayer)) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_remove_1__hO__xCollidableDestroyableDamageableLayer(jm_getConnectedWaypointList_0((this)), (l_rtsLayer))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 ELSE
                     jdis = jm_handleCost_1__hO((l_unitLayer), Waypoint__uget_ownerLayer((this)))
                     IF (jexc <> 0) THEN

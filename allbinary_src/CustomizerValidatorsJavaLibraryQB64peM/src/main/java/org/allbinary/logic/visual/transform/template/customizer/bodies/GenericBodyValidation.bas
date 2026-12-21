@@ -90,7 +90,7 @@ FUNCTION GenericBodyValidation__init_1&& (this AS _INTEGER64, p_document AS _INT
                     l_index = ji((l_index + 1))
                 END IF
                 jfirst_N71252 = 0
-                IF (NOT (l_index < jm_getLength_0((l_nodeList)))) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index < jm_getLength_0((l_nodeList))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_aBodyNode = jm_item_1__hI((l_nodeList), (l_index))
@@ -170,20 +170,26 @@ FUNCTION GenericBodyValidation__m_isValid_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
         DO
             l_isValid = 1
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(GenericBodyValidation__uget_logUtil((this)), jgetf_START(GenericBodyValidation__uget_commonStrings((this))), (this), jgetf_IS_VALID(GenericBodyValidation__uget_commonStrings((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (jnot(jm_isValidNotRequired_3__hSII(StringValidationUtil__s_getInstance_0, GenericBodyValidation__uget_body((this)), jgetf_MIN(BodyData__s_getInstance_0), AbSqlData__sget_MAXBLOB)) <> 0) THEN
+            IF ((jnot(jm_isValidNotRequired_3__hSII(StringValidationUtil__s_getInstance_0, GenericBodyValidation__uget_body((this)), jgetf_MIN(BodyData__s_getInstance_0), AbSqlData__sget_MAXBLOB)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_isValid = 0
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(GenericBodyValidation__uget_logUtil((this)), jr_concat(jr_str("BodyValidation: "), jr_strOf((l_isValid))), (this), jgetf_IS_VALID(GenericBodyValidation__uget_commonStrings((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             GenericBodyValidation__m_isValid_0 = l_isValid
             EXIT FUNCTION
@@ -192,12 +198,15 @@ FUNCTION GenericBodyValidation__m_isValid_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(GenericBodyValidation__uget_logUtil((this)), jr_str("Failed to validate form"), (this), jgetf_IS_VALID(GenericBodyValidation__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     GenericBodyValidation__m_isValid_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                GenericBodyValidation__m_isValid_0 = 0
+                EXIT FUNCTION
             END IF
             GenericBodyValidation__m_isValid_0 = 0
             EXIT FUNCTION
@@ -235,18 +244,24 @@ FUNCTION GenericBodyValidation__m_validationInfo_0&& (this AS _INTEGER64)
                     EXIT DO
                 END IF
             GenericBodyValidation__m_validationInfo_0 = jm_toString_0((l_stringBuffer))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(GenericBodyValidation__uget_logUtil((this)), jr_str("Failed to generate validation error info"), (this), jr_str("validationInfo()"), (l_e))
                 IF (jexc <> 0) THEN
                     GenericBodyValidation__m_validationInfo_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                GenericBodyValidation__m_validationInfo_0 = 0
+                EXIT FUNCTION
             END IF
             GenericBodyValidation__m_validationInfo_0 = jr_str("Error Validating Form")
             EXIT FUNCTION

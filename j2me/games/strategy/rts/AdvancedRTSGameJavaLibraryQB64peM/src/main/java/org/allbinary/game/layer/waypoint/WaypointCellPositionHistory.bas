@@ -104,18 +104,18 @@ FUNCTION WaypointCellPositionHistory__m_addList_2__pOO__xBasicArrayList_AllBinar
     DIM l_list AS _INTEGER64
     DIM l_layerInterface AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N68982 AS _INTEGER64
+    DIM jfirst_N69295 AS _INTEGER64
     l_list = p_list
     l_layerInterface = p_layerInterface
         
             l_index = ji((jm_size_0((l_list)) - 1))
-            jfirst_N68982 = -1
+            jfirst_N69295 = -1
             DO
-                IF (NOT jfirst_N68982) THEN
+                IF (NOT jfirst_N69295) THEN
                     l_index = ji((l_index - 1))
                 END IF
-                jfirst_N68982 = 0
-                IF (NOT (l_index >= 0)) THEN
+                jfirst_N69295 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (l_index >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jm_add_2__hOO__xCellPosition_AllBinaryLayer((this), jm_get_1__hI((l_list), (l_index)), (l_layerInterface))
@@ -207,22 +207,24 @@ END FUNCTION
 FUNCTION WaypointCellPositionHistory__m_anyCellPositionWithDrop_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_list AS _INTEGER64)
     DIM l_list AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N69793 AS _INTEGER64
+    DIM jfirst_N70106 AS _INTEGER64
     l_list = p_list
         
             l_index = ji((jm_size_0((l_list)) - 1))
-            jfirst_N69793 = -1
+            jfirst_N70106 = -1
             DO
-                IF (NOT jfirst_N69793) THEN
+                IF (NOT jfirst_N70106) THEN
                     l_index = ji((l_index - 1))
                 END IF
-                jfirst_N69793 = 0
-                IF (NOT (l_index >= 0)) THEN
+                jfirst_N70106 = 0
+                IF ((jexc <> 0) _ORELSE (NOT (l_index >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
-            IF (jm_isCellPositionWithDrop_1__hO__xCellPosition((this), jm_get_1__hI((l_list), (l_index))) <> 0) THEN
+            IF ((jm_isCellPositionWithDrop_1__hO__xCellPosition((this), jm_get_1__hI((l_list), (l_index))) <> 0) _ANDALSO (jexc = 0)) THEN
                 WaypointCellPositionHistory__m_anyCellPositionWithDrop_1__pO__xBasicArrayList = 1
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN

@@ -80,13 +80,45 @@ FUNCTION RaceTrackGeographicMapCellTypeFactory__init_0&& (this AS _INTEGER64)
             EXIT FUNCTION
         END IF
         jdis = RaceTrackGeographicMapCellTypeFactory__uset_BOTTOM_LEFT_TURN_ROAD_CELL_TYPE((this), jgetf_BOTTOM_LEFT_TURN_ROAD_CELL_TYPE((l_raceTrackGeographicMapCellTypes)))
+        IF (jexc <> 0) THEN
+            RaceTrackGeographicMapCellTypeFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
         jdis = RaceTrackGeographicMapCellTypeFactory__uset_BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE((this), jgetf_BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE((l_raceTrackGeographicMapCellTypes)))
+        IF (jexc <> 0) THEN
+            RaceTrackGeographicMapCellTypeFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
         jdis = RaceTrackGeographicMapCellTypeFactory__uset_TOP_LEFT_TURN_ROAD_CELL_TYPE((this), jgetf_TOP_LEFT_TURN_ROAD_CELL_TYPE((l_raceTrackGeographicMapCellTypes)))
+        IF (jexc <> 0) THEN
+            RaceTrackGeographicMapCellTypeFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
         jdis = RaceTrackGeographicMapCellTypeFactory__uset_TOP_RIGHT_TURN_ROAD_CELL_TYPE((this), jgetf_TOP_RIGHT_TURN_ROAD_CELL_TYPE((l_raceTrackGeographicMapCellTypes)))
+        IF (jexc <> 0) THEN
+            RaceTrackGeographicMapCellTypeFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
         jdis = RaceTrackGeographicMapCellTypeFactory__uset_HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE((this), jgetf_HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE((l_raceTrackGeographicMapCellTypes)))
+        IF (jexc <> 0) THEN
+            RaceTrackGeographicMapCellTypeFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
         jdis = RaceTrackGeographicMapCellTypeFactory__uset_VERTICAL_STRAIGHT_ROAD_CELL_TYPE((this), jgetf_VERTICAL_STRAIGHT_ROAD_CELL_TYPE((l_raceTrackGeographicMapCellTypes)))
+        IF (jexc <> 0) THEN
+            RaceTrackGeographicMapCellTypeFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
         jdis = RaceTrackGeographicMapCellTypeFactory__uset_START_LINE_ROAD_CELL_TYPE((this), jgetf_START_LINE_ROAD_CELL_TYPE((l_raceTrackGeographicMapCellTypes)))
+        IF (jexc <> 0) THEN
+            RaceTrackGeographicMapCellTypeFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
         jdis = RaceTrackGeographicMapCellTypeFactory__uset_DEFAULT_FINISH_LINE_ROAD_CELL_TYPE((this), jgetf_DEFAULT_FINISH_LINE_ROAD_CELL_TYPE((l_raceTrackGeographicMapCellTypes)))
+        IF (jexc <> 0) THEN
+            RaceTrackGeographicMapCellTypeFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
     RaceTrackGeographicMapCellTypeFactory__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

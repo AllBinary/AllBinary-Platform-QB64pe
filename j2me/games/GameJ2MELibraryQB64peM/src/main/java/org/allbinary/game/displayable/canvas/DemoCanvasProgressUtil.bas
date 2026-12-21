@@ -101,7 +101,7 @@ FUNCTION DemoCanvasProgressUtil__s_showProgressOptionallyInTheBackground_2__pOZ&
             DemoCanvasProgressUtil__s_showProgressOptionallyInTheBackground_2__pOZ = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setPaintableInterface_1__hU((l_demoCanvas), jm_getDefaultPaintableInterface_0((l_demoCanvas)))
+        jdis = jm_setPaintableInterface_1__hU__xPaintable((l_demoCanvas), jm_getDefaultPaintableInterface_0((l_demoCanvas)))
         IF (jexc <> 0) THEN
             DemoCanvasProgressUtil__s_showProgressOptionallyInTheBackground_2__pOZ = 0
             EXIT FUNCTION

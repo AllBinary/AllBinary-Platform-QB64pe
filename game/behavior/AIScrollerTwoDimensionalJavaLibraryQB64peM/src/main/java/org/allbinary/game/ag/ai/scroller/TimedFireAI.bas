@@ -87,13 +87,20 @@ FUNCTION TimedFireAI__m_processAI_1__pO__xAllBinaryLayerManager&& (this AS _INTE
             TimedFireAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
-        IF ((jm_isTime_1__hL(TimedFireAI__uget_maxFireDelayTimeHelper((this)), jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0)) <> 0) _ANDALSO (jladd(jm_getLastFireTime_0((l_timeFiredInterface)), jgetf_delay(TimedFireAI__uget_maxFireDelayTimeHelper((this)))) < jm_getStartTime_0(TimedFireAI__uget_maxFireDelayTimeHelper((this))))) THEN
+        IF (((jm_isTime_1__hL(TimedFireAI__uget_maxFireDelayTimeHelper((this)), jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0)) <> 0) _ANDALSO (jladd(jm_getLastFireTime_0((l_timeFiredInterface)), jgetf_delay(TimedFireAI__uget_maxFireDelayTimeHelper((this)))) < jm_getStartTime_0(TimedFireAI__uget_maxFireDelayTimeHelper((this))))) _ANDALSO (jexc = 0)) THEN
             jdis = BasicAI__m_processKeyAI_1__hI((this), Canvas__sget_KEY_NUM1)
             IF (jexc <> 0) THEN
                 TimedFireAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
                 EXIT FUNCTION
             END IF
             jdis = jsetf_delay(TimedFireAI__uget_maxFireDelayTimeHelper((this)), TimedFireAI__uget_delay((this)))
+            IF (jexc <> 0) THEN
+                TimedFireAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
+                EXIT FUNCTION
+            END IF
+        ELSEIF (jexc <> 0) THEN
+            TimedFireAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
+            EXIT FUNCTION
         END IF
     TimedFireAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
     EXIT FUNCTION

@@ -64,7 +64,7 @@ FUNCTION TerrainPatrolAI__init_3&& (this AS _INTEGER64, p_hashtable AS _INTEGER6
             TerrainPatrolAI__init_3 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_onTerrainEvent_1__hU(TerrainPatrolAI__uget_terrainEventListener((this)), jm_getNext_1__hO(TerrainEventCircularStaticPool__s_getInstance_0, TerrainPatrolAI__uget_CLIFF((this))))
+        jdis = jm_onTerrainEvent_1__hU__xTerrainEvent(TerrainPatrolAI__uget_terrainEventListener((this)), jm_getNext_1__hO(TerrainEventCircularStaticPool__s_getInstance_0, TerrainPatrolAI__uget_CLIFF((this))))
         IF (jexc <> 0) THEN
             TerrainPatrolAI__init_3 = 0
             EXIT FUNCTION

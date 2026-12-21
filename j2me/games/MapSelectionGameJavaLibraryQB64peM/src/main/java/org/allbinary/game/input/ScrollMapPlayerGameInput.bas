@@ -153,7 +153,7 @@ FUNCTION ScrollMapPlayerGameInput__m_scrollMiddleX_0&& (this AS _INTEGER64)
             ScrollMapPlayerGameInput__m_scrollMiddleX_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_getWidth_0((l_terrainTiledLayer)) < jm_getLastWidth_0((l_displayInfo))) THEN
+        IF ((jm_getWidth_0((l_terrainTiledLayer)) < jm_getLastWidth_0((l_displayInfo))) _ANDALSO (jexc = 0)) THEN
             l_diffX = (jishr((ji((jm_getLastWidth_0((l_displayInfo)) - jm_getWidth_0((l_terrainTiledLayer))))), 1))
             IF (jexc <> 0) THEN
                 ScrollMapPlayerGameInput__m_scrollMiddleX_0 = 0
@@ -164,6 +164,9 @@ FUNCTION ScrollMapPlayerGameInput__m_scrollMiddleX_0&& (this AS _INTEGER64)
                 ScrollMapPlayerGameInput__m_scrollMiddleX_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ScrollMapPlayerGameInput__m_scrollMiddleX_0 = 0
+            EXIT FUNCTION
         ELSE
             l_diffX = (jishr((ji((jm_getWidth_0((l_terrainTiledLayer)) - jm_getLastWidth_0((l_displayInfo))))), 1))
             IF (jexc <> 0) THEN
@@ -250,12 +253,15 @@ FUNCTION ScrollMapPlayerGameInput__m_up_0&& (this AS _INTEGER64)
             ScrollMapPlayerGameInput__m_up_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_keepOnMapMinY_1__hI((this), (l_y)) <> 0) THEN
+        IF ((jm_keepOnMapMinY_1__hI((this), (l_y)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_move_2__hII((this), 0, (-10))
             IF (jexc <> 0) THEN
                 ScrollMapPlayerGameInput__m_up_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ScrollMapPlayerGameInput__m_up_0 = 0
+            EXIT FUNCTION
         END IF
     ScrollMapPlayerGameInput__m_up_0 = 0
     EXIT FUNCTION
@@ -267,12 +273,15 @@ FUNCTION ScrollMapPlayerGameInput__m_down_0&& (this AS _INTEGER64)
             ScrollMapPlayerGameInput__m_down_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_keepOnMapMaxY_1__hI((this), (l_y)) <> 0) THEN
+        IF ((jm_keepOnMapMaxY_1__hI((this), (l_y)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_move_2__hII((this), 0, 10)
             IF (jexc <> 0) THEN
                 ScrollMapPlayerGameInput__m_down_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ScrollMapPlayerGameInput__m_down_0 = 0
+            EXIT FUNCTION
         END IF
     ScrollMapPlayerGameInput__m_down_0 = 0
     EXIT FUNCTION
@@ -284,12 +293,15 @@ FUNCTION ScrollMapPlayerGameInput__m_right_0&& (this AS _INTEGER64)
             ScrollMapPlayerGameInput__m_right_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_keepOnMapMinX_1__hI((this), (l_x)) <> 0) THEN
+        IF ((jm_keepOnMapMinX_1__hI((this), (l_x)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_move_2__hII((this), 10, 0)
             IF (jexc <> 0) THEN
                 ScrollMapPlayerGameInput__m_right_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ScrollMapPlayerGameInput__m_right_0 = 0
+            EXIT FUNCTION
         END IF
     ScrollMapPlayerGameInput__m_right_0 = 0
     EXIT FUNCTION
@@ -301,12 +313,15 @@ FUNCTION ScrollMapPlayerGameInput__m_left_0&& (this AS _INTEGER64)
             ScrollMapPlayerGameInput__m_left_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_keepOnMapMaxX_1__hI((this), (l_x)) <> 0) THEN
+        IF ((jm_keepOnMapMaxX_1__hI((this), (l_x)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_move_2__hII((this), (-10), 0)
             IF (jexc <> 0) THEN
                 ScrollMapPlayerGameInput__m_left_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ScrollMapPlayerGameInput__m_left_0 = 0
+            EXIT FUNCTION
         END IF
     ScrollMapPlayerGameInput__m_left_0 = 0
     EXIT FUNCTION
@@ -356,7 +371,7 @@ FUNCTION ScrollMapPlayerGameInput__m_processInput_1__pO__xAllBinaryLayerManager&
     DIM l_size AS _INTEGER64
     DIM l_key AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N82018 AS _INTEGER64
+    DIM jfirst_N82328 AS _INTEGER64
     DIM l_gameKeyEvent AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_layerManager = p_layerManager
@@ -368,12 +383,12 @@ FUNCTION ScrollMapPlayerGameInput__m_processInput_1__pO__xAllBinaryLayerManager&
             l_key = 0
             
                 l_index = 0
-                jfirst_N82018 = -1
+                jfirst_N82328 = -1
                 DO
-                    IF (NOT jfirst_N82018) THEN
+                    IF (NOT jfirst_N82328) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N82018 = 0
+                    jfirst_N82328 = 0
                     IF (NOT (l_index < l_size)) THEN
                         EXIT DO
                     END IF
@@ -381,7 +396,7 @@ FUNCTION ScrollMapPlayerGameInput__m_processInput_1__pO__xAllBinaryLayerManager&
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_key = jm_getKey_0((l_gameKeyEvent))
+                jdis = jasg(l_key, jm_getKey_0((l_gameKeyEvent)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -435,8 +450,11 @@ FUNCTION ScrollMapPlayerGameInput__m_getSpecialHeight_0&& (this AS _INTEGER64)
             ScrollMapPlayerGameInput__m_getSpecialHeight_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_getHeight_0((l_terrainTiledLayer)) > jm_getLastHeight_0((l_displayInfo))) THEN
+        IF ((jm_getHeight_0((l_terrainTiledLayer)) > jm_getLastHeight_0((l_displayInfo))) _ANDALSO (jexc = 0)) THEN
             ScrollMapPlayerGameInput__m_getSpecialHeight_0 = ji((jm_getHeight_0((l_terrainTiledLayer)) - jm_getLastHeight_0((l_displayInfo))))
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            ScrollMapPlayerGameInput__m_getSpecialHeight_0 = 0
             EXIT FUNCTION
         ELSE
             ScrollMapPlayerGameInput__m_getSpecialHeight_0 = ji((ji((jm_getLastHeight_0((l_displayInfo)) - jm_getHeight_0((l_terrainTiledLayer)))) + jm_getCellHeight_0((l_terrainTiledLayer))))
@@ -458,8 +476,11 @@ FUNCTION ScrollMapPlayerGameInput__m_getSpecialWidth_0&& (this AS _INTEGER64)
             ScrollMapPlayerGameInput__m_getSpecialWidth_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_getWidth_0((l_terrainTiledLayer)) > jm_getLastWidth_0((l_displayInfo))) THEN
+        IF ((jm_getWidth_0((l_terrainTiledLayer)) > jm_getLastWidth_0((l_displayInfo))) _ANDALSO (jexc = 0)) THEN
             ScrollMapPlayerGameInput__m_getSpecialWidth_0 = ji((jm_getWidth_0((l_terrainTiledLayer)) - jm_getLastWidth_0((l_displayInfo))))
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            ScrollMapPlayerGameInput__m_getSpecialWidth_0 = 0
             EXIT FUNCTION
         ELSE
             ScrollMapPlayerGameInput__m_getSpecialWidth_0 = ji((ji((jm_getLastWidth_0((l_displayInfo)) - jm_getWidth_0((l_terrainTiledLayer)))) + jm_getCellWidth_0((l_terrainTiledLayer))))

@@ -57,8 +57,11 @@ END FUNCTION
 FUNCTION ExcludeFileExtensionsBooleanFileVisitor__m_visit_1__pO__xAbFile&& (this AS _INTEGER64, p_file AS _INTEGER64)
     DIM l_file AS _INTEGER64
     l_file = p_file
-        IF (jm_size_0(jm_getFilterStringBasicArrayList_0((this))) = 0) THEN
+        IF ((jm_size_0(jm_getFilterStringBasicArrayList_0((this))) = 0) _ANDALSO (jexc = 0)) THEN
             ExcludeFileExtensionsBooleanFileVisitor__m_visit_1__pO__xAbFile = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            ExcludeFileExtensionsBooleanFileVisitor__m_visit_1__pO__xAbFile = 0
             EXIT FUNCTION
         END IF
         ExcludeFileExtensionsBooleanFileVisitor__m_visit_1__pO__xAbFile = BooleanFileVisitor__m_visit_1__hO__xAbFile((this), (l_file))
@@ -79,7 +82,7 @@ FUNCTION ExcludeFileExtensionsBooleanFileVisitor__m_visit_2__pOS__xAbFile_String
             ExcludeFileExtensionsBooleanFileVisitor__m_visit_2__pOS__xAbFile_String = 0
             EXIT FUNCTION
         END IF
-        IF (jm_length_0((l_fileNameAndExtension)) > jm_length_0((l_fileNameString))) THEN
+        IF ((jm_length_0((l_fileNameAndExtension)) > jm_length_0((l_fileNameString))) _ANDALSO (jexc = 0)) THEN
             l_startIndex = ji((jm_length_0((l_fileNameAndExtension)) - jm_length_0((l_fileNameString))))
             IF (jexc <> 0) THEN
                 ExcludeFileExtensionsBooleanFileVisitor__m_visit_2__pOS__xAbFile_String = 0
@@ -90,10 +93,16 @@ FUNCTION ExcludeFileExtensionsBooleanFileVisitor__m_visit_2__pOS__xAbFile_String
                 ExcludeFileExtensionsBooleanFileVisitor__m_visit_2__pOS__xAbFile_String = 0
                 EXIT FUNCTION
             END IF
-            IF (jm_compareTo_1__hS((l_fileName), (l_fileNameString)) = 0) THEN
+            IF ((jm_compareTo_1__hS((l_fileName), (l_fileNameString)) = 0) _ANDALSO (jexc = 0)) THEN
+                ExcludeFileExtensionsBooleanFileVisitor__m_visit_2__pOS__xAbFile_String = 0
+                EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
                 ExcludeFileExtensionsBooleanFileVisitor__m_visit_2__pOS__xAbFile_String = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ExcludeFileExtensionsBooleanFileVisitor__m_visit_2__pOS__xAbFile_String = 0
+            EXIT FUNCTION
         END IF
         ExcludeFileExtensionsBooleanFileVisitor__m_visit_2__pOS__xAbFile_String = 1
         EXIT FUNCTION

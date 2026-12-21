@@ -84,12 +84,12 @@ FUNCTION StatesView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_docum
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            DO WHILE (jm_hasNext_0((l_lineReader)) <> 0)
+            DO WHILE ((jm_hasNext_0((l_lineReader)) <> 0) _ANDALSO (jexc = 0))
                 l_option = jm_next_0((l_lineReader))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), StreetAddressData__sget_STATE, (l_option)))
+                jdis = jm_appendChild_1__hU__xNode((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), StreetAddressData__sget_STATE, (l_option)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -104,12 +104,15 @@ FUNCTION StatesView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_docum
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(StatesView__uget_logUtil((this)), jgetf_FAILURE(StatesView__uget_commonStrings((this))), (this), jr_str("toXmlNode"), (l_e))
                 IF (jexc <> 0) THEN
                     StatesView__m_toXmlNode_1__pO__xDocument = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                StatesView__m_toXmlNode_1__pO__xDocument = 0
+                EXIT FUNCTION
             END IF
             StatesView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION

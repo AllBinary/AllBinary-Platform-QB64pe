@@ -159,11 +159,16 @@ FUNCTION GroupFactory__m_init_2__pIA__xshort_StringA&& (this AS _INTEGER64, p_gr
         l_name = 0
         DO WHILE (l_size < l_groups)
             l_name = jgetf_EMPTY_STRING((l_stringUtil))
-            IF (l_size < jr_alen((l_nameArray))) THEN
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            IF ((l_size < jr_alen((l_nameArray))) _ANDALSO (jexc = 0)) THEN
                 l_name = jr_aget((l_nameArray), (l_size))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 jdis = jm_delete_2__hII((l_stringMaker), 0, jm_length_0((l_stringMaker)))
                 IF (jexc <> 0) THEN

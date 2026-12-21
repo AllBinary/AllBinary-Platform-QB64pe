@@ -87,7 +87,7 @@ FUNCTION BasicConstantVelocityMovement__m_init_3__pOII__xBasicDecimal_int_int&& 
             BasicConstantVelocityMovement__m_init_3__pOII__xBasicDecimal_int_int = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setVelocityWithBigDecimal_3__hOUU(BasicConstantVelocityMovement__uget_velocityProperties((this)), (l_speedBasicDecimal), jm_getAt_1__hI((l_angleFactory), (l_angle)), jm_getAt_1__hI((l_angleFactory), (l_otherAngle)))
+        jdis = jm_setVelocityWithBigDecimal_3__hOUU__xBasicDecimal_Angle_Angle(BasicConstantVelocityMovement__uget_velocityProperties((this)), (l_speedBasicDecimal), jm_getAt_1__hI((l_angleFactory), (l_angle)), jm_getAt_1__hI((l_angleFactory), (l_otherAngle)))
         IF (jexc <> 0) THEN
             BasicConstantVelocityMovement__m_init_3__pOII__xBasicDecimal_int_int = 0
             EXIT FUNCTION

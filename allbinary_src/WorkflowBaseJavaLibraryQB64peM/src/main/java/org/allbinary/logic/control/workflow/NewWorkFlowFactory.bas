@@ -125,13 +125,16 @@ FUNCTION NewWorkFlowFactory__m_getInstance_3__pOOO__xAbeClientInformationInterfa
                 EXIT DO
             END IF
             NewWorkFlowFactory__m_getInstance_3__pOOO__xAbeClientInformationInterface_HashMap_PageContext = WorkFlowWrapper__new_1((l_anyType))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_LicensingException)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_commonStrings = CommonStrings__s_getInstance_0
                 IF (jexc <> 0) THEN
                     NewWorkFlowFactory__m_getInstance_3__pOOO__xAbeClientInformationInterface_HashMap_PageContext = 0
@@ -142,6 +145,9 @@ FUNCTION NewWorkFlowFactory__m_getInstance_3__pOOO__xAbeClientInformationInterfa
                     NewWorkFlowFactory__m_getInstance_3__pOOO__xAbeClientInformationInterface_HashMap_PageContext = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                NewWorkFlowFactory__m_getInstance_3__pOOO__xAbeClientInformationInterface_HashMap_PageContext = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
@@ -151,7 +157,7 @@ FUNCTION NewWorkFlowFactory__m_getInstance_3__pOOO__xAbeClientInformationInterfa
         ELSEIF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_commonStrings = CommonStrings__s_getInstance_0
                 IF (jexc <> 0) THEN
                     NewWorkFlowFactory__m_getInstance_3__pOOO__xAbeClientInformationInterface_HashMap_PageContext = 0
@@ -162,6 +168,9 @@ FUNCTION NewWorkFlowFactory__m_getInstance_3__pOOO__xAbeClientInformationInterfa
                     NewWorkFlowFactory__m_getInstance_3__pOOO__xAbeClientInformationInterface_HashMap_PageContext = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                NewWorkFlowFactory__m_getInstance_3__pOOO__xAbeClientInformationInterface_HashMap_PageContext = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
@@ -190,13 +199,18 @@ FUNCTION NewWorkFlowFactory__m_getInstance_2__pOS__xAbeClientInformationInterfac
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF ((l_className <> 0) _ANDALSO (jm_compareTo_1__hS((l_className), jgetf_EMPTY_STRING((l_stringUtil))) <> 0)) THEN
+            IF (((l_className <> 0) _ANDALSO (jm_compareTo_1__hS((l_className), jgetf_EMPTY_STRING((l_stringUtil))) <> 0)) _ANDALSO (jexc = 0)) THEN
                 l_anyType = jm_getInstance_4__hOSNN(AbeFactory__s_getInstance_0, (l_abeClientInformation), (l_className), 0, 0)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
                 NewWorkFlowFactory__m_getInstance_2__pOS__xAbeClientInformationInterface_String = WorkFlowWrapper__new_1((l_anyType))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 jdis = jthrow(Exception__new_1(jr_str("No WorkFlow ClassName")))
             IF (jexc <> 0) THEN
@@ -208,7 +222,7 @@ FUNCTION NewWorkFlowFactory__m_getInstance_2__pOS__xAbeClientInformationInterfac
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_LicensingException)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_commonStrings = CommonStrings__s_getInstance_0
                 IF (jexc <> 0) THEN
                     NewWorkFlowFactory__m_getInstance_2__pOS__xAbeClientInformationInterface_String = 0
@@ -219,6 +233,9 @@ FUNCTION NewWorkFlowFactory__m_getInstance_2__pOS__xAbeClientInformationInterfac
                     NewWorkFlowFactory__m_getInstance_2__pOS__xAbeClientInformationInterface_String = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                NewWorkFlowFactory__m_getInstance_2__pOS__xAbeClientInformationInterface_String = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
@@ -228,7 +245,7 @@ FUNCTION NewWorkFlowFactory__m_getInstance_2__pOS__xAbeClientInformationInterfac
         ELSEIF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_commonStrings = CommonStrings__s_getInstance_0
                 IF (jexc <> 0) THEN
                     NewWorkFlowFactory__m_getInstance_2__pOS__xAbeClientInformationInterface_String = 0
@@ -239,6 +256,9 @@ FUNCTION NewWorkFlowFactory__m_getInstance_2__pOS__xAbeClientInformationInterfac
                     NewWorkFlowFactory__m_getInstance_2__pOS__xAbeClientInformationInterface_String = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                NewWorkFlowFactory__m_getInstance_2__pOS__xAbeClientInformationInterface_String = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN

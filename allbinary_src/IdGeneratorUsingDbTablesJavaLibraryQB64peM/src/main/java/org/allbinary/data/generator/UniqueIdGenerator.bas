@@ -104,7 +104,7 @@ FUNCTION UniqueIdGenerator__m_initialize_1__pI&& (this AS _INTEGER64, p_value AS
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_IDLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_IDLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_commonStrings = CommonStrings__s_getInstance_0
                 IF (jexc <> 0) THEN
                     UniqueIdGenerator__m_initialize_1__pI = 0
@@ -115,6 +115,9 @@ FUNCTION UniqueIdGenerator__m_initialize_1__pI&& (this AS _INTEGER64, p_value AS
                     UniqueIdGenerator__m_initialize_1__pI = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                UniqueIdGenerator__m_initialize_1__pI = 0
+                EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
@@ -152,13 +155,16 @@ FUNCTION UniqueIdGenerator__m_getNext_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             UniqueIdGenerator__m_getNext_0 = jm_toString_0((l_idLong))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_IDLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_IDLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_commonStrings = CommonStrings__s_getInstance_0
                 IF (jexc <> 0) THEN
                     UniqueIdGenerator__m_getNext_0 = 0
@@ -169,6 +175,9 @@ FUNCTION UniqueIdGenerator__m_getNext_0&& (this AS _INTEGER64)
                     UniqueIdGenerator__m_getNext_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                UniqueIdGenerator__m_getNext_0 = 0
+                EXIT FUNCTION
             END IF
             UniqueIdGenerator__m_getNext_0 = jr_str("Error")
             EXIT FUNCTION

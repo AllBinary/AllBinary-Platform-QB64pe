@@ -77,7 +77,15 @@ FUNCTION StoreFrontHelper__init_2&& (this AS _INTEGER64, p_hashMap AS _INTEGER64
                 EXIT FUNCTION
             END IF
             jdis = StoreFrontHelper__uset_currentLocation((this), jgetf_EMPTY_STRING((l_stringUtil)))
+            IF (jexc <> 0) THEN
+                StoreFrontHelper__init_2 = 0
+                EXIT FUNCTION
+            END IF
             jdis = StoreFrontHelper__uset_currentHomeLocation((this), jgetf_EMPTY_STRING((l_stringUtil)))
+            IF (jexc <> 0) THEN
+                StoreFrontHelper__init_2 = 0
+                EXIT FUNCTION
+            END IF
         END IF
     StoreFrontHelper__init_2 = 0
     EXIT FUNCTION

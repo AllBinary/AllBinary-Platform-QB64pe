@@ -110,7 +110,7 @@ FUNCTION GameKeyCompleteMotionGestureInputEventFactory__m_updateAll_0&& (this AS
                     l_index = ji((l_index - 1))
                 END IF
                 jfirst_N68532 = 0
-                IF (NOT (l_index >= 0)) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_gameKeyCompleteMotionGestureInputEvent = jr_aget(jgetf_objectArray(GameKeyCompleteMotionGestureInputEventFactory__uget_eventList((this))), (l_index))

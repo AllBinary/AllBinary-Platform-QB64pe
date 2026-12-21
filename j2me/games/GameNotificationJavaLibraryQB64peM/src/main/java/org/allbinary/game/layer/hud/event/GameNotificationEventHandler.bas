@@ -76,12 +76,15 @@ FUNCTION GameNotificationEventHandler__m_removeAllListeners_0&& (this AS _INTEGE
     DIM l_list AS _INTEGER64
         l_eventListenerInterface = NullEventListener__sget_NULL_EVENT_LISTENER
         l_list = GameNotificationEventHandler__uget_eventListenerInterfaceList((this))
-        IF (jm_size_0((l_list)) > 0) THEN
+        IF ((jm_size_0((l_list)) > 0) _ANDALSO (jexc = 0)) THEN
             l_eventListenerInterface = jr_aget(jgetf_objectArray((l_list)), 0)
             IF (jexc <> 0) THEN
                 GameNotificationEventHandler__m_removeAllListeners_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            GameNotificationEventHandler__m_removeAllListeners_0 = 0
+            EXIT FUNCTION
         END IF
         jdis = BasicEventHandler__m_removeAllListeners_0((this))
         IF (jexc <> 0) THEN

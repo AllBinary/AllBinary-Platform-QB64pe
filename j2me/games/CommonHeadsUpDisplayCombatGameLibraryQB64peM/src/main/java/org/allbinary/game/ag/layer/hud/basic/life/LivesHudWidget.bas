@@ -158,7 +158,7 @@ FUNCTION LivesHudWidget__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graph
             jfirst_N70275 = -1
             DO
                 jfirst_N70275 = 0
-                IF (NOT (jr_predec(l_index) >= 0)) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (jr_predec(l_index) >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jm_paintXY_3__hOII__xGraphics_int_int(LivesHudWidget__uget_animationInterface((this)), (l_graphics), jr_aget(LivesHudWidget__uget_xArray((this)), (l_index)), jm_getY_0((this)))

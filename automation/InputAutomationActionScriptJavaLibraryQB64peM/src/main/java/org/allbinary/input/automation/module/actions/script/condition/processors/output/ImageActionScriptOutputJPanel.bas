@@ -143,19 +143,25 @@ FUNCTION ImageActionScriptOutputJPanel__m_set_0&& (this AS _INTEGER64)
             ImageActionScriptOutputJPanel__m_set_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isSaved_0(ImageActionScriptOutputJPanel__uget_capturedImageActionScriptOutputInterface((this))) <> 0) THEN
+        IF ((jm_isSaved_0(ImageActionScriptOutputJPanel__uget_capturedImageActionScriptOutputInterface((this))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setSelected_1__hZ(ImageActionScriptOutputJPanel__uget_saveJCheckBox((this)), 1)
             IF (jexc <> 0) THEN
                 ImageActionScriptOutputJPanel__m_set_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ImageActionScriptOutputJPanel__m_set_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jm_isSaved_0(ImageActionScriptOutputJPanel__uget_capturedImageActionScriptOutputInterface((this))) <> 0) THEN
+        IF ((jm_isSaved_0(ImageActionScriptOutputJPanel__uget_capturedImageActionScriptOutputInterface((this))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setSelected_1__hZ(ImageActionScriptOutputJPanel__uget_displayJCheckBox((this)), 1)
             IF (jexc <> 0) THEN
                 ImageActionScriptOutputJPanel__m_set_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ImageActionScriptOutputJPanel__m_set_0 = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_log_0(ImageActionScriptOutputJPanel__uget_capturedImageActionScriptOutputInterface((this)))
         IF (jexc <> 0) THEN
@@ -183,12 +189,15 @@ FUNCTION ImageActionScriptOutputJPanel__m_update_0&& (this AS _INTEGER64)
             ImageActionScriptOutputJPanel__m_update_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isSelected_0(ImageActionScriptOutputJPanel__uget_saveJCheckBox((this))) <> 0) THEN
+        IF ((jm_isSelected_0(ImageActionScriptOutputJPanel__uget_saveJCheckBox((this))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setSaved_1__hZ(ImageActionScriptOutputJPanel__uget_capturedImageActionScriptOutputInterface((this)), 1)
             IF (jexc <> 0) THEN
                 ImageActionScriptOutputJPanel__m_update_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ImageActionScriptOutputJPanel__m_update_0 = 0
+            EXIT FUNCTION
         ELSE
             jdis = jm_setSaved_1__hZ(ImageActionScriptOutputJPanel__uget_capturedImageActionScriptOutputInterface((this)), 0)
             IF (jexc <> 0) THEN
@@ -196,12 +205,15 @@ FUNCTION ImageActionScriptOutputJPanel__m_update_0&& (this AS _INTEGER64)
                 EXIT FUNCTION
             END IF
         END IF
-        IF (jm_isSelected_0(ImageActionScriptOutputJPanel__uget_displayJCheckBox((this))) <> 0) THEN
+        IF ((jm_isSelected_0(ImageActionScriptOutputJPanel__uget_displayJCheckBox((this))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setDisplay_1__hZ(ImageActionScriptOutputJPanel__uget_capturedImageActionScriptOutputInterface((this)), 1)
             IF (jexc <> 0) THEN
                 ImageActionScriptOutputJPanel__m_update_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            ImageActionScriptOutputJPanel__m_update_0 = 0
+            EXIT FUNCTION
         ELSE
             jdis = jm_setDisplay_1__hZ(ImageActionScriptOutputJPanel__uget_capturedImageActionScriptOutputInterface((this)), 0)
             IF (jexc <> 0) THEN

@@ -222,22 +222,22 @@ FUNCTION OrderHistory__init_b_2&& (this AS _INTEGER64, p_basketInterface AS _INT
             OrderHistory__init_b_2 = 0
             EXIT FUNCTION
         END IF
-        jdis = OrderHistory__uset_subTotal((this), Money__new_1(jm_get_1__hS((l_orderHistoryHashMap), OrderHistoryData__sget_SUBTOTAL)))
+        jdis = OrderHistory__uset_subTotal((this), Money__new_b_1(jm_get_1__hS((l_orderHistoryHashMap), OrderHistoryData__sget_SUBTOTAL)))
         IF (jexc <> 0) THEN
             OrderHistory__init_b_2 = 0
             EXIT FUNCTION
         END IF
-        jdis = OrderHistory__uset_total((this), Money__new_1(jm_get_1__hS((l_orderHistoryHashMap), OrderHistoryData__sget_TOTAL)))
+        jdis = OrderHistory__uset_total((this), Money__new_b_1(jm_get_1__hS((l_orderHistoryHashMap), OrderHistoryData__sget_TOTAL)))
         IF (jexc <> 0) THEN
             OrderHistory__init_b_2 = 0
             EXIT FUNCTION
         END IF
-        jdis = OrderHistory__uset_shippingCost((this), Money__new_1(jm_get_1__hS((l_orderHistoryHashMap), OrderHistoryData__sget_SHIPPINGCOST)))
+        jdis = OrderHistory__uset_shippingCost((this), Money__new_b_1(jm_get_1__hS((l_orderHistoryHashMap), OrderHistoryData__sget_SHIPPINGCOST)))
         IF (jexc <> 0) THEN
             OrderHistory__init_b_2 = 0
             EXIT FUNCTION
         END IF
-        jdis = OrderHistory__uset_taxes((this), Money__new_1(jm_get_1__hS((l_orderHistoryHashMap), OrderHistoryData__sget_TAX)))
+        jdis = OrderHistory__uset_taxes((this), Money__new_b_1(jm_get_1__hS((l_orderHistoryHashMap), OrderHistoryData__sget_TAX)))
         IF (jexc <> 0) THEN
             OrderHistory__init_b_2 = 0
             EXIT FUNCTION
@@ -538,7 +538,7 @@ FUNCTION OrderHistory__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_doc
     DIM l_billingAddressNode AS _INTEGER64
     DIM l_shippingAddressNode AS _INTEGER64
     DIM l_i AS _INTEGER64
-    DIM jfirst_N79057 AS _INTEGER64
+    DIM jfirst_N79071 AS _INTEGER64
     DIM l_name AS _INTEGER64
     DIM l_value AS _INTEGER64
     l_document = p_document
@@ -558,6 +558,10 @@ FUNCTION OrderHistory__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_doc
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_keyArray))
+        IF (jexc <> 0) THEN
+            OrderHistory__m_toXmlNode_1__pO__xDocument = 0
+            EXIT FUNCTION
+        END IF
         l_node = jm_createElement_1__hS((l_document), OrderHistoryData__sget_ORDERHISTORY)
         IF (jexc <> 0) THEN
             OrderHistory__m_toXmlNode_1__pO__xDocument = 0
@@ -573,7 +577,7 @@ FUNCTION OrderHistory__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_doc
             OrderHistory__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hU((l_billingAddressNode), jm_toXmlNode_1__hO__xDocument(OrderHistory__uget_billingAddress((this)), (l_document)))
+        jdis = jm_appendChild_1__hU__xNode((l_billingAddressNode), jm_toXmlNode_1__hO__xDocument(OrderHistory__uget_billingAddress((this)), (l_document)))
         IF (jexc <> 0) THEN
             OrderHistory__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
@@ -583,7 +587,7 @@ FUNCTION OrderHistory__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_doc
             OrderHistory__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hU((l_shippingAddressNode), jm_toXmlNode_1__hO__xDocument(OrderHistory__uget_shippingAddress((this)), (l_document)))
+        jdis = jm_appendChild_1__hU__xNode((l_shippingAddressNode), jm_toXmlNode_1__hO__xDocument(OrderHistory__uget_shippingAddress((this)), (l_document)))
         IF (jexc <> 0) THEN
             OrderHistory__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
@@ -598,19 +602,19 @@ FUNCTION OrderHistory__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_doc
             OrderHistory__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO__xDocument(OrderHistory__uget_payment((this)), (l_document)))
+        jdis = jm_appendChild_1__hU__xNode((l_node), jm_toXmlNode_1__hO__xDocument(OrderHistory__uget_payment((this)), (l_document)))
         IF (jexc <> 0) THEN
             OrderHistory__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         
             l_i = 0
-            jfirst_N79057 = -1
+            jfirst_N79071 = -1
             DO
-                IF (NOT jfirst_N79057) THEN
+                IF (NOT jfirst_N79071) THEN
                     l_i = ji((l_i + 1))
                 END IF
-                jfirst_N79057 = 0
+                jfirst_N79071 = 0
                 IF (NOT (l_i < l_size)) THEN
                     EXIT DO
                 END IF
@@ -626,7 +630,7 @@ FUNCTION OrderHistory__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_doc
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), (l_name), (l_value)))
+            jdis = jm_appendChild_1__hU__xNode((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), (l_name), (l_value)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

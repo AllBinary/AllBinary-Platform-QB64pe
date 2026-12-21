@@ -64,13 +64,16 @@ FUNCTION CreateUserFactory__s_getInstance_1__pO&& (p_hashMap AS _INTEGER64)
                 CreateUserFactory__s_getInstance_1__pO = 0
                 EXIT FUNCTION
             END IF
-            IF (jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_roleString))) <> 0) THEN
+            IF ((jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_roleString))) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_role = UserRoleB__s_getRole_1__hS((l_roleString))
                 IF (jexc <> 0) THEN
                     CreateUserFactory__s_getInstance_1__pO = 0
                     EXIT FUNCTION
                 END IF
                 CreateUserFactory__s_getInstance_1__pO = jm_getInstance_1__hO__xHashMap(jm_getUserFactory_0((l_role)), (l_hashMap))
+                EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                CreateUserFactory__s_getInstance_1__pO = 0
                 EXIT FUNCTION
             ELSE
                 jdis = jthrow(Exception__new_1(jr_str("No Role Specified")))

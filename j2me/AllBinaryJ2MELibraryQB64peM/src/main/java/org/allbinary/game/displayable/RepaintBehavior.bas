@@ -104,12 +104,15 @@ FUNCTION RepaintBehavior__m_onChangeRepaint_1__pO__xCanvas&& (this AS _INTEGER64
             RepaintBehavior__m_onChangeRepaint_1__pO__xCanvas = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isFeature_1__hU((l_features), jgetf_OPENGL((l_openGLFeatureFactory))) <> 0) THEN
+        IF ((jm_isFeature_1__hU((l_features), jgetf_OPENGL((l_openGLFeatureFactory))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_process_0(DisplayInfoSingleton__s_getInstance_0)
             IF (jexc <> 0) THEN
                 RepaintBehavior__m_onChangeRepaint_1__pO__xCanvas = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            RepaintBehavior__m_onChangeRepaint_1__pO__xCanvas = 0
+            EXIT FUNCTION
         ELSE
             l_thread = Thread__new_2(RepaintRunnable__new_1((l_canvas)), RepaintBehavior__uget_NAME((this)))
             IF (jexc <> 0) THEN

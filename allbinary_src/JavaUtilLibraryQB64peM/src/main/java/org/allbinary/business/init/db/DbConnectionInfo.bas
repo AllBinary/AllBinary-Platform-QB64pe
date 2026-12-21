@@ -80,7 +80,7 @@ FUNCTION DbConnectionInfo__m_updateUrl_0&& (this AS _INTEGER64)
             DbConnectionInfo__m_updateUrl_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_append_1((l_stringBuffer), jr_strOf(jm_getHost_0((this))))
+        jdis = jm_append_1__hS((l_stringBuffer), jm_getHost_0((this)))
         IF (jexc <> 0) THEN
             DbConnectionInfo__m_updateUrl_0 = 0
             EXIT FUNCTION
@@ -90,22 +90,22 @@ FUNCTION DbConnectionInfo__m_updateUrl_0&& (this AS _INTEGER64)
             DbConnectionInfo__m_updateUrl_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_append_1((l_stringBuffer), jr_strOf(jm_getUserNameKey_0((this))))
+        jdis = jm_append_1__hS((l_stringBuffer), jm_getUserNameKey_0((this)))
         IF (jexc <> 0) THEN
             DbConnectionInfo__m_updateUrl_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_append_1((l_stringBuffer), jr_strOf(jm_getUserName_0((this))))
+        jdis = jm_append_1__hS((l_stringBuffer), jm_getUserName_0((this)))
         IF (jexc <> 0) THEN
             DbConnectionInfo__m_updateUrl_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_append_1((l_stringBuffer), jr_strOf(jm_getPasswordKey_0((this))))
+        jdis = jm_append_1__hS((l_stringBuffer), jm_getPasswordKey_0((this)))
         IF (jexc <> 0) THEN
             DbConnectionInfo__m_updateUrl_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_append_1((l_stringBuffer), jr_strOf(jm_getPassword_0((this))))
+        jdis = jm_append_1__hS((l_stringBuffer), jm_getPassword_0((this)))
         IF (jexc <> 0) THEN
             DbConnectionInfo__m_updateUrl_0 = 0
             EXIT FUNCTION
@@ -155,7 +155,7 @@ FUNCTION DbConnectionInfo__m_updateHost_0&& (this AS _INTEGER64)
             DbConnectionInfo__m_updateHost_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_append_1((l_stringBuffer), jr_strOf(jm_getSchema_0((this))))
+        jdis = jm_append_1__hS((l_stringBuffer), jm_getSchema_0((this)))
         IF (jexc <> 0) THEN
             DbConnectionInfo__m_updateHost_0 = 0
             EXIT FUNCTION
@@ -165,22 +165,25 @@ FUNCTION DbConnectionInfo__m_updateHost_0&& (this AS _INTEGER64)
             DbConnectionInfo__m_updateHost_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_append_1((l_stringBuffer), jr_strOf(jm_getServer_0((this))))
+        jdis = jm_append_1__hS((l_stringBuffer), jm_getServer_0((this)))
         IF (jexc <> 0) THEN
             DbConnectionInfo__m_updateHost_0 = 0
             EXIT FUNCTION
         END IF
-        IF ((jm_getPort_0((this)) <> 0) _ANDALSO (jm_length_0(jm_getPort_0((this))) > 1)) THEN
+        IF (((jm_getPort_0((this)) <> 0) _ANDALSO (jm_length_0(jm_getPort_0((this))) > 1)) _ANDALSO (jexc = 0)) THEN
             jdis = jm_append_1__hS((l_stringBuffer), jgetf_COLON(CommonSeps__s_getInstance_0))
             IF (jexc <> 0) THEN
                 DbConnectionInfo__m_updateHost_0 = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_append_1((l_stringBuffer), jr_strOf(jm_getPort_0((this))))
+            jdis = jm_append_1__hS((l_stringBuffer), jm_getPort_0((this)))
             IF (jexc <> 0) THEN
                 DbConnectionInfo__m_updateHost_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            DbConnectionInfo__m_updateHost_0 = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_SEPARATOR(AbPathData__s_getInstance_0))
         IF (jexc <> 0) THEN

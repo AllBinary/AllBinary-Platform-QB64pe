@@ -92,12 +92,15 @@ FUNCTION GroupCommonFactory__new_0&&
 END FUNCTION
 FUNCTION GroupCommonFactory__s_getInstance_0&&
     jdis = GroupCommonFactory__clinit
-        IF (GroupCommonFactory__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+        IF ((GroupCommonFactory__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             jdis = GroupCommonFactory__sset_instance(GroupCommonFactory__new_0)
             IF (jexc <> 0) THEN
                 GroupCommonFactory__s_getInstance_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            GroupCommonFactory__s_getInstance_0 = 0
+            EXIT FUNCTION
         END IF
         GroupCommonFactory__s_getInstance_0 = GroupCommonFactory__sget_instance
         EXIT FUNCTION

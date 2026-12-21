@@ -74,14 +74,14 @@ FUNCTION CssPropertiesValidationFactory__s_getInstance_1__pO__xNodeList&& (p_nod
                     l_index = ji((l_index + 1))
                 END IF
                 jfirst_N69422 = 0
-                IF (NOT (l_index < jm_getLength_0((l_nodeList)))) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index < jm_getLength_0((l_nodeList))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_node = jm_item_1__hI((l_nodeList), (l_index))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_compareTo_1__hS(jm_getNodeName_0((l_node)), jgetf_NAME(CssPropertyData__s_getInstance_0)) = 0) THEN
+            IF ((jm_compareTo_1__hS(jm_getNodeName_0((l_node)), jgetf_NAME(CssPropertyData__s_getInstance_0)) = 0) _ANDALSO (jexc = 0)) THEN
                 l_cssPropertyValidationInterface = CssPropertyValidationFactory__s_getInstance_1__hO__xNode((l_node))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -90,6 +90,8 @@ FUNCTION CssPropertiesValidationFactory__s_getInstance_1__pO__xNodeList&& (p_nod
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN

@@ -92,33 +92,76 @@ FUNCTION PCComponentFactory__m_getInstance_2__pSS&& (this AS _INTEGER64, p_compo
     l_componentData = p_componentData
         DO
             IF (l_component <> 0) THEN
-                IF (jm_compareTo_1__hS((l_component), jm_toString_0(jgetf_ETHERNET(PCComponentFactory__uget_componentFactory((this))))) = 0) THEN
+                IF ((jm_compareTo_1__hS((l_component), jm_toString_0(jgetf_ETHERNET(PCComponentFactory__uget_componentFactory((this))))) = 0) _ANDALSO (jexc = 0)) THEN
                     PCComponentFactory__m_getInstance_2__pSS = Ethernet__new_1((l_componentData))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
                     EXIT FUNCTION
-                ELSEIF (jm_compareTo_1__hS((l_component), jm_toString_0(jgetf_BRIDGE(PCComponentFactory__uget_componentFactory((this))))) = 0) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jm_compareTo_1__hS((l_component), jm_toString_0(jgetf_BRIDGE(PCComponentFactory__uget_componentFactory((this))))) = 0) _ANDALSO (jexc = 0)) THEN
                     PCComponentFactory__m_getInstance_2__pSS = Bridge__new_1((l_componentData))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
                     EXIT FUNCTION
-                ELSEIF (jm_compareTo_1__hS((l_component), jm_toString_0(jgetf_IDE(PCComponentFactory__uget_componentFactory((this))))) = 0) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jm_compareTo_1__hS((l_component), jm_toString_0(jgetf_IDE(PCComponentFactory__uget_componentFactory((this))))) = 0) _ANDALSO (jexc = 0)) THEN
                     PCComponentFactory__m_getInstance_2__pSS = HardDriveController__new_1((l_componentData))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
                     EXIT FUNCTION
-                ELSEIF (jm_compareTo_1__hS((l_component), jm_toString_0(jgetf_MULTIMEDIA(PCComponentFactory__uget_componentFactory((this))))) = 0) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jm_compareTo_1__hS((l_component), jm_toString_0(jgetf_MULTIMEDIA(PCComponentFactory__uget_componentFactory((this))))) = 0) _ANDALSO (jexc = 0)) THEN
                     PCComponentFactory__m_getInstance_2__pSS = Media__new_1((l_componentData))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
                     EXIT FUNCTION
-                ELSEIF (jm_compareTo_1__hS((l_component), jm_toString_0(jgetf_SCSI(PCComponentFactory__uget_componentFactory((this))))) = 0) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jm_compareTo_1__hS((l_component), jm_toString_0(jgetf_SCSI(PCComponentFactory__uget_componentFactory((this))))) = 0) _ANDALSO (jexc = 0)) THEN
                     PCComponentFactory__m_getInstance_2__pSS = HardDriveController__new_1((l_componentData))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
                     EXIT FUNCTION
-                ELSEIF (jm_compareTo_1__hS((l_component), jm_toString_0(jgetf_USB(PCComponentFactory__uget_componentFactory((this))))) = 0) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jm_compareTo_1__hS((l_component), jm_toString_0(jgetf_USB(PCComponentFactory__uget_componentFactory((this))))) = 0) _ANDALSO (jexc = 0)) THEN
                     PCComponentFactory__m_getInstance_2__pSS = Usb__new_1((l_componentData))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
                     EXIT FUNCTION
-                ELSEIF (jm_compareTo_1__hS((l_component), jm_toString_0(jgetf_VGA(PCComponentFactory__uget_componentFactory((this))))) = 0) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jm_compareTo_1__hS((l_component), jm_toString_0(jgetf_VGA(PCComponentFactory__uget_componentFactory((this))))) = 0) _ANDALSO (jexc = 0)) THEN
                     PCComponentFactory__m_getInstance_2__pSS = Video__new_1((l_componentData))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
                     EXIT FUNCTION
-                ELSEIF (jm_compareTo_1__hS((l_component), jm_toString_0(jgetf_PCI(PCComponentFactory__uget_componentFactory((this))))) = 0) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jm_compareTo_1__hS((l_component), jm_toString_0(jgetf_PCI(PCComponentFactory__uget_componentFactory((this))))) = 0) _ANDALSO (jexc = 0)) THEN
                     PCComponentFactory__m_getInstance_2__pSS = PCI__new_1((l_componentData))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
                     EXIT FUNCTION
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
             END IF
             PCComponentFactory__m_getInstance_2__pSS = Unknown__new_1((l_componentData))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -130,12 +173,15 @@ FUNCTION PCComponentFactory__m_getInstance_2__pSS&& (this AS _INTEGER64, p_compo
                 PCComponentFactory__m_getInstance_2__pSS = 0
                 EXIT FUNCTION
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(PCComponentFactory__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_GET_INSTANCE((l_commonStrings)), (l_e))
                 IF (jexc <> 0) THEN
                     PCComponentFactory__m_getInstance_2__pSS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                PCComponentFactory__m_getInstance_2__pSS = 0
+                EXIT FUNCTION
             END IF
             PCComponentFactory__m_getInstance_2__pSS = Unknown__new_1(jgetf_EXCEPTION((l_commonStrings)))
             EXIT FUNCTION
@@ -150,29 +196,53 @@ END FUNCTION
 FUNCTION PCComponentFactory__m_getComponentType_1__pS&& (this AS _INTEGER64, p_component AS _INTEGER64)
     DIM l_component AS _INTEGER64
     l_component = p_component
-        IF (jm_indexOf_1__hS((l_component), jm_toString_0(jgetf_ETHERNET(PCComponentFactory__uget_componentFactory((this))))) >= 0) THEN
+        IF ((jm_indexOf_1__hS((l_component), jm_toString_0(jgetf_ETHERNET(PCComponentFactory__uget_componentFactory((this))))) >= 0) _ANDALSO (jexc = 0)) THEN
             PCComponentFactory__m_getComponentType_1__pS = jm_toString_0(jgetf_ETHERNET(PCComponentFactory__uget_componentFactory((this))))
             EXIT FUNCTION
-        ELSEIF (jm_indexOf_1__hS((l_component), jm_toString_0(jgetf_BRIDGE(PCComponentFactory__uget_componentFactory((this))))) >= 0) THEN
+        ELSEIF (jexc <> 0) THEN
+            PCComponentFactory__m_getComponentType_1__pS = 0
+            EXIT FUNCTION
+        ELSEIF ((jm_indexOf_1__hS((l_component), jm_toString_0(jgetf_BRIDGE(PCComponentFactory__uget_componentFactory((this))))) >= 0) _ANDALSO (jexc = 0)) THEN
             PCComponentFactory__m_getComponentType_1__pS = jm_toString_0(jgetf_BRIDGE(PCComponentFactory__uget_componentFactory((this))))
             EXIT FUNCTION
-        ELSEIF (jm_indexOf_1__hS((l_component), jm_toString_0(jgetf_IDE(PCComponentFactory__uget_componentFactory((this))))) >= 0) THEN
+        ELSEIF (jexc <> 0) THEN
+            PCComponentFactory__m_getComponentType_1__pS = 0
+            EXIT FUNCTION
+        ELSEIF ((jm_indexOf_1__hS((l_component), jm_toString_0(jgetf_IDE(PCComponentFactory__uget_componentFactory((this))))) >= 0) _ANDALSO (jexc = 0)) THEN
             PCComponentFactory__m_getComponentType_1__pS = jm_toString_0(jgetf_IDE(PCComponentFactory__uget_componentFactory((this))))
             EXIT FUNCTION
-        ELSEIF (jm_indexOf_1__hS((l_component), jm_toString_0(jgetf_MULTIMEDIA(PCComponentFactory__uget_componentFactory((this))))) >= 0) THEN
+        ELSEIF (jexc <> 0) THEN
+            PCComponentFactory__m_getComponentType_1__pS = 0
+            EXIT FUNCTION
+        ELSEIF ((jm_indexOf_1__hS((l_component), jm_toString_0(jgetf_MULTIMEDIA(PCComponentFactory__uget_componentFactory((this))))) >= 0) _ANDALSO (jexc = 0)) THEN
             PCComponentFactory__m_getComponentType_1__pS = jm_toString_0(jgetf_MULTIMEDIA(PCComponentFactory__uget_componentFactory((this))))
             EXIT FUNCTION
-        ELSEIF (jm_indexOf_1__hS((l_component), jm_toString_0(jgetf_SCSI(PCComponentFactory__uget_componentFactory((this))))) >= 0) THEN
+        ELSEIF (jexc <> 0) THEN
+            PCComponentFactory__m_getComponentType_1__pS = 0
+            EXIT FUNCTION
+        ELSEIF ((jm_indexOf_1__hS((l_component), jm_toString_0(jgetf_SCSI(PCComponentFactory__uget_componentFactory((this))))) >= 0) _ANDALSO (jexc = 0)) THEN
             PCComponentFactory__m_getComponentType_1__pS = jm_toString_0(jgetf_SCSI(PCComponentFactory__uget_componentFactory((this))))
             EXIT FUNCTION
-        ELSEIF (jm_indexOf_1__hS((l_component), jm_toString_0(jgetf_USB(PCComponentFactory__uget_componentFactory((this))))) >= 0) THEN
+        ELSEIF (jexc <> 0) THEN
+            PCComponentFactory__m_getComponentType_1__pS = 0
+            EXIT FUNCTION
+        ELSEIF ((jm_indexOf_1__hS((l_component), jm_toString_0(jgetf_USB(PCComponentFactory__uget_componentFactory((this))))) >= 0) _ANDALSO (jexc = 0)) THEN
             PCComponentFactory__m_getComponentType_1__pS = jm_toString_0(jgetf_USB(PCComponentFactory__uget_componentFactory((this))))
             EXIT FUNCTION
-        ELSEIF (jm_indexOf_1__hS((l_component), jm_toString_0(jgetf_VGA(PCComponentFactory__uget_componentFactory((this))))) >= 0) THEN
+        ELSEIF (jexc <> 0) THEN
+            PCComponentFactory__m_getComponentType_1__pS = 0
+            EXIT FUNCTION
+        ELSEIF ((jm_indexOf_1__hS((l_component), jm_toString_0(jgetf_VGA(PCComponentFactory__uget_componentFactory((this))))) >= 0) _ANDALSO (jexc = 0)) THEN
             PCComponentFactory__m_getComponentType_1__pS = jm_toString_0(jgetf_VGA(PCComponentFactory__uget_componentFactory((this))))
             EXIT FUNCTION
-        ELSEIF (jm_compareTo_1__hS((l_component), jm_toString_0(jgetf_PCI(PCComponentFactory__uget_componentFactory((this))))) = 0) THEN
+        ELSEIF (jexc <> 0) THEN
+            PCComponentFactory__m_getComponentType_1__pS = 0
+            EXIT FUNCTION
+        ELSEIF ((jm_compareTo_1__hS((l_component), jm_toString_0(jgetf_PCI(PCComponentFactory__uget_componentFactory((this))))) = 0) _ANDALSO (jexc = 0)) THEN
             PCComponentFactory__m_getComponentType_1__pS = jm_toString_0(jgetf_PCI(PCComponentFactory__uget_componentFactory((this))))
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            PCComponentFactory__m_getComponentType_1__pS = 0
             EXIT FUNCTION
         END IF
         PCComponentFactory__m_getComponentType_1__pS = jm_toString_0(jgetf_UNKNOWN(PCComponentFactory__uget_componentFactory((this))))

@@ -61,8 +61,14 @@ FUNCTION CustomGameMenuUtil__s_add_1__pO&& (p_canvas AS _INTEGER64)
             CustomGameMenuUtil__s_add_1__pO = 0
             EXIT FUNCTION
         END IF
-        IF (AppletUtil__s_isAppletLoader_1__hO__xMyCanvas((l_canvas)) <> 0) THEN
-        ELSEIF (J2MEUtil__s_isHTML_0 <> 0) THEN
+        IF ((AppletUtil__s_isAppletLoader_1__hO__xMyCanvas((l_canvas)) <> 0) _ANDALSO (jexc = 0)) THEN
+        ELSEIF (jexc <> 0) THEN
+            CustomGameMenuUtil__s_add_1__pO = 0
+            EXIT FUNCTION
+        ELSEIF ((J2MEUtil__s_isHTML_0 <> 0) _ANDALSO (jexc = 0)) THEN
+        ELSEIF (jexc <> 0) THEN
+            CustomGameMenuUtil__s_add_1__pO = 0
+            EXIT FUNCTION
         ELSE
             jdis = jm_addCommand_1__hU((l_canvas), jgetf_EXIT_COMMAND((l_gameCommandsFactory)))
             IF (jexc <> 0) THEN

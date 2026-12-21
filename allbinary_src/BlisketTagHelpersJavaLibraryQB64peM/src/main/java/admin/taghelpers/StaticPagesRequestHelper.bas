@@ -108,11 +108,13 @@ FUNCTION StaticPagesRequestHelper__m_email_0&& (this AS _INTEGER64)
     DIM l_storeAdminUserEmailEventHandler AS _INTEGER64
     DIM l_e AS _INTEGER64
         DO
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(StaticPagesRequestHelper__uget_logUtil((this)), jr_str("Generated Static Pages Notification Email"), (this), jr_str("email"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_storeFrontInterface = StoreFrontFactory__s_getInstance_1__hS(StaticPagesRequestHelper__uget_storeName((this)))
             IF (jexc <> 0) THEN
@@ -157,12 +159,15 @@ FUNCTION StaticPagesRequestHelper__m_email_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(StaticPagesRequestHelper__uget_logUtil((this)), jgetf_FAILURE(StaticPagesRequestHelper__uget_commonStrings((this))), (this), jr_str("email"), (l_e))
                 IF (jexc <> 0) THEN
                     StaticPagesRequestHelper__m_email_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                StaticPagesRequestHelper__m_email_0 = 0
+                EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
@@ -195,11 +200,13 @@ FUNCTION StaticPagesRequestHelper__m_generateStaticPages_0&& (this AS _INTEGER64
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(StaticPagesRequestHelper__uget_logUtil((this)), (l_success), (this), jr_str("generateStaticPages()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             StaticPagesRequestHelper__m_generateStaticPages_0 = l_success
             EXIT FUNCTION
@@ -209,12 +216,15 @@ FUNCTION StaticPagesRequestHelper__m_generateStaticPages_0&& (this AS _INTEGER64
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to generate staticpages table")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-                jdis = jm_put_4__hUOSU(StaticPagesRequestHelper__uget_logUtil((this)), jgetf_EXCEPTION(StaticPagesRequestHelper__uget_commonStrings((this))), (this), jr_str("generateStaticPages()"), (l_e))
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_put_4__hSOSU(StaticPagesRequestHelper__uget_logUtil((this)), jgetf_EXCEPTION(StaticPagesRequestHelper__uget_commonStrings((this))), (this), jr_str("generateStaticPages()"), (l_e))
                 IF (jexc <> 0) THEN
                     StaticPagesRequestHelper__m_generateStaticPages_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                StaticPagesRequestHelper__m_generateStaticPages_0 = 0
+                EXIT FUNCTION
             END IF
             StaticPagesRequestHelper__m_generateStaticPages_0 = l_error
             EXIT FUNCTION
@@ -251,11 +261,13 @@ FUNCTION StaticPagesRequestHelper__m_makePublic_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             l_success = jr_str("Made Public")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(StaticPagesRequestHelper__uget_logUtil((this)), (l_success), (this), jr_str("makePublic()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             StaticPagesRequestHelper__m_makePublic_0 = l_success
             EXIT FUNCTION
@@ -265,12 +277,15 @@ FUNCTION StaticPagesRequestHelper__m_makePublic_0&& (this AS _INTEGER64)
             l_e = jexc
             jexc = 0
             l_error = jr_str("Failed to makePublic")
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-                jdis = jm_put_4__hUOSU(StaticPagesRequestHelper__uget_logUtil((this)), jgetf_EXCEPTION(StaticPagesRequestHelper__uget_commonStrings((this))), (this), jr_str("makePublic()"), (l_e))
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_put_4__hSOSU(StaticPagesRequestHelper__uget_logUtil((this)), jgetf_EXCEPTION(StaticPagesRequestHelper__uget_commonStrings((this))), (this), jr_str("makePublic()"), (l_e))
                 IF (jexc <> 0) THEN
                     StaticPagesRequestHelper__m_makePublic_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                StaticPagesRequestHelper__m_makePublic_0 = 0
+                EXIT FUNCTION
             END IF
             StaticPagesRequestHelper__m_makePublic_0 = l_error
             EXIT FUNCTION

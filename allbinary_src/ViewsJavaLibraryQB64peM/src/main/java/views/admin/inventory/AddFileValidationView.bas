@@ -108,8 +108,8 @@ FUNCTION AddFileValidationView__m_isValid_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF ((jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_command)) <> 0) _ORELSE (((jm_compareTo_1__hS((l_command), AddFileValidationView__sget_ADDPRODUCT) <> 0) _ANDALSO (jm_compareTo_1__hS((l_command), AddFileValidationView__uget_NEXTSTEP((this))) <> 0)))) THEN
-                IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF (((jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_command)) <> 0) _ORELSE (((jm_compareTo_1__hS((l_command), AddFileValidationView__sget_ADDPRODUCT) <> 0) _ANDALSO (jm_compareTo_1__hS((l_command), AddFileValidationView__uget_NEXTSTEP((this))) <> 0)))) _ANDALSO (jexc = 0)) THEN
+                IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                     l_stringBuffer = StringMaker__new_0
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -142,23 +142,31 @@ FUNCTION AddFileValidationView__m_isValid_0&& (this AS _INTEGER64)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 AddFileValidationView__m_isValid_0 = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_basicItemValidation = BasicItemValidation__new_1(AddFileValidationView__uget_itemInterface((this)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_isValid_0((l_basicItemValidation)) = 0) THEN
-                IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-                    jdis = jm_putF_3__hUOS(AddFileValidationView__uget_logUtil((this)), jm_validationInfo_0((l_basicItemValidation)), (this), jgetf_IS_VALID(AddFileValidationView__uget_commonStrings((this))))
+            IF ((jm_isValid_0((l_basicItemValidation)) = 0) _ANDALSO (jexc = 0)) THEN
+                IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
+                    jdis = jm_putF_3__hSOS(AddFileValidationView__uget_logUtil((this)), jm_validationInfo_0((l_basicItemValidation)), (this), jgetf_IS_VALID(AddFileValidationView__uget_commonStrings((this))))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 AddFileValidationView__m_isValid_0 = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_storeFrontInterface = StoreFrontFactory__s_getInstance_1__hS(jm_getStoreName_0(jm_getWeblisketSession_0((this))))
             IF (jexc <> 0) THEN
@@ -176,31 +184,39 @@ FUNCTION AddFileValidationView__m_isValid_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jnot(jm_isDirectory_0((l_categoryFile))) <> 0) THEN
-                IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jnot(jm_isDirectory_0((l_categoryFile))) <> 0) _ANDALSO (jexc = 0)) THEN
+                IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_putF_3__hSOS(AddFileValidationView__uget_logUtil((this)), jr_concat(jr_str("Category Does Not Exist: "), (l_fullCategory)), (this), jgetf_IS_VALID(AddFileValidationView__uget_commonStrings((this))))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 AddFileValidationView__m_isValid_0 = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (jm_getItem_1__hS(jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0), jm_getId_0(AddFileValidationView__uget_itemInterface((this)))) <> 0) THEN
-                IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_getItem_1__hS(jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0), jm_getId_0(AddFileValidationView__uget_itemInterface((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
+                IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_putF_3__hSOS(AddFileValidationView__uget_logUtil((this)), jr_str("Item Already Exists"), (this), jgetf_IS_VALID(AddFileValidationView__uget_commonStrings((this))))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 AddFileValidationView__m_isValid_0 = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_imageFileItemObject = jm_get_1__hS(jm_getRequestHashMap_0((this)), jgetf_IMAGE(AddFileValidationView__uget_basicItemData((this))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_isValid_1__hO__xAny(HttpFileUploadUtil__s_getInstance_0, (l_imageFileItemObject)) <> 0) THEN
+            IF ((jm_isValid_1__hO__xAny(HttpFileUploadUtil__s_getInstance_0, (l_imageFileItemObject)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_fileItem = l_imageFileItemObject
                 l_fileName = jm_getName_0((l_fileItem))
                 IF (jexc <> 0) THEN
@@ -214,10 +230,14 @@ FUNCTION AddFileValidationView__m_isValid_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_isValid_2__hSL((this), (l_fileName), (l_size)) = 0) THEN
+                IF ((jm_isValid_2__hSL((this), (l_fileName), (l_size)) = 0) _ANDALSO (jexc = 0)) THEN
                     AddFileValidationView__m_isValid_0 = 0
                     EXIT FUNCTION
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             AddFileValidationView__m_isValid_0 = 1
             EXIT FUNCTION
@@ -226,12 +246,15 @@ FUNCTION AddFileValidationView__m_isValid_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(AddFileValidationView__uget_logUtil((this)), jr_str("Exception in validation"), (this), jgetf_IS_VALID(AddFileValidationView__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     AddFileValidationView__m_isValid_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                AddFileValidationView__m_isValid_0 = 0
+                EXIT FUNCTION
             END IF
             AddFileValidationView__m_isValid_0 = 0
             EXIT FUNCTION
@@ -279,16 +302,21 @@ FUNCTION AddFileValidationView__m_validationInfo_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF ((jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_command)) <> 0) _ORELSE (((jm_compareTo_1__hS((l_command), AddFileValidationView__sget_ADDPRODUCT) <> 0) _ANDALSO (jm_compareTo_1__hS((l_command), AddFileValidationView__uget_NEXTSTEP((this))) <> 0)))) THEN
+            IF (((jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_command)) <> 0) _ORELSE (((jm_compareTo_1__hS((l_command), AddFileValidationView__sget_ADDPRODUCT) <> 0) _ANDALSO (jm_compareTo_1__hS((l_command), AddFileValidationView__uget_NEXTSTEP((this))) <> 0)))) _ANDALSO (jexc = 0)) THEN
                 AddFileValidationView__m_validationInfo_0 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_basicItemValidation = BasicItemValidation__new_1(AddFileValidationView__uget_itemInterface((this)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_isValid_0((l_basicItemValidation)) = 0) THEN
-                jdis = jm_append_1__hU((l_stringBuffer), jm_validationInfo_0((l_basicItemValidation)))
+            IF ((jm_isValid_0((l_basicItemValidation)) = 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jm_append_1__hS((l_stringBuffer), jm_validationInfo_0((l_basicItemValidation)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -296,6 +324,8 @@ FUNCTION AddFileValidationView__m_validationInfo_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_storeFrontInterface = StoreFrontFactory__s_getInstance_1__hS(jm_getStoreName_0(jm_getWeblisketSession_0((this))))
             IF (jexc <> 0) THEN
@@ -305,17 +335,19 @@ FUNCTION AddFileValidationView__m_validationInfo_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(AddFileValidationView__uget_logUtil((this)), jr_concat(jr_str("Category: "), (l_fullCategory)), (this), jr_str("validationInfo()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_categoryFile = AbFile__s_createAbFile_1__hS((l_fullCategory))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jnot(jm_isDirectory_0((l_categoryFile))) <> 0) THEN
+            IF ((jnot(jm_isDirectory_0((l_categoryFile))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_str("Category "))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -328,24 +360,30 @@ FUNCTION AddFileValidationView__m_validationInfo_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             DO
-                IF (jm_getItem_1__hS(jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0), jm_getId_0(AddFileValidationView__uget_itemInterface((this)))) <> 0) THEN
+                IF ((jm_getItem_1__hS(jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0), jm_getId_0(AddFileValidationView__uget_itemInterface((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_append_1__hS((l_stringBuffer), jr_str("Id is already in use. Refresh the page for a valid id.<br/>"))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 EXIT DO
             LOOP
             IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_MoneyException)))) THEN
                 l_e = jexc
                 jexc = 0
-                IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_putF_3__hSOS(AddFileValidationView__uget_logUtil((this)), jr_str("Existing Item With MoneyException"), (this), jr_str("validationInfo()"))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
             END IF
             IF (jexc <> 0) THEN
@@ -355,7 +393,7 @@ FUNCTION AddFileValidationView__m_validationInfo_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_isValid_1__hO__xAny(HttpFileUploadUtil__s_getInstance_0, (l_anyType)) <> 0) THEN
+            IF ((jm_isValid_1__hO__xAny(HttpFileUploadUtil__s_getInstance_0, (l_anyType)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_fileItem = l_anyType
                 l_fileName = jm_getName_0((l_fileItem))
                 IF (jexc <> 0) THEN
@@ -373,20 +411,28 @@ FUNCTION AddFileValidationView__m_validationInfo_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             AddFileValidationView__m_validationInfo_0 = jm_toString_0((l_stringBuffer))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(AddFileValidationView__uget_logUtil((this)), jr_str("Failed to generate validation error info"), (this), jr_str("validationInfo()"), (l_e))
                 IF (jexc <> 0) THEN
                     AddFileValidationView__m_validationInfo_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                AddFileValidationView__m_validationInfo_0 = 0
+                EXIT FUNCTION
             END IF
             AddFileValidationView__m_validationInfo_0 = jr_str("Error Getting Validation Info")
             EXIT FUNCTION
@@ -413,9 +459,12 @@ FUNCTION AddFileValidationView__m_isValid_2__pSL&& (this AS _INTEGER64, p_fileNa
             AddFileValidationView__m_isValid_2__pSL = 0
             EXIT FUNCTION
         END IF
-        IF (l_size > jgetf_MINIMAGEFILESIZE((l_fileData))) THEN
-            IF (l_size < jgetf_MAXIMAGEFILESIZE((l_fileData))) THEN
-                IF (jnot(jm_isValidRequired_3__hSII(StringValidationUtil__s_getInstance_0, (l_fileName), jgetf_MINLEN((l_fileData)), jgetf_MAXLEN((l_fileData)))) <> 0) THEN
+        IF ((l_size > jgetf_MINIMAGEFILESIZE((l_fileData))) _ANDALSO (jexc = 0)) THEN
+            IF ((l_size < jgetf_MAXIMAGEFILESIZE((l_fileData))) _ANDALSO (jexc = 0)) THEN
+                IF ((jnot(jm_isValidRequired_3__hSII(StringValidationUtil__s_getInstance_0, (l_fileName), jgetf_MINLEN((l_fileData)), jgetf_MAXLEN((l_fileData)))) <> 0) _ANDALSO (jexc = 0)) THEN
+                    AddFileValidationView__m_isValid_2__pSL = 0
+                    EXIT FUNCTION
+                ELSEIF (jexc <> 0) THEN
                     AddFileValidationView__m_isValid_2__pSL = 0
                     EXIT FUNCTION
                 ELSE
@@ -434,13 +483,19 @@ FUNCTION AddFileValidationView__m_isValid_2__pSL&& (this AS _INTEGER64, p_fileNa
                         AddFileValidationView__m_isValid_2__pSL = 0
                         EXIT FUNCTION
                     END IF
-                    IF ((jnot(jm_isWriterSupported_1__hS((l_uploadMedia), (l_extension))) <> 0) _ANDALSO (jnot(jm_isReaderSupported_1__hS((l_uploadMedia), (l_extension))) <> 0)) THEN
+                    IF (((jnot(jm_isWriterSupported_1__hS((l_uploadMedia), (l_extension))) <> 0) _ANDALSO (jnot(jm_isReaderSupported_1__hS((l_uploadMedia), (l_extension))) <> 0)) _ANDALSO (jexc = 0)) THEN
+                        AddFileValidationView__m_isValid_2__pSL = 0
+                        EXIT FUNCTION
+                    ELSEIF (jexc <> 0) THEN
                         AddFileValidationView__m_isValid_2__pSL = 0
                         EXIT FUNCTION
                     END IF
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                AddFileValidationView__m_isValid_2__pSL = 0
+                EXIT FUNCTION
             ELSE
-                IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                     l_stringBuffer = StringMaker__new_0
                     IF (jexc <> 0) THEN
                         AddFileValidationView__m_isValid_2__pSL = 0
@@ -471,6 +526,9 @@ FUNCTION AddFileValidationView__m_isValid_2__pSL&& (this AS _INTEGER64, p_fileNa
                         AddFileValidationView__m_isValid_2__pSL = 0
                         EXIT FUNCTION
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    AddFileValidationView__m_isValid_2__pSL = 0
+                    EXIT FUNCTION
                 END IF
                 AddFileValidationView__m_isValid_2__pSL = 0
                 EXIT FUNCTION
@@ -480,8 +538,11 @@ FUNCTION AddFileValidationView__m_isValid_2__pSL&& (this AS _INTEGER64, p_fileNa
                 AddFileValidationView__m_isValid_2__pSL = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            AddFileValidationView__m_isValid_2__pSL = 0
+            EXIT FUNCTION
         ELSE
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_stringBuffer = StringMaker__new_0
                 IF (jexc <> 0) THEN
                     AddFileValidationView__m_isValid_2__pSL = 0
@@ -512,6 +573,9 @@ FUNCTION AddFileValidationView__m_isValid_2__pSL&& (this AS _INTEGER64, p_fileNa
                     AddFileValidationView__m_isValid_2__pSL = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                AddFileValidationView__m_isValid_2__pSL = 0
+                EXIT FUNCTION
             END IF
             AddFileValidationView__m_isValid_2__pSL = 0
             EXIT FUNCTION
@@ -539,10 +603,10 @@ FUNCTION AddFileValidationView__m_validationInfo_4__pOSSL__xStringMaker_String_S
             AddFileValidationView__m_validationInfo_4__pOSSL__xStringMaker_String_String_long = 0
             EXIT FUNCTION
         END IF
-        IF (l_size > jgetf_MINIMAGEFILESIZE((l_fileData))) THEN
-            IF (jm_compareTo_1__hS((l_fileItemFieldName), jgetf_IMAGE(AddFileValidationView__uget_basicItemData((this)))) = 0) THEN
-                IF (l_size < jgetf_MAXIMAGEFILESIZE((l_fileData))) THEN
-                    IF (jnot(jm_isValidRequired_3__hSII(StringValidationUtil__s_getInstance_0, (l_fileName), jgetf_MINLEN((l_fileData)), jgetf_MAXLEN((l_fileData)))) <> 0) THEN
+        IF ((l_size > jgetf_MINIMAGEFILESIZE((l_fileData))) _ANDALSO (jexc = 0)) THEN
+            IF ((jm_compareTo_1__hS((l_fileItemFieldName), jgetf_IMAGE(AddFileValidationView__uget_basicItemData((this)))) = 0) _ANDALSO (jexc = 0)) THEN
+                IF ((l_size < jgetf_MAXIMAGEFILESIZE((l_fileData))) _ANDALSO (jexc = 0)) THEN
+                    IF ((jnot(jm_isValidRequired_3__hSII(StringValidationUtil__s_getInstance_0, (l_fileName), jgetf_MINLEN((l_fileData)), jgetf_MAXLEN((l_fileData)))) <> 0) _ANDALSO (jexc = 0)) THEN
                         jdis = jm_append_1__hS((l_stringBuffer), jr_str("FileName must be >"))
                         IF (jexc <> 0) THEN
                             AddFileValidationView__m_validationInfo_4__pOSSL__xStringMaker_String_String_long = 0
@@ -568,6 +632,9 @@ FUNCTION AddFileValidationView__m_validationInfo_4__pOSSL__xStringMaker_String_S
                             AddFileValidationView__m_validationInfo_4__pOSSL__xStringMaker_String_String_long = 0
                             EXIT FUNCTION
                         END IF
+                    ELSEIF (jexc <> 0) THEN
+                        AddFileValidationView__m_validationInfo_4__pOSSL__xStringMaker_String_String_long = 0
+                        EXIT FUNCTION
                     ELSE
                         l_pathData = AbPathData__s_getInstance_0
                         IF (jexc <> 0) THEN
@@ -584,7 +651,7 @@ FUNCTION AddFileValidationView__m_validationInfo_4__pOSSL__xStringMaker_String_S
                             AddFileValidationView__m_validationInfo_4__pOSSL__xStringMaker_String_String_long = 0
                             EXIT FUNCTION
                         END IF
-                        IF ((jnot(jm_isWriterSupported_1__hS((l_uploadMedia), (l_extension))) <> 0) _ANDALSO (jnot(jm_isReaderSupported_1__hS((l_uploadMedia), (l_extension))) <> 0)) THEN
+                        IF (((jnot(jm_isWriterSupported_1__hS((l_uploadMedia), (l_extension))) <> 0) _ANDALSO (jnot(jm_isReaderSupported_1__hS((l_uploadMedia), (l_extension))) <> 0)) _ANDALSO (jexc = 0)) THEN
                             jdis = jm_append_1__hS((l_stringBuffer), jr_str("Image type: "))
                             IF (jexc <> 0) THEN
                                 AddFileValidationView__m_validationInfo_4__pOSSL__xStringMaker_String_String_long = 0
@@ -600,8 +667,14 @@ FUNCTION AddFileValidationView__m_validationInfo_4__pOSSL__xStringMaker_String_S
                                 AddFileValidationView__m_validationInfo_4__pOSSL__xStringMaker_String_String_long = 0
                                 EXIT FUNCTION
                             END IF
+                        ELSEIF (jexc <> 0) THEN
+                            AddFileValidationView__m_validationInfo_4__pOSSL__xStringMaker_String_String_long = 0
+                            EXIT FUNCTION
                         END IF
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    AddFileValidationView__m_validationInfo_4__pOSSL__xStringMaker_String_String_long = 0
+                    EXIT FUNCTION
                 ELSE
                     jdis = jm_append_1__hS((l_stringBuffer), jr_str("Image File Is To Large. "))
                     IF (jexc <> 0) THEN
@@ -629,7 +702,13 @@ FUNCTION AddFileValidationView__m_validationInfo_4__pOSSL__xStringMaker_String_S
                         EXIT FUNCTION
                     END IF
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                AddFileValidationView__m_validationInfo_4__pOSSL__xStringMaker_String_String_long = 0
+                EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            AddFileValidationView__m_validationInfo_4__pOSSL__xStringMaker_String_String_long = 0
+            EXIT FUNCTION
         ELSE
             jdis = jm_append_1__hS((l_stringBuffer), jr_str("Image File Is To Small. "))
             IF (jexc <> 0) THEN

@@ -92,7 +92,7 @@ FUNCTION PickupLayerCircularStaticPool__m_getInstanceXYZ_4__pOIII__xPickedUpLaye
             PickupLayerCircularStaticPool__m_getInstanceXYZ_4__pOIII__xPickedUpLayerInterfaceFactoryInterface_int_int_int = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_init_2__hOU((l_pickupLayer), (l_pickedUpLayerInterfaceFactoryInterface), jm_getAnimationInterface_0((l_pickedUpLayerInterfaceFactoryInterface)))
+        jdis = jm_init_2__hOU__xPickedUpLayerInterfaceFactoryInterface_Animation((l_pickupLayer), (l_pickedUpLayerInterfaceFactoryInterface), jm_getAnimationInterface_0((l_pickedUpLayerInterfaceFactoryInterface)))
         IF (jexc <> 0) THEN
             PickupLayerCircularStaticPool__m_getInstanceXYZ_4__pOIII__xPickedUpLayerInterfaceFactoryInterface_int_int_int = 0
             EXIT FUNCTION

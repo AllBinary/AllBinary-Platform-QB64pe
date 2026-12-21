@@ -120,7 +120,7 @@ FUNCTION BasicCryptUtil__m_getDecryptedInputStream_2__pOO__xInputStream_CryptInt
             BasicCryptUtil__m_getDecryptedInputStream_2__pOO__xInputStream_CryptInterface = 0
             EXIT FUNCTION
         END IF
-        l_decrypted = jm_decrypt_1__hU((l_cryptInterface), jm_toByteArray_0((l_buffer)))
+        l_decrypted = jm_decrypt_1__hU__xbyteA((l_cryptInterface), jm_toByteArray_0((l_buffer)))
         IF (jexc <> 0) THEN
             BasicCryptUtil__m_getDecryptedInputStream_2__pOO__xInputStream_CryptInterface = 0
             EXIT FUNCTION

@@ -90,8 +90,11 @@ FUNCTION MotionEventFactory__m_getInstance_0&& (this AS _INTEGER64)
             MotionEventFactory__m_getInstance_0 = 0
             EXIT FUNCTION
         END IF
-        IF (l_input = jgetf_NO_INPUT((l_inputFactory))) THEN
+        IF ((l_input = jgetf_NO_INPUT((l_inputFactory))) _ANDALSO (jexc = 0)) THEN
             MotionEventFactory__m_getInstance_0 = MotionGestureEvent__new_3(MotionEventFactory__uget_source((this)), MotionEventFactory__uget_id((this)), jgetf_NO_MOTION(TouchMotionGestureFactory__s_getInstance_0))
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            MotionEventFactory__m_getInstance_0 = 0
             EXIT FUNCTION
         ELSE
             MotionEventFactory__m_getInstance_0 = MotionGestureEvent__new_3(MotionEventFactory__uget_source((this)), MotionEventFactory__uget_id((this)), (l_input))

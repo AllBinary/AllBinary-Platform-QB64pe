@@ -99,12 +99,15 @@ END FUNCTION
 FUNCTION HighScoresHelper2__m_selectHighScores_0&& (this AS _INTEGER64)
     DIM l_highScores AS _INTEGER64
     DIM l_index AS _INTEGER64
-        IF (jr_alen(HighScoresHelper2__uget_highScoresArrayP((this))) = 0) THEN
-            jdis = jm_setSelectedHighScores_1__hU((this), NullHighScoresSingletonFactory__s_getInstance_0)
+        IF ((jr_alen(HighScoresHelper2__uget_highScoresArrayP((this))) = 0) _ANDALSO (jexc = 0)) THEN
+            jdis = jm_setSelectedHighScores_1__hU__xHighScores((this), NullHighScoresSingletonFactory__s_getInstance_0)
             IF (jexc <> 0) THEN
                 HighScoresHelper2__m_selectHighScores_0 = 0
                 EXIT FUNCTION
             END IF
+            HighScoresHelper2__m_selectHighScores_0 = 0
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
             HighScoresHelper2__m_selectHighScores_0 = 0
             EXIT FUNCTION
         END IF
@@ -119,7 +122,7 @@ FUNCTION HighScoresHelper2__m_selectHighScores_0&& (this AS _INTEGER64)
             EXIT FUNCTION
         END IF
         l_index = 0
-        DO WHILE ((jm_getTotal_0((l_highScores)) < 1) _ANDALSO (l_index < jr_alen(HighScoresHelper2__uget_highScoresArrayP((this)))))
+        DO WHILE (((jm_getTotal_0((l_highScores)) < 1) _ANDALSO (l_index < jr_alen(HighScoresHelper2__uget_highScoresArrayP((this))))) _ANDALSO (jexc = 0))
             l_highScores = jr_aget(HighScoresHelper2__uget_highScoresArrayP((this)), jm_next_0(HighScoresHelper2__uget_circularIndexUtil((this))))
             IF (jexc <> 0) THEN
                 EXIT DO

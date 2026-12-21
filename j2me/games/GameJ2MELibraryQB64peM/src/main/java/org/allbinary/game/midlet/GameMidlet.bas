@@ -181,7 +181,7 @@ FUNCTION GameMidlet__init_1&& (this AS _INTEGER64, p_clientInformationFactory AS
             GameMidlet__init_1 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addListenerInterface_1__hU(GameFeatureEventHandler__s_getInstance_0, ChangedGameFeatureListener__s_getInstance_0)
+        jdis = jm_addListenerInterface_1__hU__xChangedGameFeatureListener(GameFeatureEventHandler__s_getInstance_0, ChangedGameFeatureListener__s_getInstance_0)
         IF (jexc <> 0) THEN
             GameMidlet__init_1 = 0
             EXIT FUNCTION
@@ -409,7 +409,7 @@ FUNCTION GameMidlet__m_destroyApp_1__pZ&& (this AS _INTEGER64, p_unconditional A
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jnot(jm_isDestroyed_0((this))) <> 0) THEN
+            IF ((jnot(jm_isDestroyed_0((this))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_stopGameCanvasRunnableInterface_0((this))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -422,6 +422,8 @@ FUNCTION GameMidlet__m_destroyApp_1__pZ&& (this AS _INTEGER64, p_unconditional A
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 jdis = jm_putF_3__hSOS(GameMidlet__uget_logUtil((this)), jr_str("Midlet Managment Error: Midlet Should Only Be Destroyed Once"), (this), (l_METHOD_NAME))
                 IF (jexc <> 0) THEN
@@ -493,11 +495,13 @@ FUNCTION GameMidlet__m_startApp_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (l_gameCanvasRunnableInterface = jm_getCurrentDisplayable_0((this))) THEN
+                IF ((l_gameCanvasRunnableInterface = jm_getCurrentDisplayable_0((this))) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_unPauseAppBackground_1__hZ((this), 0)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 ELSE
                     jdis = jm_putF_3__hSOS(GameMidlet__uget_logUtil((this)), jr_str("GameCanvasRunnableInterface is not current displayable"), (this), (l_START_APP))
                     IF (jexc <> 0) THEN
@@ -567,14 +571,14 @@ FUNCTION GameMidlet__m_commandAction_2__pOO__xCommand_Displayable&& (this AS _IN
         DO
             l_displayableAsString = GameMidlet__uget_NO_DISPLAYABLE((this))
             IF (l_displayable <> 0) THEN
-                l_displayableAsString = jm_toString_0((l_displayable))
+                jdis = jasg(l_displayableAsString, jm_toString_0((l_displayable)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
             END IF
             l_label = GameMidlet__uget_NO_COMMAND((this))
             IF (l_command <> 0) THEN
-                l_label = jm_getLabel_0((l_command))
+                jdis = jasg(l_label, jm_getLabel_0((l_command)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -589,18 +593,22 @@ FUNCTION GameMidlet__m_commandAction_2__pOO__xCommand_Displayable&& (this AS _IN
             END IF
             l_allbinaryGameCanvasRunnableInterface = GameMidlet__uget_allbinaryGameCanvasRunnableInterface((this))
             l_gameCanvasRunnableInterface = l_allbinaryGameCanvasRunnableInterface
-            IF (l_command = jgetf_SHOW_GAME_CANVAS((l_gameCommandsFactory))) THEN
-                IF ((jm_getCurrent_0(jm_getDisplay_0((this))) <> l_gameCanvasRunnableInterface) _ANDALSO (jm_getType_0((l_allbinaryGameCanvasRunnableInterface)) <> jm_getType_0(NullGameCanvasRunnable__sget_NULL_GAME_CANVAS_RUNNABLE))) THEN
+            IF ((l_command = jgetf_SHOW_GAME_CANVAS((l_gameCommandsFactory))) _ANDALSO (jexc = 0)) THEN
+                IF (((jm_getCurrent_0(jm_getDisplay_0((this))) <> l_gameCanvasRunnableInterface) _ANDALSO (jm_getType_0((l_allbinaryGameCanvasRunnableInterface)) <> jm_getType_0(NullGameCanvasRunnable__sget_NULL_GAME_CANVAS_RUNNABLE))) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_setDisplay_1__hO__xDisplayable((this), (l_gameCanvasRunnableInterface))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 jdis = jm_unPauseAppBackground_1__hZ((this), 0)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-            ELSEIF (l_command = jgetf_CLOSE_AND_SHOW_GAME_CANVAS((l_gameCommandsFactory))) THEN
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
+            ELSEIF ((l_command = jgetf_CLOSE_AND_SHOW_GAME_CANVAS((l_gameCommandsFactory))) _ANDALSO (jexc = 0)) THEN
                 l_menuListener = l_displayable
                 jdis = jm_close_0((l_menuListener))
                 IF (jexc <> 0) THEN
@@ -614,30 +622,40 @@ FUNCTION GameMidlet__m_commandAction_2__pOO__xCommand_Displayable&& (this AS _IN
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-            ELSEIF (l_command = jgetf_EXIT_COMMAND((l_gameCommandsFactory))) THEN
-                IF (jm_size_0(jm_getEventListenerInterfaceListP_0(GameMidletEventHandler__s_getInstance_0)) = 0) THEN
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
+            ELSEIF ((l_command = jgetf_EXIT_COMMAND((l_gameCommandsFactory))) _ANDALSO (jexc = 0)) THEN
+                IF ((jm_size_0(jm_getEventListenerInterfaceListP_0(GameMidletEventHandler__s_getInstance_0)) = 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_exitProgress_1__hZ((this), 1)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 jdis = jm_fireEvent_1__hO__xDemoGameMidletEvent(GameMidletEventHandler__s_getInstance_0, DemoGameMidletEvent__new_2((this), jgetf_NONE(DemoGameMidletStateFactory__s_getInstance_0)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-            ELSEIF (l_command = jgetf_EXIT_WITHOUT_PROGRESS_COMMAND((l_gameCommandsFactory))) THEN
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
+            ELSEIF ((l_command = jgetf_EXIT_WITHOUT_PROGRESS_COMMAND((l_gameCommandsFactory))) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_exitProgress_1__hZ((this), 0)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-            ELSEIF (((l_command = jgetf_START_COMMAND((l_gameCommandsFactory))) _ORELSE (l_command = jgetf_RESTART_COMMAND((l_gameCommandsFactory)))) _ORELSE (l_command = jgetf_CONTINUE_COMMAND((l_gameCommandsFactory)))) THEN
-                IF ((jm_getCurrentGameState_0(GameMidlet__uget_gameMidletStateFactory((this))) <> jgetf_PLAYING_GAME_STATE(GameMidlet__uget_gameStateFactory((this)))) _ORELSE (l_command = jgetf_RESTART_COMMAND((l_gameCommandsFactory)))) THEN
-                    IF (jm_isTimeTNT_0(GameMidlet__uget_gameStartTimeHelper((this))) <> 0) THEN
-                        IF ((l_command = jgetf_START_COMMAND((l_gameCommandsFactory))) _ANDALSO (jm_isDemoLoading_0((this)) <> 0)) THEN
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
+            ELSEIF ((((l_command = jgetf_START_COMMAND((l_gameCommandsFactory))) _ORELSE (l_command = jgetf_RESTART_COMMAND((l_gameCommandsFactory)))) _ORELSE (l_command = jgetf_CONTINUE_COMMAND((l_gameCommandsFactory)))) _ANDALSO (jexc = 0)) THEN
+                IF (((jm_getCurrentGameState_0(GameMidlet__uget_gameMidletStateFactory((this))) <> jgetf_PLAYING_GAME_STATE(GameMidlet__uget_gameStateFactory((this)))) _ORELSE (l_command = jgetf_RESTART_COMMAND((l_gameCommandsFactory)))) _ANDALSO (jexc = 0)) THEN
+                    IF ((jm_isTimeTNT_0(GameMidlet__uget_gameStartTimeHelper((this))) <> 0) _ANDALSO (jexc = 0)) THEN
+                        IF (((l_command = jgetf_START_COMMAND((l_gameCommandsFactory))) _ANDALSO (jm_isDemoLoading_0((this)) <> 0)) _ANDALSO (jexc = 0)) THEN
                             jdis = jm_putF_3__hSOS(GameMidlet__uget_logUtil((this)), jr_str("Trying to Start Game Before Loading Complete"), (this), jgetf_COMMAND_ACTION(GameMidlet__uget_midletStrings((this))))
                             IF (jexc <> 0) THEN
                                 EXIT DO
                             END IF
+                        ELSEIF (jexc <> 0) THEN
+                            EXIT DO
                         ELSE
                             jdis = GameMidlet__uset_startedBefore((this), 1)
                             jdis = jm_createGame_0((this))
@@ -649,19 +667,25 @@ FUNCTION GameMidlet__m_commandAction_2__pOO__xCommand_Displayable&& (this AS _IN
                                 EXIT DO
                             END IF
                         END IF
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     ELSE
                         jdis = jm_putF_3__hSOS(GameMidlet__uget_logUtil((this)), jr_str("Starting Game Too Often"), (this), jgetf_COMMAND_ACTION(GameMidlet__uget_midletStrings((this))))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 ELSE
                     jdis = jm_putF_3__hSOS(GameMidlet__uget_logUtil((this)), jr_str("Already in playing state"), (this), GameMidlet__uget_COMMAND_ACTION((this)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
                 END IF
-            ELSEIF (l_command = jgetf_BUY_COMMAND((l_gameCommandsFactory))) THEN
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
+            ELSEIF ((l_command = jgetf_BUY_COMMAND((l_gameCommandsFactory))) _ANDALSO (jexc = 0)) THEN
                 l_inApplicationPurchaseFactory = InApplicationPurchaseFactory__s_getInstance_0
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -674,19 +698,23 @@ FUNCTION GameMidlet__m_commandAction_2__pOO__xCommand_Displayable&& (this AS _IN
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF ((jm_size_0((l_list)) > 0) _ANDALSO (jnot(jm_isPurchased_1__hO__xLockableFeature((l_inApplicationPurchaseFactory), (l_lockableFeature))) <> 0)) THEN
+                IF (((jm_size_0((l_list)) > 0) _ANDALSO (jnot(jm_isPurchased_1__hO__xLockableFeature((l_inApplicationPurchaseFactory), (l_lockableFeature))) <> 0)) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_purchase_1__hO__xLockableFeature((l_inApplicationPurchaseFactory), (l_lockableFeature))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 ELSE
                     jdis = jm_fireSuccess_1__hS(TextNotificationUtil__s_getInstance_0, jr_str("Already Purchased"))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
                 END IF
-            ELSEIF (l_command = jgetf_QUIT_COMMAND((l_gameCommandsFactory))) THEN
-                IF (jm_isTimeTNT_0(GameMidlet__uget_gameStartTimeHelper((this))) <> 0) THEN
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
+            ELSEIF ((l_command = jgetf_QUIT_COMMAND((l_gameCommandsFactory))) _ANDALSO (jexc = 0)) THEN
+                IF ((jm_isTimeTNT_0(GameMidlet__uget_gameStartTimeHelper((this))) <> 0) _ANDALSO (jexc = 0)) THEN
                     IF jisa(jclass((l_displayable)), (jcid_HighScoreTextBox)) THEN
                         l_menuListener = l_displayable
                         jdis = jm_close_0((l_menuListener))
@@ -706,18 +734,26 @@ FUNCTION GameMidlet__m_commandAction_2__pOO__xCommand_Displayable&& (this AS _IN
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
-            ELSEIF (l_command = jgetf_RESUME_COMMAND(GameMidlet__uget_myCommandsFactory((this)))) THEN
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
+            ELSEIF ((l_command = jgetf_RESUME_COMMAND(GameMidlet__uget_myCommandsFactory((this)))) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_unPauseAppBackground_1__hZ((this), 0)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-            ELSEIF (l_command = jgetf_PAUSE_COMMAND(GameMidlet__uget_myCommandsFactory((this)))) THEN
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
+            ELSEIF ((l_command = jgetf_PAUSE_COMMAND(GameMidlet__uget_myCommandsFactory((this)))) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_pauseAppBackground_1__hZ((this), 0)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-            ELSEIF (l_command = jgetf_SET_DISPLAYABLE(GameMidlet__uget_myCommandsFactory((this)))) THEN
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
+            ELSEIF ((l_command = jgetf_SET_DISPLAYABLE(GameMidlet__uget_myCommandsFactory((this)))) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_pauseAppBackground_1__hZ((this), 0)
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -726,7 +762,9 @@ FUNCTION GameMidlet__m_commandAction_2__pOO__xCommand_Displayable&& (this AS _IN
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-            ELSEIF (l_command = jgetf_SET_MENU_DISPLAYABLE((l_gameCommandsFactory))) THEN
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
+            ELSEIF ((l_command = jgetf_SET_MENU_DISPLAYABLE((l_gameCommandsFactory))) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_pauseAppBackground_1__hZ((this), 0)
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -740,7 +778,9 @@ FUNCTION GameMidlet__m_commandAction_2__pOO__xCommand_Displayable&& (this AS _IN
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-            ELSEIF (l_command = jgetf_START_TRACE((l_gameCommandsFactory))) THEN
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
+            ELSEIF ((l_command = jgetf_START_TRACE((l_gameCommandsFactory))) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_start_0(GameMidlet__uget_debugInterface((this)))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -754,7 +794,9 @@ FUNCTION GameMidlet__m_commandAction_2__pOO__xCommand_Displayable&& (this AS _IN
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-            ELSEIF (l_command = jgetf_STOP_TRACE((l_gameCommandsFactory))) THEN
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
+            ELSEIF ((l_command = jgetf_STOP_TRACE((l_gameCommandsFactory))) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_pauseAppBackground_1__hZ((this), 0)
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -776,7 +818,9 @@ FUNCTION GameMidlet__m_commandAction_2__pOO__xCommand_Displayable&& (this AS _IN
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-            ELSEIF (l_command = jgetf_DEFAULT_OPTIONS((l_gameCommandsFactory))) THEN
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
+            ELSEIF ((l_command = jgetf_DEFAULT_OPTIONS((l_gameCommandsFactory))) _ANDALSO (jexc = 0)) THEN
                 l_tempDisplayable = l_displayable
                 IF jisa(jclass((l_tempDisplayable)), (jcid_GameOptionsForm)) THEN
                     jdis = jm_setDefault_1__hO__xCommandForm(GameFeatureFormUtil__s_getInstance_0, (l_tempDisplayable))
@@ -784,6 +828,8 @@ FUNCTION GameMidlet__m_commandAction_2__pOO__xCommand_Displayable&& (this AS _IN
                         EXIT DO
                     END IF
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSEIF (l_command = GameInputMappingInstructionsCanvas__sget_DISPLAY) THEN
                 l_tempDisplayable = l_displayable
                 IF jisa(jclass((l_tempDisplayable)), (jcid_GameInputMappingCanvas)) THEN
@@ -797,7 +843,7 @@ FUNCTION GameMidlet__m_commandAction_2__pOO__xCommand_Displayable&& (this AS _IN
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-            ELSEIF (jm_isHighScoreCommand_1__hO__xCommand(HighScoreCommandsFactory__s_getInstance_0, (l_command)) <> 0) THEN
+            ELSEIF ((jm_isHighScoreCommand_1__hO__xCommand(HighScoreCommandsFactory__s_getInstance_0, (l_command)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_tempDisplayable = l_displayable
                 IF jisa(jclass((l_tempDisplayable)), (jcid_HighScoresCanvas)) THEN
                     l_highScoresCanvas = l_tempDisplayable
@@ -806,11 +852,15 @@ FUNCTION GameMidlet__m_commandAction_2__pOO__xCommand_Displayable&& (this AS _IN
                         EXIT DO
                     END IF
                 END IF
-            ELSEIF (l_command = jgetf_DISPLAY(HighScoreCommands__s_getInstance_0)) THEN
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
+            ELSEIF ((l_command = jgetf_DISPLAY(HighScoreCommands__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_commandAction_2__hUO((this), jgetf_SET_MENU_DISPLAYABLE((l_gameCommandsFactory)), jm_createHighScoresCanvas_0((this)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSEIF (l_command = GameInputMappingInstructionsCanvas__sget_CLOSE) THEN
                 l_menuListener = l_displayable
                 jdis = jm_close_0((l_menuListener))
@@ -822,11 +872,13 @@ FUNCTION GameMidlet__m_commandAction_2__pOO__xCommand_Displayable&& (this AS _IN
                     EXIT DO
                 END IF
             ELSEIF (l_command = GameInputMappingCanvas__sget_DISPLAY) THEN
-                IF (J2MEUtil__s_isHTML_0 <> 0) THEN
+                IF ((J2MEUtil__s_isHTML_0 <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_pauseAppBackground_1__hZ((this), 0)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 jdis = jm_commandAction_2__hUO((this), jgetf_SET_MENU_DISPLAYABLE((l_gameCommandsFactory)), jm_getInputMappingCanvas_0((this)))
                 IF (jexc <> 0) THEN
@@ -887,7 +939,7 @@ FUNCTION GameMidlet__m_commandAction_2__pOO__xCommand_Displayable&& (this AS _IN
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-            ELSEIF (l_command = jgetf_DISPLAY_OPTIONS((l_gameCommandsFactory))) THEN
+            ELSEIF ((l_command = jgetf_DISPLAY_OPTIONS((l_gameCommandsFactory))) _ANDALSO (jexc = 0)) THEN
                 jdis = AllBinaryMediaManager__s_setMuted_1__hZ(1)
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -916,7 +968,9 @@ FUNCTION GameMidlet__m_commandAction_2__pOO__xCommand_Displayable&& (this AS _IN
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-            ELSEIF (l_command = jgetf_CLOSE_OPTIONS((l_gameCommandsFactory))) THEN
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
+            ELSEIF ((l_command = jgetf_CLOSE_OPTIONS((l_gameCommandsFactory))) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_fireEvent_1__hZ(ResizableListenerHandler__s_getInstance_0, 0)
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -953,17 +1007,21 @@ FUNCTION GameMidlet__m_commandAction_2__pOO__xCommand_Displayable&& (this AS _IN
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF ((jm_isResized_0((this)) <> 0) _ORELSE (jm_isScreenChange_1__hZ(GameMidlet__uget_fullScreenUtil((this)), GameMidlet__uget_isFullScreen((this))) <> 0)) THEN
+                IF (((jm_isResized_0((this)) <> 0) _ORELSE (jm_isScreenChange_1__hZ(GameMidlet__uget_fullScreenUtil((this)), GameMidlet__uget_isFullScreen((this))) <> 0)) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_updateFullScreen_0((this))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 jdis = AllBinaryMediaManager__s_setMuted_1__hZ(0)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-            ELSEIF (l_command = jgetf_DISPLAY_LOAD_FORM((l_gameCommandsFactory))) THEN
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
+            ELSEIF ((l_command = jgetf_DISPLAY_LOAD_FORM((l_gameCommandsFactory))) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_pauseAppBackground_1__hZ((this), 0)
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -980,7 +1038,7 @@ FUNCTION GameMidlet__m_commandAction_2__pOO__xCommand_Displayable&& (this AS _IN
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_getLoadGameForm_0((this)) = CommandForm__s_getNullCommandForm_0) THEN
+                IF ((jm_getLoadGameForm_0((this)) = CommandForm__s_getNullCommandForm_0) _ANDALSO (jexc = 0)) THEN
                     l_layerManager = jm_createGameLayerManager_0((this))
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -989,6 +1047,8 @@ FUNCTION GameMidlet__m_commandAction_2__pOO__xCommand_Displayable&& (this AS _IN
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 ELSE
                     jdis = jm_update_0(jm_getLoadGameForm_0((this)))
                     IF (jexc <> 0) THEN
@@ -999,7 +1059,9 @@ FUNCTION GameMidlet__m_commandAction_2__pOO__xCommand_Displayable&& (this AS _IN
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-            ELSEIF (l_command = jgetf_LOAD_FILE((l_gameCommandsFactory))) THEN
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
+            ELSEIF ((l_command = jgetf_LOAD_FILE((l_gameCommandsFactory))) _ANDALSO (jexc = 0)) THEN
                 l_loadGameForm = jm_getLoadGameForm_0((this))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -1013,7 +1075,7 @@ FUNCTION GameMidlet__m_commandAction_2__pOO__xCommand_Displayable&& (this AS _IN
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_setStartStateHashtable_1__hU((this), jm_get_1__hI((l_keyValuePersistance), (l_index)))
+                    jdis = jm_setStartStateHashtable_1__hU__xABHashtable((this), jm_get_1__hI((l_keyValuePersistance), (l_index)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -1038,7 +1100,9 @@ FUNCTION GameMidlet__m_commandAction_2__pOO__xCommand_Displayable&& (this AS _IN
                         EXIT DO
                     END IF
                 END IF
-            ELSEIF (l_command = jgetf_DELETE_FILE((l_gameCommandsFactory))) THEN
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
+            ELSEIF ((l_command = jgetf_DELETE_FILE((l_gameCommandsFactory))) _ANDALSO (jexc = 0)) THEN
                 l_loadGameForm = jm_getLoadGameForm_0((this))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -1069,7 +1133,9 @@ FUNCTION GameMidlet__m_commandAction_2__pOO__xCommand_Displayable&& (this AS _IN
                         EXIT DO
                     END IF
                 END IF
-            ELSEIF (l_command = jgetf_SAVE((l_gameCommandsFactory))) THEN
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
+            ELSEIF ((l_command = jgetf_SAVE((l_gameCommandsFactory))) _ANDALSO (jexc = 0)) THEN
                 l_keyValuePersistance = GamePersistanceSingleton__s_getInstance_0
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -1086,6 +1152,8 @@ FUNCTION GameMidlet__m_commandAction_2__pOO__xCommand_Displayable&& (this AS _IN
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSEIF (l_command = HighScoreUtil__sget_SUBMIT_TEXTBOX_COMMAND) THEN
                 jdis = jm_putF_3__hSOS(GameMidlet__uget_logUtil((this)), jr_str("Submitted Score"), (this), GameMidlet__uget_COMMAND_ACTION((this)))
                 IF (jexc <> 0) THEN
@@ -1094,6 +1162,9 @@ FUNCTION GameMidlet__m_commandAction_2__pOO__xCommand_Displayable&& (this AS _IN
                 IF jisa(jclass((l_displayable)), (jcid_HighScoreTextBox)) THEN
                     l_highScoreTextBox = l_displayable
                     jdis = jsetf_submitted((l_highScoreTextBox), 1)
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
                 END IF
                 jdis = jm_setHighScoreSubmitted_1__hZ((l_allbinaryGameCanvasRunnableInterface), 1)
                 IF (jexc <> 0) THEN
@@ -1103,17 +1174,21 @@ FUNCTION GameMidlet__m_commandAction_2__pOO__xCommand_Displayable&& (this AS _IN
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-            ELSEIF (l_command = jgetf_DISPLAY_ABOUT((l_gameCommandsFactory))) THEN
+            ELSEIF ((l_command = jgetf_DISPLAY_ABOUT((l_gameCommandsFactory))) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_process_3__hOUO(GameMidlet__uget_aboutCommandProcessor((this)), (this), jgetf_SET_MENU_DISPLAYABLE((l_gameCommandsFactory)), jm_getAboutCanvas_0((this)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-            ELSEIF (l_command = jgetf_OPEN_WEB_URL((l_gameCommandsFactory))) THEN
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
+            ELSEIF ((l_command = jgetf_OPEN_WEB_URL((l_gameCommandsFactory))) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_process_3__hOUU(GameMidlet__uget_webCommandProcessor((this)), (this), jgetf_OPEN_WEB_URL((l_gameCommandsFactory)), NullCanvas__sget_NULL_CANVAS)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-            ELSEIF (l_command = jgetf_TOGGLE_KEYBOARD((l_gameCommandsFactory))) THEN
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
+            ELSEIF ((l_command = jgetf_TOGGLE_KEYBOARD((l_gameCommandsFactory))) _ANDALSO (jexc = 0)) THEN
                 l_virtualKeyboardEventHandler = VirtualKeyboardEventHandler__s_getInstance_0
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -1122,7 +1197,9 @@ FUNCTION GameMidlet__m_commandAction_2__pOO__xCommand_Displayable&& (this AS _IN
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-            ELSEIF (jm_compareTo_2__hSS(GameMidlet__uget_tsUtil((this)), jm_getLabel_0((l_command)), jm_getLabel_0(jgetf_TOGGLE_FULLSCREEN((l_gameCommandsFactory)))) = 0) THEN
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
+            ELSEIF ((jm_compareTo_2__hSS(GameMidlet__uget_tsUtil((this)), jm_getLabel_0((l_command)), jm_getLabel_0(jgetf_TOGGLE_FULLSCREEN((l_gameCommandsFactory)))) = 0) _ANDALSO (jexc = 0)) THEN
                 l_mainFeatureFactory = MainFeatureFactory__s_getInstance_0
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -1146,6 +1223,8 @@ FUNCTION GameMidlet__m_commandAction_2__pOO__xCommand_Displayable&& (this AS _IN
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EXIT DO
         LOOP
@@ -1157,12 +1236,15 @@ FUNCTION GameMidlet__m_commandAction_2__pOO__xCommand_Displayable&& (this AS _IN
                 GameMidlet__m_commandAction_2__pOO__xCommand_Displayable = 0
                 EXIT FUNCTION
             END IF
-            IF (l_command <> jgetf_EXIT_COMMAND(GameCommandsFactory__s_getInstance_0)) THEN
+            IF ((l_command <> jgetf_EXIT_COMMAND(GameCommandsFactory__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_exitProgress_1__hZ((this), 0)
                 IF (jexc <> 0) THEN
                     GameMidlet__m_commandAction_2__pOO__xCommand_Displayable = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                GameMidlet__m_commandAction_2__pOO__xCommand_Displayable = 0
+                EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
@@ -1332,12 +1414,15 @@ FUNCTION GameMidlet__m_stopGameCanvasRunnableInterface_0&& (this AS _INTEGER64)
             GameMidlet__m_stopGameCanvasRunnableInterface_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isFeature_1__hU(GameMidlet__uget_features((this)), jgetf_LOAD_ALL(MainFeatureFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_isFeature_1__hU(GameMidlet__uget_features((this)), jgetf_LOAD_ALL(MainFeatureFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_addNormalPortion_2__hIS((l_progressCanvas), 50, jr_str("Stopped Game Runnable"))
             IF (jexc <> 0) THEN
                 GameMidlet__m_stopGameCanvasRunnableInterface_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            GameMidlet__m_stopGameCanvasRunnableInterface_0 = 0
+            EXIT FUNCTION
         ELSE
             jdis = jm_addNormalPortion_2__hIS((l_progressCanvas), 50, jr_str("Stopped Main Runnable"))
             IF (jexc <> 0) THEN
@@ -1392,7 +1477,7 @@ FUNCTION GameMidlet__m_getGameOptionsForm_0&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION GameMidlet__m_save_0&& (this AS _INTEGER64)
     DIM l_hashtable AS _INTEGER64
-        jdis = jm_putF_3__hSOU(GameMidlet__uget_logUtil((this)), jgetf_START(GameMidlet__uget_commonStrings((this))), (this), jgetf_SAVE(GameMidlet__uget_commonStrings((this))))
+        jdis = jm_putF_3__hSOS(GameMidlet__uget_logUtil((this)), jgetf_START(GameMidlet__uget_commonStrings((this))), (this), jgetf_SAVE(GameMidlet__uget_commonStrings((this))))
         IF (jexc <> 0) THEN
             GameMidlet__m_save_0 = 0
             EXIT FUNCTION
@@ -1437,12 +1522,12 @@ FUNCTION GameMidlet__m_getCurrentStateHashtable_0&& (this AS _INTEGER64)
                 EXIT FUNCTION
             END IF
             l_key = 0
-            DO WHILE (jm_hasMoreElements_1__hO__xEnumeration(GameMidlet__uget_enumerationUtil((this)), (l_enumeration)) <> 0)
+            DO WHILE ((jm_hasMoreElements_1__hO__xEnumeration(GameMidlet__uget_enumerationUtil((this)), (l_enumeration)) <> 0) _ANDALSO (jexc = 0))
                 l_key = jm_nextElement_1__hO__xEnumeration(GameMidlet__uget_enumerationUtil((this)), (l_enumeration))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_put_2__hOU((l_hashtable), (l_key), jm_get_1__hO__xAny((l_currentHashtable), (l_key)))
+                jdis = jm_put_2__hOU__xAny_V((l_hashtable), (l_key), jm_get_1__hO__xAny((l_currentHashtable), (l_key)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -1497,8 +1582,11 @@ FUNCTION GameMidlet__m_isDemoLoading_0&& (this AS _INTEGER64)
         END IF
         IF jisa(jclass((l_displayable)), (jcid_DemoCanvas)) THEN
             l_demoCanvas = l_displayable
-            IF (jm_isDemoLoading_0((l_demoCanvas)) <> 0) THEN
+            IF ((jm_isDemoLoading_0((l_demoCanvas)) <> 0) _ANDALSO (jexc = 0)) THEN
                 GameMidlet__m_isDemoLoading_0 = 1
+                EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                GameMidlet__m_isDemoLoading_0 = 0
                 EXIT FUNCTION
             END IF
         END IF

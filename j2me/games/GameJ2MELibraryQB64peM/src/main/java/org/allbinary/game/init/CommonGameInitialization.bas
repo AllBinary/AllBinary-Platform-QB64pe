@@ -81,7 +81,7 @@ FUNCTION CommonGameInitialization__m_init_3__pOOI__xAbeClientInformationInterfac
             CommonGameInitialization__m_init_3__pOOI__xAbeClientInformationInterface_CommandListener_int = 0
             EXIT FUNCTION
         END IF
-        IF ((jnot(jm_isGameInitialized_0((this))) <> 0) _ANDALSO (l_level = jm_getLevel_0(jgetf_LOAD_ALL((l_resourceLoadingLevelFactory))))) THEN
+        IF (((jnot(jm_isGameInitialized_0((this))) <> 0) _ANDALSO (l_level = jm_getLevel_0(jgetf_LOAD_ALL((l_resourceLoadingLevelFactory))))) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setGameInitialized_1__hZ((this), 1)
             IF (jexc <> 0) THEN
                 CommonGameInitialization__m_init_3__pOOI__xAbeClientInformationInterface_CommandListener_int = 0
@@ -132,6 +132,9 @@ FUNCTION CommonGameInitialization__m_init_3__pOOI__xAbeClientInformationInterfac
                 CommonGameInitialization__m_init_3__pOOI__xAbeClientInformationInterface_CommandListener_int = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            CommonGameInitialization__m_init_3__pOOI__xAbeClientInformationInterface_CommandListener_int = 0
+            EXIT FUNCTION
         END IF
         jdis = BaseGameInitialization__m_resourceInitialization_1__hI((this), (l_level))
         IF (jexc <> 0) THEN

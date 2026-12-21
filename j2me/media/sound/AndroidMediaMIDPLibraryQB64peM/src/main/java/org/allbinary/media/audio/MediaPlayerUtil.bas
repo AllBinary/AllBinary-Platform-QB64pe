@@ -86,7 +86,7 @@ FUNCTION MediaPlayerUtil__m_waitForMediaPlayer_1__pO__xMediaPlayer&& (this AS _I
         l_MESSAGE = jr_str("Not Stopped Waiting")
         l_METHOD_NAME = jr_str("wait")
         l_index = 0
-        DO WHILE ((jm_isPlaying_0((l_mediaPlayer)) <> 0) _ANDALSO (l_index < 50))
+        DO WHILE (((jm_isPlaying_0((l_mediaPlayer)) <> 0) _ANDALSO (l_index < 50)) _ANDALSO (jexc = 0))
             jdis = jm_putF_3__hSOS(MediaPlayerUtil__uget_logUtil((this)), (l_MESSAGE), (this), (l_METHOD_NAME))
             IF (jexc <> 0) THEN
                 EXIT DO

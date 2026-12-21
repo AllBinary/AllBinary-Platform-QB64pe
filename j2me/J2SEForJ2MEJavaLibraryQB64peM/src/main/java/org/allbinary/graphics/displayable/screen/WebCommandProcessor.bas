@@ -97,11 +97,13 @@ FUNCTION WebCommandProcessor__m_process_3__pOOO__xCommandListener_Command_Canvas
     l_command = p_command
     l_canvas = p_canvas
         DO
-            IF ((Desktop__s_isDesktopSupported_0 <> 0) _ANDALSO (jm_isSupported_1__hU(Desktop__s_getDesktop_0, jgetf_BROWSE(Desktop__sget_Action)) <> 0)) THEN
+            IF (((Desktop__s_isDesktopSupported_0 <> 0) _ANDALSO (jm_isSupported_1__hU(Desktop__s_getDesktop_0, jgetf_BROWSE(Desktop__sget_Action)) <> 0)) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_browse_1__hO__xURI(Desktop__s_getDesktop_0, URI__new_1(jm_removeAt_1__hI(WebCommandProcessor__uget_list((this)), 0)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EXIT DO
         LOOP

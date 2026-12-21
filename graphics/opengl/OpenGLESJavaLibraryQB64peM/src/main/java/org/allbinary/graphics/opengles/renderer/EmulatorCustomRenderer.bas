@@ -85,10 +85,10 @@ FUNCTION EmulatorCustomRenderer__m_onSurfaceCreated_2__pOO__xGL10_EGLConfig&& (t
             EmulatorCustomRenderer__m_onSurfaceCreated_2__pOO__xGL10_EGLConfig = 0
             EXIT FUNCTION
         END IF
-        IF (jnot(jm_isInitEmulator_0((l_initEmulatorFactory))) <> 0) THEN
+        IF ((jnot(jm_isInitEmulator_0((l_initEmulatorFactory))) <> 0) _ANDALSO (jexc = 0)) THEN
             DO
                 l_WAIT_FOR_EMULATOR = jr_str("Waiting on Emulator Initialization")
-                DO WHILE (jnot(jm_isInitEmulator_0((l_initEmulatorFactory))) <> 0)
+                DO WHILE ((jnot(jm_isInitEmulator_0((l_initEmulatorFactory))) <> 0) _ANDALSO (jexc = 0))
                     jdis = PreLogUtil__s_put_3__hSOS((l_WAIT_FOR_EMULATOR), (this), jgetf_ON_SURFACE_CREATED(EmulatorCustomRenderer__uget_renderStrings((this))))
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -116,6 +116,9 @@ FUNCTION EmulatorCustomRenderer__m_onSurfaceCreated_2__pOO__xGL10_EGLConfig&& (t
                 EmulatorCustomRenderer__m_onSurfaceCreated_2__pOO__xGL10_EGLConfig = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            EmulatorCustomRenderer__m_onSurfaceCreated_2__pOO__xGL10_EGLConfig = 0
+            EXIT FUNCTION
         END IF
     EmulatorCustomRenderer__m_onSurfaceCreated_2__pOO__xGL10_EGLConfig = 0
     EXIT FUNCTION

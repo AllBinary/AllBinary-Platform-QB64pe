@@ -93,12 +93,15 @@ FUNCTION BasicItemView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_do
     DIM l_domNodeInterface AS _INTEGER64
     DIM l_customNode AS _INTEGER64
     l_document = p_document
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRODUCTSEARCHLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRODUCTSEARCHLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(BasicItemView__uget_logUtil((this)), jgetf_START(BasicItemView__uget_commonStrings((this))), (this), jr_str("toXmlNode"))
             IF (jexc <> 0) THEN
                 BasicItemView__m_toXmlNode_1__pO__xDocument = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            BasicItemView__m_toXmlNode_1__pO__xDocument = 0
+            EXIT FUNCTION
         END IF
         l_hashMap = jm_toHashMap_0(BasicItemView__uget_itemInterface((this)))
         IF (jexc <> 0) THEN
@@ -136,6 +139,10 @@ FUNCTION BasicItemView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_do
             EXIT FUNCTION
         END IF
         l_size2 = jr_alen((l_nameArray))
+        IF (jexc <> 0) THEN
+            BasicItemView__m_toXmlNode_1__pO__xDocument = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = 0
             jfirst_N72059 = -1
@@ -159,7 +166,7 @@ FUNCTION BasicItemView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_do
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), (l_name), (l_value)))
+            jdis = jm_appendChild_1__hU__xNode((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), (l_name), (l_value)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

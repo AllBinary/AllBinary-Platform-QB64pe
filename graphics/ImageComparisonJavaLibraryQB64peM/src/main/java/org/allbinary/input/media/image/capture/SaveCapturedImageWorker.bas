@@ -138,7 +138,7 @@ FUNCTION SaveCapturedImageWorker__m_run_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_save_2__hOU(CapturedImageInputOutput__new_0, (l_screenBufferedImage), jm_getFrame_0((l_capturedImageWorkerResultsEvent)))
+            jdis = jm_save_2__hOU__xBufferedImage_Long(CapturedImageInputOutput__new_0, (l_screenBufferedImage), jm_getFrame_0((l_capturedImageWorkerResultsEvent)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

@@ -237,7 +237,7 @@ FUNCTION PlayerGameNotificationHud__m_add_4__pSOOO__xString_Integer_BasicColor_B
     l_seconds = p_seconds
     l_basicColor = p_basicColor
     l_permanent = p_permanent
-        IF (jm_booleanValue_0((l_permanent)) <> 0) THEN
+        IF ((jm_booleanValue_0((l_permanent)) <> 0) _ANDALSO (jexc = 0)) THEN
             IF (PlayerGameNotificationHud__uget_lastString((this)) <> l_string) THEN
                 jdis = PlayerGameNotificationHud__uset_lastString((this), (l_string))
                 jdis = jm_putF_3__hSOS(PlayerGameNotificationHud__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, PlayerGameNotificationHud__uget_PERMANENT_GAME_NOTIFICATION((this))), (l_string))), (this), jgetf_ADD(PlayerGameNotificationHud__uget_commonStrings((this))))
@@ -256,6 +256,9 @@ FUNCTION PlayerGameNotificationHud__m_add_4__pSOOO__xString_Integer_BasicColor_B
                 PlayerGameNotificationHud__m_add_4__pSOOO__xString_Integer_BasicColor_Boolean = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            PlayerGameNotificationHud__m_add_4__pSOOO__xString_Integer_BasicColor_Boolean = 0
+            EXIT FUNCTION
         ELSE
             jdis = jm_add_3__hSOO__xString_Integer_BasicColor(PlayerGameNotificationHud__uget_gameNotification((this)), (l_string), (l_seconds), (l_basicColor))
             IF (jexc <> 0) THEN
@@ -268,32 +271,44 @@ FUNCTION PlayerGameNotificationHud__m_add_4__pSOOO__xString_Integer_BasicColor_B
 END FUNCTION
 FUNCTION PlayerGameNotificationHud__m_processTick_0&& (this AS _INTEGER64)
     DIM l_gameAdState AS _INTEGER64
-        IF (jm_isTime_1__hL(PlayerGameNotificationHud__uget_timeDelayHelper((this)), jgetf_startTime(PlayerGameNotificationHud__uget_gameTickTimeDelayHelper((this)))) <> 0) THEN
+        IF ((jm_isTime_1__hL(PlayerGameNotificationHud__uget_timeDelayHelper((this)), jgetf_startTime(PlayerGameNotificationHud__uget_gameTickTimeDelayHelper((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_gameAdState = jm_getCurrentInstance_0(GameAdStateFactory__s_getInstance_0)
             IF (jexc <> 0) THEN
                 PlayerGameNotificationHud__m_processTick_0 = 0
                 EXIT FUNCTION
             END IF
-            IF (jm_isShowingAtLocation_1__hI((l_gameAdState), jm_getLocation_0((this))) <> 0) THEN
+            IF ((jm_isShowingAtLocation_1__hI((l_gameAdState), jm_getLocation_0((this))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = PlayerGameNotificationHud__uset_offsetY((this), (-54))
+            ELSEIF (jexc <> 0) THEN
+                PlayerGameNotificationHud__m_processTick_0 = 0
+                EXIT FUNCTION
             ELSE
                 jdis = PlayerGameNotificationHud__uset_offsetY((this), 0)
             END IF
-            IF (jm_getSize_0(PlayerGameNotificationHud__uget_gameNotification((this))) > 0) THEN
+            IF ((jm_getSize_0(PlayerGameNotificationHud__uget_gameNotification((this))) > 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_setAndRemove_0((this))
                 IF (jexc <> 0) THEN
                     PlayerGameNotificationHud__m_processTick_0 = 0
                     EXIT FUNCTION
                 END IF
-            ELSEIF (jm_getSize_0(PlayerGameNotificationHud__uget_permanentGameNotification((this))) > 0) THEN
+            ELSEIF (jexc <> 0) THEN
+                PlayerGameNotificationHud__m_processTick_0 = 0
+                EXIT FUNCTION
+            ELSEIF ((jm_getSize_0(PlayerGameNotificationHud__uget_permanentGameNotification((this))) > 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_setNextUnremoveable_0((this))
                 IF (jexc <> 0) THEN
                     PlayerGameNotificationHud__m_processTick_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                PlayerGameNotificationHud__m_processTick_0 = 0
+                EXIT FUNCTION
             ELSE
                 jdis = PlayerGameNotificationHud__uset_string((this), PlayerGameNotificationHud__uget_EMPTY_STRING((this)))
             END IF
+        ELSEIF (jexc <> 0) THEN
+            PlayerGameNotificationHud__m_processTick_0 = 0
+            EXIT FUNCTION
         END IF
     PlayerGameNotificationHud__m_processTick_0 = 0
     EXIT FUNCTION
@@ -340,6 +355,10 @@ FUNCTION PlayerGameNotificationHud__m_setAndRemoveProcess_0&& (this AS _INTEGER6
             l_iTime = 500
         END IF
         jdis = jsetf_delay(PlayerGameNotificationHud__uget_timeDelayHelper((this)), (l_iTime))
+        IF (jexc <> 0) THEN
+            PlayerGameNotificationHud__m_setAndRemoveProcess_0 = 0
+            EXIT FUNCTION
+        END IF
         jdis = jm_setBasicColorP_1__hO__xBasicColor((this), jm_removeAt_1__hI(jgetf_colorList(PlayerGameNotificationHud__uget_gameNotification((this))), 0))
         IF (jexc <> 0) THEN
             PlayerGameNotificationHud__m_setAndRemoveProcess_0 = 0

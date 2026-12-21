@@ -153,7 +153,7 @@ FUNCTION BaseMusicService__m_pause_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BaseMusicService__m_resume_0&& (this AS _INTEGER64)
-        IF ((BaseMusicService__uget_player((this)) <> NullAndroidCanvas__sget_NULL_MEDIA_PLAYER) _ANDALSO (jnot(jm_isPlaying_0(BaseMusicService__uget_player((this)))) <> 0)) THEN
+        IF (((BaseMusicService__uget_player((this)) <> NullAndroidCanvas__sget_NULL_MEDIA_PLAYER) _ANDALSO (jnot(jm_isPlaying_0(BaseMusicService__uget_player((this)))) <> 0)) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(BaseMusicService__uget_logUtil((this)), jgetf_START(BaseMusicService__uget_commonStrings((this))), (this), jgetf_RESUME(BaseMusicService__uget_commonStateStrings((this))))
             IF (jexc <> 0) THEN
                 BaseMusicService__m_resume_0 = 0
@@ -164,6 +164,9 @@ FUNCTION BaseMusicService__m_resume_0&& (this AS _INTEGER64)
                 BaseMusicService__m_resume_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            BaseMusicService__m_resume_0 = 0
+            EXIT FUNCTION
         END IF
     BaseMusicService__m_resume_0 = 0
     EXIT FUNCTION
@@ -302,7 +305,7 @@ FUNCTION BaseMusicService__m_onStartCommandIntent_1__pO__xIntent&& (this AS _INT
                 BaseMusicService__m_onStartCommandIntent_1__pO__xIntent = 0
                 EXIT FUNCTION
             END IF
-            IF ((BaseMusicService__uget_player((this)) <> NullAndroidCanvas__sget_NULL_MEDIA_PLAYER) _ANDALSO (jm_isPlaying_0(BaseMusicService__uget_player((this))) <> 0)) THEN
+            IF (((BaseMusicService__uget_player((this)) <> NullAndroidCanvas__sget_NULL_MEDIA_PLAYER) _ANDALSO (jm_isPlaying_0(BaseMusicService__uget_player((this))) <> 0)) _ANDALSO (jexc = 0)) THEN
                 l_player = BaseMusicService__uget_player((this))
                 jdis = jm_putF_3__hSOS(BaseMusicService__uget_logUtil((this)), BaseMusicService__uget_ALREADY_PLAYING((this)), (this), jgetf_ON_START_COMMAND(BaseMusicService__uget_commonStateStrings((this))))
                 IF (jexc <> 0) THEN
@@ -324,6 +327,9 @@ FUNCTION BaseMusicService__m_onStartCommandIntent_1__pO__xIntent&& (this AS _INT
                     BaseMusicService__m_onStartCommandIntent_1__pO__xIntent = 0
                     EXIT FUNCTION
                 END IF
+                BaseMusicService__m_onStartCommandIntent_1__pO__xIntent = 0
+                EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
                 BaseMusicService__m_onStartCommandIntent_1__pO__xIntent = 0
                 EXIT FUNCTION
             END IF
@@ -406,7 +412,7 @@ FUNCTION MusicRunnable__m_run_0&& (this AS _INTEGER64)
                 EXIT FUNCTION
             END IF
             DO
-                DO WHILE (jm_isPlaying_0(MusicRunnable__uget_player((this))) <> 0)
+                DO WHILE ((jm_isPlaying_0(MusicRunnable__uget_player((this))) <> 0) _ANDALSO (jexc = 0))
                     jdis = jm_putF_3__hSOS((l_logUtil), jgetf_WAITING_FOR_MUSIC_TO_END(MusicRunnable__uget_baseMusicService((this))), (this), jgetf_ON_START_COMMAND((l_commonStateStrings)))
                     IF (jexc <> 0) THEN
                         EXIT DO

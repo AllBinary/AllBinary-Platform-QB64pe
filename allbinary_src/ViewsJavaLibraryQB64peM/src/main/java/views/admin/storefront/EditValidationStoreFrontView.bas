@@ -65,11 +65,15 @@ FUNCTION EditValidationStoreFrontView__m_isValid_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
         DO
             l_valid = 1
-            IF (jm_isNameValid_0(EditValidationStoreFrontView__uget_newStoreFrontInterface((this))) = 0) THEN
+            IF ((jm_isNameValid_0(EditValidationStoreFrontView__uget_newStoreFrontInterface((this))) = 0) _ANDALSO (jexc = 0)) THEN
                 l_valid = 0
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (StoreFrontFactory__s_getInstance_1__hS(jm_getName_0(EditValidationStoreFrontView__uget_newStoreFrontInterface((this)))) = 0) THEN
+            IF ((StoreFrontFactory__s_getInstance_1__hS(jm_getName_0(EditValidationStoreFrontView__uget_newStoreFrontInterface((this)))) = 0) _ANDALSO (jexc = 0)) THEN
                 l_valid = 0
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             jdis = EditValidationStoreFrontView__uset_newStoreFrontInterface((this), StoreFrontFactory__s_getInstance_1__hS(jm_getName_0(EditValidationStoreFrontView__uget_newStoreFrontInterface((this)))))
             IF (jexc <> 0) THEN
@@ -82,12 +86,15 @@ FUNCTION EditValidationStoreFrontView__m_isValid_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(EditValidationStoreFrontView__uget_logUtil((this)), jr_str("Failed to validate form"), (this), jgetf_IS_VALID(EditValidationStoreFrontView__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     EditValidationStoreFrontView__m_isValid_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EditValidationStoreFrontView__m_isValid_0 = 0
+                EXIT FUNCTION
             END IF
             EditValidationStoreFrontView__m_isValid_0 = 0
             EXIT FUNCTION
@@ -107,17 +114,21 @@ FUNCTION EditValidationStoreFrontView__m_validationInfo_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_isNameValid_0(EditValidationStoreFrontView__uget_newStoreFrontInterface((this))) = 0) THEN
+            IF ((jm_isNameValid_0(EditValidationStoreFrontView__uget_newStoreFrontInterface((this))) = 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jm_nameValidationInfo_0(EditValidationStoreFrontView__uget_newStoreFrontInterface((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (StoreFrontFactory__s_getInstance_1__hS(jm_getName_0(EditValidationStoreFrontView__uget_newStoreFrontInterface((this)))) = 0) THEN
+            IF ((StoreFrontFactory__s_getInstance_1__hS(jm_getName_0(EditValidationStoreFrontView__uget_newStoreFrontInterface((this)))) = 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_strOf(EditValidationStoreFrontView__uget_newStoreFrontInterface((this))), jr_str(" does not exist.<br>")))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EditValidationStoreFrontView__m_validationInfo_0 = jr_str("Unkown Error")
             EXIT FUNCTION
@@ -126,12 +137,15 @@ FUNCTION EditValidationStoreFrontView__m_validationInfo_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(EditValidationStoreFrontView__uget_logUtil((this)), jr_str("Failed to generate validation error info"), (this), jr_str("validationInfo()"), (l_e))
                 IF (jexc <> 0) THEN
                     EditValidationStoreFrontView__m_validationInfo_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EditValidationStoreFrontView__m_validationInfo_0 = 0
+                EXIT FUNCTION
             END IF
             EditValidationStoreFrontView__m_validationInfo_0 = jr_str("Error Validating Form")
             EXIT FUNCTION

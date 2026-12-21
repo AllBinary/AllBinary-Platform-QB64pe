@@ -51,12 +51,15 @@ FUNCTION CollidableCompositeLayer__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION CollidableCompositeLayer__s_getNullInstance_0&&
     jdis = CollidableCompositeLayer__clinit
-        IF (CollidableCompositeLayer__sget_NULL_COLLIDABLE_COMPOSITE_LAYER = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+        IF ((CollidableCompositeLayer__sget_NULL_COLLIDABLE_COMPOSITE_LAYER = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             jdis = CollidableCompositeLayer__sset_NULL_COLLIDABLE_COMPOSITE_LAYER(CollidableCompositeLayer__new_4(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0), RectangleFactory__sget_SINGLETON, ViewPositionBase__sget_NULL_VIEW_POSITION, CollidableNeverCollideBehaviorFactory__s_getInstance_0))
             IF (jexc <> 0) THEN
                 CollidableCompositeLayer__s_getNullInstance_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            CollidableCompositeLayer__s_getNullInstance_0 = 0
+            EXIT FUNCTION
         END IF
         CollidableCompositeLayer__s_getNullInstance_0 = CollidableCompositeLayer__sget_NULL_COLLIDABLE_COMPOSITE_LAYER
         EXIT FUNCTION
@@ -78,12 +81,15 @@ FUNCTION CollidableCompositeLayer__init_4&& (this AS _INTEGER64, p_name AS _INTE
             EXIT FUNCTION
         END IF
         jdis = CollidableCompositeLayer__initFields((this))
-        IF (l_collidableBaseBehaviorFactory <> CollidableNeverCollideBehaviorFactory__s_getInstance_0) THEN
-            jdis = jm_setCollidableInferface_1__hU((this), jm_createBehavior_0((l_collidableBaseBehaviorFactory)))
+        IF ((l_collidableBaseBehaviorFactory <> CollidableNeverCollideBehaviorFactory__s_getInstance_0) _ANDALSO (jexc = 0)) THEN
+            jdis = jm_setCollidableInferface_1__hU__xCollidableBaseBehavior((this), jm_createBehavior_0((l_collidableBaseBehaviorFactory)))
             IF (jexc <> 0) THEN
                 CollidableCompositeLayer__init_4 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            CollidableCompositeLayer__init_4 = 0
+            EXIT FUNCTION
         END IF
     CollidableCompositeLayer__init_4 = 0
     EXIT FUNCTION

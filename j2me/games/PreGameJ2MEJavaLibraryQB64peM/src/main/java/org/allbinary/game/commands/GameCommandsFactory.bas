@@ -181,12 +181,15 @@ FUNCTION GameCommandsFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION GameCommandsFactory__s_getInstance_0&&
     jdis = GameCommandsFactory__clinit
-        IF (GameCommandsFactory__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+        IF ((GameCommandsFactory__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             jdis = GameCommandsFactory__sset_instance(GameCommandsFactory__new_0)
             IF (jexc <> 0) THEN
                 GameCommandsFactory__s_getInstance_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            GameCommandsFactory__s_getInstance_0 = 0
+            EXIT FUNCTION
         END IF
         GameCommandsFactory__s_getInstance_0 = GameCommandsFactory__sget_instance
         EXIT FUNCTION

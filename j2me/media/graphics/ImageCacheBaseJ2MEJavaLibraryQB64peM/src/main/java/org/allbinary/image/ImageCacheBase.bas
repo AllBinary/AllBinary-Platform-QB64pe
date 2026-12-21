@@ -99,7 +99,7 @@ FUNCTION ImageCacheBase__init_0&& (this AS _INTEGER64)
                     l_index = ji((l_index - 1))
                 END IF
                 jfirst_N74935 = 0
-                IF (NOT (l_index >= 0)) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jr_aset(ImageCacheBase__uget_listOfList((this)), (l_index), BasicArrayListD__new_0)
@@ -119,7 +119,7 @@ FUNCTION ImageCacheBase__init_0&& (this AS _INTEGER64)
                     l_index = ji((l_index - 1))
                 END IF
                 jfirst_N75077 = 0
-                IF (NOT (l_index >= 0)) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jr_aset(ImageCacheBase__uget_availableListOfList((this)), (l_index), BasicArrayListD__new_0)
@@ -175,7 +175,7 @@ FUNCTION ImageCacheBase__m_releaseAll_0&& (this AS _INTEGER64)
                     l_index = ji((l_index - 1))
                 END IF
                 jfirst_N75433 = 0
-                IF (NOT (l_index >= 0)) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jm_clear_0(jr_aget(ImageCacheBase__uget_availableListOfList((this)), (l_index)))
@@ -210,6 +210,10 @@ FUNCTION ImageCacheBase__m_getIndexWH_2__pII&& (this AS _INTEGER64, p_width AS _
     l_height = p_height
         l_foundIndex = (-1)
         l_size = jr_alen(ImageCacheBase__uget_widths((this)))
+        IF (jexc <> 0) THEN
+            ImageCacheBase__m_getIndexWH_2__pII = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = 0
             jfirst_N75812 = -1
@@ -221,10 +225,12 @@ FUNCTION ImageCacheBase__m_getIndexWH_2__pII&& (this AS _INTEGER64, p_width AS _
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
-            IF ((jr_aget(ImageCacheBase__uget_widths((this)), (l_index)) = l_width) _ANDALSO (jr_aget(ImageCacheBase__uget_heights((this)), (l_index)) = l_height)) THEN
+            IF (((jr_aget(ImageCacheBase__uget_widths((this)), (l_index)) = l_width) _ANDALSO (jr_aget(ImageCacheBase__uget_heights((this)), (l_index)) = l_height)) _ANDALSO (jexc = 0)) THEN
                 l_foundIndex = l_index
                 ImageCacheBase__m_getIndexWH_2__pII = l_foundIndex
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
@@ -245,13 +251,16 @@ FUNCTION ImageCacheBase__m_getFromAvailable_3__pIII&& (this AS _INTEGER64, p_fou
     l_width = p_width
     l_height = p_height
         IF (l_foundIndex <> (-1)) THEN
-            IF (jm_size_0(jr_aget(ImageCacheBase__uget_availableListOfList((this)), (l_foundIndex))) > 0) THEN
+            IF ((jm_size_0(jr_aget(ImageCacheBase__uget_availableListOfList((this)), (l_foundIndex))) > 0) _ANDALSO (jexc = 0)) THEN
                 l_list = jr_aget(ImageCacheBase__uget_availableListOfList((this)), (l_foundIndex))
                 IF (jexc <> 0) THEN
                     ImageCacheBase__m_getFromAvailable_3__pIII = 0
                     EXIT FUNCTION
                 END IF
                 ImageCacheBase__m_getFromAvailable_3__pIII = jm_removeAt_1__hI((l_list), ji((jm_size_0((l_list)) - 1)))
+                EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                ImageCacheBase__m_getFromAvailable_3__pIII = 0
                 EXIT FUNCTION
             END IF
         END IF

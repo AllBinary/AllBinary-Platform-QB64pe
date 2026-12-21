@@ -94,9 +94,9 @@ FUNCTION SpriteSplitterImageJPanel__m_initComponents_0&& (this AS _INTEGER64)
     DIM l_size AS _INTEGER64
     DIM l_animationStringArray2 AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N73253 AS _INTEGER64
+    DIM jfirst_N73329 AS _INTEGER64
     DIM l_animationStringArray AS _INTEGER64
-    DIM jfirst_N73584 AS _INTEGER64
+    DIM jfirst_N73660 AS _INTEGER64
     DIM l_jPanel1Layout AS _INTEGER64
     DIM l_jPanel2Layout AS _INTEGER64
     DIM l_layout AS _INTEGER64
@@ -163,12 +163,12 @@ FUNCTION SpriteSplitterImageJPanel__m_initComponents_0&& (this AS _INTEGER64)
         END IF
         
             l_index = 1
-            jfirst_N73253 = -1
+            jfirst_N73329 = -1
             DO
-                IF (NOT jfirst_N73253) THEN
+                IF (NOT jfirst_N73329) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N73253 = 0
+                jfirst_N73329 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -203,12 +203,12 @@ FUNCTION SpriteSplitterImageJPanel__m_initComponents_0&& (this AS _INTEGER64)
         END IF
         
             l_index = 1
-            jfirst_N73584 = -1
+            jfirst_N73660 = -1
             DO
-                IF (NOT jfirst_N73584) THEN
+                IF (NOT jfirst_N73660) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N73584 = 0
+                jfirst_N73660 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -465,12 +465,12 @@ FUNCTION SpriteSplitterImageJPanel__m_spriteTypeJComboBoxActionPerformed_1__pO__
             SpriteSplitterImageJPanel__m_spriteTypeJComboBoxActionPerformed_1__pO__xActionEvent = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setText_1__hU(SpriteSplitterImageJPanel__uget_jLabel1((this)), jr_aget(jgetf_ANIMATIONS_LABELS((l_spriteSplitterUtil)), jm_getSelectedIndex_0(SpriteSplitterImageJPanel__uget_spriteTypeJComboBox((this)))))
+        jdis = jm_setText_1__hS(SpriteSplitterImageJPanel__uget_jLabel1((this)), jr_aget(jgetf_ANIMATIONS_LABELS((l_spriteSplitterUtil)), jm_getSelectedIndex_0(SpriteSplitterImageJPanel__uget_spriteTypeJComboBox((this)))))
         IF (jexc <> 0) THEN
             SpriteSplitterImageJPanel__m_spriteTypeJComboBoxActionPerformed_1__pO__xActionEvent = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setText_1__hU(SpriteSplitterImageJPanel__uget_jLabel2((this)), jr_aget(jgetf_ANIMATIONS_LABELS((l_spriteSplitterUtil)), ji((jm_getSelectedIndex_0(SpriteSplitterImageJPanel__uget_spriteTypeJComboBox((this))) + 1))))
+        jdis = jm_setText_1__hS(SpriteSplitterImageJPanel__uget_jLabel2((this)), jr_aget(jgetf_ANIMATIONS_LABELS((l_spriteSplitterUtil)), ji((jm_getSelectedIndex_0(SpriteSplitterImageJPanel__uget_spriteTypeJComboBox((this))) + 1))))
         IF (jexc <> 0) THEN
             SpriteSplitterImageJPanel__m_spriteTypeJComboBoxActionPerformed_1__pO__xActionEvent = 0
             EXIT FUNCTION
@@ -542,7 +542,7 @@ FUNCTION SpriteSplitterImageJPanel__m_visit_3__pOSI__xBufferedImage_String_int&&
             SpriteSplitterImageJPanel__m_visit_3__pOSI__xBufferedImage_String_int = 0
             EXIT FUNCTION
         END IF
-        IF (jnot(jm_isSelected_0(SpriteSplitterImageJPanel__uget_writeOverOriginalJCheckBox((this)))) <> 0) THEN
+        IF ((jnot(jm_isSelected_0(SpriteSplitterImageJPanel__uget_writeOverOriginalJCheckBox((this)))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_filePath = jm_getAbsolutePath_0((l_file))
             IF (jexc <> 0) THEN
                 SpriteSplitterImageJPanel__m_visit_3__pOSI__xBufferedImage_String_int = 0
@@ -563,6 +563,9 @@ FUNCTION SpriteSplitterImageJPanel__m_visit_3__pOSI__xBufferedImage_String_int&&
                 SpriteSplitterImageJPanel__m_visit_3__pOSI__xBufferedImage_String_int = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            SpriteSplitterImageJPanel__m_visit_3__pOSI__xBufferedImage_String_int = 0
+            EXIT FUNCTION
         END IF
         l_isWritten = ImageIO__s_write_3__hOSO__xRenderedImage_String_File(SpriteSplitterImageJPanel__uget_result((this)), jgetf_PNG(SpriteSplitterImageJPanel__uget_imageStrings((this))), (l_file))
         IF (jexc <> 0) THEN

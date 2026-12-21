@@ -72,18 +72,20 @@ FUNCTION IntArrayUtil__s_toString_1__pA__xintA&& (p_array AS _INTEGER64)
                     l_index = ji((l_index + 1))
                 END IF
                 jfirst_N66099 = 0
-                IF (NOT (l_index < jr_alen((l_array)))) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_array))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jm_appendint_1__hI((l_stringBuffer), jr_aget((l_array), (l_index)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (l_index < jr_alen((l_array))) THEN
+            IF ((l_index < jr_alen((l_array))) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_str(", "))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
@@ -117,7 +119,7 @@ FUNCTION IntArrayUtil__s_toString_1__pA__xintAA&& (p_array AS _INTEGER64)
                     l_index = ji((l_index + 1))
                 END IF
                 jfirst_N66405 = 0
-                IF (NOT (l_index < jr_alen((l_array)))) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_array))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jm_append_1__hS((l_stringBuffer), jr_str("{"))
@@ -132,18 +134,20 @@ FUNCTION IntArrayUtil__s_toString_1__pA__xintAA&& (p_array AS _INTEGER64)
                         l_index2 = ji((l_index2 + 1))
                     END IF
                     jfirst_N66440 = 0
-                    IF (NOT (l_index2 < jr_alen(jr_aget((l_array), (l_index))))) THEN
+                    IF ((jexc <> 0) _ORELSE (NOT (l_index2 < jr_alen(jr_aget((l_array), (l_index)))) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
-                jdis = jm_appendint_1__hU((l_stringBuffer), ji(jr_aget(jr_aget((l_array), (l_index)), (l_index2))))
+                jdis = jm_appendint_1__hI((l_stringBuffer), jr_aget(jr_aget((l_array), (l_index)), (l_index2)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (l_index2 < ji((jr_alen(jr_aget((l_array), (l_index))) - 1))) THEN
+                IF ((l_index2 < ji((jr_alen(jr_aget((l_array), (l_index))) - 1))) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_append_1__hS((l_stringBuffer), jr_str(", "))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
@@ -153,11 +157,13 @@ FUNCTION IntArrayUtil__s_toString_1__pA__xintAA&& (p_array AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (l_index < ji((jr_alen((l_array)) - 1))) THEN
+            IF ((l_index < ji((jr_alen((l_array)) - 1))) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_str(", " + CHR$(10)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
@@ -193,7 +199,7 @@ FUNCTION IntArrayUtil__s_toString_1__pA__xintAAA&& (p_array AS _INTEGER64)
                     l_index = ji((l_index + 1))
                 END IF
                 jfirst_N66973 = 0
-                IF (NOT (l_index < jr_alen((l_array)))) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_array))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jm_append_1__hS((l_stringBuffer), jr_str("{"))
@@ -208,7 +214,7 @@ FUNCTION IntArrayUtil__s_toString_1__pA__xintAAA&& (p_array AS _INTEGER64)
                         l_index2 = ji((l_index2 + 1))
                     END IF
                     jfirst_N67008 = 0
-                    IF (NOT (l_index2 < jr_alen(jr_aget((l_array), (l_index))))) THEN
+                    IF ((jexc <> 0) _ORELSE (NOT (l_index2 < jr_alen(jr_aget((l_array), (l_index)))) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
                 jdis = jm_append_1__hS((l_stringBuffer), jr_str("{"))
@@ -223,18 +229,20 @@ FUNCTION IntArrayUtil__s_toString_1__pA__xintAAA&& (p_array AS _INTEGER64)
                             l_index3 = ji((l_index3 + 1))
                         END IF
                         jfirst_N67043 = 0
-                        IF (NOT (l_index3 < jr_alen(jr_aget(jr_aget((l_array), (l_index)), (l_index2))))) THEN
+                        IF ((jexc <> 0) _ORELSE (NOT (l_index3 < jr_alen(jr_aget(jr_aget((l_array), (l_index)), (l_index2)))) _ORELSE (jexc <> 0))) THEN
                             EXIT DO
                         END IF
-                    jdis = jm_appendint_1__hU((l_stringBuffer), ji(jr_aget(jr_aget(jr_aget((l_array), (l_index)), (l_index2)), (l_index3))))
+                    jdis = jm_appendint_1__hI((l_stringBuffer), jr_aget(jr_aget(jr_aget((l_array), (l_index)), (l_index2)), (l_index3)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    IF (l_index3 < ji((jr_alen(jr_aget(jr_aget((l_array), (l_index)), (l_index2))) - 1))) THEN
+                    IF ((l_index3 < ji((jr_alen(jr_aget(jr_aget((l_array), (l_index)), (l_index2))) - 1))) _ANDALSO (jexc = 0)) THEN
                         jdis = jm_append_1__hS((l_stringBuffer), jr_str(", "))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     END IF
                     LOOP
                 IF (jexc <> 0) THEN
@@ -244,11 +252,13 @@ FUNCTION IntArrayUtil__s_toString_1__pA__xintAAA&& (p_array AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (l_index2 < ji((jr_alen(jr_aget((l_array), (l_index))) - 1))) THEN
+                IF ((l_index2 < ji((jr_alen(jr_aget((l_array), (l_index))) - 1))) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_append_1__hS((l_stringBuffer), jr_str(", "))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
@@ -258,11 +268,13 @@ FUNCTION IntArrayUtil__s_toString_1__pA__xintAAA&& (p_array AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (l_index < ji((jr_alen((l_array)) - 1))) THEN
+            IF ((l_index < ji((jr_alen((l_array)) - 1))) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_str(", " + CHR$(10)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN

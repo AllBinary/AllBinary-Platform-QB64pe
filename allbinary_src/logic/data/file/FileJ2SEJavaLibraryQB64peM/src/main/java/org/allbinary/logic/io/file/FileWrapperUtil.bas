@@ -72,7 +72,7 @@ FUNCTION FileWrapperUtil__s_wrapFiles_1__pA&& (p_files AS _INTEGER64)
                         l_index = ji((l_index - 1))
                     END IF
                     jfirst_N67319 = 0
-                    IF (NOT (l_index >= 0)) THEN
+                    IF ((jexc <> 0) _ORELSE (NOT (l_index >= 0) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
                 jdis = jr_aset((l_abFileArray), (l_index), AbFile__new_1(jr_aget((l_files), (l_index))))
@@ -112,6 +112,9 @@ FUNCTION FileWrapperUtil__s_wrapFile_1__pO&& (p_file AS _INTEGER64)
     l_file = p_file
         DO
             FileWrapperUtil__s_wrapFile_1__pO = AbFile__new_1((l_file))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP

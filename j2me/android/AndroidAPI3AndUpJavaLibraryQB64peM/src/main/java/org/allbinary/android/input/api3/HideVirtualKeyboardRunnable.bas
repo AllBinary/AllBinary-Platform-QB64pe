@@ -89,13 +89,15 @@ FUNCTION HideVirtualKeyboardRunnable__m_run_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_getWindowToken_0((l_view)) = 0) THEN
+            IF ((jm_getWindowToken_0((l_view)) = 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(HideVirtualKeyboardRunnable__uget_logUtil((this)), jr_str("Unable to hide virtual keyboard as window token is null - This usually happens during loading when the view is not attached to a window"), (this), jgetf_RUN((l_commonStrings)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
                 HideVirtualKeyboardRunnable__m_run_0 = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_token = jm_getWindowToken_0((l_view))
             IF (jexc <> 0) THEN

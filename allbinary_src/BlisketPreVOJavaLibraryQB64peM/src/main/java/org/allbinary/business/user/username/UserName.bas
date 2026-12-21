@@ -111,18 +111,24 @@ FUNCTION UserName__m_isValid_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
         DO
             UserName__m_isValid_0 = jm_isValid_1__hS((this), UserName__uget_userName((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(UserName__uget_logUtil((this)), jr_str("Failed to validate form"), (this), jr_str("isUserNameValid()"), (l_e))
                 IF (jexc <> 0) THEN
                     UserName__m_isValid_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                UserName__m_isValid_0 = 0
+                EXIT FUNCTION
             END IF
             UserName__m_isValid_0 = 0
             EXIT FUNCTION
@@ -158,20 +164,32 @@ FUNCTION UserName__m_isValid_1__pS&& (this AS _INTEGER64, p_aUserName AS _INTEGE
                 EXIT DO
             END IF
             l_valid = jgetf_TRUE((l_booleanFactory))
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VALIDATION(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VALIDATION(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(UserName__uget_logUtil((this)), jr_concat(jr_str("UserName: "), (l_aUserName)), (this), jgetf_IS_VALID((l_commonStrings)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (jnot(jm_isValidRequired_3__hSII(StringValidationUtil__s_getInstance_0, (l_aUserName), 5, UserData__sget_MAXLEN)) <> 0) THEN
-                IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VALIDATION(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jnot(jm_isValidRequired_3__hSII(StringValidationUtil__s_getInstance_0, (l_aUserName), 5, UserData__sget_MAXLEN)) <> 0) _ANDALSO (jexc = 0)) THEN
+                IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VALIDATION(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_putF_3__hSOS(UserName__uget_logUtil((this)), jr_str("UserName is invalid"), (this), jgetf_IS_VALID((l_commonStrings)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
-                l_valid = jgetf_FALSE((l_booleanFactory))
+                jdis = jasg(l_valid, jgetf_FALSE((l_booleanFactory)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             UserName__m_isValid_1__pS = l_valid
             EXIT FUNCTION
@@ -180,12 +198,15 @@ FUNCTION UserName__m_isValid_1__pS&& (this AS _INTEGER64, p_aUserName AS _INTEGE
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(UserName__uget_logUtil((this)), jr_str("Failed to validate form"), (this), jgetf_IS_VALID((l_commonStrings)), (l_e))
                 IF (jexc <> 0) THEN
                     UserName__m_isValid_1__pS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                UserName__m_isValid_1__pS = 0
+                EXIT FUNCTION
             END IF
             UserName__m_isValid_1__pS = 0
             EXIT FUNCTION
@@ -201,8 +222,11 @@ FUNCTION UserName__s_getValidationInfo_1__pS&& (p_aUserName AS _INTEGER64)
     DIM l_aUserName AS _INTEGER64
     jdis = UserName__clinit
     l_aUserName = p_aUserName
-        IF (jnot(jm_isValidRequired_3__hSII(StringValidationUtil__s_getInstance_0, (l_aUserName), 5, UserData__sget_MAXLEN)) <> 0) THEN
+        IF ((jnot(jm_isValidRequired_3__hSII(StringValidationUtil__s_getInstance_0, (l_aUserName), 5, UserData__sget_MAXLEN)) <> 0) _ANDALSO (jexc = 0)) THEN
             UserName__s_getValidationInfo_1__pS = jr_str("Please enter a User Name with more than 5 characters.<br/>")
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            UserName__s_getValidationInfo_1__pS = 0
             EXIT FUNCTION
         END IF
         UserName__s_getValidationInfo_1__pS = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)

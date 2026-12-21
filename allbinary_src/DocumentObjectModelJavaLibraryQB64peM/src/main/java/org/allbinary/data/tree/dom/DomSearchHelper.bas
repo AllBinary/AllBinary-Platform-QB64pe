@@ -82,9 +82,11 @@ FUNCTION DomSearchHelper__s_getNodeNoThrow_2__pSO&& (p_nodeName AS _INTEGER64, p
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_compareTo_1__hS(jm_getNodeName_0((l_node)), (l_nodeName)) = 0) THEN
+            IF ((jm_compareTo_1__hS(jm_getNodeName_0((l_node)), (l_nodeName)) = 0) _ANDALSO (jexc = 0)) THEN
                 DomSearchHelper__s_getNodeNoThrow_2__pSO = l_node
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
@@ -199,11 +201,13 @@ FUNCTION DomSearchHelper__s_getAllNodesNoThrow_2__pSO&& (p_nodeName AS _INTEGER6
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_compareTo_1__hS(jm_getNodeName_0((l_node)), (l_nodeName)) = 0) THEN
+            IF ((jm_compareTo_1__hS(jm_getNodeName_0((l_node)), (l_nodeName)) = 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_add_1__hO__xNode((l_nodeVector), (l_node))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN

@@ -71,7 +71,7 @@ FUNCTION InputRobotFactory__init_0&& (this AS _INTEGER64)
     DIM l_screens AS _INTEGER64
     DIM l_inputRobotInterface AS _INTEGER64
     DIM l_i AS _INTEGER64
-    DIM jfirst_N70473 AS _INTEGER64
+    DIM jfirst_N70487 AS _INTEGER64
     DIM l_e AS _INTEGER64
     jdis = Object__init_0((this))
     IF (jexc <> 0) THEN
@@ -91,16 +91,16 @@ FUNCTION InputRobotFactory__init_0&& (this AS _INTEGER64)
             l_inputRobotInterface = 0
             
                 l_i = 0
-                jfirst_N70473 = -1
+                jfirst_N70487 = -1
                 DO
-                    IF (NOT jfirst_N70473) THEN
+                    IF (NOT jfirst_N70487) THEN
                         l_i = ji((l_i + 1))
                     END IF
-                    jfirst_N70473 = 0
-                    IF (NOT (l_i < jr_alen((l_screens)))) THEN
+                    jfirst_N70487 = 0
+                    IF ((jexc <> 0) _ORELSE (NOT (l_i < jr_alen((l_screens))) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
-                l_inputRobotInterface = InputRobot__new_1(jr_aget((l_screens), (l_i)))
+                jdis = jasg(l_inputRobotInterface, InputRobot__new_1(jr_aget((l_screens), (l_i))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -179,7 +179,7 @@ FUNCTION InputRobotFactory__m_add_1__pO__xInputRobotInterface&& (this AS _INTEGE
         END IF
         IF (InputRobotFactory__uget_helpSetListenerInterface((this)) <> 0) THEN
             IF (l_helpSet <> 0) THEN
-                IF (jnot(JavaHelpSetNotifier__s_isNotified_1__hO__xHelpSet((l_helpSet))) <> 0) THEN
+                IF ((jnot(JavaHelpSetNotifier__s_isNotified_1__hO__xHelpSet((l_helpSet))) <> 0) _ANDALSO (jexc = 0)) THEN
                     l_helpSetEvent = HelpSetEvent__new_3((this), (l_helpSet), HelpSetEvent__sget_HELPSET_ADDED)
                     IF (jexc <> 0) THEN
                         InputRobotFactory__m_add_1__pO__xInputRobotInterface = 0
@@ -190,6 +190,9 @@ FUNCTION InputRobotFactory__m_add_1__pO__xInputRobotInterface&& (this AS _INTEGE
                         InputRobotFactory__m_add_1__pO__xInputRobotInterface = 0
                         EXIT FUNCTION
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    InputRobotFactory__m_add_1__pO__xInputRobotInterface = 0
+                    EXIT FUNCTION
                 END IF
             ELSE
                 jdis = jm_putF_3__hSOS(InputRobotFactory__uget_logUtil((this)), jr_concat(jr_str("Null HelpSet For: "), jm_getName_0((l_inputRobotInterface))), (this), jr_str("add"))
@@ -213,7 +216,7 @@ FUNCTION InputRobotFactory__m_loadLibraries_0&& (this AS _INTEGER64)
     DIM l_nameArray AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N71722 AS _INTEGER64
+    DIM jfirst_N71736 AS _INTEGER64
     DIM l_inputRobotInterface AS _INTEGER64
         l_set = jm_keySet_0(jm_get_0((this)))
         IF (jexc <> 0) THEN
@@ -231,14 +234,18 @@ FUNCTION InputRobotFactory__m_loadLibraries_0&& (this AS _INTEGER64)
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_nameArray))
+        IF (jexc <> 0) THEN
+            InputRobotFactory__m_loadLibraries_0 = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = 0
-            jfirst_N71722 = -1
+            jfirst_N71736 = -1
             DO
-                IF (NOT jfirst_N71722) THEN
+                IF (NOT jfirst_N71736) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N71722 = 0
+                jfirst_N71736 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -279,7 +286,7 @@ FUNCTION InputRobotFactory__s_loadLibraries_1__pO&& (p_collection AS _INTEGER64)
             InputRobotFactory__s_loadLibraries_1__pO = 0
             EXIT FUNCTION
         END IF
-        DO WHILE (jm_hasNext_0((l_iterator)) <> 0)
+        DO WHILE ((jm_hasNext_0((l_iterator)) <> 0) _ANDALSO (jexc = 0))
             jdis = InputRobotFactory__s_loadLibrary_1__hO__xInputRobotInterface(jm_next_0((l_iterator)))
             IF (jexc <> 0) THEN
                 EXIT DO
@@ -303,7 +310,7 @@ FUNCTION InputRobotFactory__s_loadLibrary_1__pO&& (p_inputRobotInterface AS _INT
             InputRobotFactory__s_loadLibrary_1__pO = 0
             EXIT FUNCTION
         END IF
-        IF (InterfaceUtil__s_isImplemented_2__hUO__xClass_InputRobotInterface(jr_str("SecuredNativeLibraryInterface"), (l_inputRobotInterface)) <> 0) THEN
+        IF ((InterfaceUtil__s_isImplemented_2__hUO__xClass_InputRobotInterface(jr_str("SecuredNativeLibraryInterface"), (l_inputRobotInterface)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSSS((l_logUtil), jr_concat(jr_str("Loading Library: "), jm_getName_0((l_inputRobotInterface))), jr_str("InputRobotFactory"), jr_str("loadLibraries"))
             IF (jexc <> 0) THEN
                 InputRobotFactory__s_loadLibrary_1__pO = 0
@@ -315,6 +322,9 @@ FUNCTION InputRobotFactory__s_loadLibrary_1__pO&& (p_inputRobotInterface AS _INT
                 InputRobotFactory__s_loadLibrary_1__pO = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            InputRobotFactory__s_loadLibrary_1__pO = 0
+            EXIT FUNCTION
         END IF
     InputRobotFactory__s_loadLibrary_1__pO = 0
     EXIT FUNCTION
@@ -325,7 +335,7 @@ FUNCTION InputRobotFactory__m_unloadLibraries_0&& (this AS _INTEGER64)
     DIM l_inputRobotArray AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N72737 AS _INTEGER64
+    DIM jfirst_N72751 AS _INTEGER64
     DIM l_securedNativeLibraryInterface AS _INTEGER64
         jdis = jm_putF_3__hSOS(InputRobotFactory__uget_logUtil((this)), jr_str("Unloading Libraries"), (this), jr_str("unloadLibraries"))
         IF (jexc <> 0) THEN
@@ -344,14 +354,18 @@ FUNCTION InputRobotFactory__m_unloadLibraries_0&& (this AS _INTEGER64)
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_inputRobotArray))
+        IF (jexc <> 0) THEN
+            InputRobotFactory__m_unloadLibraries_0 = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = 0
-            jfirst_N72737 = -1
+            jfirst_N72751 = -1
             DO
-                IF (NOT jfirst_N72737) THEN
+                IF (NOT jfirst_N72751) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N72737 = 0
+                jfirst_N72751 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -359,7 +373,7 @@ FUNCTION InputRobotFactory__m_unloadLibraries_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (InterfaceUtil__s_isImplemented_2__hUO__xClass_InputRobotInterface(jr_str("SecuredNativeLibraryInterface"), (l_inputRobotInterface)) <> 0) THEN
+            IF ((InterfaceUtil__s_isImplemented_2__hUO__xClass_InputRobotInterface(jr_str("SecuredNativeLibraryInterface"), (l_inputRobotInterface)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(InputRobotFactory__uget_logUtil((this)), jr_concat(jr_str("Unloading Library: "), jm_getName_0((l_inputRobotInterface))), (this), jr_str("unloadLibraries"))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -369,6 +383,8 @@ FUNCTION InputRobotFactory__m_unloadLibraries_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN

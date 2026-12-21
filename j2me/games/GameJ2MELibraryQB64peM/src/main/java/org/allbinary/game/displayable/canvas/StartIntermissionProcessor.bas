@@ -72,7 +72,7 @@ FUNCTION StartIntermissionProcessor__new_1&& (p_gameCanvas AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION StartIntermissionProcessor__m_process_0&& (this AS _INTEGER64)
-        IF (jm_isElapsedTNT_1__hL(jm_getTimeDelayHelper_0(jm_getStartIntermissionInterface_0(StartIntermissionProcessor__uget_gameCanvas((this)))), StartIntermissionProcessor__uget_WAIT((this))) <> 0) THEN
+        IF ((jm_isElapsedTNT_1__hL(jm_getTimeDelayHelper_0(jm_getStartIntermissionInterface_0(StartIntermissionProcessor__uget_gameCanvas((this)))), StartIntermissionProcessor__uget_WAIT((this))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(StartIntermissionProcessor__uget_logUtil((this)), jr_str("Intermission End"), (this), jgetf_PROCESS(StartIntermissionProcessor__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
                 StartIntermissionProcessor__m_process_0 = 0
@@ -83,6 +83,9 @@ FUNCTION StartIntermissionProcessor__m_process_0&& (this AS _INTEGER64)
                 StartIntermissionProcessor__m_process_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            StartIntermissionProcessor__m_process_0 = 0
+            EXIT FUNCTION
         END IF
     StartIntermissionProcessor__m_process_0 = 0
     EXIT FUNCTION

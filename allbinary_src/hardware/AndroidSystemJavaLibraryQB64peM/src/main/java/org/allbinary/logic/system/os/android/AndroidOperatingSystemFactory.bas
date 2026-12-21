@@ -99,17 +99,21 @@ FUNCTION AndroidOperatingSystemFactory__m_getOperatingSystemInstance_0&& (this A
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_compareTo_2__hSS(AndroidOperatingSystemFactory__uget_tsUtil((this)), (l_osName), jgetf_ANDROID(OperatingSystems__s_getInstance_0)) = 0) THEN
-                l_GenericOperatingSystem = AndroidOS__new_0
+            IF ((jm_compareTo_2__hSS(AndroidOperatingSystemFactory__uget_tsUtil((this)), (l_osName), jgetf_ANDROID(OperatingSystems__s_getInstance_0)) = 0) _ANDALSO (jexc = 0)) THEN
+                jdis = jasg(l_GenericOperatingSystem, AndroidOS__new_0)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
-                IF (jm_isUnknownSpecificOSAllowed_0(OperatingSystems__s_getInstance_0) <> 0) THEN
-                    l_GenericOperatingSystem = AndroidOS__new_0
+                IF ((jm_isUnknownSpecificOSAllowed_0(OperatingSystems__s_getInstance_0) <> 0) _ANDALSO (jexc = 0)) THEN
+                    jdis = jasg(l_GenericOperatingSystem, AndroidOS__new_0)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 ELSE
                     jdis = jthrow(Exception__new_1(jr_concat(jr_str("Specific Android OS Not Supported: "), (l_osName))))
                     IF (jexc <> 0) THEN

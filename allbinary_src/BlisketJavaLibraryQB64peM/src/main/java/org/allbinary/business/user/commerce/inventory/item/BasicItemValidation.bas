@@ -75,97 +75,141 @@ FUNCTION BasicItemValidation__m_isValid_0&& (this AS _INTEGER64)
     DIM l_stringValidationUtil AS _INTEGER64
     DIM l_e AS _INTEGER64
         DO
-            IF (((jm_getId_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getId_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getId_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXNUM)) THEN
+            IF ((((jm_getId_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getId_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getId_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXNUM)) _ANDALSO (jexc = 0)) THEN
                 BasicItemValidation__m_isValid_0 = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_stringValidationUtil = StringValidationUtil__s_getInstance_0
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF ((jm_getId_0(BasicItemValidation__uget_itemInterface((this))) <> 0) _ANDALSO (jnot(jm_isNumber_1__hS((l_stringValidationUtil), jm_getId_0(BasicItemValidation__uget_itemInterface((this))))) <> 0)) THEN
+            IF (((jm_getId_0(BasicItemValidation__uget_itemInterface((this))) <> 0) _ANDALSO (jnot(jm_isNumber_1__hS((l_stringValidationUtil), jm_getId_0(BasicItemValidation__uget_itemInterface((this))))) <> 0)) _ANDALSO (jexc = 0)) THEN
                 BasicItemValidation__m_isValid_0 = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (((jm_getNumber_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getNumber_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getNumber_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXNUM)) THEN
+            IF ((((jm_getNumber_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getNumber_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getNumber_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXNUM)) _ANDALSO (jexc = 0)) THEN
                 BasicItemValidation__m_isValid_0 = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF ((jm_getNumber_0(BasicItemValidation__uget_itemInterface((this))) <> 0) _ANDALSO (jnot(jm_isNumber_1__hS((l_stringValidationUtil), jm_getNumber_0(BasicItemValidation__uget_itemInterface((this))))) <> 0)) THEN
+            IF (((jm_getNumber_0(BasicItemValidation__uget_itemInterface((this))) <> 0) _ANDALSO (jnot(jm_isNumber_1__hS((l_stringValidationUtil), jm_getNumber_0(BasicItemValidation__uget_itemInterface((this))))) <> 0)) _ANDALSO (jexc = 0)) THEN
                 BasicItemValidation__m_isValid_0 = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (((jm_getInBaskets_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getInBaskets_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getInBaskets_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXNUM)) THEN
+            IF ((((jm_getInBaskets_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getInBaskets_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getInBaskets_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXNUM)) _ANDALSO (jexc = 0)) THEN
                 BasicItemValidation__m_isValid_0 = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF ((jm_getInBaskets_0(BasicItemValidation__uget_itemInterface((this))) <> 0) _ANDALSO (jnot(jm_isNumber_1__hS((l_stringValidationUtil), jm_getInBaskets_0(BasicItemValidation__uget_itemInterface((this))))) <> 0)) THEN
+            IF (((jm_getInBaskets_0(BasicItemValidation__uget_itemInterface((this))) <> 0) _ANDALSO (jnot(jm_isNumber_1__hS((l_stringValidationUtil), jm_getInBaskets_0(BasicItemValidation__uget_itemInterface((this))))) <> 0)) _ANDALSO (jexc = 0)) THEN
                 BasicItemValidation__m_isValid_0 = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (((jm_getWeight_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getWeight_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getWeight_0(BasicItemValidation__uget_itemInterface((this)))) > BasicItemValidation__uget_MAXWEIGHT((this)))) THEN
+            IF ((((jm_getWeight_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getWeight_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getWeight_0(BasicItemValidation__uget_itemInterface((this)))) > BasicItemValidation__uget_MAXWEIGHT((this)))) _ANDALSO (jexc = 0)) THEN
                 BasicItemValidation__m_isValid_0 = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF ((jm_getWeight_0(BasicItemValidation__uget_itemInterface((this))) <> 0) _ANDALSO (jnot(jm_isNumber_1__hS((l_stringValidationUtil), jm_getWeight_0(BasicItemValidation__uget_itemInterface((this))))) <> 0)) THEN
+            IF (((jm_getWeight_0(BasicItemValidation__uget_itemInterface((this))) <> 0) _ANDALSO (jnot(jm_isNumber_1__hS((l_stringValidationUtil), jm_getWeight_0(BasicItemValidation__uget_itemInterface((this))))) <> 0)) _ANDALSO (jexc = 0)) THEN
                 BasicItemValidation__m_isValid_0 = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (((jm_getEnabled_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getEnabled_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getEnabled_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXSTRING)) THEN
+            IF ((((jm_getEnabled_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getEnabled_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getEnabled_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXSTRING)) _ANDALSO (jexc = 0)) THEN
                 BasicItemValidation__m_isValid_0 = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (((jm_getNewOrUsed_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getNewOrUsed_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getNewOrUsed_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXSTRING)) THEN
+            IF ((((jm_getNewOrUsed_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getNewOrUsed_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getNewOrUsed_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXSTRING)) _ANDALSO (jexc = 0)) THEN
                 BasicItemValidation__m_isValid_0 = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (((jm_getSummary_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getSummary_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getSummary_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXSTRING)) THEN
+            IF ((((jm_getSummary_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getSummary_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getSummary_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXSTRING)) _ANDALSO (jexc = 0)) THEN
                 BasicItemValidation__m_isValid_0 = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (((jm_getDescription_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getDescription_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getDescription_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXBLOB)) THEN
+            IF ((((jm_getDescription_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getDescription_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getDescription_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXBLOB)) _ANDALSO (jexc = 0)) THEN
                 BasicItemValidation__m_isValid_0 = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (((jm_getKeywords_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getKeywords_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getKeywords_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXSTRING)) THEN
+            IF ((((jm_getKeywords_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getKeywords_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getKeywords_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXSTRING)) _ANDALSO (jexc = 0)) THEN
                 BasicItemValidation__m_isValid_0 = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (((jm_getCategory_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getCategory_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getCategory_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXSTRING)) THEN
+            IF ((((jm_getCategory_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getCategory_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getCategory_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXSTRING)) _ANDALSO (jexc = 0)) THEN
                 BasicItemValidation__m_isValid_0 = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (((jm_getType_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getType_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getType_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXSTRING)) THEN
+            IF ((((jm_getType_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getType_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getType_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXSTRING)) _ANDALSO (jexc = 0)) THEN
                 BasicItemValidation__m_isValid_0 = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF ((jm_getPrice_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jnot(jm_isValid_0(jm_getPrice_0(BasicItemValidation__uget_itemInterface((this))))) <> 0)) THEN
+            IF (((jm_getPrice_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jnot(jm_isValid_0(jm_getPrice_0(BasicItemValidation__uget_itemInterface((this))))) <> 0)) _ANDALSO (jexc = 0)) THEN
                 BasicItemValidation__m_isValid_0 = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (((jm_getCustoms_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getCustoms_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getCustoms_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXNUM)) THEN
+            IF ((((jm_getCustoms_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getCustoms_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getCustoms_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXNUM)) _ANDALSO (jexc = 0)) THEN
                 BasicItemValidation__m_isValid_0 = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (((jm_getDownloads_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getDownloads_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getDownloads_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXNUM)) THEN
+            IF ((((jm_getDownloads_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getDownloads_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getDownloads_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXNUM)) _ANDALSO (jexc = 0)) THEN
                 BasicItemValidation__m_isValid_0 = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (((jm_getGroups_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getGroups_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getGroups_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXNUM)) THEN
+            IF ((((jm_getGroups_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getGroups_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getGroups_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXNUM)) _ANDALSO (jexc = 0)) THEN
                 BasicItemValidation__m_isValid_0 = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (((jm_getOptions_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getOptions_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getOptions_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXNUM)) THEN
+            IF ((((jm_getOptions_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getOptions_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getOptions_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXNUM)) _ANDALSO (jexc = 0)) THEN
                 BasicItemValidation__m_isValid_0 = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (((jm_getPermissions_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getPermissions_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getPermissions_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXNUM)) THEN
+            IF ((((jm_getPermissions_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getPermissions_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getPermissions_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXNUM)) _ANDALSO (jexc = 0)) THEN
                 BasicItemValidation__m_isValid_0 = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (((jm_getSpecials_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getSpecials_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getSpecials_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXNUM)) THEN
+            IF ((((jm_getSpecials_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getSpecials_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getSpecials_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXNUM)) _ANDALSO (jexc = 0)) THEN
                 BasicItemValidation__m_isValid_0 = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             BasicItemValidation__m_isValid_0 = 1
             EXIT FUNCTION
@@ -174,12 +218,15 @@ FUNCTION BasicItemValidation__m_isValid_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(BasicItemValidation__uget_logUtil((this)), jr_str("Failed to validate form"), (this), jgetf_IS_VALID(BasicItemValidation__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     BasicItemValidation__m_isValid_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                BasicItemValidation__m_isValid_0 = 0
+                EXIT FUNCTION
             END IF
             BasicItemValidation__m_isValid_0 = 0
             EXIT FUNCTION
@@ -200,155 +247,205 @@ FUNCTION BasicItemValidation__m_validationInfo_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (((jm_getId_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getId_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getId_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXNUM)) THEN
+            IF ((((jm_getId_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getId_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getId_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXNUM)) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_concat(jr_str("Id is invalid. Must be number < "), jr_strOfLong(AbSqlData__sget_MAXNUM)), jr_str(" and > 0 digits.<br />")))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_stringValidationUtil = StringValidationUtil__s_getInstance_0
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF ((jm_getId_0(BasicItemValidation__uget_itemInterface((this))) <> 0) _ANDALSO (jnot(jm_isNumber_1__hS((l_stringValidationUtil), jm_getId_0(BasicItemValidation__uget_itemInterface((this))))) <> 0)) THEN
+            IF (((jm_getId_0(BasicItemValidation__uget_itemInterface((this))) <> 0) _ANDALSO (jnot(jm_isNumber_1__hS((l_stringValidationUtil), jm_getId_0(BasicItemValidation__uget_itemInterface((this))))) <> 0)) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_str("Id is invalid. Must be > 0.<br />"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (((jm_getNumber_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getNumber_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getNumber_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXNUM)) THEN
+            IF ((((jm_getNumber_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getNumber_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getNumber_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXNUM)) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_concat(jr_str("Number of items is invalid. Must be number < "), jr_strOfLong(AbSqlData__sget_MAXNUM)), jr_str(" and > 0 digits.<br />")))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF ((jm_getNumber_0(BasicItemValidation__uget_itemInterface((this))) <> 0) _ANDALSO (jnot(jm_isNumber_1__hS((l_stringValidationUtil), jm_getNumber_0(BasicItemValidation__uget_itemInterface((this))))) <> 0)) THEN
+            IF (((jm_getNumber_0(BasicItemValidation__uget_itemInterface((this))) <> 0) _ANDALSO (jnot(jm_isNumber_1__hS((l_stringValidationUtil), jm_getNumber_0(BasicItemValidation__uget_itemInterface((this))))) <> 0)) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_str("Number of items value is not a valid number.<br />"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (((jm_getInBaskets_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getInBaskets_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getInBaskets_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXNUM)) THEN
+            IF ((((jm_getInBaskets_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getInBaskets_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getInBaskets_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXNUM)) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_concat(jr_str("Number in baskets is invalid. Must be < "), jr_strOfLong(AbSqlData__sget_MAXNUM)), jr_str(" and > 0 digits.<br />")))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF ((jm_getInBaskets_0(BasicItemValidation__uget_itemInterface((this))) <> 0) _ANDALSO (jnot(jm_isNumber_1__hS((l_stringValidationUtil), jm_getInBaskets_0(BasicItemValidation__uget_itemInterface((this))))) <> 0)) THEN
+            IF (((jm_getInBaskets_0(BasicItemValidation__uget_itemInterface((this))) <> 0) _ANDALSO (jnot(jm_isNumber_1__hS((l_stringValidationUtil), jm_getInBaskets_0(BasicItemValidation__uget_itemInterface((this))))) <> 0)) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_str("In Baskets value is not a valid number.<br />"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (((jm_getWeight_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getWeight_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getWeight_0(BasicItemValidation__uget_itemInterface((this)))) > BasicItemValidation__uget_MAXWEIGHT((this)))) THEN
+            IF ((((jm_getWeight_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getWeight_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getWeight_0(BasicItemValidation__uget_itemInterface((this)))) > BasicItemValidation__uget_MAXWEIGHT((this)))) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_concat(jr_str("Weight value is invalid. Must be < "), jr_strOfLong(BasicItemValidation__uget_MAXWEIGHT((this)))), jr_str(" and > 0 digits.<br />")))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF ((jm_getWeight_0(BasicItemValidation__uget_itemInterface((this))) <> 0) _ANDALSO (jnot(jm_isNumber_1__hS((l_stringValidationUtil), jm_getWeight_0(BasicItemValidation__uget_itemInterface((this))))) <> 0)) THEN
+            IF (((jm_getWeight_0(BasicItemValidation__uget_itemInterface((this))) <> 0) _ANDALSO (jnot(jm_isNumber_1__hS((l_stringValidationUtil), jm_getWeight_0(BasicItemValidation__uget_itemInterface((this))))) <> 0)) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_str("Weight value is not a valid number.<br />"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (((jm_getEnabled_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getEnabled_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getEnabled_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXSTRING)) THEN
+            IF ((((jm_getEnabled_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getEnabled_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getEnabled_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXSTRING)) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_concat(jr_str("For Sale value is invalid. Must be < "), jr_strOfLong(AbSqlData__sget_MAXSTRING)), jr_str(" and > 0 characters long.<br />")))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (((jm_getNewOrUsed_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getNewOrUsed_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getNewOrUsed_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXSTRING)) THEN
+            IF ((((jm_getNewOrUsed_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getNewOrUsed_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getNewOrUsed_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXSTRING)) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_concat(jr_str("New Or Used value is invalid. Must be < "), jr_strOfLong(AbSqlData__sget_MAXSTRING)), jr_str(" and > 0 characters long.<br />")))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (((jm_getSummary_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getSummary_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getSummary_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXSTRING)) THEN
+            IF ((((jm_getSummary_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getSummary_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getSummary_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXSTRING)) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_concat(jr_str("Summary value is invalid. Must be < "), jr_strOfLong(AbSqlData__sget_MAXSTRING)), jr_str(" and > 0 characters long.<br />")))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (((jm_getDescription_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getDescription_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getDescription_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXBLOB)) THEN
+            IF ((((jm_getDescription_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getDescription_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getDescription_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXBLOB)) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_concat(jr_str("Description value is invalid. Must be < "), jr_strOfLong(AbSqlData__sget_MAXBLOB)), jr_str(" and > 0 characters long.<br />")))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (((jm_getKeywords_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getKeywords_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getKeywords_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXSTRING)) THEN
+            IF ((((jm_getKeywords_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getKeywords_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getKeywords_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXSTRING)) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_concat(jr_str("Keywords value is invalid. Must be < "), jr_strOfLong(AbSqlData__sget_MAXSTRING)), jr_str(" and > 0 characters long.<br />")))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (((jm_getCategory_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getCategory_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getCategory_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXSTRING)) THEN
+            IF ((((jm_getCategory_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getCategory_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getCategory_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXSTRING)) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_concat(jr_str("Category value is invalid. Must be < "), jr_strOfLong(AbSqlData__sget_MAXSTRING)), jr_str(" and > 0 characters long.<br />")))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (((jm_getType_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getType_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getType_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXSTRING)) THEN
+            IF ((((jm_getType_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getType_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getType_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXSTRING)) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_concat(jr_str("Type value is invalid. Must be < "), jr_strOfLong(AbSqlData__sget_MAXSTRING)), jr_str(" and > 0 characters long.<br />")))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF ((jm_getPrice_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jnot(jm_isValid_0(jm_getPrice_0(BasicItemValidation__uget_itemInterface((this))))) <> 0)) THEN
+            IF (((jm_getPrice_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jnot(jm_isValid_0(jm_getPrice_0(BasicItemValidation__uget_itemInterface((this))))) <> 0)) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_concat(jr_str("Price value is invalid. Must be < "), jr_strOfLong(BasicItemValidation__uget_MAXPRICE((this)))), jr_str(" and > 0 in length.<br />")))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (((jm_getCustoms_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getCustoms_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getCustoms_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXNUM)) THEN
+            IF ((((jm_getCustoms_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getCustoms_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getCustoms_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXNUM)) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_concat(jr_str("Custom items value is invalid. Must be number < "), jr_strOfLong(AbSqlData__sget_MAXNUM)), jr_str(" and > 0 digits.<br />")))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (((jm_getDownloads_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getDownloads_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getDownloads_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXNUM)) THEN
+            IF ((((jm_getDownloads_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getDownloads_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getDownloads_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXNUM)) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_concat(jr_str("Downloadable item value is invalid. Must be number < "), jr_strOfLong(AbSqlData__sget_MAXNUM)), jr_str(" and > 0 digits.<br />")))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (((jm_getGroups_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getGroups_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getGroups_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXNUM)) THEN
+            IF ((((jm_getGroups_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getGroups_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getGroups_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXNUM)) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_concat(jr_str("Group item value is invalid. Must be number < "), jr_strOfLong(AbSqlData__sget_MAXNUM)), jr_str(" and > 0 digits.<br />")))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (((jm_getOptions_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getOptions_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getOptions_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXNUM)) THEN
+            IF ((((jm_getOptions_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getOptions_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getOptions_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXNUM)) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_concat(jr_str("Option item value is invalid. Must be number < "), jr_strOfLong(AbSqlData__sget_MAXNUM)), jr_str(" and > 0 digits.<br />")))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (((jm_getPermissions_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getPermissions_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getPermissions_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXNUM)) THEN
+            IF ((((jm_getPermissions_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getPermissions_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getPermissions_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXNUM)) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_concat(jr_str("Permission item value is invalid. Must be number < "), jr_strOfLong(AbSqlData__sget_MAXNUM)), jr_str(" and > 0 digits.<br />")))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF (((jm_getSpecials_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getSpecials_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getSpecials_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXNUM)) THEN
+            IF ((((jm_getSpecials_0(BasicItemValidation__uget_itemInterface((this))) = 0) _ORELSE (jm_length_0(jm_getSpecials_0(BasicItemValidation__uget_itemInterface((this)))) < 1)) _ORELSE (jm_length_0(jm_getSpecials_0(BasicItemValidation__uget_itemInterface((this)))) > AbSqlData__sget_MAXNUM)) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_concat(jr_str("Special item value is invalid. Must be number < "), jr_strOfLong(AbSqlData__sget_MAXNUM)), jr_str(" and > 0 digits.<br />")))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             BasicItemValidation__m_validationInfo_0 = jm_toString_0((l_stringBuffer))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(BasicItemValidation__uget_logUtil((this)), jr_str("Failed to generate validation error info"), (this), jr_str("validationInfo()"), (l_e))
                 IF (jexc <> 0) THEN
                     BasicItemValidation__m_validationInfo_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                BasicItemValidation__m_validationInfo_0 = 0
+                EXIT FUNCTION
             END IF
             BasicItemValidation__m_validationInfo_0 = jr_str("Error Validating Form")
             EXIT FUNCTION

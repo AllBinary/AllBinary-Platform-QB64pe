@@ -54,7 +54,7 @@ FUNCTION TimeIntervalActionScriptCondition__init_1&& (this AS _INTEGER64, p_node
     DIM l_actionNode AS _INTEGER64
     DIM l_nodeList AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N71645 AS _INTEGER64
+    DIM jfirst_N71659 AS _INTEGER64
     DIM l_childNode AS _INTEGER64
     DIM l_interval AS _INTEGER64
     l_node = p_node
@@ -77,20 +77,20 @@ FUNCTION TimeIntervalActionScriptCondition__init_1&& (this AS _INTEGER64, p_node
             END IF
             
                 l_index = 0
-                jfirst_N71645 = -1
+                jfirst_N71659 = -1
                 DO
-                    IF (NOT jfirst_N71645) THEN
+                    IF (NOT jfirst_N71659) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N71645 = 0
-                    IF (NOT (l_index < jm_getLength_0((l_nodeList)))) THEN
+                    jfirst_N71659 = 0
+                    IF ((jexc <> 0) _ORELSE (NOT (l_index < jm_getLength_0((l_nodeList))) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
                 l_childNode = jm_item_1__hI((l_nodeList), (l_index))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_compareTo_1__hS(jm_getNodeName_0((l_childNode)), TimeIntervalActionScriptConditionData__sget_TIME) = 0) THEN
+                IF ((jm_compareTo_1__hS(jm_getNodeName_0((l_childNode)), TimeIntervalActionScriptConditionData__sget_TIME) = 0) _ANDALSO (jexc = 0)) THEN
                     l_interval = DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_childNode))
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -99,6 +99,8 @@ FUNCTION TimeIntervalActionScriptCondition__init_1&& (this AS _INTEGER64, p_node
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 ELSE
                     jdis = jthrow(Exception__new_1(jr_str("Time Interval Action Script Condition Unknown Node")))
                     IF (jexc <> 0) THEN
@@ -218,7 +220,7 @@ FUNCTION TimeIntervalActionScriptCondition__m_toXmlNode_1__pO__xDocument&& (this
             TimeIntervalActionScriptCondition__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNodeWithValueNodes_3__hOSO((l_document), TimeIntervalActionScriptConditionData__sget_NAME, jm_toHashMap_0((this))))
+        jdis = jm_appendChild_1__hU__xNode((l_node), ModDomHelper__s_createNodeWithValueNodes_3__hOSO((l_document), TimeIntervalActionScriptConditionData__sget_NAME, jm_toHashMap_0((this))))
         IF (jexc <> 0) THEN
             TimeIntervalActionScriptCondition__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
@@ -259,13 +261,16 @@ FUNCTION TimeIntervalActionScriptCondition__m_shouldProcess_1__pO__xLong&& (this
             TimeIntervalActionScriptCondition__m_shouldProcess_1__pO__xLong = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isTimeTNT_0((l_timeHelper)) <> 0) THEN
+        IF ((jm_isTimeTNT_0((l_timeHelper)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setStartTimeTNT_0((l_timeHelper))
             IF (jexc <> 0) THEN
                 TimeIntervalActionScriptCondition__m_shouldProcess_1__pO__xLong = 0
                 EXIT FUNCTION
             END IF
             TimeIntervalActionScriptCondition__m_shouldProcess_1__pO__xLong = BasicProfileActionScriptCondition__m_shouldProcess_1__hO__xLong((this), (l_frame))
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            TimeIntervalActionScriptCondition__m_shouldProcess_1__pO__xLong = 0
             EXIT FUNCTION
         END IF
         TimeIntervalActionScriptCondition__m_shouldProcess_1__pO__xLong = 0

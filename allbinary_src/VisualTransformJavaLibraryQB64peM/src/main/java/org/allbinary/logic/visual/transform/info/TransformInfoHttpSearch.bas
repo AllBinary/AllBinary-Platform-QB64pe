@@ -40,12 +40,15 @@ FUNCTION TransformInfoHttpSearch__init_1&& (this AS _INTEGER64, p_searchRequest 
             EXIT FUNCTION
         END IF
         jdis = TransformInfoHttpSearch__initFields((this))
-        IF (jm_getName_0(jm_getStoreFront_0((l_searchRequest))) <> 0) THEN
+        IF ((jm_getName_0(jm_getStoreFront_0((l_searchRequest))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setStoreName_1__hS((this), jm_getName_0(jm_getStoreFront_0((l_searchRequest))))
             IF (jexc <> 0) THEN
                 TransformInfoHttpSearch__init_1 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            TransformInfoHttpSearch__init_1 = 0
+            EXIT FUNCTION
         ELSE
             jdis = jm_setStoreName_1__hS((this), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
             IF (jexc <> 0) THEN
@@ -95,7 +98,7 @@ FUNCTION TransformInfoHttpSearch__m_getPath_0&& (this AS _INTEGER64)
             TransformInfoHttpSearch__m_getPath_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_append_1__hU((l_stringBuffer), jm_getStoreName_0((this)))
+        jdis = jm_append_1__hS((l_stringBuffer), jm_getStoreName_0((this)))
         IF (jexc <> 0) THEN
             TransformInfoHttpSearch__m_getPath_0 = 0
             EXIT FUNCTION

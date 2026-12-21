@@ -132,12 +132,15 @@ FUNCTION MyFormUtil__m_updateMeasurement_1__pO__xGraphics&& (this AS _INTEGER64,
             MyFormUtil__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        IF (jm_getLastHeight_0((l_displayInfo)) < 320) THEN
+        IF ((jm_getLastHeight_0((l_displayInfo)) < 320) _ANDALSO (jexc = 0)) THEN
             jdis = MyFormUtil__uset_popupMenuRectangle((this), Rectangle__new_3(jm_createXY_2__hII((l_pointFactory), 0, 25), (l_width), ji(((ji((jm_getHeight_0((l_font)) * 4))) + 2))))
             IF (jexc <> 0) THEN
                 MyFormUtil__m_updateMeasurement_1__pO__xGraphics = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            MyFormUtil__m_updateMeasurement_1__pO__xGraphics = 0
+            EXIT FUNCTION
         ELSE
             jdis = MyFormUtil__uset_popupMenuRectangle((this), Rectangle__new_3(jm_createXY_2__hII((l_pointFactory), 0, ji((jm_getLastHalfHeight_0((l_displayInfo)) - 70))), (l_width), (ji((jm_getHeight_0((l_font)) * 5)))))
             IF (jexc <> 0) THEN

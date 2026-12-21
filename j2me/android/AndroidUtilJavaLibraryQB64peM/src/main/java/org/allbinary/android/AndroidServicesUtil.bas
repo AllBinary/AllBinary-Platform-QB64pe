@@ -106,7 +106,7 @@ FUNCTION AndroidServicesUtil__m_isServiceRunning_1__pS&& (this AS _INTEGER64, p_
     DIM l_serviceName AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N77671 AS _INTEGER64
+    DIM jfirst_N78312 AS _INTEGER64
     l_name = p_name
         l_activityManager = jm_getSystemService_1__hU(jm_getContext_0(AndroidServicesUtil__uget_resourceUtil((this))), Context__sget_ACTIVITY_SERVICE)
         IF (jexc <> 0) THEN
@@ -128,12 +128,12 @@ FUNCTION AndroidServicesUtil__m_isServiceRunning_1__pS&& (this AS _INTEGER64, p_
         END IF
         
             l_index = 0
-            jfirst_N77671 = -1
+            jfirst_N78312 = -1
             DO
-                IF (NOT jfirst_N77671) THEN
+                IF (NOT jfirst_N78312) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N77671 = 0
+                jfirst_N78312 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -142,13 +142,18 @@ FUNCTION AndroidServicesUtil__m_isServiceRunning_1__pS&& (this AS _INTEGER64, p_
                 EXIT DO
             END IF
             l_serviceComponent = jgetf_service((l_runningServiceInfo))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             l_serviceName = jm_toString_0((l_serviceComponent))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_indexOf_1__hS((l_serviceName), (l_name)) >= 0) THEN
+            IF ((jm_indexOf_1__hS((l_serviceName), (l_name)) >= 0) _ANDALSO (jexc = 0)) THEN
                 AndroidServicesUtil__m_isServiceRunning_1__pS = 1
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN

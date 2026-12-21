@@ -64,12 +64,15 @@ FUNCTION AllBinaryGameLayerManager__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION AllBinaryGameLayerManager__s_getNullInstance_0&&
     jdis = AllBinaryGameLayerManager__clinit
-        IF (AllBinaryGameLayerManager__sget_NULL_ALLBINARY_LAYER_MANAGER = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+        IF ((AllBinaryGameLayerManager__sget_NULL_ALLBINARY_LAYER_MANAGER = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             jdis = AllBinaryGameLayerManager__sset_NULL_ALLBINARY_LAYER_MANAGER(AllBinaryGameLayerManager__new_3(jgetf_BLACK(BasicColorFactory__s_getInstance_0), jgetf_WHITE(BasicColorFactory__s_getInstance_0), GameInfo__sget_NONE))
             IF (jexc <> 0) THEN
                 AllBinaryGameLayerManager__s_getNullInstance_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            AllBinaryGameLayerManager__s_getNullInstance_0 = 0
+            EXIT FUNCTION
         END IF
         AllBinaryGameLayerManager__s_getNullInstance_0 = AllBinaryGameLayerManager__sget_NULL_ALLBINARY_LAYER_MANAGER
         EXIT FUNCTION
@@ -195,6 +198,10 @@ FUNCTION AllBinaryGameLayerManager__m_setLayerProcessorList_1__pO__xBasicArrayLi
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_layerProcessorInterfaceArray))
+        IF (jexc <> 0) THEN
+            AllBinaryGameLayerManager__m_setLayerProcessorList_1__pO__xBasicArrayList = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = 0
             jfirst_N71323 = -1

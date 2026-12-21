@@ -54,7 +54,7 @@ FUNCTION AlwaysActionScriptCondition__init_1&& (this AS _INTEGER64, p_node AS _I
     DIM l_actionNode AS _INTEGER64
     DIM l_nodeList AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N71526 AS _INTEGER64
+    DIM jfirst_N71540 AS _INTEGER64
     DIM l_childNode AS _INTEGER64
     DIM l_booleanString AS _INTEGER64
     l_node = p_node
@@ -77,20 +77,20 @@ FUNCTION AlwaysActionScriptCondition__init_1&& (this AS _INTEGER64, p_node AS _I
             END IF
             
                 l_index = 0
-                jfirst_N71526 = -1
+                jfirst_N71540 = -1
                 DO
-                    IF (NOT jfirst_N71526) THEN
+                    IF (NOT jfirst_N71540) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N71526 = 0
-                    IF (NOT (l_index < jm_getLength_0((l_nodeList)))) THEN
+                    jfirst_N71540 = 0
+                    IF ((jexc <> 0) _ORELSE (NOT (l_index < jm_getLength_0((l_nodeList))) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
                 l_childNode = jm_item_1__hI((l_nodeList), (l_index))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_compareTo_1__hS(jm_getNodeName_0((l_childNode)), AlwaysActionScriptConditionData__sget_IS_ON) = 0) THEN
+                IF ((jm_compareTo_1__hS(jm_getNodeName_0((l_childNode)), AlwaysActionScriptConditionData__sget_IS_ON) = 0) _ANDALSO (jexc = 0)) THEN
                     l_booleanString = DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_childNode))
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -99,6 +99,8 @@ FUNCTION AlwaysActionScriptCondition__init_1&& (this AS _INTEGER64, p_node AS _I
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 ELSE
                     jdis = jthrow(Exception__new_1(jr_str("Action Script Condition Unknown Node")))
                     IF (jexc <> 0) THEN
@@ -226,7 +228,7 @@ FUNCTION AlwaysActionScriptCondition__m_toXmlNode_1__pO__xDocument&& (this AS _I
             AlwaysActionScriptCondition__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNodeWithValueNodes_3__hOSO((l_document), AlwaysActionScriptConditionData__sget_NAME, jm_toHashMap_0((this))))
+        jdis = jm_appendChild_1__hU__xNode((l_node), ModDomHelper__s_createNodeWithValueNodes_3__hOSO((l_document), AlwaysActionScriptConditionData__sget_NAME, jm_toHashMap_0((this))))
         IF (jexc <> 0) THEN
             AlwaysActionScriptCondition__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
@@ -239,8 +241,11 @@ END FUNCTION
 FUNCTION AlwaysActionScriptCondition__m_shouldProcess_1__pO__xLong&& (this AS _INTEGER64, p_frame AS _INTEGER64)
     DIM l_frame AS _INTEGER64
     l_frame = p_frame
-        IF (jm_isIsOn_0((this)) <> 0) THEN
+        IF ((jm_isIsOn_0((this)) <> 0) _ANDALSO (jexc = 0)) THEN
             AlwaysActionScriptCondition__m_shouldProcess_1__pO__xLong = BasicProfileActionScriptCondition__m_shouldProcess_1__hO__xLong((this), (l_frame))
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            AlwaysActionScriptCondition__m_shouldProcess_1__pO__xLong = 0
             EXIT FUNCTION
         END IF
         AlwaysActionScriptCondition__m_shouldProcess_1__pO__xLong = 0

@@ -144,7 +144,7 @@ FUNCTION SqlConnectionPool__m_get_1__pS&& (this AS _INTEGER64, p_url AS _INTEGER
     DIM l_stringBuffer AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_i AS _INTEGER64
-    DIM jfirst_N74146 AS _INTEGER64
+    DIM jfirst_N74205 AS _INTEGER64
     DIM l_sqlConnection AS _INTEGER64
     l_url = p_url
         IF (SqlConnectionPool__uget_connectionHashMap((this)) = 0) THEN
@@ -153,12 +153,15 @@ FUNCTION SqlConnectionPool__m_get_1__pS&& (this AS _INTEGER64, p_url AS _INTEGER
                 SqlConnectionPool__m_get_1__pS = 0
                 EXIT FUNCTION
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGINGPOOL(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGINGPOOL(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(SqlConnectionPool__uget_logUtil((this)), jr_concat(SqlConnectionPool__uget_FIRST_NEW_CONNECTION_CREATED((this)), (l_url)), (this), SqlConnectionPool__uget_METHOD_GET((this)))
                 IF (jexc <> 0) THEN
                     SqlConnectionPool__m_get_1__pS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                SqlConnectionPool__m_get_1__pS = 0
+                EXIT FUNCTION
             END IF
             SqlConnectionPool__m_get_1__pS = DriverManager__s_getConnection_1__hS((l_url))
             EXIT FUNCTION
@@ -174,7 +177,7 @@ FUNCTION SqlConnectionPool__m_get_1__pS&& (this AS _INTEGER64, p_url AS _INTEGER
                     SqlConnectionPool__m_get_1__pS = 0
                     EXIT FUNCTION
                 END IF
-                IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGINGPOOL(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGINGPOOL(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                     l_stringBuffer = StringMaker__new_0
                     IF (jexc <> 0) THEN
                         SqlConnectionPool__m_get_1__pS = 0
@@ -205,18 +208,27 @@ FUNCTION SqlConnectionPool__m_get_1__pS&& (this AS _INTEGER64, p_url AS _INTEGER
                         SqlConnectionPool__m_get_1__pS = 0
                         EXIT FUNCTION
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    SqlConnectionPool__m_get_1__pS = 0
+                    EXIT FUNCTION
                 END IF
                 SqlConnectionPool__m_get_1__pS = DriverManager__s_getConnection_1__hS((l_url))
                 EXIT FUNCTION
-            ELSEIF (jm_size_0((l_connectionVector)) = 0) THEN
-                IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGINGPOOL(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            ELSEIF ((jm_size_0((l_connectionVector)) = 0) _ANDALSO (jexc = 0)) THEN
+                IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGINGPOOL(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_putF_3__hSOS(SqlConnectionPool__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, SqlConnectionPool__uget_NEW_CONNECTION_FOR((this))), (l_url)), SqlConnectionPool__uget_CREATED((this)))), (this), SqlConnectionPool__uget_METHOD_GET((this)))
                     IF (jexc <> 0) THEN
                         SqlConnectionPool__m_get_1__pS = 0
                         EXIT FUNCTION
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    SqlConnectionPool__m_get_1__pS = 0
+                    EXIT FUNCTION
                 END IF
                 SqlConnectionPool__m_get_1__pS = DriverManager__s_getConnection_1__hS((l_url))
+                EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                SqlConnectionPool__m_get_1__pS = 0
                 EXIT FUNCTION
             ELSE
                 l_stringBuffer = StringMaker__new_0
@@ -231,12 +243,12 @@ FUNCTION SqlConnectionPool__m_get_1__pS&& (this AS _INTEGER64, p_url AS _INTEGER
                 END IF
                 
                     l_i = 0
-                    jfirst_N74146 = -1
+                    jfirst_N74205 = -1
                     DO
-                        IF (NOT jfirst_N74146) THEN
+                        IF (NOT jfirst_N74205) THEN
                             l_i = ji((l_i + 1))
                         END IF
-                        jfirst_N74146 = 0
+                        jfirst_N74205 = 0
                         IF (NOT (l_i < l_size)) THEN
                             EXIT DO
                         END IF
@@ -244,7 +256,7 @@ FUNCTION SqlConnectionPool__m_get_1__pS&& (this AS _INTEGER64, p_url AS _INTEGER
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    IF (jnot(jm_isClosed_0((l_sqlConnection))) <> 0) THEN
+                    IF ((jnot(jm_isClosed_0((l_sqlConnection))) <> 0) _ANDALSO (jexc = 0)) THEN
                         jdis = jm_remove_1__hO__xConnection((l_connectionVector), (l_sqlConnection))
                         IF (jexc <> 0) THEN
                             EXIT DO
@@ -253,7 +265,7 @@ FUNCTION SqlConnectionPool__m_get_1__pS&& (this AS _INTEGER64, p_url AS _INTEGER
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
-                        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGINGPOOL(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGINGPOOL(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                             jdis = jm_delete_2__hII((l_stringBuffer), 0, jm_length_0((l_stringBuffer)))
                             IF (jexc <> 0) THEN
                                 EXIT DO
@@ -282,9 +294,13 @@ FUNCTION SqlConnectionPool__m_get_1__pS&& (this AS _INTEGER64, p_url AS _INTEGER
                             IF (jexc <> 0) THEN
                                 EXIT DO
                             END IF
+                        ELSEIF (jexc <> 0) THEN
+                            EXIT DO
                         END IF
                         SqlConnectionPool__m_get_1__pS = l_sqlConnection
                         EXIT FUNCTION
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     END IF
                     LOOP
                 IF (jexc <> 0) THEN
@@ -293,7 +309,7 @@ FUNCTION SqlConnectionPool__m_get_1__pS&& (this AS _INTEGER64, p_url AS _INTEGER
                 END IF
             END IF
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGINGPOOL(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGINGPOOL(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_stringBuffer = StringMaker__new_0
             IF (jexc <> 0) THEN
                 SqlConnectionPool__m_get_1__pS = 0
@@ -319,6 +335,9 @@ FUNCTION SqlConnectionPool__m_get_1__pS&& (this AS _INTEGER64, p_url AS _INTEGER
                 SqlConnectionPool__m_get_1__pS = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            SqlConnectionPool__m_get_1__pS = 0
+            EXIT FUNCTION
         END IF
         SqlConnectionPool__m_get_1__pS = DriverManager__s_getConnection_1__hS((l_url))
         EXIT FUNCTION
@@ -332,7 +351,7 @@ FUNCTION SqlConnectionPool__m_add_2__pSO__xString_Connection&& (this AS _INTEGER
     DIM l_stringBuffer AS _INTEGER64
     l_url = p_url
     l_sqlConnection = p_sqlConnection
-        IF (jnot(jm_isClosed_0((l_sqlConnection))) <> 0) THEN
+        IF ((jnot(jm_isClosed_0((l_sqlConnection))) <> 0) _ANDALSO (jexc = 0)) THEN
             l_connectionVector = 0
             IF (SqlConnectionPool__uget_connectionHashMap((this)) = 0) THEN
                 jdis = SqlConnectionPool__uset_connectionHashMap((this), jm_createHashMap_0(SqlConnectionPool__uget_stdUtil((this))))
@@ -374,7 +393,7 @@ FUNCTION SqlConnectionPool__m_add_2__pSO__xString_Connection&& (this AS _INTEGER
                     EXIT FUNCTION
                 END IF
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGINGPOOL(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGINGPOOL(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_stringBuffer = StringMaker__new_0
                 IF (jexc <> 0) THEN
                     SqlConnectionPool__m_add_2__pSO__xString_Connection = 0
@@ -410,14 +429,23 @@ FUNCTION SqlConnectionPool__m_add_2__pSO__xString_Connection&& (this AS _INTEGER
                     SqlConnectionPool__m_add_2__pSO__xString_Connection = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                SqlConnectionPool__m_add_2__pSO__xString_Connection = 0
+                EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            SqlConnectionPool__m_add_2__pSO__xString_Connection = 0
+            EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGINGPOOL(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGINGPOOL(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(SqlConnectionPool__uget_logUtil((this)), SqlConnectionPool__uget_CONNECTION_ALLREADY_CLOSED((this)), (this), SqlConnectionPool__uget_METHOD_ADD((this)))
             IF (jexc <> 0) THEN
                 SqlConnectionPool__m_add_2__pSO__xString_Connection = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            SqlConnectionPool__m_add_2__pSO__xString_Connection = 0
+            EXIT FUNCTION
         END IF
     SqlConnectionPool__m_add_2__pSO__xString_Connection = 0
     EXIT FUNCTION

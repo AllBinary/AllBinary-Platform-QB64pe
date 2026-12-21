@@ -104,23 +104,23 @@ FUNCTION TrackballGameInputMotionEventProcessor__m_process_1__pO__xMotionEvent&&
                 EXIT DO
             END IF
             IF (jf((l_x)) < jf(jd(0.0#))) THEN
-                jdis = jm_onCompleteMotionGestureInputEvent_1__hU(TrackballGameInputMotionEventProcessor__uget_listener((this)), LeftTrackballInputToGameKeyEventAction__s_getInstance_0)
+                jdis = jm_onCompleteMotionGestureInputEvent_1__hU__xGameKeyCompleteMotionGestureInputEvent(TrackballGameInputMotionEventProcessor__uget_listener((this)), LeftTrackballInputToGameKeyEventAction__s_getInstance_0)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
             ELSEIF (jf((l_x)) > jf(jd(0.0#))) THEN
-                jdis = jm_onCompleteMotionGestureInputEvent_1__hU(TrackballGameInputMotionEventProcessor__uget_listener((this)), RightTrackballInputToGameKeyEventAction__s_getInstance_0)
+                jdis = jm_onCompleteMotionGestureInputEvent_1__hU__xGameKeyCompleteMotionGestureInputEvent(TrackballGameInputMotionEventProcessor__uget_listener((this)), RightTrackballInputToGameKeyEventAction__s_getInstance_0)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
             END IF
             IF (jf((l_y)) < jf(jd(0.0#))) THEN
-                jdis = jm_onCompleteMotionGestureInputEvent_1__hU(TrackballGameInputMotionEventProcessor__uget_listener((this)), UpTrackballInputToGameKeyEventAction__s_getInstance_0)
+                jdis = jm_onCompleteMotionGestureInputEvent_1__hU__xGameKeyCompleteMotionGestureInputEvent(TrackballGameInputMotionEventProcessor__uget_listener((this)), UpTrackballInputToGameKeyEventAction__s_getInstance_0)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
             ELSEIF (jf((l_y)) > jf(jd(0.0#))) THEN
-                jdis = jm_onCompleteMotionGestureInputEvent_1__hU(TrackballGameInputMotionEventProcessor__uget_listener((this)), DownTrackballInputToGameKeyEventAction__s_getInstance_0)
+                jdis = jm_onCompleteMotionGestureInputEvent_1__hU__xGameKeyCompleteMotionGestureInputEvent(TrackballGameInputMotionEventProcessor__uget_listener((this)), DownTrackballInputToGameKeyEventAction__s_getInstance_0)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF

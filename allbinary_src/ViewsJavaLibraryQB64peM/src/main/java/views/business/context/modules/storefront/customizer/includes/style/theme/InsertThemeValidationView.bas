@@ -45,24 +45,30 @@ FUNCTION InsertThemeValidationView__init_1&& (this AS _INTEGER64, p_transformInf
             EXIT FUNCTION
         END IF
         jdis = InsertThemeValidationView__initFields((this))
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(InsertThemeValidationView__uget_logUtil((this)), jgetf_CONSTRUCTOR(InsertThemeValidationView__uget_commonStrings((this))), (this), jr_str("started"))
             IF (jexc <> 0) THEN
                 InsertThemeValidationView__init_1 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            InsertThemeValidationView__init_1 = 0
+            EXIT FUNCTION
         END IF
         jdis = InsertThemeValidationView__uset_requestHashMap((this), jm_toHashMap_0(NameSpaceRequestParams__new_1(jm_getPageContext_0((this)))))
         IF (jexc <> 0) THEN
             InsertThemeValidationView__init_1 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_putF_3__hSOS(InsertThemeValidationView__uget_logUtil((this)), jgetf_CONSTRUCTOR(InsertThemeValidationView__uget_commonStrings((this))), (this), jr_str("begin loading theme"))
             IF (jexc <> 0) THEN
                 InsertThemeValidationView__init_1 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            InsertThemeValidationView__init_1 = 0
+            EXIT FUNCTION
         END IF
     InsertThemeValidationView__init_1 = 0
     EXIT FUNCTION
@@ -91,24 +97,28 @@ FUNCTION InsertThemeValidationView__m_isValid_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
         DO
             l_isValid = 1
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(InsertThemeValidationView__uget_logUtil((this)), jr_str("Started Validation"), (this), jgetf_IS_VALID(InsertThemeValidationView__uget_commonStrings((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             l_themeValidation = ThemeValidation__new_2(jm_getTransformInfoInterface_0((this)), InsertThemeValidationView__uget_requestHashMap((this)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_isValid_0((l_themeValidation)) = 0) THEN
+            IF ((jm_isValid_0((l_themeValidation)) = 0) _ANDALSO (jexc = 0)) THEN
                 l_isValid = 0
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             jdis = InsertThemeValidationView__uset_validationInterface((this), jm_getCssStyleValidation_0((l_themeValidation)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_isValid = jm_isValid_0(InsertThemeValidationView__uget_validationInterface((this)))
+            jdis = jasg(l_isValid, jm_isValid_0(InsertThemeValidationView__uget_validationInterface((this))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -125,12 +135,15 @@ FUNCTION InsertThemeValidationView__m_isValid_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(InsertThemeValidationView__uget_logUtil((this)), jr_str("Failed to validate"), (this), jgetf_IS_VALID(InsertThemeValidationView__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     InsertThemeValidationView__m_isValid_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                InsertThemeValidationView__m_isValid_0 = 0
+                EXIT FUNCTION
             END IF
             InsertThemeValidationView__m_isValid_0 = 0
             EXIT FUNCTION
@@ -151,18 +164,24 @@ FUNCTION InsertThemeValidationView__m_validationInfo_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             InsertThemeValidationView__m_validationInfo_0 = jm_toString_0((l_stringBuffer))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(InsertThemeValidationView__uget_logUtil((this)), jr_str("Failed to generate validation error info"), (this), jr_str("validationInfo()"), (l_e))
                 IF (jexc <> 0) THEN
                     InsertThemeValidationView__m_validationInfo_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                InsertThemeValidationView__m_validationInfo_0 = 0
+                EXIT FUNCTION
             END IF
             InsertThemeValidationView__m_validationInfo_0 = jr_str("Error Getting Validation Info")
             EXIT FUNCTION
@@ -192,18 +211,24 @@ FUNCTION InsertThemeValidationView__m_view_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
         DO
             InsertThemeValidationView__m_view_0 = jm_generate_2__hUO(StoreCustomizerComponentUtil__s_getInstance_0, InsertThemeValidationView__uget_abeClientInformation((this)), jm_getTransformInfoInterface_0((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(InsertThemeValidationView__uget_logUtil((this)), jgetf_EXCEPTION(InsertThemeValidationView__uget_commonStrings((this))), (this), jr_str("view()"), (l_e))
                 IF (jexc <> 0) THEN
                     InsertThemeValidationView__m_view_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                InsertThemeValidationView__m_view_0 = 0
+                EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN

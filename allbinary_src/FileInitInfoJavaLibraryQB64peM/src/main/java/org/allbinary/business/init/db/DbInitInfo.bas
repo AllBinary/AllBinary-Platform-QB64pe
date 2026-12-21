@@ -108,12 +108,15 @@ FUNCTION DbInitInfo__m_getUrl_0&& (this AS _INTEGER64)
             DbInitInfo__m_getUrl_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = PreLogUtil__s_put_3__hSOS(jr_concat(jgetf_URL_LABEL(DbInitInfo__uget_httpData((this))), (l_url)), (this), DbInitInfo__uget_GET_URL((this)))
             IF (jexc <> 0) THEN
                 DbInitInfo__m_getUrl_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            DbInitInfo__m_getUrl_0 = 0
+            EXIT FUNCTION
         END IF
         DbInitInfo__m_getUrl_0 = l_url
         EXIT FUNCTION
@@ -132,7 +135,7 @@ FUNCTION DbInitInfo__m_write_0&& (this AS _INTEGER64)
     DIM l_cryptedSchema AS _INTEGER64
     DIM l_cryptedServer AS _INTEGER64
     DIM l_cryptedPort AS _INTEGER64
-    DIM jsave_N73701 AS _INTEGER64
+    DIM jsave_N73715 AS _INTEGER64
     DIM l_e AS _INTEGER64
         l_PATH = AbPath__new_2(jr_concat(URLGLOBALS__s_getWebappPath_0, DbInitInfo__uget_PACKAGE((this))), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
         IF (jexc <> 0) THEN
@@ -163,7 +166,7 @@ FUNCTION DbInitInfo__m_write_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             DO
-                l_cryptedJdbcDriver = jm_getBytes_0(jm_encrypt_1__hU(WeakCrypt__new_1(1), jm_getJdbcDriver_0((this))))
+                l_cryptedJdbcDriver = jm_getBytes_0(jm_encrypt_1__hS(WeakCrypt__new_1(1), jm_getJdbcDriver_0((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -171,23 +174,23 @@ FUNCTION DbInitInfo__m_write_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_cryptedUserName = jm_getBytes_0(jm_encrypt_1__hO(WeakCrypt__new_1(3), jm_getUserName_0((this))))
+                l_cryptedUserName = jm_getBytes_0(jm_encrypt_1__hS(WeakCrypt__new_1(3), jm_getUserName_0((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_cryptedPassword = jm_getBytes_0(jm_encrypt_1__hO(WeakCrypt__new_1(4), jm_getPassword_0((this))))
+                l_cryptedPassword = jm_getBytes_0(jm_encrypt_1__hS(WeakCrypt__new_1(4), jm_getPassword_0((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_cryptedSchema = jm_getBytes_0(jm_encrypt_1__hO(WeakCrypt__new_1(5), jm_getSchema_0((this))))
+                l_cryptedSchema = jm_getBytes_0(jm_encrypt_1__hS(WeakCrypt__new_1(5), jm_getSchema_0((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_cryptedServer = jm_getBytes_0(jm_encrypt_1__hO(WeakCrypt__new_1(6), jm_getServer_0((this))))
+                l_cryptedServer = jm_getBytes_0(jm_encrypt_1__hS(WeakCrypt__new_1(6), jm_getServer_0((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_cryptedPort = jm_getBytes_0(jm_encrypt_1__hO(WeakCrypt__new_1(7), jm_getPort_0((this))))
+                l_cryptedPort = jm_getBytes_0(jm_encrypt_1__hS(WeakCrypt__new_1(7), jm_getPort_0((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -222,14 +225,14 @@ FUNCTION DbInitInfo__m_write_0&& (this AS _INTEGER64)
                 jdis = DbInitInfo__uset_hasRead((this), 0)
                 EXIT DO
             LOOP
-                jsave_N73701 = jexc
+                jsave_N73715 = jexc
                 jexc = 0
                 jdis = jm_close_1__hO__xAbDataOutputStream(StreamUtil__s_getInstance_0, (l_dataOutputStream))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
                 IF (jexc = 0) THEN
-                    jexc = jsave_N73701
+                    jexc = jsave_N73715
                 END IF
             IF (jexc <> 0) THEN
                 EXIT DO
@@ -239,12 +242,15 @@ FUNCTION DbInitInfo__m_write_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = PreLogUtil__s_putOE_4__hSOSU(jr_concat(jr_str("Failed Write: "), jm_toString_0((l_FILEABPATH))), (this), jr_str("write"), (l_e))
                 IF (jexc <> 0) THEN
                     DbInitInfo__m_write_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                DbInitInfo__m_write_0 = 0
+                EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
@@ -267,7 +273,7 @@ FUNCTION DbInitInfo__m_load_0&& (this AS _INTEGER64)
     DIM l_decryptedServer AS _INTEGER64
     DIM l_decryptedPort AS _INTEGER64
     DIM l_stringUtil AS _INTEGER64
-    DIM jsave_N75381 AS _INTEGER64
+    DIM jsave_N75395 AS _INTEGER64
     DIM l_e AS _INTEGER64
         l_FILEABPATH = AbPath__new_2(jr_concat(URLGLOBALS__s_getWebappPath_0, DbInitInfo__uget_PACKAGE((this))), DbInitInfo__uget_initFileName((this)))
         IF (jexc <> 0) THEN
@@ -279,7 +285,7 @@ FUNCTION DbInitInfo__m_load_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_isFile_0((l_file)) <> 0) THEN
+            IF ((jm_isFile_0((l_file)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_iFile = AbFileInputStream__s_createFromAbFile_1__hO__xAbFile((l_file))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -317,31 +323,31 @@ FUNCTION DbInitInfo__m_load_0&& (this AS _INTEGER64)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_setJdbcDriver_1__hU((this), jm_decrypt_1__hS(WeakCrypt__new_1(1), (l_decryptedJdbcDriver)))
+                    jdis = jm_setJdbcDriver_1__hS((this), jm_decrypt_1__hS(WeakCrypt__new_1(1), (l_decryptedJdbcDriver)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_setName_1__hU((this), jm_decrypt_1__hS(WeakCrypt__new_1(2), (l_decryptedName)))
+                    jdis = jm_setName_1__hS((this), jm_decrypt_1__hS(WeakCrypt__new_1(2), (l_decryptedName)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_setUserName_1__hU((this), jm_decrypt_1__hS(WeakCrypt__new_1(3), (l_decryptedUserName)))
+                    jdis = jm_setUserName_1__hS((this), jm_decrypt_1__hS(WeakCrypt__new_1(3), (l_decryptedUserName)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_setPassword_1__hU((this), jm_decrypt_1__hS(WeakCrypt__new_1(4), (l_decryptedPassword)))
+                    jdis = jm_setPassword_1__hS((this), jm_decrypt_1__hS(WeakCrypt__new_1(4), (l_decryptedPassword)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_setSchema_1__hU((this), jm_decrypt_1__hS(WeakCrypt__new_1(5), (l_decryptedSchema)))
+                    jdis = jm_setSchema_1__hS((this), jm_decrypt_1__hS(WeakCrypt__new_1(5), (l_decryptedSchema)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_setServer_1__hU((this), jm_decrypt_1__hS(WeakCrypt__new_1(6), (l_decryptedServer)))
+                    jdis = jm_setServer_1__hS((this), jm_decrypt_1__hS(WeakCrypt__new_1(6), (l_decryptedServer)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_setPort_1__hU((this), jm_decrypt_1__hS(WeakCrypt__new_1(7), (l_decryptedPort)))
+                    jdis = jm_setPort_1__hS((this), jm_decrypt_1__hS(WeakCrypt__new_1(7), (l_decryptedPort)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -351,25 +357,29 @@ FUNCTION DbInitInfo__m_load_0&& (this AS _INTEGER64)
                     END IF
                     EXIT DO
                 LOOP
-                    jsave_N75381 = jexc
+                    jsave_N75395 = jexc
                     jexc = 0
                     jdis = jm_close_1__hO__xAbDataInputStream(StreamUtil__s_getInstance_0, (l_iData))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
                     IF (jexc = 0) THEN
-                        jexc = jsave_N75381
+                        jexc = jsave_N75395
                     END IF
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 jdis = DbInitInfo__uset_hasRead((this), 0)
-                IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = PreLogUtil__s_put_3__hSOS(jr_concat(jr_str("Not a File - Failed Loading: "), jm_toString_0((l_FILEABPATH))), (this), jgetf_LOAD(DbInitInfo__uget_commonStrings((this))))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
             END IF
             EXIT DO
@@ -377,12 +387,15 @@ FUNCTION DbInitInfo__m_load_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = PreLogUtil__s_putOE_4__hSOSU(jr_concat(jr_str("Failed Loading: "), jm_toString_0((l_FILEABPATH))), (this), jgetf_LOAD(DbInitInfo__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     DbInitInfo__m_load_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                DbInitInfo__m_load_0 = 0
+                EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
@@ -414,12 +427,15 @@ FUNCTION DbInitInfo__m_updateIfNeeded_0&& (this AS _INTEGER64)
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(DbInitInfo__uget_commonStrings((this))), (this), jr_str("updateIfNeeded"), (l_e))
                 IF (jexc <> 0) THEN
                     DbInitInfo__m_updateIfNeeded_0 = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                DbInitInfo__m_updateIfNeeded_0 = 0
+                EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
@@ -435,12 +451,15 @@ FUNCTION DbInitInfo__m_getName_0&& (this AS _INTEGER64)
             DbInitInfo__m_getName_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = PreLogUtil__s_put_3__hSOS(jr_concat(jr_str("Name: "), DbConnectionInfo__m_getName_0((this))), (this), jr_str("getName"))
             IF (jexc <> 0) THEN
                 DbInitInfo__m_getName_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            DbInitInfo__m_getName_0 = 0
+            EXIT FUNCTION
         END IF
         DbInitInfo__m_getName_0 = DbConnectionInfo__m_getName_0((this))
         EXIT FUNCTION
@@ -453,12 +472,15 @@ FUNCTION DbInitInfo__m_getUserName_0&& (this AS _INTEGER64)
             DbInitInfo__m_getUserName_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = PreLogUtil__s_put_3__hSOS(jr_concat(jr_str("Name: "), jr_strOf(DbConnectionInfo__m_getUserName_0((this)))), (this), jr_str("getUserName"))
+        IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
+            jdis = PreLogUtil__s_put_3__hSOS(jr_concat(jr_str("Name: "), DbConnectionInfo__m_getUserName_0((this))), (this), jr_str("getUserName"))
             IF (jexc <> 0) THEN
                 DbInitInfo__m_getUserName_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            DbInitInfo__m_getUserName_0 = 0
+            EXIT FUNCTION
         END IF
         DbInitInfo__m_getUserName_0 = DbConnectionInfo__m_getUserName_0((this))
         EXIT FUNCTION

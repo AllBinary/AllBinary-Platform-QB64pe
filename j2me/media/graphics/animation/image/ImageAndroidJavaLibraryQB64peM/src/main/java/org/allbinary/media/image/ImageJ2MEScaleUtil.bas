@@ -90,14 +90,14 @@ FUNCTION ImageJ2MEScaleUtil__m_scaleArray_3__pAII__xImageA_int_int&& (this AS _I
                     l_index = ji((l_index + 1))
                 END IF
                 jfirst_N71902 = 0
-                IF (NOT (l_index < jr_alen((l_images)))) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_images))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_image = jr_aget((l_images), (l_index))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jr_aset((l_images), (l_index), jm_createImage2_7__hUODDDDZ(ImageScaleUtil__s_getInstance_0, GameFeatureImageCacheFactory__s_getInstance_0, (l_image), jd2f(jd((jf(jd2f(jl2d((l_width)))) / jf(jd(2.0#))))), jd2f(jl2d(jm_getWidth_0((l_image)))), jd2f(jl2d((l_height))), jd2f(jl2d(jm_getHeight_0((l_image)))), 0))
+            jdis = jr_aset((l_images), (l_index), jm_createImage2_7__hUODDDDZ__xImageCache_Image_float_float_float_float_boolean(ImageScaleUtil__s_getInstance_0, GameFeatureImageCacheFactory__s_getInstance_0, (l_image), jd2f(jd((jf(jd2f(jl2d((l_width)))) / jf(jd(2.0#))))), jd2f(jl2d(jm_getWidth_0((l_image)))), jd2f(jl2d((l_height))), jd2f(jl2d(jm_getHeight_0((l_image)))), 0))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -118,7 +118,7 @@ FUNCTION ImageJ2MEScaleUtil__m_scale_3__pOII__xImage_int_int&& (this AS _INTEGER
     l_image = p_image
     l_width = p_width
     l_height = p_height
-        ImageJ2MEScaleUtil__m_scale_3__pOII__xImage_int_int = jm_createImage2_7__hUODDDDZ(ImageScaleUtil__s_getInstance_0, GameFeatureImageCacheFactory__s_getInstance_0, (l_image), jd2f(jl2d((l_width))), jd2f(jl2d(jm_getWidth_0((l_image)))), jd2f(jl2d((l_height))), jd2f(jl2d(jm_getHeight_0((l_image)))), 0)
+        ImageJ2MEScaleUtil__m_scale_3__pOII__xImage_int_int = jm_createImage2_7__hUODDDDZ__xImageCache_Image_float_float_float_float_boolean(ImageScaleUtil__s_getInstance_0, GameFeatureImageCacheFactory__s_getInstance_0, (l_image), jd2f(jl2d((l_width))), jd2f(jl2d(jm_getWidth_0((l_image)))), jd2f(jl2d((l_height))), jd2f(jl2d(jm_getHeight_0((l_image)))), 0)
         EXIT FUNCTION
     ImageJ2MEScaleUtil__m_scale_3__pOII__xImage_int_int = 0
     EXIT FUNCTION

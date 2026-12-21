@@ -93,7 +93,7 @@ FUNCTION BasicArrayListPool__m_addAll_1__pO__xBasicArrayList&& (this AS _INTEGER
             jfirst_N67181 = -1
             DO
                 jfirst_N67181 = 0
-                IF (NOT (jr_predec(l_index) >= 0)) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (jr_predec(l_index) >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_anyType = jr_aget(jgetf_objectArray((l_usedList)), (l_index))
@@ -128,14 +128,14 @@ FUNCTION BasicArrayListPool__m_releaseUsedBackToPool_1__pO__xBasicArrayList&& (t
             jfirst_N67421 = -1
             DO
                 jfirst_N67421 = 0
-                IF (NOT (jr_predec(l_index) >= 0)) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (jr_predec(l_index) >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_list = jr_aget(jgetf_objectArray((l_usedList)), (l_index))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_size_0((l_list)) = 0) THEN
+            IF ((jm_size_0((l_list)) = 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_removeAt_1__hI((l_usedList), (l_index))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -144,6 +144,8 @@ FUNCTION BasicArrayListPool__m_releaseUsedBackToPool_1__pO__xBasicArrayList&& (t
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN

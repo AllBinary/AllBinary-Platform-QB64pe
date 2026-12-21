@@ -82,7 +82,7 @@ FUNCTION MirrorMotionGestureEventUtil__m_mirrorVerticle_2__pOI__xMotionGestureEv
     DIM l_mirroredCurrentPoint AS _INTEGER64
     l_motionGestureEvent = p_motionGestureEvent
     l_halfWidth = p_halfWidth
-        l_event = jm_getInstance_1__hU(MirrorMotionGestureEventUtil__uget_motionEventCircularPool((this)), jm_getMotionGesture_0((l_motionGestureEvent)))
+        l_event = jm_getInstance_1__hU__xMotionGestureInput(MirrorMotionGestureEventUtil__uget_motionEventCircularPool((this)), jm_getMotionGesture_0((l_motionGestureEvent)))
         IF (jexc <> 0) THEN
             MirrorMotionGestureEventUtil__m_mirrorVerticle_2__pOI__xMotionGestureEvent_int = 0
             EXIT FUNCTION

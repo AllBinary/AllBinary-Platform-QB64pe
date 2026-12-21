@@ -55,8 +55,8 @@ END FUNCTION
 FUNCTION StoreFrontTag__m_doStartTag_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
         DO
-            IF (jm_getCommand_0((this)) <> 0) THEN
-                IF (jm_compareTo_1__hS(jm_getCommand_0((this)), jgetf_INSERT(StoreFrontTag__uget_commonStrings((this)))) = 0) THEN
+            IF ((jm_getCommand_0((this)) <> 0) _ANDALSO (jexc = 0)) THEN
+                IF ((jm_compareTo_1__hS(jm_getCommand_0((this)), jgetf_INSERT(StoreFrontTag__uget_commonStrings((this)))) = 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_setName_1__hS((this), jr_str("Add Validation StoreFront View"))
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -65,12 +65,16 @@ FUNCTION StoreFrontTag__m_doStartTag_0&& (this AS _INTEGER64)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                ELSEIF (jm_compareTo_1__hS(jm_getCommand_0((this)), GLOBALS2__sget_VIEW) = 0) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jm_compareTo_1__hS(jm_getCommand_0((this)), GLOBALS2__sget_VIEW) = 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jthrow(Exception__new_1(jr_str("View not implemented")))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                ELSEIF (jm_compareTo_1__hS(jm_getCommand_0((this)), GLOBALS2__sget_EDIT) = 0) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jm_compareTo_1__hS(jm_getCommand_0((this)), GLOBALS2__sget_EDIT) = 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_setName_1__hS((this), jr_str("Edit Validation StoreFront View"))
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -79,7 +83,9 @@ FUNCTION StoreFrontTag__m_doStartTag_0&& (this AS _INTEGER64)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                ELSEIF (jm_compareTo_1__hS(jm_getCommand_0((this)), jgetf_UPDATE(StoreFrontTag__uget_commonStrings((this)))) = 0) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jm_compareTo_1__hS(jm_getCommand_0((this)), jgetf_UPDATE(StoreFrontTag__uget_commonStrings((this)))) = 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_setName_1__hS((this), jr_str("Update Validation StoreFront View"))
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -88,7 +94,9 @@ FUNCTION StoreFrontTag__m_doStartTag_0&& (this AS _INTEGER64)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                ELSEIF (jm_compareTo_1__hS(jm_getCommand_0((this)), jgetf_DELETE(StoreFrontTag__uget_commonStrings((this)))) = 0) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jm_compareTo_1__hS(jm_getCommand_0((this)), jgetf_DELETE(StoreFrontTag__uget_commonStrings((this)))) = 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_setName_1__hS((this), jr_str("Delete Validation StoreFront View"))
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -97,34 +105,49 @@ FUNCTION StoreFrontTag__m_doStartTag_0&& (this AS _INTEGER64)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                ELSEIF (jm_compareTo_1__hS(jm_getCommand_0((this)), GLOBALS2__sget_BACKUP) = 0) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jm_compareTo_1__hS(jm_getCommand_0((this)), GLOBALS2__sget_BACKUP) = 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jthrow(Exception__new_1(jr_str("View not implemented")))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                ELSEIF (jm_compareTo_1__hS(jm_getCommand_0((this)), GLOBALS2__sget_RESTORE) = 0) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jm_compareTo_1__hS(jm_getCommand_0((this)), GLOBALS2__sget_RESTORE) = 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jthrow(Exception__new_1(jr_str("View not implemented")))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                ELSEIF (jm_compareTo_1__hS(jm_getCommand_0((this)), jgetf_DROP(StoreFrontTag__uget_commonStrings((this)))) = 0) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jm_compareTo_1__hS(jm_getCommand_0((this)), jgetf_DROP(StoreFrontTag__uget_commonStrings((this)))) = 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jthrow(Exception__new_1(jr_str("View not implemented")))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                ELSEIF (jm_compareTo_1__hS(jm_getCommand_0((this)), jgetf_CREATE(StoreFrontTag__uget_commonStrings((this)))) = 0) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jm_compareTo_1__hS(jm_getCommand_0((this)), jgetf_CREATE(StoreFrontTag__uget_commonStrings((this)))) = 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jthrow(Exception__new_1(jr_str("View not implemented")))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 ELSE
-                    jdis = jthrow(Exception__new_1(jr_concat(jr_str("No Such View Command: "), jr_strOf(jm_getCommand_0((this))))))
+                    jdis = jthrow(Exception__new_1(jr_concat(jr_str("No Such View Command: "), jm_getCommand_0((this)))))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
                 END IF
                 StoreFrontTag__m_doStartTag_0 = StoreValidationTransformTag__m_doStartTag_0((this))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             jdis = jthrow(Exception__new_1(jr_str("Command Null")))
             IF (jexc <> 0) THEN

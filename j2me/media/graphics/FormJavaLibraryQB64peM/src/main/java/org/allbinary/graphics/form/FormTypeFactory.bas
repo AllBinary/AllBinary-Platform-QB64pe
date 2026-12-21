@@ -106,8 +106,11 @@ FUNCTION FormTypeFactory__m_getFormType_0&& (this AS _INTEGER64)
             EXIT FUNCTION
         END IF
         l_formType = 0
-        IF (jm_isPortrait_0((l_displayInfo)) <> 0) THEN
+        IF ((jm_isPortrait_0((l_displayInfo)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_formType = FormTypeFactory__uget_VERTICAL_CENTER_FORM((this))
+        ELSEIF (jexc <> 0) THEN
+            FormTypeFactory__m_getFormType_0 = 0
+            EXIT FUNCTION
         ELSE
             l_formType = FormTypeFactory__uget_HORIZONTAL_FORM((this))
         END IF

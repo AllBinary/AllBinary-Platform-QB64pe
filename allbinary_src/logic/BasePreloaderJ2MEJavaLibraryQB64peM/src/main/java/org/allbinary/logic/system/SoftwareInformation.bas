@@ -115,7 +115,7 @@ FUNCTION SoftwareInformation__m_toString_0&& (this AS _INTEGER64)
             SoftwareInformation__m_toString_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_append_1((l_stringBuffer), jr_strOf(jm_getVersion_0((this))))
+        jdis = jm_append_1__hS((l_stringBuffer), jm_getVersion_0((this)))
         IF (jexc <> 0) THEN
             SoftwareInformation__m_toString_0 = 0
             EXIT FUNCTION

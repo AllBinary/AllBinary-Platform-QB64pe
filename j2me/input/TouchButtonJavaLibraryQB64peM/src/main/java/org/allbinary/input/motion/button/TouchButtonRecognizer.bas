@@ -68,12 +68,15 @@ FUNCTION TouchButtonRecognizer__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = TouchButtonRecognizer__initFields((this))
-        IF (jm_isMultiTouch_0(TouchScreenFactory__s_getInstance_0) <> 0) THEN
+        IF ((jm_isMultiTouch_0(TouchScreenFactory__s_getInstance_0) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = TouchButtonRecognizer__uset_releaseHelper((this), MultitouchReleaseHelper__new_1((this)))
             IF (jexc <> 0) THEN
                 TouchButtonRecognizer__init_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            TouchButtonRecognizer__init_0 = 0
+            EXIT FUNCTION
         ELSE
             jdis = TouchButtonRecognizer__uset_releaseHelper((this), ReleaseHelper__new_1((this)))
             IF (jexc <> 0) THEN
@@ -145,7 +148,7 @@ FUNCTION TouchButtonRecognizer__m_releaseTouchButtonInput_3__pIII&& (this AS _IN
     l_y = p_y
     l_deviceId = p_deviceId
         l_touchButtonInput = TouchButtonRecognizer__uget_lastPressedTouchButtonInput((this))
-        IF (jm_contains_1__hO__xTouchButtonInput(TouchButtonRecognizer__uget_currentlyPressedTouchButtonSingleton((this)), (l_touchButtonInput)) <> 0) THEN
+        IF ((jm_contains_1__hO__xTouchButtonInput(TouchButtonRecognizer__uget_currentlyPressedTouchButtonSingleton((this)), (l_touchButtonInput)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = TouchButtonRecognizer__uset_lastPressedTouchButtonInput((this), jgetf_NONE(BasicTouchInputFactory__s_getInstance_0))
             IF (jexc <> 0) THEN
                 TouchButtonRecognizer__m_releaseTouchButtonInput_3__pIII = 0
@@ -157,6 +160,9 @@ FUNCTION TouchButtonRecognizer__m_releaseTouchButtonInput_3__pIII&& (this AS _IN
                 EXIT FUNCTION
             END IF
             TouchButtonRecognizer__m_releaseTouchButtonInput_3__pIII = 1
+            EXIT FUNCTION
+        ELSEIF (jexc <> 0) THEN
+            TouchButtonRecognizer__m_releaseTouchButtonInput_3__pIII = 0
             EXIT FUNCTION
         ELSE
             l_list = jm_getList_0(TouchButtonFactory__s_getInstance_0)
@@ -175,7 +181,7 @@ FUNCTION TouchButtonRecognizer__m_releaseTouchButtonInput_3__pIII&& (this AS _IN
                         l_index = ji((l_index - 1))
                     END IF
                     jfirst_N70825 = 0
-                    IF (NOT (l_index >= 0)) THEN
+                    IF ((jexc <> 0) _ORELSE (NOT (l_index >= 0) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
                 l_touchButton = jr_aget(jgetf_objectArray((l_list)), (l_index))
@@ -190,7 +196,7 @@ FUNCTION TouchButtonRecognizer__m_releaseTouchButtonInput_3__pIII&& (this AS _IN
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_isInside_6__hIIIIII(TouchButtonRecognizer__uget_rectangleCollisionUtil((this)), jm_getX_0((l_point)), jm_getY_0((l_point)), jm_getMaxX_0((l_rectangle)), jm_getMaxY_0((l_rectangle)), (l_x), (l_y)) <> 0) THEN
+                IF ((jm_isInside_6__hIIIIII(TouchButtonRecognizer__uget_rectangleCollisionUtil((this)), jm_getX_0((l_point)), jm_getY_0((l_point)), jm_getMaxX_0((l_rectangle)), jm_getMaxY_0((l_rectangle)), (l_x), (l_y)) <> 0) _ANDALSO (jexc = 0)) THEN
                     l_touchButtonInput = jm_getTouchButtonInput_0((l_touchButton))
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -201,6 +207,8 @@ FUNCTION TouchButtonRecognizer__m_releaseTouchButtonInput_3__pIII&& (this AS _IN
                     END IF
                     TouchButtonRecognizer__m_releaseTouchButtonInput_3__pIII = 1
                     EXIT FUNCTION
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
@@ -246,7 +254,7 @@ FUNCTION TouchButtonRecognizer__m_pressTouchButtonInput_3__pIII&& (this AS _INTE
                     l_index = ji((l_index - 1))
                 END IF
                 jfirst_N71623 = 0
-                IF (NOT (l_index >= 0)) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_touchButton = jr_aget(jgetf_objectArray((l_list)), (l_index))
@@ -261,12 +269,12 @@ FUNCTION TouchButtonRecognizer__m_pressTouchButtonInput_3__pIII&& (this AS _INTE
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_isInside_6__hIIIIII(TouchButtonRecognizer__uget_rectangleCollisionUtil((this)), jm_getX_0((l_point)), jm_getY_0((l_point)), jm_getMaxX_0((l_rectangle)), jm_getMaxY_0((l_rectangle)), (l_x), (l_y)) <> 0) THEN
+            IF ((jm_isInside_6__hIIIIII(TouchButtonRecognizer__uget_rectangleCollisionUtil((this)), jm_getX_0((l_point)), jm_getY_0((l_point)), jm_getMaxX_0((l_rectangle)), jm_getMaxY_0((l_rectangle)), (l_x), (l_y)) <> 0) _ANDALSO (jexc = 0)) THEN
                 l_touchButtonInput = jm_getTouchButtonInput_0((l_touchButton))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jnot(jm_contains_1__hO__xTouchButtonInput(TouchButtonRecognizer__uget_currentlyPressedTouchButtonSingleton((this)), (l_touchButtonInput))) <> 0) THEN
+                IF ((jnot(jm_contains_1__hO__xTouchButtonInput(TouchButtonRecognizer__uget_currentlyPressedTouchButtonSingleton((this)), (l_touchButtonInput))) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_release_2__hOI__xTouchButtonInput_int(TouchButtonRecognizer__uget_releaseHelper((this)), (l_touchButtonInput), (l_deviceId))
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -288,9 +296,13 @@ FUNCTION TouchButtonRecognizer__m_pressTouchButtonInput_3__pIII&& (this AS _INTE
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 TouchButtonRecognizer__m_pressTouchButtonInput_3__pIII = 1
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN

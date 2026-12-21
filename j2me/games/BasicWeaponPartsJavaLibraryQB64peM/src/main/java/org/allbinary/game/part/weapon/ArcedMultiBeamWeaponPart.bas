@@ -28,7 +28,7 @@ FUNCTION ArcedMultiBeamWeaponPart__clinit&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ArcedMultiBeamWeaponPart__initFields&& (this AS _INTEGER64)
-    jdis = ArcedMultiBeamWeaponPart__uset_TOTAL_ANGLE((this), ji(jgetf_TOTAL_ANGLE(AngleFactory__s_getInstance_0)))
+    jdis = ArcedMultiBeamWeaponPart__uset_TOTAL_ANGLE((this), jgetf_TOTAL_ANGLE(AngleFactory__s_getInstance_0))
     IF (jexc <> 0) THEN
         ArcedMultiBeamWeaponPart__initFields = 0
         EXIT FUNCTION
@@ -85,24 +85,28 @@ FUNCTION ArcedMultiBeamWeaponPart__m_processScore_5__pOIIOO__xAllBinaryLayerMana
     DIM l_next AS _INTEGER64
     DIM l_weaponLayer AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N73868 AS _INTEGER64
+    DIM jfirst_N74181 AS _INTEGER64
     l_allbinaryLayerManager = p_allbinaryLayerManager
     l_angle = p_angle
     l_otherAngle = p_otherAngle
     l_weaponProperties = p_weaponProperties
     l_scoreableInterface = p_scoreableInterface
         l_increment = jr_i16((jidiv((ji((ArcedMultiBeamWeaponPart__uget_total((this)) - 1))), ArcedMultiBeamWeaponPart__uget_TOTAL_ANGLE((this)))))
+        IF (jexc <> 0) THEN
+            ArcedMultiBeamWeaponPart__m_processScore_5__pOIIOO__xAllBinaryLayerManager_short_short_WeaponProperties_ScoreableInterface = 0
+            EXIT FUNCTION
+        END IF
         l_minAngle = jr_i16((ji((l_angle - (jishr((ji((l_increment * ArcedMultiBeamWeaponPart__uget_total((this))))), 1))))))
         l_next = 0
         l_weaponLayer = 0
         
             l_index = 0
-            jfirst_N73868 = -1
+            jfirst_N74181 = -1
             DO
-                IF (NOT jfirst_N73868) THEN
+                IF (NOT jfirst_N74181) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N73868 = 0
+                jfirst_N74181 = 0
                 IF (NOT (l_index < ArcedMultiBeamWeaponPart__uget_total((this)))) THEN
                     EXIT DO
                 END IF
@@ -110,7 +114,7 @@ FUNCTION ArcedMultiBeamWeaponPart__m_processScore_5__pOIIOO__xAllBinaryLayerMana
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_append_1((l_allbinaryLayerManager), jr_strOf((l_weaponLayer)))
+            jdis = jm_append_1__hO__xWeaponLayer((l_allbinaryLayerManager), (l_weaponLayer))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

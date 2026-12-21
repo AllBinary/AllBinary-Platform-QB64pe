@@ -78,6 +78,10 @@ FUNCTION SpecialAnimation__m_nextFrame_0&& (this AS _INTEGER64)
     DIM l_indexedAnimationBehavior AS _INTEGER64
         l_indexedAnimationBehavior = (SpecialAnimation__uget_animationBehaviorP((this)))
         jdis = jsetf_loopIndex((l_indexedAnimationBehavior), ji((jgetf_loopIndex((l_indexedAnimationBehavior)) + 1)))
+        IF (jexc <> 0) THEN
+            SpecialAnimation__m_nextFrame_0 = 0
+            EXIT FUNCTION
+        END IF
     SpecialAnimation__m_nextFrame_0 = 0
     EXIT FUNCTION
 END FUNCTION

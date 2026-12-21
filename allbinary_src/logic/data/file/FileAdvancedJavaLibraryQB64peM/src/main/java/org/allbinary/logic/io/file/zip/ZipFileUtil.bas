@@ -94,7 +94,7 @@ FUNCTION ZipFileUtil__m_create_2__pSO__xString_BasicArrayList&& (this AS _INTEGE
     DIM l_size AS _INTEGER64
     DIM l_current AS _INTEGER64
     DIM l_i AS _INTEGER64
-    DIM jfirst_N72468 AS _INTEGER64
+    DIM jfirst_N72482 AS _INTEGER64
     DIM l_file AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_outFilename = p_outFilename
@@ -104,11 +104,13 @@ FUNCTION ZipFileUtil__m_create_2__pSO__xString_BasicArrayList&& (this AS _INTEGE
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_exists_0((l_zipFile)) <> 0) THEN
+            IF ((jm_exists_0((l_zipFile)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_delete_0((l_zipFile))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             jdis = jm_createNewFile_0((l_zipFile))
             IF (jexc <> 0) THEN
@@ -138,12 +140,12 @@ FUNCTION ZipFileUtil__m_create_2__pSO__xString_BasicArrayList&& (this AS _INTEGE
             l_current = 0
             
                 l_i = 0
-                jfirst_N72468 = -1
+                jfirst_N72482 = -1
                 DO
-                    IF (NOT jfirst_N72468) THEN
+                    IF (NOT jfirst_N72482) THEN
                         l_i = ji((l_i + 1))
                     END IF
-                    jfirst_N72468 = 0
+                    jfirst_N72482 = 0
                     IF (NOT (l_i < l_size)) THEN
                         EXIT DO
                     END IF
@@ -151,8 +153,10 @@ FUNCTION ZipFileUtil__m_create_2__pSO__xString_BasicArrayList&& (this AS _INTEGE
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_isDirectory_0((l_file)) <> 0) THEN
-                ELSEIF (jm_isFile_0((l_file)) <> 0) THEN
+                IF ((jm_isDirectory_0((l_file)) <> 0) _ANDALSO (jexc = 0)) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
+                ELSEIF ((jm_isFile_0((l_file)) <> 0) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_delete_2__hII((l_stringBuffer), 0, jm_length_0((l_stringBuffer)))
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -174,7 +178,7 @@ FUNCTION ZipFileUtil__m_create_2__pSO__xString_BasicArrayList&& (this AS _INTEGE
                         EXIT DO
                     END IF
                     DO
-                        l_fileInputStream = AbFileInputStream__s_createFromAbFile_1__hO__xAbFile((l_file))
+                        jdis = jasg(l_fileInputStream, AbFileInputStream__s_createFromAbFile_1__hO__xAbFile((l_file)))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
@@ -207,6 +211,8 @@ FUNCTION ZipFileUtil__m_create_2__pSO__xString_BasicArrayList&& (this AS _INTEGE
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 l_current = ji((l_current + 1))
                 LOOP
@@ -247,7 +253,7 @@ FUNCTION ZipFileUtil__m_unzip_3__pSOS__xString_AbFile_String&& (this AS _INTEGER
     DIM l_entryName AS _INTEGER64
     DIM l_entryFile AS _INTEGER64
     DIM l_dataOutputStream AS _INTEGER64
-    DIM jsave_N73424 AS _INTEGER64
+    DIM jsave_N73438 AS _INTEGER64
     l_path = p_path
     l_zipFile = p_zipFile
     l_fileName = p_fileName
@@ -258,7 +264,7 @@ FUNCTION ZipFileUtil__m_unzip_3__pSOS__xString_AbFile_String&& (this AS _INTEGER
         END IF
         l_inputStream = 0
         DO
-            l_inputStream = ZipInputStream__new_1(AbFileInputStream__s_createFromAbFile_1__hO__xAbFile((l_zipFile)))
+            jdis = jasg(l_inputStream, ZipInputStream__new_1(AbFileInputStream__s_createFromAbFile_1__hO__xAbFile((l_zipFile))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -271,12 +277,14 @@ FUNCTION ZipFileUtil__m_unzip_3__pSOS__xString_AbFile_String&& (this AS _INTEGER
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            DO WHILE ((jasg(l_zipEntry, jm_getNextEntry_0((l_inputStream)))) <> 0)
+            DO WHILE (((jasg(l_zipEntry, jm_getNextEntry_0((l_inputStream)))) <> 0) _ANDALSO (jexc = 0))
                 l_entryName = jm_getName_0((l_zipEntry))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_isDirectory_0((l_zipEntry)) <> 0) THEN
+                IF ((jm_isDirectory_0((l_zipEntry)) <> 0) _ANDALSO (jexc = 0)) THEN
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 ELSE
                     l_entryFile = AbFile__s_createAbFile_1__hS(jr_concat((l_path), (l_entryName)))
                     IF (jexc <> 0) THEN
@@ -341,7 +349,7 @@ FUNCTION ZipFileUtil__m_unzip_3__pSOS__xString_AbFile_String&& (this AS _INTEGER
             END IF
             EXIT DO
         LOOP
-            jsave_N73424 = jexc
+            jsave_N73438 = jexc
             jexc = 0
             jdis = jm_close_1__hO__xZipInputStream(StreamUtil__s_getInstance_0, (l_inputStream))
             IF (jexc <> 0) THEN
@@ -349,7 +357,7 @@ FUNCTION ZipFileUtil__m_unzip_3__pSOS__xString_AbFile_String&& (this AS _INTEGER
                 EXIT FUNCTION
             END IF
             IF (jexc = 0) THEN
-                jexc = jsave_N73424
+                jexc = jsave_N73438
             END IF
         IF (jexc <> 0) THEN
             ZipFileUtil__m_unzip_3__pSOS__xString_AbFile_String = 0

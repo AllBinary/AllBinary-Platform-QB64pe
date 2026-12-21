@@ -95,6 +95,10 @@ FUNCTION BasicInputMappingHelpPaintable__m_update_2__pOO__xGameKey_Input&& (this
             EXIT FUNCTION
         END IF
         l_size = jr_alen(BasicInputMappingHelpPaintable__uget_gameInputMappingArray((this)))
+        IF (jexc <> 0) THEN
+            BasicInputMappingHelpPaintable__m_update_2__pOO__xGameKey_Input = 0
+            EXIT FUNCTION
+        END IF
         l_keyInfo = jr_newArray((l_size))
         IF (jexc <> 0) THEN
             BasicInputMappingHelpPaintable__m_update_2__pOO__xGameKey_Input = 0
@@ -130,7 +134,7 @@ FUNCTION BasicInputMappingHelpPaintable__m_update_2__pOO__xGameKey_Input&& (this
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jr_aset((l_keyInfo), (l_index), jm_toString_0(jm_append_1(jm_append_1__hS(jm_append_1__hS((l_stringMaker), jm_getName_0((l_gameInputMapping))), (l_EQUAL)), jr_strOf(jm_get_1__hO__xBasicArrayList((this), (l_list))))))
+            jdis = jr_aset((l_keyInfo), (l_index), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS((l_stringMaker), jm_getName_0((l_gameInputMapping))), (l_EQUAL)), jm_get_1__hO__xBasicArrayList((this), (l_list)))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -193,14 +197,16 @@ FUNCTION BasicInputMappingHelpPaintable__m_get_1__pO__xBasicArrayList&& (this AS
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (ji((l_index + 1)) < jm_size_0((l_keyList))) THEN
-                IF (jm_size_0((l_keyList)) = 2) THEN
+            IF ((ji((l_index + 1)) < jm_size_0((l_keyList))) _ANDALSO (jexc = 0)) THEN
+                IF ((jm_size_0((l_keyList)) = 2) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_append_1__hS(jm_append_1__hS((l_stringBuffer), jgetf_SPACE((l_commonSeps))), (l_AND))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 ELSE
-                    IF (ji((l_index + 2)) = jm_size_0((l_keyList))) THEN
+                    IF ((ji((l_index + 2)) = jm_size_0((l_keyList))) _ANDALSO (jexc = 0)) THEN
                         jdis = jm_append_1__hS((l_stringBuffer), jgetf_COMMA_SEP((l_commonSeps)))
                         IF (jexc <> 0) THEN
                             EXIT DO
@@ -209,6 +215,8 @@ FUNCTION BasicInputMappingHelpPaintable__m_get_1__pO__xBasicArrayList&& (this AS
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
+                    ELSEIF (jexc <> 0) THEN
+                        EXIT DO
                     ELSE
                         jdis = jm_append_1__hS((l_stringBuffer), jgetf_COMMA_SEP((l_commonSeps)))
                         IF (jexc <> 0) THEN
@@ -216,6 +224,8 @@ FUNCTION BasicInputMappingHelpPaintable__m_get_1__pO__xBasicArrayList&& (this AS
                         END IF
                     END IF
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN

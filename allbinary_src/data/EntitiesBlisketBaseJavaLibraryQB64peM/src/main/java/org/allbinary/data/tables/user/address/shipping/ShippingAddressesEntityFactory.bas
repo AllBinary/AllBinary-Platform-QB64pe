@@ -85,6 +85,9 @@ FUNCTION ShippingAddressesEntityFactory__m_getInstance_1__pS&& (this AS _INTEGER
     l_userName = p_userName
         DO
             ShippingAddressesEntityFactory__m_getInstance_1__pS = ShippingAddressesEntity__new_1((l_userName))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -96,12 +99,15 @@ FUNCTION ShippingAddressesEntityFactory__m_getInstance_1__pS&& (this AS _INTEGER
                 ShippingAddressesEntityFactory__m_getInstance_1__pS = 0
                 EXIT FUNCTION
             END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(ShippingAddressesEntityFactory__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jr_str("getShippingAddressesEntityInstance()"), (l_e))
                 IF (jexc <> 0) THEN
                     ShippingAddressesEntityFactory__m_getInstance_1__pS = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                ShippingAddressesEntityFactory__m_getInstance_1__pS = 0
+                EXIT FUNCTION
             END IF
             ShippingAddressesEntityFactory__m_getInstance_1__pS = 0
             EXIT FUNCTION

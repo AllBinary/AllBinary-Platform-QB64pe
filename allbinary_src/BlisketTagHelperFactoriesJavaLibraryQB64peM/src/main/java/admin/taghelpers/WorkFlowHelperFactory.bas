@@ -66,18 +66,24 @@ FUNCTION WorkFlowHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext&& (th
     l_pageContext = p_pageContext
         DO
             WorkFlowHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = WorkFlowHelper__new_2((l_hashMap), (l_pageContext))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            IF ((jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_put_4__hSOSU(WorkFlowHelperFactory__uget_logUtil((this)), jgetf_EXCEPTION(WorkFlowHelperFactory__uget_commonStrings((this))), (this), jgetf_GET_INSTANCE(WorkFlowHelperFactory__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
                     WorkFlowHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = 0
                     EXIT FUNCTION
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                WorkFlowHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = 0
+                EXIT FUNCTION
             END IF
             WorkFlowHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = 0
             EXIT FUNCTION

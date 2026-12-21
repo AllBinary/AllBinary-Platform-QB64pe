@@ -148,6 +148,9 @@ FUNCTION AbCrypt__m_encrypt_1__pA__xbyteA&& (this AS _INTEGER64, p_array AS _INT
     l_array = p_array
         DO
             AbCrypt__m_encrypt_1__pA__xbyteA = jm_encrypt_1__hA__xbyteA(AbCrypt__uget_secretComposite((this)), (l_array))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -175,6 +178,9 @@ FUNCTION AbCrypt__m_decrypt_1__pA__xbyteA&& (this AS _INTEGER64, p_array AS _INT
     l_array = p_array
         DO
             AbCrypt__m_decrypt_1__pA__xbyteA = jm_decrypt_1__hA__xbyteA(AbCrypt__uget_secretComposite((this)), (l_array))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP

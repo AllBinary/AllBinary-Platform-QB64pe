@@ -106,7 +106,7 @@ FUNCTION GameNotificationHud__m_onGameNotificationEvent_1__pO__xGameNotification
                 EXIT FUNCTION
             END IF
         END IF
-        jdis = jm_add_4__hSUUU((this), jm_getString_0((l_gameNotificationEvent)), jm_getSeconds_0((l_gameNotificationEvent)), jm_getBasicColorP_0((l_gameNotificationEvent)), jm_getPermanent_0((l_gameNotificationEvent)))
+        jdis = jm_add_4__hSUUU__xString_Integer_BasicColor_Boolean((this), jm_getString_0((l_gameNotificationEvent)), jm_getSeconds_0((l_gameNotificationEvent)), jm_getBasicColorP_0((l_gameNotificationEvent)), jm_getPermanent_0((l_gameNotificationEvent)))
         IF (jexc <> 0) THEN
             GameNotificationHud__m_onGameNotificationEvent_1__pO__xGameNotificationEvent = 0
             EXIT FUNCTION

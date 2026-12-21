@@ -144,7 +144,7 @@ FUNCTION SaveMotionRectanglesResultsWorker__m_run_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_save_2__hOU(MotionRectanglesImageInputOutput__new_0, (l_motionRectangles), jm_getFrame_0((l_motionRectanglesResultsEvent)))
+            jdis = jm_save_2__hOU__xMotionRectangles_Long(MotionRectanglesImageInputOutput__new_0, (l_motionRectangles), jm_getFrame_0((l_motionRectanglesResultsEvent)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

@@ -93,11 +93,13 @@ FUNCTION SystemHardwareFactory__m_getInstance_1__pO__xGenericOperatingSystem&& (
     DIM l_e AS _INTEGER64
     l_operatingSystemInterface = p_operatingSystemInterface
         DO
-            IF (SystemHardwareFactory__uget_hardwareInterface((this)) = NoHardware__s_getInstance_0) THEN
+            IF ((SystemHardwareFactory__uget_hardwareInterface((this)) = NoHardware__s_getInstance_0) _ANDALSO (jexc = 0)) THEN
                 jdis = SystemHardwareFactory__uset_hardwareInterface((this), jm_getInstance_1__hO__xGenericOperatingSystem(HardwareFactory__s_getInstance_0, (l_operatingSystemInterface)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             jdis = jm_putF_3__hSOS(SystemHardwareFactory__uget_logUtil((this)), jr_str("Found Hardware"), (this), jgetf_CONSTRUCTOR(SystemHardwareFactory__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
@@ -142,12 +144,15 @@ FUNCTION SystemHardwareFactory__s_static_toString_0&&
             SystemHardwareFactory__s_static_toString_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jgetf_hardwareInterface((l_systemHardwareFactory)) <> 0) THEN
+        IF ((jgetf_hardwareInterface((l_systemHardwareFactory)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_append_1__hS((l_osBuffer), jm_toString_0(jgetf_hardwareInterface((l_systemHardwareFactory))))
             IF (jexc <> 0) THEN
                 SystemHardwareFactory__s_static_toString_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            SystemHardwareFactory__s_static_toString_0 = 0
+            EXIT FUNCTION
         ELSE
             jdis = jm_append_1__hS((l_osBuffer), jgetf_NULL_STRING(StringUtil__s_getInstance_0))
             IF (jexc <> 0) THEN

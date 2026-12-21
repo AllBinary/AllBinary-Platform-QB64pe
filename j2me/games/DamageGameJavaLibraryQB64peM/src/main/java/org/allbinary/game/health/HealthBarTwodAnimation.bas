@@ -69,12 +69,12 @@ FUNCTION HealthBarTwodAnimation__m_paintXY_3__pOII__xGraphics_int_int&& (this AS
             HealthBarTwodAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setBasicColorP3_3__hOUU(HealthBarTwodAnimation__uget_basicSetColorUtil((this)), (l_graphics), HealthBarTwodAnimation__uget_basicColor((this)), HealthBarTwodAnimation__uget_colorP((this)))
+        jdis = jm_setBasicColorP3_3__hOUI(HealthBarTwodAnimation__uget_basicSetColorUtil((this)), (l_graphics), HealthBarTwodAnimation__uget_basicColor((this)), HealthBarTwodAnimation__uget_colorP((this)))
         IF (jexc <> 0) THEN
             HealthBarTwodAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_fillRect_4__hIIUU((l_graphics), (l_ax), ji((jm_getY_0((this)) - 1)), HealthBarTwodAnimation__uget_x2((this)), HealthBarTwodAnimation__uget_thickness((this)))
+        jdis = jm_fillRect_4__hIIII((l_graphics), (l_ax), ji((jm_getY_0((this)) - 1)), HealthBarTwodAnimation__uget_x2((this)), HealthBarTwodAnimation__uget_thickness((this)))
         IF (jexc <> 0) THEN
             HealthBarTwodAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION

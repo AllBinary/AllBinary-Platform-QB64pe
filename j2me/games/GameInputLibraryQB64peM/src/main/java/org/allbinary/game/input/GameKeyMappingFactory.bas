@@ -51,12 +51,15 @@ FUNCTION GameKeyMappingFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION GameKeyMappingFactory__s_getInstance_0&&
     jdis = GameKeyMappingFactory__clinit
-        IF (GameKeyMappingFactory__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+        IF ((GameKeyMappingFactory__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) _ANDALSO (jexc = 0)) THEN
             jdis = GameKeyMappingFactory__sset_instance(GameKeyMappingFactory__new_0)
             IF (jexc <> 0) THEN
                 GameKeyMappingFactory__s_getInstance_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            GameKeyMappingFactory__s_getInstance_0 = 0
+            EXIT FUNCTION
         END IF
         GameKeyMappingFactory__s_getInstance_0 = GameKeyMappingFactory__sget_instance
         EXIT FUNCTION

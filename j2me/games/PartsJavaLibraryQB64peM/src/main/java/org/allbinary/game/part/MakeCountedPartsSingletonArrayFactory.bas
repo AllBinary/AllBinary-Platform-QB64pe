@@ -109,7 +109,7 @@ FUNCTION MakeCountedPartsSingletonArrayFactory__m_getUpdated_1__pA__xPartInterfa
                     l_index = ji((l_index + 1))
                 END IF
                 jfirst_N69600 = 0
-                IF (NOT (l_index < jr_alen((l_partInterfaceArray)))) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_partInterfaceArray))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jm_add_1__hO(MakeCountedPartsSingletonArrayFactory__uget_list((this)), jr_aget((l_partInterfaceArray), (l_index)))
@@ -197,6 +197,10 @@ FUNCTION MakeCountedPartsSingletonArrayFactory__m_getUpdated_1__pA__xPartInterfa
             EXIT FUNCTION
         END IF
         l_newSize = jr_alen((l_newPartInterfaceArray))
+        IF (jexc <> 0) THEN
+            MakeCountedPartsSingletonArrayFactory__m_getUpdated_1__pA__xPartInterfaceA = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = 0
             jfirst_N70455 = -1

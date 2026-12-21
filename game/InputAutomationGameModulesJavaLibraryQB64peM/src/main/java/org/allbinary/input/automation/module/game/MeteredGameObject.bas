@@ -107,7 +107,7 @@ FUNCTION MeteredGameObject__init_4&& (this AS _INTEGER64, p_bufferedImage AS _IN
                     l_index = ji((l_index + 1))
                 END IF
                 jfirst_N67251 = 0
-                IF (NOT (l_index < jr_alen((l_bufferedImage)))) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_bufferedImage))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             l_nominator = GraphicsAnalysisUtil__s_getNominator_4__hOOOO(jr_aget((l_bufferedImage), (l_index)), jm_getMinX_0((this)), jm_getMaxX_0((this)), jm_getY_0((this)))
@@ -123,12 +123,15 @@ FUNCTION MeteredGameObject__init_4&& (this AS _INTEGER64, p_bufferedImage AS _IN
             MeteredGameObject__init_4 = 0
             EXIT FUNCTION
         END IF
-        IF (jf(jm_doubleValue_0(jr_aget(jm_getRatios_0((this)), ji((jr_alen((l_bufferedImage)) - 1))))) > jf(jd(0.93#))) THEN
+        IF ((jf(jm_doubleValue_0(jr_aget(jm_getRatios_0((this)), ji((jr_alen((l_bufferedImage)) - 1))))) > jf(jd(0.93#))) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setGood_1__hZ((this), 1)
             IF (jexc <> 0) THEN
                 MeteredGameObject__init_4 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            MeteredGameObject__init_4 = 0
+            EXIT FUNCTION
         ELSE
             jdis = jm_setGood_1__hZ((this), 0)
             IF (jexc <> 0) THEN
@@ -136,12 +139,15 @@ FUNCTION MeteredGameObject__init_4&& (this AS _INTEGER64, p_bufferedImage AS _IN
                 EXIT FUNCTION
             END IF
         END IF
-        IF (jf(jm_doubleValue_0(jr_aget(jm_getRatios_0((this)), ji((jr_alen((l_bufferedImage)) - 1))))) < jf(jm_doubleValue_0(jr_aget(jm_getRatios_0((this)), 0)))) THEN
+        IF ((jf(jm_doubleValue_0(jr_aget(jm_getRatios_0((this)), ji((jr_alen((l_bufferedImage)) - 1))))) < jf(jm_doubleValue_0(jr_aget(jm_getRatios_0((this)), 0)))) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setDropping_1__hZ((this), 1)
             IF (jexc <> 0) THEN
                 MeteredGameObject__init_4 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            MeteredGameObject__init_4 = 0
+            EXIT FUNCTION
         ELSE
             jdis = jm_setDropping_1__hZ((this), 0)
             IF (jexc <> 0) THEN
@@ -229,18 +235,20 @@ FUNCTION MeteredGameObject__m_toString_0&& (this AS _INTEGER64)
                     l_index = ji((l_index + 1))
                 END IF
                 jfirst_N68308 = 0
-                IF (NOT (l_index < jr_alen(jm_getRatios_0((this))))) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen(jm_getRatios_0((this)))) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0(jr_aget(jm_getRatios_0((this)), (l_index))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (l_index < ji((jr_alen(jm_getRatios_0((this))) - 1))) THEN
+            IF ((l_index < ji((jr_alen(jm_getRatios_0((this))) - 1))) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jgetf_COMMA_SEP((l_commonSeps)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN

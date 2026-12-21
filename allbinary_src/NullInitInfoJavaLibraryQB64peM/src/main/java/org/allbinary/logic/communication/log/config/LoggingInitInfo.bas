@@ -229,11 +229,13 @@ FUNCTION LoggingInitInfo__s_getTypeList_0&&
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_isEnabled_0((l_logConfigInfo)) <> 0) THEN
+            IF ((jm_isEnabled_0((l_logConfigInfo)) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_addAllList_1__hO__xBasicArrayList((l_allLogTypeVector), (l_logTypeVector))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN

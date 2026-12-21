@@ -111,6 +111,9 @@ FUNCTION VectorMirrorGenerator__m_getInstance_2__pAI__xintAAA_int&& (this AS _IN
             l_nextPoints = 0
             l_size2 = 0
             l_size = jr_alen((l_points))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             l_pointsBasicArrayList = BasicArrayListS__new_1((l_size))
             IF (jexc <> 0) THEN
                 EXIT DO
@@ -126,12 +129,15 @@ FUNCTION VectorMirrorGenerator__m_getInstance_2__pAI__xintAAA_int&& (this AS _IN
                     IF (NOT (l_frame < l_size)) THEN
                         EXIT DO
                     END IF
-                l_nextPoints = jr_aget((l_points), (l_frame))
+                jdis = jasg(l_nextPoints, jr_aget((l_points), (l_frame)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_size2 = jr_alen((l_nextPoints))
-                l_pointBasicArrayList = BasicArrayListS__new_1((l_size2))
+                jdis = jasg(l_size2, jr_alen((l_nextPoints)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jasg(l_pointBasicArrayList, BasicArrayListS__new_1((l_size2)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -146,7 +152,7 @@ FUNCTION VectorMirrorGenerator__m_getInstance_2__pAI__xintAAA_int&& (this AS _IN
                         IF (NOT (l_index < l_size2)) THEN
                             EXIT DO
                         END IF
-                    jdis = jm_add_1__hU((l_pointBasicArrayList), jm_createXY_2__hUU((l_pointFactory), jr_aget(jr_aget((l_nextPoints), (l_index)), 0), jr_aget(jr_aget((l_nextPoints), (l_index)), 1)))
+                    jdis = jm_add_1__hU__xGPoint((l_pointBasicArrayList), jm_createXY_2__hII((l_pointFactory), jr_aget(jr_aget((l_nextPoints), (l_index)), 0), jr_aget(jr_aget((l_nextPoints), (l_index)), 1)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -170,7 +176,7 @@ FUNCTION VectorMirrorGenerator__m_getInstance_2__pAI__xintAAA_int&& (this AS _IN
                         l_index = ji((l_index + 1))
                     END IF
                     jfirst_N69097 = 0
-                    IF (NOT (l_index < jr_alen((l_points)))) THEN
+                    IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_points))) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
                 jdis = jm_add_1__hU((l_pointsBasicArrayList), jm_getInstance_2__hOI__xBasicArrayList_int((this), jr_aget(jgetf_objectArray((l_pointsBasicArrayList)), (l_index)), (l_width)))

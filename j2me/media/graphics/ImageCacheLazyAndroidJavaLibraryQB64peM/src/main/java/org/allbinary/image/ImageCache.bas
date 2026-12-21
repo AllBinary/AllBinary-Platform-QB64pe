@@ -106,7 +106,7 @@ FUNCTION ImageCache__m_get_3__pSII&& (this AS _INTEGER64, p_caller AS _INTEGER64
             EXIT FUNCTION
         END IF
         IF (l_image = NullImage__sget_NULL_IMAGE) THEN
-            jdis = ImageCache__uset_volume((this), jladd(ImageCache__uget_volume((this)), ji((l_width * l_height))))
+            jdis = ImageCache__uset_volume((this), ji((ImageCache__uget_volume((this)) + ji((l_width * l_height)))))
             IF (ImageCache__uget_volume((this)) > 32000&&) THEN
                 jdis = jm_gc_0(ImageCache__uget_tsUtil((this)))
                 IF (jexc <> 0) THEN
@@ -175,7 +175,7 @@ FUNCTION ImageCache__m_get_1__pO__xAny&& (this AS _INTEGER64, p_key AS _INTEGER6
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_image = jm_createImage_2__hOO__xAny_InputStream((this), (l_key), (l_inputStream))
+                jdis = jasg(l_image, jm_createImage_2__hOO__xAny_InputStream((this), (l_key), (l_inputStream)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -241,7 +241,7 @@ FUNCTION ImageCache__m_getIndex_1__pO__xAny&& (this AS _INTEGER64, p_key AS _INT
     DIM l_resourceStringArray AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N77787 AS _INTEGER64
+    DIM jfirst_N77995 AS _INTEGER64
     l_key = p_key
         l_gdResources = GDResources__s_getInstance_0
         IF (jexc <> 0) THEN
@@ -249,21 +249,31 @@ FUNCTION ImageCache__m_getIndex_1__pO__xAny&& (this AS _INTEGER64, p_key AS _INT
             EXIT FUNCTION
         END IF
         l_resourceStringArray = jgetf_resourceStringArray((l_gdResources))
+        IF (jexc <> 0) THEN
+            ImageCache__m_getIndex_1__pO__xAny = 0
+            EXIT FUNCTION
+        END IF
         l_size = jr_alen((l_resourceStringArray))
+        IF (jexc <> 0) THEN
+            ImageCache__m_getIndex_1__pO__xAny = 0
+            EXIT FUNCTION
+        END IF
         
             l_index = 0
-            jfirst_N77787 = -1
+            jfirst_N77995 = -1
             DO
-                IF (NOT jfirst_N77787) THEN
+                IF (NOT jfirst_N77995) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N77787 = 0
+                jfirst_N77995 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
-            IF (jr_aget((l_resourceStringArray), (l_index)) = l_key) THEN
+            IF ((jr_aget((l_resourceStringArray), (l_index)) = l_key) _ANDALSO (jexc = 0)) THEN
                 ImageCache__m_getIndex_1__pO__xAny = l_index
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN

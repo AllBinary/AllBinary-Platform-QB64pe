@@ -72,12 +72,15 @@ FUNCTION NumberStringHudFactory__new_0&&
 END FUNCTION
 FUNCTION NumberStringHudFactory__s_getInstance_0&&
     jdis = NumberStringHudFactory__clinit
-        IF (NumberStringHudFactory__sget_instance = NullUtil__s_getInstance_0) THEN
+        IF ((NumberStringHudFactory__sget_instance = NullUtil__s_getInstance_0) _ANDALSO (jexc = 0)) THEN
             jdis = NumberStringHudFactory__sset_instance(NumberStringHudFactory__new_0)
             IF (jexc <> 0) THEN
                 NumberStringHudFactory__s_getInstance_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            NumberStringHudFactory__s_getInstance_0 = 0
+            EXIT FUNCTION
         END IF
         NumberStringHudFactory__s_getInstance_0 = NumberStringHudFactory__sget_instance
         EXIT FUNCTION
@@ -90,6 +93,9 @@ FUNCTION NumberStringHudFactory__m_createHud_0&& (this AS _INTEGER64)
     DIM l_commonStrings AS _INTEGER64
         DO
             NumberStringHudFactory__m_createHud_0 = NumberStringHud__new_6(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0), 9, jgetf_ABSOLUTE(BasicHudFactory__s_getInstance_0), 1, 0, jgetf_NULL_COLOR(BasicColorFactory__s_getInstance_0))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT FUNCTION
             EXIT DO
         LOOP

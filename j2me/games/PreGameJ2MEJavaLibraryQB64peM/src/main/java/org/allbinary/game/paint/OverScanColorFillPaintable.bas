@@ -57,7 +57,7 @@ END FUNCTION
 FUNCTION OverScanColorFillPaintable__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-        jdis = jm_setColor_1__hU((l_graphics), OverScanColorFillPaintable__uget_colorP((this)))
+        jdis = jm_setColor_1__hI((l_graphics), OverScanColorFillPaintable__uget_colorP((this)))
         IF (jexc <> 0) THEN
             OverScanColorFillPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION

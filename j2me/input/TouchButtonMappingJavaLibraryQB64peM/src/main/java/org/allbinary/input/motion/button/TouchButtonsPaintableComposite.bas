@@ -145,7 +145,7 @@ FUNCTION TouchButtonsPaintableComposite__m_onCompleteMotionGestureInputEvent_1__
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (l_motionGestureInput = jgetf_RELEASED((l_touchMotionGestureFactory))) THEN
+            IF ((l_motionGestureInput = jgetf_RELEASED((l_touchMotionGestureFactory))) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(TouchButtonsPaintableComposite__uget_logUtil((this)), TouchButtonsPaintableComposite__uget_RELEASE((this)), (this), TouchButtonsPaintableComposite__uget_METHOD_NAME((this)))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -153,14 +153,18 @@ FUNCTION TouchButtonsPaintableComposite__m_onCompleteMotionGestureInputEvent_1__
                 jdis = TouchButtonsPaintableComposite__uset_released((this), 1)
                 TouchButtonsPaintableComposite__m_onCompleteMotionGestureInputEvent_1__pO__xCompleteMotionGestureInputEvent = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
-            IF ((l_motionGestureInput = jgetf_NO_MOTION(TouchMotionGestureFactory__s_getInstance_0)) _ANDALSO (jnot(jm_isTimeTNT_0(TouchButtonsPaintableComposite__uget_timeHelper((this)))) <> 0)) THEN
+            IF (((l_motionGestureInput = jgetf_NO_MOTION(TouchMotionGestureFactory__s_getInstance_0)) _ANDALSO (jnot(jm_isTimeTNT_0(TouchButtonsPaintableComposite__uget_timeHelper((this)))) <> 0)) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(TouchButtonsPaintableComposite__uget_logUtil((this)), TouchButtonsPaintableComposite__uget_FAST_REPEAT((this)), (this), TouchButtonsPaintableComposite__uget_METHOD_NAME((this)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
                 TouchButtonsPaintableComposite__m_onCompleteMotionGestureInputEvent_1__pO__xCompleteMotionGestureInputEvent = 0
                 EXIT FUNCTION
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             IF (jnot(TouchButtonsPaintableComposite__uget_released((this))) <> 0) THEN
                 jdis = jm_putF_3__hSOS(TouchButtonsPaintableComposite__uget_logUtil((this)), TouchButtonsPaintableComposite__uget_IGNORE((this)), (this), TouchButtonsPaintableComposite__uget_METHOD_NAME((this)))

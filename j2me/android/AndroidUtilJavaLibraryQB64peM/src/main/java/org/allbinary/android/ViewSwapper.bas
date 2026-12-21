@@ -110,7 +110,7 @@ FUNCTION ViewSwapper__m_setMainView_1__pI&& (this AS _INTEGER64, p_id AS _INTEGE
                         l_index = ji((l_index + 1))
                     END IF
                     jfirst_N66398 = 0
-                    IF (NOT (l_index < jr_alen(ViewSwapper__uget_topViewArray((this))))) THEN
+                    IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen(ViewSwapper__uget_topViewArray((this)))) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
                 jdis = jm_removeView_1__hO((l_viewGroup), jr_aget(ViewSwapper__uget_topViewArray((this)), (l_index)))
@@ -130,14 +130,16 @@ FUNCTION ViewSwapper__m_setMainView_1__pI&& (this AS _INTEGER64, p_id AS _INTEGE
                         l_index = ji((l_index + 1))
                     END IF
                     jfirst_N66529 = 0
-                    IF (NOT (l_index < jr_alen(ViewSwapper__uget_mainViewArray((this))))) THEN
+                    IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen(ViewSwapper__uget_mainViewArray((this)))) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
-                IF (l_id <> jm_getId_0(jr_aget(ViewSwapper__uget_mainViewArray((this)), (l_index)))) THEN
+                IF ((l_id <> jm_getId_0(jr_aget(ViewSwapper__uget_mainViewArray((this)), (l_index)))) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_removeView_1__hO((l_viewGroup), jr_aget(ViewSwapper__uget_mainViewArray((this)), (l_index)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
@@ -152,15 +154,17 @@ FUNCTION ViewSwapper__m_setMainView_1__pI&& (this AS _INTEGER64, p_id AS _INTEGE
                         l_index = ji((l_index + 1))
                     END IF
                     jfirst_N66715 = 0
-                    IF (NOT (l_index < jr_alen(ViewSwapper__uget_mainViewArray((this))))) THEN
+                    IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen(ViewSwapper__uget_mainViewArray((this)))) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
-                IF (l_id = jm_getId_0(jr_aget(ViewSwapper__uget_mainViewArray((this)), (l_index)))) THEN
+                IF ((l_id = jm_getId_0(jr_aget(ViewSwapper__uget_mainViewArray((this)), (l_index)))) _ANDALSO (jexc = 0)) THEN
                     jdis = jm_addView_1__hO((l_viewGroup), jr_aget(ViewSwapper__uget_mainViewArray((this)), (l_index)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
                     jdis = ViewSwapper__uset_currentMainViewId((this), (l_id))
+                ELSEIF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
@@ -175,7 +179,7 @@ FUNCTION ViewSwapper__m_setMainView_1__pI&& (this AS _INTEGER64, p_id AS _INTEGE
                         l_index = ji((l_index + 1))
                     END IF
                     jfirst_N66929 = 0
-                    IF (NOT (l_index < jr_alen(ViewSwapper__uget_topViewArray((this))))) THEN
+                    IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen(ViewSwapper__uget_topViewArray((this)))) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
                 jdis = jm_addView_1__hO((l_viewGroup), jr_aget(ViewSwapper__uget_topViewArray((this)), (l_index)))

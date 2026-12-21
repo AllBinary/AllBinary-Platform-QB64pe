@@ -81,12 +81,15 @@ END FUNCTION
 FUNCTION CompleteMotionGestureInputEventHandler__m_addListener_1__pO__xCompleteMotionGestureInputEventListener&& (this AS _INTEGER64, p_completeMotionGestureInputEventListener AS _INTEGER64)
     DIM l_completeMotionGestureInputEventListener AS _INTEGER64
     l_completeMotionGestureInputEventListener = p_completeMotionGestureInputEventListener
-        IF (jnot(jm_contains_1__hO__xCompleteMotionGestureInputEventListener(CompleteMotionGestureInputEventHandler__uget_list((this)), (l_completeMotionGestureInputEventListener))) <> 0) THEN
+        IF ((jnot(jm_contains_1__hO__xCompleteMotionGestureInputEventListener(CompleteMotionGestureInputEventHandler__uget_list((this)), (l_completeMotionGestureInputEventListener))) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_add_1__hO__xCompleteMotionGestureInputEventListener(CompleteMotionGestureInputEventHandler__uget_list((this)), (l_completeMotionGestureInputEventListener))
             IF (jexc <> 0) THEN
                 CompleteMotionGestureInputEventHandler__m_addListener_1__pO__xCompleteMotionGestureInputEventListener = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            CompleteMotionGestureInputEventHandler__m_addListener_1__pO__xCompleteMotionGestureInputEventListener = 0
+            EXIT FUNCTION
         END IF
     CompleteMotionGestureInputEventHandler__m_addListener_1__pO__xCompleteMotionGestureInputEventListener = 0
     EXIT FUNCTION
@@ -133,7 +136,7 @@ FUNCTION CompleteMotionGestureInputEventHandler__m_fireEvent_1__pO__xAllBinaryEv
             jfirst_N67801 = -1
             DO
                 jfirst_N67801 = 0
-                IF (NOT (jr_predec(l_index) >= 0)) THEN
+                IF ((jexc <> 0) _ORELSE (NOT (jr_predec(l_index) >= 0) _ORELSE (jexc <> 0))) THEN
                     EXIT DO
                 END IF
             DO

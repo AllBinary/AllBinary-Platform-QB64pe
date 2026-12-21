@@ -168,13 +168,13 @@ FUNCTION TransformInfoDomNodeView__m_toXmlNode_1__pO__xDocument&& (this AS _INTE
             TransformInfoDomNodeView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        IF (jm_getMappedName_0((this)) <> 0) THEN
+        IF ((jm_getMappedName_0((this)) <> 0) _ANDALSO (jexc = 0)) THEN
             l_mappedNameAttr = jm_createAttribute_1__hS((l_document), jgetf_MAPPED((l_transformInfoData)))
             IF (jexc <> 0) THEN
                 TransformInfoDomNodeView__m_toXmlNode_1__pO__xDocument = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_setValue_1__hU((l_mappedNameAttr), jm_getMappedName_0((this)))
+            jdis = jm_setValue_1__hS((l_mappedNameAttr), jm_getMappedName_0((this)))
             IF (jexc <> 0) THEN
                 TransformInfoDomNodeView__m_toXmlNode_1__pO__xDocument = 0
                 EXIT FUNCTION
@@ -184,6 +184,9 @@ FUNCTION TransformInfoDomNodeView__m_toXmlNode_1__pO__xDocument&& (this AS _INTE
                 TransformInfoDomNodeView__m_toXmlNode_1__pO__xDocument = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            TransformInfoDomNodeView__m_toXmlNode_1__pO__xDocument = 0
+            EXIT FUNCTION
         END IF
         TransformInfoDomNodeView__m_toXmlNode_1__pO__xDocument = l_subViewNode
         EXIT FUNCTION

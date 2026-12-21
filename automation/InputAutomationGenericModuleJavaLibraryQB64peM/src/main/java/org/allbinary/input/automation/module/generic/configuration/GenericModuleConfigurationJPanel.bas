@@ -516,7 +516,7 @@ FUNCTION GenericModuleConfigurationJPanel__m_savedCaptureJRadioButtonActionPerfo
     DIM l_e AS _INTEGER64
     l_evt = p_evt
         DO
-            IF (jm_isSelected_0(GenericModuleConfigurationJPanel__uget_savedCaptureJRadioButton((this))) <> 0) THEN
+            IF ((jm_isSelected_0(GenericModuleConfigurationJPanel__uget_savedCaptureJRadioButton((this))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(GenericModuleConfigurationJPanel__uget_logUtil((this)), jr_str("Selected"), (this), jr_str("savedCaptureJRadioButtonActionPerformed"))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -537,6 +537,8 @@ FUNCTION GenericModuleConfigurationJPanel__m_savedCaptureJRadioButtonActionPerfo
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EXIT DO
         LOOP
@@ -561,7 +563,7 @@ FUNCTION GenericModuleConfigurationJPanel__m_screenCaptureJRadioButtonActionPerf
     DIM l_e AS _INTEGER64
     l_evt = p_evt
         DO
-            IF (jm_isSelected_0(GenericModuleConfigurationJPanel__uget_screenCaptureJRadioButton((this))) <> 0) THEN
+            IF ((jm_isSelected_0(GenericModuleConfigurationJPanel__uget_screenCaptureJRadioButton((this))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_putF_3__hSOS(GenericModuleConfigurationJPanel__uget_logUtil((this)), jr_str("Selected"), (this), jr_str("screenCaptureJRadioButtonActionPerformed"))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -582,6 +584,8 @@ FUNCTION GenericModuleConfigurationJPanel__m_screenCaptureJRadioButtonActionPerf
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             END IF
             EXIT DO
         LOOP
@@ -606,11 +610,13 @@ FUNCTION GenericModuleConfigurationJPanel__m_captureMotionAnalysisJCheckBoxActio
     DIM l_e AS _INTEGER64
     l_evt = p_evt
         DO
-            IF (jm_isSelected_0(GenericModuleConfigurationJPanel__uget_captureMotionAnalysisJCheckBox((this))) <> 0) THEN
+            IF ((jm_isSelected_0(GenericModuleConfigurationJPanel__uget_captureMotionAnalysisJCheckBox((this))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_add_1__hU(jm_getSelectedGenericProfile_0((this)), GenericProfileDataWorkerType__sget_MOTION)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 jdis = jm_remove_1__hU(jm_getSelectedGenericProfile_0((this)), GenericProfileDataWorkerType__sget_MOTION)
                 IF (jexc <> 0) THEN
@@ -644,11 +650,13 @@ FUNCTION GenericModuleConfigurationJPanel__m_captureComparisonJCheckBoxActionPer
     DIM l_e AS _INTEGER64
     l_evt = p_evt
         DO
-            IF (jm_isSelected_0(GenericModuleConfigurationJPanel__uget_captureComparisonJCheckBox((this))) <> 0) THEN
+            IF ((jm_isSelected_0(GenericModuleConfigurationJPanel__uget_captureComparisonJCheckBox((this))) <> 0) _ANDALSO (jexc = 0)) THEN
                 jdis = jm_add_1__hU(jm_getSelectedGenericProfile_0((this)), GenericProfileDataWorkerType__sget_COMPARISON)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+            ELSEIF (jexc <> 0) THEN
+                EXIT DO
             ELSE
                 jdis = jm_remove_1__hU(jm_getSelectedGenericProfile_0((this)), GenericProfileDataWorkerType__sget_COMPARISON)
                 IF (jexc <> 0) THEN
@@ -693,7 +701,7 @@ FUNCTION GenericModuleConfigurationJPanel__m_updateProfileUI_1__pS&& (this AS _I
                 GenericModuleConfigurationJPanel__m_updateProfileUI_1__pS = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_setSelectedGenericProfile_1__hU((this), jm_get_1__hS(jm_getGenericProfiles_0((this)), (l_profileNameString)))
+            jdis = jm_setSelectedGenericProfile_1__hU__xGenericProfile((this), jm_get_1__hS(jm_getGenericProfiles_0((this)), (l_profileNameString)))
             IF (jexc <> 0) THEN
                 GenericModuleConfigurationJPanel__m_updateProfileUI_1__pS = 0
                 EXIT FUNCTION
@@ -703,7 +711,7 @@ FUNCTION GenericModuleConfigurationJPanel__m_updateProfileUI_1__pS&& (this AS _I
                 GenericModuleConfigurationJPanel__m_updateProfileUI_1__pS = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_setGenericProfileActions_1__hU((l_genericProfileActionsJPanel), jm_getGenericProfileActions_0(jm_getSelectedGenericProfile_0((this))))
+            jdis = jm_setGenericProfileActions_1__hU__xGenericProfileActions((l_genericProfileActionsJPanel), jm_getGenericProfileActions_0(jm_getSelectedGenericProfile_0((this))))
             IF (jexc <> 0) THEN
                 GenericModuleConfigurationJPanel__m_updateProfileUI_1__pS = 0
                 EXIT FUNCTION
@@ -754,7 +762,7 @@ FUNCTION GenericModuleConfigurationJPanel__m_selectFirstElement_0&& (this AS _IN
             GenericModuleConfigurationJPanel__m_selectFirstElement_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_getSize_0(jm_getModel_0(GenericModuleConfigurationJPanel__uget_genericProfilesJList((this)))) > 0) THEN
+        IF ((jm_getSize_0(jm_getModel_0(GenericModuleConfigurationJPanel__uget_genericProfilesJList((this)))) > 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setSelectedValue_2__hUZ(GenericModuleConfigurationJPanel__uget_genericProfilesJList((this)), jm_getElementAt_1__hI(jm_getModel_0(GenericModuleConfigurationJPanel__uget_genericProfilesJList((this))), 0), 1)
             IF (jexc <> 0) THEN
                 GenericModuleConfigurationJPanel__m_selectFirstElement_0 = 0
@@ -765,6 +773,9 @@ FUNCTION GenericModuleConfigurationJPanel__m_selectFirstElement_0&& (this AS _IN
                 GenericModuleConfigurationJPanel__m_selectFirstElement_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            GenericModuleConfigurationJPanel__m_selectFirstElement_0 = 0
+            EXIT FUNCTION
         END IF
     GenericModuleConfigurationJPanel__m_selectFirstElement_0 = 0
     EXIT FUNCTION
@@ -877,7 +888,7 @@ FUNCTION GenericModuleConfigurationJPanel__m_updateProfileOptions_0&& (this AS _
             GenericModuleConfigurationJPanel__m_updateProfileOptions_0 = 0
             EXIT FUNCTION
         END IF
-        IF ((jnot(jm_isSelected_0(GenericModuleConfigurationJPanel__uget_screenCaptureJRadioButton((this)))) <> 0) _ANDALSO (jnot(jm_isSelected_0(GenericModuleConfigurationJPanel__uget_savedCaptureJRadioButton((this)))) <> 0)) THEN
+        IF (((jnot(jm_isSelected_0(GenericModuleConfigurationJPanel__uget_screenCaptureJRadioButton((this)))) <> 0) _ANDALSO (jnot(jm_isSelected_0(GenericModuleConfigurationJPanel__uget_savedCaptureJRadioButton((this)))) <> 0)) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setSelected_1__hZ(GenericModuleConfigurationJPanel__uget_screenCaptureJRadioButton((this)), 1)
             IF (jexc <> 0) THEN
                 GenericModuleConfigurationJPanel__m_updateProfileOptions_0 = 0
@@ -888,8 +899,11 @@ FUNCTION GenericModuleConfigurationJPanel__m_updateProfileOptions_0&& (this AS _
                 GenericModuleConfigurationJPanel__m_updateProfileOptions_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            GenericModuleConfigurationJPanel__m_updateProfileOptions_0 = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_putF_3__hUOS(GenericModuleConfigurationJPanel__uget_logUtil((this)), jgetf_END(GenericModuleConfigurationJPanel__uget_commonStrings((this))), (this), jr_str("updateProfileOptions"))
+        jdis = jm_putF_3__hSOS(GenericModuleConfigurationJPanel__uget_logUtil((this)), jgetf_END(GenericModuleConfigurationJPanel__uget_commonStrings((this))), (this), jr_str("updateProfileOptions"))
         IF (jexc <> 0) THEN
             GenericModuleConfigurationJPanel__m_updateProfileOptions_0 = 0
             EXIT FUNCTION
@@ -989,7 +1003,7 @@ FUNCTION GenericModuleConfigurationJPanel__m_deleteProfileJButtonActionPerformed
                         l_index = ji((l_index + 1))
                     END IF
                     jfirst_N82130 = 0
-                    IF (NOT (l_index < jr_alen((l_anyType)))) THEN
+                    IF ((jexc <> 0) _ORELSE (NOT (l_index < jr_alen((l_anyType))) _ORELSE (jexc <> 0))) THEN
                         EXIT DO
                     END IF
                 l_nextSelectedValueString = jr_aget((l_anyType), (l_index))

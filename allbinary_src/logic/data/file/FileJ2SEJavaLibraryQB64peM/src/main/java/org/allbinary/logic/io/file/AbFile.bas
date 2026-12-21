@@ -304,7 +304,7 @@ END FUNCTION
 FUNCTION AbFile__m_renameTo_1__pO__xAbFile&& (this AS _INTEGER64, p_dest AS _INTEGER64)
     DIM l_dest AS _INTEGER64
     l_dest = p_dest
-        AbFile__m_renameTo_1__pO__xAbFile = jm_renameTo_1__hO(AbFile__uget_file((this)), jm_getFile_0((l_dest)))
+        AbFile__m_renameTo_1__pO__xAbFile = jm_renameTo_1__hO__xFile(AbFile__uget_file((this)), jm_getFile_0((l_dest)))
         EXIT FUNCTION
     AbFile__m_renameTo_1__pO__xAbFile = 0
     EXIT FUNCTION

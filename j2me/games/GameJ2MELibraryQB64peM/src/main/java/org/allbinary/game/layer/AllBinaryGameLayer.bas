@@ -161,12 +161,15 @@ END FUNCTION
 FUNCTION AllBinaryGameLayer__m_onChangeEvent_1__pO__xViewPositionEvent&& (this AS _INTEGER64, p_layerManagerEvent AS _INTEGER64)
     DIM l_layerManagerEvent AS _INTEGER64
     l_layerManagerEvent = p_layerManagerEvent
-        IF (GameLayerUtil__s_isOnScreen_1__hO((this)) <> 0) THEN
+        IF ((GameLayerUtil__s_isOnScreen_1__hO((this)) <> 0) _ANDALSO (jexc = 0)) THEN
             jdis = jm_setVisible_1__hZ((this), 1)
             IF (jexc <> 0) THEN
                 AllBinaryGameLayer__m_onChangeEvent_1__pO__xViewPositionEvent = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (jexc <> 0) THEN
+            AllBinaryGameLayer__m_onChangeEvent_1__pO__xViewPositionEvent = 0
+            EXIT FUNCTION
         ELSE
             jdis = jm_setVisible_1__hZ((this), 0)
             IF (jexc <> 0) THEN
