@@ -172,7 +172,7 @@ END FUNCTION
 FUNCTION SelectedRTSLayersPlayerGameInput__m_upgrade_0&& (this AS _INTEGER64)
     DIM l_anyChanged AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N90874 AS _INTEGER64
+    DIM jfirst_N90880 AS _INTEGER64
     DIM l_rtsLayer AS _INTEGER64
     DIM l_capital AS _INTEGER64
     DIM l_upgradeCost AS _INTEGER64
@@ -180,12 +180,12 @@ FUNCTION SelectedRTSLayersPlayerGameInput__m_upgrade_0&& (this AS _INTEGER64)
         l_anyChanged = 0
         
             l_index = ji((jm_size_0(SelectedRTSLayersPlayerGameInput__uget_selectedRTSLayersList((this))) - 1))
-            jfirst_N90874 = -1
+            jfirst_N90880 = -1
             DO
-                IF (NOT jfirst_N90874) THEN
+                IF (NOT jfirst_N90880) THEN
                     l_index = ji((l_index - 1))
                 END IF
-                jfirst_N90874 = 0
+                jfirst_N90880 = 0
                 IF (NOT (l_index >= 0)) THEN
                     EXIT DO
                 END IF
@@ -258,7 +258,7 @@ END FUNCTION
 FUNCTION SelectedRTSLayersPlayerGameInput__m_downgrade_0&& (this AS _INTEGER64)
     DIM l_anyChanged AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N91689 AS _INTEGER64
+    DIM jfirst_N91695 AS _INTEGER64
     DIM l_rtsLayer AS _INTEGER64
     DIM l_downgradeCost AS _INTEGER64
     DIM l_capital AS _INTEGER64
@@ -266,9 +266,9 @@ FUNCTION SelectedRTSLayersPlayerGameInput__m_downgrade_0&& (this AS _INTEGER64)
         l_anyChanged = 0
         
             l_index = jm_size_0(SelectedRTSLayersPlayerGameInput__uget_selectedRTSLayersList((this)))
-            jfirst_N91689 = -1
+            jfirst_N91695 = -1
             DO
-                jfirst_N91689 = 0
+                jfirst_N91695 = 0
                 IF (NOT (jr_predec(l_index) >= 0)) THEN
                     EXIT DO
                 END IF
@@ -362,7 +362,7 @@ FUNCTION SelectedRTSLayersPlayerGameInput__m_processInput_1__pO&& (this AS _INTE
     DIM l_size AS _INTEGER64
     DIM l_key AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N92691 AS _INTEGER64
+    DIM jfirst_N92697 AS _INTEGER64
     DIM l_gameKeyEvent AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_layerManager = p_layerManager
@@ -374,12 +374,12 @@ FUNCTION SelectedRTSLayersPlayerGameInput__m_processInput_1__pO&& (this AS _INTE
             l_key = 0
             
                 l_index = 0
-                jfirst_N92691 = -1
+                jfirst_N92697 = -1
                 DO
-                    IF (NOT jfirst_N92691) THEN
+                    IF (NOT jfirst_N92697) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N92691 = 0
+                    jfirst_N92697 = 0
                     IF (NOT (l_index < l_size)) THEN
                         EXIT DO
                     END IF
@@ -552,7 +552,7 @@ END FUNCTION
 FUNCTION SelectedRTSLayersPlayerGameInput__m_selectAllPreselected_0&& (this AS _INTEGER64)
     DIM l_stringBuffer AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N94467 AS _INTEGER64
+    DIM jfirst_N94473 AS _INTEGER64
     DIM l_rtsLayer AS _INTEGER64
         l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
@@ -576,12 +576,12 @@ FUNCTION SelectedRTSLayersPlayerGameInput__m_selectAllPreselected_0&& (this AS _
         END IF
         
             l_index = ji((jm_size_0(SelectedRTSLayersPlayerGameInput__uget_preSelectedRTSLayersList((this))) - 1))
-            jfirst_N94467 = -1
+            jfirst_N94473 = -1
             DO
-                IF (NOT jfirst_N94467) THEN
+                IF (NOT jfirst_N94473) THEN
                     l_index = ji((l_index - 1))
                 END IF
-                jfirst_N94467 = 0
+                jfirst_N94473 = 0
                 IF (NOT (l_index >= 0)) THEN
                     EXIT DO
                 END IF
@@ -604,7 +604,7 @@ END FUNCTION
 FUNCTION SelectedRTSLayersPlayerGameInput__m_deselectAllPreselected_0&& (this AS _INTEGER64)
     DIM l_stringBuffer AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N94839 AS _INTEGER64
+    DIM jfirst_N94845 AS _INTEGER64
     DIM l_rtsLayer AS _INTEGER64
         l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
@@ -628,12 +628,12 @@ FUNCTION SelectedRTSLayersPlayerGameInput__m_deselectAllPreselected_0&& (this AS
         END IF
         
             l_index = ji((jm_size_0(SelectedRTSLayersPlayerGameInput__uget_preSelectedRTSLayersList((this))) - 1))
-            jfirst_N94839 = -1
+            jfirst_N94845 = -1
             DO
-                IF (NOT jfirst_N94839) THEN
+                IF (NOT jfirst_N94845) THEN
                     l_index = ji((l_index - 1))
                 END IF
-                jfirst_N94839 = 0
+                jfirst_N94845 = 0
                 IF (NOT (l_index >= 0)) THEN
                     EXIT DO
                 END IF
@@ -660,16 +660,16 @@ FUNCTION SelectedRTSLayersPlayerGameInput__m_deselectAllPreselected_0&& (this AS
 END FUNCTION
 FUNCTION SelectedRTSLayersPlayerGameInput__m_deselectAll_0&& (this AS _INTEGER64)
     DIM l_index AS _INTEGER64
-    DIM jfirst_N95070 AS _INTEGER64
+    DIM jfirst_N95076 AS _INTEGER64
     DIM l_rtsLayer AS _INTEGER64
         
             l_index = ji((jm_size_0(SelectedRTSLayersPlayerGameInput__uget_selectedRTSLayersList((this))) - 1))
-            jfirst_N95070 = -1
+            jfirst_N95076 = -1
             DO
-                IF (NOT jfirst_N95070) THEN
+                IF (NOT jfirst_N95076) THEN
                     l_index = ji((l_index - 1))
                 END IF
-                jfirst_N95070 = 0
+                jfirst_N95076 = 0
                 IF (NOT (l_index >= 0)) THEN
                     EXIT DO
                 END IF

@@ -123,14 +123,14 @@ FUNCTION GeographicMapEventHandler__m_removeListener_1__pO&& (this AS _INTEGER64
 END FUNCTION
 FUNCTION GeographicMapEventHandler__m_fireEvent_0&& (this AS _INTEGER64)
     DIM l_index AS _INTEGER64
-    DIM jfirst_N69976 AS _INTEGER64
+    DIM jfirst_N69982 AS _INTEGER64
     DIM l_gameLayer AS _INTEGER64
     DIM l_e AS _INTEGER64
         
             l_index = jm_size_0(GeographicMapEventHandler__uget_list((this)))
-            jfirst_N69976 = -1
+            jfirst_N69982 = -1
             DO
-                jfirst_N69976 = 0
+                jfirst_N69982 = 0
                 IF (NOT (jr_predec(l_index) >= 0)) THEN
                     EXIT DO
                 END IF

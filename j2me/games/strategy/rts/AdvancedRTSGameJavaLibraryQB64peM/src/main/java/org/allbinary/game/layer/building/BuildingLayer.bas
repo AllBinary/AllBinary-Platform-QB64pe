@@ -471,9 +471,9 @@ FUNCTION BuildingLayer__m_generateMoveOutOfBuildAreaPaths_0&& (this AS _INTEGER6
     DIM l_surroundGeographicMapCellPosition AS _INTEGER64
     DIM l_list AS _INTEGER64
     DIM l_index2 AS _INTEGER64
-    DIM jfirst_N91561 AS _INTEGER64
+    DIM jfirst_N91567 AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N91654 AS _INTEGER64
+    DIM jfirst_N91660 AS _INTEGER64
         l_occupyList = jm_getOccupyingGeographicMapCellPositionList_0(BuildingLayer__uget_geographicMapCellPositionAreaBase((this)))
         IF (jexc <> 0) THEN
             BuildingLayer__m_generateMoveOutOfBuildAreaPaths_0 = 0
@@ -500,12 +500,12 @@ FUNCTION BuildingLayer__m_generateMoveOutOfBuildAreaPaths_0&& (this AS _INTEGER6
         l_list = 0
         
             l_index2 = ji((jm_size_0((l_occupyList)) - 1))
-            jfirst_N91561 = -1
+            jfirst_N91567 = -1
             DO
-                IF (NOT jfirst_N91561) THEN
+                IF (NOT jfirst_N91567) THEN
                     l_index2 = ji((l_index2 - 1))
                 END IF
-                jfirst_N91561 = 0
+                jfirst_N91567 = 0
                 IF (NOT (l_index2 >= 0)) THEN
                     EXIT DO
                 END IF
@@ -519,12 +519,12 @@ FUNCTION BuildingLayer__m_generateMoveOutOfBuildAreaPaths_0&& (this AS _INTEGER6
             END IF
             
                 l_index = ji((jm_size_0((l_surroundList)) - 1))
-                jfirst_N91654 = -1
+                jfirst_N91660 = -1
                 DO
-                    IF (NOT jfirst_N91654) THEN
+                    IF (NOT jfirst_N91660) THEN
                         l_index = ji((l_index - 1))
                     END IF
-                    jfirst_N91654 = 0
+                    jfirst_N91660 = 0
                     IF (NOT (l_index >= 0)) THEN
                         EXIT DO
                     END IF

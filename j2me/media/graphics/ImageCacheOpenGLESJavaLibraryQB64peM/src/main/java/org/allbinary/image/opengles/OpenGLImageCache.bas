@@ -93,19 +93,19 @@ END FUNCTION
 FUNCTION OpenGLImageCache__m_update_1__pO&& (this AS _INTEGER64, p_gl AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N77576 AS _INTEGER64
+    DIM jfirst_N77582 AS _INTEGER64
     DIM l_openGLESImage AS _INTEGER64
     l_gl = p_gl
         jdis = OpenGLImageCache__uset_gl((this), (l_gl))
         
             
                 l_index = ji((jm_size_0(OpenGLImageCache__uget_list((this))) - 1))
-                jfirst_N77576 = -1
+                jfirst_N77582 = -1
                 DO
-                    IF (NOT jfirst_N77576) THEN
+                    IF (NOT jfirst_N77582) THEN
                         l_index = ji((l_index - 1))
                     END IF
-                    jfirst_N77576 = 0
+                    jfirst_N77582 = 0
                     IF (NOT (l_index >= 0)) THEN
                         EXIT DO
                     END IF

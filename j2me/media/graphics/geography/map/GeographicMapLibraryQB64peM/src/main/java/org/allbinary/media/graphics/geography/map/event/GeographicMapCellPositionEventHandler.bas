@@ -124,15 +124,15 @@ END FUNCTION
 FUNCTION GeographicMapCellPositionEventHandler__m_fireEvent_1__pO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N70527 AS _INTEGER64
+    DIM jfirst_N70533 AS _INTEGER64
     DIM l_miniMapLayer AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_eventObject = p_eventObject
         
             l_index = jm_size_0(GeographicMapCellPositionEventHandler__uget_list((this)))
-            jfirst_N70527 = -1
+            jfirst_N70533 = -1
             DO
-                jfirst_N70527 = 0
+                jfirst_N70533 = 0
                 IF (NOT (jr_predec(l_index) >= 0)) THEN
                     EXIT DO
                 END IF
@@ -175,20 +175,20 @@ FUNCTION GeographicMapCellPositionEventHandler__m_fireRemoveEvent_1__pO&& (this 
     DIM l_eventObject AS _INTEGER64
     DIM l_list AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N70966 AS _INTEGER64
+    DIM jfirst_N70972 AS _INTEGER64
     DIM l_miniMapLayer AS _INTEGER64
     DIM l_e AS _INTEGER64
     DIM l_eventListenerInterface AS _INTEGER64
     DIM l_geographicMapCellPositionEventListenerInterface AS _INTEGER64
     DIM l_size AS _INTEGER64
-    DIM jfirst_N71374 AS _INTEGER64
+    DIM jfirst_N71380 AS _INTEGER64
     l_eventObject = p_eventObject
         l_list = GeographicMapCellPositionEventHandler__uget_eventListenerInterfaceList((this))
         
             l_index = jm_size_0(GeographicMapCellPositionEventHandler__uget_list((this)))
-            jfirst_N70966 = -1
+            jfirst_N70972 = -1
             DO
-                jfirst_N70966 = 0
+                jfirst_N70972 = 0
                 IF (NOT (jr_predec(l_index) >= 0)) THEN
                     EXIT DO
                 END IF
@@ -228,12 +228,12 @@ FUNCTION GeographicMapCellPositionEventHandler__m_fireRemoveEvent_1__pO&& (this 
         END IF
         
             l_index = 0
-            jfirst_N71374 = -1
+            jfirst_N71380 = -1
             DO
-                IF (NOT jfirst_N71374) THEN
+                IF (NOT jfirst_N71380) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N71374 = 0
+                jfirst_N71380 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF

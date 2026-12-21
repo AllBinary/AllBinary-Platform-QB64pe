@@ -63,7 +63,7 @@ FUNCTION OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer__m_processA
     DIM l_collidableInterfaceCompositeInterface2 AS _INTEGER64
     DIM l_collidableBase2 AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N70584 AS _INTEGER64
+    DIM jfirst_N70590 AS _INTEGER64
     l_allBinaryLayerManager = p_allBinaryLayerManager
     l_layerInterface = p_layerInterface
     l_startIndex = p_startIndex
@@ -88,12 +88,12 @@ FUNCTION OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer__m_processA
             l_collidableBase2 = 0
             
                 l_index = ji((l_startIndex + 1))
-                jfirst_N70584 = -1
+                jfirst_N70590 = -1
                 DO
-                    IF (NOT jfirst_N70584) THEN
+                    IF (NOT jfirst_N70590) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N70584 = 0
+                    jfirst_N70590 = 0
                     IF (NOT (l_index < l_size)) THEN
                         EXIT DO
                     END IF

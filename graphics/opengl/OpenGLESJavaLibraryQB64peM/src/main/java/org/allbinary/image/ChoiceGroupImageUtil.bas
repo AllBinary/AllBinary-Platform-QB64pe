@@ -78,7 +78,7 @@ FUNCTION ChoiceGroupImageUtil__m_init_0&& (this AS _INTEGER64)
     DIM l_preResourceImageUtil AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N71903 AS _INTEGER64
+    DIM jfirst_N71909 AS _INTEGER64
         l_features = Features__s_getInstance_0
         IF (jexc <> 0) THEN
             ChoiceGroupImageUtil__m_init_0 = 0
@@ -103,12 +103,12 @@ FUNCTION ChoiceGroupImageUtil__m_init_0&& (this AS _INTEGER64)
             l_size = jr_alen((l_imageArray))
             
                 l_index = 0
-                jfirst_N71903 = -1
+                jfirst_N71909 = -1
                 DO
-                    IF (NOT jfirst_N71903) THEN
+                    IF (NOT jfirst_N71909) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N71903 = 0
+                    jfirst_N71909 = 0
                     IF (NOT (l_index < l_size)) THEN
                         EXIT DO
                     END IF
@@ -138,7 +138,7 @@ FUNCTION ChoiceGroupImageUtil__m_update_1__pO&& (this AS _INTEGER64, p_gl AS _IN
     DIM l_preResourceImageUtil AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N72406 AS _INTEGER64
+    DIM jfirst_N72412 AS _INTEGER64
     l_gl = p_gl
         l_features = Features__s_getInstance_0
         IF (jexc <> 0) THEN
@@ -164,12 +164,12 @@ FUNCTION ChoiceGroupImageUtil__m_update_1__pO&& (this AS _INTEGER64, p_gl AS _IN
             l_size = jr_alen((l_imageArray))
             
                 l_index = 0
-                jfirst_N72406 = -1
+                jfirst_N72412 = -1
                 DO
-                    IF (NOT jfirst_N72406) THEN
+                    IF (NOT jfirst_N72412) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N72406 = 0
+                    jfirst_N72412 = 0
                     IF (NOT (l_index < l_size)) THEN
                         EXIT DO
                     END IF
@@ -199,7 +199,7 @@ FUNCTION ChoiceGroupImageUtil__m_update_1__pO&& (this AS _INTEGER64, p_graphics 
     DIM l_preResourceImageUtil AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N72912 AS _INTEGER64
+    DIM jfirst_N72918 AS _INTEGER64
     l_graphics = p_graphics
         l_features = Features__s_getInstance_0
         IF (jexc <> 0) THEN
@@ -225,12 +225,12 @@ FUNCTION ChoiceGroupImageUtil__m_update_1__pO&& (this AS _INTEGER64, p_graphics 
             l_size = jr_alen((l_imageArray))
             
                 l_index = 0
-                jfirst_N72912 = -1
+                jfirst_N72918 = -1
                 DO
-                    IF (NOT jfirst_N72912) THEN
+                    IF (NOT jfirst_N72918) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N72912 = 0
+                    jfirst_N72918 = 0
                     IF (NOT (l_index < l_size)) THEN
                         EXIT DO
                     END IF

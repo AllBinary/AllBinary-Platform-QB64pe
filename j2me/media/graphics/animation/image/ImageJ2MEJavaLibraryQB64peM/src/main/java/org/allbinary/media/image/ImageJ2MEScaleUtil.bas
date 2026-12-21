@@ -78,7 +78,7 @@ FUNCTION ImageJ2MEScaleUtil__m_scaleArray_3__pAII&& (this AS _INTEGER64, p_image
     DIM l_height AS _INTEGER64
     DIM l_scaledImages AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N70342 AS _INTEGER64
+    DIM jfirst_N70348 AS _INTEGER64
     l_images = p_images
     l_width = p_width
     l_height = p_height
@@ -89,9 +89,9 @@ FUNCTION ImageJ2MEScaleUtil__m_scaleArray_3__pAII&& (this AS _INTEGER64, p_image
         END IF
         
             l_index = jr_alen((l_images))
-            jfirst_N70342 = -1
+            jfirst_N70348 = -1
             DO
-                jfirst_N70342 = 0
+                jfirst_N70348 = 0
                 IF (NOT (jr_predec(l_index) >= 0)) THEN
                     EXIT DO
                 END IF
@@ -123,9 +123,9 @@ FUNCTION ImageJ2MEScaleUtil__m_scale_3__pOII&& (this AS _INTEGER64, p_image AS _
     DIM l_dx AS _INTEGER64
     DIM l_dy AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N71185 AS _INTEGER64
+    DIM jfirst_N71191 AS _INTEGER64
     DIM l_index2 AS _INTEGER64
-    DIM jfirst_N71244 AS _INTEGER64
+    DIM jfirst_N71250 AS _INTEGER64
     DIM l_scaledImage AS _INTEGER64
     l_image = p_image
     l_width = p_width
@@ -162,18 +162,18 @@ FUNCTION ImageJ2MEScaleUtil__m_scale_3__pOII&& (this AS _INTEGER64, p_image AS _
         l_dy = 0
         
             l_index = l_height
-            jfirst_N71185 = -1
+            jfirst_N71191 = -1
             DO
-                jfirst_N71185 = 0
+                jfirst_N71191 = 0
                 IF (NOT (jr_predec(l_index) >= 0)) THEN
                     EXIT DO
                 END IF
             l_dy = jishr((ji((l_index * l_heightRatioFactor))), 3)
             
                 l_index2 = l_width
-                jfirst_N71244 = -1
+                jfirst_N71250 = -1
                 DO
-                    jfirst_N71244 = 0
+                    jfirst_N71250 = 0
                     IF (NOT (jr_predec(l_index2) >= 0)) THEN
                         EXIT DO
                     END IF

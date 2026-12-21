@@ -182,19 +182,19 @@ FUNCTION GeographicMapTopViewLayerBehavior__m_hasSolidBlock_2__pAA&& (this AS _I
     DIM l_size AS _INTEGER64
     DIM l_basicTopViewGeographicMapCellTypeFactory AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N72572 AS _INTEGER64
+    DIM jfirst_N72578 AS _INTEGER64
     l_geographicMapInterfaceArray = p_geographicMapInterfaceArray
     l_geographicMapCellTypeArray = p_geographicMapCellTypeArray
         l_size = jr_alen((l_geographicMapInterfaceArray))
         l_basicTopViewGeographicMapCellTypeFactory = 0
         
             l_index = 0
-            jfirst_N72572 = -1
+            jfirst_N72578 = -1
             DO
-                IF (NOT jfirst_N72572) THEN
+                IF (NOT jfirst_N72578) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N72572 = 0
+                jfirst_N72578 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -222,19 +222,19 @@ FUNCTION GeographicMapTopViewLayerBehavior__m_isOffMap_2__pAA&& (this AS _INTEGE
     DIM l_size AS _INTEGER64
     DIM l_basicTopViewGeographicMapCellTypeFactory AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N72937 AS _INTEGER64
+    DIM jfirst_N72943 AS _INTEGER64
     l_geographicMapInterfaceArray = p_geographicMapInterfaceArray
     l_geographicMapCellTypeArray = p_geographicMapCellTypeArray
         l_size = jr_alen((l_geographicMapInterfaceArray))
         l_basicTopViewGeographicMapCellTypeFactory = 0
         
             l_index = 0
-            jfirst_N72937 = -1
+            jfirst_N72943 = -1
             DO
-                IF (NOT jfirst_N72937) THEN
+                IF (NOT jfirst_N72943) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N72937 = 0
+                jfirst_N72943 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF

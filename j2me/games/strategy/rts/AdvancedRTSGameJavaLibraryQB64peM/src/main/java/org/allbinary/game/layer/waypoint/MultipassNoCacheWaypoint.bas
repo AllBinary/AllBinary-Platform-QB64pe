@@ -231,7 +231,7 @@ FUNCTION MultipassNoCacheWaypoint__m_getEndGeographicMapCellPosition_1__pO&& (th
     DIM l_endList AS _INTEGER64
     DIM l_endGeographicMapCellPosition AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N82027 AS _INTEGER64
+    DIM jfirst_N82033 AS _INTEGER64
     l_startGeographicMapCellPosition = p_startGeographicMapCellPosition
         l_endList = jm_getEndGeographicMapCellPositionList_0(MultipassNoCacheWaypoint__uget_ownerLayer((this)))
         IF (jexc <> 0) THEN
@@ -246,12 +246,12 @@ FUNCTION MultipassNoCacheWaypoint__m_getEndGeographicMapCellPosition_1__pO&& (th
         IF (l_startGeographicMapCellPosition = l_endGeographicMapCellPosition) THEN
             
                 l_index = ji((jm_size_0((l_endList)) - 1))
-                jfirst_N82027 = -1
+                jfirst_N82033 = -1
                 DO
-                    IF (NOT jfirst_N82027) THEN
+                    IF (NOT jfirst_N82033) THEN
                         l_index = ji((l_index - 1))
                     END IF
-                    jfirst_N82027 = 0
+                    jfirst_N82033 = 0
                     IF (NOT (l_index >= 0)) THEN
                         EXIT DO
                     END IF

@@ -344,7 +344,7 @@ FUNCTION WaypointRTSFormInput__m_attemptBuild_4__pOOOI&& (this AS _INTEGER64, p_
     DIM l_raceTrackGeographicMapCellTypeFactory AS _INTEGER64
     DIM l_geographicMapCellType AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N93658 AS _INTEGER64
+    DIM jfirst_N93664 AS _INTEGER64
     DIM l_cost AS _INTEGER64
     DIM l_capital AS _INTEGER64
     DIM l_stringBuffer AS _INTEGER64
@@ -407,9 +407,9 @@ FUNCTION WaypointRTSFormInput__m_attemptBuild_4__pOOOI&& (this AS _INTEGER64, p_
         l_geographicMapCellType = 0
         
             l_index = jm_size_0((l_list))
-            jfirst_N93658 = -1
+            jfirst_N93664 = -1
             DO
-                jfirst_N93658 = 0
+                jfirst_N93664 = 0
                 IF (NOT (jr_predec(l_index) >= 0)) THEN
                     EXIT DO
                 END IF

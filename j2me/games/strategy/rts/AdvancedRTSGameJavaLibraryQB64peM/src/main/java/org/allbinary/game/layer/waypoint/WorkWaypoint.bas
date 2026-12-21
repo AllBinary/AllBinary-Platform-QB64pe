@@ -75,7 +75,7 @@ FUNCTION WorkWaypoint__m_visit_1__pO&& (this AS _INTEGER64, p_unitLayer AS _INTE
     DIM l_geologicalGeographicMapCellPosition AS _INTEGER64
     DIM l_geologicalResource AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N79346 AS _INTEGER64
+    DIM jfirst_N79352 AS _INTEGER64
     DIM l_maxResourceLoad AS _INTEGER64
     DIM l_waypointInfoHudPaintable AS _INTEGER64
     DIM l_unitWaypointBehavior AS _INTEGER64
@@ -101,9 +101,9 @@ FUNCTION WorkWaypoint__m_visit_1__pO&& (this AS _INTEGER64, p_unitLayer AS _INTE
             l_geologicalResource = 0
             
                 l_index = jm_size_0((l_occupyList))
-                jfirst_N79346 = -1
+                jfirst_N79352 = -1
                 DO
-                    jfirst_N79346 = 0
+                    jfirst_N79352 = 0
                     IF (NOT (jr_predec(l_index) >= 0)) THEN
                         EXIT DO
                     END IF

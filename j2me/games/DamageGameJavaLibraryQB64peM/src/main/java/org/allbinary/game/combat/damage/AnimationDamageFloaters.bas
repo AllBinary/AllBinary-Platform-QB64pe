@@ -42,7 +42,7 @@ FUNCTION AnimationDamageFloaters__init_4&& (this AS _INTEGER64, p_layerInterface
     DIM l_dx AS _INTEGER64
     DIM l_dy AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N71435 AS _INTEGER64
+    DIM jfirst_N71441 AS _INTEGER64
     l_layerInterface = p_layerInterface
     l_animationInterfaceArray = p_animationInterfaceArray
     l_dx = p_dx
@@ -56,12 +56,12 @@ FUNCTION AnimationDamageFloaters__init_4&& (this AS _INTEGER64, p_layerInterface
         jdis = AnimationDamageFloaters__uset_animationInterfaceArray((this), (l_animationInterfaceArray))
         
             l_index = ji((jr_alen(AnimationDamageFloaters__uget_animationInterfaceArray((this))) - 1))
-            jfirst_N71435 = -1
+            jfirst_N71441 = -1
             DO
-                IF (NOT jfirst_N71435) THEN
+                IF (NOT jfirst_N71441) THEN
                     l_index = ji((l_index - 1))
                 END IF
-                jfirst_N71435 = 0
+                jfirst_N71441 = 0
                 IF (NOT (l_index >= 0)) THEN
                     EXIT DO
                 END IF
@@ -125,7 +125,7 @@ FUNCTION AnimationDamageFloaters__m_paint_1__pO&& (this AS _INTEGER64, p_graphic
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N72163 AS _INTEGER64
+    DIM jfirst_N72169 AS _INTEGER64
     DIM l_animationInterface AS _INTEGER64
     DIM l_delta AS _INTEGER64
     DIM l_e AS _INTEGER64
@@ -147,12 +147,12 @@ FUNCTION AnimationDamageFloaters__m_paint_1__pO&& (this AS _INTEGER64, p_graphic
             END IF
             
                 l_index = 0
-                jfirst_N72163 = -1
+                jfirst_N72169 = -1
                 DO
-                    IF (NOT jfirst_N72163) THEN
+                    IF (NOT jfirst_N72169) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N72163 = 0
+                    jfirst_N72169 = 0
                     IF (NOT (l_index < jr_alen(AnimationDamageFloaters__uget_animationInterfaceArray((this))))) THEN
                         EXIT DO
                     END IF

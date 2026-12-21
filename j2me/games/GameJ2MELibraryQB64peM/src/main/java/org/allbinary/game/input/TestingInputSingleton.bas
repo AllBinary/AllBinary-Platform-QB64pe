@@ -143,7 +143,7 @@ FUNCTION TestingInputSingleton__m_processInputList_2__pOO&& (this AS _INTEGER64,
     DIM l_gameKeyEvent AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N79235 AS _INTEGER64
+    DIM jfirst_N79241 AS _INTEGER64
     l_allbinaryLayerManager = p_allbinaryLayerManager
     l_list = p_list
         l_key = 0
@@ -155,12 +155,12 @@ FUNCTION TestingInputSingleton__m_processInputList_2__pOO&& (this AS _INTEGER64,
         END IF
         
             l_index = 0
-            jfirst_N79235 = -1
+            jfirst_N79241 = -1
             DO
-                IF (NOT jfirst_N79235) THEN
+                IF (NOT jfirst_N79241) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N79235 = 0
+                jfirst_N79241 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF

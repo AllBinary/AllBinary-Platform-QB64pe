@@ -241,9 +241,9 @@ FUNCTION ImageArrayBaseRotationAnimation__m_close_0&& (this AS _INTEGER64)
     DIM l_disposalUtil AS _INTEGER64
     DIM l_size2 AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N75182 AS _INTEGER64
+    DIM jfirst_N75188 AS _INTEGER64
     DIM l_size AS _INTEGER64
-    DIM jfirst_N75351 AS _INTEGER64
+    DIM jfirst_N75357 AS _INTEGER64
         l_disposalUtil = DisposalUtil__s_getInstance_0
         IF (jexc <> 0) THEN
             ImageArrayBaseRotationAnimation__m_close_0 = 0
@@ -252,12 +252,12 @@ FUNCTION ImageArrayBaseRotationAnimation__m_close_0&& (this AS _INTEGER64)
         l_size2 = jr_alen(ImageArrayBaseRotationAnimation__uget_imageArray((this)))
         
             l_index = 0
-            jfirst_N75182 = -1
+            jfirst_N75188 = -1
             DO
-                IF (NOT jfirst_N75182) THEN
+                IF (NOT jfirst_N75188) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N75182 = 0
+                jfirst_N75188 = 0
                 IF (NOT (l_index < l_size2)) THEN
                     EXIT DO
                 END IF
@@ -273,12 +273,12 @@ FUNCTION ImageArrayBaseRotationAnimation__m_close_0&& (this AS _INTEGER64)
         l_size = jr_alen(ImageArrayBaseRotationAnimation__uget_originalImageArray((this)))
         
             l_index = 0
-            jfirst_N75351 = -1
+            jfirst_N75357 = -1
             DO
-                IF (NOT jfirst_N75351) THEN
+                IF (NOT jfirst_N75357) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N75351 = 0
+                jfirst_N75357 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -303,9 +303,9 @@ FUNCTION ImageArrayBaseRotationAnimation__m_finalize_0&& (this AS _INTEGER64)
     DIM l_disposalUtil AS _INTEGER64
     DIM l_size2 AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N75640 AS _INTEGER64
+    DIM jfirst_N75646 AS _INTEGER64
     DIM l_size AS _INTEGER64
-    DIM jfirst_N75809 AS _INTEGER64
+    DIM jfirst_N75815 AS _INTEGER64
         l_disposalUtil = DisposalUtil__s_getInstance_0
         IF (jexc <> 0) THEN
             ImageArrayBaseRotationAnimation__m_finalize_0 = 0
@@ -314,12 +314,12 @@ FUNCTION ImageArrayBaseRotationAnimation__m_finalize_0&& (this AS _INTEGER64)
         l_size2 = jr_alen(ImageArrayBaseRotationAnimation__uget_imageArray((this)))
         
             l_index = 0
-            jfirst_N75640 = -1
+            jfirst_N75646 = -1
             DO
-                IF (NOT jfirst_N75640) THEN
+                IF (NOT jfirst_N75646) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N75640 = 0
+                jfirst_N75646 = 0
                 IF (NOT (l_index < l_size2)) THEN
                     EXIT DO
                 END IF
@@ -335,12 +335,12 @@ FUNCTION ImageArrayBaseRotationAnimation__m_finalize_0&& (this AS _INTEGER64)
         l_size = jr_alen(ImageArrayBaseRotationAnimation__uget_originalImageArray((this)))
         
             l_index = 0
-            jfirst_N75809 = -1
+            jfirst_N75815 = -1
             DO
-                IF (NOT jfirst_N75809) THEN
+                IF (NOT jfirst_N75815) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N75809 = 0
+                jfirst_N75815 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF

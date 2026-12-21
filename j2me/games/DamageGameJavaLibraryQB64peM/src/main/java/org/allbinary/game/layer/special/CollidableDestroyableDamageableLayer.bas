@@ -433,7 +433,7 @@ FUNCTION CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO&& (this AS
     DIM l_groupInterfaceArray AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N82082 AS _INTEGER64
+    DIM jfirst_N82088 AS _INTEGER64
     DIM l_pickupBehavior AS _INTEGER64
     l_stringBuffer = p_stringBuffer
         l_commonSeps = CommonSeps__s_getInstance_0
@@ -464,12 +464,12 @@ FUNCTION CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO&& (this AS
         l_size = jr_alen((l_groupInterfaceArray))
         
             l_index = 0
-            jfirst_N82082 = -1
+            jfirst_N82088 = -1
             DO
-                IF (NOT jfirst_N82082) THEN
+                IF (NOT jfirst_N82088) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N82082 = 0
+                jfirst_N82088 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF

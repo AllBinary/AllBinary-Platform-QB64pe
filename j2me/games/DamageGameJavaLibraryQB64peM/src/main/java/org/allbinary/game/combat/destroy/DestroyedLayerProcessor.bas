@@ -91,7 +91,7 @@ FUNCTION DestroyedLayerProcessor__m_process_1__pO&& (this AS _INTEGER64, p_allBi
     DIM l_destroyedEvent AS _INTEGER64
     DIM l_layerInterface AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N74061 AS _INTEGER64
+    DIM jfirst_N74067 AS _INTEGER64
     DIM l_layerInterfaceCanBeNull AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
     l_allBinaryLayerManager = p_allBinaryLayerManager
@@ -119,12 +119,12 @@ FUNCTION DestroyedLayerProcessor__m_process_1__pO&& (this AS _INTEGER64, p_allBi
         l_layerInterface = 0
         
             l_index = 0
-            jfirst_N74061 = -1
+            jfirst_N74067 = -1
             DO
-                IF (NOT jfirst_N74061) THEN
+                IF (NOT jfirst_N74067) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N74061 = 0
+                jfirst_N74067 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -143,6 +143,10 @@ FUNCTION DestroyedLayerProcessor__m_process_1__pO&& (this AS _INTEGER64, p_allBi
                     EXIT DO
                 END IF
                 jdis = jm_fireEvent_1__hO((l_destroyedEventHandler), (l_destroyedEvent))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_release_0((l_layerInterface))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF

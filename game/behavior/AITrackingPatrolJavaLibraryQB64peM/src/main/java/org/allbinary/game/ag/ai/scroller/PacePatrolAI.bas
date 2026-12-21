@@ -145,7 +145,7 @@ FUNCTION PacePatrolAI__m_setFiringDirectionForTargetIfInRange_0&& (this AS _INTE
     DIM l_directionCompositeInterface AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N79412 AS _INTEGER64
+    DIM jfirst_N79418 AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
     DIM l_yDistance AS _INTEGER64
@@ -173,12 +173,12 @@ FUNCTION PacePatrolAI__m_setFiringDirectionForTargetIfInRange_0&& (this AS _INTE
         END IF
         
             l_index = 0
-            jfirst_N79412 = -1
+            jfirst_N79418 = -1
             DO
-                IF (NOT jfirst_N79412) THEN
+                IF (NOT jfirst_N79418) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N79412 = 0
+                jfirst_N79418 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF

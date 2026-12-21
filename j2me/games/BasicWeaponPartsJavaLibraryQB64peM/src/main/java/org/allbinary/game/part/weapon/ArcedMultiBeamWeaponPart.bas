@@ -85,7 +85,7 @@ FUNCTION ArcedMultiBeamWeaponPart__m_processScore_5__pOIIOO&& (this AS _INTEGER6
     DIM l_next AS _INTEGER64
     DIM l_weaponLayer AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N73862 AS _INTEGER64
+    DIM jfirst_N73868 AS _INTEGER64
     l_allbinaryLayerManager = p_allbinaryLayerManager
     l_angle = p_angle
     l_otherAngle = p_otherAngle
@@ -97,12 +97,12 @@ FUNCTION ArcedMultiBeamWeaponPart__m_processScore_5__pOIIOO&& (this AS _INTEGER6
         l_weaponLayer = 0
         
             l_index = 0
-            jfirst_N73862 = -1
+            jfirst_N73868 = -1
             DO
-                IF (NOT jfirst_N73862) THEN
+                IF (NOT jfirst_N73868) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N73862 = 0
+                jfirst_N73868 = 0
                 IF (NOT (l_index < ArcedMultiBeamWeaponPart__uget_total((this)))) THEN
                     EXIT DO
                 END IF

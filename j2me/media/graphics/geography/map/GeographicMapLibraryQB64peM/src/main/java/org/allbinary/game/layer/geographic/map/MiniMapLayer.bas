@@ -159,7 +159,7 @@ FUNCTION MiniMapLayer__m_onGeographicMapCellPositionEvent_1__pO&& (this AS _INTE
     DIM l_size AS _INTEGER64
     DIM l_nextColorCompositeInterface AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N73866 AS _INTEGER64
+    DIM jfirst_N73872 AS _INTEGER64
     DIM l_geographicMapCellPosition AS _INTEGER64
     DIM l_point AS _INTEGER64
     DIM l_basicColor AS _INTEGER64
@@ -178,12 +178,12 @@ FUNCTION MiniMapLayer__m_onGeographicMapCellPositionEvent_1__pO&& (this AS _INTE
         l_nextColorCompositeInterface = 0
         
             l_index = 0
-            jfirst_N73866 = -1
+            jfirst_N73872 = -1
             DO
-                IF (NOT jfirst_N73866) THEN
+                IF (NOT jfirst_N73872) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N73866 = 0
+                jfirst_N73872 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -254,7 +254,7 @@ FUNCTION MiniMapLayer__m_paintDots_1__pO&& (this AS _INTEGER64, p_graphics AS _I
     DIM l_point AS _INTEGER64
     DIM l_basicColor AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N74722 AS _INTEGER64
+    DIM jfirst_N74728 AS _INTEGER64
     l_graphics = p_graphics
         l_localPositionList = MiniMapLayer__uget_positionList((this))
         l_localBasicColorList = MiniMapLayer__uget_basicColorList((this))
@@ -267,9 +267,9 @@ FUNCTION MiniMapLayer__m_paintDots_1__pO&& (this AS _INTEGER64, p_graphics AS _I
         l_basicColor = 0
         
             l_index = l_length
-            jfirst_N74722 = -1
+            jfirst_N74728 = -1
             DO
-                jfirst_N74722 = 0
+                jfirst_N74728 = 0
                 IF (NOT (jr_predec(l_index) >= 0)) THEN
                     EXIT DO
                 END IF

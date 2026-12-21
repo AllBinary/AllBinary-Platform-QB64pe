@@ -123,7 +123,10 @@ cd "$short_tree" || exit 1
 # Every static initializer the tree defines must run: the generator's to-run count must equal the definitions (one class
 # never run, e.g. two classes of one name, fails)
 defined_clinits="$(find . -type f -name '*.bas' -print0 | xargs -0 cat | tr -d '\r' | grep -c -i -E '^(FUNCTION|SUB) [A-Za-z0-9_]+__clinit(&&)?( |$)')"
-java "$generator" . jprogram.bas -clinits > generator.out 2>&1
+# QB64PE integration s2: QB64_OWN_SOURCES = this project's own files: the generator keeps all their procedures and only the
+# dependency/runtime procedures the main code or a kept procedure reaches (dependencies are compiled in full by their own
+# builds; the QB64 stage is about quadratic in the procedures)
+QB64_OWN_SOURCES="$(cygpath -m "$source_dir")" java "$generator" . jprogram.bas -clinits > generator.out 2>&1
 generator_status=$?
 tr -d '\r' < generator.out > generator.lf
 cat generator.lf

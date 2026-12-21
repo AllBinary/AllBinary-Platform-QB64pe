@@ -289,7 +289,7 @@ FUNCTION HumanRTSPlayerGameInput__m_makeSelection_0&& (this AS _INTEGER64)
     DIM l_stringBuffer AS _INTEGER64
     DIM l_rtsLayer AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N101017 AS _INTEGER64
+    DIM jfirst_N101023 AS _INTEGER64
     DIM l_viewPosition AS _INTEGER64
     DIM l_gameLayer AS _INTEGER64
     DIM l_lastRTSLayer AS _INTEGER64
@@ -387,12 +387,12 @@ FUNCTION HumanRTSPlayerGameInput__m_makeSelection_0&& (this AS _INTEGER64)
         l_rtsLayer = 0
         
             l_index = ji((jm_size_0((l_rtsLayerList)) - 1))
-            jfirst_N101017 = -1
+            jfirst_N101023 = -1
             DO
-                IF (NOT jfirst_N101017) THEN
+                IF (NOT jfirst_N101023) THEN
                     l_index = ji((l_index - 1))
                 END IF
-                jfirst_N101017 = 0
+                jfirst_N101023 = 0
                 IF (NOT (l_index >= 0)) THEN
                     EXIT DO
                 END IF
@@ -490,19 +490,19 @@ END FUNCTION
 FUNCTION HumanRTSPlayerGameInput__m_processSelectionBoxMotionInput_1__pO&& (this AS _INTEGER64, p_layerManager AS _INTEGER64)
     DIM l_layerManager AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N102233 AS _INTEGER64
+    DIM jfirst_N102239 AS _INTEGER64
     DIM l_motionGestureEvent AS _INTEGER64
     DIM l_motionGestureInput AS _INTEGER64
     DIM l_point AS _INTEGER64
     l_layerManager = p_layerManager
         
             l_index = ji((jm_size_0(jm_getMotionGestureInputList_0((this))) - 1))
-            jfirst_N102233 = -1
+            jfirst_N102239 = -1
             DO
-                IF (NOT jfirst_N102233) THEN
+                IF (NOT jfirst_N102239) THEN
                     l_index = ji((l_index - 1))
                 END IF
-                jfirst_N102233 = 0
+                jfirst_N102239 = 0
                 IF (NOT (l_index >= 0)) THEN
                     EXIT DO
                 END IF

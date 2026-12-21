@@ -78,7 +78,7 @@ FUNCTION ImageJ2MEScaleUtil__m_scaleArray_3__pAII&& (this AS _INTEGER64, p_image
     DIM l_height AS _INTEGER64
     DIM l_scaledImages AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N70335 AS _INTEGER64
+    DIM jfirst_N70341 AS _INTEGER64
     l_images = p_images
     l_width = p_width
     l_height = p_height
@@ -89,9 +89,9 @@ FUNCTION ImageJ2MEScaleUtil__m_scaleArray_3__pAII&& (this AS _INTEGER64, p_image
         END IF
         
             l_index = jr_alen((l_images))
-            jfirst_N70335 = -1
+            jfirst_N70341 = -1
             DO
-                jfirst_N70335 = 0
+                jfirst_N70341 = 0
                 IF (NOT (jr_predec(l_index) >= 0)) THEN
                     EXIT DO
                 END IF

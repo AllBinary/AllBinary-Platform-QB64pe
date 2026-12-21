@@ -166,7 +166,7 @@ FUNCTION TextAnimation__m_paintXYNoUpdate_3__pOII&& (this AS _INTEGER64, p_graph
     DIM l_y AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N77363 AS _INTEGER64
+    DIM jfirst_N77416 AS _INTEGER64
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
@@ -178,12 +178,12 @@ FUNCTION TextAnimation__m_paintXYNoUpdate_3__pOII&& (this AS _INTEGER64, p_graph
         l_size = jr_alen(TextAnimation__uget_textArrayP((this)))
         
             l_index = 0
-            jfirst_N77363 = -1
+            jfirst_N77416 = -1
             DO
-                IF (NOT jfirst_N77363) THEN
+                IF (NOT jfirst_N77416) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N77363 = 0
+                jfirst_N77416 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -221,7 +221,7 @@ FUNCTION TextAnimation__m_setText_1__pS&& (this AS _INTEGER64, p_text AS _INTEGE
     DIM l_endIndex AS _INTEGER64
     DIM l_textArray AS _INTEGER64
     DIM l_size AS _INTEGER64
-    DIM jfirst_N78436 AS _INTEGER64
+    DIM jfirst_N78489 AS _INTEGER64
     l_text = p_text
         l_list = BasicArrayListD__new_0
         IF (jexc <> 0) THEN
@@ -272,12 +272,12 @@ FUNCTION TextAnimation__m_setText_1__pS&& (this AS _INTEGER64, p_text AS _INTEGE
             END IF
             
                 l_index = 0
-                jfirst_N78436 = -1
+                jfirst_N78489 = -1
                 DO
-                    IF (NOT jfirst_N78436) THEN
+                    IF (NOT jfirst_N78489) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N78436 = 0
+                    jfirst_N78489 = 0
                     IF (NOT (l_index < l_size)) THEN
                         EXIT DO
                     END IF

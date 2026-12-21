@@ -243,9 +243,9 @@ FUNCTION PickupBehavior__m_getFirstAvailableCountedLayerInterfaceFactory_1__pA&&
     DIM l_nextCountedLayerInterfaceFactory AS _INTEGER64
     DIM l_countedPickedUpLayerInterfaceFactory AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N74692 AS _INTEGER64
+    DIM jfirst_N74698 AS _INTEGER64
     DIM l_index2 AS _INTEGER64
-    DIM jfirst_N74790 AS _INTEGER64
+    DIM jfirst_N74796 AS _INTEGER64
     l_pickedUpLayerTypeArray = p_pickedUpLayerTypeArray
         l_collidableDestroyableDamageableLayer = PickupBehavior__uget_ownerLayerInterface((this))
         l_partInterfaceArray = jm_getPartInterfaceArray_0((l_collidableDestroyableDamageableLayer))
@@ -258,12 +258,12 @@ FUNCTION PickupBehavior__m_getFirstAvailableCountedLayerInterfaceFactory_1__pA&&
         l_countedPickedUpLayerInterfaceFactory = 0
         
             l_index = PickupBehavior__uget_countedIndex((this))
-            jfirst_N74692 = -1
+            jfirst_N74698 = -1
             DO
-                IF (NOT jfirst_N74692) THEN
+                IF (NOT jfirst_N74698) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N74692 = 0
+                jfirst_N74698 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -277,9 +277,9 @@ FUNCTION PickupBehavior__m_getFirstAvailableCountedLayerInterfaceFactory_1__pA&&
             END IF
             
                 l_index2 = jr_alen((l_pickedUpLayerTypeArray))
-                jfirst_N74790 = -1
+                jfirst_N74796 = -1
                 DO
-                    jfirst_N74790 = 0
+                    jfirst_N74796 = 0
                     IF (NOT (jr_predec(l_index2) >= 0)) THEN
                         EXIT DO
                     END IF
@@ -311,7 +311,7 @@ FUNCTION PickupBehavior__m_getCountedLayerInterfaceFactoryForSlot_1__pI&& (this 
     DIM l_size AS _INTEGER64
     DIM l_nextCountedLayerInterfaceFactory AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N75325 AS _INTEGER64
+    DIM jfirst_N75331 AS _INTEGER64
     l_slotIndex = p_slotIndex
         l_currentSlot = 0
         l_collidableDestroyableDamageableLayer = PickupBehavior__uget_ownerLayerInterface((this))
@@ -324,12 +324,12 @@ FUNCTION PickupBehavior__m_getCountedLayerInterfaceFactoryForSlot_1__pI&& (this 
         l_nextCountedLayerInterfaceFactory = 0
         
             l_index = PickupBehavior__uget_countedIndex((this))
-            jfirst_N75325 = -1
+            jfirst_N75331 = -1
             DO
-                IF (NOT jfirst_N75325) THEN
+                IF (NOT jfirst_N75331) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N75325 = 0
+                jfirst_N75331 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF

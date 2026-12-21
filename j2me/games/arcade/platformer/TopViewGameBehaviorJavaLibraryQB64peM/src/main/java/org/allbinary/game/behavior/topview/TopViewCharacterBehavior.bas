@@ -85,19 +85,19 @@ FUNCTION TopViewCharacterBehavior__m_hasSolidBlock_2__pAA&& (this AS _INTEGER64,
     DIM l_size AS _INTEGER64
     DIM l_basicTopViewGeographicMapCellTypeFactory AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N70390 AS _INTEGER64
+    DIM jfirst_N70396 AS _INTEGER64
     l_geographicMapInterfaceArray = p_geographicMapInterfaceArray
     l_geographicMapCellTypeArray = p_geographicMapCellTypeArray
         l_size = jr_alen((l_geographicMapInterfaceArray))
         l_basicTopViewGeographicMapCellTypeFactory = 0
         
             l_index = 0
-            jfirst_N70390 = -1
+            jfirst_N70396 = -1
             DO
-                IF (NOT jfirst_N70390) THEN
+                IF (NOT jfirst_N70396) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N70390 = 0
+                jfirst_N70396 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF

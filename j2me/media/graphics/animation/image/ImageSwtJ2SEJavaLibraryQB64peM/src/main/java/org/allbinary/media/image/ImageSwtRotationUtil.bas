@@ -181,7 +181,7 @@ FUNCTION ImageSwtRotationUtil__m_getRotatedImages_3__pOII&& (this AS _INTEGER64,
     DIM l_angle AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N76512 AS _INTEGER64
+    DIM jfirst_N76524 AS _INTEGER64
     l_bufferedImage = p_bufferedImage
     l_numberOfFrames = p_numberOfFrames
     l_totalAngle = p_totalAngle
@@ -194,12 +194,12 @@ FUNCTION ImageSwtRotationUtil__m_getRotatedImages_3__pOII&& (this AS _INTEGER64,
         l_size = jr_alen((l_bufferedImageArray))
         
             l_index = 0
-            jfirst_N76512 = -1
+            jfirst_N76524 = -1
             DO
-                IF (NOT jfirst_N76512) THEN
+                IF (NOT jfirst_N76524) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N76512 = 0
+                jfirst_N76524 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -231,7 +231,7 @@ FUNCTION ImageSwtRotationUtil__m_createSpriteImage_1__pA&& (this AS _INTEGER64, 
     DIM l_rowIndex AS _INTEGER64
     DIM l_nextBufferedImage AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N77502 AS _INTEGER64
+    DIM jfirst_N77514 AS _INTEGER64
     l_bufferedImageArray = p_bufferedImageArray
         l_columns = 9
         l_rows = 0
@@ -278,12 +278,12 @@ FUNCTION ImageSwtRotationUtil__m_createSpriteImage_1__pA&& (this AS _INTEGER64, 
         l_nextBufferedImage = 0
         
             l_index = 0
-            jfirst_N77502 = -1
+            jfirst_N77514 = -1
             DO
-                IF (NOT jfirst_N77502) THEN
+                IF (NOT jfirst_N77514) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N77502 = 0
+                jfirst_N77514 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF

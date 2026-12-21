@@ -82,7 +82,7 @@ FUNCTION CompositeRTSFormInput__m_setAllBinaryGameLayerManager_1__pO&& (this AS 
     DIM l_geographicMapInterface AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N81676 AS _INTEGER64
+    DIM jfirst_N81682 AS _INTEGER64
     l_allBinaryGameLayerManager = p_allBinaryGameLayerManager
         jdis = RTSFormInput__m_setAllBinaryGameLayerManager_1__hO((this), (l_allBinaryGameLayerManager))
         IF (jexc <> 0) THEN
@@ -98,12 +98,12 @@ FUNCTION CompositeRTSFormInput__m_setAllBinaryGameLayerManager_1__pO&& (this AS 
         l_size = jr_alen(CompositeRTSFormInput__uget_rtsFormInputArray((this)))
         
             l_index = 0
-            jfirst_N81676 = -1
+            jfirst_N81682 = -1
             DO
-                IF (NOT jfirst_N81676) THEN
+                IF (NOT jfirst_N81682) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N81676 = 0
+                jfirst_N81682 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF

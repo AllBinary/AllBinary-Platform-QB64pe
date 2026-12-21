@@ -97,7 +97,7 @@ FUNCTION HealthBarThreedAnimation__m_updateColor_0&& (this AS _INTEGER64)
     DIM l_colorBufferList AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N73510 AS _INTEGER64
+    DIM jfirst_N73516 AS _INTEGER64
         l_colorBufferList = jm_getColor4BufferList_0(jm_getVertices_0(HealthBarThreedAnimation__uget_rectangle((this))))
         IF (jexc <> 0) THEN
             HealthBarThreedAnimation__m_updateColor_0 = 0
@@ -110,9 +110,9 @@ FUNCTION HealthBarThreedAnimation__m_updateColor_0&& (this AS _INTEGER64)
         END IF
         
             l_index = l_size
-            jfirst_N73510 = -1
+            jfirst_N73516 = -1
             DO
-                jfirst_N73510 = 0
+                jfirst_N73516 = 0
                 IF (NOT (jr_predec(l_index) >= 0)) THEN
                     EXIT DO
                 END IF
@@ -141,8 +141,8 @@ FUNCTION HealthBarThreedAnimation__m_updateSize_0&& (this AS _INTEGER64)
     DIM l_width5 AS _INTEGER64
     DIM l_height5 AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N74073 AS _INTEGER64
-    DIM jfirst_N74081 AS _INTEGER64
+    DIM jfirst_N74079 AS _INTEGER64
+    DIM jfirst_N74087 AS _INTEGER64
         l_number3dBufferList = jm_getPointsOnFacesNumber3dBufferList_0(jm_getVertices_0(HealthBarThreedAnimation__uget_rectangle((this))))
         IF (jexc <> 0) THEN
             HealthBarThreedAnimation__m_updateSize_0 = 0
@@ -161,23 +161,23 @@ FUNCTION HealthBarThreedAnimation__m_updateSize_0&& (this AS _INTEGER64)
         l_index = 0
         
             l_row = 0
-            jfirst_N74073 = -1
+            jfirst_N74079 = -1
             DO
-                IF (NOT jfirst_N74073) THEN
+                IF (NOT jfirst_N74079) THEN
                     l_row = ji((l_row + 1))
                 END IF
-                jfirst_N74073 = 0
+                jfirst_N74079 = 0
                 IF (NOT (l_row <= l_segsH)) THEN
                     EXIT DO
                 END IF
             
                 l_col = 0
-                jfirst_N74081 = -1
+                jfirst_N74087 = -1
                 DO
-                    IF (NOT jfirst_N74081) THEN
+                    IF (NOT jfirst_N74087) THEN
                         l_col = ji((l_col + 1))
                     END IF
-                    jfirst_N74081 = 0
+                    jfirst_N74087 = 0
                     IF (NOT (l_col <= l_segsW)) THEN
                         EXIT DO
                     END IF

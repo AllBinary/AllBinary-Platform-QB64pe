@@ -80,7 +80,7 @@ FUNCTION LayerInterfaceFactoryImageItem__m_paintXY_3__pOII&& (this AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N76026 AS _INTEGER64
+    DIM jfirst_N76038 AS _INTEGER64
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
@@ -91,9 +91,9 @@ FUNCTION LayerInterfaceFactoryImageItem__m_paintXY_3__pOII&& (this AS _INTEGER64
         END IF
         
             l_index = jr_alen(LayerInterfaceFactoryImageItem__uget_animationArray((this)))
-            jfirst_N76026 = -1
+            jfirst_N76038 = -1
             DO
-                jfirst_N76026 = 0
+                jfirst_N76038 = 0
                 IF (NOT (jr_predec(l_index) >= 0)) THEN
                     EXIT DO
                 END IF

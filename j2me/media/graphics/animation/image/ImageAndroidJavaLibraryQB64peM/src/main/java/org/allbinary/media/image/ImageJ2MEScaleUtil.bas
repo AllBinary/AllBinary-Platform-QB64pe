@@ -77,19 +77,19 @@ FUNCTION ImageJ2MEScaleUtil__m_scaleArray_3__pAII&& (this AS _INTEGER64, p_image
     DIM l_width AS _INTEGER64
     DIM l_height AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N71861 AS _INTEGER64
+    DIM jfirst_N71867 AS _INTEGER64
     DIM l_image AS _INTEGER64
     l_images = p_images
     l_width = p_width
     l_height = p_height
         
             l_index = 0
-            jfirst_N71861 = -1
+            jfirst_N71867 = -1
             DO
-                IF (NOT jfirst_N71861) THEN
+                IF (NOT jfirst_N71867) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N71861 = 0
+                jfirst_N71867 = 0
                 IF (NOT (l_index < jr_alen((l_images)))) THEN
                     EXIT DO
                 END IF

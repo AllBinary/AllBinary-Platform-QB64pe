@@ -157,7 +157,7 @@ FUNCTION AllBinaryMediaManager__s_shutdown_1__pO&& (p_soundsFactoryInterface AS 
     DIM l_player2 AS _INTEGER64
     DIM l_androidMediaPlayerWrapper AS _INTEGER64
     DIM l_i AS _INTEGER64
-    DIM jfirst_N76307 AS _INTEGER64
+    DIM jfirst_N76318 AS _INTEGER64
     jdis = AllBinaryMediaManager__clinit
     l_soundsFactoryInterface = p_soundsFactoryInterface
         l_logUtil = LogUtil__s_getInstance_0
@@ -191,12 +191,12 @@ FUNCTION AllBinaryMediaManager__s_shutdown_1__pO&& (p_soundsFactoryInterface AS 
             l_androidMediaPlayerWrapper = 0
             
                 l_i = 0
-                jfirst_N76307 = -1
+                jfirst_N76318 = -1
                 DO
-                    IF (NOT jfirst_N76307) THEN
+                    IF (NOT jfirst_N76318) THEN
                         l_i = ji((l_i + 1))
                     END IF
-                    jfirst_N76307 = 0
+                    jfirst_N76318 = 0
                     IF (NOT (l_i < jr_alen((l_soundInterfaceArray)))) THEN
                         EXIT DO
                     END IF

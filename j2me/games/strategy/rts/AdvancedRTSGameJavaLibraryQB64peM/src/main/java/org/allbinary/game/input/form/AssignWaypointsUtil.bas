@@ -88,7 +88,7 @@ FUNCTION AssignWaypointsUtil__m_set_2__pOO&& (this AS _INTEGER64, p_unitLayer AS
     DIM l_list AS _INTEGER64
     DIM l_unitWaypointBehavior AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N79158 AS _INTEGER64
+    DIM jfirst_N79164 AS _INTEGER64
     DIM l_ownedWaypointLayer AS _INTEGER64
     DIM l_waypointLayer AS _INTEGER64
     DIM l_e AS _INTEGER64
@@ -106,12 +106,12 @@ FUNCTION AssignWaypointsUtil__m_set_2__pOO&& (this AS _INTEGER64, p_unitLayer AS
             END IF
             
                 l_index = ji((jm_size_0((l_list)) - 1))
-                jfirst_N79158 = -1
+                jfirst_N79164 = -1
                 DO
-                    IF (NOT jfirst_N79158) THEN
+                    IF (NOT jfirst_N79164) THEN
                         l_index = ji((l_index - 1))
                     END IF
-                    jfirst_N79158 = 0
+                    jfirst_N79164 = 0
                     IF (NOT (l_index >= 0)) THEN
                         EXIT DO
                     END IF

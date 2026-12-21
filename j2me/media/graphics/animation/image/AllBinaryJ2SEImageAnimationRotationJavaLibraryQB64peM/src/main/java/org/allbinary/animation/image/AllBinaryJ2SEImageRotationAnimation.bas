@@ -374,9 +374,9 @@ FUNCTION AllBinaryJ2SEImageRotationAnimation__m_close_0&& (this AS _INTEGER64)
     DIM l_disposalUtil AS _INTEGER64
     DIM l_size2 AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N77895 AS _INTEGER64
+    DIM jfirst_N77901 AS _INTEGER64
     DIM l_size AS _INTEGER64
-    DIM jfirst_N78064 AS _INTEGER64
+    DIM jfirst_N78070 AS _INTEGER64
         jdis = ImageBaseRotationAnimation__m_close_0((this))
         IF (jexc <> 0) THEN
             AllBinaryJ2SEImageRotationAnimation__m_close_0 = 0
@@ -390,12 +390,12 @@ FUNCTION AllBinaryJ2SEImageRotationAnimation__m_close_0&& (this AS _INTEGER64)
         l_size2 = jr_alen(AllBinaryJ2SEImageRotationAnimation__uget_twoImages((this)))
         
             l_index = 0
-            jfirst_N77895 = -1
+            jfirst_N77901 = -1
             DO
-                IF (NOT jfirst_N77895) THEN
+                IF (NOT jfirst_N77901) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N77895 = 0
+                jfirst_N77901 = 0
                 IF (NOT (l_index < l_size2)) THEN
                     EXIT DO
                 END IF
@@ -411,12 +411,12 @@ FUNCTION AllBinaryJ2SEImageRotationAnimation__m_close_0&& (this AS _INTEGER64)
         l_size = jr_alen(AllBinaryJ2SEImageRotationAnimation__uget_originalImageArray((this)))
         
             l_index = 0
-            jfirst_N78064 = -1
+            jfirst_N78070 = -1
             DO
-                IF (NOT jfirst_N78064) THEN
+                IF (NOT jfirst_N78070) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N78064 = 0
+                jfirst_N78070 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -446,9 +446,9 @@ FUNCTION AllBinaryJ2SEImageRotationAnimation__m_finalize_0&& (this AS _INTEGER64
     DIM l_disposalUtil AS _INTEGER64
     DIM l_size2 AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N78413 AS _INTEGER64
+    DIM jfirst_N78419 AS _INTEGER64
     DIM l_size AS _INTEGER64
-    DIM jfirst_N78582 AS _INTEGER64
+    DIM jfirst_N78588 AS _INTEGER64
         jdis = ImageBaseRotationAnimation__m_finalize_0((this))
         IF (jexc <> 0) THEN
             AllBinaryJ2SEImageRotationAnimation__m_finalize_0 = 0
@@ -462,12 +462,12 @@ FUNCTION AllBinaryJ2SEImageRotationAnimation__m_finalize_0&& (this AS _INTEGER64
         l_size2 = jr_alen(AllBinaryJ2SEImageRotationAnimation__uget_twoImages((this)))
         
             l_index = 0
-            jfirst_N78413 = -1
+            jfirst_N78419 = -1
             DO
-                IF (NOT jfirst_N78413) THEN
+                IF (NOT jfirst_N78419) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N78413 = 0
+                jfirst_N78419 = 0
                 IF (NOT (l_index < l_size2)) THEN
                     EXIT DO
                 END IF
@@ -483,12 +483,12 @@ FUNCTION AllBinaryJ2SEImageRotationAnimation__m_finalize_0&& (this AS _INTEGER64
         l_size = jr_alen(AllBinaryJ2SEImageRotationAnimation__uget_originalImageArray((this)))
         
             l_index = 0
-            jfirst_N78582 = -1
+            jfirst_N78588 = -1
             DO
-                IF (NOT jfirst_N78582) THEN
+                IF (NOT jfirst_N78588) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N78582 = 0
+                jfirst_N78588 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF

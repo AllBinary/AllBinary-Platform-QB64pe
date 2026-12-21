@@ -137,7 +137,7 @@ FUNCTION CountedLayersHudPaintable__m_paint_1__pO&& (this AS _INTEGER64, p_graph
     DIM l_layerInterface AS _INTEGER64
     DIM l_charArray AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N73085 AS _INTEGER64
+    DIM jfirst_N73091 AS _INTEGER64
     l_graphics = p_graphics
         jdis = jm_process_1__hO(CountedLayersHudPaintable__uget_myFontProcessor((this)), (l_graphics))
         IF (jexc <> 0) THEN
@@ -159,12 +159,12 @@ FUNCTION CountedLayersHudPaintable__m_paint_1__pO&& (this AS _INTEGER64, p_graph
         l_charArray = 0
         
             l_index = CountedLayersHudPaintable__uget_startIndex((this))
-            jfirst_N73085 = -1
+            jfirst_N73091 = -1
             DO
-                IF (NOT jfirst_N73085) THEN
+                IF (NOT jfirst_N73091) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N73085 = 0
+                jfirst_N73091 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF

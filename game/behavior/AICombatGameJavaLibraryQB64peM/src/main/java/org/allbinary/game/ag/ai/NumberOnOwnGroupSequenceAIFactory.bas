@@ -65,12 +65,12 @@ FUNCTION NumberOnOwnGroupSequenceAIFactory__m_getInstance_4__pOAOO&& (this AS _I
     DIM l_integerArray AS _INTEGER64
     DIM l_list AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N71278 AS _INTEGER64
+    DIM jfirst_N71284 AS _INTEGER64
     DIM l_integerCanBeNull AS _INTEGER64
     DIM l_stringBuffer AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
     DIM l_numberOnSameTeam AS _INTEGER64
-    DIM jfirst_N72042 AS _INTEGER64
+    DIM jfirst_N72048 AS _INTEGER64
     l_hashtable = p_hashtable
     l_artificialIntelligenceInterface = p_artificialIntelligenceInterface
     l_ownerLayerInterface = p_ownerLayerInterface
@@ -87,12 +87,12 @@ FUNCTION NumberOnOwnGroupSequenceAIFactory__m_getInstance_4__pOAOO&& (this AS _I
         END IF
         
             l_index = 0
-            jfirst_N71278 = -1
+            jfirst_N71284 = -1
             DO
-                IF (NOT jfirst_N71278) THEN
+                IF (NOT jfirst_N71284) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N71278 = 0
+                jfirst_N71284 = 0
                 IF (NOT (l_index < jr_alen((l_integerArray)))) THEN
                     EXIT DO
                 END IF
@@ -173,12 +173,12 @@ FUNCTION NumberOnOwnGroupSequenceAIFactory__m_getInstance_4__pOAOO&& (this AS _I
         END IF
         
             l_index = 0
-            jfirst_N72042 = -1
+            jfirst_N72048 = -1
             DO
-                IF (NOT jfirst_N72042) THEN
+                IF (NOT jfirst_N72048) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N72042 = 0
+                jfirst_N72048 = 0
                 IF (NOT (l_index < jr_alen((l_numberOnSameTeam)))) THEN
                     EXIT DO
                 END IF

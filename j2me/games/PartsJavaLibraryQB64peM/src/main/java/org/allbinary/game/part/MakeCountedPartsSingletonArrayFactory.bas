@@ -85,16 +85,16 @@ END FUNCTION
 FUNCTION MakeCountedPartsSingletonArrayFactory__m_getUpdated_1__pA&& (this AS _INTEGER64, p_partInterfaceArray AS _INTEGER64)
     DIM l_partInterfaceArray AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N69594 AS _INTEGER64
+    DIM jfirst_N69600 AS _INTEGER64
     DIM l_countedBasicArrayList AS _INTEGER64
     DIM l_layerInterfaceFactoryInterface AS _INTEGER64
     DIM l_size AS _INTEGER64
-    DIM jfirst_N69846 AS _INTEGER64
+    DIM jfirst_N69852 AS _INTEGER64
     DIM l_stringBuffer AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
     DIM l_newPartInterfaceArray AS _INTEGER64
     DIM l_newSize AS _INTEGER64
-    DIM jfirst_N70449 AS _INTEGER64
+    DIM jfirst_N70455 AS _INTEGER64
     l_partInterfaceArray = p_partInterfaceArray
         jdis = MakeCountedPartsSingletonArrayFactory__uset_list((this), BasicArrayListD__new_0)
         IF (jexc <> 0) THEN
@@ -103,12 +103,12 @@ FUNCTION MakeCountedPartsSingletonArrayFactory__m_getUpdated_1__pA&& (this AS _I
         END IF
         
             l_index = 0
-            jfirst_N69594 = -1
+            jfirst_N69600 = -1
             DO
-                IF (NOT jfirst_N69594) THEN
+                IF (NOT jfirst_N69600) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N69594 = 0
+                jfirst_N69600 = 0
                 IF (NOT (l_index < jr_alen((l_partInterfaceArray)))) THEN
                     EXIT DO
                 END IF
@@ -134,12 +134,12 @@ FUNCTION MakeCountedPartsSingletonArrayFactory__m_getUpdated_1__pA&& (this AS _I
         END IF
         
             l_index = 0
-            jfirst_N69846 = -1
+            jfirst_N69852 = -1
             DO
-                IF (NOT jfirst_N69846) THEN
+                IF (NOT jfirst_N69852) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N69846 = 0
+                jfirst_N69852 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -199,12 +199,12 @@ FUNCTION MakeCountedPartsSingletonArrayFactory__m_getUpdated_1__pA&& (this AS _I
         l_newSize = jr_alen((l_newPartInterfaceArray))
         
             l_index = 0
-            jfirst_N70449 = -1
+            jfirst_N70455 = -1
             DO
-                IF (NOT jfirst_N70449) THEN
+                IF (NOT jfirst_N70455) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N70449 = 0
+                jfirst_N70455 = 0
                 IF (NOT (l_index < l_newSize)) THEN
                     EXIT DO
                 END IF

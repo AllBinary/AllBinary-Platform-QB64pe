@@ -94,9 +94,9 @@ FUNCTION CustomMapGenerator__m_copyMapIntoCustomMap_0&& (this AS _INTEGER64)
     DIM l_mapArray AS _INTEGER64
     DIM l_startIndex2 AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N77453 AS _INTEGER64
+    DIM jfirst_N77459 AS _INTEGER64
     DIM l_index2 AS _INTEGER64
-    DIM jfirst_N77461 AS _INTEGER64
+    DIM jfirst_N77467 AS _INTEGER64
         l_mapArray = jm_getMapArray_0(jm_getRaceTrackData_0(CustomMapGenerator__uget_raceTrackGeographicMap((this))))
         IF (jexc <> 0) THEN
             CustomMapGenerator__m_copyMapIntoCustomMap_0 = 0
@@ -109,23 +109,23 @@ FUNCTION CustomMapGenerator__m_copyMapIntoCustomMap_0&& (this AS _INTEGER64)
         END IF
         
             l_index = ji((jr_alen((l_mapArray)) - 1))
-            jfirst_N77453 = -1
+            jfirst_N77459 = -1
             DO
-                IF (NOT jfirst_N77453) THEN
+                IF (NOT jfirst_N77459) THEN
                     l_index = ji((l_index - 1))
                 END IF
-                jfirst_N77453 = 0
+                jfirst_N77459 = 0
                 IF (NOT (l_index >= 0)) THEN
                     EXIT DO
                 END IF
             
                 l_index2 = l_startIndex2
-                jfirst_N77461 = -1
+                jfirst_N77467 = -1
                 DO
-                    IF (NOT jfirst_N77461) THEN
+                    IF (NOT jfirst_N77467) THEN
                         l_index2 = ji((l_index2 - 1))
                     END IF
-                    jfirst_N77461 = 0
+                    jfirst_N77467 = 0
                     IF (NOT (l_index2 >= 0)) THEN
                         EXIT DO
                     END IF

@@ -444,9 +444,9 @@ FUNCTION UnitLayer__m_updateSensorGeographicMapCellPositionList_0&& (this AS _IN
     DIM l_firstColumn AS _INTEGER64
     DIM l_firstRow AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N106235 AS _INTEGER64
+    DIM jfirst_N106241 AS _INTEGER64
     DIM l_index2 AS _INTEGER64
-    DIM jfirst_N106243 AS _INTEGER64
+    DIM jfirst_N106249 AS _INTEGER64
     DIM l_geographicMapCellPosition AS _INTEGER64
         IF (jm_shouldProcess_0(VisibleCellPositionsSingleton__s_getInstance_0) <> 0) THEN
             l_currentGeographicMapCellPosition = jm_getCurrentGeographicMapCellPosition_0((this))
@@ -522,23 +522,23 @@ FUNCTION UnitLayer__m_updateSensorGeographicMapCellPositionList_0&& (this AS _IN
             END IF
             
                 l_index = ji((l_lastColumn - 1))
-                jfirst_N106235 = -1
+                jfirst_N106241 = -1
                 DO
-                    IF (NOT jfirst_N106235) THEN
+                    IF (NOT jfirst_N106241) THEN
                         l_index = ji((l_index - 1))
                     END IF
-                    jfirst_N106235 = 0
+                    jfirst_N106241 = 0
                     IF (NOT (l_index >= l_firstColumn)) THEN
                         EXIT DO
                     END IF
                 
                     l_index2 = ji((l_lastRow - 1))
-                    jfirst_N106243 = -1
+                    jfirst_N106249 = -1
                     DO
-                        IF (NOT jfirst_N106243) THEN
+                        IF (NOT jfirst_N106249) THEN
                             l_index2 = ji((l_index2 - 1))
                         END IF
-                        jfirst_N106243 = 0
+                        jfirst_N106249 = 0
                         IF (NOT (l_index2 >= l_firstRow)) THEN
                             EXIT DO
                         END IF
@@ -639,7 +639,7 @@ FUNCTION UnitLayer__m_setClosestGeographicMapCellHistory_1__pO&& (this AS _INTEG
     DIM l_shortestDistance AS _INTEGER64
     DIM l_currentDistance AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N107269 AS _INTEGER64
+    DIM jfirst_N107275 AS _INTEGER64
     DIM l_geographicMapCellPositionBasicArrayList AS _INTEGER64
     DIM l_geographicMapCellPosition AS _INTEGER64
     l_pathsList = p_pathsList
@@ -653,12 +653,12 @@ FUNCTION UnitLayer__m_setClosestGeographicMapCellHistory_1__pO&& (this AS _INTEG
         l_currentDistance = Integer__sget_MAX_VALUE
         
             l_index = ji((jm_size_0((l_pathsList)) - 1))
-            jfirst_N107269 = -1
+            jfirst_N107275 = -1
             DO
-                IF (NOT jfirst_N107269) THEN
+                IF (NOT jfirst_N107275) THEN
                     l_index = ji((l_index - 1))
                 END IF
-                jfirst_N107269 = 0
+                jfirst_N107275 = 0
                 IF (NOT (l_index >= 0)) THEN
                     EXIT DO
                 END IF
@@ -1078,7 +1078,7 @@ FUNCTION UnitLayer__m_processInput_1__pO&& (this AS _INTEGER64, p_layerManager A
     DIM l_list AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N111734 AS _INTEGER64
+    DIM jfirst_N111740 AS _INTEGER64
     DIM l_anyType AS _INTEGER64
     DIM l_key AS _INTEGER64
     l_layerManager = p_layerManager
@@ -1094,12 +1094,12 @@ FUNCTION UnitLayer__m_processInput_1__pO&& (this AS _INTEGER64, p_layerManager A
         END IF
         
             l_index = 0
-            jfirst_N111734 = -1
+            jfirst_N111740 = -1
             DO
-                IF (NOT jfirst_N111734) THEN
+                IF (NOT jfirst_N111740) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N111734 = 0
+                jfirst_N111740 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -1523,7 +1523,7 @@ FUNCTION UnitLayer__m_trackToDXYTargetAngle_3__pIII&& (this AS _INTEGER64, p_dx 
     DIM l_targetAngle AS _INTEGER64
     DIM l_list AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N116699 AS _INTEGER64
+    DIM jfirst_N116705 AS _INTEGER64
     DIM l_steeringVisitor AS _INTEGER64
     DIM l_anyType AS _INTEGER64
     l_dx = p_dx
@@ -1537,12 +1537,12 @@ FUNCTION UnitLayer__m_trackToDXYTargetAngle_3__pIII&& (this AS _INTEGER64, p_dx 
         IF (jm_size_0((l_list)) > 0) THEN
             
                 l_index = ji((jm_size_0((l_list)) - 1))
-                jfirst_N116699 = -1
+                jfirst_N116705 = -1
                 DO
-                    IF (NOT jfirst_N116699) THEN
+                    IF (NOT jfirst_N116705) THEN
                         l_index = ji((l_index - 1))
                     END IF
-                    jfirst_N116699 = 0
+                    jfirst_N116705 = 0
                     IF (NOT (l_index >= 0)) THEN
                         EXIT DO
                     END IF

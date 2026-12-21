@@ -107,7 +107,7 @@ FUNCTION AndroidBasicTitleProgressBar__init_3&& (this AS _INTEGER64, p_title AS 
     DIM l_foregroundBasicColor AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N86668 AS _INTEGER64
+    DIM jfirst_N86674 AS _INTEGER64
     l_title = p_title
     l_backgroundBasicColor = p_backgroundBasicColor
     l_foregroundBasicColor = p_foregroundBasicColor
@@ -130,12 +130,12 @@ FUNCTION AndroidBasicTitleProgressBar__init_3&& (this AS _INTEGER64, p_title AS 
         l_size = jr_alen(AndroidBasicTitleProgressBar__uget_IMAGE((this)))
         
             l_index = 0
-            jfirst_N86668 = -1
+            jfirst_N86674 = -1
             DO
-                IF (NOT jfirst_N86668) THEN
+                IF (NOT jfirst_N86674) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N86668 = 0
+                jfirst_N86674 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -675,7 +675,7 @@ FUNCTION AndroidBasicTitleProgressBar__m_initOpenGL_1__pO&& (this AS _INTEGER64,
     DIM l_preResourceImageUtil AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N91994 AS _INTEGER64
+    DIM jfirst_N92000 AS _INTEGER64
     l_graphics = p_graphics
         jdis = jm_putF_3__hSOS(AndroidBasicTitleProgressBar__uget_logUtil((this)), jgetf_START(AndroidBasicTitleProgressBar__uget_commonStrings((this))), (this), jgetf_INIT(AndroidBasicTitleProgressBar__uget_commonStrings((this))))
         IF (jexc <> 0) THEN
@@ -695,12 +695,12 @@ FUNCTION AndroidBasicTitleProgressBar__m_initOpenGL_1__pO&& (this AS _INTEGER64,
         l_size = jr_alen(AndroidBasicTitleProgressBar__uget_IMAGE((this)))
         
             l_index = 0
-            jfirst_N91994 = -1
+            jfirst_N92000 = -1
             DO
-                IF (NOT jfirst_N91994) THEN
+                IF (NOT jfirst_N92000) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N91994 = 0
+                jfirst_N92000 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -728,7 +728,7 @@ FUNCTION AndroidBasicTitleProgressBar__m_update_1__pO&& (this AS _INTEGER64, p_g
     DIM l_preResourceImageUtil AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N92509 AS _INTEGER64
+    DIM jfirst_N92515 AS _INTEGER64
     l_graphics = p_graphics
         jdis = jm_putF_3__hSOS(AndroidBasicTitleProgressBar__uget_logUtil((this)), jgetf_START(AndroidBasicTitleProgressBar__uget_commonStrings((this))), (this), jgetf_UPDATE(AndroidBasicTitleProgressBar__uget_commonStrings((this))))
         IF (jexc <> 0) THEN
@@ -753,12 +753,12 @@ FUNCTION AndroidBasicTitleProgressBar__m_update_1__pO&& (this AS _INTEGER64, p_g
         l_size = jr_alen(AndroidBasicTitleProgressBar__uget_IMAGE((this)))
         
             l_index = 0
-            jfirst_N92509 = -1
+            jfirst_N92515 = -1
             DO
-                IF (NOT jfirst_N92509) THEN
+                IF (NOT jfirst_N92515) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N92509 = 0
+                jfirst_N92515 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF

@@ -65,7 +65,7 @@ FUNCTION SelectAdvancedRTSLayerVisitor__m_visit_1__pO&& (this AS _INTEGER64, p_a
     DIM l_currentRTSLayer AS _INTEGER64
     DIM l_unitLayer AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N78937 AS _INTEGER64
+    DIM jfirst_N78943 AS _INTEGER64
     l_anyType = p_anyType
         l_selectedLayer = l_anyType
         IF ((l_selectedLayer <> CollidableDestroyableDamageableLayer__s_getNullInstance_0) _ANDALSO (jm_getType_0((l_selectedLayer)) = BuildingLayer__s_getStaticType_0)) THEN
@@ -84,12 +84,12 @@ FUNCTION SelectAdvancedRTSLayerVisitor__m_visit_1__pO&& (this AS _INTEGER64, p_a
             l_unitLayer = 0
             
                 l_index = ji((jm_size_0((l_list)) - 1))
-                jfirst_N78937 = -1
+                jfirst_N78943 = -1
                 DO
-                    IF (NOT jfirst_N78937) THEN
+                    IF (NOT jfirst_N78943) THEN
                         l_index = ji((l_index - 1))
                     END IF
-                    jfirst_N78937 = 0
+                    jfirst_N78943 = 0
                     IF (NOT (l_index >= 0)) THEN
                         EXIT DO
                     END IF

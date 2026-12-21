@@ -307,7 +307,7 @@ FUNCTION AndroidMediaPlayerWrapper__m_update_1__pS&& (this AS _INTEGER64, p_even
     DIM l_event AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N75557 AS _INTEGER64
+    DIM jfirst_N75568 AS _INTEGER64
     DIM l_listener AS _INTEGER64
     l_event = p_event
         jdis = jm_putF_3__hSOS(AndroidMediaPlayerWrapper__uget_logUtil((this)), jr_concat(jr_str("LineEvent: "), (l_event)), (this), jgetf_UPDATE(AndroidMediaPlayerWrapper__uget_commonStrings((this))))
@@ -322,12 +322,12 @@ FUNCTION AndroidMediaPlayerWrapper__m_update_1__pS&& (this AS _INTEGER64, p_even
         END IF
         
             l_index = 0
-            jfirst_N75557 = -1
+            jfirst_N75568 = -1
             DO
-                IF (NOT jfirst_N75557) THEN
+                IF (NOT jfirst_N75568) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N75557 = 0
+                jfirst_N75568 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF

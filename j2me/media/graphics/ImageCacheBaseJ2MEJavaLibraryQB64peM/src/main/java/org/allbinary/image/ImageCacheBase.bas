@@ -83,8 +83,8 @@ FUNCTION ImageCacheBase__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION ImageCacheBase__init_0&& (this AS _INTEGER64)
     DIM l_index AS _INTEGER64
-    DIM jfirst_N74894 AS _INTEGER64
-    DIM jfirst_N75036 AS _INTEGER64
+    DIM jfirst_N74900 AS _INTEGER64
+    DIM jfirst_N75042 AS _INTEGER64
     jdis = Object__init_0((this))
     IF (jexc <> 0) THEN
         ImageCacheBase__init_0 = 0
@@ -93,12 +93,12 @@ FUNCTION ImageCacheBase__init_0&& (this AS _INTEGER64)
     jdis = ImageCacheBase__initFields((this))
         
             l_index = ji((jr_alen(ImageCacheBase__uget_listOfList((this))) - 1))
-            jfirst_N74894 = -1
+            jfirst_N74900 = -1
             DO
-                IF (NOT jfirst_N74894) THEN
+                IF (NOT jfirst_N74900) THEN
                     l_index = ji((l_index - 1))
                 END IF
-                jfirst_N74894 = 0
+                jfirst_N74900 = 0
                 IF (NOT (l_index >= 0)) THEN
                     EXIT DO
                 END IF
@@ -113,12 +113,12 @@ FUNCTION ImageCacheBase__init_0&& (this AS _INTEGER64)
         END IF
         
             l_index = ji((jr_alen(ImageCacheBase__uget_availableListOfList((this))) - 1))
-            jfirst_N75036 = -1
+            jfirst_N75042 = -1
             DO
-                IF (NOT jfirst_N75036) THEN
+                IF (NOT jfirst_N75042) THEN
                     l_index = ji((l_index - 1))
                 END IF
-                jfirst_N75036 = 0
+                jfirst_N75042 = 0
                 IF (NOT (l_index >= 0)) THEN
                     EXIT DO
                 END IF
@@ -166,15 +166,15 @@ FUNCTION ImageCacheBase__m_getImage_1__pO&& (this AS _INTEGER64, p_resourceId AS
 END FUNCTION
 FUNCTION ImageCacheBase__m_releaseAll_0&& (this AS _INTEGER64)
     DIM l_index AS _INTEGER64
-    DIM jfirst_N75392 AS _INTEGER64
+    DIM jfirst_N75398 AS _INTEGER64
         
             l_index = ji((jr_alen(ImageCacheBase__uget_listOfList((this))) - 1))
-            jfirst_N75392 = -1
+            jfirst_N75398 = -1
             DO
-                IF (NOT jfirst_N75392) THEN
+                IF (NOT jfirst_N75398) THEN
                     l_index = ji((l_index - 1))
                 END IF
-                jfirst_N75392 = 0
+                jfirst_N75398 = 0
                 IF (NOT (l_index >= 0)) THEN
                     EXIT DO
                 END IF
@@ -205,19 +205,19 @@ FUNCTION ImageCacheBase__m_getIndexWH_2__pII&& (this AS _INTEGER64, p_width AS _
     DIM l_foundIndex AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N75771 AS _INTEGER64
+    DIM jfirst_N75777 AS _INTEGER64
     l_width = p_width
     l_height = p_height
         l_foundIndex = (-1)
         l_size = jr_alen(ImageCacheBase__uget_widths((this)))
         
             l_index = 0
-            jfirst_N75771 = -1
+            jfirst_N75777 = -1
             DO
-                IF (NOT jfirst_N75771) THEN
+                IF (NOT jfirst_N75777) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N75771 = 0
+                jfirst_N75777 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -311,7 +311,7 @@ END FUNCTION
 FUNCTION ImageCacheBase__m_toString_0&& (this AS _INTEGER64)
     DIM l_stringBuffer AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N76912 AS _INTEGER64
+    DIM jfirst_N76918 AS _INTEGER64
     DIM l_width AS _INTEGER64
     DIM l_height AS _INTEGER64
     DIM l_total AS _INTEGER64
@@ -323,12 +323,12 @@ FUNCTION ImageCacheBase__m_toString_0&& (this AS _INTEGER64)
         END IF
         
             l_index = ji((ImageCacheBase__uget_nextIndex((this)) - 1))
-            jfirst_N76912 = -1
+            jfirst_N76918 = -1
             DO
-                IF (NOT jfirst_N76912) THEN
+                IF (NOT jfirst_N76918) THEN
                     l_index = ji((l_index - 1))
                 END IF
-                jfirst_N76912 = 0
+                jfirst_N76918 = 0
                 IF (NOT (l_index >= 0)) THEN
                     EXIT DO
                 END IF

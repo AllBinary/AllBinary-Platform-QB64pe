@@ -124,15 +124,15 @@ END FUNCTION
 FUNCTION ViewPositionEventHandler__m_fireEvent_1__pO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N69701 AS _INTEGER64
+    DIM jfirst_N69707 AS _INTEGER64
     DIM l_layerInterface AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_eventObject = p_eventObject
         
             l_index = jm_size_0(ViewPositionEventHandler__uget_list((this)))
-            jfirst_N69701 = -1
+            jfirst_N69707 = -1
             DO
-                jfirst_N69701 = 0
+                jfirst_N69707 = 0
                 IF (NOT (jr_predec(l_index) >= 0)) THEN
                     EXIT DO
                 END IF

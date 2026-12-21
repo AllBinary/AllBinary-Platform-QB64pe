@@ -90,7 +90,7 @@ FUNCTION OpenGLESImageExclusionUtil__m_isCustomScaling_1__pO&& (this AS _INTEGER
     DIM l_size AS _INTEGER64
     DIM l_name AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N70762 AS _INTEGER64
+    DIM jfirst_N70768 AS _INTEGER64
     l_image = p_image
         l_imageName = jm_getName_0((l_image))
         IF (jexc <> 0) THEN
@@ -114,12 +114,12 @@ FUNCTION OpenGLESImageExclusionUtil__m_isCustomScaling_1__pO&& (this AS _INTEGER
             l_name = 0
             
                 l_index = 0
-                jfirst_N70762 = -1
+                jfirst_N70768 = -1
                 DO
-                    IF (NOT jfirst_N70762) THEN
+                    IF (NOT jfirst_N70768) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N70762 = 0
+                    jfirst_N70768 = 0
                     IF (NOT (l_index < l_size)) THEN
                         EXIT DO
                     END IF

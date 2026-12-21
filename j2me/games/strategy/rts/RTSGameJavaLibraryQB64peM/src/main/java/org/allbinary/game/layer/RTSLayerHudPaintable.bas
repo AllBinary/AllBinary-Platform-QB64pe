@@ -136,7 +136,7 @@ FUNCTION RTSLayerHudPaintable__m_paint_1__pO&& (this AS _INTEGER64, p_graphics A
     DIM l_graphics AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N77873 AS _INTEGER64
+    DIM jfirst_N77879 AS _INTEGER64
     l_graphics = p_graphics
         jdis = SelectionHudPaintable__m_paint_1__hO((this), (l_graphics))
         IF (jexc <> 0) THEN
@@ -146,12 +146,12 @@ FUNCTION RTSLayerHudPaintable__m_paint_1__pO&& (this AS _INTEGER64, p_graphics A
         l_size = jr_alen(RTSLayerHudPaintable__uget_weaponProperties((this)))
         
             l_index = 0
-            jfirst_N77873 = -1
+            jfirst_N77879 = -1
             DO
-                IF (NOT jfirst_N77873) THEN
+                IF (NOT jfirst_N77879) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N77873 = 0
+                jfirst_N77879 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF

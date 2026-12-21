@@ -104,7 +104,7 @@ FUNCTION StraightMultiProjectileWeaponPart__m_processScore_5__pOIIOO&& (this AS 
     DIM l_increment AS _INTEGER64
     DIM l_next AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N74369 AS _INTEGER64
+    DIM jfirst_N74375 AS _INTEGER64
     l_allbinaryLayerManager = p_allbinaryLayerManager
     l_angle = p_angle
     l_otherAngle = p_otherAngle
@@ -140,12 +140,12 @@ FUNCTION StraightMultiProjectileWeaponPart__m_processScore_5__pOIIOO&& (this AS 
         l_next = ji((0 - l_halfWidth))
         
             l_index = 0
-            jfirst_N74369 = -1
+            jfirst_N74375 = -1
             DO
-                IF (NOT jfirst_N74369) THEN
+                IF (NOT jfirst_N74375) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N74369 = 0
+                jfirst_N74375 = 0
                 IF (NOT (l_index < StraightMultiProjectileWeaponPart__uget_total((this)))) THEN
                     EXIT DO
                 END IF

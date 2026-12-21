@@ -141,7 +141,7 @@ FUNCTION ImageWaitCompleteUtil__m_waitForAll_0&& (this AS _INTEGER64)
     DIM l_objectArray AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N73988 AS _INTEGER64
+    DIM jfirst_N73994 AS _INTEGER64
         jdis = jm_setStartTimeTNT_0(ImageWaitCompleteUtil__uget_allTimeDelayHelper((this)))
         IF (jexc <> 0) THEN
             ImageWaitCompleteUtil__m_waitForAll_0 = 0
@@ -165,12 +165,12 @@ FUNCTION ImageWaitCompleteUtil__m_waitForAll_0&& (this AS _INTEGER64)
         END IF
         
             l_index = 0
-            jfirst_N73988 = -1
+            jfirst_N73994 = -1
             DO
-                IF (NOT jfirst_N73988) THEN
+                IF (NOT jfirst_N73994) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N73988 = 0
+                jfirst_N73994 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF

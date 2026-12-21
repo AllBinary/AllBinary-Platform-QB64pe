@@ -69,13 +69,13 @@ FUNCTION TrueTypeFontUtil__init_0&& (this AS _INTEGER64)
         END IF
         jdis = TrueTypeFontUtil__initFields((this))
         IF (AvianUtil__s_isAvian_0 <> 0) THEN
-            jdis = TrueTypeFontUtil__uset_widthFloatArray((this), jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_newArray(111), 0, jd(1504.0#), jd(967.0#), jd(527.0#), jd(961.0#)), 4, jd(957.0#), jd(1087.0#), jd(920.0#), jd(954.0#)), 8, jd(973.0#), jd(961.0#), jd(955.0#), jd(1296.0#)), 12, jd(1013.0#), jd(1106.0#), jd(1167.0#), jd(815.0#)), 16, jd(815.0#), jd(1216.0#), jd(1110.0#), jd(170.0#)), 20, jd(520.0#), jd(1056.0#), jd(815.0#), jd(1448.0#)), 24, jd(1142.0#), jd(1345.0#), jd(927.0#), jd(1345.0#)), 28, jd(1030.0#), jd(920.0#), jd(1096.0#), jd(1119.0#)), 32, jd(1219.0#), jd(1841.0#), jd(1166.0#), jd(1147.0#)), 36, jd(1005.0#), jd(879.0#), jd(965.0#), jd(792.0#)), 40, jd(964.0#), jd(927.0#), jd(753.0#), jd(1034.0#)), 44, jd(916.0#), jd(196.0#), jd(469.0#), jd(877.0#)), 48, jd(166.0#), jd(1563.0#), jd(916.0#), jd(1007.0#)), 52, jd(965.0#), jd(964.0#), jd(631.0#), jd(777.0#)), 56, jd(649.0#), jd(917.0#), jd(1026.0#), jd(1548.0#)), 60, jd(993.0#), jd(1028.0#), jd(795.0#), jd(241.0#)), 64, jd(798.0#), jd(241.0#), jd(905.0#), jd(1477.0#)), 68, jd(393.0#), jd(961.0#), jd(961.0#), jd(961.0#)), 72, jd(961.0#), jd(555.0#), jd(1029.0#), jd(1010.0#)), 76, jd(1378.0#), jd(952.0#), jd(952.0#), jd(952.0#)), 80, jd(952.0#), jd(463.0#), jd(463.0#), jd(926.0#)), 84, jd(961.0#), jd(491.0#), jd(930.0#), jd(457.0#)), 88, jd(457.0#), jd(644.0#), jd(643.0#), jd(326.0#)), 92, jd(186.0#), jd(1219.0#), jd(241.0#), jd(1599.0#)), 96, jd(961.0#), jd(302.0#), jd(711.0#), jd(961.0#)), 100, jd(961.0#), jd(710.0#), jd(141.0#), jd(1504.0#)), 104, jd(1504.0#), jd(1504.0#), jd(1504.0#), jd(1504.0#)), 108, jd(1504.0#), jd(1504.0#), jd(1504.0#), 0))
+            jdis = TrueTypeFontUtil__uset_widthFloatArray((this), jr_ainCat(jr_ainCat(jr_ainCat(jr_ainCat(jr_ainCat(jr_ain4(jr_newArray(4), 0, jd(1504.0#), jd(967.0#), jd(527.0#), jd(961.0#)), jr_ain4(jr_newArray(4), 0, jd(957.0#), jd(1087.0#), jd(920.0#), jd(954.0#))), jr_ainCat(jr_ain4(jr_newArray(4), 0, jd(973.0#), jd(961.0#), jd(955.0#), jd(1296.0#)), jr_ain4(jr_newArray(4), 0, jd(1013.0#), jd(1106.0#), jd(1167.0#), jd(815.0#)))), jr_ainCat(jr_ainCat(jr_ain4(jr_newArray(4), 0, jd(815.0#), jd(1216.0#), jd(1110.0#), jd(170.0#)), jr_ain4(jr_newArray(4), 0, jd(520.0#), jd(1056.0#), jd(815.0#), jd(1448.0#))), jr_ainCat(jr_ain4(jr_newArray(4), 0, jd(1142.0#), jd(1345.0#), jd(927.0#), jd(1345.0#)), jr_ain4(jr_newArray(4), 0, jd(1030.0#), jd(920.0#), jd(1096.0#), jd(1119.0#))))), jr_ainCat(jr_ainCat(jr_ainCat(jr_ain4(jr_newArray(4), 0, jd(1219.0#), jd(1841.0#), jd(1166.0#), jd(1147.0#)), jr_ain4(jr_newArray(4), 0, jd(1005.0#), jd(879.0#), jd(965.0#), jd(792.0#))), jr_ainCat(jr_ain4(jr_newArray(4), 0, jd(964.0#), jd(927.0#), jd(753.0#), jd(1034.0#)), jr_ain4(jr_newArray(4), 0, jd(916.0#), jd(196.0#), jd(469.0#), jd(877.0#)))), jr_ainCat(jr_ainCat(jr_ain4(jr_newArray(4), 0, jd(166.0#), jd(1563.0#), jd(916.0#), jd(1007.0#)), jr_ain4(jr_newArray(4), 0, jd(965.0#), jd(964.0#), jd(631.0#), jd(777.0#))), jr_ainCat(jr_ain4(jr_newArray(4), 0, jd(649.0#), jd(917.0#), jd(1026.0#), jd(1548.0#)), jr_ain4(jr_newArray(4), 0, jd(993.0#), jd(1028.0#), jd(795.0#), jd(241.0#)))))), jr_ainCat(jr_ainCat(jr_ainCat(jr_ainCat(jr_ain4(jr_newArray(4), 0, jd(798.0#), jd(241.0#), jd(905.0#), jd(1477.0#)), jr_ain4(jr_newArray(4), 0, jd(393.0#), jd(961.0#), jd(961.0#), jd(961.0#))), jr_ainCat(jr_ain4(jr_newArray(4), 0, jd(961.0#), jd(555.0#), jd(1029.0#), jd(1010.0#)), jr_ain4(jr_newArray(4), 0, jd(1378.0#), jd(952.0#), jd(952.0#), jd(952.0#)))), jr_ainCat(jr_ainCat(jr_ain4(jr_newArray(4), 0, jd(952.0#), jd(463.0#), jd(463.0#), jd(926.0#)), jr_ain4(jr_newArray(4), 0, jd(961.0#), jd(491.0#), jd(930.0#), jd(457.0#))), jr_ainCat(jr_ain4(jr_newArray(4), 0, jd(457.0#), jd(644.0#), jd(643.0#), jd(326.0#)), jr_ain4(jr_newArray(4), 0, jd(186.0#), jd(1219.0#), jd(241.0#), jd(1599.0#))))), jr_ainCat(jr_ainCat(jr_ain4(jr_newArray(4), 0, jd(961.0#), jd(302.0#), jd(711.0#), jd(961.0#)), jr_ain4(jr_newArray(4), 0, jd(961.0#), jd(710.0#), jd(141.0#), jd(1504.0#))), jr_ainCat(jr_ain4(jr_newArray(4), 0, jd(1504.0#), jd(1504.0#), jd(1504.0#), jd(1504.0#)), jr_ain4(jr_newArray(3), 0, jd(1504.0#), jd(1504.0#), jd(1504.0#), 0))))))
             IF (jexc <> 0) THEN
                 TrueTypeFontUtil__init_0 = 0
                 EXIT FUNCTION
             END IF
         ELSE
-            jdis = TrueTypeFontUtil__uset_widthFloatArray((this), jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_newArray(99), 0, jd(1504.0#), jd(967.0#), jd(527.0#), jd(961.0#)), 4, jd(957.0#), jd(1087.0#), jd(920.0#), jd(954.0#)), 8, jd(973.0#), jd(961.0#), jd(955.0#), jd(1296.0#)), 12, jd(1013.0#), jd(1106.0#), jd(1167.0#), jd(815.0#)), 16, jd(815.0#), jd(1216.0#), jd(1110.0#), jd(170.0#)), 20, jd(520.0#), jd(1056.0#), jd(815.0#), jd(1448.0#)), 24, jd(1142.0#), jd(1345.0#), jd(927.0#), jd(1345.0#)), 28, jd(1030.0#), jd(920.0#), jd(1096.0#), jd(1119.0#)), 32, jd(1219.0#), jd(1841.0#), jd(1166.0#), jd(1147.0#)), 36, jd(1005.0#), jd(879.0#), jd(965.0#), jd(792.0#)), 40, jd(964.0#), jd(927.0#), jd(753.0#), jd(1034.0#)), 44, jd(916.0#), jd(196.0#), jd(469.0#), jd(877.0#)), 48, jd(166.0#), jd(1563.0#), jd(916.0#), jd(1007.0#)), 52, jd(965.0#), jd(964.0#), jd(631.0#), jd(777.0#)), 56, jd(649.0#), jd(917.0#), jd(1026.0#), jd(1548.0#)), 60, jd(993.0#), jd(1028.0#), jd(795.0#), jd(241.0#)), 64, jd(798.0#), jd(241.0#), jd(905.0#), jd(1477.0#)), 68, jd(393.0#), jd(961.0#), jd(555.0#), jd(1029.0#)), 72, jd(1010.0#), jd(1378.0#), jd(952.0#), jd(463.0#)), 76, jd(463.0#), jd(926.0#), jd(961.0#), jd(491.0#)), 80, jd(930.0#), jd(457.0#), jd(457.0#), jd(644.0#)), 84, jd(643.0#), jd(326.0#), jd(186.0#), jd(1219.0#)), 88, jd(241.0#), jd(1599.0#), jd(961.0#), jd(302.0#)), 92, jd(711.0#), jd(961.0#), jd(961.0#), jd(710.0#)), 96, jd(141.0#), jd(1504.0#), jd(1504.0#), 0))
+            jdis = TrueTypeFontUtil__uset_widthFloatArray((this), jr_ainCat(jr_ainCat(jr_ainCat(jr_ainCat(jr_ainCat(jr_ain4(jr_newArray(4), 0, jd(1504.0#), jd(967.0#), jd(527.0#), jd(961.0#)), jr_ain4(jr_newArray(4), 0, jd(957.0#), jd(1087.0#), jd(920.0#), jd(954.0#))), jr_ainCat(jr_ain4(jr_newArray(4), 0, jd(973.0#), jd(961.0#), jd(955.0#), jd(1296.0#)), jr_ain4(jr_newArray(4), 0, jd(1013.0#), jd(1106.0#), jd(1167.0#), jd(815.0#)))), jr_ainCat(jr_ainCat(jr_ain4(jr_newArray(4), 0, jd(815.0#), jd(1216.0#), jd(1110.0#), jd(170.0#)), jr_ain4(jr_newArray(4), 0, jd(520.0#), jd(1056.0#), jd(815.0#), jd(1448.0#))), jr_ainCat(jr_ain4(jr_newArray(4), 0, jd(1142.0#), jd(1345.0#), jd(927.0#), jd(1345.0#)), jr_ain4(jr_newArray(4), 0, jd(1030.0#), jd(920.0#), jd(1096.0#), jd(1119.0#))))), jr_ainCat(jr_ainCat(jr_ainCat(jr_ain4(jr_newArray(4), 0, jd(1219.0#), jd(1841.0#), jd(1166.0#), jd(1147.0#)), jr_ain4(jr_newArray(4), 0, jd(1005.0#), jd(879.0#), jd(965.0#), jd(792.0#))), jr_ainCat(jr_ain4(jr_newArray(4), 0, jd(964.0#), jd(927.0#), jd(753.0#), jd(1034.0#)), jr_ain4(jr_newArray(4), 0, jd(916.0#), jd(196.0#), jd(469.0#), jd(877.0#)))), jr_ainCat(jr_ainCat(jr_ain4(jr_newArray(4), 0, jd(166.0#), jd(1563.0#), jd(916.0#), jd(1007.0#)), jr_ain4(jr_newArray(4), 0, jd(965.0#), jd(964.0#), jd(631.0#), jd(777.0#))), jr_ainCat(jr_ain4(jr_newArray(4), 0, jd(649.0#), jd(917.0#), jd(1026.0#), jd(1548.0#)), jr_ain4(jr_newArray(4), 0, jd(993.0#), jd(1028.0#), jd(795.0#), jd(241.0#)))))), jr_ainCat(jr_ainCat(jr_ainCat(jr_ainCat(jr_ain4(jr_newArray(4), 0, jd(798.0#), jd(241.0#), jd(905.0#), jd(1477.0#)), jr_ain4(jr_newArray(4), 0, jd(393.0#), jd(961.0#), jd(555.0#), jd(1029.0#))), jr_ainCat(jr_ain4(jr_newArray(4), 0, jd(1010.0#), jd(1378.0#), jd(952.0#), jd(463.0#)), jr_ain4(jr_newArray(4), 0, jd(463.0#), jd(926.0#), jd(961.0#), jd(491.0#)))), jr_ainCat(jr_ainCat(jr_ain4(jr_newArray(4), 0, jd(930.0#), jd(457.0#), jd(457.0#), jd(644.0#)), jr_ain4(jr_newArray(4), 0, jd(643.0#), jd(326.0#), jd(186.0#), jd(1219.0#))), jr_ainCat(jr_ain4(jr_newArray(4), 0, jd(241.0#), jd(1599.0#), jd(961.0#), jd(302.0#)), jr_ain4(jr_newArray(4), 0, jd(711.0#), jd(961.0#), jd(961.0#), jd(710.0#))))), jr_ain4(jr_newArray(3), 0, jd(141.0#), jd(1504.0#), jd(1504.0#), 0))))
             IF (jexc <> 0) THEN
                 TrueTypeFontUtil__init_0 = 0
                 EXIT FUNCTION
@@ -208,9 +208,9 @@ FUNCTION TrueTypeFontUtil__m_saveFontAtlasAsFile_0&& (this AS _INTEGER64)
     DIM l_pixels AS _INTEGER64
     DIM l_imageData AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N81920 AS _INTEGER64
+    DIM jfirst_N81926 AS _INTEGER64
     DIM l_row AS _INTEGER64
-    DIM jfirst_N82035 AS _INTEGER64
+    DIM jfirst_N82041 AS _INTEGER64
         l_image = jm_getFontBitmap_3__hNUU((this), 0, TrueTypeFontUtil__uget_cellSize((this)), jgetf_WHITE(BasicColorFactory__s_getInstance_0))
         IF (jexc <> 0) THEN
             TrueTypeFontUtil__m_saveFontAtlasAsFile_0 = 0
@@ -248,12 +248,12 @@ FUNCTION TrueTypeFontUtil__m_saveFontAtlasAsFile_0&& (this AS _INTEGER64)
         END IF
         
             l_index = 0
-            jfirst_N81920 = -1
+            jfirst_N81926 = -1
             DO
-                IF (NOT jfirst_N81920) THEN
+                IF (NOT jfirst_N81926) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N81920 = 0
+                jfirst_N81926 = 0
                 IF (NOT (l_index < jr_alen((l_pixels)))) THEN
                     EXIT DO
                 END IF
@@ -268,12 +268,12 @@ FUNCTION TrueTypeFontUtil__m_saveFontAtlasAsFile_0&& (this AS _INTEGER64)
         END IF
         
             l_row = 0
-            jfirst_N82035 = -1
+            jfirst_N82041 = -1
             DO
-                IF (NOT jfirst_N82035) THEN
+                IF (NOT jfirst_N82041) THEN
                     l_row = ji((l_row + 1))
                 END IF
-                jfirst_N82035 = 0
+                jfirst_N82041 = 0
                 IF (NOT (l_row < l_height)) THEN
                     EXIT DO
                 END IF
@@ -321,7 +321,7 @@ FUNCTION TrueTypeFontUtil__m_getFontBitmap_3__pSIO&& (this AS _INTEGER64, p_file
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N83055 AS _INTEGER64
+    DIM jfirst_N83061 AS _INTEGER64
     l_filename = p_filename
     l_cellSize = p_cellSize
     l_basicColor = p_basicColor
@@ -356,12 +356,12 @@ FUNCTION TrueTypeFontUtil__m_getFontBitmap_3__pSIO&& (this AS _INTEGER64, p_file
         l_y = 0
         
             l_index = 0
-            jfirst_N83055 = -1
+            jfirst_N83061 = -1
             DO
-                IF (NOT jfirst_N83055) THEN
+                IF (NOT jfirst_N83061) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N83055 = 0
+                jfirst_N83061 = 0
                 IF (NOT (l_index < TrueTypeFontUtil__uget_size((this)))) THEN
                     EXIT DO
                 END IF
@@ -428,7 +428,7 @@ FUNCTION TrueTypeFontUtil__m_getFontWidths_2__pSI&& (this AS _INTEGER64, p_filen
     DIM l_fontSize AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N84203 AS _INTEGER64
+    DIM jfirst_N84209 AS _INTEGER64
     DIM l_shortPatternIndex AS _INTEGER64
     DIM l_w AS _INTEGER64
     l_filename = p_filename
@@ -440,12 +440,12 @@ FUNCTION TrueTypeFontUtil__m_getFontWidths_2__pSI&& (this AS _INTEGER64, p_filen
         END IF
         
             l_index = 0
-            jfirst_N84203 = -1
+            jfirst_N84209 = -1
             DO
-                IF (NOT jfirst_N84203) THEN
+                IF (NOT jfirst_N84209) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N84203 = 0
+                jfirst_N84209 = 0
                 IF (NOT (l_index < TrueTypeFontUtil__uget_size((this)))) THEN
                     EXIT DO
                 END IF

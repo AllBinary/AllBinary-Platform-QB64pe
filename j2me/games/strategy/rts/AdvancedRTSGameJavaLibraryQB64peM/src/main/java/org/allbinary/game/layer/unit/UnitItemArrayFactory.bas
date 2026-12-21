@@ -149,16 +149,16 @@ END FUNCTION
 FUNCTION UnitItemArrayFactory__m_indexOf_1__pO&& (this AS _INTEGER64, p_basicGameResources AS _INTEGER64)
     DIM l_basicGameResources AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N78902 AS _INTEGER64
+    DIM jfirst_N78914 AS _INTEGER64
     l_basicGameResources = p_basicGameResources
         
             l_index = ji((jr_alen(UnitItemArrayFactory__uget_resources((this))) - 1))
-            jfirst_N78902 = -1
+            jfirst_N78914 = -1
             DO
-                IF (NOT jfirst_N78902) THEN
+                IF (NOT jfirst_N78914) THEN
                     l_index = ji((l_index - 1))
                 END IF
-                jfirst_N78902 = 0
+                jfirst_N78914 = 0
                 IF (NOT (l_index >= 0)) THEN
                     EXIT DO
                 END IF

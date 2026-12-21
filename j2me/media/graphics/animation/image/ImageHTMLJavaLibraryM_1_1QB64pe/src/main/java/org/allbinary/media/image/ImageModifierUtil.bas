@@ -226,7 +226,7 @@ FUNCTION ImageModifierUtil__m_getImageArray_1__pA&& (this AS _INTEGER64, p_origi
     DIM l_size AS _INTEGER64
     DIM l_imageArray AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N79848 AS _INTEGER64
+    DIM jfirst_N79854 AS _INTEGER64
     l_originalImageArray = p_originalImageArray
         l_size = jr_alen((l_originalImageArray))
         jdis = ImageModifierUtil__uset_alphaArray((this), jr_newArray((l_size)))
@@ -241,12 +241,12 @@ FUNCTION ImageModifierUtil__m_getImageArray_1__pA&& (this AS _INTEGER64, p_origi
         END IF
         
             l_index = 0
-            jfirst_N79848 = -1
+            jfirst_N79854 = -1
             DO
-                IF (NOT jfirst_N79848) THEN
+                IF (NOT jfirst_N79854) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N79848 = 0
+                jfirst_N79854 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -361,16 +361,16 @@ END FUNCTION
 FUNCTION ImageModifierUtil__m_reset_0&& (this AS _INTEGER64)
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N81726 AS _INTEGER64
+    DIM jfirst_N81732 AS _INTEGER64
         l_size = jr_alen(ImageModifierUtil__uget_alphaArray((this)))
         
             l_index = 0
-            jfirst_N81726 = -1
+            jfirst_N81732 = -1
             DO
-                IF (NOT jfirst_N81726) THEN
+                IF (NOT jfirst_N81732) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N81726 = 0
+                jfirst_N81732 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF

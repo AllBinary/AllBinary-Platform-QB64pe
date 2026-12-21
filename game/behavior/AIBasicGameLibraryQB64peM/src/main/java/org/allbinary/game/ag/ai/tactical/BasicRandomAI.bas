@@ -86,7 +86,7 @@ FUNCTION BasicRandomAI__m_processAI_1__pO&& (this AS _INTEGER64, p_allBinaryLaye
     DIM l_size AS _INTEGER64
     DIM l_likelyhoodIntegerKeyArray AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N78309 AS _INTEGER64
+    DIM jfirst_N78315 AS _INTEGER64
     DIM l_key AS _INTEGER64
     l_allBinaryLayerManager = p_allBinaryLayerManager
         IF (jm_isTime_1__hL(jm_getTimeDelayHelper_0(BasicRandomAI__uget_inputProbability((this))), jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0)) <> 0) THEN
@@ -119,12 +119,12 @@ FUNCTION BasicRandomAI__m_processAI_1__pO&& (this AS _INTEGER64, p_allBinaryLaye
                 l_likelyhoodIntegerKeyArray = 0
                 
                     l_index = 0
-                    jfirst_N78309 = -1
+                    jfirst_N78315 = -1
                     DO
-                        IF (NOT jfirst_N78309) THEN
+                        IF (NOT jfirst_N78315) THEN
                             l_index = ji((l_index + 1))
                         END IF
-                        jfirst_N78309 = 0
+                        jfirst_N78315 = 0
                         IF (NOT (l_index < l_size)) THEN
                             EXIT DO
                         END IF

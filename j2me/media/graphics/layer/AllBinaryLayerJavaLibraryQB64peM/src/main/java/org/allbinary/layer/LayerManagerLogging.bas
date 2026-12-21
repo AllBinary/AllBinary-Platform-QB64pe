@@ -251,7 +251,7 @@ FUNCTION LayerManagerLogging__m_log_1__pO&& (this AS _INTEGER64, p_layerManager 
     DIM l_commonSeps AS _INTEGER64
     DIM l_allBinaryLayer AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N72946 AS _INTEGER64
+    DIM jfirst_N72952 AS _INTEGER64
     l_layerManager = p_layerManager
         jdis = jm_delete_2__hII(LayerManagerLogging__uget_stringBuilder((this)), 0, jm_length_0(LayerManagerLogging__uget_stringBuilder((this))))
         IF (jexc <> 0) THEN
@@ -281,12 +281,12 @@ FUNCTION LayerManagerLogging__m_log_1__pO&& (this AS _INTEGER64, p_layerManager 
         l_allBinaryLayer = 0
         
             l_index = 0
-            jfirst_N72946 = -1
+            jfirst_N72952 = -1
             DO
-                IF (NOT jfirst_N72946) THEN
+                IF (NOT jfirst_N72952) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N72946 = 0
+                jfirst_N72952 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF

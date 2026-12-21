@@ -69,7 +69,7 @@ FUNCTION LayerPlacer__m_processList_1__pO&& (this AS _INTEGER64, p_list AS _INTE
     DIM l_size AS _INTEGER64
     DIM l_layerPlacementInterface AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N70066 AS _INTEGER64
+    DIM jfirst_N70072 AS _INTEGER64
     l_list = p_list
         l_size = jm_size_0((l_list))
         IF (jexc <> 0) THEN
@@ -79,12 +79,12 @@ FUNCTION LayerPlacer__m_processList_1__pO&& (this AS _INTEGER64, p_list AS _INTE
         l_layerPlacementInterface = 0
         
             l_index = 0
-            jfirst_N70066 = -1
+            jfirst_N70072 = -1
             DO
-                IF (NOT jfirst_N70066) THEN
+                IF (NOT jfirst_N70072) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N70066 = 0
+                jfirst_N70072 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF

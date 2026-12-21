@@ -78,7 +78,7 @@ FUNCTION PtsDamageFloaters__init_1&& (this AS _INTEGER64, p_layerInterface AS _I
     DIM l_layerInterface AS _INTEGER64
     DIM l_CHAR_ARRAY AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N70671 AS _INTEGER64
+    DIM jfirst_N70677 AS _INTEGER64
     l_layerInterface = p_layerInterface
     jdis = DamageFloaters__init_0((this))
     IF (jexc <> 0) THEN
@@ -99,12 +99,12 @@ FUNCTION PtsDamageFloaters__init_1&& (this AS _INTEGER64, p_layerInterface AS _I
         END IF
         
             l_index = ji((jr_alen(PtsDamageFloaters__uget_lastDamageString((this))) - 1))
-            jfirst_N70671 = -1
+            jfirst_N70677 = -1
             DO
-                IF (NOT jfirst_N70671) THEN
+                IF (NOT jfirst_N70677) THEN
                     l_index = ji((l_index - 1))
                 END IF
-                jfirst_N70671 = 0
+                jfirst_N70677 = 0
                 IF (NOT (l_index >= 0)) THEN
                     EXIT DO
                 END IF
@@ -170,7 +170,7 @@ FUNCTION PtsDamageFloaters__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N71331 AS _INTEGER64
+    DIM jfirst_N71337 AS _INTEGER64
     DIM l_delta AS _INTEGER64
     l_graphics = p_graphics
         l_viewPosition = jm_getViewPosition_0(PtsDamageFloaters__uget_layerInterface((this)))
@@ -190,12 +190,12 @@ FUNCTION PtsDamageFloaters__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _
         END IF
         
             l_index = ji((jr_alen(PtsDamageFloaters__uget_lastDamage((this))) - 1))
-            jfirst_N71331 = -1
+            jfirst_N71337 = -1
             DO
-                IF (NOT jfirst_N71331) THEN
+                IF (NOT jfirst_N71337) THEN
                     l_index = ji((l_index - 1))
                 END IF
-                jfirst_N71331 = 0
+                jfirst_N71337 = 0
                 IF (NOT (l_index >= 0)) THEN
                     EXIT DO
                 END IF

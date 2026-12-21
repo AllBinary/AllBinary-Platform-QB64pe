@@ -108,7 +108,7 @@ FUNCTION RaceTrackAdjacentDropCellPositionGenerator__m_getFirstNonRoadAdjacentCe
     DIM l_geographicMapCellPosition AS _INTEGER64
     DIM l_raceTrackGeographicMapCellType AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N75528 AS _INTEGER64
+    DIM jfirst_N75534 AS _INTEGER64
     l_column = p_column
     l_row = p_row
         l_nonRoadGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION
@@ -147,9 +147,9 @@ FUNCTION RaceTrackAdjacentDropCellPositionGenerator__m_getFirstNonRoadAdjacentCe
         l_raceTrackGeographicMapCellType = 0
         
             l_index = jr_alen(RaceTrackAdjacentDropCellPositionGenerator__uget_surroundingCellPositions((this)))
-            jfirst_N75528 = -1
+            jfirst_N75534 = -1
             DO
-                jfirst_N75528 = 0
+                jfirst_N75534 = 0
                 IF (NOT (jr_predec(l_index) >= 0)) THEN
                     EXIT DO
                 END IF
@@ -210,7 +210,7 @@ FUNCTION RaceTrackAdjacentDropCellPositionGenerator__m_drop_2__pOI&& (this AS _I
     DIM l_list AS _INTEGER64
     DIM l_geographicMapCellType AS _INTEGER64
     DIM l_index2 AS _INTEGER64
-    DIM jfirst_N77284 AS _INTEGER64
+    DIM jfirst_N77290 AS _INTEGER64
     l_allBinaryLayerManager = p_allBinaryLayerManager
     l_index = p_index
         l_geographicMapCellPosition = jm_get_1__hI(RaceTrackAdjacentDropCellPositionGenerator__uget_list((this)), (l_index))
@@ -294,9 +294,9 @@ FUNCTION RaceTrackAdjacentDropCellPositionGenerator__m_drop_2__pOI&& (this AS _I
             l_geographicMapCellType = 0
             
                 l_index2 = jm_size_0((l_list))
-                jfirst_N77284 = -1
+                jfirst_N77290 = -1
                 DO
-                    jfirst_N77284 = 0
+                    jfirst_N77290 = 0
                     IF (NOT (jr_predec(l_index2) >= 0)) THEN
                         EXIT DO
                     END IF

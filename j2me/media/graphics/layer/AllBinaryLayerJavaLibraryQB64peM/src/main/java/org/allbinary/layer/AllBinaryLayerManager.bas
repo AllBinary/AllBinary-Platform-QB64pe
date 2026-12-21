@@ -89,17 +89,17 @@ END FUNCTION
 FUNCTION AllBinaryLayerManager__m_log_0&& (this AS _INTEGER64)
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N70023 AS _INTEGER64
+    DIM jfirst_N70029 AS _INTEGER64
     DIM l_layerProcessorInterface AS _INTEGER64
         l_size = jr_alen(AllBinaryLayerManager__uget_basicLayerProcessorArray((this)))
         
             l_index = 0
-            jfirst_N70023 = -1
+            jfirst_N70029 = -1
             DO
-                IF (NOT jfirst_N70023) THEN
+                IF (NOT jfirst_N70029) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N70023 = 0
+                jfirst_N70029 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -157,7 +157,7 @@ FUNCTION AllBinaryLayerManager__m_appendProcessors_1__pO&& (this AS _INTEGER64, 
     DIM l_layerInterface AS _INTEGER64
     DIM l_layerProcessorInterface AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N70634 AS _INTEGER64
+    DIM jfirst_N70640 AS _INTEGER64
     l_layerInterface = p_layerInterface
         jdis = jm_setLayerInterface_1__hO(AllBinaryLayerManager__uget_createLayerManagerEvent((this)), (l_layerInterface))
         IF (jexc <> 0) THEN
@@ -172,9 +172,9 @@ FUNCTION AllBinaryLayerManager__m_appendProcessors_1__pO&& (this AS _INTEGER64, 
         l_layerProcessorInterface = 0
         
             l_index = jr_alen(AllBinaryLayerManager__uget_basicLayerProcessorArray((this)))
-            jfirst_N70634 = -1
+            jfirst_N70640 = -1
             DO
-                jfirst_N70634 = 0
+                jfirst_N70640 = 0
                 IF (NOT (jr_predec(l_index) >= 0)) THEN
                     EXIT DO
                 END IF
@@ -200,7 +200,7 @@ FUNCTION AllBinaryLayerManager__m_remove_1__pO&& (this AS _INTEGER64, p_layerInt
     DIM l_layerInterface AS _INTEGER64
     DIM l_layerProcessorInterface AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N71002 AS _INTEGER64
+    DIM jfirst_N71008 AS _INTEGER64
     l_layerInterface = p_layerInterface
         jdis = jm_setLayerInterface_1__hO(AllBinaryLayerManager__uget_deleteLayerManagerEvent((this)), (l_layerInterface))
         IF (jexc <> 0) THEN
@@ -215,9 +215,9 @@ FUNCTION AllBinaryLayerManager__m_remove_1__pO&& (this AS _INTEGER64, p_layerInt
         l_layerProcessorInterface = 0
         
             l_index = jr_alen(AllBinaryLayerManager__uget_basicLayerProcessorArray((this)))
-            jfirst_N71002 = -1
+            jfirst_N71008 = -1
             DO
-                jfirst_N71002 = 0
+                jfirst_N71008 = 0
                 IF (NOT (jr_predec(l_index) >= 0)) THEN
                     EXIT DO
                 END IF
@@ -246,17 +246,17 @@ FUNCTION AllBinaryLayerManager__m_process_0&& (this AS _INTEGER64)
     DIM l_layerProcessorInterface AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N71332 AS _INTEGER64
+    DIM jfirst_N71338 AS _INTEGER64
         l_layerProcessorInterface = 0
         l_size = jr_alen(AllBinaryLayerManager__uget_basicLayerProcessorArray((this)))
         
             l_index = 0
-            jfirst_N71332 = -1
+            jfirst_N71338 = -1
             DO
-                IF (NOT jfirst_N71332) THEN
+                IF (NOT jfirst_N71338) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N71332 = 0
+                jfirst_N71338 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -280,17 +280,17 @@ FUNCTION AllBinaryLayerManager__m_cleanup_0&& (this AS _INTEGER64)
     DIM l_layerProcessorInterface AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N71589 AS _INTEGER64
+    DIM jfirst_N71595 AS _INTEGER64
         l_layerProcessorInterface = 0
         l_size = jr_alen(AllBinaryLayerManager__uget_basicLayerProcessorArray((this)))
         
             l_index = 0
-            jfirst_N71589 = -1
+            jfirst_N71595 = -1
             DO
-                IF (NOT jfirst_N71589) THEN
+                IF (NOT jfirst_N71595) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N71589 = 0
+                jfirst_N71595 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF

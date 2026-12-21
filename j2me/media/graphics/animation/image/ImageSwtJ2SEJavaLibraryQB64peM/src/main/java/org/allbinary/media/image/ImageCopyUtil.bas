@@ -541,15 +541,15 @@ FUNCTION ImageCopyUtil__m_createImageScale_3__pODZ&& (this AS _INTEGER64, p_orig
     DIM l_width AS _INTEGER64
     DIM l_height AS _INTEGER64
     DIM l_i AS _INTEGER64
-    DIM jfirst_N91669 AS _INTEGER64
+    DIM jfirst_N91706 AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N91819 AS _INTEGER64
+    DIM jfirst_N91856 AS _INTEGER64
     DIM l_index2 AS _INTEGER64
-    DIM jfirst_N91827 AS _INTEGER64
+    DIM jfirst_N91864 AS _INTEGER64
     DIM l_originalImmutableImage AS _INTEGER64
-    DIM jfirst_N90515 AS _INTEGER64
-    DIM jfirst_N90665 AS _INTEGER64
-    DIM jfirst_N90673 AS _INTEGER64
+    DIM jfirst_N90552 AS _INTEGER64
+    DIM jfirst_N90702 AS _INTEGER64
+    DIM jfirst_N90710 AS _INTEGER64
     l_originalImage = p_originalImage
     l_canvasScale = p_canvasScale
     l_resize = p_resize
@@ -624,12 +624,12 @@ FUNCTION ImageCopyUtil__m_createImageScale_3__pODZ&& (this AS _INTEGER64, p_orig
             END IF
             
                 l_i = 0
-                jfirst_N91669 = -1
+                jfirst_N91706 = -1
                 DO
-                    IF (NOT jfirst_N91669) THEN
+                    IF (NOT jfirst_N91706) THEN
                         l_i = ji((l_i + 1))
                     END IF
-                    jfirst_N91669 = 0
+                    jfirst_N91706 = 0
                     IF (NOT (l_i < l_height)) THEN
                         EXIT DO
                     END IF
@@ -644,23 +644,23 @@ FUNCTION ImageCopyUtil__m_createImageScale_3__pODZ&& (this AS _INTEGER64, p_orig
             END IF
             
                 l_index = l_halfWidthDelta
-                jfirst_N91819 = -1
+                jfirst_N91856 = -1
                 DO
-                    IF (NOT jfirst_N91819) THEN
+                    IF (NOT jfirst_N91856) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N91819 = 0
+                    jfirst_N91856 = 0
                     IF (NOT (l_index < l_width)) THEN
                         EXIT DO
                     END IF
                 
                     l_index2 = l_halfHeightDelta
-                    jfirst_N91827 = -1
+                    jfirst_N91864 = -1
                     DO
-                        IF (NOT jfirst_N91827) THEN
+                        IF (NOT jfirst_N91864) THEN
                             l_index2 = ji((l_index2 + 1))
                         END IF
-                        jfirst_N91827 = 0
+                        jfirst_N91864 = 0
                         IF (NOT (l_index2 < l_height)) THEN
                             EXIT DO
                         END IF
@@ -723,12 +723,12 @@ FUNCTION ImageCopyUtil__m_createImageScale_3__pODZ&& (this AS _INTEGER64, p_orig
             END IF
             
                 l_i = 0
-                jfirst_N90515 = -1
+                jfirst_N90552 = -1
                 DO
-                    IF (NOT jfirst_N90515) THEN
+                    IF (NOT jfirst_N90552) THEN
                         l_i = ji((l_i + 1))
                     END IF
-                    jfirst_N90515 = 0
+                    jfirst_N90552 = 0
                     IF (NOT (l_i < l_height)) THEN
                         EXIT DO
                     END IF
@@ -743,23 +743,23 @@ FUNCTION ImageCopyUtil__m_createImageScale_3__pODZ&& (this AS _INTEGER64, p_orig
             END IF
             
                 l_index = l_halfWidthDelta
-                jfirst_N90665 = -1
+                jfirst_N90702 = -1
                 DO
-                    IF (NOT jfirst_N90665) THEN
+                    IF (NOT jfirst_N90702) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N90665 = 0
+                    jfirst_N90702 = 0
                     IF (NOT (l_index < l_width)) THEN
                         EXIT DO
                     END IF
                 
                     l_index2 = l_halfHeightDelta
-                    jfirst_N90673 = -1
+                    jfirst_N90710 = -1
                     DO
-                        IF (NOT jfirst_N90673) THEN
+                        IF (NOT jfirst_N90710) THEN
                             l_index2 = ji((l_index2 + 1))
                         END IF
-                        jfirst_N90673 = 0
+                        jfirst_N90710 = 0
                         IF (NOT (l_index2 < l_height)) THEN
                             EXIT DO
                         END IF

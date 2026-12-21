@@ -109,17 +109,17 @@ FUNCTION DropCellPositionHistory__m_addAll_2__pOO&& (this AS _INTEGER64, p_list 
     DIM l_list AS _INTEGER64
     DIM l_layerInterface AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N69163 AS _INTEGER64
+    DIM jfirst_N69169 AS _INTEGER64
     l_list = p_list
     l_layerInterface = p_layerInterface
         
             l_index = ji((jm_size_0((l_list)) - 1))
-            jfirst_N69163 = -1
+            jfirst_N69169 = -1
             DO
-                IF (NOT jfirst_N69163) THEN
+                IF (NOT jfirst_N69169) THEN
                     l_index = ji((l_index - 1))
                 END IF
-                jfirst_N69163 = 0
+                jfirst_N69169 = 0
                 IF (NOT (l_index >= 0)) THEN
                     EXIT DO
                 END IF
@@ -212,16 +212,16 @@ END FUNCTION
 FUNCTION DropCellPositionHistory__m_anyCellPositionWithDrop_1__pO&& (this AS _INTEGER64, p_list AS _INTEGER64)
     DIM l_list AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N70009 AS _INTEGER64
+    DIM jfirst_N70015 AS _INTEGER64
     l_list = p_list
         
             l_index = ji((jm_size_0((l_list)) - 1))
-            jfirst_N70009 = -1
+            jfirst_N70015 = -1
             DO
-                IF (NOT jfirst_N70009) THEN
+                IF (NOT jfirst_N70015) THEN
                     l_index = ji((l_index - 1))
                 END IF
-                jfirst_N70009 = 0
+                jfirst_N70015 = 0
                 IF (NOT (l_index >= 0)) THEN
                     EXIT DO
                 END IF
@@ -243,17 +243,17 @@ FUNCTION DropCellPositionHistory__m_getCellPositionWithDrop_1__pO&& (this AS _IN
     DIM l_list AS _INTEGER64
     DIM l_cellPosition AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N70260 AS _INTEGER64
+    DIM jfirst_N70266 AS _INTEGER64
     l_list = p_list
         l_cellPosition = 0
         
             l_index = ji((jm_size_0((l_list)) - 1))
-            jfirst_N70260 = -1
+            jfirst_N70266 = -1
             DO
-                IF (NOT jfirst_N70260) THEN
+                IF (NOT jfirst_N70266) THEN
                     l_index = ji((l_index - 1))
                 END IF
-                jfirst_N70260 = 0
+                jfirst_N70266 = 0
                 IF (NOT (l_index >= 0)) THEN
                     EXIT DO
                 END IF

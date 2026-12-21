@@ -109,11 +109,11 @@ FUNCTION MultiSelectPaintable__m_update_1__pO&& (this AS _INTEGER64, p_list AS _
     DIM l_list AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N77819 AS _INTEGER64
+    DIM jfirst_N77825 AS _INTEGER64
     DIM l_rtsLayer AS _INTEGER64
     DIM l_COMMA_SEP AS _INTEGER64
     DIM l_stringBuffer AS _INTEGER64
-    DIM jfirst_N78176 AS _INTEGER64
+    DIM jfirst_N78182 AS _INTEGER64
     DIM l_rootName AS _INTEGER64
     l_list = p_list
         jdis = jm_clear_0((this))
@@ -133,12 +133,12 @@ FUNCTION MultiSelectPaintable__m_update_1__pO&& (this AS _INTEGER64, p_list AS _
         END IF
         
             l_index = ji((jm_size_0((l_list)) - 1))
-            jfirst_N77819 = -1
+            jfirst_N77825 = -1
             DO
-                IF (NOT jfirst_N77819) THEN
+                IF (NOT jfirst_N77825) THEN
                     l_index = ji((l_index - 1))
                 END IF
-                jfirst_N77819 = 0
+                jfirst_N77825 = 0
                 IF (NOT (l_index >= 0)) THEN
                     EXIT DO
                 END IF
@@ -169,12 +169,12 @@ FUNCTION MultiSelectPaintable__m_update_1__pO&& (this AS _INTEGER64, p_list AS _
         END IF
         
             l_index = ji((jm_size_0(MultiSelectPaintable__uget_rootNameList((this))) - 1))
-            jfirst_N78176 = -1
+            jfirst_N78182 = -1
             DO
-                IF (NOT jfirst_N78176) THEN
+                IF (NOT jfirst_N78182) THEN
                     l_index = ji((l_index - 1))
                 END IF
-                jfirst_N78176 = 0
+                jfirst_N78182 = 0
                 IF (NOT (l_index >= 0)) THEN
                     EXIT DO
                 END IF

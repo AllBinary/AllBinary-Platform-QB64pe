@@ -111,7 +111,7 @@ FUNCTION PathAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphics AS _
     DIM l_point AS _INTEGER64
     DIM l_start AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N76938 AS _INTEGER64
+    DIM jfirst_N76944 AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_graphics = p_graphics
     l_x = p_x
@@ -150,12 +150,12 @@ FUNCTION PathAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphics AS _
                     l_start = ji((l_size - 2))
                     
                         l_index = 0
-                        jfirst_N76938 = -1
+                        jfirst_N76944 = -1
                         DO
-                            IF (NOT jfirst_N76938) THEN
+                            IF (NOT jfirst_N76944) THEN
                                 l_index = ji((l_index + 1))
                             END IF
-                            jfirst_N76938 = 0
+                            jfirst_N76944 = 0
                             IF (NOT (l_index < ji((l_size - 1)))) THEN
                                 EXIT DO
                             END IF

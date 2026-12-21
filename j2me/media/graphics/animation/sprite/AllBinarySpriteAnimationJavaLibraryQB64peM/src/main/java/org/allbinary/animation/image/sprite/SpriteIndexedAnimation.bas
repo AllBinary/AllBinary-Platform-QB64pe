@@ -80,16 +80,16 @@ END FUNCTION
 FUNCTION SpriteIndexedAnimation__m_setBasicColorP_1__pO&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
     DIM l_basicColor AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N73789 AS _INTEGER64
+    DIM jfirst_N73795 AS _INTEGER64
     l_basicColor = p_basicColor
         
             l_index = 0
-            jfirst_N73789 = -1
+            jfirst_N73795 = -1
             DO
-                IF (NOT jfirst_N73789) THEN
+                IF (NOT jfirst_N73795) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N73789 = 0
+                jfirst_N73795 = 0
                 IF (NOT (l_index < jr_alen(SpriteIndexedAnimation__uget_basicColorArray((this))))) THEN
                     EXIT DO
                 END IF

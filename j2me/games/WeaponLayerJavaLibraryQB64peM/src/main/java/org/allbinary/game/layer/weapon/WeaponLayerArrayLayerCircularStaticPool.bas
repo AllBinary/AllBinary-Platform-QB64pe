@@ -99,15 +99,15 @@ FUNCTION WeaponLayerArrayLayerCircularStaticPool__s_getInstance_0&&
 END FUNCTION
 FUNCTION WeaponLayerArrayLayerCircularStaticPool__m_init_0&& (this AS _INTEGER64)
     DIM l_index AS _INTEGER64
-    DIM jfirst_N72132 AS _INTEGER64
+    DIM jfirst_N72138 AS _INTEGER64
         
             l_index = 0
-            jfirst_N72132 = -1
+            jfirst_N72138 = -1
             DO
-                IF (NOT jfirst_N72132) THEN
+                IF (NOT jfirst_N72138) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N72132 = 0
+                jfirst_N72138 = 0
                 IF (NOT (l_index < WeaponLayerArrayLayerCircularStaticPool__uget_MAX((this)))) THEN
                     EXIT DO
                 END IF

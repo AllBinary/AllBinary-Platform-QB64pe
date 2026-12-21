@@ -272,7 +272,7 @@ FUNCTION RTSPlayerGameInput__m_processInput_1__pO&& (this AS _INTEGER64, p_layer
     DIM l_size AS _INTEGER64
     DIM l_key AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N97809 AS _INTEGER64
+    DIM jfirst_N97815 AS _INTEGER64
     DIM l_gameKeyEvent AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_layerManager = p_layerManager
@@ -288,12 +288,12 @@ FUNCTION RTSPlayerGameInput__m_processInput_1__pO&& (this AS _INTEGER64, p_layer
             l_key = 0
             
                 l_index = 0
-                jfirst_N97809 = -1
+                jfirst_N97815 = -1
                 DO
-                    IF (NOT jfirst_N97809) THEN
+                    IF (NOT jfirst_N97815) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N97809 = 0
+                    jfirst_N97815 = 0
                     IF (NOT (l_index < l_size)) THEN
                         EXIT DO
                     END IF
@@ -476,7 +476,7 @@ FUNCTION RTSPlayerGameInput__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS 
     DIM l_width AS _INTEGER64
     DIM l_height AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N100338 AS _INTEGER64
+    DIM jfirst_N100344 AS _INTEGER64
     DIM l_rtsLayer AS _INTEGER64
     DIM l_point AS _INTEGER64
     l_graphics = p_graphics
@@ -515,12 +515,12 @@ FUNCTION RTSPlayerGameInput__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS 
         IF (jm_size_0((l_list)) > 0) THEN
             
                 l_index = ji((jm_size_0((l_list)) - 1))
-                jfirst_N100338 = -1
+                jfirst_N100344 = -1
                 DO
-                    IF (NOT jfirst_N100338) THEN
+                    IF (NOT jfirst_N100344) THEN
                         l_index = ji((l_index - 1))
                     END IF
-                    jfirst_N100338 = 0
+                    jfirst_N100344 = 0
                     IF (NOT (l_index >= 0)) THEN
                         EXIT DO
                     END IF

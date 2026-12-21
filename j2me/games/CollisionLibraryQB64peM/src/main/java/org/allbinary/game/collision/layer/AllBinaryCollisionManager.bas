@@ -78,7 +78,7 @@ FUNCTION AllBinaryCollisionManager__m_process_3__pOOI&& (this AS _INTEGER64, p_l
     DIM l_startIndex AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N69978 AS _INTEGER64
+    DIM jfirst_N69984 AS _INTEGER64
     DIM l_collidableInterfaceCompositeInterface2 AS _INTEGER64
     l_layerManager = p_layerManager
     l_collidableInterfaceCompositeInterface = p_collidableInterfaceCompositeInterface
@@ -90,12 +90,12 @@ FUNCTION AllBinaryCollisionManager__m_process_3__pOOI&& (this AS _INTEGER64, p_l
         END IF
         
             l_index = ji((l_startIndex + 1))
-            jfirst_N69978 = -1
+            jfirst_N69984 = -1
             DO
-                IF (NOT jfirst_N69978) THEN
+                IF (NOT jfirst_N69984) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N69978 = 0
+                jfirst_N69984 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF

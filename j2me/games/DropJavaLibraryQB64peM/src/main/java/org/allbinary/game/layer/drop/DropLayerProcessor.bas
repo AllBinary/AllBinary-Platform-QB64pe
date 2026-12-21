@@ -79,7 +79,7 @@ FUNCTION DropLayerProcessor__m_process_1__pO&& (this AS _INTEGER64, p_allBinaryL
     DIM l_layerInterface AS _INTEGER64
     DIM l_dropLayerInterface AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N70146 AS _INTEGER64
+    DIM jfirst_N70152 AS _INTEGER64
     l_allBinaryLayerManager = p_allBinaryLayerManager
         l_list = jm_getList_0((this))
         IF (jexc <> 0) THEN
@@ -95,12 +95,12 @@ FUNCTION DropLayerProcessor__m_process_1__pO&& (this AS _INTEGER64, p_allBinaryL
         l_dropLayerInterface = 0
         
             l_index = 0
-            jfirst_N70146 = -1
+            jfirst_N70152 = -1
             DO
-                IF (NOT jfirst_N70146) THEN
+                IF (NOT jfirst_N70152) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N70146 = 0
+                jfirst_N70152 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF

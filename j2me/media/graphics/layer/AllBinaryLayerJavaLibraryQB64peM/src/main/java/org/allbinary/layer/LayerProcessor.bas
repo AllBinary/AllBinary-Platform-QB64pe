@@ -98,7 +98,7 @@ FUNCTION LayerProcessor__m_process_1__pO&& (this AS _INTEGER64, p_allBinaryLayer
     DIM l_layerManager AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N69940 AS _INTEGER64
+    DIM jfirst_N69946 AS _INTEGER64
     l_allBinaryLayerManager = p_allBinaryLayerManager
         l_layerManager = jm_getLayerManager_0((this))
         IF (jexc <> 0) THEN
@@ -112,12 +112,12 @@ FUNCTION LayerProcessor__m_process_1__pO&& (this AS _INTEGER64, p_allBinaryLayer
         END IF
         
             l_index = 0
-            jfirst_N69940 = -1
+            jfirst_N69946 = -1
             DO
-                IF (NOT jfirst_N69940) THEN
+                IF (NOT jfirst_N69946) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N69940 = 0
+                jfirst_N69946 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF

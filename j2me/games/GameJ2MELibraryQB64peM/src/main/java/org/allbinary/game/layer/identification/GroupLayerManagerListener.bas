@@ -92,7 +92,7 @@ FUNCTION GroupLayerManagerListener__m_clear_0&& (this AS _INTEGER64)
     DIM l_groupList AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N72567 AS _INTEGER64
+    DIM jfirst_N72573 AS _INTEGER64
         l_groupList = 0
         l_size = jm_size_0(GroupLayerManagerListener__uget_list((this)))
         IF (jexc <> 0) THEN
@@ -101,12 +101,12 @@ FUNCTION GroupLayerManagerListener__m_clear_0&& (this AS _INTEGER64)
         END IF
         
             l_index = ji((l_size - 1))
-            jfirst_N72567 = -1
+            jfirst_N72573 = -1
             DO
-                IF (NOT jfirst_N72567) THEN
+                IF (NOT jfirst_N72573) THEN
                     l_index = ji((l_index - 1))
                 END IF
-                jfirst_N72567 = 0
+                jfirst_N72573 = 0
                 IF (NOT (l_index >= 0)) THEN
                     EXIT DO
                 END IF
@@ -207,7 +207,7 @@ FUNCTION GroupLayerManagerListener__m_areAllOtherGroupsEmpty_1__pO&& (this AS _I
     DIM l_id AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N73600 AS _INTEGER64
+    DIM jfirst_N73606 AS _INTEGER64
     DIM l_groupSize AS _INTEGER64
     l_groupInterface = p_groupInterface
         l_id = jm_getGroupId_0((l_groupInterface))
@@ -222,12 +222,12 @@ FUNCTION GroupLayerManagerListener__m_areAllOtherGroupsEmpty_1__pO&& (this AS _I
         END IF
         
             l_index = ji((l_size - 1))
-            jfirst_N73600 = -1
+            jfirst_N73606 = -1
             DO
-                IF (NOT jfirst_N73600) THEN
+                IF (NOT jfirst_N73606) THEN
                     l_index = ji((l_index - 1))
                 END IF
-                jfirst_N73600 = 0
+                jfirst_N73606 = 0
                 IF (NOT (l_index >= 0)) THEN
                     EXIT DO
                 END IF
@@ -263,10 +263,10 @@ FUNCTION GroupLayerManagerListener__m_isIdInList_2__pIO&& (this AS _INTEGER64, p
     DIM l_groupInterface AS _INTEGER64
     DIM l_groupId AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N74072 AS _INTEGER64
+    DIM jfirst_N74078 AS _INTEGER64
     DIM l_size2 AS _INTEGER64
     DIM l_index2 AS _INTEGER64
-    DIM jfirst_N74188 AS _INTEGER64
+    DIM jfirst_N74194 AS _INTEGER64
     l_id = p_id
     l_excludeGroupList = p_excludeGroupList
         l_size = jm_size_0((l_excludeGroupList))
@@ -279,12 +279,12 @@ FUNCTION GroupLayerManagerListener__m_isIdInList_2__pIO&& (this AS _INTEGER64, p
         l_groupId = 0
         
             l_index = ji((l_size - 1))
-            jfirst_N74072 = -1
+            jfirst_N74078 = -1
             DO
-                IF (NOT jfirst_N74072) THEN
+                IF (NOT jfirst_N74078) THEN
                     l_index = ji((l_index - 1))
                 END IF
-                jfirst_N74072 = 0
+                jfirst_N74078 = 0
                 IF (NOT (l_index >= 0)) THEN
                     EXIT DO
                 END IF
@@ -295,12 +295,12 @@ FUNCTION GroupLayerManagerListener__m_isIdInList_2__pIO&& (this AS _INTEGER64, p
             l_size2 = jr_alen((l_groupInterfaceArray))
             
                 l_index2 = 0
-                jfirst_N74188 = -1
+                jfirst_N74194 = -1
                 DO
-                    IF (NOT jfirst_N74188) THEN
+                    IF (NOT jfirst_N74194) THEN
                         l_index2 = ji((l_index2 + 1))
                     END IF
-                    jfirst_N74188 = 0
+                    jfirst_N74194 = 0
                     IF (NOT (l_index2 < l_size2)) THEN
                         EXIT DO
                     END IF
@@ -335,7 +335,7 @@ FUNCTION GroupLayerManagerListener__m_areAllOtherGroupsLessThan_2__pOI&& (this A
     DIM l_maxSize AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N74589 AS _INTEGER64
+    DIM jfirst_N74595 AS _INTEGER64
     DIM l_groupSize AS _INTEGER64
     l_excludeGroupList = p_excludeGroupList
     l_maxSize = p_maxSize
@@ -346,12 +346,12 @@ FUNCTION GroupLayerManagerListener__m_areAllOtherGroupsLessThan_2__pOI&& (this A
         END IF
         
             l_index = ji((l_size - 1))
-            jfirst_N74589 = -1
+            jfirst_N74595 = -1
             DO
-                IF (NOT jfirst_N74589) THEN
+                IF (NOT jfirst_N74595) THEN
                     l_index = ji((l_index - 1))
                 END IF
-                jfirst_N74589 = 0
+                jfirst_N74595 = 0
                 IF (NOT (l_index >= 0)) THEN
                     EXIT DO
                 END IF
@@ -410,7 +410,7 @@ FUNCTION GroupLayerManagerListener__m_onCreateLayerManagerEvent_1__pO&& (this AS
     DIM l_id AS _INTEGER64
     DIM l_groupList AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N75341 AS _INTEGER64
+    DIM jfirst_N75347 AS _INTEGER64
     l_layerManagerEvent = p_layerManagerEvent
         l_layerInterface = jm_getLayerInterface_0((l_layerManagerEvent))
         IF (jexc <> 0) THEN
@@ -427,12 +427,12 @@ FUNCTION GroupLayerManagerListener__m_onCreateLayerManagerEvent_1__pO&& (this AS
         l_groupList = 0
         
             l_index = 0
-            jfirst_N75341 = -1
+            jfirst_N75347 = -1
             DO
-                IF (NOT jfirst_N75341) THEN
+                IF (NOT jfirst_N75347) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N75341 = 0
+                jfirst_N75347 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -473,7 +473,7 @@ FUNCTION GroupLayerManagerListener__m_onDeleteLayerManagerEvent_1__pO&& (this AS
     DIM l_id AS _INTEGER64
     DIM l_groupList AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N76006 AS _INTEGER64
+    DIM jfirst_N76012 AS _INTEGER64
     l_layerManagerEvent = p_layerManagerEvent
         l_layerInterface = jm_getLayerInterface_0((l_layerManagerEvent))
         IF (jexc <> 0) THEN
@@ -490,12 +490,12 @@ FUNCTION GroupLayerManagerListener__m_onDeleteLayerManagerEvent_1__pO&& (this AS
         l_groupList = 0
         
             l_index = 0
-            jfirst_N76006 = -1
+            jfirst_N76012 = -1
             DO
-                IF (NOT jfirst_N76006) THEN
+                IF (NOT jfirst_N76012) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N76006 = 0
+                jfirst_N76012 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -526,7 +526,7 @@ FUNCTION GroupLayerManagerListener__m_log_0&& (this AS _INTEGER64)
     DIM l_TOTAL_LABEL AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N76544 AS _INTEGER64
+    DIM jfirst_N76550 AS _INTEGER64
     DIM l_groupList AS _INTEGER64
         l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
@@ -551,12 +551,12 @@ FUNCTION GroupLayerManagerListener__m_log_0&& (this AS _INTEGER64)
         END IF
         
             l_index = ji((l_size - 1))
-            jfirst_N76544 = -1
+            jfirst_N76550 = -1
             DO
-                IF (NOT jfirst_N76544) THEN
+                IF (NOT jfirst_N76550) THEN
                     l_index = ji((l_index - 1))
                 END IF
-                jfirst_N76544 = 0
+                jfirst_N76550 = 0
                 IF (NOT (l_index >= 0)) THEN
                     EXIT DO
                 END IF

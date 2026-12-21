@@ -124,15 +124,15 @@ END FUNCTION
 FUNCTION DestroyedEventHandler__m_fireEvent_1__pO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N74345 AS _INTEGER64
+    DIM jfirst_N74351 AS _INTEGER64
     DIM l_collidableDestroyableDamageableLayer AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_eventObject = p_eventObject
         
             l_index = jm_size_0(DestroyedEventHandler__uget_list((this)))
-            jfirst_N74345 = -1
+            jfirst_N74351 = -1
             DO
-                jfirst_N74345 = 0
+                jfirst_N74351 = 0
                 IF (NOT (jr_predec(l_index) >= 0)) THEN
                     EXIT DO
                 END IF

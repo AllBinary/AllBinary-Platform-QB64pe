@@ -91,7 +91,7 @@ FUNCTION LayerManager__m_update_1__pO&& (this AS _INTEGER64, p_layerInterface AS
     DIM l_nextLayerInterface AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N71528 AS _INTEGER64
+    DIM jfirst_N71534 AS _INTEGER64
     l_layerInterface = p_layerInterface
         l_had = jm_remove_1__hO(LayerManager__uget_list((this)), (l_layerInterface))
         IF (jexc <> 0) THEN
@@ -107,12 +107,12 @@ FUNCTION LayerManager__m_update_1__pO&& (this AS _INTEGER64, p_layerInterface AS
             END IF
             
                 l_index = 0
-                jfirst_N71528 = -1
+                jfirst_N71534 = -1
                 DO
-                    IF (NOT jfirst_N71528) THEN
+                    IF (NOT jfirst_N71534) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N71528 = 0
+                    jfirst_N71534 = 0
                     IF (NOT (l_index < l_size)) THEN
                         EXIT DO
                     END IF
@@ -147,7 +147,7 @@ FUNCTION LayerManager__m_insert_1__pO&& (this AS _INTEGER64, p_layerInterface AS
     DIM l_nextLayerInterface AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N71930 AS _INTEGER64
+    DIM jfirst_N71936 AS _INTEGER64
     l_layerInterface = p_layerInterface
         l_nextLayerInterface = 0
         l_size = jm_size_0(LayerManager__uget_list((this)))
@@ -157,12 +157,12 @@ FUNCTION LayerManager__m_insert_1__pO&& (this AS _INTEGER64, p_layerInterface AS
         END IF
         
             l_index = 0
-            jfirst_N71930 = -1
+            jfirst_N71936 = -1
             DO
-                IF (NOT jfirst_N71930) THEN
+                IF (NOT jfirst_N71936) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N71930 = 0
+                jfirst_N71936 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -293,7 +293,7 @@ FUNCTION LayerManager__m_paint_3__pOII&& (this AS _INTEGER64, p_g AS _INTEGER64,
     DIM l_y AS _INTEGER64
     DIM l_comp AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N73101 AS _INTEGER64
+    DIM jfirst_N73107 AS _INTEGER64
     l_g = p_g
     l_x = p_x
     l_y = p_y
@@ -301,9 +301,9 @@ FUNCTION LayerManager__m_paint_3__pOII&& (this AS _INTEGER64, p_g AS _INTEGER64,
             l_comp = 0
             
                 l_index = jm_size_0(LayerManager__uget_list((this)))
-                jfirst_N73101 = -1
+                jfirst_N73107 = -1
                 DO
-                    jfirst_N73101 = 0
+                    jfirst_N73107 = 0
                     IF (NOT (jr_predec(l_index) >= 0)) THEN
                         EXIT DO
                     END IF

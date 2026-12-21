@@ -400,7 +400,7 @@ FUNCTION BuildingRTSFormInput__m_attemptBuild_4__pOOOI&& (this AS _INTEGER64, p_
     DIM l_occupyList AS _INTEGER64
     DIM l_geographicMapCellType AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N93322 AS _INTEGER64
+    DIM jfirst_N93328 AS _INTEGER64
     DIM l_geographicMapCompositeInterface AS _INTEGER64
     DIM l_geographicMapInterface AS _INTEGER64
     DIM l_raceTrackGeographicMapCellTypeFactory AS _INTEGER64
@@ -429,12 +429,12 @@ FUNCTION BuildingRTSFormInput__m_attemptBuild_4__pOOOI&& (this AS _INTEGER64, p_
         l_geographicMapCellType = 0
         
             l_index = ji((jm_size_0((l_occupyList)) - 1))
-            jfirst_N93322 = -1
+            jfirst_N93328 = -1
             DO
-                IF (NOT jfirst_N93322) THEN
+                IF (NOT jfirst_N93328) THEN
                     l_index = ji((l_index - 1))
                 END IF
-                jfirst_N93322 = 0
+                jfirst_N93328 = 0
                 IF (NOT (l_index >= 0)) THEN
                     EXIT DO
                 END IF

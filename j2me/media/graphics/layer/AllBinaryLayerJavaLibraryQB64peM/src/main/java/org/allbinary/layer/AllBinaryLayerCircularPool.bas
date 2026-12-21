@@ -56,7 +56,7 @@ FUNCTION AllBinaryLayerCircularPool__m_initAllBinaryLayerCircularPool_2__pOI&& (
     DIM l_allbinaryLayerFactoryInterface AS _INTEGER64
     DIM l_total AS _INTEGER64
     DIM l_localIndex AS _INTEGER64
-    DIM jfirst_N66933 AS _INTEGER64
+    DIM jfirst_N66939 AS _INTEGER64
     l_allbinaryLayerFactoryInterface = p_allbinaryLayerFactoryInterface
     l_total = p_total
         jdis = AllBinaryLayerCircularPool__uset_circularIndexUtil((this), CircularIndexUtil__s_createInstance_1__hI((l_total)))
@@ -71,12 +71,12 @@ FUNCTION AllBinaryLayerCircularPool__m_initAllBinaryLayerCircularPool_2__pOI&& (
         END IF
         
             l_localIndex = 0
-            jfirst_N66933 = -1
+            jfirst_N66939 = -1
             DO
-                IF (NOT jfirst_N66933) THEN
+                IF (NOT jfirst_N66939) THEN
                     l_localIndex = ji((l_localIndex + 1))
                 END IF
-                jfirst_N66933 = 0
+                jfirst_N66939 = 0
                 IF (NOT (l_localIndex < l_total)) THEN
                     EXIT DO
                 END IF

@@ -1313,7 +1313,7 @@ END FUNCTION
 FUNCTION MyFrame__m_onFiles_1__pA&& (this AS _INTEGER64, p_files AS _INTEGER64)
     DIM l_files AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N92386 AS _INTEGER64
+    DIM jfirst_N92439 AS _INTEGER64
     DIM l_document AS _INTEGER64
     DIM l_workAreaJPanel AS _INTEGER64
     DIM l_e AS _INTEGER64
@@ -1325,12 +1325,12 @@ FUNCTION MyFrame__m_onFiles_1__pA&& (this AS _INTEGER64, p_files AS _INTEGER64)
             END IF
             
                 l_index = 0
-                jfirst_N92386 = -1
+                jfirst_N92439 = -1
                 DO
-                    IF (NOT jfirst_N92386) THEN
+                    IF (NOT jfirst_N92439) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N92386 = 0
+                    jfirst_N92439 = 0
                     IF (NOT (l_index < jr_alen((l_files)))) THEN
                         EXIT DO
                     END IF
@@ -1552,7 +1552,7 @@ END FUNCTION
 FUNCTION MyFrame__m_updateSelectedWorkArea_0&& (this AS _INTEGER64)
     DIM l_numberOfTabs AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N94729 AS _INTEGER64
+    DIM jfirst_N94782 AS _INTEGER64
     DIM l_workAreaJPanel AS _INTEGER64
         l_numberOfTabs = jm_getTabCount_0(MyFrame__uget_jTabbedPane((this)))
         IF (jexc <> 0) THEN
@@ -1561,12 +1561,12 @@ FUNCTION MyFrame__m_updateSelectedWorkArea_0&& (this AS _INTEGER64)
         END IF
         
             l_index = 0
-            jfirst_N94729 = -1
+            jfirst_N94782 = -1
             DO
-                IF (NOT jfirst_N94729) THEN
+                IF (NOT jfirst_N94782) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N94729 = 0
+                jfirst_N94782 = 0
                 IF (NOT (l_index < l_numberOfTabs)) THEN
                     EXIT DO
                 END IF

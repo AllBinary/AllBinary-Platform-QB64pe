@@ -230,6 +230,10 @@ FUNCTION AllBinaryLayer__m_paintThreed_1__pO&& (this AS _INTEGER64, p_graphics A
     AllBinaryLayer__m_paintThreed_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
+FUNCTION AllBinaryLayer__m_release_0&& (this AS _INTEGER64)
+    AllBinaryLayer__m_release_0 = 0
+    EXIT FUNCTION
+END FUNCTION
 FUNCTION AllBinaryLayer__m_getX2_0&& (this AS _INTEGER64)
         AllBinaryLayer__m_getX2_0 = ji((jm_getXP_0((this)) + jm_getWidth_0((this))))
         EXIT FUNCTION

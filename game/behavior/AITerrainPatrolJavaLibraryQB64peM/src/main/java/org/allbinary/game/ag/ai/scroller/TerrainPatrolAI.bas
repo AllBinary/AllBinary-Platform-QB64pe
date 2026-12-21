@@ -102,7 +102,7 @@ FUNCTION TerrainPatrolAI__m_changeDirectionIfCliffReached_0&& (this AS _INTEGER6
     DIM l_list AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N71651 AS _INTEGER64
+    DIM jfirst_N71657 AS _INTEGER64
     DIM l_terrainEvent AS _INTEGER64
     DIM l_basicTerrainInfo AS _INTEGER64
     DIM l_angle AS _INTEGER64
@@ -118,12 +118,12 @@ FUNCTION TerrainPatrolAI__m_changeDirectionIfCliffReached_0&& (this AS _INTEGER6
         END IF
         
             l_index = 0
-            jfirst_N71651 = -1
+            jfirst_N71657 = -1
             DO
-                IF (NOT jfirst_N71651) THEN
+                IF (NOT jfirst_N71657) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N71651 = 0
+                jfirst_N71657 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF

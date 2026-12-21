@@ -710,7 +710,7 @@ FUNCTION ImageCache__m_getIndex_1__pO&& (this AS _INTEGER64, p_key AS _INTEGER64
     DIM l_resourceStringArray AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N99486 AS _INTEGER64
+    DIM jfirst_N99492 AS _INTEGER64
     l_key = p_key
         l_gdResources = GDResources__s_getInstance_0
         IF (jexc <> 0) THEN
@@ -721,12 +721,12 @@ FUNCTION ImageCache__m_getIndex_1__pO&& (this AS _INTEGER64, p_key AS _INTEGER64
         l_size = jr_alen((l_resourceStringArray))
         
             l_index = 0
-            jfirst_N99486 = -1
+            jfirst_N99492 = -1
             DO
-                IF (NOT jfirst_N99486) THEN
+                IF (NOT jfirst_N99492) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N99486 = 0
+                jfirst_N99492 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -759,7 +759,7 @@ FUNCTION ImageCache__m_createImageFromInputStream_2__pOO&& (this AS _INTEGER64, 
     DIM l_resourceStringArray AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N99958 AS _INTEGER64
+    DIM jfirst_N99964 AS _INTEGER64
     DIM l_width AS _INTEGER64
     DIM l_height AS _INTEGER64
     DIM l_image AS _INTEGER64
@@ -774,12 +774,12 @@ FUNCTION ImageCache__m_createImageFromInputStream_2__pOO&& (this AS _INTEGER64, 
         l_size = jr_alen((l_resourceStringArray))
         
             l_index = 0
-            jfirst_N99958 = -1
+            jfirst_N99964 = -1
             DO
-                IF (NOT jfirst_N99958) THEN
+                IF (NOT jfirst_N99964) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N99958 = 0
+                jfirst_N99964 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -846,9 +846,9 @@ FUNCTION ImageCache__m_getAssociated_1__pO&& (this AS _INTEGER64, p_lazyImageRot
     DIM l_lazyImageRotationAnimation2 AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N100852 AS _INTEGER64
+    DIM jfirst_N100858 AS _INTEGER64
     DIM l_size2 AS _INTEGER64
-    DIM jfirst_N101110 AS _INTEGER64
+    DIM jfirst_N101116 AS _INTEGER64
     l_lazyImageRotationAnimation = p_lazyImageRotationAnimation
         l_list = BasicArrayListD__new_0
         IF (jexc <> 0) THEN
@@ -864,12 +864,12 @@ FUNCTION ImageCache__m_getAssociated_1__pO&& (this AS _INTEGER64, p_lazyImageRot
             END IF
             
                 l_index = 0
-                jfirst_N100852 = -1
+                jfirst_N100858 = -1
                 DO
-                    IF (NOT jfirst_N100852) THEN
+                    IF (NOT jfirst_N100858) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N100852 = 0
+                    jfirst_N100858 = 0
                     IF (NOT (l_index < l_size)) THEN
                         EXIT DO
                     END IF
@@ -895,12 +895,12 @@ FUNCTION ImageCache__m_getAssociated_1__pO&& (this AS _INTEGER64, p_lazyImageRot
             END IF
             
                 l_index = 0
-                jfirst_N101110 = -1
+                jfirst_N101116 = -1
                 DO
-                    IF (NOT jfirst_N101110) THEN
+                    IF (NOT jfirst_N101116) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N101110 = 0
+                    jfirst_N101116 = 0
                     IF (NOT (l_index < l_size2)) THEN
                         EXIT DO
                     END IF

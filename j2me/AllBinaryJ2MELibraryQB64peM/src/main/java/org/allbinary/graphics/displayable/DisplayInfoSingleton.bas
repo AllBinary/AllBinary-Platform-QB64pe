@@ -214,7 +214,7 @@ END FUNCTION
 FUNCTION DisplayInfoSingleton__init_0&& (this AS _INTEGER64)
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N78942 AS _INTEGER64
+    DIM jfirst_N78995 AS _INTEGER64
     jdis = Object__init_0((this))
     IF (jexc <> 0) THEN
         DisplayInfoSingleton__init_0 = 0
@@ -224,12 +224,12 @@ FUNCTION DisplayInfoSingleton__init_0&& (this AS _INTEGER64)
         l_size = jr_alen(DisplayInfoSingleton__uget_last((this)))
         
             l_index = 0
-            jfirst_N78942 = -1
+            jfirst_N78995 = -1
             DO
-                IF (NOT jfirst_N78942) THEN
+                IF (NOT jfirst_N78995) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N78942 = 0
+                jfirst_N78995 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF

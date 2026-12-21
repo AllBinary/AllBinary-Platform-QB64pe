@@ -80,7 +80,7 @@ FUNCTION FlockingAI__m_processAI_1__pO&& (this AS _INTEGER64, p_allBinaryLayerMa
     DIM l_allBinaryLayer AS _INTEGER64
     DIM l_ownerLayerInterface AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N80907 AS _INTEGER64
+    DIM jfirst_N80913 AS _INTEGER64
     DIM l_distance AS _INTEGER64
     l_allBinaryLayerManager = p_allBinaryLayerManager
         l_maxDistance = 0
@@ -104,12 +104,12 @@ FUNCTION FlockingAI__m_processAI_1__pO&& (this AS _INTEGER64, p_allBinaryLayerMa
         l_ownerLayerInterface = 0
         
             l_index = 0
-            jfirst_N80907 = -1
+            jfirst_N80913 = -1
             DO
-                IF (NOT jfirst_N80907) THEN
+                IF (NOT jfirst_N80913) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N80907 = 0
+                jfirst_N80913 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF

@@ -104,17 +104,17 @@ FUNCTION WaypointCellPositionHistory__m_addList_2__pOO&& (this AS _INTEGER64, p_
     DIM l_list AS _INTEGER64
     DIM l_layerInterface AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N68976 AS _INTEGER64
+    DIM jfirst_N68982 AS _INTEGER64
     l_list = p_list
     l_layerInterface = p_layerInterface
         
             l_index = ji((jm_size_0((l_list)) - 1))
-            jfirst_N68976 = -1
+            jfirst_N68982 = -1
             DO
-                IF (NOT jfirst_N68976) THEN
+                IF (NOT jfirst_N68982) THEN
                     l_index = ji((l_index - 1))
                 END IF
-                jfirst_N68976 = 0
+                jfirst_N68982 = 0
                 IF (NOT (l_index >= 0)) THEN
                     EXIT DO
                 END IF
@@ -207,16 +207,16 @@ END FUNCTION
 FUNCTION WaypointCellPositionHistory__m_anyCellPositionWithDrop_1__pO&& (this AS _INTEGER64, p_list AS _INTEGER64)
     DIM l_list AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N69787 AS _INTEGER64
+    DIM jfirst_N69793 AS _INTEGER64
     l_list = p_list
         
             l_index = ji((jm_size_0((l_list)) - 1))
-            jfirst_N69787 = -1
+            jfirst_N69793 = -1
             DO
-                IF (NOT jfirst_N69787) THEN
+                IF (NOT jfirst_N69793) THEN
                     l_index = ji((l_index - 1))
                 END IF
-                jfirst_N69787 = 0
+                jfirst_N69793 = 0
                 IF (NOT (l_index >= 0)) THEN
                     EXIT DO
                 END IF

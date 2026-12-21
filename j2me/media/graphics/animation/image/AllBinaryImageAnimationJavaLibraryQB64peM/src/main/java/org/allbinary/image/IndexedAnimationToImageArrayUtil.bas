@@ -58,7 +58,7 @@ FUNCTION IndexedAnimationToImageArrayUtil__s_getInstance_3__pIIO&& (p_width AS _
     DIM l_size AS _INTEGER64
     DIM l_imageArray AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N71261 AS _INTEGER64
+    DIM jfirst_N71267 AS _INTEGER64
     jdis = IndexedAnimationToImageArrayUtil__clinit
     l_width = p_width
     l_height = p_height
@@ -75,12 +75,12 @@ FUNCTION IndexedAnimationToImageArrayUtil__s_getInstance_3__pIIO&& (p_width AS _
         END IF
         
             l_index = 0
-            jfirst_N71261 = -1
+            jfirst_N71267 = -1
             DO
-                IF (NOT jfirst_N71261) THEN
+                IF (NOT jfirst_N71267) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N71261 = 0
+                jfirst_N71267 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF

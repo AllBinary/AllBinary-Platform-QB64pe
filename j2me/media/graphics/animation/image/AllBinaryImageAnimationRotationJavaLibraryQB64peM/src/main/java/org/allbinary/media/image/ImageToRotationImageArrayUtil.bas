@@ -80,7 +80,7 @@ FUNCTION ImageToRotationImageArrayUtil__m_generate_3__pOII&& (this AS _INTEGER64
     DIM l_totalFrames AS _INTEGER64
     DIM l_imageArray AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N70842 AS _INTEGER64
+    DIM jfirst_N70848 AS _INTEGER64
     l_image = p_image
     l_angleIncrement = p_angleIncrement
     l_totalAngle = p_totalAngle
@@ -102,12 +102,12 @@ FUNCTION ImageToRotationImageArrayUtil__m_generate_3__pOII&& (this AS _INTEGER64
         END IF
         
             l_index = 1
-            jfirst_N70842 = -1
+            jfirst_N70848 = -1
             DO
-                IF (NOT jfirst_N70842) THEN
+                IF (NOT jfirst_N70848) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N70842 = 0
+                jfirst_N70848 = 0
                 IF (NOT (l_index < l_totalFrames)) THEN
                     EXIT DO
                 END IF

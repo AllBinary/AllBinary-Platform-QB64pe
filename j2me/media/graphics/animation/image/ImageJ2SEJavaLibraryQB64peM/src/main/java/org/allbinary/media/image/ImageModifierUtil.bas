@@ -106,9 +106,9 @@ FUNCTION ImageModifierUtil__m_setColor_4__pOOIO&& (this AS _INTEGER64, p_unusedO
     DIM l_gx AS _INTEGER64
     DIM l_bx AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N72309 AS _INTEGER64
+    DIM jfirst_N72315 AS _INTEGER64
     DIM l_index2 AS _INTEGER64
-    DIM jfirst_N72317 AS _INTEGER64
+    DIM jfirst_N72323 AS _INTEGER64
     l_unusedOriginalImage = p_unusedOriginalImage
     l_image = p_image
     l_imageIndex = p_imageIndex
@@ -139,23 +139,23 @@ FUNCTION ImageModifierUtil__m_setColor_4__pOOIO&& (this AS _INTEGER64, p_unusedO
         l_bx = 0
         
             l_index = 0
-            jfirst_N72309 = -1
+            jfirst_N72315 = -1
             DO
-                IF (NOT jfirst_N72309) THEN
+                IF (NOT jfirst_N72315) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N72309 = 0
+                jfirst_N72315 = 0
                 IF (NOT (l_index < l_width)) THEN
                     EXIT DO
                 END IF
             
                 l_index2 = 0
-                jfirst_N72317 = -1
+                jfirst_N72323 = -1
                 DO
-                    IF (NOT jfirst_N72317) THEN
+                    IF (NOT jfirst_N72323) THEN
                         l_index2 = ji((l_index2 + 1))
                     END IF
-                    jfirst_N72317 = 0
+                    jfirst_N72323 = 0
                     IF (NOT (l_index2 < l_height)) THEN
                         EXIT DO
                     END IF
@@ -220,9 +220,9 @@ FUNCTION ImageModifierUtil__m_changeColor_4__pOOIO&& (this AS _INTEGER64, p_unus
     DIM l_gx AS _INTEGER64
     DIM l_bx AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N73603 AS _INTEGER64
+    DIM jfirst_N73609 AS _INTEGER64
     DIM l_index2 AS _INTEGER64
-    DIM jfirst_N73611 AS _INTEGER64
+    DIM jfirst_N73617 AS _INTEGER64
     l_unusedOriginalImage = p_unusedOriginalImage
     l_image = p_image
     l_imageIndex = p_imageIndex
@@ -254,23 +254,23 @@ FUNCTION ImageModifierUtil__m_changeColor_4__pOOIO&& (this AS _INTEGER64, p_unus
         l_bx = 0
         
             l_index = 0
-            jfirst_N73603 = -1
+            jfirst_N73609 = -1
             DO
-                IF (NOT jfirst_N73603) THEN
+                IF (NOT jfirst_N73609) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N73603 = 0
+                jfirst_N73609 = 0
                 IF (NOT (l_index < l_width)) THEN
                     EXIT DO
                 END IF
             
                 l_index2 = 0
-                jfirst_N73611 = -1
+                jfirst_N73617 = -1
                 DO
-                    IF (NOT jfirst_N73611) THEN
+                    IF (NOT jfirst_N73617) THEN
                         l_index2 = ji((l_index2 + 1))
                     END IF
-                    jfirst_N73611 = 0
+                    jfirst_N73617 = 0
                     IF (NOT (l_index2 < l_height)) THEN
                         EXIT DO
                     END IF
@@ -328,9 +328,9 @@ FUNCTION ImageModifierUtil__m_setAlpha_4__pOOII&& (this AS _INTEGER64, p_unusedO
     DIM l_height AS _INTEGER64
     DIM l_raster AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N74600 AS _INTEGER64
+    DIM jfirst_N74606 AS _INTEGER64
     DIM l_index2 AS _INTEGER64
-    DIM jfirst_N74608 AS _INTEGER64
+    DIM jfirst_N74614 AS _INTEGER64
     l_unusedOriginalImage = p_unusedOriginalImage
     l_image = p_image
     l_imageIndex = p_imageIndex
@@ -358,23 +358,23 @@ FUNCTION ImageModifierUtil__m_setAlpha_4__pOOII&& (this AS _INTEGER64, p_unusedO
         END IF
         
             l_index = 0
-            jfirst_N74600 = -1
+            jfirst_N74606 = -1
             DO
-                IF (NOT jfirst_N74600) THEN
+                IF (NOT jfirst_N74606) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N74600 = 0
+                jfirst_N74606 = 0
                 IF (NOT (l_index < l_width)) THEN
                     EXIT DO
                 END IF
             
                 l_index2 = 0
-                jfirst_N74608 = -1
+                jfirst_N74614 = -1
                 DO
-                    IF (NOT jfirst_N74608) THEN
+                    IF (NOT jfirst_N74614) THEN
                         l_index2 = ji((l_index2 + 1))
                     END IF
-                    jfirst_N74608 = 0
+                    jfirst_N74614 = 0
                     IF (NOT (l_index2 < l_height)) THEN
                         EXIT DO
                     END IF
@@ -408,7 +408,7 @@ FUNCTION ImageModifierUtil__m_getImageArray_1__pA&& (this AS _INTEGER64, p_origi
     DIM l_size AS _INTEGER64
     DIM l_originalImage AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N75183 AS _INTEGER64
+    DIM jfirst_N75189 AS _INTEGER64
     DIM l_image AS _INTEGER64
     DIM l_e AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
@@ -422,12 +422,12 @@ FUNCTION ImageModifierUtil__m_getImageArray_1__pA&& (this AS _INTEGER64, p_origi
             l_originalImage = 0
             
                 l_index = 0
-                jfirst_N75183 = -1
+                jfirst_N75189 = -1
                 DO
-                    IF (NOT jfirst_N75183) THEN
+                    IF (NOT jfirst_N75189) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N75183 = 0
+                    jfirst_N75189 = 0
                     IF (NOT (l_index < l_size)) THEN
                         EXIT DO
                     END IF

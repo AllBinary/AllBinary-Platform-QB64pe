@@ -84,7 +84,7 @@ FUNCTION FeaturedResourceRelativeRelationshipFactory__m_getRelativeRelationshipL
     DIM l_featureReleaseList AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N69859 AS _INTEGER64
+    DIM jfirst_N69865 AS _INTEGER64
     DIM l_featureInterface AS _INTEGER64
     DIM l_list AS _INTEGER64
     l_resource = p_resource
@@ -101,12 +101,12 @@ FUNCTION FeaturedResourceRelativeRelationshipFactory__m_getRelativeRelationshipL
         END IF
         
             l_index = 0
-            jfirst_N69859 = -1
+            jfirst_N69865 = -1
             DO
-                IF (NOT jfirst_N69859) THEN
+                IF (NOT jfirst_N69865) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N69859 = 0
+                jfirst_N69865 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -144,7 +144,7 @@ FUNCTION FeaturedResourceRelativeRelationshipFactory__m_duplicate_2__pOO&& (this
     DIM l_newList AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N70451 AS _INTEGER64
+    DIM jfirst_N70457 AS _INTEGER64
     DIM l_relativeRelationship AS _INTEGER64
     l_list = p_list
     l_layer = p_layer
@@ -165,12 +165,12 @@ FUNCTION FeaturedResourceRelativeRelationshipFactory__m_duplicate_2__pOO&& (this
         END IF
         
             l_index = 0
-            jfirst_N70451 = -1
+            jfirst_N70457 = -1
             DO
-                IF (NOT jfirst_N70451) THEN
+                IF (NOT jfirst_N70457) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N70451 = 0
+                jfirst_N70457 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF

@@ -173,7 +173,7 @@ FUNCTION TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO&& (this AS _INTEGER64, p_g
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N84697 AS _INTEGER64
+    DIM jfirst_N84703 AS _INTEGER64
     DIM l_image AS _INTEGER64
     l_gl = p_gl
     l_filename = p_filename
@@ -237,12 +237,12 @@ FUNCTION TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO&& (this AS _INTEGER64, p_g
             l_y = 0
             
                 l_index = 0
-                jfirst_N84697 = -1
+                jfirst_N84703 = -1
                 DO
-                    IF (NOT jfirst_N84697) THEN
+                    IF (NOT jfirst_N84703) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N84697 = 0
+                    jfirst_N84703 = 0
                     IF (NOT (l_index < TrueTypeFontUtil__uget_size((this)))) THEN
                         EXIT DO
                     END IF
@@ -331,7 +331,7 @@ FUNCTION TrueTypeFontUtil__m_getFontWidths_2__pSI&& (this AS _INTEGER64, p_filen
     DIM l_paint AS _INTEGER64
     DIM l_bounds AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N86325 AS _INTEGER64
+    DIM jfirst_N86331 AS _INTEGER64
     l_filename = p_filename
     l_fontSize = p_fontSize
         l_typeface = Typeface__sget_DEFAULT
@@ -362,12 +362,12 @@ FUNCTION TrueTypeFontUtil__m_getFontWidths_2__pSI&& (this AS _INTEGER64, p_filen
         END IF
         
             l_index = 0
-            jfirst_N86325 = -1
+            jfirst_N86331 = -1
             DO
-                IF (NOT jfirst_N86325) THEN
+                IF (NOT jfirst_N86331) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N86325 = 0
+                jfirst_N86331 = 0
                 IF (NOT (l_index < TrueTypeFontUtil__uget_size((this)))) THEN
                     EXIT DO
                 END IF

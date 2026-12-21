@@ -144,7 +144,7 @@ FUNCTION ImageUtil__m_createBufferedImage_3__pAIZ&& (this AS _INTEGER64, p_buffe
     DIM l_bufferedImage AS _INTEGER64
     DIM l_imageData AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N91247 AS _INTEGER64
+    DIM jfirst_N91373 AS _INTEGER64
     DIM l_newWidth AS _INTEGER64
     DIM l_newHeight AS _INTEGER64
     l_bufferedImageArray = p_bufferedImageArray
@@ -160,12 +160,12 @@ FUNCTION ImageUtil__m_createBufferedImage_3__pAIZ&& (this AS _INTEGER64, p_buffe
         l_imageData = 0
         
             l_index = 0
-            jfirst_N91247 = -1
+            jfirst_N91373 = -1
             DO
-                IF (NOT jfirst_N91247) THEN
+                IF (NOT jfirst_N91373) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N91247 = 0
+                jfirst_N91373 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -202,7 +202,7 @@ FUNCTION ImageUtil__m_createBufferedImage2_3__pADZ&& (this AS _INTEGER64, p_buff
     DIM l_bufferedImage AS _INTEGER64
     DIM l_imageData AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N91922 AS _INTEGER64
+    DIM jfirst_N92048 AS _INTEGER64
     DIM l_newWidth AS _INTEGER64
     DIM l_newHeight AS _INTEGER64
     l_bufferedImageArray = p_bufferedImageArray
@@ -218,12 +218,12 @@ FUNCTION ImageUtil__m_createBufferedImage2_3__pADZ&& (this AS _INTEGER64, p_buff
         l_imageData = 0
         
             l_index = 0
-            jfirst_N91922 = -1
+            jfirst_N92048 = -1
             DO
-                IF (NOT jfirst_N91922) THEN
+                IF (NOT jfirst_N92048) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N91922 = 0
+                jfirst_N92048 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -259,7 +259,7 @@ FUNCTION ImageUtil__m_createBufferedImage3_4__pAIIZ&& (this AS _INTEGER64, p_buf
     DIM l_size AS _INTEGER64
     DIM l_scaledBufferedImageArray AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N92525 AS _INTEGER64
+    DIM jfirst_N92651 AS _INTEGER64
     l_bufferedImageArray = p_bufferedImageArray
     l_width = p_width
     l_height = p_height
@@ -272,12 +272,12 @@ FUNCTION ImageUtil__m_createBufferedImage3_4__pAIIZ&& (this AS _INTEGER64, p_buf
         END IF
         
             l_index = 0
-            jfirst_N92525 = -1
+            jfirst_N92651 = -1
             DO
-                IF (NOT jfirst_N92525) THEN
+                IF (NOT jfirst_N92651) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N92525 = 0
+                jfirst_N92651 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF

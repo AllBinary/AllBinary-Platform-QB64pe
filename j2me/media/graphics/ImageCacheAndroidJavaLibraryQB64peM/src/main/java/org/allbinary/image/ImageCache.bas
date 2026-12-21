@@ -93,7 +93,7 @@ FUNCTION ImageCache__m_getIndex_1__pO&& (this AS _INTEGER64, p_key AS _INTEGER64
     DIM l_resourceStringArray AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N75549 AS _INTEGER64
+    DIM jfirst_N75555 AS _INTEGER64
     l_key = p_key
         l_gdResources = GDResources__s_getInstance_0
         IF (jexc <> 0) THEN
@@ -104,12 +104,12 @@ FUNCTION ImageCache__m_getIndex_1__pO&& (this AS _INTEGER64, p_key AS _INTEGER64
         l_size = jr_alen((l_resourceStringArray))
         
             l_index = 0
-            jfirst_N75549 = -1
+            jfirst_N75555 = -1
             DO
-                IF (NOT jfirst_N75549) THEN
+                IF (NOT jfirst_N75555) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N75549 = 0
+                jfirst_N75555 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF

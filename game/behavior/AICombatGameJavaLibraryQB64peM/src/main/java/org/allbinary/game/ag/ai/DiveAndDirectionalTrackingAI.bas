@@ -585,6 +585,11 @@ FUNCTION DiveAndDirectionalTrackingAI__m_onDestroyed_1__pO&& (this AS _INTEGER64
                 DiveAndDirectionalTrackingAI__m_onDestroyed_1__pO = 0
                 EXIT FUNCTION
             END IF
+            jdis = jm_clear_0(DiveAndDirectionalTrackingAI__uget_list((this)))
+            IF (jexc <> 0) THEN
+                DiveAndDirectionalTrackingAI__m_onDestroyed_1__pO = 0
+                EXIT FUNCTION
+            END IF
         END IF
     DiveAndDirectionalTrackingAI__m_onDestroyed_1__pO = 0
     EXIT FUNCTION

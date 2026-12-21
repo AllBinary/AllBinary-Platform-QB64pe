@@ -197,7 +197,7 @@ FUNCTION ImageJ2SERotationUtil__m_getRotatedImages_3__pOII&& (this AS _INTEGER64
     DIM l_arc AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N72932 AS _INTEGER64
+    DIM jfirst_N72938 AS _INTEGER64
     DIM l_radians AS _INTEGER64
     l_bufferedImage = p_bufferedImage
     l_numberOfFrames = p_numberOfFrames
@@ -211,12 +211,12 @@ FUNCTION ImageJ2SERotationUtil__m_getRotatedImages_3__pOII&& (this AS _INTEGER64
         l_size = jr_alen((l_bufferedImageArray))
         
             l_index = 0
-            jfirst_N72932 = -1
+            jfirst_N72938 = -1
             DO
-                IF (NOT jfirst_N72932) THEN
+                IF (NOT jfirst_N72938) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N72932 = 0
+                jfirst_N72938 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -247,7 +247,7 @@ FUNCTION ImageJ2SERotationUtil__m_createSpriteImage_1__pA&& (this AS _INTEGER64,
     DIM l_rowIndex AS _INTEGER64
     DIM l_nextBufferedImage AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N73819 AS _INTEGER64
+    DIM jfirst_N73825 AS _INTEGER64
     l_bufferedImageArray = p_bufferedImageArray
         l_columns = 9
         l_rows = 0
@@ -279,12 +279,12 @@ FUNCTION ImageJ2SERotationUtil__m_createSpriteImage_1__pA&& (this AS _INTEGER64,
         l_nextBufferedImage = 0
         
             l_index = 0
-            jfirst_N73819 = -1
+            jfirst_N73825 = -1
             DO
-                IF (NOT jfirst_N73819) THEN
+                IF (NOT jfirst_N73825) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N73819 = 0
+                jfirst_N73825 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF

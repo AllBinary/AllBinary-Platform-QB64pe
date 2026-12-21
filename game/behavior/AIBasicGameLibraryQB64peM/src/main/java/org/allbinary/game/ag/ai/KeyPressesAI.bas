@@ -43,7 +43,7 @@ FUNCTION KeyPressesAI__init_3&& (this AS _INTEGER64, p_hashtable AS _INTEGER64, 
     DIM l_objectArray AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N71192 AS _INTEGER64
+    DIM jfirst_N71198 AS _INTEGER64
     l_hashtable = p_hashtable
     l_ownerLayerInterface = p_ownerLayerInterface
     l_gameInput = p_gameInput
@@ -66,12 +66,12 @@ FUNCTION KeyPressesAI__init_3&& (this AS _INTEGER64, p_hashtable AS _INTEGER64, 
         l_size = jr_alen((l_objectArray))
         
             l_index = 0
-            jfirst_N71192 = -1
+            jfirst_N71198 = -1
             DO
-                IF (NOT jfirst_N71192) THEN
+                IF (NOT jfirst_N71198) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N71192 = 0
+                jfirst_N71198 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -102,17 +102,17 @@ END FUNCTION
 FUNCTION KeyPressesAI__m_processAI_1__pO&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
     DIM l_allBinaryLayerManager AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N71475 AS _INTEGER64
+    DIM jfirst_N71481 AS _INTEGER64
     l_allBinaryLayerManager = p_allBinaryLayerManager
         IF (KeyPressesAI__uget_on((this)) <> 0) THEN
             
                 l_index = 0
-                jfirst_N71475 = -1
+                jfirst_N71481 = -1
                 DO
-                    IF (NOT jfirst_N71475) THEN
+                    IF (NOT jfirst_N71481) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N71475 = 0
+                    jfirst_N71481 = 0
                     IF (NOT (l_index < jr_alen(KeyPressesAI__uget_keys((this))))) THEN
                         EXIT DO
                     END IF

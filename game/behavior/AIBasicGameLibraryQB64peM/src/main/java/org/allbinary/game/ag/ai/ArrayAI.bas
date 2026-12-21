@@ -64,17 +64,17 @@ FUNCTION ArrayAI__m_processAI_1__pO&& (this AS _INTEGER64, p_allBinaryLayerManag
     DIM l_allBinaryLayerManager AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N70209 AS _INTEGER64
+    DIM jfirst_N70215 AS _INTEGER64
     l_allBinaryLayerManager = p_allBinaryLayerManager
         l_size = jr_alen(ArrayAI__uget_artificialIntelligenceInterfaceArray((this)))
         
             l_index = 0
-            jfirst_N70209 = -1
+            jfirst_N70215 = -1
             DO
-                IF (NOT jfirst_N70209) THEN
+                IF (NOT jfirst_N70215) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N70209 = 0
+                jfirst_N70215 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF

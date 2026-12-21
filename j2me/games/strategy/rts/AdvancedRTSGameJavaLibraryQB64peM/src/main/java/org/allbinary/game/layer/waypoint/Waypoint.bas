@@ -127,23 +127,23 @@ FUNCTION Waypoint__m_setAllBinaryGameLayerManager_1__pO&& (this AS _INTEGER64, p
 END FUNCTION
 FUNCTION Waypoint__m_releaseCachedPaths_0&& (this AS _INTEGER64)
     DIM l_columnIndex AS _INTEGER64
-    DIM jfirst_N80677 AS _INTEGER64
+    DIM jfirst_N80683 AS _INTEGER64
     DIM l_rowIndex AS _INTEGER64
-    DIM jfirst_N80685 AS _INTEGER64
+    DIM jfirst_N80691 AS _INTEGER64
     DIM l_pathsList AS _INTEGER64
         
             l_columnIndex = jr_alen(Waypoint__uget_paths((this)))
-            jfirst_N80677 = -1
+            jfirst_N80683 = -1
             DO
-                jfirst_N80677 = 0
+                jfirst_N80683 = 0
                 IF (NOT (jr_predec(l_columnIndex) >= 0)) THEN
                     EXIT DO
                 END IF
             
                 l_rowIndex = jr_alen(Waypoint__uget_paths((this)))
-                jfirst_N80685 = -1
+                jfirst_N80691 = -1
                 DO
-                    jfirst_N80685 = 0
+                    jfirst_N80691 = 0
                     IF (NOT (jr_predec(l_rowIndex) >= 0)) THEN
                         EXIT DO
                     END IF
@@ -207,7 +207,7 @@ FUNCTION Waypoint__m_getEndGeographicMapCellPosition_1__pO&& (this AS _INTEGER64
     DIM l_startGeographicMapCellPosition AS _INTEGER64
     DIM l_endGeographicMapCellPosition AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N81555 AS _INTEGER64
+    DIM jfirst_N81561 AS _INTEGER64
     l_startGeographicMapCellPosition = p_startGeographicMapCellPosition
         l_endGeographicMapCellPosition = jm_getRandom_1__hO(Waypoint__uget_basicArrayListUtil((this)), Waypoint__uget_endList((this)))
         IF (jexc <> 0) THEN
@@ -217,12 +217,12 @@ FUNCTION Waypoint__m_getEndGeographicMapCellPosition_1__pO&& (this AS _INTEGER64
         IF (l_startGeographicMapCellPosition = l_endGeographicMapCellPosition) THEN
             
                 l_index = ji((jm_size_0(Waypoint__uget_endList((this))) - 1))
-                jfirst_N81555 = -1
+                jfirst_N81561 = -1
                 DO
-                    IF (NOT jfirst_N81555) THEN
+                    IF (NOT jfirst_N81561) THEN
                         l_index = ji((l_index - 1))
                     END IF
-                    jfirst_N81555 = 0
+                    jfirst_N81561 = 0
                     IF (NOT (l_index >= 0)) THEN
                         EXIT DO
                     END IF
@@ -364,22 +364,22 @@ FUNCTION Waypoint__m_onBuildingEvent_1__pO&& (this AS _INTEGER64, p_event AS _IN
 END FUNCTION
 FUNCTION Waypoint__m_clearPaths_0&& (this AS _INTEGER64)
     DIM l_columnIndex AS _INTEGER64
-    DIM jfirst_N83176 AS _INTEGER64
+    DIM jfirst_N83182 AS _INTEGER64
     DIM l_rowIndex AS _INTEGER64
-    DIM jfirst_N83184 AS _INTEGER64
+    DIM jfirst_N83190 AS _INTEGER64
         
             l_columnIndex = jr_alen(Waypoint__uget_paths((this)))
-            jfirst_N83176 = -1
+            jfirst_N83182 = -1
             DO
-                jfirst_N83176 = 0
+                jfirst_N83182 = 0
                 IF (NOT (jr_predec(l_columnIndex) >= 0)) THEN
                     EXIT DO
                 END IF
             
                 l_rowIndex = jr_alen(Waypoint__uget_paths((this)))
-                jfirst_N83184 = -1
+                jfirst_N83190 = -1
                 DO
-                    jfirst_N83184 = 0
+                    jfirst_N83190 = 0
                     IF (NOT (jr_predec(l_rowIndex) >= 0)) THEN
                         EXIT DO
                     END IF

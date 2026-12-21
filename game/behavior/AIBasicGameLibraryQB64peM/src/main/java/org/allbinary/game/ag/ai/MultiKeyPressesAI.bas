@@ -85,9 +85,9 @@ FUNCTION MultiKeyPressesAI__m_update_0&& (this AS _INTEGER64)
     DIM l_keys AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N71843 AS _INTEGER64
+    DIM jfirst_N71849 AS _INTEGER64
     DIM l_key AS _INTEGER64
-    DIM jfirst_N71622 AS _INTEGER64
+    DIM jfirst_N71628 AS _INTEGER64
         l_gameInput = jm_getGameInput_0((this))
         IF (jexc <> 0) THEN
             MultiKeyPressesAI__m_update_0 = 0
@@ -98,12 +98,12 @@ FUNCTION MultiKeyPressesAI__m_update_0&& (this AS _INTEGER64)
         IF (jm_isOn_0((this)) <> 0) THEN
             
                 l_index = 0
-                jfirst_N71843 = -1
+                jfirst_N71849 = -1
                 DO
-                    IF (NOT jfirst_N71843) THEN
+                    IF (NOT jfirst_N71849) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N71843 = 0
+                    jfirst_N71849 = 0
                     IF (NOT (l_index < l_size)) THEN
                         EXIT DO
                     END IF
@@ -125,12 +125,12 @@ FUNCTION MultiKeyPressesAI__m_update_0&& (this AS _INTEGER64)
         ELSE
             
                 l_index = 0
-                jfirst_N71622 = -1
+                jfirst_N71628 = -1
                 DO
-                    IF (NOT jfirst_N71622) THEN
+                    IF (NOT jfirst_N71628) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N71622 = 0
+                    jfirst_N71628 = 0
                     IF (NOT (l_index < l_size)) THEN
                         EXIT DO
                     END IF

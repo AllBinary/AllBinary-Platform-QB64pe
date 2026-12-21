@@ -721,7 +721,7 @@ FUNCTION UnitWaypointBehavior2__m_visitIfAtMidPoint_1__pO&& (this AS _INTEGER64,
 END FUNCTION
 FUNCTION UnitWaypointBehavior2__m_processTargetList_0&& (this AS _INTEGER64)
     DIM l_index AS _INTEGER64
-    DIM jfirst_N88529 AS _INTEGER64
+    DIM jfirst_N88535 AS _INTEGER64
     DIM l_layerInterface AS _INTEGER64
         jdis = UnitWaypointBehavior2__uset_targetWithoutCachedPathLayerInterface((this), CollidableDestroyableDamageableLayer__s_getNullInstance_0)
         IF (jexc <> 0) THEN
@@ -730,12 +730,12 @@ FUNCTION UnitWaypointBehavior2__m_processTargetList_0&& (this AS _INTEGER64)
         END IF
         
             l_index = ji((jm_size_0(jm_getPossibleTargetList_0((this))) - 1))
-            jfirst_N88529 = -1
+            jfirst_N88535 = -1
             DO
-                IF (NOT jfirst_N88529) THEN
+                IF (NOT jfirst_N88535) THEN
                     l_index = ji((l_index - 1))
                 END IF
-                jfirst_N88529 = 0
+                jfirst_N88535 = 0
                 IF (NOT (l_index >= 0)) THEN
                     EXIT DO
                 END IF
@@ -1058,7 +1058,7 @@ END FUNCTION
 FUNCTION UnitWaypointBehavior2__m_isWaypointListEmptyOrOnlyTargets_0&& (this AS _INTEGER64)
     DIM l_list AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N91949 AS _INTEGER64
+    DIM jfirst_N91955 AS _INTEGER64
     DIM l_layerInterface AS _INTEGER64
         l_list = UnitWaypointBehavior2__uget_targetList((this))
         IF (jm_size_0((l_list)) = 0) THEN
@@ -1067,12 +1067,12 @@ FUNCTION UnitWaypointBehavior2__m_isWaypointListEmptyOrOnlyTargets_0&& (this AS 
         END IF
         
             l_index = ji((jm_size_0((l_list)) - 1))
-            jfirst_N91949 = -1
+            jfirst_N91955 = -1
             DO
-                IF (NOT jfirst_N91949) THEN
+                IF (NOT jfirst_N91955) THEN
                     l_index = ji((l_index - 1))
                 END IF
-                jfirst_N91949 = 0
+                jfirst_N91955 = 0
                 IF (NOT (l_index >= 0)) THEN
                     EXIT DO
                 END IF

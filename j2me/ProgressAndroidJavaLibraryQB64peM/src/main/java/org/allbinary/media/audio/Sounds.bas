@@ -80,7 +80,7 @@ FUNCTION Sounds__m_init_0&& (this AS _INTEGER64)
     DIM l_indexString AS _INTEGER64
     DIM l_stringBuffer AS _INTEGER64
     DIM l_i AS _INTEGER64
-    DIM jfirst_N82586 AS _INTEGER64
+    DIM jfirst_N82597 AS _INTEGER64
     DIM l_soundInterfaceCanBeNull AS _INTEGER64
         jdis = jm_putF_3__hSOS(Sounds__uget_logUtil((this)), jgetf_START(Sounds__uget_commonStrings((this))), (this), jgetf_INIT(Sounds__uget_commonStrings((this))))
         IF (jexc <> 0) THEN
@@ -121,12 +121,12 @@ FUNCTION Sounds__m_init_0&& (this AS _INTEGER64)
         END IF
         
             l_i = 0
-            jfirst_N82586 = -1
+            jfirst_N82597 = -1
             DO
-                IF (NOT jfirst_N82586) THEN
+                IF (NOT jfirst_N82597) THEN
                     l_i = ji((l_i + 1))
                 END IF
-                jfirst_N82586 = 0
+                jfirst_N82597 = 0
                 IF (NOT (l_i < jr_alen((l_soundInterfaceArray)))) THEN
                     EXIT DO
                 END IF
@@ -199,7 +199,7 @@ FUNCTION Sounds__m_stopAll_0&& (this AS _INTEGER64)
     DIM l_progressCanvas AS _INTEGER64
     DIM l_player AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N83536 AS _INTEGER64
+    DIM jfirst_N83547 AS _INTEGER64
         jdis = jm_putF_3__hSOS(Sounds__uget_logUtil((this)), jgetf_START(Sounds__uget_commonStrings((this))), (this), jgetf_STOP_ALL(Sounds__uget_soundStrings((this))))
         IF (jexc <> 0) THEN
             Sounds__m_stopAll_0 = 0
@@ -218,12 +218,12 @@ FUNCTION Sounds__m_stopAll_0&& (this AS _INTEGER64)
         l_player = 0
         
             l_index = 0
-            jfirst_N83536 = -1
+            jfirst_N83547 = -1
             DO
-                IF (NOT jfirst_N83536) THEN
+                IF (NOT jfirst_N83547) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N83536 = 0
+                jfirst_N83547 = 0
                 IF (NOT (l_index < jr_alen((l_soundInterfaceArray)))) THEN
                     EXIT DO
                 END IF
@@ -256,7 +256,7 @@ FUNCTION Sounds__m_closeAll_0&& (this AS _INTEGER64)
     DIM l_progressCanvas AS _INTEGER64
     DIM l_player AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N84041 AS _INTEGER64
+    DIM jfirst_N84052 AS _INTEGER64
         jdis = jm_putF_3__hSOS(Sounds__uget_logUtil((this)), jgetf_START(Sounds__uget_commonStrings((this))), (this), jgetf_CLOSE_ALL(Sounds__uget_soundStrings((this))))
         IF (jexc <> 0) THEN
             Sounds__m_closeAll_0 = 0
@@ -275,12 +275,12 @@ FUNCTION Sounds__m_closeAll_0&& (this AS _INTEGER64)
         l_player = 0
         
             l_index = 0
-            jfirst_N84041 = -1
+            jfirst_N84052 = -1
             DO
-                IF (NOT jfirst_N84041) THEN
+                IF (NOT jfirst_N84052) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N84041 = 0
+                jfirst_N84052 = 0
                 IF (NOT (l_index < jr_alen((l_soundInterfaceArray)))) THEN
                     EXIT DO
                 END IF
