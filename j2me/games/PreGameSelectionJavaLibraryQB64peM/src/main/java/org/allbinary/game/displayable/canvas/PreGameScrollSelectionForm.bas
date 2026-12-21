@@ -62,15 +62,15 @@ FUNCTION PreGameScrollSelectionForm__new_5&& (p_title AS _INTEGER64, p_items AS 
     PreGameScrollSelectionForm__new_5 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PreGameScrollSelectionForm__m_init_1__pO&& (this AS _INTEGER64, p_rectangle AS _INTEGER64)
+FUNCTION PreGameScrollSelectionForm__m_init_1__pO__xRectangle&& (this AS _INTEGER64, p_rectangle AS _INTEGER64)
     DIM l_rectangle AS _INTEGER64
     l_rectangle = p_rectangle
         jdis = ScrollCurrentSelectionForm__m_init_2__hOU((this), (l_rectangle), jgetf_TEMP_HORIZONTAL_FORM(FormTypeFactory__s_getInstance_0))
         IF (jexc <> 0) THEN
-            PreGameScrollSelectionForm__m_init_1__pO = 0
+            PreGameScrollSelectionForm__m_init_1__pO__xRectangle = 0
             EXIT FUNCTION
         END IF
-    PreGameScrollSelectionForm__m_init_1__pO = 0
+    PreGameScrollSelectionForm__m_init_1__pO__xRectangle = 0
     EXIT FUNCTION
 END FUNCTION
 

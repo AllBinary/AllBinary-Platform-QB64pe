@@ -146,7 +146,7 @@ FUNCTION ScrollSelectionForm__s_createForm_6__pSAOIOO&& (p_title AS _INTEGER64, 
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_putF_3__hSOS((l_logUtil), jgetf_EXCEPTION((l_commonStrings)), (l_logUtil), jgetf_EXCEPTION((l_commonStrings)))
+                jdis = jm_putF_3__hSOS__xString_LogUtil_String((l_logUtil), jgetf_EXCEPTION((l_commonStrings)), (l_logUtil), jgetf_EXCEPTION((l_commonStrings)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -256,67 +256,67 @@ FUNCTION ScrollSelectionForm__new_7&& (p_title AS _INTEGER64, p_items AS _INTEGE
     ScrollSelectionForm__new_7 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ScrollSelectionForm__m_init_2__pOO&& (this AS _INTEGER64, p_rectangle AS _INTEGER64, p_formType AS _INTEGER64)
+FUNCTION ScrollSelectionForm__m_init_2__pOO__xRectangle_FormType&& (this AS _INTEGER64, p_rectangle AS _INTEGER64, p_formType AS _INTEGER64)
     DIM l_rectangle AS _INTEGER64
     DIM l_formType AS _INTEGER64
     DIM l_formTypeFactory AS _INTEGER64
     l_rectangle = p_rectangle
     l_formType = p_formType
-        jdis = PaintableForm__m_init_2__hOO((this), (l_rectangle), (l_formType))
+        jdis = PaintableForm__m_init_2__hOO__xRectangle_FormType((this), (l_rectangle), (l_formType))
         IF (jexc <> 0) THEN
-            ScrollSelectionForm__m_init_2__pOO = 0
+            ScrollSelectionForm__m_init_2__pOO__xRectangle_FormType = 0
             EXIT FUNCTION
         END IF
         l_formTypeFactory = FormTypeFactory__s_getInstance_0
         IF (jexc <> 0) THEN
-            ScrollSelectionForm__m_init_2__pOO = 0
+            ScrollSelectionForm__m_init_2__pOO__xRectangle_FormType = 0
             EXIT FUNCTION
         END IF
         IF (l_formType = jgetf_HORIZONTAL_FORM((l_formTypeFactory))) THEN
             jdis = ScrollSelectionForm__uset_scrollSelectionFormFormTypeItemIndexPaintable((this), ScrollSelectionFormHorizontalPaintable__new_1((this)))
             IF (jexc <> 0) THEN
-                ScrollSelectionForm__m_init_2__pOO = 0
+                ScrollSelectionForm__m_init_2__pOO__xRectangle_FormType = 0
                 EXIT FUNCTION
             END IF
             jdis = ScrollSelectionForm__uset_formTypeItemIndexDx((this), ScrollSelectionFormHorizontalDx__new_1((this)))
             IF (jexc <> 0) THEN
-                ScrollSelectionForm__m_init_2__pOO = 0
+                ScrollSelectionForm__m_init_2__pOO__xRectangle_FormType = 0
                 EXIT FUNCTION
             END IF
         ELSEIF (l_formType = jgetf_VERTICAL_CENTER_FORM((l_formTypeFactory))) THEN
             jdis = ScrollSelectionForm__uset_scrollSelectionFormFormTypeItemIndexPaintable((this), ScrollSelectionFormVerticalPaintable__new_1((this)))
             IF (jexc <> 0) THEN
-                ScrollSelectionForm__m_init_2__pOO = 0
+                ScrollSelectionForm__m_init_2__pOO__xRectangle_FormType = 0
                 EXIT FUNCTION
             END IF
             jdis = ScrollSelectionForm__uset_formTypeItemIndexDx((this), ScrollSelectionFormVericalDx__new_1((this)))
             IF (jexc <> 0) THEN
-                ScrollSelectionForm__m_init_2__pOO = 0
+                ScrollSelectionForm__m_init_2__pOO__xRectangle_FormType = 0
                 EXIT FUNCTION
             END IF
         ELSEIF (l_formType = jgetf_TEMP_HORIZONTAL_FORM((l_formTypeFactory))) THEN
             jdis = ScrollSelectionForm__uset_scrollSelectionFormFormTypeItemIndexPaintable((this), ScrollSelectionFormTempHorizontalPaintable__new_1((this)))
             IF (jexc <> 0) THEN
-                ScrollSelectionForm__m_init_2__pOO = 0
+                ScrollSelectionForm__m_init_2__pOO__xRectangle_FormType = 0
                 EXIT FUNCTION
             END IF
             jdis = ScrollSelectionForm__uset_formTypeItemIndexDx((this), ScrollSelectionFormTempHorizontalDx__new_1((this)))
             IF (jexc <> 0) THEN
-                ScrollSelectionForm__m_init_2__pOO = 0
+                ScrollSelectionForm__m_init_2__pOO__xRectangle_FormType = 0
                 EXIT FUNCTION
             END IF
         ELSEIF (l_formType = jgetf_NULL_FORM_TYPE((l_formTypeFactory))) THEN
         ELSE
             jdis = jthrow(Exception__new_1(jgetf_UNK((l_formTypeFactory))))
             IF (jexc <> 0) THEN
-                ScrollSelectionForm__m_init_2__pOO = 0
+                ScrollSelectionForm__m_init_2__pOO__xRectangle_FormType = 0
                 EXIT FUNCTION
             END IF
         END IF
-    ScrollSelectionForm__m_init_2__pOO = 0
+    ScrollSelectionForm__m_init_2__pOO__xRectangle_FormType = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ScrollSelectionForm__m_paintItemHorizontal_5__pOIOII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_index AS _INTEGER64, p_item AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION ScrollSelectionForm__m_paintItemHorizontal_5__pOIOII__xGraphics_int_ABCustomItem_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_index AS _INTEGER64, p_item AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_index AS _INTEGER64
     DIM l_item AS _INTEGER64
@@ -330,15 +330,15 @@ FUNCTION ScrollSelectionForm__m_paintItemHorizontal_5__pOIOII&& (this AS _INTEGE
     l_y = p_y
         l_width = jm_getMinimumWidth_0((l_item))
         IF (jexc <> 0) THEN
-            ScrollSelectionForm__m_paintItemHorizontal_5__pOIOII = 0
+            ScrollSelectionForm__m_paintItemHorizontal_5__pOIOII__xGraphics_int_ABCustomItem_int_int = 0
             EXIT FUNCTION
         END IF
-        ScrollSelectionForm__m_paintItemHorizontal_5__pOIOII = ji((ji((l_x + l_width)) + ScrollSelectionForm__uget_border((this))))
+        ScrollSelectionForm__m_paintItemHorizontal_5__pOIOII__xGraphics_int_ABCustomItem_int_int = ji((ji((l_x + l_width)) + ScrollSelectionForm__uget_border((this))))
         EXIT FUNCTION
-    ScrollSelectionForm__m_paintItemHorizontal_5__pOIOII = 0
+    ScrollSelectionForm__m_paintItemHorizontal_5__pOIOII__xGraphics_int_ABCustomItem_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ScrollSelectionForm__m_paintItemVertical_5__pOIOII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_index AS _INTEGER64, p_item AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION ScrollSelectionForm__m_paintItemVertical_5__pOIOII__xGraphics_int_ABCustomItem_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_index AS _INTEGER64, p_item AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_index AS _INTEGER64
     DIM l_item AS _INTEGER64
@@ -352,15 +352,15 @@ FUNCTION ScrollSelectionForm__m_paintItemVertical_5__pOIOII&& (this AS _INTEGER6
     l_y = p_y
         l_height = jm_getMinimumHeight_0((l_item))
         IF (jexc <> 0) THEN
-            ScrollSelectionForm__m_paintItemVertical_5__pOIOII = 0
+            ScrollSelectionForm__m_paintItemVertical_5__pOIOII__xGraphics_int_ABCustomItem_int_int = 0
             EXIT FUNCTION
         END IF
-        ScrollSelectionForm__m_paintItemVertical_5__pOIOII = ji((ji((l_y + l_height)) + ScrollSelectionForm__uget_border((this))))
+        ScrollSelectionForm__m_paintItemVertical_5__pOIOII__xGraphics_int_ABCustomItem_int_int = ji((ji((l_y + l_height)) + ScrollSelectionForm__uget_border((this))))
         EXIT FUNCTION
-    ScrollSelectionForm__m_paintItemVertical_5__pOIOII = 0
+    ScrollSelectionForm__m_paintItemVertical_5__pOIOII__xGraphics_int_ABCustomItem_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ScrollSelectionForm__m_paintItemTempHorizontal_5__pOIOII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_index AS _INTEGER64, p_item AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION ScrollSelectionForm__m_paintItemTempHorizontal_5__pOIOII__xGraphics_int_ABCustomItem_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_index AS _INTEGER64, p_item AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_index AS _INTEGER64
     DIM l_item AS _INTEGER64
@@ -371,12 +371,12 @@ FUNCTION ScrollSelectionForm__m_paintItemTempHorizontal_5__pOIOII&& (this AS _IN
     l_item = p_item
     l_x = p_x
     l_y = p_y
-        ScrollSelectionForm__m_paintItemTempHorizontal_5__pOIOII = 0
+        ScrollSelectionForm__m_paintItemTempHorizontal_5__pOIOII__xGraphics_int_ABCustomItem_int_int = 0
         EXIT FUNCTION
-    ScrollSelectionForm__m_paintItemTempHorizontal_5__pOIOII = 0
+    ScrollSelectionForm__m_paintItemTempHorizontal_5__pOIOII__xGraphics_int_ABCustomItem_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ScrollSelectionForm__m_getSelectedIndexForPointHorizontalDx_4__pIOII&& (this AS _INTEGER64, p_index AS _INTEGER64, p_item AS _INTEGER64, p_dx AS _INTEGER64, p_dy AS _INTEGER64)
+FUNCTION ScrollSelectionForm__m_getSelectedIndexForPointHorizontalDx_4__pIOII__xint_ABCustomItem_int_int&& (this AS _INTEGER64, p_index AS _INTEGER64, p_item AS _INTEGER64, p_dx AS _INTEGER64, p_dy AS _INTEGER64)
     DIM l_index AS _INTEGER64
     DIM l_item AS _INTEGER64
     DIM l_dx AS _INTEGER64
@@ -385,12 +385,12 @@ FUNCTION ScrollSelectionForm__m_getSelectedIndexForPointHorizontalDx_4__pIOII&& 
     l_item = p_item
     l_dx = p_dx
     l_dy = p_dy
-        ScrollSelectionForm__m_getSelectedIndexForPointHorizontalDx_4__pIOII = ji((l_dx - ScrollSelectionForm__uget_halfBorder((this))))
+        ScrollSelectionForm__m_getSelectedIndexForPointHorizontalDx_4__pIOII__xint_ABCustomItem_int_int = ji((l_dx - ScrollSelectionForm__uget_halfBorder((this))))
         EXIT FUNCTION
-    ScrollSelectionForm__m_getSelectedIndexForPointHorizontalDx_4__pIOII = 0
+    ScrollSelectionForm__m_getSelectedIndexForPointHorizontalDx_4__pIOII__xint_ABCustomItem_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ScrollSelectionForm__m_getSelectedIndexForPointVerticalDx_4__pIOII&& (this AS _INTEGER64, p_index AS _INTEGER64, p_item AS _INTEGER64, p_dx AS _INTEGER64, p_dy AS _INTEGER64)
+FUNCTION ScrollSelectionForm__m_getSelectedIndexForPointVerticalDx_4__pIOII__xint_ABCustomItem_int_int&& (this AS _INTEGER64, p_index AS _INTEGER64, p_item AS _INTEGER64, p_dx AS _INTEGER64, p_dy AS _INTEGER64)
     DIM l_index AS _INTEGER64
     DIM l_item AS _INTEGER64
     DIM l_dx AS _INTEGER64
@@ -399,12 +399,12 @@ FUNCTION ScrollSelectionForm__m_getSelectedIndexForPointVerticalDx_4__pIOII&& (t
     l_item = p_item
     l_dx = p_dx
     l_dy = p_dy
-        ScrollSelectionForm__m_getSelectedIndexForPointVerticalDx_4__pIOII = ji((l_dx + jm_getDiffX_1__hO((this), (l_item))))
+        ScrollSelectionForm__m_getSelectedIndexForPointVerticalDx_4__pIOII__xint_ABCustomItem_int_int = ji((l_dx + jm_getDiffX_1__hO__xABCustomItem((this), (l_item))))
         EXIT FUNCTION
-    ScrollSelectionForm__m_getSelectedIndexForPointVerticalDx_4__pIOII = 0
+    ScrollSelectionForm__m_getSelectedIndexForPointVerticalDx_4__pIOII__xint_ABCustomItem_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ScrollSelectionForm__m_getSelectedIndexForPointTempHorizontalDx_4__pIOII&& (this AS _INTEGER64, p_index AS _INTEGER64, p_item AS _INTEGER64, p_dx AS _INTEGER64, p_dy AS _INTEGER64)
+FUNCTION ScrollSelectionForm__m_getSelectedIndexForPointTempHorizontalDx_4__pIOII__xint_ABCustomItem_int_int&& (this AS _INTEGER64, p_index AS _INTEGER64, p_item AS _INTEGER64, p_dx AS _INTEGER64, p_dy AS _INTEGER64)
     DIM l_index AS _INTEGER64
     DIM l_item AS _INTEGER64
     DIM l_dx AS _INTEGER64
@@ -413,39 +413,39 @@ FUNCTION ScrollSelectionForm__m_getSelectedIndexForPointTempHorizontalDx_4__pIOI
     l_item = p_item
     l_dx = p_dx
     l_dy = p_dy
-        ScrollSelectionForm__m_getSelectedIndexForPointTempHorizontalDx_4__pIOII = ji((l_dx + jm_getDiffX_1__hO((this), (l_item))))
+        ScrollSelectionForm__m_getSelectedIndexForPointTempHorizontalDx_4__pIOII__xint_ABCustomItem_int_int = ji((l_dx + jm_getDiffX_1__hO__xABCustomItem((this), (l_item))))
         EXIT FUNCTION
-    ScrollSelectionForm__m_getSelectedIndexForPointTempHorizontalDx_4__pIOII = 0
+    ScrollSelectionForm__m_getSelectedIndexForPointTempHorizontalDx_4__pIOII__xint_ABCustomItem_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ScrollSelectionForm__m_append_1__pO&& (this AS _INTEGER64, p_item AS _INTEGER64)
+FUNCTION ScrollSelectionForm__m_append_1__pO__xABCustomItem&& (this AS _INTEGER64, p_item AS _INTEGER64)
     DIM l_item AS _INTEGER64
     l_item = p_item
-        ScrollSelectionForm__m_append_1__pO = PaintableForm__m_append_1__hO((this), (l_item))
+        ScrollSelectionForm__m_append_1__pO__xABCustomItem = PaintableForm__m_append_1__hO__xABCustomItem((this), (l_item))
         EXIT FUNCTION
-    ScrollSelectionForm__m_append_1__pO = 0
+    ScrollSelectionForm__m_append_1__pO__xABCustomItem = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ScrollSelectionForm__m_getSelectedItem_1__pO&& (this AS _INTEGER64, p_point AS _INTEGER64)
+FUNCTION ScrollSelectionForm__m_getSelectedItem_1__pO__xGPoint&& (this AS _INTEGER64, p_point AS _INTEGER64)
     DIM l_point AS _INTEGER64
     DIM l_index AS _INTEGER64
     l_point = p_point
-        l_index = jm_getSelectedIndexForPoint_1__hO((this), (l_point))
+        l_index = jm_getSelectedIndexForPoint_1__hO__xGPoint((this), (l_point))
         IF (jexc <> 0) THEN
-            ScrollSelectionForm__m_getSelectedItem_1__pO = 0
+            ScrollSelectionForm__m_getSelectedItem_1__pO__xGPoint = 0
             EXIT FUNCTION
         END IF
         IF (l_index <> (-1)) THEN
-            ScrollSelectionForm__m_getSelectedItem_1__pO = jm_get_1__hI((this), (l_index))
+            ScrollSelectionForm__m_getSelectedItem_1__pO__xGPoint = jm_get_1__hI((this), (l_index))
             EXIT FUNCTION
         ELSE
-            ScrollSelectionForm__m_getSelectedItem_1__pO = ABCustomItem__s_getNullInstance_0
+            ScrollSelectionForm__m_getSelectedItem_1__pO__xGPoint = ABCustomItem__s_getNullInstance_0
             EXIT FUNCTION
         END IF
-    ScrollSelectionForm__m_getSelectedItem_1__pO = 0
+    ScrollSelectionForm__m_getSelectedItem_1__pO__xGPoint = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ScrollSelectionForm__m_getItemIndex_1__pO&& (this AS _INTEGER64, p_item AS _INTEGER64)
+FUNCTION ScrollSelectionForm__m_getItemIndex_1__pO__xABCustomItem&& (this AS _INTEGER64, p_item AS _INTEGER64)
     DIM l_item AS _INTEGER64
     DIM l_nextItem AS _INTEGER64
     DIM l_size AS _INTEGER64
@@ -455,7 +455,7 @@ FUNCTION ScrollSelectionForm__m_getItemIndex_1__pO&& (this AS _INTEGER64, p_item
         l_nextItem = 0
         l_size = jm_size_0((this))
         IF (jexc <> 0) THEN
-            ScrollSelectionForm__m_getItemIndex_1__pO = 0
+            ScrollSelectionForm__m_getItemIndex_1__pO__xABCustomItem = 0
             EXIT FUNCTION
         END IF
         
@@ -474,17 +474,17 @@ FUNCTION ScrollSelectionForm__m_getItemIndex_1__pO&& (this AS _INTEGER64, p_item
                 EXIT DO
             END IF
             IF (l_nextItem = l_item) THEN
-                ScrollSelectionForm__m_getItemIndex_1__pO = l_index
+                ScrollSelectionForm__m_getItemIndex_1__pO__xABCustomItem = l_index
                 EXIT FUNCTION
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            ScrollSelectionForm__m_getItemIndex_1__pO = 0
+            ScrollSelectionForm__m_getItemIndex_1__pO__xABCustomItem = 0
             EXIT FUNCTION
         END IF
-        ScrollSelectionForm__m_getItemIndex_1__pO = (-1)
+        ScrollSelectionForm__m_getItemIndex_1__pO__xABCustomItem = (-1)
         EXIT FUNCTION
-    ScrollSelectionForm__m_getItemIndex_1__pO = 0
+    ScrollSelectionForm__m_getItemIndex_1__pO__xABCustomItem = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ScrollSelectionForm__m_getStartIndex_0&& (this AS _INTEGER64)
@@ -493,7 +493,7 @@ FUNCTION ScrollSelectionForm__m_getStartIndex_0&& (this AS _INTEGER64)
     ScrollSelectionForm__m_getStartIndex_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ScrollSelectionForm__m_getSelectedIndexForPoint_1__pO&& (this AS _INTEGER64, p_point AS _INTEGER64)
+FUNCTION ScrollSelectionForm__m_getSelectedIndexForPoint_1__pO__xGPoint&& (this AS _INTEGER64, p_point AS _INTEGER64)
     DIM l_point AS _INTEGER64
     DIM l_start AS _INTEGER64
     DIM l_size AS _INTEGER64
@@ -511,67 +511,67 @@ FUNCTION ScrollSelectionForm__m_getSelectedIndexForPoint_1__pO&& (this AS _INTEG
     l_point = p_point
         l_start = jm_getStartIndex_0((this))
         IF (jexc <> 0) THEN
-            ScrollSelectionForm__m_getSelectedIndexForPoint_1__pO = 0
+            ScrollSelectionForm__m_getSelectedIndexForPoint_1__pO__xGPoint = 0
             EXIT FUNCTION
         END IF
         l_size = jm_size_0((this))
         IF (jexc <> 0) THEN
-            ScrollSelectionForm__m_getSelectedIndexForPoint_1__pO = 0
+            ScrollSelectionForm__m_getSelectedIndexForPoint_1__pO__xGPoint = 0
             EXIT FUNCTION
         END IF
         l_dx = jm_getDx_0((this))
         IF (jexc <> 0) THEN
-            ScrollSelectionForm__m_getSelectedIndexForPoint_1__pO = 0
+            ScrollSelectionForm__m_getSelectedIndexForPoint_1__pO__xGPoint = 0
             EXIT FUNCTION
         END IF
         l_dy = jm_getDy_0((this))
         IF (jexc <> 0) THEN
-            ScrollSelectionForm__m_getSelectedIndexForPoint_1__pO = 0
+            ScrollSelectionForm__m_getSelectedIndexForPoint_1__pO__xGPoint = 0
             EXIT FUNCTION
         END IF
         l_formTypeFactory = FormTypeFactory__s_getInstance_0
         IF (jexc <> 0) THEN
-            ScrollSelectionForm__m_getSelectedIndexForPoint_1__pO = 0
+            ScrollSelectionForm__m_getSelectedIndexForPoint_1__pO__xGPoint = 0
             EXIT FUNCTION
         END IF
         l_commonLabels = CommonLabels__s_getInstance_0
         IF (jexc <> 0) THEN
-            ScrollSelectionForm__m_getSelectedIndexForPoint_1__pO = 0
+            ScrollSelectionForm__m_getSelectedIndexForPoint_1__pO__xGPoint = 0
             EXIT FUNCTION
         END IF
         l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            ScrollSelectionForm__m_getSelectedIndexForPoint_1__pO = 0
+            ScrollSelectionForm__m_getSelectedIndexForPoint_1__pO__xGPoint = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_START_LABEL((l_commonLabels)))
         IF (jexc <> 0) THEN
-            ScrollSelectionForm__m_getSelectedIndexForPoint_1__pO = 0
+            ScrollSelectionForm__m_getSelectedIndexForPoint_1__pO__xGPoint = 0
             EXIT FUNCTION
         END IF
         jdis = jm_appendint_1__hI((l_stringBuffer), (l_start))
         IF (jexc <> 0) THEN
-            ScrollSelectionForm__m_getSelectedIndexForPoint_1__pO = 0
+            ScrollSelectionForm__m_getSelectedIndexForPoint_1__pO__xGPoint = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_SPACE(CommonSeps__s_getInstance_0))
         IF (jexc <> 0) THEN
-            ScrollSelectionForm__m_getSelectedIndexForPoint_1__pO = 0
+            ScrollSelectionForm__m_getSelectedIndexForPoint_1__pO__xGPoint = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_TOTAL_LABEL((l_commonLabels)))
         IF (jexc <> 0) THEN
-            ScrollSelectionForm__m_getSelectedIndexForPoint_1__pO = 0
+            ScrollSelectionForm__m_getSelectedIndexForPoint_1__pO__xGPoint = 0
             EXIT FUNCTION
         END IF
         jdis = jm_appendint_1__hI((l_stringBuffer), (l_size))
         IF (jexc <> 0) THEN
-            ScrollSelectionForm__m_getSelectedIndexForPoint_1__pO = 0
+            ScrollSelectionForm__m_getSelectedIndexForPoint_1__pO__xGPoint = 0
             EXIT FUNCTION
         END IF
         jdis = jm_putF_3__hSOS(ScrollSelectionForm__uget_logUtil((this)), jm_toString_0((l_stringBuffer)), (this), ScrollSelectionForm__sget_GET_SELECTED_INDEX)
         IF (jexc <> 0) THEN
-            ScrollSelectionForm__m_getSelectedIndexForPoint_1__pO = 0
+            ScrollSelectionForm__m_getSelectedIndexForPoint_1__pO__xGPoint = 0
             EXIT FUNCTION
         END IF
         l_item = 0
@@ -601,7 +601,7 @@ FUNCTION ScrollSelectionForm__m_getSelectedIndexForPoint_1__pO&& (this AS _INTEG
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_diffX = jm_getDx_4__hIOII(ScrollSelectionForm__uget_formTypeItemIndexDx((this)), (l_index), (l_item), (l_dx), (l_dy))
+            l_diffX = jm_getDx_4__hIOII__xint_ABCustomItem_int_int(ScrollSelectionForm__uget_formTypeItemIndexDx((this)), (l_index), (l_item), (l_dx), (l_dy))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -634,7 +634,7 @@ FUNCTION ScrollSelectionForm__m_getSelectedIndexForPoint_1__pO&& (this AS _INTEG
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                ScrollSelectionForm__m_getSelectedIndexForPoint_1__pO = l_index
+                ScrollSelectionForm__m_getSelectedIndexForPoint_1__pO__xGPoint = l_index
                 EXIT FUNCTION
             END IF
             IF (ScrollSelectionForm__uget_formType((this)) = jgetf_HORIZONTAL_FORM((l_formTypeFactory))) THEN
@@ -656,12 +656,12 @@ FUNCTION ScrollSelectionForm__m_getSelectedIndexForPoint_1__pO&& (this AS _INTEG
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            ScrollSelectionForm__m_getSelectedIndexForPoint_1__pO = 0
+            ScrollSelectionForm__m_getSelectedIndexForPoint_1__pO__xGPoint = 0
             EXIT FUNCTION
         END IF
-        ScrollSelectionForm__m_getSelectedIndexForPoint_1__pO = (-1)
+        ScrollSelectionForm__m_getSelectedIndexForPoint_1__pO__xGPoint = (-1)
         EXIT FUNCTION
-    ScrollSelectionForm__m_getSelectedIndexForPoint_1__pO = 0
+    ScrollSelectionForm__m_getSelectedIndexForPoint_1__pO__xGPoint = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ScrollSelectionForm__m_processInputKey_1__pI&& (this AS _INTEGER64, p_gameKeyCode AS _INTEGER64)
@@ -733,24 +733,24 @@ FUNCTION ScrollSelectionForm__m_processInputKey_1__pI&& (this AS _INTEGER64, p_g
     ScrollSelectionForm__m_processInputKey_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ScrollSelectionForm__m_isInForm_1__pO&& (this AS _INTEGER64, p_point AS _INTEGER64)
+FUNCTION ScrollSelectionForm__m_isInForm_1__pO__xGPoint&& (this AS _INTEGER64, p_point AS _INTEGER64)
     DIM l_point AS _INTEGER64
     l_point = p_point
         IF (jm_isInside_6__hUUIIII(ScrollSelectionForm__uget_rectangleCollisionUtil((this)), ScrollSelectionForm__uget_x((this)), ji((ScrollSelectionForm__uget_y((this)) - ScrollSelectionForm__uget_halfBorder((this)))), ji((jm_getMaxX_0(ScrollSelectionForm__uget_rectangle((this))) + ScrollSelectionForm__uget_border((this)))), ji((jm_getMaxY_0(ScrollSelectionForm__uget_rectangle((this))) + ScrollSelectionForm__uget_border((this)))), jm_getX_0((l_point)), jm_getY_0((l_point))) <> 0) THEN
-            jdis = jm_putF_3__hSOS(ScrollSelectionForm__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jm_toString_1__hO(StringUtil__s_getInstance_0, (l_point))), ScrollSelectionForm__sget_INSIDE_FORM)), (this), ScrollSelectionForm__sget_IS_IN_FORM)
+            jdis = jm_putF_3__hSOS(ScrollSelectionForm__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jm_toString_1__hO__xGPoint(StringUtil__s_getInstance_0, (l_point))), ScrollSelectionForm__sget_INSIDE_FORM)), (this), ScrollSelectionForm__sget_IS_IN_FORM)
             IF (jexc <> 0) THEN
-                ScrollSelectionForm__m_isInForm_1__pO = 0
+                ScrollSelectionForm__m_isInForm_1__pO__xGPoint = 0
                 EXIT FUNCTION
             END IF
-            ScrollSelectionForm__m_isInForm_1__pO = 1
+            ScrollSelectionForm__m_isInForm_1__pO__xGPoint = 1
             EXIT FUNCTION
         END IF
-        ScrollSelectionForm__m_isInForm_1__pO = 0
+        ScrollSelectionForm__m_isInForm_1__pO__xGPoint = 0
         EXIT FUNCTION
-    ScrollSelectionForm__m_isInForm_1__pO = 0
+    ScrollSelectionForm__m_isInForm_1__pO__xGPoint = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ScrollSelectionForm__m_paintItem_5__pOIOII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_index AS _INTEGER64, p_item AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION ScrollSelectionForm__m_paintItem_5__pOIOII__xGraphics_int_ABCustomItem_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_index AS _INTEGER64, p_item AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_index AS _INTEGER64
     DIM l_item AS _INTEGER64
@@ -764,38 +764,38 @@ FUNCTION ScrollSelectionForm__m_paintItem_5__pOIOII&& (this AS _INTEGER64, p_gra
     l_item = p_item
     l_x = p_x
     l_y = p_y
-        jdis = jm_paintXY_3__hOII((l_item), (l_graphics), (l_x), (l_y))
+        jdis = jm_paintXY_3__hOII__xGraphics_int_int((l_item), (l_graphics), (l_x), (l_y))
         IF (jexc <> 0) THEN
-            ScrollSelectionForm__m_paintItem_5__pOIOII = 0
+            ScrollSelectionForm__m_paintItem_5__pOIOII__xGraphics_int_ABCustomItem_int_int = 0
             EXIT FUNCTION
         END IF
         l_width = jm_getMinimumWidth_0((l_item))
         IF (jexc <> 0) THEN
-            ScrollSelectionForm__m_paintItem_5__pOIOII = 0
+            ScrollSelectionForm__m_paintItem_5__pOIOII__xGraphics_int_ABCustomItem_int_int = 0
             EXIT FUNCTION
         END IF
         l_height = jm_getMinimumHeight_0((l_item))
         IF (jexc <> 0) THEN
-            ScrollSelectionForm__m_paintItem_5__pOIOII = 0
+            ScrollSelectionForm__m_paintItem_5__pOIOII__xGraphics_int_ABCustomItem_int_int = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setColor_1__hI((l_graphics), jm_intValue_0(jm_getButtonBasicColor_0((this))))
         IF (jexc <> 0) THEN
-            ScrollSelectionForm__m_paintItem_5__pOIOII = 0
+            ScrollSelectionForm__m_paintItem_5__pOIOII__xGraphics_int_ABCustomItem_int_int = 0
             EXIT FUNCTION
         END IF
         l_adjustedBorder = 3
         jdis = jm_drawRect_4__hIIII((l_graphics), ji((ji((l_x - ScrollSelectionForm__uget_halfBorder((this)))) - l_adjustedBorder)), ji((ji((l_y - ScrollSelectionForm__uget_halfBorder((this)))) - l_adjustedBorder)), ji((ji((l_width + ScrollSelectionForm__uget_border((this)))) + ScrollSelectionForm__uget_adjustedExtraBorder((this)))), ji((ji((l_height + ScrollSelectionForm__uget_border((this)))) + ScrollSelectionForm__uget_adjustedExtraBorder((this)))))
         IF (jexc <> 0) THEN
-            ScrollSelectionForm__m_paintItem_5__pOIOII = 0
+            ScrollSelectionForm__m_paintItem_5__pOIOII__xGraphics_int_ABCustomItem_int_int = 0
             EXIT FUNCTION
         END IF
-        ScrollSelectionForm__m_paintItem_5__pOIOII = jm_paint_5__hOIOII(ScrollSelectionForm__uget_scrollSelectionFormFormTypeItemIndexPaintable((this)), (l_graphics), (l_index), (l_item), (l_x), (l_y))
+        ScrollSelectionForm__m_paintItem_5__pOIOII__xGraphics_int_ABCustomItem_int_int = jm_paint_5__hOIOII__xGraphics_int_ABCustomItem_int_int(ScrollSelectionForm__uget_scrollSelectionFormFormTypeItemIndexPaintable((this)), (l_graphics), (l_index), (l_item), (l_x), (l_y))
         EXIT FUNCTION
-    ScrollSelectionForm__m_paintItem_5__pOIOII = 0
+    ScrollSelectionForm__m_paintItem_5__pOIOII__xGraphics_int_ABCustomItem_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ScrollSelectionForm__m_paintUnselectedItem_5__pOIOII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_index AS _INTEGER64, p_item AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION ScrollSelectionForm__m_paintUnselectedItem_5__pOIOII__xGraphics_int_ABCustomItem_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_index AS _INTEGER64, p_item AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_index AS _INTEGER64
     DIM l_item AS _INTEGER64
@@ -808,25 +808,25 @@ FUNCTION ScrollSelectionForm__m_paintUnselectedItem_5__pOIOII&& (this AS _INTEGE
     l_y = p_y
         jdis = jm_setColor_1__hI((l_graphics), jm_intValue_0(jm_getButtonBasicColor_0((this))))
         IF (jexc <> 0) THEN
-            ScrollSelectionForm__m_paintUnselectedItem_5__pOIOII = 0
+            ScrollSelectionForm__m_paintUnselectedItem_5__pOIOII__xGraphics_int_ABCustomItem_int_int = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_paintUnselected_3__hOII((l_item), (l_graphics), (l_x), (l_y))
+        jdis = jm_paintUnselected_3__hOII__xGraphics_int_int((l_item), (l_graphics), (l_x), (l_y))
         IF (jexc <> 0) THEN
-            ScrollSelectionForm__m_paintUnselectedItem_5__pOIOII = 0
+            ScrollSelectionForm__m_paintUnselectedItem_5__pOIOII__xGraphics_int_ABCustomItem_int_int = 0
             EXIT FUNCTION
         END IF
-        ScrollSelectionForm__m_paintUnselectedItem_5__pOIOII = jm_paint_5__hOIOII(ScrollSelectionForm__uget_scrollSelectionFormFormTypeItemIndexPaintable((this)), (l_graphics), (l_index), (l_item), (l_x), (l_y))
+        ScrollSelectionForm__m_paintUnselectedItem_5__pOIOII__xGraphics_int_ABCustomItem_int_int = jm_paint_5__hOIOII__xGraphics_int_ABCustomItem_int_int(ScrollSelectionForm__uget_scrollSelectionFormFormTypeItemIndexPaintable((this)), (l_graphics), (l_index), (l_item), (l_x), (l_y))
         EXIT FUNCTION
-    ScrollSelectionForm__m_paintUnselectedItem_5__pOIOII = 0
+    ScrollSelectionForm__m_paintUnselectedItem_5__pOIOII__xGraphics_int_ABCustomItem_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ScrollSelectionForm__m_getDiffX_1__pO&& (this AS _INTEGER64, p_item AS _INTEGER64)
+FUNCTION ScrollSelectionForm__m_getDiffX_1__pO__xABCustomItem&& (this AS _INTEGER64, p_item AS _INTEGER64)
     DIM l_item AS _INTEGER64
     l_item = p_item
-        ScrollSelectionForm__m_getDiffX_1__pO = 0
+        ScrollSelectionForm__m_getDiffX_1__pO__xABCustomItem = 0
         EXIT FUNCTION
-    ScrollSelectionForm__m_getDiffX_1__pO = 0
+    ScrollSelectionForm__m_getDiffX_1__pO__xABCustomItem = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ScrollSelectionForm__m_getDx_0&& (this AS _INTEGER64)
@@ -841,11 +841,11 @@ FUNCTION ScrollSelectionForm__m_getDy_0&& (this AS _INTEGER64)
     ScrollSelectionForm__m_getDy_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ScrollSelectionForm__m_setButtonBasicColor_1__pO&& (this AS _INTEGER64, p_buttonBasicColor AS _INTEGER64)
+FUNCTION ScrollSelectionForm__m_setButtonBasicColor_1__pO__xBasicColor&& (this AS _INTEGER64, p_buttonBasicColor AS _INTEGER64)
     DIM l_buttonBasicColor AS _INTEGER64
     l_buttonBasicColor = p_buttonBasicColor
         jdis = ScrollSelectionForm__uset_buttonBasicColor((this), (l_buttonBasicColor))
-    ScrollSelectionForm__m_setButtonBasicColor_1__pO = 0
+    ScrollSelectionForm__m_setButtonBasicColor_1__pO__xBasicColor = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ScrollSelectionForm__m_getButtonBasicColor_0&& (this AS _INTEGER64)

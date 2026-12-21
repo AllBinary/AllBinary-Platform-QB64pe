@@ -80,7 +80,7 @@ FUNCTION GameNotification__new_0&&
     GameNotification__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameNotification__m_add_3__pSOO&& (this AS _INTEGER64, p_string AS _INTEGER64, p_seconds AS _INTEGER64, p_basicColor AS _INTEGER64)
+FUNCTION GameNotification__m_add_3__pSOO__xString_Integer_BasicColor&& (this AS _INTEGER64, p_string AS _INTEGER64, p_seconds AS _INTEGER64, p_basicColor AS _INTEGER64)
     DIM l_string AS _INTEGER64
     DIM l_seconds AS _INTEGER64
     DIM l_basicColor AS _INTEGER64
@@ -90,21 +90,21 @@ FUNCTION GameNotification__m_add_3__pSOO&& (this AS _INTEGER64, p_string AS _INT
         IF (jnot(jm_contains_1__hS(GameNotification__uget_stringList((this)), (l_string))) <> 0) THEN
             jdis = jm_add_1__hS(GameNotification__uget_stringList((this)), (l_string))
             IF (jexc <> 0) THEN
-                GameNotification__m_add_3__pSOO = 0
+                GameNotification__m_add_3__pSOO__xString_Integer_BasicColor = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_add_1__hO(GameNotification__uget_timeList((this)), (l_seconds))
+            jdis = jm_add_1__hO__xInteger(GameNotification__uget_timeList((this)), (l_seconds))
             IF (jexc <> 0) THEN
-                GameNotification__m_add_3__pSOO = 0
+                GameNotification__m_add_3__pSOO__xString_Integer_BasicColor = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_add_1__hO(GameNotification__uget_colorList((this)), (l_basicColor))
+            jdis = jm_add_1__hO__xBasicColor(GameNotification__uget_colorList((this)), (l_basicColor))
             IF (jexc <> 0) THEN
-                GameNotification__m_add_3__pSOO = 0
+                GameNotification__m_add_3__pSOO__xString_Integer_BasicColor = 0
                 EXIT FUNCTION
             END IF
         END IF
-    GameNotification__m_add_3__pSOO = 0
+    GameNotification__m_add_3__pSOO__xString_Integer_BasicColor = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameNotification__m_clear_0&& (this AS _INTEGER64)

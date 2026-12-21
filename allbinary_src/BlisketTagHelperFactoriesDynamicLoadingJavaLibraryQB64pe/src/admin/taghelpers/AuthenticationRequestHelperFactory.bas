@@ -78,24 +78,24 @@ FUNCTION AuthenticationRequestHelperFactory__new_0&&
     AuthenticationRequestHelperFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AuthenticationRequestHelperFactory__m_getInstance_2__pOO&& (this AS _INTEGER64, p_hashMap AS _INTEGER64, p_pageContext AS _INTEGER64)
+FUNCTION AuthenticationRequestHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext&& (this AS _INTEGER64, p_hashMap AS _INTEGER64, p_pageContext AS _INTEGER64)
     DIM l_hashMap AS _INTEGER64
     DIM l_pageContext AS _INTEGER64
     l_hashMap = p_hashMap
     l_pageContext = p_pageContext
-        AuthenticationRequestHelperFactory__m_getInstance_2__pOO = HelperFactory__s_getInstance_4__hSSOO(AuthenticationRequestHelperFactory__sget_FACTORYNAME, AuthenticationRequestHelperFactory__sget_CLASSNAME, (l_hashMap), (l_pageContext))
+        AuthenticationRequestHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_PageContext(AuthenticationRequestHelperFactory__sget_FACTORYNAME, AuthenticationRequestHelperFactory__sget_CLASSNAME, (l_hashMap), (l_pageContext))
         EXIT FUNCTION
-    AuthenticationRequestHelperFactory__m_getInstance_2__pOO = 0
+    AuthenticationRequestHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AuthenticationRequestHelperFactory__m_getInstance_2__pOO&& (this AS _INTEGER64, p_hashMap AS _INTEGER64, p_httpServletRequest AS _INTEGER64)
+FUNCTION AuthenticationRequestHelperFactory__m_getInstance_2__pOO__xHashMap_HttpServletRequest&& (this AS _INTEGER64, p_hashMap AS _INTEGER64, p_httpServletRequest AS _INTEGER64)
     DIM l_hashMap AS _INTEGER64
     DIM l_httpServletRequest AS _INTEGER64
     l_hashMap = p_hashMap
     l_httpServletRequest = p_httpServletRequest
-        AuthenticationRequestHelperFactory__m_getInstance_2__pOO = HelperFactory__s_getInstance_4__hSSOO(AuthenticationRequestHelperFactory__sget_FACTORYNAME, AuthenticationRequestHelperFactory__sget_CLASSNAME, (l_hashMap), (l_httpServletRequest))
+        AuthenticationRequestHelperFactory__m_getInstance_2__pOO__xHashMap_HttpServletRequest = HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_HttpServletRequest(AuthenticationRequestHelperFactory__sget_FACTORYNAME, AuthenticationRequestHelperFactory__sget_CLASSNAME, (l_hashMap), (l_httpServletRequest))
         EXIT FUNCTION
-    AuthenticationRequestHelperFactory__m_getInstance_2__pOO = 0
+    AuthenticationRequestHelperFactory__m_getInstance_2__pOO__xHashMap_HttpServletRequest = 0
     EXIT FUNCTION
 END FUNCTION
 

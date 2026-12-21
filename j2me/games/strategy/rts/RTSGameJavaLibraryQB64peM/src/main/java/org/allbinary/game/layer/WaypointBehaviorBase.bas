@@ -85,10 +85,10 @@ FUNCTION WaypointBehaviorBase__m_isRunning_0&& (this AS _INTEGER64)
     WaypointBehaviorBase__m_isRunning_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WaypointBehaviorBase__m_processTick_1__pO&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
+FUNCTION WaypointBehaviorBase__m_processTick_1__pO__xAllBinaryLayerManager&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
     DIM l_allBinaryLayerManager AS _INTEGER64
     l_allBinaryLayerManager = p_allBinaryLayerManager
-    WaypointBehaviorBase__m_processTick_1__pO = 0
+    WaypointBehaviorBase__m_processTick_1__pO__xAllBinaryLayerManager = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION WaypointBehaviorBase__m_getOwnedWaypointList_0&& (this AS _INTEGER64)
@@ -103,11 +103,11 @@ FUNCTION WaypointBehaviorBase__m_getWaypoint_0&& (this AS _INTEGER64)
     WaypointBehaviorBase__m_getWaypoint_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WaypointBehaviorBase__m_setWaypoint_1__pO&& (this AS _INTEGER64, p_waypoint AS _INTEGER64)
+FUNCTION WaypointBehaviorBase__m_setWaypoint_1__pO__xWaypointBase&& (this AS _INTEGER64, p_waypoint AS _INTEGER64)
     DIM l_waypoint AS _INTEGER64
     l_waypoint = p_waypoint
         jdis = WaypointBehaviorBase__uset_waypoint((this), (l_waypoint))
-    WaypointBehaviorBase__m_setWaypoint_1__pO = 0
+    WaypointBehaviorBase__m_setWaypoint_1__pO__xWaypointBase = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION WaypointBehaviorBase__m_getSteeringVisitorList_0&& (this AS _INTEGER64)
@@ -134,17 +134,17 @@ FUNCTION WaypointBehaviorBase__m_isWaypointListEmptyOrOnlyTargets_0&& (this AS _
     WaypointBehaviorBase__m_isWaypointListEmptyOrOnlyTargets_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WaypointBehaviorBase__m_isInSensorRange_2__pOI&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64, p_targetDistance AS _INTEGER64)
+FUNCTION WaypointBehaviorBase__m_isInSensorRange_2__pOI__xCollidableDestroyableDamageableLayer_int&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64, p_targetDistance AS _INTEGER64)
     DIM l_layerInterface AS _INTEGER64
     DIM l_targetDistance AS _INTEGER64
     l_layerInterface = p_layerInterface
     l_targetDistance = p_targetDistance
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            WaypointBehaviorBase__m_isInSensorRange_2__pOI = 0
+            WaypointBehaviorBase__m_isInSensorRange_2__pOI__xCollidableDestroyableDamageableLayer_int = 0
             EXIT FUNCTION
         END IF
-    WaypointBehaviorBase__m_isInSensorRange_2__pOI = 0
+    WaypointBehaviorBase__m_isInSensorRange_2__pOI__xCollidableDestroyableDamageableLayer_int = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION WaypointBehaviorBase__m_getCurrentTargetLayerInterface_0&& (this AS _INTEGER64)
@@ -216,15 +216,15 @@ FUNCTION WaypointBehaviorBase__m_needToMove_0&& (this AS _INTEGER64)
     WaypointBehaviorBase__m_needToMove_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WaypointBehaviorBase__m_setWaypointPathsList_1__pO&& (this AS _INTEGER64, p_waypointPathsList AS _INTEGER64)
+FUNCTION WaypointBehaviorBase__m_setWaypointPathsList_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_waypointPathsList AS _INTEGER64)
     DIM l_waypointPathsList AS _INTEGER64
     l_waypointPathsList = p_waypointPathsList
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            WaypointBehaviorBase__m_setWaypointPathsList_1__pO = 0
+            WaypointBehaviorBase__m_setWaypointPathsList_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
-    WaypointBehaviorBase__m_setWaypointPathsList_1__pO = 0
+    WaypointBehaviorBase__m_setWaypointPathsList_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION WaypointBehaviorBase__m_getWaypointPathsList_0&& (this AS _INTEGER64)
@@ -236,28 +236,28 @@ FUNCTION WaypointBehaviorBase__m_getWaypointPathsList_0&& (this AS _INTEGER64)
     WaypointBehaviorBase__m_getWaypointPathsList_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WaypointBehaviorBase__m_setTarget_1__pO&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64)
+FUNCTION WaypointBehaviorBase__m_setTarget_1__pO__xPathFindingLayerInterface&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64)
     DIM l_layerInterface AS _INTEGER64
     l_layerInterface = p_layerInterface
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            WaypointBehaviorBase__m_setTarget_1__pO = 0
+            WaypointBehaviorBase__m_setTarget_1__pO__xPathFindingLayerInterface = 0
             EXIT FUNCTION
         END IF
-    WaypointBehaviorBase__m_setTarget_1__pO = 0
+    WaypointBehaviorBase__m_setTarget_1__pO__xPathFindingLayerInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WaypointBehaviorBase__m_setTargetWithDistance_2__pOI&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64, p_anotherTargetDistance AS _INTEGER64)
+FUNCTION WaypointBehaviorBase__m_setTargetWithDistance_2__pOI__xPathFindingLayerInterface_int&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64, p_anotherTargetDistance AS _INTEGER64)
     DIM l_layerInterface AS _INTEGER64
     DIM l_anotherTargetDistance AS _INTEGER64
     l_layerInterface = p_layerInterface
     l_anotherTargetDistance = p_anotherTargetDistance
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            WaypointBehaviorBase__m_setTargetWithDistance_2__pOI = 0
+            WaypointBehaviorBase__m_setTargetWithDistance_2__pOI__xPathFindingLayerInterface_int = 0
             EXIT FUNCTION
         END IF
-    WaypointBehaviorBase__m_setTargetWithDistance_2__pOI = 0
+    WaypointBehaviorBase__m_setTargetWithDistance_2__pOI__xPathFindingLayerInterface_int = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION WaypointBehaviorBase__m_clearTarget_0&& (this AS _INTEGER64)

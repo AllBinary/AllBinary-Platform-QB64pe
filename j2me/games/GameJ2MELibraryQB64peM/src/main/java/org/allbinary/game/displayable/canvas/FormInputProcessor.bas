@@ -112,7 +112,7 @@ FUNCTION FormInputProcessor__m_keyPressedByDevice_2__pII&& (this AS _INTEGER64, 
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_fireEventForGameKeyEvent_1__hO(FormInputProcessor__uget_downKeyEventHandler((this)), (l_gameKeyEvent))
+            jdis = jm_fireEventForGameKeyEvent_1__hO__xGameKeyEvent(FormInputProcessor__uget_downKeyEventHandler((this)), (l_gameKeyEvent))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -134,7 +134,7 @@ FUNCTION FormInputProcessor__m_keyPressedByDevice_2__pII&& (this AS _INTEGER64, 
     FormInputProcessor__m_keyPressedByDevice_2__pII = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION FormInputProcessor__m_keyReleasedByDevice_3__pOII&& (this AS _INTEGER64, p_canvas AS _INTEGER64, p_keyCode AS _INTEGER64, p_deviceId AS _INTEGER64)
+FUNCTION FormInputProcessor__m_keyReleasedByDevice_3__pOII__xCanvas_int_int&& (this AS _INTEGER64, p_canvas AS _INTEGER64, p_keyCode AS _INTEGER64, p_deviceId AS _INTEGER64)
     DIM l_canvas AS _INTEGER64
     DIM l_keyCode AS _INTEGER64
     DIM l_deviceId AS _INTEGER64
@@ -151,7 +151,7 @@ FUNCTION FormInputProcessor__m_keyReleasedByDevice_3__pOII&& (this AS _INTEGER64
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_isEnter_1__hO(FormInputProcessor__uget_platformKeyFactory((this)), (l_input)) <> 0) THEN
+            IF (jm_isEnter_1__hO__xInput(FormInputProcessor__uget_platformKeyFactory((this)), (l_input)) <> 0) THEN
                 jdis = PreLogUtil__s_put_3__hSOU(jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0, jgetf_KEY_CODE_LABEL(FormInputProcessor__uget_inputFactory((this)))), (l_keyCode)), jgetf_SPACE(CommonSeps__s_getInstance_0)), jgetf_DEVICE_ID_LABEL(FormInputProcessor__uget_inputFactory((this)))), (l_deviceId))), (this), jgetf_KEY_RELEASED(FormInputProcessor__uget_gameInputStrings((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -161,15 +161,15 @@ FUNCTION FormInputProcessor__m_keyReleasedByDevice_3__pOII&& (this AS _INTEGER64
                     EXIT DO
                 END IF
                 l_gameKeyEventSourceInterface = l_canvas
-                l_gameKeyEvent = jm_getInstanceForInput_2__hOO(FormInputProcessor__uget_gameKeyEventFactory((this)), (l_gameKeyEventSourceInterface), (l_gameKey))
+                l_gameKeyEvent = jm_getInstanceForInput_2__hOO__xGameKeyEventSourceInterface_GameKey(FormInputProcessor__uget_gameKeyEventFactory((this)), (l_gameKeyEventSourceInterface), (l_gameKey))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_fireEvent_1__hO(FormInputProcessor__uget_upGameKeyEventHandler((this)), (l_gameKeyEvent))
+                jdis = jm_fireEvent_1__hO__xGameKeyEvent(FormInputProcessor__uget_upGameKeyEventHandler((this)), (l_gameKeyEvent))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_fireEvent_1__hO(jm_getInstanceForDevice_1__hI(FormInputProcessor__uget_upGameKeyEventHandler((this)), (l_deviceId)), (l_gameKeyEvent))
+                jdis = jm_fireEvent_1__hO__xGameKeyEvent(jm_getInstanceForDevice_1__hI(FormInputProcessor__uget_upGameKeyEventHandler((this)), (l_deviceId)), (l_gameKeyEvent))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -181,15 +181,15 @@ FUNCTION FormInputProcessor__m_keyReleasedByDevice_3__pOII&& (this AS _INTEGER64
             jexc = 0
             jdis = jm_put_4__hSOSU(FormInputProcessor__uget_logUtil((this)), jgetf_EXCEPTION(FormInputProcessor__uget_commonStrings((this))), (this), jgetf_ADD_KEY_EVENT(FormInputProcessor__uget_gameInputStrings((this))), (l_e))
             IF (jexc <> 0) THEN
-                FormInputProcessor__m_keyReleasedByDevice_3__pOII = 0
+                FormInputProcessor__m_keyReleasedByDevice_3__pOII__xCanvas_int_int = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            FormInputProcessor__m_keyReleasedByDevice_3__pOII = 0
+            FormInputProcessor__m_keyReleasedByDevice_3__pOII__xCanvas_int_int = 0
             EXIT FUNCTION
         END IF
-    FormInputProcessor__m_keyReleasedByDevice_3__pOII = 0
+    FormInputProcessor__m_keyReleasedByDevice_3__pOII__xCanvas_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 

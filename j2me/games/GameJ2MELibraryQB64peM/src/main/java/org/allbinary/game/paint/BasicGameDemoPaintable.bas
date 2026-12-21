@@ -97,15 +97,15 @@ FUNCTION BasicGameDemoPaintable__m_setState_1__pI&& (this AS _INTEGER64, p_state
     BasicGameDemoPaintable__m_setState_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicGameDemoPaintable__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION BasicGameDemoPaintable__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-        jdis = jm_paint_1__hO(jm_getCurrentStatePaintable_0((this)), (l_graphics))
+        jdis = jm_paint_1__hO__xGraphics(jm_getCurrentStatePaintable_0((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            BasicGameDemoPaintable__m_paint_1__pO = 0
+            BasicGameDemoPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    BasicGameDemoPaintable__m_paint_1__pO = 0
+    BasicGameDemoPaintable__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicGameDemoPaintable__m_getHelpPaintableInterface_0&& (this AS _INTEGER64)
@@ -114,11 +114,11 @@ FUNCTION BasicGameDemoPaintable__m_getHelpPaintableInterface_0&& (this AS _INTEG
     BasicGameDemoPaintable__m_getHelpPaintableInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicGameDemoPaintable__m_setCurrentStatePaintable_1__pO&& (this AS _INTEGER64, p_currentStatePaintable AS _INTEGER64)
+FUNCTION BasicGameDemoPaintable__m_setCurrentStatePaintable_1__pO__xPaintable&& (this AS _INTEGER64, p_currentStatePaintable AS _INTEGER64)
     DIM l_currentStatePaintable AS _INTEGER64
     l_currentStatePaintable = p_currentStatePaintable
         jdis = BasicGameDemoPaintable__uset_currentStatePaintable((this), (l_currentStatePaintable))
-    BasicGameDemoPaintable__m_setCurrentStatePaintable_1__pO = 0
+    BasicGameDemoPaintable__m_setCurrentStatePaintable_1__pO__xPaintable = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicGameDemoPaintable__m_getCurrentStatePaintable_0&& (this AS _INTEGER64)

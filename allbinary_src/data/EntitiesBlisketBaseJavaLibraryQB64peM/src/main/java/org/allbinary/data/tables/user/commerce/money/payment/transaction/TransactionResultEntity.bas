@@ -80,7 +80,7 @@ FUNCTION TransactionResultEntity__m_remove_2__pSS&& (this AS _INTEGER64, p_userN
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_put_2__hSO((l_whereHashMap), OrderData__sget_ID, (l_orderNumber))
+            jdis = jm_put_2__hSO__xString_String((l_whereHashMap), OrderData__sget_ID, (l_orderNumber))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -88,7 +88,7 @@ FUNCTION TransactionResultEntity__m_remove_2__pSS&& (this AS _INTEGER64, p_userN
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = AbSqlBean__m_deleteWhere_1__hO((this), (l_whereHashMap))
+            jdis = AbSqlBean__m_deleteWhere_1__hO__xHashMap((this), (l_whereHashMap))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -118,7 +118,7 @@ FUNCTION TransactionResultEntity__m_remove_2__pSS&& (this AS _INTEGER64, p_userN
     TransactionResultEntity__m_remove_2__pSS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TransactionResultEntity__m_add_3__pSSO&& (this AS _INTEGER64, p_userName AS _INTEGER64, p_orderNumber AS _INTEGER64, p_transactionResultInterface AS _INTEGER64)
+FUNCTION TransactionResultEntity__m_add_3__pSSO__xString_String_TransactionResultInterface&& (this AS _INTEGER64, p_userName AS _INTEGER64, p_orderNumber AS _INTEGER64, p_transactionResultInterface AS _INTEGER64)
     DIM l_userName AS _INTEGER64
     DIM l_orderNumber AS _INTEGER64
     DIM l_transactionResultInterface AS _INTEGER64
@@ -162,7 +162,7 @@ FUNCTION TransactionResultEntity__m_add_3__pSSO&& (this AS _INTEGER64, p_userNam
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = AbSqlBean__m_insert_1__hO((this), (l_values))
+            jdis = AbSqlBean__m_insert_1__hO__xBasicArrayList((this), (l_values))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -180,16 +180,16 @@ FUNCTION TransactionResultEntity__m_add_3__pSSO&& (this AS _INTEGER64, p_userNam
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(TransactionResultEntity__uget_logUtil((this)), jgetf_FAILURE(TransactionResultEntity__uget_commonStrings((this))), (this), jr_str("add"), (l_e))
                 IF (jexc <> 0) THEN
-                    TransactionResultEntity__m_add_3__pSSO = 0
+                    TransactionResultEntity__m_add_3__pSSO__xString_String_TransactionResultInterface = 0
                     EXIT FUNCTION
                 END IF
             END IF
         END IF
         IF (jexc <> 0) THEN
-            TransactionResultEntity__m_add_3__pSSO = 0
+            TransactionResultEntity__m_add_3__pSSO__xString_String_TransactionResultInterface = 0
             EXIT FUNCTION
         END IF
-    TransactionResultEntity__m_add_3__pSSO = 0
+    TransactionResultEntity__m_add_3__pSSO__xString_String_TransactionResultInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TransactionResultEntity__m_getTransactionResultInterface_1__pS&& (this AS _INTEGER64, p_orderNumber AS _INTEGER64)
@@ -212,7 +212,7 @@ FUNCTION TransactionResultEntity__m_getTransactionResultInterface_1__pS&& (this 
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_resultHashMap = AbSqlBean__m_getRow_1__hO((this), (l_updateKeyAndValue))
+            l_resultHashMap = AbSqlBean__m_getRow_1__hO__xHashMap((this), (l_updateKeyAndValue))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

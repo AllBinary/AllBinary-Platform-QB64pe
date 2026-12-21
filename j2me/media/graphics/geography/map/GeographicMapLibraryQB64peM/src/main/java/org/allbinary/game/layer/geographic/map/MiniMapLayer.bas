@@ -106,53 +106,53 @@ FUNCTION MiniMapLayer__m_init_0&& (this AS _INTEGER64)
     MiniMapLayer__m_init_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MiniMapLayer__m_onEvent_1__pO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
+FUNCTION MiniMapLayer__m_onEvent_1__pO__xAllBinaryEventObject&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     l_eventObject = p_eventObject
         jdis = ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0), (this))
         IF (jexc <> 0) THEN
-            MiniMapLayer__m_onEvent_1__pO = 0
+            MiniMapLayer__m_onEvent_1__pO__xAllBinaryEventObject = 0
             EXIT FUNCTION
         END IF
-    MiniMapLayer__m_onEvent_1__pO = 0
+    MiniMapLayer__m_onEvent_1__pO__xAllBinaryEventObject = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MiniMapLayer__m_onRemoveGeographicMapCellPositionEvent_1__pO&& (this AS _INTEGER64, p_geographicMapCellPositionEvent AS _INTEGER64)
+FUNCTION MiniMapLayer__m_onRemoveGeographicMapCellPositionEvent_1__pO__xGeographicMapCellPositionEvent&& (this AS _INTEGER64, p_geographicMapCellPositionEvent AS _INTEGER64)
     DIM l_geographicMapCellPositionEvent AS _INTEGER64
     DIM l_colorCompositeInterface AS _INTEGER64
     DIM l_index AS _INTEGER64
     l_geographicMapCellPositionEvent = p_geographicMapCellPositionEvent
         l_colorCompositeInterface = jm_getSource_0((l_geographicMapCellPositionEvent))
         IF (jexc <> 0) THEN
-            MiniMapLayer__m_onRemoveGeographicMapCellPositionEvent_1__pO = 0
+            MiniMapLayer__m_onRemoveGeographicMapCellPositionEvent_1__pO__xGeographicMapCellPositionEvent = 0
             EXIT FUNCTION
         END IF
-        l_index = jm_indexOf_1__hO(MiniMapLayer__uget_list((this)), (l_colorCompositeInterface))
+        l_index = jm_indexOf_1__hO__xColorCompositeInterface(MiniMapLayer__uget_list((this)), (l_colorCompositeInterface))
         IF (jexc <> 0) THEN
-            MiniMapLayer__m_onRemoveGeographicMapCellPositionEvent_1__pO = 0
+            MiniMapLayer__m_onRemoveGeographicMapCellPositionEvent_1__pO__xGeographicMapCellPositionEvent = 0
             EXIT FUNCTION
         END IF
         IF (l_index >= 0) THEN
             jdis = jm_removeAt_1__hI(MiniMapLayer__uget_list((this)), (l_index))
             IF (jexc <> 0) THEN
-                MiniMapLayer__m_onRemoveGeographicMapCellPositionEvent_1__pO = 0
+                MiniMapLayer__m_onRemoveGeographicMapCellPositionEvent_1__pO__xGeographicMapCellPositionEvent = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_removeAt_1__hI(MiniMapLayer__uget_basicColorList((this)), (l_index))
             IF (jexc <> 0) THEN
-                MiniMapLayer__m_onRemoveGeographicMapCellPositionEvent_1__pO = 0
+                MiniMapLayer__m_onRemoveGeographicMapCellPositionEvent_1__pO__xGeographicMapCellPositionEvent = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_removeAt_1__hI(MiniMapLayer__uget_positionList((this)), (l_index))
             IF (jexc <> 0) THEN
-                MiniMapLayer__m_onRemoveGeographicMapCellPositionEvent_1__pO = 0
+                MiniMapLayer__m_onRemoveGeographicMapCellPositionEvent_1__pO__xGeographicMapCellPositionEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
-    MiniMapLayer__m_onRemoveGeographicMapCellPositionEvent_1__pO = 0
+    MiniMapLayer__m_onRemoveGeographicMapCellPositionEvent_1__pO__xGeographicMapCellPositionEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MiniMapLayer__m_onGeographicMapCellPositionEvent_1__pO&& (this AS _INTEGER64, p_geographicMapCellPositionEvent AS _INTEGER64)
+FUNCTION MiniMapLayer__m_onGeographicMapCellPositionEvent_1__pO__xGeographicMapCellPositionEvent&& (this AS _INTEGER64, p_geographicMapCellPositionEvent AS _INTEGER64)
     DIM l_geographicMapCellPositionEvent AS _INTEGER64
     DIM l_colorCompositeInterface AS _INTEGER64
     DIM l_layerIndex AS _INTEGER64
@@ -166,13 +166,13 @@ FUNCTION MiniMapLayer__m_onGeographicMapCellPositionEvent_1__pO&& (this AS _INTE
     l_geographicMapCellPositionEvent = p_geographicMapCellPositionEvent
         l_colorCompositeInterface = jm_getSource_0((l_geographicMapCellPositionEvent))
         IF (jexc <> 0) THEN
-            MiniMapLayer__m_onGeographicMapCellPositionEvent_1__pO = 0
+            MiniMapLayer__m_onGeographicMapCellPositionEvent_1__pO__xGeographicMapCellPositionEvent = 0
             EXIT FUNCTION
         END IF
         l_layerIndex = (-1)
         l_size = jm_size_0(MiniMapLayer__uget_list((this)))
         IF (jexc <> 0) THEN
-            MiniMapLayer__m_onGeographicMapCellPositionEvent_1__pO = 0
+            MiniMapLayer__m_onGeographicMapCellPositionEvent_1__pO__xGeographicMapCellPositionEvent = 0
             EXIT FUNCTION
         END IF
         l_nextColorCompositeInterface = 0
@@ -197,56 +197,56 @@ FUNCTION MiniMapLayer__m_onGeographicMapCellPositionEvent_1__pO&& (this AS _INTE
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            MiniMapLayer__m_onGeographicMapCellPositionEvent_1__pO = 0
+            MiniMapLayer__m_onGeographicMapCellPositionEvent_1__pO__xGeographicMapCellPositionEvent = 0
             EXIT FUNCTION
         END IF
         l_geographicMapCellPosition = jm_getInstance_1__hU(MiniMapLayer__uget_geographicMapCellPositionFactory((this)), jm_getGeographicMapCellPosition_0((l_geographicMapCellPositionEvent)))
         IF (jexc <> 0) THEN
-            MiniMapLayer__m_onGeographicMapCellPositionEvent_1__pO = 0
+            MiniMapLayer__m_onGeographicMapCellPositionEvent_1__pO__xGeographicMapCellPositionEvent = 0
             EXIT FUNCTION
         END IF
         l_point = jm_getPoint_0((l_geographicMapCellPosition))
         IF (jexc <> 0) THEN
-            MiniMapLayer__m_onGeographicMapCellPositionEvent_1__pO = 0
+            MiniMapLayer__m_onGeographicMapCellPositionEvent_1__pO__xGeographicMapCellPositionEvent = 0
             EXIT FUNCTION
         END IF
         IF (l_layerIndex = (-1)) THEN
-            jdis = jm_add_1__hO(MiniMapLayer__uget_list((this)), (l_colorCompositeInterface))
+            jdis = jm_add_1__hO__xColorCompositeInterface(MiniMapLayer__uget_list((this)), (l_colorCompositeInterface))
             IF (jexc <> 0) THEN
-                MiniMapLayer__m_onGeographicMapCellPositionEvent_1__pO = 0
+                MiniMapLayer__m_onGeographicMapCellPositionEvent_1__pO__xGeographicMapCellPositionEvent = 0
                 EXIT FUNCTION
             END IF
             l_basicColor = jm_getBasicColorP_0((l_colorCompositeInterface))
             IF (jexc <> 0) THEN
-                MiniMapLayer__m_onGeographicMapCellPositionEvent_1__pO = 0
+                MiniMapLayer__m_onGeographicMapCellPositionEvent_1__pO__xGeographicMapCellPositionEvent = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_add_1__hO(MiniMapLayer__uget_basicColorList((this)), (l_basicColor))
+            jdis = jm_add_1__hO__xBasicColor(MiniMapLayer__uget_basicColorList((this)), (l_basicColor))
             IF (jexc <> 0) THEN
-                MiniMapLayer__m_onGeographicMapCellPositionEvent_1__pO = 0
+                MiniMapLayer__m_onGeographicMapCellPositionEvent_1__pO__xGeographicMapCellPositionEvent = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_add_1__hO(MiniMapLayer__uget_positionList((this)), (l_point))
+            jdis = jm_add_1__hO__xGPoint(MiniMapLayer__uget_positionList((this)), (l_point))
             IF (jexc <> 0) THEN
-                MiniMapLayer__m_onGeographicMapCellPositionEvent_1__pO = 0
+                MiniMapLayer__m_onGeographicMapCellPositionEvent_1__pO__xGeographicMapCellPositionEvent = 0
                 EXIT FUNCTION
             END IF
             l_layerIndex = ji((jm_size_0(MiniMapLayer__uget_basicColorList((this))) - 1))
             IF (jexc <> 0) THEN
-                MiniMapLayer__m_onGeographicMapCellPositionEvent_1__pO = 0
+                MiniMapLayer__m_onGeographicMapCellPositionEvent_1__pO__xGeographicMapCellPositionEvent = 0
                 EXIT FUNCTION
             END IF
         ELSE
-            jdis = jm_set_2__hIO(MiniMapLayer__uget_positionList((this)), (l_layerIndex), (l_point))
+            jdis = jm_set_2__hIO__xint_GPoint(MiniMapLayer__uget_positionList((this)), (l_layerIndex), (l_point))
             IF (jexc <> 0) THEN
-                MiniMapLayer__m_onGeographicMapCellPositionEvent_1__pO = 0
+                MiniMapLayer__m_onGeographicMapCellPositionEvent_1__pO__xGeographicMapCellPositionEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
-    MiniMapLayer__m_onGeographicMapCellPositionEvent_1__pO = 0
+    MiniMapLayer__m_onGeographicMapCellPositionEvent_1__pO__xGeographicMapCellPositionEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MiniMapLayer__m_paintDots_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION MiniMapLayer__m_paintDots_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_localPositionList AS _INTEGER64
     DIM l_localBasicColorList AS _INTEGER64
@@ -260,7 +260,7 @@ FUNCTION MiniMapLayer__m_paintDots_1__pO&& (this AS _INTEGER64, p_graphics AS _I
         l_localBasicColorList = MiniMapLayer__uget_basicColorList((this))
         l_length = jm_size_0((l_localPositionList))
         IF (jexc <> 0) THEN
-            MiniMapLayer__m_paintDots_1__pO = 0
+            MiniMapLayer__m_paintDots_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_point = 0
@@ -285,7 +285,7 @@ FUNCTION MiniMapLayer__m_paintDots_1__pO&& (this AS _INTEGER64, p_graphics AS _I
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_setBasicColorP_1__hO(MiniMapLayer__uget_animationInterface((this)), (l_basicColor))
+            jdis = jm_setBasicColorP_1__hO__xBasicColor(MiniMapLayer__uget_animationInterface((this)), (l_basicColor))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -295,26 +295,26 @@ FUNCTION MiniMapLayer__m_paintDots_1__pO&& (this AS _INTEGER64, p_graphics AS _I
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            MiniMapLayer__m_paintDots_1__pO = 0
+            MiniMapLayer__m_paintDots_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    MiniMapLayer__m_paintDots_1__pO = 0
+    MiniMapLayer__m_paintDots_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MiniMapLayer__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION MiniMapLayer__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-        jdis = jm_paint_1__hO(MiniMapLayer__uget_allBinaryTiledLayer((this)), (l_graphics))
+        jdis = jm_paint_1__hO__xGraphics(MiniMapLayer__uget_allBinaryTiledLayer((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            MiniMapLayer__m_paint_1__pO = 0
+            MiniMapLayer__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_paintDots_1__hO((this), (l_graphics))
+        jdis = jm_paintDots_1__hO__xGraphics((this), (l_graphics))
         IF (jexc <> 0) THEN
-            MiniMapLayer__m_paint_1__pO = 0
+            MiniMapLayer__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    MiniMapLayer__m_paint_1__pO = 0
+    MiniMapLayer__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 

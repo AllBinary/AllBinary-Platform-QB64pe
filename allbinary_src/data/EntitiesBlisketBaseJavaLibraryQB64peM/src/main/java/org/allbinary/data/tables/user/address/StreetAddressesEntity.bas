@@ -83,7 +83,7 @@ FUNCTION StreetAddressesEntity__new_1&& (p_userName AS _INTEGER64)
     StreetAddressesEntity__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StreetAddressesEntity__m_remove_1__pO&& (this AS _INTEGER64, p_index AS _INTEGER64)
+FUNCTION StreetAddressesEntity__m_remove_1__pO__xInteger&& (this AS _INTEGER64, p_index AS _INTEGER64)
     DIM l_index AS _INTEGER64
     DIM l_whereHashMap AS _INTEGER64
     DIM l_e AS _INTEGER64
@@ -97,11 +97,11 @@ FUNCTION StreetAddressesEntity__m_remove_1__pO&& (this AS _INTEGER64, p_index AS
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_put_2__hSO((l_whereHashMap), StreetAddressData__sget_ID, jm_toString_0((l_index)))
+            jdis = jm_put_2__hSO__xString_String((l_whereHashMap), StreetAddressData__sget_ID, jm_toString_0((l_index)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = AbSqlBean__m_deleteWhere_1__hO((this), (l_whereHashMap))
+            jdis = AbSqlBean__m_deleteWhere_1__hO__xHashMap((this), (l_whereHashMap))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -119,30 +119,30 @@ FUNCTION StreetAddressesEntity__m_remove_1__pO&& (this AS _INTEGER64, p_index AS
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(StreetAddressesEntity__uget_logUtil((this)), jgetf_FAILURE(StreetAddressesEntity__uget_commonStrings((this))), (this), jr_str("remove"), (l_e))
                 IF (jexc <> 0) THEN
-                    StreetAddressesEntity__m_remove_1__pO = 0
+                    StreetAddressesEntity__m_remove_1__pO__xInteger = 0
                     EXIT FUNCTION
                 END IF
             END IF
         END IF
         IF (jexc <> 0) THEN
-            StreetAddressesEntity__m_remove_1__pO = 0
+            StreetAddressesEntity__m_remove_1__pO__xInteger = 0
             EXIT FUNCTION
         END IF
-    StreetAddressesEntity__m_remove_1__pO = 0
+    StreetAddressesEntity__m_remove_1__pO__xInteger = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StreetAddressesEntity__m_add_1__pO&& (this AS _INTEGER64, p_address AS _INTEGER64)
+FUNCTION StreetAddressesEntity__m_add_1__pO__xStreetAddress&& (this AS _INTEGER64, p_address AS _INTEGER64)
     DIM l_address AS _INTEGER64
     l_address = p_address
-        jdis = jm_add_2__hOS((this), (l_address), jgetf_INTEGER_MAX_VALUE_STRING(TableDataFactory__s_getInstance_0))
+        jdis = jm_add_2__hOS__xStreetAddress_String((this), (l_address), jgetf_INTEGER_MAX_VALUE_STRING(TableDataFactory__s_getInstance_0))
         IF (jexc <> 0) THEN
-            StreetAddressesEntity__m_add_1__pO = 0
+            StreetAddressesEntity__m_add_1__pO__xStreetAddress = 0
             EXIT FUNCTION
         END IF
-    StreetAddressesEntity__m_add_1__pO = 0
+    StreetAddressesEntity__m_add_1__pO__xStreetAddress = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StreetAddressesEntity__m_add_2__pOS&& (this AS _INTEGER64, p_address AS _INTEGER64, p_index AS _INTEGER64)
+FUNCTION StreetAddressesEntity__m_add_2__pOS__xStreetAddress_String&& (this AS _INTEGER64, p_address AS _INTEGER64, p_index AS _INTEGER64)
     DIM l_address AS _INTEGER64
     DIM l_index AS _INTEGER64
     DIM l_values AS _INTEGER64
@@ -204,7 +204,7 @@ FUNCTION StreetAddressesEntity__m_add_2__pOS&& (this AS _INTEGER64, p_address AS
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = AbSqlBean__m_insert_1__hO((this), (l_values))
+            jdis = AbSqlBean__m_insert_1__hO__xBasicArrayList((this), (l_values))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -226,19 +226,19 @@ FUNCTION StreetAddressesEntity__m_add_2__pOS&& (this AS _INTEGER64, p_address AS
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(StreetAddressesEntity__uget_logUtil((this)), jgetf_FAILURE(StreetAddressesEntity__uget_commonStrings((this))), (this), jr_str("add"), (l_e))
                 IF (jexc <> 0) THEN
-                    StreetAddressesEntity__m_add_2__pOS = 0
+                    StreetAddressesEntity__m_add_2__pOS__xStreetAddress_String = 0
                     EXIT FUNCTION
                 END IF
             END IF
         END IF
         IF (jexc <> 0) THEN
-            StreetAddressesEntity__m_add_2__pOS = 0
+            StreetAddressesEntity__m_add_2__pOS__xStreetAddress_String = 0
             EXIT FUNCTION
         END IF
-    StreetAddressesEntity__m_add_2__pOS = 0
+    StreetAddressesEntity__m_add_2__pOS__xStreetAddress_String = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StreetAddressesEntity__m_update_1__pO&& (this AS _INTEGER64, p_address AS _INTEGER64)
+FUNCTION StreetAddressesEntity__m_update_1__pO__xStreetAddress&& (this AS _INTEGER64, p_address AS _INTEGER64)
     DIM l_address AS _INTEGER64
     DIM l_addressHashMap AS _INTEGER64
     DIM l_whereKeyValuePairs AS _INTEGER64
@@ -261,7 +261,7 @@ FUNCTION StreetAddressesEntity__m_update_1__pO&& (this AS _INTEGER64, p_address 
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = AbSqlBean__m_updateWhere_2__hOO((this), (l_whereKeyValuePairs), (l_addressHashMap))
+            jdis = AbSqlBean__m_updateWhere_2__hOO__xHashMap_HashMap((this), (l_whereKeyValuePairs), (l_addressHashMap))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -283,16 +283,16 @@ FUNCTION StreetAddressesEntity__m_update_1__pO&& (this AS _INTEGER64, p_address 
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(StreetAddressesEntity__uget_logUtil((this)), jgetf_FAILURE(StreetAddressesEntity__uget_commonStrings((this))), (this), jr_str("add"), (l_e))
                 IF (jexc <> 0) THEN
-                    StreetAddressesEntity__m_update_1__pO = 0
+                    StreetAddressesEntity__m_update_1__pO__xStreetAddress = 0
                     EXIT FUNCTION
                 END IF
             END IF
         END IF
         IF (jexc <> 0) THEN
-            StreetAddressesEntity__m_update_1__pO = 0
+            StreetAddressesEntity__m_update_1__pO__xStreetAddress = 0
             EXIT FUNCTION
         END IF
-    StreetAddressesEntity__m_update_1__pO = 0
+    StreetAddressesEntity__m_update_1__pO__xStreetAddress = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION StreetAddressesEntity__m_getLastId_0&& (this AS _INTEGER64)
@@ -324,7 +324,7 @@ FUNCTION StreetAddressesEntity__m_get_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_addressList = AbSqlBean__m_getRows_1__hO((this), (l_keyAndValue))
+            l_addressList = AbSqlBean__m_getRows_1__hO__xHashMap((this), (l_keyAndValue))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -352,7 +352,7 @@ FUNCTION StreetAddressesEntity__m_get_0&& (this AS _INTEGER64)
                     EXIT DO
                 END IF
                 IF (l_streetAddress <> 0) THEN
-                    jdis = jm_add_1__hO((l_streetAddressVector), (l_streetAddress))
+                    jdis = jm_add_1__hO__xStreetAddress((l_streetAddressVector), (l_streetAddress))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -385,7 +385,7 @@ FUNCTION StreetAddressesEntity__m_get_0&& (this AS _INTEGER64)
     StreetAddressesEntity__m_get_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StreetAddressesEntity__m_get_1__pO&& (this AS _INTEGER64, p_index AS _INTEGER64)
+FUNCTION StreetAddressesEntity__m_get_1__pO__xInteger&& (this AS _INTEGER64, p_index AS _INTEGER64)
     DIM l_index AS _INTEGER64
     DIM l_keyAndValue AS _INTEGER64
     DIM l_addressHashMap AS _INTEGER64
@@ -404,15 +404,15 @@ FUNCTION StreetAddressesEntity__m_get_1__pO&& (this AS _INTEGER64, p_index AS _I
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_addressHashMap = AbSqlBean__m_getRow_1__hO((this), (l_keyAndValue))
+            l_addressHashMap = AbSqlBean__m_getRow_1__hO__xHashMap((this), (l_keyAndValue))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             IF (l_addressHashMap <> 0) THEN
-                StreetAddressesEntity__m_get_1__pO = StreetAddress__new_1((l_addressHashMap))
+                StreetAddressesEntity__m_get_1__pO__xInteger = StreetAddress__new_1((l_addressHashMap))
                 EXIT FUNCTION
             ELSE
-                StreetAddressesEntity__m_get_1__pO = 0
+                StreetAddressesEntity__m_get_1__pO__xInteger = 0
                 EXIT FUNCTION
             END IF
             EXIT DO
@@ -423,18 +423,18 @@ FUNCTION StreetAddressesEntity__m_get_1__pO&& (this AS _INTEGER64, p_index AS _I
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(StreetAddressesEntity__uget_logUtil((this)), jgetf_FAILURE(StreetAddressesEntity__uget_commonStrings((this))), (this), jgetf_GET(StreetAddressesEntity__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
-                    StreetAddressesEntity__m_get_1__pO = 0
+                    StreetAddressesEntity__m_get_1__pO__xInteger = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            StreetAddressesEntity__m_get_1__pO = 0
+            StreetAddressesEntity__m_get_1__pO__xInteger = 0
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            StreetAddressesEntity__m_get_1__pO = 0
+            StreetAddressesEntity__m_get_1__pO__xInteger = 0
             EXIT FUNCTION
         END IF
-    StreetAddressesEntity__m_get_1__pO = 0
+    StreetAddressesEntity__m_get_1__pO__xInteger = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION StreetAddressesEntity__m_getDefault_0&& (this AS _INTEGER64)
@@ -459,7 +459,7 @@ FUNCTION StreetAddressesEntity__m_getDefault_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_addressHashMap = AbSqlBean__m_getRow_1__hO((this), (l_updateKeyAndValue))
+            l_addressHashMap = AbSqlBean__m_getRow_1__hO__xHashMap((this), (l_updateKeyAndValue))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -541,7 +541,7 @@ FUNCTION StreetAddressesEntity__m_setDefault_1__pS&& (this AS _INTEGER64, p_valu
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = AbSqlBean__m_updateWhere_2__hOO((this), (l_whereKeyAndValue), (l_updateKeyAndValue))
+                jdis = AbSqlBean__m_updateWhere_2__hOO__xHashMap_HashMap((this), (l_whereKeyAndValue), (l_updateKeyAndValue))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -554,7 +554,7 @@ FUNCTION StreetAddressesEntity__m_setDefault_1__pS&& (this AS _INTEGER64, p_valu
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = AbSqlBean__m_updateWhere_2__hOO((this), (l_whereKeyAndValue), (l_updateKeyAndValue))
+            jdis = AbSqlBean__m_updateWhere_2__hOO__xHashMap_HashMap((this), (l_whereKeyAndValue), (l_updateKeyAndValue))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

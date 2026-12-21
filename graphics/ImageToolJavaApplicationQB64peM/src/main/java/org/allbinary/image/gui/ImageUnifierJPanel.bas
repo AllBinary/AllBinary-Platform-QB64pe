@@ -70,7 +70,7 @@ FUNCTION ImageUnifierJPanel__init_1&& (this AS _INTEGER64, p_imageProcessorInput
             ImageUnifierJPanel__init_1 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setImageProcessorInput_1__hO((this), (l_imageProcessorInput))
+        jdis = jm_setImageProcessorInput_1__hO__xImageProcessorInput((this), (l_imageProcessorInput))
         IF (jexc <> 0) THEN
             ImageUnifierJPanel__init_1 = 0
             EXIT FUNCTION
@@ -158,7 +158,7 @@ FUNCTION ImageUnifierJPanel__m_init_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_setModel_1__hO(ImageUnifierJPanel__uget_imageJList((this)), (l_defaultListModel))
+            jdis = jm_setModel_1__hO__xDefaultListModel(ImageUnifierJPanel__uget_imageJList((this)), (l_defaultListModel))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -235,7 +235,7 @@ FUNCTION ImageUnifierJPanel__m_updateImage_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_averageRatio = jm_getAverage_2__hAI(ImageUnifierJPanel__uget_imagesRatioUtil((this)), (l_tempBufferedImageArray), (l_totalImages))
+            l_averageRatio = jm_getAverage_2__hAI__xBufferedImageA_int(ImageUnifierJPanel__uget_imagesRatioUtil((this)), (l_tempBufferedImageArray), (l_totalImages))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -257,7 +257,7 @@ FUNCTION ImageUnifierJPanel__m_updateImage_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jnot(jm_isEqual_2__hAI(ImageUnifierJPanel__uget_imagesRatioUtil((this)), (l_tempBufferedImageArray), (l_totalImages))) <> 0) THEN
+            IF (jnot(jm_isEqual_2__hAI__xBufferedImageA_int(ImageUnifierJPanel__uget_imagesRatioUtil((this)), (l_tempBufferedImageArray), (l_totalImages))) <> 0) THEN
                 IF (ImageUnifierJPanel__uget_isImageFillIn((this)) <> 0) THEN
                     jdis = jm_setEnabled_1__hZ(ImageUnifierJPanel__uget_fudgeItJButton((this)), 1)
                     IF (jexc <> 0) THEN
@@ -265,7 +265,7 @@ FUNCTION ImageUnifierJPanel__m_updateImage_0&& (this AS _INTEGER64)
                     END IF
                 END IF
             END IF
-            jdis = jm_updateImage_1__hA((this), (l_tempBufferedImageArray))
+            jdis = jm_updateImage_1__hA__xBufferedImageA((this), (l_tempBufferedImageArray))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -338,15 +338,15 @@ FUNCTION ImageUnifierJPanel__m_updateImageWithFudgedImages_0&& (this AS _INTEGER
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_averageRatio = jm_getAverage_2__hAI(ImageUnifierJPanel__uget_imagesRatioUtil((this)), (l_tempBufferedImageArray), (l_totalImages))
+            l_averageRatio = jm_getAverage_2__hAI__xBufferedImageA_int(ImageUnifierJPanel__uget_imagesRatioUtil((this)), (l_tempBufferedImageArray), (l_totalImages))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_fudgedBufferedImageArray = jm_fudge_3__hAID(ImageUnifierJPanel__uget_imagesRatioUtil((this)), (l_tempBufferedImageArray), (l_totalImages), (l_averageRatio))
+            l_fudgedBufferedImageArray = jm_fudge_3__hAID__xBufferedImageA_int_double(ImageUnifierJPanel__uget_imagesRatioUtil((this)), (l_tempBufferedImageArray), (l_totalImages), (l_averageRatio))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_updateImage_1__hA((this), (l_fudgedBufferedImageArray))
+            jdis = jm_updateImage_1__hA__xBufferedImageA((this), (l_fudgedBufferedImageArray))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -368,37 +368,37 @@ FUNCTION ImageUnifierJPanel__m_updateImageWithFudgedImages_0&& (this AS _INTEGER
     ImageUnifierJPanel__m_updateImageWithFudgedImages_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageUnifierJPanel__m_updateImage_1__pA&& (this AS _INTEGER64, p_tempBufferedImageArray AS _INTEGER64)
+FUNCTION ImageUnifierJPanel__m_updateImage_1__pA__xBufferedImageA&& (this AS _INTEGER64, p_tempBufferedImageArray AS _INTEGER64)
     DIM l_tempBufferedImageArray AS _INTEGER64
     DIM l_image AS _INTEGER64
     DIM l_label AS _INTEGER64
     l_tempBufferedImageArray = p_tempBufferedImageArray
         jdis = ImageUnifierJPanel__uset_result((this), jm_getImage_2__hAO(ImageUnifierUtil__s_getInstance_0, (l_tempBufferedImageArray), ImageUnifierJPanel__uget_imageUnifierProperties((this))))
         IF (jexc <> 0) THEN
-            ImageUnifierJPanel__m_updateImage_1__pA = 0
+            ImageUnifierJPanel__m_updateImage_1__pA__xBufferedImageA = 0
             EXIT FUNCTION
         END IF
         l_image = ImageIcon__new_1(ImageUnifierJPanel__uget_result((this)))
         IF (jexc <> 0) THEN
-            ImageUnifierJPanel__m_updateImage_1__pA = 0
+            ImageUnifierJPanel__m_updateImage_1__pA__xBufferedImageA = 0
             EXIT FUNCTION
         END IF
         l_label = JLabel__new_1((l_image))
         IF (jexc <> 0) THEN
-            ImageUnifierJPanel__m_updateImage_1__pA = 0
+            ImageUnifierJPanel__m_updateImage_1__pA__xBufferedImageA = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_add_1__hO(jm_getViewport_0(ImageUnifierJPanel__uget_jScrollPane2((this))), (l_label))
+        jdis = jm_add_1__hO__xJLabel(jm_getViewport_0(ImageUnifierJPanel__uget_jScrollPane2((this))), (l_label))
         IF (jexc <> 0) THEN
-            ImageUnifierJPanel__m_updateImage_1__pA = 0
+            ImageUnifierJPanel__m_updateImage_1__pA__xBufferedImageA = 0
             EXIT FUNCTION
         END IF
         jdis = jm_updateUI_0((this))
         IF (jexc <> 0) THEN
-            ImageUnifierJPanel__m_updateImage_1__pA = 0
+            ImageUnifierJPanel__m_updateImage_1__pA__xBufferedImageA = 0
             EXIT FUNCTION
         END IF
-    ImageUnifierJPanel__m_updateImage_1__pA = 0
+    ImageUnifierJPanel__m_updateImage_1__pA__xBufferedImageA = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageUnifierJPanel__m_updateOnPropertiesChange_0&& (this AS _INTEGER64)
@@ -411,12 +411,12 @@ FUNCTION ImageUnifierJPanel__m_updateOnPropertiesChange_0&& (this AS _INTEGER64)
                 ImageUnifierJPanel__m_updateOnPropertiesChange_0 = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_setRows_1__hO(ImageUnifierJPanel__uget_imageUnifierProperties((this)), Integer__new_1(jm_getText_0(ImageUnifierJPanel__uget_rowsJTextField((this)))))
+            jdis = jm_setRows_1__hO__xInteger(ImageUnifierJPanel__uget_imageUnifierProperties((this)), Integer__new_1(jm_getText_0(ImageUnifierJPanel__uget_rowsJTextField((this)))))
             IF (jexc <> 0) THEN
                 ImageUnifierJPanel__m_updateOnPropertiesChange_0 = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_setColumns_1__hO(ImageUnifierJPanel__uget_imageUnifierProperties((this)), Integer__new_1(jm_getText_0(ImageUnifierJPanel__uget_columnsJTextField((this)))))
+            jdis = jm_setColumns_1__hO__xInteger(ImageUnifierJPanel__uget_imageUnifierProperties((this)), Integer__new_1(jm_getText_0(ImageUnifierJPanel__uget_columnsJTextField((this)))))
             IF (jexc <> 0) THEN
                 ImageUnifierJPanel__m_updateOnPropertiesChange_0 = 0
                 EXIT FUNCTION
@@ -426,7 +426,7 @@ FUNCTION ImageUnifierJPanel__m_updateOnPropertiesChange_0&& (this AS _INTEGER64)
                 ImageUnifierJPanel__m_updateOnPropertiesChange_0 = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_setImageUnifierCell_1__hO(ImageUnifierJPanel__uget_imageUnifierProperties((this)), (l_imageUnifierCell))
+            jdis = jm_setImageUnifierCell_1__hO__xImageUnifierCell(ImageUnifierJPanel__uget_imageUnifierProperties((this)), (l_imageUnifierCell))
             IF (jexc <> 0) THEN
                 ImageUnifierJPanel__m_updateOnPropertiesChange_0 = 0
                 EXIT FUNCTION
@@ -581,17 +581,17 @@ FUNCTION ImageUnifierJPanel__m_initComponents_0&& (this AS _INTEGER64)
             ImageUnifierJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = ImageUnifierJPanel__u_setMinimumSize_1__hO((this), Dimension__new_2(500, 375))
+        jdis = ImageUnifierJPanel__u_setMinimumSize_1__hO__xDimension((this), Dimension__new_2(500, 375))
         IF (jexc <> 0) THEN
             ImageUnifierJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = ImageUnifierJPanel__u_setPreferredSize_1__hO((this), Dimension__new_2(0, 0))
+        jdis = ImageUnifierJPanel__u_setPreferredSize_1__hO__xDimension((this), Dimension__new_2(0, 0))
         IF (jexc <> 0) THEN
             ImageUnifierJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setMinimumSize_1__hO(ImageUnifierJPanel__uget_imageJList((this)), Dimension__new_2(50, 0))
+        jdis = jm_setMinimumSize_1__hO__xDimension(ImageUnifierJPanel__uget_imageJList((this)), Dimension__new_2(50, 0))
         IF (jexc <> 0) THEN
             ImageUnifierJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -606,7 +606,7 @@ FUNCTION ImageUnifierJPanel__m_initComponents_0&& (this AS _INTEGER64)
             ImageUnifierJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addActionListener_1__hO(ImageUnifierJPanel__uget_jButton1((this)), ImageUnifierJPanel_1__new_1((this)))
+        jdis = jm_addActionListener_1__hO__xActionListener(ImageUnifierJPanel__uget_jButton1((this)), ImageUnifierJPanel_1__new_1((this)))
         IF (jexc <> 0) THEN
             ImageUnifierJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -616,7 +616,7 @@ FUNCTION ImageUnifierJPanel__m_initComponents_0&& (this AS _INTEGER64)
             ImageUnifierJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addActionListener_1__hO(ImageUnifierJPanel__uget_upJButton((this)), ImageUnifierJPanel_2__new_1((this)))
+        jdis = jm_addActionListener_1__hO__xActionListener(ImageUnifierJPanel__uget_upJButton((this)), ImageUnifierJPanel_2__new_1((this)))
         IF (jexc <> 0) THEN
             ImageUnifierJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -626,7 +626,7 @@ FUNCTION ImageUnifierJPanel__m_initComponents_0&& (this AS _INTEGER64)
             ImageUnifierJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addActionListener_1__hO(ImageUnifierJPanel__uget_downJButton((this)), ImageUnifierJPanel_3__new_1((this)))
+        jdis = jm_addActionListener_1__hO__xActionListener(ImageUnifierJPanel__uget_downJButton((this)), ImageUnifierJPanel_3__new_1((this)))
         IF (jexc <> 0) THEN
             ImageUnifierJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -636,7 +636,7 @@ FUNCTION ImageUnifierJPanel__m_initComponents_0&& (this AS _INTEGER64)
             ImageUnifierJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addActionListener_1__hO(ImageUnifierJPanel__uget_fudgeItJButton((this)), ImageUnifierJPanel_4__new_1((this)))
+        jdis = jm_addActionListener_1__hO__xActionListener(ImageUnifierJPanel__uget_fudgeItJButton((this)), ImageUnifierJPanel_4__new_1((this)))
         IF (jexc <> 0) THEN
             ImageUnifierJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -651,17 +651,17 @@ FUNCTION ImageUnifierJPanel__m_initComponents_0&& (this AS _INTEGER64)
             ImageUnifierJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addActionListener_1__hO(ImageUnifierJPanel__uget_columnsJTextField((this)), ImageUnifierJPanel_5__new_1((this)))
+        jdis = jm_addActionListener_1__hO__xActionListener(ImageUnifierJPanel__uget_columnsJTextField((this)), ImageUnifierJPanel_5__new_1((this)))
         IF (jexc <> 0) THEN
             ImageUnifierJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addPropertyChangeListener_1__hO(ImageUnifierJPanel__uget_columnsJTextField((this)), ImageUnifierJPanel_6__new_1((this)))
+        jdis = jm_addPropertyChangeListener_1__hO__xPropertyChangeListener(ImageUnifierJPanel__uget_columnsJTextField((this)), ImageUnifierJPanel_6__new_1((this)))
         IF (jexc <> 0) THEN
             ImageUnifierJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addKeyListener_1__hO(ImageUnifierJPanel__uget_columnsJTextField((this)), ImageUnifierJPanel_7__new_1((this)))
+        jdis = jm_addKeyListener_1__hO__xKeyAdapter(ImageUnifierJPanel__uget_columnsJTextField((this)), ImageUnifierJPanel_7__new_1((this)))
         IF (jexc <> 0) THEN
             ImageUnifierJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -676,7 +676,7 @@ FUNCTION ImageUnifierJPanel__m_initComponents_0&& (this AS _INTEGER64)
             ImageUnifierJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addActionListener_1__hO(ImageUnifierJPanel__uget_rowsJTextField((this)), ImageUnifierJPanel_8__new_1((this)))
+        jdis = jm_addActionListener_1__hO__xActionListener(ImageUnifierJPanel__uget_rowsJTextField((this)), ImageUnifierJPanel_8__new_1((this)))
         IF (jexc <> 0) THEN
             ImageUnifierJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -691,7 +691,7 @@ FUNCTION ImageUnifierJPanel__m_initComponents_0&& (this AS _INTEGER64)
             ImageUnifierJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addActionListener_1__hO(ImageUnifierJPanel__uget_cellWidthJTextField((this)), ImageUnifierJPanel_9__new_1((this)))
+        jdis = jm_addActionListener_1__hO__xActionListener(ImageUnifierJPanel__uget_cellWidthJTextField((this)), ImageUnifierJPanel_9__new_1((this)))
         IF (jexc <> 0) THEN
             ImageUnifierJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -706,7 +706,7 @@ FUNCTION ImageUnifierJPanel__m_initComponents_0&& (this AS _INTEGER64)
             ImageUnifierJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addActionListener_1__hO(ImageUnifierJPanel__uget_cellHeightJTextField((this)), ImageUnifierJPanel_10__new_1((this)))
+        jdis = jm_addActionListener_1__hO__xActionListener(ImageUnifierJPanel__uget_cellHeightJTextField((this)), ImageUnifierJPanel_10__new_1((this)))
         IF (jexc <> 0) THEN
             ImageUnifierJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -736,7 +736,7 @@ FUNCTION ImageUnifierJPanel__m_initComponents_0&& (this AS _INTEGER64)
             ImageUnifierJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addActionListener_1__hO(ImageUnifierJPanel__uget_jButton2((this)), ImageUnifierJPanel_11__new_1((this)))
+        jdis = jm_addActionListener_1__hO__xActionListener(ImageUnifierJPanel__uget_jButton2((this)), ImageUnifierJPanel_11__new_1((this)))
         IF (jexc <> 0) THEN
             ImageUnifierJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -746,7 +746,7 @@ FUNCTION ImageUnifierJPanel__m_initComponents_0&& (this AS _INTEGER64)
             ImageUnifierJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addActionListener_1__hO(ImageUnifierJPanel__uget_jButtonOrder((this)), ImageUnifierJPanel_12__new_1((this)))
+        jdis = jm_addActionListener_1__hO__xActionListener(ImageUnifierJPanel__uget_jButtonOrder((this)), ImageUnifierJPanel_12__new_1((this)))
         IF (jexc <> 0) THEN
             ImageUnifierJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -756,17 +756,17 @@ FUNCTION ImageUnifierJPanel__m_initComponents_0&& (this AS _INTEGER64)
             ImageUnifierJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setLayout_1__hO(ImageUnifierJPanel__uget_jPanel1((this)), (l_jPanel1Layout))
+        jdis = jm_setLayout_1__hO__xGroupLayout(ImageUnifierJPanel__uget_jPanel1((this)), (l_jPanel1Layout))
         IF (jexc <> 0) THEN
             ImageUnifierJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setHorizontalGroup_1__hU((l_jPanel1Layout), jm_addGroup_2__hUU(jm_createParallelGroup_1__hU((l_jPanel1Layout), jgetf_LEADING(GroupLayout__sget_Alignment)), jgetf_TRAILING(GroupLayout__sget_Alignment), jm_addContainerGap_0(jm_addGroup_1__hU(jm_addContainerGap_0(jm_createSequentialGroup_0((l_jPanel1Layout))), jm_addComponent_4__hOUII(jm_addGroup_2__hUU(jm_addComponent_5__hOUUII(jm_addComponent_5__hOUUII(jm_addComponent_5__hOUUII(jm_addComponent_5__hOUUII(jm_addComponent_5__hOUUII(jm_addComponent_5__hOUUII(jm_addComponent_5__hOUUII(jm_addGroup_2__hUU(jm_addGroup_2__hUU(jm_addComponent_5__hOUUII(jm_addGroup_1__hU(jm_addComponent_4__hOUII(jm_createParallelGroup_1__hU((l_jPanel1Layout), jgetf_TRAILING(GroupLayout__sget_Alignment)), ImageUnifierJPanel__uget_jButton1((this)), GroupLayout__sget_DEFAULT_SIZE, 151, Short__sget_MAX_VALUE), jm_addComponent_4__hOUIU(jm_addPreferredGap_3__hUII(jm_addComponent_4__hOUIU(jm_createSequentialGroup_0((l_jPanel1Layout)), ImageUnifierJPanel__uget_upJButton((this)), GroupLayout__sget_PREFERRED_SIZE, 71, GroupLayout__sget_PREFERRED_SIZE), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement), 10, Short__sget_MAX_VALUE), ImageUnifierJPanel__uget_downJButton((this)), GroupLayout__sget_PREFERRED_SIZE, 70, GroupLayout__sget_PREFERRED_SIZE)), ImageUnifierJPanel__uget_fudgeItJButton((this)), jgetf_LEADING(GroupLayout__sget_Alignment), GroupLayout__sget_DEFAULT_SIZE, 151, Short__sget_MAX_VALUE), jgetf_LEADING(GroupLayout__sget_Alignment), jm_addPreferredGap_3__hUIU(jm_addComponent_1__hO(jm_createSequentialGroup_0((l_jPanel1Layout)), ImageUnifierJPanel__uget_jLabel3((this))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement), 99, GroupLayout__sget_PREFERRED_SIZE)), jgetf_LEADING(GroupLayout__sget_Alignment), jm_addPreferredGap_3__hUIU(jm_addComponent_1__hO(jm_createSequentialGroup_0((l_jPanel1Layout)), ImageUnifierJPanel__uget_jLabel4((this))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement), 96, GroupLayout__sget_PREFERRED_SIZE)), ImageUnifierJPanel__uget_avgRatioJTextField((this)), jgetf_LEADING(GroupLayout__sget_Alignment), GroupLayout__sget_DEFAULT_SIZE, 151, Short__sget_MAX_VALUE), ImageUnifierJPanel__uget_jLabel6((this)), jgetf_LEADING(GroupLayout__sget_Alignment), GroupLayout__sget_DEFAULT_SIZE, 151, Short__sget_MAX_VALUE), ImageUnifierJPanel__uget_cellRatioJTextField((this)), jgetf_LEADING(GroupLayout__sget_Alignment), GroupLayout__sget_DEFAULT_SIZE, 151, Short__sget_MAX_VALUE), ImageUnifierJPanel__uget_jLabel5((this)), jgetf_LEADING(GroupLayout__sget_Alignment), GroupLayout__sget_DEFAULT_SIZE, 151, Short__sget_MAX_VALUE), ImageUnifierJPanel__uget_cellHeightJTextField((this)), jgetf_LEADING(GroupLayout__sget_Alignment), GroupLayout__sget_DEFAULT_SIZE, 151, Short__sget_MAX_VALUE), ImageUnifierJPanel__uget_cellWidthJTextField((this)), jgetf_LEADING(GroupLayout__sget_Alignment), GroupLayout__sget_DEFAULT_SIZE, 151, Short__sget_MAX_VALUE), ImageUnifierJPanel__uget_jButton2((this)), jgetf_LEADING(GroupLayout__sget_Alignment), GroupLayout__sget_DEFAULT_SIZE, 151, Short__sget_MAX_VALUE), jgetf_LEADING(GroupLayout__sget_Alignment), jm_addGroup_1__hU(jm_addPreferredGap_1__hU(jm_addGroup_1__hU(jm_createSequentialGroup_0((l_jPanel1Layout)), jm_addComponent_1__hO(jm_addComponent_1__hO(jm_createParallelGroup_1__hU((l_jPanel1Layout), jgetf_LEADING(GroupLayout__sget_Alignment)), ImageUnifierJPanel__uget_jLabel2((this))), ImageUnifierJPanel__uget_jLabel1((this)))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), jm_addGroup_1__hU(jm_addComponent_4__hOUII(jm_createParallelGroup_1__hU((l_jPanel1Layout), jgetf_LEADING(GroupLayout__sget_Alignment)), ImageUnifierJPanel__uget_rowsJTextField((this)), GroupLayout__sget_DEFAULT_SIZE, 103, Short__sget_MAX_VALUE), jm_addGap_3__hIII(jm_addComponent_4__hOUII(jm_createSequentialGroup_0((l_jPanel1Layout)), ImageUnifierJPanel__uget_columnsJTextField((this)), GroupLayout__sget_DEFAULT_SIZE, 102, Short__sget_MAX_VALUE), 1, 1, 1)))), ImageUnifierJPanel__uget_jButtonOrder((this)), GroupLayout__sget_DEFAULT_SIZE, 151, Short__sget_MAX_VALUE)))))
+        jdis = jm_setHorizontalGroup_1__hU((l_jPanel1Layout), jm_addGroup_2__hUU(jm_createParallelGroup_1__hU((l_jPanel1Layout), jgetf_LEADING(GroupLayout__sget_Alignment)), jgetf_TRAILING(GroupLayout__sget_Alignment), jm_addContainerGap_0(jm_addGroup_1__hU(jm_addContainerGap_0(jm_createSequentialGroup_0((l_jPanel1Layout))), jm_addComponent_4__hOUII(jm_addGroup_2__hUU(jm_addComponent_5__hOUUII(jm_addComponent_5__hOUUII(jm_addComponent_5__hOUUII(jm_addComponent_5__hOUUII(jm_addComponent_5__hOUUII(jm_addComponent_5__hOUUII(jm_addComponent_5__hOUUII(jm_addGroup_2__hUU(jm_addGroup_2__hUU(jm_addComponent_5__hOUUII(jm_addGroup_1__hU(jm_addComponent_4__hOUII(jm_createParallelGroup_1__hU((l_jPanel1Layout), jgetf_TRAILING(GroupLayout__sget_Alignment)), ImageUnifierJPanel__uget_jButton1((this)), GroupLayout__sget_DEFAULT_SIZE, 151, Short__sget_MAX_VALUE), jm_addComponent_4__hOUIU(jm_addPreferredGap_3__hUII(jm_addComponent_4__hOUIU(jm_createSequentialGroup_0((l_jPanel1Layout)), ImageUnifierJPanel__uget_upJButton((this)), GroupLayout__sget_PREFERRED_SIZE, 71, GroupLayout__sget_PREFERRED_SIZE), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement), 10, Short__sget_MAX_VALUE), ImageUnifierJPanel__uget_downJButton((this)), GroupLayout__sget_PREFERRED_SIZE, 70, GroupLayout__sget_PREFERRED_SIZE)), ImageUnifierJPanel__uget_fudgeItJButton((this)), jgetf_LEADING(GroupLayout__sget_Alignment), GroupLayout__sget_DEFAULT_SIZE, 151, Short__sget_MAX_VALUE), jgetf_LEADING(GroupLayout__sget_Alignment), jm_addPreferredGap_3__hUIU(jm_addComponent_1__hO__xJLabel(jm_createSequentialGroup_0((l_jPanel1Layout)), ImageUnifierJPanel__uget_jLabel3((this))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement), 99, GroupLayout__sget_PREFERRED_SIZE)), jgetf_LEADING(GroupLayout__sget_Alignment), jm_addPreferredGap_3__hUIU(jm_addComponent_1__hO__xJLabel(jm_createSequentialGroup_0((l_jPanel1Layout)), ImageUnifierJPanel__uget_jLabel4((this))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement), 96, GroupLayout__sget_PREFERRED_SIZE)), ImageUnifierJPanel__uget_avgRatioJTextField((this)), jgetf_LEADING(GroupLayout__sget_Alignment), GroupLayout__sget_DEFAULT_SIZE, 151, Short__sget_MAX_VALUE), ImageUnifierJPanel__uget_jLabel6((this)), jgetf_LEADING(GroupLayout__sget_Alignment), GroupLayout__sget_DEFAULT_SIZE, 151, Short__sget_MAX_VALUE), ImageUnifierJPanel__uget_cellRatioJTextField((this)), jgetf_LEADING(GroupLayout__sget_Alignment), GroupLayout__sget_DEFAULT_SIZE, 151, Short__sget_MAX_VALUE), ImageUnifierJPanel__uget_jLabel5((this)), jgetf_LEADING(GroupLayout__sget_Alignment), GroupLayout__sget_DEFAULT_SIZE, 151, Short__sget_MAX_VALUE), ImageUnifierJPanel__uget_cellHeightJTextField((this)), jgetf_LEADING(GroupLayout__sget_Alignment), GroupLayout__sget_DEFAULT_SIZE, 151, Short__sget_MAX_VALUE), ImageUnifierJPanel__uget_cellWidthJTextField((this)), jgetf_LEADING(GroupLayout__sget_Alignment), GroupLayout__sget_DEFAULT_SIZE, 151, Short__sget_MAX_VALUE), ImageUnifierJPanel__uget_jButton2((this)), jgetf_LEADING(GroupLayout__sget_Alignment), GroupLayout__sget_DEFAULT_SIZE, 151, Short__sget_MAX_VALUE), jgetf_LEADING(GroupLayout__sget_Alignment), jm_addGroup_1__hU(jm_addPreferredGap_1__hU(jm_addGroup_1__hU(jm_createSequentialGroup_0((l_jPanel1Layout)), jm_addComponent_1__hO__xJLabel(jm_addComponent_1__hO__xJLabel(jm_createParallelGroup_1__hU((l_jPanel1Layout), jgetf_LEADING(GroupLayout__sget_Alignment)), ImageUnifierJPanel__uget_jLabel2((this))), ImageUnifierJPanel__uget_jLabel1((this)))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), jm_addGroup_1__hU(jm_addComponent_4__hOUII(jm_createParallelGroup_1__hU((l_jPanel1Layout), jgetf_LEADING(GroupLayout__sget_Alignment)), ImageUnifierJPanel__uget_rowsJTextField((this)), GroupLayout__sget_DEFAULT_SIZE, 103, Short__sget_MAX_VALUE), jm_addGap_3__hIII(jm_addComponent_4__hOUII(jm_createSequentialGroup_0((l_jPanel1Layout)), ImageUnifierJPanel__uget_columnsJTextField((this)), GroupLayout__sget_DEFAULT_SIZE, 102, Short__sget_MAX_VALUE), 1, 1, 1)))), ImageUnifierJPanel__uget_jButtonOrder((this)), GroupLayout__sget_DEFAULT_SIZE, 151, Short__sget_MAX_VALUE)))))
         IF (jexc <> 0) THEN
             ImageUnifierJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setVerticalGroup_1__hU((l_jPanel1Layout), jm_addGroup_1__hU(jm_createParallelGroup_1__hU((l_jPanel1Layout), jgetf_LEADING(GroupLayout__sget_Alignment)), jm_addGap_3__hIII(jm_addComponent_4__hOUUU(jm_addPreferredGap_1__hU(jm_addComponent_1__hO(jm_addGap_3__hIII(jm_addComponent_4__hOUUU(jm_addPreferredGap_3__hUUI(jm_addComponent_1__hO(jm_addPreferredGap_1__hU(jm_addComponent_1__hO(jm_addPreferredGap_1__hU(jm_addComponent_4__hOUUU(jm_addPreferredGap_1__hU(jm_addComponent_1__hO(jm_addPreferredGap_1__hU(jm_addComponent_4__hOUUU(jm_addPreferredGap_1__hU(jm_addComponent_1__hO(jm_addPreferredGap_1__hU(jm_addGroup_1__hU(jm_addPreferredGap_1__hU(jm_addGroup_1__hU(jm_addPreferredGap_1__hU(jm_addComponent_1__hO(jm_addPreferredGap_1__hU(jm_addComponent_1__hO(jm_addPreferredGap_1__hU(jm_addGroup_1__hU(jm_addPreferredGap_1__hU(jm_addComponent_1__hO(jm_addContainerGap_0(jm_createSequentialGroup_0((l_jPanel1Layout))), ImageUnifierJPanel__uget_jButton1((this))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), jm_addComponent_1__hO(jm_addComponent_1__hO(jm_createParallelGroup_1__hU((l_jPanel1Layout), jgetf_BASELINE(GroupLayout__sget_Alignment)), ImageUnifierJPanel__uget_upJButton((this))), ImageUnifierJPanel__uget_downJButton((this)))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), ImageUnifierJPanel__uget_jButtonOrder((this))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), ImageUnifierJPanel__uget_fudgeItJButton((this))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), jm_addComponent_4__hOUUU(jm_addComponent_1__hO(jm_createParallelGroup_1__hU((l_jPanel1Layout), jgetf_BASELINE(GroupLayout__sget_Alignment)), ImageUnifierJPanel__uget_jLabel2((this))), ImageUnifierJPanel__uget_columnsJTextField((this)), GroupLayout__sget_PREFERRED_SIZE, GroupLayout__sget_DEFAULT_SIZE, GroupLayout__sget_PREFERRED_SIZE)), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), jm_addComponent_4__hOUUU(jm_addComponent_1__hO(jm_createParallelGroup_1__hU((l_jPanel1Layout), jgetf_BASELINE(GroupLayout__sget_Alignment)), ImageUnifierJPanel__uget_jLabel1((this))), ImageUnifierJPanel__uget_rowsJTextField((this)), GroupLayout__sget_PREFERRED_SIZE, GroupLayout__sget_DEFAULT_SIZE, GroupLayout__sget_PREFERRED_SIZE)), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), ImageUnifierJPanel__uget_jLabel3((this))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), ImageUnifierJPanel__uget_cellWidthJTextField((this)), GroupLayout__sget_PREFERRED_SIZE, GroupLayout__sget_DEFAULT_SIZE, GroupLayout__sget_PREFERRED_SIZE), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), ImageUnifierJPanel__uget_jLabel4((this))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), ImageUnifierJPanel__uget_cellHeightJTextField((this)), GroupLayout__sget_PREFERRED_SIZE, GroupLayout__sget_DEFAULT_SIZE, GroupLayout__sget_PREFERRED_SIZE), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), ImageUnifierJPanel__uget_jButton2((this))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), ImageUnifierJPanel__uget_jLabel5((this))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement), GroupLayout__sget_DEFAULT_SIZE, Short__sget_MAX_VALUE), ImageUnifierJPanel__uget_cellRatioJTextField((this)), GroupLayout__sget_PREFERRED_SIZE, GroupLayout__sget_DEFAULT_SIZE, GroupLayout__sget_PREFERRED_SIZE), 7, 7, 7), ImageUnifierJPanel__uget_jLabel6((this))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), ImageUnifierJPanel__uget_avgRatioJTextField((this)), GroupLayout__sget_PREFERRED_SIZE, GroupLayout__sget_DEFAULT_SIZE, GroupLayout__sget_PREFERRED_SIZE), 66, 66, 66)))
+        jdis = jm_setVerticalGroup_1__hU((l_jPanel1Layout), jm_addGroup_1__hU(jm_createParallelGroup_1__hU((l_jPanel1Layout), jgetf_LEADING(GroupLayout__sget_Alignment)), jm_addGap_3__hIII(jm_addComponent_4__hOUUU(jm_addPreferredGap_1__hU(jm_addComponent_1__hO__xJLabel(jm_addGap_3__hIII(jm_addComponent_4__hOUUU(jm_addPreferredGap_3__hUUI(jm_addComponent_1__hO__xJLabel(jm_addPreferredGap_1__hU(jm_addComponent_1__hO__xJButton(jm_addPreferredGap_1__hU(jm_addComponent_4__hOUUU(jm_addPreferredGap_1__hU(jm_addComponent_1__hO__xJLabel(jm_addPreferredGap_1__hU(jm_addComponent_4__hOUUU(jm_addPreferredGap_1__hU(jm_addComponent_1__hO__xJLabel(jm_addPreferredGap_1__hU(jm_addGroup_1__hU(jm_addPreferredGap_1__hU(jm_addGroup_1__hU(jm_addPreferredGap_1__hU(jm_addComponent_1__hO__xJButton(jm_addPreferredGap_1__hU(jm_addComponent_1__hO__xJButton(jm_addPreferredGap_1__hU(jm_addGroup_1__hU(jm_addPreferredGap_1__hU(jm_addComponent_1__hO__xJButton(jm_addContainerGap_0(jm_createSequentialGroup_0((l_jPanel1Layout))), ImageUnifierJPanel__uget_jButton1((this))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), jm_addComponent_1__hO__xJButton(jm_addComponent_1__hO__xJButton(jm_createParallelGroup_1__hU((l_jPanel1Layout), jgetf_BASELINE(GroupLayout__sget_Alignment)), ImageUnifierJPanel__uget_upJButton((this))), ImageUnifierJPanel__uget_downJButton((this)))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), ImageUnifierJPanel__uget_jButtonOrder((this))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), ImageUnifierJPanel__uget_fudgeItJButton((this))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), jm_addComponent_4__hOUUU(jm_addComponent_1__hO__xJLabel(jm_createParallelGroup_1__hU((l_jPanel1Layout), jgetf_BASELINE(GroupLayout__sget_Alignment)), ImageUnifierJPanel__uget_jLabel2((this))), ImageUnifierJPanel__uget_columnsJTextField((this)), GroupLayout__sget_PREFERRED_SIZE, GroupLayout__sget_DEFAULT_SIZE, GroupLayout__sget_PREFERRED_SIZE)), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), jm_addComponent_4__hOUUU(jm_addComponent_1__hO__xJLabel(jm_createParallelGroup_1__hU((l_jPanel1Layout), jgetf_BASELINE(GroupLayout__sget_Alignment)), ImageUnifierJPanel__uget_jLabel1((this))), ImageUnifierJPanel__uget_rowsJTextField((this)), GroupLayout__sget_PREFERRED_SIZE, GroupLayout__sget_DEFAULT_SIZE, GroupLayout__sget_PREFERRED_SIZE)), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), ImageUnifierJPanel__uget_jLabel3((this))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), ImageUnifierJPanel__uget_cellWidthJTextField((this)), GroupLayout__sget_PREFERRED_SIZE, GroupLayout__sget_DEFAULT_SIZE, GroupLayout__sget_PREFERRED_SIZE), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), ImageUnifierJPanel__uget_jLabel4((this))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), ImageUnifierJPanel__uget_cellHeightJTextField((this)), GroupLayout__sget_PREFERRED_SIZE, GroupLayout__sget_DEFAULT_SIZE, GroupLayout__sget_PREFERRED_SIZE), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), ImageUnifierJPanel__uget_jButton2((this))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), ImageUnifierJPanel__uget_jLabel5((this))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement), GroupLayout__sget_DEFAULT_SIZE, Short__sget_MAX_VALUE), ImageUnifierJPanel__uget_cellRatioJTextField((this)), GroupLayout__sget_PREFERRED_SIZE, GroupLayout__sget_DEFAULT_SIZE, GroupLayout__sget_PREFERRED_SIZE), 7, 7, 7), ImageUnifierJPanel__uget_jLabel6((this))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), ImageUnifierJPanel__uget_avgRatioJTextField((this)), GroupLayout__sget_PREFERRED_SIZE, GroupLayout__sget_DEFAULT_SIZE, GroupLayout__sget_PREFERRED_SIZE), 66, 66, 66)))
         IF (jexc <> 0) THEN
             ImageUnifierJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -776,7 +776,7 @@ FUNCTION ImageUnifierJPanel__m_initComponents_0&& (this AS _INTEGER64)
             ImageUnifierJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setLayout_1__hO((this), (l_layout))
+        jdis = jm_setLayout_1__hO__xGroupLayout((this), (l_layout))
         IF (jexc <> 0) THEN
             ImageUnifierJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -794,91 +794,91 @@ FUNCTION ImageUnifierJPanel__m_initComponents_0&& (this AS _INTEGER64)
     ImageUnifierJPanel__m_initComponents_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageUnifierJPanel__m_jButton2ActionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ImageUnifierJPanel__m_jButton2ActionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
         jdis = jm_updateOnPropertiesChange_0((this))
         IF (jexc <> 0) THEN
-            ImageUnifierJPanel__m_jButton2ActionPerformed_1__pO = 0
+            ImageUnifierJPanel__m_jButton2ActionPerformed_1__pO__xActionEvent = 0
             EXIT FUNCTION
         END IF
-    ImageUnifierJPanel__m_jButton2ActionPerformed_1__pO = 0
+    ImageUnifierJPanel__m_jButton2ActionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageUnifierJPanel__m_columnsJTextFieldKeyPressed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ImageUnifierJPanel__m_columnsJTextFieldKeyPressed_1__pO__xAwtKeyEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-    ImageUnifierJPanel__m_columnsJTextFieldKeyPressed_1__pO = 0
+    ImageUnifierJPanel__m_columnsJTextFieldKeyPressed_1__pO__xAwtKeyEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageUnifierJPanel__m_columnsJTextFieldKeyTyped_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ImageUnifierJPanel__m_columnsJTextFieldKeyTyped_1__pO__xAwtKeyEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-    ImageUnifierJPanel__m_columnsJTextFieldKeyTyped_1__pO = 0
+    ImageUnifierJPanel__m_columnsJTextFieldKeyTyped_1__pO__xAwtKeyEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageUnifierJPanel__m_columnsJTextFieldPropertyChange_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ImageUnifierJPanel__m_columnsJTextFieldPropertyChange_1__pO__xPropertyChangeEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-    ImageUnifierJPanel__m_columnsJTextFieldPropertyChange_1__pO = 0
+    ImageUnifierJPanel__m_columnsJTextFieldPropertyChange_1__pO__xPropertyChangeEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageUnifierJPanel__m_fudgeItJButtonActionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ImageUnifierJPanel__m_fudgeItJButtonActionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
         jdis = jm_updateImageWithFudgedImages_0((this))
         IF (jexc <> 0) THEN
-            ImageUnifierJPanel__m_fudgeItJButtonActionPerformed_1__pO = 0
+            ImageUnifierJPanel__m_fudgeItJButtonActionPerformed_1__pO__xActionEvent = 0
             EXIT FUNCTION
         END IF
-    ImageUnifierJPanel__m_fudgeItJButtonActionPerformed_1__pO = 0
+    ImageUnifierJPanel__m_fudgeItJButtonActionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageUnifierJPanel__m_cellHeightJTextFieldActionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ImageUnifierJPanel__m_cellHeightJTextFieldActionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
         jdis = jm_updateOnPropertiesChange_0((this))
         IF (jexc <> 0) THEN
-            ImageUnifierJPanel__m_cellHeightJTextFieldActionPerformed_1__pO = 0
+            ImageUnifierJPanel__m_cellHeightJTextFieldActionPerformed_1__pO__xActionEvent = 0
             EXIT FUNCTION
         END IF
-    ImageUnifierJPanel__m_cellHeightJTextFieldActionPerformed_1__pO = 0
+    ImageUnifierJPanel__m_cellHeightJTextFieldActionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageUnifierJPanel__m_cellWidthJTextFieldActionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ImageUnifierJPanel__m_cellWidthJTextFieldActionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
         jdis = jm_updateOnPropertiesChange_0((this))
         IF (jexc <> 0) THEN
-            ImageUnifierJPanel__m_cellWidthJTextFieldActionPerformed_1__pO = 0
+            ImageUnifierJPanel__m_cellWidthJTextFieldActionPerformed_1__pO__xActionEvent = 0
             EXIT FUNCTION
         END IF
-    ImageUnifierJPanel__m_cellWidthJTextFieldActionPerformed_1__pO = 0
+    ImageUnifierJPanel__m_cellWidthJTextFieldActionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageUnifierJPanel__m_columnsJTextFieldActionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ImageUnifierJPanel__m_columnsJTextFieldActionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
         jdis = jm_updateOnPropertiesChange_0((this))
         IF (jexc <> 0) THEN
-            ImageUnifierJPanel__m_columnsJTextFieldActionPerformed_1__pO = 0
+            ImageUnifierJPanel__m_columnsJTextFieldActionPerformed_1__pO__xActionEvent = 0
             EXIT FUNCTION
         END IF
-    ImageUnifierJPanel__m_columnsJTextFieldActionPerformed_1__pO = 0
+    ImageUnifierJPanel__m_columnsJTextFieldActionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageUnifierJPanel__m_rowsJTextFieldActionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ImageUnifierJPanel__m_rowsJTextFieldActionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
         jdis = jm_updateOnPropertiesChange_0((this))
         IF (jexc <> 0) THEN
-            ImageUnifierJPanel__m_rowsJTextFieldActionPerformed_1__pO = 0
+            ImageUnifierJPanel__m_rowsJTextFieldActionPerformed_1__pO__xActionEvent = 0
             EXIT FUNCTION
         END IF
-    ImageUnifierJPanel__m_rowsJTextFieldActionPerformed_1__pO = 0
+    ImageUnifierJPanel__m_rowsJTextFieldActionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageUnifierJPanel__m_jButton1ActionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ImageUnifierJPanel__m_jButton1ActionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     DIM l_fileArray AS _INTEGER64
     DIM l_file AS _INTEGER64
@@ -916,7 +916,7 @@ FUNCTION ImageUnifierJPanel__m_jButton1ActionPerformed_1__pO&& (this AS _INTEGER
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_saveWithBatik_2__hUO(ImagePersistanceUtil__s_getInstance_0, FileWrapperUtil__s_wrapFile_1__hO((l_outputFile)), ImageUnifierJPanel__uget_result((this)))
+            jdis = jm_saveWithBatik_2__hUO(ImagePersistanceUtil__s_getInstance_0, FileWrapperUtil__s_wrapFile_1__hO__xFile((l_outputFile)), ImageUnifierJPanel__uget_result((this)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -927,18 +927,18 @@ FUNCTION ImageUnifierJPanel__m_jButton1ActionPerformed_1__pO&& (this AS _INTEGER
             jexc = 0
             jdis = jm_put_4__hSOSU(ImageUnifierJPanel__uget_logUtil((this)), jgetf_EXCEPTION(ImageUnifierJPanel__uget_commonStrings((this))), (this), jr_str("jButton1ActionPerformed"), (l_e))
             IF (jexc <> 0) THEN
-                ImageUnifierJPanel__m_jButton1ActionPerformed_1__pO = 0
+                ImageUnifierJPanel__m_jButton1ActionPerformed_1__pO__xActionEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            ImageUnifierJPanel__m_jButton1ActionPerformed_1__pO = 0
+            ImageUnifierJPanel__m_jButton1ActionPerformed_1__pO__xActionEvent = 0
             EXIT FUNCTION
         END IF
-    ImageUnifierJPanel__m_jButton1ActionPerformed_1__pO = 0
+    ImageUnifierJPanel__m_jButton1ActionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageUnifierJPanel__m_downJButtonActionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ImageUnifierJPanel__m_downJButtonActionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     DIM l_index AS _INTEGER64
     DIM l_defaultListModel AS _INTEGER64
@@ -946,40 +946,40 @@ FUNCTION ImageUnifierJPanel__m_downJButtonActionPerformed_1__pO&& (this AS _INTE
     l_evt = p_evt
         l_index = jm_getSelectedIndex_0(ImageUnifierJPanel__uget_imageJList((this)))
         IF (jexc <> 0) THEN
-            ImageUnifierJPanel__m_downJButtonActionPerformed_1__pO = 0
+            ImageUnifierJPanel__m_downJButtonActionPerformed_1__pO__xActionEvent = 0
             EXIT FUNCTION
         END IF
         l_defaultListModel = jm_getModel_0(ImageUnifierJPanel__uget_imageJList((this)))
         IF (jexc <> 0) THEN
-            ImageUnifierJPanel__m_downJButtonActionPerformed_1__pO = 0
+            ImageUnifierJPanel__m_downJButtonActionPerformed_1__pO__xActionEvent = 0
             EXIT FUNCTION
         END IF
         IF ((l_index >= 0) _ANDALSO (ji((l_index + 1)) < jm_size_0((l_defaultListModel)))) THEN
             l_indexedImageIcon = jm_removeAt_1((l_defaultListModel), (l_index))
             IF (jexc <> 0) THEN
-                ImageUnifierJPanel__m_downJButtonActionPerformed_1__pO = 0
+                ImageUnifierJPanel__m_downJButtonActionPerformed_1__pO__xActionEvent = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_insertElementAt_2__hOI((l_defaultListModel), (l_indexedImageIcon), ji((l_index + 1)))
+            jdis = jm_insertElementAt_2__hOI__xImageIconUnique_int((l_defaultListModel), (l_indexedImageIcon), ji((l_index + 1)))
             IF (jexc <> 0) THEN
-                ImageUnifierJPanel__m_downJButtonActionPerformed_1__pO = 0
+                ImageUnifierJPanel__m_downJButtonActionPerformed_1__pO__xActionEvent = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_setSelectedIndex_1__hI(ImageUnifierJPanel__uget_imageJList((this)), ji((l_index + 1)))
             IF (jexc <> 0) THEN
-                ImageUnifierJPanel__m_downJButtonActionPerformed_1__pO = 0
+                ImageUnifierJPanel__m_downJButtonActionPerformed_1__pO__xActionEvent = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_updateImage_0((this))
             IF (jexc <> 0) THEN
-                ImageUnifierJPanel__m_downJButtonActionPerformed_1__pO = 0
+                ImageUnifierJPanel__m_downJButtonActionPerformed_1__pO__xActionEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
-    ImageUnifierJPanel__m_downJButtonActionPerformed_1__pO = 0
+    ImageUnifierJPanel__m_downJButtonActionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageUnifierJPanel__m_upJButtonActionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ImageUnifierJPanel__m_upJButtonActionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     DIM l_index AS _INTEGER64
     DIM l_defaultListModel AS _INTEGER64
@@ -987,40 +987,40 @@ FUNCTION ImageUnifierJPanel__m_upJButtonActionPerformed_1__pO&& (this AS _INTEGE
     l_evt = p_evt
         l_index = jm_getSelectedIndex_0(ImageUnifierJPanel__uget_imageJList((this)))
         IF (jexc <> 0) THEN
-            ImageUnifierJPanel__m_upJButtonActionPerformed_1__pO = 0
+            ImageUnifierJPanel__m_upJButtonActionPerformed_1__pO__xActionEvent = 0
             EXIT FUNCTION
         END IF
         IF (l_index > 0) THEN
             l_defaultListModel = jm_getModel_0(ImageUnifierJPanel__uget_imageJList((this)))
             IF (jexc <> 0) THEN
-                ImageUnifierJPanel__m_upJButtonActionPerformed_1__pO = 0
+                ImageUnifierJPanel__m_upJButtonActionPerformed_1__pO__xActionEvent = 0
                 EXIT FUNCTION
             END IF
             l_indexedImageIcon = jm_removeAt_1((l_defaultListModel), (l_index))
             IF (jexc <> 0) THEN
-                ImageUnifierJPanel__m_upJButtonActionPerformed_1__pO = 0
+                ImageUnifierJPanel__m_upJButtonActionPerformed_1__pO__xActionEvent = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_insertElementAt_2__hOI((l_defaultListModel), (l_indexedImageIcon), ji((l_index - 1)))
+            jdis = jm_insertElementAt_2__hOI__xImageIconUnique_int((l_defaultListModel), (l_indexedImageIcon), ji((l_index - 1)))
             IF (jexc <> 0) THEN
-                ImageUnifierJPanel__m_upJButtonActionPerformed_1__pO = 0
+                ImageUnifierJPanel__m_upJButtonActionPerformed_1__pO__xActionEvent = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_setSelectedIndex_1__hI(ImageUnifierJPanel__uget_imageJList((this)), ji((l_index - 1)))
             IF (jexc <> 0) THEN
-                ImageUnifierJPanel__m_upJButtonActionPerformed_1__pO = 0
+                ImageUnifierJPanel__m_upJButtonActionPerformed_1__pO__xActionEvent = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_updateImage_0((this))
             IF (jexc <> 0) THEN
-                ImageUnifierJPanel__m_upJButtonActionPerformed_1__pO = 0
+                ImageUnifierJPanel__m_upJButtonActionPerformed_1__pO__xActionEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
-    ImageUnifierJPanel__m_upJButtonActionPerformed_1__pO = 0
+    ImageUnifierJPanel__m_upJButtonActionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageUnifierJPanel__m_jButtonOrderActionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ImageUnifierJPanel__m_jButtonOrderActionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     DIM l_defaultListModel AS _INTEGER64
     DIM l_size AS _INTEGER64
@@ -1031,12 +1031,12 @@ FUNCTION ImageUnifierJPanel__m_jButtonOrderActionPerformed_1__pO&& (this AS _INT
     l_evt = p_evt
         l_defaultListModel = jm_getModel_0(ImageUnifierJPanel__uget_imageJList((this)))
         IF (jexc <> 0) THEN
-            ImageUnifierJPanel__m_jButtonOrderActionPerformed_1__pO = 0
+            ImageUnifierJPanel__m_jButtonOrderActionPerformed_1__pO__xActionEvent = 0
             EXIT FUNCTION
         END IF
         l_size = jm_size_0((l_defaultListModel))
         IF (jexc <> 0) THEN
-            ImageUnifierJPanel__m_jButtonOrderActionPerformed_1__pO = 0
+            ImageUnifierJPanel__m_jButtonOrderActionPerformed_1__pO__xActionEvent = 0
             EXIT FUNCTION
         END IF
         l_last = ji((l_size - 1))
@@ -1055,28 +1055,28 @@ FUNCTION ImageUnifierJPanel__m_jButtonOrderActionPerformed_1__pO&& (this AS _INT
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_insertElementAt_2__hOI((l_defaultListModel), (l_indexedImageIcon), ji((l_last - l_index)))
+            jdis = jm_insertElementAt_2__hOI__xImageIconUnique_int((l_defaultListModel), (l_indexedImageIcon), ji((l_last - l_index)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            ImageUnifierJPanel__m_jButtonOrderActionPerformed_1__pO = 0
+            ImageUnifierJPanel__m_jButtonOrderActionPerformed_1__pO__xActionEvent = 0
             EXIT FUNCTION
         END IF
         IF (l_size > 0) THEN
             jdis = jm_setSelectedIndex_1__hI(ImageUnifierJPanel__uget_imageJList((this)), 0)
             IF (jexc <> 0) THEN
-                ImageUnifierJPanel__m_jButtonOrderActionPerformed_1__pO = 0
+                ImageUnifierJPanel__m_jButtonOrderActionPerformed_1__pO__xActionEvent = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_updateImage_0((this))
             IF (jexc <> 0) THEN
-                ImageUnifierJPanel__m_jButtonOrderActionPerformed_1__pO = 0
+                ImageUnifierJPanel__m_jButtonOrderActionPerformed_1__pO__xActionEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
-    ImageUnifierJPanel__m_jButtonOrderActionPerformed_1__pO = 0
+    ImageUnifierJPanel__m_jButtonOrderActionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageUnifierJPanel__m_getImageProcessorInput_0&& (this AS _INTEGER64)
@@ -1085,16 +1085,16 @@ FUNCTION ImageUnifierJPanel__m_getImageProcessorInput_0&& (this AS _INTEGER64)
     ImageUnifierJPanel__m_getImageProcessorInput_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageUnifierJPanel__m_setImageProcessorInput_1__pO&& (this AS _INTEGER64, p_imageProcessorInput AS _INTEGER64)
+FUNCTION ImageUnifierJPanel__m_setImageProcessorInput_1__pO__xImageProcessorInput&& (this AS _INTEGER64, p_imageProcessorInput AS _INTEGER64)
     DIM l_imageProcessorInput AS _INTEGER64
     l_imageProcessorInput = p_imageProcessorInput
         jdis = ImageUnifierJPanel__uset_imageProcessorInput((this), (l_imageProcessorInput))
         jdis = jm_init_0((this))
         IF (jexc <> 0) THEN
-            ImageUnifierJPanel__m_setImageProcessorInput_1__pO = 0
+            ImageUnifierJPanel__m_setImageProcessorInput_1__pO__xImageProcessorInput = 0
             EXIT FUNCTION
         END IF
-    ImageUnifierJPanel__m_setImageProcessorInput_1__pO = 0
+    ImageUnifierJPanel__m_setImageProcessorInput_1__pO__xImageProcessorInput = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass ImageUnifierJPanel_1 extends ActionListener
@@ -1125,15 +1125,15 @@ FUNCTION ImageUnifierJPanel_1__new_1&& (p_jouter AS _INTEGER64)
     ImageUnifierJPanel_1__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageUnifierJPanel_1__m_actionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ImageUnifierJPanel_1__m_actionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = ImageUnifierJPanel_1__u_jButton1ActionPerformed_1__hU((this), (l_evt))
+                jdis = ImageUnifierJPanel_1__u_jButton1ActionPerformed_1__hU__xActionEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    ImageUnifierJPanel_1__m_actionPerformed_1__pO = 0
+                    ImageUnifierJPanel_1__m_actionPerformed_1__pO__xActionEvent = 0
                     EXIT FUNCTION
                 END IF
-    ImageUnifierJPanel_1__m_actionPerformed_1__pO = 0
+    ImageUnifierJPanel_1__m_actionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass ImageUnifierJPanel_2 extends ActionListener
@@ -1164,15 +1164,15 @@ FUNCTION ImageUnifierJPanel_2__new_1&& (p_jouter AS _INTEGER64)
     ImageUnifierJPanel_2__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageUnifierJPanel_2__m_actionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ImageUnifierJPanel_2__m_actionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = ImageUnifierJPanel_2__u_upJButtonActionPerformed_1__hU((this), (l_evt))
+                jdis = ImageUnifierJPanel_2__u_upJButtonActionPerformed_1__hU__xActionEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    ImageUnifierJPanel_2__m_actionPerformed_1__pO = 0
+                    ImageUnifierJPanel_2__m_actionPerformed_1__pO__xActionEvent = 0
                     EXIT FUNCTION
                 END IF
-    ImageUnifierJPanel_2__m_actionPerformed_1__pO = 0
+    ImageUnifierJPanel_2__m_actionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass ImageUnifierJPanel_3 extends ActionListener
@@ -1203,15 +1203,15 @@ FUNCTION ImageUnifierJPanel_3__new_1&& (p_jouter AS _INTEGER64)
     ImageUnifierJPanel_3__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageUnifierJPanel_3__m_actionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ImageUnifierJPanel_3__m_actionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = ImageUnifierJPanel_3__u_downJButtonActionPerformed_1__hU((this), (l_evt))
+                jdis = ImageUnifierJPanel_3__u_downJButtonActionPerformed_1__hU__xActionEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    ImageUnifierJPanel_3__m_actionPerformed_1__pO = 0
+                    ImageUnifierJPanel_3__m_actionPerformed_1__pO__xActionEvent = 0
                     EXIT FUNCTION
                 END IF
-    ImageUnifierJPanel_3__m_actionPerformed_1__pO = 0
+    ImageUnifierJPanel_3__m_actionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass ImageUnifierJPanel_4 extends ActionListener
@@ -1242,15 +1242,15 @@ FUNCTION ImageUnifierJPanel_4__new_1&& (p_jouter AS _INTEGER64)
     ImageUnifierJPanel_4__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageUnifierJPanel_4__m_actionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ImageUnifierJPanel_4__m_actionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = ImageUnifierJPanel_4__u_fudgeItJButtonActionPerformed_1__hU((this), (l_evt))
+                jdis = ImageUnifierJPanel_4__u_fudgeItJButtonActionPerformed_1__hU__xActionEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    ImageUnifierJPanel_4__m_actionPerformed_1__pO = 0
+                    ImageUnifierJPanel_4__m_actionPerformed_1__pO__xActionEvent = 0
                     EXIT FUNCTION
                 END IF
-    ImageUnifierJPanel_4__m_actionPerformed_1__pO = 0
+    ImageUnifierJPanel_4__m_actionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass ImageUnifierJPanel_5 extends ActionListener
@@ -1281,15 +1281,15 @@ FUNCTION ImageUnifierJPanel_5__new_1&& (p_jouter AS _INTEGER64)
     ImageUnifierJPanel_5__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageUnifierJPanel_5__m_actionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ImageUnifierJPanel_5__m_actionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = ImageUnifierJPanel_5__u_columnsJTextFieldActionPerformed_1__hU((this), (l_evt))
+                jdis = ImageUnifierJPanel_5__u_columnsJTextFieldActionPerformed_1__hU__xActionEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    ImageUnifierJPanel_5__m_actionPerformed_1__pO = 0
+                    ImageUnifierJPanel_5__m_actionPerformed_1__pO__xActionEvent = 0
                     EXIT FUNCTION
                 END IF
-    ImageUnifierJPanel_5__m_actionPerformed_1__pO = 0
+    ImageUnifierJPanel_5__m_actionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass ImageUnifierJPanel_6 extends PropertyChangeListener
@@ -1320,15 +1320,15 @@ FUNCTION ImageUnifierJPanel_6__new_1&& (p_jouter AS _INTEGER64)
     ImageUnifierJPanel_6__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageUnifierJPanel_6__m_propertyChange_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ImageUnifierJPanel_6__m_propertyChange_1__pO__xPropertyChangeEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = ImageUnifierJPanel_6__u_columnsJTextFieldPropertyChange_1__hU((this), (l_evt))
+                jdis = ImageUnifierJPanel_6__u_columnsJTextFieldPropertyChange_1__hU__xActionEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    ImageUnifierJPanel_6__m_propertyChange_1__pO = 0
+                    ImageUnifierJPanel_6__m_propertyChange_1__pO__xPropertyChangeEvent = 0
                     EXIT FUNCTION
                 END IF
-    ImageUnifierJPanel_6__m_propertyChange_1__pO = 0
+    ImageUnifierJPanel_6__m_propertyChange_1__pO__xPropertyChangeEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass ImageUnifierJPanel_7 extends KeyAdapter
@@ -1359,26 +1359,26 @@ FUNCTION ImageUnifierJPanel_7__new_1&& (p_jouter AS _INTEGER64)
     ImageUnifierJPanel_7__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageUnifierJPanel_7__m_keyPressed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ImageUnifierJPanel_7__m_keyPressed_1__pO__xAwtKeyEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = ImageUnifierJPanel_7__u_columnsJTextFieldKeyPressed_1__hU((this), (l_evt))
+                jdis = ImageUnifierJPanel_7__u_columnsJTextFieldKeyPressed_1__hU__xActionEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    ImageUnifierJPanel_7__m_keyPressed_1__pO = 0
+                    ImageUnifierJPanel_7__m_keyPressed_1__pO__xAwtKeyEvent = 0
                     EXIT FUNCTION
                 END IF
-    ImageUnifierJPanel_7__m_keyPressed_1__pO = 0
+    ImageUnifierJPanel_7__m_keyPressed_1__pO__xAwtKeyEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageUnifierJPanel_7__m_keyTyped_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ImageUnifierJPanel_7__m_keyTyped_1__pO__xAwtKeyEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = ImageUnifierJPanel_7__u_columnsJTextFieldKeyTyped_1__hU((this), (l_evt))
+                jdis = ImageUnifierJPanel_7__u_columnsJTextFieldKeyTyped_1__hU__xActionEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    ImageUnifierJPanel_7__m_keyTyped_1__pO = 0
+                    ImageUnifierJPanel_7__m_keyTyped_1__pO__xAwtKeyEvent = 0
                     EXIT FUNCTION
                 END IF
-    ImageUnifierJPanel_7__m_keyTyped_1__pO = 0
+    ImageUnifierJPanel_7__m_keyTyped_1__pO__xAwtKeyEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass ImageUnifierJPanel_8 extends ActionListener
@@ -1409,15 +1409,15 @@ FUNCTION ImageUnifierJPanel_8__new_1&& (p_jouter AS _INTEGER64)
     ImageUnifierJPanel_8__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageUnifierJPanel_8__m_actionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ImageUnifierJPanel_8__m_actionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = ImageUnifierJPanel_8__u_rowsJTextFieldActionPerformed_1__hU((this), (l_evt))
+                jdis = ImageUnifierJPanel_8__u_rowsJTextFieldActionPerformed_1__hU__xActionEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    ImageUnifierJPanel_8__m_actionPerformed_1__pO = 0
+                    ImageUnifierJPanel_8__m_actionPerformed_1__pO__xActionEvent = 0
                     EXIT FUNCTION
                 END IF
-    ImageUnifierJPanel_8__m_actionPerformed_1__pO = 0
+    ImageUnifierJPanel_8__m_actionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass ImageUnifierJPanel_9 extends ActionListener
@@ -1448,15 +1448,15 @@ FUNCTION ImageUnifierJPanel_9__new_1&& (p_jouter AS _INTEGER64)
     ImageUnifierJPanel_9__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageUnifierJPanel_9__m_actionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ImageUnifierJPanel_9__m_actionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = ImageUnifierJPanel_9__u_cellWidthJTextFieldActionPerformed_1__hU((this), (l_evt))
+                jdis = ImageUnifierJPanel_9__u_cellWidthJTextFieldActionPerformed_1__hU__xActionEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    ImageUnifierJPanel_9__m_actionPerformed_1__pO = 0
+                    ImageUnifierJPanel_9__m_actionPerformed_1__pO__xActionEvent = 0
                     EXIT FUNCTION
                 END IF
-    ImageUnifierJPanel_9__m_actionPerformed_1__pO = 0
+    ImageUnifierJPanel_9__m_actionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass ImageUnifierJPanel_10 extends ActionListener
@@ -1487,15 +1487,15 @@ FUNCTION ImageUnifierJPanel_10__new_1&& (p_jouter AS _INTEGER64)
     ImageUnifierJPanel_10__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageUnifierJPanel_10__m_actionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ImageUnifierJPanel_10__m_actionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = ImageUnifierJPanel_10__u_cellHeightJTextFieldActionPerformed_1__hU((this), (l_evt))
+                jdis = ImageUnifierJPanel_10__u_cellHeightJTextFieldActionPerformed_1__hU__xActionEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    ImageUnifierJPanel_10__m_actionPerformed_1__pO = 0
+                    ImageUnifierJPanel_10__m_actionPerformed_1__pO__xActionEvent = 0
                     EXIT FUNCTION
                 END IF
-    ImageUnifierJPanel_10__m_actionPerformed_1__pO = 0
+    ImageUnifierJPanel_10__m_actionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass ImageUnifierJPanel_11 extends ActionListener
@@ -1526,15 +1526,15 @@ FUNCTION ImageUnifierJPanel_11__new_1&& (p_jouter AS _INTEGER64)
     ImageUnifierJPanel_11__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageUnifierJPanel_11__m_actionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ImageUnifierJPanel_11__m_actionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = ImageUnifierJPanel_11__u_jButton2ActionPerformed_1__hU((this), (l_evt))
+                jdis = ImageUnifierJPanel_11__u_jButton2ActionPerformed_1__hU__xActionEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    ImageUnifierJPanel_11__m_actionPerformed_1__pO = 0
+                    ImageUnifierJPanel_11__m_actionPerformed_1__pO__xActionEvent = 0
                     EXIT FUNCTION
                 END IF
-    ImageUnifierJPanel_11__m_actionPerformed_1__pO = 0
+    ImageUnifierJPanel_11__m_actionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass ImageUnifierJPanel_12 extends ActionListener
@@ -1565,15 +1565,15 @@ FUNCTION ImageUnifierJPanel_12__new_1&& (p_jouter AS _INTEGER64)
     ImageUnifierJPanel_12__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageUnifierJPanel_12__m_actionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ImageUnifierJPanel_12__m_actionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = ImageUnifierJPanel_12__u_jButtonOrderActionPerformed_1__hU((this), (l_evt))
+                jdis = ImageUnifierJPanel_12__u_jButtonOrderActionPerformed_1__hU__xActionEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    ImageUnifierJPanel_12__m_actionPerformed_1__pO = 0
+                    ImageUnifierJPanel_12__m_actionPerformed_1__pO__xActionEvent = 0
                     EXIT FUNCTION
                 END IF
-    ImageUnifierJPanel_12__m_actionPerformed_1__pO = 0
+    ImageUnifierJPanel_12__m_actionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
 

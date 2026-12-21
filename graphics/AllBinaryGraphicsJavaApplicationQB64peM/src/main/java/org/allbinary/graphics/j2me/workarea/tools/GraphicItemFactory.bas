@@ -68,7 +68,7 @@ FUNCTION GraphicItemFactory__init_0&& (this AS _INTEGER64)
             GraphicItemFactory__init_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hSO(GraphicItemFactory__uget_graphicItems((this)), LinesGraphicItem__s_getStaticName_0, LinesGraphicItemFactory__new_0)
+        jdis = jm_put_2__hSO__xString_LinesGraphicItemFactory(GraphicItemFactory__uget_graphicItems((this)), LinesGraphicItem__s_getStaticName_0, LinesGraphicItemFactory__new_0)
         IF (jexc <> 0) THEN
             GraphicItemFactory__init_0 = 0
             EXIT FUNCTION
@@ -105,7 +105,7 @@ FUNCTION GraphicItemFactory__m_getInstance_1__pS&& (this AS _INTEGER64, p_itemNa
     GraphicItemFactory__m_getInstance_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GraphicItemFactory__m_getInstance_1__pO&& (this AS _INTEGER64, p_graphicItemNodeList AS _INTEGER64)
+FUNCTION GraphicItemFactory__m_getInstance_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_graphicItemNodeList AS _INTEGER64)
     DIM l_graphicItemNodeList AS _INTEGER64
     DIM l_numberOfItems AS _INTEGER64
     DIM l_graphicItemHashMap AS _INTEGER64
@@ -115,12 +115,12 @@ FUNCTION GraphicItemFactory__m_getInstance_1__pO&& (this AS _INTEGER64, p_graphi
     l_graphicItemNodeList = p_graphicItemNodeList
         l_numberOfItems = jm_size_0((l_graphicItemNodeList))
         IF (jexc <> 0) THEN
-            GraphicItemFactory__m_getInstance_1__pO = 0
+            GraphicItemFactory__m_getInstance_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         l_graphicItemHashMap = jm_createHashMap_0(StdUtil__s_getInstance_0)
         IF (jexc <> 0) THEN
-            GraphicItemFactory__m_getInstance_1__pO = 0
+            GraphicItemFactory__m_getInstance_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         IF (LOGGING__s_contains_1__hU(LOGGING__sget_MENUEVENT) <> 0) THEN
@@ -136,7 +136,7 @@ FUNCTION GraphicItemFactory__m_getInstance_1__pO&& (this AS _INTEGER64, p_graphi
                 IF (NOT (l_index < l_numberOfItems)) THEN
                     EXIT DO
                 END IF
-            l_graphicItem = GraphicItemBuilder__s_getInstance_1__hO(jm_get_1__hI((l_graphicItemNodeList), (l_index)))
+            l_graphicItem = GraphicItemBuilder__s_getInstance_1__hO__xNode(jm_get_1__hI((l_graphicItemNodeList), (l_index)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -146,12 +146,12 @@ FUNCTION GraphicItemFactory__m_getInstance_1__pO&& (this AS _INTEGER64, p_graphi
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            GraphicItemFactory__m_getInstance_1__pO = 0
+            GraphicItemFactory__m_getInstance_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
-        GraphicItemFactory__m_getInstance_1__pO = l_graphicItemHashMap
+        GraphicItemFactory__m_getInstance_1__pO__xBasicArrayList = l_graphicItemHashMap
         EXIT FUNCTION
-    GraphicItemFactory__m_getInstance_1__pO = 0
+    GraphicItemFactory__m_getInstance_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
 

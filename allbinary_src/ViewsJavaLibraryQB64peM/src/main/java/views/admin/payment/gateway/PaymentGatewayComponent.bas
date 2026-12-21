@@ -82,7 +82,7 @@ FUNCTION PaymentGatewayComponent__m_addDomNodeInterfaces_0&& (this AS _INTEGER64
             PaymentGatewayComponent__m_addDomNodeInterfaces_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addDomNodeInterface_1__hO((this), (l_domNodeInterface))
+        jdis = jm_addDomNodeInterface_1__hO__xDomNodeInterface((this), (l_domNodeInterface))
         IF (jexc <> 0) THEN
             PaymentGatewayComponent__m_addDomNodeInterfaces_0 = 0
             EXIT FUNCTION

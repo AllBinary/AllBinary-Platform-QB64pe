@@ -73,11 +73,11 @@ FUNCTION TableSearchRequest__m_setKeywords_1__pS&& (this AS _INTEGER64, p_value 
     TableSearchRequest__m_setKeywords_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TableSearchRequest__m_setParams_1__pO&& (this AS _INTEGER64, p_searchParams AS _INTEGER64)
+FUNCTION TableSearchRequest__m_setParams_1__pO__xSearchParams&& (this AS _INTEGER64, p_searchParams AS _INTEGER64)
     DIM l_searchParams AS _INTEGER64
     l_searchParams = p_searchParams
         jdis = TableSearchRequest__uset_searchParams((this), (l_searchParams))
-    TableSearchRequest__m_setParams_1__pO = 0
+    TableSearchRequest__m_setParams_1__pO__xSearchParams = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TableSearchRequest__m_setXslFile_1__pS&& (this AS _INTEGER64, p_value AS _INTEGER64)
@@ -137,12 +137,12 @@ FUNCTION TableSearchRequest__m_getContentType_0&& (this AS _INTEGER64)
     TableSearchRequest__m_getContentType_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TableSearchRequest__m_getFileBaseNameNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION TableSearchRequest__m_getFileBaseNameNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-        TableSearchRequest__m_getFileBaseNameNode_1__pO = ModDomHelper__s_createNameValueNodes_3__hOSO((l_document), SearchData__sget_FILENAME, jm_getFileBaseName_0((this)))
+        TableSearchRequest__m_getFileBaseNameNode_1__pO__xDocument = ModDomHelper__s_createNameValueNodes_3__hOSO((l_document), SearchData__sget_FILENAME, jm_getFileBaseName_0((this)))
         EXIT FUNCTION
-    TableSearchRequest__m_getFileBaseNameNode_1__pO = 0
+    TableSearchRequest__m_getFileBaseNameNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 

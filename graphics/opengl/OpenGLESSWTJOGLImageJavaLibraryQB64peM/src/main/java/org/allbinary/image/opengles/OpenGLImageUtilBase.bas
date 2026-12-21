@@ -51,7 +51,7 @@ FUNCTION OpenGLImageUtilBase__new_0&&
     OpenGLImageUtilBase__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLImageUtilBase__m_paint_3__pOOI&& (this AS _INTEGER64, p_alphaBitmap AS _INTEGER64, p_originalBitmap AS _INTEGER64, p_index AS _INTEGER64)
+FUNCTION OpenGLImageUtilBase__m_paint_3__pOOI__xOpenGLBitmap_OpenGLBitmap_int&& (this AS _INTEGER64, p_alphaBitmap AS _INTEGER64, p_originalBitmap AS _INTEGER64, p_index AS _INTEGER64)
     DIM l_alphaBitmap AS _INTEGER64
     DIM l_originalBitmap AS _INTEGER64
     DIM l_index AS _INTEGER64
@@ -60,13 +60,13 @@ FUNCTION OpenGLImageUtilBase__m_paint_3__pOOI&& (this AS _INTEGER64, p_alphaBitm
     l_index = p_index
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            OpenGLImageUtilBase__m_paint_3__pOOI = 0
+            OpenGLImageUtilBase__m_paint_3__pOOI__xOpenGLBitmap_OpenGLBitmap_int = 0
             EXIT FUNCTION
         END IF
-    OpenGLImageUtilBase__m_paint_3__pOOI = 0
+    OpenGLImageUtilBase__m_paint_3__pOOI__xOpenGLBitmap_OpenGLBitmap_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLImageUtilBase__m_paint_4__pOOIO&& (this AS _INTEGER64, p_colorBitmap AS _INTEGER64, p_originalBitmap AS _INTEGER64, p_alpha AS _INTEGER64, p_basicColor AS _INTEGER64)
+FUNCTION OpenGLImageUtilBase__m_paint_4__pOOIO__xOpenGLBitmap_OpenGLBitmap_int_BasicColor&& (this AS _INTEGER64, p_colorBitmap AS _INTEGER64, p_originalBitmap AS _INTEGER64, p_alpha AS _INTEGER64, p_basicColor AS _INTEGER64)
     DIM l_colorBitmap AS _INTEGER64
     DIM l_originalBitmap AS _INTEGER64
     DIM l_alpha AS _INTEGER64
@@ -77,10 +77,10 @@ FUNCTION OpenGLImageUtilBase__m_paint_4__pOOIO&& (this AS _INTEGER64, p_colorBit
     l_basicColor = p_basicColor
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            OpenGLImageUtilBase__m_paint_4__pOOIO = 0
+            OpenGLImageUtilBase__m_paint_4__pOOIO__xOpenGLBitmap_OpenGLBitmap_int_BasicColor = 0
             EXIT FUNCTION
         END IF
-    OpenGLImageUtilBase__m_paint_4__pOOIO = 0
+    OpenGLImageUtilBase__m_paint_4__pOOIO__xOpenGLBitmap_OpenGLBitmap_int_BasicColor = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OpenGLImageUtilBase__m_createImage_1__pS&& (this AS _INTEGER64, p_name AS _INTEGER64)
@@ -94,15 +94,15 @@ FUNCTION OpenGLImageUtilBase__m_createImage_1__pS&& (this AS _INTEGER64, p_name 
     OpenGLImageUtilBase__m_createImage_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLImageUtilBase__m_createImageFromInputStream_1__pO&& (this AS _INTEGER64, p_inputStream AS _INTEGER64)
+FUNCTION OpenGLImageUtilBase__m_createImageFromInputStream_1__pO__xInputStream&& (this AS _INTEGER64, p_inputStream AS _INTEGER64)
     DIM l_inputStream AS _INTEGER64
     l_inputStream = p_inputStream
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            OpenGLImageUtilBase__m_createImageFromInputStream_1__pO = 0
+            OpenGLImageUtilBase__m_createImageFromInputStream_1__pO__xInputStream = 0
             EXIT FUNCTION
         END IF
-    OpenGLImageUtilBase__m_createImageFromInputStream_1__pO = 0
+    OpenGLImageUtilBase__m_createImageFromInputStream_1__pO__xInputStream = 0
     EXIT FUNCTION
 END FUNCTION
 

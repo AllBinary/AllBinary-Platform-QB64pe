@@ -96,25 +96,25 @@ FUNCTION GeographicMapCellPositionArea__new_1&& (p_layerInterface AS _INTEGER64)
     GeographicMapCellPositionArea__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GeographicMapCellPositionArea__m_update_1__pO&& (this AS _INTEGER64, p_geographicMapInterface AS _INTEGER64)
+FUNCTION GeographicMapCellPositionArea__m_update_1__pO__xBasicGeographicMap&& (this AS _INTEGER64, p_geographicMapInterface AS _INTEGER64)
     DIM l_geographicMapInterface AS _INTEGER64
     l_geographicMapInterface = p_geographicMapInterface
         jdis = GeographicMapCellPositionArea__uset_occupyingGeographicMapCellPositionList((this), jm_getAllXY_5__hOOIIO(GeographicMapCellPositionArea__uget_layerCoveringCellPositionsUtil((this)), (l_geographicMapInterface), GeographicMapCellPositionArea__uget_layerInterface((this)), jm_getXP_0(GeographicMapCellPositionArea__uget_layerInterface((this))), jm_getYP_0(GeographicMapCellPositionArea__uget_layerInterface((this))), GeographicMapCellPositionArea__uget_reusableOccupyingGeographicMapCellPositionList((this))))
         IF (jexc <> 0) THEN
-            GeographicMapCellPositionArea__m_update_1__pO = 0
+            GeographicMapCellPositionArea__m_update_1__pO__xBasicGeographicMap = 0
             EXIT FUNCTION
         END IF
         jdis = GeographicMapCellPositionArea__uset_surroundingGeographicMapCellPositionList((this), jm_getAllSurrounding_3__hOOO(GeographicMapCellPositionArea__uget_cellPositionsUtil((this)), (l_geographicMapInterface), GeographicMapCellPositionArea__uget_occupyingGeographicMapCellPositionList((this)), GeographicMapCellPositionArea__uget_reusableSurroundingGeographicMapCellPositionList((this))))
         IF (jexc <> 0) THEN
-            GeographicMapCellPositionArea__m_update_1__pO = 0
+            GeographicMapCellPositionArea__m_update_1__pO__xBasicGeographicMap = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setSize_1__hI(GeographicMapCellPositionArea__uget_surroundingCircularIndexUtil((this)), jm_size_0(GeographicMapCellPositionArea__uget_surroundingGeographicMapCellPositionList((this))))
         IF (jexc <> 0) THEN
-            GeographicMapCellPositionArea__m_update_1__pO = 0
+            GeographicMapCellPositionArea__m_update_1__pO__xBasicGeographicMap = 0
             EXIT FUNCTION
         END IF
-    GeographicMapCellPositionArea__m_update_1__pO = 0
+    GeographicMapCellPositionArea__m_update_1__pO__xBasicGeographicMap = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GeographicMapCellPositionArea__m_getOccupyingGeographicMapCellPositionList_0&& (this AS _INTEGER64)

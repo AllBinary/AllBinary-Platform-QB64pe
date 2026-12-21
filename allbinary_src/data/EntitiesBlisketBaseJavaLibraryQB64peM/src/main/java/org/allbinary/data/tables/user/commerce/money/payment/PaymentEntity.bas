@@ -76,7 +76,7 @@ FUNCTION PaymentEntity__m_getLastId_1__pS&& (this AS _INTEGER64, p_userName AS _
     PaymentEntity__m_getLastId_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PaymentEntity__m_setDefault_2__pSO&& (this AS _INTEGER64, p_userName AS _INTEGER64, p_index AS _INTEGER64)
+FUNCTION PaymentEntity__m_setDefault_2__pSO__xString_Integer&& (this AS _INTEGER64, p_userName AS _INTEGER64, p_index AS _INTEGER64)
     DIM l_userName AS _INTEGER64
     DIM l_index AS _INTEGER64
     DIM l_updateKeyAndValue AS _INTEGER64
@@ -111,7 +111,7 @@ FUNCTION PaymentEntity__m_setDefault_2__pSO&& (this AS _INTEGER64, p_userName AS
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = AbSqlBean__m_updateWhere_2__hOO((this), (l_whereKeyAndValue), (l_updateKeyAndValue))
+                jdis = AbSqlBean__m_updateWhere_2__hOO__xHashMap_HashMap((this), (l_whereKeyAndValue), (l_updateKeyAndValue))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -124,7 +124,7 @@ FUNCTION PaymentEntity__m_setDefault_2__pSO&& (this AS _INTEGER64, p_userName AS
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = AbSqlBean__m_updateWhere_2__hOO((this), (l_whereKeyAndValue), (l_updateKeyAndValue))
+            jdis = AbSqlBean__m_updateWhere_2__hOO__xHashMap_HashMap((this), (l_whereKeyAndValue), (l_updateKeyAndValue))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -142,16 +142,16 @@ FUNCTION PaymentEntity__m_setDefault_2__pSO&& (this AS _INTEGER64, p_userName AS
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(PaymentEntity__uget_logUtil((this)), jgetf_FAILURE(PaymentEntity__uget_commonStrings((this))), (this), jr_str("setDefault"), (l_e))
                 IF (jexc <> 0) THEN
-                    PaymentEntity__m_setDefault_2__pSO = 0
+                    PaymentEntity__m_setDefault_2__pSO__xString_Integer = 0
                     EXIT FUNCTION
                 END IF
             END IF
         END IF
         IF (jexc <> 0) THEN
-            PaymentEntity__m_setDefault_2__pSO = 0
+            PaymentEntity__m_setDefault_2__pSO__xString_Integer = 0
             EXIT FUNCTION
         END IF
-    PaymentEntity__m_setDefault_2__pSO = 0
+    PaymentEntity__m_setDefault_2__pSO__xString_Integer = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PaymentEntity__m_get_1__pS&& (this AS _INTEGER64, p_userName AS _INTEGER64)
@@ -179,7 +179,7 @@ FUNCTION PaymentEntity__m_get_1__pS&& (this AS _INTEGER64, p_userName AS _INTEGE
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_paymentList = AbSqlBean__m_getRows_1__hO((this), (l_keyAndValue))
+            l_paymentList = AbSqlBean__m_getRows_1__hO__xHashMap((this), (l_keyAndValue))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -207,7 +207,7 @@ FUNCTION PaymentEntity__m_get_1__pS&& (this AS _INTEGER64, p_userName AS _INTEGE
                     EXIT DO
                 END IF
                 IF (l_payment <> 0) THEN
-                    jdis = jm_add_1__hO((l_paymentVector), (l_payment))
+                    jdis = jm_add_1__hO__xPayment((l_paymentVector), (l_payment))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -264,7 +264,7 @@ FUNCTION PaymentEntity__m_getDefault_1__pS&& (this AS _INTEGER64, p_userName AS 
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_paymentHashMap = AbSqlBean__m_getRow_1__hO((this), (l_updateKeyAndValue))
+            l_paymentHashMap = AbSqlBean__m_getRow_1__hO__xHashMap((this), (l_updateKeyAndValue))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -307,7 +307,7 @@ FUNCTION PaymentEntity__m_getDefault_1__pS&& (this AS _INTEGER64, p_userName AS 
     PaymentEntity__m_getDefault_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PaymentEntity__m_remove_2__pSO&& (this AS _INTEGER64, p_userName AS _INTEGER64, p_index AS _INTEGER64)
+FUNCTION PaymentEntity__m_remove_2__pSO__xString_Integer&& (this AS _INTEGER64, p_userName AS _INTEGER64, p_index AS _INTEGER64)
     DIM l_userName AS _INTEGER64
     DIM l_index AS _INTEGER64
     DIM l_whereHashMap AS _INTEGER64
@@ -323,11 +323,11 @@ FUNCTION PaymentEntity__m_remove_2__pSO&& (this AS _INTEGER64, p_userName AS _IN
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_put_2__hSO((l_whereHashMap), PaymentData__sget_ID, jm_toString_0((l_index)))
+            jdis = jm_put_2__hSO__xString_String((l_whereHashMap), PaymentData__sget_ID, jm_toString_0((l_index)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = AbSqlBean__m_deleteWhere_1__hO((this), (l_whereHashMap))
+            jdis = AbSqlBean__m_deleteWhere_1__hO__xHashMap((this), (l_whereHashMap))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -345,19 +345,19 @@ FUNCTION PaymentEntity__m_remove_2__pSO&& (this AS _INTEGER64, p_userName AS _IN
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(PaymentEntity__uget_logUtil((this)), jgetf_FAILURE(PaymentEntity__uget_commonStrings((this))), (this), jr_str("remove"), (l_e))
                 IF (jexc <> 0) THEN
-                    PaymentEntity__m_remove_2__pSO = 0
+                    PaymentEntity__m_remove_2__pSO__xString_Integer = 0
                     EXIT FUNCTION
                 END IF
             END IF
         END IF
         IF (jexc <> 0) THEN
-            PaymentEntity__m_remove_2__pSO = 0
+            PaymentEntity__m_remove_2__pSO__xString_Integer = 0
             EXIT FUNCTION
         END IF
-    PaymentEntity__m_remove_2__pSO = 0
+    PaymentEntity__m_remove_2__pSO__xString_Integer = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PaymentEntity__m_add_2__pSO&& (this AS _INTEGER64, p_userName AS _INTEGER64, p_paymentInterface AS _INTEGER64)
+FUNCTION PaymentEntity__m_add_2__pSO__xString_PaymentInterface&& (this AS _INTEGER64, p_userName AS _INTEGER64, p_paymentInterface AS _INTEGER64)
     DIM l_userName AS _INTEGER64
     DIM l_paymentInterface AS _INTEGER64
     DIM l_vector AS _INTEGER64
@@ -420,7 +420,7 @@ FUNCTION PaymentEntity__m_add_2__pSO&& (this AS _INTEGER64, p_userName AS _INTEG
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = AbSqlBean__m_insert_1__hO((this), (l_vector))
+            jdis = AbSqlBean__m_insert_1__hO__xBasicArrayList((this), (l_vector))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -438,16 +438,16 @@ FUNCTION PaymentEntity__m_add_2__pSO&& (this AS _INTEGER64, p_userName AS _INTEG
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(PaymentEntity__uget_logUtil((this)), jgetf_FAILURE(PaymentEntity__uget_commonStrings((this))), (this), jr_str("add"), (l_e))
                 IF (jexc <> 0) THEN
-                    PaymentEntity__m_add_2__pSO = 0
+                    PaymentEntity__m_add_2__pSO__xString_PaymentInterface = 0
                     EXIT FUNCTION
                 END IF
             END IF
         END IF
         IF (jexc <> 0) THEN
-            PaymentEntity__m_add_2__pSO = 0
+            PaymentEntity__m_add_2__pSO__xString_PaymentInterface = 0
             EXIT FUNCTION
         END IF
-    PaymentEntity__m_add_2__pSO = 0
+    PaymentEntity__m_add_2__pSO__xString_PaymentInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PaymentEntity__m_createTableStatement_0&& (this AS _INTEGER64)
@@ -485,15 +485,15 @@ FUNCTION PaymentEntity__m_drop_0&& (this AS _INTEGER64)
     PaymentEntity__m_drop_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PaymentEntity__m_insert_1__pO&& (this AS _INTEGER64, p_values AS _INTEGER64)
+FUNCTION PaymentEntity__m_insert_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_values AS _INTEGER64)
     DIM l_values AS _INTEGER64
     l_values = p_values
-        jdis = AbSqlBean__m_insert_1__hO((this), (l_values))
+        jdis = AbSqlBean__m_insert_1__hO__xBasicArrayList((this), (l_values))
         IF (jexc <> 0) THEN
-            PaymentEntity__m_insert_1__pO = 0
+            PaymentEntity__m_insert_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
-    PaymentEntity__m_insert_1__pO = 0
+    PaymentEntity__m_insert_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PaymentEntity__m_dropTable_0&& (this AS _INTEGER64)

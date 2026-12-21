@@ -74,31 +74,31 @@ FUNCTION SaveMotionRectanglesResultsWorker__m_getMotionRectanglesVector_0&& (thi
     SaveMotionRectanglesResultsWorker__m_getMotionRectanglesVector_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SaveMotionRectanglesResultsWorker__m_onMotionRectanglesImageComparisonResultsEvent_1__pO&& (this AS _INTEGER64, p_motionRectanglesResultsEvent AS _INTEGER64)
+FUNCTION SaveMotionRectanglesResultsWorker__m_onMotionRectanglesImageComparisonResultsEvent_1__pO__xMotionRectanglesResultsEvent&& (this AS _INTEGER64, p_motionRectanglesResultsEvent AS _INTEGER64)
     DIM l_motionRectanglesResultsEvent AS _INTEGER64
     l_motionRectanglesResultsEvent = p_motionRectanglesResultsEvent
-        jdis = jm_add_1__hO(jm_getMotionRectanglesVector_0((this)), (l_motionRectanglesResultsEvent))
+        jdis = jm_add_1__hO__xMotionRectanglesResultsEvent(jm_getMotionRectanglesVector_0((this)), (l_motionRectanglesResultsEvent))
         IF (jexc <> 0) THEN
-            SaveMotionRectanglesResultsWorker__m_onMotionRectanglesImageComparisonResultsEvent_1__pO = 0
+            SaveMotionRectanglesResultsWorker__m_onMotionRectanglesImageComparisonResultsEvent_1__pO__xMotionRectanglesResultsEvent = 0
             EXIT FUNCTION
         END IF
         jdis = jm_run_0((this))
         IF (jexc <> 0) THEN
-            SaveMotionRectanglesResultsWorker__m_onMotionRectanglesImageComparisonResultsEvent_1__pO = 0
+            SaveMotionRectanglesResultsWorker__m_onMotionRectanglesImageComparisonResultsEvent_1__pO__xMotionRectanglesResultsEvent = 0
             EXIT FUNCTION
         END IF
-    SaveMotionRectanglesResultsWorker__m_onMotionRectanglesImageComparisonResultsEvent_1__pO = 0
+    SaveMotionRectanglesResultsWorker__m_onMotionRectanglesImageComparisonResultsEvent_1__pO__xMotionRectanglesResultsEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SaveMotionRectanglesResultsWorker__m_onEvent_1__pO&& (this AS _INTEGER64, p_allBinaryEventObject AS _INTEGER64)
+FUNCTION SaveMotionRectanglesResultsWorker__m_onEvent_1__pO__xAllBinaryEventObject&& (this AS _INTEGER64, p_allBinaryEventObject AS _INTEGER64)
     DIM l_allBinaryEventObject AS _INTEGER64
     l_allBinaryEventObject = p_allBinaryEventObject
-        jdis = jm_onMotionRectanglesImageComparisonResultsEvent_1__hO((this), (l_allBinaryEventObject))
+        jdis = jm_onMotionRectanglesImageComparisonResultsEvent_1__hO__xMotionRectanglesResultsEvent((this), (l_allBinaryEventObject))
         IF (jexc <> 0) THEN
-            SaveMotionRectanglesResultsWorker__m_onEvent_1__pO = 0
+            SaveMotionRectanglesResultsWorker__m_onEvent_1__pO__xAllBinaryEventObject = 0
             EXIT FUNCTION
         END IF
-    SaveMotionRectanglesResultsWorker__m_onEvent_1__pO = 0
+    SaveMotionRectanglesResultsWorker__m_onEvent_1__pO__xAllBinaryEventObject = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SaveMotionRectanglesResultsWorker__m_isRunning_0&& (this AS _INTEGER64)
@@ -148,7 +148,7 @@ FUNCTION SaveMotionRectanglesResultsWorker__m_run_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_remove_1__hO(jm_getMotionRectanglesVector_0((this)), (l_motionRectangles))
+            jdis = jm_remove_1__hO__xMotionRectangles(jm_getMotionRectanglesVector_0((this)), (l_motionRectangles))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

@@ -95,11 +95,11 @@ FUNCTION DeleteCloud__m_delete_3__pSII&& (this AS _INTEGER64, p_prePath AS _INTE
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_file = AbFile__s_createAbFileFromAbPath_1__hO((l_path))
+                l_file = AbFile__s_createAbFileFromAbPath_1__hO__xAbPath((l_path))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_fileBasicArrayList = jm_search_2__hOZ(Directory__s_getInstance_0, (l_file), 1)
+                l_fileBasicArrayList = jm_search_2__hOZ__xAbFile_boolean(Directory__s_getInstance_0, (l_file), 1)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF

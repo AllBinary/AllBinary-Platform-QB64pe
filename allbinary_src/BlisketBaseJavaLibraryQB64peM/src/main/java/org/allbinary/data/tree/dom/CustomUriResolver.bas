@@ -148,7 +148,7 @@ FUNCTION CustomUriResolver__m_resolve_2__pSS&& (this AS _INTEGER64, p_href AS _I
                     EXIT DO
                 END IF
             END IF
-            CustomUriResolver__m_resolve_2__pSS = StreamSource__new_1(jm_getInputStream_1__hO(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0), jgetf_ENCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0)), (l_fileAbPath)))
+            CustomUriResolver__m_resolve_2__pSS = StreamSource__new_1(jm_getInputStream_1__hO__xAbPath(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0), jgetf_ENCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0)), (l_fileAbPath)))
             EXIT FUNCTION
             EXIT DO
         LOOP

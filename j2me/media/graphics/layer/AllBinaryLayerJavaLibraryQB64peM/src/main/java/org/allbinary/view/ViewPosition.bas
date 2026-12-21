@@ -107,11 +107,11 @@ FUNCTION ViewPosition__m_getZ2_0&& (this AS _INTEGER64)
     ViewPosition__m_getZ2_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ViewPosition__m_setAllbinaryLayer_1__pO&& (this AS _INTEGER64, p_allbinaryLayer AS _INTEGER64)
+FUNCTION ViewPosition__m_setAllbinaryLayer_1__pO__xAny&& (this AS _INTEGER64, p_allbinaryLayer AS _INTEGER64)
     DIM l_allbinaryLayer AS _INTEGER64
     l_allbinaryLayer = p_allbinaryLayer
         jdis = ViewPosition__uset_allbinaryLayer((this), (l_allbinaryLayer))
-    ViewPosition__m_setAllbinaryLayer_1__pO = 0
+    ViewPosition__m_setAllbinaryLayer_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
 

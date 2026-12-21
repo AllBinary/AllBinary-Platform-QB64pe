@@ -61,26 +61,26 @@ FUNCTION XYOscillateVelocityMovement__new_3&& (p_speedBasicDecimal AS _INTEGER64
     XYOscillateVelocityMovement__new_3 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION XYOscillateVelocityMovement__m_process_1__pO&& (this AS _INTEGER64, p_layer AS _INTEGER64)
+FUNCTION XYOscillateVelocityMovement__m_process_1__pO__xAllBinaryGameLayer&& (this AS _INTEGER64, p_layer AS _INTEGER64)
     DIM l_layer AS _INTEGER64
     l_layer = p_layer
-        jdis = BasicConstantVelocityMovement__m_process_1__hO((this), (l_layer))
+        jdis = BasicConstantVelocityMovement__m_process_1__hO__xAllBinaryGameLayer((this), (l_layer))
         IF (jexc <> 0) THEN
-            XYOscillateVelocityMovement__m_process_1__pO = 0
+            XYOscillateVelocityMovement__m_process_1__pO__xAllBinaryGameLayer = 0
             EXIT FUNCTION
         END IF
         IF (XYOscillateVelocityMovement__uget_oscillate((this)) < XYOscillateVelocityMovement__uget_oscillateMin((this))) THEN
             jdis = XYOscillateVelocityMovement__uset_oscillatePositive((this), 1)
             jdis = jm_addint_1__hI(jm_getVelocityYBasicDecimalP_0(jm_getVelocityProperties_0((this))), 3000)
             IF (jexc <> 0) THEN
-                XYOscillateVelocityMovement__m_process_1__pO = 0
+                XYOscillateVelocityMovement__m_process_1__pO__xAllBinaryGameLayer = 0
                 EXIT FUNCTION
             END IF
         ELSEIF (XYOscillateVelocityMovement__uget_oscillate((this)) > XYOscillateVelocityMovement__uget_oscillateMax((this))) THEN
             jdis = XYOscillateVelocityMovement__uset_oscillatePositive((this), 0)
             jdis = jm_subtractint_1__hI(jm_getVelocityYBasicDecimalP_0(jm_getVelocityProperties_0((this))), 3000)
             IF (jexc <> 0) THEN
-                XYOscillateVelocityMovement__m_process_1__pO = 0
+                XYOscillateVelocityMovement__m_process_1__pO__xAllBinaryGameLayer = 0
                 EXIT FUNCTION
             END IF
         END IF
@@ -88,18 +88,18 @@ FUNCTION XYOscillateVelocityMovement__m_process_1__pO&& (this AS _INTEGER64, p_l
             jdis = XYOscillateVelocityMovement__uset_oscillate((this), ji((XYOscillateVelocityMovement__uget_oscillate((this)) + 1)))
             jdis = jm_addint_1__hI(jm_getVelocityXBasicDecimalP_0(jm_getVelocityProperties_0((this))), 5000)
             IF (jexc <> 0) THEN
-                XYOscillateVelocityMovement__m_process_1__pO = 0
+                XYOscillateVelocityMovement__m_process_1__pO__xAllBinaryGameLayer = 0
                 EXIT FUNCTION
             END IF
         ELSE
             jdis = XYOscillateVelocityMovement__uset_oscillate((this), ji((XYOscillateVelocityMovement__uget_oscillate((this)) - 1)))
             jdis = jm_subtractint_1__hI(jm_getVelocityXBasicDecimalP_0(jm_getVelocityProperties_0((this))), 5000)
             IF (jexc <> 0) THEN
-                XYOscillateVelocityMovement__m_process_1__pO = 0
+                XYOscillateVelocityMovement__m_process_1__pO__xAllBinaryGameLayer = 0
                 EXIT FUNCTION
             END IF
         END IF
-    XYOscillateVelocityMovement__m_process_1__pO = 0
+    XYOscillateVelocityMovement__m_process_1__pO__xAllBinaryGameLayer = 0
     EXIT FUNCTION
 END FUNCTION
 

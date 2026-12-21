@@ -42,12 +42,12 @@ FUNCTION ImageUnifierCell__init_2&& (this AS _INTEGER64, p_width AS _INTEGER64, 
         EXIT FUNCTION
     END IF
     jdis = ImageUnifierCell__initFields((this))
-        jdis = jm_setWidth_1__hO((this), (l_width))
+        jdis = jm_setWidth_1__hO__xInteger((this), (l_width))
         IF (jexc <> 0) THEN
             ImageUnifierCell__init_2 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setHeight_1__hO((this), (l_height))
+        jdis = jm_setHeight_1__hO__xInteger((this), (l_height))
         IF (jexc <> 0) THEN
             ImageUnifierCell__init_2 = 0
             EXIT FUNCTION
@@ -73,11 +73,11 @@ FUNCTION ImageUnifierCell__m_getWidth_0&& (this AS _INTEGER64)
     ImageUnifierCell__m_getWidth_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageUnifierCell__m_setWidth_1__pO&& (this AS _INTEGER64, p_width AS _INTEGER64)
+FUNCTION ImageUnifierCell__m_setWidth_1__pO__xInteger&& (this AS _INTEGER64, p_width AS _INTEGER64)
     DIM l_width AS _INTEGER64
     l_width = p_width
         jdis = ImageUnifierCell__uset_width((this), (l_width))
-    ImageUnifierCell__m_setWidth_1__pO = 0
+    ImageUnifierCell__m_setWidth_1__pO__xInteger = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageUnifierCell__m_getHeight_0&& (this AS _INTEGER64)
@@ -86,11 +86,11 @@ FUNCTION ImageUnifierCell__m_getHeight_0&& (this AS _INTEGER64)
     ImageUnifierCell__m_getHeight_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageUnifierCell__m_setHeight_1__pO&& (this AS _INTEGER64, p_height AS _INTEGER64)
+FUNCTION ImageUnifierCell__m_setHeight_1__pO__xInteger&& (this AS _INTEGER64, p_height AS _INTEGER64)
     DIM l_height AS _INTEGER64
     l_height = p_height
         jdis = ImageUnifierCell__uset_height((this), (l_height))
-    ImageUnifierCell__m_setHeight_1__pO = 0
+    ImageUnifierCell__m_setHeight_1__pO__xInteger = 0
     EXIT FUNCTION
 END FUNCTION
 

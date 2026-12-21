@@ -91,7 +91,7 @@ FUNCTION HelpPaintable__new_3&& (p_title AS _INTEGER64, p_backgroundBasicColor A
     HelpPaintable__new_3 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HelpPaintable__m_updateMeasurement_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION HelpPaintable__m_updateMeasurement_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_font AS _INTEGER64
     DIM l_size AS _INTEGER64
@@ -100,17 +100,17 @@ FUNCTION HelpPaintable__m_updateMeasurement_1__pO&& (this AS _INTEGER64, p_graph
     l_graphics = p_graphics
         l_font = jm_getFont_0((l_graphics))
         IF (jexc <> 0) THEN
-            HelpPaintable__m_updateMeasurement_1__pO = 0
+            HelpPaintable__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = HelpPaintable__uset_titleBeginWidth((this), (jishr(jm_stringWidth_1__hS((l_font), HelpPaintable__uget_title((this))), 1)))
         IF (jexc <> 0) THEN
-            HelpPaintable__m_updateMeasurement_1__pO = 0
+            HelpPaintable__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = HelpPaintable__uset_charHeight((this), jm_getHeight_0((l_font)))
         IF (jexc <> 0) THEN
-            HelpPaintable__m_updateMeasurement_1__pO = 0
+            HelpPaintable__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_size = jr_alen(HelpPaintable__uget_inputInfo((this)))
@@ -131,55 +131,55 @@ FUNCTION HelpPaintable__m_updateMeasurement_1__pO&& (this AS _INTEGER64, p_graph
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            HelpPaintable__m_updateMeasurement_1__pO = 0
+            HelpPaintable__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = HelpPaintable__uset_myFontProcessor((this), MyFontProcessor__s_getInstance_0)
         IF (jexc <> 0) THEN
-            HelpPaintable__m_updateMeasurement_1__pO = 0
+            HelpPaintable__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    HelpPaintable__m_updateMeasurement_1__pO = 0
+    HelpPaintable__m_updateMeasurement_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HelpPaintable__m_setInputInfoP_1__pA&& (this AS _INTEGER64, p_inputInfo AS _INTEGER64)
+FUNCTION HelpPaintable__m_setInputInfoP_1__pA__xStringA&& (this AS _INTEGER64, p_inputInfo AS _INTEGER64)
     DIM l_inputInfo AS _INTEGER64
     l_inputInfo = p_inputInfo
         jdis = HelpPaintable__uset_inputInfo((this), (l_inputInfo))
         jdis = HelpPaintable__uset_beginWidthArray((this), jr_newArray(jr_alen(HelpPaintable__uget_inputInfo((this)))))
         IF (jexc <> 0) THEN
-            HelpPaintable__m_setInputInfoP_1__pA = 0
+            HelpPaintable__m_setInputInfoP_1__pA__xStringA = 0
             EXIT FUNCTION
         END IF
         jdis = HelpPaintable__uset_myFontProcessor((this), HelpPaintable__uget_updateMyFontProcessor((this)))
-    HelpPaintable__m_setInputInfoP_1__pA = 0
+    HelpPaintable__m_setInputInfoP_1__pA__xStringA = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HelpPaintable__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION HelpPaintable__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_halfWidth AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
     DIM jfirst_N71179 AS _INTEGER64
     l_graphics = p_graphics
-        jdis = jm_process_1__hO(HelpPaintable__uget_myFontProcessor((this)), (l_graphics))
+        jdis = jm_process_1__hO__xGraphics(HelpPaintable__uget_myFontProcessor((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            HelpPaintable__m_paint_1__pO = 0
+            HelpPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_halfWidth = jm_getLastHalfWidth_0(HelpPaintable__uget_displayInfo((this)))
         IF (jexc <> 0) THEN
-            HelpPaintable__m_paint_1__pO = 0
+            HelpPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setColor_1__hI((l_graphics), jm_intValue_0(HelpPaintable__uget_basicColor((this))))
         IF (jexc <> 0) THEN
-            HelpPaintable__m_paint_1__pO = 0
+            HelpPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = jm_drawString_4__hSIII((l_graphics), HelpPaintable__uget_title((this)), ji((l_halfWidth - HelpPaintable__uget_titleBeginWidth((this)))), HelpPaintable__uget_charHeight((this)), HelpPaintable__uget_anchor((this)))
         IF (jexc <> 0) THEN
-            HelpPaintable__m_paint_1__pO = 0
+            HelpPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_size = jr_alen(HelpPaintable__uget_inputInfo((this)))
@@ -200,10 +200,10 @@ FUNCTION HelpPaintable__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTE
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            HelpPaintable__m_paint_1__pO = 0
+            HelpPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    HelpPaintable__m_paint_1__pO = 0
+    HelpPaintable__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 

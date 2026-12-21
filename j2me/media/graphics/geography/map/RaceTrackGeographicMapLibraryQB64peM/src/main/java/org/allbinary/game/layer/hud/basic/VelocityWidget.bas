@@ -100,36 +100,36 @@ FUNCTION VelocityWidget__new_4&& (p_powerOfTenVelocity AS _INTEGER64, p_location
     VelocityWidget__new_4 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION VelocityWidget__m_updateMeasurement_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION VelocityWidget__m_updateMeasurement_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_font AS _INTEGER64
     l_graphics = p_graphics
         l_font = jm_getFont_0((l_graphics))
         IF (jexc <> 0) THEN
-            VelocityWidget__m_updateMeasurement_1__pO = 0
+            VelocityWidget__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = VelocityWidget__uset_updateMaxWidth((this), ji((jm_getSize_0((l_font)) * (ji((ji((5 + jm_getTotalDigits_1__hI(MathUtil__s_getInstance_0, VelocityWidget__uget_powerOfTenVelocity((this))))) + 1))))))
         IF (jexc <> 0) THEN
-            VelocityWidget__m_updateMeasurement_1__pO = 0
+            VelocityWidget__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        jdis = BasicHud__m_updateMeasurement_1__hO((this), (l_graphics))
+        jdis = BasicHud__m_updateMeasurement_1__hO__xGraphics((this), (l_graphics))
         IF (jexc <> 0) THEN
-            VelocityWidget__m_updateMeasurement_1__pO = 0
+            VelocityWidget__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        jdis = VelocityWidget__uset_offset((this), ji((MyFontProcessor__s_defaultStringWidth_2__hOI((l_font), jm_getMaxDigits_0(VelocityWidget__uget_primitiveLongUtil((this)))) + MyFontProcessor__s_defaultStringWidth_2__hOI((l_font), 2))))
+        jdis = VelocityWidget__uset_offset((this), ji((MyFontProcessor__s_defaultStringWidth_2__hOI__xFont_int((l_font), jm_getMaxDigits_0(VelocityWidget__uget_primitiveLongUtil((this)))) + MyFontProcessor__s_defaultStringWidth_2__hOI__xFont_int((l_font), 2))))
         IF (jexc <> 0) THEN
-            VelocityWidget__m_updateMeasurement_1__pO = 0
+            VelocityWidget__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        jdis = VelocityWidget__uset_offset2((this), ji((ji((VelocityWidget__uget_offset((this)) - MyFontProcessor__s_defaultStringWidth_2__hOI((l_font), VelocityWidget__uget_totalDigits((this))))) - MyFontProcessor__s_defaultStringWidth_2__hOI((l_font), 2))))
+        jdis = VelocityWidget__uset_offset2((this), ji((ji((VelocityWidget__uget_offset((this)) - MyFontProcessor__s_defaultStringWidth_2__hOI__xFont_int((l_font), VelocityWidget__uget_totalDigits((this))))) - MyFontProcessor__s_defaultStringWidth_2__hOI__xFont_int((l_font), 2))))
         IF (jexc <> 0) THEN
-            VelocityWidget__m_updateMeasurement_1__pO = 0
+            VelocityWidget__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    VelocityWidget__m_updateMeasurement_1__pO = 0
+    VelocityWidget__m_updateMeasurement_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION VelocityWidget__m_get_0&& (this AS _INTEGER64)
@@ -193,15 +193,15 @@ FUNCTION VelocityWidget__m_reduce_1__pI&& (this AS _INTEGER64, p_value AS _INTEG
     VelocityWidget__m_reduce_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION VelocityWidget__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION VelocityWidget__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
         jdis = BasicHud__m_paintDXY_9__hOAIIAIIII((this), (l_graphics), VelocityWidget__uget_string((this)), 0, VelocityWidget__uget_totalDigits((this)), VelocityWidget__uget_KILOMETERS_PER_HOUR_STR((this)), 0, VelocityWidget__uget_totalChars((this)), VelocityWidget__uget_offset2((this)), VelocityWidget__uget_offset((this)))
         IF (jexc <> 0) THEN
-            VelocityWidget__m_paint_1__pO = 0
+            VelocityWidget__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    VelocityWidget__m_paint_1__pO = 0
+    VelocityWidget__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 

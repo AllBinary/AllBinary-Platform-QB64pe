@@ -91,32 +91,32 @@ FUNCTION AllBinarySpriteRotationAnimation__m_previousRotation_0&& (this AS _INTE
     AllBinarySpriteRotationAnimation__m_previousRotation_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinarySpriteRotationAnimation__m_setFrameByDirection_1__pO&& (this AS _INTEGER64, p_direction AS _INTEGER64)
+FUNCTION AllBinarySpriteRotationAnimation__m_setFrameByDirection_1__pO__xDirection&& (this AS _INTEGER64, p_direction AS _INTEGER64)
     DIM l_direction AS _INTEGER64
     DIM l_angle AS _INTEGER64
     l_direction = p_direction
-        l_angle = jm_getFrameAngle_1__hO(AllBinarySpriteRotationAnimation__uget_directionUtil((this)), (l_direction))
+        l_angle = jm_getFrameAngle_1__hO__xDirection(AllBinarySpriteRotationAnimation__uget_directionUtil((this)), (l_direction))
         IF (jexc <> 0) THEN
-            AllBinarySpriteRotationAnimation__m_setFrameByDirection_1__pO = 0
+            AllBinarySpriteRotationAnimation__m_setFrameByDirection_1__pO__xDirection = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_adjustFrameToAngle_1__hO((this), (l_angle))
+        jdis = jm_adjustFrameToAngle_1__hO__xAngle((this), (l_angle))
         IF (jexc <> 0) THEN
-            AllBinarySpriteRotationAnimation__m_setFrameByDirection_1__pO = 0
+            AllBinarySpriteRotationAnimation__m_setFrameByDirection_1__pO__xDirection = 0
             EXIT FUNCTION
         END IF
-    AllBinarySpriteRotationAnimation__m_setFrameByDirection_1__pO = 0
+    AllBinarySpriteRotationAnimation__m_setFrameByDirection_1__pO__xDirection = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinarySpriteRotationAnimation__m_setFrameToAngle_1__pO&& (this AS _INTEGER64, p_angle AS _INTEGER64)
+FUNCTION AllBinarySpriteRotationAnimation__m_setFrameToAngle_1__pO__xAngle&& (this AS _INTEGER64, p_angle AS _INTEGER64)
     DIM l_angle AS _INTEGER64
     l_angle = p_angle
-        jdis = jm_adjustFrameToAngle_1__hO((this), (l_angle))
+        jdis = jm_adjustFrameToAngle_1__hO__xAngle((this), (l_angle))
         IF (jexc <> 0) THEN
-            AllBinarySpriteRotationAnimation__m_setFrameToAngle_1__pO = 0
+            AllBinarySpriteRotationAnimation__m_setFrameToAngle_1__pO__xAngle = 0
             EXIT FUNCTION
         END IF
-    AllBinarySpriteRotationAnimation__m_setFrameToAngle_1__pO = 0
+    AllBinarySpriteRotationAnimation__m_setFrameToAngle_1__pO__xAngle = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinarySpriteRotationAnimation__m_setFrame_1__pI&& (this AS _INTEGER64, p_index AS _INTEGER64)
@@ -135,15 +135,15 @@ FUNCTION AllBinarySpriteRotationAnimation__m_setFrame_1__pI&& (this AS _INTEGER6
     AllBinarySpriteRotationAnimation__m_setFrame_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinarySpriteRotationAnimation__m_adjustFrameToAngle_1__pO&& (this AS _INTEGER64, p_angle AS _INTEGER64)
+FUNCTION AllBinarySpriteRotationAnimation__m_adjustFrameToAngle_1__pO__xAngle&& (this AS _INTEGER64, p_angle AS _INTEGER64)
     DIM l_angle AS _INTEGER64
     l_angle = p_angle
         jdis = jm_adjustFrame_1__hI((this), jm_getValue_0((l_angle)))
         IF (jexc <> 0) THEN
-            AllBinarySpriteRotationAnimation__m_adjustFrameToAngle_1__pO = 0
+            AllBinarySpriteRotationAnimation__m_adjustFrameToAngle_1__pO__xAngle = 0
             EXIT FUNCTION
         END IF
-    AllBinarySpriteRotationAnimation__m_adjustFrameToAngle_1__pO = 0
+    AllBinarySpriteRotationAnimation__m_adjustFrameToAngle_1__pO__xAngle = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinarySpriteRotationAnimation__m_adjustFrame_1__pI&& (this AS _INTEGER64, p_angle AS _INTEGER64)

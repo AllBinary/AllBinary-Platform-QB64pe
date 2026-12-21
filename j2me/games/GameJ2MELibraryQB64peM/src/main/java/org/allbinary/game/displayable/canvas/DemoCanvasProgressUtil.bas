@@ -55,7 +55,7 @@ FUNCTION DemoCanvasProgressUtil__s_showProgress_1__pO&& (p_demoCanvas AS _INTEGE
     DIM l_demoCanvas AS _INTEGER64
     jdis = DemoCanvasProgressUtil__clinit
     l_demoCanvas = p_demoCanvas
-        jdis = DemoCanvasProgressUtil__s_showProgressOptionallyInTheBackground_2__hOZ((l_demoCanvas), 0)
+        jdis = DemoCanvasProgressUtil__s_showProgressOptionallyInTheBackground_2__hOZ__xDemoCanvas_boolean((l_demoCanvas), 0)
         IF (jexc <> 0) THEN
             DemoCanvasProgressUtil__s_showProgress_1__pO = 0
             EXIT FUNCTION
@@ -96,7 +96,7 @@ FUNCTION DemoCanvasProgressUtil__s_showProgressOptionallyInTheBackground_2__pOZ&
             DemoCanvasProgressUtil__s_showProgressOptionallyInTheBackground_2__pOZ = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setDefaultPaintableInterface_1__hO((l_demoCanvas), PaintableComposite__new_1((l_paintableArray)))
+        jdis = jm_setDefaultPaintableInterface_1__hO__xPaintableComposite((l_demoCanvas), PaintableComposite__new_1((l_paintableArray)))
         IF (jexc <> 0) THEN
             DemoCanvasProgressUtil__s_showProgressOptionallyInTheBackground_2__pOZ = 0
             EXIT FUNCTION

@@ -104,7 +104,7 @@ FUNCTION GuiLog__m_showDialog_1__pS&& (this AS _INTEGER64, p_msg AS _INTEGER64)
         IF (l_x > 550) THEN
             l_x = 550
         END IF
-        jdis = jm_setLayout_1__hO(jm_getContentPane_0((l_error)), GridLayout__new_2(1, 1))
+        jdis = jm_setLayout_1__hO__xGridLayout(jm_getContentPane_0((l_error)), GridLayout__new_2(1, 1))
         IF (jexc <> 0) THEN
             GuiLog__m_showDialog_1__pS = 0
             EXIT FUNCTION
@@ -116,7 +116,7 @@ FUNCTION GuiLog__m_showDialog_1__pS&& (this AS _INTEGER64, p_msg AS _INTEGER64)
                 GuiLog__m_showDialog_1__pS = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_add_1__hO(jm_getContentPane_0((l_error)), JScrollPane__new_1(JTextArea__new_1((l_msg))))
+            jdis = jm_add_1__hO__xJScrollPane(jm_getContentPane_0((l_error)), JScrollPane__new_1(JTextArea__new_1((l_msg))))
             IF (jexc <> 0) THEN
                 GuiLog__m_showDialog_1__pS = 0
                 EXIT FUNCTION
@@ -128,7 +128,7 @@ FUNCTION GuiLog__m_showDialog_1__pS&& (this AS _INTEGER64, p_msg AS _INTEGER64)
                 GuiLog__m_showDialog_1__pS = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_add_1__hO(jm_getContentPane_0((l_error)), JScrollPane__new_1(JLabel__new_1((l_msg))))
+            jdis = jm_add_1__hO__xJScrollPane(jm_getContentPane_0((l_error)), JScrollPane__new_1(JLabel__new_1((l_msg))))
             IF (jexc <> 0) THEN
                 GuiLog__m_showDialog_1__pS = 0
                 EXIT FUNCTION
@@ -142,19 +142,19 @@ FUNCTION GuiLog__m_showDialog_1__pS&& (this AS _INTEGER64, p_msg AS _INTEGER64)
     GuiLog__m_showDialog_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GuiLog__m_put_3__pSOS&& (this AS _INTEGER64, p_specialMessage AS _INTEGER64, p_anyType AS _INTEGER64, p_functionName AS _INTEGER64)
+FUNCTION GuiLog__m_put_3__pSOS__xString_Any_String&& (this AS _INTEGER64, p_specialMessage AS _INTEGER64, p_anyType AS _INTEGER64, p_functionName AS _INTEGER64)
     DIM l_specialMessage AS _INTEGER64
     DIM l_anyType AS _INTEGER64
     DIM l_functionName AS _INTEGER64
     l_specialMessage = p_specialMessage
     l_anyType = p_anyType
     l_functionName = p_functionName
-        GuiLog__m_put_3__pSOS = jm_put_4__hSOSN((this), (l_specialMessage), (l_anyType), (l_functionName), 0)
+        GuiLog__m_put_3__pSOS__xString_Any_String = jm_put_4__hSOSN((this), (l_specialMessage), (l_anyType), (l_functionName), 0)
         EXIT FUNCTION
-    GuiLog__m_put_3__pSOS = 0
+    GuiLog__m_put_3__pSOS__xString_Any_String = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GuiLog__m_put_4__pSOSO&& (this AS _INTEGER64, p_specialMessage AS _INTEGER64, p_anyType AS _INTEGER64, p_functionName AS _INTEGER64, p_exception AS _INTEGER64)
+FUNCTION GuiLog__m_put_4__pSOSO__xString_Any_String_Exception&& (this AS _INTEGER64, p_specialMessage AS _INTEGER64, p_anyType AS _INTEGER64, p_functionName AS _INTEGER64, p_exception AS _INTEGER64)
     DIM l_specialMessage AS _INTEGER64
     DIM l_anyType AS _INTEGER64
     DIM l_functionName AS _INTEGER64
@@ -166,7 +166,7 @@ FUNCTION GuiLog__m_put_4__pSOSO&& (this AS _INTEGER64, p_specialMessage AS _INTE
     l_functionName = p_functionName
     l_exception = p_exception
         DO
-            l_data = jm_get_4__hSSSO(GuiLog__uget_logFormatUtil((this)), (l_specialMessage), jr_classNameOf((l_anyType)), (l_functionName), (l_exception))
+            l_data = jm_get_4__hSSSO__xString_String_String_Exception(GuiLog__uget_logFormatUtil((this)), (l_specialMessage), jr_classNameOf((l_anyType)), (l_functionName), (l_exception))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -178,7 +178,7 @@ FUNCTION GuiLog__m_put_4__pSOSO&& (this AS _INTEGER64, p_specialMessage AS _INTE
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            GuiLog__m_put_4__pSOSO = l_data
+            GuiLog__m_put_4__pSOSO__xString_Any_String_Exception = l_data
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -187,17 +187,17 @@ FUNCTION GuiLog__m_put_4__pSOSO&& (this AS _INTEGER64, p_specialMessage AS _INTE
             jexc = 0
             jdis = PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(GuiLog__uget_commonStrings((this))), (this), jr_str("put"), (l_e))
             IF (jexc <> 0) THEN
-                GuiLog__m_put_4__pSOSO = 0
+                GuiLog__m_put_4__pSOSO__xString_Any_String_Exception = 0
                 EXIT FUNCTION
             END IF
-            GuiLog__m_put_4__pSOSO = jr_str("Logging Error")
+            GuiLog__m_put_4__pSOSO__xString_Any_String_Exception = jr_str("Logging Error")
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            GuiLog__m_put_4__pSOSO = 0
+            GuiLog__m_put_4__pSOSO__xString_Any_String_Exception = 0
             EXIT FUNCTION
         END IF
-    GuiLog__m_put_4__pSOSO = 0
+    GuiLog__m_put_4__pSOSO__xString_Any_String_Exception = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GuiLog__m_put_3__pSSS&& (this AS _INTEGER64, p_specialMessage AS _INTEGER64, p_className AS _INTEGER64, p_functionName AS _INTEGER64)
@@ -212,7 +212,7 @@ FUNCTION GuiLog__m_put_3__pSSS&& (this AS _INTEGER64, p_specialMessage AS _INTEG
     GuiLog__m_put_3__pSSS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GuiLog__m_put_4__pSSSO&& (this AS _INTEGER64, p_specialMessage AS _INTEGER64, p_className AS _INTEGER64, p_functionName AS _INTEGER64, p_exception AS _INTEGER64)
+FUNCTION GuiLog__m_put_4__pSSSO__xString_String_String_Exception&& (this AS _INTEGER64, p_specialMessage AS _INTEGER64, p_className AS _INTEGER64, p_functionName AS _INTEGER64, p_exception AS _INTEGER64)
     DIM l_specialMessage AS _INTEGER64
     DIM l_className AS _INTEGER64
     DIM l_functionName AS _INTEGER64
@@ -224,7 +224,7 @@ FUNCTION GuiLog__m_put_4__pSSSO&& (this AS _INTEGER64, p_specialMessage AS _INTE
     l_functionName = p_functionName
     l_exception = p_exception
         DO
-            l_data = jm_get_4__hSSSO(GuiLog__uget_logFormatUtil((this)), (l_specialMessage), (l_className), (l_functionName), (l_exception))
+            l_data = jm_get_4__hSSSO__xString_String_String_Exception(GuiLog__uget_logFormatUtil((this)), (l_specialMessage), (l_className), (l_functionName), (l_exception))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -236,7 +236,7 @@ FUNCTION GuiLog__m_put_4__pSSSO&& (this AS _INTEGER64, p_specialMessage AS _INTE
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            GuiLog__m_put_4__pSSSO = l_data
+            GuiLog__m_put_4__pSSSO__xString_String_String_Exception = l_data
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -245,17 +245,17 @@ FUNCTION GuiLog__m_put_4__pSSSO&& (this AS _INTEGER64, p_specialMessage AS _INTE
             jexc = 0
             jdis = PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(GuiLog__uget_commonStrings((this))), (this), jr_str("put"), (l_e))
             IF (jexc <> 0) THEN
-                GuiLog__m_put_4__pSSSO = 0
+                GuiLog__m_put_4__pSSSO__xString_String_String_Exception = 0
                 EXIT FUNCTION
             END IF
-            GuiLog__m_put_4__pSSSO = jr_str("Logging Error")
+            GuiLog__m_put_4__pSSSO__xString_String_String_Exception = jr_str("Logging Error")
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            GuiLog__m_put_4__pSSSO = 0
+            GuiLog__m_put_4__pSSSO__xString_String_String_Exception = 0
             EXIT FUNCTION
         END IF
-    GuiLog__m_put_4__pSSSO = 0
+    GuiLog__m_put_4__pSSSO__xString_String_String_Exception = 0
     EXIT FUNCTION
 END FUNCTION
 

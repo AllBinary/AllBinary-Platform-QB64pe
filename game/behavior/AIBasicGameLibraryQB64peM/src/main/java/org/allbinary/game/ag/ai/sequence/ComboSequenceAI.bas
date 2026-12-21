@@ -58,7 +58,7 @@ FUNCTION ComboSequenceAI__new_3&& (p_artificialIntelligenceInterface AS _INTEGER
     ComboSequenceAI__new_3 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ComboSequenceAI__m_processAI_1__pO&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
+FUNCTION ComboSequenceAI__m_processAI_1__pO__xAllBinaryLayerManager&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
     DIM l_allBinaryLayerManager AS _INTEGER64
     DIM l_artificialIntelligenceInterfaceArray AS _INTEGER64
     DIM l_size AS _INTEGER64
@@ -67,7 +67,7 @@ FUNCTION ComboSequenceAI__m_processAI_1__pO&& (this AS _INTEGER64, p_allBinaryLa
     l_allBinaryLayerManager = p_allBinaryLayerManager
         l_artificialIntelligenceInterfaceArray = jm_getArtificialIntelligenceInterface_0((this))
         IF (jexc <> 0) THEN
-            ComboSequenceAI__m_processAI_1__pO = 0
+            ComboSequenceAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_artificialIntelligenceInterfaceArray))
@@ -86,16 +86,16 @@ FUNCTION ComboSequenceAI__m_processAI_1__pO&& (this AS _INTEGER64, p_allBinaryLa
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = SequenceAI__m_processAI_1__hO((this), (l_allBinaryLayerManager))
+            jdis = SequenceAI__m_processAI_1__hO__xAllBinaryLayerManager((this), (l_allBinaryLayerManager))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            ComboSequenceAI__m_processAI_1__pO = 0
+            ComboSequenceAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
-    ComboSequenceAI__m_processAI_1__pO = 0
+    ComboSequenceAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
     EXIT FUNCTION
 END FUNCTION
 

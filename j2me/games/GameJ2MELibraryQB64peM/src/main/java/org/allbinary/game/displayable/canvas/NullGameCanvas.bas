@@ -209,20 +209,20 @@ FUNCTION NullGameCanvas__m_unPause_0&& (this AS _INTEGER64)
     NullGameCanvas__m_unPause_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullGameCanvas__m_initCommands_1__pO&& (this AS _INTEGER64, p_cmdListener AS _INTEGER64)
+FUNCTION NullGameCanvas__m_initCommands_1__pO__xCommandListener&& (this AS _INTEGER64, p_cmdListener AS _INTEGER64)
     DIM l_cmdListener AS _INTEGER64
     l_cmdListener = p_cmdListener
         jdis = jm_removeAllCommands_0((this))
         IF (jexc <> 0) THEN
-            NullGameCanvas__m_initCommands_1__pO = 0
+            NullGameCanvas__m_initCommands_1__pO__xCommandListener = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setCommandListener_1__hO((this), (l_cmdListener))
+        jdis = jm_setCommandListener_1__hO__xCommandListener((this), (l_cmdListener))
         IF (jexc <> 0) THEN
-            NullGameCanvas__m_initCommands_1__pO = 0
+            NullGameCanvas__m_initCommands_1__pO__xCommandListener = 0
             EXIT FUNCTION
         END IF
-    NullGameCanvas__m_initCommands_1__pO = 0
+    NullGameCanvas__m_initCommands_1__pO__xCommandListener = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullGameCanvas__m_buildGameInit_1__pZ&& (this AS _INTEGER64, p_isProgress AS _INTEGER64)
@@ -231,10 +231,10 @@ FUNCTION NullGameCanvas__m_buildGameInit_1__pZ&& (this AS _INTEGER64, p_isProgre
     NullGameCanvas__m_buildGameInit_1__pZ = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullGameCanvas__m_draw_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION NullGameCanvas__m_draw_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    NullGameCanvas__m_draw_1__pO = 0
+    NullGameCanvas__m_draw_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullGameCanvas__m_run_0&& (this AS _INTEGER64)

@@ -105,20 +105,20 @@ FUNCTION CompositeShaderUpdater__new_4&& (p_uniformBlockArray AS _INTEGER64, p_u
     CompositeShaderUpdater__new_4 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CompositeShaderUpdater__m_onSurfaceCreated_3__pOOI&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_eglConfig AS _INTEGER64, p_programHandle AS _INTEGER64)
+FUNCTION CompositeShaderUpdater__m_onSurfaceCreated_3__pOOI__xGL10_EGLConfig_int&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_eglConfig AS _INTEGER64, p_programHandle AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     DIM l_eglConfig AS _INTEGER64
     DIM l_programHandle AS _INTEGER64
     l_gl = p_gl
     l_eglConfig = p_eglConfig
     l_programHandle = p_programHandle
-    CompositeShaderUpdater__m_onSurfaceCreated_3__pOOI = 0
+    CompositeShaderUpdater__m_onSurfaceCreated_3__pOOI__xGL10_EGLConfig_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CompositeShaderUpdater__m_onSurfaceDestroyed_1__pO&& (this AS _INTEGER64, p_gl AS _INTEGER64)
+FUNCTION CompositeShaderUpdater__m_onSurfaceDestroyed_1__pO__xGL10&& (this AS _INTEGER64, p_gl AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     l_gl = p_gl
-    CompositeShaderUpdater__m_onSurfaceDestroyed_1__pO = 0
+    CompositeShaderUpdater__m_onSurfaceDestroyed_1__pO__xGL10 = 0
     EXIT FUNCTION
 END FUNCTION
 

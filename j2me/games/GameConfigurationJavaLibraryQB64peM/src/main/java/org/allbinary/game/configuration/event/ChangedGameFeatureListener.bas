@@ -71,12 +71,12 @@ FUNCTION ChangedGameFeatureListener__s_getInstance_0&&
     ChangedGameFeatureListener__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ChangedGameFeatureListener__m_isChangedGameConfiguration_1__pO&& (this AS _INTEGER64, p_gameConfiguration AS _INTEGER64)
+FUNCTION ChangedGameFeatureListener__m_isChangedGameConfiguration_1__pO__xGameConfiguration&& (this AS _INTEGER64, p_gameConfiguration AS _INTEGER64)
     DIM l_gameConfiguration AS _INTEGER64
     l_gameConfiguration = p_gameConfiguration
-        ChangedGameFeatureListener__m_isChangedGameConfiguration_1__pO = jm_contains_1__hO(ChangedGameFeatureListener__uget_list((this)), (l_gameConfiguration))
+        ChangedGameFeatureListener__m_isChangedGameConfiguration_1__pO__xGameConfiguration = jm_contains_1__hO__xGameConfiguration(ChangedGameFeatureListener__uget_list((this)), (l_gameConfiguration))
         EXIT FUNCTION
-    ChangedGameFeatureListener__m_isChangedGameConfiguration_1__pO = 0
+    ChangedGameFeatureListener__m_isChangedGameConfiguration_1__pO__xGameConfiguration = 0
     EXIT FUNCTION
 END FUNCTION
 

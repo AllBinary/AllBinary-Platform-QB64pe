@@ -78,16 +78,16 @@ FUNCTION TestInputExample__m_strafeRight_0&& (this AS _INTEGER64)
     TestInputExample__m_strafeRight_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TestInputExample__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION TestInputExample__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    TestInputExample__m_paint_1__pO = 0
+    TestInputExample__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TestInputExample__m_paintThreed_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION TestInputExample__m_paintThreed_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    TestInputExample__m_paintThreed_1__pO = 0
+    TestInputExample__m_paintThreed_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 

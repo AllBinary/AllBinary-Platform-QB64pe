@@ -120,16 +120,16 @@ FUNCTION RaceTrackGeographicMapCellTypeFactory__m_getEmptyType_0&& (this AS _INT
     RaceTrackGeographicMapCellTypeFactory__m_getEmptyType_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RaceTrackGeographicMapCellTypeFactory__m_isPath_1__pO&& (this AS _INTEGER64, p_cellType AS _INTEGER64)
+FUNCTION RaceTrackGeographicMapCellTypeFactory__m_isPath_1__pO__xGeographicMapCellType&& (this AS _INTEGER64, p_cellType AS _INTEGER64)
     DIM l_cellType AS _INTEGER64
     l_cellType = p_cellType
         IF ((l_cellType <> RaceTrackGeographicMapCellTypeFactory__uget_EMPTY_CELL_TYPE((this))) _ANDALSO (l_cellType <> RaceTrackGeographicMapCellTypeFactory__uget_EASY_CELL_TYPE((this)))) THEN
-            RaceTrackGeographicMapCellTypeFactory__m_isPath_1__pO = 1
+            RaceTrackGeographicMapCellTypeFactory__m_isPath_1__pO__xGeographicMapCellType = 1
             EXIT FUNCTION
         END IF
-        RaceTrackGeographicMapCellTypeFactory__m_isPath_1__pO = 0
+        RaceTrackGeographicMapCellTypeFactory__m_isPath_1__pO__xGeographicMapCellType = 0
         EXIT FUNCTION
-    RaceTrackGeographicMapCellTypeFactory__m_isPath_1__pO = 0
+    RaceTrackGeographicMapCellTypeFactory__m_isPath_1__pO__xGeographicMapCellType = 0
     EXIT FUNCTION
 END FUNCTION
 

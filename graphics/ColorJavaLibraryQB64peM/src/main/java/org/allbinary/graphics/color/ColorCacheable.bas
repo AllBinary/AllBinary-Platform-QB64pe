@@ -73,11 +73,11 @@ FUNCTION ColorCacheable__m_getColor_0&& (this AS _INTEGER64)
     ColorCacheable__m_getColor_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ColorCacheable__m_setColor_1__pO&& (this AS _INTEGER64, p_color AS _INTEGER64)
+FUNCTION ColorCacheable__m_setColor_1__pO__xColor&& (this AS _INTEGER64, p_color AS _INTEGER64)
     DIM l_color AS _INTEGER64
     l_color = p_color
         jdis = ColorCacheable__uset_color((this), (l_color))
-    ColorCacheable__m_setColor_1__pO = 0
+    ColorCacheable__m_setColor_1__pO__xColor = 0
     EXIT FUNCTION
 END FUNCTION
 

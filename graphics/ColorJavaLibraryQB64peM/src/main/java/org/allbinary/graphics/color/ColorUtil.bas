@@ -71,28 +71,28 @@ FUNCTION ColorUtil__s_getInstance_0&&
     ColorUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ColorUtil__m_isGreyishOrWhiteLike_1__pO&& (this AS _INTEGER64, p_color AS _INTEGER64)
+FUNCTION ColorUtil__m_isGreyishOrWhiteLike_1__pO__xColor&& (this AS _INTEGER64, p_color AS _INTEGER64)
     DIM l_color AS _INTEGER64
     l_color = p_color
         IF (((jr_iabs(ji((jm_getRed_0((l_color)) - jm_getGreen_0((l_color))))) > 20) _ORELSE (jr_iabs(ji((jm_getRed_0((l_color)) - jm_getBlue_0((l_color))))) > 20)) _ORELSE (jr_iabs(ji((jm_getGreen_0((l_color)) - jm_getBlue_0((l_color))))) > 20)) THEN
-            ColorUtil__m_isGreyishOrWhiteLike_1__pO = 0
+            ColorUtil__m_isGreyishOrWhiteLike_1__pO__xColor = 0
             EXIT FUNCTION
         END IF
-        ColorUtil__m_isGreyishOrWhiteLike_1__pO = 1
+        ColorUtil__m_isGreyishOrWhiteLike_1__pO__xColor = 1
         EXIT FUNCTION
-    ColorUtil__m_isGreyishOrWhiteLike_1__pO = 0
+    ColorUtil__m_isGreyishOrWhiteLike_1__pO__xColor = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ColorUtil__m_isDark_1__pO&& (this AS _INTEGER64, p_color AS _INTEGER64)
+FUNCTION ColorUtil__m_isDark_1__pO__xColor&& (this AS _INTEGER64, p_color AS _INTEGER64)
     DIM l_color AS _INTEGER64
     l_color = p_color
         IF (((jm_getRed_0((l_color)) < &H77&&) _ANDALSO (jm_getRed_0((l_color)) < &H77&&)) _ANDALSO (jm_getRed_0((l_color)) < &H77&&)) THEN
-            ColorUtil__m_isDark_1__pO = 1
+            ColorUtil__m_isDark_1__pO__xColor = 1
             EXIT FUNCTION
         END IF
-        ColorUtil__m_isDark_1__pO = 0
+        ColorUtil__m_isDark_1__pO__xColor = 0
         EXIT FUNCTION
-    ColorUtil__m_isDark_1__pO = 0
+    ColorUtil__m_isDark_1__pO__xColor = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -92,7 +92,7 @@ FUNCTION InventorySearch__m_searchSingleStaticPage_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_file = jm_getFile_2__hSS(StaticPagesEntity__new_0, jm_getName_0((l_storeFront)), jm_all_1__hO(Replace__new_2(jr_str("-"), jgetf_SPACE(CommonSeps__s_getInstance_0)), jm_get_1__hS((l_columnValueHashMap), jgetf_KEYWORDS(InventorySearch__uget_basicItemData((this))))))
+            l_file = jm_getFile_2__hSS(StaticPagesEntity__new_0, jm_getName_0((l_storeFront)), jm_all_1__hO__xString(Replace__new_2(jr_str("-"), jgetf_SPACE(CommonSeps__s_getInstance_0)), jm_get_1__hS((l_columnValueHashMap), jgetf_KEYWORDS(InventorySearch__uget_basicItemData((this))))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -218,7 +218,7 @@ FUNCTION InventorySearch__m_search_0&& (this AS _INTEGER64)
             InventorySearch__m_search_0 = 0
             EXIT FUNCTION
         END IF
-        InventorySearch__m_search_0 = jm_search_3__hOOO((l_inventorySearchUtil), (l_abeClientInformation), InventorySearch__uget_searchRequest((this)), (l_vector))
+        InventorySearch__m_search_0 = jm_search_3__hOOO__xAbeClientInformationInterface_SearchRequest_BasicArrayList((l_inventorySearchUtil), (l_abeClientInformation), InventorySearch__uget_searchRequest((this)), (l_vector))
         EXIT FUNCTION
     InventorySearch__m_search_0 = 0
     EXIT FUNCTION

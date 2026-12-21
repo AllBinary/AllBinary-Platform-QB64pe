@@ -100,7 +100,7 @@ FUNCTION NullRaceTrackGeographicMap__m_getAllBinaryTiledLayer_0&& (this AS _INTE
     NullRaceTrackGeographicMap__m_getAllBinaryTiledLayer_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullRaceTrackGeographicMap__m_getCellPositionsAt_3__pOAA&& (this AS _INTEGER64, p_layer AS _INTEGER64, p_currentCellPositionArray AS _INTEGER64, p_cellPositionArray AS _INTEGER64)
+FUNCTION NullRaceTrackGeographicMap__m_getCellPositionsAt_3__pOAA__xLayer_GeographicMapCellPositionAA_GeographicMapCellPositionAA&& (this AS _INTEGER64, p_layer AS _INTEGER64, p_currentCellPositionArray AS _INTEGER64, p_cellPositionArray AS _INTEGER64)
     DIM l_layer AS _INTEGER64
     DIM l_currentCellPositionArray AS _INTEGER64
     DIM l_cellPositionArray AS _INTEGER64
@@ -109,10 +109,10 @@ FUNCTION NullRaceTrackGeographicMap__m_getCellPositionsAt_3__pOAA&& (this AS _IN
     l_cellPositionArray = p_cellPositionArray
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            NullRaceTrackGeographicMap__m_getCellPositionsAt_3__pOAA = 0
+            NullRaceTrackGeographicMap__m_getCellPositionsAt_3__pOAA__xLayer_GeographicMapCellPositionAA_GeographicMapCellPositionAA = 0
             EXIT FUNCTION
         END IF
-    NullRaceTrackGeographicMap__m_getCellPositionsAt_3__pOAA = 0
+    NullRaceTrackGeographicMap__m_getCellPositionsAt_3__pOAA__xLayer_GeographicMapCellPositionAA_GeographicMapCellPositionAA = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullRaceTrackGeographicMap__m_getCellPositionAtXY_2__pII&& (this AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
@@ -165,15 +165,15 @@ FUNCTION NullRaceTrackGeographicMap__m_getCellTypeAtXY_2__pII&& (this AS _INTEGE
     NullRaceTrackGeographicMap__m_getCellTypeAtXY_2__pII = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullRaceTrackGeographicMap__m_getCellTypeAt_1__pO&& (this AS _INTEGER64, p_geographicMapCellPosition AS _INTEGER64)
+FUNCTION NullRaceTrackGeographicMap__m_getCellTypeAt_1__pO__xGeographicMapCellPosition&& (this AS _INTEGER64, p_geographicMapCellPosition AS _INTEGER64)
     DIM l_geographicMapCellPosition AS _INTEGER64
     l_geographicMapCellPosition = p_geographicMapCellPosition
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            NullRaceTrackGeographicMap__m_getCellTypeAt_1__pO = 0
+            NullRaceTrackGeographicMap__m_getCellTypeAt_1__pO__xGeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
-    NullRaceTrackGeographicMap__m_getCellTypeAt_1__pO = 0
+    NullRaceTrackGeographicMap__m_getCellTypeAt_1__pO__xGeographicMapCellPosition = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullRaceTrackGeographicMap__m_getGeographicMapCellPositionFactory_0&& (this AS _INTEGER64)
@@ -221,15 +221,15 @@ FUNCTION NullRaceTrackGeographicMap__m_getRaceTrackInfo_0&& (this AS _INTEGER64)
     NullRaceTrackGeographicMap__m_getRaceTrackInfo_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullRaceTrackGeographicMap__m_setRaceTrackInfo_1__pO&& (this AS _INTEGER64, p_aRaceTrackInfo AS _INTEGER64)
+FUNCTION NullRaceTrackGeographicMap__m_setRaceTrackInfo_1__pO__xRaceTrackInfo&& (this AS _INTEGER64, p_aRaceTrackInfo AS _INTEGER64)
     DIM l_aRaceTrackInfo AS _INTEGER64
     l_aRaceTrackInfo = p_aRaceTrackInfo
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            NullRaceTrackGeographicMap__m_setRaceTrackInfo_1__pO = 0
+            NullRaceTrackGeographicMap__m_setRaceTrackInfo_1__pO__xRaceTrackInfo = 0
             EXIT FUNCTION
         END IF
-    NullRaceTrackGeographicMap__m_setRaceTrackInfo_1__pO = 0
+    NullRaceTrackGeographicMap__m_setRaceTrackInfo_1__pO__xRaceTrackInfo = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullRaceTrackGeographicMap__m_getRaceTrackData_0&& (this AS _INTEGER64)
@@ -241,15 +241,15 @@ FUNCTION NullRaceTrackGeographicMap__m_getRaceTrackData_0&& (this AS _INTEGER64)
     NullRaceTrackGeographicMap__m_getRaceTrackData_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullRaceTrackGeographicMap__m_setRaceTrackData_1__pO&& (this AS _INTEGER64, p_raceTrackData AS _INTEGER64)
+FUNCTION NullRaceTrackGeographicMap__m_setRaceTrackData_1__pO__xRaceTrackData&& (this AS _INTEGER64, p_raceTrackData AS _INTEGER64)
     DIM l_raceTrackData AS _INTEGER64
     l_raceTrackData = p_raceTrackData
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            NullRaceTrackGeographicMap__m_setRaceTrackData_1__pO = 0
+            NullRaceTrackGeographicMap__m_setRaceTrackData_1__pO__xRaceTrackData = 0
             EXIT FUNCTION
         END IF
-    NullRaceTrackGeographicMap__m_setRaceTrackData_1__pO = 0
+    NullRaceTrackGeographicMap__m_setRaceTrackData_1__pO__xRaceTrackData = 0
     EXIT FUNCTION
 END FUNCTION
 

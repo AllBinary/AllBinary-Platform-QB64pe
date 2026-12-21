@@ -68,23 +68,23 @@ FUNCTION FileItemUtil__s_getInstance_0&&
     FileItemUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION FileItemUtil__m_getString_1__pA&& (this AS _INTEGER64, p_byteArray AS _INTEGER64)
+FUNCTION FileItemUtil__m_getString_1__pA__xbyteA&& (this AS _INTEGER64, p_byteArray AS _INTEGER64)
     DIM l_byteArray AS _INTEGER64
     l_byteArray = p_byteArray
-        FileItemUtil__m_getString_1__pA = jr_newString1((l_byteArray))
+        FileItemUtil__m_getString_1__pA__xbyteA = jr_newString1((l_byteArray))
         EXIT FUNCTION
-    FileItemUtil__m_getString_1__pA = 0
+    FileItemUtil__m_getString_1__pA__xbyteA = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION FileItemUtil__m_getString_1__pO&& (this AS _INTEGER64, p_fileItem AS _INTEGER64)
+FUNCTION FileItemUtil__m_getString_1__pO__xFileItemStream&& (this AS _INTEGER64, p_fileItem AS _INTEGER64)
     DIM l_fileItem AS _INTEGER64
     l_fileItem = p_fileItem
-        FileItemUtil__m_getString_1__pO = jr_newString1(jm_getBytes_1__hO((this), (l_fileItem)))
+        FileItemUtil__m_getString_1__pO__xFileItemStream = jr_newString1(jm_getBytes_1__hO__xFileItemStream((this), (l_fileItem)))
         EXIT FUNCTION
-    FileItemUtil__m_getString_1__pO = 0
+    FileItemUtil__m_getString_1__pO__xFileItemStream = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION FileItemUtil__m_getBytes_1__pO&& (this AS _INTEGER64, p_fileItem AS _INTEGER64)
+FUNCTION FileItemUtil__m_getBytes_1__pO__xFileItemStream&& (this AS _INTEGER64, p_fileItem AS _INTEGER64)
     DIM l_fileItem AS _INTEGER64
     DIM l_streamUtil AS _INTEGER64
     DIM l_inputStream AS _INTEGER64
@@ -94,7 +94,7 @@ FUNCTION FileItemUtil__m_getBytes_1__pO&& (this AS _INTEGER64, p_fileItem AS _IN
     l_fileItem = p_fileItem
         l_streamUtil = StreamUtil__s_getInstance_0
         IF (jexc <> 0) THEN
-            FileItemUtil__m_getBytes_1__pO = 0
+            FileItemUtil__m_getBytes_1__pO__xFileItemStream = 0
             EXIT FUNCTION
         END IF
         l_inputStream = 0
@@ -139,47 +139,47 @@ FUNCTION FileItemUtil__m_getBytes_1__pO&& (this AS _INTEGER64, p_fileItem AS _IN
                     EXIT DO
                 END IF
             END IF
-            l_outputStream = jm_get_3__hOOA((l_streamUtil), (l_inputStream), (l_outputStream), jr_newArray(16384&&))
+            l_outputStream = jm_get_3__hOOA__xInputStream_ByteArrayOutputStream_byteA((l_streamUtil), (l_inputStream), (l_outputStream), jr_newArray(16384&&))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            FileItemUtil__m_getBytes_1__pO = jm_toByteArray_0((l_outputStream))
+            FileItemUtil__m_getBytes_1__pO__xFileItemStream = jm_toByteArray_0((l_outputStream))
             EXIT FUNCTION
             EXIT DO
         LOOP
             jsave_N70239 = jexc
             jexc = 0
-            jdis = jm_close_1__hO((l_streamUtil), (l_outputStream))
+            jdis = jm_close_1__hO__xByteArrayOutputStream((l_streamUtil), (l_outputStream))
             IF (jexc <> 0) THEN
-                FileItemUtil__m_getBytes_1__pO = 0
+                FileItemUtil__m_getBytes_1__pO__xFileItemStream = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_close_1__hO((l_streamUtil), (l_inputStream))
+            jdis = jm_close_1__hO__xInputStream((l_streamUtil), (l_inputStream))
             IF (jexc <> 0) THEN
-                FileItemUtil__m_getBytes_1__pO = 0
+                FileItemUtil__m_getBytes_1__pO__xFileItemStream = 0
                 EXIT FUNCTION
             END IF
             IF (jexc = 0) THEN
                 jexc = jsave_N70239
             END IF
         IF (jexc <> 0) THEN
-            FileItemUtil__m_getBytes_1__pO = 0
+            FileItemUtil__m_getBytes_1__pO__xFileItemStream = 0
             EXIT FUNCTION
         END IF
-    FileItemUtil__m_getBytes_1__pO = 0
+    FileItemUtil__m_getBytes_1__pO__xFileItemStream = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION FileItemUtil__m_write_2__pOO&& (this AS _INTEGER64, p_fileItem AS _INTEGER64, p_file AS _INTEGER64)
+FUNCTION FileItemUtil__m_write_2__pOO__xFileItem_AbFile&& (this AS _INTEGER64, p_fileItem AS _INTEGER64, p_file AS _INTEGER64)
     DIM l_fileItem AS _INTEGER64
     DIM l_file AS _INTEGER64
     l_fileItem = p_fileItem
     l_file = p_file
-        jdis = jm_write_1__hU((l_fileItem), AbFileNativeUtil__s_get_1__hO((l_file)))
+        jdis = jm_write_1__hU((l_fileItem), AbFileNativeUtil__s_get_1__hO__xAbFile((l_file)))
         IF (jexc <> 0) THEN
-            FileItemUtil__m_write_2__pOO = 0
+            FileItemUtil__m_write_2__pOO__xFileItem_AbFile = 0
             EXIT FUNCTION
         END IF
-    FileItemUtil__m_write_2__pOO = 0
+    FileItemUtil__m_write_2__pOO__xFileItem_AbFile = 0
     EXIT FUNCTION
 END FUNCTION
 

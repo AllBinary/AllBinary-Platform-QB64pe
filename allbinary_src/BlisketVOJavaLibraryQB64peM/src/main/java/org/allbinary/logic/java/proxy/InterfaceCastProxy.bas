@@ -65,7 +65,7 @@ FUNCTION InterfaceCastProxy__s_newInstance_1__pO&& (p_anyType AS _INTEGER64)
     InterfaceCastProxy__s_newInstance_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InterfaceCastProxy__m_invoke_3__pOOA&& (this AS _INTEGER64, p_proxyObject AS _INTEGER64, p_proxyMethod AS _INTEGER64, p_proxyArgs AS _INTEGER64)
+FUNCTION InterfaceCastProxy__m_invoke_3__pOOA__xAny_Method_AnyA&& (this AS _INTEGER64, p_proxyObject AS _INTEGER64, p_proxyMethod AS _INTEGER64, p_proxyArgs AS _INTEGER64)
     DIM l_proxyObject AS _INTEGER64
     DIM l_proxyMethod AS _INTEGER64
     DIM l_proxyArgs AS _INTEGER64
@@ -76,24 +76,24 @@ FUNCTION InterfaceCastProxy__m_invoke_3__pOOA&& (this AS _INTEGER64, p_proxyObje
     l_proxyArgs = p_proxyArgs
         l_methodName = jm_getName_0((l_proxyMethod))
         IF (jexc <> 0) THEN
-            InterfaceCastProxy__m_invoke_3__pOOA = 0
+            InterfaceCastProxy__m_invoke_3__pOOA__xAny_Method_AnyA = 0
             EXIT FUNCTION
         END IF
         l_realMethod = jm_getMethod_2__hSU(jr_classNameOf(InterfaceCastProxy__uget_anyType((this))), (l_methodName), jm_getParameterTypes_0((l_proxyMethod)))
         IF (jexc <> 0) THEN
-            InterfaceCastProxy__m_invoke_3__pOOA = 0
+            InterfaceCastProxy__m_invoke_3__pOOA__xAny_Method_AnyA = 0
             EXIT FUNCTION
         END IF
         IF (jnot(jm_isAccessible_0((l_realMethod))) <> 0) THEN
             jdis = jm_setAccessible_1__hZ((l_realMethod), 1)
         IF (jexc <> 0) THEN
-            InterfaceCastProxy__m_invoke_3__pOOA = 0
+            InterfaceCastProxy__m_invoke_3__pOOA__xAny_Method_AnyA = 0
             EXIT FUNCTION
         END IF
         END IF
-        InterfaceCastProxy__m_invoke_3__pOOA = jm_invoke_2__hOA((l_proxyMethod), InterfaceCastProxy__uget_anyType((this)), (l_proxyArgs))
+        InterfaceCastProxy__m_invoke_3__pOOA__xAny_Method_AnyA = jm_invoke_2__hOA((l_proxyMethod), InterfaceCastProxy__uget_anyType((this)), (l_proxyArgs))
         EXIT FUNCTION
-    InterfaceCastProxy__m_invoke_3__pOOA = 0
+    InterfaceCastProxy__m_invoke_3__pOOA__xAny_Method_AnyA = 0
     EXIT FUNCTION
 END FUNCTION
 

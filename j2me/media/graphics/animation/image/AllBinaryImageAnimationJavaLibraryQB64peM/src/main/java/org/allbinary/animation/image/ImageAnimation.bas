@@ -95,10 +95,10 @@ FUNCTION ImageAnimation__m_getSize_0&& (this AS _INTEGER64)
     ImageAnimation__m_getSize_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageAnimation__m_setSequence_1__pA&& (this AS _INTEGER64, p_sequence AS _INTEGER64)
+FUNCTION ImageAnimation__m_setSequence_1__pA__xintA&& (this AS _INTEGER64, p_sequence AS _INTEGER64)
     DIM l_sequence AS _INTEGER64
     l_sequence = p_sequence
-    ImageAnimation__m_setSequence_1__pA = 0
+    ImageAnimation__m_setSequence_1__pA__xintA = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageAnimation__m_getSequence_0&& (this AS _INTEGER64)
@@ -107,7 +107,7 @@ FUNCTION ImageAnimation__m_getSequence_0&& (this AS _INTEGER64)
     ImageAnimation__m_getSequence_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION ImageAnimation__m_paintXY_3__pOII__xGraphics_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
@@ -116,10 +116,10 @@ FUNCTION ImageAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphics AS 
     l_y = p_y
         jdis = jm_drawImage_4__hOIII((l_graphics), ImageAnimation__uget_image((this)), (l_x), (l_y), ImageAnimation__uget_anchor((this)))
         IF (jexc <> 0) THEN
-            ImageAnimation__m_paintXY_3__pOII = 0
+            ImageAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
-    ImageAnimation__m_paintXY_3__pOII = 0
+    ImageAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageAnimation__m_getImage_0&& (this AS _INTEGER64)

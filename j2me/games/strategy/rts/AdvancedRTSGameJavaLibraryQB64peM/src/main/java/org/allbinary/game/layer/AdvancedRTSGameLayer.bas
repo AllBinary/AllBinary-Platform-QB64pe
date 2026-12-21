@@ -108,7 +108,7 @@ FUNCTION AdvancedRTSGameLayer__init_18&& (this AS _INTEGER64, p_remoteInfo AS _I
             AdvancedRTSGameLayer__init_18 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setWaypointBehavior_1__hO((this), WaypointBehaviorBase__new_0)
+        jdis = jm_setWaypointBehavior_1__hO__xWaypointBehaviorBase((this), WaypointBehaviorBase__new_0)
         IF (jexc <> 0) THEN
             AdvancedRTSGameLayer__init_18 = 0
             EXIT FUNCTION
@@ -116,7 +116,7 @@ FUNCTION AdvancedRTSGameLayer__init_18&& (this AS _INTEGER64, p_remoteInfo AS _I
         jdis = AdvancedRTSGameLayer__uset_shakeListener((this), jgetf_shakeListener((l_advancedRTSProperties)))
         jdis = AdvancedRTSGameLayer__uset_vibration((this), jgetf_vibration((l_advancedRTSProperties)))
         jdis = AdvancedRTSGameLayer__uset_duration((this), jgetf_duration((l_advancedRTSProperties)))
-        jdis = jm_setParentLayer_1__hO((this), (l_parentLayer))
+        jdis = jm_setParentLayer_1__hO__xPathFindingLayerInterface((this), (l_parentLayer))
         IF (jexc <> 0) THEN
             AdvancedRTSGameLayer__init_18 = 0
             EXIT FUNCTION
@@ -136,23 +136,23 @@ FUNCTION AdvancedRTSGameLayer__new_18&& (p_remoteInfo AS _INTEGER64, p_parentLay
     AdvancedRTSGameLayer__new_18 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AdvancedRTSGameLayer__m_updateWaypointBehavior_1__pO&& (this AS _INTEGER64, p_geographicMapInterface AS _INTEGER64)
+FUNCTION AdvancedRTSGameLayer__m_updateWaypointBehavior_1__pO__xBasicGeographicMap&& (this AS _INTEGER64, p_geographicMapInterface AS _INTEGER64)
     DIM l_geographicMapInterface AS _INTEGER64
     l_geographicMapInterface = p_geographicMapInterface
-        jdis = RTSLayer__m_updateWaypointBehavior_1__hO((this), (l_geographicMapInterface))
+        jdis = RTSLayer__m_updateWaypointBehavior_1__hO__xBasicGeographicMap((this), (l_geographicMapInterface))
         IF (jexc <> 0) THEN
-            AdvancedRTSGameLayer__m_updateWaypointBehavior_1__pO = 0
+            AdvancedRTSGameLayer__m_updateWaypointBehavior_1__pO__xBasicGeographicMap = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setAllBinaryGameLayerManager_1__hU(jm_getWaypoint_0(jm_getWaypointBehavior_0((this))), AdvancedRTSGameLayer__uget_allBinaryGameLayerManagerP((this)))
         IF (jexc <> 0) THEN
-            AdvancedRTSGameLayer__m_updateWaypointBehavior_1__pO = 0
+            AdvancedRTSGameLayer__m_updateWaypointBehavior_1__pO__xBasicGeographicMap = 0
             EXIT FUNCTION
         END IF
-    AdvancedRTSGameLayer__m_updateWaypointBehavior_1__pO = 0
+    AdvancedRTSGameLayer__m_updateWaypointBehavior_1__pO__xBasicGeographicMap = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AdvancedRTSGameLayer__m_initVisibility_1__pO&& (this AS _INTEGER64, p_rtsPlayerLayerInterface AS _INTEGER64)
+FUNCTION AdvancedRTSGameLayer__m_initVisibility_1__pO__xRTSPlayerLayerInterface&& (this AS _INTEGER64, p_rtsPlayerLayerInterface AS _INTEGER64)
     DIM l_rtsPlayerLayerInterface AS _INTEGER64
     DIM l_advancedRTSPlayerLayerInterface AS _INTEGER64
     l_rtsPlayerLayerInterface = p_rtsPlayerLayerInterface
@@ -160,38 +160,38 @@ FUNCTION AdvancedRTSGameLayer__m_initVisibility_1__pO&& (this AS _INTEGER64, p_r
         IF ((jm_isLocalPlayer_0((l_advancedRTSPlayerLayerInterface)) <> 0) _ORELSE (jm_getGameType_0((l_advancedRTSPlayerLayerInterface)) = jgetf_BOT(GameTypeFactory__s_getInstance_0))) THEN
             jdis = jm_setVisible_1__hZ((this), 1)
             IF (jexc <> 0) THEN
-                AdvancedRTSGameLayer__m_initVisibility_1__pO = 0
+                AdvancedRTSGameLayer__m_initVisibility_1__pO__xRTSPlayerLayerInterface = 0
                 EXIT FUNCTION
             END IF
         ELSE
             jdis = jm_setVisible_1__hZ((this), 0)
             IF (jexc <> 0) THEN
-                AdvancedRTSGameLayer__m_initVisibility_1__pO = 0
+                AdvancedRTSGameLayer__m_initVisibility_1__pO__xRTSPlayerLayerInterface = 0
                 EXIT FUNCTION
             END IF
         END IF
-    AdvancedRTSGameLayer__m_initVisibility_1__pO = 0
+    AdvancedRTSGameLayer__m_initVisibility_1__pO__xRTSPlayerLayerInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AdvancedRTSGameLayer__m_construct_1__pO&& (this AS _INTEGER64, p_rtsPlayerLayerInterface AS _INTEGER64)
+FUNCTION AdvancedRTSGameLayer__m_construct_1__pO__xRTSPlayerLayerInterface&& (this AS _INTEGER64, p_rtsPlayerLayerInterface AS _INTEGER64)
     DIM l_rtsPlayerLayerInterface AS _INTEGER64
     l_rtsPlayerLayerInterface = p_rtsPlayerLayerInterface
-        jdis = RTSLayer__m_construct_1__hO((this), (l_rtsPlayerLayerInterface))
+        jdis = RTSLayer__m_construct_1__hO__xRTSPlayerLayerInterface((this), (l_rtsPlayerLayerInterface))
         IF (jexc <> 0) THEN
-            AdvancedRTSGameLayer__m_construct_1__pO = 0
+            AdvancedRTSGameLayer__m_construct_1__pO__xRTSPlayerLayerInterface = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_initVisibility_1__hO((this), (l_rtsPlayerLayerInterface))
+        jdis = jm_initVisibility_1__hO__xRTSPlayerLayerInterface((this), (l_rtsPlayerLayerInterface))
         IF (jexc <> 0) THEN
-            AdvancedRTSGameLayer__m_construct_1__pO = 0
+            AdvancedRTSGameLayer__m_construct_1__pO__xRTSPlayerLayerInterface = 0
             EXIT FUNCTION
         END IF
         jdis = jm_addListenerInterface_1__hU(BuildingEventHandler__s_getInstance_0, jm_getWaypoint_0(jm_getWaypointBehavior_0((this))))
         IF (jexc <> 0) THEN
-            AdvancedRTSGameLayer__m_construct_1__pO = 0
+            AdvancedRTSGameLayer__m_construct_1__pO__xRTSPlayerLayerInterface = 0
             EXIT FUNCTION
         END IF
-    AdvancedRTSGameLayer__m_construct_1__pO = 0
+    AdvancedRTSGameLayer__m_construct_1__pO__xRTSPlayerLayerInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AdvancedRTSGameLayer__m_setDestroyed_1__pZ&& (this AS _INTEGER64, p_destroyed AS _INTEGER64)
@@ -233,11 +233,11 @@ FUNCTION AdvancedRTSGameLayer__m_getParentLayer_0&& (this AS _INTEGER64)
     AdvancedRTSGameLayer__m_getParentLayer_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AdvancedRTSGameLayer__m_setParentLayer_1__pO&& (this AS _INTEGER64, p_parentLayer AS _INTEGER64)
+FUNCTION AdvancedRTSGameLayer__m_setParentLayer_1__pO__xPathFindingLayerInterface&& (this AS _INTEGER64, p_parentLayer AS _INTEGER64)
     DIM l_parentLayer AS _INTEGER64
     l_parentLayer = p_parentLayer
         jdis = AdvancedRTSGameLayer__uset_parentLayer((this), (l_parentLayer))
-    AdvancedRTSGameLayer__m_setParentLayer_1__pO = 0
+    AdvancedRTSGameLayer__m_setParentLayer_1__pO__xPathFindingLayerInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AdvancedRTSGameLayer__m_getWaypointBehavior_0&& (this AS _INTEGER64)
@@ -246,11 +246,11 @@ FUNCTION AdvancedRTSGameLayer__m_getWaypointBehavior_0&& (this AS _INTEGER64)
     AdvancedRTSGameLayer__m_getWaypointBehavior_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AdvancedRTSGameLayer__m_setWaypointBehavior_1__pO&& (this AS _INTEGER64, p_unitWaypointHelper AS _INTEGER64)
+FUNCTION AdvancedRTSGameLayer__m_setWaypointBehavior_1__pO__xWaypointBehaviorBase&& (this AS _INTEGER64, p_unitWaypointHelper AS _INTEGER64)
     DIM l_unitWaypointHelper AS _INTEGER64
     l_unitWaypointHelper = p_unitWaypointHelper
         jdis = AdvancedRTSGameLayer__uset_waypointBehaviorBase((this), (l_unitWaypointHelper))
-    AdvancedRTSGameLayer__m_setWaypointBehavior_1__pO = 0
+    AdvancedRTSGameLayer__m_setWaypointBehavior_1__pO__xWaypointBehaviorBase = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AdvancedRTSGameLayer__m_getWaypointLogHelper_0&& (this AS _INTEGER64)
@@ -295,7 +295,7 @@ FUNCTION AdvancedRTSGameLayer__m_isWaypointListEmptyOrOnlyTargets_0&& (this AS _
     AdvancedRTSGameLayer__m_isWaypointListEmptyOrOnlyTargets_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AdvancedRTSGameLayer__m_buildingChase_2__pOO&& (this AS _INTEGER64, p_allbinaryLayer AS _INTEGER64, p_cellPosition AS _INTEGER64)
+FUNCTION AdvancedRTSGameLayer__m_buildingChase_2__pOO__xAllBinaryLayer_GeographicMapCellPosition&& (this AS _INTEGER64, p_allbinaryLayer AS _INTEGER64, p_cellPosition AS _INTEGER64)
     DIM l_allbinaryLayer AS _INTEGER64
     DIM l_cellPosition AS _INTEGER64
     DIM l_geographicMapCellPosition AS _INTEGER64
@@ -307,184 +307,184 @@ FUNCTION AdvancedRTSGameLayer__m_buildingChase_2__pOO&& (this AS _INTEGER64, p_a
     l_cellPosition = p_cellPosition
         l_geographicMapCellPosition = jm_getCurrentGeographicMapCellPosition_0((this))
         IF (jexc <> 0) THEN
-            AdvancedRTSGameLayer__m_buildingChase_2__pOO = 0
+            AdvancedRTSGameLayer__m_buildingChase_2__pOO__xAllBinaryLayer_GeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
-        l_buildingDirection = jm_getDirectionFromCellPositionToAdjacentCellPosition_2__hOO(GeographicMapDirectionUtil__s_getInstance_0, (l_geographicMapCellPosition), (l_cellPosition))
+        l_buildingDirection = jm_getDirectionFromCellPositionToAdjacentCellPosition_2__hOO__xGeographicMapCellPosition_GeographicMapCellPosition(GeographicMapDirectionUtil__s_getInstance_0, (l_geographicMapCellPosition), (l_cellPosition))
         IF (jexc <> 0) THEN
-            AdvancedRTSGameLayer__m_buildingChase_2__pOO = 0
+            AdvancedRTSGameLayer__m_buildingChase_2__pOO__xAllBinaryLayer_GeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
         l_angleInfo = jm_getAngleInfoP_0(jm_getRotationAnimationInterface_0((this)))
         IF (jexc <> 0) THEN
-            AdvancedRTSGameLayer__m_buildingChase_2__pOO = 0
+            AdvancedRTSGameLayer__m_buildingChase_2__pOO__xAllBinaryLayer_GeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
         l_angle = jm_adjustAngleToFrameAngle_1__hI(FrameUtil__s_getInstance_0, ji((jm_getAngle_0((l_angleInfo)) + 90)))
         IF (jexc <> 0) THEN
-            AdvancedRTSGameLayer__m_buildingChase_2__pOO = 0
+            AdvancedRTSGameLayer__m_buildingChase_2__pOO__xAllBinaryLayer_GeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
         l_gameKeyEventFactory = GameKeyEventFactory__s_getInstance_0
         IF (jexc <> 0) THEN
-            AdvancedRTSGameLayer__m_buildingChase_2__pOO = 0
+            AdvancedRTSGameLayer__m_buildingChase_2__pOO__xAllBinaryLayer_GeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
         IF (l_buildingDirection = jgetf_UP(DirectionFactory__s_getInstance_0)) THEN
             jdis = jm_buildingAbove_1__hO(AdvancedRTSGameLayer__uget_rtsLayer2LogHelper((this)), (this))
             IF (jexc <> 0) THEN
-                AdvancedRTSGameLayer__m_buildingChase_2__pOO = 0
+                AdvancedRTSGameLayer__m_buildingChase_2__pOO__xAllBinaryLayer_GeographicMapCellPosition = 0
                 EXIT FUNCTION
             END IF
             IF ((l_angle > 180) _ANDALSO (l_angle < 360)) THEN
                 jdis = jm_buildingChaseLeft_2__hOI(AdvancedRTSGameLayer__uget_rtsLayer2LogHelper((this)), (this), (l_angle))
                 IF (jexc <> 0) THEN
-                    AdvancedRTSGameLayer__m_buildingChase_2__pOO = 0
+                    AdvancedRTSGameLayer__m_buildingChase_2__pOO__xAllBinaryLayer_GeographicMapCellPosition = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_add_1__hU(jm_getGameKeyEventList_0((this)), jm_getInstanceForKey_2__hOU((l_gameKeyEventFactory), (this), Canvas__sget_LEFT))
                 IF (jexc <> 0) THEN
-                    AdvancedRTSGameLayer__m_buildingChase_2__pOO = 0
+                    AdvancedRTSGameLayer__m_buildingChase_2__pOO__xAllBinaryLayer_GeographicMapCellPosition = 0
                     EXIT FUNCTION
                 END IF
                 IF (l_angle <= 190) THEN
-                    AdvancedRTSGameLayer__m_buildingChase_2__pOO = 1
+                    AdvancedRTSGameLayer__m_buildingChase_2__pOO__xAllBinaryLayer_GeographicMapCellPosition = 1
                     EXIT FUNCTION
                 END IF
             ELSE
                 jdis = jm_buildingChaseRight_2__hOI(AdvancedRTSGameLayer__uget_rtsLayer2LogHelper((this)), (this), (l_angle))
                 IF (jexc <> 0) THEN
-                    AdvancedRTSGameLayer__m_buildingChase_2__pOO = 0
+                    AdvancedRTSGameLayer__m_buildingChase_2__pOO__xAllBinaryLayer_GeographicMapCellPosition = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_add_1__hU(jm_getGameKeyEventList_0((this)), jm_getInstanceForKey_2__hOU((l_gameKeyEventFactory), (this), Canvas__sget_RIGHT))
                 IF (jexc <> 0) THEN
-                    AdvancedRTSGameLayer__m_buildingChase_2__pOO = 0
+                    AdvancedRTSGameLayer__m_buildingChase_2__pOO__xAllBinaryLayer_GeographicMapCellPosition = 0
                     EXIT FUNCTION
                 END IF
                 IF (l_angle >= 170) THEN
-                    AdvancedRTSGameLayer__m_buildingChase_2__pOO = 1
+                    AdvancedRTSGameLayer__m_buildingChase_2__pOO__xAllBinaryLayer_GeographicMapCellPosition = 1
                     EXIT FUNCTION
                 END IF
             END IF
         ELSEIF (l_buildingDirection = jgetf_DOWN(DirectionFactory__s_getInstance_0)) THEN
             jdis = jm_buildingDown_1__hO(AdvancedRTSGameLayer__uget_rtsLayer2LogHelper((this)), (this))
             IF (jexc <> 0) THEN
-                AdvancedRTSGameLayer__m_buildingChase_2__pOO = 0
+                AdvancedRTSGameLayer__m_buildingChase_2__pOO__xAllBinaryLayer_GeographicMapCellPosition = 0
                 EXIT FUNCTION
             END IF
             IF ((l_angle > 180) _ANDALSO (l_angle < 360)) THEN
                 jdis = jm_buildingChaseLeft_2__hOI(AdvancedRTSGameLayer__uget_rtsLayer2LogHelper((this)), (this), (l_angle))
                 IF (jexc <> 0) THEN
-                    AdvancedRTSGameLayer__m_buildingChase_2__pOO = 0
+                    AdvancedRTSGameLayer__m_buildingChase_2__pOO__xAllBinaryLayer_GeographicMapCellPosition = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_add_1__hU(jm_getGameKeyEventList_0((this)), jm_getInstanceForKey_2__hOU((l_gameKeyEventFactory), (this), Canvas__sget_RIGHT))
                 IF (jexc <> 0) THEN
-                    AdvancedRTSGameLayer__m_buildingChase_2__pOO = 0
+                    AdvancedRTSGameLayer__m_buildingChase_2__pOO__xAllBinaryLayer_GeographicMapCellPosition = 0
                     EXIT FUNCTION
                 END IF
                 IF (l_angle > 315) THEN
-                    AdvancedRTSGameLayer__m_buildingChase_2__pOO = 1
+                    AdvancedRTSGameLayer__m_buildingChase_2__pOO__xAllBinaryLayer_GeographicMapCellPosition = 1
                     EXIT FUNCTION
                 END IF
             ELSE
                 jdis = jm_buildingChaseRight_2__hOI(AdvancedRTSGameLayer__uget_rtsLayer2LogHelper((this)), (this), (l_angle))
                 IF (jexc <> 0) THEN
-                    AdvancedRTSGameLayer__m_buildingChase_2__pOO = 0
+                    AdvancedRTSGameLayer__m_buildingChase_2__pOO__xAllBinaryLayer_GeographicMapCellPosition = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_add_1__hU(jm_getGameKeyEventList_0((this)), jm_getInstanceForKey_2__hOU((l_gameKeyEventFactory), (this), Canvas__sget_LEFT))
                 IF (jexc <> 0) THEN
-                    AdvancedRTSGameLayer__m_buildingChase_2__pOO = 0
+                    AdvancedRTSGameLayer__m_buildingChase_2__pOO__xAllBinaryLayer_GeographicMapCellPosition = 0
                     EXIT FUNCTION
                 END IF
                 IF (l_angle < 45) THEN
-                    AdvancedRTSGameLayer__m_buildingChase_2__pOO = 1
+                    AdvancedRTSGameLayer__m_buildingChase_2__pOO__xAllBinaryLayer_GeographicMapCellPosition = 1
                     EXIT FUNCTION
                 END IF
             END IF
         ELSEIF (l_buildingDirection = jgetf_LEFT(DirectionFactory__s_getInstance_0)) THEN
             jdis = jm_buildingLeft_0(AdvancedRTSGameLayer__uget_rtsLayer2LogHelper((this)))
             IF (jexc <> 0) THEN
-                AdvancedRTSGameLayer__m_buildingChase_2__pOO = 0
+                AdvancedRTSGameLayer__m_buildingChase_2__pOO__xAllBinaryLayer_GeographicMapCellPosition = 0
                 EXIT FUNCTION
             END IF
             IF ((l_angle > 90) _ANDALSO (l_angle < 270)) THEN
                 jdis = jm_buildingChaseDown_2__hOI(AdvancedRTSGameLayer__uget_rtsLayer2LogHelper((this)), (this), (l_angle))
                 IF (jexc <> 0) THEN
-                    AdvancedRTSGameLayer__m_buildingChase_2__pOO = 0
+                    AdvancedRTSGameLayer__m_buildingChase_2__pOO__xAllBinaryLayer_GeographicMapCellPosition = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_add_1__hU(jm_getGameKeyEventList_0((this)), jm_getInstanceForKey_2__hOU((l_gameKeyEventFactory), (this), Canvas__sget_LEFT))
                 IF (jexc <> 0) THEN
-                    AdvancedRTSGameLayer__m_buildingChase_2__pOO = 0
+                    AdvancedRTSGameLayer__m_buildingChase_2__pOO__xAllBinaryLayer_GeographicMapCellPosition = 0
                     EXIT FUNCTION
                 END IF
                 IF (l_angle < 135) THEN
-                    AdvancedRTSGameLayer__m_buildingChase_2__pOO = 1
+                    AdvancedRTSGameLayer__m_buildingChase_2__pOO__xAllBinaryLayer_GeographicMapCellPosition = 1
                     EXIT FUNCTION
                 END IF
             ELSE
                 jdis = jm_buildingChaseUp_2__hOI(AdvancedRTSGameLayer__uget_rtsLayer2LogHelper((this)), (this), (l_angle))
                 IF (jexc <> 0) THEN
-                    AdvancedRTSGameLayer__m_buildingChase_2__pOO = 0
+                    AdvancedRTSGameLayer__m_buildingChase_2__pOO__xAllBinaryLayer_GeographicMapCellPosition = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_add_1__hU(jm_getGameKeyEventList_0((this)), jm_getInstanceForKey_2__hOU((l_gameKeyEventFactory), (this), Canvas__sget_RIGHT))
                 IF (jexc <> 0) THEN
-                    AdvancedRTSGameLayer__m_buildingChase_2__pOO = 0
+                    AdvancedRTSGameLayer__m_buildingChase_2__pOO__xAllBinaryLayer_GeographicMapCellPosition = 0
                     EXIT FUNCTION
                 END IF
                 IF (l_angle > 45) THEN
-                    AdvancedRTSGameLayer__m_buildingChase_2__pOO = 1
+                    AdvancedRTSGameLayer__m_buildingChase_2__pOO__xAllBinaryLayer_GeographicMapCellPosition = 1
                     EXIT FUNCTION
                 END IF
             END IF
         ELSEIF (l_buildingDirection = jgetf_RIGHT(DirectionFactory__s_getInstance_0)) THEN
             jdis = jm_buildingRight_0(AdvancedRTSGameLayer__uget_rtsLayer2LogHelper((this)))
             IF (jexc <> 0) THEN
-                AdvancedRTSGameLayer__m_buildingChase_2__pOO = 0
+                AdvancedRTSGameLayer__m_buildingChase_2__pOO__xAllBinaryLayer_GeographicMapCellPosition = 0
                 EXIT FUNCTION
             END IF
             IF ((l_angle > 90) _ANDALSO (l_angle < 270)) THEN
                 jdis = jm_buildingChaseDown_2__hOI(AdvancedRTSGameLayer__uget_rtsLayer2LogHelper((this)), (this), (l_angle))
                 IF (jexc <> 0) THEN
-                    AdvancedRTSGameLayer__m_buildingChase_2__pOO = 0
+                    AdvancedRTSGameLayer__m_buildingChase_2__pOO__xAllBinaryLayer_GeographicMapCellPosition = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_add_1__hU(jm_getGameKeyEventList_0((this)), jm_getInstanceForKey_2__hOU((l_gameKeyEventFactory), (this), Canvas__sget_RIGHT))
                 IF (jexc <> 0) THEN
-                    AdvancedRTSGameLayer__m_buildingChase_2__pOO = 0
+                    AdvancedRTSGameLayer__m_buildingChase_2__pOO__xAllBinaryLayer_GeographicMapCellPosition = 0
                     EXIT FUNCTION
                 END IF
                 IF (l_angle > 225) THEN
-                    AdvancedRTSGameLayer__m_buildingChase_2__pOO = 1
+                    AdvancedRTSGameLayer__m_buildingChase_2__pOO__xAllBinaryLayer_GeographicMapCellPosition = 1
                     EXIT FUNCTION
                 END IF
             ELSE
                 jdis = jm_buildingChaseUp_2__hOI(AdvancedRTSGameLayer__uget_rtsLayer2LogHelper((this)), (this), (l_angle))
                 IF (jexc <> 0) THEN
-                    AdvancedRTSGameLayer__m_buildingChase_2__pOO = 0
+                    AdvancedRTSGameLayer__m_buildingChase_2__pOO__xAllBinaryLayer_GeographicMapCellPosition = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_add_1__hU(jm_getGameKeyEventList_0((this)), jm_getInstanceForKey_2__hOU((l_gameKeyEventFactory), (this), Canvas__sget_LEFT))
                 IF (jexc <> 0) THEN
-                    AdvancedRTSGameLayer__m_buildingChase_2__pOO = 0
+                    AdvancedRTSGameLayer__m_buildingChase_2__pOO__xAllBinaryLayer_GeographicMapCellPosition = 0
                     EXIT FUNCTION
                 END IF
                 IF ((l_angle < 315) _ANDALSO (l_angle > 180)) THEN
-                    AdvancedRTSGameLayer__m_buildingChase_2__pOO = 1
+                    AdvancedRTSGameLayer__m_buildingChase_2__pOO__xAllBinaryLayer_GeographicMapCellPosition = 1
                     EXIT FUNCTION
                 END IF
             END IF
         ELSE
-            AdvancedRTSGameLayer__m_buildingChase_2__pOO = 1
+            AdvancedRTSGameLayer__m_buildingChase_2__pOO__xAllBinaryLayer_GeographicMapCellPosition = 1
             EXIT FUNCTION
         END IF
-        AdvancedRTSGameLayer__m_buildingChase_2__pOO = 0
+        AdvancedRTSGameLayer__m_buildingChase_2__pOO__xAllBinaryLayer_GeographicMapCellPosition = 0
         EXIT FUNCTION
-    AdvancedRTSGameLayer__m_buildingChase_2__pOO = 0
+    AdvancedRTSGameLayer__m_buildingChase_2__pOO__xAllBinaryLayer_GeographicMapCellPosition = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AdvancedRTSGameLayer__m_getSurroundingGeographicMapCellPositionList_0&& (this AS _INTEGER64)
@@ -496,7 +496,7 @@ FUNCTION AdvancedRTSGameLayer__m_getSurroundingGeographicMapCellPositionList_0&&
             AdvancedRTSGameLayer__m_getSurroundingGeographicMapCellPositionList_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_update_1__hO(AdvancedRTSGameLayer__uget_geographicMapCellPositionAreaBase((this)), (l_geographicMapInterface))
+        jdis = jm_update_1__hO__xBasicGeographicMap(AdvancedRTSGameLayer__uget_geographicMapCellPositionAreaBase((this)), (l_geographicMapInterface))
         IF (jexc <> 0) THEN
             AdvancedRTSGameLayer__m_getSurroundingGeographicMapCellPositionList_0 = 0
             EXIT FUNCTION
@@ -552,7 +552,7 @@ FUNCTION AdvancedRTSGameLayer__m_setSelected_1__pZ&& (this AS _INTEGER64, p_sele
     AdvancedRTSGameLayer__m_setSelected_1__pZ = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AdvancedRTSGameLayer__m_onDestroyed_1__pO&& (this AS _INTEGER64, p_destroyedEvent AS _INTEGER64)
+FUNCTION AdvancedRTSGameLayer__m_onDestroyed_1__pO__xDestroyedEvent&& (this AS _INTEGER64, p_destroyedEvent AS _INTEGER64)
     DIM l_destroyedEvent AS _INTEGER64
     DIM l_layerInterface AS _INTEGER64
     DIM l_waypoint AS _INTEGER64
@@ -584,15 +584,15 @@ FUNCTION AdvancedRTSGameLayer__m_onDestroyed_1__pO&& (this AS _INTEGER64, p_dest
             jexc = 0
             jdis = jm_put_4__hSOSU(AdvancedRTSGameLayer__uget_logUtil((this)), jgetf_EXCEPTION(AdvancedRTSGameLayer__uget_commonStrings((this))), (this), jr_str("onDestroyed"), (l_e))
             IF (jexc <> 0) THEN
-                AdvancedRTSGameLayer__m_onDestroyed_1__pO = 0
+                AdvancedRTSGameLayer__m_onDestroyed_1__pO__xDestroyedEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            AdvancedRTSGameLayer__m_onDestroyed_1__pO = 0
+            AdvancedRTSGameLayer__m_onDestroyed_1__pO__xDestroyedEvent = 0
             EXIT FUNCTION
         END IF
-    AdvancedRTSGameLayer__m_onDestroyed_1__pO = 0
+    AdvancedRTSGameLayer__m_onDestroyed_1__pO__xDestroyedEvent = 0
     EXIT FUNCTION
 END FUNCTION
 

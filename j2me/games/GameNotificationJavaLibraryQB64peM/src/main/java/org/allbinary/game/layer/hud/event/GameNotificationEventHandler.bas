@@ -89,7 +89,7 @@ FUNCTION GameNotificationEventHandler__m_removeAllListeners_0&& (this AS _INTEGE
             EXIT FUNCTION
         END IF
         IF (l_eventListenerInterface <> NullEventListener__sget_NULL_EVENT_LISTENER) THEN
-            jdis = jm_addListenerInterface_1__hO((this), (l_eventListenerInterface))
+            jdis = jm_addListenerInterface_1__hO__xEventListenerInterface((this), (l_eventListenerInterface))
             IF (jexc <> 0) THEN
                 GameNotificationEventHandler__m_removeAllListeners_0 = 0
                 EXIT FUNCTION
@@ -105,23 +105,23 @@ FUNCTION GameNotificationEventHandler__s_getInstance_0&&
     GameNotificationEventHandler__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameNotificationEventHandler__m_process_2__pOO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
+FUNCTION GameNotificationEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface&& (this AS _INTEGER64, p_eventObject AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     DIM l_eventListenerInterface AS _INTEGER64
     DIM l_gameNotificationListenerInterface AS _INTEGER64
     l_eventObject = p_eventObject
     l_eventListenerInterface = p_eventListenerInterface
         IF (jnot(GameNotificationEventHandler__uget_enabled((this))) <> 0) THEN
-            GameNotificationEventHandler__m_process_2__pOO = 0
+            GameNotificationEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface = 0
             EXIT FUNCTION
         END IF
         l_gameNotificationListenerInterface = l_eventListenerInterface
-        jdis = jm_onGameNotificationEvent_1__hO((l_gameNotificationListenerInterface), (l_eventObject))
+        jdis = jm_onGameNotificationEvent_1__hO__xGameNotificationEvent((l_gameNotificationListenerInterface), (l_eventObject))
         IF (jexc <> 0) THEN
-            GameNotificationEventHandler__m_process_2__pOO = 0
+            GameNotificationEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface = 0
             EXIT FUNCTION
         END IF
-    GameNotificationEventHandler__m_process_2__pOO = 0
+    GameNotificationEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

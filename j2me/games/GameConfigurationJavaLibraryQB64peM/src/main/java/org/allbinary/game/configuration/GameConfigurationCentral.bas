@@ -171,7 +171,7 @@ FUNCTION GameConfigurationCentral__new_0&&
     GameConfigurationCentral__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameConfigurationCentral__m_load_1__pO&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64)
+FUNCTION GameConfigurationCentral__m_load_1__pO__xAbeClientInformationInterface&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64)
     DIM l_abeClientInformation AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
     DIM l_smallIntegerSingletonFactory AS _INTEGER64
@@ -184,7 +184,7 @@ FUNCTION GameConfigurationCentral__m_load_1__pO&& (this AS _INTEGER64, p_abeClie
     l_abeClientInformation = p_abeClientInformation
         l_commonStrings = CommonStrings__s_getInstance_0
         IF (jexc <> 0) THEN
-            GameConfigurationCentral__m_load_1__pO = 0
+            GameConfigurationCentral__m_load_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
         DO
@@ -200,7 +200,7 @@ FUNCTION GameConfigurationCentral__m_load_1__pO&& (this AS _INTEGER64, p_abeClie
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_loadAll_1__hO((l_keyValuePersistance), (l_abeClientInformation))
+            jdis = jm_loadAll_1__hO__xAbeClientInformationInterface((l_keyValuePersistance), (l_abeClientInformation))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -217,7 +217,7 @@ FUNCTION GameConfigurationCentral__m_load_1__pO&& (this AS _INTEGER64, p_abeClie
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_value = jm_get_1__hO((l_hashtable), (l_anyType))
+                l_value = jm_get_1__hO__xAny((l_hashtable), (l_anyType))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -238,15 +238,15 @@ FUNCTION GameConfigurationCentral__m_load_1__pO&& (this AS _INTEGER64, p_abeClie
             jexc = 0
             jdis = jm_put_4__hSOSU(GameConfigurationCentral__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_LOAD((l_commonStrings)), (l_e))
             IF (jexc <> 0) THEN
-                GameConfigurationCentral__m_load_1__pO = 0
+                GameConfigurationCentral__m_load_1__pO__xAbeClientInformationInterface = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            GameConfigurationCentral__m_load_1__pO = 0
+            GameConfigurationCentral__m_load_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
-    GameConfigurationCentral__m_load_1__pO = 0
+    GameConfigurationCentral__m_load_1__pO__xAbeClientInformationInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameConfigurationCentral__m_setGameControlFidelity_1__pI&& (this AS _INTEGER64, p_gameControlFidelity AS _INTEGER64)

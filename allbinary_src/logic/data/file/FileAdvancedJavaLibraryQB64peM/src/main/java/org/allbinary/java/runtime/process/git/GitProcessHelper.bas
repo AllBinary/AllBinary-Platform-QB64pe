@@ -185,7 +185,7 @@ FUNCTION GitProcessHelper__m_trackedFiles_3__pSSS&& (this AS _INTEGER64, p_rootA
     GitProcessHelper__m_trackedFiles_3__pSSS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GitProcessHelper__m_isTracked_1__pO&& (this AS _INTEGER64, p_file AS _INTEGER64)
+FUNCTION GitProcessHelper__m_isTracked_1__pO__xAbFile&& (this AS _INTEGER64, p_file AS _INTEGER64)
     DIM l_file AS _INTEGER64
     DIM l_nativeFile AS _INTEGER64
     DIM l_parentFile AS _INTEGER64
@@ -193,7 +193,7 @@ FUNCTION GitProcessHelper__m_isTracked_1__pO&& (this AS _INTEGER64, p_file AS _I
     DIM l_e AS _INTEGER64
     l_file = p_file
         DO
-            l_nativeFile = AbFileNativeUtil__s_get_1__hO((l_file))
+            l_nativeFile = AbFileNativeUtil__s_get_1__hO__xAbFile((l_file))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -209,21 +209,21 @@ FUNCTION GitProcessHelper__m_isTracked_1__pO&& (this AS _INTEGER64, p_file AS _I
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            GitProcessHelper__m_isTracked_1__pO = (-(jm_waitFor_0((l_process)) = 0))
+            GitProcessHelper__m_isTracked_1__pO__xAbFile = (-(jm_waitFor_0((l_process)) = 0))
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            GitProcessHelper__m_isTracked_1__pO = 0
+            GitProcessHelper__m_isTracked_1__pO__xAbFile = 0
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            GitProcessHelper__m_isTracked_1__pO = 0
+            GitProcessHelper__m_isTracked_1__pO__xAbFile = 0
             EXIT FUNCTION
         END IF
-    GitProcessHelper__m_isTracked_1__pO = 0
+    GitProcessHelper__m_isTracked_1__pO__xAbFile = 0
     EXIT FUNCTION
 END FUNCTION
 

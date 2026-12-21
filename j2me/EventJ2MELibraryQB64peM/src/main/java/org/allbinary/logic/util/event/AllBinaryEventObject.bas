@@ -75,11 +75,11 @@ FUNCTION AllBinaryEventObject__m_getSource_0&& (this AS _INTEGER64)
     AllBinaryEventObject__m_getSource_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryEventObject__m_setSource_1__pO&& (this AS _INTEGER64, p_source AS _INTEGER64)
+FUNCTION AllBinaryEventObject__m_setSource_1__pO__xAny&& (this AS _INTEGER64, p_source AS _INTEGER64)
     DIM l_source AS _INTEGER64
     l_source = p_source
         jdis = AllBinaryEventObject__uset_source((this), (l_source))
-    AllBinaryEventObject__m_setSource_1__pO = 0
+    AllBinaryEventObject__m_setSource_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
 

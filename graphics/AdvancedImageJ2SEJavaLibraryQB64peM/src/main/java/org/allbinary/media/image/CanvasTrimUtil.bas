@@ -82,7 +82,7 @@ FUNCTION CanvasTrimUtil__s_getInstance_0&&
     CanvasTrimUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CanvasTrimUtil__m_process_6__pOIIIIO&& (this AS _INTEGER64, p_imageProcessorInput AS _INTEGER64, p_cutCanvasFromLeftReduction AS _INTEGER64, p_cutCanvasFromTopReduction AS _INTEGER64, p_cutCanvasFromRightReduction AS _INTEGER64, p_cutCanvasFromBottomReduction AS _INTEGER64, p_visitor AS _INTEGER64)
+FUNCTION CanvasTrimUtil__m_process_6__pOIIIIO__xImageProcessorInput_int_int_int_int_ImageProcessedVisitor&& (this AS _INTEGER64, p_imageProcessorInput AS _INTEGER64, p_cutCanvasFromLeftReduction AS _INTEGER64, p_cutCanvasFromTopReduction AS _INTEGER64, p_cutCanvasFromRightReduction AS _INTEGER64, p_cutCanvasFromBottomReduction AS _INTEGER64, p_visitor AS _INTEGER64)
     DIM l_imageProcessorInput AS _INTEGER64
     DIM l_cutCanvasFromLeftReduction AS _INTEGER64
     DIM l_cutCanvasFromTopReduction AS _INTEGER64
@@ -103,12 +103,12 @@ FUNCTION CanvasTrimUtil__m_process_6__pOIIIIO&& (this AS _INTEGER64, p_imageProc
     l_visitor = p_visitor
         l_bufferedImageArray = jm_getBufferedImageArray_0((l_imageProcessorInput))
         IF (jexc <> 0) THEN
-            CanvasTrimUtil__m_process_6__pOIIIIO = 0
+            CanvasTrimUtil__m_process_6__pOIIIIO__xImageProcessorInput_int_int_int_int_ImageProcessedVisitor = 0
             EXIT FUNCTION
         END IF
         l_subBufferedImageArray = jr_newArray(jr_alen((l_bufferedImageArray)))
         IF (jexc <> 0) THEN
-            CanvasTrimUtil__m_process_6__pOIIIIO = 0
+            CanvasTrimUtil__m_process_6__pOIIIIO__xImageProcessorInput_int_int_int_int_ImageProcessedVisitor = 0
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_bufferedImageArray))
@@ -138,10 +138,10 @@ FUNCTION CanvasTrimUtil__m_process_6__pOIIIIO&& (this AS _INTEGER64, p_imageProc
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            CanvasTrimUtil__m_process_6__pOIIIIO = 0
+            CanvasTrimUtil__m_process_6__pOIIIIO__xImageProcessorInput_int_int_int_int_ImageProcessedVisitor = 0
             EXIT FUNCTION
         END IF
-    CanvasTrimUtil__m_process_6__pOIIIIO = 0
+    CanvasTrimUtil__m_process_6__pOIIIIO__xImageProcessorInput_int_int_int_int_ImageProcessedVisitor = 0
     EXIT FUNCTION
 END FUNCTION
 

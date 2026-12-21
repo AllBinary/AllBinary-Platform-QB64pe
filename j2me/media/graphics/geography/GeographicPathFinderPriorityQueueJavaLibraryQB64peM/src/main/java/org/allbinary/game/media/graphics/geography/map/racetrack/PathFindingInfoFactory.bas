@@ -104,7 +104,7 @@ FUNCTION PathFindingInfoFactory__new_0&&
     PathFindingInfoFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PathFindingInfoFactory__m_getInstancePathFindingInfo_2__pOA&& (this AS _INTEGER64, p_geographicMapInterface AS _INTEGER64, p_mapArray AS _INTEGER64)
+FUNCTION PathFindingInfoFactory__m_getInstancePathFindingInfo_2__pOA__xBasicGeographicMap_intAA&& (this AS _INTEGER64, p_geographicMapInterface AS _INTEGER64, p_mapArray AS _INTEGER64)
     DIM l_geographicMapInterface AS _INTEGER64
     DIM l_mapArray AS _INTEGER64
     DIM l_pathFindingInfo AS _INTEGER64
@@ -112,55 +112,55 @@ FUNCTION PathFindingInfoFactory__m_getInstancePathFindingInfo_2__pOA&& (this AS 
     l_mapArray = p_mapArray
         l_pathFindingInfo = PathFindingInfo__new_3(jm_getPathFindingNodeCostInfoFactoryInterface_0(PathFindingInfoFactory__uget_pathFindingInfo((this))), BasicArrayListS__new_1(1), BasicArrayListS__new_1(1))
         IF (jexc <> 0) THEN
-            PathFindingInfoFactory__m_getInstancePathFindingInfo_2__pOA = 0
+            PathFindingInfoFactory__m_getInstancePathFindingInfo_2__pOA__xBasicGeographicMap_intAA = 0
             EXIT FUNCTION
         END IF
         jdis = jm_init_0(RaceTrackRoadsGeographicMapCellHistoryFactory__s_getInstance_0)
         IF (jexc <> 0) THEN
-            PathFindingInfoFactory__m_getInstancePathFindingInfo_2__pOA = 0
+            PathFindingInfoFactory__m_getInstancePathFindingInfo_2__pOA__xBasicGeographicMap_intAA = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_init_3__hOOA((this), (l_geographicMapInterface), (l_pathFindingInfo), (l_mapArray))
+        jdis = jm_init_3__hOOA__xBasicGeographicMap_PathFindingInfo_intAA((this), (l_geographicMapInterface), (l_pathFindingInfo), (l_mapArray))
         IF (jexc <> 0) THEN
-            PathFindingInfoFactory__m_getInstancePathFindingInfo_2__pOA = 0
+            PathFindingInfoFactory__m_getInstancePathFindingInfo_2__pOA__xBasicGeographicMap_intAA = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_init_1__hO(PathFindingInfoFactory__uget_pathFinder((this)), (l_geographicMapInterface))
+        jdis = jm_init_1__hO__xBasicGeographicMap(PathFindingInfoFactory__uget_pathFinder((this)), (l_geographicMapInterface))
         IF (jexc <> 0) THEN
-            PathFindingInfoFactory__m_getInstancePathFindingInfo_2__pOA = 0
+            PathFindingInfoFactory__m_getInstancePathFindingInfo_2__pOA__xBasicGeographicMap_intAA = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setPathFinder_1__hO((l_pathFindingInfo), PathFindingInfoFactory__uget_pathFinder((this)))
         IF (jexc <> 0) THEN
-            PathFindingInfoFactory__m_getInstancePathFindingInfo_2__pOA = 0
+            PathFindingInfoFactory__m_getInstancePathFindingInfo_2__pOA__xBasicGeographicMap_intAA = 0
             EXIT FUNCTION
         END IF
-        PathFindingInfoFactory__m_getInstancePathFindingInfo_2__pOA = l_pathFindingInfo
+        PathFindingInfoFactory__m_getInstancePathFindingInfo_2__pOA__xBasicGeographicMap_intAA = l_pathFindingInfo
         EXIT FUNCTION
-    PathFindingInfoFactory__m_getInstancePathFindingInfo_2__pOA = 0
+    PathFindingInfoFactory__m_getInstancePathFindingInfo_2__pOA__xBasicGeographicMap_intAA = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PathFindingInfoFactory__m_init_3__pOOA&& (this AS _INTEGER64, p_geographicMapInterface AS _INTEGER64, p_pathFindingInfo AS _INTEGER64, p_mapArray AS _INTEGER64)
+FUNCTION PathFindingInfoFactory__m_init_3__pOOA__xBasicGeographicMap_PathFindingInfo_intAA&& (this AS _INTEGER64, p_geographicMapInterface AS _INTEGER64, p_pathFindingInfo AS _INTEGER64, p_mapArray AS _INTEGER64)
     DIM l_geographicMapInterface AS _INTEGER64
     DIM l_pathFindingInfo AS _INTEGER64
     DIM l_mapArray AS _INTEGER64
     l_geographicMapInterface = p_geographicMapInterface
     l_pathFindingInfo = p_pathFindingInfo
     l_mapArray = p_mapArray
-        jdis = BasePathFindingInfoFactory__m_init_3__hOOA((this), (l_geographicMapInterface), (l_pathFindingInfo), (l_mapArray))
+        jdis = BasePathFindingInfoFactory__m_init_3__hOOA__xBasicGeographicMap_PathFindingInfo_intAA((this), (l_geographicMapInterface), (l_pathFindingInfo), (l_mapArray))
         IF (jexc <> 0) THEN
-            PathFindingInfoFactory__m_init_3__pOOA = 0
+            PathFindingInfoFactory__m_init_3__pOOA__xBasicGeographicMap_PathFindingInfo_intAA = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_buildPathFindingNodes_3__hOOA((this), (l_geographicMapInterface), (l_pathFindingInfo), (l_mapArray))
+        jdis = jm_buildPathFindingNodes_3__hOOA__xBasicGeographicMap_PathFindingInfo_intAA((this), (l_geographicMapInterface), (l_pathFindingInfo), (l_mapArray))
         IF (jexc <> 0) THEN
-            PathFindingInfoFactory__m_init_3__pOOA = 0
+            PathFindingInfoFactory__m_init_3__pOOA__xBasicGeographicMap_PathFindingInfo_intAA = 0
             EXIT FUNCTION
         END IF
-    PathFindingInfoFactory__m_init_3__pOOA = 0
+    PathFindingInfoFactory__m_init_3__pOOA__xBasicGeographicMap_PathFindingInfo_intAA = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PathFindingInfoFactory__m_buildPathFindingNodesForCellPosition_4__pOOAO&& (this AS _INTEGER64, p_geographicMapInterface AS _INTEGER64, p_pathFindingInfo AS _INTEGER64, p_mapArray AS _INTEGER64, p_cellPosition AS _INTEGER64)
+FUNCTION PathFindingInfoFactory__m_buildPathFindingNodesForCellPosition_4__pOOAO__xBasicGeographicMap_PathFindingInfo_intAA_GeographicMapCellPosition&& (this AS _INTEGER64, p_geographicMapInterface AS _INTEGER64, p_pathFindingInfo AS _INTEGER64, p_mapArray AS _INTEGER64, p_cellPosition AS _INTEGER64)
     DIM l_geographicMapInterface AS _INTEGER64
     DIM l_pathFindingInfo AS _INTEGER64
     DIM l_mapArray AS _INTEGER64
@@ -169,10 +169,10 @@ FUNCTION PathFindingInfoFactory__m_buildPathFindingNodesForCellPosition_4__pOOAO
     l_pathFindingInfo = p_pathFindingInfo
     l_mapArray = p_mapArray
     l_cellPosition = p_cellPosition
-    PathFindingInfoFactory__m_buildPathFindingNodesForCellPosition_4__pOOAO = 0
+    PathFindingInfoFactory__m_buildPathFindingNodesForCellPosition_4__pOOAO__xBasicGeographicMap_PathFindingInfo_intAA_GeographicMapCellPosition = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PathFindingInfoFactory__m_buildPathFindingNodes_3__pOOA&& (this AS _INTEGER64, p_geographicMapInterface AS _INTEGER64, p_pathFindingInfo AS _INTEGER64, p_mapArray AS _INTEGER64)
+FUNCTION PathFindingInfoFactory__m_buildPathFindingNodes_3__pOOA__xBasicGeographicMap_PathFindingInfo_intAA&& (this AS _INTEGER64, p_geographicMapInterface AS _INTEGER64, p_pathFindingInfo AS _INTEGER64, p_mapArray AS _INTEGER64)
     DIM l_geographicMapInterface AS _INTEGER64
     DIM l_pathFindingInfo AS _INTEGER64
     DIM l_mapArray AS _INTEGER64
@@ -189,22 +189,22 @@ FUNCTION PathFindingInfoFactory__m_buildPathFindingNodes_3__pOOA&& (this AS _INT
     l_mapArray = p_mapArray
         l_geographicMapCellPositionFactory = jm_getGeographicMapCellPositionFactory_0((l_geographicMapInterface))
         IF (jexc <> 0) THEN
-            PathFindingInfoFactory__m_buildPathFindingNodes_3__pOOA = 0
+            PathFindingInfoFactory__m_buildPathFindingNodes_3__pOOA__xBasicGeographicMap_PathFindingInfo_intAA = 0
             EXIT FUNCTION
         END IF
         l_allBinaryTiledLayer = jm_getAllBinaryTiledLayer_0((l_geographicMapInterface))
         IF (jexc <> 0) THEN
-            PathFindingInfoFactory__m_buildPathFindingNodes_3__pOOA = 0
+            PathFindingInfoFactory__m_buildPathFindingNodes_3__pOOA__xBasicGeographicMap_PathFindingInfo_intAA = 0
             EXIT FUNCTION
         END IF
         l_totalColumns = jm_getColumns_0((l_allBinaryTiledLayer))
         IF (jexc <> 0) THEN
-            PathFindingInfoFactory__m_buildPathFindingNodes_3__pOOA = 0
+            PathFindingInfoFactory__m_buildPathFindingNodes_3__pOOA__xBasicGeographicMap_PathFindingInfo_intAA = 0
             EXIT FUNCTION
         END IF
         l_totalRows = jm_getRows_0((l_allBinaryTiledLayer))
         IF (jexc <> 0) THEN
-            PathFindingInfoFactory__m_buildPathFindingNodes_3__pOOA = 0
+            PathFindingInfoFactory__m_buildPathFindingNodes_3__pOOA__xBasicGeographicMap_PathFindingInfo_intAA = 0
             EXIT FUNCTION
         END IF
         
@@ -239,10 +239,10 @@ FUNCTION PathFindingInfoFactory__m_buildPathFindingNodes_3__pOOA&& (this AS _INT
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            PathFindingInfoFactory__m_buildPathFindingNodes_3__pOOA = 0
+            PathFindingInfoFactory__m_buildPathFindingNodes_3__pOOA__xBasicGeographicMap_PathFindingInfo_intAA = 0
             EXIT FUNCTION
         END IF
-    PathFindingInfoFactory__m_buildPathFindingNodes_3__pOOA = 0
+    PathFindingInfoFactory__m_buildPathFindingNodes_3__pOOA__xBasicGeographicMap_PathFindingInfo_intAA = 0
     EXIT FUNCTION
 END FUNCTION
 

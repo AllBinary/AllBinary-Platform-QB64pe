@@ -51,55 +51,55 @@ FUNCTION PlatformImage__new_0&&
     PlatformImage__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PlatformImage__m_getImage_1__pO&& (this AS _INTEGER64, p_graphicsSurface2 AS _INTEGER64)
+FUNCTION PlatformImage__m_getImage_1__pO__xAny&& (this AS _INTEGER64, p_graphicsSurface2 AS _INTEGER64)
     DIM l_graphicsSurface2 AS _INTEGER64
     l_graphicsSurface2 = p_graphicsSurface2
-        PlatformImage__m_getImage_1__pO = NullImage__sget_NULL_IMAGE
+        PlatformImage__m_getImage_1__pO__xAny = NullImage__sget_NULL_IMAGE
         EXIT FUNCTION
-    PlatformImage__m_getImage_1__pO = 0
+    PlatformImage__m_getImage_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PlatformImage__m_getSurfaceWidth_2__pOI&& (this AS _INTEGER64, p_graphicsSurface2 AS _INTEGER64, p_width AS _INTEGER64)
+FUNCTION PlatformImage__m_getSurfaceWidth_2__pOI__xAny_int&& (this AS _INTEGER64, p_graphicsSurface2 AS _INTEGER64, p_width AS _INTEGER64)
     DIM l_graphicsSurface2 AS _INTEGER64
     DIM l_width AS _INTEGER64
     l_graphicsSurface2 = p_graphicsSurface2
     l_width = p_width
-        PlatformImage__m_getSurfaceWidth_2__pOI = l_width
+        PlatformImage__m_getSurfaceWidth_2__pOI__xAny_int = l_width
         EXIT FUNCTION
-    PlatformImage__m_getSurfaceWidth_2__pOI = 0
+    PlatformImage__m_getSurfaceWidth_2__pOI__xAny_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PlatformImage__m_getSurfaceHeight_2__pOI&& (this AS _INTEGER64, p_graphicsSurface2 AS _INTEGER64, p_height AS _INTEGER64)
+FUNCTION PlatformImage__m_getSurfaceHeight_2__pOI__xAny_int&& (this AS _INTEGER64, p_graphicsSurface2 AS _INTEGER64, p_height AS _INTEGER64)
     DIM l_graphicsSurface2 AS _INTEGER64
     DIM l_height AS _INTEGER64
     l_graphicsSurface2 = p_graphicsSurface2
     l_height = p_height
-        PlatformImage__m_getSurfaceHeight_2__pOI = l_height
+        PlatformImage__m_getSurfaceHeight_2__pOI__xAny_int = l_height
         EXIT FUNCTION
-    PlatformImage__m_getSurfaceHeight_2__pOI = 0
+    PlatformImage__m_getSurfaceHeight_2__pOI__xAny_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PlatformImage__m_getWidth_2__pOI&& (this AS _INTEGER64, p_image AS _INTEGER64, p_width AS _INTEGER64)
+FUNCTION PlatformImage__m_getWidth_2__pOI__xImage_int&& (this AS _INTEGER64, p_image AS _INTEGER64, p_width AS _INTEGER64)
     DIM l_image AS _INTEGER64
     DIM l_width AS _INTEGER64
     l_image = p_image
     l_width = p_width
-        PlatformImage__m_getWidth_2__pOI = l_width
+        PlatformImage__m_getWidth_2__pOI__xImage_int = l_width
         EXIT FUNCTION
-    PlatformImage__m_getWidth_2__pOI = 0
+    PlatformImage__m_getWidth_2__pOI__xImage_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PlatformImage__m_getHeight_2__pOI&& (this AS _INTEGER64, p_image AS _INTEGER64, p_height AS _INTEGER64)
+FUNCTION PlatformImage__m_getHeight_2__pOI__xImage_int&& (this AS _INTEGER64, p_image AS _INTEGER64, p_height AS _INTEGER64)
     DIM l_image AS _INTEGER64
     DIM l_height AS _INTEGER64
     l_image = p_image
     l_height = p_height
-        PlatformImage__m_getHeight_2__pOI = l_height
+        PlatformImage__m_getHeight_2__pOI__xImage_int = l_height
         EXIT FUNCTION
-    PlatformImage__m_getHeight_2__pOI = 0
+    PlatformImage__m_getHeight_2__pOI__xImage_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PlatformImage__m_getGraphics_4__pOIIO&& (this AS _INTEGER64, p_graphicsSurface AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64, p_image AS _INTEGER64)
+FUNCTION PlatformImage__m_getGraphics_4__pOIIO__xAny_int_int_Image&& (this AS _INTEGER64, p_graphicsSurface AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64, p_image AS _INTEGER64)
     DIM l_graphicsSurface AS _INTEGER64
     DIM l_width AS _INTEGER64
     DIM l_height AS _INTEGER64
@@ -110,13 +110,13 @@ FUNCTION PlatformImage__m_getGraphics_4__pOIIO&& (this AS _INTEGER64, p_graphics
     l_image = p_image
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            PlatformImage__m_getGraphics_4__pOIIO = 0
+            PlatformImage__m_getGraphics_4__pOIIO__xAny_int_int_Image = 0
             EXIT FUNCTION
         END IF
-    PlatformImage__m_getGraphics_4__pOIIO = 0
+    PlatformImage__m_getGraphics_4__pOIIO__xAny_int_int_Image = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PlatformImage__m_drawImage_6__pOIIIOO&& (this AS _INTEGER64, p_image AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64, p_anchor AS _INTEGER64, p_g2 AS _INTEGER64, p_g AS _INTEGER64)
+FUNCTION PlatformImage__m_drawImage_6__pOIIIOO__xImage_int_int_int_Graphics_Any&& (this AS _INTEGER64, p_image AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64, p_anchor AS _INTEGER64, p_g2 AS _INTEGER64, p_g AS _INTEGER64)
     DIM l_image AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
@@ -129,10 +129,10 @@ FUNCTION PlatformImage__m_drawImage_6__pOIIIOO&& (this AS _INTEGER64, p_image AS
     l_anchor = p_anchor
     l_g2 = p_g2
     l_g = p_g
-    PlatformImage__m_drawImage_6__pOIIIOO = 0
+    PlatformImage__m_drawImage_6__pOIIIOO__xImage_int_int_int_Graphics_Any = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PlatformImage__m_drawRegion_10__pOIIIIIIIIO&& (this AS _INTEGER64, p_image AS _INTEGER64, p_x_src AS _INTEGER64, p_y_src AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64, p_transform AS _INTEGER64, p_x_dst AS _INTEGER64, p_y_dst AS _INTEGER64, p_anchor AS _INTEGER64, p_g AS _INTEGER64)
+FUNCTION PlatformImage__m_drawRegion_10__pOIIIIIIIIO__xImage_int_int_int_int_int_int_int_int_Graphics&& (this AS _INTEGER64, p_image AS _INTEGER64, p_x_src AS _INTEGER64, p_y_src AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64, p_transform AS _INTEGER64, p_x_dst AS _INTEGER64, p_y_dst AS _INTEGER64, p_anchor AS _INTEGER64, p_g AS _INTEGER64)
     DIM l_image AS _INTEGER64
     DIM l_x_src AS _INTEGER64
     DIM l_y_src AS _INTEGER64
@@ -153,10 +153,10 @@ FUNCTION PlatformImage__m_drawRegion_10__pOIIIIIIIIO&& (this AS _INTEGER64, p_im
     l_y_dst = p_y_dst
     l_anchor = p_anchor
     l_g = p_g
-    PlatformImage__m_drawRegion_10__pOIIIIIIIIO = 0
+    PlatformImage__m_drawRegion_10__pOIIIIIIIIO__xImage_int_int_int_int_int_int_int_int_Graphics = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PlatformImage__m_getRGB_8__pAIIIIIIO&& (this AS _INTEGER64, p_argb AS _INTEGER64, p_offset AS _INTEGER64, p_scanlength AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64, p_image AS _INTEGER64)
+FUNCTION PlatformImage__m_getRGB_8__pAIIIIIIO__xintA_int_int_int_int_int_int_Image&& (this AS _INTEGER64, p_argb AS _INTEGER64, p_offset AS _INTEGER64, p_scanlength AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64, p_image AS _INTEGER64)
     DIM l_argb AS _INTEGER64
     DIM l_offset AS _INTEGER64
     DIM l_scanlength AS _INTEGER64
@@ -173,10 +173,10 @@ FUNCTION PlatformImage__m_getRGB_8__pAIIIIIIO&& (this AS _INTEGER64, p_argb AS _
     l_width = p_width
     l_height = p_height
     l_image = p_image
-    PlatformImage__m_getRGB_8__pAIIIIIIO = 0
+    PlatformImage__m_getRGB_8__pAIIIIIIO__xintA_int_int_int_int_int_int_Image = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PlatformImage__m_setRGB_8__pAIIIIIIO&& (this AS _INTEGER64, p_argb AS _INTEGER64, p_offset AS _INTEGER64, p_scanlength AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64, p_image AS _INTEGER64)
+FUNCTION PlatformImage__m_setRGB_8__pAIIIIIIO__xintA_int_int_int_int_int_int_Image&& (this AS _INTEGER64, p_argb AS _INTEGER64, p_offset AS _INTEGER64, p_scanlength AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64, p_image AS _INTEGER64)
     DIM l_argb AS _INTEGER64
     DIM l_offset AS _INTEGER64
     DIM l_scanlength AS _INTEGER64
@@ -193,15 +193,15 @@ FUNCTION PlatformImage__m_setRGB_8__pAIIIIIIO&& (this AS _INTEGER64, p_argb AS _
     l_width = p_width
     l_height = p_height
     l_image = p_image
-    PlatformImage__m_setRGB_8__pAIIIIIIO = 0
+    PlatformImage__m_setRGB_8__pAIIIIIIO__xintA_int_int_int_int_int_int_Image = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PlatformImage__m_getData_1__pO&& (this AS _INTEGER64, p_image AS _INTEGER64)
+FUNCTION PlatformImage__m_getData_1__pO__xImage&& (this AS _INTEGER64, p_image AS _INTEGER64)
     DIM l_image AS _INTEGER64
     l_image = p_image
-        PlatformImage__m_getData_1__pO = jgetf_NULL_INT_ARRAY(NullUtil__s_getInstance_0)
+        PlatformImage__m_getData_1__pO__xImage = jgetf_NULL_INT_ARRAY(NullUtil__s_getInstance_0)
         EXIT FUNCTION
-    PlatformImage__m_getData_1__pO = 0
+    PlatformImage__m_getData_1__pO__xImage = 0
     EXIT FUNCTION
 END FUNCTION
 

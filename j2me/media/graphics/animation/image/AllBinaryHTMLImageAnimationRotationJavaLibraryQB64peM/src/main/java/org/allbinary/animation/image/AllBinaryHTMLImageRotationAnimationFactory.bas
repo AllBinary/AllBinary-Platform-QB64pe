@@ -118,7 +118,7 @@ FUNCTION AllBinaryHTMLImageRotationAnimationFactory__m_getInstance_1__pI&& (this
             AllBinaryHTMLImageRotationAnimationFactory__m_getInstance_1__pI = 0
             EXIT FUNCTION
         END IF
-        l_copyOfScaledImage = jm_createImage_1__hO(ImageCopyUtil__s_getInstance_0, (l_scaledImage))
+        l_copyOfScaledImage = jm_createImage_1__hO__xImage(ImageCopyUtil__s_getInstance_0, (l_scaledImage))
         IF (jexc <> 0) THEN
             AllBinaryHTMLImageRotationAnimationFactory__m_getInstance_1__pI = 0
             EXIT FUNCTION

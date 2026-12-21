@@ -65,7 +65,7 @@ FUNCTION CompleteMotionGestureInputEvent__init_2&& (this AS _INTEGER64, p_name A
             EXIT FUNCTION
         END IF
         DO
-            jdis = jm_setMotionGestureInput_1__hO((this), (l_motionGestureInput))
+            jdis = jm_setMotionGestureInput_1__hO__xMotionGestureInput((this), (l_motionGestureInput))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -117,11 +117,11 @@ FUNCTION CompleteMotionGestureInputEvent__m_getName_0&& (this AS _INTEGER64)
     CompleteMotionGestureInputEvent__m_getName_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CompleteMotionGestureInputEvent__m_setMotionGestureInput_1__pO&& (this AS _INTEGER64, p_motionGestureInput AS _INTEGER64)
+FUNCTION CompleteMotionGestureInputEvent__m_setMotionGestureInput_1__pO__xMotionGestureInput&& (this AS _INTEGER64, p_motionGestureInput AS _INTEGER64)
     DIM l_motionGestureInput AS _INTEGER64
     l_motionGestureInput = p_motionGestureInput
         jdis = CompleteMotionGestureInputEvent__uset_motionGestureInput((this), (l_motionGestureInput))
-    CompleteMotionGestureInputEvent__m_setMotionGestureInput_1__pO = 0
+    CompleteMotionGestureInputEvent__m_setMotionGestureInput_1__pO__xMotionGestureInput = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CompleteMotionGestureInputEvent__m_getMotionGestureInput_0&& (this AS _INTEGER64)

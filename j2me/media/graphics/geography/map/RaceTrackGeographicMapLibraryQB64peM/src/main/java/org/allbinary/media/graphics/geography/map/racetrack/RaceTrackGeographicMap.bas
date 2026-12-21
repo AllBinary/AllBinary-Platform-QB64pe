@@ -46,7 +46,7 @@ FUNCTION RaceTrackGeographicMap__init_7&& (this AS _INTEGER64, p_raceTrackInfo A
     l_geographicMapCellPositionBaseFactory = p_geographicMapCellPositionBaseFactory
     l_geographicMapCellTypeFactory = p_geographicMapCellTypeFactory
     l_customMapGeneratorBaseFactory = p_customMapGeneratorBaseFactory
-        jdis = BaseRaceTrackGeographicMap__init_7((this), (l_raceTrackInfo), (l_raceTrackData), jm_getInstance_2__hOO((l_tiledLayerFactoryInterface), (l_raceTrackInfo), (l_raceTrackData)), jm_getInstance_5__hOOOOO(BasicGeographicMapFactory__new_0, (l_raceTrackInfo), (l_raceTrackData), (l_tiledLayerFactoryInterface), (l_geographicMapCellPositionFactoryInterface), (l_geographicMapCellTypeFactory)), (l_geographicMapCellPositionFactoryInterface), (l_geographicMapCellPositionBaseFactory), (l_geographicMapCellTypeFactory))
+        jdis = BaseRaceTrackGeographicMap__init_7((this), (l_raceTrackInfo), (l_raceTrackData), jm_getInstance_2__hOO__xRaceTrackInfo_RaceTrackData((l_tiledLayerFactoryInterface), (l_raceTrackInfo), (l_raceTrackData)), jm_getInstance_5__hOOOOO__xRaceTrackInfo_RaceTrackData_AllBinaryTiledLayerFactoryInterface_GeographicMapCellPositionFactoryInterface_GeographicMapCellTypeFactory(BasicGeographicMapFactory__new_0, (l_raceTrackInfo), (l_raceTrackData), (l_tiledLayerFactoryInterface), (l_geographicMapCellPositionFactoryInterface), (l_geographicMapCellTypeFactory)), (l_geographicMapCellPositionFactoryInterface), (l_geographicMapCellPositionBaseFactory), (l_geographicMapCellTypeFactory))
         IF (jexc <> 0) THEN
             RaceTrackGeographicMap__init_7 = 0
             EXIT FUNCTION
@@ -78,96 +78,96 @@ FUNCTION RaceTrackGeographicMap__m_getCustomMapGenerator_0&& (this AS _INTEGER64
     RaceTrackGeographicMap__m_getCustomMapGenerator_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RaceTrackGeographicMap__m_isValid_1__pO&& (this AS _INTEGER64, p_geographicMapCellPosition AS _INTEGER64)
+FUNCTION RaceTrackGeographicMap__m_isValid_1__pO__xGeographicMapCellPosition&& (this AS _INTEGER64, p_geographicMapCellPosition AS _INTEGER64)
     DIM l_geographicMapCellPosition AS _INTEGER64
     DIM l_customMapArray AS _INTEGER64
     DIM l_stringBuffer AS _INTEGER64
     l_geographicMapCellPosition = p_geographicMapCellPosition
         l_customMapArray = jm_getCustomMapArray_0(RaceTrackGeographicMap__uget_customMapGenerator((this)))
         IF (jexc <> 0) THEN
-            RaceTrackGeographicMap__m_isValid_1__pO = 0
+            RaceTrackGeographicMap__m_isValid_1__pO__xGeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
         IF (jm_getColumn_0((l_geographicMapCellPosition)) >= jr_alen(jr_aget((l_customMapArray), 0))) THEN
             l_stringBuffer = StringMaker__new_0
             IF (jexc <> 0) THEN
-                RaceTrackGeographicMap__m_isValid_1__pO = 0
+                RaceTrackGeographicMap__m_isValid_1__pO__xGeographicMapCellPosition = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_append_1__hS((l_stringBuffer), jr_str("Column: "))
             IF (jexc <> 0) THEN
-                RaceTrackGeographicMap__m_isValid_1__pO = 0
+                RaceTrackGeographicMap__m_isValid_1__pO__xGeographicMapCellPosition = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_appendint_1__hI((l_stringBuffer), jm_getColumn_0((l_geographicMapCellPosition)))
             IF (jexc <> 0) THEN
-                RaceTrackGeographicMap__m_isValid_1__pO = 0
+                RaceTrackGeographicMap__m_isValid_1__pO__xGeographicMapCellPosition = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_append_1__hS((l_stringBuffer), jr_str(" not in: "))
             IF (jexc <> 0) THEN
-                RaceTrackGeographicMap__m_isValid_1__pO = 0
+                RaceTrackGeographicMap__m_isValid_1__pO__xGeographicMapCellPosition = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_appendint_1__hI((l_stringBuffer), jr_alen(jr_aget((l_customMapArray), 0)))
             IF (jexc <> 0) THEN
-                RaceTrackGeographicMap__m_isValid_1__pO = 0
+                RaceTrackGeographicMap__m_isValid_1__pO__xGeographicMapCellPosition = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_putF_3__hSOS(RaceTrackGeographicMap__uget_logUtil((this)), jm_toString_0((l_stringBuffer)), (this), jgetf_IS_VALID(RaceTrackGeographicMap__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
-                RaceTrackGeographicMap__m_isValid_1__pO = 0
+                RaceTrackGeographicMap__m_isValid_1__pO__xGeographicMapCellPosition = 0
                 EXIT FUNCTION
             END IF
             IF (jm_getColumn_0((l_geographicMapCellPosition)) = jr_alen(jr_aget((l_customMapArray), 0))) THEN
-                RaceTrackGeographicMap__m_isValid_1__pO = 1
+                RaceTrackGeographicMap__m_isValid_1__pO__xGeographicMapCellPosition = 1
                 EXIT FUNCTION
             ELSE
-                RaceTrackGeographicMap__m_isValid_1__pO = 0
+                RaceTrackGeographicMap__m_isValid_1__pO__xGeographicMapCellPosition = 0
                 EXIT FUNCTION
             END IF
         ELSEIF (jm_getRow_0((l_geographicMapCellPosition)) > jr_alen((l_customMapArray))) THEN
             l_stringBuffer = StringMaker__new_0
             IF (jexc <> 0) THEN
-                RaceTrackGeographicMap__m_isValid_1__pO = 0
+                RaceTrackGeographicMap__m_isValid_1__pO__xGeographicMapCellPosition = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_append_1__hS((l_stringBuffer), jr_str("Row: "))
             IF (jexc <> 0) THEN
-                RaceTrackGeographicMap__m_isValid_1__pO = 0
+                RaceTrackGeographicMap__m_isValid_1__pO__xGeographicMapCellPosition = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_appendint_1__hI((l_stringBuffer), jm_getRow_0((l_geographicMapCellPosition)))
             IF (jexc <> 0) THEN
-                RaceTrackGeographicMap__m_isValid_1__pO = 0
+                RaceTrackGeographicMap__m_isValid_1__pO__xGeographicMapCellPosition = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_append_1__hS((l_stringBuffer), jr_str(" not in: "))
             IF (jexc <> 0) THEN
-                RaceTrackGeographicMap__m_isValid_1__pO = 0
+                RaceTrackGeographicMap__m_isValid_1__pO__xGeographicMapCellPosition = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_appendint_1__hI((l_stringBuffer), jr_alen((l_customMapArray)))
             IF (jexc <> 0) THEN
-                RaceTrackGeographicMap__m_isValid_1__pO = 0
+                RaceTrackGeographicMap__m_isValid_1__pO__xGeographicMapCellPosition = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_putF_3__hSOS(RaceTrackGeographicMap__uget_logUtil((this)), jm_toString_0((l_stringBuffer)), (this), jgetf_IS_VALID(RaceTrackGeographicMap__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
-                RaceTrackGeographicMap__m_isValid_1__pO = 0
+                RaceTrackGeographicMap__m_isValid_1__pO__xGeographicMapCellPosition = 0
                 EXIT FUNCTION
             END IF
             IF (jm_getRow_0((l_geographicMapCellPosition)) = jr_alen((l_customMapArray))) THEN
-                RaceTrackGeographicMap__m_isValid_1__pO = 1
+                RaceTrackGeographicMap__m_isValid_1__pO__xGeographicMapCellPosition = 1
                 EXIT FUNCTION
             ELSE
-                RaceTrackGeographicMap__m_isValid_1__pO = 0
+                RaceTrackGeographicMap__m_isValid_1__pO__xGeographicMapCellPosition = 0
                 EXIT FUNCTION
             END IF
         END IF
-        RaceTrackGeographicMap__m_isValid_1__pO = 1
+        RaceTrackGeographicMap__m_isValid_1__pO__xGeographicMapCellPosition = 1
         EXIT FUNCTION
-    RaceTrackGeographicMap__m_isValid_1__pO = 0
+    RaceTrackGeographicMap__m_isValid_1__pO__xGeographicMapCellPosition = 0
     EXIT FUNCTION
 END FUNCTION
 

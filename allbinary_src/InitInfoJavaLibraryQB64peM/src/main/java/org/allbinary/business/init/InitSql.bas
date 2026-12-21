@@ -125,7 +125,7 @@ FUNCTION InitSql__init_1&& (this AS _INTEGER64, p_databaseConnectionInfoInterfac
         EXIT FUNCTION
     END IF
     jdis = InitSql__initFields((this))
-        jdis = jm_setDatabaseConnectionInfoInterface_1__hO((this), (l_databaseConnectionInfoInterface))
+        jdis = jm_setDatabaseConnectionInfoInterface_1__hO__xDbConnectionInfo((this), (l_databaseConnectionInfoInterface))
         IF (jexc <> 0) THEN
             InitSql__init_1 = 0
             EXIT FUNCTION
@@ -152,11 +152,11 @@ FUNCTION InitSql__m_setTable_1__pS&& (this AS _INTEGER64, p_tableName AS _INTEGE
     InitSql__m_setTable_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InitSql__m_setDatabaseConnectionInfoInterface_1__pO&& (this AS _INTEGER64, p_databaseConnectionInfoInterface AS _INTEGER64)
+FUNCTION InitSql__m_setDatabaseConnectionInfoInterface_1__pO__xDbConnectionInfo&& (this AS _INTEGER64, p_databaseConnectionInfoInterface AS _INTEGER64)
     DIM l_databaseConnectionInfoInterface AS _INTEGER64
     l_databaseConnectionInfoInterface = p_databaseConnectionInfoInterface
         jdis = InitSql__uset_databaseConnectionInfoInterface((this), (l_databaseConnectionInfoInterface))
-    InitSql__m_setDatabaseConnectionInfoInterface_1__pO = 0
+    InitSql__m_setDatabaseConnectionInfoInterface_1__pO__xDbConnectionInfo = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InitSql__m_createTable_1__pS&& (this AS _INTEGER64, p_tableData AS _INTEGER64)
@@ -242,7 +242,7 @@ FUNCTION InitSql__m_dropTable_0&& (this AS _INTEGER64)
     InitSql__m_dropTable_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InitSql__m_getRow_1__pO&& (this AS _INTEGER64, p_keysAndValues AS _INTEGER64)
+FUNCTION InitSql__m_getRow_1__pO__xHashMap&& (this AS _INTEGER64, p_keysAndValues AS _INTEGER64)
     DIM l_keysAndValues AS _INTEGER64
     DIM l_stringBuffer AS _INTEGER64
     DIM l_result AS _INTEGER64
@@ -265,22 +265,22 @@ FUNCTION InitSql__m_getRow_1__pO&& (this AS _INTEGER64, p_keysAndValues AS _INTE
     l_keysAndValues = p_keysAndValues
         l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            InitSql__m_getRow_1__pO = 0
+            InitSql__m_getRow_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_SELECT_ALL_FROM(InitSql__uget_sqlStrings((this))))
         IF (jexc <> 0) THEN
-            InitSql__m_getRow_1__pO = 0
+            InitSql__m_getRow_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), InitSql__uget_tableName((this)))
         IF (jexc <> 0) THEN
-            InitSql__m_getRow_1__pO = 0
+            InitSql__m_getRow_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_WHERE(InitSql__uget_sqlStrings((this))))
         IF (jexc <> 0) THEN
-            InitSql__m_getRow_1__pO = 0
+            InitSql__m_getRow_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         DO
@@ -399,7 +399,7 @@ FUNCTION InitSql__m_getRow_1__pO&& (this AS _INTEGER64, p_keysAndValues AS _INTE
                         EXIT DO
                     END IF
                 END IF
-                InitSql__m_getRow_1__pO = l_result
+                InitSql__m_getRow_1__pO__xHashMap = l_result
                 EXIT FUNCTION
             LOOP
             IF (jexc <> 0) THEN
@@ -411,7 +411,7 @@ FUNCTION InitSql__m_getRow_1__pO&& (this AS _INTEGER64, p_keysAndValues AS _INTE
                     EXIT DO
                 END IF
             END IF
-            InitSql__m_getRow_1__pO = 0
+            InitSql__m_getRow_1__pO__xHashMap = 0
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -421,21 +421,21 @@ FUNCTION InitSql__m_getRow_1__pO&& (this AS _INTEGER64, p_keysAndValues AS _INTE
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = PreLogUtil__s_putOE_4__hSSSU(jr_concat(InitSql__uget_FAILED_SQL_STATEMENT((this)), jr_strOf((l_stringBuffer))), InitSql__uget_INIT_SQL((this)), InitSql__uget_METHOD_GET_ROW((this)), (l_e))
                 IF (jexc <> 0) THEN
-                    InitSql__m_getRow_1__pO = 0
+                    InitSql__m_getRow_1__pO__xHashMap = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            InitSql__m_getRow_1__pO = 0
+            InitSql__m_getRow_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            InitSql__m_getRow_1__pO = 0
+            InitSql__m_getRow_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-    InitSql__m_getRow_1__pO = 0
+    InitSql__m_getRow_1__pO__xHashMap = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InitSql__m_updateWhere_3__pSSO&& (this AS _INTEGER64, p_key AS _INTEGER64, p_value AS _INTEGER64, p_updatedKeyValuePairs AS _INTEGER64)
+FUNCTION InitSql__m_updateWhere_3__pSSO__xString_String_HashMap&& (this AS _INTEGER64, p_key AS _INTEGER64, p_value AS _INTEGER64, p_updatedKeyValuePairs AS _INTEGER64)
     DIM l_key AS _INTEGER64
     DIM l_value AS _INTEGER64
     DIM l_updatedKeyValuePairs AS _INTEGER64
@@ -453,22 +453,22 @@ FUNCTION InitSql__m_updateWhere_3__pSSO&& (this AS _INTEGER64, p_key AS _INTEGER
     l_updatedKeyValuePairs = p_updatedKeyValuePairs
         l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            InitSql__m_updateWhere_3__pSSO = 0
+            InitSql__m_updateWhere_3__pSSO__xString_String_HashMap = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_UPDATE(InitSql__uget_sqlStrings((this))))
         IF (jexc <> 0) THEN
-            InitSql__m_updateWhere_3__pSSO = 0
+            InitSql__m_updateWhere_3__pSSO__xString_String_HashMap = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), InitSql__uget_tableName((this)))
         IF (jexc <> 0) THEN
-            InitSql__m_updateWhere_3__pSSO = 0
+            InitSql__m_updateWhere_3__pSSO__xString_String_HashMap = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_SET(InitSql__uget_sqlStrings((this))))
         IF (jexc <> 0) THEN
-            InitSql__m_updateWhere_3__pSSO = 0
+            InitSql__m_updateWhere_3__pSSO__xString_String_HashMap = 0
             EXIT FUNCTION
         END IF
         DO
@@ -572,19 +572,19 @@ FUNCTION InitSql__m_updateWhere_3__pSSO&& (this AS _INTEGER64, p_key AS _INTEGER
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = PreLogUtil__s_putOE_4__hSSSU(jr_concat(InitSql__uget_FAILED_SQL_STATEMENT((this)), jr_strOf((l_stringBuffer))), InitSql__uget_INIT_SQL((this)), InitSql__uget_METHOD_UPDATE_WHERE((this)), (l_e))
                 IF (jexc <> 0) THEN
-                    InitSql__m_updateWhere_3__pSSO = 0
+                    InitSql__m_updateWhere_3__pSSO__xString_String_HashMap = 0
                     EXIT FUNCTION
                 END IF
             END IF
         END IF
         IF (jexc <> 0) THEN
-            InitSql__m_updateWhere_3__pSSO = 0
+            InitSql__m_updateWhere_3__pSSO__xString_String_HashMap = 0
             EXIT FUNCTION
         END IF
-    InitSql__m_updateWhere_3__pSSO = 0
+    InitSql__m_updateWhere_3__pSSO__xString_String_HashMap = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InitSql__m_insert_1__pO&& (this AS _INTEGER64, p_values AS _INTEGER64)
+FUNCTION InitSql__m_insert_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_values AS _INTEGER64)
     DIM l_values AS _INTEGER64
     DIM l_stringBuffer AS _INTEGER64
     DIM l_size AS _INTEGER64
@@ -596,22 +596,22 @@ FUNCTION InitSql__m_insert_1__pO&& (this AS _INTEGER64, p_values AS _INTEGER64)
     l_values = p_values
         l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            InitSql__m_insert_1__pO = 0
+            InitSql__m_insert_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_INSERT_INTO(InitSql__uget_sqlStrings((this))))
         IF (jexc <> 0) THEN
-            InitSql__m_insert_1__pO = 0
+            InitSql__m_insert_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), InitSql__uget_tableName((this)))
         IF (jexc <> 0) THEN
-            InitSql__m_insert_1__pO = 0
+            InitSql__m_insert_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hU((l_stringBuffer), jgetf_VALUES(InitSql__uget_sqlStrings((this))))
         IF (jexc <> 0) THEN
-            InitSql__m_insert_1__pO = 0
+            InitSql__m_insert_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         DO
@@ -630,7 +630,7 @@ FUNCTION InitSql__m_insert_1__pO&& (this AS _INTEGER64, p_values AS _INTEGER64)
                     IF (NOT (l_i < ji((l_size - 1)))) THEN
                         EXIT DO
                     END IF
-                l_value = jm_getValue_1__hO((this), jm_get_1__hI((l_values), (l_i)))
+                l_value = jm_getValue_1__hO__xString((this), jm_get_1__hI((l_values), (l_i)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -646,7 +646,7 @@ FUNCTION InitSql__m_insert_1__pO&& (this AS _INTEGER64, p_values AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_value = jm_getValue_1__hO((this), jm_get_1__hI((l_values), ji((jm_size_0((l_values)) - 1))))
+            l_value = jm_getValue_1__hO__xString((this), jm_get_1__hI((l_values), ji((jm_size_0((l_values)) - 1))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -680,16 +680,16 @@ FUNCTION InitSql__m_insert_1__pO&& (this AS _INTEGER64, p_values AS _INTEGER64)
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = PreLogUtil__s_putOE_4__hSSSU(jr_concat(InitSql__uget_FAILED_SQL_STATEMENT((this)), jm_toString_0((l_stringBuffer))), InitSql__uget_INIT_SQL((this)), InitSql__uget_INSERT((this)), (l_e))
                 IF (jexc <> 0) THEN
-                    InitSql__m_insert_1__pO = 0
+                    InitSql__m_insert_1__pO__xBasicArrayList = 0
                     EXIT FUNCTION
                 END IF
             END IF
         END IF
         IF (jexc <> 0) THEN
-            InitSql__m_insert_1__pO = 0
+            InitSql__m_insert_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
-    InitSql__m_insert_1__pO = 0
+    InitSql__m_insert_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InitSql__m_getValue_1__pS&& (this AS _INTEGER64, p_value AS _INTEGER64)

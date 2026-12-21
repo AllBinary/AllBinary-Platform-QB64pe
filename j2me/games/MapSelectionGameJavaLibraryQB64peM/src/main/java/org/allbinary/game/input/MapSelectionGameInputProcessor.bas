@@ -94,7 +94,7 @@ FUNCTION MapSelectionGameInputProcessor__m_process_0&& (this AS _INTEGER64)
     MapSelectionGameInputProcessor__m_process_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MapSelectionGameInputProcessor__m_onInput_1__pO&& (this AS _INTEGER64, p_list AS _INTEGER64)
+FUNCTION MapSelectionGameInputProcessor__m_onInput_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_list AS _INTEGER64)
     DIM l_list AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
@@ -105,7 +105,7 @@ FUNCTION MapSelectionGameInputProcessor__m_onInput_1__pO&& (this AS _INTEGER64, 
     l_list = p_list
         l_size = jm_size_0((l_list))
         IF (jexc <> 0) THEN
-            MapSelectionGameInputProcessor__m_onInput_1__pO = 0
+            MapSelectionGameInputProcessor__m_onInput_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         
@@ -123,7 +123,7 @@ FUNCTION MapSelectionGameInputProcessor__m_onInput_1__pO&& (this AS _INTEGER64, 
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_key = GameKeyEventUtil__s_getKey_1__hO((l_anyType))
+            l_key = GameKeyEventUtil__s_getKey_1__hO__xAny((l_anyType))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -150,7 +150,7 @@ FUNCTION MapSelectionGameInputProcessor__m_onInput_1__pO&& (this AS _INTEGER64, 
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
-                        jdis = jm_processThread_1__hO(ThreadObjectUtil__s_getInstance_0, MapSelectionGameInputProcessor__uget_abRunnable((this)))
+                        jdis = jm_processThread_1__hO__xABRunnable(ThreadObjectUtil__s_getInstance_0, MapSelectionGameInputProcessor__uget_abRunnable((this)))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
@@ -169,16 +169,16 @@ FUNCTION MapSelectionGameInputProcessor__m_onInput_1__pO&& (this AS _INTEGER64, 
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            MapSelectionGameInputProcessor__m_onInput_1__pO = 0
+            MapSelectionGameInputProcessor__m_onInput_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
-    MapSelectionGameInputProcessor__m_onInput_1__pO = 0
+    MapSelectionGameInputProcessor__m_onInput_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MapSelectionGameInputProcessor__m_processInput_1__pO&& (this AS _INTEGER64, p_layerManager AS _INTEGER64)
+FUNCTION MapSelectionGameInputProcessor__m_processInput_1__pO__xAllBinaryLayerManager&& (this AS _INTEGER64, p_layerManager AS _INTEGER64)
     DIM l_layerManager AS _INTEGER64
     l_layerManager = p_layerManager
-    MapSelectionGameInputProcessor__m_processInput_1__pO = 0
+    MapSelectionGameInputProcessor__m_processInput_1__pO__xAllBinaryLayerManager = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MapSelectionGameInputProcessor__m_initInputProcessors_0&& (this AS _INTEGER64)

@@ -90,15 +90,15 @@ FUNCTION WorkAreaJTreeJPanel__new_1&& (p_workAreaName AS _INTEGER64)
     WorkAreaJTreeJPanel__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WorkAreaJTreeJPanel__m_add_1__pO&& (this AS _INTEGER64, p_treeNode AS _INTEGER64)
+FUNCTION WorkAreaJTreeJPanel__m_add_1__pO__xMutableTreeNode&& (this AS _INTEGER64, p_treeNode AS _INTEGER64)
     DIM l_treeNode AS _INTEGER64
     l_treeNode = p_treeNode
-        jdis = jm_add_1__hO(WorkAreaJTreeJPanel__uget_rootTreeNode((this)), (l_treeNode))
+        jdis = jm_add_1__hO__xMutableTreeNode(WorkAreaJTreeJPanel__uget_rootTreeNode((this)), (l_treeNode))
         IF (jexc <> 0) THEN
-            WorkAreaJTreeJPanel__m_add_1__pO = 0
+            WorkAreaJTreeJPanel__m_add_1__pO__xMutableTreeNode = 0
             EXIT FUNCTION
         END IF
-    WorkAreaJTreeJPanel__m_add_1__pO = 0
+    WorkAreaJTreeJPanel__m_add_1__pO__xMutableTreeNode = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION WorkAreaJTreeJPanel__m_updateTree_0&& (this AS _INTEGER64)
@@ -107,7 +107,7 @@ FUNCTION WorkAreaJTreeJPanel__m_updateTree_0&& (this AS _INTEGER64)
             WorkAreaJTreeJPanel__m_updateTree_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addMouseListener_1__hO(WorkAreaJTreeJPanel__uget_workAreaJTree((this)), WorkAreaJTreeJPanel_1__new_1((this)))
+        jdis = jm_addMouseListener_1__hO__xMouseAdapter(WorkAreaJTreeJPanel__uget_workAreaJTree((this)), WorkAreaJTreeJPanel_1__new_1((this)))
         IF (jexc <> 0) THEN
             WorkAreaJTreeJPanel__m_updateTree_0 = 0
             EXIT FUNCTION
@@ -125,7 +125,7 @@ FUNCTION WorkAreaJTreeJPanel__m_updateTree_0&& (this AS _INTEGER64)
     WorkAreaJTreeJPanel__m_updateTree_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WorkAreaJTreeJPanel__m_getNode_1__pA&& (this AS _INTEGER64, p_treePathArray AS _INTEGER64)
+FUNCTION WorkAreaJTreeJPanel__m_getNode_1__pA__xTreePathA&& (this AS _INTEGER64, p_treePathArray AS _INTEGER64)
     DIM l_treePathArray AS _INTEGER64
     DIM l_basicArrayList AS _INTEGER64
     DIM l_index AS _INTEGER64
@@ -133,7 +133,7 @@ FUNCTION WorkAreaJTreeJPanel__m_getNode_1__pA&& (this AS _INTEGER64, p_treePathA
     l_treePathArray = p_treePathArray
         l_basicArrayList = BasicArrayListD__new_0
         IF (jexc <> 0) THEN
-            WorkAreaJTreeJPanel__m_getNode_1__pA = 0
+            WorkAreaJTreeJPanel__m_getNode_1__pA__xTreePathA = 0
             EXIT FUNCTION
         END IF
         IF (l_treePathArray <> 0) THEN
@@ -154,16 +154,16 @@ FUNCTION WorkAreaJTreeJPanel__m_getNode_1__pA&& (this AS _INTEGER64, p_treePathA
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
-                WorkAreaJTreeJPanel__m_getNode_1__pA = 0
+                WorkAreaJTreeJPanel__m_getNode_1__pA__xTreePathA = 0
                 EXIT FUNCTION
             END IF
         END IF
-        WorkAreaJTreeJPanel__m_getNode_1__pA = l_basicArrayList
+        WorkAreaJTreeJPanel__m_getNode_1__pA__xTreePathA = l_basicArrayList
         EXIT FUNCTION
-    WorkAreaJTreeJPanel__m_getNode_1__pA = 0
+    WorkAreaJTreeJPanel__m_getNode_1__pA__xTreePathA = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WorkAreaJTreeJPanel__m_getNode_1__pO&& (this AS _INTEGER64, p_treePath AS _INTEGER64)
+FUNCTION WorkAreaJTreeJPanel__m_getNode_1__pO__xTreePath&& (this AS _INTEGER64, p_treePath AS _INTEGER64)
     DIM l_treePath AS _INTEGER64
     DIM l_obj AS _INTEGER64
     DIM l_node AS _INTEGER64
@@ -171,22 +171,22 @@ FUNCTION WorkAreaJTreeJPanel__m_getNode_1__pO&& (this AS _INTEGER64, p_treePath 
         IF (l_treePath <> 0) THEN
             l_obj = jm_getPath_0((l_treePath))
             IF (jexc <> 0) THEN
-                WorkAreaJTreeJPanel__m_getNode_1__pO = 0
+                WorkAreaJTreeJPanel__m_getNode_1__pO__xTreePath = 0
                 EXIT FUNCTION
             END IF
             IF (l_obj <> 0) THEN
                 l_node = jr_aget((l_obj), ji((jr_alen((l_obj)) - 1)))
                 IF (jexc <> 0) THEN
-                    WorkAreaJTreeJPanel__m_getNode_1__pO = 0
+                    WorkAreaJTreeJPanel__m_getNode_1__pO__xTreePath = 0
                     EXIT FUNCTION
                 END IF
-                WorkAreaJTreeJPanel__m_getNode_1__pO = l_node
+                WorkAreaJTreeJPanel__m_getNode_1__pO__xTreePath = l_node
                 EXIT FUNCTION
             END IF
         END IF
-        WorkAreaJTreeJPanel__m_getNode_1__pO = 0
+        WorkAreaJTreeJPanel__m_getNode_1__pO__xTreePath = 0
         EXIT FUNCTION
-    WorkAreaJTreeJPanel__m_getNode_1__pO = 0
+    WorkAreaJTreeJPanel__m_getNode_1__pO__xTreePath = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION WorkAreaJTreeJPanel__m_deselectAll_0&& (this AS _INTEGER64)
@@ -219,7 +219,7 @@ FUNCTION WorkAreaJTreeJPanel__m_deselectAll_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = MyGraphicItemEventService__s_fire_1__hO(MyGraphicItemEvent__new_1(MyGraphicItemEventSource__new_2(MyGraphicItemEventService__sget_DESELECT, (l_node))))
+            jdis = MyGraphicItemEventService__s_fire_1__hO__xMyGraphicItemEvent(MyGraphicItemEvent__new_1(MyGraphicItemEventSource__new_2(MyGraphicItemEventService__sget_DESELECT, (l_node))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -236,80 +236,80 @@ FUNCTION WorkAreaJTreeJPanel__m_deselectAll_0&& (this AS _INTEGER64)
     WorkAreaJTreeJPanel__m_deselectAll_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WorkAreaJTreeJPanel__m_selectGraphicItem_1__pO&& (this AS _INTEGER64, p_node AS _INTEGER64)
+FUNCTION WorkAreaJTreeJPanel__m_selectGraphicItem_1__pO__xDefaultMutableTreeNode&& (this AS _INTEGER64, p_node AS _INTEGER64)
     DIM l_node AS _INTEGER64
     l_node = p_node
-        jdis = jm_add_1__hO(WorkAreaJTreeJPanel__uget_highlightedBasicArrayList((this)), (l_node))
+        jdis = jm_add_1__hO__xDefaultMutableTreeNode(WorkAreaJTreeJPanel__uget_highlightedBasicArrayList((this)), (l_node))
         IF (jexc <> 0) THEN
-            WorkAreaJTreeJPanel__m_selectGraphicItem_1__pO = 0
+            WorkAreaJTreeJPanel__m_selectGraphicItem_1__pO__xDefaultMutableTreeNode = 0
             EXIT FUNCTION
         END IF
-        jdis = MyGraphicItemEventService__s_fire_1__hO(MyGraphicItemEvent__new_1(MyGraphicItemEventSource__new_2(MyGraphicItemEventService__sget_SELECT, (l_node))))
+        jdis = MyGraphicItemEventService__s_fire_1__hO__xMyGraphicItemEvent(MyGraphicItemEvent__new_1(MyGraphicItemEventSource__new_2(MyGraphicItemEventService__sget_SELECT, (l_node))))
         IF (jexc <> 0) THEN
-            WorkAreaJTreeJPanel__m_selectGraphicItem_1__pO = 0
+            WorkAreaJTreeJPanel__m_selectGraphicItem_1__pO__xDefaultMutableTreeNode = 0
             EXIT FUNCTION
         END IF
-    WorkAreaJTreeJPanel__m_selectGraphicItem_1__pO = 0
+    WorkAreaJTreeJPanel__m_selectGraphicItem_1__pO__xDefaultMutableTreeNode = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WorkAreaJTreeJPanel__m_removeGraphicItem_1__pO&& (this AS _INTEGER64, p_node AS _INTEGER64)
+FUNCTION WorkAreaJTreeJPanel__m_removeGraphicItem_1__pO__xDefaultMutableTreeNode&& (this AS _INTEGER64, p_node AS _INTEGER64)
     DIM l_node AS _INTEGER64
     l_node = p_node
-        jdis = MyGraphicItemEventService__s_fire_1__hO(MyGraphicItemEvent__new_1(MyGraphicItemEventSource__new_2(MyGraphicItemEventService__sget_DELETE, (l_node))))
+        jdis = MyGraphicItemEventService__s_fire_1__hO__xMyGraphicItemEvent(MyGraphicItemEvent__new_1(MyGraphicItemEventSource__new_2(MyGraphicItemEventService__sget_DELETE, (l_node))))
         IF (jexc <> 0) THEN
-            WorkAreaJTreeJPanel__m_removeGraphicItem_1__pO = 0
+            WorkAreaJTreeJPanel__m_removeGraphicItem_1__pO__xDefaultMutableTreeNode = 0
             EXIT FUNCTION
         END IF
-    WorkAreaJTreeJPanel__m_removeGraphicItem_1__pO = 0
+    WorkAreaJTreeJPanel__m_removeGraphicItem_1__pO__xDefaultMutableTreeNode = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WorkAreaJTreeJPanel__m_removeCanvas_1__pO&& (this AS _INTEGER64, p_node AS _INTEGER64)
+FUNCTION WorkAreaJTreeJPanel__m_removeCanvas_1__pO__xDefaultMutableTreeNode&& (this AS _INTEGER64, p_node AS _INTEGER64)
     DIM l_node AS _INTEGER64
     l_node = p_node
-        jdis = MyCanvasEventService__s_fire_1__hO(MyCanvasEvent__new_1(MyCanvasEventSource__new_2(MyCanvasEventService__sget_DELETE, (l_node))))
+        jdis = MyCanvasEventService__s_fire_1__hO__xMyCanvasEvent(MyCanvasEvent__new_1(MyCanvasEventSource__new_2(MyCanvasEventService__sget_DELETE, (l_node))))
         IF (jexc <> 0) THEN
-            WorkAreaJTreeJPanel__m_removeCanvas_1__pO = 0
+            WorkAreaJTreeJPanel__m_removeCanvas_1__pO__xDefaultMutableTreeNode = 0
             EXIT FUNCTION
         END IF
-    WorkAreaJTreeJPanel__m_removeCanvas_1__pO = 0
+    WorkAreaJTreeJPanel__m_removeCanvas_1__pO__xDefaultMutableTreeNode = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WorkAreaJTreeJPanel__m_remove_1__pO&& (this AS _INTEGER64, p_treePath AS _INTEGER64)
+FUNCTION WorkAreaJTreeJPanel__m_remove_1__pO__xTreePath&& (this AS _INTEGER64, p_treePath AS _INTEGER64)
     DIM l_treePath AS _INTEGER64
     DIM l_node AS _INTEGER64
     DIM l_parent AS _INTEGER64
     l_treePath = p_treePath
-        l_node = jm_getNode_1__hO((this), (l_treePath))
+        l_node = jm_getNode_1__hO__xTreePath((this), (l_treePath))
         IF (jexc <> 0) THEN
-            WorkAreaJTreeJPanel__m_remove_1__pO = 0
+            WorkAreaJTreeJPanel__m_remove_1__pO__xTreePath = 0
             EXIT FUNCTION
         END IF
         IF (l_node <> 0) THEN
             IF jisa(jclass(jm_getUserObject_0((l_node))), (jcid_CanvasTreeLabel)) THEN
-                jdis = jm_removeCanvas_1__hO((this), (l_node))
+                jdis = jm_removeCanvas_1__hO__xDefaultMutableTreeNode((this), (l_node))
                 IF (jexc <> 0) THEN
-                    WorkAreaJTreeJPanel__m_remove_1__pO = 0
+                    WorkAreaJTreeJPanel__m_remove_1__pO__xTreePath = 0
                     EXIT FUNCTION
                 END IF
             ELSE
-                jdis = jm_removeGraphicItem_1__hO((this), (l_node))
+                jdis = jm_removeGraphicItem_1__hO__xDefaultMutableTreeNode((this), (l_node))
                 IF (jexc <> 0) THEN
-                    WorkAreaJTreeJPanel__m_remove_1__pO = 0
+                    WorkAreaJTreeJPanel__m_remove_1__pO__xTreePath = 0
                     EXIT FUNCTION
                 END IF
             END IF
         END IF
         l_parent = jm_getParent_0((l_node))
         IF (jexc <> 0) THEN
-            WorkAreaJTreeJPanel__m_remove_1__pO = 0
+            WorkAreaJTreeJPanel__m_remove_1__pO__xTreePath = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_remove_1__hO((l_parent), (l_node))
+        jdis = jm_remove_1__hO__xDefaultMutableTreeNode((l_parent), (l_node))
         IF (jexc <> 0) THEN
-            WorkAreaJTreeJPanel__m_remove_1__pO = 0
+            WorkAreaJTreeJPanel__m_remove_1__pO__xTreePath = 0
             EXIT FUNCTION
         END IF
-    WorkAreaJTreeJPanel__m_remove_1__pO = 0
+    WorkAreaJTreeJPanel__m_remove_1__pO__xTreePath = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION WorkAreaJTreeJPanel__m_copy_0&& (this AS _INTEGER64)
@@ -319,7 +319,7 @@ FUNCTION WorkAreaJTreeJPanel__m_copy_0&& (this AS _INTEGER64)
             WorkAreaJTreeJPanel__m_copy_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_copy_1__hO((this), (l_treePath))
+        jdis = jm_copy_1__hO__xTreePath((this), (l_treePath))
         IF (jexc <> 0) THEN
             WorkAreaJTreeJPanel__m_copy_0 = 0
             EXIT FUNCTION
@@ -342,60 +342,60 @@ FUNCTION WorkAreaJTreeJPanel__m_copy_0&& (this AS _INTEGER64)
     WorkAreaJTreeJPanel__m_copy_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WorkAreaJTreeJPanel__m_copy_1__pO&& (this AS _INTEGER64, p_treePath AS _INTEGER64)
+FUNCTION WorkAreaJTreeJPanel__m_copy_1__pO__xTreePath&& (this AS _INTEGER64, p_treePath AS _INTEGER64)
     DIM l_treePath AS _INTEGER64
     DIM l_node AS _INTEGER64
     l_treePath = p_treePath
-        l_node = jm_getNode_1__hO((this), (l_treePath))
+        l_node = jm_getNode_1__hO__xTreePath((this), (l_treePath))
         IF (jexc <> 0) THEN
-            WorkAreaJTreeJPanel__m_copy_1__pO = 0
+            WorkAreaJTreeJPanel__m_copy_1__pO__xTreePath = 0
             EXIT FUNCTION
         END IF
         IF (l_node <> 0) THEN
             IF jisa(jclass(jm_getUserObject_0((l_node))), (jcid_CanvasTreeLabel)) THEN
-                jdis = MyCanvasEventService__s_fire_1__hO(MyCanvasEvent__new_1(MyCanvasEventSource__new_2(MyCanvasEventService__sget_DUPLICATE, (l_node))))
+                jdis = MyCanvasEventService__s_fire_1__hO__xMyCanvasEvent(MyCanvasEvent__new_1(MyCanvasEventSource__new_2(MyCanvasEventService__sget_DUPLICATE, (l_node))))
                 IF (jexc <> 0) THEN
-                    WorkAreaJTreeJPanel__m_copy_1__pO = 0
+                    WorkAreaJTreeJPanel__m_copy_1__pO__xTreePath = 0
                     EXIT FUNCTION
                 END IF
             ELSE
-                jdis = MyGraphicItemEventService__s_fire_1__hO(MyGraphicItemEvent__new_1(MyGraphicItemEventSource__new_2(MyGraphicItemEventService__sget_DUPLICATE, (l_node))))
+                jdis = MyGraphicItemEventService__s_fire_1__hO__xMyGraphicItemEvent(MyGraphicItemEvent__new_1(MyGraphicItemEventSource__new_2(MyGraphicItemEventService__sget_DUPLICATE, (l_node))))
                 IF (jexc <> 0) THEN
-                    WorkAreaJTreeJPanel__m_copy_1__pO = 0
+                    WorkAreaJTreeJPanel__m_copy_1__pO__xTreePath = 0
                     EXIT FUNCTION
                 END IF
             END IF
         END IF
-    WorkAreaJTreeJPanel__m_copy_1__pO = 0
+    WorkAreaJTreeJPanel__m_copy_1__pO__xTreePath = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WorkAreaJTreeJPanel__m_rotate_2__pOD&& (this AS _INTEGER64, p_treePath AS _INTEGER64, p_angle AS _INTEGER64)
+FUNCTION WorkAreaJTreeJPanel__m_rotate_2__pOD__xTreePath_double&& (this AS _INTEGER64, p_treePath AS _INTEGER64, p_angle AS _INTEGER64)
     DIM l_treePath AS _INTEGER64
     DIM l_angle AS _INTEGER64
     DIM l_node AS _INTEGER64
     l_treePath = p_treePath
     l_angle = p_angle
-        l_node = jm_getNode_1__hO((this), (l_treePath))
+        l_node = jm_getNode_1__hO__xTreePath((this), (l_treePath))
         IF (jexc <> 0) THEN
-            WorkAreaJTreeJPanel__m_rotate_2__pOD = 0
+            WorkAreaJTreeJPanel__m_rotate_2__pOD__xTreePath_double = 0
             EXIT FUNCTION
         END IF
         IF (l_node <> 0) THEN
             IF jisa(jclass(jm_getUserObject_0((l_node))), (jcid_CanvasTreeLabel)) THEN
-                jdis = MyCanvasEventService__s_fire_1__hO(MyCanvasEvent__new_1(MyCanvasEventSource__new_3(MyCanvasEventService__sget_ROTATE, (l_angle), (l_node))))
+                jdis = MyCanvasEventService__s_fire_1__hO__xMyCanvasEvent(MyCanvasEvent__new_1(MyCanvasEventSource__new_3(MyCanvasEventService__sget_ROTATE, (l_angle), (l_node))))
                 IF (jexc <> 0) THEN
-                    WorkAreaJTreeJPanel__m_rotate_2__pOD = 0
+                    WorkAreaJTreeJPanel__m_rotate_2__pOD__xTreePath_double = 0
                     EXIT FUNCTION
                 END IF
             ELSE
-                jdis = MyGraphicItemEventService__s_fire_1__hO(MyGraphicItemEvent__new_1(MyGraphicItemEventSource__new_3(MyGraphicItemEventService__sget_ROTATE, (l_angle), (l_node))))
+                jdis = MyGraphicItemEventService__s_fire_1__hO__xMyGraphicItemEvent(MyGraphicItemEvent__new_1(MyGraphicItemEventSource__new_3(MyGraphicItemEventService__sget_ROTATE, (l_angle), (l_node))))
                 IF (jexc <> 0) THEN
-                    WorkAreaJTreeJPanel__m_rotate_2__pOD = 0
+                    WorkAreaJTreeJPanel__m_rotate_2__pOD__xTreePath_double = 0
                     EXIT FUNCTION
                 END IF
             END IF
         END IF
-    WorkAreaJTreeJPanel__m_rotate_2__pOD = 0
+    WorkAreaJTreeJPanel__m_rotate_2__pOD__xTreePath_double = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION WorkAreaJTreeJPanel__m_getRootTreeNode_0&& (this AS _INTEGER64)
@@ -418,15 +418,15 @@ FUNCTION WorkAreaJTreeJPanel__m_expand_0&& (this AS _INTEGER64)
     WorkAreaJTreeJPanel__m_expand_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WorkAreaJTreeJPanel__m_expand_1__pO&& (this AS _INTEGER64, p_treePath AS _INTEGER64)
+FUNCTION WorkAreaJTreeJPanel__m_expand_1__pO__xTreePath&& (this AS _INTEGER64, p_treePath AS _INTEGER64)
     DIM l_treePath AS _INTEGER64
     l_treePath = p_treePath
-        jdis = jm_expandPath_1__hO(WorkAreaJTreeJPanel__uget_workAreaJTree((this)), (l_treePath))
+        jdis = jm_expandPath_1__hO__xTreePath(WorkAreaJTreeJPanel__uget_workAreaJTree((this)), (l_treePath))
         IF (jexc <> 0) THEN
-            WorkAreaJTreeJPanel__m_expand_1__pO = 0
+            WorkAreaJTreeJPanel__m_expand_1__pO__xTreePath = 0
             EXIT FUNCTION
         END IF
-    WorkAreaJTreeJPanel__m_expand_1__pO = 0
+    WorkAreaJTreeJPanel__m_expand_1__pO__xTreePath = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION WorkAreaJTreeJPanel__m_initComponents_0&& (this AS _INTEGER64)
@@ -460,7 +460,7 @@ FUNCTION WorkAreaJTreeJPanel__m_initComponents_0&& (this AS _INTEGER64)
             WorkAreaJTreeJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addPopupMenuListener_1__hO(WorkAreaJTreeJPanel__uget_itemJPopupMenu((this)), WorkAreaJTreeJPanel_2__new_1((this)))
+        jdis = jm_addPopupMenuListener_1__hO__xPopupMenuListener(WorkAreaJTreeJPanel__uget_itemJPopupMenu((this)), WorkAreaJTreeJPanel_2__new_1((this)))
         IF (jexc <> 0) THEN
             WorkAreaJTreeJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -470,7 +470,7 @@ FUNCTION WorkAreaJTreeJPanel__m_initComponents_0&& (this AS _INTEGER64)
             WorkAreaJTreeJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addMouseListener_1__hO(WorkAreaJTreeJPanel__uget_deleteJMenuItem((this)), WorkAreaJTreeJPanel_3__new_1((this)))
+        jdis = jm_addMouseListener_1__hO__xMouseAdapter(WorkAreaJTreeJPanel__uget_deleteJMenuItem((this)), WorkAreaJTreeJPanel_3__new_1((this)))
         IF (jexc <> 0) THEN
             WorkAreaJTreeJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -485,7 +485,7 @@ FUNCTION WorkAreaJTreeJPanel__m_initComponents_0&& (this AS _INTEGER64)
             WorkAreaJTreeJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addMouseListener_1__hO(WorkAreaJTreeJPanel__uget_copyJMenuItem((this)), WorkAreaJTreeJPanel_4__new_1((this)))
+        jdis = jm_addMouseListener_1__hO__xMouseAdapter(WorkAreaJTreeJPanel__uget_copyJMenuItem((this)), WorkAreaJTreeJPanel_4__new_1((this)))
         IF (jexc <> 0) THEN
             WorkAreaJTreeJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -500,7 +500,7 @@ FUNCTION WorkAreaJTreeJPanel__m_initComponents_0&& (this AS _INTEGER64)
             WorkAreaJTreeJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addMouseListener_1__hO(WorkAreaJTreeJPanel__uget_rotateJMenuItem((this)), WorkAreaJTreeJPanel_5__new_1((this)))
+        jdis = jm_addMouseListener_1__hO__xMouseAdapter(WorkAreaJTreeJPanel__uget_rotateJMenuItem((this)), WorkAreaJTreeJPanel_5__new_1((this)))
         IF (jexc <> 0) THEN
             WorkAreaJTreeJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -510,17 +510,17 @@ FUNCTION WorkAreaJTreeJPanel__m_initComponents_0&& (this AS _INTEGER64)
             WorkAreaJTreeJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = WorkAreaJTreeJPanel__u_setLayout_1__hO((this), GridLayout__new_2(1, 1))
+        jdis = WorkAreaJTreeJPanel__u_setLayout_1__hO__xGridLayout((this), GridLayout__new_2(1, 1))
         IF (jexc <> 0) THEN
             WorkAreaJTreeJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addMouseListener_1__hO(WorkAreaJTreeJPanel__uget_workAreaPropertiesJPanel((this)), WorkAreaJTreeJPanel_6__new_1((this)))
+        jdis = jm_addMouseListener_1__hO__xMouseAdapter(WorkAreaJTreeJPanel__uget_workAreaPropertiesJPanel((this)), WorkAreaJTreeJPanel_6__new_1((this)))
         IF (jexc <> 0) THEN
             WorkAreaJTreeJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setLayout_1__hO(WorkAreaJTreeJPanel__uget_workAreaPropertiesJPanel((this)), GridLayout__new_2(1, 0))
+        jdis = jm_setLayout_1__hO__xGridLayout(WorkAreaJTreeJPanel__uget_workAreaPropertiesJPanel((this)), GridLayout__new_2(1, 0))
         IF (jexc <> 0) THEN
             WorkAreaJTreeJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -538,7 +538,7 @@ FUNCTION WorkAreaJTreeJPanel__m_initComponents_0&& (this AS _INTEGER64)
     WorkAreaJTreeJPanel__m_initComponents_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WorkAreaJTreeJPanel__m_rotateJMenuItemMousePressed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION WorkAreaJTreeJPanel__m_rotateJMenuItemMousePressed_1__pO__xMouseEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     DIM l_treePath AS _INTEGER64
     DIM l_e AS _INTEGER64
@@ -548,7 +548,7 @@ FUNCTION WorkAreaJTreeJPanel__m_rotateJMenuItemMousePressed_1__pO&& (this AS _IN
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_rotate_2__hOI((this), (l_treePath), 45)
+            jdis = jm_rotate_2__hOI__xTreePath_int((this), (l_treePath), 45)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -571,18 +571,18 @@ FUNCTION WorkAreaJTreeJPanel__m_rotateJMenuItemMousePressed_1__pO&& (this AS _IN
             jexc = 0
             jdis = jm_put_4__hSOSU(WorkAreaJTreeJPanel__uget_logUtil((this)), jgetf_EXCEPTION(WorkAreaJTreeJPanel__uget_commonStrings((this))), (this), jr_str("rotateJMenuItemMousePressed"), (l_e))
             IF (jexc <> 0) THEN
-                WorkAreaJTreeJPanel__m_rotateJMenuItemMousePressed_1__pO = 0
+                WorkAreaJTreeJPanel__m_rotateJMenuItemMousePressed_1__pO__xMouseEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            WorkAreaJTreeJPanel__m_rotateJMenuItemMousePressed_1__pO = 0
+            WorkAreaJTreeJPanel__m_rotateJMenuItemMousePressed_1__pO__xMouseEvent = 0
             EXIT FUNCTION
         END IF
-    WorkAreaJTreeJPanel__m_rotateJMenuItemMousePressed_1__pO = 0
+    WorkAreaJTreeJPanel__m_rotateJMenuItemMousePressed_1__pO__xMouseEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WorkAreaJTreeJPanel__m_workAreaJTreeMousePressed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION WorkAreaJTreeJPanel__m_workAreaJTreeMousePressed_1__pO__xMouseEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     DIM l_selectedTreePathArray AS _INTEGER64
     DIM l_list AS _INTEGER64
@@ -597,7 +597,7 @@ FUNCTION WorkAreaJTreeJPanel__m_workAreaJTreeMousePressed_1__pO&& (this AS _INTE
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_list = jm_getNode_1__hA((this), (l_selectedTreePathArray))
+            l_list = jm_getNode_1__hA__xTreePathA((this), (l_selectedTreePathArray))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -655,12 +655,12 @@ FUNCTION WorkAreaJTreeJPanel__m_workAreaJTreeMousePressed_1__pO&& (this AS _INTE
                             EXIT DO
                         END IF
                         IF jisa(jclass(jm_getUserObject_0((l_defaultMutableTreeNode))), (jcid_CanvasTreeLabel)) THEN
-                            jdis = MyCanvasEventService__s_fire_1__hO(MyCanvasEvent__new_1(MyCanvasEventSource__new_2(MyCanvasEventService__sget_SELECT, (l_defaultMutableTreeNode))))
+                            jdis = MyCanvasEventService__s_fire_1__hO__xMyCanvasEvent(MyCanvasEvent__new_1(MyCanvasEventSource__new_2(MyCanvasEventService__sget_SELECT, (l_defaultMutableTreeNode))))
                             IF (jexc <> 0) THEN
                                 EXIT DO
                             END IF
                         ELSE
-                            jdis = jm_selectGraphicItem_1__hO((this), (l_defaultMutableTreeNode))
+                            jdis = jm_selectGraphicItem_1__hO__xDefaultMutableTreeNode((this), (l_defaultMutableTreeNode))
                             IF (jexc <> 0) THEN
                                 EXIT DO
                             END IF
@@ -678,30 +678,30 @@ FUNCTION WorkAreaJTreeJPanel__m_workAreaJTreeMousePressed_1__pO&& (this AS _INTE
             jexc = 0
             jdis = jm_put_4__hSOSU(WorkAreaJTreeJPanel__uget_logUtil((this)), jgetf_EXCEPTION(WorkAreaJTreeJPanel__uget_commonStrings((this))), (this), jr_str("workAreaJTreeMousePressed"), (l_e))
             IF (jexc <> 0) THEN
-                WorkAreaJTreeJPanel__m_workAreaJTreeMousePressed_1__pO = 0
+                WorkAreaJTreeJPanel__m_workAreaJTreeMousePressed_1__pO__xMouseEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            WorkAreaJTreeJPanel__m_workAreaJTreeMousePressed_1__pO = 0
+            WorkAreaJTreeJPanel__m_workAreaJTreeMousePressed_1__pO__xMouseEvent = 0
             EXIT FUNCTION
         END IF
-    WorkAreaJTreeJPanel__m_workAreaJTreeMousePressed_1__pO = 0
+    WorkAreaJTreeJPanel__m_workAreaJTreeMousePressed_1__pO__xMouseEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WorkAreaJTreeJPanel__m_itemJPopupMenuPopupMenuWillBecomeInvisible_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION WorkAreaJTreeJPanel__m_itemJPopupMenuPopupMenuWillBecomeInvisible_1__pO__xPopupMenuEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-    WorkAreaJTreeJPanel__m_itemJPopupMenuPopupMenuWillBecomeInvisible_1__pO = 0
+    WorkAreaJTreeJPanel__m_itemJPopupMenuPopupMenuWillBecomeInvisible_1__pO__xPopupMenuEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WorkAreaJTreeJPanel__m_itemJPopupMenuPopupMenuWillBecomeVisible_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION WorkAreaJTreeJPanel__m_itemJPopupMenuPopupMenuWillBecomeVisible_1__pO__xPopupMenuEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-    WorkAreaJTreeJPanel__m_itemJPopupMenuPopupMenuWillBecomeVisible_1__pO = 0
+    WorkAreaJTreeJPanel__m_itemJPopupMenuPopupMenuWillBecomeVisible_1__pO__xPopupMenuEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WorkAreaJTreeJPanel__m_copyJMenuItemMousePressed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION WorkAreaJTreeJPanel__m_copyJMenuItemMousePressed_1__pO__xMouseEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_evt = p_evt
@@ -717,18 +717,18 @@ FUNCTION WorkAreaJTreeJPanel__m_copyJMenuItemMousePressed_1__pO&& (this AS _INTE
             jexc = 0
             jdis = jm_put_4__hSOSU(WorkAreaJTreeJPanel__uget_logUtil((this)), jgetf_EXCEPTION(WorkAreaJTreeJPanel__uget_commonStrings((this))), (this), jr_str("copyJMenuItemMousePressed"), (l_e))
             IF (jexc <> 0) THEN
-                WorkAreaJTreeJPanel__m_copyJMenuItemMousePressed_1__pO = 0
+                WorkAreaJTreeJPanel__m_copyJMenuItemMousePressed_1__pO__xMouseEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            WorkAreaJTreeJPanel__m_copyJMenuItemMousePressed_1__pO = 0
+            WorkAreaJTreeJPanel__m_copyJMenuItemMousePressed_1__pO__xMouseEvent = 0
             EXIT FUNCTION
         END IF
-    WorkAreaJTreeJPanel__m_copyJMenuItemMousePressed_1__pO = 0
+    WorkAreaJTreeJPanel__m_copyJMenuItemMousePressed_1__pO__xMouseEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WorkAreaJTreeJPanel__m_deleteJMenuItemMousePressed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION WorkAreaJTreeJPanel__m_deleteJMenuItemMousePressed_1__pO__xMouseEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     DIM l_selectedTreePathArray AS _INTEGER64
     DIM l_index AS _INTEGER64
@@ -756,7 +756,7 @@ FUNCTION WorkAreaJTreeJPanel__m_deleteJMenuItemMousePressed_1__pO&& (this AS _IN
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_remove_1__hO((this), (l_treePath))
+                jdis = jm_remove_1__hO__xTreePath((this), (l_treePath))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -783,21 +783,21 @@ FUNCTION WorkAreaJTreeJPanel__m_deleteJMenuItemMousePressed_1__pO&& (this AS _IN
             jexc = 0
             jdis = jm_put_4__hSOSU(WorkAreaJTreeJPanel__uget_logUtil((this)), jgetf_EXCEPTION(WorkAreaJTreeJPanel__uget_commonStrings((this))), (this), jr_str("deleteJMenuItemMousePressed"), (l_e))
             IF (jexc <> 0) THEN
-                WorkAreaJTreeJPanel__m_deleteJMenuItemMousePressed_1__pO = 0
+                WorkAreaJTreeJPanel__m_deleteJMenuItemMousePressed_1__pO__xMouseEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            WorkAreaJTreeJPanel__m_deleteJMenuItemMousePressed_1__pO = 0
+            WorkAreaJTreeJPanel__m_deleteJMenuItemMousePressed_1__pO__xMouseEvent = 0
             EXIT FUNCTION
         END IF
-    WorkAreaJTreeJPanel__m_deleteJMenuItemMousePressed_1__pO = 0
+    WorkAreaJTreeJPanel__m_deleteJMenuItemMousePressed_1__pO__xMouseEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WorkAreaJTreeJPanel__m_workAreaPropertiesJPanelMousePressed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION WorkAreaJTreeJPanel__m_workAreaPropertiesJPanelMousePressed_1__pO__xMouseEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-    WorkAreaJTreeJPanel__m_workAreaPropertiesJPanelMousePressed_1__pO = 0
+    WorkAreaJTreeJPanel__m_workAreaPropertiesJPanelMousePressed_1__pO__xMouseEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass WorkAreaJTreeJPanel_1 extends MouseAdapter
@@ -828,15 +828,15 @@ FUNCTION WorkAreaJTreeJPanel_1__new_1&& (p_jouter AS _INTEGER64)
     WorkAreaJTreeJPanel_1__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WorkAreaJTreeJPanel_1__m_mousePressed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION WorkAreaJTreeJPanel_1__m_mousePressed_1__pO__xMouseEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = WorkAreaJTreeJPanel_1__u_workAreaJTreeMousePressed_1__hU((this), (l_evt))
+                jdis = WorkAreaJTreeJPanel_1__u_workAreaJTreeMousePressed_1__hU__xMouseEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    WorkAreaJTreeJPanel_1__m_mousePressed_1__pO = 0
+                    WorkAreaJTreeJPanel_1__m_mousePressed_1__pO__xMouseEvent = 0
                     EXIT FUNCTION
                 END IF
-    WorkAreaJTreeJPanel_1__m_mousePressed_1__pO = 0
+    WorkAreaJTreeJPanel_1__m_mousePressed_1__pO__xMouseEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass WorkAreaJTreeJPanel_2 extends PopupMenuListener
@@ -867,32 +867,32 @@ FUNCTION WorkAreaJTreeJPanel_2__new_1&& (p_jouter AS _INTEGER64)
     WorkAreaJTreeJPanel_2__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WorkAreaJTreeJPanel_2__m_popupMenuCanceled_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION WorkAreaJTreeJPanel_2__m_popupMenuCanceled_1__pO__xPopupMenuEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-    WorkAreaJTreeJPanel_2__m_popupMenuCanceled_1__pO = 0
+    WorkAreaJTreeJPanel_2__m_popupMenuCanceled_1__pO__xPopupMenuEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WorkAreaJTreeJPanel_2__m_popupMenuWillBecomeInvisible_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION WorkAreaJTreeJPanel_2__m_popupMenuWillBecomeInvisible_1__pO__xPopupMenuEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = WorkAreaJTreeJPanel_2__u_itemJPopupMenuPopupMenuWillBecomeInvisible_1__hU((this), (l_evt))
+                jdis = WorkAreaJTreeJPanel_2__u_itemJPopupMenuPopupMenuWillBecomeInvisible_1__hU__xMouseEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    WorkAreaJTreeJPanel_2__m_popupMenuWillBecomeInvisible_1__pO = 0
+                    WorkAreaJTreeJPanel_2__m_popupMenuWillBecomeInvisible_1__pO__xPopupMenuEvent = 0
                     EXIT FUNCTION
                 END IF
-    WorkAreaJTreeJPanel_2__m_popupMenuWillBecomeInvisible_1__pO = 0
+    WorkAreaJTreeJPanel_2__m_popupMenuWillBecomeInvisible_1__pO__xPopupMenuEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WorkAreaJTreeJPanel_2__m_popupMenuWillBecomeVisible_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION WorkAreaJTreeJPanel_2__m_popupMenuWillBecomeVisible_1__pO__xPopupMenuEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = WorkAreaJTreeJPanel_2__u_itemJPopupMenuPopupMenuWillBecomeVisible_1__hU((this), (l_evt))
+                jdis = WorkAreaJTreeJPanel_2__u_itemJPopupMenuPopupMenuWillBecomeVisible_1__hU__xMouseEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    WorkAreaJTreeJPanel_2__m_popupMenuWillBecomeVisible_1__pO = 0
+                    WorkAreaJTreeJPanel_2__m_popupMenuWillBecomeVisible_1__pO__xPopupMenuEvent = 0
                     EXIT FUNCTION
                 END IF
-    WorkAreaJTreeJPanel_2__m_popupMenuWillBecomeVisible_1__pO = 0
+    WorkAreaJTreeJPanel_2__m_popupMenuWillBecomeVisible_1__pO__xPopupMenuEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass WorkAreaJTreeJPanel_3 extends MouseAdapter
@@ -923,15 +923,15 @@ FUNCTION WorkAreaJTreeJPanel_3__new_1&& (p_jouter AS _INTEGER64)
     WorkAreaJTreeJPanel_3__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WorkAreaJTreeJPanel_3__m_mousePressed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION WorkAreaJTreeJPanel_3__m_mousePressed_1__pO__xMouseEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = WorkAreaJTreeJPanel_3__u_deleteJMenuItemMousePressed_1__hU((this), (l_evt))
+                jdis = WorkAreaJTreeJPanel_3__u_deleteJMenuItemMousePressed_1__hU__xMouseEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    WorkAreaJTreeJPanel_3__m_mousePressed_1__pO = 0
+                    WorkAreaJTreeJPanel_3__m_mousePressed_1__pO__xMouseEvent = 0
                     EXIT FUNCTION
                 END IF
-    WorkAreaJTreeJPanel_3__m_mousePressed_1__pO = 0
+    WorkAreaJTreeJPanel_3__m_mousePressed_1__pO__xMouseEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass WorkAreaJTreeJPanel_4 extends MouseAdapter
@@ -962,15 +962,15 @@ FUNCTION WorkAreaJTreeJPanel_4__new_1&& (p_jouter AS _INTEGER64)
     WorkAreaJTreeJPanel_4__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WorkAreaJTreeJPanel_4__m_mousePressed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION WorkAreaJTreeJPanel_4__m_mousePressed_1__pO__xMouseEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = WorkAreaJTreeJPanel_4__u_copyJMenuItemMousePressed_1__hU((this), (l_evt))
+                jdis = WorkAreaJTreeJPanel_4__u_copyJMenuItemMousePressed_1__hU__xMouseEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    WorkAreaJTreeJPanel_4__m_mousePressed_1__pO = 0
+                    WorkAreaJTreeJPanel_4__m_mousePressed_1__pO__xMouseEvent = 0
                     EXIT FUNCTION
                 END IF
-    WorkAreaJTreeJPanel_4__m_mousePressed_1__pO = 0
+    WorkAreaJTreeJPanel_4__m_mousePressed_1__pO__xMouseEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass WorkAreaJTreeJPanel_5 extends MouseAdapter
@@ -1001,15 +1001,15 @@ FUNCTION WorkAreaJTreeJPanel_5__new_1&& (p_jouter AS _INTEGER64)
     WorkAreaJTreeJPanel_5__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WorkAreaJTreeJPanel_5__m_mousePressed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION WorkAreaJTreeJPanel_5__m_mousePressed_1__pO__xMouseEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = WorkAreaJTreeJPanel_5__u_rotateJMenuItemMousePressed_1__hU((this), (l_evt))
+                jdis = WorkAreaJTreeJPanel_5__u_rotateJMenuItemMousePressed_1__hU__xMouseEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    WorkAreaJTreeJPanel_5__m_mousePressed_1__pO = 0
+                    WorkAreaJTreeJPanel_5__m_mousePressed_1__pO__xMouseEvent = 0
                     EXIT FUNCTION
                 END IF
-    WorkAreaJTreeJPanel_5__m_mousePressed_1__pO = 0
+    WorkAreaJTreeJPanel_5__m_mousePressed_1__pO__xMouseEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass WorkAreaJTreeJPanel_6 extends MouseAdapter
@@ -1040,15 +1040,15 @@ FUNCTION WorkAreaJTreeJPanel_6__new_1&& (p_jouter AS _INTEGER64)
     WorkAreaJTreeJPanel_6__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WorkAreaJTreeJPanel_6__m_mousePressed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION WorkAreaJTreeJPanel_6__m_mousePressed_1__pO__xMouseEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = WorkAreaJTreeJPanel_6__u_workAreaPropertiesJPanelMousePressed_1__hU((this), (l_evt))
+                jdis = WorkAreaJTreeJPanel_6__u_workAreaPropertiesJPanelMousePressed_1__hU__xMouseEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    WorkAreaJTreeJPanel_6__m_mousePressed_1__pO = 0
+                    WorkAreaJTreeJPanel_6__m_mousePressed_1__pO__xMouseEvent = 0
                     EXIT FUNCTION
                 END IF
-    WorkAreaJTreeJPanel_6__m_mousePressed_1__pO = 0
+    WorkAreaJTreeJPanel_6__m_mousePressed_1__pO__xMouseEvent = 0
     EXIT FUNCTION
 END FUNCTION
 

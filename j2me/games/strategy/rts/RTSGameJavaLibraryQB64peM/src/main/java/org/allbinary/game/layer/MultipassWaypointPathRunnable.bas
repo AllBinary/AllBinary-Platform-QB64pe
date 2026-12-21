@@ -229,7 +229,7 @@ FUNCTION MultipassWaypointPathRunnable__m_processFirstRunnable_0&& (this AS _INT
                     EXIT DO
                 END IF
             END IF
-            jdis = MultipassWaypointPathRunnable__uset_pathFindingInfo((this), jm_getPathFindingInfo_1__hO(jm_getWaypoint_0(jm_getWaypointBehavior_0(MultipassWaypointPathRunnable__uget_targetPathFindingLayer((this)))), (l_geographicMapCellPosition)))
+            jdis = MultipassWaypointPathRunnable__uset_pathFindingInfo((this), jm_getPathFindingInfo_1__hO__xGeographicMapCellPosition(jm_getWaypoint_0(jm_getWaypointBehavior_0(MultipassWaypointPathRunnable__uget_targetPathFindingLayer((this)))), (l_geographicMapCellPosition)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

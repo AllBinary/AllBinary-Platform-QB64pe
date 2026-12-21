@@ -50,7 +50,7 @@ FUNCTION MultipartRequestParams__init_1&& (this AS _INTEGER64, p_request AS _INT
             EXIT FUNCTION
         END IF
         jdis = MultipartRequestParams__initFields((this))
-        jdis = jm_processMultipartRequest_1__hO((this), (l_request))
+        jdis = jm_processMultipartRequest_1__hO__xHttpServletRequest((this), (l_request))
         IF (jexc <> 0) THEN
             MultipartRequestParams__init_1 = 0
             EXIT FUNCTION
@@ -79,7 +79,7 @@ FUNCTION MultipartRequestParams__init_b_1&& (this AS _INTEGER64, p_pageContext A
             EXIT FUNCTION
         END IF
         jdis = MultipartRequestParams__initFields((this))
-        jdis = jm_processMultipartRequest_1__hO((this), jm_getRequest_0((l_pageContext)))
+        jdis = jm_processMultipartRequest_1__hO__xHttpServletRequest((this), jm_getRequest_0((l_pageContext)))
         IF (jexc <> 0) THEN
             MultipartRequestParams__init_b_1 = 0
             EXIT FUNCTION
@@ -104,7 +104,7 @@ FUNCTION MultipartRequestParams__m_setSpecial_0&& (this AS _INTEGER64)
     MultipartRequestParams__m_setSpecial_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MultipartRequestParams__m_processMultipartRequest_1__pO&& (this AS _INTEGER64, p_request AS _INTEGER64)
+FUNCTION MultipartRequestParams__m_processMultipartRequest_1__pO__xHttpServletRequest&& (this AS _INTEGER64, p_request AS _INTEGER64)
     DIM l_request AS _INTEGER64
     DIM l_specialRequest AS _INTEGER64
     DIM l_multipartRequestList AS _INTEGER64
@@ -121,7 +121,7 @@ FUNCTION MultipartRequestParams__m_processMultipartRequest_1__pO&& (this AS _INT
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_multipartRequestList = jm_getFileItemStreamList_1__hO(AbFileUploadFactory__s_getInstance_0, (l_request))
+            l_multipartRequestList = jm_getFileItemStreamList_1__hO__xHttpServletRequest(AbFileUploadFactory__s_getInstance_0, (l_request))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -181,7 +181,7 @@ FUNCTION MultipartRequestParams__m_processMultipartRequest_1__pO&& (this AS _INT
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_setMap_1__hO((this), (l_specialRequest))
+                jdis = jm_setMap_1__hO__xHashMap((this), (l_specialRequest))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -194,13 +194,13 @@ FUNCTION MultipartRequestParams__m_processMultipartRequest_1__pO&& (this AS _INT
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_HTTPREQUEST(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_putF_3__hSOS(MultipartRequestParams__uget_logUtil((this)), jr_str("Using Normal RequestParams"), (this), jr_str("processMultipartRequest()"))
                 IF (jexc <> 0) THEN
-                    MultipartRequestParams__m_processMultipartRequest_1__pO = 0
+                    MultipartRequestParams__m_processMultipartRequest_1__pO__xHttpServletRequest = 0
                     EXIT FUNCTION
                 END IF
             END IF
             jdis = RequestParams__m_setMap_1__hU((this), jm_getParameterMap_0((l_request)))
             IF (jexc <> 0) THEN
-                MultipartRequestParams__m_processMultipartRequest_1__pO = 0
+                MultipartRequestParams__m_processMultipartRequest_1__pO__xHttpServletRequest = 0
                 EXIT FUNCTION
             END IF
         ELSEIF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
@@ -209,21 +209,21 @@ FUNCTION MultipartRequestParams__m_processMultipartRequest_1__pO&& (this AS _INT
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_HTTPREQUESTERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_putF_3__hSOS(MultipartRequestParams__uget_logUtil((this)), jr_str("Should Not Occur"), (this), jr_str("processMultipartRequest()"))
                 IF (jexc <> 0) THEN
-                    MultipartRequestParams__m_processMultipartRequest_1__pO = 0
+                    MultipartRequestParams__m_processMultipartRequest_1__pO__xHttpServletRequest = 0
                     EXIT FUNCTION
                 END IF
             END IF
             jdis = RequestParams__m_setMap_1__hU((this), jm_getParameterMap_0((l_request)))
             IF (jexc <> 0) THEN
-                MultipartRequestParams__m_processMultipartRequest_1__pO = 0
+                MultipartRequestParams__m_processMultipartRequest_1__pO__xHttpServletRequest = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            MultipartRequestParams__m_processMultipartRequest_1__pO = 0
+            MultipartRequestParams__m_processMultipartRequest_1__pO__xHttpServletRequest = 0
             EXIT FUNCTION
         END IF
-    MultipartRequestParams__m_processMultipartRequest_1__pO = 0
+    MultipartRequestParams__m_processMultipartRequest_1__pO__xHttpServletRequest = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MultipartRequestParams__m_toHashMap_0&& (this AS _INTEGER64)

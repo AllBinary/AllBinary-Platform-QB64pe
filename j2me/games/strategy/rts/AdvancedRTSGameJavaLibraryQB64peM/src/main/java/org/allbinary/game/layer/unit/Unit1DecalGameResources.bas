@@ -78,7 +78,7 @@ FUNCTION Unit1DecalGameResources__init_0&& (this AS _INTEGER64)
         l_SIZE_FIVE = l_SMALL
         l_SIZE_SIX = l_SMALL
         l_SIZE = jr_ain4(jr_ain4(jr_newArray(5), 0, l_SMALL, l_MEDIUM, l_SIZE_FOUR, l_SIZE_FIVE), 4, l_SIZE_SIX, 0, 0, 0)
-        jdis = BasicGameResources__m_init_2__hSA((this), (l_ROOT), (l_SIZE))
+        jdis = BasicGameResources__m_init_2__hSA__xString_StringA((this), (l_ROOT), (l_SIZE))
         IF (jexc <> 0) THEN
             Unit1DecalGameResources__init_0 = 0
             EXIT FUNCTION

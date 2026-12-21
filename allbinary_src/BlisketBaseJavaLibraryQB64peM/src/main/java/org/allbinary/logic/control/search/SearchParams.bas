@@ -241,41 +241,41 @@ FUNCTION SearchParams__m_getEndPageInt_0&& (this AS _INTEGER64)
     SearchParams__m_getEndPageInt_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SearchParams__m_getParamsNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION SearchParams__m_getParamsNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_paramsNode AS _INTEGER64
     l_document = p_document
-        l_paramsNode = ModDomHelper__s_createNameValueNodes_3__hOSS((l_document), SearchData__sget_PARAMS, SearchData__sget_PARAMS)
+        l_paramsNode = ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), SearchData__sget_PARAMS, SearchData__sget_PARAMS)
         IF (jexc <> 0) THEN
-            SearchParams__m_getParamsNode_1__pO = 0
+            SearchParams__m_getParamsNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hO((l_paramsNode), jm_getFieldsNode_1__hO((this), (l_document)))
+        jdis = jm_appendChild_1__hO((l_paramsNode), jm_getFieldsNode_1__hO__xDocument((this), (l_document)))
         IF (jexc <> 0) THEN
-            SearchParams__m_getParamsNode_1__pO = 0
+            SearchParams__m_getParamsNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hO((l_paramsNode), jm_getOrderNode_1__hO((this), (l_document)))
+        jdis = jm_appendChild_1__hO((l_paramsNode), jm_getOrderNode_1__hO__xDocument((this), (l_document)))
         IF (jexc <> 0) THEN
-            SearchParams__m_getParamsNode_1__pO = 0
+            SearchParams__m_getParamsNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hO((l_paramsNode), jm_getSortByNode_1__hO((this), (l_document)))
+        jdis = jm_appendChild_1__hO((l_paramsNode), jm_getSortByNode_1__hO__xDocument((this), (l_document)))
         IF (jexc <> 0) THEN
-            SearchParams__m_getParamsNode_1__pO = 0
+            SearchParams__m_getParamsNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hO((l_paramsNode), jm_getLengthNode_1__hO((this), (l_document)))
+        jdis = jm_appendChild_1__hO((l_paramsNode), jm_getLengthNode_1__hO__xDocument((this), (l_document)))
         IF (jexc <> 0) THEN
-            SearchParams__m_getParamsNode_1__pO = 0
+            SearchParams__m_getParamsNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        SearchParams__m_getParamsNode_1__pO = l_paramsNode
+        SearchParams__m_getParamsNode_1__pO__xDocument = l_paramsNode
         EXIT FUNCTION
-    SearchParams__m_getParamsNode_1__pO = 0
+    SearchParams__m_getParamsNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SearchParams__m_getFieldsNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION SearchParams__m_getFieldsNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_fieldsNode AS _INTEGER64
     DIM l_set AS _INTEGER64
@@ -286,19 +286,19 @@ FUNCTION SearchParams__m_getFieldsNode_1__pO&& (this AS _INTEGER64, p_document A
     DIM l_key AS _INTEGER64
     DIM l_searchValue AS _INTEGER64
     l_document = p_document
-        l_fieldsNode = ModDomHelper__s_createNameValueNodes_3__hOSS((l_document), SearchData__sget_FIELDS, jm_toString_0(Integer__new_1(jm_size_0(SearchParams__uget_columnsAndSearchValues((this))))))
+        l_fieldsNode = ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), SearchData__sget_FIELDS, jm_toString_0(Integer__new_1(jm_size_0(SearchParams__uget_columnsAndSearchValues((this))))))
         IF (jexc <> 0) THEN
-            SearchParams__m_getFieldsNode_1__pO = 0
+            SearchParams__m_getFieldsNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_set = jm_keySet_0(SearchParams__uget_columnsAndSearchValues((this)))
         IF (jexc <> 0) THEN
-            SearchParams__m_getFieldsNode_1__pO = 0
+            SearchParams__m_getFieldsNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_searchValueArray = jm_toArray_0((l_set))
         IF (jexc <> 0) THEN
-            SearchParams__m_getFieldsNode_1__pO = 0
+            SearchParams__m_getFieldsNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_searchValueArray))
@@ -321,42 +321,42 @@ FUNCTION SearchParams__m_getFieldsNode_1__pO&& (this AS _INTEGER64, p_document A
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hU((l_fieldsNode), ModDomHelper__s_createNameValueNodes_4__hOSSS((l_document), SearchData__sget_FIELD, (l_key), ToDomHelper__s_convertNull_1__hS((l_searchValue))))
+            jdis = jm_appendChild_1__hU((l_fieldsNode), ModDomHelper__s_createNameValueNodes_4__hOSSS__xDocument_String_String_String((l_document), SearchData__sget_FIELD, (l_key), ToDomHelper__s_convertNull_1__hS((l_searchValue))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            SearchParams__m_getFieldsNode_1__pO = 0
+            SearchParams__m_getFieldsNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        SearchParams__m_getFieldsNode_1__pO = l_fieldsNode
+        SearchParams__m_getFieldsNode_1__pO__xDocument = l_fieldsNode
         EXIT FUNCTION
-    SearchParams__m_getFieldsNode_1__pO = 0
+    SearchParams__m_getFieldsNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SearchParams__m_getOrderNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION SearchParams__m_getOrderNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-        SearchParams__m_getOrderNode_1__pO = ModDomHelper__s_createNameValueNodes_3__hOSS((l_document), SearchData__sget_ORDER, ToDomHelper__s_convertNull_1__hO(jm_getOrder_0((this))))
+        SearchParams__m_getOrderNode_1__pO__xDocument = ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), SearchData__sget_ORDER, ToDomHelper__s_convertNull_1__hO(jm_getOrder_0((this))))
         EXIT FUNCTION
-    SearchParams__m_getOrderNode_1__pO = 0
+    SearchParams__m_getOrderNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SearchParams__m_getSortByNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION SearchParams__m_getSortByNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-        SearchParams__m_getSortByNode_1__pO = ModDomHelper__s_createNameValueNodes_3__hOSS((l_document), SearchData__sget_SORTBY, ToDomHelper__s_convertNull_1__hO(jm_getSortBy_0((this))))
+        SearchParams__m_getSortByNode_1__pO__xDocument = ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), SearchData__sget_SORTBY, ToDomHelper__s_convertNull_1__hO(jm_getSortBy_0((this))))
         EXIT FUNCTION
-    SearchParams__m_getSortByNode_1__pO = 0
+    SearchParams__m_getSortByNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SearchParams__m_getLengthNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION SearchParams__m_getLengthNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-        SearchParams__m_getLengthNode_1__pO = ModDomHelper__s_createNameValueNodes_3__hOSS((l_document), SearchData__sget_LENGTH, ToDomHelper__s_convertNull_1__hO(jm_getLength_0((this))))
+        SearchParams__m_getLengthNode_1__pO__xDocument = ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), SearchData__sget_LENGTH, ToDomHelper__s_convertNull_1__hO(jm_getLength_0((this))))
         EXIT FUNCTION
-    SearchParams__m_getLengthNode_1__pO = 0
+    SearchParams__m_getLengthNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 

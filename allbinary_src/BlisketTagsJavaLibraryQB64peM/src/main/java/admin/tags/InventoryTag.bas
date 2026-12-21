@@ -38,12 +38,12 @@ FUNCTION InventoryTag__init_0&& (this AS _INTEGER64)
             EXIT FUNCTION
         END IF
         jdis = InventoryTag__initFields((this))
-        jdis = jm_setTagHelperFactory_1__hO((this), InventoryHelperFactory__new_0)
+        jdis = jm_setTagHelperFactory_1__hO__xInventoryHelperFactory((this), InventoryHelperFactory__new_0)
         IF (jexc <> 0) THEN
             InventoryTag__init_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setTagRequestHelperFactory_1__hO((this), InventoryRequestHelperFactory__new_0)
+        jdis = jm_setTagRequestHelperFactory_1__hO__xInventoryRequestHelperFactory((this), InventoryRequestHelperFactory__new_0)
         IF (jexc <> 0) THEN
             InventoryTag__init_0 = 0
             EXIT FUNCTION
@@ -85,7 +85,7 @@ FUNCTION InventoryTag__m_doStartTag_0&& (this AS _INTEGER64)
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
-                        jdis = jm_put_2__hSO(jm_getPropertiesHashMap_0((this)), AbTagData__sget_PARENT, (l_parentTag))
+                        jdis = jm_put_2__hSO__xString_Tag(jm_getPropertiesHashMap_0((this)), AbTagData__sget_PARENT, (l_parentTag))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF

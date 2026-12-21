@@ -638,105 +638,105 @@ FUNCTION AndroidKeyFactory__m_init_0&& (this AS _INTEGER64)
     AndroidKeyFactory__m_init_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AndroidKeyFactory__m_isSubmission_1__pO&& (this AS _INTEGER64, p_input AS _INTEGER64)
+FUNCTION AndroidKeyFactory__m_isSubmission_1__pO__xInput&& (this AS _INTEGER64, p_input AS _INTEGER64)
     DIM l_input AS _INTEGER64
     l_input = p_input
         IF (l_input = AndroidKeyFactory__uget_ENTER((this))) THEN
-            AndroidKeyFactory__m_isSubmission_1__pO = 1
+            AndroidKeyFactory__m_isSubmission_1__pO__xInput = 1
             EXIT FUNCTION
         ELSEIF (l_input = AndroidKeyFactory__uget_DPAD_CENTER((this))) THEN
-            AndroidKeyFactory__m_isSubmission_1__pO = 1
+            AndroidKeyFactory__m_isSubmission_1__pO__xInput = 1
             EXIT FUNCTION
         END IF
-        AndroidKeyFactory__m_isSubmission_1__pO = 0
+        AndroidKeyFactory__m_isSubmission_1__pO__xInput = 0
         EXIT FUNCTION
-    AndroidKeyFactory__m_isSubmission_1__pO = 0
+    AndroidKeyFactory__m_isSubmission_1__pO__xInput = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AndroidKeyFactory__m_isDelete_1__pO&& (this AS _INTEGER64, p_input AS _INTEGER64)
+FUNCTION AndroidKeyFactory__m_isDelete_1__pO__xInput&& (this AS _INTEGER64, p_input AS _INTEGER64)
     DIM l_input AS _INTEGER64
     l_input = p_input
-        AndroidKeyFactory__m_isDelete_1__pO = 0
+        AndroidKeyFactory__m_isDelete_1__pO__xInput = 0
         EXIT FUNCTION
-    AndroidKeyFactory__m_isDelete_1__pO = 0
+    AndroidKeyFactory__m_isDelete_1__pO__xInput = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AndroidKeyFactory__m_isBackSpace_1__pO&& (this AS _INTEGER64, p_input AS _INTEGER64)
+FUNCTION AndroidKeyFactory__m_isBackSpace_1__pO__xInput&& (this AS _INTEGER64, p_input AS _INTEGER64)
     DIM l_input AS _INTEGER64
     l_input = p_input
         IF (l_input = AndroidKeyFactory__uget_DEL((this))) THEN
-            AndroidKeyFactory__m_isBackSpace_1__pO = 1
+            AndroidKeyFactory__m_isBackSpace_1__pO__xInput = 1
             EXIT FUNCTION
         END IF
-        AndroidKeyFactory__m_isBackSpace_1__pO = 0
+        AndroidKeyFactory__m_isBackSpace_1__pO__xInput = 0
         EXIT FUNCTION
-    AndroidKeyFactory__m_isBackSpace_1__pO = 0
+    AndroidKeyFactory__m_isBackSpace_1__pO__xInput = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AndroidKeyFactory__m_isLeft_1__pO&& (this AS _INTEGER64, p_input AS _INTEGER64)
+FUNCTION AndroidKeyFactory__m_isLeft_1__pO__xInput&& (this AS _INTEGER64, p_input AS _INTEGER64)
     DIM l_input AS _INTEGER64
     l_input = p_input
         IF (l_input = AndroidKeyFactory__uget_DPAD_LEFT((this))) THEN
-            AndroidKeyFactory__m_isLeft_1__pO = 1
+            AndroidKeyFactory__m_isLeft_1__pO__xInput = 1
             EXIT FUNCTION
         END IF
-        AndroidKeyFactory__m_isLeft_1__pO = 0
+        AndroidKeyFactory__m_isLeft_1__pO__xInput = 0
         EXIT FUNCTION
-    AndroidKeyFactory__m_isLeft_1__pO = 0
+    AndroidKeyFactory__m_isLeft_1__pO__xInput = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AndroidKeyFactory__m_isRight_1__pO&& (this AS _INTEGER64, p_input AS _INTEGER64)
+FUNCTION AndroidKeyFactory__m_isRight_1__pO__xInput&& (this AS _INTEGER64, p_input AS _INTEGER64)
     DIM l_input AS _INTEGER64
     l_input = p_input
         IF (l_input = AndroidKeyFactory__uget_DPAD_RIGHT((this))) THEN
-            AndroidKeyFactory__m_isRight_1__pO = 1
+            AndroidKeyFactory__m_isRight_1__pO__xInput = 1
             EXIT FUNCTION
         END IF
-        AndroidKeyFactory__m_isRight_1__pO = 0
+        AndroidKeyFactory__m_isRight_1__pO__xInput = 0
         EXIT FUNCTION
-    AndroidKeyFactory__m_isRight_1__pO = 0
+    AndroidKeyFactory__m_isRight_1__pO__xInput = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AndroidKeyFactory__m_isUp_1__pO&& (this AS _INTEGER64, p_input AS _INTEGER64)
+FUNCTION AndroidKeyFactory__m_isUp_1__pO__xInput&& (this AS _INTEGER64, p_input AS _INTEGER64)
     DIM l_input AS _INTEGER64
     l_input = p_input
         IF (l_input = AndroidKeyFactory__uget_DPAD_UP((this))) THEN
-            AndroidKeyFactory__m_isUp_1__pO = 1
+            AndroidKeyFactory__m_isUp_1__pO__xInput = 1
             EXIT FUNCTION
         END IF
-        AndroidKeyFactory__m_isUp_1__pO = 0
+        AndroidKeyFactory__m_isUp_1__pO__xInput = 0
         EXIT FUNCTION
-    AndroidKeyFactory__m_isUp_1__pO = 0
+    AndroidKeyFactory__m_isUp_1__pO__xInput = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AndroidKeyFactory__m_isDown_1__pO&& (this AS _INTEGER64, p_input AS _INTEGER64)
+FUNCTION AndroidKeyFactory__m_isDown_1__pO__xInput&& (this AS _INTEGER64, p_input AS _INTEGER64)
     DIM l_input AS _INTEGER64
     l_input = p_input
         IF (l_input = AndroidKeyFactory__uget_DPAD_DOWN((this))) THEN
-            AndroidKeyFactory__m_isDown_1__pO = 1
+            AndroidKeyFactory__m_isDown_1__pO__xInput = 1
             EXIT FUNCTION
         END IF
-        AndroidKeyFactory__m_isDown_1__pO = 0
+        AndroidKeyFactory__m_isDown_1__pO__xInput = 0
         EXIT FUNCTION
-    AndroidKeyFactory__m_isDown_1__pO = 0
+    AndroidKeyFactory__m_isDown_1__pO__xInput = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AndroidKeyFactory__m_isEnter_1__pO&& (this AS _INTEGER64, p_input AS _INTEGER64)
+FUNCTION AndroidKeyFactory__m_isEnter_1__pO__xInput&& (this AS _INTEGER64, p_input AS _INTEGER64)
     DIM l_input AS _INTEGER64
     l_input = p_input
         IF (l_input = AndroidKeyFactory__uget_DPAD_CENTER((this))) THEN
-            AndroidKeyFactory__m_isEnter_1__pO = 1
+            AndroidKeyFactory__m_isEnter_1__pO__xInput = 1
             EXIT FUNCTION
         ELSEIF (l_input = AndroidKeyFactory__uget_ENTER((this))) THEN
-            AndroidKeyFactory__m_isEnter_1__pO = 1
+            AndroidKeyFactory__m_isEnter_1__pO__xInput = 1
             EXIT FUNCTION
         ELSEIF (l_input = AndroidKeyFactory__uget_CALL((this))) THEN
-            AndroidKeyFactory__m_isEnter_1__pO = 1
+            AndroidKeyFactory__m_isEnter_1__pO__xInput = 1
             EXIT FUNCTION
         END IF
-        AndroidKeyFactory__m_isEnter_1__pO = 0
+        AndroidKeyFactory__m_isEnter_1__pO__xInput = 0
         EXIT FUNCTION
-    AndroidKeyFactory__m_isEnter_1__pO = 0
+    AndroidKeyFactory__m_isEnter_1__pO__xInput = 0
     EXIT FUNCTION
 END FUNCTION
 

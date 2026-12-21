@@ -59,11 +59,11 @@ FUNCTION PCClipWavPlayer__init_1&& (this AS _INTEGER64, p_inputStream AS _INTEGE
             EXIT FUNCTION
         END IF
         DO
-            l_audioInputStream = AudioSystem__s_getAudioInputStream_1__hO((l_inputStream))
+            l_audioInputStream = AudioSystem__s_getAudioInputStream_1__hO__xInputStream((l_inputStream))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_clip = jm_create_1__hO((this), (l_audioInputStream))
+            l_clip = jm_create_1__hO__xAudioInputStream((this), (l_audioInputStream))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -110,7 +110,7 @@ FUNCTION PCClipWavPlayer__new_1&& (p_inputStream AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PCClipWavPlayer__m_close_0&& (this AS _INTEGER64)
-        jdis = jm_runTask_1__hO(MusicThreadPool__s_getInstance_0, PCClipWavPlayer_1__new_1((this)))
+        jdis = jm_runTask_1__hO__xARunnable(MusicThreadPool__s_getInstance_0, PCClipWavPlayer_1__new_1((this)))
         IF (jexc <> 0) THEN
             PCClipWavPlayer__m_close_0 = 0
             EXIT FUNCTION
@@ -144,7 +144,7 @@ FUNCTION PCClipWavPlayer__m_getContentType_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PCClipWavPlayer__m_start_0&& (this AS _INTEGER64)
-        jdis = jm_runTask_1__hO(MusicThreadPool__s_getInstance_0, PCClipWavPlayer_2__new_1((this)))
+        jdis = jm_runTask_1__hO__xARunnable(MusicThreadPool__s_getInstance_0, PCClipWavPlayer_2__new_1((this)))
         IF (jexc <> 0) THEN
             PCClipWavPlayer__m_start_0 = 0
             EXIT FUNCTION
@@ -176,32 +176,32 @@ FUNCTION PCClipWavPlayer__m_start2_0&& (this AS _INTEGER64)
     PCClipWavPlayer__m_start2_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PCClipWavPlayer__m_create_1__pO&& (this AS _INTEGER64, p_audioInputStream AS _INTEGER64)
+FUNCTION PCClipWavPlayer__m_create_1__pO__xAudioInputStream&& (this AS _INTEGER64, p_audioInputStream AS _INTEGER64)
     DIM l_audioInputStream AS _INTEGER64
     DIM l_clip AS _INTEGER64
     l_audioInputStream = p_audioInputStream
         l_clip = AudioSystem__s_getClip_0
         IF (jexc <> 0) THEN
-            PCClipWavPlayer__m_create_1__pO = 0
+            PCClipWavPlayer__m_create_1__pO__xAudioInputStream = 0
             EXIT FUNCTION
         END IF
         jdis = jm_addLineListener_1__hO((l_clip), (this))
         IF (jexc <> 0) THEN
-            PCClipWavPlayer__m_create_1__pO = 0
+            PCClipWavPlayer__m_create_1__pO__xAudioInputStream = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_open_1__hO((l_clip), (l_audioInputStream))
+        jdis = jm_open_1__hO__xAudioInputStream((l_clip), (l_audioInputStream))
         IF (jexc <> 0) THEN
-            PCClipWavPlayer__m_create_1__pO = 0
+            PCClipWavPlayer__m_create_1__pO__xAudioInputStream = 0
             EXIT FUNCTION
         END IF
-        PCClipWavPlayer__m_create_1__pO = l_clip
+        PCClipWavPlayer__m_create_1__pO__xAudioInputStream = l_clip
         EXIT FUNCTION
-    PCClipWavPlayer__m_create_1__pO = 0
+    PCClipWavPlayer__m_create_1__pO__xAudioInputStream = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PCClipWavPlayer__m_stop_0&& (this AS _INTEGER64)
-        jdis = jm_runTask_1__hO(MusicThreadPool__s_getInstance_0, PCClipWavPlayer_3__new_1((this)))
+        jdis = jm_runTask_1__hO__xARunnable(MusicThreadPool__s_getInstance_0, PCClipWavPlayer_3__new_1((this)))
         IF (jexc <> 0) THEN
             PCClipWavPlayer__m_stop_0 = 0
             EXIT FUNCTION
@@ -292,27 +292,27 @@ FUNCTION PCClipWavPlayer__m_getDuration_0&& (this AS _INTEGER64)
     PCClipWavPlayer__m_getDuration_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PCClipWavPlayer__m_update_1__pO&& (this AS _INTEGER64, p_event AS _INTEGER64)
+FUNCTION PCClipWavPlayer__m_update_1__pO__xLineEvent&& (this AS _INTEGER64, p_event AS _INTEGER64)
     DIM l_event AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N85795 AS _INTEGER64
+    DIM jfirst_N85875 AS _INTEGER64
     DIM l_listener AS _INTEGER64
     l_event = p_event
         IF (jm_equals_1__hU(jm_getType_0((l_event)), jgetf_STOP(LineEvent__sget_Type)) <> 0) THEN
             l_size = jm_size_0(PCClipWavPlayer__uget_listenersList((this)))
             IF (jexc <> 0) THEN
-                PCClipWavPlayer__m_update_1__pO = 0
+                PCClipWavPlayer__m_update_1__pO__xLineEvent = 0
                 EXIT FUNCTION
             END IF
             
                 l_index = 0
-                jfirst_N85795 = -1
+                jfirst_N85875 = -1
                 DO
-                    IF (NOT jfirst_N85795) THEN
+                    IF (NOT jfirst_N85875) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N85795 = 0
+                    jfirst_N85875 = 0
                     IF (NOT (l_index < l_size)) THEN
                         EXIT DO
                     END IF
@@ -326,11 +326,11 @@ FUNCTION PCClipWavPlayer__m_update_1__pO&& (this AS _INTEGER64, p_event AS _INTE
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
-                PCClipWavPlayer__m_update_1__pO = 0
+                PCClipWavPlayer__m_update_1__pO__xLineEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
-    PCClipWavPlayer__m_update_1__pO = 0
+    PCClipWavPlayer__m_update_1__pO__xLineEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass PCClipWavPlayer_1 extends ARunnable

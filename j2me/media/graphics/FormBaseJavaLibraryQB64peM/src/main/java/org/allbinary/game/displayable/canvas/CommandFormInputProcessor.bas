@@ -170,7 +170,7 @@ FUNCTION CommandFormInputProcessor__m_processCommand_0&& (this AS _INTEGER64)
                 EXIT FUNCTION
             END IF
         ELSE
-            jdis = jm_runTask_1__hO(PrimaryThreadPool__s_getInstance_0, CommandRunnable__new_2((this), (l_command)))
+            jdis = jm_runTask_1__hO__xCommandRunnable(PrimaryThreadPool__s_getInstance_0, CommandRunnable__new_2((this), (l_command)))
             IF (jexc <> 0) THEN
                 CommandFormInputProcessor__m_processCommand_0 = 0
                 EXIT FUNCTION
@@ -283,7 +283,7 @@ FUNCTION CommandFormInputProcessor__m_processMotionInputs_0&& (this AS _INTEGER6
                 CommandFormInputProcessor__m_processMotionInputs_0 = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_processMotionInput_1__hO((this), (l_motionGestureEvent))
+            jdis = jm_processMotionInput_1__hO__xMotionGestureEvent((this), (l_motionGestureEvent))
             IF (jexc <> 0) THEN
                 CommandFormInputProcessor__m_processMotionInputs_0 = 0
                 EXIT FUNCTION
@@ -299,7 +299,7 @@ FUNCTION CommandFormInputProcessor__m_processMotionInputs_0&& (this AS _INTEGER6
     CommandFormInputProcessor__m_processMotionInputs_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CommandFormInputProcessor__m_processMotionInput_1__pO&& (this AS _INTEGER64, p_motionGestureEvent AS _INTEGER64)
+FUNCTION CommandFormInputProcessor__m_processMotionInput_1__pO__xMotionGestureEvent&& (this AS _INTEGER64, p_motionGestureEvent AS _INTEGER64)
     DIM l_motionGestureEvent AS _INTEGER64
     DIM l_touchMotionGestureFactory AS _INTEGER64
     DIM l_motionGestureInput AS _INTEGER64
@@ -308,44 +308,44 @@ FUNCTION CommandFormInputProcessor__m_processMotionInput_1__pO&& (this AS _INTEG
     l_motionGestureEvent = p_motionGestureEvent
         l_touchMotionGestureFactory = TouchMotionGestureFactory__s_getInstance_0
         IF (jexc <> 0) THEN
-            CommandFormInputProcessor__m_processMotionInput_1__pO = 0
+            CommandFormInputProcessor__m_processMotionInput_1__pO__xMotionGestureEvent = 0
             EXIT FUNCTION
         END IF
         l_motionGestureInput = jm_getMotionGesture_0((l_motionGestureEvent))
         IF (jexc <> 0) THEN
-            CommandFormInputProcessor__m_processMotionInput_1__pO = 0
+            CommandFormInputProcessor__m_processMotionInput_1__pO__xMotionGestureEvent = 0
             EXIT FUNCTION
         END IF
         IF (l_motionGestureInput = jgetf_RELEASED((l_touchMotionGestureFactory))) THEN
             l_point = jm_getCurrentPoint_0((l_motionGestureEvent))
             IF (jexc <> 0) THEN
-                CommandFormInputProcessor__m_processMotionInput_1__pO = 0
+                CommandFormInputProcessor__m_processMotionInput_1__pO__xMotionGestureEvent = 0
                 EXIT FUNCTION
             END IF
-            IF (jm_isInForm_1__hO(CommandFormInputProcessor__uget_form((this)), (l_point)) <> 0) THEN
-                l_index = jm_getSelectedIndexForPoint_1__hO(CommandFormInputProcessor__uget_form((this)), (l_point))
+            IF (jm_isInForm_1__hO__xGPoint(CommandFormInputProcessor__uget_form((this)), (l_point)) <> 0) THEN
+                l_index = jm_getSelectedIndexForPoint_1__hO__xGPoint(CommandFormInputProcessor__uget_form((this)), (l_point))
                 IF (jexc <> 0) THEN
-                    CommandFormInputProcessor__m_processMotionInput_1__pO = 0
+                    CommandFormInputProcessor__m_processMotionInput_1__pO__xMotionGestureEvent = 0
                     EXIT FUNCTION
                 END IF
                 IF (l_index <> (-1)) THEN
                     jdis = jm_add_1__hU(PrimaryPlayerQueueFactory__s_getInstance_0, SelectSound__s_getInstance_0)
                     IF (jexc <> 0) THEN
-                        CommandFormInputProcessor__m_processMotionInput_1__pO = 0
+                        CommandFormInputProcessor__m_processMotionInput_1__pO__xMotionGestureEvent = 0
                         EXIT FUNCTION
                     END IF
                     IF (l_index = jm_getSelectedIndex_0(CommandFormInputProcessor__uget_form((this)))) THEN
                         IF (jm_isTimeTNT_0(CommandFormInputProcessor__uget_clickTimeHelper((this))) <> 0) THEN
                             jdis = jm_processCommand_0((this))
                             IF (jexc <> 0) THEN
-                                CommandFormInputProcessor__m_processMotionInput_1__pO = 0
+                                CommandFormInputProcessor__m_processMotionInput_1__pO__xMotionGestureEvent = 0
                                 EXIT FUNCTION
                             END IF
                         END IF
                     ELSE
                         jdis = jm_setSelectedIndex_1__hI(CommandFormInputProcessor__uget_form((this)), (l_index))
                         IF (jexc <> 0) THEN
-                            CommandFormInputProcessor__m_processMotionInput_1__pO = 0
+                            CommandFormInputProcessor__m_processMotionInput_1__pO__xMotionGestureEvent = 0
                             EXIT FUNCTION
                         END IF
                     END IF
@@ -356,19 +356,19 @@ FUNCTION CommandFormInputProcessor__m_processMotionInput_1__pO&& (this AS _INTEG
                 IF (jnot(jm_isTimeTNT_0(CommandFormInputProcessor__uget_doubleClickTimeHelper((this)))) <> 0) THEN
                     jdis = jm_putF_3__hSOS(CommandFormInputProcessor__uget_logUtil((this)), jr_str("Double Press"), (this), jgetf_PROCESS_MOTION_INPUT(CommandFormInputProcessor__uget_gameInputStrings((this))))
                     IF (jexc <> 0) THEN
-                        CommandFormInputProcessor__m_processMotionInput_1__pO = 0
+                        CommandFormInputProcessor__m_processMotionInput_1__pO__xMotionGestureEvent = 0
                         EXIT FUNCTION
                     END IF
                     jdis = jm_processCommand_0((this))
                     IF (jexc <> 0) THEN
-                        CommandFormInputProcessor__m_processMotionInput_1__pO = 0
+                        CommandFormInputProcessor__m_processMotionInput_1__pO__xMotionGestureEvent = 0
                         EXIT FUNCTION
                     END IF
                 END IF
                 jdis = jsetf_delay(CommandFormInputProcessor__uget_doubleClickTimeHelper((this)), CommandFormInputProcessor__uget_DOUBLE_CLICK_DELAY((this)))
                 jdis = jm_setStartTimeTNT_0(CommandFormInputProcessor__uget_doubleClickTimeHelper((this)))
                 IF (jexc <> 0) THEN
-                    CommandFormInputProcessor__m_processMotionInput_1__pO = 0
+                    CommandFormInputProcessor__m_processMotionInput_1__pO__xMotionGestureEvent = 0
                     EXIT FUNCTION
                 END IF
             END IF
@@ -377,7 +377,7 @@ FUNCTION CommandFormInputProcessor__m_processMotionInput_1__pO&& (this AS _INTEG
             jdis = jsetf_delay(CommandFormInputProcessor__uget_doubleClickTimeHelper((this)), 0)
             jdis = CommandFormInputProcessor__uset_hasPressed((this), 1)
         END IF
-    CommandFormInputProcessor__m_processMotionInput_1__pO = 0
+    CommandFormInputProcessor__m_processMotionInput_1__pO__xMotionGestureEvent = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CommandFormInputProcessor__m_toString_0&& (this AS _INTEGER64)

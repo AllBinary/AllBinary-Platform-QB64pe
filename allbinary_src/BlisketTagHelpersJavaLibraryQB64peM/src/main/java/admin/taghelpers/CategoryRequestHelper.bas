@@ -169,12 +169,12 @@ FUNCTION CategoryRequestHelper__m_getXmlData_0&& (this AS _INTEGER64)
                     EXIT DO
                 END IF
                 IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-                    jdis = jm_putF_3__hSOS(CategoryRequestHelper__uget_logUtil((this)), XmlDocumentHelper__s_toString_1__hO((l_document)), (this), jr_str("getXmlData()"))
+                    jdis = jm_putF_3__hSOS(CategoryRequestHelper__uget_logUtil((this)), XmlDocumentHelper__s_toString_1__hO__xDocument((l_document)), (this), jr_str("getXmlData()"))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
                 END IF
-                jdis = jm_setCategoryLoader_1__hO((this), (l_requestNode))
+                jdis = jm_setCategoryLoader_1__hO__xNode((this), (l_requestNode))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -186,7 +186,7 @@ FUNCTION CategoryRequestHelper__m_getXmlData_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = CategoryRequestHelper__uset_categoryInterface((this), jm_getRootInstanceFromNode_1__hO(StoreCategoryFactory__new_1(CategoryRequestHelper__uget_transformInfoInterface((this))), (l_categoryNode)))
+                jdis = CategoryRequestHelper__uset_categoryInterface((this), jm_getRootInstanceFromNode_1__hO__xNode(StoreCategoryFactory__new_1(CategoryRequestHelper__uget_transformInfoInterface((this))), (l_categoryNode)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -215,7 +215,7 @@ FUNCTION CategoryRequestHelper__m_getXmlData_0&& (this AS _INTEGER64)
                             EXIT DO
                         END IF
                     END IF
-                    jdis = CategoryRequestHelper__uset_childCategoryInterface((this), jm_getInstance_1__hO(StoreCategoryFactory__new_1(CategoryRequestHelper__uget_transformInfoInterface((this))), (l_childCategoryNode)))
+                    jdis = CategoryRequestHelper__uset_childCategoryInterface((this), jm_getInstance_1__hO__xNode(StoreCategoryFactory__new_1(CategoryRequestHelper__uget_transformInfoInterface((this))), (l_childCategoryNode)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -253,7 +253,7 @@ FUNCTION CategoryRequestHelper__m_getXmlData_0&& (this AS _INTEGER64)
     CategoryRequestHelper__m_getXmlData_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CategoryRequestHelper__m_setCategoryLoader_1__pO&& (this AS _INTEGER64, p_requestNode AS _INTEGER64)
+FUNCTION CategoryRequestHelper__m_setCategoryLoader_1__pO__xNode&& (this AS _INTEGER64, p_requestNode AS _INTEGER64)
     DIM l_requestNode AS _INTEGER64
     DIM l_storeNameNode AS _INTEGER64
     DIM l_storeName AS _INTEGER64
@@ -262,52 +262,52 @@ FUNCTION CategoryRequestHelper__m_setCategoryLoader_1__pO&& (this AS _INTEGER64,
     l_requestNode = p_requestNode
         l_storeNameNode = DomSearchHelper__s_getNode_2__hSU(jgetf_NAME(StoreFrontData__s_getInstance_0), jm_getChildNodes_0((l_requestNode)))
         IF (jexc <> 0) THEN
-            CategoryRequestHelper__m_setCategoryLoader_1__pO = 0
+            CategoryRequestHelper__m_setCategoryLoader_1__pO__xNode = 0
             EXIT FUNCTION
         END IF
         IF (l_storeNameNode <> 0) THEN
-            l_storeName = DomNodeHelper__s_getTextNodeValue_1__hO((l_storeNameNode))
+            l_storeName = DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_storeNameNode))
             IF (jexc <> 0) THEN
-                CategoryRequestHelper__m_setCategoryLoader_1__pO = 0
+                CategoryRequestHelper__m_setCategoryLoader_1__pO__xNode = 0
                 EXIT FUNCTION
             END IF
             IF (l_storeName <> 0) THEN
                 l_storeFrontInterface = StoreFrontFactory__s_getInstance_1__hS((l_storeName))
                 IF (jexc <> 0) THEN
-                    CategoryRequestHelper__m_setCategoryLoader_1__pO = 0
+                    CategoryRequestHelper__m_setCategoryLoader_1__pO__xNode = 0
                     EXIT FUNCTION
                 END IF
                 jdis = CategoryRequestHelper__uset_transformInfoInterface((this), TransformInfoBasic__new_3((l_storeFrontInterface), CategoryRequestHelper__uget_hashMap((this)), CategoryRequestHelper__uget_pageContext((this))))
                 IF (jexc <> 0) THEN
-                    CategoryRequestHelper__m_setCategoryLoader_1__pO = 0
+                    CategoryRequestHelper__m_setCategoryLoader_1__pO__xNode = 0
                     EXIT FUNCTION
                 END IF
                 IF (CategoryRequestHelper__uget_transformInfoInterface((this)) = 0) THEN
                     jdis = jthrow(Exception__new_1(jr_str("TransformInfo null")))
                     IF (jexc <> 0) THEN
-                        CategoryRequestHelper__m_setCategoryLoader_1__pO = 0
+                        CategoryRequestHelper__m_setCategoryLoader_1__pO__xNode = 0
                         EXIT FUNCTION
                     END IF
                 END IF
                 l_storeCategoryFactory = StoreCategoryFactory__new_1(CategoryRequestHelper__uget_transformInfoInterface((this)))
                 IF (jexc <> 0) THEN
-                    CategoryRequestHelper__m_setCategoryLoader_1__pO = 0
+                    CategoryRequestHelper__m_setCategoryLoader_1__pO__xNode = 0
                     EXIT FUNCTION
                 END IF
-                jdis = CategoryRequestHelper__uset_categoryLoaderInterface((this), CategoryLoaderFactory__s_getInstance_1__hO((l_storeCategoryFactory)))
+                jdis = CategoryRequestHelper__uset_categoryLoaderInterface((this), CategoryLoaderFactory__s_getInstance_1__hO__xStoreCategoryFactory((l_storeCategoryFactory)))
                 IF (jexc <> 0) THEN
-                    CategoryRequestHelper__m_setCategoryLoader_1__pO = 0
+                    CategoryRequestHelper__m_setCategoryLoader_1__pO__xNode = 0
                     EXIT FUNCTION
                 END IF
             ELSE
                 jdis = jthrow(Exception__new_1(jr_concat(jr_str("Store Name Error: "), (l_storeName))))
                 IF (jexc <> 0) THEN
-                    CategoryRequestHelper__m_setCategoryLoader_1__pO = 0
+                    CategoryRequestHelper__m_setCategoryLoader_1__pO__xNode = 0
                     EXIT FUNCTION
                 END IF
             END IF
         END IF
-    CategoryRequestHelper__m_setCategoryLoader_1__pO = 0
+    CategoryRequestHelper__m_setCategoryLoader_1__pO__xNode = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CategoryRequestHelper__m_insert_0&& (this AS _INTEGER64)
@@ -441,7 +441,7 @@ FUNCTION CategoryRequestHelper__m_viewCategory_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_xmlString = XmlDocumentHelper__s_toString_1__hO((l_document))
+            l_xmlString = XmlDocumentHelper__s_toString_1__hO__xDocument((l_document))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

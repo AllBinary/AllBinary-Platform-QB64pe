@@ -87,7 +87,7 @@ FUNCTION DrawVerticalStringUtil__s_getInstance_0&&
     DrawVerticalStringUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DrawVerticalStringUtil__m_updateMeasurement_2__pOS&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_string AS _INTEGER64)
+FUNCTION DrawVerticalStringUtil__m_updateMeasurement_2__pOS__xGraphics_String&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_string AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_string AS _INTEGER64
     DIM l_openGLFeatureUtil AS _INTEGER64
@@ -101,17 +101,17 @@ FUNCTION DrawVerticalStringUtil__m_updateMeasurement_2__pOS&& (this AS _INTEGER6
     l_string = p_string
         l_openGLFeatureUtil = OpenGLFeatureUtil__s_getInstance_0
         IF (jexc <> 0) THEN
-            DrawVerticalStringUtil__m_updateMeasurement_2__pOS = 0
+            DrawVerticalStringUtil__m_updateMeasurement_2__pOS__xGraphics_String = 0
             EXIT FUNCTION
         END IF
         l_font = jm_getFont_0((l_graphics))
         IF (jexc <> 0) THEN
-            DrawVerticalStringUtil__m_updateMeasurement_2__pOS = 0
+            DrawVerticalStringUtil__m_updateMeasurement_2__pOS__xGraphics_String = 0
             EXIT FUNCTION
         END IF
         jdis = DrawVerticalStringUtil__uset_charHeight((this), jm_getHeight_0((l_font)))
         IF (jexc <> 0) THEN
-            DrawVerticalStringUtil__m_updateMeasurement_2__pOS = 0
+            DrawVerticalStringUtil__m_updateMeasurement_2__pOS__xGraphics_String = 0
             EXIT FUNCTION
         END IF
         jdis = DrawVerticalStringUtil__uset_offsetY((this), 0)
@@ -126,13 +126,13 @@ FUNCTION DrawVerticalStringUtil__m_updateMeasurement_2__pOS&& (this AS _INTEGER6
         END IF
         l_size = jm_length_0((l_string))
         IF (jexc <> 0) THEN
-            DrawVerticalStringUtil__m_updateMeasurement_2__pOS = 0
+            DrawVerticalStringUtil__m_updateMeasurement_2__pOS__xGraphics_String = 0
             EXIT FUNCTION
         END IF
         l_aChar = 0
         l_offsetXArray = jr_newArray((l_size))
         IF (jexc <> 0) THEN
-            DrawVerticalStringUtil__m_updateMeasurement_2__pOS = 0
+            DrawVerticalStringUtil__m_updateMeasurement_2__pOS__xGraphics_String = 0
             EXIT FUNCTION
         END IF
         
@@ -158,14 +158,14 @@ FUNCTION DrawVerticalStringUtil__m_updateMeasurement_2__pOS&& (this AS _INTEGER6
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            DrawVerticalStringUtil__m_updateMeasurement_2__pOS = 0
+            DrawVerticalStringUtil__m_updateMeasurement_2__pOS__xGraphics_String = 0
             EXIT FUNCTION
         END IF
         jdis = DrawVerticalStringUtil__uset_offsetXArray((this), (l_offsetXArray))
-    DrawVerticalStringUtil__m_updateMeasurement_2__pOS = 0
+    DrawVerticalStringUtil__m_updateMeasurement_2__pOS__xGraphics_String = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DrawVerticalStringUtil__m_paintVerticle_5__pOSIII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_string AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64, p_anchor AS _INTEGER64)
+FUNCTION DrawVerticalStringUtil__m_paintVerticle_5__pOSIII__xGraphics_String_int_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_string AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64, p_anchor AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_string AS _INTEGER64
     DIM l_x AS _INTEGER64
@@ -182,7 +182,7 @@ FUNCTION DrawVerticalStringUtil__m_paintVerticle_5__pOSIII&& (this AS _INTEGER64
     l_anchor = p_anchor
         l_size = jm_length_0((l_string))
         IF (jexc <> 0) THEN
-            DrawVerticalStringUtil__m_paintVerticle_5__pOSIII = 0
+            DrawVerticalStringUtil__m_paintVerticle_5__pOSIII__xGraphics_String_int_int_int = 0
             EXIT FUNCTION
         END IF
         l_aChar = 0
@@ -207,13 +207,13 @@ FUNCTION DrawVerticalStringUtil__m_paintVerticle_5__pOSIII&& (this AS _INTEGER64
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            DrawVerticalStringUtil__m_paintVerticle_5__pOSIII = 0
+            DrawVerticalStringUtil__m_paintVerticle_5__pOSIII__xGraphics_String_int_int_int = 0
             EXIT FUNCTION
         END IF
-    DrawVerticalStringUtil__m_paintVerticle_5__pOSIII = 0
+    DrawVerticalStringUtil__m_paintVerticle_5__pOSIII__xGraphics_String_int_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DrawVerticalStringUtil__m_drawCenterString_6__pOSIIII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_string AS _INTEGER64, p_offset AS _INTEGER64, p_length AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION DrawVerticalStringUtil__m_drawCenterString_6__pOSIIII__xGraphics_String_int_int_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_string AS _INTEGER64, p_offset AS _INTEGER64, p_length AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_string AS _INTEGER64
     DIM l_offset AS _INTEGER64
@@ -230,7 +230,7 @@ FUNCTION DrawVerticalStringUtil__m_drawCenterString_6__pOSIIII&& (this AS _INTEG
     l_y = p_y
         l_width = (jishr(jm_substringWidth_3__hSII(jm_getFont_0((l_graphics)), (l_string), (l_offset), (l_length)), 1))
         IF (jexc <> 0) THEN
-            DrawVerticalStringUtil__m_drawCenterString_6__pOSIIII = 0
+            DrawVerticalStringUtil__m_drawCenterString_6__pOSIIII__xGraphics_String_int_int_int_int = 0
             EXIT FUNCTION
         END IF
         DO
@@ -245,18 +245,18 @@ FUNCTION DrawVerticalStringUtil__m_drawCenterString_6__pOSIIII&& (this AS _INTEG
             jexc = 0
             jdis = PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0, jr_str("Exception: stringLength: ")), jm_length_0((l_string))), jr_str(" offset: ")), (l_offset)), jr_str(" currentLength: ")), (l_length))), (this), jr_str("drawCenterString"))
             IF (jexc <> 0) THEN
-                DrawVerticalStringUtil__m_drawCenterString_6__pOSIIII = 0
+                DrawVerticalStringUtil__m_drawCenterString_6__pOSIIII__xGraphics_String_int_int_int_int = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            DrawVerticalStringUtil__m_drawCenterString_6__pOSIIII = 0
+            DrawVerticalStringUtil__m_drawCenterString_6__pOSIIII__xGraphics_String_int_int_int_int = 0
             EXIT FUNCTION
         END IF
-    DrawVerticalStringUtil__m_drawCenterString_6__pOSIIII = 0
+    DrawVerticalStringUtil__m_drawCenterString_6__pOSIIII__xGraphics_String_int_int_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DrawVerticalStringUtil__m_drawCenterStrings_5__pOAIII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_stringArray AS _INTEGER64, p_maxWidth AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION DrawVerticalStringUtil__m_drawCenterStrings_5__pOAIII__xGraphics_StringA_int_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_stringArray AS _INTEGER64, p_maxWidth AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_stringArray AS _INTEGER64
     DIM l_maxWidth AS _INTEGER64
@@ -327,7 +327,7 @@ FUNCTION DrawVerticalStringUtil__m_drawCenterStrings_5__pOAIII&& (this AS _INTEG
                             l_currentLength = l_linePortion
                         END IF
                     END IF
-                    jdis = jm_drawCenterString_6__hOSIIII((this), (l_graphics), (l_string), (l_offset), (l_currentLength), (l_x), ji((l_y + (ji(((ji((l_index + jr_postinc(l_extraLines)))) * DrawVerticalStringUtil__uget_charHeight((this))))))))
+                    jdis = jm_drawCenterString_6__hOSIIII__xGraphics_String_int_int_int_int((this), (l_graphics), (l_string), (l_offset), (l_currentLength), (l_x), ji((l_y + (ji(((ji((l_index + jr_postinc(l_extraLines)))) * DrawVerticalStringUtil__uget_charHeight((this))))))))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -341,10 +341,10 @@ FUNCTION DrawVerticalStringUtil__m_drawCenterStrings_5__pOAIII&& (this AS _INTEG
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            DrawVerticalStringUtil__m_drawCenterStrings_5__pOAIII = 0
+            DrawVerticalStringUtil__m_drawCenterStrings_5__pOAIII__xGraphics_StringA_int_int_int = 0
             EXIT FUNCTION
         END IF
-    DrawVerticalStringUtil__m_drawCenterStrings_5__pOAIII = 0
+    DrawVerticalStringUtil__m_drawCenterStrings_5__pOAIII__xGraphics_StringA_int_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 

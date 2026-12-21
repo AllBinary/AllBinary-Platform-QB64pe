@@ -52,10 +52,10 @@ FUNCTION NullAI__new_0&&
     NullAI__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullAI__m_processAI_1__pO&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
+FUNCTION NullAI__m_processAI_1__pO__xAllBinaryLayerManager&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
     DIM l_allBinaryLayerManager AS _INTEGER64
     l_allBinaryLayerManager = p_allBinaryLayerManager
-    NullAI__m_processAI_1__pO = 0
+    NullAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
     EXIT FUNCTION
 END FUNCTION
 

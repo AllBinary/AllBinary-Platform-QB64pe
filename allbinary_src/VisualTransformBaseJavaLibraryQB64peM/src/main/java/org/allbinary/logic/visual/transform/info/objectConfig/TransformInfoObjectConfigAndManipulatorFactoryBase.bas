@@ -57,7 +57,7 @@ FUNCTION TransformInfoObjectConfigAndManipulatorFactoryBase__new_0&&
     TransformInfoObjectConfigAndManipulatorFactoryBase__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TransformInfoObjectConfigAndManipulatorFactoryBase__m_getInstance_3__pOOO&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_transformInfoInterface AS _INTEGER64, p_objectConfigFileAbPath AS _INTEGER64)
+FUNCTION TransformInfoObjectConfigAndManipulatorFactoryBase__m_getInstance_3__pOOO__xAbeClientInformationInterface_TransformInfoInterface_AbPath&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_transformInfoInterface AS _INTEGER64, p_objectConfigFileAbPath AS _INTEGER64)
     DIM l_abeClientInformation AS _INTEGER64
     DIM l_transformInfoInterface AS _INTEGER64
     DIM l_objectConfigFileAbPath AS _INTEGER64
@@ -66,26 +66,26 @@ FUNCTION TransformInfoObjectConfigAndManipulatorFactoryBase__m_getInstance_3__pO
     l_objectConfigFileAbPath = p_objectConfigFileAbPath
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            TransformInfoObjectConfigAndManipulatorFactoryBase__m_getInstance_3__pOOO = 0
+            TransformInfoObjectConfigAndManipulatorFactoryBase__m_getInstance_3__pOOO__xAbeClientInformationInterface_TransformInfoInterface_AbPath = 0
             EXIT FUNCTION
         END IF
-    TransformInfoObjectConfigAndManipulatorFactoryBase__m_getInstance_3__pOOO = 0
+    TransformInfoObjectConfigAndManipulatorFactoryBase__m_getInstance_3__pOOO__xAbeClientInformationInterface_TransformInfoInterface_AbPath = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TransformInfoObjectConfigAndManipulatorFactoryBase__m_getInstance_2__pOO&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_transformInfoInterface AS _INTEGER64)
+FUNCTION TransformInfoObjectConfigAndManipulatorFactoryBase__m_getInstance_2__pOO__xAbeClientInformationInterface_TransformInfoInterface&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_transformInfoInterface AS _INTEGER64)
     DIM l_abeClientInformation AS _INTEGER64
     DIM l_transformInfoInterface AS _INTEGER64
     l_abeClientInformation = p_abeClientInformation
     l_transformInfoInterface = p_transformInfoInterface
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            TransformInfoObjectConfigAndManipulatorFactoryBase__m_getInstance_2__pOO = 0
+            TransformInfoObjectConfigAndManipulatorFactoryBase__m_getInstance_2__pOO__xAbeClientInformationInterface_TransformInfoInterface = 0
             EXIT FUNCTION
         END IF
-    TransformInfoObjectConfigAndManipulatorFactoryBase__m_getInstance_2__pOO = 0
+    TransformInfoObjectConfigAndManipulatorFactoryBase__m_getInstance_2__pOO__xAbeClientInformationInterface_TransformInfoInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TransformInfoObjectConfigAndManipulatorFactoryBase__m_getInstance_3__pOOO&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_transformInfoInterface AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION TransformInfoObjectConfigAndManipulatorFactoryBase__m_getInstance_3__pOOO__xAbeClientInformationInterface_TransformInfoInterface_Document&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_transformInfoInterface AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_abeClientInformation AS _INTEGER64
     DIM l_transformInfoInterface AS _INTEGER64
     DIM l_document AS _INTEGER64
@@ -94,10 +94,10 @@ FUNCTION TransformInfoObjectConfigAndManipulatorFactoryBase__m_getInstance_3__pO
     l_document = p_document
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            TransformInfoObjectConfigAndManipulatorFactoryBase__m_getInstance_3__pOOO = 0
+            TransformInfoObjectConfigAndManipulatorFactoryBase__m_getInstance_3__pOOO__xAbeClientInformationInterface_TransformInfoInterface_Document = 0
             EXIT FUNCTION
         END IF
-    TransformInfoObjectConfigAndManipulatorFactoryBase__m_getInstance_3__pOOO = 0
+    TransformInfoObjectConfigAndManipulatorFactoryBase__m_getInstance_3__pOOO__xAbeClientInformationInterface_TransformInfoInterface_Document = 0
     EXIT FUNCTION
 END FUNCTION
 

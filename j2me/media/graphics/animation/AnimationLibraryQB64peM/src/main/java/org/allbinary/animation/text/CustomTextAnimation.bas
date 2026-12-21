@@ -80,7 +80,7 @@ FUNCTION CustomTextAnimation__new_3&& (p_text AS _INTEGER64, p_fontSize AS _INTE
     CustomTextAnimation__new_3 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CustomTextAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION CustomTextAnimation__m_paintXY_3__pOII__xGraphics_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
@@ -88,32 +88,32 @@ FUNCTION CustomTextAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphic
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-        jdis = jm_process_1__hO(CustomTextAnimation__uget_myFontProcessor((this)), (l_graphics))
+        jdis = jm_process_1__hO__xGraphics(CustomTextAnimation__uget_myFontProcessor((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            CustomTextAnimation__m_paintXY_3__pOII = 0
+            CustomTextAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
         l_existingFont = jm_getFont_0((l_graphics))
         IF (jexc <> 0) THEN
-            CustomTextAnimation__m_paintXY_3__pOII = 0
+            CustomTextAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setFont_2__hOO(CustomTextAnimation__uget_fontDebugFactory((this)), CustomTextAnimation__uget_font((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            CustomTextAnimation__m_paintXY_3__pOII = 0
+            CustomTextAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
-        jdis = TextAnimation__m_paintXYNoUpdate_3__hOII((this), (l_graphics), (l_x), (l_y))
+        jdis = TextAnimation__m_paintXYNoUpdate_3__hOII__xGraphics_int_int((this), (l_graphics), (l_x), (l_y))
         IF (jexc <> 0) THEN
-            CustomTextAnimation__m_paintXY_3__pOII = 0
+            CustomTextAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setFont_2__hOO(CustomTextAnimation__uget_fontDebugFactory((this)), (l_existingFont), (l_graphics))
+        jdis = jm_setFont_2__hOO__xFont_Graphics(CustomTextAnimation__uget_fontDebugFactory((this)), (l_existingFont), (l_graphics))
         IF (jexc <> 0) THEN
-            CustomTextAnimation__m_paintXY_3__pOII = 0
+            CustomTextAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
-    CustomTextAnimation__m_paintXY_3__pOII = 0
+    CustomTextAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CustomTextAnimation__m_setScale_2__pDD&& (this AS _INTEGER64, p_scaleX AS _INTEGER64, p_scaleY AS _INTEGER64)
@@ -137,17 +137,17 @@ FUNCTION CustomTextAnimation__m_setScale_2__pDD&& (this AS _INTEGER64, p_scaleX 
     CustomTextAnimation__m_setScale_2__pDD = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CustomTextAnimation__m_setTextWithOnMeasure_2__pSO&& (this AS _INTEGER64, p_text AS _INTEGER64, p_textChangeListener AS _INTEGER64)
+FUNCTION CustomTextAnimation__m_setTextWithOnMeasure_2__pSO__xString_TextChangeListener&& (this AS _INTEGER64, p_text AS _INTEGER64, p_textChangeListener AS _INTEGER64)
     DIM l_text AS _INTEGER64
     DIM l_textChangeListener AS _INTEGER64
     l_text = p_text
     l_textChangeListener = p_textChangeListener
-        jdis = TextAnimation__m_setTextWithOnMeasure_2__hSO((this), (l_text), (l_textChangeListener))
+        jdis = TextAnimation__m_setTextWithOnMeasure_2__hSO__xString_TextChangeListener((this), (l_text), (l_textChangeListener))
         IF (jexc <> 0) THEN
-            CustomTextAnimation__m_setTextWithOnMeasure_2__pSO = 0
+            CustomTextAnimation__m_setTextWithOnMeasure_2__pSO__xString_TextChangeListener = 0
             EXIT FUNCTION
         END IF
-    CustomTextAnimation__m_setTextWithOnMeasure_2__pSO = 0
+    CustomTextAnimation__m_setTextWithOnMeasure_2__pSO__xString_TextChangeListener = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CustomTextAnimation__m_setText_1__pS&& (this AS _INTEGER64, p_text AS _INTEGER64)

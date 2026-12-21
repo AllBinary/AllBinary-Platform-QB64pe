@@ -82,7 +82,7 @@ FUNCTION AnalogLocationInputFactory__m_addPlayer_1__pI&& (this AS _INTEGER64, p_
                 AnalogLocationInputFactory__m_addPlayer_1__pI = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_add_1__hO(AnalogLocationInputFactory__uget_list((this)), (l_analogLocationInput))
+            jdis = jm_add_1__hO__xAnalogLocationInput(AnalogLocationInputFactory__uget_list((this)), (l_analogLocationInput))
             IF (jexc <> 0) THEN
                 AnalogLocationInputFactory__m_addPlayer_1__pI = 0
                 EXIT FUNCTION

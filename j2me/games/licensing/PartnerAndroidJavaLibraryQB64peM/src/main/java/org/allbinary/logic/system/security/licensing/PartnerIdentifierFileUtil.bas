@@ -108,7 +108,7 @@ FUNCTION PartnerIdentifierFileUtil__m_get_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_size = jm_read_1__hA((l_inputStreamReader), (l_chars))
+            l_size = jm_read_1__hA__xcharA((l_inputStreamReader), (l_chars))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

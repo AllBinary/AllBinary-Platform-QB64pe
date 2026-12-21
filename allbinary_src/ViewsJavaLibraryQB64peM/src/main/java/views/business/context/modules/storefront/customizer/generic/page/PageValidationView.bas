@@ -218,11 +218,11 @@ FUNCTION PageValidationView__m_isValid_0&& (this AS _INTEGER64)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_appendChild_1__hU((l_document), jm_toXmlNode_1__hO((l_pageValidation), (l_document)))
+                    jdis = jm_appendChild_1__hU((l_document), jm_toXmlNode_1__hO__xDocument((l_pageValidation), (l_document)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    l_documentString = XmlDocumentHelper__s_toString_1__hO((l_document))
+                    l_documentString = XmlDocumentHelper__s_toString_1__hO__xDocument((l_document))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -256,7 +256,7 @@ FUNCTION PageValidationView__m_isValid_0&& (this AS _INTEGER64)
                             EXIT DO
                         END IF
                     END IF
-                    jdis = jm_write_2__hOS(CustomizerUtil__s_getInstance_0, (l_specifiedTransformInfoInterface), (l_documentString))
+                    jdis = jm_write_2__hOS__xTransformInfoInterface_String(CustomizerUtil__s_getInstance_0, (l_specifiedTransformInfoInterface), (l_documentString))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -424,12 +424,12 @@ FUNCTION PageValidationView__m_toValidationInfoDoc_0&& (this AS _INTEGER64)
     PageValidationView__m_toValidationInfoDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PageValidationView__m_toValidationInfoNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION PageValidationView__m_toValidationInfoNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-        PageValidationView__m_toValidationInfoNode_1__pO = 0
+        PageValidationView__m_toValidationInfoNode_1__pO__xDocument = 0
         EXIT FUNCTION
-    PageValidationView__m_toValidationInfoNode_1__pO = 0
+    PageValidationView__m_toValidationInfoNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PageValidationView__m_getTransformInfoInterface_0&& (this AS _INTEGER64)

@@ -98,32 +98,32 @@ FUNCTION BaseGameInitialization__m_initKey_1__pI&& (this AS _INTEGER64, p_portio
     BaseGameInitialization__m_initKey_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BaseGameInitialization__m_initKeyMapping_2__pOI&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_portion AS _INTEGER64)
+FUNCTION BaseGameInitialization__m_initKeyMapping_2__pOI__xAbeClientInformationInterface_int&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_portion AS _INTEGER64)
     DIM l_abeClientInformation AS _INTEGER64
     DIM l_portion AS _INTEGER64
     l_abeClientInformation = p_abeClientInformation
     l_portion = p_portion
         IF (jm_isChangedFeature_1__hU(ChangedGameFeatureListener__s_getInstance_0, jgetf_INPUT_MAPPING(InputFeatureFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_init_1__hO(jm_getPersistentInputMappingInstance_0(PlatformInputMappingFactory__s_getInstance_0), (l_abeClientInformation))
+            jdis = jm_init_1__hO__xAbeClientInformationInterface(jm_getPersistentInputMappingInstance_0(PlatformInputMappingFactory__s_getInstance_0), (l_abeClientInformation))
             IF (jexc <> 0) THEN
-                BaseGameInitialization__m_initKeyMapping_2__pOI = 0
+                BaseGameInitialization__m_initKeyMapping_2__pOI__xAbeClientInformationInterface_int = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_addNormalPortion_2__hIS(ProgressCanvasFactory__s_getInstance_0, 50, jr_str("Game Keys"))
             IF (jexc <> 0) THEN
-                BaseGameInitialization__m_initKeyMapping_2__pOI = 0
+                BaseGameInitialization__m_initKeyMapping_2__pOI__xAbeClientInformationInterface_int = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_remove_1__hU(ChangedGameFeatureListener__s_getInstance_0, jgetf_INPUT_MAPPING(InputFeatureFactory__s_getInstance_0))
             IF (jexc <> 0) THEN
-                BaseGameInitialization__m_initKeyMapping_2__pOI = 0
+                BaseGameInitialization__m_initKeyMapping_2__pOI__xAbeClientInformationInterface_int = 0
                 EXIT FUNCTION
             END IF
         END IF
-    BaseGameInitialization__m_initKeyMapping_2__pOI = 0
+    BaseGameInitialization__m_initKeyMapping_2__pOI__xAbeClientInformationInterface_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BaseGameInitialization__m_init_3__pOOI&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_commandListener AS _INTEGER64, p_level AS _INTEGER64)
+FUNCTION BaseGameInitialization__m_init_3__pOOI__xAbeClientInformationInterface_CommandListener_int&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_commandListener AS _INTEGER64, p_level AS _INTEGER64)
     DIM l_abeClientInformation AS _INTEGER64
     DIM l_commandListener AS _INTEGER64
     DIM l_level AS _INTEGER64
@@ -135,7 +135,7 @@ FUNCTION BaseGameInitialization__m_init_3__pOOI&& (this AS _INTEGER64, p_abeClie
     l_level = p_level
         l_resourceLoadingLevelFactory = ResourceLoadingLevelFactory__s_getInstance_0
         IF (jexc <> 0) THEN
-            BaseGameInitialization__m_init_3__pOOI = 0
+            BaseGameInitialization__m_init_3__pOOI__xAbeClientInformationInterface_CommandListener_int = 0
             EXIT FUNCTION
         END IF
         IF ((jnot(jm_isInitialized_0((this))) <> 0) _ANDALSO (((l_level = jm_getLevel_0(jgetf_LOAD_ALL((l_resourceLoadingLevelFactory)))) _ORELSE (l_level = jm_getLevel_0(jgetf_LOAD_EARLY((l_resourceLoadingLevelFactory))))))) THEN
@@ -145,76 +145,76 @@ FUNCTION BaseGameInitialization__m_init_3__pOOI&& (this AS _INTEGER64, p_abeClie
             END IF
             jdis = jm_setInitialized_1__hZ((this), 1)
             IF (jexc <> 0) THEN
-                BaseGameInitialization__m_init_3__pOOI = 0
+                BaseGameInitialization__m_init_3__pOOI__xAbeClientInformationInterface_CommandListener_int = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_initKey_1__hI((this), jm_getPortion_0((this)))
             IF (jexc <> 0) THEN
-                BaseGameInitialization__m_init_3__pOOI = 0
+                BaseGameInitialization__m_init_3__pOOI__xAbeClientInformationInterface_CommandListener_int = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_initKeyMapping_2__hOI((this), (l_abeClientInformation), jm_getPortion_0((this)))
+            jdis = jm_initKeyMapping_2__hOI__xAbeClientInformationInterface_int((this), (l_abeClientInformation), jm_getPortion_0((this)))
             IF (jexc <> 0) THEN
-                BaseGameInitialization__m_init_3__pOOI = 0
+                BaseGameInitialization__m_init_3__pOOI__xAbeClientInformationInterface_CommandListener_int = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_init_0(GameKeyEventFactory__s_getInstance_0)
             IF (jexc <> 0) THEN
-                BaseGameInitialization__m_init_3__pOOI = 0
+                BaseGameInitialization__m_init_3__pOOI__xAbeClientInformationInterface_CommandListener_int = 0
                 EXIT FUNCTION
             END IF
             l_progressCanvas = ProgressCanvasFactory__s_getInstance_0
             IF (jexc <> 0) THEN
-                BaseGameInitialization__m_init_3__pOOI = 0
+                BaseGameInitialization__m_init_3__pOOI__xAbeClientInformationInterface_CommandListener_int = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_addNormalPortion_2__hIS((l_progressCanvas), (l_localPortion), jr_str("Game Key Events"))
             IF (jexc <> 0) THEN
-                BaseGameInitialization__m_init_3__pOOI = 0
+                BaseGameInitialization__m_init_3__pOOI__xAbeClientInformationInterface_CommandListener_int = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_init_1__hU(BasicTouchInputFactory__s_getInstance_0, jm_getInputMapping_0(jm_getPersistentInputMappingInstance_0(PlatformInputMappingFactory__s_getInstance_0)))
             IF (jexc <> 0) THEN
-                BaseGameInitialization__m_init_3__pOOI = 0
+                BaseGameInitialization__m_init_3__pOOI__xAbeClientInformationInterface_CommandListener_int = 0
                 EXIT FUNCTION
             END IF
             jdis = CancelTouchButtonInputFactory__s_getInstance_0
             IF (jexc <> 0) THEN
-                BaseGameInitialization__m_init_3__pOOI = 0
+                BaseGameInitialization__m_init_3__pOOI__xAbeClientInformationInterface_CommandListener_int = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_addNormalPortion_2__hIS((l_progressCanvas), (l_localPortion), jr_str("Touch Input"))
             IF (jexc <> 0) THEN
-                BaseGameInitialization__m_init_3__pOOI = 0
+                BaseGameInitialization__m_init_3__pOOI__xAbeClientInformationInterface_CommandListener_int = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_init_0(CompleteMotionGestureInputToGameMotionGestureInput__s_getInstance_0)
             IF (jexc <> 0) THEN
-                BaseGameInitialization__m_init_3__pOOI = 0
+                BaseGameInitialization__m_init_3__pOOI__xAbeClientInformationInterface_CommandListener_int = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_addNormalPortion_2__hIS((l_progressCanvas), (l_localPortion), jr_str("Motion Input"))
             IF (jexc <> 0) THEN
-                BaseGameInitialization__m_init_3__pOOI = 0
+                BaseGameInitialization__m_init_3__pOOI__xAbeClientInformationInterface_CommandListener_int = 0
                 EXIT FUNCTION
             END IF
             jdis = GameFeatureImageCacheFactory__s_init_0
             IF (jexc <> 0) THEN
-                BaseGameInitialization__m_init_3__pOOI = 0
+                BaseGameInitialization__m_init_3__pOOI__xAbeClientInformationInterface_CommandListener_int = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_addNormalPortion_2__hIS((l_progressCanvas), (l_localPortion), jr_str("Image Cache"))
             IF (jexc <> 0) THEN
-                BaseGameInitialization__m_init_3__pOOI = 0
+                BaseGameInitialization__m_init_3__pOOI__xAbeClientInformationInterface_CommandListener_int = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_init_0(jr_aget(BaseGameInitialization__uget_resourceInitializationArray((this)), BaseGameInitialization__uget_EARLY_RESOURCES((this))))
             IF (jexc <> 0) THEN
-                BaseGameInitialization__m_init_3__pOOI = 0
+                BaseGameInitialization__m_init_3__pOOI__xAbeClientInformationInterface_CommandListener_int = 0
                 EXIT FUNCTION
             END IF
         END IF
-    BaseGameInitialization__m_init_3__pOOI = 0
+    BaseGameInitialization__m_init_3__pOOI__xAbeClientInformationInterface_CommandListener_int = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BaseGameInitialization__m_resourceInitialization_1__pI&& (this AS _INTEGER64, p_level AS _INTEGER64)

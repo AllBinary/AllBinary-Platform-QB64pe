@@ -92,7 +92,7 @@ FUNCTION CachingGeographicMapCellPositionFactory__m_createInstance_4__pIIII&& (t
                 CachingGeographicMapCellPositionFactory__m_createInstance_4__pIIII = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_put_2__hSO((l_hashtable), (l_cellPositionKey), (l_cellPositionCanBeNull))
+            jdis = jm_put_2__hSO__xString_Any((l_hashtable), (l_cellPositionKey), (l_cellPositionCanBeNull))
             IF (jexc <> 0) THEN
                 CachingGeographicMapCellPositionFactory__m_createInstance_4__pIIII = 0
                 EXIT FUNCTION

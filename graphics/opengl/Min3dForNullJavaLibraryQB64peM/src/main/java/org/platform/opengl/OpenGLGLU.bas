@@ -57,7 +57,7 @@ FUNCTION OpenGLGLU__s_getInstance_0&&
     OpenGLGLU__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLGLU__m_gluLookAt_10__pODDDDDDDDD&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_eyeX AS _INTEGER64, p_eyeY AS _INTEGER64, p_eyeZ AS _INTEGER64, p_centerX AS _INTEGER64, p_centerY AS _INTEGER64, p_centerZ AS _INTEGER64, p_upX AS _INTEGER64, p_upY AS _INTEGER64, p_upZ AS _INTEGER64)
+FUNCTION OpenGLGLU__m_gluLookAt_10__pODDDDDDDDD__xGL10_float_float_float_float_float_float_float_float_float&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_eyeX AS _INTEGER64, p_eyeY AS _INTEGER64, p_eyeZ AS _INTEGER64, p_centerX AS _INTEGER64, p_centerY AS _INTEGER64, p_centerZ AS _INTEGER64, p_upX AS _INTEGER64, p_upY AS _INTEGER64, p_upZ AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     DIM l_eyeX AS _INTEGER64
     DIM l_eyeY AS _INTEGER64
@@ -80,13 +80,13 @@ FUNCTION OpenGLGLU__m_gluLookAt_10__pODDDDDDDDD&& (this AS _INTEGER64, p_gl AS _
     l_upZ = p_upZ
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            OpenGLGLU__m_gluLookAt_10__pODDDDDDDDD = 0
+            OpenGLGLU__m_gluLookAt_10__pODDDDDDDDD__xGL10_float_float_float_float_float_float_float_float_float = 0
             EXIT FUNCTION
         END IF
-    OpenGLGLU__m_gluLookAt_10__pODDDDDDDDD = 0
+    OpenGLGLU__m_gluLookAt_10__pODDDDDDDDD__xGL10_float_float_float_float_float_float_float_float_float = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLGLU__m_gluProject_12__pODDDAIAIAIAI&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_objX AS _INTEGER64, p_objY AS _INTEGER64, p_objZ AS _INTEGER64, p_model AS _INTEGER64, p_modelOffset AS _INTEGER64, p_project AS _INTEGER64, p_projectOffset AS _INTEGER64, p_view AS _INTEGER64, p_viewOffset AS _INTEGER64, p_win AS _INTEGER64, p_winOffset AS _INTEGER64)
+FUNCTION OpenGLGLU__m_gluProject_12__pODDDAIAIAIAI__xGL10_float_float_float_floatA_int_floatA_int_intA_int_floatA_int&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_objX AS _INTEGER64, p_objY AS _INTEGER64, p_objZ AS _INTEGER64, p_model AS _INTEGER64, p_modelOffset AS _INTEGER64, p_project AS _INTEGER64, p_projectOffset AS _INTEGER64, p_view AS _INTEGER64, p_viewOffset AS _INTEGER64, p_win AS _INTEGER64, p_winOffset AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     DIM l_objX AS _INTEGER64
     DIM l_objY AS _INTEGER64
@@ -113,13 +113,13 @@ FUNCTION OpenGLGLU__m_gluProject_12__pODDDAIAIAIAI&& (this AS _INTEGER64, p_gl A
     l_winOffset = p_winOffset
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            OpenGLGLU__m_gluProject_12__pODDDAIAIAIAI = 0
+            OpenGLGLU__m_gluProject_12__pODDDAIAIAIAI__xGL10_float_float_float_floatA_int_floatA_int_intA_int_floatA_int = 0
             EXIT FUNCTION
         END IF
-    OpenGLGLU__m_gluProject_12__pODDDAIAIAIAI = 0
+    OpenGLGLU__m_gluProject_12__pODDDAIAIAIAI__xGL10_float_float_float_floatA_int_floatA_int_intA_int_floatA_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLGLU__m_gluUnProject_12__pODDDAIAIAIAI&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_winX AS _INTEGER64, p_winY AS _INTEGER64, p_winZ AS _INTEGER64, p_model AS _INTEGER64, p_modelOffset AS _INTEGER64, p_project AS _INTEGER64, p_projectOffset AS _INTEGER64, p_view AS _INTEGER64, p_viewOffset AS _INTEGER64, p_obj AS _INTEGER64, p_objOffset AS _INTEGER64)
+FUNCTION OpenGLGLU__m_gluUnProject_12__pODDDAIAIAIAI__xGL10_float_float_float_floatA_int_floatA_int_intA_int_floatA_int&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_winX AS _INTEGER64, p_winY AS _INTEGER64, p_winZ AS _INTEGER64, p_model AS _INTEGER64, p_modelOffset AS _INTEGER64, p_project AS _INTEGER64, p_projectOffset AS _INTEGER64, p_view AS _INTEGER64, p_viewOffset AS _INTEGER64, p_obj AS _INTEGER64, p_objOffset AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     DIM l_winX AS _INTEGER64
     DIM l_winY AS _INTEGER64
@@ -146,13 +146,13 @@ FUNCTION OpenGLGLU__m_gluUnProject_12__pODDDAIAIAIAI&& (this AS _INTEGER64, p_gl
     l_objOffset = p_objOffset
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            OpenGLGLU__m_gluUnProject_12__pODDDAIAIAIAI = 0
+            OpenGLGLU__m_gluUnProject_12__pODDDAIAIAIAI__xGL10_float_float_float_floatA_int_floatA_int_intA_int_floatA_int = 0
             EXIT FUNCTION
         END IF
-    OpenGLGLU__m_gluUnProject_12__pODDDAIAIAIAI = 0
+    OpenGLGLU__m_gluUnProject_12__pODDDAIAIAIAI__xGL10_float_float_float_floatA_int_floatA_int_intA_int_floatA_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLGLU__m_glFrustumf_7__pODDDDDD&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_lt AS _INTEGER64, p_rt AS _INTEGER64, p_btm AS _INTEGER64, p_top AS _INTEGER64, p_zNear AS _INTEGER64, p_zFar AS _INTEGER64)
+FUNCTION OpenGLGLU__m_glFrustumf_7__pODDDDDD__xGL10_float_float_float_float_float_float&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_lt AS _INTEGER64, p_rt AS _INTEGER64, p_btm AS _INTEGER64, p_top AS _INTEGER64, p_zNear AS _INTEGER64, p_zFar AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     DIM l_lt AS _INTEGER64
     DIM l_rt AS _INTEGER64
@@ -169,10 +169,10 @@ FUNCTION OpenGLGLU__m_glFrustumf_7__pODDDDDD&& (this AS _INTEGER64, p_gl AS _INT
     l_zFar = p_zFar
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            OpenGLGLU__m_glFrustumf_7__pODDDDDD = 0
+            OpenGLGLU__m_glFrustumf_7__pODDDDDD__xGL10_float_float_float_float_float_float = 0
             EXIT FUNCTION
         END IF
-    OpenGLGLU__m_glFrustumf_7__pODDDDDD = 0
+    OpenGLGLU__m_glFrustumf_7__pODDDDDD__xGL10_float_float_float_float_float_float = 0
     EXIT FUNCTION
 END FUNCTION
 

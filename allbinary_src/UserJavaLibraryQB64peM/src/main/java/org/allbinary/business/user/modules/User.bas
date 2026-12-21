@@ -111,7 +111,7 @@ FUNCTION User__init_b_1&& (this AS _INTEGER64, p_userHashMap AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = User__initFields((this))
-        jdis = jm_getFormData_1__hO((this), (l_userHashMap))
+        jdis = jm_getFormData_1__hO__xHashMap((this), (l_userHashMap))
         IF (jexc <> 0) THEN
             User__init_b_1 = 0
             EXIT FUNCTION
@@ -136,7 +136,7 @@ FUNCTION User__new_b_1&& (p_userHashMap AS _INTEGER64)
     User__new_b_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION User__m_getFormData_1__pO&& (this AS _INTEGER64, p_userHashMap AS _INTEGER64)
+FUNCTION User__m_getFormData_1__pO__xHashMap&& (this AS _INTEGER64, p_userHashMap AS _INTEGER64)
     DIM l_userHashMap AS _INTEGER64
     DIM l_stringUtil AS _INTEGER64
     DIM l_passwordString AS _INTEGER64
@@ -146,151 +146,151 @@ FUNCTION User__m_getFormData_1__pO&& (this AS _INTEGER64, p_userHashMap AS _INTE
     l_userHashMap = p_userHashMap
         jdis = User__uset_userName((this), jm_get_0(UserName__new_1((l_userHashMap))))
         IF (jexc <> 0) THEN
-            User__m_getFormData_1__pO = 0
+            User__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         l_stringUtil = StringUtil__s_getInstance_0
         IF (jexc <> 0) THEN
-            User__m_getFormData_1__pO = 0
+            User__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-        l_passwordString = jm_getNonNull_1__hO((l_stringUtil), jm_get_1__hS((l_userHashMap), UserData__sget_PASSWORD))
+        l_passwordString = jm_getNonNull_1__hO__xString((l_stringUtil), jm_get_1__hS((l_userHashMap), UserData__sget_PASSWORD))
         IF (jexc <> 0) THEN
-            User__m_getFormData_1__pO = 0
+            User__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         l_stringValidationUtil = StringValidationUtil__s_getInstance_0
         IF (jexc <> 0) THEN
-            User__m_getFormData_1__pO = 0
+            User__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         IF ((jm_isEmpty_1__hS((l_stringValidationUtil), User__uget_userName((this))) <> 0) _ANDALSO (jm_isEmpty_1__hS((l_stringValidationUtil), (l_passwordString)) <> 0)) THEN
-            jdis = User__uset_userName((this), jm_getNonNull_1__hO((l_stringUtil), jm_get_1__hS((l_userHashMap), WeblisketSessionData__sget_REMOVABLEUSERNAME)))
+            jdis = User__uset_userName((this), jm_getNonNull_1__hO__xString((l_stringUtil), jm_get_1__hS((l_userHashMap), WeblisketSessionData__sget_REMOVABLEUSERNAME)))
             IF (jexc <> 0) THEN
-                User__m_getFormData_1__pO = 0
+                User__m_getFormData_1__pO__xHashMap = 0
                 EXIT FUNCTION
             END IF
-            l_passwordString = jm_getNonNull_1__hO((l_stringUtil), jm_get_1__hS((l_userHashMap), WeblisketSessionData__sget_REMOVABLEPASSWORD))
+            l_passwordString = jm_getNonNull_1__hO__xString((l_stringUtil), jm_get_1__hS((l_userHashMap), WeblisketSessionData__sget_REMOVABLEPASSWORD))
             IF (jexc <> 0) THEN
-                User__m_getFormData_1__pO = 0
+                User__m_getFormData_1__pO__xHashMap = 0
                 EXIT FUNCTION
             END IF
         END IF
-        l_encryption = jm_getNonNull_1__hO((l_stringUtil), jm_get_1__hS((l_userHashMap), jgetf_ENCRYPTION(EntryData__s_getInstance_0)))
+        l_encryption = jm_getNonNull_1__hO__xString((l_stringUtil), jm_get_1__hS((l_userHashMap), jgetf_ENCRYPTION(EntryData__s_getInstance_0)))
         IF (jexc <> 0) THEN
-            User__m_getFormData_1__pO = 0
+            User__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-        l_secret = jm_getNonNull_1__hO((l_stringUtil), jm_get_1__hS((l_userHashMap), UserData__sget_SECRET))
+        l_secret = jm_getNonNull_1__hO__xString((l_stringUtil), jm_get_1__hS((l_userHashMap), UserData__sget_SECRET))
         IF (jexc <> 0) THEN
-            User__m_getFormData_1__pO = 0
+            User__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         jdis = User__uset_password((this), Password__new_1((l_passwordString)))
         IF (jexc <> 0) THEN
-            User__m_getFormData_1__pO = 0
+            User__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-        jdis = User__uset_prefixName((this), jm_getNonNull_1__hO((l_stringUtil), jm_get_1__hS((l_userHashMap), UserData__sget_PREFIXNAME)))
+        jdis = User__uset_prefixName((this), jm_getNonNull_1__hO__xString((l_stringUtil), jm_get_1__hS((l_userHashMap), UserData__sget_PREFIXNAME)))
         IF (jexc <> 0) THEN
-            User__m_getFormData_1__pO = 0
+            User__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-        jdis = User__uset_firstName((this), jm_getNonNull_1__hO((l_stringUtil), jm_get_1__hS((l_userHashMap), UserData__sget_FIRSTNAME)))
+        jdis = User__uset_firstName((this), jm_getNonNull_1__hO__xString((l_stringUtil), jm_get_1__hS((l_userHashMap), UserData__sget_FIRSTNAME)))
         IF (jexc <> 0) THEN
-            User__m_getFormData_1__pO = 0
+            User__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-        jdis = User__uset_lastName((this), jm_getNonNull_1__hO((l_stringUtil), jm_get_1__hS((l_userHashMap), UserData__sget_LASTNAME)))
+        jdis = User__uset_lastName((this), jm_getNonNull_1__hO__xString((l_stringUtil), jm_get_1__hS((l_userHashMap), UserData__sget_LASTNAME)))
         IF (jexc <> 0) THEN
-            User__m_getFormData_1__pO = 0
+            User__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-        jdis = User__uset_middleName((this), jm_getNonNull_1__hO((l_stringUtil), jm_get_1__hS((l_userHashMap), UserData__sget_MIDDLENAME)))
+        jdis = User__uset_middleName((this), jm_getNonNull_1__hO__xString((l_stringUtil), jm_get_1__hS((l_userHashMap), UserData__sget_MIDDLENAME)))
         IF (jexc <> 0) THEN
-            User__m_getFormData_1__pO = 0
+            User__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-        jdis = User__uset_suffixName((this), jm_getNonNull_1__hO((l_stringUtil), jm_get_1__hS((l_userHashMap), UserData__sget_SUFFIXNAME)))
+        jdis = User__uset_suffixName((this), jm_getNonNull_1__hO__xString((l_stringUtil), jm_get_1__hS((l_userHashMap), UserData__sget_SUFFIXNAME)))
         IF (jexc <> 0) THEN
-            User__m_getFormData_1__pO = 0
+            User__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-        jdis = User__uset_company((this), jm_getNonNull_1__hO((l_stringUtil), jm_get_1__hS((l_userHashMap), UserData__sget_COMPANY)))
+        jdis = User__uset_company((this), jm_getNonNull_1__hO__xString((l_stringUtil), jm_get_1__hS((l_userHashMap), UserData__sget_COMPANY)))
         IF (jexc <> 0) THEN
-            User__m_getFormData_1__pO = 0
+            User__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-        jdis = User__uset_positionAtCompany((this), jm_getNonNull_1__hO((l_stringUtil), jm_get_1__hS((l_userHashMap), UserData__sget_POSITIONATCOMPANY)))
+        jdis = User__uset_positionAtCompany((this), jm_getNonNull_1__hO__xString((l_stringUtil), jm_get_1__hS((l_userHashMap), UserData__sget_POSITIONATCOMPANY)))
         IF (jexc <> 0) THEN
-            User__m_getFormData_1__pO = 0
+            User__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-        jdis = User__uset_mainEmail((this), jm_getNonNull_1__hO((l_stringUtil), jm_get_1__hS((l_userHashMap), UserData__sget_MAINEMAIL)))
+        jdis = User__uset_mainEmail((this), jm_getNonNull_1__hO__xString((l_stringUtil), jm_get_1__hS((l_userHashMap), UserData__sget_MAINEMAIL)))
         IF (jexc <> 0) THEN
-            User__m_getFormData_1__pO = 0
+            User__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-        jdis = User__uset_secondaryEmail((this), jm_getNonNull_1__hO((l_stringUtil), jm_get_1__hS((l_userHashMap), UserData__sget_SECONDARYEMAIL)))
+        jdis = User__uset_secondaryEmail((this), jm_getNonNull_1__hO__xString((l_stringUtil), jm_get_1__hS((l_userHashMap), UserData__sget_SECONDARYEMAIL)))
         IF (jexc <> 0) THEN
-            User__m_getFormData_1__pO = 0
+            User__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-        jdis = User__uset_homePhone((this), jm_getNonNull_1__hO((l_stringUtil), jm_get_1__hS((l_userHashMap), UserData__sget_HOMEPHONE)))
+        jdis = User__uset_homePhone((this), jm_getNonNull_1__hO__xString((l_stringUtil), jm_get_1__hS((l_userHashMap), UserData__sget_HOMEPHONE)))
         IF (jexc <> 0) THEN
-            User__m_getFormData_1__pO = 0
+            User__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-        jdis = User__uset_cellPhone((this), jm_getNonNull_1__hO((l_stringUtil), jm_get_1__hS((l_userHashMap), UserData__sget_CELLPHONE)))
+        jdis = User__uset_cellPhone((this), jm_getNonNull_1__hO__xString((l_stringUtil), jm_get_1__hS((l_userHashMap), UserData__sget_CELLPHONE)))
         IF (jexc <> 0) THEN
-            User__m_getFormData_1__pO = 0
+            User__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-        jdis = User__uset_workPhone((this), jm_getNonNull_1__hO((l_stringUtil), jm_get_1__hS((l_userHashMap), UserData__sget_WORKPHONE)))
+        jdis = User__uset_workPhone((this), jm_getNonNull_1__hO__xString((l_stringUtil), jm_get_1__hS((l_userHashMap), UserData__sget_WORKPHONE)))
         IF (jexc <> 0) THEN
-            User__m_getFormData_1__pO = 0
+            User__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-        jdis = User__uset_otherContact((this), jm_getNonNull_1__hO((l_stringUtil), jm_get_1__hS((l_userHashMap), UserData__sget_OTHERCONTACT)))
+        jdis = User__uset_otherContact((this), jm_getNonNull_1__hO__xString((l_stringUtil), jm_get_1__hS((l_userHashMap), UserData__sget_OTHERCONTACT)))
         IF (jexc <> 0) THEN
-            User__m_getFormData_1__pO = 0
+            User__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-        jdis = User__uset_electronicDevice((this), jm_getNonNull_1__hO((l_stringUtil), jm_get_1__hS((l_userHashMap), UserData__sget_ELECTRONICDEVICE)))
+        jdis = User__uset_electronicDevice((this), jm_getNonNull_1__hO__xString((l_stringUtil), jm_get_1__hS((l_userHashMap), UserData__sget_ELECTRONICDEVICE)))
         IF (jexc <> 0) THEN
-            User__m_getFormData_1__pO = 0
+            User__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-        jdis = User__uset_fax((this), jm_getNonNull_1__hO((l_stringUtil), jm_get_1__hS((l_userHashMap), UserData__sget_FAX)))
+        jdis = User__uset_fax((this), jm_getNonNull_1__hO__xString((l_stringUtil), jm_get_1__hS((l_userHashMap), UserData__sget_FAX)))
         IF (jexc <> 0) THEN
-            User__m_getFormData_1__pO = 0
+            User__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-        jdis = User__uset_role((this), UserRoleB__s_getRole_1__hO(jm_get_1__hS((l_userHashMap), jm_toString_0(UserRoleData__sget_NAME))))
+        jdis = User__uset_role((this), UserRoleB__s_getRole_1__hO__xString(jm_get_1__hS((l_userHashMap), jm_toString_0(UserRoleData__sget_NAME))))
         IF (jexc <> 0) THEN
-            User__m_getFormData_1__pO = 0
+            User__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-        jdis = User__uset_permissions((this), jm_getNonNull_1__hO((l_stringUtil), jm_get_1__hS((l_userHashMap), UserData__sget_PERMISSIONS)))
+        jdis = User__uset_permissions((this), jm_getNonNull_1__hO__xString((l_stringUtil), jm_get_1__hS((l_userHashMap), UserData__sget_PERMISSIONS)))
         IF (jexc <> 0) THEN
-            User__m_getFormData_1__pO = 0
+            User__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         IF ((jnot(jm_isEmpty_1__hS((l_stringValidationUtil), User__uget_permissions((this)))) <> 0) _ANDALSO (jm_compareTo_1__hS(User__uget_permissions((this)), jgetf_NAME(StoreFrontData__s_getInstance_0)) = 0)) THEN
-            jdis = User__uset_permissions((this), jm_getNonNull_1__hO((l_stringUtil), jm_get_1__hS((l_userHashMap), jgetf_NAME(StoreFrontData__s_getInstance_0))))
+            jdis = User__uset_permissions((this), jm_getNonNull_1__hO__xString((l_stringUtil), jm_get_1__hS((l_userHashMap), jgetf_NAME(StoreFrontData__s_getInstance_0))))
         IF (jexc <> 0) THEN
-            User__m_getFormData_1__pO = 0
+            User__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         ELSEIF (User__uget_permissions((this)) = 0) THEN
             jdis = User__uset_permissions((this), jr_str("No Permissions"))
         END IF
-        jdis = User__uset_enable((this), jm_getNonNull_1__hO((l_stringUtil), jm_get_1__hS((l_userHashMap), jgetf_ENABLE(EntryData__s_getInstance_0))))
+        jdis = User__uset_enable((this), jm_getNonNull_1__hO__xString((l_stringUtil), jm_get_1__hS((l_userHashMap), jgetf_ENABLE(EntryData__s_getInstance_0))))
         IF (jexc <> 0) THEN
-            User__m_getFormData_1__pO = 0
+            User__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-    User__m_getFormData_1__pO = 0
+    User__m_getFormData_1__pO__xHashMap = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION User__m_isValid_0&& (this AS _INTEGER64)
@@ -523,11 +523,11 @@ FUNCTION User__m_setFax_1__pS&& (this AS _INTEGER64, p_value AS _INTEGER64)
     User__m_setFax_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION User__m_setRole_1__pO&& (this AS _INTEGER64, p_role AS _INTEGER64)
+FUNCTION User__m_setRole_1__pO__xUserRole&& (this AS _INTEGER64, p_role AS _INTEGER64)
     DIM l_role AS _INTEGER64
     l_role = p_role
         jdis = User__uset_role((this), (l_role))
-    User__m_setRole_1__pO = 0
+    User__m_setRole_1__pO__xUserRole = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION User__m_setPermissions_1__pS&& (this AS _INTEGER64, p_value AS _INTEGER64)
@@ -1006,31 +1006,31 @@ FUNCTION User__m_toPasswordHashMap_0&& (this AS _INTEGER64)
     User__m_toPasswordHashMap_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION User__m_validateSession_1__pO&& (this AS _INTEGER64, p_weblisketSession AS _INTEGER64)
+FUNCTION User__m_validateSession_1__pO__xWeblisketSessionInterface&& (this AS _INTEGER64, p_weblisketSession AS _INTEGER64)
     DIM l_weblisketSession AS _INTEGER64
     l_weblisketSession = p_weblisketSession
         jdis = jm_setAuthenticated_0((l_weblisketSession))
         IF (jexc <> 0) THEN
-            User__m_validateSession_1__pO = 0
+            User__m_validateSession_1__pO__xWeblisketSessionInterface = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setRole_1__hO((l_weblisketSession), jm_getRole_0((this)))
         IF (jexc <> 0) THEN
-            User__m_validateSession_1__pO = 0
+            User__m_validateSession_1__pO__xWeblisketSessionInterface = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setUserName_1__hO((l_weblisketSession), jm_getUserName_0((this)))
         IF (jexc <> 0) THEN
-            User__m_validateSession_1__pO = 0
+            User__m_validateSession_1__pO__xWeblisketSessionInterface = 0
             EXIT FUNCTION
         END IF
-    User__m_validateSession_1__pO = 0
+    User__m_validateSession_1__pO__xWeblisketSessionInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION User__m_updateSession_1__pO&& (this AS _INTEGER64, p_weblisketSession AS _INTEGER64)
+FUNCTION User__m_updateSession_1__pO__xWeblisketSessionInterface&& (this AS _INTEGER64, p_weblisketSession AS _INTEGER64)
     DIM l_weblisketSession AS _INTEGER64
     l_weblisketSession = p_weblisketSession
-    User__m_updateSession_1__pO = 0
+    User__m_updateSession_1__pO__xWeblisketSessionInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION User__m_isSessionValid_0&& (this AS _INTEGER64)
@@ -1051,12 +1051,12 @@ FUNCTION User__m_toValidationInfoDoc_0&& (this AS _INTEGER64)
     User__m_toValidationInfoDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION User__m_toValidationInfoNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION User__m_toValidationInfoNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-        User__m_toValidationInfoNode_1__pO = 0
+        User__m_toValidationInfoNode_1__pO__xDocument = 0
         EXIT FUNCTION
-    User__m_toValidationInfoNode_1__pO = 0
+    User__m_toValidationInfoNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION User__m_getUserConfigurationInterface_0&& (this AS _INTEGER64)
@@ -1065,11 +1065,11 @@ FUNCTION User__m_getUserConfigurationInterface_0&& (this AS _INTEGER64)
     User__m_getUserConfigurationInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION User__m_setUserConfigurationInterface_1__pO&& (this AS _INTEGER64, p_userConfigurationInterface AS _INTEGER64)
+FUNCTION User__m_setUserConfigurationInterface_1__pO__xUserConfigurationInterface&& (this AS _INTEGER64, p_userConfigurationInterface AS _INTEGER64)
     DIM l_userConfigurationInterface AS _INTEGER64
     l_userConfigurationInterface = p_userConfigurationInterface
         jdis = User__uset_userConfigurationInterface((this), (l_userConfigurationInterface))
-    User__m_setUserConfigurationInterface_1__pO = 0
+    User__m_setUserConfigurationInterface_1__pO__xUserConfigurationInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

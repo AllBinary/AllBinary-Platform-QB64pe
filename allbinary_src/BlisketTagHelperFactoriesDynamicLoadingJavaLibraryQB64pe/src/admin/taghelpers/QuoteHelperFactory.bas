@@ -78,14 +78,14 @@ FUNCTION QuoteHelperFactory__new_0&&
     QuoteHelperFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION QuoteHelperFactory__m_getInstance_2__pOO&& (this AS _INTEGER64, p_hashMap AS _INTEGER64, p_pageContext AS _INTEGER64)
+FUNCTION QuoteHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext&& (this AS _INTEGER64, p_hashMap AS _INTEGER64, p_pageContext AS _INTEGER64)
     DIM l_hashMap AS _INTEGER64
     DIM l_pageContext AS _INTEGER64
     l_hashMap = p_hashMap
     l_pageContext = p_pageContext
-        QuoteHelperFactory__m_getInstance_2__pOO = HelperFactory__s_getInstance_4__hSSOO(QuoteHelperFactory__uget_FACTORYNAME((this)), QuoteHelperFactory__uget_CLASSNAME((this)), (l_hashMap), (l_pageContext))
+        QuoteHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_PageContext(QuoteHelperFactory__uget_FACTORYNAME((this)), QuoteHelperFactory__uget_CLASSNAME((this)), (l_hashMap), (l_pageContext))
         EXIT FUNCTION
-    QuoteHelperFactory__m_getInstance_2__pOO = 0
+    QuoteHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = 0
     EXIT FUNCTION
 END FUNCTION
 

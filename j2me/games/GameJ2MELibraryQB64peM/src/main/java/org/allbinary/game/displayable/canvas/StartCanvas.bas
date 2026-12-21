@@ -246,7 +246,7 @@ FUNCTION StartCanvas__init_7&& (this AS _INTEGER64, p_abeClientInformation AS _I
         END IF
         jdis = StartCanvas__uset_overlayPaintable((this), (l_overlayPaintable))
         jdis = StartCanvas__uset_highScoresFactoryInterface((this), (l_highScoresFactoryInterface))
-        jdis = jm_setDefaultPaintableInterface_1__hO((this), (l_paintable))
+        jdis = jm_setDefaultPaintableInterface_1__hO__xPaintable((this), (l_paintable))
         IF (jexc <> 0) THEN
             StartCanvas__init_7 = 0
             EXIT FUNCTION
@@ -290,18 +290,18 @@ FUNCTION StartCanvas__new_7&& (p_abeClientInformation AS _INTEGER64, p_commandLi
     StartCanvas__new_7 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StartCanvas__m_onEvent_1__pO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
+FUNCTION StartCanvas__m_onEvent_1__pO__xAllBinaryEventObject&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     l_eventObject = p_eventObject
         jdis = ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0), (this))
         IF (jexc <> 0) THEN
-            StartCanvas__m_onEvent_1__pO = 0
+            StartCanvas__m_onEvent_1__pO__xAllBinaryEventObject = 0
             EXIT FUNCTION
         END IF
-    StartCanvas__m_onEvent_1__pO = 0
+    StartCanvas__m_onEvent_1__pO__xAllBinaryEventObject = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StartCanvas__m_onDisplayChangeEvent_1__pO&& (this AS _INTEGER64, p_displayChangeEvent AS _INTEGER64)
+FUNCTION StartCanvas__m_onDisplayChangeEvent_1__pO__xDisplayChangeEvent&& (this AS _INTEGER64, p_displayChangeEvent AS _INTEGER64)
     DIM l_displayChangeEvent AS _INTEGER64
     DIM l_scrollSelectionForm AS _INTEGER64
     DIM l_formType AS _INTEGER64
@@ -322,7 +322,7 @@ FUNCTION StartCanvas__m_onDisplayChangeEvent_1__pO&& (this AS _INTEGER64, p_disp
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_init_2__hOO((l_scrollSelectionForm), (l_rectangle), (l_formType))
+                jdis = jm_init_2__hOO__xRectangle_FormType((l_scrollSelectionForm), (l_rectangle), (l_formType))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -338,15 +338,15 @@ FUNCTION StartCanvas__m_onDisplayChangeEvent_1__pO&& (this AS _INTEGER64, p_disp
             jexc = 0
             jdis = jm_put_4__hSOSU(StartCanvas__uget_logUtil((this)), jgetf_EXCEPTION(StartCanvas__uget_commonStrings((this))), (this), jgetf_ON_DISPLAY_CHANGE_EVENT(StartCanvas__uget_canvasStrings((this))), (l_e))
             IF (jexc <> 0) THEN
-                StartCanvas__m_onDisplayChangeEvent_1__pO = 0
+                StartCanvas__m_onDisplayChangeEvent_1__pO__xDisplayChangeEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            StartCanvas__m_onDisplayChangeEvent_1__pO = 0
+            StartCanvas__m_onDisplayChangeEvent_1__pO__xDisplayChangeEvent = 0
             EXIT FUNCTION
         END IF
-    StartCanvas__m_onDisplayChangeEvent_1__pO = 0
+    StartCanvas__m_onDisplayChangeEvent_1__pO__xDisplayChangeEvent = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION StartCanvas__m_getCustomCommands_0&& (this AS _INTEGER64)
@@ -392,7 +392,7 @@ FUNCTION StartCanvas__m_getCustomCommands_0&& (this AS _INTEGER64)
                     StartCanvas__m_getCustomCommands_0 = 0
                     EXIT FUNCTION
                 END IF
-                IF ((jm_size_0((l_list)) > 0) _ANDALSO (jnot(jm_isPurchased_1__hO((l_inApplicationPurchaseFactory), jm_get_1__hI((l_list), 0))) <> 0)) THEN
+                IF ((jm_size_0((l_list)) > 0) _ANDALSO (jnot(jm_isPurchased_1__hO__xLockableFeature((l_inApplicationPurchaseFactory), jm_get_1__hI((l_list), 0))) <> 0)) THEN
                     jdis = jm_add_1__hU((l_commandList), jgetf_BUY_COMMAND((l_gameCommandsFactory)))
                     IF (jexc <> 0) THEN
                         StartCanvas__m_getCustomCommands_0 = 0
@@ -455,55 +455,55 @@ FUNCTION StartCanvas__m_getCustomCommands_0&& (this AS _INTEGER64)
     StartCanvas__m_getCustomCommands_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StartCanvas__m_initCommands_1__pO&& (this AS _INTEGER64, p_cmdListener AS _INTEGER64)
+FUNCTION StartCanvas__m_initCommands_1__pO__xCommandListener&& (this AS _INTEGER64, p_cmdListener AS _INTEGER64)
     DIM l_cmdListener AS _INTEGER64
     DIM l_commandArray AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N100342 AS _INTEGER64
+    DIM jfirst_N100746 AS _INTEGER64
     l_cmdListener = p_cmdListener
         jdis = jm_removeAllCommands_0((this))
         IF (jexc <> 0) THEN
-            StartCanvas__m_initCommands_1__pO = 0
+            StartCanvas__m_initCommands_1__pO__xCommandListener = 0
             EXIT FUNCTION
         END IF
         l_commandArray = jm_getCustomCommands_0((this))
         IF (jexc <> 0) THEN
-            StartCanvas__m_initCommands_1__pO = 0
+            StartCanvas__m_initCommands_1__pO__xCommandListener = 0
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_commandArray))
         
             l_index = 0
-            jfirst_N100342 = -1
+            jfirst_N100746 = -1
             DO
-                IF (NOT jfirst_N100342) THEN
+                IF (NOT jfirst_N100746) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N100342 = 0
+                jfirst_N100746 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
-            jdis = jm_addCommand_1__hO((this), jr_aget((l_commandArray), (l_index)))
+            jdis = jm_addCommand_1__hO__xCommand((this), jr_aget((l_commandArray), (l_index)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            StartCanvas__m_initCommands_1__pO = 0
+            StartCanvas__m_initCommands_1__pO__xCommandListener = 0
             EXIT FUNCTION
         END IF
         jdis = CustomGameMenuUtil__s_add_1__hO((this))
         IF (jexc <> 0) THEN
-            StartCanvas__m_initCommands_1__pO = 0
+            StartCanvas__m_initCommands_1__pO__xCommandListener = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setCommandListener_1__hO((this), (l_cmdListener))
+        jdis = jm_setCommandListener_1__hO__xCommandListener((this), (l_cmdListener))
         IF (jexc <> 0) THEN
-            StartCanvas__m_initCommands_1__pO = 0
+            StartCanvas__m_initCommands_1__pO__xCommandListener = 0
             EXIT FUNCTION
         END IF
-    StartCanvas__m_initCommands_1__pO = 0
+    StartCanvas__m_initCommands_1__pO__xCommandListener = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION StartCanvas__m_initPostPaint_0&& (this AS _INTEGER64)
@@ -519,15 +519,15 @@ FUNCTION StartCanvas__m_mediaInit_0&& (this AS _INTEGER64)
     StartCanvas__m_mediaInit_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StartCanvas__m_itemStateChanged_1__pO&& (this AS _INTEGER64, p_item AS _INTEGER64)
+FUNCTION StartCanvas__m_itemStateChanged_1__pO__xLcduiItem&& (this AS _INTEGER64, p_item AS _INTEGER64)
     DIM l_item AS _INTEGER64
     l_item = p_item
         jdis = ForcedLogUtil__s_log_2__hSO(jgetf_NOT_IMPLEMENTED(StartCanvas__uget_commonStrings((this))), (this))
         IF (jexc <> 0) THEN
-            StartCanvas__m_itemStateChanged_1__pO = 0
+            StartCanvas__m_itemStateChanged_1__pO__xLcduiItem = 0
             EXIT FUNCTION
         END IF
-    StartCanvas__m_itemStateChanged_1__pO = 0
+    StartCanvas__m_itemStateChanged_1__pO__xLcduiItem = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION StartCanvas__m_initMenu_0&& (this AS _INTEGER64)
@@ -670,7 +670,7 @@ FUNCTION StartCanvas__m_addGameKeyEvent_2__pIZ&& (this AS _INTEGER64, p_keyCode 
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_fireEvent_1__hO(DownGameKeyEventHandler__s_getInstance_0, (l_gameKeyEvent))
+                jdis = jm_fireEvent_1__hO__xGameKeyEvent(DownGameKeyEventHandler__s_getInstance_0, (l_gameKeyEvent))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -716,7 +716,7 @@ FUNCTION StartCanvas__m_removeGameKeyEvent_2__pIZ&& (this AS _INTEGER64, p_keyCo
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_fireEvent_1__hO(UpGameKeyEventHandler__s_getInstance_0, (l_gameKeyEvent))
+                jdis = jm_fireEvent_1__hO__xGameKeyEvent(UpGameKeyEventHandler__s_getInstance_0, (l_gameKeyEvent))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -794,15 +794,15 @@ FUNCTION StartCanvas__m_isGameOver_0&& (this AS _INTEGER64)
     StartCanvas__m_isGameOver_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StartCanvas__m_setLoadStateHashtable_1__pO&& (this AS _INTEGER64, p_hashtable AS _INTEGER64)
+FUNCTION StartCanvas__m_setLoadStateHashtable_1__pO__xABHashtable&& (this AS _INTEGER64, p_hashtable AS _INTEGER64)
     DIM l_hashtable AS _INTEGER64
     l_hashtable = p_hashtable
         jdis = jm_putF_3__hSOS(StartCanvas__uget_logUtil((this)), jr_str("Trying to continue a demo lol - only continue a game canvas not the demo"), (this), jr_str("setLoadStateHashtable"))
         IF (jexc <> 0) THEN
-            StartCanvas__m_setLoadStateHashtable_1__pO = 0
+            StartCanvas__m_setLoadStateHashtable_1__pO__xABHashtable = 0
             EXIT FUNCTION
         END IF
-    StartCanvas__m_setLoadStateHashtable_1__pO = 0
+    StartCanvas__m_setLoadStateHashtable_1__pO__xABHashtable = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION StartCanvas__m_getLoadStateHashtable_0&& (this AS _INTEGER64)
@@ -833,56 +833,56 @@ FUNCTION StartCanvas__m_setHighScoreSubmitted_1__pZ&& (this AS _INTEGER64, p_isN
     StartCanvas__m_setHighScoreSubmitted_1__pZ = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StartCanvas__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION StartCanvas__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-        jdis = jm_paint_1__hO(StartCanvas__uget_paintableInterface((this)), (l_graphics))
+        jdis = jm_paint_1__hO__xGraphics(StartCanvas__uget_paintableInterface((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            StartCanvas__m_paint_1__pO = 0
+            StartCanvas__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_paintXY_3__hOII(StartCanvas__uget_paintedSpecialAnimationInterface((this)), (l_graphics), 0, 0)
+        jdis = jm_paintXY_3__hOII__xGraphics_int_int(StartCanvas__uget_paintedSpecialAnimationInterface((this)), (l_graphics), 0, 0)
         IF (jexc <> 0) THEN
-            StartCanvas__m_paint_1__pO = 0
+            StartCanvas__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_paint_1__hO(StartCanvas__uget_highScoresPaintable((this)), (l_graphics))
+        jdis = jm_paint_1__hO__xGraphics(StartCanvas__uget_highScoresPaintable((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            StartCanvas__m_paint_1__pO = 0
+            StartCanvas__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_paint_1__hO(jm_getBasicGameDemoPaintable_0((this)), (l_graphics))
+        jdis = jm_paint_1__hO__xGraphics(jm_getBasicGameDemoPaintable_0((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            StartCanvas__m_paint_1__pO = 0
+            StartCanvas__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_paint_1__hO(StartCanvas__uget_overlayPaintable((this)), (l_graphics))
+        jdis = jm_paint_1__hO__xGraphics(StartCanvas__uget_overlayPaintable((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            StartCanvas__m_paint_1__pO = 0
+            StartCanvas__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_paint_1__hO(StartCanvas__uget_progressPaintable((this)), (l_graphics))
+        jdis = jm_paint_1__hO__xGraphics(StartCanvas__uget_progressPaintable((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            StartCanvas__m_paint_1__pO = 0
+            StartCanvas__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    StartCanvas__m_paint_1__pO = 0
+    StartCanvas__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StartCanvas__m_paintThreed_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION StartCanvas__m_paintThreed_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-        jdis = jm_paintThreed_1__hO(StartCanvas__uget_paintableInterface((this)), (l_graphics))
+        jdis = jm_paintThreed_1__hO__xGraphics(StartCanvas__uget_paintableInterface((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            StartCanvas__m_paintThreed_1__pO = 0
+            StartCanvas__m_paintThreed_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_paintThreedXYZ_4__hOIII(StartCanvas__uget_paintedSpecialAnimationInterface((this)), (l_graphics), 0, 0, 0)
+        jdis = jm_paintThreedXYZ_4__hOIII__xGraphics_int_int_int(StartCanvas__uget_paintedSpecialAnimationInterface((this)), (l_graphics), 0, 0, 0)
         IF (jexc <> 0) THEN
-            StartCanvas__m_paintThreed_1__pO = 0
+            StartCanvas__m_paintThreed_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    StartCanvas__m_paintThreed_1__pO = 0
+    StartCanvas__m_paintThreed_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION StartCanvas__m_processGameOver_0&& (this AS _INTEGER64)
@@ -912,7 +912,7 @@ FUNCTION StartCanvas__m_demoStateChange_0&& (this AS _INTEGER64)
                 IF (l_highScores = NullHighScoresSingletonFactory__s_getInstance_0) THEN
                     l_newState = 0
                 ELSE
-                    jdis = jm_setHighScores_1__hO(jm_getRealHighScoresPaintable_0((this)), (l_highScores))
+                    jdis = jm_setHighScores_1__hO__xHighScores(jm_getRealHighScoresPaintable_0((this)), (l_highScores))
                     IF (jexc <> 0) THEN
                         StartCanvas__m_demoStateChange_0 = 0
                         EXIT FUNCTION
@@ -1294,10 +1294,10 @@ FUNCTION StartCanvas__m_end_0&& (this AS _INTEGER64)
     StartCanvas__m_end_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StartCanvas__m_setGameState_1__pO&& (this AS _INTEGER64, p_gameState AS _INTEGER64)
+FUNCTION StartCanvas__m_setGameState_1__pO__xGameState&& (this AS _INTEGER64, p_gameState AS _INTEGER64)
     DIM l_gameState AS _INTEGER64
     l_gameState = p_gameState
-    StartCanvas__m_setGameState_1__pO = 0
+    StartCanvas__m_setGameState_1__pO__xGameState = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION StartCanvas__m_getGameState_0&& (this AS _INTEGER64)
@@ -1336,16 +1336,16 @@ FUNCTION StartCanvas__m_getRealHighScoresPaintable_0&& (this AS _INTEGER64)
     StartCanvas__m_getRealHighScoresPaintable_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StartCanvas__m_setSpecialAnimationInterface_1__pO&& (this AS _INTEGER64, p_specialAnimationInterface AS _INTEGER64)
+FUNCTION StartCanvas__m_setSpecialAnimationInterface_1__pO__xSpecialAnimation&& (this AS _INTEGER64, p_specialAnimationInterface AS _INTEGER64)
     DIM l_specialAnimationInterface AS _INTEGER64
     l_specialAnimationInterface = p_specialAnimationInterface
         jdis = jm_setFrame_1__hI((l_specialAnimationInterface), 0)
         IF (jexc <> 0) THEN
-            StartCanvas__m_setSpecialAnimationInterface_1__pO = 0
+            StartCanvas__m_setSpecialAnimationInterface_1__pO__xSpecialAnimation = 0
             EXIT FUNCTION
         END IF
         jdis = StartCanvas__uset_specialAnimationInterface((this), (l_specialAnimationInterface))
-    StartCanvas__m_setSpecialAnimationInterface_1__pO = 0
+    StartCanvas__m_setSpecialAnimationInterface_1__pO__xSpecialAnimation = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION StartCanvas__m_getSpecialAnimationInterface_0&& (this AS _INTEGER64)
@@ -1354,11 +1354,11 @@ FUNCTION StartCanvas__m_getSpecialAnimationInterface_0&& (this AS _INTEGER64)
     StartCanvas__m_getSpecialAnimationInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StartCanvas__m_setPaintableInterface_1__pO&& (this AS _INTEGER64, p_paintableInterface AS _INTEGER64)
+FUNCTION StartCanvas__m_setPaintableInterface_1__pO__xPaintableInterface&& (this AS _INTEGER64, p_paintableInterface AS _INTEGER64)
     DIM l_paintableInterface AS _INTEGER64
     l_paintableInterface = p_paintableInterface
         jdis = StartCanvas__uset_paintableInterface((this), (l_paintableInterface))
-    StartCanvas__m_setPaintableInterface_1__pO = 0
+    StartCanvas__m_setPaintableInterface_1__pO__xPaintableInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION StartCanvas__m_getPaintableInterface_0&& (this AS _INTEGER64)
@@ -1367,11 +1367,11 @@ FUNCTION StartCanvas__m_getPaintableInterface_0&& (this AS _INTEGER64)
     StartCanvas__m_getPaintableInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StartCanvas__m_setDefaultPaintableInterface_1__pO&& (this AS _INTEGER64, p_defaultPaintableInterface AS _INTEGER64)
+FUNCTION StartCanvas__m_setDefaultPaintableInterface_1__pO__xPaintable&& (this AS _INTEGER64, p_defaultPaintableInterface AS _INTEGER64)
     DIM l_defaultPaintableInterface AS _INTEGER64
     l_defaultPaintableInterface = p_defaultPaintableInterface
         jdis = StartCanvas__uset_defaultPaintableInterface((this), (l_defaultPaintableInterface))
-    StartCanvas__m_setDefaultPaintableInterface_1__pO = 0
+    StartCanvas__m_setDefaultPaintableInterface_1__pO__xPaintable = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION StartCanvas__m_getDefaultPaintableInterface_0&& (this AS _INTEGER64)
@@ -1386,11 +1386,11 @@ FUNCTION StartCanvas__m_getHighScoresFactoryInterface_0&& (this AS _INTEGER64)
     StartCanvas__m_getHighScoresFactoryInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StartCanvas__m_setMenuInputProcessor_1__pO&& (this AS _INTEGER64, p_menuInputProcessor AS _INTEGER64)
+FUNCTION StartCanvas__m_setMenuInputProcessor_1__pO__xBasicMenuInputProcessor&& (this AS _INTEGER64, p_menuInputProcessor AS _INTEGER64)
     DIM l_menuInputProcessor AS _INTEGER64
     l_menuInputProcessor = p_menuInputProcessor
         jdis = StartCanvas__uset_menuInputProcessor((this), (l_menuInputProcessor))
-    StartCanvas__m_setMenuInputProcessor_1__pO = 0
+    StartCanvas__m_setMenuInputProcessor_1__pO__xBasicMenuInputProcessor = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION StartCanvas__m_getMenuInputProcessor_0&& (this AS _INTEGER64)
@@ -1405,11 +1405,11 @@ FUNCTION StartCanvas__m_getMenuForm_0&& (this AS _INTEGER64)
     StartCanvas__m_getMenuForm_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StartCanvas__m_setMenuForm_1__pO&& (this AS _INTEGER64, p_menuForm AS _INTEGER64)
+FUNCTION StartCanvas__m_setMenuForm_1__pO__xScrollSelectionForm&& (this AS _INTEGER64, p_menuForm AS _INTEGER64)
     DIM l_menuForm AS _INTEGER64
     l_menuForm = p_menuForm
         jdis = StartCanvas__uset_menuForm((this), (l_menuForm))
-    StartCanvas__m_setMenuForm_1__pO = 0
+    StartCanvas__m_setMenuForm_1__pO__xScrollSelectionForm = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION StartCanvas__m_isInitialized_0&& (this AS _INTEGER64)
@@ -1424,11 +1424,11 @@ FUNCTION StartCanvas__m_getOverlayPaintable_0&& (this AS _INTEGER64)
     StartCanvas__m_getOverlayPaintable_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StartCanvas__m_setBasicGameDemoPaintable_1__pO&& (this AS _INTEGER64, p_basicGameDemoPaintable AS _INTEGER64)
+FUNCTION StartCanvas__m_setBasicGameDemoPaintable_1__pO__xStatePaintable&& (this AS _INTEGER64, p_basicGameDemoPaintable AS _INTEGER64)
     DIM l_basicGameDemoPaintable AS _INTEGER64
     l_basicGameDemoPaintable = p_basicGameDemoPaintable
         jdis = StartCanvas__uset_basicGameDemoPaintable((this), (l_basicGameDemoPaintable))
-    StartCanvas__m_setBasicGameDemoPaintable_1__pO = 0
+    StartCanvas__m_setBasicGameDemoPaintable_1__pO__xStatePaintable = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION StartCanvas__m_getBasicGameDemoPaintable_0&& (this AS _INTEGER64)

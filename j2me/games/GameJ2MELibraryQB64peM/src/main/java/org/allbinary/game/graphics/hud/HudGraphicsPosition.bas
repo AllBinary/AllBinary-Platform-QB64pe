@@ -65,7 +65,7 @@ FUNCTION HudGraphicsPosition__init_2&& (this AS _INTEGER64, p_point AS _INTEGER6
             HudGraphicsPosition__init_2 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setPoint_1__hO((this), (l_point))
+        jdis = jm_setPoint_1__hO__xGPoint((this), (l_point))
         IF (jexc <> 0) THEN
             HudGraphicsPosition__init_2 = 0
             EXIT FUNCTION
@@ -104,11 +104,11 @@ FUNCTION HudGraphicsPosition__m_getPoint_0&& (this AS _INTEGER64)
     HudGraphicsPosition__m_getPoint_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HudGraphicsPosition__m_setPoint_1__pO&& (this AS _INTEGER64, p_point AS _INTEGER64)
+FUNCTION HudGraphicsPosition__m_setPoint_1__pO__xGPoint&& (this AS _INTEGER64, p_point AS _INTEGER64)
     DIM l_point AS _INTEGER64
     l_point = p_point
         jdis = HudGraphicsPosition__uset_point((this), (l_point))
-    HudGraphicsPosition__m_setPoint_1__pO = 0
+    HudGraphicsPosition__m_setPoint_1__pO__xGPoint = 0
     EXIT FUNCTION
 END FUNCTION
 

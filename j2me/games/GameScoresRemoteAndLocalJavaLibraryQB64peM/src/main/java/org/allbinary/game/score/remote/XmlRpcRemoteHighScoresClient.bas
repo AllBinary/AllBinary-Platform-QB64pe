@@ -70,7 +70,7 @@ FUNCTION XmlRpcRemoteHighScoresClient__new_3&& (p_clientInfo AS _INTEGER64, p_pa
     XmlRpcRemoteHighScoresClient__new_3 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION XmlRpcRemoteHighScoresClient__m_get_2__pOO&& (this AS _INTEGER64, p_anyType AS _INTEGER64, p_cryptInterface AS _INTEGER64)
+FUNCTION XmlRpcRemoteHighScoresClient__m_get_2__pOO__xAny_CryptInterface&& (this AS _INTEGER64, p_anyType AS _INTEGER64, p_cryptInterface AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     DIM l_cryptInterface AS _INTEGER64
     DIM l_param AS _INTEGER64
@@ -128,7 +128,7 @@ FUNCTION XmlRpcRemoteHighScoresClient__m_get_2__pOO&& (this AS _INTEGER64, p_any
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_setClient_1__hO((this), (l_xmlRpcClient))
+            jdis = jm_setClient_1__hO__xXmlRpcClient((this), (l_xmlRpcClient))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -141,7 +141,7 @@ FUNCTION XmlRpcRemoteHighScoresClient__m_get_2__pOO&& (this AS _INTEGER64, p_any
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_add_1__hO((l_param), (l_hashtable))
+            jdis = jm_add_1__hO__xABHashtable((l_param), (l_hashtable))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -154,7 +154,7 @@ FUNCTION XmlRpcRemoteHighScoresClient__m_get_2__pOO&& (this AS _INTEGER64, p_any
                 EXIT DO
             END IF
             jdis = XmlRpcRemoteHighScoresClient__uset_isOnline((this), 1)
-            XmlRpcRemoteHighScoresClient__m_get_2__pOO = l_result
+            XmlRpcRemoteHighScoresClient__m_get_2__pOO__xAny_CryptInterface = l_result
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -163,16 +163,16 @@ FUNCTION XmlRpcRemoteHighScoresClient__m_get_2__pOO&& (this AS _INTEGER64, p_any
             jexc = 0
             jdis = jm_put_4__hSOSU(XmlRpcRemoteHighScoresClient__uget_logUtil((this)), jr_concat(jr_strOf(XmlRpcRemoteHighScoresClient__uget_TRYING_OTHER_SERVERS((this))), jm_getStackTrace_1__hU(ExceptionUtil__s_getInstance_0, (l_e))), (this), jgetf_GET(XmlRpcRemoteHighScoresClient__uget_commonStrings((this))), (l_e))
             IF (jexc <> 0) THEN
-                XmlRpcRemoteHighScoresClient__m_get_2__pOO = 0
+                XmlRpcRemoteHighScoresClient__m_get_2__pOO__xAny_CryptInterface = 0
                 EXIT FUNCTION
             END IF
             IF (jnot(jm_startsWith_1__hU(jm_getMessage_0((l_e)), XmlRpcRemoteHighScoresClient__uget_HOST_NOT_RESOLVED((this)))) <> 0) THEN
-                XmlRpcRemoteHighScoresClient__m_get_2__pOO = jm_tryAnother_1__hO((this), (l_anyType))
+                XmlRpcRemoteHighScoresClient__m_get_2__pOO__xAny_CryptInterface = jm_tryAnother_1__hO__xAny((this), (l_anyType))
                 EXIT FUNCTION
             ELSE
                 jdis = jthrow(Exception__new_1(XmlRpcRemoteHighScoresClient__uget_HOST_NOT_RESOLVED_MSG((this))))
                 IF (jexc <> 0) THEN
-                    XmlRpcRemoteHighScoresClient__m_get_2__pOO = 0
+                    XmlRpcRemoteHighScoresClient__m_get_2__pOO__xAny_CryptInterface = 0
                     EXIT FUNCTION
                 END IF
             END IF
@@ -181,27 +181,27 @@ FUNCTION XmlRpcRemoteHighScoresClient__m_get_2__pOO&& (this AS _INTEGER64, p_any
             jexc = 0
             jdis = jm_put_4__hUOSU(XmlRpcRemoteHighScoresClient__uget_logUtil((this)), XmlRpcRemoteHighScoresClient__uget_SERVER_REPORTED_ERROR((this)), (this), jgetf_GET(XmlRpcRemoteHighScoresClient__uget_commonStrings((this))), (l_e))
             IF (jexc <> 0) THEN
-                XmlRpcRemoteHighScoresClient__m_get_2__pOO = 0
+                XmlRpcRemoteHighScoresClient__m_get_2__pOO__xAny_CryptInterface = 0
                 EXIT FUNCTION
             END IF
-            XmlRpcRemoteHighScoresClient__m_get_2__pOO = jm_tryAnother_1__hO((this), (l_anyType))
+            XmlRpcRemoteHighScoresClient__m_get_2__pOO__xAny_CryptInterface = jm_tryAnother_1__hO__xAny((this), (l_anyType))
             EXIT FUNCTION
         ELSEIF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
             jdis = jm_put_4__hUOSU(XmlRpcRemoteHighScoresClient__uget_logUtil((this)), XmlRpcRemoteHighScoresClient__uget_UNKNOWN_ERROR((this)), (this), jgetf_GET(XmlRpcRemoteHighScoresClient__uget_commonStrings((this))), (l_e))
             IF (jexc <> 0) THEN
-                XmlRpcRemoteHighScoresClient__m_get_2__pOO = 0
+                XmlRpcRemoteHighScoresClient__m_get_2__pOO__xAny_CryptInterface = 0
                 EXIT FUNCTION
             END IF
-            XmlRpcRemoteHighScoresClient__m_get_2__pOO = jm_tryAnother_1__hO((this), (l_anyType))
+            XmlRpcRemoteHighScoresClient__m_get_2__pOO__xAny_CryptInterface = jm_tryAnother_1__hO__xAny((this), (l_anyType))
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            XmlRpcRemoteHighScoresClient__m_get_2__pOO = 0
+            XmlRpcRemoteHighScoresClient__m_get_2__pOO__xAny_CryptInterface = 0
             EXIT FUNCTION
         END IF
-    XmlRpcRemoteHighScoresClient__m_get_2__pOO = 0
+    XmlRpcRemoteHighScoresClient__m_get_2__pOO__xAny_CryptInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

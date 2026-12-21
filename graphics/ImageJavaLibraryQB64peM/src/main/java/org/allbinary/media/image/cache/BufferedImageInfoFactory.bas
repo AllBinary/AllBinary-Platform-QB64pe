@@ -112,7 +112,7 @@ FUNCTION BufferedImageInfoFactory__s_getInstance_3__pIII&& (p_width AS _INTEGER6
                 BufferedImageInfoFactory__s_getInstance_3__pIII = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_put_2__hSO(BufferedImageInfoFactory__sget_hashMap, (l_key), (l_bufferedImageInfo))
+            jdis = jm_put_2__hSO__xString_BufferedImageInfo(BufferedImageInfoFactory__sget_hashMap, (l_key), (l_bufferedImageInfo))
             IF (jexc <> 0) THEN
                 BufferedImageInfoFactory__s_getInstance_3__pIII = 0
                 EXIT FUNCTION

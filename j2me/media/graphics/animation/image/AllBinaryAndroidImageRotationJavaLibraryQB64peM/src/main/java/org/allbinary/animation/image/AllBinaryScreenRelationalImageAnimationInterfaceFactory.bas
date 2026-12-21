@@ -57,7 +57,7 @@ FUNCTION AllBinaryScreenRelationalImageAnimationInterfaceFactory__init_2&& (this
                 EXIT FUNCTION
             END IF
         END IF
-        l_scale = jm_getScaleImage_1__hO(ScreenRelationalUtil__s_getInstance_0, (l_image))
+        l_scale = jm_getScaleImage_1__hO__xImage(ScreenRelationalUtil__s_getInstance_0, (l_image))
         IF (jexc <> 0) THEN
             AllBinaryScreenRelationalImageAnimationInterfaceFactory__init_2 = 0
             EXIT FUNCTION

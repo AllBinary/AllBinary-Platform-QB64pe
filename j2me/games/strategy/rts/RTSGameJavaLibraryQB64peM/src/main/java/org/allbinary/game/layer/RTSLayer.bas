@@ -305,69 +305,69 @@ FUNCTION RTSLayer__new_16&& (p_remoteInfo AS _INTEGER64, p_groupInterface AS _IN
     RTSLayer__new_16 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSLayer__m_setAllBinaryGameLayerManager_1__pO&& (this AS _INTEGER64, p_allBinaryGameLayerManager AS _INTEGER64)
+FUNCTION RTSLayer__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager&& (this AS _INTEGER64, p_allBinaryGameLayerManager AS _INTEGER64)
     DIM l_allBinaryGameLayerManager AS _INTEGER64
     DIM l_geographicMapCompositeInterface AS _INTEGER64
     DIM l_geographicMapInterface AS _INTEGER64
     DIM l_tiledLayer AS _INTEGER64
     DIM l_viewPosition2 AS _INTEGER64
     l_allBinaryGameLayerManager = p_allBinaryGameLayerManager
-        jdis = MultiPlayerGameLayer__m_setAllBinaryGameLayerManager_1__hO((this), (l_allBinaryGameLayerManager))
+        jdis = MultiPlayerGameLayer__m_setAllBinaryGameLayerManager_1__hO__xAllBinaryGameLayerManager((this), (l_allBinaryGameLayerManager))
         IF (jexc <> 0) THEN
-            RTSLayer__m_setAllBinaryGameLayerManager_1__pO = 0
+            RTSLayer__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager = 0
             EXIT FUNCTION
         END IF
         l_geographicMapCompositeInterface = RTSLayer__uget_allBinaryGameLayerManagerP((this))
         l_geographicMapInterface = jr_aget(jm_getGeographicMapInterface_0((l_geographicMapCompositeInterface)), 0)
         IF (jexc <> 0) THEN
-            RTSLayer__m_setAllBinaryGameLayerManager_1__pO = 0
+            RTSLayer__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager = 0
             EXIT FUNCTION
         END IF
         l_tiledLayer = jm_getAllBinaryTiledLayer_0((l_geographicMapInterface))
         IF (jexc <> 0) THEN
-            RTSLayer__m_setAllBinaryGameLayerManager_1__pO = 0
+            RTSLayer__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager = 0
             EXIT FUNCTION
         END IF
         l_viewPosition2 = jm_getViewPosition_0((this))
         IF (jexc <> 0) THEN
-            RTSLayer__m_setAllBinaryGameLayerManager_1__pO = 0
+            RTSLayer__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setTiledLayer_1__hO((l_viewPosition2), (l_tiledLayer))
+        jdis = jm_setTiledLayer_1__hO__xAllBinaryTiledLayer((l_viewPosition2), (l_tiledLayer))
         IF (jexc <> 0) THEN
-            RTSLayer__m_setAllBinaryGameLayerManager_1__pO = 0
+            RTSLayer__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_updateWaypointBehavior_1__hO((this), (l_geographicMapInterface))
+        jdis = jm_updateWaypointBehavior_1__hO__xBasicGeographicMap((this), (l_geographicMapInterface))
         IF (jexc <> 0) THEN
-            RTSLayer__m_setAllBinaryGameLayerManager_1__pO = 0
+            RTSLayer__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager = 0
             EXIT FUNCTION
         END IF
-    RTSLayer__m_setAllBinaryGameLayerManager_1__pO = 0
+    RTSLayer__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSLayer__m_updateWaypointBehavior_1__pO&& (this AS _INTEGER64, p_geographicMapInterface AS _INTEGER64)
+FUNCTION RTSLayer__m_updateWaypointBehavior_1__pO__xBasicGeographicMap&& (this AS _INTEGER64, p_geographicMapInterface AS _INTEGER64)
     DIM l_geographicMapInterface AS _INTEGER64
     l_geographicMapInterface = p_geographicMapInterface
-        jdis = jm_update_1__hO(RTSLayer__uget_geographicMapCellPositionAreaBase((this)), (l_geographicMapInterface))
+        jdis = jm_update_1__hO__xBasicGeographicMap(RTSLayer__uget_geographicMapCellPositionAreaBase((this)), (l_geographicMapInterface))
         IF (jexc <> 0) THEN
-            RTSLayer__m_updateWaypointBehavior_1__pO = 0
+            RTSLayer__m_updateWaypointBehavior_1__pO__xBasicGeographicMap = 0
             EXIT FUNCTION
         END IF
-    RTSLayer__m_updateWaypointBehavior_1__pO = 0
+    RTSLayer__m_updateWaypointBehavior_1__pO__xBasicGeographicMap = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSLayer__m_construct_1__pO&& (this AS _INTEGER64, p_rtsPlayerLayerInterface AS _INTEGER64)
+FUNCTION RTSLayer__m_construct_1__pO__xRTSPlayerLayerInterface&& (this AS _INTEGER64, p_rtsPlayerLayerInterface AS _INTEGER64)
     DIM l_rtsPlayerLayerInterface AS _INTEGER64
     l_rtsPlayerLayerInterface = p_rtsPlayerLayerInterface
-        jdis = jm_addListener_1__hO(ViewPositionEventHandler__s_getInstance_0, (this))
+        jdis = jm_addListener_1__hO__xAllBinaryLayer(ViewPositionEventHandler__s_getInstance_0, (this))
         IF (jexc <> 0) THEN
-            RTSLayer__m_construct_1__pO = 0
+            RTSLayer__m_construct_1__pO__xRTSPlayerLayerInterface = 0
             EXIT FUNCTION
         END IF
         jdis = RTSLayer__uset_animationInterface((this), RTSLayer__uget_buildAnimationInterface((this)))
         jdis = RTSLayer__uset_hackVerticleBuild((this), 0)
-    RTSLayer__m_construct_1__pO = 0
+    RTSLayer__m_construct_1__pO__xRTSPlayerLayerInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RTSLayer__m_select_0&& (this AS _INTEGER64)
@@ -432,20 +432,20 @@ FUNCTION RTSLayer__m_initInputProcessors_0&& (this AS _INTEGER64)
     RTSLayer__m_initInputProcessors_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSLayer__m_processBuiltTick_1__pO&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
+FUNCTION RTSLayer__m_processBuiltTick_1__pO__xAllBinaryLayerManager&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
     DIM l_allBinaryLayerManager AS _INTEGER64
     l_allBinaryLayerManager = p_allBinaryLayerManager
         jdis = RTSLayer__uset_animationInterface((this), RTSLayer__uget_indexedButShouldBeRotationAnimationInterface((this)))
-    RTSLayer__m_processBuiltTick_1__pO = 0
+    RTSLayer__m_processBuiltTick_1__pO__xAllBinaryLayerManager = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSLayer__m_processTick_1__pO&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
+FUNCTION RTSLayer__m_processTick_1__pO__xAllBinaryLayerManager&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
     DIM l_allBinaryLayerManager AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_allBinaryLayerManager = p_allBinaryLayerManager
         DO
             IF (jm_isCompleted_0((this)) <> 0) THEN
-                jdis = jm_processBuiltTick_1__hO((this), (l_allBinaryLayerManager))
+                jdis = jm_processBuiltTick_1__hO__xAllBinaryLayerManager((this), (l_allBinaryLayerManager))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -462,71 +462,71 @@ FUNCTION RTSLayer__m_processTick_1__pO&& (this AS _INTEGER64, p_allBinaryLayerMa
             jexc = 0
             jdis = jm_put_4__hSOSU(RTSLayer__uget_logUtil((this)), jgetf_EXCEPTION(RTSLayer__uget_commonStrings((this))), (this), jr_str("processTick"), (l_e))
             IF (jexc <> 0) THEN
-                RTSLayer__m_processTick_1__pO = 0
+                RTSLayer__m_processTick_1__pO__xAllBinaryLayerManager = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            RTSLayer__m_processTick_1__pO = 0
+            RTSLayer__m_processTick_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
-    RTSLayer__m_processTick_1__pO = 0
+    RTSLayer__m_processTick_1__pO__xAllBinaryLayerManager = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSLayer__m_processInput_1__pO&& (this AS _INTEGER64, p_layerManager AS _INTEGER64)
+FUNCTION RTSLayer__m_processInput_1__pO__xAllBinaryLayerManager&& (this AS _INTEGER64, p_layerManager AS _INTEGER64)
     DIM l_layerManager AS _INTEGER64
     l_layerManager = p_layerManager
-    RTSLayer__m_processInput_1__pO = 0
+    RTSLayer__m_processInput_1__pO__xAllBinaryLayerManager = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RTSLayer__m_reload_0&& (this AS _INTEGER64)
     RTSLayer__m_reload_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSLayer__m_onMovement_1__pO&& (this AS _INTEGER64, p_trackingEvent AS _INTEGER64)
+FUNCTION RTSLayer__m_onMovement_1__pO__xTrackingEvent&& (this AS _INTEGER64, p_trackingEvent AS _INTEGER64)
     DIM l_trackingEvent AS _INTEGER64
     l_trackingEvent = p_trackingEvent
-    RTSLayer__m_onMovement_1__pO = 0
+    RTSLayer__m_onMovement_1__pO__xTrackingEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSLayer__m_onMovementFound_1__pO&& (this AS _INTEGER64, p_trackingEvent AS _INTEGER64)
+FUNCTION RTSLayer__m_onMovementFound_1__pO__xTrackingEvent&& (this AS _INTEGER64, p_trackingEvent AS _INTEGER64)
     DIM l_trackingEvent AS _INTEGER64
     l_trackingEvent = p_trackingEvent
-    RTSLayer__m_onMovementFound_1__pO = 0
+    RTSLayer__m_onMovementFound_1__pO__xTrackingEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSLayer__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION RTSLayer__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_viewPosition AS _INTEGER64
     DIM l_viewX AS _INTEGER64
     DIM l_viewY AS _INTEGER64
     l_graphics = p_graphics
-        jdis = MultiPlayerGameLayer__m_paintFirst_1__hO((this), (l_graphics))
+        jdis = MultiPlayerGameLayer__m_paintFirst_1__hO__xGraphics((this), (l_graphics))
         IF (jexc <> 0) THEN
-            RTSLayer__m_paint_1__pO = 0
+            RTSLayer__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_viewPosition = jm_getViewPosition_0((this))
         IF (jexc <> 0) THEN
-            RTSLayer__m_paint_1__pO = 0
+            RTSLayer__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_viewX = jm_getX_0((l_viewPosition))
         IF (jexc <> 0) THEN
-            RTSLayer__m_paint_1__pO = 0
+            RTSLayer__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_viewY = jm_getY_0((l_viewPosition))
         IF (jexc <> 0) THEN
-            RTSLayer__m_paint_1__pO = 0
+            RTSLayer__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_paintXY_3__hOII(jm_getAnimationInterface_0((this)), (l_graphics), (l_viewX), (l_viewY))
+        jdis = jm_paintXY_3__hOII__xGraphics_int_int(jm_getAnimationInterface_0((this)), (l_graphics), (l_viewX), (l_viewY))
         IF (jexc <> 0) THEN
-            RTSLayer__m_paint_1__pO = 0
+            RTSLayer__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    RTSLayer__m_paint_1__pO = 0
+    RTSLayer__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RTSLayer__m_damage_2__pII&& (this AS _INTEGER64, p_damage AS _INTEGER64, p_damageType AS _INTEGER64)
@@ -662,34 +662,34 @@ FUNCTION RTSLayer__m_getAnimationInterface_0&& (this AS _INTEGER64)
     RTSLayer__m_getAnimationInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSLayer__m_setAnimationInterface_1__pO&& (this AS _INTEGER64, p_animationInterface AS _INTEGER64)
+FUNCTION RTSLayer__m_setAnimationInterface_1__pO__xAnimation&& (this AS _INTEGER64, p_animationInterface AS _INTEGER64)
     DIM l_animationInterface AS _INTEGER64
     l_animationInterface = p_animationInterface
         jdis = RTSLayer__uset_animationInterface((this), (l_animationInterface))
-    RTSLayer__m_setAnimationInterface_1__pO = 0
+    RTSLayer__m_setAnimationInterface_1__pO__xAnimation = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSLayer__m_setTarget_1__pO&& (this AS _INTEGER64, p_targetGameLayer AS _INTEGER64)
+FUNCTION RTSLayer__m_setTarget_1__pO__xPathFindingLayerInterface&& (this AS _INTEGER64, p_targetGameLayer AS _INTEGER64)
     DIM l_targetGameLayer AS _INTEGER64
     DIM l_anotherTargetDistance AS _INTEGER64
     DIM l_waypointBehaviorBase AS _INTEGER64
     l_targetGameLayer = p_targetGameLayer
-        l_anotherTargetDistance = jm_getDistance_2__hOO(RTSLayer__uget_layerDistanceUtil((this)), (this), (l_targetGameLayer))
+        l_anotherTargetDistance = jm_getDistance_2__hOO__xAllBinaryLayer_AllBinaryLayer(RTSLayer__uget_layerDistanceUtil((this)), (this), (l_targetGameLayer))
         IF (jexc <> 0) THEN
-            RTSLayer__m_setTarget_1__pO = 0
+            RTSLayer__m_setTarget_1__pO__xPathFindingLayerInterface = 0
             EXIT FUNCTION
         END IF
         l_waypointBehaviorBase = jm_getWaypointBehavior_0((this))
         IF (jexc <> 0) THEN
-            RTSLayer__m_setTarget_1__pO = 0
+            RTSLayer__m_setTarget_1__pO__xPathFindingLayerInterface = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setTargetWithDistance_2__hOI((l_waypointBehaviorBase), (l_targetGameLayer), (l_anotherTargetDistance))
+        jdis = jm_setTargetWithDistance_2__hOI__xPathFindingLayerInterface_int((l_waypointBehaviorBase), (l_targetGameLayer), (l_anotherTargetDistance))
         IF (jexc <> 0) THEN
-            RTSLayer__m_setTarget_1__pO = 0
+            RTSLayer__m_setTarget_1__pO__xPathFindingLayerInterface = 0
             EXIT FUNCTION
         END IF
-    RTSLayer__m_setTarget_1__pO = 0
+    RTSLayer__m_setTarget_1__pO__xPathFindingLayerInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RTSLayer__m_createHudPaintable_0&& (this AS _INTEGER64)
@@ -729,11 +729,11 @@ FUNCTION RTSLayer__m_getHealthInterface_0&& (this AS _INTEGER64)
     RTSLayer__m_getHealthInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSLayer__m_setHealthInterface_1__pO&& (this AS _INTEGER64, p_healthInterface AS _INTEGER64)
+FUNCTION RTSLayer__m_setHealthInterface_1__pO__xHealth&& (this AS _INTEGER64, p_healthInterface AS _INTEGER64)
     DIM l_healthInterface AS _INTEGER64
     l_healthInterface = p_healthInterface
         jdis = RTSLayer__uset_healthInterface((this), (l_healthInterface))
-    RTSLayer__m_setHealthInterface_1__pO = 0
+    RTSLayer__m_setHealthInterface_1__pO__xHealth = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RTSLayer__m_getRTSFormInput_0&& (this AS _INTEGER64)
@@ -785,10 +785,10 @@ FUNCTION RTSLayer__m_shouldHandleStartSameAsEnd_0&& (this AS _INTEGER64)
     RTSLayer__m_shouldHandleStartSameAsEnd_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSLayer__m_handleCost_1__pO&& (this AS _INTEGER64, p_ownerLayer AS _INTEGER64)
+FUNCTION RTSLayer__m_handleCost_1__pO__xPathFindingLayerInterface&& (this AS _INTEGER64, p_ownerLayer AS _INTEGER64)
     DIM l_ownerLayer AS _INTEGER64
     l_ownerLayer = p_ownerLayer
-    RTSLayer__m_handleCost_1__pO = 0
+    RTSLayer__m_handleCost_1__pO__xPathFindingLayerInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RTSLayer__m_getWaypointBehavior_0&& (this AS _INTEGER64)
@@ -854,12 +854,12 @@ FUNCTION RTSLayer__m_isShowMoreCaptionStates_0&& (this AS _INTEGER64)
     RTSLayer__m_isShowMoreCaptionStates_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSLayer__m_init_2__pOO&& (this AS _INTEGER64, p_geographicMapCellHistory AS _INTEGER64, p_geographicMapCellPositionBasicArrayList AS _INTEGER64)
+FUNCTION RTSLayer__m_init_2__pOO__xGeographicMapCellHistory_BasicArrayList&& (this AS _INTEGER64, p_geographicMapCellHistory AS _INTEGER64, p_geographicMapCellPositionBasicArrayList AS _INTEGER64)
     DIM l_geographicMapCellHistory AS _INTEGER64
     DIM l_geographicMapCellPositionBasicArrayList AS _INTEGER64
     l_geographicMapCellHistory = p_geographicMapCellHistory
     l_geographicMapCellPositionBasicArrayList = p_geographicMapCellPositionBasicArrayList
-    RTSLayer__m_init_2__pOO = 0
+    RTSLayer__m_init_2__pOO__xGeographicMapCellHistory_BasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RTSLayer__m_getCurrentGeographicMapCellPosition_0&& (this AS _INTEGER64)
@@ -880,27 +880,27 @@ FUNCTION RTSLayer__m_getTopLeftGeographicMapCellPosition_0&& (this AS _INTEGER64
     RTSLayer__m_getTopLeftGeographicMapCellPosition_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSLayer__m_getMoveOutOfBuildAreaPath_1__pO&& (this AS _INTEGER64, p_geographicMapCellPosition AS _INTEGER64)
+FUNCTION RTSLayer__m_getMoveOutOfBuildAreaPath_1__pO__xGeographicMapCellPosition&& (this AS _INTEGER64, p_geographicMapCellPosition AS _INTEGER64)
     DIM l_geographicMapCellPosition AS _INTEGER64
     l_geographicMapCellPosition = p_geographicMapCellPosition
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            RTSLayer__m_getMoveOutOfBuildAreaPath_1__pO = 0
+            RTSLayer__m_getMoveOutOfBuildAreaPath_1__pO__xGeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
-    RTSLayer__m_getMoveOutOfBuildAreaPath_1__pO = 0
+    RTSLayer__m_getMoveOutOfBuildAreaPath_1__pO__xGeographicMapCellPosition = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSLayer__m_setClosestGeographicMapCellHistory_1__pO&& (this AS _INTEGER64, p_pathsList AS _INTEGER64)
+FUNCTION RTSLayer__m_setClosestGeographicMapCellHistory_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_pathsList AS _INTEGER64)
     DIM l_pathsList AS _INTEGER64
     l_pathsList = p_pathsList
-    RTSLayer__m_setClosestGeographicMapCellHistory_1__pO = 0
+    RTSLayer__m_setClosestGeographicMapCellHistory_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSLayer__m_teleportTo_1__pO&& (this AS _INTEGER64, p_geographicMapCellPosition AS _INTEGER64)
+FUNCTION RTSLayer__m_teleportTo_1__pO__xGeographicMapCellPosition&& (this AS _INTEGER64, p_geographicMapCellPosition AS _INTEGER64)
     DIM l_geographicMapCellPosition AS _INTEGER64
     l_geographicMapCellPosition = p_geographicMapCellPosition
-    RTSLayer__m_teleportTo_1__pO = 0
+    RTSLayer__m_teleportTo_1__pO__xGeographicMapCellPosition = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RTSLayer__m_setLoad_1__pI&& (this AS _INTEGER64, p_resource AS _INTEGER64)
@@ -947,14 +947,14 @@ FUNCTION RTSLayer__m_getTrackingEvent_0&& (this AS _INTEGER64)
     RTSLayer__m_getTrackingEvent_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSLayer__m_buildingChase_2__pOO&& (this AS _INTEGER64, p_allbinaryLayer AS _INTEGER64, p_cellPosition AS _INTEGER64)
+FUNCTION RTSLayer__m_buildingChase_2__pOO__xAllBinaryLayer_GeographicMapCellPosition&& (this AS _INTEGER64, p_allbinaryLayer AS _INTEGER64, p_cellPosition AS _INTEGER64)
     DIM l_allbinaryLayer AS _INTEGER64
     DIM l_cellPosition AS _INTEGER64
     l_allbinaryLayer = p_allbinaryLayer
     l_cellPosition = p_cellPosition
-        RTSLayer__m_buildingChase_2__pOO = 0
+        RTSLayer__m_buildingChase_2__pOO__xAllBinaryLayer_GeographicMapCellPosition = 0
         EXIT FUNCTION
-    RTSLayer__m_buildingChase_2__pOO = 0
+    RTSLayer__m_buildingChase_2__pOO__xAllBinaryLayer_GeographicMapCellPosition = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RTSLayer__m_allStop_0&& (this AS _INTEGER64)
@@ -1023,11 +1023,11 @@ FUNCTION RTSLayer__m_setFrame_1__pI&& (this AS _INTEGER64, p_index AS _INTEGER64
     RTSLayer__m_setFrame_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSLayer__m_setRotationAnimationInterface_1__pO&& (this AS _INTEGER64, p_rotationAnimationInterface AS _INTEGER64)
+FUNCTION RTSLayer__m_setRotationAnimationInterface_1__pO__xRotationAnimation&& (this AS _INTEGER64, p_rotationAnimationInterface AS _INTEGER64)
     DIM l_rotationAnimationInterface AS _INTEGER64
     l_rotationAnimationInterface = p_rotationAnimationInterface
         jdis = RTSLayer__uset_indexedButShouldBeRotationAnimationInterface((this), (l_rotationAnimationInterface))
-    RTSLayer__m_setRotationAnimationInterface_1__pO = 0
+    RTSLayer__m_setRotationAnimationInterface_1__pO__xRotationAnimation = 0
     EXIT FUNCTION
 END FUNCTION
 

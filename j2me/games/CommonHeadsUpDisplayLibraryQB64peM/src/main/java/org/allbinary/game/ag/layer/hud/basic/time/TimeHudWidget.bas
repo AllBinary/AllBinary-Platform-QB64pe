@@ -105,31 +105,31 @@ FUNCTION TimeHudWidget__new_5&& (p_location AS _INTEGER64, p_direction AS _INTEG
     TimeHudWidget__new_5 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TimeHudWidget__m_updateMeasurement_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION TimeHudWidget__m_updateMeasurement_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_font AS _INTEGER64
     l_graphics = p_graphics
         l_font = jm_getFont_0((l_graphics))
         IF (jexc <> 0) THEN
-            TimeHudWidget__m_updateMeasurement_1__pO = 0
+            TimeHudWidget__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = TimeHudWidget__uset_updateMaxWidth((this), ji((jm_getSize_0((l_font)) * 5)))
         IF (jexc <> 0) THEN
-            TimeHudWidget__m_updateMeasurement_1__pO = 0
+            TimeHudWidget__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        jdis = TimeHudWidget__uset_offset((this), ji((jm_stringWidth_1__hS((l_font), TimeHudWidget__uget_TIME_STRING((this))) + MyFontProcessor__s_defaultStringWidth_2__hOI((l_font), 3))))
+        jdis = TimeHudWidget__uset_offset((this), ji((jm_stringWidth_1__hS((l_font), TimeHudWidget__uget_TIME_STRING((this))) + MyFontProcessor__s_defaultStringWidth_2__hOI__xFont_int((l_font), 3))))
         IF (jexc <> 0) THEN
-            TimeHudWidget__m_updateMeasurement_1__pO = 0
+            TimeHudWidget__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        jdis = BasicHud__m_updateMeasurement_1__hO((this), (l_graphics))
+        jdis = BasicHud__m_updateMeasurement_1__hO__xGraphics((this), (l_graphics))
         IF (jexc <> 0) THEN
-            TimeHudWidget__m_updateMeasurement_1__pO = 0
+            TimeHudWidget__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    TimeHudWidget__m_updateMeasurement_1__pO = 0
+    TimeHudWidget__m_updateMeasurement_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TimeHudWidget__m_update_0&& (this AS _INTEGER64)
@@ -166,15 +166,15 @@ FUNCTION TimeHudWidget__m_getTimer_0&& (this AS _INTEGER64)
     TimeHudWidget__m_getTimer_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TimeHudWidget__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION TimeHudWidget__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
         jdis = BasicHud__m_paintDX_8__hOAIIAIII((this), (l_graphics), TimeHudWidget__uget_TIME_CHAR_ARRAY((this)), 0, jr_alen(TimeHudWidget__uget_TIME_CHAR_ARRAY((this))), TimeHudWidget__uget_string((this)), 0, TimeHudWidget__uget_totalDigits((this)), TimeHudWidget__uget_offset((this)))
         IF (jexc <> 0) THEN
-            TimeHudWidget__m_paint_1__pO = 0
+            TimeHudWidget__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    TimeHudWidget__m_paint_1__pO = 0
+    TimeHudWidget__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 

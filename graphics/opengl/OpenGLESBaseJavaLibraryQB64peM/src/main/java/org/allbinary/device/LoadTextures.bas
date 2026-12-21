@@ -51,10 +51,10 @@ FUNCTION LoadTextures__new_0&&
     LoadTextures__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LoadTextures__m_load_1__pO&& (this AS _INTEGER64, p_gl AS _INTEGER64)
+FUNCTION LoadTextures__m_load_1__pO__xGL10&& (this AS _INTEGER64, p_gl AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     l_gl = p_gl
-    LoadTextures__m_load_1__pO = 0
+    LoadTextures__m_load_1__pO__xGL10 = 0
     EXIT FUNCTION
 END FUNCTION
 

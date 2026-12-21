@@ -49,17 +49,17 @@ FUNCTION EmailServerConfigurationView__init_1&& (this AS _INTEGER64, p_node AS _
             EmailServerConfigurationView__init_1 = 0
             EXIT FUNCTION
         END IF
-        l_server = DomNodeHelper__s_getTextNodeValue_2__hSO(EmailServerConfigurationData__sget_SERVER, (l_childNodeList))
+        l_server = DomNodeHelper__s_getTextNodeValue_2__hSO__xString_NodeList(EmailServerConfigurationData__sget_SERVER, (l_childNodeList))
         IF (jexc <> 0) THEN
             EmailServerConfigurationView__init_1 = 0
             EXIT FUNCTION
         END IF
-        l_accountName = DomNodeHelper__s_getTextNodeValue_2__hSO(EmailServerConfigurationData__sget_ACCOUNT, (l_childNodeList))
+        l_accountName = DomNodeHelper__s_getTextNodeValue_2__hSO__xString_NodeList(EmailServerConfigurationData__sget_ACCOUNT, (l_childNodeList))
         IF (jexc <> 0) THEN
             EmailServerConfigurationView__init_1 = 0
             EXIT FUNCTION
         END IF
-        l_password = DomNodeHelper__s_getTextNodeValue_2__hSO(EmailServerConfigurationData__sget_PASSWORD, (l_childNodeList))
+        l_password = DomNodeHelper__s_getTextNodeValue_2__hSO__xString_NodeList(EmailServerConfigurationData__sget_PASSWORD, (l_childNodeList))
         IF (jexc <> 0) THEN
             EmailServerConfigurationView__init_1 = 0
             EXIT FUNCTION
@@ -115,7 +115,7 @@ FUNCTION EmailServerConfigurationView__m_getEmailConfigurationInterface_0&& (thi
     EmailServerConfigurationView__m_getEmailConfigurationInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION EmailServerConfigurationView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION EmailServerConfigurationView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_emailConfigurationMapping AS _INTEGER64
     DIM l_hashMap AS _INTEGER64
@@ -123,22 +123,22 @@ FUNCTION EmailServerConfigurationView__m_toXmlNode_1__pO&& (this AS _INTEGER64, 
     l_document = p_document
         l_emailConfigurationMapping = EmailServerConfigurationMapping__new_1(EmailServerConfigurationView__uget_emailServerConfigurationInterface((this)))
         IF (jexc <> 0) THEN
-            EmailServerConfigurationView__m_toXmlNode_1__pO = 0
+            EmailServerConfigurationView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_hashMap = jm_toHashMap_0((l_emailConfigurationMapping))
         IF (jexc <> 0) THEN
-            EmailServerConfigurationView__m_toXmlNode_1__pO = 0
+            EmailServerConfigurationView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        l_node = ModDomHelper__s_createNodeWithValueNodes_3__hOSO((l_document), EmailServerConfigurationData__sget_NAME, (l_hashMap))
+        l_node = ModDomHelper__s_createNodeWithValueNodes_3__hOSO__xDocument_String_HashMap((l_document), EmailServerConfigurationData__sget_NAME, (l_hashMap))
         IF (jexc <> 0) THEN
-            EmailServerConfigurationView__m_toXmlNode_1__pO = 0
+            EmailServerConfigurationView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        EmailServerConfigurationView__m_toXmlNode_1__pO = l_node
+        EmailServerConfigurationView__m_toXmlNode_1__pO__xDocument = l_node
         EXIT FUNCTION
-    EmailServerConfigurationView__m_toXmlNode_1__pO = 0
+    EmailServerConfigurationView__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 

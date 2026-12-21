@@ -67,7 +67,7 @@ FUNCTION LineReader__init_1&& (this AS _INTEGER64, p_fileName AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_read_1__hA(LineReader__uget_idFile((this)), (l_bytes))
+            jdis = jm_read_1__hA__xbyteA(LineReader__uget_idFile((this)), (l_bytes))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

@@ -61,30 +61,30 @@ FUNCTION UserEmailEventListenerModule__new_1&& (p_userInterface AS _INTEGER64)
     UserEmailEventListenerModule__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION UserEmailEventListenerModule__m_onEmailSendFailure_1__pO&& (this AS _INTEGER64, p_emailEvent AS _INTEGER64)
+FUNCTION UserEmailEventListenerModule__m_onEmailSendFailure_1__pO__xEmailEvent&& (this AS _INTEGER64, p_emailEvent AS _INTEGER64)
     DIM l_emailEvent AS _INTEGER64
     DIM l_to AS _INTEGER64
     DIM l_email AS _INTEGER64
     l_emailEvent = p_emailEvent
         l_to = jm_getSecondaryEmail_0(UserEmailEventListenerModule__uget_userInterface((this)))
         IF (jexc <> 0) THEN
-            UserEmailEventListenerModule__m_onEmailSendFailure_1__pO = 0
+            UserEmailEventListenerModule__m_onEmailSendFailure_1__pO__xEmailEvent = 0
             EXIT FUNCTION
         END IF
         l_email = BasicEmail__new_2(jm_getEmailInfo_0((l_emailEvent)), (l_to))
         IF (jexc <> 0) THEN
-            UserEmailEventListenerModule__m_onEmailSendFailure_1__pO = 0
+            UserEmailEventListenerModule__m_onEmailSendFailure_1__pO__xEmailEvent = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_offer_1__hO(EmailQueueFactory__s_getInstance_0, jm_getEmail_0((l_email)))
+        jdis = jm_offer_1__hO__xEmailInterface(EmailQueueFactory__s_getInstance_0, jm_getEmail_0((l_email)))
         IF (jexc <> 0) THEN
-            UserEmailEventListenerModule__m_onEmailSendFailure_1__pO = 0
+            UserEmailEventListenerModule__m_onEmailSendFailure_1__pO__xEmailEvent = 0
             EXIT FUNCTION
         END IF
-    UserEmailEventListenerModule__m_onEmailSendFailure_1__pO = 0
+    UserEmailEventListenerModule__m_onEmailSendFailure_1__pO__xEmailEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION UserEmailEventListenerModule__m_onEmailSendRequest_1__pO&& (this AS _INTEGER64, p_emailEvent AS _INTEGER64)
+FUNCTION UserEmailEventListenerModule__m_onEmailSendRequest_1__pO__xEmailEvent&& (this AS _INTEGER64, p_emailEvent AS _INTEGER64)
     DIM l_emailEvent AS _INTEGER64
     DIM l_to AS _INTEGER64
     DIM l_email AS _INTEGER64
@@ -92,26 +92,26 @@ FUNCTION UserEmailEventListenerModule__m_onEmailSendRequest_1__pO&& (this AS _IN
         IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
             jdis = jm_putF_3__hSOS(UserEmailEventListenerModule__uget_logUtil((this)), jr_concat(jr_str("Add Email To Que For Sending: "), jm_toString_0((l_emailEvent))), (this), jr_str("onEmailSendRequest"))
             IF (jexc <> 0) THEN
-                UserEmailEventListenerModule__m_onEmailSendRequest_1__pO = 0
+                UserEmailEventListenerModule__m_onEmailSendRequest_1__pO__xEmailEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
         l_to = jm_getMainEmail_0(UserEmailEventListenerModule__uget_userInterface((this)))
         IF (jexc <> 0) THEN
-            UserEmailEventListenerModule__m_onEmailSendRequest_1__pO = 0
+            UserEmailEventListenerModule__m_onEmailSendRequest_1__pO__xEmailEvent = 0
             EXIT FUNCTION
         END IF
         l_email = BasicEmail__new_2(jm_getEmailInfo_0((l_emailEvent)), (l_to))
         IF (jexc <> 0) THEN
-            UserEmailEventListenerModule__m_onEmailSendRequest_1__pO = 0
+            UserEmailEventListenerModule__m_onEmailSendRequest_1__pO__xEmailEvent = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_offer_1__hO(EmailQueueFactory__s_getInstance_0, jm_getEmail_0((l_email)))
+        jdis = jm_offer_1__hO__xEmailInterface(EmailQueueFactory__s_getInstance_0, jm_getEmail_0((l_email)))
         IF (jexc <> 0) THEN
-            UserEmailEventListenerModule__m_onEmailSendRequest_1__pO = 0
+            UserEmailEventListenerModule__m_onEmailSendRequest_1__pO__xEmailEvent = 0
             EXIT FUNCTION
         END IF
-    UserEmailEventListenerModule__m_onEmailSendRequest_1__pO = 0
+    UserEmailEventListenerModule__m_onEmailSendRequest_1__pO__xEmailEvent = 0
     EXIT FUNCTION
 END FUNCTION
 

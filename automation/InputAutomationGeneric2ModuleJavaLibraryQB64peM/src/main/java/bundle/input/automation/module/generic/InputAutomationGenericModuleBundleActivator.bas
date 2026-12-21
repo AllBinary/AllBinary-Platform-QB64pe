@@ -64,7 +64,7 @@ FUNCTION InputAutomationGenericModuleBundleActivator__m_init_0&& (this AS _INTEG
             InputAutomationGenericModuleBundleActivator__m_init_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setServiceFactory_1__hO((this), (l_inputAutomationGenericModuleServiceFactory))
+        jdis = jm_setServiceFactory_1__hO__xInputAutomationGenericModuleServiceFactory((this), (l_inputAutomationGenericModuleServiceFactory))
         IF (jexc <> 0) THEN
             InputAutomationGenericModuleBundleActivator__m_init_0 = 0
             EXIT FUNCTION

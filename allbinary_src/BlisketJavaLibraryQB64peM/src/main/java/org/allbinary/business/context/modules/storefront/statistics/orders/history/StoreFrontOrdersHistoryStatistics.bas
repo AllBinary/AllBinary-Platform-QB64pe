@@ -72,7 +72,7 @@ FUNCTION StoreFrontOrdersHistoryStatistics__init_1&& (this AS _INTEGER64, p_stor
             StoreFrontOrdersHistoryStatistics__init_1 = 0
             EXIT FUNCTION
         END IF
-        l_orderHistoryInterfaceVector = jm_getStoreOrders_1__hO((l_orderHistoryEntityInterface), (l_storeFrontInterface))
+        l_orderHistoryInterfaceVector = jm_getStoreOrders_1__hO__xStoreFrontInterface((l_orderHistoryEntityInterface), (l_storeFrontInterface))
         IF (jexc <> 0) THEN
             StoreFrontOrdersHistoryStatistics__init_1 = 0
             EXIT FUNCTION

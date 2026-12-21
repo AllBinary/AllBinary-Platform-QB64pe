@@ -164,104 +164,104 @@ FUNCTION BuildingInfoHudPaintable__new_0&&
     BuildingInfoHudPaintable__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BuildingInfoHudPaintable__m_updateMeasurement_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION BuildingInfoHudPaintable__m_updateMeasurement_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_font AS _INTEGER64
     DIM l_totalLength AS _INTEGER64
     l_graphics = p_graphics
         l_font = jm_getFont_0((l_graphics))
         IF (jexc <> 0) THEN
-            BuildingInfoHudPaintable__m_updateMeasurement_1__pO = 0
+            BuildingInfoHudPaintable__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_totalLength = ji((jm_length_0(BuildingInfoHudPaintable__uget_HEALTH((this))) + jm_getTotalDigits_1__hI(MathUtil__s_getInstance_0, BuildingInfoHudPaintable__uget_currentHealth((this)))))
         IF (jexc <> 0) THEN
-            BuildingInfoHudPaintable__m_updateMeasurement_1__pO = 0
+            BuildingInfoHudPaintable__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setX_1__hU(BuildingInfoHudPaintable__uget_maxHealthHud((this)), ji((BuildingInfoHudPaintable__uget_textX((this)) + MyFontProcessor__s_defaultStringWidth_2__hOI((l_font), (l_totalLength)))))
+        jdis = jm_setX_1__hU(BuildingInfoHudPaintable__uget_maxHealthHud((this)), ji((BuildingInfoHudPaintable__uget_textX((this)) + MyFontProcessor__s_defaultStringWidth_2__hOI__xFont_int((l_font), (l_totalLength)))))
         IF (jexc <> 0) THEN
-            BuildingInfoHudPaintable__m_updateMeasurement_1__pO = 0
+            BuildingInfoHudPaintable__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = BuildingInfoHudPaintable__uset_myFontProcessor((this), MyFontProcessor__s_getInstance_0)
         IF (jexc <> 0) THEN
-            BuildingInfoHudPaintable__m_updateMeasurement_1__pO = 0
+            BuildingInfoHudPaintable__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    BuildingInfoHudPaintable__m_updateMeasurement_1__pO = 0
+    BuildingInfoHudPaintable__m_updateMeasurement_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BuildingInfoHudPaintable__m_setBasicColorP_1__pO&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
+FUNCTION BuildingInfoHudPaintable__m_setBasicColorP_1__pO__xBasicColor&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
     DIM l_basicColor AS _INTEGER64
     l_basicColor = p_basicColor
-        jdis = SelectionHudPaintable__m_setBasicColorP_1__hO((this), (l_basicColor))
+        jdis = SelectionHudPaintable__m_setBasicColorP_1__hO__xBasicColor((this), (l_basicColor))
         IF (jexc <> 0) THEN
-            BuildingInfoHudPaintable__m_setBasicColorP_1__pO = 0
+            BuildingInfoHudPaintable__m_setBasicColorP_1__pO__xBasicColor = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setBasicColorP_1__hO(BuildingInfoHudPaintable__uget_productivityHud((this)), (l_basicColor))
+        jdis = jm_setBasicColorP_1__hO__xBasicColor(BuildingInfoHudPaintable__uget_productivityHud((this)), (l_basicColor))
         IF (jexc <> 0) THEN
-            BuildingInfoHudPaintable__m_setBasicColorP_1__pO = 0
+            BuildingInfoHudPaintable__m_setBasicColorP_1__pO__xBasicColor = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setBasicColorP_1__hO(BuildingInfoHudPaintable__uget_efficiencyHud((this)), (l_basicColor))
+        jdis = jm_setBasicColorP_1__hO__xBasicColor(BuildingInfoHudPaintable__uget_efficiencyHud((this)), (l_basicColor))
         IF (jexc <> 0) THEN
-            BuildingInfoHudPaintable__m_setBasicColorP_1__pO = 0
+            BuildingInfoHudPaintable__m_setBasicColorP_1__pO__xBasicColor = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setBasicColorP_1__hO(BuildingInfoHudPaintable__uget_healthHud((this)), (l_basicColor))
+        jdis = jm_setBasicColorP_1__hO__xBasicColor(BuildingInfoHudPaintable__uget_healthHud((this)), (l_basicColor))
         IF (jexc <> 0) THEN
-            BuildingInfoHudPaintable__m_setBasicColorP_1__pO = 0
+            BuildingInfoHudPaintable__m_setBasicColorP_1__pO__xBasicColor = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setBasicColorP_1__hO(BuildingInfoHudPaintable__uget_maxHealthHud((this)), (l_basicColor))
+        jdis = jm_setBasicColorP_1__hO__xBasicColor(BuildingInfoHudPaintable__uget_maxHealthHud((this)), (l_basicColor))
         IF (jexc <> 0) THEN
-            BuildingInfoHudPaintable__m_setBasicColorP_1__pO = 0
+            BuildingInfoHudPaintable__m_setBasicColorP_1__pO__xBasicColor = 0
             EXIT FUNCTION
         END IF
-    BuildingInfoHudPaintable__m_setBasicColorP_1__pO = 0
+    BuildingInfoHudPaintable__m_setBasicColorP_1__pO__xBasicColor = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BuildingInfoHudPaintable__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION BuildingInfoHudPaintable__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-        jdis = SelectionHudPaintable__m_paint_1__hO((this), (l_graphics))
+        jdis = SelectionHudPaintable__m_paint_1__hO__xGraphics((this), (l_graphics))
         IF (jexc <> 0) THEN
-            BuildingInfoHudPaintable__m_paint_1__pO = 0
+            BuildingInfoHudPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_process_1__hO(BuildingInfoHudPaintable__uget_myFontProcessor((this)), (l_graphics))
+        jdis = jm_process_1__hO__xGraphics(BuildingInfoHudPaintable__uget_myFontProcessor((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            BuildingInfoHudPaintable__m_paint_1__pO = 0
+            BuildingInfoHudPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_paint_1__hO(BuildingInfoHudPaintable__uget_productivityHud((this)), (l_graphics))
+        jdis = jm_paint_1__hO__xGraphics(BuildingInfoHudPaintable__uget_productivityHud((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            BuildingInfoHudPaintable__m_paint_1__pO = 0
+            BuildingInfoHudPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_paint_1__hO(BuildingInfoHudPaintable__uget_efficiencyHud((this)), (l_graphics))
+        jdis = jm_paint_1__hO__xGraphics(BuildingInfoHudPaintable__uget_efficiencyHud((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            BuildingInfoHudPaintable__m_paint_1__pO = 0
+            BuildingInfoHudPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_paint_1__hO(BuildingInfoHudPaintable__uget_healthHud((this)), (l_graphics))
+        jdis = jm_paint_1__hO__xGraphics(BuildingInfoHudPaintable__uget_healthHud((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            BuildingInfoHudPaintable__m_paint_1__pO = 0
+            BuildingInfoHudPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_paint_1__hO(BuildingInfoHudPaintable__uget_maxHealthHud((this)), (l_graphics))
+        jdis = jm_paint_1__hO__xGraphics(BuildingInfoHudPaintable__uget_maxHealthHud((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            BuildingInfoHudPaintable__m_paint_1__pO = 0
+            BuildingInfoHudPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = jm_paintXY_3__hOUU(jm_getAnimationInterface_0((this)), (l_graphics), BuildingInfoHudPaintable__uget_imageX((this)), BuildingInfoHudPaintable__uget_y((this)))
         IF (jexc <> 0) THEN
-            BuildingInfoHudPaintable__m_paint_1__pO = 0
+            BuildingInfoHudPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    BuildingInfoHudPaintable__m_paint_1__pO = 0
+    BuildingInfoHudPaintable__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BuildingInfoHudPaintable__m_updateSelectionInfo_0&& (this AS _INTEGER64)
@@ -306,11 +306,11 @@ FUNCTION BuildingInfoHudPaintable__m_updateSelectionInfo_0&& (this AS _INTEGER64
     BuildingInfoHudPaintable__m_updateSelectionInfo_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BuildingInfoHudPaintable__m_setRtsLayer_1__pO&& (this AS _INTEGER64, p_rtsLayer AS _INTEGER64)
+FUNCTION BuildingInfoHudPaintable__m_setRtsLayer_1__pO__xPathFindingLayerInterface&& (this AS _INTEGER64, p_rtsLayer AS _INTEGER64)
     DIM l_rtsLayer AS _INTEGER64
     l_rtsLayer = p_rtsLayer
         jdis = BuildingInfoHudPaintable__uset_rtsLayer((this), (l_rtsLayer))
-    BuildingInfoHudPaintable__m_setRtsLayer_1__pO = 0
+    BuildingInfoHudPaintable__m_setRtsLayer_1__pO__xPathFindingLayerInterface = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass BuildingNumberHud extends NumberStringHud
@@ -376,40 +376,40 @@ FUNCTION BuildingNumberHud__new_9&& (p_label AS _INTEGER64, p_maximum AS _INTEGE
     BuildingNumberHud__new_9 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BuildingNumberHud__m_updateMeasurement_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION BuildingNumberHud__m_updateMeasurement_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_font AS _INTEGER64
     l_graphics = p_graphics
             IF (jnot(BuildingNumberHud__uget_positionBeforeMeasurement((this))) <> 0) THEN
-                jdis = NumberStringHud__m_updateMeasurement_1__hO((this), (l_graphics))
+                jdis = NumberStringHud__m_updateMeasurement_1__hO__xGraphics((this), (l_graphics))
                 IF (jexc <> 0) THEN
-                    BuildingNumberHud__m_updateMeasurement_1__pO = 0
+                    BuildingNumberHud__m_updateMeasurement_1__pO__xGraphics = 0
                     EXIT FUNCTION
                 END IF
             END IF
             l_font = jm_getFont_0((l_graphics))
             IF (jexc <> 0) THEN
-                BuildingNumberHud__m_updateMeasurement_1__pO = 0
+                BuildingNumberHud__m_updateMeasurement_1__pO__xGraphics = 0
                 EXIT FUNCTION
             END IF
             jdis = BuildingNumberHud__uset_updateMaxWidth((this), ji((BuildingNumberHud__uget_baseTextX((this)) + ji((BuildingNumberHud__uget_prefixLength((this)) * jm_getHeight_0((l_font)))))))
             IF (jexc <> 0) THEN
-                BuildingNumberHud__m_updateMeasurement_1__pO = 0
+                BuildingNumberHud__m_updateMeasurement_1__pO__xGraphics = 0
                 EXIT FUNCTION
             END IF
             jdis = BuildingNumberHud__uset_updateMaxHeight((this), ji((BuildingNumberHud__uget_baseY((this)) + ji((BuildingNumberHud__uget_row((this)) * jm_getHeight_0((l_font)))))))
             IF (jexc <> 0) THEN
-                BuildingNumberHud__m_updateMeasurement_1__pO = 0
+                BuildingNumberHud__m_updateMeasurement_1__pO__xGraphics = 0
                 EXIT FUNCTION
             END IF
             IF (BuildingNumberHud__uget_positionBeforeMeasurement((this)) <> 0) THEN
-                jdis = NumberStringHud__m_updateMeasurement_1__hO((this), (l_graphics))
+                jdis = NumberStringHud__m_updateMeasurement_1__hO__xGraphics((this), (l_graphics))
                 IF (jexc <> 0) THEN
-                    BuildingNumberHud__m_updateMeasurement_1__pO = 0
+                    BuildingNumberHud__m_updateMeasurement_1__pO__xGraphics = 0
                     EXIT FUNCTION
                 END IF
             END IF
-    BuildingNumberHud__m_updateMeasurement_1__pO = 0
+    BuildingNumberHud__m_updateMeasurement_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 

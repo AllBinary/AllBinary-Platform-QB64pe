@@ -54,7 +54,7 @@ FUNCTION SpecialAnalogRightGameInputProcessor__new_1&& (p_collidableDestroyableD
     SpecialAnalogRightGameInputProcessor__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SpecialAnalogRightGameInputProcessor__m_processAnalog_3__pOOI&& (this AS _INTEGER64, p_allbinaryLayerManager AS _INTEGER64, p_gameKeyEvent AS _INTEGER64, p_xAnalogValue AS _INTEGER64)
+FUNCTION SpecialAnalogRightGameInputProcessor__m_processAnalog_3__pOOI__xAllBinaryLayerManager_GameKeyEvent_int&& (this AS _INTEGER64, p_allbinaryLayerManager AS _INTEGER64, p_gameKeyEvent AS _INTEGER64, p_xAnalogValue AS _INTEGER64)
     DIM l_allbinaryLayerManager AS _INTEGER64
     DIM l_gameKeyEvent AS _INTEGER64
     DIM l_xAnalogValue AS _INTEGER64
@@ -63,10 +63,10 @@ FUNCTION SpecialAnalogRightGameInputProcessor__m_processAnalog_3__pOOI&& (this A
     l_xAnalogValue = p_xAnalogValue
         jdis = jm_rightAnalog_1__hI(SpecialAnalogRightGameInputProcessor__uget_collidableDestroyableDamageableLayer((this)), (l_xAnalogValue))
         IF (jexc <> 0) THEN
-            SpecialAnalogRightGameInputProcessor__m_processAnalog_3__pOOI = 0
+            SpecialAnalogRightGameInputProcessor__m_processAnalog_3__pOOI__xAllBinaryLayerManager_GameKeyEvent_int = 0
             EXIT FUNCTION
         END IF
-    SpecialAnalogRightGameInputProcessor__m_processAnalog_3__pOOI = 0
+    SpecialAnalogRightGameInputProcessor__m_processAnalog_3__pOOI__xAllBinaryLayerManager_GameKeyEvent_int = 0
     EXIT FUNCTION
 END FUNCTION
 

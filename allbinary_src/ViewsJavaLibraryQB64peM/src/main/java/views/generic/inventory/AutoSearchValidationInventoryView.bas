@@ -66,12 +66,12 @@ FUNCTION AutoSearchValidationInventoryView__m_toValidationInfoDoc_0&& (this AS _
     AutoSearchValidationInventoryView__m_toValidationInfoDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AutoSearchValidationInventoryView__m_toValidationInfoNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION AutoSearchValidationInventoryView__m_toValidationInfoNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-        AutoSearchValidationInventoryView__m_toValidationInfoNode_1__pO = 0
+        AutoSearchValidationInventoryView__m_toValidationInfoNode_1__pO__xDocument = 0
         EXIT FUNCTION
-    AutoSearchValidationInventoryView__m_toValidationInfoNode_1__pO = 0
+    AutoSearchValidationInventoryView__m_toValidationInfoNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AutoSearchValidationInventoryView__m_validationInfo_0&& (this AS _INTEGER64)

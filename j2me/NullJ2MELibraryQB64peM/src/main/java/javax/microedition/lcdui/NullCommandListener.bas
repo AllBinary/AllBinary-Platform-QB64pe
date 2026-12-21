@@ -50,12 +50,12 @@ FUNCTION NullCommandListener__new_0&&
     NullCommandListener__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullCommandListener__m_commandAction_2__pOO&& (this AS _INTEGER64, p_c AS _INTEGER64, p_d AS _INTEGER64)
+FUNCTION NullCommandListener__m_commandAction_2__pOO__xCommand_Displayable&& (this AS _INTEGER64, p_c AS _INTEGER64, p_d AS _INTEGER64)
     DIM l_c AS _INTEGER64
     DIM l_d AS _INTEGER64
     l_c = p_c
     l_d = p_d
-    NullCommandListener__m_commandAction_2__pOO = 0
+    NullCommandListener__m_commandAction_2__pOO__xCommand_Displayable = 0
     EXIT FUNCTION
 END FUNCTION
 

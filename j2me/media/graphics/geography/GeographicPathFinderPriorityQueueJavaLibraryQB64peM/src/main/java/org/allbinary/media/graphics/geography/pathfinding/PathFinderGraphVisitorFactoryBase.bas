@@ -51,15 +51,15 @@ FUNCTION PathFinderGraphVisitorFactoryBase__new_0&&
     PathFinderGraphVisitorFactoryBase__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PathFinderGraphVisitorFactoryBase__m_getInstance_1__pO&& (this AS _INTEGER64, p_geographicMapInterface AS _INTEGER64)
+FUNCTION PathFinderGraphVisitorFactoryBase__m_getInstance_1__pO__xBasicGeographicMap&& (this AS _INTEGER64, p_geographicMapInterface AS _INTEGER64)
     DIM l_geographicMapInterface AS _INTEGER64
     l_geographicMapInterface = p_geographicMapInterface
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            PathFinderGraphVisitorFactoryBase__m_getInstance_1__pO = 0
+            PathFinderGraphVisitorFactoryBase__m_getInstance_1__pO__xBasicGeographicMap = 0
             EXIT FUNCTION
         END IF
-    PathFinderGraphVisitorFactoryBase__m_getInstance_1__pO = 0
+    PathFinderGraphVisitorFactoryBase__m_getInstance_1__pO__xBasicGeographicMap = 0
     EXIT FUNCTION
 END FUNCTION
 

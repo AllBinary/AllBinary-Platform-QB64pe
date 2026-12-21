@@ -122,13 +122,13 @@ FUNCTION RTSFormInput__new_1&& (p_groupInterfaceArray AS _INTEGER64)
     RTSFormInput__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSFormInput__m_setAllBinaryGameLayerManager_1__pO&& (this AS _INTEGER64, p_allBinaryGameLayerManager AS _INTEGER64)
+FUNCTION RTSFormInput__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager&& (this AS _INTEGER64, p_allBinaryGameLayerManager AS _INTEGER64)
     DIM l_allBinaryGameLayerManager AS _INTEGER64
     l_allBinaryGameLayerManager = p_allBinaryGameLayerManager
-    RTSFormInput__m_setAllBinaryGameLayerManager_1__pO = 0
+    RTSFormInput__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSFormInput__m_processAtPoint_4__pOOOO&& (this AS _INTEGER64, p_associatedRtsLayer AS _INTEGER64, p_rtsPlayerLayerInterface AS _INTEGER64, p_layerManager AS _INTEGER64, p_point AS _INTEGER64)
+FUNCTION RTSFormInput__m_processAtPoint_4__pOOOO__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_GPoint&& (this AS _INTEGER64, p_associatedRtsLayer AS _INTEGER64, p_rtsPlayerLayerInterface AS _INTEGER64, p_layerManager AS _INTEGER64, p_point AS _INTEGER64)
     DIM l_associatedRtsLayer AS _INTEGER64
     DIM l_rtsPlayerLayerInterface AS _INTEGER64
     DIM l_layerManager AS _INTEGER64
@@ -140,49 +140,49 @@ FUNCTION RTSFormInput__m_processAtPoint_4__pOOOO&& (this AS _INTEGER64, p_associ
     l_rtsPlayerLayerInterface = p_rtsPlayerLayerInterface
     l_layerManager = p_layerManager
     l_point = p_point
-        l_index = jm_getIndexAt_2__hOO((this), (l_rtsPlayerLayerInterface), (l_point))
+        l_index = jm_getIndexAt_2__hOO__xRTSPlayerLayerInterface_GPoint((this), (l_rtsPlayerLayerInterface), (l_point))
         IF (jexc <> 0) THEN
-            RTSFormInput__m_processAtPoint_4__pOOOO = 0
+            RTSFormInput__m_processAtPoint_4__pOOOO__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_GPoint = 0
             EXIT FUNCTION
         END IF
         IF (l_index < 0) THEN
-            RTSFormInput__m_processAtPoint_4__pOOOO = 0
+            RTSFormInput__m_processAtPoint_4__pOOOO__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_GPoint = 0
             EXIT FUNCTION
         END IF
         l_scrollSelectionForm = jm_getCurrentScrollSelectionForm_0((l_rtsPlayerLayerInterface))
         IF (jexc <> 0) THEN
-            RTSFormInput__m_processAtPoint_4__pOOOO = 0
+            RTSFormInput__m_processAtPoint_4__pOOOO__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_GPoint = 0
             EXIT FUNCTION
         END IF
         l_item = jm_get_1__hI((l_scrollSelectionForm), (l_index))
         IF (jexc <> 0) THEN
-            RTSFormInput__m_processAtPoint_4__pOOOO = 0
+            RTSFormInput__m_processAtPoint_4__pOOOO__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_GPoint = 0
             EXIT FUNCTION
         END IF
         IF (l_item = 0) THEN
-            RTSFormInput__m_processAtPoint_4__pOOOO = 0
+            RTSFormInput__m_processAtPoint_4__pOOOO__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_GPoint = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_processGameSpecific_5__hOOOOI((this), (l_associatedRtsLayer), (l_rtsPlayerLayerInterface), (l_layerManager), (l_item), (l_index))
+        jdis = jm_processGameSpecific_5__hOOOOI__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_ABCustomItem_int((this), (l_associatedRtsLayer), (l_rtsPlayerLayerInterface), (l_layerManager), (l_item), (l_index))
         IF (jexc <> 0) THEN
-            RTSFormInput__m_processAtPoint_4__pOOOO = 0
+            RTSFormInput__m_processAtPoint_4__pOOOO__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_GPoint = 0
             EXIT FUNCTION
         END IF
-    RTSFormInput__m_processAtPoint_4__pOOOO = 0
+    RTSFormInput__m_processAtPoint_4__pOOOO__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_GPoint = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSFormInput__m_process_1__pO&& (this AS _INTEGER64, p_layerManager AS _INTEGER64)
+FUNCTION RTSFormInput__m_process_1__pO__xAllBinaryLayerManager&& (this AS _INTEGER64, p_layerManager AS _INTEGER64)
     DIM l_layerManager AS _INTEGER64
     l_layerManager = p_layerManager
-        jdis = jm_setAllBinaryGameLayerManager_1__hO((this), (l_layerManager))
+        jdis = jm_setAllBinaryGameLayerManager_1__hO__xAllBinaryGameLayerManager((this), (l_layerManager))
         IF (jexc <> 0) THEN
-            RTSFormInput__m_process_1__pO = 0
+            RTSFormInput__m_process_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
-    RTSFormInput__m_process_1__pO = 0
+    RTSFormInput__m_process_1__pO__xAllBinaryLayerManager = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSFormInput__m_processGameSpecific_5__pOOOOI&& (this AS _INTEGER64, p_associatedRtsLayer AS _INTEGER64, p_rtsPlayerLayerInterface AS _INTEGER64, p_layerManager AS _INTEGER64, p_item AS _INTEGER64, p_index AS _INTEGER64)
+FUNCTION RTSFormInput__m_processGameSpecific_5__pOOOOI__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_ABCustomItem_int&& (this AS _INTEGER64, p_associatedRtsLayer AS _INTEGER64, p_rtsPlayerLayerInterface AS _INTEGER64, p_layerManager AS _INTEGER64, p_item AS _INTEGER64, p_index AS _INTEGER64)
     DIM l_associatedRtsLayer AS _INTEGER64
     DIM l_rtsPlayerLayerInterface AS _INTEGER64
     DIM l_layerManager AS _INTEGER64
@@ -193,10 +193,10 @@ FUNCTION RTSFormInput__m_processGameSpecific_5__pOOOOI&& (this AS _INTEGER64, p_
     l_layerManager = p_layerManager
     l_item = p_item
     l_index = p_index
-    RTSFormInput__m_processGameSpecific_5__pOOOOI = 0
+    RTSFormInput__m_processGameSpecific_5__pOOOOI__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_ABCustomItem_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSFormInput__m_processSticky_4__pOOOO&& (this AS _INTEGER64, p_associatedRtsLayer AS _INTEGER64, p_rtsPlayerLayerInterface AS _INTEGER64, p_layerManager AS _INTEGER64, p_point AS _INTEGER64)
+FUNCTION RTSFormInput__m_processSticky_4__pOOOO__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_GPoint&& (this AS _INTEGER64, p_associatedRtsLayer AS _INTEGER64, p_rtsPlayerLayerInterface AS _INTEGER64, p_layerManager AS _INTEGER64, p_point AS _INTEGER64)
     DIM l_associatedRtsLayer AS _INTEGER64
     DIM l_rtsPlayerLayerInterface AS _INTEGER64
     DIM l_layerManager AS _INTEGER64
@@ -208,40 +208,40 @@ FUNCTION RTSFormInput__m_processSticky_4__pOOOO&& (this AS _INTEGER64, p_associa
     l_rtsPlayerLayerInterface = p_rtsPlayerLayerInterface
     l_layerManager = p_layerManager
     l_point = p_point
-        l_index = jm_getIndexAt_2__hOO((this), (l_rtsPlayerLayerInterface), (l_point))
+        l_index = jm_getIndexAt_2__hOO__xRTSPlayerLayerInterface_GPoint((this), (l_rtsPlayerLayerInterface), (l_point))
         IF (jexc <> 0) THEN
-            RTSFormInput__m_processSticky_4__pOOOO = 0
+            RTSFormInput__m_processSticky_4__pOOOO__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_GPoint = 0
             EXIT FUNCTION
         END IF
         IF (l_index < 0) THEN
-            RTSFormInput__m_processSticky_4__pOOOO = 0
+            RTSFormInput__m_processSticky_4__pOOOO__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_GPoint = 0
             EXIT FUNCTION
         END IF
         l_scrollSelectionForm = jm_getCurrentScrollSelectionForm_0((l_rtsPlayerLayerInterface))
         IF (jexc <> 0) THEN
-            RTSFormInput__m_processSticky_4__pOOOO = 0
+            RTSFormInput__m_processSticky_4__pOOOO__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_GPoint = 0
             EXIT FUNCTION
         END IF
         l_item = jm_get_1__hI((l_scrollSelectionForm), (l_index))
         IF (jexc <> 0) THEN
-            RTSFormInput__m_processSticky_4__pOOOO = 0
+            RTSFormInput__m_processSticky_4__pOOOO__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_GPoint = 0
             EXIT FUNCTION
         END IF
         IF (l_item = 0) THEN
-            RTSFormInput__m_processSticky_4__pOOOO = 0
+            RTSFormInput__m_processSticky_4__pOOOO__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_GPoint = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_processStickyGameSpecific_5__hOOOOI((this), (l_associatedRtsLayer), (l_rtsPlayerLayerInterface), (l_layerManager), (l_item), (l_index))
+        jdis = jm_processStickyGameSpecific_5__hOOOOI__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_ABCustomItem_int((this), (l_associatedRtsLayer), (l_rtsPlayerLayerInterface), (l_layerManager), (l_item), (l_index))
         IF (jexc <> 0) THEN
-            RTSFormInput__m_processSticky_4__pOOOO = 0
+            RTSFormInput__m_processSticky_4__pOOOO__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_GPoint = 0
             EXIT FUNCTION
         END IF
-        RTSFormInput__m_processSticky_4__pOOOO = 1
+        RTSFormInput__m_processSticky_4__pOOOO__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_GPoint = 1
         EXIT FUNCTION
-    RTSFormInput__m_processSticky_4__pOOOO = 0
+    RTSFormInput__m_processSticky_4__pOOOO__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_GPoint = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSFormInput__m_processStickyGameSpecific_5__pOOOOI&& (this AS _INTEGER64, p_associatedRtsLayer AS _INTEGER64, p_rtsPlayerLayerInterface AS _INTEGER64, p_layerManager AS _INTEGER64, p_item AS _INTEGER64, p_index AS _INTEGER64)
+FUNCTION RTSFormInput__m_processStickyGameSpecific_5__pOOOOI__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_ABCustomItem_int&& (this AS _INTEGER64, p_associatedRtsLayer AS _INTEGER64, p_rtsPlayerLayerInterface AS _INTEGER64, p_layerManager AS _INTEGER64, p_item AS _INTEGER64, p_index AS _INTEGER64)
     DIM l_associatedRtsLayer AS _INTEGER64
     DIM l_rtsPlayerLayerInterface AS _INTEGER64
     DIM l_layerManager AS _INTEGER64
@@ -252,52 +252,52 @@ FUNCTION RTSFormInput__m_processStickyGameSpecific_5__pOOOOI&& (this AS _INTEGER
     l_layerManager = p_layerManager
     l_item = p_item
     l_index = p_index
-    RTSFormInput__m_processStickyGameSpecific_5__pOOOOI = 0
+    RTSFormInput__m_processStickyGameSpecific_5__pOOOOI__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_ABCustomItem_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSFormInput__m_getItemAt_2__pOO&& (this AS _INTEGER64, p_rtsPlayerLayerInterface AS _INTEGER64, p_point AS _INTEGER64)
+FUNCTION RTSFormInput__m_getItemAt_2__pOO__xRTSPlayerLayerInterface_GPoint&& (this AS _INTEGER64, p_rtsPlayerLayerInterface AS _INTEGER64, p_point AS _INTEGER64)
     DIM l_rtsPlayerLayerInterface AS _INTEGER64
     DIM l_point AS _INTEGER64
     DIM l_scrollSelectionForm AS _INTEGER64
     l_rtsPlayerLayerInterface = p_rtsPlayerLayerInterface
     l_point = p_point
-        jdis = jm_putF_3__hSOS(RTSFormInput__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("Point: ")), jm_toString_1__hO(StringUtil__s_getInstance_0, (l_point)))), (this), jr_str("getItemAt"))
+        jdis = jm_putF_3__hSOS(RTSFormInput__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("Point: ")), jm_toString_1__hO__xGPoint(StringUtil__s_getInstance_0, (l_point)))), (this), jr_str("getItemAt"))
         IF (jexc <> 0) THEN
-            RTSFormInput__m_getItemAt_2__pOO = 0
+            RTSFormInput__m_getItemAt_2__pOO__xRTSPlayerLayerInterface_GPoint = 0
             EXIT FUNCTION
         END IF
         l_scrollSelectionForm = jm_getCurrentScrollSelectionForm_0((l_rtsPlayerLayerInterface))
         IF (jexc <> 0) THEN
-            RTSFormInput__m_getItemAt_2__pOO = 0
+            RTSFormInput__m_getItemAt_2__pOO__xRTSPlayerLayerInterface_GPoint = 0
             EXIT FUNCTION
         END IF
-        RTSFormInput__m_getItemAt_2__pOO = jm_getSelectedItem_1__hO((l_scrollSelectionForm), (l_point))
+        RTSFormInput__m_getItemAt_2__pOO__xRTSPlayerLayerInterface_GPoint = jm_getSelectedItem_1__hO__xGPoint((l_scrollSelectionForm), (l_point))
         EXIT FUNCTION
-    RTSFormInput__m_getItemAt_2__pOO = 0
+    RTSFormInput__m_getItemAt_2__pOO__xRTSPlayerLayerInterface_GPoint = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSFormInput__m_getIndexAt_2__pOO&& (this AS _INTEGER64, p_rtsPlayerLayerInterface AS _INTEGER64, p_point AS _INTEGER64)
+FUNCTION RTSFormInput__m_getIndexAt_2__pOO__xRTSPlayerLayerInterface_GPoint&& (this AS _INTEGER64, p_rtsPlayerLayerInterface AS _INTEGER64, p_point AS _INTEGER64)
     DIM l_rtsPlayerLayerInterface AS _INTEGER64
     DIM l_point AS _INTEGER64
     DIM l_scrollSelectionForm AS _INTEGER64
     l_rtsPlayerLayerInterface = p_rtsPlayerLayerInterface
     l_point = p_point
-        jdis = jm_putF_3__hSOS(RTSFormInput__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("Point: ")), jm_toString_1__hO(StringUtil__s_getInstance_0, (l_point)))), (this), jr_str("getItemAt"))
+        jdis = jm_putF_3__hSOS(RTSFormInput__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("Point: ")), jm_toString_1__hO__xGPoint(StringUtil__s_getInstance_0, (l_point)))), (this), jr_str("getItemAt"))
         IF (jexc <> 0) THEN
-            RTSFormInput__m_getIndexAt_2__pOO = 0
+            RTSFormInput__m_getIndexAt_2__pOO__xRTSPlayerLayerInterface_GPoint = 0
             EXIT FUNCTION
         END IF
         l_scrollSelectionForm = jm_getCurrentScrollSelectionForm_0((l_rtsPlayerLayerInterface))
         IF (jexc <> 0) THEN
-            RTSFormInput__m_getIndexAt_2__pOO = 0
+            RTSFormInput__m_getIndexAt_2__pOO__xRTSPlayerLayerInterface_GPoint = 0
             EXIT FUNCTION
         END IF
-        RTSFormInput__m_getIndexAt_2__pOO = jm_getSelectedIndexForPoint_1__hO((l_scrollSelectionForm), (l_point))
+        RTSFormInput__m_getIndexAt_2__pOO__xRTSPlayerLayerInterface_GPoint = jm_getSelectedIndexForPoint_1__hO__xGPoint((l_scrollSelectionForm), (l_point))
         EXIT FUNCTION
-    RTSFormInput__m_getIndexAt_2__pOO = 0
+    RTSFormInput__m_getIndexAt_2__pOO__xRTSPlayerLayerInterface_GPoint = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSFormInput__m_getInstance_3__pOOO&& (this AS _INTEGER64, p_layerManager AS _INTEGER64, p_aItem AS _INTEGER64, p_geographicMapCellPosition AS _INTEGER64)
+FUNCTION RTSFormInput__m_getInstance_3__pOOO__xAllBinaryLayerManager_ABCustomItem_GeographicMapCellPosition&& (this AS _INTEGER64, p_layerManager AS _INTEGER64, p_aItem AS _INTEGER64, p_geographicMapCellPosition AS _INTEGER64)
     DIM l_layerManager AS _INTEGER64
     DIM l_aItem AS _INTEGER64
     DIM l_geographicMapCellPosition AS _INTEGER64
@@ -310,26 +310,26 @@ FUNCTION RTSFormInput__m_getInstance_3__pOOO&& (this AS _INTEGER64, p_layerManag
         l_item = l_aItem
         l_layerInterfaceFactoryInterface = jm_getLayerInterfaceFactoryInterface_0((l_item))
         IF (jexc <> 0) THEN
-            RTSFormInput__m_getInstance_3__pOOO = 0
+            RTSFormInput__m_getInstance_3__pOOO__xAllBinaryLayerManager_ABCustomItem_GeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
         l_cellPoint = jm_getPoint_0((l_geographicMapCellPosition))
         IF (jexc <> 0) THEN
-            RTSFormInput__m_getInstance_3__pOOO = 0
+            RTSFormInput__m_getInstance_3__pOOO__xAllBinaryLayerManager_ABCustomItem_GeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
         IF (l_layerInterfaceFactoryInterface <> 0) THEN
             jdis = jm_put_2__hUO(RTSFormInput__uget_hashtable((this)), AllBinaryGameLayerManager__sget_ID, (l_layerManager))
             IF (jexc <> 0) THEN
-                RTSFormInput__m_getInstance_3__pOOO = 0
+                RTSFormInput__m_getInstance_3__pOOO__xAllBinaryLayerManager_ABCustomItem_GeographicMapCellPosition = 0
                 EXIT FUNCTION
             END IF
-            RTSFormInput__m_getInstance_3__pOOO = jm_getNextInstance_4__hOIII((l_layerInterfaceFactoryInterface), jm_getHashtable_0((this)), jm_getX_0((l_cellPoint)), jm_getY_0((l_cellPoint)), jm_getZ_0((l_cellPoint)))
+            RTSFormInput__m_getInstance_3__pOOO__xAllBinaryLayerManager_ABCustomItem_GeographicMapCellPosition = jm_getNextInstance_4__hOIII((l_layerInterfaceFactoryInterface), jm_getHashtable_0((this)), jm_getX_0((l_cellPoint)), jm_getY_0((l_cellPoint)), jm_getZ_0((l_cellPoint)))
             EXIT FUNCTION
         END IF
-        RTSFormInput__m_getInstance_3__pOOO = CollidableDestroyableDamageableLayer__s_getNullInstance_0
+        RTSFormInput__m_getInstance_3__pOOO__xAllBinaryLayerManager_ABCustomItem_GeographicMapCellPosition = CollidableDestroyableDamageableLayer__s_getNullInstance_0
         EXIT FUNCTION
-    RTSFormInput__m_getInstance_3__pOOO = 0
+    RTSFormInput__m_getInstance_3__pOOO__xAllBinaryLayerManager_ABCustomItem_GeographicMapCellPosition = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RTSFormInput__m_getSelectedGeographicCellPosition_0&& (this AS _INTEGER64)
@@ -338,16 +338,16 @@ FUNCTION RTSFormInput__m_getSelectedGeographicCellPosition_0&& (this AS _INTEGER
     RTSFormInput__m_getSelectedGeographicCellPosition_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSFormInput__m_setSelectedGeographicCellPosition_1__pO&& (this AS _INTEGER64, p_selectedGeographicCellPosition AS _INTEGER64)
+FUNCTION RTSFormInput__m_setSelectedGeographicCellPosition_1__pO__xGeographicMapCellPosition&& (this AS _INTEGER64, p_selectedGeographicCellPosition AS _INTEGER64)
     DIM l_selectedGeographicCellPosition AS _INTEGER64
     l_selectedGeographicCellPosition = p_selectedGeographicCellPosition
         jdis = jm_putF_3__hSOS(RTSFormInput__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("Selected GeographicMapCellPosition: ")), jm_toString_0((l_selectedGeographicCellPosition)))), (this), jr_str("setSelectedGeographicCellPosition"))
         IF (jexc <> 0) THEN
-            RTSFormInput__m_setSelectedGeographicCellPosition_1__pO = 0
+            RTSFormInput__m_setSelectedGeographicCellPosition_1__pO__xGeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
         jdis = RTSFormInput__uset_selectedGeographicCellPosition((this), (l_selectedGeographicCellPosition))
-    RTSFormInput__m_setSelectedGeographicCellPosition_1__pO = 0
+    RTSFormInput__m_setSelectedGeographicCellPosition_1__pO__xGeographicMapCellPosition = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RTSFormInput__m_isStickyItemSelected_0&& (this AS _INTEGER64)
@@ -369,11 +369,11 @@ FUNCTION RTSFormInput__m_getSelectedStickyItem_0&& (this AS _INTEGER64)
     RTSFormInput__m_getSelectedStickyItem_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSFormInput__m_setSelectedStickyItem_1__pO&& (this AS _INTEGER64, p_selectedStickyItem AS _INTEGER64)
+FUNCTION RTSFormInput__m_setSelectedStickyItem_1__pO__xABCustomItem&& (this AS _INTEGER64, p_selectedStickyItem AS _INTEGER64)
     DIM l_selectedStickyItem AS _INTEGER64
     l_selectedStickyItem = p_selectedStickyItem
         jdis = RTSFormInput__uset_selectedStickyItem((this), (l_selectedStickyItem))
-    RTSFormInput__m_setSelectedStickyItem_1__pO = 0
+    RTSFormInput__m_setSelectedStickyItem_1__pO__xABCustomItem = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RTSFormInput__m_getSelectedStickyItemIndex_0&& (this AS _INTEGER64)

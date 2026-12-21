@@ -94,7 +94,7 @@ FUNCTION PaintableForm__new_4&& (p_title AS _INTEGER64, p_items AS _INTEGER64, p
     PaintableForm__new_4 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PaintableForm__m_init_2__pOO&& (this AS _INTEGER64, p_rectangle AS _INTEGER64, p_formType AS _INTEGER64)
+FUNCTION PaintableForm__m_init_2__pOO__xRectangle_FormType&& (this AS _INTEGER64, p_rectangle AS _INTEGER64, p_formType AS _INTEGER64)
     DIM l_rectangle AS _INTEGER64
     DIM l_formType AS _INTEGER64
     DIM l_point AS _INTEGER64
@@ -103,21 +103,21 @@ FUNCTION PaintableForm__m_init_2__pOO&& (this AS _INTEGER64, p_rectangle AS _INT
         jdis = PaintableForm__uset_rectangle((this), (l_rectangle))
         l_point = jm_getPoint_0(PaintableForm__uget_rectangle((this)))
         IF (jexc <> 0) THEN
-            PaintableForm__m_init_2__pOO = 0
+            PaintableForm__m_init_2__pOO__xRectangle_FormType = 0
             EXIT FUNCTION
         END IF
         jdis = PaintableForm__uset_x((this), jm_getX_0((l_point)))
         IF (jexc <> 0) THEN
-            PaintableForm__m_init_2__pOO = 0
+            PaintableForm__m_init_2__pOO__xRectangle_FormType = 0
             EXIT FUNCTION
         END IF
         jdis = PaintableForm__uset_y((this), jm_getY_0((l_point)))
         IF (jexc <> 0) THEN
-            PaintableForm__m_init_2__pOO = 0
+            PaintableForm__m_init_2__pOO__xRectangle_FormType = 0
             EXIT FUNCTION
         END IF
         jdis = PaintableForm__uset_formType((this), (l_formType))
-    PaintableForm__m_init_2__pOO = 0
+    PaintableForm__m_init_2__pOO__xRectangle_FormType = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PaintableForm__m_getWidth_0&& (this AS _INTEGER64)

@@ -58,7 +58,7 @@ FUNCTION TextItemUserIdentifierVisitor__new_0&&
     TextItemUserIdentifierVisitor__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TextItemUserIdentifierVisitor__m_visit_1__pO&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
+FUNCTION TextItemUserIdentifierVisitor__m_visit_1__pO__xAny&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     DIM l_value AS _INTEGER64
     DIM l_charValue AS _INTEGER64
@@ -70,19 +70,19 @@ FUNCTION TextItemUserIdentifierVisitor__m_visit_1__pO&& (this AS _INTEGER64, p_a
         IF (jm_length_0((l_value)) < 2) THEN
             l_charValue = jm_charAt_1__hI((l_value), 0)
             IF (jexc <> 0) THEN
-                TextItemUserIdentifierVisitor__m_visit_1__pO = 0
+                TextItemUserIdentifierVisitor__m_visit_1__pO__xAny = 0
                 EXIT FUNCTION
             END IF
             l_stringValidationUtil = StringValidationUtil__s_getInstance_0
             IF (jexc <> 0) THEN
-                TextItemUserIdentifierVisitor__m_visit_1__pO = 0
+                TextItemUserIdentifierVisitor__m_visit_1__pO__xAny = 0
                 EXIT FUNCTION
             END IF
             IF (jm_isNumber_1__hS((l_stringValidationUtil), (l_value)) <> 0) THEN
-                TextItemUserIdentifierVisitor__m_visit_1__pO = jgetf_TRUE(BooleanFactory__s_getInstance_0)
+                TextItemUserIdentifierVisitor__m_visit_1__pO__xAny = jgetf_TRUE(BooleanFactory__s_getInstance_0)
                 EXIT FUNCTION
             ELSEIF (jm_isLetter_1__hC((this), (l_charValue)) <> 0) THEN
-                TextItemUserIdentifierVisitor__m_visit_1__pO = jgetf_TRUE(BooleanFactory__s_getInstance_0)
+                TextItemUserIdentifierVisitor__m_visit_1__pO__xAny = jgetf_TRUE(BooleanFactory__s_getInstance_0)
                 EXIT FUNCTION
             ELSE
                 DO
@@ -97,27 +97,27 @@ FUNCTION TextItemUserIdentifierVisitor__m_visit_1__pO&& (this AS _INTEGER64, p_a
                     jexc = 0
                     l_commonStrings = CommonStrings__s_getInstance_0
                     IF (jexc <> 0) THEN
-                        TextItemUserIdentifierVisitor__m_visit_1__pO = 0
+                        TextItemUserIdentifierVisitor__m_visit_1__pO__xAny = 0
                         EXIT FUNCTION
                     END IF
                     jdis = jm_put_4__hSOSU(TextItemUserIdentifierVisitor__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_VISIT((l_commonStrings)), (l_e))
                     IF (jexc <> 0) THEN
-                        TextItemUserIdentifierVisitor__m_visit_1__pO = 0
+                        TextItemUserIdentifierVisitor__m_visit_1__pO__xAny = 0
                         EXIT FUNCTION
                     END IF
                 END IF
                 IF (jexc <> 0) THEN
-                    TextItemUserIdentifierVisitor__m_visit_1__pO = 0
+                    TextItemUserIdentifierVisitor__m_visit_1__pO__xAny = 0
                     EXIT FUNCTION
                 END IF
-                TextItemUserIdentifierVisitor__m_visit_1__pO = jgetf_FALSE(BooleanFactory__s_getInstance_0)
+                TextItemUserIdentifierVisitor__m_visit_1__pO__xAny = jgetf_FALSE(BooleanFactory__s_getInstance_0)
                 EXIT FUNCTION
             END IF
         ELSE
-            TextItemUserIdentifierVisitor__m_visit_1__pO = jgetf_FALSE(BooleanFactory__s_getInstance_0)
+            TextItemUserIdentifierVisitor__m_visit_1__pO__xAny = jgetf_FALSE(BooleanFactory__s_getInstance_0)
             EXIT FUNCTION
         END IF
-    TextItemUserIdentifierVisitor__m_visit_1__pO = 0
+    TextItemUserIdentifierVisitor__m_visit_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TextItemUserIdentifierVisitor__m_isLetter_1__pC&& (this AS _INTEGER64, p_charValue AS _INTEGER64)

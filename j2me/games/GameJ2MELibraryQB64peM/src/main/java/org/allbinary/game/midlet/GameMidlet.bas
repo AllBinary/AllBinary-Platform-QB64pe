@@ -533,7 +533,7 @@ FUNCTION GameMidlet__m_startApp_0&& (this AS _INTEGER64)
     GameMidlet__m_startApp_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameMidlet__m_commandAction_2__pOO&& (this AS _INTEGER64, p_command AS _INTEGER64, p_displayable AS _INTEGER64)
+FUNCTION GameMidlet__m_commandAction_2__pOO__xCommand_Displayable&& (this AS _INTEGER64, p_command AS _INTEGER64, p_displayable AS _INTEGER64)
     DIM l_command AS _INTEGER64
     DIM l_displayable AS _INTEGER64
     DIM l_displayableAsString AS _INTEGER64
@@ -591,7 +591,7 @@ FUNCTION GameMidlet__m_commandAction_2__pOO&& (this AS _INTEGER64, p_command AS 
             l_gameCanvasRunnableInterface = l_allbinaryGameCanvasRunnableInterface
             IF (l_command = jgetf_SHOW_GAME_CANVAS((l_gameCommandsFactory))) THEN
                 IF ((jm_getCurrent_0(jm_getDisplay_0((this))) <> l_gameCanvasRunnableInterface) _ANDALSO (jm_getType_0((l_allbinaryGameCanvasRunnableInterface)) <> jm_getType_0(NullGameCanvasRunnable__sget_NULL_GAME_CANVAS_RUNNABLE))) THEN
-                    jdis = jm_setDisplay_1__hO((this), (l_gameCanvasRunnableInterface))
+                    jdis = jm_setDisplay_1__hO__xDisplayable((this), (l_gameCanvasRunnableInterface))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -606,7 +606,7 @@ FUNCTION GameMidlet__m_commandAction_2__pOO&& (this AS _INTEGER64, p_command AS 
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_setDisplay_1__hO((this), (l_gameCanvasRunnableInterface))
+                jdis = jm_setDisplay_1__hO__xDisplayable((this), (l_gameCanvasRunnableInterface))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -621,7 +621,7 @@ FUNCTION GameMidlet__m_commandAction_2__pOO&& (this AS _INTEGER64, p_command AS 
                         EXIT DO
                     END IF
                 END IF
-                jdis = jm_fireEvent_1__hO(GameMidletEventHandler__s_getInstance_0, DemoGameMidletEvent__new_2((this), jgetf_NONE(DemoGameMidletStateFactory__s_getInstance_0)))
+                jdis = jm_fireEvent_1__hO__xDemoGameMidletEvent(GameMidletEventHandler__s_getInstance_0, DemoGameMidletEvent__new_2((this), jgetf_NONE(DemoGameMidletStateFactory__s_getInstance_0)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -674,8 +674,8 @@ FUNCTION GameMidlet__m_commandAction_2__pOO&& (this AS _INTEGER64, p_command AS 
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF ((jm_size_0((l_list)) > 0) _ANDALSO (jnot(jm_isPurchased_1__hO((l_inApplicationPurchaseFactory), (l_lockableFeature))) <> 0)) THEN
-                    jdis = jm_purchase_1__hO((l_inApplicationPurchaseFactory), (l_lockableFeature))
+                IF ((jm_size_0((l_list)) > 0) _ANDALSO (jnot(jm_isPurchased_1__hO__xLockableFeature((l_inApplicationPurchaseFactory), (l_lockableFeature))) <> 0)) THEN
+                    jdis = jm_purchase_1__hO__xLockableFeature((l_inApplicationPurchaseFactory), (l_lockableFeature))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -722,7 +722,7 @@ FUNCTION GameMidlet__m_commandAction_2__pOO&& (this AS _INTEGER64, p_command AS 
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_setDisplay_1__hO((this), (l_displayable))
+                jdis = jm_setDisplay_1__hO__xDisplayable((this), (l_displayable))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -736,7 +736,7 @@ FUNCTION GameMidlet__m_commandAction_2__pOO&& (this AS _INTEGER64, p_command AS 
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_setDisplay_1__hO((this), (l_displayable))
+                jdis = jm_setDisplay_1__hO__xDisplayable((this), (l_displayable))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -779,7 +779,7 @@ FUNCTION GameMidlet__m_commandAction_2__pOO&& (this AS _INTEGER64, p_command AS 
             ELSEIF (l_command = jgetf_DEFAULT_OPTIONS((l_gameCommandsFactory))) THEN
                 l_tempDisplayable = l_displayable
                 IF jisa(jclass((l_tempDisplayable)), (jcid_GameOptionsForm)) THEN
-                    jdis = jm_setDefault_1__hO(GameFeatureFormUtil__s_getInstance_0, (l_tempDisplayable))
+                    jdis = jm_setDefault_1__hO__xCommandForm(GameFeatureFormUtil__s_getInstance_0, (l_tempDisplayable))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -797,11 +797,11 @@ FUNCTION GameMidlet__m_commandAction_2__pOO&& (this AS _INTEGER64, p_command AS 
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-            ELSEIF (jm_isHighScoreCommand_1__hO(HighScoreCommandsFactory__s_getInstance_0, (l_command)) <> 0) THEN
+            ELSEIF (jm_isHighScoreCommand_1__hO__xCommand(HighScoreCommandsFactory__s_getInstance_0, (l_command)) <> 0) THEN
                 l_tempDisplayable = l_displayable
                 IF jisa(jclass((l_tempDisplayable)), (jcid_HighScoresCanvas)) THEN
                     l_highScoresCanvas = l_tempDisplayable
-                    jdis = jm_updateCommand_1__hO((l_highScoresCanvas), (l_command))
+                    jdis = jm_updateCommand_1__hO__xCommand((l_highScoresCanvas), (l_command))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -870,7 +870,7 @@ FUNCTION GameMidlet__m_commandAction_2__pOO&& (this AS _INTEGER64, p_command AS 
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_setItemStateListener_1__hO((l_inGameOptionsForm), (l_allbinaryGameCanvasRunnableInterface))
+                jdis = jm_setItemStateListener_1__hO__xGameCanvasRunnableInterface((l_inGameOptionsForm), (l_allbinaryGameCanvasRunnableInterface))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -883,7 +883,7 @@ FUNCTION GameMidlet__m_commandAction_2__pOO&& (this AS _INTEGER64, p_command AS 
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_setDefault_1__hO(GameFeatureFormUtil__s_getInstance_0, (l_inGameOptionsForm))
+                jdis = jm_setDefault_1__hO__xInGameOptionsForm(GameFeatureFormUtil__s_getInstance_0, (l_inGameOptionsForm))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -985,7 +985,7 @@ FUNCTION GameMidlet__m_commandAction_2__pOO&& (this AS _INTEGER64, p_command AS 
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_setLoadGameForm_1__hO((this), LoadGameForm__new_4((this), jr_str("Load Game"), jm_getBackgroundBasicColor_0((l_layerManager)), jm_getForegroundBasicColor_0((l_layerManager))))
+                    jdis = jm_setLoadGameForm_1__hO__xLoadGameForm((this), LoadGameForm__new_4((this), jr_str("Load Game"), jm_getBackgroundBasicColor_0((l_layerManager)), jm_getForegroundBasicColor_0((l_layerManager))))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -1154,22 +1154,22 @@ FUNCTION GameMidlet__m_commandAction_2__pOO&& (this AS _INTEGER64, p_command AS 
             jexc = 0
             jdis = jm_put_4__hSOSU(GameMidlet__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jgetf_EXCEPTION_LABEL(GameMidlet__uget_commonStrings((this)))), jm_getLabel_0((l_command)))), (this), jgetf_COMMAND_ACTION(GameMidlet__uget_midletStrings((this))), (l_e))
             IF (jexc <> 0) THEN
-                GameMidlet__m_commandAction_2__pOO = 0
+                GameMidlet__m_commandAction_2__pOO__xCommand_Displayable = 0
                 EXIT FUNCTION
             END IF
             IF (l_command <> jgetf_EXIT_COMMAND(GameCommandsFactory__s_getInstance_0)) THEN
                 jdis = jm_exitProgress_1__hZ((this), 0)
                 IF (jexc <> 0) THEN
-                    GameMidlet__m_commandAction_2__pOO = 0
+                    GameMidlet__m_commandAction_2__pOO__xCommand_Displayable = 0
                     EXIT FUNCTION
                 END IF
             END IF
         END IF
         IF (jexc <> 0) THEN
-            GameMidlet__m_commandAction_2__pOO = 0
+            GameMidlet__m_commandAction_2__pOO__xCommand_Displayable = 0
             EXIT FUNCTION
         END IF
-    GameMidlet__m_commandAction_2__pOO = 0
+    GameMidlet__m_commandAction_2__pOO__xCommand_Displayable = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameMidlet__m_updateFullScreen_0&& (this AS _INTEGER64)
@@ -1203,15 +1203,15 @@ FUNCTION GameMidlet__m_updateFullScreen_0&& (this AS _INTEGER64)
     GameMidlet__m_updateFullScreen_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameMidlet__m_onEvent_1__pO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
+FUNCTION GameMidlet__m_onEvent_1__pO__xAllBinaryEventObject&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     l_eventObject = p_eventObject
         jdis = ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0), (this))
         IF (jexc <> 0) THEN
-            GameMidlet__m_onEvent_1__pO = 0
+            GameMidlet__m_onEvent_1__pO__xAllBinaryEventObject = 0
             EXIT FUNCTION
         END IF
-    GameMidlet__m_onEvent_1__pO = 0
+    GameMidlet__m_onEvent_1__pO__xAllBinaryEventObject = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameMidlet__m_getInputMappingInstructionsCanvas_0&& (this AS _INTEGER64)
@@ -1359,11 +1359,11 @@ FUNCTION GameMidlet__m_getGameCanvasRunnableInterface_0&& (this AS _INTEGER64)
     GameMidlet__m_getGameCanvasRunnableInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameMidlet__m_setGameCanvasRunnableInterface_1__pO&& (this AS _INTEGER64, p_gameCanvasRunnableInterface AS _INTEGER64)
+FUNCTION GameMidlet__m_setGameCanvasRunnableInterface_1__pO__xGameCanvasRunnableInterface&& (this AS _INTEGER64, p_gameCanvasRunnableInterface AS _INTEGER64)
     DIM l_gameCanvasRunnableInterface AS _INTEGER64
     l_gameCanvasRunnableInterface = p_gameCanvasRunnableInterface
         jdis = GameMidlet__uset_allbinaryGameCanvasRunnableInterface((this), (l_gameCanvasRunnableInterface))
-    GameMidlet__m_setGameCanvasRunnableInterface_1__pO = 0
+    GameMidlet__m_setGameCanvasRunnableInterface_1__pO__xGameCanvasRunnableInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameMidlet__m_createGameLayerManager_0&& (this AS _INTEGER64)
@@ -1437,12 +1437,12 @@ FUNCTION GameMidlet__m_getCurrentStateHashtable_0&& (this AS _INTEGER64)
                 EXIT FUNCTION
             END IF
             l_key = 0
-            DO WHILE (jm_hasMoreElements_1__hO(GameMidlet__uget_enumerationUtil((this)), (l_enumeration)) <> 0)
-                l_key = jm_nextElement_1__hO(GameMidlet__uget_enumerationUtil((this)), (l_enumeration))
+            DO WHILE (jm_hasMoreElements_1__hO__xEnumeration(GameMidlet__uget_enumerationUtil((this)), (l_enumeration)) <> 0)
+                l_key = jm_nextElement_1__hO__xEnumeration(GameMidlet__uget_enumerationUtil((this)), (l_enumeration))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_put_2__hOU((l_hashtable), (l_key), jm_get_1__hO((l_currentHashtable), (l_key)))
+                jdis = jm_put_2__hOU((l_hashtable), (l_key), jm_get_1__hO__xAny((l_currentHashtable), (l_key)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -1457,11 +1457,11 @@ FUNCTION GameMidlet__m_getCurrentStateHashtable_0&& (this AS _INTEGER64)
     GameMidlet__m_getCurrentStateHashtable_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameMidlet__m_setLoadGameForm_1__pO&& (this AS _INTEGER64, p_loadGameForm AS _INTEGER64)
+FUNCTION GameMidlet__m_setLoadGameForm_1__pO__xLoadGameForm&& (this AS _INTEGER64, p_loadGameForm AS _INTEGER64)
     DIM l_loadGameForm AS _INTEGER64
     l_loadGameForm = p_loadGameForm
         jdis = GameMidlet__uset_loadGameForm((this), (l_loadGameForm))
-    GameMidlet__m_setLoadGameForm_1__pO = 0
+    GameMidlet__m_setLoadGameForm_1__pO__xLoadGameForm = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameMidlet__m_getLoadGameForm_0&& (this AS _INTEGER64)

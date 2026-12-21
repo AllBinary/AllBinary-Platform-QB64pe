@@ -128,10 +128,10 @@ FUNCTION IndexedAnimation__m_isLastFrame_0&& (this AS _INTEGER64)
     IndexedAnimation__m_isLastFrame_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION IndexedAnimation__m_setSequence_1__pA&& (this AS _INTEGER64, p_sequence AS _INTEGER64)
+FUNCTION IndexedAnimation__m_setSequence_1__pA__xintA&& (this AS _INTEGER64, p_sequence AS _INTEGER64)
     DIM l_sequence AS _INTEGER64
     l_sequence = p_sequence
-    IndexedAnimation__m_setSequence_1__pA = 0
+    IndexedAnimation__m_setSequence_1__pA__xintA = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION IndexedAnimation__m_getSequence_0&& (this AS _INTEGER64)
@@ -140,25 +140,25 @@ FUNCTION IndexedAnimation__m_getSequence_0&& (this AS _INTEGER64)
     IndexedAnimation__m_getSequence_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION IndexedAnimation__m_setState_1__pO&& (this AS _INTEGER64, p_indexedAnimation AS _INTEGER64)
+FUNCTION IndexedAnimation__m_setState_1__pO__xIndexedAnimation&& (this AS _INTEGER64, p_indexedAnimation AS _INTEGER64)
     DIM l_indexedAnimation AS _INTEGER64
     l_indexedAnimation = p_indexedAnimation
         jdis = jm_setFrame_1__hI((this), jm_getFrame_0((l_indexedAnimation)))
         IF (jexc <> 0) THEN
-            IndexedAnimation__m_setState_1__pO = 0
+            IndexedAnimation__m_setState_1__pO__xIndexedAnimation = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setDx_1__hI((this), jm_getDx_0((l_indexedAnimation)))
         IF (jexc <> 0) THEN
-            IndexedAnimation__m_setState_1__pO = 0
+            IndexedAnimation__m_setState_1__pO__xIndexedAnimation = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setDy_1__hI((this), jm_getDy_0((l_indexedAnimation)))
         IF (jexc <> 0) THEN
-            IndexedAnimation__m_setState_1__pO = 0
+            IndexedAnimation__m_setState_1__pO__xIndexedAnimation = 0
             EXIT FUNCTION
         END IF
-    IndexedAnimation__m_setState_1__pO = 0
+    IndexedAnimation__m_setState_1__pO__xIndexedAnimation = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION IndexedAnimation__m_getWidth_0&& (this AS _INTEGER64)

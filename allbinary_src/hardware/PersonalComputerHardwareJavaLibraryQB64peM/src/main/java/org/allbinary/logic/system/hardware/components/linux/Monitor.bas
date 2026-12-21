@@ -56,12 +56,12 @@ FUNCTION Monitor__new_1&& (p_data AS _INTEGER64)
     Monitor__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Monitor__m_compareTo_1__pO&& (this AS _INTEGER64, p_componentInterface AS _INTEGER64)
+FUNCTION Monitor__m_compareTo_1__pO__xHardwareComponentInterface&& (this AS _INTEGER64, p_componentInterface AS _INTEGER64)
     DIM l_componentInterface AS _INTEGER64
     l_componentInterface = p_componentInterface
-        Monitor__m_compareTo_1__pO = 1
+        Monitor__m_compareTo_1__pO__xHardwareComponentInterface = 1
         EXIT FUNCTION
-    Monitor__m_compareTo_1__pO = 0
+    Monitor__m_compareTo_1__pO__xHardwareComponentInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Monitor__m_toString_0&& (this AS _INTEGER64)

@@ -164,7 +164,7 @@ FUNCTION TransformInfo__new_5&& (p_name AS _INTEGER64, p_objectFileName AS _INTE
     TransformInfo__new_5 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TransformInfo__m_override_1__pO&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
+FUNCTION TransformInfo__m_override_1__pO__xHashMap&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
     DIM l_hashMap AS _INTEGER64
     DIM l_transformInfoData AS _INTEGER64
     DIM l_stringValidationUtil AS _INTEGER64
@@ -184,17 +184,17 @@ FUNCTION TransformInfo__m_override_1__pO&& (this AS _INTEGER64, p_hashMap AS _IN
     l_hashMap = p_hashMap
         l_transformInfoData = TransformInfoData__s_getInstance_0
         IF (jexc <> 0) THEN
-            TransformInfo__m_override_1__pO = 0
+            TransformInfo__m_override_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         l_stringValidationUtil = StringValidationUtil__s_getInstance_0
         IF (jexc <> 0) THEN
-            TransformInfo__m_override_1__pO = 0
+            TransformInfo__m_override_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         l_aName = jm_get_1__hS((l_hashMap), jgetf_NAME((l_transformInfoData)))
         IF (jexc <> 0) THEN
-            TransformInfo__m_override_1__pO = 0
+            TransformInfo__m_override_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         IF (jnot(jm_isEmpty_1__hS((l_stringValidationUtil), (l_aName))) <> 0) THEN
@@ -203,38 +203,38 @@ FUNCTION TransformInfo__m_override_1__pO&& (this AS _INTEGER64, p_hashMap AS _IN
         IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
             l_stringBuffer = StringMaker__new_0
             IF (jexc <> 0) THEN
-                TransformInfo__m_override_1__pO = 0
+                TransformInfo__m_override_1__pO__xHashMap = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_append_1__hS((l_stringBuffer), jr_str("TransformInfo properties overridden for: "))
             IF (jexc <> 0) THEN
-                TransformInfo__m_override_1__pO = 0
+                TransformInfo__m_override_1__pO__xHashMap = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_append_1__hS((l_stringBuffer), jm_getName_0((this)))
             IF (jexc <> 0) THEN
-                TransformInfo__m_override_1__pO = 0
+                TransformInfo__m_override_1__pO__xHashMap = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_append_1__hS((l_stringBuffer), jr_str(CHR$(10) + " properties: "))
             IF (jexc <> 0) THEN
-                TransformInfo__m_override_1__pO = 0
+                TransformInfo__m_override_1__pO__xHashMap = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0((l_hashMap)))
             IF (jexc <> 0) THEN
-                TransformInfo__m_override_1__pO = 0
+                TransformInfo__m_override_1__pO__xHashMap = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_putF_3__hSOS(TransformInfo__uget_logUtil((this)), jm_toString_0((l_stringBuffer)), (this), jr_str("override(HashMap hashMap)"))
             IF (jexc <> 0) THEN
-                TransformInfo__m_override_1__pO = 0
+                TransformInfo__m_override_1__pO__xHashMap = 0
                 EXIT FUNCTION
             END IF
         END IF
         l_aStoreName = jm_get_1__hS((l_hashMap), jgetf_NAME(StoreFrontData__s_getInstance_0))
         IF (jexc <> 0) THEN
-            TransformInfo__m_override_1__pO = 0
+            TransformInfo__m_override_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         IF (jnot(jm_isEmpty_1__hS((l_stringValidationUtil), (l_aStoreName))) <> 0) THEN
@@ -242,7 +242,7 @@ FUNCTION TransformInfo__m_override_1__pO&& (this AS _INTEGER64, p_hashMap AS _IN
         END IF
         l_aObjectFileName = jm_get_1__hS((l_hashMap), jgetf_OBJECTFILENAME((l_transformInfoData)))
         IF (jexc <> 0) THEN
-            TransformInfo__m_override_1__pO = 0
+            TransformInfo__m_override_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         IF (jnot(jm_isEmpty_1__hS((l_stringValidationUtil), (l_aObjectFileName))) <> 0) THEN
@@ -250,111 +250,111 @@ FUNCTION TransformInfo__m_override_1__pO&& (this AS _INTEGER64, p_hashMap AS _IN
         END IF
         l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            TransformInfo__m_override_1__pO = 0
+            TransformInfo__m_override_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), URLGLOBALS__s_getMainPath_0)
         IF (jexc <> 0) THEN
-            TransformInfo__m_override_1__pO = 0
+            TransformInfo__m_override_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0))
         IF (jexc <> 0) THEN
-            TransformInfo__m_override_1__pO = 0
+            TransformInfo__m_override_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), TransformInfo__uget_storeName((this)))
         IF (jexc <> 0) THEN
-            TransformInfo__m_override_1__pO = 0
+            TransformInfo__m_override_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_SEPARATOR(AbPathData__s_getInstance_0))
         IF (jexc <> 0) THEN
-            TransformInfo__m_override_1__pO = 0
+            TransformInfo__m_override_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         l_fileAbPath = AbPath__new_2(jm_toString_0((l_stringBuffer)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
         IF (jexc <> 0) THEN
-            TransformInfo__m_override_1__pO = 0
+            TransformInfo__m_override_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         l_aObject = jm_get_1__hS((l_hashMap), jgetf_OBJECT((l_transformInfoData)))
         IF (jexc <> 0) THEN
-            TransformInfo__m_override_1__pO = 0
+            TransformInfo__m_override_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         IF (jnot(jm_isEmpty_1__hS((l_stringValidationUtil), (l_aObject))) <> 0) THEN
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_putF_3__hSOS(TransformInfo__uget_logUtil((this)), jr_concat(jr_str("TransformInfo override view Object for: "), jm_getName_0((this))), (this), jr_str("override(HashMap hashMap)"))
                 IF (jexc <> 0) THEN
-                    TransformInfo__m_override_1__pO = 0
+                    TransformInfo__m_override_1__pO__xHashMap = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            l_fileDataString = jm_get_1__hO(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION(TransformInfoObjectData__s_getInstance_0), jgetf_ENCRYPTED_EXTENSION(TransformInfoObjectData__s_getInstance_0)), AbPath__new_2(jm_toString_0((l_fileAbPath)), (l_aObject)))
+            l_fileDataString = jm_get_1__hO__xAbPath(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION(TransformInfoObjectData__s_getInstance_0), jgetf_ENCRYPTED_EXTENSION(TransformInfoObjectData__s_getInstance_0)), AbPath__new_2(jm_toString_0((l_fileAbPath)), (l_aObject)))
             IF (jexc <> 0) THEN
-                TransformInfo__m_override_1__pO = 0
+                TransformInfo__m_override_1__pO__xHashMap = 0
                 EXIT FUNCTION
             END IF
             IF (l_fileDataString <> 0) THEN
                 jdis = TransformInfo__uset_anyType((this), (l_fileDataString))
             END IF
         END IF
-        IF (jnot(jm_isEmpty_1__hO((l_stringValidationUtil), jm_get_1__hS((l_hashMap), jgetf_OBJECTCONFIG((l_transformInfoData))))) <> 0) THEN
+        IF (jnot(jm_isEmpty_1__hO__xString((l_stringValidationUtil), jm_get_1__hS((l_hashMap), jgetf_OBJECTCONFIG((l_transformInfoData))))) <> 0) THEN
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_putF_3__hSOS(TransformInfo__uget_logUtil((this)), jr_concat(jr_str("TransformInfo override ObjectConfig for: "), jm_getName_0((this))), (this), jr_str("override(HashMap hashMap)"))
                 IF (jexc <> 0) THEN
-                    TransformInfo__m_override_1__pO = 0
+                    TransformInfo__m_override_1__pO__xHashMap = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            jdis = jm_setObjectConfig_1__hO((this), jm_get_1__hS((l_hashMap), jgetf_OBJECTCONFIG((l_transformInfoData))))
+            jdis = jm_setObjectConfig_1__hO__xString((this), jm_get_1__hS((l_hashMap), jgetf_OBJECTCONFIG((l_transformInfoData))))
             IF (jexc <> 0) THEN
-                TransformInfo__m_override_1__pO = 0
+                TransformInfo__m_override_1__pO__xHashMap = 0
                 EXIT FUNCTION
             END IF
         END IF
         l_objectConfigFileName = jm_get_1__hS((l_hashMap), jgetf_OBJECTCONFIGFILENAME((l_transformInfoData)))
         IF (jexc <> 0) THEN
-            TransformInfo__m_override_1__pO = 0
+            TransformInfo__m_override_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         IF (jnot(jm_isEmpty_1__hS((l_stringValidationUtil), (l_objectConfigFileName))) <> 0) THEN
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_putF_3__hSOS(TransformInfo__uget_logUtil((this)), jr_concat(jr_str("TransformInfo override ObjectConfig File for: "), jm_getName_0((this))), (this), jr_str("override(HashMap hashMap)"))
                 IF (jexc <> 0) THEN
-                    TransformInfo__m_override_1__pO = 0
+                    TransformInfo__m_override_1__pO__xHashMap = 0
                     EXIT FUNCTION
                 END IF
             END IF
             jdis = jm_setObjectConfigFile_1__hS((this), (l_objectConfigFileName))
             IF (jexc <> 0) THEN
-                TransformInfo__m_override_1__pO = 0
+                TransformInfo__m_override_1__pO__xHashMap = 0
                 EXIT FUNCTION
             END IF
         END IF
         l_type = jm_get_1__hS((l_hashMap), jgetf_NAME(OutputTypeData__s_getInstance_0))
         IF (jexc <> 0) THEN
-            TransformInfo__m_override_1__pO = 0
+            TransformInfo__m_override_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         IF (jnot(jm_isEmpty_1__hS((l_stringValidationUtil), (l_type))) <> 0) THEN
             IF (jm_getObjectConfigInterface_0((this)) = 0) THEN
-                jdis = jm_setObjectConfigInterface_1__hO((this), TransformInfoObjectConfig__new_1((this)))
+                jdis = jm_setObjectConfigInterface_1__hO__xTransformInfoObjectConfig((this), TransformInfoObjectConfig__new_1((this)))
                 IF (jexc <> 0) THEN
-                    TransformInfo__m_override_1__pO = 0
+                    TransformInfo__m_override_1__pO__xHashMap = 0
                     EXIT FUNCTION
                 END IF
             END IF
             jdis = jm_setOutputTypeName_1__hS(jm_getObjectConfigInterface_0((this)), (l_type))
             IF (jexc <> 0) THEN
-                TransformInfo__m_override_1__pO = 0
+                TransformInfo__m_override_1__pO__xHashMap = 0
                 EXIT FUNCTION
             END IF
         END IF
         l_aTemplateFileName = jm_get_1__hS((l_hashMap), jgetf_TEMPLATEFILENAME((l_transformInfoData)))
         IF (jexc <> 0) THEN
-            TransformInfo__m_override_1__pO = 0
+            TransformInfo__m_override_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         IF (jnot(jm_isEmpty_1__hS((l_stringValidationUtil), (l_aTemplateFileName))) <> 0) THEN
@@ -362,20 +362,20 @@ FUNCTION TransformInfo__m_override_1__pO&& (this AS _INTEGER64, p_hashMap AS _IN
         END IF
         l_aTemplate = jm_get_1__hS((l_hashMap), jgetf_TEMPLATE((l_transformInfoData)))
         IF (jexc <> 0) THEN
-            TransformInfo__m_override_1__pO = 0
+            TransformInfo__m_override_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         IF (jnot(jm_isEmpty_1__hS((l_stringValidationUtil), (l_aTemplate))) <> 0) THEN
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_putF_3__hSOS(TransformInfo__uget_logUtil((this)), jr_concat(jr_str("TransformInfo override Template for: "), jm_getName_0((this))), (this), jr_str("override(HashMap hashMap)"))
                 IF (jexc <> 0) THEN
-                    TransformInfo__m_override_1__pO = 0
+                    TransformInfo__m_override_1__pO__xHashMap = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            l_fileDataString = jm_get_1__hO(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0), jgetf_ENCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0)), AbPath__new_2(jm_toString_0((l_fileAbPath)), (l_aTemplate)))
+            l_fileDataString = jm_get_1__hO__xAbPath(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0), jgetf_ENCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0)), AbPath__new_2(jm_toString_0((l_fileAbPath)), (l_aTemplate)))
             IF (jexc <> 0) THEN
-                TransformInfo__m_override_1__pO = 0
+                TransformInfo__m_override_1__pO__xHashMap = 0
                 EXIT FUNCTION
             END IF
             IF (jnot(jm_isEmpty_1__hS((l_stringValidationUtil), (l_fileDataString))) <> 0) THEN
@@ -384,7 +384,7 @@ FUNCTION TransformInfo__m_override_1__pO&& (this AS _INTEGER64, p_hashMap AS _IN
         END IF
         l_aDataFileName = jm_get_1__hS((l_hashMap), jgetf_DATAFILENAME((l_transformInfoData)))
         IF (jexc <> 0) THEN
-            TransformInfo__m_override_1__pO = 0
+            TransformInfo__m_override_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         IF (jnot(jm_isEmpty_1__hS((l_stringValidationUtil), (l_aDataFileName))) <> 0) THEN
@@ -392,20 +392,20 @@ FUNCTION TransformInfo__m_override_1__pO&& (this AS _INTEGER64, p_hashMap AS _IN
         END IF
         l_aData = jm_get_1__hS((l_hashMap), jgetf_DATA((l_transformInfoData)))
         IF (jexc <> 0) THEN
-            TransformInfo__m_override_1__pO = 0
+            TransformInfo__m_override_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         IF (jnot(jm_isEmpty_1__hS((l_stringValidationUtil), (l_aData))) <> 0) THEN
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_putF_3__hSOS(TransformInfo__uget_logUtil((this)), jr_concat(jr_str("TransformInfo override Data for: "), jm_getName_0((this))), (this), jr_str("override(HashMap hashMap)"))
                 IF (jexc <> 0) THEN
-                    TransformInfo__m_override_1__pO = 0
+                    TransformInfo__m_override_1__pO__xHashMap = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            l_fileDataString = jm_get_1__hO(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION(TransformInfoDataData__s_getInstance_0), jgetf_ENCRYPTED_EXTENSION(TransformInfoDataData__s_getInstance_0)), AbPath__new_2(jm_toString_0((l_fileAbPath)), (l_aData)))
+            l_fileDataString = jm_get_1__hO__xAbPath(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION(TransformInfoDataData__s_getInstance_0), jgetf_ENCRYPTED_EXTENSION(TransformInfoDataData__s_getInstance_0)), AbPath__new_2(jm_toString_0((l_fileAbPath)), (l_aData)))
             IF (jexc <> 0) THEN
-                TransformInfo__m_override_1__pO = 0
+                TransformInfo__m_override_1__pO__xHashMap = 0
                 EXIT FUNCTION
             END IF
             IF (jnot(jm_isEmpty_1__hS((l_stringValidationUtil), (l_fileDataString))) <> 0) THEN
@@ -415,98 +415,98 @@ FUNCTION TransformInfo__m_override_1__pO&& (this AS _INTEGER64, p_hashMap AS _IN
         IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
             l_stringBuffer = StringMaker__new_0
             IF (jexc <> 0) THEN
-                TransformInfo__m_override_1__pO = 0
+                TransformInfo__m_override_1__pO__xHashMap = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_append_1__hS((l_stringBuffer), jr_str("Name: "))
             IF (jexc <> 0) THEN
-                TransformInfo__m_override_1__pO = 0
+                TransformInfo__m_override_1__pO__xHashMap = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_append_1__hS((l_stringBuffer), (l_aName))
             IF (jexc <> 0) THEN
-                TransformInfo__m_override_1__pO = 0
+                TransformInfo__m_override_1__pO__xHashMap = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_append_1__hS((l_stringBuffer), jr_str(CHR$(10) + "Temp Object File: "))
             IF (jexc <> 0) THEN
-                TransformInfo__m_override_1__pO = 0
+                TransformInfo__m_override_1__pO__xHashMap = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_append_1__hS((l_stringBuffer), (l_aObject))
             IF (jexc <> 0) THEN
-                TransformInfo__m_override_1__pO = 0
+                TransformInfo__m_override_1__pO__xHashMap = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_append_1__hS((l_stringBuffer), jr_str(CHR$(10) + "Temp Object Config File: "))
             IF (jexc <> 0) THEN
-                TransformInfo__m_override_1__pO = 0
+                TransformInfo__m_override_1__pO__xHashMap = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0(jm_getObjectConfigFilePath_0((this))))
             IF (jexc <> 0) THEN
-                TransformInfo__m_override_1__pO = 0
+                TransformInfo__m_override_1__pO__xHashMap = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_append_1__hS((l_stringBuffer), jr_str(CHR$(10) + "Temp Template File: "))
             IF (jexc <> 0) THEN
-                TransformInfo__m_override_1__pO = 0
+                TransformInfo__m_override_1__pO__xHashMap = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_append_1__hS((l_stringBuffer), (l_aTemplate))
             IF (jexc <> 0) THEN
-                TransformInfo__m_override_1__pO = 0
+                TransformInfo__m_override_1__pO__xHashMap = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_append_1__hS((l_stringBuffer), jr_str(CHR$(10) + "Temp Data File: "))
             IF (jexc <> 0) THEN
-                TransformInfo__m_override_1__pO = 0
+                TransformInfo__m_override_1__pO__xHashMap = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_append_1__hS((l_stringBuffer), (l_aData))
             IF (jexc <> 0) THEN
-                TransformInfo__m_override_1__pO = 0
+                TransformInfo__m_override_1__pO__xHashMap = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_append_1__hS((l_stringBuffer), jr_str(CHR$(10) + "Store Name: "))
             IF (jexc <> 0) THEN
-                TransformInfo__m_override_1__pO = 0
+                TransformInfo__m_override_1__pO__xHashMap = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_append_1__hS((l_stringBuffer), (l_aStoreName))
             IF (jexc <> 0) THEN
-                TransformInfo__m_override_1__pO = 0
+                TransformInfo__m_override_1__pO__xHashMap = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_append_1__hS((l_stringBuffer), jr_str(CHR$(10) + "ObjectFile: "))
             IF (jexc <> 0) THEN
-                TransformInfo__m_override_1__pO = 0
+                TransformInfo__m_override_1__pO__xHashMap = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_append_1((l_stringBuffer), jr_strOf(jm_getObjectFile_0((this))))
             IF (jexc <> 0) THEN
-                TransformInfo__m_override_1__pO = 0
+                TransformInfo__m_override_1__pO__xHashMap = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_append_1__hS((l_stringBuffer), jr_str("->TransformInfo"))
             IF (jexc <> 0) THEN
-                TransformInfo__m_override_1__pO = 0
+                TransformInfo__m_override_1__pO__xHashMap = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_putF_3__hSOS(TransformInfo__uget_logUtil((this)), jm_toString_0((l_stringBuffer)), (this), jr_str("TransformInfoInterface(HashMap)"))
             IF (jexc <> 0) THEN
-                TransformInfo__m_override_1__pO = 0
+                TransformInfo__m_override_1__pO__xHashMap = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORY(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
             jdis = jm_putF_3__hOOS(TransformInfo__uget_logUtil((this)), jm_log_0((this)), (this), jr_str("override"))
             IF (jexc <> 0) THEN
-                TransformInfo__m_override_1__pO = 0
+                TransformInfo__m_override_1__pO__xHashMap = 0
                 EXIT FUNCTION
             END IF
         END IF
-    TransformInfo__m_override_1__pO = 0
+    TransformInfo__m_override_1__pO__xHashMap = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TransformInfo__m_log_0&& (this AS _INTEGER64)
@@ -621,11 +621,11 @@ FUNCTION TransformInfo__m_getStoreName_0&& (this AS _INTEGER64)
     TransformInfo__m_getStoreName_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TransformInfo__m_setObject_1__pO&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
+FUNCTION TransformInfo__m_setObject_1__pO__xAny&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     l_anyType = p_anyType
         jdis = TransformInfo__uset_anyType((this), (l_anyType))
-    TransformInfo__m_setObject_1__pO = 0
+    TransformInfo__m_setObject_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TransformInfo__m_setObjectFile_1__pS&& (this AS _INTEGER64, p_value AS _INTEGER64)
@@ -1104,11 +1104,11 @@ FUNCTION TransformInfo__m_getObjectConfigInterface_0&& (this AS _INTEGER64)
     TransformInfo__m_getObjectConfigInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TransformInfo__m_setObjectConfigInterface_1__pO&& (this AS _INTEGER64, p_objectConfigInterface AS _INTEGER64)
+FUNCTION TransformInfo__m_setObjectConfigInterface_1__pO__xTransformInfoObjectConfigInterface&& (this AS _INTEGER64, p_objectConfigInterface AS _INTEGER64)
     DIM l_objectConfigInterface AS _INTEGER64
     l_objectConfigInterface = p_objectConfigInterface
         jdis = TransformInfo__uset_objectConfigInterface((this), (l_objectConfigInterface))
-    TransformInfo__m_setObjectConfigInterface_1__pO = 0
+    TransformInfo__m_setObjectConfigInterface_1__pO__xTransformInfoObjectConfigInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

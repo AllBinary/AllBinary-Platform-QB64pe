@@ -101,7 +101,7 @@ FUNCTION ImageUnifierUtil__m_getDefaultConfiguration_0&& (this AS _INTEGER64)
     ImageUnifierUtil__m_getDefaultConfiguration_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageUnifierUtil__m_getImage_2__pAO&& (this AS _INTEGER64, p_bufferedImageArray AS _INTEGER64, p_imageUnifierProperties AS _INTEGER64)
+FUNCTION ImageUnifierUtil__m_getImage_2__pAO__xBufferedImageA_ImageUnifierProperties&& (this AS _INTEGER64, p_bufferedImageArray AS _INTEGER64, p_imageUnifierProperties AS _INTEGER64)
     DIM l_bufferedImageArray AS _INTEGER64
     DIM l_imageUnifierProperties AS _INTEGER64
     DIM l_newBufferedImage AS _INTEGER64
@@ -118,22 +118,22 @@ FUNCTION ImageUnifierUtil__m_getImage_2__pAO&& (this AS _INTEGER64, p_bufferedIm
     l_imageUnifierProperties = p_imageUnifierProperties
         l_newBufferedImage = jm_create_2__hII(ImageUnifierUtil__uget_imageUtil((this)), jm_getWidth_0((l_imageUnifierProperties)), jm_getHeight_0((l_imageUnifierProperties)))
         IF (jexc <> 0) THEN
-            ImageUnifierUtil__m_getImage_2__pAO = 0
+            ImageUnifierUtil__m_getImage_2__pAO__xBufferedImageA_ImageUnifierProperties = 0
             EXIT FUNCTION
         END IF
         l_commonLabels = CommonLabels__s_getInstance_0
         IF (jexc <> 0) THEN
-            ImageUnifierUtil__m_getImage_2__pAO = 0
+            ImageUnifierUtil__m_getImage_2__pAO__xBufferedImageA_ImageUnifierProperties = 0
             EXIT FUNCTION
         END IF
         jdis = jm_putF_3__hSOS(ImageUnifierUtil__uget_logUtil((this)), jr_concat(jr_concat(jr_concat(jr_concat(jr_str("Setting Image - "), jgetf_WIDTH_LABEL((l_commonLabels))), jr_strOf(jm_getWidth_0((l_newBufferedImage)))), jgetf_HEIGHT_LABEL((l_commonLabels))), jr_strOf(jm_getHeight_0((l_newBufferedImage)))), (this), jr_str("getImage"))
         IF (jexc <> 0) THEN
-            ImageUnifierUtil__m_getImage_2__pAO = 0
+            ImageUnifierUtil__m_getImage_2__pAO__xBufferedImageA_ImageUnifierProperties = 0
             EXIT FUNCTION
         END IF
         l_g = jm_createGraphics_0((l_newBufferedImage))
         IF (jexc <> 0) THEN
-            ImageUnifierUtil__m_getImage_2__pAO = 0
+            ImageUnifierUtil__m_getImage_2__pAO__xBufferedImageA_ImageUnifierProperties = 0
             EXIT FUNCTION
         END IF
         l_columnIndex = 0
@@ -175,17 +175,17 @@ FUNCTION ImageUnifierUtil__m_getImage_2__pAO&& (this AS _INTEGER64, p_bufferedIm
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            ImageUnifierUtil__m_getImage_2__pAO = 0
+            ImageUnifierUtil__m_getImage_2__pAO__xBufferedImageA_ImageUnifierProperties = 0
             EXIT FUNCTION
         END IF
         jdis = jm_dispose_0((l_g))
         IF (jexc <> 0) THEN
-            ImageUnifierUtil__m_getImage_2__pAO = 0
+            ImageUnifierUtil__m_getImage_2__pAO__xBufferedImageA_ImageUnifierProperties = 0
             EXIT FUNCTION
         END IF
-        ImageUnifierUtil__m_getImage_2__pAO = l_newBufferedImage
+        ImageUnifierUtil__m_getImage_2__pAO__xBufferedImageA_ImageUnifierProperties = l_newBufferedImage
         EXIT FUNCTION
-    ImageUnifierUtil__m_getImage_2__pAO = 0
+    ImageUnifierUtil__m_getImage_2__pAO__xBufferedImageA_ImageUnifierProperties = 0
     EXIT FUNCTION
 END FUNCTION
 

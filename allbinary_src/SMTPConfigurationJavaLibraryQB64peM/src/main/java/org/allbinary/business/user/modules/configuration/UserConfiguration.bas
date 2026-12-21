@@ -113,11 +113,11 @@ FUNCTION UserConfiguration__m_getUserEmailConfigurationInterface_0&& (this AS _I
     UserConfiguration__m_getUserEmailConfigurationInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION UserConfiguration__m_setUserEmailConfigurationInterface_1__pO&& (this AS _INTEGER64, p_userEmailConfigurationInterface AS _INTEGER64)
+FUNCTION UserConfiguration__m_setUserEmailConfigurationInterface_1__pO__xUserEmailConfigurationInterface&& (this AS _INTEGER64, p_userEmailConfigurationInterface AS _INTEGER64)
     DIM l_userEmailConfigurationInterface AS _INTEGER64
     l_userEmailConfigurationInterface = p_userEmailConfigurationInterface
         jdis = UserConfiguration__uset_userEmailConfigurationInterface((this), (l_userEmailConfigurationInterface))
-    UserConfiguration__m_setUserEmailConfigurationInterface_1__pO = 0
+    UserConfiguration__m_setUserEmailConfigurationInterface_1__pO__xUserEmailConfigurationInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UserConfiguration__m_getTimeCreated_0&& (this AS _INTEGER64)
@@ -132,18 +132,18 @@ FUNCTION UserConfiguration__m_getTimeLastModified_0&& (this AS _INTEGER64)
     UserConfiguration__m_getTimeLastModified_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION UserConfiguration__m_setTimeCreated_1__pO&& (this AS _INTEGER64, p_timeCreated AS _INTEGER64)
+FUNCTION UserConfiguration__m_setTimeCreated_1__pO__xTimeCreated&& (this AS _INTEGER64, p_timeCreated AS _INTEGER64)
     DIM l_timeCreated AS _INTEGER64
     l_timeCreated = p_timeCreated
         jdis = UserConfiguration__uset_timeCreated((this), (l_timeCreated))
-    UserConfiguration__m_setTimeCreated_1__pO = 0
+    UserConfiguration__m_setTimeCreated_1__pO__xTimeCreated = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION UserConfiguration__m_setTimeLastModified_1__pO&& (this AS _INTEGER64, p_timeLastModified AS _INTEGER64)
+FUNCTION UserConfiguration__m_setTimeLastModified_1__pO__xTimeLastModified&& (this AS _INTEGER64, p_timeLastModified AS _INTEGER64)
     DIM l_timeLastModified AS _INTEGER64
     l_timeLastModified = p_timeLastModified
         jdis = UserConfiguration__uset_timeLastModified((this), (l_timeLastModified))
-    UserConfiguration__m_setTimeLastModified_1__pO = 0
+    UserConfiguration__m_setTimeLastModified_1__pO__xTimeLastModified = 0
     EXIT FUNCTION
 END FUNCTION
 

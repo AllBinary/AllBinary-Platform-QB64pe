@@ -61,7 +61,7 @@ FUNCTION AdvancedRTSLayerFormFactory__init_2&& (this AS _INTEGER64, p_label AS _
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_scrollSelectionForm = RTSScrollSelectionFormFactory__s_getInstance_2__hSA((l_label), (l_items))
+            l_scrollSelectionForm = RTSScrollSelectionFormFactory__s_getInstance_2__hSA__xString_ABCustomItemA((l_label), (l_items))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -101,12 +101,12 @@ FUNCTION AdvancedRTSLayerFormFactory__new_2&& (p_label AS _INTEGER64, p_itemArra
     AdvancedRTSLayerFormFactory__new_2 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AdvancedRTSLayerFormFactory__m_getInstance_1__pO&& (this AS _INTEGER64, p_rtsLayer AS _INTEGER64)
+FUNCTION AdvancedRTSLayerFormFactory__m_getInstance_1__pO__xRTSLayer&& (this AS _INTEGER64, p_rtsLayer AS _INTEGER64)
     DIM l_rtsLayer AS _INTEGER64
     l_rtsLayer = p_rtsLayer
-        AdvancedRTSLayerFormFactory__m_getInstance_1__pO = AdvancedRTSLayerFormFactory__uget_scrollSelectionForm((this))
+        AdvancedRTSLayerFormFactory__m_getInstance_1__pO__xRTSLayer = AdvancedRTSLayerFormFactory__uget_scrollSelectionForm((this))
         EXIT FUNCTION
-    AdvancedRTSLayerFormFactory__m_getInstance_1__pO = 0
+    AdvancedRTSLayerFormFactory__m_getInstance_1__pO__xRTSLayer = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -98,17 +98,17 @@ FUNCTION EmailServerConfiguration__init_1&& (this AS _INTEGER64, p_hashMap AS _I
                 EXIT FUNCTION
             END IF
         END IF
-        jdis = jm_setAccountName_1__hO((this), jm_get_1__hS((l_hashMap), EmailServerConfigurationData__sget_ACCOUNT))
+        jdis = jm_setAccountName_1__hO__xString((this), jm_get_1__hS((l_hashMap), EmailServerConfigurationData__sget_ACCOUNT))
         IF (jexc <> 0) THEN
             EmailServerConfiguration__init_1 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setPassword_1__hO((this), jm_get_1__hS((l_hashMap), EmailServerConfigurationData__sget_PASSWORD))
+        jdis = jm_setPassword_1__hO__xString((this), jm_get_1__hS((l_hashMap), EmailServerConfigurationData__sget_PASSWORD))
         IF (jexc <> 0) THEN
             EmailServerConfiguration__init_1 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setSmtpServer_1__hO((this), jm_get_1__hS((l_hashMap), EmailServerConfigurationData__sget_SERVER))
+        jdis = jm_setSmtpServer_1__hO__xString((this), jm_get_1__hS((l_hashMap), EmailServerConfigurationData__sget_SERVER))
         IF (jexc <> 0) THEN
             EmailServerConfiguration__init_1 = 0
             EXIT FUNCTION

@@ -78,14 +78,14 @@ FUNCTION ImageRotationUtil__new_0&&
     ImageRotationUtil__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageRotationUtil__m_createRotatedImage_2__pOI&& (this AS _INTEGER64, p_originalImage AS _INTEGER64, p_rotationInDegrees AS _INTEGER64)
+FUNCTION ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int&& (this AS _INTEGER64, p_originalImage AS _INTEGER64, p_rotationInDegrees AS _INTEGER64)
     DIM l_originalImage AS _INTEGER64
     DIM l_rotationInDegrees AS _INTEGER64
     l_originalImage = p_originalImage
     l_rotationInDegrees = p_rotationInDegrees
-        ImageRotationUtil__m_createRotatedImage_2__pOI = l_originalImage
+        ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int = l_originalImage
         EXIT FUNCTION
-    ImageRotationUtil__m_createRotatedImage_2__pOI = 0
+    ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int = 0
     EXIT FUNCTION
 END FUNCTION
 

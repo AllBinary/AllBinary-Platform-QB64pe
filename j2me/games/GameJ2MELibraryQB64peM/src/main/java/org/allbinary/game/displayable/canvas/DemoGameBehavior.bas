@@ -81,77 +81,77 @@ FUNCTION DemoGameBehavior__m_init_0&& (this AS _INTEGER64)
     DemoGameBehavior__m_init_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DemoGameBehavior__m_pause_1__pO&& (this AS _INTEGER64, p_allBinaryGameCanvas AS _INTEGER64)
+FUNCTION DemoGameBehavior__m_pause_1__pO__xAllBinaryGameCanvas&& (this AS _INTEGER64, p_allBinaryGameCanvas AS _INTEGER64)
     DIM l_allBinaryGameCanvas AS _INTEGER64
     l_allBinaryGameCanvas = p_allBinaryGameCanvas
-    DemoGameBehavior__m_pause_1__pO = 0
+    DemoGameBehavior__m_pause_1__pO__xAllBinaryGameCanvas = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DemoGameBehavior__m_unPause_1__pO&& (this AS _INTEGER64, p_allBinaryGameCanvas AS _INTEGER64)
+FUNCTION DemoGameBehavior__m_unPause_1__pO__xAllBinaryGameCanvas&& (this AS _INTEGER64, p_allBinaryGameCanvas AS _INTEGER64)
     DIM l_allBinaryGameCanvas AS _INTEGER64
     l_allBinaryGameCanvas = p_allBinaryGameCanvas
-    DemoGameBehavior__m_unPause_1__pO = 0
+    DemoGameBehavior__m_unPause_1__pO__xAllBinaryGameCanvas = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DemoGameBehavior__m_updateTouch_1__pO&& (this AS _INTEGER64, p_allBinaryGameCanvas AS _INTEGER64)
+FUNCTION DemoGameBehavior__m_updateTouch_1__pO__xAllBinaryGameCanvas&& (this AS _INTEGER64, p_allBinaryGameCanvas AS _INTEGER64)
     DIM l_allBinaryGameCanvas AS _INTEGER64
     l_allBinaryGameCanvas = p_allBinaryGameCanvas
-    DemoGameBehavior__m_updateTouch_1__pO = 0
+    DemoGameBehavior__m_updateTouch_1__pO__xAllBinaryGameCanvas = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DemoGameBehavior__m_updateScreenButtonPaintable_1__pO&& (this AS _INTEGER64, p_allBinaryGameCanvas AS _INTEGER64)
+FUNCTION DemoGameBehavior__m_updateScreenButtonPaintable_1__pO__xAllBinaryGameCanvas&& (this AS _INTEGER64, p_allBinaryGameCanvas AS _INTEGER64)
     DIM l_allBinaryGameCanvas AS _INTEGER64
     l_allBinaryGameCanvas = p_allBinaryGameCanvas
         jdis = jm_setTouchPaintableP_1__hU((l_allBinaryGameCanvas), NullPaintable__s_getInstance_0)
         IF (jexc <> 0) THEN
-            DemoGameBehavior__m_updateScreenButtonPaintable_1__pO = 0
+            DemoGameBehavior__m_updateScreenButtonPaintable_1__pO__xAllBinaryGameCanvas = 0
             EXIT FUNCTION
         END IF
-    DemoGameBehavior__m_updateScreenButtonPaintable_1__pO = 0
+    DemoGameBehavior__m_updateScreenButtonPaintable_1__pO__xAllBinaryGameCanvas = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DemoGameBehavior__m_setGameState_1__pO&& (this AS _INTEGER64, p_allBinaryGameCanvas AS _INTEGER64)
+FUNCTION DemoGameBehavior__m_setGameState_1__pO__xAllBinaryGameCanvas&& (this AS _INTEGER64, p_allBinaryGameCanvas AS _INTEGER64)
     DIM l_allBinaryGameCanvas AS _INTEGER64
     l_allBinaryGameCanvas = p_allBinaryGameCanvas
-    DemoGameBehavior__m_setGameState_1__pO = 0
+    DemoGameBehavior__m_setGameState_1__pO__xAllBinaryGameCanvas = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DemoGameBehavior__m_removeAllGameKeyInputListeners_1__pO&& (this AS _INTEGER64, p_allBinaryGameCanvas AS _INTEGER64)
+FUNCTION DemoGameBehavior__m_removeAllGameKeyInputListeners_1__pO__xAllBinaryGameCanvas&& (this AS _INTEGER64, p_allBinaryGameCanvas AS _INTEGER64)
     DIM l_allBinaryGameCanvas AS _INTEGER64
     l_allBinaryGameCanvas = p_allBinaryGameCanvas
-    DemoGameBehavior__m_removeAllGameKeyInputListeners_1__pO = 0
+    DemoGameBehavior__m_removeAllGameKeyInputListeners_1__pO__xAllBinaryGameCanvas = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DemoGameBehavior__m_updateEndGameProcessor_1__pO&& (this AS _INTEGER64, p_allBinaryGameCanvas AS _INTEGER64)
+FUNCTION DemoGameBehavior__m_updateEndGameProcessor_1__pO__xAllBinaryGameCanvas&& (this AS _INTEGER64, p_allBinaryGameCanvas AS _INTEGER64)
     DIM l_allBinaryGameCanvas AS _INTEGER64
     l_allBinaryGameCanvas = p_allBinaryGameCanvas
-    DemoGameBehavior__m_updateEndGameProcessor_1__pO = 0
+    DemoGameBehavior__m_updateEndGameProcessor_1__pO__xAllBinaryGameCanvas = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DemoGameBehavior__m_buildGame_1__pO&& (this AS _INTEGER64, p_allBinaryGameCanvas AS _INTEGER64)
+FUNCTION DemoGameBehavior__m_buildGame_1__pO__xAllBinaryGameCanvas&& (this AS _INTEGER64, p_allBinaryGameCanvas AS _INTEGER64)
     DIM l_allBinaryGameCanvas AS _INTEGER64
     l_allBinaryGameCanvas = p_allBinaryGameCanvas
-    DemoGameBehavior__m_buildGame_1__pO = 0
+    DemoGameBehavior__m_buildGame_1__pO__xAllBinaryGameCanvas = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DemoGameBehavior__m_run_1__pO&& (this AS _INTEGER64, p_allBinaryGameCanvas AS _INTEGER64)
+FUNCTION DemoGameBehavior__m_run_1__pO__xAllBinaryGameCanvas&& (this AS _INTEGER64, p_allBinaryGameCanvas AS _INTEGER64)
     DIM l_allBinaryGameCanvas AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
     l_allBinaryGameCanvas = p_allBinaryGameCanvas
         l_commonStrings = CommonStrings__s_getInstance_0
         IF (jexc <> 0) THEN
-            DemoGameBehavior__m_run_1__pO = 0
+            DemoGameBehavior__m_run_1__pO__xAllBinaryGameCanvas = 0
             EXIT FUNCTION
         END IF
         jdis = jm_putF_3__hSOS(DemoGameBehavior__uget_logUtil((this)), jm_toString_0(jgetf_BOT(GameTypeFactory__s_getInstance_0)), (this), jgetf_RUN((l_commonStrings)))
         IF (jexc <> 0) THEN
-            DemoGameBehavior__m_run_1__pO = 0
+            DemoGameBehavior__m_run_1__pO__xAllBinaryGameCanvas = 0
             EXIT FUNCTION
         END IF
-    DemoGameBehavior__m_run_1__pO = 0
+    DemoGameBehavior__m_run_1__pO__xAllBinaryGameCanvas = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DemoGameBehavior__m_setHighScore_6__pOOSLZZ&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_allBinaryGameCanvas AS _INTEGER64, p_name AS _INTEGER64, p_score AS _INTEGER64, p_autoSubmit AS _INTEGER64, p_isLast AS _INTEGER64)
+FUNCTION DemoGameBehavior__m_setHighScore_6__pOOSLZZ__xAbeClientInformationInterface_AllBinaryGameCanvas_String_long_boolean_boolean&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_allBinaryGameCanvas AS _INTEGER64, p_name AS _INTEGER64, p_score AS _INTEGER64, p_autoSubmit AS _INTEGER64, p_isLast AS _INTEGER64)
     DIM l_abeClientInformation AS _INTEGER64
     DIM l_allBinaryGameCanvas AS _INTEGER64
     DIM l_name AS _INTEGER64
@@ -164,7 +164,7 @@ FUNCTION DemoGameBehavior__m_setHighScore_6__pOOSLZZ&& (this AS _INTEGER64, p_ab
     l_score = p_score
     l_autoSubmit = p_autoSubmit
     l_isLast = p_isLast
-    DemoGameBehavior__m_setHighScore_6__pOOSLZZ = 0
+    DemoGameBehavior__m_setHighScore_6__pOOSLZZ__xAbeClientInformationInterface_AllBinaryGameCanvas_String_long_boolean_boolean = 0
     EXIT FUNCTION
 END FUNCTION
 

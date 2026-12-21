@@ -56,7 +56,7 @@ FUNCTION ScrollSelectionFormHorizontalPaintable__new_1&& (p_scrollSelectionForm 
     ScrollSelectionFormHorizontalPaintable__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ScrollSelectionFormHorizontalPaintable__m_paint_5__pOIOII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_index AS _INTEGER64, p_item AS _INTEGER64, p_dx AS _INTEGER64, p_dy AS _INTEGER64)
+FUNCTION ScrollSelectionFormHorizontalPaintable__m_paint_5__pOIOII__xGraphics_int_ABCustomItem_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_index AS _INTEGER64, p_item AS _INTEGER64, p_dx AS _INTEGER64, p_dy AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_index AS _INTEGER64
     DIM l_item AS _INTEGER64
@@ -67,9 +67,9 @@ FUNCTION ScrollSelectionFormHorizontalPaintable__m_paint_5__pOIOII&& (this AS _I
     l_item = p_item
     l_dx = p_dx
     l_dy = p_dy
-        ScrollSelectionFormHorizontalPaintable__m_paint_5__pOIOII = jm_paintItemHorizontal_5__hOIOII(ScrollSelectionFormHorizontalPaintable__uget_scrollSelectionForm((this)), (l_graphics), (l_index), (l_item), (l_dx), (l_dy))
+        ScrollSelectionFormHorizontalPaintable__m_paint_5__pOIOII__xGraphics_int_ABCustomItem_int_int = jm_paintItemHorizontal_5__hOIOII__xGraphics_int_ABCustomItem_int_int(ScrollSelectionFormHorizontalPaintable__uget_scrollSelectionForm((this)), (l_graphics), (l_index), (l_item), (l_dx), (l_dy))
         EXIT FUNCTION
-    ScrollSelectionFormHorizontalPaintable__m_paint_5__pOIOII = 0
+    ScrollSelectionFormHorizontalPaintable__m_paint_5__pOIOII__xGraphics_int_ABCustomItem_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 

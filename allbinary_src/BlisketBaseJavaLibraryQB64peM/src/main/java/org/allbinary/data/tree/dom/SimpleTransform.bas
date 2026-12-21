@@ -68,12 +68,12 @@ FUNCTION SimpleTransform__m_transform_0&& (this AS _INTEGER64)
             SimpleTransform__m_transform_0 = 0
             EXIT FUNCTION
         END IF
-        l_document = DomDocumentHelper__s_create_1__hO(AbFileLocalInputStream__new_1(AbFile__s_createAbFileFromAbPath_1__hO(SimpleTransform__uget_dataFilePath((this)))))
+        l_document = DomDocumentHelper__s_create_1__hO__xAbFileLocalInputStream(AbFileLocalInputStream__new_1(AbFile__s_createAbFileFromAbPath_1__hO(SimpleTransform__uget_dataFilePath((this)))))
         IF (jexc <> 0) THEN
             SimpleTransform__m_transform_0 = 0
             EXIT FUNCTION
         END IF
-        l_result = jm_translate_2__hOO(XslHelper__s_getInstance_0, StreamSource__new_1((l_inputStream)), StreamSource__new_1(StringBufferInputStream__new_1(XmlDocumentHelper__s_toString_1__hO((l_document)))))
+        l_result = jm_translate_2__hOO__xStreamSource_StreamSource(XslHelper__s_getInstance_0, StreamSource__new_1((l_inputStream)), StreamSource__new_1(StringBufferInputStream__new_1(XmlDocumentHelper__s_toString_1__hO__xDocument((l_document)))))
         IF (jexc <> 0) THEN
             SimpleTransform__m_transform_0 = 0
             EXIT FUNCTION

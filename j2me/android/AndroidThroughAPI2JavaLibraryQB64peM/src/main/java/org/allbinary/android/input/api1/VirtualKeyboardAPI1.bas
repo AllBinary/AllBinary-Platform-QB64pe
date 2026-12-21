@@ -80,26 +80,26 @@ FUNCTION VirtualKeyboardAPI1__new_1&& (p_activity AS _INTEGER64)
     VirtualKeyboardAPI1__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION VirtualKeyboardAPI1__m_onVirtualKeyboardEvent_1__pO&& (this AS _INTEGER64, p_virtualKeyboardEvent AS _INTEGER64)
+FUNCTION VirtualKeyboardAPI1__m_onVirtualKeyboardEvent_1__pO__xVirtualKeyboardEvent&& (this AS _INTEGER64, p_virtualKeyboardEvent AS _INTEGER64)
     DIM l_virtualKeyboardEvent AS _INTEGER64
     l_virtualKeyboardEvent = p_virtualKeyboardEvent
-        jdis = VirtualKeyboard__m_onVirtualKeyboardEvent_1__hO((this), (l_virtualKeyboardEvent))
+        jdis = VirtualKeyboard__m_onVirtualKeyboardEvent_1__hO__xVirtualKeyboardEvent((this), (l_virtualKeyboardEvent))
         IF (jexc <> 0) THEN
-            VirtualKeyboardAPI1__m_onVirtualKeyboardEvent_1__pO = 0
+            VirtualKeyboardAPI1__m_onVirtualKeyboardEvent_1__pO__xVirtualKeyboardEvent = 0
             EXIT FUNCTION
         END IF
-    VirtualKeyboardAPI1__m_onVirtualKeyboardEvent_1__pO = 0
+    VirtualKeyboardAPI1__m_onVirtualKeyboardEvent_1__pO__xVirtualKeyboardEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION VirtualKeyboardAPI1__m_onEvent_1__pO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
+FUNCTION VirtualKeyboardAPI1__m_onEvent_1__pO__xAllBinaryEventObject&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     l_eventObject = p_eventObject
-        jdis = VirtualKeyboard__m_onEvent_1__hO((this), (l_eventObject))
+        jdis = VirtualKeyboard__m_onEvent_1__hO__xAllBinaryEventObject((this), (l_eventObject))
         IF (jexc <> 0) THEN
-            VirtualKeyboardAPI1__m_onEvent_1__pO = 0
+            VirtualKeyboardAPI1__m_onEvent_1__pO__xAllBinaryEventObject = 0
             EXIT FUNCTION
         END IF
-    VirtualKeyboardAPI1__m_onEvent_1__pO = 0
+    VirtualKeyboardAPI1__m_onEvent_1__pO__xAllBinaryEventObject = 0
     EXIT FUNCTION
 END FUNCTION
 

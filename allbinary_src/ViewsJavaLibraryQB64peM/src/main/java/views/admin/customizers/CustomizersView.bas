@@ -70,7 +70,7 @@ FUNCTION CustomizersView__new_1&& (p_transformInfoInterface AS _INTEGER64)
     CustomizersView__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CustomizersView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION CustomizersView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_node AS _INTEGER64
     DIM l_unsortedCustomizerViewVector AS _INTEGER64
@@ -125,7 +125,7 @@ FUNCTION CustomizersView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = Arrays__s_sort_2__hAO((l_objectArray), StringComparator__new_0)
+            jdis = Arrays__s_sort_2__hAO__xAnyA_StringComparator((l_objectArray), StringComparator__new_0)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -144,11 +144,11 @@ FUNCTION CustomizersView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_viewNameNode = ModDomHelper__s_createNameValueNodes_4__hOSSS((l_document), TransformTemplateCustomizerData__sget_NAME, (l_viewName), jm_getPageNameHack_2__hSS(TransformTemplateCustomizerUtil__s_getInstance_0, (l_viewName), jm_getStoreName_0(jm_getWeblisketSession_0((this)))))
+                l_viewNameNode = ModDomHelper__s_createNameValueNodes_4__hOSSS__xDocument_String_String_String((l_document), TransformTemplateCustomizerData__sget_NAME, (l_viewName), jm_getPageNameHack_2__hSS(TransformTemplateCustomizerUtil__s_getInstance_0, (l_viewName), jm_getStoreName_0(jm_getWeblisketSession_0((this)))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_appendChild_1__hO((l_node), (l_viewNameNode))
+                jdis = jm_appendChild_1__hO__xNode((l_node), (l_viewNameNode))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -156,7 +156,7 @@ FUNCTION CustomizersView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            CustomizersView__m_toXmlNode_1__pO = l_node
+            CustomizersView__m_toXmlNode_1__pO__xDocument = l_node
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -166,22 +166,22 @@ FUNCTION CustomizersView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_XSLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(CustomizersView__uget_logUtil((this)), jgetf_FAILURE(CustomizersView__uget_commonStrings((this))), (this), jr_str("toXmlNode"), (l_e))
                 IF (jexc <> 0) THEN
-                    CustomizersView__m_toXmlNode_1__pO = 0
+                    CustomizersView__m_toXmlNode_1__pO__xDocument = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            CustomizersView__m_toXmlNode_1__pO = 0
+            CustomizersView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            CustomizersView__m_toXmlNode_1__pO = 0
+            CustomizersView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-    CustomizersView__m_toXmlNode_1__pO = 0
+    CustomizersView__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CustomizersView__m_addDomNodeInterfaces_0&& (this AS _INTEGER64)
-        jdis = jm_addDomNodeInterface_1__hO((this), (this))
+        jdis = jm_addDomNodeInterface_1__hO__xDomNodeInterface((this), (this))
         IF (jexc <> 0) THEN
             CustomizersView__m_addDomNodeInterfaces_0 = 0
             EXIT FUNCTION

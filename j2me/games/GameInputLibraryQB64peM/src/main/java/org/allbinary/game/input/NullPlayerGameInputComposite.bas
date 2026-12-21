@@ -70,10 +70,10 @@ FUNCTION NullPlayerGameInputComposite__m_getName_0&& (this AS _INTEGER64)
     NullPlayerGameInputComposite__m_getName_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullPlayerGameInputComposite__m_processInput_1__pO&& (this AS _INTEGER64, p_layerManager AS _INTEGER64)
+FUNCTION NullPlayerGameInputComposite__m_processInput_1__pO__xAllBinaryLayerManager&& (this AS _INTEGER64, p_layerManager AS _INTEGER64)
     DIM l_layerManager AS _INTEGER64
     l_layerManager = p_layerManager
-    NullPlayerGameInputComposite__m_processInput_1__pO = 0
+    NullPlayerGameInputComposite__m_processInput_1__pO__xAllBinaryLayerManager = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullPlayerGameInputComposite__m_initInputProcessors_0&& (this AS _INTEGER64)

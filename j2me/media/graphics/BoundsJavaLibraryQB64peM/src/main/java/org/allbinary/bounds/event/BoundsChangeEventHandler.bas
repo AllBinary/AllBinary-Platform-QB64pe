@@ -72,19 +72,19 @@ FUNCTION BoundsChangeEventHandler__s_getInstance_0&&
     BoundsChangeEventHandler__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BoundsChangeEventHandler__m_process_2__pOO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
+FUNCTION BoundsChangeEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface&& (this AS _INTEGER64, p_eventObject AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     DIM l_eventListenerInterface AS _INTEGER64
     DIM l_boundsChangeEventListener AS _INTEGER64
     l_eventObject = p_eventObject
     l_eventListenerInterface = p_eventListenerInterface
         l_boundsChangeEventListener = l_eventListenerInterface
-        jdis = jm_onBoundsChangeEvent_1__hO((l_boundsChangeEventListener), (l_eventObject))
+        jdis = jm_onBoundsChangeEvent_1__hO__xBoundsChangeEvent((l_boundsChangeEventListener), (l_eventObject))
         IF (jexc <> 0) THEN
-            BoundsChangeEventHandler__m_process_2__pOO = 0
+            BoundsChangeEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface = 0
             EXIT FUNCTION
         END IF
-    BoundsChangeEventHandler__m_process_2__pOO = 0
+    BoundsChangeEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

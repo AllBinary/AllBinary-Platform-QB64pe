@@ -131,52 +131,52 @@ FUNCTION TransformTemplateCustomizerUtil__m_getPageNameHack_2__pSS&& (this AS _I
             TransformTemplateCustomizerUtil__m_getPageNameHack_2__pSS = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hAA((l_hashMap), jr_ain4(jr_newArray(1), 0, jr_concat((l_viewName), (l_SPACE)), 0, 0, 0), (l_ONE_EMPTY_STRING_ARRAY))
+        jdis = jm_put_2__hAA__xStringA_StringA((l_hashMap), jr_ain4(jr_newArray(1), 0, jr_concat((l_viewName), (l_SPACE)), 0, 0, 0), (l_ONE_EMPTY_STRING_ARRAY))
         IF (jexc <> 0) THEN
             TransformTemplateCustomizerUtil__m_getPageNameHack_2__pSS = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hAA((l_hashMap), jr_ain4(jr_newArray(1), 0, jr_concat((l_storeName), (l_SPACE)), 0, 0, 0), (l_ONE_EMPTY_STRING_ARRAY))
+        jdis = jm_put_2__hAA__xStringA_StringA((l_hashMap), jr_ain4(jr_newArray(1), 0, jr_concat((l_storeName), (l_SPACE)), 0, 0, 0), (l_ONE_EMPTY_STRING_ARRAY))
         IF (jexc <> 0) THEN
             TransformTemplateCustomizerUtil__m_getPageNameHack_2__pSS = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hAA((l_hashMap), jr_ain4(jr_newArray(1), 0, TransformTemplateCustomizerUtil__uget_CUSTOMIZER_NAME((this)), 0, 0, 0), (l_ONE_EMPTY_STRING_ARRAY))
+        jdis = jm_put_2__hAA__xStringA_StringA((l_hashMap), jr_ain4(jr_newArray(1), 0, TransformTemplateCustomizerUtil__uget_CUSTOMIZER_NAME((this)), 0, 0, 0), (l_ONE_EMPTY_STRING_ARRAY))
         IF (jexc <> 0) THEN
             TransformTemplateCustomizerUtil__m_getPageNameHack_2__pSS = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hAA((l_hashMap), jr_ain4(jr_newArray(1), 0, TransformTemplateCustomizerUtil__uget_BODY_VIEWNAMEKEY((this)), 0, 0, 0), (l_ONE_EMPTY_STRING_ARRAY))
+        jdis = jm_put_2__hAA__xStringA_StringA((l_hashMap), jr_ain4(jr_newArray(1), 0, TransformTemplateCustomizerUtil__uget_BODY_VIEWNAMEKEY((this)), 0, 0, 0), (l_ONE_EMPTY_STRING_ARRAY))
         IF (jexc <> 0) THEN
             TransformTemplateCustomizerUtil__m_getPageNameHack_2__pSS = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hAA((l_hashMap), jr_ain4(jr_newArray(1), 0, TransformTemplateCustomizerUtil__uget_TITLE_VIEWNAMEKEY((this)), 0, 0, 0), (l_ONE_EMPTY_STRING_ARRAY))
+        jdis = jm_put_2__hAA__xStringA_StringA((l_hashMap), jr_ain4(jr_newArray(1), 0, TransformTemplateCustomizerUtil__uget_TITLE_VIEWNAMEKEY((this)), 0, 0, 0), (l_ONE_EMPTY_STRING_ARRAY))
         IF (jexc <> 0) THEN
             TransformTemplateCustomizerUtil__m_getPageNameHack_2__pSS = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hAA((l_hashMap), jr_ain4(jr_newArray(1), 0, TransformTemplateCustomizerUtil__uget_GLOBALS_NEW((this)), 0, 0, 0), (l_ONE_EMPTY_STRING_ARRAY))
+        jdis = jm_put_2__hAA__xStringA_StringA((l_hashMap), jr_ain4(jr_newArray(1), 0, TransformTemplateCustomizerUtil__uget_GLOBALS_NEW((this)), 0, 0, 0), (l_ONE_EMPTY_STRING_ARRAY))
         IF (jexc <> 0) THEN
             TransformTemplateCustomizerUtil__m_getPageNameHack_2__pSS = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hAA((l_hashMap), jr_ain4(jr_newArray(1), 0, TransformTemplateCustomizerUtil__uget_GLOBALS_INSERT((this)), 0, 0, 0), (l_ONE_EMPTY_STRING_ARRAY))
+        jdis = jm_put_2__hAA__xStringA_StringA((l_hashMap), jr_ain4(jr_newArray(1), 0, TransformTemplateCustomizerUtil__uget_GLOBALS_INSERT((this)), 0, 0, 0), (l_ONE_EMPTY_STRING_ARRAY))
         IF (jexc <> 0) THEN
             TransformTemplateCustomizerUtil__m_getPageNameHack_2__pSS = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hAA((l_hashMap), jr_ain4(jr_newArray(1), 0, TransformTemplateCustomizerUtil__uget_GLOBALS_DELETE((this)), 0, 0, 0), (l_ONE_EMPTY_STRING_ARRAY))
+        jdis = jm_put_2__hAA__xStringA_StringA((l_hashMap), jr_ain4(jr_newArray(1), 0, TransformTemplateCustomizerUtil__uget_GLOBALS_DELETE((this)), 0, 0, 0), (l_ONE_EMPTY_STRING_ARRAY))
         IF (jexc <> 0) THEN
             TransformTemplateCustomizerUtil__m_getPageNameHack_2__pSS = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hAA((l_hashMap), jr_ain4(jr_newArray(1), 0, TransformTemplateCustomizerUtil__uget_GLOBALS_EDIT((this)), 0, 0, 0), (l_ONE_EMPTY_STRING_ARRAY))
+        jdis = jm_put_2__hAA__xStringA_StringA((l_hashMap), jr_ain4(jr_newArray(1), 0, TransformTemplateCustomizerUtil__uget_GLOBALS_EDIT((this)), 0, 0, 0), (l_ONE_EMPTY_STRING_ARRAY))
         IF (jexc <> 0) THEN
             TransformTemplateCustomizerUtil__m_getPageNameHack_2__pSS = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hAA((l_hashMap), jr_ain4(jr_newArray(1), 0, TransformTemplateCustomizerUtil__uget_GLOBALS_UPDATE((this)), 0, 0, 0), (l_ONE_EMPTY_STRING_ARRAY))
+        jdis = jm_put_2__hAA__xStringA_StringA((l_hashMap), jr_ain4(jr_newArray(1), 0, TransformTemplateCustomizerUtil__uget_GLOBALS_UPDATE((this)), 0, 0, 0), (l_ONE_EMPTY_STRING_ARRAY))
         IF (jexc <> 0) THEN
             TransformTemplateCustomizerUtil__m_getPageNameHack_2__pSS = 0
             EXIT FUNCTION

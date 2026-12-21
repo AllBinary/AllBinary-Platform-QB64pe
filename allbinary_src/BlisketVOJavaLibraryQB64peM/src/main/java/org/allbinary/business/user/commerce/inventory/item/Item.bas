@@ -40,7 +40,7 @@ FUNCTION Item__init_1&& (this AS _INTEGER64, p_itemHashMap AS _INTEGER64)
             EXIT FUNCTION
         END IF
         jdis = Item__initFields((this))
-        jdis = jm_setData_1__hO((this), (l_itemHashMap))
+        jdis = jm_setData_1__hO__xHashMap((this), (l_itemHashMap))
         IF (jexc <> 0) THEN
             Item__init_1 = 0
             EXIT FUNCTION
@@ -97,70 +97,70 @@ FUNCTION Item__new_0&&
     Item__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Item__m_setData_1__pO&& (this AS _INTEGER64, p_itemHashMap AS _INTEGER64)
+FUNCTION Item__m_setData_1__pO__xHashMap&& (this AS _INTEGER64, p_itemHashMap AS _INTEGER64)
     DIM l_itemHashMap AS _INTEGER64
     l_itemHashMap = p_itemHashMap
         jdis = Item__uset_group((this), jm_get_1__hS((l_itemHashMap), ShippingMethodData__sget_GROUP))
         IF (jexc <> 0) THEN
-            Item__m_setData_1__pO = 0
+            Item__m_setData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         jdis = Item__uset_tax((this), jm_get_1__hS((l_itemHashMap), OrderHistoryData__sget_TAX))
         IF (jexc <> 0) THEN
-            Item__m_setData_1__pO = 0
+            Item__m_setData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         jdis = Item__uset_shippingType((this), jm_get_1__hS((l_itemHashMap), ShippingMethodData__sget_NAME))
         IF (jexc <> 0) THEN
-            Item__m_setData_1__pO = 0
+            Item__m_setData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         jdis = Item__uset_shippingCost((this), jm_get_1__hS((l_itemHashMap), ShippingMethodData__sget_COST))
         IF (jexc <> 0) THEN
-            Item__m_setData_1__pO = 0
+            Item__m_setData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         jdis = Item__uset_shippedDate((this), jm_get_1__hS((l_itemHashMap), OrderHistoryData__sget_SHIPPEDDATE))
         IF (jexc <> 0) THEN
-            Item__m_setData_1__pO = 0
+            Item__m_setData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         jdis = jm_put_2__hSU((l_itemHashMap), StreetAddressData__sget_NAME, jm_get_1__hS((l_itemHashMap), ShippingAddressData__sget_NAME))
         IF (jexc <> 0) THEN
-            Item__m_setData_1__pO = 0
+            Item__m_setData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         jdis = jm_put_2__hSU((l_itemHashMap), StreetAddressData__sget_STREET, jm_get_1__hS((l_itemHashMap), ShippingAddressData__sget_STREET))
         IF (jexc <> 0) THEN
-            Item__m_setData_1__pO = 0
+            Item__m_setData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         jdis = jm_put_2__hSU((l_itemHashMap), StreetAddressData__sget_CITY, jm_get_1__hS((l_itemHashMap), ShippingAddressData__sget_CITY))
         IF (jexc <> 0) THEN
-            Item__m_setData_1__pO = 0
+            Item__m_setData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         jdis = jm_put_2__hSU((l_itemHashMap), StreetAddressData__sget_STATE, jm_get_1__hS((l_itemHashMap), ShippingAddressData__sget_STATE))
         IF (jexc <> 0) THEN
-            Item__m_setData_1__pO = 0
+            Item__m_setData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         jdis = jm_put_2__hSU((l_itemHashMap), StreetAddressData__sget_CODE, jm_get_1__hS((l_itemHashMap), ShippingAddressData__sget_CODE))
         IF (jexc <> 0) THEN
-            Item__m_setData_1__pO = 0
+            Item__m_setData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         jdis = jm_put_2__hSU((l_itemHashMap), StreetAddressData__sget_COUNTRY, jm_get_1__hS((l_itemHashMap), ShippingAddressData__sget_COUNTRY))
         IF (jexc <> 0) THEN
-            Item__m_setData_1__pO = 0
+            Item__m_setData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         jdis = Item__uset_shippingAddress((this), StreetAddress__new_1((l_itemHashMap)))
         IF (jexc <> 0) THEN
-            Item__m_setData_1__pO = 0
+            Item__m_setData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-    Item__m_setData_1__pO = 0
+    Item__m_setData_1__pO__xHashMap = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Item__m_setGroup_1__pS&& (this AS _INTEGER64, p_value AS _INTEGER64)
@@ -191,11 +191,11 @@ FUNCTION Item__m_setShippingCost_1__pS&& (this AS _INTEGER64, p_value AS _INTEGE
     Item__m_setShippingCost_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Item__m_setShippingAddress_1__pO&& (this AS _INTEGER64, p_value AS _INTEGER64)
+FUNCTION Item__m_setShippingAddress_1__pO__xStreetAddress&& (this AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     l_value = p_value
         jdis = Item__uset_shippingAddress((this), (l_value))
-    Item__m_setShippingAddress_1__pO = 0
+    Item__m_setShippingAddress_1__pO__xStreetAddress = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Item__m_setSpecial_1__pS&& (this AS _INTEGER64, p_value AS _INTEGER64)

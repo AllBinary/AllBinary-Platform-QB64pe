@@ -85,7 +85,7 @@ FUNCTION MineLayer__m_initXYZ_3__pIII&& (this AS _INTEGER64, p_x AS _INTEGER64, 
             MineLayer__m_initXYZ_3__pIII = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addListener_1__hO(MineLayer__uget_viewPositionEventHandler((this)), (this))
+        jdis = jm_addListener_1__hO__xAllBinaryLayer(MineLayer__uget_viewPositionEventHandler((this)), (this))
         IF (jexc <> 0) THEN
             MineLayer__m_initXYZ_3__pIII = 0
             EXIT FUNCTION

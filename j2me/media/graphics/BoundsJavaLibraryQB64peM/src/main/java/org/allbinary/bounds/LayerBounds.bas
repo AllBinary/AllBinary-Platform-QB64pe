@@ -67,32 +67,32 @@ FUNCTION LayerBounds__m_getRectangleP_0&& (this AS _INTEGER64)
     LayerBounds__m_getRectangleP_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LayerBounds__m_visit_1__pO&& (this AS _INTEGER64, p_boundsVisitorInterface AS _INTEGER64)
+FUNCTION LayerBounds__m_visit_1__pO__xBoundsVisitorInterface&& (this AS _INTEGER64, p_boundsVisitorInterface AS _INTEGER64)
     DIM l_boundsVisitorInterface AS _INTEGER64
     l_boundsVisitorInterface = p_boundsVisitorInterface
-    LayerBounds__m_visit_1__pO = 0
+    LayerBounds__m_visit_1__pO__xBoundsVisitorInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LayerBounds__m_onEvent_1__pO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
+FUNCTION LayerBounds__m_onEvent_1__pO__xAllBinaryEventObject&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     l_eventObject = p_eventObject
         jdis = ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0), (this))
         IF (jexc <> 0) THEN
-            LayerBounds__m_onEvent_1__pO = 0
+            LayerBounds__m_onEvent_1__pO__xAllBinaryEventObject = 0
             EXIT FUNCTION
         END IF
-    LayerBounds__m_onEvent_1__pO = 0
+    LayerBounds__m_onEvent_1__pO__xAllBinaryEventObject = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LayerBounds__m_onBoundsChangeEvent_1__pO&& (this AS _INTEGER64, p_boundsChangeEvent AS _INTEGER64)
+FUNCTION LayerBounds__m_onBoundsChangeEvent_1__pO__xBoundsChangeEvent&& (this AS _INTEGER64, p_boundsChangeEvent AS _INTEGER64)
     DIM l_boundsChangeEvent AS _INTEGER64
     l_boundsChangeEvent = p_boundsChangeEvent
         jdis = LayerBounds__uset_rectangle((this), jm_getRectangle_0((l_boundsChangeEvent)))
         IF (jexc <> 0) THEN
-            LayerBounds__m_onBoundsChangeEvent_1__pO = 0
+            LayerBounds__m_onBoundsChangeEvent_1__pO__xBoundsChangeEvent = 0
             EXIT FUNCTION
         END IF
-    LayerBounds__m_onBoundsChangeEvent_1__pO = 0
+    LayerBounds__m_onBoundsChangeEvent_1__pO__xBoundsChangeEvent = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -72,7 +72,7 @@ FUNCTION GameSkill__init_3&& (this AS _INTEGER64, p_gameSkillType AS _INTEGER64,
         EXIT FUNCTION
     END IF
     jdis = GameSkill__initFields((this))
-        jdis = jm_setGameSkillType_1__hO((this), (l_gameSkillType))
+        jdis = jm_setGameSkillType_1__hO__xGameSkillType((this), (l_gameSkillType))
         IF (jexc <> 0) THEN
             GameSkill__init_3 = 0
             EXIT FUNCTION
@@ -118,11 +118,11 @@ FUNCTION GameSkill__m_getGameSkillType_0&& (this AS _INTEGER64)
     GameSkill__m_getGameSkillType_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameSkill__m_setGameSkillType_1__pO&& (this AS _INTEGER64, p_gameSkillType AS _INTEGER64)
+FUNCTION GameSkill__m_setGameSkillType_1__pO__xGameSkillType&& (this AS _INTEGER64, p_gameSkillType AS _INTEGER64)
     DIM l_gameSkillType AS _INTEGER64
     l_gameSkillType = p_gameSkillType
         jdis = GameSkill__uset_gameSkillType((this), (l_gameSkillType))
-    GameSkill__m_setGameSkillType_1__pO = 0
+    GameSkill__m_setGameSkillType_1__pO__xGameSkillType = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameSkill__m_getExtra_0&& (this AS _INTEGER64)
@@ -151,15 +151,15 @@ FUNCTION GameSkill__m_setTime_1__pI&& (this AS _INTEGER64, p_time AS _INTEGER64)
     GameSkill__m_setTime_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameSkill__m_addProperty_1__pO&& (this AS _INTEGER64, p_gameSkillPropertyInterface AS _INTEGER64)
+FUNCTION GameSkill__m_addProperty_1__pO__xGameSkillPropertyInterface&& (this AS _INTEGER64, p_gameSkillPropertyInterface AS _INTEGER64)
     DIM l_gameSkillPropertyInterface AS _INTEGER64
     l_gameSkillPropertyInterface = p_gameSkillPropertyInterface
-        jdis = jm_add_1__hO(GameSkill__uget_vector((this)), (l_gameSkillPropertyInterface))
+        jdis = jm_add_1__hO__xGameSkillPropertyInterface(GameSkill__uget_vector((this)), (l_gameSkillPropertyInterface))
         IF (jexc <> 0) THEN
-            GameSkill__m_addProperty_1__pO = 0
+            GameSkill__m_addProperty_1__pO__xGameSkillPropertyInterface = 0
             EXIT FUNCTION
         END IF
-    GameSkill__m_addProperty_1__pO = 0
+    GameSkill__m_addProperty_1__pO__xGameSkillPropertyInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameSkill__m_getProperties_0&& (this AS _INTEGER64)

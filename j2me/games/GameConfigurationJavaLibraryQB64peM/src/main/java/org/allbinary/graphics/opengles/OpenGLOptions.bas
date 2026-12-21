@@ -72,7 +72,7 @@ FUNCTION OpenGLOptions__m_init_0&& (this AS _INTEGER64)
                 OpenGLOptions__m_init_0 = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_add_2__hSO(GameFeatureChoiceGroups__s_getMultipleInstance_0, jr_str("OpenGL (Complete Restart)"), (l_openGLMultipleList))
+            jdis = jm_add_2__hSO__xString_BasicArrayList(GameFeatureChoiceGroups__s_getMultipleInstance_0, jr_str("OpenGL (Complete Restart)"), (l_openGLMultipleList))
             IF (jexc <> 0) THEN
                 OpenGLOptions__m_init_0 = 0
                 EXIT FUNCTION
@@ -92,7 +92,7 @@ FUNCTION OpenGLOptions__m_init_0&& (this AS _INTEGER64)
                 OpenGLOptions__m_init_0 = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_add_2__hSO(GameFeatureChoiceGroups__s_getExclusiveInstance_0, jr_str("OpenGL Version Selector"), (l_openGLVersionSelectorMultipleList))
+            jdis = jm_add_2__hSO__xString_BasicArrayList(GameFeatureChoiceGroups__s_getExclusiveInstance_0, jr_str("OpenGL Version Selector"), (l_openGLVersionSelectorMultipleList))
             IF (jexc <> 0) THEN
                 OpenGLOptions__m_init_0 = 0
                 EXIT FUNCTION
@@ -112,7 +112,7 @@ FUNCTION OpenGLOptions__m_init_0&& (this AS _INTEGER64)
                 OpenGLOptions__m_init_0 = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_add_2__hSO(GameFeatureChoiceGroups__s_getExclusiveInstance_0, jr_str("OpenGL Image Color RGBA"), (l_openGLImageColorMultipleList))
+            jdis = jm_add_2__hSO__xString_BasicArrayList(GameFeatureChoiceGroups__s_getExclusiveInstance_0, jr_str("OpenGL Image Color RGBA"), (l_openGLImageColorMultipleList))
             IF (jexc <> 0) THEN
                 OpenGLOptions__m_init_0 = 0
                 EXIT FUNCTION

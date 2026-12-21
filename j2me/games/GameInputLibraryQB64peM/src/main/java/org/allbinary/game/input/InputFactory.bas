@@ -139,17 +139,17 @@ FUNCTION InputFactory__new_0&&
     InputFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputFactory__m_add_2__pIO&& (this AS _INTEGER64, p_id AS _INTEGER64, p_input AS _INTEGER64)
+FUNCTION InputFactory__m_add_2__pIO__xint_Input&& (this AS _INTEGER64, p_id AS _INTEGER64, p_input AS _INTEGER64)
     DIM l_id AS _INTEGER64
     DIM l_input AS _INTEGER64
     l_id = p_id
     l_input = p_input
         jdis = jr_aset(InputFactory__uget_inputIntegerArray((this)), (l_id), (l_input))
         IF (jexc <> 0) THEN
-            InputFactory__m_add_2__pIO = 0
+            InputFactory__m_add_2__pIO__xint_Input = 0
             EXIT FUNCTION
         END IF
-    InputFactory__m_add_2__pIO = 0
+    InputFactory__m_add_2__pIO__xint_Input = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputFactory__m_getInstanceById_1__pI&& (this AS _INTEGER64, p_id AS _INTEGER64)

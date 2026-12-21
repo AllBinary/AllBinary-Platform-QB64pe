@@ -123,7 +123,7 @@ FUNCTION TitleBodyValidation__init_1&& (this AS _INTEGER64, p_document AS _INTEG
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = TitleBodyValidation__uset_body((this), DomNodeHelper__s_getTextNodeValue_1__hO((l_aBodyValueNode)))
+            jdis = TitleBodyValidation__uset_body((this), DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_aBodyValueNode)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -179,7 +179,7 @@ FUNCTION TitleBodyValidation__init_b_1&& (this AS _INTEGER64, p_hashMap AS _INTE
                 EXIT FUNCTION
             END IF
         END IF
-        jdis = jm_getFormData_1__hO((this), (l_hashMap))
+        jdis = jm_getFormData_1__hO__xHashMap((this), (l_hashMap))
         IF (jexc <> 0) THEN
             TitleBodyValidation__init_b_1 = 0
             EXIT FUNCTION
@@ -199,20 +199,20 @@ FUNCTION TitleBodyValidation__new_b_1&& (p_hashMap AS _INTEGER64)
     TitleBodyValidation__new_b_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TitleBodyValidation__m_getFormData_1__pO&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
+FUNCTION TitleBodyValidation__m_getFormData_1__pO__xHashMap&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
     DIM l_hashMap AS _INTEGER64
     l_hashMap = p_hashMap
         jdis = TitleBodyValidation__uset_body((this), jm_get_1__hS((l_hashMap), jgetf_NAME(BodyData__s_getInstance_0)))
         IF (jexc <> 0) THEN
-            TitleBodyValidation__m_getFormData_1__pO = 0
+            TitleBodyValidation__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         jdis = TitleBodyValidation__uset_titleValidation((this), TitleNotRequiredValidation__new_1((l_hashMap)))
         IF (jexc <> 0) THEN
-            TitleBodyValidation__m_getFormData_1__pO = 0
+            TitleBodyValidation__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-    TitleBodyValidation__m_getFormData_1__pO = 0
+    TitleBodyValidation__m_getFormData_1__pO__xHashMap = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TitleBodyValidation__m_isValid_0&& (this AS _INTEGER64)
@@ -317,38 +317,38 @@ FUNCTION TitleBodyValidation__m_toValidationInfoDoc_0&& (this AS _INTEGER64)
     TitleBodyValidation__m_toValidationInfoDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TitleBodyValidation__m_toValidationInfoNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION TitleBodyValidation__m_toValidationInfoNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-        TitleBodyValidation__m_toValidationInfoNode_1__pO = 0
+        TitleBodyValidation__m_toValidationInfoNode_1__pO__xDocument = 0
         EXIT FUNCTION
-    TitleBodyValidation__m_toValidationInfoNode_1__pO = 0
+    TitleBodyValidation__m_toValidationInfoNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TitleBodyValidation__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION TitleBodyValidation__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_node AS _INTEGER64
     l_document = p_document
         IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
             jdis = jm_putF_3__hSOS(TitleBodyValidation__uget_logUtil((this)), jr_concat(jr_str("Title Body: "), TitleBodyValidation__uget_body((this))), (this), jr_str("toXmlNode(document)"))
             IF (jexc <> 0) THEN
-                TitleBodyValidation__m_toXmlNode_1__pO = 0
+                TitleBodyValidation__m_toXmlNode_1__pO__xDocument = 0
                 EXIT FUNCTION
             END IF
         END IF
-        l_node = ModDomHelper__s_createNameValueNodes_3__hOSS((l_document), jgetf_NAME(BodyData__s_getInstance_0), TitleBodyValidation__uget_body((this)))
+        l_node = ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), jgetf_NAME(BodyData__s_getInstance_0), TitleBodyValidation__uget_body((this)))
         IF (jexc <> 0) THEN
-            TitleBodyValidation__m_toXmlNode_1__pO = 0
+            TitleBodyValidation__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO(TitleBodyValidation__uget_titleValidation((this)), (l_document)))
+        jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO__xDocument(TitleBodyValidation__uget_titleValidation((this)), (l_document)))
         IF (jexc <> 0) THEN
-            TitleBodyValidation__m_toXmlNode_1__pO = 0
+            TitleBodyValidation__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        TitleBodyValidation__m_toXmlNode_1__pO = l_node
+        TitleBodyValidation__m_toXmlNode_1__pO__xDocument = l_node
         EXIT FUNCTION
-    TitleBodyValidation__m_toXmlNode_1__pO = 0
+    TitleBodyValidation__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 

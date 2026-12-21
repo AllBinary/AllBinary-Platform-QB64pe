@@ -71,60 +71,60 @@ FUNCTION RTSLayer2LogHelper__s_getInstance_0&&
     RTSLayer2LogHelper__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSLayer2LogHelper__m_steeringUp_1__pO&& (this AS _INTEGER64, p_pathFindingLayerInterface AS _INTEGER64)
+FUNCTION RTSLayer2LogHelper__m_steeringUp_1__pO__xPathFindingLayerInterface&& (this AS _INTEGER64, p_pathFindingLayerInterface AS _INTEGER64)
     DIM l_pathFindingLayerInterface AS _INTEGER64
     l_pathFindingLayerInterface = p_pathFindingLayerInterface
-    RTSLayer2LogHelper__m_steeringUp_1__pO = 0
+    RTSLayer2LogHelper__m_steeringUp_1__pO__xPathFindingLayerInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSLayer2LogHelper__m_steeringFireOrStop_1__pO&& (this AS _INTEGER64, p_pathFindingLayerInterface AS _INTEGER64)
+FUNCTION RTSLayer2LogHelper__m_steeringFireOrStop_1__pO__xPathFindingLayerInterface&& (this AS _INTEGER64, p_pathFindingLayerInterface AS _INTEGER64)
     DIM l_pathFindingLayerInterface AS _INTEGER64
     l_pathFindingLayerInterface = p_pathFindingLayerInterface
-    RTSLayer2LogHelper__m_steeringFireOrStop_1__pO = 0
+    RTSLayer2LogHelper__m_steeringFireOrStop_1__pO__xPathFindingLayerInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSLayer2LogHelper__m_buildingAbove_1__pO&& (this AS _INTEGER64, p_pathFindingLayerInterface AS _INTEGER64)
+FUNCTION RTSLayer2LogHelper__m_buildingAbove_1__pO__xPathFindingLayerInterface&& (this AS _INTEGER64, p_pathFindingLayerInterface AS _INTEGER64)
     DIM l_pathFindingLayerInterface AS _INTEGER64
     l_pathFindingLayerInterface = p_pathFindingLayerInterface
-    RTSLayer2LogHelper__m_buildingAbove_1__pO = 0
+    RTSLayer2LogHelper__m_buildingAbove_1__pO__xPathFindingLayerInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSLayer2LogHelper__m_buildingChaseLeft_2__pOI&& (this AS _INTEGER64, p_pathFindingLayerInterface AS _INTEGER64, p_angle AS _INTEGER64)
+FUNCTION RTSLayer2LogHelper__m_buildingChaseLeft_2__pOI__xPathFindingLayerInterface_int&& (this AS _INTEGER64, p_pathFindingLayerInterface AS _INTEGER64, p_angle AS _INTEGER64)
     DIM l_pathFindingLayerInterface AS _INTEGER64
     DIM l_angle AS _INTEGER64
     l_pathFindingLayerInterface = p_pathFindingLayerInterface
     l_angle = p_angle
-    RTSLayer2LogHelper__m_buildingChaseLeft_2__pOI = 0
+    RTSLayer2LogHelper__m_buildingChaseLeft_2__pOI__xPathFindingLayerInterface_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSLayer2LogHelper__m_buildingChaseRight_2__pOI&& (this AS _INTEGER64, p_pathFindingLayerInterface AS _INTEGER64, p_angle AS _INTEGER64)
+FUNCTION RTSLayer2LogHelper__m_buildingChaseRight_2__pOI__xPathFindingLayerInterface_int&& (this AS _INTEGER64, p_pathFindingLayerInterface AS _INTEGER64, p_angle AS _INTEGER64)
     DIM l_pathFindingLayerInterface AS _INTEGER64
     DIM l_angle AS _INTEGER64
     l_pathFindingLayerInterface = p_pathFindingLayerInterface
     l_angle = p_angle
-    RTSLayer2LogHelper__m_buildingChaseRight_2__pOI = 0
+    RTSLayer2LogHelper__m_buildingChaseRight_2__pOI__xPathFindingLayerInterface_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSLayer2LogHelper__m_buildingDown_1__pO&& (this AS _INTEGER64, p_pathFindingLayerInterface AS _INTEGER64)
+FUNCTION RTSLayer2LogHelper__m_buildingDown_1__pO__xPathFindingLayerInterface&& (this AS _INTEGER64, p_pathFindingLayerInterface AS _INTEGER64)
     DIM l_pathFindingLayerInterface AS _INTEGER64
     l_pathFindingLayerInterface = p_pathFindingLayerInterface
-    RTSLayer2LogHelper__m_buildingDown_1__pO = 0
+    RTSLayer2LogHelper__m_buildingDown_1__pO__xPathFindingLayerInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSLayer2LogHelper__m_buildingChaseDown_2__pOI&& (this AS _INTEGER64, p_pathFindingLayerInterface AS _INTEGER64, p_angle AS _INTEGER64)
-    DIM l_pathFindingLayerInterface AS _INTEGER64
-    DIM l_angle AS _INTEGER64
-    l_pathFindingLayerInterface = p_pathFindingLayerInterface
-    l_angle = p_angle
-    RTSLayer2LogHelper__m_buildingChaseDown_2__pOI = 0
-    EXIT FUNCTION
-END FUNCTION
-FUNCTION RTSLayer2LogHelper__m_buildingChaseUp_2__pOI&& (this AS _INTEGER64, p_pathFindingLayerInterface AS _INTEGER64, p_angle AS _INTEGER64)
+FUNCTION RTSLayer2LogHelper__m_buildingChaseDown_2__pOI__xPathFindingLayerInterface_int&& (this AS _INTEGER64, p_pathFindingLayerInterface AS _INTEGER64, p_angle AS _INTEGER64)
     DIM l_pathFindingLayerInterface AS _INTEGER64
     DIM l_angle AS _INTEGER64
     l_pathFindingLayerInterface = p_pathFindingLayerInterface
     l_angle = p_angle
-    RTSLayer2LogHelper__m_buildingChaseUp_2__pOI = 0
+    RTSLayer2LogHelper__m_buildingChaseDown_2__pOI__xPathFindingLayerInterface_int = 0
+    EXIT FUNCTION
+END FUNCTION
+FUNCTION RTSLayer2LogHelper__m_buildingChaseUp_2__pOI__xPathFindingLayerInterface_int&& (this AS _INTEGER64, p_pathFindingLayerInterface AS _INTEGER64, p_angle AS _INTEGER64)
+    DIM l_pathFindingLayerInterface AS _INTEGER64
+    DIM l_angle AS _INTEGER64
+    l_pathFindingLayerInterface = p_pathFindingLayerInterface
+    l_angle = p_angle
+    RTSLayer2LogHelper__m_buildingChaseUp_2__pOI__xPathFindingLayerInterface_int = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RTSLayer2LogHelper__m_buildingLeft_0&& (this AS _INTEGER64)

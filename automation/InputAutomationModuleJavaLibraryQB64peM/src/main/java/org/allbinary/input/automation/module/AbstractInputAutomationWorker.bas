@@ -65,10 +65,10 @@ FUNCTION AbstractInputAutomationWorker__new_1&& (p_inputAutomationActionInterfac
     AbstractInputAutomationWorker__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AbstractInputAutomationWorker__m_setThread_1__pO&& (this AS _INTEGER64, p_thread AS _INTEGER64)
+FUNCTION AbstractInputAutomationWorker__m_setThread_1__pO__xThread&& (this AS _INTEGER64, p_thread AS _INTEGER64)
     DIM l_thread AS _INTEGER64
     l_thread = p_thread
-    AbstractInputAutomationWorker__m_setThread_1__pO = 0
+    AbstractInputAutomationWorker__m_setThread_1__pO__xThread = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbstractInputAutomationWorker__m_isRunning_0&& (this AS _INTEGER64)
@@ -221,11 +221,11 @@ FUNCTION AbstractInputAutomationWorker__m_getInputAutomationActionInterface_0&& 
     AbstractInputAutomationWorker__m_getInputAutomationActionInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AbstractInputAutomationWorker__m_setInputAutomationActionInterface_1__pO&& (this AS _INTEGER64, p_inputAutomationActionInterface AS _INTEGER64)
+FUNCTION AbstractInputAutomationWorker__m_setInputAutomationActionInterface_1__pO__xInputAutomationActionInterface&& (this AS _INTEGER64, p_inputAutomationActionInterface AS _INTEGER64)
     DIM l_inputAutomationActionInterface AS _INTEGER64
     l_inputAutomationActionInterface = p_inputAutomationActionInterface
         jdis = AbstractInputAutomationWorker__uset_inputAutomationActionInterface((this), (l_inputAutomationActionInterface))
-    AbstractInputAutomationWorker__m_setInputAutomationActionInterface_1__pO = 0
+    AbstractInputAutomationWorker__m_setInputAutomationActionInterface_1__pO__xInputAutomationActionInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbstractInputAutomationWorker__m_getCaptureWorker_0&& (this AS _INTEGER64)
@@ -234,11 +234,11 @@ FUNCTION AbstractInputAutomationWorker__m_getCaptureWorker_0&& (this AS _INTEGER
     AbstractInputAutomationWorker__m_getCaptureWorker_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AbstractInputAutomationWorker__m_setCaptureWorker_1__pO&& (this AS _INTEGER64, p_captureWorkerInterface AS _INTEGER64)
+FUNCTION AbstractInputAutomationWorker__m_setCaptureWorker_1__pO__xCaptureWorkerInterface&& (this AS _INTEGER64, p_captureWorkerInterface AS _INTEGER64)
     DIM l_captureWorkerInterface AS _INTEGER64
     l_captureWorkerInterface = p_captureWorkerInterface
         jdis = AbstractInputAutomationWorker__uset_captureWorkerInterface((this), (l_captureWorkerInterface))
-    AbstractInputAutomationWorker__m_setCaptureWorker_1__pO = 0
+    AbstractInputAutomationWorker__m_setCaptureWorker_1__pO__xCaptureWorkerInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbstractInputAutomationWorker__m_getImageComparisonWorker_0&& (this AS _INTEGER64)
@@ -247,11 +247,11 @@ FUNCTION AbstractInputAutomationWorker__m_getImageComparisonWorker_0&& (this AS 
     AbstractInputAutomationWorker__m_getImageComparisonWorker_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AbstractInputAutomationWorker__m_setImageComparisonWorker_1__pO&& (this AS _INTEGER64, p_imageComparisonWorker AS _INTEGER64)
+FUNCTION AbstractInputAutomationWorker__m_setImageComparisonWorker_1__pO__xImageComparisonWorker&& (this AS _INTEGER64, p_imageComparisonWorker AS _INTEGER64)
     DIM l_imageComparisonWorker AS _INTEGER64
     l_imageComparisonWorker = p_imageComparisonWorker
         jdis = AbstractInputAutomationWorker__uset_imageComparisonWorker((this), (l_imageComparisonWorker))
-    AbstractInputAutomationWorker__m_setImageComparisonWorker_1__pO = 0
+    AbstractInputAutomationWorker__m_setImageComparisonWorker_1__pO__xImageComparisonWorker = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbstractInputAutomationWorker__m_getMotionRectanglesWorker_0&& (this AS _INTEGER64)
@@ -260,11 +260,11 @@ FUNCTION AbstractInputAutomationWorker__m_getMotionRectanglesWorker_0&& (this AS
     AbstractInputAutomationWorker__m_getMotionRectanglesWorker_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AbstractInputAutomationWorker__m_setMotionRectanglesWorker_1__pO&& (this AS _INTEGER64, p_motionRectanglesWorker AS _INTEGER64)
+FUNCTION AbstractInputAutomationWorker__m_setMotionRectanglesWorker_1__pO__xMotionRectanglesWorker&& (this AS _INTEGER64, p_motionRectanglesWorker AS _INTEGER64)
     DIM l_motionRectanglesWorker AS _INTEGER64
     l_motionRectanglesWorker = p_motionRectanglesWorker
         jdis = AbstractInputAutomationWorker__uset_motionRectanglesWorker((this), (l_motionRectanglesWorker))
-    AbstractInputAutomationWorker__m_setMotionRectanglesWorker_1__pO = 0
+    AbstractInputAutomationWorker__m_setMotionRectanglesWorker_1__pO__xMotionRectanglesWorker = 0
     EXIT FUNCTION
 END FUNCTION
 

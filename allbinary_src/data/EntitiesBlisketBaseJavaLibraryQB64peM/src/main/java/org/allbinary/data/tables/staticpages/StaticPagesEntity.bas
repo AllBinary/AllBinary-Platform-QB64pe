@@ -73,12 +73,12 @@ FUNCTION StaticPagesEntity__new_0&&
     StaticPagesEntity__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StaticPagesEntity__m_insert_1__pO&& (this AS _INTEGER64, p_values AS _INTEGER64)
+FUNCTION StaticPagesEntity__m_insert_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_values AS _INTEGER64)
     DIM l_values AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_values = p_values
         DO
-            jdis = AbSqlBean__m_insert_1__hO((this), (l_values))
+            jdis = AbSqlBean__m_insert_1__hO__xBasicArrayList((this), (l_values))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -96,16 +96,16 @@ FUNCTION StaticPagesEntity__m_insert_1__pO&& (this AS _INTEGER64, p_values AS _I
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOUU(StaticPagesEntity__uget_logUtil((this)), jgetf_FAILURE(StaticPagesEntity__uget_commonStrings((this))), (this), StaticPagesEntity__uget_INSERT((this)), (l_e))
                 IF (jexc <> 0) THEN
-                    StaticPagesEntity__m_insert_1__pO = 0
+                    StaticPagesEntity__m_insert_1__pO__xBasicArrayList = 0
                     EXIT FUNCTION
                 END IF
             END IF
         END IF
         IF (jexc <> 0) THEN
-            StaticPagesEntity__m_insert_1__pO = 0
+            StaticPagesEntity__m_insert_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
-    StaticPagesEntity__m_insert_1__pO = 0
+    StaticPagesEntity__m_insert_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION StaticPagesEntity__m_getFile_2__pSS&& (this AS _INTEGER64, p_store AS _INTEGER64, p_keywords AS _INTEGER64)
@@ -130,7 +130,7 @@ FUNCTION StaticPagesEntity__m_getFile_2__pSS&& (this AS _INTEGER64, p_store AS _
             StaticPagesEntity__m_getFile_2__pSS = 0
             EXIT FUNCTION
         END IF
-        l_file = AbSqlBean__m_getField_2__hOS((this), (l_whereHashMap), SearchData__sget_PAGE)
+        l_file = AbSqlBean__m_getField_2__hOS__xHashMap_String((this), (l_whereHashMap), SearchData__sget_PAGE)
         IF (jexc <> 0) THEN
             StaticPagesEntity__m_getFile_2__pSS = 0
             EXIT FUNCTION
@@ -163,15 +163,15 @@ FUNCTION StaticPagesEntity__m_dropTable_0&& (this AS _INTEGER64)
     StaticPagesEntity__m_dropTable_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StaticPagesEntity__m_update_1__pO&& (this AS _INTEGER64, p_updatedValues AS _INTEGER64)
+FUNCTION StaticPagesEntity__m_update_1__pO__xHashMap&& (this AS _INTEGER64, p_updatedValues AS _INTEGER64)
     DIM l_updatedValues AS _INTEGER64
     l_updatedValues = p_updatedValues
-        jdis = AbSqlBean__m_updateWhere_3__hSOO((this), jgetf_KEYWORDS(StaticPagesEntity__uget_basicItemData((this))), jm_get_1__hS((l_updatedValues), jgetf_KEYWORDS(StaticPagesEntity__uget_basicItemData((this)))), (l_updatedValues))
+        jdis = AbSqlBean__m_updateWhere_3__hSOO__xString_String_HashMap((this), jgetf_KEYWORDS(StaticPagesEntity__uget_basicItemData((this))), jm_get_1__hS((l_updatedValues), jgetf_KEYWORDS(StaticPagesEntity__uget_basicItemData((this)))), (l_updatedValues))
         IF (jexc <> 0) THEN
-            StaticPagesEntity__m_update_1__pO = 0
+            StaticPagesEntity__m_update_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-    StaticPagesEntity__m_update_1__pO = 0
+    StaticPagesEntity__m_update_1__pO__xHashMap = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION StaticPagesEntity__m_createTableStatement_0&& (this AS _INTEGER64)

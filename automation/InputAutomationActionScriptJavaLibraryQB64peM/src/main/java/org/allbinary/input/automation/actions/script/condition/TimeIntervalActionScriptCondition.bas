@@ -91,11 +91,11 @@ FUNCTION TimeIntervalActionScriptCondition__init_1&& (this AS _INTEGER64, p_node
                     EXIT DO
                 END IF
                 IF (jm_compareTo_1__hS(jm_getNodeName_0((l_childNode)), TimeIntervalActionScriptConditionData__sget_TIME) = 0) THEN
-                    l_interval = DomNodeHelper__s_getTextNodeValue_1__hO((l_childNode))
+                    l_interval = DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_childNode))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_setTimeDelayHelper_1__hO((this), TimeDelayHelper__new_1(Integer__s_valueOfString_1((l_interval))))
+                    jdis = jm_setTimeDelayHelper_1__hO__xTimeDelayHelper((this), TimeDelayHelper__new_1(Integer__s_valueOfString_1((l_interval))))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -144,7 +144,7 @@ FUNCTION TimeIntervalActionScriptCondition__init_0&& (this AS _INTEGER64)
             EXIT FUNCTION
         END IF
         jdis = TimeIntervalActionScriptCondition__initFields((this))
-        jdis = jm_setTimeDelayHelper_1__hO((this), TimeDelayHelper__new_1(0))
+        jdis = jm_setTimeDelayHelper_1__hO__xTimeDelayHelper((this), TimeDelayHelper__new_1(0))
         IF (jexc <> 0) THEN
             TimeIntervalActionScriptCondition__init_0 = 0
             EXIT FUNCTION
@@ -209,23 +209,23 @@ FUNCTION TimeIntervalActionScriptCondition__m_toHashMap_0&& (this AS _INTEGER64)
     TimeIntervalActionScriptCondition__m_toHashMap_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TimeIntervalActionScriptCondition__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION TimeIntervalActionScriptCondition__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_node AS _INTEGER64
     l_document = p_document
-        l_node = BasicProfileActionScriptCondition__m_toXmlNode_1__hO((this), (l_document))
+        l_node = BasicProfileActionScriptCondition__m_toXmlNode_1__hO__xDocument((this), (l_document))
         IF (jexc <> 0) THEN
-            TimeIntervalActionScriptCondition__m_toXmlNode_1__pO = 0
+            TimeIntervalActionScriptCondition__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNodeWithValueNodes_3__hOSO((l_document), TimeIntervalActionScriptConditionData__sget_NAME, jm_toHashMap_0((this))))
         IF (jexc <> 0) THEN
-            TimeIntervalActionScriptCondition__m_toXmlNode_1__pO = 0
+            TimeIntervalActionScriptCondition__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        TimeIntervalActionScriptCondition__m_toXmlNode_1__pO = l_node
+        TimeIntervalActionScriptCondition__m_toXmlNode_1__pO__xDocument = l_node
         EXIT FUNCTION
-    TimeIntervalActionScriptCondition__m_toXmlNode_1__pO = 0
+    TimeIntervalActionScriptCondition__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TimeIntervalActionScriptCondition__m_log_0&& (this AS _INTEGER64)
@@ -243,34 +243,34 @@ FUNCTION TimeIntervalActionScriptCondition__m_getTimeDelayHelper_0&& (this AS _I
     TimeIntervalActionScriptCondition__m_getTimeDelayHelper_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TimeIntervalActionScriptCondition__m_setTimeDelayHelper_1__pO&& (this AS _INTEGER64, p_timeHelper AS _INTEGER64)
+FUNCTION TimeIntervalActionScriptCondition__m_setTimeDelayHelper_1__pO__xTimeDelayHelper&& (this AS _INTEGER64, p_timeHelper AS _INTEGER64)
     DIM l_timeHelper AS _INTEGER64
     l_timeHelper = p_timeHelper
         jdis = TimeIntervalActionScriptCondition__uset_timeHelper((this), (l_timeHelper))
-    TimeIntervalActionScriptCondition__m_setTimeDelayHelper_1__pO = 0
+    TimeIntervalActionScriptCondition__m_setTimeDelayHelper_1__pO__xTimeDelayHelper = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TimeIntervalActionScriptCondition__m_shouldProcess_1__pO&& (this AS _INTEGER64, p_frame AS _INTEGER64)
+FUNCTION TimeIntervalActionScriptCondition__m_shouldProcess_1__pO__xLong&& (this AS _INTEGER64, p_frame AS _INTEGER64)
     DIM l_frame AS _INTEGER64
     DIM l_timeHelper AS _INTEGER64
     l_frame = p_frame
         l_timeHelper = jm_getTimeDelayHelper_0((this))
         IF (jexc <> 0) THEN
-            TimeIntervalActionScriptCondition__m_shouldProcess_1__pO = 0
+            TimeIntervalActionScriptCondition__m_shouldProcess_1__pO__xLong = 0
             EXIT FUNCTION
         END IF
         IF (jm_isTimeTNT_0((l_timeHelper)) <> 0) THEN
             jdis = jm_setStartTimeTNT_0((l_timeHelper))
             IF (jexc <> 0) THEN
-                TimeIntervalActionScriptCondition__m_shouldProcess_1__pO = 0
+                TimeIntervalActionScriptCondition__m_shouldProcess_1__pO__xLong = 0
                 EXIT FUNCTION
             END IF
-            TimeIntervalActionScriptCondition__m_shouldProcess_1__pO = BasicProfileActionScriptCondition__m_shouldProcess_1__hO((this), (l_frame))
+            TimeIntervalActionScriptCondition__m_shouldProcess_1__pO__xLong = BasicProfileActionScriptCondition__m_shouldProcess_1__hO__xLong((this), (l_frame))
             EXIT FUNCTION
         END IF
-        TimeIntervalActionScriptCondition__m_shouldProcess_1__pO = 0
+        TimeIntervalActionScriptCondition__m_shouldProcess_1__pO__xLong = 0
         EXIT FUNCTION
-    TimeIntervalActionScriptCondition__m_shouldProcess_1__pO = 0
+    TimeIntervalActionScriptCondition__m_shouldProcess_1__pO__xLong = 0
     EXIT FUNCTION
 END FUNCTION
 

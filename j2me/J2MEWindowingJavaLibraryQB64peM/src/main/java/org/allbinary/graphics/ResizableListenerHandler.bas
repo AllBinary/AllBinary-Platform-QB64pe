@@ -71,10 +71,10 @@ FUNCTION ResizableListenerHandler__s_getInstance_0&&
     ResizableListenerHandler__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ResizableListenerHandler__m_setListener_1__pO&& (this AS _INTEGER64, p_resizableListenerInterface AS _INTEGER64)
+FUNCTION ResizableListenerHandler__m_setListener_1__pO__xResizableListenerInterface&& (this AS _INTEGER64, p_resizableListenerInterface AS _INTEGER64)
     DIM l_resizableListenerInterface AS _INTEGER64
     l_resizableListenerInterface = p_resizableListenerInterface
-    ResizableListenerHandler__m_setListener_1__pO = 0
+    ResizableListenerHandler__m_setListener_1__pO__xResizableListenerInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ResizableListenerHandler__m_fire_1__pZ&& (this AS _INTEGER64, p_isFullScreen AS _INTEGER64)

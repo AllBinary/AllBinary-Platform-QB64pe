@@ -59,7 +59,7 @@ FUNCTION MotionEventCircularPool__init_1&& (this AS _INTEGER64, p_id AS _INTEGER
         EXIT FUNCTION
     END IF
     jdis = MotionEventCircularPool__initFields((this))
-        jdis = jm_initAllBinaryEventCircularPool_1__hO(MotionEventCircularPool__uget_eventPool((this)), MotionEventFactory__new_2(MotionEventCircularPool__uget_eventPool((this)), (l_id)))
+        jdis = jm_initAllBinaryEventCircularPool_1__hO__xMotionEventFactory(MotionEventCircularPool__uget_eventPool((this)), MotionEventFactory__new_2(MotionEventCircularPool__uget_eventPool((this)), (l_id)))
         IF (jexc <> 0) THEN
             MotionEventCircularPool__init_1 = 0
             EXIT FUNCTION
@@ -79,12 +79,12 @@ FUNCTION MotionEventCircularPool__new_1&& (p_id AS _INTEGER64)
     MotionEventCircularPool__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MotionEventCircularPool__m_getInstance_1__pO&& (this AS _INTEGER64, p_motionGestureInput AS _INTEGER64)
+FUNCTION MotionEventCircularPool__m_getInstance_1__pO__xMotionGestureInput&& (this AS _INTEGER64, p_motionGestureInput AS _INTEGER64)
     DIM l_motionGestureInput AS _INTEGER64
     l_motionGestureInput = p_motionGestureInput
-        MotionEventCircularPool__m_getInstance_1__pO = jm_getInstance_1__hI(MotionEventCircularPool__uget_eventPool((this)), ji((jm_getId_0((l_motionGestureInput)) - MotionEventCircularPool__uget_MIN((this)))))
+        MotionEventCircularPool__m_getInstance_1__pO__xMotionGestureInput = jm_getInstance_1__hI(MotionEventCircularPool__uget_eventPool((this)), ji((jm_getId_0((l_motionGestureInput)) - MotionEventCircularPool__uget_MIN((this)))))
         EXIT FUNCTION
-    MotionEventCircularPool__m_getInstance_1__pO = 0
+    MotionEventCircularPool__m_getInstance_1__pO__xMotionGestureInput = 0
     EXIT FUNCTION
 END FUNCTION
 

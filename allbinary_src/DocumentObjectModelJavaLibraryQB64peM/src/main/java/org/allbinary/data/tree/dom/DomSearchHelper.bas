@@ -103,7 +103,7 @@ FUNCTION DomSearchHelper__s_getNode_2__pSO&& (p_nodeName AS _INTEGER64, p_nodeLi
     jdis = DomSearchHelper__clinit
     l_nodeName = p_nodeName
     l_nodeList = p_nodeList
-        l_node = DomSearchHelper__s_getNodeNoThrow_2__hSO((l_nodeName), (l_nodeList))
+        l_node = DomSearchHelper__s_getNodeNoThrow_2__hSO__xString_NodeList((l_nodeName), (l_nodeList))
         IF (jexc <> 0) THEN
             DomSearchHelper__s_getNode_2__pSO = 0
             EXIT FUNCTION
@@ -128,7 +128,7 @@ FUNCTION DomSearchHelper__s_getChildNodeList_2__pSO&& (p_nodeName AS _INTEGER64,
     jdis = DomSearchHelper__clinit
     l_nodeName = p_nodeName
     l_nodeList = p_nodeList
-        l_node = DomSearchHelper__s_getNode_2__hSO((l_nodeName), (l_nodeList))
+        l_node = DomSearchHelper__s_getNode_2__hSO__xString_NodeList((l_nodeName), (l_nodeList))
         IF (jexc <> 0) THEN
             DomSearchHelper__s_getChildNodeList_2__pSO = 0
             EXIT FUNCTION
@@ -145,7 +145,7 @@ FUNCTION DomSearchHelper__s_getAllNodes_2__pSO&& (p_nodeName AS _INTEGER64, p_no
     jdis = DomSearchHelper__clinit
     l_nodeName = p_nodeName
     l_nodeList = p_nodeList
-        l_vector = DomSearchHelper__s_getAllNodesNoThrow_2__hSO((l_nodeName), (l_nodeList))
+        l_vector = DomSearchHelper__s_getAllNodesNoThrow_2__hSO__xString_NodeList((l_nodeName), (l_nodeList))
         IF (jexc <> 0) THEN
             DomSearchHelper__s_getAllNodes_2__pSO = 0
             EXIT FUNCTION
@@ -200,7 +200,7 @@ FUNCTION DomSearchHelper__s_getAllNodesNoThrow_2__pSO&& (p_nodeName AS _INTEGER6
                 EXIT DO
             END IF
             IF (jm_compareTo_1__hS(jm_getNodeName_0((l_node)), (l_nodeName)) = 0) THEN
-                jdis = jm_add_1__hO((l_nodeVector), (l_node))
+                jdis = jm_add_1__hO__xNode((l_nodeVector), (l_node))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF

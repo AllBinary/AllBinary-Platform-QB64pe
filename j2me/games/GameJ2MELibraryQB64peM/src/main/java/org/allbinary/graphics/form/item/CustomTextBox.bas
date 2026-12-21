@@ -175,7 +175,7 @@ FUNCTION CustomTextBox__m_keyPressedByDevice_2__pII&& (this AS _INTEGER64, p_key
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_isSubmission_1__hO((l_platformKeyFactory), (l_input)) <> 0) THEN
+            IF (jm_isSubmission_1__hO__xInput((l_platformKeyFactory), (l_input)) <> 0) THEN
                 jdis = jm_submit_0((this))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -212,57 +212,57 @@ FUNCTION CustomTextBox__m_keyReleasedByDevice_2__pII&& (this AS _INTEGER64, p_ke
     CustomTextBox__m_keyReleasedByDevice_2__pII = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CustomTextBox__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION CustomTextBox__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
         jdis = jm_setColor_1__hU((l_graphics), CustomTextBox__uget_backgroundColor((this)))
         IF (jexc <> 0) THEN
-            CustomTextBox__m_paint_1__pO = 0
+            CustomTextBox__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = jm_fillRect_4__hIIII((l_graphics), 0, 0, jm_getLastWidth_0(CustomTextBox__uget_displayInfo((this))), jm_getLastHeight_0(CustomTextBox__uget_displayInfo((this))))
         IF (jexc <> 0) THEN
-            CustomTextBox__m_paint_1__pO = 0
+            CustomTextBox__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setColor_1__hU((l_graphics), CustomTextBox__uget_foregroundColor((this)))
         IF (jexc <> 0) THEN
-            CustomTextBox__m_paint_1__pO = 0
+            CustomTextBox__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         IF (jnot(J2MEUtil__s_isJ2ME_0) <> 0) THEN
             jdis = jm_drawString_4__hUIII((l_graphics), jm_getTitle_0((this)), 8, 1, 0)
             IF (jexc <> 0) THEN
-                CustomTextBox__m_paint_1__pO = 0
+                CustomTextBox__m_paint_1__pO__xGraphics = 0
                 EXIT FUNCTION
             END IF
         END IF
-        jdis = jm_paintXY_3__hOII((this), (l_graphics), 8, ji((jm_getHeight_0(jm_getFont_0((l_graphics))) + 2)))
+        jdis = jm_paintXY_3__hOII__xGraphics_int_int((this), (l_graphics), 8, ji((jm_getHeight_0(jm_getFont_0((l_graphics))) + 2)))
         IF (jexc <> 0) THEN
-            CustomTextBox__m_paint_1__pO = 0
+            CustomTextBox__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        jdis = GameCommandCanvas__m_paint_1__hO((this), (l_graphics))
+        jdis = GameCommandCanvas__m_paint_1__hO__xGraphics((this), (l_graphics))
         IF (jexc <> 0) THEN
-            CustomTextBox__m_paint_1__pO = 0
+            CustomTextBox__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    CustomTextBox__m_paint_1__pO = 0
+    CustomTextBox__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CustomTextBox__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION CustomTextBox__m_paintXY_3__pOII__xGraphics_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-        jdis = jm_paintXY_3__hOII(CustomTextBox__uget_textFieldItem((this)), (l_graphics), (l_x), (l_y))
+        jdis = jm_paintXY_3__hOII__xGraphics_int_int(CustomTextBox__uget_textFieldItem((this)), (l_graphics), (l_x), (l_y))
         IF (jexc <> 0) THEN
-            CustomTextBox__m_paintXY_3__pOII = 0
+            CustomTextBox__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
-    CustomTextBox__m_paintXY_3__pOII = 0
+    CustomTextBox__m_paintXY_3__pOII__xGraphics_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CustomTextBox__m_getTextFieldItem_0&& (this AS _INTEGER64)

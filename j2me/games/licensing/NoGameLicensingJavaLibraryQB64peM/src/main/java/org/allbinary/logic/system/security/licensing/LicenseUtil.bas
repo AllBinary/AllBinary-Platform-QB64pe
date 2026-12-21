@@ -87,12 +87,12 @@ FUNCTION LicenseUtil__m_setRunning_1__pZ&& (this AS _INTEGER64, p_running AS _IN
     LicenseUtil__m_setRunning_1__pZ = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LicenseUtil__m_shouldWait_1__pO&& (this AS _INTEGER64, p_commandListener AS _INTEGER64)
+FUNCTION LicenseUtil__m_shouldWait_1__pO__xCommandListener&& (this AS _INTEGER64, p_commandListener AS _INTEGER64)
     DIM l_commandListener AS _INTEGER64
     l_commandListener = p_commandListener
-        LicenseUtil__m_shouldWait_1__pO = jm_isRunning_0((this))
+        LicenseUtil__m_shouldWait_1__pO__xCommandListener = jm_isRunning_0((this))
         EXIT FUNCTION
-    LicenseUtil__m_shouldWait_1__pO = 0
+    LicenseUtil__m_shouldWait_1__pO__xCommandListener = 0
     EXIT FUNCTION
 END FUNCTION
 

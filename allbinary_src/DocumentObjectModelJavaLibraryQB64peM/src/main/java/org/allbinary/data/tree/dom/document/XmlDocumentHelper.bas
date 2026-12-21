@@ -178,7 +178,7 @@ FUNCTION XmlDocumentHelper__m_format_1__pS&& (this AS _INTEGER64, p_xmlString AS
     XmlDocumentHelper__m_format_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION XmlDocumentHelper__m_formatWithTransformer_2__pSO&& (this AS _INTEGER64, p_xmlString AS _INTEGER64, p_transformer AS _INTEGER64)
+FUNCTION XmlDocumentHelper__m_formatWithTransformer_2__pSO__xString_Transformer&& (this AS _INTEGER64, p_xmlString AS _INTEGER64, p_transformer AS _INTEGER64)
     DIM l_xmlString AS _INTEGER64
     DIM l_transformer AS _INTEGER64
     DIM l_src AS _INTEGER64
@@ -188,27 +188,27 @@ FUNCTION XmlDocumentHelper__m_formatWithTransformer_2__pSO&& (this AS _INTEGER64
     l_transformer = p_transformer
         l_src = InputSource__new_1(StringReader__new_1((l_xmlString)))
         IF (jexc <> 0) THEN
-            XmlDocumentHelper__m_formatWithTransformer_2__pSO = 0
+            XmlDocumentHelper__m_formatWithTransformer_2__pSO__xString_Transformer = 0
             EXIT FUNCTION
         END IF
-        l_document = jm_parse_1__hO(jm_newDocumentBuilder_0(DocumentBuilderFactory__s_newInstance_0), (l_src))
+        l_document = jm_parse_1__hO__xInputSource(jm_newDocumentBuilder_0(DocumentBuilderFactory__s_newInstance_0), (l_src))
         IF (jexc <> 0) THEN
-            XmlDocumentHelper__m_formatWithTransformer_2__pSO = 0
+            XmlDocumentHelper__m_formatWithTransformer_2__pSO__xString_Transformer = 0
             EXIT FUNCTION
         END IF
         l_out = StringWriter__new_0
         IF (jexc <> 0) THEN
-            XmlDocumentHelper__m_formatWithTransformer_2__pSO = 0
+            XmlDocumentHelper__m_formatWithTransformer_2__pSO__xString_Transformer = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_transform_2__hOO((l_transformer), DOMSource__new_1((l_document)), StreamResult__new_1((l_out)))
+        jdis = jm_transform_2__hOO__xDOMSource_StreamResult((l_transformer), DOMSource__new_1((l_document)), StreamResult__new_1((l_out)))
         IF (jexc <> 0) THEN
-            XmlDocumentHelper__m_formatWithTransformer_2__pSO = 0
+            XmlDocumentHelper__m_formatWithTransformer_2__pSO__xString_Transformer = 0
             EXIT FUNCTION
         END IF
-        XmlDocumentHelper__m_formatWithTransformer_2__pSO = jm_toString_0((l_out))
+        XmlDocumentHelper__m_formatWithTransformer_2__pSO__xString_Transformer = jm_toString_0((l_out))
         EXIT FUNCTION
-    XmlDocumentHelper__m_formatWithTransformer_2__pSO = 0
+    XmlDocumentHelper__m_formatWithTransformer_2__pSO__xString_Transformer = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION XmlDocumentHelper__s_toString_1__pO&& (p_document AS _INTEGER64)
@@ -242,7 +242,7 @@ FUNCTION XmlDocumentHelper__s_toString_1__pO&& (p_document AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_transform_2__hOO((l_copyTransformer), (l_domSource), (l_streamResult))
+            jdis = jm_transform_2__hOO__xDOMSource_StreamResult((l_copyTransformer), (l_domSource), (l_streamResult))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

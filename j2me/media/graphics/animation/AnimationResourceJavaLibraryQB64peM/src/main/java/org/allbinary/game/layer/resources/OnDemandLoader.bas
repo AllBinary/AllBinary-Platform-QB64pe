@@ -62,7 +62,7 @@ FUNCTION OnDemandLoader__new_3&& (p_onDemandResourcesFactory AS _INTEGER64, p_ga
     OnDemandLoader__new_3 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OnDemandLoader__m_init_3__pOIS&& (this AS _INTEGER64, p_imageCache AS _INTEGER64, p_level AS _INTEGER64, p_loadingString AS _INTEGER64)
+FUNCTION OnDemandLoader__m_init_3__pOIS__xImageCache_int_String&& (this AS _INTEGER64, p_imageCache AS _INTEGER64, p_level AS _INTEGER64, p_loadingString AS _INTEGER64)
     DIM l_imageCache AS _INTEGER64
     DIM l_level AS _INTEGER64
     DIM l_loadingString AS _INTEGER64
@@ -73,35 +73,35 @@ FUNCTION OnDemandLoader__m_init_3__pOIS&& (this AS _INTEGER64, p_imageCache AS _
     l_loadingString = p_loadingString
         l_resourceLoadingLevelFactory = ResourceLoadingLevelFactory__s_getInstance_0
         IF (jexc <> 0) THEN
-            OnDemandLoader__m_init_3__pOIS = 0
+            OnDemandLoader__m_init_3__pOIS__xImageCache_int_String = 0
             EXIT FUNCTION
         END IF
         IF (jm_isFeature_1__hU(Features__s_getInstance_0, jgetf_LOAD_ALL(MainFeatureFactory__s_getInstance_0)) <> 0) THEN
             IF (jm_isInitialized_0(OnDemandLoader__uget_resourceAnimationInterfaceFactoryInterfaceFactory((this))) <> 0) THEN
-                OnDemandLoader__m_init_3__pOIS = 0
+                OnDemandLoader__m_init_3__pOIS__xImageCache_int_String = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_initAll_2__hOS((this), (l_imageCache), (l_loadingString))
+            jdis = jm_initAll_2__hOS__xImageCache_String((this), (l_imageCache), (l_loadingString))
             IF (jexc <> 0) THEN
-                OnDemandLoader__m_init_3__pOIS = 0
+                OnDemandLoader__m_init_3__pOIS__xImageCache_int_String = 0
                 EXIT FUNCTION
             END IF
         ELSEIF (l_level <> jm_getLevel_0(jgetf_LOAD_ALL((l_resourceLoadingLevelFactory)))) THEN
             l_layerPlacementInterfaceBasicArrayListFactoryInterface = jm_getInstance_1__hI(OnDemandLoader__uget_gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory((this)), (l_level))
             IF (jexc <> 0) THEN
-                OnDemandLoader__m_init_3__pOIS = 0
+                OnDemandLoader__m_init_3__pOIS__xImageCache_int_String = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_initLevel_4__hOOIS((this), (l_layerPlacementInterfaceBasicArrayListFactoryInterface), (l_imageCache), (l_level), (l_loadingString))
+            jdis = jm_initLevel_4__hOOIS__xLayerPlacementInterfaceBasicArrayListFactoryInterface_ImageCache_int_String((this), (l_layerPlacementInterfaceBasicArrayListFactoryInterface), (l_imageCache), (l_level), (l_loadingString))
             IF (jexc <> 0) THEN
-                OnDemandLoader__m_init_3__pOIS = 0
+                OnDemandLoader__m_init_3__pOIS__xImageCache_int_String = 0
                 EXIT FUNCTION
             END IF
         END IF
-    OnDemandLoader__m_init_3__pOIS = 0
+    OnDemandLoader__m_init_3__pOIS__xImageCache_int_String = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OnDemandLoader__m_initAll_2__pOS&& (this AS _INTEGER64, p_imageCache AS _INTEGER64, p_loadingString AS _INTEGER64)
+FUNCTION OnDemandLoader__m_initAll_2__pOS__xImageCache_String&& (this AS _INTEGER64, p_imageCache AS _INTEGER64, p_loadingString AS _INTEGER64)
     DIM l_imageCache AS _INTEGER64
     DIM l_loadingString AS _INTEGER64
     DIM l_index AS _INTEGER64
@@ -134,13 +134,13 @@ FUNCTION OnDemandLoader__m_initAll_2__pOS&& (this AS _INTEGER64, p_imageCache AS
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            OnDemandLoader__m_initAll_2__pOS = 0
+            OnDemandLoader__m_initAll_2__pOS__xImageCache_String = 0
             EXIT FUNCTION
         END IF
-    OnDemandLoader__m_initAll_2__pOS = 0
+    OnDemandLoader__m_initAll_2__pOS__xImageCache_String = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OnDemandLoader__m_initLevel_4__pOOIS&& (this AS _INTEGER64, p_layerPlacementInterfaceBasicArrayListFactoryInterface AS _INTEGER64, p_imageCache AS _INTEGER64, p_level AS _INTEGER64, p_loadingString AS _INTEGER64)
+FUNCTION OnDemandLoader__m_initLevel_4__pOOIS__xLayerPlacementInterfaceBasicArrayListFactoryInterface_ImageCache_int_String&& (this AS _INTEGER64, p_layerPlacementInterfaceBasicArrayListFactoryInterface AS _INTEGER64, p_imageCache AS _INTEGER64, p_level AS _INTEGER64, p_loadingString AS _INTEGER64)
     DIM l_layerPlacementInterfaceBasicArrayListFactoryInterface AS _INTEGER64
     DIM l_imageCache AS _INTEGER64
     DIM l_level AS _INTEGER64
@@ -158,19 +158,19 @@ FUNCTION OnDemandLoader__m_initLevel_4__pOOIS&& (this AS _INTEGER64, p_layerPlac
     l_loadingString = p_loadingString
         l_commonStrings = CommonStrings__s_getInstance_0
         IF (jexc <> 0) THEN
-            OnDemandLoader__m_initLevel_4__pOOIS = 0
+            OnDemandLoader__m_initLevel_4__pOOIS__xLayerPlacementInterfaceBasicArrayListFactoryInterface_ImageCache_int_String = 0
             EXIT FUNCTION
         END IF
         l_portion = 120
         l_index = 0
         l_onDemandArray = jm_getOnDemandResources_0((l_layerPlacementInterfaceBasicArrayListFactoryInterface))
         IF (jexc <> 0) THEN
-            OnDemandLoader__m_initLevel_4__pOOIS = 0
+            OnDemandLoader__m_initLevel_4__pOOIS__xLayerPlacementInterfaceBasicArrayListFactoryInterface_ImageCache_int_String = 0
             EXIT FUNCTION
         END IF
         jdis = PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0, jgetf_START((l_commonStrings))), jr_alen((l_onDemandArray)))), (this), jr_str("initLevel"))
         IF (jexc <> 0) THEN
-            OnDemandLoader__m_initLevel_4__pOOIS = 0
+            OnDemandLoader__m_initLevel_4__pOOIS__xLayerPlacementInterfaceBasicArrayListFactoryInterface_ImageCache_int_String = 0
             EXIT FUNCTION
         END IF
         l_onDemandResources = 0
@@ -194,10 +194,10 @@ FUNCTION OnDemandLoader__m_initLevel_4__pOOIS&& (this AS _INTEGER64, p_layerPlac
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            OnDemandLoader__m_initLevel_4__pOOIS = 0
+            OnDemandLoader__m_initLevel_4__pOOIS__xLayerPlacementInterfaceBasicArrayListFactoryInterface_ImageCache_int_String = 0
             EXIT FUNCTION
         END IF
-    OnDemandLoader__m_initLevel_4__pOOIS = 0
+    OnDemandLoader__m_initLevel_4__pOOIS__xLayerPlacementInterfaceBasicArrayListFactoryInterface_ImageCache_int_String = 0
     EXIT FUNCTION
 END FUNCTION
 

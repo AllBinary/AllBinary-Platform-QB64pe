@@ -73,11 +73,11 @@ FUNCTION Sound__m_getPlayerP_0&& (this AS _INTEGER64)
     Sound__m_getPlayerP_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Sound__m_setPlayerP_1__pO&& (this AS _INTEGER64, p_player AS _INTEGER64)
+FUNCTION Sound__m_setPlayerP_1__pO__xPlayer&& (this AS _INTEGER64, p_player AS _INTEGER64)
     DIM l_player AS _INTEGER64
     l_player = p_player
         jdis = Sound__uset_player((this), (l_player))
-    Sound__m_setPlayerP_1__pO = 0
+    Sound__m_setPlayerP_1__pO__xPlayer = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Sound__m_init_0&& (this AS _INTEGER64)

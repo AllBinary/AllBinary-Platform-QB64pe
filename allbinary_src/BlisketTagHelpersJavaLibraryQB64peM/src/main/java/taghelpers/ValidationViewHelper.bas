@@ -161,12 +161,12 @@ FUNCTION ValidationViewHelper__m_toValidationInfoDoc_0&& (this AS _INTEGER64)
     ValidationViewHelper__m_toValidationInfoDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ValidationViewHelper__m_toValidationInfoNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION ValidationViewHelper__m_toValidationInfoNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_document = p_document
         DO
-            ValidationViewHelper__m_toValidationInfoNode_1__pO = jm_toValidationInfoNode_1__hO(ValidationViewHelper__uget_viewInterface((this)), (l_document))
+            ValidationViewHelper__m_toValidationInfoNode_1__pO__xDocument = jm_toValidationInfoNode_1__hO__xDocument(ValidationViewHelper__uget_viewInterface((this)), (l_document))
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -176,18 +176,18 @@ FUNCTION ValidationViewHelper__m_toValidationInfoNode_1__pO&& (this AS _INTEGER6
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(ValidationViewHelper__uget_logUtil((this)), jgetf_EXCEPTION(ValidationViewHelper__uget_commonStrings((this))), (this), jr_str("toValidationInfoNode()"), (l_e))
                 IF (jexc <> 0) THEN
-                    ValidationViewHelper__m_toValidationInfoNode_1__pO = 0
+                    ValidationViewHelper__m_toValidationInfoNode_1__pO__xDocument = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            ValidationViewHelper__m_toValidationInfoNode_1__pO = 0
+            ValidationViewHelper__m_toValidationInfoNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            ValidationViewHelper__m_toValidationInfoNode_1__pO = 0
+            ValidationViewHelper__m_toValidationInfoNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-    ValidationViewHelper__m_toValidationInfoNode_1__pO = 0
+    ValidationViewHelper__m_toValidationInfoNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 

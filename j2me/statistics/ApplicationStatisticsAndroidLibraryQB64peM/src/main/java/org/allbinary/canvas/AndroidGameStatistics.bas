@@ -101,21 +101,21 @@ FUNCTION AndroidGameStatistics__new_0&&
     AndroidGameStatistics__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AndroidGameStatistics__m_initView_1__pO&& (this AS _INTEGER64, p_view AS _INTEGER64)
+FUNCTION AndroidGameStatistics__m_initView_1__pO__xView&& (this AS _INTEGER64, p_view AS _INTEGER64)
     DIM l_view AS _INTEGER64
     l_view = p_view
         jdis = BaseGameStatistics__m_init_0((this))
         IF (jexc <> 0) THEN
-            AndroidGameStatistics__m_initView_1__pO = 0
+            AndroidGameStatistics__m_initView_1__pO__xView = 0
             EXIT FUNCTION
         END IF
         jdis = AndroidGameStatistics__uset_view((this), ViewWrapper__new_1((l_view)))
         IF (jexc <> 0) THEN
-            AndroidGameStatistics__m_initView_1__pO = 0
+            AndroidGameStatistics__m_initView_1__pO__xView = 0
             EXIT FUNCTION
         END IF
         jdis = AndroidGameStatistics__uset_totalOnDraws((this), 0)
-    AndroidGameStatistics__m_initView_1__pO = 0
+    AndroidGameStatistics__m_initView_1__pO__xView = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AndroidGameStatistics__m_process_0&& (this AS _INTEGER64)

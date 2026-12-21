@@ -78,7 +78,7 @@ FUNCTION AbCryptUtil__new_0&&
     AbCryptUtil__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AbCryptUtil__m_decrypt_2__pOS&& (this AS _INTEGER64, p_inputStream AS _INTEGER64, p_key AS _INTEGER64)
+FUNCTION AbCryptUtil__m_decrypt_2__pOS__xInputStream_String&& (this AS _INTEGER64, p_inputStream AS _INTEGER64, p_key AS _INTEGER64)
     DIM l_inputStream AS _INTEGER64
     DIM l_key AS _INTEGER64
     DIM l_outputStream AS _INTEGER64
@@ -88,7 +88,7 @@ FUNCTION AbCryptUtil__m_decrypt_2__pOS&& (this AS _INTEGER64, p_inputStream AS _
     l_key = p_key
         l_outputStream = 0
         DO
-            l_outputStream = jm_get_3__hOOA(AbCryptUtil__uget_streamUtil((this)), (l_inputStream), ByteArrayOutputStream__new_0, jr_newArray(16384&&))
+            l_outputStream = jm_get_3__hOOA__xInputStream_ByteArrayOutputStream_byteA(AbCryptUtil__uget_streamUtil((this)), (l_inputStream), ByteArrayOutputStream__new_0, jr_newArray(16384&&))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -100,30 +100,30 @@ FUNCTION AbCryptUtil__m_decrypt_2__pOS&& (this AS _INTEGER64, p_inputStream AS _
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            AbCryptUtil__m_decrypt_2__pOS = jm_decrypt_1__hU((l_abCrypt), jm_toByteArray_0((l_outputStream)))
+            AbCryptUtil__m_decrypt_2__pOS__xInputStream_String = jm_decrypt_1__hU((l_abCrypt), jm_toByteArray_0((l_outputStream)))
             EXIT FUNCTION
             EXIT DO
         LOOP
             jsave_N68465 = jexc
             jexc = 0
-            jdis = jm_close_1__hO(AbCryptUtil__uget_streamUtil((this)), (l_outputStream))
+            jdis = jm_close_1__hO__xByteArrayOutputStream(AbCryptUtil__uget_streamUtil((this)), (l_outputStream))
             IF (jexc <> 0) THEN
-                AbCryptUtil__m_decrypt_2__pOS = 0
+                AbCryptUtil__m_decrypt_2__pOS__xInputStream_String = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_close_1__hO(AbCryptUtil__uget_streamUtil((this)), (l_inputStream))
+            jdis = jm_close_1__hO__xInputStream(AbCryptUtil__uget_streamUtil((this)), (l_inputStream))
             IF (jexc <> 0) THEN
-                AbCryptUtil__m_decrypt_2__pOS = 0
+                AbCryptUtil__m_decrypt_2__pOS__xInputStream_String = 0
                 EXIT FUNCTION
             END IF
             IF (jexc = 0) THEN
                 jexc = jsave_N68465
             END IF
         IF (jexc <> 0) THEN
-            AbCryptUtil__m_decrypt_2__pOS = 0
+            AbCryptUtil__m_decrypt_2__pOS__xInputStream_String = 0
             EXIT FUNCTION
         END IF
-    AbCryptUtil__m_decrypt_2__pOS = 0
+    AbCryptUtil__m_decrypt_2__pOS__xInputStream_String = 0
     EXIT FUNCTION
 END FUNCTION
 

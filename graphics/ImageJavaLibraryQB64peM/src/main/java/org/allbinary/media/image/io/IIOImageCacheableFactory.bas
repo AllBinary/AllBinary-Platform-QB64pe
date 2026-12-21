@@ -52,12 +52,12 @@ FUNCTION IIOImageCacheableFactory__new_0&&
     IIOImageCacheableFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION IIOImageCacheableFactory__m_getInstance_1__pO&& (this AS _INTEGER64, p_key AS _INTEGER64)
+FUNCTION IIOImageCacheableFactory__m_getInstance_1__pO__xAny&& (this AS _INTEGER64, p_key AS _INTEGER64)
     DIM l_key AS _INTEGER64
     l_key = p_key
-        IIOImageCacheableFactory__m_getInstance_1__pO = IIOImageCacheable__new_1((l_key))
+        IIOImageCacheableFactory__m_getInstance_1__pO__xAny = IIOImageCacheable__new_1((l_key))
         EXIT FUNCTION
-    IIOImageCacheableFactory__m_getInstance_1__pO = 0
+    IIOImageCacheableFactory__m_getInstance_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
 

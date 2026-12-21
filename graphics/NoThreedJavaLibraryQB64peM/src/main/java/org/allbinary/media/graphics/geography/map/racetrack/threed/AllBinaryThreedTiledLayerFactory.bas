@@ -71,17 +71,17 @@ FUNCTION AllBinaryThreedTiledLayerFactory__s_getInstance_0&&
     AllBinaryThreedTiledLayerFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryThreedTiledLayerFactory__m_getInstance_2__pOO&& (this AS _INTEGER64, p_raceTrackInfo AS _INTEGER64, p_raceTrackData AS _INTEGER64)
+FUNCTION AllBinaryThreedTiledLayerFactory__m_getInstance_2__pOO__xRaceTrackInfo_RaceTrackData&& (this AS _INTEGER64, p_raceTrackInfo AS _INTEGER64, p_raceTrackData AS _INTEGER64)
     DIM l_raceTrackInfo AS _INTEGER64
     DIM l_raceTrackData AS _INTEGER64
     l_raceTrackInfo = p_raceTrackInfo
     l_raceTrackData = p_raceTrackData
         jdis = jthrow(Exception__new_1(jr_str("No Threed")))
         IF (jexc <> 0) THEN
-            AllBinaryThreedTiledLayerFactory__m_getInstance_2__pOO = 0
+            AllBinaryThreedTiledLayerFactory__m_getInstance_2__pOO__xRaceTrackInfo_RaceTrackData = 0
             EXIT FUNCTION
         END IF
-    AllBinaryThreedTiledLayerFactory__m_getInstance_2__pOO = 0
+    AllBinaryThreedTiledLayerFactory__m_getInstance_2__pOO__xRaceTrackInfo_RaceTrackData = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -77,15 +77,15 @@ FUNCTION LayerManager__new_1&& (p_layerManagerLogging AS _INTEGER64)
     LayerManager__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LayerManager__m_contains_1__pO&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64)
+FUNCTION LayerManager__m_contains_1__pO__xAllBinaryLayer&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64)
     DIM l_layerInterface AS _INTEGER64
     l_layerInterface = p_layerInterface
-        LayerManager__m_contains_1__pO = jm_contains_1__hO(LayerManager__uget_list((this)), (l_layerInterface))
+        LayerManager__m_contains_1__pO__xAllBinaryLayer = jm_contains_1__hO__xAllBinaryLayer(LayerManager__uget_list((this)), (l_layerInterface))
         EXIT FUNCTION
-    LayerManager__m_contains_1__pO = 0
+    LayerManager__m_contains_1__pO__xAllBinaryLayer = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LayerManager__m_update_1__pO&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64)
+FUNCTION LayerManager__m_update_1__pO__xAllBinaryLayer&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64)
     DIM l_layerInterface AS _INTEGER64
     DIM l_had AS _INTEGER64
     DIM l_nextLayerInterface AS _INTEGER64
@@ -93,16 +93,16 @@ FUNCTION LayerManager__m_update_1__pO&& (this AS _INTEGER64, p_layerInterface AS
     DIM l_index AS _INTEGER64
     DIM jfirst_N71534 AS _INTEGER64
     l_layerInterface = p_layerInterface
-        l_had = jm_remove_1__hO(LayerManager__uget_list((this)), (l_layerInterface))
+        l_had = jm_remove_1__hO__xAllBinaryLayer(LayerManager__uget_list((this)), (l_layerInterface))
         IF (jexc <> 0) THEN
-            LayerManager__m_update_1__pO = 0
+            LayerManager__m_update_1__pO__xAllBinaryLayer = 0
             EXIT FUNCTION
         END IF
         IF (l_had <> 0) THEN
             l_nextLayerInterface = 0
             l_size = jm_size_0(LayerManager__uget_list((this)))
             IF (jexc <> 0) THEN
-                LayerManager__m_update_1__pO = 0
+                LayerManager__m_update_1__pO__xAllBinaryLayer = 0
                 EXIT FUNCTION
             END IF
             
@@ -121,28 +121,28 @@ FUNCTION LayerManager__m_update_1__pO&& (this AS _INTEGER64, p_layerInterface AS
                     EXIT DO
                 END IF
                 IF (jm_getZP_0((l_layerInterface)) > jm_getZP_0((l_nextLayerInterface))) THEN
-                    jdis = jm_addAt_2__hIO(LayerManager__uget_list((this)), (l_index), (l_layerInterface))
+                    jdis = jm_addAt_2__hIO__xint_AllBinaryLayer(LayerManager__uget_list((this)), (l_index), (l_layerInterface))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    LayerManager__m_update_1__pO = 0
+                    LayerManager__m_update_1__pO__xAllBinaryLayer = 0
                     EXIT FUNCTION
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
-                LayerManager__m_update_1__pO = 0
+                LayerManager__m_update_1__pO__xAllBinaryLayer = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_add_1__hO(LayerManager__uget_list((this)), (l_layerInterface))
+            jdis = jm_add_1__hO__xAllBinaryLayer(LayerManager__uget_list((this)), (l_layerInterface))
             IF (jexc <> 0) THEN
-                LayerManager__m_update_1__pO = 0
+                LayerManager__m_update_1__pO__xAllBinaryLayer = 0
                 EXIT FUNCTION
             END IF
         END IF
-    LayerManager__m_update_1__pO = 0
+    LayerManager__m_update_1__pO__xAllBinaryLayer = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LayerManager__m_insert_1__pO&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64)
+FUNCTION LayerManager__m_insert_1__pO__xAllBinaryLayer&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64)
     DIM l_layerInterface AS _INTEGER64
     DIM l_nextLayerInterface AS _INTEGER64
     DIM l_size AS _INTEGER64
@@ -152,7 +152,7 @@ FUNCTION LayerManager__m_insert_1__pO&& (this AS _INTEGER64, p_layerInterface AS
         l_nextLayerInterface = 0
         l_size = jm_size_0(LayerManager__uget_list((this)))
         IF (jexc <> 0) THEN
-            LayerManager__m_insert_1__pO = 0
+            LayerManager__m_insert_1__pO__xAllBinaryLayer = 0
             EXIT FUNCTION
         END IF
         
@@ -171,81 +171,81 @@ FUNCTION LayerManager__m_insert_1__pO&& (this AS _INTEGER64, p_layerInterface AS
                 EXIT DO
             END IF
             IF (jm_getZP_0((l_layerInterface)) > jm_getZP_0((l_nextLayerInterface))) THEN
-                jdis = jm_appendAt_2__hOI((this), (l_layerInterface), (l_index))
+                jdis = jm_appendAt_2__hOI__xAllBinaryLayer_int((this), (l_layerInterface), (l_index))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                LayerManager__m_insert_1__pO = 0
+                LayerManager__m_insert_1__pO__xAllBinaryLayer = 0
                 EXIT FUNCTION
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            LayerManager__m_insert_1__pO = 0
+            LayerManager__m_insert_1__pO__xAllBinaryLayer = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_append_1__hO((this), (l_layerInterface))
+        jdis = jm_append_1__hO__xAllBinaryLayer((this), (l_layerInterface))
         IF (jexc <> 0) THEN
-            LayerManager__m_insert_1__pO = 0
+            LayerManager__m_insert_1__pO__xAllBinaryLayer = 0
             EXIT FUNCTION
         END IF
-    LayerManager__m_insert_1__pO = 0
+    LayerManager__m_insert_1__pO__xAllBinaryLayer = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LayerManager__m_append_1__pO&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64)
+FUNCTION LayerManager__m_append_1__pO__xAllBinaryLayer&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64)
     DIM l_layerInterface AS _INTEGER64
     l_layerInterface = p_layerInterface
-        jdis = jm_append_1__hO(LayerManager__uget_layerManagerLogging((this)), (l_layerInterface))
+        jdis = jm_append_1__hO__xAllBinaryLayer(LayerManager__uget_layerManagerLogging((this)), (l_layerInterface))
         IF (jexc <> 0) THEN
-            LayerManager__m_append_1__pO = 0
+            LayerManager__m_append_1__pO__xAllBinaryLayer = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_add_1__hO(LayerManager__uget_list((this)), (l_layerInterface))
+        jdis = jm_add_1__hO__xAllBinaryLayer(LayerManager__uget_list((this)), (l_layerInterface))
         IF (jexc <> 0) THEN
-            LayerManager__m_append_1__pO = 0
+            LayerManager__m_append_1__pO__xAllBinaryLayer = 0
             EXIT FUNCTION
         END IF
-    LayerManager__m_append_1__pO = 0
+    LayerManager__m_append_1__pO__xAllBinaryLayer = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LayerManager__m_appendAt_2__pOI&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64, p_index AS _INTEGER64)
+FUNCTION LayerManager__m_appendAt_2__pOI__xAllBinaryLayer_int&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64, p_index AS _INTEGER64)
     DIM l_layerInterface AS _INTEGER64
     DIM l_index AS _INTEGER64
     l_layerInterface = p_layerInterface
     l_index = p_index
-        jdis = jm_appendAt_2__hOI(LayerManager__uget_layerManagerLogging((this)), (l_layerInterface), (l_index))
+        jdis = jm_appendAt_2__hOI__xAllBinaryLayer_int(LayerManager__uget_layerManagerLogging((this)), (l_layerInterface), (l_index))
         IF (jexc <> 0) THEN
-            LayerManager__m_appendAt_2__pOI = 0
+            LayerManager__m_appendAt_2__pOI__xAllBinaryLayer_int = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addAt_2__hIO(LayerManager__uget_list((this)), (l_index), (l_layerInterface))
+        jdis = jm_addAt_2__hIO__xint_AllBinaryLayer(LayerManager__uget_list((this)), (l_index), (l_layerInterface))
         IF (jexc <> 0) THEN
-            LayerManager__m_appendAt_2__pOI = 0
+            LayerManager__m_appendAt_2__pOI__xAllBinaryLayer_int = 0
             EXIT FUNCTION
         END IF
-    LayerManager__m_appendAt_2__pOI = 0
+    LayerManager__m_appendAt_2__pOI__xAllBinaryLayer_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LayerManager__m_remove_1__pO&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64)
+FUNCTION LayerManager__m_remove_1__pO__xAllBinaryLayer&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64)
     DIM l_layerInterface AS _INTEGER64
     DIM l_result AS _INTEGER64
     l_layerInterface = p_layerInterface
         
-            jdis = jm_remove_1__hO(LayerManager__uget_layerManagerLogging((this)), (l_layerInterface))
+            jdis = jm_remove_1__hO__xAllBinaryLayer(LayerManager__uget_layerManagerLogging((this)), (l_layerInterface))
             IF (jexc <> 0) THEN
-                LayerManager__m_remove_1__pO = 0
+                LayerManager__m_remove_1__pO__xAllBinaryLayer = 0
                 EXIT FUNCTION
             END IF
-            l_result = jm_remove_1__hO(LayerManager__uget_list((this)), (l_layerInterface))
+            l_result = jm_remove_1__hO__xAllBinaryLayer(LayerManager__uget_list((this)), (l_layerInterface))
             IF (jexc <> 0) THEN
-                LayerManager__m_remove_1__pO = 0
+                LayerManager__m_remove_1__pO__xAllBinaryLayer = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_removeResult_3__hOOZ(LayerManager__uget_layerManagerLogging((this)), (this), (l_layerInterface), (l_result))
             IF (jexc <> 0) THEN
-                LayerManager__m_remove_1__pO = 0
+                LayerManager__m_remove_1__pO__xAllBinaryLayer = 0
                 EXIT FUNCTION
             END IF
-    LayerManager__m_remove_1__pO = 0
+    LayerManager__m_remove_1__pO__xAllBinaryLayer = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LayerManager__m_getLayerAt_1__pI&& (this AS _INTEGER64, p_index AS _INTEGER64)
@@ -287,7 +287,7 @@ FUNCTION LayerManager__m_cleanup_0&& (this AS _INTEGER64)
     LayerManager__m_cleanup_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LayerManager__m_paint_3__pOII&& (this AS _INTEGER64, p_g AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION LayerManager__m_paint_3__pOII__xGraphics_int_int&& (this AS _INTEGER64, p_g AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_g AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
@@ -312,17 +312,17 @@ FUNCTION LayerManager__m_paint_3__pOII&& (this AS _INTEGER64, p_g AS _INTEGER64,
                     EXIT DO
                 END IF
                 IF ((l_comp <> 0) _ANDALSO (jm_isVisible_0((l_comp)) <> 0)) THEN
-                    jdis = jm_paint_1__hO((l_comp), (l_g))
+                    jdis = jm_paint_1__hO__xGraphics((l_comp), (l_g))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
-                LayerManager__m_paint_3__pOII = 0
+                LayerManager__m_paint_3__pOII__xGraphics_int_int = 0
                 EXIT FUNCTION
             END IF
-    LayerManager__m_paint_3__pOII = 0
+    LayerManager__m_paint_3__pOII__xGraphics_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 

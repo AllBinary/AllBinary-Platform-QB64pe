@@ -67,7 +67,7 @@ FUNCTION InputAutomationGenericModuleServiceFactory__init_0&& (this AS _INTEGER6
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_setInputAutomationModuleInterfaceArray_1__hA((this), (l_inputAutomationModuleInterfaceArray))
+            jdis = jm_setInputAutomationModuleInterfaceArray_1__hA__xInputAutomationModuleFactoryInterfaceA((this), (l_inputAutomationModuleInterfaceArray))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

@@ -74,31 +74,31 @@ FUNCTION TestInputForMotionRectanglesResultsWorker__m_getMotionRectanglesVector_
     TestInputForMotionRectanglesResultsWorker__m_getMotionRectanglesVector_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TestInputForMotionRectanglesResultsWorker__m_onMotionRectanglesImageComparisonResultsEvent_1__pO&& (this AS _INTEGER64, p_motionRectanglesImageComparisonResultsEvent AS _INTEGER64)
+FUNCTION TestInputForMotionRectanglesResultsWorker__m_onMotionRectanglesImageComparisonResultsEvent_1__pO__xMotionRectanglesResultsEvent&& (this AS _INTEGER64, p_motionRectanglesImageComparisonResultsEvent AS _INTEGER64)
     DIM l_motionRectanglesImageComparisonResultsEvent AS _INTEGER64
     l_motionRectanglesImageComparisonResultsEvent = p_motionRectanglesImageComparisonResultsEvent
         jdis = jm_add_1__hU(jm_getMotionRectanglesVector_0((this)), jm_getMotionRectangles_0((l_motionRectanglesImageComparisonResultsEvent)))
         IF (jexc <> 0) THEN
-            TestInputForMotionRectanglesResultsWorker__m_onMotionRectanglesImageComparisonResultsEvent_1__pO = 0
+            TestInputForMotionRectanglesResultsWorker__m_onMotionRectanglesImageComparisonResultsEvent_1__pO__xMotionRectanglesResultsEvent = 0
             EXIT FUNCTION
         END IF
         jdis = jm_run_0((this))
         IF (jexc <> 0) THEN
-            TestInputForMotionRectanglesResultsWorker__m_onMotionRectanglesImageComparisonResultsEvent_1__pO = 0
+            TestInputForMotionRectanglesResultsWorker__m_onMotionRectanglesImageComparisonResultsEvent_1__pO__xMotionRectanglesResultsEvent = 0
             EXIT FUNCTION
         END IF
-    TestInputForMotionRectanglesResultsWorker__m_onMotionRectanglesImageComparisonResultsEvent_1__pO = 0
+    TestInputForMotionRectanglesResultsWorker__m_onMotionRectanglesImageComparisonResultsEvent_1__pO__xMotionRectanglesResultsEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TestInputForMotionRectanglesResultsWorker__m_onEvent_1__pO&& (this AS _INTEGER64, p_allBinaryEventObject AS _INTEGER64)
+FUNCTION TestInputForMotionRectanglesResultsWorker__m_onEvent_1__pO__xAllBinaryEventObject&& (this AS _INTEGER64, p_allBinaryEventObject AS _INTEGER64)
     DIM l_allBinaryEventObject AS _INTEGER64
     l_allBinaryEventObject = p_allBinaryEventObject
-        jdis = jm_onMotionRectanglesImageComparisonResultsEvent_1__hO((this), (l_allBinaryEventObject))
+        jdis = jm_onMotionRectanglesImageComparisonResultsEvent_1__hO__xMotionRectanglesResultsEvent((this), (l_allBinaryEventObject))
         IF (jexc <> 0) THEN
-            TestInputForMotionRectanglesResultsWorker__m_onEvent_1__pO = 0
+            TestInputForMotionRectanglesResultsWorker__m_onEvent_1__pO__xAllBinaryEventObject = 0
             EXIT FUNCTION
         END IF
-    TestInputForMotionRectanglesResultsWorker__m_onEvent_1__pO = 0
+    TestInputForMotionRectanglesResultsWorker__m_onEvent_1__pO__xAllBinaryEventObject = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TestInputForMotionRectanglesResultsWorker__m_isRunning_0&& (this AS _INTEGER64)
@@ -185,7 +185,7 @@ FUNCTION TestInputForMotionRectanglesResultsWorker__m_run_0&& (this AS _INTEGER6
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_mouseMoveToTarget_1__hO((l_inputRobotInterface), (l_rectangle))
+                    jdis = jm_mouseMoveToTarget_1__hO__xRectangle((l_inputRobotInterface), (l_rectangle))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -293,7 +293,7 @@ FUNCTION TestInputForMotionRectanglesResultsWorker__m_run_0&& (this AS _INTEGER6
                 END IF
             END IF
             jdis = TestInputForMotionRectanglesResultsWorker__uset_index((this), jladd(TestInputForMotionRectanglesResultsWorker__uget_index((this)), 1))
-            jdis = jm_remove_1__hO(jm_getMotionRectanglesVector_0((this)), (l_motionRectangles))
+            jdis = jm_remove_1__hO__xMotionRectangles(jm_getMotionRectanglesVector_0((this)), (l_motionRectangles))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

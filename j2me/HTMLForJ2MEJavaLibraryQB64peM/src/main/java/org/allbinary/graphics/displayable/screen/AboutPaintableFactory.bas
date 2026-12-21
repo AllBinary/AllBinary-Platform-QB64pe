@@ -71,7 +71,7 @@ FUNCTION AboutPaintableFactory__init_0&& (this AS _INTEGER64)
             EXIT FUNCTION
         END IF
         l_DEVELOPERS = jr_ain4(jr_newArray(2), 0, jr_str("Developed By:"), jr_str("Travis Berthelot"), 0, 0)
-        jdis = AboutPaintableFactory__uset_paintableArray((this), jm_getPaintableArrayInstance_0(AboutPaintable__s_getInstance_2__hAA((l_INFO), (l_DEVELOPERS))))
+        jdis = AboutPaintableFactory__uset_paintableArray((this), jm_getPaintableArrayInstance_0(AboutPaintable__s_getInstance_2__hAA__xStringA_StringA((l_INFO), (l_DEVELOPERS))))
         IF (jexc <> 0) THEN
             AboutPaintableFactory__init_0 = 0
             EXIT FUNCTION

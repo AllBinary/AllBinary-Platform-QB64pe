@@ -150,7 +150,7 @@ FUNCTION InputToGameKeyMapping__m_removeAll_0&& (this AS _INTEGER64)
     InputToGameKeyMapping__m_removeAll_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputToGameKeyMapping__m_addMapping_1__pO&& (this AS _INTEGER64, p_inputToGameKeyMapping AS _INTEGER64)
+FUNCTION InputToGameKeyMapping__m_addMapping_1__pO__xInputToGameKeyMapping&& (this AS _INTEGER64, p_inputToGameKeyMapping AS _INTEGER64)
     DIM l_inputToGameKeyMapping AS _INTEGER64
     DIM l_index AS _INTEGER64
     DIM jfirst_N75823 AS _INTEGER64
@@ -172,20 +172,20 @@ FUNCTION InputToGameKeyMapping__m_addMapping_1__pO&& (this AS _INTEGER64, p_inpu
                 EXIT DO
             END IF
             IF (l_input <> jgetf_NONE(InputToGameKeyMapping__uget_gameKeyFactory((this)))) THEN
-                jdis = jm_addAll_2__hOU((this), (l_input), jm_getMappedInput_1__hO((l_inputToGameKeyMapping), (l_input)))
+                jdis = jm_addAll_2__hOU((this), (l_input), jm_getMappedInput_1__hO__xInput((l_inputToGameKeyMapping), (l_input)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            InputToGameKeyMapping__m_addMapping_1__pO = 0
+            InputToGameKeyMapping__m_addMapping_1__pO__xInputToGameKeyMapping = 0
             EXIT FUNCTION
         END IF
-    InputToGameKeyMapping__m_addMapping_1__pO = 0
+    InputToGameKeyMapping__m_addMapping_1__pO__xInputToGameKeyMapping = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputToGameKeyMapping__m_addAll_2__pOO&& (this AS _INTEGER64, p_input AS _INTEGER64, p_list AS _INTEGER64)
+FUNCTION InputToGameKeyMapping__m_addAll_2__pOO__xInput_BasicArrayList&& (this AS _INTEGER64, p_input AS _INTEGER64, p_list AS _INTEGER64)
     DIM l_input AS _INTEGER64
     DIM l_list AS _INTEGER64
     DIM l_index AS _INTEGER64
@@ -208,60 +208,60 @@ FUNCTION InputToGameKeyMapping__m_addAll_2__pOO&& (this AS _INTEGER64, p_input A
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_add_2__hOO((this), (l_input), (l_mappedToInput))
+            jdis = jm_add_2__hOO__xInput_Input((this), (l_input), (l_mappedToInput))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            InputToGameKeyMapping__m_addAll_2__pOO = 0
+            InputToGameKeyMapping__m_addAll_2__pOO__xInput_BasicArrayList = 0
             EXIT FUNCTION
         END IF
-    InputToGameKeyMapping__m_addAll_2__pOO = 0
+    InputToGameKeyMapping__m_addAll_2__pOO__xInput_BasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputToGameKeyMapping__m_add_2__pOO&& (this AS _INTEGER64, p_input AS _INTEGER64, p_mappedToInput AS _INTEGER64)
+FUNCTION InputToGameKeyMapping__m_add_2__pOO__xInput_Input&& (this AS _INTEGER64, p_input AS _INTEGER64, p_mappedToInput AS _INTEGER64)
     DIM l_input AS _INTEGER64
     DIM l_mappedToInput AS _INTEGER64
     l_input = p_input
     l_mappedToInput = p_mappedToInput
-        jdis = InputMapping__m_add_2__hOO((this), (l_input), (l_mappedToInput))
+        jdis = InputMapping__m_add_2__hOO__xInput_Input((this), (l_input), (l_mappedToInput))
         IF (jexc <> 0) THEN
-            InputToGameKeyMapping__m_add_2__pOO = 0
+            InputToGameKeyMapping__m_add_2__pOO__xInput_Input = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_set_2__hOO((this), (l_input), (l_mappedToInput))
+        jdis = jm_set_2__hOO__xInput_Input((this), (l_input), (l_mappedToInput))
         IF (jexc <> 0) THEN
-            InputToGameKeyMapping__m_add_2__pOO = 0
+            InputToGameKeyMapping__m_add_2__pOO__xInput_Input = 0
             EXIT FUNCTION
         END IF
-    InputToGameKeyMapping__m_add_2__pOO = 0
+    InputToGameKeyMapping__m_add_2__pOO__xInput_Input = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputToGameKeyMapping__m_remove_2__pOO&& (this AS _INTEGER64, p_input AS _INTEGER64, p_mappedToInput AS _INTEGER64)
+FUNCTION InputToGameKeyMapping__m_remove_2__pOO__xInput_Input&& (this AS _INTEGER64, p_input AS _INTEGER64, p_mappedToInput AS _INTEGER64)
     DIM l_input AS _INTEGER64
     DIM l_mappedToInput AS _INTEGER64
     l_input = p_input
     l_mappedToInput = p_mappedToInput
-        jdis = jm_putF_3__hSOS(InputToGameKeyMapping__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jgetf_START_LABEL(CommonLabels__s_getInstance_0)), jm_toString_1__hO(StringUtil__s_getInstance_0, (l_input))), jr_str(" == ")), jm_toString_1__hO(StringUtil__s_getInstance_0, (l_mappedToInput)))), (this), jr_str("InputToGameKeyMapping::remove"))
+        jdis = jm_putF_3__hSOS(InputToGameKeyMapping__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jgetf_START_LABEL(CommonLabels__s_getInstance_0)), jm_toString_1__hO__xInput(StringUtil__s_getInstance_0, (l_input))), jr_str(" == ")), jm_toString_1__hO__xInput(StringUtil__s_getInstance_0, (l_mappedToInput)))), (this), jr_str("InputToGameKeyMapping::remove"))
         IF (jexc <> 0) THEN
-            InputToGameKeyMapping__m_remove_2__pOO = 0
+            InputToGameKeyMapping__m_remove_2__pOO__xInput_Input = 0
             EXIT FUNCTION
         END IF
-        jdis = InputMapping__m_remove_2__hOO((this), (l_input), (l_mappedToInput))
+        jdis = InputMapping__m_remove_2__hOO__xInput_Input((this), (l_input), (l_mappedToInput))
         IF (jexc <> 0) THEN
-            InputToGameKeyMapping__m_remove_2__pOO = 0
+            InputToGameKeyMapping__m_remove_2__pOO__xInput_Input = 0
             EXIT FUNCTION
         END IF
         jdis = jm_set_2__hOU((this), (l_input), jgetf_NONE(InputToGameKeyMapping__uget_gameKeyFactory((this))))
         IF (jexc <> 0) THEN
-            InputToGameKeyMapping__m_remove_2__pOO = 0
+            InputToGameKeyMapping__m_remove_2__pOO__xInput_Input = 0
             EXIT FUNCTION
         END IF
-    InputToGameKeyMapping__m_remove_2__pOO = 0
+    InputToGameKeyMapping__m_remove_2__pOO__xInput_Input = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputToGameKeyMapping__m_set_2__pOO&& (this AS _INTEGER64, p_input AS _INTEGER64, p_mappedToInput AS _INTEGER64)
+FUNCTION InputToGameKeyMapping__m_set_2__pOO__xInput_Input&& (this AS _INTEGER64, p_input AS _INTEGER64, p_mappedToInput AS _INTEGER64)
     DIM l_input AS _INTEGER64
     DIM l_mappedToInput AS _INTEGER64
     DIM l_id AS _INTEGER64
@@ -269,17 +269,17 @@ FUNCTION InputToGameKeyMapping__m_set_2__pOO&& (this AS _INTEGER64, p_input AS _
     l_mappedToInput = p_mappedToInput
         l_id = jm_getId_0((l_mappedToInput))
         IF (jexc <> 0) THEN
-            InputToGameKeyMapping__m_set_2__pOO = 0
+            InputToGameKeyMapping__m_set_2__pOO__xInput_Input = 0
             EXIT FUNCTION
         END IF
         IF ((l_id >= 0) _ANDALSO (l_id < jr_alen(InputToGameKeyMapping__uget_platformToGameKeyMapping((this))))) THEN
             jdis = jr_aset(InputToGameKeyMapping__uget_platformToGameKeyMapping((this)), (l_id), (l_input))
             IF (jexc <> 0) THEN
-                InputToGameKeyMapping__m_set_2__pOO = 0
+                InputToGameKeyMapping__m_set_2__pOO__xInput_Input = 0
                 EXIT FUNCTION
             END IF
         END IF
-    InputToGameKeyMapping__m_set_2__pOO = 0
+    InputToGameKeyMapping__m_set_2__pOO__xInput_Input = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputToGameKeyMapping__m_getMaxMappable_0&& (this AS _INTEGER64)
@@ -323,7 +323,7 @@ FUNCTION InputToGameKeyMapping__m_getReverseInstance_1__pI&& (this AS _INTEGER64
                     EXIT DO
                 END IF
                 IF (l_input <> 0) THEN
-                    jdis = jm_add_1__hO((l_list), (l_input))
+                    jdis = jm_add_1__hO__xInput((l_list), (l_input))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -339,7 +339,7 @@ FUNCTION InputToGameKeyMapping__m_getReverseInstance_1__pI&& (this AS _INTEGER64
     InputToGameKeyMapping__m_getReverseInstance_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputToGameKeyMapping__m_initGameKey_2__pOO&& (this AS _INTEGER64, p_canvas AS _INTEGER64, p_gameKey AS _INTEGER64)
+FUNCTION InputToGameKeyMapping__m_initGameKey_2__pOO__xCanvas_GameKey&& (this AS _INTEGER64, p_canvas AS _INTEGER64, p_gameKey AS _INTEGER64)
     DIM l_canvas AS _INTEGER64
     DIM l_gameKey AS _INTEGER64
     DIM l_key AS _INTEGER64
@@ -347,34 +347,34 @@ FUNCTION InputToGameKeyMapping__m_initGameKey_2__pOO&& (this AS _INTEGER64, p_ca
     l_gameKey = p_gameKey
         l_key = jm_getKeyCode_1__hI((l_canvas), jm_getId_0((l_gameKey)))
         IF (jexc <> 0) THEN
-            InputToGameKeyMapping__m_initGameKey_2__pOO = 0
+            InputToGameKeyMapping__m_initGameKey_2__pOO__xCanvas_GameKey = 0
             EXIT FUNCTION
         END IF
         IF ((l_key < 0) _ANDALSO (ji((0 - l_key)) < jr_alen(InputToGameKeyMapping__uget_negativePlatformToGameKeyMapping((this))))) THEN
             jdis = jr_aset(InputToGameKeyMapping__uget_negativePlatformToGameKeyMapping((this)), ji((0 - l_key)), (l_gameKey))
             IF (jexc <> 0) THEN
-                InputToGameKeyMapping__m_initGameKey_2__pOO = 0
+                InputToGameKeyMapping__m_initGameKey_2__pOO__xCanvas_GameKey = 0
                 EXIT FUNCTION
             END IF
         ELSEIF (l_key > 0) THEN
             IF (jr_aget(InputToGameKeyMapping__uget_platformToGameKeyMapping((this)), (l_key)) = jgetf_NONE(InputToGameKeyMapping__uget_gameKeyFactory((this)))) THEN
                 jdis = jr_aset(InputToGameKeyMapping__uget_platformToGameKeyMapping((this)), (l_key), (l_gameKey))
                 IF (jexc <> 0) THEN
-                    InputToGameKeyMapping__m_initGameKey_2__pOO = 0
+                    InputToGameKeyMapping__m_initGameKey_2__pOO__xCanvas_GameKey = 0
                     EXIT FUNCTION
                 END IF
             END IF
         ELSE
             jdis = PreLogUtil__s_putOE_4__hSOSO(jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jm_toString_0((l_gameKey))), jgetf_COLON_SEP(CommonSeps__s_getInstance_0)), (l_key))), (this), jgetf_INIT(InputToGameKeyMapping__uget_commonStrings((this))), Exception__new_0)
             IF (jexc <> 0) THEN
-                InputToGameKeyMapping__m_initGameKey_2__pOO = 0
+                InputToGameKeyMapping__m_initGameKey_2__pOO__xCanvas_GameKey = 0
                 EXIT FUNCTION
             END IF
         END IF
-    InputToGameKeyMapping__m_initGameKey_2__pOO = 0
+    InputToGameKeyMapping__m_initGameKey_2__pOO__xCanvas_GameKey = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputToGameKeyMapping__m_getSmallestCanvasGameKeyCode_1__pO&& (this AS _INTEGER64, p_canvas AS _INTEGER64)
+FUNCTION InputToGameKeyMapping__m_getSmallestCanvasGameKeyCode_1__pO__xCanvas&& (this AS _INTEGER64, p_canvas AS _INTEGER64)
     DIM l_canvas AS _INTEGER64
     DIM l_nextKey AS _INTEGER64
     DIM l_smallestKey AS _INTEGER64
@@ -400,15 +400,15 @@ FUNCTION InputToGameKeyMapping__m_getSmallestCanvasGameKeyCode_1__pO&& (this AS 
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            InputToGameKeyMapping__m_getSmallestCanvasGameKeyCode_1__pO = 0
+            InputToGameKeyMapping__m_getSmallestCanvasGameKeyCode_1__pO__xCanvas = 0
             EXIT FUNCTION
         END IF
-        InputToGameKeyMapping__m_getSmallestCanvasGameKeyCode_1__pO = l_smallestKey
+        InputToGameKeyMapping__m_getSmallestCanvasGameKeyCode_1__pO__xCanvas = l_smallestKey
         EXIT FUNCTION
-    InputToGameKeyMapping__m_getSmallestCanvasGameKeyCode_1__pO = 0
+    InputToGameKeyMapping__m_getSmallestCanvasGameKeyCode_1__pO__xCanvas = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputToGameKeyMapping__m_init_1__pO&& (this AS _INTEGER64, p_canvas AS _INTEGER64)
+FUNCTION InputToGameKeyMapping__m_init_1__pO__xCanvas&& (this AS _INTEGER64, p_canvas AS _INTEGER64)
     DIM l_canvas AS _INTEGER64
     DIM l_negativePlatformToGameKeyMapping AS _INTEGER64
     DIM l_smallestKey AS _INTEGER64
@@ -422,7 +422,7 @@ FUNCTION InputToGameKeyMapping__m_init_1__pO&& (this AS _INTEGER64, p_canvas AS 
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_smallestKey = jm_getSmallestCanvasGameKeyCode_1__hO((this), (l_canvas))
+            l_smallestKey = jm_getSmallestCanvasGameKeyCode_1__hO__xCanvas((this), (l_canvas))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -476,33 +476,33 @@ FUNCTION InputToGameKeyMapping__m_init_1__pO&& (this AS _INTEGER64, p_canvas AS 
             jexc = 0
             jdis = jm_put_4__hSOSU(InputToGameKeyMapping__uget_logUtil((this)), jgetf_EXCEPTION(InputToGameKeyMapping__uget_commonStrings((this))), (this), jgetf_INIT(InputToGameKeyMapping__uget_commonStrings((this))), (l_t))
             IF (jexc <> 0) THEN
-                InputToGameKeyMapping__m_init_1__pO = 0
+                InputToGameKeyMapping__m_init_1__pO__xCanvas = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            InputToGameKeyMapping__m_init_1__pO = 0
+            InputToGameKeyMapping__m_init_1__pO__xCanvas = 0
             EXIT FUNCTION
         END IF
-    InputToGameKeyMapping__m_init_1__pO = 0
+    InputToGameKeyMapping__m_init_1__pO__xCanvas = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputToGameKeyMapping__m_getInstanceForCanvas_2__pOI&& (this AS _INTEGER64, p_canvas AS _INTEGER64, p_id AS _INTEGER64)
+FUNCTION InputToGameKeyMapping__m_getInstanceForCanvas_2__pOI__xCanvas_int&& (this AS _INTEGER64, p_canvas AS _INTEGER64, p_id AS _INTEGER64)
     DIM l_canvas AS _INTEGER64
     DIM l_id AS _INTEGER64
     l_canvas = p_canvas
     l_id = p_id
         IF ((l_id >= 0) _ANDALSO (l_id < jr_alen(InputToGameKeyMapping__uget_platformToGameKeyMapping((this))))) THEN
-            InputToGameKeyMapping__m_getInstanceForCanvas_2__pOI = jr_aget(InputToGameKeyMapping__uget_platformToGameKeyMapping((this)), (l_id))
+            InputToGameKeyMapping__m_getInstanceForCanvas_2__pOI__xCanvas_int = jr_aget(InputToGameKeyMapping__uget_platformToGameKeyMapping((this)), (l_id))
             EXIT FUNCTION
         ELSEIF ((l_id < 0) _ANDALSO (ji((0 - l_id)) < jr_alen(InputToGameKeyMapping__uget_negativePlatformToGameKeyMapping((this))))) THEN
-            InputToGameKeyMapping__m_getInstanceForCanvas_2__pOI = jr_aget(InputToGameKeyMapping__uget_negativePlatformToGameKeyMapping((this)), ji((0 - l_id)))
+            InputToGameKeyMapping__m_getInstanceForCanvas_2__pOI__xCanvas_int = jr_aget(InputToGameKeyMapping__uget_negativePlatformToGameKeyMapping((this)), ji((0 - l_id)))
             EXIT FUNCTION
         ELSE
-            InputToGameKeyMapping__m_getInstanceForCanvas_2__pOI = jgetf_NONE(InputToGameKeyMapping__uget_gameKeyFactory((this)))
+            InputToGameKeyMapping__m_getInstanceForCanvas_2__pOI__xCanvas_int = jgetf_NONE(InputToGameKeyMapping__uget_gameKeyFactory((this)))
             EXIT FUNCTION
         END IF
-    InputToGameKeyMapping__m_getInstanceForCanvas_2__pOI = 0
+    InputToGameKeyMapping__m_getInstanceForCanvas_2__pOI__xCanvas_int = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputToGameKeyMapping__m_getInstance_1__pI&& (this AS _INTEGER64, p_id AS _INTEGER64)

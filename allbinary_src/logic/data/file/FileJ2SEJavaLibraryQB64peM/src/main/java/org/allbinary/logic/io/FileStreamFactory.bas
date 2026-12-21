@@ -91,12 +91,12 @@ FUNCTION FileStreamFactory__m_getFileInputStreamInstance_2__pSS&& (this AS _INTE
             FileStreamFactory__m_getFileInputStreamInstance_2__pSS = 0
             EXIT FUNCTION
         END IF
-        l_file = AbFile__s_createAbFileFromAbPath_1__hO((l_FILEABPATH))
+        l_file = AbFile__s_createAbFileFromAbPath_1__hO__xAbPath((l_FILEABPATH))
         IF (jexc <> 0) THEN
             FileStreamFactory__m_getFileInputStreamInstance_2__pSS = 0
             EXIT FUNCTION
         END IF
-        FileStreamFactory__m_getFileInputStreamInstance_2__pSS = AbFileInputStream__s_createFromAbFile_1__hO((l_file))
+        FileStreamFactory__m_getFileInputStreamInstance_2__pSS = AbFileInputStream__s_createFromAbFile_1__hO__xAbFile((l_file))
         EXIT FUNCTION
     FileStreamFactory__m_getFileInputStreamInstance_2__pSS = 0
     EXIT FUNCTION
@@ -113,7 +113,7 @@ FUNCTION FileStreamFactory__m_getFileOutputStreamInstance_2__pSS&& (this AS _INT
             FileStreamFactory__m_getFileOutputStreamInstance_2__pSS = 0
             EXIT FUNCTION
         END IF
-        l_file = AbFile__s_createAbFileFromAbPath_1__hO((l_FILEABPATH))
+        l_file = AbFile__s_createAbFileFromAbPath_1__hO__xAbPath((l_FILEABPATH))
         IF (jexc <> 0) THEN
             FileStreamFactory__m_getFileOutputStreamInstance_2__pSS = 0
             EXIT FUNCTION
@@ -130,7 +130,7 @@ FUNCTION FileStreamFactory__m_getFileOutputStreamInstance_2__pSS&& (this AS _INT
                 EXIT FUNCTION
             END IF
         END IF
-        FileStreamFactory__m_getFileOutputStreamInstance_2__pSS = AbFileOutputStream__s_createFromAbFile_1__hO((l_file))
+        FileStreamFactory__m_getFileOutputStreamInstance_2__pSS = AbFileOutputStream__s_createFromAbFile_1__hO__xAbFile((l_file))
         EXIT FUNCTION
     FileStreamFactory__m_getFileOutputStreamInstance_2__pSS = 0
     EXIT FUNCTION
@@ -147,7 +147,7 @@ FUNCTION FileStreamFactory__m_delete_2__pSS&& (this AS _INTEGER64, p_path AS _IN
             FileStreamFactory__m_delete_2__pSS = 0
             EXIT FUNCTION
         END IF
-        l_file = AbFile__s_createAbFileFromAbPath_1__hO((l_FILEABPATH))
+        l_file = AbFile__s_createAbFileFromAbPath_1__hO__xAbPath((l_FILEABPATH))
         IF (jexc <> 0) THEN
             FileStreamFactory__m_delete_2__pSS = 0
             EXIT FUNCTION

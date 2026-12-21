@@ -83,7 +83,7 @@ FUNCTION HardwareFactory__new_0&&
     HardwareFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HardwareFactory__m_getInstance_1__pO&& (this AS _INTEGER64, p_os AS _INTEGER64)
+FUNCTION HardwareFactory__m_getInstance_1__pO__xGenericOperatingSystem&& (this AS _INTEGER64, p_os AS _INTEGER64)
     DIM l_os AS _INTEGER64
     DIM l_operatingSystems AS _INTEGER64
     DIM l_e AS _INTEGER64
@@ -95,10 +95,10 @@ FUNCTION HardwareFactory__m_getInstance_1__pO&& (this AS _INTEGER64, p_os AS _IN
                 EXIT DO
             END IF
             IF (jm_compareTo_2__hSS(HardwareFactory__uget_tsUtil((this)), jm_getName_0((l_os)), jgetf_ANDROID((l_operatingSystems))) = 0) THEN
-                HardwareFactory__m_getInstance_1__pO = AndroidHardware__new_0
+                HardwareFactory__m_getInstance_1__pO__xGenericOperatingSystem = AndroidHardware__new_0
                 EXIT FUNCTION
             ELSEIF (jm_compareTo_2__hSS(HardwareFactory__uget_tsUtil((this)), jm_getName_0((l_os)), jgetf_HARMONY((l_operatingSystems))) = 0) THEN
-                HardwareFactory__m_getInstance_1__pO = AndroidHardware__new_0
+                HardwareFactory__m_getInstance_1__pO__xGenericOperatingSystem = AndroidHardware__new_0
                 EXIT FUNCTION
             END IF
             jdis = jthrow(Exception__new_1(jr_concat(jr_str("No Hardware Imp for: "), jm_getName_0((l_os)))))
@@ -112,22 +112,22 @@ FUNCTION HardwareFactory__m_getInstance_1__pO&& (this AS _INTEGER64, p_os AS _IN
             jexc = 0
             l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
-                HardwareFactory__m_getInstance_1__pO = 0
+                HardwareFactory__m_getInstance_1__pO__xGenericOperatingSystem = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_put_4__hSOSU(HardwareFactory__uget_logUtil((this)), jr_str("Ignoring Exception Returning NoHardware"), (this), jgetf_GET_INSTANCE((l_commonStrings)), (l_e))
             IF (jexc <> 0) THEN
-                HardwareFactory__m_getInstance_1__pO = 0
+                HardwareFactory__m_getInstance_1__pO__xGenericOperatingSystem = 0
                 EXIT FUNCTION
             END IF
-            HardwareFactory__m_getInstance_1__pO = NoHardware__new_0
+            HardwareFactory__m_getInstance_1__pO__xGenericOperatingSystem = NoHardware__new_0
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            HardwareFactory__m_getInstance_1__pO = 0
+            HardwareFactory__m_getInstance_1__pO__xGenericOperatingSystem = 0
             EXIT FUNCTION
         END IF
-    HardwareFactory__m_getInstance_1__pO = 0
+    HardwareFactory__m_getInstance_1__pO__xGenericOperatingSystem = 0
     EXIT FUNCTION
 END FUNCTION
 

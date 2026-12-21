@@ -57,12 +57,12 @@ FUNCTION WaypointLayer__init_10&& (this AS _INTEGER64, p_remoteInfo AS _INTEGER6
             EXIT FUNCTION
         END IF
         jdis = WaypointLayer__initFields((this))
-        jdis = jm_setCollidableInferface_1__hO((this), CollidableWaypointBehavior__new_1(1))
+        jdis = jm_setCollidableInferface_1__hO__xCollidableWaypointBehavior((this), CollidableWaypointBehavior__new_1(1))
         IF (jexc <> 0) THEN
             WaypointLayer__init_10 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setWaypoint_1__hO(jm_getWaypointBehavior_0((this)), Waypoint__new_2((this), AttackSound__s_getInstance_0))
+        jdis = jm_setWaypoint_1__hO__xWaypoint(jm_getWaypointBehavior_0((this)), Waypoint__new_2((this), AttackSound__s_getInstance_0))
         IF (jexc <> 0) THEN
             WaypointLayer__init_10 = 0
             EXIT FUNCTION
@@ -87,32 +87,32 @@ FUNCTION WaypointLayer__new_10&& (p_remoteInfo AS _INTEGER64, p_parentLayer AS _
     WaypointLayer__new_10 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WaypointLayer__m_construct_1__pO&& (this AS _INTEGER64, p_rtsPlayerLayerInterface AS _INTEGER64)
+FUNCTION WaypointLayer__m_construct_1__pO__xRTSPlayerLayerInterface&& (this AS _INTEGER64, p_rtsPlayerLayerInterface AS _INTEGER64)
     DIM l_rtsPlayerLayerInterface AS _INTEGER64
     l_rtsPlayerLayerInterface = p_rtsPlayerLayerInterface
         jdis = WaypointLayer__uset_percentCompleteP((this), 100)
-        jdis = jm_initVisibility_1__hO((this), (l_rtsPlayerLayerInterface))
+        jdis = jm_initVisibility_1__hO__xRTSPlayerLayerInterface((this), (l_rtsPlayerLayerInterface))
         IF (jexc <> 0) THEN
-            WaypointLayer__m_construct_1__pO = 0
+            WaypointLayer__m_construct_1__pO__xRTSPlayerLayerInterface = 0
             EXIT FUNCTION
         END IF
-    WaypointLayer__m_construct_1__pO = 0
+    WaypointLayer__m_construct_1__pO__xRTSPlayerLayerInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WaypointLayer__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION WaypointLayer__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
         IF (jm_isVisible_0((this)) <> 0) THEN
-            jdis = AdvancedRTSGameLayer__m_paint_1__hO((this), (l_graphics))
+            jdis = AdvancedRTSGameLayer__m_paint_1__hO__xGraphics((this), (l_graphics))
             IF (jexc <> 0) THEN
-                WaypointLayer__m_paint_1__pO = 0
+                WaypointLayer__m_paint_1__pO__xGraphics = 0
                 EXIT FUNCTION
             END IF
         END IF
-    WaypointLayer__m_paint_1__pO = 0
+    WaypointLayer__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WaypointLayer__m_processTick_1__pO&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
+FUNCTION WaypointLayer__m_processTick_1__pO__xAllBinaryLayerManager&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
     DIM l_allBinaryLayerManager AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_allBinaryLayerManager = p_allBinaryLayerManager
@@ -128,15 +128,15 @@ FUNCTION WaypointLayer__m_processTick_1__pO&& (this AS _INTEGER64, p_allBinaryLa
             jexc = 0
             jdis = jm_put_4__hSOSU(WaypointLayer__uget_logUtil((this)), jgetf_EXCEPTION(WaypointLayer__uget_commonStrings((this))), (this), jr_str("processTick"), (l_e))
             IF (jexc <> 0) THEN
-                WaypointLayer__m_processTick_1__pO = 0
+                WaypointLayer__m_processTick_1__pO__xAllBinaryLayerManager = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            WaypointLayer__m_processTick_1__pO = 0
+            WaypointLayer__m_processTick_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
-    WaypointLayer__m_processTick_1__pO = 0
+    WaypointLayer__m_processTick_1__pO__xAllBinaryLayerManager = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION WaypointLayer__m_damage_2__pII&& (this AS _INTEGER64, p_damage AS _INTEGER64, p_damageType AS _INTEGER64)

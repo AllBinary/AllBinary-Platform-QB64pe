@@ -120,39 +120,39 @@ FUNCTION AllBinaryMidlet__new_0&&
     AllBinaryMidlet__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryMidlet__m_setDisplay_1__pO&& (this AS _INTEGER64, p_newDisplay AS _INTEGER64)
+FUNCTION AllBinaryMidlet__m_setDisplay_1__pO__xDisplayable&& (this AS _INTEGER64, p_newDisplay AS _INTEGER64)
     DIM l_newDisplay AS _INTEGER64
     DIM l_title AS _INTEGER64
     DIM l_display AS _INTEGER64
     l_newDisplay = p_newDisplay
         l_title = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
         IF (jexc <> 0) THEN
-            AllBinaryMidlet__m_setDisplay_1__pO = 0
+            AllBinaryMidlet__m_setDisplay_1__pO__xDisplayable = 0
             EXIT FUNCTION
         END IF
         IF (l_newDisplay <> NullCanvas__sget_NULL_CANVAS) THEN
             l_title = jm_getTitle_0((l_newDisplay))
             IF (jexc <> 0) THEN
-                AllBinaryMidlet__m_setDisplay_1__pO = 0
+                AllBinaryMidlet__m_setDisplay_1__pO__xDisplayable = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_putF_3__hSOS(AllBinaryMidlet__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, AllBinaryMidlet__uget_SETTING_q((this))), (l_title)), AllBinaryMidlet__uget__DISPLAY_q((this))), jm_toString_1__hO(StringUtil__s_getInstance_0, (l_newDisplay)))), (this), AllBinaryMidlet__uget_SET_DISPLAY((this)))
+            jdis = jm_putF_3__hSOS(AllBinaryMidlet__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, AllBinaryMidlet__uget_SETTING_q((this))), (l_title)), AllBinaryMidlet__uget__DISPLAY_q((this))), jm_toString_1__hO__xDisplayable(StringUtil__s_getInstance_0, (l_newDisplay)))), (this), AllBinaryMidlet__uget_SET_DISPLAY((this)))
             IF (jexc <> 0) THEN
-                AllBinaryMidlet__m_setDisplay_1__pO = 0
+                AllBinaryMidlet__m_setDisplay_1__pO__xDisplayable = 0
                 EXIT FUNCTION
             END IF
         END IF
         l_display = jm_getDisplay_0((this))
         IF (jexc <> 0) THEN
-            AllBinaryMidlet__m_setDisplay_1__pO = 0
+            AllBinaryMidlet__m_setDisplay_1__pO__xDisplayable = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setCurrent_1__hO((l_display), (l_newDisplay))
+        jdis = jm_setCurrent_1__hO__xDisplayable((l_display), (l_newDisplay))
         IF (jexc <> 0) THEN
-            AllBinaryMidlet__m_setDisplay_1__pO = 0
+            AllBinaryMidlet__m_setDisplay_1__pO__xDisplayable = 0
             EXIT FUNCTION
         END IF
-    AllBinaryMidlet__m_setDisplay_1__pO = 0
+    AllBinaryMidlet__m_setDisplay_1__pO__xDisplayable = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryMidlet__m_getDisplay_0&& (this AS _INTEGER64)
@@ -243,16 +243,16 @@ FUNCTION AllBinaryMidlet__m_destroyApp_1__pZ&& (this AS _INTEGER64, p_unconditio
     AllBinaryMidlet__m_destroyApp_1__pZ = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryMidlet__m_setStartStateHashtable_1__pO&& (this AS _INTEGER64, p_hashtable AS _INTEGER64)
+FUNCTION AllBinaryMidlet__m_setStartStateHashtable_1__pO__xABHashtable&& (this AS _INTEGER64, p_hashtable AS _INTEGER64)
     DIM l_hashtable AS _INTEGER64
     l_hashtable = p_hashtable
-        jdis = jm_putF_3__hSOS(AllBinaryMidlet__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jgetf_START_LABEL(CommonLabels__s_getInstance_0)), jm_toString_1__hO(StringUtil__s_getInstance_0, (l_hashtable)))), (this), jr_str("setStartStateHashtable"))
+        jdis = jm_putF_3__hSOS(AllBinaryMidlet__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jgetf_START_LABEL(CommonLabels__s_getInstance_0)), jm_toString_1__hO__xABHashtable(StringUtil__s_getInstance_0, (l_hashtable)))), (this), jr_str("setStartStateHashtable"))
         IF (jexc <> 0) THEN
-            AllBinaryMidlet__m_setStartStateHashtable_1__pO = 0
+            AllBinaryMidlet__m_setStartStateHashtable_1__pO__xABHashtable = 0
             EXIT FUNCTION
         END IF
         jdis = AllBinaryMidlet__uset_hashtable((this), (l_hashtable))
-    AllBinaryMidlet__m_setStartStateHashtable_1__pO = 0
+    AllBinaryMidlet__m_setStartStateHashtable_1__pO__xABHashtable = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryMidlet__m_getStartStateHashtable_0&& (this AS _INTEGER64)
@@ -277,12 +277,12 @@ FUNCTION AllBinaryMidlet__m_getCurrentStateHashtable_0&& (this AS _INTEGER64)
     AllBinaryMidlet__m_getCurrentStateHashtable_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryMidlet__m_commandAction_2__pOO&& (this AS _INTEGER64, p_command AS _INTEGER64, p_displayable AS _INTEGER64)
+FUNCTION AllBinaryMidlet__m_commandAction_2__pOO__xCommand_Displayable&& (this AS _INTEGER64, p_command AS _INTEGER64, p_displayable AS _INTEGER64)
     DIM l_command AS _INTEGER64
     DIM l_displayable AS _INTEGER64
     l_command = p_command
     l_displayable = p_displayable
-    AllBinaryMidlet__m_commandAction_2__pOO = 0
+    AllBinaryMidlet__m_commandAction_2__pOO__xCommand_Displayable = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -58,20 +58,20 @@ FUNCTION HighScoresBase__new_0&&
     HighScoresBase__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HighScoresBase__m_fetchHighScores_2__pOO&& (this AS _INTEGER64, p_gameInfo AS _INTEGER64, p_highScoresResultsListener AS _INTEGER64)
+FUNCTION HighScoresBase__m_fetchHighScores_2__pOO__xGameInfo_HighScoresResultsListener&& (this AS _INTEGER64, p_gameInfo AS _INTEGER64, p_highScoresResultsListener AS _INTEGER64)
     DIM l_gameInfo AS _INTEGER64
     DIM l_highScoresResultsListener AS _INTEGER64
     l_gameInfo = p_gameInfo
     l_highScoresResultsListener = p_highScoresResultsListener
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            HighScoresBase__m_fetchHighScores_2__pOO = 0
+            HighScoresBase__m_fetchHighScores_2__pOO__xGameInfo_HighScoresResultsListener = 0
             EXIT FUNCTION
         END IF
-    HighScoresBase__m_fetchHighScores_2__pOO = 0
+    HighScoresBase__m_fetchHighScores_2__pOO__xGameInfo_HighScoresResultsListener = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HighScoresBase__m_fetchHighScoresPreload_3__pOOZ&& (this AS _INTEGER64, p_gameInfo AS _INTEGER64, p_highScoresResultsListener AS _INTEGER64, p_preload AS _INTEGER64)
+FUNCTION HighScoresBase__m_fetchHighScoresPreload_3__pOOZ__xGameInfo_HighScoresResultsListener_boolean&& (this AS _INTEGER64, p_gameInfo AS _INTEGER64, p_highScoresResultsListener AS _INTEGER64, p_preload AS _INTEGER64)
     DIM l_gameInfo AS _INTEGER64
     DIM l_highScoresResultsListener AS _INTEGER64
     DIM l_preload AS _INTEGER64
@@ -80,10 +80,10 @@ FUNCTION HighScoresBase__m_fetchHighScoresPreload_3__pOOZ&& (this AS _INTEGER64,
     l_preload = p_preload
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            HighScoresBase__m_fetchHighScoresPreload_3__pOOZ = 0
+            HighScoresBase__m_fetchHighScoresPreload_3__pOOZ__xGameInfo_HighScoresResultsListener_boolean = 0
             EXIT FUNCTION
         END IF
-    HighScoresBase__m_fetchHighScoresPreload_3__pOOZ = 0
+    HighScoresBase__m_fetchHighScoresPreload_3__pOOZ__xGameInfo_HighScoresResultsListener_boolean = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HighScoresBase__m_createHighScoresHelper_0&& (this AS _INTEGER64)

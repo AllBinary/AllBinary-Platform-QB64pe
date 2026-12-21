@@ -52,12 +52,12 @@ FUNCTION MachineAccessControlAddress__new_0&&
     MachineAccessControlAddress__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MachineAccessControlAddress__m_compareTo_1__pO&& (this AS _INTEGER64, p_componentInterface AS _INTEGER64)
+FUNCTION MachineAccessControlAddress__m_compareTo_1__pO__xHardwareComponentInterface&& (this AS _INTEGER64, p_componentInterface AS _INTEGER64)
     DIM l_componentInterface AS _INTEGER64
     l_componentInterface = p_componentInterface
-        MachineAccessControlAddress__m_compareTo_1__pO = 1
+        MachineAccessControlAddress__m_compareTo_1__pO__xHardwareComponentInterface = 1
         EXIT FUNCTION
-    MachineAccessControlAddress__m_compareTo_1__pO = 0
+    MachineAccessControlAddress__m_compareTo_1__pO__xHardwareComponentInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MachineAccessControlAddress__m_toString_0&& (this AS _INTEGER64)

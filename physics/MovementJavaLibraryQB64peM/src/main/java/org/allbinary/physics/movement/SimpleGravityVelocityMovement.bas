@@ -60,20 +60,20 @@ FUNCTION SimpleGravityVelocityMovement__new_1&& (p_speedBasicDecimal AS _INTEGER
     SimpleGravityVelocityMovement__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SimpleGravityVelocityMovement__m_process_1__pO&& (this AS _INTEGER64, p_layer AS _INTEGER64)
+FUNCTION SimpleGravityVelocityMovement__m_process_1__pO__xAllBinaryGameLayer&& (this AS _INTEGER64, p_layer AS _INTEGER64)
     DIM l_layer AS _INTEGER64
     l_layer = p_layer
         jdis = jm_process_2__hUI(SimpleGravityVelocityMovement__uget_gravityUtil((this)), jm_getVelocityProperties_0((this)), jgetf_GAME_GRAVITY_VELOCITY(SimpleGravityVelocityMovement__uget_gravityUtil((this))))
         IF (jexc <> 0) THEN
-            SimpleGravityVelocityMovement__m_process_1__pO = 0
+            SimpleGravityVelocityMovement__m_process_1__pO__xAllBinaryGameLayer = 0
             EXIT FUNCTION
         END IF
-        jdis = BasicConstantVelocityMovement__m_process_1__hO((this), (l_layer))
+        jdis = BasicConstantVelocityMovement__m_process_1__hO__xAllBinaryGameLayer((this), (l_layer))
         IF (jexc <> 0) THEN
-            SimpleGravityVelocityMovement__m_process_1__pO = 0
+            SimpleGravityVelocityMovement__m_process_1__pO__xAllBinaryGameLayer = 0
             EXIT FUNCTION
         END IF
-    SimpleGravityVelocityMovement__m_process_1__pO = 0
+    SimpleGravityVelocityMovement__m_process_1__pO__xAllBinaryGameLayer = 0
     EXIT FUNCTION
 END FUNCTION
 

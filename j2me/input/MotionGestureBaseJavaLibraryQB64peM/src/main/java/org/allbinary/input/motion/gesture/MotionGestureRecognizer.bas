@@ -138,7 +138,7 @@ FUNCTION MotionGestureRecognizer__new_1&& (p_id AS _INTEGER64)
     MotionGestureRecognizer__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MotionGestureRecognizer__m_processPressedMotionEvent_3__pOII&& (this AS _INTEGER64, p_current AS _INTEGER64, p_deviceId AS _INTEGER64, p_button AS _INTEGER64)
+FUNCTION MotionGestureRecognizer__m_processPressedMotionEvent_3__pOII__xGPoint_int_int&& (this AS _INTEGER64, p_current AS _INTEGER64, p_deviceId AS _INTEGER64, p_button AS _INTEGER64)
     DIM l_current AS _INTEGER64
     DIM l_deviceId AS _INTEGER64
     DIM l_button AS _INTEGER64
@@ -150,30 +150,30 @@ FUNCTION MotionGestureRecognizer__m_processPressedMotionEvent_3__pOII&& (this AS
         jdis = MotionGestureRecognizer__uset_previous((this), MotionGestureRecognizer__uget_origin((this)))
         l_event = jm_getInstance_1__hU(MotionGestureRecognizer__uget_motionEventCircularPool((this)), jgetf_PRESSED(TouchMotionGestureFactory__s_getInstance_0))
         IF (jexc <> 0) THEN
-            MotionGestureRecognizer__m_processPressedMotionEvent_3__pOII = 0
+            MotionGestureRecognizer__m_processPressedMotionEvent_3__pOII__xGPoint_int_int = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setPreviousPoint_1__hO((l_event), MotionGestureRecognizer__uget_previous((this)))
         IF (jexc <> 0) THEN
-            MotionGestureRecognizer__m_processPressedMotionEvent_3__pOII = 0
+            MotionGestureRecognizer__m_processPressedMotionEvent_3__pOII__xGPoint_int_int = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setCurrentPoint_1__hO((l_event), (l_current))
+        jdis = jm_setCurrentPoint_1__hO__xGPoint((l_event), (l_current))
         IF (jexc <> 0) THEN
-            MotionGestureRecognizer__m_processPressedMotionEvent_3__pOII = 0
+            MotionGestureRecognizer__m_processPressedMotionEvent_3__pOII__xGPoint_int_int = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_fireEvent_1__hO(MotionGestureRecognizer__uget_motionGesturesHandler((this)), (l_event))
+        jdis = jm_fireEvent_1__hO__xMotionGestureEvent(MotionGestureRecognizer__uget_motionGesturesHandler((this)), (l_event))
         IF (jexc <> 0) THEN
-            MotionGestureRecognizer__m_processPressedMotionEvent_3__pOII = 0
+            MotionGestureRecognizer__m_processPressedMotionEvent_3__pOII__xGPoint_int_int = 0
             EXIT FUNCTION
         END IF
-        MotionGestureRecognizer__m_processPressedMotionEvent_3__pOII = 1
+        MotionGestureRecognizer__m_processPressedMotionEvent_3__pOII__xGPoint_int_int = 1
         EXIT FUNCTION
-    MotionGestureRecognizer__m_processPressedMotionEvent_3__pOII = 0
+    MotionGestureRecognizer__m_processPressedMotionEvent_3__pOII__xGPoint_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MotionGestureRecognizer__m_processReleasedMotionEvent_3__pOII&& (this AS _INTEGER64, p_current AS _INTEGER64, p_deviceId AS _INTEGER64, p_button AS _INTEGER64)
+FUNCTION MotionGestureRecognizer__m_processReleasedMotionEvent_3__pOII__xGPoint_int_int&& (this AS _INTEGER64, p_current AS _INTEGER64, p_deviceId AS _INTEGER64, p_button AS _INTEGER64)
     DIM l_current AS _INTEGER64
     DIM l_deviceId AS _INTEGER64
     DIM l_button AS _INTEGER64
@@ -183,30 +183,30 @@ FUNCTION MotionGestureRecognizer__m_processReleasedMotionEvent_3__pOII&& (this A
     l_button = p_button
         l_event = jm_getInstance_1__hU(MotionGestureRecognizer__uget_motionEventCircularPool((this)), jgetf_RELEASED(TouchMotionGestureFactory__s_getInstance_0))
         IF (jexc <> 0) THEN
-            MotionGestureRecognizer__m_processReleasedMotionEvent_3__pOII = 0
+            MotionGestureRecognizer__m_processReleasedMotionEvent_3__pOII__xGPoint_int_int = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setPreviousPoint_1__hO((l_event), MotionGestureRecognizer__uget_previous((this)))
         IF (jexc <> 0) THEN
-            MotionGestureRecognizer__m_processReleasedMotionEvent_3__pOII = 0
+            MotionGestureRecognizer__m_processReleasedMotionEvent_3__pOII__xGPoint_int_int = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setCurrentPoint_1__hO((l_event), (l_current))
+        jdis = jm_setCurrentPoint_1__hO__xGPoint((l_event), (l_current))
         IF (jexc <> 0) THEN
-            MotionGestureRecognizer__m_processReleasedMotionEvent_3__pOII = 0
+            MotionGestureRecognizer__m_processReleasedMotionEvent_3__pOII__xGPoint_int_int = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_fireEvent_1__hO(MotionGestureRecognizer__uget_motionGesturesHandler((this)), (l_event))
+        jdis = jm_fireEvent_1__hO__xMotionGestureEvent(MotionGestureRecognizer__uget_motionGesturesHandler((this)), (l_event))
         IF (jexc <> 0) THEN
-            MotionGestureRecognizer__m_processReleasedMotionEvent_3__pOII = 0
+            MotionGestureRecognizer__m_processReleasedMotionEvent_3__pOII__xGPoint_int_int = 0
             EXIT FUNCTION
         END IF
-        MotionGestureRecognizer__m_processReleasedMotionEvent_3__pOII = 1
+        MotionGestureRecognizer__m_processReleasedMotionEvent_3__pOII__xGPoint_int_int = 1
         EXIT FUNCTION
-    MotionGestureRecognizer__m_processReleasedMotionEvent_3__pOII = 0
+    MotionGestureRecognizer__m_processReleasedMotionEvent_3__pOII__xGPoint_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII&& (this AS _INTEGER64, p_current AS _INTEGER64, p_deviceId AS _INTEGER64, p_buttonMask AS _INTEGER64)
+FUNCTION MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII__xGPoint_int_int&& (this AS _INTEGER64, p_current AS _INTEGER64, p_deviceId AS _INTEGER64, p_buttonMask AS _INTEGER64)
     DIM l_current AS _INTEGER64
     DIM l_deviceId AS _INTEGER64
     DIM l_buttonMask AS _INTEGER64
@@ -225,47 +225,47 @@ FUNCTION MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII&& (this AS
         IF ((MotionGestureRecognizer__uget_previous((this)) = MotionGestureRecognizer__uget_origin((this))) _ORELSE (MotionGestureRecognizer__uget_intermediate((this)) = MotionGestureRecognizer__uget_origin((this)))) THEN
             jdis = MotionGestureRecognizer__uset_previous((this), (l_current))
             jdis = MotionGestureRecognizer__uset_intermediate((this), (l_current))
-            MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII = 0
+            MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII__xGPoint_int_int = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setP1_1__hO(MotionGestureRecognizer__uget_line((this)), MotionGestureRecognizer__uget_previous((this)))
         IF (jexc <> 0) THEN
-            MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII = 0
+            MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII__xGPoint_int_int = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setP2_1__hO(MotionGestureRecognizer__uget_line((this)), (l_current))
+        jdis = jm_setP2_1__hO__xGPoint(MotionGestureRecognizer__uget_line((this)), (l_current))
         IF (jexc <> 0) THEN
-            MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII = 0
+            MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII__xGPoint_int_int = 0
             EXIT FUNCTION
         END IF
         l_minimumMotionGesture = jm_getMinimumMotionGesture_0(MotionGestureConfigurationFactory__s_getInstance_0)
         IF (jexc <> 0) THEN
-            MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII = 0
+            MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII__xGPoint_int_int = 0
             EXIT FUNCTION
         END IF
         IF ((jm_abs_1__hD(MotionGestureRecognizer__uget_j2seMath((this)), jd2f(jm_getDeltaX_0(MotionGestureRecognizer__uget_line((this))))) < l_minimumMotionGesture) _ANDALSO (jm_abs_1__hD(MotionGestureRecognizer__uget_j2seMath((this)), jd2f(jm_getDeltaY_0(MotionGestureRecognizer__uget_line((this))))) < l_minimumMotionGesture)) THEN
             jdis = MotionGestureRecognizer__uset_intermediate((this), (l_current))
-            MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII = 0
+            MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII__xGPoint_int_int = 0
             EXIT FUNCTION
         END IF
         l_gradient = jm_getGradient_0(MotionGestureRecognizer__uget_line((this)))
         IF (jexc <> 0) THEN
-            MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII = 0
+            MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII__xGPoint_int_int = 0
             EXIT FUNCTION
         END IF
         l_absGradient = jl2d(jm_abs_1__hD(MotionGestureRecognizer__uget_j2seMath((this)), jd2f((l_gradient))))
         IF (jexc <> 0) THEN
-            MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII = 0
+            MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII__xGPoint_int_int = 0
             EXIT FUNCTION
         END IF
         l_conf = MotionGestureConfigurationFactory__s_getInstance_0
         IF (jexc <> 0) THEN
-            MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII = 0
+            MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII__xGPoint_int_int = 0
             EXIT FUNCTION
         END IF
         l_touchMotionGestureFactory = TouchMotionGestureFactory__s_getInstance_0
         IF (jexc <> 0) THEN
-            MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII = 0
+            MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII__xGPoint_int_int = 0
             EXIT FUNCTION
         END IF
         l_newMotionGesture = jgetf_NO_MOTION((l_touchMotionGestureFactory))
@@ -274,12 +274,12 @@ FUNCTION MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII&& (this AS
         IF (jm_isDiagonalMotionGestureAllowed_0((l_conf)) <> 0) THEN
             l_diagonalToleranceHigher = jl2d((ji((90 - jm_getDiagonalTolerance_0((l_conf))))))
             IF (jexc <> 0) THEN
-                MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII = 0
+                MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII__xGPoint_int_int = 0
                 EXIT FUNCTION
             END IF
             l_diagonalToleranceLower = jl2d(jm_getDiagonalTolerance_0((l_conf)))
             IF (jexc <> 0) THEN
-                MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII = 0
+                MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII__xGPoint_int_int = 0
                 EXIT FUNCTION
             END IF
         END IF
@@ -314,32 +314,32 @@ FUNCTION MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII&& (this AS
         END IF
         jdis = MotionGestureRecognizer__uset_previous((this), (l_current))
         jdis = MotionGestureRecognizer__uset_intermediate((this), (l_current))
-        l_event = jm_getInstance_1__hO(MotionGestureRecognizer__uget_motionEventCircularPool((this)), (l_newMotionGesture))
+        l_event = jm_getInstance_1__hO__xMotionGestureInput(MotionGestureRecognizer__uget_motionEventCircularPool((this)), (l_newMotionGesture))
         IF (jexc <> 0) THEN
-            MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII = 0
+            MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII__xGPoint_int_int = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setPreviousPoint_1__hO((l_event), MotionGestureRecognizer__uget_previous((this)))
         IF (jexc <> 0) THEN
-            MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII = 0
+            MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII__xGPoint_int_int = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setCurrentPoint_1__hO((l_event), (l_current))
+        jdis = jm_setCurrentPoint_1__hO__xGPoint((l_event), (l_current))
         IF (jexc <> 0) THEN
-            MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII = 0
+            MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII__xGPoint_int_int = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_fireEvent_1__hO(MotionGestureRecognizer__uget_motionGesturesHandler((this)), (l_event))
+        jdis = jm_fireEvent_1__hO__xMotionGestureEvent(MotionGestureRecognizer__uget_motionGesturesHandler((this)), (l_event))
         IF (jexc <> 0) THEN
-            MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII = 0
+            MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII__xGPoint_int_int = 0
             EXIT FUNCTION
         END IF
-        MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII = 0
+        MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII__xGPoint_int_int = 0
         EXIT FUNCTION
-    MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII = 0
+    MotionGestureRecognizer__m_processDraggedMotionEvent_3__pOII__xGPoint_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MotionGestureRecognizer__m_processMovedMotionEvent_3__pOII&& (this AS _INTEGER64, p_current AS _INTEGER64, p_deviceId AS _INTEGER64, p_button AS _INTEGER64)
+FUNCTION MotionGestureRecognizer__m_processMovedMotionEvent_3__pOII__xGPoint_int_int&& (this AS _INTEGER64, p_current AS _INTEGER64, p_deviceId AS _INTEGER64, p_button AS _INTEGER64)
     DIM l_current AS _INTEGER64
     DIM l_deviceId AS _INTEGER64
     DIM l_button AS _INTEGER64
@@ -349,30 +349,30 @@ FUNCTION MotionGestureRecognizer__m_processMovedMotionEvent_3__pOII&& (this AS _
     l_button = p_button
         l_event = jm_getInstance_1__hU(MotionGestureRecognizer__uget_motionEventCircularPool((this)), jgetf_NO_MOTION(TouchMotionGestureFactory__s_getInstance_0))
         IF (jexc <> 0) THEN
-            MotionGestureRecognizer__m_processMovedMotionEvent_3__pOII = 0
+            MotionGestureRecognizer__m_processMovedMotionEvent_3__pOII__xGPoint_int_int = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setPreviousPoint_1__hO((l_event), MotionGestureRecognizer__uget_previous((this)))
         IF (jexc <> 0) THEN
-            MotionGestureRecognizer__m_processMovedMotionEvent_3__pOII = 0
+            MotionGestureRecognizer__m_processMovedMotionEvent_3__pOII__xGPoint_int_int = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setCurrentPoint_1__hO((l_event), (l_current))
+        jdis = jm_setCurrentPoint_1__hO__xGPoint((l_event), (l_current))
         IF (jexc <> 0) THEN
-            MotionGestureRecognizer__m_processMovedMotionEvent_3__pOII = 0
+            MotionGestureRecognizer__m_processMovedMotionEvent_3__pOII__xGPoint_int_int = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_fireEvent_1__hO(MotionGestureRecognizer__uget_movedMotionGesturesHandler((this)), (l_event))
+        jdis = jm_fireEvent_1__hO__xMotionGestureEvent(MotionGestureRecognizer__uget_movedMotionGesturesHandler((this)), (l_event))
         IF (jexc <> 0) THEN
-            MotionGestureRecognizer__m_processMovedMotionEvent_3__pOII = 0
+            MotionGestureRecognizer__m_processMovedMotionEvent_3__pOII__xGPoint_int_int = 0
             EXIT FUNCTION
         END IF
-        MotionGestureRecognizer__m_processMovedMotionEvent_3__pOII = 1
+        MotionGestureRecognizer__m_processMovedMotionEvent_3__pOII__xGPoint_int_int = 1
         EXIT FUNCTION
-    MotionGestureRecognizer__m_processMovedMotionEvent_3__pOII = 0
+    MotionGestureRecognizer__m_processMovedMotionEvent_3__pOII__xGPoint_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MotionGestureRecognizer__m_processScrolledMotionEvent_3__pOII&& (this AS _INTEGER64, p_current AS _INTEGER64, p_deviceId AS _INTEGER64, p_button AS _INTEGER64)
+FUNCTION MotionGestureRecognizer__m_processScrolledMotionEvent_3__pOII__xGPoint_int_int&& (this AS _INTEGER64, p_current AS _INTEGER64, p_deviceId AS _INTEGER64, p_button AS _INTEGER64)
     DIM l_current AS _INTEGER64
     DIM l_deviceId AS _INTEGER64
     DIM l_button AS _INTEGER64
@@ -384,7 +384,7 @@ FUNCTION MotionGestureRecognizer__m_processScrolledMotionEvent_3__pOII&& (this A
     l_button = p_button
         l_touchMotionGestureFactory = TouchMotionGestureFactory__s_getInstance_0
         IF (jexc <> 0) THEN
-            MotionGestureRecognizer__m_processScrolledMotionEvent_3__pOII = 0
+            MotionGestureRecognizer__m_processScrolledMotionEvent_3__pOII__xGPoint_int_int = 0
             EXIT FUNCTION
         END IF
         l_newMotionGesture = jgetf_NO_MOTION((l_touchMotionGestureFactory))
@@ -393,29 +393,29 @@ FUNCTION MotionGestureRecognizer__m_processScrolledMotionEvent_3__pOII&& (this A
         ELSEIF (l_button < 0) THEN
             l_newMotionGesture = jgetf_SCROLL_DOWN((l_touchMotionGestureFactory))
         END IF
-        l_event = jm_getInstance_1__hO(MotionGestureRecognizer__uget_motionEventCircularPool((this)), (l_newMotionGesture))
+        l_event = jm_getInstance_1__hO__xMotionGestureInput(MotionGestureRecognizer__uget_motionEventCircularPool((this)), (l_newMotionGesture))
         IF (jexc <> 0) THEN
-            MotionGestureRecognizer__m_processScrolledMotionEvent_3__pOII = 0
+            MotionGestureRecognizer__m_processScrolledMotionEvent_3__pOII__xGPoint_int_int = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setPreviousPoint_1__hO((l_event), MotionGestureRecognizer__uget_previous((this)))
         IF (jexc <> 0) THEN
-            MotionGestureRecognizer__m_processScrolledMotionEvent_3__pOII = 0
+            MotionGestureRecognizer__m_processScrolledMotionEvent_3__pOII__xGPoint_int_int = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setCurrentPoint_1__hO((l_event), (l_current))
+        jdis = jm_setCurrentPoint_1__hO__xGPoint((l_event), (l_current))
         IF (jexc <> 0) THEN
-            MotionGestureRecognizer__m_processScrolledMotionEvent_3__pOII = 0
+            MotionGestureRecognizer__m_processScrolledMotionEvent_3__pOII__xGPoint_int_int = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_fireEvent_1__hO(MotionGestureRecognizer__uget_scrolledMotionGesturesHandler((this)), (l_event))
+        jdis = jm_fireEvent_1__hO__xMotionGestureEvent(MotionGestureRecognizer__uget_scrolledMotionGesturesHandler((this)), (l_event))
         IF (jexc <> 0) THEN
-            MotionGestureRecognizer__m_processScrolledMotionEvent_3__pOII = 0
+            MotionGestureRecognizer__m_processScrolledMotionEvent_3__pOII__xGPoint_int_int = 0
             EXIT FUNCTION
         END IF
-        MotionGestureRecognizer__m_processScrolledMotionEvent_3__pOII = 1
+        MotionGestureRecognizer__m_processScrolledMotionEvent_3__pOII__xGPoint_int_int = 1
         EXIT FUNCTION
-    MotionGestureRecognizer__m_processScrolledMotionEvent_3__pOII = 0
+    MotionGestureRecognizer__m_processScrolledMotionEvent_3__pOII__xGPoint_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MotionGestureRecognizer__m_getMotionGesturesHandler_0&& (this AS _INTEGER64)

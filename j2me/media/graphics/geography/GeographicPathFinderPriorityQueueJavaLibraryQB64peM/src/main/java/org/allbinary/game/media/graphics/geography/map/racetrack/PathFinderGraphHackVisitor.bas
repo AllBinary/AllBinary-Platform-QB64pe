@@ -60,75 +60,75 @@ FUNCTION PathFinderGraphHackVisitor__new_4&& (p_geographicMapInterface AS _INTEG
     PathFinderGraphHackVisitor__new_4 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PathFinderGraphHackVisitor__m_visit_3__pOOO&& (this AS _INTEGER64, p_graph AS _INTEGER64, p_startPathFindingNodeList AS _INTEGER64, p_endPathFindingNodeList AS _INTEGER64)
+FUNCTION PathFinderGraphHackVisitor__m_visit_3__pOOO__xAny_BasicArrayList_BasicArrayList&& (this AS _INTEGER64, p_graph AS _INTEGER64, p_startPathFindingNodeList AS _INTEGER64, p_endPathFindingNodeList AS _INTEGER64)
     DIM l_graph AS _INTEGER64
     DIM l_startPathFindingNodeList AS _INTEGER64
     DIM l_endPathFindingNodeList AS _INTEGER64
     l_graph = p_graph
     l_startPathFindingNodeList = p_startPathFindingNodeList
     l_endPathFindingNodeList = p_endPathFindingNodeList
-        jdis = jm_fixStart_2__hOO((this), (l_graph), (l_startPathFindingNodeList))
+        jdis = jm_fixStart_2__hOO__xAny_BasicArrayList((this), (l_graph), (l_startPathFindingNodeList))
         IF (jexc <> 0) THEN
-            PathFinderGraphHackVisitor__m_visit_3__pOOO = 0
+            PathFinderGraphHackVisitor__m_visit_3__pOOO__xAny_BasicArrayList_BasicArrayList = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_fixEnd_2__hOO((this), (l_graph), (l_endPathFindingNodeList))
+        jdis = jm_fixEnd_2__hOO__xAny_BasicArrayList((this), (l_graph), (l_endPathFindingNodeList))
         IF (jexc <> 0) THEN
-            PathFinderGraphHackVisitor__m_visit_3__pOOO = 0
+            PathFinderGraphHackVisitor__m_visit_3__pOOO__xAny_BasicArrayList_BasicArrayList = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_fixOverPassEdges_1__hO((this), (l_graph))
+        jdis = jm_fixOverPassEdges_1__hO__xAny((this), (l_graph))
         IF (jexc <> 0) THEN
-            PathFinderGraphHackVisitor__m_visit_3__pOOO = 0
+            PathFinderGraphHackVisitor__m_visit_3__pOOO__xAny_BasicArrayList_BasicArrayList = 0
             EXIT FUNCTION
         END IF
-    PathFinderGraphHackVisitor__m_visit_3__pOOO = 0
+    PathFinderGraphHackVisitor__m_visit_3__pOOO__xAny_BasicArrayList_BasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PathFinderGraphHackVisitor__m_fixStart_2__pOO&& (this AS _INTEGER64, p_graph AS _INTEGER64, p_startPathFindingNodeList AS _INTEGER64)
+FUNCTION PathFinderGraphHackVisitor__m_fixStart_2__pOO__xAny_BasicArrayList&& (this AS _INTEGER64, p_graph AS _INTEGER64, p_startPathFindingNodeList AS _INTEGER64)
     DIM l_graph AS _INTEGER64
     DIM l_startPathFindingNodeList AS _INTEGER64
     l_graph = p_graph
     l_startPathFindingNodeList = p_startPathFindingNodeList
-    PathFinderGraphHackVisitor__m_fixStart_2__pOO = 0
+    PathFinderGraphHackVisitor__m_fixStart_2__pOO__xAny_BasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PathFinderGraphHackVisitor__m_fixEnd_2__pOO&& (this AS _INTEGER64, p_graph AS _INTEGER64, p_endPathFindingNodeList AS _INTEGER64)
+FUNCTION PathFinderGraphHackVisitor__m_fixEnd_2__pOO__xAny_BasicArrayList&& (this AS _INTEGER64, p_graph AS _INTEGER64, p_endPathFindingNodeList AS _INTEGER64)
     DIM l_graph AS _INTEGER64
     DIM l_endPathFindingNodeList AS _INTEGER64
     l_graph = p_graph
     l_endPathFindingNodeList = p_endPathFindingNodeList
-    PathFinderGraphHackVisitor__m_fixEnd_2__pOO = 0
+    PathFinderGraphHackVisitor__m_fixEnd_2__pOO__xAny_BasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PathFinderGraphHackVisitor__m_fixOverPassEdges_1__pO&& (this AS _INTEGER64, p_graph AS _INTEGER64)
+FUNCTION PathFinderGraphHackVisitor__m_fixOverPassEdges_1__pO__xAny&& (this AS _INTEGER64, p_graph AS _INTEGER64)
     DIM l_graph AS _INTEGER64
     l_graph = p_graph
-    PathFinderGraphHackVisitor__m_fixOverPassEdges_1__pO = 0
+    PathFinderGraphHackVisitor__m_fixOverPassEdges_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PathFinderGraphHackVisitor__m_fixPath_3__pOOO&& (this AS _INTEGER64, p_startPathFindingNodeList AS _INTEGER64, p_endPathFindingNodeList AS _INTEGER64, p_pathList AS _INTEGER64)
+FUNCTION PathFinderGraphHackVisitor__m_fixPath_3__pOOO__xBasicArrayList_BasicArrayList_BasicArrayList&& (this AS _INTEGER64, p_startPathFindingNodeList AS _INTEGER64, p_endPathFindingNodeList AS _INTEGER64, p_pathList AS _INTEGER64)
     DIM l_startPathFindingNodeList AS _INTEGER64
     DIM l_endPathFindingNodeList AS _INTEGER64
     DIM l_pathList AS _INTEGER64
     l_startPathFindingNodeList = p_startPathFindingNodeList
     l_endPathFindingNodeList = p_endPathFindingNodeList
     l_pathList = p_pathList
-    PathFinderGraphHackVisitor__m_fixPath_3__pOOO = 0
+    PathFinderGraphHackVisitor__m_fixPath_3__pOOO__xBasicArrayList_BasicArrayList_BasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PathFinderGraphHackVisitor__m_removeOverPassEdges_1__pO&& (this AS _INTEGER64, p_pathList AS _INTEGER64)
+FUNCTION PathFinderGraphHackVisitor__m_removeOverPassEdges_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_pathList AS _INTEGER64)
     DIM l_pathList AS _INTEGER64
     l_pathList = p_pathList
-    PathFinderGraphHackVisitor__m_removeOverPassEdges_1__pO = 0
+    PathFinderGraphHackVisitor__m_removeOverPassEdges_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PathFinderGraphHackVisitor__m_isValid_1__pO&& (this AS _INTEGER64, p_graphPath AS _INTEGER64)
+FUNCTION PathFinderGraphHackVisitor__m_isValid_1__pO__xAny&& (this AS _INTEGER64, p_graphPath AS _INTEGER64)
     DIM l_graphPath AS _INTEGER64
     l_graphPath = p_graphPath
-        PathFinderGraphHackVisitor__m_isValid_1__pO = 0
+        PathFinderGraphHackVisitor__m_isValid_1__pO__xAny = 0
         EXIT FUNCTION
-    PathFinderGraphHackVisitor__m_isValid_1__pO = 0
+    PathFinderGraphHackVisitor__m_isValid_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
 

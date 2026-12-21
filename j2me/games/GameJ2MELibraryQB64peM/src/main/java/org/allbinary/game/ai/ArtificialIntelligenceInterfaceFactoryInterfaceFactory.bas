@@ -86,41 +86,41 @@ FUNCTION ArtificialIntelligenceInterfaceFactoryInterfaceFactory__s_getInstance_0
     ArtificialIntelligenceInterfaceFactoryInterfaceFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ArtificialIntelligenceInterfaceFactoryInterfaceFactory__m_getInstanceFromCollection_1__pO&& (this AS _INTEGER64, p_hashtable AS _INTEGER64)
+FUNCTION ArtificialIntelligenceInterfaceFactoryInterfaceFactory__m_getInstanceFromCollection_1__pO__xABHashtable&& (this AS _INTEGER64, p_hashtable AS _INTEGER64)
     DIM l_hashtable AS _INTEGER64
     DIM l_typeInteger AS _INTEGER64
     DIM l_type AS _INTEGER64
     DIM l_artificialIntelligenceInterfaceFactoryInterface AS _INTEGER64
     l_hashtable = p_hashtable
-        l_typeInteger = jm_get_1__hO((l_hashtable), BasicAI__sget_ID)
+        l_typeInteger = jm_get_1__hO__xAny((l_hashtable), BasicAI__sget_ID)
         IF (jexc <> 0) THEN
-            ArtificialIntelligenceInterfaceFactoryInterfaceFactory__m_getInstanceFromCollection_1__pO = 0
+            ArtificialIntelligenceInterfaceFactoryInterfaceFactory__m_getInstanceFromCollection_1__pO__xABHashtable = 0
             EXIT FUNCTION
         END IF
         l_type = jm_intValue_0((l_typeInteger))
         IF (jexc <> 0) THEN
-            ArtificialIntelligenceInterfaceFactoryInterfaceFactory__m_getInstanceFromCollection_1__pO = 0
+            ArtificialIntelligenceInterfaceFactoryInterfaceFactory__m_getInstanceFromCollection_1__pO__xABHashtable = 0
             EXIT FUNCTION
         END IF
         l_artificialIntelligenceInterfaceFactoryInterface = jr_aget(jgetf_objectArray(ArtificialIntelligenceInterfaceFactoryInterfaceFactory__uget_list((this))), ji((l_type - 1)))
         IF (jexc <> 0) THEN
-            ArtificialIntelligenceInterfaceFactoryInterfaceFactory__m_getInstanceFromCollection_1__pO = 0
+            ArtificialIntelligenceInterfaceFactoryInterfaceFactory__m_getInstanceFromCollection_1__pO__xABHashtable = 0
             EXIT FUNCTION
         END IF
-        ArtificialIntelligenceInterfaceFactoryInterfaceFactory__m_getInstanceFromCollection_1__pO = l_artificialIntelligenceInterfaceFactoryInterface
+        ArtificialIntelligenceInterfaceFactoryInterfaceFactory__m_getInstanceFromCollection_1__pO__xABHashtable = l_artificialIntelligenceInterfaceFactoryInterface
         EXIT FUNCTION
-    ArtificialIntelligenceInterfaceFactoryInterfaceFactory__m_getInstanceFromCollection_1__pO = 0
+    ArtificialIntelligenceInterfaceFactoryInterfaceFactory__m_getInstanceFromCollection_1__pO__xABHashtable = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ArtificialIntelligenceInterfaceFactoryInterfaceFactory__m_add_1__pO&& (this AS _INTEGER64, p_artificialIntelligenceInterfaceFactoryInterface AS _INTEGER64)
+FUNCTION ArtificialIntelligenceInterfaceFactoryInterfaceFactory__m_add_1__pO__xArtificialIntelligenceInterfaceFactoryInterface&& (this AS _INTEGER64, p_artificialIntelligenceInterfaceFactoryInterface AS _INTEGER64)
     DIM l_artificialIntelligenceInterfaceFactoryInterface AS _INTEGER64
     l_artificialIntelligenceInterfaceFactoryInterface = p_artificialIntelligenceInterfaceFactoryInterface
-        jdis = jm_add_1__hO(ArtificialIntelligenceInterfaceFactoryInterfaceFactory__uget_list((this)), (l_artificialIntelligenceInterfaceFactoryInterface))
+        jdis = jm_add_1__hO__xArtificialIntelligenceInterfaceFactoryInterface(ArtificialIntelligenceInterfaceFactoryInterfaceFactory__uget_list((this)), (l_artificialIntelligenceInterfaceFactoryInterface))
         IF (jexc <> 0) THEN
-            ArtificialIntelligenceInterfaceFactoryInterfaceFactory__m_add_1__pO = 0
+            ArtificialIntelligenceInterfaceFactoryInterfaceFactory__m_add_1__pO__xArtificialIntelligenceInterfaceFactoryInterface = 0
             EXIT FUNCTION
         END IF
-    ArtificialIntelligenceInterfaceFactoryInterfaceFactory__m_add_1__pO = 0
+    ArtificialIntelligenceInterfaceFactoryInterfaceFactory__m_add_1__pO__xArtificialIntelligenceInterfaceFactoryInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

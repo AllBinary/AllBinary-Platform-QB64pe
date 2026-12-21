@@ -103,7 +103,7 @@ FUNCTION TouchButtonFactory__m_defaultList_0&& (this AS _INTEGER64)
     TouchButtonFactory__m_defaultList_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TouchButtonFactory__m_toggle_2__pZO&& (this AS _INTEGER64, p_save AS _INTEGER64, p_list AS _INTEGER64)
+FUNCTION TouchButtonFactory__m_toggle_2__pZO__xboolean_BasicArrayList&& (this AS _INTEGER64, p_save AS _INTEGER64, p_list AS _INTEGER64)
     DIM l_save AS _INTEGER64
     DIM l_list AS _INTEGER64
     l_save = p_save
@@ -126,21 +126,21 @@ FUNCTION TouchButtonFactory__m_toggle_2__pZO&& (this AS _INTEGER64, p_save AS _I
                 jdis = TouchButtonFactory__uset_saved((this), 0)
             END IF
         END IF
-    TouchButtonFactory__m_toggle_2__pZO = 0
+    TouchButtonFactory__m_toggle_2__pZO__xboolean_BasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TouchButtonFactory__m_setList_1__pO&& (this AS _INTEGER64, p_list AS _INTEGER64)
+FUNCTION TouchButtonFactory__m_setList_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_list AS _INTEGER64)
     DIM l_list AS _INTEGER64
     l_list = p_list
         IF (l_list = 0) THEN
             jdis = jthrow(Exception__new_1(jr_str("Null List")))
             IF (jexc <> 0) THEN
-                TouchButtonFactory__m_setList_1__pO = 0
+                TouchButtonFactory__m_setList_1__pO__xBasicArrayList = 0
                 EXIT FUNCTION
             END IF
         END IF
         jdis = TouchButtonFactory__uset_list((this), (l_list))
-    TouchButtonFactory__m_setList_1__pO = 0
+    TouchButtonFactory__m_setList_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TouchButtonFactory__m_getList_0&& (this AS _INTEGER64)

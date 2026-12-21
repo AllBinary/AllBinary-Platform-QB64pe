@@ -143,11 +143,11 @@ FUNCTION AdvertisementArea__m_setDescription_1__pS&& (this AS _INTEGER64, p_desc
     AdvertisementArea__m_setDescription_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AdvertisementArea__m_setConstraints_1__pO&& (this AS _INTEGER64, p_advertisementConstraintsInterface AS _INTEGER64)
+FUNCTION AdvertisementArea__m_setConstraints_1__pO__xAdvertisementAreaConstraintsInterface&& (this AS _INTEGER64, p_advertisementConstraintsInterface AS _INTEGER64)
     DIM l_advertisementConstraintsInterface AS _INTEGER64
     l_advertisementConstraintsInterface = p_advertisementConstraintsInterface
         jdis = AdvertisementArea__uset_advertisementAreaConstraintsInterface((this), AdvertisementArea__uget_advertisementAreaConstraintsInterface((this)))
-    AdvertisementArea__m_setConstraints_1__pO = 0
+    AdvertisementArea__m_setConstraints_1__pO__xAdvertisementAreaConstraintsInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AdvertisementArea__m_setCampaign_1__pS&& (this AS _INTEGER64, p_campaign AS _INTEGER64)

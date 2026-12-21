@@ -93,11 +93,11 @@ FUNCTION CustomLoaderTag__m_setCustomLoaderWebappPath_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             l_methodArgs = jr_ain4(jr_newArray(1), 0, CustomLoaderTag__uget_webappPath((this)), 0, 0, 0)
-            l_setMethod = jm_getMethod_2__hSA((l_helperClass), jr_str("setWebappPath"), (l_methodParams))
+            l_setMethod = jm_getMethod_2__hSA__xString_ClassA((l_helperClass), jr_str("setWebappPath"), (l_methodParams))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_invoke_2__hOA((l_setMethod), (l_anyType), (l_methodArgs))
+            jdis = jm_invoke_2__hOA__xAny_AnyA((l_setMethod), (l_anyType), (l_methodArgs))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

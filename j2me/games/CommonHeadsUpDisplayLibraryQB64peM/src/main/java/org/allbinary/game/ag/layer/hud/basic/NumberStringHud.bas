@@ -90,26 +90,26 @@ FUNCTION NumberStringHud__new_6&& (p_prependString AS _INTEGER64, p_max AS _INTE
     NumberStringHud__new_6 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NumberStringHud__m_updateMeasurement_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION NumberStringHud__m_updateMeasurement_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_font AS _INTEGER64
     l_graphics = p_graphics
         l_font = jm_getFont_0((l_graphics))
         IF (jexc <> 0) THEN
-            NumberStringHud__m_updateMeasurement_1__pO = 0
+            NumberStringHud__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        jdis = NumberStringHud__uset_offset((this), ji((jm_stringWidth_1__hS((l_font), NumberStringHud__uget_prependString((this))) + MyFontProcessor__s_defaultCharWidth_1__hO((l_font)))))
+        jdis = NumberStringHud__uset_offset((this), ji((jm_stringWidth_1__hS((l_font), NumberStringHud__uget_prependString((this))) + MyFontProcessor__s_defaultCharWidth_1__hO__xFont((l_font)))))
         IF (jexc <> 0) THEN
-            NumberStringHud__m_updateMeasurement_1__pO = 0
+            NumberStringHud__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        jdis = BasicHud__m_updateMeasurement_1__hO((this), (l_graphics))
+        jdis = BasicHud__m_updateMeasurement_1__hO__xGraphics((this), (l_graphics))
         IF (jexc <> 0) THEN
-            NumberStringHud__m_updateMeasurement_1__pO = 0
+            NumberStringHud__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    NumberStringHud__m_updateMeasurement_1__pO = 0
+    NumberStringHud__m_updateMeasurement_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NumberStringHud__m_get_0&& (this AS _INTEGER64)
@@ -160,18 +160,18 @@ FUNCTION NumberStringHud__m_reduce_1__pI&& (this AS _INTEGER64, p_value AS _INTE
     NumberStringHud__m_reduce_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NumberStringHud__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION NumberStringHud__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
         jdis = BasicHud__m_paintDX_8__hOAIIAIII((this), (l_graphics), NumberStringHud__uget_PREPEND_STRING((this)), 0, jr_alen(NumberStringHud__uget_PREPEND_STRING((this))), NumberStringHud__uget_valueString((this)), 0, NumberStringHud__uget_valueTotalDigits((this)), NumberStringHud__uget_offset((this)))
         IF (jexc <> 0) THEN
-            NumberStringHud__m_paint_1__pO = 0
+            NumberStringHud__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    NumberStringHud__m_paint_1__pO = 0
+    NumberStringHud__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NumberStringHud__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION NumberStringHud__m_paintXY_3__pOII__xGraphics_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
@@ -182,9 +182,9 @@ FUNCTION NumberStringHud__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphics AS
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-        jdis = jm_process_1__hO(NumberStringHud__uget_myFontProcessor((this)), (l_graphics))
+        jdis = jm_process_1__hO__xGraphics(NumberStringHud__uget_myFontProcessor((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            NumberStringHud__m_paintXY_3__pOII = 0
+            NumberStringHud__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
         l_charArray = NumberStringHud__uget_PREPEND_STRING((this))
@@ -193,26 +193,26 @@ FUNCTION NumberStringHud__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphics AS
         l_len2 = NumberStringHud__uget_valueTotalDigits((this))
         jdis = jm_setBasicColorP_2__hOU(NumberStringHud__uget_basicSetColorUtil((this)), (l_graphics), jm_getBasicColorP_0((this)))
         IF (jexc <> 0) THEN
-            NumberStringHud__m_paintXY_3__pOII = 0
+            NumberStringHud__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_drawChars_6__hAIIIII((l_graphics), (l_charArray), 0, (l_len), (l_x), (l_y), 0)
+        jdis = jm_drawChars_6__hAIIIII__xcharA_int_int_int_int_int((l_graphics), (l_charArray), 0, (l_len), (l_x), (l_y), 0)
         IF (jexc <> 0) THEN
-            NumberStringHud__m_paintXY_3__pOII = 0
+            NumberStringHud__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_drawChars_6__hAIIIII((l_graphics), (l_charArray2), 0, (l_len2), ji((l_x - NumberStringHud__uget_offset((this)))), (l_y), 0)
+        jdis = jm_drawChars_6__hAIIIII__xcharA_int_int_int_int_int((l_graphics), (l_charArray2), 0, (l_len2), ji((l_x - NumberStringHud__uget_offset((this)))), (l_y), 0)
         IF (jexc <> 0) THEN
-            NumberStringHud__m_paintXY_3__pOII = 0
+            NumberStringHud__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
-    NumberStringHud__m_paintXY_3__pOII = 0
+    NumberStringHud__m_paintXY_3__pOII__xGraphics_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NumberStringHud__m_paintThreed_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION NumberStringHud__m_paintThreed_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    NumberStringHud__m_paintThreed_1__pO = 0
+    NumberStringHud__m_paintThreed_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 

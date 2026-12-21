@@ -58,23 +58,23 @@ FUNCTION BasicArrayListResetablePool__m_clear_0&& (this AS _INTEGER64)
     BasicArrayListResetablePool__m_clear_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicArrayListResetablePool__m_remove_1__pO&& (this AS _INTEGER64, p_key AS _INTEGER64)
+FUNCTION BasicArrayListResetablePool__m_remove_1__pO__xAny&& (this AS _INTEGER64, p_key AS _INTEGER64)
     DIM l_key AS _INTEGER64
     DIM l_size AS _INTEGER64
     l_key = p_key
         l_size = jm_size_0(BasicArrayListResetablePool__uget_buffers((this)))
         IF (jexc <> 0) THEN
-            BasicArrayListResetablePool__m_remove_1__pO = 0
+            BasicArrayListResetablePool__m_remove_1__pO__xAny = 0
             EXIT FUNCTION
         END IF
         IF (l_size > 0) THEN
-            BasicArrayListResetablePool__m_remove_1__pO = jm_removeAt_1__hI(BasicArrayListResetablePool__uget_buffers((this)), ji((l_size - 1)))
+            BasicArrayListResetablePool__m_remove_1__pO__xAny = jm_removeAt_1__hI(BasicArrayListResetablePool__uget_buffers((this)), ji((l_size - 1)))
             EXIT FUNCTION
         ELSE
-            BasicArrayListResetablePool__m_remove_1__pO = jm_getInstance_1__hO(BasicArrayListResetablePool__uget_cacheableInterfaceFactoryInterface((this)), (l_key))
+            BasicArrayListResetablePool__m_remove_1__pO__xAny = jm_getInstance_1__hO__xAny(BasicArrayListResetablePool__uget_cacheableInterfaceFactoryInterface((this)), (l_key))
             EXIT FUNCTION
         END IF
-    BasicArrayListResetablePool__m_remove_1__pO = 0
+    BasicArrayListResetablePool__m_remove_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -82,12 +82,12 @@ FUNCTION ShaderUpdater__s_getInstance_0&&
     ShaderUpdater__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ShaderUpdater__m_onSurfaceCreated_2__pOO&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_eglConfig AS _INTEGER64)
+FUNCTION ShaderUpdater__m_onSurfaceCreated_2__pOO__xGL10_EGLConfig&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_eglConfig AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     DIM l_eglConfig AS _INTEGER64
     l_gl = p_gl
     l_eglConfig = p_eglConfig
-    ShaderUpdater__m_onSurfaceCreated_2__pOO = 0
+    ShaderUpdater__m_onSurfaceCreated_2__pOO__xGL10_EGLConfig = 0
     EXIT FUNCTION
 END FUNCTION
 

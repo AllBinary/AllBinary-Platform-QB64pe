@@ -153,11 +153,11 @@ FUNCTION TouchScreenFactory__m_isMultiTouchDistinct_0&& (this AS _INTEGER64)
     TouchScreenFactory__m_isMultiTouchDistinct_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TouchScreenFactory__m_setTouchScreenType_1__pO&& (this AS _INTEGER64, p_touchScreenType AS _INTEGER64)
+FUNCTION TouchScreenFactory__m_setTouchScreenType_1__pO__xTouchScreenType&& (this AS _INTEGER64, p_touchScreenType AS _INTEGER64)
     DIM l_touchScreenType AS _INTEGER64
     l_touchScreenType = p_touchScreenType
         jdis = TouchScreenFactory__uset_touchScreenType((this), (l_touchScreenType))
-    TouchScreenFactory__m_setTouchScreenType_1__pO = 0
+    TouchScreenFactory__m_setTouchScreenType_1__pO__xTouchScreenType = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TouchScreenFactory__m_getTouchScreenType_0&& (this AS _INTEGER64)

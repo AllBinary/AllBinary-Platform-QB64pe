@@ -51,7 +51,7 @@ FUNCTION RaceTracksPathPrinter__new_0&&
     RaceTracksPathPrinter__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RaceTracksPathPrinter__m_printPath_1__pO&& (this AS _INTEGER64, p_list AS _INTEGER64)
+FUNCTION RaceTracksPathPrinter__m_printPath_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_list AS _INTEGER64)
     DIM l_list AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
@@ -60,7 +60,7 @@ FUNCTION RaceTracksPathPrinter__m_printPath_1__pO&& (this AS _INTEGER64, p_list 
     l_list = p_list
         l_size = jm_size_0((l_list))
         IF (jexc <> 0) THEN
-            RaceTracksPathPrinter__m_printPath_1__pO = 0
+            RaceTracksPathPrinter__m_printPath_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         
@@ -84,13 +84,13 @@ FUNCTION RaceTracksPathPrinter__m_printPath_1__pO&& (this AS _INTEGER64, p_list 
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            RaceTracksPathPrinter__m_printPath_1__pO = 0
+            RaceTracksPathPrinter__m_printPath_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
-    RaceTracksPathPrinter__m_printPath_1__pO = 0
+    RaceTracksPathPrinter__m_printPath_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RaceTracksPathPrinter__m_printPaths_1__pO&& (this AS _INTEGER64, p_list AS _INTEGER64)
+FUNCTION RaceTracksPathPrinter__m_printPaths_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_list AS _INTEGER64)
     DIM l_list AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
@@ -98,7 +98,7 @@ FUNCTION RaceTracksPathPrinter__m_printPaths_1__pO&& (this AS _INTEGER64, p_list
     l_list = p_list
         l_size = jm_size_0((l_list))
         IF (jexc <> 0) THEN
-            RaceTracksPathPrinter__m_printPaths_1__pO = 0
+            RaceTracksPathPrinter__m_printPaths_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         
@@ -116,16 +116,16 @@ FUNCTION RaceTracksPathPrinter__m_printPaths_1__pO&& (this AS _INTEGER64, p_list
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_printPath_1__hO((this), jm_get_1__hI((l_list), (l_index)))
+            jdis = jm_printPath_1__hO__xBasicArrayList((this), jm_get_1__hI((l_list), (l_index)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            RaceTracksPathPrinter__m_printPaths_1__pO = 0
+            RaceTracksPathPrinter__m_printPaths_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
-    RaceTracksPathPrinter__m_printPaths_1__pO = 0
+    RaceTracksPathPrinter__m_printPaths_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
 

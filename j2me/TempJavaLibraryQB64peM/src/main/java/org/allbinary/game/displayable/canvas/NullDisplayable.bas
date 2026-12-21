@@ -58,10 +58,10 @@ FUNCTION NullDisplayable__new_0&&
     NullDisplayable__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullDisplayable__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION NullDisplayable__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    NullDisplayable__m_paint_1__pO = 0
+    NullDisplayable__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 

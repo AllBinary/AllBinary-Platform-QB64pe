@@ -108,7 +108,7 @@ FUNCTION CssElementView__init_1&& (this AS _INTEGER64, p_node AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = CssElementView__uset_value((this), DomNodeHelper__s_getTextNodeValue_1__hO((l_valueNode)))
+            jdis = CssElementView__uset_value((this), DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_valueNode)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -117,7 +117,7 @@ FUNCTION CssElementView__init_1&& (this AS _INTEGER64, p_node AS _INTEGER64)
                 EXIT DO
             END IF
             IF (l_titleValueNode <> 0) THEN
-                jdis = CssElementView__uset_title((this), DomNodeHelper__s_getTextNodeValue_1__hO((l_titleValueNode)))
+                jdis = CssElementView__uset_title((this), DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_titleValueNode)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -133,7 +133,7 @@ FUNCTION CssElementView__init_1&& (this AS _INTEGER64, p_node AS _INTEGER64)
                 EXIT DO
             END IF
             IF (l_descriptionValueNode <> 0) THEN
-                jdis = CssElementView__uset_description((this), DomNodeHelper__s_getTextNodeValue_1__hO((l_descriptionValueNode)))
+                jdis = CssElementView__uset_description((this), DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_descriptionValueNode)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -159,7 +159,7 @@ FUNCTION CssElementView__init_1&& (this AS _INTEGER64, p_node AS _INTEGER64)
                     EXIT DO
                 END IF
             END IF
-            jdis = CssElementView__uset_cssElementVector((this), CssElementsValidationFactory__s_getInstance_1__hO((l_cssElementStyleNodeVector)))
+            jdis = CssElementView__uset_cssElementVector((this), CssElementsValidationFactory__s_getInstance_1__hO__xBasicArrayList((l_cssElementStyleNodeVector)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -167,7 +167,7 @@ FUNCTION CssElementView__init_1&& (this AS _INTEGER64, p_node AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = CssElementView__uset_cssPropertyVector((this), CssPropertiesValidationFactory__s_getInstance_1__hO((l_nodeList)))
+            jdis = CssElementView__uset_cssPropertyVector((this), CssPropertiesValidationFactory__s_getInstance_1__hO__xNodeList((l_nodeList)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -241,7 +241,7 @@ FUNCTION CssElementView__m_toHashMap_0&& (this AS _INTEGER64)
     CssElementView__m_toHashMap_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CssElementView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION CssElementView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_hashMap AS _INTEGER64
     DIM l_node AS _INTEGER64
@@ -255,24 +255,24 @@ FUNCTION CssElementView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS 
     l_document = p_document
         l_hashMap = jm_toHashMap_0((this))
         IF (jexc <> 0) THEN
-            CssElementView__m_toXmlNode_1__pO = 0
+            CssElementView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
             jdis = jm_putF_3__hSOS(CssElementView__uget_logUtil((this)), jr_concat(jr_str("CssView HashMap: "), jm_toString_0((l_hashMap))), (this), jr_str("toXmlNode"))
             IF (jexc <> 0) THEN
-                CssElementView__m_toXmlNode_1__pO = 0
+                CssElementView__m_toXmlNode_1__pO__xDocument = 0
                 EXIT FUNCTION
             END IF
         END IF
-        l_node = ModDomHelper__s_createNodeWithValueNodes_3__hOSO((l_document), jgetf_NAME(CssElementData__s_getInstance_0), (l_hashMap))
+        l_node = ModDomHelper__s_createNodeWithValueNodes_3__hOSO__xDocument_String_HashMap((l_document), jgetf_NAME(CssElementData__s_getInstance_0), (l_hashMap))
         IF (jexc <> 0) THEN
-            CssElementView__m_toXmlNode_1__pO = 0
+            CssElementView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_size = jm_size_0(CssElementView__uget_cssPropertyVector((this)))
         IF (jexc <> 0) THEN
-            CssElementView__m_toXmlNode_1__pO = 0
+            CssElementView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         
@@ -290,18 +290,18 @@ FUNCTION CssElementView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS 
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO((l_cssPropertyDomNodeInterface), (l_document)))
+            jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO__xDocument((l_cssPropertyDomNodeInterface), (l_document)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            CssElementView__m_toXmlNode_1__pO = 0
+            CssElementView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_size2 = jm_size_0(CssElementView__uget_cssElementVector((this)))
         IF (jexc <> 0) THEN
-            CssElementView__m_toXmlNode_1__pO = 0
+            CssElementView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         
@@ -319,18 +319,18 @@ FUNCTION CssElementView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS 
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO((l_cssElementDomNodeInterface), (l_document)))
+            jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO__xDocument((l_cssElementDomNodeInterface), (l_document)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            CssElementView__m_toXmlNode_1__pO = 0
+            CssElementView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        CssElementView__m_toXmlNode_1__pO = l_node
+        CssElementView__m_toXmlNode_1__pO__xDocument = l_node
         EXIT FUNCTION
-    CssElementView__m_toXmlNode_1__pO = 0
+    CssElementView__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 

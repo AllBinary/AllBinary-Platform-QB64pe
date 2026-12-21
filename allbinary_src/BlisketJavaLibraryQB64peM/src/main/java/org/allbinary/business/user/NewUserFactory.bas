@@ -88,7 +88,7 @@ FUNCTION NewUserFactory__s_getInstance_1__pO&& (p_transformInfoInterface AS _INT
             NewUserFactory__s_getInstance_1__pO = 0
             EXIT FUNCTION
         END IF
-        NewUserFactory__s_getInstance_1__pO = CreateUserFactory__s_getInstance_1__hO((l_hashMap))
+        NewUserFactory__s_getInstance_1__pO = CreateUserFactory__s_getInstance_1__hO__xHashMap((l_hashMap))
         EXIT FUNCTION
     NewUserFactory__s_getInstance_1__pO = 0
     EXIT FUNCTION
@@ -117,7 +117,7 @@ FUNCTION NewUserFactory__s_getInstance_2__pOO&& (p_httpServletRequest AS _INTEGE
                 NewUserFactory__s_getInstance_2__pOO = 0
                 EXIT FUNCTION
             END IF
-            NewUserFactory__s_getInstance_2__pOO = CreateUserFactory__s_getInstance_1__hO((l_requestHashMap))
+            NewUserFactory__s_getInstance_2__pOO = CreateUserFactory__s_getInstance_1__hO__xHashMap((l_requestHashMap))
             EXIT FUNCTION
         ELSE
             jdis = jthrow(Exception__new_1(jr_str("Null HashMap")))

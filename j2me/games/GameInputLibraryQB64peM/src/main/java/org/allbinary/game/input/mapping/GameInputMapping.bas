@@ -57,7 +57,7 @@ FUNCTION GameInputMapping__init_2&& (this AS _INTEGER64, p_name AS _INTEGER64, p
             GameInputMapping__init_2 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setGameKey_1__hO((this), (l_gameKey))
+        jdis = jm_setGameKey_1__hO__xGameKey((this), (l_gameKey))
         IF (jexc <> 0) THEN
             GameInputMapping__init_2 = 0
             EXIT FUNCTION
@@ -77,11 +77,11 @@ FUNCTION GameInputMapping__new_2&& (p_name AS _INTEGER64, p_gameKey AS _INTEGER6
     GameInputMapping__new_2 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameInputMapping__m_setGameKey_1__pO&& (this AS _INTEGER64, p_gameKey AS _INTEGER64)
+FUNCTION GameInputMapping__m_setGameKey_1__pO__xGameKey&& (this AS _INTEGER64, p_gameKey AS _INTEGER64)
     DIM l_gameKey AS _INTEGER64
     l_gameKey = p_gameKey
         jdis = GameInputMapping__uset_gameKey((this), (l_gameKey))
-    GameInputMapping__m_setGameKey_1__pO = 0
+    GameInputMapping__m_setGameKey_1__pO__xGameKey = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameInputMapping__m_getGameKey_0&& (this AS _INTEGER64)

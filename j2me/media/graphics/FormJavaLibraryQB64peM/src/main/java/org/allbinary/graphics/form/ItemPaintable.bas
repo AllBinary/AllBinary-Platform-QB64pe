@@ -51,7 +51,7 @@ FUNCTION ItemPaintable__new_0&&
     ItemPaintable__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ItemPaintable__m_paint_4__pOIII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_currentIndex AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION ItemPaintable__m_paint_4__pOIII__xGraphics_int_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_currentIndex AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_currentIndex AS _INTEGER64
     DIM l_x AS _INTEGER64
@@ -60,7 +60,7 @@ FUNCTION ItemPaintable__m_paint_4__pOIII&& (this AS _INTEGER64, p_graphics AS _I
     l_currentIndex = p_currentIndex
     l_x = p_x
     l_y = p_y
-    ItemPaintable__m_paint_4__pOIII = 0
+    ItemPaintable__m_paint_4__pOIII__xGraphics_int_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 

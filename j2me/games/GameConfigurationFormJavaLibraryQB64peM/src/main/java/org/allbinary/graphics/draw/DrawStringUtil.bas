@@ -82,7 +82,7 @@ FUNCTION DrawStringUtil__s_getInstance_0&&
     DrawStringUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DrawStringUtil__m_drawCenterString_6__pOSIIII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_string AS _INTEGER64, p_offset AS _INTEGER64, p_length AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION DrawStringUtil__m_drawCenterString_6__pOSIIII__xGraphics_String_int_int_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_string AS _INTEGER64, p_offset AS _INTEGER64, p_length AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_string AS _INTEGER64
     DIM l_offset AS _INTEGER64
@@ -99,7 +99,7 @@ FUNCTION DrawStringUtil__m_drawCenterString_6__pOSIIII&& (this AS _INTEGER64, p_
     l_y = p_y
         l_width = (jishr(jm_substringWidth_3__hSII(jm_getFont_0((l_graphics)), (l_string), (l_offset), (l_length)), 1))
         IF (jexc <> 0) THEN
-            DrawStringUtil__m_drawCenterString_6__pOSIIII = 0
+            DrawStringUtil__m_drawCenterString_6__pOSIIII__xGraphics_String_int_int_int_int = 0
             EXIT FUNCTION
         END IF
         DO
@@ -114,18 +114,18 @@ FUNCTION DrawStringUtil__m_drawCenterString_6__pOSIIII&& (this AS _INTEGER64, p_
             jexc = 0
             jdis = PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0, jr_str("Exception: stringLength: ")), jm_length_0((l_string))), jr_str(" offset: ")), (l_offset)), jr_str(" currentLength: ")), (l_length))), (this), jr_str("drawCenterString"))
             IF (jexc <> 0) THEN
-                DrawStringUtil__m_drawCenterString_6__pOSIIII = 0
+                DrawStringUtil__m_drawCenterString_6__pOSIIII__xGraphics_String_int_int_int_int = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            DrawStringUtil__m_drawCenterString_6__pOSIIII = 0
+            DrawStringUtil__m_drawCenterString_6__pOSIIII__xGraphics_String_int_int_int_int = 0
             EXIT FUNCTION
         END IF
-    DrawStringUtil__m_drawCenterString_6__pOSIIII = 0
+    DrawStringUtil__m_drawCenterString_6__pOSIIII__xGraphics_String_int_int_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DrawStringUtil__m_drawCenterStrings_6__pOAIIII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_stringArray AS _INTEGER64, p_maxWidth AS _INTEGER64, p_charHeight AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION DrawStringUtil__m_drawCenterStrings_6__pOAIIII__xGraphics_StringA_int_int_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_stringArray AS _INTEGER64, p_maxWidth AS _INTEGER64, p_charHeight AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_stringArray AS _INTEGER64
     DIM l_maxWidth AS _INTEGER64
@@ -198,7 +198,7 @@ FUNCTION DrawStringUtil__m_drawCenterStrings_6__pOAIIII&& (this AS _INTEGER64, p
                             l_currentLength = l_linePortion
                         END IF
                     END IF
-                    jdis = jm_drawCenterString_6__hOSIIII((this), (l_graphics), (l_string), (l_offset), (l_currentLength), (l_x), ji((l_y + (ji(((ji((l_index + jr_postinc(l_extraLines)))) * l_charHeight))))))
+                    jdis = jm_drawCenterString_6__hOSIIII__xGraphics_String_int_int_int_int((this), (l_graphics), (l_string), (l_offset), (l_currentLength), (l_x), ji((l_y + (ji(((ji((l_index + jr_postinc(l_extraLines)))) * l_charHeight))))))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -212,10 +212,10 @@ FUNCTION DrawStringUtil__m_drawCenterStrings_6__pOAIIII&& (this AS _INTEGER64, p
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            DrawStringUtil__m_drawCenterStrings_6__pOAIIII = 0
+            DrawStringUtil__m_drawCenterStrings_6__pOAIIII__xGraphics_StringA_int_int_int_int = 0
             EXIT FUNCTION
         END IF
-    DrawStringUtil__m_drawCenterStrings_6__pOAIIII = 0
+    DrawStringUtil__m_drawCenterStrings_6__pOAIIII__xGraphics_StringA_int_int_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 

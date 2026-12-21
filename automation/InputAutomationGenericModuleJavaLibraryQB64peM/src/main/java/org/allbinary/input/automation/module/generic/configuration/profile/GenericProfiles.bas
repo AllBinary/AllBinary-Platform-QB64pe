@@ -113,7 +113,7 @@ FUNCTION GenericProfiles__init_1&& (this AS _INTEGER64, p_fileName AS _INTEGER64
                 GenericProfiles__init_1 = 0
                 EXIT FUNCTION
             END IF
-            l_length = jm_read_1__hA((l_idFile), (l_bytes))
+            l_length = jm_read_1__hA__xbyteA((l_idFile), (l_bytes))
             IF (jexc <> 0) THEN
                 GenericProfiles__init_1 = 0
                 EXIT FUNCTION
@@ -188,7 +188,7 @@ FUNCTION GenericProfiles__new_1&& (p_fileName AS _INTEGER64)
     GenericProfiles__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GenericProfiles__m_initProfiles_1__pO&& (this AS _INTEGER64, p_node AS _INTEGER64)
+FUNCTION GenericProfiles__m_initProfiles_1__pO__xNode&& (this AS _INTEGER64, p_node AS _INTEGER64)
     DIM l_node AS _INTEGER64
     DIM l_nodeList AS _INTEGER64
     DIM l_index AS _INTEGER64
@@ -198,7 +198,7 @@ FUNCTION GenericProfiles__m_initProfiles_1__pO&& (this AS _INTEGER64, p_node AS 
     l_node = p_node
         l_nodeList = jm_getChildNodes_0((l_node))
         IF (jexc <> 0) THEN
-            GenericProfiles__m_initProfiles_1__pO = 0
+            GenericProfiles__m_initProfiles_1__pO__xNode = 0
             EXIT FUNCTION
         END IF
         
@@ -221,7 +221,7 @@ FUNCTION GenericProfiles__m_initProfiles_1__pO&& (this AS _INTEGER64, p_node AS 
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_put_2__hSO(GenericProfiles__uget_hashMap((this)), jm_getName_0((l_genericProfile)), (l_genericProfile))
+                jdis = jm_put_2__hSO__xString_GenericProfile(GenericProfiles__uget_hashMap((this)), jm_getName_0((l_genericProfile)), (l_genericProfile))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -232,10 +232,10 @@ FUNCTION GenericProfiles__m_initProfiles_1__pO&& (this AS _INTEGER64, p_node AS 
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            GenericProfiles__m_initProfiles_1__pO = 0
+            GenericProfiles__m_initProfiles_1__pO__xNode = 0
             EXIT FUNCTION
         END IF
-    GenericProfiles__m_initProfiles_1__pO = 0
+    GenericProfiles__m_initProfiles_1__pO__xNode = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GenericProfiles__m_getDefaultListModelHelper_0&& (this AS _INTEGER64)
@@ -274,7 +274,7 @@ END FUNCTION
 FUNCTION GenericProfiles__m_add_1__pS&& (this AS _INTEGER64, p_name AS _INTEGER64)
     DIM l_name AS _INTEGER64
     l_name = p_name
-        jdis = jm_put_2__hSO(GenericProfiles__uget_hashMap((this)), (l_name), GenericProfile__new_1((l_name)))
+        jdis = jm_put_2__hSO__xString_GenericProfile(GenericProfiles__uget_hashMap((this)), (l_name), GenericProfile__new_1((l_name)))
         IF (jexc <> 0) THEN
             GenericProfiles__m_add_1__pS = 0
             EXIT FUNCTION
@@ -323,7 +323,7 @@ FUNCTION GenericProfiles__m_remove_1__pS&& (this AS _INTEGER64, p_name AS _INTEG
     GenericProfiles__m_remove_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GenericProfiles__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION GenericProfiles__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_node AS _INTEGER64
     DIM l_set AS _INTEGER64
@@ -335,17 +335,17 @@ FUNCTION GenericProfiles__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS
     l_document = p_document
         l_node = jm_createElement_1__hS((l_document), GenericProfilesData__sget_NAME)
         IF (jexc <> 0) THEN
-            GenericProfiles__m_toXmlNode_1__pO = 0
+            GenericProfiles__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_set = jm_keySet_0(GenericProfiles__uget_hashMap((this)))
         IF (jexc <> 0) THEN
-            GenericProfiles__m_toXmlNode_1__pO = 0
+            GenericProfiles__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_nameArray = jm_toArray_0((l_set))
         IF (jexc <> 0) THEN
-            GenericProfiles__m_toXmlNode_1__pO = 0
+            GenericProfiles__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_nameArray))
@@ -360,22 +360,22 @@ FUNCTION GenericProfiles__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
-            l_genericProfile = jm_get_1__hO(GenericProfiles__uget_hashMap((this)), jr_aget((l_nameArray), (l_index)))
+            l_genericProfile = jm_get_1__hO__xString(GenericProfiles__uget_hashMap((this)), jr_aget((l_nameArray), (l_index)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO((l_genericProfile), (l_document)))
+            jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO__xDocument((l_genericProfile), (l_document)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            GenericProfiles__m_toXmlNode_1__pO = 0
+            GenericProfiles__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        GenericProfiles__m_toXmlNode_1__pO = l_node
+        GenericProfiles__m_toXmlNode_1__pO__xDocument = l_node
         EXIT FUNCTION
-    GenericProfiles__m_toXmlNode_1__pO = 0
+    GenericProfiles__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GenericProfiles__m_toXmlDoc_0&& (this AS _INTEGER64)
@@ -386,12 +386,12 @@ FUNCTION GenericProfiles__m_toXmlDoc_0&& (this AS _INTEGER64)
             GenericProfiles__m_toXmlDoc_0 = 0
             EXIT FUNCTION
         END IF
-        l_node = jm_toXmlNode_1__hO((this), (l_document))
+        l_node = jm_toXmlNode_1__hO__xDocument((this), (l_document))
         IF (jexc <> 0) THEN
             GenericProfiles__m_toXmlDoc_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hO((l_document), (l_node))
+        jdis = jm_appendChild_1__hO__xNode((l_document), (l_node))
         IF (jexc <> 0) THEN
             GenericProfiles__m_toXmlDoc_0 = 0
             EXIT FUNCTION

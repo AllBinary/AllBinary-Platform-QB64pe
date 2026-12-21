@@ -58,7 +58,7 @@ FUNCTION UserEmailEventHandler__new_0&&
     UserEmailEventHandler__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION UserEmailEventHandler__m_receiveEmailInfo_2__pOO&& (this AS _INTEGER64, p_userEmailEventNameData AS _INTEGER64, p_emailInfo AS _INTEGER64)
+FUNCTION UserEmailEventHandler__m_receiveEmailInfo_2__pOO__xUserEmailEventNameData_EmailInfo&& (this AS _INTEGER64, p_userEmailEventNameData AS _INTEGER64, p_emailInfo AS _INTEGER64)
     DIM l_userEmailEventNameData AS _INTEGER64
     DIM l_emailInfo AS _INTEGER64
     l_userEmailEventNameData = p_userEmailEventNameData
@@ -67,13 +67,13 @@ FUNCTION UserEmailEventHandler__m_receiveEmailInfo_2__pOO&& (this AS _INTEGER64,
         jdis = UserEmailEventHandler__uset_emailInfo((this), (l_emailInfo))
         jdis = jm_fireEmailEvent_0((this))
         IF (jexc <> 0) THEN
-            UserEmailEventHandler__m_receiveEmailInfo_2__pOO = 0
+            UserEmailEventHandler__m_receiveEmailInfo_2__pOO__xUserEmailEventNameData_EmailInfo = 0
             EXIT FUNCTION
         END IF
-    UserEmailEventHandler__m_receiveEmailInfo_2__pOO = 0
+    UserEmailEventHandler__m_receiveEmailInfo_2__pOO__xUserEmailEventNameData_EmailInfo = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION UserEmailEventHandler__m_addListener_1__pO&& (this AS _INTEGER64, p_vector AS _INTEGER64)
+FUNCTION UserEmailEventHandler__m_addListener_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_vector AS _INTEGER64)
     DIM l_vector AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
@@ -82,7 +82,7 @@ FUNCTION UserEmailEventHandler__m_addListener_1__pO&& (this AS _INTEGER64, p_vec
     l_vector = p_vector
         l_size = jm_size_0((l_vector))
         IF (jexc <> 0) THEN
-            UserEmailEventHandler__m_addListener_1__pO = 0
+            UserEmailEventHandler__m_addListener_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         
@@ -100,38 +100,38 @@ FUNCTION UserEmailEventHandler__m_addListener_1__pO&& (this AS _INTEGER64, p_vec
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_addListener_1__hO((this), (l_userEmailEventListenerInterface))
+            jdis = jm_addListener_1__hO__xUserEmailEventListenerInterface((this), (l_userEmailEventListenerInterface))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            UserEmailEventHandler__m_addListener_1__pO = 0
+            UserEmailEventHandler__m_addListener_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
-    UserEmailEventHandler__m_addListener_1__pO = 0
+    UserEmailEventHandler__m_addListener_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION UserEmailEventHandler__m_addListener_1__pO&& (this AS _INTEGER64, p_emailEventListenerInterface AS _INTEGER64)
+FUNCTION UserEmailEventHandler__m_addListener_1__pO__xUserEmailEventListenerInterface&& (this AS _INTEGER64, p_emailEventListenerInterface AS _INTEGER64)
     DIM l_emailEventListenerInterface AS _INTEGER64
     l_emailEventListenerInterface = p_emailEventListenerInterface
-        jdis = jm_add_1__hO(UserEmailEventHandler__uget_emailVector((this)), (l_emailEventListenerInterface))
+        jdis = jm_add_1__hO__xUserEmailEventListenerInterface(UserEmailEventHandler__uget_emailVector((this)), (l_emailEventListenerInterface))
         IF (jexc <> 0) THEN
-            UserEmailEventHandler__m_addListener_1__pO = 0
+            UserEmailEventHandler__m_addListener_1__pO__xUserEmailEventListenerInterface = 0
             EXIT FUNCTION
         END IF
-    UserEmailEventHandler__m_addListener_1__pO = 0
+    UserEmailEventHandler__m_addListener_1__pO__xUserEmailEventListenerInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION UserEmailEventHandler__m_removeListener_1__pO&& (this AS _INTEGER64, p_emailEventListenerInterface AS _INTEGER64)
+FUNCTION UserEmailEventHandler__m_removeListener_1__pO__xUserEmailEventListenerInterface&& (this AS _INTEGER64, p_emailEventListenerInterface AS _INTEGER64)
     DIM l_emailEventListenerInterface AS _INTEGER64
     l_emailEventListenerInterface = p_emailEventListenerInterface
-        jdis = jm_remove_1__hO(UserEmailEventHandler__uget_emailVector((this)), (l_emailEventListenerInterface))
+        jdis = jm_remove_1__hO__xUserEmailEventListenerInterface(UserEmailEventHandler__uget_emailVector((this)), (l_emailEventListenerInterface))
         IF (jexc <> 0) THEN
-            UserEmailEventHandler__m_removeListener_1__pO = 0
+            UserEmailEventHandler__m_removeListener_1__pO__xUserEmailEventListenerInterface = 0
             EXIT FUNCTION
         END IF
-    UserEmailEventHandler__m_removeListener_1__pO = 0
+    UserEmailEventHandler__m_removeListener_1__pO__xUserEmailEventListenerInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UserEmailEventHandler__m_fireEmailEvent_0&& (this AS _INTEGER64)
@@ -165,7 +165,7 @@ FUNCTION UserEmailEventHandler__m_fireEmailEvent_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_onEmailSendRequest_1__hO((l_emailEventListenerInterface), (l_emailEvent))
+            jdis = jm_onEmailSendRequest_1__hO__xEmailEvent((l_emailEventListenerInterface), (l_emailEvent))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

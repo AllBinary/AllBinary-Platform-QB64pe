@@ -50,7 +50,7 @@ FUNCTION VectorAnimationInterfaceFactory__init_3&& (this AS _INTEGER64, p_curren
     END IF
     jdis = VectorAnimationInterfaceFactory__initFields((this))
         jdis = VectorAnimationInterfaceFactory__uset_currentPoints((this), (l_currentPoints))
-        jdis = jm_setBasicColorP_1__hO((this), (l_basicColor))
+        jdis = jm_setBasicColorP_1__hO__xBasicColor((this), (l_basicColor))
         IF (jexc <> 0) THEN
             VectorAnimationInterfaceFactory__init_3 = 0
             EXIT FUNCTION
@@ -79,11 +79,11 @@ FUNCTION VectorAnimationInterfaceFactory__m_getInstance_1__pI&& (this AS _INTEGE
     VectorAnimationInterfaceFactory__m_getInstance_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION VectorAnimationInterfaceFactory__m_setBasicColorP_1__pO&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
+FUNCTION VectorAnimationInterfaceFactory__m_setBasicColorP_1__pO__xBasicColor&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
     DIM l_basicColor AS _INTEGER64
     l_basicColor = p_basicColor
         jdis = VectorAnimationInterfaceFactory__uset_basicColor((this), (l_basicColor))
-    VectorAnimationInterfaceFactory__m_setBasicColorP_1__pO = 0
+    VectorAnimationInterfaceFactory__m_setBasicColorP_1__pO__xBasicColor = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION VectorAnimationInterfaceFactory__m_getBasicColorP_0&& (this AS _INTEGER64)
@@ -92,10 +92,10 @@ FUNCTION VectorAnimationInterfaceFactory__m_getBasicColorP_0&& (this AS _INTEGER
     VectorAnimationInterfaceFactory__m_getBasicColorP_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION VectorAnimationInterfaceFactory__m_setInitialScale_1__pO&& (this AS _INTEGER64, p_scaleProperties AS _INTEGER64)
+FUNCTION VectorAnimationInterfaceFactory__m_setInitialScale_1__pO__xScaleProperties&& (this AS _INTEGER64, p_scaleProperties AS _INTEGER64)
     DIM l_scaleProperties AS _INTEGER64
     l_scaleProperties = p_scaleProperties
-    VectorAnimationInterfaceFactory__m_setInitialScale_1__pO = 0
+    VectorAnimationInterfaceFactory__m_setInitialScale_1__pO__xScaleProperties = 0
     EXIT FUNCTION
 END FUNCTION
 

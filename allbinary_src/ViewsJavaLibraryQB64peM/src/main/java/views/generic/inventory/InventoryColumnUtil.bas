@@ -82,7 +82,7 @@ FUNCTION InventoryColumnUtil__s_getInstance_0&&
     InventoryColumnUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InventoryColumnUtil__m_getColumnWhereLike_3__pOSS&& (this AS _INTEGER64, p_inventoryEntity AS _INTEGER64, p_category AS _INTEGER64, p_column AS _INTEGER64)
+FUNCTION InventoryColumnUtil__m_getColumnWhereLike_3__pOSS__xInventoryEntity_String_String&& (this AS _INTEGER64, p_inventoryEntity AS _INTEGER64, p_category AS _INTEGER64, p_column AS _INTEGER64)
     DIM l_inventoryEntity AS _INTEGER64
     DIM l_category AS _INTEGER64
     DIM l_column AS _INTEGER64
@@ -98,22 +98,22 @@ FUNCTION InventoryColumnUtil__m_getColumnWhereLike_3__pOSS&& (this AS _INTEGER64
     l_column = p_column
         jdis = jm_putF_3__hSOS(InventoryColumnUtil__uget_logUtil((this)), jr_concat(jr_str("Start Category: "), (l_category)), (this), jr_str("getKeywords"))
         IF (jexc <> 0) THEN
-            InventoryColumnUtil__m_getColumnWhereLike_3__pOSS = 0
+            InventoryColumnUtil__m_getColumnWhereLike_3__pOSS__xInventoryEntity_String_String = 0
             EXIT FUNCTION
         END IF
         l_keywords = BasicArrayListD__new_0
         IF (jexc <> 0) THEN
-            InventoryColumnUtil__m_getColumnWhereLike_3__pOSS = 0
+            InventoryColumnUtil__m_getColumnWhereLike_3__pOSS__xInventoryEntity_String_String = 0
             EXIT FUNCTION
         END IF
         l_vectorOfHashMaps = jm_getAllRows_0((l_inventoryEntity))
         IF (jexc <> 0) THEN
-            InventoryColumnUtil__m_getColumnWhereLike_3__pOSS = 0
+            InventoryColumnUtil__m_getColumnWhereLike_3__pOSS__xInventoryEntity_String_String = 0
             EXIT FUNCTION
         END IF
         l_size = jm_size_0((l_vectorOfHashMaps))
         IF (jexc <> 0) THEN
-            InventoryColumnUtil__m_getColumnWhereLike_3__pOSS = 0
+            InventoryColumnUtil__m_getColumnWhereLike_3__pOSS__xInventoryEntity_String_String = 0
             EXIT FUNCTION
         END IF
         
@@ -143,12 +143,12 @@ FUNCTION InventoryColumnUtil__m_getColumnWhereLike_3__pOSS&& (this AS _INTEGER64
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            InventoryColumnUtil__m_getColumnWhereLike_3__pOSS = 0
+            InventoryColumnUtil__m_getColumnWhereLike_3__pOSS__xInventoryEntity_String_String = 0
             EXIT FUNCTION
         END IF
-        InventoryColumnUtil__m_getColumnWhereLike_3__pOSS = l_keywords
+        InventoryColumnUtil__m_getColumnWhereLike_3__pOSS__xInventoryEntity_String_String = l_keywords
         EXIT FUNCTION
-    InventoryColumnUtil__m_getColumnWhereLike_3__pOSS = 0
+    InventoryColumnUtil__m_getColumnWhereLike_3__pOSS__xInventoryEntity_String_String = 0
     EXIT FUNCTION
 END FUNCTION
 

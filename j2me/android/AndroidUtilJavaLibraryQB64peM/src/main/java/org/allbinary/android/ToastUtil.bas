@@ -63,7 +63,7 @@ FUNCTION ToastUtil__s_getInstance_0&&
     ToastUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ToastUtil__m_makeToast_4__pOOSI&& (this AS _INTEGER64, p_view AS _INTEGER64, p_context AS _INTEGER64, p_message AS _INTEGER64, p_time AS _INTEGER64)
+FUNCTION ToastUtil__m_makeToast_4__pOOSI__xView_Context_String_int&& (this AS _INTEGER64, p_view AS _INTEGER64, p_context AS _INTEGER64, p_message AS _INTEGER64, p_time AS _INTEGER64)
     DIM l_view AS _INTEGER64
     DIM l_context AS _INTEGER64
     DIM l_message AS _INTEGER64
@@ -72,12 +72,12 @@ FUNCTION ToastUtil__m_makeToast_4__pOOSI&& (this AS _INTEGER64, p_view AS _INTEG
     l_context = p_context
     l_message = p_message
     l_time = p_time
-        jdis = jm_post_1__hO((l_view), MakeToast__new_3((l_context), (l_message), (l_time)))
+        jdis = jm_post_1__hO__xMakeToast((l_view), MakeToast__new_3((l_context), (l_message), (l_time)))
         IF (jexc <> 0) THEN
-            ToastUtil__m_makeToast_4__pOOSI = 0
+            ToastUtil__m_makeToast_4__pOOSI__xView_Context_String_int = 0
             EXIT FUNCTION
         END IF
-    ToastUtil__m_makeToast_4__pOOSI = 0
+    ToastUtil__m_makeToast_4__pOOSI__xView_Context_String_int = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass MakeToast extends Object implements Runnable

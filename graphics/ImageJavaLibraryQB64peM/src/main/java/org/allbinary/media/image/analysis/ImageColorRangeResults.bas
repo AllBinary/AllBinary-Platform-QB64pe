@@ -38,7 +38,7 @@ FUNCTION ImageColorRangeResults__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = ImageColorRangeResults__initFields((this))
-        jdis = jm_setColorRangeInterface_1__hO((this), ColorRange__new_0)
+        jdis = jm_setColorRangeInterface_1__hO__xColorRangeInterface((this), ColorRange__new_0)
         IF (jexc <> 0) THEN
             ImageColorRangeResults__init_0 = 0
             EXIT FUNCTION
@@ -64,11 +64,11 @@ FUNCTION ImageColorRangeResults__m_getColorRangeInterface_0&& (this AS _INTEGER6
     ImageColorRangeResults__m_getColorRangeInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageColorRangeResults__m_setColorRangeInterface_1__pO&& (this AS _INTEGER64, p_colorRangeInterface AS _INTEGER64)
+FUNCTION ImageColorRangeResults__m_setColorRangeInterface_1__pO__xColorRangeInterface&& (this AS _INTEGER64, p_colorRangeInterface AS _INTEGER64)
     DIM l_colorRangeInterface AS _INTEGER64
     l_colorRangeInterface = p_colorRangeInterface
         jdis = ImageColorRangeResults__uset_colorRangeInterface((this), (l_colorRangeInterface))
-    ImageColorRangeResults__m_setColorRangeInterface_1__pO = 0
+    ImageColorRangeResults__m_setColorRangeInterface_1__pO__xColorRangeInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageColorRangeResults__m_getMatchingPixelsChecked_0&& (this AS _INTEGER64)

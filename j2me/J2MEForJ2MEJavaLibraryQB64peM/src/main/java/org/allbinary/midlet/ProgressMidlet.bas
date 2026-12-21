@@ -91,7 +91,7 @@ FUNCTION ProgressMidlet__m_exitProgress_1__pZ&& (this AS _INTEGER64, p_isProgres
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_runTask_1__hO((l_primaryThreadPool), (l_runnable))
+            jdis = jm_runTask_1__hO__xRunnable((l_primaryThreadPool), (l_runnable))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

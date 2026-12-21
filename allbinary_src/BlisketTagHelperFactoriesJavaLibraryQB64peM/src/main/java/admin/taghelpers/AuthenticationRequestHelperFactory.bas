@@ -58,14 +58,14 @@ FUNCTION AuthenticationRequestHelperFactory__new_0&&
     AuthenticationRequestHelperFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AuthenticationRequestHelperFactory__m_getInstance_2__pOO&& (this AS _INTEGER64, p_hashMap AS _INTEGER64, p_pageContext AS _INTEGER64)
+FUNCTION AuthenticationRequestHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext&& (this AS _INTEGER64, p_hashMap AS _INTEGER64, p_pageContext AS _INTEGER64)
     DIM l_hashMap AS _INTEGER64
     DIM l_pageContext AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_hashMap = p_hashMap
     l_pageContext = p_pageContext
         DO
-            AuthenticationRequestHelperFactory__m_getInstance_2__pOO = AuthenticationRequestHelper__new_2((l_hashMap), (l_pageContext))
+            AuthenticationRequestHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = AuthenticationRequestHelper__new_2((l_hashMap), (l_pageContext))
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -75,28 +75,28 @@ FUNCTION AuthenticationRequestHelperFactory__m_getInstance_2__pOO&& (this AS _IN
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(AuthenticationRequestHelperFactory__uget_logUtil((this)), jgetf_EXCEPTION(AuthenticationRequestHelperFactory__uget_commonStrings((this))), (this), jgetf_GET_INSTANCE(AuthenticationRequestHelperFactory__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
-                    AuthenticationRequestHelperFactory__m_getInstance_2__pOO = 0
+                    AuthenticationRequestHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            AuthenticationRequestHelperFactory__m_getInstance_2__pOO = 0
+            AuthenticationRequestHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = 0
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            AuthenticationRequestHelperFactory__m_getInstance_2__pOO = 0
+            AuthenticationRequestHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = 0
             EXIT FUNCTION
         END IF
-    AuthenticationRequestHelperFactory__m_getInstance_2__pOO = 0
+    AuthenticationRequestHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AuthenticationRequestHelperFactory__m_getInstance_2__pOO&& (this AS _INTEGER64, p_hashMap AS _INTEGER64, p_httpServletRequest AS _INTEGER64)
+FUNCTION AuthenticationRequestHelperFactory__m_getInstance_2__pOO__xHashMap_HttpServletRequest&& (this AS _INTEGER64, p_hashMap AS _INTEGER64, p_httpServletRequest AS _INTEGER64)
     DIM l_hashMap AS _INTEGER64
     DIM l_httpServletRequest AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_hashMap = p_hashMap
     l_httpServletRequest = p_httpServletRequest
         DO
-            AuthenticationRequestHelperFactory__m_getInstance_2__pOO = AuthenticationRequestHelper__new_2((l_hashMap), (l_httpServletRequest))
+            AuthenticationRequestHelperFactory__m_getInstance_2__pOO__xHashMap_HttpServletRequest = AuthenticationRequestHelper__new_2((l_hashMap), (l_httpServletRequest))
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -106,18 +106,18 @@ FUNCTION AuthenticationRequestHelperFactory__m_getInstance_2__pOO&& (this AS _IN
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(AuthenticationRequestHelperFactory__uget_logUtil((this)), jgetf_EXCEPTION(AuthenticationRequestHelperFactory__uget_commonStrings((this))), (this), jgetf_GET_INSTANCE(AuthenticationRequestHelperFactory__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
-                    AuthenticationRequestHelperFactory__m_getInstance_2__pOO = 0
+                    AuthenticationRequestHelperFactory__m_getInstance_2__pOO__xHashMap_HttpServletRequest = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            AuthenticationRequestHelperFactory__m_getInstance_2__pOO = 0
+            AuthenticationRequestHelperFactory__m_getInstance_2__pOO__xHashMap_HttpServletRequest = 0
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            AuthenticationRequestHelperFactory__m_getInstance_2__pOO = 0
+            AuthenticationRequestHelperFactory__m_getInstance_2__pOO__xHashMap_HttpServletRequest = 0
             EXIT FUNCTION
         END IF
-    AuthenticationRequestHelperFactory__m_getInstance_2__pOO = 0
+    AuthenticationRequestHelperFactory__m_getInstance_2__pOO__xHashMap_HttpServletRequest = 0
     EXIT FUNCTION
 END FUNCTION
 

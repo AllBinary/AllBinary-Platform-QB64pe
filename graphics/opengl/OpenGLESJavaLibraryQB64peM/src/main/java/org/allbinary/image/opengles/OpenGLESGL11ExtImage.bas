@@ -74,7 +74,7 @@ FUNCTION OpenGLESGL11ExtImage__new_3&& (p_image AS _INTEGER64, p_bitmapFactory A
     OpenGLESGL11ExtImage__new_3 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLESGL11ExtImage__m_onDisplayChangeEvent_1__pO&& (this AS _INTEGER64, p_displayChangeEvent AS _INTEGER64)
+FUNCTION OpenGLESGL11ExtImage__m_onDisplayChangeEvent_1__pO__xDisplayChangeEvent&& (this AS _INTEGER64, p_displayChangeEvent AS _INTEGER64)
     DIM l_displayChangeEvent AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_displayChangeEvent = p_displayChangeEvent
@@ -94,53 +94,53 @@ FUNCTION OpenGLESGL11ExtImage__m_onDisplayChangeEvent_1__pO&& (this AS _INTEGER6
             jexc = 0
             jdis = jm_put_4__hSOSU(OpenGLESGL11ExtImage__uget_logUtil((this)), jgetf_EXCEPTION(OpenGLESGL11ExtImage__uget_commonStrings((this))), (this), jr_str("onResize"), (l_e))
             IF (jexc <> 0) THEN
-                OpenGLESGL11ExtImage__m_onDisplayChangeEvent_1__pO = 0
+                OpenGLESGL11ExtImage__m_onDisplayChangeEvent_1__pO__xDisplayChangeEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            OpenGLESGL11ExtImage__m_onDisplayChangeEvent_1__pO = 0
+            OpenGLESGL11ExtImage__m_onDisplayChangeEvent_1__pO__xDisplayChangeEvent = 0
             EXIT FUNCTION
         END IF
-    OpenGLESGL11ExtImage__m_onDisplayChangeEvent_1__pO = 0
+    OpenGLESGL11ExtImage__m_onDisplayChangeEvent_1__pO__xDisplayChangeEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLESGL11ExtImage__m_set_1__pO&& (this AS _INTEGER64, p_gl AS _INTEGER64)
+FUNCTION OpenGLESGL11ExtImage__m_set_1__pO__xGL&& (this AS _INTEGER64, p_gl AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     DIM l_gl11 AS _INTEGER64
     l_gl = p_gl
         jdis = jm_onDisplayChangeEvent_1__hU((this), jgetf_displayChangeEvent(DisplayInfoSingleton__s_getInstance_0))
         IF (jexc <> 0) THEN
-            OpenGLESGL11ExtImage__m_set_1__pO = 0
+            OpenGLESGL11ExtImage__m_set_1__pO__xGL = 0
             EXIT FUNCTION
         END IF
         l_gl11 = l_gl
-        IF (OpenGLESImage__m_initTexture_1__hO((this), (l_gl11)) <> 0) THEN
+        IF (OpenGLESImage__m_initTexture_1__hO__xGL11((this), (l_gl11)) <> 0) THEN
             jdis = jm_load_6__hOIIOIZ(OpenGLESGL11ExtImage__uget_textureFactory((this)), (l_gl11), GL10__sget_GL_TEXTURE_2D, 0, (this), 0, 1)
             IF (jexc <> 0) THEN
-                OpenGLESGL11ExtImage__m_set_1__pO = 0
+                OpenGLESGL11ExtImage__m_set_1__pO__xGL = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_glTexParameteriv_4__hIIAI((l_gl11), GL10__sget_GL_TEXTURE_2D, GL11Ext__sget_GL_TEXTURE_CROP_RECT_OES, OpenGLESGL11ExtImage__uget_rectangle((this)), 0)
             IF (jexc <> 0) THEN
-                OpenGLESGL11ExtImage__m_set_1__pO = 0
+                OpenGLESGL11ExtImage__m_set_1__pO__xGL = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_glDisable_1__hI((l_gl11), GL10__sget_GL_TEXTURE_2D)
             IF (jexc <> 0) THEN
-                OpenGLESGL11ExtImage__m_set_1__pO = 0
+                OpenGLESGL11ExtImage__m_set_1__pO__xGL = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_logError_2__hOO(OpenGLLogUtil__s_getInstance_0, (l_gl11), (this))
             IF (jexc <> 0) THEN
-                OpenGLESGL11ExtImage__m_set_1__pO = 0
+                OpenGLESGL11ExtImage__m_set_1__pO__xGL = 0
                 EXIT FUNCTION
             END IF
         END IF
-    OpenGLESGL11ExtImage__m_set_1__pO = 0
+    OpenGLESGL11ExtImage__m_set_1__pO__xGL = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLESGL11ExtImage__m_draw_4__pOIII&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64, p_z AS _INTEGER64)
+FUNCTION OpenGLESGL11ExtImage__m_draw_4__pOIII__xGL10_int_int_int&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64, p_z AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
@@ -152,26 +152,26 @@ FUNCTION OpenGLESGL11ExtImage__m_draw_4__pOIII&& (this AS _INTEGER64, p_gl AS _I
     l_z = p_z
         jdis = jm_glEnable_1__hI((l_gl), GL10__sget_GL_TEXTURE_2D)
         IF (jexc <> 0) THEN
-            OpenGLESGL11ExtImage__m_draw_4__pOIII = 0
+            OpenGLESGL11ExtImage__m_draw_4__pOIII__xGL10_int_int_int = 0
             EXIT FUNCTION
         END IF
         jdis = jm_glBindTexture_2__hII((l_gl), GL10__sget_GL_TEXTURE_2D, jgetf_textureID(OpenGLESGL11ExtImage__uget_openGLESImageProperties((this))))
         IF (jexc <> 0) THEN
-            OpenGLESGL11ExtImage__m_draw_4__pOIII = 0
+            OpenGLESGL11ExtImage__m_draw_4__pOIII__xGL10_int_int_int = 0
             EXIT FUNCTION
         END IF
         l_gl11Ext = l_gl
         jdis = jm_glDrawTexfOES_5__hDDDDD((l_gl11Ext), jd2f(jl2d((l_x))), jd2f(jl2d((ji((OpenGLESGL11ExtImage__uget_a((this)) - l_y))))), jd2f(jl2d((l_z))), jd2f(jl2d(jm_getWidth_0((this)))), jd2f(jl2d(jm_getHeight_0((this)))))
         IF (jexc <> 0) THEN
-            OpenGLESGL11ExtImage__m_draw_4__pOIII = 0
+            OpenGLESGL11ExtImage__m_draw_4__pOIII__xGL10_int_int_int = 0
             EXIT FUNCTION
         END IF
         jdis = jm_glDisable_1__hI((l_gl), GL10__sget_GL_TEXTURE_2D)
         IF (jexc <> 0) THEN
-            OpenGLESGL11ExtImage__m_draw_4__pOIII = 0
+            OpenGLESGL11ExtImage__m_draw_4__pOIII__xGL10_int_int_int = 0
             EXIT FUNCTION
         END IF
-    OpenGLESGL11ExtImage__m_draw_4__pOIII = 0
+    OpenGLESGL11ExtImage__m_draw_4__pOIII__xGL10_int_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 

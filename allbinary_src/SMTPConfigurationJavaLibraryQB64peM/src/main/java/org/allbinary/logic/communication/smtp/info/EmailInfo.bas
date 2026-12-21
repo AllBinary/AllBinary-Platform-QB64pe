@@ -124,7 +124,7 @@ FUNCTION EmailInfo__new_3&& (p_basicEmailInfo AS _INTEGER64, p_htmlAttachment AS
     EmailInfo__new_3 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION EmailInfo__m_init_3__pOSS&& (this AS _INTEGER64, p_basicEmailInfo AS _INTEGER64, p_htmlAttachment AS _INTEGER64, p_contentBase AS _INTEGER64)
+FUNCTION EmailInfo__m_init_3__pOSS__xBasicEmailInfo_String_String&& (this AS _INTEGER64, p_basicEmailInfo AS _INTEGER64, p_htmlAttachment AS _INTEGER64, p_contentBase AS _INTEGER64)
     DIM l_basicEmailInfo AS _INTEGER64
     DIM l_htmlAttachment AS _INTEGER64
     DIM l_contentBase AS _INTEGER64
@@ -134,7 +134,7 @@ FUNCTION EmailInfo__m_init_3__pOSS&& (this AS _INTEGER64, p_basicEmailInfo AS _I
         jdis = EmailInfo__uset_basicEmailInfo((this), (l_basicEmailInfo))
         jdis = EmailInfo__uset_htmlAttachment((this), (l_htmlAttachment))
         jdis = EmailInfo__uset_contentBase((this), (l_contentBase))
-    EmailInfo__m_init_3__pOSS = 0
+    EmailInfo__m_init_3__pOSS__xBasicEmailInfo_String_String = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION EmailInfo__m_getBasicEmailInfo_0&& (this AS _INTEGER64)

@@ -68,10 +68,10 @@ FUNCTION BaseGameInputMotionEventProcessor__new_0&&
     BaseGameInputMotionEventProcessor__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BaseGameInputMotionEventProcessor__m_process_1__pO&& (this AS _INTEGER64, p_motionEvent AS _INTEGER64)
+FUNCTION BaseGameInputMotionEventProcessor__m_process_1__pO__xMotionEvent&& (this AS _INTEGER64, p_motionEvent AS _INTEGER64)
     DIM l_motionEvent AS _INTEGER64
     l_motionEvent = p_motionEvent
-    BaseGameInputMotionEventProcessor__m_process_1__pO = 0
+    BaseGameInputMotionEventProcessor__m_process_1__pO__xMotionEvent = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BaseGameInputMotionEventProcessor__m_addListener_0&& (this AS _INTEGER64)

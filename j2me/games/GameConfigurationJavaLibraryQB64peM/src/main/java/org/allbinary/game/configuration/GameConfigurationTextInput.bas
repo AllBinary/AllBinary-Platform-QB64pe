@@ -132,7 +132,7 @@ FUNCTION GameConfigurationTextInput__s_update_1__pO&& (p_textField AS _INTEGER64
             GameConfigurationTextInput__s_update_1__pO = 0
             EXIT FUNCTION
         END IF
-        l_gameConfigurationTextInput = jm_get_1__hO(GameConfigurationTextInput__sget_hashtable, (l_anyType))
+        l_gameConfigurationTextInput = jm_get_1__hO__xAny(GameConfigurationTextInput__sget_hashtable, (l_anyType))
         IF (jexc <> 0) THEN
             GameConfigurationTextInput__s_update_1__pO = 0
             EXIT FUNCTION

@@ -51,22 +51,22 @@ FUNCTION LayerManagerEventListener__new_0&&
     LayerManagerEventListener__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LayerManagerEventListener__m_onEvent_1__pO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
+FUNCTION LayerManagerEventListener__m_onEvent_1__pO__xAllBinaryEventObject&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     l_eventObject = p_eventObject
-    LayerManagerEventListener__m_onEvent_1__pO = 0
+    LayerManagerEventListener__m_onEvent_1__pO__xAllBinaryEventObject = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LayerManagerEventListener__m_onCreateLayerManagerEvent_1__pO&& (this AS _INTEGER64, p_layerManagerEvent AS _INTEGER64)
+FUNCTION LayerManagerEventListener__m_onCreateLayerManagerEvent_1__pO__xLayerManagerEvent&& (this AS _INTEGER64, p_layerManagerEvent AS _INTEGER64)
     DIM l_layerManagerEvent AS _INTEGER64
     l_layerManagerEvent = p_layerManagerEvent
-    LayerManagerEventListener__m_onCreateLayerManagerEvent_1__pO = 0
+    LayerManagerEventListener__m_onCreateLayerManagerEvent_1__pO__xLayerManagerEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LayerManagerEventListener__m_onDeleteLayerManagerEvent_1__pO&& (this AS _INTEGER64, p_layerManagerEvent AS _INTEGER64)
+FUNCTION LayerManagerEventListener__m_onDeleteLayerManagerEvent_1__pO__xLayerManagerEvent&& (this AS _INTEGER64, p_layerManagerEvent AS _INTEGER64)
     DIM l_layerManagerEvent AS _INTEGER64
     l_layerManagerEvent = p_layerManagerEvent
-    LayerManagerEventListener__m_onDeleteLayerManagerEvent_1__pO = 0
+    LayerManagerEventListener__m_onDeleteLayerManagerEvent_1__pO__xLayerManagerEvent = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -100,7 +100,7 @@ FUNCTION TrueTypeFontUtil__m_getCellSize_1__pI&& (this AS _INTEGER64, p_cellSize
     TrueTypeFontUtil__m_getCellSize_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TrueTypeFontUtil__m_getFontBitmap_4__pSIIO&& (this AS _INTEGER64, p_filename AS _INTEGER64, p_fontSize AS _INTEGER64, p_cellSize AS _INTEGER64, p_basicColor AS _INTEGER64)
+FUNCTION TrueTypeFontUtil__m_getFontBitmap_4__pSIIO__xString_int_int_BasicColor&& (this AS _INTEGER64, p_filename AS _INTEGER64, p_fontSize AS _INTEGER64, p_cellSize AS _INTEGER64, p_basicColor AS _INTEGER64)
     DIM l_filename AS _INTEGER64
     DIM l_fontSize AS _INTEGER64
     DIM l_cellSize AS _INTEGER64
@@ -111,17 +111,17 @@ FUNCTION TrueTypeFontUtil__m_getFontBitmap_4__pSIIO&& (this AS _INTEGER64, p_fil
     l_basicColor = p_basicColor
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            TrueTypeFontUtil__m_getFontBitmap_4__pSIIO = 0
+            TrueTypeFontUtil__m_getFontBitmap_4__pSIIO__xString_int_int_BasicColor = 0
             EXIT FUNCTION
         END IF
-    TrueTypeFontUtil__m_getFontBitmap_4__pSIIO = 0
+    TrueTypeFontUtil__m_getFontBitmap_4__pSIIO__xString_int_int_BasicColor = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TrueTypeFontUtil__m_saveFontAtlasAsFile_0&& (this AS _INTEGER64)
     TrueTypeFontUtil__m_saveFontAtlasAsFile_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_filename AS _INTEGER64, p_cellSize AS _INTEGER64, p_basicColor AS _INTEGER64)
+FUNCTION TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO__xGL10_String_int_BasicColor&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_filename AS _INTEGER64, p_cellSize AS _INTEGER64, p_basicColor AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     DIM l_filename AS _INTEGER64
     DIM l_cellSize AS _INTEGER64
@@ -132,10 +132,10 @@ FUNCTION TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO&& (this AS _INTEGER64, p_g
     l_basicColor = p_basicColor
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO = 0
+            TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO__xGL10_String_int_BasicColor = 0
             EXIT FUNCTION
         END IF
-    TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO = 0
+    TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO__xGL10_String_int_BasicColor = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TrueTypeFontUtil__m_getFontWidths_2__pSI&& (this AS _INTEGER64, p_filename AS _INTEGER64, p_fontSize AS _INTEGER64)

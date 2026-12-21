@@ -307,7 +307,7 @@ FUNCTION InsertCustomizerValidationView__m_isValid_0&& (this AS _INTEGER64)
                             EXIT DO
                         END IF
                     END IF
-                    jdis = jm_setObjectConfigInterface_1__hO(jm_getTransformInfoInterface_0((l_componentInterface)), (l_templateViewObjectConfig))
+                    jdis = jm_setObjectConfigInterface_1__hO__xInsertTemplateCustomizerTransformInfoObjectConfig(jm_getTransformInfoInterface_0((l_componentInterface)), (l_templateViewObjectConfig))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -315,7 +315,7 @@ FUNCTION InsertCustomizerValidationView__m_isValid_0&& (this AS _INTEGER64)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_update_1__hO(TransformInfoEntityBuilder__s_getInstance_0, (l_updatedTransformInfoHashMap))
+                    jdis = jm_update_1__hO__xHashMap(TransformInfoEntityBuilder__s_getInstance_0, (l_updatedTransformInfoHashMap))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -390,12 +390,12 @@ FUNCTION InsertCustomizerValidationView__m_toValidationInfoDoc_0&& (this AS _INT
     InsertCustomizerValidationView__m_toValidationInfoDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InsertCustomizerValidationView__m_toValidationInfoNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION InsertCustomizerValidationView__m_toValidationInfoNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-        InsertCustomizerValidationView__m_toValidationInfoNode_1__pO = 0
+        InsertCustomizerValidationView__m_toValidationInfoNode_1__pO__xDocument = 0
         EXIT FUNCTION
-    InsertCustomizerValidationView__m_toValidationInfoNode_1__pO = 0
+    InsertCustomizerValidationView__m_toValidationInfoNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InsertCustomizerValidationView__m_view_0&& (this AS _INTEGER64)

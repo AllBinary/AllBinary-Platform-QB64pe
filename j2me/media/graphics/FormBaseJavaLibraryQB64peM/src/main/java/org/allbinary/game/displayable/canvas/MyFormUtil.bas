@@ -87,7 +87,7 @@ FUNCTION MyFormUtil__s_getInstance_0&&
     MyFormUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MyFormUtil__m_updateMeasurement_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION MyFormUtil__m_updateMeasurement_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_font AS _INTEGER64
     DIM l_displayInfo AS _INTEGER64
@@ -99,53 +99,53 @@ FUNCTION MyFormUtil__m_updateMeasurement_1__pO&& (this AS _INTEGER64, p_graphics
     l_graphics = p_graphics
         l_font = jm_getFont_0((l_graphics))
         IF (jexc <> 0) THEN
-            MyFormUtil__m_updateMeasurement_1__pO = 0
+            MyFormUtil__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_displayInfo = DisplayInfoSingleton__s_getInstance_0
         IF (jexc <> 0) THEN
-            MyFormUtil__m_updateMeasurement_1__pO = 0
+            MyFormUtil__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_features = Features__s_getInstance_0
         IF (jexc <> 0) THEN
-            MyFormUtil__m_updateMeasurement_1__pO = 0
+            MyFormUtil__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_isOpenGL = jm_isDefault_1__hU((l_features), jgetf_OPENGL(OpenGLFeatureFactory__s_getInstance_0))
         IF (jexc <> 0) THEN
-            MyFormUtil__m_updateMeasurement_1__pO = 0
+            MyFormUtil__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_TOTAL_CHAR_WIDTH = _IIF(((jm_isJOGL_0(SWTJOGLProcessor__s_getInstance_0) <> 0) _ANDALSO (l_isOpenGL <> 0)), 2, 3)
         IF (jexc <> 0) THEN
-            MyFormUtil__m_updateMeasurement_1__pO = 0
+            MyFormUtil__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        l_width = MyFontProcessor__s_defaultStringWidth_2__hOI((l_font), (l_TOTAL_CHAR_WIDTH))
+        l_width = MyFontProcessor__s_defaultStringWidth_2__hOI__xFont_int((l_font), (l_TOTAL_CHAR_WIDTH))
         IF (jexc <> 0) THEN
-            MyFormUtil__m_updateMeasurement_1__pO = 0
+            MyFormUtil__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_pointFactory = PointFactory__s_getInstance_0
         IF (jexc <> 0) THEN
-            MyFormUtil__m_updateMeasurement_1__pO = 0
+            MyFormUtil__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         IF (jm_getLastHeight_0((l_displayInfo)) < 320) THEN
             jdis = MyFormUtil__uset_popupMenuRectangle((this), Rectangle__new_3(jm_createXY_2__hII((l_pointFactory), 0, 25), (l_width), ji(((ji((jm_getHeight_0((l_font)) * 4))) + 2))))
             IF (jexc <> 0) THEN
-                MyFormUtil__m_updateMeasurement_1__pO = 0
+                MyFormUtil__m_updateMeasurement_1__pO__xGraphics = 0
                 EXIT FUNCTION
             END IF
         ELSE
             jdis = MyFormUtil__uset_popupMenuRectangle((this), Rectangle__new_3(jm_createXY_2__hII((l_pointFactory), 0, ji((jm_getLastHalfHeight_0((l_displayInfo)) - 70))), (l_width), (ji((jm_getHeight_0((l_font)) * 5)))))
             IF (jexc <> 0) THEN
-                MyFormUtil__m_updateMeasurement_1__pO = 0
+                MyFormUtil__m_updateMeasurement_1__pO__xGraphics = 0
                 EXIT FUNCTION
             END IF
         END IF
-    MyFormUtil__m_updateMeasurement_1__pO = 0
+    MyFormUtil__m_updateMeasurement_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MyFormUtil__m_getPopupMenuRectangle_0&& (this AS _INTEGER64)

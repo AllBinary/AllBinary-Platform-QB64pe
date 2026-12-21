@@ -124,15 +124,15 @@ FUNCTION ThemesValidation__m_toValidationInfoDoc_0&& (this AS _INTEGER64)
     ThemesValidation__m_toValidationInfoDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ThemesValidation__m_toValidationInfoNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION ThemesValidation__m_toValidationInfoNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-        ThemesValidation__m_toValidationInfoNode_1__pO = 0
+        ThemesValidation__m_toValidationInfoNode_1__pO__xDocument = 0
         EXIT FUNCTION
-    ThemesValidation__m_toValidationInfoNode_1__pO = 0
+    ThemesValidation__m_toValidationInfoNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ThemesValidation__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION ThemesValidation__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_node AS _INTEGER64
     DIM l_size AS _INTEGER64
@@ -142,12 +142,12 @@ FUNCTION ThemesValidation__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document A
     l_document = p_document
         l_node = jm_createElement_1__hS((l_document), jgetf_NAME(ThemesData__s_getInstance_0))
         IF (jexc <> 0) THEN
-            ThemesValidation__m_toXmlNode_1__pO = 0
+            ThemesValidation__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_size = jm_size_0(ThemesValidation__uget_themeVector((this)))
         IF (jexc <> 0) THEN
-            ThemesValidation__m_toXmlNode_1__pO = 0
+            ThemesValidation__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         
@@ -165,18 +165,18 @@ FUNCTION ThemesValidation__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document A
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO((l_themeDomNodeInterface), (l_document)))
+            jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO__xDocument((l_themeDomNodeInterface), (l_document)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            ThemesValidation__m_toXmlNode_1__pO = 0
+            ThemesValidation__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        ThemesValidation__m_toXmlNode_1__pO = l_node
+        ThemesValidation__m_toXmlNode_1__pO__xDocument = l_node
         EXIT FUNCTION
-    ThemesValidation__m_toXmlNode_1__pO = 0
+    ThemesValidation__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -54,14 +54,14 @@ FUNCTION ABTextItem__m_keyPressed_1__pI&& (this AS _INTEGER64, p_keyCode AS _INT
     ABTextItem__m_keyPressed_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ABTextItem__m_paintUnselected_3__pOII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION ABTextItem__m_paintUnselected_3__pOII__xGraphics_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-    ABTextItem__m_paintUnselected_3__pOII = 0
+    ABTextItem__m_paintUnselected_3__pOII__xGraphics_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ABTextItem__m_getLabelStringComponent_0&& (this AS _INTEGER64)
@@ -88,19 +88,19 @@ FUNCTION ABTextItem__m_getLabel_0&& (this AS _INTEGER64)
     ABTextItem__m_getLabel_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ABTextItem__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION ABTextItem__m_paintXY_3__pOII__xGraphics_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-        jdis = CustomCustomItem__m_paintXY_3__hOII((this), (l_graphics), (l_x), (l_y))
+        jdis = CustomCustomItem__m_paintXY_3__hOII__xGraphics_int_int((this), (l_graphics), (l_x), (l_y))
         IF (jexc <> 0) THEN
-            ABTextItem__m_paintXY_3__pOII = 0
+            ABTextItem__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
-    ABTextItem__m_paintXY_3__pOII = 0
+    ABTextItem__m_paintXY_3__pOII__xGraphics_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -104,15 +104,15 @@ FUNCTION RaceTrackAdjacentDropLayerFactory__m_getRandomInstance_0&& (this AS _IN
     RaceTrackAdjacentDropLayerFactory__m_getRandomInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RaceTrackAdjacentDropLayerFactory__m_add_1__pO&& (this AS _INTEGER64, p_layerInterfaceFactoryInterface AS _INTEGER64)
+FUNCTION RaceTrackAdjacentDropLayerFactory__m_add_1__pO__xLayerInterfaceFactoryInterface&& (this AS _INTEGER64, p_layerInterfaceFactoryInterface AS _INTEGER64)
     DIM l_layerInterfaceFactoryInterface AS _INTEGER64
     l_layerInterfaceFactoryInterface = p_layerInterfaceFactoryInterface
-        jdis = jm_add_1__hO(RaceTrackAdjacentDropLayerFactory__uget_list((this)), (l_layerInterfaceFactoryInterface))
+        jdis = jm_add_1__hO__xLayerInterfaceFactoryInterface(RaceTrackAdjacentDropLayerFactory__uget_list((this)), (l_layerInterfaceFactoryInterface))
         IF (jexc <> 0) THEN
-            RaceTrackAdjacentDropLayerFactory__m_add_1__pO = 0
+            RaceTrackAdjacentDropLayerFactory__m_add_1__pO__xLayerInterfaceFactoryInterface = 0
             EXIT FUNCTION
         END IF
-    RaceTrackAdjacentDropLayerFactory__m_add_1__pO = 0
+    RaceTrackAdjacentDropLayerFactory__m_add_1__pO__xLayerInterfaceFactoryInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -58,7 +58,7 @@ FUNCTION HelperFactory__new_0&&
     HelperFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HelperFactory__s_getInstance_5__pOSSOO&& (p_abeClientInformation AS _INTEGER64, p_factoryName AS _INTEGER64, p_className AS _INTEGER64, p_hashMap AS _INTEGER64, p_httpServletRequest AS _INTEGER64)
+FUNCTION HelperFactory__s_getInstance_5__pOSSOO__xAbeClientInformationInterface_String_String_HashMap_HttpServletRequest&& (p_abeClientInformation AS _INTEGER64, p_factoryName AS _INTEGER64, p_className AS _INTEGER64, p_hashMap AS _INTEGER64, p_httpServletRequest AS _INTEGER64)
     DIM l_abeClientInformation AS _INTEGER64
     DIM l_factoryName AS _INTEGER64
     DIM l_className AS _INTEGER64
@@ -79,7 +79,7 @@ FUNCTION HelperFactory__s_getInstance_5__pOSSOO&& (p_abeClientInformation AS _IN
     l_httpServletRequest = p_httpServletRequest
         l_logUtil = LogUtil__s_getInstance_0
         IF (jexc <> 0) THEN
-            HelperFactory__s_getInstance_5__pOSSOO = 0
+            HelperFactory__s_getInstance_5__pOSSOO__xAbeClientInformationInterface_String_String_HashMap_HttpServletRequest = 0
             EXIT FUNCTION
         END IF
         DO
@@ -99,7 +99,7 @@ FUNCTION HelperFactory__s_getInstance_5__pOSSOO&& (p_abeClientInformation AS _IN
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jr_aset((l_classes), 1, jm_getClass_2__hOS((l_abeFactory), (l_abeClientInformation), jr_str("javax.servlet.http.HttpServletRequest")))
+            jdis = jr_aset((l_classes), 1, jm_getClass_2__hOS__xAbeClientInformationInterface_String((l_abeFactory), (l_abeClientInformation), jr_str("javax.servlet.http.HttpServletRequest")))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -111,11 +111,11 @@ FUNCTION HelperFactory__s_getInstance_5__pOSSOO&& (p_abeClientInformation AS _IN
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_anyType = jm_getInstance_4__hOSAA((l_abeFactory), (l_abeClientInformation), (l_className), (l_classes), (l_params))
+            l_anyType = jm_getInstance_4__hOSAA__xAbeClientInformationInterface_String_ClassA_AnyA((l_abeFactory), (l_abeClientInformation), (l_className), (l_classes), (l_params))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            HelperFactory__s_getInstance_5__pOSSOO = l_anyType
+            HelperFactory__s_getInstance_5__pOSSOO__xAbeClientInformationInterface_String_String_HashMap_HttpServletRequest = l_anyType
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -124,19 +124,19 @@ FUNCTION HelperFactory__s_getInstance_5__pOSSOO&& (p_abeClientInformation AS _IN
             jexc = 0
             l_error = jr_concat(jr_concat(jr_concat(jr_str("Failed To Get Instance Args: HashMap="), jm_toString_0((l_hashMap))), jr_str(" HttpServletRequest=")), jr_strOf((l_httpServletRequest)))
             IF (jexc <> 0) THEN
-                HelperFactory__s_getInstance_5__pOSSOO = 0
+                HelperFactory__s_getInstance_5__pOSSOO__xAbeClientInformationInterface_String_String_HashMap_HttpServletRequest = 0
                 EXIT FUNCTION
             END IF
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSSSU((l_logUtil), (l_error), jr_concat((l_factoryName), jr_str("->HelperFactory")), jr_str("getInstance(String, String, HashMap, PageContext)"), (l_e))
                 IF (jexc <> 0) THEN
-                    HelperFactory__s_getInstance_5__pOSSOO = 0
+                    HelperFactory__s_getInstance_5__pOSSOO__xAbeClientInformationInterface_String_String_HashMap_HttpServletRequest = 0
                     EXIT FUNCTION
                 END IF
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
-                HelperFactory__s_getInstance_5__pOSSOO = 0
+                HelperFactory__s_getInstance_5__pOSSOO__xAbeClientInformationInterface_String_String_HashMap_HttpServletRequest = 0
                 EXIT FUNCTION
             END IF
         ELSEIF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
@@ -146,21 +146,21 @@ FUNCTION HelperFactory__s_getInstance_5__pOSSOO&& (p_abeClientInformation AS _IN
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSSSU((l_logUtil), (l_error), jr_concat((l_factoryName), jr_str("->HelperFactory")), jr_str("getInstance(String, String, HashMap, PageContext)"), (l_e))
                 IF (jexc <> 0) THEN
-                    HelperFactory__s_getInstance_5__pOSSOO = 0
+                    HelperFactory__s_getInstance_5__pOSSOO__xAbeClientInformationInterface_String_String_HashMap_HttpServletRequest = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            HelperFactory__s_getInstance_5__pOSSOO = 0
+            HelperFactory__s_getInstance_5__pOSSOO__xAbeClientInformationInterface_String_String_HashMap_HttpServletRequest = 0
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            HelperFactory__s_getInstance_5__pOSSOO = 0
+            HelperFactory__s_getInstance_5__pOSSOO__xAbeClientInformationInterface_String_String_HashMap_HttpServletRequest = 0
             EXIT FUNCTION
         END IF
-    HelperFactory__s_getInstance_5__pOSSOO = 0
+    HelperFactory__s_getInstance_5__pOSSOO__xAbeClientInformationInterface_String_String_HashMap_HttpServletRequest = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HelperFactory__s_getInstance_5__pOSSOO&& (p_abeClientInformation AS _INTEGER64, p_factoryName AS _INTEGER64, p_className AS _INTEGER64, p_hashMap AS _INTEGER64, p_pageContext AS _INTEGER64)
+FUNCTION HelperFactory__s_getInstance_5__pOSSOO__xAbeClientInformationInterface_String_String_HashMap_PageContext&& (p_abeClientInformation AS _INTEGER64, p_factoryName AS _INTEGER64, p_className AS _INTEGER64, p_hashMap AS _INTEGER64, p_pageContext AS _INTEGER64)
     DIM l_abeClientInformation AS _INTEGER64
     DIM l_factoryName AS _INTEGER64
     DIM l_className AS _INTEGER64
@@ -182,7 +182,7 @@ FUNCTION HelperFactory__s_getInstance_5__pOSSOO&& (p_abeClientInformation AS _IN
     l_pageContext = p_pageContext
         l_logUtil = LogUtil__s_getInstance_0
         IF (jexc <> 0) THEN
-            HelperFactory__s_getInstance_5__pOSSOO = 0
+            HelperFactory__s_getInstance_5__pOSSOO__xAbeClientInformationInterface_String_String_HashMap_PageContext = 0
             EXIT FUNCTION
         END IF
         DO
@@ -202,7 +202,7 @@ FUNCTION HelperFactory__s_getInstance_5__pOSSOO&& (p_abeClientInformation AS _IN
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jr_aset((l_classes), 1, jm_getClass_2__hOS((l_abeFactory), (l_abeClientInformation), jr_str("javax.servlet.jsp.PageContext")))
+            jdis = jr_aset((l_classes), 1, jm_getClass_2__hOS__xAbeClientInformationInterface_String((l_abeFactory), (l_abeClientInformation), jr_str("javax.servlet.jsp.PageContext")))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -214,11 +214,11 @@ FUNCTION HelperFactory__s_getInstance_5__pOSSOO&& (p_abeClientInformation AS _IN
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_anyType = jm_getInstance_4__hOSAA((l_abeFactory), (l_abeClientInformation), (l_className), (l_classes), (l_params))
+            l_anyType = jm_getInstance_4__hOSAA__xAbeClientInformationInterface_String_ClassA_AnyA((l_abeFactory), (l_abeClientInformation), (l_className), (l_classes), (l_params))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            HelperFactory__s_getInstance_5__pOSSOO = l_anyType
+            HelperFactory__s_getInstance_5__pOSSOO__xAbeClientInformationInterface_String_String_HashMap_PageContext = l_anyType
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -228,18 +228,18 @@ FUNCTION HelperFactory__s_getInstance_5__pOSSOO&& (p_abeClientInformation AS _IN
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 l_error = jr_concat(jr_concat(jr_concat(jr_str("Failed To Get Instance Args: HashMap="), jm_toString_0((l_hashMap))), jr_str(" PageContext=")), jr_strOf((l_pageContext)))
                 IF (jexc <> 0) THEN
-                    HelperFactory__s_getInstance_5__pOSSOO = 0
+                    HelperFactory__s_getInstance_5__pOSSOO__xAbeClientInformationInterface_String_String_HashMap_PageContext = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_put_4__hSSSU((l_logUtil), (l_error), jr_concat((l_factoryName), jr_str("->HelperFactory")), jr_str("getInstance(String, String, HashMap, PageContext)"), (l_e))
                 IF (jexc <> 0) THEN
-                    HelperFactory__s_getInstance_5__pOSSOO = 0
+                    HelperFactory__s_getInstance_5__pOSSOO__xAbeClientInformationInterface_String_String_HashMap_PageContext = 0
                     EXIT FUNCTION
                 END IF
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
-                HelperFactory__s_getInstance_5__pOSSOO = 0
+                HelperFactory__s_getInstance_5__pOSSOO__xAbeClientInformationInterface_String_String_HashMap_PageContext = 0
                 EXIT FUNCTION
             END IF
         ELSEIF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
@@ -248,23 +248,23 @@ FUNCTION HelperFactory__s_getInstance_5__pOSSOO&& (p_abeClientInformation AS _IN
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 l_commonStrings = CommonStrings__s_getInstance_0
                 IF (jexc <> 0) THEN
-                    HelperFactory__s_getInstance_5__pOSSOO = 0
+                    HelperFactory__s_getInstance_5__pOSSOO__xAbeClientInformationInterface_String_String_HashMap_PageContext = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_put_4__hSSSU((l_logUtil), jgetf_EXCEPTION((l_commonStrings)), jr_concat((l_factoryName), jr_str("->HelperFactory")), jr_str("getInstance(String, String, HashMap, PageContext)"), (l_e))
                 IF (jexc <> 0) THEN
-                    HelperFactory__s_getInstance_5__pOSSOO = 0
+                    HelperFactory__s_getInstance_5__pOSSOO__xAbeClientInformationInterface_String_String_HashMap_PageContext = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            HelperFactory__s_getInstance_5__pOSSOO = 0
+            HelperFactory__s_getInstance_5__pOSSOO__xAbeClientInformationInterface_String_String_HashMap_PageContext = 0
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            HelperFactory__s_getInstance_5__pOSSOO = 0
+            HelperFactory__s_getInstance_5__pOSSOO__xAbeClientInformationInterface_String_String_HashMap_PageContext = 0
             EXIT FUNCTION
         END IF
-    HelperFactory__s_getInstance_5__pOSSOO = 0
+    HelperFactory__s_getInstance_5__pOSSOO__xAbeClientInformationInterface_String_String_HashMap_PageContext = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HelperFactory__s_getInstance_6__pOSSOOO&& (p_abeClientInformation AS _INTEGER64, p_factoryName AS _INTEGER64, p_className AS _INTEGER64, p_hashMap AS _INTEGER64, p_specialhashMap AS _INTEGER64, p_pageContext AS _INTEGER64)
@@ -315,7 +315,7 @@ FUNCTION HelperFactory__s_getInstance_6__pOSSOOO&& (p_abeClientInformation AS _I
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jr_aset((l_classes), 2, jm_getClass_2__hOS((l_abeFactory), (l_abeClientInformation), jr_str("javax.servlet.jsp.PageContext")))
+            jdis = jr_aset((l_classes), 2, jm_getClass_2__hOS__xAbeClientInformationInterface_String((l_abeFactory), (l_abeClientInformation), jr_str("javax.servlet.jsp.PageContext")))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -331,7 +331,7 @@ FUNCTION HelperFactory__s_getInstance_6__pOSSOOO&& (p_abeClientInformation AS _I
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_anyType = jm_getInstance_4__hOSAA((l_abeFactory), (l_abeClientInformation), (l_className), (l_classes), (l_params))
+            l_anyType = jm_getInstance_4__hOSAA__xAbeClientInformationInterface_String_ClassA_AnyA((l_abeFactory), (l_abeClientInformation), (l_className), (l_classes), (l_params))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -402,7 +402,7 @@ FUNCTION HelperFactory__s_getInstance_3__pOSS&& (p_abeClientInformation AS _INTE
             EXIT FUNCTION
         END IF
         DO
-            l_anyType = jm_getInstance_2__hOS(AbeFactory__s_getInstance_0, (l_abeClientInformation), (l_className))
+            l_anyType = jm_getInstance_2__hOS__xAbeClientInformationInterface_String(AbeFactory__s_getInstance_0, (l_abeClientInformation), (l_className))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

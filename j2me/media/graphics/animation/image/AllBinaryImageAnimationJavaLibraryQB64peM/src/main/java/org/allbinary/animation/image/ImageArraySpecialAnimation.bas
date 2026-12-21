@@ -129,7 +129,7 @@ FUNCTION ImageArraySpecialAnimation__m_isComplete_0&& (this AS _INTEGER64)
     ImageArraySpecialAnimation__m_isComplete_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageArraySpecialAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION ImageArraySpecialAnimation__m_paintXY_3__pOII__xGraphics_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
@@ -138,16 +138,16 @@ FUNCTION ImageArraySpecialAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_
     l_y = p_y
         l_x = ji((jm_getLastHalfWidth_0(DisplayInfoSingleton__s_getInstance_0) - (jishr(jm_getWidth_0(jm_getImage_1__hI((this), jm_getIndex_0(ImageArraySpecialAnimation__uget_circularIndexUtil((this))))), 1))))
         IF (jexc <> 0) THEN
-            ImageArraySpecialAnimation__m_paintXY_3__pOII = 0
+            ImageArraySpecialAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
         l_y = 5
-        jdis = ImageArrayAnimation__m_paintXY_3__hOII((this), (l_graphics), (l_x), (l_y))
+        jdis = ImageArrayAnimation__m_paintXY_3__hOII__xGraphics_int_int((this), (l_graphics), (l_x), (l_y))
         IF (jexc <> 0) THEN
-            ImageArraySpecialAnimation__m_paintXY_3__pOII = 0
+            ImageArraySpecialAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
-    ImageArraySpecialAnimation__m_paintXY_3__pOII = 0
+    ImageArraySpecialAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -90,12 +90,12 @@ FUNCTION AdvertisementCampaign__m_setName_1__pS&& (this AS _INTEGER64, p_name AS
     AdvertisementCampaign__m_setName_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AdvertisementCampaign__m_search_1__pO&& (this AS _INTEGER64, p_advertisementSearchInterface AS _INTEGER64)
+FUNCTION AdvertisementCampaign__m_search_1__pO__xAdvertisementSearchInterface&& (this AS _INTEGER64, p_advertisementSearchInterface AS _INTEGER64)
     DIM l_advertisementSearchInterface AS _INTEGER64
     l_advertisementSearchInterface = p_advertisementSearchInterface
-        AdvertisementCampaign__m_search_1__pO = 0
+        AdvertisementCampaign__m_search_1__pO__xAdvertisementSearchInterface = 0
         EXIT FUNCTION
-    AdvertisementCampaign__m_search_1__pO = 0
+    AdvertisementCampaign__m_search_1__pO__xAdvertisementSearchInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

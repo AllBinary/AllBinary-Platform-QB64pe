@@ -88,42 +88,42 @@ FUNCTION ImageCopyUtil__new_0&&
     ImageCopyUtil__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageCopyUtil__m_createImageForRotation_1__pO&& (this AS _INTEGER64, p_originalImage AS _INTEGER64)
+FUNCTION ImageCopyUtil__m_createImageForRotation_1__pO__xImage&& (this AS _INTEGER64, p_originalImage AS _INTEGER64)
     DIM l_originalImage AS _INTEGER64
     l_originalImage = p_originalImage
-        ImageCopyUtil__m_createImageForRotation_1__pO = jm_createImage_1__hO((this), (l_originalImage))
+        ImageCopyUtil__m_createImageForRotation_1__pO__xImage = jm_createImage_1__hO__xImage((this), (l_originalImage))
         EXIT FUNCTION
-    ImageCopyUtil__m_createImageForRotation_1__pO = 0
+    ImageCopyUtil__m_createImageForRotation_1__pO__xImage = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageCopyUtil__m_createImage_1__pO&& (this AS _INTEGER64, p_originalImage AS _INTEGER64)
+FUNCTION ImageCopyUtil__m_createImage_1__pO__xImage&& (this AS _INTEGER64, p_originalImage AS _INTEGER64)
     DIM l_originalImage AS _INTEGER64
     DIM l_image AS _INTEGER64
     l_originalImage = p_originalImage
         l_image = jm_getInstance_2__hII(ImageCopyUtil__uget_imageCreationUtil((this)), jm_getWidth_0((l_originalImage)), jm_getHeight_0((l_originalImage)))
         IF (jexc <> 0) THEN
-            ImageCopyUtil__m_createImage_1__pO = 0
+            ImageCopyUtil__m_createImage_1__pO__xImage = 0
             EXIT FUNCTION
         END IF
         IF (jm_isMutable_0((l_image)) <> 0) THEN
-            jdis = jm_drawImage_4__hOIII(jm_getGraphics_0((l_image)), (l_originalImage), 0, 0, ImageCopyUtil__uget_anchor((this)))
+            jdis = jm_drawImage_4__hOIII__xImage_int_int_int(jm_getGraphics_0((l_image)), (l_originalImage), 0, 0, ImageCopyUtil__uget_anchor((this)))
             IF (jexc <> 0) THEN
-                ImageCopyUtil__m_createImage_1__pO = 0
+                ImageCopyUtil__m_createImage_1__pO__xImage = 0
                 EXIT FUNCTION
             END IF
-            ImageCopyUtil__m_createImage_1__pO = l_image
+            ImageCopyUtil__m_createImage_1__pO__xImage = l_image
             EXIT FUNCTION
         ELSE
             jdis = jthrow(Exception__new_1(jr_str("Not Mutable")))
             IF (jexc <> 0) THEN
-                ImageCopyUtil__m_createImage_1__pO = 0
+                ImageCopyUtil__m_createImage_1__pO__xImage = 0
                 EXIT FUNCTION
             END IF
         END IF
-    ImageCopyUtil__m_createImage_1__pO = 0
+    ImageCopyUtil__m_createImage_1__pO__xImage = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageCopyUtil__m_createImageScale_3__pODZ&& (this AS _INTEGER64, p_originalImage AS _INTEGER64, p_canvasScale AS _INTEGER64, p_resize AS _INTEGER64)
+FUNCTION ImageCopyUtil__m_createImageScale_3__pODZ__xImage_float_boolean&& (this AS _INTEGER64, p_originalImage AS _INTEGER64, p_canvasScale AS _INTEGER64, p_resize AS _INTEGER64)
     DIM l_originalImage AS _INTEGER64
     DIM l_canvasScale AS _INTEGER64
     DIM l_resize AS _INTEGER64
@@ -138,12 +138,12 @@ FUNCTION ImageCopyUtil__m_createImageScale_3__pODZ&& (this AS _INTEGER64, p_orig
     l_resize = p_resize
         l_newWidth = jr_d2i((jd2f(jd((jf(jd2f(jl2d(jm_getWidth_0((l_originalImage))))) * jf((l_canvasScale)))))))
         IF (jexc <> 0) THEN
-            ImageCopyUtil__m_createImageScale_3__pODZ = 0
+            ImageCopyUtil__m_createImageScale_3__pODZ__xImage_float_boolean = 0
             EXIT FUNCTION
         END IF
         l_newHeight = jr_d2i((jd2f(jd((jf(jd2f(jl2d(jm_getHeight_0((l_originalImage))))) * jf((l_canvasScale)))))))
         IF (jexc <> 0) THEN
-            ImageCopyUtil__m_createImageScale_3__pODZ = 0
+            ImageCopyUtil__m_createImageScale_3__pODZ__xImage_float_boolean = 0
             EXIT FUNCTION
         END IF
         IF (l_resize <> 0) THEN
@@ -156,40 +156,40 @@ FUNCTION ImageCopyUtil__m_createImageScale_3__pODZ&& (this AS _INTEGER64, p_orig
         END IF
         l_image = jm_getInstance_2__hII(ImageCopyUtil__uget_imageCreationUtil((this)), (l_newWidth), (l_newHeight))
         IF (jexc <> 0) THEN
-            ImageCopyUtil__m_createImageScale_3__pODZ = 0
+            ImageCopyUtil__m_createImageScale_3__pODZ__xImage_float_boolean = 0
             EXIT FUNCTION
         END IF
         IF (jm_isMutable_0((l_image)) <> 0) THEN
             l_halfWidthDelta = jidiv((ji((l_newWidth - jm_getWidth_0((l_originalImage))))), 2)
             IF (jexc <> 0) THEN
-                ImageCopyUtil__m_createImageScale_3__pODZ = 0
+                ImageCopyUtil__m_createImageScale_3__pODZ__xImage_float_boolean = 0
                 EXIT FUNCTION
             END IF
             l_halfHeightDelta = jidiv((ji((l_newHeight - jm_getHeight_0((l_originalImage))))), 2)
             IF (jexc <> 0) THEN
-                ImageCopyUtil__m_createImageScale_3__pODZ = 0
+                ImageCopyUtil__m_createImageScale_3__pODZ__xImage_float_boolean = 0
                 EXIT FUNCTION
             END IF
             l_graphics = jm_getGraphics_0((l_image))
             IF (jexc <> 0) THEN
-                ImageCopyUtil__m_createImageScale_3__pODZ = 0
+                ImageCopyUtil__m_createImageScale_3__pODZ__xImage_float_boolean = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_drawImage_4__hOIII((l_graphics), (l_originalImage), (l_halfWidthDelta), (l_halfHeightDelta), ImageCopyUtil__uget_anchor((this)))
+            jdis = jm_drawImage_4__hOIII__xImage_int_int_int((l_graphics), (l_originalImage), (l_halfWidthDelta), (l_halfHeightDelta), ImageCopyUtil__uget_anchor((this)))
             IF (jexc <> 0) THEN
-                ImageCopyUtil__m_createImageScale_3__pODZ = 0
+                ImageCopyUtil__m_createImageScale_3__pODZ__xImage_float_boolean = 0
                 EXIT FUNCTION
             END IF
-            ImageCopyUtil__m_createImageScale_3__pODZ = l_image
+            ImageCopyUtil__m_createImageScale_3__pODZ__xImage_float_boolean = l_image
             EXIT FUNCTION
         ELSE
             jdis = jthrow(Exception__new_1(jr_str("Not Mutable")))
             IF (jexc <> 0) THEN
-                ImageCopyUtil__m_createImageScale_3__pODZ = 0
+                ImageCopyUtil__m_createImageScale_3__pODZ__xImage_float_boolean = 0
                 EXIT FUNCTION
             END IF
         END IF
-    ImageCopyUtil__m_createImageScale_3__pODZ = 0
+    ImageCopyUtil__m_createImageScale_3__pODZ__xImage_float_boolean = 0
     EXIT FUNCTION
 END FUNCTION
 

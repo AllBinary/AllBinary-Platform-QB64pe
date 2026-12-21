@@ -221,12 +221,12 @@ FUNCTION AllBinaryAndroidImageRotationAnimationFactory__m_getInstance_1__pI&& (t
             AllBinaryAndroidImageRotationAnimationFactory__m_getInstance_1__pI = 0
             EXIT FUNCTION
         END IF
-        l_scaledImage = jm_createImage_5__hOIIII(AllBinaryAndroidImageRotationAnimationFactory__uget_animationFactoryImageScaleUtil((this)), (l_canvasImage), jgetf_width(AllBinaryAndroidImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this))), jgetf_height(AllBinaryAndroidImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this))), jgetf_scaleWidth(AllBinaryAndroidImageRotationAnimationFactory__uget_scaleProperties((this))), jgetf_scaleHeight(AllBinaryAndroidImageRotationAnimationFactory__uget_scaleProperties((this))))
+        l_scaledImage = jm_createImage_5__hOIIII__xImage_int_int_int_int(AllBinaryAndroidImageRotationAnimationFactory__uget_animationFactoryImageScaleUtil((this)), (l_canvasImage), jgetf_width(AllBinaryAndroidImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this))), jgetf_height(AllBinaryAndroidImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this))), jgetf_scaleWidth(AllBinaryAndroidImageRotationAnimationFactory__uget_scaleProperties((this))), jgetf_scaleHeight(AllBinaryAndroidImageRotationAnimationFactory__uget_scaleProperties((this))))
         IF (jexc <> 0) THEN
             AllBinaryAndroidImageRotationAnimationFactory__m_getInstance_1__pI = 0
             EXIT FUNCTION
         END IF
-        l_copyOfScaledImage = jm_createImage_1__hO(ImageCopyUtil__s_getInstance_0, (l_scaledImage))
+        l_copyOfScaledImage = jm_createImage_1__hO__xImage(ImageCopyUtil__s_getInstance_0, (l_scaledImage))
         IF (jexc <> 0) THEN
             AllBinaryAndroidImageRotationAnimationFactory__m_getInstance_1__pI = 0
             EXIT FUNCTION

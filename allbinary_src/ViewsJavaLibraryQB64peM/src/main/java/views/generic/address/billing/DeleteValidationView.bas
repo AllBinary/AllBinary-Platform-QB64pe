@@ -77,7 +77,7 @@ FUNCTION DeleteValidationView__m_isValid_0&& (this AS _INTEGER64)
             DeleteValidationView__m_isValid_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = DeleteValidationView__uset_streetAddress((this), jm_get_1__hO((l_billingAddressesEntity), Integer__new_1(DeleteValidationView__uget_value((this)))))
+        jdis = DeleteValidationView__uset_streetAddress((this), jm_get_1__hO__xInteger((l_billingAddressesEntity), Integer__new_1(DeleteValidationView__uget_value((this)))))
         IF (jexc <> 0) THEN
             DeleteValidationView__m_isValid_0 = 0
             EXIT FUNCTION
@@ -103,12 +103,12 @@ FUNCTION DeleteValidationView__m_toValidationInfoDoc_0&& (this AS _INTEGER64)
     DeleteValidationView__m_toValidationInfoDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DeleteValidationView__m_toValidationInfoNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION DeleteValidationView__m_toValidationInfoNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-        DeleteValidationView__m_toValidationInfoNode_1__pO = 0
+        DeleteValidationView__m_toValidationInfoNode_1__pO__xDocument = 0
         EXIT FUNCTION
-    DeleteValidationView__m_toValidationInfoNode_1__pO = 0
+    DeleteValidationView__m_toValidationInfoNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DeleteValidationView__m_getTransformInfoInterface_0&& (this AS _INTEGER64)

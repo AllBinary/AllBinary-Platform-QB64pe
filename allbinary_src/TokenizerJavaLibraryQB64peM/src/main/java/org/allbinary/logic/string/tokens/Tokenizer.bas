@@ -134,7 +134,7 @@ FUNCTION Tokenizer__m_getInsideSep_1__pS&& (this AS _INTEGER64, p_string AS _INT
     Tokenizer__m_getInsideSep_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Tokenizer__m_getTokensFromString_2__pSO&& (this AS _INTEGER64, p_string AS _INTEGER64, p_tokenVector AS _INTEGER64)
+FUNCTION Tokenizer__m_getTokensFromString_2__pSO__xString_BasicArrayList&& (this AS _INTEGER64, p_string AS _INTEGER64, p_tokenVector AS _INTEGER64)
     DIM l_string AS _INTEGER64
     DIM l_tokenVector AS _INTEGER64
     DIM l_index AS _INTEGER64
@@ -166,15 +166,15 @@ FUNCTION Tokenizer__m_getTokensFromString_2__pSO&& (this AS _INTEGER64, p_string
             END IF
         LOOP
         IF (jexc <> 0) THEN
-            Tokenizer__m_getTokensFromString_2__pSO = 0
+            Tokenizer__m_getTokensFromString_2__pSO__xString_BasicArrayList = 0
             EXIT FUNCTION
         END IF
-        Tokenizer__m_getTokensFromString_2__pSO = l_tokenVector
+        Tokenizer__m_getTokensFromString_2__pSO__xString_BasicArrayList = l_tokenVector
         EXIT FUNCTION
-    Tokenizer__m_getTokensFromString_2__pSO = 0
+    Tokenizer__m_getTokensFromString_2__pSO__xString_BasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Tokenizer__m_getTokens_1__pO&& (this AS _INTEGER64, p_stringVector AS _INTEGER64)
+FUNCTION Tokenizer__m_getTokens_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_stringVector AS _INTEGER64)
     DIM l_stringVector AS _INTEGER64
     DIM l_tokenHashtable AS _INTEGER64
     DIM l_string AS _INTEGER64
@@ -185,18 +185,18 @@ FUNCTION Tokenizer__m_getTokens_1__pO&& (this AS _INTEGER64, p_stringVector AS _
     l_stringVector = p_stringVector
         l_tokenHashtable = jm_createHashtable_0(StdUtil__s_getInstance_0)
         IF (jexc <> 0) THEN
-            Tokenizer__m_getTokens_1__pO = 0
+            Tokenizer__m_getTokens_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         l_string = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
         IF (jexc <> 0) THEN
-            Tokenizer__m_getTokens_1__pO = 0
+            Tokenizer__m_getTokens_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         l_end = 0
         l_size = jm_size_0((l_stringVector))
         IF (jexc <> 0) THEN
-            Tokenizer__m_getTokens_1__pO = 0
+            Tokenizer__m_getTokens_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         
@@ -226,12 +226,12 @@ FUNCTION Tokenizer__m_getTokens_1__pO&& (this AS _INTEGER64, p_stringVector AS _
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            Tokenizer__m_getTokens_1__pO = 0
+            Tokenizer__m_getTokens_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
-        Tokenizer__m_getTokens_1__pO = l_tokenHashtable
+        Tokenizer__m_getTokens_1__pO__xBasicArrayList = l_tokenHashtable
         EXIT FUNCTION
-    Tokenizer__m_getTokens_1__pO = 0
+    Tokenizer__m_getTokens_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
 

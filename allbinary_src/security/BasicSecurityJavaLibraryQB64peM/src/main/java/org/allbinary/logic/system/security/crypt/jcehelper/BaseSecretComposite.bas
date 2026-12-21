@@ -64,20 +64,20 @@ FUNCTION BaseSecretComposite__new_0&&
     BaseSecretComposite__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BaseSecretComposite__m_encrypt_1__pA&& (this AS _INTEGER64, p_array AS _INTEGER64)
+FUNCTION BaseSecretComposite__m_encrypt_1__pA__xbyteA&& (this AS _INTEGER64, p_array AS _INTEGER64)
     DIM l_array AS _INTEGER64
     l_array = p_array
-        BaseSecretComposite__m_encrypt_1__pA = jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0)
+        BaseSecretComposite__m_encrypt_1__pA__xbyteA = jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0)
         EXIT FUNCTION
-    BaseSecretComposite__m_encrypt_1__pA = 0
+    BaseSecretComposite__m_encrypt_1__pA__xbyteA = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BaseSecretComposite__m_decrypt_1__pA&& (this AS _INTEGER64, p_array AS _INTEGER64)
+FUNCTION BaseSecretComposite__m_decrypt_1__pA__xbyteA&& (this AS _INTEGER64, p_array AS _INTEGER64)
     DIM l_array AS _INTEGER64
     l_array = p_array
-        BaseSecretComposite__m_decrypt_1__pA = jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0)
+        BaseSecretComposite__m_decrypt_1__pA__xbyteA = jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0)
         EXIT FUNCTION
-    BaseSecretComposite__m_decrypt_1__pA = 0
+    BaseSecretComposite__m_decrypt_1__pA__xbyteA = 0
     EXIT FUNCTION
 END FUNCTION
 

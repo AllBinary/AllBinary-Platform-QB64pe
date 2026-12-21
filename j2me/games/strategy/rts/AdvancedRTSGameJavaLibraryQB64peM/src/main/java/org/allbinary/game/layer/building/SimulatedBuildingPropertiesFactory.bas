@@ -71,35 +71,35 @@ FUNCTION SimulatedBuildingPropertiesFactory__s_getInstance_0&&
     SimulatedBuildingPropertiesFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SimulatedBuildingPropertiesFactory__m_getEfficiencyPerLevel_1__pO&& (this AS _INTEGER64, p_buildingLayer AS _INTEGER64)
+FUNCTION SimulatedBuildingPropertiesFactory__m_getEfficiencyPerLevel_1__pO__xBuildingLayer&& (this AS _INTEGER64, p_buildingLayer AS _INTEGER64)
     DIM l_buildingLayer AS _INTEGER64
     l_buildingLayer = p_buildingLayer
-        SimulatedBuildingPropertiesFactory__m_getEfficiencyPerLevel_1__pO = 0
+        SimulatedBuildingPropertiesFactory__m_getEfficiencyPerLevel_1__pO__xBuildingLayer = 0
         EXIT FUNCTION
-    SimulatedBuildingPropertiesFactory__m_getEfficiencyPerLevel_1__pO = 0
+    SimulatedBuildingPropertiesFactory__m_getEfficiencyPerLevel_1__pO__xBuildingLayer = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SimulatedBuildingPropertiesFactory__m_getDamageFloaters_1__pO&& (this AS _INTEGER64, p_buildingLayer AS _INTEGER64)
+FUNCTION SimulatedBuildingPropertiesFactory__m_getDamageFloaters_1__pO__xBuildingLayer&& (this AS _INTEGER64, p_buildingLayer AS _INTEGER64)
     DIM l_buildingLayer AS _INTEGER64
     DIM l_damageFloaters AS _INTEGER64
     l_buildingLayer = p_buildingLayer
         l_damageFloaters = DamageFloaters__s_getInstance_0
         IF (jexc <> 0) THEN
-            SimulatedBuildingPropertiesFactory__m_getDamageFloaters_1__pO = 0
+            SimulatedBuildingPropertiesFactory__m_getDamageFloaters_1__pO__xBuildingLayer = 0
             EXIT FUNCTION
         END IF
         jdis = SimulatedBuildingPropertiesFactory__uset_damageFloatersPaintableInterface((this), (l_damageFloaters))
-        SimulatedBuildingPropertiesFactory__m_getDamageFloaters_1__pO = l_damageFloaters
+        SimulatedBuildingPropertiesFactory__m_getDamageFloaters_1__pO__xBuildingLayer = l_damageFloaters
         EXIT FUNCTION
-    SimulatedBuildingPropertiesFactory__m_getDamageFloaters_1__pO = 0
+    SimulatedBuildingPropertiesFactory__m_getDamageFloaters_1__pO__xBuildingLayer = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SimulatedBuildingPropertiesFactory__m_getHealthBar_1__pO&& (this AS _INTEGER64, p_buildingLayer AS _INTEGER64)
+FUNCTION SimulatedBuildingPropertiesFactory__m_getHealthBar_1__pO__xBuildingLayer&& (this AS _INTEGER64, p_buildingLayer AS _INTEGER64)
     DIM l_buildingLayer AS _INTEGER64
     l_buildingLayer = p_buildingLayer
-        SimulatedBuildingPropertiesFactory__m_getHealthBar_1__pO = NullPaintable__s_getInstance_0
+        SimulatedBuildingPropertiesFactory__m_getHealthBar_1__pO__xBuildingLayer = NullPaintable__s_getInstance_0
         EXIT FUNCTION
-    SimulatedBuildingPropertiesFactory__m_getHealthBar_1__pO = 0
+    SimulatedBuildingPropertiesFactory__m_getHealthBar_1__pO__xBuildingLayer = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SimulatedBuildingPropertiesFactory__m_getHashtable_0&& (this AS _INTEGER64)
@@ -108,12 +108,12 @@ FUNCTION SimulatedBuildingPropertiesFactory__m_getHashtable_0&& (this AS _INTEGE
     SimulatedBuildingPropertiesFactory__m_getHashtable_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SimulatedBuildingPropertiesFactory__m_getTrackingEvent_1__pO&& (this AS _INTEGER64, p_buildingLayer AS _INTEGER64)
+FUNCTION SimulatedBuildingPropertiesFactory__m_getTrackingEvent_1__pO__xBuildingLayer&& (this AS _INTEGER64, p_buildingLayer AS _INTEGER64)
     DIM l_buildingLayer AS _INTEGER64
     l_buildingLayer = p_buildingLayer
-        SimulatedBuildingPropertiesFactory__m_getTrackingEvent_1__pO = TrackingEvent__new_1(TrackingEventHandler__s_getInstance_0)
+        SimulatedBuildingPropertiesFactory__m_getTrackingEvent_1__pO__xBuildingLayer = TrackingEvent__new_1(TrackingEventHandler__s_getInstance_0)
         EXIT FUNCTION
-    SimulatedBuildingPropertiesFactory__m_getTrackingEvent_1__pO = 0
+    SimulatedBuildingPropertiesFactory__m_getTrackingEvent_1__pO__xBuildingLayer = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -74,7 +74,7 @@ FUNCTION SelectNewView__m_view_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_allGatewaysLessExisting = jm_difference_1__hO(BasicPaymentTypeUtil__s_getInstance_0, (l_existingGateways))
+            l_allGatewaysLessExisting = jm_difference_1__hO__xBasicArrayList(BasicPaymentTypeUtil__s_getInstance_0, (l_existingGateways))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

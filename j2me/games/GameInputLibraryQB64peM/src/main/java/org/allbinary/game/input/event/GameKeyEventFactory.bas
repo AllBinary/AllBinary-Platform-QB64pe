@@ -154,7 +154,7 @@ FUNCTION GameKeyEventFactory__m_init_0&& (this AS _INTEGER64)
     GameKeyEventFactory__m_init_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameKeyEventFactory__m_getInstanceForKey_2__pOI&& (this AS _INTEGER64, p_anyType AS _INTEGER64, p_key AS _INTEGER64)
+FUNCTION GameKeyEventFactory__m_getInstanceForKey_2__pOI__xGameKeyEventSourceInterface_int&& (this AS _INTEGER64, p_anyType AS _INTEGER64, p_key AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     DIM l_key AS _INTEGER64
     DIM l_gameKeyEvent AS _INTEGER64
@@ -162,15 +162,15 @@ FUNCTION GameKeyEventFactory__m_getInstanceForKey_2__pOI&& (this AS _INTEGER64, 
     l_key = p_key
         l_gameKeyEvent = jr_aget(jr_aget(GameKeyEventFactory__uget_ARRAY((this)), jm_getSourceId_0((l_anyType))), (l_key))
         IF (jexc <> 0) THEN
-            GameKeyEventFactory__m_getInstanceForKey_2__pOI = 0
+            GameKeyEventFactory__m_getInstanceForKey_2__pOI__xGameKeyEventSourceInterface_int = 0
             EXIT FUNCTION
         END IF
-        GameKeyEventFactory__m_getInstanceForKey_2__pOI = l_gameKeyEvent
+        GameKeyEventFactory__m_getInstanceForKey_2__pOI__xGameKeyEventSourceInterface_int = l_gameKeyEvent
         EXIT FUNCTION
-    GameKeyEventFactory__m_getInstanceForKey_2__pOI = 0
+    GameKeyEventFactory__m_getInstanceForKey_2__pOI__xGameKeyEventSourceInterface_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameKeyEventFactory__m_getInstanceForInput_2__pOO&& (this AS _INTEGER64, p_anyType AS _INTEGER64, p_input AS _INTEGER64)
+FUNCTION GameKeyEventFactory__m_getInstanceForInput_2__pOO__xGameKeyEventSourceInterface_Input&& (this AS _INTEGER64, p_anyType AS _INTEGER64, p_input AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     DIM l_input AS _INTEGER64
     DIM l_gameKeyEvent AS _INTEGER64
@@ -178,12 +178,12 @@ FUNCTION GameKeyEventFactory__m_getInstanceForInput_2__pOO&& (this AS _INTEGER64
     l_input = p_input
         l_gameKeyEvent = jr_aget(jr_aget(GameKeyEventFactory__uget_ARRAY((this)), jm_getSourceId_0((l_anyType))), jm_getId_0((l_input)))
         IF (jexc <> 0) THEN
-            GameKeyEventFactory__m_getInstanceForInput_2__pOO = 0
+            GameKeyEventFactory__m_getInstanceForInput_2__pOO__xGameKeyEventSourceInterface_Input = 0
             EXIT FUNCTION
         END IF
-        GameKeyEventFactory__m_getInstanceForInput_2__pOO = l_gameKeyEvent
+        GameKeyEventFactory__m_getInstanceForInput_2__pOO__xGameKeyEventSourceInterface_Input = l_gameKeyEvent
         EXIT FUNCTION
-    GameKeyEventFactory__m_getInstanceForInput_2__pOO = 0
+    GameKeyEventFactory__m_getInstanceForInput_2__pOO__xGameKeyEventSourceInterface_Input = 0
     EXIT FUNCTION
 END FUNCTION
 

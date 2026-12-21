@@ -83,7 +83,7 @@ FUNCTION StreetAddress__init_1&& (this AS _INTEGER64, p_node AS _INTEGER64)
             StreetAddress__init_1 = 0
             EXIT FUNCTION
         END IF
-        jdis = StreetAddress__uset_name((this), DomNodeHelper__s_getTextNodeValue_1__hO((l_nameNode)))
+        jdis = StreetAddress__uset_name((this), DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_nameNode)))
         IF (jexc <> 0) THEN
             StreetAddress__init_1 = 0
             EXIT FUNCTION
@@ -93,7 +93,7 @@ FUNCTION StreetAddress__init_1&& (this AS _INTEGER64, p_node AS _INTEGER64)
             StreetAddress__init_1 = 0
             EXIT FUNCTION
         END IF
-        jdis = StreetAddress__uset_street((this), DomNodeHelper__s_getTextNodeValue_1__hO((l_streetNode)))
+        jdis = StreetAddress__uset_street((this), DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_streetNode)))
         IF (jexc <> 0) THEN
             StreetAddress__init_1 = 0
             EXIT FUNCTION
@@ -103,7 +103,7 @@ FUNCTION StreetAddress__init_1&& (this AS _INTEGER64, p_node AS _INTEGER64)
             StreetAddress__init_1 = 0
             EXIT FUNCTION
         END IF
-        jdis = StreetAddress__uset_city((this), DomNodeHelper__s_getTextNodeValue_1__hO((l_cityNode)))
+        jdis = StreetAddress__uset_city((this), DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_cityNode)))
         IF (jexc <> 0) THEN
             StreetAddress__init_1 = 0
             EXIT FUNCTION
@@ -113,7 +113,7 @@ FUNCTION StreetAddress__init_1&& (this AS _INTEGER64, p_node AS _INTEGER64)
             StreetAddress__init_1 = 0
             EXIT FUNCTION
         END IF
-        jdis = StreetAddress__uset_state((this), DomNodeHelper__s_getTextNodeValue_1__hO((l_stateNode)))
+        jdis = StreetAddress__uset_state((this), DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_stateNode)))
         IF (jexc <> 0) THEN
             StreetAddress__init_1 = 0
             EXIT FUNCTION
@@ -123,7 +123,7 @@ FUNCTION StreetAddress__init_1&& (this AS _INTEGER64, p_node AS _INTEGER64)
             StreetAddress__init_1 = 0
             EXIT FUNCTION
         END IF
-        jdis = StreetAddress__uset_code((this), DomNodeHelper__s_getTextNodeValue_1__hO((l_codeNode)))
+        jdis = StreetAddress__uset_code((this), DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_codeNode)))
         IF (jexc <> 0) THEN
             StreetAddress__init_1 = 0
             EXIT FUNCTION
@@ -133,7 +133,7 @@ FUNCTION StreetAddress__init_1&& (this AS _INTEGER64, p_node AS _INTEGER64)
             StreetAddress__init_1 = 0
             EXIT FUNCTION
         END IF
-        jdis = StreetAddress__uset_country((this), DomNodeHelper__s_getTextNodeValue_1__hO((l_countryNode)))
+        jdis = StreetAddress__uset_country((this), DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_countryNode)))
         IF (jexc <> 0) THEN
             StreetAddress__init_1 = 0
             EXIT FUNCTION
@@ -652,7 +652,7 @@ FUNCTION StreetAddress__m_toValidationInfoDoc_0&& (this AS _INTEGER64)
     StreetAddress__m_toValidationInfoDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StreetAddress__m_toValidationInfoNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION StreetAddress__m_toValidationInfoNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_node AS _INTEGER64
     DIM l_e AS _INTEGER64
@@ -663,11 +663,11 @@ FUNCTION StreetAddress__m_toValidationInfoNode_1__pO&& (this AS _INTEGER64, p_do
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hO((l_node), jm_toXmlNode_1__hO((this), (l_document)))
+            jdis = jm_appendChild_1__hO((l_node), jm_toXmlNode_1__hO__xDocument((this), (l_document)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            StreetAddress__m_toValidationInfoNode_1__pO = l_node
+            StreetAddress__m_toValidationInfoNode_1__pO__xDocument = l_node
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -677,23 +677,23 @@ FUNCTION StreetAddress__m_toValidationInfoNode_1__pO&& (this AS _INTEGER64, p_do
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 l_commonStrings = CommonStrings__s_getInstance_0
                 IF (jexc <> 0) THEN
-                    StreetAddress__m_toValidationInfoNode_1__pO = 0
+                    StreetAddress__m_toValidationInfoNode_1__pO__xDocument = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_put_4__hSOSU(StreetAddress__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jr_str("toValidationInfoNode"), (l_e))
                 IF (jexc <> 0) THEN
-                    StreetAddress__m_toValidationInfoNode_1__pO = 0
+                    StreetAddress__m_toValidationInfoNode_1__pO__xDocument = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            StreetAddress__m_toValidationInfoNode_1__pO = 0
+            StreetAddress__m_toValidationInfoNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            StreetAddress__m_toValidationInfoNode_1__pO = 0
+            StreetAddress__m_toValidationInfoNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-    StreetAddress__m_toValidationInfoNode_1__pO = 0
+    StreetAddress__m_toValidationInfoNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION StreetAddress__m_toHashMap_0&& (this AS _INTEGER64)
@@ -743,7 +743,7 @@ FUNCTION StreetAddress__m_toHashMap_0&& (this AS _INTEGER64)
     StreetAddress__m_toHashMap_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StreetAddress__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION StreetAddress__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_stringUtil AS _INTEGER64
     DIM l_hashMap AS _INTEGER64
@@ -758,28 +758,28 @@ FUNCTION StreetAddress__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _
     l_document = p_document
         l_stringUtil = StringUtil__s_getInstance_0
         IF (jexc <> 0) THEN
-            StreetAddress__m_toXmlNode_1__pO = 0
+            StreetAddress__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_hashMap = jm_toHashMap_0((this))
         IF (jexc <> 0) THEN
-            StreetAddress__m_toXmlNode_1__pO = 0
+            StreetAddress__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_keySet = jm_keySet_0((l_hashMap))
         IF (jexc <> 0) THEN
-            StreetAddress__m_toXmlNode_1__pO = 0
+            StreetAddress__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_keyArray = jm_toArray_0((l_keySet))
         IF (jexc <> 0) THEN
-            StreetAddress__m_toXmlNode_1__pO = 0
+            StreetAddress__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_keyArray))
         l_node = jm_createElement_1__hS((l_document), StreetAddressData__sget_ADDRESS)
         IF (jexc <> 0) THEN
-            StreetAddress__m_toXmlNode_1__pO = 0
+            StreetAddress__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         
@@ -797,22 +797,22 @@ FUNCTION StreetAddress__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_value = jm_getNonNull_1__hO((l_stringUtil), jm_get_1__hS((l_hashMap), (l_name)))
+            l_value = jm_getNonNull_1__hO__xString((l_stringUtil), jm_get_1__hS((l_hashMap), (l_name)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS((l_document), (l_name), (l_value)))
+            jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), (l_name), (l_value)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            StreetAddress__m_toXmlNode_1__pO = 0
+            StreetAddress__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        StreetAddress__m_toXmlNode_1__pO = l_node
+        StreetAddress__m_toXmlNode_1__pO__xDocument = l_node
         EXIT FUNCTION
-    StreetAddress__m_toXmlNode_1__pO = 0
+    StreetAddress__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 

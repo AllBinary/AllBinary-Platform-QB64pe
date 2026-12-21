@@ -68,7 +68,7 @@ FUNCTION AllBinarySpriteRotationAnimationFactory__s_createWH_2__pOO&& (p_image A
     jdis = AllBinarySpriteRotationAnimationFactory__clinit
     l_image = p_image
     l_animationBehaviorFactory = p_animationBehaviorFactory
-        AllBinarySpriteRotationAnimationFactory__s_createWH_2__pOO = AllBinarySpriteRotationAnimationFactory__s_createWHDY_4__hOIIO((l_image), 0, 0, (l_animationBehaviorFactory))
+        AllBinarySpriteRotationAnimationFactory__s_createWH_2__pOO = AllBinarySpriteRotationAnimationFactory__s_createWHDY_4__hOIIO__xImage_int_int_AnimationBehaviorFactory((l_image), 0, 0, (l_animationBehaviorFactory))
         EXIT FUNCTION
     AllBinarySpriteRotationAnimationFactory__s_createWH_2__pOO = 0
     EXIT FUNCTION
@@ -234,12 +234,12 @@ FUNCTION AllBinarySpriteRotationAnimationFactory__m_getInstance_1__pI&& (this AS
     AllBinarySpriteRotationAnimationFactory__m_getInstance_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinarySpriteRotationAnimationFactory__m_getInstanceAnimation_1__pO&& (this AS _INTEGER64, p_animationInterface AS _INTEGER64)
+FUNCTION AllBinarySpriteRotationAnimationFactory__m_getInstanceAnimation_1__pO__xAnimation&& (this AS _INTEGER64, p_animationInterface AS _INTEGER64)
     DIM l_animationInterface AS _INTEGER64
     l_animationInterface = p_animationInterface
-        AllBinarySpriteRotationAnimationFactory__m_getInstanceAnimation_1__pO = jm_getInstance_1__hI((this), 0)
+        AllBinarySpriteRotationAnimationFactory__m_getInstanceAnimation_1__pO__xAnimation = jm_getInstance_1__hI((this), 0)
         EXIT FUNCTION
-    AllBinarySpriteRotationAnimationFactory__m_getInstanceAnimation_1__pO = 0
+    AllBinarySpriteRotationAnimationFactory__m_getInstanceAnimation_1__pO__xAnimation = 0
     EXIT FUNCTION
 END FUNCTION
 

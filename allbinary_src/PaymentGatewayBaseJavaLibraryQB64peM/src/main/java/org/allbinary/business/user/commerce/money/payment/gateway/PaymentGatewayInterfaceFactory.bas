@@ -58,14 +58,14 @@ FUNCTION PaymentGatewayInterfaceFactory__new_0&&
     PaymentGatewayInterfaceFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PaymentGatewayInterfaceFactory__m_getInstance_1__pO&& (this AS _INTEGER64, p_httpServletRequest AS _INTEGER64)
+FUNCTION PaymentGatewayInterfaceFactory__m_getInstance_1__pO__xHttpServletRequest&& (this AS _INTEGER64, p_httpServletRequest AS _INTEGER64)
     DIM l_httpServletRequest AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_httpServletRequest = p_httpServletRequest
         l_commonStrings = CommonStrings__s_getInstance_0
         IF (jexc <> 0) THEN
-            PaymentGatewayInterfaceFactory__m_getInstance_1__pO = 0
+            PaymentGatewayInterfaceFactory__m_getInstance_1__pO__xHttpServletRequest = 0
             EXIT FUNCTION
         END IF
         DO
@@ -75,7 +75,7 @@ FUNCTION PaymentGatewayInterfaceFactory__m_getInstance_1__pO&& (this AS _INTEGER
                     EXIT DO
                 END IF
             END IF
-            PaymentGatewayInterfaceFactory__m_getInstance_1__pO = jm_getInstance_1__hU((this), jm_toHashMap_0(RequestParams__new_1((l_httpServletRequest))))
+            PaymentGatewayInterfaceFactory__m_getInstance_1__pO__xHttpServletRequest = jm_getInstance_1__hU((this), jm_toHashMap_0(RequestParams__new_1((l_httpServletRequest))))
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -85,43 +85,43 @@ FUNCTION PaymentGatewayInterfaceFactory__m_getInstance_1__pO&& (this AS _INTEGER
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PAYMENTERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(PaymentGatewayInterfaceFactory__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jr_str("getInstance(HttpServletRequest)"), (l_e))
                 IF (jexc <> 0) THEN
-                    PaymentGatewayInterfaceFactory__m_getInstance_1__pO = 0
+                    PaymentGatewayInterfaceFactory__m_getInstance_1__pO__xHttpServletRequest = 0
                     EXIT FUNCTION
                 END IF
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
-                PaymentGatewayInterfaceFactory__m_getInstance_1__pO = 0
+                PaymentGatewayInterfaceFactory__m_getInstance_1__pO__xHttpServletRequest = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            PaymentGatewayInterfaceFactory__m_getInstance_1__pO = 0
+            PaymentGatewayInterfaceFactory__m_getInstance_1__pO__xHttpServletRequest = 0
             EXIT FUNCTION
         END IF
-    PaymentGatewayInterfaceFactory__m_getInstance_1__pO = 0
+    PaymentGatewayInterfaceFactory__m_getInstance_1__pO__xHttpServletRequest = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PaymentGatewayInterfaceFactory__m_getInstance_1__pO&& (this AS _INTEGER64, p_paymentType AS _INTEGER64)
+FUNCTION PaymentGatewayInterfaceFactory__m_getInstance_1__pO__xBasicPaymentType&& (this AS _INTEGER64, p_paymentType AS _INTEGER64)
     DIM l_paymentType AS _INTEGER64
     DIM l_hashMap AS _INTEGER64
     l_paymentType = p_paymentType
         l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0)
         IF (jexc <> 0) THEN
-            PaymentGatewayInterfaceFactory__m_getInstance_1__pO = 0
+            PaymentGatewayInterfaceFactory__m_getInstance_1__pO__xBasicPaymentType = 0
             EXIT FUNCTION
         END IF
         jdis = jm_put_2__hSS((l_hashMap), jm_toString_0(PaymentGatewayData__sget_NAME), jm_getName_0((l_paymentType)))
         IF (jexc <> 0) THEN
-            PaymentGatewayInterfaceFactory__m_getInstance_1__pO = 0
+            PaymentGatewayInterfaceFactory__m_getInstance_1__pO__xBasicPaymentType = 0
             EXIT FUNCTION
         END IF
-        PaymentGatewayInterfaceFactory__m_getInstance_1__pO = jm_getInstance_1__hO((this), (l_hashMap))
+        PaymentGatewayInterfaceFactory__m_getInstance_1__pO__xBasicPaymentType = jm_getInstance_1__hO__xHashMap((this), (l_hashMap))
         EXIT FUNCTION
-    PaymentGatewayInterfaceFactory__m_getInstance_1__pO = 0
+    PaymentGatewayInterfaceFactory__m_getInstance_1__pO__xBasicPaymentType = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PaymentGatewayInterfaceFactory__m_getInstance_1__pO&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
+FUNCTION PaymentGatewayInterfaceFactory__m_getInstance_1__pO__xHashMap&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
     DIM l_hashMap AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
     DIM l_gatewayName AS _INTEGER64
@@ -131,7 +131,7 @@ FUNCTION PaymentGatewayInterfaceFactory__m_getInstance_1__pO&& (this AS _INTEGER
     l_hashMap = p_hashMap
         l_commonStrings = CommonStrings__s_getInstance_0
         IF (jexc <> 0) THEN
-            PaymentGatewayInterfaceFactory__m_getInstance_1__pO = 0
+            PaymentGatewayInterfaceFactory__m_getInstance_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         DO
@@ -153,7 +153,7 @@ FUNCTION PaymentGatewayInterfaceFactory__m_getInstance_1__pO&& (this AS _INTEGER
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            PaymentGatewayInterfaceFactory__m_getInstance_1__pO = jm_getInstance_1__hO((l_paymentGatewayInterfaceFactoryInterface), (l_hashMap))
+            PaymentGatewayInterfaceFactory__m_getInstance_1__pO__xHashMap = jm_getInstance_1__hO__xHashMap((l_paymentGatewayInterfaceFactoryInterface), (l_hashMap))
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -163,21 +163,21 @@ FUNCTION PaymentGatewayInterfaceFactory__m_getInstance_1__pO&& (this AS _INTEGER
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PAYMENTERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(PaymentGatewayInterfaceFactory__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_GET_INSTANCE((l_commonStrings)), (l_e))
                 IF (jexc <> 0) THEN
-                    PaymentGatewayInterfaceFactory__m_getInstance_1__pO = 0
+                    PaymentGatewayInterfaceFactory__m_getInstance_1__pO__xHashMap = 0
                     EXIT FUNCTION
                 END IF
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
-                PaymentGatewayInterfaceFactory__m_getInstance_1__pO = 0
+                PaymentGatewayInterfaceFactory__m_getInstance_1__pO__xHashMap = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            PaymentGatewayInterfaceFactory__m_getInstance_1__pO = 0
+            PaymentGatewayInterfaceFactory__m_getInstance_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-    PaymentGatewayInterfaceFactory__m_getInstance_1__pO = 0
+    PaymentGatewayInterfaceFactory__m_getInstance_1__pO__xHashMap = 0
     EXIT FUNCTION
 END FUNCTION
 

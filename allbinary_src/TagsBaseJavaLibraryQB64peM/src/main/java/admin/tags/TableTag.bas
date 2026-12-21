@@ -84,11 +84,11 @@ FUNCTION TableTag__m_isEnabled_0&& (this AS _INTEGER64)
     TableTag__m_isEnabled_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TableTag__m_setTagHelperFactory_1__pO&& (this AS _INTEGER64, p_tagHelperFactoryInterface AS _INTEGER64)
+FUNCTION TableTag__m_setTagHelperFactory_1__pO__xTagHelperFactoryInterface&& (this AS _INTEGER64, p_tagHelperFactoryInterface AS _INTEGER64)
     DIM l_tagHelperFactoryInterface AS _INTEGER64
     l_tagHelperFactoryInterface = p_tagHelperFactoryInterface
         jdis = TableTag__uset_tagHelperFactoryInterface((this), (l_tagHelperFactoryInterface))
-    TableTag__m_setTagHelperFactory_1__pO = 0
+    TableTag__m_setTagHelperFactory_1__pO__xTagHelperFactoryInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TableTag__m_getTagHelperFactoryInterface_0&& (this AS _INTEGER64)
@@ -97,11 +97,11 @@ FUNCTION TableTag__m_getTagHelperFactoryInterface_0&& (this AS _INTEGER64)
     TableTag__m_getTagHelperFactoryInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TableTag__m_setTagRequestHelperFactory_1__pO&& (this AS _INTEGER64, p_tagHelperFactoryInterface AS _INTEGER64)
+FUNCTION TableTag__m_setTagRequestHelperFactory_1__pO__xTagHelperFactoryInterface&& (this AS _INTEGER64, p_tagHelperFactoryInterface AS _INTEGER64)
     DIM l_tagHelperFactoryInterface AS _INTEGER64
     l_tagHelperFactoryInterface = p_tagHelperFactoryInterface
         jdis = TableTag__uset_tagRequestHelperFactoryInterface((this), (l_tagHelperFactoryInterface))
-    TableTag__m_setTagRequestHelperFactory_1__pO = 0
+    TableTag__m_setTagRequestHelperFactory_1__pO__xTagHelperFactoryInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TableTag__m_getTagRequestHelperFactoryInterface_0&& (this AS _INTEGER64)
@@ -110,11 +110,11 @@ FUNCTION TableTag__m_getTagRequestHelperFactoryInterface_0&& (this AS _INTEGER64
     TableTag__m_getTagRequestHelperFactoryInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TableTag__m_setCurrent_1__pO&& (this AS _INTEGER64, p_current AS _INTEGER64)
+FUNCTION TableTag__m_setCurrent_1__pO__xInteger&& (this AS _INTEGER64, p_current AS _INTEGER64)
     DIM l_current AS _INTEGER64
     l_current = p_current
         jdis = TableTag__uset_current((this), (l_current))
-    TableTag__m_setCurrent_1__pO = 0
+    TableTag__m_setCurrent_1__pO__xInteger = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TableTag__m_getCurrent_0&& (this AS _INTEGER64)
@@ -123,11 +123,11 @@ FUNCTION TableTag__m_getCurrent_0&& (this AS _INTEGER64)
     TableTag__m_getCurrent_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TableTag__m_setTotal_1__pO&& (this AS _INTEGER64, p_total AS _INTEGER64)
+FUNCTION TableTag__m_setTotal_1__pO__xInteger&& (this AS _INTEGER64, p_total AS _INTEGER64)
     DIM l_total AS _INTEGER64
     l_total = p_total
         jdis = TableTag__uset_total((this), (l_total))
-    TableTag__m_setTotal_1__pO = 0
+    TableTag__m_setTotal_1__pO__xInteger = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TableTag__m_getTotal_0&& (this AS _INTEGER64)

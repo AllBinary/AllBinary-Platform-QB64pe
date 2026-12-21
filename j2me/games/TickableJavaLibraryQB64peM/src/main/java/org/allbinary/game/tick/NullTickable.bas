@@ -77,10 +77,10 @@ FUNCTION NullTickable__s_getInstance_0&&
     NullTickable__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullTickable__m_processTick_1__pO&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
+FUNCTION NullTickable__m_processTick_1__pO__xAllBinaryLayerManager&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
     DIM l_allBinaryLayerManager AS _INTEGER64
     l_allBinaryLayerManager = p_allBinaryLayerManager
-    NullTickable__m_processTick_1__pO = 0
+    NullTickable__m_processTick_1__pO__xAllBinaryLayerManager = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullTickable__m_getName_0&& (this AS _INTEGER64)

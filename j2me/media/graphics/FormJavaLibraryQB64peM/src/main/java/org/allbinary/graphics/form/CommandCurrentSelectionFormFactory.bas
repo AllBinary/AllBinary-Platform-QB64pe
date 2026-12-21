@@ -76,7 +76,7 @@ FUNCTION CommandCurrentSelectionFormFactory__s_getInstance_8__pSAOOIZOO&& (p_tit
                 CommandCurrentSelectionFormFactory__s_getInstance_8__pSAOOIZOO = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_init_2__hOO((l_scrollSelectionForm), (l_rectangle), (l_formType))
+            jdis = jm_init_2__hOO__xRectangle_FormType((l_scrollSelectionForm), (l_rectangle), (l_formType))
             IF (jexc <> 0) THEN
                 CommandCurrentSelectionFormFactory__s_getInstance_8__pSAOOIZOO = 0
                 EXIT FUNCTION

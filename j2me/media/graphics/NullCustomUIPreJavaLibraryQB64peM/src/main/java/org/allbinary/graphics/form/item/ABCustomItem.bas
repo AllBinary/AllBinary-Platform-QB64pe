@@ -71,30 +71,30 @@ FUNCTION ABCustomItem__new_3&& (p_label AS _INTEGER64, p_backgroundBasicColor AS
     ABCustomItem__new_3 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ABCustomItem__m_setOwner_1__pO&& (this AS _INTEGER64, p_owner AS _INTEGER64)
+FUNCTION ABCustomItem__m_setOwner_1__pO__xScreen&& (this AS _INTEGER64, p_owner AS _INTEGER64)
     DIM l_owner AS _INTEGER64
     l_owner = p_owner
-    ABCustomItem__m_setOwner_1__pO = 0
+    ABCustomItem__m_setOwner_1__pO__xScreen = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ABCustomItem__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION ABCustomItem__m_paintXY_3__pOII__xGraphics_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-    ABCustomItem__m_paintXY_3__pOII = 0
+    ABCustomItem__m_paintXY_3__pOII__xGraphics_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ABCustomItem__m_paintUnselected_3__pOII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION ABCustomItem__m_paintUnselected_3__pOII__xGraphics_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-    ABCustomItem__m_paintUnselected_3__pOII = 0
+    ABCustomItem__m_paintUnselected_3__pOII__xGraphics_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ABCustomItem__m_isFocusable_0&& (this AS _INTEGER64)
@@ -151,10 +151,10 @@ FUNCTION ABCustomItem__m_getMinimumHeight_0&& (this AS _INTEGER64)
     ABCustomItem__m_getMinimumHeight_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ABCustomItem__m_preMeasurement_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION ABCustomItem__m_preMeasurement_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    ABCustomItem__m_preMeasurement_1__pO = 0
+    ABCustomItem__m_preMeasurement_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 

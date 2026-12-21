@@ -43,12 +43,12 @@ FUNCTION OrderHistoryTag__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = OrderHistoryTag__initFields((this))
-        jdis = jm_setTagHelperFactory_1__hO((this), OrderHistoryHelperFactory__new_0)
+        jdis = jm_setTagHelperFactory_1__hO__xOrderHistoryHelperFactory((this), OrderHistoryHelperFactory__new_0)
         IF (jexc <> 0) THEN
             OrderHistoryTag__init_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setTagRequestHelperFactory_1__hO((this), OrderHistoryRequestHelperFactory__new_0)
+        jdis = jm_setTagRequestHelperFactory_1__hO__xOrderHistoryRequestHelperFactory((this), OrderHistoryRequestHelperFactory__new_0)
         IF (jexc <> 0) THEN
             OrderHistoryTag__init_0 = 0
             EXIT FUNCTION
@@ -118,12 +118,12 @@ FUNCTION OrderHistoryTag__m_setOrderStatus_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_method = jm_getMethod_2__hSA((l_helperClass), jr_str("setOrderStatus"), (l_methodParams))
+                l_method = jm_getMethod_2__hSA__xString_ClassA((l_helperClass), jr_str("setOrderStatus"), (l_methodParams))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
                 l_methodArgs = jr_ain4(jr_newArray(1), 0, OrderHistoryTag__uget_status((this)), 0, 0, 0)
-                l_result = jm_invoke_2__hOA((l_method), (l_anyType), (l_methodArgs))
+                l_result = jm_invoke_2__hOA__xAny_AnyA((l_method), (l_anyType), (l_methodArgs))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF

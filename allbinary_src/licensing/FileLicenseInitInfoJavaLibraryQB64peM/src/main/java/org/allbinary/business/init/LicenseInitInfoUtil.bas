@@ -109,7 +109,7 @@ FUNCTION LicenseInitInfoUtil__m_setFilePath_1__pS&& (this AS _INTEGER64, p_fileP
     LicenseInitInfoUtil__m_setFilePath_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LicenseInitInfoUtil__m_write_1__pO&& (this AS _INTEGER64, p_initData AS _INTEGER64)
+FUNCTION LicenseInitInfoUtil__m_write_1__pO__xLicenseInitInfo&& (this AS _INTEGER64, p_initData AS _INTEGER64)
     DIM l_initData AS _INTEGER64
     DIM l_tsUtil AS _INTEGER64
     DIM l_dataOutputStream AS _INTEGER64
@@ -123,7 +123,7 @@ FUNCTION LicenseInitInfoUtil__m_write_1__pO&& (this AS _INTEGER64, p_initData AS
         IF (LicenseInitInfoUtil__uget_filePath((this)) = jgetf_EMPTY_STRING(LicenseInitInfoUtil__uget_stringUtil((this)))) THEN
             jdis = LicenseInitInfoUtil__uset_filePath((this), jr_concat(URLGLOBALS__s_getMainPath_0, jgetf_INIT_PATH(PATH_GLOBALS__s_getInstance_0)))
             IF (jexc <> 0) THEN
-                LicenseInitInfoUtil__m_write_1__pO = 0
+                LicenseInitInfoUtil__m_write_1__pO__xLicenseInitInfo = 0
                 EXIT FUNCTION
             END IF
         END IF
@@ -140,7 +140,7 @@ FUNCTION LicenseInitInfoUtil__m_write_1__pO&& (this AS _INTEGER64, p_initData AS
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_writeUTF_1__hS((l_dataOutputStream), DatabaseEncoder__s_encode_1__hA((l_licenseIdCrypted)))
+            jdis = jm_writeUTF_1__hS((l_dataOutputStream), DatabaseEncoder__s_encode_1__hA__xbyteA((l_licenseIdCrypted)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -168,7 +168,7 @@ FUNCTION LicenseInitInfoUtil__m_write_1__pO&& (this AS _INTEGER64, p_initData AS
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_writeUTF_1__hS((l_dataOutputStream), DatabaseEncoder__s_encode_1__hA((l_licenseServerCrypted)))
+                jdis = jm_writeUTF_1__hS((l_dataOutputStream), DatabaseEncoder__s_encode_1__hA__xbyteA((l_licenseServerCrypted)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -183,25 +183,25 @@ FUNCTION LicenseInitInfoUtil__m_write_1__pO&& (this AS _INTEGER64, p_initData AS
             jexc = 0
             jdis = jm_put_4__hSOSU(LicenseInitInfoUtil__uget_logUtil((this)), jr_concat(jr_str("Command Failed: "), LicenseInitInfoUtil__uget_INITFILENAME((this))), (this), jr_str("write"), (l_e))
             IF (jexc <> 0) THEN
-                LicenseInitInfoUtil__m_write_1__pO = 0
+                LicenseInitInfoUtil__m_write_1__pO__xLicenseInitInfo = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_delete_2__hSS(FileStreamFactory__s_getInstance_0, LicenseInitInfoUtil__uget_filePath((this)), LicenseInitInfoUtil__uget_INITFILENAME((this)))
             IF (jexc <> 0) THEN
-                LicenseInitInfoUtil__m_write_1__pO = 0
+                LicenseInitInfoUtil__m_write_1__pO__xLicenseInitInfo = 0
                 EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
-                LicenseInitInfoUtil__m_write_1__pO = 0
+                LicenseInitInfoUtil__m_write_1__pO__xLicenseInitInfo = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            LicenseInitInfoUtil__m_write_1__pO = 0
+            LicenseInitInfoUtil__m_write_1__pO__xLicenseInitInfo = 0
             EXIT FUNCTION
         END IF
-    LicenseInitInfoUtil__m_write_1__pO = 0
+    LicenseInitInfoUtil__m_write_1__pO__xLicenseInitInfo = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LicenseInitInfoUtil__m_read_0&& (this AS _INTEGER64)

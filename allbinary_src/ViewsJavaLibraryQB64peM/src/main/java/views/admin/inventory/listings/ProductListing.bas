@@ -91,7 +91,7 @@ FUNCTION ProductListing__new_1&& (p_searchRequest AS _INTEGER64)
     ProductListing__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ProductListing__m_getHashSet_1__pO&& (this AS _INTEGER64, p_storeFront AS _INTEGER64)
+FUNCTION ProductListing__m_getHashSet_1__pO__xStoreFrontInterface&& (this AS _INTEGER64, p_storeFront AS _INTEGER64)
     DIM l_storeFront AS _INTEGER64
     DIM l_inventoryColumnUtil AS _INTEGER64
     DIM l_keywords AS _INTEGER64
@@ -106,22 +106,22 @@ FUNCTION ProductListing__m_getHashSet_1__pO&& (this AS _INTEGER64, p_storeFront 
     l_storeFront = p_storeFront
         l_inventoryColumnUtil = InventoryColumnUtil__s_getInstance_0
         IF (jexc <> 0) THEN
-            ProductListing__m_getHashSet_1__pO = 0
+            ProductListing__m_getHashSet_1__pO__xStoreFrontInterface = 0
             EXIT FUNCTION
         END IF
         l_keywords = jm_getColumnWhereLike_3__hOSS((l_inventoryColumnUtil), ProductListing__uget_inventory((this)), jm_getCategoryPath_0((l_storeFront)), jgetf_KEYWORDS(ProductListing__uget_basicItemData((this))))
         IF (jexc <> 0) THEN
-            ProductListing__m_getHashSet_1__pO = 0
+            ProductListing__m_getHashSet_1__pO__xStoreFrontInterface = 0
             EXIT FUNCTION
         END IF
         l_subStoreVector = jm_getSubStores_0((l_storeFront))
         IF (jexc <> 0) THEN
-            ProductListing__m_getHashSet_1__pO = 0
+            ProductListing__m_getHashSet_1__pO__xStoreFrontInterface = 0
             EXIT FUNCTION
         END IF
         l_size = jm_size_0((l_subStoreVector))
         IF (jexc <> 0) THEN
-            ProductListing__m_getHashSet_1__pO = 0
+            ProductListing__m_getHashSet_1__pO__xStoreFrontInterface = 0
             EXIT FUNCTION
         END IF
         
@@ -143,28 +143,28 @@ FUNCTION ProductListing__m_getHashSet_1__pO&& (this AS _INTEGER64, p_storeFront 
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_addAllList_1__hO((l_keywords), (l_substoreKeywords))
+            jdis = jm_addAllList_1__hO__xBasicArrayList((l_keywords), (l_substoreKeywords))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            ProductListing__m_getHashSet_1__pO = 0
+            ProductListing__m_getHashSet_1__pO__xStoreFrontInterface = 0
             EXIT FUNCTION
         END IF
         l_uniqueTokens = UniqueTokens__new_0
         IF (jexc <> 0) THEN
-            ProductListing__m_getHashSet_1__pO = 0
+            ProductListing__m_getHashSet_1__pO__xStoreFrontInterface = 0
             EXIT FUNCTION
         END IF
-        l_keywordHashSet = jm_getWhithoutDashesAndSkipNumberOnlyTokens_1__hO((l_uniqueTokens), (l_keywords))
+        l_keywordHashSet = jm_getWhithoutDashesAndSkipNumberOnlyTokens_1__hO__xBasicArrayList((l_uniqueTokens), (l_keywords))
         IF (jexc <> 0) THEN
-            ProductListing__m_getHashSet_1__pO = 0
+            ProductListing__m_getHashSet_1__pO__xStoreFrontInterface = 0
             EXIT FUNCTION
         END IF
-        ProductListing__m_getHashSet_1__pO = l_keywordHashSet
+        ProductListing__m_getHashSet_1__pO__xStoreFrontInterface = l_keywordHashSet
         EXIT FUNCTION
-    ProductListing__m_getHashSet_1__pO = 0
+    ProductListing__m_getHashSet_1__pO__xStoreFrontInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ProductListing__m_savePage_2__pSS&& (this AS _INTEGER64, p_file AS _INTEGER64, p_data AS _INTEGER64)
@@ -199,7 +199,7 @@ FUNCTION ProductListing__m_savePage_2__pSS&& (this AS _INTEGER64, p_file AS _INT
             EXIT FUNCTION
         END IF
         IF (jm_exists_0((l_newFile)) <> 0) THEN
-            l_idOutData = jm_getInstanceForAbFile_1__hO(DataOutputStreamFactory__s_getInstance_0, (l_newFile))
+            l_idOutData = jm_getInstanceForAbFile_1__hO__xAbFile(DataOutputStreamFactory__s_getInstance_0, (l_newFile))
             IF (jexc <> 0) THEN
                 ProductListing__m_savePage_2__pSS = 0
                 EXIT FUNCTION
@@ -214,7 +214,7 @@ FUNCTION ProductListing__m_savePage_2__pSS&& (this AS _INTEGER64, p_file AS _INT
                 ProductListing__m_savePage_2__pSS = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_close_1__hO(StreamUtil__s_getInstance_0, (l_idOutData))
+            jdis = jm_close_1__hO__xAbDataOutputStream(StreamUtil__s_getInstance_0, (l_idOutData))
             IF (jexc <> 0) THEN
                 ProductListing__m_savePage_2__pSS = 0
                 EXIT FUNCTION
@@ -236,7 +236,7 @@ FUNCTION ProductListing__m_savePage_2__pSS&& (this AS _INTEGER64, p_file AS _INT
     ProductListing__m_savePage_2__pSS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ProductListing__m_create_4__pSOOO&& (this AS _INTEGER64, p_keywordData AS _INTEGER64, p_keywordFilenameHashMap AS _INTEGER64, p_vector AS _INTEGER64, p_staticPath AS _INTEGER64)
+FUNCTION ProductListing__m_create_4__pSOOO__xString_HashMap_BasicArrayList_AbPath&& (this AS _INTEGER64, p_keywordData AS _INTEGER64, p_keywordFilenameHashMap AS _INTEGER64, p_vector AS _INTEGER64, p_staticPath AS _INTEGER64)
     DIM l_keywordData AS _INTEGER64
     DIM l_keywordFilenameHashMap AS _INTEGER64
     DIM l_vector AS _INTEGER64
@@ -258,62 +258,62 @@ FUNCTION ProductListing__m_create_4__pSOOO&& (this AS _INTEGER64, p_keywordData 
     l_staticPath = p_staticPath
         l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            ProductListing__m_create_4__pSOOO = 0
+            ProductListing__m_create_4__pSOOO__xString_HashMap_BasicArrayList_AbPath = 0
             EXIT FUNCTION
         END IF
         l_hashMap = SpecialCharacterUtil__s_getHashMap_0
         IF (jexc <> 0) THEN
-            ProductListing__m_create_4__pSOOO = 0
+            ProductListing__m_create_4__pSOOO__xString_HashMap_BasicArrayList_AbPath = 0
             EXIT FUNCTION
         END IF
         jdis = jm_put_2__hSS((l_hashMap), jgetf_SPACE(CommonSeps__s_getInstance_0), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
         IF (jexc <> 0) THEN
-            ProductListing__m_create_4__pSOOO = 0
+            ProductListing__m_create_4__pSOOO__xString_HashMap_BasicArrayList_AbPath = 0
             EXIT FUNCTION
         END IF
         l_pageName = jm_all_1__hS(Replace__new_1((l_hashMap)), (l_keywordData))
         IF (jexc <> 0) THEN
-            ProductListing__m_create_4__pSOOO = 0
+            ProductListing__m_create_4__pSOOO__xString_HashMap_BasicArrayList_AbPath = 0
             EXIT FUNCTION
         END IF
         l_searchParams = jm_getParams_0(ProductListing__uget_searchRequest((this)))
         IF (jexc <> 0) THEN
-            ProductListing__m_create_4__pSOOO = 0
+            ProductListing__m_create_4__pSOOO__xString_HashMap_BasicArrayList_AbPath = 0
             EXIT FUNCTION
         END IF
         jdis = jm_add_2__hSS((l_searchParams), jgetf_KEYWORDS(ProductListing__uget_basicItemData((this))), (l_keywordData))
         IF (jexc <> 0) THEN
-            ProductListing__m_create_4__pSOOO = 0
+            ProductListing__m_create_4__pSOOO__xString_HashMap_BasicArrayList_AbPath = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setStartPage_1__hS((l_searchParams), jgetf_ZERO(CommonPhoneStrings__s_getInstance_0))
         IF (jexc <> 0) THEN
-            ProductListing__m_create_4__pSOOO = 0
+            ProductListing__m_create_4__pSOOO__xString_HashMap_BasicArrayList_AbPath = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setParams_1__hO(ProductListing__uget_searchRequest((this)), (l_searchParams))
+        jdis = jm_setParams_1__hO__xSearchParams(ProductListing__uget_searchRequest((this)), (l_searchParams))
         IF (jexc <> 0) THEN
-            ProductListing__m_create_4__pSOOO = 0
+            ProductListing__m_create_4__pSOOO__xString_HashMap_BasicArrayList_AbPath = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setFileBaseName_1__hS(ProductListing__uget_searchRequest((this)), (l_pageName))
         IF (jexc <> 0) THEN
-            ProductListing__m_create_4__pSOOO = 0
+            ProductListing__m_create_4__pSOOO__xString_HashMap_BasicArrayList_AbPath = 0
             EXIT FUNCTION
         END IF
         l_abeClientInformation = ServiceClientInformationInterfaceFactory__s_getInstance_0
         IF (jexc <> 0) THEN
-            ProductListing__m_create_4__pSOOO = 0
+            ProductListing__m_create_4__pSOOO__xString_HashMap_BasicArrayList_AbPath = 0
             EXIT FUNCTION
         END IF
         l_inventorySearchUtil = InventorySearchUtil__s_getInstance_0
         IF (jexc <> 0) THEN
-            ProductListing__m_create_4__pSOOO = 0
+            ProductListing__m_create_4__pSOOO__xString_HashMap_BasicArrayList_AbPath = 0
             EXIT FUNCTION
         END IF
-        l_productListingPages = jm_search_3__hOOO((l_inventorySearchUtil), (l_abeClientInformation), ProductListing__uget_searchRequest((this)), (l_vector))
+        l_productListingPages = jm_search_3__hOOO__xAbeClientInformationInterface_SearchRequest_BasicArrayList((l_inventorySearchUtil), (l_abeClientInformation), ProductListing__uget_searchRequest((this)), (l_vector))
         IF (jexc <> 0) THEN
-            ProductListing__m_create_4__pSOOO = 0
+            ProductListing__m_create_4__pSOOO__xString_HashMap_BasicArrayList_AbPath = 0
             EXIT FUNCTION
         END IF
         
@@ -378,7 +378,7 @@ FUNCTION ProductListing__m_create_4__pSOOO&& (this AS _INTEGER64, p_keywordData 
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jnot(jm_create_1__hO(ProductListing__uget_directory((this)), (l_staticPath))) <> 0) THEN
+            IF (jnot(jm_create_1__hO__xAbPath(ProductListing__uget_directory((this)), (l_staticPath))) <> 0) THEN
                 jdis = jthrow(Exception__new_1(jr_concat(jr_str("Could Not Create Directory: "), jr_strOf((l_staticPath)))))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -390,13 +390,13 @@ FUNCTION ProductListing__m_create_4__pSOOO&& (this AS _INTEGER64, p_keywordData 
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            ProductListing__m_create_4__pSOOO = 0
+            ProductListing__m_create_4__pSOOO__xString_HashMap_BasicArrayList_AbPath = 0
             EXIT FUNCTION
         END IF
-    ProductListing__m_create_4__pSOOO = 0
+    ProductListing__m_create_4__pSOOO__xString_HashMap_BasicArrayList_AbPath = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ProductListing__m_addStaticPageInfoToDatabase_2__pOO&& (this AS _INTEGER64, p_storeFront AS _INTEGER64, p_keywordFilenameHashMap AS _INTEGER64)
+FUNCTION ProductListing__m_addStaticPageInfoToDatabase_2__pOO__xStoreFrontInterface_HashMap&& (this AS _INTEGER64, p_storeFront AS _INTEGER64, p_keywordFilenameHashMap AS _INTEGER64)
     DIM l_storeFront AS _INTEGER64
     DIM l_keywordFilenameHashMap AS _INTEGER64
     DIM l_keywordHashSet AS _INTEGER64
@@ -411,12 +411,12 @@ FUNCTION ProductListing__m_addStaticPageInfoToDatabase_2__pOO&& (this AS _INTEGE
     l_keywordFilenameHashMap = p_keywordFilenameHashMap
         l_keywordHashSet = jm_keySet_0((l_keywordFilenameHashMap))
         IF (jexc <> 0) THEN
-            ProductListing__m_addStaticPageInfoToDatabase_2__pOO = 0
+            ProductListing__m_addStaticPageInfoToDatabase_2__pOO__xStoreFrontInterface_HashMap = 0
             EXIT FUNCTION
         END IF
         l_keywordArray = jm_toArray_0((l_keywordHashSet))
         IF (jexc <> 0) THEN
-            ProductListing__m_addStaticPageInfoToDatabase_2__pOO = 0
+            ProductListing__m_addStaticPageInfoToDatabase_2__pOO__xStoreFrontInterface_HashMap = 0
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_keywordArray))
@@ -455,16 +455,16 @@ FUNCTION ProductListing__m_addStaticPageInfoToDatabase_2__pOO&& (this AS _INTEGE
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_insert_1__hO(ProductListing__uget_staticPages((this)), (l_insertVector))
+            jdis = jm_insert_1__hO__xBasicArrayList(ProductListing__uget_staticPages((this)), (l_insertVector))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            ProductListing__m_addStaticPageInfoToDatabase_2__pOO = 0
+            ProductListing__m_addStaticPageInfoToDatabase_2__pOO__xStoreFrontInterface_HashMap = 0
             EXIT FUNCTION
         END IF
-    ProductListing__m_addStaticPageInfoToDatabase_2__pOO = 0
+    ProductListing__m_addStaticPageInfoToDatabase_2__pOO__xStoreFrontInterface_HashMap = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ProductListing__m_generateAll_0&& (this AS _INTEGER64)
@@ -516,7 +516,7 @@ FUNCTION ProductListing__m_generateAll_0&& (this AS _INTEGER64)
                     EXIT DO
                 END IF
             END IF
-            l_keywordHashSet = jm_getHashSet_1__hO((this), (l_storeFront))
+            l_keywordHashSet = jm_getHashSet_1__hO__xStoreFrontInterface((this), (l_storeFront))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -573,7 +573,7 @@ FUNCTION ProductListing__m_generateAll_0&& (this AS _INTEGER64)
                     EXIT DO
                 END IF
                 IF (jm_length_0((l_keywordData)) > 1) THEN
-                    jdis = jm_create_4__hSOOO((this), (l_keywordData), (l_keywordFilenameHashMap), (l_vector), (l_staticPath))
+                    jdis = jm_create_4__hSOOO__xString_HashMap_BasicArrayList_AbPath((this), (l_keywordData), (l_keywordFilenameHashMap), (l_vector), (l_staticPath))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -582,7 +582,7 @@ FUNCTION ProductListing__m_generateAll_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_addStaticPageInfoToDatabase_2__hOO((this), (l_storeFront), (l_keywordFilenameHashMap))
+            jdis = jm_addStaticPageInfoToDatabase_2__hOO__xStoreFrontInterface_HashMap((this), (l_storeFront), (l_keywordFilenameHashMap))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

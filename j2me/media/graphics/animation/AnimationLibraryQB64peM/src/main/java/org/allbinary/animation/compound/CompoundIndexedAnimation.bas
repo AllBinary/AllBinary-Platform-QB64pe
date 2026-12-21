@@ -119,10 +119,10 @@ FUNCTION CompoundIndexedAnimation__m_previousFrame_0&& (this AS _INTEGER64)
     CompoundIndexedAnimation__m_previousFrame_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CompoundIndexedAnimation__m_setSequence_1__pA&& (this AS _INTEGER64, p_sequence AS _INTEGER64)
+FUNCTION CompoundIndexedAnimation__m_setSequence_1__pA__xintA&& (this AS _INTEGER64, p_sequence AS _INTEGER64)
     DIM l_sequence AS _INTEGER64
     l_sequence = p_sequence
-    CompoundIndexedAnimation__m_setSequence_1__pA = 0
+    CompoundIndexedAnimation__m_setSequence_1__pA__xintA = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CompoundIndexedAnimation__m_getSequence_0&& (this AS _INTEGER64)
@@ -140,22 +140,22 @@ FUNCTION CompoundIndexedAnimation__m_nextFrame_0&& (this AS _INTEGER64)
     CompoundIndexedAnimation__m_nextFrame_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CompoundIndexedAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION CompoundIndexedAnimation__m_paintXY_3__pOII__xGraphics_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-        jdis = jm_paintXY_3__hOII(jr_aget(CompoundIndexedAnimation__uget_animationInterfaceArray((this)), jm_getIndex_0(CompoundIndexedAnimation__uget_circularIndexUtil((this)))), (l_graphics), (l_x), (l_y))
+        jdis = jm_paintXY_3__hOII__xGraphics_int_int(jr_aget(CompoundIndexedAnimation__uget_animationInterfaceArray((this)), jm_getIndex_0(CompoundIndexedAnimation__uget_circularIndexUtil((this)))), (l_graphics), (l_x), (l_y))
         IF (jexc <> 0) THEN
-            CompoundIndexedAnimation__m_paintXY_3__pOII = 0
+            CompoundIndexedAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
-    CompoundIndexedAnimation__m_paintXY_3__pOII = 0
+    CompoundIndexedAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CompoundIndexedAnimation__m_paintThreedXYZ_4__pOIII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64, p_z AS _INTEGER64)
+FUNCTION CompoundIndexedAnimation__m_paintThreedXYZ_4__pOIII__xGraphics_int_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64, p_z AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
@@ -164,12 +164,12 @@ FUNCTION CompoundIndexedAnimation__m_paintThreedXYZ_4__pOIII&& (this AS _INTEGER
     l_x = p_x
     l_y = p_y
     l_z = p_z
-        jdis = jm_paintThreedXYZ_4__hOIII(jr_aget(CompoundIndexedAnimation__uget_animationInterfaceArray((this)), jm_getIndex_0(CompoundIndexedAnimation__uget_circularIndexUtil((this)))), (l_graphics), (l_x), (l_y), (l_z))
+        jdis = jm_paintThreedXYZ_4__hOIII__xGraphics_int_int_int(jr_aget(CompoundIndexedAnimation__uget_animationInterfaceArray((this)), jm_getIndex_0(CompoundIndexedAnimation__uget_circularIndexUtil((this)))), (l_graphics), (l_x), (l_y), (l_z))
         IF (jexc <> 0) THEN
-            CompoundIndexedAnimation__m_paintThreedXYZ_4__pOIII = 0
+            CompoundIndexedAnimation__m_paintThreedXYZ_4__pOIII__xGraphics_int_int_int = 0
             EXIT FUNCTION
         END IF
-    CompoundIndexedAnimation__m_paintThreedXYZ_4__pOIII = 0
+    CompoundIndexedAnimation__m_paintThreedXYZ_4__pOIII__xGraphics_int_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CompoundIndexedAnimation__m_getCurrentAnimation_0&& (this AS _INTEGER64)
@@ -246,14 +246,14 @@ FUNCTION CompoundIndexedAnimation__m_getAnimationInterfaceArray_0&& (this AS _IN
     CompoundIndexedAnimation__m_getAnimationInterfaceArray_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CompoundIndexedAnimation__m_setAnimationInterfaceArray_1__pA&& (this AS _INTEGER64, p_animationInterfaceArray AS _INTEGER64)
+FUNCTION CompoundIndexedAnimation__m_setAnimationInterfaceArray_1__pA__xAnimationA&& (this AS _INTEGER64, p_animationInterfaceArray AS _INTEGER64)
     DIM l_animationInterfaceArray AS _INTEGER64
     l_animationInterfaceArray = p_animationInterfaceArray
         jdis = CompoundIndexedAnimation__uset_animationInterfaceArray((this), (l_animationInterfaceArray))
-    CompoundIndexedAnimation__m_setAnimationInterfaceArray_1__pA = 0
+    CompoundIndexedAnimation__m_setAnimationInterfaceArray_1__pA__xAnimationA = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CompoundIndexedAnimation__m_set_1__pO&& (this AS _INTEGER64, p_gl AS _INTEGER64)
+FUNCTION CompoundIndexedAnimation__m_set_1__pO__xGL&& (this AS _INTEGER64, p_gl AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     DIM l_index AS _INTEGER64
     DIM jfirst_N70214 AS _INTEGER64
@@ -266,16 +266,16 @@ FUNCTION CompoundIndexedAnimation__m_set_1__pO&& (this AS _INTEGER64, p_gl AS _I
                 IF (NOT (jr_predec(l_index) >= 0)) THEN
                     EXIT DO
                 END IF
-            jdis = jm_set_1__hO(jr_aget(CompoundIndexedAnimation__uget_animationInterfaceArray((this)), (l_index)), (l_gl))
+            jdis = jm_set_1__hO__xGL(jr_aget(CompoundIndexedAnimation__uget_animationInterfaceArray((this)), (l_index)), (l_gl))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            CompoundIndexedAnimation__m_set_1__pO = 0
+            CompoundIndexedAnimation__m_set_1__pO__xGL = 0
             EXIT FUNCTION
         END IF
-    CompoundIndexedAnimation__m_set_1__pO = 0
+    CompoundIndexedAnimation__m_set_1__pO__xGL = 0
     EXIT FUNCTION
 END FUNCTION
 

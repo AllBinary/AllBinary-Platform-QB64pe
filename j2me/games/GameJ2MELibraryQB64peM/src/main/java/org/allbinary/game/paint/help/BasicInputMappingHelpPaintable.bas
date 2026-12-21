@@ -68,7 +68,7 @@ FUNCTION BasicInputMappingHelpPaintable__new_2&& (p_gameInputMappingArray AS _IN
     BasicInputMappingHelpPaintable__new_2 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicInputMappingHelpPaintable__m_update_2__pOO&& (this AS _INTEGER64, p_selectedGameKey AS _INTEGER64, p_selectedInput AS _INTEGER64)
+FUNCTION BasicInputMappingHelpPaintable__m_update_2__pOO__xGameKey_Input&& (this AS _INTEGER64, p_selectedGameKey AS _INTEGER64, p_selectedInput AS _INTEGER64)
     DIM l_selectedGameKey AS _INTEGER64
     DIM l_selectedInput AS _INTEGER64
     DIM l_gameKeyMapping AS _INTEGER64
@@ -85,19 +85,19 @@ FUNCTION BasicInputMappingHelpPaintable__m_update_2__pOO&& (this AS _INTEGER64, 
     l_selectedInput = p_selectedInput
         l_gameKeyMapping = jm_getPersistentInputMappingInstance_0(PlatformInputMappingFactory__s_getInstance_0)
         IF (jexc <> 0) THEN
-            BasicInputMappingHelpPaintable__m_update_2__pOO = 0
+            BasicInputMappingHelpPaintable__m_update_2__pOO__xGameKey_Input = 0
             EXIT FUNCTION
         END IF
         l_EQUAL = jr_str(" = ")
         l_stringMaker = StringMaker__new_0
         IF (jexc <> 0) THEN
-            BasicInputMappingHelpPaintable__m_update_2__pOO = 0
+            BasicInputMappingHelpPaintable__m_update_2__pOO__xGameKey_Input = 0
             EXIT FUNCTION
         END IF
         l_size = jr_alen(BasicInputMappingHelpPaintable__uget_gameInputMappingArray((this)))
         l_keyInfo = jr_newArray((l_size))
         IF (jexc <> 0) THEN
-            BasicInputMappingHelpPaintable__m_update_2__pOO = 0
+            BasicInputMappingHelpPaintable__m_update_2__pOO__xGameKey_Input = 0
             EXIT FUNCTION
         END IF
         l_gameInputMapping = 0
@@ -122,7 +122,7 @@ FUNCTION BasicInputMappingHelpPaintable__m_update_2__pOO&& (this AS _INTEGER64, 
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_list = jm_getMappedInput_1__hO(jm_getInputMapping_0((l_gameKeyMapping)), (l_gameKey))
+            l_list = jm_getMappedInput_1__hO__xGameKey(jm_getInputMapping_0((l_gameKeyMapping)), (l_gameKey))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -130,24 +130,24 @@ FUNCTION BasicInputMappingHelpPaintable__m_update_2__pOO&& (this AS _INTEGER64, 
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jr_aset((l_keyInfo), (l_index), jm_toString_0(jm_append_1(jm_append_1__hS(jm_append_1__hS((l_stringMaker), jm_getName_0((l_gameInputMapping))), (l_EQUAL)), jr_strOf(jm_get_1__hO((this), (l_list))))))
+            jdis = jr_aset((l_keyInfo), (l_index), jm_toString_0(jm_append_1(jm_append_1__hS(jm_append_1__hS((l_stringMaker), jm_getName_0((l_gameInputMapping))), (l_EQUAL)), jr_strOf(jm_get_1__hO__xBasicArrayList((this), (l_list))))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            BasicInputMappingHelpPaintable__m_update_2__pOO = 0
+            BasicInputMappingHelpPaintable__m_update_2__pOO__xGameKey_Input = 0
             EXIT FUNCTION
         END IF
-        jdis = HelpPaintable__m_setInputInfoP_1__hA((this), (l_keyInfo))
+        jdis = HelpPaintable__m_setInputInfoP_1__hA__xStringA((this), (l_keyInfo))
         IF (jexc <> 0) THEN
-            BasicInputMappingHelpPaintable__m_update_2__pOO = 0
+            BasicInputMappingHelpPaintable__m_update_2__pOO__xGameKey_Input = 0
             EXIT FUNCTION
         END IF
-    BasicInputMappingHelpPaintable__m_update_2__pOO = 0
+    BasicInputMappingHelpPaintable__m_update_2__pOO__xGameKey_Input = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicInputMappingHelpPaintable__m_get_1__pO&& (this AS _INTEGER64, p_keyList AS _INTEGER64)
+FUNCTION BasicInputMappingHelpPaintable__m_get_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_keyList AS _INTEGER64)
     DIM l_keyList AS _INTEGER64
     DIM l_commonSeps AS _INTEGER64
     DIM l_stringBuffer AS _INTEGER64
@@ -159,19 +159,19 @@ FUNCTION BasicInputMappingHelpPaintable__m_get_1__pO&& (this AS _INTEGER64, p_ke
     l_keyList = p_keyList
         l_commonSeps = CommonSeps__s_getInstance_0
         IF (jexc <> 0) THEN
-            BasicInputMappingHelpPaintable__m_get_1__pO = 0
+            BasicInputMappingHelpPaintable__m_get_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            BasicInputMappingHelpPaintable__m_get_1__pO = 0
+            BasicInputMappingHelpPaintable__m_get_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         l_AND = jr_str("and ")
         l_key = 0
         l_size = jm_size_0((l_keyList))
         IF (jexc <> 0) THEN
-            BasicInputMappingHelpPaintable__m_get_1__pO = 0
+            BasicInputMappingHelpPaintable__m_get_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         
@@ -219,12 +219,12 @@ FUNCTION BasicInputMappingHelpPaintable__m_get_1__pO&& (this AS _INTEGER64, p_ke
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            BasicInputMappingHelpPaintable__m_get_1__pO = 0
+            BasicInputMappingHelpPaintable__m_get_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
-        BasicInputMappingHelpPaintable__m_get_1__pO = jm_toString_0((l_stringBuffer))
+        BasicInputMappingHelpPaintable__m_get_1__pO__xBasicArrayList = jm_toString_0((l_stringBuffer))
         EXIT FUNCTION
-    BasicInputMappingHelpPaintable__m_get_1__pO = 0
+    BasicInputMappingHelpPaintable__m_get_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
 

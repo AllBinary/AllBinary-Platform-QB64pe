@@ -72,17 +72,17 @@ FUNCTION WithNormalAttributePointerOpenGLProcessor__new_0&&
     WithNormalAttributePointerOpenGLProcessor__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WithNormalAttributePointerOpenGLProcessor__m_process_2__pOO&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_aObject3d AS _INTEGER64)
+FUNCTION WithNormalAttributePointerOpenGLProcessor__m_process_2__pOO__xGL10_Any&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_aObject3d AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     DIM l_aObject3d AS _INTEGER64
     l_gl = p_gl
     l_aObject3d = p_aObject3d
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            WithNormalAttributePointerOpenGLProcessor__m_process_2__pOO = 0
+            WithNormalAttributePointerOpenGLProcessor__m_process_2__pOO__xGL10_Any = 0
             EXIT FUNCTION
         END IF
-    WithNormalAttributePointerOpenGLProcessor__m_process_2__pOO = 0
+    WithNormalAttributePointerOpenGLProcessor__m_process_2__pOO__xGL10_Any = 0
     EXIT FUNCTION
 END FUNCTION
 

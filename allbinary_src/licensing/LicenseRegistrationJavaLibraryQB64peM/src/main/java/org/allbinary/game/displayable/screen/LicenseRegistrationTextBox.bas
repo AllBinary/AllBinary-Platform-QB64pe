@@ -100,35 +100,35 @@ FUNCTION LicenseRegistrationTextBox__new_3&& (p_cmdListener AS _INTEGER64, p_bac
     LicenseRegistrationTextBox__new_3 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LicenseRegistrationTextBox__m_initCommands_1__pO&& (this AS _INTEGER64, p_cmdListener AS _INTEGER64)
+FUNCTION LicenseRegistrationTextBox__m_initCommands_1__pO__xCommandListener&& (this AS _INTEGER64, p_cmdListener AS _INTEGER64)
     DIM l_cmdListener AS _INTEGER64
     l_cmdListener = p_cmdListener
         jdis = jm_removeAllCommands_0((this))
         IF (jexc <> 0) THEN
-            LicenseRegistrationTextBox__m_initCommands_1__pO = 0
+            LicenseRegistrationTextBox__m_initCommands_1__pO__xCommandListener = 0
             EXIT FUNCTION
         END IF
         jdis = jm_addCommand_1__hU((this), jgetf_CLOSE_AND_SHOW_GAME_CANVAS(GameCommandsFactory__s_getInstance_0))
         IF (jexc <> 0) THEN
-            LicenseRegistrationTextBox__m_initCommands_1__pO = 0
+            LicenseRegistrationTextBox__m_initCommands_1__pO__xCommandListener = 0
             EXIT FUNCTION
         END IF
         jdis = jm_addCommand_1__hU((this), jgetf_TOGGLE_KEYBOARD(GameCommandsFactory__s_getInstance_0))
         IF (jexc <> 0) THEN
-            LicenseRegistrationTextBox__m_initCommands_1__pO = 0
+            LicenseRegistrationTextBox__m_initCommands_1__pO__xCommandListener = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addCommand_1__hO((this), LicenseRegistrationTextBox__uget_SUBMIT_COMMAND((this)))
+        jdis = jm_addCommand_1__hO__xCommand((this), LicenseRegistrationTextBox__uget_SUBMIT_COMMAND((this)))
         IF (jexc <> 0) THEN
-            LicenseRegistrationTextBox__m_initCommands_1__pO = 0
+            LicenseRegistrationTextBox__m_initCommands_1__pO__xCommandListener = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setCommandListener_1__hO((this), (l_cmdListener))
+        jdis = jm_setCommandListener_1__hO__xCommandListener((this), (l_cmdListener))
         IF (jexc <> 0) THEN
-            LicenseRegistrationTextBox__m_initCommands_1__pO = 0
+            LicenseRegistrationTextBox__m_initCommands_1__pO__xCommandListener = 0
             EXIT FUNCTION
         END IF
-    LicenseRegistrationTextBox__m_initCommands_1__pO = 0
+    LicenseRegistrationTextBox__m_initCommands_1__pO__xCommandListener = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LicenseRegistrationTextBox__m_open_0&& (this AS _INTEGER64)
@@ -217,20 +217,20 @@ FUNCTION LicenseRegistrationTextBox__m_close_0&& (this AS _INTEGER64)
     LicenseRegistrationTextBox__m_close_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LicenseRegistrationTextBox__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION LicenseRegistrationTextBox__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-        jdis = CustomTextBox__m_paint_1__hO((this), (l_graphics))
+        jdis = CustomTextBox__m_paint_1__hO__xGraphics((this), (l_graphics))
         IF (jexc <> 0) THEN
-            LicenseRegistrationTextBox__m_paint_1__pO = 0
+            LicenseRegistrationTextBox__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_paint_1__hO(LicenseRegistrationTextBox__uget_paintable((this)), (l_graphics))
+        jdis = jm_paint_1__hO__xGraphics(LicenseRegistrationTextBox__uget_paintable((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            LicenseRegistrationTextBox__m_paint_1__pO = 0
+            LicenseRegistrationTextBox__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    LicenseRegistrationTextBox__m_paint_1__pO = 0
+    LicenseRegistrationTextBox__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LicenseRegistrationTextBox__m_submit_0&& (this AS _INTEGER64)

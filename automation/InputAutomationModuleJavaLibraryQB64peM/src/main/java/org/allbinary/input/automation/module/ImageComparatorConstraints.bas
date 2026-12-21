@@ -46,7 +46,7 @@ FUNCTION ImageComparatorConstraints__init_1&& (this AS _INTEGER64, p_doImageComp
     END IF
     jdis = ImageComparatorConstraints__initFields((this))
         jdis = ImageComparatorConstraints__uset_doImageComparisonEveryNthFrame((this), (l_doImageComparisonEveryNthFrame))
-        jdis = jm_setAvoidVector_1__hO((this), BasicArrayListD__new_0)
+        jdis = jm_setAvoidVector_1__hO__xBasicArrayListD((this), BasicArrayListD__new_0)
         IF (jexc <> 0) THEN
             ImageComparatorConstraints__init_1 = 0
             EXIT FUNCTION
@@ -72,7 +72,7 @@ FUNCTION ImageComparatorConstraints__m_getAvoidVector_0&& (this AS _INTEGER64)
     ImageComparatorConstraints__m_getAvoidVector_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageComparatorConstraints__m_isColorAllowed_3__pIOO&& (this AS _INTEGER64, p_frame AS _INTEGER64, p_point AS _INTEGER64, p_color AS _INTEGER64)
+FUNCTION ImageComparatorConstraints__m_isColorAllowed_3__pIOO__xint_GPoint_Color&& (this AS _INTEGER64, p_frame AS _INTEGER64, p_point AS _INTEGER64, p_color AS _INTEGER64)
     DIM l_frame AS _INTEGER64
     DIM l_point AS _INTEGER64
     DIM l_color AS _INTEGER64
@@ -81,13 +81,13 @@ FUNCTION ImageComparatorConstraints__m_isColorAllowed_3__pIOO&& (this AS _INTEGE
     l_color = p_color
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            ImageComparatorConstraints__m_isColorAllowed_3__pIOO = 0
+            ImageComparatorConstraints__m_isColorAllowed_3__pIOO__xint_GPoint_Color = 0
             EXIT FUNCTION
         END IF
-    ImageComparatorConstraints__m_isColorAllowed_3__pIOO = 0
+    ImageComparatorConstraints__m_isColorAllowed_3__pIOO__xint_GPoint_Color = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageComparatorConstraints__m_isCollisionWithAvoidRectangles_1__pO&& (this AS _INTEGER64, p_rectangle AS _INTEGER64)
+FUNCTION ImageComparatorConstraints__m_isCollisionWithAvoidRectangles_1__pO__xRectangle&& (this AS _INTEGER64, p_rectangle AS _INTEGER64)
     DIM l_rectangle AS _INTEGER64
     DIM l_isCollsionWithAvoidRectangles AS _INTEGER64
     DIM l_avoidVector AS _INTEGER64
@@ -99,12 +99,12 @@ FUNCTION ImageComparatorConstraints__m_isCollisionWithAvoidRectangles_1__pO&& (t
         l_isCollsionWithAvoidRectangles = 0
         l_avoidVector = jm_getAvoidVector_0((this))
         IF (jexc <> 0) THEN
-            ImageComparatorConstraints__m_isCollisionWithAvoidRectangles_1__pO = 0
+            ImageComparatorConstraints__m_isCollisionWithAvoidRectangles_1__pO__xRectangle = 0
             EXIT FUNCTION
         END IF
         l_size = jm_size_0((l_avoidVector))
         IF (jexc <> 0) THEN
-            ImageComparatorConstraints__m_isCollisionWithAvoidRectangles_1__pO = 0
+            ImageComparatorConstraints__m_isCollisionWithAvoidRectangles_1__pO__xRectangle = 0
             EXIT FUNCTION
         END IF
         
@@ -122,20 +122,20 @@ FUNCTION ImageComparatorConstraints__m_isCollisionWithAvoidRectangles_1__pO&& (t
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (RectangleCollisionUtil__s_isCollision_2__hOO((l_avoidRectangle), (l_rectangle)) <> 0) THEN
+            IF (RectangleCollisionUtil__s_isCollision_2__hOO__xRectangle_Rectangle((l_avoidRectangle), (l_rectangle)) <> 0) THEN
                 l_isCollsionWithAvoidRectangles = 1
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            ImageComparatorConstraints__m_isCollisionWithAvoidRectangles_1__pO = 0
+            ImageComparatorConstraints__m_isCollisionWithAvoidRectangles_1__pO__xRectangle = 0
             EXIT FUNCTION
         END IF
-        ImageComparatorConstraints__m_isCollisionWithAvoidRectangles_1__pO = l_isCollsionWithAvoidRectangles
+        ImageComparatorConstraints__m_isCollisionWithAvoidRectangles_1__pO__xRectangle = l_isCollsionWithAvoidRectangles
         EXIT FUNCTION
-    ImageComparatorConstraints__m_isCollisionWithAvoidRectangles_1__pO = 0
+    ImageComparatorConstraints__m_isCollisionWithAvoidRectangles_1__pO__xRectangle = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageComparatorConstraints__m_isCollisionWithAvoidRectangles_1__pO&& (this AS _INTEGER64, p_point AS _INTEGER64)
+FUNCTION ImageComparatorConstraints__m_isCollisionWithAvoidRectangles_1__pO__xGPoint&& (this AS _INTEGER64, p_point AS _INTEGER64)
     DIM l_point AS _INTEGER64
     DIM l_isCollsionWithAvoidRectangles AS _INTEGER64
     DIM l_avoidVector AS _INTEGER64
@@ -147,12 +147,12 @@ FUNCTION ImageComparatorConstraints__m_isCollisionWithAvoidRectangles_1__pO&& (t
         l_isCollsionWithAvoidRectangles = 0
         l_avoidVector = jm_getAvoidVector_0((this))
         IF (jexc <> 0) THEN
-            ImageComparatorConstraints__m_isCollisionWithAvoidRectangles_1__pO = 0
+            ImageComparatorConstraints__m_isCollisionWithAvoidRectangles_1__pO__xGPoint = 0
             EXIT FUNCTION
         END IF
         l_size = jm_size_0((l_avoidVector))
         IF (jexc <> 0) THEN
-            ImageComparatorConstraints__m_isCollisionWithAvoidRectangles_1__pO = 0
+            ImageComparatorConstraints__m_isCollisionWithAvoidRectangles_1__pO__xGPoint = 0
             EXIT FUNCTION
         END IF
         
@@ -170,25 +170,25 @@ FUNCTION ImageComparatorConstraints__m_isCollisionWithAvoidRectangles_1__pO&& (t
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (RectangleCollisionUtil__s_isCollision_2__hOO((l_avoidRectangle), (l_point)) <> 0) THEN
+            IF (RectangleCollisionUtil__s_isCollision_2__hOO__xRectangle_GPoint((l_avoidRectangle), (l_point)) <> 0) THEN
                 l_isCollsionWithAvoidRectangles = 1
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            ImageComparatorConstraints__m_isCollisionWithAvoidRectangles_1__pO = 0
+            ImageComparatorConstraints__m_isCollisionWithAvoidRectangles_1__pO__xGPoint = 0
             EXIT FUNCTION
         END IF
-        ImageComparatorConstraints__m_isCollisionWithAvoidRectangles_1__pO = l_isCollsionWithAvoidRectangles
+        ImageComparatorConstraints__m_isCollisionWithAvoidRectangles_1__pO__xGPoint = l_isCollsionWithAvoidRectangles
         EXIT FUNCTION
-    ImageComparatorConstraints__m_isCollisionWithAvoidRectangles_1__pO = 0
+    ImageComparatorConstraints__m_isCollisionWithAvoidRectangles_1__pO__xGPoint = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageComparatorConstraints__m_setAvoidVector_1__pO&& (this AS _INTEGER64, p_avoidVector AS _INTEGER64)
+FUNCTION ImageComparatorConstraints__m_setAvoidVector_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_avoidVector AS _INTEGER64)
     DIM l_avoidVector AS _INTEGER64
     l_avoidVector = p_avoidVector
         jdis = ImageComparatorConstraints__uset_avoidVector((this), (l_avoidVector))
-    ImageComparatorConstraints__m_setAvoidVector_1__pO = 0
+    ImageComparatorConstraints__m_setAvoidVector_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageComparatorConstraints__m_getMaxNonMatchingPixelDeltas_0&& (this AS _INTEGER64)
@@ -224,15 +224,15 @@ FUNCTION ImageComparatorConstraints__m_isFrameAllowed_1__pI&& (this AS _INTEGER6
     ImageComparatorConstraints__m_isFrameAllowed_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageComparatorConstraints__m_isImageValid_1__pO&& (this AS _INTEGER64, p_bufferedImage AS _INTEGER64)
+FUNCTION ImageComparatorConstraints__m_isImageValid_1__pO__xBufferedImage&& (this AS _INTEGER64, p_bufferedImage AS _INTEGER64)
     DIM l_bufferedImage AS _INTEGER64
     l_bufferedImage = p_bufferedImage
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            ImageComparatorConstraints__m_isImageValid_1__pO = 0
+            ImageComparatorConstraints__m_isImageValid_1__pO__xBufferedImage = 0
             EXIT FUNCTION
         END IF
-    ImageComparatorConstraints__m_isImageValid_1__pO = 0
+    ImageComparatorConstraints__m_isImageValid_1__pO__xBufferedImage = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageComparatorConstraints__m_log_0&& (this AS _INTEGER64)

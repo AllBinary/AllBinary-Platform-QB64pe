@@ -73,12 +73,12 @@ FUNCTION NullParcelable__m_describeContents_0&& (this AS _INTEGER64)
     NullParcelable__m_describeContents_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullParcelable__m_writeToParcel_2__pOI&& (this AS _INTEGER64, p_dest AS _INTEGER64, p_flags AS _INTEGER64)
+FUNCTION NullParcelable__m_writeToParcel_2__pOI__xParcel_int&& (this AS _INTEGER64, p_dest AS _INTEGER64, p_flags AS _INTEGER64)
     DIM l_dest AS _INTEGER64
     DIM l_flags AS _INTEGER64
     l_dest = p_dest
     l_flags = p_flags
-    NullParcelable__m_writeToParcel_2__pOI = 0
+    NullParcelable__m_writeToParcel_2__pOI__xParcel_int = 0
     EXIT FUNCTION
 END FUNCTION
 

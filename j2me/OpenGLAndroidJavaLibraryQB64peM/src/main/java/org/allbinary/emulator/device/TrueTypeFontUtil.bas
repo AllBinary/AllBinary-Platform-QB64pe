@@ -152,7 +152,7 @@ FUNCTION TrueTypeFontUtil__m_saveFontAtlasAsFile_0&& (this AS _INTEGER64)
     TrueTypeFontUtil__m_saveFontAtlasAsFile_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_filename AS _INTEGER64, p_cellSize AS _INTEGER64, p_basicColor AS _INTEGER64)
+FUNCTION TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO__xGL10_String_int_BasicColor&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_filename AS _INTEGER64, p_cellSize AS _INTEGER64, p_basicColor AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     DIM l_filename AS _INTEGER64
     DIM l_cellSize AS _INTEGER64
@@ -173,7 +173,7 @@ FUNCTION TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO&& (this AS _INTEGER64, p_g
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N84703 AS _INTEGER64
+    DIM jfirst_N84738 AS _INTEGER64
     DIM l_image AS _INTEGER64
     l_gl = p_gl
     l_filename = p_filename
@@ -189,60 +189,60 @@ FUNCTION TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO&& (this AS _INTEGER64, p_g
             l_typeface = Typeface__sget_DEFAULT
             l_textureSize = jm_getAsTextureSize_1__hU((this), ji((TrueTypeFontUtil__uget_CELLS_PER_ROW((this)) * l_cellSize)))
             IF (jexc <> 0) THEN
-                TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO = 0
+                TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO__xGL10_String_int_BasicColor = 0
                 EXIT FUNCTION
             END IF
             l_bitmap = Bitmap__s_createBitmap_3__hIIU((l_textureSize), (l_textureSize), jgetf_ARGB_8888(Bitmap__sget_Config))
             IF (jexc <> 0) THEN
-                TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO = 0
+                TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO__xGL10_String_int_BasicColor = 0
                 EXIT FUNCTION
             END IF
             l_canvas = Canvas__new_1((l_bitmap))
             IF (jexc <> 0) THEN
-                TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO = 0
+                TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO__xGL10_String_int_BasicColor = 0
                 EXIT FUNCTION
             END IF
             l_paint = Paint__new_0
             IF (jexc <> 0) THEN
-                TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO = 0
+                TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO__xGL10_String_int_BasicColor = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_setTypeface_1__hO((l_paint), (l_typeface))
+            jdis = jm_setTypeface_1__hO__xTypeface((l_paint), (l_typeface))
             IF (jexc <> 0) THEN
-                TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO = 0
+                TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO__xGL10_String_int_BasicColor = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_setTextSize_1__hD((l_paint), jd2f(jl2d(TrueTypeFontUtil__uget_realFontSize((this)))))
             IF (jexc <> 0) THEN
-                TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO = 0
+                TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO__xGL10_String_int_BasicColor = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_setAlpha_1__hI((l_paint), jgetf_alpha((l_basicColor)))
             IF (jexc <> 0) THEN
-                TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO = 0
+                TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO__xGL10_String_int_BasicColor = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_setColor_1__hI((l_paint), jm_intValue_0((l_basicColor)))
             IF (jexc <> 0) THEN
-                TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO = 0
+                TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO__xGL10_String_int_BasicColor = 0
                 EXIT FUNCTION
             END IF
             l_biggestHeight = 0
             l_bounds = Rect__new_0
             IF (jexc <> 0) THEN
-                TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO = 0
+                TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO__xGL10_String_int_BasicColor = 0
                 EXIT FUNCTION
             END IF
             l_x = 0
             l_y = 0
             
                 l_index = 0
-                jfirst_N84703 = -1
+                jfirst_N84738 = -1
                 DO
-                    IF (NOT jfirst_N84703) THEN
+                    IF (NOT jfirst_N84738) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N84703 = 0
+                    jfirst_N84738 = 0
                     IF (NOT (l_index < TrueTypeFontUtil__uget_size((this)))) THEN
                         EXIT DO
                     END IF
@@ -297,31 +297,31 @@ FUNCTION TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO&& (this AS _INTEGER64, p_g
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
-                TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO = 0
+                TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO__xGL10_String_int_BasicColor = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_save_0((l_canvas))
             IF (jexc <> 0) THEN
-                TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO = 0
+                TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO__xGL10_String_int_BasicColor = 0
                 EXIT FUNCTION
             END IF
-            l_image = AndroidImmutableImage__s_create_1__hO((l_bitmap))
+            l_image = AndroidImmutableImage__s_create_1__hO__xBitmap((l_bitmap))
             IF (jexc <> 0) THEN
-                TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO = 0
+                TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO__xGL10_String_int_BasicColor = 0
                 EXIT FUNCTION
             END IF
-            jdis = TrueTypeFontUtil__uset_fontImage((this), jm_encapsulate_1__hO(TrueTypeFontUtil__uget_preResourceImageUtil((this)), (l_image)))
+            jdis = TrueTypeFontUtil__uset_fontImage((this), jm_encapsulate_1__hO__xImage(TrueTypeFontUtil__uget_preResourceImageUtil((this)), (l_image)))
             IF (jexc <> 0) THEN
-                TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO = 0
+                TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO__xGL10_String_int_BasicColor = 0
                 EXIT FUNCTION
             END IF
-            TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO = TrueTypeFontUtil__uget_fontImage((this))
+            TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO__xGL10_String_int_BasicColor = TrueTypeFontUtil__uget_fontImage((this))
             EXIT FUNCTION
         ELSE
-            TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO = TrueTypeFontUtil__uget_fontImage((this))
+            TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO__xGL10_String_int_BasicColor = TrueTypeFontUtil__uget_fontImage((this))
             EXIT FUNCTION
         END IF
-    TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO = 0
+    TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO__xGL10_String_int_BasicColor = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TrueTypeFontUtil__m_getFontWidths_2__pSI&& (this AS _INTEGER64, p_filename AS _INTEGER64, p_fontSize AS _INTEGER64)
@@ -331,7 +331,7 @@ FUNCTION TrueTypeFontUtil__m_getFontWidths_2__pSI&& (this AS _INTEGER64, p_filen
     DIM l_paint AS _INTEGER64
     DIM l_bounds AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N86331 AS _INTEGER64
+    DIM jfirst_N86366 AS _INTEGER64
     l_filename = p_filename
     l_fontSize = p_fontSize
         l_typeface = Typeface__sget_DEFAULT
@@ -340,7 +340,7 @@ FUNCTION TrueTypeFontUtil__m_getFontWidths_2__pSI&& (this AS _INTEGER64, p_filen
             TrueTypeFontUtil__m_getFontWidths_2__pSI = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setTypeface_1__hO((l_paint), (l_typeface))
+        jdis = jm_setTypeface_1__hO__xTypeface((l_paint), (l_typeface))
         IF (jexc <> 0) THEN
             TrueTypeFontUtil__m_getFontWidths_2__pSI = 0
             EXIT FUNCTION
@@ -362,12 +362,12 @@ FUNCTION TrueTypeFontUtil__m_getFontWidths_2__pSI&& (this AS _INTEGER64, p_filen
         END IF
         
             l_index = 0
-            jfirst_N86331 = -1
+            jfirst_N86366 = -1
             DO
-                IF (NOT jfirst_N86331) THEN
+                IF (NOT jfirst_N86366) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N86331 = 0
+                jfirst_N86366 = 0
                 IF (NOT (l_index < TrueTypeFontUtil__uget_size((this)))) THEN
                     EXIT DO
                 END IF

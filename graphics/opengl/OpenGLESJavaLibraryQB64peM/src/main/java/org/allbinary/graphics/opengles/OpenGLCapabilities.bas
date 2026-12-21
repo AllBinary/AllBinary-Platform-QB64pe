@@ -203,7 +203,7 @@ FUNCTION OpenGLCapabilities__m_requireInitialization_0&& (this AS _INTEGER64)
     OpenGLCapabilities__m_requireInitialization_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLCapabilities__m_initCapabilities_1__pO&& (this AS _INTEGER64, p_gl AS _INTEGER64)
+FUNCTION OpenGLCapabilities__m_initCapabilities_1__pO__xGL10&& (this AS _INTEGER64, p_gl AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     DIM l_METHOD_NAME AS _INTEGER64
     DIM l_features AS _INTEGER64
@@ -360,7 +360,7 @@ FUNCTION OpenGLCapabilities__m_initCapabilities_1__pO&& (this AS _INTEGER64, p_g
             END IF
             IF (jm_isDefault_1__hU((l_features), jgetf_OPENGL_AUTO_SELECT((l_openGLFeatureFactory))) <> 0) THEN
                 IF (OpenGLCapabilities__uget_vertexBufferObjectSupport((this)) <> 0) THEN
-                    jdis = jm_setImageFactory_1__hO((l_openGLImageSpecificFactory), OpenGLESGL11VBOImageFactory__new_0)
+                    jdis = jm_setImageFactory_1__hO__xOpenGLESGL11VBOImageFactory((l_openGLImageSpecificFactory), OpenGLESGL11VBOImageFactory__new_0)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -381,7 +381,7 @@ FUNCTION OpenGLCapabilities__m_initCapabilities_1__pO&& (this AS _INTEGER64, p_g
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_setImageFactory_1__hO((l_openGLImageSpecificFactory), OpenGLESGL10ImageFactory__new_0)
+                    jdis = jm_setImageFactory_1__hO__xOpenGLESGL10ImageFactory((l_openGLImageSpecificFactory), OpenGLESGL10ImageFactory__new_0)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -399,7 +399,7 @@ FUNCTION OpenGLCapabilities__m_initCapabilities_1__pO&& (this AS _INTEGER64, p_g
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_setImageFactory_1__hO((l_openGLImageSpecificFactory), OpenGLESGL10ImageFactory__new_0)
+                jdis = jm_setImageFactory_1__hO__xOpenGLESGL10ImageFactory((l_openGLImageSpecificFactory), OpenGLESGL10ImageFactory__new_0)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -408,7 +408,7 @@ FUNCTION OpenGLCapabilities__m_initCapabilities_1__pO&& (this AS _INTEGER64, p_g
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_glGetIntegerv_3__hIAI((l_gl), GL10__sget_GL_MAX_TEXTURE_SIZE, (l_maxTextureSizeArray), 0)
+            jdis = jm_glGetIntegerv_3__hIAI__xint_intA_int((l_gl), GL10__sget_GL_MAX_TEXTURE_SIZE, (l_maxTextureSizeArray), 0)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -424,39 +424,39 @@ FUNCTION OpenGLCapabilities__m_initCapabilities_1__pO&& (this AS _INTEGER64, p_g
             jexc = 0
             l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
-                OpenGLCapabilities__m_initCapabilities_1__pO = 0
+                OpenGLCapabilities__m_initCapabilities_1__pO__xGL10 = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_put_4__hSOSU(OpenGLCapabilities__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), (l_METHOD_NAME), (l_e))
             IF (jexc <> 0) THEN
-                OpenGLCapabilities__m_initCapabilities_1__pO = 0
+                OpenGLCapabilities__m_initCapabilities_1__pO__xGL10 = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            OpenGLCapabilities__m_initCapabilities_1__pO = 0
+            OpenGLCapabilities__m_initCapabilities_1__pO__xGL10 = 0
             EXIT FUNCTION
         END IF
-    OpenGLCapabilities__m_initCapabilities_1__pO = 0
+    OpenGLCapabilities__m_initCapabilities_1__pO__xGL10 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLCapabilities__m_isExtension_1__pO&& (this AS _INTEGER64, p_gameFeature AS _INTEGER64)
+FUNCTION OpenGLCapabilities__m_isExtension_1__pO__xOpenGLFeature&& (this AS _INTEGER64, p_gameFeature AS _INTEGER64)
     DIM l_gameFeature AS _INTEGER64
     DIM l_index AS _INTEGER64
     l_gameFeature = p_gameFeature
         l_index = jm_indexOf_1__hS(OpenGLCapabilities__uget_glExtensions((this)), jm_getName_0((l_gameFeature)))
         IF (jexc <> 0) THEN
-            OpenGLCapabilities__m_isExtension_1__pO = 0
+            OpenGLCapabilities__m_isExtension_1__pO__xOpenGLFeature = 0
             EXIT FUNCTION
         END IF
         IF (l_index >= 0) THEN
-            OpenGLCapabilities__m_isExtension_1__pO = 1
+            OpenGLCapabilities__m_isExtension_1__pO__xOpenGLFeature = 1
             EXIT FUNCTION
         ELSE
-            OpenGLCapabilities__m_isExtension_1__pO = 0
+            OpenGLCapabilities__m_isExtension_1__pO__xOpenGLFeature = 0
             EXIT FUNCTION
         END IF
-    OpenGLCapabilities__m_isExtension_1__pO = 0
+    OpenGLCapabilities__m_isExtension_1__pO__xOpenGLFeature = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OpenGLCapabilities__m_isGlExtensionDrawTexture_0&& (this AS _INTEGER64)
@@ -690,7 +690,7 @@ FUNCTION OpenGLCapabilities__m_toString_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_list = jm_getTokensFromString_2__hSO((l_tokenizer), OpenGLCapabilities__uget_glExtensions((this)), BasicArrayListD__new_0)
+            l_list = jm_getTokensFromString_2__hSO__xString_BasicArrayListD((l_tokenizer), OpenGLCapabilities__uget_glExtensions((this)), BasicArrayListD__new_0)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

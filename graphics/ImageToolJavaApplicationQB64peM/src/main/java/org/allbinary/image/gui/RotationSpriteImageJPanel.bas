@@ -145,7 +145,7 @@ FUNCTION RotationSpriteImageJPanel__m_initComponents_0&& (this AS _INTEGER64)
             RotationSpriteImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setLayout_1__hO(RotationSpriteImageJPanel__uget_jPanel1((this)), (l_jPanel1Layout))
+        jdis = jm_setLayout_1__hO__xGroupLayout(RotationSpriteImageJPanel__uget_jPanel1((this)), (l_jPanel1Layout))
         IF (jexc <> 0) THEN
             RotationSpriteImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -160,7 +160,7 @@ FUNCTION RotationSpriteImageJPanel__m_initComponents_0&& (this AS _INTEGER64)
             RotationSpriteImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setModel_1__hO(RotationSpriteImageJPanel__uget_totalFramesJComboBox((this)), DefaultComboBoxModel__new_1(jr_ain4(jr_ain4(jr_newArray(5), 0, jgetf_FOUR(CommonPhoneStrings__s_getInstance_0), jgetf_NINE(CommonPhoneStrings__s_getInstance_0), jr_str("18"), jr_str("20")), 4, jr_str("36"), 0, 0, 0)))
+        jdis = jm_setModel_1__hO__xDefaultComboBoxModel(RotationSpriteImageJPanel__uget_totalFramesJComboBox((this)), DefaultComboBoxModel__new_1(jr_ain4(jr_ain4(jr_newArray(5), 0, jgetf_FOUR(CommonPhoneStrings__s_getInstance_0), jgetf_NINE(CommonPhoneStrings__s_getInstance_0), jr_str("18"), jr_str("20")), 4, jr_str("36"), 0, 0, 0)))
         IF (jexc <> 0) THEN
             RotationSpriteImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -175,17 +175,17 @@ FUNCTION RotationSpriteImageJPanel__m_initComponents_0&& (this AS _INTEGER64)
             RotationSpriteImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addActionListener_1__hO(RotationSpriteImageJPanel__uget_generateJButton((this)), RotationSpriteImageJPanel_3__new_1((this)))
+        jdis = jm_addActionListener_1__hO__xActionListener(RotationSpriteImageJPanel__uget_generateJButton((this)), RotationSpriteImageJPanel_3__new_1((this)))
         IF (jexc <> 0) THEN
             RotationSpriteImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setModel_1__hO(RotationSpriteImageJPanel__uget_totalAngleJComboBox((this)), DefaultComboBoxModel__new_1(jr_ain4(jr_newArray(2), 0, jr_str("360"), jr_str("90"), 0, 0)))
+        jdis = jm_setModel_1__hO__xDefaultComboBoxModel(RotationSpriteImageJPanel__uget_totalAngleJComboBox((this)), DefaultComboBoxModel__new_1(jr_ain4(jr_newArray(2), 0, jr_str("360"), jr_str("90"), 0, 0)))
         IF (jexc <> 0) THEN
             RotationSpriteImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addActionListener_1__hO(RotationSpriteImageJPanel__uget_totalAngleJComboBox((this)), RotationSpriteImageJPanel_4__new_1((this)))
+        jdis = jm_addActionListener_1__hO__xActionListener(RotationSpriteImageJPanel__uget_totalAngleJComboBox((this)), RotationSpriteImageJPanel_4__new_1((this)))
         IF (jexc <> 0) THEN
             RotationSpriteImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -205,17 +205,17 @@ FUNCTION RotationSpriteImageJPanel__m_initComponents_0&& (this AS _INTEGER64)
             RotationSpriteImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setLayout_1__hO(RotationSpriteImageJPanel__uget_jPanel2((this)), (l_jPanel2Layout))
+        jdis = jm_setLayout_1__hO__xGroupLayout(RotationSpriteImageJPanel__uget_jPanel2((this)), (l_jPanel2Layout))
         IF (jexc <> 0) THEN
             RotationSpriteImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setHorizontalGroup_1__hU((l_jPanel2Layout), jm_add_1__hU(jm_createParallelGroup_1__hU((l_jPanel2Layout), jgetf_LEADING(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop)))), jm_addContainerGap_2__hUI(jm_add_1__hO(jm_addPreferredGap_1__hU(jm_add_1__hO(jm_addPreferredGap_1__hU(jm_add_4__hOUUU(jm_addPreferredGap_1__hU(jm_add_1__hO(jm_addPreferredGap_1__hU(jm_add_4__hOUUU(jm_addPreferredGap_1__hU(jm_add_1__hO(jm_add_3__hIII(jm_createSequentialGroup_0((l_jPanel2Layout)), 8, 8, 8), RotationSpriteImageJPanel__uget_jLabel1((this))), jgetf_RELATED(jgetf_LayoutStyle(jgetf_layout(org__sget_jdesktop)))), RotationSpriteImageJPanel__uget_totalFramesJComboBox((this)), jgetf_PREFERRED_SIZE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop))), jgetf_DEFAULT_SIZE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop))), jgetf_PREFERRED_SIZE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop)))), jgetf_RELATED(jgetf_LayoutStyle(jgetf_layout(org__sget_jdesktop)))), RotationSpriteImageJPanel__uget_jLabel3((this))), jgetf_RELATED(jgetf_LayoutStyle(jgetf_layout(org__sget_jdesktop)))), RotationSpriteImageJPanel__uget_totalAngleJComboBox((this)), jgetf_PREFERRED_SIZE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop))), jgetf_DEFAULT_SIZE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop))), jgetf_PREFERRED_SIZE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop)))), jgetf_RELATED(jgetf_LayoutStyle(jgetf_layout(org__sget_jdesktop)))), RotationSpriteImageJPanel__uget_writeOverOriginalJCheckBox((this))), jgetf_RELATED(jgetf_LayoutStyle(jgetf_layout(org__sget_jdesktop)))), RotationSpriteImageJPanel__uget_generateJButton((this))), jgetf_DEFAULT_SIZE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop))), Short__sget_MAX_VALUE)))
+        jdis = jm_setHorizontalGroup_1__hU((l_jPanel2Layout), jm_add_1__hU(jm_createParallelGroup_1__hU((l_jPanel2Layout), jgetf_LEADING(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop)))), jm_addContainerGap_2__hUI(jm_add_1__hO__xJButton(jm_addPreferredGap_1__hU(jm_add_1__hO__xJCheckBox(jm_addPreferredGap_1__hU(jm_add_4__hOUUU(jm_addPreferredGap_1__hU(jm_add_1__hO__xJLabel(jm_addPreferredGap_1__hU(jm_add_4__hOUUU(jm_addPreferredGap_1__hU(jm_add_1__hO__xJLabel(jm_add_3__hIII(jm_createSequentialGroup_0((l_jPanel2Layout)), 8, 8, 8), RotationSpriteImageJPanel__uget_jLabel1((this))), jgetf_RELATED(jgetf_LayoutStyle(jgetf_layout(org__sget_jdesktop)))), RotationSpriteImageJPanel__uget_totalFramesJComboBox((this)), jgetf_PREFERRED_SIZE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop))), jgetf_DEFAULT_SIZE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop))), jgetf_PREFERRED_SIZE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop)))), jgetf_RELATED(jgetf_LayoutStyle(jgetf_layout(org__sget_jdesktop)))), RotationSpriteImageJPanel__uget_jLabel3((this))), jgetf_RELATED(jgetf_LayoutStyle(jgetf_layout(org__sget_jdesktop)))), RotationSpriteImageJPanel__uget_totalAngleJComboBox((this)), jgetf_PREFERRED_SIZE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop))), jgetf_DEFAULT_SIZE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop))), jgetf_PREFERRED_SIZE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop)))), jgetf_RELATED(jgetf_LayoutStyle(jgetf_layout(org__sget_jdesktop)))), RotationSpriteImageJPanel__uget_writeOverOriginalJCheckBox((this))), jgetf_RELATED(jgetf_LayoutStyle(jgetf_layout(org__sget_jdesktop)))), RotationSpriteImageJPanel__uget_generateJButton((this))), jgetf_DEFAULT_SIZE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop))), Short__sget_MAX_VALUE)))
         IF (jexc <> 0) THEN
             RotationSpriteImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setVerticalGroup_1__hU((l_jPanel2Layout), jm_add_1__hU(jm_createParallelGroup_1__hU((l_jPanel2Layout), jgetf_LEADING(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop)))), jm_add_1__hO(jm_add_1__hO(jm_add_4__hOUUU(jm_add_1__hO(jm_add_4__hOUUU(jm_add_1__hO(jm_createParallelGroup_1__hI((l_jPanel2Layout), jgetf_BASELINE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop)))), RotationSpriteImageJPanel__uget_jLabel1((this))), RotationSpriteImageJPanel__uget_totalFramesJComboBox((this)), jgetf_PREFERRED_SIZE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop))), jgetf_DEFAULT_SIZE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop))), jgetf_PREFERRED_SIZE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop)))), RotationSpriteImageJPanel__uget_generateJButton((this))), RotationSpriteImageJPanel__uget_totalAngleJComboBox((this)), jgetf_PREFERRED_SIZE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop))), jgetf_DEFAULT_SIZE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop))), jgetf_PREFERRED_SIZE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop)))), RotationSpriteImageJPanel__uget_jLabel3((this))), RotationSpriteImageJPanel__uget_writeOverOriginalJCheckBox((this)))))
+        jdis = jm_setVerticalGroup_1__hU((l_jPanel2Layout), jm_add_1__hU(jm_createParallelGroup_1__hU((l_jPanel2Layout), jgetf_LEADING(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop)))), jm_add_1__hO__xJCheckBox(jm_add_1__hO__xJLabel(jm_add_4__hOUUU(jm_add_1__hO__xJButton(jm_add_4__hOUUU(jm_add_1__hO__xJLabel(jm_createParallelGroup_1__hI((l_jPanel2Layout), jgetf_BASELINE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop)))), RotationSpriteImageJPanel__uget_jLabel1((this))), RotationSpriteImageJPanel__uget_totalFramesJComboBox((this)), jgetf_PREFERRED_SIZE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop))), jgetf_DEFAULT_SIZE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop))), jgetf_PREFERRED_SIZE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop)))), RotationSpriteImageJPanel__uget_generateJButton((this))), RotationSpriteImageJPanel__uget_totalAngleJComboBox((this)), jgetf_PREFERRED_SIZE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop))), jgetf_DEFAULT_SIZE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop))), jgetf_PREFERRED_SIZE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop)))), RotationSpriteImageJPanel__uget_jLabel3((this))), RotationSpriteImageJPanel__uget_writeOverOriginalJCheckBox((this)))))
         IF (jexc <> 0) THEN
             RotationSpriteImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -230,17 +230,17 @@ FUNCTION RotationSpriteImageJPanel__m_initComponents_0&& (this AS _INTEGER64)
             RotationSpriteImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setLayout_1__hO(RotationSpriteImageJPanel__uget_jPanel3((this)), (l_jPanel3Layout))
+        jdis = jm_setLayout_1__hO__xGroupLayout(RotationSpriteImageJPanel__uget_jPanel3((this)), (l_jPanel3Layout))
         IF (jexc <> 0) THEN
             RotationSpriteImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setHorizontalGroup_1__hU((l_jPanel3Layout), jm_add_1__hU(jm_createParallelGroup_1__hU((l_jPanel3Layout), jgetf_LEADING(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop)))), jm_addContainerGap_2__hII(jm_add_1__hO(jm_createSequentialGroup_0((l_jPanel3Layout)), RotationSpriteImageJPanel__uget_jLabel2((this))), 377, Short__sget_MAX_VALUE)))
+        jdis = jm_setHorizontalGroup_1__hU((l_jPanel3Layout), jm_add_1__hU(jm_createParallelGroup_1__hU((l_jPanel3Layout), jgetf_LEADING(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop)))), jm_addContainerGap_2__hII(jm_add_1__hO__xJLabel(jm_createSequentialGroup_0((l_jPanel3Layout)), RotationSpriteImageJPanel__uget_jLabel2((this))), 377, Short__sget_MAX_VALUE)))
         IF (jexc <> 0) THEN
             RotationSpriteImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setVerticalGroup_1__hU((l_jPanel3Layout), jm_add_1__hO(jm_createParallelGroup_1__hU((l_jPanel3Layout), jgetf_LEADING(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop)))), RotationSpriteImageJPanel__uget_jLabel2((this))))
+        jdis = jm_setVerticalGroup_1__hU((l_jPanel3Layout), jm_add_1__hO__xJLabel(jm_createParallelGroup_1__hU((l_jPanel3Layout), jgetf_LEADING(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop)))), RotationSpriteImageJPanel__uget_jLabel2((this))))
         IF (jexc <> 0) THEN
             RotationSpriteImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -250,7 +250,7 @@ FUNCTION RotationSpriteImageJPanel__m_initComponents_0&& (this AS _INTEGER64)
             RotationSpriteImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setLayout_1__hO((this), (l_layout))
+        jdis = jm_setLayout_1__hO__xGroupLayout((this), (l_layout))
         IF (jexc <> 0) THEN
             RotationSpriteImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -268,21 +268,21 @@ FUNCTION RotationSpriteImageJPanel__m_initComponents_0&& (this AS _INTEGER64)
     RotationSpriteImageJPanel__m_initComponents_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RotationSpriteImageJPanel__m_generateJButtonActionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION RotationSpriteImageJPanel__m_generateJButtonActionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
         jdis = jm_process_0((this))
         IF (jexc <> 0) THEN
-            RotationSpriteImageJPanel__m_generateJButtonActionPerformed_1__pO = 0
+            RotationSpriteImageJPanel__m_generateJButtonActionPerformed_1__pO__xActionEvent = 0
             EXIT FUNCTION
         END IF
-    RotationSpriteImageJPanel__m_generateJButtonActionPerformed_1__pO = 0
+    RotationSpriteImageJPanel__m_generateJButtonActionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RotationSpriteImageJPanel__m_totalAngleJComboBoxActionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION RotationSpriteImageJPanel__m_totalAngleJComboBoxActionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-    RotationSpriteImageJPanel__m_totalAngleJComboBoxActionPerformed_1__pO = 0
+    RotationSpriteImageJPanel__m_totalAngleJComboBoxActionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RotationSpriteImageJPanel__m_getImageProcessorInput_0&& (this AS _INTEGER64)
@@ -291,11 +291,11 @@ FUNCTION RotationSpriteImageJPanel__m_getImageProcessorInput_0&& (this AS _INTEG
     RotationSpriteImageJPanel__m_getImageProcessorInput_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RotationSpriteImageJPanel__m_setImageProcessorInput_1__pO&& (this AS _INTEGER64, p_imageProcessorInput AS _INTEGER64)
+FUNCTION RotationSpriteImageJPanel__m_setImageProcessorInput_1__pO__xImageProcessorInput&& (this AS _INTEGER64, p_imageProcessorInput AS _INTEGER64)
     DIM l_imageProcessorInput AS _INTEGER64
     l_imageProcessorInput = p_imageProcessorInput
         jdis = RotationSpriteImageJPanel__uset_imageProcessorInput((this), (l_imageProcessorInput))
-    RotationSpriteImageJPanel__m_setImageProcessorInput_1__pO = 0
+    RotationSpriteImageJPanel__m_setImageProcessorInput_1__pO__xImageProcessorInput = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass RotationSpriteImageJPanel_1 extends Thread
@@ -366,11 +366,11 @@ FUNCTION RotationSpriteImageJPanel_1__m_run_0&& (this AS _INTEGER64)
                             IF (NOT (l_index < jr_alen((l_bufferedImageArray)))) THEN
                                 EXIT DO
                             END IF
-                        l_totalFrames = Integer__s_valueOf_1__hO(jm_getSelectedItem_0(RotationSpriteImageJPanel_1__uget_totalFramesJComboBox((this))))
+                        l_totalFrames = Integer__s_valueOf_1__hO__xString(jm_getSelectedItem_0(RotationSpriteImageJPanel_1__uget_totalFramesJComboBox((this))))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
-                        l_totalAngle = Integer__s_valueOf_1__hO(jm_getSelectedItem_0(RotationSpriteImageJPanel_1__uget_totalAngleJComboBox((this))))
+                        l_totalAngle = Integer__s_valueOf_1__hO__xString(jm_getSelectedItem_0(RotationSpriteImageJPanel_1__uget_totalAngleJComboBox((this))))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
@@ -378,7 +378,7 @@ FUNCTION RotationSpriteImageJPanel_1__m_run_0&& (this AS _INTEGER64)
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
-                        jdis = RotationSpriteImageJPanel_1__uset_result((this), jm_createSpriteImage_1__hA(ImageJ2SERotationUtil__s_getInstance_0, (l_generatedBufferedImageArray)))
+                        jdis = RotationSpriteImageJPanel_1__uset_result((this), jm_createSpriteImage_1__hA__xBufferedImageA(ImageJ2SERotationUtil__s_getInstance_0, (l_generatedBufferedImageArray)))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
@@ -412,7 +412,7 @@ FUNCTION RotationSpriteImageJPanel_1__m_run_0&& (this AS _INTEGER64)
                                 EXIT DO
                             END IF
                         END IF
-                        l_isWritten = ImageIO__s_write_3__hOSO(RotationSpriteImageJPanel_1__uget_result((this)), jgetf_PNG(RotationSpriteImageJPanel_1__uget_imageStrings((this))), (l_file))
+                        l_isWritten = ImageIO__s_write_3__hOSO__xRenderedImage_String_File(RotationSpriteImageJPanel_1__uget_result((this)), jgetf_PNG(RotationSpriteImageJPanel_1__uget_imageStrings((this))), (l_file))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
@@ -470,17 +470,17 @@ FUNCTION RotationSpriteImageJPanel_2__new_1&& (p_jouter AS _INTEGER64)
     RotationSpriteImageJPanel_2__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RotationSpriteImageJPanel_2__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION RotationSpriteImageJPanel_2__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
                 IF (RotationSpriteImageJPanel_2__uget_result((this)) <> 0) THEN
                     jdis = jm_drawImage_6__hUIIUUN((l_graphics), RotationSpriteImageJPanel_2__uget_result((this)), 0, 0, jm_getWidth_1__hN(RotationSpriteImageJPanel_2__uget_result((this)), 0), jm_getHeight_1__hN(RotationSpriteImageJPanel_2__uget_result((this)), 0), 0)
                     IF (jexc <> 0) THEN
-                        RotationSpriteImageJPanel_2__m_paint_1__pO = 0
+                        RotationSpriteImageJPanel_2__m_paint_1__pO__xGraphics = 0
                         EXIT FUNCTION
                     END IF
                 END IF
-    RotationSpriteImageJPanel_2__m_paint_1__pO = 0
+    RotationSpriteImageJPanel_2__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass RotationSpriteImageJPanel_3 extends ActionListener
@@ -511,15 +511,15 @@ FUNCTION RotationSpriteImageJPanel_3__new_1&& (p_jouter AS _INTEGER64)
     RotationSpriteImageJPanel_3__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RotationSpriteImageJPanel_3__m_actionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION RotationSpriteImageJPanel_3__m_actionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = RotationSpriteImageJPanel_3__u_generateJButtonActionPerformed_1__hU((this), (l_evt))
+                jdis = RotationSpriteImageJPanel_3__u_generateJButtonActionPerformed_1__hU__xActionEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    RotationSpriteImageJPanel_3__m_actionPerformed_1__pO = 0
+                    RotationSpriteImageJPanel_3__m_actionPerformed_1__pO__xActionEvent = 0
                     EXIT FUNCTION
                 END IF
-    RotationSpriteImageJPanel_3__m_actionPerformed_1__pO = 0
+    RotationSpriteImageJPanel_3__m_actionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass RotationSpriteImageJPanel_4 extends ActionListener
@@ -550,15 +550,15 @@ FUNCTION RotationSpriteImageJPanel_4__new_1&& (p_jouter AS _INTEGER64)
     RotationSpriteImageJPanel_4__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RotationSpriteImageJPanel_4__m_actionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION RotationSpriteImageJPanel_4__m_actionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = RotationSpriteImageJPanel_4__u_totalAngleJComboBoxActionPerformed_1__hU((this), (l_evt))
+                jdis = RotationSpriteImageJPanel_4__u_totalAngleJComboBoxActionPerformed_1__hU__xActionEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    RotationSpriteImageJPanel_4__m_actionPerformed_1__pO = 0
+                    RotationSpriteImageJPanel_4__m_actionPerformed_1__pO__xActionEvent = 0
                     EXIT FUNCTION
                 END IF
-    RotationSpriteImageJPanel_4__m_actionPerformed_1__pO = 0
+    RotationSpriteImageJPanel_4__m_actionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
 

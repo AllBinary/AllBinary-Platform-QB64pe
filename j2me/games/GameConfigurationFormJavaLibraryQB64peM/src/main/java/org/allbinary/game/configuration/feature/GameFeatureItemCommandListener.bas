@@ -61,7 +61,7 @@ FUNCTION GameFeatureItemCommandListener__new_1&& (p_gameOptionsForm AS _INTEGER6
     GameFeatureItemCommandListener__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameFeatureItemCommandListener__m_commandAction_2__pOO&& (this AS _INTEGER64, p_command AS _INTEGER64, p_item AS _INTEGER64)
+FUNCTION GameFeatureItemCommandListener__m_commandAction_2__pOO__xCommand_LcduiItem&& (this AS _INTEGER64, p_command AS _INTEGER64, p_item AS _INTEGER64)
     DIM l_command AS _INTEGER64
     DIM l_item AS _INTEGER64
     DIM l_itemLabel AS _INTEGER64
@@ -91,20 +91,20 @@ FUNCTION GameFeatureItemCommandListener__m_commandAction_2__pOO&& (this AS _INTE
             jexc = 0
             l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
-                GameFeatureItemCommandListener__m_commandAction_2__pOO = 0
+                GameFeatureItemCommandListener__m_commandAction_2__pOO__xCommand_LcduiItem = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_put_4__hSOSU(GameFeatureItemCommandListener__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_COMMAND_ACTION(MidletStrings__s_getInstance_0), (l_e))
             IF (jexc <> 0) THEN
-                GameFeatureItemCommandListener__m_commandAction_2__pOO = 0
+                GameFeatureItemCommandListener__m_commandAction_2__pOO__xCommand_LcduiItem = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            GameFeatureItemCommandListener__m_commandAction_2__pOO = 0
+            GameFeatureItemCommandListener__m_commandAction_2__pOO__xCommand_LcduiItem = 0
             EXIT FUNCTION
         END IF
-    GameFeatureItemCommandListener__m_commandAction_2__pOO = 0
+    GameFeatureItemCommandListener__m_commandAction_2__pOO__xCommand_LcduiItem = 0
     EXIT FUNCTION
 END FUNCTION
 

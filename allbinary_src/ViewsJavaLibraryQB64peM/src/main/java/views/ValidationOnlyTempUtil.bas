@@ -78,14 +78,14 @@ FUNCTION ValidationOnlyTempUtil__new_0&&
     ValidationOnlyTempUtil__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ValidationOnlyTempUtil__m_view_1__pO&& (this AS _INTEGER64, p_validationComponentInterface AS _INTEGER64)
+FUNCTION ValidationOnlyTempUtil__m_view_1__pO__xValidationComponentInterface&& (this AS _INTEGER64, p_validationComponentInterface AS _INTEGER64)
     DIM l_validationComponentInterface AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_validationComponentInterface = p_validationComponentInterface
         l_commonStrings = CommonStrings__s_getInstance_0
         IF (jexc <> 0) THEN
-            ValidationOnlyTempUtil__m_view_1__pO = 0
+            ValidationOnlyTempUtil__m_view_1__pO__xValidationComponentInterface = 0
             EXIT FUNCTION
         END IF
         DO
@@ -95,7 +95,7 @@ FUNCTION ValidationOnlyTempUtil__m_view_1__pO&& (this AS _INTEGER64, p_validatio
                     EXIT DO
                 END IF
             END IF
-            ValidationOnlyTempUtil__m_view_1__pO = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
+            ValidationOnlyTempUtil__m_view_1__pO__xValidationComponentInterface = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -105,21 +105,21 @@ FUNCTION ValidationOnlyTempUtil__m_view_1__pO&& (this AS _INTEGER64, p_validatio
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(ValidationOnlyTempUtil__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jr_str("view()"), (l_e))
                 IF (jexc <> 0) THEN
-                    ValidationOnlyTempUtil__m_view_1__pO = 0
+                    ValidationOnlyTempUtil__m_view_1__pO__xValidationComponentInterface = 0
                     EXIT FUNCTION
                 END IF
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
-                ValidationOnlyTempUtil__m_view_1__pO = 0
+                ValidationOnlyTempUtil__m_view_1__pO__xValidationComponentInterface = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            ValidationOnlyTempUtil__m_view_1__pO = 0
+            ValidationOnlyTempUtil__m_view_1__pO__xValidationComponentInterface = 0
             EXIT FUNCTION
         END IF
-    ValidationOnlyTempUtil__m_view_1__pO = 0
+    ValidationOnlyTempUtil__m_view_1__pO__xValidationComponentInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

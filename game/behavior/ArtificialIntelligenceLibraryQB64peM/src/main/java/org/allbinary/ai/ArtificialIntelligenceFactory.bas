@@ -51,15 +51,15 @@ FUNCTION ArtificialIntelligenceFactory__new_0&&
     ArtificialIntelligenceFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ArtificialIntelligenceFactory__m_getInstance_1__pO&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
+FUNCTION ArtificialIntelligenceFactory__m_getInstance_1__pO__xAny&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     l_anyType = p_anyType
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            ArtificialIntelligenceFactory__m_getInstance_1__pO = 0
+            ArtificialIntelligenceFactory__m_getInstance_1__pO__xAny = 0
             EXIT FUNCTION
         END IF
-    ArtificialIntelligenceFactory__m_getInstance_1__pO = 0
+    ArtificialIntelligenceFactory__m_getInstance_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
 

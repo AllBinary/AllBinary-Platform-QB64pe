@@ -117,7 +117,7 @@ FUNCTION SpriteSplitterUtil__s_getInstance_0&&
     SpriteSplitterUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SpriteSplitterUtil__m_process_9__pOIIIIIISO&& (this AS _INTEGER64, p_imageProcessorInput AS _INTEGER64, p_totalFrames AS _INTEGER64, p_totalAnimations AS _INTEGER64, p_widthReduction AS _INTEGER64, p_heightReduction AS _INTEGER64, p_increaseWidth AS _INTEGER64, p_increaseHeight AS _INTEGER64, p_spriteType AS _INTEGER64, p_visitor AS _INTEGER64)
+FUNCTION SpriteSplitterUtil__m_process_9__pOIIIIIISO__xImageProcessorInput_int_int_int_int_int_int_String_ImageProcessedVisitor&& (this AS _INTEGER64, p_imageProcessorInput AS _INTEGER64, p_totalFrames AS _INTEGER64, p_totalAnimations AS _INTEGER64, p_widthReduction AS _INTEGER64, p_heightReduction AS _INTEGER64, p_increaseWidth AS _INTEGER64, p_increaseHeight AS _INTEGER64, p_spriteType AS _INTEGER64, p_visitor AS _INTEGER64)
     DIM l_imageProcessorInput AS _INTEGER64
     DIM l_totalFrames AS _INTEGER64
     DIM l_totalAnimations AS _INTEGER64
@@ -168,7 +168,7 @@ FUNCTION SpriteSplitterUtil__m_process_9__pOIIIIIISO&& (this AS _INTEGER64, p_im
         l_generatedBufferedImageArray = 0
         l_bufferedImageArray = jm_getBufferedImageArray_0((l_imageProcessorInput))
         IF (jexc <> 0) THEN
-            SpriteSplitterUtil__m_process_9__pOIIIIIISO = 0
+            SpriteSplitterUtil__m_process_9__pOIIIIIISO__xImageProcessorInput_int_int_int_int_int_int_String_ImageProcessedVisitor = 0
             EXIT FUNCTION
         END IF
         
@@ -290,7 +290,7 @@ FUNCTION SpriteSplitterUtil__m_process_9__pOIIIIIISO&& (this AS _INTEGER64, p_im
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_setImageUnifierCell_1__hO((l_imageUnifierProperties), (l_imageUnifierCell))
+                jdis = jm_setImageUnifierCell_1__hO__xImageUnifierCell((l_imageUnifierProperties), (l_imageUnifierCell))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -333,11 +333,11 @@ FUNCTION SpriteSplitterUtil__m_process_9__pOIIIIIISO&& (this AS _INTEGER64, p_im
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    l_generatedBufferedImage = jm_getImage_2__hAO(ImageUnifierUtil__s_getInstance_0, (l_tempBufferedImageArray), (l_imageUnifierProperties))
+                    l_generatedBufferedImage = jm_getImage_2__hAO__xBufferedImageA_ImageUnifierProperties(ImageUnifierUtil__s_getInstance_0, (l_tempBufferedImageArray), (l_imageUnifierProperties))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_visit_3__hOSI((l_visitor), (l_generatedBufferedImage), (l_nameEnding), (l_index))
+                    jdis = jm_visit_3__hOSI__xBufferedImage_String_int((l_visitor), (l_generatedBufferedImage), (l_nameEnding), (l_index))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -435,7 +435,7 @@ FUNCTION SpriteSplitterUtil__m_process_9__pOIIIIIISO&& (this AS _INTEGER64, p_im
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_setImageUnifierCell_1__hO((l_imageUnifierProperties), (l_imageUnifierCell))
+                jdis = jm_setImageUnifierCell_1__hO__xImageUnifierCell((l_imageUnifierProperties), (l_imageUnifierCell))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -482,11 +482,11 @@ FUNCTION SpriteSplitterUtil__m_process_9__pOIIIIIISO&& (this AS _INTEGER64, p_im
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    l_generatedBufferedImage = jm_getImage_2__hAO(ImageUnifierUtil__s_getInstance_0, (l_tempBufferedImageArray), (l_imageUnifierProperties))
+                    l_generatedBufferedImage = jm_getImage_2__hAO__xBufferedImageA_ImageUnifierProperties(ImageUnifierUtil__s_getInstance_0, (l_tempBufferedImageArray), (l_imageUnifierProperties))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_visit_3__hOSI((l_visitor), (l_generatedBufferedImage), (l_nameEnding), (l_index))
+                    jdis = jm_visit_3__hOSI__xBufferedImage_String_int((l_visitor), (l_generatedBufferedImage), (l_nameEnding), (l_index))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -497,10 +497,10 @@ FUNCTION SpriteSplitterUtil__m_process_9__pOIIIIIISO&& (this AS _INTEGER64, p_im
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            SpriteSplitterUtil__m_process_9__pOIIIIIISO = 0
+            SpriteSplitterUtil__m_process_9__pOIIIIIISO__xImageProcessorInput_int_int_int_int_int_int_String_ImageProcessedVisitor = 0
             EXIT FUNCTION
         END IF
-    SpriteSplitterUtil__m_process_9__pOIIIIIISO = 0
+    SpriteSplitterUtil__m_process_9__pOIIIIIISO__xImageProcessorInput_int_int_int_int_int_int_String_ImageProcessedVisitor = 0
     EXIT FUNCTION
 END FUNCTION
 

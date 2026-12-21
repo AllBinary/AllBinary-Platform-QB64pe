@@ -60,7 +60,7 @@ FUNCTION InputPersistance__new_1&& (p_name AS _INTEGER64)
     InputPersistance__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputPersistance__m_loadAll_1__pO&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64)
+FUNCTION InputPersistance__m_loadAll_1__pO__xAbeClientInformationInterface&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64)
     DIM l_abeClientInformation AS _INTEGER64
     DIM l_recordStore AS _INTEGER64
     DIM l_recordEnum AS _INTEGER64
@@ -69,25 +69,25 @@ FUNCTION InputPersistance__m_loadAll_1__pO&& (this AS _INTEGER64, p_abeClientInf
     DIM l_smallIntegerSingletonFactory AS _INTEGER64
     DIM l_id AS _INTEGER64
     l_abeClientInformation = p_abeClientInformation
-        l_recordStore = RecordStore__s_openRecordStore_2__hUZ(jm_getRecordId_1__hO((this), (l_abeClientInformation)), 1)
+        l_recordStore = RecordStore__s_openRecordStore_2__hUZ(jm_getRecordId_1__hO__xAbeClientInformationInterface((this), (l_abeClientInformation)), 1)
         IF (jexc <> 0) THEN
-            InputPersistance__m_loadAll_1__pO = 0
+            InputPersistance__m_loadAll_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
         l_recordEnum = jm_enumerateRecords_3__hUUZ((l_recordStore), NullRecordFilter__sget_NULL_RECORD_FILTER, NullRecordComparator__sget_NULL_RECORD_COMPARATOR, 1)
         IF (jexc <> 0) THEN
-            InputPersistance__m_loadAll_1__pO = 0
+            InputPersistance__m_loadAll_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
         l_hashtable = 0
         l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            InputPersistance__m_loadAll_1__pO = 0
+            InputPersistance__m_loadAll_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
         l_smallIntegerSingletonFactory = SmallIntegerSingletonFactory__s_getInstance_0
         IF (jexc <> 0) THEN
-            InputPersistance__m_loadAll_1__pO = 0
+            InputPersistance__m_loadAll_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
         l_id = 0
@@ -108,7 +108,7 @@ FUNCTION InputPersistance__m_loadAll_1__pO&& (this AS _INTEGER64, p_abeClientInf
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_add_1__hO(InputPersistance__uget_valueList((this)), (l_hashtable))
+            jdis = jm_add_1__hO__xABHashtable(InputPersistance__uget_valueList((this)), (l_hashtable))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -118,18 +118,18 @@ FUNCTION InputPersistance__m_loadAll_1__pO&& (this AS _INTEGER64, p_abeClientInf
             END IF
         LOOP
         IF (jexc <> 0) THEN
-            InputPersistance__m_loadAll_1__pO = 0
+            InputPersistance__m_loadAll_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
         jdis = jm_closeRecordStore_0((l_recordStore))
         IF (jexc <> 0) THEN
-            InputPersistance__m_loadAll_1__pO = 0
+            InputPersistance__m_loadAll_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
-    InputPersistance__m_loadAll_1__pO = 0
+    InputPersistance__m_loadAll_1__pO__xAbeClientInformationInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputPersistance__m_save_2__pOO&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_hashtable AS _INTEGER64)
+FUNCTION InputPersistance__m_save_2__pOO__xAbeClientInformationInterface_ABHashtable&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_hashtable AS _INTEGER64)
     DIM l_abeClientInformation AS _INTEGER64
     DIM l_hashtable AS _INTEGER64
     DIM l_recordStore AS _INTEGER64
@@ -144,22 +144,22 @@ FUNCTION InputPersistance__m_save_2__pOO&& (this AS _INTEGER64, p_abeClientInfor
     DIM jfirst_N71463 AS _INTEGER64
     l_abeClientInformation = p_abeClientInformation
     l_hashtable = p_hashtable
-        jdis = PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jgetf_NOT_SAVING(InputPersistance__uget_persistanceStrings((this)))), jm_toString_1__hO(StringUtil__s_getInstance_0, (l_hashtable)))), (this), jgetf_SAVE(InputPersistance__uget_commonStrings((this))))
+        jdis = PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jgetf_NOT_SAVING(InputPersistance__uget_persistanceStrings((this)))), jm_toString_1__hO__xABHashtable(StringUtil__s_getInstance_0, (l_hashtable)))), (this), jgetf_SAVE(InputPersistance__uget_commonStrings((this))))
         IF (jexc <> 0) THEN
-            InputPersistance__m_save_2__pOO = 0
+            InputPersistance__m_save_2__pOO__xAbeClientInformationInterface_ABHashtable = 0
             EXIT FUNCTION
         END IF
-        l_recordStore = RecordStore__s_openRecordStore_2__hUZ(jm_getRecordId_1__hO((this), (l_abeClientInformation)), 1)
+        l_recordStore = RecordStore__s_openRecordStore_2__hUZ(jm_getRecordId_1__hO__xAbeClientInformationInterface((this), (l_abeClientInformation)), 1)
         IF (jexc <> 0) THEN
-            InputPersistance__m_save_2__pOO = 0
+            InputPersistance__m_save_2__pOO__xAbeClientInformationInterface_ABHashtable = 0
             EXIT FUNCTION
         END IF
         l_gameActionInput = 0
         l_list = 0
         l_input = 0
-        l_inputObjectArray = jm_getKeysAsArray_1__hO(InputPersistance__uget_hashtableUtil((this)), (l_hashtable))
+        l_inputObjectArray = jm_getKeysAsArray_1__hO__xABHashtable(InputPersistance__uget_hashtableUtil((this)), (l_hashtable))
         IF (jexc <> 0) THEN
-            InputPersistance__m_save_2__pOO = 0
+            InputPersistance__m_save_2__pOO__xAbeClientInformationInterface_ABHashtable = 0
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_inputObjectArray))
@@ -203,15 +203,15 @@ FUNCTION InputPersistance__m_save_2__pOO&& (this AS _INTEGER64, p_abeClientInfor
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            InputPersistance__m_save_2__pOO = 0
+            InputPersistance__m_save_2__pOO__xAbeClientInformationInterface_ABHashtable = 0
             EXIT FUNCTION
         END IF
         jdis = jm_closeRecordStore_0((l_recordStore))
         IF (jexc <> 0) THEN
-            InputPersistance__m_save_2__pOO = 0
+            InputPersistance__m_save_2__pOO__xAbeClientInformationInterface_ABHashtable = 0
             EXIT FUNCTION
         END IF
-    InputPersistance__m_save_2__pOO = 0
+    InputPersistance__m_save_2__pOO__xAbeClientInformationInterface_ABHashtable = 0
     EXIT FUNCTION
 END FUNCTION
 

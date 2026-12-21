@@ -56,14 +56,14 @@ FUNCTION UniformTextureOpenGLProcessor__new_2&& (p_shaderComposite AS _INTEGER64
     UniformTextureOpenGLProcessor__new_2 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION UniformTextureOpenGLProcessor__m_process_3__pOOI&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_unused AS _INTEGER64, p_index AS _INTEGER64)
+FUNCTION UniformTextureOpenGLProcessor__m_process_3__pOOI__xGL10_Any_int&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_unused AS _INTEGER64, p_index AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     DIM l_unused AS _INTEGER64
     DIM l_index AS _INTEGER64
     l_gl = p_gl
     l_unused = p_unused
     l_index = p_index
-    UniformTextureOpenGLProcessor__m_process_3__pOOI = 0
+    UniformTextureOpenGLProcessor__m_process_3__pOOI__xGL10_Any_int = 0
     EXIT FUNCTION
 END FUNCTION
 

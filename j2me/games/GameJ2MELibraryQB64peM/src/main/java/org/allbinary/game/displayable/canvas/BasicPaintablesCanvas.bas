@@ -67,19 +67,19 @@ FUNCTION BasicPaintablesCanvas__new_4&& (p_cmdListener AS _INTEGER64, p_name AS 
     BasicPaintablesCanvas__new_4 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicPaintablesCanvas__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION BasicPaintablesCanvas__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_index AS _INTEGER64
     DIM jfirst_N79104 AS _INTEGER64
     l_graphics = p_graphics
-        jdis = jm_paint_1__hO(BasicPaintablesCanvas__uget_colorFillPaintable((this)), (l_graphics))
+        jdis = jm_paint_1__hO__xGraphics(BasicPaintablesCanvas__uget_colorFillPaintable((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            BasicPaintablesCanvas__m_paint_1__pO = 0
+            BasicPaintablesCanvas__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setColor_1__hU((l_graphics), BasicPaintablesCanvas__uget_foregroundColor((this)))
         IF (jexc <> 0) THEN
-            BasicPaintablesCanvas__m_paint_1__pO = 0
+            BasicPaintablesCanvas__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         
@@ -93,21 +93,21 @@ FUNCTION BasicPaintablesCanvas__m_paint_1__pO&& (this AS _INTEGER64, p_graphics 
                 IF (NOT (l_index >= 0)) THEN
                     EXIT DO
                 END IF
-            jdis = jm_paint_1__hO(jr_aget(BasicPaintablesCanvas__uget_paintableArray((this)), (l_index)), (l_graphics))
+            jdis = jm_paint_1__hO__xGraphics(jr_aget(BasicPaintablesCanvas__uget_paintableArray((this)), (l_index)), (l_graphics))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            BasicPaintablesCanvas__m_paint_1__pO = 0
+            BasicPaintablesCanvas__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        jdis = GameCommandCanvas__m_paint_1__hO((this), (l_graphics))
+        jdis = GameCommandCanvas__m_paint_1__hO__xGraphics((this), (l_graphics))
         IF (jexc <> 0) THEN
-            BasicPaintablesCanvas__m_paint_1__pO = 0
+            BasicPaintablesCanvas__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    BasicPaintablesCanvas__m_paint_1__pO = 0
+    BasicPaintablesCanvas__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 

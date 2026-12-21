@@ -195,7 +195,7 @@ FUNCTION ShippingAddressHelper__m_restore_0&& (this AS _INTEGER64)
     DIM l_error AS _INTEGER64
         DO
             l_success = jr_str("Restore Successful")
-            l_result = jm_restoreTable_2__hOO(AbSqlTableUtil__s_getInstance_0, ShippingAddressesEntity__new_1(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)), ShippingAddressHelper__uget_portion((this)))
+            l_result = jm_restoreTable_2__hOO__xShippingAddressesEntity_Portion(AbSqlTableUtil__s_getInstance_0, ShippingAddressesEntity__new_1(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)), ShippingAddressHelper__uget_portion((this)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -237,7 +237,7 @@ FUNCTION ShippingAddressHelper__m_backup_0&& (this AS _INTEGER64)
     DIM l_error AS _INTEGER64
         DO
             l_success = jr_str("Backup Successful")
-            l_result = jm_backupTable_1__hO(AbSqlTableUtil__s_getInstance_0, ShippingAddressesEntity__new_1(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)))
+            l_result = jm_backupTable_1__hO__xShippingAddressesEntity(AbSqlTableUtil__s_getInstance_0, ShippingAddressesEntity__new_1(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -364,7 +364,7 @@ FUNCTION ShippingAddressHelper__m_setToBillingAddress_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             IF (l_streetAddress <> 0) THEN
-                jdis = jm_add_1__hO(jm_getInstance_1__hS(ShippingAddressesEntityFactory__s_getInstance_0, jm_getUserName_0(ShippingAddressHelper__uget_weblisketSession((this)))), (l_streetAddress))
+                jdis = jm_add_1__hO__xStreetAddress(jm_getInstance_1__hS(ShippingAddressesEntityFactory__s_getInstance_0, jm_getUserName_0(ShippingAddressHelper__uget_weblisketSession((this)))), (l_streetAddress))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -403,7 +403,7 @@ FUNCTION ShippingAddressHelper__m_delete_0&& (this AS _INTEGER64)
     DIM l_error AS _INTEGER64
         DO
             l_success = jr_str("Successfully Removed Shipping Address")
-            jdis = jm_remove_1__hO(jm_getInstance_1__hS(ShippingAddressesEntityFactory__s_getInstance_0, jm_getUserName_0(ShippingAddressHelper__uget_weblisketSession((this)))), Integer__new_1(jm_getId_0(ShippingAddressHelper__uget_streetAddress((this)))))
+            jdis = jm_remove_1__hO__xInteger(jm_getInstance_1__hS(ShippingAddressesEntityFactory__s_getInstance_0, jm_getUserName_0(ShippingAddressHelper__uget_weblisketSession((this)))), Integer__new_1(jm_getId_0(ShippingAddressHelper__uget_streetAddress((this)))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

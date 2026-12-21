@@ -144,12 +144,12 @@ FUNCTION BasicTopViewGeographicMapCellType__new_3&& (p_name AS _INTEGER64, p_typ
     BasicTopViewGeographicMapCellType__new_3 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicTopViewGeographicMapCellType__m_isType_1__pO&& (this AS _INTEGER64, p_type AS _INTEGER64)
+FUNCTION BasicTopViewGeographicMapCellType__m_isType_1__pO__xGeographicMapCellType&& (this AS _INTEGER64, p_type AS _INTEGER64)
     DIM l_type AS _INTEGER64
     l_type = p_type
-        BasicTopViewGeographicMapCellType__m_isType_1__pO = jm_hasType_1__hI((this), jm_getType_0((l_type)))
+        BasicTopViewGeographicMapCellType__m_isType_1__pO__xGeographicMapCellType = jm_hasType_1__hI((this), jm_getType_0((l_type)))
         EXIT FUNCTION
-    BasicTopViewGeographicMapCellType__m_isType_1__pO = 0
+    BasicTopViewGeographicMapCellType__m_isType_1__pO__xGeographicMapCellType = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicTopViewGeographicMapCellType__m_hasType_1__pI&& (this AS _INTEGER64, p_type AS _INTEGER64)

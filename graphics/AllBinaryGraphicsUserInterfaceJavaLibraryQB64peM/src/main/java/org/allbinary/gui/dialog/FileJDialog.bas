@@ -104,11 +104,11 @@ FUNCTION FileJDialog__new_2&& (p_parent AS _INTEGER64, p_modal AS _INTEGER64)
     FileJDialog__new_2 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION FileJDialog__m_addFinishedListener_1__pO&& (this AS _INTEGER64, p_finishedListenerInterface AS _INTEGER64)
+FUNCTION FileJDialog__m_addFinishedListener_1__pO__xFileJDialogListenerInterface&& (this AS _INTEGER64, p_finishedListenerInterface AS _INTEGER64)
     DIM l_finishedListenerInterface AS _INTEGER64
     l_finishedListenerInterface = p_finishedListenerInterface
         jdis = FileJDialog__uset_finishedListenerInterface((this), (l_finishedListenerInterface))
-    FileJDialog__m_addFinishedListener_1__pO = 0
+    FileJDialog__m_addFinishedListener_1__pO__xFileJDialogListenerInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION FileJDialog__m_initComponents_0&& (this AS _INTEGER64)
@@ -123,7 +123,7 @@ FUNCTION FileJDialog__m_initComponents_0&& (this AS _INTEGER64)
             FileJDialog__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addActionListener_1__hO(FileJDialog__uget_jFileChooser1((this)), FileJDialog_1__new_1((this)))
+        jdis = jm_addActionListener_1__hO__xActionListener(FileJDialog__uget_jFileChooser1((this)), FileJDialog_1__new_1((this)))
         IF (jexc <> 0) THEN
             FileJDialog__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -133,7 +133,7 @@ FUNCTION FileJDialog__m_initComponents_0&& (this AS _INTEGER64)
             FileJDialog__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setLayout_1__hO(FileJDialog__u_getContentPane_0((this)), (l_layout))
+        jdis = jm_setLayout_1__hO__xGroupLayout(FileJDialog__u_getContentPane_0((this)), (l_layout))
         IF (jexc <> 0) THEN
             FileJDialog__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -156,44 +156,44 @@ FUNCTION FileJDialog__m_initComponents_0&& (this AS _INTEGER64)
     FileJDialog__m_initComponents_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION FileJDialog__m_jFileChooser1ActionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION FileJDialog__m_jFileChooser1ActionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     DIM l_files AS _INTEGER64
     l_evt = p_evt
         jdis = jm_putF_3__hSOS(FileJDialog__uget_logUtil((this)), jr_concat(jr_str("Starting Action Command: "), jr_strOf(jm_getActionCommand_0((l_evt)))), (this), jr_str("ActionPerformed"))
         IF (jexc <> 0) THEN
-            FileJDialog__m_jFileChooser1ActionPerformed_1__pO = 0
+            FileJDialog__m_jFileChooser1ActionPerformed_1__pO__xActionEvent = 0
             EXIT FUNCTION
         END IF
         l_files = jm_getSelectedFiles_0(jm_getJFileChooser1_0((this)))
         IF (jexc <> 0) THEN
-            FileJDialog__m_jFileChooser1ActionPerformed_1__pO = 0
+            FileJDialog__m_jFileChooser1ActionPerformed_1__pO__xActionEvent = 0
             EXIT FUNCTION
         END IF
         IF (jm_getActionCommand_0((l_evt)) = jgetf_CANCEL_SELECTION(jm_getJFileChooser1_0((this)))) THEN
             jdis = jm_setVisible_1__hZ((this), 0)
             IF (jexc <> 0) THEN
-                FileJDialog__m_jFileChooser1ActionPerformed_1__pO = 0
+                FileJDialog__m_jFileChooser1ActionPerformed_1__pO__xActionEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jm_getActionCommand_0((l_evt)) = jgetf_APPROVE_SELECTION(jm_getJFileChooser1_0((this)))) THEN
             IF ((l_files <> 0) _ANDALSO (jr_alen((l_files)) > 0)) THEN
-                jdis = jm_onFiles_1__hA(FileJDialog__uget_finishedListenerInterface((this)), (l_files))
+                jdis = jm_onFiles_1__hA__xFileA(FileJDialog__uget_finishedListenerInterface((this)), (l_files))
                 IF (jexc <> 0) THEN
-                    FileJDialog__m_jFileChooser1ActionPerformed_1__pO = 0
+                    FileJDialog__m_jFileChooser1ActionPerformed_1__pO__xActionEvent = 0
                     EXIT FUNCTION
                 END IF
             END IF
         END IF
-    FileJDialog__m_jFileChooser1ActionPerformed_1__pO = 0
+    FileJDialog__m_jFileChooser1ActionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION FileJDialog__s_main_1__pA&& (p_args AS _INTEGER64)
     DIM l_args AS _INTEGER64
     jdis = FileJDialog__clinit
     l_args = p_args
-        jdis = EventQueue__s_invokeLater_1__hO(FileJDialog_2__new_1(0))
+        jdis = EventQueue__s_invokeLater_1__hO__xARunnable(FileJDialog_2__new_1(0))
         IF (jexc <> 0) THEN
             FileJDialog__s_main_1__pA = 0
             EXIT FUNCTION
@@ -207,11 +207,11 @@ FUNCTION FileJDialog__m_getJFileChooser1_0&& (this AS _INTEGER64)
     FileJDialog__m_getJFileChooser1_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION FileJDialog__m_setJFileChooser1_1__pO&& (this AS _INTEGER64, p_jFileChooser1 AS _INTEGER64)
+FUNCTION FileJDialog__m_setJFileChooser1_1__pO__xJFileChooser&& (this AS _INTEGER64, p_jFileChooser1 AS _INTEGER64)
     DIM l_jFileChooser1 AS _INTEGER64
     l_jFileChooser1 = p_jFileChooser1
         jdis = FileJDialog__uset_jFileChooser1((this), (l_jFileChooser1))
-    FileJDialog__m_setJFileChooser1_1__pO = 0
+    FileJDialog__m_setJFileChooser1_1__pO__xJFileChooser = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass FileJDialog_1 extends ActionListener
@@ -242,15 +242,15 @@ FUNCTION FileJDialog_1__new_1&& (p_jouter AS _INTEGER64)
     FileJDialog_1__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION FileJDialog_1__m_actionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION FileJDialog_1__m_actionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = FileJDialog_1__u_jFileChooser1ActionPerformed_1__hU((this), (l_evt))
+                jdis = FileJDialog_1__u_jFileChooser1ActionPerformed_1__hU__xActionEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    FileJDialog_1__m_actionPerformed_1__pO = 0
+                    FileJDialog_1__m_actionPerformed_1__pO__xActionEvent = 0
                     EXIT FUNCTION
                 END IF
-    FileJDialog_1__m_actionPerformed_1__pO = 0
+    FileJDialog_1__m_actionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass FileJDialog_2 extends ARunnable

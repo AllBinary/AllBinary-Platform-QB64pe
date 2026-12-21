@@ -71,15 +71,15 @@ FUNCTION RTSLayerLogHelper__s_getInstance_0&&
     RTSLayerLogHelper__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSLayerLogHelper__m_setClosestGeographicMapCellHistory_2__pOO&& (this AS _INTEGER64, p_associatedAdvancedRTSGameLayer AS _INTEGER64, p_pathsList AS _INTEGER64)
+FUNCTION RTSLayerLogHelper__m_setClosestGeographicMapCellHistory_2__pOO__xPathFindingLayerInterface_BasicArrayList&& (this AS _INTEGER64, p_associatedAdvancedRTSGameLayer AS _INTEGER64, p_pathsList AS _INTEGER64)
     DIM l_associatedAdvancedRTSGameLayer AS _INTEGER64
     DIM l_pathsList AS _INTEGER64
     l_associatedAdvancedRTSGameLayer = p_associatedAdvancedRTSGameLayer
     l_pathsList = p_pathsList
-    RTSLayerLogHelper__m_setClosestGeographicMapCellHistory_2__pOO = 0
+    RTSLayerLogHelper__m_setClosestGeographicMapCellHistory_2__pOO__xPathFindingLayerInterface_BasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSLayerLogHelper__m_trackTo_5__pOOIIS&& (this AS _INTEGER64, p_associatedAdvancedRTSGameLayer AS _INTEGER64, p_nextUnvisitedPathGeographicMapCellPosition AS _INTEGER64, p_dx AS _INTEGER64, p_dy AS _INTEGER64, p_reason AS _INTEGER64)
+FUNCTION RTSLayerLogHelper__m_trackTo_5__pOOIIS__xPathFindingLayerInterface_GeographicMapCellPosition_int_int_String&& (this AS _INTEGER64, p_associatedAdvancedRTSGameLayer AS _INTEGER64, p_nextUnvisitedPathGeographicMapCellPosition AS _INTEGER64, p_dx AS _INTEGER64, p_dy AS _INTEGER64, p_reason AS _INTEGER64)
     DIM l_associatedAdvancedRTSGameLayer AS _INTEGER64
     DIM l_nextUnvisitedPathGeographicMapCellPosition AS _INTEGER64
     DIM l_dx AS _INTEGER64
@@ -90,10 +90,10 @@ FUNCTION RTSLayerLogHelper__m_trackTo_5__pOOIIS&& (this AS _INTEGER64, p_associa
     l_dx = p_dx
     l_dy = p_dy
     l_reason = p_reason
-    RTSLayerLogHelper__m_trackTo_5__pOOIIS = 0
+    RTSLayerLogHelper__m_trackTo_5__pOOIIS__xPathFindingLayerInterface_GeographicMapCellPosition_int_int_String = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSLayerLogHelper__m_turnTo_8__pOIIOIOZI&& (this AS _INTEGER64, p_associatedAdvancedRTSGameLayer AS _INTEGER64, p_dx AS _INTEGER64, p_dy AS _INTEGER64, p_angleInfo AS _INTEGER64, p_angle AS _INTEGER64, p_movementAngle AS _INTEGER64, p_evading AS _INTEGER64, p_targetAngle AS _INTEGER64)
+FUNCTION RTSLayerLogHelper__m_turnTo_8__pOIIOIOZI__xPathFindingLayerInterface_int_int_AngleInfo_int_NamedAngle_boolean_int&& (this AS _INTEGER64, p_associatedAdvancedRTSGameLayer AS _INTEGER64, p_dx AS _INTEGER64, p_dy AS _INTEGER64, p_angleInfo AS _INTEGER64, p_angle AS _INTEGER64, p_movementAngle AS _INTEGER64, p_evading AS _INTEGER64, p_targetAngle AS _INTEGER64)
     DIM l_associatedAdvancedRTSGameLayer AS _INTEGER64
     DIM l_dx AS _INTEGER64
     DIM l_dy AS _INTEGER64
@@ -110,84 +110,84 @@ FUNCTION RTSLayerLogHelper__m_turnTo_8__pOIIOIOZI&& (this AS _INTEGER64, p_assoc
     l_movementAngle = p_movementAngle
     l_evading = p_evading
     l_targetAngle = p_targetAngle
-    RTSLayerLogHelper__m_turnTo_8__pOIIOIOZI = 0
+    RTSLayerLogHelper__m_turnTo_8__pOIIOIOZI__xPathFindingLayerInterface_int_int_AngleInfo_int_NamedAngle_boolean_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSLayerLogHelper__m_doneMoving_1__pO&& (this AS _INTEGER64, p_associatedAdvancedRTSGameLayer AS _INTEGER64)
+FUNCTION RTSLayerLogHelper__m_doneMoving_1__pO__xPathFindingLayerInterface&& (this AS _INTEGER64, p_associatedAdvancedRTSGameLayer AS _INTEGER64)
     DIM l_associatedAdvancedRTSGameLayer AS _INTEGER64
     l_associatedAdvancedRTSGameLayer = p_associatedAdvancedRTSGameLayer
-    RTSLayerLogHelper__m_doneMoving_1__pO = 0
+    RTSLayerLogHelper__m_doneMoving_1__pO__xPathFindingLayerInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSLayerLogHelper__m_closeEnough_1__pO&& (this AS _INTEGER64, p_associatedAdvancedRTSGameLayer AS _INTEGER64)
+FUNCTION RTSLayerLogHelper__m_closeEnough_1__pO__xPathFindingLayerInterface&& (this AS _INTEGER64, p_associatedAdvancedRTSGameLayer AS _INTEGER64)
     DIM l_associatedAdvancedRTSGameLayer AS _INTEGER64
     l_associatedAdvancedRTSGameLayer = p_associatedAdvancedRTSGameLayer
-    RTSLayerLogHelper__m_closeEnough_1__pO = 0
+    RTSLayerLogHelper__m_closeEnough_1__pO__xPathFindingLayerInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSLayerLogHelper__m_movingLeft_1__pO&& (this AS _INTEGER64, p_associatedAdvancedRTSGameLayer AS _INTEGER64)
+FUNCTION RTSLayerLogHelper__m_movingLeft_1__pO__xPathFindingLayerInterface&& (this AS _INTEGER64, p_associatedAdvancedRTSGameLayer AS _INTEGER64)
     DIM l_associatedAdvancedRTSGameLayer AS _INTEGER64
     l_associatedAdvancedRTSGameLayer = p_associatedAdvancedRTSGameLayer
-    RTSLayerLogHelper__m_movingLeft_1__pO = 0
+    RTSLayerLogHelper__m_movingLeft_1__pO__xPathFindingLayerInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSLayerLogHelper__m_movingRight_1__pO&& (this AS _INTEGER64, p_associatedAdvancedRTSGameLayer AS _INTEGER64)
+FUNCTION RTSLayerLogHelper__m_movingRight_1__pO__xPathFindingLayerInterface&& (this AS _INTEGER64, p_associatedAdvancedRTSGameLayer AS _INTEGER64)
     DIM l_associatedAdvancedRTSGameLayer AS _INTEGER64
     l_associatedAdvancedRTSGameLayer = p_associatedAdvancedRTSGameLayer
-    RTSLayerLogHelper__m_movingRight_1__pO = 0
+    RTSLayerLogHelper__m_movingRight_1__pO__xPathFindingLayerInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSLayerLogHelper__m_movingUp_1__pO&& (this AS _INTEGER64, p_associatedAdvancedRTSGameLayer AS _INTEGER64)
+FUNCTION RTSLayerLogHelper__m_movingUp_1__pO__xPathFindingLayerInterface&& (this AS _INTEGER64, p_associatedAdvancedRTSGameLayer AS _INTEGER64)
     DIM l_associatedAdvancedRTSGameLayer AS _INTEGER64
     l_associatedAdvancedRTSGameLayer = p_associatedAdvancedRTSGameLayer
-    RTSLayerLogHelper__m_movingUp_1__pO = 0
+    RTSLayerLogHelper__m_movingUp_1__pO__xPathFindingLayerInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSLayerLogHelper__m_movingDown_1__pO&& (this AS _INTEGER64, p_associatedAdvancedRTSGameLayer AS _INTEGER64)
+FUNCTION RTSLayerLogHelper__m_movingDown_1__pO__xPathFindingLayerInterface&& (this AS _INTEGER64, p_associatedAdvancedRTSGameLayer AS _INTEGER64)
     DIM l_associatedAdvancedRTSGameLayer AS _INTEGER64
     l_associatedAdvancedRTSGameLayer = p_associatedAdvancedRTSGameLayer
-    RTSLayerLogHelper__m_movingDown_1__pO = 0
+    RTSLayerLogHelper__m_movingDown_1__pO__xPathFindingLayerInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSLayerLogHelper__m_currentMoveEnded_1__pO&& (this AS _INTEGER64, p_associatedAdvancedRTSGameLayer AS _INTEGER64)
+FUNCTION RTSLayerLogHelper__m_currentMoveEnded_1__pO__xPathFindingLayerInterface&& (this AS _INTEGER64, p_associatedAdvancedRTSGameLayer AS _INTEGER64)
     DIM l_associatedAdvancedRTSGameLayer AS _INTEGER64
     l_associatedAdvancedRTSGameLayer = p_associatedAdvancedRTSGameLayer
-    RTSLayerLogHelper__m_currentMoveEnded_1__pO = 0
+    RTSLayerLogHelper__m_currentMoveEnded_1__pO__xPathFindingLayerInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSLayerLogHelper__m_evade_1__pO&& (this AS _INTEGER64, p_associatedAdvancedRTSGameLayer AS _INTEGER64)
+FUNCTION RTSLayerLogHelper__m_evade_1__pO__xPathFindingLayerInterface&& (this AS _INTEGER64, p_associatedAdvancedRTSGameLayer AS _INTEGER64)
     DIM l_associatedAdvancedRTSGameLayer AS _INTEGER64
     l_associatedAdvancedRTSGameLayer = p_associatedAdvancedRTSGameLayer
-    RTSLayerLogHelper__m_evade_1__pO = 0
+    RTSLayerLogHelper__m_evade_1__pO__xPathFindingLayerInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSLayerLogHelper__m_rotateLeft_1__pO&& (this AS _INTEGER64, p_associatedAdvancedRTSGameLayer AS _INTEGER64)
+FUNCTION RTSLayerLogHelper__m_rotateLeft_1__pO__xPathFindingLayerInterface&& (this AS _INTEGER64, p_associatedAdvancedRTSGameLayer AS _INTEGER64)
     DIM l_associatedAdvancedRTSGameLayer AS _INTEGER64
     l_associatedAdvancedRTSGameLayer = p_associatedAdvancedRTSGameLayer
-    RTSLayerLogHelper__m_rotateLeft_1__pO = 0
+    RTSLayerLogHelper__m_rotateLeft_1__pO__xPathFindingLayerInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSLayerLogHelper__m_rotateRight_1__pO&& (this AS _INTEGER64, p_associatedAdvancedRTSGameLayer AS _INTEGER64)
+FUNCTION RTSLayerLogHelper__m_rotateRight_1__pO__xPathFindingLayerInterface&& (this AS _INTEGER64, p_associatedAdvancedRTSGameLayer AS _INTEGER64)
     DIM l_associatedAdvancedRTSGameLayer AS _INTEGER64
     l_associatedAdvancedRTSGameLayer = p_associatedAdvancedRTSGameLayer
-    RTSLayerLogHelper__m_rotateRight_1__pO = 0
+    RTSLayerLogHelper__m_rotateRight_1__pO__xPathFindingLayerInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSLayerLogHelper__m_handle_2__pOO&& (this AS _INTEGER64, p_associatedAdvancedRTSGameLayer AS _INTEGER64, p_movementAngle AS _INTEGER64)
+FUNCTION RTSLayerLogHelper__m_handle_2__pOO__xPathFindingLayerInterface_NamedAngle&& (this AS _INTEGER64, p_associatedAdvancedRTSGameLayer AS _INTEGER64, p_movementAngle AS _INTEGER64)
     DIM l_associatedAdvancedRTSGameLayer AS _INTEGER64
     DIM l_movementAngle AS _INTEGER64
     l_associatedAdvancedRTSGameLayer = p_associatedAdvancedRTSGameLayer
     l_movementAngle = p_movementAngle
-    RTSLayerLogHelper__m_handle_2__pOO = 0
+    RTSLayerLogHelper__m_handle_2__pOO__xPathFindingLayerInterface_NamedAngle = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSLayerLogHelper__m_noRotation_1__pO&& (this AS _INTEGER64, p_associatedAdvancedRTSGameLayer AS _INTEGER64)
+FUNCTION RTSLayerLogHelper__m_noRotation_1__pO__xPathFindingLayerInterface&& (this AS _INTEGER64, p_associatedAdvancedRTSGameLayer AS _INTEGER64)
     DIM l_associatedAdvancedRTSGameLayer AS _INTEGER64
     l_associatedAdvancedRTSGameLayer = p_associatedAdvancedRTSGameLayer
-    RTSLayerLogHelper__m_noRotation_1__pO = 0
+    RTSLayerLogHelper__m_noRotation_1__pO__xPathFindingLayerInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSLayerLogHelper__m_notOnPath_4__pOOOO&& (this AS _INTEGER64, p_associatedAdvancedRTSGameLayer AS _INTEGER64, p_geographicMapCellHistory AS _INTEGER64, p_currentGeographicMapCellPosition AS _INTEGER64, p_pathList AS _INTEGER64)
+FUNCTION RTSLayerLogHelper__m_notOnPath_4__pOOOO__xPathFindingLayerInterface_GeographicMapCellHistory_GeographicMapCellPosition_BasicArrayList&& (this AS _INTEGER64, p_associatedAdvancedRTSGameLayer AS _INTEGER64, p_geographicMapCellHistory AS _INTEGER64, p_currentGeographicMapCellPosition AS _INTEGER64, p_pathList AS _INTEGER64)
     DIM l_associatedAdvancedRTSGameLayer AS _INTEGER64
     DIM l_geographicMapCellHistory AS _INTEGER64
     DIM l_currentGeographicMapCellPosition AS _INTEGER64
@@ -196,7 +196,7 @@ FUNCTION RTSLayerLogHelper__m_notOnPath_4__pOOOO&& (this AS _INTEGER64, p_associ
     l_geographicMapCellHistory = p_geographicMapCellHistory
     l_currentGeographicMapCellPosition = p_currentGeographicMapCellPosition
     l_pathList = p_pathList
-    RTSLayerLogHelper__m_notOnPath_4__pOOOO = 0
+    RTSLayerLogHelper__m_notOnPath_4__pOOOO__xPathFindingLayerInterface_GeographicMapCellHistory_GeographicMapCellPosition_BasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
 

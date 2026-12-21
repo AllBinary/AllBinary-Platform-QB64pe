@@ -79,7 +79,7 @@ FUNCTION BaseCircularPool__m_getNextInstance_0&& (this AS _INTEGER64)
     BaseCircularPool__m_getNextInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BaseCircularPool__m_init_1__pO&& (this AS _INTEGER64, p_allBinaryObjectFactoryInterface AS _INTEGER64)
+FUNCTION BaseCircularPool__m_init_1__pO__xAllBinaryObjectFactoryInterface&& (this AS _INTEGER64, p_allBinaryObjectFactoryInterface AS _INTEGER64)
     DIM l_allBinaryObjectFactoryInterface AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
@@ -87,12 +87,12 @@ FUNCTION BaseCircularPool__m_init_1__pO&& (this AS _INTEGER64, p_allBinaryObject
     l_allBinaryObjectFactoryInterface = p_allBinaryObjectFactoryInterface
         jdis = jm_setIndex_1__hI(BaseCircularPool__uget_circularIndexUtil((this)), 0)
         IF (jexc <> 0) THEN
-            BaseCircularPool__m_init_1__pO = 0
+            BaseCircularPool__m_init_1__pO__xAllBinaryObjectFactoryInterface = 0
             EXIT FUNCTION
         END IF
         l_size = jm_getSize_0(BaseCircularPool__uget_circularIndexUtil((this)))
         IF (jexc <> 0) THEN
-            BaseCircularPool__m_init_1__pO = 0
+            BaseCircularPool__m_init_1__pO__xAllBinaryObjectFactoryInterface = 0
             EXIT FUNCTION
         END IF
         
@@ -112,10 +112,10 @@ FUNCTION BaseCircularPool__m_init_1__pO&& (this AS _INTEGER64, p_allBinaryObject
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            BaseCircularPool__m_init_1__pO = 0
+            BaseCircularPool__m_init_1__pO__xAllBinaryObjectFactoryInterface = 0
             EXIT FUNCTION
         END IF
-    BaseCircularPool__m_init_1__pO = 0
+    BaseCircularPool__m_init_1__pO__xAllBinaryObjectFactoryInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BaseCircularPool__m_getInstance_1__pI&& (this AS _INTEGER64, p_index AS _INTEGER64)

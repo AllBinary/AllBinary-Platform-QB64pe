@@ -118,26 +118,26 @@ FUNCTION TouchButton__new_7&& (p_touchButtonInput AS _INTEGER64, p_animationInte
     TouchButton__new_7 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TouchButton__m_paintHint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION TouchButton__m_paintHint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-        jdis = jm_paintXY_3__hOII(TouchButton__uget_hintAnimationInterface((this)), (l_graphics), TouchButton__uget_animationX((this)), TouchButton__uget_hintAnimationY((this)))
+        jdis = jm_paintXY_3__hOII__xGraphics_int_int(TouchButton__uget_hintAnimationInterface((this)), (l_graphics), TouchButton__uget_animationX((this)), TouchButton__uget_hintAnimationY((this)))
         IF (jexc <> 0) THEN
-            TouchButton__m_paintHint_1__pO = 0
+            TouchButton__m_paintHint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    TouchButton__m_paintHint_1__pO = 0
+    TouchButton__m_paintHint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TouchButton__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION TouchButton__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-        jdis = jm_paintXY_3__hOII(TouchButton__uget_animationInterface((this)), (l_graphics), TouchButton__uget_animationX((this)), TouchButton__uget_animationY((this)))
+        jdis = jm_paintXY_3__hOII__xGraphics_int_int(TouchButton__uget_animationInterface((this)), (l_graphics), TouchButton__uget_animationX((this)), TouchButton__uget_animationY((this)))
         IF (jexc <> 0) THEN
-            TouchButton__m_paint_1__pO = 0
+            TouchButton__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    TouchButton__m_paint_1__pO = 0
+    TouchButton__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TouchButton__m_updateRectangle_0&& (this AS _INTEGER64)

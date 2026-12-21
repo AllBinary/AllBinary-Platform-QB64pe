@@ -65,7 +65,7 @@ FUNCTION AllBinaryAdjustedSpriteRotationAnimation__new_5&& (p_sprite AS _INTEGER
     AllBinaryAdjustedSpriteRotationAnimation__new_5 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryAdjustedSpriteRotationAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_g AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION AllBinaryAdjustedSpriteRotationAnimation__m_paintXY_3__pOII__xGraphics_int_int&& (this AS _INTEGER64, p_g AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_g AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
@@ -74,15 +74,15 @@ FUNCTION AllBinaryAdjustedSpriteRotationAnimation__m_paintXY_3__pOII&& (this AS 
     l_y = p_y
         jdis = jm_setPosition_2__hII(AllBinaryAdjustedSpriteRotationAnimation__uget_sprite((this)), ji((l_x + AllBinaryAdjustedSpriteRotationAnimation__uget_dx((this)))), ji((l_y + AllBinaryAdjustedSpriteRotationAnimation__uget_dy((this)))))
         IF (jexc <> 0) THEN
-            AllBinaryAdjustedSpriteRotationAnimation__m_paintXY_3__pOII = 0
+            AllBinaryAdjustedSpriteRotationAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_paint_1__hO((this), (l_g))
+        jdis = jm_paint_1__hO__xGraphics((this), (l_g))
         IF (jexc <> 0) THEN
-            AllBinaryAdjustedSpriteRotationAnimation__m_paintXY_3__pOII = 0
+            AllBinaryAdjustedSpriteRotationAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
-    AllBinaryAdjustedSpriteRotationAnimation__m_paintXY_3__pOII = 0
+    AllBinaryAdjustedSpriteRotationAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 

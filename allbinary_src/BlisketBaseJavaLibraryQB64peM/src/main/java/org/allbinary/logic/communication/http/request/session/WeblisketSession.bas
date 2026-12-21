@@ -73,7 +73,7 @@ FUNCTION WeblisketSession__init_b_2&& (this AS _INTEGER64, p_hashMap AS _INTEGER
             EXIT FUNCTION
         END IF
         IF (jm_getStoreName_0((this)) = 0) THEN
-            jdis = jm_setStoreName_1__hO((this), jm_get_1__hS((l_propertiesHashMap), jgetf_NAME(StoreFrontData__s_getInstance_0)))
+            jdis = jm_setStoreName_1__hO__xString((this), jm_get_1__hS((l_propertiesHashMap), jgetf_NAME(StoreFrontData__s_getInstance_0)))
             IF (jexc <> 0) THEN
                 WeblisketSession__init_b_2 = 0
                 EXIT FUNCTION
@@ -142,26 +142,26 @@ FUNCTION WeblisketSession__m_setAuthenticated_0&& (this AS _INTEGER64)
     WeblisketSession__m_setAuthenticated_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WeblisketSession__m_setRole_1__pO&& (this AS _INTEGER64, p_aRole AS _INTEGER64)
+FUNCTION WeblisketSession__m_setRole_1__pO__xUserRole&& (this AS _INTEGER64, p_aRole AS _INTEGER64)
     DIM l_aRole AS _INTEGER64
     l_aRole = p_aRole
-        jdis = jm_setAttribute_2__hSO(WeblisketSession__uget_session((this)), jm_toString_0(UserRoleData__sget_NAME), (l_aRole))
+        jdis = jm_setAttribute_2__hSO__xString_UserRole(WeblisketSession__uget_session((this)), jm_toString_0(UserRoleData__sget_NAME), (l_aRole))
         IF (jexc <> 0) THEN
-            WeblisketSession__m_setRole_1__pO = 0
+            WeblisketSession__m_setRole_1__pO__xUserRole = 0
             EXIT FUNCTION
         END IF
-    WeblisketSession__m_setRole_1__pO = 0
+    WeblisketSession__m_setRole_1__pO__xUserRole = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WeblisketSession__m_setAttempts_1__pO&& (this AS _INTEGER64, p_value AS _INTEGER64)
+FUNCTION WeblisketSession__m_setAttempts_1__pO__xInteger&& (this AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     l_value = p_value
-        jdis = jm_setAttribute_2__hSO(WeblisketSession__uget_session((this)), WeblisketSessionData__sget_ATTEMPTS, (l_value))
+        jdis = jm_setAttribute_2__hSO__xString_Integer(WeblisketSession__uget_session((this)), WeblisketSessionData__sget_ATTEMPTS, (l_value))
         IF (jexc <> 0) THEN
-            WeblisketSession__m_setAttempts_1__pO = 0
+            WeblisketSession__m_setAttempts_1__pO__xInteger = 0
             EXIT FUNCTION
         END IF
-    WeblisketSession__m_setAttempts_1__pO = 0
+    WeblisketSession__m_setAttempts_1__pO__xInteger = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION WeblisketSession__m_setTimeout_1__pS&& (this AS _INTEGER64, p_value AS _INTEGER64)
@@ -278,7 +278,7 @@ FUNCTION WeblisketSession__m_getOrder_0&& (this AS _INTEGER64)
                     EXIT FUNCTION
                 END IF
             END IF
-            jdis = jm_setAttribute_2__hSO(WeblisketSession__uget_session((this)), (l_basketName), (l_orderInterface))
+            jdis = jm_setAttribute_2__hSO__xString_OrderInterface(WeblisketSession__uget_session((this)), (l_basketName), (l_orderInterface))
             IF (jexc <> 0) THEN
                 WeblisketSession__m_getOrder_0 = 0
                 EXIT FUNCTION

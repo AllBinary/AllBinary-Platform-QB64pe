@@ -71,7 +71,7 @@ FUNCTION MirrorMotionGestureEventUtil__new_0&&
     MirrorMotionGestureEventUtil__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MirrorMotionGestureEventUtil__m_mirrorVerticle_2__pOI&& (this AS _INTEGER64, p_motionGestureEvent AS _INTEGER64, p_halfWidth AS _INTEGER64)
+FUNCTION MirrorMotionGestureEventUtil__m_mirrorVerticle_2__pOI__xMotionGestureEvent_int&& (this AS _INTEGER64, p_motionGestureEvent AS _INTEGER64, p_halfWidth AS _INTEGER64)
     DIM l_motionGestureEvent AS _INTEGER64
     DIM l_halfWidth AS _INTEGER64
     DIM l_event AS _INTEGER64
@@ -84,47 +84,47 @@ FUNCTION MirrorMotionGestureEventUtil__m_mirrorVerticle_2__pOI&& (this AS _INTEG
     l_halfWidth = p_halfWidth
         l_event = jm_getInstance_1__hU(MirrorMotionGestureEventUtil__uget_motionEventCircularPool((this)), jm_getMotionGesture_0((l_motionGestureEvent)))
         IF (jexc <> 0) THEN
-            MirrorMotionGestureEventUtil__m_mirrorVerticle_2__pOI = 0
+            MirrorMotionGestureEventUtil__m_mirrorVerticle_2__pOI__xMotionGestureEvent_int = 0
             EXIT FUNCTION
         END IF
         l_previousNewX = jm_getNewX_2__hII((this), jm_getX_0(jm_getPreviousPoint_0((l_motionGestureEvent))), (l_halfWidth))
         IF (jexc <> 0) THEN
-            MirrorMotionGestureEventUtil__m_mirrorVerticle_2__pOI = 0
+            MirrorMotionGestureEventUtil__m_mirrorVerticle_2__pOI__xMotionGestureEvent_int = 0
             EXIT FUNCTION
         END IF
         l_currentNewX = jm_getNewX_2__hII((this), jm_getX_0(jm_getCurrentPoint_0((l_motionGestureEvent))), (l_halfWidth))
         IF (jexc <> 0) THEN
-            MirrorMotionGestureEventUtil__m_mirrorVerticle_2__pOI = 0
+            MirrorMotionGestureEventUtil__m_mirrorVerticle_2__pOI__xMotionGestureEvent_int = 0
             EXIT FUNCTION
         END IF
         l_pointFactory = PointFactory__s_getInstance_0
         IF (jexc <> 0) THEN
-            MirrorMotionGestureEventUtil__m_mirrorVerticle_2__pOI = 0
+            MirrorMotionGestureEventUtil__m_mirrorVerticle_2__pOI__xMotionGestureEvent_int = 0
             EXIT FUNCTION
         END IF
         l_mirroredPreviousPoint = jm_createXY_2__hII((l_pointFactory), (l_previousNewX), jm_getY_0(jm_getPreviousPoint_0((l_motionGestureEvent))))
         IF (jexc <> 0) THEN
-            MirrorMotionGestureEventUtil__m_mirrorVerticle_2__pOI = 0
+            MirrorMotionGestureEventUtil__m_mirrorVerticle_2__pOI__xMotionGestureEvent_int = 0
             EXIT FUNCTION
         END IF
         l_mirroredCurrentPoint = jm_createXY_2__hII((l_pointFactory), (l_currentNewX), jm_getY_0(jm_getCurrentPoint_0((l_motionGestureEvent))))
         IF (jexc <> 0) THEN
-            MirrorMotionGestureEventUtil__m_mirrorVerticle_2__pOI = 0
+            MirrorMotionGestureEventUtil__m_mirrorVerticle_2__pOI__xMotionGestureEvent_int = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setPreviousPoint_1__hO((l_event), (l_mirroredPreviousPoint))
+        jdis = jm_setPreviousPoint_1__hO__xGPoint((l_event), (l_mirroredPreviousPoint))
         IF (jexc <> 0) THEN
-            MirrorMotionGestureEventUtil__m_mirrorVerticle_2__pOI = 0
+            MirrorMotionGestureEventUtil__m_mirrorVerticle_2__pOI__xMotionGestureEvent_int = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setCurrentPoint_1__hO((l_event), (l_mirroredCurrentPoint))
+        jdis = jm_setCurrentPoint_1__hO__xGPoint((l_event), (l_mirroredCurrentPoint))
         IF (jexc <> 0) THEN
-            MirrorMotionGestureEventUtil__m_mirrorVerticle_2__pOI = 0
+            MirrorMotionGestureEventUtil__m_mirrorVerticle_2__pOI__xMotionGestureEvent_int = 0
             EXIT FUNCTION
         END IF
-        MirrorMotionGestureEventUtil__m_mirrorVerticle_2__pOI = l_event
+        MirrorMotionGestureEventUtil__m_mirrorVerticle_2__pOI__xMotionGestureEvent_int = l_event
         EXIT FUNCTION
-    MirrorMotionGestureEventUtil__m_mirrorVerticle_2__pOI = 0
+    MirrorMotionGestureEventUtil__m_mirrorVerticle_2__pOI__xMotionGestureEvent_int = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MirrorMotionGestureEventUtil__m_getNewX_2__pII&& (this AS _INTEGER64, p_x AS _INTEGER64, p_halfWidth AS _INTEGER64)

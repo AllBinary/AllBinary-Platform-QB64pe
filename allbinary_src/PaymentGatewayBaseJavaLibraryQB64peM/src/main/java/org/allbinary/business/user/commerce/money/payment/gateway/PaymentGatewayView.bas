@@ -84,7 +84,7 @@ FUNCTION PaymentGatewayView__m_toHashMap_0&& (this AS _INTEGER64)
     PaymentGatewayView__m_toHashMap_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PaymentGatewayView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION PaymentGatewayView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_hashMap AS _INTEGER64
     DIM l_paymentGatewayNode AS _INTEGER64
@@ -105,11 +105,11 @@ FUNCTION PaymentGatewayView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_paymentGatewayNode = ModDomHelper__s_createNodeWithValueNodes_3__hOSO((l_document), jm_toString_0(PaymentGatewayData__sget_NAME), (l_hashMap))
+            l_paymentGatewayNode = ModDomHelper__s_createNodeWithValueNodes_3__hOSO__xDocument_String_HashMap((l_document), jm_toString_0(PaymentGatewayData__sget_NAME), (l_hashMap))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            PaymentGatewayView__m_toXmlNode_1__pO = l_paymentGatewayNode
+            PaymentGatewayView__m_toXmlNode_1__pO__xDocument = l_paymentGatewayNode
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -119,21 +119,21 @@ FUNCTION PaymentGatewayView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_XSLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(PaymentGatewayView__uget_logUtil((this)), jgetf_EXCEPTION(PaymentGatewayView__uget_commonStrings((this))), (this), jr_str("toXmlNode"), (l_e))
                 IF (jexc <> 0) THEN
-                    PaymentGatewayView__m_toXmlNode_1__pO = 0
+                    PaymentGatewayView__m_toXmlNode_1__pO__xDocument = 0
                     EXIT FUNCTION
                 END IF
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
-                PaymentGatewayView__m_toXmlNode_1__pO = 0
+                PaymentGatewayView__m_toXmlNode_1__pO__xDocument = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            PaymentGatewayView__m_toXmlNode_1__pO = 0
+            PaymentGatewayView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-    PaymentGatewayView__m_toXmlNode_1__pO = 0
+    PaymentGatewayView__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 

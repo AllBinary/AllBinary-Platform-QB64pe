@@ -72,24 +72,24 @@ FUNCTION ContextConfigurationInterfaceFactory__new_0&&
     ContextConfigurationInterfaceFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ContextConfigurationInterfaceFactory__m_getInstance_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION ContextConfigurationInterfaceFactory__m_getInstance_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_contextConfigurationData AS _INTEGER64
     DIM l_contextConfigurationNode AS _INTEGER64
     l_document = p_document
         l_contextConfigurationData = ContextConfigurationData__s_getInstance_0
         IF (jexc <> 0) THEN
-            ContextConfigurationInterfaceFactory__m_getInstance_1__pO = 0
+            ContextConfigurationInterfaceFactory__m_getInstance_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_contextConfigurationNode = DomSearchHelper__s_getNode_2__hSU(jgetf_NAME((l_contextConfigurationData)), jm_getChildNodes_0((l_document)))
         IF (jexc <> 0) THEN
-            ContextConfigurationInterfaceFactory__m_getInstance_1__pO = 0
+            ContextConfigurationInterfaceFactory__m_getInstance_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        ContextConfigurationInterfaceFactory__m_getInstance_1__pO = jm_getContextConfigurationInterface_0(ContextConfigurationView__new_1((l_contextConfigurationNode)))
+        ContextConfigurationInterfaceFactory__m_getInstance_1__pO__xDocument = jm_getContextConfigurationInterface_0(ContextConfigurationView__new_1((l_contextConfigurationNode)))
         EXIT FUNCTION
-    ContextConfigurationInterfaceFactory__m_getInstance_1__pO = 0
+    ContextConfigurationInterfaceFactory__m_getInstance_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ContextConfigurationInterfaceFactory__m_getInstance_1__pS&& (this AS _INTEGER64, p_contextName AS _INTEGER64)
@@ -109,7 +109,7 @@ FUNCTION ContextConfigurationInterfaceFactory__m_getInstance_1__pS&& (this AS _I
             ContextConfigurationInterfaceFactory__m_getInstance_1__pS = 0
             EXIT FUNCTION
         END IF
-        l_documentString = jm_get_1__hO(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION((l_contextConfigurationData)), jgetf_ENCRYPTED_EXTENSION((l_contextConfigurationData))), (l_abPath))
+        l_documentString = jm_get_1__hO__xAbPath(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION((l_contextConfigurationData)), jgetf_ENCRYPTED_EXTENSION((l_contextConfigurationData))), (l_abPath))
         IF (jexc <> 0) THEN
             ContextConfigurationInterfaceFactory__m_getInstance_1__pS = 0
             EXIT FUNCTION
@@ -119,7 +119,7 @@ FUNCTION ContextConfigurationInterfaceFactory__m_getInstance_1__pS&& (this AS _I
             ContextConfigurationInterfaceFactory__m_getInstance_1__pS = 0
             EXIT FUNCTION
         END IF
-        ContextConfigurationInterfaceFactory__m_getInstance_1__pS = jm_getInstance_1__hO((this), (l_document))
+        ContextConfigurationInterfaceFactory__m_getInstance_1__pS = jm_getInstance_1__hO__xDocument((this), (l_document))
         EXIT FUNCTION
     ContextConfigurationInterfaceFactory__m_getInstance_1__pS = 0
     EXIT FUNCTION

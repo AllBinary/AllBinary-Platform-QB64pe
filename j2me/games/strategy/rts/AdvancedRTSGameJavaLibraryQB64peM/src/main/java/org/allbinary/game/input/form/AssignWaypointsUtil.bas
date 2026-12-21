@@ -82,7 +82,7 @@ FUNCTION AssignWaypointsUtil__s_getInstance_0&&
     AssignWaypointsUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AssignWaypointsUtil__m_set_2__pOO&& (this AS _INTEGER64, p_unitLayer AS _INTEGER64, p_ownerAdvancedRTSGameLayer AS _INTEGER64)
+FUNCTION AssignWaypointsUtil__m_set_2__pOO__xUnitLayer_AdvancedRTSGameLayer&& (this AS _INTEGER64, p_unitLayer AS _INTEGER64, p_ownerAdvancedRTSGameLayer AS _INTEGER64)
     DIM l_unitLayer AS _INTEGER64
     DIM l_ownerAdvancedRTSGameLayer AS _INTEGER64
     DIM l_list AS _INTEGER64
@@ -119,7 +119,7 @@ FUNCTION AssignWaypointsUtil__m_set_2__pOO&& (this AS _INTEGER64, p_unitLayer AS
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_setRtsLayer_1__hO(AssignWaypointsUtil__uget_WAYPOINT_EVENT((this)), (l_ownedWaypointLayer))
+                jdis = jm_setRtsLayer_1__hO__xRTSLayer(AssignWaypointsUtil__uget_WAYPOINT_EVENT((this)), (l_ownedWaypointLayer))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -136,7 +136,7 @@ FUNCTION AssignWaypointsUtil__m_set_2__pOO&& (this AS _INTEGER64, p_unitLayer AS
                 EXIT DO
             END IF
             IF (l_waypointLayer <> NullPathFindingLayer__sget_NULL_PATH_FINDING_LAYER) THEN
-                jdis = jm_setRtsLayer_1__hO(AssignWaypointsUtil__uget_WAYPOINT_EVENT((this)), (l_waypointLayer))
+                jdis = jm_setRtsLayer_1__hO__xPathFindingLayerInterface(AssignWaypointsUtil__uget_WAYPOINT_EVENT((this)), (l_waypointLayer))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -152,20 +152,20 @@ FUNCTION AssignWaypointsUtil__m_set_2__pOO&& (this AS _INTEGER64, p_unitLayer AS
             jexc = 0
             l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
-                AssignWaypointsUtil__m_set_2__pOO = 0
+                AssignWaypointsUtil__m_set_2__pOO__xUnitLayer_AdvancedRTSGameLayer = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_put_4__hSOSU(AssignWaypointsUtil__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jr_str("set"), (l_e))
             IF (jexc <> 0) THEN
-                AssignWaypointsUtil__m_set_2__pOO = 0
+                AssignWaypointsUtil__m_set_2__pOO__xUnitLayer_AdvancedRTSGameLayer = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            AssignWaypointsUtil__m_set_2__pOO = 0
+            AssignWaypointsUtil__m_set_2__pOO__xUnitLayer_AdvancedRTSGameLayer = 0
             EXIT FUNCTION
         END IF
-    AssignWaypointsUtil__m_set_2__pOO = 0
+    AssignWaypointsUtil__m_set_2__pOO__xUnitLayer_AdvancedRTSGameLayer = 0
     EXIT FUNCTION
 END FUNCTION
 

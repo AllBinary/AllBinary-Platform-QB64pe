@@ -77,26 +77,26 @@ FUNCTION GamePerformanceInitUpdatePaintable__new_0&&
     GamePerformanceInitUpdatePaintable__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GamePerformanceInitUpdatePaintable__m_updateMeasurement_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION GamePerformanceInitUpdatePaintable__m_updateMeasurement_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_font AS _INTEGER64
     l_graphics = p_graphics
         l_font = jm_getFont_0((l_graphics))
         IF (jexc <> 0) THEN
-            GamePerformanceInitUpdatePaintable__m_updateMeasurement_1__pO = 0
+            GamePerformanceInitUpdatePaintable__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        jdis = GamePerformanceInitUpdatePaintable__uset_defaultStringWidth((this), MyFontProcessor__s_defaultStringWidth_2__hOI((l_font), 2))
+        jdis = GamePerformanceInitUpdatePaintable__uset_defaultStringWidth((this), MyFontProcessor__s_defaultStringWidth_2__hOI__xFont_int((l_font), 2))
         IF (jexc <> 0) THEN
-            GamePerformanceInitUpdatePaintable__m_updateMeasurement_1__pO = 0
+            GamePerformanceInitUpdatePaintable__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = GamePerformanceInitUpdatePaintable__uset_myFontProcessor((this), MyFontProcessor__s_getInstance_0)
         IF (jexc <> 0) THEN
-            GamePerformanceInitUpdatePaintable__m_updateMeasurement_1__pO = 0
+            GamePerformanceInitUpdatePaintable__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    GamePerformanceInitUpdatePaintable__m_updateMeasurement_1__pO = 0
+    GamePerformanceInitUpdatePaintable__m_updateMeasurement_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GamePerformanceInitUpdatePaintable__m_init_0&& (this AS _INTEGER64)
@@ -112,7 +112,7 @@ FUNCTION GamePerformanceInitUpdatePaintable__m_update_0&& (this AS _INTEGER64)
     GamePerformanceInitUpdatePaintable__m_update_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GamePerformanceInitUpdatePaintable__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION GamePerformanceInitUpdatePaintable__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_charArray AS _INTEGER64
     DIM l_charArray2 AS _INTEGER64
@@ -122,14 +122,14 @@ FUNCTION GamePerformanceInitUpdatePaintable__m_paint_1__pO&& (this AS _INTEGER64
     DIM l_index AS _INTEGER64
     DIM jfirst_N71240 AS _INTEGER64
     l_graphics = p_graphics
-        jdis = jm_process_1__hO(GamePerformanceInitUpdatePaintable__uget_myFontProcessor((this)), (l_graphics))
+        jdis = jm_process_1__hO__xGraphics(GamePerformanceInitUpdatePaintable__uget_myFontProcessor((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            GamePerformanceInitUpdatePaintable__m_paint_1__pO = 0
+            GamePerformanceInitUpdatePaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setColor_1__hI((l_graphics), GamePerformanceInitUpdatePaintable__uget_RED((this)))
         IF (jexc <> 0) THEN
-            GamePerformanceInitUpdatePaintable__m_paint_1__pO = 0
+            GamePerformanceInitUpdatePaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_charArray = 0
@@ -158,20 +158,20 @@ FUNCTION GamePerformanceInitUpdatePaintable__m_paint_1__pO&& (this AS _INTEGER64
             END IF
             l_size2 = jr_alen((l_charArray))
             l_size3 = jr_alen((l_charArray2))
-            jdis = jm_drawChars_6__hAIIIII((l_graphics), (l_charArray), 0, (l_size2), 0, jr_aget(GamePerformanceInitUpdatePaintable__uget_yArray((this)), (l_index)), 0)
+            jdis = jm_drawChars_6__hAIIIII__xcharA_int_int_int_int_int((l_graphics), (l_charArray), 0, (l_size2), 0, jr_aget(GamePerformanceInitUpdatePaintable__uget_yArray((this)), (l_index)), 0)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_drawChars_6__hAIIIII((l_graphics), (l_charArray2), 0, (l_size3), ji((l_size2 * GamePerformanceInitUpdatePaintable__uget_defaultStringWidth((this)))), jr_aget(GamePerformanceInitUpdatePaintable__uget_yArray((this)), ji((l_index + 1))), 0)
+            jdis = jm_drawChars_6__hAIIIII__xcharA_int_int_int_int_int((l_graphics), (l_charArray2), 0, (l_size3), ji((l_size2 * GamePerformanceInitUpdatePaintable__uget_defaultStringWidth((this)))), jr_aget(GamePerformanceInitUpdatePaintable__uget_yArray((this)), ji((l_index + 1))), 0)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            GamePerformanceInitUpdatePaintable__m_paint_1__pO = 0
+            GamePerformanceInitUpdatePaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    GamePerformanceInitUpdatePaintable__m_paint_1__pO = 0
+    GamePerformanceInitUpdatePaintable__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 

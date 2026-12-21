@@ -82,7 +82,7 @@ FUNCTION RandomRotationFactory__s_getInstance_0&&
     RandomRotationFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RandomRotationFactory__m_getInstanceList_2__pOI&& (this AS _INTEGER64, p_vector AS _INTEGER64, p_howMuch AS _INTEGER64)
+FUNCTION RandomRotationFactory__m_getInstanceList_2__pOI__xBasicArrayList_int&& (this AS _INTEGER64, p_vector AS _INTEGER64, p_howMuch AS _INTEGER64)
     DIM l_vector AS _INTEGER64
     DIM l_howMuch AS _INTEGER64
     DIM l_graphicsPipe AS _INTEGER64
@@ -90,22 +90,22 @@ FUNCTION RandomRotationFactory__m_getInstanceList_2__pOI&& (this AS _INTEGER64, 
     l_howMuch = p_howMuch
         l_graphicsPipe = BasicGraphicsPipeline__new_1((l_vector))
         IF (jexc <> 0) THEN
-            RandomRotationFactory__m_getInstanceList_2__pOI = 0
+            RandomRotationFactory__m_getInstanceList_2__pOI__xBasicArrayList_int = 0
             EXIT FUNCTION
         END IF
         jdis = jm_createMatrix_0((l_graphicsPipe))
         IF (jexc <> 0) THEN
-            RandomRotationFactory__m_getInstanceList_2__pOI = 0
+            RandomRotationFactory__m_getInstanceList_2__pOI__xBasicArrayList_int = 0
             EXIT FUNCTION
         END IF
         jdis = jm_rotateToAngle_1__hU((l_graphicsPipe), jm_getAt_1__hI(RandomRotationFactory__uget_angleFactory((this)), jm_getNextRandomAngle_1__hI((this), (l_howMuch))))
         IF (jexc <> 0) THEN
-            RandomRotationFactory__m_getInstanceList_2__pOI = 0
+            RandomRotationFactory__m_getInstanceList_2__pOI__xBasicArrayList_int = 0
             EXIT FUNCTION
         END IF
-        RandomRotationFactory__m_getInstanceList_2__pOI = jm_getMatrix_0((l_graphicsPipe))
+        RandomRotationFactory__m_getInstanceList_2__pOI__xBasicArrayList_int = jm_getMatrix_0((l_graphicsPipe))
         EXIT FUNCTION
-    RandomRotationFactory__m_getInstanceList_2__pOI = 0
+    RandomRotationFactory__m_getInstanceList_2__pOI__xBasicArrayList_int = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RandomRotationFactory__m_getNextRandomAngle_1__pI&& (this AS _INTEGER64, p_howMuch AS _INTEGER64)

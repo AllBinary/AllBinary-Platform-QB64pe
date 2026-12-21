@@ -77,11 +77,11 @@ FUNCTION OpenGLESGraphicsCompositeFactory__s_getInstance_0&&
     OpenGLESGraphicsCompositeFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLESGraphicsCompositeFactory__m_set_1__pO&& (this AS _INTEGER64, p_openGLESGraphicsFactory AS _INTEGER64)
+FUNCTION OpenGLESGraphicsCompositeFactory__m_set_1__pO__xOpenGLESGraphicsFactory&& (this AS _INTEGER64, p_openGLESGraphicsFactory AS _INTEGER64)
     DIM l_openGLESGraphicsFactory AS _INTEGER64
     l_openGLESGraphicsFactory = p_openGLESGraphicsFactory
         jdis = OpenGLESGraphicsCompositeFactory__uset_openGLESGraphicsFactory((this), (l_openGLESGraphicsFactory))
-    OpenGLESGraphicsCompositeFactory__m_set_1__pO = 0
+    OpenGLESGraphicsCompositeFactory__m_set_1__pO__xOpenGLESGraphicsFactory = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OpenGLESGraphicsCompositeFactory__m_get_0&& (this AS _INTEGER64)

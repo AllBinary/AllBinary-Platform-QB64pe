@@ -52,7 +52,7 @@ FUNCTION OptimizedGameInputLayerProcessorForCollidableLayer__new_0&&
     OptimizedGameInputLayerProcessorForCollidableLayer__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OptimizedGameInputLayerProcessorForCollidableLayer__m_processAt_3__pOOI&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64, p_layerInterface AS _INTEGER64, p_index AS _INTEGER64)
+FUNCTION OptimizedGameInputLayerProcessorForCollidableLayer__m_processAt_3__pOOI__xAllBinaryLayerManager_AllBinaryLayer_int&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64, p_layerInterface AS _INTEGER64, p_index AS _INTEGER64)
     DIM l_allBinaryLayerManager AS _INTEGER64
     DIM l_layerInterface AS _INTEGER64
     DIM l_index AS _INTEGER64
@@ -61,25 +61,25 @@ FUNCTION OptimizedGameInputLayerProcessorForCollidableLayer__m_processAt_3__pOOI
     l_layerInterface = p_layerInterface
     l_index = p_index
         l_gameInputInterface = l_layerInterface
-        jdis = jm_processInput_1__hO((l_gameInputInterface), (l_allBinaryLayerManager))
+        jdis = jm_processInput_1__hO__xAllBinaryLayerManager((l_gameInputInterface), (l_allBinaryLayerManager))
         IF (jexc <> 0) THEN
-            OptimizedGameInputLayerProcessorForCollidableLayer__m_processAt_3__pOOI = 0
+            OptimizedGameInputLayerProcessorForCollidableLayer__m_processAt_3__pOOI__xAllBinaryLayerManager_AllBinaryLayer_int = 0
             EXIT FUNCTION
         END IF
-    OptimizedGameInputLayerProcessorForCollidableLayer__m_processAt_3__pOOI = 0
+    OptimizedGameInputLayerProcessorForCollidableLayer__m_processAt_3__pOOI__xAllBinaryLayerManager_AllBinaryLayer_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OptimizedGameInputLayerProcessorForCollidableLayer__m_isProcessorLayer_1__pO&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64)
+FUNCTION OptimizedGameInputLayerProcessorForCollidableLayer__m_isProcessorLayer_1__pO__xAllBinaryLayer&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64)
     DIM l_layerInterface AS _INTEGER64
     l_layerInterface = p_layerInterface
         IF (jm_implmentsGameInputInterface_0((l_layerInterface)) <> 0) THEN
-            OptimizedGameInputLayerProcessorForCollidableLayer__m_isProcessorLayer_1__pO = 1
+            OptimizedGameInputLayerProcessorForCollidableLayer__m_isProcessorLayer_1__pO__xAllBinaryLayer = 1
             EXIT FUNCTION
         ELSE
-            OptimizedGameInputLayerProcessorForCollidableLayer__m_isProcessorLayer_1__pO = 0
+            OptimizedGameInputLayerProcessorForCollidableLayer__m_isProcessorLayer_1__pO__xAllBinaryLayer = 0
             EXIT FUNCTION
         END IF
-    OptimizedGameInputLayerProcessorForCollidableLayer__m_isProcessorLayer_1__pO = 0
+    OptimizedGameInputLayerProcessorForCollidableLayer__m_isProcessorLayer_1__pO__xAllBinaryLayer = 0
     EXIT FUNCTION
 END FUNCTION
 

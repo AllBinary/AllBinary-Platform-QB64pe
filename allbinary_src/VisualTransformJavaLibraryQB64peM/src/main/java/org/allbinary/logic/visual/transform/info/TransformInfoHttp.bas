@@ -61,7 +61,7 @@ FUNCTION TransformInfoHttp__init_3&& (this AS _INTEGER64, p_propertiesHashMap AS
                 EXIT FUNCTION
             END IF
         END IF
-        jdis = jm_override_1__hO((this), (l_propertiesHashMap))
+        jdis = jm_override_1__hO__xHashMap((this), (l_propertiesHashMap))
         IF (jexc <> 0) THEN
             TransformInfoHttp__init_3 = 0
             EXIT FUNCTION
@@ -111,7 +111,7 @@ FUNCTION TransformInfoHttp__init_b_3&& (this AS _INTEGER64, p_request AS _INTEGE
             TransformInfoHttp__init_b_3 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_override_1__hO((this), (l_propertiesHashMap))
+        jdis = jm_override_1__hO__xHashMap((this), (l_propertiesHashMap))
         IF (jexc <> 0) THEN
             TransformInfoHttp__init_b_3 = 0
             EXIT FUNCTION
@@ -156,7 +156,7 @@ FUNCTION TransformInfoHttp__init_c_3&& (this AS _INTEGER64, p_databaseHashMap AS
                 EXIT FUNCTION
             END IF
         END IF
-        jdis = jm_set_1__hO((this), (l_databaseHashMap))
+        jdis = jm_set_1__hO__xHashMap((this), (l_databaseHashMap))
         IF (jexc <> 0) THEN
             TransformInfoHttp__init_c_3 = 0
             EXIT FUNCTION
@@ -199,7 +199,7 @@ FUNCTION TransformInfoHttp__init_2&& (this AS _INTEGER64, p_propertiesHashMap AS
                 EXIT FUNCTION
             END IF
         END IF
-        jdis = jm_set_1__hO((this), (l_propertiesHashMap))
+        jdis = jm_set_1__hO__xHashMap((this), (l_propertiesHashMap))
         IF (jexc <> 0) THEN
             TransformInfoHttp__init_2 = 0
             EXIT FUNCTION
@@ -248,7 +248,7 @@ FUNCTION TransformInfoHttp__new_1&& (p_parentViewOfThisTransformInfoInterface AS
     TransformInfoHttp__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TransformInfoHttp__m_set_1__pO&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
+FUNCTION TransformInfoHttp__m_set_1__pO__xHashMap&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
     DIM l_hashMap AS _INTEGER64
     DIM l_transformInfoData AS _INTEGER64
     DIM l_stringValidationUtil AS _INTEGER64
@@ -257,93 +257,93 @@ FUNCTION TransformInfoHttp__m_set_1__pO&& (this AS _INTEGER64, p_hashMap AS _INT
         IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
             jdis = jm_putF_3__hSOS(TransformInfoHttp__uget_logUtil((this)), jr_concat(jr_str("Properties HashMap: "), jm_toString_0((l_hashMap))), (this), jr_str("set()"))
             IF (jexc <> 0) THEN
-                TransformInfoHttp__m_set_1__pO = 0
+                TransformInfoHttp__m_set_1__pO__xHashMap = 0
                 EXIT FUNCTION
             END IF
         END IF
         l_transformInfoData = TransformInfoData__s_getInstance_0
         IF (jexc <> 0) THEN
-            TransformInfoHttp__m_set_1__pO = 0
+            TransformInfoHttp__m_set_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setName_1__hO((this), jm_get_1__hS((l_hashMap), jgetf_NAME((l_transformInfoData))))
+        jdis = jm_setName_1__hO__xString((this), jm_get_1__hS((l_hashMap), jgetf_NAME((l_transformInfoData))))
         IF (jexc <> 0) THEN
-            TransformInfoHttp__m_set_1__pO = 0
+            TransformInfoHttp__m_set_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setStoreName_1__hO((this), jm_get_1__hS((l_hashMap), jgetf_NAME(StoreFrontData__s_getInstance_0)))
+        jdis = jm_setStoreName_1__hO__xString((this), jm_get_1__hS((l_hashMap), jgetf_NAME(StoreFrontData__s_getInstance_0)))
         IF (jexc <> 0) THEN
-            TransformInfoHttp__m_set_1__pO = 0
+            TransformInfoHttp__m_set_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setObjectFile_1__hO((this), jm_get_1__hS((l_hashMap), jgetf_OBJECTFILENAME((l_transformInfoData))))
+        jdis = jm_setObjectFile_1__hO__xString((this), jm_get_1__hS((l_hashMap), jgetf_OBJECTFILENAME((l_transformInfoData))))
         IF (jexc <> 0) THEN
-            TransformInfoHttp__m_set_1__pO = 0
+            TransformInfoHttp__m_set_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setObject_1__hO((this), jm_get_1__hS((l_hashMap), jgetf_OBJECT((l_transformInfoData))))
+        jdis = jm_setObject_1__hO__xString((this), jm_get_1__hS((l_hashMap), jgetf_OBJECT((l_transformInfoData))))
         IF (jexc <> 0) THEN
-            TransformInfoHttp__m_set_1__pO = 0
+            TransformInfoHttp__m_set_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         l_stringValidationUtil = StringValidationUtil__s_getInstance_0
         IF (jexc <> 0) THEN
-            TransformInfoHttp__m_set_1__pO = 0
+            TransformInfoHttp__m_set_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         l_objectConfigString = jm_get_1__hS((l_hashMap), jgetf_OBJECTCONFIG((l_transformInfoData)))
         IF (jexc <> 0) THEN
-            TransformInfoHttp__m_set_1__pO = 0
+            TransformInfoHttp__m_set_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         IF (jm_isValidRequired_3__hSII((l_stringValidationUtil), (l_objectConfigString), 10, AbSqlData__sget_MAXBLOB) <> 0) THEN
             jdis = jm_setObjectConfig_1__hS((this), (l_objectConfigString))
             IF (jexc <> 0) THEN
-                TransformInfoHttp__m_set_1__pO = 0
+                TransformInfoHttp__m_set_1__pO__xHashMap = 0
                 EXIT FUNCTION
             END IF
         ELSE
             jdis = jm_setObjectConfig_1__hS((this), jm_toString_0(TransformInfoObjectConfig__new_1((this))))
             IF (jexc <> 0) THEN
-                TransformInfoHttp__m_set_1__pO = 0
+                TransformInfoHttp__m_set_1__pO__xHashMap = 0
                 EXIT FUNCTION
             END IF
         END IF
-        IF (jnot(jm_isEmpty_1__hO((l_stringValidationUtil), jm_get_1__hS((l_hashMap), jgetf_OBJECTCONFIGFILENAME((l_transformInfoData))))) <> 0) THEN
-            jdis = jm_setObjectConfigFile_1__hO((this), jm_get_1__hS((l_hashMap), jgetf_OBJECTCONFIGFILENAME((l_transformInfoData))))
+        IF (jnot(jm_isEmpty_1__hO__xString((l_stringValidationUtil), jm_get_1__hS((l_hashMap), jgetf_OBJECTCONFIGFILENAME((l_transformInfoData))))) <> 0) THEN
+            jdis = jm_setObjectConfigFile_1__hO__xString((this), jm_get_1__hS((l_hashMap), jgetf_OBJECTCONFIGFILENAME((l_transformInfoData))))
             IF (jexc <> 0) THEN
-                TransformInfoHttp__m_set_1__pO = 0
+                TransformInfoHttp__m_set_1__pO__xHashMap = 0
                 EXIT FUNCTION
             END IF
         END IF
-        jdis = jm_setTemplateFile_1__hO((this), jm_get_1__hS((l_hashMap), jgetf_TEMPLATEFILENAME((l_transformInfoData))))
+        jdis = jm_setTemplateFile_1__hO__xString((this), jm_get_1__hS((l_hashMap), jgetf_TEMPLATEFILENAME((l_transformInfoData))))
         IF (jexc <> 0) THEN
-            TransformInfoHttp__m_set_1__pO = 0
+            TransformInfoHttp__m_set_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setTemplate_1__hO((this), jm_get_1__hS((l_hashMap), jgetf_TEMPLATE((l_transformInfoData))))
+        jdis = jm_setTemplate_1__hO__xString((this), jm_get_1__hS((l_hashMap), jgetf_TEMPLATE((l_transformInfoData))))
         IF (jexc <> 0) THEN
-            TransformInfoHttp__m_set_1__pO = 0
+            TransformInfoHttp__m_set_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setDataFile_1__hO((this), jm_get_1__hS((l_hashMap), jgetf_DATAFILENAME((l_transformInfoData))))
+        jdis = jm_setDataFile_1__hO__xString((this), jm_get_1__hS((l_hashMap), jgetf_DATAFILENAME((l_transformInfoData))))
         IF (jexc <> 0) THEN
-            TransformInfoHttp__m_set_1__pO = 0
+            TransformInfoHttp__m_set_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setData_1__hO((this), jm_get_1__hS((l_hashMap), jgetf_DATA((l_transformInfoData))))
+        jdis = jm_setData_1__hO__xString((this), jm_get_1__hS((l_hashMap), jgetf_DATA((l_transformInfoData))))
         IF (jexc <> 0) THEN
-            TransformInfoHttp__m_set_1__pO = 0
+            TransformInfoHttp__m_set_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORY(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
             jdis = jm_putF_3__hUOS(TransformInfoHttp__uget_logUtil((this)), jm_log_0((this)), (this), jr_str("set()"))
             IF (jexc <> 0) THEN
-                TransformInfoHttp__m_set_1__pO = 0
+                TransformInfoHttp__m_set_1__pO__xHashMap = 0
                 EXIT FUNCTION
             END IF
         END IF
-    TransformInfoHttp__m_set_1__pO = 0
+    TransformInfoHttp__m_set_1__pO__xHashMap = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TransformInfoHttp__m_getWeblisketSession_0&& (this AS _INTEGER64)

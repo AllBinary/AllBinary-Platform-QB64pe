@@ -77,20 +77,20 @@ FUNCTION InitInfo2__s_getInstance_0&&
     InitInfo2__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InitInfo2__m_isTestHtmlPathValid_1__pO&& (this AS _INTEGER64, p_value AS _INTEGER64)
+FUNCTION InitInfo2__m_isTestHtmlPathValid_1__pO__xAbPath&& (this AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     l_value = p_value
-        InitInfo2__m_isTestHtmlPathValid_1__pO = jm_create_1__hO(InitInfo2__uget_directory((this)), (l_value))
+        InitInfo2__m_isTestHtmlPathValid_1__pO__xAbPath = jm_create_1__hO__xAbPath(InitInfo2__uget_directory((this)), (l_value))
         EXIT FUNCTION
-    InitInfo2__m_isTestHtmlPathValid_1__pO = 0
+    InitInfo2__m_isTestHtmlPathValid_1__pO__xAbPath = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InitInfo2__m_isMainPathValid_1__pO&& (this AS _INTEGER64, p_value AS _INTEGER64)
+FUNCTION InitInfo2__m_isMainPathValid_1__pO__xAbPath&& (this AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     l_value = p_value
-        InitInfo2__m_isMainPathValid_1__pO = jm_create_1__hO(InitInfo2__uget_directory((this)), (l_value))
+        InitInfo2__m_isMainPathValid_1__pO__xAbPath = jm_create_1__hO__xAbPath(InitInfo2__uget_directory((this)), (l_value))
         EXIT FUNCTION
-    InitInfo2__m_isMainPathValid_1__pO = 0
+    InitInfo2__m_isMainPathValid_1__pO__xAbPath = 0
     EXIT FUNCTION
 END FUNCTION
 

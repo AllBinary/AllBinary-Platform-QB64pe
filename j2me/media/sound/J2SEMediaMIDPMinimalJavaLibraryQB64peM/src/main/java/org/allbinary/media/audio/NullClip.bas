@@ -64,7 +64,7 @@ FUNCTION NullClip__new_0&&
     NullClip__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullClip__m_open_4__pOAII&& (this AS _INTEGER64, p_format AS _INTEGER64, p_data AS _INTEGER64, p_offset AS _INTEGER64, p_bufferSize AS _INTEGER64)
+FUNCTION NullClip__m_open_4__pOAII__xAudioFormat_byteA_int_int&& (this AS _INTEGER64, p_format AS _INTEGER64, p_data AS _INTEGER64, p_offset AS _INTEGER64, p_bufferSize AS _INTEGER64)
     DIM l_format AS _INTEGER64
     DIM l_data AS _INTEGER64
     DIM l_offset AS _INTEGER64
@@ -73,13 +73,13 @@ FUNCTION NullClip__m_open_4__pOAII&& (this AS _INTEGER64, p_format AS _INTEGER64
     l_data = p_data
     l_offset = p_offset
     l_bufferSize = p_bufferSize
-    NullClip__m_open_4__pOAII = 0
+    NullClip__m_open_4__pOAII__xAudioFormat_byteA_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullClip__m_open_1__pO&& (this AS _INTEGER64, p_stream AS _INTEGER64)
+FUNCTION NullClip__m_open_1__pO__xAudioInputStream&& (this AS _INTEGER64, p_stream AS _INTEGER64)
     DIM l_stream AS _INTEGER64
     l_stream = p_stream
-    NullClip__m_open_1__pO = 0
+    NullClip__m_open_1__pO__xAudioInputStream = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullClip__m_getFrameLength_0&& (this AS _INTEGER64)
@@ -216,32 +216,32 @@ FUNCTION NullClip__m_getControls_0&& (this AS _INTEGER64)
     NullClip__m_getControls_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullClip__m_isControlSupported_1__pO&& (this AS _INTEGER64, p_control AS _INTEGER64)
+FUNCTION NullClip__m_isControlSupported_1__pO__xType&& (this AS _INTEGER64, p_control AS _INTEGER64)
     DIM l_control AS _INTEGER64
     l_control = p_control
-        NullClip__m_isControlSupported_1__pO = 0
+        NullClip__m_isControlSupported_1__pO__xType = 0
         EXIT FUNCTION
-    NullClip__m_isControlSupported_1__pO = 0
+    NullClip__m_isControlSupported_1__pO__xType = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullClip__m_getControl_1__pO&& (this AS _INTEGER64, p_control AS _INTEGER64)
+FUNCTION NullClip__m_getControl_1__pO__xType&& (this AS _INTEGER64, p_control AS _INTEGER64)
     DIM l_control AS _INTEGER64
     l_control = p_control
-        NullClip__m_getControl_1__pO = NullClip__sget_NULL_CONTROL
+        NullClip__m_getControl_1__pO__xType = NullClip__sget_NULL_CONTROL
         EXIT FUNCTION
-    NullClip__m_getControl_1__pO = 0
+    NullClip__m_getControl_1__pO__xType = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullClip__m_addLineListener_1__pO&& (this AS _INTEGER64, p_listener AS _INTEGER64)
+FUNCTION NullClip__m_addLineListener_1__pO__xLineListener&& (this AS _INTEGER64, p_listener AS _INTEGER64)
     DIM l_listener AS _INTEGER64
     l_listener = p_listener
-    NullClip__m_addLineListener_1__pO = 0
+    NullClip__m_addLineListener_1__pO__xLineListener = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullClip__m_removeLineListener_1__pO&& (this AS _INTEGER64, p_listener AS _INTEGER64)
+FUNCTION NullClip__m_removeLineListener_1__pO__xLineListener&& (this AS _INTEGER64, p_listener AS _INTEGER64)
     DIM l_listener AS _INTEGER64
     l_listener = p_listener
-    NullClip__m_removeLineListener_1__pO = 0
+    NullClip__m_removeLineListener_1__pO__xLineListener = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -63,22 +63,22 @@ FUNCTION GeographicMapCellPositionEvent__new_2&& (p_anyType AS _INTEGER64, p_geo
     GeographicMapCellPositionEvent__new_2 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GeographicMapCellPositionEvent__m_init_1__pO&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
+FUNCTION GeographicMapCellPositionEvent__m_init_1__pO__xAny&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     l_anyType = p_anyType
-        jdis = jm_setSource_1__hO((this), (l_anyType))
+        jdis = jm_setSource_1__hO__xAny((this), (l_anyType))
         IF (jexc <> 0) THEN
-            GeographicMapCellPositionEvent__m_init_1__pO = 0
+            GeographicMapCellPositionEvent__m_init_1__pO__xAny = 0
             EXIT FUNCTION
         END IF
-    GeographicMapCellPositionEvent__m_init_1__pO = 0
+    GeographicMapCellPositionEvent__m_init_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GeographicMapCellPositionEvent__m_setGeographicMapCellPosition_1__pO&& (this AS _INTEGER64, p_geographicMapCellPosition AS _INTEGER64)
+FUNCTION GeographicMapCellPositionEvent__m_setGeographicMapCellPosition_1__pO__xGeographicMapCellPosition&& (this AS _INTEGER64, p_geographicMapCellPosition AS _INTEGER64)
     DIM l_geographicMapCellPosition AS _INTEGER64
     l_geographicMapCellPosition = p_geographicMapCellPosition
         jdis = GeographicMapCellPositionEvent__uset_geographicMapCellPosition((this), (l_geographicMapCellPosition))
-    GeographicMapCellPositionEvent__m_setGeographicMapCellPosition_1__pO = 0
+    GeographicMapCellPositionEvent__m_setGeographicMapCellPosition_1__pO__xGeographicMapCellPosition = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GeographicMapCellPositionEvent__m_getGeographicMapCellPosition_0&& (this AS _INTEGER64)

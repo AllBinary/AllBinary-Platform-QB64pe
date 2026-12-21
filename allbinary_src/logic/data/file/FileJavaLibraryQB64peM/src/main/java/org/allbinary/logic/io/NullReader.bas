@@ -70,16 +70,16 @@ FUNCTION NullReader__m_read_0&& (this AS _INTEGER64)
     NullReader__m_read_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullReader__m_read_3__pAII&& (this AS _INTEGER64, p_cbuf AS _INTEGER64, p_off AS _INTEGER64, p_len AS _INTEGER64)
+FUNCTION NullReader__m_read_3__pAII__xcharA_int_int&& (this AS _INTEGER64, p_cbuf AS _INTEGER64, p_off AS _INTEGER64, p_len AS _INTEGER64)
     DIM l_cbuf AS _INTEGER64
     DIM l_off AS _INTEGER64
     DIM l_len AS _INTEGER64
     l_cbuf = p_cbuf
     l_off = p_off
     l_len = p_len
-        NullReader__m_read_3__pAII = (-1)
+        NullReader__m_read_3__pAII__xcharA_int_int = (-1)
         EXIT FUNCTION
-    NullReader__m_read_3__pAII = 0
+    NullReader__m_read_3__pAII__xcharA_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullReader__m_ready_0&& (this AS _INTEGER64)

@@ -42,12 +42,12 @@ FUNCTION JListSwingWorker__init_2&& (this AS _INTEGER64, p_jList AS _INTEGER64, 
         EXIT FUNCTION
     END IF
     jdis = JListSwingWorker__initFields((this))
-        jdis = jm_setJList_1__hO((this), (l_jList))
+        jdis = jm_setJList_1__hO__xJList((this), (l_jList))
         IF (jexc <> 0) THEN
             JListSwingWorker__init_2 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setListModel_1__hO((this), (l_listModel))
+        jdis = jm_setListModel_1__hO__xListModel((this), (l_listModel))
         IF (jexc <> 0) THEN
             JListSwingWorker__init_2 = 0
             EXIT FUNCTION
@@ -88,11 +88,11 @@ FUNCTION JListSwingWorker__m_getJList_0&& (this AS _INTEGER64)
     JListSwingWorker__m_getJList_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION JListSwingWorker__m_setJList_1__pO&& (this AS _INTEGER64, p_jList AS _INTEGER64)
+FUNCTION JListSwingWorker__m_setJList_1__pO__xJList&& (this AS _INTEGER64, p_jList AS _INTEGER64)
     DIM l_jList AS _INTEGER64
     l_jList = p_jList
         jdis = JListSwingWorker__uset_jList((this), (l_jList))
-    JListSwingWorker__m_setJList_1__pO = 0
+    JListSwingWorker__m_setJList_1__pO__xJList = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION JListSwingWorker__m_getListModel_0&& (this AS _INTEGER64)
@@ -101,11 +101,11 @@ FUNCTION JListSwingWorker__m_getListModel_0&& (this AS _INTEGER64)
     JListSwingWorker__m_getListModel_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION JListSwingWorker__m_setListModel_1__pO&& (this AS _INTEGER64, p_listModel AS _INTEGER64)
+FUNCTION JListSwingWorker__m_setListModel_1__pO__xListModel&& (this AS _INTEGER64, p_listModel AS _INTEGER64)
     DIM l_listModel AS _INTEGER64
     l_listModel = p_listModel
         jdis = JListSwingWorker__uset_listModel((this), (l_listModel))
-    JListSwingWorker__m_setListModel_1__pO = 0
+    JListSwingWorker__m_setListModel_1__pO__xListModel = 0
     EXIT FUNCTION
 END FUNCTION
 

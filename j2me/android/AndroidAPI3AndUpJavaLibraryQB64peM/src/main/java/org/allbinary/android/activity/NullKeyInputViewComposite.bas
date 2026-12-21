@@ -64,10 +64,10 @@ FUNCTION NullKeyInputViewComposite__new_0&&
     NullKeyInputViewComposite__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullKeyInputViewComposite__m_setKeyInputView_1__pO&& (this AS _INTEGER64, p_keyInputView AS _INTEGER64)
+FUNCTION NullKeyInputViewComposite__m_setKeyInputView_1__pO__xView&& (this AS _INTEGER64, p_keyInputView AS _INTEGER64)
     DIM l_keyInputView AS _INTEGER64
     l_keyInputView = p_keyInputView
-    NullKeyInputViewComposite__m_setKeyInputView_1__pO = 0
+    NullKeyInputViewComposite__m_setKeyInputView_1__pO__xView = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullKeyInputViewComposite__m_getRootView_0&& (this AS _INTEGER64)
@@ -88,10 +88,10 @@ FUNCTION NullKeyInputViewComposite__m_getView_0&& (this AS _INTEGER64)
     NullKeyInputViewComposite__m_getView_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullKeyInputViewComposite__m_runOnUiThread_1__pO&& (this AS _INTEGER64, p_action AS _INTEGER64)
+FUNCTION NullKeyInputViewComposite__m_runOnUiThread_1__pO__xRunnable&& (this AS _INTEGER64, p_action AS _INTEGER64)
     DIM l_action AS _INTEGER64
     l_action = p_action
-    NullKeyInputViewComposite__m_runOnUiThread_1__pO = 0
+    NullKeyInputViewComposite__m_runOnUiThread_1__pO__xRunnable = 0
     EXIT FUNCTION
 END FUNCTION
 

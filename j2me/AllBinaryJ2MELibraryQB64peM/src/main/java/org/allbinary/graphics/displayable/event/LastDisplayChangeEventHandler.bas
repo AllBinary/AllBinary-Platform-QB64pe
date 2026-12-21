@@ -72,19 +72,19 @@ FUNCTION LastDisplayChangeEventHandler__new_0&&
     LastDisplayChangeEventHandler__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LastDisplayChangeEventHandler__m_process_2__pOO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
+FUNCTION LastDisplayChangeEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface&& (this AS _INTEGER64, p_eventObject AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     DIM l_eventListenerInterface AS _INTEGER64
     DIM l_displayChangeEventListener AS _INTEGER64
     l_eventObject = p_eventObject
     l_eventListenerInterface = p_eventListenerInterface
         l_displayChangeEventListener = (l_eventListenerInterface)
-        jdis = jm_onDisplayChangeEvent_1__hO((l_displayChangeEventListener), (l_eventObject))
+        jdis = jm_onDisplayChangeEvent_1__hO__xDisplayChangeEvent((l_displayChangeEventListener), (l_eventObject))
         IF (jexc <> 0) THEN
-            LastDisplayChangeEventHandler__m_process_2__pOO = 0
+            LastDisplayChangeEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface = 0
             EXIT FUNCTION
         END IF
-    LastDisplayChangeEventHandler__m_process_2__pOO = 0
+    LastDisplayChangeEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

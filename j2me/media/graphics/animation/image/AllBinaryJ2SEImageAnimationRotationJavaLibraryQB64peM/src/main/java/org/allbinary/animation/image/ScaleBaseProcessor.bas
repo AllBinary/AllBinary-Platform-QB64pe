@@ -71,7 +71,7 @@ FUNCTION ScaleBaseProcessor__s_getInstance_0&&
     ScaleBaseProcessor__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ScaleBaseProcessor__m_update_8__pOAAIDDDD&& (this AS _INTEGER64, p_originalImage AS _INTEGER64, p_originalImageArray AS _INTEGER64, p_imageToShowArray AS _INTEGER64, p_index AS _INTEGER64, p_scaleX AS _INTEGER64, p_scaleY AS _INTEGER64, p_maxScaleX AS _INTEGER64, p_maxScaleY AS _INTEGER64)
+FUNCTION ScaleBaseProcessor__m_update_8__pOAAIDDDD__xImage_ImageA_ImageA_int_float_float_float_float&& (this AS _INTEGER64, p_originalImage AS _INTEGER64, p_originalImageArray AS _INTEGER64, p_imageToShowArray AS _INTEGER64, p_index AS _INTEGER64, p_scaleX AS _INTEGER64, p_scaleY AS _INTEGER64, p_maxScaleX AS _INTEGER64, p_maxScaleY AS _INTEGER64)
     DIM l_originalImage AS _INTEGER64
     DIM l_originalImageArray AS _INTEGER64
     DIM l_imageToShowArray AS _INTEGER64
@@ -88,7 +88,7 @@ FUNCTION ScaleBaseProcessor__m_update_8__pOAAIDDDD&& (this AS _INTEGER64, p_orig
     l_scaleY = p_scaleY
     l_maxScaleX = p_maxScaleX
     l_maxScaleY = p_maxScaleY
-    ScaleBaseProcessor__m_update_8__pOAAIDDDD = 0
+    ScaleBaseProcessor__m_update_8__pOAAIDDDD__xImage_ImageA_ImageA_int_float_float_float_float = 0
     EXIT FUNCTION
 END FUNCTION
 

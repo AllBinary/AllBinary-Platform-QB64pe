@@ -121,26 +121,26 @@ FUNCTION GeographicMapCellHistory__new_0&&
     GeographicMapCellHistory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GeographicMapCellHistory__m_updateMeasurement_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION GeographicMapCellHistory__m_updateMeasurement_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_font AS _INTEGER64
     l_graphics = p_graphics
         l_font = jm_getFont_0((l_graphics))
         IF (jexc <> 0) THEN
-            GeographicMapCellHistory__m_updateMeasurement_1__pO = 0
+            GeographicMapCellHistory__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = GeographicMapCellHistory__uset_fontHeight((this), jm_getHeight_0((l_font)))
         IF (jexc <> 0) THEN
-            GeographicMapCellHistory__m_updateMeasurement_1__pO = 0
+            GeographicMapCellHistory__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = GeographicMapCellHistory__uset_myFontProcessor((this), MyFontProcessor__s_getInstance_0)
         IF (jexc <> 0) THEN
-            GeographicMapCellHistory__m_updateMeasurement_1__pO = 0
+            GeographicMapCellHistory__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    GeographicMapCellHistory__m_updateMeasurement_1__pO = 0
+    GeographicMapCellHistory__m_updateMeasurement_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GeographicMapCellHistory__m_getTotalVisited_0&& (this AS _INTEGER64)
@@ -161,7 +161,7 @@ FUNCTION GeographicMapCellHistory__m_getSize_0&& (this AS _INTEGER64)
     GeographicMapCellHistory__m_getSize_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GeographicMapCellHistory__m_trackAll_1__pO&& (this AS _INTEGER64, p_list AS _INTEGER64)
+FUNCTION GeographicMapCellHistory__m_trackAll_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_list AS _INTEGER64)
     DIM l_list AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_geographicMapCellPosition AS _INTEGER64
@@ -170,17 +170,17 @@ FUNCTION GeographicMapCellHistory__m_trackAll_1__pO&& (this AS _INTEGER64, p_lis
     l_list = p_list
         l_size = jm_size_0((l_list))
         IF (jexc <> 0) THEN
-            GeographicMapCellHistory__m_trackAll_1__pO = 0
+            GeographicMapCellHistory__m_trackAll_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         jdis = jm_ensureCapacity_1__hI(GeographicMapCellHistory__uget_list((this)), (l_size))
         IF (jexc <> 0) THEN
-            GeographicMapCellHistory__m_trackAll_1__pO = 0
+            GeographicMapCellHistory__m_trackAll_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         jdis = jm_ensureCapacity_1__hI(GeographicMapCellHistory__uget_visitedList((this)), (l_size))
         IF (jexc <> 0) THEN
-            GeographicMapCellHistory__m_trackAll_1__pO = 0
+            GeographicMapCellHistory__m_trackAll_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         l_geographicMapCellPosition = 0
@@ -199,34 +199,34 @@ FUNCTION GeographicMapCellHistory__m_trackAll_1__pO&& (this AS _INTEGER64, p_lis
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_track_1__hO((this), (l_geographicMapCellPosition))
+            jdis = jm_track_1__hO__xGeographicMapCellPosition((this), (l_geographicMapCellPosition))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            GeographicMapCellHistory__m_trackAll_1__pO = 0
+            GeographicMapCellHistory__m_trackAll_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
-    GeographicMapCellHistory__m_trackAll_1__pO = 0
+    GeographicMapCellHistory__m_trackAll_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GeographicMapCellHistory__m_track_1__pO&& (this AS _INTEGER64, p_geographicMapCellPosition AS _INTEGER64)
+FUNCTION GeographicMapCellHistory__m_track_1__pO__xGeographicMapCellPosition&& (this AS _INTEGER64, p_geographicMapCellPosition AS _INTEGER64)
     DIM l_geographicMapCellPosition AS _INTEGER64
     l_geographicMapCellPosition = p_geographicMapCellPosition
-        IF (jnot(jm_contains_1__hO(GeographicMapCellHistory__uget_list((this)), (l_geographicMapCellPosition))) <> 0) THEN
-            jdis = jm_add_1__hO(GeographicMapCellHistory__uget_list((this)), (l_geographicMapCellPosition))
+        IF (jnot(jm_contains_1__hO__xGeographicMapCellPosition(GeographicMapCellHistory__uget_list((this)), (l_geographicMapCellPosition))) <> 0) THEN
+            jdis = jm_add_1__hO__xGeographicMapCellPosition(GeographicMapCellHistory__uget_list((this)), (l_geographicMapCellPosition))
             IF (jexc <> 0) THEN
-                GeographicMapCellHistory__m_track_1__pO = 0
+                GeographicMapCellHistory__m_track_1__pO__xGeographicMapCellPosition = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_add_1__hU(GeographicMapCellHistory__uget_visitedList((this)), jgetf_FALSE(GeographicMapCellHistory__uget_booleanFactory((this))))
             IF (jexc <> 0) THEN
-                GeographicMapCellHistory__m_track_1__pO = 0
+                GeographicMapCellHistory__m_track_1__pO__xGeographicMapCellPosition = 0
                 EXIT FUNCTION
             END IF
         END IF
-    GeographicMapCellHistory__m_track_1__pO = 0
+    GeographicMapCellHistory__m_track_1__pO__xGeographicMapCellPosition = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GeographicMapCellHistory__m_getTracked_0&& (this AS _INTEGER64)
@@ -241,24 +241,24 @@ FUNCTION GeographicMapCellHistory__m_getVisited_0&& (this AS _INTEGER64)
     GeographicMapCellHistory__m_getVisited_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GeographicMapCellHistory__m_getAfterIfNotLast_1__pO&& (this AS _INTEGER64, p_geographicMapCellPosition AS _INTEGER64)
+FUNCTION GeographicMapCellHistory__m_getAfterIfNotLast_1__pO__xGeographicMapCellPosition&& (this AS _INTEGER64, p_geographicMapCellPosition AS _INTEGER64)
     DIM l_geographicMapCellPosition AS _INTEGER64
     DIM l_localList AS _INTEGER64
     DIM l_index AS _INTEGER64
     l_geographicMapCellPosition = p_geographicMapCellPosition
         l_localList = GeographicMapCellHistory__uget_list((this))
-        l_index = jm_indexOf_1__hO((l_localList), (l_geographicMapCellPosition))
+        l_index = jm_indexOf_1__hO__xGeographicMapCellPosition((l_localList), (l_geographicMapCellPosition))
         IF (jexc <> 0) THEN
-            GeographicMapCellHistory__m_getAfterIfNotLast_1__pO = 0
+            GeographicMapCellHistory__m_getAfterIfNotLast_1__pO__xGeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
         IF (jm_size_0((l_localList)) > ji((l_index + 1))) THEN
-            GeographicMapCellHistory__m_getAfterIfNotLast_1__pO = jm_get_1__hI((l_localList), ji((l_index + 1)))
+            GeographicMapCellHistory__m_getAfterIfNotLast_1__pO__xGeographicMapCellPosition = jm_get_1__hI((l_localList), ji((l_index + 1)))
             EXIT FUNCTION
         END IF
-        GeographicMapCellHistory__m_getAfterIfNotLast_1__pO = l_geographicMapCellPosition
+        GeographicMapCellHistory__m_getAfterIfNotLast_1__pO__xGeographicMapCellPosition = l_geographicMapCellPosition
         EXIT FUNCTION
-    GeographicMapCellHistory__m_getAfterIfNotLast_1__pO = 0
+    GeographicMapCellHistory__m_getAfterIfNotLast_1__pO__xGeographicMapCellPosition = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GeographicMapCellHistory__m_getFirstUnvisited_0&& (this AS _INTEGER64)
@@ -347,7 +347,7 @@ FUNCTION GeographicMapCellHistory__m_getFirstUnvisitedIndex_0&& (this AS _INTEGE
     GeographicMapCellHistory__m_getFirstUnvisitedIndex_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GeographicMapCellHistory__m_getInPathButNotTracked_1__pO&& (this AS _INTEGER64, p_pathList AS _INTEGER64)
+FUNCTION GeographicMapCellHistory__m_getInPathButNotTracked_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_pathList AS _INTEGER64)
     DIM l_pathList AS _INTEGER64
     DIM l_inPathButNotTrackedList AS _INTEGER64
     DIM l_localList AS _INTEGER64
@@ -358,13 +358,13 @@ FUNCTION GeographicMapCellHistory__m_getInPathButNotTracked_1__pO&& (this AS _IN
     l_pathList = p_pathList
         l_inPathButNotTrackedList = BasicArrayListD__new_0
         IF (jexc <> 0) THEN
-            GeographicMapCellHistory__m_getInPathButNotTracked_1__pO = 0
+            GeographicMapCellHistory__m_getInPathButNotTracked_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         l_localList = GeographicMapCellHistory__uget_list((this))
         l_size = jm_size_0((l_pathList))
         IF (jexc <> 0) THEN
-            GeographicMapCellHistory__m_getInPathButNotTracked_1__pO = 0
+            GeographicMapCellHistory__m_getInPathButNotTracked_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         l_geographicMapCellPosition = 0
@@ -383,83 +383,83 @@ FUNCTION GeographicMapCellHistory__m_getInPathButNotTracked_1__pO&& (this AS _IN
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jnot(jm_contains_1__hO((l_localList), (l_geographicMapCellPosition))) <> 0) THEN
-                jdis = jm_add_1__hO((l_inPathButNotTrackedList), (l_geographicMapCellPosition))
+            IF (jnot(jm_contains_1__hO__xGeographicMapCellPosition((l_localList), (l_geographicMapCellPosition))) <> 0) THEN
+                jdis = jm_add_1__hO__xGeographicMapCellPosition((l_inPathButNotTrackedList), (l_geographicMapCellPosition))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            GeographicMapCellHistory__m_getInPathButNotTracked_1__pO = 0
+            GeographicMapCellHistory__m_getInPathButNotTracked_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
-        GeographicMapCellHistory__m_getInPathButNotTracked_1__pO = l_inPathButNotTrackedList
+        GeographicMapCellHistory__m_getInPathButNotTracked_1__pO__xBasicArrayList = l_inPathButNotTrackedList
         EXIT FUNCTION
-    GeographicMapCellHistory__m_getInPathButNotTracked_1__pO = 0
+    GeographicMapCellHistory__m_getInPathButNotTracked_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GeographicMapCellHistory__m_isVisited_1__pO&& (this AS _INTEGER64, p_geographicMapCellPosition AS _INTEGER64)
+FUNCTION GeographicMapCellHistory__m_isVisited_1__pO__xGeographicMapCellPosition&& (this AS _INTEGER64, p_geographicMapCellPosition AS _INTEGER64)
     DIM l_geographicMapCellPosition AS _INTEGER64
     DIM l_index AS _INTEGER64
     DIM l_value AS _INTEGER64
     l_geographicMapCellPosition = p_geographicMapCellPosition
-        l_index = jm_indexOf_1__hO(GeographicMapCellHistory__uget_list((this)), (l_geographicMapCellPosition))
+        l_index = jm_indexOf_1__hO__xGeographicMapCellPosition(GeographicMapCellHistory__uget_list((this)), (l_geographicMapCellPosition))
         IF (jexc <> 0) THEN
-            GeographicMapCellHistory__m_isVisited_1__pO = 0
+            GeographicMapCellHistory__m_isVisited_1__pO__xGeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
         IF (l_index <> (-1)) THEN
             l_value = jm_get_1__hI(GeographicMapCellHistory__uget_visitedList((this)), (l_index))
             IF (jexc <> 0) THEN
-                GeographicMapCellHistory__m_isVisited_1__pO = 0
+                GeographicMapCellHistory__m_isVisited_1__pO__xGeographicMapCellPosition = 0
                 EXIT FUNCTION
             END IF
             IF (l_value = jgetf_TRUE(GeographicMapCellHistory__uget_booleanFactory((this)))) THEN
-                GeographicMapCellHistory__m_isVisited_1__pO = 1
+                GeographicMapCellHistory__m_isVisited_1__pO__xGeographicMapCellPosition = 1
                 EXIT FUNCTION
             END IF
         ELSE
         END IF
-        GeographicMapCellHistory__m_isVisited_1__pO = 0
+        GeographicMapCellHistory__m_isVisited_1__pO__xGeographicMapCellPosition = 0
         EXIT FUNCTION
-    GeographicMapCellHistory__m_isVisited_1__pO = 0
+    GeographicMapCellHistory__m_isVisited_1__pO__xGeographicMapCellPosition = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GeographicMapCellHistory__m_visit_1__pO&& (this AS _INTEGER64, p_geographicMapCellPosition AS _INTEGER64)
+FUNCTION GeographicMapCellHistory__m_visit_1__pO__xGeographicMapCellPosition&& (this AS _INTEGER64, p_geographicMapCellPosition AS _INTEGER64)
     DIM l_geographicMapCellPosition AS _INTEGER64
     DIM l_index AS _INTEGER64
     DIM l_value AS _INTEGER64
     DIM l_TRUE AS _INTEGER64
     l_geographicMapCellPosition = p_geographicMapCellPosition
-        l_index = jm_indexOf_1__hO(GeographicMapCellHistory__uget_list((this)), (l_geographicMapCellPosition))
+        l_index = jm_indexOf_1__hO__xGeographicMapCellPosition(GeographicMapCellHistory__uget_list((this)), (l_geographicMapCellPosition))
         IF (jexc <> 0) THEN
-            GeographicMapCellHistory__m_visit_1__pO = 0
+            GeographicMapCellHistory__m_visit_1__pO__xGeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
         l_value = 0
         IF (l_index <> (-1)) THEN
             l_value = jm_get_1__hI(GeographicMapCellHistory__uget_visitedList((this)), (l_index))
             IF (jexc <> 0) THEN
-                GeographicMapCellHistory__m_visit_1__pO = 0
+                GeographicMapCellHistory__m_visit_1__pO__xGeographicMapCellPosition = 0
                 EXIT FUNCTION
             END IF
             l_TRUE = jgetf_TRUE(GeographicMapCellHistory__uget_booleanFactory((this)))
             IF (l_value <> l_TRUE) THEN
-                jdis = jm_set_2__hIO(GeographicMapCellHistory__uget_visitedList((this)), (l_index), (l_TRUE))
+                jdis = jm_set_2__hIO__xint_Boolean(GeographicMapCellHistory__uget_visitedList((this)), (l_index), (l_TRUE))
                 IF (jexc <> 0) THEN
-                    GeographicMapCellHistory__m_visit_1__pO = 0
+                    GeographicMapCellHistory__m_visit_1__pO__xGeographicMapCellPosition = 0
                     EXIT FUNCTION
                 END IF
                 jdis = GeographicMapCellHistory__uset_totalVisited((this), ji((GeographicMapCellHistory__uget_totalVisited((this)) + 1)))
-                GeographicMapCellHistory__m_visit_1__pO = 1
+                GeographicMapCellHistory__m_visit_1__pO__xGeographicMapCellPosition = 1
                 EXIT FUNCTION
             END IF
         ELSE
         END IF
-        GeographicMapCellHistory__m_visit_1__pO = 0
+        GeographicMapCellHistory__m_visit_1__pO__xGeographicMapCellPosition = 0
         EXIT FUNCTION
-    GeographicMapCellHistory__m_visit_1__pO = 0
+    GeographicMapCellHistory__m_visit_1__pO__xGeographicMapCellPosition = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GeographicMapCellHistory__m_isAllVisited_0&& (this AS _INTEGER64)
@@ -484,7 +484,7 @@ FUNCTION GeographicMapCellHistory__m_isAllVisited2_0&& (this AS _INTEGER64)
     GeographicMapCellHistory__m_isAllVisited2_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GeographicMapCellHistory__m_isPortionVisited_1__pO&& (this AS _INTEGER64, p_basicDecimal AS _INTEGER64)
+FUNCTION GeographicMapCellHistory__m_isPortionVisited_1__pO__xBasicDecimal&& (this AS _INTEGER64, p_basicDecimal AS _INTEGER64)
     DIM l_basicDecimal AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_numberRequired AS _INTEGER64
@@ -492,27 +492,27 @@ FUNCTION GeographicMapCellHistory__m_isPortionVisited_1__pO&& (this AS _INTEGER6
     l_basicDecimal = p_basicDecimal
         l_size = jm_getSize_0((this))
         IF (jexc <> 0) THEN
-            GeographicMapCellHistory__m_isPortionVisited_1__pO = 0
+            GeographicMapCellHistory__m_isPortionVisited_1__pO__xBasicDecimal = 0
             EXIT FUNCTION
         END IF
         l_numberRequired = jidiv((jishl((l_size), jm_getScaledFactor_0((l_basicDecimal)))), ji(jm_getUnscaled_0((l_basicDecimal))))
         IF (jexc <> 0) THEN
-            GeographicMapCellHistory__m_isPortionVisited_1__pO = 0
+            GeographicMapCellHistory__m_isPortionVisited_1__pO__xBasicDecimal = 0
             EXIT FUNCTION
         END IF
         l_numberNotVisited = ji((ji((jm_getSize_0((this)) - 1)) - GeographicMapCellHistory__uget_totalVisited((this))))
         IF (jexc <> 0) THEN
-            GeographicMapCellHistory__m_isPortionVisited_1__pO = 0
+            GeographicMapCellHistory__m_isPortionVisited_1__pO__xBasicDecimal = 0
             EXIT FUNCTION
         END IF
         IF (ji((l_size - l_numberNotVisited)) > l_numberRequired) THEN
-            GeographicMapCellHistory__m_isPortionVisited_1__pO = 1
+            GeographicMapCellHistory__m_isPortionVisited_1__pO__xBasicDecimal = 1
             EXIT FUNCTION
         ELSE
-            GeographicMapCellHistory__m_isPortionVisited_1__pO = 0
+            GeographicMapCellHistory__m_isPortionVisited_1__pO__xBasicDecimal = 0
             EXIT FUNCTION
         END IF
-    GeographicMapCellHistory__m_isPortionVisited_1__pO = 0
+    GeographicMapCellHistory__m_isPortionVisited_1__pO__xBasicDecimal = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GeographicMapCellHistory__m_reset_0&& (this AS _INTEGER64)
@@ -539,7 +539,7 @@ FUNCTION GeographicMapCellHistory__m_reset_0&& (this AS _INTEGER64)
                 IF (NOT (l_index >= 0)) THEN
                     EXIT DO
                 END IF
-            jdis = jm_set_2__hIO((l_localVisitedList), (l_index), (l_localFalseBoolean))
+            jdis = jm_set_2__hIO__xint_Boolean((l_localVisitedList), (l_index), (l_localFalseBoolean))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -552,7 +552,7 @@ FUNCTION GeographicMapCellHistory__m_reset_0&& (this AS _INTEGER64)
     GeographicMapCellHistory__m_reset_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GeographicMapCellHistory__m_paintNotVisitedRelativeToPoint_3__pOOO&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_tiledLayer AS _INTEGER64, p_point AS _INTEGER64)
+FUNCTION GeographicMapCellHistory__m_paintNotVisitedRelativeToPoint_3__pOOO__xGraphics_AllBinaryTiledLayer_GPoint&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_tiledLayer AS _INTEGER64, p_point AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_tiledLayer AS _INTEGER64
     DIM l_point AS _INTEGER64
@@ -564,31 +564,31 @@ FUNCTION GeographicMapCellHistory__m_paintNotVisitedRelativeToPoint_3__pOOO&& (t
     l_point = p_point
         l_x = ji((jm_getX_0((l_point)) - jm_getXP_0((l_tiledLayer))))
         IF (jexc <> 0) THEN
-            GeographicMapCellHistory__m_paintNotVisitedRelativeToPoint_3__pOOO = 0
+            GeographicMapCellHistory__m_paintNotVisitedRelativeToPoint_3__pOOO__xGraphics_AllBinaryTiledLayer_GPoint = 0
             EXIT FUNCTION
         END IF
         l_y = ji((jm_getY_0((l_point)) - jm_getYP_0((l_tiledLayer))))
         IF (jexc <> 0) THEN
-            GeographicMapCellHistory__m_paintNotVisitedRelativeToPoint_3__pOOO = 0
+            GeographicMapCellHistory__m_paintNotVisitedRelativeToPoint_3__pOOO__xGraphics_AllBinaryTiledLayer_GPoint = 0
             EXIT FUNCTION
         END IF
         IF (GeographicMapCellHistory__uget_halfWidth((this)) = 0) THEN
             jdis = GeographicMapCellHistory__uset_halfWidth((this), (jishr(jm_stringWidth_1__hS(jm_getFont_0((l_graphics)), GeographicMapCellHistory__uget_MISSED_INFO((this))), 1)))
             IF (jexc <> 0) THEN
-                GeographicMapCellHistory__m_paintNotVisitedRelativeToPoint_3__pOOO = 0
+                GeographicMapCellHistory__m_paintNotVisitedRelativeToPoint_3__pOOO__xGraphics_AllBinaryTiledLayer_GPoint = 0
                 EXIT FUNCTION
             END IF
         END IF
         l_height = ji((2 * GeographicMapCellHistory__uget_fontHeight((this))))
-        jdis = jm_paintXY_3__hOII(GeographicMapCellHistory__uget_animation((this)), (l_graphics), ji((l_x + GeographicMapCellHistory__uget_halfWidth((this)))), ji((l_y + (l_height))))
+        jdis = jm_paintXY_3__hOII__xGraphics_int_int(GeographicMapCellHistory__uget_animation((this)), (l_graphics), ji((l_x + GeographicMapCellHistory__uget_halfWidth((this)))), ji((l_y + (l_height))))
         IF (jexc <> 0) THEN
-            GeographicMapCellHistory__m_paintNotVisitedRelativeToPoint_3__pOOO = 0
+            GeographicMapCellHistory__m_paintNotVisitedRelativeToPoint_3__pOOO__xGraphics_AllBinaryTiledLayer_GPoint = 0
             EXIT FUNCTION
         END IF
-    GeographicMapCellHistory__m_paintNotVisitedRelativeToPoint_3__pOOO = 0
+    GeographicMapCellHistory__m_paintNotVisitedRelativeToPoint_3__pOOO__xGraphics_AllBinaryTiledLayer_GPoint = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GeographicMapCellHistory__m_paintNotVisited_2__pOO&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_geographicMapInterface AS _INTEGER64)
+FUNCTION GeographicMapCellHistory__m_paintNotVisited_2__pOO__xGraphics_BasicGeographicMap&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_geographicMapInterface AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_geographicMapInterface AS _INTEGER64
     DIM l_localVisitedList AS _INTEGER64
@@ -602,7 +602,7 @@ FUNCTION GeographicMapCellHistory__m_paintNotVisited_2__pOO&& (this AS _INTEGER6
     l_graphics = p_graphics
     l_geographicMapInterface = p_geographicMapInterface
         DO
-            jdis = jm_process_1__hO(GeographicMapCellHistory__uget_myFontProcessor((this)), (l_graphics))
+            jdis = jm_process_1__hO__xGraphics(GeographicMapCellHistory__uget_myFontProcessor((this)), (l_graphics))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -650,20 +650,20 @@ FUNCTION GeographicMapCellHistory__m_paintNotVisited_2__pOO&& (this AS _INTEGER6
             jexc = 0
             l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
-                GeographicMapCellHistory__m_paintNotVisited_2__pOO = 0
+                GeographicMapCellHistory__m_paintNotVisited_2__pOO__xGraphics_BasicGeographicMap = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_put_4__hSOSU(GeographicMapCellHistory__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jr_str("paintNotVisited"), (l_e))
             IF (jexc <> 0) THEN
-                GeographicMapCellHistory__m_paintNotVisited_2__pOO = 0
+                GeographicMapCellHistory__m_paintNotVisited_2__pOO__xGraphics_BasicGeographicMap = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            GeographicMapCellHistory__m_paintNotVisited_2__pOO = 0
+            GeographicMapCellHistory__m_paintNotVisited_2__pOO__xGraphics_BasicGeographicMap = 0
             EXIT FUNCTION
         END IF
-    GeographicMapCellHistory__m_paintNotVisited_2__pOO = 0
+    GeographicMapCellHistory__m_paintNotVisited_2__pOO__xGraphics_BasicGeographicMap = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GeographicMapCellHistory__m_init_0&& (this AS _INTEGER64)

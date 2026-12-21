@@ -42,12 +42,12 @@ FUNCTION CryptFileWriter__new_2&& (p_decryptedExtension AS _INTEGER64, p_encrypt
     CryptFileWriter__new_2 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CryptFileWriter__m_write_2__pOO&& (this AS _INTEGER64, p_fileAbPath AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION CryptFileWriter__m_write_2__pOO__xAbPath_Document&& (this AS _INTEGER64, p_fileAbPath AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_fileAbPath AS _INTEGER64
     DIM l_document AS _INTEGER64
     l_fileAbPath = p_fileAbPath
     l_document = p_document
-    CryptFileWriter__m_write_2__pOO = 0
+    CryptFileWriter__m_write_2__pOO__xAbPath_Document = 0
     EXIT FUNCTION
 END FUNCTION
 

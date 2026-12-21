@@ -64,11 +64,11 @@ FUNCTION JTreeInterfaceFactory__s_getInstance_0&&
     JTreeInterfaceFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION JTreeInterfaceFactory__m_set_1__pO&& (this AS _INTEGER64, p_jTreeInterface AS _INTEGER64)
+FUNCTION JTreeInterfaceFactory__m_set_1__pO__xJTreeInterface&& (this AS _INTEGER64, p_jTreeInterface AS _INTEGER64)
     DIM l_jTreeInterface AS _INTEGER64
     l_jTreeInterface = p_jTreeInterface
         jdis = JTreeInterfaceFactory__uset_jTreeInterface((this), (l_jTreeInterface))
-    JTreeInterfaceFactory__m_set_1__pO = 0
+    JTreeInterfaceFactory__m_set_1__pO__xJTreeInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION JTreeInterfaceFactory__m_getJTreeInterface_0&& (this AS _INTEGER64)

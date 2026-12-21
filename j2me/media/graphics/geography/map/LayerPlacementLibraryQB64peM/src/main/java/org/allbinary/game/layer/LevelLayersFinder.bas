@@ -77,7 +77,7 @@ FUNCTION LevelLayersFinder__s_getInstance_0&&
     LevelLayersFinder__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LevelLayersFinder__m_get_1__pO&& (this AS _INTEGER64, p_hashtable AS _INTEGER64)
+FUNCTION LevelLayersFinder__m_get_1__pO__xABHashtable&& (this AS _INTEGER64, p_hashtable AS _INTEGER64)
     DIM l_hashtable AS _INTEGER64
     DIM l_smallIntegerSingletonFactory AS _INTEGER64
     DIM l_list AS _INTEGER64
@@ -88,28 +88,28 @@ FUNCTION LevelLayersFinder__m_get_1__pO&& (this AS _INTEGER64, p_hashtable AS _I
     l_hashtable = p_hashtable
         l_smallIntegerSingletonFactory = SmallIntegerSingletonFactory__s_getInstance_0
         IF (jexc <> 0) THEN
-            LevelLayersFinder__m_get_1__pO = 0
+            LevelLayersFinder__m_get_1__pO__xABHashtable = 0
             EXIT FUNCTION
         END IF
         l_list = BasicArrayListD__new_0
         IF (jexc <> 0) THEN
-            LevelLayersFinder__m_get_1__pO = 0
+            LevelLayersFinder__m_get_1__pO__xABHashtable = 0
             EXIT FUNCTION
         END IF
         l_enumeration = jm_keys_0((l_hashtable))
         IF (jexc <> 0) THEN
-            LevelLayersFinder__m_get_1__pO = 0
+            LevelLayersFinder__m_get_1__pO__xABHashtable = 0
             EXIT FUNCTION
         END IF
         l_layerHashtableCanBeNull = 0
         l_integerCanBeNull = 0
         l_cachedIntegerCanBeNull = 0
-        DO WHILE (jm_hasMoreElements_1__hO(LevelLayersFinder__uget_enumerationUtil((this)), (l_enumeration)) <> 0)
-            l_layerHashtableCanBeNull = jm_get_1__hO((l_hashtable), jm_nextElement_1__hO(LevelLayersFinder__uget_enumerationUtil((this)), (l_enumeration)))
+        DO WHILE (jm_hasMoreElements_1__hO__xEnumeration(LevelLayersFinder__uget_enumerationUtil((this)), (l_enumeration)) <> 0)
+            l_layerHashtableCanBeNull = jm_get_1__hO__xAny((l_hashtable), jm_nextElement_1__hO__xEnumeration(LevelLayersFinder__uget_enumerationUtil((this)), (l_enumeration)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_integerCanBeNull = jm_get_1__hO((l_layerHashtableCanBeNull), Layer__sget_ID)
+            l_integerCanBeNull = jm_get_1__hO__xAny((l_layerHashtableCanBeNull), Layer__sget_ID)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -117,20 +117,20 @@ FUNCTION LevelLayersFinder__m_get_1__pO&& (this AS _INTEGER64, p_hashtable AS _I
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jnot(jm_contains_1__hO((l_list), (l_cachedIntegerCanBeNull))) <> 0) THEN
-                jdis = jm_add_1__hO((l_list), (l_cachedIntegerCanBeNull))
+            IF (jnot(jm_contains_1__hO__xInteger((l_list), (l_cachedIntegerCanBeNull))) <> 0) THEN
+                jdis = jm_add_1__hO__xInteger((l_list), (l_cachedIntegerCanBeNull))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
             END IF
         LOOP
         IF (jexc <> 0) THEN
-            LevelLayersFinder__m_get_1__pO = 0
+            LevelLayersFinder__m_get_1__pO__xABHashtable = 0
             EXIT FUNCTION
         END IF
-        LevelLayersFinder__m_get_1__pO = l_list
+        LevelLayersFinder__m_get_1__pO__xABHashtable = l_list
         EXIT FUNCTION
-    LevelLayersFinder__m_get_1__pO = 0
+    LevelLayersFinder__m_get_1__pO__xABHashtable = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -83,11 +83,11 @@ FUNCTION GeographicMapCellPathHistoryInfo__m_getPreviousGeographicMapCellPositio
     GeographicMapCellPathHistoryInfo__m_getPreviousGeographicMapCellPosition_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GeographicMapCellPathHistoryInfo__m_setPreviousGeographicMapCellPosition_1__pO&& (this AS _INTEGER64, p_previousGeographicMapCellPosition AS _INTEGER64)
+FUNCTION GeographicMapCellPathHistoryInfo__m_setPreviousGeographicMapCellPosition_1__pO__xGeographicMapCellPosition&& (this AS _INTEGER64, p_previousGeographicMapCellPosition AS _INTEGER64)
     DIM l_previousGeographicMapCellPosition AS _INTEGER64
     l_previousGeographicMapCellPosition = p_previousGeographicMapCellPosition
         jdis = GeographicMapCellPathHistoryInfo__uset_previousGeographicMapCellPosition((this), (l_previousGeographicMapCellPosition))
-    GeographicMapCellPathHistoryInfo__m_setPreviousGeographicMapCellPosition_1__pO = 0
+    GeographicMapCellPathHistoryInfo__m_setPreviousGeographicMapCellPosition_1__pO__xGeographicMapCellPosition = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GeographicMapCellPathHistoryInfo__m_getPreviousOnPathGeographicMapCellPosition_0&& (this AS _INTEGER64)
@@ -96,11 +96,11 @@ FUNCTION GeographicMapCellPathHistoryInfo__m_getPreviousOnPathGeographicMapCellP
     GeographicMapCellPathHistoryInfo__m_getPreviousOnPathGeographicMapCellPosition_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GeographicMapCellPathHistoryInfo__m_setPreviousOnPathGeographicMapCellPosition_1__pO&& (this AS _INTEGER64, p_previousOnPathGeographicMapCellPosition AS _INTEGER64)
+FUNCTION GeographicMapCellPathHistoryInfo__m_setPreviousOnPathGeographicMapCellPosition_1__pO__xGeographicMapCellPosition&& (this AS _INTEGER64, p_previousOnPathGeographicMapCellPosition AS _INTEGER64)
     DIM l_previousOnPathGeographicMapCellPosition AS _INTEGER64
     l_previousOnPathGeographicMapCellPosition = p_previousOnPathGeographicMapCellPosition
         jdis = GeographicMapCellPathHistoryInfo__uset_previousOnPathGeographicMapCellPosition((this), (l_previousOnPathGeographicMapCellPosition))
-    GeographicMapCellPathHistoryInfo__m_setPreviousOnPathGeographicMapCellPosition_1__pO = 0
+    GeographicMapCellPathHistoryInfo__m_setPreviousOnPathGeographicMapCellPosition_1__pO__xGeographicMapCellPosition = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GeographicMapCellPathHistoryInfo__m_getNextUnvisitedOnPathGeographicMapCellPosition_0&& (this AS _INTEGER64)
@@ -109,11 +109,11 @@ FUNCTION GeographicMapCellPathHistoryInfo__m_getNextUnvisitedOnPathGeographicMap
     GeographicMapCellPathHistoryInfo__m_getNextUnvisitedOnPathGeographicMapCellPosition_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GeographicMapCellPathHistoryInfo__m_setNextUnvisitedOnPathGeographicMapCellPosition_1__pO&& (this AS _INTEGER64, p_nextUnvisitedOnPathGeographicMapCellPosition AS _INTEGER64)
+FUNCTION GeographicMapCellPathHistoryInfo__m_setNextUnvisitedOnPathGeographicMapCellPosition_1__pO__xGeographicMapCellPosition&& (this AS _INTEGER64, p_nextUnvisitedOnPathGeographicMapCellPosition AS _INTEGER64)
     DIM l_nextUnvisitedOnPathGeographicMapCellPosition AS _INTEGER64
     l_nextUnvisitedOnPathGeographicMapCellPosition = p_nextUnvisitedOnPathGeographicMapCellPosition
         jdis = GeographicMapCellPathHistoryInfo__uset_nextUnvisitedOnPathGeographicMapCellPosition((this), (l_nextUnvisitedOnPathGeographicMapCellPosition))
-    GeographicMapCellPathHistoryInfo__m_setNextUnvisitedOnPathGeographicMapCellPosition_1__pO = 0
+    GeographicMapCellPathHistoryInfo__m_setNextUnvisitedOnPathGeographicMapCellPosition_1__pO__xGeographicMapCellPosition = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GeographicMapCellPathHistoryInfo__m_getNextOnPathGeographicMapCellPosition_0&& (this AS _INTEGER64)
@@ -122,11 +122,11 @@ FUNCTION GeographicMapCellPathHistoryInfo__m_getNextOnPathGeographicMapCellPosit
     GeographicMapCellPathHistoryInfo__m_getNextOnPathGeographicMapCellPosition_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GeographicMapCellPathHistoryInfo__m_setNextOnPathGeographicMapCellPosition_1__pO&& (this AS _INTEGER64, p_nextOnPathGeographicMapCellPosition AS _INTEGER64)
+FUNCTION GeographicMapCellPathHistoryInfo__m_setNextOnPathGeographicMapCellPosition_1__pO__xGeographicMapCellPosition&& (this AS _INTEGER64, p_nextOnPathGeographicMapCellPosition AS _INTEGER64)
     DIM l_nextOnPathGeographicMapCellPosition AS _INTEGER64
     l_nextOnPathGeographicMapCellPosition = p_nextOnPathGeographicMapCellPosition
         jdis = GeographicMapCellPathHistoryInfo__uset_nextOnPathGeographicMapCellPosition((this), (l_nextOnPathGeographicMapCellPosition))
-    GeographicMapCellPathHistoryInfo__m_setNextOnPathGeographicMapCellPosition_1__pO = 0
+    GeographicMapCellPathHistoryInfo__m_setNextOnPathGeographicMapCellPosition_1__pO__xGeographicMapCellPosition = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GeographicMapCellPathHistoryInfo__m_getNextChosenOnPathGeographicMapCellPosition_0&& (this AS _INTEGER64)
@@ -135,11 +135,11 @@ FUNCTION GeographicMapCellPathHistoryInfo__m_getNextChosenOnPathGeographicMapCel
     GeographicMapCellPathHistoryInfo__m_getNextChosenOnPathGeographicMapCellPosition_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GeographicMapCellPathHistoryInfo__m_setNextChosenOnPathGeographicMapCellPosition_1__pO&& (this AS _INTEGER64, p_nextChosenOnPathGeographicMapCellPosition AS _INTEGER64)
+FUNCTION GeographicMapCellPathHistoryInfo__m_setNextChosenOnPathGeographicMapCellPosition_1__pO__xGeographicMapCellPosition&& (this AS _INTEGER64, p_nextChosenOnPathGeographicMapCellPosition AS _INTEGER64)
     DIM l_nextChosenOnPathGeographicMapCellPosition AS _INTEGER64
     l_nextChosenOnPathGeographicMapCellPosition = p_nextChosenOnPathGeographicMapCellPosition
         jdis = GeographicMapCellPathHistoryInfo__uset_nextChosenOnPathGeographicMapCellPosition((this), (l_nextChosenOnPathGeographicMapCellPosition))
-    GeographicMapCellPathHistoryInfo__m_setNextChosenOnPathGeographicMapCellPosition_1__pO = 0
+    GeographicMapCellPathHistoryInfo__m_setNextChosenOnPathGeographicMapCellPosition_1__pO__xGeographicMapCellPosition = 0
     EXIT FUNCTION
 END FUNCTION
 

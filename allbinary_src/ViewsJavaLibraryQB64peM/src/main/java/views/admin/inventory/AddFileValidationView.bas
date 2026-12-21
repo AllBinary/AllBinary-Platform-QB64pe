@@ -200,7 +200,7 @@ FUNCTION AddFileValidationView__m_isValid_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_isValid_1__hO(HttpFileUploadUtil__s_getInstance_0, (l_imageFileItemObject)) <> 0) THEN
+            IF (jm_isValid_1__hO__xAny(HttpFileUploadUtil__s_getInstance_0, (l_imageFileItemObject)) <> 0) THEN
                 l_fileItem = l_imageFileItemObject
                 l_fileName = jm_getName_0((l_fileItem))
                 IF (jexc <> 0) THEN
@@ -210,7 +210,7 @@ FUNCTION AddFileValidationView__m_isValid_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = HttpFileUploadUtil__s_log_1__hO((l_fileItem))
+                jdis = HttpFileUploadUtil__s_log_1__hO__xFileItem((l_fileItem))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -249,12 +249,12 @@ FUNCTION AddFileValidationView__m_toValidationInfoDoc_0&& (this AS _INTEGER64)
     AddFileValidationView__m_toValidationInfoDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AddFileValidationView__m_toValidationInfoNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION AddFileValidationView__m_toValidationInfoNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-        AddFileValidationView__m_toValidationInfoNode_1__pO = 0
+        AddFileValidationView__m_toValidationInfoNode_1__pO__xDocument = 0
         EXIT FUNCTION
-    AddFileValidationView__m_toValidationInfoNode_1__pO = 0
+    AddFileValidationView__m_toValidationInfoNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AddFileValidationView__m_validationInfo_0&& (this AS _INTEGER64)
@@ -355,7 +355,7 @@ FUNCTION AddFileValidationView__m_validationInfo_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_isValid_1__hO(HttpFileUploadUtil__s_getInstance_0, (l_anyType)) <> 0) THEN
+            IF (jm_isValid_1__hO__xAny(HttpFileUploadUtil__s_getInstance_0, (l_anyType)) <> 0) THEN
                 l_fileItem = l_anyType
                 l_fileName = jm_getName_0((l_fileItem))
                 IF (jexc <> 0) THEN
@@ -369,7 +369,7 @@ FUNCTION AddFileValidationView__m_validationInfo_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_validationInfo_4__hOSSL((this), (l_stringBuffer), (l_fileName), (l_fileItemFieldName), (l_size))
+                jdis = jm_validationInfo_4__hOSSL__xStringMaker_String_String_long((this), (l_stringBuffer), (l_fileName), (l_fileItemFieldName), (l_size))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -521,7 +521,7 @@ FUNCTION AddFileValidationView__m_isValid_2__pSL&& (this AS _INTEGER64, p_fileNa
     AddFileValidationView__m_isValid_2__pSL = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AddFileValidationView__m_validationInfo_4__pOSSL&& (this AS _INTEGER64, p_stringBuffer AS _INTEGER64, p_fileName AS _INTEGER64, p_fileItemFieldName AS _INTEGER64, p_size AS _INTEGER64)
+FUNCTION AddFileValidationView__m_validationInfo_4__pOSSL__xStringMaker_String_String_long&& (this AS _INTEGER64, p_stringBuffer AS _INTEGER64, p_fileName AS _INTEGER64, p_fileItemFieldName AS _INTEGER64, p_size AS _INTEGER64)
     DIM l_stringBuffer AS _INTEGER64
     DIM l_fileName AS _INTEGER64
     DIM l_fileItemFieldName AS _INTEGER64
@@ -536,7 +536,7 @@ FUNCTION AddFileValidationView__m_validationInfo_4__pOSSL&& (this AS _INTEGER64,
     l_size = p_size
         l_fileData = FileData__s_getInstance_0
         IF (jexc <> 0) THEN
-            AddFileValidationView__m_validationInfo_4__pOSSL = 0
+            AddFileValidationView__m_validationInfo_4__pOSSL__xStringMaker_String_String_long = 0
             EXIT FUNCTION
         END IF
         IF (l_size > jgetf_MINIMAGEFILESIZE((l_fileData))) THEN
@@ -545,59 +545,59 @@ FUNCTION AddFileValidationView__m_validationInfo_4__pOSSL&& (this AS _INTEGER64,
                     IF (jnot(jm_isValidRequired_3__hSII(StringValidationUtil__s_getInstance_0, (l_fileName), jgetf_MINLEN((l_fileData)), jgetf_MAXLEN((l_fileData)))) <> 0) THEN
                         jdis = jm_append_1__hS((l_stringBuffer), jr_str("FileName must be >"))
                         IF (jexc <> 0) THEN
-                            AddFileValidationView__m_validationInfo_4__pOSSL = 0
+                            AddFileValidationView__m_validationInfo_4__pOSSL__xStringMaker_String_String_long = 0
                             EXIT FUNCTION
                         END IF
                         jdis = jm_appendint_1__hI((l_stringBuffer), jgetf_MINLEN((l_fileData)))
                         IF (jexc <> 0) THEN
-                            AddFileValidationView__m_validationInfo_4__pOSSL = 0
+                            AddFileValidationView__m_validationInfo_4__pOSSL__xStringMaker_String_String_long = 0
                             EXIT FUNCTION
                         END IF
                         jdis = jm_append_1__hS((l_stringBuffer), jr_str(" and <"))
                         IF (jexc <> 0) THEN
-                            AddFileValidationView__m_validationInfo_4__pOSSL = 0
+                            AddFileValidationView__m_validationInfo_4__pOSSL__xStringMaker_String_String_long = 0
                             EXIT FUNCTION
                         END IF
                         jdis = jm_appendint_1__hI((l_stringBuffer), jgetf_MAXLEN((l_fileData)))
                         IF (jexc <> 0) THEN
-                            AddFileValidationView__m_validationInfo_4__pOSSL = 0
+                            AddFileValidationView__m_validationInfo_4__pOSSL__xStringMaker_String_String_long = 0
                             EXIT FUNCTION
                         END IF
                         jdis = jm_append_1__hS((l_stringBuffer), jr_str("<br/>"))
                         IF (jexc <> 0) THEN
-                            AddFileValidationView__m_validationInfo_4__pOSSL = 0
+                            AddFileValidationView__m_validationInfo_4__pOSSL__xStringMaker_String_String_long = 0
                             EXIT FUNCTION
                         END IF
                     ELSE
                         l_pathData = AbPathData__s_getInstance_0
                         IF (jexc <> 0) THEN
-                            AddFileValidationView__m_validationInfo_4__pOSSL = 0
+                            AddFileValidationView__m_validationInfo_4__pOSSL__xStringMaker_String_String_long = 0
                             EXIT FUNCTION
                         END IF
                         l_extension = jm_getExtension_1__hS((l_pathData), (l_fileName))
                         IF (jexc <> 0) THEN
-                            AddFileValidationView__m_validationInfo_4__pOSSL = 0
+                            AddFileValidationView__m_validationInfo_4__pOSSL__xStringMaker_String_String_long = 0
                             EXIT FUNCTION
                         END IF
                         l_uploadMedia = UploadMediaSingleton__s_getInstance_0
                         IF (jexc <> 0) THEN
-                            AddFileValidationView__m_validationInfo_4__pOSSL = 0
+                            AddFileValidationView__m_validationInfo_4__pOSSL__xStringMaker_String_String_long = 0
                             EXIT FUNCTION
                         END IF
                         IF ((jnot(jm_isWriterSupported_1__hS((l_uploadMedia), (l_extension))) <> 0) _ANDALSO (jnot(jm_isReaderSupported_1__hS((l_uploadMedia), (l_extension))) <> 0)) THEN
                             jdis = jm_append_1__hS((l_stringBuffer), jr_str("Image type: "))
                             IF (jexc <> 0) THEN
-                                AddFileValidationView__m_validationInfo_4__pOSSL = 0
+                                AddFileValidationView__m_validationInfo_4__pOSSL__xStringMaker_String_String_long = 0
                                 EXIT FUNCTION
                             END IF
                             jdis = jm_append_1__hS((l_stringBuffer), (l_extension))
                             IF (jexc <> 0) THEN
-                                AddFileValidationView__m_validationInfo_4__pOSSL = 0
+                                AddFileValidationView__m_validationInfo_4__pOSSL__xStringMaker_String_String_long = 0
                                 EXIT FUNCTION
                             END IF
                             jdis = jm_append_1__hS((l_stringBuffer), jr_str(" not supported.<br />"))
                             IF (jexc <> 0) THEN
-                                AddFileValidationView__m_validationInfo_4__pOSSL = 0
+                                AddFileValidationView__m_validationInfo_4__pOSSL__xStringMaker_String_String_long = 0
                                 EXIT FUNCTION
                             END IF
                         END IF
@@ -605,27 +605,27 @@ FUNCTION AddFileValidationView__m_validationInfo_4__pOSSL&& (this AS _INTEGER64,
                 ELSE
                     jdis = jm_append_1__hS((l_stringBuffer), jr_str("Image File Is To Large. "))
                     IF (jexc <> 0) THEN
-                        AddFileValidationView__m_validationInfo_4__pOSSL = 0
+                        AddFileValidationView__m_validationInfo_4__pOSSL__xStringMaker_String_String_long = 0
                         EXIT FUNCTION
                     END IF
                     jdis = jm_appendint_1__hI((l_stringBuffer), jgetf_MINIMAGEFILESIZE((l_fileData)))
                     IF (jexc <> 0) THEN
-                        AddFileValidationView__m_validationInfo_4__pOSSL = 0
+                        AddFileValidationView__m_validationInfo_4__pOSSL__xStringMaker_String_String_long = 0
                         EXIT FUNCTION
                     END IF
                     jdis = jm_append_1__hS((l_stringBuffer), jr_str(" < > "))
                     IF (jexc <> 0) THEN
-                        AddFileValidationView__m_validationInfo_4__pOSSL = 0
+                        AddFileValidationView__m_validationInfo_4__pOSSL__xStringMaker_String_String_long = 0
                         EXIT FUNCTION
                     END IF
                     jdis = jm_appendint_1__hI((l_stringBuffer), jgetf_MAXIMAGEFILESIZE((l_fileData)))
                     IF (jexc <> 0) THEN
-                        AddFileValidationView__m_validationInfo_4__pOSSL = 0
+                        AddFileValidationView__m_validationInfo_4__pOSSL__xStringMaker_String_String_long = 0
                         EXIT FUNCTION
                     END IF
                     jdis = jm_append_1__hS((l_stringBuffer), jr_str("<br/>"))
                     IF (jexc <> 0) THEN
-                        AddFileValidationView__m_validationInfo_4__pOSSL = 0
+                        AddFileValidationView__m_validationInfo_4__pOSSL__xStringMaker_String_String_long = 0
                         EXIT FUNCTION
                     END IF
                 END IF
@@ -633,31 +633,31 @@ FUNCTION AddFileValidationView__m_validationInfo_4__pOSSL&& (this AS _INTEGER64,
         ELSE
             jdis = jm_append_1__hS((l_stringBuffer), jr_str("Image File Is To Small. "))
             IF (jexc <> 0) THEN
-                AddFileValidationView__m_validationInfo_4__pOSSL = 0
+                AddFileValidationView__m_validationInfo_4__pOSSL__xStringMaker_String_String_long = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_appendint_1__hI((l_stringBuffer), jgetf_MINIMAGEFILESIZE((l_fileData)))
             IF (jexc <> 0) THEN
-                AddFileValidationView__m_validationInfo_4__pOSSL = 0
+                AddFileValidationView__m_validationInfo_4__pOSSL__xStringMaker_String_String_long = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_append_1__hS((l_stringBuffer), jr_str(" < > "))
             IF (jexc <> 0) THEN
-                AddFileValidationView__m_validationInfo_4__pOSSL = 0
+                AddFileValidationView__m_validationInfo_4__pOSSL__xStringMaker_String_String_long = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_appendint_1__hI((l_stringBuffer), jgetf_MAXIMAGEFILESIZE((l_fileData)))
             IF (jexc <> 0) THEN
-                AddFileValidationView__m_validationInfo_4__pOSSL = 0
+                AddFileValidationView__m_validationInfo_4__pOSSL__xStringMaker_String_String_long = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_append_1__hS((l_stringBuffer), jr_str("<br/>"))
             IF (jexc <> 0) THEN
-                AddFileValidationView__m_validationInfo_4__pOSSL = 0
+                AddFileValidationView__m_validationInfo_4__pOSSL__xStringMaker_String_String_long = 0
                 EXIT FUNCTION
             END IF
         END IF
-    AddFileValidationView__m_validationInfo_4__pOSSL = 0
+    AddFileValidationView__m_validationInfo_4__pOSSL__xStringMaker_String_String_long = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AddFileValidationView__m_getTransformInfoInterface_0&& (this AS _INTEGER64)

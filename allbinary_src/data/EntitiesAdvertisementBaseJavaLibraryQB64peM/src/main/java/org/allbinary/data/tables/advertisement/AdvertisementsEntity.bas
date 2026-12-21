@@ -128,7 +128,7 @@ FUNCTION AdvertisementsEntity__m_get_1__pS&& (this AS _INTEGER64, p_storeName AS
             AdvertisementsEntity__m_get_1__pS = 0
             EXIT FUNCTION
         END IF
-        l_hashMapVector = AbSqlBean__m_getRows_1__hO((this), (l_keysAndValues))
+        l_hashMapVector = AbSqlBean__m_getRows_1__hO__xHashMap((this), (l_keysAndValues))
         IF (jexc <> 0) THEN
             AdvertisementsEntity__m_get_1__pS = 0
             EXIT FUNCTION
@@ -190,7 +190,7 @@ FUNCTION AdvertisementsEntity__m_get_2__pSS&& (this AS _INTEGER64, p_storeName A
             AdvertisementsEntity__m_get_2__pSS = 0
             EXIT FUNCTION
         END IF
-        l_hashMap = AbSqlBean__m_getRow_1__hO((this), (l_keysAndValues))
+        l_hashMap = AbSqlBean__m_getRow_1__hO__xHashMap((this), (l_keysAndValues))
         IF (jexc <> 0) THEN
             AdvertisementsEntity__m_get_2__pSS = 0
             EXIT FUNCTION
@@ -245,15 +245,15 @@ FUNCTION AdvertisementsEntity__m_createTable_0&& (this AS _INTEGER64)
     AdvertisementsEntity__m_createTable_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AdvertisementsEntity__m_update_1__pO&& (this AS _INTEGER64, p_updatedValues AS _INTEGER64)
+FUNCTION AdvertisementsEntity__m_update_1__pO__xHashMap&& (this AS _INTEGER64, p_updatedValues AS _INTEGER64)
     DIM l_updatedValues AS _INTEGER64
     l_updatedValues = p_updatedValues
-        jdis = AbSqlBean__m_updateWhere_3__hSOO((this), jgetf_ID(EntryData__s_getInstance_0), jm_get_1__hS((l_updatedValues), jgetf_ID(EntryData__s_getInstance_0)), (l_updatedValues))
+        jdis = AbSqlBean__m_updateWhere_3__hSOO__xString_String_HashMap((this), jgetf_ID(EntryData__s_getInstance_0), jm_get_1__hS((l_updatedValues), jgetf_ID(EntryData__s_getInstance_0)), (l_updatedValues))
         IF (jexc <> 0) THEN
-            AdvertisementsEntity__m_update_1__pO = 0
+            AdvertisementsEntity__m_update_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-    AdvertisementsEntity__m_update_1__pO = 0
+    AdvertisementsEntity__m_update_1__pO__xHashMap = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AdvertisementsEntity__m_dropTable_0&& (this AS _INTEGER64)
@@ -262,15 +262,15 @@ FUNCTION AdvertisementsEntity__m_dropTable_0&& (this AS _INTEGER64)
     AdvertisementsEntity__m_dropTable_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AdvertisementsEntity__m_insert_1__pO&& (this AS _INTEGER64, p_values AS _INTEGER64)
+FUNCTION AdvertisementsEntity__m_insert_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_values AS _INTEGER64)
     DIM l_values AS _INTEGER64
     l_values = p_values
-        jdis = AbSqlBean__m_insert_1__hO((this), (l_values))
+        jdis = AbSqlBean__m_insert_1__hO__xBasicArrayList((this), (l_values))
         IF (jexc <> 0) THEN
-            AdvertisementsEntity__m_insert_1__pO = 0
+            AdvertisementsEntity__m_insert_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
-    AdvertisementsEntity__m_insert_1__pO = 0
+    AdvertisementsEntity__m_insert_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
 

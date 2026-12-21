@@ -78,7 +78,7 @@ FUNCTION BasicGeographicMapExtractedPathCacheFactory__m_init_2__pII&& (this AS _
                     IF (NOT (l_index >= BasicGeographicMapExtractedPathCacheFactory__uget_maxConcurrentPaths((this)))) THEN
                         EXIT DO
                     END IF
-                jdis = jm_add_1__hO(BasicGeographicMapExtractedPathCacheFactory__uget_list((this)), BasicArrayListS__new_1((l_maxPaths)))
+                jdis = jm_add_1__hO__xBasicArrayListS(BasicGeographicMapExtractedPathCacheFactory__uget_list((this)), BasicArrayListS__new_1((l_maxPaths)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -104,20 +104,20 @@ FUNCTION BasicGeographicMapExtractedPathCacheFactory__m_getPath_0&& (this AS _IN
     BasicGeographicMapExtractedPathCacheFactory__m_getPath_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicGeographicMapExtractedPathCacheFactory__m_release_1__pO&& (this AS _INTEGER64, p_list AS _INTEGER64)
+FUNCTION BasicGeographicMapExtractedPathCacheFactory__m_release_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_list AS _INTEGER64)
     DIM l_list AS _INTEGER64
     l_list = p_list
         jdis = jm_clear_0((l_list))
         IF (jexc <> 0) THEN
-            BasicGeographicMapExtractedPathCacheFactory__m_release_1__pO = 0
+            BasicGeographicMapExtractedPathCacheFactory__m_release_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_add_1__hO(BasicGeographicMapExtractedPathCacheFactory__uget_list((this)), (l_list))
+        jdis = jm_add_1__hO__xBasicArrayList(BasicGeographicMapExtractedPathCacheFactory__uget_list((this)), (l_list))
         IF (jexc <> 0) THEN
-            BasicGeographicMapExtractedPathCacheFactory__m_release_1__pO = 0
+            BasicGeographicMapExtractedPathCacheFactory__m_release_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
-    BasicGeographicMapExtractedPathCacheFactory__m_release_1__pO = 0
+    BasicGeographicMapExtractedPathCacheFactory__m_release_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
 

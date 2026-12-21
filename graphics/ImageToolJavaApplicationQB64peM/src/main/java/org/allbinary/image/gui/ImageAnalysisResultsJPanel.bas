@@ -51,7 +51,7 @@ FUNCTION ImageAnalysisResultsJPanel__init_1&& (this AS _INTEGER64, p_imageAnalys
             ImageAnalysisResultsJPanel__init_1 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_updateImageColorRangeResults_1__hO((this), (l_imageAnalysisResults))
+        jdis = jm_updateImageColorRangeResults_1__hO__xImageAnalysisResults((this), (l_imageAnalysisResults))
         IF (jexc <> 0) THEN
             ImageAnalysisResultsJPanel__init_1 = 0
             EXIT FUNCTION
@@ -233,7 +233,7 @@ FUNCTION ImageAnalysisResultsJPanel__m_initComponents_0&& (this AS _INTEGER64)
             ImageAnalysisResultsJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setModel_1__hO(ImageAnalysisResultsJPanel__uget_jComboBox1((this)), DefaultComboBoxModel__new_1(jr_ain4(jr_newArray(1), 0, jgetf_ONE(CommonPhoneStrings__s_getInstance_0), 0, 0, 0)))
+        jdis = jm_setModel_1__hO__xDefaultComboBoxModel(ImageAnalysisResultsJPanel__uget_jComboBox1((this)), DefaultComboBoxModel__new_1(jr_ain4(jr_newArray(1), 0, jgetf_ONE(CommonPhoneStrings__s_getInstance_0), 0, 0, 0)))
         IF (jexc <> 0) THEN
             ImageAnalysisResultsJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -343,17 +343,17 @@ FUNCTION ImageAnalysisResultsJPanel__m_initComponents_0&& (this AS _INTEGER64)
             ImageAnalysisResultsJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setLayout_1__hO((this), (l_layout))
+        jdis = jm_setLayout_1__hO__xGroupLayout((this), (l_layout))
         IF (jexc <> 0) THEN
             ImageAnalysisResultsJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setHorizontalGroup_1__hU((l_layout), jm_addGroup_1__hU(jm_createParallelGroup_1__hU((l_layout), jgetf_LEADING(GroupLayout__sget_Alignment)), jm_addContainerGap_2__hII(jm_addGroup_1__hU(jm_addPreferredGap_1__hU(jm_addGroup_1__hU(jm_addPreferredGap_1__hU(jm_addGroup_1__hU(jm_addPreferredGap_1__hU(jm_addGroup_1__hU(jm_addContainerGap_0(jm_createSequentialGroup_0((l_layout))), jm_addComponent_1__hO(jm_addComponent_1__hO(jm_addComponent_1__hO(jm_addComponent_1__hO(jm_addComponent_1__hO(jm_addComponent_1__hO(jm_addComponent_1__hO(jm_createParallelGroup_1__hU((l_layout), jgetf_LEADING(GroupLayout__sget_Alignment)), ImageAnalysisResultsJPanel__uget_jLabel3((this))), ImageAnalysisResultsJPanel__uget_jLabel2((this))), ImageAnalysisResultsJPanel__uget_jLabel1((this))), ImageAnalysisResultsJPanel__uget_jLabel5((this))), ImageAnalysisResultsJPanel__uget_jLabel6((this))), ImageAnalysisResultsJPanel__uget_jLabel7((this))), ImageAnalysisResultsJPanel__uget_jLabel4((this)))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), jm_addComponent_4__hOUII(jm_addComponent_4__hOUII(jm_addComponent_4__hOUII(jm_addComponent_4__hOUII(jm_addComponent_4__hOUII(jm_addComponent_4__hOUII(jm_addComponent_4__hOUIU(jm_createParallelGroup_1__hU((l_layout), jgetf_LEADING(GroupLayout__sget_Alignment)), ImageAnalysisResultsJPanel__uget_jComboBox1((this)), GroupLayout__sget_PREFERRED_SIZE, 81, GroupLayout__sget_PREFERRED_SIZE), ImageAnalysisResultsJPanel__uget_avgBlueJTextField((this)), GroupLayout__sget_DEFAULT_SIZE, 81, Short__sget_MAX_VALUE), ImageAnalysisResultsJPanel__uget_avgGreenJTextField((this)), GroupLayout__sget_DEFAULT_SIZE, 81, Short__sget_MAX_VALUE), ImageAnalysisResultsJPanel__uget_avgRedJTextField((this)), GroupLayout__sget_DEFAULT_SIZE, 81, Short__sget_MAX_VALUE), ImageAnalysisResultsJPanel__uget_totalPixelsJTextField((this)), GroupLayout__sget_DEFAULT_SIZE, 81, Short__sget_MAX_VALUE), ImageAnalysisResultsJPanel__uget_percentMatchingJTextField((this)), GroupLayout__sget_DEFAULT_SIZE, 81, Short__sget_MAX_VALUE), ImageAnalysisResultsJPanel__uget_matchingPixelsJTextField((this)), GroupLayout__sget_DEFAULT_SIZE, 81, Short__sget_MAX_VALUE)), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), jm_addComponent_1__hO(jm_addComponent_1__hO(jm_addComponent_1__hO(jm_addComponent_1__hO(jm_addComponent_1__hO(jm_addComponent_1__hO(jm_createParallelGroup_1__hU((l_layout), jgetf_LEADING(GroupLayout__sget_Alignment)), ImageAnalysisResultsJPanel__uget_jLabel12((this))), ImageAnalysisResultsJPanel__uget_jLabel13((this))), ImageAnalysisResultsJPanel__uget_jLabel8((this))), ImageAnalysisResultsJPanel__uget_jLabel9((this))), ImageAnalysisResultsJPanel__uget_jLabel10((this))), ImageAnalysisResultsJPanel__uget_jLabel11((this)))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), jm_addComponent_4__hOUIU(jm_addComponent_4__hOUIU(jm_addComponent_4__hOUIU(jm_addComponent_4__hOUIU(jm_addComponent_4__hOUIU(jm_addComponent_4__hOUIU(jm_createParallelGroup_1__hU((l_layout), jgetf_LEADING(GroupLayout__sget_Alignment)), ImageAnalysisResultsJPanel__uget_minRedJTextField((this)), GroupLayout__sget_PREFERRED_SIZE, 82, GroupLayout__sget_PREFERRED_SIZE), ImageAnalysisResultsJPanel__uget_maxGreenJTextField((this)), GroupLayout__sget_PREFERRED_SIZE, 82, GroupLayout__sget_PREFERRED_SIZE), ImageAnalysisResultsJPanel__uget_minGreenJTextField((this)), GroupLayout__sget_PREFERRED_SIZE, 82, GroupLayout__sget_PREFERRED_SIZE), ImageAnalysisResultsJPanel__uget_minBlueJTextField((this)), GroupLayout__sget_PREFERRED_SIZE, 82, GroupLayout__sget_PREFERRED_SIZE), ImageAnalysisResultsJPanel__uget_maxRedJTextField((this)), GroupLayout__sget_PREFERRED_SIZE, 82, GroupLayout__sget_PREFERRED_SIZE), ImageAnalysisResultsJPanel__uget_maxBlueJTextField((this)), GroupLayout__sget_PREFERRED_SIZE, 82, GroupLayout__sget_PREFERRED_SIZE)), 18, Short__sget_MAX_VALUE)))
+        jdis = jm_setHorizontalGroup_1__hU((l_layout), jm_addGroup_1__hU(jm_createParallelGroup_1__hU((l_layout), jgetf_LEADING(GroupLayout__sget_Alignment)), jm_addContainerGap_2__hII(jm_addGroup_1__hU(jm_addPreferredGap_1__hU(jm_addGroup_1__hU(jm_addPreferredGap_1__hU(jm_addGroup_1__hU(jm_addPreferredGap_1__hU(jm_addGroup_1__hU(jm_addContainerGap_0(jm_createSequentialGroup_0((l_layout))), jm_addComponent_1__hO__xJLabel(jm_addComponent_1__hO__xJLabel(jm_addComponent_1__hO__xJLabel(jm_addComponent_1__hO__xJLabel(jm_addComponent_1__hO__xJLabel(jm_addComponent_1__hO__xJLabel(jm_addComponent_1__hO__xJLabel(jm_createParallelGroup_1__hU((l_layout), jgetf_LEADING(GroupLayout__sget_Alignment)), ImageAnalysisResultsJPanel__uget_jLabel3((this))), ImageAnalysisResultsJPanel__uget_jLabel2((this))), ImageAnalysisResultsJPanel__uget_jLabel1((this))), ImageAnalysisResultsJPanel__uget_jLabel5((this))), ImageAnalysisResultsJPanel__uget_jLabel6((this))), ImageAnalysisResultsJPanel__uget_jLabel7((this))), ImageAnalysisResultsJPanel__uget_jLabel4((this)))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), jm_addComponent_4__hOUII(jm_addComponent_4__hOUII(jm_addComponent_4__hOUII(jm_addComponent_4__hOUII(jm_addComponent_4__hOUII(jm_addComponent_4__hOUII(jm_addComponent_4__hOUIU(jm_createParallelGroup_1__hU((l_layout), jgetf_LEADING(GroupLayout__sget_Alignment)), ImageAnalysisResultsJPanel__uget_jComboBox1((this)), GroupLayout__sget_PREFERRED_SIZE, 81, GroupLayout__sget_PREFERRED_SIZE), ImageAnalysisResultsJPanel__uget_avgBlueJTextField((this)), GroupLayout__sget_DEFAULT_SIZE, 81, Short__sget_MAX_VALUE), ImageAnalysisResultsJPanel__uget_avgGreenJTextField((this)), GroupLayout__sget_DEFAULT_SIZE, 81, Short__sget_MAX_VALUE), ImageAnalysisResultsJPanel__uget_avgRedJTextField((this)), GroupLayout__sget_DEFAULT_SIZE, 81, Short__sget_MAX_VALUE), ImageAnalysisResultsJPanel__uget_totalPixelsJTextField((this)), GroupLayout__sget_DEFAULT_SIZE, 81, Short__sget_MAX_VALUE), ImageAnalysisResultsJPanel__uget_percentMatchingJTextField((this)), GroupLayout__sget_DEFAULT_SIZE, 81, Short__sget_MAX_VALUE), ImageAnalysisResultsJPanel__uget_matchingPixelsJTextField((this)), GroupLayout__sget_DEFAULT_SIZE, 81, Short__sget_MAX_VALUE)), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), jm_addComponent_1__hO__xJLabel(jm_addComponent_1__hO__xJLabel(jm_addComponent_1__hO__xJLabel(jm_addComponent_1__hO__xJLabel(jm_addComponent_1__hO__xJLabel(jm_addComponent_1__hO__xJLabel(jm_createParallelGroup_1__hU((l_layout), jgetf_LEADING(GroupLayout__sget_Alignment)), ImageAnalysisResultsJPanel__uget_jLabel12((this))), ImageAnalysisResultsJPanel__uget_jLabel13((this))), ImageAnalysisResultsJPanel__uget_jLabel8((this))), ImageAnalysisResultsJPanel__uget_jLabel9((this))), ImageAnalysisResultsJPanel__uget_jLabel10((this))), ImageAnalysisResultsJPanel__uget_jLabel11((this)))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), jm_addComponent_4__hOUIU(jm_addComponent_4__hOUIU(jm_addComponent_4__hOUIU(jm_addComponent_4__hOUIU(jm_addComponent_4__hOUIU(jm_addComponent_4__hOUIU(jm_createParallelGroup_1__hU((l_layout), jgetf_LEADING(GroupLayout__sget_Alignment)), ImageAnalysisResultsJPanel__uget_minRedJTextField((this)), GroupLayout__sget_PREFERRED_SIZE, 82, GroupLayout__sget_PREFERRED_SIZE), ImageAnalysisResultsJPanel__uget_maxGreenJTextField((this)), GroupLayout__sget_PREFERRED_SIZE, 82, GroupLayout__sget_PREFERRED_SIZE), ImageAnalysisResultsJPanel__uget_minGreenJTextField((this)), GroupLayout__sget_PREFERRED_SIZE, 82, GroupLayout__sget_PREFERRED_SIZE), ImageAnalysisResultsJPanel__uget_minBlueJTextField((this)), GroupLayout__sget_PREFERRED_SIZE, 82, GroupLayout__sget_PREFERRED_SIZE), ImageAnalysisResultsJPanel__uget_maxRedJTextField((this)), GroupLayout__sget_PREFERRED_SIZE, 82, GroupLayout__sget_PREFERRED_SIZE), ImageAnalysisResultsJPanel__uget_maxBlueJTextField((this)), GroupLayout__sget_PREFERRED_SIZE, 82, GroupLayout__sget_PREFERRED_SIZE)), 18, Short__sget_MAX_VALUE)))
         IF (jexc <> 0) THEN
             ImageAnalysisResultsJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setVerticalGroup_1__hU((l_layout), jm_addGroup_1__hU(jm_createParallelGroup_1__hU((l_layout), jgetf_LEADING(GroupLayout__sget_Alignment)), jm_addGroup_1__hU(jm_addPreferredGap_1__hU(jm_addGroup_1__hU(jm_addPreferredGap_1__hU(jm_addGroup_1__hU(jm_addPreferredGap_1__hU(jm_addGroup_1__hU(jm_addPreferredGap_1__hU(jm_addGroup_1__hU(jm_addPreferredGap_1__hU(jm_addGroup_1__hU(jm_addPreferredGap_1__hU(jm_addGroup_1__hU(jm_createSequentialGroup_0((l_layout)), jm_addComponent_4__hOUUU(jm_addComponent_1__hO(jm_createParallelGroup_1__hU((l_layout), jgetf_BASELINE(GroupLayout__sget_Alignment)), ImageAnalysisResultsJPanel__uget_jLabel4((this))), ImageAnalysisResultsJPanel__uget_jComboBox1((this)), GroupLayout__sget_PREFERRED_SIZE, GroupLayout__sget_DEFAULT_SIZE, GroupLayout__sget_PREFERRED_SIZE)), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), jm_addComponent_4__hOUUU(jm_addComponent_1__hO(jm_addComponent_4__hOUUU(jm_addComponent_1__hO(jm_createParallelGroup_1__hU((l_layout), jgetf_BASELINE(GroupLayout__sget_Alignment)), ImageAnalysisResultsJPanel__uget_jLabel1((this))), ImageAnalysisResultsJPanel__uget_matchingPixelsJTextField((this)), GroupLayout__sget_PREFERRED_SIZE, GroupLayout__sget_DEFAULT_SIZE, GroupLayout__sget_PREFERRED_SIZE), ImageAnalysisResultsJPanel__uget_jLabel8((this))), ImageAnalysisResultsJPanel__uget_minRedJTextField((this)), GroupLayout__sget_PREFERRED_SIZE, GroupLayout__sget_DEFAULT_SIZE, GroupLayout__sget_PREFERRED_SIZE)), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), jm_addComponent_4__hOUUU(jm_addComponent_1__hO(jm_addComponent_4__hOUUU(jm_addComponent_1__hO(jm_createParallelGroup_1__hU((l_layout), jgetf_BASELINE(GroupLayout__sget_Alignment)), ImageAnalysisResultsJPanel__uget_jLabel2((this))), ImageAnalysisResultsJPanel__uget_totalPixelsJTextField((this)), GroupLayout__sget_PREFERRED_SIZE, GroupLayout__sget_DEFAULT_SIZE, GroupLayout__sget_PREFERRED_SIZE), ImageAnalysisResultsJPanel__uget_jLabel9((this))), ImageAnalysisResultsJPanel__uget_minGreenJTextField((this)), GroupLayout__sget_PREFERRED_SIZE, GroupLayout__sget_DEFAULT_SIZE, GroupLayout__sget_PREFERRED_SIZE)), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), jm_addComponent_4__hOUUU(jm_addComponent_1__hO(jm_addComponent_4__hOUUU(jm_addComponent_1__hO(jm_createParallelGroup_1__hU((l_layout), jgetf_BASELINE(GroupLayout__sget_Alignment)), ImageAnalysisResultsJPanel__uget_jLabel3((this))), ImageAnalysisResultsJPanel__uget_percentMatchingJTextField((this)), GroupLayout__sget_PREFERRED_SIZE, GroupLayout__sget_DEFAULT_SIZE, GroupLayout__sget_PREFERRED_SIZE), ImageAnalysisResultsJPanel__uget_jLabel10((this))), ImageAnalysisResultsJPanel__uget_minBlueJTextField((this)), GroupLayout__sget_PREFERRED_SIZE, GroupLayout__sget_DEFAULT_SIZE, GroupLayout__sget_PREFERRED_SIZE)), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), jm_addComponent_4__hOUUU(jm_addComponent_1__hO(jm_addComponent_4__hOUUU(jm_addComponent_1__hO(jm_createParallelGroup_1__hU((l_layout), jgetf_BASELINE(GroupLayout__sget_Alignment)), ImageAnalysisResultsJPanel__uget_jLabel5((this))), ImageAnalysisResultsJPanel__uget_avgRedJTextField((this)), GroupLayout__sget_PREFERRED_SIZE, GroupLayout__sget_DEFAULT_SIZE, GroupLayout__sget_PREFERRED_SIZE), ImageAnalysisResultsJPanel__uget_jLabel11((this))), ImageAnalysisResultsJPanel__uget_maxRedJTextField((this)), GroupLayout__sget_PREFERRED_SIZE, GroupLayout__sget_DEFAULT_SIZE, GroupLayout__sget_PREFERRED_SIZE)), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), jm_addComponent_1__hO(jm_addComponent_4__hOUUU(jm_addComponent_4__hOUUU(jm_addComponent_1__hO(jm_createParallelGroup_1__hU((l_layout), jgetf_BASELINE(GroupLayout__sget_Alignment)), ImageAnalysisResultsJPanel__uget_jLabel6((this))), ImageAnalysisResultsJPanel__uget_avgGreenJTextField((this)), GroupLayout__sget_PREFERRED_SIZE, GroupLayout__sget_DEFAULT_SIZE, GroupLayout__sget_PREFERRED_SIZE), ImageAnalysisResultsJPanel__uget_maxGreenJTextField((this)), GroupLayout__sget_PREFERRED_SIZE, GroupLayout__sget_DEFAULT_SIZE, GroupLayout__sget_PREFERRED_SIZE), ImageAnalysisResultsJPanel__uget_jLabel12((this)))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), jm_addComponent_4__hOUUU(jm_addComponent_1__hO(jm_addComponent_4__hOUUU(jm_addComponent_1__hO(jm_createParallelGroup_1__hU((l_layout), jgetf_BASELINE(GroupLayout__sget_Alignment)), ImageAnalysisResultsJPanel__uget_jLabel7((this))), ImageAnalysisResultsJPanel__uget_avgBlueJTextField((this)), GroupLayout__sget_PREFERRED_SIZE, GroupLayout__sget_DEFAULT_SIZE, GroupLayout__sget_PREFERRED_SIZE), ImageAnalysisResultsJPanel__uget_jLabel13((this))), ImageAnalysisResultsJPanel__uget_maxBlueJTextField((this)), GroupLayout__sget_PREFERRED_SIZE, GroupLayout__sget_DEFAULT_SIZE, GroupLayout__sget_PREFERRED_SIZE))))
+        jdis = jm_setVerticalGroup_1__hU((l_layout), jm_addGroup_1__hU(jm_createParallelGroup_1__hU((l_layout), jgetf_LEADING(GroupLayout__sget_Alignment)), jm_addGroup_1__hU(jm_addPreferredGap_1__hU(jm_addGroup_1__hU(jm_addPreferredGap_1__hU(jm_addGroup_1__hU(jm_addPreferredGap_1__hU(jm_addGroup_1__hU(jm_addPreferredGap_1__hU(jm_addGroup_1__hU(jm_addPreferredGap_1__hU(jm_addGroup_1__hU(jm_addPreferredGap_1__hU(jm_addGroup_1__hU(jm_createSequentialGroup_0((l_layout)), jm_addComponent_4__hOUUU(jm_addComponent_1__hO__xJLabel(jm_createParallelGroup_1__hU((l_layout), jgetf_BASELINE(GroupLayout__sget_Alignment)), ImageAnalysisResultsJPanel__uget_jLabel4((this))), ImageAnalysisResultsJPanel__uget_jComboBox1((this)), GroupLayout__sget_PREFERRED_SIZE, GroupLayout__sget_DEFAULT_SIZE, GroupLayout__sget_PREFERRED_SIZE)), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), jm_addComponent_4__hOUUU(jm_addComponent_1__hO__xJLabel(jm_addComponent_4__hOUUU(jm_addComponent_1__hO__xJLabel(jm_createParallelGroup_1__hU((l_layout), jgetf_BASELINE(GroupLayout__sget_Alignment)), ImageAnalysisResultsJPanel__uget_jLabel1((this))), ImageAnalysisResultsJPanel__uget_matchingPixelsJTextField((this)), GroupLayout__sget_PREFERRED_SIZE, GroupLayout__sget_DEFAULT_SIZE, GroupLayout__sget_PREFERRED_SIZE), ImageAnalysisResultsJPanel__uget_jLabel8((this))), ImageAnalysisResultsJPanel__uget_minRedJTextField((this)), GroupLayout__sget_PREFERRED_SIZE, GroupLayout__sget_DEFAULT_SIZE, GroupLayout__sget_PREFERRED_SIZE)), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), jm_addComponent_4__hOUUU(jm_addComponent_1__hO__xJLabel(jm_addComponent_4__hOUUU(jm_addComponent_1__hO__xJLabel(jm_createParallelGroup_1__hU((l_layout), jgetf_BASELINE(GroupLayout__sget_Alignment)), ImageAnalysisResultsJPanel__uget_jLabel2((this))), ImageAnalysisResultsJPanel__uget_totalPixelsJTextField((this)), GroupLayout__sget_PREFERRED_SIZE, GroupLayout__sget_DEFAULT_SIZE, GroupLayout__sget_PREFERRED_SIZE), ImageAnalysisResultsJPanel__uget_jLabel9((this))), ImageAnalysisResultsJPanel__uget_minGreenJTextField((this)), GroupLayout__sget_PREFERRED_SIZE, GroupLayout__sget_DEFAULT_SIZE, GroupLayout__sget_PREFERRED_SIZE)), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), jm_addComponent_4__hOUUU(jm_addComponent_1__hO__xJLabel(jm_addComponent_4__hOUUU(jm_addComponent_1__hO__xJLabel(jm_createParallelGroup_1__hU((l_layout), jgetf_BASELINE(GroupLayout__sget_Alignment)), ImageAnalysisResultsJPanel__uget_jLabel3((this))), ImageAnalysisResultsJPanel__uget_percentMatchingJTextField((this)), GroupLayout__sget_PREFERRED_SIZE, GroupLayout__sget_DEFAULT_SIZE, GroupLayout__sget_PREFERRED_SIZE), ImageAnalysisResultsJPanel__uget_jLabel10((this))), ImageAnalysisResultsJPanel__uget_minBlueJTextField((this)), GroupLayout__sget_PREFERRED_SIZE, GroupLayout__sget_DEFAULT_SIZE, GroupLayout__sget_PREFERRED_SIZE)), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), jm_addComponent_4__hOUUU(jm_addComponent_1__hO__xJLabel(jm_addComponent_4__hOUUU(jm_addComponent_1__hO__xJLabel(jm_createParallelGroup_1__hU((l_layout), jgetf_BASELINE(GroupLayout__sget_Alignment)), ImageAnalysisResultsJPanel__uget_jLabel5((this))), ImageAnalysisResultsJPanel__uget_avgRedJTextField((this)), GroupLayout__sget_PREFERRED_SIZE, GroupLayout__sget_DEFAULT_SIZE, GroupLayout__sget_PREFERRED_SIZE), ImageAnalysisResultsJPanel__uget_jLabel11((this))), ImageAnalysisResultsJPanel__uget_maxRedJTextField((this)), GroupLayout__sget_PREFERRED_SIZE, GroupLayout__sget_DEFAULT_SIZE, GroupLayout__sget_PREFERRED_SIZE)), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), jm_addComponent_1__hO__xJLabel(jm_addComponent_4__hOUUU(jm_addComponent_4__hOUUU(jm_addComponent_1__hO__xJLabel(jm_createParallelGroup_1__hU((l_layout), jgetf_BASELINE(GroupLayout__sget_Alignment)), ImageAnalysisResultsJPanel__uget_jLabel6((this))), ImageAnalysisResultsJPanel__uget_avgGreenJTextField((this)), GroupLayout__sget_PREFERRED_SIZE, GroupLayout__sget_DEFAULT_SIZE, GroupLayout__sget_PREFERRED_SIZE), ImageAnalysisResultsJPanel__uget_maxGreenJTextField((this)), GroupLayout__sget_PREFERRED_SIZE, GroupLayout__sget_DEFAULT_SIZE, GroupLayout__sget_PREFERRED_SIZE), ImageAnalysisResultsJPanel__uget_jLabel12((this)))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), jm_addComponent_4__hOUUU(jm_addComponent_1__hO__xJLabel(jm_addComponent_4__hOUUU(jm_addComponent_1__hO__xJLabel(jm_createParallelGroup_1__hU((l_layout), jgetf_BASELINE(GroupLayout__sget_Alignment)), ImageAnalysisResultsJPanel__uget_jLabel7((this))), ImageAnalysisResultsJPanel__uget_avgBlueJTextField((this)), GroupLayout__sget_PREFERRED_SIZE, GroupLayout__sget_DEFAULT_SIZE, GroupLayout__sget_PREFERRED_SIZE), ImageAnalysisResultsJPanel__uget_jLabel13((this))), ImageAnalysisResultsJPanel__uget_maxBlueJTextField((this)), GroupLayout__sget_PREFERRED_SIZE, GroupLayout__sget_DEFAULT_SIZE, GroupLayout__sget_PREFERRED_SIZE))))
         IF (jexc <> 0) THEN
             ImageAnalysisResultsJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -361,82 +361,82 @@ FUNCTION ImageAnalysisResultsJPanel__m_initComponents_0&& (this AS _INTEGER64)
     ImageAnalysisResultsJPanel__m_initComponents_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageAnalysisResultsJPanel__m_updateImageColorRangeResults_1__pO&& (this AS _INTEGER64, p_imageAnalysisResults AS _INTEGER64)
+FUNCTION ImageAnalysisResultsJPanel__m_updateImageColorRangeResults_1__pO__xImageAnalysisResults&& (this AS _INTEGER64, p_imageAnalysisResults AS _INTEGER64)
     DIM l_imageAnalysisResults AS _INTEGER64
     DIM l_imageColorRangeResults AS _INTEGER64
     DIM l_imageColorResults AS _INTEGER64
     l_imageAnalysisResults = p_imageAnalysisResults
         l_imageColorRangeResults = jm_getImageColorRangeResults_0((l_imageAnalysisResults))
         IF (jexc <> 0) THEN
-            ImageAnalysisResultsJPanel__m_updateImageColorRangeResults_1__pO = 0
+            ImageAnalysisResultsJPanel__m_updateImageColorRangeResults_1__pO__xImageAnalysisResults = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setText_1__hS(ImageAnalysisResultsJPanel__uget_matchingPixelsJTextField((this)), jm_toString_0(Long__new_1(jm_getMatchingPixelsChecked_0((l_imageColorRangeResults)))))
         IF (jexc <> 0) THEN
-            ImageAnalysisResultsJPanel__m_updateImageColorRangeResults_1__pO = 0
+            ImageAnalysisResultsJPanel__m_updateImageColorRangeResults_1__pO__xImageAnalysisResults = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setText_1__hS(ImageAnalysisResultsJPanel__uget_totalPixelsJTextField((this)), jm_toString_0(Long__new_1(jm_getTotalPixelsChecked_0((l_imageColorRangeResults)))))
         IF (jexc <> 0) THEN
-            ImageAnalysisResultsJPanel__m_updateImageColorRangeResults_1__pO = 0
+            ImageAnalysisResultsJPanel__m_updateImageColorRangeResults_1__pO__xImageAnalysisResults = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setText_1__hS(ImageAnalysisResultsJPanel__uget_percentMatchingJTextField((this)), jm_toString_0(Float__new_1(jm_getPercent_0((l_imageColorRangeResults)))))
         IF (jexc <> 0) THEN
-            ImageAnalysisResultsJPanel__m_updateImageColorRangeResults_1__pO = 0
+            ImageAnalysisResultsJPanel__m_updateImageColorRangeResults_1__pO__xImageAnalysisResults = 0
             EXIT FUNCTION
         END IF
         l_imageColorResults = jm_getImageColorResults_0((l_imageAnalysisResults))
         IF (jexc <> 0) THEN
-            ImageAnalysisResultsJPanel__m_updateImageColorRangeResults_1__pO = 0
+            ImageAnalysisResultsJPanel__m_updateImageColorRangeResults_1__pO__xImageAnalysisResults = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setText_1__hS(ImageAnalysisResultsJPanel__uget_avgRedJTextField((this)), jm_toString_0(Float__new_1(jm_getAvgRed_0(jm_getColorAverage_0((l_imageColorResults))))))
         IF (jexc <> 0) THEN
-            ImageAnalysisResultsJPanel__m_updateImageColorRangeResults_1__pO = 0
+            ImageAnalysisResultsJPanel__m_updateImageColorRangeResults_1__pO__xImageAnalysisResults = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setText_1__hS(ImageAnalysisResultsJPanel__uget_avgGreenJTextField((this)), jm_toString_0(Float__new_1(jm_getAvgGreen_0(jm_getColorAverage_0((l_imageColorResults))))))
         IF (jexc <> 0) THEN
-            ImageAnalysisResultsJPanel__m_updateImageColorRangeResults_1__pO = 0
+            ImageAnalysisResultsJPanel__m_updateImageColorRangeResults_1__pO__xImageAnalysisResults = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setText_1__hS(ImageAnalysisResultsJPanel__uget_avgBlueJTextField((this)), jm_toString_0(Float__new_1(jm_getAvgBlue_0(jm_getColorAverage_0((l_imageColorResults))))))
         IF (jexc <> 0) THEN
-            ImageAnalysisResultsJPanel__m_updateImageColorRangeResults_1__pO = 0
+            ImageAnalysisResultsJPanel__m_updateImageColorRangeResults_1__pO__xImageAnalysisResults = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setText_1__hS(ImageAnalysisResultsJPanel__uget_minRedJTextField((this)), jm_toString_0(Long__new_1(jm_getMinRed_0(jm_getColorRange_0((l_imageColorResults))))))
         IF (jexc <> 0) THEN
-            ImageAnalysisResultsJPanel__m_updateImageColorRangeResults_1__pO = 0
+            ImageAnalysisResultsJPanel__m_updateImageColorRangeResults_1__pO__xImageAnalysisResults = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setText_1__hS(ImageAnalysisResultsJPanel__uget_minGreenJTextField((this)), jm_toString_0(Long__new_1(jm_getMinGreen_0(jm_getColorRange_0((l_imageColorResults))))))
         IF (jexc <> 0) THEN
-            ImageAnalysisResultsJPanel__m_updateImageColorRangeResults_1__pO = 0
+            ImageAnalysisResultsJPanel__m_updateImageColorRangeResults_1__pO__xImageAnalysisResults = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setText_1__hS(ImageAnalysisResultsJPanel__uget_minBlueJTextField((this)), jm_toString_0(Long__new_1(jm_getMinBlue_0(jm_getColorRange_0((l_imageColorResults))))))
         IF (jexc <> 0) THEN
-            ImageAnalysisResultsJPanel__m_updateImageColorRangeResults_1__pO = 0
+            ImageAnalysisResultsJPanel__m_updateImageColorRangeResults_1__pO__xImageAnalysisResults = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setText_1__hS(ImageAnalysisResultsJPanel__uget_maxRedJTextField((this)), jm_toString_0(Long__new_1(jm_getMaxRed_0(jm_getColorRange_0((l_imageColorResults))))))
         IF (jexc <> 0) THEN
-            ImageAnalysisResultsJPanel__m_updateImageColorRangeResults_1__pO = 0
+            ImageAnalysisResultsJPanel__m_updateImageColorRangeResults_1__pO__xImageAnalysisResults = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setText_1__hS(ImageAnalysisResultsJPanel__uget_maxGreenJTextField((this)), jm_toString_0(Long__new_1(jm_getMaxGreen_0(jm_getColorRange_0((l_imageColorResults))))))
         IF (jexc <> 0) THEN
-            ImageAnalysisResultsJPanel__m_updateImageColorRangeResults_1__pO = 0
+            ImageAnalysisResultsJPanel__m_updateImageColorRangeResults_1__pO__xImageAnalysisResults = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setText_1__hS(ImageAnalysisResultsJPanel__uget_maxBlueJTextField((this)), jm_toString_0(Long__new_1(jm_getMaxBlue_0(jm_getColorRange_0((l_imageColorResults))))))
         IF (jexc <> 0) THEN
-            ImageAnalysisResultsJPanel__m_updateImageColorRangeResults_1__pO = 0
+            ImageAnalysisResultsJPanel__m_updateImageColorRangeResults_1__pO__xImageAnalysisResults = 0
             EXIT FUNCTION
         END IF
-    ImageAnalysisResultsJPanel__m_updateImageColorRangeResults_1__pO = 0
+    ImageAnalysisResultsJPanel__m_updateImageColorRangeResults_1__pO__xImageAnalysisResults = 0
     EXIT FUNCTION
 END FUNCTION
 

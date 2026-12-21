@@ -57,18 +57,18 @@ FUNCTION SingleKeyPressGameKeyFromMotionGestureEventListener__new_0&&
     SingleKeyPressGameKeyFromMotionGestureEventListener__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SingleKeyPressGameKeyFromMotionGestureEventListener__m_onEvent_1__pO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
+FUNCTION SingleKeyPressGameKeyFromMotionGestureEventListener__m_onEvent_1__pO__xAllBinaryEventObject&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     l_eventObject = p_eventObject
         jdis = ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0), (this))
         IF (jexc <> 0) THEN
-            SingleKeyPressGameKeyFromMotionGestureEventListener__m_onEvent_1__pO = 0
+            SingleKeyPressGameKeyFromMotionGestureEventListener__m_onEvent_1__pO__xAllBinaryEventObject = 0
             EXIT FUNCTION
         END IF
-    SingleKeyPressGameKeyFromMotionGestureEventListener__m_onEvent_1__pO = 0
+    SingleKeyPressGameKeyFromMotionGestureEventListener__m_onEvent_1__pO__xAllBinaryEventObject = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SingleKeyPressGameKeyFromMotionGestureEventListener__m_onCompleteMotionGestureInputEvent_1__pO&& (this AS _INTEGER64, p_completeMotionGestureInputEvent AS _INTEGER64)
+FUNCTION SingleKeyPressGameKeyFromMotionGestureEventListener__m_onCompleteMotionGestureInputEvent_1__pO__xCompleteMotionGestureInputEvent&& (this AS _INTEGER64, p_completeMotionGestureInputEvent AS _INTEGER64)
     DIM l_completeMotionGestureInputEvent AS _INTEGER64
     DIM l_gameKeyCompleteMotionGestureInputEvent AS _INTEGER64
     DIM l_gameKeyEvent AS _INTEGER64
@@ -81,7 +81,7 @@ FUNCTION SingleKeyPressGameKeyFromMotionGestureEventListener__m_onCompleteMotion
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_fireEvent_1__hO(PressGameKeyEventHandler__s_getInstance_0, (l_gameKeyEvent))
+            jdis = jm_fireEvent_1__hO__xGameKeyEvent(PressGameKeyEventHandler__s_getInstance_0, (l_gameKeyEvent))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -92,20 +92,20 @@ FUNCTION SingleKeyPressGameKeyFromMotionGestureEventListener__m_onCompleteMotion
             jexc = 0
             l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
-                SingleKeyPressGameKeyFromMotionGestureEventListener__m_onCompleteMotionGestureInputEvent_1__pO = 0
+                SingleKeyPressGameKeyFromMotionGestureEventListener__m_onCompleteMotionGestureInputEvent_1__pO__xCompleteMotionGestureInputEvent = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_put_4__hSOSU(SingleKeyPressGameKeyFromMotionGestureEventListener__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jr_str("onCompleteMotionGestureInputEvent"), (l_e))
             IF (jexc <> 0) THEN
-                SingleKeyPressGameKeyFromMotionGestureEventListener__m_onCompleteMotionGestureInputEvent_1__pO = 0
+                SingleKeyPressGameKeyFromMotionGestureEventListener__m_onCompleteMotionGestureInputEvent_1__pO__xCompleteMotionGestureInputEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            SingleKeyPressGameKeyFromMotionGestureEventListener__m_onCompleteMotionGestureInputEvent_1__pO = 0
+            SingleKeyPressGameKeyFromMotionGestureEventListener__m_onCompleteMotionGestureInputEvent_1__pO__xCompleteMotionGestureInputEvent = 0
             EXIT FUNCTION
         END IF
-    SingleKeyPressGameKeyFromMotionGestureEventListener__m_onCompleteMotionGestureInputEvent_1__pO = 0
+    SingleKeyPressGameKeyFromMotionGestureEventListener__m_onCompleteMotionGestureInputEvent_1__pO__xCompleteMotionGestureInputEvent = 0
     EXIT FUNCTION
 END FUNCTION
 

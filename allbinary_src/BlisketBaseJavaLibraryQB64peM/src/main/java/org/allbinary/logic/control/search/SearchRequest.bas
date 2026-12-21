@@ -70,18 +70,18 @@ FUNCTION SearchRequest__new_6&& (p_storeFront AS _INTEGER64, p_searchParams AS _
     SearchRequest__new_6 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SearchRequest__m_setStoreFront_1__pO&& (this AS _INTEGER64, p_storeFront AS _INTEGER64)
+FUNCTION SearchRequest__m_setStoreFront_1__pO__xStoreFrontInterface&& (this AS _INTEGER64, p_storeFront AS _INTEGER64)
     DIM l_storeFront AS _INTEGER64
     l_storeFront = p_storeFront
         jdis = SearchRequest__uset_storeFront((this), (l_storeFront))
-    SearchRequest__m_setStoreFront_1__pO = 0
+    SearchRequest__m_setStoreFront_1__pO__xStoreFrontInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SearchRequest__m_setParams_1__pO&& (this AS _INTEGER64, p_searchParams AS _INTEGER64)
+FUNCTION SearchRequest__m_setParams_1__pO__xSearchParams&& (this AS _INTEGER64, p_searchParams AS _INTEGER64)
     DIM l_searchParams AS _INTEGER64
     l_searchParams = p_searchParams
         jdis = SearchRequest__uset_searchParams((this), (l_searchParams))
-    SearchRequest__m_setParams_1__pO = 0
+    SearchRequest__m_setParams_1__pO__xSearchParams = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SearchRequest__m_setXslFile_1__pS&& (this AS _INTEGER64, p_value AS _INTEGER64)
@@ -135,12 +135,12 @@ FUNCTION SearchRequest__m_getContentType_0&& (this AS _INTEGER64)
     SearchRequest__m_getContentType_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SearchRequest__m_getFileBaseNameNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION SearchRequest__m_getFileBaseNameNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-        SearchRequest__m_getFileBaseNameNode_1__pO = ModDomHelper__s_createNameValueNodes_3__hOSO((l_document), SearchData__sget_FILENAME, jm_getFileBaseName_0((this)))
+        SearchRequest__m_getFileBaseNameNode_1__pO__xDocument = ModDomHelper__s_createNameValueNodes_3__hOSO((l_document), SearchData__sget_FILENAME, jm_getFileBaseName_0((this)))
         EXIT FUNCTION
-    SearchRequest__m_getFileBaseNameNode_1__pO = 0
+    SearchRequest__m_getFileBaseNameNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 

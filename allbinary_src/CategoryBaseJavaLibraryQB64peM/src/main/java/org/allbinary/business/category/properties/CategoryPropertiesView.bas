@@ -56,25 +56,25 @@ FUNCTION CategoryPropertiesView__new_1&& (p_categoryPropertiesInterface AS _INTE
     CategoryPropertiesView__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CategoryPropertiesView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION CategoryPropertiesView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_categoryNode AS _INTEGER64
     DIM l_newCategoryNode AS _INTEGER64
     l_document = p_document
         l_categoryNode = jm_createElement_1__hS((l_document), jgetf_NAME(CategoryData__s_getInstance_0))
         IF (jexc <> 0) THEN
-            CategoryPropertiesView__m_toXmlNode_1__pO = 0
+            CategoryPropertiesView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_newCategoryNode = l_categoryNode
         jdis = jm_setAttribute_2__hSS((l_newCategoryNode), jgetf_LABEL(CategoryData__s_getInstance_0), jm_getValue_0(CategoryPropertiesView__uget_categoryPropertiesInterface((this))))
         IF (jexc <> 0) THEN
-            CategoryPropertiesView__m_toXmlNode_1__pO = 0
+            CategoryPropertiesView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        CategoryPropertiesView__m_toXmlNode_1__pO = l_categoryNode
+        CategoryPropertiesView__m_toXmlNode_1__pO__xDocument = l_categoryNode
         EXIT FUNCTION
-    CategoryPropertiesView__m_toXmlNode_1__pO = 0
+    CategoryPropertiesView__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 

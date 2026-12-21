@@ -69,11 +69,11 @@ FUNCTION ImageAnalysisResults__m_getImageColorRangeResults_0&& (this AS _INTEGER
     ImageAnalysisResults__m_getImageColorRangeResults_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageAnalysisResults__m_setImageColorRangeResults_1__pO&& (this AS _INTEGER64, p_imageColorRangeResults AS _INTEGER64)
+FUNCTION ImageAnalysisResults__m_setImageColorRangeResults_1__pO__xImageColorRangeResults&& (this AS _INTEGER64, p_imageColorRangeResults AS _INTEGER64)
     DIM l_imageColorRangeResults AS _INTEGER64
     l_imageColorRangeResults = p_imageColorRangeResults
         jdis = ImageAnalysisResults__uset_imageColorRangeResults((this), (l_imageColorRangeResults))
-    ImageAnalysisResults__m_setImageColorRangeResults_1__pO = 0
+    ImageAnalysisResults__m_setImageColorRangeResults_1__pO__xImageColorRangeResults = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageAnalysisResults__m_getAverageAmbientLevel_0&& (this AS _INTEGER64)
@@ -95,11 +95,11 @@ FUNCTION ImageAnalysisResults__m_getImageColorResults_0&& (this AS _INTEGER64)
     ImageAnalysisResults__m_getImageColorResults_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageAnalysisResults__m_setImageColorResults_1__pO&& (this AS _INTEGER64, p_imageColorResults AS _INTEGER64)
+FUNCTION ImageAnalysisResults__m_setImageColorResults_1__pO__xImageColorResults&& (this AS _INTEGER64, p_imageColorResults AS _INTEGER64)
     DIM l_imageColorResults AS _INTEGER64
     l_imageColorResults = p_imageColorResults
         jdis = ImageAnalysisResults__uset_imageColorResults((this), (l_imageColorResults))
-    ImageAnalysisResults__m_setImageColorResults_1__pO = 0
+    ImageAnalysisResults__m_setImageColorResults_1__pO__xImageColorResults = 0
     EXIT FUNCTION
 END FUNCTION
 

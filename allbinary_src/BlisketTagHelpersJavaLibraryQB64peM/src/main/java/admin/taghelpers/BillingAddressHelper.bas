@@ -242,7 +242,7 @@ FUNCTION BillingAddressHelper__m_backup_0&& (this AS _INTEGER64)
     DIM l_error AS _INTEGER64
         DO
             l_success = jr_str("Backup Successful")
-            l_result = jm_backupTable_1__hO(AbSqlTableUtil__s_getInstance_0, BillingAddressesEntity__new_1(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)))
+            l_result = jm_backupTable_1__hO__xBillingAddressesEntity(AbSqlTableUtil__s_getInstance_0, BillingAddressesEntity__new_1(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -374,7 +374,7 @@ FUNCTION BillingAddressHelper__m_setToShippingAddress_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             IF (l_streetAddress <> 0) THEN
-                jdis = jm_add_1__hO(jm_getInstance_1__hS((l_shippingAddressesEntityFactory), jm_getUserName_0(BillingAddressHelper__uget_weblisketSession((this)))), (l_streetAddress))
+                jdis = jm_add_1__hO__xStreetAddress(jm_getInstance_1__hS((l_shippingAddressesEntityFactory), jm_getUserName_0(BillingAddressHelper__uget_weblisketSession((this)))), (l_streetAddress))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -413,7 +413,7 @@ FUNCTION BillingAddressHelper__m_delete_0&& (this AS _INTEGER64)
     DIM l_error AS _INTEGER64
         DO
             l_success = jr_str("Successfully Removed Billing Address")
-            jdis = jm_remove_1__hO(jm_getInstance_1__hS(BillingAddressesEntityFactory__s_getInstance_0, jm_getUserName_0(BillingAddressHelper__uget_weblisketSession((this)))), Integer__new_1(jm_getId_0(BillingAddressHelper__uget_streetAddress((this)))))
+            jdis = jm_remove_1__hO__xInteger(jm_getInstance_1__hS(BillingAddressesEntityFactory__s_getInstance_0, jm_getUserName_0(BillingAddressHelper__uget_weblisketSession((this)))), Integer__new_1(jm_getId_0(BillingAddressHelper__uget_streetAddress((this)))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

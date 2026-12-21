@@ -120,7 +120,7 @@ FUNCTION BasicVelocityProperties__m_getVelocityZBasicDecimalP_0&& (this AS _INTE
     BasicVelocityProperties__m_getVelocityZBasicDecimalP_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicVelocityProperties__m_setVelocityWithBigDecimalAndDirection_3__pOOO&& (this AS _INTEGER64, p_magnitudeBasicDecimal AS _INTEGER64, p_direction AS _INTEGER64, p_otherDirection AS _INTEGER64)
+FUNCTION BasicVelocityProperties__m_setVelocityWithBigDecimalAndDirection_3__pOOO__xBasicDecimal_Direction_Direction&& (this AS _INTEGER64, p_magnitudeBasicDecimal AS _INTEGER64, p_direction AS _INTEGER64, p_otherDirection AS _INTEGER64)
     DIM l_magnitudeBasicDecimal AS _INTEGER64
     DIM l_direction AS _INTEGER64
     DIM l_otherDirection AS _INTEGER64
@@ -129,25 +129,25 @@ FUNCTION BasicVelocityProperties__m_setVelocityWithBigDecimalAndDirection_3__pOO
     l_magnitudeBasicDecimal = p_magnitudeBasicDecimal
     l_direction = p_direction
     l_otherDirection = p_otherDirection
-        l_angle = jm_getAngle_1__hO(BasicVelocityProperties__uget_directionUtil((this)), (l_direction))
+        l_angle = jm_getAngle_1__hO__xDirection(BasicVelocityProperties__uget_directionUtil((this)), (l_direction))
         IF (jexc <> 0) THEN
-            BasicVelocityProperties__m_setVelocityWithBigDecimalAndDirection_3__pOOO = 0
+            BasicVelocityProperties__m_setVelocityWithBigDecimalAndDirection_3__pOOO__xBasicDecimal_Direction_Direction = 0
             EXIT FUNCTION
         END IF
-        l_otherAngle = jm_getAngle_1__hO(BasicVelocityProperties__uget_directionUtil((this)), (l_otherDirection))
+        l_otherAngle = jm_getAngle_1__hO__xDirection(BasicVelocityProperties__uget_directionUtil((this)), (l_otherDirection))
         IF (jexc <> 0) THEN
-            BasicVelocityProperties__m_setVelocityWithBigDecimalAndDirection_3__pOOO = 0
+            BasicVelocityProperties__m_setVelocityWithBigDecimalAndDirection_3__pOOO__xBasicDecimal_Direction_Direction = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setVelocityWithBigDecimal_3__hOOO((this), (l_magnitudeBasicDecimal), (l_angle), (l_otherAngle))
+        jdis = jm_setVelocityWithBigDecimal_3__hOOO__xBasicDecimal_Angle_Angle((this), (l_magnitudeBasicDecimal), (l_angle), (l_otherAngle))
         IF (jexc <> 0) THEN
-            BasicVelocityProperties__m_setVelocityWithBigDecimalAndDirection_3__pOOO = 0
+            BasicVelocityProperties__m_setVelocityWithBigDecimalAndDirection_3__pOOO__xBasicDecimal_Direction_Direction = 0
             EXIT FUNCTION
         END IF
-    BasicVelocityProperties__m_setVelocityWithBigDecimalAndDirection_3__pOOO = 0
+    BasicVelocityProperties__m_setVelocityWithBigDecimalAndDirection_3__pOOO__xBasicDecimal_Direction_Direction = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicVelocityProperties__m_setVelocityWithDirection_3__pLOO&& (this AS _INTEGER64, p_magnitude AS _INTEGER64, p_direction AS _INTEGER64, p_otherDirection AS _INTEGER64)
+FUNCTION BasicVelocityProperties__m_setVelocityWithDirection_3__pLOO__xlong_Direction_Direction&& (this AS _INTEGER64, p_magnitude AS _INTEGER64, p_direction AS _INTEGER64, p_otherDirection AS _INTEGER64)
     DIM l_magnitude AS _INTEGER64
     DIM l_direction AS _INTEGER64
     DIM l_otherDirection AS _INTEGER64
@@ -156,25 +156,25 @@ FUNCTION BasicVelocityProperties__m_setVelocityWithDirection_3__pLOO&& (this AS 
     l_magnitude = p_magnitude
     l_direction = p_direction
     l_otherDirection = p_otherDirection
-        l_angle = jm_getAngle_1__hO(BasicVelocityProperties__uget_directionUtil((this)), (l_direction))
+        l_angle = jm_getAngle_1__hO__xDirection(BasicVelocityProperties__uget_directionUtil((this)), (l_direction))
         IF (jexc <> 0) THEN
-            BasicVelocityProperties__m_setVelocityWithDirection_3__pLOO = 0
+            BasicVelocityProperties__m_setVelocityWithDirection_3__pLOO__xlong_Direction_Direction = 0
             EXIT FUNCTION
         END IF
-        l_otherAngle = jm_getAngle_1__hO(BasicVelocityProperties__uget_directionUtil((this)), (l_otherDirection))
+        l_otherAngle = jm_getAngle_1__hO__xDirection(BasicVelocityProperties__uget_directionUtil((this)), (l_otherDirection))
         IF (jexc <> 0) THEN
-            BasicVelocityProperties__m_setVelocityWithDirection_3__pLOO = 0
+            BasicVelocityProperties__m_setVelocityWithDirection_3__pLOO__xlong_Direction_Direction = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setVelocity_3__hLOO((this), (l_magnitude), (l_angle), (l_otherAngle))
+        jdis = jm_setVelocity_3__hLOO__xlong_Angle_Angle((this), (l_magnitude), (l_angle), (l_otherAngle))
         IF (jexc <> 0) THEN
-            BasicVelocityProperties__m_setVelocityWithDirection_3__pLOO = 0
+            BasicVelocityProperties__m_setVelocityWithDirection_3__pLOO__xlong_Direction_Direction = 0
             EXIT FUNCTION
         END IF
-    BasicVelocityProperties__m_setVelocityWithDirection_3__pLOO = 0
+    BasicVelocityProperties__m_setVelocityWithDirection_3__pLOO__xlong_Direction_Direction = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicVelocityProperties__m_addVelocityWithBigDecimalAndDirection_3__pOOO&& (this AS _INTEGER64, p_magnitudeBasicDecimal AS _INTEGER64, p_direction AS _INTEGER64, p_otherDirection AS _INTEGER64)
+FUNCTION BasicVelocityProperties__m_addVelocityWithBigDecimalAndDirection_3__pOOO__xBasicDecimal_Direction_Direction&& (this AS _INTEGER64, p_magnitudeBasicDecimal AS _INTEGER64, p_direction AS _INTEGER64, p_otherDirection AS _INTEGER64)
     DIM l_magnitudeBasicDecimal AS _INTEGER64
     DIM l_direction AS _INTEGER64
     DIM l_otherDirection AS _INTEGER64
@@ -183,25 +183,25 @@ FUNCTION BasicVelocityProperties__m_addVelocityWithBigDecimalAndDirection_3__pOO
     l_magnitudeBasicDecimal = p_magnitudeBasicDecimal
     l_direction = p_direction
     l_otherDirection = p_otherDirection
-        l_angle = jm_getAngle_1__hO(BasicVelocityProperties__uget_directionUtil((this)), (l_direction))
+        l_angle = jm_getAngle_1__hO__xDirection(BasicVelocityProperties__uget_directionUtil((this)), (l_direction))
         IF (jexc <> 0) THEN
-            BasicVelocityProperties__m_addVelocityWithBigDecimalAndDirection_3__pOOO = 0
+            BasicVelocityProperties__m_addVelocityWithBigDecimalAndDirection_3__pOOO__xBasicDecimal_Direction_Direction = 0
             EXIT FUNCTION
         END IF
-        l_otherAngle = jm_getAngle_1__hO(BasicVelocityProperties__uget_directionUtil((this)), (l_otherDirection))
+        l_otherAngle = jm_getAngle_1__hO__xDirection(BasicVelocityProperties__uget_directionUtil((this)), (l_otherDirection))
         IF (jexc <> 0) THEN
-            BasicVelocityProperties__m_addVelocityWithBigDecimalAndDirection_3__pOOO = 0
+            BasicVelocityProperties__m_addVelocityWithBigDecimalAndDirection_3__pOOO__xBasicDecimal_Direction_Direction = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addVelocityWithBigDecimal_3__hOOO((this), (l_magnitudeBasicDecimal), (l_angle), (l_otherAngle))
+        jdis = jm_addVelocityWithBigDecimal_3__hOOO__xBasicDecimal_Angle_Angle((this), (l_magnitudeBasicDecimal), (l_angle), (l_otherAngle))
         IF (jexc <> 0) THEN
-            BasicVelocityProperties__m_addVelocityWithBigDecimalAndDirection_3__pOOO = 0
+            BasicVelocityProperties__m_addVelocityWithBigDecimalAndDirection_3__pOOO__xBasicDecimal_Direction_Direction = 0
             EXIT FUNCTION
         END IF
-    BasicVelocityProperties__m_addVelocityWithBigDecimalAndDirection_3__pOOO = 0
+    BasicVelocityProperties__m_addVelocityWithBigDecimalAndDirection_3__pOOO__xBasicDecimal_Direction_Direction = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicVelocityProperties__m_addVelocityWithDirection_3__pLOO&& (this AS _INTEGER64, p_magnitude AS _INTEGER64, p_direction AS _INTEGER64, p_otherDirection AS _INTEGER64)
+FUNCTION BasicVelocityProperties__m_addVelocityWithDirection_3__pLOO__xlong_Direction_Direction&& (this AS _INTEGER64, p_magnitude AS _INTEGER64, p_direction AS _INTEGER64, p_otherDirection AS _INTEGER64)
     DIM l_magnitude AS _INTEGER64
     DIM l_direction AS _INTEGER64
     DIM l_otherDirection AS _INTEGER64
@@ -210,25 +210,25 @@ FUNCTION BasicVelocityProperties__m_addVelocityWithDirection_3__pLOO&& (this AS 
     l_magnitude = p_magnitude
     l_direction = p_direction
     l_otherDirection = p_otherDirection
-        l_angle = jm_getAngle_1__hO(BasicVelocityProperties__uget_directionUtil((this)), (l_direction))
+        l_angle = jm_getAngle_1__hO__xDirection(BasicVelocityProperties__uget_directionUtil((this)), (l_direction))
         IF (jexc <> 0) THEN
-            BasicVelocityProperties__m_addVelocityWithDirection_3__pLOO = 0
+            BasicVelocityProperties__m_addVelocityWithDirection_3__pLOO__xlong_Direction_Direction = 0
             EXIT FUNCTION
         END IF
-        l_otherAngle = jm_getAngle_1__hO(BasicVelocityProperties__uget_directionUtil((this)), (l_otherDirection))
+        l_otherAngle = jm_getAngle_1__hO__xDirection(BasicVelocityProperties__uget_directionUtil((this)), (l_otherDirection))
         IF (jexc <> 0) THEN
-            BasicVelocityProperties__m_addVelocityWithDirection_3__pLOO = 0
+            BasicVelocityProperties__m_addVelocityWithDirection_3__pLOO__xlong_Direction_Direction = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addVelocity_3__hLOO((this), (l_magnitude), (l_angle), (l_otherAngle))
+        jdis = jm_addVelocity_3__hLOO__xlong_Angle_Angle((this), (l_magnitude), (l_angle), (l_otherAngle))
         IF (jexc <> 0) THEN
-            BasicVelocityProperties__m_addVelocityWithDirection_3__pLOO = 0
+            BasicVelocityProperties__m_addVelocityWithDirection_3__pLOO__xlong_Direction_Direction = 0
             EXIT FUNCTION
         END IF
-    BasicVelocityProperties__m_addVelocityWithDirection_3__pLOO = 0
+    BasicVelocityProperties__m_addVelocityWithDirection_3__pLOO__xlong_Direction_Direction = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicVelocityProperties__m_setVelocityWithBigDecimal_3__pOOO&& (this AS _INTEGER64, p_magnitudeBasicDecimal AS _INTEGER64, p_angle AS _INTEGER64, p_otherAngle AS _INTEGER64)
+FUNCTION BasicVelocityProperties__m_setVelocityWithBigDecimal_3__pOOO__xBasicDecimal_Angle_Angle&& (this AS _INTEGER64, p_magnitudeBasicDecimal AS _INTEGER64, p_angle AS _INTEGER64, p_otherAngle AS _INTEGER64)
     DIM l_magnitudeBasicDecimal AS _INTEGER64
     DIM l_angle AS _INTEGER64
     DIM l_otherAngle AS _INTEGER64
@@ -238,18 +238,18 @@ FUNCTION BasicVelocityProperties__m_setVelocityWithBigDecimal_3__pOOO&& (this AS
     l_otherAngle = p_otherAngle
         l_magnitude = jm_getUnscaled_0((l_magnitudeBasicDecimal))
         IF (jexc <> 0) THEN
-            BasicVelocityProperties__m_setVelocityWithBigDecimal_3__pOOO = 0
+            BasicVelocityProperties__m_setVelocityWithBigDecimal_3__pOOO__xBasicDecimal_Angle_Angle = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setVelocity_3__hLOO((this), (l_magnitude), (l_angle), (l_otherAngle))
+        jdis = jm_setVelocity_3__hLOO__xlong_Angle_Angle((this), (l_magnitude), (l_angle), (l_otherAngle))
         IF (jexc <> 0) THEN
-            BasicVelocityProperties__m_setVelocityWithBigDecimal_3__pOOO = 0
+            BasicVelocityProperties__m_setVelocityWithBigDecimal_3__pOOO__xBasicDecimal_Angle_Angle = 0
             EXIT FUNCTION
         END IF
-    BasicVelocityProperties__m_setVelocityWithBigDecimal_3__pOOO = 0
+    BasicVelocityProperties__m_setVelocityWithBigDecimal_3__pOOO__xBasicDecimal_Angle_Angle = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicVelocityProperties__m_addVelocityWithBigDecimal_3__pOOO&& (this AS _INTEGER64, p_magnitudeBasicDecimal AS _INTEGER64, p_angle AS _INTEGER64, p_otherAngle AS _INTEGER64)
+FUNCTION BasicVelocityProperties__m_addVelocityWithBigDecimal_3__pOOO__xBasicDecimal_Angle_Angle&& (this AS _INTEGER64, p_magnitudeBasicDecimal AS _INTEGER64, p_angle AS _INTEGER64, p_otherAngle AS _INTEGER64)
     DIM l_magnitudeBasicDecimal AS _INTEGER64
     DIM l_angle AS _INTEGER64
     DIM l_otherAngle AS _INTEGER64
@@ -259,18 +259,18 @@ FUNCTION BasicVelocityProperties__m_addVelocityWithBigDecimal_3__pOOO&& (this AS
     l_otherAngle = p_otherAngle
         l_magnitude = jm_getUnscaled_0((l_magnitudeBasicDecimal))
         IF (jexc <> 0) THEN
-            BasicVelocityProperties__m_addVelocityWithBigDecimal_3__pOOO = 0
+            BasicVelocityProperties__m_addVelocityWithBigDecimal_3__pOOO__xBasicDecimal_Angle_Angle = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addVelocity_3__hLOO((this), (l_magnitude), (l_angle), (l_otherAngle))
+        jdis = jm_addVelocity_3__hLOO__xlong_Angle_Angle((this), (l_magnitude), (l_angle), (l_otherAngle))
         IF (jexc <> 0) THEN
-            BasicVelocityProperties__m_addVelocityWithBigDecimal_3__pOOO = 0
+            BasicVelocityProperties__m_addVelocityWithBigDecimal_3__pOOO__xBasicDecimal_Angle_Angle = 0
             EXIT FUNCTION
         END IF
-    BasicVelocityProperties__m_addVelocityWithBigDecimal_3__pOOO = 0
+    BasicVelocityProperties__m_addVelocityWithBigDecimal_3__pOOO__xBasicDecimal_Angle_Angle = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicVelocityProperties__m_setVelocity_3__pLOO&& (this AS _INTEGER64, p_magnitude AS _INTEGER64, p_angle AS _INTEGER64, p_otherAngle AS _INTEGER64)
+FUNCTION BasicVelocityProperties__m_setVelocity_3__pLOO__xlong_Angle_Angle&& (this AS _INTEGER64, p_magnitude AS _INTEGER64, p_angle AS _INTEGER64, p_otherAngle AS _INTEGER64)
     DIM l_magnitude AS _INTEGER64
     DIM l_angle AS _INTEGER64
     DIM l_otherAngle AS _INTEGER64
@@ -279,13 +279,13 @@ FUNCTION BasicVelocityProperties__m_setVelocity_3__pLOO&& (this AS _INTEGER64, p
     l_otherAngle = p_otherAngle
         jdis = jm_setVelocityi_3__hLII((this), (l_magnitude), jm_getValue_0((l_angle)), jm_getValue_0((l_otherAngle)))
         IF (jexc <> 0) THEN
-            BasicVelocityProperties__m_setVelocity_3__pLOO = 0
+            BasicVelocityProperties__m_setVelocity_3__pLOO__xlong_Angle_Angle = 0
             EXIT FUNCTION
         END IF
-    BasicVelocityProperties__m_setVelocity_3__pLOO = 0
+    BasicVelocityProperties__m_setVelocity_3__pLOO__xlong_Angle_Angle = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicVelocityProperties__m_addVelocity_3__pLOO&& (this AS _INTEGER64, p_magnitude AS _INTEGER64, p_angle AS _INTEGER64, p_otherAngle AS _INTEGER64)
+FUNCTION BasicVelocityProperties__m_addVelocity_3__pLOO__xlong_Angle_Angle&& (this AS _INTEGER64, p_magnitude AS _INTEGER64, p_angle AS _INTEGER64, p_otherAngle AS _INTEGER64)
     DIM l_magnitude AS _INTEGER64
     DIM l_angle AS _INTEGER64
     DIM l_otherAngle AS _INTEGER64
@@ -294,10 +294,10 @@ FUNCTION BasicVelocityProperties__m_addVelocity_3__pLOO&& (this AS _INTEGER64, p
     l_otherAngle = p_otherAngle
         jdis = jm_addVelocityi_3__hLII((this), (l_magnitude), jm_getValue_0((l_angle)), jm_getValue_0((l_otherAngle)))
         IF (jexc <> 0) THEN
-            BasicVelocityProperties__m_addVelocity_3__pLOO = 0
+            BasicVelocityProperties__m_addVelocity_3__pLOO__xlong_Angle_Angle = 0
             EXIT FUNCTION
         END IF
-    BasicVelocityProperties__m_addVelocity_3__pLOO = 0
+    BasicVelocityProperties__m_addVelocity_3__pLOO__xlong_Angle_Angle = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicVelocityProperties__m_setVelocityi_3__pLII&& (this AS _INTEGER64, p_magnitude AS _INTEGER64, p_angle AS _INTEGER64, p_otherAngle AS _INTEGER64)

@@ -56,7 +56,7 @@ FUNCTION CategoriesView__new_1&& (p_categoryInterface AS _INTEGER64)
     CategoriesView__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CategoriesView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION CategoriesView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_node AS _INTEGER64
     DIM l_childArray AS _INTEGER64
@@ -66,14 +66,14 @@ FUNCTION CategoriesView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS 
     DIM l_childCategoryInterface AS _INTEGER64
     DIM l_childCategoryNode AS _INTEGER64
     l_document = p_document
-        l_node = jm_toXmlNode_1__hO(CategoryView__new_1(CategoriesView__uget_categoryInterface((this))), (l_document))
+        l_node = jm_toXmlNode_1__hO__xDocument(CategoryView__new_1(CategoriesView__uget_categoryInterface((this))), (l_document))
         IF (jexc <> 0) THEN
-            CategoriesView__m_toXmlNode_1__pO = 0
+            CategoriesView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_childArray = jm_toArray_0(jm_getChildNodes_0(CategoriesView__uget_categoryInterface((this))))
         IF (jexc <> 0) THEN
-            CategoriesView__m_toXmlNode_1__pO = 0
+            CategoriesView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_childArray))
@@ -92,22 +92,22 @@ FUNCTION CategoriesView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS 
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_childCategoryNode = jm_toXmlNode_1__hO(CategoriesView__new_1((l_childCategoryInterface)), (l_document))
+            l_childCategoryNode = jm_toXmlNode_1__hO__xDocument(CategoriesView__new_1((l_childCategoryInterface)), (l_document))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hO((l_node), (l_childCategoryNode))
+            jdis = jm_appendChild_1__hO__xNode((l_node), (l_childCategoryNode))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            CategoriesView__m_toXmlNode_1__pO = 0
+            CategoriesView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        CategoriesView__m_toXmlNode_1__pO = l_node
+        CategoriesView__m_toXmlNode_1__pO__xDocument = l_node
         EXIT FUNCTION
-    CategoriesView__m_toXmlNode_1__pO = 0
+    CategoriesView__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 

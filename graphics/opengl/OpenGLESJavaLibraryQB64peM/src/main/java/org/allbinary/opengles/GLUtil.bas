@@ -121,7 +121,7 @@ FUNCTION GLUtil__m_makeFloatBuffer3_3__pDDD&& (this AS _INTEGER64, p_p_a AS _INT
             GLUtil__m_makeFloatBuffer3_3__pDDD = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_position_2__hOI((this), (l_buffer), 0)
+        jdis = jm_position_2__hOI__xFloatBuffer_int((this), (l_buffer), 0)
         IF (jexc <> 0) THEN
             GLUtil__m_makeFloatBuffer3_3__pDDD = 0
             EXIT FUNCTION
@@ -177,7 +177,7 @@ FUNCTION GLUtil__m_makeFloatBuffer4_4__pDDDD&& (this AS _INTEGER64, p_p_a AS _IN
             GLUtil__m_makeFloatBuffer4_4__pDDDD = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_position_2__hOI((this), (l_buffer), 0)
+        jdis = jm_position_2__hOI__xFloatBuffer_int((this), (l_buffer), 0)
         IF (jexc <> 0) THEN
             GLUtil__m_makeFloatBuffer4_4__pDDDD = 0
             EXIT FUNCTION
@@ -187,7 +187,7 @@ FUNCTION GLUtil__m_makeFloatBuffer4_4__pDDDD&& (this AS _INTEGER64, p_p_a AS _IN
     GLUtil__m_makeFloatBuffer4_4__pDDDD = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GLUtil__m_makeFloatBuffer_1__pO&& (this AS _INTEGER64, p_byteBuffer AS _INTEGER64)
+FUNCTION GLUtil__m_makeFloatBuffer_1__pO__xByteBuffer&& (this AS _INTEGER64, p_byteBuffer AS _INTEGER64)
     DIM l_byteBuffer AS _INTEGER64
     DIM l_b AS _INTEGER64
     DIM l_buffer AS _INTEGER64
@@ -196,17 +196,17 @@ FUNCTION GLUtil__m_makeFloatBuffer_1__pO&& (this AS _INTEGER64, p_byteBuffer AS 
     l_byteBuffer = p_byteBuffer
         l_b = ByteBuffer__s_allocateDirect_1__hU(ji((jm_limit_0((l_byteBuffer)) * GLUtil__uget_BYTES_PER_FLOAT((this)))))
         IF (jexc <> 0) THEN
-            GLUtil__m_makeFloatBuffer_1__pO = 0
+            GLUtil__m_makeFloatBuffer_1__pO__xByteBuffer = 0
             EXIT FUNCTION
         END IF
         jdis = jm_order_1__hU((l_b), ByteOrder__s_nativeOrder_0)
         IF (jexc <> 0) THEN
-            GLUtil__m_makeFloatBuffer_1__pO = 0
+            GLUtil__m_makeFloatBuffer_1__pO__xByteBuffer = 0
             EXIT FUNCTION
         END IF
         l_buffer = jm_asFloatBuffer_0((l_b))
         IF (jexc <> 0) THEN
-            GLUtil__m_makeFloatBuffer_1__pO = 0
+            GLUtil__m_makeFloatBuffer_1__pO__xByteBuffer = 0
             EXIT FUNCTION
         END IF
         l_unsigned = 0
@@ -223,30 +223,30 @@ FUNCTION GLUtil__m_makeFloatBuffer_1__pO&& (this AS _INTEGER64, p_byteBuffer AS 
             END IF
         LOOP
         IF (jexc <> 0) THEN
-            GLUtil__m_makeFloatBuffer_1__pO = 0
+            GLUtil__m_makeFloatBuffer_1__pO__xByteBuffer = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_position_2__hOI((this), (l_buffer), 0)
+        jdis = jm_position_2__hOI__xFloatBuffer_int((this), (l_buffer), 0)
         IF (jexc <> 0) THEN
-            GLUtil__m_makeFloatBuffer_1__pO = 0
+            GLUtil__m_makeFloatBuffer_1__pO__xByteBuffer = 0
             EXIT FUNCTION
         END IF
-        GLUtil__m_makeFloatBuffer_1__pO = l_buffer
+        GLUtil__m_makeFloatBuffer_1__pO__xByteBuffer = l_buffer
         EXIT FUNCTION
-    GLUtil__m_makeFloatBuffer_1__pO = 0
+    GLUtil__m_makeFloatBuffer_1__pO__xByteBuffer = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GLUtil__m_position_2__pOI&& (this AS _INTEGER64, p_buffer AS _INTEGER64, p_newPosition AS _INTEGER64)
+FUNCTION GLUtil__m_position_2__pOI__xBuffer_int&& (this AS _INTEGER64, p_buffer AS _INTEGER64, p_newPosition AS _INTEGER64)
     DIM l_buffer AS _INTEGER64
     DIM l_newPosition AS _INTEGER64
     l_buffer = p_buffer
     l_newPosition = p_newPosition
-        GLUtil__m_position_2__pOI = jm_position_1__hI((l_buffer), (l_newPosition))
+        GLUtil__m_position_2__pOI__xBuffer_int = jm_position_1__hI((l_buffer), (l_newPosition))
         EXIT FUNCTION
-    GLUtil__m_position_2__pOI = 0
+    GLUtil__m_position_2__pOI__xBuffer_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GLUtil__m_rotateUVs_4__pADDD&& (this AS _INTEGER64, p_uvs AS _INTEGER64, p_angleDegrees AS _INTEGER64, p_pivotU AS _INTEGER64, p_pivotV AS _INTEGER64)
+FUNCTION GLUtil__m_rotateUVs_4__pADDD__xfloatA_float_float_float&& (this AS _INTEGER64, p_uvs AS _INTEGER64, p_angleDegrees AS _INTEGER64, p_pivotU AS _INTEGER64, p_pivotV AS _INTEGER64)
     DIM l_uvs AS _INTEGER64
     DIM l_angleDegrees AS _INTEGER64
     DIM l_pivotU AS _INTEGER64
@@ -268,17 +268,17 @@ FUNCTION GLUtil__m_rotateUVs_4__pADDD&& (this AS _INTEGER64, p_uvs AS _INTEGER64
     l_pivotV = p_pivotV
         l_angleRad = Math__s_toRadians_1((l_angleDegrees))
         IF (jexc <> 0) THEN
-            GLUtil__m_rotateUVs_4__pADDD = 0
+            GLUtil__m_rotateUVs_4__pADDD__xfloatA_float_float_float = 0
             EXIT FUNCTION
         END IF
         l_cosA = Math__s_cos_1((l_angleRad))
         IF (jexc <> 0) THEN
-            GLUtil__m_rotateUVs_4__pADDD = 0
+            GLUtil__m_rotateUVs_4__pADDD__xfloatA_float_float_float = 0
             EXIT FUNCTION
         END IF
         l_sinA = Math__s_sin_1((l_angleRad))
         IF (jexc <> 0) THEN
-            GLUtil__m_rotateUVs_4__pADDD = 0
+            GLUtil__m_rotateUVs_4__pADDD__xfloatA_float_float_float = 0
             EXIT FUNCTION
         END IF
         
@@ -314,10 +314,10 @@ FUNCTION GLUtil__m_rotateUVs_4__pADDD&& (this AS _INTEGER64, p_uvs AS _INTEGER64
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            GLUtil__m_rotateUVs_4__pADDD = 0
+            GLUtil__m_rotateUVs_4__pADDD__xfloatA_float_float_float = 0
             EXIT FUNCTION
         END IF
-    GLUtil__m_rotateUVs_4__pADDD = 0
+    GLUtil__m_rotateUVs_4__pADDD__xfloatA_float_float_float = 0
     EXIT FUNCTION
 END FUNCTION
 

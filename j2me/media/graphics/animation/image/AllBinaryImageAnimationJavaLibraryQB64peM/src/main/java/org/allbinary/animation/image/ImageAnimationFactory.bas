@@ -88,7 +88,7 @@ FUNCTION ImageAnimationFactory__m_getInstance_1__pI&& (this AS _INTEGER64, p_ins
             ImageAnimationFactory__m_getInstance_1__pI = 0
             EXIT FUNCTION
         END IF
-        l_scaledImage = jm_addImage_1__hO((l_openGLUtil), (l_scaledImage))
+        l_scaledImage = jm_addImage_1__hO__xImage((l_openGLUtil), (l_scaledImage))
         IF (jexc <> 0) THEN
             ImageAnimationFactory__m_getInstance_1__pI = 0
             EXIT FUNCTION

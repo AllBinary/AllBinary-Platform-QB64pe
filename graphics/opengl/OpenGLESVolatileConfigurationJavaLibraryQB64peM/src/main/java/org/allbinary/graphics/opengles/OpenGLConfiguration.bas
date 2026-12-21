@@ -204,7 +204,7 @@ FUNCTION OpenGLConfiguration__m_init_0&& (this AS _INTEGER64)
     OpenGLConfiguration__m_init_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLConfiguration__m_update_2__pOZ&& (this AS _INTEGER64, p_gameFeature AS _INTEGER64, p_colorLocked AS _INTEGER64)
+FUNCTION OpenGLConfiguration__m_update_2__pOZ__xFeature_boolean&& (this AS _INTEGER64, p_gameFeature AS _INTEGER64, p_colorLocked AS _INTEGER64)
     DIM l_gameFeature AS _INTEGER64
     DIM l_colorLocked AS _INTEGER64
     DIM l_features AS _INTEGER64
@@ -214,21 +214,21 @@ FUNCTION OpenGLConfiguration__m_update_2__pOZ&& (this AS _INTEGER64, p_gameFeatu
     l_colorLocked = p_colorLocked
         l_features = Features__s_getInstance_0
         IF (jexc <> 0) THEN
-            OpenGLConfiguration__m_update_2__pOZ = 0
+            OpenGLConfiguration__m_update_2__pOZ__xFeature_boolean = 0
             EXIT FUNCTION
         END IF
         l_openGLFeatureFactory = OpenGLFeatureFactory__s_getInstance_0
         IF (jexc <> 0) THEN
-            OpenGLConfiguration__m_update_2__pOZ = 0
+            OpenGLConfiguration__m_update_2__pOZ__xFeature_boolean = 0
             EXIT FUNCTION
         END IF
         l_modified = 0
         IF (l_gameFeature = jgetf_OPENGL((l_openGLFeatureFactory))) THEN
-            IF (jm_isFeature_1__hO((l_features), (l_gameFeature)) <> 0) THEN
+            IF (jm_isFeature_1__hO__xFeature((l_features), (l_gameFeature)) <> 0) THEN
                 IF (jnot(jm_isOpenGL_0((this))) <> 0) THEN
                     jdis = jm_setOpenGL_1__hZ((this), 1)
                     IF (jexc <> 0) THEN
-                        OpenGLConfiguration__m_update_2__pOZ = 0
+                        OpenGLConfiguration__m_update_2__pOZ__xFeature_boolean = 0
                         EXIT FUNCTION
                     END IF
                     l_modified = 1
@@ -237,7 +237,7 @@ FUNCTION OpenGLConfiguration__m_update_2__pOZ&& (this AS _INTEGER64, p_gameFeatu
                 IF (jm_isOpenGL_0((this)) <> 0) THEN
                     jdis = jm_setOpenGL_1__hZ((this), 0)
                     IF (jexc <> 0) THEN
-                        OpenGLConfiguration__m_update_2__pOZ = 0
+                        OpenGLConfiguration__m_update_2__pOZ__xFeature_boolean = 0
                         EXIT FUNCTION
                     END IF
                     l_modified = 1
@@ -245,11 +245,11 @@ FUNCTION OpenGLConfiguration__m_update_2__pOZ&& (this AS _INTEGER64, p_gameFeatu
             END IF
         END IF
         IF ((l_gameFeature = jgetf_OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS((l_openGLFeatureFactory))) _ORELSE (l_gameFeature = jgetf_OPENGL_AS_GAME_THREAD((l_openGLFeatureFactory)))) THEN
-            IF (jm_isFeature_1__hO((l_features), (l_gameFeature)) <> 0) THEN
+            IF (jm_isFeature_1__hO__xFeature((l_features), (l_gameFeature)) <> 0) THEN
                 IF (l_gameFeature <> jm_getType_0((this))) THEN
-                    jdis = jm_setType_1__hO((this), (l_gameFeature))
+                    jdis = jm_setType_1__hO__xOpenGLFeature((this), (l_gameFeature))
                     IF (jexc <> 0) THEN
-                        OpenGLConfiguration__m_update_2__pOZ = 0
+                        OpenGLConfiguration__m_update_2__pOZ__xFeature_boolean = 0
                         EXIT FUNCTION
                     END IF
                     l_modified = 1
@@ -257,30 +257,30 @@ FUNCTION OpenGLConfiguration__m_update_2__pOZ&& (this AS _INTEGER64, p_gameFeatu
             END IF
         END IF
         IF (((l_gameFeature = jgetf_IMAGE_COLOR_DEPTH_4444((l_openGLFeatureFactory))) _ORELSE (l_gameFeature = jgetf_IMAGE_COLOR_DEPTH_565((l_openGLFeatureFactory)))) _ORELSE (l_gameFeature = jgetf_IMAGE_COLOR_DEPTH_8888((l_openGLFeatureFactory)))) THEN
-            IF (jm_isFeature_1__hO((l_features), (l_gameFeature)) <> 0) THEN
+            IF (jm_isFeature_1__hO__xFeature((l_features), (l_gameFeature)) <> 0) THEN
                 IF (jm_getImageColor_0((this)) <> l_gameFeature) THEN
-                    jdis = jm_setImageColor_1__hO((this), (l_gameFeature))
+                    jdis = jm_setImageColor_1__hO__xOpenGLFeature((this), (l_gameFeature))
                     IF (jexc <> 0) THEN
-                        OpenGLConfiguration__m_update_2__pOZ = 0
+                        OpenGLConfiguration__m_update_2__pOZ__xFeature_boolean = 0
                         EXIT FUNCTION
                     END IF
                     IF (l_colorLocked <> 0) THEN
                         IF (l_gameFeature = jgetf_IMAGE_COLOR_DEPTH_4444((l_openGLFeatureFactory))) THEN
                             jdis = jm_setColor_1__hU((this), jgetf_OPENGL_COLOR_DEPTH_4444((l_openGLFeatureFactory)))
                             IF (jexc <> 0) THEN
-                                OpenGLConfiguration__m_update_2__pOZ = 0
+                                OpenGLConfiguration__m_update_2__pOZ__xFeature_boolean = 0
                                 EXIT FUNCTION
                             END IF
                         ELSEIF (l_gameFeature = jgetf_IMAGE_COLOR_DEPTH_565((l_openGLFeatureFactory))) THEN
                             jdis = jm_setColor_1__hU((this), jgetf_OPENGL_COLOR_DEPTH_565((l_openGLFeatureFactory)))
                             IF (jexc <> 0) THEN
-                                OpenGLConfiguration__m_update_2__pOZ = 0
+                                OpenGLConfiguration__m_update_2__pOZ__xFeature_boolean = 0
                                 EXIT FUNCTION
                             END IF
                         ELSEIF (l_gameFeature = jgetf_IMAGE_COLOR_DEPTH_8888((l_openGLFeatureFactory))) THEN
                             jdis = jm_setColor_1__hU((this), jgetf_OPENGL_COLOR_DEPTH_8888((l_openGLFeatureFactory)))
                             IF (jexc <> 0) THEN
-                                OpenGLConfiguration__m_update_2__pOZ = 0
+                                OpenGLConfiguration__m_update_2__pOZ__xFeature_boolean = 0
                                 EXIT FUNCTION
                             END IF
                         END IF
@@ -290,11 +290,11 @@ FUNCTION OpenGLConfiguration__m_update_2__pOZ&& (this AS _INTEGER64, p_gameFeatu
             END IF
         END IF
         IF (((l_gameFeature = jgetf_OPENGL_COLOR_DEPTH_4444((l_openGLFeatureFactory))) _ORELSE (l_gameFeature = jgetf_OPENGL_COLOR_DEPTH_565((l_openGLFeatureFactory)))) _ORELSE (l_gameFeature = jgetf_OPENGL_COLOR_DEPTH_8888((l_openGLFeatureFactory)))) THEN
-            IF (jm_isFeature_1__hO((l_features), (l_gameFeature)) <> 0) THEN
+            IF (jm_isFeature_1__hO__xFeature((l_features), (l_gameFeature)) <> 0) THEN
                 IF (jm_getColor_0((this)) <> l_gameFeature) THEN
-                    jdis = jm_setColor_1__hO((this), (l_gameFeature))
+                    jdis = jm_setColor_1__hO__xOpenGLFeature((this), (l_gameFeature))
                     IF (jexc <> 0) THEN
-                        OpenGLConfiguration__m_update_2__pOZ = 0
+                        OpenGLConfiguration__m_update_2__pOZ__xFeature_boolean = 0
                         EXIT FUNCTION
                     END IF
                     l_modified = 1
@@ -302,16 +302,16 @@ FUNCTION OpenGLConfiguration__m_update_2__pOZ&& (this AS _INTEGER64, p_gameFeatu
             END IF
         END IF
         IF ((l_gameFeature = jgetf_OPENGL_AUTO_SELECT((l_openGLFeatureFactory))) _ORELSE (l_gameFeature = jgetf_OPENGL_MINIMUM((l_openGLFeatureFactory)))) THEN
-            IF (jm_isFeature_1__hO((l_features), (l_gameFeature)) <> 0) THEN
-                jdis = jm_setVersionSelector_1__hO((this), (l_gameFeature))
+            IF (jm_isFeature_1__hO__xFeature((l_features), (l_gameFeature)) <> 0) THEN
+                jdis = jm_setVersionSelector_1__hO__xOpenGLFeature((this), (l_gameFeature))
                 IF (jexc <> 0) THEN
-                    OpenGLConfiguration__m_update_2__pOZ = 0
+                    OpenGLConfiguration__m_update_2__pOZ__xFeature_boolean = 0
                     EXIT FUNCTION
                 END IF
             END IF
             l_modified = 1
         END IF
-    OpenGLConfiguration__m_update_2__pOZ = 0
+    OpenGLConfiguration__m_update_2__pOZ__xFeature_boolean = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OpenGLConfiguration__m_setOpenGL_1__pZ&& (this AS _INTEGER64, p_opengl AS _INTEGER64)
@@ -327,11 +327,11 @@ FUNCTION OpenGLConfiguration__m_isOpenGL_0&& (this AS _INTEGER64)
     OpenGLConfiguration__m_isOpenGL_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLConfiguration__m_setImageColor_1__pO&& (this AS _INTEGER64, p_imageColor AS _INTEGER64)
+FUNCTION OpenGLConfiguration__m_setImageColor_1__pO__xOpenGLFeature&& (this AS _INTEGER64, p_imageColor AS _INTEGER64)
     DIM l_imageColor AS _INTEGER64
     l_imageColor = p_imageColor
         jdis = OpenGLConfiguration__uset_imageColor((this), (l_imageColor))
-    OpenGLConfiguration__m_setImageColor_1__pO = 0
+    OpenGLConfiguration__m_setImageColor_1__pO__xOpenGLFeature = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OpenGLConfiguration__m_getImageColor_0&& (this AS _INTEGER64)
@@ -340,11 +340,11 @@ FUNCTION OpenGLConfiguration__m_getImageColor_0&& (this AS _INTEGER64)
     OpenGLConfiguration__m_getImageColor_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLConfiguration__m_setColor_1__pO&& (this AS _INTEGER64, p_color AS _INTEGER64)
+FUNCTION OpenGLConfiguration__m_setColor_1__pO__xOpenGLFeature&& (this AS _INTEGER64, p_color AS _INTEGER64)
     DIM l_color AS _INTEGER64
     l_color = p_color
         jdis = OpenGLConfiguration__uset_color((this), (l_color))
-    OpenGLConfiguration__m_setColor_1__pO = 0
+    OpenGLConfiguration__m_setColor_1__pO__xOpenGLFeature = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OpenGLConfiguration__m_getColor_0&& (this AS _INTEGER64)
@@ -353,11 +353,11 @@ FUNCTION OpenGLConfiguration__m_getColor_0&& (this AS _INTEGER64)
     OpenGLConfiguration__m_getColor_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLConfiguration__m_setVersionSelector_1__pO&& (this AS _INTEGER64, p_versionSelector AS _INTEGER64)
+FUNCTION OpenGLConfiguration__m_setVersionSelector_1__pO__xOpenGLFeature&& (this AS _INTEGER64, p_versionSelector AS _INTEGER64)
     DIM l_versionSelector AS _INTEGER64
     l_versionSelector = p_versionSelector
         jdis = OpenGLConfiguration__uset_versionSelector((this), (l_versionSelector))
-    OpenGLConfiguration__m_setVersionSelector_1__pO = 0
+    OpenGLConfiguration__m_setVersionSelector_1__pO__xOpenGLFeature = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OpenGLConfiguration__m_getVersionSelector_0&& (this AS _INTEGER64)
@@ -366,11 +366,11 @@ FUNCTION OpenGLConfiguration__m_getVersionSelector_0&& (this AS _INTEGER64)
     OpenGLConfiguration__m_getVersionSelector_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLConfiguration__m_setType_1__pO&& (this AS _INTEGER64, p_type AS _INTEGER64)
+FUNCTION OpenGLConfiguration__m_setType_1__pO__xOpenGLFeature&& (this AS _INTEGER64, p_type AS _INTEGER64)
     DIM l_type AS _INTEGER64
     l_type = p_type
         jdis = OpenGLConfiguration__uset_type((this), (l_type))
-    OpenGLConfiguration__m_setType_1__pO = 0
+    OpenGLConfiguration__m_setType_1__pO__xOpenGLFeature = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OpenGLConfiguration__m_getType_0&& (this AS _INTEGER64)

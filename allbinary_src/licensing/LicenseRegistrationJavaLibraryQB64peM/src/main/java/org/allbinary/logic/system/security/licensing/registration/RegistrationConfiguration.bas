@@ -194,7 +194,7 @@ FUNCTION RegistrationConfiguration__m_write_0&& (this AS _INTEGER64)
         LOOP
             jsave_N71595 = jexc
             jexc = 0
-            jdis = jm_close_1__hO(StreamUtil__s_getInstance_0, (l_dataOutputStream))
+            jdis = jm_close_1__hO__xAbDataOutputStream(StreamUtil__s_getInstance_0, (l_dataOutputStream))
             IF (jexc <> 0) THEN
                 RegistrationConfiguration__m_write_0 = 0
                 EXIT FUNCTION

@@ -71,7 +71,7 @@ FUNCTION EditValidationView__m_isValid_0&& (this AS _INTEGER64)
             EditValidationView__m_isValid_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = EditValidationView__uset_streetAddress((this), jm_get_1__hO((l_billingAddressesEntity), Integer__new_1(EditValidationView__uget_value((this)))))
+        jdis = EditValidationView__uset_streetAddress((this), jm_get_1__hO__xInteger((l_billingAddressesEntity), Integer__new_1(EditValidationView__uget_value((this)))))
         IF (jexc <> 0) THEN
             EditValidationView__m_isValid_0 = 0
             EXIT FUNCTION
@@ -97,12 +97,12 @@ FUNCTION EditValidationView__m_toValidationInfoDoc_0&& (this AS _INTEGER64)
     EditValidationView__m_toValidationInfoDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION EditValidationView__m_toValidationInfoNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION EditValidationView__m_toValidationInfoNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-        EditValidationView__m_toValidationInfoNode_1__pO = 0
+        EditValidationView__m_toValidationInfoNode_1__pO__xDocument = 0
         EXIT FUNCTION
-    EditValidationView__m_toValidationInfoNode_1__pO = 0
+    EditValidationView__m_toValidationInfoNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION EditValidationView__m_getTransformInfoInterface_0&& (this AS _INTEGER64)

@@ -52,11 +52,11 @@ FUNCTION SensorGameUpdateProcessor__new_0&&
     SensorGameUpdateProcessor__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SensorGameUpdateProcessor__m_setInputSensor_1__pO&& (this AS _INTEGER64, p_inputSensor AS _INTEGER64)
+FUNCTION SensorGameUpdateProcessor__m_setInputSensor_1__pO__xAllBinarySensor&& (this AS _INTEGER64, p_inputSensor AS _INTEGER64)
     DIM l_inputSensor AS _INTEGER64
     l_inputSensor = p_inputSensor
         jdis = SensorGameUpdateProcessor__uset_inputSensor((this), (l_inputSensor))
-    SensorGameUpdateProcessor__m_setInputSensor_1__pO = 0
+    SensorGameUpdateProcessor__m_setInputSensor_1__pO__xAllBinarySensor = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SensorGameUpdateProcessor__m_getInputSensor_0&& (this AS _INTEGER64)
@@ -65,16 +65,16 @@ FUNCTION SensorGameUpdateProcessor__m_getInputSensor_0&& (this AS _INTEGER64)
     SensorGameUpdateProcessor__m_getInputSensor_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SensorGameUpdateProcessor__m_process_1__pO&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
+FUNCTION SensorGameUpdateProcessor__m_process_1__pO__xAny&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     l_anyType = p_anyType
-    SensorGameUpdateProcessor__m_process_1__pO = 0
+    SensorGameUpdateProcessor__m_process_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SensorGameUpdateProcessor__m_sendNotifications_1__pO&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
+FUNCTION SensorGameUpdateProcessor__m_sendNotifications_1__pO__xAny&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     l_anyType = p_anyType
-    SensorGameUpdateProcessor__m_sendNotifications_1__pO = 0
+    SensorGameUpdateProcessor__m_sendNotifications_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SensorGameUpdateProcessor__m_isAnySensor_0&& (this AS _INTEGER64)

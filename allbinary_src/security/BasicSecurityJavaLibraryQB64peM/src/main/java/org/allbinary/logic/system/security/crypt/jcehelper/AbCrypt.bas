@@ -83,7 +83,7 @@ FUNCTION AbCrypt__m_init_1__pS&& (this AS _INTEGER64, p_keyAsString AS _INTEGER6
         END IF
         DO
             DO
-                jdis = Security__s_addProvider_1__hO(BouncyCastleProvider__new_0)
+                jdis = Security__s_addProvider_1__hO__xBouncyCastleProvider(BouncyCastleProvider__new_0)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -104,7 +104,7 @@ FUNCTION AbCrypt__m_init_1__pS&& (this AS _INTEGER64, p_keyAsString AS _INTEGER6
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_keySpec = jm_getInstance_2__hSA(KeySpecFactory__s_getInstance_0, AbCrypt__uget_algorithm((this)), (l_key))
+            l_keySpec = jm_getInstance_2__hSA__xString_byteA(KeySpecFactory__s_getInstance_0, AbCrypt__uget_algorithm((this)), (l_key))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -112,7 +112,7 @@ FUNCTION AbCrypt__m_init_1__pS&& (this AS _INTEGER64, p_keyAsString AS _INTEGER6
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_secretKey = jm_generateSecret_1__hO((l_keyFactory), (l_keySpec))
+            l_secretKey = jm_generateSecret_1__hO__xKeySpec((l_keyFactory), (l_keySpec))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -142,12 +142,12 @@ FUNCTION AbCrypt__m_init_1__pS&& (this AS _INTEGER64, p_keyAsString AS _INTEGER6
     AbCrypt__m_init_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AbCrypt__m_encrypt_1__pA&& (this AS _INTEGER64, p_array AS _INTEGER64)
+FUNCTION AbCrypt__m_encrypt_1__pA__xbyteA&& (this AS _INTEGER64, p_array AS _INTEGER64)
     DIM l_array AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_array = p_array
         DO
-            AbCrypt__m_encrypt_1__pA = jm_encrypt_1__hA(AbCrypt__uget_secretComposite((this)), (l_array))
+            AbCrypt__m_encrypt_1__pA__xbyteA = jm_encrypt_1__hA__xbyteA(AbCrypt__uget_secretComposite((this)), (l_array))
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -156,25 +156,25 @@ FUNCTION AbCrypt__m_encrypt_1__pA&& (this AS _INTEGER64, p_array AS _INTEGER64)
             jexc = 0
             jdis = PreLogUtil__s_putOE_4__hSOSU(jr_str("Encrypt Failed"), (this), jr_str("encrypt"), (l_e))
             IF (jexc <> 0) THEN
-                AbCrypt__m_encrypt_1__pA = 0
+                AbCrypt__m_encrypt_1__pA__xbyteA = 0
                 EXIT FUNCTION
             END IF
-            AbCrypt__m_encrypt_1__pA = jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0)
+            AbCrypt__m_encrypt_1__pA__xbyteA = jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0)
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            AbCrypt__m_encrypt_1__pA = 0
+            AbCrypt__m_encrypt_1__pA__xbyteA = 0
             EXIT FUNCTION
         END IF
-    AbCrypt__m_encrypt_1__pA = 0
+    AbCrypt__m_encrypt_1__pA__xbyteA = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AbCrypt__m_decrypt_1__pA&& (this AS _INTEGER64, p_array AS _INTEGER64)
+FUNCTION AbCrypt__m_decrypt_1__pA__xbyteA&& (this AS _INTEGER64, p_array AS _INTEGER64)
     DIM l_array AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_array = p_array
         DO
-            AbCrypt__m_decrypt_1__pA = jm_decrypt_1__hA(AbCrypt__uget_secretComposite((this)), (l_array))
+            AbCrypt__m_decrypt_1__pA__xbyteA = jm_decrypt_1__hA__xbyteA(AbCrypt__uget_secretComposite((this)), (l_array))
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -183,17 +183,17 @@ FUNCTION AbCrypt__m_decrypt_1__pA&& (this AS _INTEGER64, p_array AS _INTEGER64)
             jexc = 0
             jdis = PreLogUtil__s_putOE_4__hSOSU(jr_str("decrypt Failed"), (this), jr_str("decrypt"), (l_e))
             IF (jexc <> 0) THEN
-                AbCrypt__m_decrypt_1__pA = 0
+                AbCrypt__m_decrypt_1__pA__xbyteA = 0
                 EXIT FUNCTION
             END IF
-            AbCrypt__m_decrypt_1__pA = jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0)
+            AbCrypt__m_decrypt_1__pA__xbyteA = jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0)
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            AbCrypt__m_decrypt_1__pA = 0
+            AbCrypt__m_decrypt_1__pA__xbyteA = 0
             EXIT FUNCTION
         END IF
-    AbCrypt__m_decrypt_1__pA = 0
+    AbCrypt__m_decrypt_1__pA__xbyteA = 0
     EXIT FUNCTION
 END FUNCTION
 

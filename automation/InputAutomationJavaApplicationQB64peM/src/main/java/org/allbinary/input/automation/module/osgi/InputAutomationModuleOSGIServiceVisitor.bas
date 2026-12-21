@@ -63,15 +63,15 @@ FUNCTION InputAutomationModuleOSGIServiceVisitor__new_0&&
     InputAutomationModuleOSGIServiceVisitor__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationModuleOSGIServiceVisitor__m_visit_1__pO&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
+FUNCTION InputAutomationModuleOSGIServiceVisitor__m_visit_1__pO__xAny&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     l_anyType = p_anyType
-        InputAutomationModuleOSGIServiceVisitor__m_visit_1__pO = jm_visit_1__hO((this), (l_anyType))
+        InputAutomationModuleOSGIServiceVisitor__m_visit_1__pO__xAny = jm_visit_1__hO__xOSGIServiceInterface((this), (l_anyType))
         EXIT FUNCTION
-    InputAutomationModuleOSGIServiceVisitor__m_visit_1__pO = 0
+    InputAutomationModuleOSGIServiceVisitor__m_visit_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationModuleOSGIServiceVisitor__m_visit_1__pO&& (this AS _INTEGER64, p_osgiServiceInterface AS _INTEGER64)
+FUNCTION InputAutomationModuleOSGIServiceVisitor__m_visit_1__pO__xOSGIServiceInterface&& (this AS _INTEGER64, p_osgiServiceInterface AS _INTEGER64)
     DIM l_osgiServiceInterface AS _INTEGER64
     DIM l_inputAutomationModuleService AS _INTEGER64
     DIM l_inputAutomationModuleInterfaceArray AS _INTEGER64
@@ -104,7 +104,7 @@ FUNCTION InputAutomationModuleOSGIServiceVisitor__m_visit_1__pO&& (this AS _INTE
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            InputAutomationModuleOSGIServiceVisitor__m_visit_1__pO = 1
+            InputAutomationModuleOSGIServiceVisitor__m_visit_1__pO__xOSGIServiceInterface = 1
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -113,17 +113,17 @@ FUNCTION InputAutomationModuleOSGIServiceVisitor__m_visit_1__pO&& (this AS _INTE
             jexc = 0
             jdis = jm_put_4__hSOSU(InputAutomationModuleOSGIServiceVisitor__uget_logUtil((this)), jgetf_EXCEPTION(InputAutomationModuleOSGIServiceVisitor__uget_commonStrings((this))), (this), jr_str("visit"), (l_e))
             IF (jexc <> 0) THEN
-                InputAutomationModuleOSGIServiceVisitor__m_visit_1__pO = 0
+                InputAutomationModuleOSGIServiceVisitor__m_visit_1__pO__xOSGIServiceInterface = 0
                 EXIT FUNCTION
             END IF
-            InputAutomationModuleOSGIServiceVisitor__m_visit_1__pO = 0
+            InputAutomationModuleOSGIServiceVisitor__m_visit_1__pO__xOSGIServiceInterface = 0
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            InputAutomationModuleOSGIServiceVisitor__m_visit_1__pO = 0
+            InputAutomationModuleOSGIServiceVisitor__m_visit_1__pO__xOSGIServiceInterface = 0
             EXIT FUNCTION
         END IF
-    InputAutomationModuleOSGIServiceVisitor__m_visit_1__pO = 0
+    InputAutomationModuleOSGIServiceVisitor__m_visit_1__pO__xOSGIServiceInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

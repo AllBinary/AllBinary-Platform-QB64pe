@@ -68,29 +68,29 @@ FUNCTION CryptServiceFactory__new_0&&
     CryptServiceFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CryptServiceFactory__m_getService_2__pOO&& (this AS _INTEGER64, p_bundle AS _INTEGER64, p_registration AS _INTEGER64)
+FUNCTION CryptServiceFactory__m_getService_2__pOO__xBundle_ServiceRegistration&& (this AS _INTEGER64, p_bundle AS _INTEGER64, p_registration AS _INTEGER64)
     DIM l_bundle AS _INTEGER64
     DIM l_registration AS _INTEGER64
     l_bundle = p_bundle
     l_registration = p_registration
         jdis = jm_putF_3__hSOS(CryptServiceFactory__uget_logUtil((this)), jgetf_START(CryptServiceFactory__uget_commonStrings((this))), (this), jr_str("getService"))
         IF (jexc <> 0) THEN
-            CryptServiceFactory__m_getService_2__pOO = 0
+            CryptServiceFactory__m_getService_2__pOO__xBundle_ServiceRegistration = 0
             EXIT FUNCTION
         END IF
-        CryptServiceFactory__m_getService_2__pOO = CryptServiceFactory__uget_cryptService((this))
+        CryptServiceFactory__m_getService_2__pOO__xBundle_ServiceRegistration = CryptServiceFactory__uget_cryptService((this))
         EXIT FUNCTION
-    CryptServiceFactory__m_getService_2__pOO = 0
+    CryptServiceFactory__m_getService_2__pOO__xBundle_ServiceRegistration = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CryptServiceFactory__m_ungetService_3__pOOO&& (this AS _INTEGER64, p_bundle AS _INTEGER64, p_registration AS _INTEGER64, p_service AS _INTEGER64)
+FUNCTION CryptServiceFactory__m_ungetService_3__pOOO__xBundle_ServiceRegistration_Any&& (this AS _INTEGER64, p_bundle AS _INTEGER64, p_registration AS _INTEGER64, p_service AS _INTEGER64)
     DIM l_bundle AS _INTEGER64
     DIM l_registration AS _INTEGER64
     DIM l_service AS _INTEGER64
     l_bundle = p_bundle
     l_registration = p_registration
     l_service = p_service
-    CryptServiceFactory__m_ungetService_3__pOOO = 0
+    CryptServiceFactory__m_ungetService_3__pOOO__xBundle_ServiceRegistration_Any = 0
     EXIT FUNCTION
 END FUNCTION
 

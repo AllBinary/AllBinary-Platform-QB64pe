@@ -169,12 +169,12 @@ FUNCTION MetaValidation__m_toValidationInfoDoc_0&& (this AS _INTEGER64)
     MetaValidation__m_toValidationInfoDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MetaValidation__m_toValidationInfoNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION MetaValidation__m_toValidationInfoNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-        MetaValidation__m_toValidationInfoNode_1__pO = 0
+        MetaValidation__m_toValidationInfoNode_1__pO__xDocument = 0
         EXIT FUNCTION
-    MetaValidation__m_toValidationInfoNode_1__pO = 0
+    MetaValidation__m_toValidationInfoNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MetaValidation__m_toHashMap_0&& (this AS _INTEGER64)
@@ -215,18 +215,18 @@ FUNCTION MetaValidation__m_toHashMap_0&& (this AS _INTEGER64)
     MetaValidation__m_toHashMap_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MetaValidation__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION MetaValidation__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_node AS _INTEGER64
     l_document = p_document
         l_node = ModDomHelper__s_createNameValueNodes_3__hOSO((l_document), jm_toString_0(jgetf_NAME(HtmlMetaData__s_getInstance_0)), jm_toHashMap_0((this)))
         IF (jexc <> 0) THEN
-            MetaValidation__m_toXmlNode_1__pO = 0
+            MetaValidation__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        MetaValidation__m_toXmlNode_1__pO = l_node
+        MetaValidation__m_toXmlNode_1__pO__xDocument = l_node
         EXIT FUNCTION
-    MetaValidation__m_toXmlNode_1__pO = 0
+    MetaValidation__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 

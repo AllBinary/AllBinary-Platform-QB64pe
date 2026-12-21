@@ -95,7 +95,7 @@ FUNCTION AdminUserEmailEventHandlerSingletons__new_0&&
     AdminUserEmailEventHandlerSingletons__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AdminUserEmailEventHandlerSingletons__m_getInstance_2__pOO&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_userEmailEventNameData AS _INTEGER64)
+FUNCTION AdminUserEmailEventHandlerSingletons__m_getInstance_2__pOO__xAbeClientInformationInterface_UserEmailEventNameData&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_userEmailEventNameData AS _INTEGER64)
     DIM l_abeClientInformation AS _INTEGER64
     DIM l_userEmailEventNameData AS _INTEGER64
     DIM l_userEmailEventHandler AS _INTEGER64
@@ -106,52 +106,52 @@ FUNCTION AdminUserEmailEventHandlerSingletons__m_getInstance_2__pOO&& (this AS _
         IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
             jdis = jm_putF_3__hSOS(AdminUserEmailEventHandlerSingletons__uget_logUtil((this)), jgetf_START(AdminUserEmailEventHandlerSingletons__uget_commonStrings((this))), (this), jgetf_GET_INSTANCE(AdminUserEmailEventHandlerSingletons__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
-                AdminUserEmailEventHandlerSingletons__m_getInstance_2__pOO = 0
+                AdminUserEmailEventHandlerSingletons__m_getInstance_2__pOO__xAbeClientInformationInterface_UserEmailEventNameData = 0
                 EXIT FUNCTION
             END IF
         END IF
-        l_userEmailEventHandler = jm_get_1__hO(AdminUserEmailEventHandlerSingletons__uget_userEmailEventHandlerHashMap((this)), (l_userEmailEventNameData))
+        l_userEmailEventHandler = jm_get_1__hO__xUserEmailEventNameData(AdminUserEmailEventHandlerSingletons__uget_userEmailEventHandlerHashMap((this)), (l_userEmailEventNameData))
         IF (jexc <> 0) THEN
-            AdminUserEmailEventHandlerSingletons__m_getInstance_2__pOO = 0
+            AdminUserEmailEventHandlerSingletons__m_getInstance_2__pOO__xAbeClientInformationInterface_UserEmailEventNameData = 0
             EXIT FUNCTION
         END IF
         IF (l_userEmailEventHandler = 0) THEN
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_putF_3__hSOS(AdminUserEmailEventHandlerSingletons__uget_logUtil((this)), jr_str("Creating New Named UserEmailEventHandler"), (this), jgetf_GET_INSTANCE(AdminUserEmailEventHandlerSingletons__uget_commonStrings((this))))
                 IF (jexc <> 0) THEN
-                    AdminUserEmailEventHandlerSingletons__m_getInstance_2__pOO = 0
+                    AdminUserEmailEventHandlerSingletons__m_getInstance_2__pOO__xAbeClientInformationInterface_UserEmailEventNameData = 0
                     EXIT FUNCTION
                 END IF
             END IF
             l_userVector = jm_getAdministrators_0(UserEntityFactory__s_getInstance_0)
             IF (jexc <> 0) THEN
-                AdminUserEmailEventHandlerSingletons__m_getInstance_2__pOO = 0
+                AdminUserEmailEventHandlerSingletons__m_getInstance_2__pOO__xAbeClientInformationInterface_UserEmailEventNameData = 0
                 EXIT FUNCTION
             END IF
-            l_newUserEmailEventHandler = jm_getEventHandler_3__hOOO(EmailEventHandlerUtil__s_getInstance_0, (l_abeClientInformation), (l_userEmailEventNameData), (l_userVector))
+            l_newUserEmailEventHandler = jm_getEventHandler_3__hOOO__xAbeClientInformationInterface_UserEmailEventNameData_BasicArrayList(EmailEventHandlerUtil__s_getInstance_0, (l_abeClientInformation), (l_userEmailEventNameData), (l_userVector))
             IF (jexc <> 0) THEN
-                AdminUserEmailEventHandlerSingletons__m_getInstance_2__pOO = 0
+                AdminUserEmailEventHandlerSingletons__m_getInstance_2__pOO__xAbeClientInformationInterface_UserEmailEventNameData = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_put_2__hOO(AdminUserEmailEventHandlerSingletons__uget_userEmailEventHandlerHashMap((this)), (l_userEmailEventNameData), (l_newUserEmailEventHandler))
+            jdis = jm_put_2__hOO__xUserEmailEventNameData_UserEmailEventHandler(AdminUserEmailEventHandlerSingletons__uget_userEmailEventHandlerHashMap((this)), (l_userEmailEventNameData), (l_newUserEmailEventHandler))
             IF (jexc <> 0) THEN
-                AdminUserEmailEventHandlerSingletons__m_getInstance_2__pOO = 0
+                AdminUserEmailEventHandlerSingletons__m_getInstance_2__pOO__xAbeClientInformationInterface_UserEmailEventNameData = 0
                 EXIT FUNCTION
             END IF
-            AdminUserEmailEventHandlerSingletons__m_getInstance_2__pOO = l_newUserEmailEventHandler
+            AdminUserEmailEventHandlerSingletons__m_getInstance_2__pOO__xAbeClientInformationInterface_UserEmailEventNameData = l_newUserEmailEventHandler
             EXIT FUNCTION
         ELSE
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_putF_3__hSOS(AdminUserEmailEventHandlerSingletons__uget_logUtil((this)), jr_str("Returning existing UserEmailEventHandler"), (this), jgetf_GET_INSTANCE(AdminUserEmailEventHandlerSingletons__uget_commonStrings((this))))
                 IF (jexc <> 0) THEN
-                    AdminUserEmailEventHandlerSingletons__m_getInstance_2__pOO = 0
+                    AdminUserEmailEventHandlerSingletons__m_getInstance_2__pOO__xAbeClientInformationInterface_UserEmailEventNameData = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            AdminUserEmailEventHandlerSingletons__m_getInstance_2__pOO = l_userEmailEventHandler
+            AdminUserEmailEventHandlerSingletons__m_getInstance_2__pOO__xAbeClientInformationInterface_UserEmailEventNameData = l_userEmailEventHandler
             EXIT FUNCTION
         END IF
-    AdminUserEmailEventHandlerSingletons__m_getInstance_2__pOO = 0
+    AdminUserEmailEventHandlerSingletons__m_getInstance_2__pOO__xAbeClientInformationInterface_UserEmailEventNameData = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -105,11 +105,11 @@ FUNCTION GeographicMapCellPosition__m_getMidPoint_0&& (this AS _INTEGER64)
     GeographicMapCellPosition__m_getMidPoint_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GeographicMapCellPosition__m_setMidPoint_1__pO&& (this AS _INTEGER64, p_midPoint AS _INTEGER64)
+FUNCTION GeographicMapCellPosition__m_setMidPoint_1__pO__xGPoint&& (this AS _INTEGER64, p_midPoint AS _INTEGER64)
     DIM l_midPoint AS _INTEGER64
     l_midPoint = p_midPoint
         jdis = GeographicMapCellPosition__uset_midPoint((this), (l_midPoint))
-    GeographicMapCellPosition__m_setMidPoint_1__pO = 0
+    GeographicMapCellPosition__m_setMidPoint_1__pO__xGPoint = 0
     EXIT FUNCTION
 END FUNCTION
 

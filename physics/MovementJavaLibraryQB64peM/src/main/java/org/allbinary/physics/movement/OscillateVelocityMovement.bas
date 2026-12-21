@@ -61,12 +61,12 @@ FUNCTION OscillateVelocityMovement__new_3&& (p_speedBasicDecimal AS _INTEGER64, 
     OscillateVelocityMovement__new_3 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OscillateVelocityMovement__m_process_1__pO&& (this AS _INTEGER64, p_layer AS _INTEGER64)
+FUNCTION OscillateVelocityMovement__m_process_1__pO__xAllBinaryGameLayer&& (this AS _INTEGER64, p_layer AS _INTEGER64)
     DIM l_layer AS _INTEGER64
     l_layer = p_layer
-        jdis = BasicConstantVelocityMovement__m_process_1__hO((this), (l_layer))
+        jdis = BasicConstantVelocityMovement__m_process_1__hO__xAllBinaryGameLayer((this), (l_layer))
         IF (jexc <> 0) THEN
-            OscillateVelocityMovement__m_process_1__pO = 0
+            OscillateVelocityMovement__m_process_1__pO__xAllBinaryGameLayer = 0
             EXIT FUNCTION
         END IF
         IF (OscillateVelocityMovement__uget_oscillate((this)) < OscillateVelocityMovement__uget_oscillateMin((this))) THEN
@@ -78,18 +78,18 @@ FUNCTION OscillateVelocityMovement__m_process_1__pO&& (this AS _INTEGER64, p_lay
             jdis = OscillateVelocityMovement__uset_oscillate((this), ji((OscillateVelocityMovement__uget_oscillate((this)) + 1)))
             jdis = jm_addint_1__hI(jm_getVelocityXBasicDecimalP_0(jm_getVelocityProperties_0((this))), 2000)
             IF (jexc <> 0) THEN
-                OscillateVelocityMovement__m_process_1__pO = 0
+                OscillateVelocityMovement__m_process_1__pO__xAllBinaryGameLayer = 0
                 EXIT FUNCTION
             END IF
         ELSE
             jdis = OscillateVelocityMovement__uset_oscillate((this), ji((OscillateVelocityMovement__uget_oscillate((this)) - 1)))
             jdis = jm_subtractint_1__hI(jm_getVelocityXBasicDecimalP_0(jm_getVelocityProperties_0((this))), 2000)
             IF (jexc <> 0) THEN
-                OscillateVelocityMovement__m_process_1__pO = 0
+                OscillateVelocityMovement__m_process_1__pO__xAllBinaryGameLayer = 0
                 EXIT FUNCTION
             END IF
         END IF
-    OscillateVelocityMovement__m_process_1__pO = 0
+    OscillateVelocityMovement__m_process_1__pO__xAllBinaryGameLayer = 0
     EXIT FUNCTION
 END FUNCTION
 

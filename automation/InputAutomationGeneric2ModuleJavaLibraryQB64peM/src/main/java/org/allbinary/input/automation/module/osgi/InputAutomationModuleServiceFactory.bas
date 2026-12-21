@@ -63,29 +63,29 @@ FUNCTION InputAutomationModuleServiceFactory__new_0&&
     InputAutomationModuleServiceFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationModuleServiceFactory__m_getService_2__pOO&& (this AS _INTEGER64, p_bundle AS _INTEGER64, p_registration AS _INTEGER64)
+FUNCTION InputAutomationModuleServiceFactory__m_getService_2__pOO__xBundle_ServiceRegistration&& (this AS _INTEGER64, p_bundle AS _INTEGER64, p_registration AS _INTEGER64)
     DIM l_bundle AS _INTEGER64
     DIM l_registration AS _INTEGER64
     l_bundle = p_bundle
     l_registration = p_registration
         jdis = jm_putF_3__hSOS(InputAutomationModuleServiceFactory__uget_logUtil((this)), jgetf_START(InputAutomationModuleServiceFactory__uget_commonStrings((this))), (this), jr_str("getService"))
         IF (jexc <> 0) THEN
-            InputAutomationModuleServiceFactory__m_getService_2__pOO = 0
+            InputAutomationModuleServiceFactory__m_getService_2__pOO__xBundle_ServiceRegistration = 0
             EXIT FUNCTION
         END IF
-        InputAutomationModuleServiceFactory__m_getService_2__pOO = InputAutomationModuleService__new_1(jm_getInputAutomationModuleInterfaceArray_0((this)))
+        InputAutomationModuleServiceFactory__m_getService_2__pOO__xBundle_ServiceRegistration = InputAutomationModuleService__new_1(jm_getInputAutomationModuleInterfaceArray_0((this)))
         EXIT FUNCTION
-    InputAutomationModuleServiceFactory__m_getService_2__pOO = 0
+    InputAutomationModuleServiceFactory__m_getService_2__pOO__xBundle_ServiceRegistration = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationModuleServiceFactory__m_ungetService_3__pOOO&& (this AS _INTEGER64, p_bundle AS _INTEGER64, p_registration AS _INTEGER64, p_service AS _INTEGER64)
+FUNCTION InputAutomationModuleServiceFactory__m_ungetService_3__pOOO__xBundle_ServiceRegistration_Any&& (this AS _INTEGER64, p_bundle AS _INTEGER64, p_registration AS _INTEGER64, p_service AS _INTEGER64)
     DIM l_bundle AS _INTEGER64
     DIM l_registration AS _INTEGER64
     DIM l_service AS _INTEGER64
     l_bundle = p_bundle
     l_registration = p_registration
     l_service = p_service
-    InputAutomationModuleServiceFactory__m_ungetService_3__pOOO = 0
+    InputAutomationModuleServiceFactory__m_ungetService_3__pOOO__xBundle_ServiceRegistration_Any = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputAutomationModuleServiceFactory__m_getInputAutomationModuleInterfaceArray_0&& (this AS _INTEGER64)
@@ -94,11 +94,11 @@ FUNCTION InputAutomationModuleServiceFactory__m_getInputAutomationModuleInterfac
     InputAutomationModuleServiceFactory__m_getInputAutomationModuleInterfaceArray_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationModuleServiceFactory__m_setInputAutomationModuleInterfaceArray_1__pA&& (this AS _INTEGER64, p_inputAutomationModuleInterfaceArray AS _INTEGER64)
+FUNCTION InputAutomationModuleServiceFactory__m_setInputAutomationModuleInterfaceArray_1__pA__xInputAutomationModuleFactoryInterfaceA&& (this AS _INTEGER64, p_inputAutomationModuleInterfaceArray AS _INTEGER64)
     DIM l_inputAutomationModuleInterfaceArray AS _INTEGER64
     l_inputAutomationModuleInterfaceArray = p_inputAutomationModuleInterfaceArray
         jdis = InputAutomationModuleServiceFactory__uset_inputAutomationModuleInterfaceArray((this), (l_inputAutomationModuleInterfaceArray))
-    InputAutomationModuleServiceFactory__m_setInputAutomationModuleInterfaceArray_1__pA = 0
+    InputAutomationModuleServiceFactory__m_setInputAutomationModuleInterfaceArray_1__pA__xInputAutomationModuleFactoryInterfaceA = 0
     EXIT FUNCTION
 END FUNCTION
 

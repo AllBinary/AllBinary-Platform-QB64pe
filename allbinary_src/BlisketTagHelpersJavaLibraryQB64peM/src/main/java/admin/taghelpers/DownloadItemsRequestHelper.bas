@@ -60,7 +60,7 @@ FUNCTION DownloadItemsRequestHelper__init_2&& (this AS _INTEGER64, p_hashMap AS 
             DownloadItemsRequestHelper__init_2 = 0
             EXIT FUNCTION
         END IF
-        l_downloadableInventoryItemView = jm_getDownloadableInventoryItemView_1__hO((l_inventoryItemViewParentTagHelper), (l_inventoryTag))
+        l_downloadableInventoryItemView = jm_getDownloadableInventoryItemView_1__hO__xHelperTag((l_inventoryItemViewParentTagHelper), (l_inventoryTag))
         IF (jexc <> 0) THEN
             DownloadItemsRequestHelper__init_2 = 0
             EXIT FUNCTION
@@ -95,7 +95,7 @@ FUNCTION DownloadItemsRequestHelper__m_insert_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_insert_1__hO(jm_getDownloadItemsEntityInstance_0(DownloadItemsEntityFactory__s_getInstance_0), (l_vector))
+            jdis = jm_insert_1__hO__xBasicArrayList(jm_getDownloadItemsEntityInstance_0(DownloadItemsEntityFactory__s_getInstance_0), (l_vector))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -190,7 +190,7 @@ FUNCTION DownloadItemsRequestHelper__m_update_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_update_1__hO(jm_getDownloadItemsEntityInstance_0(DownloadItemsEntityFactory__s_getInstance_0), (l_values))
+            jdis = jm_update_1__hO__xHashMap(jm_getDownloadItemsEntityInstance_0(DownloadItemsEntityFactory__s_getInstance_0), (l_values))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

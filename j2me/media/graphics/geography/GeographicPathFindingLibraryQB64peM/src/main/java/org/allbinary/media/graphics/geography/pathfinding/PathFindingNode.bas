@@ -53,7 +53,7 @@ FUNCTION PathFindingNode__init_2&& (this AS _INTEGER64, p_parent AS _INTEGER64, 
     END IF
     jdis = PathFindingNode__initFields((this))
         jdis = PathFindingNode__uset_parent((this), (l_parent))
-        jdis = jm_setGeographicMapCellPositionP_1__hO((this), (l_geographicMapCellPosition))
+        jdis = jm_setGeographicMapCellPositionP_1__hO__xGeographicMapCellPosition((this), (l_geographicMapCellPosition))
         IF (jexc <> 0) THEN
             PathFindingNode__init_2 = 0
             EXIT FUNCTION
@@ -86,11 +86,11 @@ FUNCTION PathFindingNode__m_getParentP_0&& (this AS _INTEGER64)
     PathFindingNode__m_getParentP_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PathFindingNode__m_setGeographicMapCellPositionP_1__pO&& (this AS _INTEGER64, p_geographicMapCellPosition AS _INTEGER64)
+FUNCTION PathFindingNode__m_setGeographicMapCellPositionP_1__pO__xGeographicMapCellPosition&& (this AS _INTEGER64, p_geographicMapCellPosition AS _INTEGER64)
     DIM l_geographicMapCellPosition AS _INTEGER64
     l_geographicMapCellPosition = p_geographicMapCellPosition
         jdis = PathFindingNode__uset_geographicMapCellPosition((this), (l_geographicMapCellPosition))
-    PathFindingNode__m_setGeographicMapCellPositionP_1__pO = 0
+    PathFindingNode__m_setGeographicMapCellPositionP_1__pO__xGeographicMapCellPosition = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PathFindingNode__m_toString_0&& (this AS _INTEGER64)

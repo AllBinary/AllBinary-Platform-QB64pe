@@ -91,7 +91,7 @@ FUNCTION ResourceRelativeRelationshipFactory__m_getResourceRelativeRelationshipL
     ResourceRelativeRelationshipFactory__m_getResourceRelativeRelationshipList_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ResourceRelativeRelationshipFactory__m_addResourceRelativeRelationship_2__pSO&& (this AS _INTEGER64, p_resource AS _INTEGER64, p_hardPoint AS _INTEGER64)
+FUNCTION ResourceRelativeRelationshipFactory__m_addResourceRelativeRelationship_2__pSO__xString_RelativeRelationship&& (this AS _INTEGER64, p_resource AS _INTEGER64, p_hardPoint AS _INTEGER64)
     DIM l_resource AS _INTEGER64
     DIM l_hardPoint AS _INTEGER64
     DIM l_list AS _INTEGER64
@@ -99,27 +99,27 @@ FUNCTION ResourceRelativeRelationshipFactory__m_addResourceRelativeRelationship_
     l_hardPoint = p_hardPoint
         l_list = jm_getResourceRelativeRelationshipList_1__hS((this), (l_resource))
         IF (jexc <> 0) THEN
-            ResourceRelativeRelationshipFactory__m_addResourceRelativeRelationship_2__pSO = 0
+            ResourceRelativeRelationshipFactory__m_addResourceRelativeRelationship_2__pSO__xString_RelativeRelationship = 0
             EXIT FUNCTION
         END IF
         IF (l_list = jm_getImmutableInstance_0(ResourceRelativeRelationshipFactory__uget_basicArrayListUtil((this)))) THEN
             l_list = BasicArrayListD__new_0
             IF (jexc <> 0) THEN
-                ResourceRelativeRelationshipFactory__m_addResourceRelativeRelationship_2__pSO = 0
+                ResourceRelativeRelationshipFactory__m_addResourceRelativeRelationship_2__pSO__xString_RelativeRelationship = 0
                 EXIT FUNCTION
             END IF
         END IF
-        jdis = jm_add_1__hO((l_list), (l_hardPoint))
+        jdis = jm_add_1__hO__xRelativeRelationship((l_list), (l_hardPoint))
         IF (jexc <> 0) THEN
-            ResourceRelativeRelationshipFactory__m_addResourceRelativeRelationship_2__pSO = 0
+            ResourceRelativeRelationshipFactory__m_addResourceRelativeRelationship_2__pSO__xString_RelativeRelationship = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hSO(ResourceRelativeRelationshipFactory__uget_hashtable((this)), (l_resource), (l_list))
+        jdis = jm_put_2__hSO__xString_BasicArrayList(ResourceRelativeRelationshipFactory__uget_hashtable((this)), (l_resource), (l_list))
         IF (jexc <> 0) THEN
-            ResourceRelativeRelationshipFactory__m_addResourceRelativeRelationship_2__pSO = 0
+            ResourceRelativeRelationshipFactory__m_addResourceRelativeRelationship_2__pSO__xString_RelativeRelationship = 0
             EXIT FUNCTION
         END IF
-    ResourceRelativeRelationshipFactory__m_addResourceRelativeRelationship_2__pSO = 0
+    ResourceRelativeRelationshipFactory__m_addResourceRelativeRelationship_2__pSO__xString_RelativeRelationship = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ResourceRelativeRelationshipFactory__m_isLoadingLevel_1__pI&& (this AS _INTEGER64, p_level AS _INTEGER64)

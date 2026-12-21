@@ -41,7 +41,7 @@ FUNCTION ContextTransformer__init_2&& (this AS _INTEGER64, p_abeClientInformatio
             EXIT FUNCTION
         END IF
         jdis = ContextTransformer__initFields((this))
-        jdis = jm_setURIResolver_1__hO((this), ContextUriResolver__new_1(jm_getURIResolver_0((this))))
+        jdis = jm_setURIResolver_1__hO__xURIResolver((this), ContextUriResolver__new_1(jm_getURIResolver_0((this))))
         IF (jexc <> 0) THEN
             ContextTransformer__init_2 = 0
             EXIT FUNCTION

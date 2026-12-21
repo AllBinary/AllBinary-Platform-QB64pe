@@ -84,37 +84,37 @@ FUNCTION GameNotificationHud__new_4&& (p_location AS _INTEGER64, p_direction AS 
     GameNotificationHud__new_4 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameNotificationHud__m_onEvent_1__pO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
+FUNCTION GameNotificationHud__m_onEvent_1__pO__xAllBinaryEventObject&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     l_eventObject = p_eventObject
         jdis = ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0), (this))
         IF (jexc <> 0) THEN
-            GameNotificationHud__m_onEvent_1__pO = 0
+            GameNotificationHud__m_onEvent_1__pO__xAllBinaryEventObject = 0
             EXIT FUNCTION
         END IF
-    GameNotificationHud__m_onEvent_1__pO = 0
+    GameNotificationHud__m_onEvent_1__pO__xAllBinaryEventObject = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameNotificationHud__m_onGameNotificationEvent_1__pO&& (this AS _INTEGER64, p_gameNotificationEvent AS _INTEGER64)
+FUNCTION GameNotificationHud__m_onGameNotificationEvent_1__pO__xGameNotificationEvent&& (this AS _INTEGER64, p_gameNotificationEvent AS _INTEGER64)
     DIM l_gameNotificationEvent AS _INTEGER64
     l_gameNotificationEvent = p_gameNotificationEvent
         IF (GameNotificationHud__uget_lastGameNotificationEvent((this)) <> l_gameNotificationEvent) THEN
             jdis = GameNotificationHud__uset_lastGameNotificationEvent((this), (l_gameNotificationEvent))
             jdis = jm_putF_3__hSOS(GameNotificationHud__uget_logUtil((this)), jm_getString_0((l_gameNotificationEvent)), (this), GameNotificationHud__uget_METHOD_NAME((this)))
             IF (jexc <> 0) THEN
-                GameNotificationHud__m_onGameNotificationEvent_1__pO = 0
+                GameNotificationHud__m_onGameNotificationEvent_1__pO__xGameNotificationEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
         jdis = jm_add_4__hSUUU((this), jm_getString_0((l_gameNotificationEvent)), jm_getSeconds_0((l_gameNotificationEvent)), jm_getBasicColorP_0((l_gameNotificationEvent)), jm_getPermanent_0((l_gameNotificationEvent)))
         IF (jexc <> 0) THEN
-            GameNotificationHud__m_onGameNotificationEvent_1__pO = 0
+            GameNotificationHud__m_onGameNotificationEvent_1__pO__xGameNotificationEvent = 0
             EXIT FUNCTION
         END IF
-    GameNotificationHud__m_onGameNotificationEvent_1__pO = 0
+    GameNotificationHud__m_onGameNotificationEvent_1__pO__xGameNotificationEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameNotificationHud__m_add_4__pSOOO&& (this AS _INTEGER64, p_string AS _INTEGER64, p_seconds AS _INTEGER64, p_basicColor AS _INTEGER64, p_permanent AS _INTEGER64)
+FUNCTION GameNotificationHud__m_add_4__pSOOO__xString_Integer_BasicColor_Boolean&& (this AS _INTEGER64, p_string AS _INTEGER64, p_seconds AS _INTEGER64, p_basicColor AS _INTEGER64, p_permanent AS _INTEGER64)
     DIM l_string AS _INTEGER64
     DIM l_seconds AS _INTEGER64
     DIM l_basicColor AS _INTEGER64
@@ -123,17 +123,17 @@ FUNCTION GameNotificationHud__m_add_4__pSOOO&& (this AS _INTEGER64, p_string AS 
     l_seconds = p_seconds
     l_basicColor = p_basicColor
     l_permanent = p_permanent
-    GameNotificationHud__m_add_4__pSOOO = 0
+    GameNotificationHud__m_add_4__pSOOO__xString_Integer_BasicColor_Boolean = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameNotificationHud__m_processTick_0&& (this AS _INTEGER64)
     GameNotificationHud__m_processTick_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameNotificationHud__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION GameNotificationHud__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    GameNotificationHud__m_paint_1__pO = 0
+    GameNotificationHud__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameNotificationHud__m_clear_0&& (this AS _INTEGER64)

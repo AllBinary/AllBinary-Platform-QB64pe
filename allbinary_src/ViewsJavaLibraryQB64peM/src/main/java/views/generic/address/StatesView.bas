@@ -63,7 +63,7 @@ FUNCTION StatesView__new_0&&
     StatesView__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StatesView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION StatesView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_node AS _INTEGER64
     DIM l_statesFile AS _INTEGER64
@@ -89,7 +89,7 @@ FUNCTION StatesView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INT
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS((l_document), StreetAddressData__sget_STATE, (l_option)))
+                jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), StreetAddressData__sget_STATE, (l_option)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -97,7 +97,7 @@ FUNCTION StatesView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INT
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            StatesView__m_toXmlNode_1__pO = l_node
+            StatesView__m_toXmlNode_1__pO__xDocument = l_node
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -107,18 +107,18 @@ FUNCTION StatesView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INT
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(StatesView__uget_logUtil((this)), jgetf_FAILURE(StatesView__uget_commonStrings((this))), (this), jr_str("toXmlNode"), (l_e))
                 IF (jexc <> 0) THEN
-                    StatesView__m_toXmlNode_1__pO = 0
+                    StatesView__m_toXmlNode_1__pO__xDocument = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            StatesView__m_toXmlNode_1__pO = 0
+            StatesView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            StatesView__m_toXmlNode_1__pO = 0
+            StatesView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-    StatesView__m_toXmlNode_1__pO = 0
+    StatesView__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -60,7 +60,7 @@ FUNCTION XmlRpcRemoteLogClient__new_1&& (p_clientInfo AS _INTEGER64)
     XmlRpcRemoteLogClient__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION XmlRpcRemoteLogClient__m_get_1__pO&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
+FUNCTION XmlRpcRemoteLogClient__m_get_1__pO__xAny&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     DIM l_param AS _INTEGER64
     DIM l_serverUrl AS _INTEGER64
@@ -91,7 +91,7 @@ FUNCTION XmlRpcRemoteLogClient__m_get_1__pO&& (this AS _INTEGER64, p_anyType AS 
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_setClient_1__hO((this), (l_xmlRpcClient))
+            jdis = jm_setClient_1__hO__xXmlRpcClient((this), (l_xmlRpcClient))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -100,7 +100,7 @@ FUNCTION XmlRpcRemoteLogClient__m_get_1__pO&& (this AS _INTEGER64, p_anyType AS 
                 EXIT DO
             END IF
             l_hashtable = l_anyType
-            jdis = jm_add_1__hO((l_param), (l_hashtable))
+            jdis = jm_add_1__hO__xABHashtable((l_param), (l_hashtable))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -112,7 +112,7 @@ FUNCTION XmlRpcRemoteLogClient__m_get_1__pO&& (this AS _INTEGER64, p_anyType AS 
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            XmlRpcRemoteLogClient__m_get_1__pO = l_result
+            XmlRpcRemoteLogClient__m_get_1__pO__xAny = l_result
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -121,35 +121,35 @@ FUNCTION XmlRpcRemoteLogClient__m_get_1__pO&& (this AS _INTEGER64, p_anyType AS 
             jexc = 0
             jdis = jr_println(jr_str("IOException Trying Other Servers"))
             IF (jexc <> 0) THEN
-                XmlRpcRemoteLogClient__m_get_1__pO = 0
+                XmlRpcRemoteLogClient__m_get_1__pO__xAny = 0
                 EXIT FUNCTION
             END IF
             IF (jnot(jm_startsWith_1__hU(jm_getMessage_0((l_e)), XmlRpcRemoteLogClient__uget_HOST_NOT_RESOLVED((this)))) <> 0) THEN
-                XmlRpcRemoteLogClient__m_get_1__pO = jm_tryAnother_1__hO((this), (l_anyType))
+                XmlRpcRemoteLogClient__m_get_1__pO__xAny = jm_tryAnother_1__hO__xAny((this), (l_anyType))
                 EXIT FUNCTION
             ELSE
                 jdis = jthrow(Exception__new_1(XmlRpcRemoteLogClient__uget_HOST_NOT_RESOLVED_MSG((this))))
                 IF (jexc <> 0) THEN
-                    XmlRpcRemoteLogClient__m_get_1__pO = 0
+                    XmlRpcRemoteLogClient__m_get_1__pO__xAny = 0
                     EXIT FUNCTION
                 END IF
             END IF
         ELSEIF ((jexc <> 0) _ANDALSO (jr_catch((jcid_XmlRpcException)))) THEN
             l_e = jexc
             jexc = 0
-            XmlRpcRemoteLogClient__m_get_1__pO = jm_tryAnother_1__hO((this), (l_anyType))
+            XmlRpcRemoteLogClient__m_get_1__pO__xAny = jm_tryAnother_1__hO__xAny((this), (l_anyType))
             EXIT FUNCTION
         ELSEIF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            XmlRpcRemoteLogClient__m_get_1__pO = jm_tryAnother_1__hO((this), (l_anyType))
+            XmlRpcRemoteLogClient__m_get_1__pO__xAny = jm_tryAnother_1__hO__xAny((this), (l_anyType))
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            XmlRpcRemoteLogClient__m_get_1__pO = 0
+            XmlRpcRemoteLogClient__m_get_1__pO__xAny = 0
             EXIT FUNCTION
         END IF
-    XmlRpcRemoteLogClient__m_get_1__pO = 0
+    XmlRpcRemoteLogClient__m_get_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
 

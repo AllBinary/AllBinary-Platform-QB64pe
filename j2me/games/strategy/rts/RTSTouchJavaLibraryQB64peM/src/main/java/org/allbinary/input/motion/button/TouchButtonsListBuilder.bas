@@ -57,7 +57,7 @@ FUNCTION TouchButtonsListBuilder__new_0&&
     TouchButtonsListBuilder__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TouchButtonsListBuilder__m_addList_1__pO&& (this AS _INTEGER64, p_list AS _INTEGER64)
+FUNCTION TouchButtonsListBuilder__m_addList_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_list AS _INTEGER64)
     DIM l_list AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_baseTouchInput AS _INTEGER64
@@ -66,7 +66,7 @@ FUNCTION TouchButtonsListBuilder__m_addList_1__pO&& (this AS _INTEGER64, p_list 
     l_list = p_list
         l_size = jm_size_0(TouchButtonsListBuilder__uget_baseTouchInputList((this)))
         IF (jexc <> 0) THEN
-            TouchButtonsListBuilder__m_addList_1__pO = 0
+            TouchButtonsListBuilder__m_addList_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         l_baseTouchInput = 0
@@ -91,21 +91,21 @@ FUNCTION TouchButtonsListBuilder__m_addList_1__pO&& (this AS _INTEGER64, p_list 
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            TouchButtonsListBuilder__m_addList_1__pO = 0
+            TouchButtonsListBuilder__m_addList_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
-    TouchButtonsListBuilder__m_addList_1__pO = 0
+    TouchButtonsListBuilder__m_addList_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TouchButtonsListBuilder__m_add_1__pO&& (this AS _INTEGER64, p_baseTouchInput AS _INTEGER64)
+FUNCTION TouchButtonsListBuilder__m_add_1__pO__xBaseTouchInput&& (this AS _INTEGER64, p_baseTouchInput AS _INTEGER64)
     DIM l_baseTouchInput AS _INTEGER64
     l_baseTouchInput = p_baseTouchInput
-        jdis = jm_add_1__hO(TouchButtonsListBuilder__uget_baseTouchInputList((this)), (l_baseTouchInput))
+        jdis = jm_add_1__hO__xBaseTouchInput(TouchButtonsListBuilder__uget_baseTouchInputList((this)), (l_baseTouchInput))
         IF (jexc <> 0) THEN
-            TouchButtonsListBuilder__m_add_1__pO = 0
+            TouchButtonsListBuilder__m_add_1__pO__xBaseTouchInput = 0
             EXIT FUNCTION
         END IF
-    TouchButtonsListBuilder__m_add_1__pO = 0
+    TouchButtonsListBuilder__m_add_1__pO__xBaseTouchInput = 0
     EXIT FUNCTION
 END FUNCTION
 

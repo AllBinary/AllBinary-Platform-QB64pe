@@ -77,11 +77,11 @@ FUNCTION ScreenListenerHandler__s_getInstance_0&&
     ScreenListenerHandler__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ScreenListenerHandler__m_setListener_1__pO&& (this AS _INTEGER64, p_screenListenerInterface AS _INTEGER64)
+FUNCTION ScreenListenerHandler__m_setListener_1__pO__xScreenListenerInterface&& (this AS _INTEGER64, p_screenListenerInterface AS _INTEGER64)
     DIM l_screenListenerInterface AS _INTEGER64
     l_screenListenerInterface = p_screenListenerInterface
         jdis = ScreenListenerHandler__uset_screenListenerInterface((this), (l_screenListenerInterface))
-    ScreenListenerHandler__m_setListener_1__pO = 0
+    ScreenListenerHandler__m_setListener_1__pO__xScreenListenerInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ScreenListenerHandler__m_fireWithState_1__pZ&& (this AS _INTEGER64, p_isFullScreen AS _INTEGER64)

@@ -87,7 +87,7 @@ FUNCTION InputAutomationJFrame__init_0&& (this AS _INTEGER64)
             InputAutomationJFrame__init_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = InputAutomationJFrame__uset_helpSet((this), jm_getHelpSet_1__hO(JavaHelpUtil__s_getInstance_0, (l_url)))
+        jdis = InputAutomationJFrame__uset_helpSet((this), jm_getHelpSet_1__hO__xURL(JavaHelpUtil__s_getInstance_0, (l_url)))
         IF (jexc <> 0) THEN
             InputAutomationJFrame__init_0 = 0
             EXIT FUNCTION
@@ -127,26 +127,26 @@ FUNCTION InputAutomationJFrame__new_0&&
     InputAutomationJFrame__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationJFrame__m_helpSetAdded_1__pO&& (this AS _INTEGER64, p_helpSetEvent AS _INTEGER64)
+FUNCTION InputAutomationJFrame__m_helpSetAdded_1__pO__xHelpSetEvent&& (this AS _INTEGER64, p_helpSetEvent AS _INTEGER64)
     DIM l_helpSetEvent AS _INTEGER64
     l_helpSetEvent = p_helpSetEvent
         jdis = jm_add_1__hU(InputAutomationJFrame__uget_helpSet((this)), jm_getHelpSet_0((l_helpSetEvent)))
         IF (jexc <> 0) THEN
-            InputAutomationJFrame__m_helpSetAdded_1__pO = 0
+            InputAutomationJFrame__m_helpSetAdded_1__pO__xHelpSetEvent = 0
             EXIT FUNCTION
         END IF
-    InputAutomationJFrame__m_helpSetAdded_1__pO = 0
+    InputAutomationJFrame__m_helpSetAdded_1__pO__xHelpSetEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationJFrame__m_helpSetRemoved_1__pO&& (this AS _INTEGER64, p_helpSetEvent AS _INTEGER64)
+FUNCTION InputAutomationJFrame__m_helpSetRemoved_1__pO__xHelpSetEvent&& (this AS _INTEGER64, p_helpSetEvent AS _INTEGER64)
     DIM l_helpSetEvent AS _INTEGER64
     l_helpSetEvent = p_helpSetEvent
         jdis = jm_remove_1__hU(InputAutomationJFrame__uget_helpSet((this)), jm_getHelpSet_0((l_helpSetEvent)))
         IF (jexc <> 0) THEN
-            InputAutomationJFrame__m_helpSetRemoved_1__pO = 0
+            InputAutomationJFrame__m_helpSetRemoved_1__pO__xHelpSetEvent = 0
             EXIT FUNCTION
         END IF
-    InputAutomationJFrame__m_helpSetRemoved_1__pO = 0
+    InputAutomationJFrame__m_helpSetRemoved_1__pO__xHelpSetEvent = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputAutomationJFrame__m_init_0&& (this AS _INTEGER64)
@@ -298,7 +298,7 @@ FUNCTION InputAutomationJFrame__m_initComponents_0&& (this AS _INTEGER64)
             InputAutomationJFrame__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setMinimumSize_1__hO(InputAutomationJFrame__uget_noModuleSelectedJDialog((this)), Dimension__new_2(200, 100))
+        jdis = jm_setMinimumSize_1__hO__xDimension(InputAutomationJFrame__uget_noModuleSelectedJDialog((this)), Dimension__new_2(200, 100))
         IF (jexc <> 0) THEN
             InputAutomationJFrame__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -313,12 +313,12 @@ FUNCTION InputAutomationJFrame__m_initComponents_0&& (this AS _INTEGER64)
             InputAutomationJFrame__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setLayout_1__hO(jm_getContentPane_0(InputAutomationJFrame__uget_noModuleSelectedJDialog((this))), (l_noModuleSelectedJDialogLayout))
+        jdis = jm_setLayout_1__hO__xGroupLayout(jm_getContentPane_0(InputAutomationJFrame__uget_noModuleSelectedJDialog((this))), (l_noModuleSelectedJDialogLayout))
         IF (jexc <> 0) THEN
             InputAutomationJFrame__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setHorizontalGroup_1__hU((l_noModuleSelectedJDialogLayout), jm_addGroup_1__hU(jm_createParallelGroup_1__hU((l_noModuleSelectedJDialogLayout), jgetf_LEADING(GroupLayout__sget_Alignment)), jm_addContainerGap_2__hUI(jm_addComponent_1__hO(jm_addContainerGap_0(jm_createSequentialGroup_0((l_noModuleSelectedJDialogLayout))), InputAutomationJFrame__uget_noModuleSelectedJLabel((this))), GroupLayout__sget_DEFAULT_SIZE, Short__sget_MAX_VALUE)))
+        jdis = jm_setHorizontalGroup_1__hU((l_noModuleSelectedJDialogLayout), jm_addGroup_1__hU(jm_createParallelGroup_1__hU((l_noModuleSelectedJDialogLayout), jgetf_LEADING(GroupLayout__sget_Alignment)), jm_addContainerGap_2__hUI(jm_addComponent_1__hO__xJLabel(jm_addContainerGap_0(jm_createSequentialGroup_0((l_noModuleSelectedJDialogLayout))), InputAutomationJFrame__uget_noModuleSelectedJLabel((this))), GroupLayout__sget_DEFAULT_SIZE, Short__sget_MAX_VALUE)))
         IF (jexc <> 0) THEN
             InputAutomationJFrame__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -333,7 +333,7 @@ FUNCTION InputAutomationJFrame__m_initComponents_0&& (this AS _INTEGER64)
             InputAutomationJFrame__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setMinimumSize_1__hO((this), Dimension__new_2(325, 215))
+        jdis = jm_setMinimumSize_1__hO__xDimension((this), Dimension__new_2(325, 215))
         IF (jexc <> 0) THEN
             InputAutomationJFrame__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -343,27 +343,27 @@ FUNCTION InputAutomationJFrame__m_initComponents_0&& (this AS _INTEGER64)
             InputAutomationJFrame__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = InputAutomationJFrame__u_addWindowFocusListener_1__hO((this), InputAutomationJFrame_1__new_1((this)))
+        jdis = InputAutomationJFrame__u_addWindowFocusListener_1__hO__xWindowFocusListener((this), InputAutomationJFrame_1__new_1((this)))
         IF (jexc <> 0) THEN
             InputAutomationJFrame__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = InputAutomationJFrame__u_addFocusListener_1__hO((this), InputAutomationJFrame_2__new_1((this)))
+        jdis = InputAutomationJFrame__u_addFocusListener_1__hO__xFocusAdapter((this), InputAutomationJFrame_2__new_1((this)))
         IF (jexc <> 0) THEN
             InputAutomationJFrame__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setMinimumSize_1__hO(InputAutomationJFrame__uget_gameRobotJTabbedPane((this)), Dimension__new_2(320, 200))
+        jdis = jm_setMinimumSize_1__hO__xDimension(InputAutomationJFrame__uget_gameRobotJTabbedPane((this)), Dimension__new_2(320, 200))
         IF (jexc <> 0) THEN
             InputAutomationJFrame__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setMinimumSize_1__hO(InputAutomationJFrame__uget_inputAutomationModuleJList((this)), Dimension__new_2(200, 0))
+        jdis = jm_setMinimumSize_1__hO__xDimension(InputAutomationJFrame__uget_inputAutomationModuleJList((this)), Dimension__new_2(200, 0))
         IF (jexc <> 0) THEN
             InputAutomationJFrame__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addListSelectionListener_1__hO(InputAutomationJFrame__uget_inputAutomationModuleJList((this)), InputAutomationJFrame_3__new_1((this)))
+        jdis = jm_addListSelectionListener_1__hO__xListSelectionListener(InputAutomationJFrame__uget_inputAutomationModuleJList((this)), InputAutomationJFrame_3__new_1((this)))
         IF (jexc <> 0) THEN
             InputAutomationJFrame__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -378,7 +378,7 @@ FUNCTION InputAutomationJFrame__m_initComponents_0&& (this AS _INTEGER64)
             InputAutomationJFrame__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setLayout_1__hO(InputAutomationJFrame__uget_inputAutomationModuleJPanel((this)), (l_inputAutomationModuleJPanelLayout))
+        jdis = jm_setLayout_1__hO__xGroupLayout(InputAutomationJFrame__uget_inputAutomationModuleJPanel((this)), (l_inputAutomationModuleJPanelLayout))
         IF (jexc <> 0) THEN
             InputAutomationJFrame__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -393,7 +393,7 @@ FUNCTION InputAutomationJFrame__m_initComponents_0&& (this AS _INTEGER64)
             InputAutomationJFrame__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addTab_2__hSO(InputAutomationJFrame__uget_gameRobotJTabbedPane((this)), jr_str("Modules"), InputAutomationJFrame__uget_inputAutomationModuleJPanel((this)))
+        jdis = jm_addTab_2__hSO__xString_JPanel(InputAutomationJFrame__uget_gameRobotJTabbedPane((this)), jr_str("Modules"), InputAutomationJFrame__uget_inputAutomationModuleJPanel((this)))
         IF (jexc <> 0) THEN
             InputAutomationJFrame__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -403,7 +403,7 @@ FUNCTION InputAutomationJFrame__m_initComponents_0&& (this AS _INTEGER64)
             InputAutomationJFrame__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setLayout_1__hO(InputAutomationJFrame__uget_automationModuleConfigurationJPanel((this)), (l_automationModuleConfigurationJPanelLayout))
+        jdis = jm_setLayout_1__hO__xGroupLayout(InputAutomationJFrame__uget_automationModuleConfigurationJPanel((this)), (l_automationModuleConfigurationJPanelLayout))
         IF (jexc <> 0) THEN
             InputAutomationJFrame__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -418,7 +418,7 @@ FUNCTION InputAutomationJFrame__m_initComponents_0&& (this AS _INTEGER64)
             InputAutomationJFrame__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addTab_2__hSO(InputAutomationJFrame__uget_gameRobotJTabbedPane((this)), jr_str("Configuration"), InputAutomationJFrame__uget_automationModuleConfigurationJPanel((this)))
+        jdis = jm_addTab_2__hSO__xString_JPanel(InputAutomationJFrame__uget_gameRobotJTabbedPane((this)), jr_str("Configuration"), InputAutomationJFrame__uget_automationModuleConfigurationJPanel((this)))
         IF (jexc <> 0) THEN
             InputAutomationJFrame__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -438,7 +438,7 @@ FUNCTION InputAutomationJFrame__m_initComponents_0&& (this AS _INTEGER64)
             InputAutomationJFrame__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addActionListener_1__hO(InputAutomationJFrame__uget_startJMenuItem((this)), InputAutomationJFrame_4__new_1((this)))
+        jdis = jm_addActionListener_1__hO__xActionListener(InputAutomationJFrame__uget_startJMenuItem((this)), InputAutomationJFrame_4__new_1((this)))
         IF (jexc <> 0) THEN
             InputAutomationJFrame__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -453,7 +453,7 @@ FUNCTION InputAutomationJFrame__m_initComponents_0&& (this AS _INTEGER64)
             InputAutomationJFrame__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addActionListener_1__hO(InputAutomationJFrame__uget_stopJMenuItem((this)), InputAutomationJFrame_5__new_1((this)))
+        jdis = jm_addActionListener_1__hO__xActionListener(InputAutomationJFrame__uget_stopJMenuItem((this)), InputAutomationJFrame_5__new_1((this)))
         IF (jexc <> 0) THEN
             InputAutomationJFrame__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -473,7 +473,7 @@ FUNCTION InputAutomationJFrame__m_initComponents_0&& (this AS _INTEGER64)
             InputAutomationJFrame__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addActionListener_1__hO(InputAutomationJFrame__uget_optionsJMenu((this)), InputAutomationJFrame_6__new_1((this)))
+        jdis = jm_addActionListener_1__hO__xActionListener(InputAutomationJFrame__uget_optionsJMenu((this)), InputAutomationJFrame_6__new_1((this)))
         IF (jexc <> 0) THEN
             InputAutomationJFrame__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -493,7 +493,7 @@ FUNCTION InputAutomationJFrame__m_initComponents_0&& (this AS _INTEGER64)
             InputAutomationJFrame__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addActionListener_1__hO(InputAutomationJFrame__uget_stopOnFocusJCheckBoxMenuItem((this)), InputAutomationJFrame_7__new_1((this)))
+        jdis = jm_addActionListener_1__hO__xActionListener(InputAutomationJFrame__uget_stopOnFocusJCheckBoxMenuItem((this)), InputAutomationJFrame_7__new_1((this)))
         IF (jexc <> 0) THEN
             InputAutomationJFrame__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -518,7 +518,7 @@ FUNCTION InputAutomationJFrame__m_initComponents_0&& (this AS _INTEGER64)
             InputAutomationJFrame__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addActionListener_1__hO(InputAutomationJFrame__uget_helpJMenuItem((this)), InputAutomationJFrame_8__new_1((this)))
+        jdis = jm_addActionListener_1__hO__xActionListener(InputAutomationJFrame__uget_helpJMenuItem((this)), InputAutomationJFrame_8__new_1((this)))
         IF (jexc <> 0) THEN
             InputAutomationJFrame__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -533,7 +533,7 @@ FUNCTION InputAutomationJFrame__m_initComponents_0&& (this AS _INTEGER64)
             InputAutomationJFrame__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addActionListener_1__hO(InputAutomationJFrame__uget_updatesJMenuItem((this)), InputAutomationJFrame_9__new_1((this)))
+        jdis = jm_addActionListener_1__hO__xActionListener(InputAutomationJFrame__uget_updatesJMenuItem((this)), InputAutomationJFrame_9__new_1((this)))
         IF (jexc <> 0) THEN
             InputAutomationJFrame__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -548,7 +548,7 @@ FUNCTION InputAutomationJFrame__m_initComponents_0&& (this AS _INTEGER64)
             InputAutomationJFrame__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addActionListener_1__hO(InputAutomationJFrame__uget_subscriptionJMenuItem((this)), InputAutomationJFrame_10__new_1((this)))
+        jdis = jm_addActionListener_1__hO__xActionListener(InputAutomationJFrame__uget_subscriptionJMenuItem((this)), InputAutomationJFrame_10__new_1((this)))
         IF (jexc <> 0) THEN
             InputAutomationJFrame__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -563,7 +563,7 @@ FUNCTION InputAutomationJFrame__m_initComponents_0&& (this AS _INTEGER64)
             InputAutomationJFrame__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addActionListener_1__hO(InputAutomationJFrame__uget_modulesJMenuItem((this)), InputAutomationJFrame_11__new_1((this)))
+        jdis = jm_addActionListener_1__hO__xActionListener(InputAutomationJFrame__uget_modulesJMenuItem((this)), InputAutomationJFrame_11__new_1((this)))
         IF (jexc <> 0) THEN
             InputAutomationJFrame__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -578,7 +578,7 @@ FUNCTION InputAutomationJFrame__m_initComponents_0&& (this AS _INTEGER64)
             InputAutomationJFrame__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addActionListener_1__hO(InputAutomationJFrame__uget_aboutJMenuItem((this)), InputAutomationJFrame_12__new_1((this)))
+        jdis = jm_addActionListener_1__hO__xActionListener(InputAutomationJFrame__uget_aboutJMenuItem((this)), InputAutomationJFrame_12__new_1((this)))
         IF (jexc <> 0) THEN
             InputAutomationJFrame__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -603,7 +603,7 @@ FUNCTION InputAutomationJFrame__m_initComponents_0&& (this AS _INTEGER64)
             InputAutomationJFrame__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setLayout_1__hO(InputAutomationJFrame__u_getContentPane_0((this)), (l_layout))
+        jdis = jm_setLayout_1__hO__xGroupLayout(InputAutomationJFrame__u_getContentPane_0((this)), (l_layout))
         IF (jexc <> 0) THEN
             InputAutomationJFrame__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -626,7 +626,7 @@ FUNCTION InputAutomationJFrame__m_initComponents_0&& (this AS _INTEGER64)
     InputAutomationJFrame__m_initComponents_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationJFrame__m_subscriptionJMenuItemActionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION InputAutomationJFrame__m_subscriptionJMenuItemActionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_evt = p_evt
@@ -642,18 +642,18 @@ FUNCTION InputAutomationJFrame__m_subscriptionJMenuItemActionPerformed_1__pO&& (
             jexc = 0
             jdis = jm_put_4__hSOSU(InputAutomationJFrame__uget_logUtil((this)), jgetf_EXCEPTION(InputAutomationJFrame__uget_commonStrings((this))), (this), jr_str("subscriptionJMenuItemActionPerformed"), (l_e))
             IF (jexc <> 0) THEN
-                InputAutomationJFrame__m_subscriptionJMenuItemActionPerformed_1__pO = 0
+                InputAutomationJFrame__m_subscriptionJMenuItemActionPerformed_1__pO__xActionEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            InputAutomationJFrame__m_subscriptionJMenuItemActionPerformed_1__pO = 0
+            InputAutomationJFrame__m_subscriptionJMenuItemActionPerformed_1__pO__xActionEvent = 0
             EXIT FUNCTION
         END IF
-    InputAutomationJFrame__m_subscriptionJMenuItemActionPerformed_1__pO = 0
+    InputAutomationJFrame__m_subscriptionJMenuItemActionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationJFrame__m_updatesJMenuItemActionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION InputAutomationJFrame__m_updatesJMenuItemActionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_evt = p_evt
@@ -669,40 +669,40 @@ FUNCTION InputAutomationJFrame__m_updatesJMenuItemActionPerformed_1__pO&& (this 
             jexc = 0
             jdis = jm_put_4__hSOSU(InputAutomationJFrame__uget_logUtil((this)), jgetf_EXCEPTION(InputAutomationJFrame__uget_commonStrings((this))), (this), jr_str("updatesJMenuItemActionPerformed"), (l_e))
             IF (jexc <> 0) THEN
-                InputAutomationJFrame__m_updatesJMenuItemActionPerformed_1__pO = 0
+                InputAutomationJFrame__m_updatesJMenuItemActionPerformed_1__pO__xActionEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            InputAutomationJFrame__m_updatesJMenuItemActionPerformed_1__pO = 0
+            InputAutomationJFrame__m_updatesJMenuItemActionPerformed_1__pO__xActionEvent = 0
             EXIT FUNCTION
         END IF
-    InputAutomationJFrame__m_updatesJMenuItemActionPerformed_1__pO = 0
+    InputAutomationJFrame__m_updatesJMenuItemActionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationJFrame__m_aboutJMenuItemActionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION InputAutomationJFrame__m_aboutJMenuItemActionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     DIM l_textJDialog AS _INTEGER64
     l_evt = p_evt
         l_textJDialog = BasicTextJDialog__new_1(jr_str("Copyright (c) 2002-2007 AllBinary"))
         IF (jexc <> 0) THEN
-            InputAutomationJFrame__m_aboutJMenuItemActionPerformed_1__pO = 0
+            InputAutomationJFrame__m_aboutJMenuItemActionPerformed_1__pO__xActionEvent = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setVisible_1__hZ((l_textJDialog), 1)
         IF (jexc <> 0) THEN
-            InputAutomationJFrame__m_aboutJMenuItemActionPerformed_1__pO = 0
+            InputAutomationJFrame__m_aboutJMenuItemActionPerformed_1__pO__xActionEvent = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setLocationRelativeTo_1__hO((l_textJDialog), (this))
         IF (jexc <> 0) THEN
-            InputAutomationJFrame__m_aboutJMenuItemActionPerformed_1__pO = 0
+            InputAutomationJFrame__m_aboutJMenuItemActionPerformed_1__pO__xActionEvent = 0
             EXIT FUNCTION
         END IF
-    InputAutomationJFrame__m_aboutJMenuItemActionPerformed_1__pO = 0
+    InputAutomationJFrame__m_aboutJMenuItemActionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationJFrame__m_modulesJMenuItemActionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION InputAutomationJFrame__m_modulesJMenuItemActionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_evt = p_evt
@@ -718,84 +718,84 @@ FUNCTION InputAutomationJFrame__m_modulesJMenuItemActionPerformed_1__pO&& (this 
             jexc = 0
             jdis = jm_put_4__hSOSU(InputAutomationJFrame__uget_logUtil((this)), jgetf_EXCEPTION(InputAutomationJFrame__uget_commonStrings((this))), (this), jr_str("modulesJMenuItemActionPerformed"), (l_e))
             IF (jexc <> 0) THEN
-                InputAutomationJFrame__m_modulesJMenuItemActionPerformed_1__pO = 0
+                InputAutomationJFrame__m_modulesJMenuItemActionPerformed_1__pO__xActionEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            InputAutomationJFrame__m_modulesJMenuItemActionPerformed_1__pO = 0
+            InputAutomationJFrame__m_modulesJMenuItemActionPerformed_1__pO__xActionEvent = 0
             EXIT FUNCTION
         END IF
-    InputAutomationJFrame__m_modulesJMenuItemActionPerformed_1__pO = 0
+    InputAutomationJFrame__m_modulesJMenuItemActionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationJFrame__m_helpJMenuItemActionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION InputAutomationJFrame__m_helpJMenuItemActionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
         jdis = jm_show_1__hO(JavaHelpUtil__s_getInstance_0, InputAutomationJFrame__uget_helpSet((this)))
         IF (jexc <> 0) THEN
-            InputAutomationJFrame__m_helpJMenuItemActionPerformed_1__pO = 0
+            InputAutomationJFrame__m_helpJMenuItemActionPerformed_1__pO__xActionEvent = 0
             EXIT FUNCTION
         END IF
-    InputAutomationJFrame__m_helpJMenuItemActionPerformed_1__pO = 0
+    InputAutomationJFrame__m_helpJMenuItemActionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationJFrame__m_stopOnFocusJCheckBoxMenuItemActionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION InputAutomationJFrame__m_stopOnFocusJCheckBoxMenuItemActionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-    InputAutomationJFrame__m_stopOnFocusJCheckBoxMenuItemActionPerformed_1__pO = 0
+    InputAutomationJFrame__m_stopOnFocusJCheckBoxMenuItemActionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationJFrame__m_optionsJMenuActionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION InputAutomationJFrame__m_optionsJMenuActionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-    InputAutomationJFrame__m_optionsJMenuActionPerformed_1__pO = 0
+    InputAutomationJFrame__m_optionsJMenuActionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationJFrame__m_formWindowLostFocus_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION InputAutomationJFrame__m_formWindowLostFocus_1__pO__xAwtWindowEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
         jdis = jm_putF_3__hSOS(InputAutomationJFrame__uget_logUtil((this)), jr_str("Nothing"), (this), jr_str("focusLost"))
         IF (jexc <> 0) THEN
-            InputAutomationJFrame__m_formWindowLostFocus_1__pO = 0
+            InputAutomationJFrame__m_formWindowLostFocus_1__pO__xAwtWindowEvent = 0
             EXIT FUNCTION
         END IF
-    InputAutomationJFrame__m_formWindowLostFocus_1__pO = 0
+    InputAutomationJFrame__m_formWindowLostFocus_1__pO__xAwtWindowEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationJFrame__m_formWindowGainedFocus_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION InputAutomationJFrame__m_formWindowGainedFocus_1__pO__xAwtWindowEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
         IF (jm_isSelected_0(InputAutomationJFrame__uget_stopOnFocusJCheckBoxMenuItem((this))) <> 0) THEN
             jdis = jm_putF_3__hSOS(InputAutomationJFrame__uget_logUtil((this)), jr_str("Stopping"), (this), jr_str("focusGained"))
             IF (jexc <> 0) THEN
-                InputAutomationJFrame__m_formWindowGainedFocus_1__pO = 0
+                InputAutomationJFrame__m_formWindowGainedFocus_1__pO__xAwtWindowEvent = 0
                 EXIT FUNCTION
             END IF
             IF (InputAutomationJFrame__uget_runnableInterface((this)) <> 0) THEN
                 jdis = jm_setRunning_1__hZ(InputAutomationJFrame__uget_runnableInterface((this)), 0)
                 IF (jexc <> 0) THEN
-                    InputAutomationJFrame__m_formWindowGainedFocus_1__pO = 0
+                    InputAutomationJFrame__m_formWindowGainedFocus_1__pO__xAwtWindowEvent = 0
                     EXIT FUNCTION
                 END IF
             END IF
         END IF
-    InputAutomationJFrame__m_formWindowGainedFocus_1__pO = 0
+    InputAutomationJFrame__m_formWindowGainedFocus_1__pO__xAwtWindowEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationJFrame__m_formFocusLost_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION InputAutomationJFrame__m_formFocusLost_1__pO__xAwtFocusEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-    InputAutomationJFrame__m_formFocusLost_1__pO = 0
+    InputAutomationJFrame__m_formFocusLost_1__pO__xAwtFocusEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationJFrame__m_formFocusGained_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION InputAutomationJFrame__m_formFocusGained_1__pO__xAwtFocusEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-    InputAutomationJFrame__m_formFocusGained_1__pO = 0
+    InputAutomationJFrame__m_formFocusGained_1__pO__xAwtFocusEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationJFrame__m_inputAutomationModuleJListValueChanged_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION InputAutomationJFrame__m_inputAutomationModuleJListValueChanged_1__pO__xListSelectionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     DIM l_gameAutomationRobotModuleNameString AS _INTEGER64
     DIM l_layout AS _INTEGER64
@@ -852,42 +852,42 @@ FUNCTION InputAutomationJFrame__m_inputAutomationModuleJListValueChanged_1__pO&&
             jexc = 0
             jdis = jm_put_4__hSOSU(InputAutomationJFrame__uget_logUtil((this)), jgetf_EXCEPTION(InputAutomationJFrame__uget_commonStrings((this))), (this), jr_str("gameAutomationRobotModuleJListValueChanged"), (l_e))
             IF (jexc <> 0) THEN
-                InputAutomationJFrame__m_inputAutomationModuleJListValueChanged_1__pO = 0
+                InputAutomationJFrame__m_inputAutomationModuleJListValueChanged_1__pO__xListSelectionEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            InputAutomationJFrame__m_inputAutomationModuleJListValueChanged_1__pO = 0
+            InputAutomationJFrame__m_inputAutomationModuleJListValueChanged_1__pO__xListSelectionEvent = 0
             EXIT FUNCTION
         END IF
-    InputAutomationJFrame__m_inputAutomationModuleJListValueChanged_1__pO = 0
+    InputAutomationJFrame__m_inputAutomationModuleJListValueChanged_1__pO__xListSelectionEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationJFrame__m_stopJMenuItemActionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION InputAutomationJFrame__m_stopJMenuItemActionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
         IF (InputAutomationJFrame__uget_runnableInterface((this)) <> 0) THEN
             jdis = jm_setRunning_1__hZ(InputAutomationJFrame__uget_runnableInterface((this)), 0)
             IF (jexc <> 0) THEN
-                InputAutomationJFrame__m_stopJMenuItemActionPerformed_1__pO = 0
+                InputAutomationJFrame__m_stopJMenuItemActionPerformed_1__pO__xActionEvent = 0
                 EXIT FUNCTION
             END IF
         ELSE
             jdis = jm_setVisible_1__hZ(InputAutomationJFrame__uget_noModuleSelectedJDialog((this)), 1)
             IF (jexc <> 0) THEN
-                InputAutomationJFrame__m_stopJMenuItemActionPerformed_1__pO = 0
+                InputAutomationJFrame__m_stopJMenuItemActionPerformed_1__pO__xActionEvent = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_setLocationRelativeTo_1__hO(InputAutomationJFrame__uget_noModuleSelectedJDialog((this)), (this))
             IF (jexc <> 0) THEN
-                InputAutomationJFrame__m_stopJMenuItemActionPerformed_1__pO = 0
+                InputAutomationJFrame__m_stopJMenuItemActionPerformed_1__pO__xActionEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
-    InputAutomationJFrame__m_stopJMenuItemActionPerformed_1__pO = 0
+    InputAutomationJFrame__m_stopJMenuItemActionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationJFrame__m_startJMenuItemActionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION InputAutomationJFrame__m_startJMenuItemActionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_evt = p_evt
@@ -949,15 +949,15 @@ FUNCTION InputAutomationJFrame__m_startJMenuItemActionPerformed_1__pO&& (this AS
             jexc = 0
             jdis = jm_put_4__hSOSU(InputAutomationJFrame__uget_logUtil((this)), jgetf_EXCEPTION(InputAutomationJFrame__uget_commonStrings((this))), (this), jr_str("startJMenuItemActionPerformed"), (l_e))
             IF (jexc <> 0) THEN
-                InputAutomationJFrame__m_startJMenuItemActionPerformed_1__pO = 0
+                InputAutomationJFrame__m_startJMenuItemActionPerformed_1__pO__xActionEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            InputAutomationJFrame__m_startJMenuItemActionPerformed_1__pO = 0
+            InputAutomationJFrame__m_startJMenuItemActionPerformed_1__pO__xActionEvent = 0
             EXIT FUNCTION
         END IF
-    InputAutomationJFrame__m_startJMenuItemActionPerformed_1__pO = 0
+    InputAutomationJFrame__m_startJMenuItemActionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputAutomationJFrame__s_getInstance_0&&
@@ -997,7 +997,7 @@ FUNCTION InputAutomationJFrame__s_create_1__pO&& (p_inputAutomationBundleActivat
             InputAutomationJFrame__s_create_1__pO = 0
             EXIT FUNCTION
         END IF
-        jdis = URLGLOBALS__s_init_1__hO((l_appUrlGlobals))
+        jdis = URLGLOBALS__s_init_1__hO__xAppUrlGlobals((l_appUrlGlobals))
         IF (jexc <> 0) THEN
             InputAutomationJFrame__s_create_1__pO = 0
             EXIT FUNCTION
@@ -1007,7 +1007,7 @@ FUNCTION InputAutomationJFrame__s_create_1__pO&& (p_inputAutomationBundleActivat
             InputAutomationJFrame__s_create_1__pO = 0
             EXIT FUNCTION
         END IF
-        jdis = EventQueue__s_invokeLater_1__hO(InputAutomationJFrame_13__new_2(0, (l_inputAutomationBundleActivatorListenerInterface)))
+        jdis = EventQueue__s_invokeLater_1__hO__xARunnable(InputAutomationJFrame_13__new_2(0, (l_inputAutomationBundleActivatorListenerInterface)))
         IF (jexc <> 0) THEN
             InputAutomationJFrame__s_create_1__pO = 0
             EXIT FUNCTION
@@ -1033,14 +1033,14 @@ FUNCTION InputAutomationJFrame__m_getAutomationModuleConfigurationJPanel_0&& (th
     InputAutomationJFrame__m_getAutomationModuleConfigurationJPanel_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationJFrame__m_setAutomationModuleConfigurationJPanel_1__pO&& (this AS _INTEGER64, p_automationModuleConfigurationJPanel AS _INTEGER64)
+FUNCTION InputAutomationJFrame__m_setAutomationModuleConfigurationJPanel_1__pO__xJPanel&& (this AS _INTEGER64, p_automationModuleConfigurationJPanel AS _INTEGER64)
     DIM l_automationModuleConfigurationJPanel AS _INTEGER64
     l_automationModuleConfigurationJPanel = p_automationModuleConfigurationJPanel
         jdis = InputAutomationJFrame__uset_automationModuleConfigurationJPanel((this), (l_automationModuleConfigurationJPanel))
-    InputAutomationJFrame__m_setAutomationModuleConfigurationJPanel_1__pO = 0
+    InputAutomationJFrame__m_setAutomationModuleConfigurationJPanel_1__pO__xJPanel = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationJFrame__m_onAdd_1__pO&& (this AS _INTEGER64, p_inputAutomationRobotChangeEvent AS _INTEGER64)
+FUNCTION InputAutomationJFrame__m_onAdd_1__pO__xInputAutomationRobotChangeEvent&& (this AS _INTEGER64, p_inputAutomationRobotChangeEvent AS _INTEGER64)
     DIM l_inputAutomationRobotChangeEvent AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_inputAutomationRobotChangeEvent = p_inputAutomationRobotChangeEvent
@@ -1060,18 +1060,18 @@ FUNCTION InputAutomationJFrame__m_onAdd_1__pO&& (this AS _INTEGER64, p_inputAuto
             jexc = 0
             jdis = jm_put_4__hSOSU(InputAutomationJFrame__uget_logUtil((this)), jgetf_EXCEPTION(InputAutomationJFrame__uget_commonStrings((this))), (this), jr_str("onAdd"), (l_e))
             IF (jexc <> 0) THEN
-                InputAutomationJFrame__m_onAdd_1__pO = 0
+                InputAutomationJFrame__m_onAdd_1__pO__xInputAutomationRobotChangeEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            InputAutomationJFrame__m_onAdd_1__pO = 0
+            InputAutomationJFrame__m_onAdd_1__pO__xInputAutomationRobotChangeEvent = 0
             EXIT FUNCTION
         END IF
-    InputAutomationJFrame__m_onAdd_1__pO = 0
+    InputAutomationJFrame__m_onAdd_1__pO__xInputAutomationRobotChangeEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationJFrame__m_onRemove_1__pO&& (this AS _INTEGER64, p_inputAutomationRobotChangeEvent AS _INTEGER64)
+FUNCTION InputAutomationJFrame__m_onRemove_1__pO__xInputAutomationRobotChangeEvent&& (this AS _INTEGER64, p_inputAutomationRobotChangeEvent AS _INTEGER64)
     DIM l_inputAutomationRobotChangeEvent AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_inputAutomationRobotChangeEvent = p_inputAutomationRobotChangeEvent
@@ -1091,18 +1091,18 @@ FUNCTION InputAutomationJFrame__m_onRemove_1__pO&& (this AS _INTEGER64, p_inputA
             jexc = 0
             jdis = jm_put_4__hSOSU(InputAutomationJFrame__uget_logUtil((this)), jgetf_EXCEPTION(InputAutomationJFrame__uget_commonStrings((this))), (this), jr_str("onRemove"), (l_e))
             IF (jexc <> 0) THEN
-                InputAutomationJFrame__m_onRemove_1__pO = 0
+                InputAutomationJFrame__m_onRemove_1__pO__xInputAutomationRobotChangeEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            InputAutomationJFrame__m_onRemove_1__pO = 0
+            InputAutomationJFrame__m_onRemove_1__pO__xInputAutomationRobotChangeEvent = 0
             EXIT FUNCTION
         END IF
-    InputAutomationJFrame__m_onRemove_1__pO = 0
+    InputAutomationJFrame__m_onRemove_1__pO__xInputAutomationRobotChangeEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationJFrame__m_onAdd_1__pO&& (this AS _INTEGER64, p_inputAutomationConfigurationChangeEvent AS _INTEGER64)
+FUNCTION InputAutomationJFrame__m_onAdd_1__pO__xInputAutomationConfigurationModuleChangeEvent&& (this AS _INTEGER64, p_inputAutomationConfigurationChangeEvent AS _INTEGER64)
     DIM l_inputAutomationConfigurationChangeEvent AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_inputAutomationConfigurationChangeEvent = p_inputAutomationConfigurationChangeEvent
@@ -1126,18 +1126,18 @@ FUNCTION InputAutomationJFrame__m_onAdd_1__pO&& (this AS _INTEGER64, p_inputAuto
             jexc = 0
             jdis = jm_put_4__hSOSU(InputAutomationJFrame__uget_logUtil((this)), jgetf_EXCEPTION(InputAutomationJFrame__uget_commonStrings((this))), (this), jr_str("onAdd"), (l_e))
             IF (jexc <> 0) THEN
-                InputAutomationJFrame__m_onAdd_1__pO = 0
+                InputAutomationJFrame__m_onAdd_1__pO__xInputAutomationConfigurationModuleChangeEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            InputAutomationJFrame__m_onAdd_1__pO = 0
+            InputAutomationJFrame__m_onAdd_1__pO__xInputAutomationConfigurationModuleChangeEvent = 0
             EXIT FUNCTION
         END IF
-    InputAutomationJFrame__m_onAdd_1__pO = 0
+    InputAutomationJFrame__m_onAdd_1__pO__xInputAutomationConfigurationModuleChangeEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationJFrame__m_onRemove_1__pO&& (this AS _INTEGER64, p_inputAutomationConfigurationChangeEvent AS _INTEGER64)
+FUNCTION InputAutomationJFrame__m_onRemove_1__pO__xInputAutomationConfigurationModuleChangeEvent&& (this AS _INTEGER64, p_inputAutomationConfigurationChangeEvent AS _INTEGER64)
     DIM l_inputAutomationConfigurationChangeEvent AS _INTEGER64
     DIM l_inputAutomationConfiguration AS _INTEGER64
     DIM l_inputAutomationModuleConfigurationList AS _INTEGER64
@@ -1196,15 +1196,15 @@ FUNCTION InputAutomationJFrame__m_onRemove_1__pO&& (this AS _INTEGER64, p_inputA
             jexc = 0
             jdis = jm_put_4__hSOSU(InputAutomationJFrame__uget_logUtil((this)), jgetf_EXCEPTION(InputAutomationJFrame__uget_commonStrings((this))), (this), jr_str("onRemove"), (l_e))
             IF (jexc <> 0) THEN
-                InputAutomationJFrame__m_onRemove_1__pO = 0
+                InputAutomationJFrame__m_onRemove_1__pO__xInputAutomationConfigurationModuleChangeEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            InputAutomationJFrame__m_onRemove_1__pO = 0
+            InputAutomationJFrame__m_onRemove_1__pO__xInputAutomationConfigurationModuleChangeEvent = 0
             EXIT FUNCTION
         END IF
-    InputAutomationJFrame__m_onRemove_1__pO = 0
+    InputAutomationJFrame__m_onRemove_1__pO__xInputAutomationConfigurationModuleChangeEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass InputAutomationJFrame_1 extends WindowFocusListener
@@ -1235,26 +1235,26 @@ FUNCTION InputAutomationJFrame_1__new_1&& (p_jouter AS _INTEGER64)
     InputAutomationJFrame_1__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationJFrame_1__m_windowGainedFocus_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION InputAutomationJFrame_1__m_windowGainedFocus_1__pO__xAwtWindowEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = InputAutomationJFrame_1__u_formWindowGainedFocus_1__hU((this), (l_evt))
+                jdis = InputAutomationJFrame_1__u_formWindowGainedFocus_1__hU__xAwtWindowEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    InputAutomationJFrame_1__m_windowGainedFocus_1__pO = 0
+                    InputAutomationJFrame_1__m_windowGainedFocus_1__pO__xAwtWindowEvent = 0
                     EXIT FUNCTION
                 END IF
-    InputAutomationJFrame_1__m_windowGainedFocus_1__pO = 0
+    InputAutomationJFrame_1__m_windowGainedFocus_1__pO__xAwtWindowEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationJFrame_1__m_windowLostFocus_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION InputAutomationJFrame_1__m_windowLostFocus_1__pO__xAwtWindowEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = InputAutomationJFrame_1__u_formWindowLostFocus_1__hU((this), (l_evt))
+                jdis = InputAutomationJFrame_1__u_formWindowLostFocus_1__hU__xAwtWindowEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    InputAutomationJFrame_1__m_windowLostFocus_1__pO = 0
+                    InputAutomationJFrame_1__m_windowLostFocus_1__pO__xAwtWindowEvent = 0
                     EXIT FUNCTION
                 END IF
-    InputAutomationJFrame_1__m_windowLostFocus_1__pO = 0
+    InputAutomationJFrame_1__m_windowLostFocus_1__pO__xAwtWindowEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass InputAutomationJFrame_2 extends FocusAdapter
@@ -1285,26 +1285,26 @@ FUNCTION InputAutomationJFrame_2__new_1&& (p_jouter AS _INTEGER64)
     InputAutomationJFrame_2__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationJFrame_2__m_focusGained_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION InputAutomationJFrame_2__m_focusGained_1__pO__xAwtFocusEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = InputAutomationJFrame_2__u_formFocusGained_1__hU((this), (l_evt))
+                jdis = InputAutomationJFrame_2__u_formFocusGained_1__hU__xAwtWindowEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    InputAutomationJFrame_2__m_focusGained_1__pO = 0
+                    InputAutomationJFrame_2__m_focusGained_1__pO__xAwtFocusEvent = 0
                     EXIT FUNCTION
                 END IF
-    InputAutomationJFrame_2__m_focusGained_1__pO = 0
+    InputAutomationJFrame_2__m_focusGained_1__pO__xAwtFocusEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationJFrame_2__m_focusLost_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION InputAutomationJFrame_2__m_focusLost_1__pO__xAwtFocusEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = InputAutomationJFrame_2__u_formFocusLost_1__hU((this), (l_evt))
+                jdis = InputAutomationJFrame_2__u_formFocusLost_1__hU__xAwtWindowEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    InputAutomationJFrame_2__m_focusLost_1__pO = 0
+                    InputAutomationJFrame_2__m_focusLost_1__pO__xAwtFocusEvent = 0
                     EXIT FUNCTION
                 END IF
-    InputAutomationJFrame_2__m_focusLost_1__pO = 0
+    InputAutomationJFrame_2__m_focusLost_1__pO__xAwtFocusEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass InputAutomationJFrame_3 extends ListSelectionListener
@@ -1335,15 +1335,15 @@ FUNCTION InputAutomationJFrame_3__new_1&& (p_jouter AS _INTEGER64)
     InputAutomationJFrame_3__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationJFrame_3__m_valueChanged_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION InputAutomationJFrame_3__m_valueChanged_1__pO__xListSelectionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = InputAutomationJFrame_3__u_inputAutomationModuleJListValueChanged_1__hU((this), (l_evt))
+                jdis = InputAutomationJFrame_3__u_inputAutomationModuleJListValueChanged_1__hU__xAwtWindowEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    InputAutomationJFrame_3__m_valueChanged_1__pO = 0
+                    InputAutomationJFrame_3__m_valueChanged_1__pO__xListSelectionEvent = 0
                     EXIT FUNCTION
                 END IF
-    InputAutomationJFrame_3__m_valueChanged_1__pO = 0
+    InputAutomationJFrame_3__m_valueChanged_1__pO__xListSelectionEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass InputAutomationJFrame_4 extends ActionListener
@@ -1374,15 +1374,15 @@ FUNCTION InputAutomationJFrame_4__new_1&& (p_jouter AS _INTEGER64)
     InputAutomationJFrame_4__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationJFrame_4__m_actionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION InputAutomationJFrame_4__m_actionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = InputAutomationJFrame_4__u_startJMenuItemActionPerformed_1__hU((this), (l_evt))
+                jdis = InputAutomationJFrame_4__u_startJMenuItemActionPerformed_1__hU__xAwtWindowEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    InputAutomationJFrame_4__m_actionPerformed_1__pO = 0
+                    InputAutomationJFrame_4__m_actionPerformed_1__pO__xActionEvent = 0
                     EXIT FUNCTION
                 END IF
-    InputAutomationJFrame_4__m_actionPerformed_1__pO = 0
+    InputAutomationJFrame_4__m_actionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass InputAutomationJFrame_5 extends ActionListener
@@ -1413,15 +1413,15 @@ FUNCTION InputAutomationJFrame_5__new_1&& (p_jouter AS _INTEGER64)
     InputAutomationJFrame_5__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationJFrame_5__m_actionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION InputAutomationJFrame_5__m_actionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = InputAutomationJFrame_5__u_stopJMenuItemActionPerformed_1__hU((this), (l_evt))
+                jdis = InputAutomationJFrame_5__u_stopJMenuItemActionPerformed_1__hU__xAwtWindowEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    InputAutomationJFrame_5__m_actionPerformed_1__pO = 0
+                    InputAutomationJFrame_5__m_actionPerformed_1__pO__xActionEvent = 0
                     EXIT FUNCTION
                 END IF
-    InputAutomationJFrame_5__m_actionPerformed_1__pO = 0
+    InputAutomationJFrame_5__m_actionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass InputAutomationJFrame_6 extends ActionListener
@@ -1452,15 +1452,15 @@ FUNCTION InputAutomationJFrame_6__new_1&& (p_jouter AS _INTEGER64)
     InputAutomationJFrame_6__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationJFrame_6__m_actionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION InputAutomationJFrame_6__m_actionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = InputAutomationJFrame_6__u_optionsJMenuActionPerformed_1__hU((this), (l_evt))
+                jdis = InputAutomationJFrame_6__u_optionsJMenuActionPerformed_1__hU__xAwtWindowEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    InputAutomationJFrame_6__m_actionPerformed_1__pO = 0
+                    InputAutomationJFrame_6__m_actionPerformed_1__pO__xActionEvent = 0
                     EXIT FUNCTION
                 END IF
-    InputAutomationJFrame_6__m_actionPerformed_1__pO = 0
+    InputAutomationJFrame_6__m_actionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass InputAutomationJFrame_7 extends ActionListener
@@ -1491,15 +1491,15 @@ FUNCTION InputAutomationJFrame_7__new_1&& (p_jouter AS _INTEGER64)
     InputAutomationJFrame_7__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationJFrame_7__m_actionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION InputAutomationJFrame_7__m_actionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = InputAutomationJFrame_7__u_stopOnFocusJCheckBoxMenuItemActionPerformed_1__hU((this), (l_evt))
+                jdis = InputAutomationJFrame_7__u_stopOnFocusJCheckBoxMenuItemActionPerformed_1__hU__xAwtWindowEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    InputAutomationJFrame_7__m_actionPerformed_1__pO = 0
+                    InputAutomationJFrame_7__m_actionPerformed_1__pO__xActionEvent = 0
                     EXIT FUNCTION
                 END IF
-    InputAutomationJFrame_7__m_actionPerformed_1__pO = 0
+    InputAutomationJFrame_7__m_actionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass InputAutomationJFrame_8 extends ActionListener
@@ -1530,15 +1530,15 @@ FUNCTION InputAutomationJFrame_8__new_1&& (p_jouter AS _INTEGER64)
     InputAutomationJFrame_8__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationJFrame_8__m_actionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION InputAutomationJFrame_8__m_actionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = InputAutomationJFrame_8__u_helpJMenuItemActionPerformed_1__hU((this), (l_evt))
+                jdis = InputAutomationJFrame_8__u_helpJMenuItemActionPerformed_1__hU__xAwtWindowEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    InputAutomationJFrame_8__m_actionPerformed_1__pO = 0
+                    InputAutomationJFrame_8__m_actionPerformed_1__pO__xActionEvent = 0
                     EXIT FUNCTION
                 END IF
-    InputAutomationJFrame_8__m_actionPerformed_1__pO = 0
+    InputAutomationJFrame_8__m_actionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass InputAutomationJFrame_9 extends ActionListener
@@ -1569,15 +1569,15 @@ FUNCTION InputAutomationJFrame_9__new_1&& (p_jouter AS _INTEGER64)
     InputAutomationJFrame_9__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationJFrame_9__m_actionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION InputAutomationJFrame_9__m_actionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = InputAutomationJFrame_9__u_updatesJMenuItemActionPerformed_1__hU((this), (l_evt))
+                jdis = InputAutomationJFrame_9__u_updatesJMenuItemActionPerformed_1__hU__xAwtWindowEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    InputAutomationJFrame_9__m_actionPerformed_1__pO = 0
+                    InputAutomationJFrame_9__m_actionPerformed_1__pO__xActionEvent = 0
                     EXIT FUNCTION
                 END IF
-    InputAutomationJFrame_9__m_actionPerformed_1__pO = 0
+    InputAutomationJFrame_9__m_actionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass InputAutomationJFrame_10 extends ActionListener
@@ -1608,15 +1608,15 @@ FUNCTION InputAutomationJFrame_10__new_1&& (p_jouter AS _INTEGER64)
     InputAutomationJFrame_10__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationJFrame_10__m_actionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION InputAutomationJFrame_10__m_actionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = InputAutomationJFrame_10__u_subscriptionJMenuItemActionPerformed_1__hU((this), (l_evt))
+                jdis = InputAutomationJFrame_10__u_subscriptionJMenuItemActionPerformed_1__hU__xAwtWindowEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    InputAutomationJFrame_10__m_actionPerformed_1__pO = 0
+                    InputAutomationJFrame_10__m_actionPerformed_1__pO__xActionEvent = 0
                     EXIT FUNCTION
                 END IF
-    InputAutomationJFrame_10__m_actionPerformed_1__pO = 0
+    InputAutomationJFrame_10__m_actionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass InputAutomationJFrame_11 extends ActionListener
@@ -1647,15 +1647,15 @@ FUNCTION InputAutomationJFrame_11__new_1&& (p_jouter AS _INTEGER64)
     InputAutomationJFrame_11__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationJFrame_11__m_actionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION InputAutomationJFrame_11__m_actionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = InputAutomationJFrame_11__u_modulesJMenuItemActionPerformed_1__hU((this), (l_evt))
+                jdis = InputAutomationJFrame_11__u_modulesJMenuItemActionPerformed_1__hU__xAwtWindowEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    InputAutomationJFrame_11__m_actionPerformed_1__pO = 0
+                    InputAutomationJFrame_11__m_actionPerformed_1__pO__xActionEvent = 0
                     EXIT FUNCTION
                 END IF
-    InputAutomationJFrame_11__m_actionPerformed_1__pO = 0
+    InputAutomationJFrame_11__m_actionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass InputAutomationJFrame_12 extends ActionListener
@@ -1686,15 +1686,15 @@ FUNCTION InputAutomationJFrame_12__new_1&& (p_jouter AS _INTEGER64)
     InputAutomationJFrame_12__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationJFrame_12__m_actionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION InputAutomationJFrame_12__m_actionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = InputAutomationJFrame_12__u_aboutJMenuItemActionPerformed_1__hU((this), (l_evt))
+                jdis = InputAutomationJFrame_12__u_aboutJMenuItemActionPerformed_1__hU__xAwtWindowEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    InputAutomationJFrame_12__m_actionPerformed_1__pO = 0
+                    InputAutomationJFrame_12__m_actionPerformed_1__pO__xActionEvent = 0
                     EXIT FUNCTION
                 END IF
-    InputAutomationJFrame_12__m_actionPerformed_1__pO = 0
+    InputAutomationJFrame_12__m_actionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass InputAutomationJFrame_13 extends ARunnable

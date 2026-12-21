@@ -64,7 +64,7 @@ FUNCTION NotificationBuilder__new_0&&
     NotificationBuilder__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NotificationBuilder__m_build_5__pOOSOO&& (this AS _INTEGER64, p_context AS _INTEGER64, p_command AS _INTEGER64, p_message AS _INTEGER64, p_integer AS _INTEGER64, p_pendingIntent AS _INTEGER64)
+FUNCTION NotificationBuilder__m_build_5__pOOSOO__xContext_Command_String_Integer_PendingIntent&& (this AS _INTEGER64, p_context AS _INTEGER64, p_command AS _INTEGER64, p_message AS _INTEGER64, p_integer AS _INTEGER64, p_pendingIntent AS _INTEGER64)
     DIM l_context AS _INTEGER64
     DIM l_command AS _INTEGER64
     DIM l_message AS _INTEGER64
@@ -75,9 +75,9 @@ FUNCTION NotificationBuilder__m_build_5__pOOSOO&& (this AS _INTEGER64, p_context
     l_message = p_message
     l_integer = p_integer
     l_pendingIntent = p_pendingIntent
-        NotificationBuilder__m_build_5__pOOSOO = NullParcelable__sget_NULL_PARCELABLE
+        NotificationBuilder__m_build_5__pOOSOO__xContext_Command_String_Integer_PendingIntent = NullParcelable__sget_NULL_PARCELABLE
         EXIT FUNCTION
-    NotificationBuilder__m_build_5__pOOSOO = 0
+    NotificationBuilder__m_build_5__pOOSOO__xContext_Command_String_Integer_PendingIntent = 0
     EXIT FUNCTION
 END FUNCTION
 

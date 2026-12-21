@@ -135,7 +135,7 @@ FUNCTION AllBinaryJ2SEImageRotationAnimationFactory__m_getInstance_1__pI&& (this
             AllBinaryJ2SEImageRotationAnimationFactory__m_getInstance_1__pI = 0
             EXIT FUNCTION
         END IF
-        l_scaledImage = jm_createImage_5__hOIIII(AllBinaryJ2SEImageRotationAnimationFactory__uget_animationFactoryImageScaleUtil((this)), (l_canvasImage), jgetf_width(AllBinaryJ2SEImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this))), jgetf_height(AllBinaryJ2SEImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this))), jgetf_scaleWidth(AllBinaryJ2SEImageRotationAnimationFactory__uget_scaleProperties((this))), jgetf_scaleHeight(AllBinaryJ2SEImageRotationAnimationFactory__uget_scaleProperties((this))))
+        l_scaledImage = jm_createImage_5__hOIIII__xImage_int_int_int_int(AllBinaryJ2SEImageRotationAnimationFactory__uget_animationFactoryImageScaleUtil((this)), (l_canvasImage), jgetf_width(AllBinaryJ2SEImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this))), jgetf_height(AllBinaryJ2SEImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this))), jgetf_scaleWidth(AllBinaryJ2SEImageRotationAnimationFactory__uget_scaleProperties((this))), jgetf_scaleHeight(AllBinaryJ2SEImageRotationAnimationFactory__uget_scaleProperties((this))))
         IF (jexc <> 0) THEN
             AllBinaryJ2SEImageRotationAnimationFactory__m_getInstance_1__pI = 0
             EXIT FUNCTION
@@ -145,12 +145,12 @@ FUNCTION AllBinaryJ2SEImageRotationAnimationFactory__m_getInstance_1__pI&& (this
             AllBinaryJ2SEImageRotationAnimationFactory__m_getInstance_1__pI = 0
             EXIT FUNCTION
         END IF
-        l_scaledImage = jm_addImage_1__hO((l_openGLUtil), (l_scaledImage))
+        l_scaledImage = jm_addImage_1__hO__xImage((l_openGLUtil), (l_scaledImage))
         IF (jexc <> 0) THEN
             AllBinaryJ2SEImageRotationAnimationFactory__m_getInstance_1__pI = 0
             EXIT FUNCTION
         END IF
-        l_copyOfScaledImage = jm_createImageForRotation_1__hO((l_imageCopyUtil), (l_scaledImage))
+        l_copyOfScaledImage = jm_createImageForRotation_1__hO__xImage((l_imageCopyUtil), (l_scaledImage))
         IF (jexc <> 0) THEN
             AllBinaryJ2SEImageRotationAnimationFactory__m_getInstance_1__pI = 0
             EXIT FUNCTION

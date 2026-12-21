@@ -51,7 +51,7 @@ FUNCTION SpinnerAIFactory__new_0&&
     SpinnerAIFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SpinnerAIFactory__m_getInstance_3__pOOO&& (this AS _INTEGER64, p_hashtable AS _INTEGER64, p_ownerLayerInterface AS _INTEGER64, p_gameInput AS _INTEGER64)
+FUNCTION SpinnerAIFactory__m_getInstance_3__pOOO__xABHashtable_AllBinaryLayer_GameInput&& (this AS _INTEGER64, p_hashtable AS _INTEGER64, p_ownerLayerInterface AS _INTEGER64, p_gameInput AS _INTEGER64)
     DIM l_hashtable AS _INTEGER64
     DIM l_ownerLayerInterface AS _INTEGER64
     DIM l_gameInput AS _INTEGER64
@@ -60,9 +60,9 @@ FUNCTION SpinnerAIFactory__m_getInstance_3__pOOO&& (this AS _INTEGER64, p_hashta
     l_ownerLayerInterface = p_ownerLayerInterface
     l_gameInput = p_gameInput
         l_direction = jr_ain4(jr_newArray(1), 0, Canvas__sget_LEFT, 0, 0, 0)
-        SpinnerAIFactory__m_getInstance_3__pOOO = SpinnerAI__new_3((l_direction), (l_ownerLayerInterface), (l_gameInput))
+        SpinnerAIFactory__m_getInstance_3__pOOO__xABHashtable_AllBinaryLayer_GameInput = SpinnerAI__new_3((l_direction), (l_ownerLayerInterface), (l_gameInput))
         EXIT FUNCTION
-    SpinnerAIFactory__m_getInstance_3__pOOO = 0
+    SpinnerAIFactory__m_getInstance_3__pOOO__xABHashtable_AllBinaryLayer_GameInput = 0
     EXIT FUNCTION
 END FUNCTION
 

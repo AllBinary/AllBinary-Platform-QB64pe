@@ -61,7 +61,7 @@ FUNCTION ThemeCustomizerView__new_1&& (p_transformInfoInterface AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ThemeCustomizerView__m_addDomNodeInterfaces_0&& (this AS _INTEGER64)
-        jdis = jm_addDomNodeInterface_1__hO((this), ThemeCustomizerView__uget_validationInterface((this)))
+        jdis = jm_addDomNodeInterface_1__hO__xDomNodeInterface((this), ThemeCustomizerView__uget_validationInterface((this)))
         IF (jexc <> 0) THEN
             ThemeCustomizerView__m_addDomNodeInterfaces_0 = 0
             EXIT FUNCTION

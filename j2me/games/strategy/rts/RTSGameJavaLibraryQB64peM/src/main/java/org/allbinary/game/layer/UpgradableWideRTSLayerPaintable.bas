@@ -60,31 +60,31 @@ FUNCTION UpgradableWideRTSLayerPaintable__new_1&& (p_upgradableRTSLayerHudPainta
     UpgradableWideRTSLayerPaintable__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION UpgradableWideRTSLayerPaintable__m_update_1__pO&& (this AS _INTEGER64, p_rtsLayer AS _INTEGER64)
+FUNCTION UpgradableWideRTSLayerPaintable__m_update_1__pO__xRTSLayer&& (this AS _INTEGER64, p_rtsLayer AS _INTEGER64)
     DIM l_rtsLayer AS _INTEGER64
     l_rtsLayer = p_rtsLayer
-        jdis = RTSLayerCompositePaintable__m_update_1__hO((this), (l_rtsLayer))
+        jdis = RTSLayerCompositePaintable__m_update_1__hO__xRTSLayer((this), (l_rtsLayer))
         IF (jexc <> 0) THEN
-            UpgradableWideRTSLayerPaintable__m_update_1__pO = 0
+            UpgradableWideRTSLayerPaintable__m_update_1__pO__xRTSLayer = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setCost_1__hS((this), jm_toString_0(jm_append_1__hU(jm_append_1__hS(jm_append_1__hU(StringMaker__new_0, jm_getUpgradeCost_0((this))), jgetf_SPACE(CommonSeps__s_getInstance_0)), jm_getDownGradeCost_0((this)))))
         IF (jexc <> 0) THEN
-            UpgradableWideRTSLayerPaintable__m_update_1__pO = 0
+            UpgradableWideRTSLayerPaintable__m_update_1__pO__xRTSLayer = 0
             EXIT FUNCTION
         END IF
-    UpgradableWideRTSLayerPaintable__m_update_1__pO = 0
+    UpgradableWideRTSLayerPaintable__m_update_1__pO__xRTSLayer = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION UpgradableWideRTSLayerPaintable__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION UpgradableWideRTSLayerPaintable__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
         jdis = jm_drawString_4__hOIII((l_graphics), jm_getCost_0((this)), jgetf_textX(UpgradableWideRTSLayerPaintable__uget_upgradableRTSLayerHudPaintable((this))), jgetf_costY(UpgradableWideRTSLayerPaintable__uget_upgradableRTSLayerHudPaintable((this))), 0)
         IF (jexc <> 0) THEN
-            UpgradableWideRTSLayerPaintable__m_paint_1__pO = 0
+            UpgradableWideRTSLayerPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    UpgradableWideRTSLayerPaintable__m_paint_1__pO = 0
+    UpgradableWideRTSLayerPaintable__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UpgradableWideRTSLayerPaintable__m_setCost_1__pS&& (this AS _INTEGER64, p_cost AS _INTEGER64)

@@ -133,7 +133,7 @@ FUNCTION TransformInfoObjectConfig__init_2&& (this AS _INTEGER64, p_transformInf
             EXIT FUNCTION
         END IF
         IF (l_node <> 0) THEN
-            jdis = jm_setOutputTypeName_1__hS((this), DomNodeHelper__s_getTextNodeValue_1__hO((l_node)))
+            jdis = jm_setOutputTypeName_1__hS((this), DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_node)))
             IF (jexc <> 0) THEN
                 TransformInfoObjectConfig__init_2 = 0
                 EXIT FUNCTION
@@ -231,7 +231,7 @@ FUNCTION TransformInfoObjectConfig__init_3&& (this AS _INTEGER64, p_transformInf
             TransformInfoObjectConfig__init_3 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hO((l_objectConfigNode), (l_configNameAttr))
+        jdis = jm_appendChild_1__hO__xAttr((l_objectConfigNode), (l_configNameAttr))
         IF (jexc <> 0) THEN
             TransformInfoObjectConfig__init_3 = 0
             EXIT FUNCTION
@@ -303,7 +303,7 @@ FUNCTION TransformInfoObjectConfig__m_createDocument_0&& (this AS _INTEGER64)
             TransformInfoObjectConfig__m_createDocument_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hO(TransformInfoObjectConfig__uget_document((this)), (l_objectConfigNode))
+        jdis = jm_appendChild_1__hO__xNode(TransformInfoObjectConfig__uget_document((this)), (l_objectConfigNode))
         IF (jexc <> 0) THEN
             TransformInfoObjectConfig__m_createDocument_0 = 0
             EXIT FUNCTION
@@ -323,14 +323,14 @@ FUNCTION TransformInfoObjectConfig__m_toXmlDoc_0&& (this AS _INTEGER64)
     TransformInfoObjectConfig__m_toXmlDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TransformInfoObjectConfig__m_setDocument_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION TransformInfoObjectConfig__m_setDocument_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
         jdis = TransformInfoObjectConfig__uset_document((this), (l_document))
-    TransformInfoObjectConfig__m_setDocument_1__pO = 0
+    TransformInfoObjectConfig__m_setDocument_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TransformInfoObjectConfig__m_containsView_1__pO&& (this AS _INTEGER64, p_transformInfoInterface AS _INTEGER64)
+FUNCTION TransformInfoObjectConfig__m_containsView_1__pO__xTransformInfoInterface&& (this AS _INTEGER64, p_transformInfoInterface AS _INTEGER64)
     DIM l_transformInfoInterface AS _INTEGER64
     DIM l_objectConfigNode AS _INTEGER64
     DIM l_viewNodeList AS _INTEGER64
@@ -343,17 +343,17 @@ FUNCTION TransformInfoObjectConfig__m_containsView_1__pO&& (this AS _INTEGER64, 
     l_transformInfoInterface = p_transformInfoInterface
         l_objectConfigNode = jm_item_1__hI(jm_getElementsByTagName_1__hS(TransformInfoObjectConfig__uget_document((this)), jgetf_NAME(TransformInfoObjectConfigData__s_getInstance_0)), 0)
         IF (jexc <> 0) THEN
-            TransformInfoObjectConfig__m_containsView_1__pO = 0
+            TransformInfoObjectConfig__m_containsView_1__pO__xTransformInfoInterface = 0
             EXIT FUNCTION
         END IF
         l_viewNodeList = jm_getChildNodes_0((l_objectConfigNode))
         IF (jexc <> 0) THEN
-            TransformInfoObjectConfig__m_containsView_1__pO = 0
+            TransformInfoObjectConfig__m_containsView_1__pO__xTransformInfoInterface = 0
             EXIT FUNCTION
         END IF
         l_numberOfViews = jm_getLength_0((l_viewNodeList))
         IF (jexc <> 0) THEN
-            TransformInfoObjectConfig__m_containsView_1__pO = 0
+            TransformInfoObjectConfig__m_containsView_1__pO__xTransformInfoInterface = 0
             EXIT FUNCTION
         END IF
         
@@ -380,17 +380,17 @@ FUNCTION TransformInfoObjectConfig__m_containsView_1__pO&& (this AS _INTEGER64, 
                 EXIT DO
             END IF
             IF (jm_compareTo_1__hU(jm_getName_0((l_transformInfoInterface)), jm_getValue_0((l_attrNode))) = 0) THEN
-                TransformInfoObjectConfig__m_containsView_1__pO = 1
+                TransformInfoObjectConfig__m_containsView_1__pO__xTransformInfoInterface = 1
                 EXIT FUNCTION
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            TransformInfoObjectConfig__m_containsView_1__pO = 0
+            TransformInfoObjectConfig__m_containsView_1__pO__xTransformInfoInterface = 0
             EXIT FUNCTION
         END IF
-        TransformInfoObjectConfig__m_containsView_1__pO = 0
+        TransformInfoObjectConfig__m_containsView_1__pO__xTransformInfoInterface = 0
         EXIT FUNCTION
-    TransformInfoObjectConfig__m_containsView_1__pO = 0
+    TransformInfoObjectConfig__m_containsView_1__pO__xTransformInfoInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TransformInfoObjectConfig__m_getTemplateAttributes_0&& (this AS _INTEGER64)
@@ -536,7 +536,7 @@ FUNCTION TransformInfoObjectConfig__m_getTransformDomNodes_1__pS&& (this AS _INT
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_add_1__hO((l_viewVector), TransformInfoDomNode__new_1((l_viewNode)))
+            jdis = jm_add_1__hO__xTransformInfoDomNode((l_viewVector), TransformInfoDomNode__new_1((l_viewNode)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -728,7 +728,7 @@ FUNCTION TransformInfoObjectConfig__m_getTransformsGroup_1__pS&& (this AS _INTEG
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_add_1__hO((l_viewVector), TransformInfoDomNode__new_1((l_viewNode)))
+                jdis = jm_add_1__hO__xTransformInfoDomNode((l_viewVector), TransformInfoDomNode__new_1((l_viewNode)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -809,7 +809,7 @@ FUNCTION TransformInfoObjectConfig__m_getInputOutputTypeName_0&& (this AS _INTEG
             TransformInfoObjectConfig__m_getInputOutputTypeName_0 = 0
             EXIT FUNCTION
         END IF
-        TransformInfoObjectConfig__m_getInputOutputTypeName_0 = DomNodeHelper__s_getTextNodeValue_1__hO((l_node))
+        TransformInfoObjectConfig__m_getInputOutputTypeName_0 = DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_node))
         EXIT FUNCTION
     TransformInfoObjectConfig__m_getInputOutputTypeName_0 = 0
     EXIT FUNCTION
@@ -821,7 +821,7 @@ FUNCTION TransformInfoObjectConfig__m_getInputOutputTypeFile_0&& (this AS _INTEG
             TransformInfoObjectConfig__m_getInputOutputTypeFile_0 = 0
             EXIT FUNCTION
         END IF
-        TransformInfoObjectConfig__m_getInputOutputTypeFile_0 = DomNodeHelper__s_getTextNodeValue_1__hO((l_node))
+        TransformInfoObjectConfig__m_getInputOutputTypeFile_0 = DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_node))
         EXIT FUNCTION
     TransformInfoObjectConfig__m_getInputOutputTypeFile_0 = 0
     EXIT FUNCTION
@@ -833,7 +833,7 @@ FUNCTION TransformInfoObjectConfig__m_getImportUriPath_0&& (this AS _INTEGER64)
             TransformInfoObjectConfig__m_getImportUriPath_0 = 0
             EXIT FUNCTION
         END IF
-        TransformInfoObjectConfig__m_getImportUriPath_0 = DomNodeHelper__s_getTextNodeValue_1__hO((l_node))
+        TransformInfoObjectConfig__m_getImportUriPath_0 = DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_node))
         EXIT FUNCTION
     TransformInfoObjectConfig__m_getImportUriPath_0 = 0
     EXIT FUNCTION

@@ -62,15 +62,15 @@ FUNCTION SWTBlackPaintable__new_0&&
     SWTBlackPaintable__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SWTBlackPaintable__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION SWTBlackPaintable__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
         jdis = jm_setBasicColorP_2__hOO(SWTBlackPaintable__uget_basicSetColorUtil((this)), (l_graphics), SWTBlackPaintable__uget_BLACK((this)))
         IF (jexc <> 0) THEN
-            SWTBlackPaintable__m_paint_1__pO = 0
+            SWTBlackPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    SWTBlackPaintable__m_paint_1__pO = 0
+    SWTBlackPaintable__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 

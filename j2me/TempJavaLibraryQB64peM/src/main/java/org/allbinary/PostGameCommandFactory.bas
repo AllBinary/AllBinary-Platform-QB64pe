@@ -74,10 +74,10 @@ FUNCTION PostGameCommandFactory__s_getInstance_0&&
     PostGameCommandFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PostGameCommandFactory__m_addCommands_1__pO&& (this AS _INTEGER64, p_canvas AS _INTEGER64)
+FUNCTION PostGameCommandFactory__m_addCommands_1__pO__xCanvas&& (this AS _INTEGER64, p_canvas AS _INTEGER64)
     DIM l_canvas AS _INTEGER64
     l_canvas = p_canvas
-    PostGameCommandFactory__m_addCommands_1__pO = 0
+    PostGameCommandFactory__m_addCommands_1__pO__xCanvas = 0
     EXIT FUNCTION
 END FUNCTION
 

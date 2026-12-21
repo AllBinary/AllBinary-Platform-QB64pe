@@ -224,12 +224,12 @@ FUNCTION AbSqlTableUtil__m_getOutputStream_2__pSS&& (this AS _INTEGER64, p_backu
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_backupFile = AbFile__s_createAbFile_1__hO((l_backupFilePath))
+            l_backupFile = AbFile__s_createAbFile_1__hO__xAbPath((l_backupFilePath))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             IF (jm_exists_0((l_backupFile)) <> 0) THEN
-                jdis = jm_backupFile_3__hOSS((this), (l_backupFilePath), (l_backupPath), (l_tableName))
+                jdis = jm_backupFile_3__hOSS__xAbPath_String_String((this), (l_backupFilePath), (l_backupPath), (l_tableName))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -270,7 +270,7 @@ FUNCTION AbSqlTableUtil__m_getOutputStream_2__pSS&& (this AS _INTEGER64, p_backu
     AbSqlTableUtil__m_getOutputStream_2__pSS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AbSqlTableUtil__m_backupFile_3__pOSS&& (this AS _INTEGER64, p_path AS _INTEGER64, p_backupPath AS _INTEGER64, p_tableName AS _INTEGER64)
+FUNCTION AbSqlTableUtil__m_backupFile_3__pOSS__xAbPath_String_String&& (this AS _INTEGER64, p_path AS _INTEGER64, p_backupPath AS _INTEGER64, p_tableName AS _INTEGER64)
     DIM l_path AS _INTEGER64
     DIM l_backupPath AS _INTEGER64
     DIM l_tableName AS _INTEGER64
@@ -345,7 +345,7 @@ FUNCTION AbSqlTableUtil__m_backupFile_3__pOSS&& (this AS _INTEGER64, p_path AS _
                     EXIT DO
                 END IF
             END IF
-            jdis = Directory__s_create_1__hO((l_backupAbPath))
+            jdis = Directory__s_create_1__hO__xAbPath((l_backupAbPath))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -357,11 +357,11 @@ FUNCTION AbSqlTableUtil__m_backupFile_3__pOSS&& (this AS _INTEGER64, p_path AS _
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_copy_2__hOO(FileUtil__s_getInstance_0, (l_path), (l_backupAbPath))
+            jdis = jm_copy_2__hOO__xAbPath_AbPath(FileUtil__s_getInstance_0, (l_path), (l_backupAbPath))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            AbSqlTableUtil__m_backupFile_3__pOSS = 1
+            AbSqlTableUtil__m_backupFile_3__pOSS__xAbPath_String_String = 1
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -371,18 +371,18 @@ FUNCTION AbSqlTableUtil__m_backupFile_3__pOSS&& (this AS _INTEGER64, p_path AS _
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(AbSqlTableUtil__uget_logUtil((this)), jgetf_EXCEPTION(AbSqlTableUtil__uget_commonStrings((this))), (this), AbSqlTableUtil__uget_METHOD_BACKUP_FILE((this)), (l_e))
                 IF (jexc <> 0) THEN
-                    AbSqlTableUtil__m_backupFile_3__pOSS = 0
+                    AbSqlTableUtil__m_backupFile_3__pOSS__xAbPath_String_String = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            AbSqlTableUtil__m_backupFile_3__pOSS = 0
+            AbSqlTableUtil__m_backupFile_3__pOSS__xAbPath_String_String = 0
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            AbSqlTableUtil__m_backupFile_3__pOSS = 0
+            AbSqlTableUtil__m_backupFile_3__pOSS__xAbPath_String_String = 0
             EXIT FUNCTION
         END IF
-    AbSqlTableUtil__m_backupFile_3__pOSS = 0
+    AbSqlTableUtil__m_backupFile_3__pOSS__xAbPath_String_String = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbSqlTableUtil__m_convertNewLines_1__pS&& (this AS _INTEGER64, p_value AS _INTEGER64)
@@ -438,7 +438,7 @@ FUNCTION AbSqlTableUtil__m_convertNewLines_1__pS&& (this AS _INTEGER64, p_value 
     AbSqlTableUtil__m_convertNewLines_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AbSqlTableUtil__m_backupTable_1__pO&& (this AS _INTEGER64, p_abSqlTable AS _INTEGER64)
+FUNCTION AbSqlTableUtil__m_backupTable_1__pO__xAbSqlTable&& (this AS _INTEGER64, p_abSqlTable AS _INTEGER64)
     DIM l_abSqlTable AS _INTEGER64
     DIM l_tableName AS _INTEGER64
     DIM l_count AS _INTEGER64
@@ -458,7 +458,7 @@ FUNCTION AbSqlTableUtil__m_backupTable_1__pO&& (this AS _INTEGER64, p_abSqlTable
     l_abSqlTable = p_abSqlTable
         l_tableName = jm_getTableName_0((l_abSqlTable))
         IF (jexc <> 0) THEN
-            AbSqlTableUtil__m_backupTable_1__pO = 0
+            AbSqlTableUtil__m_backupTable_1__pO__xAbSqlTable = 0
             EXIT FUNCTION
         END IF
         DO
@@ -468,7 +468,7 @@ FUNCTION AbSqlTableUtil__m_backupTable_1__pO&& (this AS _INTEGER64, p_abSqlTable
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jnot(Directory__s_create_1__hO(AbPath__new_1((l_path)))) <> 0) THEN
+            IF (jnot(Directory__s_create_1__hO__xAbPath(AbPath__new_1((l_path)))) <> 0) THEN
                 IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                     jdis = jm_putF_3__hSOS(AbSqlTableUtil__uget_logUtil((this)), jr_concat(AbSqlTableUtil__uget_ERROR_CREATING((this)), (l_path)), (this), AbSqlTableUtil__uget_METHOD_BACKUP_TABLE((this)))
                     IF (jexc <> 0) THEN
@@ -562,11 +562,11 @@ FUNCTION AbSqlTableUtil__m_backupTable_1__pO&& (this AS _INTEGER64, p_abSqlTable
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_close_1__hO(StreamUtil__s_getInstance_0, (l_outputStream))
+            jdis = jm_close_1__hO__xOutputStream(StreamUtil__s_getInstance_0, (l_outputStream))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            AbSqlTableUtil__m_backupTable_1__pO = jr_concat(jr_concat(AbSqlTableUtil__uget_TABLE_LABEL((this)), (l_tableName)), AbSqlTableUtil__uget_BACKUP_SUCCESS((this)))
+            AbSqlTableUtil__m_backupTable_1__pO__xAbSqlTable = jr_concat(jr_concat(AbSqlTableUtil__uget_TABLE_LABEL((this)), (l_tableName)), AbSqlTableUtil__uget_BACKUP_SUCCESS((this)))
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -576,21 +576,21 @@ FUNCTION AbSqlTableUtil__m_backupTable_1__pO&& (this AS _INTEGER64, p_abSqlTable
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(AbSqlTableUtil__uget_logUtil((this)), jr_str("Backup Table Failed" + CHR$(10) + "SQL Statement"), (this), AbSqlTableUtil__uget_METHOD_BACKUP_TABLE((this)), (l_e))
                 IF (jexc <> 0) THEN
-                    AbSqlTableUtil__m_backupTable_1__pO = 0
+                    AbSqlTableUtil__m_backupTable_1__pO__xAbSqlTable = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            AbSqlTableUtil__m_backupTable_1__pO = jr_concat(jr_concat(AbSqlTableUtil__uget_TABLE_LABEL((this)), (l_tableName)), jr_str(" Backup Failed"))
+            AbSqlTableUtil__m_backupTable_1__pO__xAbSqlTable = jr_concat(jr_concat(AbSqlTableUtil__uget_TABLE_LABEL((this)), (l_tableName)), jr_str(" Backup Failed"))
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            AbSqlTableUtil__m_backupTable_1__pO = 0
+            AbSqlTableUtil__m_backupTable_1__pO__xAbSqlTable = 0
             EXIT FUNCTION
         END IF
-    AbSqlTableUtil__m_backupTable_1__pO = 0
+    AbSqlTableUtil__m_backupTable_1__pO__xAbSqlTable = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AbSqlTableUtil__m_restoreTable_2__pOO&& (this AS _INTEGER64, p_abSqlTable AS _INTEGER64, p_portion AS _INTEGER64)
+FUNCTION AbSqlTableUtil__m_restoreTable_2__pOO__xAbSqlTable_Portion&& (this AS _INTEGER64, p_abSqlTable AS _INTEGER64, p_portion AS _INTEGER64)
     DIM l_abSqlTable AS _INTEGER64
     DIM l_portion AS _INTEGER64
     DIM l_tableName AS _INTEGER64
@@ -609,7 +609,7 @@ FUNCTION AbSqlTableUtil__m_restoreTable_2__pOO&& (this AS _INTEGER64, p_abSqlTab
     l_portion = p_portion
         l_tableName = jm_getTableName_0((l_abSqlTable))
         IF (jexc <> 0) THEN
-            AbSqlTableUtil__m_restoreTable_2__pOO = 0
+            AbSqlTableUtil__m_restoreTable_2__pOO__xAbSqlTable_Portion = 0
             EXIT FUNCTION
         END IF
         DO
@@ -622,7 +622,7 @@ FUNCTION AbSqlTableUtil__m_restoreTable_2__pOO&& (this AS _INTEGER64, p_abSqlTab
                 EXIT DO
             END IF
             IF (l_current = 0) THEN
-                IF (Directory__s_create_1__hO(AbPath__new_1((l_path))) <> 0) THEN
+                IF (Directory__s_create_1__hO__xAbPath(AbPath__new_1((l_path))) <> 0) THEN
                     IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                         jdis = jm_putF_3__hSOS(AbSqlTableUtil__uget_logUtil((this)), jr_concat(AbSqlTableUtil__uget_ERROR_CREATING((this)), (l_path)), (this), AbSqlTableUtil__uget_METHOD_RESTORE_TABLE((this)))
                         IF (jexc <> 0) THEN
@@ -722,7 +722,7 @@ FUNCTION AbSqlTableUtil__m_restoreTable_2__pOO&& (this AS _INTEGER64, p_abSqlTab
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            AbSqlTableUtil__m_restoreTable_2__pOO = jm_toString_0((l_stringBuffer))
+            AbSqlTableUtil__m_restoreTable_2__pOO__xAbSqlTable_Portion = jm_toString_0((l_stringBuffer))
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -732,38 +732,38 @@ FUNCTION AbSqlTableUtil__m_restoreTable_2__pOO&& (this AS _INTEGER64, p_abSqlTab
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(AbSqlTableUtil__uget_logUtil((this)), jr_str("Restore Table Failed" + CHR$(10) + "SQL Statement"), (this), AbSqlTableUtil__uget_METHOD_RESTORE_TABLE((this)), (l_e))
                 IF (jexc <> 0) THEN
-                    AbSqlTableUtil__m_restoreTable_2__pOO = 0
+                    AbSqlTableUtil__m_restoreTable_2__pOO__xAbSqlTable_Portion = 0
                     EXIT FUNCTION
                 END IF
             END IF
             l_stringBuffer = StringMaker__new_0
             IF (jexc <> 0) THEN
-                AbSqlTableUtil__m_restoreTable_2__pOO = 0
+                AbSqlTableUtil__m_restoreTable_2__pOO__xAbSqlTable_Portion = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_append_1__hS((l_stringBuffer), AbSqlTableUtil__uget_TABLE_LABEL((this)))
             IF (jexc <> 0) THEN
-                AbSqlTableUtil__m_restoreTable_2__pOO = 0
+                AbSqlTableUtil__m_restoreTable_2__pOO__xAbSqlTable_Portion = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_append_1__hS((l_stringBuffer), (l_tableName))
             IF (jexc <> 0) THEN
-                AbSqlTableUtil__m_restoreTable_2__pOO = 0
+                AbSqlTableUtil__m_restoreTable_2__pOO__xAbSqlTable_Portion = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_append_1__hS((l_stringBuffer), jr_str(" Restoration Failed"))
             IF (jexc <> 0) THEN
-                AbSqlTableUtil__m_restoreTable_2__pOO = 0
+                AbSqlTableUtil__m_restoreTable_2__pOO__xAbSqlTable_Portion = 0
                 EXIT FUNCTION
             END IF
-            AbSqlTableUtil__m_restoreTable_2__pOO = jm_toString_0((l_stringBuffer))
+            AbSqlTableUtil__m_restoreTable_2__pOO__xAbSqlTable_Portion = jm_toString_0((l_stringBuffer))
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            AbSqlTableUtil__m_restoreTable_2__pOO = 0
+            AbSqlTableUtil__m_restoreTable_2__pOO__xAbSqlTable_Portion = 0
             EXIT FUNCTION
         END IF
-    AbSqlTableUtil__m_restoreTable_2__pOO = 0
+    AbSqlTableUtil__m_restoreTable_2__pOO__xAbSqlTable_Portion = 0
     EXIT FUNCTION
 END FUNCTION
 

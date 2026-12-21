@@ -78,15 +78,15 @@ FUNCTION BasicPaymentTypeUtil__new_0&&
     BasicPaymentTypeUtil__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicPaymentTypeUtil__m_add_1__pO&& (this AS _INTEGER64, p_paymentType AS _INTEGER64)
+FUNCTION BasicPaymentTypeUtil__m_add_1__pO__xBasicPaymentType&& (this AS _INTEGER64, p_paymentType AS _INTEGER64)
     DIM l_paymentType AS _INTEGER64
     l_paymentType = p_paymentType
-        jdis = jm_add_1__hO(BasicPaymentTypeUtil__uget_paymentTypeVector((this)), (l_paymentType))
+        jdis = jm_add_1__hO__xBasicPaymentType(BasicPaymentTypeUtil__uget_paymentTypeVector((this)), (l_paymentType))
         IF (jexc <> 0) THEN
-            BasicPaymentTypeUtil__m_add_1__pO = 0
+            BasicPaymentTypeUtil__m_add_1__pO__xBasicPaymentType = 0
             EXIT FUNCTION
         END IF
-    BasicPaymentTypeUtil__m_add_1__pO = 0
+    BasicPaymentTypeUtil__m_add_1__pO__xBasicPaymentType = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicPaymentTypeUtil__m_get_1__pS&& (this AS _INTEGER64, p_paymentTypeString AS _INTEGER64)
@@ -133,15 +133,15 @@ FUNCTION BasicPaymentTypeUtil__m_get_1__pS&& (this AS _INTEGER64, p_paymentTypeS
     BasicPaymentTypeUtil__m_get_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicPaymentTypeUtil__m_isContain_1__pO&& (this AS _INTEGER64, p_paymentType AS _INTEGER64)
+FUNCTION BasicPaymentTypeUtil__m_isContain_1__pO__xBasicPaymentType&& (this AS _INTEGER64, p_paymentType AS _INTEGER64)
     DIM l_paymentType AS _INTEGER64
     l_paymentType = p_paymentType
-        BasicPaymentTypeUtil__m_isContain_1__pO = jm_contains_1__hO(BasicPaymentTypeUtil__uget_paymentTypeVector((this)), (l_paymentType))
+        BasicPaymentTypeUtil__m_isContain_1__pO__xBasicPaymentType = jm_contains_1__hO__xBasicPaymentType(BasicPaymentTypeUtil__uget_paymentTypeVector((this)), (l_paymentType))
         EXIT FUNCTION
-    BasicPaymentTypeUtil__m_isContain_1__pO = 0
+    BasicPaymentTypeUtil__m_isContain_1__pO__xBasicPaymentType = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicPaymentTypeUtil__m_difference_1__pO&& (this AS _INTEGER64, p_a_PaymentTypeVector AS _INTEGER64)
+FUNCTION BasicPaymentTypeUtil__m_difference_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_a_PaymentTypeVector AS _INTEGER64)
     DIM l_a_PaymentTypeVector AS _INTEGER64
     DIM l_diff AS _INTEGER64
     DIM l_size AS _INTEGER64
@@ -151,12 +151,12 @@ FUNCTION BasicPaymentTypeUtil__m_difference_1__pO&& (this AS _INTEGER64, p_a_Pay
     l_a_PaymentTypeVector = p_a_PaymentTypeVector
         l_diff = BasicArrayListD__new_0
         IF (jexc <> 0) THEN
-            BasicPaymentTypeUtil__m_difference_1__pO = 0
+            BasicPaymentTypeUtil__m_difference_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         l_size = jm_size_0(BasicPaymentTypeUtil__uget_paymentTypeVector((this)))
         IF (jexc <> 0) THEN
-            BasicPaymentTypeUtil__m_difference_1__pO = 0
+            BasicPaymentTypeUtil__m_difference_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         
@@ -174,20 +174,20 @@ FUNCTION BasicPaymentTypeUtil__m_difference_1__pO&& (this AS _INTEGER64, p_a_Pay
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jnot(jm_contains_1__hO((l_a_PaymentTypeVector), (l_paymentType))) <> 0) THEN
-                jdis = jm_add_1__hO((l_diff), (l_paymentType))
+            IF (jnot(jm_contains_1__hO__xBasicPaymentType((l_a_PaymentTypeVector), (l_paymentType))) <> 0) THEN
+                jdis = jm_add_1__hO__xBasicPaymentType((l_diff), (l_paymentType))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            BasicPaymentTypeUtil__m_difference_1__pO = 0
+            BasicPaymentTypeUtil__m_difference_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
-        BasicPaymentTypeUtil__m_difference_1__pO = l_diff
+        BasicPaymentTypeUtil__m_difference_1__pO__xBasicArrayList = l_diff
         EXIT FUNCTION
-    BasicPaymentTypeUtil__m_difference_1__pO = 0
+    BasicPaymentTypeUtil__m_difference_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
 

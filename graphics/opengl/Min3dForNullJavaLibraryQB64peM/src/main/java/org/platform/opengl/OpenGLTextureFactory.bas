@@ -64,7 +64,7 @@ FUNCTION OpenGLTextureFactory__new_0&&
     OpenGLTextureFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLTextureFactory__m_load_6__pOIIOIZ&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_target AS _INTEGER64, p_level AS _INTEGER64, p_image AS _INTEGER64, p_border AS _INTEGER64, p_flip AS _INTEGER64)
+FUNCTION OpenGLTextureFactory__m_load_6__pOIIOIZ__xGL10_int_int_Image_int_boolean&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_target AS _INTEGER64, p_level AS _INTEGER64, p_image AS _INTEGER64, p_border AS _INTEGER64, p_flip AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     DIM l_target AS _INTEGER64
     DIM l_level AS _INTEGER64
@@ -79,10 +79,10 @@ FUNCTION OpenGLTextureFactory__m_load_6__pOIIOIZ&& (this AS _INTEGER64, p_gl AS 
     l_flip = p_flip
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            OpenGLTextureFactory__m_load_6__pOIIOIZ = 0
+            OpenGLTextureFactory__m_load_6__pOIIOIZ__xGL10_int_int_Image_int_boolean = 0
             EXIT FUNCTION
         END IF
-    OpenGLTextureFactory__m_load_6__pOIIOIZ = 0
+    OpenGLTextureFactory__m_load_6__pOIIOIZ__xGL10_int_int_Image_int_boolean = 0
     EXIT FUNCTION
 END FUNCTION
 

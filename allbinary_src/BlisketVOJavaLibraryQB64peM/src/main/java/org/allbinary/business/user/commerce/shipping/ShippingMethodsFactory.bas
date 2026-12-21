@@ -164,7 +164,7 @@ FUNCTION ShippingMethodsFactory__init_2&& (this AS _INTEGER64, p_abeClientInform
             ShippingMethodsFactory__init_2 = 0
             EXIT FUNCTION
         END IF
-        l_data = jm_get_1__hO(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION(TransformInfoObjectConfigData__s_getInstance_0), jgetf_ENCRYPTED_EXTENSION(TransformInfoObjectConfigData__s_getInstance_0)), (l_abPath))
+        l_data = jm_get_1__hO__xAbPath(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION(TransformInfoObjectConfigData__s_getInstance_0), jgetf_ENCRYPTED_EXTENSION(TransformInfoObjectConfigData__s_getInstance_0)), (l_abPath))
         IF (jexc <> 0) THEN
             ShippingMethodsFactory__init_2 = 0
             EXIT FUNCTION
@@ -203,7 +203,7 @@ FUNCTION ShippingMethodsFactory__init_2&& (this AS _INTEGER64, p_abeClientInform
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_shippingMethodNameNode = DomSearchHelper__s_getNode_2__hSO(ShippingMethodData__sget_NAME, (l_shippingMethodNodeChildren))
+            l_shippingMethodNameNode = DomSearchHelper__s_getNode_2__hSO__xString_NodeList(ShippingMethodData__sget_NAME, (l_shippingMethodNodeChildren))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -211,15 +211,15 @@ FUNCTION ShippingMethodsFactory__init_2&& (this AS _INTEGER64, p_abeClientInform
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_shippingMethodClassName = DomNodeHelper__s_getTextNodeValue_1__hO((l_classNameNode))
+            l_shippingMethodClassName = DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_classNameNode))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_shippingMethodInterface = jm_getInstance_2__hOS(AbeFactory__s_getInstance_0, (l_abeClientInformation), (l_shippingMethodClassName))
+            l_shippingMethodInterface = jm_getInstance_2__hOS__xAbeClientInformationInterface_String(AbeFactory__s_getInstance_0, (l_abeClientInformation), (l_shippingMethodClassName))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_add_1__hO(ShippingMethodsFactory__uget_shippingVector((this)), (l_shippingMethodInterface))
+            jdis = jm_add_1__hO__xShippingInterface(ShippingMethodsFactory__uget_shippingVector((this)), (l_shippingMethodInterface))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -227,7 +227,7 @@ FUNCTION ShippingMethodsFactory__init_2&& (this AS _INTEGER64, p_abeClientInform
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_defaultShippingMethodNameNodeValue = DomNodeHelper__s_getTextNodeValue_1__hO((l_defaultShippingMethodNameNode))
+            l_defaultShippingMethodNameNodeValue = DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_defaultShippingMethodNameNode))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -250,7 +250,7 @@ FUNCTION ShippingMethodsFactory__init_2&& (this AS _INTEGER64, p_abeClientInform
                 ShippingMethodsFactory__init_2 = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_add_1__hO(ShippingMethodsFactory__uget_shippingVector((this)), NoShippingModuleView__new_0)
+            jdis = jm_add_1__hO__xNoShippingModuleView(ShippingMethodsFactory__uget_shippingVector((this)), NoShippingModuleView__new_0)
             IF (jexc <> 0) THEN
                 ShippingMethodsFactory__init_2 = 0
                 EXIT FUNCTION

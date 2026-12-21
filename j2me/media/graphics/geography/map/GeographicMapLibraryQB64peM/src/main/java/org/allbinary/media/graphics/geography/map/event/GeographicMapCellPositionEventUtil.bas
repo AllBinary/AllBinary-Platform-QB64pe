@@ -65,36 +65,36 @@ FUNCTION GeographicMapCellPositionEventUtil__new_1&& (p_anyType AS _INTEGER64)
     GeographicMapCellPositionEventUtil__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GeographicMapCellPositionEventUtil__m_update_1__pO&& (this AS _INTEGER64, p_geographicMapCellPositionTracking AS _INTEGER64)
+FUNCTION GeographicMapCellPositionEventUtil__m_update_1__pO__xGeographicMapCellPositionTracking&& (this AS _INTEGER64, p_geographicMapCellPositionTracking AS _INTEGER64)
     DIM l_geographicMapCellPositionTracking AS _INTEGER64
     l_geographicMapCellPositionTracking = p_geographicMapCellPositionTracking
         jdis = jm_setGeographicMapCellPosition_1__hU(GeographicMapCellPositionEventUtil__uget_geographicMapCellPositionEvent((this)), jm_getCurrentGeographicMapCellPosition_0((l_geographicMapCellPositionTracking)))
         IF (jexc <> 0) THEN
-            GeographicMapCellPositionEventUtil__m_update_1__pO = 0
+            GeographicMapCellPositionEventUtil__m_update_1__pO__xGeographicMapCellPositionTracking = 0
             EXIT FUNCTION
         END IF
         jdis = jm_fireEvent_1__hO(GeographicMapCellPositionEventUtil__uget_geographicMapCellPositionEventHandler((this)), GeographicMapCellPositionEventUtil__uget_geographicMapCellPositionEvent((this)))
         IF (jexc <> 0) THEN
-            GeographicMapCellPositionEventUtil__m_update_1__pO = 0
+            GeographicMapCellPositionEventUtil__m_update_1__pO__xGeographicMapCellPositionTracking = 0
             EXIT FUNCTION
         END IF
-    GeographicMapCellPositionEventUtil__m_update_1__pO = 0
+    GeographicMapCellPositionEventUtil__m_update_1__pO__xGeographicMapCellPositionTracking = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GeographicMapCellPositionEventUtil__m_remove_1__pO&& (this AS _INTEGER64, p_geographicMapCellPositionTracking AS _INTEGER64)
+FUNCTION GeographicMapCellPositionEventUtil__m_remove_1__pO__xGeographicMapCellPositionTracking&& (this AS _INTEGER64, p_geographicMapCellPositionTracking AS _INTEGER64)
     DIM l_geographicMapCellPositionTracking AS _INTEGER64
     l_geographicMapCellPositionTracking = p_geographicMapCellPositionTracking
         jdis = jm_setGeographicMapCellPosition_1__hU(GeographicMapCellPositionEventUtil__uget_geographicMapCellPositionEvent((this)), jm_getCurrentGeographicMapCellPosition_0((l_geographicMapCellPositionTracking)))
         IF (jexc <> 0) THEN
-            GeographicMapCellPositionEventUtil__m_remove_1__pO = 0
+            GeographicMapCellPositionEventUtil__m_remove_1__pO__xGeographicMapCellPositionTracking = 0
             EXIT FUNCTION
         END IF
         jdis = jm_fireRemoveEvent_1__hO(GeographicMapCellPositionEventUtil__uget_geographicMapCellPositionEventHandler((this)), GeographicMapCellPositionEventUtil__uget_geographicMapCellPositionEvent((this)))
         IF (jexc <> 0) THEN
-            GeographicMapCellPositionEventUtil__m_remove_1__pO = 0
+            GeographicMapCellPositionEventUtil__m_remove_1__pO__xGeographicMapCellPositionTracking = 0
             EXIT FUNCTION
         END IF
-    GeographicMapCellPositionEventUtil__m_remove_1__pO = 0
+    GeographicMapCellPositionEventUtil__m_remove_1__pO__xGeographicMapCellPositionTracking = 0
     EXIT FUNCTION
 END FUNCTION
 

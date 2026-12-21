@@ -56,18 +56,18 @@ FUNCTION ThemePropertiesView__new_1&& (p_themeInterface AS _INTEGER64)
     ThemePropertiesView__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ThemePropertiesView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION ThemePropertiesView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_node AS _INTEGER64
     l_document = p_document
         l_node = ModDomHelper__s_createNameValueNodes_3__hOSU((l_document), jgetf_NAME(ThemeData__s_getInstance_0), jm_toHashMap_0(ThemePropertiesView__uget_themeInterface((this))))
         IF (jexc <> 0) THEN
-            ThemePropertiesView__m_toXmlNode_1__pO = 0
+            ThemePropertiesView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        ThemePropertiesView__m_toXmlNode_1__pO = l_node
+        ThemePropertiesView__m_toXmlNode_1__pO__xDocument = l_node
         EXIT FUNCTION
-    ThemePropertiesView__m_toXmlNode_1__pO = 0
+    ThemePropertiesView__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 

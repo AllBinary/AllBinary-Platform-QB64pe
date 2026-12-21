@@ -95,7 +95,7 @@ FUNCTION AllBinaryPreloaderActivator__s_getBundleContext_0&&
     AllBinaryPreloaderActivator__s_getBundleContext_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryPreloaderActivator__m_start_1__pO&& (this AS _INTEGER64, p_context AS _INTEGER64)
+FUNCTION AllBinaryPreloaderActivator__m_start_1__pO__xBundleContext&& (this AS _INTEGER64, p_context AS _INTEGER64)
     DIM l_context AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_context = p_context
@@ -116,20 +116,20 @@ FUNCTION AllBinaryPreloaderActivator__m_start_1__pO&& (this AS _INTEGER64, p_con
             jexc = 0
             jdis = jm_put_4__hSOSU(AllBinaryPreloaderActivator__uget_logUtil((this)), jgetf_EXCEPTION(AllBinaryPreloaderActivator__uget_commonStrings((this))), (this), jr_str("start"), (l_e))
             IF (jexc <> 0) THEN
-                AllBinaryPreloaderActivator__m_start_1__pO = 0
+                AllBinaryPreloaderActivator__m_start_1__pO__xBundleContext = 0
                 EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
-                AllBinaryPreloaderActivator__m_start_1__pO = 0
+                AllBinaryPreloaderActivator__m_start_1__pO__xBundleContext = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            AllBinaryPreloaderActivator__m_start_1__pO = 0
+            AllBinaryPreloaderActivator__m_start_1__pO__xBundleContext = 0
             EXIT FUNCTION
         END IF
-    AllBinaryPreloaderActivator__m_start_1__pO = 0
+    AllBinaryPreloaderActivator__m_start_1__pO__xBundleContext = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryPreloaderActivator__m_registerAsService_0&& (this AS _INTEGER64)
@@ -141,7 +141,7 @@ FUNCTION AllBinaryPreloaderActivator__m_registerAsService_0&& (this AS _INTEGER6
             AllBinaryPreloaderActivator__m_registerAsService_0 = 0
             EXIT FUNCTION
         END IF
-        l_serviceRegistration = jm_registerService_3__hSOO(AllBinaryPreloaderActivator__sget_context, AllBinaryPreloaderActivator__uget_CRYPT_REGISTRY_NAME((this)), CryptServiceFactory__new_0, (l_properties))
+        l_serviceRegistration = jm_registerService_3__hSOO__xString_CryptServiceFactory_ABHashtable(AllBinaryPreloaderActivator__sget_context, AllBinaryPreloaderActivator__uget_CRYPT_REGISTRY_NAME((this)), CryptServiceFactory__new_0, (l_properties))
         IF (jexc <> 0) THEN
             AllBinaryPreloaderActivator__m_registerAsService_0 = 0
             EXIT FUNCTION
@@ -166,15 +166,15 @@ FUNCTION AllBinaryPreloaderActivator__m_registerAsService_0&& (this AS _INTEGER6
     AllBinaryPreloaderActivator__m_registerAsService_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryPreloaderActivator__m_stop_1__pO&& (this AS _INTEGER64, p_context AS _INTEGER64)
+FUNCTION AllBinaryPreloaderActivator__m_stop_1__pO__xBundleContext&& (this AS _INTEGER64, p_context AS _INTEGER64)
     DIM l_context AS _INTEGER64
     l_context = p_context
         jdis = jm_putF_3__hSOS(AllBinaryPreloaderActivator__uget_logUtil((this)), jgetf_START(AllBinaryPreloaderActivator__uget_commonStrings((this))), (this), jr_str("stop"))
         IF (jexc <> 0) THEN
-            AllBinaryPreloaderActivator__m_stop_1__pO = 0
+            AllBinaryPreloaderActivator__m_stop_1__pO__xBundleContext = 0
             EXIT FUNCTION
         END IF
-    AllBinaryPreloaderActivator__m_stop_1__pO = 0
+    AllBinaryPreloaderActivator__m_stop_1__pO__xBundleContext = 0
     EXIT FUNCTION
 END FUNCTION
 

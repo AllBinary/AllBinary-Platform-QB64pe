@@ -75,16 +75,16 @@ FUNCTION GameMidletStateFactory__m_getCurrentGameState_0&& (this AS _INTEGER64)
     GameMidletStateFactory__m_getCurrentGameState_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameMidletStateFactory__m_setCurrentGameState_1__pO&& (this AS _INTEGER64, p_currentGameState AS _INTEGER64)
+FUNCTION GameMidletStateFactory__m_setCurrentGameState_1__pO__xGameState&& (this AS _INTEGER64, p_currentGameState AS _INTEGER64)
     DIM l_currentGameState AS _INTEGER64
     l_currentGameState = p_currentGameState
-        jdis = jm_putF_3__hSOS(GameMidletStateFactory__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jgetf_CURRENT(CommonLabels__s_getInstance_0)), jr_str(" GameState: ")), jm_toString_1__hO(StringUtil__s_getInstance_0, (l_currentGameState)))), (this), jr_str("setCurrentGameState"))
+        jdis = jm_putF_3__hSOS(GameMidletStateFactory__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jgetf_CURRENT(CommonLabels__s_getInstance_0)), jr_str(" GameState: ")), jm_toString_1__hO__xGameState(StringUtil__s_getInstance_0, (l_currentGameState)))), (this), jr_str("setCurrentGameState"))
         IF (jexc <> 0) THEN
-            GameMidletStateFactory__m_setCurrentGameState_1__pO = 0
+            GameMidletStateFactory__m_setCurrentGameState_1__pO__xGameState = 0
             EXIT FUNCTION
         END IF
         jdis = GameMidletStateFactory__uset_currentGameState((this), (l_currentGameState))
-    GameMidletStateFactory__m_setCurrentGameState_1__pO = 0
+    GameMidletStateFactory__m_setCurrentGameState_1__pO__xGameState = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -113,7 +113,7 @@ FUNCTION LogConfigTypes__s_init_0&&
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_addAllList_1__hO(LogConfigTypes__sget_LOGGING, (l_logConfigTypeVector))
+            jdis = jm_addAllList_1__hO__xBasicArrayList(LogConfigTypes__sget_LOGGING, (l_logConfigTypeVector))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -157,7 +157,7 @@ FUNCTION LogConfigTypes__s_getInstance_1__pO&& (p_node AS _INTEGER64)
             LogConfigTypes__s_getInstance_1__pO = 0
             EXIT FUNCTION
         END IF
-        l_name = DomNodeHelper__s_getTextNodeValue_1__hO((l_nameValueNode))
+        l_name = DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_nameValueNode))
         IF (jexc <> 0) THEN
             LogConfigTypes__s_getInstance_1__pO = 0
             EXIT FUNCTION
@@ -168,7 +168,7 @@ FUNCTION LogConfigTypes__s_getInstance_1__pO&& (p_node AS _INTEGER64)
             EXIT FUNCTION
         END IF
         IF (l_descriptionValueNode <> 0) THEN
-            l_description = DomNodeHelper__s_getTextNodeValue_1__hO((l_descriptionValueNode))
+            l_description = DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_descriptionValueNode))
             IF (jexc <> 0) THEN
                 LogConfigTypes__s_getInstance_1__pO = 0
                 EXIT FUNCTION

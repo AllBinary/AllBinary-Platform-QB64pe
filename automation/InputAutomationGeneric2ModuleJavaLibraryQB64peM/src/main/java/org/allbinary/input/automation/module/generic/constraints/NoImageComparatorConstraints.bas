@@ -57,24 +57,24 @@ FUNCTION NoImageComparatorConstraints__new_0&&
     NoImageComparatorConstraints__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NoImageComparatorConstraints__m_isColorAllowed_3__pIOO&& (this AS _INTEGER64, p_frame AS _INTEGER64, p_point AS _INTEGER64, p_color AS _INTEGER64)
+FUNCTION NoImageComparatorConstraints__m_isColorAllowed_3__pIOO__xint_GPoint_Color&& (this AS _INTEGER64, p_frame AS _INTEGER64, p_point AS _INTEGER64, p_color AS _INTEGER64)
     DIM l_frame AS _INTEGER64
     DIM l_point AS _INTEGER64
     DIM l_color AS _INTEGER64
     l_frame = p_frame
     l_point = p_point
     l_color = p_color
-        NoImageComparatorConstraints__m_isColorAllowed_3__pIOO = 1
+        NoImageComparatorConstraints__m_isColorAllowed_3__pIOO__xint_GPoint_Color = 1
         EXIT FUNCTION
-    NoImageComparatorConstraints__m_isColorAllowed_3__pIOO = 0
+    NoImageComparatorConstraints__m_isColorAllowed_3__pIOO__xint_GPoint_Color = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NoImageComparatorConstraints__m_isImageValid_1__pO&& (this AS _INTEGER64, p_bufferedImage AS _INTEGER64)
+FUNCTION NoImageComparatorConstraints__m_isImageValid_1__pO__xBufferedImage&& (this AS _INTEGER64, p_bufferedImage AS _INTEGER64)
     DIM l_bufferedImage AS _INTEGER64
     l_bufferedImage = p_bufferedImage
-        NoImageComparatorConstraints__m_isImageValid_1__pO = 1
+        NoImageComparatorConstraints__m_isImageValid_1__pO__xBufferedImage = 1
         EXIT FUNCTION
-    NoImageComparatorConstraints__m_isImageValid_1__pO = 0
+    NoImageComparatorConstraints__m_isImageValid_1__pO__xBufferedImage = 0
     EXIT FUNCTION
 END FUNCTION
 

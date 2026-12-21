@@ -78,17 +78,17 @@ FUNCTION CompleteMotionGestureInputEventHandler__new_0&&
     CompleteMotionGestureInputEventHandler__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CompleteMotionGestureInputEventHandler__m_addListener_1__pO&& (this AS _INTEGER64, p_completeMotionGestureInputEventListener AS _INTEGER64)
+FUNCTION CompleteMotionGestureInputEventHandler__m_addListener_1__pO__xCompleteMotionGestureInputEventListener&& (this AS _INTEGER64, p_completeMotionGestureInputEventListener AS _INTEGER64)
     DIM l_completeMotionGestureInputEventListener AS _INTEGER64
     l_completeMotionGestureInputEventListener = p_completeMotionGestureInputEventListener
-        IF (jnot(jm_contains_1__hO(CompleteMotionGestureInputEventHandler__uget_list((this)), (l_completeMotionGestureInputEventListener))) <> 0) THEN
-            jdis = jm_add_1__hO(CompleteMotionGestureInputEventHandler__uget_list((this)), (l_completeMotionGestureInputEventListener))
+        IF (jnot(jm_contains_1__hO__xCompleteMotionGestureInputEventListener(CompleteMotionGestureInputEventHandler__uget_list((this)), (l_completeMotionGestureInputEventListener))) <> 0) THEN
+            jdis = jm_add_1__hO__xCompleteMotionGestureInputEventListener(CompleteMotionGestureInputEventHandler__uget_list((this)), (l_completeMotionGestureInputEventListener))
             IF (jexc <> 0) THEN
-                CompleteMotionGestureInputEventHandler__m_addListener_1__pO = 0
+                CompleteMotionGestureInputEventHandler__m_addListener_1__pO__xCompleteMotionGestureInputEventListener = 0
                 EXIT FUNCTION
             END IF
         END IF
-    CompleteMotionGestureInputEventHandler__m_addListener_1__pO = 0
+    CompleteMotionGestureInputEventHandler__m_addListener_1__pO__xCompleteMotionGestureInputEventListener = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CompleteMotionGestureInputEventHandler__m_removeAllListeners_0&& (this AS _INTEGER64)
@@ -105,23 +105,23 @@ FUNCTION CompleteMotionGestureInputEventHandler__m_removeAllListeners_0&& (this 
     CompleteMotionGestureInputEventHandler__m_removeAllListeners_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CompleteMotionGestureInputEventHandler__m_removeListener_1__pO&& (this AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
+FUNCTION CompleteMotionGestureInputEventHandler__m_removeListener_1__pO__xEventListenerInterface&& (this AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
     DIM l_eventListenerInterface AS _INTEGER64
     l_eventListenerInterface = p_eventListenerInterface
-        jdis = jm_remove_1__hO(CompleteMotionGestureInputEventHandler__uget_list((this)), (l_eventListenerInterface))
+        jdis = jm_remove_1__hO__xEventListenerInterface(CompleteMotionGestureInputEventHandler__uget_list((this)), (l_eventListenerInterface))
         IF (jexc <> 0) THEN
-            CompleteMotionGestureInputEventHandler__m_removeListener_1__pO = 0
+            CompleteMotionGestureInputEventHandler__m_removeListener_1__pO__xEventListenerInterface = 0
             EXIT FUNCTION
         END IF
-        jdis = BasicEventHandler__m_removeListener_1__hO((this), (l_eventListenerInterface))
+        jdis = BasicEventHandler__m_removeListener_1__hO__xEventListenerInterface((this), (l_eventListenerInterface))
         IF (jexc <> 0) THEN
-            CompleteMotionGestureInputEventHandler__m_removeListener_1__pO = 0
+            CompleteMotionGestureInputEventHandler__m_removeListener_1__pO__xEventListenerInterface = 0
             EXIT FUNCTION
         END IF
-    CompleteMotionGestureInputEventHandler__m_removeListener_1__pO = 0
+    CompleteMotionGestureInputEventHandler__m_removeListener_1__pO__xEventListenerInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CompleteMotionGestureInputEventHandler__m_fireEvent_1__pO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
+FUNCTION CompleteMotionGestureInputEventHandler__m_fireEvent_1__pO__xAllBinaryEventObject&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     DIM l_index AS _INTEGER64
     DIM jfirst_N67801 AS _INTEGER64
@@ -141,7 +141,7 @@ FUNCTION CompleteMotionGestureInputEventHandler__m_fireEvent_1__pO&& (this AS _I
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_onCompleteMotionGestureInputEvent_1__hO((l_completeMotionGestureInputEventListener), (l_eventObject))
+                jdis = jm_onCompleteMotionGestureInputEvent_1__hO__xCompleteMotionGestureInputEvent((l_completeMotionGestureInputEventListener), (l_eventObject))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -160,30 +160,30 @@ FUNCTION CompleteMotionGestureInputEventHandler__m_fireEvent_1__pO&& (this AS _I
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            CompleteMotionGestureInputEventHandler__m_fireEvent_1__pO = 0
+            CompleteMotionGestureInputEventHandler__m_fireEvent_1__pO__xAllBinaryEventObject = 0
             EXIT FUNCTION
         END IF
-        jdis = BasicEventHandler__m_fireEvent_1__hO((this), (l_eventObject))
+        jdis = BasicEventHandler__m_fireEvent_1__hO__xAllBinaryEventObject((this), (l_eventObject))
         IF (jexc <> 0) THEN
-            CompleteMotionGestureInputEventHandler__m_fireEvent_1__pO = 0
+            CompleteMotionGestureInputEventHandler__m_fireEvent_1__pO__xAllBinaryEventObject = 0
             EXIT FUNCTION
         END IF
-    CompleteMotionGestureInputEventHandler__m_fireEvent_1__pO = 0
+    CompleteMotionGestureInputEventHandler__m_fireEvent_1__pO__xAllBinaryEventObject = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CompleteMotionGestureInputEventHandler__m_process_2__pOO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
+FUNCTION CompleteMotionGestureInputEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface&& (this AS _INTEGER64, p_eventObject AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     DIM l_eventListenerInterface AS _INTEGER64
     DIM l_completeMotionGestureInputEventListenerInterface AS _INTEGER64
     l_eventObject = p_eventObject
     l_eventListenerInterface = p_eventListenerInterface
         l_completeMotionGestureInputEventListenerInterface = l_eventListenerInterface
-        jdis = jm_onCompleteMotionGestureInputEvent_1__hO((l_completeMotionGestureInputEventListenerInterface), (l_eventObject))
+        jdis = jm_onCompleteMotionGestureInputEvent_1__hO__xCompleteMotionGestureInputEvent((l_completeMotionGestureInputEventListenerInterface), (l_eventObject))
         IF (jexc <> 0) THEN
-            CompleteMotionGestureInputEventHandler__m_process_2__pOO = 0
+            CompleteMotionGestureInputEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface = 0
             EXIT FUNCTION
         END IF
-    CompleteMotionGestureInputEventHandler__m_process_2__pOO = 0
+    CompleteMotionGestureInputEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

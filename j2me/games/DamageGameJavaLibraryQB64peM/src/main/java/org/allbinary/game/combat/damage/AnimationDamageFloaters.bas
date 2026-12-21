@@ -119,7 +119,7 @@ FUNCTION AnimationDamageFloaters__m_add_1__pI&& (this AS _INTEGER64, p_damage AS
     AnimationDamageFloaters__m_add_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AnimationDamageFloaters__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION AnimationDamageFloaters__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_viewPosition AS _INTEGER64
     DIM l_x AS _INTEGER64
@@ -165,7 +165,7 @@ FUNCTION AnimationDamageFloaters__m_paint_1__pO&& (this AS _INTEGER64, p_graphic
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_paintXY_3__hOII((l_animationInterface), (l_graphics), ji((l_x + AnimationDamageFloaters__uget_dx((this)))), ji((ji((l_y - l_delta)) + AnimationDamageFloaters__uget_dy((this)))))
+                    jdis = jm_paintXY_3__hOII__xGraphics_int_int((l_animationInterface), (l_graphics), ji((l_x + AnimationDamageFloaters__uget_dx((this)))), ji((ji((l_y - l_delta)) + AnimationDamageFloaters__uget_dy((this)))))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -185,25 +185,25 @@ FUNCTION AnimationDamageFloaters__m_paint_1__pO&& (this AS _INTEGER64, p_graphic
             jexc = 0
             l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
-                AnimationDamageFloaters__m_paint_1__pO = 0
+                AnimationDamageFloaters__m_paint_1__pO__xGraphics = 0
                 EXIT FUNCTION
             END IF
             l_canvasStrings = CanvasStrings__s_getInstance_0
             IF (jexc <> 0) THEN
-                AnimationDamageFloaters__m_paint_1__pO = 0
+                AnimationDamageFloaters__m_paint_1__pO__xGraphics = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_put_4__hSOSU(AnimationDamageFloaters__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_PAINT((l_canvasStrings)), (l_e))
             IF (jexc <> 0) THEN
-                AnimationDamageFloaters__m_paint_1__pO = 0
+                AnimationDamageFloaters__m_paint_1__pO__xGraphics = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            AnimationDamageFloaters__m_paint_1__pO = 0
+            AnimationDamageFloaters__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    AnimationDamageFloaters__m_paint_1__pO = 0
+    AnimationDamageFloaters__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -65,7 +65,7 @@ FUNCTION AbeClientLicense__init_1&& (this AS _INTEGER64, p_hashtable AS _INTEGER
         END IF
         IF (l_keyValue <> 0) THEN
             IF jisa(jclass((l_keyValue)), (jcid_String)) THEN
-                jdis = jm_put_2__hSO(AbeClientLicense__uget_hashtable((this)), jgetf_KEY((l_abeClientInformationData)), (l_keyValue))
+                jdis = jm_put_2__hSO__xString_Any(AbeClientLicense__uget_hashtable((this)), jgetf_KEY((l_abeClientInformationData)), (l_keyValue))
                 IF (jexc <> 0) THEN
                     AbeClientLicense__init_1 = 0
                     EXIT FUNCTION
@@ -117,12 +117,12 @@ FUNCTION AbeClientLicense__init_1&& (this AS _INTEGER64, p_hashtable AS _INTEGER
             AbeClientLicense__init_1 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setSpecial_1__hS((this), jm_getNonNull_1__hO((l_stringUtil), jm_get_1__hS((l_hashtable), jgetf_SPECIAL((l_abeClientInformationData)))))
+        jdis = jm_setSpecial_1__hS((this), jm_getNonNull_1__hO__xString((l_stringUtil), jm_get_1__hS((l_hashtable), jgetf_SPECIAL((l_abeClientInformationData)))))
         IF (jexc <> 0) THEN
             AbeClientLicense__init_1 = 0
             EXIT FUNCTION
         END IF
-        l_licenseTypeString = jm_getNonNull_1__hO((l_stringUtil), jm_get_1__hS((l_hashtable), jgetf_LICENSE_TYPE((l_abeClientInformationData))))
+        l_licenseTypeString = jm_getNonNull_1__hO__xString((l_stringUtil), jm_get_1__hS((l_hashtable), jgetf_LICENSE_TYPE((l_abeClientInformationData))))
         IF (jexc <> 0) THEN
             AbeClientLicense__init_1 = 0
             EXIT FUNCTION

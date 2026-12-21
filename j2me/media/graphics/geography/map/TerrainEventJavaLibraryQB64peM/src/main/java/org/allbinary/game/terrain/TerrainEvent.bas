@@ -98,18 +98,18 @@ FUNCTION TerrainEvent__m_getBasicTerrainInfo_0&& (this AS _INTEGER64)
     TerrainEvent__m_getBasicTerrainInfo_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TerrainEvent__m_setBasicTerrainInfo_1__pO&& (this AS _INTEGER64, p_basicTerrainInfo AS _INTEGER64)
+FUNCTION TerrainEvent__m_setBasicTerrainInfo_1__pO__xBasicTerrainInfo&& (this AS _INTEGER64, p_basicTerrainInfo AS _INTEGER64)
     DIM l_basicTerrainInfo AS _INTEGER64
     l_basicTerrainInfo = p_basicTerrainInfo
         jdis = TerrainEvent__uset_basicTerrainInfo((this), (l_basicTerrainInfo))
-    TerrainEvent__m_setBasicTerrainInfo_1__pO = 0
+    TerrainEvent__m_setBasicTerrainInfo_1__pO__xBasicTerrainInfo = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TerrainEvent__m_setBasicTerrainInfoForCircularStaticPool_1__pO&& (this AS _INTEGER64, p_basicTerrainInfo AS _INTEGER64)
+FUNCTION TerrainEvent__m_setBasicTerrainInfoForCircularStaticPool_1__pO__xBasicTerrainInfo&& (this AS _INTEGER64, p_basicTerrainInfo AS _INTEGER64)
     DIM l_basicTerrainInfo AS _INTEGER64
     l_basicTerrainInfo = p_basicTerrainInfo
         jdis = TerrainEvent__uset_basicTerrainInfo((this), (l_basicTerrainInfo))
-    TerrainEvent__m_setBasicTerrainInfoForCircularStaticPool_1__pO = 0
+    TerrainEvent__m_setBasicTerrainInfoForCircularStaticPool_1__pO__xBasicTerrainInfo = 0
     EXIT FUNCTION
 END FUNCTION
 

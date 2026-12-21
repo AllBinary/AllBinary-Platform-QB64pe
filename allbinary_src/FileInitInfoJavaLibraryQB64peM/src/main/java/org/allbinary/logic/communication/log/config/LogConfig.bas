@@ -86,7 +86,7 @@ FUNCTION LogConfig__init_1&& (this AS _INTEGER64, p_node AS _INTEGER64)
             LogConfig__init_1 = 0
             EXIT FUNCTION
         END IF
-        l_isEnabledString = DomNodeHelper__s_getTextNodeValue_1__hO((l_enabledValueNode))
+        l_isEnabledString = DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_enabledValueNode))
         IF (jexc <> 0) THEN
             LogConfig__init_1 = 0
             EXIT FUNCTION
@@ -106,7 +106,7 @@ FUNCTION LogConfig__init_1&& (this AS _INTEGER64, p_node AS _INTEGER64)
             LogConfig__init_1 = 0
             EXIT FUNCTION
         END IF
-        jdis = LogConfig__uset_name((this), DomNodeHelper__s_getTextNodeValue_1__hO((l_nameValueNode)))
+        jdis = LogConfig__uset_name((this), DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_nameValueNode)))
         IF (jexc <> 0) THEN
             LogConfig__init_1 = 0
             EXIT FUNCTION
@@ -116,7 +116,7 @@ FUNCTION LogConfig__init_1&& (this AS _INTEGER64, p_node AS _INTEGER64)
             LogConfig__init_1 = 0
             EXIT FUNCTION
         END IF
-        jdis = LogConfig__uset_description((this), DomNodeHelper__s_getTextNodeValue_1__hO((l_descriptionValueNode)))
+        jdis = LogConfig__uset_description((this), DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_descriptionValueNode)))
         IF (jexc <> 0) THEN
             LogConfig__init_1 = 0
             EXIT FUNCTION
@@ -126,7 +126,7 @@ FUNCTION LogConfig__init_1&& (this AS _INTEGER64, p_node AS _INTEGER64)
             LogConfig__init_1 = 0
             EXIT FUNCTION
         END IF
-        jdis = LogConfig__uset_fileName((this), DomNodeHelper__s_getTextNodeValue_1__hO((l_fileValueNode)))
+        jdis = LogConfig__uset_fileName((this), DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_fileValueNode)))
         IF (jexc <> 0) THEN
             LogConfig__init_1 = 0
             EXIT FUNCTION
@@ -237,7 +237,7 @@ FUNCTION LogConfig__m_getDoc_0&& (this AS _INTEGER64)
             LogConfig__m_getDoc_0 = 0
             EXIT FUNCTION
         END IF
-        l_document = DomDocumentHelper__s_create_1__hO(AbFileLocalInputStream__new_1((l_file)))
+        l_document = DomDocumentHelper__s_create_1__hO__xAbFileLocalInputStream(AbFileLocalInputStream__new_1((l_file)))
         IF (jexc <> 0) THEN
             LogConfig__m_getDoc_0 = 0
             EXIT FUNCTION
@@ -303,11 +303,11 @@ FUNCTION LogConfig__m_getTypeVector_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_logType = LogConfigTypes__s_getInstance_1__hO((l_node))
+            l_logType = LogConfigTypes__s_getInstance_1__hO__xNode((l_node))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_add_1__hO((l_logKeyVector), (l_logType))
+            jdis = jm_add_1__hO__xLogConfigType((l_logKeyVector), (l_logType))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

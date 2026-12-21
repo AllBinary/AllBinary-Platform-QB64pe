@@ -68,11 +68,11 @@ FUNCTION Rectangle__m_getPoint_0&& (this AS _INTEGER64)
     Rectangle__m_getPoint_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Rectangle__m_setPoint_1__pO&& (this AS _INTEGER64, p_point AS _INTEGER64)
+FUNCTION Rectangle__m_setPoint_1__pO__xGPoint&& (this AS _INTEGER64, p_point AS _INTEGER64)
     DIM l_point AS _INTEGER64
     l_point = p_point
         jdis = Rectangle__uset_point((this), (l_point))
-    Rectangle__m_setPoint_1__pO = 0
+    Rectangle__m_setPoint_1__pO__xGPoint = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Rectangle__m_getMaxX_0&& (this AS _INTEGER64)

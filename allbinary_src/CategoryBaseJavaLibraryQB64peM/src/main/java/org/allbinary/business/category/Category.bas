@@ -265,63 +265,63 @@ FUNCTION Category__m_getPath_0&& (this AS _INTEGER64)
     Category__m_getPath_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Category__m_addChildProperty_1__pO&& (this AS _INTEGER64, p_categoryPropertiesInterface AS _INTEGER64)
+FUNCTION Category__m_addChildProperty_1__pO__xCategoryPropertiesInterface&& (this AS _INTEGER64, p_categoryPropertiesInterface AS _INTEGER64)
     DIM l_categoryPropertiesInterface AS _INTEGER64
     l_categoryPropertiesInterface = p_categoryPropertiesInterface
         jdis = jm_add_1__hO(Category__uget_typeVector((this)), Category__uget_PROPERTIES((this)))
         IF (jexc <> 0) THEN
-            Category__m_addChildProperty_1__pO = 0
+            Category__m_addChildProperty_1__pO__xCategoryPropertiesInterface = 0
             EXIT FUNCTION
         END IF
-        Category__m_addChildProperty_1__pO = jm_add_1__hO(Category__uget_childCategoryVector((this)), (l_categoryPropertiesInterface))
+        Category__m_addChildProperty_1__pO__xCategoryPropertiesInterface = jm_add_1__hO__xCategoryPropertiesInterface(Category__uget_childCategoryVector((this)), (l_categoryPropertiesInterface))
         EXIT FUNCTION
-    Category__m_addChildProperty_1__pO = 0
+    Category__m_addChildProperty_1__pO__xCategoryPropertiesInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Category__m_addChild_1__pO&& (this AS _INTEGER64, p_categoryInterface AS _INTEGER64)
+FUNCTION Category__m_addChild_1__pO__xCategoryInterface&& (this AS _INTEGER64, p_categoryInterface AS _INTEGER64)
     DIM l_categoryInterface AS _INTEGER64
     DIM l_childCategoryHierarchyInterface AS _INTEGER64
     l_categoryInterface = p_categoryInterface
-        jdis = jm_removeDuplicateChild_1__hO((this), (l_categoryInterface))
+        jdis = jm_removeDuplicateChild_1__hO__xCategoryInterface((this), (l_categoryInterface))
         IF (jexc <> 0) THEN
-            Category__m_addChild_1__pO = 0
+            Category__m_addChild_1__pO__xCategoryInterface = 0
             EXIT FUNCTION
         END IF
         IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
             jdis = jm_putF_3__hSOS(Category__uget_logUtil((this)), jr_str("adding"), (this), jr_str("addChild"))
             IF (jexc <> 0) THEN
-                Category__m_addChild_1__pO = 0
+                Category__m_addChild_1__pO__xCategoryInterface = 0
                 EXIT FUNCTION
             END IF
         END IF
         l_childCategoryHierarchyInterface = jm_getHierarchy_0((l_categoryInterface))
         IF (jexc <> 0) THEN
-            Category__m_addChild_1__pO = 0
+            Category__m_addChild_1__pO__xCategoryInterface = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setParent_1__hO((l_childCategoryHierarchyInterface), (this))
         IF (jexc <> 0) THEN
-            Category__m_addChild_1__pO = 0
+            Category__m_addChild_1__pO__xCategoryInterface = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setRoot_1__hU((l_childCategoryHierarchyInterface), jm_getRoot_0(jm_getHierarchy_0((this))))
         IF (jexc <> 0) THEN
-            Category__m_addChild_1__pO = 0
+            Category__m_addChild_1__pO__xCategoryInterface = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setHierarchy_1__hO((l_categoryInterface), (l_childCategoryHierarchyInterface))
+        jdis = jm_setHierarchy_1__hO__xCategoryHierarchyInterface((l_categoryInterface), (l_childCategoryHierarchyInterface))
         IF (jexc <> 0) THEN
-            Category__m_addChild_1__pO = 0
+            Category__m_addChild_1__pO__xCategoryInterface = 0
             EXIT FUNCTION
         END IF
         jdis = jm_add_1__hO(Category__uget_typeVector((this)), Category__uget_CATEGORY((this)))
         IF (jexc <> 0) THEN
-            Category__m_addChild_1__pO = 0
+            Category__m_addChild_1__pO__xCategoryInterface = 0
             EXIT FUNCTION
         END IF
-        Category__m_addChild_1__pO = jm_add_1__hO(Category__uget_childCategoryVector((this)), (l_categoryInterface))
+        Category__m_addChild_1__pO__xCategoryInterface = jm_add_1__hO__xCategoryInterface(Category__uget_childCategoryVector((this)), (l_categoryInterface))
         EXIT FUNCTION
-    Category__m_addChild_1__pO = 0
+    Category__m_addChild_1__pO__xCategoryInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Category__m_getChildNodes_0&& (this AS _INTEGER64)
@@ -330,7 +330,7 @@ FUNCTION Category__m_getChildNodes_0&& (this AS _INTEGER64)
     Category__m_getChildNodes_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Category__m_removeChild_1__pO&& (this AS _INTEGER64, p_categoryInterface AS _INTEGER64)
+FUNCTION Category__m_removeChild_1__pO__xCategoryInterface&& (this AS _INTEGER64, p_categoryInterface AS _INTEGER64)
     DIM l_categoryInterface AS _INTEGER64
     DIM l_removalVector AS _INTEGER64
     DIM l_bool_return AS _INTEGER64
@@ -342,13 +342,13 @@ FUNCTION Category__m_removeChild_1__pO&& (this AS _INTEGER64, p_categoryInterfac
     l_categoryInterface = p_categoryInterface
         l_removalVector = BasicArrayListD__new_0
         IF (jexc <> 0) THEN
-            Category__m_removeChild_1__pO = 0
+            Category__m_removeChild_1__pO__xCategoryInterface = 0
             EXIT FUNCTION
         END IF
         l_bool_return = 0
         l_size = jm_size_0(Category__uget_childCategoryVector((this)))
         IF (jexc <> 0) THEN
-            Category__m_removeChild_1__pO = 0
+            Category__m_removeChild_1__pO__xCategoryInterface = 0
             EXIT FUNCTION
         END IF
         
@@ -369,7 +369,7 @@ FUNCTION Category__m_removeChild_1__pO&& (this AS _INTEGER64, p_categoryInterfac
                 END IF
                 l_currentCategoryInterface = l_anyType
                 IF (jm_compareTo_1__hS(jm_getValue_0(jm_getProperties_0((l_currentCategoryInterface))), jm_getValue_0(jm_getProperties_0((l_categoryInterface)))) = 0) THEN
-                    jdis = jm_add_1__hO((l_removalVector), (l_currentCategoryInterface))
+                    jdis = jm_add_1__hO__xCategoryInterface((l_removalVector), (l_currentCategoryInterface))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -378,20 +378,20 @@ FUNCTION Category__m_removeChild_1__pO&& (this AS _INTEGER64, p_categoryInterfac
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            Category__m_removeChild_1__pO = 0
+            Category__m_removeChild_1__pO__xCategoryInterface = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_removal_1__hO((this), (l_removalVector))
+        jdis = jm_removal_1__hO__xBasicArrayList((this), (l_removalVector))
         IF (jexc <> 0) THEN
-            Category__m_removeChild_1__pO = 0
+            Category__m_removeChild_1__pO__xCategoryInterface = 0
             EXIT FUNCTION
         END IF
-        Category__m_removeChild_1__pO = l_bool_return
+        Category__m_removeChild_1__pO__xCategoryInterface = l_bool_return
         EXIT FUNCTION
-    Category__m_removeChild_1__pO = 0
+    Category__m_removeChild_1__pO__xCategoryInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Category__m_removal_1__pO&& (this AS _INTEGER64, p_removalVector AS _INTEGER64)
+FUNCTION Category__m_removal_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_removalVector AS _INTEGER64)
     DIM l_removalVector AS _INTEGER64
     DIM l_removalSize AS _INTEGER64
     DIM l_index AS _INTEGER64
@@ -401,7 +401,7 @@ FUNCTION Category__m_removal_1__pO&& (this AS _INTEGER64, p_removalVector AS _IN
     l_removalVector = p_removalVector
         l_removalSize = jm_size_0((l_removalVector))
         IF (jexc <> 0) THEN
-            Category__m_removal_1__pO = 0
+            Category__m_removal_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         
@@ -419,7 +419,7 @@ FUNCTION Category__m_removal_1__pO&& (this AS _INTEGER64, p_removalVector AS _IN
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_objectIndex = jm_indexOf_1__hO(Category__uget_childCategoryVector((this)), (l_anyType))
+            l_objectIndex = jm_indexOf_1__hO__xAny(Category__uget_childCategoryVector((this)), (l_anyType))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -433,13 +433,13 @@ FUNCTION Category__m_removal_1__pO&& (this AS _INTEGER64, p_removalVector AS _IN
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            Category__m_removal_1__pO = 0
+            Category__m_removal_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
-    Category__m_removal_1__pO = 0
+    Category__m_removal_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Category__m_removeDuplicateChild_1__pO&& (this AS _INTEGER64, p_categoryInterface AS _INTEGER64)
+FUNCTION Category__m_removeDuplicateChild_1__pO__xCategoryInterface&& (this AS _INTEGER64, p_categoryInterface AS _INTEGER64)
     DIM l_categoryInterface AS _INTEGER64
     DIM l_removalVector AS _INTEGER64
     DIM l_bool_return AS _INTEGER64
@@ -452,13 +452,13 @@ FUNCTION Category__m_removeDuplicateChild_1__pO&& (this AS _INTEGER64, p_categor
     l_categoryInterface = p_categoryInterface
         l_removalVector = BasicArrayListD__new_0
         IF (jexc <> 0) THEN
-            Category__m_removeDuplicateChild_1__pO = 0
+            Category__m_removeDuplicateChild_1__pO__xCategoryInterface = 0
             EXIT FUNCTION
         END IF
         l_bool_return = 0
         l_size = jm_size_0(Category__uget_childCategoryVector((this)))
         IF (jexc <> 0) THEN
-            Category__m_removeDuplicateChild_1__pO = 0
+            Category__m_removeDuplicateChild_1__pO__xCategoryInterface = 0
             EXIT FUNCTION
         END IF
         
@@ -479,7 +479,7 @@ FUNCTION Category__m_removeDuplicateChild_1__pO&& (this AS _INTEGER64, p_categor
             IF (Category__uget_PROPERTIES((this)) = jm_get_1__hI(Category__uget_typeVector((this)), (l_index))) THEN
                 l_categoryPropertiesInterface = l_anyType
                 IF (jm_compareTo_1__hS(jm_getValue_0(jm_getProperties_0((l_categoryInterface))), jm_getValue_0((l_categoryPropertiesInterface))) = 0) THEN
-                    jdis = jm_add_1__hO((l_removalVector), (l_categoryPropertiesInterface))
+                    jdis = jm_add_1__hO__xCategoryPropertiesInterface((l_removalVector), (l_categoryPropertiesInterface))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -493,7 +493,7 @@ FUNCTION Category__m_removeDuplicateChild_1__pO&& (this AS _INTEGER64, p_categor
                     EXIT DO
                 END IF
                 IF (jm_compareTo_1__hS(jm_getValue_0(jm_getProperties_0((l_categoryInterface))), jm_getValue_0((l_categoryPropertiesInterface))) = 0) THEN
-                    jdis = jm_add_1__hO((l_removalVector), (l_existingCategoryInterface))
+                    jdis = jm_add_1__hO__xCategoryInterface((l_removalVector), (l_existingCategoryInterface))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -503,17 +503,17 @@ FUNCTION Category__m_removeDuplicateChild_1__pO&& (this AS _INTEGER64, p_categor
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            Category__m_removeDuplicateChild_1__pO = 0
+            Category__m_removeDuplicateChild_1__pO__xCategoryInterface = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_removal_1__hO((this), (l_removalVector))
+        jdis = jm_removal_1__hO__xBasicArrayList((this), (l_removalVector))
         IF (jexc <> 0) THEN
-            Category__m_removeDuplicateChild_1__pO = 0
+            Category__m_removeDuplicateChild_1__pO__xCategoryInterface = 0
             EXIT FUNCTION
         END IF
-        Category__m_removeDuplicateChild_1__pO = l_bool_return
+        Category__m_removeDuplicateChild_1__pO__xCategoryInterface = l_bool_return
         EXIT FUNCTION
-    Category__m_removeDuplicateChild_1__pO = 0
+    Category__m_removeDuplicateChild_1__pO__xCategoryInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Category__m_isLeaf_0&& (this AS _INTEGER64)
@@ -540,11 +540,11 @@ FUNCTION Category__m_getProperties_0&& (this AS _INTEGER64)
     Category__m_getProperties_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Category__m_setProperties_1__pO&& (this AS _INTEGER64, p_categoryPropertiesInterface AS _INTEGER64)
+FUNCTION Category__m_setProperties_1__pO__xCategoryPropertiesInterface&& (this AS _INTEGER64, p_categoryPropertiesInterface AS _INTEGER64)
     DIM l_categoryPropertiesInterface AS _INTEGER64
     l_categoryPropertiesInterface = p_categoryPropertiesInterface
         jdis = Category__uset_categoryPropertiesInterface((this), (l_categoryPropertiesInterface))
-    Category__m_setProperties_1__pO = 0
+    Category__m_setProperties_1__pO__xCategoryPropertiesInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Category__m_getHierarchy_0&& (this AS _INTEGER64)
@@ -553,11 +553,11 @@ FUNCTION Category__m_getHierarchy_0&& (this AS _INTEGER64)
     Category__m_getHierarchy_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Category__m_setHierarchy_1__pO&& (this AS _INTEGER64, p_categoryHierarchyInterface AS _INTEGER64)
+FUNCTION Category__m_setHierarchy_1__pO__xCategoryHierarchyInterface&& (this AS _INTEGER64, p_categoryHierarchyInterface AS _INTEGER64)
     DIM l_categoryHierarchyInterface AS _INTEGER64
     l_categoryHierarchyInterface = p_categoryHierarchyInterface
         jdis = Category__uset_categoryHierarchyInterface((this), (l_categoryHierarchyInterface))
-    Category__m_setHierarchy_1__pO = 0
+    Category__m_setHierarchy_1__pO__xCategoryHierarchyInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Category__m_isValid_0&& (this AS _INTEGER64)
@@ -620,12 +620,12 @@ FUNCTION Category__m_toValidationInfoDoc_0&& (this AS _INTEGER64)
     Category__m_toValidationInfoDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Category__m_toValidationInfoNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION Category__m_toValidationInfoNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-        Category__m_toValidationInfoNode_1__pO = 0
+        Category__m_toValidationInfoNode_1__pO__xDocument = 0
         EXIT FUNCTION
-    Category__m_toValidationInfoNode_1__pO = 0
+    Category__m_toValidationInfoNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Category__m_validationInfo_0&& (this AS _INTEGER64)

@@ -82,7 +82,7 @@ FUNCTION DestroyedLayerProcessor__s_getInstance_0&&
     DestroyedLayerProcessor__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DestroyedLayerProcessor__m_process_1__pO&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
+FUNCTION DestroyedLayerProcessor__m_process_1__pO__xAllBinaryLayerManager&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
     DIM l_allBinaryLayerManager AS _INTEGER64
     DIM l_list AS _INTEGER64
     DIM l_size AS _INTEGER64
@@ -97,22 +97,22 @@ FUNCTION DestroyedLayerProcessor__m_process_1__pO&& (this AS _INTEGER64, p_allBi
     l_allBinaryLayerManager = p_allBinaryLayerManager
         l_list = jm_getList_0((this))
         IF (jexc <> 0) THEN
-            DestroyedLayerProcessor__m_process_1__pO = 0
+            DestroyedLayerProcessor__m_process_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
         l_size = jm_size_0((l_list))
         IF (jexc <> 0) THEN
-            DestroyedLayerProcessor__m_process_1__pO = 0
+            DestroyedLayerProcessor__m_process_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
         l_destroyedEventHandler = DestroyedEventHandler__s_getInstance_0
         IF (jexc <> 0) THEN
-            DestroyedLayerProcessor__m_process_1__pO = 0
+            DestroyedLayerProcessor__m_process_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
         l_destroyEventCircularStaticPool = DestroyEventCircularStaticPool__s_getInstance_0
         IF (jexc <> 0) THEN
-            DestroyedLayerProcessor__m_process_1__pO = 0
+            DestroyedLayerProcessor__m_process_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
         l_destroyedEvent = 0
@@ -134,15 +134,15 @@ FUNCTION DestroyedLayerProcessor__m_process_1__pO&& (this AS _INTEGER64, p_allBi
             END IF
             IF (l_layerInterfaceCanBeNull <> 0) THEN
                 l_layerInterface = l_layerInterfaceCanBeNull
-                jdis = jm_remove_1__hO((l_allBinaryLayerManager), (l_layerInterface))
+                jdis = jm_remove_1__hO__xAllBinaryLayer((l_allBinaryLayerManager), (l_layerInterface))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_destroyedEvent = jm_getInstanceForLayer_1__hO((l_destroyEventCircularStaticPool), (l_layerInterface))
+                l_destroyedEvent = jm_getInstanceForLayer_1__hO__xAllBinaryLayer((l_destroyEventCircularStaticPool), (l_layerInterface))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_fireEvent_1__hO((l_destroyedEventHandler), (l_destroyedEvent))
+                jdis = jm_fireEvent_1__hO__xDestroyedEvent((l_destroyedEventHandler), (l_destroyedEvent))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -158,15 +158,15 @@ FUNCTION DestroyedLayerProcessor__m_process_1__pO&& (this AS _INTEGER64, p_allBi
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            DestroyedLayerProcessor__m_process_1__pO = 0
+            DestroyedLayerProcessor__m_process_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
         jdis = jm_clear_0((l_list))
         IF (jexc <> 0) THEN
-            DestroyedLayerProcessor__m_process_1__pO = 0
+            DestroyedLayerProcessor__m_process_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
-    DestroyedLayerProcessor__m_process_1__pO = 0
+    DestroyedLayerProcessor__m_process_1__pO__xAllBinaryLayerManager = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -143,18 +143,18 @@ FUNCTION GenericProfileDataWorkerType__m_setName_1__pS&& (this AS _INTEGER64, p_
     GenericProfileDataWorkerType__m_setName_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GenericProfileDataWorkerType__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION GenericProfileDataWorkerType__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_node AS _INTEGER64
     l_document = p_document
-        l_node = ModDomHelper__s_createTextNode_3__hOSS((l_document), GenericProfileDataWorkerData__sget_NAME, GenericProfileDataWorkerType__uget_name((this)))
+        l_node = ModDomHelper__s_createTextNode_3__hOSS__xDocument_String_String((l_document), GenericProfileDataWorkerData__sget_NAME, GenericProfileDataWorkerType__uget_name((this)))
         IF (jexc <> 0) THEN
-            GenericProfileDataWorkerType__m_toXmlNode_1__pO = 0
+            GenericProfileDataWorkerType__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        GenericProfileDataWorkerType__m_toXmlNode_1__pO = l_node
+        GenericProfileDataWorkerType__m_toXmlNode_1__pO__xDocument = l_node
         EXIT FUNCTION
-    GenericProfileDataWorkerType__m_toXmlNode_1__pO = 0
+    GenericProfileDataWorkerType__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GenericProfileDataWorkerType__m_toString_0&& (this AS _INTEGER64)
@@ -168,7 +168,7 @@ FUNCTION GenericProfileDataWorkerType__s_getInstance_1__pO&& (p_node AS _INTEGER
     DIM l_name AS _INTEGER64
     jdis = GenericProfileDataWorkerType__clinit
     l_node = p_node
-        l_name = DomNodeHelper__s_getTextNodeValue_1__hO((l_node))
+        l_name = DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_node))
         IF (jexc <> 0) THEN
             GenericProfileDataWorkerType__s_getInstance_1__pO = 0
             EXIT FUNCTION

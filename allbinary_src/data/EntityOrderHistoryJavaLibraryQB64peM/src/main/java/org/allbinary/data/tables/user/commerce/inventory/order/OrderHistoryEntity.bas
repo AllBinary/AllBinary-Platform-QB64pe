@@ -68,7 +68,7 @@ FUNCTION OrderHistoryEntity__new_0&&
     OrderHistoryEntity__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OrderHistoryEntity__m_insert_2__pSO&& (this AS _INTEGER64, p_userName AS _INTEGER64, p_order AS _INTEGER64)
+FUNCTION OrderHistoryEntity__m_insert_2__pSO__xString_Order&& (this AS _INTEGER64, p_userName AS _INTEGER64, p_order AS _INTEGER64)
     DIM l_userName AS _INTEGER64
     DIM l_order AS _INTEGER64
     DIM l_vector AS _INTEGER64
@@ -94,7 +94,7 @@ FUNCTION OrderHistoryEntity__m_insert_2__pSO&& (this AS _INTEGER64, p_userName A
     l_order = p_order
         l_vector = BasicArrayListD__new_0
         IF (jexc <> 0) THEN
-            OrderHistoryEntity__m_insert_2__pSO = 0
+            OrderHistoryEntity__m_insert_2__pSO__xString_Order = 0
             EXIT FUNCTION
         END IF
         DO
@@ -122,7 +122,7 @@ FUNCTION OrderHistoryEntity__m_insert_2__pSO&& (this AS _INTEGER64, p_userName A
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_shippingCost = jm_getCost_1__hO((l_shippingInterface), (l_order))
+            l_shippingCost = jm_getCost_1__hO__xOrder((l_shippingInterface), (l_order))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -134,7 +134,7 @@ FUNCTION OrderHistoryEntity__m_insert_2__pSO&& (this AS _INTEGER64, p_userName A
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_taxRate = jm_getTaxRate_2__hOO(jm_getInstance_2__hOO(TaxFactory__s_getInstance_0, (l_abeClientInformation), (l_storeFrontInterface)), (l_shippingAddress), (l_storeFrontInterface))
+            l_taxRate = jm_getTaxRate_2__hOO__xStreetAddress_StoreFrontInterface(jm_getInstance_2__hOO__xAbeClientInformationInterface_StoreFrontInterface(TaxFactory__s_getInstance_0, (l_abeClientInformation), (l_storeFrontInterface)), (l_shippingAddress), (l_storeFrontInterface))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -158,7 +158,7 @@ FUNCTION OrderHistoryEntity__m_insert_2__pSO&& (this AS _INTEGER64, p_userName A
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_multiply_1__hO((l_tax), (l_taxRate))
+            jdis = jm_multiply_1__hO__xFloat((l_tax), (l_taxRate))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -411,7 +411,7 @@ FUNCTION OrderHistoryEntity__m_insert_2__pSO&& (this AS _INTEGER64, p_userName A
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_insert_1__hO((this), (l_vector))
+            jdis = jm_insert_1__hO__xBasicArrayList((this), (l_vector))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -429,24 +429,24 @@ FUNCTION OrderHistoryEntity__m_insert_2__pSO&& (this AS _INTEGER64, p_userName A
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOUU(OrderHistoryEntity__uget_logUtil((this)), jr_concat(jr_str("Command Failed: "), jr_strOf((l_vector))), (this), OrderHistoryEntity__uget_INSERT((this)), (l_e))
                 IF (jexc <> 0) THEN
-                    OrderHistoryEntity__m_insert_2__pSO = 0
+                    OrderHistoryEntity__m_insert_2__pSO__xString_Order = 0
                     EXIT FUNCTION
                 END IF
             END IF
         END IF
         IF (jexc <> 0) THEN
-            OrderHistoryEntity__m_insert_2__pSO = 0
+            OrderHistoryEntity__m_insert_2__pSO__xString_Order = 0
             EXIT FUNCTION
         END IF
-    OrderHistoryEntity__m_insert_2__pSO = 0
+    OrderHistoryEntity__m_insert_2__pSO__xString_Order = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OrderHistoryEntity__m_insert_1__pO&& (this AS _INTEGER64, p_values AS _INTEGER64)
+FUNCTION OrderHistoryEntity__m_insert_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_values AS _INTEGER64)
     DIM l_values AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_values = p_values
         DO
-            jdis = AbSqlBean__m_insert_1__hO((this), (l_values))
+            jdis = AbSqlBean__m_insert_1__hO__xBasicArrayList((this), (l_values))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -464,16 +464,16 @@ FUNCTION OrderHistoryEntity__m_insert_1__pO&& (this AS _INTEGER64, p_values AS _
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOUU(OrderHistoryEntity__uget_logUtil((this)), jgetf_FAILURE(OrderHistoryEntity__uget_commonStrings((this))), (this), OrderHistoryEntity__uget_INSERT((this)), (l_e))
                 IF (jexc <> 0) THEN
-                    OrderHistoryEntity__m_insert_1__pO = 0
+                    OrderHistoryEntity__m_insert_1__pO__xBasicArrayList = 0
                     EXIT FUNCTION
                 END IF
             END IF
         END IF
         IF (jexc <> 0) THEN
-            OrderHistoryEntity__m_insert_1__pO = 0
+            OrderHistoryEntity__m_insert_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
-    OrderHistoryEntity__m_insert_1__pO = 0
+    OrderHistoryEntity__m_insert_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OrderHistoryEntity__m_setStatus_2__pSS&& (this AS _INTEGER64, p_orderId AS _INTEGER64, p_status AS _INTEGER64)
@@ -513,7 +513,7 @@ FUNCTION OrderHistoryEntity__m_setStatus_2__pSS&& (this AS _INTEGER64, p_orderId
                     EXIT DO
                 END IF
             END IF
-            jdis = AbSqlBean__m_updateWhere_3__hSSO((this), OrderData__sget_ID, (l_orderId), (l_updateHashMap))
+            jdis = AbSqlBean__m_updateWhere_3__hSSO__xString_String_HashMap((this), OrderData__sget_ID, (l_orderId), (l_updateHashMap))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -567,7 +567,7 @@ FUNCTION OrderHistoryEntity__m_setPaymentMethod_2__pSS&& (this AS _INTEGER64, p_
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = AbSqlBean__m_updateWhere_3__hSSO((this), OrderData__sget_ID, (l_orderId), (l_updateHashMap))
+            jdis = AbSqlBean__m_updateWhere_3__hSSO__xString_String_HashMap((this), OrderData__sget_ID, (l_orderId), (l_updateHashMap))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -591,7 +591,7 @@ FUNCTION OrderHistoryEntity__m_setPaymentMethod_2__pSS&& (this AS _INTEGER64, p_
     OrderHistoryEntity__m_setPaymentMethod_2__pSS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OrderHistoryEntity__m_getStoreOrders_1__pO&& (this AS _INTEGER64, p_storeFrontInterface AS _INTEGER64)
+FUNCTION OrderHistoryEntity__m_getStoreOrders_1__pO__xStoreFrontInterface&& (this AS _INTEGER64, p_storeFrontInterface AS _INTEGER64)
     DIM l_storeFrontInterface AS _INTEGER64
     DIM l_orderReviewVector AS _INTEGER64
     DIM l_whereHashMap AS _INTEGER64
@@ -604,27 +604,27 @@ FUNCTION OrderHistoryEntity__m_getStoreOrders_1__pO&& (this AS _INTEGER64, p_sto
     l_storeFrontInterface = p_storeFrontInterface
         l_orderReviewVector = BasicArrayListD__new_0
         IF (jexc <> 0) THEN
-            OrderHistoryEntity__m_getStoreOrders_1__pO = 0
+            OrderHistoryEntity__m_getStoreOrders_1__pO__xStoreFrontInterface = 0
             EXIT FUNCTION
         END IF
         l_whereHashMap = jm_createHashMap_0(StdUtil__s_getInstance_0)
         IF (jexc <> 0) THEN
-            OrderHistoryEntity__m_getStoreOrders_1__pO = 0
+            OrderHistoryEntity__m_getStoreOrders_1__pO__xStoreFrontInterface = 0
             EXIT FUNCTION
         END IF
         jdis = jm_put_2__hSS((l_whereHashMap), jgetf_NAME(StoreFrontData__s_getInstance_0), jm_getName_0((l_storeFrontInterface)))
         IF (jexc <> 0) THEN
-            OrderHistoryEntity__m_getStoreOrders_1__pO = 0
+            OrderHistoryEntity__m_getStoreOrders_1__pO__xStoreFrontInterface = 0
             EXIT FUNCTION
         END IF
-        l_orderHashMapVector = AbSqlBean__m_getRows_1__hO((this), (l_whereHashMap))
+        l_orderHashMapVector = AbSqlBean__m_getRows_1__hO__xHashMap((this), (l_whereHashMap))
         IF (jexc <> 0) THEN
-            OrderHistoryEntity__m_getStoreOrders_1__pO = 0
+            OrderHistoryEntity__m_getStoreOrders_1__pO__xStoreFrontInterface = 0
             EXIT FUNCTION
         END IF
         l_size = jm_size_0((l_orderHashMapVector))
         IF (jexc <> 0) THEN
-            OrderHistoryEntity__m_getStoreOrders_1__pO = 0
+            OrderHistoryEntity__m_getStoreOrders_1__pO__xStoreFrontInterface = 0
             EXIT FUNCTION
         END IF
         
@@ -646,18 +646,18 @@ FUNCTION OrderHistoryEntity__m_getStoreOrders_1__pO&& (this AS _INTEGER64, p_sto
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_add_1__hO((l_orderReviewVector), (l_orderReview))
+            jdis = jm_add_1__hO__xOrderHistory((l_orderReviewVector), (l_orderReview))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            OrderHistoryEntity__m_getStoreOrders_1__pO = 0
+            OrderHistoryEntity__m_getStoreOrders_1__pO__xStoreFrontInterface = 0
             EXIT FUNCTION
         END IF
-        OrderHistoryEntity__m_getStoreOrders_1__pO = l_orderReviewVector
+        OrderHistoryEntity__m_getStoreOrders_1__pO__xStoreFrontInterface = l_orderReviewVector
         EXIT FUNCTION
-    OrderHistoryEntity__m_getStoreOrders_1__pO = 0
+    OrderHistoryEntity__m_getStoreOrders_1__pO__xStoreFrontInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OrderHistoryEntity__m_getOrders_1__pS&& (this AS _INTEGER64, p_userName AS _INTEGER64)
@@ -686,7 +686,7 @@ FUNCTION OrderHistoryEntity__m_getOrders_1__pS&& (this AS _INTEGER64, p_userName
             OrderHistoryEntity__m_getOrders_1__pS = 0
             EXIT FUNCTION
         END IF
-        l_orderHashMapVector = AbSqlBean__m_getRows_1__hO((this), (l_whereHashMap))
+        l_orderHashMapVector = AbSqlBean__m_getRows_1__hO__xHashMap((this), (l_whereHashMap))
         IF (jexc <> 0) THEN
             OrderHistoryEntity__m_getOrders_1__pS = 0
             EXIT FUNCTION
@@ -715,7 +715,7 @@ FUNCTION OrderHistoryEntity__m_getOrders_1__pS&& (this AS _INTEGER64, p_userName
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_add_1__hO((l_orderReviewVector), (l_orderReview))
+            jdis = jm_add_1__hO__xOrderHistory((l_orderReviewVector), (l_orderReview))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -759,7 +759,7 @@ FUNCTION OrderHistoryEntity__m_getOrders_3__pSSS&& (this AS _INTEGER64, p_status
             OrderHistoryEntity__m_getOrders_3__pSSS = 0
             EXIT FUNCTION
         END IF
-        l_orderHashMapVector = AbSqlBean__m_getRowsWhereBetween_4__hOSSS((this), (l_whereHashMap), OrderHistoryData__sget_ORDERDATE, (l_fromDate), (l_toDate))
+        l_orderHashMapVector = AbSqlBean__m_getRowsWhereBetween_4__hOSSS__xHashMap_String_String_String((this), (l_whereHashMap), OrderHistoryData__sget_ORDERDATE, (l_fromDate), (l_toDate))
         IF (jexc <> 0) THEN
             OrderHistoryEntity__m_getOrders_3__pSSS = 0
             EXIT FUNCTION
@@ -788,7 +788,7 @@ FUNCTION OrderHistoryEntity__m_getOrders_3__pSSS&& (this AS _INTEGER64, p_status
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_add_1__hO((l_orderReviewVector), (l_orderReview))
+            jdis = jm_add_1__hO__xOrderHistory((l_orderReviewVector), (l_orderReview))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -848,7 +848,7 @@ FUNCTION OrderHistoryEntity__m_getOrders_2__pSS&& (this AS _INTEGER64, p_fromDat
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_add_1__hO((l_orderReviewVector), (l_orderReview))
+            jdis = jm_add_1__hO__xOrderHistory((l_orderReviewVector), (l_orderReview))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -878,7 +878,7 @@ FUNCTION OrderHistoryEntity__m_getOrder_1__pS&& (this AS _INTEGER64, p_id AS _IN
             OrderHistoryEntity__m_getOrder_1__pS = 0
             EXIT FUNCTION
         END IF
-        l_orderReviewHashMap = AbSqlBean__m_getRow_1__hO((this), (l_whereHashMap))
+        l_orderReviewHashMap = AbSqlBean__m_getRow_1__hO__xHashMap((this), (l_whereHashMap))
         IF (jexc <> 0) THEN
             OrderHistoryEntity__m_getOrder_1__pS = 0
             EXIT FUNCTION
@@ -1328,14 +1328,14 @@ FUNCTION OrderHistoryEntity__m_dropTable_0&& (this AS _INTEGER64)
     OrderHistoryEntity__m_dropTable_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OrderHistoryEntity__m_update_2__pOO&& (this AS _INTEGER64, p_whereHashMap AS _INTEGER64, p_orderHashMap AS _INTEGER64)
+FUNCTION OrderHistoryEntity__m_update_2__pOO__xHashMap_HashMap&& (this AS _INTEGER64, p_whereHashMap AS _INTEGER64, p_orderHashMap AS _INTEGER64)
     DIM l_whereHashMap AS _INTEGER64
     DIM l_orderHashMap AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_whereHashMap = p_whereHashMap
     l_orderHashMap = p_orderHashMap
         DO
-            jdis = OrderHistoryEntity__u_updateWhere_2__hOO((this), (l_whereHashMap), (l_orderHashMap))
+            jdis = OrderHistoryEntity__u_updateWhere_2__hOO__xHashMap_HashMap((this), (l_whereHashMap), (l_orderHashMap))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -1346,15 +1346,15 @@ FUNCTION OrderHistoryEntity__m_update_2__pOO&& (this AS _INTEGER64, p_whereHashM
             jexc = 0
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
-                OrderHistoryEntity__m_update_2__pOO = 0
+                OrderHistoryEntity__m_update_2__pOO__xHashMap_HashMap = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            OrderHistoryEntity__m_update_2__pOO = 0
+            OrderHistoryEntity__m_update_2__pOO__xHashMap_HashMap = 0
             EXIT FUNCTION
         END IF
-    OrderHistoryEntity__m_update_2__pOO = 0
+    OrderHistoryEntity__m_update_2__pOO__xHashMap_HashMap = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -63,10 +63,10 @@ FUNCTION ShakeAnimationListener__m_onLargeShakeEvent_0&& (this AS _INTEGER64)
     ShakeAnimationListener__m_onLargeShakeEvent_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ShakeAnimationListener__m_onShakeEvent_1__pO&& (this AS _INTEGER64, p_shakeEvent AS _INTEGER64)
+FUNCTION ShakeAnimationListener__m_onShakeEvent_1__pO__xShakeEvent&& (this AS _INTEGER64, p_shakeEvent AS _INTEGER64)
     DIM l_shakeEvent AS _INTEGER64
     l_shakeEvent = p_shakeEvent
-    ShakeAnimationListener__m_onShakeEvent_1__pO = 0
+    ShakeAnimationListener__m_onShakeEvent_1__pO__xShakeEvent = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ShakeAnimationListener__m_getType_0&& (this AS _INTEGER64)

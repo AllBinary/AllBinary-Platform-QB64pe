@@ -80,20 +80,20 @@ FUNCTION LivesHudWidget__new_4&& (p_animationInterface AS _INTEGER64, p_lifeInte
     LivesHudWidget__new_4 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LivesHudWidget__m_updateMeasurement_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION LivesHudWidget__m_updateMeasurement_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_maxLives AS _INTEGER64
     DIM l_index AS _INTEGER64
     DIM jfirst_N69809 AS _INTEGER64
     l_graphics = p_graphics
-        jdis = BasicHud__m_updateMeasurement_1__hO((this), (l_graphics))
+        jdis = BasicHud__m_updateMeasurement_1__hO__xGraphics((this), (l_graphics))
         IF (jexc <> 0) THEN
-            LivesHudWidget__m_updateMeasurement_1__pO = 0
+            LivesHudWidget__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_maxLives = jm_getMaxlives_0(jm_getLifeInterface_0((this)))
         IF (jexc <> 0) THEN
-            LivesHudWidget__m_updateMeasurement_1__pO = 0
+            LivesHudWidget__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         
@@ -113,22 +113,22 @@ FUNCTION LivesHudWidget__m_updateMeasurement_1__pO&& (this AS _INTEGER64, p_grap
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            LivesHudWidget__m_updateMeasurement_1__pO = 0
+            LivesHudWidget__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    LivesHudWidget__m_updateMeasurement_1__pO = 0
+    LivesHudWidget__m_updateMeasurement_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LivesHudWidget__m_onDisplayChangeEvent_1__pO&& (this AS _INTEGER64, p_displayChangeEvent AS _INTEGER64)
+FUNCTION LivesHudWidget__m_onDisplayChangeEvent_1__pO__xDisplayChangeEvent&& (this AS _INTEGER64, p_displayChangeEvent AS _INTEGER64)
     DIM l_displayChangeEvent AS _INTEGER64
     l_displayChangeEvent = p_displayChangeEvent
-        jdis = BasicHud__m_onDisplayChangeEvent_1__hO((this), (l_displayChangeEvent))
+        jdis = BasicHud__m_onDisplayChangeEvent_1__hO__xDisplayChangeEvent((this), (l_displayChangeEvent))
         IF (jexc <> 0) THEN
-            LivesHudWidget__m_onDisplayChangeEvent_1__pO = 0
+            LivesHudWidget__m_onDisplayChangeEvent_1__pO__xDisplayChangeEvent = 0
             EXIT FUNCTION
         END IF
         jdis = LivesHudWidget__uset_myFontProcessor((this), LivesHudWidget__uget_updateMyFontProcessor((this)))
-    LivesHudWidget__m_onDisplayChangeEvent_1__pO = 0
+    LivesHudWidget__m_onDisplayChangeEvent_1__pO__xDisplayChangeEvent = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LivesHudWidget__m_setX_1__pI&& (this AS _INTEGER64, p_x AS _INTEGER64)
@@ -143,14 +143,14 @@ FUNCTION LivesHudWidget__m_setX_1__pI&& (this AS _INTEGER64, p_x AS _INTEGER64)
     LivesHudWidget__m_setX_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LivesHudWidget__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION LivesHudWidget__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_index AS _INTEGER64
     DIM jfirst_N70275 AS _INTEGER64
     l_graphics = p_graphics
-        jdis = jm_process_1__hO(LivesHudWidget__uget_myFontProcessor((this)), (l_graphics))
+        jdis = jm_process_1__hO__xGraphics(LivesHudWidget__uget_myFontProcessor((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            LivesHudWidget__m_paint_1__pO = 0
+            LivesHudWidget__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         
@@ -161,22 +161,22 @@ FUNCTION LivesHudWidget__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INT
                 IF (NOT (jr_predec(l_index) >= 0)) THEN
                     EXIT DO
                 END IF
-            jdis = jm_paintXY_3__hOII(LivesHudWidget__uget_animationInterface((this)), (l_graphics), jr_aget(LivesHudWidget__uget_xArray((this)), (l_index)), jm_getY_0((this)))
+            jdis = jm_paintXY_3__hOII__xGraphics_int_int(LivesHudWidget__uget_animationInterface((this)), (l_graphics), jr_aget(LivesHudWidget__uget_xArray((this)), (l_index)), jm_getY_0((this)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            LivesHudWidget__m_paint_1__pO = 0
+            LivesHudWidget__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    LivesHudWidget__m_paint_1__pO = 0
+    LivesHudWidget__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LivesHudWidget__m_paintThreed_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION LivesHudWidget__m_paintThreed_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    LivesHudWidget__m_paintThreed_1__pO = 0
+    LivesHudWidget__m_paintThreed_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LivesHudWidget__m_getLifeInterface_0&& (this AS _INTEGER64)

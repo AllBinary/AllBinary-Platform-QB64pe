@@ -67,7 +67,7 @@ FUNCTION TestRemoteLogUtil__init_0&& (this AS _INTEGER64)
             TestRemoteLogUtil__init_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_4__hSSSO((l_logUtil), jgetf_EXCEPTION((l_commonStrings)), jr_str("Test"), jr_str("TestClass"), Exception__new_1(jr_str("Pretend Exception")))
+        jdis = jm_put_4__hSSSO__xString_String_String_Exception((l_logUtil), jgetf_EXCEPTION((l_commonStrings)), jr_str("Test"), jr_str("TestClass"), Exception__new_1(jr_str("Pretend Exception")))
         IF (jexc <> 0) THEN
             TestRemoteLogUtil__init_0 = 0
             EXIT FUNCTION

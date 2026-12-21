@@ -54,17 +54,17 @@ FUNCTION Special3GameInputProcessor__new_1&& (p_collidableDestroyableDamageableL
     Special3GameInputProcessor__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Special3GameInputProcessor__m_processEvent_2__pOO&& (this AS _INTEGER64, p_allbinaryLayerManager AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
+FUNCTION Special3GameInputProcessor__m_processEvent_2__pOO__xAllBinaryLayerManager_GameKeyEvent&& (this AS _INTEGER64, p_allbinaryLayerManager AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
     DIM l_allbinaryLayerManager AS _INTEGER64
     DIM l_gameKeyEvent AS _INTEGER64
     l_allbinaryLayerManager = p_allbinaryLayerManager
     l_gameKeyEvent = p_gameKeyEvent
-        jdis = jm_special3_2__hOO(Special3GameInputProcessor__uget_collidableDestroyableDamageableLayer((this)), (l_allbinaryLayerManager), (l_gameKeyEvent))
+        jdis = jm_special3_2__hOO__xAllBinaryLayerManager_GameKeyEvent(Special3GameInputProcessor__uget_collidableDestroyableDamageableLayer((this)), (l_allbinaryLayerManager), (l_gameKeyEvent))
         IF (jexc <> 0) THEN
-            Special3GameInputProcessor__m_processEvent_2__pOO = 0
+            Special3GameInputProcessor__m_processEvent_2__pOO__xAllBinaryLayerManager_GameKeyEvent = 0
             EXIT FUNCTION
         END IF
-    Special3GameInputProcessor__m_processEvent_2__pOO = 0
+    Special3GameInputProcessor__m_processEvent_2__pOO__xAllBinaryLayerManager_GameKeyEvent = 0
     EXIT FUNCTION
 END FUNCTION
 

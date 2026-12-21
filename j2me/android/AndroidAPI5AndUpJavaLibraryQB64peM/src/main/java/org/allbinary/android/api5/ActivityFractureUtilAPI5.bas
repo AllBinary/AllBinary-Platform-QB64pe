@@ -87,7 +87,7 @@ FUNCTION ActivityFractureUtilAPI5__s_getInstance_0&&
     ActivityFractureUtilAPI5__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ActivityFractureUtilAPI5__m_process_1__pO&& (this AS _INTEGER64, p_activity AS _INTEGER64)
+FUNCTION ActivityFractureUtilAPI5__m_process_1__pO__xActivity&& (this AS _INTEGER64, p_activity AS _INTEGER64)
     DIM l_activity AS _INTEGER64
     DIM l_touchScreenFactory AS _INTEGER64
     DIM l_touchScreenTypeFactory AS _INTEGER64
@@ -95,79 +95,79 @@ FUNCTION ActivityFractureUtilAPI5__m_process_1__pO&& (this AS _INTEGER64, p_acti
     l_activity = p_activity
         l_touchScreenFactory = TouchScreenFactory__s_getInstance_0
         IF (jexc <> 0) THEN
-            ActivityFractureUtilAPI5__m_process_1__pO = 0
+            ActivityFractureUtilAPI5__m_process_1__pO__xActivity = 0
             EXIT FUNCTION
         END IF
         l_touchScreenTypeFactory = TouchScreenTypeFactory__s_getInstance_0
         IF (jexc <> 0) THEN
-            ActivityFractureUtilAPI5__m_process_1__pO = 0
+            ActivityFractureUtilAPI5__m_process_1__pO__xActivity = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setTouch_1__hZ((l_touchScreenFactory), jm_isTouch_1__hO((this), (l_activity)))
+        jdis = jm_setTouch_1__hZ((l_touchScreenFactory), jm_isTouch_1__hO__xActivity((this), (l_activity)))
         IF (jexc <> 0) THEN
-            ActivityFractureUtilAPI5__m_process_1__pO = 0
+            ActivityFractureUtilAPI5__m_process_1__pO__xActivity = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setMultiTouch_1__hZ((l_touchScreenFactory), jm_isMultiTouch_1__hO((this), (l_activity)))
+        jdis = jm_setMultiTouch_1__hZ((l_touchScreenFactory), jm_isMultiTouch_1__hO__xActivity((this), (l_activity)))
         IF (jexc <> 0) THEN
-            ActivityFractureUtilAPI5__m_process_1__pO = 0
+            ActivityFractureUtilAPI5__m_process_1__pO__xActivity = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setMultiTouchDistinct_1__hZ((l_touchScreenFactory), jm_isMultiTouchDistinct_1__hO((this), (l_activity)))
+        jdis = jm_setMultiTouchDistinct_1__hZ((l_touchScreenFactory), jm_isMultiTouchDistinct_1__hO__xActivity((this), (l_activity)))
         IF (jexc <> 0) THEN
-            ActivityFractureUtilAPI5__m_process_1__pO = 0
+            ActivityFractureUtilAPI5__m_process_1__pO__xActivity = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_update_1__hO((l_touchScreenTypeFactory), (l_activity))
+        jdis = jm_update_1__hO__xActivity((l_touchScreenTypeFactory), (l_activity))
         IF (jexc <> 0) THEN
-            ActivityFractureUtilAPI5__m_process_1__pO = 0
+            ActivityFractureUtilAPI5__m_process_1__pO__xActivity = 0
             EXIT FUNCTION
         END IF
         l_commonStrings = CommonStrings__s_getInstance_0
         IF (jexc <> 0) THEN
-            ActivityFractureUtilAPI5__m_process_1__pO = 0
+            ActivityFractureUtilAPI5__m_process_1__pO__xActivity = 0
             EXIT FUNCTION
         END IF
         jdis = PreLogUtil__s_put_3__hSOS(jm_toString_0((l_touchScreenFactory)), (this), jgetf_PROCESS((l_commonStrings)))
         IF (jexc <> 0) THEN
-            ActivityFractureUtilAPI5__m_process_1__pO = 0
+            ActivityFractureUtilAPI5__m_process_1__pO__xActivity = 0
             EXIT FUNCTION
         END IF
-    ActivityFractureUtilAPI5__m_process_1__pO = 0
+    ActivityFractureUtilAPI5__m_process_1__pO__xActivity = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ActivityFractureUtilAPI5__m_isTouch_1__pO&& (this AS _INTEGER64, p_activity AS _INTEGER64)
+FUNCTION ActivityFractureUtilAPI5__m_isTouch_1__pO__xActivity&& (this AS _INTEGER64, p_activity AS _INTEGER64)
     DIM l_activity AS _INTEGER64
     l_activity = p_activity
-        ActivityFractureUtilAPI5__m_isTouch_1__pO = jm_isFeature_2__hOS((this), (l_activity), ActivityFractureUtilAPI5__uget_FEATURE_TOUCHSCREEN((this)))
+        ActivityFractureUtilAPI5__m_isTouch_1__pO__xActivity = jm_isFeature_2__hOS__xActivity_String((this), (l_activity), ActivityFractureUtilAPI5__uget_FEATURE_TOUCHSCREEN((this)))
         EXIT FUNCTION
-    ActivityFractureUtilAPI5__m_isTouch_1__pO = 0
+    ActivityFractureUtilAPI5__m_isTouch_1__pO__xActivity = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ActivityFractureUtilAPI5__m_isMultiTouch_1__pO&& (this AS _INTEGER64, p_activity AS _INTEGER64)
+FUNCTION ActivityFractureUtilAPI5__m_isMultiTouch_1__pO__xActivity&& (this AS _INTEGER64, p_activity AS _INTEGER64)
     DIM l_activity AS _INTEGER64
     l_activity = p_activity
-        ActivityFractureUtilAPI5__m_isMultiTouch_1__pO = jm_isFeature_2__hOS((this), (l_activity), ActivityFractureUtilAPI5__uget_FEATURE_TOUCHSCREEN_MULTITOUCH((this)))
+        ActivityFractureUtilAPI5__m_isMultiTouch_1__pO__xActivity = jm_isFeature_2__hOS__xActivity_String((this), (l_activity), ActivityFractureUtilAPI5__uget_FEATURE_TOUCHSCREEN_MULTITOUCH((this)))
         EXIT FUNCTION
-    ActivityFractureUtilAPI5__m_isMultiTouch_1__pO = 0
+    ActivityFractureUtilAPI5__m_isMultiTouch_1__pO__xActivity = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ActivityFractureUtilAPI5__m_isMultiTouchDistinct_1__pO&& (this AS _INTEGER64, p_activity AS _INTEGER64)
+FUNCTION ActivityFractureUtilAPI5__m_isMultiTouchDistinct_1__pO__xActivity&& (this AS _INTEGER64, p_activity AS _INTEGER64)
     DIM l_activity AS _INTEGER64
     l_activity = p_activity
-        ActivityFractureUtilAPI5__m_isMultiTouchDistinct_1__pO = jm_isFeature_2__hOS((this), (l_activity), ActivityFractureUtilAPI5__uget_FEATURE_TOUCHSCREEN_MULTITOUCH_DISTINCT((this)))
+        ActivityFractureUtilAPI5__m_isMultiTouchDistinct_1__pO__xActivity = jm_isFeature_2__hOS__xActivity_String((this), (l_activity), ActivityFractureUtilAPI5__uget_FEATURE_TOUCHSCREEN_MULTITOUCH_DISTINCT((this)))
         EXIT FUNCTION
-    ActivityFractureUtilAPI5__m_isMultiTouchDistinct_1__pO = 0
+    ActivityFractureUtilAPI5__m_isMultiTouchDistinct_1__pO__xActivity = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ActivityFractureUtilAPI5__m_isFeature_2__pOS&& (this AS _INTEGER64, p_activity AS _INTEGER64, p_property AS _INTEGER64)
+FUNCTION ActivityFractureUtilAPI5__m_isFeature_2__pOS__xActivity_String&& (this AS _INTEGER64, p_activity AS _INTEGER64, p_property AS _INTEGER64)
     DIM l_activity AS _INTEGER64
     DIM l_property AS _INTEGER64
     l_activity = p_activity
     l_property = p_property
-        ActivityFractureUtilAPI5__m_isFeature_2__pOS = jm_hasSystemFeature_1__hS(jm_getPackageManager_0((l_activity)), (l_property))
+        ActivityFractureUtilAPI5__m_isFeature_2__pOS__xActivity_String = jm_hasSystemFeature_1__hS(jm_getPackageManager_0((l_activity)), (l_property))
         EXIT FUNCTION
-    ActivityFractureUtilAPI5__m_isFeature_2__pOS = 0
+    ActivityFractureUtilAPI5__m_isFeature_2__pOS__xActivity_String = 0
     EXIT FUNCTION
 END FUNCTION
 

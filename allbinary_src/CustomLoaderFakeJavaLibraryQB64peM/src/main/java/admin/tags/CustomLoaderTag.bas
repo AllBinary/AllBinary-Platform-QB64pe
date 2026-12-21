@@ -84,7 +84,7 @@ FUNCTION CustomLoaderTag__m_setCustomLoaderWebappPath_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = URLGLOBALS__s_init_1__hO((l_urlGlobals))
+            jdis = URLGLOBALS__s_init_1__hO__xAppUrlGlobals((l_urlGlobals))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

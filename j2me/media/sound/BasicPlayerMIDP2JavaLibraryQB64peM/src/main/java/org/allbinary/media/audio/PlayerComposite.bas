@@ -79,26 +79,26 @@ FUNCTION PlayerComposite__new_2&& (p_player AS _INTEGER64, p_repeatTime AS _INTE
     PlayerComposite__new_2 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PlayerComposite__m_addPlayerListener_1__pO&& (this AS _INTEGER64, p_playerListener AS _INTEGER64)
+FUNCTION PlayerComposite__m_addPlayerListener_1__pO__xPlayerListener&& (this AS _INTEGER64, p_playerListener AS _INTEGER64)
     DIM l_playerListener AS _INTEGER64
     l_playerListener = p_playerListener
-        jdis = jm_addPlayerListener_1__hO(PlayerComposite__uget_player((this)), (l_playerListener))
+        jdis = jm_addPlayerListener_1__hO__xPlayerListener(PlayerComposite__uget_player((this)), (l_playerListener))
         IF (jexc <> 0) THEN
-            PlayerComposite__m_addPlayerListener_1__pO = 0
+            PlayerComposite__m_addPlayerListener_1__pO__xPlayerListener = 0
             EXIT FUNCTION
         END IF
-    PlayerComposite__m_addPlayerListener_1__pO = 0
+    PlayerComposite__m_addPlayerListener_1__pO__xPlayerListener = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PlayerComposite__m_removePlayerListener_1__pO&& (this AS _INTEGER64, p_playerListener AS _INTEGER64)
+FUNCTION PlayerComposite__m_removePlayerListener_1__pO__xPlayerListener&& (this AS _INTEGER64, p_playerListener AS _INTEGER64)
     DIM l_playerListener AS _INTEGER64
     l_playerListener = p_playerListener
-        jdis = jm_removePlayerListener_1__hO(PlayerComposite__uget_player((this)), (l_playerListener))
+        jdis = jm_removePlayerListener_1__hO__xPlayerListener(PlayerComposite__uget_player((this)), (l_playerListener))
         IF (jexc <> 0) THEN
-            PlayerComposite__m_removePlayerListener_1__pO = 0
+            PlayerComposite__m_removePlayerListener_1__pO__xPlayerListener = 0
             EXIT FUNCTION
         END IF
-    PlayerComposite__m_removePlayerListener_1__pO = 0
+    PlayerComposite__m_removePlayerListener_1__pO__xPlayerListener = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PlayerComposite__m_close_0&& (this AS _INTEGER64)
@@ -143,15 +143,15 @@ FUNCTION PlayerComposite__m_getTimeBase_0&& (this AS _INTEGER64)
     PlayerComposite__m_getTimeBase_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PlayerComposite__m_setTimeBase_1__pO&& (this AS _INTEGER64, p_timeBase AS _INTEGER64)
+FUNCTION PlayerComposite__m_setTimeBase_1__pO__xTimeBase&& (this AS _INTEGER64, p_timeBase AS _INTEGER64)
     DIM l_timeBase AS _INTEGER64
     l_timeBase = p_timeBase
-        jdis = jm_setTimeBase_1__hO((PlayerComposite__uget_player((this))), (l_timeBase))
+        jdis = jm_setTimeBase_1__hO__xTimeBase((PlayerComposite__uget_player((this))), (l_timeBase))
         IF (jexc <> 0) THEN
-            PlayerComposite__m_setTimeBase_1__pO = 0
+            PlayerComposite__m_setTimeBase_1__pO__xTimeBase = 0
             EXIT FUNCTION
         END IF
-    PlayerComposite__m_setTimeBase_1__pO = 0
+    PlayerComposite__m_setTimeBase_1__pO__xTimeBase = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PlayerComposite__m_prefetch_0&& (this AS _INTEGER64)

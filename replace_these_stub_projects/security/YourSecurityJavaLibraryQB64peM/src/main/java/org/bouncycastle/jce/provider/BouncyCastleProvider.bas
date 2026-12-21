@@ -64,12 +64,12 @@ FUNCTION BouncyCastleProvider__new_0&&
     BouncyCastleProvider__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BouncyCastleProvider__m_setParameter_2__pSO&& (this AS _INTEGER64, p_parameterName AS _INTEGER64, p_parameter AS _INTEGER64)
+FUNCTION BouncyCastleProvider__m_setParameter_2__pSO__xString_Any&& (this AS _INTEGER64, p_parameterName AS _INTEGER64, p_parameter AS _INTEGER64)
     DIM l_parameterName AS _INTEGER64
     DIM l_parameter AS _INTEGER64
     l_parameterName = p_parameterName
     l_parameter = p_parameter
-    BouncyCastleProvider__m_setParameter_2__pSO = 0
+    BouncyCastleProvider__m_setParameter_2__pSO__xString_Any = 0
     EXIT FUNCTION
 END FUNCTION
 

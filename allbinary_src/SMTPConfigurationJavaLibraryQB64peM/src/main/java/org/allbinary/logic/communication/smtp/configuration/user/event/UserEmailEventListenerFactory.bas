@@ -82,7 +82,7 @@ FUNCTION UserEmailEventListenerFactory__s_getInstance_3__pOOO&& (p_abeClientInfo
             UserEmailEventListenerFactory__s_getInstance_3__pOOO = 0
             EXIT FUNCTION
         END IF
-        UserEmailEventListenerFactory__s_getInstance_3__pOOO = jm_getInstance_4__hOSAA(AbeFactory__s_getInstance_0, (l_abeClientInformation), jm_getEventListenerClassPath_0((l_userEmailEventConfigurationInterface)), (l_classes), (l_params))
+        UserEmailEventListenerFactory__s_getInstance_3__pOOO = jm_getInstance_4__hOSAA__xAbeClientInformationInterface_String_ClassA_AnyA(AbeFactory__s_getInstance_0, (l_abeClientInformation), jm_getEventListenerClassPath_0((l_userEmailEventConfigurationInterface)), (l_classes), (l_params))
         EXIT FUNCTION
     UserEmailEventListenerFactory__s_getInstance_3__pOOO = 0
     EXIT FUNCTION

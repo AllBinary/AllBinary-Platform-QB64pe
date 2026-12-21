@@ -72,20 +72,20 @@ FUNCTION BasicColorSetUtil__new_0&&
     BasicColorSetUtil__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicColorSetUtil__m_setBasicColorP_2__pOO&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_basicColor AS _INTEGER64)
+FUNCTION BasicColorSetUtil__m_setBasicColorP_2__pOO__xGraphics_BasicColor&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_basicColor AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_basicColor AS _INTEGER64
     l_graphics = p_graphics
     l_basicColor = p_basicColor
         jdis = jm_setColor_1__hI((l_graphics), jm_intValue_0((l_basicColor)))
         IF (jexc <> 0) THEN
-            BasicColorSetUtil__m_setBasicColorP_2__pOO = 0
+            BasicColorSetUtil__m_setBasicColorP_2__pOO__xGraphics_BasicColor = 0
             EXIT FUNCTION
         END IF
-    BasicColorSetUtil__m_setBasicColorP_2__pOO = 0
+    BasicColorSetUtil__m_setBasicColorP_2__pOO__xGraphics_BasicColor = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicColorSetUtil__m_setBasicColorP3_3__pOOI&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_basicColor AS _INTEGER64, p_value AS _INTEGER64)
+FUNCTION BasicColorSetUtil__m_setBasicColorP3_3__pOOI__xGraphics_BasicColor_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_basicColor AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_basicColor AS _INTEGER64
     DIM l_value AS _INTEGER64
@@ -94,10 +94,10 @@ FUNCTION BasicColorSetUtil__m_setBasicColorP3_3__pOOI&& (this AS _INTEGER64, p_g
     l_value = p_value
         jdis = jm_setColor_1__hI((l_graphics), (l_value))
         IF (jexc <> 0) THEN
-            BasicColorSetUtil__m_setBasicColorP3_3__pOOI = 0
+            BasicColorSetUtil__m_setBasicColorP3_3__pOOI__xGraphics_BasicColor_int = 0
             EXIT FUNCTION
         END IF
-    BasicColorSetUtil__m_setBasicColorP3_3__pOOI = 0
+    BasicColorSetUtil__m_setBasicColorP3_3__pOOI__xGraphics_BasicColor_int = 0
     EXIT FUNCTION
 END FUNCTION
 

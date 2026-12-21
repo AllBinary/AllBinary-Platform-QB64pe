@@ -82,7 +82,7 @@ FUNCTION RemoteHighScores__init_7&& (this AS _INTEGER64, p_abeClientInformation 
         jdis = RemoteHighScores__initFields((this))
         jdis = RemoteHighScores__uset_abeClientInformation((this), (l_abeClientInformation))
         jdis = RemoteHighScores__uset_softwareInformation((this), (l_softwareInformation))
-        jdis = jm_setAscending_1__hO((this), (l_ascending))
+        jdis = jm_setAscending_1__hO__xBoolean((this), (l_ascending))
         IF (jexc <> 0) THEN
             RemoteHighScores__init_7 = 0
             EXIT FUNCTION
@@ -123,7 +123,7 @@ FUNCTION RemoteHighScores__s_getInstance_6__pOOOSSO&& (p_abeClientInformation AS
     l_heading = p_heading
     l_columnTwoHeading = p_columnTwoHeading
     l_isAscending = p_isAscending
-        RemoteHighScores__s_getInstance_6__pOOOSSO = RemoteHighScores__s_getInstancePreload_7__hOOOSSOZ((l_abeClientInformation), (l_softwareInformation), (l_gameInfo), (l_heading), (l_columnTwoHeading), (l_isAscending), 1)
+        RemoteHighScores__s_getInstance_6__pOOOSSO = RemoteHighScores__s_getInstancePreload_7__hOOOSSOZ__xAbeClientInformationInterface_SoftwareInformation_GameInfo_String_String_Boolean_boolean((l_abeClientInformation), (l_softwareInformation), (l_gameInfo), (l_heading), (l_columnTwoHeading), (l_isAscending), 1)
         EXIT FUNCTION
     RemoteHighScores__s_getInstance_6__pOOOSSO = 0
     EXIT FUNCTION
@@ -154,7 +154,7 @@ FUNCTION RemoteHighScores__s_getInstancePreload_7__pOOOSSOZ&& (p_abeClientInform
             EXIT FUNCTION
         END IF
         DO
-            l_highScores = jm_get_1__hO(RemoteHighScores__sget_hashTable, (l_gameInfo))
+            l_highScores = jm_get_1__hO__xGameInfo(RemoteHighScores__sget_hashTable, (l_gameInfo))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -163,7 +163,7 @@ FUNCTION RemoteHighScores__s_getInstancePreload_7__pOOOSSOZ&& (p_abeClientInform
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_put_2__hOO(RemoteHighScores__sget_hashTable, (l_gameInfo), (l_highScores))
+                jdis = jm_put_2__hOO__xGameInfo_HighScores(RemoteHighScores__sget_hashTable, (l_gameInfo), (l_highScores))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -195,18 +195,18 @@ FUNCTION RemoteHighScores__s_getInstancePreload_7__pOOOSSOZ&& (p_abeClientInform
     RemoteHighScores__s_getInstancePreload_7__pOOOSSOZ = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RemoteHighScores__m_addHighScore_1__pO&& (this AS _INTEGER64, p_newHighScore AS _INTEGER64)
+FUNCTION RemoteHighScores__m_addHighScore_1__pO__xHighScore&& (this AS _INTEGER64, p_newHighScore AS _INTEGER64)
     DIM l_newHighScore AS _INTEGER64
     l_newHighScore = p_newHighScore
         jdis = jm_process_3__hOOO(RemoteHighScoresSubmissionProcessorFactory__s_getInstance_0, (this), RemoteHighScores__uget_abeClientInformation((this)), (l_newHighScore))
         IF (jexc <> 0) THEN
-            RemoteHighScores__m_addHighScore_1__pO = 0
+            RemoteHighScores__m_addHighScore_1__pO__xHighScore = 0
             EXIT FUNCTION
         END IF
-    RemoteHighScores__m_addHighScore_1__pO = 0
+    RemoteHighScores__m_addHighScore_1__pO__xHighScore = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RemoteHighScores__m_update_1__pO&& (this AS _INTEGER64, p_hashtable AS _INTEGER64)
+FUNCTION RemoteHighScores__m_update_1__pO__xABHashtable&& (this AS _INTEGER64, p_hashtable AS _INTEGER64)
     DIM l_hashtable AS _INTEGER64
     DIM l_vector AS _INTEGER64
     DIM l_size AS _INTEGER64
@@ -224,18 +224,18 @@ FUNCTION RemoteHighScores__m_update_1__pO&& (this AS _INTEGER64, p_hashtable AS 
     l_hashtable = p_hashtable
         jdis = jm_clear_0(jm_getList_0((this)))
         IF (jexc <> 0) THEN
-            RemoteHighScores__m_update_1__pO = 0
+            RemoteHighScores__m_update_1__pO__xABHashtable = 0
             EXIT FUNCTION
         END IF
-        l_vector = jm_get_1__hO((l_hashtable), jgetf_HIGH_SCORES(RemoteHighScoresData__s_getInstance_0))
+        l_vector = jm_get_1__hO__xAny((l_hashtable), jgetf_HIGH_SCORES(RemoteHighScoresData__s_getInstance_0))
         IF (jexc <> 0) THEN
-            RemoteHighScores__m_update_1__pO = 0
+            RemoteHighScores__m_update_1__pO__xABHashtable = 0
             EXIT FUNCTION
         END IF
         IF (l_vector <> 0) THEN
             l_size = jm_size_0((l_vector))
             IF (jexc <> 0) THEN
-                RemoteHighScores__m_update_1__pO = 0
+                RemoteHighScores__m_update_1__pO__xABHashtable = 0
                 EXIT FUNCTION
             END IF
             
@@ -269,34 +269,34 @@ FUNCTION RemoteHighScores__m_update_1__pO&& (this AS _INTEGER64, p_hashtable AS 
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_add_1__hO(jm_getList_0((this)), (l_highScore))
+                jdis = jm_add_1__hO__xHighScore(jm_getList_0((this)), (l_highScore))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
-                RemoteHighScores__m_update_1__pO = 0
+                RemoteHighScores__m_update_1__pO__xABHashtable = 0
                 EXIT FUNCTION
             END IF
         ELSE
             l_NEXT_ELEMENT = jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jgetf_NEXT(CommonLabels__s_getInstance_0)), jr_str("Element: ")))
             IF (jexc <> 0) THEN
-                RemoteHighScores__m_update_1__pO = 0
+                RemoteHighScores__m_update_1__pO__xABHashtable = 0
                 EXIT FUNCTION
             END IF
             l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
-                RemoteHighScores__m_update_1__pO = 0
+                RemoteHighScores__m_update_1__pO__xABHashtable = 0
                 EXIT FUNCTION
             END IF
             l_enumeration = jm_elements_0((l_hashtable))
             IF (jexc <> 0) THEN
-                RemoteHighScores__m_update_1__pO = 0
+                RemoteHighScores__m_update_1__pO__xABHashtable = 0
                 EXIT FUNCTION
             END IF
             l_nextElement = 0
-            DO WHILE (jm_hasMoreElements_1__hO(RemoteHighScores__uget_enumerationUtil((this)), (l_enumeration)) <> 0)
-                l_nextElement = jm_nextElement_1__hO(RemoteHighScores__uget_enumerationUtil((this)), (l_enumeration))
+            DO WHILE (jm_hasMoreElements_1__hO__xEnumeration(RemoteHighScores__uget_enumerationUtil((this)), (l_enumeration)) <> 0)
+                l_nextElement = jm_nextElement_1__hO__xEnumeration(RemoteHighScores__uget_enumerationUtil((this)), (l_enumeration))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -306,18 +306,18 @@ FUNCTION RemoteHighScores__m_update_1__pO&& (this AS _INTEGER64, p_hashtable AS 
                 END IF
             LOOP
             IF (jexc <> 0) THEN
-                RemoteHighScores__m_update_1__pO = 0
+                RemoteHighScores__m_update_1__pO__xABHashtable = 0
                 EXIT FUNCTION
             END IF
         END IF
-    RemoteHighScores__m_update_1__pO = 0
+    RemoteHighScores__m_update_1__pO__xABHashtable = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RemoteHighScores__m_setAscending_1__pO&& (this AS _INTEGER64, p_ascending AS _INTEGER64)
+FUNCTION RemoteHighScores__m_setAscending_1__pO__xBoolean&& (this AS _INTEGER64, p_ascending AS _INTEGER64)
     DIM l_ascending AS _INTEGER64
     l_ascending = p_ascending
         jdis = RemoteHighScores__uset_ascending((this), (l_ascending))
-    RemoteHighScores__m_setAscending_1__pO = 0
+    RemoteHighScores__m_setAscending_1__pO__xBoolean = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RemoteHighScores__m_getAscending_0&& (this AS _INTEGER64)

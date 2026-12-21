@@ -62,12 +62,12 @@ FUNCTION SimplePathFinderGraphVisitorFactory__new_3&& (p_edgeMinimum AS _INTEGER
     SimplePathFinderGraphVisitorFactory__new_3 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SimplePathFinderGraphVisitorFactory__m_getInstance_1__pO&& (this AS _INTEGER64, p_geographicMapInterface AS _INTEGER64)
+FUNCTION SimplePathFinderGraphVisitorFactory__m_getInstance_1__pO__xBasicGeographicMap&& (this AS _INTEGER64, p_geographicMapInterface AS _INTEGER64)
     DIM l_geographicMapInterface AS _INTEGER64
     l_geographicMapInterface = p_geographicMapInterface
-        SimplePathFinderGraphVisitorFactory__m_getInstance_1__pO = BasePathFinderGraphVisitor__new_4((l_geographicMapInterface), SimplePathFinderGraphVisitorFactory__uget_edgeMinimum((this)), SimplePathFinderGraphVisitorFactory__uget_minPathWeight((this)), SimplePathFinderGraphVisitorFactory__uget_maxPathWeight((this)))
+        SimplePathFinderGraphVisitorFactory__m_getInstance_1__pO__xBasicGeographicMap = BasePathFinderGraphVisitor__new_4((l_geographicMapInterface), SimplePathFinderGraphVisitorFactory__uget_edgeMinimum((this)), SimplePathFinderGraphVisitorFactory__uget_minPathWeight((this)), SimplePathFinderGraphVisitorFactory__uget_maxPathWeight((this)))
         EXIT FUNCTION
-    SimplePathFinderGraphVisitorFactory__m_getInstance_1__pO = 0
+    SimplePathFinderGraphVisitorFactory__m_getInstance_1__pO__xBasicGeographicMap = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -84,11 +84,11 @@ FUNCTION PrimaryWaypointHelper__m_getWaypointLayer_0&& (this AS _INTEGER64)
     PrimaryWaypointHelper__m_getWaypointLayer_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PrimaryWaypointHelper__m_setWaypointLayer_1__pO&& (this AS _INTEGER64, p_waypointLayer AS _INTEGER64)
+FUNCTION PrimaryWaypointHelper__m_setWaypointLayer_1__pO__xWaypointLayer&& (this AS _INTEGER64, p_waypointLayer AS _INTEGER64)
     DIM l_waypointLayer AS _INTEGER64
     l_waypointLayer = p_waypointLayer
         jdis = PrimaryWaypointHelper__uset_waypointLayer((this), (l_waypointLayer))
-    PrimaryWaypointHelper__m_setWaypointLayer_1__pO = 0
+    PrimaryWaypointHelper__m_setWaypointLayer_1__pO__xWaypointLayer = 0
     EXIT FUNCTION
 END FUNCTION
 

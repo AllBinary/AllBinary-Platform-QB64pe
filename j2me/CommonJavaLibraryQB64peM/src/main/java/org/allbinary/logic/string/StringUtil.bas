@@ -156,17 +156,17 @@ FUNCTION StringUtil__m_count_2__pSC&& (this AS _INTEGER64, p_string AS _INTEGER6
     StringUtil__m_count_2__pSC = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StringUtil__m_toString_1__pO&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
+FUNCTION StringUtil__m_toString_1__pO__xAny&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     l_anyType = p_anyType
         IF (l_anyType <> 0) THEN
-            StringUtil__m_toString_1__pO = jm_toString_0((l_anyType))
+            StringUtil__m_toString_1__pO__xAny = jm_toString_0((l_anyType))
             EXIT FUNCTION
         ELSE
-            StringUtil__m_toString_1__pO = StringUtil__uget_NULL_STRING((this))
+            StringUtil__m_toString_1__pO__xAny = StringUtil__uget_NULL_STRING((this))
             EXIT FUNCTION
         END IF
-    StringUtil__m_toString_1__pO = 0
+    StringUtil__m_toString_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
 

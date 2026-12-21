@@ -58,7 +58,7 @@ FUNCTION StoreFrontInventoryStatistics__init_1&& (this AS _INTEGER64, p_storeFro
             StoreFrontInventoryStatistics__init_1 = 0
             EXIT FUNCTION
         END IF
-        l_itemVector = jm_getItems_1__hO((l_inventoryEntityInterface), (l_storeFrontInterface))
+        l_itemVector = jm_getItems_1__hO__xStoreFrontInterface((l_inventoryEntityInterface), (l_storeFrontInterface))
         IF (jexc <> 0) THEN
             StoreFrontInventoryStatistics__init_1 = 0
             EXIT FUNCTION

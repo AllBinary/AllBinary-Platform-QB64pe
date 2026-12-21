@@ -60,11 +60,11 @@ FUNCTION ColorChangeEvent__new_1&& (p_anyType AS _INTEGER64)
     ColorChangeEvent__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ColorChangeEvent__m_setBasicColorP_1__pO&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
+FUNCTION ColorChangeEvent__m_setBasicColorP_1__pO__xBasicColor&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
     DIM l_basicColor AS _INTEGER64
     l_basicColor = p_basicColor
         jdis = ColorChangeEvent__uset_basicColor((this), (l_basicColor))
-    ColorChangeEvent__m_setBasicColorP_1__pO = 0
+    ColorChangeEvent__m_setBasicColorP_1__pO__xBasicColor = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ColorChangeEvent__m_getBasicColorP_0&& (this AS _INTEGER64)

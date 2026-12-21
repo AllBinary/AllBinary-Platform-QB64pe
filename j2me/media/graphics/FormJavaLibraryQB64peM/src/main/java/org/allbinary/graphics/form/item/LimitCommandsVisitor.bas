@@ -64,7 +64,7 @@ FUNCTION LimitCommandsVisitor__new_0&&
     LimitCommandsVisitor__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LimitCommandsVisitor__m_visit_1__pO&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
+FUNCTION LimitCommandsVisitor__m_visit_1__pO__xAny&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     DIM l_command AS _INTEGER64
     DIM l_booleanFactory AS _INTEGER64
@@ -72,17 +72,17 @@ FUNCTION LimitCommandsVisitor__m_visit_1__pO&& (this AS _INTEGER64, p_anyType AS
         l_command = l_anyType
         l_booleanFactory = BooleanFactory__s_getInstance_0
         IF (jexc <> 0) THEN
-            LimitCommandsVisitor__m_visit_1__pO = 0
+            LimitCommandsVisitor__m_visit_1__pO__xAny = 0
             EXIT FUNCTION
         END IF
         IF ((((LimitCommandsVisitor__uget_isNotSmallDisplay((this)) <> 0) _ORELSE (jm_getPriority_0((l_command)) = 1)) _ORELSE (l_command = jgetf_EXIT_COMMAND(GameCommandsFactory__s_getInstance_0))) _ORELSE (l_command = jgetf_EXIT_WITHOUT_PROGRESS_COMMAND(GameCommandsFactory__s_getInstance_0))) THEN
-            LimitCommandsVisitor__m_visit_1__pO = jgetf_TRUE((l_booleanFactory))
+            LimitCommandsVisitor__m_visit_1__pO__xAny = jgetf_TRUE((l_booleanFactory))
             EXIT FUNCTION
         ELSE
-            LimitCommandsVisitor__m_visit_1__pO = jgetf_FALSE((l_booleanFactory))
+            LimitCommandsVisitor__m_visit_1__pO__xAny = jgetf_FALSE((l_booleanFactory))
             EXIT FUNCTION
         END IF
-    LimitCommandsVisitor__m_visit_1__pO = 0
+    LimitCommandsVisitor__m_visit_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
 

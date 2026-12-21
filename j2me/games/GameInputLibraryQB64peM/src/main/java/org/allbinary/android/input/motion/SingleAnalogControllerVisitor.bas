@@ -56,7 +56,7 @@ FUNCTION SingleAnalogControllerVisitor__new_1&& (p_playerInputId AS _INTEGER64)
     SingleAnalogControllerVisitor__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SingleAnalogControllerVisitor__m_process_2__pOO&& (this AS _INTEGER64, p_allbinaryLayerManager AS _INTEGER64, p_analogLocationInputProcessor AS _INTEGER64)
+FUNCTION SingleAnalogControllerVisitor__m_process_2__pOO__xAllBinaryLayerManager_AnalogLocationInputProcessor&& (this AS _INTEGER64, p_allbinaryLayerManager AS _INTEGER64, p_analogLocationInputProcessor AS _INTEGER64)
     DIM l_allbinaryLayerManager AS _INTEGER64
     DIM l_analogLocationInputProcessor AS _INTEGER64
     DIM l_analogLocationInput AS _INTEGER64
@@ -64,15 +64,15 @@ FUNCTION SingleAnalogControllerVisitor__m_process_2__pOO&& (this AS _INTEGER64, 
     l_analogLocationInputProcessor = p_analogLocationInputProcessor
         l_analogLocationInput = jm_getInstanceForPlayer_1__hI(AnalogLocationInputFactory__s_getInstance_0, SingleAnalogControllerVisitor__uget_playerInputId((this)))
         IF (jexc <> 0) THEN
-            SingleAnalogControllerVisitor__m_process_2__pOO = 0
+            SingleAnalogControllerVisitor__m_process_2__pOO__xAllBinaryLayerManager_AnalogLocationInputProcessor = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_process_2__hOO((l_analogLocationInputProcessor), (l_allbinaryLayerManager), (l_analogLocationInput))
+        jdis = jm_process_2__hOO__xAllBinaryLayerManager_AnalogLocationInput((l_analogLocationInputProcessor), (l_allbinaryLayerManager), (l_analogLocationInput))
         IF (jexc <> 0) THEN
-            SingleAnalogControllerVisitor__m_process_2__pOO = 0
+            SingleAnalogControllerVisitor__m_process_2__pOO__xAllBinaryLayerManager_AnalogLocationInputProcessor = 0
             EXIT FUNCTION
         END IF
-    SingleAnalogControllerVisitor__m_process_2__pOO = 0
+    SingleAnalogControllerVisitor__m_process_2__pOO__xAllBinaryLayerManager_AnalogLocationInputProcessor = 0
     EXIT FUNCTION
 END FUNCTION
 

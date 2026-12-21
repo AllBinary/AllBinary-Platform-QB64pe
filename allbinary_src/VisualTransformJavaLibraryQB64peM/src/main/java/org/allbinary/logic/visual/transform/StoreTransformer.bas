@@ -41,7 +41,7 @@ FUNCTION StoreTransformer__init_2&& (this AS _INTEGER64, p_abeClientInformation 
             EXIT FUNCTION
         END IF
         jdis = StoreTransformer__initFields((this))
-        jdis = jm_setURIResolver_1__hO((this), StoreUriResolver__new_2(jm_getTransformInfoInterface_0((this)), jm_getURIResolver_0((this))))
+        jdis = jm_setURIResolver_1__hO__xURIResolver((this), StoreUriResolver__new_2(jm_getTransformInfoInterface_0((this)), jm_getURIResolver_0((this))))
         IF (jexc <> 0) THEN
             StoreTransformer__init_2 = 0
             EXIT FUNCTION

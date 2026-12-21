@@ -138,10 +138,10 @@ FUNCTION AutoCompoundRotationAnimation__m_nextRotation_0&& (this AS _INTEGER64)
     AutoCompoundRotationAnimation__m_nextRotation_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AutoCompoundRotationAnimation__m_setSequence_1__pA&& (this AS _INTEGER64, p_sequence AS _INTEGER64)
+FUNCTION AutoCompoundRotationAnimation__m_setSequence_1__pA__xintA&& (this AS _INTEGER64, p_sequence AS _INTEGER64)
     DIM l_sequence AS _INTEGER64
     l_sequence = p_sequence
-    AutoCompoundRotationAnimation__m_setSequence_1__pA = 0
+    AutoCompoundRotationAnimation__m_setSequence_1__pA__xintA = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AutoCompoundRotationAnimation__m_getSequence_0&& (this AS _INTEGER64)
@@ -150,22 +150,22 @@ FUNCTION AutoCompoundRotationAnimation__m_getSequence_0&& (this AS _INTEGER64)
     AutoCompoundRotationAnimation__m_getSequence_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AutoCompoundRotationAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION AutoCompoundRotationAnimation__m_paintXY_3__pOII__xGraphics_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-        jdis = jm_paintXY_3__hOII(jr_aget(AutoCompoundRotationAnimation__uget_animationInterfaceArray((this)), jm_getIndex_0(AutoCompoundRotationAnimation__uget_circularIndexUtil((this)))), (l_graphics), (l_x), (l_y))
+        jdis = jm_paintXY_3__hOII__xGraphics_int_int(jr_aget(AutoCompoundRotationAnimation__uget_animationInterfaceArray((this)), jm_getIndex_0(AutoCompoundRotationAnimation__uget_circularIndexUtil((this)))), (l_graphics), (l_x), (l_y))
         IF (jexc <> 0) THEN
-            AutoCompoundRotationAnimation__m_paintXY_3__pOII = 0
+            AutoCompoundRotationAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
-    AutoCompoundRotationAnimation__m_paintXY_3__pOII = 0
+    AutoCompoundRotationAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AutoCompoundRotationAnimation__m_paintThreedXYZ_4__pOIII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64, p_z AS _INTEGER64)
+FUNCTION AutoCompoundRotationAnimation__m_paintThreedXYZ_4__pOIII__xGraphics_int_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64, p_z AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
@@ -174,12 +174,12 @@ FUNCTION AutoCompoundRotationAnimation__m_paintThreedXYZ_4__pOIII&& (this AS _IN
     l_x = p_x
     l_y = p_y
     l_z = p_z
-        jdis = jm_paintThreedXYZ_4__hOIII(jr_aget(AutoCompoundRotationAnimation__uget_animationInterfaceArray((this)), jm_getIndex_0(AutoCompoundRotationAnimation__uget_circularIndexUtil((this)))), (l_graphics), (l_x), (l_y), (l_z))
+        jdis = jm_paintThreedXYZ_4__hOIII__xGraphics_int_int_int(jr_aget(AutoCompoundRotationAnimation__uget_animationInterfaceArray((this)), jm_getIndex_0(AutoCompoundRotationAnimation__uget_circularIndexUtil((this)))), (l_graphics), (l_x), (l_y), (l_z))
         IF (jexc <> 0) THEN
-            AutoCompoundRotationAnimation__m_paintThreedXYZ_4__pOIII = 0
+            AutoCompoundRotationAnimation__m_paintThreedXYZ_4__pOIII__xGraphics_int_int_int = 0
             EXIT FUNCTION
         END IF
-    AutoCompoundRotationAnimation__m_paintThreedXYZ_4__pOIII = 0
+    AutoCompoundRotationAnimation__m_paintThreedXYZ_4__pOIII__xGraphics_int_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AutoCompoundRotationAnimation__m_getCurrentAnimation_0&& (this AS _INTEGER64)
@@ -250,37 +250,37 @@ FUNCTION AutoCompoundRotationAnimation__m_setAnimation_1__pI&& (this AS _INTEGER
     AutoCompoundRotationAnimation__m_setAnimation_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AutoCompoundRotationAnimation__m_setFrameByDirection_1__pO&& (this AS _INTEGER64, p_direction AS _INTEGER64)
+FUNCTION AutoCompoundRotationAnimation__m_setFrameByDirection_1__pO__xDirection&& (this AS _INTEGER64, p_direction AS _INTEGER64)
     DIM l_direction AS _INTEGER64
     l_direction = p_direction
-        jdis = jm_setFrameByDirection_1__hO(jr_aget(AutoCompoundRotationAnimation__uget_animationInterfaceArray((this)), jm_getIndex_0(AutoCompoundRotationAnimation__uget_circularIndexUtil((this)))), (l_direction))
+        jdis = jm_setFrameByDirection_1__hO__xDirection(jr_aget(AutoCompoundRotationAnimation__uget_animationInterfaceArray((this)), jm_getIndex_0(AutoCompoundRotationAnimation__uget_circularIndexUtil((this)))), (l_direction))
         IF (jexc <> 0) THEN
-            AutoCompoundRotationAnimation__m_setFrameByDirection_1__pO = 0
+            AutoCompoundRotationAnimation__m_setFrameByDirection_1__pO__xDirection = 0
             EXIT FUNCTION
         END IF
-    AutoCompoundRotationAnimation__m_setFrameByDirection_1__pO = 0
+    AutoCompoundRotationAnimation__m_setFrameByDirection_1__pO__xDirection = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AutoCompoundRotationAnimation__m_setFrameToAngle_1__pO&& (this AS _INTEGER64, p_angle AS _INTEGER64)
+FUNCTION AutoCompoundRotationAnimation__m_setFrameToAngle_1__pO__xAngle&& (this AS _INTEGER64, p_angle AS _INTEGER64)
     DIM l_angle AS _INTEGER64
     l_angle = p_angle
-        jdis = jm_setFrameToAngle_1__hO(jr_aget(AutoCompoundRotationAnimation__uget_animationInterfaceArray((this)), jm_getIndex_0(AutoCompoundRotationAnimation__uget_circularIndexUtil((this)))), (l_angle))
+        jdis = jm_setFrameToAngle_1__hO__xAngle(jr_aget(AutoCompoundRotationAnimation__uget_animationInterfaceArray((this)), jm_getIndex_0(AutoCompoundRotationAnimation__uget_circularIndexUtil((this)))), (l_angle))
         IF (jexc <> 0) THEN
-            AutoCompoundRotationAnimation__m_setFrameToAngle_1__pO = 0
+            AutoCompoundRotationAnimation__m_setFrameToAngle_1__pO__xAngle = 0
             EXIT FUNCTION
         END IF
-    AutoCompoundRotationAnimation__m_setFrameToAngle_1__pO = 0
+    AutoCompoundRotationAnimation__m_setFrameToAngle_1__pO__xAngle = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AutoCompoundRotationAnimation__m_adjustFrameToAngle_1__pO&& (this AS _INTEGER64, p_newAngle AS _INTEGER64)
+FUNCTION AutoCompoundRotationAnimation__m_adjustFrameToAngle_1__pO__xAngle&& (this AS _INTEGER64, p_newAngle AS _INTEGER64)
     DIM l_newAngle AS _INTEGER64
     l_newAngle = p_newAngle
         jdis = jm_adjustFrame_1__hI((this), jm_getValue_0((l_newAngle)))
         IF (jexc <> 0) THEN
-            AutoCompoundRotationAnimation__m_adjustFrameToAngle_1__pO = 0
+            AutoCompoundRotationAnimation__m_adjustFrameToAngle_1__pO__xAngle = 0
             EXIT FUNCTION
         END IF
-    AutoCompoundRotationAnimation__m_adjustFrameToAngle_1__pO = 0
+    AutoCompoundRotationAnimation__m_adjustFrameToAngle_1__pO__xAngle = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AutoCompoundRotationAnimation__m_adjustFrame_1__pI&& (this AS _INTEGER64, p_angle AS _INTEGER64)
@@ -306,14 +306,14 @@ FUNCTION AutoCompoundRotationAnimation__m_getAnimationInterfaceArray_0&& (this A
     AutoCompoundRotationAnimation__m_getAnimationInterfaceArray_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AutoCompoundRotationAnimation__m_setAnimationInterfaceArray_1__pA&& (this AS _INTEGER64, p_animationInterfaceArray AS _INTEGER64)
+FUNCTION AutoCompoundRotationAnimation__m_setAnimationInterfaceArray_1__pA__xRotationAnimationA&& (this AS _INTEGER64, p_animationInterfaceArray AS _INTEGER64)
     DIM l_animationInterfaceArray AS _INTEGER64
     l_animationInterfaceArray = p_animationInterfaceArray
         jdis = AutoCompoundRotationAnimation__uset_animationInterfaceArray((this), (l_animationInterfaceArray))
-    AutoCompoundRotationAnimation__m_setAnimationInterfaceArray_1__pA = 0
+    AutoCompoundRotationAnimation__m_setAnimationInterfaceArray_1__pA__xRotationAnimationA = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AutoCompoundRotationAnimation__m_set_1__pO&& (this AS _INTEGER64, p_gl AS _INTEGER64)
+FUNCTION AutoCompoundRotationAnimation__m_set_1__pO__xGL&& (this AS _INTEGER64, p_gl AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     DIM l_index AS _INTEGER64
     DIM jfirst_N71643 AS _INTEGER64
@@ -326,16 +326,16 @@ FUNCTION AutoCompoundRotationAnimation__m_set_1__pO&& (this AS _INTEGER64, p_gl 
                 IF (NOT (jr_predec(l_index) >= 0)) THEN
                     EXIT DO
                 END IF
-            jdis = jm_set_1__hO(jr_aget(AutoCompoundRotationAnimation__uget_animationInterfaceArray((this)), (l_index)), (l_gl))
+            jdis = jm_set_1__hO__xGL(jr_aget(AutoCompoundRotationAnimation__uget_animationInterfaceArray((this)), (l_index)), (l_gl))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            AutoCompoundRotationAnimation__m_set_1__pO = 0
+            AutoCompoundRotationAnimation__m_set_1__pO__xGL = 0
             EXIT FUNCTION
         END IF
-    AutoCompoundRotationAnimation__m_set_1__pO = 0
+    AutoCompoundRotationAnimation__m_set_1__pO__xGL = 0
     EXIT FUNCTION
 END FUNCTION
 

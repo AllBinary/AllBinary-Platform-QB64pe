@@ -104,18 +104,18 @@ FUNCTION NullAnimationFactory__m_getInstance_1__pI&& (this AS _INTEGER64, p_inst
     NullAnimationFactory__m_getInstance_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullAnimationFactory__m_getInstanceAnimation_1__pO&& (this AS _INTEGER64, p_animationInterface AS _INTEGER64)
+FUNCTION NullAnimationFactory__m_getInstanceAnimation_1__pO__xAnimation&& (this AS _INTEGER64, p_animationInterface AS _INTEGER64)
     DIM l_animationInterface AS _INTEGER64
     l_animationInterface = p_animationInterface
-        NullAnimationFactory__m_getInstanceAnimation_1__pO = NullAnimationFactory__uget_NULL_ANIMATION((this))
+        NullAnimationFactory__m_getInstanceAnimation_1__pO__xAnimation = NullAnimationFactory__uget_NULL_ANIMATION((this))
         EXIT FUNCTION
-    NullAnimationFactory__m_getInstanceAnimation_1__pO = 0
+    NullAnimationFactory__m_getInstanceAnimation_1__pO__xAnimation = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullAnimationFactory__m_setInitialScale_1__pO&& (this AS _INTEGER64, p_scaleProperties AS _INTEGER64)
+FUNCTION NullAnimationFactory__m_setInitialScale_1__pO__xScaleProperties&& (this AS _INTEGER64, p_scaleProperties AS _INTEGER64)
     DIM l_scaleProperties AS _INTEGER64
     l_scaleProperties = p_scaleProperties
-    NullAnimationFactory__m_setInitialScale_1__pO = 0
+    NullAnimationFactory__m_setInitialScale_1__pO__xScaleProperties = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass NullAnimationFactory_1 extends Animation
@@ -146,14 +146,14 @@ FUNCTION NullAnimationFactory_1__new_1&& (p_jouter AS _INTEGER64)
     NullAnimationFactory_1__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullAnimationFactory_1__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION NullAnimationFactory_1__m_paintXY_3__pOII__xGraphics_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-    NullAnimationFactory_1__m_paintXY_3__pOII = 0
+    NullAnimationFactory_1__m_paintXY_3__pOII__xGraphics_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 

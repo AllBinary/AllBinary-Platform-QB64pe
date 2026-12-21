@@ -91,19 +91,19 @@ FUNCTION CountedLayersHudPaintable__new_5&& (p_partInterfaceArray AS _INTEGER64,
     CountedLayersHudPaintable__new_5 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CountedLayersHudPaintable__m_updateMeasurement_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION CountedLayersHudPaintable__m_updateMeasurement_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_font AS _INTEGER64
     DIM l_XXString AS _INTEGER64
     l_graphics = p_graphics
         l_font = jm_getFont_0((l_graphics))
         IF (jexc <> 0) THEN
-            CountedLayersHudPaintable__m_updateMeasurement_1__pO = 0
+            CountedLayersHudPaintable__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = CountedLayersHudPaintable__uset_height((this), jm_getHeight_0((l_font)))
         IF (jexc <> 0) THEN
-            CountedLayersHudPaintable__m_updateMeasurement_1__pO = 0
+            CountedLayersHudPaintable__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         IF (CountedLayersHudPaintable__uget_dropSize((this)) > jm_getHeight_0((l_font))) THEN
@@ -113,19 +113,19 @@ FUNCTION CountedLayersHudPaintable__m_updateMeasurement_1__pO&& (this AS _INTEGE
             l_XXString = jr_str("XX")
             jdis = CountedLayersHudPaintable__sset_XXStringWidth(jm_stringWidth_1__hS((l_font), (l_XXString)))
             IF (jexc <> 0) THEN
-                CountedLayersHudPaintable__m_updateMeasurement_1__pO = 0
+                CountedLayersHudPaintable__m_updateMeasurement_1__pO__xGraphics = 0
                 EXIT FUNCTION
             END IF
         END IF
         jdis = CountedLayersHudPaintable__uset_myFontProcessor((this), MyFontProcessor__s_getInstance_0)
         IF (jexc <> 0) THEN
-            CountedLayersHudPaintable__m_updateMeasurement_1__pO = 0
+            CountedLayersHudPaintable__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    CountedLayersHudPaintable__m_updateMeasurement_1__pO = 0
+    CountedLayersHudPaintable__m_updateMeasurement_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CountedLayersHudPaintable__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION CountedLayersHudPaintable__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_lastWidth AS _INTEGER64
     DIM l_widthEdge AS _INTEGER64
@@ -139,14 +139,14 @@ FUNCTION CountedLayersHudPaintable__m_paint_1__pO&& (this AS _INTEGER64, p_graph
     DIM l_index AS _INTEGER64
     DIM jfirst_N73091 AS _INTEGER64
     l_graphics = p_graphics
-        jdis = jm_process_1__hO(CountedLayersHudPaintable__uget_myFontProcessor((this)), (l_graphics))
+        jdis = jm_process_1__hO__xGraphics(CountedLayersHudPaintable__uget_myFontProcessor((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            CountedLayersHudPaintable__m_paint_1__pO = 0
+            CountedLayersHudPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_lastWidth = jm_getLastWidth_0(CountedLayersHudPaintable__uget_displayInfoSingleton((this)))
         IF (jexc <> 0) THEN
-            CountedLayersHudPaintable__m_paint_1__pO = 0
+            CountedLayersHudPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_widthEdge = ji((l_lastWidth - CountedLayersHudPaintable__uget_dropSize((this))))
@@ -186,7 +186,7 @@ FUNCTION CountedLayersHudPaintable__m_paint_1__pO&& (this AS _INTEGER64, p_graph
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_paint_1__hO((l_layerInterface), (l_graphics))
+                jdis = jm_paint_1__hO__xGraphics((l_layerInterface), (l_graphics))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -194,7 +194,7 @@ FUNCTION CountedLayersHudPaintable__m_paint_1__pO&& (this AS _INTEGER64, p_graph
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_paint_1__hO((l_countedLayerInterfaceFactory), (l_graphics))
+                jdis = jm_paint_1__hO__xGraphics((l_countedLayerInterfaceFactory), (l_graphics))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -202,7 +202,7 @@ FUNCTION CountedLayersHudPaintable__m_paint_1__pO&& (this AS _INTEGER64, p_graph
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_drawChars_6__hAIIIII((l_graphics), (l_charArray), 0, jr_alen((l_charArray)), ji((l_widthEdge - jm_getXOffset_0((l_countedLayerInterfaceFactory)))), (l_y), 0)
+                jdis = jm_drawChars_6__hAIIIII__xcharA_int_int_int_int_int((l_graphics), (l_charArray), 0, jr_alen((l_charArray)), ji((l_widthEdge - jm_getXOffset_0((l_countedLayerInterfaceFactory)))), (l_y), 0)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -210,28 +210,28 @@ FUNCTION CountedLayersHudPaintable__m_paint_1__pO&& (this AS _INTEGER64, p_graph
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            CountedLayersHudPaintable__m_paint_1__pO = 0
+            CountedLayersHudPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         IF (l_count > 0) THEN
             jdis = jm_setColor_1__hI((l_graphics), CountedLayersHudPaintable__uget_countedPartsBorder((this)))
             IF (jexc <> 0) THEN
-                CountedLayersHudPaintable__m_paint_1__pO = 0
+                CountedLayersHudPaintable__m_paint_1__pO__xGraphics = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_drawRect_4__hIIII((l_graphics), ji((l_lastWidth - (ji((CountedLayersHudPaintable__sget_XXStringWidth + CountedLayersHudPaintable__uget_dropSize((this))))))), 40, ji((CountedLayersHudPaintable__sget_XXStringWidth + CountedLayersHudPaintable__uget_dropSize((this)))), ji(((ji((l_count * CountedLayersHudPaintable__uget_height((this))))) + 3)))
             IF (jexc <> 0) THEN
-                CountedLayersHudPaintable__m_paint_1__pO = 0
+                CountedLayersHudPaintable__m_paint_1__pO__xGraphics = 0
                 EXIT FUNCTION
             END IF
         END IF
-    CountedLayersHudPaintable__m_paint_1__pO = 0
+    CountedLayersHudPaintable__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CountedLayersHudPaintable__m_paintThreed_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION CountedLayersHudPaintable__m_paintThreed_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    CountedLayersHudPaintable__m_paintThreed_1__pO = 0
+    CountedLayersHudPaintable__m_paintThreed_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 

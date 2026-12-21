@@ -161,31 +161,31 @@ FUNCTION GlobalsValidation__m_toValidationInfoDoc_0&& (this AS _INTEGER64)
     GlobalsValidation__m_toValidationInfoDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GlobalsValidation__m_toValidationInfoNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION GlobalsValidation__m_toValidationInfoNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-        GlobalsValidation__m_toValidationInfoNode_1__pO = 0
+        GlobalsValidation__m_toValidationInfoNode_1__pO__xDocument = 0
         EXIT FUNCTION
-    GlobalsValidation__m_toValidationInfoNode_1__pO = 0
+    GlobalsValidation__m_toValidationInfoNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GlobalsValidation__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION GlobalsValidation__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_node AS _INTEGER64
     l_document = p_document
         l_node = jm_createElement_1__hS((l_document), GlobalsData__sget_NAME)
         IF (jexc <> 0) THEN
-            GlobalsValidation__m_toXmlNode_1__pO = 0
+            GlobalsValidation__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO(StoreFrontView__new_1(GlobalsValidation__uget_storeFrontInterface((this))), (l_document)))
+        jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO__xDocument(StoreFrontView__new_1(GlobalsValidation__uget_storeFrontInterface((this))), (l_document)))
         IF (jexc <> 0) THEN
-            GlobalsValidation__m_toXmlNode_1__pO = 0
+            GlobalsValidation__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        GlobalsValidation__m_toXmlNode_1__pO = l_node
+        GlobalsValidation__m_toXmlNode_1__pO__xDocument = l_node
         EXIT FUNCTION
-    GlobalsValidation__m_toXmlNode_1__pO = 0
+    GlobalsValidation__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -78,14 +78,14 @@ FUNCTION StoreTagWorkFlowHelperFactory__new_0&&
     StoreTagWorkFlowHelperFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StoreTagWorkFlowHelperFactory__m_getInstance_2__pOO&& (this AS _INTEGER64, p_propertiesHashMap AS _INTEGER64, p_pageContext AS _INTEGER64)
+FUNCTION StoreTagWorkFlowHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext&& (this AS _INTEGER64, p_propertiesHashMap AS _INTEGER64, p_pageContext AS _INTEGER64)
     DIM l_propertiesHashMap AS _INTEGER64
     DIM l_pageContext AS _INTEGER64
     l_propertiesHashMap = p_propertiesHashMap
     l_pageContext = p_pageContext
-        StoreTagWorkFlowHelperFactory__m_getInstance_2__pOO = HelperFactory__s_getInstance_4__hSSOO(StoreTagWorkFlowHelperFactory__uget_FACTORYNAME((this)), StoreTagWorkFlowHelperFactory__uget_CLASSNAME((this)), (l_propertiesHashMap), (l_pageContext))
+        StoreTagWorkFlowHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_PageContext(StoreTagWorkFlowHelperFactory__uget_FACTORYNAME((this)), StoreTagWorkFlowHelperFactory__uget_CLASSNAME((this)), (l_propertiesHashMap), (l_pageContext))
         EXIT FUNCTION
-    StoreTagWorkFlowHelperFactory__m_getInstance_2__pOO = 0
+    StoreTagWorkFlowHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = 0
     EXIT FUNCTION
 END FUNCTION
 

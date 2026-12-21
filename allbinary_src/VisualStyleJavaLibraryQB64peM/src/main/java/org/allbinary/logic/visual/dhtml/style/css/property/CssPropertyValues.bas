@@ -131,7 +131,7 @@ FUNCTION CssPropertyValues__init_1&& (this AS _INTEGER64, p_node AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_propertyValue = DomNodeHelper__s_getTextNodeValue_1__hO((l_valueNode))
+            l_propertyValue = DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_valueNode))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -145,7 +145,7 @@ FUNCTION CssPropertyValues__init_1&& (this AS _INTEGER64, p_node AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_indexValue = DomNodeHelper__s_getTextNodeValue_1__hO((l_indexNode))
+            l_indexValue = DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_indexNode))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -290,25 +290,25 @@ FUNCTION CssPropertyValues__m_toHashMap_0&& (this AS _INTEGER64)
     CssPropertyValues__m_toHashMap_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CssPropertyValues__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION CssPropertyValues__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_hashMap AS _INTEGER64
     l_document = p_document
         IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
             l_hashMap = jm_toHashMap_0((this))
             IF (jexc <> 0) THEN
-                CssPropertyValues__m_toXmlNode_1__pO = 0
+                CssPropertyValues__m_toXmlNode_1__pO__xDocument = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_putF_3__hSOS(CssPropertyValues__uget_logUtil((this)), jr_concat(jr_str("CssPropertyValues HashMap: "), jm_toString_0((l_hashMap))), (this), jr_str("toXmlNode()"))
             IF (jexc <> 0) THEN
-                CssPropertyValues__m_toXmlNode_1__pO = 0
+                CssPropertyValues__m_toXmlNode_1__pO__xDocument = 0
                 EXIT FUNCTION
             END IF
         END IF
-        CssPropertyValues__m_toXmlNode_1__pO = ModDomHelper__s_createNameValueIndexNodes_4__hOSSO((l_document), jgetf_VALUES(CssPropertyData__s_getInstance_0), jgetf_NAME(CssPropertyValueData__s_getInstance_0), CssPropertyValues__uget_propertyValueVector((this)))
+        CssPropertyValues__m_toXmlNode_1__pO__xDocument = ModDomHelper__s_createNameValueIndexNodes_4__hOSSO((l_document), jgetf_VALUES(CssPropertyData__s_getInstance_0), jgetf_NAME(CssPropertyValueData__s_getInstance_0), CssPropertyValues__uget_propertyValueVector((this)))
         EXIT FUNCTION
-    CssPropertyValues__m_toXmlNode_1__pO = 0
+    CssPropertyValues__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 

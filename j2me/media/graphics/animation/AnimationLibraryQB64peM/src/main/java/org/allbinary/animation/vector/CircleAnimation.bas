@@ -51,7 +51,7 @@ FUNCTION CircleAnimation__init_3&& (this AS _INTEGER64, p_width AS _INTEGER64, p
     jdis = CircleAnimation__initFields((this))
         jdis = CircleAnimation__uset_width((this), (l_width))
         jdis = CircleAnimation__uset_height((this), (l_height))
-        jdis = jm_setBasicColorP_1__hO((this), (l_basicColor))
+        jdis = jm_setBasicColorP_1__hO__xBasicColor((this), (l_basicColor))
         IF (jexc <> 0) THEN
             CircleAnimation__init_3 = 0
             EXIT FUNCTION
@@ -75,7 +75,7 @@ FUNCTION CircleAnimation__m_nextFrame_0&& (this AS _INTEGER64)
     CircleAnimation__m_nextFrame_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CircleAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION CircleAnimation__m_paintXY_3__pOII__xGraphics_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
@@ -84,15 +84,15 @@ FUNCTION CircleAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphics AS
     l_y = p_y
         jdis = jm_setBasicColorP3_3__hOOI(CircleAnimation__uget_basicSetColorUtil((this)), (l_graphics), jm_getBasicColorP_0((this)), jm_getColor_0((this)))
         IF (jexc <> 0) THEN
-            CircleAnimation__m_paintXY_3__pOII = 0
+            CircleAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
         jdis = jm_drawArc_6__hIIIIII((l_graphics), (l_x), (l_y), CircleAnimation__uget_width((this)), CircleAnimation__uget_height((this)), 0, CircleAnimation__uget_TOTAL_ANGLE((this)))
         IF (jexc <> 0) THEN
-            CircleAnimation__m_paintXY_3__pOII = 0
+            CircleAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
-    CircleAnimation__m_paintXY_3__pOII = 0
+    CircleAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CircleAnimation__m_getBasicColorP_0&& (this AS _INTEGER64)
@@ -101,15 +101,15 @@ FUNCTION CircleAnimation__m_getBasicColorP_0&& (this AS _INTEGER64)
     CircleAnimation__m_getBasicColorP_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CircleAnimation__m_setBasicColorP_1__pO&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
+FUNCTION CircleAnimation__m_setBasicColorP_1__pO__xBasicColor&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
     DIM l_basicColor AS _INTEGER64
     l_basicColor = p_basicColor
-        jdis = Animation__m_setBasicColorP_1__hO((this), (l_basicColor))
+        jdis = Animation__m_setBasicColorP_1__hO__xBasicColor((this), (l_basicColor))
         IF (jexc <> 0) THEN
-            CircleAnimation__m_setBasicColorP_1__pO = 0
+            CircleAnimation__m_setBasicColorP_1__pO__xBasicColor = 0
             EXIT FUNCTION
         END IF
-    CircleAnimation__m_setBasicColorP_1__pO = 0
+    CircleAnimation__m_setBasicColorP_1__pO__xBasicColor = 0
     EXIT FUNCTION
 END FUNCTION
 

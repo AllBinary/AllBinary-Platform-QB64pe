@@ -63,7 +63,7 @@ FUNCTION UsersValidationView__init_1&& (this AS _INTEGER64, p_transformInfoInter
             UsersValidationView__init_1 = 0
             EXIT FUNCTION
         END IF
-        jdis = UsersValidationView__uset_userVector((this), jm_getUsersWithRole_1__hO(UserEntityFactory__s_getInstance_0, (l_userRole)))
+        jdis = UsersValidationView__uset_userVector((this), jm_getUsersWithRole_1__hO__xUserRole(UserEntityFactory__s_getInstance_0, (l_userRole)))
         IF (jexc <> 0) THEN
             UsersValidationView__init_1 = 0
             EXIT FUNCTION
@@ -148,12 +148,12 @@ FUNCTION UsersValidationView__m_toValidationInfoDoc_0&& (this AS _INTEGER64)
     UsersValidationView__m_toValidationInfoDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION UsersValidationView__m_toValidationInfoNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION UsersValidationView__m_toValidationInfoNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-        UsersValidationView__m_toValidationInfoNode_1__pO = 0
+        UsersValidationView__m_toValidationInfoNode_1__pO__xDocument = 0
         EXIT FUNCTION
-    UsersValidationView__m_toValidationInfoNode_1__pO = 0
+    UsersValidationView__m_toValidationInfoNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UsersValidationView__m_getTransformInfoInterface_0&& (this AS _INTEGER64)

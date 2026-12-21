@@ -90,7 +90,7 @@ FUNCTION KeyCharDefaultComboBoxModelFactory__s_getInstance_0&&
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_keyChar = KeyStrokeMap__s_getChar_1__hO((l_keyStroke))
+            l_keyChar = KeyStrokeMap__s_getChar_1__hO__xKeyStroke((l_keyStroke))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

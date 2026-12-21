@@ -64,7 +64,7 @@ FUNCTION OpenGLImageFactory__new_0&&
     OpenGLImageFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLImageFactory__m_getInstance_3__pOOO&& (this AS _INTEGER64, p_image AS _INTEGER64, p_bitmapFactory AS _INTEGER64, p_textureFactory AS _INTEGER64)
+FUNCTION OpenGLImageFactory__m_getInstance_3__pOOO__xImage_PlatformBitmapBaseFactory_PlatformTextureBaseFactory&& (this AS _INTEGER64, p_image AS _INTEGER64, p_bitmapFactory AS _INTEGER64, p_textureFactory AS _INTEGER64)
     DIM l_image AS _INTEGER64
     DIM l_bitmapFactory AS _INTEGER64
     DIM l_textureFactory AS _INTEGER64
@@ -73,10 +73,10 @@ FUNCTION OpenGLImageFactory__m_getInstance_3__pOOO&& (this AS _INTEGER64, p_imag
     l_textureFactory = p_textureFactory
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            OpenGLImageFactory__m_getInstance_3__pOOO = 0
+            OpenGLImageFactory__m_getInstance_3__pOOO__xImage_PlatformBitmapBaseFactory_PlatformTextureBaseFactory = 0
             EXIT FUNCTION
         END IF
-    OpenGLImageFactory__m_getInstance_3__pOOO = 0
+    OpenGLImageFactory__m_getInstance_3__pOOO__xImage_PlatformBitmapBaseFactory_PlatformTextureBaseFactory = 0
     EXIT FUNCTION
 END FUNCTION
 

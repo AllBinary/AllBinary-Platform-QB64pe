@@ -93,24 +93,24 @@ FUNCTION DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__new_2&& (p
     DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__new_2 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__m_visit_1__pO&& (this AS _INTEGER64, p_file AS _INTEGER64)
+FUNCTION DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__m_visit_1__pO__xAbFile&& (this AS _INTEGER64, p_file AS _INTEGER64)
     DIM l_file AS _INTEGER64
     l_file = p_file
         IF (jm_isDirectory_0((l_file)) <> 0) THEN
-            DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__m_visit_1__pO = 1
+            DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__m_visit_1__pO__xAbFile = 1
             EXIT FUNCTION
         END IF
         IF ((DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__uget_includesString((this)) = 0) _ORELSE (jm_indexOf_1__hS(jm_getAbsolutePath_0((l_file)), DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__uget_includesString((this))) >= 0)) THEN
-            DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__m_visit_1__pO = IncludeFileExtensionsBooleanFileVisitor__m_visit_1__hO((this), (l_file))
+            DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__m_visit_1__pO__xAbFile = IncludeFileExtensionsBooleanFileVisitor__m_visit_1__hO__xAbFile((this), (l_file))
             EXIT FUNCTION
         ELSE
-            DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__m_visit_1__pO = 0
+            DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__m_visit_1__pO__xAbFile = 0
             EXIT FUNCTION
         END IF
-    DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__m_visit_1__pO = 0
+    DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__m_visit_1__pO__xAbFile = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__m_visit_2__pOS&& (this AS _INTEGER64, p_file AS _INTEGER64, p_fileNameString AS _INTEGER64)
+FUNCTION DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__m_visit_2__pOS__xAbFile_String&& (this AS _INTEGER64, p_file AS _INTEGER64, p_fileNameString AS _INTEGER64)
     DIM l_file AS _INTEGER64
     DIM l_fileNameString AS _INTEGER64
     DIM l_filePath AS _INTEGER64
@@ -118,14 +118,14 @@ FUNCTION DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__m_visit_2_
     l_fileNameString = p_fileNameString
         l_filePath = jm_getPath_0((l_file))
         IF (jexc <> 0) THEN
-            DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__m_visit_2__pOS = 0
+            DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__m_visit_2__pOS__xAbFile_String = 0
             EXIT FUNCTION
         END IF
-        IF (IncludeFileExtensionsBooleanFileVisitor__m_visit_2__hOS((this), (l_file), (l_fileNameString)) <> 0) THEN
+        IF (IncludeFileExtensionsBooleanFileVisitor__m_visit_2__hOS__xAbFile_String((this), (l_file), (l_fileNameString)) <> 0) THEN
             IF (jnot(((-(((jm_contains_1__hS((l_filePath), jgetf_APPLICATION(DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__uget_trackedStrings((this)))) <> 0) _ORELSE (jm_contains_1__hS((l_filePath), jgetf_APP(DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__uget_trackedStrings((this)))) <> 0)) _ORELSE (jm_contains_1__hS((l_filePath), jgetf_HTML_TEMP(DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__uget_trackedStrings((this)))) <> 0))))) <> 0) THEN
                 IF (jnot(((-((jm_contains_1__hS((l_filePath), jgetf_TARGET_PATH_WINDOWS(DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__uget_trackedStrings((this)))) <> 0) _ORELSE (jm_contains_1__hS((l_filePath), jgetf_TARGET_PATH_UNIX(DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__uget_trackedStrings((this)))) <> 0))))) <> 0) THEN
-                    IF (jm_isTracked_1__hO(DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__uget_gitProcessHelper((this)), (l_file)) <> 0) THEN
-                        DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__m_visit_2__pOS = 1
+                    IF (jm_isTracked_1__hO__xAbFile(DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__uget_gitProcessHelper((this)), (l_file)) <> 0) THEN
+                        DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__m_visit_2__pOS__xAbFile_String = 1
                         EXIT FUNCTION
                     ELSE
                     END IF
@@ -134,9 +134,9 @@ FUNCTION DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__m_visit_2_
             ELSE
             END IF
         END IF
-        DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__m_visit_2__pOS = 0
+        DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__m_visit_2__pOS__xAbFile_String = 0
         EXIT FUNCTION
-    DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__m_visit_2__pOS = 0
+    DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__m_visit_2__pOS__xAbFile_String = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__s_main_1__pA&& (p_args AS _INTEGER64)

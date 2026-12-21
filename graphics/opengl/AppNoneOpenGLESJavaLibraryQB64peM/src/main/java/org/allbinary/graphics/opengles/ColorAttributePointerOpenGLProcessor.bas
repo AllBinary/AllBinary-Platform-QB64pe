@@ -72,17 +72,17 @@ FUNCTION ColorAttributePointerOpenGLProcessor__new_0&&
     ColorAttributePointerOpenGLProcessor__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ColorAttributePointerOpenGLProcessor__m_process_2__pOO&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_anyType AS _INTEGER64)
+FUNCTION ColorAttributePointerOpenGLProcessor__m_process_2__pOO__xGL10_Any&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     DIM l_anyType AS _INTEGER64
     l_gl = p_gl
     l_anyType = p_anyType
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            ColorAttributePointerOpenGLProcessor__m_process_2__pOO = 0
+            ColorAttributePointerOpenGLProcessor__m_process_2__pOO__xGL10_Any = 0
             EXIT FUNCTION
         END IF
-    ColorAttributePointerOpenGLProcessor__m_process_2__pOO = 0
+    ColorAttributePointerOpenGLProcessor__m_process_2__pOO__xGL10_Any = 0
     EXIT FUNCTION
 END FUNCTION
 

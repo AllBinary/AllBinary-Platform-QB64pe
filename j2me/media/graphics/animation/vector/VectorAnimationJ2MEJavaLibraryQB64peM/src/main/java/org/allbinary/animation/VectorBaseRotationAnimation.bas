@@ -51,12 +51,12 @@ FUNCTION VectorBaseRotationAnimation__init_4&& (this AS _INTEGER64, p_angleInfo 
             EXIT FUNCTION
         END IF
         jdis = VectorBaseRotationAnimation__initFields((this))
-        jdis = jm_setPoints_1__hA((this), (l_currentPoints))
+        jdis = jm_setPoints_1__hA__xintAAA((this), (l_currentPoints))
         IF (jexc <> 0) THEN
             VectorBaseRotationAnimation__init_4 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setBasicColorP_1__hO((this), (l_basicColor))
+        jdis = jm_setBasicColorP_1__hO__xBasicColor((this), (l_basicColor))
         IF (jexc <> 0) THEN
             VectorBaseRotationAnimation__init_4 = 0
             EXIT FUNCTION
@@ -123,10 +123,10 @@ FUNCTION VectorBaseRotationAnimation__m_getSize_0&& (this AS _INTEGER64)
     VectorBaseRotationAnimation__m_getSize_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION VectorBaseRotationAnimation__m_setSequence_1__pA&& (this AS _INTEGER64, p_sequence AS _INTEGER64)
+FUNCTION VectorBaseRotationAnimation__m_setSequence_1__pA__xintA&& (this AS _INTEGER64, p_sequence AS _INTEGER64)
     DIM l_sequence AS _INTEGER64
     l_sequence = p_sequence
-    VectorBaseRotationAnimation__m_setSequence_1__pA = 0
+    VectorBaseRotationAnimation__m_setSequence_1__pA__xintA = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION VectorBaseRotationAnimation__m_getSequence_0&& (this AS _INTEGER64)
@@ -135,7 +135,7 @@ FUNCTION VectorBaseRotationAnimation__m_getSequence_0&& (this AS _INTEGER64)
     VectorBaseRotationAnimation__m_getSequence_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION VectorBaseRotationAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION VectorBaseRotationAnimation__m_paintXY_3__pOII__xGraphics_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
@@ -152,7 +152,7 @@ FUNCTION VectorBaseRotationAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p
     l_y = p_y
         jdis = jm_setBasicColorP_2__hOU(VectorBaseRotationAnimation__uget_basicSetColorUtil((this)), (l_graphics), VectorBaseRotationAnimation__uget_basicColor((this)))
         IF (jexc <> 0) THEN
-            VectorBaseRotationAnimation__m_paintXY_3__pOII = 0
+            VectorBaseRotationAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
         DO
@@ -202,15 +202,15 @@ FUNCTION VectorBaseRotationAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p
             jexc = 0
             jdis = jm_put_4__hSOSU(VectorBaseRotationAnimation__uget_logUtil((this)), jgetf_EXCEPTION(VectorBaseRotationAnimation__uget_commonStrings((this))), (this), jr_str("paintVectors"), (l_e))
             IF (jexc <> 0) THEN
-                VectorBaseRotationAnimation__m_paintXY_3__pOII = 0
+                VectorBaseRotationAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            VectorBaseRotationAnimation__m_paintXY_3__pOII = 0
+            VectorBaseRotationAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
-    VectorBaseRotationAnimation__m_paintXY_3__pOII = 0
+    VectorBaseRotationAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION VectorBaseRotationAnimation__m_getPoints_1__pI&& (this AS _INTEGER64, p_frame AS _INTEGER64)
@@ -221,16 +221,16 @@ FUNCTION VectorBaseRotationAnimation__m_getPoints_1__pI&& (this AS _INTEGER64, p
     VectorBaseRotationAnimation__m_getPoints_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION VectorBaseRotationAnimation__m_setPoints_1__pA&& (this AS _INTEGER64, p_currentPoints AS _INTEGER64)
+FUNCTION VectorBaseRotationAnimation__m_setPoints_1__pA__xintAAA&& (this AS _INTEGER64, p_currentPoints AS _INTEGER64)
     DIM l_currentPoints AS _INTEGER64
     l_currentPoints = p_currentPoints
         jdis = VectorBaseRotationAnimation__uset_currentPoints((this), (l_currentPoints))
         jdis = VectorBaseRotationAnimation__uset_circularIndexUtil((this), CircularIndexUtil__s_createInstance_1__hI(jr_alen(VectorBaseRotationAnimation__uget_currentPoints((this)))))
         IF (jexc <> 0) THEN
-            VectorBaseRotationAnimation__m_setPoints_1__pA = 0
+            VectorBaseRotationAnimation__m_setPoints_1__pA__xintAAA = 0
             EXIT FUNCTION
         END IF
-    VectorBaseRotationAnimation__m_setPoints_1__pA = 0
+    VectorBaseRotationAnimation__m_setPoints_1__pA__xintAAA = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION VectorBaseRotationAnimation__m_getBasicColorP_0&& (this AS _INTEGER64)
@@ -239,15 +239,15 @@ FUNCTION VectorBaseRotationAnimation__m_getBasicColorP_0&& (this AS _INTEGER64)
     VectorBaseRotationAnimation__m_getBasicColorP_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION VectorBaseRotationAnimation__m_setBasicColorP_1__pO&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
+FUNCTION VectorBaseRotationAnimation__m_setBasicColorP_1__pO__xBasicColor&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
     DIM l_basicColor AS _INTEGER64
     l_basicColor = p_basicColor
-        jdis = RotationAnimation__m_setBasicColorP_1__hO((this), (l_basicColor))
+        jdis = RotationAnimation__m_setBasicColorP_1__hO__xBasicColor((this), (l_basicColor))
         IF (jexc <> 0) THEN
-            VectorBaseRotationAnimation__m_setBasicColorP_1__pO = 0
+            VectorBaseRotationAnimation__m_setBasicColorP_1__pO__xBasicColor = 0
             EXIT FUNCTION
         END IF
-    VectorBaseRotationAnimation__m_setBasicColorP_1__pO = 0
+    VectorBaseRotationAnimation__m_setBasicColorP_1__pO__xBasicColor = 0
     EXIT FUNCTION
 END FUNCTION
 

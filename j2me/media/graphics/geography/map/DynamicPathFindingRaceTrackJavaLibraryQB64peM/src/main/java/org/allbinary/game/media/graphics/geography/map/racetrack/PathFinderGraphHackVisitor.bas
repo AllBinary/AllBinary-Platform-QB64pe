@@ -66,32 +66,32 @@ FUNCTION PathFinderGraphHackVisitor__new_4&& (p_geographicMapInterface AS _INTEG
     PathFinderGraphHackVisitor__new_4 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PathFinderGraphHackVisitor__m_visit_3__pOOO&& (this AS _INTEGER64, p_graph AS _INTEGER64, p_startPathFindingNodeList AS _INTEGER64, p_endPathFindingNodeList AS _INTEGER64)
+FUNCTION PathFinderGraphHackVisitor__m_visit_3__pOOO__xSimpleWeightedGraph_BasicArrayList_BasicArrayList&& (this AS _INTEGER64, p_graph AS _INTEGER64, p_startPathFindingNodeList AS _INTEGER64, p_endPathFindingNodeList AS _INTEGER64)
     DIM l_graph AS _INTEGER64
     DIM l_startPathFindingNodeList AS _INTEGER64
     DIM l_endPathFindingNodeList AS _INTEGER64
     l_graph = p_graph
     l_startPathFindingNodeList = p_startPathFindingNodeList
     l_endPathFindingNodeList = p_endPathFindingNodeList
-        jdis = jm_fixStart_2__hOO((this), (l_graph), (l_startPathFindingNodeList))
+        jdis = jm_fixStart_2__hOO__xSimpleWeightedGraph_BasicArrayList((this), (l_graph), (l_startPathFindingNodeList))
         IF (jexc <> 0) THEN
-            PathFinderGraphHackVisitor__m_visit_3__pOOO = 0
+            PathFinderGraphHackVisitor__m_visit_3__pOOO__xSimpleWeightedGraph_BasicArrayList_BasicArrayList = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_fixEnd_2__hOO((this), (l_graph), (l_endPathFindingNodeList))
+        jdis = jm_fixEnd_2__hOO__xSimpleWeightedGraph_BasicArrayList((this), (l_graph), (l_endPathFindingNodeList))
         IF (jexc <> 0) THEN
-            PathFinderGraphHackVisitor__m_visit_3__pOOO = 0
+            PathFinderGraphHackVisitor__m_visit_3__pOOO__xSimpleWeightedGraph_BasicArrayList_BasicArrayList = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_fixOverPassEdges_1__hO((this), (l_graph))
+        jdis = jm_fixOverPassEdges_1__hO__xSimpleWeightedGraph((this), (l_graph))
         IF (jexc <> 0) THEN
-            PathFinderGraphHackVisitor__m_visit_3__pOOO = 0
+            PathFinderGraphHackVisitor__m_visit_3__pOOO__xSimpleWeightedGraph_BasicArrayList_BasicArrayList = 0
             EXIT FUNCTION
         END IF
-    PathFinderGraphHackVisitor__m_visit_3__pOOO = 0
+    PathFinderGraphHackVisitor__m_visit_3__pOOO__xSimpleWeightedGraph_BasicArrayList_BasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PathFinderGraphHackVisitor__m_fixStart_2__pOO&& (this AS _INTEGER64, p_graph AS _INTEGER64, p_startPathFindingNodeList AS _INTEGER64)
+FUNCTION PathFinderGraphHackVisitor__m_fixStart_2__pOO__xSimpleWeightedGraph_BasicArrayList&& (this AS _INTEGER64, p_graph AS _INTEGER64, p_startPathFindingNodeList AS _INTEGER64)
     DIM l_graph AS _INTEGER64
     DIM l_startPathFindingNodeList AS _INTEGER64
     DIM l_geographicMapCellPositionFactory AS _INTEGER64
@@ -108,12 +108,12 @@ FUNCTION PathFinderGraphHackVisitor__m_fixStart_2__pOO&& (this AS _INTEGER64, p_
     l_startPathFindingNodeList = p_startPathFindingNodeList
         l_geographicMapCellPositionFactory = jm_getGeographicMapCellPositionFactory_0(PathFinderGraphHackVisitor__uget_geographicMapInterface((this)))
         IF (jexc <> 0) THEN
-            PathFinderGraphHackVisitor__m_fixStart_2__pOO = 0
+            PathFinderGraphHackVisitor__m_fixStart_2__pOO__xSimpleWeightedGraph_BasicArrayList = 0
             EXIT FUNCTION
         END IF
         l_tiledLayer = jm_getAllBinaryTiledLayer_0(PathFinderGraphHackVisitor__uget_geographicMapInterface((this)))
         IF (jexc <> 0) THEN
-            PathFinderGraphHackVisitor__m_fixStart_2__pOO = 0
+            PathFinderGraphHackVisitor__m_fixStart_2__pOO__xSimpleWeightedGraph_BasicArrayList = 0
             EXIT FUNCTION
         END IF
         
@@ -146,20 +146,20 @@ FUNCTION PathFinderGraphHackVisitor__m_fixStart_2__pOO&& (this AS _INTEGER64, p_
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_removeEdge_2__hOO((l_graph), (l_geographicMapCellPosition), (l_geographicMapCellPositionNeighbor))
+                jdis = jm_removeEdge_2__hOO__xGeographicMapCellPosition_GeographicMapCellPosition((l_graph), (l_geographicMapCellPosition), (l_geographicMapCellPositionNeighbor))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            PathFinderGraphHackVisitor__m_fixStart_2__pOO = 0
+            PathFinderGraphHackVisitor__m_fixStart_2__pOO__xSimpleWeightedGraph_BasicArrayList = 0
             EXIT FUNCTION
         END IF
-    PathFinderGraphHackVisitor__m_fixStart_2__pOO = 0
+    PathFinderGraphHackVisitor__m_fixStart_2__pOO__xSimpleWeightedGraph_BasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PathFinderGraphHackVisitor__m_fixEnd_2__pOO&& (this AS _INTEGER64, p_graph AS _INTEGER64, p_endPathFindingNodeList AS _INTEGER64)
+FUNCTION PathFinderGraphHackVisitor__m_fixEnd_2__pOO__xSimpleWeightedGraph_BasicArrayList&& (this AS _INTEGER64, p_graph AS _INTEGER64, p_endPathFindingNodeList AS _INTEGER64)
     DIM l_graph AS _INTEGER64
     DIM l_endPathFindingNodeList AS _INTEGER64
     DIM l_geographicMapCellPositionFactory AS _INTEGER64
@@ -176,12 +176,12 @@ FUNCTION PathFinderGraphHackVisitor__m_fixEnd_2__pOO&& (this AS _INTEGER64, p_gr
     l_endPathFindingNodeList = p_endPathFindingNodeList
         l_geographicMapCellPositionFactory = jm_getGeographicMapCellPositionFactory_0(PathFinderGraphHackVisitor__uget_geographicMapInterface((this)))
         IF (jexc <> 0) THEN
-            PathFinderGraphHackVisitor__m_fixEnd_2__pOO = 0
+            PathFinderGraphHackVisitor__m_fixEnd_2__pOO__xSimpleWeightedGraph_BasicArrayList = 0
             EXIT FUNCTION
         END IF
         l_tiledLayer = jm_getAllBinaryTiledLayer_0(PathFinderGraphHackVisitor__uget_geographicMapInterface((this)))
         IF (jexc <> 0) THEN
-            PathFinderGraphHackVisitor__m_fixEnd_2__pOO = 0
+            PathFinderGraphHackVisitor__m_fixEnd_2__pOO__xSimpleWeightedGraph_BasicArrayList = 0
             EXIT FUNCTION
         END IF
         
@@ -200,7 +200,7 @@ FUNCTION PathFinderGraphHackVisitor__m_fixEnd_2__pOO&& (this AS _INTEGER64, p_gr
                 EXIT DO
             END IF
             l_geographicMapCellPosition = jgetf_geographicMapCellPosition((l_endPathFindingNode))
-            jdis = jm_addVertex_1__hO((l_graph), (l_geographicMapCellPosition))
+            jdis = jm_addVertex_1__hO__xGeographicMapCellPosition((l_graph), (l_geographicMapCellPosition))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -218,20 +218,20 @@ FUNCTION PathFinderGraphHackVisitor__m_fixEnd_2__pOO&& (this AS _INTEGER64, p_gr
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_addEdge_2__hOO((l_graph), (l_geographicMapCellPosition), (l_geographicMapCellPositionNeighbor))
+                jdis = jm_addEdge_2__hOO__xGeographicMapCellPosition_GeographicMapCellPosition((l_graph), (l_geographicMapCellPosition), (l_geographicMapCellPositionNeighbor))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            PathFinderGraphHackVisitor__m_fixEnd_2__pOO = 0
+            PathFinderGraphHackVisitor__m_fixEnd_2__pOO__xSimpleWeightedGraph_BasicArrayList = 0
             EXIT FUNCTION
         END IF
-    PathFinderGraphHackVisitor__m_fixEnd_2__pOO = 0
+    PathFinderGraphHackVisitor__m_fixEnd_2__pOO__xSimpleWeightedGraph_BasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PathFinderGraphHackVisitor__m_fixOverPassEdges_1__pO&& (this AS _INTEGER64, p_graph AS _INTEGER64)
+FUNCTION PathFinderGraphHackVisitor__m_fixOverPassEdges_1__pO__xSimpleWeightedGraph&& (this AS _INTEGER64, p_graph AS _INTEGER64)
     DIM l_graph AS _INTEGER64
     DIM l_geographicMapCellPositionFactory AS _INTEGER64
     DIM l_raceTrackGeographicMap AS _INTEGER64
@@ -245,13 +245,13 @@ FUNCTION PathFinderGraphHackVisitor__m_fixOverPassEdges_1__pO&& (this AS _INTEGE
     l_graph = p_graph
         l_geographicMapCellPositionFactory = jm_getGeographicMapCellPositionFactory_0(PathFinderGraphHackVisitor__uget_geographicMapInterface((this)))
         IF (jexc <> 0) THEN
-            PathFinderGraphHackVisitor__m_fixOverPassEdges_1__pO = 0
+            PathFinderGraphHackVisitor__m_fixOverPassEdges_1__pO__xSimpleWeightedGraph = 0
             EXIT FUNCTION
         END IF
         l_raceTrackGeographicMap = PathFinderGraphHackVisitor__uget_geographicMapInterface((this))
         l_CellPositionArray = jm_getOverPassGeographicMapCellPositionArray_0(jm_getRaceTrackData_0((l_raceTrackGeographicMap)))
         IF (jexc <> 0) THEN
-            PathFinderGraphHackVisitor__m_fixOverPassEdges_1__pO = 0
+            PathFinderGraphHackVisitor__m_fixOverPassEdges_1__pO__xSimpleWeightedGraph = 0
             EXIT FUNCTION
         END IF
         
@@ -285,35 +285,35 @@ FUNCTION PathFinderGraphHackVisitor__m_fixOverPassEdges_1__pO&& (this AS _INTEGE
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_removeEdge_2__hOO((l_graph), (l_underPassGeographicMapCellPosition), (l_rightUnderPassGeographicMapCellPosition))
+            jdis = jm_removeEdge_2__hOO__xGeographicMapCellPosition_GeographicMapCellPosition((l_graph), (l_underPassGeographicMapCellPosition), (l_rightUnderPassGeographicMapCellPosition))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_removeEdge_2__hOO((l_graph), (l_underPassGeographicMapCellPosition), (l_leftUnderPassGeographicMapCellPosition))
+            jdis = jm_removeEdge_2__hOO__xGeographicMapCellPosition_GeographicMapCellPosition((l_graph), (l_underPassGeographicMapCellPosition), (l_leftUnderPassGeographicMapCellPosition))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_addVertex_1__hO((l_graph), (l_overPassGeographicMapCellPosition))
+            jdis = jm_addVertex_1__hO__xCellPosition((l_graph), (l_overPassGeographicMapCellPosition))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_addEdge_2__hOO((l_graph), (l_overPassGeographicMapCellPosition), (l_rightUnderPassGeographicMapCellPosition))
+            jdis = jm_addEdge_2__hOO__xCellPosition_GeographicMapCellPosition((l_graph), (l_overPassGeographicMapCellPosition), (l_rightUnderPassGeographicMapCellPosition))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_addEdge_2__hOO((l_graph), (l_overPassGeographicMapCellPosition), (l_leftUnderPassGeographicMapCellPosition))
+            jdis = jm_addEdge_2__hOO__xCellPosition_GeographicMapCellPosition((l_graph), (l_overPassGeographicMapCellPosition), (l_leftUnderPassGeographicMapCellPosition))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            PathFinderGraphHackVisitor__m_fixOverPassEdges_1__pO = 0
+            PathFinderGraphHackVisitor__m_fixOverPassEdges_1__pO__xSimpleWeightedGraph = 0
             EXIT FUNCTION
         END IF
-    PathFinderGraphHackVisitor__m_fixOverPassEdges_1__pO = 0
+    PathFinderGraphHackVisitor__m_fixOverPassEdges_1__pO__xSimpleWeightedGraph = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PathFinderGraphHackVisitor__m_fixPath_3__pOOO&& (this AS _INTEGER64, p_startPathFindingNodeList AS _INTEGER64, p_endPathFindingNodeList AS _INTEGER64, p_pathList AS _INTEGER64)
+FUNCTION PathFinderGraphHackVisitor__m_fixPath_3__pOOO__xBasicArrayList_BasicArrayList_BasicArrayList&& (this AS _INTEGER64, p_startPathFindingNodeList AS _INTEGER64, p_endPathFindingNodeList AS _INTEGER64, p_pathList AS _INTEGER64)
     DIM l_startPathFindingNodeList AS _INTEGER64
     DIM l_endPathFindingNodeList AS _INTEGER64
     DIM l_pathList AS _INTEGER64
@@ -357,18 +357,18 @@ FUNCTION PathFinderGraphHackVisitor__m_fixPath_3__pOOO&& (this AS _INTEGER64, p_
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            PathFinderGraphHackVisitor__m_fixPath_3__pOOO = 0
+            PathFinderGraphHackVisitor__m_fixPath_3__pOOO__xBasicArrayList_BasicArrayList_BasicArrayList = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_removeOverPassEdges_1__hO((this), (l_pathList))
+        jdis = jm_removeOverPassEdges_1__hO__xBasicArrayList((this), (l_pathList))
         IF (jexc <> 0) THEN
-            PathFinderGraphHackVisitor__m_fixPath_3__pOOO = 0
+            PathFinderGraphHackVisitor__m_fixPath_3__pOOO__xBasicArrayList_BasicArrayList_BasicArrayList = 0
             EXIT FUNCTION
         END IF
-    PathFinderGraphHackVisitor__m_fixPath_3__pOOO = 0
+    PathFinderGraphHackVisitor__m_fixPath_3__pOOO__xBasicArrayList_BasicArrayList_BasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PathFinderGraphHackVisitor__m_removeOverPassEdges_1__pO&& (this AS _INTEGER64, p_pathList AS _INTEGER64)
+FUNCTION PathFinderGraphHackVisitor__m_removeOverPassEdges_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_pathList AS _INTEGER64)
     DIM l_pathList AS _INTEGER64
     DIM l_geographicMapCellPositionFactory AS _INTEGER64
     DIM l_raceTrackGeographicMap AS _INTEGER64
@@ -381,13 +381,13 @@ FUNCTION PathFinderGraphHackVisitor__m_removeOverPassEdges_1__pO&& (this AS _INT
     l_pathList = p_pathList
         l_geographicMapCellPositionFactory = jm_getGeographicMapCellPositionFactory_0(PathFinderGraphHackVisitor__uget_geographicMapInterface((this)))
         IF (jexc <> 0) THEN
-            PathFinderGraphHackVisitor__m_removeOverPassEdges_1__pO = 0
+            PathFinderGraphHackVisitor__m_removeOverPassEdges_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         l_raceTrackGeographicMap = PathFinderGraphHackVisitor__uget_geographicMapInterface((this))
         l_CellPositionArray = jm_getOverPassGeographicMapCellPositionArray_0(jm_getRaceTrackData_0((l_raceTrackGeographicMap)))
         IF (jexc <> 0) THEN
-            PathFinderGraphHackVisitor__m_removeOverPassEdges_1__pO = 0
+            PathFinderGraphHackVisitor__m_removeOverPassEdges_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         
@@ -409,35 +409,35 @@ FUNCTION PathFinderGraphHackVisitor__m_removeOverPassEdges_1__pO&& (this AS _INT
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_indexOf = jm_indexOf_1__hO((l_pathList), (l_overPassGeographicMapCellPosition))
+            l_indexOf = jm_indexOf_1__hO__xCellPosition((l_pathList), (l_overPassGeographicMapCellPosition))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             IF (l_indexOf <> (-1)) THEN
-                jdis = jm_set_2__hIO((l_pathList), (l_indexOf), (l_underPassGeographicMapCellPosition))
+                jdis = jm_set_2__hIO__xint_GeographicMapCellPosition((l_pathList), (l_indexOf), (l_underPassGeographicMapCellPosition))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            PathFinderGraphHackVisitor__m_removeOverPassEdges_1__pO = 0
+            PathFinderGraphHackVisitor__m_removeOverPassEdges_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
-    PathFinderGraphHackVisitor__m_removeOverPassEdges_1__pO = 0
+    PathFinderGraphHackVisitor__m_removeOverPassEdges_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PathFinderGraphHackVisitor__m_isValid_1__pO&& (this AS _INTEGER64, p_graphPath AS _INTEGER64)
+FUNCTION PathFinderGraphHackVisitor__m_isValid_1__pO__xGraphPath&& (this AS _INTEGER64, p_graphPath AS _INTEGER64)
     DIM l_graphPath AS _INTEGER64
     l_graphPath = p_graphPath
         IF (((jm_size_0(jm_getEdgeList_0((l_graphPath))) > PathFinderGraphHackVisitor__uget_edgeMinimum((this))) _ANDALSO (jm_getWeight_0((l_graphPath)) < PathFinderGraphHackVisitor__uget_maxPathWeight((this)))) _ANDALSO (jm_getWeight_0((l_graphPath)) > PathFinderGraphHackVisitor__uget_minPathWeight((this)))) THEN
-            PathFinderGraphHackVisitor__m_isValid_1__pO = 1
+            PathFinderGraphHackVisitor__m_isValid_1__pO__xGraphPath = 1
             EXIT FUNCTION
         ELSE
-            PathFinderGraphHackVisitor__m_isValid_1__pO = 0
+            PathFinderGraphHackVisitor__m_isValid_1__pO__xGraphPath = 0
             EXIT FUNCTION
         END IF
-    PathFinderGraphHackVisitor__m_isValid_1__pO = 0
+    PathFinderGraphHackVisitor__m_isValid_1__pO__xGraphPath = 0
     EXIT FUNCTION
 END FUNCTION
 

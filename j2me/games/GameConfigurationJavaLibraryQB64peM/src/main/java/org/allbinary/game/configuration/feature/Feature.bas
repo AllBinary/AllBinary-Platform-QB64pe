@@ -94,7 +94,7 @@ FUNCTION Feature__s_add_2__pSO&& (p_name AS _INTEGER64, p_gameFeature AS _INTEGE
     jdis = Feature__clinit
     l_name = p_name
     l_gameFeature = p_gameFeature
-        jdis = jm_put_2__hSO(Feature__sget_hashtable, (l_name), (l_gameFeature))
+        jdis = jm_put_2__hSO__xString_Feature(Feature__sget_hashtable, (l_name), (l_gameFeature))
         IF (jexc <> 0) THEN
             Feature__s_add_2__pSO = 0
             EXIT FUNCTION

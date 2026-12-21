@@ -43,12 +43,12 @@ FUNCTION ShippingAddressTag__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = ShippingAddressTag__initFields((this))
-        jdis = jm_setTagHelperFactory_1__hO((this), ShippingAddressHelperFactory__new_0)
+        jdis = jm_setTagHelperFactory_1__hO__xShippingAddressHelperFactory((this), ShippingAddressHelperFactory__new_0)
         IF (jexc <> 0) THEN
             ShippingAddressTag__init_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setTagRequestHelperFactory_1__hO((this), ShippingAddressHelperFactory__new_0)
+        jdis = jm_setTagRequestHelperFactory_1__hO__xShippingAddressHelperFactory((this), ShippingAddressHelperFactory__new_0)
         IF (jexc <> 0) THEN
             ShippingAddressTag__init_0 = 0
             EXIT FUNCTION

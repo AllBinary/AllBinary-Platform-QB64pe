@@ -71,11 +71,11 @@ FUNCTION OrientationToGameKeyEvent__new_0&&
     OrientationToGameKeyEvent__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OrientationToGameKeyEvent__m_setAllBinaryGyroSensor_1__pO&& (this AS _INTEGER64, p_allBinaryGyroSensor AS _INTEGER64)
+FUNCTION OrientationToGameKeyEvent__m_setAllBinaryGyroSensor_1__pO__xAllBinaryOrientationSensor&& (this AS _INTEGER64, p_allBinaryGyroSensor AS _INTEGER64)
     DIM l_allBinaryGyroSensor AS _INTEGER64
     l_allBinaryGyroSensor = p_allBinaryGyroSensor
         jdis = OrientationToGameKeyEvent__uset_allBinaryGyroSensor((this), (l_allBinaryGyroSensor))
-    OrientationToGameKeyEvent__m_setAllBinaryGyroSensor_1__pO = 0
+    OrientationToGameKeyEvent__m_setAllBinaryGyroSensor_1__pO__xAllBinaryOrientationSensor = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OrientationToGameKeyEvent__m_getAllBinaryGyroSensor_0&& (this AS _INTEGER64)
@@ -88,7 +88,7 @@ FUNCTION OrientationToGameKeyEvent__m_process_0&& (this AS _INTEGER64)
     OrientationToGameKeyEvent__m_process_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OrientationToGameKeyEvent__m_updateGameKeyEvents_4__pOIII&& (this AS _INTEGER64, p_orientation AS _INTEGER64, p_yaw AS _INTEGER64, p_pitch AS _INTEGER64, p_roll AS _INTEGER64)
+FUNCTION OrientationToGameKeyEvent__m_updateGameKeyEvents_4__pOIII__xOrientation_int_int_int&& (this AS _INTEGER64, p_orientation AS _INTEGER64, p_yaw AS _INTEGER64, p_pitch AS _INTEGER64, p_roll AS _INTEGER64)
     DIM l_orientation AS _INTEGER64
     DIM l_yaw AS _INTEGER64
     DIM l_pitch AS _INTEGER64
@@ -97,7 +97,7 @@ FUNCTION OrientationToGameKeyEvent__m_updateGameKeyEvents_4__pOIII&& (this AS _I
     l_yaw = p_yaw
     l_pitch = p_pitch
     l_roll = p_roll
-    OrientationToGameKeyEvent__m_updateGameKeyEvents_4__pOIII = 0
+    OrientationToGameKeyEvent__m_updateGameKeyEvents_4__pOIII__xOrientation_int_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 

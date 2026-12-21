@@ -84,7 +84,7 @@ FUNCTION PaintableToImageUtil__s_getImage_3__pOII&& (p_paintableInterface AS _IN
             PaintableToImageUtil__s_getImage_3__pOII = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_paint_1__hO((l_paintableInterface), (l_graphics))
+        jdis = jm_paint_1__hO__xGraphics((l_paintableInterface), (l_graphics))
         IF (jexc <> 0) THEN
             PaintableToImageUtil__s_getImage_3__pOII = 0
             EXIT FUNCTION

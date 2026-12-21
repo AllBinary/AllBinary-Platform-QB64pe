@@ -68,27 +68,27 @@ FUNCTION QuoteRequest__init_2&& (this AS _INTEGER64, p_userName AS _INTEGER64, p
             QuoteRequest__init_2 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setProjectInfo_1__hO((this), jm_getParameter_1__hS((l_request), jgetf_PROJECT_INFO((l_quoteRequestData))))
+        jdis = jm_setProjectInfo_1__hO__xString((this), jm_getParameter_1__hS((l_request), jgetf_PROJECT_INFO((l_quoteRequestData))))
         IF (jexc <> 0) THEN
             QuoteRequest__init_2 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setUserComments_1__hO((this), jm_getParameter_1__hS((l_request), jgetf_CUSTOMER_COMMENTS((l_quoteRequestData))))
+        jdis = jm_setUserComments_1__hO__xString((this), jm_getParameter_1__hS((l_request), jgetf_CUSTOMER_COMMENTS((l_quoteRequestData))))
         IF (jexc <> 0) THEN
             QuoteRequest__init_2 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setBudget_1__hO((this), jm_getParameter_1__hS((l_request), jgetf_BUDGET((l_quoteRequestData))))
+        jdis = jm_setBudget_1__hO__xString((this), jm_getParameter_1__hS((l_request), jgetf_BUDGET((l_quoteRequestData))))
         IF (jexc <> 0) THEN
             QuoteRequest__init_2 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setTimeFrame_1__hO((this), jm_getParameter_1__hS((l_request), jgetf_TIMEFRAME((l_quoteRequestData))))
+        jdis = jm_setTimeFrame_1__hO__xString((this), jm_getParameter_1__hS((l_request), jgetf_TIMEFRAME((l_quoteRequestData))))
         IF (jexc <> 0) THEN
             QuoteRequest__init_2 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setComments_1__hO((this), jm_getParameter_1__hS((l_request), jgetf_COMMENTS((l_quoteRequestData))))
+        jdis = jm_setComments_1__hO__xString((this), jm_getParameter_1__hS((l_request), jgetf_COMMENTS((l_quoteRequestData))))
         IF (jexc <> 0) THEN
             QuoteRequest__init_2 = 0
             EXIT FUNCTION
@@ -135,32 +135,32 @@ FUNCTION QuoteRequest__init_1&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
             QuoteRequest__init_1 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setUserName_1__hO((this), jm_get_1__hS((l_hashMap), UserData__sget_USERNAME))
+        jdis = jm_setUserName_1__hO__xString((this), jm_get_1__hS((l_hashMap), UserData__sget_USERNAME))
         IF (jexc <> 0) THEN
             QuoteRequest__init_1 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setProjectInfo_1__hO((this), jm_get_1__hS((l_hashMap), jgetf_PROJECT_INFO((l_quoteRequestData))))
+        jdis = jm_setProjectInfo_1__hO__xString((this), jm_get_1__hS((l_hashMap), jgetf_PROJECT_INFO((l_quoteRequestData))))
         IF (jexc <> 0) THEN
             QuoteRequest__init_1 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setUserComments_1__hO((this), jm_get_1__hS((l_hashMap), jgetf_CUSTOMER_COMMENTS((l_quoteRequestData))))
+        jdis = jm_setUserComments_1__hO__xString((this), jm_get_1__hS((l_hashMap), jgetf_CUSTOMER_COMMENTS((l_quoteRequestData))))
         IF (jexc <> 0) THEN
             QuoteRequest__init_1 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setBudget_1__hO((this), jm_get_1__hS((l_hashMap), jgetf_BUDGET((l_quoteRequestData))))
+        jdis = jm_setBudget_1__hO__xString((this), jm_get_1__hS((l_hashMap), jgetf_BUDGET((l_quoteRequestData))))
         IF (jexc <> 0) THEN
             QuoteRequest__init_1 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setTimeFrame_1__hO((this), jm_get_1__hS((l_hashMap), jgetf_TIMEFRAME((l_quoteRequestData))))
+        jdis = jm_setTimeFrame_1__hO__xString((this), jm_get_1__hS((l_hashMap), jgetf_TIMEFRAME((l_quoteRequestData))))
         IF (jexc <> 0) THEN
             QuoteRequest__init_1 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setComments_1__hO((this), jm_get_1__hS((l_hashMap), jgetf_COMMENTS((l_quoteRequestData))))
+        jdis = jm_setComments_1__hO__xString((this), jm_get_1__hS((l_hashMap), jgetf_COMMENTS((l_quoteRequestData))))
         IF (jexc <> 0) THEN
             QuoteRequest__init_1 = 0
             EXIT FUNCTION

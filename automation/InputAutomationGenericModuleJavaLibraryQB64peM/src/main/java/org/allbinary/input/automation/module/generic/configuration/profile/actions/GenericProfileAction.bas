@@ -54,7 +54,7 @@ FUNCTION GenericProfileAction__init_2&& (this AS _INTEGER64, p_genericProfileAct
             EXIT FUNCTION
         END IF
         IF (l_actionNameNode <> 0) THEN
-            jdis = GenericProfileAction__uset_name((this), DomNodeHelper__s_getTextNodeValue_1__hO((l_actionNameNode)))
+            jdis = GenericProfileAction__uset_name((this), DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_actionNameNode)))
             IF (jexc <> 0) THEN
                 GenericProfileAction__init_2 = 0
                 EXIT FUNCTION
@@ -66,7 +66,7 @@ FUNCTION GenericProfileAction__init_2&& (this AS _INTEGER64, p_genericProfileAct
                 EXIT FUNCTION
             END IF
         END IF
-        jdis = jm_setGenericProfileActionScript_1__hO((this), GenericProfileActionScript__new_2(GenericProfileAction__uget_genericProfileActionJPanel((this)), (l_node)))
+        jdis = jm_setGenericProfileActionScript_1__hO__xGenericProfileActionScript((this), GenericProfileActionScript__new_2(GenericProfileAction__uget_genericProfileActionJPanel((this)), (l_node)))
         IF (jexc <> 0) THEN
             GenericProfileAction__init_2 = 0
             EXIT FUNCTION
@@ -96,7 +96,7 @@ FUNCTION GenericProfileAction__init_1&& (this AS _INTEGER64, p_name AS _INTEGER6
     END IF
     jdis = GenericProfileAction__initFields((this))
         jdis = GenericProfileAction__uset_name((this), (l_name))
-        jdis = jm_setGenericProfileActionScript_1__hO((this), GenericProfileActionScript__new_1(GenericProfileAction__uget_genericProfileActionJPanel((this))))
+        jdis = jm_setGenericProfileActionScript_1__hO__xGenericProfileActionScript((this), GenericProfileActionScript__new_1(GenericProfileAction__uget_genericProfileActionJPanel((this))))
         IF (jexc <> 0) THEN
             GenericProfileAction__init_1 = 0
             EXIT FUNCTION
@@ -151,23 +151,23 @@ FUNCTION GenericProfileAction__m_toHashMap_0&& (this AS _INTEGER64)
     GenericProfileAction__m_toHashMap_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GenericProfileAction__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION GenericProfileAction__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_node AS _INTEGER64
     l_document = p_document
         l_node = ModDomHelper__s_createNodeWithValueNodes_3__hOSO((l_document), GenericProfileActionData__sget_NAME, jm_toHashMap_0((this)))
         IF (jexc <> 0) THEN
-            GenericProfileAction__m_toXmlNode_1__pO = 0
+            GenericProfileAction__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO(GenericProfileAction__u_getGenericProfileActionScript_0((this)), (l_document)))
+        jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO__xDocument(GenericProfileAction__u_getGenericProfileActionScript_0((this)), (l_document)))
         IF (jexc <> 0) THEN
-            GenericProfileAction__m_toXmlNode_1__pO = 0
+            GenericProfileAction__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        GenericProfileAction__m_toXmlNode_1__pO = l_node
+        GenericProfileAction__m_toXmlNode_1__pO__xDocument = l_node
         EXIT FUNCTION
-    GenericProfileAction__m_toXmlNode_1__pO = 0
+    GenericProfileAction__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GenericProfileAction__m_getGenericProfileActionScript_0&& (this AS _INTEGER64)
@@ -176,11 +176,11 @@ FUNCTION GenericProfileAction__m_getGenericProfileActionScript_0&& (this AS _INT
     GenericProfileAction__m_getGenericProfileActionScript_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GenericProfileAction__m_setGenericProfileActionScript_1__pO&& (this AS _INTEGER64, p_genericProfileActionScript AS _INTEGER64)
+FUNCTION GenericProfileAction__m_setGenericProfileActionScript_1__pO__xGenericProfileActionScript&& (this AS _INTEGER64, p_genericProfileActionScript AS _INTEGER64)
     DIM l_genericProfileActionScript AS _INTEGER64
     l_genericProfileActionScript = p_genericProfileActionScript
         jdis = GenericProfileAction__uset_genericProfileActionScript((this), (l_genericProfileActionScript))
-    GenericProfileAction__m_setGenericProfileActionScript_1__pO = 0
+    GenericProfileAction__m_setGenericProfileActionScript_1__pO__xGenericProfileActionScript = 0
     EXIT FUNCTION
 END FUNCTION
 

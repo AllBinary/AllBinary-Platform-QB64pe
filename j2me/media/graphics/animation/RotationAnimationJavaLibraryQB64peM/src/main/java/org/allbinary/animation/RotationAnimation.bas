@@ -127,43 +127,43 @@ FUNCTION RotationAnimation__m_setFrame_1__pI&& (this AS _INTEGER64, p_index AS _
     RotationAnimation__m_setFrame_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RotationAnimation__m_setFrameByDirection_1__pO&& (this AS _INTEGER64, p_direction AS _INTEGER64)
+FUNCTION RotationAnimation__m_setFrameByDirection_1__pO__xDirection&& (this AS _INTEGER64, p_direction AS _INTEGER64)
     DIM l_direction AS _INTEGER64
     DIM l_angle AS _INTEGER64
     l_direction = p_direction
-        l_angle = jm_getFrameAngle_1__hO(RotationAnimation__uget_directionUtil((this)), (l_direction))
+        l_angle = jm_getFrameAngle_1__hO__xDirection(RotationAnimation__uget_directionUtil((this)), (l_direction))
         IF (jexc <> 0) THEN
-            RotationAnimation__m_setFrameByDirection_1__pO = 0
+            RotationAnimation__m_setFrameByDirection_1__pO__xDirection = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_adjustFrameToAngle_1__hO((this), (l_angle))
+        jdis = jm_adjustFrameToAngle_1__hO__xAngle((this), (l_angle))
         IF (jexc <> 0) THEN
-            RotationAnimation__m_setFrameByDirection_1__pO = 0
+            RotationAnimation__m_setFrameByDirection_1__pO__xDirection = 0
             EXIT FUNCTION
         END IF
-    RotationAnimation__m_setFrameByDirection_1__pO = 0
+    RotationAnimation__m_setFrameByDirection_1__pO__xDirection = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RotationAnimation__m_setFrameToAngle_1__pO&& (this AS _INTEGER64, p_angle AS _INTEGER64)
+FUNCTION RotationAnimation__m_setFrameToAngle_1__pO__xAngle&& (this AS _INTEGER64, p_angle AS _INTEGER64)
     DIM l_angle AS _INTEGER64
     l_angle = p_angle
-        jdis = jm_adjustFrameToAngle_1__hO((this), (l_angle))
+        jdis = jm_adjustFrameToAngle_1__hO__xAngle((this), (l_angle))
         IF (jexc <> 0) THEN
-            RotationAnimation__m_setFrameToAngle_1__pO = 0
+            RotationAnimation__m_setFrameToAngle_1__pO__xAngle = 0
             EXIT FUNCTION
         END IF
-    RotationAnimation__m_setFrameToAngle_1__pO = 0
+    RotationAnimation__m_setFrameToAngle_1__pO__xAngle = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RotationAnimation__m_adjustFrameToAngle_1__pO&& (this AS _INTEGER64, p_angle AS _INTEGER64)
+FUNCTION RotationAnimation__m_adjustFrameToAngle_1__pO__xAngle&& (this AS _INTEGER64, p_angle AS _INTEGER64)
     DIM l_angle AS _INTEGER64
     l_angle = p_angle
         jdis = jm_adjustFrame_1__hI((this), jm_getValue_0((l_angle)))
         IF (jexc <> 0) THEN
-            RotationAnimation__m_adjustFrameToAngle_1__pO = 0
+            RotationAnimation__m_adjustFrameToAngle_1__pO__xAngle = 0
             EXIT FUNCTION
         END IF
-    RotationAnimation__m_adjustFrameToAngle_1__pO = 0
+    RotationAnimation__m_adjustFrameToAngle_1__pO__xAngle = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RotationAnimation__m_adjustFrame_1__pI&& (this AS _INTEGER64, p_angle AS _INTEGER64)

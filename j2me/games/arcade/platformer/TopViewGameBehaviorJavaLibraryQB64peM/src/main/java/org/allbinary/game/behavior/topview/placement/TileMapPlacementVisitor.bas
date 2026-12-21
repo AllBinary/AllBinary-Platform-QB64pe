@@ -51,12 +51,12 @@ FUNCTION TileMapPlacementVisitor__new_0&&
     TileMapPlacementVisitor__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TileMapPlacementVisitor__m_visit_2__pOA&& (this AS _INTEGER64, p_lastMap AS _INTEGER64, p_mapData AS _INTEGER64)
+FUNCTION TileMapPlacementVisitor__m_visit_2__pOA__xTiledMap_intAA&& (this AS _INTEGER64, p_lastMap AS _INTEGER64, p_mapData AS _INTEGER64)
     DIM l_lastMap AS _INTEGER64
     DIM l_mapData AS _INTEGER64
     l_lastMap = p_lastMap
     l_mapData = p_mapData
-    TileMapPlacementVisitor__m_visit_2__pOA = 0
+    TileMapPlacementVisitor__m_visit_2__pOA__xTiledMap_intAA = 0
     EXIT FUNCTION
 END FUNCTION
 

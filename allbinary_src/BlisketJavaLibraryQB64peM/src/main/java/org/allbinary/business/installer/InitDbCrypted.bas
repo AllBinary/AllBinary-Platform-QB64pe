@@ -335,7 +335,7 @@ FUNCTION InitDbCrypted__m_addDatabases_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_idOutData = jm_getInstanceForAbFile_1__hO(DataOutputStreamFactory__s_getInstance_0, (l_file))
+            l_idOutData = jm_getInstanceForAbFile_1__hO__xAbFile(DataOutputStreamFactory__s_getInstance_0, (l_file))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

@@ -69,7 +69,7 @@ FUNCTION HackRotationSpriteIndexedAnimation__m_getAnimationSize_0&& (this AS _IN
     HackRotationSpriteIndexedAnimation__m_getAnimationSize_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HackRotationSpriteIndexedAnimation__m_paintFrame_4__pOIII&& (this AS _INTEGER64, p_g AS _INTEGER64, p_frame AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION HackRotationSpriteIndexedAnimation__m_paintFrame_4__pOIII__xGraphics_int_int_int&& (this AS _INTEGER64, p_g AS _INTEGER64, p_frame AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_g AS _INTEGER64
     DIM l_frame AS _INTEGER64
     DIM l_x AS _INTEGER64
@@ -80,18 +80,18 @@ FUNCTION HackRotationSpriteIndexedAnimation__m_paintFrame_4__pOIII&& (this AS _I
     l_y = p_y
         jdis = jm_setFrame_1__hI((this), (l_frame))
         IF (jexc <> 0) THEN
-            HackRotationSpriteIndexedAnimation__m_paintFrame_4__pOIII = 0
+            HackRotationSpriteIndexedAnimation__m_paintFrame_4__pOIII__xGraphics_int_int_int = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_paintXY_3__hOII((this), (l_g), (l_x), (l_y))
+        jdis = jm_paintXY_3__hOII__xGraphics_int_int((this), (l_g), (l_x), (l_y))
         IF (jexc <> 0) THEN
-            HackRotationSpriteIndexedAnimation__m_paintFrame_4__pOIII = 0
+            HackRotationSpriteIndexedAnimation__m_paintFrame_4__pOIII__xGraphics_int_int_int = 0
             EXIT FUNCTION
         END IF
-    HackRotationSpriteIndexedAnimation__m_paintFrame_4__pOIII = 0
+    HackRotationSpriteIndexedAnimation__m_paintFrame_4__pOIII__xGraphics_int_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HackRotationSpriteIndexedAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_g AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION HackRotationSpriteIndexedAnimation__m_paintXY_3__pOII__xGraphics_int_int&& (this AS _INTEGER64, p_g AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_g AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
@@ -100,26 +100,26 @@ FUNCTION HackRotationSpriteIndexedAnimation__m_paintXY_3__pOII&& (this AS _INTEG
     l_y = p_y
         jdis = jm_setPosition_2__hII(HackRotationSpriteIndexedAnimation__uget_sprite((this)), (l_x), (l_y))
         IF (jexc <> 0) THEN
-            HackRotationSpriteIndexedAnimation__m_paintXY_3__pOII = 0
+            HackRotationSpriteIndexedAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_paint_1__hO((this), (l_g))
+        jdis = jm_paint_1__hO__xGraphics((this), (l_g))
         IF (jexc <> 0) THEN
-            HackRotationSpriteIndexedAnimation__m_paintXY_3__pOII = 0
+            HackRotationSpriteIndexedAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
-    HackRotationSpriteIndexedAnimation__m_paintXY_3__pOII = 0
+    HackRotationSpriteIndexedAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HackRotationSpriteIndexedAnimation__m_paint_1__pO&& (this AS _INTEGER64, p_g AS _INTEGER64)
+FUNCTION HackRotationSpriteIndexedAnimation__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_g AS _INTEGER64)
     DIM l_g AS _INTEGER64
     l_g = p_g
-        jdis = jm_paint_1__hO(HackRotationSpriteIndexedAnimation__uget_sprite((this)), (l_g))
+        jdis = jm_paint_1__hO__xGraphics(HackRotationSpriteIndexedAnimation__uget_sprite((this)), (l_g))
         IF (jexc <> 0) THEN
-            HackRotationSpriteIndexedAnimation__m_paint_1__pO = 0
+            HackRotationSpriteIndexedAnimation__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    HackRotationSpriteIndexedAnimation__m_paint_1__pO = 0
+    HackRotationSpriteIndexedAnimation__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HackRotationSpriteIndexedAnimation__m_nextRotation_0&& (this AS _INTEGER64)
@@ -163,10 +163,10 @@ FUNCTION HackRotationSpriteIndexedAnimation__m_getFrame_0&& (this AS _INTEGER64)
     HackRotationSpriteIndexedAnimation__m_getFrame_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HackRotationSpriteIndexedAnimation__m_setSequence_1__pA&& (this AS _INTEGER64, p_sequence AS _INTEGER64)
+FUNCTION HackRotationSpriteIndexedAnimation__m_setSequence_1__pA__xintA&& (this AS _INTEGER64, p_sequence AS _INTEGER64)
     DIM l_sequence AS _INTEGER64
     l_sequence = p_sequence
-    HackRotationSpriteIndexedAnimation__m_setSequence_1__pA = 0
+    HackRotationSpriteIndexedAnimation__m_setSequence_1__pA__xintA = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HackRotationSpriteIndexedAnimation__m_getSequence_0&& (this AS _INTEGER64)

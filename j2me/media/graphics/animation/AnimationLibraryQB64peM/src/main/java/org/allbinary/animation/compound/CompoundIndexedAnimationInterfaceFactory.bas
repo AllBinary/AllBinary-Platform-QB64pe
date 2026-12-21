@@ -64,12 +64,12 @@ FUNCTION CompoundIndexedAnimationInterfaceFactory__m_createArray_1__pI&& (this A
     CompoundIndexedAnimationInterfaceFactory__m_createArray_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CompoundIndexedAnimationInterfaceFactory__m_createAnimation_1__pA&& (this AS _INTEGER64, p_animationArray AS _INTEGER64)
+FUNCTION CompoundIndexedAnimationInterfaceFactory__m_createAnimation_1__pA__xAnimationA&& (this AS _INTEGER64, p_animationArray AS _INTEGER64)
     DIM l_animationArray AS _INTEGER64
     l_animationArray = p_animationArray
-        CompoundIndexedAnimationInterfaceFactory__m_createAnimation_1__pA = CompoundIndexedAnimation__new_2((l_animationArray), jm_getOrCreateInstance_0(CompoundIndexedAnimationInterfaceFactory__uget_animationBehaviorFactory((this))))
+        CompoundIndexedAnimationInterfaceFactory__m_createAnimation_1__pA__xAnimationA = CompoundIndexedAnimation__new_2((l_animationArray), jm_getOrCreateInstance_0(CompoundIndexedAnimationInterfaceFactory__uget_animationBehaviorFactory((this))))
         EXIT FUNCTION
-    CompoundIndexedAnimationInterfaceFactory__m_createAnimation_1__pA = 0
+    CompoundIndexedAnimationInterfaceFactory__m_createAnimation_1__pA__xAnimationA = 0
     EXIT FUNCTION
 END FUNCTION
 

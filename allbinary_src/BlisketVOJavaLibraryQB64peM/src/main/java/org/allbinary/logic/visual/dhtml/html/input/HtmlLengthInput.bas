@@ -73,36 +73,36 @@ FUNCTION HtmlLengthInput__new_5&& (p_before AS _INTEGER64, p_type AS _INTEGER64,
     HtmlLengthInput__new_5 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HtmlLengthInput__m_setMaxLength_1__pO&& (this AS _INTEGER64, p_length AS _INTEGER64)
+FUNCTION HtmlLengthInput__m_setMaxLength_1__pO__xInteger&& (this AS _INTEGER64, p_length AS _INTEGER64)
     DIM l_length AS _INTEGER64
     l_length = p_length
         jdis = HtmlLengthInput__uset_length((this), jr_newString1(jm_toString_0((l_length))))
         IF (jexc <> 0) THEN
-            HtmlLengthInput__m_setMaxLength_1__pO = 0
+            HtmlLengthInput__m_setMaxLength_1__pO__xInteger = 0
             EXIT FUNCTION
         END IF
         jdis = HtmlLengthInput__u_addAttribute_2__hSI((this), HtmlLengthInput__uget_MAXLENGTH((this)), HtmlLengthInput__uget_length((this)))
         IF (jexc <> 0) THEN
-            HtmlLengthInput__m_setMaxLength_1__pO = 0
+            HtmlLengthInput__m_setMaxLength_1__pO__xInteger = 0
             EXIT FUNCTION
         END IF
-    HtmlLengthInput__m_setMaxLength_1__pO = 0
+    HtmlLengthInput__m_setMaxLength_1__pO__xInteger = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HtmlLengthInput__m_setSize_1__pO&& (this AS _INTEGER64, p_size AS _INTEGER64)
+FUNCTION HtmlLengthInput__m_setSize_1__pO__xInteger&& (this AS _INTEGER64, p_size AS _INTEGER64)
     DIM l_size AS _INTEGER64
     l_size = p_size
         jdis = HtmlLengthInput__uset_size((this), jr_newString1(jm_toString_0((l_size))))
         IF (jexc <> 0) THEN
-            HtmlLengthInput__m_setSize_1__pO = 0
+            HtmlLengthInput__m_setSize_1__pO__xInteger = 0
             EXIT FUNCTION
         END IF
         jdis = HtmlLengthInput__u_addAttribute_2__hSO((this), HtmlLengthInput__uget_MAXLENGTH((this)), HtmlLengthInput__uget_size((this)))
         IF (jexc <> 0) THEN
-            HtmlLengthInput__m_setSize_1__pO = 0
+            HtmlLengthInput__m_setSize_1__pO__xInteger = 0
             EXIT FUNCTION
         END IF
-    HtmlLengthInput__m_setSize_1__pO = 0
+    HtmlLengthInput__m_setSize_1__pO__xInteger = 0
     EXIT FUNCTION
 END FUNCTION
 

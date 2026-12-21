@@ -86,15 +86,15 @@ FUNCTION PositionWidget__m_set_1__pI&& (this AS _INTEGER64, p_position AS _INTEG
     PositionWidget__m_set_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PositionWidget__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION PositionWidget__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-        jdis = BasicHud__m_paintString_2__hOS((this), (l_graphics), PositionWidget__uget_positionString((this)))
+        jdis = BasicHud__m_paintString_2__hOS__xGraphics_String((this), (l_graphics), PositionWidget__uget_positionString((this)))
         IF (jexc <> 0) THEN
-            PositionWidget__m_paint_1__pO = 0
+            PositionWidget__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    PositionWidget__m_paint_1__pO = 0
+    PositionWidget__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PositionWidget__s_toString_1__pI&& (p_position AS _INTEGER64)

@@ -93,17 +93,17 @@ FUNCTION MotionGestureConfiguration__new_0&&
     MotionGestureConfiguration__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MotionGestureConfiguration__m_addMotionGestureAction_2__pOO&& (this AS _INTEGER64, p_list AS _INTEGER64, p_commandAction AS _INTEGER64)
+FUNCTION MotionGestureConfiguration__m_addMotionGestureAction_2__pOO__xBasicArrayList_CompleteMotionGestureInputEvent&& (this AS _INTEGER64, p_list AS _INTEGER64, p_commandAction AS _INTEGER64)
     DIM l_list AS _INTEGER64
     DIM l_commandAction AS _INTEGER64
     l_list = p_list
     l_commandAction = p_commandAction
-        jdis = jm_add_1__hO(MotionGestureConfiguration__uget_activeCommands((this)), MotionGestureToMotionGestureActionAssociation__new_2((l_list), (l_commandAction)))
+        jdis = jm_add_1__hO__xMotionGestureToMotionGestureActionAssociation(MotionGestureConfiguration__uget_activeCommands((this)), MotionGestureToMotionGestureActionAssociation__new_2((l_list), (l_commandAction)))
         IF (jexc <> 0) THEN
-            MotionGestureConfiguration__m_addMotionGestureAction_2__pOO = 0
+            MotionGestureConfiguration__m_addMotionGestureAction_2__pOO__xBasicArrayList_CompleteMotionGestureInputEvent = 0
             EXIT FUNCTION
         END IF
-    MotionGestureConfiguration__m_addMotionGestureAction_2__pOO = 0
+    MotionGestureConfiguration__m_addMotionGestureAction_2__pOO__xBasicArrayList_CompleteMotionGestureInputEvent = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MotionGestureConfiguration__m_clearMotionGestureAction_0&& (this AS _INTEGER64)
@@ -192,11 +192,11 @@ FUNCTION MotionGestureConfiguration__m_getColor_0&& (this AS _INTEGER64)
     MotionGestureConfiguration__m_getColor_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MotionGestureConfiguration__m_setColor_1__pO&& (this AS _INTEGER64, p_color AS _INTEGER64)
+FUNCTION MotionGestureConfiguration__m_setColor_1__pO__xBasicColor&& (this AS _INTEGER64, p_color AS _INTEGER64)
     DIM l_color AS _INTEGER64
     l_color = p_color
         jdis = MotionGestureConfiguration__uset_color((this), (l_color))
-    MotionGestureConfiguration__m_setColor_1__pO = 0
+    MotionGestureConfiguration__m_setColor_1__pO__xBasicColor = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MotionGestureConfiguration__m_getMouseButtonMask_0&& (this AS _INTEGER64)

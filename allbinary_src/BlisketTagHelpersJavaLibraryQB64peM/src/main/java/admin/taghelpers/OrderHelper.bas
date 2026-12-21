@@ -133,7 +133,7 @@ FUNCTION OrderHelper__m_setPaymentGateway_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_paymentGatewayInterface = jm_getPaymentGatewayInterface_2__hSO((l_paymentGatewayEntityInterface), jm_getStoreName_0(OrderHelper__uget_weblisketSession((this))), (l_paymentType))
+                l_paymentGatewayInterface = jm_getPaymentGatewayInterface_2__hSO__xString_BasicPaymentType((l_paymentGatewayEntityInterface), jm_getStoreName_0(OrderHelper__uget_weblisketSession((this))), (l_paymentType))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -261,7 +261,7 @@ FUNCTION OrderHelper__m_process_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_result = jm_process_2__hSO(OrderProcessorUtil__s_getInstance_0, jm_getUserName_0(OrderHelper__uget_weblisketSession((this))), (l_order))
+            l_result = jm_process_2__hSO__xString_Order(OrderProcessorUtil__s_getInstance_0, jm_getUserName_0(OrderHelper__uget_weblisketSession((this))), (l_order))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

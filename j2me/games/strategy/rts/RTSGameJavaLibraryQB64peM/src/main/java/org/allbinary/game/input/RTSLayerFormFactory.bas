@@ -51,15 +51,15 @@ FUNCTION RTSLayerFormFactory__new_0&&
     RTSLayerFormFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSLayerFormFactory__m_getInstance_1__pO&& (this AS _INTEGER64, p_rtsLayer AS _INTEGER64)
+FUNCTION RTSLayerFormFactory__m_getInstance_1__pO__xRTSLayer&& (this AS _INTEGER64, p_rtsLayer AS _INTEGER64)
     DIM l_rtsLayer AS _INTEGER64
     l_rtsLayer = p_rtsLayer
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            RTSLayerFormFactory__m_getInstance_1__pO = 0
+            RTSLayerFormFactory__m_getInstance_1__pO__xRTSLayer = 0
             EXIT FUNCTION
         END IF
-    RTSLayerFormFactory__m_getInstance_1__pO = 0
+    RTSLayerFormFactory__m_getInstance_1__pO__xRTSLayer = 0
     EXIT FUNCTION
 END FUNCTION
 

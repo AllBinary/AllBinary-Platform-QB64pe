@@ -72,7 +72,7 @@ FUNCTION ModDomHelper__s_createTextNode_3__pOSS&& (p_document AS _INTEGER64, p_n
             ModDomHelper__s_createTextNode_3__pOSS = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hO((l_newValueNode), (l_newValueTextNode))
+        jdis = jm_appendChild_1__hO__xNode((l_newValueNode), (l_newValueTextNode))
         IF (jexc <> 0) THEN
             ModDomHelper__s_createTextNode_3__pOSS = 0
             EXIT FUNCTION
@@ -88,7 +88,7 @@ FUNCTION ModDomHelper__s_createValueNode_2__pOS&& (p_document AS _INTEGER64, p_t
     jdis = ModDomHelper__clinit
     l_document = p_document
     l_text = p_text
-        ModDomHelper__s_createValueNode_2__pOS = ModDomHelper__s_createTextNode_3__hOSS((l_document), DomData__sget_VALUE, (l_text))
+        ModDomHelper__s_createValueNode_2__pOS = ModDomHelper__s_createTextNode_3__hOSS__xDocument_String_String((l_document), DomData__sget_VALUE, (l_text))
         EXIT FUNCTION
     ModDomHelper__s_createValueNode_2__pOS = 0
     EXIT FUNCTION
@@ -99,7 +99,7 @@ FUNCTION ModDomHelper__s_createNameNode_2__pOS&& (p_document AS _INTEGER64, p_te
     jdis = ModDomHelper__clinit
     l_document = p_document
     l_text = p_text
-        ModDomHelper__s_createNameNode_2__pOS = ModDomHelper__s_createTextNode_3__hOSS((l_document), DomData__sget_NAME, (l_text))
+        ModDomHelper__s_createNameNode_2__pOS = ModDomHelper__s_createTextNode_3__hOSS__xDocument_String_String((l_document), DomData__sget_NAME, (l_text))
         EXIT FUNCTION
     ModDomHelper__s_createNameNode_2__pOS = 0
     EXIT FUNCTION
@@ -110,7 +110,7 @@ FUNCTION ModDomHelper__s_createIndexNode_2__pOI&& (p_document AS _INTEGER64, p_i
     jdis = ModDomHelper__clinit
     l_document = p_document
     l_index = p_index
-        ModDomHelper__s_createIndexNode_2__pOI = ModDomHelper__s_createTextNode_3__hOSS((l_document), DomData__sget_INDEX, jm_toString_0(Integer__new_1((l_index))))
+        ModDomHelper__s_createIndexNode_2__pOI = ModDomHelper__s_createTextNode_3__hOSS__xDocument_String_String((l_document), DomData__sget_INDEX, jm_toString_0(Integer__new_1((l_index))))
         EXIT FUNCTION
     ModDomHelper__s_createIndexNode_2__pOI = 0
     EXIT FUNCTION
@@ -131,12 +131,12 @@ FUNCTION ModDomHelper__s_createNameValueNodes_4__pOSSS&& (p_document AS _INTEGER
             ModDomHelper__s_createNameValueNodes_4__pOSSS = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hU((l_newNode), ModDomHelper__s_createNameNode_2__hOS((l_document), (l_nameText)))
+        jdis = jm_appendChild_1__hU((l_newNode), ModDomHelper__s_createNameNode_2__hOS__xDocument_String((l_document), (l_nameText)))
         IF (jexc <> 0) THEN
             ModDomHelper__s_createNameValueNodes_4__pOSSS = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hU((l_newNode), ModDomHelper__s_createValueNode_2__hOS((l_document), (l_valueText)))
+        jdis = jm_appendChild_1__hU((l_newNode), ModDomHelper__s_createValueNode_2__hOS__xDocument_String((l_document), (l_valueText)))
         IF (jexc <> 0) THEN
             ModDomHelper__s_createNameValueNodes_4__pOSSS = 0
             EXIT FUNCTION
@@ -155,7 +155,7 @@ FUNCTION ModDomHelper__s_createNameValueNodes_3__pOSS&& (p_document AS _INTEGER6
     l_document = p_document
     l_elementNameAndNameText = p_elementNameAndNameText
     l_valueText = p_valueText
-        l_newNode = ModDomHelper__s_createNameValueNodes_4__hOSSS((l_document), (l_elementNameAndNameText), (l_elementNameAndNameText), (l_valueText))
+        l_newNode = ModDomHelper__s_createNameValueNodes_4__hOSSS__xDocument_String_String_String((l_document), (l_elementNameAndNameText), (l_elementNameAndNameText), (l_valueText))
         IF (jexc <> 0) THEN
             ModDomHelper__s_createNameValueNodes_3__pOSS = 0
             EXIT FUNCTION
@@ -176,12 +176,12 @@ FUNCTION ModDomHelper__s_createNameValueIndexNodes_4__pOSIS&& (p_document AS _IN
     l_elementNameAndNameText = p_elementNameAndNameText
     l_index = p_index
     l_valueText = p_valueText
-        l_newNode = ModDomHelper__s_createNameValueNodes_3__hOSS((l_document), (l_elementNameAndNameText), (l_valueText))
+        l_newNode = ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), (l_elementNameAndNameText), (l_valueText))
         IF (jexc <> 0) THEN
             ModDomHelper__s_createNameValueIndexNodes_4__pOSIS = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hU((l_newNode), ModDomHelper__s_createIndexNode_2__hOI((l_document), (l_index)))
+        jdis = jm_appendChild_1__hU((l_newNode), ModDomHelper__s_createIndexNode_2__hOI__xDocument_int((l_document), (l_index)))
         IF (jexc <> 0) THEN
             ModDomHelper__s_createNameValueIndexNodes_4__pOSIS = 0
             EXIT FUNCTION
@@ -205,7 +205,7 @@ FUNCTION ModDomHelper__s_createNameValueNodes_3__pOSO&& (p_document AS _INTEGER6
             ModDomHelper__s_createNameValueNodes_3__pOSO = 0
             EXIT FUNCTION
         END IF
-        ModDomHelper__s_createNameValueNodes_3__pOSO = ModDomHelper__s_createNameValueNodes_3__hOOO((l_document), (l_node), (l_hashMap))
+        ModDomHelper__s_createNameValueNodes_3__pOSO = ModDomHelper__s_createNameValueNodes_3__hOOO__xDocument_Node_HashMap((l_document), (l_node), (l_hashMap))
         EXIT FUNCTION
     ModDomHelper__s_createNameValueNodes_3__pOSO = 0
     EXIT FUNCTION
@@ -260,32 +260,32 @@ FUNCTION ModDomHelper__s_createNameValueNodes_3__pOOO&& (p_document AS _INTEGER6
                 EXIT DO
             END IF
             l_name = l_objectKey
-            l_anyType = jm_get_1__hO((l_hashMap), (l_objectKey))
+            l_anyType = jm_get_1__hO__xAny((l_hashMap), (l_objectKey))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             IF (l_anyType = 0) THEN
                 l_value = jgetf_EMPTY_STRING((l_stringUtil))
-                jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS((l_document), (l_name), (l_value)))
+                jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), (l_name), (l_value)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
             ELSEIF jisa(jclass((l_anyType)), (jcid_String)) THEN
-                l_value = jm_getNonNull_1__hO((l_stringUtil), (l_anyType))
+                l_value = jm_getNonNull_1__hO__xString((l_stringUtil), (l_anyType))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS((l_document), (l_name), (l_value)))
+                jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), (l_name), (l_value)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
             ELSEIF jisa(jclass((l_anyType)), (jcid_HashMap)) THEN
-                jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSO((l_document), (l_name), (l_hashMap)))
+                jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSO__xDocument_String_HashMap((l_document), (l_name), (l_hashMap)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
             ELSE
-                jdis = jthrow(Exception__new_1(jr_concat(jr_str("HashMap value is the wrong instance and is: "), ClassUtil__s_viewAll_2__hOS((l_anyType), jgetf_NEW_LINE(CommonSeps__s_getInstance_0)))))
+                jdis = jthrow(Exception__new_1(jr_concat(jr_str("HashMap value is the wrong instance and is: "), ClassUtil__s_viewAll_2__hOS__xAny_String((l_anyType), jgetf_NEW_LINE(CommonSeps__s_getInstance_0)))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -342,11 +342,11 @@ FUNCTION ModDomHelper__s_createNameValueNodes_4__pOSSO&& (p_document AS _INTEGER
                 IF (NOT (l_i < l_size)) THEN
                     EXIT DO
                 END IF
-            l_value = jm_getNonNull_1__hO((l_stringUtil), jm_get_1__hI((l_valueVector), (l_i)))
+            l_value = jm_getNonNull_1__hO__xString((l_stringUtil), jm_get_1__hI((l_valueVector), (l_i)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS((l_document), (l_duplicateNodeName), (l_value)))
+            jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), (l_duplicateNodeName), (l_value)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -402,11 +402,11 @@ FUNCTION ModDomHelper__s_createNameValueIndexNodes_4__pOSSO&& (p_document AS _IN
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
-            l_value = jm_getNonNull_1__hO((l_stringUtil), jm_get_1__hI((l_valueVector), (l_index)))
+            l_value = jm_getNonNull_1__hO__xString((l_stringUtil), jm_get_1__hI((l_valueVector), (l_index)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueIndexNodes_4__hOSIS((l_document), (l_duplicateNodeName), (l_index), (l_value)))
+            jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueIndexNodes_4__hOSIS__xDocument_String_int_String((l_document), (l_duplicateNodeName), (l_index), (l_value)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -434,7 +434,7 @@ FUNCTION ModDomHelper__s_createNodeWithValueNodes_3__pOSO&& (p_document AS _INTE
             ModDomHelper__s_createNodeWithValueNodes_3__pOSO = 0
             EXIT FUNCTION
         END IF
-        ModDomHelper__s_createNodeWithValueNodes_3__pOSO = ModDomHelper__s_createNodeWithValueNodes_3__hOOO((l_document), (l_node), (l_hashMap))
+        ModDomHelper__s_createNodeWithValueNodes_3__pOSO = ModDomHelper__s_createNodeWithValueNodes_3__hOOO__xDocument_Node_HashMap((l_document), (l_node), (l_hashMap))
         EXIT FUNCTION
     ModDomHelper__s_createNodeWithValueNodes_3__pOSO = 0
     EXIT FUNCTION
@@ -491,11 +491,11 @@ FUNCTION ModDomHelper__s_createNodeWithValueNodes_3__pOOO&& (p_document AS _INTE
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_value = jm_getNonNull_1__hO((l_stringUtil), (l_anyType))
+            l_value = jm_getNonNull_1__hO__xString((l_stringUtil), (l_anyType))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createTextNode_3__hOSS((l_document), (l_name), (l_value)))
+            jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createTextNode_3__hOSS__xDocument_String_String((l_document), (l_name), (l_value)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

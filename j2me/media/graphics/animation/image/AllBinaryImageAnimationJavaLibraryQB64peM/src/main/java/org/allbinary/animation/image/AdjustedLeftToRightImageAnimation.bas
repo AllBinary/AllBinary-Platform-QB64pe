@@ -78,19 +78,19 @@ FUNCTION AdjustedLeftToRightImageAnimation__m_init_2__pII&& (this AS _INTEGER64,
     AdjustedLeftToRightImageAnimation__m_init_2__pII = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AdjustedLeftToRightImageAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION AdjustedLeftToRightImageAnimation__m_paintXY_3__pOII__xGraphics_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-        jdis = LeftToRightImageAnimation__m_paintXY_3__hOII((this), (l_graphics), ji((l_x + AdjustedLeftToRightImageAnimation__uget_dx((this)))), ji((l_y + AdjustedLeftToRightImageAnimation__uget_dy((this)))))
+        jdis = LeftToRightImageAnimation__m_paintXY_3__hOII__xGraphics_int_int((this), (l_graphics), ji((l_x + AdjustedLeftToRightImageAnimation__uget_dx((this)))), ji((l_y + AdjustedLeftToRightImageAnimation__uget_dy((this)))))
         IF (jexc <> 0) THEN
-            AdjustedLeftToRightImageAnimation__m_paintXY_3__pOII = 0
+            AdjustedLeftToRightImageAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
-    AdjustedLeftToRightImageAnimation__m_paintXY_3__pOII = 0
+    AdjustedLeftToRightImageAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 

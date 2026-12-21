@@ -94,7 +94,7 @@ FUNCTION CategoryUtil__s_getNameFromNode_1__pO&& (p_node AS _INTEGER64)
                 EXIT FUNCTION
             END IF
             IF (l_labelNode <> 0) THEN
-                CategoryUtil__s_getNameFromNode_1__pO = DomNodeHelper__s_getTextNodeValue_1__hO((l_labelNode))
+                CategoryUtil__s_getNameFromNode_1__pO = DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_labelNode))
                 EXIT FUNCTION
             END IF
         END IF

@@ -65,21 +65,21 @@ FUNCTION NoCompleteMotionGestureInputEventListener__new_0&&
     NoCompleteMotionGestureInputEventListener__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NoCompleteMotionGestureInputEventListener__m_onEvent_1__pO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
+FUNCTION NoCompleteMotionGestureInputEventListener__m_onEvent_1__pO__xAllBinaryEventObject&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     l_eventObject = p_eventObject
         jdis = ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0), (this))
         IF (jexc <> 0) THEN
-            NoCompleteMotionGestureInputEventListener__m_onEvent_1__pO = 0
+            NoCompleteMotionGestureInputEventListener__m_onEvent_1__pO__xAllBinaryEventObject = 0
             EXIT FUNCTION
         END IF
-    NoCompleteMotionGestureInputEventListener__m_onEvent_1__pO = 0
+    NoCompleteMotionGestureInputEventListener__m_onEvent_1__pO__xAllBinaryEventObject = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NoCompleteMotionGestureInputEventListener__m_onCompleteMotionGestureInputEvent_1__pO&& (this AS _INTEGER64, p_completeMotionGestureInputEvent AS _INTEGER64)
+FUNCTION NoCompleteMotionGestureInputEventListener__m_onCompleteMotionGestureInputEvent_1__pO__xCompleteMotionGestureInputEvent&& (this AS _INTEGER64, p_completeMotionGestureInputEvent AS _INTEGER64)
     DIM l_completeMotionGestureInputEvent AS _INTEGER64
     l_completeMotionGestureInputEvent = p_completeMotionGestureInputEvent
-    NoCompleteMotionGestureInputEventListener__m_onCompleteMotionGestureInputEvent_1__pO = 0
+    NoCompleteMotionGestureInputEventListener__m_onCompleteMotionGestureInputEvent_1__pO__xCompleteMotionGestureInputEvent = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NoCompleteMotionGestureInputEventListener__s_getInstance_0&&

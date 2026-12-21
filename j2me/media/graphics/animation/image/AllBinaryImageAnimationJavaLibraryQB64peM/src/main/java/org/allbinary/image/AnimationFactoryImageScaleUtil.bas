@@ -77,7 +77,7 @@ FUNCTION AnimationFactoryImageScaleUtil__s_getInstance_0&&
     AnimationFactoryImageScaleUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AnimationFactoryImageScaleUtil__m_createImage_5__pOIIII&& (this AS _INTEGER64, p_image AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64, p_scaleWidth AS _INTEGER64, p_scaleHeight AS _INTEGER64)
+FUNCTION AnimationFactoryImageScaleUtil__m_createImage_5__pOIIII__xImage_int_int_int_int&& (this AS _INTEGER64, p_image AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64, p_scaleWidth AS _INTEGER64, p_scaleHeight AS _INTEGER64)
     DIM l_image AS _INTEGER64
     DIM l_width AS _INTEGER64
     DIM l_height AS _INTEGER64
@@ -102,21 +102,21 @@ FUNCTION AnimationFactoryImageScaleUtil__m_createImage_5__pOIIII&& (this AS _INT
             ELSE
                 l_scaledWidth = jr_d2i((jd2f(jd((jf((l_scaleX)) * jf(jd2f(jl2d((l_width)))))))))
                 l_scaledHeight = jr_d2i((jd2f(jd((jf((l_scaleY)) * jf(jd2f(jl2d((l_height)))))))))
-                l_scaledImage = jm_scale_3__hOII(AnimationFactoryImageScaleUtil__uget_imageScaleUtil((this)), (l_image), (l_scaledWidth), (l_scaledHeight))
+                l_scaledImage = jm_scale_3__hOII__xImage_int_int(AnimationFactoryImageScaleUtil__uget_imageScaleUtil((this)), (l_image), (l_scaledWidth), (l_scaledHeight))
                 IF (jexc <> 0) THEN
-                    AnimationFactoryImageScaleUtil__m_createImage_5__pOIIII = 0
+                    AnimationFactoryImageScaleUtil__m_createImage_5__pOIIII__xImage_int_int_int_int = 0
                     EXIT FUNCTION
                 END IF
             END IF
         ELSE
             l_scaledImage = l_image
         END IF
-        AnimationFactoryImageScaleUtil__m_createImage_5__pOIIII = l_scaledImage
+        AnimationFactoryImageScaleUtil__m_createImage_5__pOIIII__xImage_int_int_int_int = l_scaledImage
         EXIT FUNCTION
-    AnimationFactoryImageScaleUtil__m_createImage_5__pOIIII = 0
+    AnimationFactoryImageScaleUtil__m_createImage_5__pOIIII__xImage_int_int_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AnimationFactoryImageScaleUtil__m_processAdjust_1__pO&& (this AS _INTEGER64, p_baseImageAnimationFactory AS _INTEGER64)
+FUNCTION AnimationFactoryImageScaleUtil__m_processAdjust_1__pO__xBaseImageAnimationFactory&& (this AS _INTEGER64, p_baseImageAnimationFactory AS _INTEGER64)
     DIM l_baseImageAnimationFactory AS _INTEGER64
     DIM l_scaleProperties AS _INTEGER64
     DIM l_animationFactoryInitializationVisitor AS _INTEGER64
@@ -125,13 +125,13 @@ FUNCTION AnimationFactoryImageScaleUtil__m_processAdjust_1__pO&& (this AS _INTEG
     l_baseImageAnimationFactory = p_baseImageAnimationFactory
         l_scaleProperties = jm_getScalePropertiesP_0((l_baseImageAnimationFactory))
         IF (jexc <> 0) THEN
-            AnimationFactoryImageScaleUtil__m_processAdjust_1__pO = 0
+            AnimationFactoryImageScaleUtil__m_processAdjust_1__pO__xBaseImageAnimationFactory = 0
             EXIT FUNCTION
         END IF
         IF ((jgetf_scaleWidth((l_scaleProperties)) <> 0) _ANDALSO (jgetf_scaleHeight((l_scaleProperties)) <> 0)) THEN
             l_animationFactoryInitializationVisitor = jm_getAnimationFactoryInitializationVisitorP_0((l_baseImageAnimationFactory))
             IF (jexc <> 0) THEN
-                AnimationFactoryImageScaleUtil__m_processAdjust_1__pO = 0
+                AnimationFactoryImageScaleUtil__m_processAdjust_1__pO__xBaseImageAnimationFactory = 0
                 EXIT FUNCTION
             END IF
             l_scaleX = jd2f(jd((jf((jd2f(jl2d(jgetf_scaleWidth((l_scaleProperties)))))) / jf((jd2f(jl2d(jgetf_width((l_animationFactoryInitializationVisitor)))))))))
@@ -143,7 +143,7 @@ FUNCTION AnimationFactoryImageScaleUtil__m_processAdjust_1__pO&& (this AS _INTEG
             END IF
         ELSE
         END IF
-    AnimationFactoryImageScaleUtil__m_processAdjust_1__pO = 0
+    AnimationFactoryImageScaleUtil__m_processAdjust_1__pO__xBaseImageAnimationFactory = 0
     EXIT FUNCTION
 END FUNCTION
 

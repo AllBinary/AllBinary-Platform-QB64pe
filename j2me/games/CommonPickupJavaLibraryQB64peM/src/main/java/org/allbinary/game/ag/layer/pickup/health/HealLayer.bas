@@ -52,29 +52,29 @@ FUNCTION HealLayer__new_0&&
     HealLayer__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HealLayer__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION HealLayer__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    HealLayer__m_paint_1__pO = 0
+    HealLayer__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HealLayer__m_visit_1__pO&& (this AS _INTEGER64, p_healthInterface AS _INTEGER64)
+FUNCTION HealLayer__m_visit_1__pO__xHealthInterface&& (this AS _INTEGER64, p_healthInterface AS _INTEGER64)
     DIM l_healthInterface AS _INTEGER64
     l_healthInterface = p_healthInterface
         IF (jm_isAlive_0((l_healthInterface)) <> 0) THEN
             jdis = jm_healMax_0((l_healthInterface))
             IF (jexc <> 0) THEN
-                HealLayer__m_visit_1__pO = 0
+                HealLayer__m_visit_1__pO__xHealthInterface = 0
                 EXIT FUNCTION
             END IF
         ELSE
             jdis = jm_putF_3__hSOS(HealLayer__uget_logUtil((this)), jr_str("Heal attempt on dead: Does not currently occur"), (this), jr_str("visit"))
             IF (jexc <> 0) THEN
-                HealLayer__m_visit_1__pO = 0
+                HealLayer__m_visit_1__pO__xHealthInterface = 0
                 EXIT FUNCTION
             END IF
         END IF
-    HealLayer__m_visit_1__pO = 0
+    HealLayer__m_visit_1__pO__xHealthInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

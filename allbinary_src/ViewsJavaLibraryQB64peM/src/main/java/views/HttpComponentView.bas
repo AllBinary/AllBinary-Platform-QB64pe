@@ -99,22 +99,22 @@ FUNCTION HttpComponentView__m_getTransformDocumentInterface_0&& (this AS _INTEGE
     HttpComponentView__m_getTransformDocumentInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HttpComponentView__m_setTransformDocumentInterface_1__pO&& (this AS _INTEGER64, p_transformDocumentInterface AS _INTEGER64)
+FUNCTION HttpComponentView__m_setTransformDocumentInterface_1__pO__xTransformDocumentInterface&& (this AS _INTEGER64, p_transformDocumentInterface AS _INTEGER64)
     DIM l_transformDocumentInterface AS _INTEGER64
     l_transformDocumentInterface = p_transformDocumentInterface
         jdis = HttpComponentView__uset_transformDocumentInterface((this), (l_transformDocumentInterface))
-    HttpComponentView__m_setTransformDocumentInterface_1__pO = 0
+    HttpComponentView__m_setTransformDocumentInterface_1__pO__xTransformDocumentInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HttpComponentView__m_addDomNodeInterface_1__pO&& (this AS _INTEGER64, p_domNodeInterface AS _INTEGER64)
+FUNCTION HttpComponentView__m_addDomNodeInterface_1__pO__xDomNodeInterface&& (this AS _INTEGER64, p_domNodeInterface AS _INTEGER64)
     DIM l_domNodeInterface AS _INTEGER64
     l_domNodeInterface = p_domNodeInterface
-        jdis = jm_add_1__hO(HttpComponentView__uget_domNodeInterfaceVector((this)), (l_domNodeInterface))
+        jdis = jm_add_1__hO__xDomNodeInterface(HttpComponentView__uget_domNodeInterfaceVector((this)), (l_domNodeInterface))
         IF (jexc <> 0) THEN
-            HttpComponentView__m_addDomNodeInterface_1__pO = 0
+            HttpComponentView__m_addDomNodeInterface_1__pO__xDomNodeInterface = 0
             EXIT FUNCTION
         END IF
-    HttpComponentView__m_addDomNodeInterface_1__pO = 0
+    HttpComponentView__m_addDomNodeInterface_1__pO__xDomNodeInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HttpComponentView__m_toXmlDoc_0&& (this AS _INTEGER64)
@@ -187,19 +187,19 @@ FUNCTION HttpComponentView__m_getDoc_0&& (this AS _INTEGER64)
             HttpComponentView__m_getDoc_0 = 0
             EXIT FUNCTION
         END IF
-        l_node = DomNodeHelper__s_getFirstChildElement_1__hO((l_document))
+        l_node = DomNodeHelper__s_getFirstChildElement_1__hO__xDocument((l_document))
         IF (jexc <> 0) THEN
             HttpComponentView__m_getDoc_0 = 0
             EXIT FUNCTION
         END IF
         IF (l_node <> 0) THEN
-            l_dataNode = jm_importNode_2__hOZ(jm_getDoc_0(jm_getTransformDocumentInterface_0((this))), (l_node), 1)
+            l_dataNode = jm_importNode_2__hOZ__xNode_boolean(jm_getDoc_0(jm_getTransformDocumentInterface_0((this))), (l_node), 1)
             IF (jexc <> 0) THEN
                 HttpComponentView__m_getDoc_0 = 0
                 EXIT FUNCTION
             END IF
             IF (l_dataNode <> 0) THEN
-                jdis = jm_appendChild_1__hO(jm_getBaseNode_0(jm_getTransformDocumentInterface_0((this))), (l_dataNode))
+                jdis = jm_appendChild_1__hO__xNode(jm_getBaseNode_0(jm_getTransformDocumentInterface_0((this))), (l_dataNode))
                 IF (jexc <> 0) THEN
                     HttpComponentView__m_getDoc_0 = 0
                     EXIT FUNCTION

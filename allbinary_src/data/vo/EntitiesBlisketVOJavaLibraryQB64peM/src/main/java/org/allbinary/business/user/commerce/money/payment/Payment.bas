@@ -66,7 +66,7 @@ FUNCTION Payment__init_1&& (this AS _INTEGER64, p_payment AS _INTEGER64)
             Payment__init_1 = 0
             EXIT FUNCTION
         END IF
-        jdis = Payment__uset_number((this), jm_decrypt_1__hO(SuperCrypt__new_1(jm_intValue_0(Integer__new_1(Payment__uget_encryption((this))))), jm_get_1__hS((l_payment), PaymentData__sget_NUMBER)))
+        jdis = Payment__uset_number((this), jm_decrypt_1__hO__xString(SuperCrypt__new_1(jm_intValue_0(Integer__new_1(Payment__uget_encryption((this))))), jm_get_1__hS((l_payment), PaymentData__sget_NUMBER)))
         IF (jexc <> 0) THEN
             Payment__init_1 = 0
             EXIT FUNCTION
@@ -595,24 +595,24 @@ FUNCTION Payment__m_toHashMap_0&& (this AS _INTEGER64)
     Payment__m_toHashMap_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Payment__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION Payment__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_hashMap AS _INTEGER64
     DIM l_node AS _INTEGER64
     l_document = p_document
         l_hashMap = jm_toHashMap_0((this))
         IF (jexc <> 0) THEN
-            Payment__m_toXmlNode_1__pO = 0
+            Payment__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        l_node = ModDomHelper__s_createNameValueNodes_3__hOSO((l_document), PaymentData__sget_PAYMENT, (l_hashMap))
+        l_node = ModDomHelper__s_createNameValueNodes_3__hOSO__xDocument_String_HashMap((l_document), PaymentData__sget_PAYMENT, (l_hashMap))
         IF (jexc <> 0) THEN
-            Payment__m_toXmlNode_1__pO = 0
+            Payment__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        Payment__m_toXmlNode_1__pO = l_node
+        Payment__m_toXmlNode_1__pO__xDocument = l_node
         EXIT FUNCTION
-    Payment__m_toXmlNode_1__pO = 0
+    Payment__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Payment__m_toXmlDoc_0&& (this AS _INTEGER64)
@@ -633,12 +633,12 @@ FUNCTION Payment__m_toValidationInfoDoc_0&& (this AS _INTEGER64)
     Payment__m_toValidationInfoDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Payment__m_toValidationInfoNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION Payment__m_toValidationInfoNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-        Payment__m_toValidationInfoNode_1__pO = 0
+        Payment__m_toValidationInfoNode_1__pO__xDocument = 0
         EXIT FUNCTION
-    Payment__m_toValidationInfoNode_1__pO = 0
+    Payment__m_toValidationInfoNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Payment__m_validationInfo_0&& (this AS _INTEGER64)

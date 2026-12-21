@@ -95,12 +95,12 @@ FUNCTION BasicWeaponPart__init_5&& (this AS _INTEGER64, p_animationInterface AS 
         EXIT FUNCTION
     END IF
     jdis = BasicWeaponPart__initFields((this))
-        jdis = jm_init_4__hOOOO((this), (l_sourceLayerInterface), (l_weaponProperties), (l_scoreableInterface), (l_relativeRelationship))
+        jdis = jm_init_4__hOOOO__xAllBinaryLayer_WeaponProperties_ScoreableInterface_RelativeRelationship((this), (l_sourceLayerInterface), (l_weaponProperties), (l_scoreableInterface), (l_relativeRelationship))
         IF (jexc <> 0) THEN
             BasicWeaponPart__init_5 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setAnimationInterface_1__hO((this), (l_animationInterface))
+        jdis = jm_setAnimationInterface_1__hO__xAnimation((this), (l_animationInterface))
         IF (jexc <> 0) THEN
             BasicWeaponPart__init_5 = 0
             EXIT FUNCTION
@@ -120,7 +120,7 @@ FUNCTION BasicWeaponPart__new_5&& (p_animationInterface AS _INTEGER64, p_sourceL
     BasicWeaponPart__new_5 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicWeaponPart__m_init_4__pOOOO&& (this AS _INTEGER64, p_sourceLayerInterface AS _INTEGER64, p_weaponProperties AS _INTEGER64, p_scoreableInterface AS _INTEGER64, p_relativeRelationship AS _INTEGER64)
+FUNCTION BasicWeaponPart__m_init_4__pOOOO__xAllBinaryLayer_WeaponProperties_ScoreableInterface_RelativeRelationship&& (this AS _INTEGER64, p_sourceLayerInterface AS _INTEGER64, p_weaponProperties AS _INTEGER64, p_scoreableInterface AS _INTEGER64, p_relativeRelationship AS _INTEGER64)
     DIM l_sourceLayerInterface AS _INTEGER64
     DIM l_weaponProperties AS _INTEGER64
     DIM l_scoreableInterface AS _INTEGER64
@@ -129,22 +129,22 @@ FUNCTION BasicWeaponPart__m_init_4__pOOOO&& (this AS _INTEGER64, p_sourceLayerIn
     l_weaponProperties = p_weaponProperties
     l_scoreableInterface = p_scoreableInterface
     l_relativeRelationship = p_relativeRelationship
-        jdis = jm_setOwnerLayerInterface_1__hO((this), (l_sourceLayerInterface))
+        jdis = jm_setOwnerLayerInterface_1__hO__xAllBinaryLayer((this), (l_sourceLayerInterface))
         IF (jexc <> 0) THEN
-            BasicWeaponPart__m_init_4__pOOOO = 0
+            BasicWeaponPart__m_init_4__pOOOO__xAllBinaryLayer_WeaponProperties_ScoreableInterface_RelativeRelationship = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setWeaponProperties_1__hO((this), (l_weaponProperties))
+        jdis = jm_setWeaponProperties_1__hO__xWeaponProperties((this), (l_weaponProperties))
         IF (jexc <> 0) THEN
-            BasicWeaponPart__m_init_4__pOOOO = 0
+            BasicWeaponPart__m_init_4__pOOOO__xAllBinaryLayer_WeaponProperties_ScoreableInterface_RelativeRelationship = 0
             EXIT FUNCTION
         END IF
         jdis = BasicWeaponPart__uset_scoreableInterface((this), (l_scoreableInterface))
         jdis = BasicWeaponPart__uset_relativeRelationship((this), (l_relativeRelationship))
-    BasicWeaponPart__m_init_4__pOOOO = 0
+    BasicWeaponPart__m_init_4__pOOOO__xAllBinaryLayer_WeaponProperties_ScoreableInterface_RelativeRelationship = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicWeaponPart__m_process_3__pOII&& (this AS _INTEGER64, p_allbinaryLayerManager AS _INTEGER64, p_angle AS _INTEGER64, p_otherAngle AS _INTEGER64)
+FUNCTION BasicWeaponPart__m_process_3__pOII__xAllBinaryLayerManager_short_short&& (this AS _INTEGER64, p_allbinaryLayerManager AS _INTEGER64, p_angle AS _INTEGER64, p_otherAngle AS _INTEGER64)
     DIM l_allbinaryLayerManager AS _INTEGER64
     DIM l_angle AS _INTEGER64
     DIM l_otherAngle AS _INTEGER64
@@ -153,13 +153,13 @@ FUNCTION BasicWeaponPart__m_process_3__pOII&& (this AS _INTEGER64, p_allbinaryLa
     l_otherAngle = p_otherAngle
         jdis = jm_processScore_5__hOIIOO((this), (l_allbinaryLayerManager), (l_angle), (l_otherAngle), jm_getWeaponProperties_0((this)), BasicWeaponPart__uget_scoreableInterface((this)))
         IF (jexc <> 0) THEN
-            BasicWeaponPart__m_process_3__pOII = 0
+            BasicWeaponPart__m_process_3__pOII__xAllBinaryLayerManager_short_short = 0
             EXIT FUNCTION
         END IF
-    BasicWeaponPart__m_process_3__pOII = 0
+    BasicWeaponPart__m_process_3__pOII__xAllBinaryLayerManager_short_short = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicWeaponPart__m_processScore_5__pOIIOO&& (this AS _INTEGER64, p_allbinaryLayerManager AS _INTEGER64, p_angle AS _INTEGER64, p_otherAngle AS _INTEGER64, p_weaponProperties AS _INTEGER64, p_scoreableInterface AS _INTEGER64)
+FUNCTION BasicWeaponPart__m_processScore_5__pOIIOO__xAllBinaryLayerManager_short_short_WeaponProperties_ScoreableInterface&& (this AS _INTEGER64, p_allbinaryLayerManager AS _INTEGER64, p_angle AS _INTEGER64, p_otherAngle AS _INTEGER64, p_weaponProperties AS _INTEGER64, p_scoreableInterface AS _INTEGER64)
     DIM l_allbinaryLayerManager AS _INTEGER64
     DIM l_angle AS _INTEGER64
     DIM l_otherAngle AS _INTEGER64
@@ -172,10 +172,10 @@ FUNCTION BasicWeaponPart__m_processScore_5__pOIIOO&& (this AS _INTEGER64, p_allb
     l_scoreableInterface = p_scoreableInterface
         jdis = jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(CommonStrings__s_getInstance_0)))
         IF (jexc <> 0) THEN
-            BasicWeaponPart__m_processScore_5__pOIIOO = 0
+            BasicWeaponPart__m_processScore_5__pOIIOO__xAllBinaryLayerManager_short_short_WeaponProperties_ScoreableInterface = 0
             EXIT FUNCTION
         END IF
-    BasicWeaponPart__m_processScore_5__pOIIOO = 0
+    BasicWeaponPart__m_processScore_5__pOIIOO__xAllBinaryLayerManager_short_short_WeaponProperties_ScoreableInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicWeaponPart__m_getOwnerLayerInterface_0&& (this AS _INTEGER64)
@@ -184,11 +184,11 @@ FUNCTION BasicWeaponPart__m_getOwnerLayerInterface_0&& (this AS _INTEGER64)
     BasicWeaponPart__m_getOwnerLayerInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicWeaponPart__m_setOwnerLayerInterface_1__pO&& (this AS _INTEGER64, p_ownerLayerInterface AS _INTEGER64)
+FUNCTION BasicWeaponPart__m_setOwnerLayerInterface_1__pO__xAllBinaryLayer&& (this AS _INTEGER64, p_ownerLayerInterface AS _INTEGER64)
     DIM l_ownerLayerInterface AS _INTEGER64
     l_ownerLayerInterface = p_ownerLayerInterface
         jdis = BasicWeaponPart__uset_ownerLayerInterface((this), (l_ownerLayerInterface))
-    BasicWeaponPart__m_setOwnerLayerInterface_1__pO = 0
+    BasicWeaponPart__m_setOwnerLayerInterface_1__pO__xAllBinaryLayer = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicWeaponPart__m_getAnimationInterface_0&& (this AS _INTEGER64)
@@ -197,14 +197,14 @@ FUNCTION BasicWeaponPart__m_getAnimationInterface_0&& (this AS _INTEGER64)
     BasicWeaponPart__m_getAnimationInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicWeaponPart__m_setAnimationInterface_1__pO&& (this AS _INTEGER64, p_animationInterface AS _INTEGER64)
+FUNCTION BasicWeaponPart__m_setAnimationInterface_1__pO__xAnimation&& (this AS _INTEGER64, p_animationInterface AS _INTEGER64)
     DIM l_animationInterface AS _INTEGER64
     l_animationInterface = p_animationInterface
         jdis = BasicWeaponPart__uset_animationInterface((this), (l_animationInterface))
-    BasicWeaponPart__m_setAnimationInterface_1__pO = 0
+    BasicWeaponPart__m_setAnimationInterface_1__pO__xAnimation = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicWeaponPart__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION BasicWeaponPart__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_viewPosition AS _INTEGER64
     DIM l_viewX AS _INTEGER64
@@ -212,31 +212,31 @@ FUNCTION BasicWeaponPart__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _IN
     l_graphics = p_graphics
         l_viewPosition = jm_getViewPosition_0(jm_getOwnerLayerInterface_0((this)))
         IF (jexc <> 0) THEN
-            BasicWeaponPart__m_paint_1__pO = 0
+            BasicWeaponPart__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_viewX = jm_getX_0((l_viewPosition))
         IF (jexc <> 0) THEN
-            BasicWeaponPart__m_paint_1__pO = 0
+            BasicWeaponPart__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_viewY = jm_getY_0((l_viewPosition))
         IF (jexc <> 0) THEN
-            BasicWeaponPart__m_paint_1__pO = 0
+            BasicWeaponPart__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_paintXY_3__hOII(BasicWeaponPart__uget_animationInterface((this)), (l_graphics), (l_viewX), (l_viewY))
+        jdis = jm_paintXY_3__hOII__xGraphics_int_int(BasicWeaponPart__uget_animationInterface((this)), (l_graphics), (l_viewX), (l_viewY))
         IF (jexc <> 0) THEN
-            BasicWeaponPart__m_paint_1__pO = 0
+            BasicWeaponPart__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    BasicWeaponPart__m_paint_1__pO = 0
+    BasicWeaponPart__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicWeaponPart__m_paintThreed_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION BasicWeaponPart__m_paintThreed_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    BasicWeaponPart__m_paintThreed_1__pO = 0
+    BasicWeaponPart__m_paintThreed_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicWeaponPart__m_getWeaponProperties_0&& (this AS _INTEGER64)
@@ -245,11 +245,11 @@ FUNCTION BasicWeaponPart__m_getWeaponProperties_0&& (this AS _INTEGER64)
     BasicWeaponPart__m_getWeaponProperties_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicWeaponPart__m_setWeaponProperties_1__pO&& (this AS _INTEGER64, p_weaponProperties AS _INTEGER64)
+FUNCTION BasicWeaponPart__m_setWeaponProperties_1__pO__xWeaponProperties&& (this AS _INTEGER64, p_weaponProperties AS _INTEGER64)
     DIM l_weaponProperties AS _INTEGER64
     l_weaponProperties = p_weaponProperties
         jdis = BasicWeaponPart__uset_weaponProperties((this), (l_weaponProperties))
-    BasicWeaponPart__m_setWeaponProperties_1__pO = 0
+    BasicWeaponPart__m_setWeaponProperties_1__pO__xWeaponProperties = 0
     EXIT FUNCTION
 END FUNCTION
 

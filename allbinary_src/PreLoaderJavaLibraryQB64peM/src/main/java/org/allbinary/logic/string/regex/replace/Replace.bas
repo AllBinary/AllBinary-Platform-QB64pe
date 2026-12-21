@@ -72,7 +72,7 @@ FUNCTION Replace__init_2&& (this AS _INTEGER64, p_key AS _INTEGER64, p_value AS 
             Replace__init_2 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hAA(Replace__uget_hashMap((this)), jr_ain4(jr_newArray(1), 0, l_key, 0, 0, 0), jr_ain4(jr_newArray(1), 0, l_value, 0, 0, 0))
+        jdis = jm_put_2__hAA__xStringA_StringA(Replace__uget_hashMap((this)), jr_ain4(jr_newArray(1), 0, l_key, 0, 0, 0), jr_ain4(jr_newArray(1), 0, l_value, 0, 0, 0))
         IF (jexc <> 0) THEN
             Replace__init_2 = 0
             EXIT FUNCTION
@@ -108,7 +108,7 @@ FUNCTION Replace__init_b_2&& (this AS _INTEGER64, p_keys AS _INTEGER64, p_values
             Replace__init_b_2 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hAA(Replace__uget_hashMap((this)), (l_keys), (l_values))
+        jdis = jm_put_2__hAA__xStringA_StringA(Replace__uget_hashMap((this)), (l_keys), (l_values))
         IF (jexc <> 0) THEN
             Replace__init_b_2 = 0
             EXIT FUNCTION
@@ -211,7 +211,7 @@ FUNCTION Replace__m_upTo_2__pSI&& (this AS _INTEGER64, p_replace AS _INTEGER64, 
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_values = jm_get_1__hA(Replace__uget_hashMap((this)), (l_keys))
+            l_values = jm_get_1__hA__xStringA(Replace__uget_hashMap((this)), (l_keys))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -468,7 +468,7 @@ FUNCTION Replace__s_main_1__pA&& (p_args AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = URLGLOBALS__s_init_1__hO((l_appUrlGlobals))
+            jdis = URLGLOBALS__s_init_1__hO__xAppUrlGlobals((l_appUrlGlobals))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

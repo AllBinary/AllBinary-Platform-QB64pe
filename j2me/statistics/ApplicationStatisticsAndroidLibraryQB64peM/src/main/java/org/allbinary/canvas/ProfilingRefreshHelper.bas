@@ -78,22 +78,22 @@ FUNCTION ProfilingRefreshHelper__new_0&&
     ProfilingRefreshHelper__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ProfilingRefreshHelper__m_initView_1__pO&& (this AS _INTEGER64, p_view AS _INTEGER64)
+FUNCTION ProfilingRefreshHelper__m_initView_1__pO__xView&& (this AS _INTEGER64, p_view AS _INTEGER64)
     DIM l_view AS _INTEGER64
     l_view = p_view
-        jdis = AndroidGameStatistics__m_initView_1__hO((this), (l_view))
+        jdis = AndroidGameStatistics__m_initView_1__hO__xView((this), (l_view))
         IF (jexc <> 0) THEN
-            ProfilingRefreshHelper__m_initView_1__pO = 0
+            ProfilingRefreshHelper__m_initView_1__pO__xView = 0
             EXIT FUNCTION
         END IF
         jdis = ProfilingRefreshHelper__uset_frameProcessingTimeElapsed((this), jm_getStartTime_0(jm_getTimeDelayHelper_0((this))))
         IF (jexc <> 0) THEN
-            ProfilingRefreshHelper__m_initView_1__pO = 0
+            ProfilingRefreshHelper__m_initView_1__pO__xView = 0
             EXIT FUNCTION
         END IF
         jdis = ProfilingRefreshHelper__uset_bestFrameProcessingTime((this), Integer__sget_MAX_VALUE)
         jdis = ProfilingRefreshHelper__uset_worstFrameProcessingTime((this), 0)
-    ProfilingRefreshHelper__m_initView_1__pO = 0
+    ProfilingRefreshHelper__m_initView_1__pO__xView = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ProfilingRefreshHelper__m_nextFrame_0&& (this AS _INTEGER64)

@@ -78,7 +78,7 @@ FUNCTION Globals__new_0&&
     Globals__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Globals__m_init_2__pOS&& (this AS _INTEGER64, p_classLoader AS _INTEGER64, p_pathString AS _INTEGER64)
+FUNCTION Globals__m_init_2__pOS__xClassLoader_String&& (this AS _INTEGER64, p_classLoader AS _INTEGER64, p_pathString AS _INTEGER64)
     DIM l_classLoader AS _INTEGER64
     DIM l_pathString AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
@@ -89,127 +89,127 @@ FUNCTION Globals__m_init_2__pOS&& (this AS _INTEGER64, p_classLoader AS _INTEGER
     l_pathString = p_pathString
         l_commonStrings = CommonStrings__s_getInstance_0
         IF (jexc <> 0) THEN
-            Globals__m_init_2__pOS = 0
+            Globals__m_init_2__pOS__xClassLoader_String = 0
             EXIT FUNCTION
         END IF
         l_appUrlGlobals = AppUrlGlobals__new_0
         IF (jexc <> 0) THEN
-            Globals__m_init_2__pOS = 0
+            Globals__m_init_2__pOS__xClassLoader_String = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setWebappPath_1__hS((l_appUrlGlobals), (l_pathString))
         IF (jexc <> 0) THEN
-            Globals__m_init_2__pOS = 0
+            Globals__m_init_2__pOS__xClassLoader_String = 0
             EXIT FUNCTION
         END IF
-        jdis = URLGLOBALS__s_init_1__hO((l_appUrlGlobals))
+        jdis = URLGLOBALS__s_init_1__hO__xAppUrlGlobals((l_appUrlGlobals))
         IF (jexc <> 0) THEN
-            Globals__m_init_2__pOS = 0
+            Globals__m_init_2__pOS__xClassLoader_String = 0
             EXIT FUNCTION
         END IF
-        jdis = WebappClassLoaderInfo__s_setLoader_1__hO((l_classLoader))
+        jdis = WebappClassLoaderInfo__s_setLoader_1__hO__xClassLoader((l_classLoader))
         IF (jexc <> 0) THEN
-            Globals__m_init_2__pOS = 0
+            Globals__m_init_2__pOS__xClassLoader_String = 0
             EXIT FUNCTION
         END IF
         l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            Globals__m_init_2__pOS = 0
+            Globals__m_init_2__pOS__xClassLoader_String = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jr_str("Setting Up AllBinary System Configuration Args: "))
         IF (jexc <> 0) THEN
-            Globals__m_init_2__pOS = 0
+            Globals__m_init_2__pOS__xClassLoader_String = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), (l_pathString))
         IF (jexc <> 0) THEN
-            Globals__m_init_2__pOS = 0
+            Globals__m_init_2__pOS__xClassLoader_String = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jr_str(" ClassLoader: "))
         IF (jexc <> 0) THEN
-            Globals__m_init_2__pOS = 0
+            Globals__m_init_2__pOS__xClassLoader_String = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jr_classNameOf((l_classLoader)))
         IF (jexc <> 0) THEN
-            Globals__m_init_2__pOS = 0
+            Globals__m_init_2__pOS__xClassLoader_String = 0
             EXIT FUNCTION
         END IF
         jdis = jm_putF_3__hSOS(Globals__uget_logUtil((this)), jm_toString_0((l_stringBuffer)), (this), jgetf_INIT((l_commonStrings)))
         IF (jexc <> 0) THEN
-            Globals__m_init_2__pOS = 0
+            Globals__m_init_2__pOS__xClassLoader_String = 0
             EXIT FUNCTION
         END IF
         l_stringValidationUtil = StringValidationUtil__s_getInstance_0
         IF (jexc <> 0) THEN
-            Globals__m_init_2__pOS = 0
+            Globals__m_init_2__pOS__xClassLoader_String = 0
             EXIT FUNCTION
         END IF
         IF (jm_isEmpty_1__hS((l_stringValidationUtil), (l_pathString)) <> 0) THEN
             jdis = jm_delete_2__hII((l_stringBuffer), 0, jm_length_0((l_stringBuffer)))
             IF (jexc <> 0) THEN
-                Globals__m_init_2__pOS = 0
+                Globals__m_init_2__pOS__xClassLoader_String = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_append_1__hS((l_stringBuffer), jr_str("No Path Provided. Using Process Path: "))
             IF (jexc <> 0) THEN
-                Globals__m_init_2__pOS = 0
+                Globals__m_init_2__pOS__xClassLoader_String = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_append_1__hS((l_stringBuffer), (l_pathString))
             IF (jexc <> 0) THEN
-                Globals__m_init_2__pOS = 0
+                Globals__m_init_2__pOS__xClassLoader_String = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_append_1__hS((l_stringBuffer), jgetf_SPACE(CommonSeps__s_getInstance_0))
             IF (jexc <> 0) THEN
-                Globals__m_init_2__pOS = 0
+                Globals__m_init_2__pOS__xClassLoader_String = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_append_1__hS((l_stringBuffer), jgetf_EQUALS(CommonSeps__s_getInstance_0))
             IF (jexc <> 0) THEN
-                Globals__m_init_2__pOS = 0
+                Globals__m_init_2__pOS__xClassLoader_String = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_append_1__hS((l_stringBuffer), jgetf_SPACE(CommonSeps__s_getInstance_0))
             IF (jexc <> 0) THEN
-                Globals__m_init_2__pOS = 0
+                Globals__m_init_2__pOS__xClassLoader_String = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_append_1__hS((l_stringBuffer), URLGLOBALS__s_getWebappPath_0)
             IF (jexc <> 0) THEN
-                Globals__m_init_2__pOS = 0
+                Globals__m_init_2__pOS__xClassLoader_String = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_putF_3__hSOS(Globals__uget_logUtil((this)), jm_toString_0((l_stringBuffer)), (this), jgetf_INIT((l_commonStrings)))
             IF (jexc <> 0) THEN
-                Globals__m_init_2__pOS = 0
+                Globals__m_init_2__pOS__xClassLoader_String = 0
                 EXIT FUNCTION
             END IF
         END IF
         jdis = jm_delete_2__hII((l_stringBuffer), 0, jm_length_0((l_stringBuffer)))
         IF (jexc <> 0) THEN
-            Globals__m_init_2__pOS = 0
+            Globals__m_init_2__pOS__xClassLoader_String = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jr_str("Webapp Path Set To: "))
         IF (jexc <> 0) THEN
-            Globals__m_init_2__pOS = 0
+            Globals__m_init_2__pOS__xClassLoader_String = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), URLGLOBALS__s_getWebappPath_0)
         IF (jexc <> 0) THEN
-            Globals__m_init_2__pOS = 0
+            Globals__m_init_2__pOS__xClassLoader_String = 0
             EXIT FUNCTION
         END IF
         jdis = jm_putF_3__hSOS(Globals__uget_logUtil((this)), jm_toString_0((l_stringBuffer)), (this), jgetf_INIT((l_commonStrings)))
         IF (jexc <> 0) THEN
-            Globals__m_init_2__pOS = 0
+            Globals__m_init_2__pOS__xClassLoader_String = 0
             EXIT FUNCTION
         END IF
-    Globals__m_init_2__pOS = 0
+    Globals__m_init_2__pOS__xClassLoader_String = 0
     EXIT FUNCTION
 END FUNCTION
 

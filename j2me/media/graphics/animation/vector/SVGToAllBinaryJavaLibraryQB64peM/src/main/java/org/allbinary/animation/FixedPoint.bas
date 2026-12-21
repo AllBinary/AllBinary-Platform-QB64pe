@@ -63,20 +63,20 @@ FUNCTION FixedPoint__s_getInstance_0&&
     FixedPoint__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION FixedPoint__m_toFixed_1__pD&& (this AS _INTEGER64, p_val AS _INTEGER64)
+FUNCTION FixedPoint__m_toFixed_1__pD__xdouble&& (this AS _INTEGER64, p_val AS _INTEGER64)
     DIM l_val AS _INTEGER64
     l_val = p_val
-        FixedPoint__m_toFixed_1__pD = jr_d2i((jd((jf((l_val)) * jf(jd(65536.0#))))))
+        FixedPoint__m_toFixed_1__pD__xdouble = jr_d2i((jd((jf((l_val)) * jf(jd(65536.0#))))))
         EXIT FUNCTION
-    FixedPoint__m_toFixed_1__pD = 0
+    FixedPoint__m_toFixed_1__pD__xdouble = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION FixedPoint__m_toFixed_1__pD&& (this AS _INTEGER64, p_val AS _INTEGER64)
+FUNCTION FixedPoint__m_toFixed_1__pD__xfloat&& (this AS _INTEGER64, p_val AS _INTEGER64)
     DIM l_val AS _INTEGER64
     l_val = p_val
-        FixedPoint__m_toFixed_1__pD = jr_d2i((jd2f(jd((jf((l_val)) * jf(jd(65536.0#)))))))
+        FixedPoint__m_toFixed_1__pD__xfloat = jr_d2i((jd2f(jd((jf((l_val)) * jf(jd(65536.0#)))))))
         EXIT FUNCTION
-    FixedPoint__m_toFixed_1__pD = 0
+    FixedPoint__m_toFixed_1__pD__xfloat = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION FixedPoint__m_mul_2__pII&& (this AS _INTEGER64, p_a AS _INTEGER64, p_b AS _INTEGER64)

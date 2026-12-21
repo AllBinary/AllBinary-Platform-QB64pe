@@ -51,12 +51,12 @@ FUNCTION HighScoresCanvasChangeLevelInputProcessorFactory__new_0&&
     HighScoresCanvasChangeLevelInputProcessorFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HighScoresCanvasChangeLevelInputProcessorFactory__m_getInstance_1__pO&& (this AS _INTEGER64, p_highScoresCanvas AS _INTEGER64)
+FUNCTION HighScoresCanvasChangeLevelInputProcessorFactory__m_getInstance_1__pO__xHighScoresCanvas&& (this AS _INTEGER64, p_highScoresCanvas AS _INTEGER64)
     DIM l_highScoresCanvas AS _INTEGER64
     l_highScoresCanvas = p_highScoresCanvas
-        HighScoresCanvasChangeLevelInputProcessorFactory__m_getInstance_1__pO = HighScoresCanvasLevelChangeInputProcessor__new_1((l_highScoresCanvas))
+        HighScoresCanvasChangeLevelInputProcessorFactory__m_getInstance_1__pO__xHighScoresCanvas = HighScoresCanvasLevelChangeInputProcessor__new_1((l_highScoresCanvas))
         EXIT FUNCTION
-    HighScoresCanvasChangeLevelInputProcessorFactory__m_getInstance_1__pO = 0
+    HighScoresCanvasChangeLevelInputProcessorFactory__m_getInstance_1__pO__xHighScoresCanvas = 0
     EXIT FUNCTION
 END FUNCTION
 

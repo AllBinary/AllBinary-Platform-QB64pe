@@ -53,7 +53,7 @@ FUNCTION ContextConfigurationView__init_1&& (this AS _INTEGER64, p_node AS _INTE
             ContextConfigurationView__init_1 = 0
             EXIT FUNCTION
         END IF
-        l_emailConfigurationNode = DomSearchHelper__s_getNode_2__hSO(EmailServerConfigurationData__sget_NAME, (l_childNodeList))
+        l_emailConfigurationNode = DomSearchHelper__s_getNode_2__hSO__xString_NodeList(EmailServerConfigurationData__sget_NAME, (l_childNodeList))
         IF (jexc <> 0) THEN
             ContextConfigurationView__init_1 = 0
             EXIT FUNCTION
@@ -63,7 +63,7 @@ FUNCTION ContextConfigurationView__init_1&& (this AS _INTEGER64, p_node AS _INTE
             ContextConfigurationView__init_1 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setEmailServerConfigurationInterface_1__hO(ContextConfigurationView__uget_contextConfigurationInterface((this)), jm_getEmailConfigurationInterface_0((l_emailServerConfigurationView)))
+        jdis = jm_setEmailServerConfigurationInterface_1__hO__xEmailServerConfigurationInterface(ContextConfigurationView__uget_contextConfigurationInterface((this)), jm_getEmailConfigurationInterface_0((l_emailServerConfigurationView)))
         IF (jexc <> 0) THEN
             ContextConfigurationView__init_1 = 0
             EXIT FUNCTION
@@ -114,29 +114,29 @@ FUNCTION ContextConfigurationView__m_getContextConfigurationInterface_0&& (this 
     ContextConfigurationView__m_getContextConfigurationInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ContextConfigurationView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION ContextConfigurationView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_node AS _INTEGER64
     DIM l_emailServerConfigurationView AS _INTEGER64
     l_document = p_document
         l_node = jm_createElement_1__hS((l_document), jgetf_NAME(ContextConfigurationData__s_getInstance_0))
         IF (jexc <> 0) THEN
-            ContextConfigurationView__m_toXmlNode_1__pO = 0
+            ContextConfigurationView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_emailServerConfigurationView = EmailServerConfigurationView__new_1(jm_getEmailServerConfigurationInterface_0(jm_getContextConfigurationInterface_0((this))))
         IF (jexc <> 0) THEN
-            ContextConfigurationView__m_toXmlNode_1__pO = 0
+            ContextConfigurationView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO((l_emailServerConfigurationView), (l_document)))
+        jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO__xDocument((l_emailServerConfigurationView), (l_document)))
         IF (jexc <> 0) THEN
-            ContextConfigurationView__m_toXmlNode_1__pO = 0
+            ContextConfigurationView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        ContextConfigurationView__m_toXmlNode_1__pO = l_node
+        ContextConfigurationView__m_toXmlNode_1__pO__xDocument = l_node
         EXIT FUNCTION
-    ContextConfigurationView__m_toXmlNode_1__pO = 0
+    ContextConfigurationView__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 

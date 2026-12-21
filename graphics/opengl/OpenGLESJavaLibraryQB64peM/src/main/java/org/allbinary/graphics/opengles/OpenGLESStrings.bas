@@ -51,33 +51,18 @@ FUNCTION OpenGLESStrings__new_0&&
     OpenGLESStrings__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLESStrings__m_set_1__pO&& (this AS _INTEGER64, p_gl AS _INTEGER64)
+FUNCTION OpenGLESStrings__m_set_1__pO__xGL10&& (this AS _INTEGER64, p_gl AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     l_gl = p_gl
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            OpenGLESStrings__m_set_1__pO = 0
+            OpenGLESStrings__m_set_1__pO__xGL10 = 0
             EXIT FUNCTION
         END IF
-    OpenGLESStrings__m_set_1__pO = 0
+    OpenGLESStrings__m_set_1__pO__xGL10 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLESStrings__m_initFont_3__pOII&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64)
-    DIM l_gl AS _INTEGER64
-    DIM l_width AS _INTEGER64
-    DIM l_height AS _INTEGER64
-    l_gl = p_gl
-    l_width = p_width
-    l_height = p_height
-        jdis = jthrow(RuntimeException__new_0)
-        IF (jexc <> 0) THEN
-            OpenGLESStrings__m_initFont_3__pOII = 0
-            EXIT FUNCTION
-        END IF
-    OpenGLESStrings__m_initFont_3__pOII = 0
-    EXIT FUNCTION
-END FUNCTION
-FUNCTION OpenGLESStrings__m_update_3__pOII&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64)
+FUNCTION OpenGLESStrings__m_initFont_3__pOII__xGL10_int_int&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     DIM l_width AS _INTEGER64
     DIM l_height AS _INTEGER64
@@ -86,13 +71,28 @@ FUNCTION OpenGLESStrings__m_update_3__pOII&& (this AS _INTEGER64, p_gl AS _INTEG
     l_height = p_height
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            OpenGLESStrings__m_update_3__pOII = 0
+            OpenGLESStrings__m_initFont_3__pOII__xGL10_int_int = 0
             EXIT FUNCTION
         END IF
-    OpenGLESStrings__m_update_3__pOII = 0
+    OpenGLESStrings__m_initFont_3__pOII__xGL10_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLESStrings__m_drawChar_6__pOOCIII&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_graphics AS _INTEGER64, p_character AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64, p_anchor AS _INTEGER64)
+FUNCTION OpenGLESStrings__m_update_3__pOII__xGL10_int_int&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64)
+    DIM l_gl AS _INTEGER64
+    DIM l_width AS _INTEGER64
+    DIM l_height AS _INTEGER64
+    l_gl = p_gl
+    l_width = p_width
+    l_height = p_height
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            OpenGLESStrings__m_update_3__pOII__xGL10_int_int = 0
+            EXIT FUNCTION
+        END IF
+    OpenGLESStrings__m_update_3__pOII__xGL10_int_int = 0
+    EXIT FUNCTION
+END FUNCTION
+FUNCTION OpenGLESStrings__m_drawChar_6__pOOCIII__xGL10_Graphics_char_int_int_int&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_graphics AS _INTEGER64, p_character AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64, p_anchor AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     DIM l_graphics AS _INTEGER64
     DIM l_character AS _INTEGER64
@@ -107,13 +107,13 @@ FUNCTION OpenGLESStrings__m_drawChar_6__pOOCIII&& (this AS _INTEGER64, p_gl AS _
     l_anchor = p_anchor
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            OpenGLESStrings__m_drawChar_6__pOOCIII = 0
+            OpenGLESStrings__m_drawChar_6__pOOCIII__xGL10_Graphics_char_int_int_int = 0
             EXIT FUNCTION
         END IF
-    OpenGLESStrings__m_drawChar_6__pOOCIII = 0
+    OpenGLESStrings__m_drawChar_6__pOOCIII__xGL10_Graphics_char_int_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLESStrings__m_drawChars_8__pOOAIIIII&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_graphics AS _INTEGER64, p_data AS _INTEGER64, p_offset AS _INTEGER64, p_length AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64, p_anchor AS _INTEGER64)
+FUNCTION OpenGLESStrings__m_drawChars_8__pOOAIIIII__xGL10_Graphics_charA_int_int_int_int_int&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_graphics AS _INTEGER64, p_data AS _INTEGER64, p_offset AS _INTEGER64, p_length AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64, p_anchor AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     DIM l_graphics AS _INTEGER64
     DIM l_data AS _INTEGER64
@@ -132,13 +132,13 @@ FUNCTION OpenGLESStrings__m_drawChars_8__pOOAIIIII&& (this AS _INTEGER64, p_gl A
     l_anchor = p_anchor
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            OpenGLESStrings__m_drawChars_8__pOOAIIIII = 0
+            OpenGLESStrings__m_drawChars_8__pOOAIIIII__xGL10_Graphics_charA_int_int_int_int_int = 0
             EXIT FUNCTION
         END IF
-    OpenGLESStrings__m_drawChars_8__pOOAIIIII = 0
+    OpenGLESStrings__m_drawChars_8__pOOAIIIII__xGL10_Graphics_charA_int_int_int_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLESStrings__m_drawString_6__pOOSIII&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_graphics AS _INTEGER64, p_string AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64, p_anchor AS _INTEGER64)
+FUNCTION OpenGLESStrings__m_drawString_6__pOOSIII__xGL10_Graphics_String_int_int_int&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_graphics AS _INTEGER64, p_string AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64, p_anchor AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     DIM l_graphics AS _INTEGER64
     DIM l_string AS _INTEGER64
@@ -153,13 +153,13 @@ FUNCTION OpenGLESStrings__m_drawString_6__pOOSIII&& (this AS _INTEGER64, p_gl AS
     l_anchor = p_anchor
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            OpenGLESStrings__m_drawString_6__pOOSIII = 0
+            OpenGLESStrings__m_drawString_6__pOOSIII__xGL10_Graphics_String_int_int_int = 0
             EXIT FUNCTION
         END IF
-    OpenGLESStrings__m_drawString_6__pOOSIII = 0
+    OpenGLESStrings__m_drawString_6__pOOSIII__xGL10_Graphics_String_int_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLESStrings__m_drawSubstring_8__pOOSIIIII&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_graphics AS _INTEGER64, p_string AS _INTEGER64, p_offset AS _INTEGER64, p_len AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64, p_anchor AS _INTEGER64)
+FUNCTION OpenGLESStrings__m_drawSubstring_8__pOOSIIIII__xGL10_Graphics_String_int_int_int_int_int&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_graphics AS _INTEGER64, p_string AS _INTEGER64, p_offset AS _INTEGER64, p_len AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64, p_anchor AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     DIM l_graphics AS _INTEGER64
     DIM l_string AS _INTEGER64
@@ -178,10 +178,10 @@ FUNCTION OpenGLESStrings__m_drawSubstring_8__pOOSIIIII&& (this AS _INTEGER64, p_
     l_anchor = p_anchor
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            OpenGLESStrings__m_drawSubstring_8__pOOSIIIII = 0
+            OpenGLESStrings__m_drawSubstring_8__pOOSIIIII__xGL10_Graphics_String_int_int_int_int_int = 0
             EXIT FUNCTION
         END IF
-    OpenGLESStrings__m_drawSubstring_8__pOOSIIIII = 0
+    OpenGLESStrings__m_drawSubstring_8__pOOSIIIII__xGL10_Graphics_String_int_int_int_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OpenGLESStrings__m_charWidth_1__pC&& (this AS _INTEGER64, p_ch AS _INTEGER64)
@@ -195,7 +195,7 @@ FUNCTION OpenGLESStrings__m_charWidth_1__pC&& (this AS _INTEGER64, p_ch AS _INTE
     OpenGLESStrings__m_charWidth_1__pC = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLESStrings__m_charsWidth_3__pAII&& (this AS _INTEGER64, p_ch AS _INTEGER64, p_offset AS _INTEGER64, p_length AS _INTEGER64)
+FUNCTION OpenGLESStrings__m_charsWidth_3__pAII__xcharA_int_int&& (this AS _INTEGER64, p_ch AS _INTEGER64, p_offset AS _INTEGER64, p_length AS _INTEGER64)
     DIM l_ch AS _INTEGER64
     DIM l_offset AS _INTEGER64
     DIM l_length AS _INTEGER64
@@ -204,10 +204,10 @@ FUNCTION OpenGLESStrings__m_charsWidth_3__pAII&& (this AS _INTEGER64, p_ch AS _I
     l_length = p_length
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            OpenGLESStrings__m_charsWidth_3__pAII = 0
+            OpenGLESStrings__m_charsWidth_3__pAII__xcharA_int_int = 0
             EXIT FUNCTION
         END IF
-    OpenGLESStrings__m_charsWidth_3__pAII = 0
+    OpenGLESStrings__m_charsWidth_3__pAII__xcharA_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OpenGLESStrings__m_stringWidth_1__pS&& (this AS _INTEGER64, p_string AS _INTEGER64)

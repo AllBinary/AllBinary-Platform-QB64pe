@@ -37,16 +37,16 @@ FUNCTION CompleteMotionGestureInputEventListener__new_0&&
     CompleteMotionGestureInputEventListener__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CompleteMotionGestureInputEventListener__m_onEvent_1__pO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
+FUNCTION CompleteMotionGestureInputEventListener__m_onEvent_1__pO__xAllBinaryEventObject&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     l_eventObject = p_eventObject
-    CompleteMotionGestureInputEventListener__m_onEvent_1__pO = 0
+    CompleteMotionGestureInputEventListener__m_onEvent_1__pO__xAllBinaryEventObject = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CompleteMotionGestureInputEventListener__m_onCompleteMotionGestureInputEvent_1__pO&& (this AS _INTEGER64, p_completeMotionGestureInputEvent AS _INTEGER64)
+FUNCTION CompleteMotionGestureInputEventListener__m_onCompleteMotionGestureInputEvent_1__pO__xCompleteMotionGestureInputEvent&& (this AS _INTEGER64, p_completeMotionGestureInputEvent AS _INTEGER64)
     DIM l_completeMotionGestureInputEvent AS _INTEGER64
     l_completeMotionGestureInputEvent = p_completeMotionGestureInputEvent
-    CompleteMotionGestureInputEventListener__m_onCompleteMotionGestureInputEvent_1__pO = 0
+    CompleteMotionGestureInputEventListener__m_onCompleteMotionGestureInputEvent_1__pO__xCompleteMotionGestureInputEvent = 0
     EXIT FUNCTION
 END FUNCTION
 

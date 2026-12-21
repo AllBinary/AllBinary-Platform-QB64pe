@@ -73,18 +73,18 @@ FUNCTION ViewSwapper__new_2&& (p_activity AS _INTEGER64, p_rootViewId AS _INTEGE
     ViewSwapper__new_2 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ViewSwapper__m_setMainViews_1__pA&& (this AS _INTEGER64, p_viewArray AS _INTEGER64)
+FUNCTION ViewSwapper__m_setMainViews_1__pA__xViewA&& (this AS _INTEGER64, p_viewArray AS _INTEGER64)
     DIM l_viewArray AS _INTEGER64
     l_viewArray = p_viewArray
         jdis = ViewSwapper__uset_mainViewArray((this), (l_viewArray))
-    ViewSwapper__m_setMainViews_1__pA = 0
+    ViewSwapper__m_setMainViews_1__pA__xViewA = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ViewSwapper__m_setTopViewArray_1__pA&& (this AS _INTEGER64, p_topViewArray AS _INTEGER64)
+FUNCTION ViewSwapper__m_setTopViewArray_1__pA__xViewA&& (this AS _INTEGER64, p_topViewArray AS _INTEGER64)
     DIM l_topViewArray AS _INTEGER64
     l_topViewArray = p_topViewArray
         jdis = ViewSwapper__uset_topViewArray((this), (l_topViewArray))
-    ViewSwapper__m_setTopViewArray_1__pA = 0
+    ViewSwapper__m_setTopViewArray_1__pA__xViewA = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ViewSwapper__m_setMainView_1__pI&& (this AS _INTEGER64, p_id AS _INTEGER64)

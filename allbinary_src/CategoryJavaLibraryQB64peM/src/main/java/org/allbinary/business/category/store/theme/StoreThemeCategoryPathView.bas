@@ -54,7 +54,7 @@ FUNCTION StoreThemeCategoryPathView__new_1&& (p_categoryInterface AS _INTEGER64)
     StoreThemeCategoryPathView__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StoreThemeCategoryPathView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION StoreThemeCategoryPathView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_node AS _INTEGER64
     DIM l_storeThemeCategoryInterface AS _INTEGER64
@@ -65,19 +65,19 @@ FUNCTION StoreThemeCategoryPathView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_
     DIM l_themeValidation AS _INTEGER64
     DIM l_domNodeInterface AS _INTEGER64
     l_document = p_document
-        l_node = CategoryView__m_toXmlNode_1__hO((this), (l_document))
+        l_node = CategoryView__m_toXmlNode_1__hO__xDocument((this), (l_document))
         IF (jexc <> 0) THEN
-            StoreThemeCategoryPathView__m_toXmlNode_1__pO = 0
+            StoreThemeCategoryPathView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_storeThemeCategoryInterface = jm_getCategoryInterface_0((this))
         IF (jexc <> 0) THEN
-            StoreThemeCategoryPathView__m_toXmlNode_1__pO = 0
+            StoreThemeCategoryPathView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_themeArray = jm_toArray_0(jm_getThemes_0((l_storeThemeCategoryInterface)))
         IF (jexc <> 0) THEN
-            StoreThemeCategoryPathView__m_toXmlNode_1__pO = 0
+            StoreThemeCategoryPathView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_themeArray))
@@ -100,18 +100,18 @@ FUNCTION StoreThemeCategoryPathView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO((l_domNodeInterface), (l_document)))
+            jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO__xDocument((l_domNodeInterface), (l_document)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            StoreThemeCategoryPathView__m_toXmlNode_1__pO = 0
+            StoreThemeCategoryPathView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        StoreThemeCategoryPathView__m_toXmlNode_1__pO = l_node
+        StoreThemeCategoryPathView__m_toXmlNode_1__pO__xDocument = l_node
         EXIT FUNCTION
-    StoreThemeCategoryPathView__m_toXmlNode_1__pO = 0
+    StoreThemeCategoryPathView__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 

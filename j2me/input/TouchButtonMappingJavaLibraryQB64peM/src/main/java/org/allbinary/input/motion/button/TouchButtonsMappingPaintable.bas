@@ -186,7 +186,7 @@ FUNCTION TouchButtonsMappingPaintable__m_createPaintableTable_0&& (this AS _INTE
     TouchButtonsMappingPaintable__m_createPaintableTable_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TouchButtonsMappingPaintable__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION TouchButtonsMappingPaintable__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_totalColumns AS _INTEGER64
     DIM l_totalRows AS _INTEGER64
@@ -197,12 +197,12 @@ FUNCTION TouchButtonsMappingPaintable__m_paint_1__pO&& (this AS _INTEGER64, p_gr
     l_graphics = p_graphics
         l_totalColumns = jm_getTotalColumns_0(TouchButtonsMappingPaintable__uget_touchButtonLocationHelper((this)))
         IF (jexc <> 0) THEN
-            TouchButtonsMappingPaintable__m_paint_1__pO = 0
+            TouchButtonsMappingPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_totalRows = jm_getTotalRows_0(TouchButtonsMappingPaintable__uget_touchButtonLocationHelper((this)))
         IF (jexc <> 0) THEN
-            TouchButtonsMappingPaintable__m_paint_1__pO = 0
+            TouchButtonsMappingPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         
@@ -227,7 +227,7 @@ FUNCTION TouchButtonsMappingPaintable__m_paint_1__pO&& (this AS _INTEGER64, p_gr
                     IF (NOT (l_rowIndex >= 0)) THEN
                         EXIT DO
                     END IF
-                jdis = jm_paint_1__hO(jr_aget(jr_aget(TouchButtonsMappingPaintable__uget_paintableTable((this)), (l_index)), (l_rowIndex)), (l_graphics))
+                jdis = jm_paint_1__hO__xGraphics(jr_aget(jr_aget(TouchButtonsMappingPaintable__uget_paintableTable((this)), (l_index)), (l_rowIndex)), (l_graphics))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -237,10 +237,10 @@ FUNCTION TouchButtonsMappingPaintable__m_paint_1__pO&& (this AS _INTEGER64, p_gr
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            TouchButtonsMappingPaintable__m_paint_1__pO = 0
+            TouchButtonsMappingPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    TouchButtonsMappingPaintable__m_paint_1__pO = 0
+    TouchButtonsMappingPaintable__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 

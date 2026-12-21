@@ -105,14 +105,14 @@ FUNCTION StoreThemeCategoryFactory__m_getRootInstance_0&& (this AS _INTEGER64)
     StoreThemeCategoryFactory__m_getRootInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StoreThemeCategoryFactory__m_getRootInstance_1__pO&& (this AS _INTEGER64, p_categoryAbPath AS _INTEGER64)
+FUNCTION StoreThemeCategoryFactory__m_getRootInstance_1__pO__xAbPath&& (this AS _INTEGER64, p_categoryAbPath AS _INTEGER64)
     DIM l_categoryAbPath AS _INTEGER64
     DIM l_level AS _INTEGER64
     DIM l_categoryPropertiesFactoryInterface AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_categoryAbPath = p_categoryAbPath
         DO
-            l_level = CategoryUtil__s_getPathLevel_1__hO((l_categoryAbPath))
+            l_level = CategoryUtil__s_getPathLevel_1__hO__xAbPath((l_categoryAbPath))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -120,7 +120,7 @@ FUNCTION StoreThemeCategoryFactory__m_getRootInstance_1__pO&& (this AS _INTEGER6
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            StoreThemeCategoryFactory__m_getRootInstance_1__pO = StoreThemeCategory__new_3(StoreThemeCategoryFactory__uget_transformInfoInterface((this)), (l_categoryPropertiesFactoryInterface), (l_level))
+            StoreThemeCategoryFactory__m_getRootInstance_1__pO__xAbPath = StoreThemeCategory__new_3(StoreThemeCategoryFactory__uget_transformInfoInterface((this)), (l_categoryPropertiesFactoryInterface), (l_level))
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -130,21 +130,21 @@ FUNCTION StoreThemeCategoryFactory__m_getRootInstance_1__pO&& (this AS _INTEGER6
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(StoreThemeCategoryFactory__uget_logUtil((this)), jgetf_EXCEPTION(StoreThemeCategoryFactory__uget_commonStrings((this))), (this), jr_str("getRootInstance(String)"), (l_e))
                 IF (jexc <> 0) THEN
-                    StoreThemeCategoryFactory__m_getRootInstance_1__pO = 0
+                    StoreThemeCategoryFactory__m_getRootInstance_1__pO__xAbPath = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            StoreThemeCategoryFactory__m_getRootInstance_1__pO = 0
+            StoreThemeCategoryFactory__m_getRootInstance_1__pO__xAbPath = 0
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            StoreThemeCategoryFactory__m_getRootInstance_1__pO = 0
+            StoreThemeCategoryFactory__m_getRootInstance_1__pO__xAbPath = 0
             EXIT FUNCTION
         END IF
-    StoreThemeCategoryFactory__m_getRootInstance_1__pO = 0
+    StoreThemeCategoryFactory__m_getRootInstance_1__pO__xAbPath = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StoreThemeCategoryFactory__m_getRootInstanceFromNode_1__pO&& (this AS _INTEGER64, p_node AS _INTEGER64)
+FUNCTION StoreThemeCategoryFactory__m_getRootInstanceFromNode_1__pO__xNode&& (this AS _INTEGER64, p_node AS _INTEGER64)
     DIM l_node AS _INTEGER64
     DIM l_categoryPropertiesFactoryInterface AS _INTEGER64
     DIM l_categoryPath AS _INTEGER64
@@ -156,15 +156,15 @@ FUNCTION StoreThemeCategoryFactory__m_getRootInstanceFromNode_1__pO&& (this AS _
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_categoryPath = AbPath__new_2(CategoryUtil__s_getNameFromNode_1__hO((l_node)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
+            l_categoryPath = AbPath__new_2(CategoryUtil__s_getNameFromNode_1__hO__xNode((l_node)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_level = CategoryUtil__s_getPathLevel_1__hO((l_categoryPath))
+            l_level = CategoryUtil__s_getPathLevel_1__hO__xAbPath((l_categoryPath))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            StoreThemeCategoryFactory__m_getRootInstanceFromNode_1__pO = StoreThemeCategory__new_4(StoreThemeCategoryFactory__uget_transformInfoInterface((this)), (l_node), (l_categoryPropertiesFactoryInterface), (l_level))
+            StoreThemeCategoryFactory__m_getRootInstanceFromNode_1__pO__xNode = StoreThemeCategory__new_4(StoreThemeCategoryFactory__uget_transformInfoInterface((this)), (l_node), (l_categoryPropertiesFactoryInterface), (l_level))
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -174,18 +174,18 @@ FUNCTION StoreThemeCategoryFactory__m_getRootInstanceFromNode_1__pO&& (this AS _
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(StoreThemeCategoryFactory__uget_logUtil((this)), jgetf_EXCEPTION(StoreThemeCategoryFactory__uget_commonStrings((this))), (this), jr_str("getRootInstance(node)"), (l_e))
                 IF (jexc <> 0) THEN
-                    StoreThemeCategoryFactory__m_getRootInstanceFromNode_1__pO = 0
+                    StoreThemeCategoryFactory__m_getRootInstanceFromNode_1__pO__xNode = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            StoreThemeCategoryFactory__m_getRootInstanceFromNode_1__pO = 0
+            StoreThemeCategoryFactory__m_getRootInstanceFromNode_1__pO__xNode = 0
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            StoreThemeCategoryFactory__m_getRootInstanceFromNode_1__pO = 0
+            StoreThemeCategoryFactory__m_getRootInstanceFromNode_1__pO__xNode = 0
             EXIT FUNCTION
         END IF
-    StoreThemeCategoryFactory__m_getRootInstanceFromNode_1__pO = 0
+    StoreThemeCategoryFactory__m_getRootInstanceFromNode_1__pO__xNode = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION StoreThemeCategoryFactory__m_getInstance_2__pSI&& (this AS _INTEGER64, p_categoryPath AS _INTEGER64, p_level AS _INTEGER64)
@@ -224,7 +224,7 @@ FUNCTION StoreThemeCategoryFactory__m_getInstance_2__pSI&& (this AS _INTEGER64, 
     StoreThemeCategoryFactory__m_getInstance_2__pSI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StoreThemeCategoryFactory__m_getInstance_3__pOOS&& (this AS _INTEGER64, p_rootCategoryInterface AS _INTEGER64, p_parentCategoryInterface AS _INTEGER64, p_categoryPath AS _INTEGER64)
+FUNCTION StoreThemeCategoryFactory__m_getInstance_3__pOOS__xCategoryInterface_CategoryInterface_String&& (this AS _INTEGER64, p_rootCategoryInterface AS _INTEGER64, p_parentCategoryInterface AS _INTEGER64, p_categoryPath AS _INTEGER64)
     DIM l_rootCategoryInterface AS _INTEGER64
     DIM l_parentCategoryInterface AS _INTEGER64
     DIM l_categoryPath AS _INTEGER64
@@ -238,7 +238,7 @@ FUNCTION StoreThemeCategoryFactory__m_getInstance_3__pOOS&& (this AS _INTEGER64,
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            StoreThemeCategoryFactory__m_getInstance_3__pOOS = StoreThemeCategory__new_4(StoreThemeCategoryFactory__uget_transformInfoInterface((this)), (l_rootCategoryInterface), (l_parentCategoryInterface), (l_categoryPropertiesFactoryInterface))
+            StoreThemeCategoryFactory__m_getInstance_3__pOOS__xCategoryInterface_CategoryInterface_String = StoreThemeCategory__new_4(StoreThemeCategoryFactory__uget_transformInfoInterface((this)), (l_rootCategoryInterface), (l_parentCategoryInterface), (l_categoryPropertiesFactoryInterface))
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -248,21 +248,21 @@ FUNCTION StoreThemeCategoryFactory__m_getInstance_3__pOOS&& (this AS _INTEGER64,
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(StoreThemeCategoryFactory__uget_logUtil((this)), jgetf_EXCEPTION(StoreThemeCategoryFactory__uget_commonStrings((this))), (this), jr_str("getInstance(CategoryInterface, CategoryInterface , String, int)"), (l_e))
                 IF (jexc <> 0) THEN
-                    StoreThemeCategoryFactory__m_getInstance_3__pOOS = 0
+                    StoreThemeCategoryFactory__m_getInstance_3__pOOS__xCategoryInterface_CategoryInterface_String = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            StoreThemeCategoryFactory__m_getInstance_3__pOOS = 0
+            StoreThemeCategoryFactory__m_getInstance_3__pOOS__xCategoryInterface_CategoryInterface_String = 0
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            StoreThemeCategoryFactory__m_getInstance_3__pOOS = 0
+            StoreThemeCategoryFactory__m_getInstance_3__pOOS__xCategoryInterface_CategoryInterface_String = 0
             EXIT FUNCTION
         END IF
-    StoreThemeCategoryFactory__m_getInstance_3__pOOS = 0
+    StoreThemeCategoryFactory__m_getInstance_3__pOOS__xCategoryInterface_CategoryInterface_String = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StoreThemeCategoryFactory__m_getInstance_2__pOI&& (this AS _INTEGER64, p_node AS _INTEGER64, p_level AS _INTEGER64)
+FUNCTION StoreThemeCategoryFactory__m_getInstance_2__pOI__xNode_int&& (this AS _INTEGER64, p_node AS _INTEGER64, p_level AS _INTEGER64)
     DIM l_node AS _INTEGER64
     DIM l_level AS _INTEGER64
     DIM l_categoryPropertiesFactoryInterface AS _INTEGER64
@@ -274,7 +274,7 @@ FUNCTION StoreThemeCategoryFactory__m_getInstance_2__pOI&& (this AS _INTEGER64, 
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            StoreThemeCategoryFactory__m_getInstance_2__pOI = StoreThemeCategory__new_3(StoreThemeCategoryFactory__uget_transformInfoInterface((this)), (l_categoryPropertiesFactoryInterface), (l_level))
+            StoreThemeCategoryFactory__m_getInstance_2__pOI__xNode_int = StoreThemeCategory__new_3(StoreThemeCategoryFactory__uget_transformInfoInterface((this)), (l_categoryPropertiesFactoryInterface), (l_level))
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -284,21 +284,21 @@ FUNCTION StoreThemeCategoryFactory__m_getInstance_2__pOI&& (this AS _INTEGER64, 
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(StoreThemeCategoryFactory__uget_logUtil((this)), jgetf_EXCEPTION(StoreThemeCategoryFactory__uget_commonStrings((this))), (this), jr_str("getInstance(Node, int)"), (l_e))
                 IF (jexc <> 0) THEN
-                    StoreThemeCategoryFactory__m_getInstance_2__pOI = 0
+                    StoreThemeCategoryFactory__m_getInstance_2__pOI__xNode_int = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            StoreThemeCategoryFactory__m_getInstance_2__pOI = 0
+            StoreThemeCategoryFactory__m_getInstance_2__pOI__xNode_int = 0
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            StoreThemeCategoryFactory__m_getInstance_2__pOI = 0
+            StoreThemeCategoryFactory__m_getInstance_2__pOI__xNode_int = 0
             EXIT FUNCTION
         END IF
-    StoreThemeCategoryFactory__m_getInstance_2__pOI = 0
+    StoreThemeCategoryFactory__m_getInstance_2__pOI__xNode_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StoreThemeCategoryFactory__m_getInstance_3__pOOO&& (this AS _INTEGER64, p_rootCategoryInterface AS _INTEGER64, p_parentCategoryInterface AS _INTEGER64, p_node AS _INTEGER64)
+FUNCTION StoreThemeCategoryFactory__m_getInstance_3__pOOO__xCategoryInterface_CategoryInterface_Node&& (this AS _INTEGER64, p_rootCategoryInterface AS _INTEGER64, p_parentCategoryInterface AS _INTEGER64, p_node AS _INTEGER64)
     DIM l_rootCategoryInterface AS _INTEGER64
     DIM l_parentCategoryInterface AS _INTEGER64
     DIM l_node AS _INTEGER64
@@ -312,7 +312,7 @@ FUNCTION StoreThemeCategoryFactory__m_getInstance_3__pOOO&& (this AS _INTEGER64,
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            StoreThemeCategoryFactory__m_getInstance_3__pOOO = StoreThemeCategory__new_4(StoreThemeCategoryFactory__uget_transformInfoInterface((this)), (l_rootCategoryInterface), (l_parentCategoryInterface), (l_categoryPropertiesFactoryInterface))
+            StoreThemeCategoryFactory__m_getInstance_3__pOOO__xCategoryInterface_CategoryInterface_Node = StoreThemeCategory__new_4(StoreThemeCategoryFactory__uget_transformInfoInterface((this)), (l_rootCategoryInterface), (l_parentCategoryInterface), (l_categoryPropertiesFactoryInterface))
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -322,21 +322,21 @@ FUNCTION StoreThemeCategoryFactory__m_getInstance_3__pOOO&& (this AS _INTEGER64,
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(StoreThemeCategoryFactory__uget_logUtil((this)), jgetf_EXCEPTION(StoreThemeCategoryFactory__uget_commonStrings((this))), (this), jr_str("getInstance(CategoryInterface, CategoryInterface, Node, int)"), (l_e))
                 IF (jexc <> 0) THEN
-                    StoreThemeCategoryFactory__m_getInstance_3__pOOO = 0
+                    StoreThemeCategoryFactory__m_getInstance_3__pOOO__xCategoryInterface_CategoryInterface_Node = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            StoreThemeCategoryFactory__m_getInstance_3__pOOO = 0
+            StoreThemeCategoryFactory__m_getInstance_3__pOOO__xCategoryInterface_CategoryInterface_Node = 0
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            StoreThemeCategoryFactory__m_getInstance_3__pOOO = 0
+            StoreThemeCategoryFactory__m_getInstance_3__pOOO__xCategoryInterface_CategoryInterface_Node = 0
             EXIT FUNCTION
         END IF
-    StoreThemeCategoryFactory__m_getInstance_3__pOOO = 0
+    StoreThemeCategoryFactory__m_getInstance_3__pOOO__xCategoryInterface_CategoryInterface_Node = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StoreThemeCategoryFactory__m_getInstance_2__pOI&& (this AS _INTEGER64, p_categoryPropertiesHashMap AS _INTEGER64, p_level AS _INTEGER64)
+FUNCTION StoreThemeCategoryFactory__m_getInstance_2__pOI__xHashMap_int&& (this AS _INTEGER64, p_categoryPropertiesHashMap AS _INTEGER64, p_level AS _INTEGER64)
     DIM l_categoryPropertiesHashMap AS _INTEGER64
     DIM l_level AS _INTEGER64
     DIM l_categoryPropertiesFactoryInterface AS _INTEGER64
@@ -348,7 +348,7 @@ FUNCTION StoreThemeCategoryFactory__m_getInstance_2__pOI&& (this AS _INTEGER64, 
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            StoreThemeCategoryFactory__m_getInstance_2__pOI = StoreThemeCategory__new_3(StoreThemeCategoryFactory__uget_transformInfoInterface((this)), (l_categoryPropertiesFactoryInterface), (l_level))
+            StoreThemeCategoryFactory__m_getInstance_2__pOI__xHashMap_int = StoreThemeCategory__new_3(StoreThemeCategoryFactory__uget_transformInfoInterface((this)), (l_categoryPropertiesFactoryInterface), (l_level))
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -358,21 +358,21 @@ FUNCTION StoreThemeCategoryFactory__m_getInstance_2__pOI&& (this AS _INTEGER64, 
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(StoreThemeCategoryFactory__uget_logUtil((this)), jgetf_EXCEPTION(StoreThemeCategoryFactory__uget_commonStrings((this))), (this), jr_str("getInstance(HashMap)"), (l_e))
                 IF (jexc <> 0) THEN
-                    StoreThemeCategoryFactory__m_getInstance_2__pOI = 0
+                    StoreThemeCategoryFactory__m_getInstance_2__pOI__xHashMap_int = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            StoreThemeCategoryFactory__m_getInstance_2__pOI = 0
+            StoreThemeCategoryFactory__m_getInstance_2__pOI__xHashMap_int = 0
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            StoreThemeCategoryFactory__m_getInstance_2__pOI = 0
+            StoreThemeCategoryFactory__m_getInstance_2__pOI__xHashMap_int = 0
             EXIT FUNCTION
         END IF
-    StoreThemeCategoryFactory__m_getInstance_2__pOI = 0
+    StoreThemeCategoryFactory__m_getInstance_2__pOI__xHashMap_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StoreThemeCategoryFactory__m_getInstance_3__pOOO&& (this AS _INTEGER64, p_rootCategoryInterface AS _INTEGER64, p_parentCategoryInterface AS _INTEGER64, p_categoryPropertiesHashMap AS _INTEGER64)
+FUNCTION StoreThemeCategoryFactory__m_getInstance_3__pOOO__xCategoryInterface_CategoryInterface_HashMap&& (this AS _INTEGER64, p_rootCategoryInterface AS _INTEGER64, p_parentCategoryInterface AS _INTEGER64, p_categoryPropertiesHashMap AS _INTEGER64)
     DIM l_rootCategoryInterface AS _INTEGER64
     DIM l_parentCategoryInterface AS _INTEGER64
     DIM l_categoryPropertiesHashMap AS _INTEGER64
@@ -386,7 +386,7 @@ FUNCTION StoreThemeCategoryFactory__m_getInstance_3__pOOO&& (this AS _INTEGER64,
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            StoreThemeCategoryFactory__m_getInstance_3__pOOO = StoreThemeCategory__new_4(StoreThemeCategoryFactory__uget_transformInfoInterface((this)), (l_rootCategoryInterface), (l_parentCategoryInterface), (l_categoryPropertiesFactoryInterface))
+            StoreThemeCategoryFactory__m_getInstance_3__pOOO__xCategoryInterface_CategoryInterface_HashMap = StoreThemeCategory__new_4(StoreThemeCategoryFactory__uget_transformInfoInterface((this)), (l_rootCategoryInterface), (l_parentCategoryInterface), (l_categoryPropertiesFactoryInterface))
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -396,18 +396,18 @@ FUNCTION StoreThemeCategoryFactory__m_getInstance_3__pOOO&& (this AS _INTEGER64,
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(StoreThemeCategoryFactory__uget_logUtil((this)), jgetf_EXCEPTION(StoreThemeCategoryFactory__uget_commonStrings((this))), (this), jr_str("getInstance(CategoryInterface, CategoryInterface, HashMap)"), (l_e))
                 IF (jexc <> 0) THEN
-                    StoreThemeCategoryFactory__m_getInstance_3__pOOO = 0
+                    StoreThemeCategoryFactory__m_getInstance_3__pOOO__xCategoryInterface_CategoryInterface_HashMap = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            StoreThemeCategoryFactory__m_getInstance_3__pOOO = 0
+            StoreThemeCategoryFactory__m_getInstance_3__pOOO__xCategoryInterface_CategoryInterface_HashMap = 0
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            StoreThemeCategoryFactory__m_getInstance_3__pOOO = 0
+            StoreThemeCategoryFactory__m_getInstance_3__pOOO__xCategoryInterface_CategoryInterface_HashMap = 0
             EXIT FUNCTION
         END IF
-    StoreThemeCategoryFactory__m_getInstance_3__pOOO = 0
+    StoreThemeCategoryFactory__m_getInstance_3__pOOO__xCategoryInterface_CategoryInterface_HashMap = 0
     EXIT FUNCTION
 END FUNCTION
 

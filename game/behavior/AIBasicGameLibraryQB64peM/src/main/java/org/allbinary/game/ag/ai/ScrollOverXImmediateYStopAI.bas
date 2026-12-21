@@ -56,7 +56,7 @@ FUNCTION ScrollOverXImmediateYStopAI__new_2&& (p_ownerLayerInterface AS _INTEGER
     ScrollOverXImmediateYStopAI__new_2 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ScrollOverXImmediateYStopAI__m_processAI_1__pO&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
+FUNCTION ScrollOverXImmediateYStopAI__m_processAI_1__pO__xAllBinaryLayerManager&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
     DIM l_allBinaryLayerManager AS _INTEGER64
     DIM l_ownerLayerInterface AS _INTEGER64
     DIM l_x AS _INTEGER64
@@ -69,73 +69,73 @@ FUNCTION ScrollOverXImmediateYStopAI__m_processAI_1__pO&& (this AS _INTEGER64, p
     l_allBinaryLayerManager = p_allBinaryLayerManager
         l_ownerLayerInterface = jm_getOwnerLayerInterface_0((this))
         IF (jexc <> 0) THEN
-            ScrollOverXImmediateYStopAI__m_processAI_1__pO = 0
+            ScrollOverXImmediateYStopAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
         l_x = jm_getXP_0((l_ownerLayerInterface))
         IF (jexc <> 0) THEN
-            ScrollOverXImmediateYStopAI__m_processAI_1__pO = 0
+            ScrollOverXImmediateYStopAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
         l_y = jm_getYP_0((l_ownerLayerInterface))
         IF (jexc <> 0) THEN
-            ScrollOverXImmediateYStopAI__m_processAI_1__pO = 0
+            ScrollOverXImmediateYStopAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
         l_x2 = jm_getX2_0((l_ownerLayerInterface))
         IF (jexc <> 0) THEN
-            ScrollOverXImmediateYStopAI__m_processAI_1__pO = 0
+            ScrollOverXImmediateYStopAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
         l_y2 = jm_getY2_0((l_ownerLayerInterface))
         IF (jexc <> 0) THEN
-            ScrollOverXImmediateYStopAI__m_processAI_1__pO = 0
+            ScrollOverXImmediateYStopAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
         l_width = jm_getWidth_0((l_ownerLayerInterface))
         IF (jexc <> 0) THEN
-            ScrollOverXImmediateYStopAI__m_processAI_1__pO = 0
+            ScrollOverXImmediateYStopAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
         l_height = jm_getHeight_0((l_ownerLayerInterface))
         IF (jexc <> 0) THEN
-            ScrollOverXImmediateYStopAI__m_processAI_1__pO = 0
+            ScrollOverXImmediateYStopAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
         l_displayInfo = DisplayInfoSingleton__s_getInstance_0
         IF (jexc <> 0) THEN
-            ScrollOverXImmediateYStopAI__m_processAI_1__pO = 0
+            ScrollOverXImmediateYStopAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
         IF (l_x2 > jm_getLastWidth_0((l_displayInfo))) THEN
             jdis = jm_setPosition_3__hIII((l_ownerLayerInterface), 0, (l_y), jm_getZP_0((l_ownerLayerInterface)))
             IF (jexc <> 0) THEN
-                ScrollOverXImmediateYStopAI__m_processAI_1__pO = 0
+                ScrollOverXImmediateYStopAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (l_y2 > jm_getLastHeight_0((l_displayInfo))) THEN
             jdis = jm_setPosition_3__hIII((l_ownerLayerInterface), (l_x), ji((jm_getLastHeight_0((l_displayInfo)) - l_height)), jm_getZP_0((l_ownerLayerInterface)))
             IF (jexc <> 0) THEN
-                ScrollOverXImmediateYStopAI__m_processAI_1__pO = 0
+                ScrollOverXImmediateYStopAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (l_x < 0) THEN
             jdis = jm_setPosition_3__hIII((l_ownerLayerInterface), ji((jm_getLastWidth_0((l_displayInfo)) - l_width)), (l_y), jm_getZP_0((l_ownerLayerInterface)))
             IF (jexc <> 0) THEN
-                ScrollOverXImmediateYStopAI__m_processAI_1__pO = 0
+                ScrollOverXImmediateYStopAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (l_y < 0) THEN
             jdis = jm_setPosition_3__hIII((l_ownerLayerInterface), (l_x), 0, jm_getZP_0((l_ownerLayerInterface)))
             IF (jexc <> 0) THEN
-                ScrollOverXImmediateYStopAI__m_processAI_1__pO = 0
+                ScrollOverXImmediateYStopAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
                 EXIT FUNCTION
             END IF
         END IF
-    ScrollOverXImmediateYStopAI__m_processAI_1__pO = 0
+    ScrollOverXImmediateYStopAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
     EXIT FUNCTION
 END FUNCTION
 

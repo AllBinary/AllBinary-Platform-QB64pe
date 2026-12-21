@@ -83,43 +83,43 @@ FUNCTION OpenGLESImageExclusionUtil__new_0&&
     OpenGLESImageExclusionUtil__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLESImageExclusionUtil__m_isCustomScaling_1__pO&& (this AS _INTEGER64, p_image AS _INTEGER64)
+FUNCTION OpenGLESImageExclusionUtil__m_isCustomScaling_1__pO__xImage&& (this AS _INTEGER64, p_image AS _INTEGER64)
     DIM l_image AS _INTEGER64
     DIM l_imageName AS _INTEGER64
     DIM l_isNormalScaling AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_name AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N70768 AS _INTEGER64
+    DIM jfirst_N70803 AS _INTEGER64
     l_image = p_image
         l_imageName = jm_getName_0((l_image))
         IF (jexc <> 0) THEN
-            OpenGLESImageExclusionUtil__m_isCustomScaling_1__pO = 0
+            OpenGLESImageExclusionUtil__m_isCustomScaling_1__pO__xImage = 0
             EXIT FUNCTION
         END IF
         l_isNormalScaling = (-((jm_size_0(OpenGLESImageExclusionUtil__uget_list((this))) = 0) _ORELSE (jm_startsWith_1__hS((l_imageName), OpenGLESImageExclusionUtil__uget_EXCLUSION((this))) <> 0)))
         IF (jexc <> 0) THEN
-            OpenGLESImageExclusionUtil__m_isCustomScaling_1__pO = 0
+            OpenGLESImageExclusionUtil__m_isCustomScaling_1__pO__xImage = 0
             EXIT FUNCTION
         END IF
         IF (l_isNormalScaling <> 0) THEN
-            OpenGLESImageExclusionUtil__m_isCustomScaling_1__pO = 0
+            OpenGLESImageExclusionUtil__m_isCustomScaling_1__pO__xImage = 0
             EXIT FUNCTION
         ELSE
             l_size = jm_size_0(OpenGLESImageExclusionUtil__uget_list((this)))
             IF (jexc <> 0) THEN
-                OpenGLESImageExclusionUtil__m_isCustomScaling_1__pO = 0
+                OpenGLESImageExclusionUtil__m_isCustomScaling_1__pO__xImage = 0
                 EXIT FUNCTION
             END IF
             l_name = 0
             
                 l_index = 0
-                jfirst_N70768 = -1
+                jfirst_N70803 = -1
                 DO
-                    IF (NOT jfirst_N70768) THEN
+                    IF (NOT jfirst_N70803) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N70768 = 0
+                    jfirst_N70803 = 0
                     IF (NOT (l_index < l_size)) THEN
                         EXIT DO
                     END IF
@@ -132,18 +132,18 @@ FUNCTION OpenGLESImageExclusionUtil__m_isCustomScaling_1__pO&& (this AS _INTEGER
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
-                OpenGLESImageExclusionUtil__m_isCustomScaling_1__pO = 0
+                OpenGLESImageExclusionUtil__m_isCustomScaling_1__pO__xImage = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (l_isNormalScaling <> 0) THEN
-            OpenGLESImageExclusionUtil__m_isCustomScaling_1__pO = 0
+            OpenGLESImageExclusionUtil__m_isCustomScaling_1__pO__xImage = 0
             EXIT FUNCTION
         ELSE
-            OpenGLESImageExclusionUtil__m_isCustomScaling_1__pO = 1
+            OpenGLESImageExclusionUtil__m_isCustomScaling_1__pO__xImage = 1
             EXIT FUNCTION
         END IF
-    OpenGLESImageExclusionUtil__m_isCustomScaling_1__pO = 0
+    OpenGLESImageExclusionUtil__m_isCustomScaling_1__pO__xImage = 0
     EXIT FUNCTION
 END FUNCTION
 

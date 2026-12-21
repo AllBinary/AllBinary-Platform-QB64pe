@@ -77,16 +77,16 @@ FUNCTION ShaderInitializer__s_getInstance_0&&
     ShaderInitializer__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ShaderInitializer__m_init_3__pOAA&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_shader AS _INTEGER64, p_attributeArray AS _INTEGER64)
+FUNCTION ShaderInitializer__m_init_3__pOAA__xGL10_ShaderA_StringA&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_shader AS _INTEGER64, p_attributeArray AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     DIM l_shader AS _INTEGER64
     DIM l_attributeArray AS _INTEGER64
     l_gl = p_gl
     l_shader = p_shader
     l_attributeArray = p_attributeArray
-        ShaderInitializer__m_init_3__pOAA = (-1)
+        ShaderInitializer__m_init_3__pOAA__xGL10_ShaderA_StringA = (-1)
         EXIT FUNCTION
-    ShaderInitializer__m_init_3__pOAA = 0
+    ShaderInitializer__m_init_3__pOAA__xGL10_ShaderA_StringA = 0
     EXIT FUNCTION
 END FUNCTION
 

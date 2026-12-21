@@ -109,19 +109,19 @@ FUNCTION PathFindingNodeCostInfo__m_addCostFromStart_1__pL&& (this AS _INTEGER64
     PathFindingNodeCostInfo__m_addCostFromStart_1__pL = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PathFindingNodeCostInfo__m_compareTo_1__pO&& (this AS _INTEGER64, p_pathFindingNodeCostInfo AS _INTEGER64)
+FUNCTION PathFindingNodeCostInfo__m_compareTo_1__pO__xPathFindingNodeCostInfo&& (this AS _INTEGER64, p_pathFindingNodeCostInfo AS _INTEGER64)
     DIM l_pathFindingNodeCostInfo AS _INTEGER64
     l_pathFindingNodeCostInfo = p_pathFindingNodeCostInfo
         IF (PathFindingNodeCostInfo__uget_totalCostP((this)) < jgetf_totalCostP((l_pathFindingNodeCostInfo))) THEN
-            PathFindingNodeCostInfo__m_compareTo_1__pO = (-1)
+            PathFindingNodeCostInfo__m_compareTo_1__pO__xPathFindingNodeCostInfo = (-1)
             EXIT FUNCTION
         ELSEIF (PathFindingNodeCostInfo__uget_totalCostP((this)) > jgetf_totalCostP((l_pathFindingNodeCostInfo))) THEN
-            PathFindingNodeCostInfo__m_compareTo_1__pO = 1
+            PathFindingNodeCostInfo__m_compareTo_1__pO__xPathFindingNodeCostInfo = 1
             EXIT FUNCTION
         END IF
-        PathFindingNodeCostInfo__m_compareTo_1__pO = 0
+        PathFindingNodeCostInfo__m_compareTo_1__pO__xPathFindingNodeCostInfo = 0
         EXIT FUNCTION
-    PathFindingNodeCostInfo__m_compareTo_1__pO = 0
+    PathFindingNodeCostInfo__m_compareTo_1__pO__xPathFindingNodeCostInfo = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PathFindingNodeCostInfo__m_toString_0&& (this AS _INTEGER64)

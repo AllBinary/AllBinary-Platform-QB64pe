@@ -59,20 +59,20 @@ FUNCTION MainGameDemoStatePaintable__new_2&& (p_ownershipPaintableInterface AS _
     MainGameDemoStatePaintable__new_2 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MainGameDemoStatePaintable__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION MainGameDemoStatePaintable__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-        jdis = jm_paint_1__hO(MainGameDemoStatePaintable__uget_menuPaintableInterface((this)), (l_graphics))
+        jdis = jm_paint_1__hO__xGraphics(MainGameDemoStatePaintable__uget_menuPaintableInterface((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            MainGameDemoStatePaintable__m_paint_1__pO = 0
+            MainGameDemoStatePaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_paint_1__hO(MainGameDemoStatePaintable__uget_ownershipPaintableInterface((this)), (l_graphics))
+        jdis = jm_paint_1__hO__xGraphics(MainGameDemoStatePaintable__uget_ownershipPaintableInterface((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            MainGameDemoStatePaintable__m_paint_1__pO = 0
+            MainGameDemoStatePaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    MainGameDemoStatePaintable__m_paint_1__pO = 0
+    MainGameDemoStatePaintable__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MainGameDemoStatePaintable__m_getOwnershipPaintableInterface_0&& (this AS _INTEGER64)

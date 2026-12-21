@@ -67,12 +67,12 @@ FUNCTION ImmediateCommandFormInputProcessor__new_4&& (p_gameKeyEventList AS _INT
     ImmediateCommandFormInputProcessor__new_4 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImmediateCommandFormInputProcessor__m_onPressGameKeyEvent_1__pO&& (this AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
+FUNCTION ImmediateCommandFormInputProcessor__m_onPressGameKeyEvent_1__pO__xGameKeyEvent&& (this AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
     DIM l_gameKeyEvent AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_gameKeyEvent = p_gameKeyEvent
         DO
-            jdis = CommandFormInputProcessor__m_onPressGameKeyEvent_1__hO((this), (l_gameKeyEvent))
+            jdis = CommandFormInputProcessor__m_onPressGameKeyEvent_1__hO__xGameKeyEvent((this), (l_gameKeyEvent))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -93,23 +93,23 @@ FUNCTION ImmediateCommandFormInputProcessor__m_onPressGameKeyEvent_1__pO&& (this
             jexc = 0
             jdis = jm_put_4__hSOSU(ImmediateCommandFormInputProcessor__uget_logUtil((this)), jgetf_EXCEPTION(ImmediateCommandFormInputProcessor__uget_commonStrings((this))), (this), jgetf_ON_PRESS_GAME_KEY(ImmediateCommandFormInputProcessor__uget_gameInputStrings((this))), (l_e))
             IF (jexc <> 0) THEN
-                ImmediateCommandFormInputProcessor__m_onPressGameKeyEvent_1__pO = 0
+                ImmediateCommandFormInputProcessor__m_onPressGameKeyEvent_1__pO__xGameKeyEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            ImmediateCommandFormInputProcessor__m_onPressGameKeyEvent_1__pO = 0
+            ImmediateCommandFormInputProcessor__m_onPressGameKeyEvent_1__pO__xGameKeyEvent = 0
             EXIT FUNCTION
         END IF
-    ImmediateCommandFormInputProcessor__m_onPressGameKeyEvent_1__pO = 0
+    ImmediateCommandFormInputProcessor__m_onPressGameKeyEvent_1__pO__xGameKeyEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImmediateCommandFormInputProcessor__m_onDownGameKeyEvent_1__pO&& (this AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
+FUNCTION ImmediateCommandFormInputProcessor__m_onDownGameKeyEvent_1__pO__xGameKeyEvent&& (this AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
     DIM l_gameKeyEvent AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_gameKeyEvent = p_gameKeyEvent
         DO
-            jdis = CommandFormInputProcessor__m_onDownGameKeyEvent_1__hO((this), (l_gameKeyEvent))
+            jdis = CommandFormInputProcessor__m_onDownGameKeyEvent_1__hO__xGameKeyEvent((this), (l_gameKeyEvent))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -130,23 +130,23 @@ FUNCTION ImmediateCommandFormInputProcessor__m_onDownGameKeyEvent_1__pO&& (this 
             jexc = 0
             jdis = jm_put_4__hSOSU(ImmediateCommandFormInputProcessor__uget_logUtil((this)), jgetf_EXCEPTION(ImmediateCommandFormInputProcessor__uget_commonStrings((this))), (this), jgetf_ON_DOWN_GAME_KEY(ImmediateCommandFormInputProcessor__uget_gameInputStrings((this))), (l_e))
             IF (jexc <> 0) THEN
-                ImmediateCommandFormInputProcessor__m_onDownGameKeyEvent_1__pO = 0
+                ImmediateCommandFormInputProcessor__m_onDownGameKeyEvent_1__pO__xGameKeyEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            ImmediateCommandFormInputProcessor__m_onDownGameKeyEvent_1__pO = 0
+            ImmediateCommandFormInputProcessor__m_onDownGameKeyEvent_1__pO__xGameKeyEvent = 0
             EXIT FUNCTION
         END IF
-    ImmediateCommandFormInputProcessor__m_onDownGameKeyEvent_1__pO = 0
+    ImmediateCommandFormInputProcessor__m_onDownGameKeyEvent_1__pO__xGameKeyEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImmediateCommandFormInputProcessor__m_onUpGameKeyEvent_1__pO&& (this AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
+FUNCTION ImmediateCommandFormInputProcessor__m_onUpGameKeyEvent_1__pO__xGameKeyEvent&& (this AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
     DIM l_gameKeyEvent AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_gameKeyEvent = p_gameKeyEvent
         DO
-            jdis = CommandFormInputProcessor__m_onUpGameKeyEvent_1__hO((this), (l_gameKeyEvent))
+            jdis = CommandFormInputProcessor__m_onUpGameKeyEvent_1__hO__xGameKeyEvent((this), (l_gameKeyEvent))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -167,23 +167,23 @@ FUNCTION ImmediateCommandFormInputProcessor__m_onUpGameKeyEvent_1__pO&& (this AS
             jexc = 0
             jdis = jm_put_4__hSOSU(ImmediateCommandFormInputProcessor__uget_logUtil((this)), jgetf_EXCEPTION(ImmediateCommandFormInputProcessor__uget_commonStrings((this))), (this), jgetf_ON_UP_GAME_KEY(ImmediateCommandFormInputProcessor__uget_gameInputStrings((this))), (l_e))
             IF (jexc <> 0) THEN
-                ImmediateCommandFormInputProcessor__m_onUpGameKeyEvent_1__pO = 0
+                ImmediateCommandFormInputProcessor__m_onUpGameKeyEvent_1__pO__xGameKeyEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            ImmediateCommandFormInputProcessor__m_onUpGameKeyEvent_1__pO = 0
+            ImmediateCommandFormInputProcessor__m_onUpGameKeyEvent_1__pO__xGameKeyEvent = 0
             EXIT FUNCTION
         END IF
-    ImmediateCommandFormInputProcessor__m_onUpGameKeyEvent_1__pO = 0
+    ImmediateCommandFormInputProcessor__m_onUpGameKeyEvent_1__pO__xGameKeyEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImmediateCommandFormInputProcessor__m_onMotionGestureEvent_1__pO&& (this AS _INTEGER64, p_motionGestureEvent AS _INTEGER64)
+FUNCTION ImmediateCommandFormInputProcessor__m_onMotionGestureEvent_1__pO__xMotionGestureEvent&& (this AS _INTEGER64, p_motionGestureEvent AS _INTEGER64)
     DIM l_motionGestureEvent AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_motionGestureEvent = p_motionGestureEvent
         DO
-            jdis = CommandFormInputProcessor__m_onMotionGestureEvent_1__hO((this), (l_motionGestureEvent))
+            jdis = CommandFormInputProcessor__m_onMotionGestureEvent_1__hO__xMotionGestureEvent((this), (l_motionGestureEvent))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -204,15 +204,15 @@ FUNCTION ImmediateCommandFormInputProcessor__m_onMotionGestureEvent_1__pO&& (thi
             jexc = 0
             jdis = jm_put_4__hSOSU(ImmediateCommandFormInputProcessor__uget_logUtil((this)), jgetf_EXCEPTION(ImmediateCommandFormInputProcessor__uget_commonStrings((this))), (this), jr_str("onMotionGestureEvent"), (l_e))
             IF (jexc <> 0) THEN
-                ImmediateCommandFormInputProcessor__m_onMotionGestureEvent_1__pO = 0
+                ImmediateCommandFormInputProcessor__m_onMotionGestureEvent_1__pO__xMotionGestureEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            ImmediateCommandFormInputProcessor__m_onMotionGestureEvent_1__pO = 0
+            ImmediateCommandFormInputProcessor__m_onMotionGestureEvent_1__pO__xMotionGestureEvent = 0
             EXIT FUNCTION
         END IF
-    ImmediateCommandFormInputProcessor__m_onMotionGestureEvent_1__pO = 0
+    ImmediateCommandFormInputProcessor__m_onMotionGestureEvent_1__pO__xMotionGestureEvent = 0
     EXIT FUNCTION
 END FUNCTION
 

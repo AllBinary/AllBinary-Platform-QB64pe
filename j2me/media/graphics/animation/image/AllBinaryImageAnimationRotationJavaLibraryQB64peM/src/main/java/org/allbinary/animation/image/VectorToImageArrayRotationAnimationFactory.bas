@@ -108,10 +108,10 @@ FUNCTION VectorToImageArrayRotationAnimationFactory__m_getAngleIncrement_0&& (th
     VectorToImageArrayRotationAnimationFactory__m_getAngleIncrement_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION VectorToImageArrayRotationAnimationFactory__m_setInitialScale_1__pO&& (this AS _INTEGER64, p_scaleProperties AS _INTEGER64)
+FUNCTION VectorToImageArrayRotationAnimationFactory__m_setInitialScale_1__pO__xScaleProperties&& (this AS _INTEGER64, p_scaleProperties AS _INTEGER64)
     DIM l_scaleProperties AS _INTEGER64
     l_scaleProperties = p_scaleProperties
-    VectorToImageArrayRotationAnimationFactory__m_setInitialScale_1__pO = 0
+    VectorToImageArrayRotationAnimationFactory__m_setInitialScale_1__pO__xScaleProperties = 0
     EXIT FUNCTION
 END FUNCTION
 

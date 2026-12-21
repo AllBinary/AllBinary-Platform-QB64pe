@@ -166,7 +166,7 @@ FUNCTION InitInfo__m_set_0&& (this AS _INTEGER64)
     InitInfo__m_set_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InitInfo__m_set_1__pO&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
+FUNCTION InitInfo__m_set_1__pO__xHashMap&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
     DIM l_hashMap AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_hashMap = p_hashMap
@@ -191,16 +191,16 @@ FUNCTION InitInfo__m_set_1__pO&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = PreLogUtil__s_putOE_4__hSSSU(jr_str("error"), jr_str("InitInfo"), jr_str("set()"), (l_e))
                 IF (jexc <> 0) THEN
-                    InitInfo__m_set_1__pO = 0
+                    InitInfo__m_set_1__pO__xHashMap = 0
                     EXIT FUNCTION
                 END IF
             END IF
         END IF
         IF (jexc <> 0) THEN
-            InitInfo__m_set_1__pO = 0
+            InitInfo__m_set_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-    InitInfo__m_set_1__pO = 0
+    InitInfo__m_set_1__pO__xHashMap = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InitInfo__m_get_0&& (this AS _INTEGER64)
@@ -360,34 +360,34 @@ FUNCTION InitInfo__m_setTesting_1__pS&& (this AS _INTEGER64, p_value AS _INTEGER
     InitInfo__m_setTesting_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InitInfo__m_setTestHtmlPath_1__pO&& (this AS _INTEGER64, p_value AS _INTEGER64)
+FUNCTION InitInfo__m_setTestHtmlPath_1__pO__xAbPath&& (this AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     l_value = p_value
         jdis = InitInfo__uset_testHtmlPath((this), (l_value))
-    InitInfo__m_setTestHtmlPath_1__pO = 0
+    InitInfo__m_setTestHtmlPath_1__pO__xAbPath = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InitInfo__m_setMainPath_1__pO&& (this AS _INTEGER64, p_value AS _INTEGER64)
+FUNCTION InitInfo__m_setMainPath_1__pO__xAbPath&& (this AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     l_value = p_value
         jdis = InitInfo__uset_mainPath((this), (l_value))
-    InitInfo__m_setMainPath_1__pO = 0
+    InitInfo__m_setMainPath_1__pO__xAbPath = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InitInfo__m_isMainPathValid_1__pO&& (this AS _INTEGER64, p_abPath AS _INTEGER64)
+FUNCTION InitInfo__m_isMainPathValid_1__pO__xAbPath&& (this AS _INTEGER64, p_abPath AS _INTEGER64)
     DIM l_abPath AS _INTEGER64
     l_abPath = p_abPath
-        InitInfo__m_isMainPathValid_1__pO = 1
+        InitInfo__m_isMainPathValid_1__pO__xAbPath = 1
         EXIT FUNCTION
-    InitInfo__m_isMainPathValid_1__pO = 0
+    InitInfo__m_isMainPathValid_1__pO__xAbPath = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InitInfo__m_isTestHtmlPathValid_1__pO&& (this AS _INTEGER64, p_abPath AS _INTEGER64)
+FUNCTION InitInfo__m_isTestHtmlPathValid_1__pO__xAbPath&& (this AS _INTEGER64, p_abPath AS _INTEGER64)
     DIM l_abPath AS _INTEGER64
     l_abPath = p_abPath
-        InitInfo__m_isTestHtmlPathValid_1__pO = 1
+        InitInfo__m_isTestHtmlPathValid_1__pO__xAbPath = 1
         EXIT FUNCTION
-    InitInfo__m_isTestHtmlPathValid_1__pO = 0
+    InitInfo__m_isTestHtmlPathValid_1__pO__xAbPath = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InitInfo__m_isTestingValid_1__pS&& (this AS _INTEGER64, p_testing AS _INTEGER64)

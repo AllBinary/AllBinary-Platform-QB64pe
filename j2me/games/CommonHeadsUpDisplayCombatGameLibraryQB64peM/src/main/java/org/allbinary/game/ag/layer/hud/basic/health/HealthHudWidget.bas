@@ -183,14 +183,14 @@ FUNCTION HealthHudWidget__m_onHealthChange_0&& (this AS _INTEGER64)
     HealthHudWidget__m_onHealthChange_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HealthHudWidget__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION HealthHudWidget__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_index AS _INTEGER64
     DIM jfirst_N71174 AS _INTEGER64
     l_graphics = p_graphics
-        jdis = jm_process_1__hO(HealthHudWidget__uget_myFontProcessor((this)), (l_graphics))
+        jdis = jm_process_1__hO__xGraphics(HealthHudWidget__uget_myFontProcessor((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            HealthHudWidget__m_paint_1__pO = 0
+            HealthHudWidget__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         
@@ -205,23 +205,23 @@ FUNCTION HealthHudWidget__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _IN
                     EXIT DO
                 END IF
             IF (jm_isTime_1__hL(HealthHudWidget__uget_timeDelayHelper((this)), jgetf_startTime(HealthHudWidget__uget_gameTickTimeDelayHelper((this)))) <> 0) THEN
-                jdis = jm_paintXY_3__hOII(HealthHudWidget__uget_animationInterface((this)), (l_graphics), jr_aget(HealthHudWidget__uget_xArray((this)), (l_index)), jm_getY_0((this)))
+                jdis = jm_paintXY_3__hOII__xGraphics_int_int(HealthHudWidget__uget_animationInterface((this)), (l_graphics), jr_aget(HealthHudWidget__uget_xArray((this)), (l_index)), jm_getY_0((this)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            HealthHudWidget__m_paint_1__pO = 0
+            HealthHudWidget__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    HealthHudWidget__m_paint_1__pO = 0
+    HealthHudWidget__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HealthHudWidget__m_paintThreed_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION HealthHudWidget__m_paintThreed_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    HealthHudWidget__m_paintThreed_1__pO = 0
+    HealthHudWidget__m_paintThreed_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -396,7 +396,7 @@ FUNCTION CanvasDom__init_1&& (this AS _INTEGER64, p_canvasNode AS _INTEGER64)
                 EXIT FUNCTION
             END IF
             IF (l_graphicItemNodeList <> 0) THEN
-                jdis = CanvasDom__uset_graphicItemHashMap((this), jm_getInstance_1__hO(GraphicItemFactory__s_getInstance_0, (l_graphicItemNodeList)))
+                jdis = CanvasDom__uset_graphicItemHashMap((this), jm_getInstance_1__hO__xBasicArrayList(GraphicItemFactory__s_getInstance_0, (l_graphicItemNodeList)))
                 IF (jexc <> 0) THEN
                     CanvasDom__init_1 = 0
                     EXIT FUNCTION
@@ -497,7 +497,7 @@ FUNCTION CanvasDom__m_setWorkArea_2__pII&& (this AS _INTEGER64, p_x AS _INTEGER6
     DIM l_y AS _INTEGER64
     l_x = p_x
     l_y = p_y
-        jdis = jm_setDimension_1__hO((this), IntegerDimension__new_2((l_x), (l_y)))
+        jdis = jm_setDimension_1__hO__xIntegerDimension((this), IntegerDimension__new_2((l_x), (l_y)))
         IF (jexc <> 0) THEN
             CanvasDom__m_setWorkArea_2__pII = 0
             EXIT FUNCTION
@@ -518,7 +518,7 @@ FUNCTION CanvasDom__m_setGrid_2__pII&& (this AS _INTEGER64, p_gridX AS _INTEGER6
     CanvasDom__m_setGrid_2__pII = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CanvasDom__m_getPointNode_2__pOS&& (this AS _INTEGER64, p_point AS _INTEGER64, p_pointName AS _INTEGER64)
+FUNCTION CanvasDom__m_getPointNode_2__pOS__xGPoint_String&& (this AS _INTEGER64, p_point AS _INTEGER64, p_pointName AS _INTEGER64)
     DIM l_point AS _INTEGER64
     DIM l_pointName AS _INTEGER64
     DIM l_document AS _INTEGER64
@@ -531,57 +531,57 @@ FUNCTION CanvasDom__m_getPointNode_2__pOS&& (this AS _INTEGER64, p_point AS _INT
     l_pointName = p_pointName
         l_document = WorkAreaJPanel__s_getDocument_0
         IF (jexc <> 0) THEN
-            CanvasDom__m_getPointNode_2__pOS = 0
+            CanvasDom__m_getPointNode_2__pOS__xGPoint_String = 0
             EXIT FUNCTION
         END IF
         l_pointNode = jm_createElement_1__hS((l_document), (l_pointName))
         IF (jexc <> 0) THEN
-            CanvasDom__m_getPointNode_2__pOS = 0
+            CanvasDom__m_getPointNode_2__pOS__xGPoint_String = 0
             EXIT FUNCTION
         END IF
         l_xNode = jm_createElement_1__hS((l_document), CanvasDom__uget_X((this)))
         IF (jexc <> 0) THEN
-            CanvasDom__m_getPointNode_2__pOS = 0
+            CanvasDom__m_getPointNode_2__pOS__xGPoint_String = 0
             EXIT FUNCTION
         END IF
         l_xTextNode = jm_createTextNode_1__hS((l_document), jr_strOfLong(jm_getX_0((l_point))))
         IF (jexc <> 0) THEN
-            CanvasDom__m_getPointNode_2__pOS = 0
+            CanvasDom__m_getPointNode_2__pOS__xGPoint_String = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hO((l_xNode), (l_xTextNode))
+        jdis = jm_appendChild_1__hO__xNode((l_xNode), (l_xTextNode))
         IF (jexc <> 0) THEN
-            CanvasDom__m_getPointNode_2__pOS = 0
+            CanvasDom__m_getPointNode_2__pOS__xGPoint_String = 0
             EXIT FUNCTION
         END IF
         l_yNode = jm_createElement_1__hS((l_document), CanvasDom__uget_Y((this)))
         IF (jexc <> 0) THEN
-            CanvasDom__m_getPointNode_2__pOS = 0
+            CanvasDom__m_getPointNode_2__pOS__xGPoint_String = 0
             EXIT FUNCTION
         END IF
         l_yTextNode = jm_createTextNode_1__hS((l_document), jr_strOfLong(jm_getY_0((l_point))))
         IF (jexc <> 0) THEN
-            CanvasDom__m_getPointNode_2__pOS = 0
+            CanvasDom__m_getPointNode_2__pOS__xGPoint_String = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hO((l_yNode), (l_yTextNode))
+        jdis = jm_appendChild_1__hO__xNode((l_yNode), (l_yTextNode))
         IF (jexc <> 0) THEN
-            CanvasDom__m_getPointNode_2__pOS = 0
+            CanvasDom__m_getPointNode_2__pOS__xGPoint_String = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hO((l_pointNode), (l_xNode))
+        jdis = jm_appendChild_1__hO__xNode((l_pointNode), (l_xNode))
         IF (jexc <> 0) THEN
-            CanvasDom__m_getPointNode_2__pOS = 0
+            CanvasDom__m_getPointNode_2__pOS__xGPoint_String = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hO((l_pointNode), (l_yNode))
+        jdis = jm_appendChild_1__hO__xNode((l_pointNode), (l_yNode))
         IF (jexc <> 0) THEN
-            CanvasDom__m_getPointNode_2__pOS = 0
+            CanvasDom__m_getPointNode_2__pOS__xGPoint_String = 0
             EXIT FUNCTION
         END IF
-        CanvasDom__m_getPointNode_2__pOS = l_pointNode
+        CanvasDom__m_getPointNode_2__pOS__xGPoint_String = l_pointNode
         EXIT FUNCTION
-    CanvasDom__m_getPointNode_2__pOS = 0
+    CanvasDom__m_getPointNode_2__pOS__xGPoint_String = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CanvasDom__m_toDom_0&& (this AS _INTEGER64)
@@ -630,7 +630,7 @@ FUNCTION CanvasDom__m_toDom_0&& (this AS _INTEGER64)
             CanvasDom__m_toDom_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hO((l_angleNode), (l_angleTextNode))
+        jdis = jm_appendChild_1__hO__xNode((l_angleNode), (l_angleTextNode))
         IF (jexc <> 0) THEN
             CanvasDom__m_toDom_0 = 0
             EXIT FUNCTION
@@ -650,7 +650,7 @@ FUNCTION CanvasDom__m_toDom_0&& (this AS _INTEGER64)
             CanvasDom__m_toDom_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hO((l_zoomNode), (l_zoomTextNode))
+        jdis = jm_appendChild_1__hO__xNode((l_zoomNode), (l_zoomTextNode))
         IF (jexc <> 0) THEN
             CanvasDom__m_toDom_0 = 0
             EXIT FUNCTION
@@ -665,7 +665,7 @@ FUNCTION CanvasDom__m_toDom_0&& (this AS _INTEGER64)
             CanvasDom__m_toDom_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hO((l_gridNode), (l_gridSizeNode))
+        jdis = jm_appendChild_1__hO__xNode((l_gridNode), (l_gridSizeNode))
         IF (jexc <> 0) THEN
             CanvasDom__m_toDom_0 = 0
             EXIT FUNCTION
@@ -680,12 +680,12 @@ FUNCTION CanvasDom__m_toDom_0&& (this AS _INTEGER64)
             CanvasDom__m_toDom_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hO((l_enableNode), (l_enableTextNode))
+        jdis = jm_appendChild_1__hO__xNode((l_enableNode), (l_enableTextNode))
         IF (jexc <> 0) THEN
             CanvasDom__m_toDom_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hO((l_gridNode), (l_enableNode))
+        jdis = jm_appendChild_1__hO__xNode((l_gridNode), (l_enableNode))
         IF (jexc <> 0) THEN
             CanvasDom__m_toDom_0 = 0
             EXIT FUNCTION
@@ -700,12 +700,12 @@ FUNCTION CanvasDom__m_toDom_0&& (this AS _INTEGER64)
             CanvasDom__m_toDom_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hO((l_possibleNode), (l_possibleTextNode))
+        jdis = jm_appendChild_1__hO__xNode((l_possibleNode), (l_possibleTextNode))
         IF (jexc <> 0) THEN
             CanvasDom__m_toDom_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hO((l_gridNode), (l_possibleNode))
+        jdis = jm_appendChild_1__hO__xNode((l_gridNode), (l_possibleNode))
         IF (jexc <> 0) THEN
             CanvasDom__m_toDom_0 = 0
             EXIT FUNCTION
@@ -735,12 +735,12 @@ FUNCTION CanvasDom__m_toDom_0&& (this AS _INTEGER64)
             CanvasDom__m_toDom_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hO((l_widthNode), (l_widthTextNode))
+        jdis = jm_appendChild_1__hO__xNode((l_widthNode), (l_widthTextNode))
         IF (jexc <> 0) THEN
             CanvasDom__m_toDom_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hO((l_realSizeNode), (l_widthNode))
+        jdis = jm_appendChild_1__hO__xNode((l_realSizeNode), (l_widthNode))
         IF (jexc <> 0) THEN
             CanvasDom__m_toDom_0 = 0
             EXIT FUNCTION
@@ -755,37 +755,37 @@ FUNCTION CanvasDom__m_toDom_0&& (this AS _INTEGER64)
             CanvasDom__m_toDom_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hO((l_heightNode), (l_heightTextNode))
+        jdis = jm_appendChild_1__hO__xNode((l_heightNode), (l_heightTextNode))
         IF (jexc <> 0) THEN
             CanvasDom__m_toDom_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hO((l_realSizeNode), (l_heightNode))
+        jdis = jm_appendChild_1__hO__xNode((l_realSizeNode), (l_heightNode))
         IF (jexc <> 0) THEN
             CanvasDom__m_toDom_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hO((l_frameNode), (l_angleNode))
+        jdis = jm_appendChild_1__hO__xNode((l_frameNode), (l_angleNode))
         IF (jexc <> 0) THEN
             CanvasDom__m_toDom_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hO((l_frameNode), (l_sizeNode))
+        jdis = jm_appendChild_1__hO__xNode((l_frameNode), (l_sizeNode))
         IF (jexc <> 0) THEN
             CanvasDom__m_toDom_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hO((l_frameNode), (l_zoomNode))
+        jdis = jm_appendChild_1__hO__xNode((l_frameNode), (l_zoomNode))
         IF (jexc <> 0) THEN
             CanvasDom__m_toDom_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hO((l_frameNode), (l_gridNode))
+        jdis = jm_appendChild_1__hO__xNode((l_frameNode), (l_gridNode))
         IF (jexc <> 0) THEN
             CanvasDom__m_toDom_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hO((l_frameNode), (l_realSizeNode))
+        jdis = jm_appendChild_1__hO__xNode((l_frameNode), (l_realSizeNode))
         IF (jexc <> 0) THEN
             CanvasDom__m_toDom_0 = 0
             EXIT FUNCTION
@@ -829,7 +829,7 @@ FUNCTION CanvasDom__m_toDom_0&& (this AS _INTEGER64)
             CanvasDom__m_toDom_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hO((l_frameNode), (l_graphicItemNode))
+        jdis = jm_appendChild_1__hO__xNode((l_frameNode), (l_graphicItemNode))
         IF (jexc <> 0) THEN
             CanvasDom__m_toDom_0 = 0
             EXIT FUNCTION
@@ -845,11 +845,11 @@ FUNCTION CanvasDom__m_getDimension_0&& (this AS _INTEGER64)
     CanvasDom__m_getDimension_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CanvasDom__m_setDimension_1__pO&& (this AS _INTEGER64, p_dimension AS _INTEGER64)
+FUNCTION CanvasDom__m_setDimension_1__pO__xIntegerDimension&& (this AS _INTEGER64, p_dimension AS _INTEGER64)
     DIM l_dimension AS _INTEGER64
     l_dimension = p_dimension
         jdis = CanvasDom__uset_dimension((this), (l_dimension))
-    CanvasDom__m_setDimension_1__pO = 0
+    CanvasDom__m_setDimension_1__pO__xIntegerDimension = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CanvasDom__m_getGrid_0&& (this AS _INTEGER64)

@@ -121,7 +121,7 @@ FUNCTION PathParser__s_tokenize_1__pS&& (p_d AS _INTEGER64)
             PathParser__s_tokenize_1__pS = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_toArrayType_1__hA((l_tokens), (l_res))
+        jdis = jm_toArrayType_1__hA__xStringA((l_tokens), (l_res))
         IF (jexc <> 0) THEN
             PathParser__s_tokenize_1__pS = 0
             EXIT FUNCTION
@@ -298,7 +298,7 @@ FUNCTION PathParser__s_parsePath_4__pSAAI&& (p_d AS _INTEGER64, p_outX AS _INTEG
                     l_x3 = ji((l_x3 + l_curX))
                     l_y3 = ji((l_y3 + l_curY))
                 END IF
-                jdis = jm_flattenCubicBezier_12__hIIIIIIIIAAAI(PGUtil__s_getInstance_0, (l_curX), (l_curY), (l_x1), (l_y1), (l_x2), (l_y2), (l_x3), (l_y3), (l_outX), (l_outY), (l_count), (l_maxPoints))
+                jdis = jm_flattenCubicBezier_12__hIIIIIIIIAAAI__xint_int_int_int_int_int_int_int_intA_intA_intA_int(PGUtil__s_getInstance_0, (l_curX), (l_curY), (l_x1), (l_y1), (l_x2), (l_y2), (l_x3), (l_y3), (l_outX), (l_outY), (l_count), (l_maxPoints))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF

@@ -56,12 +56,12 @@ FUNCTION UniformLightColorOpenGLProcessor__new_2&& (p_shaderComposite AS _INTEGE
     UniformLightColorOpenGLProcessor__new_2 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION UniformLightColorOpenGLProcessor__m_process_2__pOO&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_unused AS _INTEGER64)
+FUNCTION UniformLightColorOpenGLProcessor__m_process_2__pOO__xGL10_Any&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_unused AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     DIM l_unused AS _INTEGER64
     l_gl = p_gl
     l_unused = p_unused
-    UniformLightColorOpenGLProcessor__m_process_2__pOO = 0
+    UniformLightColorOpenGLProcessor__m_process_2__pOO__xGL10_Any = 0
     EXIT FUNCTION
 END FUNCTION
 

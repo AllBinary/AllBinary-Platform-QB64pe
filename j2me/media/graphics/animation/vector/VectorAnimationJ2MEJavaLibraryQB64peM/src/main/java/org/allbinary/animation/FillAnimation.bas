@@ -50,7 +50,7 @@ FUNCTION FillAnimation__new_4&& (p_pixelBuffer AS _INTEGER64, p_width AS _INTEGE
     FillAnimation__new_4 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION FillAnimation__m_setBasicColorP_1__pO&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
+FUNCTION FillAnimation__m_setBasicColorP_1__pO__xBasicColor&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
     DIM l_basicColor AS _INTEGER64
     DIM l_changed AS _INTEGER64
     l_basicColor = p_basicColor
@@ -58,22 +58,22 @@ FUNCTION FillAnimation__m_setBasicColorP_1__pO&& (this AS _INTEGER64, p_basicCol
         IF ((jm_getBasicColorP_0((this)) = 0) _ORELSE (jm_intValue_0(jm_getBasicColorP_0((this))) <> jm_intValue_0((l_basicColor)))) THEN
             l_changed = 1
         END IF
-        jdis = IndexedAnimation__m_setBasicColorP_1__hO((this), (l_basicColor))
+        jdis = IndexedAnimation__m_setBasicColorP_1__hO__xBasicColor((this), (l_basicColor))
         IF (jexc <> 0) THEN
-            FillAnimation__m_setBasicColorP_1__pO = 0
+            FillAnimation__m_setBasicColorP_1__pO__xBasicColor = 0
             EXIT FUNCTION
         END IF
         IF (l_changed <> 0) THEN
             jdis = jm_updateModifiers_0((this))
             IF (jexc <> 0) THEN
-                FillAnimation__m_setBasicColorP_1__pO = 0
+                FillAnimation__m_setBasicColorP_1__pO__xBasicColor = 0
                 EXIT FUNCTION
             END IF
         END IF
-    FillAnimation__m_setBasicColorP_1__pO = 0
+    FillAnimation__m_setBasicColorP_1__pO__xBasicColor = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION FillAnimation__m_changeBasicColor_1__pO&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
+FUNCTION FillAnimation__m_changeBasicColor_1__pO__xBasicColor&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
     DIM l_basicColor AS _INTEGER64
     DIM l_changed AS _INTEGER64
     l_basicColor = p_basicColor
@@ -81,19 +81,19 @@ FUNCTION FillAnimation__m_changeBasicColor_1__pO&& (this AS _INTEGER64, p_basicC
         IF ((jm_getChangeBasicColor_0((this)) = 0) _ORELSE (jm_intValue_0(jm_getChangeBasicColor_0((this))) <> jm_intValue_0((l_basicColor)))) THEN
             l_changed = 1
         END IF
-        jdis = IndexedAnimation__m_changeBasicColor_1__hO((this), (l_basicColor))
+        jdis = IndexedAnimation__m_changeBasicColor_1__hO__xBasicColor((this), (l_basicColor))
         IF (jexc <> 0) THEN
-            FillAnimation__m_changeBasicColor_1__pO = 0
+            FillAnimation__m_changeBasicColor_1__pO__xBasicColor = 0
             EXIT FUNCTION
         END IF
         IF (l_changed <> 0) THEN
             jdis = jm_updateModifiers_0((this))
             IF (jexc <> 0) THEN
-                FillAnimation__m_changeBasicColor_1__pO = 0
+                FillAnimation__m_changeBasicColor_1__pO__xBasicColor = 0
                 EXIT FUNCTION
             END IF
         END IF
-    FillAnimation__m_changeBasicColor_1__pO = 0
+    FillAnimation__m_changeBasicColor_1__pO__xBasicColor = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION FillAnimation__m_setAlpha_1__pI&& (this AS _INTEGER64, p_alpha AS _INTEGER64)
@@ -139,15 +139,15 @@ FUNCTION FillAnimation__m_updateModifiers_0&& (this AS _INTEGER64)
     FillAnimation__m_updateModifiers_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION FillAnimation__m_paint_1__pO&& (this AS _INTEGER64, p_g AS _INTEGER64)
+FUNCTION FillAnimation__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_g AS _INTEGER64)
     DIM l_g AS _INTEGER64
     l_g = p_g
-        jdis = jm_drawRGB_8__hAIIIIIIZ((l_g), FillAnimation__uget_pixelBuffer((this)), 0, FillAnimation__uget_width((this)), 0, 0, FillAnimation__uget_width((this)), FillAnimation__uget_height((this)), 1)
+        jdis = jm_drawRGB_8__hAIIIIIIZ__xintA_int_int_int_int_int_int_boolean((l_g), FillAnimation__uget_pixelBuffer((this)), 0, FillAnimation__uget_width((this)), 0, 0, FillAnimation__uget_width((this)), FillAnimation__uget_height((this)), 1)
         IF (jexc <> 0) THEN
-            FillAnimation__m_paint_1__pO = 0
+            FillAnimation__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    FillAnimation__m_paint_1__pO = 0
+    FillAnimation__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 

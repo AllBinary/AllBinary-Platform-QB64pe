@@ -48,12 +48,12 @@ FUNCTION Line__init_2&& (this AS _INTEGER64, p_p1 AS _INTEGER64, p_p2 AS _INTEGE
             EXIT FUNCTION
         END IF
         jdis = Line__uset_p2((this), Line__uget_p1((this)))
-        jdis = jm_setP1_1__hO((this), (l_p1))
+        jdis = jm_setP1_1__hO__xGPoint((this), (l_p1))
         IF (jexc <> 0) THEN
             Line__init_2 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setP2_1__hO((this), (l_p2))
+        jdis = jm_setP2_1__hO__xGPoint((this), (l_p2))
         IF (jexc <> 0) THEN
             Line__init_2 = 0
             EXIT FUNCTION
@@ -117,28 +117,28 @@ FUNCTION Line__m_getP2_0&& (this AS _INTEGER64)
     Line__m_getP2_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Line__m_setP1_1__pO&& (this AS _INTEGER64, p_p1 AS _INTEGER64)
+FUNCTION Line__m_setP1_1__pO__xGPoint&& (this AS _INTEGER64, p_p1 AS _INTEGER64)
     DIM l_p1 AS _INTEGER64
     l_p1 = p_p1
         jdis = Line__uset_p1((this), (l_p1))
         jdis = jm_update_0((this))
         IF (jexc <> 0) THEN
-            Line__m_setP1_1__pO = 0
+            Line__m_setP1_1__pO__xGPoint = 0
             EXIT FUNCTION
         END IF
-    Line__m_setP1_1__pO = 0
+    Line__m_setP1_1__pO__xGPoint = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Line__m_setP2_1__pO&& (this AS _INTEGER64, p_p2 AS _INTEGER64)
+FUNCTION Line__m_setP2_1__pO__xGPoint&& (this AS _INTEGER64, p_p2 AS _INTEGER64)
     DIM l_p2 AS _INTEGER64
     l_p2 = p_p2
         jdis = Line__uset_p2((this), (l_p2))
         jdis = jm_update_0((this))
         IF (jexc <> 0) THEN
-            Line__m_setP2_1__pO = 0
+            Line__m_setP2_1__pO__xGPoint = 0
             EXIT FUNCTION
         END IF
-    Line__m_setP2_1__pO = 0
+    Line__m_setP2_1__pO__xGPoint = 0
     EXIT FUNCTION
 END FUNCTION
 

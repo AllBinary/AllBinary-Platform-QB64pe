@@ -77,7 +77,7 @@ FUNCTION BasicProjectileWeaponPart__new_6&& (p_animationInterface AS _INTEGER64,
     BasicProjectileWeaponPart__new_6 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicProjectileWeaponPart__m_processScore_5__pOIIOO&& (this AS _INTEGER64, p_allbinaryLayerManager AS _INTEGER64, p_angle AS _INTEGER64, p_otherAngle AS _INTEGER64, p_weaponProperties AS _INTEGER64, p_scoreableInterface AS _INTEGER64)
+FUNCTION BasicProjectileWeaponPart__m_processScore_5__pOIIOO__xAllBinaryLayerManager_short_short_WeaponProperties_ScoreableInterface&& (this AS _INTEGER64, p_allbinaryLayerManager AS _INTEGER64, p_angle AS _INTEGER64, p_otherAngle AS _INTEGER64, p_weaponProperties AS _INTEGER64, p_scoreableInterface AS _INTEGER64)
     DIM l_allbinaryLayerManager AS _INTEGER64
     DIM l_angle AS _INTEGER64
     DIM l_otherAngle AS _INTEGER64
@@ -91,15 +91,15 @@ FUNCTION BasicProjectileWeaponPart__m_processScore_5__pOIIOO&& (this AS _INTEGER
     l_scoreableInterface = p_scoreableInterface
         l_weaponLayer = jm_getInstanceWeaponLayer_8__hUIIIIIOO(BasicProjectileWeaponPart__uget_weaponLayerCircularStaticPool((this)), jm_getOwnerLayerInterface_0((this)), jm_getX_0(BasicProjectileWeaponPart__uget_relativeRelationship((this))), jm_getY_0(BasicProjectileWeaponPart__uget_relativeRelationship((this))), jm_getZ_0(BasicProjectileWeaponPart__uget_relativeRelationship((this))), (l_angle), (l_otherAngle), (l_weaponProperties), (l_scoreableInterface))
         IF (jexc <> 0) THEN
-            BasicProjectileWeaponPart__m_processScore_5__pOIIOO = 0
+            BasicProjectileWeaponPart__m_processScore_5__pOIIOO__xAllBinaryLayerManager_short_short_WeaponProperties_ScoreableInterface = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1((l_allbinaryLayerManager), jr_strOf((l_weaponLayer)))
         IF (jexc <> 0) THEN
-            BasicProjectileWeaponPart__m_processScore_5__pOIIOO = 0
+            BasicProjectileWeaponPart__m_processScore_5__pOIIOO__xAllBinaryLayerManager_short_short_WeaponProperties_ScoreableInterface = 0
             EXIT FUNCTION
         END IF
-    BasicProjectileWeaponPart__m_processScore_5__pOIIOO = 0
+    BasicProjectileWeaponPart__m_processScore_5__pOIIOO__xAllBinaryLayerManager_short_short_WeaponProperties_ScoreableInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

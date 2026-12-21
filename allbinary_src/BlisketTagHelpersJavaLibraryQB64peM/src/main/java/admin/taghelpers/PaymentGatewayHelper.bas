@@ -112,7 +112,7 @@ FUNCTION PaymentGatewayHelper__m_insert_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_add_1__hO(PaymentGatewayEntityFactory__s_getInstance_0, (l_paymentGatewayInterface))
+            jdis = jm_add_1__hO__xPaymentGatewayInterface(PaymentGatewayEntityFactory__s_getInstance_0, (l_paymentGatewayInterface))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -189,7 +189,7 @@ FUNCTION PaymentGatewayHelper__m_update_0&& (this AS _INTEGER64)
                     EXIT DO
                 END IF
             END IF
-            jdis = jm_update_1__hO(PaymentGatewayEntityFactory__s_getInstance_0, (l_paymentGatewayInterface))
+            jdis = jm_update_1__hO__xPaymentGatewayInterface(PaymentGatewayEntityFactory__s_getInstance_0, (l_paymentGatewayInterface))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

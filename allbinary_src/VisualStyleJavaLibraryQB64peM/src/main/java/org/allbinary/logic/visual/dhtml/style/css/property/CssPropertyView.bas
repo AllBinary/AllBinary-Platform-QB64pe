@@ -125,12 +125,12 @@ FUNCTION CssPropertyView__m_getProperty_0&& (this AS _INTEGER64)
     CssPropertyView__m_getProperty_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CssPropertyView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION CssPropertyView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-        CssPropertyView__m_toXmlNode_1__pO = jm_toXmlNode_1__hO(CssPropertyView__uget_cssProperty((this)), (l_document))
+        CssPropertyView__m_toXmlNode_1__pO__xDocument = jm_toXmlNode_1__hO__xDocument(CssPropertyView__uget_cssProperty((this)), (l_document))
         EXIT FUNCTION
-    CssPropertyView__m_toXmlNode_1__pO = 0
+    CssPropertyView__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -65,7 +65,7 @@ FUNCTION GameDifficultyOptions__init_5&& (this AS _INTEGER64, p_commandListener 
             GameDifficultyOptions__init_5 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_initCommands_1__hO((this), (l_commandListener))
+        jdis = jm_initCommands_1__hO__xCommandListener((this), (l_commandListener))
         IF (jexc <> 0) THEN
             GameDifficultyOptions__init_5 = 0
             EXIT FUNCTION
@@ -133,31 +133,31 @@ FUNCTION GameDifficultyOptions__m_save_0&& (this AS _INTEGER64)
     GameDifficultyOptions__m_save_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameDifficultyOptions__m_initCommands_1__pO&& (this AS _INTEGER64, p_cmdListener AS _INTEGER64)
+FUNCTION GameDifficultyOptions__m_initCommands_1__pO__xCommandListener&& (this AS _INTEGER64, p_cmdListener AS _INTEGER64)
     DIM l_cmdListener AS _INTEGER64
     DIM l_gameCommandsFactory AS _INTEGER64
     l_cmdListener = p_cmdListener
         l_gameCommandsFactory = GameCommandsFactory__s_getInstance_0
         IF (jexc <> 0) THEN
-            GameDifficultyOptions__m_initCommands_1__pO = 0
+            GameDifficultyOptions__m_initCommands_1__pO__xCommandListener = 0
             EXIT FUNCTION
         END IF
         jdis = jm_removeAllCommands_0((this))
         IF (jexc <> 0) THEN
-            GameDifficultyOptions__m_initCommands_1__pO = 0
+            GameDifficultyOptions__m_initCommands_1__pO__xCommandListener = 0
             EXIT FUNCTION
         END IF
         jdis = jm_addCommand_1__hU((this), jgetf_CLOSE_AND_SHOW_GAME_CANVAS((l_gameCommandsFactory)))
         IF (jexc <> 0) THEN
-            GameDifficultyOptions__m_initCommands_1__pO = 0
+            GameDifficultyOptions__m_initCommands_1__pO__xCommandListener = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setCommandListener_1__hO((this), (l_cmdListener))
+        jdis = jm_setCommandListener_1__hO__xCommandListener((this), (l_cmdListener))
         IF (jexc <> 0) THEN
-            GameDifficultyOptions__m_initCommands_1__pO = 0
+            GameDifficultyOptions__m_initCommands_1__pO__xCommandListener = 0
             EXIT FUNCTION
         END IF
-    GameDifficultyOptions__m_initCommands_1__pO = 0
+    GameDifficultyOptions__m_initCommands_1__pO__xCommandListener = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameDifficultyOptions__m_update_0&& (this AS _INTEGER64)
@@ -179,7 +179,7 @@ FUNCTION GameDifficultyOptions__m_update_0&& (this AS _INTEGER64)
     GameDifficultyOptions__m_update_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameDifficultyOptions__m_add_3__pOSI&& (this AS _INTEGER64, p_list AS _INTEGER64, p_name AS _INTEGER64, p_option AS _INTEGER64)
+FUNCTION GameDifficultyOptions__m_add_3__pOSI__xBasicArrayList_String_int&& (this AS _INTEGER64, p_list AS _INTEGER64, p_name AS _INTEGER64, p_option AS _INTEGER64)
     DIM l_list AS _INTEGER64
     DIM l_name AS _INTEGER64
     DIM l_option AS _INTEGER64
@@ -187,27 +187,27 @@ FUNCTION GameDifficultyOptions__m_add_3__pOSI&& (this AS _INTEGER64, p_list AS _
     l_list = p_list
     l_name = p_name
     l_option = p_option
-        l_choiceGroup = jm_getChoiceGroup_3__hOSI((this), (l_list), (l_name), (l_option))
+        l_choiceGroup = jm_getChoiceGroup_3__hOSI__xBasicArrayList_String_int((this), (l_list), (l_name), (l_option))
         IF (jexc <> 0) THEN
-            GameDifficultyOptions__m_add_3__pOSI = 0
+            GameDifficultyOptions__m_add_3__pOSI__xBasicArrayList_String_int = 0
             EXIT FUNCTION
         END IF
         IF (jm_size_0((l_list)) > 0) THEN
             jdis = jm_setSelectedIndex_2__hIZ((l_choiceGroup), 0, 1)
             IF (jexc <> 0) THEN
-                GameDifficultyOptions__m_add_3__pOSI = 0
+                GameDifficultyOptions__m_add_3__pOSI__xBasicArrayList_String_int = 0
                 EXIT FUNCTION
             END IF
         END IF
         jdis = jm_appendItem_2__hOO(GameDifficultyOptions__uget_meUtil((this)), (this), (l_choiceGroup))
         IF (jexc <> 0) THEN
-            GameDifficultyOptions__m_add_3__pOSI = 0
+            GameDifficultyOptions__m_add_3__pOSI__xBasicArrayList_String_int = 0
             EXIT FUNCTION
         END IF
-    GameDifficultyOptions__m_add_3__pOSI = 0
+    GameDifficultyOptions__m_add_3__pOSI__xBasicArrayList_String_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameDifficultyOptions__m_getChoiceGroup_3__pOSI&& (this AS _INTEGER64, p_list AS _INTEGER64, p_name AS _INTEGER64, p_option AS _INTEGER64)
+FUNCTION GameDifficultyOptions__m_getChoiceGroup_3__pOSI__xBasicArrayList_String_int&& (this AS _INTEGER64, p_list AS _INTEGER64, p_name AS _INTEGER64, p_option AS _INTEGER64)
     DIM l_list AS _INTEGER64
     DIM l_name AS _INTEGER64
     DIM l_option AS _INTEGER64
@@ -225,12 +225,12 @@ FUNCTION GameDifficultyOptions__m_getChoiceGroup_3__pOSI&& (this AS _INTEGER64, 
         l_NAME = jr_str("Adding Choice: ")
         l_choiceGroup = ChoiceGroup__new_4((l_name), (l_option), jm_getArrayInstance_0(StringUtil__s_getInstance_0), NullImage__sget_NULL_IMAGE_ARRAY)
         IF (jexc <> 0) THEN
-            GameDifficultyOptions__m_getChoiceGroup_3__pOSI = 0
+            GameDifficultyOptions__m_getChoiceGroup_3__pOSI__xBasicArrayList_String_int = 0
             EXIT FUNCTION
         END IF
         l_size = jm_size_0((l_list))
         IF (jexc <> 0) THEN
-            GameDifficultyOptions__m_getChoiceGroup_3__pOSI = 0
+            GameDifficultyOptions__m_getChoiceGroup_3__pOSI__xBasicArrayList_String_int = 0
             EXIT FUNCTION
         END IF
         l_anyType = 0
@@ -259,12 +259,12 @@ FUNCTION GameDifficultyOptions__m_getChoiceGroup_3__pOSI&& (this AS _INTEGER64, 
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            GameDifficultyOptions__m_getChoiceGroup_3__pOSI = 0
+            GameDifficultyOptions__m_getChoiceGroup_3__pOSI__xBasicArrayList_String_int = 0
             EXIT FUNCTION
         END IF
-        GameDifficultyOptions__m_getChoiceGroup_3__pOSI = l_choiceGroup
+        GameDifficultyOptions__m_getChoiceGroup_3__pOSI__xBasicArrayList_String_int = l_choiceGroup
         EXIT FUNCTION
-    GameDifficultyOptions__m_getChoiceGroup_3__pOSI = 0
+    GameDifficultyOptions__m_getChoiceGroup_3__pOSI__xBasicArrayList_String_int = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameDifficultyOptions__m_setSelectedId_1__pI&& (this AS _INTEGER64, p_id AS _INTEGER64)

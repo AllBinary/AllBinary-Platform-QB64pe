@@ -54,7 +54,7 @@ FUNCTION ResolveCompleteMotionGestureListener__init_0&& (this AS _INTEGER64)
             ResolveCompleteMotionGestureListener__init_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addListener_1__hO(CompleteMotionGestureInputEventHandler__s_getInstance_0, GameKeyFromMotionGestureEventListener__new_0)
+        jdis = jm_addListener_1__hO__xGameKeyFromMotionGestureEventListener(CompleteMotionGestureInputEventHandler__s_getInstance_0, GameKeyFromMotionGestureEventListener__new_0)
         IF (jexc <> 0) THEN
             ResolveCompleteMotionGestureListener__init_0 = 0
             EXIT FUNCTION
@@ -74,7 +74,7 @@ FUNCTION ResolveCompleteMotionGestureListener__new_0&&
     ResolveCompleteMotionGestureListener__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ResolveCompleteMotionGestureListener__m_onMotionGestureCompleted_1__pO&& (this AS _INTEGER64, p_list AS _INTEGER64)
+FUNCTION ResolveCompleteMotionGestureListener__m_onMotionGestureCompleted_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_list AS _INTEGER64)
     DIM l_list AS _INTEGER64
     DIM l_configuration AS _INTEGER64
     DIM l_commandActionsList AS _INTEGER64
@@ -86,17 +86,17 @@ FUNCTION ResolveCompleteMotionGestureListener__m_onMotionGestureCompleted_1__pO&
     l_list = p_list
         l_configuration = MotionGestureConfigurationFactory__s_getInstance_0
         IF (jexc <> 0) THEN
-            ResolveCompleteMotionGestureListener__m_onMotionGestureCompleted_1__pO = 0
+            ResolveCompleteMotionGestureListener__m_onMotionGestureCompleted_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         l_commandActionsList = jm_getAssociateCommandActionsList_0((l_configuration))
         IF (jexc <> 0) THEN
-            ResolveCompleteMotionGestureListener__m_onMotionGestureCompleted_1__pO = 0
+            ResolveCompleteMotionGestureListener__m_onMotionGestureCompleted_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         l_size = jm_size_0((l_commandActionsList))
         IF (jexc <> 0) THEN
-            ResolveCompleteMotionGestureListener__m_onMotionGestureCompleted_1__pO = 0
+            ResolveCompleteMotionGestureListener__m_onMotionGestureCompleted_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         
@@ -114,12 +114,12 @@ FUNCTION ResolveCompleteMotionGestureListener__m_onMotionGestureCompleted_1__pO&
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_isMotionGestureArrayEquals_1__hO((l_association), (l_list)) = 1) THEN
+            IF (jm_isMotionGestureArrayEquals_1__hO__xBasicArrayList((l_association), (l_list)) = 1) THEN
                 l_completeMotionGestureInputEvent = jm_getCommandAction_0((l_association))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_fireEvent_1__hO(CompleteMotionGestureInputEventHandler__s_getInstance_0, (l_completeMotionGestureInputEvent))
+                jdis = jm_fireEvent_1__hO__xGameKeyCompleteMotionGestureInputEvent(CompleteMotionGestureInputEventHandler__s_getInstance_0, (l_completeMotionGestureInputEvent))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -127,10 +127,10 @@ FUNCTION ResolveCompleteMotionGestureListener__m_onMotionGestureCompleted_1__pO&
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            ResolveCompleteMotionGestureListener__m_onMotionGestureCompleted_1__pO = 0
+            ResolveCompleteMotionGestureListener__m_onMotionGestureCompleted_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
-    ResolveCompleteMotionGestureListener__m_onMotionGestureCompleted_1__pO = 0
+    ResolveCompleteMotionGestureListener__m_onMotionGestureCompleted_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
 

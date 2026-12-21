@@ -200,51 +200,51 @@ FUNCTION XmlRpcAbeClient__new_2&& (p_clientInfo AS _INTEGER64, p_remoteMethod AS
     XmlRpcAbeClient__new_2 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION XmlRpcAbeClient__m_get_1__pO&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
+FUNCTION XmlRpcAbeClient__m_get_1__pO__xAny&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     l_anyType = p_anyType
         jdis = ForcedLogUtil__s_log_2__hSO(jgetf_NOT_IMPLEMENTED(XmlRpcAbeClient__uget_commonStrings((this))), (this))
         IF (jexc <> 0) THEN
-            XmlRpcAbeClient__m_get_1__pO = 0
+            XmlRpcAbeClient__m_get_1__pO__xAny = 0
             EXIT FUNCTION
         END IF
-        XmlRpcAbeClient__m_get_1__pO = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)
+        XmlRpcAbeClient__m_get_1__pO__xAny = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)
         EXIT FUNCTION
-    XmlRpcAbeClient__m_get_1__pO = 0
+    XmlRpcAbeClient__m_get_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION XmlRpcAbeClient__m_tryAnother_1__pO&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
+FUNCTION XmlRpcAbeClient__m_tryAnother_1__pO__xAny&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     l_anyType = p_anyType
         IF (XmlRpcAbeClient__u_getServer_0((this)) < XmlRpcAbeClient__u_getMaxServers_0((this))) THEN
             jdis = jm_setServer_1__hI((this), ji((XmlRpcAbeClient__u_getServer_0((this)) + 1)))
             IF (jexc <> 0) THEN
-                XmlRpcAbeClient__m_tryAnother_1__pO = 0
+                XmlRpcAbeClient__m_tryAnother_1__pO__xAny = 0
                 EXIT FUNCTION
             END IF
         ELSE
             jdis = jm_setServer_1__hI((this), 0)
             IF (jexc <> 0) THEN
-                XmlRpcAbeClient__m_tryAnother_1__pO = 0
+                XmlRpcAbeClient__m_tryAnother_1__pO__xAny = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF ((XmlRpcAbeClient__u_getServer_0((this)) <> XmlRpcAbeClient__u_getStart_0((this))) _ANDALSO (jnot(XmlRpcAbeClient__u_isIsDone_0((this))) <> 0)) THEN
-            XmlRpcAbeClient__m_tryAnother_1__pO = jm_get_1__hO((this), (l_anyType))
+            XmlRpcAbeClient__m_tryAnother_1__pO__xAny = jm_get_1__hO__xAny((this), (l_anyType))
             EXIT FUNCTION
         ELSE
             jdis = jm_setIsDone_1__hZ((this), 1)
             IF (jexc <> 0) THEN
-                XmlRpcAbeClient__m_tryAnother_1__pO = 0
+                XmlRpcAbeClient__m_tryAnother_1__pO__xAny = 0
                 EXIT FUNCTION
             END IF
         END IF
         jdis = jthrow(Exception__new_1(jr_str("Tried All Servers But Still Failed")))
         IF (jexc <> 0) THEN
-            XmlRpcAbeClient__m_tryAnother_1__pO = 0
+            XmlRpcAbeClient__m_tryAnother_1__pO__xAny = 0
             EXIT FUNCTION
         END IF
-    XmlRpcAbeClient__m_tryAnother_1__pO = 0
+    XmlRpcAbeClient__m_tryAnother_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION XmlRpcAbeClient__m_getClientInfo_0&& (this AS _INTEGER64)
@@ -259,11 +259,11 @@ FUNCTION XmlRpcAbeClient__m_getClient_0&& (this AS _INTEGER64)
     XmlRpcAbeClient__m_getClient_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION XmlRpcAbeClient__m_setClient_1__pO&& (this AS _INTEGER64, p_client AS _INTEGER64)
+FUNCTION XmlRpcAbeClient__m_setClient_1__pO__xXmlRpcClient&& (this AS _INTEGER64, p_client AS _INTEGER64)
     DIM l_client AS _INTEGER64
     l_client = p_client
         jdis = XmlRpcAbeClient__uset_client((this), (l_client))
-    XmlRpcAbeClient__m_setClient_1__pO = 0
+    XmlRpcAbeClient__m_setClient_1__pO__xXmlRpcClient = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION XmlRpcAbeClient__m_getServer_0&& (this AS _INTEGER64)

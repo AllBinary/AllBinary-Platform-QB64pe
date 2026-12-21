@@ -76,10 +76,10 @@ FUNCTION AdConfiguration__m_getValidAdSpots_0&& (this AS _INTEGER64)
     AdConfiguration__m_getValidAdSpots_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AdConfiguration__m_process_1__pO&& (this AS _INTEGER64, p_gameState AS _INTEGER64)
+FUNCTION AdConfiguration__m_process_1__pO__xGameState&& (this AS _INTEGER64, p_gameState AS _INTEGER64)
     DIM l_gameState AS _INTEGER64
     l_gameState = p_gameState
-    AdConfiguration__m_process_1__pO = 0
+    AdConfiguration__m_process_1__pO__xGameState = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AdConfiguration__m_processDemo_1__pI&& (this AS _INTEGER64, p_state AS _INTEGER64)

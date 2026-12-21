@@ -57,12 +57,12 @@ FUNCTION ScreenRelationalUtil__s_getInstance_0&&
     ScreenRelationalUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ScreenRelationalUtil__m_getScaleImage_1__pO&& (this AS _INTEGER64, p_image AS _INTEGER64)
+FUNCTION ScreenRelationalUtil__m_getScaleImage_1__pO__xImage&& (this AS _INTEGER64, p_image AS _INTEGER64)
     DIM l_image AS _INTEGER64
     l_image = p_image
-        ScreenRelationalUtil__m_getScaleImage_1__pO = jm_getScaleWH_2__hII((this), jm_getWidth_0((l_image)), jm_getHeight_0((l_image)))
+        ScreenRelationalUtil__m_getScaleImage_1__pO__xImage = jm_getScaleWH_2__hII((this), jm_getWidth_0((l_image)), jm_getHeight_0((l_image)))
         EXIT FUNCTION
-    ScreenRelationalUtil__m_getScaleImage_1__pO = 0
+    ScreenRelationalUtil__m_getScaleImage_1__pO__xImage = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ScreenRelationalUtil__m_getScaleWH_2__pII&& (this AS _INTEGER64, p_aWidth AS _INTEGER64, p_aHeight AS _INTEGER64)

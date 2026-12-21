@@ -52,25 +52,25 @@ FUNCTION SimpleWeaponProperties__new_0&&
     SimpleWeaponProperties__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SimpleWeaponProperties__m_set_1__pO&& (this AS _INTEGER64, p_simpleWeaponProperties AS _INTEGER64)
+FUNCTION SimpleWeaponProperties__m_set_1__pO__xSimpleWeaponProperties&& (this AS _INTEGER64, p_simpleWeaponProperties AS _INTEGER64)
     DIM l_simpleWeaponProperties AS _INTEGER64
     l_simpleWeaponProperties = p_simpleWeaponProperties
         jdis = jm_setDamage_1__hI((this), jm_getDamage_0((l_simpleWeaponProperties)))
         IF (jexc <> 0) THEN
-            SimpleWeaponProperties__m_set_1__pO = 0
+            SimpleWeaponProperties__m_set_1__pO__xSimpleWeaponProperties = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setDissipation_1__hI((this), jm_getDissipation_0((l_simpleWeaponProperties)))
         IF (jexc <> 0) THEN
-            SimpleWeaponProperties__m_set_1__pO = 0
+            SimpleWeaponProperties__m_set_1__pO__xSimpleWeaponProperties = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setRange_1__hI((this), jm_getRange_0((l_simpleWeaponProperties)))
         IF (jexc <> 0) THEN
-            SimpleWeaponProperties__m_set_1__pO = 0
+            SimpleWeaponProperties__m_set_1__pO__xSimpleWeaponProperties = 0
             EXIT FUNCTION
         END IF
-    SimpleWeaponProperties__m_set_1__pO = 0
+    SimpleWeaponProperties__m_set_1__pO__xSimpleWeaponProperties = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SimpleWeaponProperties__m_setDamage_1__pI&& (this AS _INTEGER64, p_damage AS _INTEGER64)

@@ -176,7 +176,7 @@ FUNCTION NullGL10__m_glColorMask_4__pZZZZ&& (this AS _INTEGER64, p_red AS _INTEG
     NullGL10__m_glColorMask_4__pZZZZ = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullGL10__m_glColorPointer_4__pIIIO&& (this AS _INTEGER64, p_size AS _INTEGER64, p_type AS _INTEGER64, p_stride AS _INTEGER64, p_pointer AS _INTEGER64)
+FUNCTION NullGL10__m_glColorPointer_4__pIIIO__xint_int_int_Buffer&& (this AS _INTEGER64, p_size AS _INTEGER64, p_type AS _INTEGER64, p_stride AS _INTEGER64, p_pointer AS _INTEGER64)
     DIM l_size AS _INTEGER64
     DIM l_type AS _INTEGER64
     DIM l_stride AS _INTEGER64
@@ -185,12 +185,12 @@ FUNCTION NullGL10__m_glColorPointer_4__pIIIO&& (this AS _INTEGER64, p_size AS _I
     l_type = p_type
     l_stride = p_stride
     l_pointer = p_pointer
-        NullGL10__m_glColorPointer_4__pIIIO = 0
+        NullGL10__m_glColorPointer_4__pIIIO__xint_int_int_Buffer = 0
         EXIT FUNCTION
-    NullGL10__m_glColorPointer_4__pIIIO = 0
+    NullGL10__m_glColorPointer_4__pIIIO__xint_int_int_Buffer = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullGL10__m_glCompressedTexImage2D_8__pIIIIIIIO&& (this AS _INTEGER64, p_target AS _INTEGER64, p_level AS _INTEGER64, p_internalformat AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64, p_border AS _INTEGER64, p_imageSize AS _INTEGER64, p_data AS _INTEGER64)
+FUNCTION NullGL10__m_glCompressedTexImage2D_8__pIIIIIIIO__xint_int_int_int_int_int_int_Buffer&& (this AS _INTEGER64, p_target AS _INTEGER64, p_level AS _INTEGER64, p_internalformat AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64, p_border AS _INTEGER64, p_imageSize AS _INTEGER64, p_data AS _INTEGER64)
     DIM l_target AS _INTEGER64
     DIM l_level AS _INTEGER64
     DIM l_internalformat AS _INTEGER64
@@ -207,12 +207,12 @@ FUNCTION NullGL10__m_glCompressedTexImage2D_8__pIIIIIIIO&& (this AS _INTEGER64, 
     l_border = p_border
     l_imageSize = p_imageSize
     l_data = p_data
-        NullGL10__m_glCompressedTexImage2D_8__pIIIIIIIO = 0
+        NullGL10__m_glCompressedTexImage2D_8__pIIIIIIIO__xint_int_int_int_int_int_int_Buffer = 0
         EXIT FUNCTION
-    NullGL10__m_glCompressedTexImage2D_8__pIIIIIIIO = 0
+    NullGL10__m_glCompressedTexImage2D_8__pIIIIIIIO__xint_int_int_int_int_int_int_Buffer = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullGL10__m_glCompressedTexSubImage2D_9__pIIIIIIIIO&& (this AS _INTEGER64, p_target AS _INTEGER64, p_level AS _INTEGER64, p_xoffset AS _INTEGER64, p_yoffset AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64, p_format AS _INTEGER64, p_imageSize AS _INTEGER64, p_data AS _INTEGER64)
+FUNCTION NullGL10__m_glCompressedTexSubImage2D_9__pIIIIIIIIO__xint_int_int_int_int_int_int_int_Buffer&& (this AS _INTEGER64, p_target AS _INTEGER64, p_level AS _INTEGER64, p_xoffset AS _INTEGER64, p_yoffset AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64, p_format AS _INTEGER64, p_imageSize AS _INTEGER64, p_data AS _INTEGER64)
     DIM l_target AS _INTEGER64
     DIM l_level AS _INTEGER64
     DIM l_xoffset AS _INTEGER64
@@ -231,9 +231,9 @@ FUNCTION NullGL10__m_glCompressedTexSubImage2D_9__pIIIIIIIIO&& (this AS _INTEGER
     l_format = p_format
     l_imageSize = p_imageSize
     l_data = p_data
-        NullGL10__m_glCompressedTexSubImage2D_9__pIIIIIIIIO = 0
+        NullGL10__m_glCompressedTexSubImage2D_9__pIIIIIIIIO__xint_int_int_int_int_int_int_int_Buffer = 0
         EXIT FUNCTION
-    NullGL10__m_glCompressedTexSubImage2D_9__pIIIIIIIIO = 0
+    NullGL10__m_glCompressedTexSubImage2D_9__pIIIIIIIIO__xint_int_int_int_int_int_int_int_Buffer = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullGL10__m_glCopyTexImage2D_8__pIIIIIIII&& (this AS _INTEGER64, p_target AS _INTEGER64, p_level AS _INTEGER64, p_internalformat AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64, p_border AS _INTEGER64)
@@ -288,26 +288,26 @@ FUNCTION NullGL10__m_glCullFace_1__pI&& (this AS _INTEGER64, p_mode AS _INTEGER6
     NullGL10__m_glCullFace_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullGL10__m_glDeleteTextures_3__pIAI&& (this AS _INTEGER64, p_n AS _INTEGER64, p_textures AS _INTEGER64, p_offset AS _INTEGER64)
+FUNCTION NullGL10__m_glDeleteTextures_3__pIAI__xint_intA_int&& (this AS _INTEGER64, p_n AS _INTEGER64, p_textures AS _INTEGER64, p_offset AS _INTEGER64)
     DIM l_n AS _INTEGER64
     DIM l_textures AS _INTEGER64
     DIM l_offset AS _INTEGER64
     l_n = p_n
     l_textures = p_textures
     l_offset = p_offset
-        NullGL10__m_glDeleteTextures_3__pIAI = 0
+        NullGL10__m_glDeleteTextures_3__pIAI__xint_intA_int = 0
         EXIT FUNCTION
-    NullGL10__m_glDeleteTextures_3__pIAI = 0
+    NullGL10__m_glDeleteTextures_3__pIAI__xint_intA_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullGL10__m_glDeleteTextures_2__pIO&& (this AS _INTEGER64, p_n AS _INTEGER64, p_textures AS _INTEGER64)
+FUNCTION NullGL10__m_glDeleteTextures_2__pIO__xint_IntBuffer&& (this AS _INTEGER64, p_n AS _INTEGER64, p_textures AS _INTEGER64)
     DIM l_n AS _INTEGER64
     DIM l_textures AS _INTEGER64
     l_n = p_n
     l_textures = p_textures
-        NullGL10__m_glDeleteTextures_2__pIO = 0
+        NullGL10__m_glDeleteTextures_2__pIO__xint_IntBuffer = 0
         EXIT FUNCTION
-    NullGL10__m_glDeleteTextures_2__pIO = 0
+    NullGL10__m_glDeleteTextures_2__pIO__xint_IntBuffer = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullGL10__m_glDepthFunc_1__pI&& (this AS _INTEGER64, p_func AS _INTEGER64)
@@ -364,7 +364,7 @@ FUNCTION NullGL10__m_glDrawArrays_3__pIII&& (this AS _INTEGER64, p_mode AS _INTE
     NullGL10__m_glDrawArrays_3__pIII = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullGL10__m_glDrawElements_4__pIIIO&& (this AS _INTEGER64, p_mode AS _INTEGER64, p_count AS _INTEGER64, p_type AS _INTEGER64, p_indices AS _INTEGER64)
+FUNCTION NullGL10__m_glDrawElements_4__pIIIO__xint_int_int_Buffer&& (this AS _INTEGER64, p_mode AS _INTEGER64, p_count AS _INTEGER64, p_type AS _INTEGER64, p_indices AS _INTEGER64)
     DIM l_mode AS _INTEGER64
     DIM l_count AS _INTEGER64
     DIM l_type AS _INTEGER64
@@ -373,9 +373,9 @@ FUNCTION NullGL10__m_glDrawElements_4__pIIIO&& (this AS _INTEGER64, p_mode AS _I
     l_count = p_count
     l_type = p_type
     l_indices = p_indices
-        NullGL10__m_glDrawElements_4__pIIIO = 0
+        NullGL10__m_glDrawElements_4__pIIIO__xint_int_int_Buffer = 0
         EXIT FUNCTION
-    NullGL10__m_glDrawElements_4__pIIIO = 0
+    NullGL10__m_glDrawElements_4__pIIIO__xint_int_int_Buffer = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullGL10__m_glEnable_1__pI&& (this AS _INTEGER64, p_cap AS _INTEGER64)
@@ -416,26 +416,26 @@ FUNCTION NullGL10__m_glFogf_2__pID&& (this AS _INTEGER64, p_pname AS _INTEGER64,
     NullGL10__m_glFogf_2__pID = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullGL10__m_glFogfv_3__pIAI&& (this AS _INTEGER64, p_pname AS _INTEGER64, p_params AS _INTEGER64, p_offset AS _INTEGER64)
+FUNCTION NullGL10__m_glFogfv_3__pIAI__xint_floatA_int&& (this AS _INTEGER64, p_pname AS _INTEGER64, p_params AS _INTEGER64, p_offset AS _INTEGER64)
     DIM l_pname AS _INTEGER64
     DIM l_params AS _INTEGER64
     DIM l_offset AS _INTEGER64
     l_pname = p_pname
     l_params = p_params
     l_offset = p_offset
-        NullGL10__m_glFogfv_3__pIAI = 0
+        NullGL10__m_glFogfv_3__pIAI__xint_floatA_int = 0
         EXIT FUNCTION
-    NullGL10__m_glFogfv_3__pIAI = 0
+    NullGL10__m_glFogfv_3__pIAI__xint_floatA_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullGL10__m_glFogfv_2__pIO&& (this AS _INTEGER64, p_pname AS _INTEGER64, p_params AS _INTEGER64)
+FUNCTION NullGL10__m_glFogfv_2__pIO__xint_FloatBuffer&& (this AS _INTEGER64, p_pname AS _INTEGER64, p_params AS _INTEGER64)
     DIM l_pname AS _INTEGER64
     DIM l_params AS _INTEGER64
     l_pname = p_pname
     l_params = p_params
-        NullGL10__m_glFogfv_2__pIO = 0
+        NullGL10__m_glFogfv_2__pIO__xint_FloatBuffer = 0
         EXIT FUNCTION
-    NullGL10__m_glFogfv_2__pIO = 0
+    NullGL10__m_glFogfv_2__pIO__xint_FloatBuffer = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullGL10__m_glFrontFace_1__pI&& (this AS _INTEGER64, p_mode AS _INTEGER64)
@@ -464,26 +464,26 @@ FUNCTION NullGL10__m_glFrustumf_6__pDDDDDD&& (this AS _INTEGER64, p_left AS _INT
     NullGL10__m_glFrustumf_6__pDDDDDD = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullGL10__m_glGenTextures_3__pIAI&& (this AS _INTEGER64, p_n AS _INTEGER64, p_textures AS _INTEGER64, p_offset AS _INTEGER64)
+FUNCTION NullGL10__m_glGenTextures_3__pIAI__xint_intA_int&& (this AS _INTEGER64, p_n AS _INTEGER64, p_textures AS _INTEGER64, p_offset AS _INTEGER64)
     DIM l_n AS _INTEGER64
     DIM l_textures AS _INTEGER64
     DIM l_offset AS _INTEGER64
     l_n = p_n
     l_textures = p_textures
     l_offset = p_offset
-        NullGL10__m_glGenTextures_3__pIAI = 0
+        NullGL10__m_glGenTextures_3__pIAI__xint_intA_int = 0
         EXIT FUNCTION
-    NullGL10__m_glGenTextures_3__pIAI = 0
+    NullGL10__m_glGenTextures_3__pIAI__xint_intA_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullGL10__m_glGenTextures_2__pIO&& (this AS _INTEGER64, p_n AS _INTEGER64, p_textures AS _INTEGER64)
+FUNCTION NullGL10__m_glGenTextures_2__pIO__xint_IntBuffer&& (this AS _INTEGER64, p_n AS _INTEGER64, p_textures AS _INTEGER64)
     DIM l_n AS _INTEGER64
     DIM l_textures AS _INTEGER64
     l_n = p_n
     l_textures = p_textures
-        NullGL10__m_glGenTextures_2__pIO = 0
+        NullGL10__m_glGenTextures_2__pIO__xint_IntBuffer = 0
         EXIT FUNCTION
-    NullGL10__m_glGenTextures_2__pIO = 0
+    NullGL10__m_glGenTextures_2__pIO__xint_IntBuffer = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullGL10__m_glGetError_0&& (this AS _INTEGER64)
@@ -492,26 +492,26 @@ FUNCTION NullGL10__m_glGetError_0&& (this AS _INTEGER64)
     NullGL10__m_glGetError_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullGL10__m_glGetIntegerv_3__pIAI&& (this AS _INTEGER64, p_pname AS _INTEGER64, p_params AS _INTEGER64, p_offset AS _INTEGER64)
+FUNCTION NullGL10__m_glGetIntegerv_3__pIAI__xint_intA_int&& (this AS _INTEGER64, p_pname AS _INTEGER64, p_params AS _INTEGER64, p_offset AS _INTEGER64)
     DIM l_pname AS _INTEGER64
     DIM l_params AS _INTEGER64
     DIM l_offset AS _INTEGER64
     l_pname = p_pname
     l_params = p_params
     l_offset = p_offset
-        NullGL10__m_glGetIntegerv_3__pIAI = 0
+        NullGL10__m_glGetIntegerv_3__pIAI__xint_intA_int = 0
         EXIT FUNCTION
-    NullGL10__m_glGetIntegerv_3__pIAI = 0
+    NullGL10__m_glGetIntegerv_3__pIAI__xint_intA_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullGL10__m_glGetIntegerv_2__pIO&& (this AS _INTEGER64, p_pname AS _INTEGER64, p_params AS _INTEGER64)
+FUNCTION NullGL10__m_glGetIntegerv_2__pIO__xint_IntBuffer&& (this AS _INTEGER64, p_pname AS _INTEGER64, p_params AS _INTEGER64)
     DIM l_pname AS _INTEGER64
     DIM l_params AS _INTEGER64
     l_pname = p_pname
     l_params = p_params
-        NullGL10__m_glGetIntegerv_2__pIO = 0
+        NullGL10__m_glGetIntegerv_2__pIO__xint_IntBuffer = 0
         EXIT FUNCTION
-    NullGL10__m_glGetIntegerv_2__pIO = 0
+    NullGL10__m_glGetIntegerv_2__pIO__xint_IntBuffer = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullGL10__m_glGetString_1__pI&& (this AS _INTEGER64, p_name AS _INTEGER64)
@@ -542,26 +542,26 @@ FUNCTION NullGL10__m_glLightModelf_2__pID&& (this AS _INTEGER64, p_pname AS _INT
     NullGL10__m_glLightModelf_2__pID = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullGL10__m_glLightModelfv_3__pIAI&& (this AS _INTEGER64, p_pname AS _INTEGER64, p_params AS _INTEGER64, p_offset AS _INTEGER64)
+FUNCTION NullGL10__m_glLightModelfv_3__pIAI__xint_floatA_int&& (this AS _INTEGER64, p_pname AS _INTEGER64, p_params AS _INTEGER64, p_offset AS _INTEGER64)
     DIM l_pname AS _INTEGER64
     DIM l_params AS _INTEGER64
     DIM l_offset AS _INTEGER64
     l_pname = p_pname
     l_params = p_params
     l_offset = p_offset
-        NullGL10__m_glLightModelfv_3__pIAI = 0
+        NullGL10__m_glLightModelfv_3__pIAI__xint_floatA_int = 0
         EXIT FUNCTION
-    NullGL10__m_glLightModelfv_3__pIAI = 0
+    NullGL10__m_glLightModelfv_3__pIAI__xint_floatA_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullGL10__m_glLightModelfv_2__pIO&& (this AS _INTEGER64, p_pname AS _INTEGER64, p_params AS _INTEGER64)
+FUNCTION NullGL10__m_glLightModelfv_2__pIO__xint_FloatBuffer&& (this AS _INTEGER64, p_pname AS _INTEGER64, p_params AS _INTEGER64)
     DIM l_pname AS _INTEGER64
     DIM l_params AS _INTEGER64
     l_pname = p_pname
     l_params = p_params
-        NullGL10__m_glLightModelfv_2__pIO = 0
+        NullGL10__m_glLightModelfv_2__pIO__xint_FloatBuffer = 0
         EXIT FUNCTION
-    NullGL10__m_glLightModelfv_2__pIO = 0
+    NullGL10__m_glLightModelfv_2__pIO__xint_FloatBuffer = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullGL10__m_glLightf_3__pIID&& (this AS _INTEGER64, p_light AS _INTEGER64, p_pname AS _INTEGER64, p_param AS _INTEGER64)
@@ -576,7 +576,7 @@ FUNCTION NullGL10__m_glLightf_3__pIID&& (this AS _INTEGER64, p_light AS _INTEGER
     NullGL10__m_glLightf_3__pIID = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullGL10__m_glLightfv_4__pIIAI&& (this AS _INTEGER64, p_light AS _INTEGER64, p_pname AS _INTEGER64, p_params AS _INTEGER64, p_offset AS _INTEGER64)
+FUNCTION NullGL10__m_glLightfv_4__pIIAI__xint_int_floatA_int&& (this AS _INTEGER64, p_light AS _INTEGER64, p_pname AS _INTEGER64, p_params AS _INTEGER64, p_offset AS _INTEGER64)
     DIM l_light AS _INTEGER64
     DIM l_pname AS _INTEGER64
     DIM l_params AS _INTEGER64
@@ -585,21 +585,21 @@ FUNCTION NullGL10__m_glLightfv_4__pIIAI&& (this AS _INTEGER64, p_light AS _INTEG
     l_pname = p_pname
     l_params = p_params
     l_offset = p_offset
-        NullGL10__m_glLightfv_4__pIIAI = 0
+        NullGL10__m_glLightfv_4__pIIAI__xint_int_floatA_int = 0
         EXIT FUNCTION
-    NullGL10__m_glLightfv_4__pIIAI = 0
+    NullGL10__m_glLightfv_4__pIIAI__xint_int_floatA_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullGL10__m_glLightfv_3__pIIO&& (this AS _INTEGER64, p_light AS _INTEGER64, p_pname AS _INTEGER64, p_params AS _INTEGER64)
+FUNCTION NullGL10__m_glLightfv_3__pIIO__xint_int_FloatBuffer&& (this AS _INTEGER64, p_light AS _INTEGER64, p_pname AS _INTEGER64, p_params AS _INTEGER64)
     DIM l_light AS _INTEGER64
     DIM l_pname AS _INTEGER64
     DIM l_params AS _INTEGER64
     l_light = p_light
     l_pname = p_pname
     l_params = p_params
-        NullGL10__m_glLightfv_3__pIIO = 0
+        NullGL10__m_glLightfv_3__pIIO__xint_int_FloatBuffer = 0
         EXIT FUNCTION
-    NullGL10__m_glLightfv_3__pIIO = 0
+    NullGL10__m_glLightfv_3__pIIO__xint_int_FloatBuffer = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullGL10__m_glLineWidth_1__pD&& (this AS _INTEGER64, p_width AS _INTEGER64)
@@ -616,22 +616,22 @@ FUNCTION NullGL10__m_glLoadIdentity_0&& (this AS _INTEGER64)
     NullGL10__m_glLoadIdentity_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullGL10__m_glLoadMatrixf_2__pAI&& (this AS _INTEGER64, p_m AS _INTEGER64, p_offset AS _INTEGER64)
+FUNCTION NullGL10__m_glLoadMatrixf_2__pAI__xfloatA_int&& (this AS _INTEGER64, p_m AS _INTEGER64, p_offset AS _INTEGER64)
     DIM l_m AS _INTEGER64
     DIM l_offset AS _INTEGER64
     l_m = p_m
     l_offset = p_offset
-        NullGL10__m_glLoadMatrixf_2__pAI = 0
+        NullGL10__m_glLoadMatrixf_2__pAI__xfloatA_int = 0
         EXIT FUNCTION
-    NullGL10__m_glLoadMatrixf_2__pAI = 0
+    NullGL10__m_glLoadMatrixf_2__pAI__xfloatA_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullGL10__m_glLoadMatrixf_1__pO&& (this AS _INTEGER64, p_m AS _INTEGER64)
+FUNCTION NullGL10__m_glLoadMatrixf_1__pO__xFloatBuffer&& (this AS _INTEGER64, p_m AS _INTEGER64)
     DIM l_m AS _INTEGER64
     l_m = p_m
-        NullGL10__m_glLoadMatrixf_1__pO = 0
+        NullGL10__m_glLoadMatrixf_1__pO__xFloatBuffer = 0
         EXIT FUNCTION
-    NullGL10__m_glLoadMatrixf_1__pO = 0
+    NullGL10__m_glLoadMatrixf_1__pO__xFloatBuffer = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullGL10__m_glLogicOp_1__pI&& (this AS _INTEGER64, p_opcode AS _INTEGER64)
@@ -654,7 +654,7 @@ FUNCTION NullGL10__m_glMaterialf_3__pIID&& (this AS _INTEGER64, p_face AS _INTEG
     NullGL10__m_glMaterialf_3__pIID = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullGL10__m_glMaterialfv_4__pIIAI&& (this AS _INTEGER64, p_face AS _INTEGER64, p_pname AS _INTEGER64, p_params AS _INTEGER64, p_offset AS _INTEGER64)
+FUNCTION NullGL10__m_glMaterialfv_4__pIIAI__xint_int_floatA_int&& (this AS _INTEGER64, p_face AS _INTEGER64, p_pname AS _INTEGER64, p_params AS _INTEGER64, p_offset AS _INTEGER64)
     DIM l_face AS _INTEGER64
     DIM l_pname AS _INTEGER64
     DIM l_params AS _INTEGER64
@@ -663,21 +663,21 @@ FUNCTION NullGL10__m_glMaterialfv_4__pIIAI&& (this AS _INTEGER64, p_face AS _INT
     l_pname = p_pname
     l_params = p_params
     l_offset = p_offset
-        NullGL10__m_glMaterialfv_4__pIIAI = 0
+        NullGL10__m_glMaterialfv_4__pIIAI__xint_int_floatA_int = 0
         EXIT FUNCTION
-    NullGL10__m_glMaterialfv_4__pIIAI = 0
+    NullGL10__m_glMaterialfv_4__pIIAI__xint_int_floatA_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullGL10__m_glMaterialfv_3__pIIO&& (this AS _INTEGER64, p_face AS _INTEGER64, p_pname AS _INTEGER64, p_params AS _INTEGER64)
+FUNCTION NullGL10__m_glMaterialfv_3__pIIO__xint_int_FloatBuffer&& (this AS _INTEGER64, p_face AS _INTEGER64, p_pname AS _INTEGER64, p_params AS _INTEGER64)
     DIM l_face AS _INTEGER64
     DIM l_pname AS _INTEGER64
     DIM l_params AS _INTEGER64
     l_face = p_face
     l_pname = p_pname
     l_params = p_params
-        NullGL10__m_glMaterialfv_3__pIIO = 0
+        NullGL10__m_glMaterialfv_3__pIIO__xint_int_FloatBuffer = 0
         EXIT FUNCTION
-    NullGL10__m_glMaterialfv_3__pIIO = 0
+    NullGL10__m_glMaterialfv_3__pIIO__xint_int_FloatBuffer = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullGL10__m_glMatrixMode_1__pI&& (this AS _INTEGER64, p_mode AS _INTEGER64)
@@ -688,22 +688,22 @@ FUNCTION NullGL10__m_glMatrixMode_1__pI&& (this AS _INTEGER64, p_mode AS _INTEGE
     NullGL10__m_glMatrixMode_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullGL10__m_glMultMatrixf_2__pAI&& (this AS _INTEGER64, p_m AS _INTEGER64, p_offset AS _INTEGER64)
+FUNCTION NullGL10__m_glMultMatrixf_2__pAI__xfloatA_int&& (this AS _INTEGER64, p_m AS _INTEGER64, p_offset AS _INTEGER64)
     DIM l_m AS _INTEGER64
     DIM l_offset AS _INTEGER64
     l_m = p_m
     l_offset = p_offset
-        NullGL10__m_glMultMatrixf_2__pAI = 0
+        NullGL10__m_glMultMatrixf_2__pAI__xfloatA_int = 0
         EXIT FUNCTION
-    NullGL10__m_glMultMatrixf_2__pAI = 0
+    NullGL10__m_glMultMatrixf_2__pAI__xfloatA_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullGL10__m_glMultMatrixf_1__pO&& (this AS _INTEGER64, p_m AS _INTEGER64)
+FUNCTION NullGL10__m_glMultMatrixf_1__pO__xFloatBuffer&& (this AS _INTEGER64, p_m AS _INTEGER64)
     DIM l_m AS _INTEGER64
     l_m = p_m
-        NullGL10__m_glMultMatrixf_1__pO = 0
+        NullGL10__m_glMultMatrixf_1__pO__xFloatBuffer = 0
         EXIT FUNCTION
-    NullGL10__m_glMultMatrixf_1__pO = 0
+    NullGL10__m_glMultMatrixf_1__pO__xFloatBuffer = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullGL10__m_glMultiTexCoord4f_5__pIDDDD&& (this AS _INTEGER64, p_target AS _INTEGER64, p_s AS _INTEGER64, p_t AS _INTEGER64, p_r AS _INTEGER64, p_q AS _INTEGER64)
@@ -734,16 +734,16 @@ FUNCTION NullGL10__m_glNormal3f_3__pDDD&& (this AS _INTEGER64, p_nx AS _INTEGER6
     NullGL10__m_glNormal3f_3__pDDD = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullGL10__m_glNormalPointer_3__pIIO&& (this AS _INTEGER64, p_type AS _INTEGER64, p_stride AS _INTEGER64, p_pointer AS _INTEGER64)
+FUNCTION NullGL10__m_glNormalPointer_3__pIIO__xint_int_Buffer&& (this AS _INTEGER64, p_type AS _INTEGER64, p_stride AS _INTEGER64, p_pointer AS _INTEGER64)
     DIM l_type AS _INTEGER64
     DIM l_stride AS _INTEGER64
     DIM l_pointer AS _INTEGER64
     l_type = p_type
     l_stride = p_stride
     l_pointer = p_pointer
-        NullGL10__m_glNormalPointer_3__pIIO = 0
+        NullGL10__m_glNormalPointer_3__pIIO__xint_int_Buffer = 0
         EXIT FUNCTION
-    NullGL10__m_glNormalPointer_3__pIIO = 0
+    NullGL10__m_glNormalPointer_3__pIIO__xint_int_Buffer = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullGL10__m_glOrthof_6__pDDDDDD&& (this AS _INTEGER64, p_left AS _INTEGER64, p_right AS _INTEGER64, p_bottom AS _INTEGER64, p_top AS _INTEGER64, p_zNear AS _INTEGER64, p_zFar AS _INTEGER64)
@@ -804,7 +804,7 @@ FUNCTION NullGL10__m_glPushMatrix_0&& (this AS _INTEGER64)
     NullGL10__m_glPushMatrix_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullGL10__m_glReadPixels_7__pIIIIIIO&& (this AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64, p_format AS _INTEGER64, p_type AS _INTEGER64, p_pixels AS _INTEGER64)
+FUNCTION NullGL10__m_glReadPixels_7__pIIIIIIO__xint_int_int_int_int_int_Buffer&& (this AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64, p_format AS _INTEGER64, p_type AS _INTEGER64, p_pixels AS _INTEGER64)
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
     DIM l_width AS _INTEGER64
@@ -819,9 +819,9 @@ FUNCTION NullGL10__m_glReadPixels_7__pIIIIIIO&& (this AS _INTEGER64, p_x AS _INT
     l_format = p_format
     l_type = p_type
     l_pixels = p_pixels
-        NullGL10__m_glReadPixels_7__pIIIIIIO = 0
+        NullGL10__m_glReadPixels_7__pIIIIIIO__xint_int_int_int_int_int_Buffer = 0
         EXIT FUNCTION
-    NullGL10__m_glReadPixels_7__pIIIIIIO = 0
+    NullGL10__m_glReadPixels_7__pIIIIIIO__xint_int_int_int_int_int_Buffer = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullGL10__m_glRotatef_4__pDDDD&& (this AS _INTEGER64, p_angle AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64, p_z AS _INTEGER64)
@@ -940,7 +940,7 @@ FUNCTION NullGL10__m_glStencilOp_3__pIII&& (this AS _INTEGER64, p_fail AS _INTEG
     NullGL10__m_glStencilOp_3__pIII = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullGL10__m_glTexCoordPointer_4__pIIIO&& (this AS _INTEGER64, p_size AS _INTEGER64, p_type AS _INTEGER64, p_stride AS _INTEGER64, p_pointer AS _INTEGER64)
+FUNCTION NullGL10__m_glTexCoordPointer_4__pIIIO__xint_int_int_Buffer&& (this AS _INTEGER64, p_size AS _INTEGER64, p_type AS _INTEGER64, p_stride AS _INTEGER64, p_pointer AS _INTEGER64)
     DIM l_size AS _INTEGER64
     DIM l_type AS _INTEGER64
     DIM l_stride AS _INTEGER64
@@ -949,9 +949,9 @@ FUNCTION NullGL10__m_glTexCoordPointer_4__pIIIO&& (this AS _INTEGER64, p_size AS
     l_type = p_type
     l_stride = p_stride
     l_pointer = p_pointer
-        NullGL10__m_glTexCoordPointer_4__pIIIO = 0
+        NullGL10__m_glTexCoordPointer_4__pIIIO__xint_int_int_Buffer = 0
         EXIT FUNCTION
-    NullGL10__m_glTexCoordPointer_4__pIIIO = 0
+    NullGL10__m_glTexCoordPointer_4__pIIIO__xint_int_int_Buffer = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullGL10__m_glTexEnvf_3__pIID&& (this AS _INTEGER64, p_target AS _INTEGER64, p_pname AS _INTEGER64, p_param AS _INTEGER64)
@@ -966,7 +966,7 @@ FUNCTION NullGL10__m_glTexEnvf_3__pIID&& (this AS _INTEGER64, p_target AS _INTEG
     NullGL10__m_glTexEnvf_3__pIID = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullGL10__m_glTexEnvfv_4__pIIAI&& (this AS _INTEGER64, p_target AS _INTEGER64, p_pname AS _INTEGER64, p_params AS _INTEGER64, p_offset AS _INTEGER64)
+FUNCTION NullGL10__m_glTexEnvfv_4__pIIAI__xint_int_floatA_int&& (this AS _INTEGER64, p_target AS _INTEGER64, p_pname AS _INTEGER64, p_params AS _INTEGER64, p_offset AS _INTEGER64)
     DIM l_target AS _INTEGER64
     DIM l_pname AS _INTEGER64
     DIM l_params AS _INTEGER64
@@ -975,24 +975,24 @@ FUNCTION NullGL10__m_glTexEnvfv_4__pIIAI&& (this AS _INTEGER64, p_target AS _INT
     l_pname = p_pname
     l_params = p_params
     l_offset = p_offset
-        NullGL10__m_glTexEnvfv_4__pIIAI = 0
+        NullGL10__m_glTexEnvfv_4__pIIAI__xint_int_floatA_int = 0
         EXIT FUNCTION
-    NullGL10__m_glTexEnvfv_4__pIIAI = 0
+    NullGL10__m_glTexEnvfv_4__pIIAI__xint_int_floatA_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullGL10__m_glTexEnvfv_3__pIIO&& (this AS _INTEGER64, p_target AS _INTEGER64, p_pname AS _INTEGER64, p_params AS _INTEGER64)
+FUNCTION NullGL10__m_glTexEnvfv_3__pIIO__xint_int_FloatBuffer&& (this AS _INTEGER64, p_target AS _INTEGER64, p_pname AS _INTEGER64, p_params AS _INTEGER64)
     DIM l_target AS _INTEGER64
     DIM l_pname AS _INTEGER64
     DIM l_params AS _INTEGER64
     l_target = p_target
     l_pname = p_pname
     l_params = p_params
-        NullGL10__m_glTexEnvfv_3__pIIO = 0
+        NullGL10__m_glTexEnvfv_3__pIIO__xint_int_FloatBuffer = 0
         EXIT FUNCTION
-    NullGL10__m_glTexEnvfv_3__pIIO = 0
+    NullGL10__m_glTexEnvfv_3__pIIO__xint_int_FloatBuffer = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullGL10__m_glTexImage2D_9__pIIIIIIIIO&& (this AS _INTEGER64, p_target AS _INTEGER64, p_level AS _INTEGER64, p_internalformat AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64, p_border AS _INTEGER64, p_format AS _INTEGER64, p_type AS _INTEGER64, p_pixels AS _INTEGER64)
+FUNCTION NullGL10__m_glTexImage2D_9__pIIIIIIIIO__xint_int_int_int_int_int_int_int_Buffer&& (this AS _INTEGER64, p_target AS _INTEGER64, p_level AS _INTEGER64, p_internalformat AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64, p_border AS _INTEGER64, p_format AS _INTEGER64, p_type AS _INTEGER64, p_pixels AS _INTEGER64)
     DIM l_target AS _INTEGER64
     DIM l_level AS _INTEGER64
     DIM l_internalformat AS _INTEGER64
@@ -1011,9 +1011,9 @@ FUNCTION NullGL10__m_glTexImage2D_9__pIIIIIIIIO&& (this AS _INTEGER64, p_target 
     l_format = p_format
     l_type = p_type
     l_pixels = p_pixels
-        NullGL10__m_glTexImage2D_9__pIIIIIIIIO = 0
+        NullGL10__m_glTexImage2D_9__pIIIIIIIIO__xint_int_int_int_int_int_int_int_Buffer = 0
         EXIT FUNCTION
-    NullGL10__m_glTexImage2D_9__pIIIIIIIIO = 0
+    NullGL10__m_glTexImage2D_9__pIIIIIIIIO__xint_int_int_int_int_int_int_int_Buffer = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullGL10__m_glTexParameterf_3__pIID&& (this AS _INTEGER64, p_target AS _INTEGER64, p_pname AS _INTEGER64, p_param AS _INTEGER64)
@@ -1040,7 +1040,7 @@ FUNCTION NullGL10__m_glTexParameteri_3__pIII&& (this AS _INTEGER64, p_target AS 
     NullGL10__m_glTexParameteri_3__pIII = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullGL10__m_glTexSubImage2D_9__pIIIIIIIIO&& (this AS _INTEGER64, p_target AS _INTEGER64, p_level AS _INTEGER64, p_xoffset AS _INTEGER64, p_yoffset AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64, p_format AS _INTEGER64, p_type AS _INTEGER64, p_pixels AS _INTEGER64)
+FUNCTION NullGL10__m_glTexSubImage2D_9__pIIIIIIIIO__xint_int_int_int_int_int_int_int_Buffer&& (this AS _INTEGER64, p_target AS _INTEGER64, p_level AS _INTEGER64, p_xoffset AS _INTEGER64, p_yoffset AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64, p_format AS _INTEGER64, p_type AS _INTEGER64, p_pixels AS _INTEGER64)
     DIM l_target AS _INTEGER64
     DIM l_level AS _INTEGER64
     DIM l_xoffset AS _INTEGER64
@@ -1059,9 +1059,9 @@ FUNCTION NullGL10__m_glTexSubImage2D_9__pIIIIIIIIO&& (this AS _INTEGER64, p_targ
     l_format = p_format
     l_type = p_type
     l_pixels = p_pixels
-        NullGL10__m_glTexSubImage2D_9__pIIIIIIIIO = 0
+        NullGL10__m_glTexSubImage2D_9__pIIIIIIIIO__xint_int_int_int_int_int_int_int_Buffer = 0
         EXIT FUNCTION
-    NullGL10__m_glTexSubImage2D_9__pIIIIIIIIO = 0
+    NullGL10__m_glTexSubImage2D_9__pIIIIIIIIO__xint_int_int_int_int_int_int_int_Buffer = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullGL10__m_glTranslatef_3__pDDD&& (this AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64, p_z AS _INTEGER64)
@@ -1076,7 +1076,7 @@ FUNCTION NullGL10__m_glTranslatef_3__pDDD&& (this AS _INTEGER64, p_x AS _INTEGER
     NullGL10__m_glTranslatef_3__pDDD = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullGL10__m_glVertexPointer_4__pIIIO&& (this AS _INTEGER64, p_size AS _INTEGER64, p_type AS _INTEGER64, p_stride AS _INTEGER64, p_pointer AS _INTEGER64)
+FUNCTION NullGL10__m_glVertexPointer_4__pIIIO__xint_int_int_Buffer&& (this AS _INTEGER64, p_size AS _INTEGER64, p_type AS _INTEGER64, p_stride AS _INTEGER64, p_pointer AS _INTEGER64)
     DIM l_size AS _INTEGER64
     DIM l_type AS _INTEGER64
     DIM l_stride AS _INTEGER64
@@ -1085,9 +1085,9 @@ FUNCTION NullGL10__m_glVertexPointer_4__pIIIO&& (this AS _INTEGER64, p_size AS _
     l_type = p_type
     l_stride = p_stride
     l_pointer = p_pointer
-        NullGL10__m_glVertexPointer_4__pIIIO = 0
+        NullGL10__m_glVertexPointer_4__pIIIO__xint_int_int_Buffer = 0
         EXIT FUNCTION
-    NullGL10__m_glVertexPointer_4__pIIIO = 0
+    NullGL10__m_glVertexPointer_4__pIIIO__xint_int_int_Buffer = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullGL10__m_glViewport_4__pIIII&& (this AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64)

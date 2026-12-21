@@ -172,12 +172,12 @@ FUNCTION SpriteIndexedAnimationFactory__m_getInstance_1__pI&& (this AS _INTEGER6
     SpriteIndexedAnimationFactory__m_getInstance_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SpriteIndexedAnimationFactory__m_getInstanceAnimation_1__pO&& (this AS _INTEGER64, p_animationInterface AS _INTEGER64)
+FUNCTION SpriteIndexedAnimationFactory__m_getInstanceAnimation_1__pO__xAnimation&& (this AS _INTEGER64, p_animationInterface AS _INTEGER64)
     DIM l_animationInterface AS _INTEGER64
     l_animationInterface = p_animationInterface
-        SpriteIndexedAnimationFactory__m_getInstanceAnimation_1__pO = jm_getInstance_1__hI((this), 0)
+        SpriteIndexedAnimationFactory__m_getInstanceAnimation_1__pO__xAnimation = jm_getInstance_1__hI((this), 0)
         EXIT FUNCTION
-    SpriteIndexedAnimationFactory__m_getInstanceAnimation_1__pO = 0
+    SpriteIndexedAnimationFactory__m_getInstanceAnimation_1__pO__xAnimation = 0
     EXIT FUNCTION
 END FUNCTION
 

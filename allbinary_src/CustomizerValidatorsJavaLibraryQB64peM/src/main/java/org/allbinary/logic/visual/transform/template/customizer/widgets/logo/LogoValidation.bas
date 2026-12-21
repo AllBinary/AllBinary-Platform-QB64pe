@@ -106,7 +106,7 @@ FUNCTION LogoValidation__init_b_1&& (this AS _INTEGER64, p_hashMap AS _INTEGER64
     END IF
     jdis = LogoValidation__initFields((this))
         jdis = LogoValidation__uset_isFile((this), 1)
-        jdis = jm_getFormData_1__hO((this), (l_hashMap))
+        jdis = jm_getFormData_1__hO__xHashMap((this), (l_hashMap))
         IF (jexc <> 0) THEN
             LogoValidation__init_b_1 = 0
             EXIT FUNCTION
@@ -126,60 +126,60 @@ FUNCTION LogoValidation__new_b_1&& (p_hashMap AS _INTEGER64)
     LogoValidation__new_b_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LogoValidation__m_getFormData_1__pO&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
+FUNCTION LogoValidation__m_getFormData_1__pO__xHashMap&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
     DIM l_hashMap AS _INTEGER64
     DIM l_stringBuffer AS _INTEGER64
     l_hashMap = p_hashMap
         jdis = LogoValidation__uset_logoFileItem((this), jm_get_1__hS((l_hashMap), jgetf_IMAGE(LogoData__s_getInstance_0)))
         IF (jexc <> 0) THEN
-            LogoValidation__m_getFormData_1__pO = 0
+            LogoValidation__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         jdis = LogoValidation__uset_logoAbPath((this), AbPath__new_2(jm_get_1__hS((l_hashMap), jgetf_IMAGEPATH(LogoData__s_getInstance_0)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)))
         IF (jexc <> 0) THEN
-            LogoValidation__m_getFormData_1__pO = 0
+            LogoValidation__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         IF (LogoValidation__uget_logoFileItem((this)) <> 0) THEN
             jdis = LogoValidation__uset_logoFile((this), jm_generateFileName_1__hS(HttpRequestUtil__s_getInstance_0, jm_getName_0(LogoValidation__uget_logoFileItem((this)))))
             IF (jexc <> 0) THEN
-                LogoValidation__m_getFormData_1__pO = 0
+                LogoValidation__m_getFormData_1__pO__xHashMap = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
             l_stringBuffer = StringMaker__new_0
             IF (jexc <> 0) THEN
-                LogoValidation__m_getFormData_1__pO = 0
+                LogoValidation__m_getFormData_1__pO__xHashMap = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_append_1__hS((l_stringBuffer), jr_str("HashMap: "))
             IF (jexc <> 0) THEN
-                LogoValidation__m_getFormData_1__pO = 0
+                LogoValidation__m_getFormData_1__pO__xHashMap = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0((l_hashMap)))
             IF (jexc <> 0) THEN
-                LogoValidation__m_getFormData_1__pO = 0
+                LogoValidation__m_getFormData_1__pO__xHashMap = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_append_1__hS((l_stringBuffer), jr_str(CHR$(10) + "LogoFileName: "))
             IF (jexc <> 0) THEN
-                LogoValidation__m_getFormData_1__pO = 0
+                LogoValidation__m_getFormData_1__pO__xHashMap = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_append_1__hS((l_stringBuffer), LogoValidation__uget_logoFile((this)))
             IF (jexc <> 0) THEN
-                LogoValidation__m_getFormData_1__pO = 0
+                LogoValidation__m_getFormData_1__pO__xHashMap = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_putF_3__hSOS(LogoValidation__uget_logUtil((this)), jm_toString_0((l_stringBuffer)), (this), jr_str("getFormData()"))
             IF (jexc <> 0) THEN
-                LogoValidation__m_getFormData_1__pO = 0
+                LogoValidation__m_getFormData_1__pO__xHashMap = 0
                 EXIT FUNCTION
             END IF
         END IF
-    LogoValidation__m_getFormData_1__pO = 0
+    LogoValidation__m_getFormData_1__pO__xHashMap = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LogoValidation__m_isValid_0&& (this AS _INTEGER64)
@@ -306,12 +306,12 @@ FUNCTION LogoValidation__m_toValidationInfoDoc_0&& (this AS _INTEGER64)
     LogoValidation__m_toValidationInfoDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LogoValidation__m_toValidationInfoNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION LogoValidation__m_toValidationInfoNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-        LogoValidation__m_toValidationInfoNode_1__pO = 0
+        LogoValidation__m_toValidationInfoNode_1__pO__xDocument = 0
         EXIT FUNCTION
-    LogoValidation__m_toValidationInfoNode_1__pO = 0
+    LogoValidation__m_toValidationInfoNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LogoValidation__m_toHashMap_0&& (this AS _INTEGER64)
@@ -360,18 +360,18 @@ FUNCTION LogoValidation__m_toHashMap_0&& (this AS _INTEGER64)
     LogoValidation__m_toHashMap_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LogoValidation__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION LogoValidation__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_hashMap AS _INTEGER64
     l_document = p_document
         l_hashMap = jm_toHashMap_0((this))
         IF (jexc <> 0) THEN
-            LogoValidation__m_toXmlNode_1__pO = 0
+            LogoValidation__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        LogoValidation__m_toXmlNode_1__pO = ModDomHelper__s_createNameValueNodes_3__hOSO((l_document), jgetf_NAME(LogoData__s_getInstance_0), (l_hashMap))
+        LogoValidation__m_toXmlNode_1__pO__xDocument = ModDomHelper__s_createNameValueNodes_3__hOSO__xDocument_String_HashMap((l_document), jgetf_NAME(LogoData__s_getInstance_0), (l_hashMap))
         EXIT FUNCTION
-    LogoValidation__m_toXmlNode_1__pO = 0
+    LogoValidation__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LogoValidation__m_processLogoFile_0&& (this AS _INTEGER64)

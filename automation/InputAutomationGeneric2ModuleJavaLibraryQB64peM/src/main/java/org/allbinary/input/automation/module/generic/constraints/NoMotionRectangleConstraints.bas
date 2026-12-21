@@ -37,7 +37,7 @@ FUNCTION NoMotionRectangleConstraints__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = NoMotionRectangleConstraints__initFields((this))
-        jdis = jm_setMinDimension_1__hO((this), Dimension__new_2(0, 0))
+        jdis = jm_setMinDimension_1__hO__xDimension((this), Dimension__new_2(0, 0))
         IF (jexc <> 0) THEN
             NoMotionRectangleConstraints__init_0 = 0
             EXIT FUNCTION
@@ -47,7 +47,7 @@ FUNCTION NoMotionRectangleConstraints__init_0&& (this AS _INTEGER64)
             NoMotionRectangleConstraints__init_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setMaxDimension_1__hO((this), Dimension__new_2(Integer__sget_MAX_VALUE, Integer__sget_MAX_VALUE))
+        jdis = jm_setMaxDimension_1__hO__xDimension((this), Dimension__new_2(Integer__sget_MAX_VALUE, Integer__sget_MAX_VALUE))
         IF (jexc <> 0) THEN
             NoMotionRectangleConstraints__init_0 = 0
             EXIT FUNCTION
@@ -72,16 +72,16 @@ FUNCTION NoMotionRectangleConstraints__new_0&&
     NoMotionRectangleConstraints__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NoMotionRectangleConstraints__m_isValid_3__pOOO&& (this AS _INTEGER64, p_frame AS _INTEGER64, p_bufferedImage AS _INTEGER64, p_rectangle AS _INTEGER64)
+FUNCTION NoMotionRectangleConstraints__m_isValid_3__pOOO__xLong_BufferedImage_Rectangle&& (this AS _INTEGER64, p_frame AS _INTEGER64, p_bufferedImage AS _INTEGER64, p_rectangle AS _INTEGER64)
     DIM l_frame AS _INTEGER64
     DIM l_bufferedImage AS _INTEGER64
     DIM l_rectangle AS _INTEGER64
     l_frame = p_frame
     l_bufferedImage = p_bufferedImage
     l_rectangle = p_rectangle
-        NoMotionRectangleConstraints__m_isValid_3__pOOO = 1
+        NoMotionRectangleConstraints__m_isValid_3__pOOO__xLong_BufferedImage_Rectangle = 1
         EXIT FUNCTION
-    NoMotionRectangleConstraints__m_isValid_3__pOOO = 0
+    NoMotionRectangleConstraints__m_isValid_3__pOOO__xLong_BufferedImage_Rectangle = 0
     EXIT FUNCTION
 END FUNCTION
 

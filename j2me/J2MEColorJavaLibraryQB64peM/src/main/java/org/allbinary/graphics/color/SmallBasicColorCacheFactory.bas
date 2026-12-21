@@ -93,21 +93,21 @@ FUNCTION SmallBasicColorCacheFactory__new_0&&
     SmallBasicColorCacheFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SmallBasicColorCacheFactory__m_add_1__pO&& (this AS _INTEGER64, p_basicDefaultColor AS _INTEGER64)
+FUNCTION SmallBasicColorCacheFactory__m_add_1__pO__xBasicColor&& (this AS _INTEGER64, p_basicDefaultColor AS _INTEGER64)
     DIM l_basicDefaultColor AS _INTEGER64
     l_basicDefaultColor = p_basicDefaultColor
         jdis = jr_aset(SmallBasicColorCacheFactory__uget_BASIC_COLOR_ARRAY((this)), SmallBasicColorCacheFactory__uget_colorIndex((this)), (l_basicDefaultColor))
         IF (jexc <> 0) THEN
-            SmallBasicColorCacheFactory__m_add_1__pO = 0
+            SmallBasicColorCacheFactory__m_add_1__pO__xBasicColor = 0
             EXIT FUNCTION
         END IF
         jdis = jr_aset(SmallBasicColorCacheFactory__uget_INDEX_TO_COLOR((this)), SmallBasicColorCacheFactory__uget_colorIndex((this)), jm_intValue_0((l_basicDefaultColor)))
         IF (jexc <> 0) THEN
-            SmallBasicColorCacheFactory__m_add_1__pO = 0
+            SmallBasicColorCacheFactory__m_add_1__pO__xBasicColor = 0
             EXIT FUNCTION
         END IF
         jdis = SmallBasicColorCacheFactory__uset_colorIndex((this), ji((SmallBasicColorCacheFactory__uget_colorIndex((this)) + 1)))
-    SmallBasicColorCacheFactory__m_add_1__pO = 0
+    SmallBasicColorCacheFactory__m_add_1__pO__xBasicColor = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SmallBasicColorCacheFactory__m_getAndOrCreate_1__pI&& (this AS _INTEGER64, p_colorAsInt AS _INTEGER64)
@@ -144,7 +144,7 @@ FUNCTION SmallBasicColorCacheFactory__m_getAndOrCreate_1__pI&& (this AS _INTEGER
             SmallBasicColorCacheFactory__m_getAndOrCreate_1__pI = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_add_1__hO((this), (l_basicColor))
+        jdis = jm_add_1__hO__xBasicColor((this), (l_basicColor))
         IF (jexc <> 0) THEN
             SmallBasicColorCacheFactory__m_getAndOrCreate_1__pI = 0
             EXIT FUNCTION

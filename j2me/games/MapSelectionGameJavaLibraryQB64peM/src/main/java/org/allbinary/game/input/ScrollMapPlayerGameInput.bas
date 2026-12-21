@@ -351,7 +351,7 @@ FUNCTION ScrollMapPlayerGameInput__m_processInputKey_1__pI&& (this AS _INTEGER64
     ScrollMapPlayerGameInput__m_processInputKey_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ScrollMapPlayerGameInput__m_processInput_1__pO&& (this AS _INTEGER64, p_layerManager AS _INTEGER64)
+FUNCTION ScrollMapPlayerGameInput__m_processInput_1__pO__xAllBinaryLayerManager&& (this AS _INTEGER64, p_layerManager AS _INTEGER64)
     DIM l_layerManager AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_key AS _INTEGER64
@@ -411,15 +411,15 @@ FUNCTION ScrollMapPlayerGameInput__m_processInput_1__pO&& (this AS _INTEGER64, p
             jexc = 0
             jdis = jm_put_4__hSOSU(ScrollMapPlayerGameInput__uget_logUtil((this)), jgetf_EXCEPTION(ScrollMapPlayerGameInput__uget_commonStrings((this))), (this), jgetf_PROCESS_INPUT(ScrollMapPlayerGameInput__uget_gameInputStrings((this))), (l_e))
             IF (jexc <> 0) THEN
-                ScrollMapPlayerGameInput__m_processInput_1__pO = 0
+                ScrollMapPlayerGameInput__m_processInput_1__pO__xAllBinaryLayerManager = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            ScrollMapPlayerGameInput__m_processInput_1__pO = 0
+            ScrollMapPlayerGameInput__m_processInput_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
-    ScrollMapPlayerGameInput__m_processInput_1__pO = 0
+    ScrollMapPlayerGameInput__m_processInput_1__pO__xAllBinaryLayerManager = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ScrollMapPlayerGameInput__m_getSpecialHeight_0&& (this AS _INTEGER64)

@@ -64,22 +64,22 @@ FUNCTION NullEmulatorView__new_0&&
     NullEmulatorView__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullEmulatorView__m_setMidlet_1__pO&& (this AS _INTEGER64, p_midlet AS _INTEGER64)
+FUNCTION NullEmulatorView__m_setMidlet_1__pO__xMIDlet&& (this AS _INTEGER64, p_midlet AS _INTEGER64)
     DIM l_midlet AS _INTEGER64
     l_midlet = p_midlet
-    NullEmulatorView__m_setMidlet_1__pO = 0
+    NullEmulatorView__m_setMidlet_1__pO__xMIDlet = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullEmulatorView__m_onEmulatorInitComplete_1__pO&& (this AS _INTEGER64, p_midletActivity AS _INTEGER64)
+FUNCTION NullEmulatorView__m_onEmulatorInitComplete_1__pO__xAny&& (this AS _INTEGER64, p_midletActivity AS _INTEGER64)
     DIM l_midletActivity AS _INTEGER64
     l_midletActivity = p_midletActivity
-    NullEmulatorView__m_onEmulatorInitComplete_1__pO = 0
+    NullEmulatorView__m_onEmulatorInitComplete_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullEmulatorView__m_onSetDisplayable_1__pO&& (this AS _INTEGER64, p_displayable AS _INTEGER64)
+FUNCTION NullEmulatorView__m_onSetDisplayable_1__pO__xDisplayable&& (this AS _INTEGER64, p_displayable AS _INTEGER64)
     DIM l_displayable AS _INTEGER64
     l_displayable = p_displayable
-    NullEmulatorView__m_onSetDisplayable_1__pO = 0
+    NullEmulatorView__m_onSetDisplayable_1__pO__xDisplayable = 0
     EXIT FUNCTION
 END FUNCTION
 

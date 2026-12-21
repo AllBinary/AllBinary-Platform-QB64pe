@@ -83,12 +83,12 @@ FUNCTION ColorCompositeSpriteIndexedAnimationFactory__m_getInstance_1__pI&& (thi
     ColorCompositeSpriteIndexedAnimationFactory__m_getInstance_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ColorCompositeSpriteIndexedAnimationFactory__m_getInstanceAnimation_1__pO&& (this AS _INTEGER64, p_animationInterface AS _INTEGER64)
+FUNCTION ColorCompositeSpriteIndexedAnimationFactory__m_getInstanceAnimation_1__pO__xAnimation&& (this AS _INTEGER64, p_animationInterface AS _INTEGER64)
     DIM l_animationInterface AS _INTEGER64
     l_animationInterface = p_animationInterface
-        ColorCompositeSpriteIndexedAnimationFactory__m_getInstanceAnimation_1__pO = jm_getInstance_1__hI((this), 0)
+        ColorCompositeSpriteIndexedAnimationFactory__m_getInstanceAnimation_1__pO__xAnimation = jm_getInstance_1__hI((this), 0)
         EXIT FUNCTION
-    ColorCompositeSpriteIndexedAnimationFactory__m_getInstanceAnimation_1__pO = 0
+    ColorCompositeSpriteIndexedAnimationFactory__m_getInstanceAnimation_1__pO__xAnimation = 0
     EXIT FUNCTION
 END FUNCTION
 

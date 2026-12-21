@@ -119,12 +119,12 @@ FUNCTION LinuxHardware__init_0&& (this AS _INTEGER64)
             EXIT FUNCTION
         END IF
         IF (l_cpu <> 0) THEN
-            jdis = jm_add_1__hO(LinuxHardware__uget_cpuInterfaceVector((this)), (l_cpu))
+            jdis = jm_add_1__hO__xCpu(LinuxHardware__uget_cpuInterfaceVector((this)), (l_cpu))
             IF (jexc <> 0) THEN
                 LinuxHardware__init_0 = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_add_1__hO(LinuxHardware__uget_componentInterfaceVector((this)), (l_cpu))
+            jdis = jm_add_1__hO__xCpu(LinuxHardware__uget_componentInterfaceVector((this)), (l_cpu))
             IF (jexc <> 0) THEN
                 LinuxHardware__init_0 = 0
                 EXIT FUNCTION
@@ -159,7 +159,7 @@ FUNCTION LinuxHardware__m_init_1__pS&& (this AS _INTEGER64, p_filePath AS _INTEG
     l_filePath = p_filePath
         l_lineNumberReader = 0
         DO
-            jdis = jm_init_2__hOS((this), (l_lineNumberReader), (l_filePath))
+            jdis = jm_init_2__hOS__xLineNumberReader_String((this), (l_lineNumberReader), (l_filePath))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -188,7 +188,7 @@ FUNCTION LinuxHardware__m_init_1__pS&& (this AS _INTEGER64, p_filePath AS _INTEG
     LinuxHardware__m_init_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LinuxHardware__m_init_2__pOS&& (this AS _INTEGER64, p_lineNumberReader AS _INTEGER64, p_filePath AS _INTEGER64)
+FUNCTION LinuxHardware__m_init_2__pOS__xLineNumberReader_String&& (this AS _INTEGER64, p_lineNumberReader AS _INTEGER64, p_filePath AS _INTEGER64)
     DIM l_lineNumberReader AS _INTEGER64
     DIM l_filePath AS _INTEGER64
     DIM l_pciFile AS _INTEGER64
@@ -355,7 +355,7 @@ FUNCTION LinuxHardware__m_init_2__pOS&& (this AS _INTEGER64, p_lineNumberReader 
                         EXIT DO
                     END IF
                     IF (l_componentInterface <> 0) THEN
-                        jdis = jm_add_1__hO(LinuxHardware__uget_componentInterfaceVector((this)), (l_componentInterface))
+                        jdis = jm_add_1__hO__xHardwareComponentInterface(LinuxHardware__uget_componentInterfaceVector((this)), (l_componentInterface))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
@@ -383,7 +383,7 @@ FUNCTION LinuxHardware__m_init_2__pOS&& (this AS _INTEGER64, p_lineNumberReader 
             IF (l_lineNumberReader <> 0) THEN
                 jdis = jm_close_0((l_lineNumberReader))
             IF (jexc <> 0) THEN
-                LinuxHardware__m_init_2__pOS = 0
+                LinuxHardware__m_init_2__pOS__xLineNumberReader_String = 0
                 EXIT FUNCTION
             END IF
             END IF
@@ -391,10 +391,10 @@ FUNCTION LinuxHardware__m_init_2__pOS&& (this AS _INTEGER64, p_lineNumberReader 
                 jexc = jsave_N91345
             END IF
         IF (jexc <> 0) THEN
-            LinuxHardware__m_init_2__pOS = 0
+            LinuxHardware__m_init_2__pOS__xLineNumberReader_String = 0
             EXIT FUNCTION
         END IF
-    LinuxHardware__m_init_2__pOS = 0
+    LinuxHardware__m_init_2__pOS__xLineNumberReader_String = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LinuxHardware__m_getMultimedia_1__pI&& (this AS _INTEGER64, p_index AS _INTEGER64)
@@ -554,20 +554,20 @@ FUNCTION LinuxHardware__m_toString_0&& (this AS _INTEGER64)
     LinuxHardware__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LinuxHardware__m_compareTo_1__pO&& (this AS _INTEGER64, p_hardwareInterface AS _INTEGER64)
+FUNCTION LinuxHardware__m_compareTo_1__pO__xHardwareInterface&& (this AS _INTEGER64, p_hardwareInterface AS _INTEGER64)
     DIM l_hardwareInterface AS _INTEGER64
     l_hardwareInterface = p_hardwareInterface
-        LinuxHardware__m_compareTo_1__pO = 1
+        LinuxHardware__m_compareTo_1__pO__xHardwareInterface = 1
         EXIT FUNCTION
-    LinuxHardware__m_compareTo_1__pO = 0
+    LinuxHardware__m_compareTo_1__pO__xHardwareInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LinuxHardware__m_difference_1__pO&& (this AS _INTEGER64, p_hardwareInterface AS _INTEGER64)
+FUNCTION LinuxHardware__m_difference_1__pO__xHardwareInterface&& (this AS _INTEGER64, p_hardwareInterface AS _INTEGER64)
     DIM l_hardwareInterface AS _INTEGER64
     l_hardwareInterface = p_hardwareInterface
-        LinuxHardware__m_difference_1__pO = jgetf_NULL_TABLE(StdUtil__s_getInstance_0)
+        LinuxHardware__m_difference_1__pO__xHardwareInterface = jgetf_NULL_TABLE(StdUtil__s_getInstance_0)
         EXIT FUNCTION
-    LinuxHardware__m_difference_1__pO = 0
+    LinuxHardware__m_difference_1__pO__xHardwareInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LinuxHardware__m_isNextHardware_1__pS&& (this AS _INTEGER64, p_nextLine AS _INTEGER64)

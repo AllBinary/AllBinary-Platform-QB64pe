@@ -153,11 +153,11 @@ FUNCTION OrderStatusEmail__m_notifyStoreAdmin_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_receiveEmailInfo_2__hOO((l_storeAdminUserEmailEventHandler), (l_userEmailEventNameData), (l_storeAdminEmailInfo))
+            jdis = jm_receiveEmailInfo_2__hOO__xUserEmailEventNameData_EmailInfo((l_storeAdminUserEmailEventHandler), (l_userEmailEventNameData), (l_storeAdminEmailInfo))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_receiveEmailInfo_2__hOO((l_adminUserEmailEventHandler), (l_userEmailEventNameData), (l_adminEmailInfo))
+            jdis = jm_receiveEmailInfo_2__hOO__xUserEmailEventNameData_EmailInfo((l_adminUserEmailEventHandler), (l_userEmailEventNameData), (l_adminEmailInfo))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -220,7 +220,7 @@ FUNCTION OrderStatusEmail__m_notifyUser_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_receiveEmailInfo_2__hOO((l_userEmailEventHandler), (l_userEmailEventNameData), (l_emailInfo))
+            jdis = jm_receiveEmailInfo_2__hOO__xUserEmailEventNameData_EmailInfo((l_userEmailEventHandler), (l_userEmailEventNameData), (l_emailInfo))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

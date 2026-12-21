@@ -75,11 +75,11 @@ FUNCTION BasicTerrainInfo__m_getAngle_0&& (this AS _INTEGER64)
     BasicTerrainInfo__m_getAngle_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicTerrainInfo__m_setAngle_1__pO&& (this AS _INTEGER64, p_angle AS _INTEGER64)
+FUNCTION BasicTerrainInfo__m_setAngle_1__pO__xAngle&& (this AS _INTEGER64, p_angle AS _INTEGER64)
     DIM l_angle AS _INTEGER64
     l_angle = p_angle
         jdis = BasicTerrainInfo__uset_angle((this), (l_angle))
-    BasicTerrainInfo__m_setAngle_1__pO = 0
+    BasicTerrainInfo__m_setAngle_1__pO__xAngle = 0
     EXIT FUNCTION
 END FUNCTION
 

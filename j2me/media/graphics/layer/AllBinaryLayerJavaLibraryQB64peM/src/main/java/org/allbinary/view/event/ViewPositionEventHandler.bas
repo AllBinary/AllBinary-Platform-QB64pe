@@ -78,17 +78,17 @@ FUNCTION ViewPositionEventHandler__new_0&&
     ViewPositionEventHandler__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ViewPositionEventHandler__m_addListener_1__pO&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64)
+FUNCTION ViewPositionEventHandler__m_addListener_1__pO__xAllBinaryLayer&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64)
     DIM l_layerInterface AS _INTEGER64
     l_layerInterface = p_layerInterface
-        IF (jnot(jm_contains_1__hO(ViewPositionEventHandler__uget_list((this)), (l_layerInterface))) <> 0) THEN
-            jdis = jm_add_1__hO(ViewPositionEventHandler__uget_list((this)), (l_layerInterface))
+        IF (jnot(jm_contains_1__hO__xAllBinaryLayer(ViewPositionEventHandler__uget_list((this)), (l_layerInterface))) <> 0) THEN
+            jdis = jm_add_1__hO__xAllBinaryLayer(ViewPositionEventHandler__uget_list((this)), (l_layerInterface))
             IF (jexc <> 0) THEN
-                ViewPositionEventHandler__m_addListener_1__pO = 0
+                ViewPositionEventHandler__m_addListener_1__pO__xAllBinaryLayer = 0
                 EXIT FUNCTION
             END IF
         END IF
-    ViewPositionEventHandler__m_addListener_1__pO = 0
+    ViewPositionEventHandler__m_addListener_1__pO__xAllBinaryLayer = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ViewPositionEventHandler__m_removeAllListeners_0&& (this AS _INTEGER64)
@@ -105,23 +105,23 @@ FUNCTION ViewPositionEventHandler__m_removeAllListeners_0&& (this AS _INTEGER64)
     ViewPositionEventHandler__m_removeAllListeners_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ViewPositionEventHandler__m_removeListener_1__pO&& (this AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
+FUNCTION ViewPositionEventHandler__m_removeListener_1__pO__xEventListenerInterface&& (this AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
     DIM l_eventListenerInterface AS _INTEGER64
     l_eventListenerInterface = p_eventListenerInterface
-        jdis = jm_remove_1__hO(ViewPositionEventHandler__uget_list((this)), (l_eventListenerInterface))
+        jdis = jm_remove_1__hO__xEventListenerInterface(ViewPositionEventHandler__uget_list((this)), (l_eventListenerInterface))
         IF (jexc <> 0) THEN
-            ViewPositionEventHandler__m_removeListener_1__pO = 0
+            ViewPositionEventHandler__m_removeListener_1__pO__xEventListenerInterface = 0
             EXIT FUNCTION
         END IF
-        jdis = BasicEventHandler__m_removeListener_1__hO((this), (l_eventListenerInterface))
+        jdis = BasicEventHandler__m_removeListener_1__hO__xEventListenerInterface((this), (l_eventListenerInterface))
         IF (jexc <> 0) THEN
-            ViewPositionEventHandler__m_removeListener_1__pO = 0
+            ViewPositionEventHandler__m_removeListener_1__pO__xEventListenerInterface = 0
             EXIT FUNCTION
         END IF
-    ViewPositionEventHandler__m_removeListener_1__pO = 0
+    ViewPositionEventHandler__m_removeListener_1__pO__xEventListenerInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ViewPositionEventHandler__m_fireEvent_1__pO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
+FUNCTION ViewPositionEventHandler__m_fireEvent_1__pO__xAllBinaryEventObject&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     DIM l_index AS _INTEGER64
     DIM jfirst_N69707 AS _INTEGER64
@@ -141,7 +141,7 @@ FUNCTION ViewPositionEventHandler__m_fireEvent_1__pO&& (this AS _INTEGER64, p_ev
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_onChangeEvent_1__hO((l_layerInterface), (l_eventObject))
+                jdis = jm_onChangeEvent_1__hO__xViewPositionEvent((l_layerInterface), (l_eventObject))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -160,30 +160,30 @@ FUNCTION ViewPositionEventHandler__m_fireEvent_1__pO&& (this AS _INTEGER64, p_ev
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            ViewPositionEventHandler__m_fireEvent_1__pO = 0
+            ViewPositionEventHandler__m_fireEvent_1__pO__xAllBinaryEventObject = 0
             EXIT FUNCTION
         END IF
-        jdis = BasicEventHandler__m_fireEvent_1__hO((this), (l_eventObject))
+        jdis = BasicEventHandler__m_fireEvent_1__hO__xAllBinaryEventObject((this), (l_eventObject))
         IF (jexc <> 0) THEN
-            ViewPositionEventHandler__m_fireEvent_1__pO = 0
+            ViewPositionEventHandler__m_fireEvent_1__pO__xAllBinaryEventObject = 0
             EXIT FUNCTION
         END IF
-    ViewPositionEventHandler__m_fireEvent_1__pO = 0
+    ViewPositionEventHandler__m_fireEvent_1__pO__xAllBinaryEventObject = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ViewPositionEventHandler__m_process_2__pOO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
+FUNCTION ViewPositionEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface&& (this AS _INTEGER64, p_eventObject AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     DIM l_eventListenerInterface AS _INTEGER64
     DIM l_viewPositionEventListenerInterface AS _INTEGER64
     l_eventObject = p_eventObject
     l_eventListenerInterface = p_eventListenerInterface
         l_viewPositionEventListenerInterface = (l_eventListenerInterface)
-        jdis = jm_onChangeEvent_1__hO((l_viewPositionEventListenerInterface), (l_eventObject))
+        jdis = jm_onChangeEvent_1__hO__xViewPositionEvent((l_viewPositionEventListenerInterface), (l_eventObject))
         IF (jexc <> 0) THEN
-            ViewPositionEventHandler__m_process_2__pOO = 0
+            ViewPositionEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface = 0
             EXIT FUNCTION
         END IF
-    ViewPositionEventHandler__m_process_2__pOO = 0
+    ViewPositionEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

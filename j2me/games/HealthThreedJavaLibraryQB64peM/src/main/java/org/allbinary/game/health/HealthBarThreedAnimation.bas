@@ -218,7 +218,7 @@ FUNCTION HealthBarThreedAnimation__m_onHealthChange_1__pI&& (this AS _INTEGER64,
     HealthBarThreedAnimation__m_onHealthChange_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HealthBarThreedAnimation__m_paintThreedXYZ_4__pOIII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64, p_z AS _INTEGER64)
+FUNCTION HealthBarThreedAnimation__m_paintThreedXYZ_4__pOIII__xGraphics_int_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64, p_z AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
@@ -234,40 +234,40 @@ FUNCTION HealthBarThreedAnimation__m_paintThreedXYZ_4__pOIII&& (this AS _INTEGER
         l_openGLESGraphics = l_graphics
         l_gl = jm_getGl10_0((l_openGLESGraphics))
         IF (jexc <> 0) THEN
-            HealthBarThreedAnimation__m_paintThreedXYZ_4__pOIII = 0
+            HealthBarThreedAnimation__m_paintThreedXYZ_4__pOIII__xGraphics_int_int_int = 0
             EXIT FUNCTION
         END IF
         l_viewPosition = jm_getViewPosition_0(HealthBarThreedAnimation__uget_allbinaryLayer((this)))
         IF (jexc <> 0) THEN
-            HealthBarThreedAnimation__m_paintThreedXYZ_4__pOIII = 0
+            HealthBarThreedAnimation__m_paintThreedXYZ_4__pOIII__xGraphics_int_int_int = 0
             EXIT FUNCTION
         END IF
         l_positionNumber3d = jm_getPosition_0(HealthBarThreedAnimation__uget_rectangle((this)))
         IF (jexc <> 0) THEN
-            HealthBarThreedAnimation__m_paintThreedXYZ_4__pOIII = 0
+            HealthBarThreedAnimation__m_paintThreedXYZ_4__pOIII__xGraphics_int_int_int = 0
             EXIT FUNCTION
         END IF
         jdis = jsetf_x((l_positionNumber3d), jd((0.0# - jf((jd2f(jl2d(jm_getX_0((l_viewPosition)))))))))
         IF (jexc <> 0) THEN
-            HealthBarThreedAnimation__m_paintThreedXYZ_4__pOIII = 0
+            HealthBarThreedAnimation__m_paintThreedXYZ_4__pOIII__xGraphics_int_int_int = 0
             EXIT FUNCTION
         END IF
         jdis = jsetf_z((l_positionNumber3d), jd((0.0# - jf((jd2f(jl2d(jm_getY_0((l_viewPosition)))))))))
         IF (jexc <> 0) THEN
-            HealthBarThreedAnimation__m_paintThreedXYZ_4__pOIII = 0
+            HealthBarThreedAnimation__m_paintThreedXYZ_4__pOIII__xGraphics_int_int_int = 0
             EXIT FUNCTION
         END IF
         jdis = jsetf_y((l_positionNumber3d), jd2f(jl2d(ji((jm_getZ_0((l_viewPosition)) + jm_getHeight_0(HealthBarThreedAnimation__uget_allbinaryLayer((this))))))))
         IF (jexc <> 0) THEN
-            HealthBarThreedAnimation__m_paintThreedXYZ_4__pOIII = 0
+            HealthBarThreedAnimation__m_paintThreedXYZ_4__pOIII__xGraphics_int_int_int = 0
             EXIT FUNCTION
         END IF
         jdis = jm_drawObject_2__hOO(HealthBarThreedAnimation__uget_object3dProcessor((this)), (l_gl), HealthBarThreedAnimation__uget_rectangle((this)))
         IF (jexc <> 0) THEN
-            HealthBarThreedAnimation__m_paintThreedXYZ_4__pOIII = 0
+            HealthBarThreedAnimation__m_paintThreedXYZ_4__pOIII__xGraphics_int_int_int = 0
             EXIT FUNCTION
         END IF
-    HealthBarThreedAnimation__m_paintThreedXYZ_4__pOIII = 0
+    HealthBarThreedAnimation__m_paintThreedXYZ_4__pOIII__xGraphics_int_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 

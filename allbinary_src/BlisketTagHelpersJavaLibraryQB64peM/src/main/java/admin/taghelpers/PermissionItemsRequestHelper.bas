@@ -288,7 +288,7 @@ FUNCTION PermissionItemsRequestHelper__m_insert_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_insert_1__hO(jm_getPermissionItemsEntityInstance_0(PermissionItemsEntityFactory__s_getInstance_0), (l_values))
+            jdis = jm_insert_1__hO__xBasicArrayList(jm_getPermissionItemsEntityInstance_0(PermissionItemsEntityFactory__s_getInstance_0), (l_values))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -376,7 +376,7 @@ FUNCTION PermissionItemsRequestHelper__m_update_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_update_1__hO(jm_getPermissionItemsEntityInstance_0(PermissionItemsEntityFactory__s_getInstance_0), (l_values))
+            jdis = jm_update_1__hO__xHashMap(jm_getPermissionItemsEntityInstance_0(PermissionItemsEntityFactory__s_getInstance_0), (l_values))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

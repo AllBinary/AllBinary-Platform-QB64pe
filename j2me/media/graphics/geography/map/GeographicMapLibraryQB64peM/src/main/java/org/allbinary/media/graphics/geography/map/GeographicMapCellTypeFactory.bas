@@ -123,15 +123,15 @@ FUNCTION GeographicMapCellTypeFactory__m_getEmptyType_0&& (this AS _INTEGER64)
     GeographicMapCellTypeFactory__m_getEmptyType_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GeographicMapCellTypeFactory__m_isPath_1__pO&& (this AS _INTEGER64, p_cellType AS _INTEGER64)
+FUNCTION GeographicMapCellTypeFactory__m_isPath_1__pO__xGeographicMapCellType&& (this AS _INTEGER64, p_cellType AS _INTEGER64)
     DIM l_cellType AS _INTEGER64
     l_cellType = p_cellType
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            GeographicMapCellTypeFactory__m_isPath_1__pO = 0
+            GeographicMapCellTypeFactory__m_isPath_1__pO__xGeographicMapCellType = 0
             EXIT FUNCTION
         END IF
-    GeographicMapCellTypeFactory__m_isPath_1__pO = 0
+    GeographicMapCellTypeFactory__m_isPath_1__pO__xGeographicMapCellType = 0
     EXIT FUNCTION
 END FUNCTION
 

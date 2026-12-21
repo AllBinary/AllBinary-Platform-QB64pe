@@ -78,7 +78,7 @@ FUNCTION FeaturedResourceRelativeRelationshipFactory__s_getInstance_0&&
     FeaturedResourceRelativeRelationshipFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION FeaturedResourceRelativeRelationshipFactory__m_getRelativeRelationshipList_2__pSO&& (this AS _INTEGER64, p_resource AS _INTEGER64, p_layer AS _INTEGER64)
+FUNCTION FeaturedResourceRelativeRelationshipFactory__m_getRelativeRelationshipList_2__pSO__xString_AllBinaryLayer&& (this AS _INTEGER64, p_resource AS _INTEGER64, p_layer AS _INTEGER64)
     DIM l_resource AS _INTEGER64
     DIM l_layer AS _INTEGER64
     DIM l_featureReleaseList AS _INTEGER64
@@ -91,12 +91,12 @@ FUNCTION FeaturedResourceRelativeRelationshipFactory__m_getRelativeRelationshipL
     l_layer = p_layer
         l_featureReleaseList = jm_getList_0((this))
         IF (jexc <> 0) THEN
-            FeaturedResourceRelativeRelationshipFactory__m_getRelativeRelationshipList_2__pSO = 0
+            FeaturedResourceRelativeRelationshipFactory__m_getRelativeRelationshipList_2__pSO__xString_AllBinaryLayer = 0
             EXIT FUNCTION
         END IF
         l_size = jm_size_0(jm_getList_0((this)))
         IF (jexc <> 0) THEN
-            FeaturedResourceRelativeRelationshipFactory__m_getRelativeRelationshipList_2__pSO = 0
+            FeaturedResourceRelativeRelationshipFactory__m_getRelativeRelationshipList_2__pSO__xString_AllBinaryLayer = 0
             EXIT FUNCTION
         END IF
         
@@ -120,24 +120,24 @@ FUNCTION FeaturedResourceRelativeRelationshipFactory__m_getRelativeRelationshipL
                     EXIT DO
                 END IF
                 IF (l_list <> jm_getImmutableInstance_0(FeaturedResourceRelativeRelationshipFactory__uget_basicArrayListUtil((this)))) THEN
-                    FeaturedResourceRelativeRelationshipFactory__m_getRelativeRelationshipList_2__pSO = jm_duplicate_2__hOO((this), (l_list), (l_layer))
+                    FeaturedResourceRelativeRelationshipFactory__m_getRelativeRelationshipList_2__pSO__xString_AllBinaryLayer = jm_duplicate_2__hOO__xBasicArrayList_AllBinaryLayer((this), (l_list), (l_layer))
                     EXIT FUNCTION
                 END IF
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            FeaturedResourceRelativeRelationshipFactory__m_getRelativeRelationshipList_2__pSO = 0
+            FeaturedResourceRelativeRelationshipFactory__m_getRelativeRelationshipList_2__pSO__xString_AllBinaryLayer = 0
             EXIT FUNCTION
         END IF
         jdis = jthrow(Exception__new_1(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("Not available for current feature selection or Resource: ")), (l_resource)))))
         IF (jexc <> 0) THEN
-            FeaturedResourceRelativeRelationshipFactory__m_getRelativeRelationshipList_2__pSO = 0
+            FeaturedResourceRelativeRelationshipFactory__m_getRelativeRelationshipList_2__pSO__xString_AllBinaryLayer = 0
             EXIT FUNCTION
         END IF
-    FeaturedResourceRelativeRelationshipFactory__m_getRelativeRelationshipList_2__pSO = 0
+    FeaturedResourceRelativeRelationshipFactory__m_getRelativeRelationshipList_2__pSO__xString_AllBinaryLayer = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION FeaturedResourceRelativeRelationshipFactory__m_duplicate_2__pOO&& (this AS _INTEGER64, p_list AS _INTEGER64, p_layer AS _INTEGER64)
+FUNCTION FeaturedResourceRelativeRelationshipFactory__m_duplicate_2__pOO__xBasicArrayList_AllBinaryLayer&& (this AS _INTEGER64, p_list AS _INTEGER64, p_layer AS _INTEGER64)
     DIM l_list AS _INTEGER64
     DIM l_layer AS _INTEGER64
     DIM l_pointFactory AS _INTEGER64
@@ -150,17 +150,17 @@ FUNCTION FeaturedResourceRelativeRelationshipFactory__m_duplicate_2__pOO&& (this
     l_layer = p_layer
         l_pointFactory = PointFactory__s_getInstance_0
         IF (jexc <> 0) THEN
-            FeaturedResourceRelativeRelationshipFactory__m_duplicate_2__pOO = 0
+            FeaturedResourceRelativeRelationshipFactory__m_duplicate_2__pOO__xBasicArrayList_AllBinaryLayer = 0
             EXIT FUNCTION
         END IF
         l_newList = BasicArrayListD__new_0
         IF (jexc <> 0) THEN
-            FeaturedResourceRelativeRelationshipFactory__m_duplicate_2__pOO = 0
+            FeaturedResourceRelativeRelationshipFactory__m_duplicate_2__pOO__xBasicArrayList_AllBinaryLayer = 0
             EXIT FUNCTION
         END IF
         l_size = jm_size_0((l_list))
         IF (jexc <> 0) THEN
-            FeaturedResourceRelativeRelationshipFactory__m_duplicate_2__pOO = 0
+            FeaturedResourceRelativeRelationshipFactory__m_duplicate_2__pOO__xBasicArrayList_AllBinaryLayer = 0
             EXIT FUNCTION
         END IF
         
@@ -178,18 +178,18 @@ FUNCTION FeaturedResourceRelativeRelationshipFactory__m_duplicate_2__pOO&& (this
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_add_1__hO((l_newList), RelativeLayerRelationship__new_3((l_layer), jm_createXY_2__hII((l_pointFactory), jm_getX_0((l_relativeRelationship)), jm_getY_0((l_relativeRelationship))), jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0)))
+            jdis = jm_add_1__hO__xRelativeLayerRelationship((l_newList), RelativeLayerRelationship__new_3((l_layer), jm_createXY_2__hII((l_pointFactory), jm_getX_0((l_relativeRelationship)), jm_getY_0((l_relativeRelationship))), jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            FeaturedResourceRelativeRelationshipFactory__m_duplicate_2__pOO = 0
+            FeaturedResourceRelativeRelationshipFactory__m_duplicate_2__pOO__xBasicArrayList_AllBinaryLayer = 0
             EXIT FUNCTION
         END IF
-        FeaturedResourceRelativeRelationshipFactory__m_duplicate_2__pOO = l_newList
+        FeaturedResourceRelativeRelationshipFactory__m_duplicate_2__pOO__xBasicArrayList_AllBinaryLayer = l_newList
         EXIT FUNCTION
-    FeaturedResourceRelativeRelationshipFactory__m_duplicate_2__pOO = 0
+    FeaturedResourceRelativeRelationshipFactory__m_duplicate_2__pOO__xBasicArrayList_AllBinaryLayer = 0
     EXIT FUNCTION
 END FUNCTION
 

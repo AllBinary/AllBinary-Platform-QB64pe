@@ -82,31 +82,31 @@ FUNCTION CommandUriAction__s_getInstance_0&&
     CommandUriAction__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CommandUriAction__m_add_2__pOS&& (this AS _INTEGER64, p_command AS _INTEGER64, p_url AS _INTEGER64)
+FUNCTION CommandUriAction__m_add_2__pOS__xCommand_String&& (this AS _INTEGER64, p_command AS _INTEGER64, p_url AS _INTEGER64)
     DIM l_command AS _INTEGER64
     DIM l_url AS _INTEGER64
     l_command = p_command
     l_url = p_url
-        jdis = jm_put_2__hOS(CommandUriAction__uget_hashtable((this)), (l_command), (l_url))
+        jdis = jm_put_2__hOS__xCommand_String(CommandUriAction__uget_hashtable((this)), (l_command), (l_url))
         IF (jexc <> 0) THEN
-            CommandUriAction__m_add_2__pOS = 0
+            CommandUriAction__m_add_2__pOS__xCommand_String = 0
             EXIT FUNCTION
         END IF
-    CommandUriAction__m_add_2__pOS = 0
+    CommandUriAction__m_add_2__pOS__xCommand_String = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CommandUriAction__m_process_1__pO&& (this AS _INTEGER64, p_command AS _INTEGER64)
+FUNCTION CommandUriAction__m_process_1__pO__xCommand&& (this AS _INTEGER64, p_command AS _INTEGER64)
     DIM l_command AS _INTEGER64
     DIM l_intent AS _INTEGER64
     DIM l_e AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
     l_command = p_command
         DO
-            l_intent = jm_getIntent_1__hO((this), (l_command))
+            l_intent = jm_getIntent_1__hO__xCommand((this), (l_command))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_startActivity_1__hO(jm_getContext_0(ResourceUtil__s_getInstance_0), (l_intent))
+            jdis = jm_startActivity_1__hO__xIntent(jm_getContext_0(ResourceUtil__s_getInstance_0), (l_intent))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -117,46 +117,46 @@ FUNCTION CommandUriAction__m_process_1__pO&& (this AS _INTEGER64, p_command AS _
             jexc = 0
             l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
-                CommandUriAction__m_process_1__pO = 0
+                CommandUriAction__m_process_1__pO__xCommand = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_put_4__hSOSU(CommandUriAction__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_PROCESS((l_commonStrings)), (l_e))
             IF (jexc <> 0) THEN
-                CommandUriAction__m_process_1__pO = 0
+                CommandUriAction__m_process_1__pO__xCommand = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            CommandUriAction__m_process_1__pO = 0
+            CommandUriAction__m_process_1__pO__xCommand = 0
             EXIT FUNCTION
         END IF
-    CommandUriAction__m_process_1__pO = 0
+    CommandUriAction__m_process_1__pO__xCommand = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CommandUriAction__m_getIntent_1__pO&& (this AS _INTEGER64, p_command AS _INTEGER64)
+FUNCTION CommandUriAction__m_getIntent_1__pO__xCommand&& (this AS _INTEGER64, p_command AS _INTEGER64)
     DIM l_command AS _INTEGER64
     DIM l_url AS _INTEGER64
     DIM l_uri AS _INTEGER64
     DIM l_intent AS _INTEGER64
     l_command = p_command
-        l_url = jm_get_1__hO(CommandUriAction__uget_hashtable((this)), (l_command))
+        l_url = jm_get_1__hO__xCommand(CommandUriAction__uget_hashtable((this)), (l_command))
         IF (jexc <> 0) THEN
-            CommandUriAction__m_getIntent_1__pO = 0
+            CommandUriAction__m_getIntent_1__pO__xCommand = 0
             EXIT FUNCTION
         END IF
         l_uri = Uri__s_parse_1__hS((l_url))
         IF (jexc <> 0) THEN
-            CommandUriAction__m_getIntent_1__pO = 0
+            CommandUriAction__m_getIntent_1__pO__xCommand = 0
             EXIT FUNCTION
         END IF
         l_intent = Intent__new_2(Intent__sget_ACTION_VIEW, (l_uri))
         IF (jexc <> 0) THEN
-            CommandUriAction__m_getIntent_1__pO = 0
+            CommandUriAction__m_getIntent_1__pO__xCommand = 0
             EXIT FUNCTION
         END IF
-        CommandUriAction__m_getIntent_1__pO = l_intent
+        CommandUriAction__m_getIntent_1__pO__xCommand = l_intent
         EXIT FUNCTION
-    CommandUriAction__m_getIntent_1__pO = 0
+    CommandUriAction__m_getIntent_1__pO__xCommand = 0
     EXIT FUNCTION
 END FUNCTION
 

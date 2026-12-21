@@ -81,16 +81,16 @@ FUNCTION PlayerGameInputGameLayer__m_initInputProcessors_0&& (this AS _INTEGER64
     PlayerGameInputGameLayer__m_initInputProcessors_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PlayerGameInputGameLayer__m_processInput_1__pO&& (this AS _INTEGER64, p_myManager AS _INTEGER64)
+FUNCTION PlayerGameInputGameLayer__m_processInput_1__pO__xAllBinaryLayerManager&& (this AS _INTEGER64, p_myManager AS _INTEGER64)
     DIM l_myManager AS _INTEGER64
     l_myManager = p_myManager
-    PlayerGameInputGameLayer__m_processInput_1__pO = 0
+    PlayerGameInputGameLayer__m_processInput_1__pO__xAllBinaryLayerManager = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PlayerGameInputGameLayer__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION PlayerGameInputGameLayer__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    PlayerGameInputGameLayer__m_paint_1__pO = 0
+    PlayerGameInputGameLayer__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 

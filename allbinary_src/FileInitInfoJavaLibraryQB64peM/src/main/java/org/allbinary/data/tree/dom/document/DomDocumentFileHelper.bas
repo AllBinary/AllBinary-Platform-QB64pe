@@ -58,7 +58,7 @@ FUNCTION DomDocumentFileHelper__s_createDocument_1__pO&& (p_xmlFile AS _INTEGER6
     jdis = DomDocumentFileHelper__clinit
     l_xmlFile = p_xmlFile
         DO
-            DomDocumentFileHelper__s_createDocument_1__pO = DomDocumentHelper__s_create_1__hU(AbFileInputStream__s_createFromAbFile_1__hO((l_xmlFile)))
+            DomDocumentFileHelper__s_createDocument_1__pO = DomDocumentHelper__s_create_1__hU(AbFileInputStream__s_createFromAbFile_1__hO__xAbFile((l_xmlFile)))
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -115,7 +115,7 @@ FUNCTION DomDocumentFileHelper__s_save_2__pOO&& (p_file AS _INTEGER64, p_documen
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_dataOutputStream = jm_getInstanceForAbFile_1__hO(DataOutputStreamFactory__s_getInstance_0, (l_file))
+            l_dataOutputStream = jm_getInstanceForAbFile_1__hO__xAbFile(DataOutputStreamFactory__s_getInstance_0, (l_file))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -123,7 +123,7 @@ FUNCTION DomDocumentFileHelper__s_save_2__pOO&& (p_file AS _INTEGER64, p_documen
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_transform_2__hOO((l_copyTransformer), (l_domSource), (l_streamResult))
+            jdis = jm_transform_2__hOO__xDOMSource_StreamResult((l_copyTransformer), (l_domSource), (l_streamResult))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -144,7 +144,7 @@ FUNCTION DomDocumentFileHelper__s_save_2__pOO&& (p_file AS _INTEGER64, p_documen
         END IF
             jsave_N71470 = jexc
             jexc = 0
-            jdis = jm_close_1__hO(StreamUtil__s_getInstance_0, (l_dataOutputStream))
+            jdis = jm_close_1__hO__xAbDataOutputStream(StreamUtil__s_getInstance_0, (l_dataOutputStream))
             IF (jexc <> 0) THEN
                 DomDocumentFileHelper__s_save_2__pOO = 0
                 EXIT FUNCTION

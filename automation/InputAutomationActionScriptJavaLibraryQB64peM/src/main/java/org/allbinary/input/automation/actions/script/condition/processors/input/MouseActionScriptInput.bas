@@ -108,7 +108,7 @@ FUNCTION MouseActionScriptInput__init_1&& (this AS _INTEGER64, p_node AS _INTEGE
                     EXIT DO
                 END IF
                 IF (jm_compareTo_1__hS(jm_getNodeName_0((l_childNode)), MouseActionScriptInputData__sget_BUTTONS) = 0) THEN
-                    l_buttons = DomNodeHelper__s_getTextNodeValue_1__hO((l_childNode))
+                    l_buttons = DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_childNode))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -121,7 +121,7 @@ FUNCTION MouseActionScriptInput__init_1&& (this AS _INTEGER64, p_node AS _INTEGE
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    l_mouseXString = DomNodeHelper__s_getTextNodeValue_1__hO((l_mouseXNode))
+                    l_mouseXString = DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_mouseXNode))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -133,7 +133,7 @@ FUNCTION MouseActionScriptInput__init_1&& (this AS _INTEGER64, p_node AS _INTEGE
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    l_mouseYString = DomNodeHelper__s_getTextNodeValue_1__hO((l_mouseYNode))
+                    l_mouseYString = DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_mouseYNode))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -145,7 +145,7 @@ FUNCTION MouseActionScriptInput__init_1&& (this AS _INTEGER64, p_node AS _INTEGE
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_setPoint_1__hO((this), (l_newPoint))
+                    jdis = jm_setPoint_1__hO__xPoint((this), (l_newPoint))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -229,11 +229,11 @@ FUNCTION MouseActionScriptInput__new_0&&
     MouseActionScriptInput__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MouseActionScriptInput__m_setPoint_1__pO&& (this AS _INTEGER64, p_point AS _INTEGER64)
+FUNCTION MouseActionScriptInput__m_setPoint_1__pO__xPoint&& (this AS _INTEGER64, p_point AS _INTEGER64)
     DIM l_point AS _INTEGER64
     l_point = p_point
         jdis = MouseActionScriptInput__uset_point((this), (l_point))
-    MouseActionScriptInput__m_setPoint_1__pO = 0
+    MouseActionScriptInput__m_setPoint_1__pO__xPoint = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MouseActionScriptInput__m_getPoint_0&& (this AS _INTEGER64)
@@ -286,61 +286,61 @@ FUNCTION MouseActionScriptInput__m_toHashMap_0&& (this AS _INTEGER64)
     MouseActionScriptInput__m_toHashMap_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MouseActionScriptInput__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION MouseActionScriptInput__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_node AS _INTEGER64
     DIM l_mouseNode AS _INTEGER64
     DIM l_hashMap AS _INTEGER64
     l_document = p_document
-        l_node = BasicProfileActionScriptInput__m_toXmlNode_1__hO((this), (l_document))
+        l_node = BasicProfileActionScriptInput__m_toXmlNode_1__hO__xDocument((this), (l_document))
         IF (jexc <> 0) THEN
-            MouseActionScriptInput__m_toXmlNode_1__pO = 0
+            MouseActionScriptInput__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_mouseNode = ModDomHelper__s_createNodeWithValueNodes_3__hOSO((l_document), MouseActionScriptInputData__sget_NAME, jm_toHashMap_0((this)))
         IF (jexc <> 0) THEN
-            MouseActionScriptInput__m_toXmlNode_1__pO = 0
+            MouseActionScriptInput__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hO((l_node), (l_mouseNode))
+        jdis = jm_appendChild_1__hO__xNode((l_node), (l_mouseNode))
         IF (jexc <> 0) THEN
-            MouseActionScriptInput__m_toXmlNode_1__pO = 0
+            MouseActionScriptInput__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0)
         IF (jexc <> 0) THEN
-            MouseActionScriptInput__m_toXmlNode_1__pO = 0
+            MouseActionScriptInput__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         jdis = jm_put_2__hSS((l_hashMap), MouseActionScriptInputData__sget_MOVE_X, jr_strOfLong(jgetf_x(jm_getPoint_0((this)))))
         IF (jexc <> 0) THEN
-            MouseActionScriptInput__m_toXmlNode_1__pO = 0
+            MouseActionScriptInput__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         jdis = jm_put_2__hSS((l_hashMap), MouseActionScriptInputData__sget_MOVE_Y, jr_strOfLong(jgetf_y(jm_getPoint_0((this)))))
         IF (jexc <> 0) THEN
-            MouseActionScriptInput__m_toXmlNode_1__pO = 0
+            MouseActionScriptInput__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hU((l_mouseNode), ModDomHelper__s_createNodeWithValueNodes_3__hOSO((l_document), MouseActionScriptInputData__sget_MOVE, (l_hashMap)))
+        jdis = jm_appendChild_1__hU((l_mouseNode), ModDomHelper__s_createNodeWithValueNodes_3__hOSO__xDocument_String_HashMap((l_document), MouseActionScriptInputData__sget_MOVE, (l_hashMap)))
         IF (jexc <> 0) THEN
-            MouseActionScriptInput__m_toXmlNode_1__pO = 0
+            MouseActionScriptInput__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        MouseActionScriptInput__m_toXmlNode_1__pO = l_node
+        MouseActionScriptInput__m_toXmlNode_1__pO__xDocument = l_node
         EXIT FUNCTION
-    MouseActionScriptInput__m_toXmlNode_1__pO = 0
+    MouseActionScriptInput__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MouseActionScriptInput__m_process_1__pO&& (this AS _INTEGER64, p_frame AS _INTEGER64)
+FUNCTION MouseActionScriptInput__m_process_1__pO__xLong&& (this AS _INTEGER64, p_frame AS _INTEGER64)
     DIM l_frame AS _INTEGER64
     l_frame = p_frame
         jdis = MouseInputAutomationProcessor__s_process_1__hO((this))
         IF (jexc <> 0) THEN
-            MouseActionScriptInput__m_process_1__pO = 0
+            MouseActionScriptInput__m_process_1__pO__xLong = 0
             EXIT FUNCTION
         END IF
-    MouseActionScriptInput__m_process_1__pO = 0
+    MouseActionScriptInput__m_process_1__pO__xLong = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MouseActionScriptInput__m_log_0&& (this AS _INTEGER64)

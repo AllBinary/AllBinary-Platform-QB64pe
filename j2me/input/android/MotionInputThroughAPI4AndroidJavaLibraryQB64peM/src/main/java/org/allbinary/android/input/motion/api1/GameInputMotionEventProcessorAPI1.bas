@@ -90,7 +90,7 @@ FUNCTION GameInputMotionEventProcessorAPI1__new_0&&
     GameInputMotionEventProcessorAPI1__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameInputMotionEventProcessorAPI1__m_process_1__pO&& (this AS _INTEGER64, p_motionEvent AS _INTEGER64)
+FUNCTION GameInputMotionEventProcessorAPI1__m_process_1__pO__xMotionEvent&& (this AS _INTEGER64, p_motionEvent AS _INTEGER64)
     DIM l_motionEvent AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
@@ -133,15 +133,15 @@ FUNCTION GameInputMotionEventProcessorAPI1__m_process_1__pO&& (this AS _INTEGER6
             jexc = 0
             jdis = jm_put_4__hSOSU(GameInputMotionEventProcessorAPI1__uget_logUtil((this)), jgetf_EXCEPTION(GameInputMotionEventProcessorAPI1__uget_commonStrings((this))), (this), jgetf_PROCESS(GameInputMotionEventProcessorAPI1__uget_commonStrings((this))), (l_e))
             IF (jexc <> 0) THEN
-                GameInputMotionEventProcessorAPI1__m_process_1__pO = 0
+                GameInputMotionEventProcessorAPI1__m_process_1__pO__xMotionEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            GameInputMotionEventProcessorAPI1__m_process_1__pO = 0
+            GameInputMotionEventProcessorAPI1__m_process_1__pO__xMotionEvent = 0
             EXIT FUNCTION
         END IF
-    GameInputMotionEventProcessorAPI1__m_process_1__pO = 0
+    GameInputMotionEventProcessorAPI1__m_process_1__pO__xMotionEvent = 0
     EXIT FUNCTION
 END FUNCTION
 

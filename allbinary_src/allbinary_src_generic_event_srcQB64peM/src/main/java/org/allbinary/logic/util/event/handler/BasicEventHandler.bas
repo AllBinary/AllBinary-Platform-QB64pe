@@ -111,7 +111,7 @@ FUNCTION BasicEventHandler__m_toString_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_append_1__hS((l_stringBuffer), jm_toString_1__hO(StringUtil__s_getInstance_0, (l_eventListenerInterface)))
+                jdis = jm_append_1__hS((l_stringBuffer), jm_toString_1__hO__xEventListenerInterface(StringUtil__s_getInstance_0, (l_eventListenerInterface)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -152,55 +152,55 @@ FUNCTION BasicEventHandler__m_removeAllListeners_0&& (this AS _INTEGER64)
     BasicEventHandler__m_removeAllListeners_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicEventHandler__m_addListenerSingleThreaded_1__pO&& (this AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
+FUNCTION BasicEventHandler__m_addListenerSingleThreaded_1__pO__xEventListenerInterface&& (this AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
     DIM l_eventListenerInterface AS _INTEGER64
     l_eventListenerInterface = p_eventListenerInterface
-        IF (jnot(jm_contains_1__hO(BasicEventHandler__uget_eventListenerInterfaceList((this)), (l_eventListenerInterface))) <> 0) THEN
-            jdis = jm_add_1__hO(BasicEventHandler__uget_eventListenerInterfaceList((this)), (l_eventListenerInterface))
+        IF (jnot(jm_contains_1__hO__xEventListenerInterface(BasicEventHandler__uget_eventListenerInterfaceList((this)), (l_eventListenerInterface))) <> 0) THEN
+            jdis = jm_add_1__hO__xEventListenerInterface(BasicEventHandler__uget_eventListenerInterfaceList((this)), (l_eventListenerInterface))
             IF (jexc <> 0) THEN
-                BasicEventHandler__m_addListenerSingleThreaded_1__pO = 0
+                BasicEventHandler__m_addListenerSingleThreaded_1__pO__xEventListenerInterface = 0
                 EXIT FUNCTION
             END IF
         END IF
-    BasicEventHandler__m_addListenerSingleThreaded_1__pO = 0
+    BasicEventHandler__m_addListenerSingleThreaded_1__pO__xEventListenerInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicEventHandler__m_addListenerInterface_1__pO&& (this AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
+FUNCTION BasicEventHandler__m_addListenerInterface_1__pO__xEventListenerInterface&& (this AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
     DIM l_eventListenerInterface AS _INTEGER64
     l_eventListenerInterface = p_eventListenerInterface
-        IF (jnot(jm_contains_1__hO(BasicEventHandler__uget_eventListenerInterfaceList((this)), (l_eventListenerInterface))) <> 0) THEN
-            jdis = jm_add_1__hO(BasicEventHandler__uget_eventListenerInterfaceList((this)), (l_eventListenerInterface))
+        IF (jnot(jm_contains_1__hO__xEventListenerInterface(BasicEventHandler__uget_eventListenerInterfaceList((this)), (l_eventListenerInterface))) <> 0) THEN
+            jdis = jm_add_1__hO__xEventListenerInterface(BasicEventHandler__uget_eventListenerInterfaceList((this)), (l_eventListenerInterface))
             IF (jexc <> 0) THEN
-                BasicEventHandler__m_addListenerInterface_1__pO = 0
+                BasicEventHandler__m_addListenerInterface_1__pO__xEventListenerInterface = 0
                 EXIT FUNCTION
             END IF
         END IF
-    BasicEventHandler__m_addListenerInterface_1__pO = 0
+    BasicEventHandler__m_addListenerInterface_1__pO__xEventListenerInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicEventHandler__m_removeListenerSingleThreaded_1__pO&& (this AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
+FUNCTION BasicEventHandler__m_removeListenerSingleThreaded_1__pO__xEventListenerInterface&& (this AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
     DIM l_eventListenerInterface AS _INTEGER64
     l_eventListenerInterface = p_eventListenerInterface
-        jdis = jm_remove_1__hO(BasicEventHandler__uget_eventListenerInterfaceList((this)), (l_eventListenerInterface))
+        jdis = jm_remove_1__hO__xEventListenerInterface(BasicEventHandler__uget_eventListenerInterfaceList((this)), (l_eventListenerInterface))
         IF (jexc <> 0) THEN
-            BasicEventHandler__m_removeListenerSingleThreaded_1__pO = 0
+            BasicEventHandler__m_removeListenerSingleThreaded_1__pO__xEventListenerInterface = 0
             EXIT FUNCTION
         END IF
-    BasicEventHandler__m_removeListenerSingleThreaded_1__pO = 0
+    BasicEventHandler__m_removeListenerSingleThreaded_1__pO__xEventListenerInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicEventHandler__m_removeListener_1__pO&& (this AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
+FUNCTION BasicEventHandler__m_removeListener_1__pO__xEventListenerInterface&& (this AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
     DIM l_eventListenerInterface AS _INTEGER64
     l_eventListenerInterface = p_eventListenerInterface
-        jdis = jm_remove_1__hO(BasicEventHandler__uget_eventListenerInterfaceList((this)), (l_eventListenerInterface))
+        jdis = jm_remove_1__hO__xEventListenerInterface(BasicEventHandler__uget_eventListenerInterfaceList((this)), (l_eventListenerInterface))
         IF (jexc <> 0) THEN
-            BasicEventHandler__m_removeListener_1__pO = 0
+            BasicEventHandler__m_removeListener_1__pO__xEventListenerInterface = 0
             EXIT FUNCTION
         END IF
-    BasicEventHandler__m_removeListener_1__pO = 0
+    BasicEventHandler__m_removeListener_1__pO__xEventListenerInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicEventHandler__m_fireEvent_1__pO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
+FUNCTION BasicEventHandler__m_fireEvent_1__pO__xAllBinaryEventObject&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     DIM l_index AS _INTEGER64
     DIM l_eventListenerInterface AS _INTEGER64
@@ -215,7 +215,7 @@ FUNCTION BasicEventHandler__m_fireEvent_1__pO&& (this AS _INTEGER64, p_eventObje
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_process_2__hOO((this), (l_eventObject), (l_eventListenerInterface))
+                jdis = jm_process_2__hOO__xAllBinaryEventObject_EventListenerInterface((this), (l_eventObject), (l_eventListenerInterface))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -239,23 +239,23 @@ FUNCTION BasicEventHandler__m_fireEvent_1__pO&& (this AS _INTEGER64, p_eventObje
             l_index = ji((l_index + 1))
         LOOP
         IF (jexc <> 0) THEN
-            BasicEventHandler__m_fireEvent_1__pO = 0
+            BasicEventHandler__m_fireEvent_1__pO__xAllBinaryEventObject = 0
             EXIT FUNCTION
         END IF
-    BasicEventHandler__m_fireEvent_1__pO = 0
+    BasicEventHandler__m_fireEvent_1__pO__xAllBinaryEventObject = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicEventHandler__m_process_2__pOO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
+FUNCTION BasicEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface&& (this AS _INTEGER64, p_eventObject AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     DIM l_eventListenerInterface AS _INTEGER64
     l_eventObject = p_eventObject
     l_eventListenerInterface = p_eventListenerInterface
-        jdis = jm_onEvent_1__hO((l_eventListenerInterface), (l_eventObject))
+        jdis = jm_onEvent_1__hO__xAllBinaryEventObject((l_eventListenerInterface), (l_eventObject))
         IF (jexc <> 0) THEN
-            BasicEventHandler__m_process_2__pOO = 0
+            BasicEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface = 0
             EXIT FUNCTION
         END IF
-    BasicEventHandler__m_process_2__pOO = 0
+    BasicEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicEventHandler__m_getEventListenerInterfaceListP_0&& (this AS _INTEGER64)

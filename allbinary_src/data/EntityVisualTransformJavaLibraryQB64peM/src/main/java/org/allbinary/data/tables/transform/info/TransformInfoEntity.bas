@@ -82,12 +82,12 @@ FUNCTION TransformInfoEntity__new_3&& (p_transformInfoObjectConfigGeneratorFacto
     TransformInfoEntity__new_3 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TransformInfoEntity__m_insert_1__pO&& (this AS _INTEGER64, p_values AS _INTEGER64)
+FUNCTION TransformInfoEntity__m_insert_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_values AS _INTEGER64)
     DIM l_values AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_values = p_values
         DO
-            jdis = AbSqlBean__m_insert_1__hO((this), (l_values))
+            jdis = AbSqlBean__m_insert_1__hO__xBasicArrayList((this), (l_values))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -105,16 +105,16 @@ FUNCTION TransformInfoEntity__m_insert_1__pO&& (this AS _INTEGER64, p_values AS 
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOUU(TransformInfoEntity__uget_logUtil((this)), jgetf_FAILURE(TransformInfoEntity__uget_commonStrings((this))), (this), TransformInfoEntity__uget_INSERT((this)), (l_e))
                 IF (jexc <> 0) THEN
-                    TransformInfoEntity__m_insert_1__pO = 0
+                    TransformInfoEntity__m_insert_1__pO__xBasicArrayList = 0
                     EXIT FUNCTION
                 END IF
             END IF
         END IF
         IF (jexc <> 0) THEN
-            TransformInfoEntity__m_insert_1__pO = 0
+            TransformInfoEntity__m_insert_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
-    TransformInfoEntity__m_insert_1__pO = 0
+    TransformInfoEntity__m_insert_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TransformInfoEntity__m_delete_1__pS&& (this AS _INTEGER64, p_value AS _INTEGER64)
@@ -152,7 +152,7 @@ FUNCTION TransformInfoEntity__m_delete_1__pS&& (this AS _INTEGER64, p_value AS _
     TransformInfoEntity__m_delete_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TransformInfoEntity__m_get_3__pSOO&& (this AS _INTEGER64, p_name AS _INTEGER64, p_propertiesHashMap AS _INTEGER64, p_pageContext AS _INTEGER64)
+FUNCTION TransformInfoEntity__m_get_3__pSOO__xString_HashMap_PageContext&& (this AS _INTEGER64, p_name AS _INTEGER64, p_propertiesHashMap AS _INTEGER64, p_pageContext AS _INTEGER64)
     DIM l_name AS _INTEGER64
     DIM l_propertiesHashMap AS _INTEGER64
     DIM l_pageContext AS _INTEGER64
@@ -167,58 +167,58 @@ FUNCTION TransformInfoEntity__m_get_3__pSOO&& (this AS _INTEGER64, p_name AS _IN
     l_pageContext = p_pageContext
         l_transformInfoData = TransformInfoData__s_getInstance_0
         IF (jexc <> 0) THEN
-            TransformInfoEntity__m_get_3__pSOO = 0
+            TransformInfoEntity__m_get_3__pSOO__xString_HashMap_PageContext = 0
             EXIT FUNCTION
         END IF
         l_keysAndValues = jm_createHashMap_0(StdUtil__s_getInstance_0)
         IF (jexc <> 0) THEN
-            TransformInfoEntity__m_get_3__pSOO = 0
+            TransformInfoEntity__m_get_3__pSOO__xString_HashMap_PageContext = 0
             EXIT FUNCTION
         END IF
         jdis = jm_put_2__hSS((l_keysAndValues), jgetf_NAME((l_transformInfoData)), (l_name))
         IF (jexc <> 0) THEN
-            TransformInfoEntity__m_get_3__pSOO = 0
+            TransformInfoEntity__m_get_3__pSOO__xString_HashMap_PageContext = 0
             EXIT FUNCTION
         END IF
-        l_hashMap = AbSqlBean__m_getRow_1__hO((this), (l_keysAndValues))
+        l_hashMap = AbSqlBean__m_getRow_1__hO__xHashMap((this), (l_keysAndValues))
         IF (jexc <> 0) THEN
-            TransformInfoEntity__m_get_3__pSOO = 0
+            TransformInfoEntity__m_get_3__pSOO__xString_HashMap_PageContext = 0
             EXIT FUNCTION
         END IF
         IF (l_hashMap <> 0) THEN
             l_anyType = jm_get_1__hS((l_hashMap), jgetf_OBJECTCONFIG((l_transformInfoData)))
             IF (jexc <> 0) THEN
-                TransformInfoEntity__m_get_3__pSOO = 0
+                TransformInfoEntity__m_get_3__pSOO__xString_HashMap_PageContext = 0
                 EXIT FUNCTION
             END IF
             IF (l_anyType <> 0) THEN
                 l_string = l_anyType
-                jdis = jm_put_2__hSO((l_hashMap), jgetf_OBJECTCONFIG((l_transformInfoData)), jr_newString1(Encoder__s_decode_1__hS((l_string))))
+                jdis = jm_put_2__hSO__xString_String((l_hashMap), jgetf_OBJECTCONFIG((l_transformInfoData)), jr_newString1(Encoder__s_decode_1__hS((l_string))))
                 IF (jexc <> 0) THEN
-                    TransformInfoEntity__m_get_3__pSOO = 0
+                    TransformInfoEntity__m_get_3__pSOO__xString_HashMap_PageContext = 0
                     EXIT FUNCTION
                 END IF
             END IF
             l_objectData = jm_get_1__hS((l_hashMap), jgetf_DATA((l_transformInfoData)))
             IF (jexc <> 0) THEN
-                TransformInfoEntity__m_get_3__pSOO = 0
+                TransformInfoEntity__m_get_3__pSOO__xString_HashMap_PageContext = 0
                 EXIT FUNCTION
             END IF
             IF (l_objectData <> 0) THEN
                 l_string = l_objectData
-                jdis = jm_put_2__hSO((l_hashMap), jgetf_DATA((l_transformInfoData)), jr_newString1(Encoder__s_decode_1__hS((l_string))))
+                jdis = jm_put_2__hSO__xString_String((l_hashMap), jgetf_DATA((l_transformInfoData)), jr_newString1(Encoder__s_decode_1__hS((l_string))))
                 IF (jexc <> 0) THEN
-                    TransformInfoEntity__m_get_3__pSOO = 0
+                    TransformInfoEntity__m_get_3__pSOO__xString_HashMap_PageContext = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            TransformInfoEntity__m_get_3__pSOO = jm_getInstance_3__hOOO(TransformInfoEntity__uget_transformInfoFactoryInterface((this)), (l_hashMap), (l_propertiesHashMap), (l_pageContext))
+            TransformInfoEntity__m_get_3__pSOO__xString_HashMap_PageContext = jm_getInstance_3__hOOO__xHashMap_HashMap_PageContext(TransformInfoEntity__uget_transformInfoFactoryInterface((this)), (l_hashMap), (l_propertiesHashMap), (l_pageContext))
             EXIT FUNCTION
         ELSE
-            TransformInfoEntity__m_get_3__pSOO = 0
+            TransformInfoEntity__m_get_3__pSOO__xString_HashMap_PageContext = 0
             EXIT FUNCTION
         END IF
-    TransformInfoEntity__m_get_3__pSOO = 0
+    TransformInfoEntity__m_get_3__pSOO__xString_HashMap_PageContext = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TransformInfoEntity__m_getObjectConfigs_1__pS&& (this AS _INTEGER64, p_storeName AS _INTEGER64)
@@ -500,15 +500,15 @@ FUNCTION TransformInfoEntity__m_createTable_0&& (this AS _INTEGER64)
     TransformInfoEntity__m_createTable_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TransformInfoEntity__m_update_1__pO&& (this AS _INTEGER64, p_updatedValues AS _INTEGER64)
+FUNCTION TransformInfoEntity__m_update_1__pO__xHashMap&& (this AS _INTEGER64, p_updatedValues AS _INTEGER64)
     DIM l_updatedValues AS _INTEGER64
     l_updatedValues = p_updatedValues
-        jdis = AbSqlBean__m_updateWhere_3__hSOO((this), jgetf_NAME(TransformInfoData__s_getInstance_0), jm_get_1__hS((l_updatedValues), jgetf_NAME(TransformInfoData__s_getInstance_0)), (l_updatedValues))
+        jdis = AbSqlBean__m_updateWhere_3__hSOO__xString_String_HashMap((this), jgetf_NAME(TransformInfoData__s_getInstance_0), jm_get_1__hS((l_updatedValues), jgetf_NAME(TransformInfoData__s_getInstance_0)), (l_updatedValues))
         IF (jexc <> 0) THEN
-            TransformInfoEntity__m_update_1__pO = 0
+            TransformInfoEntity__m_update_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-    TransformInfoEntity__m_update_1__pO = 0
+    TransformInfoEntity__m_update_1__pO__xHashMap = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TransformInfoEntity__m_dropTable_0&& (this AS _INTEGER64)

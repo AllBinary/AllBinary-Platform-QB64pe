@@ -116,7 +116,7 @@ FUNCTION FrameLog__m_addInfo_1__pS&& (this AS _INTEGER64, p_infoString AS _INTEG
     FrameLog__m_addInfo_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION FrameLog__m_addActions_1__pO&& (this AS _INTEGER64, p_vectorOfStrings AS _INTEGER64)
+FUNCTION FrameLog__m_addActions_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_vectorOfStrings AS _INTEGER64)
     DIM l_vectorOfStrings AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
@@ -124,7 +124,7 @@ FUNCTION FrameLog__m_addActions_1__pO&& (this AS _INTEGER64, p_vectorOfStrings A
     l_vectorOfStrings = p_vectorOfStrings
         l_size = jm_size_0((l_vectorOfStrings))
         IF (jexc <> 0) THEN
-            FrameLog__m_addActions_1__pO = 0
+            FrameLog__m_addActions_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         
@@ -138,16 +138,16 @@ FUNCTION FrameLog__m_addActions_1__pO&& (this AS _INTEGER64, p_vectorOfStrings A
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
-            jdis = jm_addAction_1__hO((this), jm_get_1__hI((l_vectorOfStrings), (l_index)))
+            jdis = jm_addAction_1__hO__xString((this), jm_get_1__hI((l_vectorOfStrings), (l_index)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            FrameLog__m_addActions_1__pO = 0
+            FrameLog__m_addActions_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
-    FrameLog__m_addActions_1__pO = 0
+    FrameLog__m_addActions_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION FrameLog__m_addAction_1__pS&& (this AS _INTEGER64, p_action AS _INTEGER64)

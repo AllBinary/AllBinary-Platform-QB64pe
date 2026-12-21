@@ -79,11 +79,11 @@ FUNCTION AllBinaryLayerManager__m_getLayerProcessorArray_0&& (this AS _INTEGER64
     AllBinaryLayerManager__m_getLayerProcessorArray_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryLayerManager__m_setLayerProcessorArray_1__pA&& (this AS _INTEGER64, p_layerProcessorArray AS _INTEGER64)
+FUNCTION AllBinaryLayerManager__m_setLayerProcessorArray_1__pA__xLayerProcessorA&& (this AS _INTEGER64, p_layerProcessorArray AS _INTEGER64)
     DIM l_layerProcessorArray AS _INTEGER64
     l_layerProcessorArray = p_layerProcessorArray
         jdis = AllBinaryLayerManager__uset_basicLayerProcessorArray((this), (l_layerProcessorArray))
-    AllBinaryLayerManager__m_setLayerProcessorArray_1__pA = 0
+    AllBinaryLayerManager__m_setLayerProcessorArray_1__pA__xLayerProcessorA = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryLayerManager__m_log_0&& (this AS _INTEGER64)
@@ -115,58 +115,58 @@ FUNCTION AllBinaryLayerManager__m_log_0&& (this AS _INTEGER64)
     AllBinaryLayerManager__m_log_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryLayerManager__m_append_1__pO&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64)
+FUNCTION AllBinaryLayerManager__m_append_1__pO__xAllBinaryLayer&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64)
     DIM l_layerInterface AS _INTEGER64
     l_layerInterface = p_layerInterface
-        IF (jnot(jm_contains_1__hO((this), (l_layerInterface))) <> 0) THEN
-            jdis = jm_appendProcessors_1__hO((this), (l_layerInterface))
+        IF (jnot(jm_contains_1__hO__xAllBinaryLayer((this), (l_layerInterface))) <> 0) THEN
+            jdis = jm_appendProcessors_1__hO__xAllBinaryLayer((this), (l_layerInterface))
             IF (jexc <> 0) THEN
-                AllBinaryLayerManager__m_append_1__pO = 0
+                AllBinaryLayerManager__m_append_1__pO__xAllBinaryLayer = 0
                 EXIT FUNCTION
             END IF
-            jdis = LayerManager__m_append_1__hO((this), (l_layerInterface))
+            jdis = LayerManager__m_append_1__hO__xAllBinaryLayer((this), (l_layerInterface))
             IF (jexc <> 0) THEN
-                AllBinaryLayerManager__m_append_1__pO = 0
+                AllBinaryLayerManager__m_append_1__pO__xAllBinaryLayer = 0
                 EXIT FUNCTION
             END IF
         END IF
-    AllBinaryLayerManager__m_append_1__pO = 0
+    AllBinaryLayerManager__m_append_1__pO__xAllBinaryLayer = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryLayerManager__m_appendAt_2__pOI&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64, p_index AS _INTEGER64)
+FUNCTION AllBinaryLayerManager__m_appendAt_2__pOI__xAllBinaryLayer_int&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64, p_index AS _INTEGER64)
     DIM l_layerInterface AS _INTEGER64
     DIM l_index AS _INTEGER64
     l_layerInterface = p_layerInterface
     l_index = p_index
-        IF (jnot(jm_contains_1__hO((this), (l_layerInterface))) <> 0) THEN
-            jdis = jm_appendProcessors_1__hO((this), (l_layerInterface))
+        IF (jnot(jm_contains_1__hO__xAllBinaryLayer((this), (l_layerInterface))) <> 0) THEN
+            jdis = jm_appendProcessors_1__hO__xAllBinaryLayer((this), (l_layerInterface))
             IF (jexc <> 0) THEN
-                AllBinaryLayerManager__m_appendAt_2__pOI = 0
+                AllBinaryLayerManager__m_appendAt_2__pOI__xAllBinaryLayer_int = 0
                 EXIT FUNCTION
             END IF
-            jdis = LayerManager__m_appendAt_2__hOI((this), (l_layerInterface), (l_index))
+            jdis = LayerManager__m_appendAt_2__hOI__xAllBinaryLayer_int((this), (l_layerInterface), (l_index))
             IF (jexc <> 0) THEN
-                AllBinaryLayerManager__m_appendAt_2__pOI = 0
+                AllBinaryLayerManager__m_appendAt_2__pOI__xAllBinaryLayer_int = 0
                 EXIT FUNCTION
             END IF
         END IF
-    AllBinaryLayerManager__m_appendAt_2__pOI = 0
+    AllBinaryLayerManager__m_appendAt_2__pOI__xAllBinaryLayer_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryLayerManager__m_appendProcessors_1__pO&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64)
+FUNCTION AllBinaryLayerManager__m_appendProcessors_1__pO__xAllBinaryLayer&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64)
     DIM l_layerInterface AS _INTEGER64
     DIM l_layerProcessorInterface AS _INTEGER64
     DIM l_index AS _INTEGER64
     DIM jfirst_N70640 AS _INTEGER64
     l_layerInterface = p_layerInterface
-        jdis = jm_setLayerInterface_1__hO(AllBinaryLayerManager__uget_createLayerManagerEvent((this)), (l_layerInterface))
+        jdis = jm_setLayerInterface_1__hO__xAllBinaryLayer(AllBinaryLayerManager__uget_createLayerManagerEvent((this)), (l_layerInterface))
         IF (jexc <> 0) THEN
-            AllBinaryLayerManager__m_appendProcessors_1__pO = 0
+            AllBinaryLayerManager__m_appendProcessors_1__pO__xAllBinaryLayer = 0
             EXIT FUNCTION
         END IF
         jdis = jm_fireEvent_1__hO(AllBinaryLayerManager__uget_layerManagerEventHandler((this)), AllBinaryLayerManager__uget_createLayerManagerEvent((this)))
         IF (jexc <> 0) THEN
-            AllBinaryLayerManager__m_appendProcessors_1__pO = 0
+            AllBinaryLayerManager__m_appendProcessors_1__pO__xAllBinaryLayer = 0
             EXIT FUNCTION
         END IF
         l_layerProcessorInterface = 0
@@ -182,34 +182,34 @@ FUNCTION AllBinaryLayerManager__m_appendProcessors_1__pO&& (this AS _INTEGER64, 
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_isProcessorLayer_1__hO((l_layerProcessorInterface), (l_layerInterface)) <> 0) THEN
-                jdis = jm_append_1__hO(jm_getLayerManager_0((l_layerProcessorInterface)), (l_layerInterface))
+            IF (jm_isProcessorLayer_1__hO__xAllBinaryLayer((l_layerProcessorInterface), (l_layerInterface)) <> 0) THEN
+                jdis = jm_append_1__hO__xAllBinaryLayer(jm_getLayerManager_0((l_layerProcessorInterface)), (l_layerInterface))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            AllBinaryLayerManager__m_appendProcessors_1__pO = 0
+            AllBinaryLayerManager__m_appendProcessors_1__pO__xAllBinaryLayer = 0
             EXIT FUNCTION
         END IF
-    AllBinaryLayerManager__m_appendProcessors_1__pO = 0
+    AllBinaryLayerManager__m_appendProcessors_1__pO__xAllBinaryLayer = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryLayerManager__m_remove_1__pO&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64)
+FUNCTION AllBinaryLayerManager__m_remove_1__pO__xAllBinaryLayer&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64)
     DIM l_layerInterface AS _INTEGER64
     DIM l_layerProcessorInterface AS _INTEGER64
     DIM l_index AS _INTEGER64
     DIM jfirst_N71008 AS _INTEGER64
     l_layerInterface = p_layerInterface
-        jdis = jm_setLayerInterface_1__hO(AllBinaryLayerManager__uget_deleteLayerManagerEvent((this)), (l_layerInterface))
+        jdis = jm_setLayerInterface_1__hO__xAllBinaryLayer(AllBinaryLayerManager__uget_deleteLayerManagerEvent((this)), (l_layerInterface))
         IF (jexc <> 0) THEN
-            AllBinaryLayerManager__m_remove_1__pO = 0
+            AllBinaryLayerManager__m_remove_1__pO__xAllBinaryLayer = 0
             EXIT FUNCTION
         END IF
         jdis = jm_fireDeleteEvent_1__hO(AllBinaryLayerManager__uget_layerManagerEventHandler((this)), AllBinaryLayerManager__uget_deleteLayerManagerEvent((this)))
         IF (jexc <> 0) THEN
-            AllBinaryLayerManager__m_remove_1__pO = 0
+            AllBinaryLayerManager__m_remove_1__pO__xAllBinaryLayer = 0
             EXIT FUNCTION
         END IF
         l_layerProcessorInterface = 0
@@ -225,21 +225,21 @@ FUNCTION AllBinaryLayerManager__m_remove_1__pO&& (this AS _INTEGER64, p_layerInt
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_remove_1__hO(jm_getLayerManager_0((l_layerProcessorInterface)), (l_layerInterface))
+            jdis = jm_remove_1__hO__xAllBinaryLayer(jm_getLayerManager_0((l_layerProcessorInterface)), (l_layerInterface))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            AllBinaryLayerManager__m_remove_1__pO = 0
+            AllBinaryLayerManager__m_remove_1__pO__xAllBinaryLayer = 0
             EXIT FUNCTION
         END IF
-        jdis = LayerManager__m_remove_1__hO((this), (l_layerInterface))
+        jdis = LayerManager__m_remove_1__hO__xAllBinaryLayer((this), (l_layerInterface))
         IF (jexc <> 0) THEN
-            AllBinaryLayerManager__m_remove_1__pO = 0
+            AllBinaryLayerManager__m_remove_1__pO__xAllBinaryLayer = 0
             EXIT FUNCTION
         END IF
-    AllBinaryLayerManager__m_remove_1__pO = 0
+    AllBinaryLayerManager__m_remove_1__pO__xAllBinaryLayer = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryLayerManager__m_process_0&& (this AS _INTEGER64)

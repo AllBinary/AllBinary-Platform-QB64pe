@@ -60,25 +60,25 @@ FUNCTION SpinnerAI__new_3&& (p_direction AS _INTEGER64, p_ownerLayerInterface AS
     SpinnerAI__new_3 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SpinnerAI__m_processAI_1__pO&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
+FUNCTION SpinnerAI__m_processAI_1__pO__xAllBinaryLayerManager&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
     DIM l_allBinaryLayerManager AS _INTEGER64
     l_allBinaryLayerManager = p_allBinaryLayerManager
         IF (SpinnerAI__uget_isEven((this)) <> 0) THEN
             jdis = BasicAI__m_processKeyAI_1__hI((this), jr_aget(SpinnerAI__uget_direction((this)), 0))
             IF (jexc <> 0) THEN
-                SpinnerAI__m_processAI_1__pO = 0
+                SpinnerAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
                 EXIT FUNCTION
             END IF
             jdis = SpinnerAI__uset_isEven((this), 0)
         ELSE
             jdis = BasicAI__m_processKeyAI_1__hI((this), Canvas__sget_KEY_NUM1)
             IF (jexc <> 0) THEN
-                SpinnerAI__m_processAI_1__pO = 0
+                SpinnerAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
                 EXIT FUNCTION
             END IF
             jdis = SpinnerAI__uset_isEven((this), 1)
         END IF
-    SpinnerAI__m_processAI_1__pO = 0
+    SpinnerAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
     EXIT FUNCTION
 END FUNCTION
 

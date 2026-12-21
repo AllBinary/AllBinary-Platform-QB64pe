@@ -143,7 +143,7 @@ FUNCTION DomDocumentHelper__s_create_1__pO&& (p_inputStream AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_document = jm_parse_1__hO((l_builder), (l_inputStream))
+            l_document = jm_parse_1__hO__xInputStream((l_builder), (l_inputStream))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -184,7 +184,7 @@ FUNCTION DomDocumentHelper__s_create_1__pS&& (p_xmlString AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_document = jm_parse_1__hO((l_builder), StringBufferInputStream__new_1((l_xmlString)))
+            l_document = jm_parse_1__hO__xStringBufferInputStream((l_builder), StringBufferInputStream__new_1((l_xmlString)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

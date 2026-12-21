@@ -55,7 +55,7 @@ FUNCTION VectorRotationAnimationInterfaceFactory__init_3&& (this AS _INTEGER64, 
     END IF
     jdis = VectorRotationAnimationInterfaceFactory__initFields((this))
         jdis = VectorRotationAnimationInterfaceFactory__uset_currentPoints((this), (l_currentPoints))
-        jdis = jm_setBasicColorP_1__hO((this), (l_basicColor))
+        jdis = jm_setBasicColorP_1__hO__xBasicColor((this), (l_basicColor))
         IF (jexc <> 0) THEN
             VectorRotationAnimationInterfaceFactory__init_3 = 0
             EXIT FUNCTION
@@ -84,11 +84,11 @@ FUNCTION VectorRotationAnimationInterfaceFactory__m_getInstance_1__pI&& (this AS
     VectorRotationAnimationInterfaceFactory__m_getInstance_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION VectorRotationAnimationInterfaceFactory__m_setBasicColorP_1__pO&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
+FUNCTION VectorRotationAnimationInterfaceFactory__m_setBasicColorP_1__pO__xBasicColor&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
     DIM l_basicColor AS _INTEGER64
     l_basicColor = p_basicColor
         jdis = VectorRotationAnimationInterfaceFactory__uset_basicColor((this), (l_basicColor))
-    VectorRotationAnimationInterfaceFactory__m_setBasicColorP_1__pO = 0
+    VectorRotationAnimationInterfaceFactory__m_setBasicColorP_1__pO__xBasicColor = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION VectorRotationAnimationInterfaceFactory__m_getBasicColorP_0&& (this AS _INTEGER64)
@@ -97,10 +97,10 @@ FUNCTION VectorRotationAnimationInterfaceFactory__m_getBasicColorP_0&& (this AS 
     VectorRotationAnimationInterfaceFactory__m_getBasicColorP_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION VectorRotationAnimationInterfaceFactory__m_setInitialScale_1__pO&& (this AS _INTEGER64, p_scaleProperties AS _INTEGER64)
+FUNCTION VectorRotationAnimationInterfaceFactory__m_setInitialScale_1__pO__xScaleProperties&& (this AS _INTEGER64, p_scaleProperties AS _INTEGER64)
     DIM l_scaleProperties AS _INTEGER64
     l_scaleProperties = p_scaleProperties
-    VectorRotationAnimationInterfaceFactory__m_setInitialScale_1__pO = 0
+    VectorRotationAnimationInterfaceFactory__m_setInitialScale_1__pO__xScaleProperties = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -65,7 +65,7 @@ FUNCTION BasketView__new_1&& (p_transformInfoInterface AS _INTEGER64)
     BasketView__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasketView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION BasketView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_inventoryEntity AS _INTEGER64
     DIM l_basketInterface AS _INTEGER64
@@ -143,7 +143,7 @@ FUNCTION BasketView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INT
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    l_node = jm_toXmlNode_1__hO((l_basicItemView), (l_document))
+                    l_node = jm_toXmlNode_1__hO__xDocument((l_basicItemView), (l_document))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -151,7 +151,7 @@ FUNCTION BasketView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INT
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS((l_document), BasketData__sget_ITEMTOTALINBASKET, (l_numberInBasket)))
+                    jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), BasketData__sget_ITEMTOTALINBASKET, (l_numberInBasket)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -167,11 +167,11 @@ FUNCTION BasketView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INT
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS((l_document), BasketData__sget_ITEMTOTAL, jm_toString_0((l_itemTotal))))
+                    jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), BasketData__sget_ITEMTOTAL, jm_toString_0((l_itemTotal))))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_appendChild_1__hO((l_basketNode), (l_node))
+                    jdis = jm_appendChild_1__hO__xNode((l_basketNode), (l_node))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -194,7 +194,7 @@ FUNCTION BasketView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INT
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hO((l_totalNumberNode), (l_totalNumberTextNode))
+            jdis = jm_appendChild_1__hO__xNode((l_totalNumberNode), (l_totalNumberTextNode))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -206,7 +206,7 @@ FUNCTION BasketView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INT
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hO((l_totalWeightNode), (l_totalWeightTextNode))
+            jdis = jm_appendChild_1__hO__xNode((l_totalWeightNode), (l_totalWeightTextNode))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -218,23 +218,23 @@ FUNCTION BasketView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INT
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hO((l_subTotalNode), (l_subTotalTextNode))
+            jdis = jm_appendChild_1__hO__xNode((l_subTotalNode), (l_subTotalTextNode))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hO((l_basketNode), (l_totalNumberNode))
+            jdis = jm_appendChild_1__hO__xNode((l_basketNode), (l_totalNumberNode))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hO((l_basketNode), (l_totalWeightNode))
+            jdis = jm_appendChild_1__hO__xNode((l_basketNode), (l_totalWeightNode))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hO((l_basketNode), (l_subTotalNode))
+            jdis = jm_appendChild_1__hO__xNode((l_basketNode), (l_subTotalNode))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            BasketView__m_toXmlNode_1__pO = l_basketNode
+            BasketView__m_toXmlNode_1__pO__xDocument = l_basketNode
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -244,25 +244,25 @@ FUNCTION BasketView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INT
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_XSLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(BasketView__uget_logUtil((this)), jgetf_FAILURE(BasketView__uget_commonStrings((this))), (this), jr_str("toXmlNode"), (l_e))
                 IF (jexc <> 0) THEN
-                    BasketView__m_toXmlNode_1__pO = 0
+                    BasketView__m_toXmlNode_1__pO__xDocument = 0
                     EXIT FUNCTION
                 END IF
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
-                BasketView__m_toXmlNode_1__pO = 0
+                BasketView__m_toXmlNode_1__pO__xDocument = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            BasketView__m_toXmlNode_1__pO = 0
+            BasketView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-    BasketView__m_toXmlNode_1__pO = 0
+    BasketView__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasketView__m_addDomNodeInterfaces_0&& (this AS _INTEGER64)
-        jdis = jm_addDomNodeInterface_1__hO((this), (this))
+        jdis = jm_addDomNodeInterface_1__hO__xDomNodeInterface((this), (this))
         IF (jexc <> 0) THEN
             BasketView__m_addDomNodeInterfaces_0 = 0
             EXIT FUNCTION

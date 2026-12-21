@@ -105,15 +105,15 @@ FUNCTION LogTableEntity__m_deleteWhere_2__pSS&& (this AS _INTEGER64, p_key AS _I
     LogTableEntity__m_deleteWhere_2__pSS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LogTableEntity__m_insert_1__pO&& (this AS _INTEGER64, p_values AS _INTEGER64)
+FUNCTION LogTableEntity__m_insert_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_values AS _INTEGER64)
     DIM l_values AS _INTEGER64
     l_values = p_values
-        jdis = AbSqlBean__m_insert_1__hO((this), (l_values))
+        jdis = AbSqlBean__m_insert_1__hO__xBasicArrayList((this), (l_values))
         IF (jexc <> 0) THEN
-            LogTableEntity__m_insert_1__pO = 0
+            LogTableEntity__m_insert_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
-    LogTableEntity__m_insert_1__pO = 0
+    LogTableEntity__m_insert_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LogTableEntity__m_dropTable_0&& (this AS _INTEGER64)

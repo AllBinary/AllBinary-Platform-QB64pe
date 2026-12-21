@@ -72,28 +72,28 @@ FUNCTION BuildingAdvancedRTSFormInput__new_2&& (p_groupInterface AS _INTEGER64, 
     BuildingAdvancedRTSFormInput__new_2 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BuildingAdvancedRTSFormInput__m_setAllBinaryGameLayerManager_1__pO&& (this AS _INTEGER64, p_allBinaryGameLayerManager AS _INTEGER64)
+FUNCTION BuildingAdvancedRTSFormInput__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager&& (this AS _INTEGER64, p_allBinaryGameLayerManager AS _INTEGER64)
     DIM l_allBinaryGameLayerManager AS _INTEGER64
     DIM l_geographicMapCompositeInterface AS _INTEGER64
     DIM l_geographicMapInterface AS _INTEGER64
     l_allBinaryGameLayerManager = p_allBinaryGameLayerManager
-        jdis = BuildingRTSFormInput__m_setAllBinaryGameLayerManager_1__hO((this), (l_allBinaryGameLayerManager))
+        jdis = BuildingRTSFormInput__m_setAllBinaryGameLayerManager_1__hO__xAllBinaryGameLayerManager((this), (l_allBinaryGameLayerManager))
         IF (jexc <> 0) THEN
-            BuildingAdvancedRTSFormInput__m_setAllBinaryGameLayerManager_1__pO = 0
+            BuildingAdvancedRTSFormInput__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager = 0
             EXIT FUNCTION
         END IF
         l_geographicMapCompositeInterface = l_allBinaryGameLayerManager
         l_geographicMapInterface = jr_aget(jm_getGeographicMapInterface_0((l_geographicMapCompositeInterface)), 0)
         IF (jexc <> 0) THEN
-            BuildingAdvancedRTSFormInput__m_setAllBinaryGameLayerManager_1__pO = 0
+            BuildingAdvancedRTSFormInput__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setBasicColorP_1__hU(BuildingAdvancedRTSFormInput__uget_atLeastOneHouseGameNotificationEvent((this)), jm_getForegroundBasicColor_0((l_geographicMapInterface)))
         IF (jexc <> 0) THEN
-            BuildingAdvancedRTSFormInput__m_setAllBinaryGameLayerManager_1__pO = 0
+            BuildingAdvancedRTSFormInput__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager = 0
             EXIT FUNCTION
         END IF
-    BuildingAdvancedRTSFormInput__m_setAllBinaryGameLayerManager_1__pO = 0
+    BuildingAdvancedRTSFormInput__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BuildingAdvancedRTSFormInput__m_isPositionBlocked_0&& (this AS _INTEGER64)
@@ -107,7 +107,7 @@ FUNCTION BuildingAdvancedRTSFormInput__m_isPositionBlocked_0&& (this AS _INTEGER
     BuildingAdvancedRTSFormInput__m_isPositionBlocked_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BuildingAdvancedRTSFormInput__m_isBuildAttemptValid_2__pOO&& (this AS _INTEGER64, p_rtsPlayerLayerInterface AS _INTEGER64, p_layerInterface AS _INTEGER64)
+FUNCTION BuildingAdvancedRTSFormInput__m_isBuildAttemptValid_2__pOO__xRTSPlayerLayerInterface_RTSLayer&& (this AS _INTEGER64, p_rtsPlayerLayerInterface AS _INTEGER64, p_layerInterface AS _INTEGER64)
     DIM l_rtsPlayerLayerInterface AS _INTEGER64
     DIM l_layerInterface AS _INTEGER64
     DIM l_advancedRTSPlayerLayerInterface AS _INTEGER64
@@ -118,65 +118,65 @@ FUNCTION BuildingAdvancedRTSFormInput__m_isBuildAttemptValid_2__pOO&& (this AS _
         l_advancedRTSPlayerLayerInterface = l_rtsPlayerLayerInterface
         l_advancedPlayerOwnedRTSLayers = jm_getAdvancedPlayerOwnedRTSLayers_0((l_advancedRTSPlayerLayerInterface))
         IF (jexc <> 0) THEN
-            BuildingAdvancedRTSFormInput__m_isBuildAttemptValid_2__pOO = 0
+            BuildingAdvancedRTSFormInput__m_isBuildAttemptValid_2__pOO__xRTSPlayerLayerInterface_RTSLayer = 0
             EXIT FUNCTION
         END IF
         l_totalHouses = jm_size_0(jm_getHouseList_0((l_advancedPlayerOwnedRTSLayers)))
         IF (jexc <> 0) THEN
-            BuildingAdvancedRTSFormInput__m_isBuildAttemptValid_2__pOO = 0
+            BuildingAdvancedRTSFormInput__m_isBuildAttemptValid_2__pOO__xRTSPlayerLayerInterface_RTSLayer = 0
             EXIT FUNCTION
         END IF
         IF ((l_totalHouses < 1) _ANDALSO (jm_indexOf_1__hS(jm_getName_0((l_layerInterface)), jr_str(" House")) < 0)) THEN
             jdis = jm_add_1__hU((l_rtsPlayerLayerInterface), ErrorSound__s_getInstance_0)
             IF (jexc <> 0) THEN
-                BuildingAdvancedRTSFormInput__m_isBuildAttemptValid_2__pOO = 0
+                BuildingAdvancedRTSFormInput__m_isBuildAttemptValid_2__pOO__xRTSPlayerLayerInterface_RTSLayer = 0
                 EXIT FUNCTION
             END IF
             IF (jnot(jm_implmentsArtificialIntelligenceCompositeInterface_0((l_rtsPlayerLayerInterface))) <> 0) THEN
                 jdis = jm_fireEvent_1__hO(GameNotificationEventHandler__s_getInstance_0, BuildingAdvancedRTSFormInput__uget_atLeastOneHouseGameNotificationEvent((this)))
                 IF (jexc <> 0) THEN
-                    BuildingAdvancedRTSFormInput__m_isBuildAttemptValid_2__pOO = 0
+                    BuildingAdvancedRTSFormInput__m_isBuildAttemptValid_2__pOO__xRTSPlayerLayerInterface_RTSLayer = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            BuildingAdvancedRTSFormInput__m_isBuildAttemptValid_2__pOO = 0
+            BuildingAdvancedRTSFormInput__m_isBuildAttemptValid_2__pOO__xRTSPlayerLayerInterface_RTSLayer = 0
             EXIT FUNCTION
         END IF
-        BuildingAdvancedRTSFormInput__m_isBuildAttemptValid_2__pOO = BuildingRTSFormInput__m_isBuildAttemptValid_2__hOO((this), (l_rtsPlayerLayerInterface), (l_layerInterface))
+        BuildingAdvancedRTSFormInput__m_isBuildAttemptValid_2__pOO__xRTSPlayerLayerInterface_RTSLayer = BuildingRTSFormInput__m_isBuildAttemptValid_2__hOO__xRTSPlayerLayerInterface_RTSLayer((this), (l_rtsPlayerLayerInterface), (l_layerInterface))
         EXIT FUNCTION
-    BuildingAdvancedRTSFormInput__m_isBuildAttemptValid_2__pOO = 0
+    BuildingAdvancedRTSFormInput__m_isBuildAttemptValid_2__pOO__xRTSPlayerLayerInterface_RTSLayer = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BuildingAdvancedRTSFormInput__m_add_3__pOOO&& (this AS _INTEGER64, p_rtsPlayerLayerInterface AS _INTEGER64, p_layerManager AS _INTEGER64, p_layerInterface AS _INTEGER64)
+FUNCTION BuildingAdvancedRTSFormInput__m_add_3__pOOO__xRTSPlayerLayerInterface_AllBinaryLayerManager_RTSLayer&& (this AS _INTEGER64, p_rtsPlayerLayerInterface AS _INTEGER64, p_layerManager AS _INTEGER64, p_layerInterface AS _INTEGER64)
     DIM l_rtsPlayerLayerInterface AS _INTEGER64
     DIM l_layerManager AS _INTEGER64
     DIM l_layerInterface AS _INTEGER64
     l_rtsPlayerLayerInterface = p_rtsPlayerLayerInterface
     l_layerManager = p_layerManager
     l_layerInterface = p_layerInterface
-        jdis = jm_setRtsLayer_1__hO(BuildingAdvancedRTSFormInput__uget_BUILD_BUILDING_RTS_LAYER_EVENT((this)), (l_layerInterface))
+        jdis = jm_setRtsLayer_1__hO__xRTSLayer(BuildingAdvancedRTSFormInput__uget_BUILD_BUILDING_RTS_LAYER_EVENT((this)), (l_layerInterface))
         IF (jexc <> 0) THEN
-            BuildingAdvancedRTSFormInput__m_add_3__pOOO = 0
+            BuildingAdvancedRTSFormInput__m_add_3__pOOO__xRTSPlayerLayerInterface_AllBinaryLayerManager_RTSLayer = 0
             EXIT FUNCTION
         END IF
         jdis = jm_fireEvent_1__hO(BuildingEventHandler__s_getInstance_0, BuildingAdvancedRTSFormInput__uget_BUILD_BUILDING_RTS_LAYER_EVENT((this)))
         IF (jexc <> 0) THEN
-            BuildingAdvancedRTSFormInput__m_add_3__pOOO = 0
+            BuildingAdvancedRTSFormInput__m_add_3__pOOO__xRTSPlayerLayerInterface_AllBinaryLayerManager_RTSLayer = 0
             EXIT FUNCTION
         END IF
         IF (jm_isLocalPlayer_0((l_rtsPlayerLayerInterface)) <> 0) THEN
             jdis = jm_fireEvent_1__hO(LocalPlayerBuildingEventHandler__s_getInstance_0, BuildingAdvancedRTSFormInput__uget_BUILD_BUILDING_RTS_LAYER_EVENT((this)))
             IF (jexc <> 0) THEN
-                BuildingAdvancedRTSFormInput__m_add_3__pOOO = 0
+                BuildingAdvancedRTSFormInput__m_add_3__pOOO__xRTSPlayerLayerInterface_AllBinaryLayerManager_RTSLayer = 0
                 EXIT FUNCTION
             END IF
         END IF
-        jdis = BuildingRTSFormInput__m_add_3__hOOO((this), (l_rtsPlayerLayerInterface), (l_layerManager), (l_layerInterface))
+        jdis = BuildingRTSFormInput__m_add_3__hOOO__xRTSPlayerLayerInterface_AllBinaryLayerManager_RTSLayer((this), (l_rtsPlayerLayerInterface), (l_layerManager), (l_layerInterface))
         IF (jexc <> 0) THEN
-            BuildingAdvancedRTSFormInput__m_add_3__pOOO = 0
+            BuildingAdvancedRTSFormInput__m_add_3__pOOO__xRTSPlayerLayerInterface_AllBinaryLayerManager_RTSLayer = 0
             EXIT FUNCTION
         END IF
-    BuildingAdvancedRTSFormInput__m_add_3__pOOO = 0
+    BuildingAdvancedRTSFormInput__m_add_3__pOOO__xRTSPlayerLayerInterface_AllBinaryLayerManager_RTSLayer = 0
     EXIT FUNCTION
 END FUNCTION
 

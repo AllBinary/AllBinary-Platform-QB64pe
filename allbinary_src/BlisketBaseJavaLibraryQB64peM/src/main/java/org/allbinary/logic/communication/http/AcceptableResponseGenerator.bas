@@ -78,7 +78,7 @@ FUNCTION AcceptableResponseGenerator__new_0&&
     AcceptableResponseGenerator__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AcceptableResponseGenerator__m_get_1__pO&& (this AS _INTEGER64, p_httpServletRequest AS _INTEGER64)
+FUNCTION AcceptableResponseGenerator__m_get_1__pO__xHttpServletRequest&& (this AS _INTEGER64, p_httpServletRequest AS _INTEGER64)
     DIM l_httpServletRequest AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
     DIM l_acceptableResponseUtil AS _INTEGER64
@@ -91,7 +91,7 @@ FUNCTION AcceptableResponseGenerator__m_get_1__pO&& (this AS _INTEGER64, p_httpS
     l_httpServletRequest = p_httpServletRequest
         l_commonStrings = CommonStrings__s_getInstance_0
         IF (jexc <> 0) THEN
-            AcceptableResponseGenerator__m_get_1__pO = 0
+            AcceptableResponseGenerator__m_get_1__pO__xHttpServletRequest = 0
             EXIT FUNCTION
         END IF
         DO
@@ -146,7 +146,7 @@ FUNCTION AcceptableResponseGenerator__m_get_1__pO&& (this AS _INTEGER64, p_httpS
                     EXIT DO
                 END IF
             END IF
-            AcceptableResponseGenerator__m_get_1__pO = l_result
+            AcceptableResponseGenerator__m_get_1__pO__xHttpServletRequest = l_result
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -156,21 +156,21 @@ FUNCTION AcceptableResponseGenerator__m_get_1__pO&& (this AS _INTEGER64, p_httpS
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_HTTPERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(AcceptableResponseGenerator__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_GET((l_commonStrings)), (l_e))
                 IF (jexc <> 0) THEN
-                    AcceptableResponseGenerator__m_get_1__pO = 0
+                    AcceptableResponseGenerator__m_get_1__pO__xHttpServletRequest = 0
                     EXIT FUNCTION
                 END IF
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
-                AcceptableResponseGenerator__m_get_1__pO = 0
+                AcceptableResponseGenerator__m_get_1__pO__xHttpServletRequest = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            AcceptableResponseGenerator__m_get_1__pO = 0
+            AcceptableResponseGenerator__m_get_1__pO__xHttpServletRequest = 0
             EXIT FUNCTION
         END IF
-    AcceptableResponseGenerator__m_get_1__pO = 0
+    AcceptableResponseGenerator__m_get_1__pO__xHttpServletRequest = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -103,26 +103,26 @@ FUNCTION HealthIncludingLifeBar__m_onHealthChange_0&& (this AS _INTEGER64)
     HealthIncludingLifeBar__m_onHealthChange_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HealthIncludingLifeBar__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION HealthIncludingLifeBar__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-        jdis = jm_paintXY_3__hOII(HealthIncludingLifeBar__uget_animationInterface((this)), (l_graphics), 0, 0)
+        jdis = jm_paintXY_3__hOII__xGraphics_int_int(HealthIncludingLifeBar__uget_animationInterface((this)), (l_graphics), 0, 0)
         IF (jexc <> 0) THEN
-            HealthIncludingLifeBar__m_paint_1__pO = 0
+            HealthIncludingLifeBar__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    HealthIncludingLifeBar__m_paint_1__pO = 0
+    HealthIncludingLifeBar__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HealthIncludingLifeBar__m_paintThreed_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION HealthIncludingLifeBar__m_paintThreed_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-        jdis = jm_paintThreedXYZ_4__hOIII(HealthIncludingLifeBar__uget_animationInterface((this)), (l_graphics), 0, 0, 0)
+        jdis = jm_paintThreedXYZ_4__hOIII__xGraphics_int_int_int(HealthIncludingLifeBar__uget_animationInterface((this)), (l_graphics), 0, 0, 0)
         IF (jexc <> 0) THEN
-            HealthIncludingLifeBar__m_paintThreed_1__pO = 0
+            HealthIncludingLifeBar__m_paintThreed_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    HealthIncludingLifeBar__m_paintThreed_1__pO = 0
+    HealthIncludingLifeBar__m_paintThreed_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -71,7 +71,7 @@ FUNCTION DecalAnimationInterfaceFactory__s_getInstance_0&&
     DecalAnimationInterfaceFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DecalAnimationInterfaceFactory__m_getAnimationFactory_2__pOO&& (this AS _INTEGER64, p_basicGameResources AS _INTEGER64, p_basicColor AS _INTEGER64)
+FUNCTION DecalAnimationInterfaceFactory__m_getAnimationFactory_2__pOO__xBasicGameResources_BasicColor&& (this AS _INTEGER64, p_basicGameResources AS _INTEGER64, p_basicColor AS _INTEGER64)
     DIM l_basicGameResources AS _INTEGER64
     DIM l_basicColor AS _INTEGER64
     DIM l_animationInterfaceFactoryInterface AS _INTEGER64
@@ -81,19 +81,19 @@ FUNCTION DecalAnimationInterfaceFactory__m_getAnimationFactory_2__pOO&& (this AS
         IF (l_basicColor = jgetf_RED(BasicColorFactory__s_getInstance_0)) THEN
             l_animationInterfaceFactoryInterface = jm_get_1__hS(FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0, jgetf_RESOURCE((l_basicGameResources)))
             IF (jexc <> 0) THEN
-                DecalAnimationInterfaceFactory__m_getAnimationFactory_2__pOO = 0
+                DecalAnimationInterfaceFactory__m_getAnimationFactory_2__pOO__xBasicGameResources_BasicColor = 0
                 EXIT FUNCTION
             END IF
         ELSE
             l_animationInterfaceFactoryInterface = NullRotationAnimationFactory__s_getFactoryInstance_0
             IF (jexc <> 0) THEN
-                DecalAnimationInterfaceFactory__m_getAnimationFactory_2__pOO = 0
+                DecalAnimationInterfaceFactory__m_getAnimationFactory_2__pOO__xBasicGameResources_BasicColor = 0
                 EXIT FUNCTION
             END IF
         END IF
-        DecalAnimationInterfaceFactory__m_getAnimationFactory_2__pOO = l_animationInterfaceFactoryInterface
+        DecalAnimationInterfaceFactory__m_getAnimationFactory_2__pOO__xBasicGameResources_BasicColor = l_animationInterfaceFactoryInterface
         EXIT FUNCTION
-    DecalAnimationInterfaceFactory__m_getAnimationFactory_2__pOO = 0
+    DecalAnimationInterfaceFactory__m_getAnimationFactory_2__pOO__xBasicGameResources_BasicColor = 0
     EXIT FUNCTION
 END FUNCTION
 

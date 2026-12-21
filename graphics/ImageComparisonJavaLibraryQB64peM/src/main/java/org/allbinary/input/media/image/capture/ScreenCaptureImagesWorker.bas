@@ -98,10 +98,10 @@ FUNCTION ScreenCaptureImagesWorker__m_setRunning_1__pZ&& (this AS _INTEGER64, p_
     ScreenCaptureImagesWorker__m_setRunning_1__pZ = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ScreenCaptureImagesWorker__m_setThread_1__pO&& (this AS _INTEGER64, p_thread AS _INTEGER64)
+FUNCTION ScreenCaptureImagesWorker__m_setThread_1__pO__xThread&& (this AS _INTEGER64, p_thread AS _INTEGER64)
     DIM l_thread AS _INTEGER64
     l_thread = p_thread
-    ScreenCaptureImagesWorker__m_setThread_1__pO = 0
+    ScreenCaptureImagesWorker__m_setThread_1__pO__xThread = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ScreenCaptureImagesWorker__m_run_0&& (this AS _INTEGER64)
@@ -137,7 +137,7 @@ FUNCTION ScreenCaptureImagesWorker__m_run_0&& (this AS _INTEGER64)
                     EXIT DO
                 END IF
                 jdis = ScreenCaptureImagesWorker__sset_index(jladd(ScreenCaptureImagesWorker__sget_index, 1))
-                jdis = jm_add_1__hO(CapturedBufferedImagesCacheSingleton__s_getInstance_0, BufferedImageFrameCacheable__new_2((l_bufferedImage), (l_frame)))
+                jdis = jm_add_1__hO__xBufferedImageFrameCacheable(CapturedBufferedImagesCacheSingleton__s_getInstance_0, BufferedImageFrameCacheable__new_2((l_bufferedImage), (l_frame)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -145,7 +145,7 @@ FUNCTION ScreenCaptureImagesWorker__m_run_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = ScreenCaptureImagesWorker__u_fireEvent_1__hO((this), (l_capturedImageEvent))
+                jdis = ScreenCaptureImagesWorker__u_fireEvent_1__hO__xCapturedImageWorkerResultsEvent((this), (l_capturedImageEvent))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF

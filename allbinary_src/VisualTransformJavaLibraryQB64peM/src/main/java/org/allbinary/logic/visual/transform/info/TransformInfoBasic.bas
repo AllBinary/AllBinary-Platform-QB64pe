@@ -72,10 +72,10 @@ FUNCTION TransformInfoBasic__m_log_0&& (this AS _INTEGER64)
     TransformInfoBasic__m_log_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TransformInfoBasic__m_override_1__pO&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
+FUNCTION TransformInfoBasic__m_override_1__pO__xHashMap&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
     DIM l_hashMap AS _INTEGER64
     l_hashMap = p_hashMap
-    TransformInfoBasic__m_override_1__pO = 0
+    TransformInfoBasic__m_override_1__pO__xHashMap = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TransformInfoBasic__m_getName_0&& (this AS _INTEGER64)
@@ -102,10 +102,10 @@ FUNCTION TransformInfoBasic__m_getObjectConfigInterface_0&& (this AS _INTEGER64)
     TransformInfoBasic__m_getObjectConfigInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TransformInfoBasic__m_setObjectConfigInterface_1__pO&& (this AS _INTEGER64, p_transformInfoObjectConfigInterface AS _INTEGER64)
+FUNCTION TransformInfoBasic__m_setObjectConfigInterface_1__pO__xTransformInfoObjectConfigInterface&& (this AS _INTEGER64, p_transformInfoObjectConfigInterface AS _INTEGER64)
     DIM l_transformInfoObjectConfigInterface AS _INTEGER64
     l_transformInfoObjectConfigInterface = p_transformInfoObjectConfigInterface
-    TransformInfoBasic__m_setObjectConfigInterface_1__pO = 0
+    TransformInfoBasic__m_setObjectConfigInterface_1__pO__xTransformInfoObjectConfigInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TransformInfoBasic__m_getTemplateFilePath_0&& (this AS _INTEGER64)
@@ -165,10 +165,10 @@ FUNCTION TransformInfoBasic__m_setObjectFile_1__pS&& (this AS _INTEGER64, p_valu
     TransformInfoBasic__m_setObjectFile_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TransformInfoBasic__m_setObject_1__pO&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
+FUNCTION TransformInfoBasic__m_setObject_1__pO__xAny&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     l_anyType = p_anyType
-    TransformInfoBasic__m_setObject_1__pO = 0
+    TransformInfoBasic__m_setObject_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TransformInfoBasic__m_setObjectConfigFile_1__pS&& (this AS _INTEGER64, p_value AS _INTEGER64)

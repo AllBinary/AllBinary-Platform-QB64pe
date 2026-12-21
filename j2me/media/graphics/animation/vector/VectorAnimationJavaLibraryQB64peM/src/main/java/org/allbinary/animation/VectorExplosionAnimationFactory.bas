@@ -53,7 +53,7 @@ FUNCTION VectorExplosionAnimationFactory__init_2&& (this AS _INTEGER64, p_basicC
     END IF
     jdis = VectorExplosionAnimationFactory__initFields((this))
         jdis = VectorExplosionAnimationFactory__uset_animationBehaviorFactory((this), (l_animationBehaviorFactory))
-        jdis = jm_setBasicColorP_1__hO((this), (l_basicColor))
+        jdis = jm_setBasicColorP_1__hO__xBasicColor((this), (l_basicColor))
         IF (jexc <> 0) THEN
             VectorExplosionAnimationFactory__init_2 = 0
             EXIT FUNCTION
@@ -73,7 +73,7 @@ FUNCTION VectorExplosionAnimationFactory__new_2&& (p_basicColor AS _INTEGER64, p
     VectorExplosionAnimationFactory__new_2 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION VectorExplosionAnimationFactory__m_getInstanceAnimation_1__pO&& (this AS _INTEGER64, p_animationInterface AS _INTEGER64)
+FUNCTION VectorExplosionAnimationFactory__m_getInstanceAnimation_1__pO__xAnimation&& (this AS _INTEGER64, p_animationInterface AS _INTEGER64)
     DIM l_animationInterface AS _INTEGER64
     DIM l_vectorRotationAnimationInterface AS _INTEGER64
     DIM l_frame AS _INTEGER64
@@ -83,29 +83,29 @@ FUNCTION VectorExplosionAnimationFactory__m_getInstanceAnimation_1__pO&& (this A
         l_vectorRotationAnimationInterface = l_animationInterface
         l_frame = jm_getFrame_0((l_vectorRotationAnimationInterface))
         IF (jexc <> 0) THEN
-            VectorExplosionAnimationFactory__m_getInstanceAnimation_1__pO = 0
+            VectorExplosionAnimationFactory__m_getInstanceAnimation_1__pO__xAnimation = 0
             EXIT FUNCTION
         END IF
         l_framePoints = jm_getPoints_1__hI((l_vectorRotationAnimationInterface), (l_frame))
         IF (jexc <> 0) THEN
-            VectorExplosionAnimationFactory__m_getInstanceAnimation_1__pO = 0
+            VectorExplosionAnimationFactory__m_getInstanceAnimation_1__pO__xAnimation = 0
             EXIT FUNCTION
         END IF
         l_points = jm_getInstance_3__hAIU(VectorExplosionAnimationFactory__uget_vectorExplosionGenerator((this)), (l_framePoints), 6, jgetf_ROTATION(VectorExplosionAnimationFactory__uget_vectorExplosionGenerator((this))))
         IF (jexc <> 0) THEN
-            VectorExplosionAnimationFactory__m_getInstanceAnimation_1__pO = 0
+            VectorExplosionAnimationFactory__m_getInstanceAnimation_1__pO__xAnimation = 0
             EXIT FUNCTION
         END IF
-        VectorExplosionAnimationFactory__m_getInstanceAnimation_1__pO = VectorRotationAnimation__new_3((l_points), jm_getBasicColorP_0((this)), jm_getOrCreateInstance_0(VectorExplosionAnimationFactory__uget_animationBehaviorFactory((this))))
+        VectorExplosionAnimationFactory__m_getInstanceAnimation_1__pO__xAnimation = VectorRotationAnimation__new_3((l_points), jm_getBasicColorP_0((this)), jm_getOrCreateInstance_0(VectorExplosionAnimationFactory__uget_animationBehaviorFactory((this))))
         EXIT FUNCTION
-    VectorExplosionAnimationFactory__m_getInstanceAnimation_1__pO = 0
+    VectorExplosionAnimationFactory__m_getInstanceAnimation_1__pO__xAnimation = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION VectorExplosionAnimationFactory__m_setBasicColorP_1__pO&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
+FUNCTION VectorExplosionAnimationFactory__m_setBasicColorP_1__pO__xBasicColor&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
     DIM l_basicColor AS _INTEGER64
     l_basicColor = p_basicColor
         jdis = VectorExplosionAnimationFactory__uset_basicColor((this), (l_basicColor))
-    VectorExplosionAnimationFactory__m_setBasicColorP_1__pO = 0
+    VectorExplosionAnimationFactory__m_setBasicColorP_1__pO__xBasicColor = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION VectorExplosionAnimationFactory__m_getBasicColorP_0&& (this AS _INTEGER64)

@@ -94,15 +94,15 @@ FUNCTION LifePickedUpLayerInterfaceFactory__s_getInstance_0&&
     LifePickedUpLayerInterfaceFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LifePickedUpLayerInterfaceFactory__m_process_1__pO&& (this AS _INTEGER64, p_sourceLayerInterface AS _INTEGER64)
+FUNCTION LifePickedUpLayerInterfaceFactory__m_process_1__pO__xAllBinaryLayer&& (this AS _INTEGER64, p_sourceLayerInterface AS _INTEGER64)
     DIM l_sourceLayerInterface AS _INTEGER64
     l_sourceLayerInterface = p_sourceLayerInterface
-        jdis = jm_visit_1__hO(LifePickedUpLayerInterfaceFactory__uget_pool((this)), (l_sourceLayerInterface))
+        jdis = jm_visit_1__hO__xAllBinaryLayer(LifePickedUpLayerInterfaceFactory__uget_pool((this)), (l_sourceLayerInterface))
         IF (jexc <> 0) THEN
-            LifePickedUpLayerInterfaceFactory__m_process_1__pO = 0
+            LifePickedUpLayerInterfaceFactory__m_process_1__pO__xAllBinaryLayer = 0
             EXIT FUNCTION
         END IF
-    LifePickedUpLayerInterfaceFactory__m_process_1__pO = 0
+    LifePickedUpLayerInterfaceFactory__m_process_1__pO__xAllBinaryLayer = 0
     EXIT FUNCTION
 END FUNCTION
 

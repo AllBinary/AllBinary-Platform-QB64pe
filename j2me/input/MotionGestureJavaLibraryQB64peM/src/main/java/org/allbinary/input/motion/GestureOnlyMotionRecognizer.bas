@@ -110,7 +110,7 @@ FUNCTION GestureOnlyMotionRecognizer__m_processStartMotionEvent_4__pIIII&& (this
             GestureOnlyMotionRecognizer__m_processStartMotionEvent_4__pIIII = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_processPressedMotionEvent_3__hOII(GestureOnlyMotionRecognizer__uget_motionGestureRecognizer((this)), (l_point), (l_deviceId), (l_modifiers))
+        jdis = jm_processPressedMotionEvent_3__hOII__xCustomGPoint_int_int(GestureOnlyMotionRecognizer__uget_motionGestureRecognizer((this)), (l_point), (l_deviceId), (l_modifiers))
         IF (jexc <> 0) THEN
             GestureOnlyMotionRecognizer__m_processStartMotionEvent_4__pIIII = 0
             EXIT FUNCTION
@@ -143,7 +143,7 @@ FUNCTION GestureOnlyMotionRecognizer__m_processEndMotionEvent_4__pIIII&& (this A
             GestureOnlyMotionRecognizer__m_processEndMotionEvent_4__pIIII = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_processReleasedMotionEvent_3__hOII(GestureOnlyMotionRecognizer__uget_motionGestureRecognizer((this)), (l_point), (l_deviceId), (l_modifiers))
+        jdis = jm_processReleasedMotionEvent_3__hOII__xCustomGPoint_int_int(GestureOnlyMotionRecognizer__uget_motionGestureRecognizer((this)), (l_point), (l_deviceId), (l_modifiers))
         IF (jexc <> 0) THEN
             GestureOnlyMotionRecognizer__m_processEndMotionEvent_4__pIIII = 0
             EXIT FUNCTION
@@ -176,7 +176,7 @@ FUNCTION GestureOnlyMotionRecognizer__m_processDraggedMotionEvent_4__pIIII&& (th
             GestureOnlyMotionRecognizer__m_processDraggedMotionEvent_4__pIIII = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_processDraggedMotionEvent_3__hOII(GestureOnlyMotionRecognizer__uget_motionGestureRecognizer((this)), (l_point), (l_deviceId), (l_modifiers))
+        jdis = jm_processDraggedMotionEvent_3__hOII__xCustomGPoint_int_int(GestureOnlyMotionRecognizer__uget_motionGestureRecognizer((this)), (l_point), (l_deviceId), (l_modifiers))
         IF (jexc <> 0) THEN
             GestureOnlyMotionRecognizer__m_processDraggedMotionEvent_4__pIIII = 0
             EXIT FUNCTION

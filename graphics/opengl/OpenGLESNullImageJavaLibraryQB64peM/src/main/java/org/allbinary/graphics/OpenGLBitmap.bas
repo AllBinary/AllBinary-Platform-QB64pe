@@ -42,7 +42,7 @@ FUNCTION OpenGLBitmap__new_1&& (p_bitmap AS _INTEGER64)
     OpenGLBitmap__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLBitmap__m_getPixels_7__pAIIIIII&& (this AS _INTEGER64, p_pixels AS _INTEGER64, p_offset AS _INTEGER64, p_stride AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64)
+FUNCTION OpenGLBitmap__m_getPixels_7__pAIIIIII__xintA_int_int_int_int_int_int&& (this AS _INTEGER64, p_pixels AS _INTEGER64, p_offset AS _INTEGER64, p_stride AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64)
     DIM l_pixels AS _INTEGER64
     DIM l_offset AS _INTEGER64
     DIM l_stride AS _INTEGER64
@@ -57,10 +57,10 @@ FUNCTION OpenGLBitmap__m_getPixels_7__pAIIIIII&& (this AS _INTEGER64, p_pixels A
     l_y = p_y
     l_width = p_width
     l_height = p_height
-    OpenGLBitmap__m_getPixels_7__pAIIIIII = 0
+    OpenGLBitmap__m_getPixels_7__pAIIIIII__xintA_int_int_int_int_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLBitmap__m_setPixels_7__pAIIIIII&& (this AS _INTEGER64, p_pixels AS _INTEGER64, p_offset AS _INTEGER64, p_stride AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64)
+FUNCTION OpenGLBitmap__m_setPixels_7__pAIIIIII__xintA_int_int_int_int_int_int&& (this AS _INTEGER64, p_pixels AS _INTEGER64, p_offset AS _INTEGER64, p_stride AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64)
     DIM l_pixels AS _INTEGER64
     DIM l_offset AS _INTEGER64
     DIM l_stride AS _INTEGER64
@@ -75,7 +75,7 @@ FUNCTION OpenGLBitmap__m_setPixels_7__pAIIIIII&& (this AS _INTEGER64, p_pixels A
     l_y = p_y
     l_width = p_width
     l_height = p_height
-    OpenGLBitmap__m_setPixels_7__pAIIIIII = 0
+    OpenGLBitmap__m_setPixels_7__pAIIIIII__xintA_int_int_int_int_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OpenGLBitmap__m_recycle_0&& (this AS _INTEGER64)

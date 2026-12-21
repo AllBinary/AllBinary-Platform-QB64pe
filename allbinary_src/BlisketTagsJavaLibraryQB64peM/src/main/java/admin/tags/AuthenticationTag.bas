@@ -94,11 +94,11 @@ FUNCTION AuthenticationTag__m_setNewPassword_1__pS&& (this AS _INTEGER64, p_valu
     AuthenticationTag__m_setNewPassword_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AuthenticationTag__m_setRoles_1__pO&& (this AS _INTEGER64, p_values AS _INTEGER64)
+FUNCTION AuthenticationTag__m_setRoles_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_values AS _INTEGER64)
     DIM l_values AS _INTEGER64
     l_values = p_values
         jdis = AuthenticationTag__uset_roles((this), (l_values))
-    AuthenticationTag__m_setRoles_1__pO = 0
+    AuthenticationTag__m_setRoles_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AuthenticationTag__m_changePassword_0&& (this AS _INTEGER64)
@@ -342,12 +342,12 @@ FUNCTION AuthenticationTag__m_isRoleValid_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_method = jm_getMethod_2__hSA((l_addressHelperClass), jr_str("isRoleValid"), (l_methodParams))
+            l_method = jm_getMethod_2__hSA__xString_ClassA((l_addressHelperClass), jr_str("isRoleValid"), (l_methodParams))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             l_methodArgs = jr_ain4(jr_newArray(3), 0, AuthenticationTag__uget_userName((this)), AuthenticationTag__uget_password((this)), AuthenticationTag__uget_roles((this)), 0)
-            l_resultBoolean = jm_invoke_2__hOA((l_method), (l_anyType), (l_methodArgs))
+            l_resultBoolean = jm_invoke_2__hOA__xAny_AnyA((l_method), (l_anyType), (l_methodArgs))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -518,12 +518,12 @@ FUNCTION AuthenticationTag__m_isAuthenticationSessionValid_0&& (this AS _INTEGER
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_method = jm_getMethod_2__hSA((l_addressHelperClass), jr_str("isAuthenticationSessionValid"), (l_methodParams))
+            l_method = jm_getMethod_2__hSA__xString_ClassA((l_addressHelperClass), jr_str("isAuthenticationSessionValid"), (l_methodParams))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             l_methodArgs = jr_ain4(jr_newArray(1), 0, AuthenticationTag__uget_roles((this)), 0, 0, 0)
-            l_resultBoolean = jm_invoke_2__hOA((l_method), (l_anyType), (l_methodArgs))
+            l_resultBoolean = jm_invoke_2__hOA__xAny_AnyA((l_method), (l_anyType), (l_methodArgs))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -580,12 +580,12 @@ FUNCTION AuthenticationTag__m_processIfNewLogin_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_method = jm_getMethod_2__hSA((l_helperClass), jr_str("processIfNewLogin"), (l_methodParams))
+            l_method = jm_getMethod_2__hSA__xString_ClassA((l_helperClass), jr_str("processIfNewLogin"), (l_methodParams))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             l_methodArgs = jr_ain4(jr_newArray(2), 0, AuthenticationTag__uget_userName((this)), AuthenticationTag__uget_password((this)), 0, 0)
-            l_resultBoolean = jm_invoke_2__hOA((l_method), (l_anyType), (l_methodArgs))
+            l_resultBoolean = jm_invoke_2__hOA__xAny_AnyA((l_method), (l_anyType), (l_methodArgs))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

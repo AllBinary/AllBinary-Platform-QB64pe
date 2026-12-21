@@ -141,7 +141,7 @@ FUNCTION InventoryItemView__m_getFormData_0&& (this AS _INTEGER64)
             InventoryItemView__m_getFormData_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isValid_1__hO(HttpFileUploadUtil__s_getInstance_0, (l_imageFileItemObject)) <> 0) THEN
+        IF (jm_isValid_1__hO__xAny(HttpFileUploadUtil__s_getInstance_0, (l_imageFileItemObject)) <> 0) THEN
             l_fileItem = l_imageFileItemObject
             IF ((l_fileItem <> 0) _ANDALSO (jm_getSize_0((l_fileItem)) > 1)) THEN
                 jdis = InventoryItemView__uset_imageFileName((this), jm_generateFileName_1__hS(HttpRequestUtil__s_getInstance_0, jm_getName_0((l_fileItem))))
@@ -243,7 +243,7 @@ FUNCTION InventoryItemView__m_addDomNodeInterfaces_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_add_1__hO((l_vector), DownloadableItemView__new_1((l_downloadableItem)))
+            jdis = jm_add_1__hO__xDownloadableItemView((l_vector), DownloadableItemView__new_1((l_downloadableItem)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -252,7 +252,7 @@ FUNCTION InventoryItemView__m_addDomNodeInterfaces_0&& (this AS _INTEGER64)
             InventoryItemView__m_addDomNodeInterfaces_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addDomNodeInterface_1__hO((this), BasicItemView__new_2(InventoryItemView__uget_itemInterface((this)), (l_vector)))
+        jdis = jm_addDomNodeInterface_1__hO__xBasicItemView((this), BasicItemView__new_2(InventoryItemView__uget_itemInterface((this)), (l_vector)))
         IF (jexc <> 0) THEN
             InventoryItemView__m_addDomNodeInterfaces_0 = 0
             EXIT FUNCTION
@@ -362,11 +362,11 @@ FUNCTION InventoryItemView__m_processImageFiles_0&& (this AS _INTEGER64)
     InventoryItemView__m_processImageFiles_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InventoryItemView__m_setRequestHashMap_1__pO&& (this AS _INTEGER64, p_requestHashMap AS _INTEGER64)
+FUNCTION InventoryItemView__m_setRequestHashMap_1__pO__xHashMap&& (this AS _INTEGER64, p_requestHashMap AS _INTEGER64)
     DIM l_requestHashMap AS _INTEGER64
     l_requestHashMap = p_requestHashMap
         jdis = InventoryItemView__uset_requestHashMap((this), (l_requestHashMap))
-    InventoryItemView__m_setRequestHashMap_1__pO = 0
+    InventoryItemView__m_setRequestHashMap_1__pO__xHashMap = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InventoryItemView__m_getRequestHashMap_0&& (this AS _INTEGER64)

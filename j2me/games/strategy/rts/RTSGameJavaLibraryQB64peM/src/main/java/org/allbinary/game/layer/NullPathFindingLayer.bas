@@ -109,15 +109,15 @@ FUNCTION NullPathFindingLayer__m_getHudPaintable_0&& (this AS _INTEGER64)
     NullPathFindingLayer__m_getHudPaintable_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullPathFindingLayer__m_handleCost_1__pO&& (this AS _INTEGER64, p_ownerLayer AS _INTEGER64)
+FUNCTION NullPathFindingLayer__m_handleCost_1__pO__xPathFindingLayerInterface&& (this AS _INTEGER64, p_ownerLayer AS _INTEGER64)
     DIM l_ownerLayer AS _INTEGER64
     l_ownerLayer = p_ownerLayer
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            NullPathFindingLayer__m_handleCost_1__pO = 0
+            NullPathFindingLayer__m_handleCost_1__pO__xPathFindingLayerInterface = 0
             EXIT FUNCTION
         END IF
-    NullPathFindingLayer__m_handleCost_1__pO = 0
+    NullPathFindingLayer__m_handleCost_1__pO__xPathFindingLayerInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullPathFindingLayer__m_getParentLayer_0&& (this AS _INTEGER64)
@@ -138,61 +138,61 @@ FUNCTION NullPathFindingLayer__m_getRTSLayer2LogHelper_0&& (this AS _INTEGER64)
     NullPathFindingLayer__m_getRTSLayer2LogHelper_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullPathFindingLayer__m_setTarget_1__pO&& (this AS _INTEGER64, p_targetGameLayer AS _INTEGER64)
+FUNCTION NullPathFindingLayer__m_setTarget_1__pO__xPathFindingLayerInterface&& (this AS _INTEGER64, p_targetGameLayer AS _INTEGER64)
     DIM l_targetGameLayer AS _INTEGER64
     l_targetGameLayer = p_targetGameLayer
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            NullPathFindingLayer__m_setTarget_1__pO = 0
+            NullPathFindingLayer__m_setTarget_1__pO__xPathFindingLayerInterface = 0
             EXIT FUNCTION
         END IF
-    NullPathFindingLayer__m_setTarget_1__pO = 0
+    NullPathFindingLayer__m_setTarget_1__pO__xPathFindingLayerInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullPathFindingLayer__m_init_2__pOO&& (this AS _INTEGER64, p_geographicMapCellHistory AS _INTEGER64, p_geographicMapCellPositionBasicArrayList AS _INTEGER64)
+FUNCTION NullPathFindingLayer__m_init_2__pOO__xGeographicMapCellHistory_BasicArrayList&& (this AS _INTEGER64, p_geographicMapCellHistory AS _INTEGER64, p_geographicMapCellPositionBasicArrayList AS _INTEGER64)
     DIM l_geographicMapCellHistory AS _INTEGER64
     DIM l_geographicMapCellPositionBasicArrayList AS _INTEGER64
     l_geographicMapCellHistory = p_geographicMapCellHistory
     l_geographicMapCellPositionBasicArrayList = p_geographicMapCellPositionBasicArrayList
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            NullPathFindingLayer__m_init_2__pOO = 0
+            NullPathFindingLayer__m_init_2__pOO__xGeographicMapCellHistory_BasicArrayList = 0
             EXIT FUNCTION
         END IF
-    NullPathFindingLayer__m_init_2__pOO = 0
+    NullPathFindingLayer__m_init_2__pOO__xGeographicMapCellHistory_BasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullPathFindingLayer__m_getMoveOutOfBuildAreaPath_1__pO&& (this AS _INTEGER64, p_geographicMapCellPosition AS _INTEGER64)
+FUNCTION NullPathFindingLayer__m_getMoveOutOfBuildAreaPath_1__pO__xGeographicMapCellPosition&& (this AS _INTEGER64, p_geographicMapCellPosition AS _INTEGER64)
     DIM l_geographicMapCellPosition AS _INTEGER64
     l_geographicMapCellPosition = p_geographicMapCellPosition
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            NullPathFindingLayer__m_getMoveOutOfBuildAreaPath_1__pO = 0
+            NullPathFindingLayer__m_getMoveOutOfBuildAreaPath_1__pO__xGeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
-    NullPathFindingLayer__m_getMoveOutOfBuildAreaPath_1__pO = 0
+    NullPathFindingLayer__m_getMoveOutOfBuildAreaPath_1__pO__xGeographicMapCellPosition = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullPathFindingLayer__m_setClosestGeographicMapCellHistory_1__pO&& (this AS _INTEGER64, p_pathsList AS _INTEGER64)
+FUNCTION NullPathFindingLayer__m_setClosestGeographicMapCellHistory_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_pathsList AS _INTEGER64)
     DIM l_pathsList AS _INTEGER64
     l_pathsList = p_pathsList
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            NullPathFindingLayer__m_setClosestGeographicMapCellHistory_1__pO = 0
+            NullPathFindingLayer__m_setClosestGeographicMapCellHistory_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
-    NullPathFindingLayer__m_setClosestGeographicMapCellHistory_1__pO = 0
+    NullPathFindingLayer__m_setClosestGeographicMapCellHistory_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullPathFindingLayer__m_teleportTo_1__pO&& (this AS _INTEGER64, p_geographicMapCellPosition AS _INTEGER64)
+FUNCTION NullPathFindingLayer__m_teleportTo_1__pO__xGeographicMapCellPosition&& (this AS _INTEGER64, p_geographicMapCellPosition AS _INTEGER64)
     DIM l_geographicMapCellPosition AS _INTEGER64
     l_geographicMapCellPosition = p_geographicMapCellPosition
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            NullPathFindingLayer__m_teleportTo_1__pO = 0
+            NullPathFindingLayer__m_teleportTo_1__pO__xGeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
-    NullPathFindingLayer__m_teleportTo_1__pO = 0
+    NullPathFindingLayer__m_teleportTo_1__pO__xGeographicMapCellPosition = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullPathFindingLayer__m_setLoad_1__pI&& (this AS _INTEGER64, p_resource AS _INTEGER64)
@@ -266,17 +266,17 @@ FUNCTION NullPathFindingLayer__m_trackToDXY_2__pII&& (this AS _INTEGER64, p_dx A
     NullPathFindingLayer__m_trackToDXY_2__pII = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullPathFindingLayer__m_buildingChase_2__pOO&& (this AS _INTEGER64, p_allbinaryLayer AS _INTEGER64, p_cellPosition AS _INTEGER64)
+FUNCTION NullPathFindingLayer__m_buildingChase_2__pOO__xAllBinaryLayer_GeographicMapCellPosition&& (this AS _INTEGER64, p_allbinaryLayer AS _INTEGER64, p_cellPosition AS _INTEGER64)
     DIM l_allbinaryLayer AS _INTEGER64
     DIM l_cellPosition AS _INTEGER64
     l_allbinaryLayer = p_allbinaryLayer
     l_cellPosition = p_cellPosition
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            NullPathFindingLayer__m_buildingChase_2__pOO = 0
+            NullPathFindingLayer__m_buildingChase_2__pOO__xAllBinaryLayer_GeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
-    NullPathFindingLayer__m_buildingChase_2__pOO = 0
+    NullPathFindingLayer__m_buildingChase_2__pOO__xAllBinaryLayer_GeographicMapCellPosition = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullPathFindingLayer__m_getTrackingEvent_0&& (this AS _INTEGER64)

@@ -94,7 +94,7 @@ FUNCTION NameSpaceRequestParam__init_2&& (this AS _INTEGER64, p_nameSpace AS _IN
             NameSpaceRequestParam__init_2 = 0
             EXIT FUNCTION
         END IF
-        l_nameSpaceWithPropertiesVector = jm_getTokensFromString_2__hSO((l_sepTokenizer), (l_packages), BasicArrayListD__new_0)
+        l_nameSpaceWithPropertiesVector = jm_getTokensFromString_2__hSO__xString_BasicArrayListD((l_sepTokenizer), (l_packages), BasicArrayListD__new_0)
         IF (jexc <> 0) THEN
             NameSpaceRequestParam__init_2 = 0
             EXIT FUNCTION
@@ -132,7 +132,7 @@ FUNCTION NameSpaceRequestParam__init_2&& (this AS _INTEGER64, p_nameSpace AS _IN
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_nameSpaceAndPropertiesVector = jm_getTokensFromString_2__hSO((l_nameSpaceAndPropertiesTokenizer), (l_nameSpaceWithProperties), (l_list))
+            l_nameSpaceAndPropertiesVector = jm_getTokensFromString_2__hSO__xString_BasicArrayList((l_nameSpaceAndPropertiesTokenizer), (l_nameSpaceWithProperties), (l_list))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -166,7 +166,7 @@ FUNCTION NameSpaceRequestParam__init_2&& (this AS _INTEGER64, p_nameSpace AS _IN
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_put_2__hSO(NameSpaceRequestParam__uget_nameSpacePropertiesHashMap((this)), jr_strOfLong((l_packageIndex)), (l_packagePropertiesHashMap))
+                    jdis = jm_put_2__hSO__xString_HashMap(NameSpaceRequestParam__uget_nameSpacePropertiesHashMap((this)), jr_strOfLong((l_packageIndex)), (l_packagePropertiesHashMap))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -279,7 +279,7 @@ FUNCTION NameSpaceRequestParam__m_generatePackagePropertiesHashMap_1__pS&& (this
             NameSpaceRequestParam__m_generatePackagePropertiesHashMap_1__pS = 0
             EXIT FUNCTION
         END IF
-        l_propertyVector = jm_getTokensFromString_2__hSO((l_propertiesTokenizer), (l_properties), BasicArrayListD__new_0)
+        l_propertyVector = jm_getTokensFromString_2__hSO__xString_BasicArrayListD((l_propertiesTokenizer), (l_properties), BasicArrayListD__new_0)
         IF (jexc <> 0) THEN
             NameSpaceRequestParam__m_generatePackagePropertiesHashMap_1__pS = 0
             EXIT FUNCTION
@@ -309,7 +309,7 @@ FUNCTION NameSpaceRequestParam__m_generatePackagePropertiesHashMap_1__pS&& (this
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_propertyNameValueVector = jm_getTokensFromString_2__hSO((l_propertyTokenizer), (l_property), (l_list))
+            l_propertyNameValueVector = jm_getTokensFromString_2__hSO__xString_BasicArrayList((l_propertyTokenizer), (l_property), (l_list))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

@@ -54,7 +54,7 @@ FUNCTION UserEmailEventConfigurationView__init_1&& (this AS _INTEGER64, p_node A
             UserEmailEventConfigurationView__init_1 = 0
             EXIT FUNCTION
         END IF
-        l_name = DomNodeHelper__s_getTextNodeValue_2__hSO(UserEmailEventConfigurationData__sget_NAME, (l_childNodeList))
+        l_name = DomNodeHelper__s_getTextNodeValue_2__hSO__xString_NodeList(UserEmailEventConfigurationData__sget_NAME, (l_childNodeList))
         IF (jexc <> 0) THEN
             UserEmailEventConfigurationView__init_1 = 0
             EXIT FUNCTION
@@ -64,7 +64,7 @@ FUNCTION UserEmailEventConfigurationView__init_1&& (this AS _INTEGER64, p_node A
             UserEmailEventConfigurationView__init_1 = 0
             EXIT FUNCTION
         END IF
-        l_eventListenerClassPath = DomNodeHelper__s_getTextNodeValue_2__hSO(UserEmailEventConfigurationData__sget_LISTENER_CLASSPATH, (l_childNodeList))
+        l_eventListenerClassPath = DomNodeHelper__s_getTextNodeValue_2__hSO__xString_NodeList(UserEmailEventConfigurationData__sget_LISTENER_CLASSPATH, (l_childNodeList))
         IF (jexc <> 0) THEN
             UserEmailEventConfigurationView__init_1 = 0
             EXIT FUNCTION
@@ -74,7 +74,7 @@ FUNCTION UserEmailEventConfigurationView__init_1&& (this AS _INTEGER64, p_node A
             UserEmailEventConfigurationView__init_1 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setUserEmailEventConfigurationInterface_1__hO((this), UserEmailEventConfiguration__new_1((l_hashMap)))
+        jdis = jm_setUserEmailEventConfigurationInterface_1__hO__xUserEmailEventConfigurationInterface((this), UserEmailEventConfiguration__new_1((l_hashMap)))
         IF (jexc <> 0) THEN
             UserEmailEventConfigurationView__init_1 = 0
             EXIT FUNCTION
@@ -103,7 +103,7 @@ FUNCTION UserEmailEventConfigurationView__init_b_1&& (this AS _INTEGER64, p_user
         EXIT FUNCTION
     END IF
     jdis = UserEmailEventConfigurationView__initFields((this))
-        jdis = jm_setUserEmailEventConfigurationInterface_1__hO((this), (l_userEmailEventConfigurationInterface))
+        jdis = jm_setUserEmailEventConfigurationInterface_1__hO__xUserEmailEventConfigurationInterface((this), (l_userEmailEventConfigurationInterface))
         IF (jexc <> 0) THEN
             UserEmailEventConfigurationView__init_b_1 = 0
             EXIT FUNCTION
@@ -123,7 +123,7 @@ FUNCTION UserEmailEventConfigurationView__new_b_1&& (p_userEmailEventConfigurati
     UserEmailEventConfigurationView__new_b_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION UserEmailEventConfigurationView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION UserEmailEventConfigurationView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_userEmailEventConfigurationMapping AS _INTEGER64
     DIM l_hashMap AS _INTEGER64
@@ -131,22 +131,22 @@ FUNCTION UserEmailEventConfigurationView__m_toXmlNode_1__pO&& (this AS _INTEGER6
     l_document = p_document
         l_userEmailEventConfigurationMapping = UserEmailEventConfigurationMapping__new_1(jm_getUserEmailEventConfigurationInterface_0((this)))
         IF (jexc <> 0) THEN
-            UserEmailEventConfigurationView__m_toXmlNode_1__pO = 0
+            UserEmailEventConfigurationView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_hashMap = jm_toHashMap_0((l_userEmailEventConfigurationMapping))
         IF (jexc <> 0) THEN
-            UserEmailEventConfigurationView__m_toXmlNode_1__pO = 0
+            UserEmailEventConfigurationView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        l_node = ModDomHelper__s_createNameValueNodes_3__hOSO((l_document), UserEmailEventConfigurationData__sget_NAME, (l_hashMap))
+        l_node = ModDomHelper__s_createNameValueNodes_3__hOSO__xDocument_String_HashMap((l_document), UserEmailEventConfigurationData__sget_NAME, (l_hashMap))
         IF (jexc <> 0) THEN
-            UserEmailEventConfigurationView__m_toXmlNode_1__pO = 0
+            UserEmailEventConfigurationView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        UserEmailEventConfigurationView__m_toXmlNode_1__pO = l_node
+        UserEmailEventConfigurationView__m_toXmlNode_1__pO__xDocument = l_node
         EXIT FUNCTION
-    UserEmailEventConfigurationView__m_toXmlNode_1__pO = 0
+    UserEmailEventConfigurationView__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UserEmailEventConfigurationView__m_getUserEmailEventConfigurationInterface_0&& (this AS _INTEGER64)
@@ -155,11 +155,11 @@ FUNCTION UserEmailEventConfigurationView__m_getUserEmailEventConfigurationInterf
     UserEmailEventConfigurationView__m_getUserEmailEventConfigurationInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION UserEmailEventConfigurationView__m_setUserEmailEventConfigurationInterface_1__pO&& (this AS _INTEGER64, p_userEmailEventConfigurationInterface AS _INTEGER64)
+FUNCTION UserEmailEventConfigurationView__m_setUserEmailEventConfigurationInterface_1__pO__xUserEmailEventConfigurationInterface&& (this AS _INTEGER64, p_userEmailEventConfigurationInterface AS _INTEGER64)
     DIM l_userEmailEventConfigurationInterface AS _INTEGER64
     l_userEmailEventConfigurationInterface = p_userEmailEventConfigurationInterface
         jdis = UserEmailEventConfigurationView__uset_userEmailEventConfigurationInterface((this), (l_userEmailEventConfigurationInterface))
-    UserEmailEventConfigurationView__m_setUserEmailEventConfigurationInterface_1__pO = 0
+    UserEmailEventConfigurationView__m_setUserEmailEventConfigurationInterface_1__pO__xUserEmailEventConfigurationInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

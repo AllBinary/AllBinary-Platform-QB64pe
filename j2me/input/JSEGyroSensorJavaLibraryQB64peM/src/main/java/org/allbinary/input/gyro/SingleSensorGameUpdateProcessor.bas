@@ -62,21 +62,21 @@ FUNCTION SingleSensorGameUpdateProcessor__new_0&&
     SingleSensorGameUpdateProcessor__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SingleSensorGameUpdateProcessor__m_process_1__pO&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
+FUNCTION SingleSensorGameUpdateProcessor__m_process_1__pO__xAny&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     l_anyType = p_anyType
         jdis = jm_setNoSensors_0((this))
         IF (jexc <> 0) THEN
-            SingleSensorGameUpdateProcessor__m_process_1__pO = 0
+            SingleSensorGameUpdateProcessor__m_process_1__pO__xAny = 0
             EXIT FUNCTION
         END IF
-    SingleSensorGameUpdateProcessor__m_process_1__pO = 0
+    SingleSensorGameUpdateProcessor__m_process_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SingleSensorGameUpdateProcessor__m_sendNotifications_1__pO&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
+FUNCTION SingleSensorGameUpdateProcessor__m_sendNotifications_1__pO__xAny&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     l_anyType = p_anyType
-    SingleSensorGameUpdateProcessor__m_sendNotifications_1__pO = 0
+    SingleSensorGameUpdateProcessor__m_sendNotifications_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -53,7 +53,7 @@ FUNCTION AllBinaryFlickerAndroidImageRotationAnimationFactory__init_5&& (this AS
         EXIT FUNCTION
     END IF
     jdis = AllBinaryFlickerAndroidImageRotationAnimationFactory__initFields((this))
-        jdis = jm_setImage_1__hO((this), (l_image))
+        jdis = jm_setImage_1__hO__xImage((this), (l_image))
         IF (jexc <> 0) THEN
             AllBinaryFlickerAndroidImageRotationAnimationFactory__init_5 = 0
             EXIT FUNCTION
@@ -95,11 +95,11 @@ FUNCTION AllBinaryFlickerAndroidImageRotationAnimationFactory__m_getAngleIncreme
     AllBinaryFlickerAndroidImageRotationAnimationFactory__m_getAngleIncrement_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryFlickerAndroidImageRotationAnimationFactory__m_setImage_1__pO&& (this AS _INTEGER64, p_image AS _INTEGER64)
+FUNCTION AllBinaryFlickerAndroidImageRotationAnimationFactory__m_setImage_1__pO__xImage&& (this AS _INTEGER64, p_image AS _INTEGER64)
     DIM l_image AS _INTEGER64
     l_image = p_image
         jdis = AllBinaryFlickerAndroidImageRotationAnimationFactory__uset_image((this), (l_image))
-    AllBinaryFlickerAndroidImageRotationAnimationFactory__m_setImage_1__pO = 0
+    AllBinaryFlickerAndroidImageRotationAnimationFactory__m_setImage_1__pO__xImage = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryFlickerAndroidImageRotationAnimationFactory__m_getImage_0&& (this AS _INTEGER64)
@@ -108,10 +108,10 @@ FUNCTION AllBinaryFlickerAndroidImageRotationAnimationFactory__m_getImage_0&& (t
     AllBinaryFlickerAndroidImageRotationAnimationFactory__m_getImage_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryFlickerAndroidImageRotationAnimationFactory__m_setInitialScale_1__pO&& (this AS _INTEGER64, p_scaleProperties AS _INTEGER64)
+FUNCTION AllBinaryFlickerAndroidImageRotationAnimationFactory__m_setInitialScale_1__pO__xScaleProperties&& (this AS _INTEGER64, p_scaleProperties AS _INTEGER64)
     DIM l_scaleProperties AS _INTEGER64
     l_scaleProperties = p_scaleProperties
-    AllBinaryFlickerAndroidImageRotationAnimationFactory__m_setInitialScale_1__pO = 0
+    AllBinaryFlickerAndroidImageRotationAnimationFactory__m_setInitialScale_1__pO__xScaleProperties = 0
     EXIT FUNCTION
 END FUNCTION
 

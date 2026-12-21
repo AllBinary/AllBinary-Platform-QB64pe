@@ -185,7 +185,7 @@ FUNCTION DateRangeOrderHistoryView__m_getFormData_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DateRangeOrderHistoryView__m_addDomNodeInterfaces_0&& (this AS _INTEGER64)
-        jdis = jm_addDomNodeInterface_1__hO((this), (this))
+        jdis = jm_addDomNodeInterface_1__hO__xDomNodeInterface((this), (this))
         IF (jexc <> 0) THEN
             DateRangeOrderHistoryView__m_addDomNodeInterfaces_0 = 0
             EXIT FUNCTION
@@ -227,7 +227,7 @@ FUNCTION DateRangeOrderHistoryView__m_view_0&& (this AS _INTEGER64)
     DateRangeOrderHistoryView__m_view_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DateRangeOrderHistoryView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION DateRangeOrderHistoryView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_stringBuffer AS _INTEGER64
     DIM l_node AS _INTEGER64
@@ -307,7 +307,7 @@ FUNCTION DateRangeOrderHistoryView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_d
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO((l_orderHistory), (l_document)))
+                    jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO__xDocument((l_orderHistory), (l_document)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -346,7 +346,7 @@ FUNCTION DateRangeOrderHistoryView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_d
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO((l_orderHistory), (l_document)))
+                    jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO__xDocument((l_orderHistory), (l_document)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -385,7 +385,7 @@ FUNCTION DateRangeOrderHistoryView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_d
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO((l_orderHistory), (l_document)))
+                    jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO__xDocument((l_orderHistory), (l_document)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -424,7 +424,7 @@ FUNCTION DateRangeOrderHistoryView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_d
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO((l_orderHistory), (l_document)))
+                    jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO__xDocument((l_orderHistory), (l_document)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -463,7 +463,7 @@ FUNCTION DateRangeOrderHistoryView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_d
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO((l_orderHistory), (l_document)))
+                    jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO__xDocument((l_orderHistory), (l_document)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -472,23 +472,23 @@ FUNCTION DateRangeOrderHistoryView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_d
                     EXIT DO
                 END IF
             END IF
-            jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS((l_document), OrderHistoryData__sget_PREPROCESSINGNAME, OrderHistoryData__sget_PREPROCESSING))
+            jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), OrderHistoryData__sget_PREPROCESSINGNAME, OrderHistoryData__sget_PREPROCESSING))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS((l_document), OrderHistoryData__sget_PROCESSINGNAME, OrderHistoryData__sget_PROCESSING))
+            jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), OrderHistoryData__sget_PROCESSINGNAME, OrderHistoryData__sget_PROCESSING))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS((l_document), OrderHistoryData__sget_CANCELLEDNAME, OrderHistoryData__sget_CANCELLED))
+            jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), OrderHistoryData__sget_CANCELLEDNAME, OrderHistoryData__sget_CANCELLED))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS((l_document), OrderHistoryData__sget_PARTIALLYSHIPPEDNAME, OrderHistoryData__sget_PARTIALLYSHIPPED))
+            jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), OrderHistoryData__sget_PARTIALLYSHIPPEDNAME, OrderHistoryData__sget_PARTIALLYSHIPPED))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS((l_document), OrderHistoryData__sget_SHIPPEDNAME, OrderHistoryData__sget_SHIPPED))
+            jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), OrderHistoryData__sget_SHIPPEDNAME, OrderHistoryData__sget_SHIPPED))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -496,7 +496,7 @@ FUNCTION DateRangeOrderHistoryView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_d
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            DateRangeOrderHistoryView__m_toXmlNode_1__pO = l_node
+            DateRangeOrderHistoryView__m_toXmlNode_1__pO__xDocument = l_node
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -506,18 +506,18 @@ FUNCTION DateRangeOrderHistoryView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_d
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_XSLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(DateRangeOrderHistoryView__uget_logUtil((this)), jgetf_FAILURE(DateRangeOrderHistoryView__uget_commonStrings((this))), (this), jr_str("toXmlNode"), (l_e))
                 IF (jexc <> 0) THEN
-                    DateRangeOrderHistoryView__m_toXmlNode_1__pO = 0
+                    DateRangeOrderHistoryView__m_toXmlNode_1__pO__xDocument = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            DateRangeOrderHistoryView__m_toXmlNode_1__pO = 0
+            DateRangeOrderHistoryView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            DateRangeOrderHistoryView__m_toXmlNode_1__pO = 0
+            DateRangeOrderHistoryView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-    DateRangeOrderHistoryView__m_toXmlNode_1__pO = 0
+    DateRangeOrderHistoryView__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DateRangeOrderHistoryView__m_isValid_0&& (this AS _INTEGER64)
@@ -600,7 +600,7 @@ FUNCTION DateRangeOrderHistoryView__m_isValid_0&& (this AS _INTEGER64)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_setCalendar_5__hOSSSS(TimeUtil__s_getInstance_0, (l_calendar), DateRangeOrderHistoryView__uget_fromYear((this)), DateRangeOrderHistoryView__uget_fromMonth((this)), DateRangeOrderHistoryView__uget_fromDay((this)), DateRangeOrderHistoryView__uget_fromHour((this)))
+                    jdis = jm_setCalendar_5__hOSSSS__xCalendar_String_String_String_String(TimeUtil__s_getInstance_0, (l_calendar), DateRangeOrderHistoryView__uget_fromYear((this)), DateRangeOrderHistoryView__uget_fromMonth((this)), DateRangeOrderHistoryView__uget_fromDay((this)), DateRangeOrderHistoryView__uget_fromHour((this)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -608,7 +608,7 @@ FUNCTION DateRangeOrderHistoryView__m_isValid_0&& (this AS _INTEGER64)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_setCalendar_5__hOSSSS(TimeUtil__s_getInstance_0, (l_calendar), DateRangeOrderHistoryView__uget_toYear((this)), DateRangeOrderHistoryView__uget_toMonth((this)), DateRangeOrderHistoryView__uget_toDay((this)), DateRangeOrderHistoryView__uget_toHour((this)))
+                    jdis = jm_setCalendar_5__hOSSSS__xCalendar_String_String_String_String(TimeUtil__s_getInstance_0, (l_calendar), DateRangeOrderHistoryView__uget_toYear((this)), DateRangeOrderHistoryView__uget_toMonth((this)), DateRangeOrderHistoryView__uget_toDay((this)), DateRangeOrderHistoryView__uget_toHour((this)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -684,12 +684,12 @@ FUNCTION DateRangeOrderHistoryView__m_toValidationInfoDoc_0&& (this AS _INTEGER6
     DateRangeOrderHistoryView__m_toValidationInfoDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DateRangeOrderHistoryView__m_toValidationInfoNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION DateRangeOrderHistoryView__m_toValidationInfoNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-        DateRangeOrderHistoryView__m_toValidationInfoNode_1__pO = 0
+        DateRangeOrderHistoryView__m_toValidationInfoNode_1__pO__xDocument = 0
         EXIT FUNCTION
-    DateRangeOrderHistoryView__m_toValidationInfoNode_1__pO = 0
+    DateRangeOrderHistoryView__m_toValidationInfoNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DateRangeOrderHistoryView__m_validationInfo_0&& (this AS _INTEGER64)

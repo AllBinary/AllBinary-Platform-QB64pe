@@ -54,11 +54,11 @@ FUNCTION AllBinaryOrientationSensor__initFields&& (this AS _INTEGER64)
     AllBinaryOrientationSensor__initFields = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryOrientationSensor__m_setCompleteMotionGestureInputEventListener_1__pO&& (this AS _INTEGER64, p_completeMotionGestureInputEventListenerInterface AS _INTEGER64)
+FUNCTION AllBinaryOrientationSensor__m_setCompleteMotionGestureInputEventListener_1__pO__xCompleteMotionGestureInputEventListenerInterface&& (this AS _INTEGER64, p_completeMotionGestureInputEventListenerInterface AS _INTEGER64)
     DIM l_completeMotionGestureInputEventListenerInterface AS _INTEGER64
     l_completeMotionGestureInputEventListenerInterface = p_completeMotionGestureInputEventListenerInterface
         jdis = AllBinaryOrientationSensor__uset_listener((this), (l_completeMotionGestureInputEventListenerInterface))
-    AllBinaryOrientationSensor__m_setCompleteMotionGestureInputEventListener_1__pO = 0
+    AllBinaryOrientationSensor__m_setCompleteMotionGestureInputEventListener_1__pO__xCompleteMotionGestureInputEventListenerInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryOrientationSensor__init_0&& (this AS _INTEGER64)

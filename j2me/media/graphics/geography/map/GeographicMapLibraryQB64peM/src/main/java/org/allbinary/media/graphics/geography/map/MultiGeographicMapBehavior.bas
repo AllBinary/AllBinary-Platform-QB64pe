@@ -51,7 +51,7 @@ FUNCTION MultiGeographicMapBehavior__new_0&&
     MultiGeographicMapBehavior__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MultiGeographicMapBehavior__m_getCellTypeAt_3__pAAO&& (this AS _INTEGER64, p_geographicMapInterfaceArray AS _INTEGER64, p_geographicMapCellTypeArray AS _INTEGER64, p_geographicMapCellPosition AS _INTEGER64)
+FUNCTION MultiGeographicMapBehavior__m_getCellTypeAt_3__pAAO__xBasicGeographicMapA_GeographicMapCellTypeA_GeographicMapCellPosition&& (this AS _INTEGER64, p_geographicMapInterfaceArray AS _INTEGER64, p_geographicMapCellTypeArray AS _INTEGER64, p_geographicMapCellPosition AS _INTEGER64)
     DIM l_geographicMapInterfaceArray AS _INTEGER64
     DIM l_geographicMapCellTypeArray AS _INTEGER64
     DIM l_geographicMapCellPosition AS _INTEGER64
@@ -72,7 +72,7 @@ FUNCTION MultiGeographicMapBehavior__m_getCellTypeAt_3__pAAO&& (this AS _INTEGER
                 IF (NOT (jr_predec(l_index) >= 0)) THEN
                     EXIT DO
                 END IF
-            l_cellType = jm_getCellTypeAt_1__hO(jr_aget((l_geographicMapInterfaceArray), (l_index)), (l_geographicMapCellPosition))
+            l_cellType = jm_getCellTypeAt_1__hO__xGeographicMapCellPosition(jr_aget((l_geographicMapInterfaceArray), (l_index)), (l_geographicMapCellPosition))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -82,12 +82,12 @@ FUNCTION MultiGeographicMapBehavior__m_getCellTypeAt_3__pAAO&& (this AS _INTEGER
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            MultiGeographicMapBehavior__m_getCellTypeAt_3__pAAO = 0
+            MultiGeographicMapBehavior__m_getCellTypeAt_3__pAAO__xBasicGeographicMapA_GeographicMapCellTypeA_GeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
-        MultiGeographicMapBehavior__m_getCellTypeAt_3__pAAO = l_geographicMapCellTypeArray
+        MultiGeographicMapBehavior__m_getCellTypeAt_3__pAAO__xBasicGeographicMapA_GeographicMapCellTypeA_GeographicMapCellPosition = l_geographicMapCellTypeArray
         EXIT FUNCTION
-    MultiGeographicMapBehavior__m_getCellTypeAt_3__pAAO = 0
+    MultiGeographicMapBehavior__m_getCellTypeAt_3__pAAO__xBasicGeographicMapA_GeographicMapCellTypeA_GeographicMapCellPosition = 0
     EXIT FUNCTION
 END FUNCTION
 

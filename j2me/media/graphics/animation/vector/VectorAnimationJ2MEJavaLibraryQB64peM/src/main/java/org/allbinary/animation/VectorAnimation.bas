@@ -101,12 +101,12 @@ FUNCTION VectorAnimation__init_3&& (this AS _INTEGER64, p_currentPoints AS _INTE
             EXIT FUNCTION
         END IF
         jdis = VectorAnimation__initFields((this))
-        jdis = jm_setPoints_1__hA((this), (l_currentPoints))
+        jdis = jm_setPoints_1__hA__xintAAA((this), (l_currentPoints))
         IF (jexc <> 0) THEN
             VectorAnimation__init_3 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setBasicColorP_1__hO((this), (l_basicColor))
+        jdis = jm_setBasicColorP_1__hO__xBasicColor((this), (l_basicColor))
         IF (jexc <> 0) THEN
             VectorAnimation__init_3 = 0
             EXIT FUNCTION
@@ -126,7 +126,7 @@ FUNCTION VectorAnimation__new_3&& (p_currentPoints AS _INTEGER64, p_basicColor A
     VectorAnimation__new_3 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION VectorAnimation__m_setBasicColorP_1__pO&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
+FUNCTION VectorAnimation__m_setBasicColorP_1__pO__xBasicColor&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
     DIM l_basicColor AS _INTEGER64
     DIM l_changed AS _INTEGER64
     l_basicColor = p_basicColor
@@ -134,22 +134,22 @@ FUNCTION VectorAnimation__m_setBasicColorP_1__pO&& (this AS _INTEGER64, p_basicC
         IF ((jm_getBasicColorP_0((this)) = 0) _ORELSE (jm_intValue_0(jm_getBasicColorP_0((this))) <> jm_intValue_0((l_basicColor)))) THEN
             l_changed = 1
         END IF
-        jdis = IndexedAnimation__m_setBasicColorP_1__hO((this), (l_basicColor))
+        jdis = IndexedAnimation__m_setBasicColorP_1__hO__xBasicColor((this), (l_basicColor))
         IF (jexc <> 0) THEN
-            VectorAnimation__m_setBasicColorP_1__pO = 0
+            VectorAnimation__m_setBasicColorP_1__pO__xBasicColor = 0
             EXIT FUNCTION
         END IF
         IF (l_changed <> 0) THEN
             jdis = jm_updateModifiers_0((this))
             IF (jexc <> 0) THEN
-                VectorAnimation__m_setBasicColorP_1__pO = 0
+                VectorAnimation__m_setBasicColorP_1__pO__xBasicColor = 0
                 EXIT FUNCTION
             END IF
         END IF
-    VectorAnimation__m_setBasicColorP_1__pO = 0
+    VectorAnimation__m_setBasicColorP_1__pO__xBasicColor = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION VectorAnimation__m_changeBasicColor_1__pO&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
+FUNCTION VectorAnimation__m_changeBasicColor_1__pO__xBasicColor&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
     DIM l_basicColor AS _INTEGER64
     DIM l_changed AS _INTEGER64
     l_basicColor = p_basicColor
@@ -157,19 +157,19 @@ FUNCTION VectorAnimation__m_changeBasicColor_1__pO&& (this AS _INTEGER64, p_basi
         IF ((jm_getChangeBasicColor_0((this)) = 0) _ORELSE (jm_intValue_0(jm_getChangeBasicColor_0((this))) <> jm_intValue_0((l_basicColor)))) THEN
             l_changed = 1
         END IF
-        jdis = IndexedAnimation__m_changeBasicColor_1__hO((this), (l_basicColor))
+        jdis = IndexedAnimation__m_changeBasicColor_1__hO__xBasicColor((this), (l_basicColor))
         IF (jexc <> 0) THEN
-            VectorAnimation__m_changeBasicColor_1__pO = 0
+            VectorAnimation__m_changeBasicColor_1__pO__xBasicColor = 0
             EXIT FUNCTION
         END IF
         IF (l_changed <> 0) THEN
             jdis = jm_updateModifiers_0((this))
             IF (jexc <> 0) THEN
-                VectorAnimation__m_changeBasicColor_1__pO = 0
+                VectorAnimation__m_changeBasicColor_1__pO__xBasicColor = 0
                 EXIT FUNCTION
             END IF
         END IF
-    VectorAnimation__m_changeBasicColor_1__pO = 0
+    VectorAnimation__m_changeBasicColor_1__pO__xBasicColor = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION VectorAnimation__m_setAlpha_1__pI&& (this AS _INTEGER64, p_alpha AS _INTEGER64)
@@ -227,10 +227,10 @@ FUNCTION VectorAnimation__m_getSize_0&& (this AS _INTEGER64)
     VectorAnimation__m_getSize_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION VectorAnimation__m_setSequence_1__pA&& (this AS _INTEGER64, p_sequence AS _INTEGER64)
+FUNCTION VectorAnimation__m_setSequence_1__pA__xintA&& (this AS _INTEGER64, p_sequence AS _INTEGER64)
     DIM l_sequence AS _INTEGER64
     l_sequence = p_sequence
-    VectorAnimation__m_setSequence_1__pA = 0
+    VectorAnimation__m_setSequence_1__pA__xintA = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION VectorAnimation__m_getSequence_0&& (this AS _INTEGER64)
@@ -257,7 +257,7 @@ FUNCTION VectorAnimation__m_previousFrame_0&& (this AS _INTEGER64)
     VectorAnimation__m_previousFrame_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION VectorAnimation__m_paintVectors_3__pOII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION VectorAnimation__m_paintVectors_3__pOII__xGraphics_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
@@ -319,18 +319,18 @@ FUNCTION VectorAnimation__m_paintVectors_3__pOII&& (this AS _INTEGER64, p_graphi
             jexc = 0
             jdis = jm_put_4__hSOSU(VectorAnimation__uget_logUtil((this)), jgetf_EXCEPTION(VectorAnimation__uget_commonStrings((this))), (this), jr_str("paintVectors"), (l_e))
             IF (jexc <> 0) THEN
-                VectorAnimation__m_paintVectors_3__pOII = 0
+                VectorAnimation__m_paintVectors_3__pOII__xGraphics_int_int = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            VectorAnimation__m_paintVectors_3__pOII = 0
+            VectorAnimation__m_paintVectors_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
-    VectorAnimation__m_paintVectors_3__pOII = 0
+    VectorAnimation__m_paintVectors_3__pOII__xGraphics_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION VectorAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION VectorAnimation__m_paintXY_3__pOII__xGraphics_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
@@ -339,15 +339,15 @@ FUNCTION VectorAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphics AS
     l_y = p_y
         jdis = jm_setBasicColorP_2__hOU(VectorAnimation__uget_basicSetColorUtil((this)), (l_graphics), VectorAnimation__uget_basicColor((this)))
         IF (jexc <> 0) THEN
-            VectorAnimation__m_paintXY_3__pOII = 0
+            VectorAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_paintVectors_3__hOII((this), (l_graphics), (l_x), (l_y))
+        jdis = jm_paintVectors_3__hOII__xGraphics_int_int((this), (l_graphics), (l_x), (l_y))
         IF (jexc <> 0) THEN
-            VectorAnimation__m_paintXY_3__pOII = 0
+            VectorAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
-    VectorAnimation__m_paintXY_3__pOII = 0
+    VectorAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION VectorAnimation__m_getFrame_0&& (this AS _INTEGER64)
@@ -375,16 +375,16 @@ FUNCTION VectorAnimation__m_getPoints_1__pI&& (this AS _INTEGER64, p_frame AS _I
     VectorAnimation__m_getPoints_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION VectorAnimation__m_setPoints_1__pA&& (this AS _INTEGER64, p_currentPoints AS _INTEGER64)
+FUNCTION VectorAnimation__m_setPoints_1__pA__xintAAA&& (this AS _INTEGER64, p_currentPoints AS _INTEGER64)
     DIM l_currentPoints AS _INTEGER64
     l_currentPoints = p_currentPoints
         jdis = VectorAnimation__uset_currentPoints((this), (l_currentPoints))
         jdis = VectorAnimation__uset_circularIndexUtil((this), CircularIndexUtil__s_createInstance_1__hI(jr_alen((l_currentPoints))))
         IF (jexc <> 0) THEN
-            VectorAnimation__m_setPoints_1__pA = 0
+            VectorAnimation__m_setPoints_1__pA__xintAAA = 0
             EXIT FUNCTION
         END IF
-    VectorAnimation__m_setPoints_1__pA = 0
+    VectorAnimation__m_setPoints_1__pA__xintAAA = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION VectorAnimation__m_getBasicColorP_0&& (this AS _INTEGER64)

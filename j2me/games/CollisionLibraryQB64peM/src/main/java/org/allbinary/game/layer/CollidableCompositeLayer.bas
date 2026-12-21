@@ -117,11 +117,11 @@ FUNCTION CollidableCompositeLayer__m_getCollidableInferface_0&& (this AS _INTEGE
     CollidableCompositeLayer__m_getCollidableInferface_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CollidableCompositeLayer__m_setCollidableInferface_1__pO&& (this AS _INTEGER64, p_collidableInferface AS _INTEGER64)
+FUNCTION CollidableCompositeLayer__m_setCollidableInferface_1__pO__xCollidableBaseBehavior&& (this AS _INTEGER64, p_collidableInferface AS _INTEGER64)
     DIM l_collidableInferface AS _INTEGER64
     l_collidableInferface = p_collidableInferface
         jdis = CollidableCompositeLayer__uset_collidableInferface((this), (l_collidableInferface))
-    CollidableCompositeLayer__m_setCollidableInferface_1__pO = 0
+    CollidableCompositeLayer__m_setCollidableInferface_1__pO__xCollidableBaseBehavior = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CollidableCompositeLayer__m_implmentsCollidableInterface_0&& (this AS _INTEGER64)
@@ -130,31 +130,31 @@ FUNCTION CollidableCompositeLayer__m_implmentsCollidableInterface_0&& (this AS _
     CollidableCompositeLayer__m_implmentsCollidableInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CollidableCompositeLayer__m_toStringAppend_1__pO&& (this AS _INTEGER64, p_stringBuffer AS _INTEGER64)
+FUNCTION CollidableCompositeLayer__m_toStringAppend_1__pO__xStringMaker&& (this AS _INTEGER64, p_stringBuffer AS _INTEGER64)
     DIM l_stringBuffer AS _INTEGER64
     DIM l_commonSeps AS _INTEGER64
     l_stringBuffer = p_stringBuffer
         l_commonSeps = CommonSeps__s_getInstance_0
         IF (jexc <> 0) THEN
-            CollidableCompositeLayer__m_toStringAppend_1__pO = 0
+            CollidableCompositeLayer__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
-        jdis = AllBinaryGameLayer__m_toStringAppend_1__hO((this), (l_stringBuffer))
+        jdis = AllBinaryGameLayer__m_toStringAppend_1__hO__xStringMaker((this), (l_stringBuffer))
         IF (jexc <> 0) THEN
-            CollidableCompositeLayer__m_toStringAppend_1__pO = 0
+            CollidableCompositeLayer__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_NEW_LINE((l_commonSeps)))
         IF (jexc <> 0) THEN
-            CollidableCompositeLayer__m_toStringAppend_1__pO = 0
+            CollidableCompositeLayer__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0(jm_getCollidableInferface_0((this))))
         IF (jexc <> 0) THEN
-            CollidableCompositeLayer__m_toStringAppend_1__pO = 0
+            CollidableCompositeLayer__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
-    CollidableCompositeLayer__m_toStringAppend_1__pO = 0
+    CollidableCompositeLayer__m_toStringAppend_1__pO__xStringMaker = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CollidableCompositeLayer__m_toString_0&& (this AS _INTEGER64)
@@ -164,7 +164,7 @@ FUNCTION CollidableCompositeLayer__m_toString_0&& (this AS _INTEGER64)
             CollidableCompositeLayer__m_toString_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_toStringAppend_1__hO((this), (l_stringBuffer))
+        jdis = jm_toStringAppend_1__hO__xStringMaker((this), (l_stringBuffer))
         IF (jexc <> 0) THEN
             CollidableCompositeLayer__m_toString_0 = 0
             EXIT FUNCTION

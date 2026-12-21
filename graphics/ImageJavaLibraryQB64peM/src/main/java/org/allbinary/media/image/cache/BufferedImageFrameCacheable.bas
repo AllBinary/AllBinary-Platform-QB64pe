@@ -43,7 +43,7 @@ FUNCTION BufferedImageFrameCacheable__init_2&& (this AS _INTEGER64, p_bufferedIm
     END IF
     jdis = BufferedImageFrameCacheable__initFields((this))
         jdis = BufferedImageFrameCacheable__uset_frame((this), (l_frame))
-        jdis = jm_setBufferedImage_1__hO((this), (l_bufferedImage))
+        jdis = jm_setBufferedImage_1__hO__xBufferedImage((this), (l_bufferedImage))
         IF (jexc <> 0) THEN
             BufferedImageFrameCacheable__init_2 = 0
             EXIT FUNCTION
@@ -75,11 +75,11 @@ FUNCTION BufferedImageFrameCacheable__m_getBufferedImage_0&& (this AS _INTEGER64
     BufferedImageFrameCacheable__m_getBufferedImage_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BufferedImageFrameCacheable__m_setBufferedImage_1__pO&& (this AS _INTEGER64, p_bufferedImage AS _INTEGER64)
+FUNCTION BufferedImageFrameCacheable__m_setBufferedImage_1__pO__xBufferedImage&& (this AS _INTEGER64, p_bufferedImage AS _INTEGER64)
     DIM l_bufferedImage AS _INTEGER64
     l_bufferedImage = p_bufferedImage
         jdis = BufferedImageFrameCacheable__uset_bufferedImage((this), (l_bufferedImage))
-    BufferedImageFrameCacheable__m_setBufferedImage_1__pO = 0
+    BufferedImageFrameCacheable__m_setBufferedImage_1__pO__xBufferedImage = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BufferedImageFrameCacheable__m_getFrame_0&& (this AS _INTEGER64)
@@ -88,11 +88,11 @@ FUNCTION BufferedImageFrameCacheable__m_getFrame_0&& (this AS _INTEGER64)
     BufferedImageFrameCacheable__m_getFrame_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BufferedImageFrameCacheable__m_setFrame_1__pO&& (this AS _INTEGER64, p_frame AS _INTEGER64)
+FUNCTION BufferedImageFrameCacheable__m_setFrame_1__pO__xLong&& (this AS _INTEGER64, p_frame AS _INTEGER64)
     DIM l_frame AS _INTEGER64
     l_frame = p_frame
         jdis = BufferedImageFrameCacheable__uset_frame((this), (l_frame))
-    BufferedImageFrameCacheable__m_setFrame_1__pO = 0
+    BufferedImageFrameCacheable__m_setFrame_1__pO__xLong = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BufferedImageFrameCacheable__m_toString_0&& (this AS _INTEGER64)

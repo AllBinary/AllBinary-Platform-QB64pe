@@ -58,14 +58,14 @@ FUNCTION OrderHelperFactory__new_0&&
     OrderHelperFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OrderHelperFactory__m_getInstance_2__pOO&& (this AS _INTEGER64, p_hashMap AS _INTEGER64, p_pageContext AS _INTEGER64)
+FUNCTION OrderHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext&& (this AS _INTEGER64, p_hashMap AS _INTEGER64, p_pageContext AS _INTEGER64)
     DIM l_hashMap AS _INTEGER64
     DIM l_pageContext AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_hashMap = p_hashMap
     l_pageContext = p_pageContext
         DO
-            OrderHelperFactory__m_getInstance_2__pOO = OrderHelper__new_2((l_hashMap), (l_pageContext))
+            OrderHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = OrderHelper__new_2((l_hashMap), (l_pageContext))
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -75,18 +75,18 @@ FUNCTION OrderHelperFactory__m_getInstance_2__pOO&& (this AS _INTEGER64, p_hashM
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(OrderHelperFactory__uget_logUtil((this)), jgetf_EXCEPTION(OrderHelperFactory__uget_commonStrings((this))), (this), jgetf_GET_INSTANCE(OrderHelperFactory__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
-                    OrderHelperFactory__m_getInstance_2__pOO = 0
+                    OrderHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            OrderHelperFactory__m_getInstance_2__pOO = 0
+            OrderHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = 0
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            OrderHelperFactory__m_getInstance_2__pOO = 0
+            OrderHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = 0
             EXIT FUNCTION
         END IF
-    OrderHelperFactory__m_getInstance_2__pOO = 0
+    OrderHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = 0
     EXIT FUNCTION
 END FUNCTION
 

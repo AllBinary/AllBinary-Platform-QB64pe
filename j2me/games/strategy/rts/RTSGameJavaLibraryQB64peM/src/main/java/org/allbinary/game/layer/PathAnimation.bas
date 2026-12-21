@@ -84,18 +84,18 @@ FUNCTION PathAnimation__new_2&& (p_pathFindingLayer AS _INTEGER64, p_linePathAni
     PathAnimation__new_2 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PathAnimation__m_setAllBinaryGameLayerManager_1__pO&& (this AS _INTEGER64, p_allBinaryGameLayerManager AS _INTEGER64)
+FUNCTION PathAnimation__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager&& (this AS _INTEGER64, p_allBinaryGameLayerManager AS _INTEGER64)
     DIM l_allBinaryGameLayerManager AS _INTEGER64
     l_allBinaryGameLayerManager = p_allBinaryGameLayerManager
         jdis = PathAnimation__uset_allBinaryGameLayerManagerP((this), (l_allBinaryGameLayerManager))
-    PathAnimation__m_setAllBinaryGameLayerManager_1__pO = 0
+    PathAnimation__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PathAnimation__m_nextFrame_0&& (this AS _INTEGER64)
     PathAnimation__m_nextFrame_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PathAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION PathAnimation__m_paintXY_3__pOII__xGraphics_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
@@ -168,7 +168,7 @@ FUNCTION PathAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphics AS _
                             IF (jexc <> 0) THEN
                                 EXIT DO
                             END IF
-                        ELSEIF (jm_isVisited_1__hO((l_geographicMapCellHistory), (l_geographicMapCellPosition)) <> 0) THEN
+                        ELSEIF (jm_isVisited_1__hO__xGeographicMapCellPosition((l_geographicMapCellHistory), (l_geographicMapCellPosition)) <> 0) THEN
                             jdis = jm_setBasicColorP_1__hO((this), PathAnimation__uget_endColor((this)))
                             IF (jexc <> 0) THEN
                                 EXIT DO
@@ -203,7 +203,7 @@ FUNCTION PathAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphics AS _
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
-                        jdis = jm_paint_4__hOOOO(PathAnimation__uget_linePathAnimation((this)), (l_graphics), (l_point), (l_nextPoint), (l_tiledLayer))
+                        jdis = jm_paint_4__hOOOO__xGraphics_GPoint_GPoint_AllBinaryTiledLayer(PathAnimation__uget_linePathAnimation((this)), (l_graphics), (l_point), (l_nextPoint), (l_tiledLayer))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
@@ -220,15 +220,15 @@ FUNCTION PathAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphics AS _
             jexc = 0
             jdis = jm_putF_3__hSOS(PathAnimation__uget_logUtil((this)), jr_str("Cleared Target"), (this), jgetf_PAINT(CanvasStrings__s_getInstance_0))
             IF (jexc <> 0) THEN
-                PathAnimation__m_paintXY_3__pOII = 0
+                PathAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            PathAnimation__m_paintXY_3__pOII = 0
+            PathAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
-    PathAnimation__m_paintXY_3__pOII = 0
+    PathAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 

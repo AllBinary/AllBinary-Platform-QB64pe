@@ -68,52 +68,52 @@ FUNCTION ServiceReferenceMap__m_isEmpty_0&& (this AS _INTEGER64)
     ServiceReferenceMap__m_isEmpty_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ServiceReferenceMap__m_containsKey_1__pO&& (this AS _INTEGER64, p_key AS _INTEGER64)
+FUNCTION ServiceReferenceMap__m_containsKey_1__pO__xAny&& (this AS _INTEGER64, p_key AS _INTEGER64)
     DIM l_key AS _INTEGER64
     l_key = p_key
-        ServiceReferenceMap__m_containsKey_1__pO = 0
+        ServiceReferenceMap__m_containsKey_1__pO__xAny = 0
         EXIT FUNCTION
-    ServiceReferenceMap__m_containsKey_1__pO = 0
+    ServiceReferenceMap__m_containsKey_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ServiceReferenceMap__m_containsValue_1__pO&& (this AS _INTEGER64, p_value AS _INTEGER64)
+FUNCTION ServiceReferenceMap__m_containsValue_1__pO__xAny&& (this AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     l_value = p_value
-        ServiceReferenceMap__m_containsValue_1__pO = 0
+        ServiceReferenceMap__m_containsValue_1__pO__xAny = 0
         EXIT FUNCTION
-    ServiceReferenceMap__m_containsValue_1__pO = 0
+    ServiceReferenceMap__m_containsValue_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ServiceReferenceMap__m_get_1__pO&& (this AS _INTEGER64, p_key AS _INTEGER64)
+FUNCTION ServiceReferenceMap__m_get_1__pO__xAny&& (this AS _INTEGER64, p_key AS _INTEGER64)
     DIM l_key AS _INTEGER64
     l_key = p_key
-        ServiceReferenceMap__m_get_1__pO = jm_getProperty_1__hO(ServiceReferenceMap__uget_serviceReference((this)), (l_key))
+        ServiceReferenceMap__m_get_1__pO__xAny = jm_getProperty_1__hO__xString(ServiceReferenceMap__uget_serviceReference((this)), (l_key))
         EXIT FUNCTION
-    ServiceReferenceMap__m_get_1__pO = 0
+    ServiceReferenceMap__m_get_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ServiceReferenceMap__m_put_2__pOO&& (this AS _INTEGER64, p_key AS _INTEGER64, p_value AS _INTEGER64)
+FUNCTION ServiceReferenceMap__m_put_2__pOO__xAny_Any&& (this AS _INTEGER64, p_key AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_key AS _INTEGER64
     DIM l_value AS _INTEGER64
     l_key = p_key
     l_value = p_value
-        ServiceReferenceMap__m_put_2__pOO = 0
+        ServiceReferenceMap__m_put_2__pOO__xAny_Any = 0
         EXIT FUNCTION
-    ServiceReferenceMap__m_put_2__pOO = 0
+    ServiceReferenceMap__m_put_2__pOO__xAny_Any = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ServiceReferenceMap__m_remove_1__pO&& (this AS _INTEGER64, p_key AS _INTEGER64)
+FUNCTION ServiceReferenceMap__m_remove_1__pO__xAny&& (this AS _INTEGER64, p_key AS _INTEGER64)
     DIM l_key AS _INTEGER64
     l_key = p_key
-        ServiceReferenceMap__m_remove_1__pO = 0
+        ServiceReferenceMap__m_remove_1__pO__xAny = 0
         EXIT FUNCTION
-    ServiceReferenceMap__m_remove_1__pO = 0
+    ServiceReferenceMap__m_remove_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ServiceReferenceMap__m_putAll_1__pO&& (this AS _INTEGER64, p_m AS _INTEGER64)
+FUNCTION ServiceReferenceMap__m_putAll_1__pO__xMap&& (this AS _INTEGER64, p_m AS _INTEGER64)
     DIM l_m AS _INTEGER64
     l_m = p_m
-    ServiceReferenceMap__m_putAll_1__pO = 0
+    ServiceReferenceMap__m_putAll_1__pO__xMap = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ServiceReferenceMap__m_clear_0&& (this AS _INTEGER64)

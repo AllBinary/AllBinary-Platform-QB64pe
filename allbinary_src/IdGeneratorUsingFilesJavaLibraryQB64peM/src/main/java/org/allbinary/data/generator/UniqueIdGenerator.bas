@@ -197,12 +197,12 @@ FUNCTION UniqueIdGenerator__m_getNext_0&& (this AS _INTEGER64)
         END IF
             jsave_N73346 = jexc
             jexc = 0
-            jdis = jm_close_1__hO(StreamUtil__s_getInstance_0, (l_idData))
+            jdis = jm_close_1__hO__xAbDataInputStream(StreamUtil__s_getInstance_0, (l_idData))
             IF (jexc <> 0) THEN
                 UniqueIdGenerator__m_getNext_0 = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_close_1__hO(StreamUtil__s_getInstance_0, (l_idOutData))
+            jdis = jm_close_1__hO__xAbDataOutputStream(StreamUtil__s_getInstance_0, (l_idOutData))
             IF (jexc <> 0) THEN
                 UniqueIdGenerator__m_getNext_0 = 0
                 EXIT FUNCTION

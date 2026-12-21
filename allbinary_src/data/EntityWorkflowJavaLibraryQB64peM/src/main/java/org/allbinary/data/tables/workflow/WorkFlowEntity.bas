@@ -83,12 +83,12 @@ FUNCTION WorkFlowEntity__new_0&&
     WorkFlowEntity__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WorkFlowEntity__m_insert_1__pO&& (this AS _INTEGER64, p_values AS _INTEGER64)
+FUNCTION WorkFlowEntity__m_insert_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_values AS _INTEGER64)
     DIM l_values AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_values = p_values
         DO
-            jdis = AbSqlBean__m_insert_1__hO((this), (l_values))
+            jdis = AbSqlBean__m_insert_1__hO__xBasicArrayList((this), (l_values))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -106,16 +106,16 @@ FUNCTION WorkFlowEntity__m_insert_1__pO&& (this AS _INTEGER64, p_values AS _INTE
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOUU(WorkFlowEntity__uget_logUtil((this)), jgetf_FAILURE(WorkFlowEntity__uget_commonStrings((this))), (this), WorkFlowEntity__uget_INSERT((this)), (l_e))
                 IF (jexc <> 0) THEN
-                    WorkFlowEntity__m_insert_1__pO = 0
+                    WorkFlowEntity__m_insert_1__pO__xBasicArrayList = 0
                     EXIT FUNCTION
                 END IF
             END IF
         END IF
         IF (jexc <> 0) THEN
-            WorkFlowEntity__m_insert_1__pO = 0
+            WorkFlowEntity__m_insert_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
-    WorkFlowEntity__m_insert_1__pO = 0
+    WorkFlowEntity__m_insert_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION WorkFlowEntity__m_delete_2__pSS&& (this AS _INTEGER64, p_name AS _INTEGER64, p_storeName AS _INTEGER64)
@@ -138,7 +138,7 @@ FUNCTION WorkFlowEntity__m_delete_2__pSS&& (this AS _INTEGER64, p_name AS _INTEG
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = AbSqlBean__m_deleteWhere_1__hO((this), (l_keysAndValues))
+            jdis = AbSqlBean__m_deleteWhere_1__hO__xHashMap((this), (l_keysAndValues))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -189,7 +189,7 @@ FUNCTION WorkFlowEntity__m_get_2__pSS&& (this AS _INTEGER64, p_name AS _INTEGER6
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_hashMap = AbSqlBean__m_getRow_1__hO((this), (l_keysAndValues))
+            l_hashMap = AbSqlBean__m_getRow_1__hO__xHashMap((this), (l_keysAndValues))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -259,7 +259,7 @@ FUNCTION WorkFlowEntity__m_get_1__pS&& (this AS _INTEGER64, p_storeName AS _INTE
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_hashMapVector = AbSqlBean__m_getRows_1__hO((this), (l_keysAndValues))
+            l_hashMapVector = AbSqlBean__m_getRows_1__hO__xHashMap((this), (l_keysAndValues))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -283,7 +283,7 @@ FUNCTION WorkFlowEntity__m_get_1__pS&& (this AS _INTEGER64, p_storeName AS _INTE
                     EXIT DO
                 END IF
                 IF (l_workFlowHashMap <> 0) THEN
-                    jdis = jm_add_1__hU((l_workFlowsVector), jm_getInstance_2__hOO(DbWorkFlowFactory__s_getInstance_0, WorkFlowEntity__uget_abeClientInformation((this)), (l_workFlowHashMap)))
+                    jdis = jm_add_1__hU((l_workFlowsVector), jm_getInstance_2__hOO__xAbeClientInformationInterface_HashMap(DbWorkFlowFactory__s_getInstance_0, WorkFlowEntity__uget_abeClientInformation((this)), (l_workFlowHashMap)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -316,7 +316,7 @@ FUNCTION WorkFlowEntity__m_get_1__pS&& (this AS _INTEGER64, p_storeName AS _INTE
     WorkFlowEntity__m_get_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WorkFlowEntity__m_update_1__pO&& (this AS _INTEGER64, p_updatedValues AS _INTEGER64)
+FUNCTION WorkFlowEntity__m_update_1__pO__xHashMap&& (this AS _INTEGER64, p_updatedValues AS _INTEGER64)
     DIM l_updatedValues AS _INTEGER64
     DIM l_wherekeysAndValues AS _INTEGER64
     DIM l_e AS _INTEGER64
@@ -326,15 +326,15 @@ FUNCTION WorkFlowEntity__m_update_1__pO&& (this AS _INTEGER64, p_updatedValues A
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_put_2__hSO((l_wherekeysAndValues), jgetf_NAME(WorkFlowData__s_getInstance_0), jm_get_1__hS((l_updatedValues), jgetf_NAME(WorkFlowData__s_getInstance_0)))
+            jdis = jm_put_2__hSO__xString_String((l_wherekeysAndValues), jgetf_NAME(WorkFlowData__s_getInstance_0), jm_get_1__hS((l_updatedValues), jgetf_NAME(WorkFlowData__s_getInstance_0)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_put_2__hSO((l_wherekeysAndValues), jgetf_NAME(StoreFrontData__s_getInstance_0), jm_get_1__hS((l_updatedValues), jgetf_NAME(StoreFrontData__s_getInstance_0)))
+            jdis = jm_put_2__hSO__xString_String((l_wherekeysAndValues), jgetf_NAME(StoreFrontData__s_getInstance_0), jm_get_1__hS((l_updatedValues), jgetf_NAME(StoreFrontData__s_getInstance_0)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = AbSqlBean__m_updateWhere_2__hOO((this), (l_wherekeysAndValues), (l_updatedValues))
+            jdis = AbSqlBean__m_updateWhere_2__hOO__xHashMap_HashMap((this), (l_wherekeysAndValues), (l_updatedValues))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -346,16 +346,16 @@ FUNCTION WorkFlowEntity__m_update_1__pO&& (this AS _INTEGER64, p_updatedValues A
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(WorkFlowEntity__uget_logUtil((this)), jgetf_FAILURE(WorkFlowEntity__uget_commonStrings((this))), (this), WorkFlowEntity__uget_METHOD_UPDATE((this)), (l_e))
                 IF (jexc <> 0) THEN
-                    WorkFlowEntity__m_update_1__pO = 0
+                    WorkFlowEntity__m_update_1__pO__xHashMap = 0
                     EXIT FUNCTION
                 END IF
             END IF
         END IF
         IF (jexc <> 0) THEN
-            WorkFlowEntity__m_update_1__pO = 0
+            WorkFlowEntity__m_update_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-    WorkFlowEntity__m_update_1__pO = 0
+    WorkFlowEntity__m_update_1__pO__xHashMap = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION WorkFlowEntity__m_createTableStatement_0&& (this AS _INTEGER64)

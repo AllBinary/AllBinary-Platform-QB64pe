@@ -71,80 +71,80 @@ FUNCTION AnalogInputBuilder__s_getInstance_0&&
     AnalogInputBuilder__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AnalogInputBuilder__m_disable_2__pAO&& (this AS _INTEGER64, p_inputProcessorArray AS _INTEGER64, p_collidableDestroyableDamageableLayer AS _INTEGER64)
+FUNCTION AnalogInputBuilder__m_disable_2__pAO__xGameInputProcessorA_CollidableDestroyableDamageableLayer&& (this AS _INTEGER64, p_inputProcessorArray AS _INTEGER64, p_collidableDestroyableDamageableLayer AS _INTEGER64)
     DIM l_inputProcessorArray AS _INTEGER64
     DIM l_collidableDestroyableDamageableLayer AS _INTEGER64
     l_inputProcessorArray = p_inputProcessorArray
     l_collidableDestroyableDamageableLayer = p_collidableDestroyableDamageableLayer
         jdis = jr_aset((l_inputProcessorArray), Canvas__sget_UP, SpecialUpGameInputProcessor__new_1((l_collidableDestroyableDamageableLayer)))
         IF (jexc <> 0) THEN
-            AnalogInputBuilder__m_disable_2__pAO = 0
+            AnalogInputBuilder__m_disable_2__pAO__xGameInputProcessorA_CollidableDestroyableDamageableLayer = 0
             EXIT FUNCTION
         END IF
         jdis = jr_aset((l_inputProcessorArray), Canvas__sget_DOWN, SpecialDownGameInputProcessor__new_1((l_collidableDestroyableDamageableLayer)))
         IF (jexc <> 0) THEN
-            AnalogInputBuilder__m_disable_2__pAO = 0
+            AnalogInputBuilder__m_disable_2__pAO__xGameInputProcessorA_CollidableDestroyableDamageableLayer = 0
             EXIT FUNCTION
         END IF
         jdis = jr_aset((l_inputProcessorArray), Canvas__sget_RIGHT, SpecialRightGameInputProcessor__new_1((l_collidableDestroyableDamageableLayer)))
         IF (jexc <> 0) THEN
-            AnalogInputBuilder__m_disable_2__pAO = 0
+            AnalogInputBuilder__m_disable_2__pAO__xGameInputProcessorA_CollidableDestroyableDamageableLayer = 0
             EXIT FUNCTION
         END IF
         jdis = jr_aset((l_inputProcessorArray), Canvas__sget_LEFT, SpecialLeftGameInputProcessor__new_1((l_collidableDestroyableDamageableLayer)))
         IF (jexc <> 0) THEN
-            AnalogInputBuilder__m_disable_2__pAO = 0
+            AnalogInputBuilder__m_disable_2__pAO__xGameInputProcessorA_CollidableDestroyableDamageableLayer = 0
             EXIT FUNCTION
         END IF
         jdis = jr_aset((l_inputProcessorArray), Canvas__sget_KEY_NUM0, Special1GameInputProcessor__new_1((l_collidableDestroyableDamageableLayer)))
         IF (jexc <> 0) THEN
-            AnalogInputBuilder__m_disable_2__pAO = 0
+            AnalogInputBuilder__m_disable_2__pAO__xGameInputProcessorA_CollidableDestroyableDamageableLayer = 0
             EXIT FUNCTION
         END IF
         jdis = jr_aset((l_inputProcessorArray), Canvas__sget_KEY_NUM5, Special3GameInputProcessor__new_1((l_collidableDestroyableDamageableLayer)))
         IF (jexc <> 0) THEN
-            AnalogInputBuilder__m_disable_2__pAO = 0
+            AnalogInputBuilder__m_disable_2__pAO__xGameInputProcessorA_CollidableDestroyableDamageableLayer = 0
             EXIT FUNCTION
         END IF
-    AnalogInputBuilder__m_disable_2__pAO = 0
+    AnalogInputBuilder__m_disable_2__pAO__xGameInputProcessorA_CollidableDestroyableDamageableLayer = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AnalogInputBuilder__m_enable_2__pAO&& (this AS _INTEGER64, p_inputProcessorArray AS _INTEGER64, p_collidableDestroyableDamageableLayer AS _INTEGER64)
+FUNCTION AnalogInputBuilder__m_enable_2__pAO__xGameInputProcessorA_CollidableDestroyableDamageableLayer&& (this AS _INTEGER64, p_inputProcessorArray AS _INTEGER64, p_collidableDestroyableDamageableLayer AS _INTEGER64)
     DIM l_inputProcessorArray AS _INTEGER64
     DIM l_collidableDestroyableDamageableLayer AS _INTEGER64
     l_inputProcessorArray = p_inputProcessorArray
     l_collidableDestroyableDamageableLayer = p_collidableDestroyableDamageableLayer
         jdis = jr_aset((l_inputProcessorArray), Canvas__sget_UP, SpecialAnalogUpGameInputProcessor__new_1((l_collidableDestroyableDamageableLayer)))
         IF (jexc <> 0) THEN
-            AnalogInputBuilder__m_enable_2__pAO = 0
+            AnalogInputBuilder__m_enable_2__pAO__xGameInputProcessorA_CollidableDestroyableDamageableLayer = 0
             EXIT FUNCTION
         END IF
         jdis = jr_aset((l_inputProcessorArray), Canvas__sget_DOWN, SpecialAnalogDownGameInputProcessor__new_1((l_collidableDestroyableDamageableLayer)))
         IF (jexc <> 0) THEN
-            AnalogInputBuilder__m_enable_2__pAO = 0
+            AnalogInputBuilder__m_enable_2__pAO__xGameInputProcessorA_CollidableDestroyableDamageableLayer = 0
             EXIT FUNCTION
         END IF
         jdis = jr_aset((l_inputProcessorArray), Canvas__sget_RIGHT, SpecialAnalogRightGameInputProcessor__new_1((l_collidableDestroyableDamageableLayer)))
         IF (jexc <> 0) THEN
-            AnalogInputBuilder__m_enable_2__pAO = 0
+            AnalogInputBuilder__m_enable_2__pAO__xGameInputProcessorA_CollidableDestroyableDamageableLayer = 0
             EXIT FUNCTION
         END IF
         jdis = jr_aset((l_inputProcessorArray), Canvas__sget_LEFT, SpecialAnalogLeftGameInputProcessor__new_1((l_collidableDestroyableDamageableLayer)))
         IF (jexc <> 0) THEN
-            AnalogInputBuilder__m_enable_2__pAO = 0
+            AnalogInputBuilder__m_enable_2__pAO__xGameInputProcessorA_CollidableDestroyableDamageableLayer = 0
             EXIT FUNCTION
         END IF
         jdis = jr_aset((l_inputProcessorArray), Canvas__sget_KEY_NUM0, SpecialAnalogLeftTriggerGameInputProcessor__new_1((l_collidableDestroyableDamageableLayer)))
         IF (jexc <> 0) THEN
-            AnalogInputBuilder__m_enable_2__pAO = 0
+            AnalogInputBuilder__m_enable_2__pAO__xGameInputProcessorA_CollidableDestroyableDamageableLayer = 0
             EXIT FUNCTION
         END IF
         jdis = jr_aset((l_inputProcessorArray), Canvas__sget_KEY_NUM5, SpecialAnalogRightTriggerGameInputProcessor__new_1((l_collidableDestroyableDamageableLayer)))
         IF (jexc <> 0) THEN
-            AnalogInputBuilder__m_enable_2__pAO = 0
+            AnalogInputBuilder__m_enable_2__pAO__xGameInputProcessorA_CollidableDestroyableDamageableLayer = 0
             EXIT FUNCTION
         END IF
-    AnalogInputBuilder__m_enable_2__pAO = 0
+    AnalogInputBuilder__m_enable_2__pAO__xGameInputProcessorA_CollidableDestroyableDamageableLayer = 0
     EXIT FUNCTION
 END FUNCTION
 

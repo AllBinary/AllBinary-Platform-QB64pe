@@ -69,45 +69,45 @@ FUNCTION KeyValueDrawString__new_2&& (p_label AS _INTEGER64, p_x AS _INTEGER64)
     KeyValueDrawString__new_2 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION KeyValueDrawString__m_updateMeasurement_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION KeyValueDrawString__m_updateMeasurement_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_labelWidth AS _INTEGER64
     l_graphics = p_graphics
         l_labelWidth = ji((jm_stringWidth_1__hS(jm_getFont_0((l_graphics)), KeyValueDrawString__uget_LABEL((this))) - jm_length_0(KeyValueDrawString__uget_LABEL((this)))))
         IF (jexc <> 0) THEN
-            KeyValueDrawString__m_updateMeasurement_1__pO = 0
+            KeyValueDrawString__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = KeyValueDrawString__uset_valueX((this), ji((l_labelWidth + KeyValueDrawString__uget_labelX((this)))))
         jdis = KeyValueDrawString__uset_myFontProcessor((this), MyFontProcessor__s_getInstance_0)
         IF (jexc <> 0) THEN
-            KeyValueDrawString__m_updateMeasurement_1__pO = 0
+            KeyValueDrawString__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    KeyValueDrawString__m_updateMeasurement_1__pO = 0
+    KeyValueDrawString__m_updateMeasurement_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION KeyValueDrawString__m_paint_2__pOI&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION KeyValueDrawString__m_paint_2__pOI__xGraphics_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_y AS _INTEGER64
     l_graphics = p_graphics
     l_y = p_y
-        jdis = jm_process_1__hO(KeyValueDrawString__uget_myFontProcessor((this)), (l_graphics))
+        jdis = jm_process_1__hO__xGraphics(KeyValueDrawString__uget_myFontProcessor((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            KeyValueDrawString__m_paint_2__pOI = 0
+            KeyValueDrawString__m_paint_2__pOI__xGraphics_int = 0
             EXIT FUNCTION
         END IF
         jdis = jm_drawString_4__hSIII((l_graphics), KeyValueDrawString__uget_LABEL((this)), KeyValueDrawString__uget_labelX((this)), (l_y), 0)
         IF (jexc <> 0) THEN
-            KeyValueDrawString__m_paint_2__pOI = 0
+            KeyValueDrawString__m_paint_2__pOI__xGraphics_int = 0
             EXIT FUNCTION
         END IF
         jdis = jm_drawString_4__hSIII((l_graphics), KeyValueDrawString__uget_value((this)), KeyValueDrawString__uget_valueX((this)), (l_y), 0)
         IF (jexc <> 0) THEN
-            KeyValueDrawString__m_paint_2__pOI = 0
+            KeyValueDrawString__m_paint_2__pOI__xGraphics_int = 0
             EXIT FUNCTION
         END IF
-    KeyValueDrawString__m_paint_2__pOI = 0
+    KeyValueDrawString__m_paint_2__pOI__xGraphics_int = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION KeyValueDrawString__m_update_1__pS&& (this AS _INTEGER64, p_value AS _INTEGER64)

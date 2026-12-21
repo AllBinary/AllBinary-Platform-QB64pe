@@ -138,7 +138,7 @@ FUNCTION AdjustedCircleAnimation__m_init_1__pI&& (this AS _INTEGER64, p_innerWid
     AdjustedCircleAnimation__m_init_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AdjustedCircleAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION AdjustedCircleAnimation__m_paintXY_3__pOII__xGraphics_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
@@ -147,15 +147,15 @@ FUNCTION AdjustedCircleAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_gra
     l_y = p_y
         jdis = jm_setBasicColorP3_3__hOUI(AdjustedCircleAnimation__uget_basicSetColorUtil((this)), (l_graphics), jm_getBasicColorP_0((this)), jm_getColor_0((this)))
         IF (jexc <> 0) THEN
-            AdjustedCircleAnimation__m_paintXY_3__pOII = 0
+            AdjustedCircleAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
         jdis = jm_drawArc_6__hIIUUIU((l_graphics), ji((l_x + AdjustedCircleAnimation__uget_xAdjustment((this)))), ji((l_y + AdjustedCircleAnimation__uget_yAdjustment((this)))), AdjustedCircleAnimation__uget_width((this)), AdjustedCircleAnimation__uget_height((this)), 0, AdjustedCircleAnimation__uget_TOTAL_ANGLE((this)))
         IF (jexc <> 0) THEN
-            AdjustedCircleAnimation__m_paintXY_3__pOII = 0
+            AdjustedCircleAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
-    AdjustedCircleAnimation__m_paintXY_3__pOII = 0
+    AdjustedCircleAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 

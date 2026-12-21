@@ -70,15 +70,15 @@ FUNCTION PopupCommandFormInputProcessor__m_processInput_1__pI&& (this AS _INTEGE
     PopupCommandFormInputProcessor__m_processInput_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PopupCommandFormInputProcessor__m_processMotionInput_1__pO&& (this AS _INTEGER64, p_motionGestureEvent AS _INTEGER64)
+FUNCTION PopupCommandFormInputProcessor__m_processMotionInput_1__pO__xMotionGestureEvent&& (this AS _INTEGER64, p_motionGestureEvent AS _INTEGER64)
     DIM l_motionGestureEvent AS _INTEGER64
     l_motionGestureEvent = p_motionGestureEvent
-        jdis = CommandFormInputProcessor__m_processMotionInput_1__hO((this), (l_motionGestureEvent))
+        jdis = CommandFormInputProcessor__m_processMotionInput_1__hO__xMotionGestureEvent((this), (l_motionGestureEvent))
         IF (jexc <> 0) THEN
-            PopupCommandFormInputProcessor__m_processMotionInput_1__pO = 0
+            PopupCommandFormInputProcessor__m_processMotionInput_1__pO__xMotionGestureEvent = 0
             EXIT FUNCTION
         END IF
-    PopupCommandFormInputProcessor__m_processMotionInput_1__pO = 0
+    PopupCommandFormInputProcessor__m_processMotionInput_1__pO__xMotionGestureEvent = 0
     EXIT FUNCTION
 END FUNCTION
 

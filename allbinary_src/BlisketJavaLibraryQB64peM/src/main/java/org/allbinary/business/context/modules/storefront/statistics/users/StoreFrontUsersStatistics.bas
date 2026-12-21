@@ -92,11 +92,11 @@ FUNCTION StoreFrontUsersStatistics__init_1&& (this AS _INTEGER64, p_storeFrontIn
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_currentNumberOfUsersForRole = jm_getNewTotal_1__hO((this), (l_nextUserRole))
+            l_currentNumberOfUsersForRole = jm_getNewTotal_1__hO__xUserRole((this), (l_nextUserRole))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_put_2__hOO(StoreFrontUsersStatistics__uget_totalUsersByRoleHashMap((this)), (l_nextUserRole), (l_currentNumberOfUsersForRole))
+            jdis = jm_put_2__hOO__xUserRole_Long(StoreFrontUsersStatistics__uget_totalUsersByRoleHashMap((this)), (l_nextUserRole), (l_currentNumberOfUsersForRole))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -120,25 +120,25 @@ FUNCTION StoreFrontUsersStatistics__new_1&& (p_storeFrontInterface AS _INTEGER64
     StoreFrontUsersStatistics__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StoreFrontUsersStatistics__m_getNewTotal_1__pO&& (this AS _INTEGER64, p_userRole AS _INTEGER64)
+FUNCTION StoreFrontUsersStatistics__m_getNewTotal_1__pO__xUserRole&& (this AS _INTEGER64, p_userRole AS _INTEGER64)
     DIM l_userRole AS _INTEGER64
     DIM l_numberOfUsersForRoleLong AS _INTEGER64
     l_userRole = p_userRole
-        l_numberOfUsersForRoleLong = jm_get_1__hO(StoreFrontUsersStatistics__uget_totalUsersByRoleHashMap((this)), (l_userRole))
+        l_numberOfUsersForRoleLong = jm_get_1__hO__xUserRole(StoreFrontUsersStatistics__uget_totalUsersByRoleHashMap((this)), (l_userRole))
         IF (jexc <> 0) THEN
-            StoreFrontUsersStatistics__m_getNewTotal_1__pO = 0
+            StoreFrontUsersStatistics__m_getNewTotal_1__pO__xUserRole = 0
             EXIT FUNCTION
         END IF
         IF (l_numberOfUsersForRoleLong = 0) THEN
             l_numberOfUsersForRoleLong = Long__new_1(0)
             IF (jexc <> 0) THEN
-                StoreFrontUsersStatistics__m_getNewTotal_1__pO = 0
+                StoreFrontUsersStatistics__m_getNewTotal_1__pO__xUserRole = 0
                 EXIT FUNCTION
             END IF
         END IF
-        StoreFrontUsersStatistics__m_getNewTotal_1__pO = Long__new_1(jladd(jm_longValue_0((l_numberOfUsersForRoleLong)), 1))
+        StoreFrontUsersStatistics__m_getNewTotal_1__pO__xUserRole = Long__new_1(jladd(jm_longValue_0((l_numberOfUsersForRoleLong)), 1))
         EXIT FUNCTION
-    StoreFrontUsersStatistics__m_getNewTotal_1__pO = 0
+    StoreFrontUsersStatistics__m_getNewTotal_1__pO__xUserRole = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION StoreFrontUsersStatistics__m_getNumberOfUsers_0&& (this AS _INTEGER64)
@@ -207,7 +207,7 @@ FUNCTION StoreFrontUsersStatistics__m_toHashMap_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_totalForRole = jm_get_1__hO(StoreFrontUsersStatistics__uget_totalUsersByRoleHashMap((this)), (l_nextUserRole))
+            l_totalForRole = jm_get_1__hO__xUserRole(StoreFrontUsersStatistics__uget_totalUsersByRoleHashMap((this)), (l_nextUserRole))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

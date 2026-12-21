@@ -78,17 +78,17 @@ FUNCTION DestroyedEventHandler__new_0&&
     DestroyedEventHandler__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DestroyedEventHandler__m_addListener_1__pO&& (this AS _INTEGER64, p_collidableDestroyableDamageableLayer AS _INTEGER64)
+FUNCTION DestroyedEventHandler__m_addListener_1__pO__xCollidableDestroyableDamageableLayer&& (this AS _INTEGER64, p_collidableDestroyableDamageableLayer AS _INTEGER64)
     DIM l_collidableDestroyableDamageableLayer AS _INTEGER64
     l_collidableDestroyableDamageableLayer = p_collidableDestroyableDamageableLayer
-        IF (jnot(jm_contains_1__hO(DestroyedEventHandler__uget_list((this)), (l_collidableDestroyableDamageableLayer))) <> 0) THEN
-            jdis = jm_add_1__hO(DestroyedEventHandler__uget_list((this)), (l_collidableDestroyableDamageableLayer))
+        IF (jnot(jm_contains_1__hO__xCollidableDestroyableDamageableLayer(DestroyedEventHandler__uget_list((this)), (l_collidableDestroyableDamageableLayer))) <> 0) THEN
+            jdis = jm_add_1__hO__xCollidableDestroyableDamageableLayer(DestroyedEventHandler__uget_list((this)), (l_collidableDestroyableDamageableLayer))
             IF (jexc <> 0) THEN
-                DestroyedEventHandler__m_addListener_1__pO = 0
+                DestroyedEventHandler__m_addListener_1__pO__xCollidableDestroyableDamageableLayer = 0
                 EXIT FUNCTION
             END IF
         END IF
-    DestroyedEventHandler__m_addListener_1__pO = 0
+    DestroyedEventHandler__m_addListener_1__pO__xCollidableDestroyableDamageableLayer = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DestroyedEventHandler__m_removeAllListeners_0&& (this AS _INTEGER64)
@@ -105,23 +105,23 @@ FUNCTION DestroyedEventHandler__m_removeAllListeners_0&& (this AS _INTEGER64)
     DestroyedEventHandler__m_removeAllListeners_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DestroyedEventHandler__m_removeListener_1__pO&& (this AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
+FUNCTION DestroyedEventHandler__m_removeListener_1__pO__xEventListenerInterface&& (this AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
     DIM l_eventListenerInterface AS _INTEGER64
     l_eventListenerInterface = p_eventListenerInterface
-        jdis = jm_remove_1__hO(DestroyedEventHandler__uget_list((this)), (l_eventListenerInterface))
+        jdis = jm_remove_1__hO__xEventListenerInterface(DestroyedEventHandler__uget_list((this)), (l_eventListenerInterface))
         IF (jexc <> 0) THEN
-            DestroyedEventHandler__m_removeListener_1__pO = 0
+            DestroyedEventHandler__m_removeListener_1__pO__xEventListenerInterface = 0
             EXIT FUNCTION
         END IF
-        jdis = BasicEventHandler__m_removeListener_1__hO((this), (l_eventListenerInterface))
+        jdis = BasicEventHandler__m_removeListener_1__hO__xEventListenerInterface((this), (l_eventListenerInterface))
         IF (jexc <> 0) THEN
-            DestroyedEventHandler__m_removeListener_1__pO = 0
+            DestroyedEventHandler__m_removeListener_1__pO__xEventListenerInterface = 0
             EXIT FUNCTION
         END IF
-    DestroyedEventHandler__m_removeListener_1__pO = 0
+    DestroyedEventHandler__m_removeListener_1__pO__xEventListenerInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DestroyedEventHandler__m_fireEvent_1__pO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
+FUNCTION DestroyedEventHandler__m_fireEvent_1__pO__xAllBinaryEventObject&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     DIM l_index AS _INTEGER64
     DIM jfirst_N74351 AS _INTEGER64
@@ -141,7 +141,7 @@ FUNCTION DestroyedEventHandler__m_fireEvent_1__pO&& (this AS _INTEGER64, p_event
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_onDestroyed_1__hO((l_collidableDestroyableDamageableLayer), (l_eventObject))
+                jdis = jm_onDestroyed_1__hO__xDestroyedEvent((l_collidableDestroyableDamageableLayer), (l_eventObject))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -160,30 +160,30 @@ FUNCTION DestroyedEventHandler__m_fireEvent_1__pO&& (this AS _INTEGER64, p_event
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            DestroyedEventHandler__m_fireEvent_1__pO = 0
+            DestroyedEventHandler__m_fireEvent_1__pO__xAllBinaryEventObject = 0
             EXIT FUNCTION
         END IF
-        jdis = BasicEventHandler__m_fireEvent_1__hO((this), (l_eventObject))
+        jdis = BasicEventHandler__m_fireEvent_1__hO__xAllBinaryEventObject((this), (l_eventObject))
         IF (jexc <> 0) THEN
-            DestroyedEventHandler__m_fireEvent_1__pO = 0
+            DestroyedEventHandler__m_fireEvent_1__pO__xAllBinaryEventObject = 0
             EXIT FUNCTION
         END IF
-    DestroyedEventHandler__m_fireEvent_1__pO = 0
+    DestroyedEventHandler__m_fireEvent_1__pO__xAllBinaryEventObject = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DestroyedEventHandler__m_process_2__pOO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
+FUNCTION DestroyedEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface&& (this AS _INTEGER64, p_eventObject AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     DIM l_eventListenerInterface AS _INTEGER64
     DIM l_destroyedEventListenerInterface AS _INTEGER64
     l_eventObject = p_eventObject
     l_eventListenerInterface = p_eventListenerInterface
         l_destroyedEventListenerInterface = l_eventListenerInterface
-        jdis = jm_onDestroyed_1__hO((l_destroyedEventListenerInterface), (l_eventObject))
+        jdis = jm_onDestroyed_1__hO__xDestroyedEvent((l_destroyedEventListenerInterface), (l_eventObject))
         IF (jexc <> 0) THEN
-            DestroyedEventHandler__m_process_2__pOO = 0
+            DestroyedEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface = 0
             EXIT FUNCTION
         END IF
-    DestroyedEventHandler__m_process_2__pOO = 0
+    DestroyedEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

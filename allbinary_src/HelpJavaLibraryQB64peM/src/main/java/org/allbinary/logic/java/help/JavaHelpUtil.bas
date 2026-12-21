@@ -113,7 +113,7 @@ FUNCTION JavaHelpUtil__m_getHelpSet_1__pS&& (this AS _INTEGER64, p_filePath AS _
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            JavaHelpUtil__m_getHelpSet_1__pS = jm_getHelpSet_1__hO((this), (l_helpSetURL))
+            JavaHelpUtil__m_getHelpSet_1__pS = jm_getHelpSet_1__hO__xURL((this), (l_helpSetURL))
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -135,12 +135,12 @@ FUNCTION JavaHelpUtil__m_getHelpSet_1__pS&& (this AS _INTEGER64, p_filePath AS _
     JavaHelpUtil__m_getHelpSet_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION JavaHelpUtil__m_getHelpSet_1__pO&& (this AS _INTEGER64, p_url AS _INTEGER64)
+FUNCTION JavaHelpUtil__m_getHelpSet_1__pO__xURL&& (this AS _INTEGER64, p_url AS _INTEGER64)
     DIM l_url AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_url = p_url
         DO
-            JavaHelpUtil__m_getHelpSet_1__pO = HelpSet__new_2(0, (l_url))
+            JavaHelpUtil__m_getHelpSet_1__pO__xURL = HelpSet__new_2(0, (l_url))
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -149,20 +149,20 @@ FUNCTION JavaHelpUtil__m_getHelpSet_1__pO&& (this AS _INTEGER64, p_url AS _INTEG
             jexc = 0
             jdis = jm_put_4__hSOSU(JavaHelpUtil__uget_logUtil((this)), jgetf_EXCEPTION(JavaHelpUtil__uget_commonStrings((this))), JavaHelpUtil__s_getInstance_0, jr_str("set"), (l_e))
             IF (jexc <> 0) THEN
-                JavaHelpUtil__m_getHelpSet_1__pO = 0
+                JavaHelpUtil__m_getHelpSet_1__pO__xURL = 0
                 EXIT FUNCTION
             END IF
-            JavaHelpUtil__m_getHelpSet_1__pO = 0
+            JavaHelpUtil__m_getHelpSet_1__pO__xURL = 0
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            JavaHelpUtil__m_getHelpSet_1__pO = 0
+            JavaHelpUtil__m_getHelpSet_1__pO__xURL = 0
             EXIT FUNCTION
         END IF
-    JavaHelpUtil__m_getHelpSet_1__pO = 0
+    JavaHelpUtil__m_getHelpSet_1__pO__xURL = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION JavaHelpUtil__m_show_1__pO&& (this AS _INTEGER64, p_helpSet AS _INTEGER64)
+FUNCTION JavaHelpUtil__m_show_1__pO__xHelpSet&& (this AS _INTEGER64, p_helpSet AS _INTEGER64)
     DIM l_helpSet AS _INTEGER64
     DIM l_helpBroker AS _INTEGER64
     DIM l_e AS _INTEGER64
@@ -195,15 +195,15 @@ FUNCTION JavaHelpUtil__m_show_1__pO&& (this AS _INTEGER64, p_helpSet AS _INTEGER
             jexc = 0
             jdis = jm_put_4__hSOSU(JavaHelpUtil__uget_logUtil((this)), jgetf_EXCEPTION(JavaHelpUtil__uget_commonStrings((this))), JavaHelpUtil__s_getInstance_0, jr_str("show"), (l_e))
             IF (jexc <> 0) THEN
-                JavaHelpUtil__m_show_1__pO = 0
+                JavaHelpUtil__m_show_1__pO__xHelpSet = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            JavaHelpUtil__m_show_1__pO = 0
+            JavaHelpUtil__m_show_1__pO__xHelpSet = 0
             EXIT FUNCTION
         END IF
-    JavaHelpUtil__m_show_1__pO = 0
+    JavaHelpUtil__m_show_1__pO__xHelpSet = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION JavaHelpUtil__s_main_1__pA&& (p_args AS _INTEGER64)

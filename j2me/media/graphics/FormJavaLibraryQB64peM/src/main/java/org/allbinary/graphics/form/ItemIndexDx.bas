@@ -71,7 +71,7 @@ FUNCTION ItemIndexDx__s_getInstance_0&&
     ItemIndexDx__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ItemIndexDx__m_getDx_4__pIOII&& (this AS _INTEGER64, p_index AS _INTEGER64, p_item AS _INTEGER64, p_dx AS _INTEGER64, p_dy AS _INTEGER64)
+FUNCTION ItemIndexDx__m_getDx_4__pIOII__xint_ABCustomItem_int_int&& (this AS _INTEGER64, p_index AS _INTEGER64, p_item AS _INTEGER64, p_dx AS _INTEGER64, p_dy AS _INTEGER64)
     DIM l_index AS _INTEGER64
     DIM l_item AS _INTEGER64
     DIM l_dx AS _INTEGER64
@@ -80,9 +80,9 @@ FUNCTION ItemIndexDx__m_getDx_4__pIOII&& (this AS _INTEGER64, p_index AS _INTEGE
     l_item = p_item
     l_dx = p_dx
     l_dy = p_dy
-        ItemIndexDx__m_getDx_4__pIOII = 0
+        ItemIndexDx__m_getDx_4__pIOII__xint_ABCustomItem_int_int = 0
         EXIT FUNCTION
-    ItemIndexDx__m_getDx_4__pIOII = 0
+    ItemIndexDx__m_getDx_4__pIOII__xint_ABCustomItem_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 

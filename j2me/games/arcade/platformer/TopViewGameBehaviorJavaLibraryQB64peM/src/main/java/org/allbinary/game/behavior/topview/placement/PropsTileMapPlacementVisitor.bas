@@ -62,7 +62,7 @@ FUNCTION PropsTileMapPlacementVisitor__new_0&&
     PropsTileMapPlacementVisitor__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PropsTileMapPlacementVisitor__m_visit_2__pOA&& (this AS _INTEGER64, p_lastMap AS _INTEGER64, p_mapData AS _INTEGER64)
+FUNCTION PropsTileMapPlacementVisitor__m_visit_2__pOA__xTiledMap_intAA&& (this AS _INTEGER64, p_lastMap AS _INTEGER64, p_mapData AS _INTEGER64)
     DIM l_lastMap AS _INTEGER64
     DIM l_mapData AS _INTEGER64
     DIM l_layerIndex AS _INTEGER64
@@ -80,18 +80,18 @@ FUNCTION PropsTileMapPlacementVisitor__m_visit_2__pOA&& (this AS _INTEGER64, p_l
         l_layerIndex = 0
         l_tileLayer = (jm_getLayer_1__hI((l_lastMap), (l_layerIndex)))
         IF (jexc <> 0) THEN
-            PropsTileMapPlacementVisitor__m_visit_2__pOA = 0
+            PropsTileMapPlacementVisitor__m_visit_2__pOA__xTiledMap_intAA = 0
             EXIT FUNCTION
         END IF
         l_mapArray = jm_getMapArray_0((l_tileLayer))
         IF (jexc <> 0) THEN
-            PropsTileMapPlacementVisitor__m_visit_2__pOA = 0
+            PropsTileMapPlacementVisitor__m_visit_2__pOA__xTiledMap_intAA = 0
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_mapData))
         l_size2 = jr_alen(jr_aget((l_mapData), 0))
         IF (jexc <> 0) THEN
-            PropsTileMapPlacementVisitor__m_visit_2__pOA = 0
+            PropsTileMapPlacementVisitor__m_visit_2__pOA__xTiledMap_intAA = 0
             EXIT FUNCTION
         END IF
         
@@ -118,7 +118,7 @@ FUNCTION PropsTileMapPlacementVisitor__m_visit_2__pOA&& (this AS _INTEGER64, p_l
                     END IF
                 IF (jr_aget(jr_aget((l_mapArray), (l_index)), (l_index2)) = 14) THEN
                 ELSE
-                    jdis = jm_visit2_4__hAAII((this), (l_mapArray), (l_mapData), (l_index), (l_index2))
+                    jdis = jm_visit2_4__hAAII__xintAA_intAA_int_int((this), (l_mapArray), (l_mapData), (l_index), (l_index2))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -203,13 +203,13 @@ FUNCTION PropsTileMapPlacementVisitor__m_visit_2__pOA&& (this AS _INTEGER64, p_l
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            PropsTileMapPlacementVisitor__m_visit_2__pOA = 0
+            PropsTileMapPlacementVisitor__m_visit_2__pOA__xTiledMap_intAA = 0
             EXIT FUNCTION
         END IF
-    PropsTileMapPlacementVisitor__m_visit_2__pOA = 0
+    PropsTileMapPlacementVisitor__m_visit_2__pOA__xTiledMap_intAA = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PropsTileMapPlacementVisitor__m_visit2_4__pAAII&& (this AS _INTEGER64, p_mapArray AS _INTEGER64, p_mapData AS _INTEGER64, p_index AS _INTEGER64, p_index2 AS _INTEGER64)
+FUNCTION PropsTileMapPlacementVisitor__m_visit2_4__pAAII__xintAA_intAA_int_int&& (this AS _INTEGER64, p_mapArray AS _INTEGER64, p_mapData AS _INTEGER64, p_index AS _INTEGER64, p_index2 AS _INTEGER64)
     DIM l_mapArray AS _INTEGER64
     DIM l_mapData AS _INTEGER64
     DIM l_index AS _INTEGER64
@@ -232,7 +232,7 @@ FUNCTION PropsTileMapPlacementVisitor__m_visit2_4__pAAII&& (this AS _INTEGER64, 
     l_index2 = p_index2
         l_commonStrings = CommonStrings__s_getInstance_0
         IF (jexc <> 0) THEN
-            PropsTileMapPlacementVisitor__m_visit2_4__pAAII = 0
+            PropsTileMapPlacementVisitor__m_visit2_4__pAAII__xintAA_intAA_int_int = 0
             EXIT FUNCTION
         END IF
         l_countX = 0
@@ -251,7 +251,7 @@ FUNCTION PropsTileMapPlacementVisitor__m_visit2_4__pAAII&& (this AS _INTEGER64, 
                 END IF
             l_index3 = ji((l_index3 - 1))
             IF ((l_index3 < 0) _ORELSE (l_index4 < 0)) THEN
-                PropsTileMapPlacementVisitor__m_visit2_4__pAAII = 0
+                PropsTileMapPlacementVisitor__m_visit2_4__pAAII__xintAA_intAA_int_int = 0
                 EXIT FUNCTION
             END IF
             IF ((jr_aget(jr_aget((l_mapArray), (l_index3)), (l_index4)) <> 14) _ORELSE (jr_aget(jr_aget((l_mapData), (l_index3)), (l_index4)) <> 0)) THEN
@@ -279,7 +279,7 @@ FUNCTION PropsTileMapPlacementVisitor__m_visit2_4__pAAII&& (this AS _INTEGER64, 
                                     EXIT DO
                                 END IF
                             IF ((jr_aget(jr_aget((l_mapArray), (l_index5)), (l_index6)) <> 14) _ORELSE (jr_aget(jr_aget((l_mapData), (l_index5)), (l_index6)) <> 0)) THEN
-                                PropsTileMapPlacementVisitor__m_visit2_4__pAAII = 0
+                                PropsTileMapPlacementVisitor__m_visit2_4__pAAII__xintAA_intAA_int_int = 0
                                 EXIT FUNCTION
                             END IF
                             LOOP
@@ -295,17 +295,17 @@ FUNCTION PropsTileMapPlacementVisitor__m_visit2_4__pAAII&& (this AS _INTEGER64, 
                     IF ((((l_x >= 0) _ANDALSO (l_y >= 0)) _ANDALSO (l_x < jr_alen((l_mapData)))) _ANDALSO (l_y < jr_alen(jr_aget((l_mapData), 0)))) THEN
                     END IF
                 END IF
-                PropsTileMapPlacementVisitor__m_visit2_4__pAAII = 0
+                PropsTileMapPlacementVisitor__m_visit2_4__pAAII__xintAA_intAA_int_int = 0
                 EXIT FUNCTION
             END IF
             l_countY = ji((l_countY + 1))
             l_countX = ji((l_countX + 1))
             LOOP
         IF (jexc <> 0) THEN
-            PropsTileMapPlacementVisitor__m_visit2_4__pAAII = 0
+            PropsTileMapPlacementVisitor__m_visit2_4__pAAII__xintAA_intAA_int_int = 0
             EXIT FUNCTION
         END IF
-    PropsTileMapPlacementVisitor__m_visit2_4__pAAII = 0
+    PropsTileMapPlacementVisitor__m_visit2_4__pAAII__xintAA_intAA_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 

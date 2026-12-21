@@ -58,7 +58,7 @@ FUNCTION InputAutomationModuleConfigurations__init_2&& (this AS _INTEGER64, p_ab
         EXIT FUNCTION
     END IF
     jdis = InputAutomationModuleConfigurations__initFields((this))
-        jdis = jm_setHashMap_1__hO((this), HashMap__new_0)
+        jdis = jm_setHashMap_1__hO__xHashMap((this), HashMap__new_0)
         IF (jexc <> 0) THEN
             InputAutomationModuleConfigurations__init_2 = 0
             EXIT FUNCTION
@@ -73,7 +73,7 @@ FUNCTION InputAutomationModuleConfigurations__init_2&& (this AS _INTEGER64, p_ab
             InputAutomationModuleConfigurations__init_2 = 0
             EXIT FUNCTION
         END IF
-        l_length = jm_read_1__hA((l_idFile), (l_bytes))
+        l_length = jm_read_1__hA__xbyteA((l_idFile), (l_bytes))
         IF (jexc <> 0) THEN
             InputAutomationModuleConfigurations__init_2 = 0
             EXIT FUNCTION
@@ -124,7 +124,7 @@ FUNCTION InputAutomationModuleConfigurations__init_2&& (this AS _INTEGER64, p_ab
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_add_1__hO((this), InputAutomationModuleConfiguration__new_2((l_abeClientInformation), (l_node)))
+                jdis = jm_add_1__hO__xInputAutomationModuleConfiguration((this), InputAutomationModuleConfiguration__new_2((l_abeClientInformation), (l_node)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -164,7 +164,7 @@ FUNCTION InputAutomationModuleConfigurations__init_b_2&& (this AS _INTEGER64, p_
         EXIT FUNCTION
     END IF
     jdis = InputAutomationModuleConfigurations__initFields((this))
-        jdis = jm_setHashMap_1__hO((this), HashMap__new_0)
+        jdis = jm_setHashMap_1__hO__xHashMap((this), HashMap__new_0)
         IF (jexc <> 0) THEN
             InputAutomationModuleConfigurations__init_b_2 = 0
             EXIT FUNCTION
@@ -194,7 +194,7 @@ FUNCTION InputAutomationModuleConfigurations__init_b_2&& (this AS _INTEGER64, p_
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_add_1__hO((this), InputAutomationModuleConfiguration__new_2((l_abeClientInformation), (l_node)))
+            jdis = jm_add_1__hO__xInputAutomationModuleConfiguration((this), InputAutomationModuleConfiguration__new_2((l_abeClientInformation), (l_node)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -231,7 +231,7 @@ FUNCTION InputAutomationModuleConfigurations__init_1&& (this AS _INTEGER64, p_in
         EXIT FUNCTION
     END IF
     jdis = InputAutomationModuleConfigurations__initFields((this))
-        jdis = jm_setHashMap_1__hO((this), HashMap__new_0)
+        jdis = jm_setHashMap_1__hO__xHashMap((this), HashMap__new_0)
         IF (jexc <> 0) THEN
             InputAutomationModuleConfigurations__init_1 = 0
             EXIT FUNCTION
@@ -257,7 +257,7 @@ FUNCTION InputAutomationModuleConfigurations__init_1&& (this AS _INTEGER64, p_in
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_add_1__hO((this), (l_inputAutomationModuleConfiguration))
+            jdis = jm_add_1__hO__xInputAutomationModuleConfiguration((this), (l_inputAutomationModuleConfiguration))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -288,7 +288,7 @@ FUNCTION InputAutomationModuleConfigurations__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = InputAutomationModuleConfigurations__initFields((this))
-        jdis = jm_setHashMap_1__hO((this), HashMap__new_0)
+        jdis = jm_setHashMap_1__hO__xHashMap((this), HashMap__new_0)
         IF (jexc <> 0) THEN
             InputAutomationModuleConfigurations__init_0 = 0
             EXIT FUNCTION
@@ -308,26 +308,26 @@ FUNCTION InputAutomationModuleConfigurations__new_0&&
     InputAutomationModuleConfigurations__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationModuleConfigurations__m_add_1__pO&& (this AS _INTEGER64, p_inputAutomationModuleConfiguration AS _INTEGER64)
+FUNCTION InputAutomationModuleConfigurations__m_add_1__pO__xInputAutomationModuleConfiguration&& (this AS _INTEGER64, p_inputAutomationModuleConfiguration AS _INTEGER64)
     DIM l_inputAutomationModuleConfiguration AS _INTEGER64
     l_inputAutomationModuleConfiguration = p_inputAutomationModuleConfiguration
-        jdis = jm_put_2__hSO(jm_getHashMap_0((this)), jm_getClassName_0((l_inputAutomationModuleConfiguration)), (l_inputAutomationModuleConfiguration))
+        jdis = jm_put_2__hSO__xString_InputAutomationModuleConfiguration(jm_getHashMap_0((this)), jm_getClassName_0((l_inputAutomationModuleConfiguration)), (l_inputAutomationModuleConfiguration))
         IF (jexc <> 0) THEN
-            InputAutomationModuleConfigurations__m_add_1__pO = 0
+            InputAutomationModuleConfigurations__m_add_1__pO__xInputAutomationModuleConfiguration = 0
             EXIT FUNCTION
         END IF
-    InputAutomationModuleConfigurations__m_add_1__pO = 0
+    InputAutomationModuleConfigurations__m_add_1__pO__xInputAutomationModuleConfiguration = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationModuleConfigurations__m_remove_1__pO&& (this AS _INTEGER64, p_inputAutomationModuleConfiguration AS _INTEGER64)
+FUNCTION InputAutomationModuleConfigurations__m_remove_1__pO__xInputAutomationModuleConfiguration&& (this AS _INTEGER64, p_inputAutomationModuleConfiguration AS _INTEGER64)
     DIM l_inputAutomationModuleConfiguration AS _INTEGER64
     l_inputAutomationModuleConfiguration = p_inputAutomationModuleConfiguration
         jdis = jm_remove_1__hS(jm_getHashMap_0((this)), jm_getClassName_0((l_inputAutomationModuleConfiguration)))
         IF (jexc <> 0) THEN
-            InputAutomationModuleConfigurations__m_remove_1__pO = 0
+            InputAutomationModuleConfigurations__m_remove_1__pO__xInputAutomationModuleConfiguration = 0
             EXIT FUNCTION
         END IF
-    InputAutomationModuleConfigurations__m_remove_1__pO = 0
+    InputAutomationModuleConfigurations__m_remove_1__pO__xInputAutomationModuleConfiguration = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputAutomationModuleConfigurations__m_getHashMap_0&& (this AS _INTEGER64)
@@ -336,11 +336,11 @@ FUNCTION InputAutomationModuleConfigurations__m_getHashMap_0&& (this AS _INTEGER
     InputAutomationModuleConfigurations__m_getHashMap_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationModuleConfigurations__m_setHashMap_1__pO&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
+FUNCTION InputAutomationModuleConfigurations__m_setHashMap_1__pO__xHashMap&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
     DIM l_hashMap AS _INTEGER64
     l_hashMap = p_hashMap
         jdis = InputAutomationModuleConfigurations__uset_hashMap((this), (l_hashMap))
-    InputAutomationModuleConfigurations__m_setHashMap_1__pO = 0
+    InputAutomationModuleConfigurations__m_setHashMap_1__pO__xHashMap = 0
     EXIT FUNCTION
 END FUNCTION
 

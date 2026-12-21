@@ -47,42 +47,42 @@ FUNCTION ObjectPermutationVisitor__new_1&& (p_data AS _INTEGER64)
     ObjectPermutationVisitor__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ObjectPermutationVisitor__m_visit_1__pO&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
+FUNCTION ObjectPermutationVisitor__m_visit_1__pO__xAny&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     l_anyType = p_anyType
         jdis = jm_delete_2__hII(ObjectPermutationVisitor__uget_stringBuilder((this)), 0, jm_length_0(ObjectPermutationVisitor__uget_stringBuilder((this))))
         IF (jexc <> 0) THEN
-            ObjectPermutationVisitor__m_visit_1__pO = 0
+            ObjectPermutationVisitor__m_visit_1__pO__xAny = 0
             EXIT FUNCTION
         END IF
         jdis = jm_print_2__hAO((this), ObjectPermutationVisitor__uget_data((this)), ObjectPermutationVisitor__uget_stringBuilder((this)))
         IF (jexc <> 0) THEN
-            ObjectPermutationVisitor__m_visit_1__pO = 0
+            ObjectPermutationVisitor__m_visit_1__pO__xAny = 0
             EXIT FUNCTION
         END IF
-        ObjectPermutationVisitor__m_visit_1__pO = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)
+        ObjectPermutationVisitor__m_visit_1__pO__xAny = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)
         EXIT FUNCTION
-    ObjectPermutationVisitor__m_visit_1__pO = 0
+    ObjectPermutationVisitor__m_visit_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ObjectPermutationVisitor__m_print_1__pA&& (this AS _INTEGER64, p_data AS _INTEGER64)
+FUNCTION ObjectPermutationVisitor__m_print_1__pA__xAnyA&& (this AS _INTEGER64, p_data AS _INTEGER64)
     DIM l_data AS _INTEGER64
     DIM l_stringBuilder AS _INTEGER64
     l_data = p_data
         l_stringBuilder = StringMaker__new_0
         IF (jexc <> 0) THEN
-            ObjectPermutationVisitor__m_print_1__pA = 0
+            ObjectPermutationVisitor__m_print_1__pA__xAnyA = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_print_2__hAO((this), (l_data), (l_stringBuilder))
+        jdis = jm_print_2__hAO__xAnyA_StringMaker((this), (l_data), (l_stringBuilder))
         IF (jexc <> 0) THEN
-            ObjectPermutationVisitor__m_print_1__pA = 0
+            ObjectPermutationVisitor__m_print_1__pA__xAnyA = 0
             EXIT FUNCTION
         END IF
-    ObjectPermutationVisitor__m_print_1__pA = 0
+    ObjectPermutationVisitor__m_print_1__pA__xAnyA = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ObjectPermutationVisitor__m_print_2__pAO&& (this AS _INTEGER64, p_data AS _INTEGER64, p_stringBuilder AS _INTEGER64)
+FUNCTION ObjectPermutationVisitor__m_print_2__pAO__xAnyA_StringMaker&& (this AS _INTEGER64, p_data AS _INTEGER64, p_stringBuilder AS _INTEGER64)
     DIM l_data AS _INTEGER64
     DIM l_stringBuilder AS _INTEGER64
     DIM l_tsUtil AS _INTEGER64
@@ -93,7 +93,7 @@ FUNCTION ObjectPermutationVisitor__m_print_2__pAO&& (this AS _INTEGER64, p_data 
     l_stringBuilder = p_stringBuilder
         l_tsUtil = TsUtil__s_getInstance_0
         IF (jexc <> 0) THEN
-            ObjectPermutationVisitor__m_print_2__pAO = 0
+            ObjectPermutationVisitor__m_print_2__pAO__xAnyA_StringMaker = 0
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_data))
@@ -118,15 +118,15 @@ FUNCTION ObjectPermutationVisitor__m_print_2__pAO&& (this AS _INTEGER64, p_data 
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            ObjectPermutationVisitor__m_print_2__pAO = 0
+            ObjectPermutationVisitor__m_print_2__pAO__xAnyA_StringMaker = 0
             EXIT FUNCTION
         END IF
         jdis = jr_println(jm_toString_0((l_stringBuilder)))
         IF (jexc <> 0) THEN
-            ObjectPermutationVisitor__m_print_2__pAO = 0
+            ObjectPermutationVisitor__m_print_2__pAO__xAnyA_StringMaker = 0
             EXIT FUNCTION
         END IF
-    ObjectPermutationVisitor__m_print_2__pAO = 0
+    ObjectPermutationVisitor__m_print_2__pAO__xAnyA_StringMaker = 0
     EXIT FUNCTION
 END FUNCTION
 

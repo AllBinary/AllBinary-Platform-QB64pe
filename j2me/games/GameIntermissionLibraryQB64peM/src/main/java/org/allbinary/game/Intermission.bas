@@ -63,11 +63,11 @@ FUNCTION Intermission__new_0&&
     Intermission__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Intermission__m_setListener_1__pO&& (this AS _INTEGER64, p_enableListener AS _INTEGER64)
+FUNCTION Intermission__m_setListener_1__pO__xIntermissionEnableListenerInterface&& (this AS _INTEGER64, p_enableListener AS _INTEGER64)
     DIM l_enableListener AS _INTEGER64
     l_enableListener = p_enableListener
         jdis = Intermission__uset_intermissionEnableListener((this), (l_enableListener))
-    Intermission__m_setListener_1__pO = 0
+    Intermission__m_setListener_1__pO__xIntermissionEnableListenerInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Intermission__m_getTimeDelayHelper_0&& (this AS _INTEGER64)

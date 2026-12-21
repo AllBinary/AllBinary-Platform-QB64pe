@@ -150,45 +150,45 @@ FUNCTION ProgressCanvas__new_3&& (p_title AS _INTEGER64, p_backgroundBasicColor 
     ProgressCanvas__new_3 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ProgressCanvas__m_updateMeasurement_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION ProgressCanvas__m_updateMeasurement_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_font AS _INTEGER64
     l_graphics = p_graphics
         l_font = jm_getFont_0((l_graphics))
         IF (jexc <> 0) THEN
-            ProgressCanvas__m_updateMeasurement_1__pO = 0
+            ProgressCanvas__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setHeight_1__hI(ProgressCanvas__uget_gauge((this)), ji((jm_getHeight_0((l_font)) + 2)))
         IF (jexc <> 0) THEN
-            ProgressCanvas__m_updateMeasurement_1__pO = 0
+            ProgressCanvas__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = ProgressCanvas__uset_myFontProcessor((this), MyFontProcessor__s_getInstance_0)
         IF (jexc <> 0) THEN
-            ProgressCanvas__m_updateMeasurement_1__pO = 0
+            ProgressCanvas__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    ProgressCanvas__m_updateMeasurement_1__pO = 0
+    ProgressCanvas__m_updateMeasurement_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ProgressCanvas__m_init_1__pO&& (this AS _INTEGER64, p_gameMidlet AS _INTEGER64)
+FUNCTION ProgressCanvas__m_init_1__pO__xAllBinaryMidlet&& (this AS _INTEGER64, p_gameMidlet AS _INTEGER64)
     DIM l_gameMidlet AS _INTEGER64
     l_gameMidlet = p_gameMidlet
         jdis = ProgressCanvas__uset_allbinaryMidlet((this), (l_gameMidlet))
-    ProgressCanvas__m_init_1__pO = 0
+    ProgressCanvas__m_init_1__pO__xAllBinaryMidlet = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ProgressCanvas__m_update_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION ProgressCanvas__m_update_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    ProgressCanvas__m_update_1__pO = 0
+    ProgressCanvas__m_update_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ProgressCanvas__m_initCommands_1__pO&& (this AS _INTEGER64, p_cmdListener AS _INTEGER64)
+FUNCTION ProgressCanvas__m_initCommands_1__pO__xCommandListener&& (this AS _INTEGER64, p_cmdListener AS _INTEGER64)
     DIM l_cmdListener AS _INTEGER64
     l_cmdListener = p_cmdListener
-    ProgressCanvas__m_initCommands_1__pO = 0
+    ProgressCanvas__m_initCommands_1__pO__xCommandListener = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ProgressCanvas__m_getMaxValue_0&& (this AS _INTEGER64)
@@ -436,48 +436,48 @@ FUNCTION ProgressCanvas__m_setValue_1__pI&& (this AS _INTEGER64, p_value AS _INT
     ProgressCanvas__m_setValue_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ProgressCanvas__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION ProgressCanvas__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-        jdis = jm_paint_1__hO(ProgressCanvas__uget_paintable((this)), (l_graphics))
+        jdis = jm_paint_1__hO__xGraphics(ProgressCanvas__uget_paintable((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            ProgressCanvas__m_paint_1__pO = 0
+            ProgressCanvas__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    ProgressCanvas__m_paint_1__pO = 0
+    ProgressCanvas__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ProgressCanvas__m_paint2_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION ProgressCanvas__m_paint2_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-        jdis = jm_process_1__hO(ProgressCanvas__uget_myFontProcessor((this)), (l_graphics))
+        jdis = jm_process_1__hO__xGraphics(ProgressCanvas__uget_myFontProcessor((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            ProgressCanvas__m_paint2_1__pO = 0
+            ProgressCanvas__m_paint2_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setColor_1__hI((l_graphics), jm_intValue_0(ProgressCanvas__uget_backgroundBasicColor((this))))
         IF (jexc <> 0) THEN
-            ProgressCanvas__m_paint2_1__pO = 0
+            ProgressCanvas__m_paint2_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = jm_fillRect_4__hIIII((l_graphics), 0, 0, jm_getLastWidth_0(ProgressCanvas__uget_displayInfo((this))), jm_getLastHeight_0(ProgressCanvas__uget_displayInfo((this))))
         IF (jexc <> 0) THEN
-            ProgressCanvas__m_paint2_1__pO = 0
+            ProgressCanvas__m_paint2_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_paintXY_3__hOII(ProgressCanvas__uget_gauge((this)), (l_graphics), 0, 0)
+        jdis = jm_paintXY_3__hOII__xGraphics_int_int(ProgressCanvas__uget_gauge((this)), (l_graphics), 0, 0)
         IF (jexc <> 0) THEN
-            ProgressCanvas__m_paint2_1__pO = 0
+            ProgressCanvas__m_paint2_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = ProgressCanvas__uset_hasPainted((this), 1)
-    ProgressCanvas__m_paint2_1__pO = 0
+    ProgressCanvas__m_paint2_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ProgressCanvas__m_paintThreed_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION ProgressCanvas__m_paintThreed_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    ProgressCanvas__m_paintThreed_1__pO = 0
+    ProgressCanvas__m_paintThreed_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ProgressCanvas__m_getValue_0&& (this AS _INTEGER64)

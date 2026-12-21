@@ -81,7 +81,7 @@ FUNCTION EndLevelTouchButtonsBuilder__m_getList_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_addList_1__hO((this), (l_list))
+            jdis = jm_addList_1__hO__xBasicArrayList((this), (l_list))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

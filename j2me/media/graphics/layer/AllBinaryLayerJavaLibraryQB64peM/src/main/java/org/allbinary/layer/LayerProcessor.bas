@@ -61,7 +61,7 @@ FUNCTION LayerProcessor__new_1&& (p_layerManager AS _INTEGER64)
     LayerProcessor__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LayerProcessor__m_processAt_3__pOOI&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64, p_layerInterface AS _INTEGER64, p_index AS _INTEGER64)
+FUNCTION LayerProcessor__m_processAt_3__pOOI__xAllBinaryLayerManager_AllBinaryLayer_int&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64, p_layerInterface AS _INTEGER64, p_index AS _INTEGER64)
     DIM l_allBinaryLayerManager AS _INTEGER64
     DIM l_layerInterface AS _INTEGER64
     DIM l_index AS _INTEGER64
@@ -70,21 +70,21 @@ FUNCTION LayerProcessor__m_processAt_3__pOOI&& (this AS _INTEGER64, p_allBinaryL
     l_index = p_index
         jdis = jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(LayerProcessor__uget_commonStrings((this)))))
         IF (jexc <> 0) THEN
-            LayerProcessor__m_processAt_3__pOOI = 0
+            LayerProcessor__m_processAt_3__pOOI__xAllBinaryLayerManager_AllBinaryLayer_int = 0
             EXIT FUNCTION
         END IF
-    LayerProcessor__m_processAt_3__pOOI = 0
+    LayerProcessor__m_processAt_3__pOOI__xAllBinaryLayerManager_AllBinaryLayer_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LayerProcessor__m_isProcessorLayer_1__pO&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64)
+FUNCTION LayerProcessor__m_isProcessorLayer_1__pO__xAllBinaryLayer&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64)
     DIM l_layerInterface AS _INTEGER64
     l_layerInterface = p_layerInterface
         jdis = jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(LayerProcessor__uget_commonStrings((this)))))
         IF (jexc <> 0) THEN
-            LayerProcessor__m_isProcessorLayer_1__pO = 0
+            LayerProcessor__m_isProcessorLayer_1__pO__xAllBinaryLayer = 0
             EXIT FUNCTION
         END IF
-    LayerProcessor__m_isProcessorLayer_1__pO = 0
+    LayerProcessor__m_isProcessorLayer_1__pO__xAllBinaryLayer = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LayerProcessor__m_getLayerManager_0&& (this AS _INTEGER64)
@@ -93,7 +93,7 @@ FUNCTION LayerProcessor__m_getLayerManager_0&& (this AS _INTEGER64)
     LayerProcessor__m_getLayerManager_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LayerProcessor__m_process_1__pO&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
+FUNCTION LayerProcessor__m_process_1__pO__xAllBinaryLayerManager&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
     DIM l_allBinaryLayerManager AS _INTEGER64
     DIM l_layerManager AS _INTEGER64
     DIM l_size AS _INTEGER64
@@ -102,12 +102,12 @@ FUNCTION LayerProcessor__m_process_1__pO&& (this AS _INTEGER64, p_allBinaryLayer
     l_allBinaryLayerManager = p_allBinaryLayerManager
         l_layerManager = jm_getLayerManager_0((this))
         IF (jexc <> 0) THEN
-            LayerProcessor__m_process_1__pO = 0
+            LayerProcessor__m_process_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
         l_size = jm_getSize_0((l_layerManager))
         IF (jexc <> 0) THEN
-            LayerProcessor__m_process_1__pO = 0
+            LayerProcessor__m_process_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
         
@@ -121,16 +121,16 @@ FUNCTION LayerProcessor__m_process_1__pO&& (this AS _INTEGER64, p_allBinaryLayer
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
-            jdis = jm_processAt_3__hOOI((this), (l_allBinaryLayerManager), jm_getLayerAt_1__hI((l_layerManager), (l_index)), (l_index))
+            jdis = jm_processAt_3__hOOI__xAllBinaryLayerManager_AllBinaryLayer_int((this), (l_allBinaryLayerManager), jm_getLayerAt_1__hI((l_layerManager), (l_index)), (l_index))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            LayerProcessor__m_process_1__pO = 0
+            LayerProcessor__m_process_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
-    LayerProcessor__m_process_1__pO = 0
+    LayerProcessor__m_process_1__pO__xAllBinaryLayerManager = 0
     EXIT FUNCTION
 END FUNCTION
 

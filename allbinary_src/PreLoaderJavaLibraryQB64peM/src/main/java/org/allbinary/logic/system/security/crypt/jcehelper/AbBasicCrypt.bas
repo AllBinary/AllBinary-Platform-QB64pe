@@ -100,7 +100,7 @@ FUNCTION AbBasicCrypt__m_init_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = Security__s_addProvider_1__hO((l_sunJce))
+            jdis = Security__s_addProvider_1__hO__xProvider((l_sunJce))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -112,7 +112,7 @@ FUNCTION AbBasicCrypt__m_init_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = AbBasicCrypt__uset_secretKey((this), jm_generateSecret_1__hO((l_keyFactory), (l_keySpec)))
+            jdis = AbBasicCrypt__uset_secretKey((this), jm_generateSecret_1__hO__xKeySpec((l_keyFactory), (l_keySpec)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -143,7 +143,7 @@ FUNCTION AbBasicCrypt__m_init_0&& (this AS _INTEGER64)
     AbBasicCrypt__m_init_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AbBasicCrypt__m_encrypt_1__pA&& (this AS _INTEGER64, p_array AS _INTEGER64)
+FUNCTION AbBasicCrypt__m_encrypt_1__pA__xbyteA&& (this AS _INTEGER64, p_array AS _INTEGER64)
     DIM l_array AS _INTEGER64
     DIM l_ivArray AS _INTEGER64
     DIM l_encrypted AS _INTEGER64
@@ -162,7 +162,7 @@ FUNCTION AbBasicCrypt__m_encrypt_1__pA&& (this AS _INTEGER64, p_array AS _INTEGE
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_encrypted = jm_doFinal_1__hA(AbBasicCrypt__uget_cipher((this)), (l_array))
+            l_encrypted = jm_doFinal_1__hA__xbyteA(AbBasicCrypt__uget_cipher((this)), (l_array))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -212,7 +212,7 @@ FUNCTION AbBasicCrypt__m_encrypt_1__pA&& (this AS _INTEGER64, p_array AS _INTEGE
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            AbBasicCrypt__m_encrypt_1__pA = l_result
+            AbBasicCrypt__m_encrypt_1__pA__xbyteA = l_result
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -221,20 +221,20 @@ FUNCTION AbBasicCrypt__m_encrypt_1__pA&& (this AS _INTEGER64, p_array AS _INTEGE
             jexc = 0
             jdis = PreLogUtil__s_putOE_4__hSOSU(jr_str("Encrypt Failed"), (this), jr_str("encrypt"), (l_e))
             IF (jexc <> 0) THEN
-                AbBasicCrypt__m_encrypt_1__pA = 0
+                AbBasicCrypt__m_encrypt_1__pA__xbyteA = 0
                 EXIT FUNCTION
             END IF
-            AbBasicCrypt__m_encrypt_1__pA = 0
+            AbBasicCrypt__m_encrypt_1__pA__xbyteA = 0
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            AbBasicCrypt__m_encrypt_1__pA = 0
+            AbBasicCrypt__m_encrypt_1__pA__xbyteA = 0
             EXIT FUNCTION
         END IF
-    AbBasicCrypt__m_encrypt_1__pA = 0
+    AbBasicCrypt__m_encrypt_1__pA__xbyteA = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AbBasicCrypt__m_decrypt_1__pA&& (this AS _INTEGER64, p_array AS _INTEGER64)
+FUNCTION AbBasicCrypt__m_decrypt_1__pA__xbyteA&& (this AS _INTEGER64, p_array AS _INTEGER64)
     DIM l_array AS _INTEGER64
     DIM l_ivArray AS _INTEGER64
     DIM l_index AS _INTEGER64
@@ -299,11 +299,11 @@ FUNCTION AbBasicCrypt__m_decrypt_1__pA&& (this AS _INTEGER64, p_array AS _INTEGE
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_decrypted = jm_doFinal_1__hA(AbBasicCrypt__uget_cipher((this)), (l_result))
+            l_decrypted = jm_doFinal_1__hA__xbyteA(AbBasicCrypt__uget_cipher((this)), (l_result))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            AbBasicCrypt__m_decrypt_1__pA = l_result
+            AbBasicCrypt__m_decrypt_1__pA__xbyteA = l_result
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -312,17 +312,17 @@ FUNCTION AbBasicCrypt__m_decrypt_1__pA&& (this AS _INTEGER64, p_array AS _INTEGE
             jexc = 0
             jdis = PreLogUtil__s_putOE_4__hSOSU(jr_str("decrypt Failed"), (this), jr_str("decrypt"), (l_e))
             IF (jexc <> 0) THEN
-                AbBasicCrypt__m_decrypt_1__pA = 0
+                AbBasicCrypt__m_decrypt_1__pA__xbyteA = 0
                 EXIT FUNCTION
             END IF
-            AbBasicCrypt__m_decrypt_1__pA = 0
+            AbBasicCrypt__m_decrypt_1__pA__xbyteA = 0
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            AbBasicCrypt__m_decrypt_1__pA = 0
+            AbBasicCrypt__m_decrypt_1__pA__xbyteA = 0
             EXIT FUNCTION
         END IF
-    AbBasicCrypt__m_decrypt_1__pA = 0
+    AbBasicCrypt__m_decrypt_1__pA__xbyteA = 0
     EXIT FUNCTION
 END FUNCTION
 

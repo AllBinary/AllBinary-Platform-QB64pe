@@ -259,12 +259,12 @@ FUNCTION AbFile__m_list_0&& (this AS _INTEGER64)
     AbFile__m_list_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AbFile__m_listWithFilter_1__pO&& (this AS _INTEGER64, p_filter AS _INTEGER64)
+FUNCTION AbFile__m_listWithFilter_1__pO__xFilenameFilter&& (this AS _INTEGER64, p_filter AS _INTEGER64)
     DIM l_filter AS _INTEGER64
     l_filter = p_filter
-        AbFile__m_listWithFilter_1__pO = jm_list_1__hO(AbFile__uget_file((this)), (l_filter))
+        AbFile__m_listWithFilter_1__pO__xFilenameFilter = jm_list_1__hO__xFilenameFilter(AbFile__uget_file((this)), (l_filter))
         EXIT FUNCTION
-    AbFile__m_listWithFilter_1__pO = 0
+    AbFile__m_listWithFilter_1__pO__xFilenameFilter = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbFile__m_listFiles_0&& (this AS _INTEGER64)
@@ -273,20 +273,20 @@ FUNCTION AbFile__m_listFiles_0&& (this AS _INTEGER64)
     AbFile__m_listFiles_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AbFile__m_listFilesFileNameFilter_1__pO&& (this AS _INTEGER64, p_filter AS _INTEGER64)
+FUNCTION AbFile__m_listFilesFileNameFilter_1__pO__xFilenameFilter&& (this AS _INTEGER64, p_filter AS _INTEGER64)
     DIM l_filter AS _INTEGER64
     l_filter = p_filter
-        AbFile__m_listFilesFileNameFilter_1__pO = jm_listFiles_1__hO(AbFile__uget_file((this)), (l_filter))
+        AbFile__m_listFilesFileNameFilter_1__pO__xFilenameFilter = jm_listFiles_1__hO__xFilenameFilter(AbFile__uget_file((this)), (l_filter))
         EXIT FUNCTION
-    AbFile__m_listFilesFileNameFilter_1__pO = 0
+    AbFile__m_listFilesFileNameFilter_1__pO__xFilenameFilter = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AbFile__m_listFilesFileFilter_1__pO&& (this AS _INTEGER64, p_filter AS _INTEGER64)
+FUNCTION AbFile__m_listFilesFileFilter_1__pO__xFileFilter&& (this AS _INTEGER64, p_filter AS _INTEGER64)
     DIM l_filter AS _INTEGER64
     l_filter = p_filter
-        AbFile__m_listFilesFileFilter_1__pO = jm_listFiles_1__hO(AbFile__uget_file((this)), (l_filter))
+        AbFile__m_listFilesFileFilter_1__pO__xFileFilter = jm_listFiles_1__hO__xFileFilter(AbFile__uget_file((this)), (l_filter))
         EXIT FUNCTION
-    AbFile__m_listFilesFileFilter_1__pO = 0
+    AbFile__m_listFilesFileFilter_1__pO__xFileFilter = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbFile__m_mkdir_0&& (this AS _INTEGER64)
@@ -301,12 +301,12 @@ FUNCTION AbFile__m_mkdirs_0&& (this AS _INTEGER64)
     AbFile__m_mkdirs_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AbFile__m_renameTo_1__pO&& (this AS _INTEGER64, p_dest AS _INTEGER64)
+FUNCTION AbFile__m_renameTo_1__pO__xAbFile&& (this AS _INTEGER64, p_dest AS _INTEGER64)
     DIM l_dest AS _INTEGER64
     l_dest = p_dest
-        AbFile__m_renameTo_1__pO = jm_renameTo_1__hO(AbFile__uget_file((this)), jm_getFile_0((l_dest)))
+        AbFile__m_renameTo_1__pO__xAbFile = jm_renameTo_1__hO(AbFile__uget_file((this)), jm_getFile_0((l_dest)))
         EXIT FUNCTION
-    AbFile__m_renameTo_1__pO = 0
+    AbFile__m_renameTo_1__pO__xAbFile = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbFile__m_setLastModified_1__pL&& (this AS _INTEGER64, p_time AS _INTEGER64)
@@ -401,20 +401,20 @@ FUNCTION AbFile__m_getUsableSpace_0&& (this AS _INTEGER64)
     AbFile__m_getUsableSpace_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AbFile__m_compareTo_1__pO&& (this AS _INTEGER64, p_pathname AS _INTEGER64)
+FUNCTION AbFile__m_compareTo_1__pO__xFile&& (this AS _INTEGER64, p_pathname AS _INTEGER64)
     DIM l_pathname AS _INTEGER64
     l_pathname = p_pathname
-        AbFile__m_compareTo_1__pO = jm_compareTo_1__hO(AbFile__uget_file((this)), (l_pathname))
+        AbFile__m_compareTo_1__pO__xFile = jm_compareTo_1__hO__xFile(AbFile__uget_file((this)), (l_pathname))
         EXIT FUNCTION
-    AbFile__m_compareTo_1__pO = 0
+    AbFile__m_compareTo_1__pO__xFile = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AbFile__m_equals_1__pO&& (this AS _INTEGER64, p_obj AS _INTEGER64)
+FUNCTION AbFile__m_equals_1__pO__xAny&& (this AS _INTEGER64, p_obj AS _INTEGER64)
     DIM l_obj AS _INTEGER64
     l_obj = p_obj
-        AbFile__m_equals_1__pO = jm_equalsNotstring_2__hOO(TsUtil__s_getInstance_0, AbFile__uget_file((this)), (l_obj))
+        AbFile__m_equals_1__pO__xAny = jm_equalsNotstring_2__hOO(TsUtil__s_getInstance_0, AbFile__uget_file((this)), (l_obj))
         EXIT FUNCTION
-    AbFile__m_equals_1__pO = 0
+    AbFile__m_equals_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbFile__m_hashCode_0&& (this AS _INTEGER64)

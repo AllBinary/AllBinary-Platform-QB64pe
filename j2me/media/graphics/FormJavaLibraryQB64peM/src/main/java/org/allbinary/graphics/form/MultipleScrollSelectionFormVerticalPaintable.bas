@@ -56,7 +56,7 @@ FUNCTION MultipleScrollSelectionFormVerticalPaintable__new_1&& (p_multipleScroll
     MultipleScrollSelectionFormVerticalPaintable__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MultipleScrollSelectionFormVerticalPaintable__m_paint_5__pOIOII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_index AS _INTEGER64, p_item AS _INTEGER64, p_dx AS _INTEGER64, p_dy AS _INTEGER64)
+FUNCTION MultipleScrollSelectionFormVerticalPaintable__m_paint_5__pOIOII__xGraphics_int_ABCustomItem_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_index AS _INTEGER64, p_item AS _INTEGER64, p_dx AS _INTEGER64, p_dy AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_index AS _INTEGER64
     DIM l_item AS _INTEGER64
@@ -67,9 +67,9 @@ FUNCTION MultipleScrollSelectionFormVerticalPaintable__m_paint_5__pOIOII&& (this
     l_item = p_item
     l_dx = p_dx
     l_dy = p_dy
-        MultipleScrollSelectionFormVerticalPaintable__m_paint_5__pOIOII = jm_paintVertical_5__hOIOII(MultipleScrollSelectionFormVerticalPaintable__uget_multipleScrollSelectionForm((this)), (l_graphics), (l_index), (l_item), (l_dx), (l_dy))
+        MultipleScrollSelectionFormVerticalPaintable__m_paint_5__pOIOII__xGraphics_int_ABCustomItem_int_int = jm_paintVertical_5__hOIOII__xGraphics_int_ABCustomItem_int_int(MultipleScrollSelectionFormVerticalPaintable__uget_multipleScrollSelectionForm((this)), (l_graphics), (l_index), (l_item), (l_dx), (l_dy))
         EXIT FUNCTION
-    MultipleScrollSelectionFormVerticalPaintable__m_paint_5__pOIOII = 0
+    MultipleScrollSelectionFormVerticalPaintable__m_paint_5__pOIOII__xGraphics_int_ABCustomItem_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 

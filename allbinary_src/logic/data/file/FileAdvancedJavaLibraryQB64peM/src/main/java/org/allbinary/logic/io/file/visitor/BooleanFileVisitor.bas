@@ -45,7 +45,7 @@ FUNCTION BooleanFileVisitor__init_1&& (this AS _INTEGER64, p_filterStringBasicAr
         EXIT FUNCTION
     END IF
     jdis = BooleanFileVisitor__initFields((this))
-        jdis = jm_setFilterStringBasicArrayList_1__hO((this), (l_filterStringBasicArrayList))
+        jdis = jm_setFilterStringBasicArrayList_1__hO__xBasicArrayList((this), (l_filterStringBasicArrayList))
         IF (jexc <> 0) THEN
             BooleanFileVisitor__init_1 = 0
             EXIT FUNCTION
@@ -70,15 +70,15 @@ FUNCTION BooleanFileVisitor__new_1&& (p_filterStringBasicArrayList AS _INTEGER64
     BooleanFileVisitor__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BooleanFileVisitor__m_visit_1__pO&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
+FUNCTION BooleanFileVisitor__m_visit_1__pO__xAny&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     l_anyType = p_anyType
-        BooleanFileVisitor__m_visit_1__pO = jm_visit_1__hO((this), (l_anyType))
+        BooleanFileVisitor__m_visit_1__pO__xAny = jm_visit_1__hO__xAbFile((this), (l_anyType))
         EXIT FUNCTION
-    BooleanFileVisitor__m_visit_1__pO = 0
+    BooleanFileVisitor__m_visit_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BooleanFileVisitor__m_visit_1__pO&& (this AS _INTEGER64, p_file AS _INTEGER64)
+FUNCTION BooleanFileVisitor__m_visit_1__pO__xAbFile&& (this AS _INTEGER64, p_file AS _INTEGER64)
     DIM l_file AS _INTEGER64
     DIM l_list AS _INTEGER64
     DIM l_size AS _INTEGER64
@@ -88,12 +88,12 @@ FUNCTION BooleanFileVisitor__m_visit_1__pO&& (this AS _INTEGER64, p_file AS _INT
     l_file = p_file
         l_list = jm_getFilterStringBasicArrayList_0((this))
         IF (jexc <> 0) THEN
-            BooleanFileVisitor__m_visit_1__pO = 0
+            BooleanFileVisitor__m_visit_1__pO__xAbFile = 0
             EXIT FUNCTION
         END IF
         l_size = jm_size_0((l_list))
         IF (jexc <> 0) THEN
-            BooleanFileVisitor__m_visit_1__pO = 0
+            BooleanFileVisitor__m_visit_1__pO__xAbFile = 0
             EXIT FUNCTION
         END IF
         l_nextFileFilterString = 0
@@ -112,18 +112,18 @@ FUNCTION BooleanFileVisitor__m_visit_1__pO&& (this AS _INTEGER64, p_file AS _INT
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_booleanValue_0(jm_visit_2__hOS((this), (l_file), (l_nextFileFilterString))) <> 0) THEN
-                BooleanFileVisitor__m_visit_1__pO = 1
+            IF (jm_booleanValue_0(jm_visit_2__hOS__xAbFile_String((this), (l_file), (l_nextFileFilterString))) <> 0) THEN
+                BooleanFileVisitor__m_visit_1__pO__xAbFile = 1
                 EXIT FUNCTION
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            BooleanFileVisitor__m_visit_1__pO = 0
+            BooleanFileVisitor__m_visit_1__pO__xAbFile = 0
             EXIT FUNCTION
         END IF
-        BooleanFileVisitor__m_visit_1__pO = 0
+        BooleanFileVisitor__m_visit_1__pO__xAbFile = 0
         EXIT FUNCTION
-    BooleanFileVisitor__m_visit_1__pO = 0
+    BooleanFileVisitor__m_visit_1__pO__xAbFile = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BooleanFileVisitor__m_getFilterStringBasicArrayList_0&& (this AS _INTEGER64)
@@ -132,21 +132,21 @@ FUNCTION BooleanFileVisitor__m_getFilterStringBasicArrayList_0&& (this AS _INTEG
     BooleanFileVisitor__m_getFilterStringBasicArrayList_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BooleanFileVisitor__m_setFilterStringBasicArrayList_1__pO&& (this AS _INTEGER64, p_filterStringBasicArrayList AS _INTEGER64)
+FUNCTION BooleanFileVisitor__m_setFilterStringBasicArrayList_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_filterStringBasicArrayList AS _INTEGER64)
     DIM l_filterStringBasicArrayList AS _INTEGER64
     l_filterStringBasicArrayList = p_filterStringBasicArrayList
         jdis = BooleanFileVisitor__uset_filterStringBasicArrayList((this), (l_filterStringBasicArrayList))
-    BooleanFileVisitor__m_setFilterStringBasicArrayList_1__pO = 0
+    BooleanFileVisitor__m_setFilterStringBasicArrayList_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BooleanFileVisitor__m_visit_2__pOS&& (this AS _INTEGER64, p_file AS _INTEGER64, p_fileNameString AS _INTEGER64)
+FUNCTION BooleanFileVisitor__m_visit_2__pOS__xAbFile_String&& (this AS _INTEGER64, p_file AS _INTEGER64, p_fileNameString AS _INTEGER64)
     DIM l_file AS _INTEGER64
     DIM l_fileNameString AS _INTEGER64
     l_file = p_file
     l_fileNameString = p_fileNameString
-        BooleanFileVisitor__m_visit_2__pOS = 0
+        BooleanFileVisitor__m_visit_2__pOS__xAbFile_String = 0
         EXIT FUNCTION
-    BooleanFileVisitor__m_visit_2__pOS = 0
+    BooleanFileVisitor__m_visit_2__pOS__xAbFile_String = 0
     EXIT FUNCTION
 END FUNCTION
 

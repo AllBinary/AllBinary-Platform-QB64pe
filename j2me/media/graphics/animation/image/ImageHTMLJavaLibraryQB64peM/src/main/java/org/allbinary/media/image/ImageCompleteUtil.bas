@@ -82,25 +82,25 @@ FUNCTION ImageCompleteUtil__s_getInstance_0&&
     ImageCompleteUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageCompleteUtil__m_waitForImage_2__pOS&& (this AS _INTEGER64, p_image AS _INTEGER64, p_name AS _INTEGER64)
+FUNCTION ImageCompleteUtil__m_waitForImage_2__pOS__xImage_String&& (this AS _INTEGER64, p_image AS _INTEGER64, p_name AS _INTEGER64)
     DIM l_image AS _INTEGER64
     DIM l_name AS _INTEGER64
     l_image = p_image
     l_name = p_name
         jdis = jm_setStartTime_0(ImageCompleteUtil__uget_timeDelayHelper((this)))
         IF (jexc <> 0) THEN
-            ImageCompleteUtil__m_waitForImage_2__pOS = 0
+            ImageCompleteUtil__m_waitForImage_2__pOS__xImage_String = 0
             EXIT FUNCTION
         END IF
         jdis = jm_waitForATime_3__hOSO((this), (l_image), (l_name), ImageCompleteUtil__uget_timeDelayHelper((this)))
         IF (jexc <> 0) THEN
-            ImageCompleteUtil__m_waitForImage_2__pOS = 0
+            ImageCompleteUtil__m_waitForImage_2__pOS__xImage_String = 0
             EXIT FUNCTION
         END IF
-    ImageCompleteUtil__m_waitForImage_2__pOS = 0
+    ImageCompleteUtil__m_waitForImage_2__pOS__xImage_String = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageCompleteUtil__m_isReady_3__pOSO&& (this AS _INTEGER64, p_image AS _INTEGER64, p_name AS _INTEGER64, p_timeDelayHelper AS _INTEGER64)
+FUNCTION ImageCompleteUtil__m_isReady_3__pOSO__xImage_String_TimeDelayHelper&& (this AS _INTEGER64, p_image AS _INTEGER64, p_name AS _INTEGER64, p_timeDelayHelper AS _INTEGER64)
     DIM l_image AS _INTEGER64
     DIM l_name AS _INTEGER64
     DIM l_timeDelayHelper AS _INTEGER64
@@ -113,19 +113,19 @@ FUNCTION ImageCompleteUtil__m_isReady_3__pOSO&& (this AS _INTEGER64, p_image AS 
             IF (jm_isTime_0((l_timeDelayHelper)) <> 0) THEN
                 jdis = jthrow(Exception__new_1(jr_concat(jr_str("isReady: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: "), (l_name))))
                 IF (jexc <> 0) THEN
-                    ImageCompleteUtil__m_isReady_3__pOSO = 0
+                    ImageCompleteUtil__m_isReady_3__pOSO__xImage_String_TimeDelayHelper = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            ImageCompleteUtil__m_isReady_3__pOSO = 0
+            ImageCompleteUtil__m_isReady_3__pOSO__xImage_String_TimeDelayHelper = 0
             EXIT FUNCTION
         END IF
-        ImageCompleteUtil__m_isReady_3__pOSO = 1
+        ImageCompleteUtil__m_isReady_3__pOSO__xImage_String_TimeDelayHelper = 1
         EXIT FUNCTION
-    ImageCompleteUtil__m_isReady_3__pOSO = 0
+    ImageCompleteUtil__m_isReady_3__pOSO__xImage_String_TimeDelayHelper = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageCompleteUtil__m_waitForATime_3__pOSO&& (this AS _INTEGER64, p_image AS _INTEGER64, p_name AS _INTEGER64, p_timeDelayHelper AS _INTEGER64)
+FUNCTION ImageCompleteUtil__m_waitForATime_3__pOSO__xImage_String_TimeDelayHelper&& (this AS _INTEGER64, p_image AS _INTEGER64, p_name AS _INTEGER64, p_timeDelayHelper AS _INTEGER64)
     DIM l_image AS _INTEGER64
     DIM l_name AS _INTEGER64
     DIM l_timeDelayHelper AS _INTEGER64
@@ -143,10 +143,10 @@ FUNCTION ImageCompleteUtil__m_waitForATime_3__pOSO&& (this AS _INTEGER64, p_imag
             END IF
         LOOP
         IF (jexc <> 0) THEN
-            ImageCompleteUtil__m_waitForATime_3__pOSO = 0
+            ImageCompleteUtil__m_waitForATime_3__pOSO__xImage_String_TimeDelayHelper = 0
             EXIT FUNCTION
         END IF
-    ImageCompleteUtil__m_waitForATime_3__pOSO = 0
+    ImageCompleteUtil__m_waitForATime_3__pOSO__xImage_String_TimeDelayHelper = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageCompleteUtil__m_waitForAll_0&& (this AS _INTEGER64)
@@ -154,7 +154,7 @@ FUNCTION ImageCompleteUtil__m_waitForAll_0&& (this AS _INTEGER64)
     DIM l_objectArray AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N72967 AS _INTEGER64
+    DIM jfirst_N73002 AS _INTEGER64
         jdis = jm_setStartTime_0(ImageCompleteUtil__uget_allTimeDelayHelper((this)))
         IF (jexc <> 0) THEN
             ImageCompleteUtil__m_waitForAll_0 = 0
@@ -165,7 +165,7 @@ FUNCTION ImageCompleteUtil__m_waitForAll_0&& (this AS _INTEGER64)
             ImageCompleteUtil__m_waitForAll_0 = 0
             EXIT FUNCTION
         END IF
-        l_objectArray = jm_getKeysAsArray_1__hO(HashtableUtil__s_getInstance_0, (l_hashtable))
+        l_objectArray = jm_getKeysAsArray_1__hO__xHashtable(HashtableUtil__s_getInstance_0, (l_hashtable))
         IF (jexc <> 0) THEN
             ImageCompleteUtil__m_waitForAll_0 = 0
             EXIT FUNCTION
@@ -178,12 +178,12 @@ FUNCTION ImageCompleteUtil__m_waitForAll_0&& (this AS _INTEGER64)
         END IF
         
             l_index = 0
-            jfirst_N72967 = -1
+            jfirst_N73002 = -1
             DO
-                IF (NOT jfirst_N72967) THEN
+                IF (NOT jfirst_N73002) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N72967 = 0
+                jfirst_N73002 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF

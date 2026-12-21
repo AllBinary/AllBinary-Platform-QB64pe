@@ -111,26 +111,26 @@ FUNCTION HtmlForm__m_setGet_0&& (this AS _INTEGER64)
     HtmlForm__m_setGet_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HtmlForm__m_addInput_1__pO&& (this AS _INTEGER64, p_htmlInput AS _INTEGER64)
+FUNCTION HtmlForm__m_addInput_1__pO__xHtmlInput&& (this AS _INTEGER64, p_htmlInput AS _INTEGER64)
     DIM l_htmlInput AS _INTEGER64
     l_htmlInput = p_htmlInput
-        jdis = jm_add_1__hO(HtmlForm__uget_inputs((this)), (l_htmlInput))
+        jdis = jm_add_1__hO__xHtmlInput(HtmlForm__uget_inputs((this)), (l_htmlInput))
         IF (jexc <> 0) THEN
-            HtmlForm__m_addInput_1__pO = 0
+            HtmlForm__m_addInput_1__pO__xHtmlInput = 0
             EXIT FUNCTION
         END IF
-    HtmlForm__m_addInput_1__pO = 0
+    HtmlForm__m_addInput_1__pO__xHtmlInput = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HtmlForm__m_addTable_1__pO&& (this AS _INTEGER64, p_htmlTable AS _INTEGER64)
+FUNCTION HtmlForm__m_addTable_1__pO__xHtmlTable&& (this AS _INTEGER64, p_htmlTable AS _INTEGER64)
     DIM l_htmlTable AS _INTEGER64
     l_htmlTable = p_htmlTable
-        jdis = jm_add_1__hO(HtmlForm__uget_inputs((this)), (l_htmlTable))
+        jdis = jm_add_1__hO__xHtmlTable(HtmlForm__uget_inputs((this)), (l_htmlTable))
         IF (jexc <> 0) THEN
-            HtmlForm__m_addTable_1__pO = 0
+            HtmlForm__m_addTable_1__pO__xHtmlTable = 0
             EXIT FUNCTION
         END IF
-    HtmlForm__m_addTable_1__pO = 0
+    HtmlForm__m_addTable_1__pO__xHtmlTable = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HtmlForm__m_toString_0&& (this AS _INTEGER64)

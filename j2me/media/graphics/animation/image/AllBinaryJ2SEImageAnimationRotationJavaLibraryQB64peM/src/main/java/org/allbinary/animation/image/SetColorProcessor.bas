@@ -71,7 +71,7 @@ FUNCTION SetColorProcessor__s_getInstance_0&&
     SetColorProcessor__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SetColorProcessor__m_updateColor_5__pOOOIO&& (this AS _INTEGER64, p_imageModifierUtil AS _INTEGER64, p_originalImage AS _INTEGER64, p_imageToShow AS _INTEGER64, p_index AS _INTEGER64, p_basicColor AS _INTEGER64)
+FUNCTION SetColorProcessor__m_updateColor_5__pOOOIO__xImageModifierUtil_Image_Image_int_BasicColor&& (this AS _INTEGER64, p_imageModifierUtil AS _INTEGER64, p_originalImage AS _INTEGER64, p_imageToShow AS _INTEGER64, p_index AS _INTEGER64, p_basicColor AS _INTEGER64)
     DIM l_imageModifierUtil AS _INTEGER64
     DIM l_originalImage AS _INTEGER64
     DIM l_imageToShow AS _INTEGER64
@@ -82,12 +82,12 @@ FUNCTION SetColorProcessor__m_updateColor_5__pOOOIO&& (this AS _INTEGER64, p_ima
     l_imageToShow = p_imageToShow
     l_index = p_index
     l_basicColor = p_basicColor
-        jdis = jm_setColor_4__hOOIO((l_imageModifierUtil), (l_originalImage), (l_imageToShow), (l_index), (l_basicColor))
+        jdis = jm_setColor_4__hOOIO__xImage_Image_int_BasicColor((l_imageModifierUtil), (l_originalImage), (l_imageToShow), (l_index), (l_basicColor))
         IF (jexc <> 0) THEN
-            SetColorProcessor__m_updateColor_5__pOOOIO = 0
+            SetColorProcessor__m_updateColor_5__pOOOIO__xImageModifierUtil_Image_Image_int_BasicColor = 0
             EXIT FUNCTION
         END IF
-    SetColorProcessor__m_updateColor_5__pOOOIO = 0
+    SetColorProcessor__m_updateColor_5__pOOOIO__xImageModifierUtil_Image_Image_int_BasicColor = 0
     EXIT FUNCTION
 END FUNCTION
 

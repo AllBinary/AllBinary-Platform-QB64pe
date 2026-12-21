@@ -80,28 +80,28 @@ FUNCTION ABVector__m_isEmpty_0&& (this AS _INTEGER64)
     ABVector__m_isEmpty_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ABVector__m_contains_1__pO&& (this AS _INTEGER64, p_obj AS _INTEGER64)
+FUNCTION ABVector__m_contains_1__pO__xAny&& (this AS _INTEGER64, p_obj AS _INTEGER64)
     DIM l_obj AS _INTEGER64
     l_obj = p_obj
-        ABVector__m_contains_1__pO = Vector__m_contains_1__hO((this), (l_obj))
+        ABVector__m_contains_1__pO__xAny = Vector__m_contains_1__hO__xAny((this), (l_obj))
         EXIT FUNCTION
-    ABVector__m_contains_1__pO = 0
+    ABVector__m_contains_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ABVector__m_indexOf_1__pO&& (this AS _INTEGER64, p_obj AS _INTEGER64)
+FUNCTION ABVector__m_indexOf_1__pO__xAny&& (this AS _INTEGER64, p_obj AS _INTEGER64)
     DIM l_obj AS _INTEGER64
     l_obj = p_obj
-        ABVector__m_indexOf_1__pO = Vector__m_indexOf_1__hO((this), (l_obj))
+        ABVector__m_indexOf_1__pO__xAny = Vector__m_indexOf_1__hO__xAny((this), (l_obj))
         EXIT FUNCTION
-    ABVector__m_indexOf_1__pO = 0
+    ABVector__m_indexOf_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ABVector__m_lastIndexOf_1__pO&& (this AS _INTEGER64, p_obj AS _INTEGER64)
+FUNCTION ABVector__m_lastIndexOf_1__pO__xAny&& (this AS _INTEGER64, p_obj AS _INTEGER64)
     DIM l_obj AS _INTEGER64
     l_obj = p_obj
-        ABVector__m_lastIndexOf_1__pO = Vector__m_lastIndexOf_1__hO((this), (l_obj))
+        ABVector__m_lastIndexOf_1__pO__xAny = Vector__m_lastIndexOf_1__hO__xAny((this), (l_obj))
         EXIT FUNCTION
-    ABVector__m_lastIndexOf_1__pO = 0
+    ABVector__m_lastIndexOf_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ABVector__m_elementAt_1__pI&& (this AS _INTEGER64, p_index AS _INTEGER64)
@@ -124,17 +124,17 @@ FUNCTION ABVector__m_lastElement_0&& (this AS _INTEGER64)
     ABVector__m_lastElement_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ABVector__m_setElementAt_2__pOI&& (this AS _INTEGER64, p_obj AS _INTEGER64, p_index AS _INTEGER64)
+FUNCTION ABVector__m_setElementAt_2__pOI__xE_int&& (this AS _INTEGER64, p_obj AS _INTEGER64, p_index AS _INTEGER64)
     DIM l_obj AS _INTEGER64
     DIM l_index AS _INTEGER64
     l_obj = p_obj
     l_index = p_index
-        jdis = Vector__m_setElementAt_2__hOI((this), (l_obj), (l_index))
+        jdis = Vector__m_setElementAt_2__hOI__xE_int((this), (l_obj), (l_index))
         IF (jexc <> 0) THEN
-            ABVector__m_setElementAt_2__pOI = 0
+            ABVector__m_setElementAt_2__pOI__xE_int = 0
             EXIT FUNCTION
         END IF
-    ABVector__m_setElementAt_2__pOI = 0
+    ABVector__m_setElementAt_2__pOI__xE_int = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ABVector__m_removeElementAt_1__pI&& (this AS _INTEGER64, p_index AS _INTEGER64)
@@ -148,36 +148,36 @@ FUNCTION ABVector__m_removeElementAt_1__pI&& (this AS _INTEGER64, p_index AS _IN
     ABVector__m_removeElementAt_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ABVector__m_addElement_1__pO&& (this AS _INTEGER64, p_obj AS _INTEGER64)
+FUNCTION ABVector__m_addElement_1__pO__xE&& (this AS _INTEGER64, p_obj AS _INTEGER64)
     DIM l_obj AS _INTEGER64
     l_obj = p_obj
-        jdis = Vector__m_addElement_1__hO((this), (l_obj))
+        jdis = Vector__m_addElement_1__hO__xE((this), (l_obj))
         IF (jexc <> 0) THEN
-            ABVector__m_addElement_1__pO = 0
+            ABVector__m_addElement_1__pO__xE = 0
             EXIT FUNCTION
         END IF
-    ABVector__m_addElement_1__pO = 0
+    ABVector__m_addElement_1__pO__xE = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ABVector__m_insertElementAt_2__pOI&& (this AS _INTEGER64, p_obj AS _INTEGER64, p_index AS _INTEGER64)
+FUNCTION ABVector__m_insertElementAt_2__pOI__xE_int&& (this AS _INTEGER64, p_obj AS _INTEGER64, p_index AS _INTEGER64)
     DIM l_obj AS _INTEGER64
     DIM l_index AS _INTEGER64
     l_obj = p_obj
     l_index = p_index
-        jdis = Vector__m_insertElementAt_2__hOI((this), (l_obj), (l_index))
+        jdis = Vector__m_insertElementAt_2__hOI__xE_int((this), (l_obj), (l_index))
         IF (jexc <> 0) THEN
-            ABVector__m_insertElementAt_2__pOI = 0
+            ABVector__m_insertElementAt_2__pOI__xE_int = 0
             EXIT FUNCTION
         END IF
-    ABVector__m_insertElementAt_2__pOI = 0
+    ABVector__m_insertElementAt_2__pOI__xE_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ABVector__m_removeElement_1__pO&& (this AS _INTEGER64, p_obj AS _INTEGER64)
+FUNCTION ABVector__m_removeElement_1__pO__xAny&& (this AS _INTEGER64, p_obj AS _INTEGER64)
     DIM l_obj AS _INTEGER64
     l_obj = p_obj
-        ABVector__m_removeElement_1__pO = Vector__m_removeElement_1__hO((this), (l_obj))
+        ABVector__m_removeElement_1__pO__xAny = Vector__m_removeElement_1__hO__xAny((this), (l_obj))
         EXIT FUNCTION
-    ABVector__m_removeElement_1__pO = 0
+    ABVector__m_removeElement_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ABVector__m_removeAllElements_0&& (this AS _INTEGER64)
@@ -201,43 +201,43 @@ FUNCTION ABVector__m_toArray_0&& (this AS _INTEGER64)
     ABVector__m_toArray_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ABVector__m_set_2__pIO&& (this AS _INTEGER64, p_index AS _INTEGER64, p_element AS _INTEGER64)
+FUNCTION ABVector__m_set_2__pIO__xint_E&& (this AS _INTEGER64, p_index AS _INTEGER64, p_element AS _INTEGER64)
     DIM l_index AS _INTEGER64
     DIM l_element AS _INTEGER64
     l_index = p_index
     l_element = p_element
-        ABVector__m_set_2__pIO = Vector__m_set_2__hIO((this), (l_index), (l_element))
+        ABVector__m_set_2__pIO__xint_E = Vector__m_set_2__hIO__xint_E((this), (l_index), (l_element))
         EXIT FUNCTION
-    ABVector__m_set_2__pIO = 0
+    ABVector__m_set_2__pIO__xint_E = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ABVector__m_add_1__pO&& (this AS _INTEGER64, p_element AS _INTEGER64)
+FUNCTION ABVector__m_add_1__pO__xE&& (this AS _INTEGER64, p_element AS _INTEGER64)
     DIM l_element AS _INTEGER64
     l_element = p_element
-        ABVector__m_add_1__pO = Vector__m_add_1__hO((this), (l_element))
+        ABVector__m_add_1__pO__xE = Vector__m_add_1__hO__xE((this), (l_element))
         EXIT FUNCTION
-    ABVector__m_add_1__pO = 0
+    ABVector__m_add_1__pO__xE = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ABVector__m_remove_1__pO&& (this AS _INTEGER64, p_obj AS _INTEGER64)
+FUNCTION ABVector__m_remove_1__pO__xAny&& (this AS _INTEGER64, p_obj AS _INTEGER64)
     DIM l_obj AS _INTEGER64
     l_obj = p_obj
-        ABVector__m_remove_1__pO = Vector__m_remove_1__hO((this), (l_obj))
+        ABVector__m_remove_1__pO__xAny = Vector__m_remove_1__hO__xAny((this), (l_obj))
         EXIT FUNCTION
-    ABVector__m_remove_1__pO = 0
+    ABVector__m_remove_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ABVector__m_add_2__pIO&& (this AS _INTEGER64, p_index AS _INTEGER64, p_element AS _INTEGER64)
+FUNCTION ABVector__m_add_2__pIO__xint_E&& (this AS _INTEGER64, p_index AS _INTEGER64, p_element AS _INTEGER64)
     DIM l_index AS _INTEGER64
     DIM l_element AS _INTEGER64
     l_index = p_index
     l_element = p_element
-        jdis = Vector__m_add_2__hIO((this), (l_index), (l_element))
+        jdis = Vector__m_add_2__hIO__xint_E((this), (l_index), (l_element))
         IF (jexc <> 0) THEN
-            ABVector__m_add_2__pIO = 0
+            ABVector__m_add_2__pIO__xint_E = 0
             EXIT FUNCTION
         END IF
-    ABVector__m_add_2__pIO = 0
+    ABVector__m_add_2__pIO__xint_E = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ABVector__m_remove_1__pI&& (this AS _INTEGER64, p_index AS _INTEGER64)
@@ -257,12 +257,12 @@ FUNCTION ABVector__m_clear_0&& (this AS _INTEGER64)
     ABVector__m_clear_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ABVector__m_equals_1__pO&& (this AS _INTEGER64, p_obj AS _INTEGER64)
+FUNCTION ABVector__m_equals_1__pO__xAny&& (this AS _INTEGER64, p_obj AS _INTEGER64)
     DIM l_obj AS _INTEGER64
     l_obj = p_obj
-        ABVector__m_equals_1__pO = Vector__m_equals_1__hO((this), (l_obj))
+        ABVector__m_equals_1__pO__xAny = Vector__m_equals_1__hO__xAny((this), (l_obj))
         EXIT FUNCTION
-    ABVector__m_equals_1__pO = 0
+    ABVector__m_equals_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ABVector__m_hashCode_0&& (this AS _INTEGER64)

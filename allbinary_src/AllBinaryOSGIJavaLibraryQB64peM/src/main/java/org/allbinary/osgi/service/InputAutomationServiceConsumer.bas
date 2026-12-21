@@ -64,12 +64,12 @@ FUNCTION InputAutomationServiceConsumer__init_3&& (this AS _INTEGER64, p_registr
             InputAutomationServiceConsumer__init_3 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setBundleContext_1__hO((this), (l_bundleContext))
+        jdis = jm_setBundleContext_1__hO__xBundleContext((this), (l_bundleContext))
         IF (jexc <> 0) THEN
             InputAutomationServiceConsumer__init_3 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setOsgiServiceVisitorInterface_1__hO((this), (l_osgiServiceVisitorInterface))
+        jdis = jm_setOsgiServiceVisitorInterface_1__hO__xOSGIServiceVisitorInterface((this), (l_osgiServiceVisitorInterface))
         IF (jexc <> 0) THEN
             InputAutomationServiceConsumer__init_3 = 0
             EXIT FUNCTION
@@ -131,7 +131,7 @@ FUNCTION InputAutomationServiceConsumer__m_process_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jnot(jm_visit_1__hO(InputAutomationServiceConsumer__u_getOsgiServiceVisitorInterface_0((this)), (l_osgiServiceInterface))) <> 0) THEN
+            IF (jnot(jm_visit_1__hO__xOSGIServiceInterface(InputAutomationServiceConsumer__u_getOsgiServiceVisitorInterface_0((this)), (l_osgiServiceInterface))) <> 0) THEN
                 jdis = jthrow(Exception__new_1(jr_concat(jr_str("Unable to process service: "), jr_strOf((l_osgiServiceInterface)))))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -157,11 +157,11 @@ FUNCTION InputAutomationServiceConsumer__m_getBundleContext_0&& (this AS _INTEGE
     InputAutomationServiceConsumer__m_getBundleContext_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationServiceConsumer__m_setBundleContext_1__pO&& (this AS _INTEGER64, p_aBundleContext AS _INTEGER64)
+FUNCTION InputAutomationServiceConsumer__m_setBundleContext_1__pO__xBundleContext&& (this AS _INTEGER64, p_aBundleContext AS _INTEGER64)
     DIM l_aBundleContext AS _INTEGER64
     l_aBundleContext = p_aBundleContext
         jdis = InputAutomationServiceConsumer__uset_bundleContext((this), (l_aBundleContext))
-    InputAutomationServiceConsumer__m_setBundleContext_1__pO = 0
+    InputAutomationServiceConsumer__m_setBundleContext_1__pO__xBundleContext = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputAutomationServiceConsumer__m_getRegistryName_0&& (this AS _INTEGER64)
@@ -183,11 +183,11 @@ FUNCTION InputAutomationServiceConsumer__m_getOsgiServiceVisitorInterface_0&& (t
     InputAutomationServiceConsumer__m_getOsgiServiceVisitorInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationServiceConsumer__m_setOsgiServiceVisitorInterface_1__pO&& (this AS _INTEGER64, p_osgiServiceVisitorInterface AS _INTEGER64)
+FUNCTION InputAutomationServiceConsumer__m_setOsgiServiceVisitorInterface_1__pO__xOSGIServiceVisitorInterface&& (this AS _INTEGER64, p_osgiServiceVisitorInterface AS _INTEGER64)
     DIM l_osgiServiceVisitorInterface AS _INTEGER64
     l_osgiServiceVisitorInterface = p_osgiServiceVisitorInterface
         jdis = InputAutomationServiceConsumer__uset_osgiServiceVisitorInterface((this), (l_osgiServiceVisitorInterface))
-    InputAutomationServiceConsumer__m_setOsgiServiceVisitorInterface_1__pO = 0
+    InputAutomationServiceConsumer__m_setOsgiServiceVisitorInterface_1__pO__xOSGIServiceVisitorInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

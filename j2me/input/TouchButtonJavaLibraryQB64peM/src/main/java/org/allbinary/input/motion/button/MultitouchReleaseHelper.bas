@@ -54,7 +54,7 @@ FUNCTION MultitouchReleaseHelper__new_1&& (p_touchButtonRecognizer AS _INTEGER64
     MultitouchReleaseHelper__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MultitouchReleaseHelper__m_release_2__pOI&& (this AS _INTEGER64, p_touchButtonInput AS _INTEGER64, p_deviceId AS _INTEGER64)
+FUNCTION MultitouchReleaseHelper__m_release_2__pOI__xTouchButtonInput_int&& (this AS _INTEGER64, p_touchButtonInput AS _INTEGER64, p_deviceId AS _INTEGER64)
     DIM l_touchButtonInput AS _INTEGER64
     DIM l_deviceId AS _INTEGER64
     DIM l_cancelTouchButtonInput AS _INTEGER64
@@ -64,9 +64,9 @@ FUNCTION MultitouchReleaseHelper__m_release_2__pOI&& (this AS _INTEGER64, p_touc
     DIM jfirst_N67291 AS _INTEGER64
     l_touchButtonInput = p_touchButtonInput
     l_deviceId = p_deviceId
-        l_cancelTouchButtonInput = jm_getCancel_1__hO(CancelTouchButtonInputFactory__s_getInstance_0, (l_touchButtonInput))
+        l_cancelTouchButtonInput = jm_getCancel_1__hO__xTouchButtonInput(CancelTouchButtonInputFactory__s_getInstance_0, (l_touchButtonInput))
         IF (jexc <> 0) THEN
-            MultitouchReleaseHelper__m_release_2__pOI = 0
+            MultitouchReleaseHelper__m_release_2__pOI__xTouchButtonInput_int = 0
             EXIT FUNCTION
         END IF
         l_nextTouchButtonInput = 0
@@ -91,11 +91,11 @@ FUNCTION MultitouchReleaseHelper__m_release_2__pOI&& (this AS _INTEGER64, p_touc
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_fireEvent_1__hO(jgetf_upGameKeyEventHandler(MultitouchReleaseHelper__uget_touchButtonRecognizer((this))), (l_gameKeyEvent))
+                jdis = jm_fireEvent_1__hO__xGameKeyEvent(jgetf_upGameKeyEventHandler(MultitouchReleaseHelper__uget_touchButtonRecognizer((this))), (l_gameKeyEvent))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_fireEvent_1__hO(jm_getInstanceForDevice_1__hI(jgetf_upGameKeyEventHandler(MultitouchReleaseHelper__uget_touchButtonRecognizer((this))), (l_deviceId)), (l_gameKeyEvent))
+                jdis = jm_fireEvent_1__hO__xGameKeyEvent(jm_getInstanceForDevice_1__hI(jgetf_upGameKeyEventHandler(MultitouchReleaseHelper__uget_touchButtonRecognizer((this))), (l_deviceId)), (l_gameKeyEvent))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -106,10 +106,10 @@ FUNCTION MultitouchReleaseHelper__m_release_2__pOI&& (this AS _INTEGER64, p_touc
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            MultitouchReleaseHelper__m_release_2__pOI = 0
+            MultitouchReleaseHelper__m_release_2__pOI__xTouchButtonInput_int = 0
             EXIT FUNCTION
         END IF
-    MultitouchReleaseHelper__m_release_2__pOI = 0
+    MultitouchReleaseHelper__m_release_2__pOI__xTouchButtonInput_int = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -67,10 +67,10 @@ FUNCTION ABStringComponent__m_getForegroundBasicColor_0&& (this AS _INTEGER64)
     ABStringComponent__m_getForegroundBasicColor_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ABStringComponent__m_setForegroundBasicColor_1__pO&& (this AS _INTEGER64, p_foregroundBasicColor AS _INTEGER64)
+FUNCTION ABStringComponent__m_setForegroundBasicColor_1__pO__xBasicColor&& (this AS _INTEGER64, p_foregroundBasicColor AS _INTEGER64)
     DIM l_foregroundBasicColor AS _INTEGER64
     l_foregroundBasicColor = p_foregroundBasicColor
-    ABStringComponent__m_setForegroundBasicColor_1__pO = 0
+    ABStringComponent__m_setForegroundBasicColor_1__pO__xBasicColor = 0
     EXIT FUNCTION
 END FUNCTION
 

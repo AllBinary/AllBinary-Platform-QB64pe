@@ -97,31 +97,31 @@ FUNCTION LevelHudWidget__new_3&& (p_maxlevel AS _INTEGER64, p_location AS _INTEG
     LevelHudWidget__new_3 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LevelHudWidget__m_updateMeasurement_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION LevelHudWidget__m_updateMeasurement_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_font AS _INTEGER64
     l_graphics = p_graphics
         l_font = jm_getFont_0((l_graphics))
         IF (jexc <> 0) THEN
-            LevelHudWidget__m_updateMeasurement_1__pO = 0
+            LevelHudWidget__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = LevelHudWidget__uset_updateMaxWidth((this), ji((jm_getSize_0((l_font)) * 4)))
         IF (jexc <> 0) THEN
-            LevelHudWidget__m_updateMeasurement_1__pO = 0
+            LevelHudWidget__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = LevelHudWidget__uset_offset((this), ji((jm_charsWidth_3__hAII((l_font), LevelHudWidget__uget_levelString((this)), 0, jr_alen(LevelHudWidget__uget_levelString((this)))) + jm_getSize_0((l_font)))))
         IF (jexc <> 0) THEN
-            LevelHudWidget__m_updateMeasurement_1__pO = 0
+            LevelHudWidget__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        jdis = BasicHud__m_updateMeasurement_1__hO((this), (l_graphics))
+        jdis = BasicHud__m_updateMeasurement_1__hO__xGraphics((this), (l_graphics))
         IF (jexc <> 0) THEN
-            LevelHudWidget__m_updateMeasurement_1__pO = 0
+            LevelHudWidget__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    LevelHudWidget__m_updateMeasurement_1__pO = 0
+    LevelHudWidget__m_updateMeasurement_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LevelHudWidget__m_update_0&& (this AS _INTEGER64)
@@ -184,21 +184,21 @@ FUNCTION LevelHudWidget__m_isComplete_0&& (this AS _INTEGER64)
     LevelHudWidget__m_isComplete_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LevelHudWidget__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION LevelHudWidget__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
         jdis = BasicHud__m_paintDX_8__hOAIIAIII((this), (l_graphics), LevelHudWidget__uget_levelString((this)), 0, jr_alen(LevelHudWidget__uget_levelString((this))), LevelHudWidget__uget_levelNumberCharArray((this)), 0, LevelHudWidget__uget_levelNumberTotalDigits((this)), LevelHudWidget__uget_offset((this)))
         IF (jexc <> 0) THEN
-            LevelHudWidget__m_paint_1__pO = 0
+            LevelHudWidget__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    LevelHudWidget__m_paint_1__pO = 0
+    LevelHudWidget__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LevelHudWidget__m_paintThreed_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION LevelHudWidget__m_paintThreed_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    LevelHudWidget__m_paintThreed_1__pO = 0
+    LevelHudWidget__m_paintThreed_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 

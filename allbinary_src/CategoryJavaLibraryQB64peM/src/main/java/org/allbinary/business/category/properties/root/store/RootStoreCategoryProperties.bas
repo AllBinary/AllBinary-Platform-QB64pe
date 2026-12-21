@@ -151,7 +151,7 @@ FUNCTION RootStoreCategoryProperties__init_b_2&& (this AS _INTEGER64, p_transfor
     END IF
     jdis = RootStoreCategoryProperties__initFields((this))
         jdis = RootStoreCategoryProperties__uset_transformInfoInterface((this), (l_transformInfoInterface))
-        l_categoryPath = CategoryUtil__s_getNameFromNode_1__hO((l_node))
+        l_categoryPath = CategoryUtil__s_getNameFromNode_1__hO__xNode((l_node))
         IF (jexc <> 0) THEN
             RootStoreCategoryProperties__init_b_2 = 0
             EXIT FUNCTION
@@ -286,7 +286,7 @@ FUNCTION RootStoreCategoryProperties__m_initPath_0&& (this AS _INTEGER64)
             RootStoreCategoryProperties__m_initPath_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setRootFilePath_1__hO((this), AbPath__new_2(jr_concat(URLGLOBALS__s_getMainPath_0, (l_postPath)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)))
+        jdis = jm_setRootFilePath_1__hO__xAbPath((this), AbPath__new_2(jr_concat(URLGLOBALS__s_getMainPath_0, (l_postPath)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)))
         IF (jexc <> 0) THEN
             RootStoreCategoryProperties__m_initPath_0 = 0
             EXIT FUNCTION
@@ -312,18 +312,18 @@ FUNCTION RootStoreCategoryProperties__m_getKey_0&& (this AS _INTEGER64)
     RootStoreCategoryProperties__m_getKey_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RootStoreCategoryProperties__m_setPath_1__pO&& (this AS _INTEGER64, p_path AS _INTEGER64)
+FUNCTION RootStoreCategoryProperties__m_setPath_1__pO__xAbPath&& (this AS _INTEGER64, p_path AS _INTEGER64)
     DIM l_path AS _INTEGER64
     l_path = p_path
         jdis = RootStoreCategoryProperties__uset_abPath((this), (l_path))
-    RootStoreCategoryProperties__m_setPath_1__pO = 0
+    RootStoreCategoryProperties__m_setPath_1__pO__xAbPath = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RootStoreCategoryProperties__m_setRootFilePath_1__pO&& (this AS _INTEGER64, p_value AS _INTEGER64)
+FUNCTION RootStoreCategoryProperties__m_setRootFilePath_1__pO__xAbPath&& (this AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     l_value = p_value
         jdis = RootStoreCategoryProperties__uset_fileAbPath((this), (l_value))
-    RootStoreCategoryProperties__m_setRootFilePath_1__pO = 0
+    RootStoreCategoryProperties__m_setRootFilePath_1__pO__xAbPath = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RootStoreCategoryProperties__m_getRootFilePath_0&& (this AS _INTEGER64)
@@ -344,12 +344,12 @@ FUNCTION RootStoreCategoryProperties__m_getWebAppPath_0&& (this AS _INTEGER64)
     RootStoreCategoryProperties__m_getWebAppPath_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RootStoreCategoryProperties__m_getPath_1__pO&& (this AS _INTEGER64, p_categoryHierarchyInterface AS _INTEGER64)
+FUNCTION RootStoreCategoryProperties__m_getPath_1__pO__xCategoryHierarchyInterface&& (this AS _INTEGER64, p_categoryHierarchyInterface AS _INTEGER64)
     DIM l_categoryHierarchyInterface AS _INTEGER64
     l_categoryHierarchyInterface = p_categoryHierarchyInterface
-        RootStoreCategoryProperties__m_getPath_1__pO = RootStoreCategoryProperties__uget_abPath((this))
+        RootStoreCategoryProperties__m_getPath_1__pO__xCategoryHierarchyInterface = RootStoreCategoryProperties__uget_abPath((this))
         EXIT FUNCTION
-    RootStoreCategoryProperties__m_getPath_1__pO = 0
+    RootStoreCategoryProperties__m_getPath_1__pO__xCategoryHierarchyInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RootStoreCategoryProperties__m_getFileName_0&& (this AS _INTEGER64)
@@ -411,12 +411,12 @@ FUNCTION RootStoreCategoryProperties__m_toValidationInfoDoc_0&& (this AS _INTEGE
     RootStoreCategoryProperties__m_toValidationInfoDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RootStoreCategoryProperties__m_toValidationInfoNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION RootStoreCategoryProperties__m_toValidationInfoNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-        RootStoreCategoryProperties__m_toValidationInfoNode_1__pO = 0
+        RootStoreCategoryProperties__m_toValidationInfoNode_1__pO__xDocument = 0
         EXIT FUNCTION
-    RootStoreCategoryProperties__m_toValidationInfoNode_1__pO = 0
+    RootStoreCategoryProperties__m_toValidationInfoNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RootStoreCategoryProperties__m_validationInfo_0&& (this AS _INTEGER64)

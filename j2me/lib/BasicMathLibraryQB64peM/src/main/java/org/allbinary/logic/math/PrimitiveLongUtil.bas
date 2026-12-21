@@ -64,7 +64,7 @@ FUNCTION PrimitiveLongUtil__s_createPowerOfTen_1__pI&& (p_powerOfTen AS _INTEGER
                 PrimitiveLongUtil__s_createPowerOfTen_1__pI = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_put_4__hSOSO((l_logUtil), jgetf_EXCEPTION((l_commonStrings)), (l_primitiveLongUtil), jgetf_CONSTRUCTOR((l_commonStrings)), Exception__new_1(jr_str("Max must be power of 10")))
+            jdis = jm_put_4__hSOSO__xString_PrimitiveLongUtil_String_Exception((l_logUtil), jgetf_EXCEPTION((l_commonStrings)), (l_primitiveLongUtil), jgetf_CONSTRUCTOR((l_commonStrings)), Exception__new_1(jr_str("Max must be power of 10")))
             IF (jexc <> 0) THEN
                 PrimitiveLongUtil__s_createPowerOfTen_1__pI = 0
                 EXIT FUNCTION

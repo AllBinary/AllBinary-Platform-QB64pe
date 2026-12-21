@@ -189,7 +189,7 @@ FUNCTION RootStoreThemeCategoryProperties__m_initPath_0&& (this AS _INTEGER64)
             RootStoreThemeCategoryProperties__m_initPath_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setRootFilePath_1__hO((this), AbPath__new_2(jr_concat(URLGLOBALS__s_getMainPath_0, jm_toString_0((l_abPath))), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)))
+        jdis = jm_setRootFilePath_1__hO__xAbPath((this), AbPath__new_2(jr_concat(URLGLOBALS__s_getMainPath_0, jm_toString_0((l_abPath))), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)))
         IF (jexc <> 0) THEN
             RootStoreThemeCategoryProperties__m_initPath_0 = 0
             EXIT FUNCTION

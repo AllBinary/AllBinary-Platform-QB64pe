@@ -70,14 +70,14 @@ FUNCTION NullWriter__m_write_1__pI&& (this AS _INTEGER64, p_c AS _INTEGER64)
     NullWriter__m_write_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullWriter__m_write_3__pAII&& (this AS _INTEGER64, p_cbuf AS _INTEGER64, p_off AS _INTEGER64, p_len AS _INTEGER64)
+FUNCTION NullWriter__m_write_3__pAII__xcharA_int_int&& (this AS _INTEGER64, p_cbuf AS _INTEGER64, p_off AS _INTEGER64, p_len AS _INTEGER64)
     DIM l_cbuf AS _INTEGER64
     DIM l_off AS _INTEGER64
     DIM l_len AS _INTEGER64
     l_cbuf = p_cbuf
     l_off = p_off
     l_len = p_len
-    NullWriter__m_write_3__pAII = 0
+    NullWriter__m_write_3__pAII__xcharA_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullWriter__m_write_1__pS&& (this AS _INTEGER64, p_str AS _INTEGER64)

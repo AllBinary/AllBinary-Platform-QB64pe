@@ -58,12 +58,12 @@ FUNCTION ReviewOrderStoreAdminUserFactory__m_getInstance_0&& (this AS _INTEGER64
     ReviewOrderStoreAdminUserFactory__m_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ReviewOrderStoreAdminUserFactory__m_getInstance_1__pO&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
+FUNCTION ReviewOrderStoreAdminUserFactory__m_getInstance_1__pO__xHashMap&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
     DIM l_hashMap AS _INTEGER64
     l_hashMap = p_hashMap
-        ReviewOrderStoreAdminUserFactory__m_getInstance_1__pO = ReviewOrderStoreAdminUser__new_1((l_hashMap))
+        ReviewOrderStoreAdminUserFactory__m_getInstance_1__pO__xHashMap = ReviewOrderStoreAdminUser__new_1((l_hashMap))
         EXIT FUNCTION
-    ReviewOrderStoreAdminUserFactory__m_getInstance_1__pO = 0
+    ReviewOrderStoreAdminUserFactory__m_getInstance_1__pO__xHashMap = 0
     EXIT FUNCTION
 END FUNCTION
 

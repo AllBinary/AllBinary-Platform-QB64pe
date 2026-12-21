@@ -91,7 +91,7 @@ FUNCTION MotionGestureEvent__init_3&& (this AS _INTEGER64, p_source AS _INTEGER6
         END IF
         jdis = MotionGestureEvent__initFields((this))
         jdis = MotionGestureEvent__uset_id((this), (l_id))
-        jdis = jm_setMotionGesture_1__hO((this), (l_motionGesture))
+        jdis = jm_setMotionGesture_1__hO__xMotionGestureInput((this), (l_motionGesture))
         IF (jexc <> 0) THEN
             MotionGestureEvent__init_3 = 0
             EXIT FUNCTION
@@ -117,11 +117,11 @@ FUNCTION MotionGestureEvent__m_getMotionGesture_0&& (this AS _INTEGER64)
     MotionGestureEvent__m_getMotionGesture_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MotionGestureEvent__m_setMotionGesture_1__pO&& (this AS _INTEGER64, p_motionGesture AS _INTEGER64)
+FUNCTION MotionGestureEvent__m_setMotionGesture_1__pO__xMotionGestureInput&& (this AS _INTEGER64, p_motionGesture AS _INTEGER64)
     DIM l_motionGesture AS _INTEGER64
     l_motionGesture = p_motionGesture
         jdis = MotionGestureEvent__uset_motionGesture((this), (l_motionGesture))
-    MotionGestureEvent__m_setMotionGesture_1__pO = 0
+    MotionGestureEvent__m_setMotionGesture_1__pO__xMotionGestureInput = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MotionGestureEvent__m_getPreviousPoint_0&& (this AS _INTEGER64)
@@ -130,11 +130,11 @@ FUNCTION MotionGestureEvent__m_getPreviousPoint_0&& (this AS _INTEGER64)
     MotionGestureEvent__m_getPreviousPoint_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MotionGestureEvent__m_setPreviousPoint_1__pO&& (this AS _INTEGER64, p_previousPoint AS _INTEGER64)
+FUNCTION MotionGestureEvent__m_setPreviousPoint_1__pO__xGPoint&& (this AS _INTEGER64, p_previousPoint AS _INTEGER64)
     DIM l_previousPoint AS _INTEGER64
     l_previousPoint = p_previousPoint
         jdis = MotionGestureEvent__uset_previousPoint((this), (l_previousPoint))
-    MotionGestureEvent__m_setPreviousPoint_1__pO = 0
+    MotionGestureEvent__m_setPreviousPoint_1__pO__xGPoint = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MotionGestureEvent__m_getCurrentPoint_0&& (this AS _INTEGER64)
@@ -143,11 +143,11 @@ FUNCTION MotionGestureEvent__m_getCurrentPoint_0&& (this AS _INTEGER64)
     MotionGestureEvent__m_getCurrentPoint_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MotionGestureEvent__m_setCurrentPoint_1__pO&& (this AS _INTEGER64, p_currentPoint AS _INTEGER64)
+FUNCTION MotionGestureEvent__m_setCurrentPoint_1__pO__xGPoint&& (this AS _INTEGER64, p_currentPoint AS _INTEGER64)
     DIM l_currentPoint AS _INTEGER64
     l_currentPoint = p_currentPoint
         jdis = MotionGestureEvent__uset_currentPoint((this), (l_currentPoint))
-    MotionGestureEvent__m_setCurrentPoint_1__pO = 0
+    MotionGestureEvent__m_setCurrentPoint_1__pO__xGPoint = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MotionGestureEvent__m_toString_0&& (this AS _INTEGER64)

@@ -137,17 +137,17 @@ FUNCTION ColorRange__m_setMaxBlue_1__pI&& (this AS _INTEGER64, p_maxBlue AS _INT
     ColorRange__m_setMaxBlue_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ColorRange__m_isInRange_1__pO&& (this AS _INTEGER64, p_color AS _INTEGER64)
+FUNCTION ColorRange__m_isInRange_1__pO__xColor&& (this AS _INTEGER64, p_color AS _INTEGER64)
     DIM l_color AS _INTEGER64
     l_color = p_color
         IF ((((((jm_getRed_0((l_color)) >= jm_getMinRed_0((this))) _ANDALSO (jm_getRed_0((l_color)) <= jm_getMaxRed_0((this)))) _ANDALSO (jm_getGreen_0((l_color)) >= jm_getMinGreen_0((this)))) _ANDALSO (jm_getGreen_0((l_color)) <= jm_getMaxGreen_0((this)))) _ANDALSO (jm_getBlue_0((l_color)) >= jm_getMinBlue_0((this)))) _ANDALSO (jm_getBlue_0((l_color)) <= jm_getMaxBlue_0((this)))) THEN
-            ColorRange__m_isInRange_1__pO = 1
+            ColorRange__m_isInRange_1__pO__xColor = 1
             EXIT FUNCTION
         ELSE
-            ColorRange__m_isInRange_1__pO = 0
+            ColorRange__m_isInRange_1__pO__xColor = 0
             EXIT FUNCTION
         END IF
-    ColorRange__m_isInRange_1__pO = 0
+    ColorRange__m_isInRange_1__pO__xColor = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ColorRange__m_toString_0&& (this AS _INTEGER64)

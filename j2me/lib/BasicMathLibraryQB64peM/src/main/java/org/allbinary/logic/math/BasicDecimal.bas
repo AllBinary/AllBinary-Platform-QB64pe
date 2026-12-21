@@ -117,20 +117,20 @@ FUNCTION BasicDecimal__m_setlong_1__pL&& (this AS _INTEGER64, p_value AS _INTEGE
     BasicDecimal__m_setlong_1__pL = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicDecimal__m_set_1__pO&& (this AS _INTEGER64, p_bigDecimal AS _INTEGER64)
+FUNCTION BasicDecimal__m_set_1__pO__xBasicDecimal&& (this AS _INTEGER64, p_bigDecimal AS _INTEGER64)
     DIM l_bigDecimal AS _INTEGER64
     l_bigDecimal = p_bigDecimal
         jdis = BasicDecimal__uset_units((this), jm_getUnscaled_0((l_bigDecimal)))
         IF (jexc <> 0) THEN
-            BasicDecimal__m_set_1__pO = 0
+            BasicDecimal__m_set_1__pO__xBasicDecimal = 0
             EXIT FUNCTION
         END IF
         jdis = jm_updateScaled_0((this))
         IF (jexc <> 0) THEN
-            BasicDecimal__m_set_1__pO = 0
+            BasicDecimal__m_set_1__pO__xBasicDecimal = 0
             EXIT FUNCTION
         END IF
-    BasicDecimal__m_set_1__pO = 0
+    BasicDecimal__m_set_1__pO__xBasicDecimal = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicDecimal__m_addint_1__pI&& (this AS _INTEGER64, p_value AS _INTEGER64)
@@ -157,20 +157,20 @@ FUNCTION BasicDecimal__m_addlong_1__pL&& (this AS _INTEGER64, p_value AS _INTEGE
     BasicDecimal__m_addlong_1__pL = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicDecimal__m_add_1__pO&& (this AS _INTEGER64, p_bigDecimal AS _INTEGER64)
+FUNCTION BasicDecimal__m_add_1__pO__xBasicDecimal&& (this AS _INTEGER64, p_bigDecimal AS _INTEGER64)
     DIM l_bigDecimal AS _INTEGER64
     l_bigDecimal = p_bigDecimal
         jdis = BasicDecimal__uset_units((this), jladd(BasicDecimal__uget_units((this)), jm_getUnscaled_0((l_bigDecimal))))
         IF (jexc <> 0) THEN
-            BasicDecimal__m_add_1__pO = 0
+            BasicDecimal__m_add_1__pO__xBasicDecimal = 0
             EXIT FUNCTION
         END IF
         jdis = jm_updateScaled_0((this))
         IF (jexc <> 0) THEN
-            BasicDecimal__m_add_1__pO = 0
+            BasicDecimal__m_add_1__pO__xBasicDecimal = 0
             EXIT FUNCTION
         END IF
-    BasicDecimal__m_add_1__pO = 0
+    BasicDecimal__m_add_1__pO__xBasicDecimal = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicDecimal__m_subtractint_1__pI&& (this AS _INTEGER64, p_value AS _INTEGER64)
@@ -197,20 +197,20 @@ FUNCTION BasicDecimal__m_subtractlong_1__pL&& (this AS _INTEGER64, p_value AS _I
     BasicDecimal__m_subtractlong_1__pL = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicDecimal__m_subtract_1__pO&& (this AS _INTEGER64, p_bigDecimal AS _INTEGER64)
+FUNCTION BasicDecimal__m_subtract_1__pO__xBasicDecimal&& (this AS _INTEGER64, p_bigDecimal AS _INTEGER64)
     DIM l_bigDecimal AS _INTEGER64
     l_bigDecimal = p_bigDecimal
         jdis = BasicDecimal__uset_units((this), jlsub(BasicDecimal__uget_units((this)), jm_getUnscaled_0((l_bigDecimal))))
         IF (jexc <> 0) THEN
-            BasicDecimal__m_subtract_1__pO = 0
+            BasicDecimal__m_subtract_1__pO__xBasicDecimal = 0
             EXIT FUNCTION
         END IF
         jdis = jm_updateScaled_0((this))
         IF (jexc <> 0) THEN
-            BasicDecimal__m_subtract_1__pO = 0
+            BasicDecimal__m_subtract_1__pO__xBasicDecimal = 0
             EXIT FUNCTION
         END IF
-    BasicDecimal__m_subtract_1__pO = 0
+    BasicDecimal__m_subtract_1__pO__xBasicDecimal = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicDecimal__m_multiplyint_1__pI&& (this AS _INTEGER64, p_value AS _INTEGER64)
@@ -237,20 +237,20 @@ FUNCTION BasicDecimal__m_multiplylong_1__pL&& (this AS _INTEGER64, p_value AS _I
     BasicDecimal__m_multiplylong_1__pL = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicDecimal__m_multiply_1__pO&& (this AS _INTEGER64, p_bigDecimal AS _INTEGER64)
+FUNCTION BasicDecimal__m_multiply_1__pO__xBasicDecimal&& (this AS _INTEGER64, p_bigDecimal AS _INTEGER64)
     DIM l_bigDecimal AS _INTEGER64
     l_bigDecimal = p_bigDecimal
         jdis = BasicDecimal__uset_units((this), jlmul(BasicDecimal__uget_units((this)), jm_getUnscaled_0((l_bigDecimal))))
         IF (jexc <> 0) THEN
-            BasicDecimal__m_multiply_1__pO = 0
+            BasicDecimal__m_multiply_1__pO__xBasicDecimal = 0
             EXIT FUNCTION
         END IF
         jdis = jm_updateScaled_0((this))
         IF (jexc <> 0) THEN
-            BasicDecimal__m_multiply_1__pO = 0
+            BasicDecimal__m_multiply_1__pO__xBasicDecimal = 0
             EXIT FUNCTION
         END IF
-    BasicDecimal__m_multiply_1__pO = 0
+    BasicDecimal__m_multiply_1__pO__xBasicDecimal = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicDecimal__m_divideint_1__pI&& (this AS _INTEGER64, p_value AS _INTEGER64)
@@ -277,20 +277,20 @@ FUNCTION BasicDecimal__m_dividelong_1__pL&& (this AS _INTEGER64, p_value AS _INT
     BasicDecimal__m_dividelong_1__pL = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicDecimal__m_divide_1__pO&& (this AS _INTEGER64, p_bigDecimal AS _INTEGER64)
+FUNCTION BasicDecimal__m_divide_1__pO__xBasicDecimal&& (this AS _INTEGER64, p_bigDecimal AS _INTEGER64)
     DIM l_bigDecimal AS _INTEGER64
     l_bigDecimal = p_bigDecimal
         jdis = BasicDecimal__uset_units((this), jldiv(BasicDecimal__uget_units((this)), jm_getUnscaled_0((l_bigDecimal))))
         IF (jexc <> 0) THEN
-            BasicDecimal__m_divide_1__pO = 0
+            BasicDecimal__m_divide_1__pO__xBasicDecimal = 0
             EXIT FUNCTION
         END IF
         jdis = jm_updateScaled_0((this))
         IF (jexc <> 0) THEN
-            BasicDecimal__m_divide_1__pO = 0
+            BasicDecimal__m_divide_1__pO__xBasicDecimal = 0
             EXIT FUNCTION
         END IF
-    BasicDecimal__m_divide_1__pO = 0
+    BasicDecimal__m_divide_1__pO__xBasicDecimal = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicDecimal__m_getUnscaled_0&& (this AS _INTEGER64)

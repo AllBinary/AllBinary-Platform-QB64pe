@@ -52,12 +52,12 @@ FUNCTION CollidableAlwaysPickupNeverCollideBehavior__new_0&&
     CollidableAlwaysPickupNeverCollideBehavior__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CollidableAlwaysPickupNeverCollideBehavior__m_getCollisionTypeWith_1__pO&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64)
+FUNCTION CollidableAlwaysPickupNeverCollideBehavior__m_getCollisionTypeWith_1__pO__xAllBinaryLayer&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64)
     DIM l_layerInterface AS _INTEGER64
     l_layerInterface = p_layerInterface
-        CollidableAlwaysPickupNeverCollideBehavior__m_getCollisionTypeWith_1__pO = jgetf_PICKUP(CollisionTypeFactory__s_getInstance_0)
+        CollidableAlwaysPickupNeverCollideBehavior__m_getCollisionTypeWith_1__pO__xAllBinaryLayer = jgetf_PICKUP(CollisionTypeFactory__s_getInstance_0)
         EXIT FUNCTION
-    CollidableAlwaysPickupNeverCollideBehavior__m_getCollisionTypeWith_1__pO = 0
+    CollidableAlwaysPickupNeverCollideBehavior__m_getCollisionTypeWith_1__pO__xAllBinaryLayer = 0
     EXIT FUNCTION
 END FUNCTION
 

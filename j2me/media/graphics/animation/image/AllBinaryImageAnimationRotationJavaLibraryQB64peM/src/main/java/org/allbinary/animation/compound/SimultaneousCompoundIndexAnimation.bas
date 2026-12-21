@@ -147,10 +147,10 @@ FUNCTION SimultaneousCompoundIndexAnimation__m_nextFrame_0&& (this AS _INTEGER64
     SimultaneousCompoundIndexAnimation__m_nextFrame_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SimultaneousCompoundIndexAnimation__m_setSequence_1__pA&& (this AS _INTEGER64, p_sequence AS _INTEGER64)
+FUNCTION SimultaneousCompoundIndexAnimation__m_setSequence_1__pA__xintA&& (this AS _INTEGER64, p_sequence AS _INTEGER64)
     DIM l_sequence AS _INTEGER64
     l_sequence = p_sequence
-    SimultaneousCompoundIndexAnimation__m_setSequence_1__pA = 0
+    SimultaneousCompoundIndexAnimation__m_setSequence_1__pA__xintA = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SimultaneousCompoundIndexAnimation__m_getSequence_0&& (this AS _INTEGER64)
@@ -159,7 +159,7 @@ FUNCTION SimultaneousCompoundIndexAnimation__m_getSequence_0&& (this AS _INTEGER
     SimultaneousCompoundIndexAnimation__m_getSequence_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SimultaneousCompoundIndexAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION SimultaneousCompoundIndexAnimation__m_paintXY_3__pOII__xGraphics_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
@@ -176,19 +176,19 @@ FUNCTION SimultaneousCompoundIndexAnimation__m_paintXY_3__pOII&& (this AS _INTEG
                 IF (NOT (jr_predec(l_index) >= 0)) THEN
                     EXIT DO
                 END IF
-            jdis = jm_paintXY_3__hOII(jr_aget(SimultaneousCompoundIndexAnimation__uget_animationInterfaceArray((this)), (l_index)), (l_graphics), (l_x), (l_y))
+            jdis = jm_paintXY_3__hOII__xGraphics_int_int(jr_aget(SimultaneousCompoundIndexAnimation__uget_animationInterfaceArray((this)), (l_index)), (l_graphics), (l_x), (l_y))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            SimultaneousCompoundIndexAnimation__m_paintXY_3__pOII = 0
+            SimultaneousCompoundIndexAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
-    SimultaneousCompoundIndexAnimation__m_paintXY_3__pOII = 0
+    SimultaneousCompoundIndexAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SimultaneousCompoundIndexAnimation__m_paintThreedXYZ_4__pOIII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64, p_z AS _INTEGER64)
+FUNCTION SimultaneousCompoundIndexAnimation__m_paintThreedXYZ_4__pOIII__xGraphics_int_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64, p_z AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
@@ -207,19 +207,19 @@ FUNCTION SimultaneousCompoundIndexAnimation__m_paintThreedXYZ_4__pOIII&& (this A
                 IF (NOT (jr_predec(l_index) >= 0)) THEN
                     EXIT DO
                 END IF
-            jdis = jm_paintThreedXYZ_4__hOIII(jr_aget(SimultaneousCompoundIndexAnimation__uget_animationInterfaceArray((this)), (l_index)), (l_graphics), (l_x), (l_y), (l_z))
+            jdis = jm_paintThreedXYZ_4__hOIII__xGraphics_int_int_int(jr_aget(SimultaneousCompoundIndexAnimation__uget_animationInterfaceArray((this)), (l_index)), (l_graphics), (l_x), (l_y), (l_z))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            SimultaneousCompoundIndexAnimation__m_paintThreedXYZ_4__pOIII = 0
+            SimultaneousCompoundIndexAnimation__m_paintThreedXYZ_4__pOIII__xGraphics_int_int_int = 0
             EXIT FUNCTION
         END IF
-    SimultaneousCompoundIndexAnimation__m_paintThreedXYZ_4__pOIII = 0
+    SimultaneousCompoundIndexAnimation__m_paintThreedXYZ_4__pOIII__xGraphics_int_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SimultaneousCompoundIndexAnimation__m_set_1__pO&& (this AS _INTEGER64, p_gl AS _INTEGER64)
+FUNCTION SimultaneousCompoundIndexAnimation__m_set_1__pO__xGL&& (this AS _INTEGER64, p_gl AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     DIM l_index AS _INTEGER64
     DIM jfirst_N69471 AS _INTEGER64
@@ -232,16 +232,16 @@ FUNCTION SimultaneousCompoundIndexAnimation__m_set_1__pO&& (this AS _INTEGER64, 
                 IF (NOT (jr_predec(l_index) >= 0)) THEN
                     EXIT DO
                 END IF
-            jdis = jm_set_1__hO(jr_aget(SimultaneousCompoundIndexAnimation__uget_animationInterfaceArray((this)), (l_index)), (l_gl))
+            jdis = jm_set_1__hO__xGL(jr_aget(SimultaneousCompoundIndexAnimation__uget_animationInterfaceArray((this)), (l_index)), (l_gl))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            SimultaneousCompoundIndexAnimation__m_set_1__pO = 0
+            SimultaneousCompoundIndexAnimation__m_set_1__pO__xGL = 0
             EXIT FUNCTION
         END IF
-    SimultaneousCompoundIndexAnimation__m_set_1__pO = 0
+    SimultaneousCompoundIndexAnimation__m_set_1__pO__xGL = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SimultaneousCompoundIndexAnimation__m_getAnimationInterfaceArray_0&& (this AS _INTEGER64)
@@ -250,11 +250,11 @@ FUNCTION SimultaneousCompoundIndexAnimation__m_getAnimationInterfaceArray_0&& (t
     SimultaneousCompoundIndexAnimation__m_getAnimationInterfaceArray_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SimultaneousCompoundIndexAnimation__m_setAnimationInterfaceArray_1__pA&& (this AS _INTEGER64, p_animationInterfaceArray AS _INTEGER64)
+FUNCTION SimultaneousCompoundIndexAnimation__m_setAnimationInterfaceArray_1__pA__xIndexedAnimationA&& (this AS _INTEGER64, p_animationInterfaceArray AS _INTEGER64)
     DIM l_animationInterfaceArray AS _INTEGER64
     l_animationInterfaceArray = p_animationInterfaceArray
         jdis = SimultaneousCompoundIndexAnimation__uset_animationInterfaceArray((this), (l_animationInterfaceArray))
-    SimultaneousCompoundIndexAnimation__m_setAnimationInterfaceArray_1__pA = 0
+    SimultaneousCompoundIndexAnimation__m_setAnimationInterfaceArray_1__pA__xIndexedAnimationA = 0
     EXIT FUNCTION
 END FUNCTION
 

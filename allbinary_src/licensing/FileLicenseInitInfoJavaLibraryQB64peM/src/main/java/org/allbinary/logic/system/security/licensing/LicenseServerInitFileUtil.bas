@@ -184,7 +184,7 @@ FUNCTION LicenseServerInitFileUtil__m_write_0&& (this AS _INTEGER64)
         END IF
             jsave_N72461 = jexc
             jexc = 0
-            jdis = jm_close_1__hO(StreamUtil__s_getInstance_0, (l_fileOutputStream))
+            jdis = jm_close_1__hO__xOutputStream(StreamUtil__s_getInstance_0, (l_fileOutputStream))
             IF (jexc <> 0) THEN
                 LicenseServerInitFileUtil__m_write_0 = 0
                 EXIT FUNCTION

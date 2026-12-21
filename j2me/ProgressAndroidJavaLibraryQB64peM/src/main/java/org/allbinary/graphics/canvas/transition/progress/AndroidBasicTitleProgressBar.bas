@@ -107,7 +107,7 @@ FUNCTION AndroidBasicTitleProgressBar__init_3&& (this AS _INTEGER64, p_title AS 
     DIM l_foregroundBasicColor AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N86674 AS _INTEGER64
+    DIM jfirst_N86709 AS _INTEGER64
     l_title = p_title
     l_backgroundBasicColor = p_backgroundBasicColor
     l_foregroundBasicColor = p_foregroundBasicColor
@@ -130,12 +130,12 @@ FUNCTION AndroidBasicTitleProgressBar__init_3&& (this AS _INTEGER64, p_title AS 
         l_size = jr_alen(AndroidBasicTitleProgressBar__uget_IMAGE((this)))
         
             l_index = 0
-            jfirst_N86674 = -1
+            jfirst_N86709 = -1
             DO
-                IF (NOT jfirst_N86674) THEN
+                IF (NOT jfirst_N86709) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N86674 = 0
+                jfirst_N86709 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -167,7 +167,7 @@ FUNCTION AndroidBasicTitleProgressBar__m_init_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
         DO
             IF (AndroidBasicTitleProgressBar__sget_background <> 0) THEN
-                jdis = jm_addResource_2__hSO(ResourceUtil__s_getInstance_0, AndroidBasicTitleProgressBar__sget_RESOURCE, Integer__new_1(AndroidBasicTitleProgressBar__sget_background))
+                jdis = jm_addResource_2__hSO__xString_Integer(ResourceUtil__s_getInstance_0, AndroidBasicTitleProgressBar__sget_RESOURCE, Integer__new_1(AndroidBasicTitleProgressBar__sget_background))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -198,7 +198,7 @@ FUNCTION AndroidBasicTitleProgressBar__m_init_0&& (this AS _INTEGER64)
     AndroidBasicTitleProgressBar__m_init_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AndroidBasicTitleProgressBar__m_initActivity_1__pO&& (this AS _INTEGER64, p_activity AS _INTEGER64)
+FUNCTION AndroidBasicTitleProgressBar__m_initActivity_1__pO__xActivity&& (this AS _INTEGER64, p_activity AS _INTEGER64)
     DIM l_activity AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_activity = p_activity
@@ -237,15 +237,15 @@ FUNCTION AndroidBasicTitleProgressBar__m_initActivity_1__pO&& (this AS _INTEGER6
             jexc = 0
             jdis = jm_put_4__hSOSU(AndroidBasicTitleProgressBar__uget_logUtil((this)), jgetf_EXCEPTION(AndroidBasicTitleProgressBar__uget_commonStrings((this))), (this), jgetf_INIT(AndroidBasicTitleProgressBar__uget_commonStrings((this))), (l_e))
             IF (jexc <> 0) THEN
-                AndroidBasicTitleProgressBar__m_initActivity_1__pO = 0
+                AndroidBasicTitleProgressBar__m_initActivity_1__pO__xActivity = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            AndroidBasicTitleProgressBar__m_initActivity_1__pO = 0
+            AndroidBasicTitleProgressBar__m_initActivity_1__pO__xActivity = 0
             EXIT FUNCTION
         END IF
-    AndroidBasicTitleProgressBar__m_initActivity_1__pO = 0
+    AndroidBasicTitleProgressBar__m_initActivity_1__pO__xActivity = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AndroidBasicTitleProgressBar__m_updateCurrent_0&& (this AS _INTEGER64)
@@ -305,18 +305,18 @@ FUNCTION AndroidBasicTitleProgressBar__m_updateCurrent_0&& (this AS _INTEGER64)
     AndroidBasicTitleProgressBar__m_updateCurrent_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AndroidBasicTitleProgressBar__m_onEvent_1__pO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
+FUNCTION AndroidBasicTitleProgressBar__m_onEvent_1__pO__xAllBinaryEventObject&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     l_eventObject = p_eventObject
         jdis = ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0), (this))
         IF (jexc <> 0) THEN
-            AndroidBasicTitleProgressBar__m_onEvent_1__pO = 0
+            AndroidBasicTitleProgressBar__m_onEvent_1__pO__xAllBinaryEventObject = 0
             EXIT FUNCTION
         END IF
-    AndroidBasicTitleProgressBar__m_onEvent_1__pO = 0
+    AndroidBasicTitleProgressBar__m_onEvent_1__pO__xAllBinaryEventObject = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AndroidBasicTitleProgressBar__m_onDisplayChangeEvent_1__pO&& (this AS _INTEGER64, p_displayChangeEvent AS _INTEGER64)
+FUNCTION AndroidBasicTitleProgressBar__m_onDisplayChangeEvent_1__pO__xDisplayChangeEvent&& (this AS _INTEGER64, p_displayChangeEvent AS _INTEGER64)
     DIM l_displayChangeEvent AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_displayChangeEvent = p_displayChangeEvent
@@ -336,20 +336,20 @@ FUNCTION AndroidBasicTitleProgressBar__m_onDisplayChangeEvent_1__pO&& (this AS _
             jexc = 0
             jdis = jm_putF_3__hSOS(AndroidBasicTitleProgressBar__uget_logUtil((this)), jr_concat(jgetf_EXCEPTION_LABEL(AndroidBasicTitleProgressBar__uget_commonStrings((this))), jm_getStackTrace_1__hU(ExceptionUtil__s_getInstance_0, (l_e))), (this), jgetf_ON_DISPLAY_CHANGE_EVENT(AndroidBasicTitleProgressBar__uget_canvasStrings((this))))
             IF (jexc <> 0) THEN
-                AndroidBasicTitleProgressBar__m_onDisplayChangeEvent_1__pO = 0
+                AndroidBasicTitleProgressBar__m_onDisplayChangeEvent_1__pO__xDisplayChangeEvent = 0
                 EXIT FUNCTION
             END IF
             jdis = AndroidBasicTitleProgressBar__uset_animation((this), jm_getInstance_1__hI(NullAnimationFactory__s_getFactoryInstance_0, 0))
             IF (jexc <> 0) THEN
-                AndroidBasicTitleProgressBar__m_onDisplayChangeEvent_1__pO = 0
+                AndroidBasicTitleProgressBar__m_onDisplayChangeEvent_1__pO__xDisplayChangeEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            AndroidBasicTitleProgressBar__m_onDisplayChangeEvent_1__pO = 0
+            AndroidBasicTitleProgressBar__m_onDisplayChangeEvent_1__pO__xDisplayChangeEvent = 0
             EXIT FUNCTION
         END IF
-    AndroidBasicTitleProgressBar__m_onDisplayChangeEvent_1__pO = 0
+    AndroidBasicTitleProgressBar__m_onDisplayChangeEvent_1__pO__xDisplayChangeEvent = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AndroidBasicTitleProgressBar__m_loadProgressImages_0&& (this AS _INTEGER64)
@@ -670,37 +670,37 @@ FUNCTION AndroidBasicTitleProgressBar__m_setImages_3__pIII&& (this AS _INTEGER64
     AndroidBasicTitleProgressBar__m_setImages_3__pIII = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AndroidBasicTitleProgressBar__m_initOpenGL_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION AndroidBasicTitleProgressBar__m_initOpenGL_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_preResourceImageUtil AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N92000 AS _INTEGER64
+    DIM jfirst_N92035 AS _INTEGER64
     l_graphics = p_graphics
         jdis = jm_putF_3__hSOS(AndroidBasicTitleProgressBar__uget_logUtil((this)), jgetf_START(AndroidBasicTitleProgressBar__uget_commonStrings((this))), (this), jgetf_INIT(AndroidBasicTitleProgressBar__uget_commonStrings((this))))
         IF (jexc <> 0) THEN
-            AndroidBasicTitleProgressBar__m_initOpenGL_1__pO = 0
+            AndroidBasicTitleProgressBar__m_initOpenGL_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = AndroidBasicTitleProgressBar__uset_image((this), jm_getWithKey_1__hS(GameFeatureImageCacheFactory__s_getInstance_0, AndroidBasicTitleProgressBar__sget_RESOURCE))
         IF (jexc <> 0) THEN
-            AndroidBasicTitleProgressBar__m_initOpenGL_1__pO = 0
+            AndroidBasicTitleProgressBar__m_initOpenGL_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_preResourceImageUtil = PreResourceImageUtil__s_getInstance_0
         IF (jexc <> 0) THEN
-            AndroidBasicTitleProgressBar__m_initOpenGL_1__pO = 0
+            AndroidBasicTitleProgressBar__m_initOpenGL_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_size = jr_alen(AndroidBasicTitleProgressBar__uget_IMAGE((this)))
         
             l_index = 0
-            jfirst_N92000 = -1
+            jfirst_N92035 = -1
             DO
-                IF (NOT jfirst_N92000) THEN
+                IF (NOT jfirst_N92035) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N92000 = 0
+                jfirst_N92035 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -712,53 +712,53 @@ FUNCTION AndroidBasicTitleProgressBar__m_initOpenGL_1__pO&& (this AS _INTEGER64,
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            AndroidBasicTitleProgressBar__m_initOpenGL_1__pO = 0
+            AndroidBasicTitleProgressBar__m_initOpenGL_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = jm_updateCurrent_0((this))
         IF (jexc <> 0) THEN
-            AndroidBasicTitleProgressBar__m_initOpenGL_1__pO = 0
+            AndroidBasicTitleProgressBar__m_initOpenGL_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    AndroidBasicTitleProgressBar__m_initOpenGL_1__pO = 0
+    AndroidBasicTitleProgressBar__m_initOpenGL_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AndroidBasicTitleProgressBar__m_update_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION AndroidBasicTitleProgressBar__m_update_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_preResourceImageUtil AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N92515 AS _INTEGER64
+    DIM jfirst_N92550 AS _INTEGER64
     l_graphics = p_graphics
         jdis = jm_putF_3__hSOS(AndroidBasicTitleProgressBar__uget_logUtil((this)), jgetf_START(AndroidBasicTitleProgressBar__uget_commonStrings((this))), (this), jgetf_UPDATE(AndroidBasicTitleProgressBar__uget_commonStrings((this))))
         IF (jexc <> 0) THEN
-            AndroidBasicTitleProgressBar__m_update_1__pO = 0
+            AndroidBasicTitleProgressBar__m_update_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_initOpenGL_1__hO((this), (l_graphics))
+        jdis = jm_initOpenGL_1__hO__xGraphics((this), (l_graphics))
         IF (jexc <> 0) THEN
-            AndroidBasicTitleProgressBar__m_update_1__pO = 0
+            AndroidBasicTitleProgressBar__m_update_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = AndroidBasicTitleProgressBar__uset_image((this), jm_getWithKey_1__hS(GameFeatureImageCacheFactory__s_getInstance_0, AndroidBasicTitleProgressBar__sget_RESOURCE))
         IF (jexc <> 0) THEN
-            AndroidBasicTitleProgressBar__m_update_1__pO = 0
+            AndroidBasicTitleProgressBar__m_update_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_preResourceImageUtil = PreResourceImageUtil__s_getInstance_0
         IF (jexc <> 0) THEN
-            AndroidBasicTitleProgressBar__m_update_1__pO = 0
+            AndroidBasicTitleProgressBar__m_update_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_size = jr_alen(AndroidBasicTitleProgressBar__uget_IMAGE((this)))
         
             l_index = 0
-            jfirst_N92515 = -1
+            jfirst_N92550 = -1
             DO
-                IF (NOT jfirst_N92515) THEN
+                IF (NOT jfirst_N92550) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N92515 = 0
+                jfirst_N92550 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -770,10 +770,10 @@ FUNCTION AndroidBasicTitleProgressBar__m_update_1__pO&& (this AS _INTEGER64, p_g
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            AndroidBasicTitleProgressBar__m_update_1__pO = 0
+            AndroidBasicTitleProgressBar__m_update_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    AndroidBasicTitleProgressBar__m_update_1__pO = 0
+    AndroidBasicTitleProgressBar__m_update_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AndroidBasicTitleProgressBar__m_getImage_1__pI&& (this AS _INTEGER64, p_index AS _INTEGER64)
@@ -799,16 +799,16 @@ FUNCTION AndroidBasicTitleProgressBar__m_getImage_1__pI&& (this AS _INTEGER64, p
     AndroidBasicTitleProgressBar__m_getImage_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AndroidBasicTitleProgressBar__m_paint2_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION AndroidBasicTitleProgressBar__m_paint2_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_graphics = p_graphics
         DO
-            jdis = jm_paintXY_3__hOII(AndroidBasicTitleProgressBar__uget_animation((this)), (l_graphics), 0, 20)
+            jdis = jm_paintXY_3__hOII__xGraphics_int_int(AndroidBasicTitleProgressBar__uget_animation((this)), (l_graphics), 0, 20)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = ProgressCanvas__m_paint2_1__hO((this), (l_graphics))
+            jdis = ProgressCanvas__m_paint2_1__hO__xGraphics((this), (l_graphics))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -819,15 +819,15 @@ FUNCTION AndroidBasicTitleProgressBar__m_paint2_1__pO&& (this AS _INTEGER64, p_g
             jexc = 0
             jdis = jm_put_4__hSOSU(AndroidBasicTitleProgressBar__uget_logUtil((this)), jgetf_EXCEPTION(AndroidBasicTitleProgressBar__uget_commonStrings((this))), (this), jgetf_PAINT(AndroidBasicTitleProgressBar__uget_canvasStrings((this))), (l_e))
             IF (jexc <> 0) THEN
-                AndroidBasicTitleProgressBar__m_paint2_1__pO = 0
+                AndroidBasicTitleProgressBar__m_paint2_1__pO__xGraphics = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            AndroidBasicTitleProgressBar__m_paint2_1__pO = 0
+            AndroidBasicTitleProgressBar__m_paint2_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    AndroidBasicTitleProgressBar__m_paint2_1__pO = 0
+    AndroidBasicTitleProgressBar__m_paint2_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AndroidBasicTitleProgressBar__s_setBackgroundResource_1__pI&& (p_background AS _INTEGER64)

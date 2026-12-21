@@ -45,7 +45,7 @@ FUNCTION UpdateValidationUserView__init_1&& (this AS _INTEGER64, p_transformInfo
             EXIT FUNCTION
         END IF
         jdis = UpdateValidationUserView__initFields((this))
-        jdis = UpdateValidationUserView__uset_user((this), NewUserFactory__s_getInstance_1__hO((l_transformInfoInterface)))
+        jdis = UpdateValidationUserView__uset_user((this), NewUserFactory__s_getInstance_1__hO__xTransformInfoInterface((l_transformInfoInterface)))
         IF (jexc <> 0) THEN
             UpdateValidationUserView__init_1 = 0
             EXIT FUNCTION
@@ -162,12 +162,12 @@ FUNCTION UpdateValidationUserView__m_toValidationInfoDoc_0&& (this AS _INTEGER64
     UpdateValidationUserView__m_toValidationInfoDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION UpdateValidationUserView__m_toValidationInfoNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION UpdateValidationUserView__m_toValidationInfoNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-        UpdateValidationUserView__m_toValidationInfoNode_1__pO = 0
+        UpdateValidationUserView__m_toValidationInfoNode_1__pO__xDocument = 0
         EXIT FUNCTION
-    UpdateValidationUserView__m_toValidationInfoNode_1__pO = 0
+    UpdateValidationUserView__m_toValidationInfoNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UpdateValidationUserView__m_view_0&& (this AS _INTEGER64)

@@ -109,7 +109,7 @@ FUNCTION Cpu__m_init_1__pS&& (this AS _INTEGER64, p_filePath AS _INTEGER64)
     l_filePath = p_filePath
         l_lineNumberReader = 0
         DO
-            jdis = jm_init_2__hOS((this), (l_lineNumberReader), (l_filePath))
+            jdis = jm_init_2__hOS__xLineNumberReader_String((this), (l_lineNumberReader), (l_filePath))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -138,7 +138,7 @@ FUNCTION Cpu__m_init_1__pS&& (this AS _INTEGER64, p_filePath AS _INTEGER64)
     Cpu__m_init_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Cpu__m_init_2__pOS&& (this AS _INTEGER64, p_lineNumberReader AS _INTEGER64, p_filePath AS _INTEGER64)
+FUNCTION Cpu__m_init_2__pOS__xLineNumberReader_String&& (this AS _INTEGER64, p_lineNumberReader AS _INTEGER64, p_filePath AS _INTEGER64)
     DIM l_lineNumberReader AS _INTEGER64
     DIM l_filePath AS _INTEGER64
     DIM l_fileReader AS _INTEGER64
@@ -272,7 +272,7 @@ FUNCTION Cpu__m_init_2__pOS&& (this AS _INTEGER64, p_lineNumberReader AS _INTEGE
             IF (l_lineNumberReader <> 0) THEN
                 jdis = jm_close_0((l_lineNumberReader))
             IF (jexc <> 0) THEN
-                Cpu__m_init_2__pOS = 0
+                Cpu__m_init_2__pOS__xLineNumberReader_String = 0
                 EXIT FUNCTION
             END IF
             END IF
@@ -280,10 +280,10 @@ FUNCTION Cpu__m_init_2__pOS&& (this AS _INTEGER64, p_lineNumberReader AS _INTEGE
                 jexc = jsave_N89445
             END IF
         IF (jexc <> 0) THEN
-            Cpu__m_init_2__pOS = 0
+            Cpu__m_init_2__pOS__xLineNumberReader_String = 0
             EXIT FUNCTION
         END IF
-    Cpu__m_init_2__pOS = 0
+    Cpu__m_init_2__pOS__xLineNumberReader_String = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Cpu__m_getProcessor_0&& (this AS _INTEGER64)
@@ -334,20 +334,20 @@ FUNCTION Cpu__m_getCacheSize_0&& (this AS _INTEGER64)
     Cpu__m_getCacheSize_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Cpu__m_compareTo_1__pO&& (this AS _INTEGER64, p_cpuInterface AS _INTEGER64)
+FUNCTION Cpu__m_compareTo_1__pO__xCpuInterface&& (this AS _INTEGER64, p_cpuInterface AS _INTEGER64)
     DIM l_cpuInterface AS _INTEGER64
     l_cpuInterface = p_cpuInterface
-        Cpu__m_compareTo_1__pO = 1
+        Cpu__m_compareTo_1__pO__xCpuInterface = 1
         EXIT FUNCTION
-    Cpu__m_compareTo_1__pO = 0
+    Cpu__m_compareTo_1__pO__xCpuInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Cpu__m_compareTo_1__pO&& (this AS _INTEGER64, p_componentInterface AS _INTEGER64)
+FUNCTION Cpu__m_compareTo_1__pO__xHardwareComponentInterface&& (this AS _INTEGER64, p_componentInterface AS _INTEGER64)
     DIM l_componentInterface AS _INTEGER64
     l_componentInterface = p_componentInterface
-        Cpu__m_compareTo_1__pO = 1
+        Cpu__m_compareTo_1__pO__xHardwareComponentInterface = 1
         EXIT FUNCTION
-    Cpu__m_compareTo_1__pO = 0
+    Cpu__m_compareTo_1__pO__xHardwareComponentInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Cpu__m_toString_0&& (this AS _INTEGER64)

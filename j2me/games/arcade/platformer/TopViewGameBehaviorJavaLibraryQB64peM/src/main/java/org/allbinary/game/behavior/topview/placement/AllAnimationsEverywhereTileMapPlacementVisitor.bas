@@ -51,7 +51,7 @@ FUNCTION AllAnimationsEverywhereTileMapPlacementVisitor__new_0&&
     AllAnimationsEverywhereTileMapPlacementVisitor__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllAnimationsEverywhereTileMapPlacementVisitor__m_visit_2__pOA&& (this AS _INTEGER64, p_lastMap AS _INTEGER64, p_mapData AS _INTEGER64)
+FUNCTION AllAnimationsEverywhereTileMapPlacementVisitor__m_visit_2__pOA__xTiledMap_intAA&& (this AS _INTEGER64, p_lastMap AS _INTEGER64, p_mapData AS _INTEGER64)
     DIM l_lastMap AS _INTEGER64
     DIM l_mapData AS _INTEGER64
     DIM l_size AS _INTEGER64
@@ -65,7 +65,7 @@ FUNCTION AllAnimationsEverywhereTileMapPlacementVisitor__m_visit_2__pOA&& (this 
         l_size = jr_alen((l_mapData))
         l_size2 = ji((jr_alen(jr_aget((l_mapData), 0)) - 7))
         IF (jexc <> 0) THEN
-            AllAnimationsEverywhereTileMapPlacementVisitor__m_visit_2__pOA = 0
+            AllAnimationsEverywhereTileMapPlacementVisitor__m_visit_2__pOA__xTiledMap_intAA = 0
             EXIT FUNCTION
         END IF
         
@@ -124,10 +124,10 @@ FUNCTION AllAnimationsEverywhereTileMapPlacementVisitor__m_visit_2__pOA&& (this 
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            AllAnimationsEverywhereTileMapPlacementVisitor__m_visit_2__pOA = 0
+            AllAnimationsEverywhereTileMapPlacementVisitor__m_visit_2__pOA__xTiledMap_intAA = 0
             EXIT FUNCTION
         END IF
-    AllAnimationsEverywhereTileMapPlacementVisitor__m_visit_2__pOA = 0
+    AllAnimationsEverywhereTileMapPlacementVisitor__m_visit_2__pOA__xTiledMap_intAA = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -78,24 +78,24 @@ FUNCTION TimedFireAI__new_3&& (p_delay AS _INTEGER64, p_ownerLayerInterface AS _
     TimedFireAI__new_3 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TimedFireAI__m_processAI_1__pO&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
+FUNCTION TimedFireAI__m_processAI_1__pO__xAllBinaryLayerManager&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
     DIM l_allBinaryLayerManager AS _INTEGER64
     DIM l_timeFiredInterface AS _INTEGER64
     l_allBinaryLayerManager = p_allBinaryLayerManager
         l_timeFiredInterface = jm_getOwnerLayerInterface_0((this))
         IF (jexc <> 0) THEN
-            TimedFireAI__m_processAI_1__pO = 0
+            TimedFireAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
         IF ((jm_isTime_1__hL(TimedFireAI__uget_maxFireDelayTimeHelper((this)), jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0)) <> 0) _ANDALSO (jladd(jm_getLastFireTime_0((l_timeFiredInterface)), jgetf_delay(TimedFireAI__uget_maxFireDelayTimeHelper((this)))) < jm_getStartTime_0(TimedFireAI__uget_maxFireDelayTimeHelper((this))))) THEN
             jdis = BasicAI__m_processKeyAI_1__hI((this), Canvas__sget_KEY_NUM1)
             IF (jexc <> 0) THEN
-                TimedFireAI__m_processAI_1__pO = 0
+                TimedFireAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
                 EXIT FUNCTION
             END IF
             jdis = jsetf_delay(TimedFireAI__uget_maxFireDelayTimeHelper((this)), TimedFireAI__uget_delay((this)))
         END IF
-    TimedFireAI__m_processAI_1__pO = 0
+    TimedFireAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
     EXIT FUNCTION
 END FUNCTION
 

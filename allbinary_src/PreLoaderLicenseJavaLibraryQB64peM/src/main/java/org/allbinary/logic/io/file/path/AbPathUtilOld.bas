@@ -101,20 +101,20 @@ FUNCTION AbPathUtilOld__new_0&&
     AbPathUtilOld__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AbPathUtilOld__m_getExtension_1__pO&& (this AS _INTEGER64, p_abFilePath AS _INTEGER64)
+FUNCTION AbPathUtilOld__m_getExtension_1__pO__xAbFilePath&& (this AS _INTEGER64, p_abFilePath AS _INTEGER64)
     DIM l_abFilePath AS _INTEGER64
     l_abFilePath = p_abFilePath
-        AbPathUtilOld__m_getExtension_1__pO = jm_getExtension_1__hS((this), jm_toString_0((l_abFilePath)))
+        AbPathUtilOld__m_getExtension_1__pO__xAbFilePath = jm_getExtension_1__hS((this), jm_toString_0((l_abFilePath)))
         EXIT FUNCTION
-    AbPathUtilOld__m_getExtension_1__pO = 0
+    AbPathUtilOld__m_getExtension_1__pO__xAbFilePath = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AbPathUtilOld__m_getExtension_1__pO&& (this AS _INTEGER64, p_abPath AS _INTEGER64)
+FUNCTION AbPathUtilOld__m_getExtension_1__pO__xAbPath&& (this AS _INTEGER64, p_abPath AS _INTEGER64)
     DIM l_abPath AS _INTEGER64
     l_abPath = p_abPath
-        AbPathUtilOld__m_getExtension_1__pO = jm_getExtension_1__hS((this), jm_toString_0((l_abPath)))
+        AbPathUtilOld__m_getExtension_1__pO__xAbPath = jm_getExtension_1__hS((this), jm_toString_0((l_abPath)))
         EXIT FUNCTION
-    AbPathUtilOld__m_getExtension_1__pO = 0
+    AbPathUtilOld__m_getExtension_1__pO__xAbPath = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbPathUtilOld__m_getExtension_1__pS&& (this AS _INTEGER64, p_filePath AS _INTEGER64)
@@ -151,20 +151,20 @@ FUNCTION AbPathUtilOld__m_getExtension_1__pS&& (this AS _INTEGER64, p_filePath A
     AbPathUtilOld__m_getExtension_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AbPathUtilOld__m_getWithoutExtension_1__pO&& (this AS _INTEGER64, p_abFilePath AS _INTEGER64)
+FUNCTION AbPathUtilOld__m_getWithoutExtension_1__pO__xAbFilePath&& (this AS _INTEGER64, p_abFilePath AS _INTEGER64)
     DIM l_abFilePath AS _INTEGER64
     l_abFilePath = p_abFilePath
-        AbPathUtilOld__m_getWithoutExtension_1__pO = jm_getWithoutExtension_1__hS((this), jm_toString_0((l_abFilePath)))
+        AbPathUtilOld__m_getWithoutExtension_1__pO__xAbFilePath = jm_getWithoutExtension_1__hS((this), jm_toString_0((l_abFilePath)))
         EXIT FUNCTION
-    AbPathUtilOld__m_getWithoutExtension_1__pO = 0
+    AbPathUtilOld__m_getWithoutExtension_1__pO__xAbFilePath = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AbPathUtilOld__m_getWithoutExtension_1__pO&& (this AS _INTEGER64, p_abPath AS _INTEGER64)
+FUNCTION AbPathUtilOld__m_getWithoutExtension_1__pO__xAbPath&& (this AS _INTEGER64, p_abPath AS _INTEGER64)
     DIM l_abPath AS _INTEGER64
     l_abPath = p_abPath
-        AbPathUtilOld__m_getWithoutExtension_1__pO = jm_getWithoutExtension_1__hS((this), jm_toString_0((l_abPath)))
+        AbPathUtilOld__m_getWithoutExtension_1__pO__xAbPath = jm_getWithoutExtension_1__hS((this), jm_toString_0((l_abPath)))
         EXIT FUNCTION
-    AbPathUtilOld__m_getWithoutExtension_1__pO = 0
+    AbPathUtilOld__m_getWithoutExtension_1__pO__xAbPath = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbPathUtilOld__m_getWithoutExtension_1__pS&& (this AS _INTEGER64, p_filePath AS _INTEGER64)

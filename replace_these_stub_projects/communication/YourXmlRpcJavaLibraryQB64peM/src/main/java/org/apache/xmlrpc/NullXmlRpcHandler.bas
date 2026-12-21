@@ -64,14 +64,14 @@ FUNCTION NullXmlRpcHandler__new_0&&
     NullXmlRpcHandler__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullXmlRpcHandler__m_execute_2__pSO&& (this AS _INTEGER64, p_method AS _INTEGER64, p_params AS _INTEGER64)
+FUNCTION NullXmlRpcHandler__m_execute_2__pSO__xString_BasicArrayList&& (this AS _INTEGER64, p_method AS _INTEGER64, p_params AS _INTEGER64)
     DIM l_method AS _INTEGER64
     DIM l_params AS _INTEGER64
     l_method = p_method
     l_params = p_params
-        NullXmlRpcHandler__m_execute_2__pSO = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)
+        NullXmlRpcHandler__m_execute_2__pSO__xString_BasicArrayList = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)
         EXIT FUNCTION
-    NullXmlRpcHandler__m_execute_2__pSO = 0
+    NullXmlRpcHandler__m_execute_2__pSO__xString_BasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
 

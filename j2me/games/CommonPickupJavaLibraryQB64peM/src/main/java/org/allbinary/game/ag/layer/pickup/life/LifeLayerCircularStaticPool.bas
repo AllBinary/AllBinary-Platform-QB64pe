@@ -41,7 +41,7 @@ FUNCTION LifeLayerCircularStaticPool__init_2&& (this AS _INTEGER64, p_allbinaryL
         EXIT FUNCTION
     END IF
     jdis = LifeLayerCircularStaticPool__initFields((this))
-        jdis = AllBinaryLayerCircularPool__m_initAllBinaryLayerCircularPool_2__hOI((this), (l_allbinaryLayerFactoryInterface), (l_total))
+        jdis = AllBinaryLayerCircularPool__m_initAllBinaryLayerCircularPool_2__hOI__xAllBinaryLayerFactoryInterface_int((this), (l_allbinaryLayerFactoryInterface), (l_total))
         IF (jexc <> 0) THEN
             LifeLayerCircularStaticPool__init_2 = 0
             EXIT FUNCTION
@@ -61,7 +61,7 @@ FUNCTION LifeLayerCircularStaticPool__new_2&& (p_allbinaryLayerFactoryInterface 
     LifeLayerCircularStaticPool__new_2 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LifeLayerCircularStaticPool__m_visit_1__pO&& (this AS _INTEGER64, p_sourceLayerInterface AS _INTEGER64)
+FUNCTION LifeLayerCircularStaticPool__m_visit_1__pO__xAllBinaryLayer&& (this AS _INTEGER64, p_sourceLayerInterface AS _INTEGER64)
     DIM l_sourceLayerInterface AS _INTEGER64
     DIM l_lifeLayer AS _INTEGER64
     DIM l_lifeInterfaceCompositeInterface AS _INTEGER64
@@ -69,21 +69,21 @@ FUNCTION LifeLayerCircularStaticPool__m_visit_1__pO&& (this AS _INTEGER64, p_sou
     l_sourceLayerInterface = p_sourceLayerInterface
         l_lifeLayer = jm_getNextInstance_0((this))
         IF (jexc <> 0) THEN
-            LifeLayerCircularStaticPool__m_visit_1__pO = 0
+            LifeLayerCircularStaticPool__m_visit_1__pO__xAllBinaryLayer = 0
             EXIT FUNCTION
         END IF
         l_lifeInterfaceCompositeInterface = l_sourceLayerInterface
         l_lifeInterface = jm_getLifeInterface_0((l_lifeInterfaceCompositeInterface))
         IF (jexc <> 0) THEN
-            LifeLayerCircularStaticPool__m_visit_1__pO = 0
+            LifeLayerCircularStaticPool__m_visit_1__pO__xAllBinaryLayer = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_visit_1__hO((l_lifeLayer), (l_lifeInterface))
+        jdis = jm_visit_1__hO__xLife((l_lifeLayer), (l_lifeInterface))
         IF (jexc <> 0) THEN
-            LifeLayerCircularStaticPool__m_visit_1__pO = 0
+            LifeLayerCircularStaticPool__m_visit_1__pO__xAllBinaryLayer = 0
             EXIT FUNCTION
         END IF
-    LifeLayerCircularStaticPool__m_visit_1__pO = 0
+    LifeLayerCircularStaticPool__m_visit_1__pO__xAllBinaryLayer = 0
     EXIT FUNCTION
 END FUNCTION
 

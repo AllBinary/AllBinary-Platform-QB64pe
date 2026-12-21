@@ -80,7 +80,7 @@ FUNCTION PropertyInitUtil__s_getInstance_1__pI&& (p_value AS _INTEGER64)
             PropertyInitUtil__s_getInstance_1__pI = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_putF_3__hSOS((l_logUtil), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0, jr_str("PropertyInitUtil: ")), (l_value))), (l_logUtil), jgetf_CONSTRUCTOR((l_commonStrings)))
+        jdis = jm_putF_3__hSOS__xString_LogUtil_String((l_logUtil), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0, jr_str("PropertyInitUtil: ")), (l_value))), (l_logUtil), jgetf_CONSTRUCTOR((l_commonStrings)))
         IF (jexc <> 0) THEN
             PropertyInitUtil__s_getInstance_1__pI = 0
             EXIT FUNCTION

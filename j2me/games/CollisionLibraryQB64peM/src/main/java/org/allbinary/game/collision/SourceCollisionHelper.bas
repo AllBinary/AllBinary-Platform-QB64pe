@@ -54,16 +54,16 @@ FUNCTION SourceCollisionHelper__new_1&& (p_layerInterface AS _INTEGER64)
     SourceCollisionHelper__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SourceCollisionHelper__m_isCollidable_1__pO&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64)
+FUNCTION SourceCollisionHelper__m_isCollidable_1__pO__xCollidableCompositeLayer&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64)
     DIM l_layerInterface AS _INTEGER64
     l_layerInterface = p_layerInterface
         IF (SourceCollisionHelper__uget_sourceLayerInterface((this)) <> l_layerInterface) THEN
-            SourceCollisionHelper__m_isCollidable_1__pO = 1
+            SourceCollisionHelper__m_isCollidable_1__pO__xCollidableCompositeLayer = 1
             EXIT FUNCTION
         END IF
-        SourceCollisionHelper__m_isCollidable_1__pO = 0
+        SourceCollisionHelper__m_isCollidable_1__pO__xCollidableCompositeLayer = 0
         EXIT FUNCTION
-    SourceCollisionHelper__m_isCollidable_1__pO = 0
+    SourceCollisionHelper__m_isCollidable_1__pO__xCollidableCompositeLayer = 0
     EXIT FUNCTION
 END FUNCTION
 

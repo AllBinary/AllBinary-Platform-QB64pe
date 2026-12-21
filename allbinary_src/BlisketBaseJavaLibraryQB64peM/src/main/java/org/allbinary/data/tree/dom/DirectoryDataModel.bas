@@ -45,7 +45,7 @@ FUNCTION DirectoryDataModel__init_1&& (this AS _INTEGER64, p_file AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = DirectoryDataModel__initFields((this))
-        jdis = DirectoryDataModel__uset_fileBasicArrayList((this), jm_search_1__hO(Directory__s_getInstance_0, (l_file)))
+        jdis = DirectoryDataModel__uset_fileBasicArrayList((this), jm_search_1__hO__xAbFile(Directory__s_getInstance_0, (l_file)))
         IF (jexc <> 0) THEN
             DirectoryDataModel__init_1 = 0
             EXIT FUNCTION
@@ -82,11 +82,11 @@ FUNCTION DirectoryDataModel__m_getTransformInfoInterface_0&& (this AS _INTEGER64
     DirectoryDataModel__m_getTransformInfoInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DirectoryDataModel__m_setTransformDocumentInterface_1__pO&& (this AS _INTEGER64, p_transformDocumentInterface AS _INTEGER64)
+FUNCTION DirectoryDataModel__m_setTransformDocumentInterface_1__pO__xTransformDocumentInterface&& (this AS _INTEGER64, p_transformDocumentInterface AS _INTEGER64)
     DIM l_transformDocumentInterface AS _INTEGER64
     l_transformDocumentInterface = p_transformDocumentInterface
         jdis = DirectoryDataModel__uset_transformDocumentInterface((this), (l_transformDocumentInterface))
-    DirectoryDataModel__m_setTransformDocumentInterface_1__pO = 0
+    DirectoryDataModel__m_setTransformDocumentInterface_1__pO__xTransformDocumentInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DirectoryDataModel__m_getTransformDocumentInterface_0&& (this AS _INTEGER64)
@@ -95,7 +95,7 @@ FUNCTION DirectoryDataModel__m_getTransformDocumentInterface_0&& (this AS _INTEG
     DirectoryDataModel__m_getTransformDocumentInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DirectoryDataModel__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION DirectoryDataModel__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_dirNode AS _INTEGER64
     DIM l_size AS _INTEGER64
@@ -106,12 +106,12 @@ FUNCTION DirectoryDataModel__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document
     l_document = p_document
         l_dirNode = jm_createElement_1__hS((l_document), jr_str("dir"))
         IF (jexc <> 0) THEN
-            DirectoryDataModel__m_toXmlNode_1__pO = 0
+            DirectoryDataModel__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_size = jm_size_0(DirectoryDataModel__uget_fileBasicArrayList((this)))
         IF (jexc <> 0) THEN
-            DirectoryDataModel__m_toXmlNode_1__pO = 0
+            DirectoryDataModel__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_nextFile = 0
@@ -131,22 +131,22 @@ FUNCTION DirectoryDataModel__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_fileNode = jm_toXmlNode_1__hO(FileDomDataModel__new_1((l_nextFile)), (l_document))
+            l_fileNode = jm_toXmlNode_1__hO__xDocument(FileDomDataModel__new_1((l_nextFile)), (l_document))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hO((l_dirNode), (l_fileNode))
+            jdis = jm_appendChild_1__hO__xNode((l_dirNode), (l_fileNode))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            DirectoryDataModel__m_toXmlNode_1__pO = 0
+            DirectoryDataModel__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        DirectoryDataModel__m_toXmlNode_1__pO = l_dirNode
+        DirectoryDataModel__m_toXmlNode_1__pO__xDocument = l_dirNode
         EXIT FUNCTION
-    DirectoryDataModel__m_toXmlNode_1__pO = 0
+    DirectoryDataModel__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DirectoryDataModel__m_toXmlDoc_0&& (this AS _INTEGER64)
@@ -162,7 +162,7 @@ FUNCTION DirectoryDataModel__m_view_0&& (this AS _INTEGER64)
             DirectoryDataModel__m_view_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hO(jm_getBaseNode_0(jm_getTransformDocumentInterface_0((this))), (l_node))
+        jdis = jm_appendChild_1__hO__xNode(jm_getBaseNode_0(jm_getTransformDocumentInterface_0((this))), (l_node))
         IF (jexc <> 0) THEN
             DirectoryDataModel__m_view_0 = 0
             EXIT FUNCTION

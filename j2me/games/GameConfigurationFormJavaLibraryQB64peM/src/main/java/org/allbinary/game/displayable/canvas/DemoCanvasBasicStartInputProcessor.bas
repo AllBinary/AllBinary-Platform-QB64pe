@@ -88,7 +88,7 @@ FUNCTION DemoCanvasBasicStartInputProcessor__m_processInputList_0&& (this AS _IN
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_putF_3__hSOS(DemoCanvasBasicStartInputProcessor__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("Start GameKey: ")), jm_toString_1__hO(StringUtil__s_getInstance_0, (l_gameKeyEvent)))), (this), jgetf_PROCESS_INPUT(GameInputStrings__s_getInstance_0))
+            jdis = jm_putF_3__hSOS(DemoCanvasBasicStartInputProcessor__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("Start GameKey: ")), jm_toString_1__hO__xGameKeyEvent(StringUtil__s_getInstance_0, (l_gameKeyEvent)))), (this), jgetf_PROCESS_INPUT(GameInputStrings__s_getInstance_0))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

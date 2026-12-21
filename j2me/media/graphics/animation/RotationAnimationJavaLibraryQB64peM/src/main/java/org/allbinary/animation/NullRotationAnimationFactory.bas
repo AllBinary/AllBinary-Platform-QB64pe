@@ -91,18 +91,18 @@ FUNCTION NullRotationAnimationFactory__m_getInstance_1__pI&& (this AS _INTEGER64
     NullRotationAnimationFactory__m_getInstance_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullRotationAnimationFactory__m_getInstanceAnimation_1__pO&& (this AS _INTEGER64, p_animationInterface AS _INTEGER64)
+FUNCTION NullRotationAnimationFactory__m_getInstanceAnimation_1__pO__xAnimation&& (this AS _INTEGER64, p_animationInterface AS _INTEGER64)
     DIM l_animationInterface AS _INTEGER64
     l_animationInterface = p_animationInterface
-        NullRotationAnimationFactory__m_getInstanceAnimation_1__pO = NullRotationAnimationFactory__uget_NULL_ANIMATION((this))
+        NullRotationAnimationFactory__m_getInstanceAnimation_1__pO__xAnimation = NullRotationAnimationFactory__uget_NULL_ANIMATION((this))
         EXIT FUNCTION
-    NullRotationAnimationFactory__m_getInstanceAnimation_1__pO = 0
+    NullRotationAnimationFactory__m_getInstanceAnimation_1__pO__xAnimation = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullRotationAnimationFactory__m_setInitialScale_1__pO&& (this AS _INTEGER64, p_scaleProperties AS _INTEGER64)
+FUNCTION NullRotationAnimationFactory__m_setInitialScale_1__pO__xScaleProperties&& (this AS _INTEGER64, p_scaleProperties AS _INTEGER64)
     DIM l_scaleProperties AS _INTEGER64
     l_scaleProperties = p_scaleProperties
-    NullRotationAnimationFactory__m_setInitialScale_1__pO = 0
+    NullRotationAnimationFactory__m_setInitialScale_1__pO__xScaleProperties = 0
     EXIT FUNCTION
 END FUNCTION
 

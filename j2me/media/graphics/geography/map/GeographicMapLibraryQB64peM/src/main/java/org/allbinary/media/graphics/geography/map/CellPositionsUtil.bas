@@ -82,7 +82,7 @@ FUNCTION CellPositionsUtil__s_getInstance_0&&
     CellPositionsUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CellPositionsUtil__m_getAll_5__pOOIIO&& (this AS _INTEGER64, p_geographicMapInterface AS _INTEGER64, p_topRightGeographicMapCellPosition AS _INTEGER64, p_columns AS _INTEGER64, p_rows AS _INTEGER64, p_reusableList AS _INTEGER64)
+FUNCTION CellPositionsUtil__m_getAll_5__pOOIIO__xBasicGeographicMap_GeographicMapCellPosition_int_int_BasicArrayList&& (this AS _INTEGER64, p_geographicMapInterface AS _INTEGER64, p_topRightGeographicMapCellPosition AS _INTEGER64, p_columns AS _INTEGER64, p_rows AS _INTEGER64, p_reusableList AS _INTEGER64)
     DIM l_geographicMapInterface AS _INTEGER64
     DIM l_topRightGeographicMapCellPosition AS _INTEGER64
     DIM l_columns AS _INTEGER64
@@ -103,26 +103,26 @@ FUNCTION CellPositionsUtil__m_getAll_5__pOOIIO&& (this AS _INTEGER64, p_geograph
     l_reusableList = p_reusableList
         jdis = jm_clear_0((l_reusableList))
         IF (jexc <> 0) THEN
-            CellPositionsUtil__m_getAll_5__pOOIIO = 0
+            CellPositionsUtil__m_getAll_5__pOOIIO__xBasicGeographicMap_GeographicMapCellPosition_int_int_BasicArrayList = 0
             EXIT FUNCTION
         END IF
         l_geographicMapCellPositionFactory = jm_getGeographicMapCellPositionFactory_0((l_geographicMapInterface))
         IF (jexc <> 0) THEN
-            CellPositionsUtil__m_getAll_5__pOOIIO = 0
+            CellPositionsUtil__m_getAll_5__pOOIIO__xBasicGeographicMap_GeographicMapCellPosition_int_int_BasicArrayList = 0
             EXIT FUNCTION
         END IF
         l_lastColumn = ji((jm_getColumn_0((l_topRightGeographicMapCellPosition)) + l_columns))
         IF (jexc <> 0) THEN
-            CellPositionsUtil__m_getAll_5__pOOIIO = 0
+            CellPositionsUtil__m_getAll_5__pOOIIO__xBasicGeographicMap_GeographicMapCellPosition_int_int_BasicArrayList = 0
             EXIT FUNCTION
         END IF
         l_lastRow = ji((jm_getRow_0((l_topRightGeographicMapCellPosition)) + l_rows))
         IF (jexc <> 0) THEN
-            CellPositionsUtil__m_getAll_5__pOOIIO = 0
+            CellPositionsUtil__m_getAll_5__pOOIIO__xBasicGeographicMap_GeographicMapCellPosition_int_int_BasicArrayList = 0
             EXIT FUNCTION
         END IF
         IF ((((l_columns > 1) _ANDALSO (l_lastColumn > jm_getColumns_0(jm_getAllBinaryTiledLayer_0((l_geographicMapInterface)))))) _ORELSE (((l_rows > 1) _ANDALSO (l_lastRow > jm_getRows_0(jm_getAllBinaryTiledLayer_0((l_geographicMapInterface))))))) THEN
-            CellPositionsUtil__m_getAll_5__pOOIIO = l_reusableList
+            CellPositionsUtil__m_getAll_5__pOOIIO__xBasicGeographicMap_GeographicMapCellPosition_int_int_BasicArrayList = l_reusableList
             EXIT FUNCTION
         END IF
         
@@ -151,7 +151,7 @@ FUNCTION CellPositionsUtil__m_getAll_5__pOOIIO&& (this AS _INTEGER64, p_geograph
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_add_1__hO((l_reusableList), (l_geographicMapCellPosition))
+                jdis = jm_add_1__hO__xGeographicMapCellPosition((l_reusableList), (l_geographicMapCellPosition))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -161,15 +161,15 @@ FUNCTION CellPositionsUtil__m_getAll_5__pOOIIO&& (this AS _INTEGER64, p_geograph
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            CellPositionsUtil__m_getAll_5__pOOIIO = 0
+            CellPositionsUtil__m_getAll_5__pOOIIO__xBasicGeographicMap_GeographicMapCellPosition_int_int_BasicArrayList = 0
             EXIT FUNCTION
         END IF
-        CellPositionsUtil__m_getAll_5__pOOIIO = l_reusableList
+        CellPositionsUtil__m_getAll_5__pOOIIO__xBasicGeographicMap_GeographicMapCellPosition_int_int_BasicArrayList = l_reusableList
         EXIT FUNCTION
-    CellPositionsUtil__m_getAll_5__pOOIIO = 0
+    CellPositionsUtil__m_getAll_5__pOOIIO__xBasicGeographicMap_GeographicMapCellPosition_int_int_BasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CellPositionsUtil__m_getAllSurrounding_3__pOOO&& (this AS _INTEGER64, p_geographicMapInterface AS _INTEGER64, p_occupyList AS _INTEGER64, p_reusableList AS _INTEGER64)
+FUNCTION CellPositionsUtil__m_getAllSurrounding_3__pOOO__xBasicGeographicMap_BasicArrayList_BasicArrayList&& (this AS _INTEGER64, p_geographicMapInterface AS _INTEGER64, p_occupyList AS _INTEGER64, p_reusableList AS _INTEGER64)
     DIM l_geographicMapInterface AS _INTEGER64
     DIM l_occupyList AS _INTEGER64
     DIM l_reusableList AS _INTEGER64
@@ -185,7 +185,7 @@ FUNCTION CellPositionsUtil__m_getAllSurrounding_3__pOOO&& (this AS _INTEGER64, p
     l_reusableList = p_reusableList
         jdis = jm_clear_0((l_reusableList))
         IF (jexc <> 0) THEN
-            CellPositionsUtil__m_getAllSurrounding_3__pOOO = 0
+            CellPositionsUtil__m_getAllSurrounding_3__pOOO__xBasicGeographicMap_BasicArrayList_BasicArrayList = 0
             EXIT FUNCTION
         END IF
         
@@ -222,8 +222,8 @@ FUNCTION CellPositionsUtil__m_getAllSurrounding_3__pOOO&& (this AS _INTEGER64, p
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF ((jnot(jm_contains_1__hO((l_reusableList), (l_geographicMapCellPosition))) <> 0) _ANDALSO (jnot(jm_contains_1__hO((l_occupyList), (l_geographicMapCellPosition))) <> 0)) THEN
-                    jdis = jm_add_1__hO((l_reusableList), (l_geographicMapCellPosition))
+                IF ((jnot(jm_contains_1__hO__xGeographicMapCellPosition((l_reusableList), (l_geographicMapCellPosition))) <> 0) _ANDALSO (jnot(jm_contains_1__hO__xGeographicMapCellPosition((l_occupyList), (l_geographicMapCellPosition))) <> 0)) THEN
+                    jdis = jm_add_1__hO__xGeographicMapCellPosition((l_reusableList), (l_geographicMapCellPosition))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -234,15 +234,15 @@ FUNCTION CellPositionsUtil__m_getAllSurrounding_3__pOOO&& (this AS _INTEGER64, p
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            CellPositionsUtil__m_getAllSurrounding_3__pOOO = 0
+            CellPositionsUtil__m_getAllSurrounding_3__pOOO__xBasicGeographicMap_BasicArrayList_BasicArrayList = 0
             EXIT FUNCTION
         END IF
-        CellPositionsUtil__m_getAllSurrounding_3__pOOO = l_reusableList
+        CellPositionsUtil__m_getAllSurrounding_3__pOOO__xBasicGeographicMap_BasicArrayList_BasicArrayList = l_reusableList
         EXIT FUNCTION
-    CellPositionsUtil__m_getAllSurrounding_3__pOOO = 0
+    CellPositionsUtil__m_getAllSurrounding_3__pOOO__xBasicGeographicMap_BasicArrayList_BasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CellPositionsUtil__m_getAllSurroundingAt_3__pOOO&& (this AS _INTEGER64, p_geographicMapInterface AS _INTEGER64, p_layerGeographicMapCellPosition AS _INTEGER64, p_reusableSurroundingList AS _INTEGER64)
+FUNCTION CellPositionsUtil__m_getAllSurroundingAt_3__pOOO__xBasicGeographicMap_GeographicMapCellPosition_BasicArrayList&& (this AS _INTEGER64, p_geographicMapInterface AS _INTEGER64, p_layerGeographicMapCellPosition AS _INTEGER64, p_reusableSurroundingList AS _INTEGER64)
     DIM l_geographicMapInterface AS _INTEGER64
     DIM l_layerGeographicMapCellPosition AS _INTEGER64
     DIM l_reusableSurroundingList AS _INTEGER64
@@ -258,17 +258,17 @@ FUNCTION CellPositionsUtil__m_getAllSurroundingAt_3__pOOO&& (this AS _INTEGER64,
     l_reusableSurroundingList = p_reusableSurroundingList
         jdis = jm_clear_0((l_reusableSurroundingList))
         IF (jexc <> 0) THEN
-            CellPositionsUtil__m_getAllSurroundingAt_3__pOOO = 0
+            CellPositionsUtil__m_getAllSurroundingAt_3__pOOO__xBasicGeographicMap_GeographicMapCellPosition_BasicArrayList = 0
             EXIT FUNCTION
         END IF
         l_geographicMapCellPositionFactory = jm_getGeographicMapCellPositionFactory_0((l_geographicMapInterface))
         IF (jexc <> 0) THEN
-            CellPositionsUtil__m_getAllSurroundingAt_3__pOOO = 0
+            CellPositionsUtil__m_getAllSurroundingAt_3__pOOO__xBasicGeographicMap_GeographicMapCellPosition_BasicArrayList = 0
             EXIT FUNCTION
         END IF
         l_tiledLayer = jm_getAllBinaryTiledLayer_0((l_geographicMapInterface))
         IF (jexc <> 0) THEN
-            CellPositionsUtil__m_getAllSurroundingAt_3__pOOO = 0
+            CellPositionsUtil__m_getAllSurroundingAt_3__pOOO__xBasicGeographicMap_GeographicMapCellPosition_BasicArrayList = 0
             EXIT FUNCTION
         END IF
         l_row = 0
@@ -297,19 +297,19 @@ FUNCTION CellPositionsUtil__m_getAllSurroundingAt_3__pOOO&& (this AS _INTEGER64,
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_add_1__hO((l_reusableSurroundingList), (l_geographicMapCellPosition))
+                jdis = jm_add_1__hO__xGeographicMapCellPosition((l_reusableSurroundingList), (l_geographicMapCellPosition))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            CellPositionsUtil__m_getAllSurroundingAt_3__pOOO = 0
+            CellPositionsUtil__m_getAllSurroundingAt_3__pOOO__xBasicGeographicMap_GeographicMapCellPosition_BasicArrayList = 0
             EXIT FUNCTION
         END IF
-        CellPositionsUtil__m_getAllSurroundingAt_3__pOOO = l_reusableSurroundingList
+        CellPositionsUtil__m_getAllSurroundingAt_3__pOOO__xBasicGeographicMap_GeographicMapCellPosition_BasicArrayList = l_reusableSurroundingList
         EXIT FUNCTION
-    CellPositionsUtil__m_getAllSurroundingAt_3__pOOO = 0
+    CellPositionsUtil__m_getAllSurroundingAt_3__pOOO__xBasicGeographicMap_GeographicMapCellPosition_BasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
 

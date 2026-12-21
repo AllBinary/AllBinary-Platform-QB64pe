@@ -71,7 +71,7 @@ FUNCTION AlphaProcessor__s_getInstance_0&&
     AlphaProcessor__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AlphaProcessor__m_setAlpha_4__pOOOI&& (this AS _INTEGER64, p_imageModifierUtil AS _INTEGER64, p_originalImage AS _INTEGER64, p_imageToShow AS _INTEGER64, p_alpha AS _INTEGER64)
+FUNCTION AlphaProcessor__m_setAlpha_4__pOOOI__xImageModifierUtil_Image_Image_int&& (this AS _INTEGER64, p_imageModifierUtil AS _INTEGER64, p_originalImage AS _INTEGER64, p_imageToShow AS _INTEGER64, p_alpha AS _INTEGER64)
     DIM l_imageModifierUtil AS _INTEGER64
     DIM l_originalImage AS _INTEGER64
     DIM l_imageToShow AS _INTEGER64
@@ -80,12 +80,12 @@ FUNCTION AlphaProcessor__m_setAlpha_4__pOOOI&& (this AS _INTEGER64, p_imageModif
     l_originalImage = p_originalImage
     l_imageToShow = p_imageToShow
     l_alpha = p_alpha
-        jdis = jm_setAlpha3_2__hOI((l_imageModifierUtil), (l_imageToShow), (l_alpha))
+        jdis = jm_setAlpha3_2__hOI__xImage_int((l_imageModifierUtil), (l_imageToShow), (l_alpha))
         IF (jexc <> 0) THEN
-            AlphaProcessor__m_setAlpha_4__pOOOI = 0
+            AlphaProcessor__m_setAlpha_4__pOOOI__xImageModifierUtil_Image_Image_int = 0
             EXIT FUNCTION
         END IF
-    AlphaProcessor__m_setAlpha_4__pOOOI = 0
+    AlphaProcessor__m_setAlpha_4__pOOOI__xImageModifierUtil_Image_Image_int = 0
     EXIT FUNCTION
 END FUNCTION
 

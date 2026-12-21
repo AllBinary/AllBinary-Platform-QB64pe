@@ -76,11 +76,11 @@ FUNCTION TileLayerPositionIntoViewPosition__m_getZ_0&& (this AS _INTEGER64)
     TileLayerPositionIntoViewPosition__m_getZ_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TileLayerPositionIntoViewPosition__m_setTiledLayer_1__pO&& (this AS _INTEGER64, p_tiledLayer AS _INTEGER64)
+FUNCTION TileLayerPositionIntoViewPosition__m_setTiledLayer_1__pO__xAllBinaryTiledLayer&& (this AS _INTEGER64, p_tiledLayer AS _INTEGER64)
     DIM l_tiledLayer AS _INTEGER64
     l_tiledLayer = p_tiledLayer
         jdis = TileLayerPositionIntoViewPosition__uset_tiledLayer((this), (l_tiledLayer))
-    TileLayerPositionIntoViewPosition__m_setTiledLayer_1__pO = 0
+    TileLayerPositionIntoViewPosition__m_setTiledLayer_1__pO__xAllBinaryTiledLayer = 0
     EXIT FUNCTION
 END FUNCTION
 

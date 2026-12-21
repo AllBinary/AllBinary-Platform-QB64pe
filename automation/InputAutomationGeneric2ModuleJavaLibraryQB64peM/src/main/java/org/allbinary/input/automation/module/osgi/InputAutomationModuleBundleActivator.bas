@@ -77,44 +77,44 @@ FUNCTION InputAutomationModuleBundleActivator__m_init_0&& (this AS _INTEGER64)
     InputAutomationModuleBundleActivator__m_init_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationModuleBundleActivator__m_getInputAutomationConfigurationModuleChangeListener_1__pO&& (this AS _INTEGER64, p_context AS _INTEGER64)
+FUNCTION InputAutomationModuleBundleActivator__m_getInputAutomationConfigurationModuleChangeListener_1__pO__xBundleContext&& (this AS _INTEGER64, p_context AS _INTEGER64)
     DIM l_context AS _INTEGER64
     DIM l_serviceReference AS _INTEGER64
     DIM l_inputAutomationConfigurationModuleChangeListener AS _INTEGER64
     l_context = p_context
         l_serviceReference = jm_getServiceReference_1__hS((l_context), jm_getName_0(jr_str("InputAutomationConfigurationModuleChangeListener")))
         IF (jexc <> 0) THEN
-            InputAutomationModuleBundleActivator__m_getInputAutomationConfigurationModuleChangeListener_1__pO = 0
+            InputAutomationModuleBundleActivator__m_getInputAutomationConfigurationModuleChangeListener_1__pO__xBundleContext = 0
             EXIT FUNCTION
         END IF
         IF (l_serviceReference <> 0) THEN
-            l_inputAutomationConfigurationModuleChangeListener = jm_getService_1__hO((l_context), (l_serviceReference))
+            l_inputAutomationConfigurationModuleChangeListener = jm_getService_1__hO__xServiceReference((l_context), (l_serviceReference))
             IF (jexc <> 0) THEN
-                InputAutomationModuleBundleActivator__m_getInputAutomationConfigurationModuleChangeListener_1__pO = 0
+                InputAutomationModuleBundleActivator__m_getInputAutomationConfigurationModuleChangeListener_1__pO__xBundleContext = 0
                 EXIT FUNCTION
             END IF
             IF (l_inputAutomationConfigurationModuleChangeListener = 0) THEN
                 jdis = jthrow(Exception__new_1(jr_str("No Service For ServiceReference")))
             IF (jexc <> 0) THEN
-                InputAutomationModuleBundleActivator__m_getInputAutomationConfigurationModuleChangeListener_1__pO = 0
+                InputAutomationModuleBundleActivator__m_getInputAutomationConfigurationModuleChangeListener_1__pO__xBundleContext = 0
                 EXIT FUNCTION
             END IF
             END IF
-            InputAutomationModuleBundleActivator__m_getInputAutomationConfigurationModuleChangeListener_1__pO = l_inputAutomationConfigurationModuleChangeListener
+            InputAutomationModuleBundleActivator__m_getInputAutomationConfigurationModuleChangeListener_1__pO__xBundleContext = l_inputAutomationConfigurationModuleChangeListener
             EXIT FUNCTION
         ELSE
             jdis = jm_putF_3__hSOS(InputAutomationModuleBundleActivator__uget_logUtil((this)), jr_concat(jr_str("No ServiceReference: "), jm_getName_0(jr_str("InputAutomationConfigurationModuleChangeListener"))), (this), jr_str("addModules"))
             IF (jexc <> 0) THEN
-                InputAutomationModuleBundleActivator__m_getInputAutomationConfigurationModuleChangeListener_1__pO = 0
+                InputAutomationModuleBundleActivator__m_getInputAutomationConfigurationModuleChangeListener_1__pO__xBundleContext = 0
                 EXIT FUNCTION
             END IF
-            InputAutomationModuleBundleActivator__m_getInputAutomationConfigurationModuleChangeListener_1__pO = 0
+            InputAutomationModuleBundleActivator__m_getInputAutomationConfigurationModuleChangeListener_1__pO__xBundleContext = 0
             EXIT FUNCTION
         END IF
-    InputAutomationModuleBundleActivator__m_getInputAutomationConfigurationModuleChangeListener_1__pO = 0
+    InputAutomationModuleBundleActivator__m_getInputAutomationConfigurationModuleChangeListener_1__pO__xBundleContext = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationModuleBundleActivator__m_addModules_1__pO&& (this AS _INTEGER64, p_context AS _INTEGER64)
+FUNCTION InputAutomationModuleBundleActivator__m_addModules_1__pO__xBundleContext&& (this AS _INTEGER64, p_context AS _INTEGER64)
     DIM l_context AS _INTEGER64
     DIM l_inputAutomationConfigurationModuleChangeListener AS _INTEGER64
     DIM l_index AS _INTEGER64
@@ -127,7 +127,7 @@ FUNCTION InputAutomationModuleBundleActivator__m_addModules_1__pO&& (this AS _IN
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_inputAutomationConfigurationModuleChangeListener = jm_getInputAutomationConfigurationModuleChangeListener_1__hO((this), (l_context))
+            l_inputAutomationConfigurationModuleChangeListener = jm_getInputAutomationConfigurationModuleChangeListener_1__hO__xBundleContext((this), (l_context))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -147,7 +147,7 @@ FUNCTION InputAutomationModuleBundleActivator__m_addModules_1__pO&& (this AS _IN
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_onAdd_1__hO((l_inputAutomationConfigurationModuleChangeListener), (l_inputAutomationConfigurationModuleChangeEvent))
+                    jdis = jm_onAdd_1__hO__xInputAutomationConfigurationModuleChangeEvent((l_inputAutomationConfigurationModuleChangeListener), (l_inputAutomationConfigurationModuleChangeEvent))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -163,29 +163,29 @@ FUNCTION InputAutomationModuleBundleActivator__m_addModules_1__pO&& (this AS _IN
             jexc = 0
             jdis = jm_putF_3__hSOS(InputAutomationModuleBundleActivator__uget_logUtil((this)), jgetf_EXCEPTION(InputAutomationModuleBundleActivator__uget_commonStrings((this))), (this), jr_str("addModules"))
             IF (jexc <> 0) THEN
-                InputAutomationModuleBundleActivator__m_addModules_1__pO = 0
+                InputAutomationModuleBundleActivator__m_addModules_1__pO__xBundleContext = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            InputAutomationModuleBundleActivator__m_addModules_1__pO = 0
+            InputAutomationModuleBundleActivator__m_addModules_1__pO__xBundleContext = 0
             EXIT FUNCTION
         END IF
-    InputAutomationModuleBundleActivator__m_addModules_1__pO = 0
+    InputAutomationModuleBundleActivator__m_addModules_1__pO__xBundleContext = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationModuleBundleActivator__m_registerAsService_1__pO&& (this AS _INTEGER64, p_bundleContext AS _INTEGER64)
+FUNCTION InputAutomationModuleBundleActivator__m_registerAsService_1__pO__xBundleContext&& (this AS _INTEGER64, p_bundleContext AS _INTEGER64)
     DIM l_bundleContext AS _INTEGER64
     l_bundleContext = p_bundleContext
         jdis = OSGIActivatorUtil__s_registerAsService_3__hOOS((l_bundleContext), InputAutomationModuleBundleActivator__u_getServiceFactory_0((this)), jm_getName_0(jr_str("InputAutomationModuleServiceInterface")))
         IF (jexc <> 0) THEN
-            InputAutomationModuleBundleActivator__m_registerAsService_1__pO = 0
+            InputAutomationModuleBundleActivator__m_registerAsService_1__pO__xBundleContext = 0
             EXIT FUNCTION
         END IF
-    InputAutomationModuleBundleActivator__m_registerAsService_1__pO = 0
+    InputAutomationModuleBundleActivator__m_registerAsService_1__pO__xBundleContext = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationModuleBundleActivator__m_removeModules_1__pO&& (this AS _INTEGER64, p_context AS _INTEGER64)
+FUNCTION InputAutomationModuleBundleActivator__m_removeModules_1__pO__xBundleContext&& (this AS _INTEGER64, p_context AS _INTEGER64)
     DIM l_context AS _INTEGER64
     DIM l_inputAutomationConfigurationModuleChangeListener AS _INTEGER64
     DIM l_index AS _INTEGER64
@@ -198,7 +198,7 @@ FUNCTION InputAutomationModuleBundleActivator__m_removeModules_1__pO&& (this AS 
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_inputAutomationConfigurationModuleChangeListener = jm_getInputAutomationConfigurationModuleChangeListener_1__hO((this), (l_context))
+            l_inputAutomationConfigurationModuleChangeListener = jm_getInputAutomationConfigurationModuleChangeListener_1__hO__xBundleContext((this), (l_context))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -218,7 +218,7 @@ FUNCTION InputAutomationModuleBundleActivator__m_removeModules_1__pO&& (this AS 
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_onRemove_1__hO((l_inputAutomationConfigurationModuleChangeListener), (l_inputAutomationConfigurationModuleChangeEvent))
+                    jdis = jm_onRemove_1__hO__xInputAutomationConfigurationModuleChangeEvent((l_inputAutomationConfigurationModuleChangeListener), (l_inputAutomationConfigurationModuleChangeEvent))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -234,52 +234,52 @@ FUNCTION InputAutomationModuleBundleActivator__m_removeModules_1__pO&& (this AS 
             jexc = 0
             jdis = jm_putF_3__hSOS(InputAutomationModuleBundleActivator__uget_logUtil((this)), jgetf_EXCEPTION(InputAutomationModuleBundleActivator__uget_commonStrings((this))), (this), jr_str("removeModules"))
             IF (jexc <> 0) THEN
-                InputAutomationModuleBundleActivator__m_removeModules_1__pO = 0
+                InputAutomationModuleBundleActivator__m_removeModules_1__pO__xBundleContext = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            InputAutomationModuleBundleActivator__m_removeModules_1__pO = 0
+            InputAutomationModuleBundleActivator__m_removeModules_1__pO__xBundleContext = 0
             EXIT FUNCTION
         END IF
-    InputAutomationModuleBundleActivator__m_removeModules_1__pO = 0
+    InputAutomationModuleBundleActivator__m_removeModules_1__pO__xBundleContext = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationModuleBundleActivator__m_start_1__pO&& (this AS _INTEGER64, p_context AS _INTEGER64)
+FUNCTION InputAutomationModuleBundleActivator__m_start_1__pO__xBundleContext&& (this AS _INTEGER64, p_context AS _INTEGER64)
     DIM l_context AS _INTEGER64
     l_context = p_context
         jdis = jm_putF_3__hSOS(InputAutomationModuleBundleActivator__uget_logUtil((this)), jgetf_START(InputAutomationModuleBundleActivator__uget_commonStrings((this))), (this), jgetf_START(InputAutomationModuleBundleActivator__uget_commonStrings((this))))
         IF (jexc <> 0) THEN
-            InputAutomationModuleBundleActivator__m_start_1__pO = 0
+            InputAutomationModuleBundleActivator__m_start_1__pO__xBundleContext = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addModules_1__hO((this), (l_context))
+        jdis = jm_addModules_1__hO__xBundleContext((this), (l_context))
         IF (jexc <> 0) THEN
-            InputAutomationModuleBundleActivator__m_start_1__pO = 0
+            InputAutomationModuleBundleActivator__m_start_1__pO__xBundleContext = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_registerAsService_1__hO((this), (l_context))
+        jdis = jm_registerAsService_1__hO__xBundleContext((this), (l_context))
         IF (jexc <> 0) THEN
-            InputAutomationModuleBundleActivator__m_start_1__pO = 0
+            InputAutomationModuleBundleActivator__m_start_1__pO__xBundleContext = 0
             EXIT FUNCTION
         END IF
-    InputAutomationModuleBundleActivator__m_start_1__pO = 0
+    InputAutomationModuleBundleActivator__m_start_1__pO__xBundleContext = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationModuleBundleActivator__m_stop_1__pO&& (this AS _INTEGER64, p_context AS _INTEGER64)
+FUNCTION InputAutomationModuleBundleActivator__m_stop_1__pO__xBundleContext&& (this AS _INTEGER64, p_context AS _INTEGER64)
     DIM l_context AS _INTEGER64
     l_context = p_context
         jdis = jm_putF_3__hSOS(InputAutomationModuleBundleActivator__uget_logUtil((this)), jgetf_START(InputAutomationModuleBundleActivator__uget_commonStrings((this))), (this), jr_str("stop"))
         IF (jexc <> 0) THEN
-            InputAutomationModuleBundleActivator__m_stop_1__pO = 0
+            InputAutomationModuleBundleActivator__m_stop_1__pO__xBundleContext = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_removeModules_1__hO((this), (l_context))
+        jdis = jm_removeModules_1__hO__xBundleContext((this), (l_context))
         IF (jexc <> 0) THEN
-            InputAutomationModuleBundleActivator__m_stop_1__pO = 0
+            InputAutomationModuleBundleActivator__m_stop_1__pO__xBundleContext = 0
             EXIT FUNCTION
         END IF
-    InputAutomationModuleBundleActivator__m_stop_1__pO = 0
+    InputAutomationModuleBundleActivator__m_stop_1__pO__xBundleContext = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputAutomationModuleBundleActivator__m_getInputAutomationModuleInterface_0&& (this AS _INTEGER64)
@@ -288,11 +288,11 @@ FUNCTION InputAutomationModuleBundleActivator__m_getInputAutomationModuleInterfa
     InputAutomationModuleBundleActivator__m_getInputAutomationModuleInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationModuleBundleActivator__m_setInputAutomationModuleInterface_1__pA&& (this AS _INTEGER64, p_inputAutomationModuleInterface AS _INTEGER64)
+FUNCTION InputAutomationModuleBundleActivator__m_setInputAutomationModuleInterface_1__pA__xInputAutomationModuleFactoryInterfaceA&& (this AS _INTEGER64, p_inputAutomationModuleInterface AS _INTEGER64)
     DIM l_inputAutomationModuleInterface AS _INTEGER64
     l_inputAutomationModuleInterface = p_inputAutomationModuleInterface
         jdis = InputAutomationModuleBundleActivator__uset_inputAutomationModuleInterface((this), (l_inputAutomationModuleInterface))
-    InputAutomationModuleBundleActivator__m_setInputAutomationModuleInterface_1__pA = 0
+    InputAutomationModuleBundleActivator__m_setInputAutomationModuleInterface_1__pA__xInputAutomationModuleFactoryInterfaceA = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputAutomationModuleBundleActivator__m_getServiceFactory_0&& (this AS _INTEGER64)
@@ -301,11 +301,11 @@ FUNCTION InputAutomationModuleBundleActivator__m_getServiceFactory_0&& (this AS 
     InputAutomationModuleBundleActivator__m_getServiceFactory_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationModuleBundleActivator__m_setServiceFactory_1__pO&& (this AS _INTEGER64, p_serviceObject AS _INTEGER64)
+FUNCTION InputAutomationModuleBundleActivator__m_setServiceFactory_1__pO__xServiceFactory&& (this AS _INTEGER64, p_serviceObject AS _INTEGER64)
     DIM l_serviceObject AS _INTEGER64
     l_serviceObject = p_serviceObject
         jdis = InputAutomationModuleBundleActivator__uset_serviceFactory((this), (l_serviceObject))
-    InputAutomationModuleBundleActivator__m_setServiceFactory_1__pO = 0
+    InputAutomationModuleBundleActivator__m_setServiceFactory_1__pO__xServiceFactory = 0
     EXIT FUNCTION
 END FUNCTION
 

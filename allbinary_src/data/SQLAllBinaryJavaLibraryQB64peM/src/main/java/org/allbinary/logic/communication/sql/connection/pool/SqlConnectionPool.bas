@@ -245,11 +245,11 @@ FUNCTION SqlConnectionPool__m_get_1__pS&& (this AS _INTEGER64, p_url AS _INTEGER
                         EXIT DO
                     END IF
                     IF (jnot(jm_isClosed_0((l_sqlConnection))) <> 0) THEN
-                        jdis = jm_remove_1__hO((l_connectionVector), (l_sqlConnection))
+                        jdis = jm_remove_1__hO__xConnection((l_connectionVector), (l_sqlConnection))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
-                        jdis = jm_put_2__hSO(SqlConnectionPool__uget_connectionHashMap((this)), (l_url), (l_connectionVector))
+                        jdis = jm_put_2__hSO__xString_BasicArrayList(SqlConnectionPool__uget_connectionHashMap((this)), (l_url), (l_connectionVector))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
@@ -325,7 +325,7 @@ FUNCTION SqlConnectionPool__m_get_1__pS&& (this AS _INTEGER64, p_url AS _INTEGER
     SqlConnectionPool__m_get_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SqlConnectionPool__m_add_2__pSO&& (this AS _INTEGER64, p_url AS _INTEGER64, p_sqlConnection AS _INTEGER64)
+FUNCTION SqlConnectionPool__m_add_2__pSO__xString_Connection&& (this AS _INTEGER64, p_url AS _INTEGER64, p_sqlConnection AS _INTEGER64)
     DIM l_url AS _INTEGER64
     DIM l_sqlConnection AS _INTEGER64
     DIM l_connectionVector AS _INTEGER64
@@ -337,77 +337,77 @@ FUNCTION SqlConnectionPool__m_add_2__pSO&& (this AS _INTEGER64, p_url AS _INTEGE
             IF (SqlConnectionPool__uget_connectionHashMap((this)) = 0) THEN
                 jdis = SqlConnectionPool__uset_connectionHashMap((this), jm_createHashMap_0(SqlConnectionPool__uget_stdUtil((this))))
                 IF (jexc <> 0) THEN
-                    SqlConnectionPool__m_add_2__pSO = 0
+                    SqlConnectionPool__m_add_2__pSO__xString_Connection = 0
                     EXIT FUNCTION
                 END IF
                 l_connectionVector = BasicArrayListD__new_0
                 IF (jexc <> 0) THEN
-                    SqlConnectionPool__m_add_2__pSO = 0
+                    SqlConnectionPool__m_add_2__pSO__xString_Connection = 0
                     EXIT FUNCTION
                 END IF
-                jdis = jm_add_1__hO((l_connectionVector), (l_sqlConnection))
+                jdis = jm_add_1__hO__xConnection((l_connectionVector), (l_sqlConnection))
                 IF (jexc <> 0) THEN
-                    SqlConnectionPool__m_add_2__pSO = 0
+                    SqlConnectionPool__m_add_2__pSO__xString_Connection = 0
                     EXIT FUNCTION
                 END IF
             ELSE
                 l_connectionVector = jm_get_1__hS(SqlConnectionPool__uget_connectionHashMap((this)), (l_url))
                 IF (jexc <> 0) THEN
-                    SqlConnectionPool__m_add_2__pSO = 0
+                    SqlConnectionPool__m_add_2__pSO__xString_Connection = 0
                     EXIT FUNCTION
                 END IF
                 IF (l_connectionVector = 0) THEN
                     l_connectionVector = BasicArrayListD__new_0
                     IF (jexc <> 0) THEN
-                        SqlConnectionPool__m_add_2__pSO = 0
+                        SqlConnectionPool__m_add_2__pSO__xString_Connection = 0
                         EXIT FUNCTION
                     END IF
                 END IF
-                jdis = jm_add_1__hO((l_connectionVector), (l_sqlConnection))
+                jdis = jm_add_1__hO__xConnection((l_connectionVector), (l_sqlConnection))
                 IF (jexc <> 0) THEN
-                    SqlConnectionPool__m_add_2__pSO = 0
+                    SqlConnectionPool__m_add_2__pSO__xString_Connection = 0
                     EXIT FUNCTION
                 END IF
-                jdis = jm_put_2__hSO(SqlConnectionPool__uget_connectionHashMap((this)), (l_url), (l_connectionVector))
+                jdis = jm_put_2__hSO__xString_BasicArrayList(SqlConnectionPool__uget_connectionHashMap((this)), (l_url), (l_connectionVector))
                 IF (jexc <> 0) THEN
-                    SqlConnectionPool__m_add_2__pSO = 0
+                    SqlConnectionPool__m_add_2__pSO__xString_Connection = 0
                     EXIT FUNCTION
                 END IF
             END IF
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGINGPOOL(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 l_stringBuffer = StringMaker__new_0
                 IF (jexc <> 0) THEN
-                    SqlConnectionPool__m_add_2__pSO = 0
+                    SqlConnectionPool__m_add_2__pSO__xString_Connection = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_append_1__hS((l_stringBuffer), SqlConnectionPool__uget_NUMBER_OF_SQL_CONNECTIONS_FOR((this)))
                 IF (jexc <> 0) THEN
-                    SqlConnectionPool__m_add_2__pSO = 0
+                    SqlConnectionPool__m_add_2__pSO__xString_Connection = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_append_1__hS((l_stringBuffer), (l_url))
                 IF (jexc <> 0) THEN
-                    SqlConnectionPool__m_add_2__pSO = 0
+                    SqlConnectionPool__m_add_2__pSO__xString_Connection = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_append_1__hS((l_stringBuffer), SqlConnectionPool__uget_IS((this)))
                 IF (jexc <> 0) THEN
-                    SqlConnectionPool__m_add_2__pSO = 0
+                    SqlConnectionPool__m_add_2__pSO__xString_Connection = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_appendint_1__hI((l_stringBuffer), jm_size_0((l_connectionVector)))
                 IF (jexc <> 0) THEN
-                    SqlConnectionPool__m_add_2__pSO = 0
+                    SqlConnectionPool__m_add_2__pSO__xString_Connection = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_putF_3__hSOS(SqlConnectionPool__uget_logUtil((this)), jr_concat(SqlConnectionPool__uget_NUMBER_OF_SQL_CONNECTION_VECTORS((this)), jr_strOfLong(jm_size_0(SqlConnectionPool__uget_connectionHashMap((this))))), (this), SqlConnectionPool__uget_METHOD_ADD((this)))
                 IF (jexc <> 0) THEN
-                    SqlConnectionPool__m_add_2__pSO = 0
+                    SqlConnectionPool__m_add_2__pSO__xString_Connection = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_putF_3__hSOS(SqlConnectionPool__uget_logUtil((this)), jm_toString_0((l_stringBuffer)), (this), SqlConnectionPool__uget_METHOD_ADD((this)))
                 IF (jexc <> 0) THEN
-                    SqlConnectionPool__m_add_2__pSO = 0
+                    SqlConnectionPool__m_add_2__pSO__xString_Connection = 0
                     EXIT FUNCTION
                 END IF
             END IF
@@ -415,11 +415,11 @@ FUNCTION SqlConnectionPool__m_add_2__pSO&& (this AS _INTEGER64, p_url AS _INTEGE
         IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGINGPOOL(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
             jdis = jm_putF_3__hSOS(SqlConnectionPool__uget_logUtil((this)), SqlConnectionPool__uget_CONNECTION_ALLREADY_CLOSED((this)), (this), SqlConnectionPool__uget_METHOD_ADD((this)))
             IF (jexc <> 0) THEN
-                SqlConnectionPool__m_add_2__pSO = 0
+                SqlConnectionPool__m_add_2__pSO__xString_Connection = 0
                 EXIT FUNCTION
             END IF
         END IF
-    SqlConnectionPool__m_add_2__pSO = 0
+    SqlConnectionPool__m_add_2__pSO__xString_Connection = 0
     EXIT FUNCTION
 END FUNCTION
 

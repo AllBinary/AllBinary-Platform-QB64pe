@@ -126,7 +126,7 @@ FUNCTION OverrideObjectConfigRootContextView__m_view_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-                jdis = jm_putF_3__hSOS(OverrideObjectConfigRootContextView__uget_logUtil((this)), jr_concat(jr_str("Retrieved OverrideObjectConfig: "), XmlDocumentHelper__s_toString_1__hO((l_overrideObjectConfigDocument))), (this), jr_str("view()"))
+                jdis = jm_putF_3__hSOS(OverrideObjectConfigRootContextView__uget_logUtil((this)), jr_concat(jr_str("Retrieved OverrideObjectConfig: "), XmlDocumentHelper__s_toString_1__hO__xDocument((l_overrideObjectConfigDocument))), (this), jr_str("view()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -148,7 +148,7 @@ FUNCTION OverrideObjectConfigRootContextView__m_view_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_setObjectConfigInterface_1__hO(jm_getTransformInfoInterface_0((l_componentInterface)), (l_transformInfoObjectConfigInterface))
+            jdis = jm_setObjectConfigInterface_1__hO__xTransformInfoObjectConfigInterface(jm_getTransformInfoInterface_0((l_componentInterface)), (l_transformInfoObjectConfigInterface))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

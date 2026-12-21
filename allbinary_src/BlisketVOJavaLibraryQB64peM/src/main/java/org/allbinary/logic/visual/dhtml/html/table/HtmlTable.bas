@@ -180,22 +180,22 @@ FUNCTION HtmlTable__new_4&& (p_before AS _INTEGER64, p_cellpadding AS _INTEGER64
     HtmlTable__new_4 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HtmlTable__m_addRow_1__pO&& (this AS _INTEGER64, p_htmlRow AS _INTEGER64)
+FUNCTION HtmlTable__m_addRow_1__pO__xHtmlRow&& (this AS _INTEGER64, p_htmlRow AS _INTEGER64)
     DIM l_htmlRow AS _INTEGER64
     l_htmlRow = p_htmlRow
         IF (HtmlTable__uget_numberOfColumns((this)) < jm_getNumberOfColumns_0((l_htmlRow))) THEN
             jdis = HtmlTable__uset_numberOfColumns((this), jm_getNumberOfColumns_0((l_htmlRow)))
         IF (jexc <> 0) THEN
-            HtmlTable__m_addRow_1__pO = 0
+            HtmlTable__m_addRow_1__pO__xHtmlRow = 0
             EXIT FUNCTION
         END IF
         END IF
-        jdis = jm_add_1__hO(HtmlTable__uget_htmlRowsVector((this)), (l_htmlRow))
+        jdis = jm_add_1__hO__xHtmlRow(HtmlTable__uget_htmlRowsVector((this)), (l_htmlRow))
         IF (jexc <> 0) THEN
-            HtmlTable__m_addRow_1__pO = 0
+            HtmlTable__m_addRow_1__pO__xHtmlRow = 0
             EXIT FUNCTION
         END IF
-    HtmlTable__m_addRow_1__pO = 0
+    HtmlTable__m_addRow_1__pO__xHtmlRow = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HtmlTable__m_toString_0&& (this AS _INTEGER64)

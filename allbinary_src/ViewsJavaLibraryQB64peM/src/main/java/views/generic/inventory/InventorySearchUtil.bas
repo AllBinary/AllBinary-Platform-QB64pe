@@ -92,7 +92,7 @@ FUNCTION InventorySearchUtil__s_getInstance_0&&
     InventorySearchUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InventorySearchUtil__m_getBasicItemIdColumn_1__pO&& (this AS _INTEGER64, p_searchRequest AS _INTEGER64)
+FUNCTION InventorySearchUtil__m_getBasicItemIdColumn_1__pO__xSearchRequest&& (this AS _INTEGER64, p_searchRequest AS _INTEGER64)
     DIM l_searchRequest AS _INTEGER64
     DIM l_inventoryEntityInterface AS _INTEGER64
     DIM l_storeFrontInterface AS _INTEGER64
@@ -107,39 +107,39 @@ FUNCTION InventorySearchUtil__m_getBasicItemIdColumn_1__pO&& (this AS _INTEGER64
     l_searchRequest = p_searchRequest
         l_inventoryEntityInterface = jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0)
         IF (jexc <> 0) THEN
-            InventorySearchUtil__m_getBasicItemIdColumn_1__pO = 0
+            InventorySearchUtil__m_getBasicItemIdColumn_1__pO__xSearchRequest = 0
             EXIT FUNCTION
         END IF
         l_storeFrontInterface = jm_getStoreFront_0((l_searchRequest))
         IF (jexc <> 0) THEN
-            InventorySearchUtil__m_getBasicItemIdColumn_1__pO = 0
+            InventorySearchUtil__m_getBasicItemIdColumn_1__pO__xSearchRequest = 0
             EXIT FUNCTION
         END IF
         l_inventorySearchUtil = InventoryColumnUtil__s_getInstance_0
         IF (jexc <> 0) THEN
-            InventorySearchUtil__m_getBasicItemIdColumn_1__pO = 0
+            InventorySearchUtil__m_getBasicItemIdColumn_1__pO__xSearchRequest = 0
             EXIT FUNCTION
         END IF
-        l_column = jm_getColumnWhereLike_3__hOSS((l_inventorySearchUtil), (l_inventoryEntityInterface), jm_getCategoryPath_0((l_storeFrontInterface)), jgetf_ID(InventorySearchUtil__uget_basicItemData((this))))
+        l_column = jm_getColumnWhereLike_3__hOSS__xInventoryEntity_String_String((l_inventorySearchUtil), (l_inventoryEntityInterface), jm_getCategoryPath_0((l_storeFrontInterface)), jgetf_ID(InventorySearchUtil__uget_basicItemData((this))))
         IF (jexc <> 0) THEN
-            InventorySearchUtil__m_getBasicItemIdColumn_1__pO = 0
+            InventorySearchUtil__m_getBasicItemIdColumn_1__pO__xSearchRequest = 0
             EXIT FUNCTION
         END IF
         IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRODUCTSEARCHLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
             jdis = jm_putF_3__hSOS(InventorySearchUtil__uget_logUtil((this)), jr_concat(jr_str("Number Of Items Found: "), jr_strOfLong(jm_size_0((l_column)))), (this), jr_str("search"))
             IF (jexc <> 0) THEN
-                InventorySearchUtil__m_getBasicItemIdColumn_1__pO = 0
+                InventorySearchUtil__m_getBasicItemIdColumn_1__pO__xSearchRequest = 0
                 EXIT FUNCTION
             END IF
         END IF
         l_subStoreVector = jm_getSubStores_0((l_storeFrontInterface))
         IF (jexc <> 0) THEN
-            InventorySearchUtil__m_getBasicItemIdColumn_1__pO = 0
+            InventorySearchUtil__m_getBasicItemIdColumn_1__pO__xSearchRequest = 0
             EXIT FUNCTION
         END IF
         l_size = jm_size_0((l_subStoreVector))
         IF (jexc <> 0) THEN
-            InventorySearchUtil__m_getBasicItemIdColumn_1__pO = 0
+            InventorySearchUtil__m_getBasicItemIdColumn_1__pO__xSearchRequest = 0
             EXIT FUNCTION
         END IF
         
@@ -157,32 +157,32 @@ FUNCTION InventorySearchUtil__m_getBasicItemIdColumn_1__pO&& (this AS _INTEGER64
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_substoreIdColumn = jm_getColumnWhereLike_3__hOSS((l_inventorySearchUtil), (l_inventoryEntityInterface), (l_subStore), jgetf_ID(InventorySearchUtil__uget_basicItemData((this))))
+            l_substoreIdColumn = jm_getColumnWhereLike_3__hOSS__xInventoryEntity_String_String((l_inventorySearchUtil), (l_inventoryEntityInterface), (l_subStore), jgetf_ID(InventorySearchUtil__uget_basicItemData((this))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_addAllList_1__hO((l_column), (l_substoreIdColumn))
+            jdis = jm_addAllList_1__hO__xBasicArrayList((l_column), (l_substoreIdColumn))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            InventorySearchUtil__m_getBasicItemIdColumn_1__pO = 0
+            InventorySearchUtil__m_getBasicItemIdColumn_1__pO__xSearchRequest = 0
             EXIT FUNCTION
         END IF
         IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRODUCTSEARCHLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
             jdis = jm_putF_3__hSOS(InventorySearchUtil__uget_logUtil((this)), jr_concat(jr_str("Number Of Items Found Including SubStores: "), jr_strOfLong(jm_size_0((l_column)))), (this), jr_str("search"))
             IF (jexc <> 0) THEN
-                InventorySearchUtil__m_getBasicItemIdColumn_1__pO = 0
+                InventorySearchUtil__m_getBasicItemIdColumn_1__pO__xSearchRequest = 0
                 EXIT FUNCTION
             END IF
         END IF
-        InventorySearchUtil__m_getBasicItemIdColumn_1__pO = l_column
+        InventorySearchUtil__m_getBasicItemIdColumn_1__pO__xSearchRequest = l_column
         EXIT FUNCTION
-    InventorySearchUtil__m_getBasicItemIdColumn_1__pO = 0
+    InventorySearchUtil__m_getBasicItemIdColumn_1__pO__xSearchRequest = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InventorySearchUtil__m_getNoResults_2__pOO&& (this AS _INTEGER64, p_viewDocumentInterface AS _INTEGER64, p_inventoryNode AS _INTEGER64)
+FUNCTION InventorySearchUtil__m_getNoResults_2__pOO__xTransformDocumentInterface_Node&& (this AS _INTEGER64, p_viewDocumentInterface AS _INTEGER64, p_inventoryNode AS _INTEGER64)
     DIM l_viewDocumentInterface AS _INTEGER64
     DIM l_inventoryNode AS _INTEGER64
     DIM l_success AS _INTEGER64
@@ -190,32 +190,32 @@ FUNCTION InventorySearchUtil__m_getNoResults_2__pOO&& (this AS _INTEGER64, p_vie
     l_inventoryNode = p_inventoryNode
         jdis = jm_appendChild_1__hU((l_inventoryNode), ModDomHelper__s_createNameValueNodes_3__hUSS(jm_getDoc_0((l_viewDocumentInterface)), SearchData__sget_TOTAL_NUMBER_PAGES, jgetf_ZERO(InventorySearchUtil__uget_commonPhoneStrings((this)))))
         IF (jexc <> 0) THEN
-            InventorySearchUtil__m_getNoResults_2__pOO = 0
+            InventorySearchUtil__m_getNoResults_2__pOO__xTransformDocumentInterface_Node = 0
             EXIT FUNCTION
         END IF
         jdis = jm_appendChild_1__hU((l_inventoryNode), ModDomHelper__s_createNameValueNodes_3__hUSS(jm_getDoc_0((l_viewDocumentInterface)), SearchData__sget_TOTAL_NUMBER_ITEMS, jgetf_ZERO(InventorySearchUtil__uget_commonPhoneStrings((this)))))
         IF (jexc <> 0) THEN
-            InventorySearchUtil__m_getNoResults_2__pOO = 0
+            InventorySearchUtil__m_getNoResults_2__pOO__xTransformDocumentInterface_Node = 0
             EXIT FUNCTION
         END IF
         l_success = XmlDocumentHelper__s_toString_1__hU(jm_getDoc_0((l_viewDocumentInterface)))
         IF (jexc <> 0) THEN
-            InventorySearchUtil__m_getNoResults_2__pOO = 0
+            InventorySearchUtil__m_getNoResults_2__pOO__xTransformDocumentInterface_Node = 0
             EXIT FUNCTION
         END IF
         IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRODUCTSEARCHLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
             jdis = jm_putF_3__hSOS(InventorySearchUtil__uget_logUtil((this)), jr_concat(jr_str("No Results Xml: "), (l_success)), (this), jr_str("search"))
             IF (jexc <> 0) THEN
-                InventorySearchUtil__m_getNoResults_2__pOO = 0
+                InventorySearchUtil__m_getNoResults_2__pOO__xTransformDocumentInterface_Node = 0
                 EXIT FUNCTION
             END IF
         END IF
-        InventorySearchUtil__m_getNoResults_2__pOO = l_success
+        InventorySearchUtil__m_getNoResults_2__pOO__xTransformDocumentInterface_Node = l_success
         EXIT FUNCTION
-    InventorySearchUtil__m_getNoResults_2__pOO = 0
+    InventorySearchUtil__m_getNoResults_2__pOO__xTransformDocumentInterface_Node = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InventorySearchUtil__m_search_3__pOOO&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_searchRequest AS _INTEGER64, p_column AS _INTEGER64)
+FUNCTION InventorySearchUtil__m_search_3__pOOO__xAbeClientInformationInterface_SearchRequest_BasicArrayList&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_searchRequest AS _INTEGER64, p_column AS _INTEGER64)
     DIM l_abeClientInformation AS _INTEGER64
     DIM l_searchRequest AS _INTEGER64
     DIM l_column AS _INTEGER64
@@ -281,12 +281,12 @@ FUNCTION InventorySearchUtil__m_search_3__pOOO&& (this AS _INTEGER64, p_abeClien
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_keyword = jm_all_1__hO(Replace__new_2(jr_str("-"), jgetf_SPACE(CommonSeps__s_getInstance_0)), jm_get_1__hS((l_columnValueHashMap), jgetf_KEYWORDS(InventorySearchUtil__uget_basicItemData((this)))))
+            l_keyword = jm_all_1__hO__xString(Replace__new_2(jr_str("-"), jgetf_SPACE(CommonSeps__s_getInstance_0)), jm_get_1__hS((l_columnValueHashMap), jgetf_KEYWORDS(InventorySearchUtil__uget_basicItemData((this)))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             IF (jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_keyword)) <> 0) THEN
-                InventorySearchUtil__m_search_3__pOOO = 0
+                InventorySearchUtil__m_search_3__pOOO__xAbeClientInformationInterface_SearchRequest_BasicArrayList = 0
                 EXIT FUNCTION
             END IF
             l_stringBuffer = StringMaker__new_0
@@ -317,7 +317,7 @@ FUNCTION InventorySearchUtil__m_search_3__pOOO&& (this AS _INTEGER64, p_abeClien
                 l_lastPage = (-1)
                 l_numberOfResultsOnCurrentPage = 0
                 l_numberOfResults = 0
-                l_viewDocumentInterface = TransformStoreDocumentFactory__s_getInstance_1__hO((l_searchRequest))
+                l_viewDocumentInterface = TransformStoreDocumentFactory__s_getInstance_1__hO__xSearchRequest((l_searchRequest))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -325,7 +325,7 @@ FUNCTION InventorySearchUtil__m_search_3__pOOO&& (this AS _INTEGER64, p_abeClien
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_appendChild_1__hO(jm_getBaseNode_0((l_viewDocumentInterface)), (l_inventoryNode))
+                jdis = jm_appendChild_1__hO__xNode(jm_getBaseNode_0((l_viewDocumentInterface)), (l_inventoryNode))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -403,7 +403,7 @@ FUNCTION InventorySearchUtil__m_search_3__pOOO&& (this AS _INTEGER64, p_abeClien
                                     EXIT DO
                                 END IF
                                 l_savedPagesInRange = ji((l_savedPagesInRange + 1))
-                                l_viewDocumentInterface = TransformStoreDocumentFactory__s_getInstance_1__hO((l_searchRequest))
+                                l_viewDocumentInterface = TransformStoreDocumentFactory__s_getInstance_1__hO__xSearchRequest((l_searchRequest))
                                 IF (jexc <> 0) THEN
                                     EXIT DO
                                 END IF
@@ -411,7 +411,7 @@ FUNCTION InventorySearchUtil__m_search_3__pOOO&& (this AS _INTEGER64, p_abeClien
                                 IF (jexc <> 0) THEN
                                     EXIT DO
                                 END IF
-                                jdis = jm_appendChild_1__hO(jm_getBaseNode_0((l_viewDocumentInterface)), (l_inventoryNode))
+                                jdis = jm_appendChild_1__hO__xNode(jm_getBaseNode_0((l_viewDocumentInterface)), (l_inventoryNode))
                                 IF (jexc <> 0) THEN
                                     EXIT DO
                                 END IF
@@ -475,11 +475,11 @@ FUNCTION InventorySearchUtil__m_search_3__pOOO&& (this AS _INTEGER64, p_abeClien
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
-                        jdis = jm_appendChild_1__hU(jr_aget((l_inventoryNodes), (l_index)), ModDomHelper__s_createNameValueNodes_3__hOSS((l_tempDocument), SearchData__sget_TOTAL_NUMBER_PAGES, jm_toString_0(Integer__new_1(ji((l_lastPage + 1))))))
+                        jdis = jm_appendChild_1__hU(jr_aget((l_inventoryNodes), (l_index)), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_tempDocument), SearchData__sget_TOTAL_NUMBER_PAGES, jm_toString_0(Integer__new_1(ji((l_lastPage + 1))))))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
-                        jdis = jm_appendChild_1__hU(jr_aget((l_inventoryNodes), (l_index)), ModDomHelper__s_createNameValueNodes_3__hOSS((l_tempDocument), SearchData__sget_TOTAL_NUMBER_ITEMS, jm_toString_0(Integer__new_1((l_numberOfResults)))))
+                        jdis = jm_appendChild_1__hU(jr_aget((l_inventoryNodes), (l_index)), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_tempDocument), SearchData__sget_TOTAL_NUMBER_ITEMS, jm_toString_0(Integer__new_1((l_numberOfResults)))))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
@@ -509,12 +509,12 @@ FUNCTION InventorySearchUtil__m_search_3__pOOO&& (this AS _INTEGER64, p_abeClien
                                         EXIT DO
                                     END IF
                                 END IF
-                                jdis = jm_appendChild_1__hU(jr_aget((l_inventoryNodes), (l_index)), ModDomHelper__s_createNameValueNodes_4__hOSSS((l_tempDocument), SearchData__sget_PAGE_INFO, jr_strOfLong((l_pageIndex)), jm_toString_0((l_stringBuffer))))
+                                jdis = jm_appendChild_1__hU(jr_aget((l_inventoryNodes), (l_index)), ModDomHelper__s_createNameValueNodes_4__hOSSS__xDocument_String_String_String((l_tempDocument), SearchData__sget_PAGE_INFO, jr_strOfLong((l_pageIndex)), jm_toString_0((l_stringBuffer))))
                                 IF (jexc <> 0) THEN
                                     EXIT DO
                                 END IF
                             ELSE
-                                jdis = jm_appendChild_1__hU(jr_aget((l_inventoryNodes), (l_index)), ModDomHelper__s_createNameValueNodes_4__hOSSS((l_tempDocument), SearchData__sget_PAGE_INFO, jr_strOfLong((l_pageIndex)), SearchData__sget_SEARCH))
+                                jdis = jm_appendChild_1__hU(jr_aget((l_inventoryNodes), (l_index)), ModDomHelper__s_createNameValueNodes_4__hOSSS__xDocument_String_String_String((l_tempDocument), SearchData__sget_PAGE_INFO, jr_strOfLong((l_pageIndex)), SearchData__sget_SEARCH))
                                 IF (jexc <> 0) THEN
                                     EXIT DO
                                 END IF
@@ -523,7 +523,7 @@ FUNCTION InventorySearchUtil__m_search_3__pOOO&& (this AS _INTEGER64, p_abeClien
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
-                        l_success = XmlDocumentHelper__s_toString_1__hO((l_tempDocument))
+                        l_success = XmlDocumentHelper__s_toString_1__hO__xDocument((l_tempDocument))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
@@ -537,7 +537,7 @@ FUNCTION InventorySearchUtil__m_search_3__pOOO&& (this AS _INTEGER64, p_abeClien
                     EXIT DO
                 END IF
                 IF (l_savedPagesInRange = 0) THEN
-                    l_result = jm_getNoResults_2__hOO((this), (l_viewDocumentInterface), (l_inventoryNode))
+                    l_result = jm_getNoResults_2__hOO__xTransformDocumentInterface_Node((this), (l_viewDocumentInterface), (l_inventoryNode))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -546,10 +546,10 @@ FUNCTION InventorySearchUtil__m_search_3__pOOO&& (this AS _INTEGER64, p_abeClien
                         EXIT DO
                     END IF
                 END IF
-                InventorySearchUtil__m_search_3__pOOO = l_productListingPages
+                InventorySearchUtil__m_search_3__pOOO__xAbeClientInformationInterface_SearchRequest_BasicArrayList = l_productListingPages
                 EXIT FUNCTION
             ELSE
-                InventorySearchUtil__m_search_3__pOOO = 0
+                InventorySearchUtil__m_search_3__pOOO__xAbeClientInformationInterface_SearchRequest_BasicArrayList = 0
                 EXIT FUNCTION
             END IF
             EXIT DO
@@ -560,18 +560,18 @@ FUNCTION InventorySearchUtil__m_search_3__pOOO&& (this AS _INTEGER64, p_abeClien
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRODUCTSEARCHLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(InventorySearchUtil__uget_logUtil((this)), jgetf_FAILURE(InventorySearchUtil__uget_commonStrings((this))), (this), jr_str("search"), (l_e))
                 IF (jexc <> 0) THEN
-                    InventorySearchUtil__m_search_3__pOOO = 0
+                    InventorySearchUtil__m_search_3__pOOO__xAbeClientInformationInterface_SearchRequest_BasicArrayList = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            InventorySearchUtil__m_search_3__pOOO = 0
+            InventorySearchUtil__m_search_3__pOOO__xAbeClientInformationInterface_SearchRequest_BasicArrayList = 0
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            InventorySearchUtil__m_search_3__pOOO = 0
+            InventorySearchUtil__m_search_3__pOOO__xAbeClientInformationInterface_SearchRequest_BasicArrayList = 0
             EXIT FUNCTION
         END IF
-    InventorySearchUtil__m_search_3__pOOO = 0
+    InventorySearchUtil__m_search_3__pOOO__xAbeClientInformationInterface_SearchRequest_BasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
 

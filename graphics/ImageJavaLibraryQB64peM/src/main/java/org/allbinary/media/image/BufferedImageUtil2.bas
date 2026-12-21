@@ -63,7 +63,7 @@ FUNCTION BufferedImageUtil2__s_getInstance_0&&
     BufferedImageUtil2__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BufferedImageUtil2__m_createSpriteImage_1__pA&& (this AS _INTEGER64, p_bufferedImageArray AS _INTEGER64)
+FUNCTION BufferedImageUtil2__m_createSpriteImage_1__pA__xBufferedImageA&& (this AS _INTEGER64, p_bufferedImageArray AS _INTEGER64)
     DIM l_bufferedImageArray AS _INTEGER64
     DIM l_columns AS _INTEGER64
     DIM l_max AS _INTEGER64
@@ -87,12 +87,12 @@ FUNCTION BufferedImageUtil2__m_createSpriteImage_1__pA&& (this AS _INTEGER64, p_
         END IF
         l_bufferedImage = jm_create_2__hUU(BufferedImageUtil2__uget_imageUtil((this)), ji((jm_getWidth_1__hN(jr_aget((l_bufferedImageArray), 0), 0) * l_columns)), ji((jm_getHeight_1__hN(jr_aget((l_bufferedImageArray), 0), 0) * l_rows)))
         IF (jexc <> 0) THEN
-            BufferedImageUtil2__m_createSpriteImage_1__pA = 0
+            BufferedImageUtil2__m_createSpriteImage_1__pA__xBufferedImageA = 0
             EXIT FUNCTION
         END IF
         l_g = jm_createGraphics_0((l_bufferedImage))
         IF (jexc <> 0) THEN
-            BufferedImageUtil2__m_createSpriteImage_1__pA = 0
+            BufferedImageUtil2__m_createSpriteImage_1__pA__xBufferedImageA = 0
             EXIT FUNCTION
         END IF
         l_columnIndex = 0
@@ -119,17 +119,17 @@ FUNCTION BufferedImageUtil2__m_createSpriteImage_1__pA&& (this AS _INTEGER64, p_
             l_columnIndex = ji((l_columnIndex + 1))
             LOOP
         IF (jexc <> 0) THEN
-            BufferedImageUtil2__m_createSpriteImage_1__pA = 0
+            BufferedImageUtil2__m_createSpriteImage_1__pA__xBufferedImageA = 0
             EXIT FUNCTION
         END IF
         jdis = jm_dispose_0((l_g))
         IF (jexc <> 0) THEN
-            BufferedImageUtil2__m_createSpriteImage_1__pA = 0
+            BufferedImageUtil2__m_createSpriteImage_1__pA__xBufferedImageA = 0
             EXIT FUNCTION
         END IF
-        BufferedImageUtil2__m_createSpriteImage_1__pA = l_bufferedImage
+        BufferedImageUtil2__m_createSpriteImage_1__pA__xBufferedImageA = l_bufferedImage
         EXIT FUNCTION
-    BufferedImageUtil2__m_createSpriteImage_1__pA = 0
+    BufferedImageUtil2__m_createSpriteImage_1__pA__xBufferedImageA = 0
     EXIT FUNCTION
 END FUNCTION
 

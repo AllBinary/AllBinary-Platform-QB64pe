@@ -104,12 +104,12 @@ FUNCTION AbEmail__m_toHashMap_0&& (this AS _INTEGER64)
     AbEmail__m_toHashMap_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AbEmail__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION AbEmail__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-        AbEmail__m_toXmlNode_1__pO = jm_toXmlNode_1__hO(AbEmail__uget_email((this)), (l_document))
+        AbEmail__m_toXmlNode_1__pO__xDocument = jm_toXmlNode_1__hO__xDocument(AbEmail__uget_email((this)), (l_document))
         EXIT FUNCTION
-    AbEmail__m_toXmlNode_1__pO = 0
+    AbEmail__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbEmail__m_getEmail_0&& (this AS _INTEGER64)

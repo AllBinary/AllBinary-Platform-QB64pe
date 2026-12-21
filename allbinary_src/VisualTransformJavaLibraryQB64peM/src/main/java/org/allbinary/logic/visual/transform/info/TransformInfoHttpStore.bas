@@ -115,7 +115,7 @@ FUNCTION TransformInfoHttpStore__init_3&& (this AS _INTEGER64, p_databaseHashMap
                 EXIT FUNCTION
             END IF
         END IF
-        jdis = jm_setStoreName_1__hO((this), jm_get_1__hS((l_databaseHashMap), jgetf_NAME(StoreFrontData__s_getInstance_0)))
+        jdis = jm_setStoreName_1__hO__xString((this), jm_get_1__hS((l_databaseHashMap), jgetf_NAME(StoreFrontData__s_getInstance_0)))
         IF (jexc <> 0) THEN
             TransformInfoHttpStore__init_3 = 0
             EXIT FUNCTION

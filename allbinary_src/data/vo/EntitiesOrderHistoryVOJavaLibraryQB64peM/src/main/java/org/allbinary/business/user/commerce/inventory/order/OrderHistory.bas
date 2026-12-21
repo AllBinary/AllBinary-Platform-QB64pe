@@ -131,22 +131,22 @@ FUNCTION OrderHistory__init_2&& (this AS _INTEGER64, p_basketInterface AS _INTEG
             OrderHistory__init_2 = 0
             EXIT FUNCTION
         END IF
-        jdis = Order__m_setUserComments_1__hO((this), jm_getUserComments_0((l_orderHistory)))
+        jdis = Order__m_setUserComments_1__hO__xString((this), jm_getUserComments_0((l_orderHistory)))
         IF (jexc <> 0) THEN
             OrderHistory__init_2 = 0
             EXIT FUNCTION
         END IF
-        jdis = Order__m_setUserCancelComments_1__hO((this), jm_getUserCancelComments_0((l_orderHistory)))
+        jdis = Order__m_setUserCancelComments_1__hO__xString((this), jm_getUserCancelComments_0((l_orderHistory)))
         IF (jexc <> 0) THEN
             OrderHistory__init_2 = 0
             EXIT FUNCTION
         END IF
-        jdis = Order__m_setStoreComments_1__hO((this), jm_getStoreComments_0((l_orderHistory)))
+        jdis = Order__m_setStoreComments_1__hO__xString((this), jm_getStoreComments_0((l_orderHistory)))
         IF (jexc <> 0) THEN
             OrderHistory__init_2 = 0
             EXIT FUNCTION
         END IF
-        jdis = Order__m_setStoreCancelComments_1__hO((this), jm_getStoreCancelComments_0((l_orderHistory)))
+        jdis = Order__m_setStoreCancelComments_1__hO__xString((this), jm_getStoreCancelComments_0((l_orderHistory)))
         IF (jexc <> 0) THEN
             OrderHistory__init_2 = 0
             EXIT FUNCTION
@@ -242,22 +242,22 @@ FUNCTION OrderHistory__init_b_2&& (this AS _INTEGER64, p_basketInterface AS _INT
             OrderHistory__init_b_2 = 0
             EXIT FUNCTION
         END IF
-        jdis = Order__m_setUserComments_1__hO((this), jm_get_1__hS((l_orderHistoryHashMap), OrderData__sget_CUSTOMERCOMMENT))
+        jdis = Order__m_setUserComments_1__hO__xString((this), jm_get_1__hS((l_orderHistoryHashMap), OrderData__sget_CUSTOMERCOMMENT))
         IF (jexc <> 0) THEN
             OrderHistory__init_b_2 = 0
             EXIT FUNCTION
         END IF
-        jdis = Order__m_setUserCancelComments_1__hO((this), jm_get_1__hS((l_orderHistoryHashMap), OrderData__sget_CUSTOMERCANCELCOMMENT))
+        jdis = Order__m_setUserCancelComments_1__hO__xString((this), jm_get_1__hS((l_orderHistoryHashMap), OrderData__sget_CUSTOMERCANCELCOMMENT))
         IF (jexc <> 0) THEN
             OrderHistory__init_b_2 = 0
             EXIT FUNCTION
         END IF
-        jdis = Order__m_setStoreComments_1__hO((this), jm_get_1__hS((l_orderHistoryHashMap), OrderData__sget_STORECOMMENT))
+        jdis = Order__m_setStoreComments_1__hO__xString((this), jm_get_1__hS((l_orderHistoryHashMap), OrderData__sget_STORECOMMENT))
         IF (jexc <> 0) THEN
             OrderHistory__init_b_2 = 0
             EXIT FUNCTION
         END IF
-        jdis = Order__m_setStoreCancelComments_1__hO((this), jm_get_1__hS((l_orderHistoryHashMap), OrderData__sget_STORECANCELCOMMENT))
+        jdis = Order__m_setStoreCancelComments_1__hO__xString((this), jm_get_1__hS((l_orderHistoryHashMap), OrderData__sget_STORECANCELCOMMENT))
         IF (jexc <> 0) THEN
             OrderHistory__init_b_2 = 0
             EXIT FUNCTION
@@ -284,25 +284,25 @@ FUNCTION OrderHistory__m_setUserName_1__pS&& (this AS _INTEGER64, p_value AS _IN
     OrderHistory__m_setUserName_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OrderHistory__m_setDefaultShippingAddress_1__pO&& (this AS _INTEGER64, p_shippingAddress AS _INTEGER64)
+FUNCTION OrderHistory__m_setDefaultShippingAddress_1__pO__xStreetAddress&& (this AS _INTEGER64, p_shippingAddress AS _INTEGER64)
     DIM l_shippingAddress AS _INTEGER64
     l_shippingAddress = p_shippingAddress
         jdis = OrderHistory__uset_shippingAddress((this), (l_shippingAddress))
-    OrderHistory__m_setDefaultShippingAddress_1__pO = 0
+    OrderHistory__m_setDefaultShippingAddress_1__pO__xStreetAddress = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OrderHistory__m_setBillingAddress_1__pO&& (this AS _INTEGER64, p_billingAddress AS _INTEGER64)
+FUNCTION OrderHistory__m_setBillingAddress_1__pO__xStreetAddress&& (this AS _INTEGER64, p_billingAddress AS _INTEGER64)
     DIM l_billingAddress AS _INTEGER64
     l_billingAddress = p_billingAddress
         jdis = OrderHistory__uset_billingAddress((this), (l_billingAddress))
-    OrderHistory__m_setBillingAddress_1__pO = 0
+    OrderHistory__m_setBillingAddress_1__pO__xStreetAddress = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OrderHistory__m_setPaymentInfo_1__pO&& (this AS _INTEGER64, p_payment AS _INTEGER64)
+FUNCTION OrderHistory__m_setPaymentInfo_1__pO__xPayment&& (this AS _INTEGER64, p_payment AS _INTEGER64)
     DIM l_payment AS _INTEGER64
     l_payment = p_payment
         jdis = OrderHistory__uset_payment((this), (l_payment))
-    OrderHistory__m_setPaymentInfo_1__pO = 0
+    OrderHistory__m_setPaymentInfo_1__pO__xPayment = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OrderHistory__m_setShipDate_1__pS&& (this AS _INTEGER64, p_value AS _INTEGER64)
@@ -340,32 +340,32 @@ FUNCTION OrderHistory__m_setStatus_1__pS&& (this AS _INTEGER64, p_value AS _INTE
     OrderHistory__m_setStatus_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OrderHistory__m_setSubTotal_1__pO&& (this AS _INTEGER64, p_value AS _INTEGER64)
+FUNCTION OrderHistory__m_setSubTotal_1__pO__xMoney&& (this AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     l_value = p_value
         jdis = OrderHistory__uset_subTotal((this), (l_value))
-    OrderHistory__m_setSubTotal_1__pO = 0
+    OrderHistory__m_setSubTotal_1__pO__xMoney = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OrderHistory__m_setShippingCost_1__pO&& (this AS _INTEGER64, p_value AS _INTEGER64)
+FUNCTION OrderHistory__m_setShippingCost_1__pO__xMoney&& (this AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     l_value = p_value
         jdis = OrderHistory__uset_shippingCost((this), (l_value))
-    OrderHistory__m_setShippingCost_1__pO = 0
+    OrderHistory__m_setShippingCost_1__pO__xMoney = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OrderHistory__m_setTaxes_1__pO&& (this AS _INTEGER64, p_value AS _INTEGER64)
+FUNCTION OrderHistory__m_setTaxes_1__pO__xMoney&& (this AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     l_value = p_value
         jdis = OrderHistory__uset_taxes((this), (l_value))
-    OrderHistory__m_setTaxes_1__pO = 0
+    OrderHistory__m_setTaxes_1__pO__xMoney = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OrderHistory__m_setTotal_1__pO&& (this AS _INTEGER64, p_value AS _INTEGER64)
+FUNCTION OrderHistory__m_setTotal_1__pO__xMoney&& (this AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     l_value = p_value
         jdis = OrderHistory__uset_total((this), (l_value))
-    OrderHistory__m_setTotal_1__pO = 0
+    OrderHistory__m_setTotal_1__pO__xMoney = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OrderHistory__m_getUserName_0&& (this AS _INTEGER64)
@@ -528,7 +528,7 @@ FUNCTION OrderHistory__m_toHashMap_0&& (this AS _INTEGER64)
     OrderHistory__m_toHashMap_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OrderHistory__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION OrderHistory__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_hashMap AS _INTEGER64
     DIM l_keySet AS _INTEGER64
@@ -544,63 +544,63 @@ FUNCTION OrderHistory__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _I
     l_document = p_document
         l_hashMap = jm_toHashMap_0((this))
         IF (jexc <> 0) THEN
-            OrderHistory__m_toXmlNode_1__pO = 0
+            OrderHistory__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_keySet = jm_keySet_0((l_hashMap))
         IF (jexc <> 0) THEN
-            OrderHistory__m_toXmlNode_1__pO = 0
+            OrderHistory__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_keyArray = jm_toArray_0((l_keySet))
         IF (jexc <> 0) THEN
-            OrderHistory__m_toXmlNode_1__pO = 0
+            OrderHistory__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_keyArray))
         l_node = jm_createElement_1__hS((l_document), OrderHistoryData__sget_ORDERHISTORY)
         IF (jexc <> 0) THEN
-            OrderHistory__m_toXmlNode_1__pO = 0
+            OrderHistory__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hU((l_node), Order__m_toXmlNode_1__hO((this), (l_document)))
+        jdis = jm_appendChild_1__hU((l_node), Order__m_toXmlNode_1__hO__xDocument((this), (l_document)))
         IF (jexc <> 0) THEN
-            OrderHistory__m_toXmlNode_1__pO = 0
+            OrderHistory__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_billingAddressNode = jm_createElement_1__hS((l_document), BillingAddressData__sget_BILLINGADDRESS)
         IF (jexc <> 0) THEN
-            OrderHistory__m_toXmlNode_1__pO = 0
+            OrderHistory__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hU((l_billingAddressNode), jm_toXmlNode_1__hO(OrderHistory__uget_billingAddress((this)), (l_document)))
+        jdis = jm_appendChild_1__hU((l_billingAddressNode), jm_toXmlNode_1__hO__xDocument(OrderHistory__uget_billingAddress((this)), (l_document)))
         IF (jexc <> 0) THEN
-            OrderHistory__m_toXmlNode_1__pO = 0
+            OrderHistory__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_shippingAddressNode = jm_createElement_1__hS((l_document), ShippingAddressData__sget_SHIPPINGADDRESS)
         IF (jexc <> 0) THEN
-            OrderHistory__m_toXmlNode_1__pO = 0
+            OrderHistory__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hU((l_shippingAddressNode), jm_toXmlNode_1__hO(OrderHistory__uget_shippingAddress((this)), (l_document)))
+        jdis = jm_appendChild_1__hU((l_shippingAddressNode), jm_toXmlNode_1__hO__xDocument(OrderHistory__uget_shippingAddress((this)), (l_document)))
         IF (jexc <> 0) THEN
-            OrderHistory__m_toXmlNode_1__pO = 0
+            OrderHistory__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hO((l_node), (l_billingAddressNode))
+        jdis = jm_appendChild_1__hO__xNode((l_node), (l_billingAddressNode))
         IF (jexc <> 0) THEN
-            OrderHistory__m_toXmlNode_1__pO = 0
+            OrderHistory__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hO((l_node), (l_shippingAddressNode))
+        jdis = jm_appendChild_1__hO__xNode((l_node), (l_shippingAddressNode))
         IF (jexc <> 0) THEN
-            OrderHistory__m_toXmlNode_1__pO = 0
+            OrderHistory__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO(OrderHistory__uget_payment((this)), (l_document)))
+        jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO__xDocument(OrderHistory__uget_payment((this)), (l_document)))
         IF (jexc <> 0) THEN
-            OrderHistory__m_toXmlNode_1__pO = 0
+            OrderHistory__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         
@@ -626,18 +626,18 @@ FUNCTION OrderHistory__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _I
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS((l_document), (l_name), (l_value)))
+            jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), (l_name), (l_value)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            OrderHistory__m_toXmlNode_1__pO = 0
+            OrderHistory__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        OrderHistory__m_toXmlNode_1__pO = l_node
+        OrderHistory__m_toXmlNode_1__pO__xDocument = l_node
         EXIT FUNCTION
-    OrderHistory__m_toXmlNode_1__pO = 0
+    OrderHistory__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OrderHistory__m_getPaymentMethod_0&& (this AS _INTEGER64)

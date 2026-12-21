@@ -72,7 +72,7 @@ FUNCTION ImageRotationUtil__new_0&&
     ImageRotationUtil__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageRotationUtil__m_createRotatedImage_2__pOI&& (this AS _INTEGER64, p_originalImage AS _INTEGER64, p_rotationInDegrees AS _INTEGER64)
+FUNCTION ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int&& (this AS _INTEGER64, p_originalImage AS _INTEGER64, p_rotationInDegrees AS _INTEGER64)
     DIM l_originalImage AS _INTEGER64
     DIM l_rotationInDegrees AS _INTEGER64
     DIM l_image AS _INTEGER64
@@ -85,7 +85,7 @@ FUNCTION ImageRotationUtil__m_createRotatedImage_2__pOI&& (this AS _INTEGER64, p
     l_rotationInDegrees = p_rotationInDegrees
         l_image = jm_getInstance_2__hII(ImageCreationUtil__s_getInstance_0, jm_getWidth_0((l_originalImage)), jm_getHeight_0((l_originalImage)))
         IF (jexc <> 0) THEN
-            ImageRotationUtil__m_createRotatedImage_2__pOI = 0
+            ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int = 0
             EXIT FUNCTION
         END IF
         IF (jm_isMutable_0((l_image)) <> 0) THEN
@@ -94,53 +94,53 @@ FUNCTION ImageRotationUtil__m_createRotatedImage_2__pOI&& (this AS _INTEGER64, p
                 l_originalHTMLImage = l_originalImage
                 l_originalPlayNImage = jm_getImage_0((l_originalHTMLImage))
                 IF (jexc <> 0) THEN
-                    ImageRotationUtil__m_createRotatedImage_2__pOI = 0
+                    ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int = 0
                     EXIT FUNCTION
                 END IF
             ELSE
                 l_originalHTMLImage = l_originalImage
                 l_originalPlayNImage = jm_getImage_0((l_originalHTMLImage))
                 IF (jexc <> 0) THEN
-                    ImageRotationUtil__m_createRotatedImage_2__pOI = 0
+                    ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int = 0
                     EXIT FUNCTION
                 END IF
             END IF
             l_htmlImage = l_image
             l_canvasImage = jm_getImage_0((l_htmlImage))
             IF (jexc <> 0) THEN
-                ImageRotationUtil__m_createRotatedImage_2__pOI = 0
+                ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int = 0
                 EXIT FUNCTION
             END IF
-            l_canvasSurface = jm_getCanvasSurface_1__hO((l_htmlImage), (l_canvasImage))
+            l_canvasSurface = jm_getCanvasSurface_1__hO__xCanvasImage((l_htmlImage), (l_canvasImage))
             IF (jexc <> 0) THEN
-                ImageRotationUtil__m_createRotatedImage_2__pOI = 0
+                ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_translate_2__hUU((l_canvasSurface), jidiv(jm_width_0((l_originalPlayNImage)), 2), jidiv(jm_height_0((l_originalPlayNImage)), 2))
             IF (jexc <> 0) THEN
-                ImageRotationUtil__m_createRotatedImage_2__pOI = 0
+                ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_rotate_1__hD((l_canvasSurface), jd2f(Math__s_toRadians_1(jl2d((l_rotationInDegrees)))))
             IF (jexc <> 0) THEN
-                ImageRotationUtil__m_createRotatedImage_2__pOI = 0
+                ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_drawImage_3__hOUU((l_canvasSurface), (l_originalPlayNImage), jidiv(ji((0 - jm_width_0((l_originalPlayNImage)))), 2), jidiv(ji((0 - jm_height_0((l_originalPlayNImage)))), 2))
             IF (jexc <> 0) THEN
-                ImageRotationUtil__m_createRotatedImage_2__pOI = 0
+                ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int = 0
                 EXIT FUNCTION
             END IF
-            ImageRotationUtil__m_createRotatedImage_2__pOI = l_image
+            ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int = l_image
             EXIT FUNCTION
         ELSE
             jdis = jthrow(Exception__new_1(jr_str("Not Mutable")))
             IF (jexc <> 0) THEN
-                ImageRotationUtil__m_createRotatedImage_2__pOI = 0
+                ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int = 0
                 EXIT FUNCTION
             END IF
         END IF
-    ImageRotationUtil__m_createRotatedImage_2__pOI = 0
+    ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int = 0
     EXIT FUNCTION
 END FUNCTION
 

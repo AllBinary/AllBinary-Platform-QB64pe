@@ -83,29 +83,29 @@ FUNCTION InputAutomationServiceFactory__s_getInstance_0&&
     InputAutomationServiceFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationServiceFactory__m_getService_2__pOO&& (this AS _INTEGER64, p_bundle AS _INTEGER64, p_registration AS _INTEGER64)
+FUNCTION InputAutomationServiceFactory__m_getService_2__pOO__xBundle_ServiceRegistration&& (this AS _INTEGER64, p_bundle AS _INTEGER64, p_registration AS _INTEGER64)
     DIM l_bundle AS _INTEGER64
     DIM l_registration AS _INTEGER64
     l_bundle = p_bundle
     l_registration = p_registration
         jdis = jm_putF_3__hSOS(InputAutomationServiceFactory__uget_logUtil((this)), jgetf_START(InputAutomationServiceFactory__uget_commonStrings((this))), (this), jr_str("getService"))
         IF (jexc <> 0) THEN
-            InputAutomationServiceFactory__m_getService_2__pOO = 0
+            InputAutomationServiceFactory__m_getService_2__pOO__xBundle_ServiceRegistration = 0
             EXIT FUNCTION
         END IF
-        InputAutomationServiceFactory__m_getService_2__pOO = InputAutomationJFrame__s_getInstance_0
+        InputAutomationServiceFactory__m_getService_2__pOO__xBundle_ServiceRegistration = InputAutomationJFrame__s_getInstance_0
         EXIT FUNCTION
-    InputAutomationServiceFactory__m_getService_2__pOO = 0
+    InputAutomationServiceFactory__m_getService_2__pOO__xBundle_ServiceRegistration = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationServiceFactory__m_ungetService_3__pOOO&& (this AS _INTEGER64, p_bundle AS _INTEGER64, p_registration AS _INTEGER64, p_service AS _INTEGER64)
+FUNCTION InputAutomationServiceFactory__m_ungetService_3__pOOO__xBundle_ServiceRegistration_Any&& (this AS _INTEGER64, p_bundle AS _INTEGER64, p_registration AS _INTEGER64, p_service AS _INTEGER64)
     DIM l_bundle AS _INTEGER64
     DIM l_registration AS _INTEGER64
     DIM l_service AS _INTEGER64
     l_bundle = p_bundle
     l_registration = p_registration
     l_service = p_service
-    InputAutomationServiceFactory__m_ungetService_3__pOOO = 0
+    InputAutomationServiceFactory__m_ungetService_3__pOOO__xBundle_ServiceRegistration_Any = 0
     EXIT FUNCTION
 END FUNCTION
 

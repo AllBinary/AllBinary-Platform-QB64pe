@@ -60,26 +60,26 @@ FUNCTION XmlRpcClient__m_setBasicAuthentication_2__pSS&& (this AS _INTEGER64, p_
     XmlRpcClient__m_setBasicAuthentication_2__pSS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION XmlRpcClient__m_execute_2__pSO&& (this AS _INTEGER64, p_method AS _INTEGER64, p_params AS _INTEGER64)
+FUNCTION XmlRpcClient__m_execute_2__pSO__xString_BasicArrayList&& (this AS _INTEGER64, p_method AS _INTEGER64, p_params AS _INTEGER64)
     DIM l_method AS _INTEGER64
     DIM l_params AS _INTEGER64
     l_method = p_method
     l_params = p_params
-        XmlRpcClient__m_execute_2__pSO = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)
+        XmlRpcClient__m_execute_2__pSO__xString_BasicArrayList = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)
         EXIT FUNCTION
-    XmlRpcClient__m_execute_2__pSO = 0
+    XmlRpcClient__m_execute_2__pSO__xString_BasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION XmlRpcClient__m_executeWithCrypt_3__pSOO&& (this AS _INTEGER64, p_method AS _INTEGER64, p_params AS _INTEGER64, p_cryptInterface AS _INTEGER64)
+FUNCTION XmlRpcClient__m_executeWithCrypt_3__pSOO__xString_BasicArrayList_CryptInterface&& (this AS _INTEGER64, p_method AS _INTEGER64, p_params AS _INTEGER64, p_cryptInterface AS _INTEGER64)
     DIM l_method AS _INTEGER64
     DIM l_params AS _INTEGER64
     DIM l_cryptInterface AS _INTEGER64
     l_method = p_method
     l_params = p_params
     l_cryptInterface = p_cryptInterface
-        XmlRpcClient__m_executeWithCrypt_3__pSOO = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)
+        XmlRpcClient__m_executeWithCrypt_3__pSOO__xString_BasicArrayList_CryptInterface = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)
         EXIT FUNCTION
-    XmlRpcClient__m_executeWithCrypt_3__pSOO = 0
+    XmlRpcClient__m_executeWithCrypt_3__pSOO__xString_BasicArrayList_CryptInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

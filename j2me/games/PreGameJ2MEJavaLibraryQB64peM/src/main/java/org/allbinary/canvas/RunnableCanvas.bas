@@ -155,7 +155,7 @@ FUNCTION RunnableCanvas__init_3&& (this AS _INTEGER64, p_commandListener AS _INT
             EXIT FUNCTION
         END IF
         IF (l_commandListener <> 0) THEN
-            jdis = jm_initCommands_1__hO((this), (l_commandListener))
+            jdis = jm_initCommands_1__hO__xCommandListener((this), (l_commandListener))
             IF (jexc <> 0) THEN
                 RunnableCanvas__init_3 = 0
                 EXIT FUNCTION
@@ -182,15 +182,15 @@ FUNCTION RunnableCanvas__new_3&& (p_commandListener AS _INTEGER64, p_childNameLi
     RunnableCanvas__new_3 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RunnableCanvas__m_initCommands_1__pO&& (this AS _INTEGER64, p_cmdListener AS _INTEGER64)
+FUNCTION RunnableCanvas__m_initCommands_1__pO__xCommandListener&& (this AS _INTEGER64, p_cmdListener AS _INTEGER64)
     DIM l_cmdListener AS _INTEGER64
     l_cmdListener = p_cmdListener
         jdis = jm_putF_3__hSOS(RunnableCanvas__uget_logUtil((this)), jgetf_NOT_IMPLEMENTED(RunnableCanvas__uget_commonStrings((this))), (this), jr_str("initCommands"))
         IF (jexc <> 0) THEN
-            RunnableCanvas__m_initCommands_1__pO = 0
+            RunnableCanvas__m_initCommands_1__pO__xCommandListener = 0
             EXIT FUNCTION
         END IF
-    RunnableCanvas__m_initCommands_1__pO = 0
+    RunnableCanvas__m_initCommands_1__pO__xCommandListener = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RunnableCanvas__m_isMainCanvas_0&& (this AS _INTEGER64)
@@ -204,11 +204,11 @@ FUNCTION RunnableCanvas__m_isMainCanvas_0&& (this AS _INTEGER64)
     RunnableCanvas__m_isMainCanvas_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RunnableCanvas__m_setThread_1__pO&& (this AS _INTEGER64, p_thread AS _INTEGER64)
+FUNCTION RunnableCanvas__m_setThread_1__pO__xThread&& (this AS _INTEGER64, p_thread AS _INTEGER64)
     DIM l_thread AS _INTEGER64
     l_thread = p_thread
         jdis = RunnableCanvas__uset_thread((this), (l_thread))
-    RunnableCanvas__m_setThread_1__pO = 0
+    RunnableCanvas__m_setThread_1__pO__xThread = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RunnableCanvas__m_setRunning_1__pZ&& (this AS _INTEGER64, p_running AS _INTEGER64)

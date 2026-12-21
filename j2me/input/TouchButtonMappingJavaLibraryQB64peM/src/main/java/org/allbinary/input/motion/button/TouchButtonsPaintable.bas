@@ -71,7 +71,7 @@ FUNCTION TouchButtonsPaintable__new_1&& (p_basicColor AS _INTEGER64)
     TouchButtonsPaintable__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TouchButtonsPaintable__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION TouchButtonsPaintable__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_list AS _INTEGER64
     DIM l_touchButton AS _INTEGER64
@@ -81,12 +81,12 @@ FUNCTION TouchButtonsPaintable__m_paint_1__pO&& (this AS _INTEGER64, p_graphics 
     l_graphics = p_graphics
         l_list = jm_getList_0(TouchButtonsPaintable__uget_touchButtonFactory((this)))
         IF (jexc <> 0) THEN
-            TouchButtonsPaintable__m_paint_1__pO = 0
+            TouchButtonsPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setBasicColorP3_3__hOOI(TouchButtonsPaintable__uget_basicSetColorUtil((this)), (l_graphics), TouchButtonsPaintable__uget_foregroundBasicColor((this)), TouchButtonsPaintable__uget_foregroundColor((this)))
         IF (jexc <> 0) THEN
-            TouchButtonsPaintable__m_paint_1__pO = 0
+            TouchButtonsPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_touchButton = 0
@@ -102,13 +102,13 @@ FUNCTION TouchButtonsPaintable__m_paint_1__pO&& (this AS _INTEGER64, p_graphics 
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_paint_1__hO((l_touchButton), (l_graphics))
+            jdis = jm_paint_1__hO__xGraphics((l_touchButton), (l_graphics))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            TouchButtonsPaintable__m_paint_1__pO = 0
+            TouchButtonsPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         
@@ -123,16 +123,16 @@ FUNCTION TouchButtonsPaintable__m_paint_1__pO&& (this AS _INTEGER64, p_graphics 
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_paintHint_1__hO((l_touchButton), (l_graphics))
+            jdis = jm_paintHint_1__hO__xGraphics((l_touchButton), (l_graphics))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            TouchButtonsPaintable__m_paint_1__pO = 0
+            TouchButtonsPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    TouchButtonsPaintable__m_paint_1__pO = 0
+    TouchButtonsPaintable__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 

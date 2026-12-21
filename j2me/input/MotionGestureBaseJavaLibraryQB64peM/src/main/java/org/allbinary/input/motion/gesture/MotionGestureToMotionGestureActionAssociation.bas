@@ -65,11 +65,11 @@ FUNCTION MotionGestureToMotionGestureActionAssociation__m_getMotionGesture_0&& (
     MotionGestureToMotionGestureActionAssociation__m_getMotionGesture_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MotionGestureToMotionGestureActionAssociation__m_setMotionGestures_1__pO&& (this AS _INTEGER64, p_list AS _INTEGER64)
+FUNCTION MotionGestureToMotionGestureActionAssociation__m_setMotionGestures_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_list AS _INTEGER64)
     DIM l_list AS _INTEGER64
     l_list = p_list
         jdis = MotionGestureToMotionGestureActionAssociation__uset_list((this), (l_list))
-    MotionGestureToMotionGestureActionAssociation__m_setMotionGestures_1__pO = 0
+    MotionGestureToMotionGestureActionAssociation__m_setMotionGestures_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MotionGestureToMotionGestureActionAssociation__m_getCommandAction_0&& (this AS _INTEGER64)
@@ -78,14 +78,14 @@ FUNCTION MotionGestureToMotionGestureActionAssociation__m_getCommandAction_0&& (
     MotionGestureToMotionGestureActionAssociation__m_getCommandAction_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MotionGestureToMotionGestureActionAssociation__m_setMotionGestureAction_1__pO&& (this AS _INTEGER64, p_commandAction AS _INTEGER64)
+FUNCTION MotionGestureToMotionGestureActionAssociation__m_setMotionGestureAction_1__pO__xCompleteMotionGestureInputEvent&& (this AS _INTEGER64, p_commandAction AS _INTEGER64)
     DIM l_commandAction AS _INTEGER64
     l_commandAction = p_commandAction
         jdis = MotionGestureToMotionGestureActionAssociation__uset_motionGestureAction((this), (l_commandAction))
-    MotionGestureToMotionGestureActionAssociation__m_setMotionGestureAction_1__pO = 0
+    MotionGestureToMotionGestureActionAssociation__m_setMotionGestureAction_1__pO__xCompleteMotionGestureInputEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MotionGestureToMotionGestureActionAssociation__m_isMotionGestureArrayEquals_1__pO&& (this AS _INTEGER64, p_aList AS _INTEGER64)
+FUNCTION MotionGestureToMotionGestureActionAssociation__m_isMotionGestureArrayEquals_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_aList AS _INTEGER64)
     DIM l_aList AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_i AS _INTEGER64
@@ -93,11 +93,11 @@ FUNCTION MotionGestureToMotionGestureActionAssociation__m_isMotionGestureArrayEq
     l_aList = p_aList
         l_size = jm_size_0((l_aList))
         IF (jexc <> 0) THEN
-            MotionGestureToMotionGestureActionAssociation__m_isMotionGestureArrayEquals_1__pO = 0
+            MotionGestureToMotionGestureActionAssociation__m_isMotionGestureArrayEquals_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         IF (jm_size_0(MotionGestureToMotionGestureActionAssociation__uget_list((this))) <> l_size) THEN
-            MotionGestureToMotionGestureActionAssociation__m_isMotionGestureArrayEquals_1__pO = 0
+            MotionGestureToMotionGestureActionAssociation__m_isMotionGestureArrayEquals_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         
@@ -112,17 +112,17 @@ FUNCTION MotionGestureToMotionGestureActionAssociation__m_isMotionGestureArrayEq
                     EXIT DO
                 END IF
             IF (jr_aget(jgetf_objectArray((l_aList)), (l_i)) <> jr_aget(jgetf_objectArray(MotionGestureToMotionGestureActionAssociation__uget_list((this))), (l_i))) THEN
-                MotionGestureToMotionGestureActionAssociation__m_isMotionGestureArrayEquals_1__pO = 0
+                MotionGestureToMotionGestureActionAssociation__m_isMotionGestureArrayEquals_1__pO__xBasicArrayList = 0
                 EXIT FUNCTION
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            MotionGestureToMotionGestureActionAssociation__m_isMotionGestureArrayEquals_1__pO = 0
+            MotionGestureToMotionGestureActionAssociation__m_isMotionGestureArrayEquals_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
-        MotionGestureToMotionGestureActionAssociation__m_isMotionGestureArrayEquals_1__pO = 1
+        MotionGestureToMotionGestureActionAssociation__m_isMotionGestureArrayEquals_1__pO__xBasicArrayList = 1
         EXIT FUNCTION
-    MotionGestureToMotionGestureActionAssociation__m_isMotionGestureArrayEquals_1__pO = 0
+    MotionGestureToMotionGestureActionAssociation__m_isMotionGestureArrayEquals_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
 

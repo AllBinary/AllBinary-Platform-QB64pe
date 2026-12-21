@@ -73,12 +73,12 @@ FUNCTION InventoryEntity__new_0&&
     InventoryEntity__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InventoryEntity__m_insert_1__pO&& (this AS _INTEGER64, p_values AS _INTEGER64)
+FUNCTION InventoryEntity__m_insert_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_values AS _INTEGER64)
     DIM l_values AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_values = p_values
         DO
-            jdis = AbSqlBean__m_insert_1__hO((this), (l_values))
+            jdis = AbSqlBean__m_insert_1__hO__xBasicArrayList((this), (l_values))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -96,16 +96,16 @@ FUNCTION InventoryEntity__m_insert_1__pO&& (this AS _INTEGER64, p_values AS _INT
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOUU(InventoryEntity__uget_logUtil((this)), jgetf_FAILURE(InventoryEntity__uget_commonStrings((this))), (this), InventoryEntity__uget_INSERT((this)), (l_e))
                 IF (jexc <> 0) THEN
-                    InventoryEntity__m_insert_1__pO = 0
+                    InventoryEntity__m_insert_1__pO__xBasicArrayList = 0
                     EXIT FUNCTION
                 END IF
             END IF
         END IF
         IF (jexc <> 0) THEN
-            InventoryEntity__m_insert_1__pO = 0
+            InventoryEntity__m_insert_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
-    InventoryEntity__m_insert_1__pO = 0
+    InventoryEntity__m_insert_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InventoryEntity__m_delete_1__pS&& (this AS _INTEGER64, p_value AS _INTEGER64)
@@ -143,7 +143,7 @@ FUNCTION InventoryEntity__m_delete_1__pS&& (this AS _INTEGER64, p_value AS _INTE
     InventoryEntity__m_delete_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InventoryEntity__m_getItems_1__pO&& (this AS _INTEGER64, p_storeFrontInterface AS _INTEGER64)
+FUNCTION InventoryEntity__m_getItems_1__pO__xStoreFrontInterface&& (this AS _INTEGER64, p_storeFrontInterface AS _INTEGER64)
     DIM l_storeFrontInterface AS _INTEGER64
     DIM l_itemVector AS _INTEGER64
     DIM l_keysAndValues AS _INTEGER64
@@ -157,28 +157,28 @@ FUNCTION InventoryEntity__m_getItems_1__pO&& (this AS _INTEGER64, p_storeFrontIn
         IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
             jdis = jm_putF_3__hSOS(InventoryEntity__uget_logUtil((this)), jr_concat(jr_str("Getting Items For: "), jm_getName_0((l_storeFrontInterface))), (this), jr_str("getItems"))
             IF (jexc <> 0) THEN
-                InventoryEntity__m_getItems_1__pO = 0
+                InventoryEntity__m_getItems_1__pO__xStoreFrontInterface = 0
                 EXIT FUNCTION
             END IF
         END IF
         l_itemVector = BasicArrayListD__new_0
         IF (jexc <> 0) THEN
-            InventoryEntity__m_getItems_1__pO = 0
+            InventoryEntity__m_getItems_1__pO__xStoreFrontInterface = 0
             EXIT FUNCTION
         END IF
         l_keysAndValues = jm_createHashMap_0(StdUtil__s_getInstance_0)
         IF (jexc <> 0) THEN
-            InventoryEntity__m_getItems_1__pO = 0
+            InventoryEntity__m_getItems_1__pO__xStoreFrontInterface = 0
             EXIT FUNCTION
         END IF
-        l_itemHashMapVector = AbSqlBean__m_getRows_1__hO((this), (l_keysAndValues))
+        l_itemHashMapVector = AbSqlBean__m_getRows_1__hO__xHashMap((this), (l_keysAndValues))
         IF (jexc <> 0) THEN
-            InventoryEntity__m_getItems_1__pO = 0
+            InventoryEntity__m_getItems_1__pO__xStoreFrontInterface = 0
             EXIT FUNCTION
         END IF
         l_size = jm_size_0((l_itemHashMapVector))
         IF (jexc <> 0) THEN
-            InventoryEntity__m_getItems_1__pO = 0
+            InventoryEntity__m_getItems_1__pO__xStoreFrontInterface = 0
             EXIT FUNCTION
         END IF
         
@@ -202,7 +202,7 @@ FUNCTION InventoryEntity__m_getItems_1__pO&& (this AS _INTEGER64, p_storeFrontIn
                     EXIT DO
                 END IF
                 IF ((jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_category))) <> 0) _ANDALSO (jm_startsWith_1__hS((l_category), jm_getCategoryPath_0((l_storeFrontInterface))) <> 0)) THEN
-                    jdis = jm_add_1__hO((l_itemVector), BasicItem__new_1((l_itemHashMap)))
+                    jdis = jm_add_1__hO__xBasicItem((l_itemVector), BasicItem__new_1((l_itemHashMap)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -210,12 +210,12 @@ FUNCTION InventoryEntity__m_getItems_1__pO&& (this AS _INTEGER64, p_storeFrontIn
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            InventoryEntity__m_getItems_1__pO = 0
+            InventoryEntity__m_getItems_1__pO__xStoreFrontInterface = 0
             EXIT FUNCTION
         END IF
-        InventoryEntity__m_getItems_1__pO = l_itemVector
+        InventoryEntity__m_getItems_1__pO__xStoreFrontInterface = l_itemVector
         EXIT FUNCTION
-    InventoryEntity__m_getItems_1__pO = 0
+    InventoryEntity__m_getItems_1__pO__xStoreFrontInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InventoryEntity__m_getItem_1__pS&& (this AS _INTEGER64, p_id AS _INTEGER64)
@@ -233,7 +233,7 @@ FUNCTION InventoryEntity__m_getItem_1__pS&& (this AS _INTEGER64, p_id AS _INTEGE
             InventoryEntity__m_getItem_1__pS = 0
             EXIT FUNCTION
         END IF
-        l_itemHashMap = AbSqlBean__m_getRow_1__hO((this), (l_keysAndValues))
+        l_itemHashMap = AbSqlBean__m_getRow_1__hO__xHashMap((this), (l_keysAndValues))
         IF (jexc <> 0) THEN
             InventoryEntity__m_getItem_1__pS = 0
             EXIT FUNCTION
@@ -594,15 +594,15 @@ FUNCTION InventoryEntity__m_createTable_0&& (this AS _INTEGER64)
     InventoryEntity__m_createTable_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InventoryEntity__m_update_1__pO&& (this AS _INTEGER64, p_updatedValues AS _INTEGER64)
+FUNCTION InventoryEntity__m_update_1__pO__xHashMap&& (this AS _INTEGER64, p_updatedValues AS _INTEGER64)
     DIM l_updatedValues AS _INTEGER64
     l_updatedValues = p_updatedValues
-        jdis = AbSqlBean__m_updateWhere_3__hSOO((this), jgetf_ID(InventoryEntity__uget_basicItemData((this))), jm_get_1__hS((l_updatedValues), jgetf_ID(InventoryEntity__uget_basicItemData((this)))), (l_updatedValues))
+        jdis = AbSqlBean__m_updateWhere_3__hSOO__xString_String_HashMap((this), jgetf_ID(InventoryEntity__uget_basicItemData((this))), jm_get_1__hS((l_updatedValues), jgetf_ID(InventoryEntity__uget_basicItemData((this)))), (l_updatedValues))
         IF (jexc <> 0) THEN
-            InventoryEntity__m_update_1__pO = 0
+            InventoryEntity__m_update_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-    InventoryEntity__m_update_1__pO = 0
+    InventoryEntity__m_update_1__pO__xHashMap = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InventoryEntity__m_dropTable_0&& (this AS _INTEGER64)

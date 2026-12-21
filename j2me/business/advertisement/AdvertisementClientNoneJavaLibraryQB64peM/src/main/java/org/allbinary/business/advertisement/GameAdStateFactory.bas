@@ -74,17 +74,17 @@ FUNCTION GameAdStateFactory__m_getCurrentInstance_0&& (this AS _INTEGER64)
     GameAdStateFactory__m_getCurrentInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameAdStateFactory__m_getInstanceForApp_1__pO&& (this AS _INTEGER64, p_softwareInformation AS _INTEGER64)
+FUNCTION GameAdStateFactory__m_getInstanceForApp_1__pO__xSoftwareInformation&& (this AS _INTEGER64, p_softwareInformation AS _INTEGER64)
     DIM l_softwareInformation AS _INTEGER64
     l_softwareInformation = p_softwareInformation
         jdis = GameAdStateFactory__uset_gameAdState((this), jr_aget(GameAdStateFactory__uget_gameAdStateArray((this)), 0))
         IF (jexc <> 0) THEN
-            GameAdStateFactory__m_getInstanceForApp_1__pO = 0
+            GameAdStateFactory__m_getInstanceForApp_1__pO__xSoftwareInformation = 0
             EXIT FUNCTION
         END IF
-        GameAdStateFactory__m_getInstanceForApp_1__pO = jr_aget(GameAdStateFactory__uget_gameAdStateArray((this)), 0)
+        GameAdStateFactory__m_getInstanceForApp_1__pO__xSoftwareInformation = jr_aget(GameAdStateFactory__uget_gameAdStateArray((this)), 0)
         EXIT FUNCTION
-    GameAdStateFactory__m_getInstanceForApp_1__pO = 0
+    GameAdStateFactory__m_getInstanceForApp_1__pO__xSoftwareInformation = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameAdStateFactory__m_isEnabled_0&& (this AS _INTEGER64)

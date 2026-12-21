@@ -83,7 +83,7 @@ FUNCTION AddValidationStoreFrontView__m_isValid_0&& (this AS _INTEGER64)
             IF (StoreFrontFactory__s_getInstance_1__hS(jm_getName_0(AddValidationStoreFrontView__uget_newStoreFrontInterface((this)))) <> 0) THEN
                 l_valid = 0
             END IF
-            IF (jm_isFile_0(AbFile__s_createAbFileFromAbPath_1__hO(AbPath__new_2(jm_getStoreViewsPath_0((this)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)))) <> 0) THEN
+            IF (jm_isFile_0(AbFile__s_createAbFileFromAbPath_1__hO__xAbPath(AbPath__new_2(jm_getStoreViewsPath_0((this)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)))) <> 0) THEN
                 l_valid = 0
             END IF
             AddValidationStoreFrontView__m_isValid_0 = l_valid
@@ -157,7 +157,7 @@ FUNCTION AddValidationStoreFrontView__m_validationInfo_0&& (this AS _INTEGER64)
                     EXIT DO
                 END IF
             END IF
-            IF (jm_isFile_0(AbFile__s_createAbFileFromAbPath_1__hO(AbPath__new_2(jm_getStoreViewsPath_0((this)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)))) <> 0) THEN
+            IF (jm_isFile_0(AbFile__s_createAbFileFromAbPath_1__hO__xAbPath(AbPath__new_2(jm_getStoreViewsPath_0((this)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)))) <> 0) THEN
                 jdis = jm_append_1__hS((l_stringBuffer), jr_str("Store name clashes with template name<br/>"))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -193,12 +193,12 @@ FUNCTION AddValidationStoreFrontView__m_toValidationInfoDoc_0&& (this AS _INTEGE
     AddValidationStoreFrontView__m_toValidationInfoDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AddValidationStoreFrontView__m_toValidationInfoNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION AddValidationStoreFrontView__m_toValidationInfoNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-        AddValidationStoreFrontView__m_toValidationInfoNode_1__pO = 0
+        AddValidationStoreFrontView__m_toValidationInfoNode_1__pO__xDocument = 0
         EXIT FUNCTION
-    AddValidationStoreFrontView__m_toValidationInfoNode_1__pO = 0
+    AddValidationStoreFrontView__m_toValidationInfoNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AddValidationStoreFrontView__m_view_0&& (this AS _INTEGER64)

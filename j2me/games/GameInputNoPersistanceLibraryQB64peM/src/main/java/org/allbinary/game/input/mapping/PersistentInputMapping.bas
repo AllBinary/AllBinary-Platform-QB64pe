@@ -135,67 +135,67 @@ FUNCTION PersistentInputMapping__m_getDefault_0&& (this AS _INTEGER64)
     PersistentInputMapping__m_getDefault_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PersistentInputMapping__m_setDefault_1__pO&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64)
+FUNCTION PersistentInputMapping__m_setDefault_1__pO__xAbeClientInformationInterface&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64)
     DIM l_abeClientInformation AS _INTEGER64
     l_abeClientInformation = p_abeClientInformation
         jdis = jm_removeAll_0(jm_getInputMapping_0((this)))
         IF (jexc <> 0) THEN
-            PersistentInputMapping__m_setDefault_1__pO = 0
+            PersistentInputMapping__m_setDefault_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
         jdis = jm_addMapping_1__hO(jm_getInputMapping_0((this)), jm_getDefault_0((this)))
         IF (jexc <> 0) THEN
-            PersistentInputMapping__m_setDefault_1__pO = 0
+            PersistentInputMapping__m_setDefault_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_save_1__hO((this), (l_abeClientInformation))
+        jdis = jm_save_1__hO__xAbeClientInformationInterface((this), (l_abeClientInformation))
         IF (jexc <> 0) THEN
-            PersistentInputMapping__m_setDefault_1__pO = 0
+            PersistentInputMapping__m_setDefault_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
-    PersistentInputMapping__m_setDefault_1__pO = 0
+    PersistentInputMapping__m_setDefault_1__pO__xAbeClientInformationInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PersistentInputMapping__m_update_1__pO&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64)
+FUNCTION PersistentInputMapping__m_update_1__pO__xAbeClientInformationInterface&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64)
     DIM l_abeClientInformation AS _INTEGER64
     l_abeClientInformation = p_abeClientInformation
-        jdis = jm_deleteAll_1__hO(PersistentInputMapping__uget_inputPersistance((this)), (l_abeClientInformation))
+        jdis = jm_deleteAll_1__hO__xAbeClientInformationInterface(PersistentInputMapping__uget_inputPersistance((this)), (l_abeClientInformation))
         IF (jexc <> 0) THEN
-            PersistentInputMapping__m_update_1__pO = 0
+            PersistentInputMapping__m_update_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_save_1__hO((this), (l_abeClientInformation))
+        jdis = jm_save_1__hO__xAbeClientInformationInterface((this), (l_abeClientInformation))
         IF (jexc <> 0) THEN
-            PersistentInputMapping__m_update_1__pO = 0
+            PersistentInputMapping__m_update_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
-    PersistentInputMapping__m_update_1__pO = 0
+    PersistentInputMapping__m_update_1__pO__xAbeClientInformationInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PersistentInputMapping__m_save_1__pO&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64)
+FUNCTION PersistentInputMapping__m_save_1__pO__xAbeClientInformationInterface&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64)
     DIM l_abeClientInformation AS _INTEGER64
     l_abeClientInformation = p_abeClientInformation
         jdis = jm_save_2__hOU(PersistentInputMapping__uget_inputPersistance((this)), (l_abeClientInformation), jm_getHashtable_0(jm_getInputMapping_0((this))))
         IF (jexc <> 0) THEN
-            PersistentInputMapping__m_save_1__pO = 0
+            PersistentInputMapping__m_save_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setInputToGameKeyMapping_1__hO(PersistentInputMapping__uget_inputMappingEvent((this)), jm_getInputMapping_0((this)))
         IF (jexc <> 0) THEN
-            PersistentInputMapping__m_save_1__pO = 0
+            PersistentInputMapping__m_save_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
         IF (jm_getInputMappingEventListenerInterface_0((this)) <> 0) THEN
             jdis = jm_onInputMappingEvent_1__hO(jm_getInputMappingEventListenerInterface_0((this)), PersistentInputMapping__uget_inputMappingEvent((this)))
             IF (jexc <> 0) THEN
-                PersistentInputMapping__m_save_1__pO = 0
+                PersistentInputMapping__m_save_1__pO__xAbeClientInformationInterface = 0
                 EXIT FUNCTION
             END IF
         END IF
-    PersistentInputMapping__m_save_1__pO = 0
+    PersistentInputMapping__m_save_1__pO__xAbeClientInformationInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PersistentInputMapping__m_init_1__pO&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64)
+FUNCTION PersistentInputMapping__m_init_1__pO__xAbeClientInformationInterface&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64)
     DIM l_abeClientInformation AS _INTEGER64
     DIM l_e AS _INTEGER64
     DIM l_list AS _INTEGER64
@@ -211,11 +211,11 @@ FUNCTION PersistentInputMapping__m_init_1__pO&& (this AS _INTEGER64, p_abeClient
     l_abeClientInformation = p_abeClientInformation
         jdis = jm_putF_3__hSOS(PersistentInputMapping__uget_logUtil((this)), jgetf_START(PersistentInputMapping__uget_commonStrings((this))), (this), jgetf_INIT(PersistentInputMapping__uget_commonStrings((this))))
         IF (jexc <> 0) THEN
-            PersistentInputMapping__m_init_1__pO = 0
+            PersistentInputMapping__m_init_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
         DO
-            jdis = jm_loadAll_1__hO(PersistentInputMapping__uget_inputPersistance((this)), (l_abeClientInformation))
+            jdis = jm_loadAll_1__hO__xAbeClientInformationInterface(PersistentInputMapping__uget_inputPersistance((this)), (l_abeClientInformation))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -226,38 +226,38 @@ FUNCTION PersistentInputMapping__m_init_1__pO&& (this AS _INTEGER64, p_abeClient
             jexc = 0
             jdis = PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(PersistentInputMapping__uget_commonStrings((this))), (this), jgetf_INIT(PersistentInputMapping__uget_commonStrings((this))), (l_e))
             IF (jexc <> 0) THEN
-                PersistentInputMapping__m_init_1__pO = 0
+                PersistentInputMapping__m_init_1__pO__xAbeClientInformationInterface = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_deleteRecoreStore_1__hO(PersistentInputMapping__uget_inputPersistance((this)), (l_abeClientInformation))
+            jdis = jm_deleteRecoreStore_1__hO__xAbeClientInformationInterface(PersistentInputMapping__uget_inputPersistance((this)), (l_abeClientInformation))
             IF (jexc <> 0) THEN
-                PersistentInputMapping__m_init_1__pO = 0
+                PersistentInputMapping__m_init_1__pO__xAbeClientInformationInterface = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_setDefault_1__hO((this), (l_abeClientInformation))
+            jdis = jm_setDefault_1__hO__xAbeClientInformationInterface((this), (l_abeClientInformation))
             IF (jexc <> 0) THEN
-                PersistentInputMapping__m_init_1__pO = 0
+                PersistentInputMapping__m_init_1__pO__xAbeClientInformationInterface = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_loadAll_1__hO(PersistentInputMapping__uget_inputPersistance((this)), (l_abeClientInformation))
+            jdis = jm_loadAll_1__hO__xAbeClientInformationInterface(PersistentInputMapping__uget_inputPersistance((this)), (l_abeClientInformation))
             IF (jexc <> 0) THEN
-                PersistentInputMapping__m_init_1__pO = 0
+                PersistentInputMapping__m_init_1__pO__xAbeClientInformationInterface = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            PersistentInputMapping__m_init_1__pO = 0
+            PersistentInputMapping__m_init_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
         l_list = jm_getList_0(PersistentInputMapping__uget_inputPersistance((this)))
         IF (jexc <> 0) THEN
-            PersistentInputMapping__m_init_1__pO = 0
+            PersistentInputMapping__m_init_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
         l_totalMappedTo = 0
         l_size = jm_size_0((l_list))
         IF (jexc <> 0) THEN
-            PersistentInputMapping__m_init_1__pO = 0
+            PersistentInputMapping__m_init_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
         l_hashtable = 0
@@ -283,17 +283,17 @@ FUNCTION PersistentInputMapping__m_init_1__pO&& (this AS _INTEGER64, p_abeClient
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            DO WHILE (jm_hasMoreElements_1__hO(PersistentInputMapping__uget_enumerationUtil((this)), (l_enumeration)) <> 0)
-                l_mappedToInput = jm_nextElement_1__hO(PersistentInputMapping__uget_enumerationUtil((this)), (l_enumeration))
+            DO WHILE (jm_hasMoreElements_1__hO__xEnumeration(PersistentInputMapping__uget_enumerationUtil((this)), (l_enumeration)) <> 0)
+                l_mappedToInput = jm_nextElement_1__hO__xEnumeration(PersistentInputMapping__uget_enumerationUtil((this)), (l_enumeration))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_gameActionInput = jm_get_1__hO((l_hashtable), (l_mappedToInput))
+                l_gameActionInput = jm_get_1__hO__xInput((l_hashtable), (l_mappedToInput))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
                 l_totalMappedTo = ji((l_totalMappedTo + 1))
-                jdis = jm_add_2__hOO(jm_getInputMapping_0((this)), (l_gameActionInput), (l_mappedToInput))
+                jdis = jm_add_2__hOO__xInput_Input(jm_getInputMapping_0((this)), (l_gameActionInput), (l_mappedToInput))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -303,47 +303,47 @@ FUNCTION PersistentInputMapping__m_init_1__pO&& (this AS _INTEGER64, p_abeClient
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            PersistentInputMapping__m_init_1__pO = 0
+            PersistentInputMapping__m_init_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
         l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            PersistentInputMapping__m_init_1__pO = 0
+            PersistentInputMapping__m_init_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jr_str("End - Total Loaded Keys Mapped: "))
         IF (jexc <> 0) THEN
-            PersistentInputMapping__m_init_1__pO = 0
+            PersistentInputMapping__m_init_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
         jdis = jm_appendint_1__hI((l_stringBuffer), jm_getTotalMapped_0((this)))
         IF (jexc <> 0) THEN
-            PersistentInputMapping__m_init_1__pO = 0
+            PersistentInputMapping__m_init_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jr_str(" to: "))
         IF (jexc <> 0) THEN
-            PersistentInputMapping__m_init_1__pO = 0
+            PersistentInputMapping__m_init_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
         jdis = jm_appendint_1__hI((l_stringBuffer), (l_totalMappedTo))
         IF (jexc <> 0) THEN
-            PersistentInputMapping__m_init_1__pO = 0
+            PersistentInputMapping__m_init_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
         jdis = jm_putF_3__hSOS(PersistentInputMapping__uget_logUtil((this)), jm_toString_0((l_stringBuffer)), (this), jgetf_INIT(PersistentInputMapping__uget_commonStrings((this))))
         IF (jexc <> 0) THEN
-            PersistentInputMapping__m_init_1__pO = 0
+            PersistentInputMapping__m_init_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
-    PersistentInputMapping__m_init_1__pO = 0
+    PersistentInputMapping__m_init_1__pO__xAbeClientInformationInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PersistentInputMapping__m_setInputMappingEventListenerInterface_1__pO&& (this AS _INTEGER64, p_inputMappingEventListenerInterface AS _INTEGER64)
+FUNCTION PersistentInputMapping__m_setInputMappingEventListenerInterface_1__pO__xInputMappingEventListenerInterface&& (this AS _INTEGER64, p_inputMappingEventListenerInterface AS _INTEGER64)
     DIM l_inputMappingEventListenerInterface AS _INTEGER64
     l_inputMappingEventListenerInterface = p_inputMappingEventListenerInterface
         jdis = PersistentInputMapping__uset_inputMappingEventListenerInterface((this), (l_inputMappingEventListenerInterface))
-    PersistentInputMapping__m_setInputMappingEventListenerInterface_1__pO = 0
+    PersistentInputMapping__m_setInputMappingEventListenerInterface_1__pO__xInputMappingEventListenerInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PersistentInputMapping__m_getInputMappingEventListenerInterface_0&& (this AS _INTEGER64)
@@ -358,26 +358,26 @@ FUNCTION PersistentInputMapping__m_getInputMapping_0&& (this AS _INTEGER64)
     PersistentInputMapping__m_getInputMapping_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PersistentInputMapping__m_isDelete_1__pO&& (this AS _INTEGER64, p_input AS _INTEGER64)
+FUNCTION PersistentInputMapping__m_isDelete_1__pO__xInput&& (this AS _INTEGER64, p_input AS _INTEGER64)
     DIM l_input AS _INTEGER64
     l_input = p_input
         jdis = jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(PersistentInputMapping__uget_commonStrings((this)))))
         IF (jexc <> 0) THEN
-            PersistentInputMapping__m_isDelete_1__pO = 0
+            PersistentInputMapping__m_isDelete_1__pO__xInput = 0
             EXIT FUNCTION
         END IF
-    PersistentInputMapping__m_isDelete_1__pO = 0
+    PersistentInputMapping__m_isDelete_1__pO__xInput = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PersistentInputMapping__m_isSystemInput_1__pO&& (this AS _INTEGER64, p_input AS _INTEGER64)
+FUNCTION PersistentInputMapping__m_isSystemInput_1__pO__xInput&& (this AS _INTEGER64, p_input AS _INTEGER64)
     DIM l_input AS _INTEGER64
     l_input = p_input
         jdis = jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(PersistentInputMapping__uget_commonStrings((this)))))
         IF (jexc <> 0) THEN
-            PersistentInputMapping__m_isSystemInput_1__pO = 0
+            PersistentInputMapping__m_isSystemInput_1__pO__xInput = 0
             EXIT FUNCTION
         END IF
-    PersistentInputMapping__m_isSystemInput_1__pO = 0
+    PersistentInputMapping__m_isSystemInput_1__pO__xInput = 0
     EXIT FUNCTION
 END FUNCTION
 

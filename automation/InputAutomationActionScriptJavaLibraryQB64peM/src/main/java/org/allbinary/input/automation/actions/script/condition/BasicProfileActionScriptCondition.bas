@@ -78,17 +78,17 @@ FUNCTION BasicProfileActionScriptCondition__init_2&& (this AS _INTEGER64, p_labe
             END IF
             IF (jm_getNodeType_0((l_actionItemNode)) = Node__sget_ELEMENT_NODE) THEN
                 IF (jm_compareTo_1__hS(jm_getNodeName_0((l_actionItemNode)), GenericProfileActionScriptConditionData__sget_NAME) = 0) THEN
-                    jdis = jm_addCondition_1__hU((this), ProfileActionScriptConditionFactory__s_getInstance_1__hO((l_actionItemNode)))
+                    jdis = jm_addCondition_1__hU((this), ProfileActionScriptConditionFactory__s_getInstance_1__hO__xNode((l_actionItemNode)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
                 ELSEIF (jm_compareTo_1__hS(jm_getNodeName_0((l_actionItemNode)), GenericProfileActionScriptInputData__sget_NAME) = 0) THEN
-                    jdis = jm_addProcessor_1__hU((this), ProfileActionScriptInputFactory__s_getInstance_1__hO((l_actionItemNode)))
+                    jdis = jm_addProcessor_1__hU((this), ProfileActionScriptInputFactory__s_getInstance_1__hO__xNode((l_actionItemNode)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
                 ELSEIF (jm_compareTo_1__hS(jm_getNodeName_0((l_actionItemNode)), GenericProfileActionScriptOutputData__sget_NAME) = 0) THEN
-                    jdis = jm_addProcessor_1__hU((this), ProfileActionScriptOutputFactory__s_getInstance_1__hO((l_actionItemNode)))
+                    jdis = jm_addProcessor_1__hU((this), ProfileActionScriptOutputFactory__s_getInstance_1__hO__xNode((l_actionItemNode)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -114,7 +114,7 @@ FUNCTION BasicProfileActionScriptCondition__new_2&& (p_label AS _INTEGER64, p_no
     BasicProfileActionScriptCondition__new_2 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicProfileActionScriptCondition__m_addProcessorNodes_1__pO&& (this AS _INTEGER64, p_node AS _INTEGER64)
+FUNCTION BasicProfileActionScriptCondition__m_addProcessorNodes_1__pO__xNode&& (this AS _INTEGER64, p_node AS _INTEGER64)
     DIM l_node AS _INTEGER64
     DIM l_nodeList AS _INTEGER64
     DIM l_index AS _INTEGER64
@@ -123,7 +123,7 @@ FUNCTION BasicProfileActionScriptCondition__m_addProcessorNodes_1__pO&& (this AS
     l_node = p_node
         l_nodeList = jm_getChildNodes_0((l_node))
         IF (jexc <> 0) THEN
-            BasicProfileActionScriptCondition__m_addProcessorNodes_1__pO = 0
+            BasicProfileActionScriptCondition__m_addProcessorNodes_1__pO__xNode = 0
             EXIT FUNCTION
         END IF
         
@@ -142,22 +142,22 @@ FUNCTION BasicProfileActionScriptCondition__m_addProcessorNodes_1__pO&& (this AS
                 EXIT DO
             END IF
             IF (jm_compareTo_1__hS(jm_getNodeName_0((l_processorActionItemNode)), GenericProfileActionScriptInputData__sget_NAME) = 0) THEN
-                jdis = jm_addProcessor_1__hU((this), ProfileActionScriptInputFactory__s_getInstance_1__hO((l_processorActionItemNode)))
+                jdis = jm_addProcessor_1__hU((this), ProfileActionScriptInputFactory__s_getInstance_1__hO__xNode((l_processorActionItemNode)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
             ELSEIF (jm_compareTo_1__hS(jm_getNodeName_0((l_processorActionItemNode)), GenericProfileActionScriptOutputData__sget_NAME) = 0) THEN
-                jdis = jm_addProcessor_1__hU((this), ProfileActionScriptOutputFactory__s_getInstance_1__hO((l_processorActionItemNode)))
+                jdis = jm_addProcessor_1__hU((this), ProfileActionScriptOutputFactory__s_getInstance_1__hO__xNode((l_processorActionItemNode)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            BasicProfileActionScriptCondition__m_addProcessorNodes_1__pO = 0
+            BasicProfileActionScriptCondition__m_addProcessorNodes_1__pO__xNode = 0
             EXIT FUNCTION
         END IF
-    BasicProfileActionScriptCondition__m_addProcessorNodes_1__pO = 0
+    BasicProfileActionScriptCondition__m_addProcessorNodes_1__pO__xNode = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicProfileActionScriptCondition__init_1&& (this AS _INTEGER64, p_label AS _INTEGER64)
@@ -190,12 +190,12 @@ FUNCTION BasicProfileActionScriptCondition__new_1&& (p_label AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicProfileActionScriptCondition__m_init_0&& (this AS _INTEGER64)
-        jdis = jm_setProfileActionProcessorInterfaceVector_1__hO((this), BasicArrayListD__new_0)
+        jdis = jm_setProfileActionProcessorInterfaceVector_1__hO__xBasicArrayListD((this), BasicArrayListD__new_0)
         IF (jexc <> 0) THEN
             BasicProfileActionScriptCondition__m_init_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setProfileActionConditionInterfaceVector_1__hO((this), BasicArrayListD__new_0)
+        jdis = jm_setProfileActionConditionInterfaceVector_1__hO__xBasicArrayListD((this), BasicArrayListD__new_0)
         IF (jexc <> 0) THEN
             BasicProfileActionScriptCondition__m_init_0 = 0
             EXIT FUNCTION
@@ -258,17 +258,17 @@ FUNCTION BasicProfileActionScriptCondition__m_getConditionJPopupMenu_0&& (this A
             BasicProfileActionScriptCondition__m_getConditionJPopupMenu_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_add_1__hO((l_jMenu), (l_jMenuItemColorAt))
+        jdis = jm_add_1__hO__xJMenuItem((l_jMenu), (l_jMenuItemColorAt))
         IF (jexc <> 0) THEN
             BasicProfileActionScriptCondition__m_getConditionJPopupMenu_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_add_1__hO((l_jMenu), (l_jMenuItemAlways))
+        jdis = jm_add_1__hO__xJMenuItem((l_jMenu), (l_jMenuItemAlways))
         IF (jexc <> 0) THEN
             BasicProfileActionScriptCondition__m_getConditionJPopupMenu_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_add_1__hO((l_jMenu), (l_jMenuItemTimeInterval))
+        jdis = jm_add_1__hO__xJMenuItem((l_jMenu), (l_jMenuItemTimeInterval))
         IF (jexc <> 0) THEN
             BasicProfileActionScriptCondition__m_getConditionJPopupMenu_0 = 0
             EXIT FUNCTION
@@ -318,17 +318,17 @@ FUNCTION BasicProfileActionScriptCondition__m_getInputJPopupMenu_0&& (this AS _I
             BasicProfileActionScriptCondition__m_getInputJPopupMenu_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_add_1__hO((l_jMenu), (l_jMenuItemKey))
+        jdis = jm_add_1__hO__xJMenuItem((l_jMenu), (l_jMenuItemKey))
         IF (jexc <> 0) THEN
             BasicProfileActionScriptCondition__m_getInputJPopupMenu_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_add_1__hO((l_jMenu), (l_jMenuItemMouse))
+        jdis = jm_add_1__hO__xJMenuItem((l_jMenu), (l_jMenuItemMouse))
         IF (jexc <> 0) THEN
             BasicProfileActionScriptCondition__m_getInputJPopupMenu_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_add_1__hO((l_jMenu), (l_jMenuItemJoystick))
+        jdis = jm_add_1__hO__xJMenuItem((l_jMenu), (l_jMenuItemJoystick))
         IF (jexc <> 0) THEN
             BasicProfileActionScriptCondition__m_getInputJPopupMenu_0 = 0
             EXIT FUNCTION
@@ -356,7 +356,7 @@ FUNCTION BasicProfileActionScriptCondition__m_getOutputJPopupMenu_0&& (this AS _
             BasicProfileActionScriptCondition__m_getOutputJPopupMenu_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_add_1__hO((l_jMenu), (l_jMenuItemImage))
+        jdis = jm_add_1__hO__xJMenuItem((l_jMenu), (l_jMenuItemImage))
         IF (jexc <> 0) THEN
             BasicProfileActionScriptCondition__m_getOutputJPopupMenu_0 = 0
             EXIT FUNCTION
@@ -366,91 +366,91 @@ FUNCTION BasicProfileActionScriptCondition__m_getOutputJPopupMenu_0&& (this AS _
     BasicProfileActionScriptCondition__m_getOutputJPopupMenu_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicProfileActionScriptCondition__m_addProcessor_1__pO&& (this AS _INTEGER64, p_profileActionProcessorInterface AS _INTEGER64)
+FUNCTION BasicProfileActionScriptCondition__m_addProcessor_1__pO__xProfileActionScriptProcessorInterface&& (this AS _INTEGER64, p_profileActionProcessorInterface AS _INTEGER64)
     DIM l_profileActionProcessorInterface AS _INTEGER64
     l_profileActionProcessorInterface = p_profileActionProcessorInterface
         jdis = jm_putF_3__hSOS(BasicProfileActionScriptCondition__uget_logUtil((this)), jgetf_START(BasicProfileActionScriptCondition__uget_commonStrings((this))), (this), jr_str("addInput"))
         IF (jexc <> 0) THEN
-            BasicProfileActionScriptCondition__m_addProcessor_1__pO = 0
+            BasicProfileActionScriptCondition__m_addProcessor_1__pO__xProfileActionScriptProcessorInterface = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_add_1__hO(jm_getProfileActionProcessorInterfaceVector_0((this)), (l_profileActionProcessorInterface))
+        jdis = jm_add_1__hO__xProfileActionScriptProcessorInterface(jm_getProfileActionProcessorInterfaceVector_0((this)), (l_profileActionProcessorInterface))
         IF (jexc <> 0) THEN
-            BasicProfileActionScriptCondition__m_addProcessor_1__pO = 0
+            BasicProfileActionScriptCondition__m_addProcessor_1__pO__xProfileActionScriptProcessorInterface = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_add_1__hO((this), (l_profileActionProcessorInterface))
+        jdis = jm_add_1__hO__xProfileActionScriptProcessorInterface((this), (l_profileActionProcessorInterface))
         IF (jexc <> 0) THEN
-            BasicProfileActionScriptCondition__m_addProcessor_1__pO = 0
+            BasicProfileActionScriptCondition__m_addProcessor_1__pO__xProfileActionScriptProcessorInterface = 0
             EXIT FUNCTION
         END IF
-    BasicProfileActionScriptCondition__m_addProcessor_1__pO = 0
+    BasicProfileActionScriptCondition__m_addProcessor_1__pO__xProfileActionScriptProcessorInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicProfileActionScriptCondition__m_removeProcessor_1__pO&& (this AS _INTEGER64, p_profileActionProcessorInterface AS _INTEGER64)
+FUNCTION BasicProfileActionScriptCondition__m_removeProcessor_1__pO__xProfileActionScriptProcessorInterface&& (this AS _INTEGER64, p_profileActionProcessorInterface AS _INTEGER64)
     DIM l_profileActionProcessorInterface AS _INTEGER64
     l_profileActionProcessorInterface = p_profileActionProcessorInterface
         jdis = jm_putF_3__hSOS(BasicProfileActionScriptCondition__uget_logUtil((this)), jgetf_START(BasicProfileActionScriptCondition__uget_commonStrings((this))), (this), jr_str("removeInput"))
         IF (jexc <> 0) THEN
-            BasicProfileActionScriptCondition__m_removeProcessor_1__pO = 0
+            BasicProfileActionScriptCondition__m_removeProcessor_1__pO__xProfileActionScriptProcessorInterface = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_remove_1__hO(jm_getProfileActionProcessorInterfaceVector_0((this)), (l_profileActionProcessorInterface))
+        jdis = jm_remove_1__hO__xProfileActionScriptProcessorInterface(jm_getProfileActionProcessorInterfaceVector_0((this)), (l_profileActionProcessorInterface))
         IF (jexc <> 0) THEN
-            BasicProfileActionScriptCondition__m_removeProcessor_1__pO = 0
+            BasicProfileActionScriptCondition__m_removeProcessor_1__pO__xProfileActionScriptProcessorInterface = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_remove_1__hO((this), (l_profileActionProcessorInterface))
+        jdis = jm_remove_1__hO__xProfileActionScriptProcessorInterface((this), (l_profileActionProcessorInterface))
         IF (jexc <> 0) THEN
-            BasicProfileActionScriptCondition__m_removeProcessor_1__pO = 0
+            BasicProfileActionScriptCondition__m_removeProcessor_1__pO__xProfileActionScriptProcessorInterface = 0
             EXIT FUNCTION
         END IF
-    BasicProfileActionScriptCondition__m_removeProcessor_1__pO = 0
+    BasicProfileActionScriptCondition__m_removeProcessor_1__pO__xProfileActionScriptProcessorInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicProfileActionScriptCondition__m_removeCondition_1__pO&& (this AS _INTEGER64, p_profileActionScriptNodeInterface AS _INTEGER64)
+FUNCTION BasicProfileActionScriptCondition__m_removeCondition_1__pO__xProfileActionScriptNodeInterface&& (this AS _INTEGER64, p_profileActionScriptNodeInterface AS _INTEGER64)
     DIM l_profileActionScriptNodeInterface AS _INTEGER64
     l_profileActionScriptNodeInterface = p_profileActionScriptNodeInterface
         jdis = jm_putF_3__hSOS(BasicProfileActionScriptCondition__uget_logUtil((this)), jgetf_START(BasicProfileActionScriptCondition__uget_commonStrings((this))), (this), jr_str("removeCondition"))
         IF (jexc <> 0) THEN
-            BasicProfileActionScriptCondition__m_removeCondition_1__pO = 0
+            BasicProfileActionScriptCondition__m_removeCondition_1__pO__xProfileActionScriptNodeInterface = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_remove_1__hO(jm_getProfileActionConditionInterfaceVector_0((this)), (l_profileActionScriptNodeInterface))
+        jdis = jm_remove_1__hO__xProfileActionScriptNodeInterface(jm_getProfileActionConditionInterfaceVector_0((this)), (l_profileActionScriptNodeInterface))
         IF (jexc <> 0) THEN
-            BasicProfileActionScriptCondition__m_removeCondition_1__pO = 0
+            BasicProfileActionScriptCondition__m_removeCondition_1__pO__xProfileActionScriptNodeInterface = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_remove_1__hO((this), (l_profileActionScriptNodeInterface))
+        jdis = jm_remove_1__hO__xProfileActionScriptNodeInterface((this), (l_profileActionScriptNodeInterface))
         IF (jexc <> 0) THEN
-            BasicProfileActionScriptCondition__m_removeCondition_1__pO = 0
+            BasicProfileActionScriptCondition__m_removeCondition_1__pO__xProfileActionScriptNodeInterface = 0
             EXIT FUNCTION
         END IF
-    BasicProfileActionScriptCondition__m_removeCondition_1__pO = 0
+    BasicProfileActionScriptCondition__m_removeCondition_1__pO__xProfileActionScriptNodeInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicProfileActionScriptCondition__m_addCondition_1__pO&& (this AS _INTEGER64, p_profileActionScriptNodeInterface AS _INTEGER64)
+FUNCTION BasicProfileActionScriptCondition__m_addCondition_1__pO__xProfileActionScriptNodeInterface&& (this AS _INTEGER64, p_profileActionScriptNodeInterface AS _INTEGER64)
     DIM l_profileActionScriptNodeInterface AS _INTEGER64
     l_profileActionScriptNodeInterface = p_profileActionScriptNodeInterface
         jdis = jm_putF_3__hSOS(BasicProfileActionScriptCondition__uget_logUtil((this)), jgetf_START(BasicProfileActionScriptCondition__uget_commonStrings((this))), (this), jr_str("addCondition"))
         IF (jexc <> 0) THEN
-            BasicProfileActionScriptCondition__m_addCondition_1__pO = 0
+            BasicProfileActionScriptCondition__m_addCondition_1__pO__xProfileActionScriptNodeInterface = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_add_1__hO(jm_getProfileActionConditionInterfaceVector_0((this)), (l_profileActionScriptNodeInterface))
+        jdis = jm_add_1__hO__xProfileActionScriptNodeInterface(jm_getProfileActionConditionInterfaceVector_0((this)), (l_profileActionScriptNodeInterface))
         IF (jexc <> 0) THEN
-            BasicProfileActionScriptCondition__m_addCondition_1__pO = 0
+            BasicProfileActionScriptCondition__m_addCondition_1__pO__xProfileActionScriptNodeInterface = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_add_1__hO((this), (l_profileActionScriptNodeInterface))
+        jdis = jm_add_1__hO__xProfileActionScriptNodeInterface((this), (l_profileActionScriptNodeInterface))
         IF (jexc <> 0) THEN
-            BasicProfileActionScriptCondition__m_addCondition_1__pO = 0
+            BasicProfileActionScriptCondition__m_addCondition_1__pO__xProfileActionScriptNodeInterface = 0
             EXIT FUNCTION
         END IF
-    BasicProfileActionScriptCondition__m_addCondition_1__pO = 0
+    BasicProfileActionScriptCondition__m_addCondition_1__pO__xProfileActionScriptNodeInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicProfileActionScriptCondition__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION BasicProfileActionScriptCondition__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_node AS _INTEGER64
     DIM l_profileActionConditionInterfaceVector AS _INTEGER64
@@ -465,17 +465,17 @@ FUNCTION BasicProfileActionScriptCondition__m_toXmlNode_1__pO&& (this AS _INTEGE
     l_document = p_document
         l_node = jm_createElement_1__hS((l_document), GenericProfileActionScriptConditionData__sget_NAME)
         IF (jexc <> 0) THEN
-            BasicProfileActionScriptCondition__m_toXmlNode_1__pO = 0
+            BasicProfileActionScriptCondition__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_profileActionConditionInterfaceVector = jm_getProfileActionConditionInterfaceVector_0((this))
         IF (jexc <> 0) THEN
-            BasicProfileActionScriptCondition__m_toXmlNode_1__pO = 0
+            BasicProfileActionScriptCondition__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_size = jm_size_0((l_profileActionConditionInterfaceVector))
         IF (jexc <> 0) THEN
-            BasicProfileActionScriptCondition__m_toXmlNode_1__pO = 0
+            BasicProfileActionScriptCondition__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         
@@ -493,23 +493,23 @@ FUNCTION BasicProfileActionScriptCondition__m_toXmlNode_1__pO&& (this AS _INTEGE
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO((l_profileActionConditionInterface), (l_document)))
+            jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO__xDocument((l_profileActionConditionInterface), (l_document)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            BasicProfileActionScriptCondition__m_toXmlNode_1__pO = 0
+            BasicProfileActionScriptCondition__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_profileActionProcessorInterfaceVector = jm_getProfileActionProcessorInterfaceVector_0((this))
         IF (jexc <> 0) THEN
-            BasicProfileActionScriptCondition__m_toXmlNode_1__pO = 0
+            BasicProfileActionScriptCondition__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_size2 = jm_size_0((l_profileActionProcessorInterfaceVector))
         IF (jexc <> 0) THEN
-            BasicProfileActionScriptCondition__m_toXmlNode_1__pO = 0
+            BasicProfileActionScriptCondition__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         
@@ -527,18 +527,18 @@ FUNCTION BasicProfileActionScriptCondition__m_toXmlNode_1__pO&& (this AS _INTEGE
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO((l_profileActionProcessorInterface), (l_document)))
+            jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO__xDocument((l_profileActionProcessorInterface), (l_document)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            BasicProfileActionScriptCondition__m_toXmlNode_1__pO = 0
+            BasicProfileActionScriptCondition__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        BasicProfileActionScriptCondition__m_toXmlNode_1__pO = l_node
+        BasicProfileActionScriptCondition__m_toXmlNode_1__pO__xDocument = l_node
         EXIT FUNCTION
-    BasicProfileActionScriptCondition__m_toXmlNode_1__pO = 0
+    BasicProfileActionScriptCondition__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicProfileActionScriptCondition__m_getProfileActionConditionInterfaceVector_0&& (this AS _INTEGER64)
@@ -547,20 +547,20 @@ FUNCTION BasicProfileActionScriptCondition__m_getProfileActionConditionInterface
     BasicProfileActionScriptCondition__m_getProfileActionConditionInterfaceVector_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicProfileActionScriptCondition__m_setProfileActionConditionInterfaceVector_1__pO&& (this AS _INTEGER64, p_profileActionConditionInterfaceVector AS _INTEGER64)
+FUNCTION BasicProfileActionScriptCondition__m_setProfileActionConditionInterfaceVector_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_profileActionConditionInterfaceVector AS _INTEGER64)
     DIM l_profileActionConditionInterfaceVector AS _INTEGER64
     l_profileActionConditionInterfaceVector = p_profileActionConditionInterfaceVector
         jdis = BasicProfileActionScriptCondition__uset_profileActionConditionInterfaceVector((this), (l_profileActionConditionInterfaceVector))
-    BasicProfileActionScriptCondition__m_setProfileActionConditionInterfaceVector_1__pO = 0
+    BasicProfileActionScriptCondition__m_setProfileActionConditionInterfaceVector_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicProfileActionScriptCondition__m_actionPerformed_1__pO&& (this AS _INTEGER64, p_actionEvent AS _INTEGER64)
+FUNCTION BasicProfileActionScriptCondition__m_actionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_actionEvent AS _INTEGER64)
     DIM l_actionEvent AS _INTEGER64
     DIM l_profileActionScriptNodeInterface AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_actionEvent = p_actionEvent
         DO
-            jdis = ProfileActionScriptItem__m_actionPerformed_1__hO((this), (l_actionEvent))
+            jdis = ProfileActionScriptItem__m_actionPerformed_1__hO__xActionEvent((this), (l_actionEvent))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -580,7 +580,7 @@ FUNCTION BasicProfileActionScriptCondition__m_actionPerformed_1__pO&& (this AS _
                     END IF
                 END IF
             ELSEIF (jm_compareTo_1__hU(jm_getActionCommand_0((l_actionEvent)), BasicProfileActionScriptCondition__uget_NEW_COLOR_AT((this))) = 0) THEN
-                jdis = jm_addCondition_1__hO((this), ColorAtActionScriptCondition__new_0)
+                jdis = jm_addCondition_1__hO__xColorAtActionScriptCondition((this), ColorAtActionScriptCondition__new_0)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -589,7 +589,7 @@ FUNCTION BasicProfileActionScriptCondition__m_actionPerformed_1__pO&& (this AS _
                     EXIT DO
                 END IF
             ELSEIF (jm_compareTo_1__hU(jm_getActionCommand_0((l_actionEvent)), BasicProfileActionScriptCondition__uget_NEW_ALWAYS((this))) = 0) THEN
-                jdis = jm_addCondition_1__hO((this), AlwaysActionScriptCondition__new_0)
+                jdis = jm_addCondition_1__hO__xAlwaysActionScriptCondition((this), AlwaysActionScriptCondition__new_0)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -598,7 +598,7 @@ FUNCTION BasicProfileActionScriptCondition__m_actionPerformed_1__pO&& (this AS _
                     EXIT DO
                 END IF
             ELSEIF (jm_compareTo_1__hU(jm_getActionCommand_0((l_actionEvent)), BasicProfileActionScriptCondition__uget_NEW_TIME_INTERVAL((this))) = 0) THEN
-                jdis = jm_addCondition_1__hO((this), TimeIntervalActionScriptCondition__new_0)
+                jdis = jm_addCondition_1__hO__xTimeIntervalActionScriptCondition((this), TimeIntervalActionScriptCondition__new_0)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -607,7 +607,7 @@ FUNCTION BasicProfileActionScriptCondition__m_actionPerformed_1__pO&& (this AS _
                     EXIT DO
                 END IF
             ELSEIF (jm_compareTo_1__hU(jm_getActionCommand_0((l_actionEvent)), BasicProfileActionScriptCondition__uget_NEW_KEY_INPUT((this))) = 0) THEN
-                jdis = jm_addProcessor_1__hO((this), KeyboardActionScriptInput__new_0)
+                jdis = jm_addProcessor_1__hO__xKeyboardActionScriptInput((this), KeyboardActionScriptInput__new_0)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -616,7 +616,7 @@ FUNCTION BasicProfileActionScriptCondition__m_actionPerformed_1__pO&& (this AS _
                     EXIT DO
                 END IF
             ELSEIF (jm_compareTo_1__hU(jm_getActionCommand_0((l_actionEvent)), BasicProfileActionScriptCondition__uget_NEW_MOUSE_INPUT((this))) = 0) THEN
-                jdis = jm_addProcessor_1__hO((this), MouseActionScriptInput__new_0)
+                jdis = jm_addProcessor_1__hO__xMouseActionScriptInput((this), MouseActionScriptInput__new_0)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -625,7 +625,7 @@ FUNCTION BasicProfileActionScriptCondition__m_actionPerformed_1__pO&& (this AS _
                     EXIT DO
                 END IF
             ELSEIF (jm_compareTo_1__hU(jm_getActionCommand_0((l_actionEvent)), BasicProfileActionScriptCondition__uget_NEW_IMAGE_OUTPUT((this))) = 0) THEN
-                jdis = jm_addProcessor_1__hO((this), ImageActionScriptOutput__new_0)
+                jdis = jm_addProcessor_1__hO__xImageActionScriptOutput((this), ImageActionScriptOutput__new_0)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -641,15 +641,15 @@ FUNCTION BasicProfileActionScriptCondition__m_actionPerformed_1__pO&& (this AS _
             jexc = 0
             jdis = jm_put_4__hSOSU(BasicProfileActionScriptCondition__uget_logUtil((this)), jr_str("Error"), (this), jr_str("actionPerformed"), (l_e))
             IF (jexc <> 0) THEN
-                BasicProfileActionScriptCondition__m_actionPerformed_1__pO = 0
+                BasicProfileActionScriptCondition__m_actionPerformed_1__pO__xActionEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            BasicProfileActionScriptCondition__m_actionPerformed_1__pO = 0
+            BasicProfileActionScriptCondition__m_actionPerformed_1__pO__xActionEvent = 0
             EXIT FUNCTION
         END IF
-    BasicProfileActionScriptCondition__m_actionPerformed_1__pO = 0
+    BasicProfileActionScriptCondition__m_actionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicProfileActionScriptCondition__m_getProfileActionProcessorInterfaceVector_0&& (this AS _INTEGER64)
@@ -658,11 +658,11 @@ FUNCTION BasicProfileActionScriptCondition__m_getProfileActionProcessorInterface
     BasicProfileActionScriptCondition__m_getProfileActionProcessorInterfaceVector_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicProfileActionScriptCondition__m_setProfileActionProcessorInterfaceVector_1__pO&& (this AS _INTEGER64, p_profileActionProcessorInterfaceVector AS _INTEGER64)
+FUNCTION BasicProfileActionScriptCondition__m_setProfileActionProcessorInterfaceVector_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_profileActionProcessorInterfaceVector AS _INTEGER64)
     DIM l_profileActionProcessorInterfaceVector AS _INTEGER64
     l_profileActionProcessorInterfaceVector = p_profileActionProcessorInterfaceVector
         jdis = BasicProfileActionScriptCondition__uset_profileActionProcessorInterfaceVector((this), (l_profileActionProcessorInterfaceVector))
-    BasicProfileActionScriptCondition__m_setProfileActionProcessorInterfaceVector_1__pO = 0
+    BasicProfileActionScriptCondition__m_setProfileActionProcessorInterfaceVector_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicProfileActionScriptCondition__m_updateTree_0&& (this AS _INTEGER64)
@@ -677,7 +677,7 @@ FUNCTION BasicProfileActionScriptCondition__m_updateTree_0&& (this AS _INTEGER64
             BasicProfileActionScriptCondition__m_updateTree_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_expandPath_1__hO(jm_getActionScriptJTree_0(jm_getJTreeInterface_0(JTreeInterfaceFactory__s_getInstance_0)), (l_treePath))
+        jdis = jm_expandPath_1__hO__xTreePath(jm_getActionScriptJTree_0(jm_getJTreeInterface_0(JTreeInterfaceFactory__s_getInstance_0)), (l_treePath))
         IF (jexc <> 0) THEN
             BasicProfileActionScriptCondition__m_updateTree_0 = 0
             EXIT FUNCTION
@@ -685,7 +685,7 @@ FUNCTION BasicProfileActionScriptCondition__m_updateTree_0&& (this AS _INTEGER64
     BasicProfileActionScriptCondition__m_updateTree_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicProfileActionScriptCondition__m_shouldProcess_1__pO&& (this AS _INTEGER64, p_frame AS _INTEGER64)
+FUNCTION BasicProfileActionScriptCondition__m_shouldProcess_1__pO__xLong&& (this AS _INTEGER64, p_frame AS _INTEGER64)
     DIM l_frame AS _INTEGER64
     DIM l_profileActionConditionInterfaceVector AS _INTEGER64
     DIM l_size AS _INTEGER64
@@ -695,12 +695,12 @@ FUNCTION BasicProfileActionScriptCondition__m_shouldProcess_1__pO&& (this AS _IN
     l_frame = p_frame
         l_profileActionConditionInterfaceVector = jm_getProfileActionConditionInterfaceVector_0((this))
         IF (jexc <> 0) THEN
-            BasicProfileActionScriptCondition__m_shouldProcess_1__pO = 0
+            BasicProfileActionScriptCondition__m_shouldProcess_1__pO__xLong = 0
             EXIT FUNCTION
         END IF
         l_size = jm_size_0((l_profileActionConditionInterfaceVector))
         IF (jexc <> 0) THEN
-            BasicProfileActionScriptCondition__m_shouldProcess_1__pO = 0
+            BasicProfileActionScriptCondition__m_shouldProcess_1__pO__xLong = 0
             EXIT FUNCTION
         END IF
         
@@ -718,21 +718,21 @@ FUNCTION BasicProfileActionScriptCondition__m_shouldProcess_1__pO&& (this AS _IN
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jnot(jm_shouldProcess_1__hO((l_profileActionScriptConditionInterface), (l_frame))) <> 0) THEN
-                BasicProfileActionScriptCondition__m_shouldProcess_1__pO = 0
+            IF (jnot(jm_shouldProcess_1__hO__xLong((l_profileActionScriptConditionInterface), (l_frame))) <> 0) THEN
+                BasicProfileActionScriptCondition__m_shouldProcess_1__pO__xLong = 0
                 EXIT FUNCTION
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            BasicProfileActionScriptCondition__m_shouldProcess_1__pO = 0
+            BasicProfileActionScriptCondition__m_shouldProcess_1__pO__xLong = 0
             EXIT FUNCTION
         END IF
-        BasicProfileActionScriptCondition__m_shouldProcess_1__pO = 1
+        BasicProfileActionScriptCondition__m_shouldProcess_1__pO__xLong = 1
         EXIT FUNCTION
-    BasicProfileActionScriptCondition__m_shouldProcess_1__pO = 0
+    BasicProfileActionScriptCondition__m_shouldProcess_1__pO__xLong = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicProfileActionScriptCondition__m_process_1__pO&& (this AS _INTEGER64, p_frame AS _INTEGER64)
+FUNCTION BasicProfileActionScriptCondition__m_process_1__pO__xLong&& (this AS _INTEGER64, p_frame AS _INTEGER64)
     DIM l_frame AS _INTEGER64
     DIM l_profileActionProcessorInterfaceVector AS _INTEGER64
     DIM l_size AS _INTEGER64
@@ -742,17 +742,17 @@ FUNCTION BasicProfileActionScriptCondition__m_process_1__pO&& (this AS _INTEGER6
     l_frame = p_frame
         jdis = jm_putF_3__hSOS(BasicProfileActionScriptCondition__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0, jr_str("Start - Processing ")), jm_size_0(jm_getProfileActionProcessorInterfaceVector_0((this)))), jr_str(" inputs"))), (this), jgetf_PROCESS(BasicProfileActionScriptCondition__uget_commonStrings((this))))
         IF (jexc <> 0) THEN
-            BasicProfileActionScriptCondition__m_process_1__pO = 0
+            BasicProfileActionScriptCondition__m_process_1__pO__xLong = 0
             EXIT FUNCTION
         END IF
         l_profileActionProcessorInterfaceVector = jm_getProfileActionProcessorInterfaceVector_0((this))
         IF (jexc <> 0) THEN
-            BasicProfileActionScriptCondition__m_process_1__pO = 0
+            BasicProfileActionScriptCondition__m_process_1__pO__xLong = 0
             EXIT FUNCTION
         END IF
         l_size = jm_size_0((l_profileActionProcessorInterfaceVector))
         IF (jexc <> 0) THEN
-            BasicProfileActionScriptCondition__m_process_1__pO = 0
+            BasicProfileActionScriptCondition__m_process_1__pO__xLong = 0
             EXIT FUNCTION
         END IF
         
@@ -770,16 +770,16 @@ FUNCTION BasicProfileActionScriptCondition__m_process_1__pO&& (this AS _INTEGER6
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_process_1__hO((l_profileActionScriptProcessorInterface), (l_frame))
+            jdis = jm_process_1__hO__xLong((l_profileActionScriptProcessorInterface), (l_frame))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            BasicProfileActionScriptCondition__m_process_1__pO = 0
+            BasicProfileActionScriptCondition__m_process_1__pO__xLong = 0
             EXIT FUNCTION
         END IF
-    BasicProfileActionScriptCondition__m_process_1__pO = 0
+    BasicProfileActionScriptCondition__m_process_1__pO__xLong = 0
     EXIT FUNCTION
 END FUNCTION
 

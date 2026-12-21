@@ -77,15 +77,15 @@ FUNCTION SWTProcessor__s_getInstance_0&&
     SWTProcessor__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SWTProcessor__m_process_1__pO&& (this AS _INTEGER64, p_display AS _INTEGER64)
+FUNCTION SWTProcessor__m_process_1__pO__xEclipseDisplay&& (this AS _INTEGER64, p_display AS _INTEGER64)
     DIM l_display AS _INTEGER64
     l_display = p_display
         jdis = jm_sleep_0((l_display))
         IF (jexc <> 0) THEN
-            SWTProcessor__m_process_1__pO = 0
+            SWTProcessor__m_process_1__pO__xEclipseDisplay = 0
             EXIT FUNCTION
         END IF
-    SWTProcessor__m_process_1__pO = 0
+    SWTProcessor__m_process_1__pO__xEclipseDisplay = 0
     EXIT FUNCTION
 END FUNCTION
 

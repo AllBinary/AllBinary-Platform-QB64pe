@@ -102,7 +102,7 @@ FUNCTION HighScoreRunnable__m_run_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_onChangeRepaint_1__hO(jgetf_repaintBehavior((l_highScoresCanvas)), (l_highScoresCanvas))
+            jdis = jm_onChangeRepaint_1__hO__xHighScoresCanvas(jgetf_repaintBehavior((l_highScoresCanvas)), (l_highScoresCanvas))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

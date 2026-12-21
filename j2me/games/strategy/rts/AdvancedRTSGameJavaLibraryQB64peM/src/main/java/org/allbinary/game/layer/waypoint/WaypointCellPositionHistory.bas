@@ -82,25 +82,25 @@ FUNCTION WaypointCellPositionHistory__s_getInstance_0&&
     WaypointCellPositionHistory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WaypointCellPositionHistory__m_add_2__pOO&& (this AS _INTEGER64, p_cellPosition AS _INTEGER64, p_layerInterface AS _INTEGER64)
+FUNCTION WaypointCellPositionHistory__m_add_2__pOO__xCellPosition_AllBinaryLayer&& (this AS _INTEGER64, p_cellPosition AS _INTEGER64, p_layerInterface AS _INTEGER64)
     DIM l_cellPosition AS _INTEGER64
     DIM l_layerInterface AS _INTEGER64
     l_cellPosition = p_cellPosition
     l_layerInterface = p_layerInterface
-        jdis = jm_add_1__hO(WaypointCellPositionHistory__uget_positionList((this)), (l_cellPosition))
+        jdis = jm_add_1__hO__xCellPosition(WaypointCellPositionHistory__uget_positionList((this)), (l_cellPosition))
         IF (jexc <> 0) THEN
-            WaypointCellPositionHistory__m_add_2__pOO = 0
+            WaypointCellPositionHistory__m_add_2__pOO__xCellPosition_AllBinaryLayer = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_add_1__hO(WaypointCellPositionHistory__uget_layerList((this)), (l_layerInterface))
+        jdis = jm_add_1__hO__xAllBinaryLayer(WaypointCellPositionHistory__uget_layerList((this)), (l_layerInterface))
         IF (jexc <> 0) THEN
-            WaypointCellPositionHistory__m_add_2__pOO = 0
+            WaypointCellPositionHistory__m_add_2__pOO__xCellPosition_AllBinaryLayer = 0
             EXIT FUNCTION
         END IF
-    WaypointCellPositionHistory__m_add_2__pOO = 0
+    WaypointCellPositionHistory__m_add_2__pOO__xCellPosition_AllBinaryLayer = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WaypointCellPositionHistory__m_addList_2__pOO&& (this AS _INTEGER64, p_list AS _INTEGER64, p_layerInterface AS _INTEGER64)
+FUNCTION WaypointCellPositionHistory__m_addList_2__pOO__xBasicArrayList_AllBinaryLayer&& (this AS _INTEGER64, p_list AS _INTEGER64, p_layerInterface AS _INTEGER64)
     DIM l_list AS _INTEGER64
     DIM l_layerInterface AS _INTEGER64
     DIM l_index AS _INTEGER64
@@ -118,49 +118,49 @@ FUNCTION WaypointCellPositionHistory__m_addList_2__pOO&& (this AS _INTEGER64, p_
                 IF (NOT (l_index >= 0)) THEN
                     EXIT DO
                 END IF
-            jdis = jm_add_2__hOO((this), jm_get_1__hI((l_list), (l_index)), (l_layerInterface))
+            jdis = jm_add_2__hOO__xCellPosition_AllBinaryLayer((this), jm_get_1__hI((l_list), (l_index)), (l_layerInterface))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            WaypointCellPositionHistory__m_addList_2__pOO = 0
+            WaypointCellPositionHistory__m_addList_2__pOO__xBasicArrayList_AllBinaryLayer = 0
             EXIT FUNCTION
         END IF
-    WaypointCellPositionHistory__m_addList_2__pOO = 0
+    WaypointCellPositionHistory__m_addList_2__pOO__xBasicArrayList_AllBinaryLayer = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WaypointCellPositionHistory__m_remove_1__pO&& (this AS _INTEGER64, p_cellPosition AS _INTEGER64)
+FUNCTION WaypointCellPositionHistory__m_remove_1__pO__xCellPosition&& (this AS _INTEGER64, p_cellPosition AS _INTEGER64)
     DIM l_cellPosition AS _INTEGER64
     DIM l_index AS _INTEGER64
     l_cellPosition = p_cellPosition
-        l_index = jm_indexOf_1__hO(WaypointCellPositionHistory__uget_positionList((this)), (l_cellPosition))
+        l_index = jm_indexOf_1__hO__xCellPosition(WaypointCellPositionHistory__uget_positionList((this)), (l_cellPosition))
         IF (jexc <> 0) THEN
-            WaypointCellPositionHistory__m_remove_1__pO = 0
+            WaypointCellPositionHistory__m_remove_1__pO__xCellPosition = 0
             EXIT FUNCTION
         END IF
         IF (l_index >= 0) THEN
             jdis = jm_removeAt_1__hI(WaypointCellPositionHistory__uget_positionList((this)), (l_index))
             IF (jexc <> 0) THEN
-                WaypointCellPositionHistory__m_remove_1__pO = 0
+                WaypointCellPositionHistory__m_remove_1__pO__xCellPosition = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_removeAt_1__hI(WaypointCellPositionHistory__uget_layerList((this)), (l_index))
             IF (jexc <> 0) THEN
-                WaypointCellPositionHistory__m_remove_1__pO = 0
+                WaypointCellPositionHistory__m_remove_1__pO__xCellPosition = 0
                 EXIT FUNCTION
             END IF
         END IF
-    WaypointCellPositionHistory__m_remove_1__pO = 0
+    WaypointCellPositionHistory__m_remove_1__pO__xCellPosition = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WaypointCellPositionHistory__m_removeLayer_1__pO&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64)
+FUNCTION WaypointCellPositionHistory__m_removeLayer_1__pO__xAllBinaryLayer&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64)
     DIM l_layerInterface AS _INTEGER64
     DIM l_index AS _INTEGER64
     l_layerInterface = p_layerInterface
         l_index = 0
         DO WHILE (l_index <> (-1))
-            l_index = jm_indexOf_1__hO(WaypointCellPositionHistory__uget_layerList((this)), (l_layerInterface))
+            l_index = jm_indexOf_1__hO__xAllBinaryLayer(WaypointCellPositionHistory__uget_layerList((this)), (l_layerInterface))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -176,10 +176,10 @@ FUNCTION WaypointCellPositionHistory__m_removeLayer_1__pO&& (this AS _INTEGER64,
             END IF
         LOOP
         IF (jexc <> 0) THEN
-            WaypointCellPositionHistory__m_removeLayer_1__pO = 0
+            WaypointCellPositionHistory__m_removeLayer_1__pO__xAllBinaryLayer = 0
             EXIT FUNCTION
         END IF
-    WaypointCellPositionHistory__m_removeLayer_1__pO = 0
+    WaypointCellPositionHistory__m_removeLayer_1__pO__xAllBinaryLayer = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION WaypointCellPositionHistory__m_clear_0&& (this AS _INTEGER64)
@@ -196,15 +196,15 @@ FUNCTION WaypointCellPositionHistory__m_clear_0&& (this AS _INTEGER64)
     WaypointCellPositionHistory__m_clear_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WaypointCellPositionHistory__m_isCellPositionWithDrop_1__pO&& (this AS _INTEGER64, p_cellPosition AS _INTEGER64)
+FUNCTION WaypointCellPositionHistory__m_isCellPositionWithDrop_1__pO__xCellPosition&& (this AS _INTEGER64, p_cellPosition AS _INTEGER64)
     DIM l_cellPosition AS _INTEGER64
     l_cellPosition = p_cellPosition
-        WaypointCellPositionHistory__m_isCellPositionWithDrop_1__pO = jm_contains_1__hO(WaypointCellPositionHistory__uget_positionList((this)), (l_cellPosition))
+        WaypointCellPositionHistory__m_isCellPositionWithDrop_1__pO__xCellPosition = jm_contains_1__hO__xCellPosition(WaypointCellPositionHistory__uget_positionList((this)), (l_cellPosition))
         EXIT FUNCTION
-    WaypointCellPositionHistory__m_isCellPositionWithDrop_1__pO = 0
+    WaypointCellPositionHistory__m_isCellPositionWithDrop_1__pO__xCellPosition = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WaypointCellPositionHistory__m_anyCellPositionWithDrop_1__pO&& (this AS _INTEGER64, p_list AS _INTEGER64)
+FUNCTION WaypointCellPositionHistory__m_anyCellPositionWithDrop_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_list AS _INTEGER64)
     DIM l_list AS _INTEGER64
     DIM l_index AS _INTEGER64
     DIM jfirst_N69793 AS _INTEGER64
@@ -220,37 +220,37 @@ FUNCTION WaypointCellPositionHistory__m_anyCellPositionWithDrop_1__pO&& (this AS
                 IF (NOT (l_index >= 0)) THEN
                     EXIT DO
                 END IF
-            IF (jm_isCellPositionWithDrop_1__hO((this), jm_get_1__hI((l_list), (l_index))) <> 0) THEN
-                WaypointCellPositionHistory__m_anyCellPositionWithDrop_1__pO = 1
+            IF (jm_isCellPositionWithDrop_1__hO__xCellPosition((this), jm_get_1__hI((l_list), (l_index))) <> 0) THEN
+                WaypointCellPositionHistory__m_anyCellPositionWithDrop_1__pO__xBasicArrayList = 1
                 EXIT FUNCTION
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            WaypointCellPositionHistory__m_anyCellPositionWithDrop_1__pO = 0
+            WaypointCellPositionHistory__m_anyCellPositionWithDrop_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
-        WaypointCellPositionHistory__m_anyCellPositionWithDrop_1__pO = 0
+        WaypointCellPositionHistory__m_anyCellPositionWithDrop_1__pO__xBasicArrayList = 0
         EXIT FUNCTION
-    WaypointCellPositionHistory__m_anyCellPositionWithDrop_1__pO = 0
+    WaypointCellPositionHistory__m_anyCellPositionWithDrop_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WaypointCellPositionHistory__m_getLayerInterface_1__pO&& (this AS _INTEGER64, p_cellPosition AS _INTEGER64)
+FUNCTION WaypointCellPositionHistory__m_getLayerInterface_1__pO__xCellPosition&& (this AS _INTEGER64, p_cellPosition AS _INTEGER64)
     DIM l_cellPosition AS _INTEGER64
     DIM l_index AS _INTEGER64
     l_cellPosition = p_cellPosition
-        l_index = jm_indexOf_1__hO(WaypointCellPositionHistory__uget_positionList((this)), (l_cellPosition))
+        l_index = jm_indexOf_1__hO__xCellPosition(WaypointCellPositionHistory__uget_positionList((this)), (l_cellPosition))
         IF (jexc <> 0) THEN
-            WaypointCellPositionHistory__m_getLayerInterface_1__pO = 0
+            WaypointCellPositionHistory__m_getLayerInterface_1__pO__xCellPosition = 0
             EXIT FUNCTION
         END IF
         IF (l_index >= 0) THEN
-            WaypointCellPositionHistory__m_getLayerInterface_1__pO = jm_get_1__hI(WaypointCellPositionHistory__uget_layerList((this)), (l_index))
+            WaypointCellPositionHistory__m_getLayerInterface_1__pO__xCellPosition = jm_get_1__hI(WaypointCellPositionHistory__uget_layerList((this)), (l_index))
             EXIT FUNCTION
         ELSE
-            WaypointCellPositionHistory__m_getLayerInterface_1__pO = AllBinaryLayer__sget_NULL_ALLBINARY_LAYER
+            WaypointCellPositionHistory__m_getLayerInterface_1__pO__xCellPosition = AllBinaryLayer__sget_NULL_ALLBINARY_LAYER
             EXIT FUNCTION
         END IF
-    WaypointCellPositionHistory__m_getLayerInterface_1__pO = 0
+    WaypointCellPositionHistory__m_getLayerInterface_1__pO__xCellPosition = 0
     EXIT FUNCTION
 END FUNCTION
 

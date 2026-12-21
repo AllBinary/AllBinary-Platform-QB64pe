@@ -90,7 +90,7 @@ FUNCTION ResizeImageJPanel__init_1&& (this AS _INTEGER64, p_imageProcessorInput 
             ResizeImageJPanel__init_1 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setModel_1__hO(ResizeImageJPanel__uget_jComboBox1((this)), DefaultComboBoxModel__new_1((l_numberStringArray)))
+        jdis = jm_setModel_1__hO__xDefaultComboBoxModel(ResizeImageJPanel__uget_jComboBox1((this)), DefaultComboBoxModel__new_1((l_numberStringArray)))
         IF (jexc <> 0) THEN
             ResizeImageJPanel__init_1 = 0
             EXIT FUNCTION
@@ -170,11 +170,11 @@ FUNCTION ResizeImageJPanel__m_getImageProcessorInput_0&& (this AS _INTEGER64)
     ResizeImageJPanel__m_getImageProcessorInput_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ResizeImageJPanel__m_setImageProcessorInput_1__pO&& (this AS _INTEGER64, p_imageProcessorInput AS _INTEGER64)
+FUNCTION ResizeImageJPanel__m_setImageProcessorInput_1__pO__xImageProcessorInput&& (this AS _INTEGER64, p_imageProcessorInput AS _INTEGER64)
     DIM l_imageProcessorInput AS _INTEGER64
     l_imageProcessorInput = p_imageProcessorInput
         jdis = ResizeImageJPanel__uset_imageProcessorInput((this), (l_imageProcessorInput))
-    ResizeImageJPanel__m_setImageProcessorInput_1__pO = 0
+    ResizeImageJPanel__m_setImageProcessorInput_1__pO__xImageProcessorInput = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ResizeImageJPanel__m_initComponents_0&& (this AS _INTEGER64)
@@ -239,7 +239,7 @@ FUNCTION ResizeImageJPanel__m_initComponents_0&& (this AS _INTEGER64)
             ResizeImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setModel_1__hO(ResizeImageJPanel__uget_jComboBox1((this)), DefaultComboBoxModel__new_1(jr_ain4(jr_newArray(4), 0, jr_str("Item 1"), jr_str("Item 2"), jr_str("Item 3"), jr_str("Item 4"))))
+        jdis = jm_setModel_1__hO__xDefaultComboBoxModel(ResizeImageJPanel__uget_jComboBox1((this)), DefaultComboBoxModel__new_1(jr_ain4(jr_newArray(4), 0, jr_str("Item 1"), jr_str("Item 2"), jr_str("Item 3"), jr_str("Item 4"))))
         IF (jexc <> 0) THEN
             ResizeImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -249,7 +249,7 @@ FUNCTION ResizeImageJPanel__m_initComponents_0&& (this AS _INTEGER64)
             ResizeImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addActionListener_1__hO(ResizeImageJPanel__uget_aboveJButton((this)), ResizeImageJPanel_5__new_1((this)))
+        jdis = jm_addActionListener_1__hO__xActionListener(ResizeImageJPanel__uget_aboveJButton((this)), ResizeImageJPanel_5__new_1((this)))
         IF (jexc <> 0) THEN
             ResizeImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -269,7 +269,7 @@ FUNCTION ResizeImageJPanel__m_initComponents_0&& (this AS _INTEGER64)
             ResizeImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addActionListener_1__hO(ResizeImageJPanel__uget_updateJButton((this)), ResizeImageJPanel_6__new_1((this)))
+        jdis = jm_addActionListener_1__hO__xActionListener(ResizeImageJPanel__uget_updateJButton((this)), ResizeImageJPanel_6__new_1((this)))
         IF (jexc <> 0) THEN
             ResizeImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -279,7 +279,7 @@ FUNCTION ResizeImageJPanel__m_initComponents_0&& (this AS _INTEGER64)
             ResizeImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setMinimumSize_1__hO(ResizeImageJPanel__uget_floatPercentJTextField((this)), Dimension__new_2(120, 22))
+        jdis = jm_setMinimumSize_1__hO__xDimension(ResizeImageJPanel__uget_floatPercentJTextField((this)), Dimension__new_2(120, 22))
         IF (jexc <> 0) THEN
             ResizeImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -289,7 +289,7 @@ FUNCTION ResizeImageJPanel__m_initComponents_0&& (this AS _INTEGER64)
             ResizeImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addActionListener_1__hO(ResizeImageJPanel__uget_adjustFor16AboveJButton((this)), ResizeImageJPanel_7__new_1((this)))
+        jdis = jm_addActionListener_1__hO__xActionListener(ResizeImageJPanel__uget_adjustFor16AboveJButton((this)), ResizeImageJPanel_7__new_1((this)))
         IF (jexc <> 0) THEN
             ResizeImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -299,7 +299,7 @@ FUNCTION ResizeImageJPanel__m_initComponents_0&& (this AS _INTEGER64)
             ResizeImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addActionListener_1__hO(ResizeImageJPanel__uget_adjustFor16BelowJButton((this)), ResizeImageJPanel_8__new_1((this)))
+        jdis = jm_addActionListener_1__hO__xActionListener(ResizeImageJPanel__uget_adjustFor16BelowJButton((this)), ResizeImageJPanel_8__new_1((this)))
         IF (jexc <> 0) THEN
             ResizeImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -309,17 +309,17 @@ FUNCTION ResizeImageJPanel__m_initComponents_0&& (this AS _INTEGER64)
             ResizeImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setLayout_1__hO((this), (l_layout))
+        jdis = jm_setLayout_1__hO__xGroupLayout((this), (l_layout))
         IF (jexc <> 0) THEN
             ResizeImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setHorizontalGroup_1__hU((l_layout), jm_addGroup_1__hU(jm_addGroup_1__hU(jm_createParallelGroup_1__hU((l_layout), jgetf_LEADING(GroupLayout__sget_Alignment)), jm_addContainerGap_2__hUI(jm_addGroup_1__hU(jm_addPreferredGap_1__hU(jm_addGroup_1__hU(jm_addPreferredGap_1__hU(jm_addGroup_1__hU(jm_addContainerGap_0(jm_createSequentialGroup_0((l_layout))), jm_addComponent_1__hO(jm_addComponent_1__hO(jm_addComponent_1__hO(jm_createParallelGroup_1__hU((l_layout), jgetf_LEADING(GroupLayout__sget_Alignment)), ResizeImageJPanel__uget_jLabel1((this))), ResizeImageJPanel__uget_jLabel2((this))), ResizeImageJPanel__uget_jLabel3((this)))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), jm_addComponent_1__hO(jm_addComponent_1__hO(jm_addComponent_4__hOIUI(jm_createParallelGroup_2__hUZ((l_layout), jgetf_LEADING(GroupLayout__sget_Alignment), 0), ResizeImageJPanel__uget_jComboBox1((this)), 0, GroupLayout__sget_DEFAULT_SIZE, Short__sget_MAX_VALUE), ResizeImageJPanel__uget_jTextField1((this))), ResizeImageJPanel__uget_jTextField2((this)))), jgetf_UNRELATED(LayoutStyle__sget_ComponentPlacement)), jm_addComponent_1__hO(jm_addComponent_1__hO(jm_addComponent_4__hOUUU(jm_createParallelGroup_1__hU((l_layout), jgetf_LEADING(GroupLayout__sget_Alignment)), ResizeImageJPanel__uget_floatPercentJTextField((this)), GroupLayout__sget_PREFERRED_SIZE, GroupLayout__sget_DEFAULT_SIZE, GroupLayout__sget_PREFERRED_SIZE), ResizeImageJPanel__uget_adjustFor16AboveJButton((this))), ResizeImageJPanel__uget_adjustFor16BelowJButton((this)))), GroupLayout__sget_DEFAULT_SIZE, Short__sget_MAX_VALUE)), jm_addGap_3__hIII(jm_addComponent_1__hO(jm_addPreferredGap_1__hU(jm_addComponent_1__hO(jm_createSequentialGroup_0((l_layout)), ResizeImageJPanel__uget_updateJButton((this))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), ResizeImageJPanel__uget_aboveJButton((this))), 0, 250, Short__sget_MAX_VALUE)))
+        jdis = jm_setHorizontalGroup_1__hU((l_layout), jm_addGroup_1__hU(jm_addGroup_1__hU(jm_createParallelGroup_1__hU((l_layout), jgetf_LEADING(GroupLayout__sget_Alignment)), jm_addContainerGap_2__hUI(jm_addGroup_1__hU(jm_addPreferredGap_1__hU(jm_addGroup_1__hU(jm_addPreferredGap_1__hU(jm_addGroup_1__hU(jm_addContainerGap_0(jm_createSequentialGroup_0((l_layout))), jm_addComponent_1__hO__xJLabel(jm_addComponent_1__hO__xJLabel(jm_addComponent_1__hO__xJLabel(jm_createParallelGroup_1__hU((l_layout), jgetf_LEADING(GroupLayout__sget_Alignment)), ResizeImageJPanel__uget_jLabel1((this))), ResizeImageJPanel__uget_jLabel2((this))), ResizeImageJPanel__uget_jLabel3((this)))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), jm_addComponent_1__hO__xJTextField(jm_addComponent_1__hO__xJTextField(jm_addComponent_4__hOIUI(jm_createParallelGroup_2__hUZ((l_layout), jgetf_LEADING(GroupLayout__sget_Alignment), 0), ResizeImageJPanel__uget_jComboBox1((this)), 0, GroupLayout__sget_DEFAULT_SIZE, Short__sget_MAX_VALUE), ResizeImageJPanel__uget_jTextField1((this))), ResizeImageJPanel__uget_jTextField2((this)))), jgetf_UNRELATED(LayoutStyle__sget_ComponentPlacement)), jm_addComponent_1__hO__xJButton(jm_addComponent_1__hO__xJButton(jm_addComponent_4__hOUUU(jm_createParallelGroup_1__hU((l_layout), jgetf_LEADING(GroupLayout__sget_Alignment)), ResizeImageJPanel__uget_floatPercentJTextField((this)), GroupLayout__sget_PREFERRED_SIZE, GroupLayout__sget_DEFAULT_SIZE, GroupLayout__sget_PREFERRED_SIZE), ResizeImageJPanel__uget_adjustFor16AboveJButton((this))), ResizeImageJPanel__uget_adjustFor16BelowJButton((this)))), GroupLayout__sget_DEFAULT_SIZE, Short__sget_MAX_VALUE)), jm_addGap_3__hIII(jm_addComponent_1__hO__xJButton(jm_addPreferredGap_1__hU(jm_addComponent_1__hO__xJButton(jm_createSequentialGroup_0((l_layout)), ResizeImageJPanel__uget_updateJButton((this))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), ResizeImageJPanel__uget_aboveJButton((this))), 0, 250, Short__sget_MAX_VALUE)))
         IF (jexc <> 0) THEN
             ResizeImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setVerticalGroup_1__hU((l_layout), jm_addGroup_1__hU(jm_createParallelGroup_1__hU((l_layout), jgetf_LEADING(GroupLayout__sget_Alignment)), jm_addContainerGap_2__hII(jm_addGroup_1__hU(jm_addGap_3__hIII(jm_addGroup_1__hU(jm_addPreferredGap_1__hU(jm_addGroup_1__hU(jm_addPreferredGap_1__hU(jm_addGroup_1__hU(jm_addContainerGap_0(jm_createSequentialGroup_0((l_layout))), jm_addComponent_4__hOUUU(jm_addComponent_4__hOUUU(jm_addComponent_1__hO(jm_createParallelGroup_1__hU((l_layout), jgetf_BASELINE(GroupLayout__sget_Alignment)), ResizeImageJPanel__uget_jLabel1((this))), ResizeImageJPanel__uget_jComboBox1((this)), GroupLayout__sget_PREFERRED_SIZE, GroupLayout__sget_DEFAULT_SIZE, GroupLayout__sget_PREFERRED_SIZE), ResizeImageJPanel__uget_floatPercentJTextField((this)), GroupLayout__sget_PREFERRED_SIZE, GroupLayout__sget_DEFAULT_SIZE, GroupLayout__sget_PREFERRED_SIZE)), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), jm_addComponent_1__hO(jm_addComponent_1__hO(jm_addComponent_4__hOUUU(jm_createParallelGroup_1__hU((l_layout), jgetf_BASELINE(GroupLayout__sget_Alignment)), ResizeImageJPanel__uget_jTextField1((this)), GroupLayout__sget_PREFERRED_SIZE, GroupLayout__sget_DEFAULT_SIZE, GroupLayout__sget_PREFERRED_SIZE), ResizeImageJPanel__uget_jLabel2((this))), ResizeImageJPanel__uget_adjustFor16AboveJButton((this)))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), jm_addComponent_1__hO(jm_addComponent_4__hOUUU(jm_addComponent_1__hO(jm_createParallelGroup_1__hU((l_layout), jgetf_BASELINE(GroupLayout__sget_Alignment)), ResizeImageJPanel__uget_jLabel3((this))), ResizeImageJPanel__uget_jTextField2((this)), GroupLayout__sget_PREFERRED_SIZE, GroupLayout__sget_DEFAULT_SIZE, GroupLayout__sget_PREFERRED_SIZE), ResizeImageJPanel__uget_adjustFor16BelowJButton((this)))), 18, 18, 18), jm_addComponent_1__hO(jm_addComponent_1__hO(jm_createParallelGroup_1__hU((l_layout), jgetf_BASELINE(GroupLayout__sget_Alignment)), ResizeImageJPanel__uget_aboveJButton((this))), ResizeImageJPanel__uget_updateJButton((this)))), 175, Short__sget_MAX_VALUE)))
+        jdis = jm_setVerticalGroup_1__hU((l_layout), jm_addGroup_1__hU(jm_createParallelGroup_1__hU((l_layout), jgetf_LEADING(GroupLayout__sget_Alignment)), jm_addContainerGap_2__hII(jm_addGroup_1__hU(jm_addGap_3__hIII(jm_addGroup_1__hU(jm_addPreferredGap_1__hU(jm_addGroup_1__hU(jm_addPreferredGap_1__hU(jm_addGroup_1__hU(jm_addContainerGap_0(jm_createSequentialGroup_0((l_layout))), jm_addComponent_4__hOUUU(jm_addComponent_4__hOUUU(jm_addComponent_1__hO__xJLabel(jm_createParallelGroup_1__hU((l_layout), jgetf_BASELINE(GroupLayout__sget_Alignment)), ResizeImageJPanel__uget_jLabel1((this))), ResizeImageJPanel__uget_jComboBox1((this)), GroupLayout__sget_PREFERRED_SIZE, GroupLayout__sget_DEFAULT_SIZE, GroupLayout__sget_PREFERRED_SIZE), ResizeImageJPanel__uget_floatPercentJTextField((this)), GroupLayout__sget_PREFERRED_SIZE, GroupLayout__sget_DEFAULT_SIZE, GroupLayout__sget_PREFERRED_SIZE)), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), jm_addComponent_1__hO__xJButton(jm_addComponent_1__hO__xJLabel(jm_addComponent_4__hOUUU(jm_createParallelGroup_1__hU((l_layout), jgetf_BASELINE(GroupLayout__sget_Alignment)), ResizeImageJPanel__uget_jTextField1((this)), GroupLayout__sget_PREFERRED_SIZE, GroupLayout__sget_DEFAULT_SIZE, GroupLayout__sget_PREFERRED_SIZE), ResizeImageJPanel__uget_jLabel2((this))), ResizeImageJPanel__uget_adjustFor16AboveJButton((this)))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), jm_addComponent_1__hO__xJButton(jm_addComponent_4__hOUUU(jm_addComponent_1__hO__xJLabel(jm_createParallelGroup_1__hU((l_layout), jgetf_BASELINE(GroupLayout__sget_Alignment)), ResizeImageJPanel__uget_jLabel3((this))), ResizeImageJPanel__uget_jTextField2((this)), GroupLayout__sget_PREFERRED_SIZE, GroupLayout__sget_DEFAULT_SIZE, GroupLayout__sget_PREFERRED_SIZE), ResizeImageJPanel__uget_adjustFor16BelowJButton((this)))), 18, 18, 18), jm_addComponent_1__hO__xJButton(jm_addComponent_1__hO__xJButton(jm_createParallelGroup_1__hU((l_layout), jgetf_BASELINE(GroupLayout__sget_Alignment)), ResizeImageJPanel__uget_aboveJButton((this))), ResizeImageJPanel__uget_updateJButton((this)))), 175, Short__sget_MAX_VALUE)))
         IF (jexc <> 0) THEN
             ResizeImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -327,48 +327,48 @@ FUNCTION ResizeImageJPanel__m_initComponents_0&& (this AS _INTEGER64)
     ResizeImageJPanel__m_initComponents_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ResizeImageJPanel__m_aboveJButtonActionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ResizeImageJPanel__m_aboveJButtonActionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
         jdis = jm_process_0((this))
         IF (jexc <> 0) THEN
-            ResizeImageJPanel__m_aboveJButtonActionPerformed_1__pO = 0
+            ResizeImageJPanel__m_aboveJButtonActionPerformed_1__pO__xActionEvent = 0
             EXIT FUNCTION
         END IF
-    ResizeImageJPanel__m_aboveJButtonActionPerformed_1__pO = 0
+    ResizeImageJPanel__m_aboveJButtonActionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ResizeImageJPanel__m_updateJButtonActionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ResizeImageJPanel__m_updateJButtonActionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
         jdis = jm_update_0((this))
         IF (jexc <> 0) THEN
-            ResizeImageJPanel__m_updateJButtonActionPerformed_1__pO = 0
+            ResizeImageJPanel__m_updateJButtonActionPerformed_1__pO__xActionEvent = 0
             EXIT FUNCTION
         END IF
-    ResizeImageJPanel__m_updateJButtonActionPerformed_1__pO = 0
+    ResizeImageJPanel__m_updateJButtonActionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ResizeImageJPanel__m_adjustFor16AboveJButtonActionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ResizeImageJPanel__m_adjustFor16AboveJButtonActionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
         jdis = jm_updateFor16Above_0((this))
         IF (jexc <> 0) THEN
-            ResizeImageJPanel__m_adjustFor16AboveJButtonActionPerformed_1__pO = 0
+            ResizeImageJPanel__m_adjustFor16AboveJButtonActionPerformed_1__pO__xActionEvent = 0
             EXIT FUNCTION
         END IF
-    ResizeImageJPanel__m_adjustFor16AboveJButtonActionPerformed_1__pO = 0
+    ResizeImageJPanel__m_adjustFor16AboveJButtonActionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ResizeImageJPanel__m_adjustFor16BelowJButtonActionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ResizeImageJPanel__m_adjustFor16BelowJButtonActionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
         jdis = jm_updateFor16Below_0((this))
         IF (jexc <> 0) THEN
-            ResizeImageJPanel__m_adjustFor16BelowJButtonActionPerformed_1__pO = 0
+            ResizeImageJPanel__m_adjustFor16BelowJButtonActionPerformed_1__pO__xActionEvent = 0
             EXIT FUNCTION
         END IF
-    ResizeImageJPanel__m_adjustFor16BelowJButtonActionPerformed_1__pO = 0
+    ResizeImageJPanel__m_adjustFor16BelowJButtonActionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass ResizeImageJPanel_1 extends Thread
@@ -424,7 +424,7 @@ FUNCTION ResizeImageJPanel_1__m_run_0&& (this AS _INTEGER64)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    l_percent = Integer__s_valueOf_1__hO(jm_getSelectedItem_0(ResizeImageJPanel_1__uget_jComboBox1((this))))
+                    l_percent = Integer__s_valueOf_1__hO__xString(jm_getSelectedItem_0(ResizeImageJPanel_1__uget_jComboBox1((this))))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -452,11 +452,11 @@ FUNCTION ResizeImageJPanel_1__m_run_0&& (this AS _INTEGER64)
                             EXIT DO
                         END IF
                     ELSE
-                        l_width = Integer__s_valueOf_1__hO(jm_getText_0(ResizeImageJPanel_1__uget_jTextField1((this))))
+                        l_width = Integer__s_valueOf_1__hO__xString(jm_getText_0(ResizeImageJPanel_1__uget_jTextField1((this))))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
-                        l_height = Integer__s_valueOf_1__hO(jm_getText_0(ResizeImageJPanel_1__uget_jTextField2((this))))
+                        l_height = Integer__s_valueOf_1__hO__xString(jm_getText_0(ResizeImageJPanel_1__uget_jTextField2((this))))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
@@ -868,15 +868,15 @@ FUNCTION ResizeImageJPanel_5__new_1&& (p_jouter AS _INTEGER64)
     ResizeImageJPanel_5__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ResizeImageJPanel_5__m_actionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ResizeImageJPanel_5__m_actionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = ResizeImageJPanel_5__u_aboveJButtonActionPerformed_1__hU((this), (l_evt))
+                jdis = ResizeImageJPanel_5__u_aboveJButtonActionPerformed_1__hU__xActionEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    ResizeImageJPanel_5__m_actionPerformed_1__pO = 0
+                    ResizeImageJPanel_5__m_actionPerformed_1__pO__xActionEvent = 0
                     EXIT FUNCTION
                 END IF
-    ResizeImageJPanel_5__m_actionPerformed_1__pO = 0
+    ResizeImageJPanel_5__m_actionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass ResizeImageJPanel_6 extends ActionListener
@@ -907,15 +907,15 @@ FUNCTION ResizeImageJPanel_6__new_1&& (p_jouter AS _INTEGER64)
     ResizeImageJPanel_6__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ResizeImageJPanel_6__m_actionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ResizeImageJPanel_6__m_actionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = ResizeImageJPanel_6__u_updateJButtonActionPerformed_1__hU((this), (l_evt))
+                jdis = ResizeImageJPanel_6__u_updateJButtonActionPerformed_1__hU__xActionEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    ResizeImageJPanel_6__m_actionPerformed_1__pO = 0
+                    ResizeImageJPanel_6__m_actionPerformed_1__pO__xActionEvent = 0
                     EXIT FUNCTION
                 END IF
-    ResizeImageJPanel_6__m_actionPerformed_1__pO = 0
+    ResizeImageJPanel_6__m_actionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass ResizeImageJPanel_7 extends ActionListener
@@ -946,15 +946,15 @@ FUNCTION ResizeImageJPanel_7__new_1&& (p_jouter AS _INTEGER64)
     ResizeImageJPanel_7__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ResizeImageJPanel_7__m_actionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ResizeImageJPanel_7__m_actionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = ResizeImageJPanel_7__u_adjustFor16AboveJButtonActionPerformed_1__hU((this), (l_evt))
+                jdis = ResizeImageJPanel_7__u_adjustFor16AboveJButtonActionPerformed_1__hU__xActionEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    ResizeImageJPanel_7__m_actionPerformed_1__pO = 0
+                    ResizeImageJPanel_7__m_actionPerformed_1__pO__xActionEvent = 0
                     EXIT FUNCTION
                 END IF
-    ResizeImageJPanel_7__m_actionPerformed_1__pO = 0
+    ResizeImageJPanel_7__m_actionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass ResizeImageJPanel_8 extends ActionListener
@@ -985,15 +985,15 @@ FUNCTION ResizeImageJPanel_8__new_1&& (p_jouter AS _INTEGER64)
     ResizeImageJPanel_8__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ResizeImageJPanel_8__m_actionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ResizeImageJPanel_8__m_actionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = ResizeImageJPanel_8__u_adjustFor16BelowJButtonActionPerformed_1__hU((this), (l_evt))
+                jdis = ResizeImageJPanel_8__u_adjustFor16BelowJButtonActionPerformed_1__hU__xActionEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    ResizeImageJPanel_8__m_actionPerformed_1__pO = 0
+                    ResizeImageJPanel_8__m_actionPerformed_1__pO__xActionEvent = 0
                     EXIT FUNCTION
                 END IF
-    ResizeImageJPanel_8__m_actionPerformed_1__pO = 0
+    ResizeImageJPanel_8__m_actionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
 

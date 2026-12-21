@@ -92,8 +92,8 @@ FUNCTION BasicPlatormGeographicMapCellTypeFactory__init_2&& (this AS _INTEGER64,
         l_idsWithTypeList = 0
         l_key = 0
         l_basicPlatormGeographicMapCellType = 0
-        DO WHILE (jm_hasMoreElements_1__hO(BasicPlatormGeographicMapCellTypeFactory__uget_enumerationUtil((this)), (l_enumeration)) <> 0)
-            l_key = jm_nextElement_1__hO(BasicPlatormGeographicMapCellTypeFactory__uget_enumerationUtil((this)), (l_enumeration))
+        DO WHILE (jm_hasMoreElements_1__hO__xEnumeration(BasicPlatormGeographicMapCellTypeFactory__uget_enumerationUtil((this)), (l_enumeration)) <> 0)
+            l_key = jm_nextElement_1__hO__xEnumeration(BasicPlatormGeographicMapCellTypeFactory__uget_enumerationUtil((this)), (l_enumeration))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -169,16 +169,16 @@ FUNCTION BasicPlatormGeographicMapCellTypeFactory__m_getEmptyType_0&& (this AS _
     BasicPlatormGeographicMapCellTypeFactory__m_getEmptyType_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicPlatormGeographicMapCellTypeFactory__m_isPath_1__pO&& (this AS _INTEGER64, p_cellType AS _INTEGER64)
+FUNCTION BasicPlatormGeographicMapCellTypeFactory__m_isPath_1__pO__xGeographicMapCellType&& (this AS _INTEGER64, p_cellType AS _INTEGER64)
     DIM l_cellType AS _INTEGER64
     l_cellType = p_cellType
         IF (jm_getType_0((l_cellType)) = 0) THEN
-            BasicPlatormGeographicMapCellTypeFactory__m_isPath_1__pO = 1
+            BasicPlatormGeographicMapCellTypeFactory__m_isPath_1__pO__xGeographicMapCellType = 1
             EXIT FUNCTION
         END IF
-        BasicPlatormGeographicMapCellTypeFactory__m_isPath_1__pO = 0
+        BasicPlatormGeographicMapCellTypeFactory__m_isPath_1__pO__xGeographicMapCellType = 0
         EXIT FUNCTION
-    BasicPlatormGeographicMapCellTypeFactory__m_isPath_1__pO = 0
+    BasicPlatormGeographicMapCellTypeFactory__m_isPath_1__pO__xGeographicMapCellType = 0
     EXIT FUNCTION
 END FUNCTION
 

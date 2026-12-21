@@ -68,11 +68,11 @@ FUNCTION ImageArrayRotationAnimationInfo__new_5&& (p_imageArray AS _INTEGER64, p
     ImageArrayRotationAnimationInfo__new_5 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageArrayRotationAnimationInfo__m_setImageArray_1__pA&& (this AS _INTEGER64, p_imageArray AS _INTEGER64)
+FUNCTION ImageArrayRotationAnimationInfo__m_setImageArray_1__pA__xImageA&& (this AS _INTEGER64, p_imageArray AS _INTEGER64)
     DIM l_imageArray AS _INTEGER64
     l_imageArray = p_imageArray
         jdis = ImageArrayRotationAnimationInfo__uset_imageArray((this), (l_imageArray))
-    ImageArrayRotationAnimationInfo__m_setImageArray_1__pA = 0
+    ImageArrayRotationAnimationInfo__m_setImageArray_1__pA__xImageA = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageArrayRotationAnimationInfo__m_getImageArray_0&& (this AS _INTEGER64)

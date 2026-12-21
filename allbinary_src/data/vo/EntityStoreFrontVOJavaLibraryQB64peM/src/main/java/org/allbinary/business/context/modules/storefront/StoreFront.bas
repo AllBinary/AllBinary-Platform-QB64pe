@@ -308,7 +308,7 @@ FUNCTION StoreFront__init_b_1&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = StoreFront__initFields((this))
-        jdis = jm_getFormData_1__hO((this), (l_hashMap))
+        jdis = jm_getFormData_1__hO__xHashMap((this), (l_hashMap))
         IF (jexc <> 0) THEN
             StoreFront__init_b_1 = 0
             EXIT FUNCTION
@@ -324,7 +324,7 @@ FUNCTION StoreFront__init_b_1&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
                 StoreFront__init_b_1 = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_setContextConfigurationInterface_1__hU((this), jm_getInstance_1__hO(ContextConfigurationInterfaceFactory__s_getInstance_0, (l_document)))
+            jdis = jm_setContextConfigurationInterface_1__hU((this), jm_getInstance_1__hO__xDocument(ContextConfigurationInterfaceFactory__s_getInstance_0, (l_document)))
             IF (jexc <> 0) THEN
                 StoreFront__init_b_1 = 0
                 EXIT FUNCTION
@@ -358,39 +358,39 @@ FUNCTION StoreFront__m_isColumn_1__pS&& (this AS _INTEGER64, p_columnName AS _IN
     StoreFront__m_isColumn_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StoreFront__m_createPath_2__pSO&& (this AS _INTEGER64, p_key AS _INTEGER64, p_hashMap AS _INTEGER64)
+FUNCTION StoreFront__m_createPath_2__pSO__xString_HashMap&& (this AS _INTEGER64, p_key AS _INTEGER64, p_hashMap AS _INTEGER64)
     DIM l_key AS _INTEGER64
     DIM l_hashMap AS _INTEGER64
     l_key = p_key
     l_hashMap = p_hashMap
-        StoreFront__m_createPath_2__pSO = AbPath__new_2(jm_create_3__hSSO((this), StoreFront__uget_EMPTY_STRING((this)), (l_key), (l_hashMap)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
+        StoreFront__m_createPath_2__pSO__xString_HashMap = AbPath__new_2(jm_create_3__hSSO__xString_String_HashMap((this), StoreFront__uget_EMPTY_STRING((this)), (l_key), (l_hashMap)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
         EXIT FUNCTION
-    StoreFront__m_createPath_2__pSO = 0
+    StoreFront__m_createPath_2__pSO__xString_HashMap = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StoreFront__m_createPath_3__pSSO&& (this AS _INTEGER64, p_append AS _INTEGER64, p_key AS _INTEGER64, p_hashMap AS _INTEGER64)
+FUNCTION StoreFront__m_createPath_3__pSSO__xString_String_HashMap&& (this AS _INTEGER64, p_append AS _INTEGER64, p_key AS _INTEGER64, p_hashMap AS _INTEGER64)
     DIM l_append AS _INTEGER64
     DIM l_key AS _INTEGER64
     DIM l_hashMap AS _INTEGER64
     l_append = p_append
     l_key = p_key
     l_hashMap = p_hashMap
-        StoreFront__m_createPath_3__pSSO = AbPath__new_2(jm_create_3__hSSO((this), (l_append), (l_key), (l_hashMap)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
+        StoreFront__m_createPath_3__pSSO__xString_String_HashMap = AbPath__new_2(jm_create_3__hSSO__xString_String_HashMap((this), (l_append), (l_key), (l_hashMap)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
         EXIT FUNCTION
-    StoreFront__m_createPath_3__pSSO = 0
+    StoreFront__m_createPath_3__pSSO__xString_String_HashMap = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StoreFront__m_get_2__pSO&& (this AS _INTEGER64, p_key AS _INTEGER64, p_hashMap AS _INTEGER64)
+FUNCTION StoreFront__m_get_2__pSO__xString_HashMap&& (this AS _INTEGER64, p_key AS _INTEGER64, p_hashMap AS _INTEGER64)
     DIM l_key AS _INTEGER64
     DIM l_hashMap AS _INTEGER64
     l_key = p_key
     l_hashMap = p_hashMap
-        StoreFront__m_get_2__pSO = jm_create_3__hSSO((this), StoreFront__uget_EMPTY_STRING((this)), (l_key), (l_hashMap))
+        StoreFront__m_get_2__pSO__xString_HashMap = jm_create_3__hSSO__xString_String_HashMap((this), StoreFront__uget_EMPTY_STRING((this)), (l_key), (l_hashMap))
         EXIT FUNCTION
-    StoreFront__m_get_2__pSO = 0
+    StoreFront__m_get_2__pSO__xString_HashMap = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StoreFront__m_create_3__pSSO&& (this AS _INTEGER64, p_append AS _INTEGER64, p_key AS _INTEGER64, p_hashMap AS _INTEGER64)
+FUNCTION StoreFront__m_create_3__pSSO__xString_String_HashMap&& (this AS _INTEGER64, p_append AS _INTEGER64, p_key AS _INTEGER64, p_hashMap AS _INTEGER64)
     DIM l_append AS _INTEGER64
     DIM l_key AS _INTEGER64
     DIM l_hashMap AS _INTEGER64
@@ -400,169 +400,169 @@ FUNCTION StoreFront__m_create_3__pSSO&& (this AS _INTEGER64, p_append AS _INTEGE
     l_hashMap = p_hashMap
         l_path = jm_get_1__hS((l_hashMap), (l_key))
         IF (jexc <> 0) THEN
-            StoreFront__m_create_3__pSSO = 0
+            StoreFront__m_create_3__pSSO__xString_String_HashMap = 0
             EXIT FUNCTION
         END IF
         IF (jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_path)) <> 0) THEN
-            StoreFront__m_create_3__pSSO = StoreFront__uget_EMPTY_STRING((this))
+            StoreFront__m_create_3__pSSO__xString_String_HashMap = StoreFront__uget_EMPTY_STRING((this))
             EXIT FUNCTION
         ELSE
             IF (jm_isColumn_1__hS((this), (l_path)) <> 0) THEN
-                StoreFront__m_create_3__pSSO = jr_concat(jr_strOf(jm_get_1__hS((l_hashMap), (l_path))), (l_append))
+                StoreFront__m_create_3__pSSO__xString_String_HashMap = jr_concat(jr_strOf(jm_get_1__hS((l_hashMap), (l_path))), (l_append))
                 EXIT FUNCTION
             ELSE
-                StoreFront__m_create_3__pSSO = l_path
+                StoreFront__m_create_3__pSSO__xString_String_HashMap = l_path
                 EXIT FUNCTION
             END IF
         END IF
-    StoreFront__m_create_3__pSSO = 0
+    StoreFront__m_create_3__pSSO__xString_String_HashMap = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StoreFront__m_getFormData_1__pO&& (this AS _INTEGER64, p_storeHashMap AS _INTEGER64)
+FUNCTION StoreFront__m_getFormData_1__pO__xHashMap&& (this AS _INTEGER64, p_storeHashMap AS _INTEGER64)
     DIM l_storeHashMap AS _INTEGER64
     DIM l_storeFrontData AS _INTEGER64
     l_storeHashMap = p_storeHashMap
         l_storeFrontData = StoreFrontData__s_getInstance_0
         IF (jexc <> 0) THEN
-            StoreFront__m_getFormData_1__pO = 0
+            StoreFront__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         jdis = StoreFront__uset_name((this), jm_get_1__hS((l_storeHashMap), jgetf_NAME((l_storeFrontData))))
         IF (jexc <> 0) THEN
-            StoreFront__m_getFormData_1__pO = 0
+            StoreFront__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         jdis = StoreFront__uset_basketName((this), jm_get_1__hS((l_storeHashMap), jgetf_NAME((l_storeFrontData))))
         IF (jexc <> 0) THEN
-            StoreFront__m_getFormData_1__pO = 0
+            StoreFront__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         jdis = StoreFront__uset_homeHostName((this), jm_get_1__hS((l_storeHashMap), jgetf_HOMEHOSTNAME((l_storeFrontData))))
         IF (jexc <> 0) THEN
-            StoreFront__m_getFormData_1__pO = 0
+            StoreFront__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-        jdis = StoreFront__uset_homeHostNamePath((this), jm_createPath_2__hSO((this), jgetf_HOMEHOSTNAMEPATH((l_storeFrontData)), (l_storeHashMap)))
+        jdis = StoreFront__uset_homeHostNamePath((this), jm_createPath_2__hSO__xString_HashMap((this), jgetf_HOMEHOSTNAMEPATH((l_storeFrontData)), (l_storeHashMap)))
         IF (jexc <> 0) THEN
-            StoreFront__m_getFormData_1__pO = 0
+            StoreFront__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         jdis = StoreFront__uset_hostName((this), jm_get_1__hS((l_storeHashMap), jgetf_HOSTNAME((l_storeFrontData))))
         IF (jexc <> 0) THEN
-            StoreFront__m_getFormData_1__pO = 0
+            StoreFront__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-        jdis = StoreFront__uset_hostNamePath((this), jm_createPath_2__hSO((this), jgetf_HOSTNAMEPATH((l_storeFrontData)), (l_storeHashMap)))
+        jdis = StoreFront__uset_hostNamePath((this), jm_createPath_2__hSO__xString_HashMap((this), jgetf_HOSTNAMEPATH((l_storeFrontData)), (l_storeHashMap)))
         IF (jexc <> 0) THEN
-            StoreFront__m_getFormData_1__pO = 0
+            StoreFront__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         jdis = StoreFront__uset_testHomeHostName((this), jm_get_1__hS((l_storeHashMap), jgetf_TESTHOMEHOSTNAME((l_storeFrontData))))
         IF (jexc <> 0) THEN
-            StoreFront__m_getFormData_1__pO = 0
+            StoreFront__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-        jdis = StoreFront__uset_testHomeHostNamePath((this), jm_createPath_2__hSO((this), jgetf_TESTHOMEHOSTNAMEPATH((l_storeFrontData)), (l_storeHashMap)))
+        jdis = StoreFront__uset_testHomeHostNamePath((this), jm_createPath_2__hSO__xString_HashMap((this), jgetf_TESTHOMEHOSTNAMEPATH((l_storeFrontData)), (l_storeHashMap)))
         IF (jexc <> 0) THEN
-            StoreFront__m_getFormData_1__pO = 0
+            StoreFront__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         jdis = StoreFront__uset_testHostName((this), jm_get_1__hS((l_storeHashMap), jgetf_TESTHOSTNAME((l_storeFrontData))))
         IF (jexc <> 0) THEN
-            StoreFront__m_getFormData_1__pO = 0
+            StoreFront__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-        jdis = StoreFront__uset_testHostNamePath((this), jm_createPath_2__hSO((this), jgetf_TESTHOSTNAMEPATH((l_storeFrontData)), (l_storeHashMap)))
+        jdis = StoreFront__uset_testHostNamePath((this), jm_createPath_2__hSO__xString_HashMap((this), jgetf_TESTHOSTNAMEPATH((l_storeFrontData)), (l_storeHashMap)))
         IF (jexc <> 0) THEN
-            StoreFront__m_getFormData_1__pO = 0
+            StoreFront__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-        jdis = StoreFront__uset_imagePath((this), jm_createPath_3__hSSO((this), StoreFront__sget_RESOURCES, jgetf_IMAGEPATH((l_storeFrontData)), (l_storeHashMap)))
+        jdis = StoreFront__uset_imagePath((this), jm_createPath_3__hSSO__xString_String_HashMap((this), StoreFront__sget_RESOURCES, jgetf_IMAGEPATH((l_storeFrontData)), (l_storeHashMap)))
         IF (jexc <> 0) THEN
-            StoreFront__m_getFormData_1__pO = 0
+            StoreFront__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-        jdis = StoreFront__uset_staticPath((this), jm_createPath_3__hSSO((this), jr_concat(jr_str(" Products"), jgetf_SEPARATOR(AbPathData__s_getInstance_0)), jgetf_STATICPATH((l_storeFrontData)), (l_storeHashMap)))
+        jdis = StoreFront__uset_staticPath((this), jm_createPath_3__hSSO__xString_String_HashMap((this), jr_concat(jr_str(" Products"), jgetf_SEPARATOR(AbPathData__s_getInstance_0)), jgetf_STATICPATH((l_storeFrontData)), (l_storeHashMap)))
         IF (jexc <> 0) THEN
-            StoreFront__m_getFormData_1__pO = 0
+            StoreFront__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-        jdis = StoreFront__uset_categoryPath((this), jm_createPath_3__hSSO((this), StoreFront__sget_RESOURCES, jgetf_CATEGORYPATH((l_storeFrontData)), (l_storeHashMap)))
+        jdis = StoreFront__uset_categoryPath((this), jm_createPath_3__hSSO__xString_String_HashMap((this), StoreFront__sget_RESOURCES, jgetf_CATEGORYPATH((l_storeFrontData)), (l_storeHashMap)))
         IF (jexc <> 0) THEN
-            StoreFront__m_getFormData_1__pO = 0
+            StoreFront__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         jdis = StoreFront__uset_inventoryControl((this), jm_get_1__hS((l_storeHashMap), jgetf_INVENTORYCONTROL((l_storeFrontData))))
         IF (jexc <> 0) THEN
-            StoreFront__m_getFormData_1__pO = 0
+            StoreFront__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         jdis = StoreFront__uset_subStores((this), jm_get_1__hS((l_storeHashMap), jgetf_SUBSTORES((l_storeFrontData))))
         IF (jexc <> 0) THEN
-            StoreFront__m_getFormData_1__pO = 0
+            StoreFront__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         jdis = StoreFront__uset_tagLocation((this), jm_get_1__hS((l_storeHashMap), jgetf_TAGLOCATION((l_storeFrontData))))
         IF (jexc <> 0) THEN
-            StoreFront__m_getFormData_1__pO = 0
+            StoreFront__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         jdis = StoreFront__uset_packageLocation((this), jm_get_1__hS((l_storeHashMap), jgetf_PACKAGELOCATION((l_storeFrontData))))
         IF (jexc <> 0) THEN
-            StoreFront__m_getFormData_1__pO = 0
+            StoreFront__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         jdis = StoreFront__uset_ftp((this), jm_get_1__hS((l_storeHashMap), jgetf_FTP((l_storeFrontData))))
         IF (jexc <> 0) THEN
-            StoreFront__m_getFormData_1__pO = 0
+            StoreFront__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-        jdis = StoreFront__uset_ftpPath((this), jm_createPath_2__hSO((this), jgetf_FTPPATH((l_storeFrontData)), (l_storeHashMap)))
+        jdis = StoreFront__uset_ftpPath((this), jm_createPath_2__hSO__xString_HashMap((this), jgetf_FTPPATH((l_storeFrontData)), (l_storeHashMap)))
         IF (jexc <> 0) THEN
-            StoreFront__m_getFormData_1__pO = 0
+            StoreFront__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         jdis = StoreFront__uset_ftpUserName((this), jm_get_1__hS((l_storeHashMap), jgetf_FTPUSERNAME((l_storeFrontData))))
         IF (jexc <> 0) THEN
-            StoreFront__m_getFormData_1__pO = 0
+            StoreFront__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         jdis = StoreFront__uset_ftpPassword((this), jm_get_1__hS((l_storeHashMap), jgetf_FTPPASSWORD((l_storeFrontData))))
         IF (jexc <> 0) THEN
-            StoreFront__m_getFormData_1__pO = 0
+            StoreFront__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         jdis = StoreFront__uset_testFtp((this), jm_get_1__hS((l_storeHashMap), jgetf_TESTFTP((l_storeFrontData))))
         IF (jexc <> 0) THEN
-            StoreFront__m_getFormData_1__pO = 0
+            StoreFront__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-        jdis = StoreFront__uset_testFtpPath((this), jm_createPath_2__hSO((this), jgetf_TESTFTPPATH((l_storeFrontData)), (l_storeHashMap)))
+        jdis = StoreFront__uset_testFtpPath((this), jm_createPath_2__hSO__xString_HashMap((this), jgetf_TESTFTPPATH((l_storeFrontData)), (l_storeHashMap)))
         IF (jexc <> 0) THEN
-            StoreFront__m_getFormData_1__pO = 0
+            StoreFront__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         jdis = StoreFront__uset_testFtpUserName((this), jm_get_1__hS((l_storeHashMap), jgetf_TESTFTPUSERNAME((l_storeFrontData))))
         IF (jexc <> 0) THEN
-            StoreFront__m_getFormData_1__pO = 0
+            StoreFront__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         jdis = StoreFront__uset_testFtpPassword((this), jm_get_1__hS((l_storeHashMap), jgetf_TESTFTPPASSWORD((l_storeFrontData))))
         IF (jexc <> 0) THEN
-            StoreFront__m_getFormData_1__pO = 0
+            StoreFront__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         jdis = StoreFront__uset_timeCreated((this), jm_get_1__hS((l_storeHashMap), jgetf_TIMECREATED(EntryData__s_getInstance_0)))
         IF (jexc <> 0) THEN
-            StoreFront__m_getFormData_1__pO = 0
+            StoreFront__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         jdis = StoreFront__uset_lastModified((this), jm_get_1__hS((l_storeHashMap), jgetf_LASTMODIFIED(EntryData__s_getInstance_0)))
         IF (jexc <> 0) THEN
-            StoreFront__m_getFormData_1__pO = 0
+            StoreFront__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-    StoreFront__m_getFormData_1__pO = 0
+    StoreFront__m_getFormData_1__pO__xHashMap = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION StoreFront__m_isNameValid_0&& (this AS _INTEGER64)
@@ -1151,7 +1151,7 @@ FUNCTION StoreFront__m_getSubStores_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_subStoreVector = jm_getTokensFromString_2__hSO((l_tokenizer), StoreFront__uget_subStores((this)), BasicArrayListD__new_0)
+            l_subStoreVector = jm_getTokensFromString_2__hSO__xString_BasicArrayListD((l_tokenizer), StoreFront__uget_subStores((this)), BasicArrayListD__new_0)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -1486,15 +1486,15 @@ FUNCTION StoreFront__m_createDirectories_0&& (this AS _INTEGER64)
             StoreFront__m_createDirectories_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jnot(jm_create_1__hO(StoreFront__uget_directory((this)), (l_storeAbPath))) <> 0) THEN
+        IF (jnot(jm_create_1__hO__xAbPath(StoreFront__uget_directory((this)), (l_storeAbPath))) <> 0) THEN
             StoreFront__m_createDirectories_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jnot(jm_create_1__hO(StoreFront__uget_directory((this)), AbPath__new_2(jladd((l_storeAbPath), jm_getCategoryPath_0((this))), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)))) <> 0) THEN
+        IF (jnot(jm_create_1__hO__xAbPath(StoreFront__uget_directory((this)), AbPath__new_2(jladd((l_storeAbPath), jm_getCategoryPath_0((this))), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)))) <> 0) THEN
             StoreFront__m_createDirectories_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jnot(jm_create_1__hO(StoreFront__uget_directory((this)), AbPath__new_2(jladd((l_storeAbPath), jm_getStaticPath_0((this))), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)))) <> 0) THEN
+        IF (jnot(jm_create_1__hO__xAbPath(StoreFront__uget_directory((this)), AbPath__new_2(jladd((l_storeAbPath), jm_getStaticPath_0((this))), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)))) <> 0) THEN
             StoreFront__m_createDirectories_0 = 0
             EXIT FUNCTION
         END IF
@@ -1602,7 +1602,7 @@ FUNCTION StoreFront__m_install_2__pII&& (this AS _INTEGER64, p_current AS _INTEG
                 EXIT DO
             END IF
             IF (l_current = 0) THEN
-                IF (jnot(jm_create_1__hO(StoreFront__uget_directory((this)), (l_toDirectoryAbPath))) <> 0) THEN
+                IF (jnot(jm_create_1__hO__xAbPath(StoreFront__uget_directory((this)), (l_toDirectoryAbPath))) <> 0) THEN
                     jdis = jthrow(Exception__new_1(jr_concat(jr_str("Unable to create store view directory: "), jm_toString_0((l_toDirectoryAbPath)))))
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -1612,36 +1612,36 @@ FUNCTION StoreFront__m_install_2__pII&& (this AS _INTEGER64, p_current AS _INTEG
             l_viewTotal = jidiv((ji((l_total * 85))), 100)
             l_installTotal = jidiv((ji((l_total * 93))), 100)
             IF (l_current < l_viewTotal) THEN
-                l_file = AbFile__s_createAbFileFromAbPath_1__hO((l_fromSpecialDirectoryAbPath))
+                l_file = AbFile__s_createAbFileFromAbPath_1__hO__xAbPath((l_fromSpecialDirectoryAbPath))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
                 IF (jm_isDirectory_0((l_file)) <> 0) THEN
                     l_halfViewTotal = jidiv((l_viewTotal), 2)
                     IF (l_current < l_halfViewTotal) THEN
-                        jdis = jm_installViews_4__hOOII((this), (l_fromSpecialDirectoryAbPath), (l_toDirectoryAbPath), (l_current), (l_halfViewTotal))
+                        jdis = jm_installViews_4__hOOII__xAbPath_AbPath_int_int((this), (l_fromSpecialDirectoryAbPath), (l_toDirectoryAbPath), (l_current), (l_halfViewTotal))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
                     ELSEIF (l_current < l_viewTotal) THEN
-                        jdis = jm_installViews_4__hOOII((this), (l_fromDirectoryAbPath), (l_toDirectoryAbPath), ji((l_current - l_halfViewTotal)), ji((l_viewTotal - l_halfViewTotal)))
+                        jdis = jm_installViews_4__hOOII__xAbPath_AbPath_int_int((this), (l_fromDirectoryAbPath), (l_toDirectoryAbPath), ji((l_current - l_halfViewTotal)), ji((l_viewTotal - l_halfViewTotal)))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
                     END IF
                 ELSE
-                    jdis = jm_installViews_4__hOOII((this), (l_fromDirectoryAbPath), (l_toDirectoryAbPath), (l_current), (l_viewTotal))
+                    jdis = jm_installViews_4__hOOII__xAbPath_AbPath_int_int((this), (l_fromDirectoryAbPath), (l_toDirectoryAbPath), (l_current), (l_viewTotal))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
                 END IF
             ELSEIF (l_current < l_installTotal) THEN
-                jdis = jm_installResources_3__hOII((this), (l_fromDirectoryAbPath), ji((l_current - l_viewTotal)), ji((l_installTotal - l_viewTotal)))
+                jdis = jm_installResources_3__hOII__xAbPath_int_int((this), (l_fromDirectoryAbPath), ji((l_current - l_viewTotal)), ji((l_installTotal - l_viewTotal)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
             ELSE
-                jdis = jm_installMedia_3__hOII((this), (l_fromDirectoryAbPath), ji((l_current - l_installTotal)), ji((l_total - l_installTotal)))
+                jdis = jm_installMedia_3__hOII__xAbPath_int_int((this), (l_fromDirectoryAbPath), ji((l_current - l_installTotal)), ji((l_total - l_installTotal)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -1671,7 +1671,7 @@ FUNCTION StoreFront__m_install_2__pII&& (this AS _INTEGER64, p_current AS _INTEG
     StoreFront__m_install_2__pII = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StoreFront__m_installViews_4__pOOII&& (this AS _INTEGER64, p_fromDirectoryAbPath AS _INTEGER64, p_toDirectoryAbPath AS _INTEGER64, p_current AS _INTEGER64, p_total AS _INTEGER64)
+FUNCTION StoreFront__m_installViews_4__pOOII__xAbPath_AbPath_int_int&& (this AS _INTEGER64, p_fromDirectoryAbPath AS _INTEGER64, p_toDirectoryAbPath AS _INTEGER64, p_current AS _INTEGER64, p_total AS _INTEGER64)
     DIM l_fromDirectoryAbPath AS _INTEGER64
     DIM l_toDirectoryAbPath AS _INTEGER64
     DIM l_current AS _INTEGER64
@@ -1680,15 +1680,15 @@ FUNCTION StoreFront__m_installViews_4__pOOII&& (this AS _INTEGER64, p_fromDirect
     l_toDirectoryAbPath = p_toDirectoryAbPath
     l_current = p_current
     l_total = p_total
-        jdis = jm_copyDirectoryPortion_6__hOOZZII(FileUtil__s_getInstance_0, (l_fromDirectoryAbPath), (l_toDirectoryAbPath), 1, 0, (l_current), (l_total))
+        jdis = jm_copyDirectoryPortion_6__hOOZZII__xAbPath_AbPath_boolean_boolean_int_int(FileUtil__s_getInstance_0, (l_fromDirectoryAbPath), (l_toDirectoryAbPath), 1, 0, (l_current), (l_total))
         IF (jexc <> 0) THEN
-            StoreFront__m_installViews_4__pOOII = 0
+            StoreFront__m_installViews_4__pOOII__xAbPath_AbPath_int_int = 0
             EXIT FUNCTION
         END IF
-    StoreFront__m_installViews_4__pOOII = 0
+    StoreFront__m_installViews_4__pOOII__xAbPath_AbPath_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StoreFront__m_installResources_3__pOII&& (this AS _INTEGER64, p_fromDirectoryAbPath AS _INTEGER64, p_current AS _INTEGER64, p_total AS _INTEGER64)
+FUNCTION StoreFront__m_installResources_3__pOII__xAbPath_int_int&& (this AS _INTEGER64, p_fromDirectoryAbPath AS _INTEGER64, p_current AS _INTEGER64, p_total AS _INTEGER64)
     DIM l_fromDirectoryAbPath AS _INTEGER64
     DIM l_current AS _INTEGER64
     DIM l_total AS _INTEGER64
@@ -1700,73 +1700,73 @@ FUNCTION StoreFront__m_installResources_3__pOII&& (this AS _INTEGER64, p_fromDir
     l_total = p_total
         l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            StoreFront__m_installResources_3__pOII = 0
+            StoreFront__m_installResources_3__pOII__xAbPath_int_int = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0((l_fromDirectoryAbPath)))
         IF (jexc <> 0) THEN
-            StoreFront__m_installResources_3__pOII = 0
+            StoreFront__m_installResources_3__pOII__xAbPath_int_int = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_SEPARATOR(AbPathData__s_getInstance_0))
         IF (jexc <> 0) THEN
-            StoreFront__m_installResources_3__pOII = 0
+            StoreFront__m_installResources_3__pOII__xAbPath_int_int = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jr_str("Resources"))
         IF (jexc <> 0) THEN
-            StoreFront__m_installResources_3__pOII = 0
+            StoreFront__m_installResources_3__pOII__xAbPath_int_int = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_SEPARATOR(AbPathData__s_getInstance_0))
         IF (jexc <> 0) THEN
-            StoreFront__m_installResources_3__pOII = 0
+            StoreFront__m_installResources_3__pOII__xAbPath_int_int = 0
             EXIT FUNCTION
         END IF
         l_installCategoryAbPath = AbPath__new_2(jm_toString_0((l_stringBuffer)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
         IF (jexc <> 0) THEN
-            StoreFront__m_installResources_3__pOII = 0
+            StoreFront__m_installResources_3__pOII__xAbPath_int_int = 0
             EXIT FUNCTION
         END IF
         jdis = jm_delete_2__hII((l_stringBuffer), 0, jm_length_0((l_stringBuffer)))
         IF (jexc <> 0) THEN
-            StoreFront__m_installResources_3__pOII = 0
+            StoreFront__m_installResources_3__pOII__xAbPath_int_int = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), URLGLOBALS__s_getMainPath_0)
         IF (jexc <> 0) THEN
-            StoreFront__m_installResources_3__pOII = 0
+            StoreFront__m_installResources_3__pOII__xAbPath_int_int = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1((l_stringBuffer), jr_strOf(jm_getCurrentHomeHostNamePath_0((this))))
         IF (jexc <> 0) THEN
-            StoreFront__m_installResources_3__pOII = 0
+            StoreFront__m_installResources_3__pOII__xAbPath_int_int = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_SEPARATOR(AbPathData__s_getInstance_0))
         IF (jexc <> 0) THEN
-            StoreFront__m_installResources_3__pOII = 0
+            StoreFront__m_installResources_3__pOII__xAbPath_int_int = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1((l_stringBuffer), jr_strOf(jm_getCategoryPath_0((this))))
         IF (jexc <> 0) THEN
-            StoreFront__m_installResources_3__pOII = 0
+            StoreFront__m_installResources_3__pOII__xAbPath_int_int = 0
             EXIT FUNCTION
         END IF
         l_categoryAbPath = AbPath__new_2(jm_toString_0((l_stringBuffer)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
         IF (jexc <> 0) THEN
-            StoreFront__m_installResources_3__pOII = 0
+            StoreFront__m_installResources_3__pOII__xAbPath_int_int = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_copyDirectoryPortion_6__hOOZZII(FileUtil__s_getInstance_0, (l_installCategoryAbPath), (l_categoryAbPath), 1, 0, (l_current), (l_total))
+        jdis = jm_copyDirectoryPortion_6__hOOZZII__xAbPath_AbPath_boolean_boolean_int_int(FileUtil__s_getInstance_0, (l_installCategoryAbPath), (l_categoryAbPath), 1, 0, (l_current), (l_total))
         IF (jexc <> 0) THEN
-            StoreFront__m_installResources_3__pOII = 0
+            StoreFront__m_installResources_3__pOII__xAbPath_int_int = 0
             EXIT FUNCTION
         END IF
-    StoreFront__m_installResources_3__pOII = 0
+    StoreFront__m_installResources_3__pOII__xAbPath_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StoreFront__m_installMedia_3__pOII&& (this AS _INTEGER64, p_fromDirectoryAbPath AS _INTEGER64, p_current AS _INTEGER64, p_total AS _INTEGER64)
+FUNCTION StoreFront__m_installMedia_3__pOII__xAbPath_int_int&& (this AS _INTEGER64, p_fromDirectoryAbPath AS _INTEGER64, p_current AS _INTEGER64, p_total AS _INTEGER64)
     DIM l_fromDirectoryAbPath AS _INTEGER64
     DIM l_current AS _INTEGER64
     DIM l_total AS _INTEGER64
@@ -1778,50 +1778,50 @@ FUNCTION StoreFront__m_installMedia_3__pOII&& (this AS _INTEGER64, p_fromDirecto
     l_total = p_total
         l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            StoreFront__m_installMedia_3__pOII = 0
+            StoreFront__m_installMedia_3__pOII__xAbPath_int_int = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0((l_fromDirectoryAbPath)))
         IF (jexc <> 0) THEN
-            StoreFront__m_installMedia_3__pOII = 0
+            StoreFront__m_installMedia_3__pOII__xAbPath_int_int = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_SEPARATOR(AbPathData__s_getInstance_0))
         IF (jexc <> 0) THEN
-            StoreFront__m_installMedia_3__pOII = 0
+            StoreFront__m_installMedia_3__pOII__xAbPath_int_int = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_TEMPLATEPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0))
         IF (jexc <> 0) THEN
-            StoreFront__m_installMedia_3__pOII = 0
+            StoreFront__m_installMedia_3__pOII__xAbPath_int_int = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jr_str("images"))
         IF (jexc <> 0) THEN
-            StoreFront__m_installMedia_3__pOII = 0
+            StoreFront__m_installMedia_3__pOII__xAbPath_int_int = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_SEPARATOR(AbPathData__s_getInstance_0))
         IF (jexc <> 0) THEN
-            StoreFront__m_installMedia_3__pOII = 0
+            StoreFront__m_installMedia_3__pOII__xAbPath_int_int = 0
             EXIT FUNCTION
         END IF
         l_viewStoreImagesDirectoryAbPath = AbPath__new_2(jm_toString_0((l_stringBuffer)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
         IF (jexc <> 0) THEN
-            StoreFront__m_installMedia_3__pOII = 0
+            StoreFront__m_installMedia_3__pOII__xAbPath_int_int = 0
             EXIT FUNCTION
         END IF
         l_storeAbPath = AbPath__new_2(jr_concat(URLGLOBALS__s_getWebappPath_0, jr_strOf(jm_getCurrentHomeHostNamePath_0((this)))), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
         IF (jexc <> 0) THEN
-            StoreFront__m_installMedia_3__pOII = 0
+            StoreFront__m_installMedia_3__pOII__xAbPath_int_int = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_copyDirectoryPortion_6__hOOZZII(FileUtil__s_getInstance_0, (l_viewStoreImagesDirectoryAbPath), (l_storeAbPath), 1, 0, (l_current), (l_total))
+        jdis = jm_copyDirectoryPortion_6__hOOZZII__xAbPath_AbPath_boolean_boolean_int_int(FileUtil__s_getInstance_0, (l_viewStoreImagesDirectoryAbPath), (l_storeAbPath), 1, 0, (l_current), (l_total))
         IF (jexc <> 0) THEN
-            StoreFront__m_installMedia_3__pOII = 0
+            StoreFront__m_installMedia_3__pOII__xAbPath_int_int = 0
             EXIT FUNCTION
         END IF
-    StoreFront__m_installMedia_3__pOII = 0
+    StoreFront__m_installMedia_3__pOII__xAbPath_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION StoreFront__m_toVector_0&& (this AS _INTEGER64)
@@ -2167,11 +2167,11 @@ FUNCTION StoreFront__m_getContextConfigurationInterface_0&& (this AS _INTEGER64)
     StoreFront__m_getContextConfigurationInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StoreFront__m_setContextConfigurationInterface_1__pO&& (this AS _INTEGER64, p_contextConfigurationInterface AS _INTEGER64)
+FUNCTION StoreFront__m_setContextConfigurationInterface_1__pO__xContextConfigurationInterface&& (this AS _INTEGER64, p_contextConfigurationInterface AS _INTEGER64)
     DIM l_contextConfigurationInterface AS _INTEGER64
     l_contextConfigurationInterface = p_contextConfigurationInterface
         jdis = StoreFront__uset_contextConfigurationInterface((this), (l_contextConfigurationInterface))
-    StoreFront__m_setContextConfigurationInterface_1__pO = 0
+    StoreFront__m_setContextConfigurationInterface_1__pO__xContextConfigurationInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

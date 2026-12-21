@@ -102,7 +102,7 @@ FUNCTION GraphicsPipeline__m_rotateTheta_1__pD&& (this AS _INTEGER64, p_aTheta A
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_add_1__hO((l_newVector), (l_point))
+            jdis = jm_add_1__hO__xGPoint((l_newVector), (l_point))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

@@ -49,16 +49,16 @@ FUNCTION OpenGLESGraphics__new_0&&
     OpenGLESGraphics__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLESGraphics__m_updateGL_1__pO&& (this AS _INTEGER64, p_gl AS _INTEGER64)
+FUNCTION OpenGLESGraphics__m_updateGL_1__pO__xGL&& (this AS _INTEGER64, p_gl AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     l_gl = p_gl
-    OpenGLESGraphics__m_updateGL_1__pO = 0
+    OpenGLESGraphics__m_updateGL_1__pO__xGL = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLESGraphics__m_set_1__pO&& (this AS _INTEGER64, p_gl AS _INTEGER64)
+FUNCTION OpenGLESGraphics__m_set_1__pO__xGL&& (this AS _INTEGER64, p_gl AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     l_gl = p_gl
-    OpenGLESGraphics__m_set_1__pO = 0
+    OpenGLESGraphics__m_set_1__pO__xGL = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OpenGLESGraphics__m_init_0&& (this AS _INTEGER64)
@@ -83,17 +83,17 @@ FUNCTION OpenGLESGraphics__m_getGlP_0&& (this AS _INTEGER64)
     OpenGLESGraphics__m_getGlP_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLESGraphics__m_setFontDebug_2__pOO&& (this AS _INTEGER64, p_font AS _INTEGER64, p_fontDebug AS _INTEGER64)
+FUNCTION OpenGLESGraphics__m_setFontDebug_2__pOO__xFont_FontDebugBase&& (this AS _INTEGER64, p_font AS _INTEGER64, p_fontDebug AS _INTEGER64)
     DIM l_font AS _INTEGER64
     DIM l_fontDebug AS _INTEGER64
     l_font = p_font
     l_fontDebug = p_fontDebug
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            OpenGLESGraphics__m_setFontDebug_2__pOO = 0
+            OpenGLESGraphics__m_setFontDebug_2__pOO__xFont_FontDebugBase = 0
             EXIT FUNCTION
         END IF
-    OpenGLESGraphics__m_setFontDebug_2__pOO = 0
+    OpenGLESGraphics__m_setFontDebug_2__pOO__xFont_FontDebugBase = 0
     EXIT FUNCTION
 END FUNCTION
 

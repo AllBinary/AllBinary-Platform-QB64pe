@@ -120,12 +120,12 @@ FUNCTION LoggingInitInfo__s_getDoc_0&&
             LoggingInitInfo__s_getDoc_0 = 0
             EXIT FUNCTION
         END IF
-        l_file = AbFile__s_createAbFileFromAbPath_1__hO((l_FILEABPATH))
+        l_file = AbFile__s_createAbFileFromAbPath_1__hO__xAbPath((l_FILEABPATH))
         IF (jexc <> 0) THEN
             LoggingInitInfo__s_getDoc_0 = 0
             EXIT FUNCTION
         END IF
-        l_document = DomDocumentHelper__s_create_1__hO(AbFileLocalInputStream__new_1((l_file)))
+        l_document = DomDocumentHelper__s_create_1__hO__xAbFileLocalInputStream(AbFileLocalInputStream__new_1((l_file)))
         IF (jexc <> 0) THEN
             LoggingInitInfo__s_getDoc_0 = 0
             EXIT FUNCTION
@@ -214,7 +214,7 @@ FUNCTION LoggingInitInfo__s_read_0&&
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_add_1__hO(LoggingInitInfo__sget_logConfigInfoList, (l_logConfigInfo))
+                jdis = jm_add_1__hO__xLogConfig(LoggingInitInfo__sget_logConfigInfoList, (l_logConfigInfo))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -347,7 +347,7 @@ FUNCTION LoggingInitInfo__s_getTypeNameList_0&&
                 EXIT DO
             END IF
             IF (jm_isEnabled_0((l_logConfigInfo)) <> 0) THEN
-                jdis = jm_addAllList_1__hO((l_allLogTypeVector), (l_logTypeVector))
+                jdis = jm_addAllList_1__hO__xBasicArrayList((l_allLogTypeVector), (l_logTypeVector))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -405,7 +405,7 @@ FUNCTION LoggingInitInfo__s_getTypeList_0&&
                 EXIT DO
             END IF
             IF (jm_isEnabled_0((l_logConfigInfo)) <> 0) THEN
-                jdis = jm_addAllList_1__hO((l_allLogTypeVector), (l_logTypeVector))
+                jdis = jm_addAllList_1__hO__xBasicArrayList((l_allLogTypeVector), (l_logTypeVector))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -434,7 +434,7 @@ FUNCTION LoggingInitInfo__m_toString_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            LoggingInitInfo__m_toString_0 = XmlDocumentHelper__s_toString_1__hO((l_document))
+            LoggingInitInfo__m_toString_0 = XmlDocumentHelper__s_toString_1__hO__xDocument((l_document))
             EXIT FUNCTION
             EXIT DO
         LOOP

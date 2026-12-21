@@ -155,7 +155,7 @@ FUNCTION MirrorImageJPanel__m_initComponents_0&& (this AS _INTEGER64)
             MirrorImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setLayout_1__hO(MirrorImageJPanel__uget_jPanel1((this)), (l_jPanel1Layout))
+        jdis = jm_setLayout_1__hO__xGroupLayout(MirrorImageJPanel__uget_jPanel1((this)), (l_jPanel1Layout))
         IF (jexc <> 0) THEN
             MirrorImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -200,7 +200,7 @@ FUNCTION MirrorImageJPanel__m_initComponents_0&& (this AS _INTEGER64)
             MirrorImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addActionListener_1__hO(MirrorImageJPanel__uget_generateJButton((this)), MirrorImageJPanel_3__new_1((this)))
+        jdis = jm_addActionListener_1__hO__xActionListener(MirrorImageJPanel__uget_generateJButton((this)), MirrorImageJPanel_3__new_1((this)))
         IF (jexc <> 0) THEN
             MirrorImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -210,7 +210,7 @@ FUNCTION MirrorImageJPanel__m_initComponents_0&& (this AS _INTEGER64)
             MirrorImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addActionListener_1__hO(MirrorImageJPanel__uget_renameJRadioButton((this)), MirrorImageJPanel_4__new_1((this)))
+        jdis = jm_addActionListener_1__hO__xActionListener(MirrorImageJPanel__uget_renameJRadioButton((this)), MirrorImageJPanel_4__new_1((this)))
         IF (jexc <> 0) THEN
             MirrorImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -225,17 +225,17 @@ FUNCTION MirrorImageJPanel__m_initComponents_0&& (this AS _INTEGER64)
             MirrorImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setLayout_1__hO(MirrorImageJPanel__uget_jPanel2((this)), (l_jPanel2Layout))
+        jdis = jm_setLayout_1__hO__xGroupLayout(MirrorImageJPanel__uget_jPanel2((this)), (l_jPanel2Layout))
         IF (jexc <> 0) THEN
             MirrorImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setHorizontalGroup_1__hU((l_jPanel2Layout), jm_add_1__hU(jm_createParallelGroup_1__hU((l_jPanel2Layout), jgetf_LEADING(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop)))), jm_add_3__hIII(jm_add_1__hO(jm_addPreferredGap_1__hU(jm_add_1__hO(jm_addPreferredGap_1__hU(jm_add_1__hO(jm_addPreferredGap_1__hU(jm_add_1__hO(jm_addPreferredGap_1__hU(jm_add_1__hO(jm_addContainerGap_2__hUI(jm_createSequentialGroup_0((l_jPanel2Layout)), jgetf_DEFAULT_SIZE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop))), Short__sget_MAX_VALUE), MirrorImageJPanel__uget_verticleJCheckBox((this))), jgetf_UNRELATED(jgetf_LayoutStyle(jgetf_layout(org__sget_jdesktop)))), MirrorImageJPanel__uget_horizontalJCheckBox((this))), jgetf_RELATED(jgetf_LayoutStyle(jgetf_layout(org__sget_jdesktop)))), MirrorImageJPanel__uget_writeOverOriginalJRadioButton((this))), jgetf_UNRELATED(jgetf_LayoutStyle(jgetf_layout(org__sget_jdesktop)))), MirrorImageJPanel__uget_renameJRadioButton((this))), jgetf_RELATED(jgetf_LayoutStyle(jgetf_layout(org__sget_jdesktop)))), MirrorImageJPanel__uget_generateJButton((this))), 37, 37, 37)))
+        jdis = jm_setHorizontalGroup_1__hU((l_jPanel2Layout), jm_add_1__hU(jm_createParallelGroup_1__hU((l_jPanel2Layout), jgetf_LEADING(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop)))), jm_add_3__hIII(jm_add_1__hO__xJButton(jm_addPreferredGap_1__hU(jm_add_1__hO__xJRadioButton(jm_addPreferredGap_1__hU(jm_add_1__hO__xJRadioButton(jm_addPreferredGap_1__hU(jm_add_1__hO__xJCheckBox(jm_addPreferredGap_1__hU(jm_add_1__hO__xJCheckBox(jm_addContainerGap_2__hUI(jm_createSequentialGroup_0((l_jPanel2Layout)), jgetf_DEFAULT_SIZE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop))), Short__sget_MAX_VALUE), MirrorImageJPanel__uget_verticleJCheckBox((this))), jgetf_UNRELATED(jgetf_LayoutStyle(jgetf_layout(org__sget_jdesktop)))), MirrorImageJPanel__uget_horizontalJCheckBox((this))), jgetf_RELATED(jgetf_LayoutStyle(jgetf_layout(org__sget_jdesktop)))), MirrorImageJPanel__uget_writeOverOriginalJRadioButton((this))), jgetf_UNRELATED(jgetf_LayoutStyle(jgetf_layout(org__sget_jdesktop)))), MirrorImageJPanel__uget_renameJRadioButton((this))), jgetf_RELATED(jgetf_LayoutStyle(jgetf_layout(org__sget_jdesktop)))), MirrorImageJPanel__uget_generateJButton((this))), 37, 37, 37)))
         IF (jexc <> 0) THEN
             MirrorImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setVerticalGroup_1__hU((l_jPanel2Layout), jm_add_1__hU(jm_createParallelGroup_1__hU((l_jPanel2Layout), jgetf_LEADING(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop)))), jm_addContainerGap_0(jm_add_1__hU(jm_createSequentialGroup_0((l_jPanel2Layout)), jm_add_1__hO(jm_add_1__hO(jm_add_1__hO(jm_add_1__hO(jm_add_1__hO(jm_createParallelGroup_1__hI((l_jPanel2Layout), jgetf_BASELINE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop)))), MirrorImageJPanel__uget_horizontalJCheckBox((this))), MirrorImageJPanel__uget_verticleJCheckBox((this))), MirrorImageJPanel__uget_writeOverOriginalJRadioButton((this))), MirrorImageJPanel__uget_renameJRadioButton((this))), MirrorImageJPanel__uget_generateJButton((this)))))))
+        jdis = jm_setVerticalGroup_1__hU((l_jPanel2Layout), jm_add_1__hU(jm_createParallelGroup_1__hU((l_jPanel2Layout), jgetf_LEADING(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop)))), jm_addContainerGap_0(jm_add_1__hU(jm_createSequentialGroup_0((l_jPanel2Layout)), jm_add_1__hO__xJButton(jm_add_1__hO__xJRadioButton(jm_add_1__hO__xJRadioButton(jm_add_1__hO__xJCheckBox(jm_add_1__hO__xJCheckBox(jm_createParallelGroup_1__hI((l_jPanel2Layout), jgetf_BASELINE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop)))), MirrorImageJPanel__uget_horizontalJCheckBox((this))), MirrorImageJPanel__uget_verticleJCheckBox((this))), MirrorImageJPanel__uget_writeOverOriginalJRadioButton((this))), MirrorImageJPanel__uget_renameJRadioButton((this))), MirrorImageJPanel__uget_generateJButton((this)))))))
         IF (jexc <> 0) THEN
             MirrorImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -250,17 +250,17 @@ FUNCTION MirrorImageJPanel__m_initComponents_0&& (this AS _INTEGER64)
             MirrorImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setLayout_1__hO(MirrorImageJPanel__uget_jPanel3((this)), (l_jPanel3Layout))
+        jdis = jm_setLayout_1__hO__xGroupLayout(MirrorImageJPanel__uget_jPanel3((this)), (l_jPanel3Layout))
         IF (jexc <> 0) THEN
             MirrorImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setHorizontalGroup_1__hU((l_jPanel3Layout), jm_add_1__hU(jm_createParallelGroup_1__hU((l_jPanel3Layout), jgetf_LEADING(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop)))), jm_addContainerGap_2__hII(jm_add_1__hO(jm_createSequentialGroup_0((l_jPanel3Layout)), MirrorImageJPanel__uget_jLabel2((this))), 433, Short__sget_MAX_VALUE)))
+        jdis = jm_setHorizontalGroup_1__hU((l_jPanel3Layout), jm_add_1__hU(jm_createParallelGroup_1__hU((l_jPanel3Layout), jgetf_LEADING(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop)))), jm_addContainerGap_2__hII(jm_add_1__hO__xJLabel(jm_createSequentialGroup_0((l_jPanel3Layout)), MirrorImageJPanel__uget_jLabel2((this))), 433, Short__sget_MAX_VALUE)))
         IF (jexc <> 0) THEN
             MirrorImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setVerticalGroup_1__hU((l_jPanel3Layout), jm_add_1__hO(jm_createParallelGroup_1__hU((l_jPanel3Layout), jgetf_LEADING(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop)))), MirrorImageJPanel__uget_jLabel2((this))))
+        jdis = jm_setVerticalGroup_1__hU((l_jPanel3Layout), jm_add_1__hO__xJLabel(jm_createParallelGroup_1__hU((l_jPanel3Layout), jgetf_LEADING(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop)))), MirrorImageJPanel__uget_jLabel2((this))))
         IF (jexc <> 0) THEN
             MirrorImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -270,7 +270,7 @@ FUNCTION MirrorImageJPanel__m_initComponents_0&& (this AS _INTEGER64)
             MirrorImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setLayout_1__hO((this), (l_layout))
+        jdis = jm_setLayout_1__hO__xGroupLayout((this), (l_layout))
         IF (jexc <> 0) THEN
             MirrorImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -288,21 +288,21 @@ FUNCTION MirrorImageJPanel__m_initComponents_0&& (this AS _INTEGER64)
     MirrorImageJPanel__m_initComponents_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MirrorImageJPanel__m_generateJButtonActionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION MirrorImageJPanel__m_generateJButtonActionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
         jdis = jm_process_0((this))
         IF (jexc <> 0) THEN
-            MirrorImageJPanel__m_generateJButtonActionPerformed_1__pO = 0
+            MirrorImageJPanel__m_generateJButtonActionPerformed_1__pO__xActionEvent = 0
             EXIT FUNCTION
         END IF
-    MirrorImageJPanel__m_generateJButtonActionPerformed_1__pO = 0
+    MirrorImageJPanel__m_generateJButtonActionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MirrorImageJPanel__m_renameJRadioButtonActionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION MirrorImageJPanel__m_renameJRadioButtonActionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-    MirrorImageJPanel__m_renameJRadioButtonActionPerformed_1__pO = 0
+    MirrorImageJPanel__m_renameJRadioButtonActionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MirrorImageJPanel__m_getImageProcessorInput_0&& (this AS _INTEGER64)
@@ -311,11 +311,11 @@ FUNCTION MirrorImageJPanel__m_getImageProcessorInput_0&& (this AS _INTEGER64)
     MirrorImageJPanel__m_getImageProcessorInput_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MirrorImageJPanel__m_setImageProcessorInput_1__pO&& (this AS _INTEGER64, p_imageProcessorInput AS _INTEGER64)
+FUNCTION MirrorImageJPanel__m_setImageProcessorInput_1__pO__xImageProcessorInput&& (this AS _INTEGER64, p_imageProcessorInput AS _INTEGER64)
     DIM l_imageProcessorInput AS _INTEGER64
     l_imageProcessorInput = p_imageProcessorInput
         jdis = MirrorImageJPanel__uset_imageProcessorInput((this), (l_imageProcessorInput))
-    MirrorImageJPanel__m_setImageProcessorInput_1__pO = 0
+    MirrorImageJPanel__m_setImageProcessorInput_1__pO__xImageProcessorInput = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass MirrorImageJPanel_1 extends Thread
@@ -413,7 +413,7 @@ FUNCTION MirrorImageJPanel_1__m_run_0&& (this AS _INTEGER64)
                                 EXIT DO
                             END IF
                         END IF
-                        l_isWritten = ImageIO__s_write_3__hOSO(MirrorImageJPanel_1__uget_result((this)), jgetf_PNG(MirrorImageJPanel_1__uget_imageStrings((this))), (l_file))
+                        l_isWritten = ImageIO__s_write_3__hOSO__xRenderedImage_String_File(MirrorImageJPanel_1__uget_result((this)), jgetf_PNG(MirrorImageJPanel_1__uget_imageStrings((this))), (l_file))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
@@ -475,17 +475,17 @@ FUNCTION MirrorImageJPanel_2__new_1&& (p_jouter AS _INTEGER64)
     MirrorImageJPanel_2__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MirrorImageJPanel_2__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION MirrorImageJPanel_2__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
                 IF (MirrorImageJPanel_2__uget_result((this)) <> 0) THEN
                     jdis = jm_drawImage_6__hUIIUUN((l_graphics), MirrorImageJPanel_2__uget_result((this)), 0, 0, jm_getWidth_1__hN(MirrorImageJPanel_2__uget_result((this)), 0), jm_getHeight_1__hN(MirrorImageJPanel_2__uget_result((this)), 0), 0)
                     IF (jexc <> 0) THEN
-                        MirrorImageJPanel_2__m_paint_1__pO = 0
+                        MirrorImageJPanel_2__m_paint_1__pO__xGraphics = 0
                         EXIT FUNCTION
                     END IF
                 END IF
-    MirrorImageJPanel_2__m_paint_1__pO = 0
+    MirrorImageJPanel_2__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass MirrorImageJPanel_3 extends ActionListener
@@ -516,15 +516,15 @@ FUNCTION MirrorImageJPanel_3__new_1&& (p_jouter AS _INTEGER64)
     MirrorImageJPanel_3__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MirrorImageJPanel_3__m_actionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION MirrorImageJPanel_3__m_actionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = MirrorImageJPanel_3__u_generateJButtonActionPerformed_1__hU((this), (l_evt))
+                jdis = MirrorImageJPanel_3__u_generateJButtonActionPerformed_1__hU__xActionEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    MirrorImageJPanel_3__m_actionPerformed_1__pO = 0
+                    MirrorImageJPanel_3__m_actionPerformed_1__pO__xActionEvent = 0
                     EXIT FUNCTION
                 END IF
-    MirrorImageJPanel_3__m_actionPerformed_1__pO = 0
+    MirrorImageJPanel_3__m_actionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass MirrorImageJPanel_4 extends ActionListener
@@ -555,15 +555,15 @@ FUNCTION MirrorImageJPanel_4__new_1&& (p_jouter AS _INTEGER64)
     MirrorImageJPanel_4__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MirrorImageJPanel_4__m_actionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION MirrorImageJPanel_4__m_actionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = MirrorImageJPanel_4__u_renameJRadioButtonActionPerformed_1__hU((this), (l_evt))
+                jdis = MirrorImageJPanel_4__u_renameJRadioButtonActionPerformed_1__hU__xActionEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    MirrorImageJPanel_4__m_actionPerformed_1__pO = 0
+                    MirrorImageJPanel_4__m_actionPerformed_1__pO__xActionEvent = 0
                     EXIT FUNCTION
                 END IF
-    MirrorImageJPanel_4__m_actionPerformed_1__pO = 0
+    MirrorImageJPanel_4__m_actionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -118,11 +118,11 @@ FUNCTION ImageSegmentAnimation__m_getSize_0&& (this AS _INTEGER64)
     ImageSegmentAnimation__m_getSize_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageSegmentAnimation__m_setSequence_1__pA&& (this AS _INTEGER64, p_sequenceArray AS _INTEGER64)
+FUNCTION ImageSegmentAnimation__m_setSequence_1__pA__xintA&& (this AS _INTEGER64, p_sequenceArray AS _INTEGER64)
     DIM l_sequenceArray AS _INTEGER64
     l_sequenceArray = p_sequenceArray
         jdis = ImageSegmentAnimation__uset_sequenceArray((this), (l_sequenceArray))
-    ImageSegmentAnimation__m_setSequence_1__pA = 0
+    ImageSegmentAnimation__m_setSequence_1__pA__xintA = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageSegmentAnimation__m_getSequence_0&& (this AS _INTEGER64)
@@ -131,14 +131,14 @@ FUNCTION ImageSegmentAnimation__m_getSequence_0&& (this AS _INTEGER64)
     ImageSegmentAnimation__m_getSequence_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageSegmentAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION ImageSegmentAnimation__m_paintXY_3__pOII__xGraphics_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-    ImageSegmentAnimation__m_paintXY_3__pOII = 0
+    ImageSegmentAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageSegmentAnimation__m_getStartX_0&& (this AS _INTEGER64)

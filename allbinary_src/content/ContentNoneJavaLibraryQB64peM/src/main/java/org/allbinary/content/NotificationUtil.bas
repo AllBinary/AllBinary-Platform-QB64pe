@@ -71,14 +71,14 @@ FUNCTION NotificationUtil__s_getInstance_0&&
     NotificationUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NotificationUtil__m_notify_3__pOSS&& (this AS _INTEGER64, p_command AS _INTEGER64, p_resource AS _INTEGER64, p_message AS _INTEGER64)
+FUNCTION NotificationUtil__m_notify_3__pOSS__xCommand_String_String&& (this AS _INTEGER64, p_command AS _INTEGER64, p_resource AS _INTEGER64, p_message AS _INTEGER64)
     DIM l_command AS _INTEGER64
     DIM l_resource AS _INTEGER64
     DIM l_message AS _INTEGER64
     l_command = p_command
     l_resource = p_resource
     l_message = p_message
-    NotificationUtil__m_notify_3__pOSS = 0
+    NotificationUtil__m_notify_3__pOSS__xCommand_String_String = 0
     EXIT FUNCTION
 END FUNCTION
 

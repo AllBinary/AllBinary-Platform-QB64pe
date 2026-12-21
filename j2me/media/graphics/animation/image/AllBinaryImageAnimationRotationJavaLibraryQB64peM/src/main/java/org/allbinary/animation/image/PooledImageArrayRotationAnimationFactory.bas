@@ -115,7 +115,7 @@ FUNCTION PooledImageArrayRotationAnimationFactory__init_7&& (this AS _INTEGER64,
             PooledImageArrayRotationAnimationFactory__init_7 = 0
             EXIT FUNCTION
         END IF
-        l_imageArray = jm_generate_3__hOII(ImageToRotationImageArrayUtil__s_getInstance_0, (l_image), (l_angleIncrement), (l_totalAngle))
+        l_imageArray = jm_generate_3__hOII__xImage_int_int(ImageToRotationImageArrayUtil__s_getInstance_0, (l_image), (l_angleIncrement), (l_totalAngle))
         IF (jexc <> 0) THEN
             PooledImageArrayRotationAnimationFactory__init_7 = 0
             EXIT FUNCTION
@@ -148,10 +148,10 @@ FUNCTION PooledImageArrayRotationAnimationFactory__m_getInstance_1__pI&& (this A
     PooledImageArrayRotationAnimationFactory__m_getInstance_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PooledImageArrayRotationAnimationFactory__m_setInitialScale_1__pO&& (this AS _INTEGER64, p_scaleProperties AS _INTEGER64)
+FUNCTION PooledImageArrayRotationAnimationFactory__m_setInitialScale_1__pO__xScaleProperties&& (this AS _INTEGER64, p_scaleProperties AS _INTEGER64)
     DIM l_scaleProperties AS _INTEGER64
     l_scaleProperties = p_scaleProperties
-    PooledImageArrayRotationAnimationFactory__m_setInitialScale_1__pO = 0
+    PooledImageArrayRotationAnimationFactory__m_setInitialScale_1__pO__xScaleProperties = 0
     EXIT FUNCTION
 END FUNCTION
 

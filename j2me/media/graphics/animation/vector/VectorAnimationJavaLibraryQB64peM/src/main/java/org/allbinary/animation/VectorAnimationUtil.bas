@@ -72,7 +72,7 @@ FUNCTION VectorAnimationUtil__new_0&&
     VectorAnimationUtil__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION VectorAnimationUtil__m_toAnimationArrayFromListOfPointListWithPointsPerFrame_2__pOI&& (this AS _INTEGER64, p_vector AS _INTEGER64, p_pointsPerFrame AS _INTEGER64)
+FUNCTION VectorAnimationUtil__m_toAnimationArrayFromListOfPointListWithPointsPerFrame_2__pOI__xBasicArrayList_int&& (this AS _INTEGER64, p_vector AS _INTEGER64, p_pointsPerFrame AS _INTEGER64)
     DIM l_vector AS _INTEGER64
     DIM l_pointsPerFrame AS _INTEGER64
     DIM l_size AS _INTEGER64
@@ -87,12 +87,12 @@ FUNCTION VectorAnimationUtil__m_toAnimationArrayFromListOfPointListWithPointsPer
     l_pointsPerFrame = p_pointsPerFrame
         l_size = jm_size_0((l_vector))
         IF (jexc <> 0) THEN
-            VectorAnimationUtil__m_toAnimationArrayFromListOfPointListWithPointsPerFrame_2__pOI = 0
+            VectorAnimationUtil__m_toAnimationArrayFromListOfPointListWithPointsPerFrame_2__pOI__xBasicArrayList_int = 0
             EXIT FUNCTION
         END IF
         l_points = jr_newArray3((l_size), (l_pointsPerFrame), 2)
         IF (jexc <> 0) THEN
-            VectorAnimationUtil__m_toAnimationArrayFromListOfPointListWithPointsPerFrame_2__pOI = 0
+            VectorAnimationUtil__m_toAnimationArrayFromListOfPointListWithPointsPerFrame_2__pOI__xBasicArrayList_int = 0
             EXIT FUNCTION
         END IF
         l_nextBasicArrayList = 0
@@ -112,7 +112,7 @@ FUNCTION VectorAnimationUtil__m_toAnimationArrayFromListOfPointListWithPointsPer
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_framePoints = jm_toFrameArrayFromPointBasicArrayList_1__hO((this), (l_nextBasicArrayList))
+            l_framePoints = jm_toFrameArrayFromPointBasicArrayList_1__hO__xBasicArrayList((this), (l_nextBasicArrayList))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -141,15 +141,15 @@ FUNCTION VectorAnimationUtil__m_toAnimationArrayFromListOfPointListWithPointsPer
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            VectorAnimationUtil__m_toAnimationArrayFromListOfPointListWithPointsPerFrame_2__pOI = 0
+            VectorAnimationUtil__m_toAnimationArrayFromListOfPointListWithPointsPerFrame_2__pOI__xBasicArrayList_int = 0
             EXIT FUNCTION
         END IF
-        VectorAnimationUtil__m_toAnimationArrayFromListOfPointListWithPointsPerFrame_2__pOI = l_points
+        VectorAnimationUtil__m_toAnimationArrayFromListOfPointListWithPointsPerFrame_2__pOI__xBasicArrayList_int = l_points
         EXIT FUNCTION
-    VectorAnimationUtil__m_toAnimationArrayFromListOfPointListWithPointsPerFrame_2__pOI = 0
+    VectorAnimationUtil__m_toAnimationArrayFromListOfPointListWithPointsPerFrame_2__pOI__xBasicArrayList_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION VectorAnimationUtil__m_toAnimationArrayFromListOfPointList_1__pO&& (this AS _INTEGER64, p_vector AS _INTEGER64)
+FUNCTION VectorAnimationUtil__m_toAnimationArrayFromListOfPointList_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_vector AS _INTEGER64)
     DIM l_vector AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_points AS _INTEGER64
@@ -162,12 +162,12 @@ FUNCTION VectorAnimationUtil__m_toAnimationArrayFromListOfPointList_1__pO&& (thi
     l_vector = p_vector
         l_size = jm_size_0((l_vector))
         IF (jexc <> 0) THEN
-            VectorAnimationUtil__m_toAnimationArrayFromListOfPointList_1__pO = 0
+            VectorAnimationUtil__m_toAnimationArrayFromListOfPointList_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         l_points = jr_newArray3((l_size), 0, 0)
         IF (jexc <> 0) THEN
-            VectorAnimationUtil__m_toAnimationArrayFromListOfPointList_1__pO = 0
+            VectorAnimationUtil__m_toAnimationArrayFromListOfPointList_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         l_nextBasicArrayList = 0
@@ -187,7 +187,7 @@ FUNCTION VectorAnimationUtil__m_toAnimationArrayFromListOfPointList_1__pO&& (thi
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_framePoints = jm_toFrameArrayFromPointBasicArrayList_1__hO((this), (l_nextBasicArrayList))
+            l_framePoints = jm_toFrameArrayFromPointBasicArrayList_1__hO__xBasicArrayList((this), (l_nextBasicArrayList))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -220,15 +220,15 @@ FUNCTION VectorAnimationUtil__m_toAnimationArrayFromListOfPointList_1__pO&& (thi
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            VectorAnimationUtil__m_toAnimationArrayFromListOfPointList_1__pO = 0
+            VectorAnimationUtil__m_toAnimationArrayFromListOfPointList_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
-        VectorAnimationUtil__m_toAnimationArrayFromListOfPointList_1__pO = l_points
+        VectorAnimationUtil__m_toAnimationArrayFromListOfPointList_1__pO__xBasicArrayList = l_points
         EXIT FUNCTION
-    VectorAnimationUtil__m_toAnimationArrayFromListOfPointList_1__pO = 0
+    VectorAnimationUtil__m_toAnimationArrayFromListOfPointList_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION VectorAnimationUtil__m_toFrameArrayFromPointBasicArrayList_1__pO&& (this AS _INTEGER64, p_list AS _INTEGER64)
+FUNCTION VectorAnimationUtil__m_toFrameArrayFromPointBasicArrayList_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_list AS _INTEGER64)
     DIM l_list AS _INTEGER64
     DIM l_points AS _INTEGER64
     DIM l_size AS _INTEGER64
@@ -238,12 +238,12 @@ FUNCTION VectorAnimationUtil__m_toFrameArrayFromPointBasicArrayList_1__pO&& (thi
     l_list = p_list
         l_points = jr_newArray2(jm_size_0((l_list)), 2)
         IF (jexc <> 0) THEN
-            VectorAnimationUtil__m_toFrameArrayFromPointBasicArrayList_1__pO = 0
+            VectorAnimationUtil__m_toFrameArrayFromPointBasicArrayList_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         l_size = jm_size_0((l_list))
         IF (jexc <> 0) THEN
-            VectorAnimationUtil__m_toFrameArrayFromPointBasicArrayList_1__pO = 0
+            VectorAnimationUtil__m_toFrameArrayFromPointBasicArrayList_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         
@@ -271,12 +271,12 @@ FUNCTION VectorAnimationUtil__m_toFrameArrayFromPointBasicArrayList_1__pO&& (thi
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            VectorAnimationUtil__m_toFrameArrayFromPointBasicArrayList_1__pO = 0
+            VectorAnimationUtil__m_toFrameArrayFromPointBasicArrayList_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
-        VectorAnimationUtil__m_toFrameArrayFromPointBasicArrayList_1__pO = l_points
+        VectorAnimationUtil__m_toFrameArrayFromPointBasicArrayList_1__pO__xBasicArrayList = l_points
         EXIT FUNCTION
-    VectorAnimationUtil__m_toFrameArrayFromPointBasicArrayList_1__pO = 0
+    VectorAnimationUtil__m_toFrameArrayFromPointBasicArrayList_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
 

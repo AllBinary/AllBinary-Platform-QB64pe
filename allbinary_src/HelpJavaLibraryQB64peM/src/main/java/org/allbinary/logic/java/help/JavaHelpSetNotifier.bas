@@ -122,7 +122,7 @@ FUNCTION JavaHelpSetNotifier__s_isNotified_1__pO&& (p_helpSet AS _INTEGER64)
             JavaHelpSetNotifier__s_isNotified_1__pO = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_add_1__hO(JavaHelpSetNotifier__sget_vector, (l_url))
+        jdis = jm_add_1__hO__xURL(JavaHelpSetNotifier__sget_vector, (l_url))
         IF (jexc <> 0) THEN
             JavaHelpSetNotifier__s_isNotified_1__pO = 0
             EXIT FUNCTION

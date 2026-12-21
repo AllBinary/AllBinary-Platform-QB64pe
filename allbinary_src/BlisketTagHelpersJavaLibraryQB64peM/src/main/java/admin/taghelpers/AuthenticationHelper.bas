@@ -431,7 +431,7 @@ FUNCTION AuthenticationHelper__m_isAuthenticated_0&& (this AS _INTEGER64)
     AuthenticationHelper__m_isAuthenticated_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AuthenticationHelper__m_isAuthenticationSessionValid_1__pO&& (this AS _INTEGER64, p_roles AS _INTEGER64)
+FUNCTION AuthenticationHelper__m_isAuthenticationSessionValid_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_roles AS _INTEGER64)
     DIM l_roles AS _INTEGER64
     DIM l_basicUserRole AS _INTEGER64
     DIM l_basicUserRoleArray AS _INTEGER64
@@ -471,7 +471,7 @@ FUNCTION AuthenticationHelper__m_isAuthenticationSessionValid_1__pO&& (this AS _
                             IF (jexc <> 0) THEN
                                 EXIT DO
                             END IF
-                            IF (jm_equals_1__hO((l_basicUserRole), (l_mustBeOfRole)) <> 0) THEN
+                            IF (jm_equals_1__hO__xBasicUserRole((l_basicUserRole), (l_mustBeOfRole)) <> 0) THEN
                                 IF (jm_equals_1__hU((l_basicUserRole), jgetf_CUSTOMER(UserRoleFactory__s_getInstance_0)) <> 0) THEN
                                     l_userEntityInterface = UserEntityFactory__s_getInstance_0
                                     IF (jexc <> 0) THEN
@@ -482,11 +482,11 @@ FUNCTION AuthenticationHelper__m_isAuthenticationSessionValid_1__pO&& (this AS _
                                         EXIT DO
                                     END IF
                                     IF (jnot(jm_booleanValue_0(jm_isSessionValid_0((l_userInterface)))) <> 0) THEN
-                                        AuthenticationHelper__m_isAuthenticationSessionValid_1__pO = 0
+                                        AuthenticationHelper__m_isAuthenticationSessionValid_1__pO__xBasicArrayList = 0
                                         EXIT FUNCTION
                                     END IF
                                 END IF
-                                AuthenticationHelper__m_isAuthenticationSessionValid_1__pO = 1
+                                AuthenticationHelper__m_isAuthenticationSessionValid_1__pO__xBasicArrayList = 1
                                 EXIT FUNCTION
                             END IF
                             LOOP
@@ -494,7 +494,7 @@ FUNCTION AuthenticationHelper__m_isAuthenticationSessionValid_1__pO&& (this AS _
                             EXIT DO
                         END IF
                     END IF
-                    AuthenticationHelper__m_isAuthenticationSessionValid_1__pO = 0
+                    AuthenticationHelper__m_isAuthenticationSessionValid_1__pO__xBasicArrayList = 0
                     EXIT FUNCTION
                 END IF
             ELSE
@@ -505,7 +505,7 @@ FUNCTION AuthenticationHelper__m_isAuthenticationSessionValid_1__pO&& (this AS _
                     END IF
                 END IF
             END IF
-            AuthenticationHelper__m_isAuthenticationSessionValid_1__pO = 0
+            AuthenticationHelper__m_isAuthenticationSessionValid_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -515,29 +515,29 @@ FUNCTION AuthenticationHelper__m_isAuthenticationSessionValid_1__pO&& (this AS _
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_AUTHENTICATIONERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(AuthenticationHelper__uget_logUtil((this)), jgetf_EXCEPTION(AuthenticationHelper__uget_commonStrings((this))), (this), jr_str("isAuthenticatedSessionValid()"), (l_e))
                 IF (jexc <> 0) THEN
-                    AuthenticationHelper__m_isAuthenticationSessionValid_1__pO = 0
+                    AuthenticationHelper__m_isAuthenticationSessionValid_1__pO__xBasicArrayList = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            AuthenticationHelper__m_isAuthenticationSessionValid_1__pO = 0
+            AuthenticationHelper__m_isAuthenticationSessionValid_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            AuthenticationHelper__m_isAuthenticationSessionValid_1__pO = 0
+            AuthenticationHelper__m_isAuthenticationSessionValid_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
-    AuthenticationHelper__m_isAuthenticationSessionValid_1__pO = 0
+    AuthenticationHelper__m_isAuthenticationSessionValid_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AuthenticationHelper__m_nextAttempt_0&& (this AS _INTEGER64)
         IF ((AuthenticationHelper__uget_attemptsInteger((this)) <> 0) _ANDALSO (jm_intValue_0(AuthenticationHelper__uget_attemptsInteger((this))) > 0)) THEN
-            jdis = jm_setAttempts_1__hO(AuthenticationHelper__uget_weblisketSession((this)), Integer__new_1(ji((jm_intValue_0(AuthenticationHelper__uget_attemptsInteger((this))) + 1))))
+            jdis = jm_setAttempts_1__hO__xInteger(AuthenticationHelper__uget_weblisketSession((this)), Integer__new_1(ji((jm_intValue_0(AuthenticationHelper__uget_attemptsInteger((this))) + 1))))
             IF (jexc <> 0) THEN
                 AuthenticationHelper__m_nextAttempt_0 = 0
                 EXIT FUNCTION
             END IF
         ELSE
-            jdis = jm_setAttempts_1__hO(AuthenticationHelper__uget_weblisketSession((this)), Integer__new_1(1))
+            jdis = jm_setAttempts_1__hO__xInteger(AuthenticationHelper__uget_weblisketSession((this)), Integer__new_1(1))
             IF (jexc <> 0) THEN
                 AuthenticationHelper__m_nextAttempt_0 = 0
                 EXIT FUNCTION
@@ -578,7 +578,7 @@ FUNCTION AuthenticationHelper__m_processIfNewLogin_2__pSS&& (this AS _INTEGER64,
                         EXIT DO
                     END IF
                     IF (jm_booleanValue_0(jm_isSessionValid_0((l_userInterface))) <> 0) THEN
-                        jdis = jm_setAttempts_1__hO(AuthenticationHelper__uget_weblisketSession((this)), Integer__new_1(0))
+                        jdis = jm_setAttempts_1__hO__xInteger(AuthenticationHelper__uget_weblisketSession((this)), Integer__new_1(0))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF

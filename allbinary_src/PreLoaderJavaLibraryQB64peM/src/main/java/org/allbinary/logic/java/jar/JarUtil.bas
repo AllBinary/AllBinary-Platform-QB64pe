@@ -89,7 +89,7 @@ FUNCTION JarUtil__m_show_0&& (this AS _INTEGER64)
                     IF (jnot(jm_isDirectory_0((l_entry))) <> 0) THEN
                         l_offset = 0
                         l_i = 0
-                        DO WHILE ((jasg(l_i, jm_read_3__hAII((l_jis), (l_cache), (l_offset), ji((jr_alen((l_cache)) - l_offset))))) <> (-1))
+                        DO WHILE ((jasg(l_i, jm_read_3__hAII__xbyteA_int_int((l_jis), (l_cache), (l_offset), ji((jr_alen((l_cache)) - l_offset))))) <> (-1))
                             l_offset = ji((l_offset + l_i))
                             IF (l_offset >= jr_alen((l_cache))) THEN
                                 l_newcache = jr_newArray(ji((jr_alen((l_cache)) + 1024)))

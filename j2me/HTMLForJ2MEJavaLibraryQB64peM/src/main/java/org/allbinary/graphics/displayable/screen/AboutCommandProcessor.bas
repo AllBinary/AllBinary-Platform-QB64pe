@@ -71,19 +71,19 @@ FUNCTION AboutCommandProcessor__s_getInstance_0&&
     AboutCommandProcessor__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AboutCommandProcessor__m_process_3__pOOO&& (this AS _INTEGER64, p_midletCommandListener AS _INTEGER64, p_command AS _INTEGER64, p_canvas AS _INTEGER64)
+FUNCTION AboutCommandProcessor__m_process_3__pOOO__xCommandListener_Command_Canvas&& (this AS _INTEGER64, p_midletCommandListener AS _INTEGER64, p_command AS _INTEGER64, p_canvas AS _INTEGER64)
     DIM l_midletCommandListener AS _INTEGER64
     DIM l_command AS _INTEGER64
     DIM l_canvas AS _INTEGER64
     l_midletCommandListener = p_midletCommandListener
     l_command = p_command
     l_canvas = p_canvas
-        jdis = jm_commandAction_2__hOO((l_midletCommandListener), (l_command), (l_canvas))
+        jdis = jm_commandAction_2__hOO__xCommand_Canvas((l_midletCommandListener), (l_command), (l_canvas))
         IF (jexc <> 0) THEN
-            AboutCommandProcessor__m_process_3__pOOO = 0
+            AboutCommandProcessor__m_process_3__pOOO__xCommandListener_Command_Canvas = 0
             EXIT FUNCTION
         END IF
-    AboutCommandProcessor__m_process_3__pOOO = 0
+    AboutCommandProcessor__m_process_3__pOOO__xCommandListener_Command_Canvas = 0
     EXIT FUNCTION
 END FUNCTION
 

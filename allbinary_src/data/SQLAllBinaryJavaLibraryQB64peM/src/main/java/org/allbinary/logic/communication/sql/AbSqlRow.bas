@@ -143,7 +143,7 @@ FUNCTION AbSqlRow__m_getValue_1__pS&& (this AS _INTEGER64, p_value AS _INTEGER64
     AbSqlRow__m_getValue_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AbSqlRow__m_updateWhere_3__pSSO&& (this AS _INTEGER64, p_key AS _INTEGER64, p_value AS _INTEGER64, p_updatedKeyValuePairs AS _INTEGER64)
+FUNCTION AbSqlRow__m_updateWhere_3__pSSO__xString_String_HashMap&& (this AS _INTEGER64, p_key AS _INTEGER64, p_value AS _INTEGER64, p_updatedKeyValuePairs AS _INTEGER64)
     DIM l_key AS _INTEGER64
     DIM l_value AS _INTEGER64
     DIM l_updatedKeyValuePairs AS _INTEGER64
@@ -161,22 +161,22 @@ FUNCTION AbSqlRow__m_updateWhere_3__pSSO&& (this AS _INTEGER64, p_key AS _INTEGE
     l_updatedKeyValuePairs = p_updatedKeyValuePairs
         l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            AbSqlRow__m_updateWhere_3__pSSO = 0
+            AbSqlRow__m_updateWhere_3__pSSO__xString_String_HashMap = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_UPDATE(AbSqlRow__uget_sqlStrings((this))))
         IF (jexc <> 0) THEN
-            AbSqlRow__m_updateWhere_3__pSSO = 0
+            AbSqlRow__m_updateWhere_3__pSSO__xString_String_HashMap = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hU((l_stringBuffer), jm_getTableName_0((this)))
         IF (jexc <> 0) THEN
-            AbSqlRow__m_updateWhere_3__pSSO = 0
+            AbSqlRow__m_updateWhere_3__pSSO__xString_String_HashMap = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_SET(AbSqlRow__uget_sqlStrings((this))))
         IF (jexc <> 0) THEN
-            AbSqlRow__m_updateWhere_3__pSSO = 0
+            AbSqlRow__m_updateWhere_3__pSSO__xString_String_HashMap = 0
             EXIT FUNCTION
         END IF
         DO
@@ -284,19 +284,19 @@ FUNCTION AbSqlRow__m_updateWhere_3__pSSO&& (this AS _INTEGER64, p_key AS _INTEGE
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hUOSU(AbSqlRow__uget_logUtil((this)), jladd(AbSqlRow__uget_FAILED_SQL_STATEMENT((this)), (l_stringBuffer)), (this), AbSqlRow__uget_METHOD_UPDATE_WHERE((this)), (l_e))
                 IF (jexc <> 0) THEN
-                    AbSqlRow__m_updateWhere_3__pSSO = 0
+                    AbSqlRow__m_updateWhere_3__pSSO__xString_String_HashMap = 0
                     EXIT FUNCTION
                 END IF
             END IF
         END IF
         IF (jexc <> 0) THEN
-            AbSqlRow__m_updateWhere_3__pSSO = 0
+            AbSqlRow__m_updateWhere_3__pSSO__xString_String_HashMap = 0
             EXIT FUNCTION
         END IF
-    AbSqlRow__m_updateWhere_3__pSSO = 0
+    AbSqlRow__m_updateWhere_3__pSSO__xString_String_HashMap = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AbSqlRow__m_updateWhere_2__pOO&& (this AS _INTEGER64, p_whereKeyValuePairs AS _INTEGER64, p_updatedKeyValuePairs AS _INTEGER64)
+FUNCTION AbSqlRow__m_updateWhere_2__pOO__xHashMap_HashMap&& (this AS _INTEGER64, p_whereKeyValuePairs AS _INTEGER64, p_updatedKeyValuePairs AS _INTEGER64)
     DIM l_whereKeyValuePairs AS _INTEGER64
     DIM l_updatedKeyValuePairs AS _INTEGER64
     DIM l_stringBuffer AS _INTEGER64
@@ -318,22 +318,22 @@ FUNCTION AbSqlRow__m_updateWhere_2__pOO&& (this AS _INTEGER64, p_whereKeyValuePa
     l_updatedKeyValuePairs = p_updatedKeyValuePairs
         l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            AbSqlRow__m_updateWhere_2__pOO = 0
+            AbSqlRow__m_updateWhere_2__pOO__xHashMap_HashMap = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_UPDATE(AbSqlRow__uget_sqlStrings((this))))
         IF (jexc <> 0) THEN
-            AbSqlRow__m_updateWhere_2__pOO = 0
+            AbSqlRow__m_updateWhere_2__pOO__xHashMap_HashMap = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hU((l_stringBuffer), jm_getTableName_0((this)))
         IF (jexc <> 0) THEN
-            AbSqlRow__m_updateWhere_2__pOO = 0
+            AbSqlRow__m_updateWhere_2__pOO__xHashMap_HashMap = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_SET(AbSqlRow__uget_sqlStrings((this))))
         IF (jexc <> 0) THEN
-            AbSqlRow__m_updateWhere_2__pOO = 0
+            AbSqlRow__m_updateWhere_2__pOO__xHashMap_HashMap = 0
             EXIT FUNCTION
         END IF
         DO
@@ -486,21 +486,21 @@ FUNCTION AbSqlRow__m_updateWhere_2__pOO&& (this AS _INTEGER64, p_whereKeyValuePa
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hUOSU(AbSqlRow__uget_logUtil((this)), jladd(AbSqlRow__uget_FAILED_SQL_STATEMENT((this)), (l_stringBuffer)), (this), AbSqlRow__uget_METHOD_UPDATE_WHERE((this)), (l_e))
                 IF (jexc <> 0) THEN
-                    AbSqlRow__m_updateWhere_2__pOO = 0
+                    AbSqlRow__m_updateWhere_2__pOO__xHashMap_HashMap = 0
                     EXIT FUNCTION
                 END IF
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
-                AbSqlRow__m_updateWhere_2__pOO = 0
+                AbSqlRow__m_updateWhere_2__pOO__xHashMap_HashMap = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            AbSqlRow__m_updateWhere_2__pOO = 0
+            AbSqlRow__m_updateWhere_2__pOO__xHashMap_HashMap = 0
             EXIT FUNCTION
         END IF
-    AbSqlRow__m_updateWhere_2__pOO = 0
+    AbSqlRow__m_updateWhere_2__pOO__xHashMap_HashMap = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbSqlRow__m_deleteWhere_2__pSS&& (this AS _INTEGER64, p_key AS _INTEGER64, p_value AS _INTEGER64)
@@ -591,7 +591,7 @@ FUNCTION AbSqlRow__m_deleteWhere_2__pSS&& (this AS _INTEGER64, p_key AS _INTEGER
     AbSqlRow__m_deleteWhere_2__pSS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AbSqlRow__m_deleteWhere_1__pO&& (this AS _INTEGER64, p_keysAndValues AS _INTEGER64)
+FUNCTION AbSqlRow__m_deleteWhere_1__pO__xHashMap&& (this AS _INTEGER64, p_keysAndValues AS _INTEGER64)
     DIM l_keysAndValues AS _INTEGER64
     DIM l_stringBuffer AS _INTEGER64
     DIM l_set AS _INTEGER64
@@ -606,27 +606,27 @@ FUNCTION AbSqlRow__m_deleteWhere_1__pO&& (this AS _INTEGER64, p_keysAndValues AS
     l_keysAndValues = p_keysAndValues
         l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            AbSqlRow__m_deleteWhere_1__pO = 0
+            AbSqlRow__m_deleteWhere_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_DELETE(AbSqlRow__uget_sqlStrings((this))))
         IF (jexc <> 0) THEN
-            AbSqlRow__m_deleteWhere_1__pO = 0
+            AbSqlRow__m_deleteWhere_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_FROM(AbSqlRow__uget_sqlStrings((this))))
         IF (jexc <> 0) THEN
-            AbSqlRow__m_deleteWhere_1__pO = 0
+            AbSqlRow__m_deleteWhere_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hU((l_stringBuffer), jm_getTableName_0((this)))
         IF (jexc <> 0) THEN
-            AbSqlRow__m_deleteWhere_1__pO = 0
+            AbSqlRow__m_deleteWhere_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_WHERE(AbSqlRow__uget_sqlStrings((this))))
         IF (jexc <> 0) THEN
-            AbSqlRow__m_deleteWhere_1__pO = 0
+            AbSqlRow__m_deleteWhere_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         DO
@@ -706,19 +706,19 @@ FUNCTION AbSqlRow__m_deleteWhere_1__pO&& (this AS _INTEGER64, p_keysAndValues AS
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(AbSqlRow__uget_logUtil((this)), jr_concat(jr_strOf(AbSqlRow__uget_FAILED_SQL_STATEMENT((this))), jm_toString_0((l_stringBuffer))), (this), AbSqlRow__uget_METHOD_DELETE_WHERE((this)), (l_e))
                 IF (jexc <> 0) THEN
-                    AbSqlRow__m_deleteWhere_1__pO = 0
+                    AbSqlRow__m_deleteWhere_1__pO__xHashMap = 0
                     EXIT FUNCTION
                 END IF
             END IF
         END IF
         IF (jexc <> 0) THEN
-            AbSqlRow__m_deleteWhere_1__pO = 0
+            AbSqlRow__m_deleteWhere_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-    AbSqlRow__m_deleteWhere_1__pO = 0
+    AbSqlRow__m_deleteWhere_1__pO__xHashMap = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AbSqlRow__m_insert_1__pO&& (this AS _INTEGER64, p_values AS _INTEGER64)
+FUNCTION AbSqlRow__m_insert_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_values AS _INTEGER64)
     DIM l_values AS _INTEGER64
     DIM l_stringBuffer AS _INTEGER64
     DIM l_i AS _INTEGER64
@@ -729,22 +729,22 @@ FUNCTION AbSqlRow__m_insert_1__pO&& (this AS _INTEGER64, p_values AS _INTEGER64)
     l_values = p_values
         l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            AbSqlRow__m_insert_1__pO = 0
+            AbSqlRow__m_insert_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_INSERT_INTO(AbSqlRow__uget_sqlStrings((this))))
         IF (jexc <> 0) THEN
-            AbSqlRow__m_insert_1__pO = 0
+            AbSqlRow__m_insert_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hU((l_stringBuffer), jm_getTableName_0((this)))
         IF (jexc <> 0) THEN
-            AbSqlRow__m_insert_1__pO = 0
+            AbSqlRow__m_insert_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_VALUES(AbSqlRow__uget_sqlStrings((this))))
         IF (jexc <> 0) THEN
-            AbSqlRow__m_insert_1__pO = 0
+            AbSqlRow__m_insert_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         DO
@@ -759,7 +759,7 @@ FUNCTION AbSqlRow__m_insert_1__pO&& (this AS _INTEGER64, p_values AS _INTEGER64)
                     IF (NOT (l_i < ji((jm_size_0((l_values)) - 1)))) THEN
                         EXIT DO
                     END IF
-                l_value = jm_getValue_1__hO((this), jm_get_1__hI((l_values), (l_i)))
+                l_value = jm_getValue_1__hO__xString((this), jm_get_1__hI((l_values), (l_i)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -779,7 +779,7 @@ FUNCTION AbSqlRow__m_insert_1__pO&& (this AS _INTEGER64, p_values AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_value = jm_getValue_1__hO((this), jm_get_1__hI((l_values), ji((jm_size_0((l_values)) - 1))))
+            l_value = jm_getValue_1__hO__xString((this), jm_get_1__hI((l_values), ji((jm_size_0((l_values)) - 1))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -817,19 +817,19 @@ FUNCTION AbSqlRow__m_insert_1__pO&& (this AS _INTEGER64, p_values AS _INTEGER64)
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOUU(AbSqlRow__uget_logUtil((this)), jr_concat(jr_strOf(AbSqlRow__uget_FAILED_SQL_STATEMENT((this))), jm_toString_0((l_stringBuffer))), (this), AbSqlRow__uget_INSERT((this)), (l_e))
                 IF (jexc <> 0) THEN
-                    AbSqlRow__m_insert_1__pO = 0
+                    AbSqlRow__m_insert_1__pO__xBasicArrayList = 0
                     EXIT FUNCTION
                 END IF
             END IF
         END IF
         IF (jexc <> 0) THEN
-            AbSqlRow__m_insert_1__pO = 0
+            AbSqlRow__m_insert_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
-    AbSqlRow__m_insert_1__pO = 0
+    AbSqlRow__m_insert_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AbSqlRow__m_getRow_1__pO&& (this AS _INTEGER64, p_keysAndValues AS _INTEGER64)
+FUNCTION AbSqlRow__m_getRow_1__pO__xHashMap&& (this AS _INTEGER64, p_keysAndValues AS _INTEGER64)
     DIM l_keysAndValues AS _INTEGER64
     DIM l_stringBuffer AS _INTEGER64
     DIM l_result AS _INTEGER64
@@ -851,22 +851,22 @@ FUNCTION AbSqlRow__m_getRow_1__pO&& (this AS _INTEGER64, p_keysAndValues AS _INT
     l_keysAndValues = p_keysAndValues
         l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            AbSqlRow__m_getRow_1__pO = 0
+            AbSqlRow__m_getRow_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_SELECT_ALL_FROM(AbSqlRow__uget_sqlStrings((this))))
         IF (jexc <> 0) THEN
-            AbSqlRow__m_getRow_1__pO = 0
+            AbSqlRow__m_getRow_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hU((l_stringBuffer), jm_getTableName_0((this)))
         IF (jexc <> 0) THEN
-            AbSqlRow__m_getRow_1__pO = 0
+            AbSqlRow__m_getRow_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_WHERE(AbSqlRow__uget_sqlStrings((this))))
         IF (jexc <> 0) THEN
-            AbSqlRow__m_getRow_1__pO = 0
+            AbSqlRow__m_getRow_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         DO
@@ -985,7 +985,7 @@ FUNCTION AbSqlRow__m_getRow_1__pO&& (this AS _INTEGER64, p_keysAndValues AS _INT
                         EXIT DO
                     END IF
                 END IF
-                AbSqlRow__m_getRow_1__pO = l_result
+                AbSqlRow__m_getRow_1__pO__xHashMap = l_result
                 EXIT FUNCTION
             LOOP
             IF (jexc <> 0) THEN
@@ -997,7 +997,7 @@ FUNCTION AbSqlRow__m_getRow_1__pO&& (this AS _INTEGER64, p_keysAndValues AS _INT
                     EXIT DO
                 END IF
             END IF
-            AbSqlRow__m_getRow_1__pO = 0
+            AbSqlRow__m_getRow_1__pO__xHashMap = 0
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -1007,29 +1007,29 @@ FUNCTION AbSqlRow__m_getRow_1__pO&& (this AS _INTEGER64, p_keysAndValues AS _INT
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hUOSU(AbSqlRow__uget_logUtil((this)), jladd(AbSqlRow__uget_FAILED_SQL_STATEMENT((this)), (l_stringBuffer)), (this), AbSqlRow__uget_METHOD_GET_ROW((this)), (l_e))
                 IF (jexc <> 0) THEN
-                    AbSqlRow__m_getRow_1__pO = 0
+                    AbSqlRow__m_getRow_1__pO__xHashMap = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            AbSqlRow__m_getRow_1__pO = 0
+            AbSqlRow__m_getRow_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            AbSqlRow__m_getRow_1__pO = 0
+            AbSqlRow__m_getRow_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-    AbSqlRow__m_getRow_1__pO = 0
+    AbSqlRow__m_getRow_1__pO__xHashMap = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AbSqlRow__m_getRows_1__pO&& (this AS _INTEGER64, p_keysAndValues AS _INTEGER64)
+FUNCTION AbSqlRow__m_getRows_1__pO__xHashMap&& (this AS _INTEGER64, p_keysAndValues AS _INTEGER64)
     DIM l_keysAndValues AS _INTEGER64
     l_keysAndValues = p_keysAndValues
-        AbSqlRow__m_getRows_1__pO = jm_getRows_2__hOS((this), (l_keysAndValues), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
+        AbSqlRow__m_getRows_1__pO__xHashMap = jm_getRows_2__hOS__xHashMap_String((this), (l_keysAndValues), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
         EXIT FUNCTION
-    AbSqlRow__m_getRows_1__pO = 0
+    AbSqlRow__m_getRows_1__pO__xHashMap = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AbSqlRow__m_getRows_2__pOS&& (this AS _INTEGER64, p_keysAndValues AS _INTEGER64, p_more AS _INTEGER64)
+FUNCTION AbSqlRow__m_getRows_2__pOS__xHashMap_String&& (this AS _INTEGER64, p_keysAndValues AS _INTEGER64, p_more AS _INTEGER64)
     DIM l_keysAndValues AS _INTEGER64
     DIM l_more AS _INTEGER64
     DIM l_stringBuffer AS _INTEGER64
@@ -1055,22 +1055,22 @@ FUNCTION AbSqlRow__m_getRows_2__pOS&& (this AS _INTEGER64, p_keysAndValues AS _I
     l_more = p_more
         l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            AbSqlRow__m_getRows_2__pOS = 0
+            AbSqlRow__m_getRows_2__pOS__xHashMap_String = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_SELECT_ALL_FROM(AbSqlRow__uget_sqlStrings((this))))
         IF (jexc <> 0) THEN
-            AbSqlRow__m_getRows_2__pOS = 0
+            AbSqlRow__m_getRows_2__pOS__xHashMap_String = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hU((l_stringBuffer), jm_getTableName_0((this)))
         IF (jexc <> 0) THEN
-            AbSqlRow__m_getRows_2__pOS = 0
+            AbSqlRow__m_getRows_2__pOS__xHashMap_String = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_WHERE(AbSqlRow__uget_sqlStrings((this))))
         IF (jexc <> 0) THEN
-            AbSqlRow__m_getRows_2__pOS = 0
+            AbSqlRow__m_getRows_2__pOS__xHashMap_String = 0
             EXIT FUNCTION
         END IF
         DO
@@ -1200,7 +1200,7 @@ FUNCTION AbSqlRow__m_getRows_2__pOS&& (this AS _INTEGER64, p_keysAndValues AS _I
                         EXIT DO
                     END IF
                 END IF
-                jdis = jm_add_1__hO((l_rows), (l_result))
+                jdis = jm_add_1__hO__xHashMap((l_rows), (l_result))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -1208,7 +1208,7 @@ FUNCTION AbSqlRow__m_getRows_2__pOS&& (this AS _INTEGER64, p_keysAndValues AS _I
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            AbSqlRow__m_getRows_2__pOS = l_rows
+            AbSqlRow__m_getRows_2__pOS__xHashMap_String = l_rows
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -1218,18 +1218,18 @@ FUNCTION AbSqlRow__m_getRows_2__pOS&& (this AS _INTEGER64, p_keysAndValues AS _I
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hUOSU(AbSqlRow__uget_logUtil((this)), jladd(AbSqlRow__uget_FAILED_SQL_STATEMENT((this)), (l_stringBuffer)), (this), AbSqlRow__uget_METHOD_GET_ROWS((this)), (l_e))
                 IF (jexc <> 0) THEN
-                    AbSqlRow__m_getRows_2__pOS = 0
+                    AbSqlRow__m_getRows_2__pOS__xHashMap_String = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            AbSqlRow__m_getRows_2__pOS = 0
+            AbSqlRow__m_getRows_2__pOS__xHashMap_String = 0
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            AbSqlRow__m_getRows_2__pOS = 0
+            AbSqlRow__m_getRows_2__pOS__xHashMap_String = 0
             EXIT FUNCTION
         END IF
-    AbSqlRow__m_getRows_2__pOS = 0
+    AbSqlRow__m_getRows_2__pOS__xHashMap_String = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbSqlRow__m_getAllRows_0&& (this AS _INTEGER64)
@@ -1325,7 +1325,7 @@ FUNCTION AbSqlRow__m_getAllRows_0&& (this AS _INTEGER64)
                         EXIT DO
                     END IF
                 END IF
-                jdis = jm_add_1__hO((l_rows), (l_result))
+                jdis = jm_add_1__hO__xHashMap((l_rows), (l_result))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -1357,7 +1357,7 @@ FUNCTION AbSqlRow__m_getAllRows_0&& (this AS _INTEGER64)
     AbSqlRow__m_getAllRows_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AbSqlRow__m_getRowsWhereBetween_4__pOSSS&& (this AS _INTEGER64, p_whereKeyValuePairs AS _INTEGER64, p_betweenColumn AS _INTEGER64, p_smallest AS _INTEGER64, p_largest AS _INTEGER64)
+FUNCTION AbSqlRow__m_getRowsWhereBetween_4__pOSSS__xHashMap_String_String_String&& (this AS _INTEGER64, p_whereKeyValuePairs AS _INTEGER64, p_betweenColumn AS _INTEGER64, p_smallest AS _INTEGER64, p_largest AS _INTEGER64)
     DIM l_whereKeyValuePairs AS _INTEGER64
     DIM l_betweenColumn AS _INTEGER64
     DIM l_smallest AS _INTEGER64
@@ -1387,17 +1387,17 @@ FUNCTION AbSqlRow__m_getRowsWhereBetween_4__pOSSS&& (this AS _INTEGER64, p_where
     l_largest = p_largest
         l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            AbSqlRow__m_getRowsWhereBetween_4__pOSSS = 0
+            AbSqlRow__m_getRowsWhereBetween_4__pOSSS__xHashMap_String_String_String = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_SELECT_ALL_FROM(AbSqlRow__uget_sqlStrings((this))))
         IF (jexc <> 0) THEN
-            AbSqlRow__m_getRowsWhereBetween_4__pOSSS = 0
+            AbSqlRow__m_getRowsWhereBetween_4__pOSSS__xHashMap_String_String_String = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hU((l_stringBuffer), jm_getTableName_0((this)))
         IF (jexc <> 0) THEN
-            AbSqlRow__m_getRowsWhereBetween_4__pOSSS = 0
+            AbSqlRow__m_getRowsWhereBetween_4__pOSSS__xHashMap_String_String_String = 0
             EXIT FUNCTION
         END IF
         DO
@@ -1568,7 +1568,7 @@ FUNCTION AbSqlRow__m_getRowsWhereBetween_4__pOSSS&& (this AS _INTEGER64, p_where
                         EXIT DO
                     END IF
                 END IF
-                jdis = jm_add_1__hO((l_rows), (l_result))
+                jdis = jm_add_1__hO__xHashMap((l_rows), (l_result))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -1576,7 +1576,7 @@ FUNCTION AbSqlRow__m_getRowsWhereBetween_4__pOSSS&& (this AS _INTEGER64, p_where
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            AbSqlRow__m_getRowsWhereBetween_4__pOSSS = l_rows
+            AbSqlRow__m_getRowsWhereBetween_4__pOSSS__xHashMap_String_String_String = l_rows
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -1586,18 +1586,18 @@ FUNCTION AbSqlRow__m_getRowsWhereBetween_4__pOSSS&& (this AS _INTEGER64, p_where
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hUOSU(AbSqlRow__uget_logUtil((this)), jladd(AbSqlRow__uget_FAILED_SQL_STATEMENT((this)), (l_stringBuffer)), (this), AbSqlRow__uget_METHOD_GET_ROWS_WHERE_BETWEEN((this)), (l_e))
                 IF (jexc <> 0) THEN
-                    AbSqlRow__m_getRowsWhereBetween_4__pOSSS = 0
+                    AbSqlRow__m_getRowsWhereBetween_4__pOSSS__xHashMap_String_String_String = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            AbSqlRow__m_getRowsWhereBetween_4__pOSSS = 0
+            AbSqlRow__m_getRowsWhereBetween_4__pOSSS__xHashMap_String_String_String = 0
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            AbSqlRow__m_getRowsWhereBetween_4__pOSSS = 0
+            AbSqlRow__m_getRowsWhereBetween_4__pOSSS__xHashMap_String_String_String = 0
             EXIT FUNCTION
         END IF
-    AbSqlRow__m_getRowsWhereBetween_4__pOSSS = 0
+    AbSqlRow__m_getRowsWhereBetween_4__pOSSS__xHashMap_String_String_String = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbSqlRow__m_getRowsWhereBetween_3__pSSS&& (this AS _INTEGER64, p_betweenColumn AS _INTEGER64, p_smallest AS _INTEGER64, p_largest AS _INTEGER64)
@@ -1749,7 +1749,7 @@ FUNCTION AbSqlRow__m_getRowsWhereBetween_3__pSSS&& (this AS _INTEGER64, p_betwee
                         EXIT DO
                     END IF
                 END IF
-                jdis = jm_add_1__hO((l_rows), (l_result))
+                jdis = jm_add_1__hO__xHashMap((l_rows), (l_result))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF

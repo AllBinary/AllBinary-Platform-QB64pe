@@ -72,19 +72,19 @@ FUNCTION ScrolledMotionGesturesHandler__new_0&&
     ScrolledMotionGesturesHandler__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ScrolledMotionGesturesHandler__m_process_2__pOO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
+FUNCTION ScrolledMotionGesturesHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface&& (this AS _INTEGER64, p_eventObject AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     DIM l_eventListenerInterface AS _INTEGER64
     DIM l_baseMotionGestureEventListener AS _INTEGER64
     l_eventObject = p_eventObject
     l_eventListenerInterface = p_eventListenerInterface
         l_baseMotionGestureEventListener = l_eventListenerInterface
-        jdis = jm_onScrolledMotionGestureEvent_1__hO((l_baseMotionGestureEventListener), (l_eventObject))
+        jdis = jm_onScrolledMotionGestureEvent_1__hO__xMotionGestureEvent((l_baseMotionGestureEventListener), (l_eventObject))
         IF (jexc <> 0) THEN
-            ScrolledMotionGesturesHandler__m_process_2__pOO = 0
+            ScrolledMotionGesturesHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface = 0
             EXIT FUNCTION
         END IF
-    ScrolledMotionGesturesHandler__m_process_2__pOO = 0
+    ScrolledMotionGesturesHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

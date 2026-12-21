@@ -59,7 +59,7 @@ FUNCTION DamageWeaponLayer__init_11&& (this AS _INTEGER64, p_name AS _INTEGER64,
             EXIT FUNCTION
         END IF
         jdis = DamageWeaponLayer__initFields((this))
-        jdis = jm_setCollidableInferface_1__hO((this), CollidableDamageWeaponBehavior__new_1(1))
+        jdis = jm_setCollidableInferface_1__hO__xCollidableDamageWeaponBehavior((this), CollidableDamageWeaponBehavior__new_1(1))
         IF (jexc <> 0) THEN
             DamageWeaponLayer__init_11 = 0
             EXIT FUNCTION

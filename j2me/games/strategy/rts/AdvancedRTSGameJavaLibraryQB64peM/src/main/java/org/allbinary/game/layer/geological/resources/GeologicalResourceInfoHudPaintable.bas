@@ -76,26 +76,26 @@ FUNCTION GeologicalResourceInfoHudPaintable__new_0&&
     GeologicalResourceInfoHudPaintable__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GeologicalResourceInfoHudPaintable__m_updateMeasurement_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION GeologicalResourceInfoHudPaintable__m_updateMeasurement_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_font AS _INTEGER64
     l_graphics = p_graphics
-        jdis = WaypointInfoHudPaintable__m_updateMeasurement_1__hO((this), (l_graphics))
+        jdis = WaypointInfoHudPaintable__m_updateMeasurement_1__hO__xGraphics((this), (l_graphics))
         IF (jexc <> 0) THEN
-            GeologicalResourceInfoHudPaintable__m_updateMeasurement_1__pO = 0
+            GeologicalResourceInfoHudPaintable__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_font = jm_getFont_0((l_graphics))
         IF (jexc <> 0) THEN
-            GeologicalResourceInfoHudPaintable__m_updateMeasurement_1__pO = 0
+            GeologicalResourceInfoHudPaintable__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = GeologicalResourceInfoHudPaintable__uset_fontHeight((this), (ji((2 * jm_getHeight_0((l_font))))))
         IF (jexc <> 0) THEN
-            GeologicalResourceInfoHudPaintable__m_updateMeasurement_1__pO = 0
+            GeologicalResourceInfoHudPaintable__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    GeologicalResourceInfoHudPaintable__m_updateMeasurement_1__pO = 0
+    GeologicalResourceInfoHudPaintable__m_updateMeasurement_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GeologicalResourceInfoHudPaintable__m_updateSelectionInfo_0&& (this AS _INTEGER64)
@@ -146,20 +146,20 @@ FUNCTION GeologicalResourceInfoHudPaintable__m_updateSelectionInfo_0&& (this AS 
     GeologicalResourceInfoHudPaintable__m_updateSelectionInfo_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GeologicalResourceInfoHudPaintable__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION GeologicalResourceInfoHudPaintable__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-        jdis = WaypointInfoHudPaintable__m_paint_1__hO((this), (l_graphics))
+        jdis = WaypointInfoHudPaintable__m_paint_1__hO__xGraphics((this), (l_graphics))
         IF (jexc <> 0) THEN
-            GeologicalResourceInfoHudPaintable__m_paint_1__pO = 0
+            GeologicalResourceInfoHudPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = jm_paint_2__hOU(GeologicalResourceInfoHudPaintable__uget_keyvalueDrawString((this)), (l_graphics), (ji((GeologicalResourceInfoHudPaintable__uget_y((this)) + GeologicalResourceInfoHudPaintable__uget_fontHeight((this))))))
         IF (jexc <> 0) THEN
-            GeologicalResourceInfoHudPaintable__m_paint_1__pO = 0
+            GeologicalResourceInfoHudPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    GeologicalResourceInfoHudPaintable__m_paint_1__pO = 0
+    GeologicalResourceInfoHudPaintable__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 

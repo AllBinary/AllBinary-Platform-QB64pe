@@ -125,18 +125,18 @@ FUNCTION MyRandomFactory__m_getAbsoluteNextIntAllowZero_1__pI&& (this AS _INTEGE
     MyRandomFactory__m_getAbsoluteNextIntAllowZero_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MyRandomFactory__m_shuffle_1__pA&& (this AS _INTEGER64, p_intArray AS _INTEGER64)
+FUNCTION MyRandomFactory__m_shuffle_1__pA__xintA&& (this AS _INTEGER64, p_intArray AS _INTEGER64)
     DIM l_intArray AS _INTEGER64
     l_intArray = p_intArray
-        jdis = jm_shuffleTotal_2__hAI((this), (l_intArray), ji((jr_alen((l_intArray)) * 7)))
+        jdis = jm_shuffleTotal_2__hAI__xintA_int((this), (l_intArray), ji((jr_alen((l_intArray)) * 7)))
         IF (jexc <> 0) THEN
-            MyRandomFactory__m_shuffle_1__pA = 0
+            MyRandomFactory__m_shuffle_1__pA__xintA = 0
             EXIT FUNCTION
         END IF
-    MyRandomFactory__m_shuffle_1__pA = 0
+    MyRandomFactory__m_shuffle_1__pA__xintA = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MyRandomFactory__m_shuffleTotal_2__pAI&& (this AS _INTEGER64, p_intArray AS _INTEGER64, p_shuffleTotal AS _INTEGER64)
+FUNCTION MyRandomFactory__m_shuffleTotal_2__pAI__xintA_int&& (this AS _INTEGER64, p_intArray AS _INTEGER64, p_shuffleTotal AS _INTEGER64)
     DIM l_intArray AS _INTEGER64
     DIM l_shuffleTotal AS _INTEGER64
     DIM l_size AS _INTEGER64
@@ -184,26 +184,26 @@ FUNCTION MyRandomFactory__m_shuffleTotal_2__pAI&& (this AS _INTEGER64, p_intArra
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            MyRandomFactory__m_shuffleTotal_2__pAI = 0
+            MyRandomFactory__m_shuffleTotal_2__pAI__xintA_int = 0
             EXIT FUNCTION
         END IF
-    MyRandomFactory__m_shuffleTotal_2__pAI = 0
+    MyRandomFactory__m_shuffleTotal_2__pAI__xintA_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MyRandomFactory__m_shuffle2_2__pAA&& (this AS _INTEGER64, p_intArray AS _INTEGER64, p_intArray2 AS _INTEGER64)
+FUNCTION MyRandomFactory__m_shuffle2_2__pAA__xintA_intA&& (this AS _INTEGER64, p_intArray AS _INTEGER64, p_intArray2 AS _INTEGER64)
     DIM l_intArray AS _INTEGER64
     DIM l_intArray2 AS _INTEGER64
     l_intArray = p_intArray
     l_intArray2 = p_intArray2
-        jdis = jm_shuffle2Total_3__hAAI((this), (l_intArray), (l_intArray2), ji((jr_alen((l_intArray)) * 7)))
+        jdis = jm_shuffle2Total_3__hAAI__xintA_intA_int((this), (l_intArray), (l_intArray2), ji((jr_alen((l_intArray)) * 7)))
         IF (jexc <> 0) THEN
-            MyRandomFactory__m_shuffle2_2__pAA = 0
+            MyRandomFactory__m_shuffle2_2__pAA__xintA_intA = 0
             EXIT FUNCTION
         END IF
-    MyRandomFactory__m_shuffle2_2__pAA = 0
+    MyRandomFactory__m_shuffle2_2__pAA__xintA_intA = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MyRandomFactory__m_shuffle2Total_3__pAAI&& (this AS _INTEGER64, p_intArray AS _INTEGER64, p_intArray2 AS _INTEGER64, p_shuffleTotal AS _INTEGER64)
+FUNCTION MyRandomFactory__m_shuffle2Total_3__pAAI__xintA_intA_int&& (this AS _INTEGER64, p_intArray AS _INTEGER64, p_intArray2 AS _INTEGER64, p_shuffleTotal AS _INTEGER64)
     DIM l_intArray AS _INTEGER64
     DIM l_intArray2 AS _INTEGER64
     DIM l_shuffleTotal AS _INTEGER64
@@ -267,10 +267,10 @@ FUNCTION MyRandomFactory__m_shuffle2Total_3__pAAI&& (this AS _INTEGER64, p_intAr
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            MyRandomFactory__m_shuffle2Total_3__pAAI = 0
+            MyRandomFactory__m_shuffle2Total_3__pAAI__xintA_intA_int = 0
             EXIT FUNCTION
         END IF
-    MyRandomFactory__m_shuffle2Total_3__pAAI = 0
+    MyRandomFactory__m_shuffle2Total_3__pAAI__xintA_intA_int = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MyRandomFactory__s_main_1__pA&& (p_args AS _INTEGER64)
@@ -374,7 +374,7 @@ FUNCTION MyRandomFactory__s_main_1__pA&& (p_args AS _INTEGER64)
             MyRandomFactory__s_main_1__pA = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_shuffle2_2__hAA((l_randomFactory), (l_intArray), (l_intArray2))
+        jdis = jm_shuffle2_2__hAA__xintA_intA((l_randomFactory), (l_intArray), (l_intArray2))
         IF (jexc <> 0) THEN
             MyRandomFactory__s_main_1__pA = 0
             EXIT FUNCTION

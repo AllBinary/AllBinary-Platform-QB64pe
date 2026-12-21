@@ -63,17 +63,17 @@ FUNCTION ArrayUtil__s_getInstance_0&&
     ArrayUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ArrayUtil__m_copyOf_2__pAI&& (this AS _INTEGER64, p_original AS _INTEGER64, p_newLength AS _INTEGER64)
+FUNCTION ArrayUtil__m_copyOf_2__pAI__xAnyA_int&& (this AS _INTEGER64, p_original AS _INTEGER64, p_newLength AS _INTEGER64)
     DIM l_original AS _INTEGER64
     DIM l_newLength AS _INTEGER64
     l_original = p_original
     l_newLength = p_newLength
-        ArrayUtil__m_copyOf_2__pAI = jm_copyOfType_3__hAIU((this), (l_original), (l_newLength), jr_classNameOf((l_original)))
+        ArrayUtil__m_copyOf_2__pAI__xAnyA_int = jm_copyOfType_3__hAIU((this), (l_original), (l_newLength), jr_classNameOf((l_original)))
         EXIT FUNCTION
-    ArrayUtil__m_copyOf_2__pAI = 0
+    ArrayUtil__m_copyOf_2__pAI__xAnyA_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ArrayUtil__m_copyOfType_3__pAIO&& (this AS _INTEGER64, p_original AS _INTEGER64, p_newLength AS _INTEGER64, p_newType AS _INTEGER64)
+FUNCTION ArrayUtil__m_copyOfType_3__pAIO__xAnyA_int_Class&& (this AS _INTEGER64, p_original AS _INTEGER64, p_newLength AS _INTEGER64, p_newType AS _INTEGER64)
     DIM l_original AS _INTEGER64
     DIM l_newLength AS _INTEGER64
     DIM l_newType AS _INTEGER64
@@ -83,20 +83,20 @@ FUNCTION ArrayUtil__m_copyOfType_3__pAIO&& (this AS _INTEGER64, p_original AS _I
     l_newType = p_newType
         l_copy = jr_newArray((l_newLength))
         IF (jexc <> 0) THEN
-            ArrayUtil__m_copyOfType_3__pAIO = 0
+            ArrayUtil__m_copyOfType_3__pAIO__xAnyA_int_Class = 0
             EXIT FUNCTION
         END IF
         jdis = jr_arraycopy((l_original), 0, (l_copy), 0, jm_min_2__hII(ArrayUtil__uget_mathUtil((this)), jr_alen((l_original)), (l_newLength)))
         IF (jexc <> 0) THEN
-            ArrayUtil__m_copyOfType_3__pAIO = 0
+            ArrayUtil__m_copyOfType_3__pAIO__xAnyA_int_Class = 0
             EXIT FUNCTION
         END IF
-        ArrayUtil__m_copyOfType_3__pAIO = l_copy
+        ArrayUtil__m_copyOfType_3__pAIO__xAnyA_int_Class = l_copy
         EXIT FUNCTION
-    ArrayUtil__m_copyOfType_3__pAIO = 0
+    ArrayUtil__m_copyOfType_3__pAIO__xAnyA_int_Class = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ArrayUtil__m_copyOfbyte_2__pAI&& (this AS _INTEGER64, p_original AS _INTEGER64, p_newLength AS _INTEGER64)
+FUNCTION ArrayUtil__m_copyOfbyte_2__pAI__xbyteA_int&& (this AS _INTEGER64, p_original AS _INTEGER64, p_newLength AS _INTEGER64)
     DIM l_original AS _INTEGER64
     DIM l_newLength AS _INTEGER64
     DIM l_copy AS _INTEGER64
@@ -104,20 +104,20 @@ FUNCTION ArrayUtil__m_copyOfbyte_2__pAI&& (this AS _INTEGER64, p_original AS _IN
     l_newLength = p_newLength
         l_copy = jr_newArray((l_newLength))
         IF (jexc <> 0) THEN
-            ArrayUtil__m_copyOfbyte_2__pAI = 0
+            ArrayUtil__m_copyOfbyte_2__pAI__xbyteA_int = 0
             EXIT FUNCTION
         END IF
         jdis = jr_arraycopy((l_original), 0, (l_copy), 0, jm_min_2__hII(ArrayUtil__uget_mathUtil((this)), jr_alen((l_original)), (l_newLength)))
         IF (jexc <> 0) THEN
-            ArrayUtil__m_copyOfbyte_2__pAI = 0
+            ArrayUtil__m_copyOfbyte_2__pAI__xbyteA_int = 0
             EXIT FUNCTION
         END IF
-        ArrayUtil__m_copyOfbyte_2__pAI = l_copy
+        ArrayUtil__m_copyOfbyte_2__pAI__xbyteA_int = l_copy
         EXIT FUNCTION
-    ArrayUtil__m_copyOfbyte_2__pAI = 0
+    ArrayUtil__m_copyOfbyte_2__pAI__xbyteA_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ArrayUtil__m_copyOfshort_2__pAI&& (this AS _INTEGER64, p_original AS _INTEGER64, p_newLength AS _INTEGER64)
+FUNCTION ArrayUtil__m_copyOfshort_2__pAI__xshortA_int&& (this AS _INTEGER64, p_original AS _INTEGER64, p_newLength AS _INTEGER64)
     DIM l_original AS _INTEGER64
     DIM l_newLength AS _INTEGER64
     DIM l_copy AS _INTEGER64
@@ -125,20 +125,20 @@ FUNCTION ArrayUtil__m_copyOfshort_2__pAI&& (this AS _INTEGER64, p_original AS _I
     l_newLength = p_newLength
         l_copy = jr_newArray((l_newLength))
         IF (jexc <> 0) THEN
-            ArrayUtil__m_copyOfshort_2__pAI = 0
+            ArrayUtil__m_copyOfshort_2__pAI__xshortA_int = 0
             EXIT FUNCTION
         END IF
         jdis = jr_arraycopy((l_original), 0, (l_copy), 0, jm_min_2__hII(ArrayUtil__uget_mathUtil((this)), jr_alen((l_original)), (l_newLength)))
         IF (jexc <> 0) THEN
-            ArrayUtil__m_copyOfshort_2__pAI = 0
+            ArrayUtil__m_copyOfshort_2__pAI__xshortA_int = 0
             EXIT FUNCTION
         END IF
-        ArrayUtil__m_copyOfshort_2__pAI = l_copy
+        ArrayUtil__m_copyOfshort_2__pAI__xshortA_int = l_copy
         EXIT FUNCTION
-    ArrayUtil__m_copyOfshort_2__pAI = 0
+    ArrayUtil__m_copyOfshort_2__pAI__xshortA_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ArrayUtil__m_copyOfint_2__pAI&& (this AS _INTEGER64, p_original AS _INTEGER64, p_newLength AS _INTEGER64)
+FUNCTION ArrayUtil__m_copyOfint_2__pAI__xintA_int&& (this AS _INTEGER64, p_original AS _INTEGER64, p_newLength AS _INTEGER64)
     DIM l_original AS _INTEGER64
     DIM l_newLength AS _INTEGER64
     DIM l_copy AS _INTEGER64
@@ -146,20 +146,20 @@ FUNCTION ArrayUtil__m_copyOfint_2__pAI&& (this AS _INTEGER64, p_original AS _INT
     l_newLength = p_newLength
         l_copy = jr_newArray((l_newLength))
         IF (jexc <> 0) THEN
-            ArrayUtil__m_copyOfint_2__pAI = 0
+            ArrayUtil__m_copyOfint_2__pAI__xintA_int = 0
             EXIT FUNCTION
         END IF
         jdis = jr_arraycopy((l_original), 0, (l_copy), 0, jm_min_2__hII(ArrayUtil__uget_mathUtil((this)), jr_alen((l_original)), (l_newLength)))
         IF (jexc <> 0) THEN
-            ArrayUtil__m_copyOfint_2__pAI = 0
+            ArrayUtil__m_copyOfint_2__pAI__xintA_int = 0
             EXIT FUNCTION
         END IF
-        ArrayUtil__m_copyOfint_2__pAI = l_copy
+        ArrayUtil__m_copyOfint_2__pAI__xintA_int = l_copy
         EXIT FUNCTION
-    ArrayUtil__m_copyOfint_2__pAI = 0
+    ArrayUtil__m_copyOfint_2__pAI__xintA_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ArrayUtil__m_copyOflong_2__pAI&& (this AS _INTEGER64, p_original AS _INTEGER64, p_newLength AS _INTEGER64)
+FUNCTION ArrayUtil__m_copyOflong_2__pAI__xlongA_int&& (this AS _INTEGER64, p_original AS _INTEGER64, p_newLength AS _INTEGER64)
     DIM l_original AS _INTEGER64
     DIM l_newLength AS _INTEGER64
     DIM l_copy AS _INTEGER64
@@ -167,20 +167,20 @@ FUNCTION ArrayUtil__m_copyOflong_2__pAI&& (this AS _INTEGER64, p_original AS _IN
     l_newLength = p_newLength
         l_copy = jr_newArray((l_newLength))
         IF (jexc <> 0) THEN
-            ArrayUtil__m_copyOflong_2__pAI = 0
+            ArrayUtil__m_copyOflong_2__pAI__xlongA_int = 0
             EXIT FUNCTION
         END IF
         jdis = jr_arraycopy((l_original), 0, (l_copy), 0, jm_min_2__hII(ArrayUtil__uget_mathUtil((this)), jr_alen((l_original)), (l_newLength)))
         IF (jexc <> 0) THEN
-            ArrayUtil__m_copyOflong_2__pAI = 0
+            ArrayUtil__m_copyOflong_2__pAI__xlongA_int = 0
             EXIT FUNCTION
         END IF
-        ArrayUtil__m_copyOflong_2__pAI = l_copy
+        ArrayUtil__m_copyOflong_2__pAI__xlongA_int = l_copy
         EXIT FUNCTION
-    ArrayUtil__m_copyOflong_2__pAI = 0
+    ArrayUtil__m_copyOflong_2__pAI__xlongA_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ArrayUtil__m_copyOfchar_2__pAI&& (this AS _INTEGER64, p_original AS _INTEGER64, p_newLength AS _INTEGER64)
+FUNCTION ArrayUtil__m_copyOfchar_2__pAI__xcharA_int&& (this AS _INTEGER64, p_original AS _INTEGER64, p_newLength AS _INTEGER64)
     DIM l_original AS _INTEGER64
     DIM l_newLength AS _INTEGER64
     DIM l_copy AS _INTEGER64
@@ -188,20 +188,20 @@ FUNCTION ArrayUtil__m_copyOfchar_2__pAI&& (this AS _INTEGER64, p_original AS _IN
     l_newLength = p_newLength
         l_copy = jr_newArray((l_newLength))
         IF (jexc <> 0) THEN
-            ArrayUtil__m_copyOfchar_2__pAI = 0
+            ArrayUtil__m_copyOfchar_2__pAI__xcharA_int = 0
             EXIT FUNCTION
         END IF
         jdis = jr_arraycopy((l_original), 0, (l_copy), 0, jm_min_2__hII(ArrayUtil__uget_mathUtil((this)), jr_alen((l_original)), (l_newLength)))
         IF (jexc <> 0) THEN
-            ArrayUtil__m_copyOfchar_2__pAI = 0
+            ArrayUtil__m_copyOfchar_2__pAI__xcharA_int = 0
             EXIT FUNCTION
         END IF
-        ArrayUtil__m_copyOfchar_2__pAI = l_copy
+        ArrayUtil__m_copyOfchar_2__pAI__xcharA_int = l_copy
         EXIT FUNCTION
-    ArrayUtil__m_copyOfchar_2__pAI = 0
+    ArrayUtil__m_copyOfchar_2__pAI__xcharA_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ArrayUtil__m_copyOffloat_2__pAI&& (this AS _INTEGER64, p_original AS _INTEGER64, p_newLength AS _INTEGER64)
+FUNCTION ArrayUtil__m_copyOffloat_2__pAI__xfloatA_int&& (this AS _INTEGER64, p_original AS _INTEGER64, p_newLength AS _INTEGER64)
     DIM l_original AS _INTEGER64
     DIM l_newLength AS _INTEGER64
     DIM l_copy AS _INTEGER64
@@ -209,20 +209,20 @@ FUNCTION ArrayUtil__m_copyOffloat_2__pAI&& (this AS _INTEGER64, p_original AS _I
     l_newLength = p_newLength
         l_copy = jr_newArray((l_newLength))
         IF (jexc <> 0) THEN
-            ArrayUtil__m_copyOffloat_2__pAI = 0
+            ArrayUtil__m_copyOffloat_2__pAI__xfloatA_int = 0
             EXIT FUNCTION
         END IF
         jdis = jr_arraycopy((l_original), 0, (l_copy), 0, jm_min_2__hII(ArrayUtil__uget_mathUtil((this)), jr_alen((l_original)), (l_newLength)))
         IF (jexc <> 0) THEN
-            ArrayUtil__m_copyOffloat_2__pAI = 0
+            ArrayUtil__m_copyOffloat_2__pAI__xfloatA_int = 0
             EXIT FUNCTION
         END IF
-        ArrayUtil__m_copyOffloat_2__pAI = l_copy
+        ArrayUtil__m_copyOffloat_2__pAI__xfloatA_int = l_copy
         EXIT FUNCTION
-    ArrayUtil__m_copyOffloat_2__pAI = 0
+    ArrayUtil__m_copyOffloat_2__pAI__xfloatA_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ArrayUtil__m_copyOfdouble_2__pAI&& (this AS _INTEGER64, p_original AS _INTEGER64, p_newLength AS _INTEGER64)
+FUNCTION ArrayUtil__m_copyOfdouble_2__pAI__xdoubleA_int&& (this AS _INTEGER64, p_original AS _INTEGER64, p_newLength AS _INTEGER64)
     DIM l_original AS _INTEGER64
     DIM l_newLength AS _INTEGER64
     DIM l_copy AS _INTEGER64
@@ -230,20 +230,20 @@ FUNCTION ArrayUtil__m_copyOfdouble_2__pAI&& (this AS _INTEGER64, p_original AS _
     l_newLength = p_newLength
         l_copy = jr_newArray((l_newLength))
         IF (jexc <> 0) THEN
-            ArrayUtil__m_copyOfdouble_2__pAI = 0
+            ArrayUtil__m_copyOfdouble_2__pAI__xdoubleA_int = 0
             EXIT FUNCTION
         END IF
         jdis = jr_arraycopy((l_original), 0, (l_copy), 0, jm_min_2__hII(ArrayUtil__uget_mathUtil((this)), jr_alen((l_original)), (l_newLength)))
         IF (jexc <> 0) THEN
-            ArrayUtil__m_copyOfdouble_2__pAI = 0
+            ArrayUtil__m_copyOfdouble_2__pAI__xdoubleA_int = 0
             EXIT FUNCTION
         END IF
-        ArrayUtil__m_copyOfdouble_2__pAI = l_copy
+        ArrayUtil__m_copyOfdouble_2__pAI__xdoubleA_int = l_copy
         EXIT FUNCTION
-    ArrayUtil__m_copyOfdouble_2__pAI = 0
+    ArrayUtil__m_copyOfdouble_2__pAI__xdoubleA_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ArrayUtil__m_copyOfboolean_2__pAI&& (this AS _INTEGER64, p_original AS _INTEGER64, p_newLength AS _INTEGER64)
+FUNCTION ArrayUtil__m_copyOfboolean_2__pAI__xbooleanA_int&& (this AS _INTEGER64, p_original AS _INTEGER64, p_newLength AS _INTEGER64)
     DIM l_original AS _INTEGER64
     DIM l_newLength AS _INTEGER64
     DIM l_copy AS _INTEGER64
@@ -251,20 +251,20 @@ FUNCTION ArrayUtil__m_copyOfboolean_2__pAI&& (this AS _INTEGER64, p_original AS 
     l_newLength = p_newLength
         l_copy = jr_newArray((l_newLength))
         IF (jexc <> 0) THEN
-            ArrayUtil__m_copyOfboolean_2__pAI = 0
+            ArrayUtil__m_copyOfboolean_2__pAI__xbooleanA_int = 0
             EXIT FUNCTION
         END IF
         jdis = jr_arraycopy((l_original), 0, (l_copy), 0, jm_min_2__hII(ArrayUtil__uget_mathUtil((this)), jr_alen((l_original)), (l_newLength)))
         IF (jexc <> 0) THEN
-            ArrayUtil__m_copyOfboolean_2__pAI = 0
+            ArrayUtil__m_copyOfboolean_2__pAI__xbooleanA_int = 0
             EXIT FUNCTION
         END IF
-        ArrayUtil__m_copyOfboolean_2__pAI = l_copy
+        ArrayUtil__m_copyOfboolean_2__pAI__xbooleanA_int = l_copy
         EXIT FUNCTION
-    ArrayUtil__m_copyOfboolean_2__pAI = 0
+    ArrayUtil__m_copyOfboolean_2__pAI__xbooleanA_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ArrayUtil__m_reverse_1__pA&& (this AS _INTEGER64, p_intArray AS _INTEGER64)
+FUNCTION ArrayUtil__m_reverse_1__pA__xintA&& (this AS _INTEGER64, p_intArray AS _INTEGER64)
     DIM l_intArray AS _INTEGER64
     DIM l_length AS _INTEGER64
     DIM l_temp AS _INTEGER64
@@ -300,13 +300,13 @@ FUNCTION ArrayUtil__m_reverse_1__pA&& (this AS _INTEGER64, p_intArray AS _INTEGE
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            ArrayUtil__m_reverse_1__pA = 0
+            ArrayUtil__m_reverse_1__pA__xintA = 0
             EXIT FUNCTION
         END IF
-    ArrayUtil__m_reverse_1__pA = 0
+    ArrayUtil__m_reverse_1__pA__xintA = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ArrayUtil__m_flip_3__pAII&& (this AS _INTEGER64, p_intArray AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64)
+FUNCTION ArrayUtil__m_flip_3__pAII__xintA_int_int&& (this AS _INTEGER64, p_intArray AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64)
     DIM l_intArray AS _INTEGER64
     DIM l_width AS _INTEGER64
     DIM l_height AS _INTEGER64
@@ -367,13 +367,13 @@ FUNCTION ArrayUtil__m_flip_3__pAII&& (this AS _INTEGER64, p_intArray AS _INTEGER
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            ArrayUtil__m_flip_3__pAII = 0
+            ArrayUtil__m_flip_3__pAII__xintA_int_int = 0
             EXIT FUNCTION
         END IF
-    ArrayUtil__m_flip_3__pAII = 0
+    ArrayUtil__m_flip_3__pAII__xintA_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ArrayUtil__m_toStringFromTwoDimensionaArray_1__pA&& (this AS _INTEGER64, p_twoDimensionalIntArray AS _INTEGER64)
+FUNCTION ArrayUtil__m_toStringFromTwoDimensionaArray_1__pA__xintAA&& (this AS _INTEGER64, p_twoDimensionalIntArray AS _INTEGER64)
     DIM l_twoDimensionalIntArray AS _INTEGER64
     DIM l_stringBuffer AS _INTEGER64
     DIM l_commonSeps AS _INTEGER64
@@ -386,18 +386,18 @@ FUNCTION ArrayUtil__m_toStringFromTwoDimensionaArray_1__pA&& (this AS _INTEGER64
     l_twoDimensionalIntArray = p_twoDimensionalIntArray
         l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            ArrayUtil__m_toStringFromTwoDimensionaArray_1__pA = 0
+            ArrayUtil__m_toStringFromTwoDimensionaArray_1__pA__xintAA = 0
             EXIT FUNCTION
         END IF
         l_commonSeps = CommonSeps__s_getInstance_0
         IF (jexc <> 0) THEN
-            ArrayUtil__m_toStringFromTwoDimensionaArray_1__pA = 0
+            ArrayUtil__m_toStringFromTwoDimensionaArray_1__pA__xintAA = 0
             EXIT FUNCTION
         END IF
         l_endIndex = jr_alen((l_twoDimensionalIntArray))
         l_endIndex2 = jr_alen(jr_aget((l_twoDimensionalIntArray), 0))
         IF (jexc <> 0) THEN
-            ArrayUtil__m_toStringFromTwoDimensionaArray_1__pA = 0
+            ArrayUtil__m_toStringFromTwoDimensionaArray_1__pA__xintAA = 0
             EXIT FUNCTION
         END IF
         
@@ -448,15 +448,15 @@ FUNCTION ArrayUtil__m_toStringFromTwoDimensionaArray_1__pA&& (this AS _INTEGER64
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            ArrayUtil__m_toStringFromTwoDimensionaArray_1__pA = 0
+            ArrayUtil__m_toStringFromTwoDimensionaArray_1__pA__xintAA = 0
             EXIT FUNCTION
         END IF
-        ArrayUtil__m_toStringFromTwoDimensionaArray_1__pA = jm_toString_0((l_stringBuffer))
+        ArrayUtil__m_toStringFromTwoDimensionaArray_1__pA__xintAA = jm_toString_0((l_stringBuffer))
         EXIT FUNCTION
-    ArrayUtil__m_toStringFromTwoDimensionaArray_1__pA = 0
+    ArrayUtil__m_toStringFromTwoDimensionaArray_1__pA__xintAA = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ArrayUtil__m_toStringFromObjectArray_1__pA&& (this AS _INTEGER64, p_objectArray AS _INTEGER64)
+FUNCTION ArrayUtil__m_toStringFromObjectArray_1__pA__xAnyA&& (this AS _INTEGER64, p_objectArray AS _INTEGER64)
     DIM l_objectArray AS _INTEGER64
     DIM l_stringBuffer AS _INTEGER64
     DIM l_commonSeps AS _INTEGER64
@@ -465,12 +465,12 @@ FUNCTION ArrayUtil__m_toStringFromObjectArray_1__pA&& (this AS _INTEGER64, p_obj
     l_objectArray = p_objectArray
         l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            ArrayUtil__m_toStringFromObjectArray_1__pA = 0
+            ArrayUtil__m_toStringFromObjectArray_1__pA__xAnyA = 0
             EXIT FUNCTION
         END IF
         l_commonSeps = CommonSeps__s_getInstance_0
         IF (jexc <> 0) THEN
-            ArrayUtil__m_toStringFromObjectArray_1__pA = 0
+            ArrayUtil__m_toStringFromObjectArray_1__pA__xAnyA = 0
             EXIT FUNCTION
         END IF
         
@@ -494,15 +494,15 @@ FUNCTION ArrayUtil__m_toStringFromObjectArray_1__pA&& (this AS _INTEGER64, p_obj
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            ArrayUtil__m_toStringFromObjectArray_1__pA = 0
+            ArrayUtil__m_toStringFromObjectArray_1__pA__xAnyA = 0
             EXIT FUNCTION
         END IF
-        ArrayUtil__m_toStringFromObjectArray_1__pA = jm_toString_0((l_stringBuffer))
+        ArrayUtil__m_toStringFromObjectArray_1__pA__xAnyA = jm_toString_0((l_stringBuffer))
         EXIT FUNCTION
-    ArrayUtil__m_toStringFromObjectArray_1__pA = 0
+    ArrayUtil__m_toStringFromObjectArray_1__pA__xAnyA = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ArrayUtil__m_toStringFromByteArray_1__pA&& (this AS _INTEGER64, p_byteArray AS _INTEGER64)
+FUNCTION ArrayUtil__m_toStringFromByteArray_1__pA__xbyteA&& (this AS _INTEGER64, p_byteArray AS _INTEGER64)
     DIM l_byteArray AS _INTEGER64
     DIM l_stringBuffer AS _INTEGER64
     DIM l_commonSeps AS _INTEGER64
@@ -511,12 +511,12 @@ FUNCTION ArrayUtil__m_toStringFromByteArray_1__pA&& (this AS _INTEGER64, p_byteA
     l_byteArray = p_byteArray
         l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            ArrayUtil__m_toStringFromByteArray_1__pA = 0
+            ArrayUtil__m_toStringFromByteArray_1__pA__xbyteA = 0
             EXIT FUNCTION
         END IF
         l_commonSeps = CommonSeps__s_getInstance_0
         IF (jexc <> 0) THEN
-            ArrayUtil__m_toStringFromByteArray_1__pA = 0
+            ArrayUtil__m_toStringFromByteArray_1__pA__xbyteA = 0
             EXIT FUNCTION
         END IF
         
@@ -540,12 +540,12 @@ FUNCTION ArrayUtil__m_toStringFromByteArray_1__pA&& (this AS _INTEGER64, p_byteA
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            ArrayUtil__m_toStringFromByteArray_1__pA = 0
+            ArrayUtil__m_toStringFromByteArray_1__pA__xbyteA = 0
             EXIT FUNCTION
         END IF
-        ArrayUtil__m_toStringFromByteArray_1__pA = jm_toString_0((l_stringBuffer))
+        ArrayUtil__m_toStringFromByteArray_1__pA__xbyteA = jm_toString_0((l_stringBuffer))
         EXIT FUNCTION
-    ArrayUtil__m_toStringFromByteArray_1__pA = 0
+    ArrayUtil__m_toStringFromByteArray_1__pA__xbyteA = 0
     EXIT FUNCTION
 END FUNCTION
 

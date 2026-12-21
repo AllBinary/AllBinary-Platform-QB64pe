@@ -82,7 +82,7 @@ FUNCTION CanvasExpandUtil__s_getInstance_0&&
     CanvasExpandUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CanvasExpandUtil__m_process_4__pOIIO&& (this AS _INTEGER64, p_imageProcessorInput AS _INTEGER64, p_increaseX AS _INTEGER64, p_increaseY AS _INTEGER64, p_visitor AS _INTEGER64)
+FUNCTION CanvasExpandUtil__m_process_4__pOIIO__xImageProcessorInput_int_int_ImageProcessedVisitor&& (this AS _INTEGER64, p_imageProcessorInput AS _INTEGER64, p_increaseX AS _INTEGER64, p_increaseY AS _INTEGER64, p_visitor AS _INTEGER64)
     DIM l_imageProcessorInput AS _INTEGER64
     DIM l_increaseX AS _INTEGER64
     DIM l_increaseY AS _INTEGER64
@@ -100,17 +100,17 @@ FUNCTION CanvasExpandUtil__m_process_4__pOIIO&& (this AS _INTEGER64, p_imageProc
     l_visitor = p_visitor
         l_imageUtil = ImageUtil__s_getInstance_0
         IF (jexc <> 0) THEN
-            CanvasExpandUtil__m_process_4__pOIIO = 0
+            CanvasExpandUtil__m_process_4__pOIIO__xImageProcessorInput_int_int_ImageProcessedVisitor = 0
             EXIT FUNCTION
         END IF
         l_bufferedImageArray = jm_getBufferedImageArray_0((l_imageProcessorInput))
         IF (jexc <> 0) THEN
-            CanvasExpandUtil__m_process_4__pOIIO = 0
+            CanvasExpandUtil__m_process_4__pOIIO__xImageProcessorInput_int_int_ImageProcessedVisitor = 0
             EXIT FUNCTION
         END IF
         l_subBufferedImageArray = jr_newArray(jr_alen((l_bufferedImageArray)))
         IF (jexc <> 0) THEN
-            CanvasExpandUtil__m_process_4__pOIIO = 0
+            CanvasExpandUtil__m_process_4__pOIIO__xImageProcessorInput_int_int_ImageProcessedVisitor = 0
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_bufferedImageArray))
@@ -130,7 +130,7 @@ FUNCTION CanvasExpandUtil__m_process_4__pOIIO&& (this AS _INTEGER64, p_imageProc
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jr_aset((l_subBufferedImageArray), (l_index), jm_createBufferedImage_4__hOIIZ((l_imageUtil), (l_bufferedImage), ji((jm_getWidth_0((l_bufferedImage)) + l_increaseX)), ji((jm_getHeight_0((l_bufferedImage)) + l_increaseY)), 0))
+            jdis = jr_aset((l_subBufferedImageArray), (l_index), jm_createBufferedImage_4__hOIIZ__xBufferedImage_int_int_boolean((l_imageUtil), (l_bufferedImage), ji((jm_getWidth_0((l_bufferedImage)) + l_increaseX)), ji((jm_getHeight_0((l_bufferedImage)) + l_increaseY)), 0))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -140,10 +140,10 @@ FUNCTION CanvasExpandUtil__m_process_4__pOIIO&& (this AS _INTEGER64, p_imageProc
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            CanvasExpandUtil__m_process_4__pOIIO = 0
+            CanvasExpandUtil__m_process_4__pOIIO__xImageProcessorInput_int_int_ImageProcessedVisitor = 0
             EXIT FUNCTION
         END IF
-    CanvasExpandUtil__m_process_4__pOIIO = 0
+    CanvasExpandUtil__m_process_4__pOIIO__xImageProcessorInput_int_int_ImageProcessedVisitor = 0
     EXIT FUNCTION
 END FUNCTION
 

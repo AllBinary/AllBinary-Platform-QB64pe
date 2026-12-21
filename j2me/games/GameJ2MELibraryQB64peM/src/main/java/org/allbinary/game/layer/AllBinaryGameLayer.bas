@@ -95,15 +95,15 @@ FUNCTION AllBinaryGameLayer__new_3&& (p_name AS _INTEGER64, p_layerInfo AS _INTE
     AllBinaryGameLayer__new_3 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryGameLayer__m_set_1__pO&& (this AS _INTEGER64, p_gl AS _INTEGER64)
+FUNCTION AllBinaryGameLayer__m_set_1__pO__xGL&& (this AS _INTEGER64, p_gl AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     l_gl = p_gl
         jdis = jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(AllBinaryGameLayer__uget_commonStrings((this)))))
         IF (jexc <> 0) THEN
-            AllBinaryGameLayer__m_set_1__pO = 0
+            AllBinaryGameLayer__m_set_1__pO__xGL = 0
             EXIT FUNCTION
         END IF
-    AllBinaryGameLayer__m_set_1__pO = 0
+    AllBinaryGameLayer__m_set_1__pO__xGL = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryGameLayer__m_move_0&& (this AS _INTEGER64)
@@ -116,37 +116,37 @@ FUNCTION AllBinaryGameLayer__m_getGameKeyEventList_0&& (this AS _INTEGER64)
     AllBinaryGameLayer__m_getGameKeyEventList_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryGameLayer__m_processInput_1__pO&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
+FUNCTION AllBinaryGameLayer__m_processInput_1__pO__xAllBinaryLayerManager&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
     DIM l_allBinaryLayerManager AS _INTEGER64
     l_allBinaryLayerManager = p_allBinaryLayerManager
         jdis = jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(AllBinaryGameLayer__uget_commonStrings((this)))))
         IF (jexc <> 0) THEN
-            AllBinaryGameLayer__m_processInput_1__pO = 0
+            AllBinaryGameLayer__m_processInput_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
-    AllBinaryGameLayer__m_processInput_1__pO = 0
+    AllBinaryGameLayer__m_processInput_1__pO__xAllBinaryLayerManager = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryGameLayer__m_processTick_1__pO&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
+FUNCTION AllBinaryGameLayer__m_processTick_1__pO__xAllBinaryLayerManager&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
     DIM l_allBinaryLayerManager AS _INTEGER64
     l_allBinaryLayerManager = p_allBinaryLayerManager
         jdis = jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(AllBinaryGameLayer__uget_commonStrings((this)))))
         IF (jexc <> 0) THEN
-            AllBinaryGameLayer__m_processTick_1__pO = 0
+            AllBinaryGameLayer__m_processTick_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
-    AllBinaryGameLayer__m_processTick_1__pO = 0
+    AllBinaryGameLayer__m_processTick_1__pO__xAllBinaryLayerManager = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryGameLayer__m_onEvent_1__pO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
+FUNCTION AllBinaryGameLayer__m_onEvent_1__pO__xAllBinaryEventObject&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     l_eventObject = p_eventObject
         jdis = ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0), (this))
         IF (jexc <> 0) THEN
-            AllBinaryGameLayer__m_onEvent_1__pO = 0
+            AllBinaryGameLayer__m_onEvent_1__pO__xAllBinaryEventObject = 0
             EXIT FUNCTION
         END IF
-    AllBinaryGameLayer__m_onEvent_1__pO = 0
+    AllBinaryGameLayer__m_onEvent_1__pO__xAllBinaryEventObject = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryGameLayer__m_onViewPositionChangeEvent_0&& (this AS _INTEGER64)
@@ -158,37 +158,37 @@ FUNCTION AllBinaryGameLayer__m_onViewPositionChangeEvent_0&& (this AS _INTEGER64
     AllBinaryGameLayer__m_onViewPositionChangeEvent_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryGameLayer__m_onChangeEvent_1__pO&& (this AS _INTEGER64, p_layerManagerEvent AS _INTEGER64)
+FUNCTION AllBinaryGameLayer__m_onChangeEvent_1__pO__xViewPositionEvent&& (this AS _INTEGER64, p_layerManagerEvent AS _INTEGER64)
     DIM l_layerManagerEvent AS _INTEGER64
     l_layerManagerEvent = p_layerManagerEvent
         IF (GameLayerUtil__s_isOnScreen_1__hO((this)) <> 0) THEN
             jdis = jm_setVisible_1__hZ((this), 1)
             IF (jexc <> 0) THEN
-                AllBinaryGameLayer__m_onChangeEvent_1__pO = 0
+                AllBinaryGameLayer__m_onChangeEvent_1__pO__xViewPositionEvent = 0
                 EXIT FUNCTION
             END IF
         ELSE
             jdis = jm_setVisible_1__hZ((this), 0)
             IF (jexc <> 0) THEN
-                AllBinaryGameLayer__m_onChangeEvent_1__pO = 0
+                AllBinaryGameLayer__m_onChangeEvent_1__pO__xViewPositionEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
-    AllBinaryGameLayer__m_onChangeEvent_1__pO = 0
+    AllBinaryGameLayer__m_onChangeEvent_1__pO__xViewPositionEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryGameLayer__m_paintFirst_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION AllBinaryGameLayer__m_paintFirst_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-        jdis = jm_paint_1__hO(AllBinaryGameLayer__uget_paintable((this)), (l_graphics))
+        jdis = jm_paint_1__hO__xGraphics(AllBinaryGameLayer__uget_paintable((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            AllBinaryGameLayer__m_paintFirst_1__pO = 0
+            AllBinaryGameLayer__m_paintFirst_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    AllBinaryGameLayer__m_paintFirst_1__pO = 0
+    AllBinaryGameLayer__m_paintFirst_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryGameLayer__m_paintDebug_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION AllBinaryGameLayer__m_paintDebug_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_viewPosition AS _INTEGER64
     DIM l_viewX AS _INTEGER64
@@ -196,30 +196,30 @@ FUNCTION AllBinaryGameLayer__m_paintDebug_1__pO&& (this AS _INTEGER64, p_graphic
     l_graphics = p_graphics
         l_viewPosition = jm_getViewPosition_0((this))
         IF (jexc <> 0) THEN
-            AllBinaryGameLayer__m_paintDebug_1__pO = 0
+            AllBinaryGameLayer__m_paintDebug_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_viewX = jm_getX_0((l_viewPosition))
         IF (jexc <> 0) THEN
-            AllBinaryGameLayer__m_paintDebug_1__pO = 0
+            AllBinaryGameLayer__m_paintDebug_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_viewY = jm_getY_0((l_viewPosition))
         IF (jexc <> 0) THEN
-            AllBinaryGameLayer__m_paintDebug_1__pO = 0
+            AllBinaryGameLayer__m_paintDebug_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setBasicColorP_2__hOO(AllBinaryGameLayer__uget_basicSetColorUtil((this)), (l_graphics), AllBinaryGameLayer__uget_RED((this)))
         IF (jexc <> 0) THEN
-            AllBinaryGameLayer__m_paintDebug_1__pO = 0
+            AllBinaryGameLayer__m_paintDebug_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = jm_drawRect_4__hIIII((l_graphics), (l_viewX), (l_viewY), jm_getWidth_0((this)), jm_getHeight_0((this)))
         IF (jexc <> 0) THEN
-            AllBinaryGameLayer__m_paintDebug_1__pO = 0
+            AllBinaryGameLayer__m_paintDebug_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    AllBinaryGameLayer__m_paintDebug_1__pO = 0
+    AllBinaryGameLayer__m_paintDebug_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryGameLayer__m_setWidth_1__pI&& (this AS _INTEGER64, p_width AS _INTEGER64)

@@ -88,17 +88,17 @@ FUNCTION LayerManagerEventHandler__new_0&&
     LayerManagerEventHandler__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LayerManagerEventHandler__m_addListener_1__pO&& (this AS _INTEGER64, p_layerManagerEventListener AS _INTEGER64)
+FUNCTION LayerManagerEventHandler__m_addListener_1__pO__xLayerManagerEventListener&& (this AS _INTEGER64, p_layerManagerEventListener AS _INTEGER64)
     DIM l_layerManagerEventListener AS _INTEGER64
     l_layerManagerEventListener = p_layerManagerEventListener
-        IF (jnot(jm_contains_1__hO(LayerManagerEventHandler__uget_list((this)), (l_layerManagerEventListener))) <> 0) THEN
-            jdis = jm_add_1__hO(LayerManagerEventHandler__uget_list((this)), (l_layerManagerEventListener))
+        IF (jnot(jm_contains_1__hO__xLayerManagerEventListener(LayerManagerEventHandler__uget_list((this)), (l_layerManagerEventListener))) <> 0) THEN
+            jdis = jm_add_1__hO__xLayerManagerEventListener(LayerManagerEventHandler__uget_list((this)), (l_layerManagerEventListener))
             IF (jexc <> 0) THEN
-                LayerManagerEventHandler__m_addListener_1__pO = 0
+                LayerManagerEventHandler__m_addListener_1__pO__xLayerManagerEventListener = 0
                 EXIT FUNCTION
             END IF
         END IF
-    LayerManagerEventHandler__m_addListener_1__pO = 0
+    LayerManagerEventHandler__m_addListener_1__pO__xLayerManagerEventListener = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LayerManagerEventHandler__m_removeAllListeners_0&& (this AS _INTEGER64)
@@ -115,23 +115,23 @@ FUNCTION LayerManagerEventHandler__m_removeAllListeners_0&& (this AS _INTEGER64)
     LayerManagerEventHandler__m_removeAllListeners_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LayerManagerEventHandler__m_removeListener_1__pO&& (this AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
+FUNCTION LayerManagerEventHandler__m_removeListener_1__pO__xEventListenerInterface&& (this AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
     DIM l_eventListenerInterface AS _INTEGER64
     l_eventListenerInterface = p_eventListenerInterface
-        jdis = jm_remove_1__hO(LayerManagerEventHandler__uget_list((this)), (l_eventListenerInterface))
+        jdis = jm_remove_1__hO__xEventListenerInterface(LayerManagerEventHandler__uget_list((this)), (l_eventListenerInterface))
         IF (jexc <> 0) THEN
-            LayerManagerEventHandler__m_removeListener_1__pO = 0
+            LayerManagerEventHandler__m_removeListener_1__pO__xEventListenerInterface = 0
             EXIT FUNCTION
         END IF
-        jdis = BasicEventHandler__m_removeListener_1__hO((this), (l_eventListenerInterface))
+        jdis = BasicEventHandler__m_removeListener_1__hO__xEventListenerInterface((this), (l_eventListenerInterface))
         IF (jexc <> 0) THEN
-            LayerManagerEventHandler__m_removeListener_1__pO = 0
+            LayerManagerEventHandler__m_removeListener_1__pO__xEventListenerInterface = 0
             EXIT FUNCTION
         END IF
-    LayerManagerEventHandler__m_removeListener_1__pO = 0
+    LayerManagerEventHandler__m_removeListener_1__pO__xEventListenerInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LayerManagerEventHandler__m_fireEvent_1__pO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
+FUNCTION LayerManagerEventHandler__m_fireEvent_1__pO__xAllBinaryEventObject&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     DIM l_index AS _INTEGER64
     DIM jfirst_N68384 AS _INTEGER64
@@ -151,7 +151,7 @@ FUNCTION LayerManagerEventHandler__m_fireEvent_1__pO&& (this AS _INTEGER64, p_ev
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_onCreateLayerManagerEvent_1__hO((l_layerManagerEventListener), (l_eventObject))
+                jdis = jm_onCreateLayerManagerEvent_1__hO__xLayerManagerEvent((l_layerManagerEventListener), (l_eventObject))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -170,18 +170,18 @@ FUNCTION LayerManagerEventHandler__m_fireEvent_1__pO&& (this AS _INTEGER64, p_ev
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            LayerManagerEventHandler__m_fireEvent_1__pO = 0
+            LayerManagerEventHandler__m_fireEvent_1__pO__xAllBinaryEventObject = 0
             EXIT FUNCTION
         END IF
-        jdis = BasicEventHandler__m_fireEvent_1__hO((this), (l_eventObject))
+        jdis = BasicEventHandler__m_fireEvent_1__hO__xAllBinaryEventObject((this), (l_eventObject))
         IF (jexc <> 0) THEN
-            LayerManagerEventHandler__m_fireEvent_1__pO = 0
+            LayerManagerEventHandler__m_fireEvent_1__pO__xAllBinaryEventObject = 0
             EXIT FUNCTION
         END IF
-    LayerManagerEventHandler__m_fireEvent_1__pO = 0
+    LayerManagerEventHandler__m_fireEvent_1__pO__xAllBinaryEventObject = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LayerManagerEventHandler__m_fireDeleteEvent_1__pO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
+FUNCTION LayerManagerEventHandler__m_fireDeleteEvent_1__pO__xAllBinaryEventObject&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     DIM l_index AS _INTEGER64
     DIM jfirst_N68876 AS _INTEGER64
@@ -205,7 +205,7 @@ FUNCTION LayerManagerEventHandler__m_fireDeleteEvent_1__pO&& (this AS _INTEGER64
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_onDeleteLayerManagerEvent_1__hO((l_layerManagerEventListener), (l_eventObject))
+                jdis = jm_onDeleteLayerManagerEvent_1__hO__xLayerManagerEvent((l_layerManagerEventListener), (l_eventObject))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -224,7 +224,7 @@ FUNCTION LayerManagerEventHandler__m_fireDeleteEvent_1__pO&& (this AS _INTEGER64
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            LayerManagerEventHandler__m_fireDeleteEvent_1__pO = 0
+            LayerManagerEventHandler__m_fireDeleteEvent_1__pO__xAllBinaryEventObject = 0
             EXIT FUNCTION
         END IF
         l_eventListenerInterfaceList = LayerManagerEventHandler__uget_eventListenerInterfaceList((this))
@@ -238,7 +238,7 @@ FUNCTION LayerManagerEventHandler__m_fireDeleteEvent_1__pO&& (this AS _INTEGER64
                     EXIT DO
                 END IF
                 l_layerManagerEventListenerInterface = (l_eventListenerInterface)
-                jdis = jm_onDeleteLayerManagerEvent_1__hO((l_layerManagerEventListenerInterface), (l_eventObject))
+                jdis = jm_onDeleteLayerManagerEvent_1__hO__xLayerManagerEvent((l_layerManagerEventListenerInterface), (l_eventObject))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -258,25 +258,25 @@ FUNCTION LayerManagerEventHandler__m_fireDeleteEvent_1__pO&& (this AS _INTEGER64
             l_listenerIndex = ji((l_listenerIndex + 1))
         LOOP
         IF (jexc <> 0) THEN
-            LayerManagerEventHandler__m_fireDeleteEvent_1__pO = 0
+            LayerManagerEventHandler__m_fireDeleteEvent_1__pO__xAllBinaryEventObject = 0
             EXIT FUNCTION
         END IF
-    LayerManagerEventHandler__m_fireDeleteEvent_1__pO = 0
+    LayerManagerEventHandler__m_fireDeleteEvent_1__pO__xAllBinaryEventObject = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LayerManagerEventHandler__m_process_2__pOO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
+FUNCTION LayerManagerEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface&& (this AS _INTEGER64, p_eventObject AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     DIM l_eventListenerInterface AS _INTEGER64
     DIM l_layerManagerEventListenerInterface AS _INTEGER64
     l_eventObject = p_eventObject
     l_eventListenerInterface = p_eventListenerInterface
         l_layerManagerEventListenerInterface = (l_eventListenerInterface)
-        jdis = jm_onCreateLayerManagerEvent_1__hO((l_layerManagerEventListenerInterface), (l_eventObject))
+        jdis = jm_onCreateLayerManagerEvent_1__hO__xLayerManagerEvent((l_layerManagerEventListenerInterface), (l_eventObject))
         IF (jexc <> 0) THEN
-            LayerManagerEventHandler__m_process_2__pOO = 0
+            LayerManagerEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface = 0
             EXIT FUNCTION
         END IF
-    LayerManagerEventHandler__m_process_2__pOO = 0
+    LayerManagerEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

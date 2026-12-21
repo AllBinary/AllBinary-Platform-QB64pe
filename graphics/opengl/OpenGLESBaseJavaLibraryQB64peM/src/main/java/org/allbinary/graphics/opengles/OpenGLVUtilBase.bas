@@ -51,7 +51,7 @@ FUNCTION OpenGLVUtilBase__new_0&&
     OpenGLVUtilBase__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLVUtilBase__m_glTexEnvix_4__pOIII&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_target AS _INTEGER64, p_pname AS _INTEGER64, p_param AS _INTEGER64)
+FUNCTION OpenGLVUtilBase__m_glTexEnvix_4__pOIII__xGL10_int_int_int&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_target AS _INTEGER64, p_pname AS _INTEGER64, p_param AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     DIM l_target AS _INTEGER64
     DIM l_pname AS _INTEGER64
@@ -60,10 +60,10 @@ FUNCTION OpenGLVUtilBase__m_glTexEnvix_4__pOIII&& (this AS _INTEGER64, p_gl AS _
     l_target = p_target
     l_pname = p_pname
     l_param = p_param
-    OpenGLVUtilBase__m_glTexEnvix_4__pOIII = 0
+    OpenGLVUtilBase__m_glTexEnvix_4__pOIII__xGL10_int_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLVUtilBase__m_glTexParameterix_4__pOIII&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_target AS _INTEGER64, p_pname AS _INTEGER64, p_param AS _INTEGER64)
+FUNCTION OpenGLVUtilBase__m_glTexParameterix_4__pOIII__xGL10_int_int_int&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_target AS _INTEGER64, p_pname AS _INTEGER64, p_param AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     DIM l_target AS _INTEGER64
     DIM l_pname AS _INTEGER64
@@ -72,10 +72,10 @@ FUNCTION OpenGLVUtilBase__m_glTexParameterix_4__pOIII&& (this AS _INTEGER64, p_g
     l_target = p_target
     l_pname = p_pname
     l_param = p_param
-    OpenGLVUtilBase__m_glTexParameterix_4__pOIII = 0
+    OpenGLVUtilBase__m_glTexParameterix_4__pOIII__xGL10_int_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLVUtilBase__m_glGenerateMipmap_4__pOIIZ&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_textureId AS _INTEGER64, p_target AS _INTEGER64, p_generateMipMap AS _INTEGER64)
+FUNCTION OpenGLVUtilBase__m_glGenerateMipmap_4__pOIIZ__xGL10_int_int_boolean&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_textureId AS _INTEGER64, p_target AS _INTEGER64, p_generateMipMap AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     DIM l_textureId AS _INTEGER64
     DIM l_target AS _INTEGER64
@@ -84,7 +84,7 @@ FUNCTION OpenGLVUtilBase__m_glGenerateMipmap_4__pOIIZ&& (this AS _INTEGER64, p_g
     l_textureId = p_textureId
     l_target = p_target
     l_generateMipMap = p_generateMipMap
-    OpenGLVUtilBase__m_glGenerateMipmap_4__pOIIZ = 0
+    OpenGLVUtilBase__m_glGenerateMipmap_4__pOIIZ__xGL10_int_int_boolean = 0
     EXIT FUNCTION
 END FUNCTION
 

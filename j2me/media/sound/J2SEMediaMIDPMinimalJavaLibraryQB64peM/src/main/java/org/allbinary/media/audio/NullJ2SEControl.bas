@@ -14,7 +14,7 @@
 ' 
 ' Generated Code Do Not Modify
 ' jpackage org.allbinary.media.audio
-' jclass NullJ2SEControl extends Control
+' jclass NullJ2SEControl extends SoundControl
 DIM SHARED NullJ2SEControl__sinit AS _INTEGER64
 FUNCTION NullJ2SEControl__clinit&&
     IF (NullJ2SEControl__sinit <> 0) THEN
@@ -22,7 +22,7 @@ FUNCTION NullJ2SEControl__clinit&&
         EXIT FUNCTION
     END IF
     NullJ2SEControl__sinit = 1
-    jdis = Control__clinit
+    jdis = SoundControl__clinit
     NullJ2SEControl__clinit = 0
     EXIT FUNCTION
 END FUNCTION
@@ -33,7 +33,7 @@ END FUNCTION
 FUNCTION NullJ2SEControl__init_1&& (this AS _INTEGER64, p_type AS _INTEGER64)
     DIM l_type AS _INTEGER64
     l_type = p_type
-        jdis = Control__init_1((this), (l_type))
+        jdis = SoundControl__init_1((this), (l_type))
         IF (jexc <> 0) THEN
             NullJ2SEControl__init_1 = 0
             EXIT FUNCTION

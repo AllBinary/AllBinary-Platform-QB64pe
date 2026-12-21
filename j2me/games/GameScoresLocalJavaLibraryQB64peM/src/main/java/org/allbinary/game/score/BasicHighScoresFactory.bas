@@ -74,25 +74,25 @@ FUNCTION BasicHighScoresFactory__new_2&& (p_abeClientInformation AS _INTEGER64, 
     BasicHighScoresFactory__new_2 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicHighScoresFactory__m_fetchHighScores_2__pOO&& (this AS _INTEGER64, p_gameInfo AS _INTEGER64, p_highScoresResultsListener AS _INTEGER64)
+FUNCTION BasicHighScoresFactory__m_fetchHighScores_2__pOO__xGameInfo_HighScoresResultsListener&& (this AS _INTEGER64, p_gameInfo AS _INTEGER64, p_highScoresResultsListener AS _INTEGER64)
     DIM l_gameInfo AS _INTEGER64
     DIM l_highScoresResultsListener AS _INTEGER64
     l_gameInfo = p_gameInfo
     l_highScoresResultsListener = p_highScoresResultsListener
         jdis = jm_putF_3__hSOS(BasicHighScoresFactory__uget_logUtil((this)), jr_str("Getting Local HighScores"), (this), BasicHighScoresFactory__uget_FETCH((this)))
         IF (jexc <> 0) THEN
-            BasicHighScoresFactory__m_fetchHighScores_2__pOO = 0
+            BasicHighScoresFactory__m_fetchHighScores_2__pOO__xGameInfo_HighScoresResultsListener = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_fetchHighScoresPreload_3__hOOZ((this), (l_gameInfo), (l_highScoresResultsListener), 1)
+        jdis = jm_fetchHighScoresPreload_3__hOOZ__xGameInfo_HighScoresResultsListener_boolean((this), (l_gameInfo), (l_highScoresResultsListener), 1)
         IF (jexc <> 0) THEN
-            BasicHighScoresFactory__m_fetchHighScores_2__pOO = 0
+            BasicHighScoresFactory__m_fetchHighScores_2__pOO__xGameInfo_HighScoresResultsListener = 0
             EXIT FUNCTION
         END IF
-    BasicHighScoresFactory__m_fetchHighScores_2__pOO = 0
+    BasicHighScoresFactory__m_fetchHighScores_2__pOO__xGameInfo_HighScoresResultsListener = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicHighScoresFactory__m_fetchHighScoresPreload_3__pOOZ&& (this AS _INTEGER64, p_gameInfo AS _INTEGER64, p_highScoresResultsListener AS _INTEGER64, p_preload AS _INTEGER64)
+FUNCTION BasicHighScoresFactory__m_fetchHighScoresPreload_3__pOOZ__xGameInfo_HighScoresResultsListener_boolean&& (this AS _INTEGER64, p_gameInfo AS _INTEGER64, p_highScoresResultsListener AS _INTEGER64, p_preload AS _INTEGER64)
     DIM l_gameInfo AS _INTEGER64
     DIM l_highScoresResultsListener AS _INTEGER64
     DIM l_preload AS _INTEGER64
@@ -116,15 +116,15 @@ FUNCTION BasicHighScoresFactory__m_fetchHighScoresPreload_3__pOOZ&& (this AS _IN
             jexc = 0
             jdis = jm_put_4__hSOSU(BasicHighScoresFactory__uget_logUtil((this)), jgetf_EXCEPTION(BasicHighScoresFactory__uget_commonStrings((this))), (this), BasicHighScoresFactory__uget_FETCH((this)), (l_e))
             IF (jexc <> 0) THEN
-                BasicHighScoresFactory__m_fetchHighScoresPreload_3__pOOZ = 0
+                BasicHighScoresFactory__m_fetchHighScoresPreload_3__pOOZ__xGameInfo_HighScoresResultsListener_boolean = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            BasicHighScoresFactory__m_fetchHighScoresPreload_3__pOOZ = 0
+            BasicHighScoresFactory__m_fetchHighScoresPreload_3__pOOZ__xGameInfo_HighScoresResultsListener_boolean = 0
             EXIT FUNCTION
         END IF
-    BasicHighScoresFactory__m_fetchHighScoresPreload_3__pOOZ = 0
+    BasicHighScoresFactory__m_fetchHighScoresPreload_3__pOOZ__xGameInfo_HighScoresResultsListener_boolean = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicHighScoresFactory__m_createHighScoresHelper_0&& (this AS _INTEGER64)

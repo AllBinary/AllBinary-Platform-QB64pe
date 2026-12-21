@@ -56,24 +56,24 @@ FUNCTION StoreFrontUsersStatisticsView__new_1&& (p_storeFrontUsersStatisticsInte
     StoreFrontUsersStatisticsView__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StoreFrontUsersStatisticsView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION StoreFrontUsersStatisticsView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_hashMap AS _INTEGER64
     DIM l_node AS _INTEGER64
     l_document = p_document
         l_hashMap = jm_toHashMap_0(StoreFrontUsersStatisticsView__uget_storeFrontUsersStatisticsInterface((this)))
         IF (jexc <> 0) THEN
-            StoreFrontUsersStatisticsView__m_toXmlNode_1__pO = 0
+            StoreFrontUsersStatisticsView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        l_node = ModDomHelper__s_createNameValueNodes_3__hOSO((l_document), jgetf_NAME(StoreFrontUsersStatisticsData__s_getInstance_0), (l_hashMap))
+        l_node = ModDomHelper__s_createNameValueNodes_3__hOSO__xDocument_String_HashMap((l_document), jgetf_NAME(StoreFrontUsersStatisticsData__s_getInstance_0), (l_hashMap))
         IF (jexc <> 0) THEN
-            StoreFrontUsersStatisticsView__m_toXmlNode_1__pO = 0
+            StoreFrontUsersStatisticsView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        StoreFrontUsersStatisticsView__m_toXmlNode_1__pO = l_node
+        StoreFrontUsersStatisticsView__m_toXmlNode_1__pO__xDocument = l_node
         EXIT FUNCTION
-    StoreFrontUsersStatisticsView__m_toXmlNode_1__pO = 0
+    StoreFrontUsersStatisticsView__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 

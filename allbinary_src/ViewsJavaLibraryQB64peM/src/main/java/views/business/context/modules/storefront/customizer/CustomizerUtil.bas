@@ -78,7 +78,7 @@ FUNCTION CustomizerUtil__new_0&&
     CustomizerUtil__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CustomizerUtil__m_getTransformInfoInterfaceToCustomize_2__pOO&& (this AS _INTEGER64, p_customizerTransformInfoInterface AS _INTEGER64, p_transformInfoInterface AS _INTEGER64)
+FUNCTION CustomizerUtil__m_getTransformInfoInterfaceToCustomize_2__pOO__xTransformInfoInterface_TransformInfoInterface&& (this AS _INTEGER64, p_customizerTransformInfoInterface AS _INTEGER64, p_transformInfoInterface AS _INTEGER64)
     DIM l_customizerTransformInfoInterface AS _INTEGER64
     DIM l_transformInfoInterface AS _INTEGER64
     DIM l_transformInfoEntityInterface AS _INTEGER64
@@ -90,32 +90,32 @@ FUNCTION CustomizerUtil__m_getTransformInfoInterfaceToCustomize_2__pOO&& (this A
         IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
             jdis = jm_putF_3__hSOS(CustomizerUtil__uget_logUtil((this)), jr_concat(jr_str("View Name: "), jm_getName_0((l_customizerTransformInfoInterface))), (this), jr_str("getTransformInfoInterfaceToCustomize()"))
             IF (jexc <> 0) THEN
-                CustomizerUtil__m_getTransformInfoInterfaceToCustomize_2__pOO = 0
+                CustomizerUtil__m_getTransformInfoInterfaceToCustomize_2__pOO__xTransformInfoInterface_TransformInfoInterface = 0
                 EXIT FUNCTION
             END IF
         END IF
         l_transformInfoEntityInterface = TransformInfoEntityBuilder__s_getInstance_0
         IF (jexc <> 0) THEN
-            CustomizerUtil__m_getTransformInfoInterfaceToCustomize_2__pOO = 0
+            CustomizerUtil__m_getTransformInfoInterfaceToCustomize_2__pOO__xTransformInfoInterface_TransformInfoInterface = 0
             EXIT FUNCTION
         END IF
         l_viewName = jm_getName_0((l_transformInfoInterface))
         IF (jexc <> 0) THEN
-            CustomizerUtil__m_getTransformInfoInterfaceToCustomize_2__pOO = 0
+            CustomizerUtil__m_getTransformInfoInterfaceToCustomize_2__pOO__xTransformInfoInterface_TransformInfoInterface = 0
             EXIT FUNCTION
         END IF
         l_httpTransformInfoInterface = l_customizerTransformInfoInterface
         l_customizedTransformInfoInterface = jm_get_3__hSUU((l_transformInfoEntityInterface), (l_viewName), jm_getPropertiesHashMap_0((l_httpTransformInfoInterface)), jm_getPageContext_0((l_httpTransformInfoInterface)))
         IF (jexc <> 0) THEN
-            CustomizerUtil__m_getTransformInfoInterfaceToCustomize_2__pOO = 0
+            CustomizerUtil__m_getTransformInfoInterfaceToCustomize_2__pOO__xTransformInfoInterface_TransformInfoInterface = 0
             EXIT FUNCTION
         END IF
-        CustomizerUtil__m_getTransformInfoInterfaceToCustomize_2__pOO = l_customizedTransformInfoInterface
+        CustomizerUtil__m_getTransformInfoInterfaceToCustomize_2__pOO__xTransformInfoInterface_TransformInfoInterface = l_customizedTransformInfoInterface
         EXIT FUNCTION
-    CustomizerUtil__m_getTransformInfoInterfaceToCustomize_2__pOO = 0
+    CustomizerUtil__m_getTransformInfoInterfaceToCustomize_2__pOO__xTransformInfoInterface_TransformInfoInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CustomizerUtil__m_getTransformInfoObjectConfigComponentNodesToCustomize_2__pOO&& (this AS _INTEGER64, p_customizerTransformInfoInterface AS _INTEGER64, p_transformInfoInterface AS _INTEGER64)
+FUNCTION CustomizerUtil__m_getTransformInfoObjectConfigComponentNodesToCustomize_2__pOO__xTransformInfoInterface_TransformInfoInterface&& (this AS _INTEGER64, p_customizerTransformInfoInterface AS _INTEGER64, p_transformInfoInterface AS _INTEGER64)
     DIM l_customizerTransformInfoInterface AS _INTEGER64
     DIM l_transformInfoInterface AS _INTEGER64
     DIM l_transformInfoEntityInterface AS _INTEGER64
@@ -127,74 +127,74 @@ FUNCTION CustomizerUtil__m_getTransformInfoObjectConfigComponentNodesToCustomize
         IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
             jdis = jm_putF_3__hSOS(CustomizerUtil__uget_logUtil((this)), jr_concat(jr_str("View Name: "), jm_getName_0((l_customizerTransformInfoInterface))), (this), jr_str("getTransformInfoObjectConfigComponentNodesToCustomize()"))
             IF (jexc <> 0) THEN
-                CustomizerUtil__m_getTransformInfoObjectConfigComponentNodesToCustomize_2__pOO = 0
+                CustomizerUtil__m_getTransformInfoObjectConfigComponentNodesToCustomize_2__pOO__xTransformInfoInterface_TransformInfoInterface = 0
                 EXIT FUNCTION
             END IF
         END IF
         l_transformInfoEntityInterface = TransformInfoEntityBuilder__s_getInstance_0
         IF (jexc <> 0) THEN
-            CustomizerUtil__m_getTransformInfoObjectConfigComponentNodesToCustomize_2__pOO = 0
+            CustomizerUtil__m_getTransformInfoObjectConfigComponentNodesToCustomize_2__pOO__xTransformInfoInterface_TransformInfoInterface = 0
             EXIT FUNCTION
         END IF
         l_viewName = jm_getName_0((l_transformInfoInterface))
         IF (jexc <> 0) THEN
-            CustomizerUtil__m_getTransformInfoObjectConfigComponentNodesToCustomize_2__pOO = 0
+            CustomizerUtil__m_getTransformInfoObjectConfigComponentNodesToCustomize_2__pOO__xTransformInfoInterface_TransformInfoInterface = 0
             EXIT FUNCTION
         END IF
         l_httpTransformInfoInterface = l_customizerTransformInfoInterface
         l_customizedTransformInfoInterface = jm_get_3__hSUU((l_transformInfoEntityInterface), (l_viewName), jm_getPropertiesHashMap_0((l_httpTransformInfoInterface)), jm_getPageContext_0((l_httpTransformInfoInterface)))
         IF (jexc <> 0) THEN
-            CustomizerUtil__m_getTransformInfoObjectConfigComponentNodesToCustomize_2__pOO = 0
+            CustomizerUtil__m_getTransformInfoObjectConfigComponentNodesToCustomize_2__pOO__xTransformInfoInterface_TransformInfoInterface = 0
             EXIT FUNCTION
         END IF
-        CustomizerUtil__m_getTransformInfoObjectConfigComponentNodesToCustomize_2__pOO = jm_getTransformInfoObjectConfigComponentNodes_1__hO((this), (l_customizedTransformInfoInterface))
+        CustomizerUtil__m_getTransformInfoObjectConfigComponentNodesToCustomize_2__pOO__xTransformInfoInterface_TransformInfoInterface = jm_getTransformInfoObjectConfigComponentNodes_1__hO__xTransformInfoInterface((this), (l_customizedTransformInfoInterface))
         EXIT FUNCTION
-    CustomizerUtil__m_getTransformInfoObjectConfigComponentNodesToCustomize_2__pOO = 0
+    CustomizerUtil__m_getTransformInfoObjectConfigComponentNodesToCustomize_2__pOO__xTransformInfoInterface_TransformInfoInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CustomizerUtil__m_getTransformInfoObjectConfigComponentNodes_1__pO&& (this AS _INTEGER64, p_transformInfoInterface AS _INTEGER64)
+FUNCTION CustomizerUtil__m_getTransformInfoObjectConfigComponentNodes_1__pO__xTransformInfoInterface&& (this AS _INTEGER64, p_transformInfoInterface AS _INTEGER64)
     DIM l_transformInfoInterface AS _INTEGER64
     DIM l_transformInfoObjectConfigInterface AS _INTEGER64
     l_transformInfoInterface = p_transformInfoInterface
         IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
             jdis = jm_putF_3__hSOS(CustomizerUtil__uget_logUtil((this)), jr_concat(jr_str("View Name: "), jm_getName_0((l_transformInfoInterface))), (this), jr_str("getTransformInfoObjectConfigComponentNodes()"))
             IF (jexc <> 0) THEN
-                CustomizerUtil__m_getTransformInfoObjectConfigComponentNodes_1__pO = 0
+                CustomizerUtil__m_getTransformInfoObjectConfigComponentNodes_1__pO__xTransformInfoInterface = 0
                 EXIT FUNCTION
             END IF
         END IF
         l_transformInfoObjectConfigInterface = jm_getObjectConfigInterface_0((l_transformInfoInterface))
         IF (jexc <> 0) THEN
-            CustomizerUtil__m_getTransformInfoObjectConfigComponentNodes_1__pO = 0
+            CustomizerUtil__m_getTransformInfoObjectConfigComponentNodes_1__pO__xTransformInfoInterface = 0
             EXIT FUNCTION
         END IF
-        CustomizerUtil__m_getTransformInfoObjectConfigComponentNodes_1__pO = jm_getTransforms_0((l_transformInfoObjectConfigInterface))
+        CustomizerUtil__m_getTransformInfoObjectConfigComponentNodes_1__pO__xTransformInfoInterface = jm_getTransforms_0((l_transformInfoObjectConfigInterface))
         EXIT FUNCTION
-    CustomizerUtil__m_getTransformInfoObjectConfigComponentNodes_1__pO = 0
+    CustomizerUtil__m_getTransformInfoObjectConfigComponentNodes_1__pO__xTransformInfoInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CustomizerUtil__m_getTransformInfoObjectConfigGroupComponentNodes_1__pO&& (this AS _INTEGER64, p_transformInfoInterface AS _INTEGER64)
+FUNCTION CustomizerUtil__m_getTransformInfoObjectConfigGroupComponentNodes_1__pO__xTransformInfoInterface&& (this AS _INTEGER64, p_transformInfoInterface AS _INTEGER64)
     DIM l_transformInfoInterface AS _INTEGER64
     DIM l_transformInfoObjectConfigInterface AS _INTEGER64
     l_transformInfoInterface = p_transformInfoInterface
         IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
             jdis = jm_putF_3__hSOS(CustomizerUtil__uget_logUtil((this)), jr_concat(jr_str("View Name: "), jm_getName_0((l_transformInfoInterface))), (this), jr_str("getTransformInfoObjectConfigComponentNodes()"))
             IF (jexc <> 0) THEN
-                CustomizerUtil__m_getTransformInfoObjectConfigGroupComponentNodes_1__pO = 0
+                CustomizerUtil__m_getTransformInfoObjectConfigGroupComponentNodes_1__pO__xTransformInfoInterface = 0
                 EXIT FUNCTION
             END IF
         END IF
         l_transformInfoObjectConfigInterface = jm_getObjectConfigInterface_0((l_transformInfoInterface))
         IF (jexc <> 0) THEN
-            CustomizerUtil__m_getTransformInfoObjectConfigGroupComponentNodes_1__pO = 0
+            CustomizerUtil__m_getTransformInfoObjectConfigGroupComponentNodes_1__pO__xTransformInfoInterface = 0
             EXIT FUNCTION
         END IF
-        CustomizerUtil__m_getTransformInfoObjectConfigGroupComponentNodes_1__pO = jm_getGroupTransforms_0((l_transformInfoObjectConfigInterface))
+        CustomizerUtil__m_getTransformInfoObjectConfigGroupComponentNodes_1__pO__xTransformInfoInterface = jm_getGroupTransforms_0((l_transformInfoObjectConfigInterface))
         EXIT FUNCTION
-    CustomizerUtil__m_getTransformInfoObjectConfigGroupComponentNodes_1__pO = 0
+    CustomizerUtil__m_getTransformInfoObjectConfigGroupComponentNodes_1__pO__xTransformInfoInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CustomizerUtil__m_insert_2__pOO&& (this AS _INTEGER64, p_transformInfoInterface AS _INTEGER64, p_domNodeInterface AS _INTEGER64)
+FUNCTION CustomizerUtil__m_insert_2__pOO__xTransformInfoInterface_DomNodeInterface&& (this AS _INTEGER64, p_transformInfoInterface AS _INTEGER64, p_domNodeInterface AS _INTEGER64)
     DIM l_transformInfoInterface AS _INTEGER64
     DIM l_domNodeInterface AS _INTEGER64
     DIM l_transformInfoEntityInterface AS _INTEGER64
@@ -214,75 +214,75 @@ FUNCTION CustomizerUtil__m_insert_2__pOO&& (this AS _INTEGER64, p_transformInfoI
         IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
             jdis = jm_putF_3__hSOS(CustomizerUtil__uget_logUtil((this)), jr_concat(jr_str("View Name: "), jm_getName_0((l_transformInfoInterface))), (this), jr_str("insert()"))
             IF (jexc <> 0) THEN
-                CustomizerUtil__m_insert_2__pOO = 0
+                CustomizerUtil__m_insert_2__pOO__xTransformInfoInterface_DomNodeInterface = 0
                 EXIT FUNCTION
             END IF
         END IF
         l_transformInfoEntityInterface = TransformInfoEntityBuilder__s_getInstance_0
         IF (jexc <> 0) THEN
-            CustomizerUtil__m_insert_2__pOO = 0
+            CustomizerUtil__m_insert_2__pOO__xTransformInfoInterface_DomNodeInterface = 0
             EXIT FUNCTION
         END IF
-        l_allViewsToBeModified = jm_getTransformInfoObjectConfigGroupComponentNodes_1__hO((this), (l_transformInfoInterface))
+        l_allViewsToBeModified = jm_getTransformInfoObjectConfigGroupComponentNodes_1__hO__xTransformInfoInterface((this), (l_transformInfoInterface))
         IF (jexc <> 0) THEN
-            CustomizerUtil__m_insert_2__pOO = 0
+            CustomizerUtil__m_insert_2__pOO__xTransformInfoInterface_DomNodeInterface = 0
             EXIT FUNCTION
         END IF
         l_document = DomDocumentHelper__s_create_0
         IF (jexc <> 0) THEN
-            CustomizerUtil__m_insert_2__pOO = 0
+            CustomizerUtil__m_insert_2__pOO__xTransformInfoInterface_DomNodeInterface = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hU((l_document), jm_toXmlNode_1__hO((l_domNodeInterface), (l_document)))
+        jdis = jm_appendChild_1__hU((l_document), jm_toXmlNode_1__hO__xDocument((l_domNodeInterface), (l_document)))
         IF (jexc <> 0) THEN
-            CustomizerUtil__m_insert_2__pOO = 0
+            CustomizerUtil__m_insert_2__pOO__xTransformInfoInterface_DomNodeInterface = 0
             EXIT FUNCTION
         END IF
-        l_documentString = XmlDocumentHelper__s_toString_1__hO((l_document))
+        l_documentString = XmlDocumentHelper__s_toString_1__hO__xDocument((l_document))
         IF (jexc <> 0) THEN
-            CustomizerUtil__m_insert_2__pOO = 0
+            CustomizerUtil__m_insert_2__pOO__xTransformInfoInterface_DomNodeInterface = 0
             EXIT FUNCTION
         END IF
         l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            CustomizerUtil__m_insert_2__pOO = 0
+            CustomizerUtil__m_insert_2__pOO__xTransformInfoInterface_DomNodeInterface = 0
             EXIT FUNCTION
         END IF
         IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
             jdis = jm_append_1__hS((l_stringBuffer), jr_str("Total Views For Modification: "))
             IF (jexc <> 0) THEN
-                CustomizerUtil__m_insert_2__pOO = 0
+                CustomizerUtil__m_insert_2__pOO__xTransformInfoInterface_DomNodeInterface = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_appendint_1__hI((l_stringBuffer), jm_size_0((l_allViewsToBeModified)))
             IF (jexc <> 0) THEN
-                CustomizerUtil__m_insert_2__pOO = 0
+                CustomizerUtil__m_insert_2__pOO__xTransformInfoInterface_DomNodeInterface = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_append_1__hS((l_stringBuffer), jr_str(" New Xml/Data: "))
             IF (jexc <> 0) THEN
-                CustomizerUtil__m_insert_2__pOO = 0
+                CustomizerUtil__m_insert_2__pOO__xTransformInfoInterface_DomNodeInterface = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_append_1__hS((l_stringBuffer), (l_documentString))
             IF (jexc <> 0) THEN
-                CustomizerUtil__m_insert_2__pOO = 0
+                CustomizerUtil__m_insert_2__pOO__xTransformInfoInterface_DomNodeInterface = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_putF_3__hSOS(CustomizerUtil__uget_logUtil((this)), jm_toString_0((l_stringBuffer)), (this), jr_str("insert()"))
             IF (jexc <> 0) THEN
-                CustomizerUtil__m_insert_2__pOO = 0
+                CustomizerUtil__m_insert_2__pOO__xTransformInfoInterface_DomNodeInterface = 0
                 EXIT FUNCTION
             END IF
         END IF
         jdis = jm_setData_1__hS((l_transformInfoInterface), (l_documentString))
         IF (jexc <> 0) THEN
-            CustomizerUtil__m_insert_2__pOO = 0
+            CustomizerUtil__m_insert_2__pOO__xTransformInfoInterface_DomNodeInterface = 0
             EXIT FUNCTION
         END IF
         l_size = jm_size_0((l_allViewsToBeModified))
         IF (jexc <> 0) THEN
-            CustomizerUtil__m_insert_2__pOO = 0
+            CustomizerUtil__m_insert_2__pOO__xTransformInfoInterface_DomNodeInterface = 0
             EXIT FUNCTION
         END IF
         
@@ -395,20 +395,20 @@ FUNCTION CustomizerUtil__m_insert_2__pOO&& (this AS _INTEGER64, p_transformInfoI
                         EXIT DO
                     END IF
                 END IF
-                jdis = jm_write_2__hOS((this), (l_specifiedTransformInfoInterface), (l_documentString))
+                jdis = jm_write_2__hOS__xTransformInfoInterface_String((this), (l_specifiedTransformInfoInterface), (l_documentString))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            CustomizerUtil__m_insert_2__pOO = 0
+            CustomizerUtil__m_insert_2__pOO__xTransformInfoInterface_DomNodeInterface = 0
             EXIT FUNCTION
         END IF
-    CustomizerUtil__m_insert_2__pOO = 0
+    CustomizerUtil__m_insert_2__pOO__xTransformInfoInterface_DomNodeInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CustomizerUtil__m_write_2__pOS&& (this AS _INTEGER64, p_specifiedTransformInfoInterface AS _INTEGER64, p_documentString AS _INTEGER64)
+FUNCTION CustomizerUtil__m_write_2__pOS__xTransformInfoInterface_String&& (this AS _INTEGER64, p_specifiedTransformInfoInterface AS _INTEGER64, p_documentString AS _INTEGER64)
     DIM l_specifiedTransformInfoInterface AS _INTEGER64
     DIM l_documentString AS _INTEGER64
     DIM l_transformInfoEntityInterface AS _INTEGER64
@@ -417,29 +417,29 @@ FUNCTION CustomizerUtil__m_write_2__pOS&& (this AS _INTEGER64, p_specifiedTransf
         IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
             jdis = jm_putF_3__hSOS(CustomizerUtil__uget_logUtil((this)), jr_concat(jr_str("View Name: "), jm_getName_0((l_specifiedTransformInfoInterface))), (this), jr_str("write()"))
             IF (jexc <> 0) THEN
-                CustomizerUtil__m_write_2__pOS = 0
+                CustomizerUtil__m_write_2__pOS__xTransformInfoInterface_String = 0
                 EXIT FUNCTION
             END IF
         END IF
         l_transformInfoEntityInterface = TransformInfoEntityBuilder__s_getInstance_0
         IF (jexc <> 0) THEN
-            CustomizerUtil__m_write_2__pOS = 0
+            CustomizerUtil__m_write_2__pOS__xTransformInfoInterface_String = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setData_1__hS((l_specifiedTransformInfoInterface), (l_documentString))
         IF (jexc <> 0) THEN
-            CustomizerUtil__m_write_2__pOS = 0
+            CustomizerUtil__m_write_2__pOS__xTransformInfoInterface_String = 0
             EXIT FUNCTION
         END IF
         jdis = jm_update_1__hU((l_transformInfoEntityInterface), jm_toHashMap_0((l_specifiedTransformInfoInterface)))
         IF (jexc <> 0) THEN
-            CustomizerUtil__m_write_2__pOS = 0
+            CustomizerUtil__m_write_2__pOS__xTransformInfoInterface_String = 0
             EXIT FUNCTION
         END IF
-    CustomizerUtil__m_write_2__pOS = 0
+    CustomizerUtil__m_write_2__pOS__xTransformInfoInterface_String = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CustomizerUtil__m_getViewDataForComponentsInObjectConfig_1__pO&& (this AS _INTEGER64, p_transformInfoInterface AS _INTEGER64)
+FUNCTION CustomizerUtil__m_getViewDataForComponentsInObjectConfig_1__pO__xTransformInfoInterface&& (this AS _INTEGER64, p_transformInfoInterface AS _INTEGER64)
     DIM l_transformInfoInterface AS _INTEGER64
     DIM l_transformInfoObjectConfigInterface AS _INTEGER64
     DIM l_allViewsToBeModified AS _INTEGER64
@@ -455,28 +455,28 @@ FUNCTION CustomizerUtil__m_getViewDataForComponentsInObjectConfig_1__pO&& (this 
         IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
             jdis = jm_putF_3__hSOS(CustomizerUtil__uget_logUtil((this)), jr_concat(jr_str("View Name: "), jm_getName_0((l_transformInfoInterface))), (this), jr_str("getViewDataForComponentsInObjectConfig()"))
             IF (jexc <> 0) THEN
-                CustomizerUtil__m_getViewDataForComponentsInObjectConfig_1__pO = 0
+                CustomizerUtil__m_getViewDataForComponentsInObjectConfig_1__pO__xTransformInfoInterface = 0
                 EXIT FUNCTION
             END IF
         END IF
         l_transformInfoObjectConfigInterface = jm_getObjectConfigInterface_0((l_transformInfoInterface))
         IF (jexc <> 0) THEN
-            CustomizerUtil__m_getViewDataForComponentsInObjectConfig_1__pO = 0
+            CustomizerUtil__m_getViewDataForComponentsInObjectConfig_1__pO__xTransformInfoInterface = 0
             EXIT FUNCTION
         END IF
         l_allViewsToBeModified = jm_getGroupTransforms_0((l_transformInfoObjectConfigInterface))
         IF (jexc <> 0) THEN
-            CustomizerUtil__m_getViewDataForComponentsInObjectConfig_1__pO = 0
+            CustomizerUtil__m_getViewDataForComponentsInObjectConfig_1__pO__xTransformInfoInterface = 0
             EXIT FUNCTION
         END IF
         l_transformInfoEntityInterface = TransformInfoEntityBuilder__s_getInstance_0
         IF (jexc <> 0) THEN
-            CustomizerUtil__m_getViewDataForComponentsInObjectConfig_1__pO = 0
+            CustomizerUtil__m_getViewDataForComponentsInObjectConfig_1__pO__xTransformInfoInterface = 0
             EXIT FUNCTION
         END IF
         l_size = jm_size_0((l_allViewsToBeModified))
         IF (jexc <> 0) THEN
-            CustomizerUtil__m_getViewDataForComponentsInObjectConfig_1__pO = 0
+            CustomizerUtil__m_getViewDataForComponentsInObjectConfig_1__pO__xTransformInfoInterface = 0
             EXIT FUNCTION
         END IF
         
@@ -503,19 +503,19 @@ FUNCTION CustomizerUtil__m_getViewDataForComponentsInObjectConfig_1__pO&& (this 
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            CustomizerUtil__m_getViewDataForComponentsInObjectConfig_1__pO = jm_getDataDocument_0((l_specifiedTransformInfoInterface))
+            CustomizerUtil__m_getViewDataForComponentsInObjectConfig_1__pO__xTransformInfoInterface = jm_getDataDocument_0((l_specifiedTransformInfoInterface))
             EXIT FUNCTION
             LOOP
         IF (jexc <> 0) THEN
-            CustomizerUtil__m_getViewDataForComponentsInObjectConfig_1__pO = 0
+            CustomizerUtil__m_getViewDataForComponentsInObjectConfig_1__pO__xTransformInfoInterface = 0
             EXIT FUNCTION
         END IF
         jdis = jthrow(Exception__new_1(jr_str("No Components Specified in ObjectConfig")))
         IF (jexc <> 0) THEN
-            CustomizerUtil__m_getViewDataForComponentsInObjectConfig_1__pO = 0
+            CustomizerUtil__m_getViewDataForComponentsInObjectConfig_1__pO__xTransformInfoInterface = 0
             EXIT FUNCTION
         END IF
-    CustomizerUtil__m_getViewDataForComponentsInObjectConfig_1__pO = 0
+    CustomizerUtil__m_getViewDataForComponentsInObjectConfig_1__pO__xTransformInfoInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

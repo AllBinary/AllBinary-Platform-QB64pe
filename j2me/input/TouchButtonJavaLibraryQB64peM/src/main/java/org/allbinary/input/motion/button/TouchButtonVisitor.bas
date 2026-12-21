@@ -51,12 +51,12 @@ FUNCTION TouchButtonVisitor__new_0&&
     TouchButtonVisitor__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TouchButtonVisitor__m_process_2__pOS&& (this AS _INTEGER64, p_touchButtonInput AS _INTEGER64, p_string AS _INTEGER64)
+FUNCTION TouchButtonVisitor__m_process_2__pOS__xTouchButtonInput_String&& (this AS _INTEGER64, p_touchButtonInput AS _INTEGER64, p_string AS _INTEGER64)
     DIM l_touchButtonInput AS _INTEGER64
     DIM l_string AS _INTEGER64
     l_touchButtonInput = p_touchButtonInput
     l_string = p_string
-    TouchButtonVisitor__m_process_2__pOS = 0
+    TouchButtonVisitor__m_process_2__pOS__xTouchButtonInput_String = 0
     EXIT FUNCTION
 END FUNCTION
 

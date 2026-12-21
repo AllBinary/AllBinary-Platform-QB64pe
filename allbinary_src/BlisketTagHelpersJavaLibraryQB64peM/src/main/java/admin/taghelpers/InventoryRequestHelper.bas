@@ -59,7 +59,7 @@ FUNCTION InventoryRequestHelper__init_2&& (this AS _INTEGER64, p_propertiesHashM
             InventoryRequestHelper__init_2 = 0
             EXIT FUNCTION
         END IF
-        l_itemView = jm_getInventoryItemView_1__hO(InventoryItemViewParentTagHelper__s_getInstance_0, (l_inventoryTag))
+        l_itemView = jm_getInventoryItemView_1__hO__xHelperTag(InventoryItemViewParentTagHelper__s_getInstance_0, (l_inventoryTag))
         IF (jexc <> 0) THEN
             InventoryRequestHelper__init_2 = 0
             EXIT FUNCTION
@@ -99,7 +99,7 @@ FUNCTION InventoryRequestHelper__m_insert_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_insert_1__hO(jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0), (l_values))
+            jdis = jm_insert_1__hO__xBasicArrayList(jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0), (l_values))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

@@ -52,7 +52,7 @@ FUNCTION WeaponLayerCircularPool__new_0&&
     WeaponLayerCircularPool__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WeaponLayerCircularPool__m_getInstanceWeaponLayer_8__pOIIIIIOO&& (this AS _INTEGER64, p_sourceLayerInterface AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64, p_z AS _INTEGER64, p_angle AS _INTEGER64, p_otherAngle AS _INTEGER64, p_weaponProperties AS _INTEGER64, p_scoreable AS _INTEGER64)
+FUNCTION WeaponLayerCircularPool__m_getInstanceWeaponLayer_8__pOIIIIIOO__xAllBinaryLayer_int_int_int_int_int_WeaponProperties_ScoreableInterface&& (this AS _INTEGER64, p_sourceLayerInterface AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64, p_z AS _INTEGER64, p_angle AS _INTEGER64, p_otherAngle AS _INTEGER64, p_weaponProperties AS _INTEGER64, p_scoreable AS _INTEGER64)
     DIM l_sourceLayerInterface AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
@@ -72,22 +72,22 @@ FUNCTION WeaponLayerCircularPool__m_getInstanceWeaponLayer_8__pOIIIIIOO&& (this 
     l_scoreable = p_scoreable
         l_weaponLayer = AllBinaryLayerCircularPool__m_getNextInstance_0((this))
         IF (jexc <> 0) THEN
-            WeaponLayerCircularPool__m_getInstanceWeaponLayer_8__pOIIIIIOO = 0
+            WeaponLayerCircularPool__m_getInstanceWeaponLayer_8__pOIIIIIOO__xAllBinaryLayer_int_int_int_int_int_WeaponProperties_ScoreableInterface = 0
             EXIT FUNCTION
         END IF
         jdis = jm_initXYZ_3__hIII((l_weaponLayer), (l_x), (l_y), (l_z))
         IF (jexc <> 0) THEN
-            WeaponLayerCircularPool__m_getInstanceWeaponLayer_8__pOIIIIIOO = 0
+            WeaponLayerCircularPool__m_getInstanceWeaponLayer_8__pOIIIIIOO__xAllBinaryLayer_int_int_int_int_int_WeaponProperties_ScoreableInterface = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_init_5__hOIIOO((l_weaponLayer), (l_sourceLayerInterface), (l_angle), (l_otherAngle), (l_weaponProperties), (l_scoreable))
+        jdis = jm_init_5__hOIIOO__xAllBinaryLayer_int_int_WeaponProperties_ScoreableInterface((l_weaponLayer), (l_sourceLayerInterface), (l_angle), (l_otherAngle), (l_weaponProperties), (l_scoreable))
         IF (jexc <> 0) THEN
-            WeaponLayerCircularPool__m_getInstanceWeaponLayer_8__pOIIIIIOO = 0
+            WeaponLayerCircularPool__m_getInstanceWeaponLayer_8__pOIIIIIOO__xAllBinaryLayer_int_int_int_int_int_WeaponProperties_ScoreableInterface = 0
             EXIT FUNCTION
         END IF
-        WeaponLayerCircularPool__m_getInstanceWeaponLayer_8__pOIIIIIOO = l_weaponLayer
+        WeaponLayerCircularPool__m_getInstanceWeaponLayer_8__pOIIIIIOO__xAllBinaryLayer_int_int_int_int_int_WeaponProperties_ScoreableInterface = l_weaponLayer
         EXIT FUNCTION
-    WeaponLayerCircularPool__m_getInstanceWeaponLayer_8__pOIIIIIOO = 0
+    WeaponLayerCircularPool__m_getInstanceWeaponLayer_8__pOIIIIIOO__xAllBinaryLayer_int_int_int_int_int_WeaponProperties_ScoreableInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

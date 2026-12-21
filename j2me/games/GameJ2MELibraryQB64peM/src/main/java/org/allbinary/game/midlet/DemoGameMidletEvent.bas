@@ -58,22 +58,22 @@ FUNCTION DemoGameMidletEvent__new_2&& (p_anyType AS _INTEGER64, p_demoGameMidlet
     DemoGameMidletEvent__new_2 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DemoGameMidletEvent__m_init_1__pO&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
+FUNCTION DemoGameMidletEvent__m_init_1__pO__xAny&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     l_anyType = p_anyType
-        jdis = jm_setSource_1__hO((this), (l_anyType))
+        jdis = jm_setSource_1__hO__xAny((this), (l_anyType))
         IF (jexc <> 0) THEN
-            DemoGameMidletEvent__m_init_1__pO = 0
+            DemoGameMidletEvent__m_init_1__pO__xAny = 0
             EXIT FUNCTION
         END IF
-    DemoGameMidletEvent__m_init_1__pO = 0
+    DemoGameMidletEvent__m_init_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DemoGameMidletEvent__m_setDemoGameMidletState_1__pO&& (this AS _INTEGER64, p_demoGameMidletState AS _INTEGER64)
+FUNCTION DemoGameMidletEvent__m_setDemoGameMidletState_1__pO__xDemoGameMidletState&& (this AS _INTEGER64, p_demoGameMidletState AS _INTEGER64)
     DIM l_demoGameMidletState AS _INTEGER64
     l_demoGameMidletState = p_demoGameMidletState
         jdis = DemoGameMidletEvent__uset_demoGameMidletState((this), (l_demoGameMidletState))
-    DemoGameMidletEvent__m_setDemoGameMidletState_1__pO = 0
+    DemoGameMidletEvent__m_setDemoGameMidletState_1__pO__xDemoGameMidletState = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DemoGameMidletEvent__m_getDemoGameMidletState_0&& (this AS _INTEGER64)

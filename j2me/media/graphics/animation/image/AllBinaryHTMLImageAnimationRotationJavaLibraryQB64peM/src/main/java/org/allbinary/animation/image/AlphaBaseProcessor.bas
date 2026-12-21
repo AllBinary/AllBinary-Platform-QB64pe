@@ -71,7 +71,7 @@ FUNCTION AlphaBaseProcessor__s_getInstance_0&&
     AlphaBaseProcessor__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AlphaBaseProcessor__m_setAlpha_4__pOOOI&& (this AS _INTEGER64, p_imageModifierUtil AS _INTEGER64, p_originalImage AS _INTEGER64, p_imageToShow AS _INTEGER64, p_alpha AS _INTEGER64)
+FUNCTION AlphaBaseProcessor__m_setAlpha_4__pOOOI__xImageModifierUtil_Image_Image_int&& (this AS _INTEGER64, p_imageModifierUtil AS _INTEGER64, p_originalImage AS _INTEGER64, p_imageToShow AS _INTEGER64, p_alpha AS _INTEGER64)
     DIM l_imageModifierUtil AS _INTEGER64
     DIM l_originalImage AS _INTEGER64
     DIM l_imageToShow AS _INTEGER64
@@ -80,7 +80,7 @@ FUNCTION AlphaBaseProcessor__m_setAlpha_4__pOOOI&& (this AS _INTEGER64, p_imageM
     l_originalImage = p_originalImage
     l_imageToShow = p_imageToShow
     l_alpha = p_alpha
-    AlphaBaseProcessor__m_setAlpha_4__pOOOI = 0
+    AlphaBaseProcessor__m_setAlpha_4__pOOOI__xImageModifierUtil_Image_Image_int = 0
     EXIT FUNCTION
 END FUNCTION
 

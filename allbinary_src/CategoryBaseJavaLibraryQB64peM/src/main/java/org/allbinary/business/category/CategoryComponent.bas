@@ -78,10 +78,10 @@ FUNCTION CategoryComponent__m_getTransformInfoInterface_0&& (this AS _INTEGER64)
     CategoryComponent__m_getTransformInfoInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CategoryComponent__m_setTransformDocumentInterface_1__pO&& (this AS _INTEGER64, p_viewDocumentInterface AS _INTEGER64)
+FUNCTION CategoryComponent__m_setTransformDocumentInterface_1__pO__xTransformDocumentInterface&& (this AS _INTEGER64, p_viewDocumentInterface AS _INTEGER64)
     DIM l_viewDocumentInterface AS _INTEGER64
     l_viewDocumentInterface = p_viewDocumentInterface
-    CategoryComponent__m_setTransformDocumentInterface_1__pO = 0
+    CategoryComponent__m_setTransformDocumentInterface_1__pO__xTransformDocumentInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CategoryComponent__m_toXmlDoc_0&& (this AS _INTEGER64)
@@ -91,7 +91,7 @@ FUNCTION CategoryComponent__m_toXmlDoc_0&& (this AS _INTEGER64)
             CategoryComponent__m_toXmlDoc_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hU((l_document), jm_toXmlNode_1__hO(CategoryView__new_1(jm_getCategoryInterface_0((this))), (l_document)))
+        jdis = jm_appendChild_1__hU((l_document), jm_toXmlNode_1__hO__xDocument(CategoryView__new_1(jm_getCategoryInterface_0((this))), (l_document)))
         IF (jexc <> 0) THEN
             CategoryComponent__m_toXmlDoc_0 = 0
             EXIT FUNCTION

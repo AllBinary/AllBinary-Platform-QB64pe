@@ -74,22 +74,22 @@ FUNCTION MeteredGameObject__init_4&& (this AS _INTEGER64, p_bufferedImage AS _IN
         EXIT FUNCTION
     END IF
     jdis = MeteredGameObject__initFields((this))
-        jdis = jm_setRatios_1__hA((this), jr_newArray(jr_alen((l_bufferedImage))))
+        jdis = jm_setRatios_1__hA__xDoubleA((this), jr_newArray(jr_alen((l_bufferedImage))))
         IF (jexc <> 0) THEN
             MeteredGameObject__init_4 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setMinX_1__hO((this), (l_minX))
+        jdis = jm_setMinX_1__hO__xInteger((this), (l_minX))
         IF (jexc <> 0) THEN
             MeteredGameObject__init_4 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setMaxX_1__hO((this), (l_maxX))
+        jdis = jm_setMaxX_1__hO__xInteger((this), (l_maxX))
         IF (jexc <> 0) THEN
             MeteredGameObject__init_4 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setY_1__hO((this), (l_y))
+        jdis = jm_setY_1__hO__xInteger((this), (l_y))
         IF (jexc <> 0) THEN
             MeteredGameObject__init_4 = 0
             EXIT FUNCTION
@@ -282,11 +282,11 @@ FUNCTION MeteredGameObject__m_toString_0&& (this AS _INTEGER64)
     MeteredGameObject__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MeteredGameObject__m_setRatios_1__pA&& (this AS _INTEGER64, p_ratios AS _INTEGER64)
+FUNCTION MeteredGameObject__m_setRatios_1__pA__xDoubleA&& (this AS _INTEGER64, p_ratios AS _INTEGER64)
     DIM l_ratios AS _INTEGER64
     l_ratios = p_ratios
         jdis = MeteredGameObject__uset_ratios((this), (l_ratios))
-    MeteredGameObject__m_setRatios_1__pA = 0
+    MeteredGameObject__m_setRatios_1__pA__xDoubleA = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MeteredGameObject__m_getMinX_0&& (this AS _INTEGER64)
@@ -295,11 +295,11 @@ FUNCTION MeteredGameObject__m_getMinX_0&& (this AS _INTEGER64)
     MeteredGameObject__m_getMinX_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MeteredGameObject__m_setMinX_1__pO&& (this AS _INTEGER64, p_minX AS _INTEGER64)
+FUNCTION MeteredGameObject__m_setMinX_1__pO__xInteger&& (this AS _INTEGER64, p_minX AS _INTEGER64)
     DIM l_minX AS _INTEGER64
     l_minX = p_minX
         jdis = MeteredGameObject__uset_minX((this), (l_minX))
-    MeteredGameObject__m_setMinX_1__pO = 0
+    MeteredGameObject__m_setMinX_1__pO__xInteger = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MeteredGameObject__m_getMaxX_0&& (this AS _INTEGER64)
@@ -308,11 +308,11 @@ FUNCTION MeteredGameObject__m_getMaxX_0&& (this AS _INTEGER64)
     MeteredGameObject__m_getMaxX_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MeteredGameObject__m_setMaxX_1__pO&& (this AS _INTEGER64, p_maxX AS _INTEGER64)
+FUNCTION MeteredGameObject__m_setMaxX_1__pO__xInteger&& (this AS _INTEGER64, p_maxX AS _INTEGER64)
     DIM l_maxX AS _INTEGER64
     l_maxX = p_maxX
         jdis = MeteredGameObject__uset_maxX((this), (l_maxX))
-    MeteredGameObject__m_setMaxX_1__pO = 0
+    MeteredGameObject__m_setMaxX_1__pO__xInteger = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MeteredGameObject__m_getY_0&& (this AS _INTEGER64)
@@ -321,11 +321,11 @@ FUNCTION MeteredGameObject__m_getY_0&& (this AS _INTEGER64)
     MeteredGameObject__m_getY_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MeteredGameObject__m_setY_1__pO&& (this AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION MeteredGameObject__m_setY_1__pO__xInteger&& (this AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_y AS _INTEGER64
     l_y = p_y
         jdis = MeteredGameObject__uset_y((this), (l_y))
-    MeteredGameObject__m_setY_1__pO = 0
+    MeteredGameObject__m_setY_1__pO__xInteger = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MeteredGameObject__m_getSize_0&& (this AS _INTEGER64)
@@ -334,11 +334,11 @@ FUNCTION MeteredGameObject__m_getSize_0&& (this AS _INTEGER64)
     MeteredGameObject__m_getSize_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MeteredGameObject__m_setSize_1__pO&& (this AS _INTEGER64, p_size AS _INTEGER64)
+FUNCTION MeteredGameObject__m_setSize_1__pO__xInteger&& (this AS _INTEGER64, p_size AS _INTEGER64)
     DIM l_size AS _INTEGER64
     l_size = p_size
         jdis = MeteredGameObject__uset_size((this), (l_size))
-    MeteredGameObject__m_setSize_1__pO = 0
+    MeteredGameObject__m_setSize_1__pO__xInteger = 0
     EXIT FUNCTION
 END FUNCTION
 

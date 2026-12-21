@@ -61,7 +61,7 @@ FUNCTION HighScoreCommandsBaseFactory__new_1&& (p_HIGH_SCORE_COMMANDS AS _INTEGE
     HighScoreCommandsBaseFactory__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HighScoreCommandsBaseFactory__m_isHighScoreCommand_1__pO&& (this AS _INTEGER64, p_command AS _INTEGER64)
+FUNCTION HighScoreCommandsBaseFactory__m_isHighScoreCommand_1__pO__xCommand&& (this AS _INTEGER64, p_command AS _INTEGER64)
     DIM l_command AS _INTEGER64
     DIM l_index AS _INTEGER64
     DIM jfirst_N69178 AS _INTEGER64
@@ -78,20 +78,20 @@ FUNCTION HighScoreCommandsBaseFactory__m_isHighScoreCommand_1__pO&& (this AS _IN
                     EXIT DO
                 END IF
             IF (l_command = jr_aget(HighScoreCommandsBaseFactory__uget_HIGH_SCORE_COMMANDS((this)), (l_index))) THEN
-                HighScoreCommandsBaseFactory__m_isHighScoreCommand_1__pO = 1
+                HighScoreCommandsBaseFactory__m_isHighScoreCommand_1__pO__xCommand = 1
                 EXIT FUNCTION
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            HighScoreCommandsBaseFactory__m_isHighScoreCommand_1__pO = 0
+            HighScoreCommandsBaseFactory__m_isHighScoreCommand_1__pO__xCommand = 0
             EXIT FUNCTION
         END IF
-        HighScoreCommandsBaseFactory__m_isHighScoreCommand_1__pO = 0
+        HighScoreCommandsBaseFactory__m_isHighScoreCommand_1__pO__xCommand = 0
         EXIT FUNCTION
-    HighScoreCommandsBaseFactory__m_isHighScoreCommand_1__pO = 0
+    HighScoreCommandsBaseFactory__m_isHighScoreCommand_1__pO__xCommand = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HighScoreCommandsBaseFactory__m_getIndex_1__pO&& (this AS _INTEGER64, p_command AS _INTEGER64)
+FUNCTION HighScoreCommandsBaseFactory__m_getIndex_1__pO__xCommand&& (this AS _INTEGER64, p_command AS _INTEGER64)
     DIM l_command AS _INTEGER64
     DIM l_index AS _INTEGER64
     DIM jfirst_N69381 AS _INTEGER64
@@ -108,20 +108,20 @@ FUNCTION HighScoreCommandsBaseFactory__m_getIndex_1__pO&& (this AS _INTEGER64, p
                     EXIT DO
                 END IF
             IF (l_command = jr_aget(HighScoreCommandsBaseFactory__uget_HIGH_SCORE_COMMANDS((this)), (l_index))) THEN
-                HighScoreCommandsBaseFactory__m_getIndex_1__pO = l_index
+                HighScoreCommandsBaseFactory__m_getIndex_1__pO__xCommand = l_index
                 EXIT FUNCTION
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            HighScoreCommandsBaseFactory__m_getIndex_1__pO = 0
+            HighScoreCommandsBaseFactory__m_getIndex_1__pO__xCommand = 0
             EXIT FUNCTION
         END IF
         jdis = jthrow(Exception__new_1(jr_str("No Such Command")))
         IF (jexc <> 0) THEN
-            HighScoreCommandsBaseFactory__m_getIndex_1__pO = 0
+            HighScoreCommandsBaseFactory__m_getIndex_1__pO__xCommand = 0
             EXIT FUNCTION
         END IF
-    HighScoreCommandsBaseFactory__m_getIndex_1__pO = 0
+    HighScoreCommandsBaseFactory__m_getIndex_1__pO__xCommand = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -67,7 +67,7 @@ FUNCTION EmulatorCustomRenderer__new_0&&
     EmulatorCustomRenderer__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION EmulatorCustomRenderer__m_onSurfaceCreated_2__pOO&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_eglConfig AS _INTEGER64)
+FUNCTION EmulatorCustomRenderer__m_onSurfaceCreated_2__pOO__xGL10_EGLConfig&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_eglConfig AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     DIM l_eglConfig AS _INTEGER64
     DIM l_initEmulatorFactory AS _INTEGER64
@@ -77,12 +77,12 @@ FUNCTION EmulatorCustomRenderer__m_onSurfaceCreated_2__pOO&& (this AS _INTEGER64
     l_eglConfig = p_eglConfig
         jdis = jm_putF_3__hSOS(EmulatorCustomRenderer__uget_logUtil((this)), jgetf_START(EmulatorCustomRenderer__uget_commonStrings((this))), (this), jgetf_ON_SURFACE_CREATED(EmulatorCustomRenderer__uget_renderStrings((this))))
         IF (jexc <> 0) THEN
-            EmulatorCustomRenderer__m_onSurfaceCreated_2__pOO = 0
+            EmulatorCustomRenderer__m_onSurfaceCreated_2__pOO__xGL10_EGLConfig = 0
             EXIT FUNCTION
         END IF
         l_initEmulatorFactory = InitEmulatorFactory__s_getInstance_0
         IF (jexc <> 0) THEN
-            EmulatorCustomRenderer__m_onSurfaceCreated_2__pOO = 0
+            EmulatorCustomRenderer__m_onSurfaceCreated_2__pOO__xGL10_EGLConfig = 0
             EXIT FUNCTION
         END IF
         IF (jnot(jm_isInitEmulator_0((l_initEmulatorFactory))) <> 0) THEN
@@ -108,16 +108,16 @@ FUNCTION EmulatorCustomRenderer__m_onSurfaceCreated_2__pOO&& (this AS _INTEGER64
                 jexc = 0
                 jdis = jm_put_4__hSOSU(EmulatorCustomRenderer__uget_logUtil((this)), jgetf_EXCEPTION(EmulatorCustomRenderer__uget_commonStrings((this))), (this), jgetf_ON_SURFACE_CREATED(EmulatorCustomRenderer__uget_renderStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
-                    EmulatorCustomRenderer__m_onSurfaceCreated_2__pOO = 0
+                    EmulatorCustomRenderer__m_onSurfaceCreated_2__pOO__xGL10_EGLConfig = 0
                     EXIT FUNCTION
                 END IF
             END IF
             IF (jexc <> 0) THEN
-                EmulatorCustomRenderer__m_onSurfaceCreated_2__pOO = 0
+                EmulatorCustomRenderer__m_onSurfaceCreated_2__pOO__xGL10_EGLConfig = 0
                 EXIT FUNCTION
             END IF
         END IF
-    EmulatorCustomRenderer__m_onSurfaceCreated_2__pOO = 0
+    EmulatorCustomRenderer__m_onSurfaceCreated_2__pOO__xGL10_EGLConfig = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -108,18 +108,18 @@ FUNCTION TouchButtonsPaintableComposite__new_2&& (p_inputMappingInterface AS _IN
     TouchButtonsPaintableComposite__new_2 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TouchButtonsPaintableComposite__m_onEvent_1__pO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
+FUNCTION TouchButtonsPaintableComposite__m_onEvent_1__pO__xAllBinaryEventObject&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     l_eventObject = p_eventObject
         jdis = ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0), (this))
         IF (jexc <> 0) THEN
-            TouchButtonsPaintableComposite__m_onEvent_1__pO = 0
+            TouchButtonsPaintableComposite__m_onEvent_1__pO__xAllBinaryEventObject = 0
             EXIT FUNCTION
         END IF
-    TouchButtonsPaintableComposite__m_onEvent_1__pO = 0
+    TouchButtonsPaintableComposite__m_onEvent_1__pO__xAllBinaryEventObject = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TouchButtonsPaintableComposite__m_onCompleteMotionGestureInputEvent_1__pO&& (this AS _INTEGER64, p_completeMotionGestureInputEvent AS _INTEGER64)
+FUNCTION TouchButtonsPaintableComposite__m_onCompleteMotionGestureInputEvent_1__pO__xCompleteMotionGestureInputEvent&& (this AS _INTEGER64, p_completeMotionGestureInputEvent AS _INTEGER64)
     DIM l_completeMotionGestureInputEvent AS _INTEGER64
     DIM l_touchMotionGestureFactory AS _INTEGER64
     DIM l_gameKeyCompleteMotionGestureInputEvent AS _INTEGER64
@@ -151,7 +151,7 @@ FUNCTION TouchButtonsPaintableComposite__m_onCompleteMotionGestureInputEvent_1__
                     EXIT DO
                 END IF
                 jdis = TouchButtonsPaintableComposite__uset_released((this), 1)
-                TouchButtonsPaintableComposite__m_onCompleteMotionGestureInputEvent_1__pO = 0
+                TouchButtonsPaintableComposite__m_onCompleteMotionGestureInputEvent_1__pO__xCompleteMotionGestureInputEvent = 0
                 EXIT FUNCTION
             END IF
             IF ((l_motionGestureInput = jgetf_NO_MOTION(TouchMotionGestureFactory__s_getInstance_0)) _ANDALSO (jnot(jm_isTimeTNT_0(TouchButtonsPaintableComposite__uget_timeHelper((this)))) <> 0)) THEN
@@ -159,7 +159,7 @@ FUNCTION TouchButtonsPaintableComposite__m_onCompleteMotionGestureInputEvent_1__
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                TouchButtonsPaintableComposite__m_onCompleteMotionGestureInputEvent_1__pO = 0
+                TouchButtonsPaintableComposite__m_onCompleteMotionGestureInputEvent_1__pO__xCompleteMotionGestureInputEvent = 0
                 EXIT FUNCTION
             END IF
             IF (jnot(TouchButtonsPaintableComposite__uget_released((this))) <> 0) THEN
@@ -167,15 +167,15 @@ FUNCTION TouchButtonsPaintableComposite__m_onCompleteMotionGestureInputEvent_1__
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                TouchButtonsPaintableComposite__m_onCompleteMotionGestureInputEvent_1__pO = 0
+                TouchButtonsPaintableComposite__m_onCompleteMotionGestureInputEvent_1__pO__xCompleteMotionGestureInputEvent = 0
                 EXIT FUNCTION
             END IF
             jdis = TouchButtonsPaintableComposite__uset_released((this), 0)
-            jdis = jm_putF_3__hSOS(TouchButtonsPaintableComposite__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("GameKey: ")), jm_toString_1__hO(StringUtil__s_getInstance_0, (l_gameKey))), jr_str(" MotionGestureInput: ")), jm_toString_1__hO(StringUtil__s_getInstance_0, (l_motionGestureInput)))), (this), TouchButtonsPaintableComposite__uget_METHOD_NAME((this)))
+            jdis = jm_putF_3__hSOS(TouchButtonsPaintableComposite__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("GameKey: ")), jm_toString_1__hO__xGameKey(StringUtil__s_getInstance_0, (l_gameKey))), jr_str(" MotionGestureInput: ")), jm_toString_1__hO__xMotionGestureInput(StringUtil__s_getInstance_0, (l_motionGestureInput)))), (this), TouchButtonsPaintableComposite__uget_METHOD_NAME((this)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_processInputMapping_2__hOO(TouchButtonsPaintableComposite__uget_inputMappingInterface((this)), (l_gameKey), (l_motionGestureInput))
+            jdis = jm_processInputMapping_2__hOO__xGameKey_MotionGestureInput(TouchButtonsPaintableComposite__uget_inputMappingInterface((this)), (l_gameKey), (l_motionGestureInput))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -186,15 +186,15 @@ FUNCTION TouchButtonsPaintableComposite__m_onCompleteMotionGestureInputEvent_1__
             jexc = 0
             jdis = jm_put_4__hSOSU(TouchButtonsPaintableComposite__uget_logUtil((this)), jgetf_EXCEPTION(TouchButtonsPaintableComposite__uget_commonStrings((this))), (this), TouchButtonsPaintableComposite__uget_METHOD_NAME((this)), (l_e))
             IF (jexc <> 0) THEN
-                TouchButtonsPaintableComposite__m_onCompleteMotionGestureInputEvent_1__pO = 0
+                TouchButtonsPaintableComposite__m_onCompleteMotionGestureInputEvent_1__pO__xCompleteMotionGestureInputEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            TouchButtonsPaintableComposite__m_onCompleteMotionGestureInputEvent_1__pO = 0
+            TouchButtonsPaintableComposite__m_onCompleteMotionGestureInputEvent_1__pO__xCompleteMotionGestureInputEvent = 0
             EXIT FUNCTION
         END IF
-    TouchButtonsPaintableComposite__m_onCompleteMotionGestureInputEvent_1__pO = 0
+    TouchButtonsPaintableComposite__m_onCompleteMotionGestureInputEvent_1__pO__xCompleteMotionGestureInputEvent = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TouchButtonsPaintableComposite__m_process_0&& (this AS _INTEGER64)

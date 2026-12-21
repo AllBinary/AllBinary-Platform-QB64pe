@@ -180,27 +180,27 @@ FUNCTION Layer__m_isVisible_0&& (this AS _INTEGER64)
     Layer__m_isVisible_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Layer__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION Layer__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
     DIM l_canvasStrings AS _INTEGER64
     l_graphics = p_graphics
         l_commonStrings = CommonStrings__s_getInstance_0
         IF (jexc <> 0) THEN
-            Layer__m_paint_1__pO = 0
+            Layer__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_canvasStrings = CanvasStrings__s_getInstance_0
         IF (jexc <> 0) THEN
-            Layer__m_paint_1__pO = 0
+            Layer__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = jm_putF_3__hSOS(Layer__uget_logUtil((this)), jgetf_NOT_IMPLEMENTED((l_commonStrings)), (this), jgetf_PAINT((l_canvasStrings)))
         IF (jexc <> 0) THEN
-            Layer__m_paint_1__pO = 0
+            Layer__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    Layer__m_paint_1__pO = 0
+    Layer__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Layer__m_setLayerWidth_1__pI&& (this AS _INTEGER64, p_width AS _INTEGER64)
@@ -231,10 +231,10 @@ FUNCTION Layer__m_setLayerHeight_1__pI&& (this AS _INTEGER64, p_height AS _INTEG
     Layer__m_setLayerHeight_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Layer__m_toStringAppend_1__pO&& (this AS _INTEGER64, p_stringBuffer AS _INTEGER64)
+FUNCTION Layer__m_toStringAppend_1__pO__xStringMaker&& (this AS _INTEGER64, p_stringBuffer AS _INTEGER64)
     DIM l_stringBuffer AS _INTEGER64
     l_stringBuffer = p_stringBuffer
-    Layer__m_toStringAppend_1__pO = 0
+    Layer__m_toStringAppend_1__pO__xStringMaker = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -97,93 +97,93 @@ FUNCTION TextAnimation__new_2&& (p_text AS _INTEGER64, p_animationBehavior AS _I
     TextAnimation__new_2 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TextAnimation__m_updateMeasurement_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION TextAnimation__m_updateMeasurement_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_font AS _INTEGER64
     DIM l_adjustedFontHeight AS _INTEGER64
     l_graphics = p_graphics
         l_font = jm_getFont_0((l_graphics))
         IF (jexc <> 0) THEN
-            TextAnimation__m_updateMeasurement_1__pO = 0
+            TextAnimation__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = TextAnimation__uset_fontHeight((this), jm_getHeight_0((l_font)))
         IF (jexc <> 0) THEN
-            TextAnimation__m_updateMeasurement_1__pO = 0
+            TextAnimation__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_adjustedFontHeight = jr_d2i(jd((0.0# - jf((jd((jf(jl2d(TextAnimation__uget_fontHeight((this)))) * jf(jd(2.00#)))))))))
         jdis = TextAnimation__uset_offsetY((this), _IIF((jm_isJOGL_0(SWTJOGLProcessor__s_getInstance_0) <> 0), l_adjustedFontHeight, 0))
         IF (jexc <> 0) THEN
-            TextAnimation__m_updateMeasurement_1__pO = 0
+            TextAnimation__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = jm_onMeasure_0(TextAnimation__uget_textChangeListener((this)))
         IF (jexc <> 0) THEN
-            TextAnimation__m_updateMeasurement_1__pO = 0
+            TextAnimation__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = TextAnimation__uset_textChangeListener((this), TextChangeListener__s_getInstance_0)
         IF (jexc <> 0) THEN
-            TextAnimation__m_updateMeasurement_1__pO = 0
+            TextAnimation__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = TextAnimation__uset_myFontProcessor((this), MyFontProcessor__s_getInstance_0)
         IF (jexc <> 0) THEN
-            TextAnimation__m_updateMeasurement_1__pO = 0
+            TextAnimation__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    TextAnimation__m_updateMeasurement_1__pO = 0
+    TextAnimation__m_updateMeasurement_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TextAnimation__m_nextFrame_0&& (this AS _INTEGER64)
     TextAnimation__m_nextFrame_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TextAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION TextAnimation__m_paintXY_3__pOII__xGraphics_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-        jdis = jm_process_1__hO(TextAnimation__uget_myFontProcessor((this)), (l_graphics))
+        jdis = jm_process_1__hO__xGraphics(TextAnimation__uget_myFontProcessor((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            TextAnimation__m_paintXY_3__pOII = 0
+            TextAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_paintXYNoUpdate_3__hOII((this), (l_graphics), (l_x), (l_y))
+        jdis = jm_paintXYNoUpdate_3__hOII__xGraphics_int_int((this), (l_graphics), (l_x), (l_y))
         IF (jexc <> 0) THEN
-            TextAnimation__m_paintXY_3__pOII = 0
+            TextAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
-    TextAnimation__m_paintXY_3__pOII = 0
+    TextAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TextAnimation__m_paintXYNoUpdate_3__pOII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION TextAnimation__m_paintXYNoUpdate_3__pOII__xGraphics_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N77416 AS _INTEGER64
+    DIM jfirst_N77461 AS _INTEGER64
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
         jdis = jm_setBasicColorP3_3__hOUI(TextAnimation__uget_basicSetColorUtil((this)), (l_graphics), jm_getBasicColorP_0((this)), jm_getColor_0((this)))
         IF (jexc <> 0) THEN
-            TextAnimation__m_paintXYNoUpdate_3__pOII = 0
+            TextAnimation__m_paintXYNoUpdate_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
         l_size = jr_alen(TextAnimation__uget_textArrayP((this)))
         
             l_index = 0
-            jfirst_N77416 = -1
+            jfirst_N77461 = -1
             DO
-                IF (NOT jfirst_N77416) THEN
+                IF (NOT jfirst_N77461) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N77416 = 0
+                jfirst_N77461 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -193,24 +193,24 @@ FUNCTION TextAnimation__m_paintXYNoUpdate_3__pOII&& (this AS _INTEGER64, p_graph
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            TextAnimation__m_paintXYNoUpdate_3__pOII = 0
+            TextAnimation__m_paintXYNoUpdate_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
-    TextAnimation__m_paintXYNoUpdate_3__pOII = 0
+    TextAnimation__m_paintXYNoUpdate_3__pOII__xGraphics_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TextAnimation__m_setTextWithOnMeasure_2__pSO&& (this AS _INTEGER64, p_text AS _INTEGER64, p_textChangeListener AS _INTEGER64)
+FUNCTION TextAnimation__m_setTextWithOnMeasure_2__pSO__xString_TextChangeListener&& (this AS _INTEGER64, p_text AS _INTEGER64, p_textChangeListener AS _INTEGER64)
     DIM l_text AS _INTEGER64
     DIM l_textChangeListener AS _INTEGER64
     l_text = p_text
     l_textChangeListener = p_textChangeListener
         jdis = jm_setText_1__hS((this), (l_text))
         IF (jexc <> 0) THEN
-            TextAnimation__m_setTextWithOnMeasure_2__pSO = 0
+            TextAnimation__m_setTextWithOnMeasure_2__pSO__xString_TextChangeListener = 0
             EXIT FUNCTION
         END IF
         jdis = TextAnimation__uset_textChangeListener((this), (l_textChangeListener))
-    TextAnimation__m_setTextWithOnMeasure_2__pSO = 0
+    TextAnimation__m_setTextWithOnMeasure_2__pSO__xString_TextChangeListener = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TextAnimation__m_setText_1__pS&& (this AS _INTEGER64, p_text AS _INTEGER64)
@@ -221,7 +221,7 @@ FUNCTION TextAnimation__m_setText_1__pS&& (this AS _INTEGER64, p_text AS _INTEGE
     DIM l_endIndex AS _INTEGER64
     DIM l_textArray AS _INTEGER64
     DIM l_size AS _INTEGER64
-    DIM jfirst_N78489 AS _INTEGER64
+    DIM jfirst_N78534 AS _INTEGER64
     l_text = p_text
         l_list = BasicArrayListD__new_0
         IF (jexc <> 0) THEN
@@ -272,12 +272,12 @@ FUNCTION TextAnimation__m_setText_1__pS&& (this AS _INTEGER64, p_text AS _INTEGE
             END IF
             
                 l_index = 0
-                jfirst_N78489 = -1
+                jfirst_N78534 = -1
                 DO
-                    IF (NOT jfirst_N78489) THEN
+                    IF (NOT jfirst_N78534) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N78489 = 0
+                    jfirst_N78534 = 0
                     IF (NOT (l_index < l_size)) THEN
                         EXIT DO
                     END IF

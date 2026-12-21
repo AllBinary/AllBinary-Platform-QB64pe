@@ -143,7 +143,7 @@ FUNCTION BooleanUtil__m_isStringBoolean_1__pS&& (this AS _INTEGER64, p_booleanSt
     BooleanUtil__m_isStringBoolean_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BooleanUtil__m_toStringFromBooleanArray_1__pA&& (this AS _INTEGER64, p_booleanArray AS _INTEGER64)
+FUNCTION BooleanUtil__m_toStringFromBooleanArray_1__pA__xbooleanA&& (this AS _INTEGER64, p_booleanArray AS _INTEGER64)
     DIM l_booleanArray AS _INTEGER64
     DIM l_stringMaker AS _INTEGER64
     DIM l_size AS _INTEGER64
@@ -152,7 +152,7 @@ FUNCTION BooleanUtil__m_toStringFromBooleanArray_1__pA&& (this AS _INTEGER64, p_
     l_booleanArray = p_booleanArray
         l_stringMaker = StringMaker__new_0
         IF (jexc <> 0) THEN
-            BooleanUtil__m_toStringFromBooleanArray_1__pA = 0
+            BooleanUtil__m_toStringFromBooleanArray_1__pA__xbooleanA = 0
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_booleanArray))
@@ -173,12 +173,12 @@ FUNCTION BooleanUtil__m_toStringFromBooleanArray_1__pA&& (this AS _INTEGER64, p_
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            BooleanUtil__m_toStringFromBooleanArray_1__pA = 0
+            BooleanUtil__m_toStringFromBooleanArray_1__pA__xbooleanA = 0
             EXIT FUNCTION
         END IF
-        BooleanUtil__m_toStringFromBooleanArray_1__pA = jm_toString_0((l_stringMaker))
+        BooleanUtil__m_toStringFromBooleanArray_1__pA__xbooleanA = jm_toString_0((l_stringMaker))
         EXIT FUNCTION
-    BooleanUtil__m_toStringFromBooleanArray_1__pA = 0
+    BooleanUtil__m_toStringFromBooleanArray_1__pA__xbooleanA = 0
     EXIT FUNCTION
 END FUNCTION
 

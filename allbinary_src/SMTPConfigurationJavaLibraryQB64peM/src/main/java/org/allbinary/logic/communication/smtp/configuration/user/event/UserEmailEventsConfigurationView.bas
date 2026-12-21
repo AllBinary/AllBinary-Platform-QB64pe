@@ -67,7 +67,7 @@ FUNCTION UserEmailEventsConfigurationView__init_1&& (this AS _INTEGER64, p_node 
             UserEmailEventsConfigurationView__init_1 = 0
             EXIT FUNCTION
         END IF
-        l_emailEventConfigurationNodeVector = DomSearchHelper__s_getAllNodesNoThrow_2__hSO(UserEmailEventConfigurationData__sget_NAME, (l_childNodeList))
+        l_emailEventConfigurationNodeVector = DomSearchHelper__s_getAllNodesNoThrow_2__hSO__xString_NodeList(UserEmailEventConfigurationData__sget_NAME, (l_childNodeList))
         IF (jexc <> 0) THEN
             UserEmailEventsConfigurationView__init_1 = 0
             EXIT FUNCTION
@@ -151,7 +151,7 @@ FUNCTION UserEmailEventsConfigurationView__m_getUserEmailEventsConfigurationInte
     UserEmailEventsConfigurationView__m_getUserEmailEventsConfigurationInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION UserEmailEventsConfigurationView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION UserEmailEventsConfigurationView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_userEmailConfigurationMapping AS _INTEGER64
     DIM l_node AS _INTEGER64
@@ -167,34 +167,34 @@ FUNCTION UserEmailEventsConfigurationView__m_toXmlNode_1__pO&& (this AS _INTEGER
     l_document = p_document
         l_userEmailConfigurationMapping = UserEmailEventsConfigurationMapping__new_1(UserEmailEventsConfigurationView__uget_userEmailEventsConfigurationInterface((this)))
         IF (jexc <> 0) THEN
-            UserEmailEventsConfigurationView__m_toXmlNode_1__pO = 0
+            UserEmailEventsConfigurationView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_node = jm_createElement_1__hS((l_document), UserEmailEventsConfigurationData__sget_NAME)
         IF (jexc <> 0) THEN
-            UserEmailEventsConfigurationView__m_toXmlNode_1__pO = 0
+            UserEmailEventsConfigurationView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_emailEventHashMap = jm_getEventConfigurationHashMap_0(jm_getUserEmailEventsConfigurationInterface_0((this)))
         IF (jexc <> 0) THEN
-            UserEmailEventsConfigurationView__m_toXmlNode_1__pO = 0
+            UserEmailEventsConfigurationView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_set = jm_keySet_0((l_emailEventHashMap))
         IF (jexc <> 0) THEN
-            UserEmailEventsConfigurationView__m_toXmlNode_1__pO = 0
+            UserEmailEventsConfigurationView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
             jdis = jm_putF_3__hSOS(UserEmailEventsConfigurationView__uget_logUtil((this)), jr_concat(jr_str("Number Of Email Events Specified in file: "), jr_strOfLong(jm_size_0((l_set)))), (this), jgetf_CONSTRUCTOR(UserEmailEventsConfigurationView__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
-                UserEmailEventsConfigurationView__m_toXmlNode_1__pO = 0
+                UserEmailEventsConfigurationView__m_toXmlNode_1__pO__xDocument = 0
                 EXIT FUNCTION
             END IF
         END IF
         l_eventNameArray = jm_toArray_0((l_set))
         IF (jexc <> 0) THEN
-            UserEmailEventsConfigurationView__m_toXmlNode_1__pO = 0
+            UserEmailEventsConfigurationView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_eventNameArray))
@@ -221,18 +221,18 @@ FUNCTION UserEmailEventsConfigurationView__m_toXmlNode_1__pO&& (this AS _INTEGER
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO((l_userEmailEventConfigurationView), (l_document)))
+            jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO__xDocument((l_userEmailEventConfigurationView), (l_document)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            UserEmailEventsConfigurationView__m_toXmlNode_1__pO = 0
+            UserEmailEventsConfigurationView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        UserEmailEventsConfigurationView__m_toXmlNode_1__pO = l_node
+        UserEmailEventsConfigurationView__m_toXmlNode_1__pO__xDocument = l_node
         EXIT FUNCTION
-    UserEmailEventsConfigurationView__m_toXmlNode_1__pO = 0
+    UserEmailEventsConfigurationView__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 

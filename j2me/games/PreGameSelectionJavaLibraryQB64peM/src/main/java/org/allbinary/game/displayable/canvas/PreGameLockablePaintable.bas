@@ -63,7 +63,7 @@ FUNCTION PreGameLockablePaintable__new_2&& (p_paintableForm AS _INTEGER64, p_loc
     PreGameLockablePaintable__new_2 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PreGameLockablePaintable__m_paint_4__pOIII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_currentIndex AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION PreGameLockablePaintable__m_paint_4__pOIII__xGraphics_int_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_currentIndex AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_currentIndex AS _INTEGER64
     DIM l_x AS _INTEGER64
@@ -73,13 +73,13 @@ FUNCTION PreGameLockablePaintable__m_paint_4__pOIII&& (this AS _INTEGER64, p_gra
     l_x = p_x
     l_y = p_y
         IF ((jm_isLocked_0(LockedUtil__s_getInstance_0) <> 0) _ANDALSO (jm_getSelectedIndex_0(jm_getPaintableForm_0((this))) >= jm_getLockedIndex_0((this)))) THEN
-            jdis = jm_paintXY_3__hOII(jm_getAnimation_0((this)), (l_graphics), ji((jm_getDx_0(jm_getPaintableForm_0((this))) - PreGameLockablePaintable__uget_halfWidth((this)))), ji((jm_getDy_0(jm_getPaintableForm_0((this))) + 34)))
+            jdis = jm_paintXY_3__hOII__xGraphics_int_int(jm_getAnimation_0((this)), (l_graphics), ji((jm_getDx_0(jm_getPaintableForm_0((this))) - PreGameLockablePaintable__uget_halfWidth((this)))), ji((jm_getDy_0(jm_getPaintableForm_0((this))) + 34)))
             IF (jexc <> 0) THEN
-                PreGameLockablePaintable__m_paint_4__pOIII = 0
+                PreGameLockablePaintable__m_paint_4__pOIII__xGraphics_int_int_int = 0
                 EXIT FUNCTION
             END IF
         END IF
-    PreGameLockablePaintable__m_paint_4__pOIII = 0
+    PreGameLockablePaintable__m_paint_4__pOIII__xGraphics_int_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PreGameLockablePaintable__m_getPaintableForm_0&& (this AS _INTEGER64)

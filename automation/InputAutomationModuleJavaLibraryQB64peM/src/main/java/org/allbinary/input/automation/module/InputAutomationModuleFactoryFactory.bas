@@ -77,7 +77,7 @@ FUNCTION InputAutomationModuleFactoryFactory__init_2&& (this AS _INTEGER64, p_in
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_add_1__hO((this), (l_inputAutomationModuleConfiguration))
+            jdis = jm_add_1__hO__xInputAutomationModuleConfiguration((this), (l_inputAutomationModuleConfiguration))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -111,7 +111,7 @@ FUNCTION InputAutomationModuleFactoryFactory__new_2&& (p_inputAutomationModuleCo
     InputAutomationModuleFactoryFactory__new_2 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationModuleFactoryFactory__m_add_1__pO&& (this AS _INTEGER64, p_inputAutomationModuleConfiguration AS _INTEGER64)
+FUNCTION InputAutomationModuleFactoryFactory__m_add_1__pO__xInputAutomationModuleConfiguration&& (this AS _INTEGER64, p_inputAutomationModuleConfiguration AS _INTEGER64)
     DIM l_inputAutomationModuleConfiguration AS _INTEGER64
     DIM l_inputAutomationModuleInterface AS _INTEGER64
     DIM l_helpSet AS _INTEGER64
@@ -119,37 +119,37 @@ FUNCTION InputAutomationModuleFactoryFactory__m_add_1__pO&& (this AS _INTEGER64,
     l_inputAutomationModuleConfiguration = p_inputAutomationModuleConfiguration
         l_inputAutomationModuleInterface = jm_getInputAutomationModuleInterface_0((l_inputAutomationModuleConfiguration))
         IF (jexc <> 0) THEN
-            InputAutomationModuleFactoryFactory__m_add_1__pO = 0
+            InputAutomationModuleFactoryFactory__m_add_1__pO__xInputAutomationModuleConfiguration = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hSO(InputAutomationModuleFactoryFactory__uget_hashMap((this)), jm_getName_0((l_inputAutomationModuleConfiguration)), (l_inputAutomationModuleInterface))
+        jdis = jm_put_2__hSO__xString_InputAutomationModuleFactoryInterface(InputAutomationModuleFactoryFactory__uget_hashMap((this)), jm_getName_0((l_inputAutomationModuleConfiguration)), (l_inputAutomationModuleInterface))
         IF (jexc <> 0) THEN
-            InputAutomationModuleFactoryFactory__m_add_1__pO = 0
+            InputAutomationModuleFactoryFactory__m_add_1__pO__xInputAutomationModuleConfiguration = 0
             EXIT FUNCTION
         END IF
         jdis = jm_add_1__hS(InputAutomationModuleFactoryFactory__uget_defaultListModelHelper((this)), jm_getName_0((l_inputAutomationModuleConfiguration)))
         IF (jexc <> 0) THEN
-            InputAutomationModuleFactoryFactory__m_add_1__pO = 0
+            InputAutomationModuleFactoryFactory__m_add_1__pO__xInputAutomationModuleConfiguration = 0
             EXIT FUNCTION
         END IF
         l_helpSet = jm_getHelpSet_0((l_inputAutomationModuleInterface))
         IF (jexc <> 0) THEN
-            InputAutomationModuleFactoryFactory__m_add_1__pO = 0
+            InputAutomationModuleFactoryFactory__m_add_1__pO__xInputAutomationModuleConfiguration = 0
             EXIT FUNCTION
         END IF
-        IF (jnot(JavaHelpSetNotifier__s_isNotified_1__hO((l_helpSet))) <> 0) THEN
+        IF (jnot(JavaHelpSetNotifier__s_isNotified_1__hO__xHelpSet((l_helpSet))) <> 0) THEN
             l_helpSetEvent = HelpSetEvent__new_3((this), (l_helpSet), HelpSetEvent__sget_HELPSET_ADDED)
             IF (jexc <> 0) THEN
-                InputAutomationModuleFactoryFactory__m_add_1__pO = 0
+                InputAutomationModuleFactoryFactory__m_add_1__pO__xInputAutomationModuleConfiguration = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_helpSetAdded_1__hO(InputAutomationModuleFactoryFactory__uget_helpSetListenerInterface((this)), (l_helpSetEvent))
+            jdis = jm_helpSetAdded_1__hO__xHelpSetEvent(InputAutomationModuleFactoryFactory__uget_helpSetListenerInterface((this)), (l_helpSetEvent))
             IF (jexc <> 0) THEN
-                InputAutomationModuleFactoryFactory__m_add_1__pO = 0
+                InputAutomationModuleFactoryFactory__m_add_1__pO__xInputAutomationModuleConfiguration = 0
                 EXIT FUNCTION
             END IF
         END IF
-    InputAutomationModuleFactoryFactory__m_add_1__pO = 0
+    InputAutomationModuleFactoryFactory__m_add_1__pO__xInputAutomationModuleConfiguration = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputAutomationModuleFactoryFactory__m_getListModel_0&& (this AS _INTEGER64)

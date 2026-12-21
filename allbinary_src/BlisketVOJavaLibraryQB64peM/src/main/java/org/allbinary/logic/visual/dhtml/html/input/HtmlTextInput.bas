@@ -45,12 +45,12 @@ FUNCTION HtmlTextInput__init_4&& (this AS _INTEGER64, p_before AS _INTEGER64, p_
             EXIT FUNCTION
         END IF
         jdis = HtmlTextInput__initFields((this))
-        jdis = HtmlTextInput__u_setSize_1__hO((this), Integer__new_1(19))
+        jdis = HtmlTextInput__u_setSize_1__hO__xInteger((this), Integer__new_1(19))
         IF (jexc <> 0) THEN
             HtmlTextInput__init_4 = 0
             EXIT FUNCTION
         END IF
-        jdis = HtmlTextInput__u_setMaxLength_1__hO((this), Integer__new_1(60))
+        jdis = HtmlTextInput__u_setMaxLength_1__hO__xInteger((this), Integer__new_1(60))
         IF (jexc <> 0) THEN
             HtmlTextInput__init_4 = 0
             EXIT FUNCTION

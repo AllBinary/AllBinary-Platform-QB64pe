@@ -67,17 +67,17 @@ FUNCTION Advertisements__new_0&&
     Advertisements__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Advertisements__m_addPage_1__pO&& (this AS _INTEGER64, p_advertisementProcessorInterface AS _INTEGER64)
+FUNCTION Advertisements__m_addPage_1__pO__xAdvertisementProcessorInterface&& (this AS _INTEGER64, p_advertisementProcessorInterface AS _INTEGER64)
     DIM l_advertisementProcessorInterface AS _INTEGER64
     l_advertisementProcessorInterface = p_advertisementProcessorInterface
-        IF (jnot(jm_contains_1__hO(Advertisements__uget_pageList((this)), (l_advertisementProcessorInterface))) <> 0) THEN
-            jdis = jm_add_1__hO(Advertisements__uget_pageList((this)), (l_advertisementProcessorInterface))
+        IF (jnot(jm_contains_1__hO__xAdvertisementProcessorInterface(Advertisements__uget_pageList((this)), (l_advertisementProcessorInterface))) <> 0) THEN
+            jdis = jm_add_1__hO__xAdvertisementProcessorInterface(Advertisements__uget_pageList((this)), (l_advertisementProcessorInterface))
             IF (jexc <> 0) THEN
-                Advertisements__m_addPage_1__pO = 0
+                Advertisements__m_addPage_1__pO__xAdvertisementProcessorInterface = 0
                 EXIT FUNCTION
             END IF
         END IF
-    Advertisements__m_addPage_1__pO = 0
+    Advertisements__m_addPage_1__pO__xAdvertisementProcessorInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Advertisements__m_startRandomPage_0&& (this AS _INTEGER64)
@@ -168,17 +168,17 @@ FUNCTION Advertisements__m_stopAllPage_0&& (this AS _INTEGER64)
     Advertisements__m_stopAllPage_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Advertisements__m_addBanner_1__pO&& (this AS _INTEGER64, p_advertisementProcessorInterface AS _INTEGER64)
+FUNCTION Advertisements__m_addBanner_1__pO__xAdvertisementProcessorInterface&& (this AS _INTEGER64, p_advertisementProcessorInterface AS _INTEGER64)
     DIM l_advertisementProcessorInterface AS _INTEGER64
     l_advertisementProcessorInterface = p_advertisementProcessorInterface
-        IF (jnot(jm_contains_1__hO(Advertisements__uget_bannerList((this)), (l_advertisementProcessorInterface))) <> 0) THEN
-            jdis = jm_add_1__hO(Advertisements__uget_bannerList((this)), (l_advertisementProcessorInterface))
+        IF (jnot(jm_contains_1__hO__xAdvertisementProcessorInterface(Advertisements__uget_bannerList((this)), (l_advertisementProcessorInterface))) <> 0) THEN
+            jdis = jm_add_1__hO__xAdvertisementProcessorInterface(Advertisements__uget_bannerList((this)), (l_advertisementProcessorInterface))
             IF (jexc <> 0) THEN
-                Advertisements__m_addBanner_1__pO = 0
+                Advertisements__m_addBanner_1__pO__xAdvertisementProcessorInterface = 0
                 EXIT FUNCTION
             END IF
         END IF
-    Advertisements__m_addBanner_1__pO = 0
+    Advertisements__m_addBanner_1__pO__xAdvertisementProcessorInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Advertisements__m_startAll_0&& (this AS _INTEGER64)

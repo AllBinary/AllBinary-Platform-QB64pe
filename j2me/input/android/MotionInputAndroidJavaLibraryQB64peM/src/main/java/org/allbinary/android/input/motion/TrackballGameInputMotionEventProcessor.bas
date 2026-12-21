@@ -88,7 +88,7 @@ FUNCTION TrackballGameInputMotionEventProcessor__new_0&&
     TrackballGameInputMotionEventProcessor__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TrackballGameInputMotionEventProcessor__m_process_1__pO&& (this AS _INTEGER64, p_motionEvent AS _INTEGER64)
+FUNCTION TrackballGameInputMotionEventProcessor__m_process_1__pO__xMotionEvent&& (this AS _INTEGER64, p_motionEvent AS _INTEGER64)
     DIM l_motionEvent AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
@@ -132,15 +132,15 @@ FUNCTION TrackballGameInputMotionEventProcessor__m_process_1__pO&& (this AS _INT
             jexc = 0
             jdis = jm_put_4__hSOSU(TrackballGameInputMotionEventProcessor__uget_logUtil((this)), jgetf_EXCEPTION(TrackballGameInputMotionEventProcessor__uget_commonStrings((this))), (this), jgetf_PROCESS(TrackballGameInputMotionEventProcessor__uget_commonStrings((this))), (l_e))
             IF (jexc <> 0) THEN
-                TrackballGameInputMotionEventProcessor__m_process_1__pO = 0
+                TrackballGameInputMotionEventProcessor__m_process_1__pO__xMotionEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            TrackballGameInputMotionEventProcessor__m_process_1__pO = 0
+            TrackballGameInputMotionEventProcessor__m_process_1__pO__xMotionEvent = 0
             EXIT FUNCTION
         END IF
-    TrackballGameInputMotionEventProcessor__m_process_1__pO = 0
+    TrackballGameInputMotionEventProcessor__m_process_1__pO__xMotionEvent = 0
     EXIT FUNCTION
 END FUNCTION
 

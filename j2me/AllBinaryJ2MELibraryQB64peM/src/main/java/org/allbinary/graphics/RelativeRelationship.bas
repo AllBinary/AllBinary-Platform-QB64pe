@@ -110,11 +110,11 @@ FUNCTION RelativeRelationship__m_getTypesAllowedList_0&& (this AS _INTEGER64)
     RelativeRelationship__m_getTypesAllowedList_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RelativeRelationship__m_setTypesAllowedList_1__pO&& (this AS _INTEGER64, p_typesAllowedList AS _INTEGER64)
+FUNCTION RelativeRelationship__m_setTypesAllowedList_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_typesAllowedList AS _INTEGER64)
     DIM l_typesAllowedList AS _INTEGER64
     l_typesAllowedList = p_typesAllowedList
         jdis = RelativeRelationship__uset_typesAllowedList((this), (l_typesAllowedList))
-    RelativeRelationship__m_setTypesAllowedList_1__pO = 0
+    RelativeRelationship__m_setTypesAllowedList_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
 

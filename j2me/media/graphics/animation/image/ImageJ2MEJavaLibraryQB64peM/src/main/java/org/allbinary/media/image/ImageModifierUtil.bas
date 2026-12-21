@@ -71,7 +71,7 @@ FUNCTION ImageModifierUtil__s_getInstanceOrCreate_0&&
     ImageModifierUtil__s_getInstanceOrCreate_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageModifierUtil__m_setColor_4__pOOIO&& (this AS _INTEGER64, p_unusedOriginalImage AS _INTEGER64, p_image AS _INTEGER64, p_imageIndex AS _INTEGER64, p_basicColor AS _INTEGER64)
+FUNCTION ImageModifierUtil__m_setColor_4__pOOIO__xImage_Image_int_BasicColor&& (this AS _INTEGER64, p_unusedOriginalImage AS _INTEGER64, p_image AS _INTEGER64, p_imageIndex AS _INTEGER64, p_basicColor AS _INTEGER64)
     DIM l_unusedOriginalImage AS _INTEGER64
     DIM l_image AS _INTEGER64
     DIM l_imageIndex AS _INTEGER64
@@ -80,10 +80,10 @@ FUNCTION ImageModifierUtil__m_setColor_4__pOOIO&& (this AS _INTEGER64, p_unusedO
     l_image = p_image
     l_imageIndex = p_imageIndex
     l_basicColor = p_basicColor
-    ImageModifierUtil__m_setColor_4__pOOIO = 0
+    ImageModifierUtil__m_setColor_4__pOOIO__xImage_Image_int_BasicColor = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageModifierUtil__m_changeColor_4__pOOIO&& (this AS _INTEGER64, p_unusedOriginalImage AS _INTEGER64, p_image AS _INTEGER64, p_imageIndex AS _INTEGER64, p_basicColor AS _INTEGER64)
+FUNCTION ImageModifierUtil__m_changeColor_4__pOOIO__xImage_Image_int_BasicColor&& (this AS _INTEGER64, p_unusedOriginalImage AS _INTEGER64, p_image AS _INTEGER64, p_imageIndex AS _INTEGER64, p_basicColor AS _INTEGER64)
     DIM l_unusedOriginalImage AS _INTEGER64
     DIM l_image AS _INTEGER64
     DIM l_imageIndex AS _INTEGER64
@@ -92,10 +92,10 @@ FUNCTION ImageModifierUtil__m_changeColor_4__pOOIO&& (this AS _INTEGER64, p_unus
     l_image = p_image
     l_imageIndex = p_imageIndex
     l_basicColor = p_basicColor
-    ImageModifierUtil__m_changeColor_4__pOOIO = 0
+    ImageModifierUtil__m_changeColor_4__pOOIO__xImage_Image_int_BasicColor = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageModifierUtil__m_setAlpha_4__pOOII&& (this AS _INTEGER64, p_originalImage AS _INTEGER64, p_image AS _INTEGER64, p_imageIndex AS _INTEGER64, p_alphaInt AS _INTEGER64)
+FUNCTION ImageModifierUtil__m_setAlpha_4__pOOII__xImage_Image_int_int&& (this AS _INTEGER64, p_originalImage AS _INTEGER64, p_image AS _INTEGER64, p_imageIndex AS _INTEGER64, p_alphaInt AS _INTEGER64)
     DIM l_originalImage AS _INTEGER64
     DIM l_image AS _INTEGER64
     DIM l_imageIndex AS _INTEGER64
@@ -104,25 +104,25 @@ FUNCTION ImageModifierUtil__m_setAlpha_4__pOOII&& (this AS _INTEGER64, p_origina
     l_image = p_image
     l_imageIndex = p_imageIndex
     l_alphaInt = p_alphaInt
-    ImageModifierUtil__m_setAlpha_4__pOOII = 0
+    ImageModifierUtil__m_setAlpha_4__pOOII__xImage_Image_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageModifierUtil__m_getImageArray_1__pA&& (this AS _INTEGER64, p_originalImageArray AS _INTEGER64)
+FUNCTION ImageModifierUtil__m_getImageArray_1__pA__xImageA&& (this AS _INTEGER64, p_originalImageArray AS _INTEGER64)
     DIM l_originalImageArray AS _INTEGER64
     l_originalImageArray = p_originalImageArray
-        ImageModifierUtil__m_getImageArray_1__pA = l_originalImageArray
+        ImageModifierUtil__m_getImageArray_1__pA__xImageA = l_originalImageArray
         EXIT FUNCTION
-    ImageModifierUtil__m_getImageArray_1__pA = 0
+    ImageModifierUtil__m_getImageArray_1__pA__xImageA = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageModifierUtil__m_handleImage_3__pAIO&& (this AS _INTEGER64, p_imageArray AS _INTEGER64, p_index AS _INTEGER64, p_image AS _INTEGER64)
+FUNCTION ImageModifierUtil__m_handleImage_3__pAIO__xImageA_int_Image&& (this AS _INTEGER64, p_imageArray AS _INTEGER64, p_index AS _INTEGER64, p_image AS _INTEGER64)
     DIM l_imageArray AS _INTEGER64
     DIM l_index AS _INTEGER64
     DIM l_image AS _INTEGER64
     l_imageArray = p_imageArray
     l_index = p_index
     l_image = p_image
-    ImageModifierUtil__m_handleImage_3__pAIO = 0
+    ImageModifierUtil__m_handleImage_3__pAIO__xImageA_int_Image = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageModifierUtil__m_reset_0&& (this AS _INTEGER64)

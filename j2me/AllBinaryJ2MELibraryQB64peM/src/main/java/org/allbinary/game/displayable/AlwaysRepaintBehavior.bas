@@ -77,7 +77,7 @@ FUNCTION AlwaysRepaintBehavior__s_getInstance_0&&
     AlwaysRepaintBehavior__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AlwaysRepaintBehavior__m_repaint_1__pO&& (this AS _INTEGER64, p_canvas AS _INTEGER64)
+FUNCTION AlwaysRepaintBehavior__m_repaint_1__pO__xCanvas&& (this AS _INTEGER64, p_canvas AS _INTEGER64)
     DIM l_canvas AS _INTEGER64
     DIM l_features AS _INTEGER64
     DIM l_openGLFeatureFactory AS _INTEGER64
@@ -85,39 +85,39 @@ FUNCTION AlwaysRepaintBehavior__m_repaint_1__pO&& (this AS _INTEGER64, p_canvas 
     l_canvas = p_canvas
         l_features = Features__s_getInstance_0
         IF (jexc <> 0) THEN
-            AlwaysRepaintBehavior__m_repaint_1__pO = 0
+            AlwaysRepaintBehavior__m_repaint_1__pO__xCanvas = 0
             EXIT FUNCTION
         END IF
         l_openGLFeatureFactory = OpenGLFeatureFactory__s_getInstance_0
         IF (jexc <> 0) THEN
-            AlwaysRepaintBehavior__m_repaint_1__pO = 0
+            AlwaysRepaintBehavior__m_repaint_1__pO__xCanvas = 0
             EXIT FUNCTION
         END IF
         IF (jm_isFeature_1__hU((l_features), jgetf_OPENGL((l_openGLFeatureFactory))) <> 0) THEN
             jdis = jm_process_0(DisplayInfoSingleton__s_getInstance_0)
             IF (jexc <> 0) THEN
-                AlwaysRepaintBehavior__m_repaint_1__pO = 0
+                AlwaysRepaintBehavior__m_repaint_1__pO__xCanvas = 0
                 EXIT FUNCTION
             END IF
         ELSE
             l_thread = Thread__new_2(RepaintRunnable__new_1((l_canvas)), AlwaysRepaintBehavior__uget_NAME((this)))
             IF (jexc <> 0) THEN
-                AlwaysRepaintBehavior__m_repaint_1__pO = 0
+                AlwaysRepaintBehavior__m_repaint_1__pO__xCanvas = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_start_0((l_thread))
             IF (jexc <> 0) THEN
-                AlwaysRepaintBehavior__m_repaint_1__pO = 0
+                AlwaysRepaintBehavior__m_repaint_1__pO__xCanvas = 0
                 EXIT FUNCTION
             END IF
         END IF
-    AlwaysRepaintBehavior__m_repaint_1__pO = 0
+    AlwaysRepaintBehavior__m_repaint_1__pO__xCanvas = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AlwaysRepaintBehavior__m_onChangeRepaint_1__pO&& (this AS _INTEGER64, p_canvas AS _INTEGER64)
+FUNCTION AlwaysRepaintBehavior__m_onChangeRepaint_1__pO__xCanvas&& (this AS _INTEGER64, p_canvas AS _INTEGER64)
     DIM l_canvas AS _INTEGER64
     l_canvas = p_canvas
-    AlwaysRepaintBehavior__m_onChangeRepaint_1__pO = 0
+    AlwaysRepaintBehavior__m_onChangeRepaint_1__pO__xCanvas = 0
     EXIT FUNCTION
 END FUNCTION
 

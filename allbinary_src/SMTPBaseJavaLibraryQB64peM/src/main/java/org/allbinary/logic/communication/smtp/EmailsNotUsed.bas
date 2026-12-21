@@ -68,7 +68,7 @@ FUNCTION EmailsNotUsed__new_0&&
     EmailsNotUsed__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION EmailsNotUsed__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION EmailsNotUsed__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_node AS _INTEGER64
     DIM l_size AS _INTEGER64
@@ -109,12 +109,12 @@ FUNCTION EmailsNotUsed__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_emailNode = jm_toXmlNode_1__hO((l_email), (l_document))
+                l_emailNode = jm_toXmlNode_1__hO__xDocument((l_email), (l_document))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
                 IF (l_emailNode <> 0) THEN
-                    jdis = jm_appendChild_1__hO((l_node), (l_emailNode))
+                    jdis = jm_appendChild_1__hO__xNode((l_node), (l_emailNode))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -129,7 +129,7 @@ FUNCTION EmailsNotUsed__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _
                     EXIT DO
                 END IF
             END IF
-            EmailsNotUsed__m_toXmlNode_1__pO = l_node
+            EmailsNotUsed__m_toXmlNode_1__pO__xDocument = l_node
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -139,19 +139,19 @@ FUNCTION EmailsNotUsed__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(EmailsNotUsed__uget_logUtil((this)), jgetf_EXCEPTION(EmailsNotUsed__uget_commonStrings((this))), (this), jr_str("toXmlNode()"), (l_e))
                 IF (jexc <> 0) THEN
-                    EmailsNotUsed__m_toXmlNode_1__pO = 0
+                    EmailsNotUsed__m_toXmlNode_1__pO__xDocument = 0
                     EXIT FUNCTION
                 END IF
             END IF
             l_error = jr_str("Error Processing Order.  Please contact us if error persists.<p/>")
-            EmailsNotUsed__m_toXmlNode_1__pO = BasicErrorNodeUtil__s_get_2__hOS((l_document), (l_error))
+            EmailsNotUsed__m_toXmlNode_1__pO__xDocument = BasicErrorNodeUtil__s_get_2__hOS__xDocument_String((l_document), (l_error))
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            EmailsNotUsed__m_toXmlNode_1__pO = 0
+            EmailsNotUsed__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-    EmailsNotUsed__m_toXmlNode_1__pO = 0
+    EmailsNotUsed__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 

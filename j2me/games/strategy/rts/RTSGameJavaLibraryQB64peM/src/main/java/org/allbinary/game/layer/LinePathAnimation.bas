@@ -71,7 +71,7 @@ FUNCTION LinePathAnimation__s_getInstance_0&&
     LinePathAnimation__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LinePathAnimation__m_paint_4__pOOOO&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_point AS _INTEGER64, p_nextPoint AS _INTEGER64, p_tiledLayer AS _INTEGER64)
+FUNCTION LinePathAnimation__m_paint_4__pOOOO__xGraphics_GPoint_GPoint_Layer&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_point AS _INTEGER64, p_nextPoint AS _INTEGER64, p_tiledLayer AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_point AS _INTEGER64
     DIM l_nextPoint AS _INTEGER64
@@ -82,10 +82,10 @@ FUNCTION LinePathAnimation__m_paint_4__pOOOO&& (this AS _INTEGER64, p_graphics A
     l_tiledLayer = p_tiledLayer
         jdis = jm_drawLine_4__hIIII((l_graphics), jm_getX_0((l_nextPoint)), jm_getY_0((l_nextPoint)), jm_getX_0((l_point)), jm_getY_0((l_point)))
         IF (jexc <> 0) THEN
-            LinePathAnimation__m_paint_4__pOOOO = 0
+            LinePathAnimation__m_paint_4__pOOOO__xGraphics_GPoint_GPoint_Layer = 0
             EXIT FUNCTION
         END IF
-    LinePathAnimation__m_paint_4__pOOOO = 0
+    LinePathAnimation__m_paint_4__pOOOO__xGraphics_GPoint_GPoint_Layer = 0
     EXIT FUNCTION
 END FUNCTION
 

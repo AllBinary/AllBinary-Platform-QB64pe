@@ -80,18 +80,18 @@ FUNCTION RotationAnimationFactory__m_getInstance_1__pI&& (this AS _INTEGER64, p_
     RotationAnimationFactory__m_getInstance_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RotationAnimationFactory__m_getInstanceAnimation_1__pO&& (this AS _INTEGER64, p_animationInterface AS _INTEGER64)
+FUNCTION RotationAnimationFactory__m_getInstanceAnimation_1__pO__xAnimation&& (this AS _INTEGER64, p_animationInterface AS _INTEGER64)
     DIM l_animationInterface AS _INTEGER64
     l_animationInterface = p_animationInterface
-        RotationAnimationFactory__m_getInstanceAnimation_1__pO = NullRotationAnimation__s_createTotalAngle_3__hUIU(AngleInfo__s_getInstance_1__hI(RotationAnimationFactory__uget_angleIncrement((this))), RotationAnimationFactory__uget_totalAngle((this)), AnimationBehavior__s_getInstance_0)
+        RotationAnimationFactory__m_getInstanceAnimation_1__pO__xAnimation = NullRotationAnimation__s_createTotalAngle_3__hUIU(AngleInfo__s_getInstance_1__hI(RotationAnimationFactory__uget_angleIncrement((this))), RotationAnimationFactory__uget_totalAngle((this)), AnimationBehavior__s_getInstance_0)
         EXIT FUNCTION
-    RotationAnimationFactory__m_getInstanceAnimation_1__pO = 0
+    RotationAnimationFactory__m_getInstanceAnimation_1__pO__xAnimation = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RotationAnimationFactory__m_setInitialScale_1__pO&& (this AS _INTEGER64, p_scaleProperties AS _INTEGER64)
+FUNCTION RotationAnimationFactory__m_setInitialScale_1__pO__xScaleProperties&& (this AS _INTEGER64, p_scaleProperties AS _INTEGER64)
     DIM l_scaleProperties AS _INTEGER64
     l_scaleProperties = p_scaleProperties
-    RotationAnimationFactory__m_setInitialScale_1__pO = 0
+    RotationAnimationFactory__m_setInitialScale_1__pO__xScaleProperties = 0
     EXIT FUNCTION
 END FUNCTION
 

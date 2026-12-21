@@ -53,7 +53,7 @@ FUNCTION AllBinaryJ2METiledLayer__init_4&& (this AS _INTEGER64, p_dataId AS _INT
         jdis = AllBinaryJ2METiledLayer__initFields((this))
         jdis = AllBinaryJ2METiledLayer__uset_tiledLayerP((this), (l_tiledLayer))
         jdis = AllBinaryJ2METiledLayer__uset_debugColor((this), (l_debugColor))
-        jdis = jm_setCells_1__hA((this), (l_mapTwoDArray))
+        jdis = jm_setCells_1__hA__xintAA((this), (l_mapTwoDArray))
         IF (jexc <> 0) THEN
             AllBinaryJ2METiledLayer__init_4 = 0
             EXIT FUNCTION
@@ -73,18 +73,18 @@ FUNCTION AllBinaryJ2METiledLayer__new_4&& (p_dataId AS _INTEGER64, p_tiledLayer 
     AllBinaryJ2METiledLayer__new_4 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryJ2METiledLayer__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION AllBinaryJ2METiledLayer__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-        jdis = jm_paint_1__hO(AllBinaryJ2METiledLayer__uget_tiledLayerP((this)), (l_graphics))
+        jdis = jm_paint_1__hO__xGraphics(AllBinaryJ2METiledLayer__uget_tiledLayerP((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            AllBinaryJ2METiledLayer__m_paint_1__pO = 0
+            AllBinaryJ2METiledLayer__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    AllBinaryJ2METiledLayer__m_paint_1__pO = 0
+    AllBinaryJ2METiledLayer__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryJ2METiledLayer__m_paintDebug_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION AllBinaryJ2METiledLayer__m_paintDebug_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_font AS _INTEGER64
     DIM l_x AS _INTEGER64
@@ -106,61 +106,61 @@ FUNCTION AllBinaryJ2METiledLayer__m_paintDebug_1__pO&& (this AS _INTEGER64, p_gr
     l_graphics = p_graphics
         l_font = jm_getFont_0((l_graphics))
         IF (jexc <> 0) THEN
-            AllBinaryJ2METiledLayer__m_paintDebug_1__pO = 0
+            AllBinaryJ2METiledLayer__m_paintDebug_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setFont_1__hO((l_graphics), AllBinaryJ2METiledLayer__uget_font2((this)))
         IF (jexc <> 0) THEN
-            AllBinaryJ2METiledLayer__m_paintDebug_1__pO = 0
+            AllBinaryJ2METiledLayer__m_paintDebug_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setColor_1__hI((l_graphics), AllBinaryJ2METiledLayer__uget_debugColor((this)))
         IF (jexc <> 0) THEN
-            AllBinaryJ2METiledLayer__m_paintDebug_1__pO = 0
+            AllBinaryJ2METiledLayer__m_paintDebug_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_x = jm_getX_0(AllBinaryJ2METiledLayer__uget_tiledLayerP((this)))
         IF (jexc <> 0) THEN
-            AllBinaryJ2METiledLayer__m_paintDebug_1__pO = 0
+            AllBinaryJ2METiledLayer__m_paintDebug_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_y = jm_getY_0(AllBinaryJ2METiledLayer__uget_tiledLayerP((this)))
         IF (jexc <> 0) THEN
-            AllBinaryJ2METiledLayer__m_paintDebug_1__pO = 0
+            AllBinaryJ2METiledLayer__m_paintDebug_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_firstColumn = 0
         l_firstRow = 0
         l_totalColumns = jm_getColumns_0(AllBinaryJ2METiledLayer__uget_tiledLayerP((this)))
         IF (jexc <> 0) THEN
-            AllBinaryJ2METiledLayer__m_paintDebug_1__pO = 0
+            AllBinaryJ2METiledLayer__m_paintDebug_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_totalRows = jm_getRows_0(AllBinaryJ2METiledLayer__uget_tiledLayerP((this)))
         IF (jexc <> 0) THEN
-            AllBinaryJ2METiledLayer__m_paintDebug_1__pO = 0
+            AllBinaryJ2METiledLayer__m_paintDebug_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_x0 = l_x
         l_tile = 0
         l_tileHeight = jm_getCellHeight_0(AllBinaryJ2METiledLayer__uget_tiledLayerP((this)))
         IF (jexc <> 0) THEN
-            AllBinaryJ2METiledLayer__m_paintDebug_1__pO = 0
+            AllBinaryJ2METiledLayer__m_paintDebug_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_tileWidth = jm_getCellWidth_0(AllBinaryJ2METiledLayer__uget_tiledLayerP((this)))
         IF (jexc <> 0) THEN
-            AllBinaryJ2METiledLayer__m_paintDebug_1__pO = 0
+            AllBinaryJ2METiledLayer__m_paintDebug_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_commonSeps = CommonSeps__s_getInstance_0
         IF (jexc <> 0) THEN
-            AllBinaryJ2METiledLayer__m_paintDebug_1__pO = 0
+            AllBinaryJ2METiledLayer__m_paintDebug_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_stringMaker = StringMaker__new_0
         IF (jexc <> 0) THEN
-            AllBinaryJ2METiledLayer__m_paintDebug_1__pO = 0
+            AllBinaryJ2METiledLayer__m_paintDebug_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         
@@ -216,15 +216,15 @@ FUNCTION AllBinaryJ2METiledLayer__m_paintDebug_1__pO&& (this AS _INTEGER64, p_gr
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            AllBinaryJ2METiledLayer__m_paintDebug_1__pO = 0
+            AllBinaryJ2METiledLayer__m_paintDebug_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setFont_1__hO((l_graphics), (l_font))
+        jdis = jm_setFont_1__hO__xFont((l_graphics), (l_font))
         IF (jexc <> 0) THEN
-            AllBinaryJ2METiledLayer__m_paintDebug_1__pO = 0
+            AllBinaryJ2METiledLayer__m_paintDebug_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    AllBinaryJ2METiledLayer__m_paintDebug_1__pO = 0
+    AllBinaryJ2METiledLayer__m_paintDebug_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryJ2METiledLayer__m_moveDXY_2__pII&& (this AS _INTEGER64, p_dx AS _INTEGER64, p_dy AS _INTEGER64)

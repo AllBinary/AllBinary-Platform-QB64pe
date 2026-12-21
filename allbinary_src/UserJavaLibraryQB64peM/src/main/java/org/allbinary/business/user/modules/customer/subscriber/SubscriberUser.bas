@@ -87,31 +87,31 @@ FUNCTION SubscriberUser__new_1&& (p_userHashMap AS _INTEGER64)
     SubscriberUser__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SubscriberUser__m_validateSession_1__pO&& (this AS _INTEGER64, p_weblisketSession AS _INTEGER64)
+FUNCTION SubscriberUser__m_validateSession_1__pO__xWeblisketSessionInterface&& (this AS _INTEGER64, p_weblisketSession AS _INTEGER64)
     DIM l_weblisketSession AS _INTEGER64
     l_weblisketSession = p_weblisketSession
-        jdis = User__m_validateSession_1__hO((this), (l_weblisketSession))
+        jdis = User__m_validateSession_1__hO__xWeblisketSessionInterface((this), (l_weblisketSession))
         IF (jexc <> 0) THEN
-            SubscriberUser__m_validateSession_1__pO = 0
+            SubscriberUser__m_validateSession_1__pO__xWeblisketSessionInterface = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_updateSession_1__hO((this), (l_weblisketSession))
+        jdis = jm_updateSession_1__hO__xWeblisketSessionInterface((this), (l_weblisketSession))
         IF (jexc <> 0) THEN
-            SubscriberUser__m_validateSession_1__pO = 0
+            SubscriberUser__m_validateSession_1__pO__xWeblisketSessionInterface = 0
             EXIT FUNCTION
         END IF
-    SubscriberUser__m_validateSession_1__pO = 0
+    SubscriberUser__m_validateSession_1__pO__xWeblisketSessionInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SubscriberUser__m_updateSession_1__pO&& (this AS _INTEGER64, p_weblisketSession AS _INTEGER64)
+FUNCTION SubscriberUser__m_updateSession_1__pO__xWeblisketSessionInterface&& (this AS _INTEGER64, p_weblisketSession AS _INTEGER64)
     DIM l_weblisketSession AS _INTEGER64
     l_weblisketSession = p_weblisketSession
         jdis = jm_setStoreName_1__hU((l_weblisketSession), jm_getPermissions_0((this)))
         IF (jexc <> 0) THEN
-            SubscriberUser__m_updateSession_1__pO = 0
+            SubscriberUser__m_updateSession_1__pO__xWeblisketSessionInterface = 0
             EXIT FUNCTION
         END IF
-    SubscriberUser__m_updateSession_1__pO = 0
+    SubscriberUser__m_updateSession_1__pO__xWeblisketSessionInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SubscriberUser__m_isSessionValid_0&& (this AS _INTEGER64)

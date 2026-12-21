@@ -72,7 +72,7 @@ FUNCTION LogUtil__new_0&&
     LogUtil__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LogUtil__m_putL_1__pO&& (this AS _INTEGER64, p_log AS _INTEGER64)
+FUNCTION LogUtil__m_putL_1__pO__xLog&& (this AS _INTEGER64, p_log AS _INTEGER64)
     DIM l_log AS _INTEGER64
     DIM l_specialMessage AS _INTEGER64
     DIM l_anyType AS _INTEGER64
@@ -81,45 +81,45 @@ FUNCTION LogUtil__m_putL_1__pO&& (this AS _INTEGER64, p_log AS _INTEGER64)
     l_log = p_log
         l_specialMessage = jm_getSpecialMessage_0((l_log))
         IF (jexc <> 0) THEN
-            LogUtil__m_putL_1__pO = 0
+            LogUtil__m_putL_1__pO__xLog = 0
             EXIT FUNCTION
         END IF
         l_anyType = jm_getObject_0((l_log))
         IF (jexc <> 0) THEN
-            LogUtil__m_putL_1__pO = 0
+            LogUtil__m_putL_1__pO__xLog = 0
             EXIT FUNCTION
         END IF
         l_functionName = jm_getFunctionName_0((l_log))
         IF (jexc <> 0) THEN
-            LogUtil__m_putL_1__pO = 0
+            LogUtil__m_putL_1__pO__xLog = 0
             EXIT FUNCTION
         END IF
         l_exception = jm_getThrowable_0((l_log))
         IF (jexc <> 0) THEN
-            LogUtil__m_putL_1__pO = 0
+            LogUtil__m_putL_1__pO__xLog = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_4__hSOSO((this), (l_specialMessage), (l_anyType), (l_functionName), (l_exception))
+        jdis = jm_put_4__hSOSO__xString_Any_String_Any((this), (l_specialMessage), (l_anyType), (l_functionName), (l_exception))
         IF (jexc <> 0) THEN
-            LogUtil__m_putL_1__pO = 0
+            LogUtil__m_putL_1__pO__xLog = 0
             EXIT FUNCTION
         END IF
-    LogUtil__m_putL_1__pO = 0
+    LogUtil__m_putL_1__pO__xLog = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LogUtil__m_putF_3__pSOS&& (this AS _INTEGER64, p_specialMessage AS _INTEGER64, p_anyType AS _INTEGER64, p_functionName AS _INTEGER64)
+FUNCTION LogUtil__m_putF_3__pSOS__xString_Any_String&& (this AS _INTEGER64, p_specialMessage AS _INTEGER64, p_anyType AS _INTEGER64, p_functionName AS _INTEGER64)
     DIM l_specialMessage AS _INTEGER64
     DIM l_anyType AS _INTEGER64
     DIM l_functionName AS _INTEGER64
     l_specialMessage = p_specialMessage
     l_anyType = p_anyType
     l_functionName = p_functionName
-        jdis = FileLog__s_put_3__hSOS((l_specialMessage), (l_anyType), (l_functionName))
+        jdis = FileLog__s_put_3__hSOS__xString_Any_String((l_specialMessage), (l_anyType), (l_functionName))
         IF (jexc <> 0) THEN
-            LogUtil__m_putF_3__pSOS = 0
+            LogUtil__m_putF_3__pSOS__xString_Any_String = 0
             EXIT FUNCTION
         END IF
-    LogUtil__m_putF_3__pSOS = 0
+    LogUtil__m_putF_3__pSOS__xString_Any_String = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LogUtil__m_putFS_3__pSSS&& (this AS _INTEGER64, p_specialMessage AS _INTEGER64, p_className AS _INTEGER64, p_functionName AS _INTEGER64)
@@ -137,7 +137,7 @@ FUNCTION LogUtil__m_putFS_3__pSSS&& (this AS _INTEGER64, p_specialMessage AS _IN
     LogUtil__m_putFS_3__pSSS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LogUtil__m_put_4__pSOSO&& (this AS _INTEGER64, p_specialMessage AS _INTEGER64, p_anyType AS _INTEGER64, p_functionName AS _INTEGER64, p_exception AS _INTEGER64)
+FUNCTION LogUtil__m_put_4__pSOSO__xString_Any_String_Any&& (this AS _INTEGER64, p_specialMessage AS _INTEGER64, p_anyType AS _INTEGER64, p_functionName AS _INTEGER64, p_exception AS _INTEGER64)
     DIM l_specialMessage AS _INTEGER64
     DIM l_anyType AS _INTEGER64
     DIM l_functionName AS _INTEGER64
@@ -146,12 +146,12 @@ FUNCTION LogUtil__m_put_4__pSOSO&& (this AS _INTEGER64, p_specialMessage AS _INT
     l_anyType = p_anyType
     l_functionName = p_functionName
     l_exception = p_exception
-        jdis = FileLog__s_put_4__hSOSO((l_specialMessage), (l_anyType), (l_functionName), (l_exception))
+        jdis = FileLog__s_put_4__hSOSO__xString_Any_String_Throwable((l_specialMessage), (l_anyType), (l_functionName), (l_exception))
         IF (jexc <> 0) THEN
-            LogUtil__m_put_4__pSOSO = 0
+            LogUtil__m_put_4__pSOSO__xString_Any_String_Any = 0
             EXIT FUNCTION
         END IF
-    LogUtil__m_put_4__pSOSO = 0
+    LogUtil__m_put_4__pSOSO__xString_Any_String_Any = 0
     EXIT FUNCTION
 END FUNCTION
 

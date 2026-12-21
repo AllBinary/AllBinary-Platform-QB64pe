@@ -108,15 +108,15 @@ FUNCTION GameKeyEvent__new_6&& (p_anyType AS _INTEGER64, p_sourceId AS _INTEGER6
     GameKeyEvent__new_6 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameKeyEvent__m_init_1__pO&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
+FUNCTION GameKeyEvent__m_init_1__pO__xAny&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     l_anyType = p_anyType
-        jdis = jm_setSource_1__hO((this), (l_anyType))
+        jdis = jm_setSource_1__hO__xAny((this), (l_anyType))
         IF (jexc <> 0) THEN
-            GameKeyEvent__m_init_1__pO = 0
+            GameKeyEvent__m_init_1__pO__xAny = 0
             EXIT FUNCTION
         END IF
-    GameKeyEvent__m_init_1__pO = 0
+    GameKeyEvent__m_init_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameKeyEvent__m_setRepeatEvents_1__pZ&& (this AS _INTEGER64, p_repeated AS _INTEGER64)

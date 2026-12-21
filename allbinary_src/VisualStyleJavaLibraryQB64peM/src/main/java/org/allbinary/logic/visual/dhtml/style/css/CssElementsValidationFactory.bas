@@ -52,7 +52,7 @@ FUNCTION CssElementsValidationFactory__new_0&&
     CssElementsValidationFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CssElementsValidationFactory__s_getInstance_1__pO&& (p_cssElementStyleNodeList AS _INTEGER64)
+FUNCTION CssElementsValidationFactory__s_getInstance_1__pO__xBasicArrayList&& (p_cssElementStyleNodeList AS _INTEGER64)
     DIM l_cssElementStyleNodeList AS _INTEGER64
     DIM l_styles AS _INTEGER64
     DIM l_size AS _INTEGER64
@@ -64,12 +64,12 @@ FUNCTION CssElementsValidationFactory__s_getInstance_1__pO&& (p_cssElementStyleN
     l_cssElementStyleNodeList = p_cssElementStyleNodeList
         l_styles = BasicArrayListD__new_0
         IF (jexc <> 0) THEN
-            CssElementsValidationFactory__s_getInstance_1__pO = 0
+            CssElementsValidationFactory__s_getInstance_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         l_size = jm_size_0((l_cssElementStyleNodeList))
         IF (jexc <> 0) THEN
-            CssElementsValidationFactory__s_getInstance_1__pO = 0
+            CssElementsValidationFactory__s_getInstance_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         l_cssElementStyleNode = 0
@@ -89,37 +89,37 @@ FUNCTION CssElementsValidationFactory__s_getInstance_1__pO&& (p_cssElementStyleN
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_cssValidationInterface = CssElementValidationFactory__s_getInstance_1__hO((l_cssElementStyleNode))
+            l_cssValidationInterface = CssElementValidationFactory__s_getInstance_1__hO__xNode((l_cssElementStyleNode))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_add_1__hO((l_styles), (l_cssValidationInterface))
+            jdis = jm_add_1__hO__xValidationInterface((l_styles), (l_cssValidationInterface))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            CssElementsValidationFactory__s_getInstance_1__pO = 0
+            CssElementsValidationFactory__s_getInstance_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
-        CssElementsValidationFactory__s_getInstance_1__pO = l_styles
+        CssElementsValidationFactory__s_getInstance_1__pO__xBasicArrayList = l_styles
         EXIT FUNCTION
-    CssElementsValidationFactory__s_getInstance_1__pO = 0
+    CssElementsValidationFactory__s_getInstance_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CssElementsValidationFactory__s_getInstance_1__pO&& (p_hashMap AS _INTEGER64)
+FUNCTION CssElementsValidationFactory__s_getInstance_1__pO__xHashMap&& (p_hashMap AS _INTEGER64)
     DIM l_hashMap AS _INTEGER64
     DIM l_styles AS _INTEGER64
     jdis = CssElementsValidationFactory__clinit
     l_hashMap = p_hashMap
         l_styles = BasicArrayListD__new_0
         IF (jexc <> 0) THEN
-            CssElementsValidationFactory__s_getInstance_1__pO = 0
+            CssElementsValidationFactory__s_getInstance_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-        CssElementsValidationFactory__s_getInstance_1__pO = l_styles
+        CssElementsValidationFactory__s_getInstance_1__pO__xHashMap = l_styles
         EXIT FUNCTION
-    CssElementsValidationFactory__s_getInstance_1__pO = 0
+    CssElementsValidationFactory__s_getInstance_1__pO__xHashMap = 0
     EXIT FUNCTION
 END FUNCTION
 

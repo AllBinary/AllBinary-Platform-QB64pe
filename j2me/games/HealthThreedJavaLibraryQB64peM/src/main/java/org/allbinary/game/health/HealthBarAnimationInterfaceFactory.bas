@@ -52,14 +52,14 @@ FUNCTION HealthBarAnimationInterfaceFactory__new_0&&
     HealthBarAnimationInterfaceFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HealthBarAnimationInterfaceFactory__m_getInstanceByLocation_2__pOI&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64, p_location AS _INTEGER64)
+FUNCTION HealthBarAnimationInterfaceFactory__m_getInstanceByLocation_2__pOI__xAllBinaryLayer_int&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64, p_location AS _INTEGER64)
     DIM l_layerInterface AS _INTEGER64
     DIM l_location AS _INTEGER64
     l_layerInterface = p_layerInterface
     l_location = p_location
-        HealthBarAnimationInterfaceFactory__m_getInstanceByLocation_2__pOI = HealthBarThreedAnimation__new_2((l_layerInterface), (l_location))
+        HealthBarAnimationInterfaceFactory__m_getInstanceByLocation_2__pOI__xAllBinaryLayer_int = HealthBarThreedAnimation__new_2((l_layerInterface), (l_location))
         EXIT FUNCTION
-    HealthBarAnimationInterfaceFactory__m_getInstanceByLocation_2__pOI = 0
+    HealthBarAnimationInterfaceFactory__m_getInstanceByLocation_2__pOI__xAllBinaryLayer_int = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HealthBarAnimationInterfaceFactory__m_getInstance_1__pI&& (this AS _INTEGER64, p_instanceId AS _INTEGER64)
@@ -70,18 +70,18 @@ FUNCTION HealthBarAnimationInterfaceFactory__m_getInstance_1__pI&& (this AS _INT
     HealthBarAnimationInterfaceFactory__m_getInstance_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HealthBarAnimationInterfaceFactory__m_getInstanceAnimation_1__pO&& (this AS _INTEGER64, p_animationInterface AS _INTEGER64)
+FUNCTION HealthBarAnimationInterfaceFactory__m_getInstanceAnimation_1__pO__xAnimation&& (this AS _INTEGER64, p_animationInterface AS _INTEGER64)
     DIM l_animationInterface AS _INTEGER64
     l_animationInterface = p_animationInterface
-        HealthBarAnimationInterfaceFactory__m_getInstanceAnimation_1__pO = 0
+        HealthBarAnimationInterfaceFactory__m_getInstanceAnimation_1__pO__xAnimation = 0
         EXIT FUNCTION
-    HealthBarAnimationInterfaceFactory__m_getInstanceAnimation_1__pO = 0
+    HealthBarAnimationInterfaceFactory__m_getInstanceAnimation_1__pO__xAnimation = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HealthBarAnimationInterfaceFactory__m_setInitialScale_1__pO&& (this AS _INTEGER64, p_scaleProperties AS _INTEGER64)
+FUNCTION HealthBarAnimationInterfaceFactory__m_setInitialScale_1__pO__xScaleProperties&& (this AS _INTEGER64, p_scaleProperties AS _INTEGER64)
     DIM l_scaleProperties AS _INTEGER64
     l_scaleProperties = p_scaleProperties
-    HealthBarAnimationInterfaceFactory__m_setInitialScale_1__pO = 0
+    HealthBarAnimationInterfaceFactory__m_setInitialScale_1__pO__xScaleProperties = 0
     EXIT FUNCTION
 END FUNCTION
 

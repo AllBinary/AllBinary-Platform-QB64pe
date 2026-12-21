@@ -67,15 +67,15 @@ FUNCTION BasicWeblisketSession__new_1&& (p_pageContext AS _INTEGER64)
     BasicWeblisketSession__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicWeblisketSession__m_setRole_1__pO&& (this AS _INTEGER64, p_aRole AS _INTEGER64)
+FUNCTION BasicWeblisketSession__m_setRole_1__pO__xBasicUserRole&& (this AS _INTEGER64, p_aRole AS _INTEGER64)
     DIM l_aRole AS _INTEGER64
     l_aRole = p_aRole
-        jdis = jm_setAttribute_2__hSO(BasicWeblisketSession__uget_session((this)), jm_toString_0(BasicUserRoleData__sget_NAME), (l_aRole))
+        jdis = jm_setAttribute_2__hSO__xString_BasicUserRole(BasicWeblisketSession__uget_session((this)), jm_toString_0(BasicUserRoleData__sget_NAME), (l_aRole))
         IF (jexc <> 0) THEN
-            BasicWeblisketSession__m_setRole_1__pO = 0
+            BasicWeblisketSession__m_setRole_1__pO__xBasicUserRole = 0
             EXIT FUNCTION
         END IF
-    BasicWeblisketSession__m_setRole_1__pO = 0
+    BasicWeblisketSession__m_setRole_1__pO__xBasicUserRole = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicWeblisketSession__m_getRole_0&& (this AS _INTEGER64)
@@ -126,15 +126,15 @@ FUNCTION BasicWeblisketSession__m_setAuthenticated_0&& (this AS _INTEGER64)
     BasicWeblisketSession__m_setAuthenticated_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicWeblisketSession__m_setAttempts_1__pO&& (this AS _INTEGER64, p_value AS _INTEGER64)
+FUNCTION BasicWeblisketSession__m_setAttempts_1__pO__xInteger&& (this AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     l_value = p_value
-        jdis = jm_setAttribute_2__hSO(BasicWeblisketSession__uget_session((this)), WeblisketSessionData__sget_ATTEMPTS, (l_value))
+        jdis = jm_setAttribute_2__hSO__xString_Integer(BasicWeblisketSession__uget_session((this)), WeblisketSessionData__sget_ATTEMPTS, (l_value))
         IF (jexc <> 0) THEN
-            BasicWeblisketSession__m_setAttempts_1__pO = 0
+            BasicWeblisketSession__m_setAttempts_1__pO__xInteger = 0
             EXIT FUNCTION
         END IF
-    BasicWeblisketSession__m_setAttempts_1__pO = 0
+    BasicWeblisketSession__m_setAttempts_1__pO__xInteger = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicWeblisketSession__m_setTimeout_1__pS&& (this AS _INTEGER64, p_value AS _INTEGER64)

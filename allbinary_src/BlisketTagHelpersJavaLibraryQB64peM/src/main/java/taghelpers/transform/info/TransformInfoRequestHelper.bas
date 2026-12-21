@@ -78,7 +78,7 @@ FUNCTION TransformInfoRequestHelper__m_update_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_update_1__hO(TransformInfoEntityBuilder__s_getInstance_0, (l_hashMapData))
+            jdis = jm_update_1__hO__xHashMap(TransformInfoEntityBuilder__s_getInstance_0, (l_hashMapData))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -124,7 +124,7 @@ FUNCTION TransformInfoRequestHelper__m_insert_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_insert_1__hO(TransformInfoEntityBuilder__s_getInstance_0, (l_values))
+            jdis = jm_insert_1__hO__xBasicArrayList(TransformInfoEntityBuilder__s_getInstance_0, (l_values))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -165,7 +165,7 @@ FUNCTION TransformInfoRequestHelper__m_delete_0&& (this AS _INTEGER64)
     DIM l_error AS _INTEGER64
         DO
             l_success = jr_str("Delete Successfully")
-            jdis = jm_delete_1__hO(TransformInfoEntityBuilder__s_getInstance_0, jm_getKey_0(TransformInfoRequestHelper__uget_transformInfoInterface((this))))
+            jdis = jm_delete_1__hO__xString(TransformInfoEntityBuilder__s_getInstance_0, jm_getKey_0(TransformInfoRequestHelper__uget_transformInfoInterface((this))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

@@ -125,7 +125,7 @@ FUNCTION RightToLeftImageAnimation__m_update_0&& (this AS _INTEGER64)
     RightToLeftImageAnimation__m_update_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RightToLeftImageAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION RightToLeftImageAnimation__m_paintXY_3__pOII__xGraphics_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
@@ -134,10 +134,10 @@ FUNCTION RightToLeftImageAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_g
     l_y = p_y
         jdis = jm_drawRegion_9__hUIIIIIIII((l_graphics), jm_getImage_0((this)), RightToLeftImageAnimation__uget_startWidth((this)), jm_getStartY_0((this)), RightToLeftImageAnimation__uget_currentWidth((this)), jm_getDrawHeight_0((this)), Sprite__sget_TRANS_NONE, ji((l_x + RightToLeftImageAnimation__uget_startWidth((this)))), (l_y), RightToLeftImageAnimation__uget_anchor((this)))
         IF (jexc <> 0) THEN
-            RightToLeftImageAnimation__m_paintXY_3__pOII = 0
+            RightToLeftImageAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
-    RightToLeftImageAnimation__m_paintXY_3__pOII = 0
+    RightToLeftImageAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 

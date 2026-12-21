@@ -51,20 +51,20 @@ FUNCTION ThirdPartyInApplicationPurchase__new_0&&
     ThirdPartyInApplicationPurchase__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ThirdPartyInApplicationPurchase__m_isPurchased_1__pO&& (this AS _INTEGER64, p_lockableFeature AS _INTEGER64)
+FUNCTION ThirdPartyInApplicationPurchase__m_isPurchased_1__pO__xLockableFeature&& (this AS _INTEGER64, p_lockableFeature AS _INTEGER64)
     DIM l_lockableFeature AS _INTEGER64
     l_lockableFeature = p_lockableFeature
-        ThirdPartyInApplicationPurchase__m_isPurchased_1__pO = 0
+        ThirdPartyInApplicationPurchase__m_isPurchased_1__pO__xLockableFeature = 0
         EXIT FUNCTION
-    ThirdPartyInApplicationPurchase__m_isPurchased_1__pO = 0
+    ThirdPartyInApplicationPurchase__m_isPurchased_1__pO__xLockableFeature = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ThirdPartyInApplicationPurchase__m_onCreate_2__pOO&& (this AS _INTEGER64, p_anyType AS _INTEGER64, p_stateObject AS _INTEGER64)
+FUNCTION ThirdPartyInApplicationPurchase__m_onCreate_2__pOO__xAny_Any&& (this AS _INTEGER64, p_anyType AS _INTEGER64, p_stateObject AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     DIM l_stateObject AS _INTEGER64
     l_anyType = p_anyType
     l_stateObject = p_stateObject
-    ThirdPartyInApplicationPurchase__m_onCreate_2__pOO = 0
+    ThirdPartyInApplicationPurchase__m_onCreate_2__pOO__xAny_Any = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ThirdPartyInApplicationPurchase__m_onDestroy_0&& (this AS _INTEGER64)
@@ -75,40 +75,40 @@ FUNCTION ThirdPartyInApplicationPurchase__m_onStart_0&& (this AS _INTEGER64)
     ThirdPartyInApplicationPurchase__m_onStart_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ThirdPartyInApplicationPurchase__m_onActivityResult_3__pIIO&& (this AS _INTEGER64, p_requestCode AS _INTEGER64, p_resultCode AS _INTEGER64, p_dataObject AS _INTEGER64)
+FUNCTION ThirdPartyInApplicationPurchase__m_onActivityResult_3__pIIO__xint_int_Any&& (this AS _INTEGER64, p_requestCode AS _INTEGER64, p_resultCode AS _INTEGER64, p_dataObject AS _INTEGER64)
     DIM l_requestCode AS _INTEGER64
     DIM l_resultCode AS _INTEGER64
     DIM l_dataObject AS _INTEGER64
     l_requestCode = p_requestCode
     l_resultCode = p_resultCode
     l_dataObject = p_dataObject
-    ThirdPartyInApplicationPurchase__m_onActivityResult_3__pIIO = 0
+    ThirdPartyInApplicationPurchase__m_onActivityResult_3__pIIO__xint_int_Any = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ThirdPartyInApplicationPurchase__m_onSaveInstanceState_1__pO&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
+FUNCTION ThirdPartyInApplicationPurchase__m_onSaveInstanceState_1__pO__xAny&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     l_anyType = p_anyType
-    ThirdPartyInApplicationPurchase__m_onSaveInstanceState_1__pO = 0
+    ThirdPartyInApplicationPurchase__m_onSaveInstanceState_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ThirdPartyInApplicationPurchase__m_onStop_0&& (this AS _INTEGER64)
     ThirdPartyInApplicationPurchase__m_onStop_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ThirdPartyInApplicationPurchase__m_requestPurchase_1__pO&& (this AS _INTEGER64, p_lockableFeature AS _INTEGER64)
+FUNCTION ThirdPartyInApplicationPurchase__m_requestPurchase_1__pO__xLockableFeature&& (this AS _INTEGER64, p_lockableFeature AS _INTEGER64)
     DIM l_lockableFeature AS _INTEGER64
     l_lockableFeature = p_lockableFeature
-    ThirdPartyInApplicationPurchase__m_requestPurchase_1__pO = 0
+    ThirdPartyInApplicationPurchase__m_requestPurchase_1__pO__xLockableFeature = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ThirdPartyInApplicationPurchase__m_requestReceipts_0&& (this AS _INTEGER64)
     ThirdPartyInApplicationPurchase__m_requestReceipts_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ThirdPartyInApplicationPurchase__m_add_1__pO&& (this AS _INTEGER64, p_lockableFeature AS _INTEGER64)
+FUNCTION ThirdPartyInApplicationPurchase__m_add_1__pO__xLockableFeature&& (this AS _INTEGER64, p_lockableFeature AS _INTEGER64)
     DIM l_lockableFeature AS _INTEGER64
     l_lockableFeature = p_lockableFeature
-    ThirdPartyInApplicationPurchase__m_add_1__pO = 0
+    ThirdPartyInApplicationPurchase__m_add_1__pO__xLockableFeature = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ThirdPartyInApplicationPurchase__m_getUserName_0&& (this AS _INTEGER64)

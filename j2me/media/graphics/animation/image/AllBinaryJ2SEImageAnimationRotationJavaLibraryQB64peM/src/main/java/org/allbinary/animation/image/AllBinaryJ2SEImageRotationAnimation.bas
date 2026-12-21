@@ -120,7 +120,7 @@ FUNCTION AllBinaryJ2SEImageRotationAnimation__init_5&& (this AS _INTEGER64, p_or
             AllBinaryJ2SEImageRotationAnimation__init_5 = 0
             EXIT FUNCTION
         END IF
-        jdis = jr_aset(AllBinaryJ2SEImageRotationAnimation__uget_twoImages((this)), 1, jm_createImageForRotation_1__hO(ImageCopyUtil__s_getInstance_0, (l_image)))
+        jdis = jr_aset(AllBinaryJ2SEImageRotationAnimation__uget_twoImages((this)), 1, jm_createImageForRotation_1__hO__xImage(ImageCopyUtil__s_getInstance_0, (l_image)))
         IF (jexc <> 0) THEN
             AllBinaryJ2SEImageRotationAnimation__init_5 = 0
             EXIT FUNCTION
@@ -140,7 +140,7 @@ FUNCTION AllBinaryJ2SEImageRotationAnimation__new_5&& (p_originalImage AS _INTEG
     AllBinaryJ2SEImageRotationAnimation__new_5 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryJ2SEImageRotationAnimation__m_setBasicColorP_1__pO&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
+FUNCTION AllBinaryJ2SEImageRotationAnimation__m_setBasicColorP_1__pO__xBasicColor&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
     DIM l_basicColor AS _INTEGER64
     DIM l_changed AS _INTEGER64
     l_basicColor = p_basicColor
@@ -148,27 +148,27 @@ FUNCTION AllBinaryJ2SEImageRotationAnimation__m_setBasicColorP_1__pO&& (this AS 
         IF ((jm_getBasicColorP_0((this)) = 0) _ORELSE (jm_intValue_0(jm_getBasicColorP_0((this))) <> jm_intValue_0((l_basicColor)))) THEN
             l_changed = 1
         END IF
-        jdis = ImageBaseRotationAnimation__m_setBasicColorP_1__hO((this), (l_basicColor))
+        jdis = ImageBaseRotationAnimation__m_setBasicColorP_1__hO__xBasicColor((this), (l_basicColor))
         IF (jexc <> 0) THEN
-            AllBinaryJ2SEImageRotationAnimation__m_setBasicColorP_1__pO = 0
+            AllBinaryJ2SEImageRotationAnimation__m_setBasicColorP_1__pO__xBasicColor = 0
             EXIT FUNCTION
         END IF
         IF (l_changed <> 0) THEN
             jdis = AllBinaryJ2SEImageRotationAnimation__uset_setColorProcessor((this), SetColorProcessor__s_getInstance_0)
             IF (jexc <> 0) THEN
-                AllBinaryJ2SEImageRotationAnimation__m_setBasicColorP_1__pO = 0
+                AllBinaryJ2SEImageRotationAnimation__m_setBasicColorP_1__pO__xBasicColor = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_updateImage_0((this))
             IF (jexc <> 0) THEN
-                AllBinaryJ2SEImageRotationAnimation__m_setBasicColorP_1__pO = 0
+                AllBinaryJ2SEImageRotationAnimation__m_setBasicColorP_1__pO__xBasicColor = 0
                 EXIT FUNCTION
             END IF
         END IF
-    AllBinaryJ2SEImageRotationAnimation__m_setBasicColorP_1__pO = 0
+    AllBinaryJ2SEImageRotationAnimation__m_setBasicColorP_1__pO__xBasicColor = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryJ2SEImageRotationAnimation__m_changeBasicColor_1__pO&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
+FUNCTION AllBinaryJ2SEImageRotationAnimation__m_changeBasicColor_1__pO__xBasicColor&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
     DIM l_basicColor AS _INTEGER64
     DIM l_changed AS _INTEGER64
     l_basicColor = p_basicColor
@@ -176,24 +176,24 @@ FUNCTION AllBinaryJ2SEImageRotationAnimation__m_changeBasicColor_1__pO&& (this A
         IF ((jm_getChangeBasicColor_0((this)) = 0) _ORELSE (jm_intValue_0(jm_getChangeBasicColor_0((this))) <> jm_intValue_0((l_basicColor)))) THEN
             l_changed = 1
         END IF
-        jdis = ImageBaseRotationAnimation__m_changeBasicColor_1__hO((this), (l_basicColor))
+        jdis = ImageBaseRotationAnimation__m_changeBasicColor_1__hO__xBasicColor((this), (l_basicColor))
         IF (jexc <> 0) THEN
-            AllBinaryJ2SEImageRotationAnimation__m_changeBasicColor_1__pO = 0
+            AllBinaryJ2SEImageRotationAnimation__m_changeBasicColor_1__pO__xBasicColor = 0
             EXIT FUNCTION
         END IF
         IF (l_changed <> 0) THEN
             jdis = AllBinaryJ2SEImageRotationAnimation__uset_changeColorProcessor((this), ChangeColorProcessor__s_getInstance_0)
             IF (jexc <> 0) THEN
-                AllBinaryJ2SEImageRotationAnimation__m_changeBasicColor_1__pO = 0
+                AllBinaryJ2SEImageRotationAnimation__m_changeBasicColor_1__pO__xBasicColor = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_updateImage_0((this))
             IF (jexc <> 0) THEN
-                AllBinaryJ2SEImageRotationAnimation__m_changeBasicColor_1__pO = 0
+                AllBinaryJ2SEImageRotationAnimation__m_changeBasicColor_1__pO__xBasicColor = 0
                 EXIT FUNCTION
             END IF
         END IF
-    AllBinaryJ2SEImageRotationAnimation__m_changeBasicColor_1__pO = 0
+    AllBinaryJ2SEImageRotationAnimation__m_changeBasicColor_1__pO__xBasicColor = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryJ2SEImageRotationAnimation__m_setAlpha_1__pI&& (this AS _INTEGER64, p_alpha AS _INTEGER64)
@@ -355,7 +355,7 @@ FUNCTION AllBinaryJ2SEImageRotationAnimation__m_swap_0&& (this AS _INTEGER64)
     AllBinaryJ2SEImageRotationAnimation__m_swap_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryJ2SEImageRotationAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION AllBinaryJ2SEImageRotationAnimation__m_paintXY_3__pOII__xGraphics_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
@@ -364,19 +364,19 @@ FUNCTION AllBinaryJ2SEImageRotationAnimation__m_paintXY_3__pOII&& (this AS _INTE
     l_y = p_y
         jdis = jm_drawImage_4__hOIIU((l_graphics), AllBinaryJ2SEImageRotationAnimation__uget_imageToShow((this)), (l_x), (l_y), AllBinaryJ2SEImageRotationAnimation__uget_anchor((this)))
         IF (jexc <> 0) THEN
-            AllBinaryJ2SEImageRotationAnimation__m_paintXY_3__pOII = 0
+            AllBinaryJ2SEImageRotationAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
-    AllBinaryJ2SEImageRotationAnimation__m_paintXY_3__pOII = 0
+    AllBinaryJ2SEImageRotationAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryJ2SEImageRotationAnimation__m_close_0&& (this AS _INTEGER64)
     DIM l_disposalUtil AS _INTEGER64
     DIM l_size2 AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N77901 AS _INTEGER64
+    DIM jfirst_N77936 AS _INTEGER64
     DIM l_size AS _INTEGER64
-    DIM jfirst_N78070 AS _INTEGER64
+    DIM jfirst_N78105 AS _INTEGER64
         jdis = ImageBaseRotationAnimation__m_close_0((this))
         IF (jexc <> 0) THEN
             AllBinaryJ2SEImageRotationAnimation__m_close_0 = 0
@@ -390,12 +390,12 @@ FUNCTION AllBinaryJ2SEImageRotationAnimation__m_close_0&& (this AS _INTEGER64)
         l_size2 = jr_alen(AllBinaryJ2SEImageRotationAnimation__uget_twoImages((this)))
         
             l_index = 0
-            jfirst_N77901 = -1
+            jfirst_N77936 = -1
             DO
-                IF (NOT jfirst_N77901) THEN
+                IF (NOT jfirst_N77936) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N77901 = 0
+                jfirst_N77936 = 0
                 IF (NOT (l_index < l_size2)) THEN
                     EXIT DO
                 END IF
@@ -411,12 +411,12 @@ FUNCTION AllBinaryJ2SEImageRotationAnimation__m_close_0&& (this AS _INTEGER64)
         l_size = jr_alen(AllBinaryJ2SEImageRotationAnimation__uget_originalImageArray((this)))
         
             l_index = 0
-            jfirst_N78070 = -1
+            jfirst_N78105 = -1
             DO
-                IF (NOT jfirst_N78070) THEN
+                IF (NOT jfirst_N78105) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N78070 = 0
+                jfirst_N78105 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -446,9 +446,9 @@ FUNCTION AllBinaryJ2SEImageRotationAnimation__m_finalize_0&& (this AS _INTEGER64
     DIM l_disposalUtil AS _INTEGER64
     DIM l_size2 AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N78419 AS _INTEGER64
+    DIM jfirst_N78454 AS _INTEGER64
     DIM l_size AS _INTEGER64
-    DIM jfirst_N78588 AS _INTEGER64
+    DIM jfirst_N78623 AS _INTEGER64
         jdis = ImageBaseRotationAnimation__m_finalize_0((this))
         IF (jexc <> 0) THEN
             AllBinaryJ2SEImageRotationAnimation__m_finalize_0 = 0
@@ -462,12 +462,12 @@ FUNCTION AllBinaryJ2SEImageRotationAnimation__m_finalize_0&& (this AS _INTEGER64
         l_size2 = jr_alen(AllBinaryJ2SEImageRotationAnimation__uget_twoImages((this)))
         
             l_index = 0
-            jfirst_N78419 = -1
+            jfirst_N78454 = -1
             DO
-                IF (NOT jfirst_N78419) THEN
+                IF (NOT jfirst_N78454) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N78419 = 0
+                jfirst_N78454 = 0
                 IF (NOT (l_index < l_size2)) THEN
                     EXIT DO
                 END IF
@@ -483,12 +483,12 @@ FUNCTION AllBinaryJ2SEImageRotationAnimation__m_finalize_0&& (this AS _INTEGER64
         l_size = jr_alen(AllBinaryJ2SEImageRotationAnimation__uget_originalImageArray((this)))
         
             l_index = 0
-            jfirst_N78588 = -1
+            jfirst_N78623 = -1
             DO
-                IF (NOT jfirst_N78588) THEN
+                IF (NOT jfirst_N78623) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N78588 = 0
+                jfirst_N78623 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF

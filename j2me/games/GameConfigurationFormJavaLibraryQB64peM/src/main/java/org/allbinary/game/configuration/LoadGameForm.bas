@@ -61,7 +61,7 @@ FUNCTION LoadGameForm__init_4&& (this AS _INTEGER64, p_commandListener AS _INTEG
             LoadGameForm__init_4 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_initCommands_1__hO((this), (l_commandListener))
+        jdis = jm_initCommands_1__hO__xCommandListener((this), (l_commandListener))
         IF (jexc <> 0) THEN
             LoadGameForm__init_4 = 0
             EXIT FUNCTION
@@ -81,41 +81,41 @@ FUNCTION LoadGameForm__new_4&& (p_commandListener AS _INTEGER64, p_title AS _INT
     LoadGameForm__new_4 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LoadGameForm__m_initCommands_1__pO&& (this AS _INTEGER64, p_cmdListener AS _INTEGER64)
+FUNCTION LoadGameForm__m_initCommands_1__pO__xCommandListener&& (this AS _INTEGER64, p_cmdListener AS _INTEGER64)
     DIM l_cmdListener AS _INTEGER64
     DIM l_gameCommandsFactory AS _INTEGER64
     l_cmdListener = p_cmdListener
         l_gameCommandsFactory = GameCommandsFactory__s_getInstance_0
         IF (jexc <> 0) THEN
-            LoadGameForm__m_initCommands_1__pO = 0
+            LoadGameForm__m_initCommands_1__pO__xCommandListener = 0
             EXIT FUNCTION
         END IF
         jdis = jm_removeAllCommands_0((this))
         IF (jexc <> 0) THEN
-            LoadGameForm__m_initCommands_1__pO = 0
+            LoadGameForm__m_initCommands_1__pO__xCommandListener = 0
             EXIT FUNCTION
         END IF
         jdis = jm_addCommand_1__hU((this), jgetf_LOAD_FILE((l_gameCommandsFactory)))
         IF (jexc <> 0) THEN
-            LoadGameForm__m_initCommands_1__pO = 0
+            LoadGameForm__m_initCommands_1__pO__xCommandListener = 0
             EXIT FUNCTION
         END IF
         jdis = jm_addCommand_1__hU((this), jgetf_DELETE_FILE((l_gameCommandsFactory)))
         IF (jexc <> 0) THEN
-            LoadGameForm__m_initCommands_1__pO = 0
+            LoadGameForm__m_initCommands_1__pO__xCommandListener = 0
             EXIT FUNCTION
         END IF
         jdis = jm_addCommand_1__hU((this), jgetf_CLOSE_AND_SHOW_GAME_CANVAS((l_gameCommandsFactory)))
         IF (jexc <> 0) THEN
-            LoadGameForm__m_initCommands_1__pO = 0
+            LoadGameForm__m_initCommands_1__pO__xCommandListener = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setCommandListener_1__hO((this), (l_cmdListener))
+        jdis = jm_setCommandListener_1__hO__xCommandListener((this), (l_cmdListener))
         IF (jexc <> 0) THEN
-            LoadGameForm__m_initCommands_1__pO = 0
+            LoadGameForm__m_initCommands_1__pO__xCommandListener = 0
             EXIT FUNCTION
         END IF
-    LoadGameForm__m_initCommands_1__pO = 0
+    LoadGameForm__m_initCommands_1__pO__xCommandListener = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LoadGameForm__m_update_0&& (this AS _INTEGER64)
@@ -131,7 +131,7 @@ FUNCTION LoadGameForm__m_update_0&& (this AS _INTEGER64)
             EXIT FUNCTION
         END IF
         IF (jm_size_0((l_list)) > 0) THEN
-            jdis = jm_add_3__hOSI((this), (l_list), jr_str("Select A Saved Game"), Choice__sget_EXCLUSIVE)
+            jdis = jm_add_3__hOSI__xBasicArrayList_String_int((this), (l_list), jr_str("Select A Saved Game"), Choice__sget_EXCLUSIVE)
             IF (jexc <> 0) THEN
                 LoadGameForm__m_update_0 = 0
                 EXIT FUNCTION
@@ -153,7 +153,7 @@ FUNCTION LoadGameForm__m_update_0&& (this AS _INTEGER64)
     LoadGameForm__m_update_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LoadGameForm__m_add_3__pOSI&& (this AS _INTEGER64, p_list AS _INTEGER64, p_name AS _INTEGER64, p_option AS _INTEGER64)
+FUNCTION LoadGameForm__m_add_3__pOSI__xBasicArrayList_String_int&& (this AS _INTEGER64, p_list AS _INTEGER64, p_name AS _INTEGER64, p_option AS _INTEGER64)
     DIM l_list AS _INTEGER64
     DIM l_name AS _INTEGER64
     DIM l_option AS _INTEGER64
@@ -161,27 +161,27 @@ FUNCTION LoadGameForm__m_add_3__pOSI&& (this AS _INTEGER64, p_list AS _INTEGER64
     l_list = p_list
     l_name = p_name
     l_option = p_option
-        l_choiceGroup = jm_getChoiceGroup_3__hOSI((this), (l_list), (l_name), (l_option))
+        l_choiceGroup = jm_getChoiceGroup_3__hOSI__xBasicArrayList_String_int((this), (l_list), (l_name), (l_option))
         IF (jexc <> 0) THEN
-            LoadGameForm__m_add_3__pOSI = 0
+            LoadGameForm__m_add_3__pOSI__xBasicArrayList_String_int = 0
             EXIT FUNCTION
         END IF
         IF (jm_size_0((l_list)) > 0) THEN
             jdis = jm_setSelectedIndex_2__hIZ((l_choiceGroup), 0, 1)
             IF (jexc <> 0) THEN
-                LoadGameForm__m_add_3__pOSI = 0
+                LoadGameForm__m_add_3__pOSI__xBasicArrayList_String_int = 0
                 EXIT FUNCTION
             END IF
         END IF
         jdis = jm_appendItem_2__hOO(LoadGameForm__uget_meUtil((this)), (this), (l_choiceGroup))
         IF (jexc <> 0) THEN
-            LoadGameForm__m_add_3__pOSI = 0
+            LoadGameForm__m_add_3__pOSI__xBasicArrayList_String_int = 0
             EXIT FUNCTION
         END IF
-    LoadGameForm__m_add_3__pOSI = 0
+    LoadGameForm__m_add_3__pOSI__xBasicArrayList_String_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LoadGameForm__m_getChoiceGroup_3__pOSI&& (this AS _INTEGER64, p_list AS _INTEGER64, p_name AS _INTEGER64, p_option AS _INTEGER64)
+FUNCTION LoadGameForm__m_getChoiceGroup_3__pOSI__xBasicArrayList_String_int&& (this AS _INTEGER64, p_list AS _INTEGER64, p_name AS _INTEGER64, p_option AS _INTEGER64)
     DIM l_list AS _INTEGER64
     DIM l_name AS _INTEGER64
     DIM l_option AS _INTEGER64
@@ -190,7 +190,7 @@ FUNCTION LoadGameForm__m_getChoiceGroup_3__pOSI&& (this AS _INTEGER64, p_list AS
     DIM l_choiceGroup AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N80856 AS _INTEGER64
+    DIM jfirst_N81226 AS _INTEGER64
     DIM l_anyType AS _INTEGER64
     l_list = p_list
     l_name = p_name
@@ -199,22 +199,22 @@ FUNCTION LoadGameForm__m_getChoiceGroup_3__pOSI&& (this AS _INTEGER64, p_list AS
         l_ADDING_CHOICE = jr_str("Adding Choice: ")
         l_choiceGroup = ChoiceGroup__new_4((l_name), (l_option), jm_getArrayInstance_0(StringUtil__s_getInstance_0), NullImage__sget_NULL_IMAGE_ARRAY)
         IF (jexc <> 0) THEN
-            LoadGameForm__m_getChoiceGroup_3__pOSI = 0
+            LoadGameForm__m_getChoiceGroup_3__pOSI__xBasicArrayList_String_int = 0
             EXIT FUNCTION
         END IF
         l_size = jm_size_0((l_list))
         IF (jexc <> 0) THEN
-            LoadGameForm__m_getChoiceGroup_3__pOSI = 0
+            LoadGameForm__m_getChoiceGroup_3__pOSI__xBasicArrayList_String_int = 0
             EXIT FUNCTION
         END IF
         
             l_index = 0
-            jfirst_N80856 = -1
+            jfirst_N81226 = -1
             DO
-                IF (NOT jfirst_N80856) THEN
+                IF (NOT jfirst_N81226) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N80856 = 0
+                jfirst_N81226 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -232,12 +232,12 @@ FUNCTION LoadGameForm__m_getChoiceGroup_3__pOSI&& (this AS _INTEGER64, p_list AS
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            LoadGameForm__m_getChoiceGroup_3__pOSI = 0
+            LoadGameForm__m_getChoiceGroup_3__pOSI__xBasicArrayList_String_int = 0
             EXIT FUNCTION
         END IF
-        LoadGameForm__m_getChoiceGroup_3__pOSI = l_choiceGroup
+        LoadGameForm__m_getChoiceGroup_3__pOSI__xBasicArrayList_String_int = l_choiceGroup
         EXIT FUNCTION
-    LoadGameForm__m_getChoiceGroup_3__pOSI = 0
+    LoadGameForm__m_getChoiceGroup_3__pOSI__xBasicArrayList_String_int = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LoadGameForm__m_getSelectedId_0&& (this AS _INTEGER64)

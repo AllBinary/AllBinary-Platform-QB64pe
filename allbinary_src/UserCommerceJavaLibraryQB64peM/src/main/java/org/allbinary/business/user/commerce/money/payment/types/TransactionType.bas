@@ -56,17 +56,17 @@ FUNCTION TransactionType__new_1&& (p_name AS _INTEGER64)
     TransactionType__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TransactionType__m_isEqual_1__pO&& (this AS _INTEGER64, p_transactionType AS _INTEGER64)
+FUNCTION TransactionType__m_isEqual_1__pO__xTransactionType&& (this AS _INTEGER64, p_transactionType AS _INTEGER64)
     DIM l_transactionType AS _INTEGER64
     l_transactionType = p_transactionType
         IF (jm_compareTo_1__hS(jm_toString_0((this)), jm_toString_0((l_transactionType))) = 0) THEN
-            TransactionType__m_isEqual_1__pO = 1
+            TransactionType__m_isEqual_1__pO__xTransactionType = 1
         EXIT FUNCTION
         ELSE
-            TransactionType__m_isEqual_1__pO = 0
+            TransactionType__m_isEqual_1__pO__xTransactionType = 0
         EXIT FUNCTION
         END IF
-    TransactionType__m_isEqual_1__pO = 0
+    TransactionType__m_isEqual_1__pO__xTransactionType = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TransactionType__m_toString_0&& (this AS _INTEGER64)

@@ -64,12 +64,12 @@ FUNCTION UserConfigurationDomDocumentMapping__m_toXmlDoc_0&& (this AS _INTEGER64
             UserConfigurationDomDocumentMapping__m_toXmlDoc_0 = 0
             EXIT FUNCTION
         END IF
-        l_node = jm_toXmlNode_1__hO(UserConfigurationView__new_1(UserConfigurationDomDocumentMapping__uget_userConfigurationInterface((this))), (l_document))
+        l_node = jm_toXmlNode_1__hO__xDocument(UserConfigurationView__new_1(UserConfigurationDomDocumentMapping__uget_userConfigurationInterface((this))), (l_document))
         IF (jexc <> 0) THEN
             UserConfigurationDomDocumentMapping__m_toXmlDoc_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hO((l_document), (l_node))
+        jdis = jm_appendChild_1__hO__xNode((l_document), (l_node))
         IF (jexc <> 0) THEN
             UserConfigurationDomDocumentMapping__m_toXmlDoc_0 = 0
             EXIT FUNCTION

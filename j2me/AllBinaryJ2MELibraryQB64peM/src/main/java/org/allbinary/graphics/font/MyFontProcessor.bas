@@ -79,7 +79,7 @@ FUNCTION MyFontProcessor__s_defaultStringWidth_2__pOI&& (p_font AS _INTEGER64, p
     jdis = MyFontProcessor__clinit
     l_font = p_font
     l_size = p_size
-        MyFontProcessor__s_defaultStringWidth_2__pOI = ji((MyFontProcessor__s_defaultCharWidth_1__hO((l_font)) * l_size))
+        MyFontProcessor__s_defaultStringWidth_2__pOI = ji((MyFontProcessor__s_defaultCharWidth_1__hO__xFont((l_font)) * l_size))
         EXIT FUNCTION
     MyFontProcessor__s_defaultStringWidth_2__pOI = 0
     EXIT FUNCTION
@@ -91,10 +91,10 @@ FUNCTION MyFontProcessor__s_getInstance_0&&
     MyFontProcessor__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MyFontProcessor__m_process_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION MyFontProcessor__m_process_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    MyFontProcessor__m_process_1__pO = 0
+    MyFontProcessor__m_process_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 

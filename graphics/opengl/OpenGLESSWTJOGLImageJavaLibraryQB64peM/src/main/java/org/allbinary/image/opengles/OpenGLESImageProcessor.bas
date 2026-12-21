@@ -71,7 +71,7 @@ FUNCTION OpenGLESImageProcessor__s_getInstance_0&&
     OpenGLESImageProcessor__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLESImageProcessor__m_translate_3__pODD&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_translateX AS _INTEGER64, p_translateY AS _INTEGER64)
+FUNCTION OpenGLESImageProcessor__m_translate_3__pODD__xGL10_float_float&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_translateX AS _INTEGER64, p_translateY AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     DIM l_translateX AS _INTEGER64
     DIM l_translateY AS _INTEGER64
@@ -80,26 +80,26 @@ FUNCTION OpenGLESImageProcessor__m_translate_3__pODD&& (this AS _INTEGER64, p_gl
     l_translateY = p_translateY
         jdis = jm_glTranslatef_3__hDDI((l_gl), (l_translateX), (l_translateY), 0)
         IF (jexc <> 0) THEN
-            OpenGLESImageProcessor__m_translate_3__pODD = 0
+            OpenGLESImageProcessor__m_translate_3__pODD__xGL10_float_float = 0
             EXIT FUNCTION
         END IF
-    OpenGLESImageProcessor__m_translate_3__pODD = 0
+    OpenGLESImageProcessor__m_translate_3__pODD__xGL10_float_float = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLESImageProcessor__m_rotate_2__pOD&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_angle AS _INTEGER64)
+FUNCTION OpenGLESImageProcessor__m_rotate_2__pOD__xGL10_float&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_angle AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     DIM l_angle AS _INTEGER64
     l_gl = p_gl
     l_angle = p_angle
         jdis = jm_glRotatef_4__hDIII((l_gl), jd((0.0# - jf((l_angle)))), 0, 0, 1)
         IF (jexc <> 0) THEN
-            OpenGLESImageProcessor__m_rotate_2__pOD = 0
+            OpenGLESImageProcessor__m_rotate_2__pOD__xGL10_float = 0
             EXIT FUNCTION
         END IF
-    OpenGLESImageProcessor__m_rotate_2__pOD = 0
+    OpenGLESImageProcessor__m_rotate_2__pOD__xGL10_float = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLESImageProcessor__m_scale_3__pODD&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_scaleX AS _INTEGER64, p_scaleY AS _INTEGER64)
+FUNCTION OpenGLESImageProcessor__m_scale_3__pODD__xGL10_float_float&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_scaleX AS _INTEGER64, p_scaleY AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     DIM l_scaleX AS _INTEGER64
     DIM l_scaleY AS _INTEGER64
@@ -108,13 +108,13 @@ FUNCTION OpenGLESImageProcessor__m_scale_3__pODD&& (this AS _INTEGER64, p_gl AS 
     l_scaleY = p_scaleY
         jdis = jm_glScalef_3__hDDI((l_gl), (l_scaleX), (l_scaleY), 1)
         IF (jexc <> 0) THEN
-            OpenGLESImageProcessor__m_scale_3__pODD = 0
+            OpenGLESImageProcessor__m_scale_3__pODD__xGL10_float_float = 0
             EXIT FUNCTION
         END IF
-    OpenGLESImageProcessor__m_scale_3__pODD = 0
+    OpenGLESImageProcessor__m_scale_3__pODD__xGL10_float_float = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLESImageProcessor__m_colorMask_5__pODDDD&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_red AS _INTEGER64, p_green AS _INTEGER64, p_blue AS _INTEGER64, p_alpha AS _INTEGER64)
+FUNCTION OpenGLESImageProcessor__m_colorMask_5__pODDDD__xGL10_float_float_float_float&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_red AS _INTEGER64, p_green AS _INTEGER64, p_blue AS _INTEGER64, p_alpha AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     DIM l_red AS _INTEGER64
     DIM l_green AS _INTEGER64
@@ -125,7 +125,7 @@ FUNCTION OpenGLESImageProcessor__m_colorMask_5__pODDDD&& (this AS _INTEGER64, p_
     l_green = p_green
     l_blue = p_blue
     l_alpha = p_alpha
-    OpenGLESImageProcessor__m_colorMask_5__pODDDD = 0
+    OpenGLESImageProcessor__m_colorMask_5__pODDDD__xGL10_float_float_float_float = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -64,11 +64,11 @@ FUNCTION InputAutomationTypeJPanel__m_getInputAutomationTypeJComboBox_0&& (this 
     InputAutomationTypeJPanel__m_getInputAutomationTypeJComboBox_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationTypeJPanel__m_setInputAutomationTypeJComboBox_1__pO&& (this AS _INTEGER64, p_inputAutomationTypeJComboBox AS _INTEGER64)
+FUNCTION InputAutomationTypeJPanel__m_setInputAutomationTypeJComboBox_1__pO__xJComboBox&& (this AS _INTEGER64, p_inputAutomationTypeJComboBox AS _INTEGER64)
     DIM l_inputAutomationTypeJComboBox AS _INTEGER64
     l_inputAutomationTypeJComboBox = p_inputAutomationTypeJComboBox
         jdis = InputAutomationTypeJPanel__uset_inputAutomationTypeJComboBox((this), (l_inputAutomationTypeJComboBox))
-    InputAutomationTypeJPanel__m_setInputAutomationTypeJComboBox_1__pO = 0
+    InputAutomationTypeJPanel__m_setInputAutomationTypeJComboBox_1__pO__xJComboBox = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputAutomationTypeJPanel__m_initComponents_0&& (this AS _INTEGER64)
@@ -83,7 +83,7 @@ FUNCTION InputAutomationTypeJPanel__m_initComponents_0&& (this AS _INTEGER64)
             InputAutomationTypeJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setModel_1__hO(InputAutomationTypeJPanel__uget_inputAutomationTypeJComboBox((this)), DefaultComboBoxModel__new_1(jr_ain4(jr_newArray(4), 0, jr_str("DirectX"), jr_str("DirectX 8"), jr_str("Low Level"), jr_str("Java Robot"))))
+        jdis = jm_setModel_1__hO__xDefaultComboBoxModel(InputAutomationTypeJPanel__uget_inputAutomationTypeJComboBox((this)), DefaultComboBoxModel__new_1(jr_ain4(jr_newArray(4), 0, jr_str("DirectX"), jr_str("DirectX 8"), jr_str("Low Level"), jr_str("Java Robot"))))
         IF (jexc <> 0) THEN
             InputAutomationTypeJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -98,17 +98,17 @@ FUNCTION InputAutomationTypeJPanel__m_initComponents_0&& (this AS _INTEGER64)
             InputAutomationTypeJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setLayout_1__hO((this), (l_layout))
+        jdis = jm_setLayout_1__hO__xGroupLayout((this), (l_layout))
         IF (jexc <> 0) THEN
             InputAutomationTypeJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setHorizontalGroup_1__hU((l_layout), jm_addGroup_1__hU(jm_createParallelGroup_1__hU((l_layout), jgetf_LEADING(GroupLayout__sget_Alignment)), jm_addComponent_4__hOIII(jm_addPreferredGap_1__hU(jm_addComponent_1__hO(jm_createSequentialGroup_0((l_layout)), InputAutomationTypeJPanel__uget_jLabel1((this))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), InputAutomationTypeJPanel__uget_inputAutomationTypeJComboBox((this)), 0, 98, Short__sget_MAX_VALUE)))
+        jdis = jm_setHorizontalGroup_1__hU((l_layout), jm_addGroup_1__hU(jm_createParallelGroup_1__hU((l_layout), jgetf_LEADING(GroupLayout__sget_Alignment)), jm_addComponent_4__hOIII__xJComboBox_int_int_short(jm_addPreferredGap_1__hU(jm_addComponent_1__hO__xJLabel(jm_createSequentialGroup_0((l_layout)), InputAutomationTypeJPanel__uget_jLabel1((this))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), InputAutomationTypeJPanel__uget_inputAutomationTypeJComboBox((this)), 0, 98, Short__sget_MAX_VALUE)))
         IF (jexc <> 0) THEN
             InputAutomationTypeJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setVerticalGroup_1__hU((l_layout), jm_addGroup_1__hU(jm_createParallelGroup_1__hU((l_layout), jgetf_LEADING(GroupLayout__sget_Alignment)), jm_addComponent_4__hOUUU(jm_addComponent_1__hO(jm_createParallelGroup_1__hU((l_layout), jgetf_BASELINE(GroupLayout__sget_Alignment)), InputAutomationTypeJPanel__uget_jLabel1((this))), InputAutomationTypeJPanel__uget_inputAutomationTypeJComboBox((this)), GroupLayout__sget_PREFERRED_SIZE, GroupLayout__sget_DEFAULT_SIZE, GroupLayout__sget_PREFERRED_SIZE)))
+        jdis = jm_setVerticalGroup_1__hU((l_layout), jm_addGroup_1__hU(jm_createParallelGroup_1__hU((l_layout), jgetf_LEADING(GroupLayout__sget_Alignment)), jm_addComponent_4__hOUUU(jm_addComponent_1__hO__xJLabel(jm_createParallelGroup_1__hU((l_layout), jgetf_BASELINE(GroupLayout__sget_Alignment)), InputAutomationTypeJPanel__uget_jLabel1((this))), InputAutomationTypeJPanel__uget_inputAutomationTypeJComboBox((this)), GroupLayout__sget_PREFERRED_SIZE, GroupLayout__sget_DEFAULT_SIZE, GroupLayout__sget_PREFERRED_SIZE)))
         IF (jexc <> 0) THEN
             InputAutomationTypeJPanel__m_initComponents_0 = 0
             EXIT FUNCTION

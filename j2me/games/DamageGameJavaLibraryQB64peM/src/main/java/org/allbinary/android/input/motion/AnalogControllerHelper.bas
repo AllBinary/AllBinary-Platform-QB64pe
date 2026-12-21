@@ -81,7 +81,7 @@ FUNCTION AnalogControllerHelper__new_1&& (p_reduceTimeFactor AS _INTEGER64)
     AnalogControllerHelper__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AnalogControllerHelper__m_right_2__pOI&& (this AS _INTEGER64, p_collidableDestroyableDamageableLayer AS _INTEGER64, p_xAnalogValue AS _INTEGER64)
+FUNCTION AnalogControllerHelper__m_right_2__pOI__xCollidableDestroyableDamageableLayer_int&& (this AS _INTEGER64, p_collidableDestroyableDamageableLayer AS _INTEGER64, p_xAnalogValue AS _INTEGER64)
     DIM l_collidableDestroyableDamageableLayer AS _INTEGER64
     DIM l_xAnalogValue AS _INTEGER64
     l_collidableDestroyableDamageableLayer = p_collidableDestroyableDamageableLayer
@@ -90,14 +90,14 @@ FUNCTION AnalogControllerHelper__m_right_2__pOI&& (this AS _INTEGER64, p_collida
         IF (jm_isTimeTNT_0(AnalogControllerHelper__uget_rightTimeElapsedHelper((this))) <> 0) THEN
             jdis = jm_right_0((l_collidableDestroyableDamageableLayer))
             IF (jexc <> 0) THEN
-                AnalogControllerHelper__m_right_2__pOI = 0
+                AnalogControllerHelper__m_right_2__pOI__xCollidableDestroyableDamageableLayer_int = 0
                 EXIT FUNCTION
             END IF
         END IF
-    AnalogControllerHelper__m_right_2__pOI = 0
+    AnalogControllerHelper__m_right_2__pOI__xCollidableDestroyableDamageableLayer_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AnalogControllerHelper__m_left_2__pOI&& (this AS _INTEGER64, p_collidableDestroyableDamageableLayer AS _INTEGER64, p_xAnalogValue AS _INTEGER64)
+FUNCTION AnalogControllerHelper__m_left_2__pOI__xCollidableDestroyableDamageableLayer_int&& (this AS _INTEGER64, p_collidableDestroyableDamageableLayer AS _INTEGER64, p_xAnalogValue AS _INTEGER64)
     DIM l_collidableDestroyableDamageableLayer AS _INTEGER64
     DIM l_xAnalogValue AS _INTEGER64
     l_collidableDestroyableDamageableLayer = p_collidableDestroyableDamageableLayer
@@ -106,14 +106,14 @@ FUNCTION AnalogControllerHelper__m_left_2__pOI&& (this AS _INTEGER64, p_collidab
         IF (jm_isTimeTNT_0(AnalogControllerHelper__uget_leftTimeElapsedHelper((this))) <> 0) THEN
             jdis = jm_left_0((l_collidableDestroyableDamageableLayer))
             IF (jexc <> 0) THEN
-                AnalogControllerHelper__m_left_2__pOI = 0
+                AnalogControllerHelper__m_left_2__pOI__xCollidableDestroyableDamageableLayer_int = 0
                 EXIT FUNCTION
             END IF
         END IF
-    AnalogControllerHelper__m_left_2__pOI = 0
+    AnalogControllerHelper__m_left_2__pOI__xCollidableDestroyableDamageableLayer_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AnalogControllerHelper__m_up_2__pOI&& (this AS _INTEGER64, p_collidableDestroyableDamageableLayer AS _INTEGER64, p_xAnalogValue AS _INTEGER64)
+FUNCTION AnalogControllerHelper__m_up_2__pOI__xCollidableDestroyableDamageableLayer_int&& (this AS _INTEGER64, p_collidableDestroyableDamageableLayer AS _INTEGER64, p_xAnalogValue AS _INTEGER64)
     DIM l_collidableDestroyableDamageableLayer AS _INTEGER64
     DIM l_xAnalogValue AS _INTEGER64
     l_collidableDestroyableDamageableLayer = p_collidableDestroyableDamageableLayer
@@ -122,14 +122,14 @@ FUNCTION AnalogControllerHelper__m_up_2__pOI&& (this AS _INTEGER64, p_collidable
         IF (jm_isTimeTNT_0(AnalogControllerHelper__uget_upTimeElapsedHelper((this))) <> 0) THEN
             jdis = jm_up_0((l_collidableDestroyableDamageableLayer))
             IF (jexc <> 0) THEN
-                AnalogControllerHelper__m_up_2__pOI = 0
+                AnalogControllerHelper__m_up_2__pOI__xCollidableDestroyableDamageableLayer_int = 0
                 EXIT FUNCTION
             END IF
         END IF
-    AnalogControllerHelper__m_up_2__pOI = 0
+    AnalogControllerHelper__m_up_2__pOI__xCollidableDestroyableDamageableLayer_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AnalogControllerHelper__m_down_2__pOI&& (this AS _INTEGER64, p_collidableDestroyableDamageableLayer AS _INTEGER64, p_xAnalogValue AS _INTEGER64)
+FUNCTION AnalogControllerHelper__m_down_2__pOI__xCollidableDestroyableDamageableLayer_int&& (this AS _INTEGER64, p_collidableDestroyableDamageableLayer AS _INTEGER64, p_xAnalogValue AS _INTEGER64)
     DIM l_collidableDestroyableDamageableLayer AS _INTEGER64
     DIM l_xAnalogValue AS _INTEGER64
     l_collidableDestroyableDamageableLayer = p_collidableDestroyableDamageableLayer
@@ -138,11 +138,11 @@ FUNCTION AnalogControllerHelper__m_down_2__pOI&& (this AS _INTEGER64, p_collidab
         IF (jm_isTimeTNT_0(AnalogControllerHelper__uget_downTimeElapsedHelper((this))) <> 0) THEN
             jdis = jm_down_0((l_collidableDestroyableDamageableLayer))
             IF (jexc <> 0) THEN
-                AnalogControllerHelper__m_down_2__pOI = 0
+                AnalogControllerHelper__m_down_2__pOI__xCollidableDestroyableDamageableLayer_int = 0
                 EXIT FUNCTION
             END IF
         END IF
-    AnalogControllerHelper__m_down_2__pOI = 0
+    AnalogControllerHelper__m_down_2__pOI__xCollidableDestroyableDamageableLayer_int = 0
     EXIT FUNCTION
 END FUNCTION
 

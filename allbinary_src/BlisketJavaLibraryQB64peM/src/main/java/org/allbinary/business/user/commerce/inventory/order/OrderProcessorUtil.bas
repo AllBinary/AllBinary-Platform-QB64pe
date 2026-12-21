@@ -77,7 +77,7 @@ FUNCTION OrderProcessorUtil__s_getInstance_0&&
     OrderProcessorUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OrderProcessorUtil__m_process_2__pSO&& (this AS _INTEGER64, p_userName AS _INTEGER64, p_order AS _INTEGER64)
+FUNCTION OrderProcessorUtil__m_process_2__pSO__xString_Order&& (this AS _INTEGER64, p_userName AS _INTEGER64, p_order AS _INTEGER64)
     DIM l_userName AS _INTEGER64
     DIM l_order AS _INTEGER64
     DIM l_orderItems AS _INTEGER64
@@ -86,32 +86,32 @@ FUNCTION OrderProcessorUtil__m_process_2__pSO&& (this AS _INTEGER64, p_userName 
     l_order = p_order
         l_orderItems = OrderItemsEntity__new_0
         IF (jexc <> 0) THEN
-            OrderProcessorUtil__m_process_2__pSO = 0
+            OrderProcessorUtil__m_process_2__pSO__xString_Order = 0
             EXIT FUNCTION
         END IF
         l_orderHistory = OrderHistoryEntity__new_0
         IF (jexc <> 0) THEN
-            OrderProcessorUtil__m_process_2__pSO = 0
+            OrderProcessorUtil__m_process_2__pSO__xString_Order = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setId_1__hS((l_order), jm_getNext_0(OrderIdGenerator__new_0))
         IF (jexc <> 0) THEN
-            OrderProcessorUtil__m_process_2__pSO = 0
+            OrderProcessorUtil__m_process_2__pSO__xString_Order = 0
             EXIT FUNCTION
         END IF
         jdis = jm_insert_2((l_orderItems), (l_userName), jr_strOf((l_order)))
         IF (jexc <> 0) THEN
-            OrderProcessorUtil__m_process_2__pSO = 0
+            OrderProcessorUtil__m_process_2__pSO__xString_Order = 0
             EXIT FUNCTION
         END IF
         jdis = jm_insert_2((l_orderHistory), (l_userName), jr_strOf((l_order)))
         IF (jexc <> 0) THEN
-            OrderProcessorUtil__m_process_2__pSO = 0
+            OrderProcessorUtil__m_process_2__pSO__xString_Order = 0
             EXIT FUNCTION
         END IF
-        OrderProcessorUtil__m_process_2__pSO = OrderProcessorUtil__uget_ORDER_PROCESSED((this))
+        OrderProcessorUtil__m_process_2__pSO__xString_Order = OrderProcessorUtil__uget_ORDER_PROCESSED((this))
         EXIT FUNCTION
-    OrderProcessorUtil__m_process_2__pSO = 0
+    OrderProcessorUtil__m_process_2__pSO__xString_Order = 0
     EXIT FUNCTION
 END FUNCTION
 

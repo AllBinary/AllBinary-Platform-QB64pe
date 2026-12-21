@@ -38,12 +38,12 @@ FUNCTION UserTag__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = UserTag__initFields((this))
-        jdis = jm_setTagHelperFactory_1__hO((this), UserHelperFactory__new_0)
+        jdis = jm_setTagHelperFactory_1__hO__xUserHelperFactory((this), UserHelperFactory__new_0)
         IF (jexc <> 0) THEN
             UserTag__init_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setTagRequestHelperFactory_1__hO((this), UserHelperFactory__new_0)
+        jdis = jm_setTagRequestHelperFactory_1__hO__xUserHelperFactory((this), UserHelperFactory__new_0)
         IF (jexc <> 0) THEN
             UserTag__init_0 = 0
             EXIT FUNCTION

@@ -50,7 +50,7 @@ FUNCTION DestroyedEvent__init_1&& (this AS _INTEGER64, p_combatGameCanvas AS _IN
             EXIT FUNCTION
         END IF
         jdis = DestroyedEvent__initFields((this))
-        jdis = jm_setAllBinaryGameCanvas_1__hO((this), (l_combatGameCanvas))
+        jdis = jm_setAllBinaryGameCanvas_1__hO__xAllBinaryGameCanvas((this), (l_combatGameCanvas))
         IF (jexc <> 0) THEN
             DestroyedEvent__init_1 = 0
             EXIT FUNCTION
@@ -82,18 +82,18 @@ FUNCTION DestroyedEvent__m_getLayerInterface_0&& (this AS _INTEGER64)
     DestroyedEvent__m_getLayerInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DestroyedEvent__m_setAllBinaryGameCanvas_1__pO&& (this AS _INTEGER64, p_allBinaryGameCanvas AS _INTEGER64)
+FUNCTION DestroyedEvent__m_setAllBinaryGameCanvas_1__pO__xAllBinaryGameCanvas&& (this AS _INTEGER64, p_allBinaryGameCanvas AS _INTEGER64)
     DIM l_allBinaryGameCanvas AS _INTEGER64
     l_allBinaryGameCanvas = p_allBinaryGameCanvas
         jdis = DestroyedEvent__uset_allBinaryGameCanvas((this), (l_allBinaryGameCanvas))
-    DestroyedEvent__m_setAllBinaryGameCanvas_1__pO = 0
+    DestroyedEvent__m_setAllBinaryGameCanvas_1__pO__xAllBinaryGameCanvas = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DestroyedEvent__m_setLayerInterfaceForCircularStaticPool_1__pO&& (this AS _INTEGER64, p_allBinaryLayerInterface AS _INTEGER64)
+FUNCTION DestroyedEvent__m_setLayerInterfaceForCircularStaticPool_1__pO__xAllBinaryLayer&& (this AS _INTEGER64, p_allBinaryLayerInterface AS _INTEGER64)
     DIM l_allBinaryLayerInterface AS _INTEGER64
     l_allBinaryLayerInterface = p_allBinaryLayerInterface
         jdis = DestroyedEvent__uset_allBinaryLayerInterface((this), (l_allBinaryLayerInterface))
-    DestroyedEvent__m_setLayerInterfaceForCircularStaticPool_1__pO = 0
+    DestroyedEvent__m_setLayerInterfaceForCircularStaticPool_1__pO__xAllBinaryLayer = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DestroyedEvent__m_toString_0&& (this AS _INTEGER64)

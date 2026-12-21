@@ -52,7 +52,7 @@ FUNCTION AllBinaryLayerCircularPool__new_0&&
     AllBinaryLayerCircularPool__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryLayerCircularPool__m_initAllBinaryLayerCircularPool_2__pOI&& (this AS _INTEGER64, p_allbinaryLayerFactoryInterface AS _INTEGER64, p_total AS _INTEGER64)
+FUNCTION AllBinaryLayerCircularPool__m_initAllBinaryLayerCircularPool_2__pOI__xAllBinaryLayerFactoryInterface_int&& (this AS _INTEGER64, p_allbinaryLayerFactoryInterface AS _INTEGER64, p_total AS _INTEGER64)
     DIM l_allbinaryLayerFactoryInterface AS _INTEGER64
     DIM l_total AS _INTEGER64
     DIM l_localIndex AS _INTEGER64
@@ -61,12 +61,12 @@ FUNCTION AllBinaryLayerCircularPool__m_initAllBinaryLayerCircularPool_2__pOI&& (
     l_total = p_total
         jdis = AllBinaryLayerCircularPool__uset_circularIndexUtil((this), CircularIndexUtil__s_createInstance_1__hI((l_total)))
         IF (jexc <> 0) THEN
-            AllBinaryLayerCircularPool__m_initAllBinaryLayerCircularPool_2__pOI = 0
+            AllBinaryLayerCircularPool__m_initAllBinaryLayerCircularPool_2__pOI__xAllBinaryLayerFactoryInterface_int = 0
             EXIT FUNCTION
         END IF
         jdis = AllBinaryLayerCircularPool__uset_OBJECT_ARRAY((this), jr_newArray((l_total)))
         IF (jexc <> 0) THEN
-            AllBinaryLayerCircularPool__m_initAllBinaryLayerCircularPool_2__pOI = 0
+            AllBinaryLayerCircularPool__m_initAllBinaryLayerCircularPool_2__pOI__xAllBinaryLayerFactoryInterface_int = 0
             EXIT FUNCTION
         END IF
         
@@ -86,10 +86,10 @@ FUNCTION AllBinaryLayerCircularPool__m_initAllBinaryLayerCircularPool_2__pOI&& (
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            AllBinaryLayerCircularPool__m_initAllBinaryLayerCircularPool_2__pOI = 0
+            AllBinaryLayerCircularPool__m_initAllBinaryLayerCircularPool_2__pOI__xAllBinaryLayerFactoryInterface_int = 0
             EXIT FUNCTION
         END IF
-    AllBinaryLayerCircularPool__m_initAllBinaryLayerCircularPool_2__pOI = 0
+    AllBinaryLayerCircularPool__m_initAllBinaryLayerCircularPool_2__pOI__xAllBinaryLayerFactoryInterface_int = 0
     EXIT FUNCTION
 END FUNCTION
 

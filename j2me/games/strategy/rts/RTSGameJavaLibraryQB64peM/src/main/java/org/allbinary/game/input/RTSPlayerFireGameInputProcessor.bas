@@ -54,17 +54,17 @@ FUNCTION RTSPlayerFireGameInputProcessor__new_1&& (p_rtsPlayerGameInput AS _INTE
     RTSPlayerFireGameInputProcessor__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSPlayerFireGameInputProcessor__m_processEvent_2__pOO&& (this AS _INTEGER64, p_allbinaryLayerManager AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
+FUNCTION RTSPlayerFireGameInputProcessor__m_processEvent_2__pOO__xAllBinaryLayerManager_GameKeyEvent&& (this AS _INTEGER64, p_allbinaryLayerManager AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
     DIM l_allbinaryLayerManager AS _INTEGER64
     DIM l_gameKeyEvent AS _INTEGER64
     l_allbinaryLayerManager = p_allbinaryLayerManager
     l_gameKeyEvent = p_gameKeyEvent
-        jdis = jm_addForRemoval_1__hO(RTSPlayerFireGameInputProcessor__uget_rtsPlayerGameInput((this)), (l_gameKeyEvent))
+        jdis = jm_addForRemoval_1__hO__xGameKeyEvent(RTSPlayerFireGameInputProcessor__uget_rtsPlayerGameInput((this)), (l_gameKeyEvent))
         IF (jexc <> 0) THEN
-            RTSPlayerFireGameInputProcessor__m_processEvent_2__pOO = 0
+            RTSPlayerFireGameInputProcessor__m_processEvent_2__pOO__xAllBinaryLayerManager_GameKeyEvent = 0
             EXIT FUNCTION
         END IF
-    RTSPlayerFireGameInputProcessor__m_processEvent_2__pOO = 0
+    RTSPlayerFireGameInputProcessor__m_processEvent_2__pOO__xAllBinaryLayerManager_GameKeyEvent = 0
     EXIT FUNCTION
 END FUNCTION
 

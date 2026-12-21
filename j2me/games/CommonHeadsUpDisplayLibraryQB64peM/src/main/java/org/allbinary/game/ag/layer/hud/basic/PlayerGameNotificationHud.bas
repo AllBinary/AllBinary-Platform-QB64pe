@@ -147,7 +147,7 @@ FUNCTION PlayerGameNotificationHud__new_4&& (p_location AS _INTEGER64, p_directi
     PlayerGameNotificationHud__new_4 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PlayerGameNotificationHud__m_updateMeasurement_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION PlayerGameNotificationHud__m_updateMeasurement_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_font AS _INTEGER64
     DIM l_e AS _INTEGER64
@@ -155,7 +155,7 @@ FUNCTION PlayerGameNotificationHud__m_updateMeasurement_1__pO&& (this AS _INTEGE
     DIM l_commonStrings AS _INTEGER64
     l_graphics = p_graphics
         DO
-            jdis = GameNotificationHud__m_updateMeasurement_1__hO((this), (l_graphics))
+            jdis = GameNotificationHud__m_updateMeasurement_1__hO__xGraphics((this), (l_graphics))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -182,25 +182,25 @@ FUNCTION PlayerGameNotificationHud__m_updateMeasurement_1__pO&& (this AS _INTEGE
             jexc = 0
             l_logUtil = LogUtil__s_getInstance_0
             IF (jexc <> 0) THEN
-                PlayerGameNotificationHud__m_updateMeasurement_1__pO = 0
+                PlayerGameNotificationHud__m_updateMeasurement_1__pO__xGraphics = 0
                 EXIT FUNCTION
             END IF
             l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
-                PlayerGameNotificationHud__m_updateMeasurement_1__pO = 0
+                PlayerGameNotificationHud__m_updateMeasurement_1__pO__xGraphics = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_put_4__hSOSU((l_logUtil), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_UPDATE((l_commonStrings)), (l_e))
             IF (jexc <> 0) THEN
-                PlayerGameNotificationHud__m_updateMeasurement_1__pO = 0
+                PlayerGameNotificationHud__m_updateMeasurement_1__pO__xGraphics = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            PlayerGameNotificationHud__m_updateMeasurement_1__pO = 0
+            PlayerGameNotificationHud__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    PlayerGameNotificationHud__m_updateMeasurement_1__pO = 0
+    PlayerGameNotificationHud__m_updateMeasurement_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PlayerGameNotificationHud__m_getPoint_2__pII&& (this AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
@@ -228,7 +228,7 @@ FUNCTION PlayerGameNotificationHud__m_getPoint_2__pII&& (this AS _INTEGER64, p_x
     PlayerGameNotificationHud__m_getPoint_2__pII = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PlayerGameNotificationHud__m_add_4__pSOOO&& (this AS _INTEGER64, p_string AS _INTEGER64, p_seconds AS _INTEGER64, p_basicColor AS _INTEGER64, p_permanent AS _INTEGER64)
+FUNCTION PlayerGameNotificationHud__m_add_4__pSOOO__xString_Integer_BasicColor_Boolean&& (this AS _INTEGER64, p_string AS _INTEGER64, p_seconds AS _INTEGER64, p_basicColor AS _INTEGER64, p_permanent AS _INTEGER64)
     DIM l_string AS _INTEGER64
     DIM l_seconds AS _INTEGER64
     DIM l_basicColor AS _INTEGER64
@@ -242,28 +242,28 @@ FUNCTION PlayerGameNotificationHud__m_add_4__pSOOO&& (this AS _INTEGER64, p_stri
                 jdis = PlayerGameNotificationHud__uset_lastString((this), (l_string))
                 jdis = jm_putF_3__hSOS(PlayerGameNotificationHud__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, PlayerGameNotificationHud__uget_PERMANENT_GAME_NOTIFICATION((this))), (l_string))), (this), jgetf_ADD(PlayerGameNotificationHud__uget_commonStrings((this))))
                 IF (jexc <> 0) THEN
-                    PlayerGameNotificationHud__m_add_4__pSOOO = 0
+                    PlayerGameNotificationHud__m_add_4__pSOOO__xString_Integer_BasicColor_Boolean = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            jdis = jm_add_3__hSOO(PlayerGameNotificationHud__uget_permanentGameNotification((this)), (l_string), (l_seconds), (l_basicColor))
+            jdis = jm_add_3__hSOO__xString_Integer_BasicColor(PlayerGameNotificationHud__uget_permanentGameNotification((this)), (l_string), (l_seconds), (l_basicColor))
             IF (jexc <> 0) THEN
-                PlayerGameNotificationHud__m_add_4__pSOOO = 0
+                PlayerGameNotificationHud__m_add_4__pSOOO__xString_Integer_BasicColor_Boolean = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_setSize_1__hI(PlayerGameNotificationHud__uget_circularIndexUtil((this)), jm_getSize_0(PlayerGameNotificationHud__uget_permanentGameNotification((this))))
             IF (jexc <> 0) THEN
-                PlayerGameNotificationHud__m_add_4__pSOOO = 0
+                PlayerGameNotificationHud__m_add_4__pSOOO__xString_Integer_BasicColor_Boolean = 0
                 EXIT FUNCTION
             END IF
         ELSE
-            jdis = jm_add_3__hSOO(PlayerGameNotificationHud__uget_gameNotification((this)), (l_string), (l_seconds), (l_basicColor))
+            jdis = jm_add_3__hSOO__xString_Integer_BasicColor(PlayerGameNotificationHud__uget_gameNotification((this)), (l_string), (l_seconds), (l_basicColor))
             IF (jexc <> 0) THEN
-                PlayerGameNotificationHud__m_add_4__pSOOO = 0
+                PlayerGameNotificationHud__m_add_4__pSOOO__xString_Integer_BasicColor_Boolean = 0
                 EXIT FUNCTION
             END IF
         END IF
-    PlayerGameNotificationHud__m_add_4__pSOOO = 0
+    PlayerGameNotificationHud__m_add_4__pSOOO__xString_Integer_BasicColor_Boolean = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PlayerGameNotificationHud__m_processTick_0&& (this AS _INTEGER64)
@@ -340,7 +340,7 @@ FUNCTION PlayerGameNotificationHud__m_setAndRemoveProcess_0&& (this AS _INTEGER6
             l_iTime = 500
         END IF
         jdis = jsetf_delay(PlayerGameNotificationHud__uget_timeDelayHelper((this)), (l_iTime))
-        jdis = jm_setBasicColorP_1__hO((this), jm_removeAt_1__hI(jgetf_colorList(PlayerGameNotificationHud__uget_gameNotification((this))), 0))
+        jdis = jm_setBasicColorP_1__hO__xBasicColor((this), jm_removeAt_1__hI(jgetf_colorList(PlayerGameNotificationHud__uget_gameNotification((this))), 0))
         IF (jexc <> 0) THEN
             PlayerGameNotificationHud__m_setAndRemoveProcess_0 = 0
             EXIT FUNCTION
@@ -397,7 +397,7 @@ FUNCTION PlayerGameNotificationHud__m_setNextUnremoveableProcess_0&& (this AS _I
             PlayerGameNotificationHud__m_setNextUnremoveableProcess_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setBasicColorP_1__hO((this), jr_aget(jgetf_objectArray(jgetf_colorList(PlayerGameNotificationHud__uget_permanentGameNotification((this)))), (l_index)))
+        jdis = jm_setBasicColorP_1__hO__xBasicColor((this), jr_aget(jgetf_objectArray(jgetf_colorList(PlayerGameNotificationHud__uget_permanentGameNotification((this)))), (l_index)))
         IF (jexc <> 0) THEN
             PlayerGameNotificationHud__m_setNextUnremoveableProcess_0 = 0
             EXIT FUNCTION
@@ -424,20 +424,20 @@ FUNCTION PlayerGameNotificationHud__m_clear_0&& (this AS _INTEGER64)
     PlayerGameNotificationHud__m_clear_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PlayerGameNotificationHud__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION PlayerGameNotificationHud__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-        jdis = jm_process_1__hO(PlayerGameNotificationHud__uget_myFontProcessor((this)), (l_graphics))
+        jdis = jm_process_1__hO__xGraphics(PlayerGameNotificationHud__uget_myFontProcessor((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            PlayerGameNotificationHud__m_paint_1__pO = 0
+            PlayerGameNotificationHud__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        jdis = GameNotificationHud__m_paintString_2__hOS((this), (l_graphics), PlayerGameNotificationHud__uget_string((this)))
+        jdis = GameNotificationHud__m_paintString_2__hOS__xGraphics_String((this), (l_graphics), PlayerGameNotificationHud__uget_string((this)))
         IF (jexc <> 0) THEN
-            PlayerGameNotificationHud__m_paint_1__pO = 0
+            PlayerGameNotificationHud__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    PlayerGameNotificationHud__m_paint_1__pO = 0
+    PlayerGameNotificationHud__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 

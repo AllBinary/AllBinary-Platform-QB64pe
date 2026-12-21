@@ -41,7 +41,7 @@ FUNCTION BufferedImageCacheable__init_1&& (this AS _INTEGER64, p_key AS _INTEGER
     END IF
     jdis = BufferedImageCacheable__initFields((this))
         jdis = BufferedImageCacheable__uset_key((this), (l_key))
-        jdis = jm_setBufferedImage_1__hO((this), BufferedImage__new_3(jm_getWidth_0((l_key)), jm_getHeight_0((l_key)), jm_getType_0((l_key))))
+        jdis = jm_setBufferedImage_1__hO__xBufferedImage((this), BufferedImage__new_3(jm_getWidth_0((l_key)), jm_getHeight_0((l_key)), jm_getType_0((l_key))))
         IF (jexc <> 0) THEN
             BufferedImageCacheable__init_1 = 0
             EXIT FUNCTION
@@ -73,11 +73,11 @@ FUNCTION BufferedImageCacheable__m_getBufferedImage_0&& (this AS _INTEGER64)
     BufferedImageCacheable__m_getBufferedImage_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BufferedImageCacheable__m_setBufferedImage_1__pO&& (this AS _INTEGER64, p_bufferedImage AS _INTEGER64)
+FUNCTION BufferedImageCacheable__m_setBufferedImage_1__pO__xBufferedImage&& (this AS _INTEGER64, p_bufferedImage AS _INTEGER64)
     DIM l_bufferedImage AS _INTEGER64
     l_bufferedImage = p_bufferedImage
         jdis = BufferedImageCacheable__uset_bufferedImage((this), (l_bufferedImage))
-    BufferedImageCacheable__m_setBufferedImage_1__pO = 0
+    BufferedImageCacheable__m_setBufferedImage_1__pO__xBufferedImage = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BufferedImageCacheable__m_toString_0&& (this AS _INTEGER64)

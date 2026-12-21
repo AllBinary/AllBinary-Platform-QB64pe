@@ -55,10 +55,10 @@ FUNCTION CustomCustomItem__new_3&& (p_label AS _INTEGER64, p_backgroundBasicColo
     CustomCustomItem__new_3 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CustomCustomItem__m_updateMeasurement_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION CustomCustomItem__m_updateMeasurement_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    CustomCustomItem__m_updateMeasurement_1__pO = 0
+    CustomCustomItem__m_updateMeasurement_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 

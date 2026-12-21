@@ -92,27 +92,27 @@ FUNCTION RaceTrackDropCellPositionGenerator__m_init_0&& (this AS _INTEGER64)
     RaceTrackDropCellPositionGenerator__m_init_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RaceTrackDropCellPositionGenerator__m_isDropAllowedAt_1__pO&& (this AS _INTEGER64, p_geographicMapCellPosition AS _INTEGER64)
+FUNCTION RaceTrackDropCellPositionGenerator__m_isDropAllowedAt_1__pO__xGeographicMapCellPosition&& (this AS _INTEGER64, p_geographicMapCellPosition AS _INTEGER64)
     DIM l_geographicMapCellPosition AS _INTEGER64
     DIM l_raceTrackGeographicMapCellType AS _INTEGER64
     DIM l_raceTrackGeographicMapCellTypeFactory AS _INTEGER64
     l_geographicMapCellPosition = p_geographicMapCellPosition
-        l_raceTrackGeographicMapCellType = jm_getCellTypeAt_1__hO(RaceTrackDropCellPositionGenerator__uget_raceTrackGeographicMap((this)), (l_geographicMapCellPosition))
+        l_raceTrackGeographicMapCellType = jm_getCellTypeAt_1__hO__xGeographicMapCellPosition(RaceTrackDropCellPositionGenerator__uget_raceTrackGeographicMap((this)), (l_geographicMapCellPosition))
         IF (jexc <> 0) THEN
-            RaceTrackDropCellPositionGenerator__m_isDropAllowedAt_1__pO = 0
+            RaceTrackDropCellPositionGenerator__m_isDropAllowedAt_1__pO__xGeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
         l_raceTrackGeographicMapCellTypeFactory = RaceTrackDropCellPositionGenerator__uget_raceTrackGeographicMapCellTypeFactory((this))
         IF ((l_raceTrackGeographicMapCellType = jgetf_HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE((l_raceTrackGeographicMapCellTypeFactory))) _ORELSE (l_raceTrackGeographicMapCellType = jgetf_VERTICAL_STRAIGHT_ROAD_CELL_TYPE((l_raceTrackGeographicMapCellTypeFactory)))) THEN
-            RaceTrackDropCellPositionGenerator__m_isDropAllowedAt_1__pO = 1
+            RaceTrackDropCellPositionGenerator__m_isDropAllowedAt_1__pO__xGeographicMapCellPosition = 1
             EXIT FUNCTION
         END IF
-        RaceTrackDropCellPositionGenerator__m_isDropAllowedAt_1__pO = 0
+        RaceTrackDropCellPositionGenerator__m_isDropAllowedAt_1__pO__xGeographicMapCellPosition = 0
         EXIT FUNCTION
-    RaceTrackDropCellPositionGenerator__m_isDropAllowedAt_1__pO = 0
+    RaceTrackDropCellPositionGenerator__m_isDropAllowedAt_1__pO__xGeographicMapCellPosition = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RaceTrackDropCellPositionGenerator__m_update_2__pOO&& (this AS _INTEGER64, p_allBinaryGameLayerManager AS _INTEGER64, p_geographicMapInterface AS _INTEGER64)
+FUNCTION RaceTrackDropCellPositionGenerator__m_update_2__pOO__xAllBinaryGameLayerManager_BasicGeographicMap&& (this AS _INTEGER64, p_allBinaryGameLayerManager AS _INTEGER64, p_geographicMapInterface AS _INTEGER64)
     DIM l_allBinaryGameLayerManager AS _INTEGER64
     DIM l_geographicMapInterface AS _INTEGER64
     DIM l_baseRaceTrackGeographicMap AS _INTEGER64
@@ -130,30 +130,30 @@ FUNCTION RaceTrackDropCellPositionGenerator__m_update_2__pOO&& (this AS _INTEGER
     l_geographicMapInterface = p_geographicMapInterface
         jdis = jm_init_0((this))
         IF (jexc <> 0) THEN
-            RaceTrackDropCellPositionGenerator__m_update_2__pOO = 0
+            RaceTrackDropCellPositionGenerator__m_update_2__pOO__xAllBinaryGameLayerManager_BasicGeographicMap = 0
             EXIT FUNCTION
         END IF
         l_baseRaceTrackGeographicMap = l_geographicMapInterface
         jdis = RaceTrackDropCellPositionGenerator__uset_raceTrackGeographicMap((this), (l_baseRaceTrackGeographicMap))
         jdis = RaceTrackDropCellPositionGenerator__uset_raceTrackGeographicMapCellTypeFactory((this), jm_getGeographicMapCellTypeFactory_0((l_baseRaceTrackGeographicMap)))
         IF (jexc <> 0) THEN
-            RaceTrackDropCellPositionGenerator__m_update_2__pOO = 0
+            RaceTrackDropCellPositionGenerator__m_update_2__pOO__xAllBinaryGameLayerManager_BasicGeographicMap = 0
             EXIT FUNCTION
         END IF
         l_roadGeographicMapCellHistory = RaceTrackRoadsGeographicMapCellHistoryFactory__s_getInstance_0
         IF (jexc <> 0) THEN
-            RaceTrackDropCellPositionGenerator__m_update_2__pOO = 0
+            RaceTrackDropCellPositionGenerator__m_update_2__pOO__xAllBinaryGameLayerManager_BasicGeographicMap = 0
             EXIT FUNCTION
         END IF
         l_trackedList = jm_getTracked_0((l_roadGeographicMapCellHistory))
         IF (jexc <> 0) THEN
-            RaceTrackDropCellPositionGenerator__m_update_2__pOO = 0
+            RaceTrackDropCellPositionGenerator__m_update_2__pOO__xAllBinaryGameLayerManager_BasicGeographicMap = 0
             EXIT FUNCTION
         END IF
         l_geographicMapCellPosition = 0
         l_lastIndex = ji((jm_size_0((l_trackedList)) - 1))
         IF (jexc <> 0) THEN
-            RaceTrackDropCellPositionGenerator__m_update_2__pOO = 0
+            RaceTrackDropCellPositionGenerator__m_update_2__pOO__xAllBinaryGameLayerManager_BasicGeographicMap = 0
             EXIT FUNCTION
         END IF
         l_total = 0
@@ -175,10 +175,10 @@ FUNCTION RaceTrackDropCellPositionGenerator__m_update_2__pOO&& (this AS _INTEGER
             END IF
             l_total = 0
             l_ahead = l_index
-            DO WHILE (jm_isDropAllowedAt_1__hO((this), jm_get_1__hI((l_trackedList), (l_ahead))) <> 0)
+            DO WHILE (jm_isDropAllowedAt_1__hO__xGeographicMapCellPosition((this), jm_get_1__hI((l_trackedList), (l_ahead))) <> 0)
                 l_total = ji((l_total + 1))
                 IF (l_total > RaceTrackDropCellPositionGenerator__uget_STRAIGHTAWAY((this))) THEN
-                    jdis = jm_add_1__hO(RaceTrackDropCellPositionGenerator__uget_list((this)), (l_geographicMapCellPosition))
+                    jdis = jm_add_1__hO__xGeographicMapCellPosition(RaceTrackDropCellPositionGenerator__uget_list((this)), (l_geographicMapCellPosition))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -194,12 +194,12 @@ FUNCTION RaceTrackDropCellPositionGenerator__m_update_2__pOO&& (this AS _INTEGER
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            RaceTrackDropCellPositionGenerator__m_update_2__pOO = 0
+            RaceTrackDropCellPositionGenerator__m_update_2__pOO__xAllBinaryGameLayerManager_BasicGeographicMap = 0
             EXIT FUNCTION
         END IF
         l_size = jm_size_0(RaceTrackDropCellPositionGenerator__uget_list((this)))
         IF (jexc <> 0) THEN
-            RaceTrackDropCellPositionGenerator__m_update_2__pOO = 0
+            RaceTrackDropCellPositionGenerator__m_update_2__pOO__xAllBinaryGameLayerManager_BasicGeographicMap = 0
             EXIT FUNCTION
         END IF
         
@@ -213,48 +213,48 @@ FUNCTION RaceTrackDropCellPositionGenerator__m_update_2__pOO&& (this AS _INTEGER
                 IF (NOT (l_index >= 0)) THEN
                     EXIT DO
                 END IF
-            jdis = jm_drop_2__hOI((this), (l_allBinaryGameLayerManager), (l_index))
+            jdis = jm_drop_2__hOI__xAllBinaryGameLayerManager_int((this), (l_allBinaryGameLayerManager), (l_index))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            RaceTrackDropCellPositionGenerator__m_update_2__pOO = 0
+            RaceTrackDropCellPositionGenerator__m_update_2__pOO__xAllBinaryGameLayerManager_BasicGeographicMap = 0
             EXIT FUNCTION
         END IF
-    RaceTrackDropCellPositionGenerator__m_update_2__pOO = 0
+    RaceTrackDropCellPositionGenerator__m_update_2__pOO__xAllBinaryGameLayerManager_BasicGeographicMap = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RaceTrackDropCellPositionGenerator__m_processTick_1__pO&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
+FUNCTION RaceTrackDropCellPositionGenerator__m_processTick_1__pO__xAllBinaryLayerManager&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
     DIM l_allBinaryLayerManager AS _INTEGER64
     DIM l_index AS _INTEGER64
     l_allBinaryLayerManager = p_allBinaryLayerManager
         IF (jm_isTime_1__hL(RaceTrackDropCellPositionGenerator__uget_timeDelayHelper((this)), jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0)) <> 0) THEN
             l_index = jm_getRandomIndex_1__hO(RaceTrackDropCellPositionGenerator__uget_basicArrayListUtil((this)), RaceTrackDropCellPositionGenerator__uget_list((this)))
             IF (jexc <> 0) THEN
-                RaceTrackDropCellPositionGenerator__m_processTick_1__pO = 0
+                RaceTrackDropCellPositionGenerator__m_processTick_1__pO__xAllBinaryLayerManager = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_drop_2__hOI((this), (l_allBinaryLayerManager), (l_index))
+            jdis = jm_drop_2__hOI__xAllBinaryLayerManager_int((this), (l_allBinaryLayerManager), (l_index))
             IF (jexc <> 0) THEN
-                RaceTrackDropCellPositionGenerator__m_processTick_1__pO = 0
+                RaceTrackDropCellPositionGenerator__m_processTick_1__pO__xAllBinaryLayerManager = 0
                 EXIT FUNCTION
             END IF
         END IF
-    RaceTrackDropCellPositionGenerator__m_processTick_1__pO = 0
+    RaceTrackDropCellPositionGenerator__m_processTick_1__pO__xAllBinaryLayerManager = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RaceTrackDropCellPositionGenerator__m_drop_2__pOI&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64, p_index AS _INTEGER64)
+FUNCTION RaceTrackDropCellPositionGenerator__m_drop_2__pOI__xAllBinaryLayerManager_int&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64, p_index AS _INTEGER64)
     DIM l_allBinaryLayerManager AS _INTEGER64
     DIM l_index AS _INTEGER64
     l_allBinaryLayerManager = p_allBinaryLayerManager
     l_index = p_index
         jdis = jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(CommonStrings__s_getInstance_0)))
         IF (jexc <> 0) THEN
-            RaceTrackDropCellPositionGenerator__m_drop_2__pOI = 0
+            RaceTrackDropCellPositionGenerator__m_drop_2__pOI__xAllBinaryLayerManager_int = 0
             EXIT FUNCTION
         END IF
-    RaceTrackDropCellPositionGenerator__m_drop_2__pOI = 0
+    RaceTrackDropCellPositionGenerator__m_drop_2__pOI__xAllBinaryLayerManager_int = 0
     EXIT FUNCTION
 END FUNCTION
 

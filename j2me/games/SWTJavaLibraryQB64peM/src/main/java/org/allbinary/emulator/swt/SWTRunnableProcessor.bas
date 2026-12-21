@@ -72,15 +72,15 @@ FUNCTION SWTRunnableProcessor__new_0&&
     SWTRunnableProcessor__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SWTRunnableProcessor__m_process_1__pO&& (this AS _INTEGER64, p_display AS _INTEGER64)
+FUNCTION SWTRunnableProcessor__m_process_1__pO__xEclipseDisplay&& (this AS _INTEGER64, p_display AS _INTEGER64)
     DIM l_display AS _INTEGER64
     l_display = p_display
         jdis = jm_run_0(SWTRunnableProcessor__uget_runnable((this)))
         IF (jexc <> 0) THEN
-            SWTRunnableProcessor__m_process_1__pO = 0
+            SWTRunnableProcessor__m_process_1__pO__xEclipseDisplay = 0
             EXIT FUNCTION
         END IF
-    SWTRunnableProcessor__m_process_1__pO = 0
+    SWTRunnableProcessor__m_process_1__pO__xEclipseDisplay = 0
     EXIT FUNCTION
 END FUNCTION
 

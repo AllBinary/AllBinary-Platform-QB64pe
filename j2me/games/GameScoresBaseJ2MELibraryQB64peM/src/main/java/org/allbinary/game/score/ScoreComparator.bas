@@ -67,7 +67,7 @@ FUNCTION ScoreComparator__m_getBestScore_0&& (this AS _INTEGER64)
     ScoreComparator__m_getBestScore_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ScoreComparator__m_compare_2__pAA&& (this AS _INTEGER64, p_recordOne AS _INTEGER64, p_recordTwo AS _INTEGER64)
+FUNCTION ScoreComparator__m_compare_2__pAA__xbyteA_byteA&& (this AS _INTEGER64, p_recordOne AS _INTEGER64, p_recordTwo AS _INTEGER64)
     DIM l_recordOne AS _INTEGER64
     DIM l_recordTwo AS _INTEGER64
     DIM l_byteArrayInputStreamOne AS _INTEGER64
@@ -82,22 +82,22 @@ FUNCTION ScoreComparator__m_compare_2__pAA&& (this AS _INTEGER64, p_recordOne AS
     l_recordTwo = p_recordTwo
         l_byteArrayInputStreamOne = ByteArrayInputStream__new_1((l_recordOne))
         IF (jexc <> 0) THEN
-            ScoreComparator__m_compare_2__pAA = 0
+            ScoreComparator__m_compare_2__pAA__xbyteA_byteA = 0
             EXIT FUNCTION
         END IF
         l_inputStreamOne = DataInputStream__new_1((l_byteArrayInputStreamOne))
         IF (jexc <> 0) THEN
-            ScoreComparator__m_compare_2__pAA = 0
+            ScoreComparator__m_compare_2__pAA__xbyteA_byteA = 0
             EXIT FUNCTION
         END IF
         l_byteArrayInputStreamTwo = ByteArrayInputStream__new_1((l_recordTwo))
         IF (jexc <> 0) THEN
-            ScoreComparator__m_compare_2__pAA = 0
+            ScoreComparator__m_compare_2__pAA__xbyteA_byteA = 0
             EXIT FUNCTION
         END IF
         l_inputStreamTwo = DataInputStream__new_1((l_byteArrayInputStreamTwo))
         IF (jexc <> 0) THEN
-            ScoreComparator__m_compare_2__pAA = 0
+            ScoreComparator__m_compare_2__pAA__xbyteA_byteA = 0
             EXIT FUNCTION
         END IF
         l_scoreOne = 0
@@ -126,12 +126,12 @@ FUNCTION ScoreComparator__m_compare_2__pAA&& (this AS _INTEGER64, p_recordOne AS
             jexc = 0
             l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
-                ScoreComparator__m_compare_2__pAA = 0
+                ScoreComparator__m_compare_2__pAA__xbyteA_byteA = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_put_4__hSOSU(ScoreComparator__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jr_str("compare"), (l_e))
             IF (jexc <> 0) THEN
-                ScoreComparator__m_compare_2__pAA = 0
+                ScoreComparator__m_compare_2__pAA__xbyteA_byteA = 0
                 EXIT FUNCTION
             END IF
         ELSEIF ((jexc <> 0) _ANDALSO (jr_catch((jcid_IOException)))) THEN
@@ -139,12 +139,12 @@ FUNCTION ScoreComparator__m_compare_2__pAA&& (this AS _INTEGER64, p_recordOne AS
             jexc = 0
             l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
-                ScoreComparator__m_compare_2__pAA = 0
+                ScoreComparator__m_compare_2__pAA__xbyteA_byteA = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_put_4__hSOSU(ScoreComparator__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jr_str("compare"), (l_e))
             IF (jexc <> 0) THEN
-                ScoreComparator__m_compare_2__pAA = 0
+                ScoreComparator__m_compare_2__pAA__xbyteA_byteA = 0
                 EXIT FUNCTION
             END IF
         ELSEIF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
@@ -152,27 +152,27 @@ FUNCTION ScoreComparator__m_compare_2__pAA&& (this AS _INTEGER64, p_recordOne AS
             jexc = 0
             l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
-                ScoreComparator__m_compare_2__pAA = 0
+                ScoreComparator__m_compare_2__pAA__xbyteA_byteA = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_put_4__hSOSU(ScoreComparator__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jr_str("compare"), (l_e))
             IF (jexc <> 0) THEN
-                ScoreComparator__m_compare_2__pAA = 0
+                ScoreComparator__m_compare_2__pAA__xbyteA_byteA = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            ScoreComparator__m_compare_2__pAA = 0
+            ScoreComparator__m_compare_2__pAA__xbyteA_byteA = 0
             EXIT FUNCTION
         END IF
         IF (ScoreComparator__uget_isHighestBest((this)) <> 0) THEN
-            ScoreComparator__m_compare_2__pAA = jm_getHighTooLow_2__hLL((this), (l_scoreOne), (l_scoreTwo))
+            ScoreComparator__m_compare_2__pAA__xbyteA_byteA = jm_getHighTooLow_2__hLL((this), (l_scoreOne), (l_scoreTwo))
             EXIT FUNCTION
         ELSE
-            ScoreComparator__m_compare_2__pAA = jm_getLowTooHigh_2__hLL((this), (l_scoreOne), (l_scoreTwo))
+            ScoreComparator__m_compare_2__pAA__xbyteA_byteA = jm_getLowTooHigh_2__hLL((this), (l_scoreOne), (l_scoreTwo))
             EXIT FUNCTION
         END IF
-    ScoreComparator__m_compare_2__pAA = 0
+    ScoreComparator__m_compare_2__pAA__xbyteA_byteA = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ScoreComparator__m_getHighTooLow_2__pLL&& (this AS _INTEGER64, p_scoreOne AS _INTEGER64, p_scoreTwo AS _INTEGER64)

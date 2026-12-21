@@ -70,7 +70,7 @@ FUNCTION GeographicPathFinderBase__new_0&&
     GeographicPathFinderBase__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GeographicPathFinderBase__m_searchTotalPath_3__pOOI&& (this AS _INTEGER64, p_startPathFindingNodeList AS _INTEGER64, p_endPathFindingNodeList AS _INTEGER64, p_totalPaths AS _INTEGER64)
+FUNCTION GeographicPathFinderBase__m_searchTotalPath_3__pOOI__xBasicArrayList_BasicArrayList_int&& (this AS _INTEGER64, p_startPathFindingNodeList AS _INTEGER64, p_endPathFindingNodeList AS _INTEGER64, p_totalPaths AS _INTEGER64)
     DIM l_startPathFindingNodeList AS _INTEGER64
     DIM l_endPathFindingNodeList AS _INTEGER64
     DIM l_totalPaths AS _INTEGER64
@@ -79,13 +79,13 @@ FUNCTION GeographicPathFinderBase__m_searchTotalPath_3__pOOI&& (this AS _INTEGER
     l_totalPaths = p_totalPaths
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            GeographicPathFinderBase__m_searchTotalPath_3__pOOI = 0
+            GeographicPathFinderBase__m_searchTotalPath_3__pOOI__xBasicArrayList_BasicArrayList_int = 0
             EXIT FUNCTION
         END IF
-    GeographicPathFinderBase__m_searchTotalPath_3__pOOI = 0
+    GeographicPathFinderBase__m_searchTotalPath_3__pOOI__xBasicArrayList_BasicArrayList_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GeographicPathFinderBase__m_searchTotalPathN_4__pOOIO&& (this AS _INTEGER64, p_startPathFindingNodeList AS _INTEGER64, p_endPathFindingNodeList AS _INTEGER64, p_totalPaths AS _INTEGER64, p_multipassState AS _INTEGER64)
+FUNCTION GeographicPathFinderBase__m_searchTotalPathN_4__pOOIO__xBasicArrayList_BasicArrayList_int_MultipassState&& (this AS _INTEGER64, p_startPathFindingNodeList AS _INTEGER64, p_endPathFindingNodeList AS _INTEGER64, p_totalPaths AS _INTEGER64, p_multipassState AS _INTEGER64)
     DIM l_startPathFindingNodeList AS _INTEGER64
     DIM l_endPathFindingNodeList AS _INTEGER64
     DIM l_totalPaths AS _INTEGER64
@@ -96,10 +96,10 @@ FUNCTION GeographicPathFinderBase__m_searchTotalPathN_4__pOOIO&& (this AS _INTEG
     l_multipassState = p_multipassState
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            GeographicPathFinderBase__m_searchTotalPathN_4__pOOIO = 0
+            GeographicPathFinderBase__m_searchTotalPathN_4__pOOIO__xBasicArrayList_BasicArrayList_int_MultipassState = 0
             EXIT FUNCTION
         END IF
-    GeographicPathFinderBase__m_searchTotalPathN_4__pOOIO = 0
+    GeographicPathFinderBase__m_searchTotalPathN_4__pOOIO__xBasicArrayList_BasicArrayList_int_MultipassState = 0
     EXIT FUNCTION
 END FUNCTION
 

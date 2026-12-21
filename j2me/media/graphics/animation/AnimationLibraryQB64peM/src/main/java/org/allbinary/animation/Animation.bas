@@ -79,7 +79,7 @@ FUNCTION Animation__m_nextFrame_0&& (this AS _INTEGER64)
     Animation__m_nextFrame_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Animation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION Animation__m_paintXY_3__pOII__xGraphics_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
@@ -88,13 +88,13 @@ FUNCTION Animation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphics AS _INTE
     l_y = p_y
         jdis = jm_setBasicColorP3_3__hOOI(Animation__uget_basicSetColorUtil((this)), (l_graphics), jm_getBasicColorP_0((this)), jm_getColor_0((this)))
         IF (jexc <> 0) THEN
-            Animation__m_paintXY_3__pOII = 0
+            Animation__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
-    Animation__m_paintXY_3__pOII = 0
+    Animation__m_paintXY_3__pOII__xGraphics_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Animation__m_paintThreedXYZ_4__pOIII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64, p_z AS _INTEGER64)
+FUNCTION Animation__m_paintThreedXYZ_4__pOIII__xGraphics_int_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64, p_z AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
@@ -103,7 +103,7 @@ FUNCTION Animation__m_paintThreedXYZ_4__pOIII&& (this AS _INTEGER64, p_graphics 
     l_x = p_x
     l_y = p_y
     l_z = p_z
-    Animation__m_paintThreedXYZ_4__pOIII = 0
+    Animation__m_paintThreedXYZ_4__pOIII__xGraphics_int_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Animation__m_isThreed_0&& (this AS _INTEGER64)
@@ -118,22 +118,22 @@ FUNCTION Animation__m_getBasicColorP_0&& (this AS _INTEGER64)
     Animation__m_getBasicColorP_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Animation__m_setBasicColorP_1__pO&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
+FUNCTION Animation__m_setBasicColorP_1__pO__xBasicColor&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
     DIM l_basicColor AS _INTEGER64
     l_basicColor = p_basicColor
         jdis = Animation__uset_basicColor((this), (l_basicColor))
         jdis = Animation__uset_colorP((this), jm_intValue_0(Animation__uget_basicColor((this))))
         IF (jexc <> 0) THEN
-            Animation__m_setBasicColorP_1__pO = 0
+            Animation__m_setBasicColorP_1__pO__xBasicColor = 0
             EXIT FUNCTION
         END IF
-    Animation__m_setBasicColorP_1__pO = 0
+    Animation__m_setBasicColorP_1__pO__xBasicColor = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Animation__m_setBackgroundBasicColorP_1__pO&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
+FUNCTION Animation__m_setBackgroundBasicColorP_1__pO__xBasicColor&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
     DIM l_basicColor AS _INTEGER64
     l_basicColor = p_basicColor
-    Animation__m_setBackgroundBasicColorP_1__pO = 0
+    Animation__m_setBackgroundBasicColorP_1__pO__xBasicColor = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Animation__m_getChangeBasicColor_0&& (this AS _INTEGER64)
@@ -142,16 +142,16 @@ FUNCTION Animation__m_getChangeBasicColor_0&& (this AS _INTEGER64)
     Animation__m_getChangeBasicColor_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Animation__m_changeBasicColor_1__pO&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
+FUNCTION Animation__m_changeBasicColor_1__pO__xBasicColor&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
     DIM l_basicColor AS _INTEGER64
     l_basicColor = p_basicColor
         jdis = Animation__uset_changeBasicColorP((this), (l_basicColor))
         jdis = Animation__uset_changeColorP((this), jm_intValue_0(Animation__uget_changeBasicColorP((this))))
         IF (jexc <> 0) THEN
-            Animation__m_changeBasicColor_1__pO = 0
+            Animation__m_changeBasicColor_1__pO__xBasicColor = 0
             EXIT FUNCTION
         END IF
-    Animation__m_changeBasicColor_1__pO = 0
+    Animation__m_changeBasicColor_1__pO__xBasicColor = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Animation__m_getChangeColor_0&& (this AS _INTEGER64)
@@ -182,10 +182,10 @@ FUNCTION Animation__m_setMaxScale_2__pDD&& (this AS _INTEGER64, p_maxScaleX AS _
     Animation__m_setMaxScale_2__pDD = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Animation__m_set_1__pO&& (this AS _INTEGER64, p_gl AS _INTEGER64)
+FUNCTION Animation__m_set_1__pO__xGL&& (this AS _INTEGER64, p_gl AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     l_gl = p_gl
-    Animation__m_set_1__pO = 0
+    Animation__m_set_1__pO__xGL = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Animation__m_setDx_1__pI&& (this AS _INTEGER64, p_dx AS _INTEGER64)

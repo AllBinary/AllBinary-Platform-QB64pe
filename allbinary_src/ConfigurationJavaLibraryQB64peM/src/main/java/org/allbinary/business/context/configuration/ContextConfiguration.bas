@@ -53,7 +53,7 @@ FUNCTION ContextConfiguration__init_0&& (this AS _INTEGER64)
             ContextConfiguration__init_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setEmailServerConfigurationInterface_1__hO((this), EmailServerConfiguration__new_0)
+        jdis = jm_setEmailServerConfigurationInterface_1__hO__xEmailServerConfigurationInterface((this), EmailServerConfiguration__new_0)
         IF (jexc <> 0) THEN
             ContextConfiguration__init_0 = 0
             EXIT FUNCTION
@@ -87,7 +87,7 @@ FUNCTION ContextConfiguration__init_1&& (this AS _INTEGER64, p_hashMap AS _INTEG
             ContextConfiguration__init_1 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setEmailServerConfigurationInterface_1__hO((this), EmailServerConfiguration__new_1((l_hashMap)))
+        jdis = jm_setEmailServerConfigurationInterface_1__hO__xEmailServerConfigurationInterface((this), EmailServerConfiguration__new_1((l_hashMap)))
         IF (jexc <> 0) THEN
             ContextConfiguration__init_1 = 0
             EXIT FUNCTION
@@ -113,11 +113,11 @@ FUNCTION ContextConfiguration__m_getEmailServerConfigurationInterface_0&& (this 
     ContextConfiguration__m_getEmailServerConfigurationInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ContextConfiguration__m_setEmailServerConfigurationInterface_1__pO&& (this AS _INTEGER64, p_emailServerConfigurationInterface AS _INTEGER64)
+FUNCTION ContextConfiguration__m_setEmailServerConfigurationInterface_1__pO__xEmailServerConfigurationInterface&& (this AS _INTEGER64, p_emailServerConfigurationInterface AS _INTEGER64)
     DIM l_emailServerConfigurationInterface AS _INTEGER64
     l_emailServerConfigurationInterface = p_emailServerConfigurationInterface
         jdis = ContextConfiguration__uset_emailServerConfigurationInterface((this), (l_emailServerConfigurationInterface))
-    ContextConfiguration__m_setEmailServerConfigurationInterface_1__pO = 0
+    ContextConfiguration__m_setEmailServerConfigurationInterface_1__pO__xEmailServerConfigurationInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

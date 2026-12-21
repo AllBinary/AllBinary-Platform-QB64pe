@@ -164,10 +164,10 @@ FUNCTION TitleAnimation__m_isComplete_0&& (this AS _INTEGER64)
     TitleAnimation__m_isComplete_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TitleAnimation__m_setSequence_1__pA&& (this AS _INTEGER64, p_sequence AS _INTEGER64)
+FUNCTION TitleAnimation__m_setSequence_1__pA__xintA&& (this AS _INTEGER64, p_sequence AS _INTEGER64)
     DIM l_sequence AS _INTEGER64
     l_sequence = p_sequence
-    TitleAnimation__m_setSequence_1__pA = 0
+    TitleAnimation__m_setSequence_1__pA__xintA = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TitleAnimation__m_getSequence_0&& (this AS _INTEGER64)
@@ -271,7 +271,7 @@ FUNCTION TitleAnimation__m_previousFrame_0&& (this AS _INTEGER64)
     TitleAnimation__m_previousFrame_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TitleAnimation__m_paintFrameXY_4__pOIII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_frame AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION TitleAnimation__m_paintFrameXY_4__pOIII__xGraphics_int_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_frame AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_frame AS _INTEGER64
     DIM l_x AS _INTEGER64
@@ -282,18 +282,18 @@ FUNCTION TitleAnimation__m_paintFrameXY_4__pOIII&& (this AS _INTEGER64, p_graphi
     l_y = p_y
         jdis = jm_setFrame_1__hI((this), (l_frame))
         IF (jexc <> 0) THEN
-            TitleAnimation__m_paintFrameXY_4__pOIII = 0
+            TitleAnimation__m_paintFrameXY_4__pOIII__xGraphics_int_int_int = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_paintXY_3__hOII((this), (l_graphics), (l_x), (l_y))
+        jdis = jm_paintXY_3__hOII__xGraphics_int_int((this), (l_graphics), (l_x), (l_y))
         IF (jexc <> 0) THEN
-            TitleAnimation__m_paintFrameXY_4__pOIII = 0
+            TitleAnimation__m_paintFrameXY_4__pOIII__xGraphics_int_int_int = 0
             EXIT FUNCTION
         END IF
-    TitleAnimation__m_paintFrameXY_4__pOIII = 0
+    TitleAnimation__m_paintFrameXY_4__pOIII__xGraphics_int_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TitleAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_ax AS _INTEGER64, p_ay AS _INTEGER64)
+FUNCTION TitleAnimation__m_paintXY_3__pOII__xGraphics_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_ax AS _INTEGER64, p_ay AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_ax AS _INTEGER64
     DIM l_ay AS _INTEGER64
@@ -309,7 +309,7 @@ FUNCTION TitleAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphics AS 
         IF (TitleAnimation__uget_widthP((this)) <> Integer__sget_MIN_VALUE) THEN
             l_x = (jidiv((ji((jm_getLastWidth_0(TitleAnimation__uget_displayInfoSingleton((this))) - TitleAnimation__uget_widthP((this))))), 2))
             IF (jexc <> 0) THEN
-                TitleAnimation__m_paintXY_3__pOII = 0
+                TitleAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
                 EXIT FUNCTION
             END IF
         END IF
@@ -340,16 +340,16 @@ FUNCTION TitleAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphics AS 
                     EXIT DO
                 END IF
             END IF
-            jdis = jm_paintXY_3__hOII(jr_aget(TitleAnimation__uget_animationInterfaceArray((this)), (l_index)), (l_graphics), (l_deltaX), (l_deltaY))
+            jdis = jm_paintXY_3__hOII__xGraphics_int_int(jr_aget(TitleAnimation__uget_animationInterfaceArray((this)), (l_index)), (l_graphics), (l_deltaX), (l_deltaY))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            TitleAnimation__m_paintXY_3__pOII = 0
+            TitleAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
-    TitleAnimation__m_paintXY_3__pOII = 0
+    TitleAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 

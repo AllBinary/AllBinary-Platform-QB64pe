@@ -73,7 +73,7 @@ FUNCTION LogConfigTypeFactory__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = LogConfigTypeFactory__initFields((this))
-        jdis = jm_add_1__hO(LogConfigTypes__sget_LOGGING, LogConfigTypeFactory__uget_OS((this)))
+        jdis = jm_add_1__hO__xLogConfigType(LogConfigTypes__sget_LOGGING, LogConfigTypeFactory__uget_OS((this)))
         IF (jexc <> 0) THEN
             LogConfigTypeFactory__init_0 = 0
             EXIT FUNCTION

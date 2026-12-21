@@ -184,7 +184,7 @@ FUNCTION LicenseClientAndServerTest__m_test_0&& (this AS _INTEGER64)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_write_1__hO(LicenseInitInfoUtil__s_getInstance_0, (l_licenseInitInfo))
+                    jdis = jm_write_1__hO__xLicenseInitInfo(LicenseInitInfoUtil__s_getInstance_0, (l_licenseInitInfo))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF

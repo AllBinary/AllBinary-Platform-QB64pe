@@ -77,20 +77,20 @@ FUNCTION GameLevelDisplayChangeEventListenersFactory__s_getInstance_0&&
     GameLevelDisplayChangeEventListenersFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameLevelDisplayChangeEventListenersFactory__m_add_1__pO&& (this AS _INTEGER64, p_displayChangeEventListener AS _INTEGER64)
+FUNCTION GameLevelDisplayChangeEventListenersFactory__m_add_1__pO__xDisplayChangeEventListener&& (this AS _INTEGER64, p_displayChangeEventListener AS _INTEGER64)
     DIM l_displayChangeEventListener AS _INTEGER64
     l_displayChangeEventListener = p_displayChangeEventListener
-        jdis = jm_add_1__hO(GameLevelDisplayChangeEventListenersFactory__uget_list((this)), (l_displayChangeEventListener))
+        jdis = jm_add_1__hO__xDisplayChangeEventListener(GameLevelDisplayChangeEventListenersFactory__uget_list((this)), (l_displayChangeEventListener))
         IF (jexc <> 0) THEN
-            GameLevelDisplayChangeEventListenersFactory__m_add_1__pO = 0
+            GameLevelDisplayChangeEventListenersFactory__m_add_1__pO__xDisplayChangeEventListener = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addListenerInterface_1__hO(DisplayChangeEventHandler__s_getInstance_0, (l_displayChangeEventListener))
+        jdis = jm_addListenerInterface_1__hO__xDisplayChangeEventListener(DisplayChangeEventHandler__s_getInstance_0, (l_displayChangeEventListener))
         IF (jexc <> 0) THEN
-            GameLevelDisplayChangeEventListenersFactory__m_add_1__pO = 0
+            GameLevelDisplayChangeEventListenersFactory__m_add_1__pO__xDisplayChangeEventListener = 0
             EXIT FUNCTION
         END IF
-    GameLevelDisplayChangeEventListenersFactory__m_add_1__pO = 0
+    GameLevelDisplayChangeEventListenersFactory__m_add_1__pO__xDisplayChangeEventListener = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameLevelDisplayChangeEventListenersFactory__m_clear_0&& (this AS _INTEGER64)
@@ -116,7 +116,7 @@ FUNCTION GameLevelDisplayChangeEventListenersFactory__m_clear_0&& (this AS _INTE
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_removeListener_1__hO((l_displayChangeEventHandler), (l_displayChangeEventListener))
+            jdis = jm_removeListener_1__hO__xDisplayChangeEventListener((l_displayChangeEventHandler), (l_displayChangeEventListener))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

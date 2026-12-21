@@ -90,43 +90,43 @@ FUNCTION OwnershipPaintable__new_0&&
     OwnershipPaintable__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OwnershipPaintable__m_updateMeasurement_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION OwnershipPaintable__m_updateMeasurement_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_font AS _INTEGER64
     l_graphics = p_graphics
         l_font = jm_getFont_0((l_graphics))
         IF (jexc <> 0) THEN
-            OwnershipPaintable__m_updateMeasurement_1__pO = 0
+            OwnershipPaintable__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = OwnershipPaintable__uset_COPYRIGHT_Y((this), ji((2 * jm_getHeight_0((l_font)))))
         IF (jexc <> 0) THEN
-            OwnershipPaintable__m_updateMeasurement_1__pO = 0
+            OwnershipPaintable__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = OwnershipPaintable__uset_beginWidth((this), (jishr(jm_stringWidth_1__hS((l_font), OwnershipPaintable__uget_COPYRIGHT((this))), 1)))
         IF (jexc <> 0) THEN
-            OwnershipPaintable__m_updateMeasurement_1__pO = 0
+            OwnershipPaintable__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = OwnershipPaintable__uset_myFontProcessor((this), MyFontProcessor__s_getInstance_0)
         IF (jexc <> 0) THEN
-            OwnershipPaintable__m_updateMeasurement_1__pO = 0
+            OwnershipPaintable__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    OwnershipPaintable__m_updateMeasurement_1__pO = 0
+    OwnershipPaintable__m_updateMeasurement_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OwnershipPaintable__m_setBasicColorP_1__pO&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
+FUNCTION OwnershipPaintable__m_setBasicColorP_1__pO__xBasicColor&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
     DIM l_basicColor AS _INTEGER64
     l_basicColor = p_basicColor
         jdis = OwnershipPaintable__uset_basicColor((this), (l_basicColor))
         jdis = OwnershipPaintable__uset_color((this), jm_intValue_0((l_basicColor)))
         IF (jexc <> 0) THEN
-            OwnershipPaintable__m_setBasicColorP_1__pO = 0
+            OwnershipPaintable__m_setBasicColorP_1__pO__xBasicColor = 0
             EXIT FUNCTION
         END IF
-    OwnershipPaintable__m_setBasicColorP_1__pO = 0
+    OwnershipPaintable__m_setBasicColorP_1__pO__xBasicColor = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OwnershipPaintable__m_getBasicColorP_0&& (this AS _INTEGER64)
@@ -135,37 +135,37 @@ FUNCTION OwnershipPaintable__m_getBasicColorP_0&& (this AS _INTEGER64)
     OwnershipPaintable__m_getBasicColorP_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OwnershipPaintable__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION OwnershipPaintable__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_halfWidth AS _INTEGER64
     DIM l_height AS _INTEGER64
     l_graphics = p_graphics
-        jdis = jm_process_1__hO(OwnershipPaintable__uget_myFontProcessor((this)), (l_graphics))
+        jdis = jm_process_1__hO__xGraphics(OwnershipPaintable__uget_myFontProcessor((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            OwnershipPaintable__m_paint_1__pO = 0
+            OwnershipPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setColor_1__hI((l_graphics), OwnershipPaintable__uget_color((this)))
         IF (jexc <> 0) THEN
-            OwnershipPaintable__m_paint_1__pO = 0
+            OwnershipPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_halfWidth = jm_getLastHalfWidth_0(OwnershipPaintable__uget_displayInfo((this)))
         IF (jexc <> 0) THEN
-            OwnershipPaintable__m_paint_1__pO = 0
+            OwnershipPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_height = jm_getLastHeight_0(OwnershipPaintable__uget_displayInfo((this)))
         IF (jexc <> 0) THEN
-            OwnershipPaintable__m_paint_1__pO = 0
+            OwnershipPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = jm_drawString_4__hSIII((l_graphics), OwnershipPaintable__uget_COPYRIGHT((this)), ji((l_halfWidth - OwnershipPaintable__uget_beginWidth((this)))), ji((l_height - OwnershipPaintable__uget_COPYRIGHT_Y((this)))), OwnershipPaintable__uget_anchor((this)))
         IF (jexc <> 0) THEN
-            OwnershipPaintable__m_paint_1__pO = 0
+            OwnershipPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    OwnershipPaintable__m_paint_1__pO = 0
+    OwnershipPaintable__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 

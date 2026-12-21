@@ -64,40 +64,40 @@ FUNCTION InApplicationPurchaseFactory__new_0&&
     InApplicationPurchaseFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InApplicationPurchaseFactory__m_init_2__pOO&& (this AS _INTEGER64, p_anyType AS _INTEGER64, p_stateObject AS _INTEGER64)
+FUNCTION InApplicationPurchaseFactory__m_init_2__pOO__xAny_Any&& (this AS _INTEGER64, p_anyType AS _INTEGER64, p_stateObject AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     DIM l_stateObject AS _INTEGER64
     l_anyType = p_anyType
     l_stateObject = p_stateObject
-    InApplicationPurchaseFactory__m_init_2__pOO = 0
+    InApplicationPurchaseFactory__m_init_2__pOO__xAny_Any = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InApplicationPurchaseFactory__m_onCreate_2__pOO&& (this AS _INTEGER64, p_anyType AS _INTEGER64, p_stateObject AS _INTEGER64)
+FUNCTION InApplicationPurchaseFactory__m_onCreate_2__pOO__xAny_Any&& (this AS _INTEGER64, p_anyType AS _INTEGER64, p_stateObject AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     DIM l_stateObject AS _INTEGER64
     l_anyType = p_anyType
     l_stateObject = p_stateObject
-    InApplicationPurchaseFactory__m_onCreate_2__pOO = 0
+    InApplicationPurchaseFactory__m_onCreate_2__pOO__xAny_Any = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InApplicationPurchaseFactory__m_onStart_0&& (this AS _INTEGER64)
     InApplicationPurchaseFactory__m_onStart_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InApplicationPurchaseFactory__m_onResult_3__pIIO&& (this AS _INTEGER64, p_requestCode AS _INTEGER64, p_resultCode AS _INTEGER64, p_data AS _INTEGER64)
+FUNCTION InApplicationPurchaseFactory__m_onResult_3__pIIO__xint_int_Any&& (this AS _INTEGER64, p_requestCode AS _INTEGER64, p_resultCode AS _INTEGER64, p_data AS _INTEGER64)
     DIM l_requestCode AS _INTEGER64
     DIM l_resultCode AS _INTEGER64
     DIM l_data AS _INTEGER64
     l_requestCode = p_requestCode
     l_resultCode = p_resultCode
     l_data = p_data
-    InApplicationPurchaseFactory__m_onResult_3__pIIO = 0
+    InApplicationPurchaseFactory__m_onResult_3__pIIO__xint_int_Any = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InApplicationPurchaseFactory__m_onSaveState_1__pO&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
+FUNCTION InApplicationPurchaseFactory__m_onSaveState_1__pO__xAny&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     l_anyType = p_anyType
-    InApplicationPurchaseFactory__m_onSaveState_1__pO = 0
+    InApplicationPurchaseFactory__m_onSaveState_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InApplicationPurchaseFactory__m_onStop_0&& (this AS _INTEGER64)
@@ -108,24 +108,24 @@ FUNCTION InApplicationPurchaseFactory__m_onDestroy_0&& (this AS _INTEGER64)
     InApplicationPurchaseFactory__m_onDestroy_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InApplicationPurchaseFactory__m_purchase_1__pO&& (this AS _INTEGER64, p_lockableFeature AS _INTEGER64)
+FUNCTION InApplicationPurchaseFactory__m_purchase_1__pO__xLockableFeature&& (this AS _INTEGER64, p_lockableFeature AS _INTEGER64)
     DIM l_lockableFeature AS _INTEGER64
     l_lockableFeature = p_lockableFeature
-    InApplicationPurchaseFactory__m_purchase_1__pO = 0
+    InApplicationPurchaseFactory__m_purchase_1__pO__xLockableFeature = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InApplicationPurchaseFactory__m_isPurchased_1__pO&& (this AS _INTEGER64, p_lockableFeature AS _INTEGER64)
+FUNCTION InApplicationPurchaseFactory__m_isPurchased_1__pO__xLockableFeature&& (this AS _INTEGER64, p_lockableFeature AS _INTEGER64)
     DIM l_lockableFeature AS _INTEGER64
     l_lockableFeature = p_lockableFeature
-        InApplicationPurchaseFactory__m_isPurchased_1__pO = 1
+        InApplicationPurchaseFactory__m_isPurchased_1__pO__xLockableFeature = 1
         EXIT FUNCTION
-    InApplicationPurchaseFactory__m_isPurchased_1__pO = 0
+    InApplicationPurchaseFactory__m_isPurchased_1__pO__xLockableFeature = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InApplicationPurchaseFactory__m_add_1__pO&& (this AS _INTEGER64, p_lockableFeature AS _INTEGER64)
+FUNCTION InApplicationPurchaseFactory__m_add_1__pO__xLockableFeature&& (this AS _INTEGER64, p_lockableFeature AS _INTEGER64)
     DIM l_lockableFeature AS _INTEGER64
     l_lockableFeature = p_lockableFeature
-    InApplicationPurchaseFactory__m_add_1__pO = 0
+    InApplicationPurchaseFactory__m_add_1__pO__xLockableFeature = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InApplicationPurchaseFactory__m_getUserName_0&& (this AS _INTEGER64)

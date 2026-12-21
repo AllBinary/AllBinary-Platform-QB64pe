@@ -93,7 +93,7 @@ FUNCTION AllBinaryTiledLayer__new_5&& (p_dataId AS _INTEGER64, p_width AS _INTEG
     AllBinaryTiledLayer__new_5 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryTiledLayer__m_setCells_1__pA&& (this AS _INTEGER64, p_mapTwoDArray AS _INTEGER64)
+FUNCTION AllBinaryTiledLayer__m_setCells_1__pA__xintAA&& (this AS _INTEGER64, p_mapTwoDArray AS _INTEGER64)
     DIM l_mapTwoDArray AS _INTEGER64
     DIM l_stringBuffer AS _INTEGER64
     DIM l_rows AS _INTEGER64
@@ -105,62 +105,62 @@ FUNCTION AllBinaryTiledLayer__m_setCells_1__pA&& (this AS _INTEGER64, p_mapTwoDA
     l_mapTwoDArray = p_mapTwoDArray
         l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            AllBinaryTiledLayer__m_setCells_1__pA = 0
+            AllBinaryTiledLayer__m_setCells_1__pA__xintAA = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jr_str("Start: r: "))
         IF (jexc <> 0) THEN
-            AllBinaryTiledLayer__m_setCells_1__pA = 0
+            AllBinaryTiledLayer__m_setCells_1__pA__xintAA = 0
             EXIT FUNCTION
         END IF
         jdis = jm_appendint_1__hI((l_stringBuffer), jr_alen((l_mapTwoDArray)))
         IF (jexc <> 0) THEN
-            AllBinaryTiledLayer__m_setCells_1__pA = 0
+            AllBinaryTiledLayer__m_setCells_1__pA__xintAA = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jr_str(" c: "))
         IF (jexc <> 0) THEN
-            AllBinaryTiledLayer__m_setCells_1__pA = 0
+            AllBinaryTiledLayer__m_setCells_1__pA__xintAA = 0
             EXIT FUNCTION
         END IF
         jdis = jm_appendint_1__hI((l_stringBuffer), jr_alen(jr_aget((l_mapTwoDArray), 0)))
         IF (jexc <> 0) THEN
-            AllBinaryTiledLayer__m_setCells_1__pA = 0
+            AllBinaryTiledLayer__m_setCells_1__pA__xintAA = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jr_str(" rows: "))
         IF (jexc <> 0) THEN
-            AllBinaryTiledLayer__m_setCells_1__pA = 0
+            AllBinaryTiledLayer__m_setCells_1__pA__xintAA = 0
             EXIT FUNCTION
         END IF
         jdis = jm_appendint_1__hI((l_stringBuffer), jm_getRows_0((this)))
         IF (jexc <> 0) THEN
-            AllBinaryTiledLayer__m_setCells_1__pA = 0
+            AllBinaryTiledLayer__m_setCells_1__pA__xintAA = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jr_str(" columns: "))
         IF (jexc <> 0) THEN
-            AllBinaryTiledLayer__m_setCells_1__pA = 0
+            AllBinaryTiledLayer__m_setCells_1__pA__xintAA = 0
             EXIT FUNCTION
         END IF
         jdis = jm_appendint_1__hI((l_stringBuffer), jm_getColumns_0((this)))
         IF (jexc <> 0) THEN
-            AllBinaryTiledLayer__m_setCells_1__pA = 0
+            AllBinaryTiledLayer__m_setCells_1__pA__xintAA = 0
             EXIT FUNCTION
         END IF
         jdis = jm_putF_3__hSOS(AllBinaryTiledLayer__uget_logUtil((this)), jm_toString_0((l_stringBuffer)), (this), jr_str("setCells"))
         IF (jexc <> 0) THEN
-            AllBinaryTiledLayer__m_setCells_1__pA = 0
+            AllBinaryTiledLayer__m_setCells_1__pA__xintAA = 0
             EXIT FUNCTION
         END IF
         l_rows = jm_getRows_0((this))
         IF (jexc <> 0) THEN
-            AllBinaryTiledLayer__m_setCells_1__pA = 0
+            AllBinaryTiledLayer__m_setCells_1__pA__xintAA = 0
             EXIT FUNCTION
         END IF
         l_columns = jm_getColumns_0((this))
         IF (jexc <> 0) THEN
-            AllBinaryTiledLayer__m_setCells_1__pA = 0
+            AllBinaryTiledLayer__m_setCells_1__pA__xintAA = 0
             EXIT FUNCTION
         END IF
         
@@ -195,13 +195,13 @@ FUNCTION AllBinaryTiledLayer__m_setCells_1__pA&& (this AS _INTEGER64, p_mapTwoDA
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            AllBinaryTiledLayer__m_setCells_1__pA = 0
+            AllBinaryTiledLayer__m_setCells_1__pA__xintAA = 0
             EXIT FUNCTION
         END IF
-    AllBinaryTiledLayer__m_setCells_1__pA = 0
+    AllBinaryTiledLayer__m_setCells_1__pA__xintAA = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryTiledLayer__m_updateCells_3__pAII&& (this AS _INTEGER64, p_mapTwoDArray AS _INTEGER64, p_fromTileId AS _INTEGER64, p_toTileId AS _INTEGER64)
+FUNCTION AllBinaryTiledLayer__m_updateCells_3__pAII__xintAA_int_int&& (this AS _INTEGER64, p_mapTwoDArray AS _INTEGER64, p_fromTileId AS _INTEGER64, p_toTileId AS _INTEGER64)
     DIM l_mapTwoDArray AS _INTEGER64
     DIM l_fromTileId AS _INTEGER64
     DIM l_toTileId AS _INTEGER64
@@ -216,12 +216,12 @@ FUNCTION AllBinaryTiledLayer__m_updateCells_3__pAII&& (this AS _INTEGER64, p_map
     l_toTileId = p_toTileId
         l_rows = jm_getRows_0((this))
         IF (jexc <> 0) THEN
-            AllBinaryTiledLayer__m_updateCells_3__pAII = 0
+            AllBinaryTiledLayer__m_updateCells_3__pAII__xintAA_int_int = 0
             EXIT FUNCTION
         END IF
         l_columns = jm_getColumns_0((this))
         IF (jexc <> 0) THEN
-            AllBinaryTiledLayer__m_updateCells_3__pAII = 0
+            AllBinaryTiledLayer__m_updateCells_3__pAII__xintAA_int_int = 0
             EXIT FUNCTION
         END IF
         
@@ -262,10 +262,10 @@ FUNCTION AllBinaryTiledLayer__m_updateCells_3__pAII&& (this AS _INTEGER64, p_map
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            AllBinaryTiledLayer__m_updateCells_3__pAII = 0
+            AllBinaryTiledLayer__m_updateCells_3__pAII__xintAA_int_int = 0
             EXIT FUNCTION
         END IF
-    AllBinaryTiledLayer__m_updateCells_3__pAII = 0
+    AllBinaryTiledLayer__m_updateCells_3__pAII__xintAA_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryTiledLayer__m_getName_0&& (this AS _INTEGER64)
@@ -274,16 +274,16 @@ FUNCTION AllBinaryTiledLayer__m_getName_0&& (this AS _INTEGER64)
     AllBinaryTiledLayer__m_getName_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryTiledLayer__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION AllBinaryTiledLayer__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    AllBinaryTiledLayer__m_paint_1__pO = 0
+    AllBinaryTiledLayer__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryTiledLayer__m_paintThreed_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION AllBinaryTiledLayer__m_paintThreed_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    AllBinaryTiledLayer__m_paintThreed_1__pO = 0
+    AllBinaryTiledLayer__m_paintThreed_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryTiledLayer__m_getX2_0&& (this AS _INTEGER64)

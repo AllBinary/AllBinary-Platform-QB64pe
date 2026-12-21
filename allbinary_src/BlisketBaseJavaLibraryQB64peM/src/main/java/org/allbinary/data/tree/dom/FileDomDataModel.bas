@@ -56,24 +56,24 @@ FUNCTION FileDomDataModel__new_1&& (p_file AS _INTEGER64)
     FileDomDataModel__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION FileDomDataModel__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION FileDomDataModel__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_tableMappingInterface AS _INTEGER64
     DIM l_hashMap AS _INTEGER64
     l_document = p_document
         l_tableMappingInterface = FileTableMapping__new_1(FileDomDataModel__uget_file((this)))
         IF (jexc <> 0) THEN
-            FileDomDataModel__m_toXmlNode_1__pO = 0
+            FileDomDataModel__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_hashMap = jm_toHashMap_0((l_tableMappingInterface))
         IF (jexc <> 0) THEN
-            FileDomDataModel__m_toXmlNode_1__pO = 0
+            FileDomDataModel__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        FileDomDataModel__m_toXmlNode_1__pO = ModDomHelper__s_createNodeWithValueNodes_3__hOSO((l_document), jr_str("file"), (l_hashMap))
+        FileDomDataModel__m_toXmlNode_1__pO__xDocument = ModDomHelper__s_createNodeWithValueNodes_3__hOSO__xDocument_String_HashMap((l_document), jr_str("file"), (l_hashMap))
         EXIT FUNCTION
-    FileDomDataModel__m_toXmlNode_1__pO = 0
+    FileDomDataModel__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 

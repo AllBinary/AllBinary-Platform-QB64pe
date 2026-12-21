@@ -71,7 +71,7 @@ FUNCTION GenericProfileActionScript__init_2&& (this AS _INTEGER64, p_genericProf
         END IF
         jdis = GenericProfileActionScript__initFields((this))
         jdis = GenericProfileActionScript__uset_genericProfileActionJPanel((this), (l_genericProfileActionJPanel))
-        jdis = jm_setProfileActionConditionInterfaceVector_1__hO((this), BasicArrayListD__new_0)
+        jdis = jm_setProfileActionConditionInterfaceVector_1__hO__xBasicArrayListD((this), BasicArrayListD__new_0)
         IF (jexc <> 0) THEN
             GenericProfileActionScript__init_2 = 0
             EXIT FUNCTION
@@ -103,7 +103,7 @@ FUNCTION GenericProfileActionScript__init_2&& (this AS _INTEGER64, p_genericProf
                     EXIT DO
                 END IF
                 IF (jm_getNodeType_0((l_actionConditionNode)) = Node__sget_ELEMENT_NODE) THEN
-                    jdis = jm_addCondition_1__hU((this), ProfileActionScriptConditionFactory__s_getInstance_1__hO((l_actionConditionNode)))
+                    jdis = jm_addCondition_1__hU((this), ProfileActionScriptConditionFactory__s_getInstance_1__hO__xNode((l_actionConditionNode)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -145,7 +145,7 @@ FUNCTION GenericProfileActionScript__init_1&& (this AS _INTEGER64, p_genericProf
     END IF
     jdis = GenericProfileActionScript__initFields((this))
         jdis = GenericProfileActionScript__uset_genericProfileActionJPanel((this), (l_genericProfileActionJPanel))
-        jdis = jm_setProfileActionConditionInterfaceVector_1__hO((this), BasicArrayListD__new_0)
+        jdis = jm_setProfileActionConditionInterfaceVector_1__hO__xBasicArrayListD((this), BasicArrayListD__new_0)
         IF (jexc <> 0) THEN
             GenericProfileActionScript__init_1 = 0
             EXIT FUNCTION
@@ -165,46 +165,46 @@ FUNCTION GenericProfileActionScript__new_1&& (p_genericProfileActionJPanel AS _I
     GenericProfileActionScript__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GenericProfileActionScript__m_addCondition_1__pO&& (this AS _INTEGER64, p_profileActionScriptNodeInterface AS _INTEGER64)
+FUNCTION GenericProfileActionScript__m_addCondition_1__pO__xProfileActionScriptNodeInterface&& (this AS _INTEGER64, p_profileActionScriptNodeInterface AS _INTEGER64)
     DIM l_profileActionScriptNodeInterface AS _INTEGER64
     l_profileActionScriptNodeInterface = p_profileActionScriptNodeInterface
         jdis = jm_putF_3__hSOS(GenericProfileActionScript__uget_logUtil((this)), jgetf_START(GenericProfileActionScript__uget_commonStrings((this))), (this), jr_str("addCondition"))
         IF (jexc <> 0) THEN
-            GenericProfileActionScript__m_addCondition_1__pO = 0
+            GenericProfileActionScript__m_addCondition_1__pO__xProfileActionScriptNodeInterface = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_add_1__hO(jm_getProfileActionConditionInterfaceVector_0((this)), (l_profileActionScriptNodeInterface))
+        jdis = jm_add_1__hO__xProfileActionScriptNodeInterface(jm_getProfileActionConditionInterfaceVector_0((this)), (l_profileActionScriptNodeInterface))
         IF (jexc <> 0) THEN
-            GenericProfileActionScript__m_addCondition_1__pO = 0
+            GenericProfileActionScript__m_addCondition_1__pO__xProfileActionScriptNodeInterface = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_add_1__hO((this), (l_profileActionScriptNodeInterface))
+        jdis = jm_add_1__hO__xProfileActionScriptNodeInterface((this), (l_profileActionScriptNodeInterface))
         IF (jexc <> 0) THEN
-            GenericProfileActionScript__m_addCondition_1__pO = 0
+            GenericProfileActionScript__m_addCondition_1__pO__xProfileActionScriptNodeInterface = 0
             EXIT FUNCTION
         END IF
-    GenericProfileActionScript__m_addCondition_1__pO = 0
+    GenericProfileActionScript__m_addCondition_1__pO__xProfileActionScriptNodeInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GenericProfileActionScript__m_removeCondition_1__pO&& (this AS _INTEGER64, p_profileActionScriptNodeInterface AS _INTEGER64)
+FUNCTION GenericProfileActionScript__m_removeCondition_1__pO__xProfileActionScriptNodeInterface&& (this AS _INTEGER64, p_profileActionScriptNodeInterface AS _INTEGER64)
     DIM l_profileActionScriptNodeInterface AS _INTEGER64
     l_profileActionScriptNodeInterface = p_profileActionScriptNodeInterface
         jdis = jm_putF_3__hSOS(GenericProfileActionScript__uget_logUtil((this)), jgetf_START(GenericProfileActionScript__uget_commonStrings((this))), (this), jr_str("removeCondition"))
         IF (jexc <> 0) THEN
-            GenericProfileActionScript__m_removeCondition_1__pO = 0
+            GenericProfileActionScript__m_removeCondition_1__pO__xProfileActionScriptNodeInterface = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_remove_1__hO(jm_getProfileActionConditionInterfaceVector_0((this)), (l_profileActionScriptNodeInterface))
+        jdis = jm_remove_1__hO__xProfileActionScriptNodeInterface(jm_getProfileActionConditionInterfaceVector_0((this)), (l_profileActionScriptNodeInterface))
         IF (jexc <> 0) THEN
-            GenericProfileActionScript__m_removeCondition_1__pO = 0
+            GenericProfileActionScript__m_removeCondition_1__pO__xProfileActionScriptNodeInterface = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_remove_1__hO((this), (l_profileActionScriptNodeInterface))
+        jdis = jm_remove_1__hO__xProfileActionScriptNodeInterface((this), (l_profileActionScriptNodeInterface))
         IF (jexc <> 0) THEN
-            GenericProfileActionScript__m_removeCondition_1__pO = 0
+            GenericProfileActionScript__m_removeCondition_1__pO__xProfileActionScriptNodeInterface = 0
             EXIT FUNCTION
         END IF
-    GenericProfileActionScript__m_removeCondition_1__pO = 0
+    GenericProfileActionScript__m_removeCondition_1__pO__xProfileActionScriptNodeInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GenericProfileActionScript__m_toHashMap_0&& (this AS _INTEGER64)
@@ -230,14 +230,14 @@ FUNCTION GenericProfileActionScript__m_getProfileActionConditionInterfaceVector_
     GenericProfileActionScript__m_getProfileActionConditionInterfaceVector_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GenericProfileActionScript__m_setProfileActionConditionInterfaceVector_1__pO&& (this AS _INTEGER64, p_profileActionConditionInterfaceVector AS _INTEGER64)
+FUNCTION GenericProfileActionScript__m_setProfileActionConditionInterfaceVector_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_profileActionConditionInterfaceVector AS _INTEGER64)
     DIM l_profileActionConditionInterfaceVector AS _INTEGER64
     l_profileActionConditionInterfaceVector = p_profileActionConditionInterfaceVector
         jdis = GenericProfileActionScript__uset_profileActionConditionInterfaceVector((this), (l_profileActionConditionInterfaceVector))
-    GenericProfileActionScript__m_setProfileActionConditionInterfaceVector_1__pO = 0
+    GenericProfileActionScript__m_setProfileActionConditionInterfaceVector_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GenericProfileActionScript__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION GenericProfileActionScript__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_node AS _INTEGER64
     DIM l_vector AS _INTEGER64
@@ -248,17 +248,17 @@ FUNCTION GenericProfileActionScript__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_
     l_document = p_document
         l_node = jm_createElement_1__hS((l_document), GenericProfileActionData__sget_SCRIPT)
         IF (jexc <> 0) THEN
-            GenericProfileActionScript__m_toXmlNode_1__pO = 0
+            GenericProfileActionScript__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_vector = jm_getProfileActionConditionInterfaceVector_0((this))
         IF (jexc <> 0) THEN
-            GenericProfileActionScript__m_toXmlNode_1__pO = 0
+            GenericProfileActionScript__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_size = jm_size_0((l_vector))
         IF (jexc <> 0) THEN
-            GenericProfileActionScript__m_toXmlNode_1__pO = 0
+            GenericProfileActionScript__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         
@@ -276,18 +276,18 @@ FUNCTION GenericProfileActionScript__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO((l_profileActionConditionInterface), (l_document)))
+            jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO__xDocument((l_profileActionConditionInterface), (l_document)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            GenericProfileActionScript__m_toXmlNode_1__pO = 0
+            GenericProfileActionScript__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        GenericProfileActionScript__m_toXmlNode_1__pO = l_node
+        GenericProfileActionScript__m_toXmlNode_1__pO__xDocument = l_node
         EXIT FUNCTION
-    GenericProfileActionScript__m_toXmlNode_1__pO = 0
+    GenericProfileActionScript__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 

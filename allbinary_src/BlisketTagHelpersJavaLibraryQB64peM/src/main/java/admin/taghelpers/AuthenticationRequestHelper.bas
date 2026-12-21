@@ -192,7 +192,7 @@ FUNCTION AuthenticationRequestHelper__m_newPassword_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_update_2__hSO(UserEntityFactory__s_getInstance_0, (l_userName), (l_newPasswordHashMap))
+            jdis = jm_update_2__hSO__xString_HashMap(UserEntityFactory__s_getInstance_0, (l_userName), (l_newPasswordHashMap))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -316,7 +316,7 @@ FUNCTION AuthenticationRequestHelper__m_changePassword_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_update_2__hSO(UserEntityFactory__s_getInstance_0, (l_userName), (l_newPasswordHashMap))
+                jdis = jm_update_2__hSO__xString_HashMap(UserEntityFactory__s_getInstance_0, (l_userName), (l_newPasswordHashMap))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -357,7 +357,7 @@ FUNCTION AuthenticationRequestHelper__m_changePassword_0&& (this AS _INTEGER64)
     AuthenticationRequestHelper__m_changePassword_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AuthenticationRequestHelper__m_isRoleValid_3__pSSO&& (this AS _INTEGER64, p_userName AS _INTEGER64, p_password AS _INTEGER64, p_roles AS _INTEGER64)
+FUNCTION AuthenticationRequestHelper__m_isRoleValid_3__pSSO__xString_String_BasicArrayList&& (this AS _INTEGER64, p_userName AS _INTEGER64, p_password AS _INTEGER64, p_roles AS _INTEGER64)
     DIM l_userName AS _INTEGER64
     DIM l_password AS _INTEGER64
     DIM l_roles AS _INTEGER64
@@ -389,7 +389,7 @@ FUNCTION AuthenticationRequestHelper__m_isRoleValid_3__pSSO&& (this AS _INTEGER6
                         EXIT DO
                     END IF
                 END IF
-                AuthenticationRequestHelper__m_isRoleValid_3__pSSO = 0
+                AuthenticationRequestHelper__m_isRoleValid_3__pSSO__xString_String_BasicArrayList = 0
                 EXIT FUNCTION
             END IF
             l_basicUserRoleArray = jm_toArray_0((l_roles))
@@ -412,8 +412,8 @@ FUNCTION AuthenticationRequestHelper__m_isRoleValid_3__pSSO&& (this AS _INTEGER6
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_equals_1__hO(jm_getBasicUserRole_0(jm_getRole_0((l_userInterface))), (l_nextRole)) <> 0) THEN
-                    jdis = jm_validateSession_1__hO((l_userInterface), AuthenticationRequestHelper__uget_weblisketSession((this)))
+                IF (jm_equals_1__hO__xBasicUserRole(jm_getBasicUserRole_0(jm_getRole_0((l_userInterface))), (l_nextRole)) <> 0) THEN
+                    jdis = jm_validateSession_1__hO__xWeblisketSessionInterface((l_userInterface), AuthenticationRequestHelper__uget_weblisketSession((this)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -425,7 +425,7 @@ FUNCTION AuthenticationRequestHelper__m_isRoleValid_3__pSSO&& (this AS _INTEGER6
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    AuthenticationRequestHelper__m_isRoleValid_3__pSSO = 1
+                    AuthenticationRequestHelper__m_isRoleValid_3__pSSO__xString_String_BasicArrayList = 1
                     EXIT FUNCTION
                 END IF
                 LOOP
@@ -458,7 +458,7 @@ FUNCTION AuthenticationRequestHelper__m_isRoleValid_3__pSSO&& (this AS _INTEGER6
                     EXIT DO
                 END IF
             END IF
-            AuthenticationRequestHelper__m_isRoleValid_3__pSSO = 0
+            AuthenticationRequestHelper__m_isRoleValid_3__pSSO__xString_String_BasicArrayList = 0
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -468,18 +468,18 @@ FUNCTION AuthenticationRequestHelper__m_isRoleValid_3__pSSO&& (this AS _INTEGER6
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(AuthenticationRequestHelper__uget_logUtil((this)), jgetf_EXCEPTION(AuthenticationRequestHelper__uget_commonStrings((this))), (this), jr_str("isRoleValid()"), (l_e))
                 IF (jexc <> 0) THEN
-                    AuthenticationRequestHelper__m_isRoleValid_3__pSSO = 0
+                    AuthenticationRequestHelper__m_isRoleValid_3__pSSO__xString_String_BasicArrayList = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            AuthenticationRequestHelper__m_isRoleValid_3__pSSO = 0
+            AuthenticationRequestHelper__m_isRoleValid_3__pSSO__xString_String_BasicArrayList = 0
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            AuthenticationRequestHelper__m_isRoleValid_3__pSSO = 0
+            AuthenticationRequestHelper__m_isRoleValid_3__pSSO__xString_String_BasicArrayList = 0
             EXIT FUNCTION
         END IF
-    AuthenticationRequestHelper__m_isRoleValid_3__pSSO = 0
+    AuthenticationRequestHelper__m_isRoleValid_3__pSSO__xString_String_BasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
 

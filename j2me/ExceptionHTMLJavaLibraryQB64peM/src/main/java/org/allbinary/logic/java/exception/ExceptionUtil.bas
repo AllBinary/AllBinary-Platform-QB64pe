@@ -91,17 +91,17 @@ FUNCTION ExceptionUtil__new_0&&
     ExceptionUtil__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ExceptionUtil__m_getStackTrace_1__pO&& (this AS _INTEGER64, p_e AS _INTEGER64)
+FUNCTION ExceptionUtil__m_getStackTrace_1__pO__xThrowable&& (this AS _INTEGER64, p_e AS _INTEGER64)
     DIM l_e AS _INTEGER64
     l_e = p_e
         jdis = jm_printStackTrace_0((l_e))
         IF (jexc <> 0) THEN
-            ExceptionUtil__m_getStackTrace_1__pO = 0
+            ExceptionUtil__m_getStackTrace_1__pO__xThrowable = 0
             EXIT FUNCTION
         END IF
-        ExceptionUtil__m_getStackTrace_1__pO = ExceptionUtil__uget_NONE((this))
+        ExceptionUtil__m_getStackTrace_1__pO__xThrowable = ExceptionUtil__uget_NONE((this))
         EXIT FUNCTION
-    ExceptionUtil__m_getStackTrace_1__pO = 0
+    ExceptionUtil__m_getStackTrace_1__pO__xThrowable = 0
     EXIT FUNCTION
 END FUNCTION
 

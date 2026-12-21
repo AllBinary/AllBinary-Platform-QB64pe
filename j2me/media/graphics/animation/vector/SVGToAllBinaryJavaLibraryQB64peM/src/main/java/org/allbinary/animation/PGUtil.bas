@@ -57,7 +57,7 @@ FUNCTION PGUtil__s_getInstance_0&&
     PGUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PGUtil__m_flattenCubicBezier_12__pIIIIIIIIAAAI&& (this AS _INTEGER64, p_x0 AS _INTEGER64, p_y0 AS _INTEGER64, p_x1 AS _INTEGER64, p_y1 AS _INTEGER64, p_x2 AS _INTEGER64, p_y2 AS _INTEGER64, p_x3 AS _INTEGER64, p_y3 AS _INTEGER64, p_outX AS _INTEGER64, p_outY AS _INTEGER64, p_count AS _INTEGER64, p_maxPoints AS _INTEGER64)
+FUNCTION PGUtil__m_flattenCubicBezier_12__pIIIIIIIIAAAI__xint_int_int_int_int_int_int_int_intA_intA_intA_int&& (this AS _INTEGER64, p_x0 AS _INTEGER64, p_y0 AS _INTEGER64, p_x1 AS _INTEGER64, p_y1 AS _INTEGER64, p_x2 AS _INTEGER64, p_y2 AS _INTEGER64, p_x3 AS _INTEGER64, p_y3 AS _INTEGER64, p_outX AS _INTEGER64, p_outY AS _INTEGER64, p_count AS _INTEGER64, p_maxPoints AS _INTEGER64)
     DIM l_x0 AS _INTEGER64
     DIM l_y0 AS _INTEGER64
     DIM l_x1 AS _INTEGER64
@@ -96,7 +96,7 @@ FUNCTION PGUtil__m_flattenCubicBezier_12__pIIIIIIIIAAAI&& (this AS _INTEGER64, p
     l_maxPoints = p_maxPoints
         l_fixedPoint = FixedPoint__s_getInstance_0
         IF (jexc <> 0) THEN
-            PGUtil__m_flattenCubicBezier_12__pIIIIIIIIAAAI = 0
+            PGUtil__m_flattenCubicBezier_12__pIIIIIIIIAAAI__xint_int_int_int_int_int_int_int_intA_intA_intA_int = 0
             EXIT FUNCTION
         END IF
         l_steps = 10
@@ -156,10 +156,10 @@ FUNCTION PGUtil__m_flattenCubicBezier_12__pIIIIIIIIAAAI&& (this AS _INTEGER64, p
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            PGUtil__m_flattenCubicBezier_12__pIIIIIIIIAAAI = 0
+            PGUtil__m_flattenCubicBezier_12__pIIIIIIIIAAAI__xint_int_int_int_int_int_int_int_intA_intA_intA_int = 0
             EXIT FUNCTION
         END IF
-    PGUtil__m_flattenCubicBezier_12__pIIIIIIIIAAAI = 0
+    PGUtil__m_flattenCubicBezier_12__pIIIIIIIIAAAI__xint_int_int_int_int_int_int_int_intA_intA_intA_int = 0
     EXIT FUNCTION
 END FUNCTION
 

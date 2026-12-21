@@ -51,16 +51,16 @@ FUNCTION ActivityFractureUtil__new_0&&
     ActivityFractureUtil__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ActivityFractureUtil__m_process_1__pO&& (this AS _INTEGER64, p_activity AS _INTEGER64)
+FUNCTION ActivityFractureUtil__m_process_1__pO__xActivity&& (this AS _INTEGER64, p_activity AS _INTEGER64)
     DIM l_activity AS _INTEGER64
     l_activity = p_activity
-    ActivityFractureUtil__m_process_1__pO = 0
+    ActivityFractureUtil__m_process_1__pO__xActivity = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ActivityFractureUtil__m_setFullScreen_1__pO&& (this AS _INTEGER64, p_activity AS _INTEGER64)
+FUNCTION ActivityFractureUtil__m_setFullScreen_1__pO__xActivity&& (this AS _INTEGER64, p_activity AS _INTEGER64)
     DIM l_activity AS _INTEGER64
     l_activity = p_activity
-    ActivityFractureUtil__m_setFullScreen_1__pO = 0
+    ActivityFractureUtil__m_setFullScreen_1__pO__xActivity = 0
     EXIT FUNCTION
 END FUNCTION
 

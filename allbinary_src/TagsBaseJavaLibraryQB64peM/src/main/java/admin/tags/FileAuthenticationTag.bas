@@ -86,44 +86,44 @@ FUNCTION FileAuthenticationTag__m_setNewPassword_1__pS&& (this AS _INTEGER64, p_
     FileAuthenticationTag__m_setNewPassword_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION FileAuthenticationTag__m_setRoles_1__pO&& (this AS _INTEGER64, p_values AS _INTEGER64)
+FUNCTION FileAuthenticationTag__m_setRoles_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_values AS _INTEGER64)
     DIM l_values AS _INTEGER64
     l_values = p_values
         jdis = FileAuthenticationTag__uset_roles((this), (l_values))
-    FileAuthenticationTag__m_setRoles_1__pO = 0
+    FileAuthenticationTag__m_setRoles_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION FileAuthenticationTag__m_makeSessionValid_2__pOS&& (this AS _INTEGER64, p_storedRole AS _INTEGER64, p_userName AS _INTEGER64)
+FUNCTION FileAuthenticationTag__m_makeSessionValid_2__pOS__xBasicUserRole_String&& (this AS _INTEGER64, p_storedRole AS _INTEGER64, p_userName AS _INTEGER64)
     DIM l_storedRole AS _INTEGER64
     DIM l_userName AS _INTEGER64
     l_storedRole = p_storedRole
     l_userName = p_userName
         jdis = jm_setAuthenticated_0(FileAuthenticationTag__uget_weblisketSession((this)))
         IF (jexc <> 0) THEN
-            FileAuthenticationTag__m_makeSessionValid_2__pOS = 0
+            FileAuthenticationTag__m_makeSessionValid_2__pOS__xBasicUserRole_String = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setRole_1__hO(FileAuthenticationTag__uget_weblisketSession((this)), (l_storedRole))
+        jdis = jm_setRole_1__hO__xBasicUserRole(FileAuthenticationTag__uget_weblisketSession((this)), (l_storedRole))
         IF (jexc <> 0) THEN
-            FileAuthenticationTag__m_makeSessionValid_2__pOS = 0
+            FileAuthenticationTag__m_makeSessionValid_2__pOS__xBasicUserRole_String = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setUserName_1__hS(FileAuthenticationTag__uget_weblisketSession((this)), (l_userName))
         IF (jexc <> 0) THEN
-            FileAuthenticationTag__m_makeSessionValid_2__pOS = 0
+            FileAuthenticationTag__m_makeSessionValid_2__pOS__xBasicUserRole_String = 0
             EXIT FUNCTION
         END IF
         jdis = jm_removeAttribute_1__hS(FileAuthenticationTag__uget_request((this)), WeblisketSessionData__sget_REMOVABLEUSERNAME)
         IF (jexc <> 0) THEN
-            FileAuthenticationTag__m_makeSessionValid_2__pOS = 0
+            FileAuthenticationTag__m_makeSessionValid_2__pOS__xBasicUserRole_String = 0
             EXIT FUNCTION
         END IF
         jdis = jm_removeAttribute_1__hS(FileAuthenticationTag__uget_request((this)), WeblisketSessionData__sget_REMOVABLEPASSWORD)
         IF (jexc <> 0) THEN
-            FileAuthenticationTag__m_makeSessionValid_2__pOS = 0
+            FileAuthenticationTag__m_makeSessionValid_2__pOS__xBasicUserRole_String = 0
             EXIT FUNCTION
         END IF
-    FileAuthenticationTag__m_makeSessionValid_2__pOS = 0
+    FileAuthenticationTag__m_makeSessionValid_2__pOS__xBasicUserRole_String = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION FileAuthenticationTag__m_getFormData_0&& (this AS _INTEGER64)
@@ -157,13 +157,13 @@ FUNCTION FileAuthenticationTag__m_getFormData_0&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION FileAuthenticationTag__m_nextAttempt_0&& (this AS _INTEGER64)
         IF ((FileAuthenticationTag__uget_attemptsInteger((this)) <> 0) _ANDALSO (jm_intValue_0(FileAuthenticationTag__uget_attemptsInteger((this))) > 0)) THEN
-            jdis = jm_setAttempts_1__hO(FileAuthenticationTag__uget_weblisketSession((this)), Integer__new_1(ji((jm_intValue_0(FileAuthenticationTag__uget_attemptsInteger((this))) + 1))))
+            jdis = jm_setAttempts_1__hO__xInteger(FileAuthenticationTag__uget_weblisketSession((this)), Integer__new_1(ji((jm_intValue_0(FileAuthenticationTag__uget_attemptsInteger((this))) + 1))))
             IF (jexc <> 0) THEN
                 FileAuthenticationTag__m_nextAttempt_0 = 0
                 EXIT FUNCTION
             END IF
         ELSE
-            jdis = jm_setAttempts_1__hO(FileAuthenticationTag__uget_weblisketSession((this)), Integer__new_1(1))
+            jdis = jm_setAttempts_1__hO__xInteger(FileAuthenticationTag__uget_weblisketSession((this)), Integer__new_1(1))
             IF (jexc <> 0) THEN
                 FileAuthenticationTag__m_nextAttempt_0 = 0
                 EXIT FUNCTION
@@ -613,7 +613,7 @@ FUNCTION FileAuthenticationTag__m_isAuthenticationSessionValid_0&& (this AS _INT
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    IF ((FileAuthenticationTag__uget_sessionUserName((this)) <> 0) _ANDALSO (jm_equals_1__hO(FileAuthenticationTag__uget_role((this)), (l_mustBeOfRole)) <> 0)) THEN
+                    IF ((FileAuthenticationTag__uget_sessionUserName((this)) <> 0) _ANDALSO (jm_equals_1__hO__xBasicUserRole(FileAuthenticationTag__uget_role((this)), (l_mustBeOfRole)) <> 0)) THEN
                         FileAuthenticationTag__m_isAuthenticationSessionValid_0 = jm_booleanValue_0(1)
                         EXIT FUNCTION
                     END IF
@@ -671,7 +671,7 @@ FUNCTION FileAuthenticationTag__m_processIfNewLogin_0&& (this AS _INTEGER64)
                     l_login = GLOBALS2__sget_LOGINFAILED
                 END IF
                 IF (jm_compareTo_1__hS((l_login), GLOBALS2__sget_LOGINSUCCESS) = 0) THEN
-                    jdis = jm_setAttempts_1__hO(FileAuthenticationTag__uget_weblisketSession((this)), Integer__new_1(0))
+                    jdis = jm_setAttempts_1__hO__xInteger(FileAuthenticationTag__uget_weblisketSession((this)), Integer__new_1(0))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF

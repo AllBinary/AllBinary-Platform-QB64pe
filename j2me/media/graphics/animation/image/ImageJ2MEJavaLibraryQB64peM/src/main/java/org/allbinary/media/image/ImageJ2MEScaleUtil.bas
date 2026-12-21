@@ -72,26 +72,26 @@ FUNCTION ImageJ2MEScaleUtil__new_0&&
     ImageJ2MEScaleUtil__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageJ2MEScaleUtil__m_scaleArray_3__pAII&& (this AS _INTEGER64, p_images AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64)
+FUNCTION ImageJ2MEScaleUtil__m_scaleArray_3__pAII__xImageA_int_int&& (this AS _INTEGER64, p_images AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64)
     DIM l_images AS _INTEGER64
     DIM l_width AS _INTEGER64
     DIM l_height AS _INTEGER64
     DIM l_scaledImages AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N70348 AS _INTEGER64
+    DIM jfirst_N70383 AS _INTEGER64
     l_images = p_images
     l_width = p_width
     l_height = p_height
         l_scaledImages = jr_newArray(jr_alen((l_images)))
         IF (jexc <> 0) THEN
-            ImageJ2MEScaleUtil__m_scaleArray_3__pAII = 0
+            ImageJ2MEScaleUtil__m_scaleArray_3__pAII__xImageA_int_int = 0
             EXIT FUNCTION
         END IF
         
             l_index = jr_alen((l_images))
-            jfirst_N70348 = -1
+            jfirst_N70383 = -1
             DO
-                jfirst_N70348 = 0
+                jfirst_N70383 = 0
                 IF (NOT (jr_predec(l_index) >= 0)) THEN
                     EXIT DO
                 END IF
@@ -101,15 +101,15 @@ FUNCTION ImageJ2MEScaleUtil__m_scaleArray_3__pAII&& (this AS _INTEGER64, p_image
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            ImageJ2MEScaleUtil__m_scaleArray_3__pAII = 0
+            ImageJ2MEScaleUtil__m_scaleArray_3__pAII__xImageA_int_int = 0
             EXIT FUNCTION
         END IF
-        ImageJ2MEScaleUtil__m_scaleArray_3__pAII = l_scaledImages
+        ImageJ2MEScaleUtil__m_scaleArray_3__pAII__xImageA_int_int = l_scaledImages
         EXIT FUNCTION
-    ImageJ2MEScaleUtil__m_scaleArray_3__pAII = 0
+    ImageJ2MEScaleUtil__m_scaleArray_3__pAII__xImageA_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageJ2MEScaleUtil__m_scale_3__pOII&& (this AS _INTEGER64, p_image AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64)
+FUNCTION ImageJ2MEScaleUtil__m_scale_3__pOII__xImage_int_int&& (this AS _INTEGER64, p_image AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64)
     DIM l_image AS _INTEGER64
     DIM l_width AS _INTEGER64
     DIM l_height AS _INTEGER64
@@ -123,36 +123,36 @@ FUNCTION ImageJ2MEScaleUtil__m_scale_3__pOII&& (this AS _INTEGER64, p_image AS _
     DIM l_dx AS _INTEGER64
     DIM l_dy AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N71191 AS _INTEGER64
+    DIM jfirst_N71226 AS _INTEGER64
     DIM l_index2 AS _INTEGER64
-    DIM jfirst_N71250 AS _INTEGER64
+    DIM jfirst_N71285 AS _INTEGER64
     DIM l_scaledImage AS _INTEGER64
     l_image = p_image
     l_width = p_width
     l_height = p_height
         l_sourceWidth = jm_getWidth_0((l_image))
         IF (jexc <> 0) THEN
-            ImageJ2MEScaleUtil__m_scale_3__pOII = 0
+            ImageJ2MEScaleUtil__m_scale_3__pOII__xImage_int_int = 0
             EXIT FUNCTION
         END IF
         l_sourceHeight = jm_getHeight_0((l_image))
         IF (jexc <> 0) THEN
-            ImageJ2MEScaleUtil__m_scale_3__pOII = 0
+            ImageJ2MEScaleUtil__m_scale_3__pOII__xImage_int_int = 0
             EXIT FUNCTION
         END IF
         l_originalData = jr_newArray(ji((jm_getWidth_0((l_image)) * jm_getHeight_0((l_image)))))
         IF (jexc <> 0) THEN
-            ImageJ2MEScaleUtil__m_scale_3__pOII = 0
+            ImageJ2MEScaleUtil__m_scale_3__pOII__xImage_int_int = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_getRGB_7__hAIIIIII((l_image), (l_originalData), 0, jm_getWidth_0((l_image)), 0, 0, jm_getWidth_0((l_image)), jm_getHeight_0((l_image)))
+        jdis = jm_getRGB_7__hAIIIIII__xintA_int_int_int_int_int_int((l_image), (l_originalData), 0, jm_getWidth_0((l_image)), 0, 0, jm_getWidth_0((l_image)), jm_getHeight_0((l_image)))
         IF (jexc <> 0) THEN
-            ImageJ2MEScaleUtil__m_scale_3__pOII = 0
+            ImageJ2MEScaleUtil__m_scale_3__pOII__xImage_int_int = 0
             EXIT FUNCTION
         END IF
         l_scaledData = jr_newArray(ji((l_width * l_height)))
         IF (jexc <> 0) THEN
-            ImageJ2MEScaleUtil__m_scale_3__pOII = 0
+            ImageJ2MEScaleUtil__m_scale_3__pOII__xImage_int_int = 0
             EXIT FUNCTION
         END IF
         l_heightRatioFactor = jidiv((ji((8 * l_sourceHeight))), (l_height))
@@ -162,18 +162,18 @@ FUNCTION ImageJ2MEScaleUtil__m_scale_3__pOII&& (this AS _INTEGER64, p_image AS _
         l_dy = 0
         
             l_index = l_height
-            jfirst_N71191 = -1
+            jfirst_N71226 = -1
             DO
-                jfirst_N71191 = 0
+                jfirst_N71226 = 0
                 IF (NOT (jr_predec(l_index) >= 0)) THEN
                     EXIT DO
                 END IF
             l_dy = jishr((ji((l_index * l_heightRatioFactor))), 3)
             
                 l_index2 = l_width
-                jfirst_N71250 = -1
+                jfirst_N71285 = -1
                 DO
-                    jfirst_N71250 = 0
+                    jfirst_N71285 = 0
                     IF (NOT (jr_predec(l_index2) >= 0)) THEN
                         EXIT DO
                     END IF
@@ -188,17 +188,17 @@ FUNCTION ImageJ2MEScaleUtil__m_scale_3__pOII&& (this AS _INTEGER64, p_image AS _
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            ImageJ2MEScaleUtil__m_scale_3__pOII = 0
+            ImageJ2MEScaleUtil__m_scale_3__pOII__xImage_int_int = 0
             EXIT FUNCTION
         END IF
-        l_scaledImage = Image__s_createRGBImage_4__hAIIZ((l_scaledData), (l_width), (l_height), 1)
+        l_scaledImage = Image__s_createRGBImage_4__hAIIZ__xintA_int_int_boolean((l_scaledData), (l_width), (l_height), 1)
         IF (jexc <> 0) THEN
-            ImageJ2MEScaleUtil__m_scale_3__pOII = 0
+            ImageJ2MEScaleUtil__m_scale_3__pOII__xImage_int_int = 0
             EXIT FUNCTION
         END IF
-        ImageJ2MEScaleUtil__m_scale_3__pOII = l_scaledImage
+        ImageJ2MEScaleUtil__m_scale_3__pOII__xImage_int_int = l_scaledImage
         EXIT FUNCTION
-    ImageJ2MEScaleUtil__m_scale_3__pOII = 0
+    ImageJ2MEScaleUtil__m_scale_3__pOII__xImage_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -74,37 +74,37 @@ FUNCTION NullCanvas__m_getCommandStack_0&& (this AS _INTEGER64)
     NullCanvas__m_getCommandStack_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullCanvas__m_isCommand_1__pO&& (this AS _INTEGER64, p_command AS _INTEGER64)
+FUNCTION NullCanvas__m_isCommand_1__pO__xCommand&& (this AS _INTEGER64, p_command AS _INTEGER64)
     DIM l_command AS _INTEGER64
     l_command = p_command
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            NullCanvas__m_isCommand_1__pO = 0
+            NullCanvas__m_isCommand_1__pO__xCommand = 0
             EXIT FUNCTION
         END IF
-    NullCanvas__m_isCommand_1__pO = 0
+    NullCanvas__m_isCommand_1__pO__xCommand = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullCanvas__m_addCommand_1__pO&& (this AS _INTEGER64, p_command AS _INTEGER64)
+FUNCTION NullCanvas__m_addCommand_1__pO__xCommand&& (this AS _INTEGER64, p_command AS _INTEGER64)
     DIM l_command AS _INTEGER64
     l_command = p_command
-    NullCanvas__m_addCommand_1__pO = 0
+    NullCanvas__m_addCommand_1__pO__xCommand = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullCanvas__m_removeCommand_1__pO&& (this AS _INTEGER64, p_command AS _INTEGER64)
+FUNCTION NullCanvas__m_removeCommand_1__pO__xCommand&& (this AS _INTEGER64, p_command AS _INTEGER64)
     DIM l_command AS _INTEGER64
     l_command = p_command
-    NullCanvas__m_removeCommand_1__pO = 0
+    NullCanvas__m_removeCommand_1__pO__xCommand = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullCanvas__m_removeAllCommands_0&& (this AS _INTEGER64)
     NullCanvas__m_removeAllCommands_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullCanvas__m_setCommandListener_1__pO&& (this AS _INTEGER64, p_l AS _INTEGER64)
+FUNCTION NullCanvas__m_setCommandListener_1__pO__xCommandListener&& (this AS _INTEGER64, p_l AS _INTEGER64)
     DIM l_l AS _INTEGER64
     l_l = p_l
-    NullCanvas__m_setCommandListener_1__pO = 0
+    NullCanvas__m_setCommandListener_1__pO__xCommandListener = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullCanvas__m_getCustomCommandListener_0&& (this AS _INTEGER64)
@@ -141,10 +141,10 @@ FUNCTION NullCanvas__m_process_0&& (this AS _INTEGER64)
     NullCanvas__m_process_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullCanvas__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION NullCanvas__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    NullCanvas__m_paint_1__pO = 0
+    NullCanvas__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullCanvas__m_destroy_0&& (this AS _INTEGER64)

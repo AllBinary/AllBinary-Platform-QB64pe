@@ -146,11 +146,11 @@ FUNCTION RequestParams__new_b_1&& (p_pageContext AS _INTEGER64)
     RequestParams__new_b_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RequestParams__m_setMap_1__pO&& (this AS _INTEGER64, p_map AS _INTEGER64)
+FUNCTION RequestParams__m_setMap_1__pO__xMap&& (this AS _INTEGER64, p_map AS _INTEGER64)
     DIM l_map AS _INTEGER64
     l_map = p_map
         jdis = RequestParams__uset_map((this), (l_map))
-    RequestParams__m_setMap_1__pO = 0
+    RequestParams__m_setMap_1__pO__xMap = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RequestParams__m_getMap_0&& (this AS _INTEGER64)
@@ -159,7 +159,7 @@ FUNCTION RequestParams__m_getMap_0&& (this AS _INTEGER64)
     RequestParams__m_getMap_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RequestParams__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION RequestParams__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_node AS _INTEGER64
     DIM l_stringBuffer AS _INTEGER64
@@ -233,7 +233,7 @@ FUNCTION RequestParams__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_4__hOSOO((l_document), RequestData__sget_PARAMETER, jr_newString1((l_key)), jr_newString1(jr_aget((l_values), 0))))
+                jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_4__hOSOO__xDocument_String_String_String((l_document), RequestData__sget_PARAMETER, jr_newString1((l_key)), jr_newString1(jr_aget((l_values), 0))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -241,7 +241,7 @@ FUNCTION RequestParams__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            RequestParams__m_toXmlNode_1__pO = l_node
+            RequestParams__m_toXmlNode_1__pO__xDocument = l_node
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -250,17 +250,17 @@ FUNCTION RequestParams__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _
             jexc = 0
             jdis = jm_put_4__hSOSU(RequestParams__uget_logUtil((this)), jgetf_EXCEPTION(RequestParams__uget_commonStrings((this))), (this), jr_str("toXmlNode(document)"), (l_e))
             IF (jexc <> 0) THEN
-                RequestParams__m_toXmlNode_1__pO = 0
+                RequestParams__m_toXmlNode_1__pO__xDocument = 0
                 EXIT FUNCTION
             END IF
-            RequestParams__m_toXmlNode_1__pO = 0
+            RequestParams__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            RequestParams__m_toXmlNode_1__pO = 0
+            RequestParams__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-    RequestParams__m_toXmlNode_1__pO = 0
+    RequestParams__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RequestParams__m_toHashMap_0&& (this AS _INTEGER64)
@@ -313,7 +313,7 @@ FUNCTION RequestParams__m_toHashMap_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_put_2__hOO((l_hashMap), jr_newString1((l_key)), jr_newString1(jr_aget((l_values), 0)))
+            jdis = jm_put_2__hOO__xString_String((l_hashMap), jr_newString1((l_key)), jr_newString1(jr_aget((l_values), 0)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

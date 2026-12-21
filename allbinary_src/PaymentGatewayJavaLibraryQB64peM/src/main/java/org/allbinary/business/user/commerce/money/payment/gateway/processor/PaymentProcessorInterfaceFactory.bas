@@ -78,7 +78,7 @@ FUNCTION PaymentProcessorInterfaceFactory__new_0&&
     PaymentProcessorInterfaceFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PaymentProcessorInterfaceFactory__m_getInstance_1__pO&& (this AS _INTEGER64, p_transformInfoInterface AS _INTEGER64)
+FUNCTION PaymentProcessorInterfaceFactory__m_getInstance_1__pO__xTransformInfoInterface&& (this AS _INTEGER64, p_transformInfoInterface AS _INTEGER64)
     DIM l_transformInfoInterface AS _INTEGER64
     DIM l_paymentTransactionInterface AS _INTEGER64
     DIM l_gatewayName AS _INTEGER64
@@ -88,7 +88,7 @@ FUNCTION PaymentProcessorInterfaceFactory__m_getInstance_1__pO&& (this AS _INTEG
     DIM l_commonStrings AS _INTEGER64
     l_transformInfoInterface = p_transformInfoInterface
         DO
-            l_paymentTransactionInterface = jm_getInstance_1__hO(PaymentTransactionInterfaceRequestFactory__s_getInstance_0, (l_transformInfoInterface))
+            l_paymentTransactionInterface = jm_getInstance_1__hO__xTransformInfoInterface(PaymentTransactionInterfaceRequestFactory__s_getInstance_0, (l_transformInfoInterface))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -105,7 +105,7 @@ FUNCTION PaymentProcessorInterfaceFactory__m_getInstance_1__pO&& (this AS _INTEG
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                PaymentProcessorInterfaceFactory__m_getInstance_1__pO = jm_getInstance_2__hOO((l_paymentProcessorInterfaceFactoryInterface), (l_transformInfoInterface), (l_paymentTransactionInterface))
+                PaymentProcessorInterfaceFactory__m_getInstance_1__pO__xTransformInfoInterface = jm_getInstance_2__hOO__xTransformInfoInterface_PaymentTransactionInterface((l_paymentProcessorInterfaceFactoryInterface), (l_transformInfoInterface), (l_paymentTransactionInterface))
                 EXIT FUNCTION
             END IF
             jdis = jthrow(Exception__new_1(jr_str("Error Getting PaymentProcessorInterface")))
@@ -120,26 +120,26 @@ FUNCTION PaymentProcessorInterfaceFactory__m_getInstance_1__pO&& (this AS _INTEG
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PAYMENTERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 l_commonStrings = CommonStrings__s_getInstance_0
                 IF (jexc <> 0) THEN
-                    PaymentProcessorInterfaceFactory__m_getInstance_1__pO = 0
+                    PaymentProcessorInterfaceFactory__m_getInstance_1__pO__xTransformInfoInterface = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_put_4__hSOSU(PaymentProcessorInterfaceFactory__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_GET_INSTANCE((l_commonStrings)), (l_e))
                 IF (jexc <> 0) THEN
-                    PaymentProcessorInterfaceFactory__m_getInstance_1__pO = 0
+                    PaymentProcessorInterfaceFactory__m_getInstance_1__pO__xTransformInfoInterface = 0
                     EXIT FUNCTION
                 END IF
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
-                PaymentProcessorInterfaceFactory__m_getInstance_1__pO = 0
+                PaymentProcessorInterfaceFactory__m_getInstance_1__pO__xTransformInfoInterface = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            PaymentProcessorInterfaceFactory__m_getInstance_1__pO = 0
+            PaymentProcessorInterfaceFactory__m_getInstance_1__pO__xTransformInfoInterface = 0
             EXIT FUNCTION
         END IF
-    PaymentProcessorInterfaceFactory__m_getInstance_1__pO = 0
+    PaymentProcessorInterfaceFactory__m_getInstance_1__pO__xTransformInfoInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

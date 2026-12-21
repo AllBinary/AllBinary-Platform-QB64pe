@@ -88,7 +88,7 @@ FUNCTION KeySpecFactory__new_0&&
     KeySpecFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION KeySpecFactory__m_getInstance_2__pSA&& (this AS _INTEGER64, p_algorithm AS _INTEGER64, p_keyData AS _INTEGER64)
+FUNCTION KeySpecFactory__m_getInstance_2__pSA__xString_byteA&& (this AS _INTEGER64, p_algorithm AS _INTEGER64, p_keyData AS _INTEGER64)
     DIM l_algorithm AS _INTEGER64
     DIM l_keyData AS _INTEGER64
     DIM l_tsUtil AS _INTEGER64
@@ -102,10 +102,10 @@ FUNCTION KeySpecFactory__m_getInstance_2__pSA&& (this AS _INTEGER64, p_algorithm
                 EXIT DO
             END IF
             IF (jm_compareTo_2__hSS((l_tsUtil), (l_algorithm), KeySpecFactory__uget_DES((this))) = 0) THEN
-                KeySpecFactory__m_getInstance_2__pSA = DESKeySpec__new_1((l_keyData))
+                KeySpecFactory__m_getInstance_2__pSA__xString_byteA = DESKeySpec__new_1((l_keyData))
                 EXIT FUNCTION
             ELSEIF (jm_compareTo_2__hSS((l_tsUtil), (l_algorithm), KeySpecFactory__uget_DESEDE((this))) = 0) THEN
-                KeySpecFactory__m_getInstance_2__pSA = DESedeKeySpec__new_1((l_keyData))
+                KeySpecFactory__m_getInstance_2__pSA__xString_byteA = DESedeKeySpec__new_1((l_keyData))
                 EXIT FUNCTION
             ELSE
                 jdis = jthrow(RuntimeException__new_0)
@@ -120,25 +120,25 @@ FUNCTION KeySpecFactory__m_getInstance_2__pSA&& (this AS _INTEGER64, p_algorithm
             jexc = 0
             l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
-                KeySpecFactory__m_getInstance_2__pSA = 0
+                KeySpecFactory__m_getInstance_2__pSA__xString_byteA = 0
                 EXIT FUNCTION
             END IF
             jdis = PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_GET_INSTANCE((l_commonStrings)), (l_e))
             IF (jexc <> 0) THEN
-                KeySpecFactory__m_getInstance_2__pSA = 0
+                KeySpecFactory__m_getInstance_2__pSA__xString_byteA = 0
                 EXIT FUNCTION
             END IF
             jdis = jthrow(RuntimeException__new_0)
             IF (jexc <> 0) THEN
-                KeySpecFactory__m_getInstance_2__pSA = 0
+                KeySpecFactory__m_getInstance_2__pSA__xString_byteA = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            KeySpecFactory__m_getInstance_2__pSA = 0
+            KeySpecFactory__m_getInstance_2__pSA__xString_byteA = 0
             EXIT FUNCTION
         END IF
-    KeySpecFactory__m_getInstance_2__pSA = 0
+    KeySpecFactory__m_getInstance_2__pSA__xString_byteA = 0
     EXIT FUNCTION
 END FUNCTION
 

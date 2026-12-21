@@ -59,17 +59,17 @@ FUNCTION HtmlMetaAttributeData__new_2&& (p_id AS _INTEGER64, p_value AS _INTEGER
     HtmlMetaAttributeData__new_2 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HtmlMetaAttributeData__m_equals_1__pO&& (this AS _INTEGER64, p_htmlMetaAttributeData AS _INTEGER64)
+FUNCTION HtmlMetaAttributeData__m_equals_1__pO__xHtmlMetaAttributeData&& (this AS _INTEGER64, p_htmlMetaAttributeData AS _INTEGER64)
     DIM l_htmlMetaAttributeData AS _INTEGER64
     l_htmlMetaAttributeData = p_htmlMetaAttributeData
         IF (jgetf_id((l_htmlMetaAttributeData)) = HtmlMetaAttributeData__uget_id((this))) THEN
-            HtmlMetaAttributeData__m_equals_1__pO = 1
+            HtmlMetaAttributeData__m_equals_1__pO__xHtmlMetaAttributeData = 1
             EXIT FUNCTION
         ELSE
-            HtmlMetaAttributeData__m_equals_1__pO = 0
+            HtmlMetaAttributeData__m_equals_1__pO__xHtmlMetaAttributeData = 0
             EXIT FUNCTION
         END IF
-    HtmlMetaAttributeData__m_equals_1__pO = 0
+    HtmlMetaAttributeData__m_equals_1__pO__xHtmlMetaAttributeData = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HtmlMetaAttributeData__m_toString_0&& (this AS _INTEGER64)

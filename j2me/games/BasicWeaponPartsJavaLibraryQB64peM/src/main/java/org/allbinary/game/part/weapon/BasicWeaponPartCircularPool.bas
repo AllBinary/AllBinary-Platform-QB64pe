@@ -70,18 +70,18 @@ FUNCTION BasicWeaponPartCircularPool__new_0&&
     BasicWeaponPartCircularPool__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicWeaponPartCircularPool__m_init_1__pO&& (this AS _INTEGER64, p_basicWeaponPartFactoryInterface AS _INTEGER64)
+FUNCTION BasicWeaponPartCircularPool__m_init_1__pO__xBasicWeaponPartFactoryInterface&& (this AS _INTEGER64, p_basicWeaponPartFactoryInterface AS _INTEGER64)
     DIM l_basicWeaponPartFactoryInterface AS _INTEGER64
     l_basicWeaponPartFactoryInterface = p_basicWeaponPartFactoryInterface
         jdis = BasicWeaponPartCircularPool__uset_basicWeaponPart((this), jm_getInstance_0((l_basicWeaponPartFactoryInterface)))
         IF (jexc <> 0) THEN
-            BasicWeaponPartCircularPool__m_init_1__pO = 0
+            BasicWeaponPartCircularPool__m_init_1__pO__xBasicWeaponPartFactoryInterface = 0
             EXIT FUNCTION
         END IF
-    BasicWeaponPartCircularPool__m_init_1__pO = 0
+    BasicWeaponPartCircularPool__m_init_1__pO__xBasicWeaponPartFactoryInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicWeaponPartCircularPool__m_getInstance_4__pOOOO&& (this AS _INTEGER64, p_sourceLayerInterface AS _INTEGER64, p_weaponProperties AS _INTEGER64, p_scoreableInterface AS _INTEGER64, p_relativeRelationship AS _INTEGER64)
+FUNCTION BasicWeaponPartCircularPool__m_getInstance_4__pOOOO__xAllBinaryLayer_WeaponProperties_ScoreableInterface_RelativeRelationship&& (this AS _INTEGER64, p_sourceLayerInterface AS _INTEGER64, p_weaponProperties AS _INTEGER64, p_scoreableInterface AS _INTEGER64, p_relativeRelationship AS _INTEGER64)
     DIM l_sourceLayerInterface AS _INTEGER64
     DIM l_weaponProperties AS _INTEGER64
     DIM l_scoreableInterface AS _INTEGER64
@@ -90,14 +90,14 @@ FUNCTION BasicWeaponPartCircularPool__m_getInstance_4__pOOOO&& (this AS _INTEGER
     l_weaponProperties = p_weaponProperties
     l_scoreableInterface = p_scoreableInterface
     l_relativeRelationship = p_relativeRelationship
-        jdis = jm_init_4__hOOOO(BasicWeaponPartCircularPool__uget_basicWeaponPart((this)), (l_sourceLayerInterface), (l_weaponProperties), (l_scoreableInterface), (l_relativeRelationship))
+        jdis = jm_init_4__hOOOO__xAllBinaryLayer_WeaponProperties_ScoreableInterface_RelativeRelationship(BasicWeaponPartCircularPool__uget_basicWeaponPart((this)), (l_sourceLayerInterface), (l_weaponProperties), (l_scoreableInterface), (l_relativeRelationship))
         IF (jexc <> 0) THEN
-            BasicWeaponPartCircularPool__m_getInstance_4__pOOOO = 0
+            BasicWeaponPartCircularPool__m_getInstance_4__pOOOO__xAllBinaryLayer_WeaponProperties_ScoreableInterface_RelativeRelationship = 0
             EXIT FUNCTION
         END IF
-        BasicWeaponPartCircularPool__m_getInstance_4__pOOOO = BasicWeaponPartCircularPool__uget_basicWeaponPart((this))
+        BasicWeaponPartCircularPool__m_getInstance_4__pOOOO__xAllBinaryLayer_WeaponProperties_ScoreableInterface_RelativeRelationship = BasicWeaponPartCircularPool__uget_basicWeaponPart((this))
         EXIT FUNCTION
-    BasicWeaponPartCircularPool__m_getInstance_4__pOOOO = 0
+    BasicWeaponPartCircularPool__m_getInstance_4__pOOOO__xAllBinaryLayer_WeaponProperties_ScoreableInterface_RelativeRelationship = 0
     EXIT FUNCTION
 END FUNCTION
 

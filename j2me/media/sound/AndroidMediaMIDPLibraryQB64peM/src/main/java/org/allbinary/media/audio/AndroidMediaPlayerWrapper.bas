@@ -107,7 +107,7 @@ FUNCTION AndroidMediaPlayerWrapper__init_1&& (this AS _INTEGER64, p_resource AS 
                         EXIT DO
                     END IF
                 END IF
-                jdis = jm_setMediaPlayer_1__hO((this), (l_mediaPlayer))
+                jdis = jm_setMediaPlayer_1__hO__xMediaPlayer((this), (l_mediaPlayer))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -172,26 +172,26 @@ FUNCTION AndroidMediaPlayerWrapper__m_setLoopCount_1__pI&& (this AS _INTEGER64, 
     AndroidMediaPlayerWrapper__m_setLoopCount_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AndroidMediaPlayerWrapper__m_addPlayerListener_1__pO&& (this AS _INTEGER64, p_playerListener AS _INTEGER64)
+FUNCTION AndroidMediaPlayerWrapper__m_addPlayerListener_1__pO__xPlayerListener&& (this AS _INTEGER64, p_playerListener AS _INTEGER64)
     DIM l_playerListener AS _INTEGER64
     l_playerListener = p_playerListener
-        jdis = BasicPlayer__m_addPlayerListener_1__hO((this), (l_playerListener))
+        jdis = BasicPlayer__m_addPlayerListener_1__hO__xPlayerListener((this), (l_playerListener))
         IF (jexc <> 0) THEN
-            AndroidMediaPlayerWrapper__m_addPlayerListener_1__pO = 0
+            AndroidMediaPlayerWrapper__m_addPlayerListener_1__pO__xPlayerListener = 0
             EXIT FUNCTION
         END IF
-    AndroidMediaPlayerWrapper__m_addPlayerListener_1__pO = 0
+    AndroidMediaPlayerWrapper__m_addPlayerListener_1__pO__xPlayerListener = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AndroidMediaPlayerWrapper__m_removePlayerListener_1__pO&& (this AS _INTEGER64, p_playerListener AS _INTEGER64)
+FUNCTION AndroidMediaPlayerWrapper__m_removePlayerListener_1__pO__xPlayerListener&& (this AS _INTEGER64, p_playerListener AS _INTEGER64)
     DIM l_playerListener AS _INTEGER64
     l_playerListener = p_playerListener
-        jdis = BasicPlayer__m_removePlayerListener_1__hO((this), (l_playerListener))
+        jdis = BasicPlayer__m_removePlayerListener_1__hO__xPlayerListener((this), (l_playerListener))
         IF (jexc <> 0) THEN
-            AndroidMediaPlayerWrapper__m_removePlayerListener_1__pO = 0
+            AndroidMediaPlayerWrapper__m_removePlayerListener_1__pO__xPlayerListener = 0
             EXIT FUNCTION
         END IF
-    AndroidMediaPlayerWrapper__m_removePlayerListener_1__pO = 0
+    AndroidMediaPlayerWrapper__m_removePlayerListener_1__pO__xPlayerListener = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AndroidMediaPlayerWrapper__m_getState_0&& (this AS _INTEGER64)
@@ -366,11 +366,11 @@ FUNCTION AndroidMediaPlayerWrapper__m_getDuration_0&& (this AS _INTEGER64)
     AndroidMediaPlayerWrapper__m_getDuration_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AndroidMediaPlayerWrapper__m_setMediaPlayer_1__pO&& (this AS _INTEGER64, p_mediaPlayer AS _INTEGER64)
+FUNCTION AndroidMediaPlayerWrapper__m_setMediaPlayer_1__pO__xMediaPlayer&& (this AS _INTEGER64, p_mediaPlayer AS _INTEGER64)
     DIM l_mediaPlayer AS _INTEGER64
     l_mediaPlayer = p_mediaPlayer
         jdis = AndroidMediaPlayerWrapper__uset_mediaPlayer((this), (l_mediaPlayer))
-    AndroidMediaPlayerWrapper__m_setMediaPlayer_1__pO = 0
+    AndroidMediaPlayerWrapper__m_setMediaPlayer_1__pO__xMediaPlayer = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AndroidMediaPlayerWrapper__m_getMediaPlayer_0&& (this AS _INTEGER64)

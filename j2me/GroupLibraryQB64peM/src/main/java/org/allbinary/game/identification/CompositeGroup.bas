@@ -75,7 +75,7 @@ FUNCTION CompositeGroup__m_clear_0&& (this AS _INTEGER64)
     CompositeGroup__m_clear_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CompositeGroup__m_add_1__pO&& (this AS _INTEGER64, p_groupInterface AS _INTEGER64)
+FUNCTION CompositeGroup__m_add_1__pO__xGroup&& (this AS _INTEGER64, p_groupInterface AS _INTEGER64)
     DIM l_groupInterface AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
     DIM l_groupCommonFactory AS _INTEGER64
@@ -83,63 +83,63 @@ FUNCTION CompositeGroup__m_add_1__pO&& (this AS _INTEGER64, p_groupInterface AS 
     l_groupInterface = p_groupInterface
         l_commonStrings = CommonStrings__s_getInstance_0
         IF (jexc <> 0) THEN
-            CompositeGroup__m_add_1__pO = 0
+            CompositeGroup__m_add_1__pO__xGroup = 0
             EXIT FUNCTION
         END IF
         l_groupCommonFactory = GroupCommonFactory__s_getInstance_0
         IF (jexc <> 0) THEN
-            CompositeGroup__m_add_1__pO = 0
+            CompositeGroup__m_add_1__pO__xGroup = 0
             EXIT FUNCTION
         END IF
         l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            CompositeGroup__m_add_1__pO = 0
+            CompositeGroup__m_add_1__pO__xGroup = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_ADDING_LABEL((l_groupCommonFactory)))
         IF (jexc <> 0) THEN
-            CompositeGroup__m_add_1__pO = 0
+            CompositeGroup__m_add_1__pO__xGroup = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0((l_groupInterface)))
         IF (jexc <> 0) THEN
-            CompositeGroup__m_add_1__pO = 0
+            CompositeGroup__m_add_1__pO__xGroup = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_TO_LABEL((l_groupCommonFactory)))
         IF (jexc <> 0) THEN
-            CompositeGroup__m_add_1__pO = 0
+            CompositeGroup__m_add_1__pO__xGroup = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jm_toString_1__hO(StringUtil__s_getInstance_0, CompositeGroup__uget_groupInterface((this))))
         IF (jexc <> 0) THEN
-            CompositeGroup__m_add_1__pO = 0
+            CompositeGroup__m_add_1__pO__xGroup = 0
             EXIT FUNCTION
         END IF
         jdis = jm_putF_3__hSOS(CompositeGroup__uget_logUtil((this)), jm_toString_0((l_stringBuffer)), (this), jgetf_ADD((l_commonStrings)))
         IF (jexc <> 0) THEN
-            CompositeGroup__m_add_1__pO = 0
+            CompositeGroup__m_add_1__pO__xGroup = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_add_1__hO(CompositeGroup__uget_list((this)), (l_groupInterface))
+        jdis = jm_add_1__hO__xGroup(CompositeGroup__uget_list((this)), (l_groupInterface))
         IF (jexc <> 0) THEN
-            CompositeGroup__m_add_1__pO = 0
+            CompositeGroup__m_add_1__pO__xGroup = 0
             EXIT FUNCTION
         END IF
-    CompositeGroup__m_add_1__pO = 0
+    CompositeGroup__m_add_1__pO__xGroup = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CompositeGroup__m_isInGroup_1__pO&& (this AS _INTEGER64, p_groupInterface AS _INTEGER64)
+FUNCTION CompositeGroup__m_isInGroup_1__pO__xGroup&& (this AS _INTEGER64, p_groupInterface AS _INTEGER64)
     DIM l_groupInterface AS _INTEGER64
     l_groupInterface = p_groupInterface
-        IF (jm_contains_1__hO(CompositeGroup__uget_list((this)), (l_groupInterface)) <> 0) THEN
-            CompositeGroup__m_isInGroup_1__pO = 1
+        IF (jm_contains_1__hO__xGroup(CompositeGroup__uget_list((this)), (l_groupInterface)) <> 0) THEN
+            CompositeGroup__m_isInGroup_1__pO__xGroup = 1
             EXIT FUNCTION
         ELSE
-            CompositeGroup__m_isInGroup_1__pO = 0
+            CompositeGroup__m_isInGroup_1__pO__xGroup = 0
             EXIT FUNCTION
         END IF
-    CompositeGroup__m_isInGroup_1__pO = 0
+    CompositeGroup__m_isInGroup_1__pO__xGroup = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CompositeGroup__m_getGroup_0&& (this AS _INTEGER64)

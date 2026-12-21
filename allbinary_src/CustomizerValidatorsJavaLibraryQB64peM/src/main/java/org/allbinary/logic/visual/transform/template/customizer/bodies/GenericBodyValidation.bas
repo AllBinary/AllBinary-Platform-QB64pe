@@ -101,7 +101,7 @@ FUNCTION GenericBodyValidation__init_1&& (this AS _INTEGER64, p_document AS _INT
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = GenericBodyValidation__uset_body((this), DomNodeHelper__s_getTextNodeValue_1__hO((l_aBodyValueNode)))
+            jdis = GenericBodyValidation__uset_body((this), DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_aBodyValueNode)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -134,7 +134,7 @@ FUNCTION GenericBodyValidation__init_b_1&& (this AS _INTEGER64, p_hashMap AS _IN
         EXIT FUNCTION
     END IF
     jdis = GenericBodyValidation__initFields((this))
-        jdis = jm_getFormData_1__hO((this), (l_hashMap))
+        jdis = jm_getFormData_1__hO__xHashMap((this), (l_hashMap))
         IF (jexc <> 0) THEN
             GenericBodyValidation__init_b_1 = 0
             EXIT FUNCTION
@@ -154,15 +154,15 @@ FUNCTION GenericBodyValidation__new_b_1&& (p_hashMap AS _INTEGER64)
     GenericBodyValidation__new_b_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GenericBodyValidation__m_getFormData_1__pO&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
+FUNCTION GenericBodyValidation__m_getFormData_1__pO__xHashMap&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
     DIM l_hashMap AS _INTEGER64
     l_hashMap = p_hashMap
         jdis = GenericBodyValidation__uset_body((this), jm_get_1__hS((l_hashMap), jgetf_NAME(BodyData__s_getInstance_0)))
         IF (jexc <> 0) THEN
-            GenericBodyValidation__m_getFormData_1__pO = 0
+            GenericBodyValidation__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-    GenericBodyValidation__m_getFormData_1__pO = 0
+    GenericBodyValidation__m_getFormData_1__pO__xHashMap = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GenericBodyValidation__m_isValid_0&& (this AS _INTEGER64)
@@ -264,26 +264,26 @@ FUNCTION GenericBodyValidation__m_toValidationInfoDoc_0&& (this AS _INTEGER64)
     GenericBodyValidation__m_toValidationInfoDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GenericBodyValidation__m_toValidationInfoNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION GenericBodyValidation__m_toValidationInfoNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-        GenericBodyValidation__m_toValidationInfoNode_1__pO = 0
+        GenericBodyValidation__m_toValidationInfoNode_1__pO__xDocument = 0
         EXIT FUNCTION
-    GenericBodyValidation__m_toValidationInfoNode_1__pO = 0
+    GenericBodyValidation__m_toValidationInfoNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GenericBodyValidation__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION GenericBodyValidation__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_node AS _INTEGER64
     l_document = p_document
-        l_node = ModDomHelper__s_createNameValueNodes_3__hOSS((l_document), jgetf_NAME(BodyData__s_getInstance_0), GenericBodyValidation__uget_body((this)))
+        l_node = ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), jgetf_NAME(BodyData__s_getInstance_0), GenericBodyValidation__uget_body((this)))
         IF (jexc <> 0) THEN
-            GenericBodyValidation__m_toXmlNode_1__pO = 0
+            GenericBodyValidation__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        GenericBodyValidation__m_toXmlNode_1__pO = l_node
+        GenericBodyValidation__m_toXmlNode_1__pO__xDocument = l_node
         EXIT FUNCTION
-    GenericBodyValidation__m_toXmlNode_1__pO = 0
+    GenericBodyValidation__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 

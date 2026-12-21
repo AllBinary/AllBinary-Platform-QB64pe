@@ -93,7 +93,7 @@ FUNCTION ImageTypes__init_1&& (this AS _INTEGER64, p_node AS _INTEGER64)
                 EXIT DO
             END IF
             IF (jm_compareTo_1__hS(jm_getNodeName_0((l_childNode)), ImageActionScriptOutputData__sget_TYPE) = 0) THEN
-                l_nextImageTypeString = DomNodeHelper__s_getTextNodeValue_1__hO((l_childNode))
+                l_nextImageTypeString = DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_childNode))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -151,11 +151,11 @@ FUNCTION ImageTypes__s_valueOf_1__pA&& (p_anyType AS _INTEGER64)
                 IF (NOT (l_index < jr_alen((l_anyType)))) THEN
                     EXIT DO
                 END IF
-            l_imageType = InputImageType__s_getInstance_1__hO(jr_aget((l_anyType), (l_index)))
+            l_imageType = InputImageType__s_getInstance_1__hO__xString(jr_aget((l_anyType), (l_index)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_add_1__hO(jm_getVector_0((l_imageTypes)), (l_imageType))
+            jdis = jm_add_1__hO__xInputImageType(jm_getVector_0((l_imageTypes)), (l_imageType))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -175,7 +175,7 @@ FUNCTION ImageTypes__m_getVector_0&& (this AS _INTEGER64)
     ImageTypes__m_getVector_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageTypes__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION ImageTypes__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_newNode AS _INTEGER64
     DIM l_size AS _INTEGER64
@@ -185,12 +185,12 @@ FUNCTION ImageTypes__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INT
     l_document = p_document
         l_newNode = jm_createElement_1__hS((l_document), ImageActionScriptOutputData__sget_TYPES)
         IF (jexc <> 0) THEN
-            ImageTypes__m_toXmlNode_1__pO = 0
+            ImageTypes__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_size = jm_size_0(ImageTypes__uget_vector((this)))
         IF (jexc <> 0) THEN
-            ImageTypes__m_toXmlNode_1__pO = 0
+            ImageTypes__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         
@@ -208,18 +208,18 @@ FUNCTION ImageTypes__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INT
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hU((l_newNode), ModDomHelper__s_createTextNode_3__hOSS((l_document), ImageActionScriptOutputData__sget_TYPE, jm_getName_0((l_imageType))))
+            jdis = jm_appendChild_1__hU((l_newNode), ModDomHelper__s_createTextNode_3__hOSS__xDocument_String_String((l_document), ImageActionScriptOutputData__sget_TYPE, jm_getName_0((l_imageType))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            ImageTypes__m_toXmlNode_1__pO = 0
+            ImageTypes__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        ImageTypes__m_toXmlNode_1__pO = l_newNode
+        ImageTypes__m_toXmlNode_1__pO__xDocument = l_newNode
         EXIT FUNCTION
-    ImageTypes__m_toXmlNode_1__pO = 0
+    ImageTypes__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageTypes__m_toString_0&& (this AS _INTEGER64)

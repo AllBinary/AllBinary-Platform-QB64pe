@@ -77,7 +77,7 @@ FUNCTION ShippingAddressesView__m_getRequest_0&& (this AS _INTEGER64)
     ShippingAddressesView__m_getRequest_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ShippingAddressesView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION ShippingAddressesView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_billingAddressesNode AS _INTEGER64
     DIM l_size AS _INTEGER64
@@ -110,7 +110,7 @@ FUNCTION ShippingAddressesView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_docum
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_appendChild_1__hU((l_billingAddressesNode), jm_toXmlNode_1__hO((l_streetAddress), (l_document)))
+                jdis = jm_appendChild_1__hU((l_billingAddressesNode), jm_toXmlNode_1__hO__xDocument((l_streetAddress), (l_document)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -118,11 +118,11 @@ FUNCTION ShippingAddressesView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_docum
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hU((l_billingAddressesNode), ModDomHelper__s_createNameValueNodes_3__hOSS((l_document), StreetAddressData__sget_NUMBEROFADDRESSES, jm_toString_0(Integer__new_1(jm_size_0(ShippingAddressesView__uget_streetAddressList((this)))))))
+            jdis = jm_appendChild_1__hU((l_billingAddressesNode), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), StreetAddressData__sget_NUMBEROFADDRESSES, jm_toString_0(Integer__new_1(jm_size_0(ShippingAddressesView__uget_streetAddressList((this)))))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            ShippingAddressesView__m_toXmlNode_1__pO = l_billingAddressesNode
+            ShippingAddressesView__m_toXmlNode_1__pO__xDocument = l_billingAddressesNode
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -132,25 +132,25 @@ FUNCTION ShippingAddressesView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_docum
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_XSLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(ShippingAddressesView__uget_logUtil((this)), jgetf_FAILURE(ShippingAddressesView__uget_commonStrings((this))), (this), jr_str("toXmlNode"), (l_e))
                 IF (jexc <> 0) THEN
-                    ShippingAddressesView__m_toXmlNode_1__pO = 0
+                    ShippingAddressesView__m_toXmlNode_1__pO__xDocument = 0
                     EXIT FUNCTION
                 END IF
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
-                ShippingAddressesView__m_toXmlNode_1__pO = 0
+                ShippingAddressesView__m_toXmlNode_1__pO__xDocument = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            ShippingAddressesView__m_toXmlNode_1__pO = 0
+            ShippingAddressesView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-    ShippingAddressesView__m_toXmlNode_1__pO = 0
+    ShippingAddressesView__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ShippingAddressesView__m_addDomNodeInterfaces_0&& (this AS _INTEGER64)
-        jdis = jm_addDomNodeInterface_1__hO((this), (this))
+        jdis = jm_addDomNodeInterface_1__hO__xDomNodeInterface((this), (this))
         IF (jexc <> 0) THEN
             ShippingAddressesView__m_addDomNodeInterfaces_0 = 0
             EXIT FUNCTION

@@ -164,15 +164,15 @@ FUNCTION CollidableDestroyableDamageableLayer__m_initPositionXYZ_3__pIII&& (this
     CollidableDestroyableDamageableLayer__m_initPositionXYZ_3__pIII = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CollidableDestroyableDamageableLayer__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION CollidableDestroyableDamageableLayer__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-        jdis = CollidableCompositeLayer__m_paint_1__hO((this), (l_graphics))
+        jdis = CollidableCompositeLayer__m_paint_1__hO__xGraphics((this), (l_graphics))
         IF (jexc <> 0) THEN
-            CollidableDestroyableDamageableLayer__m_paint_1__pO = 0
+            CollidableDestroyableDamageableLayer__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    CollidableDestroyableDamageableLayer__m_paint_1__pO = 0
+    CollidableDestroyableDamageableLayer__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CollidableDestroyableDamageableLayer__m_damage_2__pII&& (this AS _INTEGER64, p_damage AS _INTEGER64, p_damageType AS _INTEGER64)
@@ -214,25 +214,25 @@ FUNCTION CollidableDestroyableDamageableLayer__m_getGroupInterface_0&& (this AS 
     CollidableDestroyableDamageableLayer__m_getGroupInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CollidableDestroyableDamageableLayer__m_setGroupInterface_1__pA&& (this AS _INTEGER64, p_teamInterface AS _INTEGER64)
+FUNCTION CollidableDestroyableDamageableLayer__m_setGroupInterface_1__pA__xGroupA&& (this AS _INTEGER64, p_teamInterface AS _INTEGER64)
     DIM l_teamInterface AS _INTEGER64
     l_teamInterface = p_teamInterface
         jdis = CollidableDestroyableDamageableLayer__uset_groupInterface((this), (l_teamInterface))
-    CollidableDestroyableDamageableLayer__m_setGroupInterface_1__pA = 0
+    CollidableDestroyableDamageableLayer__m_setGroupInterface_1__pA__xGroupA = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CollidableDestroyableDamageableLayer__m_setAllBinaryGameLayerManager_1__pO&& (this AS _INTEGER64, p_allBinaryGameLayerManager AS _INTEGER64)
+FUNCTION CollidableDestroyableDamageableLayer__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager&& (this AS _INTEGER64, p_allBinaryGameLayerManager AS _INTEGER64)
     DIM l_allBinaryGameLayerManager AS _INTEGER64
     l_allBinaryGameLayerManager = p_allBinaryGameLayerManager
         jdis = CollidableDestroyableDamageableLayer__uset_allBinaryGameLayerManagerP((this), (l_allBinaryGameLayerManager))
         IF (CollidableDestroyableDamageableLayer__uget_allBinaryGameLayerManagerP((this)) = 0) THEN
             jdis = jthrow(RuntimeException__new_0)
             IF (jexc <> 0) THEN
-                CollidableDestroyableDamageableLayer__m_setAllBinaryGameLayerManager_1__pO = 0
+                CollidableDestroyableDamageableLayer__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager = 0
                 EXIT FUNCTION
             END IF
         END IF
-    CollidableDestroyableDamageableLayer__m_setAllBinaryGameLayerManager_1__pO = 0
+    CollidableDestroyableDamageableLayer__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CollidableDestroyableDamageableLayer__m_isReadyForExplosion_0&& (this AS _INTEGER64)
@@ -296,52 +296,52 @@ FUNCTION CollidableDestroyableDamageableLayer__m_strafeRight_0&& (this AS _INTEG
     CollidableDestroyableDamageableLayer__m_strafeRight_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CollidableDestroyableDamageableLayer__m_fire_2__pOO&& (this AS _INTEGER64, p_layerManager AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
+FUNCTION CollidableDestroyableDamageableLayer__m_fire_2__pOO__xAllBinaryLayerManager_GameKeyEvent&& (this AS _INTEGER64, p_layerManager AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
     DIM l_layerManager AS _INTEGER64
     DIM l_gameKeyEvent AS _INTEGER64
     l_layerManager = p_layerManager
     l_gameKeyEvent = p_gameKeyEvent
-    CollidableDestroyableDamageableLayer__m_fire_2__pOO = 0
+    CollidableDestroyableDamageableLayer__m_fire_2__pOO__xAllBinaryLayerManager_GameKeyEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CollidableDestroyableDamageableLayer__m_special1_2__pOO&& (this AS _INTEGER64, p_layerManager AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
+FUNCTION CollidableDestroyableDamageableLayer__m_special1_2__pOO__xAllBinaryLayerManager_GameKeyEvent&& (this AS _INTEGER64, p_layerManager AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
     DIM l_layerManager AS _INTEGER64
     DIM l_gameKeyEvent AS _INTEGER64
     l_layerManager = p_layerManager
     l_gameKeyEvent = p_gameKeyEvent
-    CollidableDestroyableDamageableLayer__m_special1_2__pOO = 0
+    CollidableDestroyableDamageableLayer__m_special1_2__pOO__xAllBinaryLayerManager_GameKeyEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CollidableDestroyableDamageableLayer__m_special2_2__pOO&& (this AS _INTEGER64, p_layerManager AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
+FUNCTION CollidableDestroyableDamageableLayer__m_special2_2__pOO__xAllBinaryLayerManager_GameKeyEvent&& (this AS _INTEGER64, p_layerManager AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
     DIM l_layerManager AS _INTEGER64
     DIM l_gameKeyEvent AS _INTEGER64
     l_layerManager = p_layerManager
     l_gameKeyEvent = p_gameKeyEvent
-    CollidableDestroyableDamageableLayer__m_special2_2__pOO = 0
+    CollidableDestroyableDamageableLayer__m_special2_2__pOO__xAllBinaryLayerManager_GameKeyEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CollidableDestroyableDamageableLayer__m_special3_2__pOO&& (this AS _INTEGER64, p_layerManager AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
+FUNCTION CollidableDestroyableDamageableLayer__m_special3_2__pOO__xAllBinaryLayerManager_GameKeyEvent&& (this AS _INTEGER64, p_layerManager AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
     DIM l_layerManager AS _INTEGER64
     DIM l_gameKeyEvent AS _INTEGER64
     l_layerManager = p_layerManager
     l_gameKeyEvent = p_gameKeyEvent
-    CollidableDestroyableDamageableLayer__m_special3_2__pOO = 0
+    CollidableDestroyableDamageableLayer__m_special3_2__pOO__xAllBinaryLayerManager_GameKeyEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CollidableDestroyableDamageableLayer__m_special4_2__pOO&& (this AS _INTEGER64, p_layerManager AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
+FUNCTION CollidableDestroyableDamageableLayer__m_special4_2__pOO__xAllBinaryLayerManager_GameKeyEvent&& (this AS _INTEGER64, p_layerManager AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
     DIM l_layerManager AS _INTEGER64
     DIM l_gameKeyEvent AS _INTEGER64
     l_layerManager = p_layerManager
     l_gameKeyEvent = p_gameKeyEvent
-    CollidableDestroyableDamageableLayer__m_special4_2__pOO = 0
+    CollidableDestroyableDamageableLayer__m_special4_2__pOO__xAllBinaryLayerManager_GameKeyEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CollidableDestroyableDamageableLayer__m_special5_2__pOO&& (this AS _INTEGER64, p_layerManager AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
+FUNCTION CollidableDestroyableDamageableLayer__m_special5_2__pOO__xAllBinaryLayerManager_GameKeyEvent&& (this AS _INTEGER64, p_layerManager AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
     DIM l_layerManager AS _INTEGER64
     DIM l_gameKeyEvent AS _INTEGER64
     l_layerManager = p_layerManager
     l_gameKeyEvent = p_gameKeyEvent
-    CollidableDestroyableDamageableLayer__m_special5_2__pOO = 0
+    CollidableDestroyableDamageableLayer__m_special5_2__pOO__xAllBinaryLayerManager_GameKeyEvent = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CollidableDestroyableDamageableLayer__m_upAnalog_1__pI&& (this AS _INTEGER64, p_yAnalogValue AS _INTEGER64)
@@ -368,30 +368,30 @@ FUNCTION CollidableDestroyableDamageableLayer__m_leftAnalog_1__pI&& (this AS _IN
     CollidableDestroyableDamageableLayer__m_leftAnalog_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CollidableDestroyableDamageableLayer__m_rightTrigger_3__pOOI&& (this AS _INTEGER64, p_layerManager AS _INTEGER64, p_gameKeyEvent AS _INTEGER64, p_xAnalogValue AS _INTEGER64)
+FUNCTION CollidableDestroyableDamageableLayer__m_rightTrigger_3__pOOI__xAllBinaryLayerManager_GameKeyEvent_int&& (this AS _INTEGER64, p_layerManager AS _INTEGER64, p_gameKeyEvent AS _INTEGER64, p_xAnalogValue AS _INTEGER64)
     DIM l_layerManager AS _INTEGER64
     DIM l_gameKeyEvent AS _INTEGER64
     DIM l_xAnalogValue AS _INTEGER64
     l_layerManager = p_layerManager
     l_gameKeyEvent = p_gameKeyEvent
     l_xAnalogValue = p_xAnalogValue
-    CollidableDestroyableDamageableLayer__m_rightTrigger_3__pOOI = 0
+    CollidableDestroyableDamageableLayer__m_rightTrigger_3__pOOI__xAllBinaryLayerManager_GameKeyEvent_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CollidableDestroyableDamageableLayer__m_leftTrigger_3__pOOI&& (this AS _INTEGER64, p_layerManager AS _INTEGER64, p_gameKeyEvent AS _INTEGER64, p_xAnalogValue AS _INTEGER64)
+FUNCTION CollidableDestroyableDamageableLayer__m_leftTrigger_3__pOOI__xAllBinaryLayerManager_GameKeyEvent_int&& (this AS _INTEGER64, p_layerManager AS _INTEGER64, p_gameKeyEvent AS _INTEGER64, p_xAnalogValue AS _INTEGER64)
     DIM l_layerManager AS _INTEGER64
     DIM l_gameKeyEvent AS _INTEGER64
     DIM l_xAnalogValue AS _INTEGER64
     l_layerManager = p_layerManager
     l_gameKeyEvent = p_gameKeyEvent
     l_xAnalogValue = p_xAnalogValue
-    CollidableDestroyableDamageableLayer__m_leftTrigger_3__pOOI = 0
+    CollidableDestroyableDamageableLayer__m_leftTrigger_3__pOOI__xAllBinaryLayerManager_GameKeyEvent_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CollidableDestroyableDamageableLayer__m_onDestroyed_1__pO&& (this AS _INTEGER64, p_destroyedEvent AS _INTEGER64)
+FUNCTION CollidableDestroyableDamageableLayer__m_onDestroyed_1__pO__xDestroyedEvent&& (this AS _INTEGER64, p_destroyedEvent AS _INTEGER64)
     DIM l_destroyedEvent AS _INTEGER64
     l_destroyedEvent = p_destroyedEvent
-    CollidableDestroyableDamageableLayer__m_onDestroyed_1__pO = 0
+    CollidableDestroyableDamageableLayer__m_onDestroyed_1__pO__xDestroyedEvent = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CollidableDestroyableDamageableLayer__m_getPickupBehavior_0&& (this AS _INTEGER64)
@@ -400,24 +400,24 @@ FUNCTION CollidableDestroyableDamageableLayer__m_getPickupBehavior_0&& (this AS 
     CollidableDestroyableDamageableLayer__m_getPickupBehavior_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CollidableDestroyableDamageableLayer__m_setPickupBehavior_1__pO&& (this AS _INTEGER64, p_pickupBehavior AS _INTEGER64)
+FUNCTION CollidableDestroyableDamageableLayer__m_setPickupBehavior_1__pO__xPickupBehavior&& (this AS _INTEGER64, p_pickupBehavior AS _INTEGER64)
     DIM l_pickupBehavior AS _INTEGER64
     l_pickupBehavior = p_pickupBehavior
         jdis = CollidableDestroyableDamageableLayer__uset_pickupBehavior((this), (l_pickupBehavior))
-    CollidableDestroyableDamageableLayer__m_setPickupBehavior_1__pO = 0
+    CollidableDestroyableDamageableLayer__m_setPickupBehavior_1__pO__xPickupBehavior = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CollidableDestroyableDamageableLayer__m_addPart_1__pO&& (this AS _INTEGER64, p_pickedUpLayerInterfaceFactoryInterface AS _INTEGER64)
+FUNCTION CollidableDestroyableDamageableLayer__m_addPart_1__pO__xPickedUpLayerInterfaceFactoryInterface&& (this AS _INTEGER64, p_pickedUpLayerInterfaceFactoryInterface AS _INTEGER64)
     DIM l_pickedUpLayerInterfaceFactoryInterface AS _INTEGER64
     l_pickedUpLayerInterfaceFactoryInterface = p_pickedUpLayerInterfaceFactoryInterface
-    CollidableDestroyableDamageableLayer__m_addPart_1__pO = 0
+    CollidableDestroyableDamageableLayer__m_addPart_1__pO__xPickedUpLayerInterfaceFactoryInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CollidableDestroyableDamageableLayer__m_setPartInterfaceArray_1__pA&& (this AS _INTEGER64, p_partInterfaceArray AS _INTEGER64)
+FUNCTION CollidableDestroyableDamageableLayer__m_setPartInterfaceArray_1__pA__xPartInterfaceA&& (this AS _INTEGER64, p_partInterfaceArray AS _INTEGER64)
     DIM l_partInterfaceArray AS _INTEGER64
     l_partInterfaceArray = p_partInterfaceArray
         jdis = CollidableDestroyableDamageableLayer__uset_partInterfaceArrayP((this), (l_partInterfaceArray))
-    CollidableDestroyableDamageableLayer__m_setPartInterfaceArray_1__pA = 0
+    CollidableDestroyableDamageableLayer__m_setPartInterfaceArray_1__pA__xPartInterfaceA = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CollidableDestroyableDamageableLayer__m_getPartInterfaceArray_0&& (this AS _INTEGER64)
@@ -426,7 +426,7 @@ FUNCTION CollidableDestroyableDamageableLayer__m_getPartInterfaceArray_0&& (this
     CollidableDestroyableDamageableLayer__m_getPartInterfaceArray_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO&& (this AS _INTEGER64, p_stringBuffer AS _INTEGER64)
+FUNCTION CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO__xStringMaker&& (this AS _INTEGER64, p_stringBuffer AS _INTEGER64)
     DIM l_stringBuffer AS _INTEGER64
     DIM l_commonSeps AS _INTEGER64
     DIM l_positionStrings AS _INTEGER64
@@ -438,27 +438,27 @@ FUNCTION CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO&& (this AS
     l_stringBuffer = p_stringBuffer
         l_commonSeps = CommonSeps__s_getInstance_0
         IF (jexc <> 0) THEN
-            CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
+            CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         l_positionStrings = PositionStrings__s_getInstance_0
         IF (jexc <> 0) THEN
-            CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
+            CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
-        jdis = CollidableCompositeLayer__m_toStringAppend_1__hO((this), (l_stringBuffer))
+        jdis = CollidableCompositeLayer__m_toStringAppend_1__hO__xStringMaker((this), (l_stringBuffer))
         IF (jexc <> 0) THEN
-            CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
+            CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_NEW_LINE((l_commonSeps)))
         IF (jexc <> 0) THEN
-            CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
+            CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         l_groupInterfaceArray = jm_getGroupInterface_0((this))
         IF (jexc <> 0) THEN
-            CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
+            CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_groupInterfaceArray))
@@ -483,87 +483,87 @@ FUNCTION CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO&& (this AS
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
+            CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         l_pickupBehavior = jm_getPickupBehavior_0((this))
         IF (jexc <> 0) THEN
-            CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
+            CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         IF (l_pickupBehavior <> 0) THEN
             jdis = jm_append_1__hS((l_stringBuffer), jgetf_NEW_LINE((l_commonSeps)))
             IF (jexc <> 0) THEN
-                CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
+                CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO__xStringMaker = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0((l_pickupBehavior)))
             IF (jexc <> 0) THEN
-                CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
+                CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO__xStringMaker = 0
                 EXIT FUNCTION
             END IF
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_NEW_LINE((l_commonSeps)))
         IF (jexc <> 0) THEN
-            CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
+            CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), CollidableDestroyableDamageableLayer__sget_READYFOREXPLOSION)
         IF (jexc <> 0) THEN
-            CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
+            CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         jdis = jm_appendboolean_1__hZ((l_stringBuffer), CollidableDestroyableDamageableLayer__uget_readyForExplosion((this)))
         IF (jexc <> 0) THEN
-            CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
+            CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_NEW_LINE((l_commonSeps)))
         IF (jexc <> 0) THEN
-            CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
+            CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_INIT(CollidableDestroyableDamageableLayer__uget_commonStrings((this))))
         IF (jexc <> 0) THEN
-            CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
+            CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_SPACE((l_commonSeps)))
         IF (jexc <> 0) THEN
-            CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
+            CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_X_LABEL((l_positionStrings)))
         IF (jexc <> 0) THEN
-            CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
+            CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         jdis = jm_appendint_1__hI((l_stringBuffer), CollidableDestroyableDamageableLayer__uget_initX((this)))
         IF (jexc <> 0) THEN
-            CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
+            CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_Y_LABEL((l_positionStrings)))
         IF (jexc <> 0) THEN
-            CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
+            CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         jdis = jm_appendint_1__hI((l_stringBuffer), CollidableDestroyableDamageableLayer__uget_initX((this)))
         IF (jexc <> 0) THEN
-            CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
+            CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_Z_LABEL((l_positionStrings)))
         IF (jexc <> 0) THEN
-            CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
+            CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         jdis = jm_appendint_1__hI((l_stringBuffer), CollidableDestroyableDamageableLayer__uget_initZ((this)))
         IF (jexc <> 0) THEN
-            CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
+            CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
-    CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
+    CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO__xStringMaker = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CollidableDestroyableDamageableLayer__m_toString_0&& (this AS _INTEGER64)
@@ -573,7 +573,7 @@ FUNCTION CollidableDestroyableDamageableLayer__m_toString_0&& (this AS _INTEGER6
             CollidableDestroyableDamageableLayer__m_toString_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_toStringAppend_1__hO((this), (l_stringBuffer))
+        jdis = jm_toStringAppend_1__hO__xStringMaker((this), (l_stringBuffer))
         IF (jexc <> 0) THEN
             CollidableDestroyableDamageableLayer__m_toString_0 = 0
             EXIT FUNCTION

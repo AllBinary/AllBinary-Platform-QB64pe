@@ -92,11 +92,11 @@ FUNCTION RTSLayerEvent__m_getRtsLayer_0&& (this AS _INTEGER64)
     RTSLayerEvent__m_getRtsLayer_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSLayerEvent__m_setRtsLayer_1__pO&& (this AS _INTEGER64, p_rtsLayer AS _INTEGER64)
+FUNCTION RTSLayerEvent__m_setRtsLayer_1__pO__xPathFindingLayerInterface&& (this AS _INTEGER64, p_rtsLayer AS _INTEGER64)
     DIM l_rtsLayer AS _INTEGER64
     l_rtsLayer = p_rtsLayer
         jdis = RTSLayerEvent__uset_rtsLayer((this), (l_rtsLayer))
-    RTSLayerEvent__m_setRtsLayer_1__pO = 0
+    RTSLayerEvent__m_setRtsLayer_1__pO__xPathFindingLayerInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

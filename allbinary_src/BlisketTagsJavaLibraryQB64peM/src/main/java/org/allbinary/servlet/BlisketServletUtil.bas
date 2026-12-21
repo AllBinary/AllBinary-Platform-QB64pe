@@ -71,31 +71,31 @@ FUNCTION BlisketServletUtil__s_getInstance_0&&
     BlisketServletUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BlisketServletUtil__m_init_1__pO&& (this AS _INTEGER64, p_request AS _INTEGER64)
+FUNCTION BlisketServletUtil__m_init_1__pO__xHttpServletRequest&& (this AS _INTEGER64, p_request AS _INTEGER64)
     DIM l_request AS _INTEGER64
     DIM l_urlGlobals AS _INTEGER64
     l_request = p_request
         l_urlGlobals = AppUrlGlobals__new_0
         IF (jexc <> 0) THEN
-            BlisketServletUtil__m_init_1__pO = 0
+            BlisketServletUtil__m_init_1__pO__xHttpServletRequest = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setWebappPath_1__hU((l_urlGlobals), jm_getRealPath_1__hS(jm_getServletContext_0((l_request)), jgetf_SEPARATOR(AbPathData__s_getInstance_0)))
         IF (jexc <> 0) THEN
-            BlisketServletUtil__m_init_1__pO = 0
+            BlisketServletUtil__m_init_1__pO__xHttpServletRequest = 0
             EXIT FUNCTION
         END IF
-        jdis = URLGLOBALS__s_init_1__hO((l_urlGlobals))
+        jdis = URLGLOBALS__s_init_1__hO__xAppUrlGlobals((l_urlGlobals))
         IF (jexc <> 0) THEN
-            BlisketServletUtil__m_init_1__pO = 0
+            BlisketServletUtil__m_init_1__pO__xHttpServletRequest = 0
             EXIT FUNCTION
         END IF
         jdis = WebappClassLoaderInfo__s_setLoader_1__hU(jm_getClassLoader_0(BlisketServletUtil__u_getClass_0((this))))
         IF (jexc <> 0) THEN
-            BlisketServletUtil__m_init_1__pO = 0
+            BlisketServletUtil__m_init_1__pO__xHttpServletRequest = 0
             EXIT FUNCTION
         END IF
-    BlisketServletUtil__m_init_1__pO = 0
+    BlisketServletUtil__m_init_1__pO__xHttpServletRequest = 0
     EXIT FUNCTION
 END FUNCTION
 

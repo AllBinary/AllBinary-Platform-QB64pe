@@ -37,14 +37,14 @@ FUNCTION CollisionProcessor__new_0&&
     CollisionProcessor__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CollisionProcessor__m_isCollision_2__pOO&& (this AS _INTEGER64, p_myLayer AS _INTEGER64, p_myLayer2 AS _INTEGER64)
+FUNCTION CollisionProcessor__m_isCollision_2__pOO__xAllBinaryLayer_AllBinaryLayer&& (this AS _INTEGER64, p_myLayer AS _INTEGER64, p_myLayer2 AS _INTEGER64)
     DIM l_myLayer AS _INTEGER64
     DIM l_myLayer2 AS _INTEGER64
     l_myLayer = p_myLayer
     l_myLayer2 = p_myLayer2
-        CollisionProcessor__m_isCollision_2__pOO = 0
+        CollisionProcessor__m_isCollision_2__pOO__xAllBinaryLayer_AllBinaryLayer = 0
         EXIT FUNCTION
-    CollisionProcessor__m_isCollision_2__pOO = 0
+    CollisionProcessor__m_isCollision_2__pOO__xAllBinaryLayer_AllBinaryLayer = 0
     EXIT FUNCTION
 END FUNCTION
 

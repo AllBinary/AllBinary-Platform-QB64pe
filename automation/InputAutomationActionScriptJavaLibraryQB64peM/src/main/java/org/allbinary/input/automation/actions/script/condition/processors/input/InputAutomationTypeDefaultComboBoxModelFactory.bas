@@ -87,7 +87,7 @@ FUNCTION InputAutomationTypeDefaultComboBoxModelFactory__s_getInstance_0&&
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
-            jdis = jm_addElement_1__hO((l_defaultComboBoxModel), jr_aget((l_nameArray), (l_index)))
+            jdis = jm_addElement_1__hO__xString((l_defaultComboBoxModel), jr_aget((l_nameArray), (l_index)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

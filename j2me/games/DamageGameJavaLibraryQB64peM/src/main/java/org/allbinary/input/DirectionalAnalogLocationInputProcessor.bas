@@ -143,7 +143,7 @@ FUNCTION DirectionalAnalogLocationInputProcessor__new_1&& (p_inputProcessorArray
     DirectionalAnalogLocationInputProcessor__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DirectionalAnalogLocationInputProcessor__m_process_2__pOO&& (this AS _INTEGER64, p_allbinaryLayerManager AS _INTEGER64, p_analogLocationInput AS _INTEGER64)
+FUNCTION DirectionalAnalogLocationInputProcessor__m_process_2__pOO__xAllBinaryLayerManager_AnalogLocationInput&& (this AS _INTEGER64, p_allbinaryLayerManager AS _INTEGER64, p_analogLocationInput AS _INTEGER64)
     DIM l_allbinaryLayerManager AS _INTEGER64
     DIM l_analogLocationInput AS _INTEGER64
     DIM l_customGPoint AS _INTEGER64
@@ -218,20 +218,20 @@ FUNCTION DirectionalAnalogLocationInputProcessor__m_process_2__pOO&& (this AS _I
             jexc = 0
             l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
-                DirectionalAnalogLocationInputProcessor__m_process_2__pOO = 0
+                DirectionalAnalogLocationInputProcessor__m_process_2__pOO__xAllBinaryLayerManager_AnalogLocationInput = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_put_4__hSOSU(DirectionalAnalogLocationInputProcessor__uget_logUtil((this)), jr_str("Unable to process analog input"), (this), jgetf_PROCESS((l_commonStrings)), (l_e))
             IF (jexc <> 0) THEN
-                DirectionalAnalogLocationInputProcessor__m_process_2__pOO = 0
+                DirectionalAnalogLocationInputProcessor__m_process_2__pOO__xAllBinaryLayerManager_AnalogLocationInput = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            DirectionalAnalogLocationInputProcessor__m_process_2__pOO = 0
+            DirectionalAnalogLocationInputProcessor__m_process_2__pOO__xAllBinaryLayerManager_AnalogLocationInput = 0
             EXIT FUNCTION
         END IF
-    DirectionalAnalogLocationInputProcessor__m_process_2__pOO = 0
+    DirectionalAnalogLocationInputProcessor__m_process_2__pOO__xAllBinaryLayerManager_AnalogLocationInput = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DirectionalAnalogLocationInputProcessor__m_getSourceId_0&& (this AS _INTEGER64)

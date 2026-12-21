@@ -123,7 +123,7 @@ FUNCTION CustomLoaderHelper__m_setWebappPath_1__pS&& (this AS _INTEGER64, p_path
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = URLGLOBALS__s_init_1__hO((l_urlGlobals))
+            jdis = URLGLOBALS__s_init_1__hO__xAppUrlGlobals((l_urlGlobals))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

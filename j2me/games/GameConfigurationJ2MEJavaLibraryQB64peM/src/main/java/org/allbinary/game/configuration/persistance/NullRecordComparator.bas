@@ -64,14 +64,14 @@ FUNCTION NullRecordComparator__new_0&&
     NullRecordComparator__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullRecordComparator__m_compare_2__pAA&& (this AS _INTEGER64, p_rec1 AS _INTEGER64, p_rec2 AS _INTEGER64)
+FUNCTION NullRecordComparator__m_compare_2__pAA__xbyteA_byteA&& (this AS _INTEGER64, p_rec1 AS _INTEGER64, p_rec2 AS _INTEGER64)
     DIM l_rec1 AS _INTEGER64
     DIM l_rec2 AS _INTEGER64
     l_rec1 = p_rec1
     l_rec2 = p_rec2
-        NullRecordComparator__m_compare_2__pAA = 0
+        NullRecordComparator__m_compare_2__pAA__xbyteA_byteA = 0
         EXIT FUNCTION
-    NullRecordComparator__m_compare_2__pAA = 0
+    NullRecordComparator__m_compare_2__pAA__xbyteA_byteA = 0
     EXIT FUNCTION
 END FUNCTION
 

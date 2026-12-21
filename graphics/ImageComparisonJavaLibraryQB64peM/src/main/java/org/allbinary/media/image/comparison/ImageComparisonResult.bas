@@ -143,12 +143,12 @@ FUNCTION ImageComparisonResult__init_6&& (this AS _INTEGER64, p_name AS _INTEGER
                 ImageComparisonResult__init_6 = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_putF_3__hSOS(ImageComparisonResult__uget_logUtil((this)), jr_concat(jr_str("1: "), jm_toString_1__hO((l_imageUtil), (l_bufferedImage))), (this), jgetf_CONSTRUCTOR(ImageComparisonResult__uget_commonStrings((this))))
+            jdis = jm_putF_3__hSOS(ImageComparisonResult__uget_logUtil((this)), jr_concat(jr_str("1: "), jm_toString_1__hO__xBufferedImage((l_imageUtil), (l_bufferedImage))), (this), jgetf_CONSTRUCTOR(ImageComparisonResult__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
                 ImageComparisonResult__init_6 = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_putF_3__hSOS(ImageComparisonResult__uget_logUtil((this)), jr_concat(jr_str("2: "), jm_toString_1__hO((l_imageUtil), (l_bufferedImage2))), (this), jgetf_CONSTRUCTOR(ImageComparisonResult__uget_commonStrings((this))))
+            jdis = jm_putF_3__hSOS(ImageComparisonResult__uget_logUtil((this)), jr_concat(jr_str("2: "), jm_toString_1__hO__xBufferedImage((l_imageUtil), (l_bufferedImage2))), (this), jgetf_CONSTRUCTOR(ImageComparisonResult__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
                 ImageComparisonResult__init_6 = 0
                 EXIT FUNCTION
@@ -178,15 +178,15 @@ FUNCTION ImageComparisonResult__m_getMatchingPercent_0&& (this AS _INTEGER64)
     ImageComparisonResult__m_getMatchingPercent_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageComparisonResult__m_add_1__pO&& (this AS _INTEGER64, p_pixel AS _INTEGER64)
+FUNCTION ImageComparisonResult__m_add_1__pO__xPixelDelta&& (this AS _INTEGER64, p_pixel AS _INTEGER64)
     DIM l_pixel AS _INTEGER64
     l_pixel = p_pixel
-        jdis = jm_add_1__hO(ImageComparisonResult__uget_nonMatchingPixelVector((this)), (l_pixel))
+        jdis = jm_add_1__hO__xPixelDelta(ImageComparisonResult__uget_nonMatchingPixelVector((this)), (l_pixel))
         IF (jexc <> 0) THEN
-            ImageComparisonResult__m_add_1__pO = 0
+            ImageComparisonResult__m_add_1__pO__xPixelDelta = 0
             EXIT FUNCTION
         END IF
-    ImageComparisonResult__m_add_1__pO = 0
+    ImageComparisonResult__m_add_1__pO__xPixelDelta = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageComparisonResult__m_getNonMatchingPixelVector_0&& (this AS _INTEGER64)

@@ -52,7 +52,7 @@ FUNCTION CompoundTransform__init_1&& (this AS _INTEGER64, p_transformInfoInterfa
             EXIT FUNCTION
         END IF
         jdis = CompoundTransform__initFields((this))
-        jdis = jm_setURIResolver_1__hO((this), StoreUriResolver__new_2(jm_getTransformInfoInterface_0((this)), jm_getURIResolver_0((this))))
+        jdis = jm_setURIResolver_1__hO__xURIResolver((this), StoreUriResolver__new_2(jm_getTransformInfoInterface_0((this)), jm_getURIResolver_0((this))))
         IF (jexc <> 0) THEN
             CompoundTransform__init_1 = 0
             EXIT FUNCTION
@@ -74,7 +74,7 @@ FUNCTION CompoundTransform__init_1&& (this AS _INTEGER64, p_transformInfoInterfa
             CompoundTransform__init_1 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setInputStream_1__hO((this), (l_templateInputStream))
+        jdis = jm_setInputStream_1__hO__xInputStream((this), (l_templateInputStream))
         IF (jexc <> 0) THEN
             CompoundTransform__init_1 = 0
             EXIT FUNCTION

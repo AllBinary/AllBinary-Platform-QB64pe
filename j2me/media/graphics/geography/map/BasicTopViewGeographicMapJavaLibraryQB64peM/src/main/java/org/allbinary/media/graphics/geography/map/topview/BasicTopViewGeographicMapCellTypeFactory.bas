@@ -107,7 +107,7 @@ FUNCTION BasicTopViewGeographicMapCellTypeFactory__init_2&& (this AS _INTEGER64,
         l_STAIRS_UP_CELL_TYPE = l_BLOCK_CELL_TYPE
         l_STAIRS_DOWN_CELL_TYPE = l_BLOCK_CELL_TYPE
         l_OTHER_CELL_TYPE = l_BLOCK_CELL_TYPE
-        l_keyArray = jm_getKeysAsArray_1__hO(HashtableUtil__s_getInstance_0, (l_tileTypeToTileIdsMap))
+        l_keyArray = jm_getKeysAsArray_1__hO__xABHashtable(HashtableUtil__s_getInstance_0, (l_tileTypeToTileIdsMap))
         IF (jexc <> 0) THEN
             BasicTopViewGeographicMapCellTypeFactory__init_2 = 0
             EXIT FUNCTION
@@ -241,16 +241,16 @@ FUNCTION BasicTopViewGeographicMapCellTypeFactory__m_getEmptyType_0&& (this AS _
     BasicTopViewGeographicMapCellTypeFactory__m_getEmptyType_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicTopViewGeographicMapCellTypeFactory__m_isPath_1__pO&& (this AS _INTEGER64, p_cellType AS _INTEGER64)
+FUNCTION BasicTopViewGeographicMapCellTypeFactory__m_isPath_1__pO__xGeographicMapCellType&& (this AS _INTEGER64, p_cellType AS _INTEGER64)
     DIM l_cellType AS _INTEGER64
     l_cellType = p_cellType
-        IF (jm_isType_1__hO(BasicTopViewGeographicMapCellTypeFactory__uget_FLOOR_CELL_TYPE((this)), (l_cellType)) <> 0) THEN
-            BasicTopViewGeographicMapCellTypeFactory__m_isPath_1__pO = 1
+        IF (jm_isType_1__hO__xGeographicMapCellType(BasicTopViewGeographicMapCellTypeFactory__uget_FLOOR_CELL_TYPE((this)), (l_cellType)) <> 0) THEN
+            BasicTopViewGeographicMapCellTypeFactory__m_isPath_1__pO__xGeographicMapCellType = 1
             EXIT FUNCTION
         END IF
-        BasicTopViewGeographicMapCellTypeFactory__m_isPath_1__pO = 0
+        BasicTopViewGeographicMapCellTypeFactory__m_isPath_1__pO__xGeographicMapCellType = 0
         EXIT FUNCTION
-    BasicTopViewGeographicMapCellTypeFactory__m_isPath_1__pO = 0
+    BasicTopViewGeographicMapCellTypeFactory__m_isPath_1__pO__xGeographicMapCellType = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicTopViewGeographicMapCellTypeFactory__m_toString_0&& (this AS _INTEGER64)

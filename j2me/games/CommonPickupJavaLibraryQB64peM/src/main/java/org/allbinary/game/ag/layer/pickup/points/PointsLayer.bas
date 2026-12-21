@@ -56,21 +56,21 @@ FUNCTION PointsLayer__new_1&& (p_points AS _INTEGER64)
     PointsLayer__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PointsLayer__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION PointsLayer__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    PointsLayer__m_paint_1__pO = 0
+    PointsLayer__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PointsLayer__m_visit_1__pO&& (this AS _INTEGER64, p_scoreableInterface AS _INTEGER64)
+FUNCTION PointsLayer__m_visit_1__pO__xScoreableInterface&& (this AS _INTEGER64, p_scoreableInterface AS _INTEGER64)
     DIM l_scoreableInterface AS _INTEGER64
     l_scoreableInterface = p_scoreableInterface
         jdis = jm_addPoints_1__hI((l_scoreableInterface), PointsLayer__uget_points((this)))
         IF (jexc <> 0) THEN
-            PointsLayer__m_visit_1__pO = 0
+            PointsLayer__m_visit_1__pO__xScoreableInterface = 0
             EXIT FUNCTION
         END IF
-    PointsLayer__m_visit_1__pO = 0
+    PointsLayer__m_visit_1__pO__xScoreableInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

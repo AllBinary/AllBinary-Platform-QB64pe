@@ -77,12 +77,12 @@ FUNCTION LockedUtil__m_isLocked_0&& (this AS _INTEGER64)
     LockedUtil__m_isLocked_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LockedUtil__m_isLockedFeature_1__pO&& (this AS _INTEGER64, p_lockableFeatrue AS _INTEGER64)
+FUNCTION LockedUtil__m_isLockedFeature_1__pO__xLockableFeature&& (this AS _INTEGER64, p_lockableFeatrue AS _INTEGER64)
     DIM l_lockableFeatrue AS _INTEGER64
     l_lockableFeatrue = p_lockableFeatrue
-        LockedUtil__m_isLockedFeature_1__pO = 1
+        LockedUtil__m_isLockedFeature_1__pO__xLockableFeature = 1
         EXIT FUNCTION
-    LockedUtil__m_isLockedFeature_1__pO = 0
+    LockedUtil__m_isLockedFeature_1__pO__xLockableFeature = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -59,7 +59,7 @@ FUNCTION ItemView__new_2&& (p_itemInterface AS _INTEGER64, p_vector AS _INTEGER6
     ItemView__new_2 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ItemView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION ItemView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_hashMap AS _INTEGER64
     DIM l_keySet AS _INTEGER64
@@ -76,37 +76,37 @@ FUNCTION ItemView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEG
     l_document = p_document
         l_hashMap = jm_toHashMap_0(ItemView__uget_itemInterface((this)))
         IF (jexc <> 0) THEN
-            ItemView__m_toXmlNode_1__pO = 0
+            ItemView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_keySet = jm_keySet_0((l_hashMap))
         IF (jexc <> 0) THEN
-            ItemView__m_toXmlNode_1__pO = 0
+            ItemView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_node = jm_createElement_1__hS((l_document), ItemData__sget_ITEM)
         IF (jexc <> 0) THEN
-            ItemView__m_toXmlNode_1__pO = 0
+            ItemView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_basicItemView = BasicItemView__new_2(ItemView__uget_itemInterface((this)), ItemView__uget_vector((this)))
         IF (jexc <> 0) THEN
-            ItemView__m_toXmlNode_1__pO = 0
+            ItemView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO((l_basicItemView), (l_document)))
+        jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO__xDocument((l_basicItemView), (l_document)))
         IF (jexc <> 0) THEN
-            ItemView__m_toXmlNode_1__pO = 0
+            ItemView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_stringUtil = StringUtil__s_getInstance_0
         IF (jexc <> 0) THEN
-            ItemView__m_toXmlNode_1__pO = 0
+            ItemView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_nameArray = jm_toArray_0((l_keySet))
         IF (jexc <> 0) THEN
-            ItemView__m_toXmlNode_1__pO = 0
+            ItemView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_nameArray))
@@ -133,28 +133,28 @@ FUNCTION ItemView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEG
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS((l_document), (l_name), (l_value)))
+            jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), (l_name), (l_value)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            ItemView__m_toXmlNode_1__pO = 0
+            ItemView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_shippingAddressNode = jm_createElement_1__hS((l_document), StreetAddressData__sget_NAME)
         IF (jexc <> 0) THEN
-            ItemView__m_toXmlNode_1__pO = 0
+            ItemView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hU((l_shippingAddressNode), jm_toXmlNode_1__hO(jm_getShippingAddress_0(ItemView__uget_itemInterface((this))), (l_document)))
+        jdis = jm_appendChild_1__hU((l_shippingAddressNode), jm_toXmlNode_1__hO__xDocument(jm_getShippingAddress_0(ItemView__uget_itemInterface((this))), (l_document)))
         IF (jexc <> 0) THEN
-            ItemView__m_toXmlNode_1__pO = 0
+            ItemView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        ItemView__m_toXmlNode_1__pO = l_node
+        ItemView__m_toXmlNode_1__pO__xDocument = l_node
         EXIT FUNCTION
-    ItemView__m_toXmlNode_1__pO = 0
+    ItemView__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -51,12 +51,12 @@ FUNCTION DiveAndDirectionalTrackingAICompositeVisitorFactory__new_0&&
     DiveAndDirectionalTrackingAICompositeVisitorFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DiveAndDirectionalTrackingAICompositeVisitorFactory__m_getInstance_1__pO&& (this AS _INTEGER64, p_diveBombAI AS _INTEGER64)
+FUNCTION DiveAndDirectionalTrackingAICompositeVisitorFactory__m_getInstance_1__pO__xDiveAndDirectionalTrackingAI&& (this AS _INTEGER64, p_diveBombAI AS _INTEGER64)
     DIM l_diveBombAI AS _INTEGER64
     l_diveBombAI = p_diveBombAI
-        DiveAndDirectionalTrackingAICompositeVisitorFactory__m_getInstance_1__pO = Visitor__s_getInstance_0
+        DiveAndDirectionalTrackingAICompositeVisitorFactory__m_getInstance_1__pO__xDiveAndDirectionalTrackingAI = Visitor__s_getInstance_0
         EXIT FUNCTION
-    DiveAndDirectionalTrackingAICompositeVisitorFactory__m_getInstance_1__pO = 0
+    DiveAndDirectionalTrackingAICompositeVisitorFactory__m_getInstance_1__pO__xDiveAndDirectionalTrackingAI = 0
     EXIT FUNCTION
 END FUNCTION
 

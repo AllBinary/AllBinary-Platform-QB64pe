@@ -52,10 +52,10 @@ FUNCTION NoBasicConstantVelocityMovement__new_0&&
     NoBasicConstantVelocityMovement__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NoBasicConstantVelocityMovement__m_process_1__pO&& (this AS _INTEGER64, p_layer AS _INTEGER64)
+FUNCTION NoBasicConstantVelocityMovement__m_process_1__pO__xAllBinaryGameLayer&& (this AS _INTEGER64, p_layer AS _INTEGER64)
     DIM l_layer AS _INTEGER64
     l_layer = p_layer
-    NoBasicConstantVelocityMovement__m_process_1__pO = 0
+    NoBasicConstantVelocityMovement__m_process_1__pO__xAllBinaryGameLayer = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -89,28 +89,28 @@ FUNCTION PathCacheFactory__m_getSize_0&& (this AS _INTEGER64)
     PathCacheFactory__m_getSize_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PathCacheFactory__m_add_2__pOO&& (this AS _INTEGER64, p_pathId AS _INTEGER64, p_list AS _INTEGER64)
+FUNCTION PathCacheFactory__m_add_2__pOO__xInteger_BasicArrayList&& (this AS _INTEGER64, p_pathId AS _INTEGER64, p_list AS _INTEGER64)
     DIM l_pathId AS _INTEGER64
     DIM l_list AS _INTEGER64
     l_pathId = p_pathId
     l_list = p_list
-        jdis = jm_put_2__hOO(PathCacheFactory__uget_hashtable((this)), (l_pathId), (l_list))
+        jdis = jm_put_2__hOO__xInteger_BasicArrayList(PathCacheFactory__uget_hashtable((this)), (l_pathId), (l_list))
         IF (jexc <> 0) THEN
-            PathCacheFactory__m_add_2__pOO = 0
+            PathCacheFactory__m_add_2__pOO__xInteger_BasicArrayList = 0
             EXIT FUNCTION
         END IF
-    PathCacheFactory__m_add_2__pOO = 0
+    PathCacheFactory__m_add_2__pOO__xInteger_BasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PathCacheFactory__m_remove_1__pO&& (this AS _INTEGER64, p_pathId AS _INTEGER64)
+FUNCTION PathCacheFactory__m_remove_1__pO__xInteger&& (this AS _INTEGER64, p_pathId AS _INTEGER64)
     DIM l_pathId AS _INTEGER64
     l_pathId = p_pathId
-        jdis = jm_remove_1__hO(PathCacheFactory__uget_hashtable((this)), (l_pathId))
+        jdis = jm_remove_1__hO__xInteger(PathCacheFactory__uget_hashtable((this)), (l_pathId))
         IF (jexc <> 0) THEN
-            PathCacheFactory__m_remove_1__pO = 0
+            PathCacheFactory__m_remove_1__pO__xInteger = 0
             EXIT FUNCTION
         END IF
-    PathCacheFactory__m_remove_1__pO = 0
+    PathCacheFactory__m_remove_1__pO__xInteger = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PathCacheFactory__m_removeAll_0&& (this AS _INTEGER64)
@@ -129,25 +129,25 @@ FUNCTION PathCacheFactory__m_removeAll_0&& (this AS _INTEGER64)
     PathCacheFactory__m_removeAll_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PathCacheFactory__m_getOrCreate_1__pO&& (this AS _INTEGER64, p_pathIdInteger AS _INTEGER64)
+FUNCTION PathCacheFactory__m_getOrCreate_1__pO__xInteger&& (this AS _INTEGER64, p_pathIdInteger AS _INTEGER64)
     DIM l_pathIdInteger AS _INTEGER64
     DIM l_listCanBeNull AS _INTEGER64
     l_pathIdInteger = p_pathIdInteger
-        l_listCanBeNull = jm_get_1__hO(PathCacheFactory__uget_hashtable((this)), (l_pathIdInteger))
+        l_listCanBeNull = jm_get_1__hO__xInteger(PathCacheFactory__uget_hashtable((this)), (l_pathIdInteger))
         IF (jexc <> 0) THEN
-            PathCacheFactory__m_getOrCreate_1__pO = 0
+            PathCacheFactory__m_getOrCreate_1__pO__xInteger = 0
             EXIT FUNCTION
         END IF
         IF (l_listCanBeNull = 0) THEN
             l_listCanBeNull = jm_getImmutableInstance_0(PathCacheFactory__uget_basicArrayListUtil((this)))
             IF (jexc <> 0) THEN
-                PathCacheFactory__m_getOrCreate_1__pO = 0
+                PathCacheFactory__m_getOrCreate_1__pO__xInteger = 0
                 EXIT FUNCTION
             END IF
         END IF
-        PathCacheFactory__m_getOrCreate_1__pO = l_listCanBeNull
+        PathCacheFactory__m_getOrCreate_1__pO__xInteger = l_listCanBeNull
         EXIT FUNCTION
-    PathCacheFactory__m_getOrCreate_1__pO = 0
+    PathCacheFactory__m_getOrCreate_1__pO__xInteger = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -42,7 +42,7 @@ FUNCTION ImageComparisonResultFrameCacheable__init_2&& (this AS _INTEGER64, p_im
         EXIT FUNCTION
     END IF
     jdis = ImageComparisonResultFrameCacheable__initFields((this))
-        jdis = jm_setImageComparisonResult_1__hO((this), (l_imageComparisonResult))
+        jdis = jm_setImageComparisonResult_1__hO__xImageComparisonResult((this), (l_imageComparisonResult))
         IF (jexc <> 0) THEN
             ImageComparisonResultFrameCacheable__init_2 = 0
             EXIT FUNCTION
@@ -75,11 +75,11 @@ FUNCTION ImageComparisonResultFrameCacheable__m_getFrame_0&& (this AS _INTEGER64
     ImageComparisonResultFrameCacheable__m_getFrame_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageComparisonResultFrameCacheable__m_setFrame_1__pO&& (this AS _INTEGER64, p_frame AS _INTEGER64)
+FUNCTION ImageComparisonResultFrameCacheable__m_setFrame_1__pO__xLong&& (this AS _INTEGER64, p_frame AS _INTEGER64)
     DIM l_frame AS _INTEGER64
     l_frame = p_frame
         jdis = ImageComparisonResultFrameCacheable__uset_frame((this), (l_frame))
-    ImageComparisonResultFrameCacheable__m_setFrame_1__pO = 0
+    ImageComparisonResultFrameCacheable__m_setFrame_1__pO__xLong = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageComparisonResultFrameCacheable__m_getImageComparisonResult_0&& (this AS _INTEGER64)
@@ -88,11 +88,11 @@ FUNCTION ImageComparisonResultFrameCacheable__m_getImageComparisonResult_0&& (th
     ImageComparisonResultFrameCacheable__m_getImageComparisonResult_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageComparisonResultFrameCacheable__m_setImageComparisonResult_1__pO&& (this AS _INTEGER64, p_imageComparisonResult AS _INTEGER64)
+FUNCTION ImageComparisonResultFrameCacheable__m_setImageComparisonResult_1__pO__xImageComparisonResult&& (this AS _INTEGER64, p_imageComparisonResult AS _INTEGER64)
     DIM l_imageComparisonResult AS _INTEGER64
     l_imageComparisonResult = p_imageComparisonResult
         jdis = ImageComparisonResultFrameCacheable__uset_imageComparisonResult((this), (l_imageComparisonResult))
-    ImageComparisonResultFrameCacheable__m_setImageComparisonResult_1__pO = 0
+    ImageComparisonResultFrameCacheable__m_setImageComparisonResult_1__pO__xImageComparisonResult = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageComparisonResultFrameCacheable__m_toString_0&& (this AS _INTEGER64)

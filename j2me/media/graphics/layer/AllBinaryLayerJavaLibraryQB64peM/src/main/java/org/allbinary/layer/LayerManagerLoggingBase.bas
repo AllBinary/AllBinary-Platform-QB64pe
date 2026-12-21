@@ -51,34 +51,34 @@ FUNCTION LayerManagerLoggingBase__new_0&&
     LayerManagerLoggingBase__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LayerManagerLoggingBase__m_append_1__pO&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64)
+FUNCTION LayerManagerLoggingBase__m_append_1__pO__xAllBinaryLayer&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64)
     DIM l_layerInterface AS _INTEGER64
     l_layerInterface = p_layerInterface
-    LayerManagerLoggingBase__m_append_1__pO = 0
+    LayerManagerLoggingBase__m_append_1__pO__xAllBinaryLayer = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LayerManagerLoggingBase__m_appendAt_2__pOI&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64, p_index AS _INTEGER64)
+FUNCTION LayerManagerLoggingBase__m_appendAt_2__pOI__xAllBinaryLayer_int&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64, p_index AS _INTEGER64)
     DIM l_layerInterface AS _INTEGER64
     DIM l_index AS _INTEGER64
     l_layerInterface = p_layerInterface
     l_index = p_index
-    LayerManagerLoggingBase__m_appendAt_2__pOI = 0
+    LayerManagerLoggingBase__m_appendAt_2__pOI__xAllBinaryLayer_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LayerManagerLoggingBase__m_remove_1__pO&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64)
+FUNCTION LayerManagerLoggingBase__m_remove_1__pO__xAllBinaryLayer&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64)
     DIM l_layerInterface AS _INTEGER64
     l_layerInterface = p_layerInterface
-    LayerManagerLoggingBase__m_remove_1__pO = 0
+    LayerManagerLoggingBase__m_remove_1__pO__xAllBinaryLayer = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LayerManagerLoggingBase__m_removeResult_3__pOOZ&& (this AS _INTEGER64, p_layerManager AS _INTEGER64, p_layerInterface AS _INTEGER64, p_result AS _INTEGER64)
+FUNCTION LayerManagerLoggingBase__m_removeResult_3__pOOZ__xLayerManager_AllBinaryLayer_boolean&& (this AS _INTEGER64, p_layerManager AS _INTEGER64, p_layerInterface AS _INTEGER64, p_result AS _INTEGER64)
     DIM l_layerManager AS _INTEGER64
     DIM l_layerInterface AS _INTEGER64
     DIM l_result AS _INTEGER64
     l_layerManager = p_layerManager
     l_layerInterface = p_layerInterface
     l_result = p_result
-    LayerManagerLoggingBase__m_removeResult_3__pOOZ = 0
+    LayerManagerLoggingBase__m_removeResult_3__pOOZ__xLayerManager_AllBinaryLayer_boolean = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LayerManagerLoggingBase__m_clear_0&& (this AS _INTEGER64)

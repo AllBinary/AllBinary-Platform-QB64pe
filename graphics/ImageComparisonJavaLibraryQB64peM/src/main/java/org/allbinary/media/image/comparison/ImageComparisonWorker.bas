@@ -89,33 +89,33 @@ FUNCTION ImageComparisonWorker__m_setRunning_1__pZ&& (this AS _INTEGER64, p_runn
     ImageComparisonWorker__m_setRunning_1__pZ = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageComparisonWorker__m_onCaptureEvent_1__pO&& (this AS _INTEGER64, p_capturedImageWorkerResultsEvent AS _INTEGER64)
+FUNCTION ImageComparisonWorker__m_onCaptureEvent_1__pO__xCapturedImageWorkerResultsEvent&& (this AS _INTEGER64, p_capturedImageWorkerResultsEvent AS _INTEGER64)
     DIM l_capturedImageWorkerResultsEvent AS _INTEGER64
     l_capturedImageWorkerResultsEvent = p_capturedImageWorkerResultsEvent
-        jdis = jm_add_1__hO(ImageComparisonWorker__uget_bufferedImageVector((this)), (l_capturedImageWorkerResultsEvent))
+        jdis = jm_add_1__hO__xCapturedImageWorkerResultsEvent(ImageComparisonWorker__uget_bufferedImageVector((this)), (l_capturedImageWorkerResultsEvent))
         IF (jexc <> 0) THEN
-            ImageComparisonWorker__m_onCaptureEvent_1__pO = 0
+            ImageComparisonWorker__m_onCaptureEvent_1__pO__xCapturedImageWorkerResultsEvent = 0
             EXIT FUNCTION
         END IF
         IF (jm_size_0(ImageComparisonWorker__uget_bufferedImageVector((this))) > 1) THEN
             jdis = jm_run_0((this))
             IF (jexc <> 0) THEN
-                ImageComparisonWorker__m_onCaptureEvent_1__pO = 0
+                ImageComparisonWorker__m_onCaptureEvent_1__pO__xCapturedImageWorkerResultsEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
-    ImageComparisonWorker__m_onCaptureEvent_1__pO = 0
+    ImageComparisonWorker__m_onCaptureEvent_1__pO__xCapturedImageWorkerResultsEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageComparisonWorker__m_onEvent_1__pO&& (this AS _INTEGER64, p_allBinaryEventObject AS _INTEGER64)
+FUNCTION ImageComparisonWorker__m_onEvent_1__pO__xAllBinaryEventObject&& (this AS _INTEGER64, p_allBinaryEventObject AS _INTEGER64)
     DIM l_allBinaryEventObject AS _INTEGER64
     l_allBinaryEventObject = p_allBinaryEventObject
-        jdis = jm_onCaptureEvent_1__hO((this), (l_allBinaryEventObject))
+        jdis = jm_onCaptureEvent_1__hO__xCapturedImageWorkerResultsEvent((this), (l_allBinaryEventObject))
         IF (jexc <> 0) THEN
-            ImageComparisonWorker__m_onEvent_1__pO = 0
+            ImageComparisonWorker__m_onEvent_1__pO__xAllBinaryEventObject = 0
             EXIT FUNCTION
         END IF
-    ImageComparisonWorker__m_onEvent_1__pO = 0
+    ImageComparisonWorker__m_onEvent_1__pO__xAllBinaryEventObject = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageComparisonWorker__m_run_0&& (this AS _INTEGER64)
@@ -169,15 +169,15 @@ FUNCTION ImageComparisonWorker__m_run_0&& (this AS _INTEGER64)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_add_1__hO(ImageComparisonResultCacheSingleton__s_getInstance_0, (l_imageComparisonResultFrameCacheable))
+                    jdis = jm_add_1__hO__xImageComparisonResultFrameCacheable(ImageComparisonResultCacheSingleton__s_getInstance_0, (l_imageComparisonResultFrameCacheable))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_fireEvent_1__hO((this), ImageComparisonResultsEvent__new_2((this), (l_imageComparisonResult)))
+                    jdis = jm_fireEvent_1__hO__xImageComparisonResultsEvent((this), ImageComparisonResultsEvent__new_2((this), (l_imageComparisonResult)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_putF_3__hSOS(ImageComparisonWorker__uget_logUtil((this)), jm_toString_0(jm_appendlong_1__hO(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("Image Comparison Result: ")), jm_toString_0((l_imageComparisonResult))), jr_str(" for frame: ")), (l_frame))), (this), jgetf_RUN(ImageComparisonWorker__uget_commonStrings((this))))
+                    jdis = jm_putF_3__hSOS(ImageComparisonWorker__uget_logUtil((this)), jm_toString_0(jm_appendlong_1__hO__xLong(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("Image Comparison Result: ")), jm_toString_0((l_imageComparisonResult))), jr_str(" for frame: ")), (l_frame))), (this), jgetf_RUN(ImageComparisonWorker__uget_commonStrings((this))))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF

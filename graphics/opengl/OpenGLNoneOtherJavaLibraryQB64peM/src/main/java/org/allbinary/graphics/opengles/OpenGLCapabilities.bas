@@ -139,10 +139,10 @@ FUNCTION OpenGLCapabilities__m_isInitialized_0&& (this AS _INTEGER64)
     OpenGLCapabilities__m_isInitialized_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLCapabilities__m_initCapabilities_1__pO&& (this AS _INTEGER64, p_gl AS _INTEGER64)
+FUNCTION OpenGLCapabilities__m_initCapabilities_1__pO__xAny&& (this AS _INTEGER64, p_gl AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     l_gl = p_gl
-    OpenGLCapabilities__m_initCapabilities_1__pO = 0
+    OpenGLCapabilities__m_initCapabilities_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OpenGLCapabilities__m_isGlExtensionDrawTexture_0&& (this AS _INTEGER64)

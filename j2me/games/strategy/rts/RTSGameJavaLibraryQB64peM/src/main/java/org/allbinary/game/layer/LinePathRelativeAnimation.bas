@@ -71,7 +71,7 @@ FUNCTION LinePathRelativeAnimation__s_getInstance_0&&
     LinePathRelativeAnimation__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LinePathRelativeAnimation__m_paint_4__pOOOO&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_point AS _INTEGER64, p_nextPoint AS _INTEGER64, p_tiledLayer AS _INTEGER64)
+FUNCTION LinePathRelativeAnimation__m_paint_4__pOOOO__xGraphics_GPoint_GPoint_Layer&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_point AS _INTEGER64, p_nextPoint AS _INTEGER64, p_tiledLayer AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_point AS _INTEGER64
     DIM l_nextPoint AS _INTEGER64
@@ -82,10 +82,10 @@ FUNCTION LinePathRelativeAnimation__m_paint_4__pOOOO&& (this AS _INTEGER64, p_gr
     l_tiledLayer = p_tiledLayer
         jdis = jm_drawLine_4__hIIII((l_graphics), ji((jm_getX_0((l_nextPoint)) - jm_getXP_0((l_tiledLayer)))), ji((jm_getY_0((l_nextPoint)) - jm_getYP_0((l_tiledLayer)))), ji((jm_getX_0((l_point)) - jm_getXP_0((l_tiledLayer)))), ji((jm_getY_0((l_point)) - jm_getYP_0((l_tiledLayer)))))
         IF (jexc <> 0) THEN
-            LinePathRelativeAnimation__m_paint_4__pOOOO = 0
+            LinePathRelativeAnimation__m_paint_4__pOOOO__xGraphics_GPoint_GPoint_Layer = 0
             EXIT FUNCTION
         END IF
-    LinePathRelativeAnimation__m_paint_4__pOOOO = 0
+    LinePathRelativeAnimation__m_paint_4__pOOOO__xGraphics_GPoint_GPoint_Layer = 0
     EXIT FUNCTION
 END FUNCTION
 

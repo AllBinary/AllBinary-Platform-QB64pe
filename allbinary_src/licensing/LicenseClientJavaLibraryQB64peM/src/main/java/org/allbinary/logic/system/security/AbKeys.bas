@@ -78,7 +78,7 @@ FUNCTION AbKeys__new_0&&
     AbKeys__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AbKeys__m_getKey_2__pOS&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_keyName AS _INTEGER64)
+FUNCTION AbKeys__m_getKey_2__pOS__xAbeClientInformationInterface_String&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_keyName AS _INTEGER64)
     DIM l_abeClientInformation AS _INTEGER64
     DIM l_keyName AS _INTEGER64
     DIM l_e AS _INTEGER64
@@ -90,10 +90,10 @@ FUNCTION AbKeys__m_getKey_2__pOS&& (this AS _INTEGER64, p_abeClientInformation A
                 EXIT DO
             END IF
             IF ((((jm_compareTo_1__hS((l_keyName), jr_str("DirectX 8")) = 0) _ORELSE (jm_compareTo_1__hS((l_keyName), jr_str("DirectX")) = 0)) _ORELSE (jm_compareTo_1__hS((l_keyName), jr_str("Low Level")) = 0)) _ORELSE (jm_compareTo_1__hS((l_keyName), jr_str("System Drivers")) = 0)) THEN
-                AbKeys__m_getKey_2__pOS = jr_str("Temp For Input Library")
+                AbKeys__m_getKey_2__pOS__xAbeClientInformationInterface_String = jr_str("Temp For Input Library")
                 EXIT FUNCTION
             END IF
-            AbKeys__m_getKey_2__pOS = jm_getKey_1__hS(jm_getLicenseInstance_1__hO(AbeLicenseInterfaceFactory__s_getInstance_0, (l_abeClientInformation)), (l_keyName))
+            AbKeys__m_getKey_2__pOS__xAbeClientInformationInterface_String = jm_getKey_1__hS(jm_getLicenseInstance_1__hO__xAbeClientInformationInterface(AbeLicenseInterfaceFactory__s_getInstance_0, (l_abeClientInformation)), (l_keyName))
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -102,7 +102,7 @@ FUNCTION AbKeys__m_getKey_2__pOS&& (this AS _INTEGER64, p_abeClientInformation A
             jexc = 0
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
-                AbKeys__m_getKey_2__pOS = 0
+                AbKeys__m_getKey_2__pOS__xAbeClientInformationInterface_String = 0
                 EXIT FUNCTION
             END IF
         ELSEIF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
@@ -110,20 +110,20 @@ FUNCTION AbKeys__m_getKey_2__pOS&& (this AS _INTEGER64, p_abeClientInformation A
             jexc = 0
             jdis = jm_put_4__hSOSU(AbKeys__uget_logUtil((this)), jr_str("Licensing Failure"), (this), jr_str("getKey()"), (l_e))
             IF (jexc <> 0) THEN
-                AbKeys__m_getKey_2__pOS = 0
+                AbKeys__m_getKey_2__pOS__xAbeClientInformationInterface_String = 0
                 EXIT FUNCTION
             END IF
             jdis = jthrow(LicensingException__new_1(jr_str("Unknown License Failure")))
             IF (jexc <> 0) THEN
-                AbKeys__m_getKey_2__pOS = 0
+                AbKeys__m_getKey_2__pOS__xAbeClientInformationInterface_String = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            AbKeys__m_getKey_2__pOS = 0
+            AbKeys__m_getKey_2__pOS__xAbeClientInformationInterface_String = 0
             EXIT FUNCTION
         END IF
-    AbKeys__m_getKey_2__pOS = 0
+    AbKeys__m_getKey_2__pOS__xAbeClientInformationInterface_String = 0
     EXIT FUNCTION
 END FUNCTION
 

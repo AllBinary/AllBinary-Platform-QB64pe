@@ -69,11 +69,11 @@ FUNCTION LayerManagerEvent__m_getLayerInterface_0&& (this AS _INTEGER64)
     LayerManagerEvent__m_getLayerInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LayerManagerEvent__m_setLayerInterface_1__pO&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64)
+FUNCTION LayerManagerEvent__m_setLayerInterface_1__pO__xAllBinaryLayer&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64)
     DIM l_layerInterface AS _INTEGER64
     l_layerInterface = p_layerInterface
         jdis = LayerManagerEvent__uset_layerInterface((this), (l_layerInterface))
-    LayerManagerEvent__m_setLayerInterface_1__pO = 0
+    LayerManagerEvent__m_setLayerInterface_1__pO__xAllBinaryLayer = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LayerManagerEvent__m_toString_0&& (this AS _INTEGER64)

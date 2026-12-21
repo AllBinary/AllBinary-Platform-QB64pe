@@ -72,19 +72,19 @@ FUNCTION GameMidletEventHandler__s_getInstance_0&&
     GameMidletEventHandler__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameMidletEventHandler__m_process_2__pOO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
+FUNCTION GameMidletEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface&& (this AS _INTEGER64, p_eventObject AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     DIM l_eventListenerInterface AS _INTEGER64
     DIM l_gameMidletEventListener AS _INTEGER64
     l_eventObject = p_eventObject
     l_eventListenerInterface = p_eventListenerInterface
         l_gameMidletEventListener = l_eventListenerInterface
-        jdis = jm_onGameEnd_1__hO((l_gameMidletEventListener), (l_eventObject))
+        jdis = jm_onGameEnd_1__hO__xAllBinaryEventObject((l_gameMidletEventListener), (l_eventObject))
         IF (jexc <> 0) THEN
-            GameMidletEventHandler__m_process_2__pOO = 0
+            GameMidletEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface = 0
             EXIT FUNCTION
         END IF
-    GameMidletEventHandler__m_process_2__pOO = 0
+    GameMidletEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

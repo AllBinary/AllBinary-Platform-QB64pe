@@ -142,11 +142,11 @@ FUNCTION InitializeCloud__m_initialize_5__pSZZII&& (this AS _INTEGER64, p_cloud 
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_file = AbFile__s_createAbFileFromAbPath_1__hO((l_path))
+                l_file = AbFile__s_createAbFileFromAbPath_1__hO__xAbPath((l_path))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_fileBasicArrayList = jm_search_2__hOZ(Directory__s_getInstance_0, (l_file), 1)
+                l_fileBasicArrayList = jm_search_2__hOZ__xAbFile_boolean(Directory__s_getInstance_0, (l_file), 1)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -218,7 +218,7 @@ FUNCTION InitializeCloud__m_initialize_5__pSZZII&& (this AS _INTEGER64, p_cloud 
                     END IF
                     IF (jm_isDirectory_0((l_nextFile)) <> 0) THEN
                     ELSE
-                        jdis = jm_copyToCloud_6__hOOOSZZ(FileUtil__s_getInstance_0, (l_nextFile), (l_path), (l_realPath), (l_cloud), (l_overwriteNewer), (l_overwriteAll))
+                        jdis = jm_copyToCloud_6__hOOOSZZ__xAbFile_AbPath_AbPath_String_boolean_boolean(FileUtil__s_getInstance_0, (l_nextFile), (l_path), (l_realPath), (l_cloud), (l_overwriteNewer), (l_overwriteAll))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF

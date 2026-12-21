@@ -63,32 +63,32 @@ FUNCTION VectorRotationAnimation__new_3&& (p_currentPoints AS _INTEGER64, p_basi
     VectorRotationAnimation__new_3 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION VectorRotationAnimation__m_setFrameByDirection_1__pO&& (this AS _INTEGER64, p_direction AS _INTEGER64)
+FUNCTION VectorRotationAnimation__m_setFrameByDirection_1__pO__xDirection&& (this AS _INTEGER64, p_direction AS _INTEGER64)
     DIM l_direction AS _INTEGER64
     DIM l_angle AS _INTEGER64
     l_direction = p_direction
-        l_angle = jm_getFrameAngle_1__hO(VectorRotationAnimation__uget_directionUtil((this)), (l_direction))
+        l_angle = jm_getFrameAngle_1__hO__xDirection(VectorRotationAnimation__uget_directionUtil((this)), (l_direction))
         IF (jexc <> 0) THEN
-            VectorRotationAnimation__m_setFrameByDirection_1__pO = 0
+            VectorRotationAnimation__m_setFrameByDirection_1__pO__xDirection = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_adjustFrameToAngle_1__hO((this), (l_angle))
+        jdis = jm_adjustFrameToAngle_1__hO__xAngle((this), (l_angle))
         IF (jexc <> 0) THEN
-            VectorRotationAnimation__m_setFrameByDirection_1__pO = 0
+            VectorRotationAnimation__m_setFrameByDirection_1__pO__xDirection = 0
             EXIT FUNCTION
         END IF
-    VectorRotationAnimation__m_setFrameByDirection_1__pO = 0
+    VectorRotationAnimation__m_setFrameByDirection_1__pO__xDirection = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION VectorRotationAnimation__m_setFrameToAngle_1__pO&& (this AS _INTEGER64, p_angle AS _INTEGER64)
+FUNCTION VectorRotationAnimation__m_setFrameToAngle_1__pO__xAngle&& (this AS _INTEGER64, p_angle AS _INTEGER64)
     DIM l_angle AS _INTEGER64
     l_angle = p_angle
-        jdis = jm_adjustFrameToAngle_1__hO((this), (l_angle))
+        jdis = jm_adjustFrameToAngle_1__hO__xAngle((this), (l_angle))
         IF (jexc <> 0) THEN
-            VectorRotationAnimation__m_setFrameToAngle_1__pO = 0
+            VectorRotationAnimation__m_setFrameToAngle_1__pO__xAngle = 0
             EXIT FUNCTION
         END IF
-    VectorRotationAnimation__m_setFrameToAngle_1__pO = 0
+    VectorRotationAnimation__m_setFrameToAngle_1__pO__xAngle = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION VectorRotationAnimation__m_setFrame_1__pI&& (this AS _INTEGER64, p_index AS _INTEGER64)
@@ -118,15 +118,15 @@ FUNCTION VectorRotationAnimation__m_adjustFrame_1__pI&& (this AS _INTEGER64, p_n
     VectorRotationAnimation__m_adjustFrame_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION VectorRotationAnimation__m_adjustFrameToAngle_1__pO&& (this AS _INTEGER64, p_newAngle AS _INTEGER64)
+FUNCTION VectorRotationAnimation__m_adjustFrameToAngle_1__pO__xAngle&& (this AS _INTEGER64, p_newAngle AS _INTEGER64)
     DIM l_newAngle AS _INTEGER64
     l_newAngle = p_newAngle
         jdis = jm_adjustFrame_1__hI((this), jm_getValue_0((l_newAngle)))
         IF (jexc <> 0) THEN
-            VectorRotationAnimation__m_adjustFrameToAngle_1__pO = 0
+            VectorRotationAnimation__m_adjustFrameToAngle_1__pO__xAngle = 0
             EXIT FUNCTION
         END IF
-    VectorRotationAnimation__m_adjustFrameToAngle_1__pO = 0
+    VectorRotationAnimation__m_adjustFrameToAngle_1__pO__xAngle = 0
     EXIT FUNCTION
 END FUNCTION
 

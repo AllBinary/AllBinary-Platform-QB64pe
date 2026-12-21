@@ -156,12 +156,12 @@ FUNCTION InsertCssValidationView__m_toValidationInfoDoc_0&& (this AS _INTEGER64)
     InsertCssValidationView__m_toValidationInfoDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InsertCssValidationView__m_toValidationInfoNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION InsertCssValidationView__m_toValidationInfoNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-        InsertCssValidationView__m_toValidationInfoNode_1__pO = 0
+        InsertCssValidationView__m_toValidationInfoNode_1__pO__xDocument = 0
         EXIT FUNCTION
-    InsertCssValidationView__m_toValidationInfoNode_1__pO = 0
+    InsertCssValidationView__m_toValidationInfoNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InsertCssValidationView__m_view_0&& (this AS _INTEGER64)

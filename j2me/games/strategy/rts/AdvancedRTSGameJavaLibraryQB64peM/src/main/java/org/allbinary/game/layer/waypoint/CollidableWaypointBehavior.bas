@@ -54,40 +54,40 @@ FUNCTION CollidableWaypointBehavior__new_1&& (p_collidable AS _INTEGER64)
     CollidableWaypointBehavior__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CollidableWaypointBehavior__m_isCollision_2__pOO&& (this AS _INTEGER64, p_ownerLayer AS _INTEGER64, p_collisionLayer AS _INTEGER64)
+FUNCTION CollidableWaypointBehavior__m_isCollision_2__pOO__xCollidableCompositeLayer_CollidableCompositeLayer&& (this AS _INTEGER64, p_ownerLayer AS _INTEGER64, p_collisionLayer AS _INTEGER64)
     DIM l_ownerLayer AS _INTEGER64
     DIM l_collisionLayer AS _INTEGER64
     l_ownerLayer = p_ownerLayer
     l_collisionLayer = p_collisionLayer
-        CollidableWaypointBehavior__m_isCollision_2__pOO = 0
+        CollidableWaypointBehavior__m_isCollision_2__pOO__xCollidableCompositeLayer_CollidableCompositeLayer = 0
         EXIT FUNCTION
-    CollidableWaypointBehavior__m_isCollision_2__pOO = 0
+    CollidableWaypointBehavior__m_isCollision_2__pOO__xCollidableCompositeLayer_CollidableCompositeLayer = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CollidableWaypointBehavior__m_collide_2__pOO&& (this AS _INTEGER64, p_ownerLayer AS _INTEGER64, p_collisionLayer AS _INTEGER64)
+FUNCTION CollidableWaypointBehavior__m_collide_2__pOO__xCollidableCompositeLayer_CollidableCompositeLayer&& (this AS _INTEGER64, p_ownerLayer AS _INTEGER64, p_collisionLayer AS _INTEGER64)
     DIM l_ownerLayer AS _INTEGER64
     DIM l_collisionLayer AS _INTEGER64
     l_ownerLayer = p_ownerLayer
     l_collisionLayer = p_collisionLayer
-    CollidableWaypointBehavior__m_collide_2__pOO = 0
+    CollidableWaypointBehavior__m_collide_2__pOO__xCollidableCompositeLayer_CollidableCompositeLayer = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CollidableWaypointBehavior__m_isCollisionInterface_2__pOO&& (this AS _INTEGER64, p_ownerLayer AS _INTEGER64, p_collidableInterface AS _INTEGER64)
+FUNCTION CollidableWaypointBehavior__m_isCollisionInterface_2__pOO__xCollidableCompositeLayer_CollidableInterfaceCompositeInterface&& (this AS _INTEGER64, p_ownerLayer AS _INTEGER64, p_collidableInterface AS _INTEGER64)
     DIM l_ownerLayer AS _INTEGER64
     DIM l_collidableInterface AS _INTEGER64
     l_ownerLayer = p_ownerLayer
     l_collidableInterface = p_collidableInterface
-        CollidableWaypointBehavior__m_isCollisionInterface_2__pOO = 0
+        CollidableWaypointBehavior__m_isCollisionInterface_2__pOO__xCollidableCompositeLayer_CollidableInterfaceCompositeInterface = 0
         EXIT FUNCTION
-    CollidableWaypointBehavior__m_isCollisionInterface_2__pOO = 0
+    CollidableWaypointBehavior__m_isCollisionInterface_2__pOO__xCollidableCompositeLayer_CollidableInterfaceCompositeInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CollidableWaypointBehavior__m_collideInterface_2__pOO&& (this AS _INTEGER64, p_ownerLayer AS _INTEGER64, p_collidableInterface AS _INTEGER64)
+FUNCTION CollidableWaypointBehavior__m_collideInterface_2__pOO__xCollidableCompositeLayer_CollidableInterfaceCompositeInterface&& (this AS _INTEGER64, p_ownerLayer AS _INTEGER64, p_collidableInterface AS _INTEGER64)
     DIM l_ownerLayer AS _INTEGER64
     DIM l_collidableInterface AS _INTEGER64
     l_ownerLayer = p_ownerLayer
     l_collidableInterface = p_collidableInterface
-    CollidableWaypointBehavior__m_collideInterface_2__pOO = 0
+    CollidableWaypointBehavior__m_collideInterface_2__pOO__xCollidableCompositeLayer_CollidableInterfaceCompositeInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

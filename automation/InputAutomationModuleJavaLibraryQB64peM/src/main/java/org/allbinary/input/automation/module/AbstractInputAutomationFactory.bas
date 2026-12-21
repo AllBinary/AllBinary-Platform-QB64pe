@@ -81,7 +81,7 @@ FUNCTION AbstractInputAutomationFactory__init_2&& (this AS _INTEGER64, p_name AS
             AbstractInputAutomationFactory__init_2 = 0
             EXIT FUNCTION
         END IF
-        jdis = AbstractInputAutomationFactory__uset_helpSet((this), jm_getHelpSet_1__hO(JavaHelpUtil__s_getInstance_0, (l_url)))
+        jdis = AbstractInputAutomationFactory__uset_helpSet((this), jm_getHelpSet_1__hO__xURL(JavaHelpUtil__s_getInstance_0, (l_url)))
         IF (jexc <> 0) THEN
             AbstractInputAutomationFactory__init_2 = 0
             EXIT FUNCTION

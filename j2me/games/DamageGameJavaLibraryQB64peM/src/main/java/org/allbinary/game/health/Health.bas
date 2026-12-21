@@ -273,11 +273,11 @@ FUNCTION Health__m_getHealth_0&& (this AS _INTEGER64)
     Health__m_getHealth_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Health__m_addListener_1__pO&& (this AS _INTEGER64, p_healthGraphic AS _INTEGER64)
+FUNCTION Health__m_addListener_1__pO__xHealthListenerInterface&& (this AS _INTEGER64, p_healthGraphic AS _INTEGER64)
     DIM l_healthGraphic AS _INTEGER64
     l_healthGraphic = p_healthGraphic
         jdis = Health__uset_healthListenerInterface((this), (l_healthGraphic))
-    Health__m_addListener_1__pO = 0
+    Health__m_addListener_1__pO__xHealthListenerInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Health__m_toString_0&& (this AS _INTEGER64)

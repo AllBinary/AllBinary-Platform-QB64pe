@@ -28,22 +28,22 @@ FUNCTION AndroidTitleProgressBar__clinit&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AndroidTitleProgressBar__initFields&& (this AS _INTEGER64)
-    jdis = AndroidTitleProgressBar__uset_showTitleProgressBarRunnable((this), ShowTitleProgressBarRunnable__new_2((this), (this)))
+    jdis = AndroidTitleProgressBar__uset_showTitleProgressBarRunnable((this), AndroidTitleProgressBar_ShowTitleProgressBarRunnable__new_2((this), (this)))
     IF (jexc <> 0) THEN
         AndroidTitleProgressBar__initFields = 0
         EXIT FUNCTION
     END IF
-    jdis = AndroidTitleProgressBar__uset_dismissTitleProgressBarRunnable((this), DismissTitleProgressBarRunnable__new_2((this), (this)))
+    jdis = AndroidTitleProgressBar__uset_dismissTitleProgressBarRunnable((this), AndroidTitleProgressBar_DismissTitleProgressBarRunnable__new_2((this), (this)))
     IF (jexc <> 0) THEN
         AndroidTitleProgressBar__initFields = 0
         EXIT FUNCTION
     END IF
-    jdis = AndroidTitleProgressBar__uset_progressDialogPortionSetProgressRunnable((this), TitleProgressBarPortionSetProgressRunnable__new_2((this), (this)))
+    jdis = AndroidTitleProgressBar__uset_progressDialogPortionSetProgressRunnable((this), AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable__new_2((this), (this)))
     IF (jexc <> 0) THEN
         AndroidTitleProgressBar__initFields = 0
         EXIT FUNCTION
     END IF
-    jdis = AndroidTitleProgressBar__uset_progressDialogSetProgressRunnable((this), TitleProgressBarSetProgressRunnable__new_2((this), (this)))
+    jdis = AndroidTitleProgressBar__uset_progressDialogSetProgressRunnable((this), AndroidTitleProgressBar_TitleProgressBarSetProgressRunnable__new_2((this), (this)))
     IF (jexc <> 0) THEN
         AndroidTitleProgressBar__initFields = 0
         EXIT FUNCTION
@@ -89,11 +89,11 @@ FUNCTION AndroidTitleProgressBar__new_3&& (p_title AS _INTEGER64, p_backgroundBa
     AndroidTitleProgressBar__new_3 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AndroidTitleProgressBar__m_init_1__pO&& (this AS _INTEGER64, p_activity AS _INTEGER64)
+FUNCTION AndroidTitleProgressBar__m_init_1__pO__xProgressActivityInterface&& (this AS _INTEGER64, p_activity AS _INTEGER64)
     DIM l_activity AS _INTEGER64
     l_activity = p_activity
         jdis = AndroidTitleProgressBar__uset_progressActivity((this), (l_activity))
-    AndroidTitleProgressBar__m_init_1__pO = 0
+    AndroidTitleProgressBar__m_init_1__pO__xProgressActivityInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AndroidTitleProgressBar__m_isInitialized_0&& (this AS _INTEGER64)
@@ -278,77 +278,77 @@ FUNCTION AndroidTitleProgressBar__m_waitUntilDisplayed_0&& (this AS _INTEGER64)
     AndroidTitleProgressBar__m_waitUntilDisplayed_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AndroidTitleProgressBar__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION AndroidTitleProgressBar__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    AndroidTitleProgressBar__m_paint_1__pO = 0
+    AndroidTitleProgressBar__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
-' jclass TitleProgressBarSetProgressRunnable extends Object implements Runnable
-' jfield TitleProgressBarSetProgressRunnable jouter androidTitleProgressBar
-' jouter TitleProgressBarSetProgressRunnable AndroidTitleProgressBar
-DIM SHARED TitleProgressBarSetProgressRunnable__sinit AS _INTEGER64
-FUNCTION TitleProgressBarSetProgressRunnable__clinit&&
-    IF (TitleProgressBarSetProgressRunnable__sinit <> 0) THEN
-        TitleProgressBarSetProgressRunnable__clinit = 0
+' jclass AndroidTitleProgressBar_TitleProgressBarSetProgressRunnable extends Object implements Runnable
+' jfield AndroidTitleProgressBar_TitleProgressBarSetProgressRunnable jouter androidTitleProgressBar
+' jouter AndroidTitleProgressBar_TitleProgressBarSetProgressRunnable AndroidTitleProgressBar
+DIM SHARED AndroidTitleProgressBar_TitleProgressBarSetProgressRunnable__sinit AS _INTEGER64
+FUNCTION AndroidTitleProgressBar_TitleProgressBarSetProgressRunnable__clinit&&
+    IF (AndroidTitleProgressBar_TitleProgressBarSetProgressRunnable__sinit <> 0) THEN
+        AndroidTitleProgressBar_TitleProgressBarSetProgressRunnable__clinit = 0
         EXIT FUNCTION
     END IF
-    TitleProgressBarSetProgressRunnable__sinit = 1
+    AndroidTitleProgressBar_TitleProgressBarSetProgressRunnable__sinit = 1
     jdis = Object__clinit
-    TitleProgressBarSetProgressRunnable__clinit = 0
+    AndroidTitleProgressBar_TitleProgressBarSetProgressRunnable__clinit = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TitleProgressBarSetProgressRunnable__initFields&& (this AS _INTEGER64)
-    TitleProgressBarSetProgressRunnable__initFields = 0
+FUNCTION AndroidTitleProgressBar_TitleProgressBarSetProgressRunnable__initFields&& (this AS _INTEGER64)
+    AndroidTitleProgressBar_TitleProgressBarSetProgressRunnable__initFields = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TitleProgressBarSetProgressRunnable__init_2&& (this AS _INTEGER64, p_jouter AS _INTEGER64, p_androidTitleProgressBar AS _INTEGER64)
+FUNCTION AndroidTitleProgressBar_TitleProgressBarSetProgressRunnable__init_2&& (this AS _INTEGER64, p_jouter AS _INTEGER64, p_androidTitleProgressBar AS _INTEGER64)
     DIM l_androidTitleProgressBar AS _INTEGER64
-    jdis = TitleProgressBarSetProgressRunnable__uset_jouter((this), (p_jouter))
+    jdis = AndroidTitleProgressBar_TitleProgressBarSetProgressRunnable__uset_jouter((this), (p_jouter))
     l_androidTitleProgressBar = p_androidTitleProgressBar
     jdis = Object__init_0((this))
     IF (jexc <> 0) THEN
-        TitleProgressBarSetProgressRunnable__init_2 = 0
+        AndroidTitleProgressBar_TitleProgressBarSetProgressRunnable__init_2 = 0
         EXIT FUNCTION
     END IF
-    jdis = TitleProgressBarSetProgressRunnable__initFields((this))
-            jdis = TitleProgressBarSetProgressRunnable__uset_androidTitleProgressBar((this), (l_androidTitleProgressBar))
-    TitleProgressBarSetProgressRunnable__init_2 = 0
+    jdis = AndroidTitleProgressBar_TitleProgressBarSetProgressRunnable__initFields((this))
+            jdis = AndroidTitleProgressBar_TitleProgressBarSetProgressRunnable__uset_androidTitleProgressBar((this), (l_androidTitleProgressBar))
+    AndroidTitleProgressBar_TitleProgressBarSetProgressRunnable__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TitleProgressBarSetProgressRunnable__new_2&& (p_jouter AS _INTEGER64, p_androidTitleProgressBar AS _INTEGER64)
+FUNCTION AndroidTitleProgressBar_TitleProgressBarSetProgressRunnable__new_2&& (p_jouter AS _INTEGER64, p_androidTitleProgressBar AS _INTEGER64)
     DIM this AS _INTEGER64
-    jdis = TitleProgressBarSetProgressRunnable__clinit
-    this = jnew((jcid_TitleProgressBarSetProgressRunnable), (jsize_TitleProgressBarSetProgressRunnable))
-    jdis = TitleProgressBarSetProgressRunnable__init_2((this), (p_jouter), (p_androidTitleProgressBar))
+    jdis = AndroidTitleProgressBar_TitleProgressBarSetProgressRunnable__clinit
+    this = jnew((jcid_AndroidTitleProgressBar_TitleProgressBarSetProgressRunnable), (jsize_AndroidTitleProgressBar_TitleProgressBarSetProgressRunnable))
+    jdis = AndroidTitleProgressBar_TitleProgressBarSetProgressRunnable__init_2((this), (p_jouter), (p_androidTitleProgressBar))
     IF (jexc <> 0) THEN
-        TitleProgressBarSetProgressRunnable__new_2 = 0
+        AndroidTitleProgressBar_TitleProgressBarSetProgressRunnable__new_2 = 0
         EXIT FUNCTION
     END IF
-    TitleProgressBarSetProgressRunnable__new_2 = this
+    AndroidTitleProgressBar_TitleProgressBarSetProgressRunnable__new_2 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TitleProgressBarSetProgressRunnable__m_run_0&& (this AS _INTEGER64)
+FUNCTION AndroidTitleProgressBar_TitleProgressBarSetProgressRunnable__m_run_0&& (this AS _INTEGER64)
     DIM l_logUtil AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
     DIM l_value AS _INTEGER64
     DIM l_e AS _INTEGER64
             l_logUtil = LogUtil__s_getInstance_0
             IF (jexc <> 0) THEN
-                TitleProgressBarSetProgressRunnable__m_run_0 = 0
+                AndroidTitleProgressBar_TitleProgressBarSetProgressRunnable__m_run_0 = 0
                 EXIT FUNCTION
             END IF
             l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
-                TitleProgressBarSetProgressRunnable__m_run_0 = 0
+                AndroidTitleProgressBar_TitleProgressBarSetProgressRunnable__m_run_0 = 0
                 EXIT FUNCTION
             END IF
             DO
-                l_value = jr_d2i(jm_getValue_0(TitleProgressBarSetProgressRunnable__uget_androidTitleProgressBar((this))))
+                l_value = jr_d2i(jm_getValue_0(AndroidTitleProgressBar_TitleProgressBarSetProgressRunnable__uget_androidTitleProgressBar((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_onTitleProgressBarSetProgress_1__hI(jgetf_progressActivity(TitleProgressBarSetProgressRunnable__uget_androidTitleProgressBar((this))), (l_value))
+                jdis = jm_onTitleProgressBarSetProgress_1__hI(jgetf_progressActivity(AndroidTitleProgressBar_TitleProgressBarSetProgressRunnable__uget_androidTitleProgressBar((this))), (l_value))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -359,82 +359,82 @@ FUNCTION TitleProgressBarSetProgressRunnable__m_run_0&& (this AS _INTEGER64)
                 jexc = 0
                 jdis = jm_put_4__hSOSU((l_logUtil), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_RUN((l_commonStrings)), (l_e))
                 IF (jexc <> 0) THEN
-                    TitleProgressBarSetProgressRunnable__m_run_0 = 0
+                    AndroidTitleProgressBar_TitleProgressBarSetProgressRunnable__m_run_0 = 0
                     EXIT FUNCTION
                 END IF
             END IF
             IF (jexc <> 0) THEN
-                TitleProgressBarSetProgressRunnable__m_run_0 = 0
+                AndroidTitleProgressBar_TitleProgressBarSetProgressRunnable__m_run_0 = 0
                 EXIT FUNCTION
             END IF
-    TitleProgressBarSetProgressRunnable__m_run_0 = 0
+    AndroidTitleProgressBar_TitleProgressBarSetProgressRunnable__m_run_0 = 0
     EXIT FUNCTION
 END FUNCTION
-' jclass TitleProgressBarPortionSetProgressRunnable extends Object implements Runnable
-' jfield TitleProgressBarPortionSetProgressRunnable jouter androidTitleProgressBar
-' jouter TitleProgressBarPortionSetProgressRunnable AndroidTitleProgressBar
-DIM SHARED TitleProgressBarPortionSetProgressRunnable__sinit AS _INTEGER64
-FUNCTION TitleProgressBarPortionSetProgressRunnable__clinit&&
-    IF (TitleProgressBarPortionSetProgressRunnable__sinit <> 0) THEN
-        TitleProgressBarPortionSetProgressRunnable__clinit = 0
+' jclass AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable extends Object implements Runnable
+' jfield AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable jouter androidTitleProgressBar
+' jouter AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable AndroidTitleProgressBar
+DIM SHARED AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable__sinit AS _INTEGER64
+FUNCTION AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable__clinit&&
+    IF (AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable__sinit <> 0) THEN
+        AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable__clinit = 0
         EXIT FUNCTION
     END IF
-    TitleProgressBarPortionSetProgressRunnable__sinit = 1
+    AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable__sinit = 1
     jdis = Object__clinit
-    TitleProgressBarPortionSetProgressRunnable__clinit = 0
+    AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable__clinit = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TitleProgressBarPortionSetProgressRunnable__initFields&& (this AS _INTEGER64)
-    TitleProgressBarPortionSetProgressRunnable__initFields = 0
+FUNCTION AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable__initFields&& (this AS _INTEGER64)
+    AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable__initFields = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TitleProgressBarPortionSetProgressRunnable__init_2&& (this AS _INTEGER64, p_jouter AS _INTEGER64, p_androidTitleProgressBar AS _INTEGER64)
+FUNCTION AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable__init_2&& (this AS _INTEGER64, p_jouter AS _INTEGER64, p_androidTitleProgressBar AS _INTEGER64)
     DIM l_androidTitleProgressBar AS _INTEGER64
-    jdis = TitleProgressBarPortionSetProgressRunnable__uset_jouter((this), (p_jouter))
+    jdis = AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable__uset_jouter((this), (p_jouter))
     l_androidTitleProgressBar = p_androidTitleProgressBar
     jdis = Object__init_0((this))
     IF (jexc <> 0) THEN
-        TitleProgressBarPortionSetProgressRunnable__init_2 = 0
+        AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable__init_2 = 0
         EXIT FUNCTION
     END IF
-    jdis = TitleProgressBarPortionSetProgressRunnable__initFields((this))
-            jdis = TitleProgressBarPortionSetProgressRunnable__uset_androidTitleProgressBar((this), (l_androidTitleProgressBar))
-    TitleProgressBarPortionSetProgressRunnable__init_2 = 0
+    jdis = AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable__initFields((this))
+            jdis = AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable__uset_androidTitleProgressBar((this), (l_androidTitleProgressBar))
+    AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TitleProgressBarPortionSetProgressRunnable__new_2&& (p_jouter AS _INTEGER64, p_androidTitleProgressBar AS _INTEGER64)
+FUNCTION AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable__new_2&& (p_jouter AS _INTEGER64, p_androidTitleProgressBar AS _INTEGER64)
     DIM this AS _INTEGER64
-    jdis = TitleProgressBarPortionSetProgressRunnable__clinit
-    this = jnew((jcid_TitleProgressBarPortionSetProgressRunnable), (jsize_TitleProgressBarPortionSetProgressRunnable))
-    jdis = TitleProgressBarPortionSetProgressRunnable__init_2((this), (p_jouter), (p_androidTitleProgressBar))
+    jdis = AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable__clinit
+    this = jnew((jcid_AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable), (jsize_AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable))
+    jdis = AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable__init_2((this), (p_jouter), (p_androidTitleProgressBar))
     IF (jexc <> 0) THEN
-        TitleProgressBarPortionSetProgressRunnable__new_2 = 0
+        AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable__new_2 = 0
         EXIT FUNCTION
     END IF
-    TitleProgressBarPortionSetProgressRunnable__new_2 = this
+    AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable__new_2 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TitleProgressBarPortionSetProgressRunnable__m_run_0&& (this AS _INTEGER64)
+FUNCTION AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable__m_run_0&& (this AS _INTEGER64)
     DIM l_logUtil AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
     DIM l_value AS _INTEGER64
     DIM l_e AS _INTEGER64
             l_logUtil = LogUtil__s_getInstance_0
             IF (jexc <> 0) THEN
-                TitleProgressBarPortionSetProgressRunnable__m_run_0 = 0
+                AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable__m_run_0 = 0
                 EXIT FUNCTION
             END IF
             l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
-                TitleProgressBarPortionSetProgressRunnable__m_run_0 = 0
+                AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable__m_run_0 = 0
                 EXIT FUNCTION
             END IF
             DO
-                l_value = ji((jd2f(jd((jf(jm_getValue_0(TitleProgressBarPortionSetProgressRunnable__uget_androidTitleProgressBar((this)))) + jf(jd2f(jd((jf(jm_getMaxValue_0(TitleProgressBarPortionSetProgressRunnable__uget_androidTitleProgressBar((this)))) / jf(jgetf_portion(TitleProgressBarPortionSetProgressRunnable__uget_androidTitleProgressBar((this)))))))))))))
+                l_value = ji((jd2f(jd((jf(jm_getValue_0(AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable__uget_androidTitleProgressBar((this)))) + jf(jd2f(jd((jf(jm_getMaxValue_0(AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable__uget_androidTitleProgressBar((this)))) / jf(jgetf_portion(AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable__uget_androidTitleProgressBar((this)))))))))))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_onTitleProgressBarSetProgress_1__hI(jgetf_progressActivity(TitleProgressBarPortionSetProgressRunnable__uget_androidTitleProgressBar((this))), (l_value))
+                jdis = jm_onTitleProgressBarSetProgress_1__hI(jgetf_progressActivity(AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable__uget_androidTitleProgressBar((this))), (l_value))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -445,82 +445,82 @@ FUNCTION TitleProgressBarPortionSetProgressRunnable__m_run_0&& (this AS _INTEGER
                 jexc = 0
                 jdis = jm_put_4__hSOSU((l_logUtil), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_RUN((l_commonStrings)), (l_e))
                 IF (jexc <> 0) THEN
-                    TitleProgressBarPortionSetProgressRunnable__m_run_0 = 0
+                    AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable__m_run_0 = 0
                     EXIT FUNCTION
                 END IF
             END IF
             IF (jexc <> 0) THEN
-                TitleProgressBarPortionSetProgressRunnable__m_run_0 = 0
+                AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable__m_run_0 = 0
                 EXIT FUNCTION
             END IF
-    TitleProgressBarPortionSetProgressRunnable__m_run_0 = 0
+    AndroidTitleProgressBar_TitleProgressBarPortionSetProgressRunnable__m_run_0 = 0
     EXIT FUNCTION
 END FUNCTION
-' jclass ShowTitleProgressBarRunnable extends Object implements Runnable
-' jfield ShowTitleProgressBarRunnable jouter androidTitleProgressBar
-' jouter ShowTitleProgressBarRunnable AndroidTitleProgressBar
-DIM SHARED ShowTitleProgressBarRunnable__sinit AS _INTEGER64
-FUNCTION ShowTitleProgressBarRunnable__clinit&&
-    IF (ShowTitleProgressBarRunnable__sinit <> 0) THEN
-        ShowTitleProgressBarRunnable__clinit = 0
+' jclass AndroidTitleProgressBar_ShowTitleProgressBarRunnable extends Object implements Runnable
+' jfield AndroidTitleProgressBar_ShowTitleProgressBarRunnable jouter androidTitleProgressBar
+' jouter AndroidTitleProgressBar_ShowTitleProgressBarRunnable AndroidTitleProgressBar
+DIM SHARED AndroidTitleProgressBar_ShowTitleProgressBarRunnable__sinit AS _INTEGER64
+FUNCTION AndroidTitleProgressBar_ShowTitleProgressBarRunnable__clinit&&
+    IF (AndroidTitleProgressBar_ShowTitleProgressBarRunnable__sinit <> 0) THEN
+        AndroidTitleProgressBar_ShowTitleProgressBarRunnable__clinit = 0
         EXIT FUNCTION
     END IF
-    ShowTitleProgressBarRunnable__sinit = 1
+    AndroidTitleProgressBar_ShowTitleProgressBarRunnable__sinit = 1
     jdis = Object__clinit
-    ShowTitleProgressBarRunnable__clinit = 0
+    AndroidTitleProgressBar_ShowTitleProgressBarRunnable__clinit = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ShowTitleProgressBarRunnable__initFields&& (this AS _INTEGER64)
-    ShowTitleProgressBarRunnable__initFields = 0
+FUNCTION AndroidTitleProgressBar_ShowTitleProgressBarRunnable__initFields&& (this AS _INTEGER64)
+    AndroidTitleProgressBar_ShowTitleProgressBarRunnable__initFields = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ShowTitleProgressBarRunnable__init_2&& (this AS _INTEGER64, p_jouter AS _INTEGER64, p_androidTitleProgressBar AS _INTEGER64)
+FUNCTION AndroidTitleProgressBar_ShowTitleProgressBarRunnable__init_2&& (this AS _INTEGER64, p_jouter AS _INTEGER64, p_androidTitleProgressBar AS _INTEGER64)
     DIM l_androidTitleProgressBar AS _INTEGER64
-    jdis = ShowTitleProgressBarRunnable__uset_jouter((this), (p_jouter))
+    jdis = AndroidTitleProgressBar_ShowTitleProgressBarRunnable__uset_jouter((this), (p_jouter))
     l_androidTitleProgressBar = p_androidTitleProgressBar
     jdis = Object__init_0((this))
     IF (jexc <> 0) THEN
-        ShowTitleProgressBarRunnable__init_2 = 0
+        AndroidTitleProgressBar_ShowTitleProgressBarRunnable__init_2 = 0
         EXIT FUNCTION
     END IF
-    jdis = ShowTitleProgressBarRunnable__initFields((this))
-            jdis = ShowTitleProgressBarRunnable__uset_androidTitleProgressBar((this), (l_androidTitleProgressBar))
-    ShowTitleProgressBarRunnable__init_2 = 0
+    jdis = AndroidTitleProgressBar_ShowTitleProgressBarRunnable__initFields((this))
+            jdis = AndroidTitleProgressBar_ShowTitleProgressBarRunnable__uset_androidTitleProgressBar((this), (l_androidTitleProgressBar))
+    AndroidTitleProgressBar_ShowTitleProgressBarRunnable__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ShowTitleProgressBarRunnable__new_2&& (p_jouter AS _INTEGER64, p_androidTitleProgressBar AS _INTEGER64)
+FUNCTION AndroidTitleProgressBar_ShowTitleProgressBarRunnable__new_2&& (p_jouter AS _INTEGER64, p_androidTitleProgressBar AS _INTEGER64)
     DIM this AS _INTEGER64
-    jdis = ShowTitleProgressBarRunnable__clinit
-    this = jnew((jcid_ShowTitleProgressBarRunnable), (jsize_ShowTitleProgressBarRunnable))
-    jdis = ShowTitleProgressBarRunnable__init_2((this), (p_jouter), (p_androidTitleProgressBar))
+    jdis = AndroidTitleProgressBar_ShowTitleProgressBarRunnable__clinit
+    this = jnew((jcid_AndroidTitleProgressBar_ShowTitleProgressBarRunnable), (jsize_AndroidTitleProgressBar_ShowTitleProgressBarRunnable))
+    jdis = AndroidTitleProgressBar_ShowTitleProgressBarRunnable__init_2((this), (p_jouter), (p_androidTitleProgressBar))
     IF (jexc <> 0) THEN
-        ShowTitleProgressBarRunnable__new_2 = 0
+        AndroidTitleProgressBar_ShowTitleProgressBarRunnable__new_2 = 0
         EXIT FUNCTION
     END IF
-    ShowTitleProgressBarRunnable__new_2 = this
+    AndroidTitleProgressBar_ShowTitleProgressBarRunnable__new_2 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ShowTitleProgressBarRunnable__m_run_0&& (this AS _INTEGER64)
+FUNCTION AndroidTitleProgressBar_ShowTitleProgressBarRunnable__m_run_0&& (this AS _INTEGER64)
     DIM l_logUtil AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
     DIM l_maxValue AS _INTEGER64
     DIM l_e AS _INTEGER64
             l_logUtil = LogUtil__s_getInstance_0
             IF (jexc <> 0) THEN
-                ShowTitleProgressBarRunnable__m_run_0 = 0
+                AndroidTitleProgressBar_ShowTitleProgressBarRunnable__m_run_0 = 0
                 EXIT FUNCTION
             END IF
             l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
-                ShowTitleProgressBarRunnable__m_run_0 = 0
+                AndroidTitleProgressBar_ShowTitleProgressBarRunnable__m_run_0 = 0
                 EXIT FUNCTION
             END IF
             DO
-                l_maxValue = jr_d2i(jm_getMaxValue_0(ShowTitleProgressBarRunnable__uget_androidTitleProgressBar((this))))
+                l_maxValue = jr_d2i(jm_getMaxValue_0(AndroidTitleProgressBar_ShowTitleProgressBarRunnable__uget_androidTitleProgressBar((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_onShowTitleProgressBar_2__hIZ(jgetf_progressActivity(ShowTitleProgressBarRunnable__uget_androidTitleProgressBar((this))), (l_maxValue), 0)
+                jdis = jm_onShowTitleProgressBar_2__hIZ(jgetf_progressActivity(AndroidTitleProgressBar_ShowTitleProgressBarRunnable__uget_androidTitleProgressBar((this))), (l_maxValue), 0)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -531,77 +531,77 @@ FUNCTION ShowTitleProgressBarRunnable__m_run_0&& (this AS _INTEGER64)
                 jexc = 0
                 jdis = jm_put_4__hSOSU((l_logUtil), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_RUN((l_commonStrings)), (l_e))
                 IF (jexc <> 0) THEN
-                    ShowTitleProgressBarRunnable__m_run_0 = 0
+                    AndroidTitleProgressBar_ShowTitleProgressBarRunnable__m_run_0 = 0
                     EXIT FUNCTION
                 END IF
             END IF
             IF (jexc <> 0) THEN
-                ShowTitleProgressBarRunnable__m_run_0 = 0
+                AndroidTitleProgressBar_ShowTitleProgressBarRunnable__m_run_0 = 0
                 EXIT FUNCTION
             END IF
-    ShowTitleProgressBarRunnable__m_run_0 = 0
+    AndroidTitleProgressBar_ShowTitleProgressBarRunnable__m_run_0 = 0
     EXIT FUNCTION
 END FUNCTION
-' jclass DismissTitleProgressBarRunnable extends Object implements Runnable
-' jfield DismissTitleProgressBarRunnable jouter androidTitleProgressBar
-' jouter DismissTitleProgressBarRunnable AndroidTitleProgressBar
-DIM SHARED DismissTitleProgressBarRunnable__sinit AS _INTEGER64
-FUNCTION DismissTitleProgressBarRunnable__clinit&&
-    IF (DismissTitleProgressBarRunnable__sinit <> 0) THEN
-        DismissTitleProgressBarRunnable__clinit = 0
+' jclass AndroidTitleProgressBar_DismissTitleProgressBarRunnable extends Object implements Runnable
+' jfield AndroidTitleProgressBar_DismissTitleProgressBarRunnable jouter androidTitleProgressBar
+' jouter AndroidTitleProgressBar_DismissTitleProgressBarRunnable AndroidTitleProgressBar
+DIM SHARED AndroidTitleProgressBar_DismissTitleProgressBarRunnable__sinit AS _INTEGER64
+FUNCTION AndroidTitleProgressBar_DismissTitleProgressBarRunnable__clinit&&
+    IF (AndroidTitleProgressBar_DismissTitleProgressBarRunnable__sinit <> 0) THEN
+        AndroidTitleProgressBar_DismissTitleProgressBarRunnable__clinit = 0
         EXIT FUNCTION
     END IF
-    DismissTitleProgressBarRunnable__sinit = 1
+    AndroidTitleProgressBar_DismissTitleProgressBarRunnable__sinit = 1
     jdis = Object__clinit
-    DismissTitleProgressBarRunnable__clinit = 0
+    AndroidTitleProgressBar_DismissTitleProgressBarRunnable__clinit = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DismissTitleProgressBarRunnable__initFields&& (this AS _INTEGER64)
-    DismissTitleProgressBarRunnable__initFields = 0
+FUNCTION AndroidTitleProgressBar_DismissTitleProgressBarRunnable__initFields&& (this AS _INTEGER64)
+    AndroidTitleProgressBar_DismissTitleProgressBarRunnable__initFields = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DismissTitleProgressBarRunnable__init_2&& (this AS _INTEGER64, p_jouter AS _INTEGER64, p_androidTitleProgressBar AS _INTEGER64)
+FUNCTION AndroidTitleProgressBar_DismissTitleProgressBarRunnable__init_2&& (this AS _INTEGER64, p_jouter AS _INTEGER64, p_androidTitleProgressBar AS _INTEGER64)
     DIM l_androidTitleProgressBar AS _INTEGER64
-    jdis = DismissTitleProgressBarRunnable__uset_jouter((this), (p_jouter))
+    jdis = AndroidTitleProgressBar_DismissTitleProgressBarRunnable__uset_jouter((this), (p_jouter))
     l_androidTitleProgressBar = p_androidTitleProgressBar
     jdis = Object__init_0((this))
     IF (jexc <> 0) THEN
-        DismissTitleProgressBarRunnable__init_2 = 0
+        AndroidTitleProgressBar_DismissTitleProgressBarRunnable__init_2 = 0
         EXIT FUNCTION
     END IF
-    jdis = DismissTitleProgressBarRunnable__initFields((this))
-            jdis = DismissTitleProgressBarRunnable__uset_androidTitleProgressBar((this), (l_androidTitleProgressBar))
-    DismissTitleProgressBarRunnable__init_2 = 0
+    jdis = AndroidTitleProgressBar_DismissTitleProgressBarRunnable__initFields((this))
+            jdis = AndroidTitleProgressBar_DismissTitleProgressBarRunnable__uset_androidTitleProgressBar((this), (l_androidTitleProgressBar))
+    AndroidTitleProgressBar_DismissTitleProgressBarRunnable__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DismissTitleProgressBarRunnable__new_2&& (p_jouter AS _INTEGER64, p_androidTitleProgressBar AS _INTEGER64)
+FUNCTION AndroidTitleProgressBar_DismissTitleProgressBarRunnable__new_2&& (p_jouter AS _INTEGER64, p_androidTitleProgressBar AS _INTEGER64)
     DIM this AS _INTEGER64
-    jdis = DismissTitleProgressBarRunnable__clinit
-    this = jnew((jcid_DismissTitleProgressBarRunnable), (jsize_DismissTitleProgressBarRunnable))
-    jdis = DismissTitleProgressBarRunnable__init_2((this), (p_jouter), (p_androidTitleProgressBar))
+    jdis = AndroidTitleProgressBar_DismissTitleProgressBarRunnable__clinit
+    this = jnew((jcid_AndroidTitleProgressBar_DismissTitleProgressBarRunnable), (jsize_AndroidTitleProgressBar_DismissTitleProgressBarRunnable))
+    jdis = AndroidTitleProgressBar_DismissTitleProgressBarRunnable__init_2((this), (p_jouter), (p_androidTitleProgressBar))
     IF (jexc <> 0) THEN
-        DismissTitleProgressBarRunnable__new_2 = 0
+        AndroidTitleProgressBar_DismissTitleProgressBarRunnable__new_2 = 0
         EXIT FUNCTION
     END IF
-    DismissTitleProgressBarRunnable__new_2 = this
+    AndroidTitleProgressBar_DismissTitleProgressBarRunnable__new_2 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DismissTitleProgressBarRunnable__m_run_0&& (this AS _INTEGER64)
+FUNCTION AndroidTitleProgressBar_DismissTitleProgressBarRunnable__m_run_0&& (this AS _INTEGER64)
     DIM l_logUtil AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
     DIM l_e AS _INTEGER64
             l_logUtil = LogUtil__s_getInstance_0
             IF (jexc <> 0) THEN
-                DismissTitleProgressBarRunnable__m_run_0 = 0
+                AndroidTitleProgressBar_DismissTitleProgressBarRunnable__m_run_0 = 0
                 EXIT FUNCTION
             END IF
             l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
-                DismissTitleProgressBarRunnable__m_run_0 = 0
+                AndroidTitleProgressBar_DismissTitleProgressBarRunnable__m_run_0 = 0
                 EXIT FUNCTION
             END IF
             DO
-                jdis = jm_onDismissTitleProgressBar_0(jgetf_progressActivity(DismissTitleProgressBarRunnable__uget_androidTitleProgressBar((this))))
+                jdis = jm_onDismissTitleProgressBar_0(jgetf_progressActivity(AndroidTitleProgressBar_DismissTitleProgressBarRunnable__uget_androidTitleProgressBar((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -612,15 +612,15 @@ FUNCTION DismissTitleProgressBarRunnable__m_run_0&& (this AS _INTEGER64)
                 jexc = 0
                 jdis = jm_put_4__hSOSU((l_logUtil), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_RUN((l_commonStrings)), (l_e))
                 IF (jexc <> 0) THEN
-                    DismissTitleProgressBarRunnable__m_run_0 = 0
+                    AndroidTitleProgressBar_DismissTitleProgressBarRunnable__m_run_0 = 0
                     EXIT FUNCTION
                 END IF
             END IF
             IF (jexc <> 0) THEN
-                DismissTitleProgressBarRunnable__m_run_0 = 0
+                AndroidTitleProgressBar_DismissTitleProgressBarRunnable__m_run_0 = 0
                 EXIT FUNCTION
             END IF
-    DismissTitleProgressBarRunnable__m_run_0 = 0
+    AndroidTitleProgressBar_DismissTitleProgressBarRunnable__m_run_0 = 0
     EXIT FUNCTION
 END FUNCTION
 

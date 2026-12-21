@@ -315,20 +315,20 @@ FUNCTION WindowsHardware__m_toString_0&& (this AS _INTEGER64)
     WindowsHardware__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WindowsHardware__m_compareTo_1__pO&& (this AS _INTEGER64, p_hardwareInterface AS _INTEGER64)
+FUNCTION WindowsHardware__m_compareTo_1__pO__xHardwareInterface&& (this AS _INTEGER64, p_hardwareInterface AS _INTEGER64)
     DIM l_hardwareInterface AS _INTEGER64
     l_hardwareInterface = p_hardwareInterface
-        WindowsHardware__m_compareTo_1__pO = 1
+        WindowsHardware__m_compareTo_1__pO__xHardwareInterface = 1
         EXIT FUNCTION
-    WindowsHardware__m_compareTo_1__pO = 0
+    WindowsHardware__m_compareTo_1__pO__xHardwareInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WindowsHardware__m_difference_1__pO&& (this AS _INTEGER64, p_hardwareInterface AS _INTEGER64)
+FUNCTION WindowsHardware__m_difference_1__pO__xHardwareInterface&& (this AS _INTEGER64, p_hardwareInterface AS _INTEGER64)
     DIM l_hardwareInterface AS _INTEGER64
     l_hardwareInterface = p_hardwareInterface
-        WindowsHardware__m_difference_1__pO = jgetf_NULL_TABLE(StdUtil__s_getInstance_0)
+        WindowsHardware__m_difference_1__pO__xHardwareInterface = jgetf_NULL_TABLE(StdUtil__s_getInstance_0)
         EXIT FUNCTION
-    WindowsHardware__m_difference_1__pO = 0
+    WindowsHardware__m_difference_1__pO__xHardwareInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -70,7 +70,7 @@ FUNCTION CreateUserFactory__s_getInstance_1__pO&& (p_hashMap AS _INTEGER64)
                     CreateUserFactory__s_getInstance_1__pO = 0
                     EXIT FUNCTION
                 END IF
-                CreateUserFactory__s_getInstance_1__pO = jm_getInstance_1__hO(jm_getUserFactory_0((l_role)), (l_hashMap))
+                CreateUserFactory__s_getInstance_1__pO = jm_getInstance_1__hO__xHashMap(jm_getUserFactory_0((l_role)), (l_hashMap))
                 EXIT FUNCTION
             ELSE
                 jdis = jthrow(Exception__new_1(jr_str("No Role Specified")))

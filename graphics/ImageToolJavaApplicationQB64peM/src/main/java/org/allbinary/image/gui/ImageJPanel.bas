@@ -86,23 +86,23 @@ FUNCTION ImageJPanel__new_1&& (p_bufferedImage AS _INTEGER64)
     ImageJPanel__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageJPanel__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION ImageJPanel__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
         IF (jnot(ImageJPanel__uget_isDrawn((this))) <> 0) THEN
             jdis = jm_putF_3__hSOS(ImageJPanel__uget_logUtil((this)), jgetf_START(ImageJPanel__uget_commonStrings((this))), (this), jgetf_PAINT(ImageJPanel__uget_canvasStrings((this))))
             IF (jexc <> 0) THEN
-                ImageJPanel__m_paint_1__pO = 0
+                ImageJPanel__m_paint_1__pO__xGraphics = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_drawImage_6__hOIIUUN((l_graphics), ImageJPanel__uget_bufferedImage((this)), 0, 0, jm_getWidth_1__hN(ImageJPanel__uget_bufferedImage((this)), 0), jm_getHeight_1__hN(ImageJPanel__uget_bufferedImage((this)), 0), 0)
             IF (jexc <> 0) THEN
-                ImageJPanel__m_paint_1__pO = 0
+                ImageJPanel__m_paint_1__pO__xGraphics = 0
                 EXIT FUNCTION
             END IF
             jdis = ImageJPanel__uset_isDrawn((this), 1)
         END IF
-    ImageJPanel__m_paint_1__pO = 0
+    ImageJPanel__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageJPanel__m_initComponents_0&& (this AS _INTEGER64)
@@ -112,7 +112,7 @@ FUNCTION ImageJPanel__m_initComponents_0&& (this AS _INTEGER64)
             ImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setLayout_1__hO((this), (l_layout))
+        jdis = jm_setLayout_1__hO__xGroupLayout((this), (l_layout))
         IF (jexc <> 0) THEN
             ImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION

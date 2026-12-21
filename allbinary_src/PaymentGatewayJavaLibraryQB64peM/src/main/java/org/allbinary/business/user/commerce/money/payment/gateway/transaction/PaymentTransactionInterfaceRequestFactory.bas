@@ -83,7 +83,7 @@ FUNCTION PaymentTransactionInterfaceRequestFactory__new_0&&
     PaymentTransactionInterfaceRequestFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PaymentTransactionInterfaceRequestFactory__m_getInstance_1__pO&& (this AS _INTEGER64, p_transformInfoInterface AS _INTEGER64)
+FUNCTION PaymentTransactionInterfaceRequestFactory__m_getInstance_1__pO__xTransformInfoInterface&& (this AS _INTEGER64, p_transformInfoInterface AS _INTEGER64)
     DIM l_transformInfoInterface AS _INTEGER64
     DIM l_httpTransformInfoInterface AS _INTEGER64
     DIM l_pageContext AS _INTEGER64
@@ -115,7 +115,7 @@ FUNCTION PaymentTransactionInterfaceRequestFactory__m_getInstance_1__pO&& (this 
                 EXIT DO
             END IF
             IF ((l_command <> 0) _ANDALSO (jm_compareTo_1__hS((l_command), GLOBALS2__sget_AUTHORIZEFORMEVALBODYONERROR) = 0)) THEN
-                PaymentTransactionInterfaceRequestFactory__m_getInstance_1__pO = jm_generateFromTestData_1__hO((this), (l_transformInfoInterface))
+                PaymentTransactionInterfaceRequestFactory__m_getInstance_1__pO__xTransformInfoInterface = jm_generateFromTestData_1__hO__xTransformInfoInterface((this), (l_transformInfoInterface))
                 EXIT FUNCTION
             ELSE
                 l_propertiesHashMap = jm_getPropertiesHashMap_0((l_httpTransformInfoInterface))
@@ -158,7 +158,7 @@ FUNCTION PaymentTransactionInterfaceRequestFactory__m_getInstance_1__pO&& (this 
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_setPaymentInfo_1__hO((l_orderReview), (l_orderPaymentInfo))
+                jdis = jm_setPaymentInfo_1__hO__xPayment((l_orderReview), (l_orderPaymentInfo))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -168,11 +168,11 @@ FUNCTION PaymentTransactionInterfaceRequestFactory__m_getInstance_1__pO&& (this 
                         EXIT DO
                     END IF
                 END IF
-                l_paymentTransactionInterface = jm_getInstance_1__hO(PaymentTransactionInterfaceFactory__s_getInstance_0, (l_orderReview))
+                l_paymentTransactionInterface = jm_getInstance_1__hO__xOrderHistory(PaymentTransactionInterfaceFactory__s_getInstance_0, (l_orderReview))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                PaymentTransactionInterfaceRequestFactory__m_getInstance_1__pO = l_paymentTransactionInterface
+                PaymentTransactionInterfaceRequestFactory__m_getInstance_1__pO__xTransformInfoInterface = l_paymentTransactionInterface
                 EXIT FUNCTION
             END IF
             EXIT DO
@@ -183,24 +183,24 @@ FUNCTION PaymentTransactionInterfaceRequestFactory__m_getInstance_1__pO&& (this 
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PAYMENTERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(PaymentTransactionInterfaceRequestFactory__uget_logUtil((this)), jgetf_EXCEPTION(PaymentTransactionInterfaceRequestFactory__uget_commonStrings((this))), (this), jr_str("getPaymentTransactionInterface()"), (l_e))
                 IF (jexc <> 0) THEN
-                    PaymentTransactionInterfaceRequestFactory__m_getInstance_1__pO = 0
+                    PaymentTransactionInterfaceRequestFactory__m_getInstance_1__pO__xTransformInfoInterface = 0
                     EXIT FUNCTION
                 END IF
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
-                PaymentTransactionInterfaceRequestFactory__m_getInstance_1__pO = 0
+                PaymentTransactionInterfaceRequestFactory__m_getInstance_1__pO__xTransformInfoInterface = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            PaymentTransactionInterfaceRequestFactory__m_getInstance_1__pO = 0
+            PaymentTransactionInterfaceRequestFactory__m_getInstance_1__pO__xTransformInfoInterface = 0
             EXIT FUNCTION
         END IF
-    PaymentTransactionInterfaceRequestFactory__m_getInstance_1__pO = 0
+    PaymentTransactionInterfaceRequestFactory__m_getInstance_1__pO__xTransformInfoInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PaymentTransactionInterfaceRequestFactory__m_generateFromTestData_1__pO&& (this AS _INTEGER64, p_transformInfoInterface AS _INTEGER64)
+FUNCTION PaymentTransactionInterfaceRequestFactory__m_generateFromTestData_1__pO__xTransformInfoInterface&& (this AS _INTEGER64, p_transformInfoInterface AS _INTEGER64)
     DIM l_transformInfoInterface AS _INTEGER64
     DIM l_httpTransformInfoInterface AS _INTEGER64
     DIM l_propertiesHashMap AS _INTEGER64
@@ -425,11 +425,11 @@ FUNCTION PaymentTransactionInterfaceRequestFactory__m_generateFromTestData_1__pO
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_setTotal_1__hO((l_orderReview), Money__new_1((l_amount)))
+                jdis = jm_setTotal_1__hO__xMoney((l_orderReview), Money__new_1((l_amount)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_setBillingAddress_1__hO((l_orderReview), (l_streetAddress))
+                jdis = jm_setBillingAddress_1__hO__xStreetAddress((l_orderReview), (l_streetAddress))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -439,15 +439,15 @@ FUNCTION PaymentTransactionInterfaceRequestFactory__m_generateFromTestData_1__pO
                     EXIT DO
                 END IF
             END IF
-            jdis = jm_setPaymentInfo_1__hO((l_orderReview), (l_payment))
+            jdis = jm_setPaymentInfo_1__hO__xPayment((l_orderReview), (l_payment))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_paymentTransactionInterface = jm_getInstance_1__hO(PaymentTransactionInterfaceFactory__s_getInstance_0, (l_orderReview))
+            l_paymentTransactionInterface = jm_getInstance_1__hO__xOrderHistory(PaymentTransactionInterfaceFactory__s_getInstance_0, (l_orderReview))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            PaymentTransactionInterfaceRequestFactory__m_generateFromTestData_1__pO = l_paymentTransactionInterface
+            PaymentTransactionInterfaceRequestFactory__m_generateFromTestData_1__pO__xTransformInfoInterface = l_paymentTransactionInterface
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -457,21 +457,21 @@ FUNCTION PaymentTransactionInterfaceRequestFactory__m_generateFromTestData_1__pO
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PAYMENTERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(PaymentTransactionInterfaceRequestFactory__uget_logUtil((this)), jgetf_EXCEPTION(PaymentTransactionInterfaceRequestFactory__uget_commonStrings((this))), (this), jr_str("generatePaymentTransactionInterfaceFromTestData()"), (l_e))
                 IF (jexc <> 0) THEN
-                    PaymentTransactionInterfaceRequestFactory__m_generateFromTestData_1__pO = 0
+                    PaymentTransactionInterfaceRequestFactory__m_generateFromTestData_1__pO__xTransformInfoInterface = 0
                     EXIT FUNCTION
                 END IF
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
-                PaymentTransactionInterfaceRequestFactory__m_generateFromTestData_1__pO = 0
+                PaymentTransactionInterfaceRequestFactory__m_generateFromTestData_1__pO__xTransformInfoInterface = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            PaymentTransactionInterfaceRequestFactory__m_generateFromTestData_1__pO = 0
+            PaymentTransactionInterfaceRequestFactory__m_generateFromTestData_1__pO__xTransformInfoInterface = 0
             EXIT FUNCTION
         END IF
-    PaymentTransactionInterfaceRequestFactory__m_generateFromTestData_1__pO = 0
+    PaymentTransactionInterfaceRequestFactory__m_generateFromTestData_1__pO__xTransformInfoInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

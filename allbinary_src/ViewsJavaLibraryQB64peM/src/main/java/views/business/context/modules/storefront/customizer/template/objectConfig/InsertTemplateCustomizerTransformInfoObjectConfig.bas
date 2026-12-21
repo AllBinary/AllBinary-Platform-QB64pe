@@ -164,13 +164,13 @@ FUNCTION InsertTemplateCustomizerTransformInfoObjectConfig__m_set_1__pS&& (this 
                 EXIT FUNCTION
             END IF
             IF (l_componentNode <> 0) THEN
-                jdis = jm_removeChild_1__hO((l_document), (l_componentNode))
+                jdis = jm_removeChild_1__hO__xNode((l_document), (l_componentNode))
                 IF (jexc <> 0) THEN
                     InsertTemplateCustomizerTransformInfoObjectConfig__m_set_1__pS = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            jdis = jm_appendChild_1__hU(jm_item_1__hI((l_parentComponentsNodeList), 0), jm_toXmlNode_1__hO(TransformInfoDomNodeView__new_1((l_aParentViewName)), (l_document)))
+            jdis = jm_appendChild_1__hU(jm_item_1__hI((l_parentComponentsNodeList), 0), jm_toXmlNode_1__hO__xDocument(TransformInfoDomNodeView__new_1((l_aParentViewName)), (l_document)))
             IF (jexc <> 0) THEN
                 InsertTemplateCustomizerTransformInfoObjectConfig__m_set_1__pS = 0
                 EXIT FUNCTION
@@ -193,7 +193,7 @@ FUNCTION InsertTemplateCustomizerTransformInfoObjectConfig__m_set_1__pS&& (this 
                 InsertTemplateCustomizerTransformInfoObjectConfig__m_set_1__pS = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_appendChild_1__hO((l_objectConfigNode), (l_parentComponentsNode))
+            jdis = jm_appendChild_1__hO__xNode((l_objectConfigNode), (l_parentComponentsNode))
             IF (jexc <> 0) THEN
                 InsertTemplateCustomizerTransformInfoObjectConfig__m_set_1__pS = 0
                 EXIT FUNCTION
@@ -203,7 +203,7 @@ FUNCTION InsertTemplateCustomizerTransformInfoObjectConfig__m_set_1__pS&& (this 
                 InsertTemplateCustomizerTransformInfoObjectConfig__m_set_1__pS = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_appendChild_1__hU((l_parentComponentsNode), jm_toXmlNode_1__hO((l_transformInfoDomNodeView), (l_document)))
+            jdis = jm_appendChild_1__hU((l_parentComponentsNode), jm_toXmlNode_1__hO__xDocument((l_transformInfoDomNodeView), (l_document)))
             IF (jexc <> 0) THEN
                 InsertTemplateCustomizerTransformInfoObjectConfig__m_set_1__pS = 0
                 EXIT FUNCTION

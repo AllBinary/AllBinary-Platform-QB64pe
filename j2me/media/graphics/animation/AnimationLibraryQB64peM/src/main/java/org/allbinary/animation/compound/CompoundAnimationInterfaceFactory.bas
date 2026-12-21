@@ -92,7 +92,7 @@ FUNCTION CompoundAnimationInterfaceFactory__m_getInstance_1__pI&& (this AS _INTE
             CompoundAnimationInterfaceFactory__m_getInstance_1__pI = 0
             EXIT FUNCTION
         END IF
-        CompoundAnimationInterfaceFactory__m_getInstance_1__pI = jm_createAnimation_1__hA((this), (l_animationInterfaceArray))
+        CompoundAnimationInterfaceFactory__m_getInstance_1__pI = jm_createAnimation_1__hA__xAnimationA((this), (l_animationInterfaceArray))
         EXIT FUNCTION
     CompoundAnimationInterfaceFactory__m_getInstance_1__pI = 0
     EXIT FUNCTION
@@ -105,12 +105,12 @@ FUNCTION CompoundAnimationInterfaceFactory__m_createArray_1__pI&& (this AS _INTE
     CompoundAnimationInterfaceFactory__m_createArray_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CompoundAnimationInterfaceFactory__m_createAnimation_1__pA&& (this AS _INTEGER64, p_animationInterfaceArray AS _INTEGER64)
+FUNCTION CompoundAnimationInterfaceFactory__m_createAnimation_1__pA__xAnimationA&& (this AS _INTEGER64, p_animationInterfaceArray AS _INTEGER64)
     DIM l_animationInterfaceArray AS _INTEGER64
     l_animationInterfaceArray = p_animationInterfaceArray
-        CompoundAnimationInterfaceFactory__m_createAnimation_1__pA = jm_getInstance_1__hI(NullAnimationFactory__s_getFactoryInstance_0, 0)
+        CompoundAnimationInterfaceFactory__m_createAnimation_1__pA__xAnimationA = jm_getInstance_1__hI(NullAnimationFactory__s_getFactoryInstance_0, 0)
         EXIT FUNCTION
-    CompoundAnimationInterfaceFactory__m_createAnimation_1__pA = 0
+    CompoundAnimationInterfaceFactory__m_createAnimation_1__pA__xAnimationA = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CompoundAnimationInterfaceFactory__m_getBasicAnimationInterfaceFactoryInterfaceArray_0&& (this AS _INTEGER64)
@@ -119,7 +119,7 @@ FUNCTION CompoundAnimationInterfaceFactory__m_getBasicAnimationInterfaceFactoryI
     CompoundAnimationInterfaceFactory__m_getBasicAnimationInterfaceFactoryInterfaceArray_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CompoundAnimationInterfaceFactory__m_setInitialScale_1__pO&& (this AS _INTEGER64, p_scaleProperties AS _INTEGER64)
+FUNCTION CompoundAnimationInterfaceFactory__m_setInitialScale_1__pO__xScaleProperties&& (this AS _INTEGER64, p_scaleProperties AS _INTEGER64)
     DIM l_scaleProperties AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
@@ -137,16 +137,16 @@ FUNCTION CompoundAnimationInterfaceFactory__m_setInitialScale_1__pO&& (this AS _
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
-            jdis = jm_setInitialScale_1__hO(jr_aget(CompoundAnimationInterfaceFactory__uget_basicAnimationInterfaceFactoryInterfaceArrayP((this)), (l_index)), (l_scaleProperties))
+            jdis = jm_setInitialScale_1__hO__xScaleProperties(jr_aget(CompoundAnimationInterfaceFactory__uget_basicAnimationInterfaceFactoryInterfaceArrayP((this)), (l_index)), (l_scaleProperties))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            CompoundAnimationInterfaceFactory__m_setInitialScale_1__pO = 0
+            CompoundAnimationInterfaceFactory__m_setInitialScale_1__pO__xScaleProperties = 0
             EXIT FUNCTION
         END IF
-    CompoundAnimationInterfaceFactory__m_setInitialScale_1__pO = 0
+    CompoundAnimationInterfaceFactory__m_setInitialScale_1__pO__xScaleProperties = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -63,26 +63,26 @@ FUNCTION WaypointInfoHudPaintable__new_0&&
     WaypointInfoHudPaintable__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WaypointInfoHudPaintable__m_updateMeasurement_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION WaypointInfoHudPaintable__m_updateMeasurement_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_font AS _INTEGER64
     l_graphics = p_graphics
-        jdis = SelectionHudPaintable__m_updateMeasurement_1__hO((this), (l_graphics))
+        jdis = SelectionHudPaintable__m_updateMeasurement_1__hO__xGraphics((this), (l_graphics))
         IF (jexc <> 0) THEN
-            WaypointInfoHudPaintable__m_updateMeasurement_1__pO = 0
+            WaypointInfoHudPaintable__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_font = jm_getFont_0((l_graphics))
         IF (jexc <> 0) THEN
-            WaypointInfoHudPaintable__m_updateMeasurement_1__pO = 0
+            WaypointInfoHudPaintable__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = WaypointInfoHudPaintable__uset_textLine2Y((this), (ji((WaypointInfoHudPaintable__uget_y((this)) + jm_getHeight_0((l_font))))))
         IF (jexc <> 0) THEN
-            WaypointInfoHudPaintable__m_updateMeasurement_1__pO = 0
+            WaypointInfoHudPaintable__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    WaypointInfoHudPaintable__m_updateMeasurement_1__pO = 0
+    WaypointInfoHudPaintable__m_updateMeasurement_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION WaypointInfoHudPaintable__m_updateSelectionInfo_0&& (this AS _INTEGER64)
@@ -106,11 +106,11 @@ FUNCTION WaypointInfoHudPaintable__m_updateSelectionInfo_0&& (this AS _INTEGER64
     WaypointInfoHudPaintable__m_updateSelectionInfo_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WaypointInfoHudPaintable__m_setRtsLayer_1__pO&& (this AS _INTEGER64, p_rtsLayer AS _INTEGER64)
+FUNCTION WaypointInfoHudPaintable__m_setRtsLayer_1__pO__xRTSLayer&& (this AS _INTEGER64, p_rtsLayer AS _INTEGER64)
     DIM l_rtsLayer AS _INTEGER64
     l_rtsLayer = p_rtsLayer
         jdis = WaypointInfoHudPaintable__uset_rtsLayerP((this), (l_rtsLayer))
-    WaypointInfoHudPaintable__m_setRtsLayer_1__pO = 0
+    WaypointInfoHudPaintable__m_setRtsLayer_1__pO__xRTSLayer = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION WaypointInfoHudPaintable__m_getRtsLayer_0&& (this AS _INTEGER64)
@@ -119,25 +119,25 @@ FUNCTION WaypointInfoHudPaintable__m_getRtsLayer_0&& (this AS _INTEGER64)
     WaypointInfoHudPaintable__m_getRtsLayer_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WaypointInfoHudPaintable__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION WaypointInfoHudPaintable__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-        jdis = SelectionHudPaintable__m_paint_1__hO((this), (l_graphics))
+        jdis = SelectionHudPaintable__m_paint_1__hO__xGraphics((this), (l_graphics))
         IF (jexc <> 0) THEN
-            WaypointInfoHudPaintable__m_paint_1__pO = 0
+            WaypointInfoHudPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_paint_2__hOI(WaypointInfoHudPaintable__uget_keyvalueDrawString((this)), (l_graphics), WaypointInfoHudPaintable__uget_textLine2Y((this)))
+        jdis = jm_paint_2__hOI__xGraphics_int(WaypointInfoHudPaintable__uget_keyvalueDrawString((this)), (l_graphics), WaypointInfoHudPaintable__uget_textLine2Y((this)))
         IF (jexc <> 0) THEN
-            WaypointInfoHudPaintable__m_paint_1__pO = 0
+            WaypointInfoHudPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = jm_paintXY_3__hOUU(jm_getAnimationInterface_0((this)), (l_graphics), WaypointInfoHudPaintable__uget_imageX((this)), WaypointInfoHudPaintable__uget_y((this)))
         IF (jexc <> 0) THEN
-            WaypointInfoHudPaintable__m_paint_1__pO = 0
+            WaypointInfoHudPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    WaypointInfoHudPaintable__m_paint_1__pO = 0
+    WaypointInfoHudPaintable__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 

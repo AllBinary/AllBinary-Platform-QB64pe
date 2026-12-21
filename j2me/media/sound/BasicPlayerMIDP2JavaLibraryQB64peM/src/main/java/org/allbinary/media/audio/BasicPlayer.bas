@@ -105,28 +105,28 @@ FUNCTION BasicPlayer__m_close_0&& (this AS _INTEGER64)
     BasicPlayer__m_close_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicPlayer__m_addPlayerListener_1__pO&& (this AS _INTEGER64, p_playerListener AS _INTEGER64)
+FUNCTION BasicPlayer__m_addPlayerListener_1__pO__xPlayerListener&& (this AS _INTEGER64, p_playerListener AS _INTEGER64)
     DIM l_playerListener AS _INTEGER64
     l_playerListener = p_playerListener
-        IF (jnot(jm_contains_1__hO(BasicPlayer__uget_listenersList((this)), (l_playerListener))) <> 0) THEN
-            jdis = jm_add_1__hO(BasicPlayer__uget_listenersList((this)), (l_playerListener))
+        IF (jnot(jm_contains_1__hO__xPlayerListener(BasicPlayer__uget_listenersList((this)), (l_playerListener))) <> 0) THEN
+            jdis = jm_add_1__hO__xPlayerListener(BasicPlayer__uget_listenersList((this)), (l_playerListener))
             IF (jexc <> 0) THEN
-                BasicPlayer__m_addPlayerListener_1__pO = 0
+                BasicPlayer__m_addPlayerListener_1__pO__xPlayerListener = 0
                 EXIT FUNCTION
             END IF
         END IF
-    BasicPlayer__m_addPlayerListener_1__pO = 0
+    BasicPlayer__m_addPlayerListener_1__pO__xPlayerListener = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicPlayer__m_removePlayerListener_1__pO&& (this AS _INTEGER64, p_playerListener AS _INTEGER64)
+FUNCTION BasicPlayer__m_removePlayerListener_1__pO__xPlayerListener&& (this AS _INTEGER64, p_playerListener AS _INTEGER64)
     DIM l_playerListener AS _INTEGER64
     l_playerListener = p_playerListener
-        jdis = jm_remove_1__hO(BasicPlayer__uget_listenersList((this)), (l_playerListener))
+        jdis = jm_remove_1__hO__xPlayerListener(BasicPlayer__uget_listenersList((this)), (l_playerListener))
         IF (jexc <> 0) THEN
-            BasicPlayer__m_removePlayerListener_1__pO = 0
+            BasicPlayer__m_removePlayerListener_1__pO__xPlayerListener = 0
             EXIT FUNCTION
         END IF
-    BasicPlayer__m_removePlayerListener_1__pO = 0
+    BasicPlayer__m_removePlayerListener_1__pO__xPlayerListener = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicPlayer__m_getState_0&& (this AS _INTEGER64)
@@ -160,11 +160,11 @@ FUNCTION BasicPlayer__m_getTimeBase_0&& (this AS _INTEGER64)
     BasicPlayer__m_getTimeBase_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicPlayer__m_setTimeBase_1__pO&& (this AS _INTEGER64, p_timeBase AS _INTEGER64)
+FUNCTION BasicPlayer__m_setTimeBase_1__pO__xTimeBase&& (this AS _INTEGER64, p_timeBase AS _INTEGER64)
     DIM l_timeBase AS _INTEGER64
     l_timeBase = p_timeBase
         jdis = BasicPlayer__uset_timeBase((this), (l_timeBase))
-    BasicPlayer__m_setTimeBase_1__pO = 0
+    BasicPlayer__m_setTimeBase_1__pO__xTimeBase = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicPlayer__m_deallocate_0&& (this AS _INTEGER64)

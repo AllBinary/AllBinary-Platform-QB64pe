@@ -127,7 +127,7 @@ FUNCTION SelectedRTSLayersPlayerGameInput__new_5&& (p_towerInfoPaintable AS _INT
     SelectedRTSLayersPlayerGameInput__new_5 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SelectedRTSLayersPlayerGameInput__m_setAllBinaryGameLayerManager_1__pO&& (this AS _INTEGER64, p_allBinaryGameLayerManager AS _INTEGER64)
+FUNCTION SelectedRTSLayersPlayerGameInput__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager&& (this AS _INTEGER64, p_allBinaryGameLayerManager AS _INTEGER64)
     DIM l_allBinaryGameLayerManager AS _INTEGER64
     DIM l_geographicMapCompositeInterface AS _INTEGER64
     DIM l_geographicMapInterface AS _INTEGER64
@@ -135,38 +135,38 @@ FUNCTION SelectedRTSLayersPlayerGameInput__m_setAllBinaryGameLayerManager_1__pO&
         l_geographicMapCompositeInterface = l_allBinaryGameLayerManager
         l_geographicMapInterface = jr_aget(jm_getGeographicMapInterface_0((l_geographicMapCompositeInterface)), 0)
         IF (jexc <> 0) THEN
-            SelectedRTSLayersPlayerGameInput__m_setAllBinaryGameLayerManager_1__pO = 0
+            SelectedRTSLayersPlayerGameInput__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setBasicColorP_1__hU(SelectedRTSLayersPlayerGameInput__uget_upgradeGameNotificationEvent((this)), jm_getForegroundBasicColor_0((l_geographicMapInterface)))
         IF (jexc <> 0) THEN
-            SelectedRTSLayersPlayerGameInput__m_setAllBinaryGameLayerManager_1__pO = 0
+            SelectedRTSLayersPlayerGameInput__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setBasicColorP_1__hU(SelectedRTSLayersPlayerGameInput__uget_noMoneyGameNotificationEvent((this)), jm_getForegroundBasicColor_0((l_geographicMapInterface)))
         IF (jexc <> 0) THEN
-            SelectedRTSLayersPlayerGameInput__m_setAllBinaryGameLayerManager_1__pO = 0
+            SelectedRTSLayersPlayerGameInput__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setBasicColorP_1__hU(SelectedRTSLayersPlayerGameInput__uget_downgradeGameNotificationEvent((this)), jm_getForegroundBasicColor_0((l_geographicMapInterface)))
         IF (jexc <> 0) THEN
-            SelectedRTSLayersPlayerGameInput__m_setAllBinaryGameLayerManager_1__pO = 0
+            SelectedRTSLayersPlayerGameInput__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager = 0
             EXIT FUNCTION
         END IF
-    SelectedRTSLayersPlayerGameInput__m_setAllBinaryGameLayerManager_1__pO = 0
+    SelectedRTSLayersPlayerGameInput__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SelectedRTSLayersPlayerGameInput__m_isSelected_1__pO&& (this AS _INTEGER64, p_rtsLayer AS _INTEGER64)
+FUNCTION SelectedRTSLayersPlayerGameInput__m_isSelected_1__pO__xRTSLayer&& (this AS _INTEGER64, p_rtsLayer AS _INTEGER64)
     DIM l_rtsLayer AS _INTEGER64
     l_rtsLayer = p_rtsLayer
-        IF (jm_contains_1__hO(SelectedRTSLayersPlayerGameInput__uget_selectedRTSLayersList((this)), (l_rtsLayer)) <> 0) THEN
-            SelectedRTSLayersPlayerGameInput__m_isSelected_1__pO = 1
+        IF (jm_contains_1__hO__xRTSLayer(SelectedRTSLayersPlayerGameInput__uget_selectedRTSLayersList((this)), (l_rtsLayer)) <> 0) THEN
+            SelectedRTSLayersPlayerGameInput__m_isSelected_1__pO__xRTSLayer = 1
             EXIT FUNCTION
         ELSE
-            SelectedRTSLayersPlayerGameInput__m_isSelected_1__pO = 0
+            SelectedRTSLayersPlayerGameInput__m_isSelected_1__pO__xRTSLayer = 0
             EXIT FUNCTION
         END IF
-    SelectedRTSLayersPlayerGameInput__m_isSelected_1__pO = 0
+    SelectedRTSLayersPlayerGameInput__m_isSelected_1__pO__xRTSLayer = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SelectedRTSLayersPlayerGameInput__m_upgrade_0&& (this AS _INTEGER64)
@@ -357,7 +357,7 @@ FUNCTION SelectedRTSLayersPlayerGameInput__m_processInputKey_1__pI&& (this AS _I
     SelectedRTSLayersPlayerGameInput__m_processInputKey_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SelectedRTSLayersPlayerGameInput__m_processInput_1__pO&& (this AS _INTEGER64, p_layerManager AS _INTEGER64)
+FUNCTION SelectedRTSLayersPlayerGameInput__m_processInput_1__pO__xAllBinaryLayerManager&& (this AS _INTEGER64, p_layerManager AS _INTEGER64)
     DIM l_layerManager AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_key AS _INTEGER64
@@ -417,15 +417,15 @@ FUNCTION SelectedRTSLayersPlayerGameInput__m_processInput_1__pO&& (this AS _INTE
             jexc = 0
             jdis = jm_put_4__hSOSU(SelectedRTSLayersPlayerGameInput__uget_logUtil((this)), jgetf_EXCEPTION(SelectedRTSLayersPlayerGameInput__uget_commonStrings((this))), (this), jgetf_PROCESS_INPUT(SelectedRTSLayersPlayerGameInput__uget_gameInputStrings((this))), (l_e))
             IF (jexc <> 0) THEN
-                SelectedRTSLayersPlayerGameInput__m_processInput_1__pO = 0
+                SelectedRTSLayersPlayerGameInput__m_processInput_1__pO__xAllBinaryLayerManager = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            SelectedRTSLayersPlayerGameInput__m_processInput_1__pO = 0
+            SelectedRTSLayersPlayerGameInput__m_processInput_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
-    SelectedRTSLayersPlayerGameInput__m_processInput_1__pO = 0
+    SelectedRTSLayersPlayerGameInput__m_processInput_1__pO__xAllBinaryLayerManager = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SelectedRTSLayersPlayerGameInput__m_getSelectedBasicArrayList_0&& (this AS _INTEGER64)
@@ -434,108 +434,108 @@ FUNCTION SelectedRTSLayersPlayerGameInput__m_getSelectedBasicArrayList_0&& (this
     SelectedRTSLayersPlayerGameInput__m_getSelectedBasicArrayList_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SelectedRTSLayersPlayerGameInput__m_addSelectedRTSLayer_1__pO&& (this AS _INTEGER64, p_selectedLayer AS _INTEGER64)
+FUNCTION SelectedRTSLayersPlayerGameInput__m_addSelectedRTSLayer_1__pO__xRTSLayer&& (this AS _INTEGER64, p_selectedLayer AS _INTEGER64)
     DIM l_selectedLayer AS _INTEGER64
     l_selectedLayer = p_selectedLayer
         jdis = SelectedRTSLayersPlayerGameInput__uset_paintSelectedRTSLayersList((this), jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0))
         IF (jexc <> 0) THEN
-            SelectedRTSLayersPlayerGameInput__m_addSelectedRTSLayer_1__pO = 0
+            SelectedRTSLayersPlayerGameInput__m_addSelectedRTSLayer_1__pO__xRTSLayer = 0
             EXIT FUNCTION
         END IF
         IF (l_selectedLayer = CollidableDestroyableDamageableLayer__s_getNullInstance_0) THEN
             jdis = jm_deselectAll_0((this))
             IF (jexc <> 0) THEN
-                SelectedRTSLayersPlayerGameInput__m_addSelectedRTSLayer_1__pO = 0
+                SelectedRTSLayersPlayerGameInput__m_addSelectedRTSLayer_1__pO__xRTSLayer = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_clear_0(SelectedRTSLayersPlayerGameInput__uget_selectedRTSLayersList((this)))
             IF (jexc <> 0) THEN
-                SelectedRTSLayersPlayerGameInput__m_addSelectedRTSLayer_1__pO = 0
+                SelectedRTSLayersPlayerGameInput__m_addSelectedRTSLayer_1__pO__xRTSLayer = 0
                 EXIT FUNCTION
             END IF
         ELSE
-            IF (jnot(jm_contains_1__hO(SelectedRTSLayersPlayerGameInput__uget_selectedRTSLayersList((this)), (l_selectedLayer))) <> 0) THEN
-                jdis = jm_add_1__hO(SelectedRTSLayersPlayerGameInput__uget_selectedRTSLayersList((this)), (l_selectedLayer))
+            IF (jnot(jm_contains_1__hO__xRTSLayer(SelectedRTSLayersPlayerGameInput__uget_selectedRTSLayersList((this)), (l_selectedLayer))) <> 0) THEN
+                jdis = jm_add_1__hO__xRTSLayer(SelectedRTSLayersPlayerGameInput__uget_selectedRTSLayersList((this)), (l_selectedLayer))
                 IF (jexc <> 0) THEN
-                    SelectedRTSLayersPlayerGameInput__m_addSelectedRTSLayer_1__pO = 0
+                    SelectedRTSLayersPlayerGameInput__m_addSelectedRTSLayer_1__pO__xRTSLayer = 0
                     EXIT FUNCTION
                 END IF
             END IF
         END IF
         jdis = SelectedRTSLayersPlayerGameInput__uset_paintSelectedRTSLayersList((this), SelectedRTSLayersPlayerGameInput__uget_selectedRTSLayersList((this)))
-    SelectedRTSLayersPlayerGameInput__m_addSelectedRTSLayer_1__pO = 0
+    SelectedRTSLayersPlayerGameInput__m_addSelectedRTSLayer_1__pO__xRTSLayer = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SelectedRTSLayersPlayerGameInput__m_setSelectedRTSLayer_1__pO&& (this AS _INTEGER64, p_selectedLayer AS _INTEGER64)
+FUNCTION SelectedRTSLayersPlayerGameInput__m_setSelectedRTSLayer_1__pO__xCollidableDestroyableDamageableLayer&& (this AS _INTEGER64, p_selectedLayer AS _INTEGER64)
     DIM l_selectedLayer AS _INTEGER64
     DIM l_stringBuffer AS _INTEGER64
     DIM l_tempList AS _INTEGER64
     l_selectedLayer = p_selectedLayer
         l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            SelectedRTSLayersPlayerGameInput__m_setSelectedRTSLayer_1__pO = 0
+            SelectedRTSLayersPlayerGameInput__m_setSelectedRTSLayer_1__pO__xCollidableDestroyableDamageableLayer = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jr_str("Selected Layer: "))
         IF (jexc <> 0) THEN
-            SelectedRTSLayersPlayerGameInput__m_setSelectedRTSLayer_1__pO = 0
+            SelectedRTSLayersPlayerGameInput__m_setSelectedRTSLayer_1__pO__xCollidableDestroyableDamageableLayer = 0
             EXIT FUNCTION
         END IF
         IF (l_selectedLayer <> 0) THEN
             jdis = jm_append_1__hS((l_stringBuffer), jm_getName_0((l_selectedLayer)))
             IF (jexc <> 0) THEN
-                SelectedRTSLayersPlayerGameInput__m_setSelectedRTSLayer_1__pO = 0
+                SelectedRTSLayersPlayerGameInput__m_setSelectedRTSLayer_1__pO__xCollidableDestroyableDamageableLayer = 0
                 EXIT FUNCTION
             END IF
         END IF
         jdis = jm_putF_3__hSOS(SelectedRTSLayersPlayerGameInput__uget_logUtil((this)), jm_toString_0((l_stringBuffer)), (this), jr_str("setSelectedRTSLayer"))
         IF (jexc <> 0) THEN
-            SelectedRTSLayersPlayerGameInput__m_setSelectedRTSLayer_1__pO = 0
+            SelectedRTSLayersPlayerGameInput__m_setSelectedRTSLayer_1__pO__xCollidableDestroyableDamageableLayer = 0
             EXIT FUNCTION
         END IF
         jdis = SelectedRTSLayersPlayerGameInput__uset_paintSelectedRTSLayersList((this), jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0))
         IF (jexc <> 0) THEN
-            SelectedRTSLayersPlayerGameInput__m_setSelectedRTSLayer_1__pO = 0
+            SelectedRTSLayersPlayerGameInput__m_setSelectedRTSLayer_1__pO__xCollidableDestroyableDamageableLayer = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_visit_1__hO(SelectedRTSLayersPlayerGameInput__uget_selectRTSLayerVisitorInterface((this)), (l_selectedLayer))
+        jdis = jm_visit_1__hO__xCollidableDestroyableDamageableLayer(SelectedRTSLayersPlayerGameInput__uget_selectRTSLayerVisitorInterface((this)), (l_selectedLayer))
         IF (jexc <> 0) THEN
-            SelectedRTSLayersPlayerGameInput__m_setSelectedRTSLayer_1__pO = 0
+            SelectedRTSLayersPlayerGameInput__m_setSelectedRTSLayer_1__pO__xCollidableDestroyableDamageableLayer = 0
             EXIT FUNCTION
         END IF
         jdis = jm_deselectAll_0((this))
         IF (jexc <> 0) THEN
-            SelectedRTSLayersPlayerGameInput__m_setSelectedRTSLayer_1__pO = 0
+            SelectedRTSLayersPlayerGameInput__m_setSelectedRTSLayer_1__pO__xCollidableDestroyableDamageableLayer = 0
             EXIT FUNCTION
         END IF
         IF (jm_size_0(SelectedRTSLayersPlayerGameInput__uget_selectedRTSLayersList((this))) > 0) THEN
             jdis = jm_clear_0(jm_getPreSelectedRTSLayersList_0((this)))
             IF (jexc <> 0) THEN
-                SelectedRTSLayersPlayerGameInput__m_setSelectedRTSLayer_1__pO = 0
+                SelectedRTSLayersPlayerGameInput__m_setSelectedRTSLayer_1__pO__xCollidableDestroyableDamageableLayer = 0
                 EXIT FUNCTION
             END IF
             l_tempList = jm_getPreSelectedRTSLayersList_0((this))
             IF (jexc <> 0) THEN
-                SelectedRTSLayersPlayerGameInput__m_setSelectedRTSLayer_1__pO = 0
+                SelectedRTSLayersPlayerGameInput__m_setSelectedRTSLayer_1__pO__xCollidableDestroyableDamageableLayer = 0
                 EXIT FUNCTION
             END IF
             jdis = SelectedRTSLayersPlayerGameInput__uset_preSelectedRTSLayersList((this), SelectedRTSLayersPlayerGameInput__uget_selectedRTSLayersList((this)))
             jdis = SelectedRTSLayersPlayerGameInput__uset_selectedRTSLayersList((this), (l_tempList))
             jdis = jm_putF_3__hSOS(SelectedRTSLayersPlayerGameInput__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("Preselected: ")), jm_toString_0(SelectedRTSLayersPlayerGameInput__uget_preSelectedRTSLayersList((this))))), (this), jr_str("setSelectedRTSLayer"))
             IF (jexc <> 0) THEN
-                SelectedRTSLayersPlayerGameInput__m_setSelectedRTSLayer_1__pO = 0
+                SelectedRTSLayersPlayerGameInput__m_setSelectedRTSLayer_1__pO__xCollidableDestroyableDamageableLayer = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (l_selectedLayer <> CollidableDestroyableDamageableLayer__s_getNullInstance_0) THEN
-            jdis = jm_add_1__hO(SelectedRTSLayersPlayerGameInput__uget_selectedRTSLayersList((this)), (l_selectedLayer))
+            jdis = jm_add_1__hO__xCollidableDestroyableDamageableLayer(SelectedRTSLayersPlayerGameInput__uget_selectedRTSLayersList((this)), (l_selectedLayer))
             IF (jexc <> 0) THEN
-                SelectedRTSLayersPlayerGameInput__m_setSelectedRTSLayer_1__pO = 0
+                SelectedRTSLayersPlayerGameInput__m_setSelectedRTSLayer_1__pO__xCollidableDestroyableDamageableLayer = 0
                 EXIT FUNCTION
             END IF
         END IF
         jdis = SelectedRTSLayersPlayerGameInput__uset_paintSelectedRTSLayersList((this), SelectedRTSLayersPlayerGameInput__uget_selectedRTSLayersList((this)))
-    SelectedRTSLayersPlayerGameInput__m_setSelectedRTSLayer_1__pO = 0
+    SelectedRTSLayersPlayerGameInput__m_setSelectedRTSLayer_1__pO__xCollidableDestroyableDamageableLayer = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SelectedRTSLayersPlayerGameInput__m_getLastSelectedRtsLayer_0&& (this AS _INTEGER64)

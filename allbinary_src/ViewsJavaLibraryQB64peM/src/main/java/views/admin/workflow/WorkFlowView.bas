@@ -60,12 +60,12 @@ FUNCTION WorkFlowView__new_1&& (p_transformInfoInterface AS _INTEGER64)
     WorkFlowView__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WorkFlowView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION WorkFlowView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_document = p_document
         DO
-            WorkFlowView__m_toXmlNode_1__pO = 0
+            WorkFlowView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -75,22 +75,22 @@ FUNCTION WorkFlowView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _I
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(WorkFlowView__uget_logUtil((this)), jgetf_EXCEPTION(WorkFlowView__uget_commonStrings((this))), (this), jr_str("toXmlNode()"), (l_e))
                 IF (jexc <> 0) THEN
-                    WorkFlowView__m_toXmlNode_1__pO = 0
+                    WorkFlowView__m_toXmlNode_1__pO__xDocument = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            WorkFlowView__m_toXmlNode_1__pO = 0
+            WorkFlowView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            WorkFlowView__m_toXmlNode_1__pO = 0
+            WorkFlowView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-    WorkFlowView__m_toXmlNode_1__pO = 0
+    WorkFlowView__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION WorkFlowView__m_addDomNodeInterfaces_0&& (this AS _INTEGER64)
-        jdis = jm_addDomNodeInterface_1__hO((this), (this))
+        jdis = jm_addDomNodeInterface_1__hO__xDomNodeInterface((this), (this))
         IF (jexc <> 0) THEN
             WorkFlowView__m_addDomNodeInterfaces_0 = 0
             EXIT FUNCTION

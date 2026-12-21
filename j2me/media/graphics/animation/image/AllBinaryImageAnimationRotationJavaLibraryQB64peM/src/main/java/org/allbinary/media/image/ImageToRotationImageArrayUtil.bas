@@ -72,7 +72,7 @@ FUNCTION ImageToRotationImageArrayUtil__new_0&&
     ImageToRotationImageArrayUtil__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageToRotationImageArrayUtil__m_generate_3__pOII&& (this AS _INTEGER64, p_image AS _INTEGER64, p_angleIncrement AS _INTEGER64, p_totalAngle AS _INTEGER64)
+FUNCTION ImageToRotationImageArrayUtil__m_generate_3__pOII__xImage_int_int&& (this AS _INTEGER64, p_image AS _INTEGER64, p_angleIncrement AS _INTEGER64, p_totalAngle AS _INTEGER64)
     DIM l_image AS _INTEGER64
     DIM l_angleIncrement AS _INTEGER64
     DIM l_totalAngle AS _INTEGER64
@@ -80,49 +80,49 @@ FUNCTION ImageToRotationImageArrayUtil__m_generate_3__pOII&& (this AS _INTEGER64
     DIM l_totalFrames AS _INTEGER64
     DIM l_imageArray AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N70848 AS _INTEGER64
+    DIM jfirst_N70883 AS _INTEGER64
     l_image = p_image
     l_angleIncrement = p_angleIncrement
     l_totalAngle = p_totalAngle
         l_imageRotationUtil = ImageRotationUtil__s_getInstance_0
         IF (jexc <> 0) THEN
-            ImageToRotationImageArrayUtil__m_generate_3__pOII = 0
+            ImageToRotationImageArrayUtil__m_generate_3__pOII__xImage_int_int = 0
             EXIT FUNCTION
         END IF
         l_totalFrames = jidiv((l_totalAngle), (l_angleIncrement))
         l_imageArray = jr_newArray((l_totalFrames))
         IF (jexc <> 0) THEN
-            ImageToRotationImageArrayUtil__m_generate_3__pOII = 0
+            ImageToRotationImageArrayUtil__m_generate_3__pOII__xImage_int_int = 0
             EXIT FUNCTION
         END IF
         jdis = jr_aset((l_imageArray), 0, (l_image))
         IF (jexc <> 0) THEN
-            ImageToRotationImageArrayUtil__m_generate_3__pOII = 0
+            ImageToRotationImageArrayUtil__m_generate_3__pOII__xImage_int_int = 0
             EXIT FUNCTION
         END IF
         
             l_index = 1
-            jfirst_N70848 = -1
+            jfirst_N70883 = -1
             DO
-                IF (NOT jfirst_N70848) THEN
+                IF (NOT jfirst_N70883) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N70848 = 0
+                jfirst_N70883 = 0
                 IF (NOT (l_index < l_totalFrames)) THEN
                     EXIT DO
                 END IF
-            jdis = jr_aset((l_imageArray), (l_index), jm_createRotatedImage_2__hOI((l_imageRotationUtil), (l_image), ji((l_index * l_angleIncrement))))
+            jdis = jr_aset((l_imageArray), (l_index), jm_createRotatedImage_2__hOI__xImage_int((l_imageRotationUtil), (l_image), ji((l_index * l_angleIncrement))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            ImageToRotationImageArrayUtil__m_generate_3__pOII = 0
+            ImageToRotationImageArrayUtil__m_generate_3__pOII__xImage_int_int = 0
             EXIT FUNCTION
         END IF
-        ImageToRotationImageArrayUtil__m_generate_3__pOII = l_imageArray
+        ImageToRotationImageArrayUtil__m_generate_3__pOII__xImage_int_int = l_imageArray
         EXIT FUNCTION
-    ImageToRotationImageArrayUtil__m_generate_3__pOII = 0
+    ImageToRotationImageArrayUtil__m_generate_3__pOII__xImage_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 

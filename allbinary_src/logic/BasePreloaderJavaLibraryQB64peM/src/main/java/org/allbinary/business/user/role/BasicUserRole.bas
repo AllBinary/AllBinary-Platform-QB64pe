@@ -122,16 +122,16 @@ FUNCTION BasicUserRole__m_getSessionInactivityTimeout_0&& (this AS _INTEGER64)
     BasicUserRole__m_getSessionInactivityTimeout_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicUserRole__m_equals_1__pO&& (this AS _INTEGER64, p_basicUserRole AS _INTEGER64)
+FUNCTION BasicUserRole__m_equals_1__pO__xBasicUserRole&& (this AS _INTEGER64, p_basicUserRole AS _INTEGER64)
     DIM l_basicUserRole AS _INTEGER64
     l_basicUserRole = p_basicUserRole
         IF (jm_getRoleId_0((this)) = jm_getRoleId_0((l_basicUserRole))) THEN
-            BasicUserRole__m_equals_1__pO = 1
+            BasicUserRole__m_equals_1__pO__xBasicUserRole = 1
             EXIT FUNCTION
         END IF
-        BasicUserRole__m_equals_1__pO = 0
+        BasicUserRole__m_equals_1__pO__xBasicUserRole = 0
         EXIT FUNCTION
-    BasicUserRole__m_equals_1__pO = 0
+    BasicUserRole__m_equals_1__pO__xBasicUserRole = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicUserRole__m_toString_0&& (this AS _INTEGER64)

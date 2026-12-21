@@ -43,12 +43,12 @@ FUNCTION StaticPagesTag__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = StaticPagesTag__initFields((this))
-        jdis = jm_setTagHelperFactory_1__hO((this), StaticPagesHelperFactory__new_0)
+        jdis = jm_setTagHelperFactory_1__hO__xStaticPagesHelperFactory((this), StaticPagesHelperFactory__new_0)
         IF (jexc <> 0) THEN
             StaticPagesTag__init_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setTagRequestHelperFactory_1__hO((this), StaticPagesRequestHelperFactory__new_0)
+        jdis = jm_setTagRequestHelperFactory_1__hO__xStaticPagesRequestHelperFactory((this), StaticPagesRequestHelperFactory__new_0)
         IF (jexc <> 0) THEN
             StaticPagesTag__init_0 = 0
             EXIT FUNCTION

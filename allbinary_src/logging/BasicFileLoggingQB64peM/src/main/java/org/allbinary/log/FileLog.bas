@@ -428,7 +428,7 @@ FUNCTION FileLog__s_put_4__pSOSO&& (p_specialMessage AS _INTEGER64, p_anyType AS
                 EXIT DO
             END IF
             END IF
-            l_message = jm_get_4__hSSSO(LogFormatUtil__s_getInstance_0, (l_className), (l_functionName), (l_specialMessage), (l_exception))
+            l_message = jm_get_4__hSSSO__xString_String_String_Throwable(LogFormatUtil__s_getInstance_0, (l_className), (l_functionName), (l_specialMessage), (l_exception))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -520,7 +520,7 @@ FUNCTION FileLog__s_put_4__pSSSO&& (p_specialMessage AS _INTEGER64, p_className 
                 EXIT DO
             END IF
             END IF
-            l_message = jm_get_4__hSSSO(LogFormatUtil__s_getInstance_0, (l_className), (l_functionName), (l_specialMessage), (l_exception))
+            l_message = jm_get_4__hSSSO__xString_String_String_Exception(LogFormatUtil__s_getInstance_0, (l_className), (l_functionName), (l_specialMessage), (l_exception))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

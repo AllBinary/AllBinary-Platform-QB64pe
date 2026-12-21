@@ -65,7 +65,7 @@ FUNCTION ImageComparisonSearch__init_3&& (this AS _INTEGER64, p_bufferedImage AS
             ImageComparisonSearch__init_3 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setBufferedImages_1__hA((this), jr_newArray(2))
+        jdis = jm_setBufferedImages_1__hA__xBufferedImageA((this), jr_newArray(2))
         IF (jexc <> 0) THEN
             ImageComparisonSearch__init_3 = 0
             EXIT FUNCTION
@@ -125,12 +125,12 @@ FUNCTION ImageComparisonSearch__init_3&& (this AS _INTEGER64, p_bufferedImage AS
                 ImageComparisonSearch__init_3 = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_putF_3__hSOS(ImageComparisonSearch__uget_logUtil((this)), jr_concat(jr_str("1: "), jm_toString_1__hO((l_imageUtil), (l_bufferedImage))), (this), jgetf_CONSTRUCTOR(ImageComparisonSearch__uget_commonStrings((this))))
+            jdis = jm_putF_3__hSOS(ImageComparisonSearch__uget_logUtil((this)), jr_concat(jr_str("1: "), jm_toString_1__hO__xBufferedImage((l_imageUtil), (l_bufferedImage))), (this), jgetf_CONSTRUCTOR(ImageComparisonSearch__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
                 ImageComparisonSearch__init_3 = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_putF_3__hSOS(ImageComparisonSearch__uget_logUtil((this)), jr_concat(jr_str("2: "), jm_toString_1__hO((l_imageUtil), (l_bufferedImage2))), (this), jgetf_CONSTRUCTOR(ImageComparisonSearch__uget_commonStrings((this))))
+            jdis = jm_putF_3__hSOS(ImageComparisonSearch__uget_logUtil((this)), jr_concat(jr_str("2: "), jm_toString_1__hO__xBufferedImage((l_imageUtil), (l_bufferedImage2))), (this), jgetf_CONSTRUCTOR(ImageComparisonSearch__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
                 ImageComparisonSearch__init_3 = 0
                 EXIT FUNCTION
@@ -160,15 +160,15 @@ FUNCTION ImageComparisonSearch__m_getMatchingPercent_0&& (this AS _INTEGER64)
     ImageComparisonSearch__m_getMatchingPercent_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageComparisonSearch__m_add_1__pO&& (this AS _INTEGER64, p_pixel AS _INTEGER64)
+FUNCTION ImageComparisonSearch__m_add_1__pO__xPixelDelta&& (this AS _INTEGER64, p_pixel AS _INTEGER64)
     DIM l_pixel AS _INTEGER64
     l_pixel = p_pixel
-        jdis = jm_add_1__hO(ImageComparisonSearch__uget_nonMatchingPixelVector((this)), (l_pixel))
+        jdis = jm_add_1__hO__xPixelDelta(ImageComparisonSearch__uget_nonMatchingPixelVector((this)), (l_pixel))
         IF (jexc <> 0) THEN
-            ImageComparisonSearch__m_add_1__pO = 0
+            ImageComparisonSearch__m_add_1__pO__xPixelDelta = 0
             EXIT FUNCTION
         END IF
-    ImageComparisonSearch__m_add_1__pO = 0
+    ImageComparisonSearch__m_add_1__pO__xPixelDelta = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageComparisonSearch__m_getNonMatchingPixelVector_0&& (this AS _INTEGER64)
@@ -189,11 +189,11 @@ FUNCTION ImageComparisonSearch__m_getBufferedImages_0&& (this AS _INTEGER64)
     ImageComparisonSearch__m_getBufferedImages_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageComparisonSearch__m_setBufferedImages_1__pA&& (this AS _INTEGER64, p_bufferedImages AS _INTEGER64)
+FUNCTION ImageComparisonSearch__m_setBufferedImages_1__pA__xBufferedImageA&& (this AS _INTEGER64, p_bufferedImages AS _INTEGER64)
     DIM l_bufferedImages AS _INTEGER64
     l_bufferedImages = p_bufferedImages
         jdis = ImageComparisonSearch__uset_bufferedImages((this), (l_bufferedImages))
-    ImageComparisonSearch__m_setBufferedImages_1__pA = 0
+    ImageComparisonSearch__m_setBufferedImages_1__pA__xBufferedImageA = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageComparisonSearch__m_getTolerance_0&& (this AS _INTEGER64)

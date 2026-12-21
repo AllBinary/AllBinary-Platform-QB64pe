@@ -121,10 +121,10 @@ FUNCTION NullShaderComposite_1__new_9&& (p_jouter AS _INTEGER64, a1 AS _INTEGER6
     NullShaderComposite_1__new_9 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullShaderComposite_1__m_init_1__pO&& (this AS _INTEGER64, p_gl AS _INTEGER64)
+FUNCTION NullShaderComposite_1__m_init_1__pO__xGL10&& (this AS _INTEGER64, p_gl AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     l_gl = p_gl
-    NullShaderComposite_1__m_init_1__pO = 0
+    NullShaderComposite_1__m_init_1__pO__xGL10 = 0
     EXIT FUNCTION
 END FUNCTION
 

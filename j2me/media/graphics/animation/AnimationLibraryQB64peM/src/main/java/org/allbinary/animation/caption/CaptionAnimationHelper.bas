@@ -105,43 +105,43 @@ FUNCTION CaptionAnimationHelper__m_tick_0&& (this AS _INTEGER64)
     CaptionAnimationHelper__m_tick_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CaptionAnimationHelper__m_update_2__pSO&& (this AS _INTEGER64, p_message AS _INTEGER64, p_basicColor AS _INTEGER64)
+FUNCTION CaptionAnimationHelper__m_update_2__pSO__xString_BasicColor&& (this AS _INTEGER64, p_message AS _INTEGER64, p_basicColor AS _INTEGER64)
     DIM l_message AS _INTEGER64
     DIM l_basicColor AS _INTEGER64
     l_message = p_message
     l_basicColor = p_basicColor
-        jdis = jm_setBasicColorP_1__hO(CaptionAnimationHelper__uget_textAnimation((this)), (l_basicColor))
+        jdis = jm_setBasicColorP_1__hO__xBasicColor(CaptionAnimationHelper__uget_textAnimation((this)), (l_basicColor))
         IF (jexc <> 0) THEN
-            CaptionAnimationHelper__m_update_2__pSO = 0
+            CaptionAnimationHelper__m_update_2__pSO__xString_BasicColor = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setText_1__hS(CaptionAnimationHelper__uget_textAnimation((this)), (l_message))
         IF (jexc <> 0) THEN
-            CaptionAnimationHelper__m_update_2__pSO = 0
+            CaptionAnimationHelper__m_update_2__pSO__xString_BasicColor = 0
             EXIT FUNCTION
         END IF
         jdis = CaptionAnimationHelper__uset_animation((this), CaptionAnimationHelper__uget_captionAnimation((this)))
         jdis = jm_setStartTimeTNT_0(CaptionAnimationHelper__uget_timeHelper((this)))
         IF (jexc <> 0) THEN
-            CaptionAnimationHelper__m_update_2__pSO = 0
+            CaptionAnimationHelper__m_update_2__pSO__xString_BasicColor = 0
             EXIT FUNCTION
         END IF
-    CaptionAnimationHelper__m_update_2__pSO = 0
+    CaptionAnimationHelper__m_update_2__pSO__xString_BasicColor = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CaptionAnimationHelper__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION CaptionAnimationHelper__m_paintXY_3__pOII__xGraphics_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-        jdis = jm_paintXY_3__hOII(CaptionAnimationHelper__uget_animation((this)), (l_graphics), (l_x), (l_y))
+        jdis = jm_paintXY_3__hOII__xGraphics_int_int(CaptionAnimationHelper__uget_animation((this)), (l_graphics), (l_x), (l_y))
         IF (jexc <> 0) THEN
-            CaptionAnimationHelper__m_paintXY_3__pOII = 0
+            CaptionAnimationHelper__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
-    CaptionAnimationHelper__m_paintXY_3__pOII = 0
+    CaptionAnimationHelper__m_paintXY_3__pOII__xGraphics_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 

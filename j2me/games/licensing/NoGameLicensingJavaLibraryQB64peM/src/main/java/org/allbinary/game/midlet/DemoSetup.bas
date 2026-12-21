@@ -51,10 +51,10 @@ FUNCTION DemoSetup__new_0&&
     DemoSetup__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DemoSetup__m_init_1__pO&& (this AS _INTEGER64, p_gameMidlet AS _INTEGER64)
+FUNCTION DemoSetup__m_init_1__pO__xGameMidlet&& (this AS _INTEGER64, p_gameMidlet AS _INTEGER64)
     DIM l_gameMidlet AS _INTEGER64
     l_gameMidlet = p_gameMidlet
-    DemoSetup__m_init_1__pO = 0
+    DemoSetup__m_init_1__pO__xGameMidlet = 0
     EXIT FUNCTION
 END FUNCTION
 

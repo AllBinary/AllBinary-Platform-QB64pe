@@ -72,7 +72,7 @@ FUNCTION ImageScaleUtil__new_0&&
     ImageScaleUtil__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageScaleUtil__m_createImage2_7__pOODDDDZ&& (this AS _INTEGER64, p_imageCache AS _INTEGER64, p_originalImage AS _INTEGER64, p_scaleNominatorX AS _INTEGER64, p_scaleDenominatorX AS _INTEGER64, p_scaleNominatorY AS _INTEGER64, p_scaleDenominatorY AS _INTEGER64, p_cached AS _INTEGER64)
+FUNCTION ImageScaleUtil__m_createImage2_7__pOODDDDZ__xImageCache_Image_float_float_float_float_boolean&& (this AS _INTEGER64, p_imageCache AS _INTEGER64, p_originalImage AS _INTEGER64, p_scaleNominatorX AS _INTEGER64, p_scaleDenominatorX AS _INTEGER64, p_scaleNominatorY AS _INTEGER64, p_scaleDenominatorY AS _INTEGER64, p_cached AS _INTEGER64)
     DIM l_imageCache AS _INTEGER64
     DIM l_originalImage AS _INTEGER64
     DIM l_scaleNominatorX AS _INTEGER64
@@ -87,12 +87,12 @@ FUNCTION ImageScaleUtil__m_createImage2_7__pOODDDDZ&& (this AS _INTEGER64, p_ima
     l_scaleNominatorY = p_scaleNominatorY
     l_scaleDenominatorY = p_scaleDenominatorY
     l_cached = p_cached
-        ImageScaleUtil__m_createImage2_7__pOODDDDZ = jm_createImage3_8__hOODDDDZZ((this), (l_imageCache), (l_originalImage), (l_scaleNominatorX), (l_scaleDenominatorX), (l_scaleNominatorY), (l_scaleDenominatorY), (l_cached), 1)
+        ImageScaleUtil__m_createImage2_7__pOODDDDZ__xImageCache_Image_float_float_float_float_boolean = jm_createImage3_8__hOODDDDZZ__xImageCache_Image_float_float_float_float_boolean_boolean((this), (l_imageCache), (l_originalImage), (l_scaleNominatorX), (l_scaleDenominatorX), (l_scaleNominatorY), (l_scaleDenominatorY), (l_cached), 1)
         EXIT FUNCTION
-    ImageScaleUtil__m_createImage2_7__pOODDDDZ = 0
+    ImageScaleUtil__m_createImage2_7__pOODDDDZ__xImageCache_Image_float_float_float_float_boolean = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageScaleUtil__m_createImage3_8__pOODDDDZZ&& (this AS _INTEGER64, p_imageCache AS _INTEGER64, p_originalImage AS _INTEGER64, p_scaleNominatorX AS _INTEGER64, p_scaleDenominatorX AS _INTEGER64, p_scaleNominatorY AS _INTEGER64, p_scaleDenominatorY AS _INTEGER64, p_cached AS _INTEGER64, p_mutable AS _INTEGER64)
+FUNCTION ImageScaleUtil__m_createImage3_8__pOODDDDZZ__xImageCache_Image_float_float_float_float_boolean_boolean&& (this AS _INTEGER64, p_imageCache AS _INTEGER64, p_originalImage AS _INTEGER64, p_scaleNominatorX AS _INTEGER64, p_scaleDenominatorX AS _INTEGER64, p_scaleNominatorY AS _INTEGER64, p_scaleDenominatorY AS _INTEGER64, p_cached AS _INTEGER64, p_mutable AS _INTEGER64)
     DIM l_imageCache AS _INTEGER64
     DIM l_originalImage AS _INTEGER64
     DIM l_scaleNominatorX AS _INTEGER64
@@ -109,9 +109,9 @@ FUNCTION ImageScaleUtil__m_createImage3_8__pOODDDDZZ&& (this AS _INTEGER64, p_im
     l_scaleDenominatorY = p_scaleDenominatorY
     l_cached = p_cached
     l_mutable = p_mutable
-        ImageScaleUtil__m_createImage3_8__pOODDDDZZ = l_originalImage
+        ImageScaleUtil__m_createImage3_8__pOODDDDZZ__xImageCache_Image_float_float_float_float_boolean_boolean = l_originalImage
         EXIT FUNCTION
-    ImageScaleUtil__m_createImage3_8__pOODDDDZZ = 0
+    ImageScaleUtil__m_createImage3_8__pOODDDDZZ__xImageCache_Image_float_float_float_float_boolean_boolean = 0
     EXIT FUNCTION
 END FUNCTION
 

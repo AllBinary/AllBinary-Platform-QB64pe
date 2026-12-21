@@ -56,15 +56,15 @@ FUNCTION FormPaintable__new_1&& (p_form AS _INTEGER64)
     FormPaintable__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION FormPaintable__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION FormPaintable__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-        jdis = jm_paint_1__hO(FormPaintable__uget_form((this)), (l_graphics))
+        jdis = jm_paint_1__hO__xGraphics(FormPaintable__uget_form((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            FormPaintable__m_paint_1__pO = 0
+            FormPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    FormPaintable__m_paint_1__pO = 0
+    FormPaintable__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION FormPaintable__m_getForm_0&& (this AS _INTEGER64)

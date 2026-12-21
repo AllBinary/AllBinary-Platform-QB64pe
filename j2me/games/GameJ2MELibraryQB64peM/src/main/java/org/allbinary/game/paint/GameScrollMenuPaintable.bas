@@ -45,7 +45,7 @@ FUNCTION GameScrollMenuPaintable__init_4&& (this AS _INTEGER64, p_mainDemoStateP
             EXIT FUNCTION
         END IF
         jdis = GameScrollMenuPaintable__initFields((this))
-        jdis = jm_setColor_1__hO((this), (l_basicColor))
+        jdis = jm_setColor_1__hO__xBasicColor((this), (l_basicColor))
         IF (jexc <> 0) THEN
             GameScrollMenuPaintable__init_4 = 0
             EXIT FUNCTION
@@ -81,13 +81,13 @@ FUNCTION GameScrollMenuPaintable__m_setState_1__pI&& (this AS _INTEGER64, p_stat
     GameScrollMenuPaintable__m_setState_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameScrollMenuPaintable__m_onEvent_1__pO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
+FUNCTION GameScrollMenuPaintable__m_onEvent_1__pO__xAllBinaryEventObject&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     l_eventObject = p_eventObject
-    GameScrollMenuPaintable__m_onEvent_1__pO = 0
+    GameScrollMenuPaintable__m_onEvent_1__pO__xAllBinaryEventObject = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameScrollMenuPaintable__m_setColor_1__pO&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
+FUNCTION GameScrollMenuPaintable__m_setColor_1__pO__xBasicColor&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
     DIM l_basicColor AS _INTEGER64
     DIM l_mainGameDemoStatePaintable AS _INTEGER64
     DIM l_formPaintable AS _INTEGER64
@@ -99,27 +99,27 @@ FUNCTION GameScrollMenuPaintable__m_setColor_1__pO&& (this AS _INTEGER64, p_basi
     l_basicColor = p_basicColor
         l_mainGameDemoStatePaintable = jm_getMainDemoStatePaintable_0((this))
         IF (jexc <> 0) THEN
-            GameScrollMenuPaintable__m_setColor_1__pO = 0
+            GameScrollMenuPaintable__m_setColor_1__pO__xBasicColor = 0
             EXIT FUNCTION
         END IF
         l_formPaintable = jm_getMenuPaintableInterface_0((l_mainGameDemoStatePaintable))
         IF (jexc <> 0) THEN
-            GameScrollMenuPaintable__m_setColor_1__pO = 0
+            GameScrollMenuPaintable__m_setColor_1__pO__xBasicColor = 0
             EXIT FUNCTION
         END IF
         l_scrollSelectionForm = jm_getForm_0((l_formPaintable))
         IF (jexc <> 0) THEN
-            GameScrollMenuPaintable__m_setColor_1__pO = 0
+            GameScrollMenuPaintable__m_setColor_1__pO__xBasicColor = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setBasicColorP_1__hO(jm_getOwnershipPaintableInterface_0((l_mainGameDemoStatePaintable)), (l_basicColor))
+        jdis = jm_setBasicColorP_1__hO__xBasicColor(jm_getOwnershipPaintableInterface_0((l_mainGameDemoStatePaintable)), (l_basicColor))
         IF (jexc <> 0) THEN
-            GameScrollMenuPaintable__m_setColor_1__pO = 0
+            GameScrollMenuPaintable__m_setColor_1__pO__xBasicColor = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setButtonBasicColor_1__hO((l_scrollSelectionForm), (l_basicColor))
+        jdis = jm_setButtonBasicColor_1__hO__xBasicColor((l_scrollSelectionForm), (l_basicColor))
         IF (jexc <> 0) THEN
-            GameScrollMenuPaintable__m_setColor_1__pO = 0
+            GameScrollMenuPaintable__m_setColor_1__pO__xBasicColor = 0
             EXIT FUNCTION
         END IF
         l_item = 0
@@ -144,17 +144,17 @@ FUNCTION GameScrollMenuPaintable__m_setColor_1__pO&& (this AS _INTEGER64, p_basi
                 EXIT DO
             END IF
             IF (l_stringComponent <> 0) THEN
-                jdis = jm_setForegroundBasicColor_1__hO((l_stringComponent), (l_basicColor))
+                jdis = jm_setForegroundBasicColor_1__hO__xBasicColor((l_stringComponent), (l_basicColor))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            GameScrollMenuPaintable__m_setColor_1__pO = 0
+            GameScrollMenuPaintable__m_setColor_1__pO__xBasicColor = 0
             EXIT FUNCTION
         END IF
-    GameScrollMenuPaintable__m_setColor_1__pO = 0
+    GameScrollMenuPaintable__m_setColor_1__pO__xBasicColor = 0
     EXIT FUNCTION
 END FUNCTION
 

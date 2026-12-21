@@ -83,7 +83,7 @@ FUNCTION ImageRotationUtil__new_0&&
     ImageRotationUtil__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageRotationUtil__m_createRotatedImage_2__pOI&& (this AS _INTEGER64, p_originalImage AS _INTEGER64, p_rotationInDegrees AS _INTEGER64)
+FUNCTION ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int&& (this AS _INTEGER64, p_originalImage AS _INTEGER64, p_rotationInDegrees AS _INTEGER64)
     DIM l_originalImage AS _INTEGER64
     DIM l_rotationInDegrees AS _INTEGER64
     DIM l_image AS _INTEGER64
@@ -95,55 +95,55 @@ FUNCTION ImageRotationUtil__m_createRotatedImage_2__pOI&& (this AS _INTEGER64, p
     l_rotationInDegrees = p_rotationInDegrees
         l_image = jm_createImageWH_2__hII(ImageCreationUtil__s_getInstance_0, jm_getWidth_0((l_originalImage)), jm_getHeight_0((l_originalImage)))
         IF (jexc <> 0) THEN
-            ImageRotationUtil__m_createRotatedImage_2__pOI = 0
+            ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int = 0
             EXIT FUNCTION
         END IF
         IF (jm_isMutable_0((l_image)) <> 0) THEN
             l_bitmap = jm_getBitmap_0((l_image))
             IF (jexc <> 0) THEN
-                ImageRotationUtil__m_createRotatedImage_2__pOI = 0
+                ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int = 0
                 EXIT FUNCTION
             END IF
             l_width = jm_getWidth_0((l_bitmap))
             IF (jexc <> 0) THEN
-                ImageRotationUtil__m_createRotatedImage_2__pOI = 0
+                ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int = 0
                 EXIT FUNCTION
             END IF
             l_height = jm_getHeight_0((l_bitmap))
             IF (jexc <> 0) THEN
-                ImageRotationUtil__m_createRotatedImage_2__pOI = 0
+                ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_setRotate_3__hDDD(ImageRotationUtil__uget_matrix((this)), jd2f(jl2d((l_rotationInDegrees))), jd2f(jl2d((jishr((l_width), 1)))), jd2f(jl2d((jishr((l_height), 1)))))
             IF (jexc <> 0) THEN
-                ImageRotationUtil__m_createRotatedImage_2__pOI = 0
+                ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int = 0
                 EXIT FUNCTION
             END IF
             l_canvas = jm_getCanvas_0((l_image))
             IF (jexc <> 0) THEN
-                ImageRotationUtil__m_createRotatedImage_2__pOI = 0
+                ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_concat_1__hO((l_canvas), ImageRotationUtil__uget_matrix((this)))
             IF (jexc <> 0) THEN
-                ImageRotationUtil__m_createRotatedImage_2__pOI = 0
+                ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_drawImage_4__hOIII(jm_getGraphics_0((l_image)), (l_originalImage), 0, 0, ImageRotationUtil__uget_anchor((this)))
+            jdis = jm_drawImage_4__hOIII__xImage_int_int_int(jm_getGraphics_0((l_image)), (l_originalImage), 0, 0, ImageRotationUtil__uget_anchor((this)))
             IF (jexc <> 0) THEN
-                ImageRotationUtil__m_createRotatedImage_2__pOI = 0
+                ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int = 0
                 EXIT FUNCTION
             END IF
-            ImageRotationUtil__m_createRotatedImage_2__pOI = l_image
+            ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int = l_image
             EXIT FUNCTION
         ELSE
             jdis = jthrow(Exception__new_1(jr_str("Not Mutable")))
             IF (jexc <> 0) THEN
-                ImageRotationUtil__m_createRotatedImage_2__pOI = 0
+                ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int = 0
                 EXIT FUNCTION
             END IF
         END IF
-    ImageRotationUtil__m_createRotatedImage_2__pOI = 0
+    ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int = 0
     EXIT FUNCTION
 END FUNCTION
 

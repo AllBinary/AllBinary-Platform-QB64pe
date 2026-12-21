@@ -223,7 +223,7 @@ FUNCTION FeaturedAnimationInterfaceFactoryInterfaceFactory__m_getBasicAnimationI
                 EXIT DO
             END IF
             IF (jm_isFeature_0((l_featureInterface)) <> 0) THEN
-                jdis = jm_add_1__hO((l_resourceTypeAvailableList), (l_featureInterface))
+                jdis = jm_add_1__hO__xFeatureResourceAnimationInterfaceFactoryInterface((l_resourceTypeAvailableList), (l_featureInterface))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -336,7 +336,7 @@ FUNCTION FeaturedAnimationInterfaceFactoryInterfaceFactory__m_getBasicAnimationI
                     EXIT DO
                 END IF
                 IF (jm_isFeature_0((l_featureInterface)) <> 0) THEN
-                    jdis = jm_append_1__hS((l_stringBuffer), jm_toString_1__hO(StringUtil__s_getInstance_0, (l_featureInterface)))
+                    jdis = jm_append_1__hS((l_stringBuffer), jm_toString_1__hO__xFeatureResourceAnimationInterfaceFactoryInterface(StringUtil__s_getInstance_0, (l_featureInterface)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF

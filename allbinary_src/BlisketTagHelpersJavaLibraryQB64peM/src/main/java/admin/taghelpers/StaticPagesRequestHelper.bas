@@ -187,7 +187,7 @@ FUNCTION StaticPagesRequestHelper__m_generateStaticPages_0&& (this AS _INTEGER64
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_success = jm_generateAll_1__hS(ProductListingFactory__s_getInstance_1__hO((l_searchRequest)), StaticPagesRequestHelper__uget_storeName((this)))
+            l_success = jm_generateAll_1__hS(ProductListingFactory__s_getInstance_1__hO__xSearchRequest((l_searchRequest)), StaticPagesRequestHelper__uget_storeName((this)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -246,7 +246,7 @@ FUNCTION StaticPagesRequestHelper__m_makePublic_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_copy_2__hOO(FileUtil__s_getInstance_0, (l_fromAbPath), (l_toAbPath))
+            jdis = jm_copy_2__hOO__xAbPath_AbPath(FileUtil__s_getInstance_0, (l_fromAbPath), (l_toAbPath))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

@@ -78,7 +78,7 @@ FUNCTION StreamUtil__new_0&&
     StreamUtil__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StreamUtil__m_get_3__pOOA&& (this AS _INTEGER64, p_inputStream AS _INTEGER64, p_outputStream AS _INTEGER64, p_buffer AS _INTEGER64)
+FUNCTION StreamUtil__m_get_3__pOOA__xInputStream_OutputStream_byteA&& (this AS _INTEGER64, p_inputStream AS _INTEGER64, p_outputStream AS _INTEGER64, p_buffer AS _INTEGER64)
     DIM l_inputStream AS _INTEGER64
     DIM l_outputStream AS _INTEGER64
     DIM l_buffer AS _INTEGER64
@@ -88,7 +88,7 @@ FUNCTION StreamUtil__m_get_3__pOOA&& (this AS _INTEGER64, p_inputStream AS _INTE
     l_buffer = p_buffer
         l_len = 0
         DO WHILE (1 <> 0)
-            l_len = jm_read_3__hAII((l_inputStream), (l_buffer), 0, jr_alen((l_buffer)))
+            l_len = jm_read_3__hAII__xbyteA_int_int((l_inputStream), (l_buffer), 0, jr_alen((l_buffer)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -96,21 +96,21 @@ FUNCTION StreamUtil__m_get_3__pOOA&& (this AS _INTEGER64, p_inputStream AS _INTE
             ELSE
                 EXIT DO
             END IF
-            jdis = jm_write_3__hAII((l_outputStream), (l_buffer), 0, (l_len))
+            jdis = jm_write_3__hAII__xbyteA_int_int((l_outputStream), (l_buffer), 0, (l_len))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
         LOOP
         IF (jexc <> 0) THEN
-            StreamUtil__m_get_3__pOOA = 0
+            StreamUtil__m_get_3__pOOA__xInputStream_OutputStream_byteA = 0
             EXIT FUNCTION
         END IF
-        StreamUtil__m_get_3__pOOA = l_outputStream
+        StreamUtil__m_get_3__pOOA__xInputStream_OutputStream_byteA = l_outputStream
         EXIT FUNCTION
-    StreamUtil__m_get_3__pOOA = 0
+    StreamUtil__m_get_3__pOOA__xInputStream_OutputStream_byteA = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StreamUtil__m_getByteArray_3__pOOA&& (this AS _INTEGER64, p_inputStream AS _INTEGER64, p_outputStream2 AS _INTEGER64, p_byteArray AS _INTEGER64)
+FUNCTION StreamUtil__m_getByteArray_3__pOOA__xInputStream_ByteArrayOutputStream_byteA&& (this AS _INTEGER64, p_inputStream AS _INTEGER64, p_outputStream2 AS _INTEGER64, p_byteArray AS _INTEGER64)
     DIM l_inputStream AS _INTEGER64
     DIM l_outputStream2 AS _INTEGER64
     DIM l_byteArray AS _INTEGER64
@@ -122,11 +122,11 @@ FUNCTION StreamUtil__m_getByteArray_3__pOOA&& (this AS _INTEGER64, p_inputStream
     l_byteArray = p_byteArray
         l_outputStream = l_outputStream2
         DO
-            jdis = jm_get_3__hOOA((this), (l_inputStream), (l_outputStream), (l_byteArray))
+            jdis = jm_get_3__hOOA__xInputStream_ByteArrayOutputStream_byteA((this), (l_inputStream), (l_outputStream), (l_byteArray))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            StreamUtil__m_getByteArray_3__pOOA = jm_toByteArray_0((l_outputStream))
+            StreamUtil__m_getByteArray_3__pOOA__xInputStream_ByteArrayOutputStream_byteA = jm_toByteArray_0((l_outputStream))
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -135,28 +135,28 @@ FUNCTION StreamUtil__m_getByteArray_3__pOOA&& (this AS _INTEGER64, p_inputStream
             jexc = 0
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
-                StreamUtil__m_getByteArray_3__pOOA = 0
+                StreamUtil__m_getByteArray_3__pOOA__xInputStream_ByteArrayOutputStream_byteA = 0
                 EXIT FUNCTION
             END IF
         END IF
             jsave_N69233 = jexc
             jexc = 0
-            jdis = jm_close_1__hO((this), (l_outputStream))
+            jdis = jm_close_1__hO__xByteArrayOutputStream((this), (l_outputStream))
             IF (jexc <> 0) THEN
-                StreamUtil__m_getByteArray_3__pOOA = 0
+                StreamUtil__m_getByteArray_3__pOOA__xInputStream_ByteArrayOutputStream_byteA = 0
                 EXIT FUNCTION
             END IF
             IF (jexc = 0) THEN
                 jexc = jsave_N69233
             END IF
         IF (jexc <> 0) THEN
-            StreamUtil__m_getByteArray_3__pOOA = 0
+            StreamUtil__m_getByteArray_3__pOOA__xInputStream_ByteArrayOutputStream_byteA = 0
             EXIT FUNCTION
         END IF
-    StreamUtil__m_getByteArray_3__pOOA = 0
+    StreamUtil__m_getByteArray_3__pOOA__xInputStream_ByteArrayOutputStream_byteA = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StreamUtil__m_close_1__pO&& (this AS _INTEGER64, p_closeable AS _INTEGER64)
+FUNCTION StreamUtil__m_close_1__pO__xCloseable&& (this AS _INTEGER64, p_closeable AS _INTEGER64)
     DIM l_closeable AS _INTEGER64
     DIM l_e AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
@@ -168,7 +168,7 @@ FUNCTION StreamUtil__m_close_1__pO&& (this AS _INTEGER64, p_closeable AS _INTEGE
                     EXIT DO
                 END IF
             END IF
-            StreamUtil__m_close_1__pO = 1
+            StreamUtil__m_close_1__pO__xCloseable = 1
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -177,22 +177,22 @@ FUNCTION StreamUtil__m_close_1__pO&& (this AS _INTEGER64, p_closeable AS _INTEGE
             jexc = 0
             l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
-                StreamUtil__m_close_1__pO = 0
+                StreamUtil__m_close_1__pO__xCloseable = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_put_4__hSOSU(StreamUtil__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_CLOSE((l_commonStrings)), (l_e))
             IF (jexc <> 0) THEN
-                StreamUtil__m_close_1__pO = 0
+                StreamUtil__m_close_1__pO__xCloseable = 0
                 EXIT FUNCTION
             END IF
-            StreamUtil__m_close_1__pO = 0
+            StreamUtil__m_close_1__pO__xCloseable = 0
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            StreamUtil__m_close_1__pO = 0
+            StreamUtil__m_close_1__pO__xCloseable = 0
             EXIT FUNCTION
         END IF
-    StreamUtil__m_close_1__pO = 0
+    StreamUtil__m_close_1__pO__xCloseable = 0
     EXIT FUNCTION
 END FUNCTION
 

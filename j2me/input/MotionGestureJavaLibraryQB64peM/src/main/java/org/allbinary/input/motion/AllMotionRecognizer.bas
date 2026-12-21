@@ -129,7 +129,7 @@ FUNCTION AllMotionRecognizer__m_processStartMotionEvent_4__pIIII&& (this AS _INT
                 AllMotionRecognizer__m_processStartMotionEvent_4__pIIII = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_processPressedMotionEvent_3__hOII(AllMotionRecognizer__uget_motionGestureRecognizer((this)), (l_point), (l_deviceId), (l_modifiers))
+            jdis = jm_processPressedMotionEvent_3__hOII__xCustomGPoint_int_int(AllMotionRecognizer__uget_motionGestureRecognizer((this)), (l_point), (l_deviceId), (l_modifiers))
             IF (jexc <> 0) THEN
                 AllMotionRecognizer__m_processStartMotionEvent_4__pIIII = 0
                 EXIT FUNCTION
@@ -166,7 +166,7 @@ FUNCTION AllMotionRecognizer__m_processEndMotionEvent_4__pIIII&& (this AS _INTEG
                 AllMotionRecognizer__m_processEndMotionEvent_4__pIIII = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_processReleasedMotionEvent_3__hOII(AllMotionRecognizer__uget_motionGestureRecognizer((this)), (l_point), (l_deviceId), (l_modifiers))
+            jdis = jm_processReleasedMotionEvent_3__hOII__xCustomGPoint_int_int(AllMotionRecognizer__uget_motionGestureRecognizer((this)), (l_point), (l_deviceId), (l_modifiers))
             IF (jexc <> 0) THEN
                 AllMotionRecognizer__m_processEndMotionEvent_4__pIIII = 0
                 EXIT FUNCTION
@@ -211,7 +211,7 @@ FUNCTION AllMotionRecognizer__m_processDraggedMotionEvent_4__pIIII&& (this AS _I
                 AllMotionRecognizer__m_processDraggedMotionEvent_4__pIIII = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_processDraggedMotionEvent_3__hOII(AllMotionRecognizer__uget_motionGestureRecognizer((this)), (l_point), (l_deviceId), (l_modifiers))
+            jdis = jm_processDraggedMotionEvent_3__hOII__xCustomGPoint_int_int(AllMotionRecognizer__uget_motionGestureRecognizer((this)), (l_point), (l_deviceId), (l_modifiers))
             IF (jexc <> 0) THEN
                 AllMotionRecognizer__m_processDraggedMotionEvent_4__pIIII = 0
                 EXIT FUNCTION
@@ -248,7 +248,7 @@ FUNCTION AllMotionRecognizer__m_processMovedMotionEvent_4__pIIII&& (this AS _INT
                 AllMotionRecognizer__m_processMovedMotionEvent_4__pIIII = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_processMovedMotionEvent_3__hOII(AllMotionRecognizer__uget_motionGestureRecognizer((this)), (l_point), (l_deviceId), (l_modifiers))
+            jdis = jm_processMovedMotionEvent_3__hOII__xCustomGPoint_int_int(AllMotionRecognizer__uget_motionGestureRecognizer((this)), (l_point), (l_deviceId), (l_modifiers))
             IF (jexc <> 0) THEN
                 AllMotionRecognizer__m_processMovedMotionEvent_4__pIIII = 0
                 EXIT FUNCTION
@@ -282,7 +282,7 @@ FUNCTION AllMotionRecognizer__m_processScrolledMotionEvent_4__pIIII&& (this AS _
             AllMotionRecognizer__m_processScrolledMotionEvent_4__pIIII = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_processScrolledMotionEvent_3__hOII(AllMotionRecognizer__uget_motionGestureRecognizer((this)), (l_point), (l_deviceId), (l_modifiers))
+        jdis = jm_processScrolledMotionEvent_3__hOII__xCustomGPoint_int_int(AllMotionRecognizer__uget_motionGestureRecognizer((this)), (l_point), (l_deviceId), (l_modifiers))
         IF (jexc <> 0) THEN
             AllMotionRecognizer__m_processScrolledMotionEvent_4__pIIII = 0
             EXIT FUNCTION

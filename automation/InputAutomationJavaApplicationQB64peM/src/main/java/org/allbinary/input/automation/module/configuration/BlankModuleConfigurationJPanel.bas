@@ -75,17 +75,17 @@ FUNCTION BlankModuleConfigurationJPanel__m_initComponents_0&& (this AS _INTEGER6
             BlankModuleConfigurationJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setLayout_1__hO((this), (l_layout))
+        jdis = jm_setLayout_1__hO__xGroupLayout((this), (l_layout))
         IF (jexc <> 0) THEN
             BlankModuleConfigurationJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setHorizontalGroup_1__hU((l_layout), jm_addGroup_2__hUU(jm_createParallelGroup_1__hU((l_layout), jgetf_LEADING(GroupLayout__sget_Alignment)), jgetf_TRAILING(GroupLayout__sget_Alignment), jm_addGap_3__hIII(jm_addComponent_1__hO(jm_addContainerGap_2__hII(jm_createSequentialGroup_0((l_layout)), 231, Short__sget_MAX_VALUE), BlankModuleConfigurationJPanel__uget_jLabel1((this))), 225, 225, 225)))
+        jdis = jm_setHorizontalGroup_1__hU((l_layout), jm_addGroup_2__hUU(jm_createParallelGroup_1__hU((l_layout), jgetf_LEADING(GroupLayout__sget_Alignment)), jgetf_TRAILING(GroupLayout__sget_Alignment), jm_addGap_3__hIII(jm_addComponent_1__hO__xJLabel(jm_addContainerGap_2__hII(jm_createSequentialGroup_0((l_layout)), 231, Short__sget_MAX_VALUE), BlankModuleConfigurationJPanel__uget_jLabel1((this))), 225, 225, 225)))
         IF (jexc <> 0) THEN
             BlankModuleConfigurationJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setVerticalGroup_1__hU((l_layout), jm_addGroup_1__hU(jm_createParallelGroup_1__hU((l_layout), jgetf_LEADING(GroupLayout__sget_Alignment)), jm_addContainerGap_2__hII(jm_addComponent_1__hO(jm_addContainerGap_0(jm_createSequentialGroup_0((l_layout))), BlankModuleConfigurationJPanel__uget_jLabel1((this))), 362, Short__sget_MAX_VALUE)))
+        jdis = jm_setVerticalGroup_1__hU((l_layout), jm_addGroup_1__hU(jm_createParallelGroup_1__hU((l_layout), jgetf_LEADING(GroupLayout__sget_Alignment)), jm_addContainerGap_2__hII(jm_addComponent_1__hO__xJLabel(jm_addContainerGap_0(jm_createSequentialGroup_0((l_layout))), BlankModuleConfigurationJPanel__uget_jLabel1((this))), 362, Short__sget_MAX_VALUE)))
         IF (jexc <> 0) THEN
             BlankModuleConfigurationJPanel__m_initComponents_0 = 0
             EXIT FUNCTION

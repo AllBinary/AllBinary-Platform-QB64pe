@@ -64,7 +64,7 @@ FUNCTION DragVelocityBehavior__new_0&&
     DragVelocityBehavior__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DragVelocityBehavior__m_reduce_3__pOII&& (this AS _INTEGER64, p_velocityProperties AS _INTEGER64, p_nominator AS _INTEGER64, p_denominator AS _INTEGER64)
+FUNCTION DragVelocityBehavior__m_reduce_3__pOII__xBasicVelocityProperties_int_int&& (this AS _INTEGER64, p_velocityProperties AS _INTEGER64, p_nominator AS _INTEGER64, p_denominator AS _INTEGER64)
     DIM l_velocityProperties AS _INTEGER64
     DIM l_nominator AS _INTEGER64
     DIM l_denominator AS _INTEGER64
@@ -75,41 +75,41 @@ FUNCTION DragVelocityBehavior__m_reduce_3__pOII&& (this AS _INTEGER64, p_velocit
         IF (jm_getUnscaled_0(jm_getVelocityXBasicDecimalP_0((l_velocityProperties))) <> 0) THEN
             l_basicDecimal = jm_getVelocityXBasicDecimalP_0((l_velocityProperties))
             IF (jexc <> 0) THEN
-                DragVelocityBehavior__m_reduce_3__pOII = 0
+                DragVelocityBehavior__m_reduce_3__pOII__xBasicVelocityProperties_int_int = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_multiplyint_1__hI((l_basicDecimal), (l_nominator))
             IF (jexc <> 0) THEN
-                DragVelocityBehavior__m_reduce_3__pOII = 0
+                DragVelocityBehavior__m_reduce_3__pOII__xBasicVelocityProperties_int_int = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_divideint_1__hI((l_basicDecimal), (l_denominator))
             IF (jexc <> 0) THEN
-                DragVelocityBehavior__m_reduce_3__pOII = 0
+                DragVelocityBehavior__m_reduce_3__pOII__xBasicVelocityProperties_int_int = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jm_getUnscaled_0(jm_getVelocityYBasicDecimalP_0((l_velocityProperties))) <> 0) THEN
             l_basicDecimal = jm_getVelocityYBasicDecimalP_0((l_velocityProperties))
             IF (jexc <> 0) THEN
-                DragVelocityBehavior__m_reduce_3__pOII = 0
+                DragVelocityBehavior__m_reduce_3__pOII__xBasicVelocityProperties_int_int = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_multiplyint_1__hI((l_basicDecimal), (l_nominator))
             IF (jexc <> 0) THEN
-                DragVelocityBehavior__m_reduce_3__pOII = 0
+                DragVelocityBehavior__m_reduce_3__pOII__xBasicVelocityProperties_int_int = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_divideint_1__hI((l_basicDecimal), (l_denominator))
             IF (jexc <> 0) THEN
-                DragVelocityBehavior__m_reduce_3__pOII = 0
+                DragVelocityBehavior__m_reduce_3__pOII__xBasicVelocityProperties_int_int = 0
                 EXIT FUNCTION
             END IF
         END IF
-    DragVelocityBehavior__m_reduce_3__pOII = 0
+    DragVelocityBehavior__m_reduce_3__pOII__xBasicVelocityProperties_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DragVelocityBehavior__m_reduceX_3__pOII&& (this AS _INTEGER64, p_velocityProperties AS _INTEGER64, p_nominator AS _INTEGER64, p_denominator AS _INTEGER64)
+FUNCTION DragVelocityBehavior__m_reduceX_3__pOII__xBasicVelocityProperties_int_int&& (this AS _INTEGER64, p_velocityProperties AS _INTEGER64, p_nominator AS _INTEGER64, p_denominator AS _INTEGER64)
     DIM l_velocityProperties AS _INTEGER64
     DIM l_nominator AS _INTEGER64
     DIM l_denominator AS _INTEGER64
@@ -119,25 +119,25 @@ FUNCTION DragVelocityBehavior__m_reduceX_3__pOII&& (this AS _INTEGER64, p_veloci
     l_denominator = p_denominator
         l_basicDecimal = jm_getVelocityXBasicDecimalP_0((l_velocityProperties))
         IF (jexc <> 0) THEN
-            DragVelocityBehavior__m_reduceX_3__pOII = 0
+            DragVelocityBehavior__m_reduceX_3__pOII__xBasicVelocityProperties_int_int = 0
             EXIT FUNCTION
         END IF
         IF (jm_getUnscaled_0((l_basicDecimal)) <> 0) THEN
             jdis = jm_multiplyint_1__hI((l_basicDecimal), (l_nominator))
             IF (jexc <> 0) THEN
-                DragVelocityBehavior__m_reduceX_3__pOII = 0
+                DragVelocityBehavior__m_reduceX_3__pOII__xBasicVelocityProperties_int_int = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_divideint_1__hI((l_basicDecimal), (l_denominator))
             IF (jexc <> 0) THEN
-                DragVelocityBehavior__m_reduceX_3__pOII = 0
+                DragVelocityBehavior__m_reduceX_3__pOII__xBasicVelocityProperties_int_int = 0
                 EXIT FUNCTION
             END IF
         END IF
-    DragVelocityBehavior__m_reduceX_3__pOII = 0
+    DragVelocityBehavior__m_reduceX_3__pOII__xBasicVelocityProperties_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DragVelocityBehavior__m_reduceY_3__pOII&& (this AS _INTEGER64, p_velocityProperties AS _INTEGER64, p_nominator AS _INTEGER64, p_denominator AS _INTEGER64)
+FUNCTION DragVelocityBehavior__m_reduceY_3__pOII__xBasicVelocityProperties_int_int&& (this AS _INTEGER64, p_velocityProperties AS _INTEGER64, p_nominator AS _INTEGER64, p_denominator AS _INTEGER64)
     DIM l_velocityProperties AS _INTEGER64
     DIM l_nominator AS _INTEGER64
     DIM l_denominator AS _INTEGER64
@@ -148,21 +148,21 @@ FUNCTION DragVelocityBehavior__m_reduceY_3__pOII&& (this AS _INTEGER64, p_veloci
         IF (jm_getUnscaled_0(jm_getVelocityYBasicDecimalP_0((l_velocityProperties))) <> 0) THEN
             l_basicDecimal = jm_getVelocityYBasicDecimalP_0((l_velocityProperties))
             IF (jexc <> 0) THEN
-                DragVelocityBehavior__m_reduceY_3__pOII = 0
+                DragVelocityBehavior__m_reduceY_3__pOII__xBasicVelocityProperties_int_int = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_multiplyint_1__hI((l_basicDecimal), (l_nominator))
             IF (jexc <> 0) THEN
-                DragVelocityBehavior__m_reduceY_3__pOII = 0
+                DragVelocityBehavior__m_reduceY_3__pOII__xBasicVelocityProperties_int_int = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_divideint_1__hI((l_basicDecimal), (l_denominator))
             IF (jexc <> 0) THEN
-                DragVelocityBehavior__m_reduceY_3__pOII = 0
+                DragVelocityBehavior__m_reduceY_3__pOII__xBasicVelocityProperties_int_int = 0
                 EXIT FUNCTION
             END IF
         END IF
-    DragVelocityBehavior__m_reduceY_3__pOII = 0
+    DragVelocityBehavior__m_reduceY_3__pOII__xBasicVelocityProperties_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 

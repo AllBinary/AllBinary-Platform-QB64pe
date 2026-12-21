@@ -139,7 +139,7 @@ FUNCTION WeblisketFinder__m_findAll_1__pS&& (this AS _INTEGER64, p_path AS _INTE
     WeblisketFinder__m_findAll_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WeblisketFinder__m_getInstallationPath_1__pO&& (this AS _INTEGER64, p_file AS _INTEGER64)
+FUNCTION WeblisketFinder__m_getInstallationPath_1__pO__xAbFile&& (this AS _INTEGER64, p_file AS _INTEGER64)
     DIM l_file AS _INTEGER64
     DIM l_filePath AS _INTEGER64
     DIM l_end AS _INTEGER64
@@ -155,10 +155,10 @@ FUNCTION WeblisketFinder__m_getInstallationPath_1__pO&& (this AS _INTEGER64, p_f
                 EXIT DO
             END IF
             IF (l_end < 0) THEN
-                WeblisketFinder__m_getInstallationPath_1__pO = 0
+                WeblisketFinder__m_getInstallationPath_1__pO__xAbFile = 0
                 EXIT FUNCTION
             END IF
-            WeblisketFinder__m_getInstallationPath_1__pO = jm_substring_2__hII((l_filePath), 0, (l_end))
+            WeblisketFinder__m_getInstallationPath_1__pO__xAbFile = jm_substring_2__hII((l_filePath), 0, (l_end))
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -168,18 +168,18 @@ FUNCTION WeblisketFinder__m_getInstallationPath_1__pO&& (this AS _INTEGER64, p_f
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(WeblisketFinder__uget_logUtil((this)), jgetf_EXCEPTION(WeblisketFinder__uget_commonStrings((this))), (this), jr_str("getInstallationPath"), (l_e))
                 IF (jexc <> 0) THEN
-                    WeblisketFinder__m_getInstallationPath_1__pO = 0
+                    WeblisketFinder__m_getInstallationPath_1__pO__xAbFile = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            WeblisketFinder__m_getInstallationPath_1__pO = 0
+            WeblisketFinder__m_getInstallationPath_1__pO__xAbFile = 0
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            WeblisketFinder__m_getInstallationPath_1__pO = 0
+            WeblisketFinder__m_getInstallationPath_1__pO__xAbFile = 0
             EXIT FUNCTION
         END IF
-    WeblisketFinder__m_getInstallationPath_1__pO = 0
+    WeblisketFinder__m_getInstallationPath_1__pO__xAbFile = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION WeblisketFinder__s_main_1__pA&& (p_args AS _INTEGER64)

@@ -64,10 +64,10 @@ FUNCTION NullEventListener__new_0&&
     NullEventListener__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullEventListener__m_onEvent_1__pO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
+FUNCTION NullEventListener__m_onEvent_1__pO__xAllBinaryEventObject&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     l_eventObject = p_eventObject
-    NullEventListener__m_onEvent_1__pO = 0
+    NullEventListener__m_onEvent_1__pO__xAllBinaryEventObject = 0
     EXIT FUNCTION
 END FUNCTION
 

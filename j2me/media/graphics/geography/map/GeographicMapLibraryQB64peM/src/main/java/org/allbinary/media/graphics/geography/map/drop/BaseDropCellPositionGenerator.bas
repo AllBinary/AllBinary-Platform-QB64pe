@@ -57,26 +57,26 @@ FUNCTION BaseDropCellPositionGenerator__m_getName_0&& (this AS _INTEGER64)
     BaseDropCellPositionGenerator__m_getName_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BaseDropCellPositionGenerator__m_update_2__pOO&& (this AS _INTEGER64, p_allBinaryGameLayerManager AS _INTEGER64, p_geographicMapInterface AS _INTEGER64)
+FUNCTION BaseDropCellPositionGenerator__m_update_2__pOO__xAllBinaryGameLayerManager_BasicGeographicMap&& (this AS _INTEGER64, p_allBinaryGameLayerManager AS _INTEGER64, p_geographicMapInterface AS _INTEGER64)
     DIM l_allBinaryGameLayerManager AS _INTEGER64
     DIM l_geographicMapInterface AS _INTEGER64
     l_allBinaryGameLayerManager = p_allBinaryGameLayerManager
     l_geographicMapInterface = p_geographicMapInterface
-    BaseDropCellPositionGenerator__m_update_2__pOO = 0
+    BaseDropCellPositionGenerator__m_update_2__pOO__xAllBinaryGameLayerManager_BasicGeographicMap = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BaseDropCellPositionGenerator__m_isDropAllowedAt_1__pO&& (this AS _INTEGER64, p_geographicMapCellPosition AS _INTEGER64)
+FUNCTION BaseDropCellPositionGenerator__m_isDropAllowedAt_1__pO__xGeographicMapCellPosition&& (this AS _INTEGER64, p_geographicMapCellPosition AS _INTEGER64)
     DIM l_geographicMapCellPosition AS _INTEGER64
     l_geographicMapCellPosition = p_geographicMapCellPosition
-        BaseDropCellPositionGenerator__m_isDropAllowedAt_1__pO = 1
+        BaseDropCellPositionGenerator__m_isDropAllowedAt_1__pO__xGeographicMapCellPosition = 1
         EXIT FUNCTION
-    BaseDropCellPositionGenerator__m_isDropAllowedAt_1__pO = 0
+    BaseDropCellPositionGenerator__m_isDropAllowedAt_1__pO__xGeographicMapCellPosition = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BaseDropCellPositionGenerator__m_processTick_1__pO&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
+FUNCTION BaseDropCellPositionGenerator__m_processTick_1__pO__xAllBinaryLayerManager&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
     DIM l_allBinaryLayerManager AS _INTEGER64
     l_allBinaryLayerManager = p_allBinaryLayerManager
-    BaseDropCellPositionGenerator__m_processTick_1__pO = 0
+    BaseDropCellPositionGenerator__m_processTick_1__pO__xAllBinaryLayerManager = 0
     EXIT FUNCTION
 END FUNCTION
 

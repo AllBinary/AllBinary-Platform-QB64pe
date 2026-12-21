@@ -71,17 +71,17 @@ FUNCTION FontDebugFactory__s_getInstance_0&&
     FontDebugFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION FontDebugFactory__m_setFont_2__pOO&& (this AS _INTEGER64, p_font AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION FontDebugFactory__m_setFont_2__pOO__xFont_Graphics&& (this AS _INTEGER64, p_font AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_font AS _INTEGER64
     DIM l_graphics AS _INTEGER64
     l_font = p_font
     l_graphics = p_graphics
-        jdis = jm_setFont_1__hO((l_graphics), (l_font))
+        jdis = jm_setFont_1__hO__xFont((l_graphics), (l_font))
         IF (jexc <> 0) THEN
-            FontDebugFactory__m_setFont_2__pOO = 0
+            FontDebugFactory__m_setFont_2__pOO__xFont_Graphics = 0
             EXIT FUNCTION
         END IF
-    FontDebugFactory__m_setFont_2__pOO = 0
+    FontDebugFactory__m_setFont_2__pOO__xFont_Graphics = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -212,7 +212,7 @@ FUNCTION UnitLayer__init_25&& (this AS _INTEGER64, p_remoteInfo AS _INTEGER64, p
             EXIT FUNCTION
         END IF
         jdis = UnitLayer__initFields((this))
-        jdis = jm_setCollidableInferface_1__hO((this), CollidableUnitBehavior__new_1(1))
+        jdis = jm_setCollidableInferface_1__hO__xCollidableUnitBehavior((this), CollidableUnitBehavior__new_1(1))
         IF (jexc <> 0) THEN
             UnitLayer__init_25 = 0
             EXIT FUNCTION
@@ -266,18 +266,18 @@ FUNCTION UnitLayer__init_25&& (this AS _INTEGER64, p_remoteInfo AS _INTEGER64, p
             UnitLayer__init_25 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setFrameByDirection_1__hO(UnitLayer__uget_initResourceAnimation((this)), (l_direction))
+        jdis = jm_setFrameByDirection_1__hO__xDirection(UnitLayer__uget_initResourceAnimation((this)), (l_direction))
         IF (jexc <> 0) THEN
             UnitLayer__init_25 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setFrameByDirection_1__hO(UnitLayer__uget_decalAnimation((this)), (l_direction))
+        jdis = jm_setFrameByDirection_1__hO__xDirection(UnitLayer__uget_decalAnimation((this)), (l_direction))
         IF (jexc <> 0) THEN
             UnitLayer__init_25 = 0
             EXIT FUNCTION
         END IF
         jdis = UnitLayer__uset_rotationAnimationInterfaceP((this), UnitLayer__uget_indexedButShouldBeRotationAnimationInterface((this)))
-        jdis = jm_setFrameByDirection_1__hO(UnitLayer__uget_rotationAnimationInterfaceP((this)), (l_direction))
+        jdis = jm_setFrameByDirection_1__hO__xDirection(UnitLayer__uget_rotationAnimationInterfaceP((this)), (l_direction))
         IF (jexc <> 0) THEN
             UnitLayer__init_25 = 0
             EXIT FUNCTION
@@ -313,23 +313,23 @@ FUNCTION UnitLayer__new_25&& (p_remoteInfo AS _INTEGER64, p_parentLayer AS _INTE
     UnitLayer__new_25 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION UnitLayer__m_setAllBinaryGameLayerManager_1__pO&& (this AS _INTEGER64, p_allBinaryGameLayerManager AS _INTEGER64)
+FUNCTION UnitLayer__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager&& (this AS _INTEGER64, p_allBinaryGameLayerManager AS _INTEGER64)
     DIM l_allBinaryGameLayerManager AS _INTEGER64
     l_allBinaryGameLayerManager = p_allBinaryGameLayerManager
-        jdis = AdvancedRTSGameLayer__m_setAllBinaryGameLayerManager_1__hO((this), (l_allBinaryGameLayerManager))
+        jdis = AdvancedRTSGameLayer__m_setAllBinaryGameLayerManager_1__hO__xAllBinaryGameLayerManager((this), (l_allBinaryGameLayerManager))
         IF (jexc <> 0) THEN
-            UnitLayer__m_setAllBinaryGameLayerManager_1__pO = 0
+            UnitLayer__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setAllBinaryGameLayerManager_1__hO(UnitLayer__uget_initPathAnimation((this)), (l_allBinaryGameLayerManager))
+        jdis = jm_setAllBinaryGameLayerManager_1__hO__xAllBinaryGameLayerManager(UnitLayer__uget_initPathAnimation((this)), (l_allBinaryGameLayerManager))
         IF (jexc <> 0) THEN
-            UnitLayer__m_setAllBinaryGameLayerManager_1__pO = 0
+            UnitLayer__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager = 0
             EXIT FUNCTION
         END IF
-    UnitLayer__m_setAllBinaryGameLayerManager_1__pO = 0
+    UnitLayer__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION UnitLayer__m_updateWaypointBehavior_1__pO&& (this AS _INTEGER64, p_geographicMapInterface AS _INTEGER64)
+FUNCTION UnitLayer__m_updateWaypointBehavior_1__pO__xBasicGeographicMap&& (this AS _INTEGER64, p_geographicMapInterface AS _INTEGER64)
     DIM l_geographicMapInterface AS _INTEGER64
     DIM l_hashtable AS _INTEGER64
     DIM l_features AS _INTEGER64
@@ -337,96 +337,96 @@ FUNCTION UnitLayer__m_updateWaypointBehavior_1__pO&& (this AS _INTEGER64, p_geog
     l_geographicMapInterface = p_geographicMapInterface
         l_hashtable = jm_createHashtable_0(StdUtil__s_getInstance_0)
         IF (jexc <> 0) THEN
-            UnitLayer__m_updateWaypointBehavior_1__pO = 0
+            UnitLayer__m_updateWaypointBehavior_1__pO__xBasicGeographicMap = 0
             EXIT FUNCTION
         END IF
         jdis = jm_put_2__hUU((l_hashtable), jgetf_ID(UnitLayer__uget_groupCommonFactory((this))), jm_getGroupInterface_0((this)))
         IF (jexc <> 0) THEN
-            UnitLayer__m_updateWaypointBehavior_1__pO = 0
+            UnitLayer__m_updateWaypointBehavior_1__pO__xBasicGeographicMap = 0
             EXIT FUNCTION
         END IF
         jdis = jm_put_2__hUO((l_hashtable), Layer__sget_ID, (this))
         IF (jexc <> 0) THEN
-            UnitLayer__m_updateWaypointBehavior_1__pO = 0
+            UnitLayer__m_updateWaypointBehavior_1__pO__xBasicGeographicMap = 0
             EXIT FUNCTION
         END IF
         jdis = jm_put_2__hUU((l_hashtable), AllBinaryGameLayerManager__sget_ID, UnitLayer__uget_allBinaryGameLayerManagerP((this)))
         IF (jexc <> 0) THEN
-            UnitLayer__m_updateWaypointBehavior_1__pO = 0
+            UnitLayer__m_updateWaypointBehavior_1__pO__xBasicGeographicMap = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setWaypointBehavior_1__hO((this), UnitWaypointBehavior2__new_2((this), jm_getNextInstance_4__hOUUU(UnitLayer__uget_waypointLayerInterfaceFactoryInterface((this)), (l_hashtable), UnitLayer__uget_x((this)), UnitLayer__uget_y((this)), UnitLayer__uget_z((this)))))
+        jdis = jm_setWaypointBehavior_1__hO__xUnitWaypointBehavior2((this), UnitWaypointBehavior2__new_2((this), jm_getNextInstance_4__hOUUU(UnitLayer__uget_waypointLayerInterfaceFactoryInterface((this)), (l_hashtable), UnitLayer__uget_x((this)), UnitLayer__uget_y((this)), UnitLayer__uget_z((this)))))
         IF (jexc <> 0) THEN
-            UnitLayer__m_updateWaypointBehavior_1__pO = 0
+            UnitLayer__m_updateWaypointBehavior_1__pO__xBasicGeographicMap = 0
             EXIT FUNCTION
         END IF
         l_features = Features__s_getInstance_0
         IF (jexc <> 0) THEN
-            UnitLayer__m_updateWaypointBehavior_1__pO = 0
+            UnitLayer__m_updateWaypointBehavior_1__pO__xBasicGeographicMap = 0
             EXIT FUNCTION
         END IF
         l_waypoint = _IIF((J2MEUtil__s_isHTML_0 <> 0), MultipassNoCacheWaypoint__new_2((this), AttackSound__s_getInstance_0), NoCacheWaypoint__new_2((this), AttackSound__s_getInstance_0))
         IF (jexc <> 0) THEN
-            UnitLayer__m_updateWaypointBehavior_1__pO = 0
+            UnitLayer__m_updateWaypointBehavior_1__pO__xBasicGeographicMap = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setWaypoint_1__hO(jm_getWaypointBehavior_0((this)), (l_waypoint))
+        jdis = jm_setWaypoint_1__hO__xWaypointBase(jm_getWaypointBehavior_0((this)), (l_waypoint))
         IF (jexc <> 0) THEN
-            UnitLayer__m_updateWaypointBehavior_1__pO = 0
+            UnitLayer__m_updateWaypointBehavior_1__pO__xBasicGeographicMap = 0
             EXIT FUNCTION
         END IF
-        jdis = AdvancedRTSGameLayer__m_updateWaypointBehavior_1__hO((this), (l_geographicMapInterface))
+        jdis = AdvancedRTSGameLayer__m_updateWaypointBehavior_1__hO__xBasicGeographicMap((this), (l_geographicMapInterface))
         IF (jexc <> 0) THEN
-            UnitLayer__m_updateWaypointBehavior_1__pO = 0
+            UnitLayer__m_updateWaypointBehavior_1__pO__xBasicGeographicMap = 0
             EXIT FUNCTION
         END IF
         jdis = jm_initRangeHack_0((this))
         IF (jexc <> 0) THEN
-            UnitLayer__m_updateWaypointBehavior_1__pO = 0
+            UnitLayer__m_updateWaypointBehavior_1__pO__xBasicGeographicMap = 0
             EXIT FUNCTION
         END IF
-    UnitLayer__m_updateWaypointBehavior_1__pO = 0
+    UnitLayer__m_updateWaypointBehavior_1__pO__xBasicGeographicMap = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION UnitLayer__m_construct_1__pO&& (this AS _INTEGER64, p_rtsPlayerLayerInterface AS _INTEGER64)
+FUNCTION UnitLayer__m_construct_1__pO__xRTSPlayerLayerInterface&& (this AS _INTEGER64, p_rtsPlayerLayerInterface AS _INTEGER64)
     DIM l_rtsPlayerLayerInterface AS _INTEGER64
     l_rtsPlayerLayerInterface = p_rtsPlayerLayerInterface
-        jdis = AdvancedRTSGameLayer__m_construct_1__hO((this), (l_rtsPlayerLayerInterface))
+        jdis = AdvancedRTSGameLayer__m_construct_1__hO__xRTSPlayerLayerInterface((this), (l_rtsPlayerLayerInterface))
         IF (jexc <> 0) THEN
-            UnitLayer__m_construct_1__pO = 0
+            UnitLayer__m_construct_1__pO__xRTSPlayerLayerInterface = 0
             EXIT FUNCTION
         END IF
         jdis = jm_addListenerInterface_1__hO(TrackingEventHandler__s_getInstance_0, (this))
         IF (jexc <> 0) THEN
-            UnitLayer__m_construct_1__pO = 0
+            UnitLayer__m_construct_1__pO__xRTSPlayerLayerInterface = 0
             EXIT FUNCTION
         END IF
         jdis = jm_addListenerInterface_1__hO(WaypointEventHandlerFactory__s_getInstance_1__hU(jr_aget(jm_getGroupInterface_0((this)), 0)), jm_getUnitWaypointBehavior_0((this)))
         IF (jexc <> 0) THEN
-            UnitLayer__m_construct_1__pO = 0
+            UnitLayer__m_construct_1__pO__xRTSPlayerLayerInterface = 0
             EXIT FUNCTION
         END IF
         jdis = jm_addListenerInterface_1__hO(BuildingEventHandler__s_getInstance_0, (this))
         IF (jexc <> 0) THEN
-            UnitLayer__m_construct_1__pO = 0
+            UnitLayer__m_construct_1__pO__xRTSPlayerLayerInterface = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setCurrentPathGeographicMapCellPosition_1__hO(jm_getUnitWaypointBehavior_0((this)), jm_getCurrentGeographicMapCellPosition_0((this)))
         IF (jexc <> 0) THEN
-            UnitLayer__m_construct_1__pO = 0
+            UnitLayer__m_construct_1__pO__xRTSPlayerLayerInterface = 0
             EXIT FUNCTION
         END IF
         jdis = jm_updateSensorGeographicMapCellPositionList_0((this))
         IF (jexc <> 0) THEN
-            UnitLayer__m_construct_1__pO = 0
+            UnitLayer__m_construct_1__pO__xRTSPlayerLayerInterface = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setLastPathGeographicMapCellPosition_1__hU(jm_getUnitWaypointBehavior_0((this)), jm_getCurrentPathGeographicMapCellPosition_0(jm_getUnitWaypointBehavior_0((this))))
         IF (jexc <> 0) THEN
-            UnitLayer__m_construct_1__pO = 0
+            UnitLayer__m_construct_1__pO__xRTSPlayerLayerInterface = 0
             EXIT FUNCTION
         END IF
-    UnitLayer__m_construct_1__pO = 0
+    UnitLayer__m_construct_1__pO__xRTSPlayerLayerInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UnitLayer__m_updateSensorGeographicMapCellPositionList_0&& (this AS _INTEGER64)
@@ -459,7 +459,7 @@ FUNCTION UnitLayer__m_updateSensorGeographicMapCellPositionList_0&& (this AS _IN
                 UnitLayer__m_updateSensorGeographicMapCellPositionList_0 = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_add_1__hO(UnitLayer__uget_sensorGeographicMapCellPositionList((this)), (l_currentGeographicMapCellPosition))
+            jdis = jm_add_1__hO__xGeographicMapCellPosition(UnitLayer__uget_sensorGeographicMapCellPositionList((this)), (l_currentGeographicMapCellPosition))
             IF (jexc <> 0) THEN
                 UnitLayer__m_updateSensorGeographicMapCellPositionList_0 = 0
                 EXIT FUNCTION
@@ -546,8 +546,8 @@ FUNCTION UnitLayer__m_updateSensorGeographicMapCellPositionList_0&& (this AS _IN
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    IF (jnot(jm_contains_1__hO(UnitLayer__uget_sensorGeographicMapCellPositionList((this)), (l_geographicMapCellPosition))) <> 0) THEN
-                        jdis = jm_add_1__hO(UnitLayer__uget_sensorGeographicMapCellPositionList((this)), (l_geographicMapCellPosition))
+                    IF (jnot(jm_contains_1__hO__xGeographicMapCellPosition(UnitLayer__uget_sensorGeographicMapCellPositionList((this)), (l_geographicMapCellPosition))) <> 0) THEN
+                        jdis = jm_add_1__hO__xGeographicMapCellPosition(UnitLayer__uget_sensorGeographicMapCellPositionList((this)), (l_geographicMapCellPosition))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
@@ -633,7 +633,7 @@ FUNCTION UnitLayer__m_setSelected_1__pZ&& (this AS _INTEGER64, p_selected AS _IN
     UnitLayer__m_setSelected_1__pZ = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION UnitLayer__m_setClosestGeographicMapCellHistory_1__pO&& (this AS _INTEGER64, p_pathsList AS _INTEGER64)
+FUNCTION UnitLayer__m_setClosestGeographicMapCellHistory_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_pathsList AS _INTEGER64)
     DIM l_pathsList AS _INTEGER64
     DIM l_closestIndex AS _INTEGER64
     DIM l_shortestDistance AS _INTEGER64
@@ -645,7 +645,7 @@ FUNCTION UnitLayer__m_setClosestGeographicMapCellHistory_1__pO&& (this AS _INTEG
     l_pathsList = p_pathsList
         jdis = jm_setClosestGeographicMapCellHistory_2__hOO(UnitLayer__uget_rtsLogHelper((this)), (this), (l_pathsList))
         IF (jexc <> 0) THEN
-            UnitLayer__m_setClosestGeographicMapCellHistory_1__pO = 0
+            UnitLayer__m_setClosestGeographicMapCellHistory_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         l_closestIndex = (-1)
@@ -680,43 +680,43 @@ FUNCTION UnitLayer__m_setClosestGeographicMapCellHistory_1__pO&& (this AS _INTEG
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            UnitLayer__m_setClosestGeographicMapCellHistory_1__pO = 0
+            UnitLayer__m_setClosestGeographicMapCellHistory_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         IF (l_closestIndex >= 0) THEN
             l_geographicMapCellPositionBasicArrayList = jm_get_1__hI((l_pathsList), (l_closestIndex))
             IF (jexc <> 0) THEN
-                UnitLayer__m_setClosestGeographicMapCellHistory_1__pO = 0
+                UnitLayer__m_setClosestGeographicMapCellHistory_1__pO__xBasicArrayList = 0
                 EXIT FUNCTION
             END IF
             l_geographicMapCellPosition = jm_get_1__hI((l_geographicMapCellPositionBasicArrayList), 0)
             IF (jexc <> 0) THEN
-                UnitLayer__m_setClosestGeographicMapCellHistory_1__pO = 0
+                UnitLayer__m_setClosestGeographicMapCellHistory_1__pO__xBasicArrayList = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_teleportTo_1__hO((this), (l_geographicMapCellPosition))
+            jdis = jm_teleportTo_1__hO__xGeographicMapCellPosition((this), (l_geographicMapCellPosition))
             IF (jexc <> 0) THEN
-                UnitLayer__m_setClosestGeographicMapCellHistory_1__pO = 0
+                UnitLayer__m_setClosestGeographicMapCellHistory_1__pO__xBasicArrayList = 0
                 EXIT FUNCTION
             END IF
         END IF
-    UnitLayer__m_setClosestGeographicMapCellHistory_1__pO = 0
+    UnitLayer__m_setClosestGeographicMapCellHistory_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION UnitLayer__m_init_2__pOO&& (this AS _INTEGER64, p_geographicMapCellHistory AS _INTEGER64, p_geographicMapCellPositionBasicArrayList AS _INTEGER64)
+FUNCTION UnitLayer__m_init_2__pOO__xGeographicMapCellHistory_BasicArrayList&& (this AS _INTEGER64, p_geographicMapCellHistory AS _INTEGER64, p_geographicMapCellPositionBasicArrayList AS _INTEGER64)
     DIM l_geographicMapCellHistory AS _INTEGER64
     DIM l_geographicMapCellPositionBasicArrayList AS _INTEGER64
     l_geographicMapCellHistory = p_geographicMapCellHistory
     l_geographicMapCellPositionBasicArrayList = p_geographicMapCellPositionBasicArrayList
-        jdis = jm_trackAll_1__hO((l_geographicMapCellHistory), (l_geographicMapCellPositionBasicArrayList))
+        jdis = jm_trackAll_1__hO__xBasicArrayList((l_geographicMapCellHistory), (l_geographicMapCellPositionBasicArrayList))
         IF (jexc <> 0) THEN
-            UnitLayer__m_init_2__pOO = 0
+            UnitLayer__m_init_2__pOO__xGeographicMapCellHistory_BasicArrayList = 0
             EXIT FUNCTION
         END IF
-    UnitLayer__m_init_2__pOO = 0
+    UnitLayer__m_init_2__pOO__xGeographicMapCellHistory_BasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION UnitLayer__m_onMovement_1__pO&& (this AS _INTEGER64, p_trackingEvent AS _INTEGER64)
+FUNCTION UnitLayer__m_onMovement_1__pO__xTrackingEvent&& (this AS _INTEGER64, p_trackingEvent AS _INTEGER64)
     DIM l_trackingEvent AS _INTEGER64
     DIM l_layerInterface AS _INTEGER64
     DIM l_e AS _INTEGER64
@@ -727,7 +727,7 @@ FUNCTION UnitLayer__m_onMovement_1__pO&& (this AS _INTEGER64, p_trackingEvent AS
                 EXIT DO
             END IF
             IF (jr_aget(jm_getGroupInterface_0((l_layerInterface)), 0) <> jr_aget(jm_getGroupInterface_0((this)), 0)) THEN
-                jdis = jm_add_1__hO(jm_getPossibleTargetList_0(jm_getUnitWaypointBehavior_0((this))), (l_layerInterface))
+                jdis = jm_add_1__hO__xAdvancedRTSGameLayer(jm_getPossibleTargetList_0(jm_getUnitWaypointBehavior_0((this))), (l_layerInterface))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -743,34 +743,34 @@ FUNCTION UnitLayer__m_onMovement_1__pO&& (this AS _INTEGER64, p_trackingEvent AS
             jexc = 0
             jdis = jm_put_4__hSOSU(UnitLayer__uget_logUtil((this)), jgetf_EXCEPTION(UnitLayer__uget_commonStrings((this))), (this), jr_str("onMovement"), (l_e))
             IF (jexc <> 0) THEN
-                UnitLayer__m_onMovement_1__pO = 0
+                UnitLayer__m_onMovement_1__pO__xTrackingEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            UnitLayer__m_onMovement_1__pO = 0
+            UnitLayer__m_onMovement_1__pO__xTrackingEvent = 0
             EXIT FUNCTION
         END IF
-    UnitLayer__m_onMovement_1__pO = 0
+    UnitLayer__m_onMovement_1__pO__xTrackingEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION UnitLayer__m_onMovementFound_1__pO&& (this AS _INTEGER64, p_trackingEvent AS _INTEGER64)
+FUNCTION UnitLayer__m_onMovementFound_1__pO__xTrackingEvent&& (this AS _INTEGER64, p_trackingEvent AS _INTEGER64)
     DIM l_trackingEvent AS _INTEGER64
     DIM l_layerInterface AS _INTEGER64
     l_trackingEvent = p_trackingEvent
         l_layerInterface = jm_getLayerInterface_0((l_trackingEvent))
         IF (jexc <> 0) THEN
-            UnitLayer__m_onMovementFound_1__pO = 0
+            UnitLayer__m_onMovementFound_1__pO__xTrackingEvent = 0
             EXIT FUNCTION
         END IF
         IF (jr_aget(jm_getGroupInterface_0((l_layerInterface)), 0) <> jr_aget(jm_getGroupInterface_0((this)), 0)) THEN
-            jdis = jm_add_1__hO(jm_getPossibleTargetList_0(jm_getUnitWaypointBehavior_0((this))), (l_layerInterface))
+            jdis = jm_add_1__hO__xAdvancedRTSGameLayer(jm_getPossibleTargetList_0(jm_getUnitWaypointBehavior_0((this))), (l_layerInterface))
             IF (jexc <> 0) THEN
-                UnitLayer__m_onMovementFound_1__pO = 0
+                UnitLayer__m_onMovementFound_1__pO__xTrackingEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
-    UnitLayer__m_onMovementFound_1__pO = 0
+    UnitLayer__m_onMovementFound_1__pO__xTrackingEvent = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UnitLayer__m_initRangeHack_0&& (this AS _INTEGER64)
@@ -816,7 +816,7 @@ FUNCTION UnitLayer__m_initRangeHack_0&& (this AS _INTEGER64)
     UnitLayer__m_initRangeHack_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION UnitLayer__m_processBuiltTick_1__pO&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
+FUNCTION UnitLayer__m_processBuiltTick_1__pO__xAllBinaryLayerManager&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
     DIM l_allBinaryLayerManager AS _INTEGER64
     DIM l_currentFrame AS _INTEGER64
     DIM l_size AS _INTEGER64
@@ -825,91 +825,91 @@ FUNCTION UnitLayer__m_processBuiltTick_1__pO&& (this AS _INTEGER64, p_allBinaryL
             IF (jm_isReadyForExplosion_0((this)) <> 0) THEN
                 l_currentFrame = jm_getFrame_0(UnitLayer__uget_destroyAnimationInterface((this)))
                 IF (jexc <> 0) THEN
-                    UnitLayer__m_processBuiltTick_1__pO = 0
+                    UnitLayer__m_processBuiltTick_1__pO__xAllBinaryLayerManager = 0
                     EXIT FUNCTION
                 END IF
                 l_size = ji((jm_getSize_0(UnitLayer__uget_destroyAnimationInterface((this))) - 1))
                 IF (jexc <> 0) THEN
-                    UnitLayer__m_processBuiltTick_1__pO = 0
+                    UnitLayer__m_processBuiltTick_1__pO__xAllBinaryLayerManager = 0
                     EXIT FUNCTION
                 END IF
                 IF (l_currentFrame = l_size) THEN
                     IF (jnot(jm_isAlive_0(jm_getHealthInterface_0((this)))) <> 0) THEN
                         jdis = jm_setDestroyed_1__hZ((this), 1)
                         IF (jexc <> 0) THEN
-                            UnitLayer__m_processBuiltTick_1__pO = 0
+                            UnitLayer__m_processBuiltTick_1__pO__xAllBinaryLayerManager = 0
                             EXIT FUNCTION
                         END IF
                     END IF
                 ELSE
                     jdis = jm_nextFrame_0(UnitLayer__uget_destroyAnimationInterface((this)))
                     IF (jexc <> 0) THEN
-                        UnitLayer__m_processBuiltTick_1__pO = 0
+                        UnitLayer__m_processBuiltTick_1__pO__xAllBinaryLayerManager = 0
                         EXIT FUNCTION
                     END IF
                 END IF
             ELSE
                 jdis = jm_setAnimationInterface_1__hU((this), UnitLayer__uget_destroyAnimationInterface((this)))
                 IF (jexc <> 0) THEN
-                    UnitLayer__m_processBuiltTick_1__pO = 0
+                    UnitLayer__m_processBuiltTick_1__pO__xAllBinaryLayerManager = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_add_1__hU(SecondaryPlayerQueueFactory__s_getInstance_0, ExplosionBasicSound__s_getInstance_0)
                 IF (jexc <> 0) THEN
-                    UnitLayer__m_processBuiltTick_1__pO = 0
+                    UnitLayer__m_processBuiltTick_1__pO__xAllBinaryLayerManager = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_onSmallShakeEvent_0(UnitLayer__uget_shakeListener((this)))
                 IF (jexc <> 0) THEN
-                    UnitLayer__m_processBuiltTick_1__pO = 0
+                    UnitLayer__m_processBuiltTick_1__pO__xAllBinaryLayerManager = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_vibrate_3__hUII(UnitLayer__uget_vibration((this)), UnitLayer__uget_duration((this)), 0, 0)
                 IF (jexc <> 0) THEN
-                    UnitLayer__m_processBuiltTick_1__pO = 0
+                    UnitLayer__m_processBuiltTick_1__pO__xAllBinaryLayerManager = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_setReadyForExplosion_1__hZ((this), 1)
                 IF (jexc <> 0) THEN
-                    UnitLayer__m_processBuiltTick_1__pO = 0
+                    UnitLayer__m_processBuiltTick_1__pO__xAllBinaryLayerManager = 0
                     EXIT FUNCTION
                 END IF
             END IF
         ELSE
-            jdis = AdvancedRTSGameLayer__m_processBuiltTick_1__hO((this), (l_allBinaryLayerManager))
+            jdis = AdvancedRTSGameLayer__m_processBuiltTick_1__hO__xAllBinaryLayerManager((this), (l_allBinaryLayerManager))
             IF (jexc <> 0) THEN
-                UnitLayer__m_processBuiltTick_1__pO = 0
+                UnitLayer__m_processBuiltTick_1__pO__xAllBinaryLayerManager = 0
                 EXIT FUNCTION
             END IF
         END IF
         jdis = jm_tick_0(UnitLayer__uget_captionAnimationHelper((this)))
         IF (jexc <> 0) THEN
-            UnitLayer__m_processBuiltTick_1__pO = 0
+            UnitLayer__m_processBuiltTick_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_processTick_1__hO(jm_getUnitWaypointBehavior_0((this)), (l_allBinaryLayerManager))
+        jdis = jm_processTick_1__hO__xAllBinaryLayerManager(jm_getUnitWaypointBehavior_0((this)), (l_allBinaryLayerManager))
         IF (jexc <> 0) THEN
-            UnitLayer__m_processBuiltTick_1__pO = 0
+            UnitLayer__m_processBuiltTick_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
-    UnitLayer__m_processBuiltTick_1__pO = 0
+    UnitLayer__m_processBuiltTick_1__pO__xAllBinaryLayerManager = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION UnitLayer__m_teleportTo_1__pO&& (this AS _INTEGER64, p_geographicMapCellPosition AS _INTEGER64)
+FUNCTION UnitLayer__m_teleportTo_1__pO__xGeographicMapCellPosition&& (this AS _INTEGER64, p_geographicMapCellPosition AS _INTEGER64)
     DIM l_geographicMapCellPosition AS _INTEGER64
     DIM l_point AS _INTEGER64
     l_geographicMapCellPosition = p_geographicMapCellPosition
         l_point = jm_getMidPoint_0((l_geographicMapCellPosition))
         IF (jexc <> 0) THEN
-            UnitLayer__m_teleportTo_1__pO = 0
+            UnitLayer__m_teleportTo_1__pO__xGeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setPosition_3__hIIU((this), ji((jm_getX_0((l_point)) - jm_getHalfWidth_0((this)))), ji((jm_getY_0((l_point)) - jm_getHalfHeight_0((this)))), UnitLayer__uget_z((this)))
         IF (jexc <> 0) THEN
-            UnitLayer__m_teleportTo_1__pO = 0
+            UnitLayer__m_teleportTo_1__pO__xGeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
-    UnitLayer__m_teleportTo_1__pO = 0
+    UnitLayer__m_teleportTo_1__pO__xGeographicMapCellPosition = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UnitLayer__m_getCurrentGeographicMapCellPosition_0&& (this AS _INTEGER64)
@@ -929,7 +929,7 @@ FUNCTION UnitLayer__m_getCurrentGeographicMapCellPosition_0&& (this AS _INTEGER6
             EXIT FUNCTION
         END IF
         l_raceTrackGeographicMap = l_geographicMapInterface
-        IF (jnot(jm_isValid_1__hO((l_raceTrackGeographicMap), (l_geographicMapCellPosition))) <> 0) THEN
+        IF (jnot(jm_isValid_1__hO__xGeographicMapCellPosition((l_raceTrackGeographicMap), (l_geographicMapCellPosition))) <> 0) THEN
             jdis = jthrow(Exception__new_1(jr_concat(jr_str("Position is not really on the map: "), jr_strOf((l_geographicMapCellPosition)))))
             IF (jexc <> 0) THEN
                 UnitLayer__m_getCurrentGeographicMapCellPosition_0 = 0
@@ -941,25 +941,25 @@ FUNCTION UnitLayer__m_getCurrentGeographicMapCellPosition_0&& (this AS _INTEGER6
     UnitLayer__m_getCurrentGeographicMapCellPosition_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION UnitLayer__m_fire_2__pOO&& (this AS _INTEGER64, p_layerManager AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
+FUNCTION UnitLayer__m_fire_2__pOO__xAllBinaryLayerManager_GameKeyEvent&& (this AS _INTEGER64, p_layerManager AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
     DIM l_layerManager AS _INTEGER64
     DIM l_gameKeyEvent AS _INTEGER64
     l_layerManager = p_layerManager
     l_gameKeyEvent = p_gameKeyEvent
         IF (jm_isTimeTNT_0(UnitLayer__uget_fireTimeHelper((this))) <> 0) THEN
-            jdis = jm_fireAll_1__hO((this), (l_layerManager))
+            jdis = jm_fireAll_1__hO__xAllBinaryLayerManager((this), (l_layerManager))
             IF (jexc <> 0) THEN
-                UnitLayer__m_fire_2__pOO = 0
+                UnitLayer__m_fire_2__pOO__xAllBinaryLayerManager_GameKeyEvent = 0
                 EXIT FUNCTION
             END IF
         ELSE
             jdis = jm_reload_0((this))
             IF (jexc <> 0) THEN
-                UnitLayer__m_fire_2__pOO = 0
+                UnitLayer__m_fire_2__pOO__xAllBinaryLayerManager_GameKeyEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
-    UnitLayer__m_fire_2__pOO = 0
+    UnitLayer__m_fire_2__pOO__xAllBinaryLayerManager_GameKeyEvent = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UnitLayer__m_left_0&& (this AS _INTEGER64)
@@ -1073,7 +1073,7 @@ FUNCTION UnitLayer__m_initInputProcessors_0&& (this AS _INTEGER64)
     UnitLayer__m_initInputProcessors_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION UnitLayer__m_processInput_1__pO&& (this AS _INTEGER64, p_layerManager AS _INTEGER64)
+FUNCTION UnitLayer__m_processInput_1__pO__xAllBinaryLayerManager&& (this AS _INTEGER64, p_layerManager AS _INTEGER64)
     DIM l_layerManager AS _INTEGER64
     DIM l_list AS _INTEGER64
     DIM l_size AS _INTEGER64
@@ -1084,12 +1084,12 @@ FUNCTION UnitLayer__m_processInput_1__pO&& (this AS _INTEGER64, p_layerManager A
     l_layerManager = p_layerManager
         l_list = jm_getGameKeyEventList_0((this))
         IF (jexc <> 0) THEN
-            UnitLayer__m_processInput_1__pO = 0
+            UnitLayer__m_processInput_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
         l_size = jm_size_0((l_list))
         IF (jexc <> 0) THEN
-            UnitLayer__m_processInput_1__pO = 0
+            UnitLayer__m_processInput_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
         
@@ -1107,7 +1107,7 @@ FUNCTION UnitLayer__m_processInput_1__pO&& (this AS _INTEGER64, p_layerManager A
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_key = GameKeyEventUtil__s_getKey_1__hO((l_anyType))
+            l_key = GameKeyEventUtil__s_getKey_1__hO__xAny((l_anyType))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -1117,39 +1117,39 @@ FUNCTION UnitLayer__m_processInput_1__pO&& (this AS _INTEGER64, p_layerManager A
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            UnitLayer__m_processInput_1__pO = 0
+            UnitLayer__m_processInput_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
         jdis = jm_clear_0((l_list))
         IF (jexc <> 0) THEN
-            UnitLayer__m_processInput_1__pO = 0
+            UnitLayer__m_processInput_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
         jdis = jm_groundFriction_0((this))
         IF (jexc <> 0) THEN
-            UnitLayer__m_processInput_1__pO = 0
+            UnitLayer__m_processInput_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
         jdis = jm_move_0((this))
         IF (jexc <> 0) THEN
-            UnitLayer__m_processInput_1__pO = 0
+            UnitLayer__m_processInput_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
-    UnitLayer__m_processInput_1__pO = 0
+    UnitLayer__m_processInput_1__pO__xAllBinaryLayerManager = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION UnitLayer__m_accelerate_1__pO&& (this AS _INTEGER64, p_accelerate AS _INTEGER64)
+FUNCTION UnitLayer__m_accelerate_1__pO__xBasicDecimal&& (this AS _INTEGER64, p_accelerate AS _INTEGER64)
     DIM l_accelerate AS _INTEGER64
     l_accelerate = p_accelerate
         jdis = jm_addVelocityi_3__hLII(jm_getVelocityProperties_0(jm_getVehicleProperties_0((this))), jm_getUnscaled_0((l_accelerate)), jm_getAngle_0(jm_getAngleInfoP_0(UnitLayer__uget_rotationAnimationInterfaceP((this)))), 90)
         IF (jexc <> 0) THEN
-            UnitLayer__m_accelerate_1__pO = 0
+            UnitLayer__m_accelerate_1__pO__xBasicDecimal = 0
             EXIT FUNCTION
         END IF
-    UnitLayer__m_accelerate_1__pO = 0
+    UnitLayer__m_accelerate_1__pO__xBasicDecimal = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION UnitLayer__m_fireAll_1__pO&& (this AS _INTEGER64, p_layerManager AS _INTEGER64)
+FUNCTION UnitLayer__m_fireAll_1__pO__xAllBinaryLayerManager&& (this AS _INTEGER64, p_layerManager AS _INTEGER64)
     DIM l_layerManager AS _INTEGER64
     DIM l_angleInfo AS _INTEGER64
     DIM l_angle AS _INTEGER64
@@ -1157,30 +1157,30 @@ FUNCTION UnitLayer__m_fireAll_1__pO&& (this AS _INTEGER64, p_layerManager AS _IN
     l_layerManager = p_layerManager
         l_angleInfo = jm_getAngleInfoP_0(UnitLayer__uget_rotationAnimationInterfaceP((this)))
         IF (jexc <> 0) THEN
-            UnitLayer__m_fireAll_1__pO = 0
+            UnitLayer__m_fireAll_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
         l_angle = ji((ji((jm_getAngle_0((l_angleInfo)) + UnitLayer__uget_slightAngle((this))))))
         IF (jexc <> 0) THEN
-            UnitLayer__m_fireAll_1__pO = 0
+            UnitLayer__m_fireAll_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
         jdis = jm_put_2__hUU(UnitLayer__uget_hashtable((this)), jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0, 1), jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0, ji(jm_getValue_0(jm_getAt_1__hI(AngleFactory__s_getInstance_0, (l_angle))))))
         IF (jexc <> 0) THEN
-            UnitLayer__m_fireAll_1__pO = 0
+            UnitLayer__m_fireAll_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
         l_salvoInterface = jr_aget(jm_getPartInterfaceArray_0((this)), 0)
         IF (jexc <> 0) THEN
-            UnitLayer__m_fireAll_1__pO = 0
+            UnitLayer__m_fireAll_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_process_3__hOII((l_salvoInterface), (l_layerManager), jr_i16((l_angle)), jr_i16(90))
+        jdis = jm_process_3__hOII__xAllBinaryLayerManager_short_short((l_salvoInterface), (l_layerManager), jr_i16((l_angle)), jr_i16(90))
         IF (jexc <> 0) THEN
-            UnitLayer__m_fireAll_1__pO = 0
+            UnitLayer__m_fireAll_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
-    UnitLayer__m_fireAll_1__pO = 0
+    UnitLayer__m_fireAll_1__pO__xAllBinaryLayerManager = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UnitLayer__m_downgrade_0&& (this AS _INTEGER64)
@@ -1694,11 +1694,11 @@ FUNCTION UnitLayer__m_move_0&& (this AS _INTEGER64)
                     END IF
                     l_x = ji((UnitLayer__uget_x((this)) + ji((l_velocityXScaled))))
                     l_y = ji((UnitLayer__uget_y((this)) + ji((l_velocityYScaled))))
-                    l_x = jm_keepOnMapX_3__hOII((l_tiledLayerUtil), (l_tiledLayer), (l_x), jm_getWidth_0((this)))
+                    l_x = jm_keepOnMapX_3__hOII__xAllBinaryTiledLayer_int_int((l_tiledLayerUtil), (l_tiledLayer), (l_x), jm_getWidth_0((this)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    l_y = jm_keepOnMapY_3__hOII((l_tiledLayerUtil), (l_tiledLayer), (l_y), jm_getHeight_0((this)))
+                    l_y = jm_keepOnMapY_3__hOII__xAllBinaryTiledLayer_int_int((l_tiledLayerUtil), (l_tiledLayer), (l_y), jm_getHeight_0((this)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -1707,7 +1707,7 @@ FUNCTION UnitLayer__m_move_0&& (this AS _INTEGER64)
                         EXIT DO
                     END IF
                 ELSE
-                    l_allbinaryLayer = jm_getLayerInterface_1__hO(DropCellPositionHistory__s_getInstance_0, (l_cellPosition))
+                    l_allbinaryLayer = jm_getLayerInterface_1__hO__xGeographicMapCellPosition(DropCellPositionHistory__s_getInstance_0, (l_cellPosition))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -1715,7 +1715,7 @@ FUNCTION UnitLayer__m_move_0&& (this AS _INTEGER64)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_addBuildingChase_2__hOO(jm_getUnitWaypointBehavior_0((this)), (l_allbinaryLayer), (l_cellPosition))
+                    jdis = jm_addBuildingChase_2__hOO__xAllBinaryLayer_GeographicMapCellPosition(jm_getUnitWaypointBehavior_0((this)), (l_allbinaryLayer), (l_cellPosition))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -1776,92 +1776,92 @@ FUNCTION UnitLayer__m_allStop_0&& (this AS _INTEGER64)
     UnitLayer__m_allStop_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION UnitLayer__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION UnitLayer__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_viewPosition AS _INTEGER64
     DIM l_viewX AS _INTEGER64
     DIM l_viewY AS _INTEGER64
     l_graphics = p_graphics
         IF (jm_isVisible_0((this)) <> 0) THEN
-            jdis = AdvancedRTSGameLayer__m_paint_1__hO((this), (l_graphics))
+            jdis = AdvancedRTSGameLayer__m_paint_1__hO__xGraphics((this), (l_graphics))
             IF (jexc <> 0) THEN
-                UnitLayer__m_paint_1__pO = 0
+                UnitLayer__m_paint_1__pO__xGraphics = 0
                 EXIT FUNCTION
             END IF
             l_viewPosition = jm_getViewPosition_0((this))
             IF (jexc <> 0) THEN
-                UnitLayer__m_paint_1__pO = 0
+                UnitLayer__m_paint_1__pO__xGraphics = 0
                 EXIT FUNCTION
             END IF
             l_viewX = jm_getX_0((l_viewPosition))
             IF (jexc <> 0) THEN
-                UnitLayer__m_paint_1__pO = 0
+                UnitLayer__m_paint_1__pO__xGraphics = 0
                 EXIT FUNCTION
             END IF
             l_viewY = jm_getY_0((l_viewPosition))
             IF (jexc <> 0) THEN
-                UnitLayer__m_paint_1__pO = 0
+                UnitLayer__m_paint_1__pO__xGraphics = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_paintXY_3__hOII(UnitLayer__uget_decalAnimation((this)), (l_graphics), (l_viewX), (l_viewY))
+            jdis = jm_paintXY_3__hOII__xGraphics_int_int(UnitLayer__uget_decalAnimation((this)), (l_graphics), (l_viewX), (l_viewY))
             IF (jexc <> 0) THEN
-                UnitLayer__m_paint_1__pO = 0
+                UnitLayer__m_paint_1__pO__xGraphics = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_paintXY_3__hOII(UnitLayer__uget_rangeAnimation((this)), (l_graphics), (l_viewX), (l_viewY))
+            jdis = jm_paintXY_3__hOII__xGraphics_int_int(UnitLayer__uget_rangeAnimation((this)), (l_graphics), (l_viewX), (l_viewY))
             IF (jexc <> 0) THEN
-                UnitLayer__m_paint_1__pO = 0
+                UnitLayer__m_paint_1__pO__xGraphics = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_paintXY_3__hOII(UnitLayer__uget_sensorRangeAnimation((this)), (l_graphics), (l_viewX), (l_viewY))
+            jdis = jm_paintXY_3__hOII__xGraphics_int_int(UnitLayer__uget_sensorRangeAnimation((this)), (l_graphics), (l_viewX), (l_viewY))
             IF (jexc <> 0) THEN
-                UnitLayer__m_paint_1__pO = 0
+                UnitLayer__m_paint_1__pO__xGraphics = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_paint_1__hO(UnitLayer__uget_damageFloatersPaintableInterface((this)), (l_graphics))
+            jdis = jm_paint_1__hO__xGraphics(UnitLayer__uget_damageFloatersPaintableInterface((this)), (l_graphics))
             IF (jexc <> 0) THEN
-                UnitLayer__m_paint_1__pO = 0
+                UnitLayer__m_paint_1__pO__xGraphics = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_paint_1__hO(UnitLayer__uget_healthBar((this)), (l_graphics))
+            jdis = jm_paint_1__hO__xGraphics(UnitLayer__uget_healthBar((this)), (l_graphics))
             IF (jexc <> 0) THEN
-                UnitLayer__m_paint_1__pO = 0
+                UnitLayer__m_paint_1__pO__xGraphics = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_paintXY_3__hOII(UnitLayer__uget_captionAnimationHelper((this)), (l_graphics), (l_viewX), (l_viewY))
+            jdis = jm_paintXY_3__hOII__xGraphics_int_int(UnitLayer__uget_captionAnimationHelper((this)), (l_graphics), (l_viewX), (l_viewY))
             IF (jexc <> 0) THEN
-                UnitLayer__m_paint_1__pO = 0
+                UnitLayer__m_paint_1__pO__xGraphics = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_paintXY_3__hOII(UnitLayer__uget_pathAnimation((this)), (l_graphics), (l_viewX), (l_viewY))
+            jdis = jm_paintXY_3__hOII__xGraphics_int_int(UnitLayer__uget_pathAnimation((this)), (l_graphics), (l_viewX), (l_viewY))
             IF (jexc <> 0) THEN
-                UnitLayer__m_paint_1__pO = 0
+                UnitLayer__m_paint_1__pO__xGraphics = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_paintXY_3__hOII(UnitLayer__uget_resourceAnimation((this)), (l_graphics), (l_viewX), (l_viewY))
+            jdis = jm_paintXY_3__hOII__xGraphics_int_int(UnitLayer__uget_resourceAnimation((this)), (l_graphics), (l_viewX), (l_viewY))
             IF (jexc <> 0) THEN
-                UnitLayer__m_paint_1__pO = 0
+                UnitLayer__m_paint_1__pO__xGraphics = 0
                 EXIT FUNCTION
             END IF
         END IF
-    UnitLayer__m_paint_1__pO = 0
+    UnitLayer__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION UnitLayer__m_onBuildingEvent_1__pO&& (this AS _INTEGER64, p_event AS _INTEGER64)
+FUNCTION UnitLayer__m_onBuildingEvent_1__pO__xRTSLayerEvent&& (this AS _INTEGER64, p_event AS _INTEGER64)
     DIM l_event AS _INTEGER64
     DIM l_buildingLayer AS _INTEGER64
     l_event = p_event
         l_buildingLayer = jm_getRtsLayer_0((l_event))
         IF (jexc <> 0) THEN
-            UnitLayer__m_onBuildingEvent_1__pO = 0
+            UnitLayer__m_onBuildingEvent_1__pO__xRTSLayerEvent = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_moveAwayFromBuilding_1__hO(jm_getUnitWaypointBehavior_0((this)), (l_buildingLayer))
+        jdis = jm_moveAwayFromBuilding_1__hO__xBuildingLayer(jm_getUnitWaypointBehavior_0((this)), (l_buildingLayer))
         IF (jexc <> 0) THEN
-            UnitLayer__m_onBuildingEvent_1__pO = 0
+            UnitLayer__m_onBuildingEvent_1__pO__xRTSLayerEvent = 0
             EXIT FUNCTION
         END IF
-    UnitLayer__m_onBuildingEvent_1__pO = 0
+    UnitLayer__m_onBuildingEvent_1__pO__xRTSLayerEvent = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UnitLayer__m_getVehicleProperties_0&& (this AS _INTEGER64)
@@ -2023,27 +2023,27 @@ FUNCTION UnitLayer__m_addLoad_1__pI&& (this AS _INTEGER64, p_resource AS _INTEGE
     UnitLayer__m_addLoad_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION UnitLayer__m_handleCost_1__pO&& (this AS _INTEGER64, p_ownerLayer AS _INTEGER64)
+FUNCTION UnitLayer__m_handleCost_1__pO__xPathFindingLayerInterface&& (this AS _INTEGER64, p_ownerLayer AS _INTEGER64)
     DIM l_ownerLayer AS _INTEGER64
     l_ownerLayer = p_ownerLayer
         IF (jm_getLoad_0((this)) > 0) THEN
             jdis = jm_setValue_1__hI(UnitLayer__uget_CAPITAL_EVENT((this)), jm_getLoad_0((this)))
             IF (jexc <> 0) THEN
-                UnitLayer__m_handleCost_1__pO = 0
+                UnitLayer__m_handleCost_1__pO__xPathFindingLayerInterface = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_fireEvent_1__hO(CapitalEventHandlerFactory__s_getInstance_1__hU(jr_aget(jm_getGroupInterface_0((l_ownerLayer)), 0)), UnitLayer__uget_CAPITAL_EVENT((this)))
             IF (jexc <> 0) THEN
-                UnitLayer__m_handleCost_1__pO = 0
+                UnitLayer__m_handleCost_1__pO__xPathFindingLayerInterface = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_setLoad_1__hI((this), 0)
             IF (jexc <> 0) THEN
-                UnitLayer__m_handleCost_1__pO = 0
+                UnitLayer__m_handleCost_1__pO__xPathFindingLayerInterface = 0
                 EXIT FUNCTION
             END IF
         END IF
-    UnitLayer__m_handleCost_1__pO = 0
+    UnitLayer__m_handleCost_1__pO__xPathFindingLayerInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UnitLayer__m_createHudPaintable_0&& (this AS _INTEGER64)

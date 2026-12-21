@@ -72,7 +72,7 @@ FUNCTION AllBinaryCollisionManager__s_getInstance_0&&
     AllBinaryCollisionManager__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryCollisionManager__m_process_3__pOOI&& (this AS _INTEGER64, p_layerManager AS _INTEGER64, p_collidableInterfaceCompositeInterface AS _INTEGER64, p_startIndex AS _INTEGER64)
+FUNCTION AllBinaryCollisionManager__m_process_3__pOOI__xLayerManager_CollidableInterfaceCompositeInterface_int&& (this AS _INTEGER64, p_layerManager AS _INTEGER64, p_collidableInterfaceCompositeInterface AS _INTEGER64, p_startIndex AS _INTEGER64)
     DIM l_layerManager AS _INTEGER64
     DIM l_collidableInterfaceCompositeInterface AS _INTEGER64
     DIM l_startIndex AS _INTEGER64
@@ -85,7 +85,7 @@ FUNCTION AllBinaryCollisionManager__m_process_3__pOOI&& (this AS _INTEGER64, p_l
     l_startIndex = p_startIndex
         l_size = jm_getSize_0((l_layerManager))
         IF (jexc <> 0) THEN
-            AllBinaryCollisionManager__m_process_3__pOOI = 0
+            AllBinaryCollisionManager__m_process_3__pOOI__xLayerManager_CollidableInterfaceCompositeInterface_int = 0
             EXIT FUNCTION
         END IF
         
@@ -103,19 +103,19 @@ FUNCTION AllBinaryCollisionManager__m_process_3__pOOI&& (this AS _INTEGER64, p_l
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_collide_3__hOOO((this), (l_layerManager), (l_collidableInterfaceCompositeInterface), (l_collidableInterfaceCompositeInterface2))
+            jdis = jm_collide_3__hOOO__xLayerManager_CollidableInterfaceCompositeInterface_CollidableInterfaceCompositeInterface((this), (l_layerManager), (l_collidableInterfaceCompositeInterface), (l_collidableInterfaceCompositeInterface2))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            AllBinaryCollisionManager__m_process_3__pOOI = 0
+            AllBinaryCollisionManager__m_process_3__pOOI__xLayerManager_CollidableInterfaceCompositeInterface_int = 0
             EXIT FUNCTION
         END IF
-    AllBinaryCollisionManager__m_process_3__pOOI = 0
+    AllBinaryCollisionManager__m_process_3__pOOI__xLayerManager_CollidableInterfaceCompositeInterface_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryCollisionManager__m_collide_3__pOOO&& (this AS _INTEGER64, p_layerManager AS _INTEGER64, p_collidableInterfaceCompositeInterface AS _INTEGER64, p_collidableInterfaceCompositeInterface2 AS _INTEGER64)
+FUNCTION AllBinaryCollisionManager__m_collide_3__pOOO__xLayerManager_CollidableInterfaceCompositeInterface_CollidableInterfaceCompositeInterface&& (this AS _INTEGER64, p_layerManager AS _INTEGER64, p_collidableInterfaceCompositeInterface AS _INTEGER64, p_collidableInterfaceCompositeInterface2 AS _INTEGER64)
     DIM l_layerManager AS _INTEGER64
     DIM l_collidableInterfaceCompositeInterface AS _INTEGER64
     DIM l_collidableInterfaceCompositeInterface2 AS _INTEGER64
@@ -126,29 +126,29 @@ FUNCTION AllBinaryCollisionManager__m_collide_3__pOOO&& (this AS _INTEGER64, p_l
     l_collidableInterfaceCompositeInterface2 = p_collidableInterfaceCompositeInterface2
         l_collidableBase2 = jm_getCollidableInferface_0((l_collidableInterfaceCompositeInterface2))
         IF (jexc <> 0) THEN
-            AllBinaryCollisionManager__m_collide_3__pOOO = 0
+            AllBinaryCollisionManager__m_collide_3__pOOO__xLayerManager_CollidableInterfaceCompositeInterface_CollidableInterfaceCompositeInterface = 0
             EXIT FUNCTION
         END IF
         l_collidableBase = jm_getCollidableInferface_0((l_collidableInterfaceCompositeInterface))
         IF (jexc <> 0) THEN
-            AllBinaryCollisionManager__m_collide_3__pOOO = 0
+            AllBinaryCollisionManager__m_collide_3__pOOO__xLayerManager_CollidableInterfaceCompositeInterface_CollidableInterfaceCompositeInterface = 0
             EXIT FUNCTION
         END IF
-        IF (jm_isCollidable_1__hO((l_collidableBase2), (l_collidableInterfaceCompositeInterface)) <> 0) THEN
-            IF (jm_isCollisionInterface_2__hOO((l_collidableBase), (l_collidableInterfaceCompositeInterface), (l_collidableInterfaceCompositeInterface2)) <> 0) THEN
-                jdis = jm_collideInterface_2__hOO((l_collidableBase), (l_collidableInterfaceCompositeInterface), (l_collidableInterfaceCompositeInterface2))
+        IF (jm_isCollidable_1__hO__xCollidableCompositeLayer((l_collidableBase2), (l_collidableInterfaceCompositeInterface)) <> 0) THEN
+            IF (jm_isCollisionInterface_2__hOO__xCollidableCompositeLayer_CollidableInterfaceCompositeInterface((l_collidableBase), (l_collidableInterfaceCompositeInterface), (l_collidableInterfaceCompositeInterface2)) <> 0) THEN
+                jdis = jm_collideInterface_2__hOO__xCollidableCompositeLayer_CollidableInterfaceCompositeInterface((l_collidableBase), (l_collidableInterfaceCompositeInterface), (l_collidableInterfaceCompositeInterface2))
                 IF (jexc <> 0) THEN
-                    AllBinaryCollisionManager__m_collide_3__pOOO = 0
+                    AllBinaryCollisionManager__m_collide_3__pOOO__xLayerManager_CollidableInterfaceCompositeInterface_CollidableInterfaceCompositeInterface = 0
                     EXIT FUNCTION
                 END IF
-                jdis = jm_collideInterface_2__hOO((l_collidableBase2), (l_collidableInterfaceCompositeInterface), (l_collidableInterfaceCompositeInterface))
+                jdis = jm_collideInterface_2__hOO__xCollidableCompositeLayer_CollidableInterfaceCompositeInterface((l_collidableBase2), (l_collidableInterfaceCompositeInterface), (l_collidableInterfaceCompositeInterface))
                 IF (jexc <> 0) THEN
-                    AllBinaryCollisionManager__m_collide_3__pOOO = 0
+                    AllBinaryCollisionManager__m_collide_3__pOOO__xLayerManager_CollidableInterfaceCompositeInterface_CollidableInterfaceCompositeInterface = 0
                     EXIT FUNCTION
                 END IF
             END IF
         END IF
-    AllBinaryCollisionManager__m_collide_3__pOOO = 0
+    AllBinaryCollisionManager__m_collide_3__pOOO__xLayerManager_CollidableInterfaceCompositeInterface_CollidableInterfaceCompositeInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -91,7 +91,7 @@ FUNCTION AlwaysActionScriptCondition__init_1&& (this AS _INTEGER64, p_node AS _I
                     EXIT DO
                 END IF
                 IF (jm_compareTo_1__hS(jm_getNodeName_0((l_childNode)), AlwaysActionScriptConditionData__sget_IS_ON) = 0) THEN
-                    l_booleanString = DomNodeHelper__s_getTextNodeValue_1__hO((l_childNode))
+                    l_booleanString = DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_childNode))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -217,35 +217,35 @@ FUNCTION AlwaysActionScriptCondition__m_toHashMap_0&& (this AS _INTEGER64)
     AlwaysActionScriptCondition__m_toHashMap_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AlwaysActionScriptCondition__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION AlwaysActionScriptCondition__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_node AS _INTEGER64
     l_document = p_document
-        l_node = BasicProfileActionScriptCondition__m_toXmlNode_1__hO((this), (l_document))
+        l_node = BasicProfileActionScriptCondition__m_toXmlNode_1__hO__xDocument((this), (l_document))
         IF (jexc <> 0) THEN
-            AlwaysActionScriptCondition__m_toXmlNode_1__pO = 0
+            AlwaysActionScriptCondition__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNodeWithValueNodes_3__hOSO((l_document), AlwaysActionScriptConditionData__sget_NAME, jm_toHashMap_0((this))))
         IF (jexc <> 0) THEN
-            AlwaysActionScriptCondition__m_toXmlNode_1__pO = 0
+            AlwaysActionScriptCondition__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        AlwaysActionScriptCondition__m_toXmlNode_1__pO = l_node
+        AlwaysActionScriptCondition__m_toXmlNode_1__pO__xDocument = l_node
         EXIT FUNCTION
-    AlwaysActionScriptCondition__m_toXmlNode_1__pO = 0
+    AlwaysActionScriptCondition__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AlwaysActionScriptCondition__m_shouldProcess_1__pO&& (this AS _INTEGER64, p_frame AS _INTEGER64)
+FUNCTION AlwaysActionScriptCondition__m_shouldProcess_1__pO__xLong&& (this AS _INTEGER64, p_frame AS _INTEGER64)
     DIM l_frame AS _INTEGER64
     l_frame = p_frame
         IF (jm_isIsOn_0((this)) <> 0) THEN
-            AlwaysActionScriptCondition__m_shouldProcess_1__pO = BasicProfileActionScriptCondition__m_shouldProcess_1__hO((this), (l_frame))
+            AlwaysActionScriptCondition__m_shouldProcess_1__pO__xLong = BasicProfileActionScriptCondition__m_shouldProcess_1__hO__xLong((this), (l_frame))
             EXIT FUNCTION
         END IF
-        AlwaysActionScriptCondition__m_shouldProcess_1__pO = 0
+        AlwaysActionScriptCondition__m_shouldProcess_1__pO__xLong = 0
         EXIT FUNCTION
-    AlwaysActionScriptCondition__m_shouldProcess_1__pO = 0
+    AlwaysActionScriptCondition__m_shouldProcess_1__pO__xLong = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AlwaysActionScriptCondition__m_log_0&& (this AS _INTEGER64)

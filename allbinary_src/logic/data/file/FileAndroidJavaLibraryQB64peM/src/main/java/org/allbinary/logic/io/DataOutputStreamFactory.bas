@@ -71,24 +71,24 @@ FUNCTION DataOutputStreamFactory__s_getInstance_0&&
     DataOutputStreamFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DataOutputStreamFactory__m_getInstanceForAbFile_1__pO&& (this AS _INTEGER64, p_file AS _INTEGER64)
+FUNCTION DataOutputStreamFactory__m_getInstanceForAbFile_1__pO__xAbFile&& (this AS _INTEGER64, p_file AS _INTEGER64)
     DIM l_file AS _INTEGER64
     DIM l_idFileOutputStream AS _INTEGER64
     DIM l_idOutData AS _INTEGER64
     l_file = p_file
-        l_idFileOutputStream = AbFileOutputStream__s_createFromAbFile_1__hO((l_file))
+        l_idFileOutputStream = AbFileOutputStream__s_createFromAbFile_1__hO__xAbFile((l_file))
         IF (jexc <> 0) THEN
-            DataOutputStreamFactory__m_getInstanceForAbFile_1__pO = 0
+            DataOutputStreamFactory__m_getInstanceForAbFile_1__pO__xAbFile = 0
             EXIT FUNCTION
         END IF
         l_idOutData = AbDataOutputStream__new_1((l_idFileOutputStream))
         IF (jexc <> 0) THEN
-            DataOutputStreamFactory__m_getInstanceForAbFile_1__pO = 0
+            DataOutputStreamFactory__m_getInstanceForAbFile_1__pO__xAbFile = 0
             EXIT FUNCTION
         END IF
-        DataOutputStreamFactory__m_getInstanceForAbFile_1__pO = l_idOutData
+        DataOutputStreamFactory__m_getInstanceForAbFile_1__pO__xAbFile = l_idOutData
         EXIT FUNCTION
-    DataOutputStreamFactory__m_getInstanceForAbFile_1__pO = 0
+    DataOutputStreamFactory__m_getInstanceForAbFile_1__pO__xAbFile = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DataOutputStreamFactory__m_getInstance_2__pSS&& (this AS _INTEGER64, p_filePath AS _INTEGER64, p_fileName AS _INTEGER64)

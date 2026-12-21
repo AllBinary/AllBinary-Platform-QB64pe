@@ -156,46 +156,46 @@ FUNCTION MyCanvas__m_getCommandStack_0&& (this AS _INTEGER64)
     MyCanvas__m_getCommandStack_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MyCanvas__m_isCommand_1__pO&& (this AS _INTEGER64, p_command AS _INTEGER64)
+FUNCTION MyCanvas__m_isCommand_1__pO__xCommand&& (this AS _INTEGER64, p_command AS _INTEGER64)
     DIM l_command AS _INTEGER64
     l_command = p_command
-        MyCanvas__m_isCommand_1__pO = jm_contains_1__hO(MyCanvas__uget_commandStack((this)), (l_command))
+        MyCanvas__m_isCommand_1__pO__xCommand = jm_contains_1__hO__xCommand(MyCanvas__uget_commandStack((this)), (l_command))
         EXIT FUNCTION
-    MyCanvas__m_isCommand_1__pO = 0
+    MyCanvas__m_isCommand_1__pO__xCommand = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MyCanvas__m_addCommand_1__pO&& (this AS _INTEGER64, p_command AS _INTEGER64)
+FUNCTION MyCanvas__m_addCommand_1__pO__xCommand&& (this AS _INTEGER64, p_command AS _INTEGER64)
     DIM l_command AS _INTEGER64
     l_command = p_command
-        IF (jnot(jm_contains_1__hO(MyCanvas__uget_commandStack((this)), (l_command))) <> 0) THEN
-            jdis = jm_push_1__hO(MyCanvas__uget_commandStack((this)), (l_command))
+        IF (jnot(jm_contains_1__hO__xCommand(MyCanvas__uget_commandStack((this)), (l_command))) <> 0) THEN
+            jdis = jm_push_1__hO__xCommand(MyCanvas__uget_commandStack((this)), (l_command))
             IF (jexc <> 0) THEN
-                MyCanvas__m_addCommand_1__pO = 0
+                MyCanvas__m_addCommand_1__pO__xCommand = 0
                 EXIT FUNCTION
             END IF
-            jdis = Canvas__m_addCommand_1__hO((this), (l_command))
+            jdis = Canvas__m_addCommand_1__hO__xCommand((this), (l_command))
             IF (jexc <> 0) THEN
-                MyCanvas__m_addCommand_1__pO = 0
+                MyCanvas__m_addCommand_1__pO__xCommand = 0
                 EXIT FUNCTION
             END IF
         END IF
-    MyCanvas__m_addCommand_1__pO = 0
+    MyCanvas__m_addCommand_1__pO__xCommand = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MyCanvas__m_removeCommand_1__pO&& (this AS _INTEGER64, p_command AS _INTEGER64)
+FUNCTION MyCanvas__m_removeCommand_1__pO__xCommand&& (this AS _INTEGER64, p_command AS _INTEGER64)
     DIM l_command AS _INTEGER64
     l_command = p_command
-        jdis = jm_removeElement_1__hO(MyCanvas__uget_commandStack((this)), (l_command))
+        jdis = jm_removeElement_1__hO__xCommand(MyCanvas__uget_commandStack((this)), (l_command))
         IF (jexc <> 0) THEN
-            MyCanvas__m_removeCommand_1__pO = 0
+            MyCanvas__m_removeCommand_1__pO__xCommand = 0
             EXIT FUNCTION
         END IF
-        jdis = Canvas__m_removeCommand_1__hO((this), (l_command))
+        jdis = Canvas__m_removeCommand_1__hO__xCommand((this), (l_command))
         IF (jexc <> 0) THEN
-            MyCanvas__m_removeCommand_1__pO = 0
+            MyCanvas__m_removeCommand_1__pO__xCommand = 0
             EXIT FUNCTION
         END IF
-    MyCanvas__m_removeCommand_1__pO = 0
+    MyCanvas__m_removeCommand_1__pO__xCommand = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MyCanvas__m_removeAllCommands_0&& (this AS _INTEGER64)
@@ -218,7 +218,7 @@ FUNCTION MyCanvas__m_removeAllCommands_0&& (this AS _INTEGER64)
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
-            jdis = Canvas__m_removeCommand_1__hO((this), jm_pop_0(MyCanvas__uget_commandStack((this))))
+            jdis = Canvas__m_removeCommand_1__hO__xCommand((this), jm_pop_0(MyCanvas__uget_commandStack((this))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -230,16 +230,16 @@ FUNCTION MyCanvas__m_removeAllCommands_0&& (this AS _INTEGER64)
     MyCanvas__m_removeAllCommands_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MyCanvas__m_setCommandListener_1__pO&& (this AS _INTEGER64, p_l AS _INTEGER64)
+FUNCTION MyCanvas__m_setCommandListener_1__pO__xCommandListener&& (this AS _INTEGER64, p_l AS _INTEGER64)
     DIM l_l AS _INTEGER64
     l_l = p_l
-        jdis = Canvas__m_setCommandListener_1__hO((this), (l_l))
+        jdis = Canvas__m_setCommandListener_1__hO__xCommandListener((this), (l_l))
         IF (jexc <> 0) THEN
-            MyCanvas__m_setCommandListener_1__pO = 0
+            MyCanvas__m_setCommandListener_1__pO__xCommandListener = 0
             EXIT FUNCTION
         END IF
         jdis = MyCanvas__uset_commandListener((this), (l_l))
-    MyCanvas__m_setCommandListener_1__pO = 0
+    MyCanvas__m_setCommandListener_1__pO__xCommandListener = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MyCanvas__m_getCustomCommandListener_0&& (this AS _INTEGER64)
@@ -320,24 +320,24 @@ FUNCTION MyCanvas__m_process_0&& (this AS _INTEGER64)
     MyCanvas__m_process_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MyCanvas__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION MyCanvas__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    MyCanvas__m_paint_1__pO = 0
+    MyCanvas__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MyCanvas__m_draw_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION MyCanvas__m_draw_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    MyCanvas__m_draw_1__pO = 0
+    MyCanvas__m_draw_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MyCanvas__m_hasChild_1__pO&& (this AS _INTEGER64, p_displayable AS _INTEGER64)
+FUNCTION MyCanvas__m_hasChild_1__pO__xMyCanvas&& (this AS _INTEGER64, p_displayable AS _INTEGER64)
     DIM l_displayable AS _INTEGER64
     l_displayable = p_displayable
-        MyCanvas__m_hasChild_1__pO = jm_contains_1__hS(MyCanvas__uget_childNameList((this)), jgetf_name((l_displayable)))
+        MyCanvas__m_hasChild_1__pO__xMyCanvas = jm_contains_1__hS(MyCanvas__uget_childNameList((this)), jgetf_name((l_displayable)))
         EXIT FUNCTION
-    MyCanvas__m_hasChild_1__pO = 0
+    MyCanvas__m_hasChild_1__pO__xMyCanvas = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MyCanvas__m_destroy_0&& (this AS _INTEGER64)
@@ -419,14 +419,14 @@ FUNCTION MyCanvas__m_pointerReleased_2__pII&& (this AS _INTEGER64, p_x AS _INTEG
     MyCanvas__m_pointerReleased_2__pII = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MyCanvas__m_nextSong_3__pOII&& (this AS _INTEGER64, p_nextSongSound AS _INTEGER64, p_leftVolume AS _INTEGER64, p_rightVolume AS _INTEGER64)
+FUNCTION MyCanvas__m_nextSong_3__pOII__xSound_int_int&& (this AS _INTEGER64, p_nextSongSound AS _INTEGER64, p_leftVolume AS _INTEGER64, p_rightVolume AS _INTEGER64)
     DIM l_nextSongSound AS _INTEGER64
     DIM l_leftVolume AS _INTEGER64
     DIM l_rightVolume AS _INTEGER64
     l_nextSongSound = p_nextSongSound
     l_leftVolume = p_leftVolume
     l_rightVolume = p_rightVolume
-    MyCanvas__m_nextSong_3__pOII = 0
+    MyCanvas__m_nextSong_3__pOII__xSound_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 

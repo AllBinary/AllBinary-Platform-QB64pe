@@ -89,20 +89,20 @@ FUNCTION CombatGameCanvas__m_CombatGameCanvas_init_0&& (this AS _INTEGER64)
     CombatGameCanvas__m_CombatGameCanvas_init_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CombatGameCanvas__m_initApp_1__pO&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64)
+FUNCTION CombatGameCanvas__m_initApp_1__pO__xAbeClientInformationInterface&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64)
     DIM l_abeClientInformation AS _INTEGER64
     l_abeClientInformation = p_abeClientInformation
         jdis = jm_CombatGameCanvas_init_0((this))
         IF (jexc <> 0) THEN
-            CombatGameCanvas__m_initApp_1__pO = 0
+            CombatGameCanvas__m_initApp_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
-        jdis = AllBinaryGameCanvas__m_initApp_1__hO((this), (l_abeClientInformation))
+        jdis = AllBinaryGameCanvas__m_initApp_1__hO__xAbeClientInformationInterface((this), (l_abeClientInformation))
         IF (jexc <> 0) THEN
-            CombatGameCanvas__m_initApp_1__pO = 0
+            CombatGameCanvas__m_initApp_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
-    CombatGameCanvas__m_initApp_1__pO = 0
+    CombatGameCanvas__m_initApp_1__pO__xAbeClientInformationInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CombatGameCanvas__m_initConfigurablePortion_1__pI&& (this AS _INTEGER64, p_portion AS _INTEGER64)

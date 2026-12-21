@@ -108,7 +108,7 @@ FUNCTION InputRobotFactory__init_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_put_2__hSO(jm_get_0((this)), jm_getName_0((l_inputRobotInterface)), (l_inputRobotInterface))
+                jdis = jm_put_2__hSO__xString_InputRobotInterface(jm_get_0((this)), jm_getName_0((l_inputRobotInterface)), (l_inputRobotInterface))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -150,62 +150,62 @@ FUNCTION InputRobotFactory__new_0&&
     InputRobotFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputRobotFactory__m_addListener_1__pO&& (this AS _INTEGER64, p_helpSetListenerInterface AS _INTEGER64)
+FUNCTION InputRobotFactory__m_addListener_1__pO__xHelpSetListener&& (this AS _INTEGER64, p_helpSetListenerInterface AS _INTEGER64)
     DIM l_helpSetListenerInterface AS _INTEGER64
     l_helpSetListenerInterface = p_helpSetListenerInterface
         jdis = InputRobotFactory__uset_helpSetListenerInterface((this), (l_helpSetListenerInterface))
-    InputRobotFactory__m_addListener_1__pO = 0
+    InputRobotFactory__m_addListener_1__pO__xHelpSetListener = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputRobotFactory__m_add_1__pO&& (this AS _INTEGER64, p_inputRobotInterface AS _INTEGER64)
+FUNCTION InputRobotFactory__m_add_1__pO__xInputRobotInterface&& (this AS _INTEGER64, p_inputRobotInterface AS _INTEGER64)
     DIM l_inputRobotInterface AS _INTEGER64
     DIM l_helpSet AS _INTEGER64
     DIM l_helpSetEvent AS _INTEGER64
     l_inputRobotInterface = p_inputRobotInterface
         jdis = jm_putF_3__hSOS(InputRobotFactory__uget_logUtil((this)), jr_concat(jr_str("Adding InputRobotInterface: "), jm_getName_0((l_inputRobotInterface))), (this), jr_str("add"))
         IF (jexc <> 0) THEN
-            InputRobotFactory__m_add_1__pO = 0
+            InputRobotFactory__m_add_1__pO__xInputRobotInterface = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hSO(jm_get_0((this)), jm_getName_0((l_inputRobotInterface)), (l_inputRobotInterface))
+        jdis = jm_put_2__hSO__xString_InputRobotInterface(jm_get_0((this)), jm_getName_0((l_inputRobotInterface)), (l_inputRobotInterface))
         IF (jexc <> 0) THEN
-            InputRobotFactory__m_add_1__pO = 0
+            InputRobotFactory__m_add_1__pO__xInputRobotInterface = 0
             EXIT FUNCTION
         END IF
         l_helpSet = jm_getHelpSet_0((l_inputRobotInterface))
         IF (jexc <> 0) THEN
-            InputRobotFactory__m_add_1__pO = 0
+            InputRobotFactory__m_add_1__pO__xInputRobotInterface = 0
             EXIT FUNCTION
         END IF
         IF (InputRobotFactory__uget_helpSetListenerInterface((this)) <> 0) THEN
             IF (l_helpSet <> 0) THEN
-                IF (jnot(JavaHelpSetNotifier__s_isNotified_1__hO((l_helpSet))) <> 0) THEN
+                IF (jnot(JavaHelpSetNotifier__s_isNotified_1__hO__xHelpSet((l_helpSet))) <> 0) THEN
                     l_helpSetEvent = HelpSetEvent__new_3((this), (l_helpSet), HelpSetEvent__sget_HELPSET_ADDED)
                     IF (jexc <> 0) THEN
-                        InputRobotFactory__m_add_1__pO = 0
+                        InputRobotFactory__m_add_1__pO__xInputRobotInterface = 0
                         EXIT FUNCTION
                     END IF
-                    jdis = jm_helpSetAdded_1__hO(InputRobotFactory__uget_helpSetListenerInterface((this)), (l_helpSetEvent))
+                    jdis = jm_helpSetAdded_1__hO__xHelpSetEvent(InputRobotFactory__uget_helpSetListenerInterface((this)), (l_helpSetEvent))
                     IF (jexc <> 0) THEN
-                        InputRobotFactory__m_add_1__pO = 0
+                        InputRobotFactory__m_add_1__pO__xInputRobotInterface = 0
                         EXIT FUNCTION
                     END IF
                 END IF
             ELSE
                 jdis = jm_putF_3__hSOS(InputRobotFactory__uget_logUtil((this)), jr_concat(jr_str("Null HelpSet For: "), jm_getName_0((l_inputRobotInterface))), (this), jr_str("add"))
                 IF (jexc <> 0) THEN
-                    InputRobotFactory__m_add_1__pO = 0
+                    InputRobotFactory__m_add_1__pO__xInputRobotInterface = 0
                     EXIT FUNCTION
                 END IF
             END IF
         ELSE
             jdis = jm_putF_3__hSOS(InputRobotFactory__uget_logUtil((this)), jr_str("No HelpSet Listener"), (this), jr_str("add"))
             IF (jexc <> 0) THEN
-                InputRobotFactory__m_add_1__pO = 0
+                InputRobotFactory__m_add_1__pO__xInputRobotInterface = 0
                 EXIT FUNCTION
             END IF
         END IF
-    InputRobotFactory__m_add_1__pO = 0
+    InputRobotFactory__m_add_1__pO__xInputRobotInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputRobotFactory__m_loadLibraries_0&& (this AS _INTEGER64)
@@ -242,11 +242,11 @@ FUNCTION InputRobotFactory__m_loadLibraries_0&& (this AS _INTEGER64)
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
-            l_inputRobotInterface = jm_get_1__hO(InputRobotFactory__s_getInstance_0, jr_aget((l_nameArray), (l_index)))
+            l_inputRobotInterface = jm_get_1__hO__xString(InputRobotFactory__s_getInstance_0, jr_aget((l_nameArray), (l_index)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = InputRobotFactory__s_loadLibrary_1__hO((l_inputRobotInterface))
+            jdis = InputRobotFactory__s_loadLibrary_1__hO__xInputRobotInterface((l_inputRobotInterface))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -280,7 +280,7 @@ FUNCTION InputRobotFactory__s_loadLibraries_1__pO&& (p_collection AS _INTEGER64)
             EXIT FUNCTION
         END IF
         DO WHILE (jm_hasNext_0((l_iterator)) <> 0)
-            jdis = InputRobotFactory__s_loadLibrary_1__hO(jm_next_0((l_iterator)))
+            jdis = InputRobotFactory__s_loadLibrary_1__hO__xInputRobotInterface(jm_next_0((l_iterator)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -303,7 +303,7 @@ FUNCTION InputRobotFactory__s_loadLibrary_1__pO&& (p_inputRobotInterface AS _INT
             InputRobotFactory__s_loadLibrary_1__pO = 0
             EXIT FUNCTION
         END IF
-        IF (InterfaceUtil__s_isImplemented_2__hUO(jr_str("SecuredNativeLibraryInterface"), (l_inputRobotInterface)) <> 0) THEN
+        IF (InterfaceUtil__s_isImplemented_2__hUO__xClass_InputRobotInterface(jr_str("SecuredNativeLibraryInterface"), (l_inputRobotInterface)) <> 0) THEN
             jdis = jm_putF_3__hSSS((l_logUtil), jr_concat(jr_str("Loading Library: "), jm_getName_0((l_inputRobotInterface))), jr_str("InputRobotFactory"), jr_str("loadLibraries"))
             IF (jexc <> 0) THEN
                 InputRobotFactory__s_loadLibrary_1__pO = 0
@@ -355,11 +355,11 @@ FUNCTION InputRobotFactory__m_unloadLibraries_0&& (this AS _INTEGER64)
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
-            l_inputRobotInterface = jm_get_1__hO((this), jr_aget((l_inputRobotArray), (l_index)))
+            l_inputRobotInterface = jm_get_1__hO__xString((this), jr_aget((l_inputRobotArray), (l_index)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (InterfaceUtil__s_isImplemented_2__hUO(jr_str("SecuredNativeLibraryInterface"), (l_inputRobotInterface)) <> 0) THEN
+            IF (InterfaceUtil__s_isImplemented_2__hUO__xClass_InputRobotInterface(jr_str("SecuredNativeLibraryInterface"), (l_inputRobotInterface)) <> 0) THEN
                 jdis = jm_putF_3__hSOS(InputRobotFactory__uget_logUtil((this)), jr_concat(jr_str("Unloading Library: "), jm_getName_0((l_inputRobotInterface))), (this), jr_str("unloadLibraries"))
                 IF (jexc <> 0) THEN
                     EXIT DO

@@ -198,7 +198,7 @@ FUNCTION AbSqlBasic__m_executeSQLStatement_1__pS&& (this AS _INTEGER64, p_statem
             END IF
             l_tempConnection = AbSqlBasic__uget_conn((this))
             jdis = AbSqlBasic__uset_conn((this), 0)
-            jdis = jm_add_2__hSO(AbSqlBasic__uget_sqlConnectionPool((this)), jm_getUrl_0(jm_getDatabaseConnectionInfoInterface_0((this))), (l_tempConnection))
+            jdis = jm_add_2__hSO__xString_Connection(AbSqlBasic__uget_sqlConnectionPool((this)), jm_getUrl_0(jm_getDatabaseConnectionInfoInterface_0((this))), (l_tempConnection))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -396,11 +396,11 @@ FUNCTION AbSqlBasic__m_getDatabaseConnectionInfoInterface_0&& (this AS _INTEGER6
     AbSqlBasic__m_getDatabaseConnectionInfoInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AbSqlBasic__m_setDatabaseConnectionInfoInterface_1__pO&& (this AS _INTEGER64, p_databaseConnectionInfoInterface AS _INTEGER64)
+FUNCTION AbSqlBasic__m_setDatabaseConnectionInfoInterface_1__pO__xDbConnectionInfo&& (this AS _INTEGER64, p_databaseConnectionInfoInterface AS _INTEGER64)
     DIM l_databaseConnectionInfoInterface AS _INTEGER64
     l_databaseConnectionInfoInterface = p_databaseConnectionInfoInterface
         jdis = AbSqlBasic__uset_databaseConnectionInfoInterface((this), (l_databaseConnectionInfoInterface))
-    AbSqlBasic__m_setDatabaseConnectionInfoInterface_1__pO = 0
+    AbSqlBasic__m_setDatabaseConnectionInfoInterface_1__pO__xDbConnectionInfo = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -71,7 +71,7 @@ FUNCTION PointsUtil__s_getInstance_0&&
     PointsUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PointsUtil__m_adjustXY_3__pAII&& (this AS _INTEGER64, p_points AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION PointsUtil__m_adjustXY_3__pAII__xintAAA_int_int&& (this AS _INTEGER64, p_points AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_points AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
@@ -88,7 +88,7 @@ FUNCTION PointsUtil__m_adjustXY_3__pAII&& (this AS _INTEGER64, p_points AS _INTE
         l_size = jr_alen((l_points))
         l_newPoints = jr_newArray3((l_size), 0, 0)
         IF (jexc <> 0) THEN
-            PointsUtil__m_adjustXY_3__pAII = 0
+            PointsUtil__m_adjustXY_3__pAII__xintAAA_int_int = 0
             EXIT FUNCTION
         END IF
         
@@ -146,25 +146,25 @@ FUNCTION PointsUtil__m_adjustXY_3__pAII&& (this AS _INTEGER64, p_points AS _INTE
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            PointsUtil__m_adjustXY_3__pAII = 0
+            PointsUtil__m_adjustXY_3__pAII__xintAAA_int_int = 0
             EXIT FUNCTION
         END IF
-        PointsUtil__m_adjustXY_3__pAII = l_newPoints
+        PointsUtil__m_adjustXY_3__pAII__xintAAA_int_int = l_newPoints
         EXIT FUNCTION
-    PointsUtil__m_adjustXY_3__pAII = 0
+    PointsUtil__m_adjustXY_3__pAII__xintAAA_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PointsUtil__m_adjust_2__pAI&& (this AS _INTEGER64, p_points AS _INTEGER64, p_both AS _INTEGER64)
+FUNCTION PointsUtil__m_adjust_2__pAI__xintAA_int&& (this AS _INTEGER64, p_points AS _INTEGER64, p_both AS _INTEGER64)
     DIM l_points AS _INTEGER64
     DIM l_both AS _INTEGER64
     l_points = p_points
     l_both = p_both
-        PointsUtil__m_adjust_2__pAI = jm_adjust_3__hAII((this), (l_points), (l_both), (l_both))
+        PointsUtil__m_adjust_2__pAI__xintAA_int = jm_adjust_3__hAII__xintAA_int_int((this), (l_points), (l_both), (l_both))
         EXIT FUNCTION
-    PointsUtil__m_adjust_2__pAI = 0
+    PointsUtil__m_adjust_2__pAI__xintAA_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PointsUtil__m_adjust_3__pAII&& (this AS _INTEGER64, p_points AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION PointsUtil__m_adjust_3__pAII__xintAA_int_int&& (this AS _INTEGER64, p_points AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_points AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
@@ -176,7 +176,7 @@ FUNCTION PointsUtil__m_adjust_3__pAII&& (this AS _INTEGER64, p_points AS _INTEGE
     l_y = p_y
         l_newPoints = jr_newArray2(jr_alen((l_points)), 2)
         IF (jexc <> 0) THEN
-            PointsUtil__m_adjust_3__pAII = 0
+            PointsUtil__m_adjust_3__pAII__xintAA_int_int = 0
             EXIT FUNCTION
         END IF
         
@@ -211,12 +211,12 @@ FUNCTION PointsUtil__m_adjust_3__pAII&& (this AS _INTEGER64, p_points AS _INTEGE
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            PointsUtil__m_adjust_3__pAII = 0
+            PointsUtil__m_adjust_3__pAII__xintAA_int_int = 0
             EXIT FUNCTION
         END IF
-        PointsUtil__m_adjust_3__pAII = l_newPoints
+        PointsUtil__m_adjust_3__pAII__xintAA_int_int = l_newPoints
         EXIT FUNCTION
-    PointsUtil__m_adjust_3__pAII = 0
+    PointsUtil__m_adjust_3__pAII__xintAA_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 

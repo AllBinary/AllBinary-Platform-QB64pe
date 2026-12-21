@@ -100,11 +100,11 @@ FUNCTION UpgradeDowngradeTouchButtonsBuilder__m_getList_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_add_1__hO((l_list), (l_UP))
+                jdis = jm_add_1__hO__xTouchButton((l_list), (l_UP))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_add_1__hO((l_list), (l_DOWN))
+                jdis = jm_add_1__hO__xTouchButton((l_list), (l_DOWN))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF

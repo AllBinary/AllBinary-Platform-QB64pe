@@ -273,16 +273,16 @@ FUNCTION Order__m_viewOrder_1__pS&& (this AS _INTEGER64, p_paymentMethod AS _INT
     Order__m_viewOrder_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Order__m_emailOrder_3__pSSO&& (this AS _INTEGER64, p_userName AS _INTEGER64, p_paymentMethod AS _INTEGER64, p_storeFrontInterface AS _INTEGER64)
+FUNCTION Order__m_emailOrder_3__pSSO__xString_String_StoreFrontInterface&& (this AS _INTEGER64, p_userName AS _INTEGER64, p_paymentMethod AS _INTEGER64, p_storeFrontInterface AS _INTEGER64)
     DIM l_userName AS _INTEGER64
     DIM l_paymentMethod AS _INTEGER64
     DIM l_storeFrontInterface AS _INTEGER64
     l_userName = p_userName
     l_paymentMethod = p_paymentMethod
     l_storeFrontInterface = p_storeFrontInterface
-        Order__m_emailOrder_3__pSSO = jr_str("Create your own Order.emailOrder")
+        Order__m_emailOrder_3__pSSO__xString_String_StoreFrontInterface = jr_str("Create your own Order.emailOrder")
         EXIT FUNCTION
-    Order__m_emailOrder_3__pSSO = 0
+    Order__m_emailOrder_3__pSSO__xString_String_StoreFrontInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Order__m_toHashMapOrder_0&& (this AS _INTEGER64)
@@ -342,7 +342,7 @@ FUNCTION Order__m_toHashMapOrder_0&& (this AS _INTEGER64)
     Order__m_toHashMapOrder_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Order__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION Order__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_hashMap AS _INTEGER64
     DIM l_keySet AS _INTEGER64
@@ -356,23 +356,23 @@ FUNCTION Order__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER6
     l_document = p_document
         l_hashMap = jm_toHashMapOrder_0((this))
         IF (jexc <> 0) THEN
-            Order__m_toXmlNode_1__pO = 0
+            Order__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_keySet = jm_keySet_0((l_hashMap))
         IF (jexc <> 0) THEN
-            Order__m_toXmlNode_1__pO = 0
+            Order__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_keyArray = jm_toArray_0((l_keySet))
         IF (jexc <> 0) THEN
-            Order__m_toXmlNode_1__pO = 0
+            Order__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_keyArray))
         l_node = jm_createElement_1__hS((l_document), OrderData__sget_ORDER)
         IF (jexc <> 0) THEN
-            Order__m_toXmlNode_1__pO = 0
+            Order__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         
@@ -398,18 +398,18 @@ FUNCTION Order__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER6
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS((l_document), (l_name), (l_value)))
+            jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), (l_name), (l_value)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            Order__m_toXmlNode_1__pO = 0
+            Order__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        Order__m_toXmlNode_1__pO = l_node
+        Order__m_toXmlNode_1__pO__xDocument = l_node
         EXIT FUNCTION
-    Order__m_toXmlNode_1__pO = 0
+    Order__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 

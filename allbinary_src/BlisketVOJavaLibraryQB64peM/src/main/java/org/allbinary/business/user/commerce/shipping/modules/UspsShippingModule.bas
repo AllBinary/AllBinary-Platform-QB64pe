@@ -63,12 +63,12 @@ FUNCTION UspsShippingModule__new_0&&
     UspsShippingModule__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION UspsShippingModule__m_getCost_1__pO&& (this AS _INTEGER64, p_order AS _INTEGER64)
+FUNCTION UspsShippingModule__m_getCost_1__pO__xOrderInterface&& (this AS _INTEGER64, p_order AS _INTEGER64)
     DIM l_order AS _INTEGER64
     l_order = p_order
-        UspsShippingModule__m_getCost_1__pO = Money__new_0
+        UspsShippingModule__m_getCost_1__pO__xOrderInterface = Money__new_0
         EXIT FUNCTION
-    UspsShippingModule__m_getCost_1__pO = 0
+    UspsShippingModule__m_getCost_1__pO__xOrderInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UspsShippingModule__m_getDescription_0&& (this AS _INTEGER64)

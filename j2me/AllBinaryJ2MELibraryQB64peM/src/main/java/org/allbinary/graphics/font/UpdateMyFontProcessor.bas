@@ -56,15 +56,15 @@ FUNCTION UpdateMyFontProcessor__new_1&& (p_keyValueDrawCharArray AS _INTEGER64)
     UpdateMyFontProcessor__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION UpdateMyFontProcessor__m_process_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION UpdateMyFontProcessor__m_process_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-        jdis = jm_updateMeasurement_1__hO(UpdateMyFontProcessor__uget_updateMeasurementProcessor((this)), (l_graphics))
+        jdis = jm_updateMeasurement_1__hO__xGraphics(UpdateMyFontProcessor__uget_updateMeasurementProcessor((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            UpdateMyFontProcessor__m_process_1__pO = 0
+            UpdateMyFontProcessor__m_process_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    UpdateMyFontProcessor__m_process_1__pO = 0
+    UpdateMyFontProcessor__m_process_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 

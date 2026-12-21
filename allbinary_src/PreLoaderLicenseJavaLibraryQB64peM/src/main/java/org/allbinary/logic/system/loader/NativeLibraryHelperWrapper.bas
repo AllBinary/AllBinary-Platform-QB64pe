@@ -97,12 +97,12 @@ FUNCTION NativeLibraryHelperWrapper__m_load_0&& (this AS _INTEGER64)
             NativeLibraryHelperWrapper__m_load_0 = 0
             EXIT FUNCTION
         END IF
-        l_constructor = jm_getConstructor_1__hA((l_myClass), (l_classes))
+        l_constructor = jm_getConstructor_1__hA__xClassA((l_myClass), (l_classes))
         IF (jexc <> 0) THEN
             NativeLibraryHelperWrapper__m_load_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = NativeLibraryHelperWrapper__uset_anyType((this), jm_newInstance_1__hA((l_constructor), (l_params)))
+        jdis = NativeLibraryHelperWrapper__uset_anyType((this), jm_newInstance_1__hA__xAnyA((l_constructor), (l_params)))
         IF (jexc <> 0) THEN
             NativeLibraryHelperWrapper__m_load_0 = 0
             EXIT FUNCTION

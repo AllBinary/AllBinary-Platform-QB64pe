@@ -40,7 +40,7 @@ FUNCTION BufferedLineReader__init_1&& (this AS _INTEGER64, p_file AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = BufferedLineReader__initFields((this))
-        jdis = BufferedLineReader__uset_tmpIn((this), BufferedReader__new_1(FileReader__new_1(AbFileNativeUtil__s_get_1__hO((l_file)))))
+        jdis = BufferedLineReader__uset_tmpIn((this), BufferedReader__new_1(FileReader__new_1(AbFileNativeUtil__s_get_1__hO__xAbFile((l_file)))))
         IF (jexc <> 0) THEN
             BufferedLineReader__init_1 = 0
             EXIT FUNCTION

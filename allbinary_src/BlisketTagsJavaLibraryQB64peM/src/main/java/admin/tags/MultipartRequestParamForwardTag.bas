@@ -66,11 +66,11 @@ FUNCTION MultipartRequestParamForwardTag__m_setCommand_1__pS&& (this AS _INTEGER
     MultipartRequestParamForwardTag__m_setCommand_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MultipartRequestParamForwardTag__m_setParamVector_1__pO&& (this AS _INTEGER64, p_paramVector AS _INTEGER64)
+FUNCTION MultipartRequestParamForwardTag__m_setParamVector_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_paramVector AS _INTEGER64)
     DIM l_paramVector AS _INTEGER64
     l_paramVector = p_paramVector
         jdis = MultipartRequestParamForwardTag__uset_paramVector((this), (l_paramVector))
-    MultipartRequestParamForwardTag__m_setParamVector_1__pO = 0
+    MultipartRequestParamForwardTag__m_setParamVector_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MultipartRequestParamForwardTag__m_doStartTag_0&& (this AS _INTEGER64)
@@ -91,7 +91,7 @@ FUNCTION MultipartRequestParamForwardTag__m_doStartTag_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_put_2__hSO((l_hashMap), AbTagData__sget_PARENT, (l_parentTag))
+            jdis = jm_put_2__hSO__xString_HelperTag((l_hashMap), AbTagData__sget_PARENT, (l_parentTag))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

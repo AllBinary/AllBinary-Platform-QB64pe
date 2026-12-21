@@ -51,22 +51,22 @@ FUNCTION MidletActivityBase__new_0&&
     MidletActivityBase__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MidletActivityBase__m_onGameFeatureChange_1__pO&& (this AS _INTEGER64, p_gameFeatureEvent AS _INTEGER64)
+FUNCTION MidletActivityBase__m_onGameFeatureChange_1__pO__xGameFeatureEvent&& (this AS _INTEGER64, p_gameFeatureEvent AS _INTEGER64)
     DIM l_gameFeatureEvent AS _INTEGER64
     l_gameFeatureEvent = p_gameFeatureEvent
-    MidletActivityBase__m_onGameFeatureChange_1__pO = 0
+    MidletActivityBase__m_onGameFeatureChange_1__pO__xGameFeatureEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MidletActivityBase__m_onEvent_1__pO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
+FUNCTION MidletActivityBase__m_onEvent_1__pO__xAllBinaryEventObject&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     l_eventObject = p_eventObject
-    MidletActivityBase__m_onEvent_1__pO = 0
+    MidletActivityBase__m_onEvent_1__pO__xAllBinaryEventObject = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MidletActivityBase__m_onGameInitialized_1__pO&& (this AS _INTEGER64, p_gameInitializedEvent AS _INTEGER64)
+FUNCTION MidletActivityBase__m_onGameInitialized_1__pO__xGameInitializedEvent&& (this AS _INTEGER64, p_gameInitializedEvent AS _INTEGER64)
     DIM l_gameInitializedEvent AS _INTEGER64
     l_gameInitializedEvent = p_gameInitializedEvent
-    MidletActivityBase__m_onGameInitialized_1__pO = 0
+    MidletActivityBase__m_onGameInitialized_1__pO__xGameInitializedEvent = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MidletActivityBase__m_onSetProgress_2__pIS&& (this AS _INTEGER64, p_value AS _INTEGER64, p_text AS _INTEGER64)
@@ -77,18 +77,18 @@ FUNCTION MidletActivityBase__m_onSetProgress_2__pIS&& (this AS _INTEGER64, p_val
     MidletActivityBase__m_onSetProgress_2__pIS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MidletActivityBase__m_onDismissProgress_1__pA&& (this AS _INTEGER64, p_animationSequence AS _INTEGER64)
+FUNCTION MidletActivityBase__m_onDismissProgress_1__pA__xintA&& (this AS _INTEGER64, p_animationSequence AS _INTEGER64)
     DIM l_animationSequence AS _INTEGER64
     l_animationSequence = p_animationSequence
-    MidletActivityBase__m_onDismissProgress_1__pA = 0
+    MidletActivityBase__m_onDismissProgress_1__pA__xintA = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MidletActivityBase__m_onShowProgress_2__pZA&& (this AS _INTEGER64, p_indeterminate AS _INTEGER64, p_animationSequence AS _INTEGER64)
+FUNCTION MidletActivityBase__m_onShowProgress_2__pZA__xboolean_intA&& (this AS _INTEGER64, p_indeterminate AS _INTEGER64, p_animationSequence AS _INTEGER64)
     DIM l_indeterminate AS _INTEGER64
     DIM l_animationSequence AS _INTEGER64
     l_indeterminate = p_indeterminate
     l_animationSequence = p_animationSequence
-    MidletActivityBase__m_onShowProgress_2__pZA = 0
+    MidletActivityBase__m_onShowProgress_2__pZA__xboolean_intA = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MidletActivityBase__m_getRootView_0&& (this AS _INTEGER64)
@@ -109,21 +109,21 @@ FUNCTION MidletActivityBase__m_getView_0&& (this AS _INTEGER64)
     MidletActivityBase__m_getView_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MidletActivityBase__m_setKeyInputView_1__pO&& (this AS _INTEGER64, p_keyInputView AS _INTEGER64)
+FUNCTION MidletActivityBase__m_setKeyInputView_1__pO__xView&& (this AS _INTEGER64, p_keyInputView AS _INTEGER64)
     DIM l_keyInputView AS _INTEGER64
     l_keyInputView = p_keyInputView
-    MidletActivityBase__m_setKeyInputView_1__pO = 0
+    MidletActivityBase__m_setKeyInputView_1__pO__xView = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MidletActivityBase__m_onGenericMotionEvent_1__pO&& (this AS _INTEGER64, p_event AS _INTEGER64)
+FUNCTION MidletActivityBase__m_onGenericMotionEvent_1__pO__xMotionEvent&& (this AS _INTEGER64, p_event AS _INTEGER64)
     DIM l_event AS _INTEGER64
     l_event = p_event
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            MidletActivityBase__m_onGenericMotionEvent_1__pO = 0
+            MidletActivityBase__m_onGenericMotionEvent_1__pO__xMotionEvent = 0
             EXIT FUNCTION
         END IF
-    MidletActivityBase__m_onGenericMotionEvent_1__pO = 0
+    MidletActivityBase__m_onGenericMotionEvent_1__pO__xMotionEvent = 0
     EXIT FUNCTION
 END FUNCTION
 

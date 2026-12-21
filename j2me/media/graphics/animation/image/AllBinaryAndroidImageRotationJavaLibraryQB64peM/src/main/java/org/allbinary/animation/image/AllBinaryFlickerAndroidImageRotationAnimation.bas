@@ -94,7 +94,7 @@ FUNCTION AllBinaryFlickerAndroidImageRotationAnimation__new_5&& (p_originalImage
     AllBinaryFlickerAndroidImageRotationAnimation__new_5 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryFlickerAndroidImageRotationAnimation__m_setBasicColorP_1__pO&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
+FUNCTION AllBinaryFlickerAndroidImageRotationAnimation__m_setBasicColorP_1__pO__xBasicColor&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
     DIM l_basicColor AS _INTEGER64
     DIM l_changed AS _INTEGER64
     l_basicColor = p_basicColor
@@ -102,40 +102,40 @@ FUNCTION AllBinaryFlickerAndroidImageRotationAnimation__m_setBasicColorP_1__pO&&
         IF ((jm_getBasicColorP_0((this)) = 0) _ORELSE (jm_intValue_0(jm_getBasicColorP_0((this))) <> jm_intValue_0((l_basicColor)))) THEN
             jdis = jm_setColor_4__hOUIO(AllBinaryFlickerAndroidImageRotationAnimation__uget_imageModifierUtil((this)), AllBinaryFlickerAndroidImageRotationAnimation__uget_originalImage((this)), jm_getImage_0((this)), 0, (l_basicColor))
             IF (jexc <> 0) THEN
-                AllBinaryFlickerAndroidImageRotationAnimation__m_setBasicColorP_1__pO = 0
+                AllBinaryFlickerAndroidImageRotationAnimation__m_setBasicColorP_1__pO__xBasicColor = 0
                 EXIT FUNCTION
             END IF
             l_changed = 1
         END IF
-        jdis = ImageBaseRotationAnimation__m_setBasicColorP_1__hO((this), (l_basicColor))
+        jdis = ImageBaseRotationAnimation__m_setBasicColorP_1__hO__xBasicColor((this), (l_basicColor))
         IF (jexc <> 0) THEN
-            AllBinaryFlickerAndroidImageRotationAnimation__m_setBasicColorP_1__pO = 0
+            AllBinaryFlickerAndroidImageRotationAnimation__m_setBasicColorP_1__pO__xBasicColor = 0
             EXIT FUNCTION
         END IF
         IF (l_changed <> 0) THEN
             jdis = jm_setRotate_3__hDDD(AllBinaryFlickerAndroidImageRotationAnimation__uget_matrix((this)), jd(0.0#), jd2f(jl2d(AllBinaryFlickerAndroidImageRotationAnimation__uget_halfWidth((this)))), jd2f(jl2d(AllBinaryFlickerAndroidImageRotationAnimation__uget_halfHeight((this)))))
             IF (jexc <> 0) THEN
-                AllBinaryFlickerAndroidImageRotationAnimation__m_setBasicColorP_1__pO = 0
+                AllBinaryFlickerAndroidImageRotationAnimation__m_setBasicColorP_1__pO__xBasicColor = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_updateImage_0((this))
             IF (jexc <> 0) THEN
-                AllBinaryFlickerAndroidImageRotationAnimation__m_setBasicColorP_1__pO = 0
+                AllBinaryFlickerAndroidImageRotationAnimation__m_setBasicColorP_1__pO__xBasicColor = 0
                 EXIT FUNCTION
             END IF
         END IF
-    AllBinaryFlickerAndroidImageRotationAnimation__m_setBasicColorP_1__pO = 0
+    AllBinaryFlickerAndroidImageRotationAnimation__m_setBasicColorP_1__pO__xBasicColor = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryFlickerAndroidImageRotationAnimation__m_changeBasicColor_1__pO&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
+FUNCTION AllBinaryFlickerAndroidImageRotationAnimation__m_changeBasicColor_1__pO__xBasicColor&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
     DIM l_basicColor AS _INTEGER64
     l_basicColor = p_basicColor
-        jdis = jm_setBasicColorP_1__hO((this), (l_basicColor))
+        jdis = jm_setBasicColorP_1__hO__xBasicColor((this), (l_basicColor))
         IF (jexc <> 0) THEN
-            AllBinaryFlickerAndroidImageRotationAnimation__m_changeBasicColor_1__pO = 0
+            AllBinaryFlickerAndroidImageRotationAnimation__m_changeBasicColor_1__pO__xBasicColor = 0
             EXIT FUNCTION
         END IF
-    AllBinaryFlickerAndroidImageRotationAnimation__m_changeBasicColor_1__pO = 0
+    AllBinaryFlickerAndroidImageRotationAnimation__m_changeBasicColor_1__pO__xBasicColor = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryFlickerAndroidImageRotationAnimation__m_setAlpha_1__pI&& (this AS _INTEGER64, p_alpha AS _INTEGER64)

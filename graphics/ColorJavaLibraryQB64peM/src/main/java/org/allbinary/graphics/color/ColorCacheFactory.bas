@@ -52,7 +52,7 @@ FUNCTION ColorCacheFactory__clinit&&
         END IF
         l_STATIC_BLOCK = jr_str("Static Block")
         DO
-            jdis = jm_putF_3__hSUS((l_logUtil), jgetf_START((l_commonStrings)), jr_str("ColorCacheFactory"), (l_STATIC_BLOCK))
+            jdis = jm_putF_3__hSUS__xString_Class_String((l_logUtil), jgetf_START((l_commonStrings)), jr_str("ColorCacheFactory"), (l_STATIC_BLOCK))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -60,7 +60,7 @@ FUNCTION ColorCacheFactory__clinit&&
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_putF_3__hSUS((l_logUtil), jgetf_END((l_commonStrings)), jr_str("ColorCacheFactory"), (l_STATIC_BLOCK))
+            jdis = jm_putF_3__hSUS__xString_Class_String((l_logUtil), jgetf_END((l_commonStrings)), jr_str("ColorCacheFactory"), (l_STATIC_BLOCK))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

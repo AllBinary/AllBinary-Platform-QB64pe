@@ -114,7 +114,7 @@ FUNCTION FileListFetcher__m_getFiles_1__pS&& (this AS _INTEGER64, p_path AS _INT
     FileListFetcher__m_getFiles_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION FileListFetcher__m_getFiles_2__pSA&& (this AS _INTEGER64, p_path AS _INTEGER64, p_includeExtensions AS _INTEGER64)
+FUNCTION FileListFetcher__m_getFiles_2__pSA__xString_StringA&& (this AS _INTEGER64, p_path AS _INTEGER64, p_includeExtensions AS _INTEGER64)
     DIM l_path AS _INTEGER64
     DIM l_includeExtensions AS _INTEGER64
     DIM l_includeExtensionBasicArrayList AS _INTEGER64
@@ -159,7 +159,7 @@ FUNCTION FileListFetcher__m_getFiles_2__pSA&& (this AS _INTEGER64, p_path AS _IN
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            FileListFetcher__m_getFiles_2__pSA = l_files
+            FileListFetcher__m_getFiles_2__pSA__xString_StringA = l_files
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -168,22 +168,22 @@ FUNCTION FileListFetcher__m_getFiles_2__pSA&& (this AS _INTEGER64, p_path AS _IN
             jexc = 0
             jdis = jm_printStackTrace_0((l_e))
             IF (jexc <> 0) THEN
-                FileListFetcher__m_getFiles_2__pSA = 0
+                FileListFetcher__m_getFiles_2__pSA__xString_StringA = 0
                 EXIT FUNCTION
             END IF
             jdis = jr_println(jr_concat(jr_concat(jr_concat(jr_str("Error: "), jr_strOf((l_e))), jr_str(CHR$(10) + "Msg: ")), jm_getMessage_0((l_e))))
             IF (jexc <> 0) THEN
-                FileListFetcher__m_getFiles_2__pSA = 0
+                FileListFetcher__m_getFiles_2__pSA__xString_StringA = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            FileListFetcher__m_getFiles_2__pSA = 0
+            FileListFetcher__m_getFiles_2__pSA__xString_StringA = 0
             EXIT FUNCTION
         END IF
-        FileListFetcher__m_getFiles_2__pSA = 0
+        FileListFetcher__m_getFiles_2__pSA__xString_StringA = 0
         EXIT FUNCTION
-    FileListFetcher__m_getFiles_2__pSA = 0
+    FileListFetcher__m_getFiles_2__pSA__xString_StringA = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION FileListFetcher__m_getFiles_2__pSS&& (this AS _INTEGER64, p_path AS _INTEGER64, p_includeExtension AS _INTEGER64)
@@ -294,7 +294,7 @@ FUNCTION FileListFetcher__m_getFiles_3__pSSS&& (this AS _INTEGER64, p_path AS _I
     FileListFetcher__m_getFiles_3__pSSS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION FileListFetcher__m_getTrackedFiles_2__pSA&& (this AS _INTEGER64, p_path AS _INTEGER64, p_includeExtensions AS _INTEGER64)
+FUNCTION FileListFetcher__m_getTrackedFiles_2__pSA__xString_StringA&& (this AS _INTEGER64, p_path AS _INTEGER64, p_includeExtensions AS _INTEGER64)
     DIM l_path AS _INTEGER64
     DIM l_includeExtensions AS _INTEGER64
     DIM l_includeExtensionBasicArrayList AS _INTEGER64
@@ -339,7 +339,7 @@ FUNCTION FileListFetcher__m_getTrackedFiles_2__pSA&& (this AS _INTEGER64, p_path
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            FileListFetcher__m_getTrackedFiles_2__pSA = l_files
+            FileListFetcher__m_getTrackedFiles_2__pSA__xString_StringA = l_files
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -348,22 +348,22 @@ FUNCTION FileListFetcher__m_getTrackedFiles_2__pSA&& (this AS _INTEGER64, p_path
             jexc = 0
             jdis = jm_printStackTrace_0((l_e))
             IF (jexc <> 0) THEN
-                FileListFetcher__m_getTrackedFiles_2__pSA = 0
+                FileListFetcher__m_getTrackedFiles_2__pSA__xString_StringA = 0
                 EXIT FUNCTION
             END IF
             jdis = jr_println(jr_concat(jr_concat(jr_concat(jr_str("Error: "), jr_strOf((l_e))), jr_str(CHR$(10) + "Msg: ")), jm_getMessage_0((l_e))))
             IF (jexc <> 0) THEN
-                FileListFetcher__m_getTrackedFiles_2__pSA = 0
+                FileListFetcher__m_getTrackedFiles_2__pSA__xString_StringA = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            FileListFetcher__m_getTrackedFiles_2__pSA = 0
+            FileListFetcher__m_getTrackedFiles_2__pSA__xString_StringA = 0
             EXIT FUNCTION
         END IF
-        FileListFetcher__m_getTrackedFiles_2__pSA = 0
+        FileListFetcher__m_getTrackedFiles_2__pSA__xString_StringA = 0
         EXIT FUNCTION
-    FileListFetcher__m_getTrackedFiles_2__pSA = 0
+    FileListFetcher__m_getTrackedFiles_2__pSA__xString_StringA = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION FileListFetcher__m_getTrackedFiles_2__pSS&& (this AS _INTEGER64, p_path AS _INTEGER64, p_includeExtension AS _INTEGER64)

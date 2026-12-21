@@ -64,7 +64,7 @@ FUNCTION SimpleGeographicMapCellPositionFactory__new_0&&
     SimpleGeographicMapCellPositionFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SimpleGeographicMapCellPositionFactory__m_getInstance_7__pOIIIIII&& (this AS _INTEGER64, p_geographicMapInterface AS _INTEGER64, p_i_column AS _INTEGER64, p_i_row AS _INTEGER64, p_columns AS _INTEGER64, p_rows AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64)
+FUNCTION SimpleGeographicMapCellPositionFactory__m_getInstance_7__pOIIIIII__xBasicGeographicMap_int_int_int_int_int_int&& (this AS _INTEGER64, p_geographicMapInterface AS _INTEGER64, p_i_column AS _INTEGER64, p_i_row AS _INTEGER64, p_columns AS _INTEGER64, p_rows AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64)
     DIM l_geographicMapInterface AS _INTEGER64
     DIM l_i_column AS _INTEGER64
     DIM l_i_row AS _INTEGER64
@@ -79,9 +79,9 @@ FUNCTION SimpleGeographicMapCellPositionFactory__m_getInstance_7__pOIIIIII&& (th
     l_rows = p_rows
     l_width = p_width
     l_height = p_height
-        SimpleGeographicMapCellPositionFactory__m_getInstance_7__pOIIIIII = GeographicMapCellPosition__new_6((l_i_column), (l_i_row), (l_columns), (l_rows), (l_width), (l_height))
+        SimpleGeographicMapCellPositionFactory__m_getInstance_7__pOIIIIII__xBasicGeographicMap_int_int_int_int_int_int = GeographicMapCellPosition__new_6((l_i_column), (l_i_row), (l_columns), (l_rows), (l_width), (l_height))
         EXIT FUNCTION
-    SimpleGeographicMapCellPositionFactory__m_getInstance_7__pOIIIIII = 0
+    SimpleGeographicMapCellPositionFactory__m_getInstance_7__pOIIIIII__xBasicGeographicMap_int_int_int_int_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 

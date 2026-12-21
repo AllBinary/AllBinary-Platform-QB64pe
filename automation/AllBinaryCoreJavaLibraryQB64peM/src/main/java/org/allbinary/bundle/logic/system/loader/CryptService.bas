@@ -78,7 +78,7 @@ FUNCTION CryptService__new_0&&
     CryptService__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CryptService__m_getDecryptedInputStream_3__pOSO&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_name AS _INTEGER64, p_inputStream AS _INTEGER64)
+FUNCTION CryptService__m_getDecryptedInputStream_3__pOSO__xAbeClientInformationInterface_String_InputStream&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_name AS _INTEGER64, p_inputStream AS _INTEGER64)
     DIM l_abeClientInformation AS _INTEGER64
     DIM l_name AS _INTEGER64
     DIM l_inputStream AS _INTEGER64
@@ -89,45 +89,45 @@ FUNCTION CryptService__m_getDecryptedInputStream_3__pOSO&& (this AS _INTEGER64, 
     l_name = p_name
     l_inputStream = p_inputStream
         DO
-            l_key = jm_getKey_2__hOS(AbKeys__s_getInstance_0, (l_abeClientInformation), (l_name))
+            l_key = jm_getKey_2__hOS__xAbeClientInformationInterface_String(AbKeys__s_getInstance_0, (l_abeClientInformation), (l_name))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_decrypted = jm_decrypt_2__hOS(CryptService__uget_abCryptUtil((this)), (l_inputStream), (l_key))
+            l_decrypted = jm_decrypt_2__hOS__xInputStream_String(CryptService__uget_abCryptUtil((this)), (l_inputStream), (l_key))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            CryptService__m_getDecryptedInputStream_3__pOSO = ByteArrayInputStream__new_1((l_decrypted))
+            CryptService__m_getDecryptedInputStream_3__pOSO__xAbeClientInformationInterface_String_InputStream = ByteArrayInputStream__new_1((l_decrypted))
             EXIT FUNCTION
             EXIT DO
         LOOP
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_LicensingException)))) THEN
             l_e = jexc
             jexc = 0
-            jdis = jm_showLicenseDialog_2__hOU((this), (l_abeClientInformation), (l_e))
+            jdis = jm_showLicenseDialog_2__hOU__xAbeClientInformationInterface_Exception((this), (l_abeClientInformation), (l_e))
             IF (jexc <> 0) THEN
-                CryptService__m_getDecryptedInputStream_3__pOSO = 0
+                CryptService__m_getDecryptedInputStream_3__pOSO__xAbeClientInformationInterface_String_InputStream = 0
                 EXIT FUNCTION
             END IF
         ELSEIF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            jdis = jm_showLicenseDialog_2__hOU((this), (l_abeClientInformation), (l_e))
+            jdis = jm_showLicenseDialog_2__hOU__xAbeClientInformationInterface_Exception((this), (l_abeClientInformation), (l_e))
             IF (jexc <> 0) THEN
-                CryptService__m_getDecryptedInputStream_3__pOSO = 0
+                CryptService__m_getDecryptedInputStream_3__pOSO__xAbeClientInformationInterface_String_InputStream = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            CryptService__m_getDecryptedInputStream_3__pOSO = 0
+            CryptService__m_getDecryptedInputStream_3__pOSO__xAbeClientInformationInterface_String_InputStream = 0
             EXIT FUNCTION
         END IF
-        CryptService__m_getDecryptedInputStream_3__pOSO = 0
+        CryptService__m_getDecryptedInputStream_3__pOSO__xAbeClientInformationInterface_String_InputStream = 0
         EXIT FUNCTION
-    CryptService__m_getDecryptedInputStream_3__pOSO = 0
+    CryptService__m_getDecryptedInputStream_3__pOSO__xAbeClientInformationInterface_String_InputStream = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CryptService__m_showLicenseDialog_2__pOO&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_e AS _INTEGER64)
+FUNCTION CryptService__m_showLicenseDialog_2__pOO__xAbeClientInformationInterface_Exception&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_e AS _INTEGER64)
     DIM l_abeClientInformation AS _INTEGER64
     DIM l_e AS _INTEGER64
     DIM l_basicTextJDialog AS _INTEGER64
@@ -146,7 +146,7 @@ FUNCTION CryptService__m_showLicenseDialog_2__pOO&& (this AS _INTEGER64, p_abeCl
                 EXIT DO
             END IF
             DO
-                l_abeLicenseInterface = jm_getLicenseInstance_1__hO(AbeLicenseInterfaceFactory__s_getInstance_0, (l_abeClientInformation))
+                l_abeLicenseInterface = jm_getLicenseInstance_1__hO__xAbeClientInformationInterface(AbeLicenseInterfaceFactory__s_getInstance_0, (l_abeClientInformation))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -171,7 +171,7 @@ FUNCTION CryptService__m_showLicenseDialog_2__pOO&& (this AS _INTEGER64, p_abeCl
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_addCloseListener_1__hO((l_basicTextJDialog), ExitCloseListener__new_0)
+            jdis = jm_addCloseListener_1__hO__xExitCloseListener((l_basicTextJDialog), ExitCloseListener__new_0)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -186,15 +186,15 @@ FUNCTION CryptService__m_showLicenseDialog_2__pOO&& (this AS _INTEGER64, p_abeCl
             jexc = 0
             jdis = jm_put_4__hSOSU(CryptService__uget_logUtil((this)), jgetf_EXCEPTION(CryptService__uget_commonStrings((this))), (this), jgetf_INIT(CryptService__uget_commonStrings((this))), (l_e3))
             IF (jexc <> 0) THEN
-                CryptService__m_showLicenseDialog_2__pOO = 0
+                CryptService__m_showLicenseDialog_2__pOO__xAbeClientInformationInterface_Exception = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            CryptService__m_showLicenseDialog_2__pOO = 0
+            CryptService__m_showLicenseDialog_2__pOO__xAbeClientInformationInterface_Exception = 0
             EXIT FUNCTION
         END IF
-    CryptService__m_showLicenseDialog_2__pOO = 0
+    CryptService__m_showLicenseDialog_2__pOO__xAbeClientInformationInterface_Exception = 0
     EXIT FUNCTION
 END FUNCTION
 

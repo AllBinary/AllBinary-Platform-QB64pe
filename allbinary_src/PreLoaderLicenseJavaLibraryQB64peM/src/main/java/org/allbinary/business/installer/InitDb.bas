@@ -107,11 +107,11 @@ FUNCTION InitDb__new_1&& (p_dbConnectionInfo AS _INTEGER64)
     InitDb__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InitDb__m_setHelper_1__pO&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
+FUNCTION InitDb__m_setHelper_1__pO__xAny&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     l_anyType = p_anyType
         jdis = InitDb__uset_anyType((this), (l_anyType))
-    InitDb__m_setHelper_1__pO = 0
+    InitDb__m_setHelper_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InitDb__m_getHelper_0&& (this AS _INTEGER64)

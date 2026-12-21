@@ -60,20 +60,20 @@ FUNCTION ColorFillPaintable__new_1&& (p_basicColor AS _INTEGER64)
     ColorFillPaintable__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ColorFillPaintable__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION ColorFillPaintable__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
         jdis = jm_setColor_1__hU((l_graphics), ColorFillPaintable__uget_colorP((this)))
         IF (jexc <> 0) THEN
-            ColorFillPaintable__m_paint_1__pO = 0
+            ColorFillPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = jm_fillRect_4__hIIII((l_graphics), 0, 0, jm_getLastWidth_0(ColorFillPaintable__uget_displayInfoSingleton((this))), jm_getLastHeight_0(ColorFillPaintable__uget_displayInfoSingleton((this))))
         IF (jexc <> 0) THEN
-            ColorFillPaintable__m_paint_1__pO = 0
+            ColorFillPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    ColorFillPaintable__m_paint_1__pO = 0
+    ColorFillPaintable__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 

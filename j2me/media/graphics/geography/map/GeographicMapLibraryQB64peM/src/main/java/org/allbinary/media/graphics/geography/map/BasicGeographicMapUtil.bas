@@ -77,7 +77,7 @@ FUNCTION BasicGeographicMapUtil__s_getInstance_0&&
     BasicGeographicMapUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicGeographicMapUtil__m_getBorderingRow_2__pIO&& (this AS _INTEGER64, p_direction AS _INTEGER64, p_oldGeographicMapCellPosition AS _INTEGER64)
+FUNCTION BasicGeographicMapUtil__m_getBorderingRow_2__pIO__xint_GeographicMapCellPosition&& (this AS _INTEGER64, p_direction AS _INTEGER64, p_oldGeographicMapCellPosition AS _INTEGER64)
     DIM l_direction AS _INTEGER64
     DIM l_oldGeographicMapCellPosition AS _INTEGER64
     DIM l_LOCATION_CHANGE AS _INTEGER64
@@ -90,16 +90,16 @@ FUNCTION BasicGeographicMapUtil__m_getBorderingRow_2__pIO&& (this AS _INTEGER64,
         DO
             jswitch_N69721 = l_direction
             IF (jswitch_N69721 = 0) THEN
-                BasicGeographicMapUtil__m_getBorderingRow_2__pIO = jm_getRow_0((l_oldGeographicMapCellPosition))
+                BasicGeographicMapUtil__m_getBorderingRow_2__pIO__xint_GeographicMapCellPosition = jm_getRow_0((l_oldGeographicMapCellPosition))
                 EXIT FUNCTION
             ELSEIF (jswitch_N69721 = 1) THEN
-                BasicGeographicMapUtil__m_getBorderingRow_2__pIO = jm_getRow_0((l_oldGeographicMapCellPosition))
+                BasicGeographicMapUtil__m_getBorderingRow_2__pIO__xint_GeographicMapCellPosition = jm_getRow_0((l_oldGeographicMapCellPosition))
                 EXIT FUNCTION
             ELSEIF (jswitch_N69721 = 2) THEN
-                BasicGeographicMapUtil__m_getBorderingRow_2__pIO = ji((jm_getRow_0((l_oldGeographicMapCellPosition)) + l_LOCATION_CHANGE))
+                BasicGeographicMapUtil__m_getBorderingRow_2__pIO__xint_GeographicMapCellPosition = ji((jm_getRow_0((l_oldGeographicMapCellPosition)) + l_LOCATION_CHANGE))
                 EXIT FUNCTION
             ELSEIF (jswitch_N69721 = 3) THEN
-                BasicGeographicMapUtil__m_getBorderingRow_2__pIO = ji((jm_getRow_0((l_oldGeographicMapCellPosition)) - l_LOCATION_CHANGE))
+                BasicGeographicMapUtil__m_getBorderingRow_2__pIO__xint_GeographicMapCellPosition = ji((jm_getRow_0((l_oldGeographicMapCellPosition)) - l_LOCATION_CHANGE))
                 EXIT FUNCTION
             ELSE
                 jdis = jthrow(Exception__new_1(jr_str("Only Four Directions")))
@@ -110,13 +110,13 @@ FUNCTION BasicGeographicMapUtil__m_getBorderingRow_2__pIO&& (this AS _INTEGER64,
             EXIT DO
         LOOP
         IF (jexc <> 0) THEN
-            BasicGeographicMapUtil__m_getBorderingRow_2__pIO = 0
+            BasicGeographicMapUtil__m_getBorderingRow_2__pIO__xint_GeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
-    BasicGeographicMapUtil__m_getBorderingRow_2__pIO = 0
+    BasicGeographicMapUtil__m_getBorderingRow_2__pIO__xint_GeographicMapCellPosition = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicGeographicMapUtil__m_getBorderingColumn_2__pIO&& (this AS _INTEGER64, p_direction AS _INTEGER64, p_oldGeographicMapCellPosition AS _INTEGER64)
+FUNCTION BasicGeographicMapUtil__m_getBorderingColumn_2__pIO__xint_GeographicMapCellPosition&& (this AS _INTEGER64, p_direction AS _INTEGER64, p_oldGeographicMapCellPosition AS _INTEGER64)
     DIM l_direction AS _INTEGER64
     DIM l_oldGeographicMapCellPosition AS _INTEGER64
     DIM l_LOCATION_CHANGE AS _INTEGER64
@@ -129,16 +129,16 @@ FUNCTION BasicGeographicMapUtil__m_getBorderingColumn_2__pIO&& (this AS _INTEGER
         DO
             jswitch_N70056 = l_direction
             IF (jswitch_N70056 = 0) THEN
-                BasicGeographicMapUtil__m_getBorderingColumn_2__pIO = ji((jm_getColumn_0((l_oldGeographicMapCellPosition)) - l_LOCATION_CHANGE))
+                BasicGeographicMapUtil__m_getBorderingColumn_2__pIO__xint_GeographicMapCellPosition = ji((jm_getColumn_0((l_oldGeographicMapCellPosition)) - l_LOCATION_CHANGE))
                 EXIT FUNCTION
             ELSEIF (jswitch_N70056 = 1) THEN
-                BasicGeographicMapUtil__m_getBorderingColumn_2__pIO = ji((jm_getColumn_0((l_oldGeographicMapCellPosition)) + l_LOCATION_CHANGE))
+                BasicGeographicMapUtil__m_getBorderingColumn_2__pIO__xint_GeographicMapCellPosition = ji((jm_getColumn_0((l_oldGeographicMapCellPosition)) + l_LOCATION_CHANGE))
                 EXIT FUNCTION
             ELSEIF (jswitch_N70056 = 2) THEN
-                BasicGeographicMapUtil__m_getBorderingColumn_2__pIO = jm_getColumn_0((l_oldGeographicMapCellPosition))
+                BasicGeographicMapUtil__m_getBorderingColumn_2__pIO__xint_GeographicMapCellPosition = jm_getColumn_0((l_oldGeographicMapCellPosition))
                 EXIT FUNCTION
             ELSEIF (jswitch_N70056 = 3) THEN
-                BasicGeographicMapUtil__m_getBorderingColumn_2__pIO = jm_getColumn_0((l_oldGeographicMapCellPosition))
+                BasicGeographicMapUtil__m_getBorderingColumn_2__pIO__xint_GeographicMapCellPosition = jm_getColumn_0((l_oldGeographicMapCellPosition))
                 EXIT FUNCTION
             ELSE
                 jdis = jthrow(Exception__new_1(jr_str("Only Four Directions")))
@@ -149,13 +149,13 @@ FUNCTION BasicGeographicMapUtil__m_getBorderingColumn_2__pIO&& (this AS _INTEGER
             EXIT DO
         LOOP
         IF (jexc <> 0) THEN
-            BasicGeographicMapUtil__m_getBorderingColumn_2__pIO = 0
+            BasicGeographicMapUtil__m_getBorderingColumn_2__pIO__xint_GeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
-    BasicGeographicMapUtil__m_getBorderingColumn_2__pIO = 0
+    BasicGeographicMapUtil__m_getBorderingColumn_2__pIO__xint_GeographicMapCellPosition = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicGeographicMapUtil__m_isSameCellPosition_2__pOO&& (this AS _INTEGER64, p_fromGeographicMapCellPosition AS _INTEGER64, p_toGeographicMapCellPosition AS _INTEGER64)
+FUNCTION BasicGeographicMapUtil__m_isSameCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition&& (this AS _INTEGER64, p_fromGeographicMapCellPosition AS _INTEGER64, p_toGeographicMapCellPosition AS _INTEGER64)
     DIM l_fromGeographicMapCellPosition AS _INTEGER64
     DIM l_toGeographicMapCellPosition AS _INTEGER64
     DIM l_fromColumn AS _INTEGER64
@@ -166,49 +166,49 @@ FUNCTION BasicGeographicMapUtil__m_isSameCellPosition_2__pOO&& (this AS _INTEGER
     l_toGeographicMapCellPosition = p_toGeographicMapCellPosition
         l_fromColumn = jm_getColumn_0((l_fromGeographicMapCellPosition))
         IF (jexc <> 0) THEN
-            BasicGeographicMapUtil__m_isSameCellPosition_2__pOO = 0
+            BasicGeographicMapUtil__m_isSameCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
         l_fromRow = jm_getRow_0((l_fromGeographicMapCellPosition))
         IF (jexc <> 0) THEN
-            BasicGeographicMapUtil__m_isSameCellPosition_2__pOO = 0
+            BasicGeographicMapUtil__m_isSameCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
         l_goColumn = jm_getColumn_0((l_toGeographicMapCellPosition))
         IF (jexc <> 0) THEN
-            BasicGeographicMapUtil__m_isSameCellPosition_2__pOO = 0
+            BasicGeographicMapUtil__m_isSameCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
         l_goRow = jm_getRow_0((l_toGeographicMapCellPosition))
         IF (jexc <> 0) THEN
-            BasicGeographicMapUtil__m_isSameCellPosition_2__pOO = 0
+            BasicGeographicMapUtil__m_isSameCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
         IF ((l_fromColumn = l_goColumn) _ANDALSO (l_fromRow = l_goRow)) THEN
-            BasicGeographicMapUtil__m_isSameCellPosition_2__pOO = 1
+            BasicGeographicMapUtil__m_isSameCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = 1
             EXIT FUNCTION
         ELSE
-            BasicGeographicMapUtil__m_isSameCellPosition_2__pOO = 0
+            BasicGeographicMapUtil__m_isSameCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
-    BasicGeographicMapUtil__m_isSameCellPosition_2__pOO = 0
+    BasicGeographicMapUtil__m_isSameCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicGeographicMapUtil__m_createAllBinaryTiledLayerArray_1__pA&& (this AS _INTEGER64, p_geographicMapInterfaceArray AS _INTEGER64)
+FUNCTION BasicGeographicMapUtil__m_createAllBinaryTiledLayerArray_1__pA__xBasicGeographicMapA&& (this AS _INTEGER64, p_geographicMapInterfaceArray AS _INTEGER64)
     DIM l_geographicMapInterfaceArray AS _INTEGER64
     DIM l_tiledLayerArray AS _INTEGER64
     l_geographicMapInterfaceArray = p_geographicMapInterfaceArray
         l_tiledLayerArray = jr_newArray(jr_alen((l_geographicMapInterfaceArray)))
         IF (jexc <> 0) THEN
-            BasicGeographicMapUtil__m_createAllBinaryTiledLayerArray_1__pA = 0
+            BasicGeographicMapUtil__m_createAllBinaryTiledLayerArray_1__pA__xBasicGeographicMapA = 0
             EXIT FUNCTION
         END IF
-        BasicGeographicMapUtil__m_createAllBinaryTiledLayerArray_1__pA = jm_getAllBinaryTiledLayerArray_3__hAAI((this), (l_geographicMapInterfaceArray), (l_tiledLayerArray), 0)
+        BasicGeographicMapUtil__m_createAllBinaryTiledLayerArray_1__pA__xBasicGeographicMapA = jm_getAllBinaryTiledLayerArray_3__hAAI__xBasicGeographicMapA_LayerA_int((this), (l_geographicMapInterfaceArray), (l_tiledLayerArray), 0)
         EXIT FUNCTION
-    BasicGeographicMapUtil__m_createAllBinaryTiledLayerArray_1__pA = 0
+    BasicGeographicMapUtil__m_createAllBinaryTiledLayerArray_1__pA__xBasicGeographicMapA = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicGeographicMapUtil__m_getAllBinaryTiledLayerArray_3__pAAI&& (this AS _INTEGER64, p_geographicMapInterfaceArray AS _INTEGER64, p_tiledLayerArray AS _INTEGER64, p_startIndex AS _INTEGER64)
+FUNCTION BasicGeographicMapUtil__m_getAllBinaryTiledLayerArray_3__pAAI__xBasicGeographicMapA_LayerA_int&& (this AS _INTEGER64, p_geographicMapInterfaceArray AS _INTEGER64, p_tiledLayerArray AS _INTEGER64, p_startIndex AS _INTEGER64)
     DIM l_geographicMapInterfaceArray AS _INTEGER64
     DIM l_tiledLayerArray AS _INTEGER64
     DIM l_startIndex AS _INTEGER64
@@ -241,15 +241,15 @@ FUNCTION BasicGeographicMapUtil__m_getAllBinaryTiledLayerArray_3__pAAI&& (this A
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            BasicGeographicMapUtil__m_getAllBinaryTiledLayerArray_3__pAAI = 0
+            BasicGeographicMapUtil__m_getAllBinaryTiledLayerArray_3__pAAI__xBasicGeographicMapA_LayerA_int = 0
             EXIT FUNCTION
         END IF
-        BasicGeographicMapUtil__m_getAllBinaryTiledLayerArray_3__pAAI = l_tiledLayerArray
+        BasicGeographicMapUtil__m_getAllBinaryTiledLayerArray_3__pAAI__xBasicGeographicMapA_LayerA_int = l_tiledLayerArray
         EXIT FUNCTION
-    BasicGeographicMapUtil__m_getAllBinaryTiledLayerArray_3__pAAI = 0
+    BasicGeographicMapUtil__m_getAllBinaryTiledLayerArray_3__pAAI__xBasicGeographicMapA_LayerA_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicGeographicMapUtil__m_move_3__pAII&& (this AS _INTEGER64, p_geographicMapInterfaceArray AS _INTEGER64, p_dx AS _INTEGER64, p_dy AS _INTEGER64)
+FUNCTION BasicGeographicMapUtil__m_move_3__pAII__xBasicGeographicMapA_int_int&& (this AS _INTEGER64, p_geographicMapInterfaceArray AS _INTEGER64, p_dx AS _INTEGER64, p_dy AS _INTEGER64)
     DIM l_geographicMapInterfaceArray AS _INTEGER64
     DIM l_dx AS _INTEGER64
     DIM l_dy AS _INTEGER64
@@ -280,13 +280,13 @@ FUNCTION BasicGeographicMapUtil__m_move_3__pAII&& (this AS _INTEGER64, p_geograp
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            BasicGeographicMapUtil__m_move_3__pAII = 0
+            BasicGeographicMapUtil__m_move_3__pAII__xBasicGeographicMapA_int_int = 0
             EXIT FUNCTION
         END IF
-    BasicGeographicMapUtil__m_move_3__pAII = 0
+    BasicGeographicMapUtil__m_move_3__pAII__xBasicGeographicMapA_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicGeographicMapUtil__m_setPosition_3__pAII&& (this AS _INTEGER64, p_geographicMapInterfaceArray AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION BasicGeographicMapUtil__m_setPosition_3__pAII__xBasicGeographicMapA_int_int&& (this AS _INTEGER64, p_geographicMapInterfaceArray AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_geographicMapInterfaceArray AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
@@ -317,10 +317,10 @@ FUNCTION BasicGeographicMapUtil__m_setPosition_3__pAII&& (this AS _INTEGER64, p_
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            BasicGeographicMapUtil__m_setPosition_3__pAII = 0
+            BasicGeographicMapUtil__m_setPosition_3__pAII__xBasicGeographicMapA_int_int = 0
             EXIT FUNCTION
         END IF
-    BasicGeographicMapUtil__m_setPosition_3__pAII = 0
+    BasicGeographicMapUtil__m_setPosition_3__pAII__xBasicGeographicMapA_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 

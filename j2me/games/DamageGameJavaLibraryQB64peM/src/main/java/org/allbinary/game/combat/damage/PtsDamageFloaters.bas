@@ -164,7 +164,7 @@ FUNCTION PtsDamageFloaters__m_add_1__pI&& (this AS _INTEGER64, p_damage AS _INTE
     PtsDamageFloaters__m_add_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PtsDamageFloaters__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION PtsDamageFloaters__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_viewPosition AS _INTEGER64
     DIM l_x AS _INTEGER64
@@ -175,17 +175,17 @@ FUNCTION PtsDamageFloaters__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _
     l_graphics = p_graphics
         l_viewPosition = jm_getViewPosition_0(PtsDamageFloaters__uget_layerInterface((this)))
         IF (jexc <> 0) THEN
-            PtsDamageFloaters__m_paint_1__pO = 0
+            PtsDamageFloaters__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_x = jm_getX_0((l_viewPosition))
         IF (jexc <> 0) THEN
-            PtsDamageFloaters__m_paint_1__pO = 0
+            PtsDamageFloaters__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_y = jm_getY_0((l_viewPosition))
         IF (jexc <> 0) THEN
-            PtsDamageFloaters__m_paint_1__pO = 0
+            PtsDamageFloaters__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         
@@ -220,10 +220,10 @@ FUNCTION PtsDamageFloaters__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            PtsDamageFloaters__m_paint_1__pO = 0
+            PtsDamageFloaters__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    PtsDamageFloaters__m_paint_1__pO = 0
+    PtsDamageFloaters__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 

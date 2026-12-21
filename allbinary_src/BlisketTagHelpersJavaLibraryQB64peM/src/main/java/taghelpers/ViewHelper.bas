@@ -190,12 +190,12 @@ FUNCTION ViewHelper__m_getTransformDocumentInterface_0&& (this AS _INTEGER64)
     ViewHelper__m_getTransformDocumentInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ViewHelper__m_setTransformDocumentInterface_1__pO&& (this AS _INTEGER64, p_viewDocumentInterface AS _INTEGER64)
+FUNCTION ViewHelper__m_setTransformDocumentInterface_1__pO__xTransformDocumentInterface&& (this AS _INTEGER64, p_viewDocumentInterface AS _INTEGER64)
     DIM l_viewDocumentInterface AS _INTEGER64
     l_viewDocumentInterface = p_viewDocumentInterface
-        ViewHelper__m_setTransformDocumentInterface_1__pO = 0
+        ViewHelper__m_setTransformDocumentInterface_1__pO__xTransformDocumentInterface = 0
         EXIT FUNCTION
-    ViewHelper__m_setTransformDocumentInterface_1__pO = 0
+    ViewHelper__m_setTransformDocumentInterface_1__pO__xTransformDocumentInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

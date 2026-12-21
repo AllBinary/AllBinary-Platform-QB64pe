@@ -106,7 +106,7 @@ FUNCTION ImageActionScriptOutput__init_1&& (this AS _INTEGER64, p_node AS _INTEG
                     EXIT DO
                 END IF
                 IF (jm_compareTo_1__hS(jm_getNodeName_0((l_childNode)), ImageActionScriptOutputData__sget_SAVE) = 0) THEN
-                    l_booleanString = DomNodeHelper__s_getTextNodeValue_1__hO((l_childNode))
+                    l_booleanString = DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_childNode))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -115,7 +115,7 @@ FUNCTION ImageActionScriptOutput__init_1&& (this AS _INTEGER64, p_node AS _INTEG
                         EXIT DO
                     END IF
                 ELSEIF (jm_compareTo_1__hS(jm_getNodeName_0((l_childNode)), ImageActionScriptOutputData__sget_DISPLAY) = 0) THEN
-                    l_booleanString = DomNodeHelper__s_getTextNodeValue_1__hO((l_childNode))
+                    l_booleanString = DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_childNode))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -124,7 +124,7 @@ FUNCTION ImageActionScriptOutput__init_1&& (this AS _INTEGER64, p_node AS _INTEG
                         EXIT DO
                     END IF
                 ELSEIF (jm_compareTo_1__hS(jm_getNodeName_0((l_childNode)), ImageActionScriptOutputData__sget_TYPES) = 0) THEN
-                    jdis = jm_setImageTypes_1__hO((this), ImageTypes__new_1((l_childNode)))
+                    jdis = jm_setImageTypes_1__hO__xImageTypes((this), ImageTypes__new_1((l_childNode)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -178,7 +178,7 @@ FUNCTION ImageActionScriptOutput__init_0&& (this AS _INTEGER64)
             EXIT FUNCTION
         END IF
         jdis = ImageActionScriptOutput__initFields((this))
-        jdis = jm_setImageTypes_1__hO((this), ImageTypes__new_0)
+        jdis = jm_setImageTypes_1__hO__xImageTypes((this), ImageTypes__new_0)
         IF (jexc <> 0) THEN
             ImageActionScriptOutput__init_0 = 0
             EXIT FUNCTION
@@ -241,45 +241,45 @@ FUNCTION ImageActionScriptOutput__m_toHashMap_0&& (this AS _INTEGER64)
     ImageActionScriptOutput__m_toHashMap_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageActionScriptOutput__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION ImageActionScriptOutput__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_node AS _INTEGER64
     DIM l_newNode AS _INTEGER64
     l_document = p_document
-        l_node = BasicProfileActionScriptOutput__m_toXmlNode_1__hO((this), (l_document))
+        l_node = BasicProfileActionScriptOutput__m_toXmlNode_1__hO__xDocument((this), (l_document))
         IF (jexc <> 0) THEN
-            ImageActionScriptOutput__m_toXmlNode_1__pO = 0
+            ImageActionScriptOutput__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_newNode = ModDomHelper__s_createNodeWithValueNodes_3__hOSO((l_document), ImageActionScriptOutputData__sget_NAME, jm_toHashMap_0((this)))
         IF (jexc <> 0) THEN
-            ImageActionScriptOutput__m_toXmlNode_1__pO = 0
+            ImageActionScriptOutput__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hU((l_newNode), jm_toXmlNode_1__hO(jm_getImageTypes_0((this)), (l_document)))
+        jdis = jm_appendChild_1__hU((l_newNode), jm_toXmlNode_1__hO__xDocument(jm_getImageTypes_0((this)), (l_document)))
         IF (jexc <> 0) THEN
-            ImageActionScriptOutput__m_toXmlNode_1__pO = 0
+            ImageActionScriptOutput__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hO((l_node), (l_newNode))
+        jdis = jm_appendChild_1__hO__xNode((l_node), (l_newNode))
         IF (jexc <> 0) THEN
-            ImageActionScriptOutput__m_toXmlNode_1__pO = 0
+            ImageActionScriptOutput__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        ImageActionScriptOutput__m_toXmlNode_1__pO = l_node
+        ImageActionScriptOutput__m_toXmlNode_1__pO__xDocument = l_node
         EXIT FUNCTION
-    ImageActionScriptOutput__m_toXmlNode_1__pO = 0
+    ImageActionScriptOutput__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageActionScriptOutput__m_process_1__pO&& (this AS _INTEGER64, p_frame AS _INTEGER64)
+FUNCTION ImageActionScriptOutput__m_process_1__pO__xLong&& (this AS _INTEGER64, p_frame AS _INTEGER64)
     DIM l_frame AS _INTEGER64
     l_frame = p_frame
         jdis = ImageActionScriptOutputProcessor__s_process_2__hOO((this), (l_frame))
         IF (jexc <> 0) THEN
-            ImageActionScriptOutput__m_process_1__pO = 0
+            ImageActionScriptOutput__m_process_1__pO__xLong = 0
             EXIT FUNCTION
         END IF
-    ImageActionScriptOutput__m_process_1__pO = 0
+    ImageActionScriptOutput__m_process_1__pO__xLong = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageActionScriptOutput__m_showDialog_0&& (this AS _INTEGER64)
@@ -374,11 +374,11 @@ FUNCTION ImageActionScriptOutput__m_getImageTypes_0&& (this AS _INTEGER64)
     ImageActionScriptOutput__m_getImageTypes_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageActionScriptOutput__m_setImageTypes_1__pO&& (this AS _INTEGER64, p_imageTypes AS _INTEGER64)
+FUNCTION ImageActionScriptOutput__m_setImageTypes_1__pO__xImageTypes&& (this AS _INTEGER64, p_imageTypes AS _INTEGER64)
     DIM l_imageTypes AS _INTEGER64
     l_imageTypes = p_imageTypes
         jdis = ImageActionScriptOutput__uset_imageTypes((this), (l_imageTypes))
-    ImageActionScriptOutput__m_setImageTypes_1__pO = 0
+    ImageActionScriptOutput__m_setImageTypes_1__pO__xImageTypes = 0
     EXIT FUNCTION
 END FUNCTION
 

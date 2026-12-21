@@ -98,12 +98,12 @@ FUNCTION BasicEmail__m_toHashMap_0&& (this AS _INTEGER64)
     BasicEmail__m_toHashMap_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicEmail__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION BasicEmail__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-        BasicEmail__m_toXmlNode_1__pO = jm_toXmlNode_1__hO(BasicEmail__uget_email((this)), (l_document))
+        BasicEmail__m_toXmlNode_1__pO__xDocument = jm_toXmlNode_1__hO__xDocument(BasicEmail__uget_email((this)), (l_document))
         EXIT FUNCTION
-    BasicEmail__m_toXmlNode_1__pO = 0
+    BasicEmail__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicEmail__m_toXmlDoc_0&& (this AS _INTEGER64)

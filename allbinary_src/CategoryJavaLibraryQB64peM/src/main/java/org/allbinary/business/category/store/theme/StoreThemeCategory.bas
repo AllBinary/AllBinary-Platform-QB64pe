@@ -122,7 +122,7 @@ FUNCTION StoreThemeCategory__init_b_4&& (this AS _INTEGER64, p_transformInfoInte
             StoreThemeCategory__init_b_4 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addThemes_1__hO((this), (l_node))
+        jdis = jm_addThemes_1__hO__xNode((this), (l_node))
         IF (jexc <> 0) THEN
             StoreThemeCategory__init_b_4 = 0
             EXIT FUNCTION
@@ -165,7 +165,7 @@ FUNCTION StoreThemeCategory__init_5&& (this AS _INTEGER64, p_transformInfoInterf
             StoreThemeCategory__init_5 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addThemes_1__hO((this), (l_node))
+        jdis = jm_addThemes_1__hO__xNode((this), (l_node))
         IF (jexc <> 0) THEN
             StoreThemeCategory__init_5 = 0
             EXIT FUNCTION
@@ -191,7 +191,7 @@ FUNCTION StoreThemeCategory__m_getTransformInfoInterface_0&& (this AS _INTEGER64
     StoreThemeCategory__m_getTransformInfoInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StoreThemeCategory__m_addThemes_1__pO&& (this AS _INTEGER64, p_node AS _INTEGER64)
+FUNCTION StoreThemeCategory__m_addThemes_1__pO__xNode&& (this AS _INTEGER64, p_node AS _INTEGER64)
     DIM l_node AS _INTEGER64
     DIM l_themesNode AS _INTEGER64
     DIM l_nodeList AS _INTEGER64
@@ -201,12 +201,12 @@ FUNCTION StoreThemeCategory__m_addThemes_1__pO&& (this AS _INTEGER64, p_node AS 
     l_node = p_node
         l_themesNode = DomSearchHelper__s_getNode_2__hSU(jgetf_NAME(ThemesData__s_getInstance_0), jm_getChildNodes_0((l_node)))
         IF (jexc <> 0) THEN
-            StoreThemeCategory__m_addThemes_1__pO = 0
+            StoreThemeCategory__m_addThemes_1__pO__xNode = 0
             EXIT FUNCTION
         END IF
         l_nodeList = jm_getChildNodes_0((l_themesNode))
         IF (jexc <> 0) THEN
-            StoreThemeCategory__m_addThemes_1__pO = 0
+            StoreThemeCategory__m_addThemes_1__pO__xNode = 0
             EXIT FUNCTION
         END IF
         
@@ -225,28 +225,28 @@ FUNCTION StoreThemeCategory__m_addThemes_1__pO&& (this AS _INTEGER64, p_node AS 
                 EXIT DO
             END IF
             IF (jm_compareTo_1__hS(jm_getNodeName_0((l_themeNode)), jgetf_NAME(ThemeData__s_getInstance_0)) = 0) THEN
-                jdis = jm_add_1__hO(StoreThemeCategory__uget_themeVector((this)), ThemeValidation__new_2((this), (l_themeNode)))
+                jdis = jm_add_1__hO__xThemeValidation(StoreThemeCategory__uget_themeVector((this)), ThemeValidation__new_2((this), (l_themeNode)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            StoreThemeCategory__m_addThemes_1__pO = 0
+            StoreThemeCategory__m_addThemes_1__pO__xNode = 0
             EXIT FUNCTION
         END IF
-    StoreThemeCategory__m_addThemes_1__pO = 0
+    StoreThemeCategory__m_addThemes_1__pO__xNode = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StoreThemeCategory__m_addTheme_1__pO&& (this AS _INTEGER64, p_themeValidation AS _INTEGER64)
+FUNCTION StoreThemeCategory__m_addTheme_1__pO__xThemeValidation&& (this AS _INTEGER64, p_themeValidation AS _INTEGER64)
     DIM l_themeValidation AS _INTEGER64
     l_themeValidation = p_themeValidation
-        jdis = jm_add_1__hO(StoreThemeCategory__uget_themeVector((this)), (l_themeValidation))
+        jdis = jm_add_1__hO__xThemeValidation(StoreThemeCategory__uget_themeVector((this)), (l_themeValidation))
         IF (jexc <> 0) THEN
-            StoreThemeCategory__m_addTheme_1__pO = 0
+            StoreThemeCategory__m_addTheme_1__pO__xThemeValidation = 0
             EXIT FUNCTION
         END IF
-    StoreThemeCategory__m_addTheme_1__pO = 0
+    StoreThemeCategory__m_addTheme_1__pO__xThemeValidation = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION StoreThemeCategory__m_getThemes_0&& (this AS _INTEGER64)

@@ -83,7 +83,7 @@ FUNCTION VectorMirrorGenerator__new_0&&
     VectorMirrorGenerator__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION VectorMirrorGenerator__m_getInstance_2__pAI&& (this AS _INTEGER64, p_points AS _INTEGER64, p_width AS _INTEGER64)
+FUNCTION VectorMirrorGenerator__m_getInstance_2__pAI__xintAAA_int&& (this AS _INTEGER64, p_points AS _INTEGER64, p_width AS _INTEGER64)
     DIM l_points AS _INTEGER64
     DIM l_width AS _INTEGER64
     DIM l_pointFactory AS _INTEGER64
@@ -154,7 +154,7 @@ FUNCTION VectorMirrorGenerator__m_getInstance_2__pAI&& (this AS _INTEGER64, p_po
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_add_1__hO((l_pointsBasicArrayList), (l_pointBasicArrayList))
+                jdis = jm_add_1__hO__xBasicArrayList((l_pointsBasicArrayList), (l_pointBasicArrayList))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -173,7 +173,7 @@ FUNCTION VectorMirrorGenerator__m_getInstance_2__pAI&& (this AS _INTEGER64, p_po
                     IF (NOT (l_index < jr_alen((l_points)))) THEN
                         EXIT DO
                     END IF
-                jdis = jm_add_1__hU((l_pointsBasicArrayList), jm_getInstance_2__hOI((this), jr_aget(jgetf_objectArray((l_pointsBasicArrayList)), (l_index)), (l_width)))
+                jdis = jm_add_1__hU((l_pointsBasicArrayList), jm_getInstance_2__hOI__xBasicArrayList_int((this), jr_aget(jgetf_objectArray((l_pointsBasicArrayList)), (l_index)), (l_width)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -181,11 +181,11 @@ FUNCTION VectorMirrorGenerator__m_getInstance_2__pAI&& (this AS _INTEGER64, p_po
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_newPoints = jm_toAnimationArrayFromListOfPointList_1__hO(VectorMirrorGenerator__uget_vectorAnimationUtil((this)), (l_pointsBasicArrayList))
+            l_newPoints = jm_toAnimationArrayFromListOfPointList_1__hO__xBasicArrayList(VectorMirrorGenerator__uget_vectorAnimationUtil((this)), (l_pointsBasicArrayList))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            VectorMirrorGenerator__m_getInstance_2__pAI = l_newPoints
+            VectorMirrorGenerator__m_getInstance_2__pAI__xintAAA_int = l_newPoints
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -194,25 +194,25 @@ FUNCTION VectorMirrorGenerator__m_getInstance_2__pAI&& (this AS _INTEGER64, p_po
             jexc = 0
             l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
-                VectorMirrorGenerator__m_getInstance_2__pAI = 0
+                VectorMirrorGenerator__m_getInstance_2__pAI__xintAAA_int = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_put_4__hSOSU(VectorMirrorGenerator__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_GET_INSTANCE((l_commonStrings)), (l_e))
             IF (jexc <> 0) THEN
-                VectorMirrorGenerator__m_getInstance_2__pAI = 0
+                VectorMirrorGenerator__m_getInstance_2__pAI__xintAAA_int = 0
                 EXIT FUNCTION
             END IF
-            VectorMirrorGenerator__m_getInstance_2__pAI = jgetf_NULL_INT_ARRAY_ARRAY_ARRAY(NullUtil__s_getInstance_0)
+            VectorMirrorGenerator__m_getInstance_2__pAI__xintAAA_int = jgetf_NULL_INT_ARRAY_ARRAY_ARRAY(NullUtil__s_getInstance_0)
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            VectorMirrorGenerator__m_getInstance_2__pAI = 0
+            VectorMirrorGenerator__m_getInstance_2__pAI__xintAAA_int = 0
             EXIT FUNCTION
         END IF
-    VectorMirrorGenerator__m_getInstance_2__pAI = 0
+    VectorMirrorGenerator__m_getInstance_2__pAI__xintAAA_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION VectorMirrorGenerator__m_getInstance_2__pOI&& (this AS _INTEGER64, p_pointBasicArrayList AS _INTEGER64, p_width AS _INTEGER64)
+FUNCTION VectorMirrorGenerator__m_getInstance_2__pOI__xBasicArrayList_int&& (this AS _INTEGER64, p_pointBasicArrayList AS _INTEGER64, p_width AS _INTEGER64)
     DIM l_pointBasicArrayList AS _INTEGER64
     DIM l_width AS _INTEGER64
     DIM l_graphicsPipe AS _INTEGER64
@@ -220,22 +220,22 @@ FUNCTION VectorMirrorGenerator__m_getInstance_2__pOI&& (this AS _INTEGER64, p_po
     l_width = p_width
         l_graphicsPipe = BasicGraphicsPipeline__new_1((l_pointBasicArrayList))
         IF (jexc <> 0) THEN
-            VectorMirrorGenerator__m_getInstance_2__pOI = 0
+            VectorMirrorGenerator__m_getInstance_2__pOI__xBasicArrayList_int = 0
             EXIT FUNCTION
         END IF
         jdis = jm_createMatrix_0((l_graphicsPipe))
         IF (jexc <> 0) THEN
-            VectorMirrorGenerator__m_getInstance_2__pOI = 0
+            VectorMirrorGenerator__m_getInstance_2__pOI__xBasicArrayList_int = 0
             EXIT FUNCTION
         END IF
         jdis = jm_mirror_1__hI((l_graphicsPipe), (l_width))
         IF (jexc <> 0) THEN
-            VectorMirrorGenerator__m_getInstance_2__pOI = 0
+            VectorMirrorGenerator__m_getInstance_2__pOI__xBasicArrayList_int = 0
             EXIT FUNCTION
         END IF
-        VectorMirrorGenerator__m_getInstance_2__pOI = jm_getMatrix_0((l_graphicsPipe))
+        VectorMirrorGenerator__m_getInstance_2__pOI__xBasicArrayList_int = jm_getMatrix_0((l_graphicsPipe))
         EXIT FUNCTION
-    VectorMirrorGenerator__m_getInstance_2__pOI = 0
+    VectorMirrorGenerator__m_getInstance_2__pOI__xBasicArrayList_int = 0
     EXIT FUNCTION
 END FUNCTION
 

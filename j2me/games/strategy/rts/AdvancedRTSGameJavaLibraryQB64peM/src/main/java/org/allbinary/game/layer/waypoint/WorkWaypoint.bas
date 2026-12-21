@@ -67,7 +67,7 @@ FUNCTION WorkWaypoint__new_1&& (p_ownerLayer AS _INTEGER64)
     WorkWaypoint__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WorkWaypoint__m_visit_1__pO&& (this AS _INTEGER64, p_unitLayer AS _INTEGER64)
+FUNCTION WorkWaypoint__m_visit_1__pO__xUnitLayer&& (this AS _INTEGER64, p_unitLayer AS _INTEGER64)
     DIM l_unitLayer AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_occupyList AS _INTEGER64
@@ -82,18 +82,18 @@ FUNCTION WorkWaypoint__m_visit_1__pO&& (this AS _INTEGER64, p_unitLayer AS _INTE
     DIM l_rtsLayer AS _INTEGER64
     l_unitLayer = p_unitLayer
         IF (jr_aget(jm_getGroupInterface_0((l_unitLayer)), 0) <> jr_aget(jm_getGroupInterface_0(WorkWaypoint__uget_ownerLayer((this))), 0)) THEN
-            WorkWaypoint__m_visit_1__pO = 0
+            WorkWaypoint__m_visit_1__pO__xUnitLayer = 0
             EXIT FUNCTION
         END IF
         l_size = jm_size_0(jm_getConnectedWaypointList_0((this)))
         IF (jexc <> 0) THEN
-            WorkWaypoint__m_visit_1__pO = 0
+            WorkWaypoint__m_visit_1__pO__xUnitLayer = 0
             EXIT FUNCTION
         END IF
         IF (l_size > 0) THEN
             l_occupyList = jm_getOccupyingGeographicMapCellPositionList_0(jm_getGeographicMapCellPositionArea_0(WorkWaypoint__uget_ownerLayer((this))))
             IF (jexc <> 0) THEN
-                WorkWaypoint__m_visit_1__pO = 0
+                WorkWaypoint__m_visit_1__pO__xUnitLayer = 0
                 EXIT FUNCTION
             END IF
             l_outOfResources = 1
@@ -132,25 +132,25 @@ FUNCTION WorkWaypoint__m_visit_1__pO&& (this AS _INTEGER64, p_unitLayer AS _INTE
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
-                WorkWaypoint__m_visit_1__pO = 0
+                WorkWaypoint__m_visit_1__pO__xUnitLayer = 0
                 EXIT FUNCTION
             END IF
             l_waypointInfoHudPaintable = jm_getHudPaintable_0(WorkWaypoint__uget_ownerLayer((this)))
             IF (jexc <> 0) THEN
-                WorkWaypoint__m_visit_1__pO = 0
+                WorkWaypoint__m_visit_1__pO__xUnitLayer = 0
                 EXIT FUNCTION
             END IF
             IF (WorkWaypoint__uget_ownerLayer((this)) = jm_getRtsLayer_0((l_waypointInfoHudPaintable))) THEN
                 jdis = jm_updateSelectionInfo_0((l_waypointInfoHudPaintable))
                 IF (jexc <> 0) THEN
-                    WorkWaypoint__m_visit_1__pO = 0
+                    WorkWaypoint__m_visit_1__pO__xUnitLayer = 0
                     EXIT FUNCTION
                 END IF
             END IF
             IF (jnot((l_outOfResources)) <> 0) THEN
                 l_unitWaypointBehavior = jm_getWaypointBehavior_0((l_unitLayer))
                 IF (jexc <> 0) THEN
-                    WorkWaypoint__m_visit_1__pO = 0
+                    WorkWaypoint__m_visit_1__pO__xUnitLayer = 0
                     EXIT FUNCTION
                 END IF
                 l_rtsLayer = 0
@@ -160,12 +160,12 @@ FUNCTION WorkWaypoint__m_visit_1__pO&& (this AS _INTEGER64, p_unitLayer AS _INTE
                         EXIT DO
                     END IF
                     IF (jm_isDestroyed_0((l_rtsLayer)) <> 0) THEN
-                        jdis = jm_remove_1__hO(jm_getConnectedWaypointList_0((this)), (l_rtsLayer))
+                        jdis = jm_remove_1__hO__xRTSLayer(jm_getConnectedWaypointList_0((this)), (l_rtsLayer))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
                     ELSE
-                        jdis = jm_insertWaypoint_2__hIO((l_unitWaypointBehavior), 0, (l_rtsLayer))
+                        jdis = jm_insertWaypoint_2__hIO__xint_RTSLayer((l_unitWaypointBehavior), 0, (l_rtsLayer))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
@@ -173,12 +173,12 @@ FUNCTION WorkWaypoint__m_visit_1__pO&& (this AS _INTEGER64, p_unitLayer AS _INTE
                     END IF
                 LOOP
                 IF (jexc <> 0) THEN
-                    WorkWaypoint__m_visit_1__pO = 0
+                    WorkWaypoint__m_visit_1__pO__xUnitLayer = 0
                     EXIT FUNCTION
                 END IF
             END IF
         END IF
-    WorkWaypoint__m_visit_1__pO = 0
+    WorkWaypoint__m_visit_1__pO__xUnitLayer = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION WorkWaypoint__m_getType_0&& (this AS _INTEGER64)

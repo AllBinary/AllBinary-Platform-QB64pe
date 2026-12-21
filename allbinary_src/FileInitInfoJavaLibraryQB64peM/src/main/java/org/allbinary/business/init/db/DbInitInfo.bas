@@ -139,7 +139,7 @@ FUNCTION DbInitInfo__m_write_0&& (this AS _INTEGER64)
             DbInitInfo__m_write_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_create_1__hO(DbInitInfo__uget_directory((this)), (l_PATH))
+        jdis = jm_create_1__hO__xAbPath(DbInitInfo__uget_directory((this)), (l_PATH))
         IF (jexc <> 0) THEN
             DbInitInfo__m_write_0 = 0
             EXIT FUNCTION
@@ -150,7 +150,7 @@ FUNCTION DbInitInfo__m_write_0&& (this AS _INTEGER64)
             EXIT FUNCTION
         END IF
         DO
-            l_newFile = AbFile__s_createAbFileFromAbPath_1__hO((l_FILEABPATH))
+            l_newFile = AbFile__s_createAbFileFromAbPath_1__hO__xAbPath((l_FILEABPATH))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -158,7 +158,7 @@ FUNCTION DbInitInfo__m_write_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_dataOutputStream = jm_getInstanceForAbFile_1__hO(DataOutputStreamFactory__s_getInstance_0, (l_newFile))
+            l_dataOutputStream = jm_getInstanceForAbFile_1__hO__xAbFile(DataOutputStreamFactory__s_getInstance_0, (l_newFile))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -191,31 +191,31 @@ FUNCTION DbInitInfo__m_write_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_writeUTF_1__hS((l_dataOutputStream), DatabaseEncoder__s_encode_1__hA((l_cryptedJdbcDriver)))
+                jdis = jm_writeUTF_1__hS((l_dataOutputStream), DatabaseEncoder__s_encode_1__hA__xbyteA((l_cryptedJdbcDriver)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_writeUTF_1__hS((l_dataOutputStream), DatabaseEncoder__s_encode_1__hA((l_cryptedName)))
+                jdis = jm_writeUTF_1__hS((l_dataOutputStream), DatabaseEncoder__s_encode_1__hA__xbyteA((l_cryptedName)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_writeUTF_1__hS((l_dataOutputStream), DatabaseEncoder__s_encode_1__hA((l_cryptedUserName)))
+                jdis = jm_writeUTF_1__hS((l_dataOutputStream), DatabaseEncoder__s_encode_1__hA__xbyteA((l_cryptedUserName)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_writeUTF_1__hS((l_dataOutputStream), DatabaseEncoder__s_encode_1__hA((l_cryptedPassword)))
+                jdis = jm_writeUTF_1__hS((l_dataOutputStream), DatabaseEncoder__s_encode_1__hA__xbyteA((l_cryptedPassword)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_writeUTF_1__hS((l_dataOutputStream), DatabaseEncoder__s_encode_1__hA((l_cryptedSchema)))
+                jdis = jm_writeUTF_1__hS((l_dataOutputStream), DatabaseEncoder__s_encode_1__hA__xbyteA((l_cryptedSchema)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_writeUTF_1__hS((l_dataOutputStream), DatabaseEncoder__s_encode_1__hA((l_cryptedServer)))
+                jdis = jm_writeUTF_1__hS((l_dataOutputStream), DatabaseEncoder__s_encode_1__hA__xbyteA((l_cryptedServer)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_writeUTF_1__hS((l_dataOutputStream), DatabaseEncoder__s_encode_1__hA((l_cryptedPort)))
+                jdis = jm_writeUTF_1__hS((l_dataOutputStream), DatabaseEncoder__s_encode_1__hA__xbyteA((l_cryptedPort)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -224,7 +224,7 @@ FUNCTION DbInitInfo__m_write_0&& (this AS _INTEGER64)
             LOOP
                 jsave_N73701 = jexc
                 jexc = 0
-                jdis = jm_close_1__hO(StreamUtil__s_getInstance_0, (l_dataOutputStream))
+                jdis = jm_close_1__hO__xAbDataOutputStream(StreamUtil__s_getInstance_0, (l_dataOutputStream))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -275,12 +275,12 @@ FUNCTION DbInitInfo__m_load_0&& (this AS _INTEGER64)
             EXIT FUNCTION
         END IF
         DO
-            l_file = AbFile__s_createAbFileFromAbPath_1__hO((l_FILEABPATH))
+            l_file = AbFile__s_createAbFileFromAbPath_1__hO__xAbPath((l_FILEABPATH))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             IF (jm_isFile_0((l_file)) <> 0) THEN
-                l_iFile = AbFileInputStream__s_createFromAbFile_1__hO((l_file))
+                l_iFile = AbFileInputStream__s_createFromAbFile_1__hO__xAbFile((l_file))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -353,7 +353,7 @@ FUNCTION DbInitInfo__m_load_0&& (this AS _INTEGER64)
                 LOOP
                     jsave_N75381 = jexc
                     jexc = 0
-                    jdis = jm_close_1__hO(StreamUtil__s_getInstance_0, (l_iData))
+                    jdis = jm_close_1__hO__xAbDataInputStream(StreamUtil__s_getInstance_0, (l_iData))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF

@@ -71,28 +71,28 @@ FUNCTION PreResourceImageUtil__s_getInstance_0&&
     PreResourceImageUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PreResourceImageUtil__m_encapsulate_1__pO&& (this AS _INTEGER64, p_image AS _INTEGER64)
+FUNCTION PreResourceImageUtil__m_encapsulate_1__pO__xImage&& (this AS _INTEGER64, p_image AS _INTEGER64)
     DIM l_image AS _INTEGER64
     l_image = p_image
-        PreResourceImageUtil__m_encapsulate_1__pO = l_image
+        PreResourceImageUtil__m_encapsulate_1__pO__xImage = l_image
         EXIT FUNCTION
-    PreResourceImageUtil__m_encapsulate_1__pO = 0
+    PreResourceImageUtil__m_encapsulate_1__pO__xImage = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PreResourceImageUtil__m_updateGL_2__pOO&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_image AS _INTEGER64)
+FUNCTION PreResourceImageUtil__m_updateGL_2__pOO__xGL_Image&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_image AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     DIM l_image AS _INTEGER64
     l_gl = p_gl
     l_image = p_image
-    PreResourceImageUtil__m_updateGL_2__pOO = 0
+    PreResourceImageUtil__m_updateGL_2__pOO__xGL_Image = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PreResourceImageUtil__m_update_2__pOO&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_image AS _INTEGER64)
+FUNCTION PreResourceImageUtil__m_update_2__pOO__xGraphics_Image&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_image AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_image AS _INTEGER64
     l_graphics = p_graphics
     l_image = p_image
-    PreResourceImageUtil__m_update_2__pOO = 0
+    PreResourceImageUtil__m_update_2__pOO__xGraphics_Image = 0
     EXIT FUNCTION
 END FUNCTION
 

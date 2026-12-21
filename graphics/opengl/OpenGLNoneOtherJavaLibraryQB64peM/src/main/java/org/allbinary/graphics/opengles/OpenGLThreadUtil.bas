@@ -57,10 +57,10 @@ FUNCTION OpenGLThreadUtil__s_getInstance_0&&
     OpenGLThreadUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLThreadUtil__m_set_1__pO&& (this AS _INTEGER64, p_glSurfaceView AS _INTEGER64)
+FUNCTION OpenGLThreadUtil__m_set_1__pO__xAny&& (this AS _INTEGER64, p_glSurfaceView AS _INTEGER64)
     DIM l_glSurfaceView AS _INTEGER64
     l_glSurfaceView = p_glSurfaceView
-    OpenGLThreadUtil__m_set_1__pO = 0
+    OpenGLThreadUtil__m_set_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OpenGLThreadUtil__m_onPause_0&& (this AS _INTEGER64)

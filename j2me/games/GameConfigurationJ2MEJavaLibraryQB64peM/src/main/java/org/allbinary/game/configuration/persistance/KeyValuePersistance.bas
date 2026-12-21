@@ -60,18 +60,18 @@ FUNCTION KeyValuePersistance__new_1&& (p_recordId AS _INTEGER64)
     KeyValuePersistance__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION KeyValuePersistance__m_loadAll_1__pO&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64)
+FUNCTION KeyValuePersistance__m_loadAll_1__pO__xAbeClientInformationInterface&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64)
     DIM l_abeClientInformation AS _INTEGER64
     l_abeClientInformation = p_abeClientInformation
-        jdis = jm_loadAllSize_2__hOI((this), (l_abeClientInformation), 1)
+        jdis = jm_loadAllSize_2__hOI__xAbeClientInformationInterface_int((this), (l_abeClientInformation), 1)
         IF (jexc <> 0) THEN
-            KeyValuePersistance__m_loadAll_1__pO = 0
+            KeyValuePersistance__m_loadAll_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
-    KeyValuePersistance__m_loadAll_1__pO = 0
+    KeyValuePersistance__m_loadAll_1__pO__xAbeClientInformationInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION KeyValuePersistance__m_loadAllSize_2__pOI&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_size AS _INTEGER64)
+FUNCTION KeyValuePersistance__m_loadAllSize_2__pOI__xAbeClientInformationInterface_int&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_size AS _INTEGER64)
     DIM l_abeClientInformation AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_recordStore AS _INTEGER64
@@ -93,7 +93,7 @@ FUNCTION KeyValuePersistance__m_loadAllSize_2__pOI&& (this AS _INTEGER64, p_abeC
     l_size = p_size
         l_recordStore = NullRecordStore__sget_NULL_RECORD_STORE
         DO
-            l_recordStore = RecordStore__s_openRecordStore_2__hUZ(jm_getRecordId_1__hO((this), (l_abeClientInformation)), 1)
+            l_recordStore = RecordStore__s_openRecordStore_2__hUZ(jm_getRecordId_1__hO__xAbeClientInformationInterface((this), (l_abeClientInformation)), 1)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -128,7 +128,7 @@ FUNCTION KeyValuePersistance__m_loadAllSize_2__pOI&& (this AS _INTEGER64, p_abeC
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_recordAsBytes = jm_getRecord_2__hOI(KeyValuePersistance__uget_tsUtil((this)), (l_recordStore), (l_id))
+                l_recordAsBytes = jm_getRecord_2__hOI__xRecordStore_int(KeyValuePersistance__uget_tsUtil((this)), (l_recordStore), (l_id))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -176,7 +176,7 @@ FUNCTION KeyValuePersistance__m_loadAllSize_2__pOI&& (this AS _INTEGER64, p_abeC
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_add_1__hO(KeyValuePersistance__uget_valueList((this)), (l_hashtable))
+                    jdis = jm_add_1__hO__xABHashtable(KeyValuePersistance__uget_valueList((this)), (l_hashtable))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -196,7 +196,7 @@ FUNCTION KeyValuePersistance__m_loadAllSize_2__pOI&& (this AS _INTEGER64, p_abeC
             jexc = 0
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
-                KeyValuePersistance__m_loadAllSize_2__pOI = 0
+                KeyValuePersistance__m_loadAllSize_2__pOI__xAbeClientInformationInterface_int = 0
                 EXIT FUNCTION
             END IF
         END IF
@@ -205,12 +205,12 @@ FUNCTION KeyValuePersistance__m_loadAllSize_2__pOI&& (this AS _INTEGER64, p_abeC
             IF (l_recordStore <> 0) THEN
                 jdis = PreLogUtil__s_put_3__hSOS(jgetf_CLOSING_RECORDSTORE(KeyValuePersistance__uget_persistanceStrings((this))), (this), jgetf_LOAD_ALL(KeyValuePersistance__uget_persistanceStrings((this))))
                 IF (jexc <> 0) THEN
-                    KeyValuePersistance__m_loadAllSize_2__pOI = 0
+                    KeyValuePersistance__m_loadAllSize_2__pOI__xAbeClientInformationInterface_int = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_closeRecordStore_0((l_recordStore))
                 IF (jexc <> 0) THEN
-                    KeyValuePersistance__m_loadAllSize_2__pOI = 0
+                    KeyValuePersistance__m_loadAllSize_2__pOI__xAbeClientInformationInterface_int = 0
                     EXIT FUNCTION
                 END IF
             END IF
@@ -218,13 +218,13 @@ FUNCTION KeyValuePersistance__m_loadAllSize_2__pOI&& (this AS _INTEGER64, p_abeC
                 jexc = jsave_N71900
             END IF
         IF (jexc <> 0) THEN
-            KeyValuePersistance__m_loadAllSize_2__pOI = 0
+            KeyValuePersistance__m_loadAllSize_2__pOI__xAbeClientInformationInterface_int = 0
             EXIT FUNCTION
         END IF
-    KeyValuePersistance__m_loadAllSize_2__pOI = 0
+    KeyValuePersistance__m_loadAllSize_2__pOI__xAbeClientInformationInterface_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION KeyValuePersistance__m_save_2__pOO&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_hashtable AS _INTEGER64)
+FUNCTION KeyValuePersistance__m_save_2__pOO__xAbeClientInformationInterface_ABHashtable&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_hashtable AS _INTEGER64)
     DIM l_abeClientInformation AS _INTEGER64
     DIM l_hashtable AS _INTEGER64
     DIM l_recordStore AS _INTEGER64
@@ -245,11 +245,11 @@ FUNCTION KeyValuePersistance__m_save_2__pOO&& (this AS _INTEGER64, p_abeClientIn
     l_hashtable = p_hashtable
         l_recordStore = NullRecordStore__sget_NULL_RECORD_STORE
         DO
-            jdis = jm_putF_3__hSOS(KeyValuePersistance__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jgetf_SAVING(KeyValuePersistance__uget_persistanceStrings((this)))), jm_toString_1__hO(StringUtil__s_getInstance_0, (l_hashtable)))), (this), jgetf_SAVE(KeyValuePersistance__uget_commonStrings((this))))
+            jdis = jm_putF_3__hSOS(KeyValuePersistance__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jgetf_SAVING(KeyValuePersistance__uget_persistanceStrings((this)))), jm_toString_1__hO__xABHashtable(StringUtil__s_getInstance_0, (l_hashtable)))), (this), jgetf_SAVE(KeyValuePersistance__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_recordStore = RecordStore__s_openRecordStore_2__hUZ(jm_getRecordId_1__hO((this), (l_abeClientInformation)), 1)
+            l_recordStore = RecordStore__s_openRecordStore_2__hUZ(jm_getRecordId_1__hO__xAbeClientInformationInterface((this), (l_abeClientInformation)), 1)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -266,7 +266,7 @@ FUNCTION KeyValuePersistance__m_save_2__pOO&& (this AS _INTEGER64, p_abeClientIn
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_objectArray = jm_getKeysAsArray_1__hO(HashtableUtil__s_getInstance_0, (l_hashtable))
+            l_objectArray = jm_getKeysAsArray_1__hO__xABHashtable(HashtableUtil__s_getInstance_0, (l_hashtable))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -283,7 +283,7 @@ FUNCTION KeyValuePersistance__m_save_2__pOO&& (this AS _INTEGER64, p_abeClientIn
                     IF (NOT (l_index < l_size)) THEN
                         EXIT DO
                     END IF
-                jdis = jm_writeUTF_1__hO((l_outputStream), jr_aget((l_objectArray), (l_index)))
+                jdis = jm_writeUTF_1__hO__xString((l_outputStream), jr_aget((l_objectArray), (l_index)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -295,7 +295,7 @@ FUNCTION KeyValuePersistance__m_save_2__pOO&& (this AS _INTEGER64, p_abeClientIn
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_value = jm_get_1__hO((l_hashtable), (l_anyType))
+                l_value = jm_get_1__hO__xAny((l_hashtable), (l_anyType))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -315,7 +315,7 @@ FUNCTION KeyValuePersistance__m_save_2__pOO&& (this AS _INTEGER64, p_abeClientIn
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_addRecord_3__hAII((l_recordStore), (l_savedGameBytes), 0, jr_alen((l_savedGameBytes)))
+            jdis = jm_addRecord_3__hAII__xbyteA_int_int((l_recordStore), (l_savedGameBytes), 0, jr_alen((l_savedGameBytes)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -326,7 +326,7 @@ FUNCTION KeyValuePersistance__m_save_2__pOO&& (this AS _INTEGER64, p_abeClientIn
             jexc = 0
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
-                KeyValuePersistance__m_save_2__pOO = 0
+                KeyValuePersistance__m_save_2__pOO__xAbeClientInformationInterface_ABHashtable = 0
                 EXIT FUNCTION
             END IF
         END IF
@@ -335,12 +335,12 @@ FUNCTION KeyValuePersistance__m_save_2__pOO&& (this AS _INTEGER64, p_abeClientIn
             IF (l_recordStore <> 0) THEN
                 jdis = PreLogUtil__s_put_3__hSOS(jgetf_CLOSING_RECORDSTORE(KeyValuePersistance__uget_persistanceStrings((this))), (this), jgetf_SAVE(KeyValuePersistance__uget_commonStrings((this))))
                 IF (jexc <> 0) THEN
-                    KeyValuePersistance__m_save_2__pOO = 0
+                    KeyValuePersistance__m_save_2__pOO__xAbeClientInformationInterface_ABHashtable = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_closeRecordStore_0((l_recordStore))
                 IF (jexc <> 0) THEN
-                    KeyValuePersistance__m_save_2__pOO = 0
+                    KeyValuePersistance__m_save_2__pOO__xAbeClientInformationInterface_ABHashtable = 0
                     EXIT FUNCTION
                 END IF
             END IF
@@ -348,10 +348,10 @@ FUNCTION KeyValuePersistance__m_save_2__pOO&& (this AS _INTEGER64, p_abeClientIn
                 jexc = jsave_N73345
             END IF
         IF (jexc <> 0) THEN
-            KeyValuePersistance__m_save_2__pOO = 0
+            KeyValuePersistance__m_save_2__pOO__xAbeClientInformationInterface_ABHashtable = 0
             EXIT FUNCTION
         END IF
-    KeyValuePersistance__m_save_2__pOO = 0
+    KeyValuePersistance__m_save_2__pOO__xAbeClientInformationInterface_ABHashtable = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION KeyValuePersistance__m_get_1__pI&& (this AS _INTEGER64, p_index AS _INTEGER64)

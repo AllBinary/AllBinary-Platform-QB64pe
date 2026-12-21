@@ -83,7 +83,7 @@ FUNCTION InputAutomationConfigurationFactory__new_0&&
     InputAutomationConfigurationFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationConfigurationFactory__m_init_1__pO&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64)
+FUNCTION InputAutomationConfigurationFactory__m_init_1__pO__xAbeClientInformationInterface&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64)
     DIM l_abeClientInformation AS _INTEGER64
     DIM l_logUtil AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
@@ -100,60 +100,60 @@ FUNCTION InputAutomationConfigurationFactory__m_init_1__pO&& (this AS _INTEGER64
     l_abeClientInformation = p_abeClientInformation
         l_logUtil = LogUtil__s_getInstance_0
         IF (jexc <> 0) THEN
-            InputAutomationConfigurationFactory__m_init_1__pO = 0
+            InputAutomationConfigurationFactory__m_init_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
         l_commonStrings = CommonStrings__s_getInstance_0
         IF (jexc <> 0) THEN
-            InputAutomationConfigurationFactory__m_init_1__pO = 0
+            InputAutomationConfigurationFactory__m_init_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
         l_INPUT_AUTOMATION_CONFIGURATION = jr_str("InputAutomationConfiguration")
         l_file = InputAutomationConfiguration__s_getFile_0
         IF (jexc <> 0) THEN
-            InputAutomationConfigurationFactory__m_init_1__pO = 0
+            InputAutomationConfigurationFactory__m_init_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
         IF (jm_isFile_0((l_file)) <> 0) THEN
             jdis = jm_putF_3__hSSS((l_logUtil), jr_str("LoadingConfiguration"), (l_INPUT_AUTOMATION_CONFIGURATION), jgetf_INIT((l_commonStrings)))
             IF (jexc <> 0) THEN
-                InputAutomationConfigurationFactory__m_init_1__pO = 0
+                InputAutomationConfigurationFactory__m_init_1__pO__xAbeClientInformationInterface = 0
                 EXIT FUNCTION
             END IF
-            l_jaxbContext = JAXBContext__s_newInstance_1__hU(jr_str("InputAutomationConfiguration"))
+            l_jaxbContext = JAXBContext__s_newInstance_1__hU__xClass(jr_str("InputAutomationConfiguration"))
             IF (jexc <> 0) THEN
-                InputAutomationConfigurationFactory__m_init_1__pO = 0
+                InputAutomationConfigurationFactory__m_init_1__pO__xAbeClientInformationInterface = 0
                 EXIT FUNCTION
             END IF
             l_unmarshaller = jm_createUnmarshaller_0((l_jaxbContext))
             IF (jexc <> 0) THEN
-                InputAutomationConfigurationFactory__m_init_1__pO = 0
+                InputAutomationConfigurationFactory__m_init_1__pO__xAbeClientInformationInterface = 0
                 EXIT FUNCTION
             END IF
-            l_root = jm_unmarshal_2__hOU((l_unmarshaller), StreamSource__new_1(FileInputStream__new_1((l_file))), jr_str("InputAutomationConfiguration"))
+            l_root = jm_unmarshal_2__hOU__xStreamSource_Class((l_unmarshaller), StreamSource__new_1(FileInputStream__new_1((l_file))), jr_str("InputAutomationConfiguration"))
             IF (jexc <> 0) THEN
-                InputAutomationConfigurationFactory__m_init_1__pO = 0
+                InputAutomationConfigurationFactory__m_init_1__pO__xAbeClientInformationInterface = 0
                 EXIT FUNCTION
             END IF
             jdis = InputAutomationConfigurationFactory__uset_inputAutomationConfiguration((this), jm_getValue_0((l_root)))
             IF (jexc <> 0) THEN
-                InputAutomationConfigurationFactory__m_init_1__pO = 0
+                InputAutomationConfigurationFactory__m_init_1__pO__xAbeClientInformationInterface = 0
                 EXIT FUNCTION
             END IF
             l_inputAutomationModuleConfigurationList = jm_getInputAutomationModuleConfigurationList_0(InputAutomationConfigurationFactory__uget_inputAutomationConfiguration((this)))
             IF (jexc <> 0) THEN
-                InputAutomationConfigurationFactory__m_init_1__pO = 0
+                InputAutomationConfigurationFactory__m_init_1__pO__xAbeClientInformationInterface = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_putF_3__hSSS((l_logUtil), jr_concat(jr_concat(jr_concat(jr_str("isInstalled: "), jr_strOfBool(jm_isInstalled_0(InputAutomationConfigurationFactory__uget_inputAutomationConfiguration((this))))), jr_str(" inputAutomationModuleConfigurationList: ")), jr_strOf((l_inputAutomationModuleConfigurationList))), (l_INPUT_AUTOMATION_CONFIGURATION), jgetf_INIT((l_commonStrings)))
             IF (jexc <> 0) THEN
-                InputAutomationConfigurationFactory__m_init_1__pO = 0
+                InputAutomationConfigurationFactory__m_init_1__pO__xAbeClientInformationInterface = 0
                 EXIT FUNCTION
             END IF
             IF (l_inputAutomationModuleConfigurationList <> 0) THEN
                 l_size = jm_size_0((l_inputAutomationModuleConfigurationList))
                 IF (jexc <> 0) THEN
-                    InputAutomationConfigurationFactory__m_init_1__pO = 0
+                    InputAutomationConfigurationFactory__m_init_1__pO__xAbeClientInformationInterface = 0
                     EXIT FUNCTION
                 END IF
                 l_inputAutomationModuleConfiguration = 0
@@ -172,34 +172,34 @@ FUNCTION InputAutomationConfigurationFactory__m_init_1__pO&& (this AS _INTEGER64
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_init_1__hO((l_inputAutomationModuleConfiguration), (l_abeClientInformation))
+                    jdis = jm_init_1__hO__xAbeClientInformationInterface((l_inputAutomationModuleConfiguration), (l_abeClientInformation))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
                     LOOP
                 IF (jexc <> 0) THEN
-                    InputAutomationConfigurationFactory__m_init_1__pO = 0
+                    InputAutomationConfigurationFactory__m_init_1__pO__xAbeClientInformationInterface = 0
                     EXIT FUNCTION
                 END IF
             END IF
             jdis = jm_putF_3__hSSS((l_logUtil), jr_str("LoadedConfiguration"), (l_INPUT_AUTOMATION_CONFIGURATION), jgetf_INIT((l_commonStrings)))
             IF (jexc <> 0) THEN
-                InputAutomationConfigurationFactory__m_init_1__pO = 0
+                InputAutomationConfigurationFactory__m_init_1__pO__xAbeClientInformationInterface = 0
                 EXIT FUNCTION
             END IF
         ELSE
             jdis = jm_putF_3__hSSS((l_logUtil), jr_str("New Configuration"), (l_INPUT_AUTOMATION_CONFIGURATION), jgetf_INIT((l_commonStrings)))
             IF (jexc <> 0) THEN
-                InputAutomationConfigurationFactory__m_init_1__pO = 0
+                InputAutomationConfigurationFactory__m_init_1__pO__xAbeClientInformationInterface = 0
                 EXIT FUNCTION
             END IF
             jdis = InputAutomationConfigurationFactory__uset_inputAutomationConfiguration((this), InputAutomationConfiguration__new_0)
             IF (jexc <> 0) THEN
-                InputAutomationConfigurationFactory__m_init_1__pO = 0
+                InputAutomationConfigurationFactory__m_init_1__pO__xAbeClientInformationInterface = 0
                 EXIT FUNCTION
             END IF
         END IF
-    InputAutomationConfigurationFactory__m_init_1__pO = 0
+    InputAutomationConfigurationFactory__m_init_1__pO__xAbeClientInformationInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

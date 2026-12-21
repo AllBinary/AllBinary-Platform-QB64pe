@@ -63,7 +63,7 @@ FUNCTION LastKeyAIVisitor__new_0&&
     LastKeyAIVisitor__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LastKeyAIVisitor__m_visit_1__pO&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
+FUNCTION LastKeyAIVisitor__m_visit_1__pO__xAny&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     DIM l_basicAI AS _INTEGER64
     DIM l_key AS _INTEGER64
@@ -89,22 +89,22 @@ FUNCTION LastKeyAIVisitor__m_visit_1__pO&& (this AS _INTEGER64, p_anyType AS _IN
             jexc = 0
             l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
-                LastKeyAIVisitor__m_visit_1__pO = 0
+                LastKeyAIVisitor__m_visit_1__pO__xAny = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_put_4__hSOSU(LastKeyAIVisitor__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_VISIT((l_commonStrings)), (l_e))
             IF (jexc <> 0) THEN
-                LastKeyAIVisitor__m_visit_1__pO = 0
+                LastKeyAIVisitor__m_visit_1__pO__xAny = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            LastKeyAIVisitor__m_visit_1__pO = 0
+            LastKeyAIVisitor__m_visit_1__pO__xAny = 0
             EXIT FUNCTION
         END IF
-        LastKeyAIVisitor__m_visit_1__pO = LastKeyAIVisitor__uget_TRUE((this))
+        LastKeyAIVisitor__m_visit_1__pO__xAny = LastKeyAIVisitor__uget_TRUE((this))
         EXIT FUNCTION
-    LastKeyAIVisitor__m_visit_1__pO = 0
+    LastKeyAIVisitor__m_visit_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
 

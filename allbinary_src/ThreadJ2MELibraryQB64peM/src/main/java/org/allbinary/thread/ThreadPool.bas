@@ -176,7 +176,7 @@ FUNCTION ThreadPool__m_runAPriorityTask_0&& (this AS _INTEGER64)
     ThreadPool__m_runAPriorityTask_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ThreadPool__m_runTaskWithPriority_1__pO&& (this AS _INTEGER64, p_task AS _INTEGER64)
+FUNCTION ThreadPool__m_runTaskWithPriority_1__pO__xPriorityRunnable&& (this AS _INTEGER64, p_task AS _INTEGER64)
     DIM l_task AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_runnable AS _INTEGER64
@@ -188,14 +188,14 @@ FUNCTION ThreadPool__m_runTaskWithPriority_1__pO&& (this AS _INTEGER64, p_task A
             IF (jnot(ThreadPool__uget_isAlive((this))) <> 0) THEN
                 jdis = jm_init_0((this))
                 IF (jexc <> 0) THEN
-                    ThreadPool__m_runTaskWithPriority_1__pO = 0
+                    ThreadPool__m_runTaskWithPriority_1__pO__xPriorityRunnable = 0
                     EXIT FUNCTION
                 END IF
             END IF
             IF (l_task <> 0) THEN
                 l_size = jm_size_0(ThreadPool__uget_taskQueue((this)))
                 IF (jexc <> 0) THEN
-                    ThreadPool__m_runTaskWithPriority_1__pO = 0
+                    ThreadPool__m_runTaskWithPriority_1__pO__xPriorityRunnable = 0
                     EXIT FUNCTION
                 END IF
                 l_runnable = 0
@@ -221,60 +221,60 @@ FUNCTION ThreadPool__m_runTaskWithPriority_1__pO&& (this AS _INTEGER64, p_task A
                     END IF
                     LOOP
                 IF (jexc <> 0) THEN
-                    ThreadPool__m_runTaskWithPriority_1__pO = 0
+                    ThreadPool__m_runTaskWithPriority_1__pO__xPriorityRunnable = 0
                     EXIT FUNCTION
                 END IF
                 IF (l_lowerPriorityRunnable = jgetf_NULL_PRIORITY_RUNNABLE(ThreadPool__uget_threadObjectUtil((this)))) THEN
-                    jdis = jm_add_1__hO(ThreadPool__uget_taskQueue((this)), (l_task))
+                    jdis = jm_add_1__hO__xPriorityRunnable(ThreadPool__uget_taskQueue((this)), (l_task))
                     IF (jexc <> 0) THEN
-                        ThreadPool__m_runTaskWithPriority_1__pO = 0
+                        ThreadPool__m_runTaskWithPriority_1__pO__xPriorityRunnable = 0
                         EXIT FUNCTION
                     END IF
                 ELSE
-                    l_index = jm_indexOf_1__hO(ThreadPool__uget_taskQueue((this)), (l_lowerPriorityRunnable))
+                    l_index = jm_indexOf_1__hO__xPriorityRunnable(ThreadPool__uget_taskQueue((this)), (l_lowerPriorityRunnable))
                     IF (jexc <> 0) THEN
-                        ThreadPool__m_runTaskWithPriority_1__pO = 0
+                        ThreadPool__m_runTaskWithPriority_1__pO__xPriorityRunnable = 0
                         EXIT FUNCTION
                     END IF
-                    jdis = jm_addAt_2__hIO(ThreadPool__uget_taskQueue((this)), (l_index), (l_task))
+                    jdis = jm_addAt_2__hIO__xint_PriorityRunnable(ThreadPool__uget_taskQueue((this)), (l_index), (l_task))
                     IF (jexc <> 0) THEN
-                        ThreadPool__m_runTaskWithPriority_1__pO = 0
+                        ThreadPool__m_runTaskWithPriority_1__pO__xPriorityRunnable = 0
                         EXIT FUNCTION
                     END IF
                 END IF
                 jdis = jm_notify_0((this))
                 IF (jexc <> 0) THEN
-                    ThreadPool__m_runTaskWithPriority_1__pO = 0
+                    ThreadPool__m_runTaskWithPriority_1__pO__xPriorityRunnable = 0
                     EXIT FUNCTION
                 END IF
             END IF
-    ThreadPool__m_runTaskWithPriority_1__pO = 0
+    ThreadPool__m_runTaskWithPriority_1__pO__xPriorityRunnable = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ThreadPool__m_runTask_1__pO&& (this AS _INTEGER64, p_task AS _INTEGER64)
+FUNCTION ThreadPool__m_runTask_1__pO__xRunnable&& (this AS _INTEGER64, p_task AS _INTEGER64)
     DIM l_task AS _INTEGER64
     l_task = p_task
         
             IF (jnot(ThreadPool__uget_isAlive((this))) <> 0) THEN
                 jdis = jm_init_0((this))
                 IF (jexc <> 0) THEN
-                    ThreadPool__m_runTask_1__pO = 0
+                    ThreadPool__m_runTask_1__pO__xRunnable = 0
                     EXIT FUNCTION
                 END IF
             END IF
             IF (l_task <> 0) THEN
-                jdis = jm_add_1__hO(ThreadPool__uget_taskQueue((this)), (l_task))
+                jdis = jm_add_1__hO__xRunnable(ThreadPool__uget_taskQueue((this)), (l_task))
                 IF (jexc <> 0) THEN
-                    ThreadPool__m_runTask_1__pO = 0
+                    ThreadPool__m_runTask_1__pO__xRunnable = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_notify_0((this))
                 IF (jexc <> 0) THEN
-                    ThreadPool__m_runTask_1__pO = 0
+                    ThreadPool__m_runTask_1__pO__xRunnable = 0
                     EXIT FUNCTION
                 END IF
             END IF
-    ThreadPool__m_runTask_1__pO = 0
+    ThreadPool__m_runTask_1__pO__xRunnable = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ThreadPool__m_getTask_0&& (this AS _INTEGER64)
@@ -379,16 +379,16 @@ FUNCTION ThreadPool__m_threadStopped_0&& (this AS _INTEGER64)
     ThreadPool__m_threadStopped_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ThreadPool__m_startTask_1__pO&& (this AS _INTEGER64, p_task AS _INTEGER64)
+FUNCTION ThreadPool__m_startTask_1__pO__xRunnable&& (this AS _INTEGER64, p_task AS _INTEGER64)
     DIM l_task AS _INTEGER64
     l_task = p_task
-    ThreadPool__m_startTask_1__pO = 0
+    ThreadPool__m_startTask_1__pO__xRunnable = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ThreadPool__m_completedTask_1__pO&& (this AS _INTEGER64, p_task AS _INTEGER64)
+FUNCTION ThreadPool__m_completedTask_1__pO__xRunnable&& (this AS _INTEGER64, p_task AS _INTEGER64)
     DIM l_task AS _INTEGER64
     l_task = p_task
-    ThreadPool__m_completedTask_1__pO = 0
+    ThreadPool__m_completedTask_1__pO__xRunnable = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ThreadPool__m_createName_0&& (this AS _INTEGER64)

@@ -87,15 +87,15 @@ FUNCTION TsUtil__m_intBitsToFloat_1__pI&& (this AS _INTEGER64, p_bits AS _INTEGE
     TsUtil__m_intBitsToFloat_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TsUtil__m_hashCode_1__pO&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
+FUNCTION TsUtil__m_hashCode_1__pO__xAny&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     l_anyType = p_anyType
-        TsUtil__m_hashCode_1__pO = jm_hashCode_0((l_anyType))
+        TsUtil__m_hashCode_1__pO__xAny = jm_hashCode_0((l_anyType))
         EXIT FUNCTION
-    TsUtil__m_hashCode_1__pO = 0
+    TsUtil__m_hashCode_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TsUtil__m_waitFor_2__pOL&& (this AS _INTEGER64, p_any AS _INTEGER64, p_timeoutMillis AS _INTEGER64)
+FUNCTION TsUtil__m_waitFor_2__pOL__xAny_long&& (this AS _INTEGER64, p_any AS _INTEGER64, p_timeoutMillis AS _INTEGER64)
     DIM l_any AS _INTEGER64
     DIM l_timeoutMillis AS _INTEGER64
     DIM l_anyType AS _INTEGER64
@@ -104,10 +104,10 @@ FUNCTION TsUtil__m_waitFor_2__pOL&& (this AS _INTEGER64, p_any AS _INTEGER64, p_
         l_anyType = l_any
         jdis = jm_wait_1__hL((l_anyType), (l_timeoutMillis))
         IF (jexc <> 0) THEN
-            TsUtil__m_waitFor_2__pOL = 0
+            TsUtil__m_waitFor_2__pOL__xAny_long = 0
             EXIT FUNCTION
         END IF
-    TsUtil__m_waitFor_2__pOL = 0
+    TsUtil__m_waitFor_2__pOL__xAny_long = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TsUtil__m_compareTo_2__pSS&& (this AS _INTEGER64, p_a AS _INTEGER64, p_b AS _INTEGER64)

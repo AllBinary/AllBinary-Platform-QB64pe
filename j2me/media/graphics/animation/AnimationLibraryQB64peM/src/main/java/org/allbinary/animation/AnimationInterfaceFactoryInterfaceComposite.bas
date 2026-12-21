@@ -70,10 +70,10 @@ FUNCTION AnimationInterfaceFactoryInterfaceComposite__m_getAnimationInterfaceFac
     AnimationInterfaceFactoryInterfaceComposite__m_getAnimationInterfaceFactoryInterfaceArray_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AnimationInterfaceFactoryInterfaceComposite__m_setInitialScale_1__pO&& (this AS _INTEGER64, p_scaleProperties AS _INTEGER64)
+FUNCTION AnimationInterfaceFactoryInterfaceComposite__m_setInitialScale_1__pO__xScaleProperties&& (this AS _INTEGER64, p_scaleProperties AS _INTEGER64)
     DIM l_scaleProperties AS _INTEGER64
     l_scaleProperties = p_scaleProperties
-    AnimationInterfaceFactoryInterfaceComposite__m_setInitialScale_1__pO = 0
+    AnimationInterfaceFactoryInterfaceComposite__m_setInitialScale_1__pO__xScaleProperties = 0
     EXIT FUNCTION
 END FUNCTION
 

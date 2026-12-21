@@ -71,11 +71,11 @@ FUNCTION ImageUnifierProperties__m_getRows_0&& (this AS _INTEGER64)
     ImageUnifierProperties__m_getRows_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageUnifierProperties__m_setRows_1__pO&& (this AS _INTEGER64, p_rows AS _INTEGER64)
+FUNCTION ImageUnifierProperties__m_setRows_1__pO__xInteger&& (this AS _INTEGER64, p_rows AS _INTEGER64)
     DIM l_rows AS _INTEGER64
     l_rows = p_rows
         jdis = ImageUnifierProperties__uset_rows((this), (l_rows))
-    ImageUnifierProperties__m_setRows_1__pO = 0
+    ImageUnifierProperties__m_setRows_1__pO__xInteger = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageUnifierProperties__m_getColumns_0&& (this AS _INTEGER64)
@@ -84,11 +84,11 @@ FUNCTION ImageUnifierProperties__m_getColumns_0&& (this AS _INTEGER64)
     ImageUnifierProperties__m_getColumns_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageUnifierProperties__m_setColumns_1__pO&& (this AS _INTEGER64, p_columns AS _INTEGER64)
+FUNCTION ImageUnifierProperties__m_setColumns_1__pO__xInteger&& (this AS _INTEGER64, p_columns AS _INTEGER64)
     DIM l_columns AS _INTEGER64
     l_columns = p_columns
         jdis = ImageUnifierProperties__uset_columns((this), (l_columns))
-    ImageUnifierProperties__m_setColumns_1__pO = 0
+    ImageUnifierProperties__m_setColumns_1__pO__xInteger = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageUnifierProperties__m_getImageUnifierCell_0&& (this AS _INTEGER64)
@@ -97,11 +97,11 @@ FUNCTION ImageUnifierProperties__m_getImageUnifierCell_0&& (this AS _INTEGER64)
     ImageUnifierProperties__m_getImageUnifierCell_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageUnifierProperties__m_setImageUnifierCell_1__pO&& (this AS _INTEGER64, p_imageUnifierCell AS _INTEGER64)
+FUNCTION ImageUnifierProperties__m_setImageUnifierCell_1__pO__xImageUnifierCell&& (this AS _INTEGER64, p_imageUnifierCell AS _INTEGER64)
     DIM l_imageUnifierCell AS _INTEGER64
     l_imageUnifierCell = p_imageUnifierCell
         jdis = ImageUnifierProperties__uset_imageUnifierCell((this), (l_imageUnifierCell))
-    ImageUnifierProperties__m_setImageUnifierCell_1__pO = 0
+    ImageUnifierProperties__m_setImageUnifierCell_1__pO__xImageUnifierCell = 0
     EXIT FUNCTION
 END FUNCTION
 

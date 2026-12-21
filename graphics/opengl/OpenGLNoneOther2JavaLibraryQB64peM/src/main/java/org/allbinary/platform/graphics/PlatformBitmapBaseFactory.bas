@@ -64,12 +64,12 @@ FUNCTION PlatformBitmapBaseFactory__new_0&&
     PlatformBitmapBaseFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PlatformBitmapBaseFactory__m_createBitmap_1__pO&& (this AS _INTEGER64, p_image AS _INTEGER64)
+FUNCTION PlatformBitmapBaseFactory__m_createBitmap_1__pO__xImage&& (this AS _INTEGER64, p_image AS _INTEGER64)
     DIM l_image AS _INTEGER64
     l_image = p_image
-        PlatformBitmapBaseFactory__m_createBitmap_1__pO = PlatformBitmapBase__sget_NULL_PLATFORM_BITMAP_BASE
+        PlatformBitmapBaseFactory__m_createBitmap_1__pO__xImage = PlatformBitmapBase__sget_NULL_PLATFORM_BITMAP_BASE
         EXIT FUNCTION
-    PlatformBitmapBaseFactory__m_createBitmap_1__pO = 0
+    PlatformBitmapBaseFactory__m_createBitmap_1__pO__xImage = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -97,7 +97,7 @@ FUNCTION GameFeatureUtil__s_getInstance_0&&
     GameFeatureUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameFeatureUtil__m_setDefault_1__pO&& (this AS _INTEGER64, p_choiceGroup AS _INTEGER64)
+FUNCTION GameFeatureUtil__m_setDefault_1__pO__xChoiceGroup&& (this AS _INTEGER64, p_choiceGroup AS _INTEGER64)
     DIM l_choiceGroup AS _INTEGER64
     DIM l_stringBuffer AS _INTEGER64
     DIM l_METHOD_NAME AS _INTEGER64
@@ -114,7 +114,7 @@ FUNCTION GameFeatureUtil__m_setDefault_1__pO&& (this AS _INTEGER64, p_choiceGrou
     l_choiceGroup = p_choiceGroup
         l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            GameFeatureUtil__m_setDefault_1__pO = 0
+            GameFeatureUtil__m_setDefault_1__pO__xChoiceGroup = 0
             EXIT FUNCTION
         END IF
         l_METHOD_NAME = jr_str("setDefault")
@@ -122,32 +122,32 @@ FUNCTION GameFeatureUtil__m_setDefault_1__pO&& (this AS _INTEGER64, p_choiceGrou
         l_SELECTED_SEP = jr_str("] = ")
         l_selectedArray_return = jr_newArray(jm_size_0((l_choiceGroup)))
         IF (jexc <> 0) THEN
-            GameFeatureUtil__m_setDefault_1__pO = 0
+            GameFeatureUtil__m_setDefault_1__pO__xChoiceGroup = 0
             EXIT FUNCTION
         END IF
-        l_total = jm_getSelectedFlags_1__hA((l_choiceGroup), (l_selectedArray_return))
+        l_total = jm_getSelectedFlags_1__hA__xbooleanA((l_choiceGroup), (l_selectedArray_return))
         IF (jexc <> 0) THEN
-            GameFeatureUtil__m_setDefault_1__pO = 0
+            GameFeatureUtil__m_setDefault_1__pO__xChoiceGroup = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jr_str("Multiple Total Choices: "))
         IF (jexc <> 0) THEN
-            GameFeatureUtil__m_setDefault_1__pO = 0
+            GameFeatureUtil__m_setDefault_1__pO__xChoiceGroup = 0
             EXIT FUNCTION
         END IF
         jdis = jm_appendint_1__hI((l_stringBuffer), (l_total))
         IF (jexc <> 0) THEN
-            GameFeatureUtil__m_setDefault_1__pO = 0
+            GameFeatureUtil__m_setDefault_1__pO__xChoiceGroup = 0
             EXIT FUNCTION
         END IF
         jdis = jm_putF_3__hSOS(GameFeatureUtil__uget_logUtil((this)), jm_toString_0((l_stringBuffer)), (this), (l_METHOD_NAME))
         IF (jexc <> 0) THEN
-            GameFeatureUtil__m_setDefault_1__pO = 0
+            GameFeatureUtil__m_setDefault_1__pO__xChoiceGroup = 0
             EXIT FUNCTION
         END IF
         l_features = Features__s_getInstance_0
         IF (jexc <> 0) THEN
-            GameFeatureUtil__m_setDefault_1__pO = 0
+            GameFeatureUtil__m_setDefault_1__pO__xChoiceGroup = 0
             EXIT FUNCTION
         END IF
         
@@ -197,8 +197,8 @@ FUNCTION GameFeatureUtil__m_setDefault_1__pO&& (this AS _INTEGER64, p_choiceGrou
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_isDefault_1__hO((l_features), (l_gameFeature)) <> 0) THEN
-                jdis = jm_add_1__hO((l_features), (l_gameFeature))
+            IF (jm_isDefault_1__hO__xFeature((l_features), (l_gameFeature)) <> 0) THEN
+                jdis = jm_add_1__hO__xFeature((l_features), (l_gameFeature))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -207,7 +207,7 @@ FUNCTION GameFeatureUtil__m_setDefault_1__pO&& (this AS _INTEGER64, p_choiceGrou
                     EXIT DO
                 END IF
             ELSE
-                jdis = jm_remove_1__hO((l_features), (l_gameFeature))
+                jdis = jm_remove_1__hO__xFeature((l_features), (l_gameFeature))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -218,13 +218,13 @@ FUNCTION GameFeatureUtil__m_setDefault_1__pO&& (this AS _INTEGER64, p_choiceGrou
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            GameFeatureUtil__m_setDefault_1__pO = 0
+            GameFeatureUtil__m_setDefault_1__pO__xChoiceGroup = 0
             EXIT FUNCTION
         END IF
-    GameFeatureUtil__m_setDefault_1__pO = 0
+    GameFeatureUtil__m_setDefault_1__pO__xChoiceGroup = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameFeatureUtil__m_updateMultiple_1__pO&& (this AS _INTEGER64, p_choiceGroup AS _INTEGER64)
+FUNCTION GameFeatureUtil__m_updateMultiple_1__pO__xChoiceGroup&& (this AS _INTEGER64, p_choiceGroup AS _INTEGER64)
     DIM l_choiceGroup AS _INTEGER64
     DIM l_stringBuffer AS _INTEGER64
     DIM l_METHOD_NAME AS _INTEGER64
@@ -241,7 +241,7 @@ FUNCTION GameFeatureUtil__m_updateMultiple_1__pO&& (this AS _INTEGER64, p_choice
     l_choiceGroup = p_choiceGroup
         l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            GameFeatureUtil__m_updateMultiple_1__pO = 0
+            GameFeatureUtil__m_updateMultiple_1__pO__xChoiceGroup = 0
             EXIT FUNCTION
         END IF
         l_METHOD_NAME = jr_str("updateMultiple")
@@ -249,32 +249,32 @@ FUNCTION GameFeatureUtil__m_updateMultiple_1__pO&& (this AS _INTEGER64, p_choice
         l_SELECTED_SEP = jr_str("] = ")
         l_selectedArray_return = jr_newArray(jm_size_0((l_choiceGroup)))
         IF (jexc <> 0) THEN
-            GameFeatureUtil__m_updateMultiple_1__pO = 0
+            GameFeatureUtil__m_updateMultiple_1__pO__xChoiceGroup = 0
             EXIT FUNCTION
         END IF
-        l_total = jm_getSelectedFlags_1__hA((l_choiceGroup), (l_selectedArray_return))
+        l_total = jm_getSelectedFlags_1__hA__xbooleanA((l_choiceGroup), (l_selectedArray_return))
         IF (jexc <> 0) THEN
-            GameFeatureUtil__m_updateMultiple_1__pO = 0
+            GameFeatureUtil__m_updateMultiple_1__pO__xChoiceGroup = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jr_str("Multiple Total Choices: "))
         IF (jexc <> 0) THEN
-            GameFeatureUtil__m_updateMultiple_1__pO = 0
+            GameFeatureUtil__m_updateMultiple_1__pO__xChoiceGroup = 0
             EXIT FUNCTION
         END IF
         jdis = jm_appendint_1__hI((l_stringBuffer), (l_total))
         IF (jexc <> 0) THEN
-            GameFeatureUtil__m_updateMultiple_1__pO = 0
+            GameFeatureUtil__m_updateMultiple_1__pO__xChoiceGroup = 0
             EXIT FUNCTION
         END IF
         jdis = jm_putF_3__hSOS(GameFeatureUtil__uget_logUtil((this)), jm_toString_0((l_stringBuffer)), (this), (l_METHOD_NAME))
         IF (jexc <> 0) THEN
-            GameFeatureUtil__m_updateMultiple_1__pO = 0
+            GameFeatureUtil__m_updateMultiple_1__pO__xChoiceGroup = 0
             EXIT FUNCTION
         END IF
         l_features = Features__s_getInstance_0
         IF (jexc <> 0) THEN
-            GameFeatureUtil__m_updateMultiple_1__pO = 0
+            GameFeatureUtil__m_updateMultiple_1__pO__xChoiceGroup = 0
             EXIT FUNCTION
         END IF
         
@@ -324,26 +324,26 @@ FUNCTION GameFeatureUtil__m_updateMultiple_1__pO&& (this AS _INTEGER64, p_choice
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF ((jnot((l_isSelected)) <> 0) _ANDALSO (jm_isFeature_1__hO((l_features), (l_gameFeature)) <> 0)) THEN
-                jdis = jm_remove_1__hO((l_features), (l_gameFeature))
+            IF ((jnot((l_isSelected)) <> 0) _ANDALSO (jm_isFeature_1__hO__xFeature((l_features), (l_gameFeature)) <> 0)) THEN
+                jdis = jm_remove_1__hO__xFeature((l_features), (l_gameFeature))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-            ELSEIF ((l_isSelected <> 0) _ANDALSO (jnot(jm_isFeature_1__hO((l_features), (l_gameFeature))) <> 0)) THEN
-                jdis = jm_add_1__hO((l_features), (l_gameFeature))
+            ELSEIF ((l_isSelected <> 0) _ANDALSO (jnot(jm_isFeature_1__hO__xFeature((l_features), (l_gameFeature))) <> 0)) THEN
+                jdis = jm_add_1__hO__xFeature((l_features), (l_gameFeature))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            GameFeatureUtil__m_updateMultiple_1__pO = 0
+            GameFeatureUtil__m_updateMultiple_1__pO__xChoiceGroup = 0
             EXIT FUNCTION
         END IF
-    GameFeatureUtil__m_updateMultiple_1__pO = 0
+    GameFeatureUtil__m_updateMultiple_1__pO__xChoiceGroup = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameFeatureUtil__m_updateExclusiveForChoiceGroup_1__pO&& (this AS _INTEGER64, p_choiceGroup AS _INTEGER64)
+FUNCTION GameFeatureUtil__m_updateExclusiveForChoiceGroup_1__pO__xChoiceGroup&& (this AS _INTEGER64, p_choiceGroup AS _INTEGER64)
     DIM l_choiceGroup AS _INTEGER64
     DIM l_stringBuffer AS _INTEGER64
     DIM l_METHOD_NAME AS _INTEGER64
@@ -358,7 +358,7 @@ FUNCTION GameFeatureUtil__m_updateExclusiveForChoiceGroup_1__pO&& (this AS _INTE
     l_choiceGroup = p_choiceGroup
         l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            GameFeatureUtil__m_updateExclusiveForChoiceGroup_1__pO = 0
+            GameFeatureUtil__m_updateExclusiveForChoiceGroup_1__pO__xChoiceGroup = 0
             EXIT FUNCTION
         END IF
         l_METHOD_NAME = jr_str("updateExclusive")
@@ -366,27 +366,27 @@ FUNCTION GameFeatureUtil__m_updateExclusiveForChoiceGroup_1__pO&& (this AS _INTE
         l_SELECTED_SEP = jr_str("] = ")
         l_selectedArray_return = jr_newArray(jm_size_0((l_choiceGroup)))
         IF (jexc <> 0) THEN
-            GameFeatureUtil__m_updateExclusiveForChoiceGroup_1__pO = 0
+            GameFeatureUtil__m_updateExclusiveForChoiceGroup_1__pO__xChoiceGroup = 0
             EXIT FUNCTION
         END IF
-        l_total = jm_getSelectedFlags_1__hA((l_choiceGroup), (l_selectedArray_return))
+        l_total = jm_getSelectedFlags_1__hA__xbooleanA((l_choiceGroup), (l_selectedArray_return))
         IF (jexc <> 0) THEN
-            GameFeatureUtil__m_updateExclusiveForChoiceGroup_1__pO = 0
+            GameFeatureUtil__m_updateExclusiveForChoiceGroup_1__pO__xChoiceGroup = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jr_str("Exclusive Total Choices: 1=="))
         IF (jexc <> 0) THEN
-            GameFeatureUtil__m_updateExclusiveForChoiceGroup_1__pO = 0
+            GameFeatureUtil__m_updateExclusiveForChoiceGroup_1__pO__xChoiceGroup = 0
             EXIT FUNCTION
         END IF
         jdis = jm_appendint_1__hI((l_stringBuffer), (l_total))
         IF (jexc <> 0) THEN
-            GameFeatureUtil__m_updateExclusiveForChoiceGroup_1__pO = 0
+            GameFeatureUtil__m_updateExclusiveForChoiceGroup_1__pO__xChoiceGroup = 0
             EXIT FUNCTION
         END IF
         jdis = jm_putF_3__hSOS(GameFeatureUtil__uget_logUtil((this)), jm_toString_0((l_stringBuffer)), (this), (l_METHOD_NAME))
         IF (jexc <> 0) THEN
-            GameFeatureUtil__m_updateExclusiveForChoiceGroup_1__pO = 0
+            GameFeatureUtil__m_updateExclusiveForChoiceGroup_1__pO__xChoiceGroup = 0
             EXIT FUNCTION
         END IF
         
@@ -440,10 +440,10 @@ FUNCTION GameFeatureUtil__m_updateExclusiveForChoiceGroup_1__pO&& (this AS _INTE
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            GameFeatureUtil__m_updateExclusiveForChoiceGroup_1__pO = 0
+            GameFeatureUtil__m_updateExclusiveForChoiceGroup_1__pO__xChoiceGroup = 0
             EXIT FUNCTION
         END IF
-    GameFeatureUtil__m_updateExclusiveForChoiceGroup_1__pO = 0
+    GameFeatureUtil__m_updateExclusiveForChoiceGroup_1__pO__xChoiceGroup = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameFeatureUtil__m_isExclusive_1__pS&& (this AS _INTEGER64, p_itemLabel AS _INTEGER64)
@@ -457,8 +457,8 @@ FUNCTION GameFeatureUtil__m_isExclusive_1__pS&& (this AS _INTEGER64, p_itemLabel
             EXIT FUNCTION
         END IF
         l_name = 0
-        DO WHILE (jm_hasMoreElements_1__hO(GameFeatureUtil__uget_enumerationUtil((this)), (l_enumeration)) <> 0)
-            l_name = jm_nextElement_1__hO(GameFeatureUtil__uget_enumerationUtil((this)), (l_enumeration))
+        DO WHILE (jm_hasMoreElements_1__hO__xEnumeration(GameFeatureUtil__uget_enumerationUtil((this)), (l_enumeration)) <> 0)
+            l_name = jm_nextElement_1__hO__xEnumeration(GameFeatureUtil__uget_enumerationUtil((this)), (l_enumeration))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -502,7 +502,7 @@ FUNCTION GameFeatureUtil__m_updateExclusive_1__pS&& (this AS _INTEGER64, p_selec
             GameFeatureUtil__m_updateExclusive_1__pS = 0
             EXIT FUNCTION
         END IF
-        l_objectArray = jm_getKeysAsArray_1__hO(HashtableUtil__s_getInstance_0, (l_hashtable))
+        l_objectArray = jm_getKeysAsArray_1__hO__xABHashtable(HashtableUtil__s_getInstance_0, (l_hashtable))
         IF (jexc <> 0) THEN
             GameFeatureUtil__m_updateExclusive_1__pS = 0
             EXIT FUNCTION
@@ -525,11 +525,11 @@ FUNCTION GameFeatureUtil__m_updateExclusive_1__pS&& (this AS _INTEGER64, p_selec
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_basicArrayList = jm_get_1__hO((l_hashtable), (l_anyType))
+            l_basicArrayList = jm_get_1__hO__xAny((l_hashtable), (l_anyType))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_updateExclusiveList_2__hOO((this), (l_gameFeature), (l_basicArrayList))
+            jdis = jm_updateExclusiveList_2__hOO__xFeature_BasicArrayList((this), (l_gameFeature), (l_basicArrayList))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -541,7 +541,7 @@ FUNCTION GameFeatureUtil__m_updateExclusive_1__pS&& (this AS _INTEGER64, p_selec
     GameFeatureUtil__m_updateExclusive_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameFeatureUtil__m_updateExclusiveList_2__pOO&& (this AS _INTEGER64, p_gameFeature AS _INTEGER64, p_list AS _INTEGER64)
+FUNCTION GameFeatureUtil__m_updateExclusiveList_2__pOO__xFeature_BasicArrayList&& (this AS _INTEGER64, p_gameFeature AS _INTEGER64, p_list AS _INTEGER64)
     DIM l_gameFeature AS _INTEGER64
     DIM l_list AS _INTEGER64
     DIM l_features AS _INTEGER64
@@ -551,20 +551,20 @@ FUNCTION GameFeatureUtil__m_updateExclusiveList_2__pOO&& (this AS _INTEGER64, p_
     DIM jfirst_N79084 AS _INTEGER64
     l_gameFeature = p_gameFeature
     l_list = p_list
-        IF (jm_contains_1__hO((l_list), (l_gameFeature)) <> 0) THEN
+        IF (jm_contains_1__hO__xFeature((l_list), (l_gameFeature)) <> 0) THEN
             l_features = Features__s_getInstance_0
             IF (jexc <> 0) THEN
-                GameFeatureUtil__m_updateExclusiveList_2__pOO = 0
+                GameFeatureUtil__m_updateExclusiveList_2__pOO__xFeature_BasicArrayList = 0
                 EXIT FUNCTION
             END IF
-            l_addIndex = jm_indexOf_1__hO((l_list), (l_gameFeature))
+            l_addIndex = jm_indexOf_1__hO__xFeature((l_list), (l_gameFeature))
             IF (jexc <> 0) THEN
-                GameFeatureUtil__m_updateExclusiveList_2__pOO = 0
+                GameFeatureUtil__m_updateExclusiveList_2__pOO__xFeature_BasicArrayList = 0
                 EXIT FUNCTION
             END IF
             l_size = jm_size_0((l_list))
             IF (jexc <> 0) THEN
-                GameFeatureUtil__m_updateExclusiveList_2__pOO = 0
+                GameFeatureUtil__m_updateExclusiveList_2__pOO__xFeature_BasicArrayList = 0
                 EXIT FUNCTION
             END IF
             
@@ -579,23 +579,23 @@ FUNCTION GameFeatureUtil__m_updateExclusiveList_2__pOO&& (this AS _INTEGER64, p_
                         EXIT DO
                     END IF
                 IF (l_addIndex <> l_index) THEN
-                    jdis = jm_remove_1__hO((l_features), jr_aget(jgetf_objectArray((l_list)), (l_index)))
+                    jdis = jm_remove_1__hO__xFeature((l_features), jr_aget(jgetf_objectArray((l_list)), (l_index)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
                 ELSE
-                    jdis = jm_add_1__hO((l_features), jr_aget(jgetf_objectArray((l_list)), (l_index)))
+                    jdis = jm_add_1__hO__xFeature((l_features), jr_aget(jgetf_objectArray((l_list)), (l_index)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
-                GameFeatureUtil__m_updateExclusiveList_2__pOO = 0
+                GameFeatureUtil__m_updateExclusiveList_2__pOO__xFeature_BasicArrayList = 0
                 EXIT FUNCTION
             END IF
         END IF
-    GameFeatureUtil__m_updateExclusiveList_2__pOO = 0
+    GameFeatureUtil__m_updateExclusiveList_2__pOO__xFeature_BasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
 

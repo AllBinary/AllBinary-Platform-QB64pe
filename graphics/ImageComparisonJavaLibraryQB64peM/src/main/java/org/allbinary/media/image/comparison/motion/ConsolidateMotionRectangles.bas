@@ -196,7 +196,7 @@ FUNCTION ConsolidateMotionRectangles__m_consolidateMotionRectangles_0&& (this AS
                 l_rightX = ji((jgetf_x((l_rectangle2)) + jgetf_width((l_rectangle2))))
                 l_bottomY = ji((jgetf_y((l_rectangle2)) + jgetf_height((l_rectangle2))))
                 IF ((((jgetf_x((l_rectangle)) <= jgetf_x((l_rectangle2))) _ANDALSO (jgetf_y((l_rectangle)) <= jgetf_y((l_rectangle2)))) _ANDALSO (l_x2 >= l_rightX)) _ANDALSO (l_y2 >= l_bottomY)) THEN
-                    jdis = jm_add_1__hO((l_removeVector), (l_motionRectangle2))
+                    jdis = jm_add_1__hO__xMotionRectangle((l_removeVector), (l_motionRectangle2))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -210,7 +210,7 @@ FUNCTION ConsolidateMotionRectangles__m_consolidateMotionRectangles_0&& (this AS
             ConsolidateMotionRectangles__m_consolidateMotionRectangles_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_remove_1__hO((this), (l_removeVector))
+        jdis = jm_remove_1__hO__xBasicArrayList((this), (l_removeVector))
         IF (jexc <> 0) THEN
             ConsolidateMotionRectangles__m_consolidateMotionRectangles_0 = 0
             EXIT FUNCTION
@@ -218,7 +218,7 @@ FUNCTION ConsolidateMotionRectangles__m_consolidateMotionRectangles_0&& (this AS
     ConsolidateMotionRectangles__m_consolidateMotionRectangles_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ConsolidateMotionRectangles__m_remove_1__pO&& (this AS _INTEGER64, p_removeVector AS _INTEGER64)
+FUNCTION ConsolidateMotionRectangles__m_remove_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_removeVector AS _INTEGER64)
     DIM l_removeVector AS _INTEGER64
     DIM l_vector AS _INTEGER64
     DIM l_size AS _INTEGER64
@@ -227,12 +227,12 @@ FUNCTION ConsolidateMotionRectangles__m_remove_1__pO&& (this AS _INTEGER64, p_re
     l_removeVector = p_removeVector
         l_vector = jm_getVector_0((this))
         IF (jexc <> 0) THEN
-            ConsolidateMotionRectangles__m_remove_1__pO = 0
+            ConsolidateMotionRectangles__m_remove_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         l_size = jm_size_0((l_removeVector))
         IF (jexc <> 0) THEN
-            ConsolidateMotionRectangles__m_remove_1__pO = 0
+            ConsolidateMotionRectangles__m_remove_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         
@@ -252,10 +252,10 @@ FUNCTION ConsolidateMotionRectangles__m_remove_1__pO&& (this AS _INTEGER64, p_re
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            ConsolidateMotionRectangles__m_remove_1__pO = 0
+            ConsolidateMotionRectangles__m_remove_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
-    ConsolidateMotionRectangles__m_remove_1__pO = 0
+    ConsolidateMotionRectangles__m_remove_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
 

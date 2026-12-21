@@ -116,7 +116,7 @@ FUNCTION CheatGameInputProcessor__m_update_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_key = GameKeyEventUtil__s_getKey_1__hO((l_anyType))
+                l_key = GameKeyEventUtil__s_getKey_1__hO__xAny((l_anyType))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF

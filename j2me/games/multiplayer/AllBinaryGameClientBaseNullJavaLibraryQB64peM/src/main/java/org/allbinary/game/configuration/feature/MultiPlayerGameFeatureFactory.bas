@@ -58,23 +58,23 @@ FUNCTION MultiPlayerGameFeatureFactory__new_0&&
     MultiPlayerGameFeatureFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MultiPlayerGameFeatureFactory__m_addCommands_1__pO&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
+FUNCTION MultiPlayerGameFeatureFactory__m_addCommands_1__pO__xAny&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     DIM l_gameCommandsFactory AS _INTEGER64
     DIM l_canvas AS _INTEGER64
     l_anyType = p_anyType
         l_gameCommandsFactory = GameCommandsFactory__s_getInstance_0
         IF (jexc <> 0) THEN
-            MultiPlayerGameFeatureFactory__m_addCommands_1__pO = 0
+            MultiPlayerGameFeatureFactory__m_addCommands_1__pO__xAny = 0
             EXIT FUNCTION
         END IF
         l_canvas = l_anyType
         jdis = jm_addCommand_1__hU((l_canvas), jgetf_QUIT_COMMAND((l_gameCommandsFactory)))
         IF (jexc <> 0) THEN
-            MultiPlayerGameFeatureFactory__m_addCommands_1__pO = 0
+            MultiPlayerGameFeatureFactory__m_addCommands_1__pO__xAny = 0
             EXIT FUNCTION
         END IF
-    MultiPlayerGameFeatureFactory__m_addCommands_1__pO = 0
+    MultiPlayerGameFeatureFactory__m_addCommands_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
 

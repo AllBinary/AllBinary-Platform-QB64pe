@@ -52,7 +52,7 @@ FUNCTION BasicConstantVelocityMovement__init_2&& (this AS _INTEGER64, p_basicDec
         EXIT FUNCTION
     END IF
     jdis = BasicConstantVelocityMovement__initFields((this))
-        jdis = jm_setSpeedBasicDecimal_1__hO((this), (l_basicDecimal))
+        jdis = jm_setSpeedBasicDecimal_1__hO__xBasicDecimal((this), (l_basicDecimal))
         IF (jexc <> 0) THEN
             BasicConstantVelocityMovement__init_2 = 0
             EXIT FUNCTION
@@ -73,7 +73,7 @@ FUNCTION BasicConstantVelocityMovement__new_2&& (p_basicDecimal AS _INTEGER64, p
     BasicConstantVelocityMovement__new_2 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicConstantVelocityMovement__m_init_3__pOII&& (this AS _INTEGER64, p_speedBasicDecimal AS _INTEGER64, p_angle AS _INTEGER64, p_otherAngle AS _INTEGER64)
+FUNCTION BasicConstantVelocityMovement__m_init_3__pOII__xBasicDecimal_int_int&& (this AS _INTEGER64, p_speedBasicDecimal AS _INTEGER64, p_angle AS _INTEGER64, p_otherAngle AS _INTEGER64)
     DIM l_speedBasicDecimal AS _INTEGER64
     DIM l_angle AS _INTEGER64
     DIM l_otherAngle AS _INTEGER64
@@ -84,18 +84,18 @@ FUNCTION BasicConstantVelocityMovement__m_init_3__pOII&& (this AS _INTEGER64, p_
         jdis = BasicConstantVelocityMovement__uset_speedBasicDecimal((this), (l_speedBasicDecimal))
         l_angleFactory = AngleFactory__s_getInstance_0
         IF (jexc <> 0) THEN
-            BasicConstantVelocityMovement__m_init_3__pOII = 0
+            BasicConstantVelocityMovement__m_init_3__pOII__xBasicDecimal_int_int = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setVelocityWithBigDecimal_3__hOUU(BasicConstantVelocityMovement__uget_velocityProperties((this)), (l_speedBasicDecimal), jm_getAt_1__hI((l_angleFactory), (l_angle)), jm_getAt_1__hI((l_angleFactory), (l_otherAngle)))
         IF (jexc <> 0) THEN
-            BasicConstantVelocityMovement__m_init_3__pOII = 0
+            BasicConstantVelocityMovement__m_init_3__pOII__xBasicDecimal_int_int = 0
             EXIT FUNCTION
         END IF
-    BasicConstantVelocityMovement__m_init_3__pOII = 0
+    BasicConstantVelocityMovement__m_init_3__pOII__xBasicDecimal_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicConstantVelocityMovement__m_moveOutsideRadius_4__pOLII&& (this AS _INTEGER64, p_layer AS _INTEGER64, p_radius AS _INTEGER64, p_angle AS _INTEGER64, p_otherAngle AS _INTEGER64)
+FUNCTION BasicConstantVelocityMovement__m_moveOutsideRadius_4__pOLII__xAllBinaryLayer_long_int_int&& (this AS _INTEGER64, p_layer AS _INTEGER64, p_radius AS _INTEGER64, p_angle AS _INTEGER64, p_otherAngle AS _INTEGER64)
     DIM l_layer AS _INTEGER64
     DIM l_radius AS _INTEGER64
     DIM l_angle AS _INTEGER64
@@ -110,41 +110,41 @@ FUNCTION BasicConstantVelocityMovement__m_moveOutsideRadius_4__pOLII&& (this AS 
     l_otherAngle = p_otherAngle
         l_scaleFactorValue = jm_getScaledFactorValue_0(BasicConstantVelocityMovement__uget_speedBasicDecimal((this)))
         IF (jexc <> 0) THEN
-            BasicConstantVelocityMovement__m_moveOutsideRadius_4__pOLII = 0
+            BasicConstantVelocityMovement__m_moveOutsideRadius_4__pOLII__xAllBinaryLayer_long_int_int = 0
             EXIT FUNCTION
         END IF
         l_xVector = ji((jldiv(jm_calculateX_2__hLI(BasicConstantVelocityMovement__uget_axisMathVectorUtil((this)), (l_radius), (l_angle)), (l_scaleFactorValue))))
         IF (jexc <> 0) THEN
-            BasicConstantVelocityMovement__m_moveOutsideRadius_4__pOLII = 0
+            BasicConstantVelocityMovement__m_moveOutsideRadius_4__pOLII__xAllBinaryLayer_long_int_int = 0
             EXIT FUNCTION
         END IF
         l_yVector = ji((jldiv(jm_calculateY_2__hLI(BasicConstantVelocityMovement__uget_axisMathVectorUtil((this)), (l_radius), (l_angle)), (l_scaleFactorValue))))
         IF (jexc <> 0) THEN
-            BasicConstantVelocityMovement__m_moveOutsideRadius_4__pOLII = 0
+            BasicConstantVelocityMovement__m_moveOutsideRadius_4__pOLII__xAllBinaryLayer_long_int_int = 0
             EXIT FUNCTION
         END IF
         l_zVector = ji((jldiv(jm_calculateZ_2__hLI(BasicConstantVelocityMovement__uget_axisMathVectorUtil((this)), (l_radius), (l_otherAngle)), (l_scaleFactorValue))))
         IF (jexc <> 0) THEN
-            BasicConstantVelocityMovement__m_moveOutsideRadius_4__pOLII = 0
+            BasicConstantVelocityMovement__m_moveOutsideRadius_4__pOLII__xAllBinaryLayer_long_int_int = 0
             EXIT FUNCTION
         END IF
         jdis = jm_moveDXYZ_3__hIII((l_layer), (l_xVector), (l_yVector), (l_zVector))
         IF (jexc <> 0) THEN
-            BasicConstantVelocityMovement__m_moveOutsideRadius_4__pOLII = 0
+            BasicConstantVelocityMovement__m_moveOutsideRadius_4__pOLII__xAllBinaryLayer_long_int_int = 0
             EXIT FUNCTION
         END IF
-    BasicConstantVelocityMovement__m_moveOutsideRadius_4__pOLII = 0
+    BasicConstantVelocityMovement__m_moveOutsideRadius_4__pOLII__xAllBinaryLayer_long_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicConstantVelocityMovement__m_process_1__pO&& (this AS _INTEGER64, p_layer AS _INTEGER64)
+FUNCTION BasicConstantVelocityMovement__m_process_1__pO__xAllBinaryGameLayer&& (this AS _INTEGER64, p_layer AS _INTEGER64)
     DIM l_layer AS _INTEGER64
     l_layer = p_layer
         jdis = jm_moveDXYZ_3__hIII((l_layer), jm_getScaled_0(jm_getVelocityXBasicDecimalP_0(BasicConstantVelocityMovement__uget_velocityProperties((this)))), jm_getScaled_0(jm_getVelocityYBasicDecimalP_0(BasicConstantVelocityMovement__uget_velocityProperties((this)))), jm_getScaled_0(jm_getVelocityZBasicDecimalP_0(BasicConstantVelocityMovement__uget_velocityProperties((this)))))
         IF (jexc <> 0) THEN
-            BasicConstantVelocityMovement__m_process_1__pO = 0
+            BasicConstantVelocityMovement__m_process_1__pO__xAllBinaryGameLayer = 0
             EXIT FUNCTION
         END IF
-    BasicConstantVelocityMovement__m_process_1__pO = 0
+    BasicConstantVelocityMovement__m_process_1__pO__xAllBinaryGameLayer = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicConstantVelocityMovement__m_toString_0&& (this AS _INTEGER64)
@@ -168,18 +168,18 @@ FUNCTION BasicConstantVelocityMovement__m_getVelocityProperties_0&& (this AS _IN
     BasicConstantVelocityMovement__m_getVelocityProperties_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicConstantVelocityMovement__m_setVelocityProperties_1__pO&& (this AS _INTEGER64, p_velocityProperties AS _INTEGER64)
+FUNCTION BasicConstantVelocityMovement__m_setVelocityProperties_1__pO__xBasicVelocityProperties&& (this AS _INTEGER64, p_velocityProperties AS _INTEGER64)
     DIM l_velocityProperties AS _INTEGER64
     l_velocityProperties = p_velocityProperties
         jdis = BasicConstantVelocityMovement__uset_velocityProperties((this), (l_velocityProperties))
-    BasicConstantVelocityMovement__m_setVelocityProperties_1__pO = 0
+    BasicConstantVelocityMovement__m_setVelocityProperties_1__pO__xBasicVelocityProperties = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicConstantVelocityMovement__m_setSpeedBasicDecimal_1__pO&& (this AS _INTEGER64, p_speedBasicDecimal AS _INTEGER64)
+FUNCTION BasicConstantVelocityMovement__m_setSpeedBasicDecimal_1__pO__xBasicDecimal&& (this AS _INTEGER64, p_speedBasicDecimal AS _INTEGER64)
     DIM l_speedBasicDecimal AS _INTEGER64
     l_speedBasicDecimal = p_speedBasicDecimal
         jdis = BasicConstantVelocityMovement__uset_speedBasicDecimal((this), (l_speedBasicDecimal))
-    BasicConstantVelocityMovement__m_setSpeedBasicDecimal_1__pO = 0
+    BasicConstantVelocityMovement__m_setSpeedBasicDecimal_1__pO__xBasicDecimal = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicConstantVelocityMovement__m_getSpeedBasicDecimal_0&& (this AS _INTEGER64)

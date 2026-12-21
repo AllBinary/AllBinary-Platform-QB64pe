@@ -71,16 +71,16 @@ FUNCTION PointsUtil__s_getInstance_0&&
     PointsUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PointsUtil__m_doTransforms_3__pOOO&& (this AS _INTEGER64, p_pointVector AS _INTEGER64, p_angle AS _INTEGER64, p_fulcrumPoint AS _INTEGER64)
+FUNCTION PointsUtil__m_doTransforms_3__pOOO__xBasicArrayList_Double_GPoint&& (this AS _INTEGER64, p_pointVector AS _INTEGER64, p_angle AS _INTEGER64, p_fulcrumPoint AS _INTEGER64)
     DIM l_pointVector AS _INTEGER64
     DIM l_angle AS _INTEGER64
     DIM l_fulcrumPoint AS _INTEGER64
     l_pointVector = p_pointVector
     l_angle = p_angle
     l_fulcrumPoint = p_fulcrumPoint
-        PointsUtil__m_doTransforms_3__pOOO = jm_getListAtAngle_4__hIIOU(VectorRotationGenerator__s_getInstance_0, jm_getX_0((l_fulcrumPoint)), jm_getY_0((l_fulcrumPoint)), (l_pointVector), jm_getAt_1__hI(AngleFactory__s_getInstance_0, jm_intValue_0((l_angle))))
+        PointsUtil__m_doTransforms_3__pOOO__xBasicArrayList_Double_GPoint = jm_getListAtAngle_4__hIIOU(VectorRotationGenerator__s_getInstance_0, jm_getX_0((l_fulcrumPoint)), jm_getY_0((l_fulcrumPoint)), (l_pointVector), jm_getAt_1__hI(AngleFactory__s_getInstance_0, jm_intValue_0((l_angle))))
         EXIT FUNCTION
-    PointsUtil__m_doTransforms_3__pOOO = 0
+    PointsUtil__m_doTransforms_3__pOOO__xBasicArrayList_Double_GPoint = 0
     EXIT FUNCTION
 END FUNCTION
 

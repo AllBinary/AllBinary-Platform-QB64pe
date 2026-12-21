@@ -76,26 +76,26 @@ FUNCTION ScoreHudWidget__new_5&& (p_maxscore AS _INTEGER64, p_location AS _INTEG
     ScoreHudWidget__new_5 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ScoreHudWidget__m_updateMeasurement_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION ScoreHudWidget__m_updateMeasurement_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_font AS _INTEGER64
     l_graphics = p_graphics
         l_font = jm_getFont_0((l_graphics))
         IF (jexc <> 0) THEN
-            ScoreHudWidget__m_updateMeasurement_1__pO = 0
+            ScoreHudWidget__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = ScoreHudWidget__uset_updateMaxWidth((this), ji((jm_getSize_0((l_font)) * 5)))
         IF (jexc <> 0) THEN
-            ScoreHudWidget__m_updateMeasurement_1__pO = 0
+            ScoreHudWidget__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        jdis = NumberStringHud__m_updateMeasurement_1__hO((this), (l_graphics))
+        jdis = NumberStringHud__m_updateMeasurement_1__hO__xGraphics((this), (l_graphics))
         IF (jexc <> 0) THEN
-            ScoreHudWidget__m_updateMeasurement_1__pO = 0
+            ScoreHudWidget__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    ScoreHudWidget__m_updateMeasurement_1__pO = 0
+    ScoreHudWidget__m_updateMeasurement_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 

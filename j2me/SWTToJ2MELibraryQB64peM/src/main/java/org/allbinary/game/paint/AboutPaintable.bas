@@ -105,7 +105,7 @@ FUNCTION AboutPaintable__new_2&& (p_info AS _INTEGER64, p_developers AS _INTEGER
     AboutPaintable__new_2 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AboutPaintable__m_updateMeasurement_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION AboutPaintable__m_updateMeasurement_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_font AS _INTEGER64
     DIM l_infoSize AS _INTEGER64
@@ -116,17 +116,17 @@ FUNCTION AboutPaintable__m_updateMeasurement_1__pO&& (this AS _INTEGER64, p_grap
     l_graphics = p_graphics
         l_font = jm_getFont_0((l_graphics))
         IF (jexc <> 0) THEN
-            AboutPaintable__m_updateMeasurement_1__pO = 0
+            AboutPaintable__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = AboutPaintable__uset_charHeight((this), jm_getHeight_0((l_font)))
         IF (jexc <> 0) THEN
-            AboutPaintable__m_updateMeasurement_1__pO = 0
+            AboutPaintable__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = AboutPaintable__uset_aboutBeginWidth((this), (jishr(jm_stringWidth_1__hS((l_font), AboutPaintable__uget_ABOUT((this))), 1)))
         IF (jexc <> 0) THEN
-            AboutPaintable__m_updateMeasurement_1__pO = 0
+            AboutPaintable__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_infoSize = jr_alen(AboutPaintable__uget_info((this)))
@@ -147,7 +147,7 @@ FUNCTION AboutPaintable__m_updateMeasurement_1__pO&& (this AS _INTEGER64, p_grap
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            AboutPaintable__m_updateMeasurement_1__pO = 0
+            AboutPaintable__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_size = jr_alen(AboutPaintable__uget_developers((this)))
@@ -168,15 +168,15 @@ FUNCTION AboutPaintable__m_updateMeasurement_1__pO&& (this AS _INTEGER64, p_grap
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            AboutPaintable__m_updateMeasurement_1__pO = 0
+            AboutPaintable__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = AboutPaintable__uset_myFontProcessor((this), MyFontProcessor__s_getInstance_0)
         IF (jexc <> 0) THEN
-            AboutPaintable__m_updateMeasurement_1__pO = 0
+            AboutPaintable__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    AboutPaintable__m_updateMeasurement_1__pO = 0
+    AboutPaintable__m_updateMeasurement_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AboutPaintable__m_getPaintableArrayInstance_0&& (this AS _INTEGER64)
@@ -185,7 +185,7 @@ FUNCTION AboutPaintable__m_getPaintableArrayInstance_0&& (this AS _INTEGER64)
     AboutPaintable__m_getPaintableArrayInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AboutPaintable__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION AboutPaintable__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_halfWidth AS _INTEGER64
     DIM l_infoSize AS _INTEGER64
@@ -194,19 +194,19 @@ FUNCTION AboutPaintable__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INT
     DIM l_size AS _INTEGER64
     DIM jfirst_N71377 AS _INTEGER64
     l_graphics = p_graphics
-        jdis = jm_process_1__hO(AboutPaintable__uget_myFontProcessor((this)), (l_graphics))
+        jdis = jm_process_1__hO__xGraphics(AboutPaintable__uget_myFontProcessor((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            AboutPaintable__m_paint_1__pO = 0
+            AboutPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_halfWidth = jm_getLastHalfWidth_0(AboutPaintable__uget_displayInfoSingleton((this)))
         IF (jexc <> 0) THEN
-            AboutPaintable__m_paint_1__pO = 0
+            AboutPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = jm_drawString_4__hSIII((l_graphics), AboutPaintable__uget_ABOUT((this)), ji((l_halfWidth - AboutPaintable__uget_aboutBeginWidth((this)))), ji((2 * AboutPaintable__uget_charHeight((this)))), AboutPaintable__uget_anchor((this)))
         IF (jexc <> 0) THEN
-            AboutPaintable__m_paint_1__pO = 0
+            AboutPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_infoSize = jr_alen(AboutPaintable__uget_info((this)))
@@ -227,7 +227,7 @@ FUNCTION AboutPaintable__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INT
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            AboutPaintable__m_paint_1__pO = 0
+            AboutPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_size = jr_alen(AboutPaintable__uget_developers((this)))
@@ -248,10 +248,10 @@ FUNCTION AboutPaintable__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INT
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            AboutPaintable__m_paint_1__pO = 0
+            AboutPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    AboutPaintable__m_paint_1__pO = 0
+    AboutPaintable__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 

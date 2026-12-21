@@ -54,20 +54,20 @@ FUNCTION OverScanColorFillPaintable__new_1&& (p_basicColor AS _INTEGER64)
     OverScanColorFillPaintable__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OverScanColorFillPaintable__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION OverScanColorFillPaintable__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
         jdis = jm_setColor_1__hU((l_graphics), OverScanColorFillPaintable__uget_colorP((this)))
         IF (jexc <> 0) THEN
-            OverScanColorFillPaintable__m_paint_1__pO = 0
+            OverScanColorFillPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = jm_fillRect_4__hIIII((l_graphics), ji((0 - jm_getClipX_0((l_graphics)))), ji((0 - jm_getClipY_0((l_graphics)))), ji((jm_getLastWidth_0(OverScanColorFillPaintable__uget_displayInfoSingleton((this))) + (ji((jm_getClipX_0((l_graphics)) * 2))))), ji((jm_getLastHeight_0(OverScanColorFillPaintable__uget_displayInfoSingleton((this))) + (ji((jm_getClipY_0((l_graphics)) * 2))))))
         IF (jexc <> 0) THEN
-            OverScanColorFillPaintable__m_paint_1__pO = 0
+            OverScanColorFillPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    OverScanColorFillPaintable__m_paint_1__pO = 0
+    OverScanColorFillPaintable__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 

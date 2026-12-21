@@ -98,19 +98,19 @@ FUNCTION PathFindingNodeCost__m_getPathFindingNodeCostInfo_0&& (this AS _INTEGER
     PathFindingNodeCost__m_getPathFindingNodeCostInfo_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PathFindingNodeCost__m_setPathFindingNodeCostInfo_1__pO&& (this AS _INTEGER64, p_pathFindingNodeCostInfo AS _INTEGER64)
+FUNCTION PathFindingNodeCost__m_setPathFindingNodeCostInfo_1__pO__xPathFindingNodeCostInfo&& (this AS _INTEGER64, p_pathFindingNodeCostInfo AS _INTEGER64)
     DIM l_pathFindingNodeCostInfo AS _INTEGER64
     l_pathFindingNodeCostInfo = p_pathFindingNodeCostInfo
         jdis = PathFindingNodeCost__uset_pathFindingNodeCostInfoP((this), (l_pathFindingNodeCostInfo))
-    PathFindingNodeCost__m_setPathFindingNodeCostInfo_1__pO = 0
+    PathFindingNodeCost__m_setPathFindingNodeCostInfo_1__pO__xPathFindingNodeCostInfo = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PathFindingNodeCost__m_compareTo_1__pO&& (this AS _INTEGER64, p_pathFindingNodeCost AS _INTEGER64)
+FUNCTION PathFindingNodeCost__m_compareTo_1__pO__xPathFindingNodeCost&& (this AS _INTEGER64, p_pathFindingNodeCost AS _INTEGER64)
     DIM l_pathFindingNodeCost AS _INTEGER64
     l_pathFindingNodeCost = p_pathFindingNodeCost
-        PathFindingNodeCost__m_compareTo_1__pO = jm_compareTo_1__hU(PathFindingNodeCost__uget_pathFindingNodeCostInfoP((this)), jgetf_pathFindingNodeCostInfoP((l_pathFindingNodeCost)))
+        PathFindingNodeCost__m_compareTo_1__pO__xPathFindingNodeCost = jm_compareTo_1__hU(PathFindingNodeCost__uget_pathFindingNodeCostInfoP((this)), jgetf_pathFindingNodeCostInfoP((l_pathFindingNodeCost)))
         EXIT FUNCTION
-    PathFindingNodeCost__m_compareTo_1__pO = 0
+    PathFindingNodeCost__m_compareTo_1__pO__xPathFindingNodeCost = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PathFindingNodeCost__m_toString_0&& (this AS _INTEGER64)

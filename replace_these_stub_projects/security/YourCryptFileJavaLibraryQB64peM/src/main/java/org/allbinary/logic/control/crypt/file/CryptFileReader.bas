@@ -42,20 +42,20 @@ FUNCTION CryptFileReader__new_2&& (p_decryptedExtension AS _INTEGER64, p_encrypt
     CryptFileReader__new_2 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CryptFileReader__m_get_1__pO&& (this AS _INTEGER64, p_fileAbPath AS _INTEGER64)
+FUNCTION CryptFileReader__m_get_1__pO__xAbPath&& (this AS _INTEGER64, p_fileAbPath AS _INTEGER64)
     DIM l_fileAbPath AS _INTEGER64
     l_fileAbPath = p_fileAbPath
-        CryptFileReader__m_get_1__pO = 0
+        CryptFileReader__m_get_1__pO__xAbPath = 0
         EXIT FUNCTION
-    CryptFileReader__m_get_1__pO = 0
+    CryptFileReader__m_get_1__pO__xAbPath = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CryptFileReader__m_getInputStream_1__pO&& (this AS _INTEGER64, p_fileAbPath AS _INTEGER64)
+FUNCTION CryptFileReader__m_getInputStream_1__pO__xAbPath&& (this AS _INTEGER64, p_fileAbPath AS _INTEGER64)
     DIM l_fileAbPath AS _INTEGER64
     l_fileAbPath = p_fileAbPath
-        CryptFileReader__m_getInputStream_1__pO = 0
+        CryptFileReader__m_getInputStream_1__pO__xAbPath = 0
         EXIT FUNCTION
-    CryptFileReader__m_getInputStream_1__pO = 0
+    CryptFileReader__m_getInputStream_1__pO__xAbPath = 0
     EXIT FUNCTION
 END FUNCTION
 

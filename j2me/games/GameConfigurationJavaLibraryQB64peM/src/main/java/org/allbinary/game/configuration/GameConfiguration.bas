@@ -94,7 +94,7 @@ FUNCTION GameConfiguration__init_4&& (this AS _INTEGER64, p_name AS _INTEGER64, 
             GameConfiguration__init_4 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setDefaultValue_1__hO((this), (l_defaultValue))
+        jdis = jm_setDefaultValue_1__hO__xInteger((this), (l_defaultValue))
         IF (jexc <> 0) THEN
             GameConfiguration__init_4 = 0
             EXIT FUNCTION
@@ -104,12 +104,12 @@ FUNCTION GameConfiguration__init_4&& (this AS _INTEGER64, p_name AS _INTEGER64, 
             GameConfiguration__init_4 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setMinValue_1__hO((this), (l_minValue))
+        jdis = jm_setMinValue_1__hO__xInteger((this), (l_minValue))
         IF (jexc <> 0) THEN
             GameConfiguration__init_4 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setMaxValue_1__hO((this), (l_maxValue))
+        jdis = jm_setMaxValue_1__hO__xInteger((this), (l_maxValue))
         IF (jexc <> 0) THEN
             GameConfiguration__init_4 = 0
             EXIT FUNCTION
@@ -134,20 +134,20 @@ FUNCTION GameConfiguration__new_4&& (p_name AS _INTEGER64, p_defaultValue AS _IN
     GameConfiguration__new_4 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameConfiguration__m_setValue_1__pO&& (this AS _INTEGER64, p_value AS _INTEGER64)
+FUNCTION GameConfiguration__m_setValue_1__pO__xInteger&& (this AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     DIM l_oldValue AS _INTEGER64
     l_value = p_value
         IF (GameConfiguration__uget_value((this)) <> l_value) THEN
             l_oldValue = GameConfiguration__uget_value((this))
             jdis = GameConfiguration__uset_value((this), (l_value))
-            jdis = jm_fireEvent_1__hO(GameFeatureEventHandler__s_getInstance_0, GameFeatureEvent__new_2((this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, GameConfiguration__uget_name((this))), jr_str(" value: from: ")), jm_intValue_0((l_oldValue))), jr_str(" to ")), jm_intValue_0(GameConfiguration__uget_value((this)))))))
+            jdis = jm_fireEvent_1__hO__xGameFeatureEvent(GameFeatureEventHandler__s_getInstance_0, GameFeatureEvent__new_2((this), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, GameConfiguration__uget_name((this))), jr_str(" value: from: ")), jm_intValue_0((l_oldValue))), jr_str(" to ")), jm_intValue_0(GameConfiguration__uget_value((this)))))))
             IF (jexc <> 0) THEN
-                GameConfiguration__m_setValue_1__pO = 0
+                GameConfiguration__m_setValue_1__pO__xInteger = 0
                 EXIT FUNCTION
             END IF
         END IF
-    GameConfiguration__m_setValue_1__pO = 0
+    GameConfiguration__m_setValue_1__pO__xInteger = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameConfiguration__m_getValue_0&& (this AS _INTEGER64)
@@ -156,11 +156,11 @@ FUNCTION GameConfiguration__m_getValue_0&& (this AS _INTEGER64)
     GameConfiguration__m_getValue_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameConfiguration__m_setMaxValue_1__pO&& (this AS _INTEGER64, p_maxValue AS _INTEGER64)
+FUNCTION GameConfiguration__m_setMaxValue_1__pO__xInteger&& (this AS _INTEGER64, p_maxValue AS _INTEGER64)
     DIM l_maxValue AS _INTEGER64
     l_maxValue = p_maxValue
         jdis = GameConfiguration__uset_maxValue((this), (l_maxValue))
-    GameConfiguration__m_setMaxValue_1__pO = 0
+    GameConfiguration__m_setMaxValue_1__pO__xInteger = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameConfiguration__m_getMaxValue_0&& (this AS _INTEGER64)
@@ -169,11 +169,11 @@ FUNCTION GameConfiguration__m_getMaxValue_0&& (this AS _INTEGER64)
     GameConfiguration__m_getMaxValue_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameConfiguration__m_setMinValue_1__pO&& (this AS _INTEGER64, p_minValue AS _INTEGER64)
+FUNCTION GameConfiguration__m_setMinValue_1__pO__xInteger&& (this AS _INTEGER64, p_minValue AS _INTEGER64)
     DIM l_minValue AS _INTEGER64
     l_minValue = p_minValue
         jdis = GameConfiguration__uset_minValue((this), (l_minValue))
-    GameConfiguration__m_setMinValue_1__pO = 0
+    GameConfiguration__m_setMinValue_1__pO__xInteger = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameConfiguration__m_getMinValue_0&& (this AS _INTEGER64)
@@ -195,11 +195,11 @@ FUNCTION GameConfiguration__m_getName_0&& (this AS _INTEGER64)
     GameConfiguration__m_getName_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameConfiguration__m_setDefaultValue_1__pO&& (this AS _INTEGER64, p_defaultValue AS _INTEGER64)
+FUNCTION GameConfiguration__m_setDefaultValue_1__pO__xInteger&& (this AS _INTEGER64, p_defaultValue AS _INTEGER64)
     DIM l_defaultValue AS _INTEGER64
     l_defaultValue = p_defaultValue
         jdis = GameConfiguration__uset_defaultValue((this), (l_defaultValue))
-    GameConfiguration__m_setDefaultValue_1__pO = 0
+    GameConfiguration__m_setDefaultValue_1__pO__xInteger = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameConfiguration__m_getDefaultValue_0&& (this AS _INTEGER64)
@@ -289,11 +289,11 @@ FUNCTION GameConfiguration__m_toString_0&& (this AS _INTEGER64)
     GameConfiguration__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameConfiguration__m_setModifiable_1__pO&& (this AS _INTEGER64, p_modifiable AS _INTEGER64)
+FUNCTION GameConfiguration__m_setModifiable_1__pO__xBoolean&& (this AS _INTEGER64, p_modifiable AS _INTEGER64)
     DIM l_modifiable AS _INTEGER64
     l_modifiable = p_modifiable
         jdis = GameConfiguration__uset_modifiable((this), (l_modifiable))
-    GameConfiguration__m_setModifiable_1__pO = 0
+    GameConfiguration__m_setModifiable_1__pO__xBoolean = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameConfiguration__m_isModifiable_0&& (this AS _INTEGER64)

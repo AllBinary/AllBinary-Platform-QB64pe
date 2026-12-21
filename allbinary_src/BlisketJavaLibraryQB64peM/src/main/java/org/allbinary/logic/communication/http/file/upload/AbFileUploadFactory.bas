@@ -78,7 +78,7 @@ FUNCTION AbFileUploadFactory__new_0&&
     AbFileUploadFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AbFileUploadFactory__m_getFileItemStreamList_1__pO&& (this AS _INTEGER64, p_httpServletRequest AS _INTEGER64)
+FUNCTION AbFileUploadFactory__m_getFileItemStreamList_1__pO__xHttpServletRequest&& (this AS _INTEGER64, p_httpServletRequest AS _INTEGER64)
     DIM l_httpServletRequest AS _INTEGER64
     DIM l_fileUpload AS _INTEGER64
     DIM l_iterator AS _INTEGER64
@@ -93,7 +93,7 @@ FUNCTION AbFileUploadFactory__m_getFileItemStreamList_1__pO&& (this AS _INTEGER6
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_iterator = jm_getItemIterator_1__hO((l_fileUpload), (l_httpServletRequest))
+            l_iterator = jm_getItemIterator_1__hO__xHttpServletRequest((l_fileUpload), (l_httpServletRequest))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -106,15 +106,15 @@ FUNCTION AbFileUploadFactory__m_getFileItemStreamList_1__pO&& (this AS _INTEGER6
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = HttpFileUploadUtil__s_log_1__hO((l_fileItemStream))
+                jdis = HttpFileUploadUtil__s_log_1__hO__xFileItemStream((l_fileItemStream))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_fileItem = AbFileItem__new_3(jm_getName_0((l_fileItemStream)), jm_getFieldName_0((l_fileItemStream)), jm_getBytes_1__hO(FileItemUtil__s_getInstance_0, (l_fileItemStream)))
+                l_fileItem = AbFileItem__new_3(jm_getName_0((l_fileItemStream)), jm_getFieldName_0((l_fileItemStream)), jm_getBytes_1__hO__xFileItemStream(FileItemUtil__s_getInstance_0, (l_fileItemStream)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_add_1__hO((l_items), (l_fileItem))
+                jdis = jm_add_1__hO__xAbFileItem((l_items), (l_fileItem))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -122,7 +122,7 @@ FUNCTION AbFileUploadFactory__m_getFileItemStreamList_1__pO&& (this AS _INTEGER6
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            AbFileUploadFactory__m_getFileItemStreamList_1__pO = l_items
+            AbFileUploadFactory__m_getFileItemStreamList_1__pO__xHttpServletRequest = l_items
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -132,29 +132,29 @@ FUNCTION AbFileUploadFactory__m_getFileItemStreamList_1__pO&& (this AS _INTEGER6
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_HTTPERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 l_commonStrings = CommonStrings__s_getInstance_0
                 IF (jexc <> 0) THEN
-                    AbFileUploadFactory__m_getFileItemStreamList_1__pO = 0
+                    AbFileUploadFactory__m_getFileItemStreamList_1__pO__xHttpServletRequest = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_put_4__hSOSU(AbFileUploadFactory__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jr_str("get()"), (l_e))
                 IF (jexc <> 0) THEN
-                    AbFileUploadFactory__m_getFileItemStreamList_1__pO = 0
+                    AbFileUploadFactory__m_getFileItemStreamList_1__pO__xHttpServletRequest = 0
                     EXIT FUNCTION
                 END IF
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
-                AbFileUploadFactory__m_getFileItemStreamList_1__pO = 0
+                AbFileUploadFactory__m_getFileItemStreamList_1__pO__xHttpServletRequest = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            AbFileUploadFactory__m_getFileItemStreamList_1__pO = 0
+            AbFileUploadFactory__m_getFileItemStreamList_1__pO__xHttpServletRequest = 0
             EXIT FUNCTION
         END IF
-    AbFileUploadFactory__m_getFileItemStreamList_1__pO = 0
+    AbFileUploadFactory__m_getFileItemStreamList_1__pO__xHttpServletRequest = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AbFileUploadFactory__m_getFileItemList_1__pO&& (this AS _INTEGER64, p_httpServletRequest AS _INTEGER64)
+FUNCTION AbFileUploadFactory__m_getFileItemList_1__pO__xHttpServletRequest&& (this AS _INTEGER64, p_httpServletRequest AS _INTEGER64)
     DIM l_httpServletRequest AS _INTEGER64
     DIM l_abFileUpload AS _INTEGER64
     DIM l_e AS _INTEGER64
@@ -165,7 +165,7 @@ FUNCTION AbFileUploadFactory__m_getFileItemList_1__pO&& (this AS _INTEGER64, p_h
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            AbFileUploadFactory__m_getFileItemList_1__pO = jm_parseRequest_1__hO((l_abFileUpload), (l_httpServletRequest))
+            AbFileUploadFactory__m_getFileItemList_1__pO__xHttpServletRequest = jm_parseRequest_1__hO__xHttpServletRequest((l_abFileUpload), (l_httpServletRequest))
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -174,27 +174,27 @@ FUNCTION AbFileUploadFactory__m_getFileItemList_1__pO&& (this AS _INTEGER64, p_h
             jexc = 0
             l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
-                AbFileUploadFactory__m_getFileItemList_1__pO = 0
+                AbFileUploadFactory__m_getFileItemList_1__pO__xHttpServletRequest = 0
                 EXIT FUNCTION
             END IF
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_HTTPERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(AbFileUploadFactory__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jr_str("get()"), (l_e))
                 IF (jexc <> 0) THEN
-                    AbFileUploadFactory__m_getFileItemList_1__pO = 0
+                    AbFileUploadFactory__m_getFileItemList_1__pO__xHttpServletRequest = 0
                     EXIT FUNCTION
                 END IF
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
-                AbFileUploadFactory__m_getFileItemList_1__pO = 0
+                AbFileUploadFactory__m_getFileItemList_1__pO__xHttpServletRequest = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            AbFileUploadFactory__m_getFileItemList_1__pO = 0
+            AbFileUploadFactory__m_getFileItemList_1__pO__xHttpServletRequest = 0
             EXIT FUNCTION
         END IF
-    AbFileUploadFactory__m_getFileItemList_1__pO = 0
+    AbFileUploadFactory__m_getFileItemList_1__pO__xHttpServletRequest = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -57,7 +57,7 @@ FUNCTION MultipartRequestParamForwardHelper__init_5&& (this AS _INTEGER64, p_par
         jdis = MultipartRequestParamForwardHelper__uset_page((this), (l_page))
         jdis = MultipartRequestParamForwardHelper__uset_command((this), (l_command))
         jdis = MultipartRequestParamForwardHelper__uset_paramVector((this), (l_paramVector))
-        jdis = MultipartRequestParamForwardHelper__uset_requestMapInterface((this), jm_getRequestMapInterface_1__hO(InventoryItemViewParentTagHelper__s_getInstance_0, (l_parentHelperTag)))
+        jdis = MultipartRequestParamForwardHelper__uset_requestMapInterface((this), jm_getRequestMapInterface_1__hO__xHelperTag(InventoryItemViewParentTagHelper__s_getInstance_0, (l_parentHelperTag)))
         IF (jexc <> 0) THEN
             MultipartRequestParamForwardHelper__init_5 = 0
             EXIT FUNCTION

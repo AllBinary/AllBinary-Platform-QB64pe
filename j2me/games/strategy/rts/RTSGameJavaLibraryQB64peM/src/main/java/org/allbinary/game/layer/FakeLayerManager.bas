@@ -70,16 +70,16 @@ FUNCTION FakeLayerManager__m_getGeographicMapInterface_0&& (this AS _INTEGER64)
     FakeLayerManager__m_getGeographicMapInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION FakeLayerManager__m_setGeographicMapInterface_1__pA&& (this AS _INTEGER64, p_geographicMapInterfaceArray AS _INTEGER64)
+FUNCTION FakeLayerManager__m_setGeographicMapInterface_1__pA__xBasicGeographicMapA&& (this AS _INTEGER64, p_geographicMapInterfaceArray AS _INTEGER64)
     DIM l_geographicMapInterfaceArray AS _INTEGER64
     l_geographicMapInterfaceArray = p_geographicMapInterfaceArray
         jdis = FakeLayerManager__uset_geographicMapInterfaceArray((this), (l_geographicMapInterfaceArray))
         jdis = FakeLayerManager__uset_cachedGeographicMapCellTypes((this), jr_newArray(jr_alen(FakeLayerManager__uget_geographicMapInterfaceArray((this)))))
         IF (jexc <> 0) THEN
-            FakeLayerManager__m_setGeographicMapInterface_1__pA = 0
+            FakeLayerManager__m_setGeographicMapInterface_1__pA__xBasicGeographicMapA = 0
             EXIT FUNCTION
         END IF
-    FakeLayerManager__m_setGeographicMapInterface_1__pA = 0
+    FakeLayerManager__m_setGeographicMapInterface_1__pA__xBasicGeographicMapA = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION FakeLayerManager__m_geographicMapCellTypeArray_0&& (this AS _INTEGER64)

@@ -105,15 +105,15 @@ FUNCTION BasicAI__new_2&& (p_ownerLayerInterface AS _INTEGER64, p_gameInput AS _
     BasicAI__new_2 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicAI__m_processAI_1__pO&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
+FUNCTION BasicAI__m_processAI_1__pO__xAllBinaryLayerManager&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
     DIM l_allBinaryLayerManager AS _INTEGER64
     l_allBinaryLayerManager = p_allBinaryLayerManager
         jdis = jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(BasicAI__uget_commonStrings((this)))))
         IF (jexc <> 0) THEN
-            BasicAI__m_processAI_1__pO = 0
+            BasicAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
-    BasicAI__m_processAI_1__pO = 0
+    BasicAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicAI__m_processKeyAI_1__pI&& (this AS _INTEGER64, p_key AS _INTEGER64)

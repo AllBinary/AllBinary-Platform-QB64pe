@@ -138,7 +138,7 @@ FUNCTION DatabaseEncoder__s_decode_1__pS&& (p_value AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_vector = jm_getTokensFromString_2__hSO((l_tokenizer), (l_value), BasicArrayListD__new_0)
+            l_vector = jm_getTokensFromString_2__hSO__xString_BasicArrayListD((l_tokenizer), (l_value), BasicArrayListD__new_0)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

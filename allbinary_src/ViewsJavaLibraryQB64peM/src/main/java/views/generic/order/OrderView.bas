@@ -97,14 +97,14 @@ FUNCTION OrderView__m_getFormData_0&& (this AS _INTEGER64)
     OrderView__m_getFormData_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OrderView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION OrderView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_orderHistoryNode AS _INTEGER64
     DIM l_node AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_document = p_document
         DO
-            l_orderHistoryNode = jm_toXmlNode_1__hO(OrderView__uget_orderHistory((this)), (l_document))
+            l_orderHistoryNode = jm_toXmlNode_1__hO__xDocument(OrderView__uget_orderHistory((this)), (l_document))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -112,15 +112,15 @@ FUNCTION OrderView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTE
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hU((l_orderHistoryNode), jm_toXmlNode_1__hO(OrderView__uget_basketReview((this)), (l_document)))
+            jdis = jm_appendChild_1__hU((l_orderHistoryNode), jm_toXmlNode_1__hO__xDocument(OrderView__uget_basketReview((this)), (l_document)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hO((l_node), (l_orderHistoryNode))
+            jdis = jm_appendChild_1__hO__xNode((l_node), (l_orderHistoryNode))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            OrderView__m_toXmlNode_1__pO = l_node
+            OrderView__m_toXmlNode_1__pO__xDocument = l_node
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -130,22 +130,22 @@ FUNCTION OrderView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTE
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_XSLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(OrderView__uget_logUtil((this)), jgetf_FAILURE(OrderView__uget_commonStrings((this))), (this), jr_str("toXmlNode"), (l_e))
                 IF (jexc <> 0) THEN
-                    OrderView__m_toXmlNode_1__pO = 0
+                    OrderView__m_toXmlNode_1__pO__xDocument = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            OrderView__m_toXmlNode_1__pO = 0
+            OrderView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            OrderView__m_toXmlNode_1__pO = 0
+            OrderView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-    OrderView__m_toXmlNode_1__pO = 0
+    OrderView__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OrderView__m_addDomNodeInterfaces_0&& (this AS _INTEGER64)
-        jdis = jm_addDomNodeInterface_1__hO((this), (this))
+        jdis = jm_addDomNodeInterface_1__hO__xDomNodeInterface((this), (this))
         IF (jexc <> 0) THEN
             OrderView__m_addDomNodeInterfaces_0 = 0
             EXIT FUNCTION

@@ -90,7 +90,7 @@ FUNCTION AllBinaryNoFlickerAndroidImageRotationAnimation__init_5&& (this AS _INT
             AllBinaryNoFlickerAndroidImageRotationAnimation__init_5 = 0
             EXIT FUNCTION
         END IF
-        jdis = jr_aset(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_twoImages((this)), 1, jm_createImage_1__hO(ImageCopyUtil__s_getInstance_0, (l_image)))
+        jdis = jr_aset(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_twoImages((this)), 1, jm_createImage_1__hO__xImage(ImageCopyUtil__s_getInstance_0, (l_image)))
         IF (jexc <> 0) THEN
             AllBinaryNoFlickerAndroidImageRotationAnimation__init_5 = 0
             EXIT FUNCTION
@@ -110,7 +110,7 @@ FUNCTION AllBinaryNoFlickerAndroidImageRotationAnimation__new_5&& (p_originalIma
     AllBinaryNoFlickerAndroidImageRotationAnimation__new_5 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryNoFlickerAndroidImageRotationAnimation__m_setBasicColorP_1__pO&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
+FUNCTION AllBinaryNoFlickerAndroidImageRotationAnimation__m_setBasicColorP_1__pO__xBasicColor&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
     DIM l_basicColor AS _INTEGER64
     DIM l_changed AS _INTEGER64
     l_basicColor = p_basicColor
@@ -118,40 +118,40 @@ FUNCTION AllBinaryNoFlickerAndroidImageRotationAnimation__m_setBasicColorP_1__pO
         IF ((jm_getBasicColorP_0((this)) = 0) _ORELSE (jm_intValue_0(jm_getBasicColorP_0((this))) <> jm_intValue_0((l_basicColor)))) THEN
             jdis = jm_setColor_4__hOOIO(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_imageModifierUtil((this)), AllBinaryNoFlickerAndroidImageRotationAnimation__uget_originalImage((this)), AllBinaryNoFlickerAndroidImageRotationAnimation__uget_imageToShow((this)), 0, (l_basicColor))
             IF (jexc <> 0) THEN
-                AllBinaryNoFlickerAndroidImageRotationAnimation__m_setBasicColorP_1__pO = 0
+                AllBinaryNoFlickerAndroidImageRotationAnimation__m_setBasicColorP_1__pO__xBasicColor = 0
                 EXIT FUNCTION
             END IF
             l_changed = 1
         END IF
-        jdis = ImageBaseRotationAnimation__m_setBasicColorP_1__hO((this), (l_basicColor))
+        jdis = ImageBaseRotationAnimation__m_setBasicColorP_1__hO__xBasicColor((this), (l_basicColor))
         IF (jexc <> 0) THEN
-            AllBinaryNoFlickerAndroidImageRotationAnimation__m_setBasicColorP_1__pO = 0
+            AllBinaryNoFlickerAndroidImageRotationAnimation__m_setBasicColorP_1__pO__xBasicColor = 0
             EXIT FUNCTION
         END IF
         IF (l_changed <> 0) THEN
             jdis = jm_setRotate_3__hDDD(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_matrix((this)), jd(0.0#), jd2f(jl2d(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_halfWidth((this)))), jd2f(jl2d(AllBinaryNoFlickerAndroidImageRotationAnimation__uget_halfHeight((this)))))
             IF (jexc <> 0) THEN
-                AllBinaryNoFlickerAndroidImageRotationAnimation__m_setBasicColorP_1__pO = 0
+                AllBinaryNoFlickerAndroidImageRotationAnimation__m_setBasicColorP_1__pO__xBasicColor = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_updateImage_0((this))
             IF (jexc <> 0) THEN
-                AllBinaryNoFlickerAndroidImageRotationAnimation__m_setBasicColorP_1__pO = 0
+                AllBinaryNoFlickerAndroidImageRotationAnimation__m_setBasicColorP_1__pO__xBasicColor = 0
                 EXIT FUNCTION
             END IF
         END IF
-    AllBinaryNoFlickerAndroidImageRotationAnimation__m_setBasicColorP_1__pO = 0
+    AllBinaryNoFlickerAndroidImageRotationAnimation__m_setBasicColorP_1__pO__xBasicColor = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryNoFlickerAndroidImageRotationAnimation__m_changeBasicColor_1__pO&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
+FUNCTION AllBinaryNoFlickerAndroidImageRotationAnimation__m_changeBasicColor_1__pO__xBasicColor&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
     DIM l_basicColor AS _INTEGER64
     l_basicColor = p_basicColor
-        jdis = jm_setBasicColorP_1__hO((this), (l_basicColor))
+        jdis = jm_setBasicColorP_1__hO__xBasicColor((this), (l_basicColor))
         IF (jexc <> 0) THEN
-            AllBinaryNoFlickerAndroidImageRotationAnimation__m_changeBasicColor_1__pO = 0
+            AllBinaryNoFlickerAndroidImageRotationAnimation__m_changeBasicColor_1__pO__xBasicColor = 0
             EXIT FUNCTION
         END IF
-    AllBinaryNoFlickerAndroidImageRotationAnimation__m_changeBasicColor_1__pO = 0
+    AllBinaryNoFlickerAndroidImageRotationAnimation__m_changeBasicColor_1__pO__xBasicColor = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryNoFlickerAndroidImageRotationAnimation__m_setAlpha_1__pI&& (this AS _INTEGER64, p_alpha AS _INTEGER64)
@@ -291,7 +291,7 @@ FUNCTION AllBinaryNoFlickerAndroidImageRotationAnimation__m_swap_0&& (this AS _I
     AllBinaryNoFlickerAndroidImageRotationAnimation__m_swap_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryNoFlickerAndroidImageRotationAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION AllBinaryNoFlickerAndroidImageRotationAnimation__m_paintXY_3__pOII__xGraphics_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
@@ -300,10 +300,10 @@ FUNCTION AllBinaryNoFlickerAndroidImageRotationAnimation__m_paintXY_3__pOII&& (t
     l_y = p_y
         jdis = jm_drawImage_4__hOIIU((l_graphics), AllBinaryNoFlickerAndroidImageRotationAnimation__uget_imageToShow((this)), (l_x), (l_y), AllBinaryNoFlickerAndroidImageRotationAnimation__uget_anchor((this)))
         IF (jexc <> 0) THEN
-            AllBinaryNoFlickerAndroidImageRotationAnimation__m_paintXY_3__pOII = 0
+            AllBinaryNoFlickerAndroidImageRotationAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
-    AllBinaryNoFlickerAndroidImageRotationAnimation__m_paintXY_3__pOII = 0
+    AllBinaryNoFlickerAndroidImageRotationAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 

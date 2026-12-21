@@ -103,7 +103,7 @@ FUNCTION StartIntermissionPaintable__init_4&& (this AS _INTEGER64, p_gameCanvas 
             StartIntermissionPaintable__init_4 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setBasicColorP_1__hO((this), (l_basicColor))
+        jdis = jm_setBasicColorP_1__hO__xBasicColor((this), (l_basicColor))
         IF (jexc <> 0) THEN
             StartIntermissionPaintable__init_4 = 0
             EXIT FUNCTION
@@ -134,29 +134,29 @@ FUNCTION StartIntermissionPaintable__new_4&& (p_gameCanvas AS _INTEGER64, p_stri
     StartIntermissionPaintable__new_4 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StartIntermissionPaintable__m_updateMeasurement_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION StartIntermissionPaintable__m_updateMeasurement_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_font AS _INTEGER64
     l_graphics = p_graphics
         l_font = jm_getFont_0((l_graphics))
         IF (jexc <> 0) THEN
-            StartIntermissionPaintable__m_updateMeasurement_1__pO = 0
+            StartIntermissionPaintable__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = StartIntermissionPaintable__uset_fontHeightP((this), jm_getHeight_0((l_font)))
         IF (jexc <> 0) THEN
-            StartIntermissionPaintable__m_updateMeasurement_1__pO = 0
+            StartIntermissionPaintable__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = StartIntermissionPaintable__uset_myFontProcessor((this), MyFontProcessor__s_getInstance_0)
         IF (jexc <> 0) THEN
-            StartIntermissionPaintable__m_updateMeasurement_1__pO = 0
+            StartIntermissionPaintable__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    StartIntermissionPaintable__m_updateMeasurement_1__pO = 0
+    StartIntermissionPaintable__m_updateMeasurement_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StartIntermissionPaintable__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION StartIntermissionPaintable__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_existingFont AS _INTEGER64
     DIM l_displayInfo AS _INTEGER64
@@ -164,29 +164,29 @@ FUNCTION StartIntermissionPaintable__m_paint_1__pO&& (this AS _INTEGER64, p_grap
     DIM l_index AS _INTEGER64
     DIM jfirst_N83800 AS _INTEGER64
     l_graphics = p_graphics
-        jdis = jm_process_1__hO(StartIntermissionPaintable__uget_myFontProcessor((this)), (l_graphics))
+        jdis = jm_process_1__hO__xGraphics(StartIntermissionPaintable__uget_myFontProcessor((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            StartIntermissionPaintable__m_paint_1__pO = 0
+            StartIntermissionPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_existingFont = jm_getFont_0((l_graphics))
         IF (jexc <> 0) THEN
-            StartIntermissionPaintable__m_paint_1__pO = 0
+            StartIntermissionPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setFont_2__hOO(StartIntermissionPaintable__uget_fontDebugFactory((this)), StartIntermissionPaintable__uget_font((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            StartIntermissionPaintable__m_paint_1__pO = 0
+            StartIntermissionPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_displayInfo = DisplayInfoSingleton__s_getInstance_0
         IF (jexc <> 0) THEN
-            StartIntermissionPaintable__m_paint_1__pO = 0
+            StartIntermissionPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setBasicColorP3_3__hOOI(StartIntermissionPaintable__uget_basicSetColorUtil((this)), (l_graphics), StartIntermissionPaintable__uget_basicColor((this)), StartIntermissionPaintable__uget_color((this)))
         IF (jexc <> 0) THEN
-            StartIntermissionPaintable__m_paint_1__pO = 0
+            StartIntermissionPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_beginWidth = 0
@@ -217,16 +217,16 @@ FUNCTION StartIntermissionPaintable__m_paint_1__pO&& (this AS _INTEGER64, p_grap
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            StartIntermissionPaintable__m_paint_1__pO = 0
+            StartIntermissionPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = StartIntermissionPaintable__uset_hasChanged((this), 0)
-        jdis = jm_setFont_2__hOO(StartIntermissionPaintable__uget_fontDebugFactory((this)), (l_existingFont), (l_graphics))
+        jdis = jm_setFont_2__hOO__xFont_Graphics(StartIntermissionPaintable__uget_fontDebugFactory((this)), (l_existingFont), (l_graphics))
         IF (jexc <> 0) THEN
-            StartIntermissionPaintable__m_paint_1__pO = 0
+            StartIntermissionPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    StartIntermissionPaintable__m_paint_1__pO = 0
+    StartIntermissionPaintable__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION StartIntermissionPaintable__m_update_0&& (this AS _INTEGER64)
@@ -266,11 +266,11 @@ FUNCTION StartIntermissionPaintable__m_update_0&& (this AS _INTEGER64)
     StartIntermissionPaintable__m_update_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StartIntermissionPaintable__m_setBasicColorP_1__pO&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
+FUNCTION StartIntermissionPaintable__m_setBasicColorP_1__pO__xBasicColor&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
     DIM l_basicColor AS _INTEGER64
     l_basicColor = p_basicColor
         jdis = StartIntermissionPaintable__uset_basicColor((this), (l_basicColor))
-    StartIntermissionPaintable__m_setBasicColorP_1__pO = 0
+    StartIntermissionPaintable__m_setBasicColorP_1__pO__xBasicColor = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION StartIntermissionPaintable__m_getBasicColorP_0&& (this AS _INTEGER64)

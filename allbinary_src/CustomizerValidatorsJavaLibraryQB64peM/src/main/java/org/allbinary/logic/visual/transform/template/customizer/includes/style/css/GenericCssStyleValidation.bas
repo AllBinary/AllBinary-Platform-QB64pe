@@ -97,7 +97,7 @@ FUNCTION GenericCssStyleValidation__init_b_1&& (this AS _INTEGER64, p_hashMap AS
         EXIT FUNCTION
     END IF
     jdis = GenericCssStyleValidation__initFields((this))
-        jdis = jm_getFormData_1__hO((this), (l_hashMap))
+        jdis = jm_getFormData_1__hO__xHashMap((this), (l_hashMap))
         IF (jexc <> 0) THEN
             GenericCssStyleValidation__init_b_1 = 0
             EXIT FUNCTION
@@ -117,10 +117,10 @@ FUNCTION GenericCssStyleValidation__new_b_1&& (p_hashMap AS _INTEGER64)
     GenericCssStyleValidation__new_b_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GenericCssStyleValidation__m_getFormData_1__pO&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
+FUNCTION GenericCssStyleValidation__m_getFormData_1__pO__xHashMap&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
     DIM l_hashMap AS _INTEGER64
     l_hashMap = p_hashMap
-    GenericCssStyleValidation__m_getFormData_1__pO = 0
+    GenericCssStyleValidation__m_getFormData_1__pO__xHashMap = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GenericCssStyleValidation__m_isValid_0&& (this AS _INTEGER64)
@@ -202,26 +202,26 @@ FUNCTION GenericCssStyleValidation__m_toValidationInfoDoc_0&& (this AS _INTEGER6
     GenericCssStyleValidation__m_toValidationInfoDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GenericCssStyleValidation__m_toValidationInfoNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION GenericCssStyleValidation__m_toValidationInfoNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-        GenericCssStyleValidation__m_toValidationInfoNode_1__pO = 0
+        GenericCssStyleValidation__m_toValidationInfoNode_1__pO__xDocument = 0
         EXIT FUNCTION
-    GenericCssStyleValidation__m_toValidationInfoNode_1__pO = 0
+    GenericCssStyleValidation__m_toValidationInfoNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GenericCssStyleValidation__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION GenericCssStyleValidation__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_node AS _INTEGER64
     l_document = p_document
-        l_node = ModDomHelper__s_createNameValueNodes_3__hOSS((l_document), jgetf_NAME(BodyData__s_getInstance_0), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
+        l_node = ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), jgetf_NAME(BodyData__s_getInstance_0), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
         IF (jexc <> 0) THEN
-            GenericCssStyleValidation__m_toXmlNode_1__pO = 0
+            GenericCssStyleValidation__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        GenericCssStyleValidation__m_toXmlNode_1__pO = l_node
+        GenericCssStyleValidation__m_toXmlNode_1__pO__xDocument = l_node
         EXIT FUNCTION
-    GenericCssStyleValidation__m_toXmlNode_1__pO = 0
+    GenericCssStyleValidation__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 

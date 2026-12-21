@@ -72,7 +72,7 @@ FUNCTION OpenGLESDeviceImageTranslate__new_0&&
     OpenGLESDeviceImageTranslate__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLESDeviceImageTranslate__m_translate_4__pOODD&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_openGLESImage AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION OpenGLESDeviceImageTranslate__m_translate_4__pOODD__xGL10_OpenGLESImage_float_float&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_openGLESImage AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     DIM l_openGLESImage AS _INTEGER64
     DIM l_x AS _INTEGER64
@@ -81,25 +81,25 @@ FUNCTION OpenGLESDeviceImageTranslate__m_translate_4__pOODD&& (this AS _INTEGER6
     l_openGLESImage = p_openGLESImage
     l_x = p_x
     l_y = p_y
-        jdis = jm_translate_3__hODD(jgetf_imageProcessor((l_openGLESImage)), (l_gl), jd2f(jd((jf(OpenGLESDeviceImageTranslate__uget_translateX((this))) + jf((jd2f(jd((jf(jgetf_scaleX(jgetf_openGLESImageProperties((l_openGLESImage)))) * jf((l_x)))))))))), jd2f(jd((jf(OpenGLESDeviceImageTranslate__uget_translateY((this))) + jf((jd2f(jd((jf(jgetf_scaleY(jgetf_openGLESImageProperties((l_openGLESImage)))) * jf((l_y)))))))))))
+        jdis = jm_translate_3__hODD__xGL10_float_float(jgetf_imageProcessor((l_openGLESImage)), (l_gl), jd2f(jd((jf(OpenGLESDeviceImageTranslate__uget_translateX((this))) + jf((jd2f(jd((jf(jgetf_scaleX(jgetf_openGLESImageProperties((l_openGLESImage)))) * jf((l_x)))))))))), jd2f(jd((jf(OpenGLESDeviceImageTranslate__uget_translateY((this))) + jf((jd2f(jd((jf(jgetf_scaleY(jgetf_openGLESImageProperties((l_openGLESImage)))) * jf((l_y)))))))))))
         IF (jexc <> 0) THEN
-            OpenGLESDeviceImageTranslate__m_translate_4__pOODD = 0
+            OpenGLESDeviceImageTranslate__m_translate_4__pOODD__xGL10_OpenGLESImage_float_float = 0
             EXIT FUNCTION
         END IF
-    OpenGLESDeviceImageTranslate__m_translate_4__pOODD = 0
+    OpenGLESDeviceImageTranslate__m_translate_4__pOODD__xGL10_OpenGLESImage_float_float = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLESDeviceImageTranslate__m_translate2_2__pOO&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_openGLESImage AS _INTEGER64)
+FUNCTION OpenGLESDeviceImageTranslate__m_translate2_2__pOO__xGL10_OpenGLESImage&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_openGLESImage AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     DIM l_openGLESImage AS _INTEGER64
     l_gl = p_gl
     l_openGLESImage = p_openGLESImage
-        jdis = jm_translate_3__hODD(jgetf_imageProcessor((l_openGLESImage)), (l_gl), OpenGLESDeviceImageTranslate__uget_translateX2((this)), OpenGLESDeviceImageTranslate__uget_translateY2((this)))
+        jdis = jm_translate_3__hODD__xGL10_float_float(jgetf_imageProcessor((l_openGLESImage)), (l_gl), OpenGLESDeviceImageTranslate__uget_translateX2((this)), OpenGLESDeviceImageTranslate__uget_translateY2((this)))
         IF (jexc <> 0) THEN
-            OpenGLESDeviceImageTranslate__m_translate2_2__pOO = 0
+            OpenGLESDeviceImageTranslate__m_translate2_2__pOO__xGL10_OpenGLESImage = 0
             EXIT FUNCTION
         END IF
-    OpenGLESDeviceImageTranslate__m_translate2_2__pOO = 0
+    OpenGLESDeviceImageTranslate__m_translate2_2__pOO__xGL10_OpenGLESImage = 0
     EXIT FUNCTION
 END FUNCTION
 

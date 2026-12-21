@@ -72,11 +72,11 @@ FUNCTION HighScores__new_3&& (p_name AS _INTEGER64, p_heading AS _INTEGER64, p_c
     HighScores__new_3 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HighScores__m_setList_1__pO&& (this AS _INTEGER64, p_orderedHighScoresList AS _INTEGER64)
+FUNCTION HighScores__m_setList_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_orderedHighScoresList AS _INTEGER64)
     DIM l_orderedHighScoresList AS _INTEGER64
     l_orderedHighScoresList = p_orderedHighScoresList
         jdis = HighScores__uset_orderedHighScoresList((this), (l_orderedHighScoresList))
-    HighScores__m_setList_1__pO = 0
+    HighScores__m_setList_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HighScores__m_getList_0&& (this AS _INTEGER64)
@@ -97,15 +97,15 @@ FUNCTION HighScores__m_getTotal_0&& (this AS _INTEGER64)
     HighScores__m_getTotal_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HighScores__m_addHighScore_1__pO&& (this AS _INTEGER64, p_newHighScore AS _INTEGER64)
+FUNCTION HighScores__m_addHighScore_1__pO__xHighScore&& (this AS _INTEGER64, p_newHighScore AS _INTEGER64)
     DIM l_newHighScore AS _INTEGER64
     l_newHighScore = p_newHighScore
-        jdis = jm_add_1__hO(HighScores__uget_orderedHighScoresList((this)), (l_newHighScore))
+        jdis = jm_add_1__hO__xHighScore(HighScores__uget_orderedHighScoresList((this)), (l_newHighScore))
         IF (jexc <> 0) THEN
-            HighScores__m_addHighScore_1__pO = 0
+            HighScores__m_addHighScore_1__pO__xHighScore = 0
             EXIT FUNCTION
         END IF
-    HighScores__m_addHighScore_1__pO = 0
+    HighScores__m_addHighScore_1__pO__xHighScore = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HighScores__m_getHeading_0&& (this AS _INTEGER64)
@@ -126,12 +126,12 @@ FUNCTION HighScores__m_getColumnTwoHeading_0&& (this AS _INTEGER64)
     HighScores__m_getColumnTwoHeading_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HighScores__m_isBestScore_1__pO&& (this AS _INTEGER64, p_newHighScore AS _INTEGER64)
+FUNCTION HighScores__m_isBestScore_1__pO__xHighScore&& (this AS _INTEGER64, p_newHighScore AS _INTEGER64)
     DIM l_newHighScore AS _INTEGER64
     l_newHighScore = p_newHighScore
-        HighScores__m_isBestScore_1__pO = 0
+        HighScores__m_isBestScore_1__pO__xHighScore = 0
         EXIT FUNCTION
-    HighScores__m_isBestScore_1__pO = 0
+    HighScores__m_isBestScore_1__pO__xHighScore = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HighScores__m_toString_0&& (this AS _INTEGER64)

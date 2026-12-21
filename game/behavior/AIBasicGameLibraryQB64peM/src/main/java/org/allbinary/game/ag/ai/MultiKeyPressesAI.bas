@@ -74,10 +74,10 @@ FUNCTION MultiKeyPressesAI__new_3&& (p_hashtable AS _INTEGER64, p_ownerLayerInte
     MultiKeyPressesAI__new_3 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MultiKeyPressesAI__m_processAI_1__pO&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
+FUNCTION MultiKeyPressesAI__m_processAI_1__pO__xAllBinaryLayerManager&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
     DIM l_allBinaryLayerManager AS _INTEGER64
     l_allBinaryLayerManager = p_allBinaryLayerManager
-    MultiKeyPressesAI__m_processAI_1__pO = 0
+    MultiKeyPressesAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MultiKeyPressesAI__m_update_0&& (this AS _INTEGER64)

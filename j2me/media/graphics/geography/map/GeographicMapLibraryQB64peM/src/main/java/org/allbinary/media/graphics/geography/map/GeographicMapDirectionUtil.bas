@@ -88,7 +88,7 @@ FUNCTION GeographicMapDirectionUtil__new_0&&
     GeographicMapDirectionUtil__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GeographicMapDirectionUtil__m_getDirectionFromCellPositionToAdjacentCellPosition_2__pOO&& (this AS _INTEGER64, p_fromGeographicMapCellPosition AS _INTEGER64, p_toGeographicMapCellPosition AS _INTEGER64)
+FUNCTION GeographicMapDirectionUtil__m_getDirectionFromCellPositionToAdjacentCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition&& (this AS _INTEGER64, p_fromGeographicMapCellPosition AS _INTEGER64, p_toGeographicMapCellPosition AS _INTEGER64)
     DIM l_fromGeographicMapCellPosition AS _INTEGER64
     DIM l_toGeographicMapCellPosition AS _INTEGER64
     DIM l_fromColumn AS _INTEGER64
@@ -100,57 +100,57 @@ FUNCTION GeographicMapDirectionUtil__m_getDirectionFromCellPositionToAdjacentCel
     l_toGeographicMapCellPosition = p_toGeographicMapCellPosition
         l_fromColumn = jm_getColumn_0((l_fromGeographicMapCellPosition))
         IF (jexc <> 0) THEN
-            GeographicMapDirectionUtil__m_getDirectionFromCellPositionToAdjacentCellPosition_2__pOO = 0
+            GeographicMapDirectionUtil__m_getDirectionFromCellPositionToAdjacentCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
         l_fromRow = jm_getRow_0((l_fromGeographicMapCellPosition))
         IF (jexc <> 0) THEN
-            GeographicMapDirectionUtil__m_getDirectionFromCellPositionToAdjacentCellPosition_2__pOO = 0
+            GeographicMapDirectionUtil__m_getDirectionFromCellPositionToAdjacentCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
         l_goColumn = jm_getColumn_0((l_toGeographicMapCellPosition))
         IF (jexc <> 0) THEN
-            GeographicMapDirectionUtil__m_getDirectionFromCellPositionToAdjacentCellPosition_2__pOO = 0
+            GeographicMapDirectionUtil__m_getDirectionFromCellPositionToAdjacentCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
         l_goRow = jm_getRow_0((l_toGeographicMapCellPosition))
         IF (jexc <> 0) THEN
-            GeographicMapDirectionUtil__m_getDirectionFromCellPositionToAdjacentCellPosition_2__pOO = 0
+            GeographicMapDirectionUtil__m_getDirectionFromCellPositionToAdjacentCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
         l_directionFactory = DirectionFactory__s_getInstance_0
         IF (jexc <> 0) THEN
-            GeographicMapDirectionUtil__m_getDirectionFromCellPositionToAdjacentCellPosition_2__pOO = 0
+            GeographicMapDirectionUtil__m_getDirectionFromCellPositionToAdjacentCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
         IF (ji((l_fromColumn - 1)) = l_goColumn) THEN
-            GeographicMapDirectionUtil__m_getDirectionFromCellPositionToAdjacentCellPosition_2__pOO = jgetf_LEFT((l_directionFactory))
+            GeographicMapDirectionUtil__m_getDirectionFromCellPositionToAdjacentCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = jgetf_LEFT((l_directionFactory))
             EXIT FUNCTION
         ELSEIF (ji((l_fromColumn + 1)) = l_goColumn) THEN
-            GeographicMapDirectionUtil__m_getDirectionFromCellPositionToAdjacentCellPosition_2__pOO = jgetf_RIGHT((l_directionFactory))
+            GeographicMapDirectionUtil__m_getDirectionFromCellPositionToAdjacentCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = jgetf_RIGHT((l_directionFactory))
             EXIT FUNCTION
         ELSEIF (ji((l_fromRow - 1)) = l_goRow) THEN
-            GeographicMapDirectionUtil__m_getDirectionFromCellPositionToAdjacentCellPosition_2__pOO = jgetf_UP((l_directionFactory))
+            GeographicMapDirectionUtil__m_getDirectionFromCellPositionToAdjacentCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = jgetf_UP((l_directionFactory))
             EXIT FUNCTION
         ELSEIF (ji((l_fromRow + 1)) = l_goRow) THEN
-            GeographicMapDirectionUtil__m_getDirectionFromCellPositionToAdjacentCellPosition_2__pOO = jgetf_DOWN((l_directionFactory))
+            GeographicMapDirectionUtil__m_getDirectionFromCellPositionToAdjacentCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = jgetf_DOWN((l_directionFactory))
             EXIT FUNCTION
         ELSEIF (l_fromGeographicMapCellPosition = l_toGeographicMapCellPosition) THEN
-            GeographicMapDirectionUtil__m_getDirectionFromCellPositionToAdjacentCellPosition_2__pOO = jgetf_NO_DIRECTION((l_directionFactory))
+            GeographicMapDirectionUtil__m_getDirectionFromCellPositionToAdjacentCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = jgetf_NO_DIRECTION((l_directionFactory))
             EXIT FUNCTION
         ELSEIF ((l_fromRow = l_goRow) _ANDALSO (l_fromColumn = l_goColumn)) THEN
             jdis = jthrow(Exception__new_1(GeographicMapDirectionUtil__uget_MESSAGE((this))))
             IF (jexc <> 0) THEN
-                GeographicMapDirectionUtil__m_getDirectionFromCellPositionToAdjacentCellPosition_2__pOO = 0
+                GeographicMapDirectionUtil__m_getDirectionFromCellPositionToAdjacentCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = 0
                 EXIT FUNCTION
             END IF
         END IF
-        GeographicMapDirectionUtil__m_getDirectionFromCellPositionToAdjacentCellPosition_2__pOO = jgetf_NOT_BORDERED_WITH((l_directionFactory))
+        GeographicMapDirectionUtil__m_getDirectionFromCellPositionToAdjacentCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = jgetf_NOT_BORDERED_WITH((l_directionFactory))
         EXIT FUNCTION
-    GeographicMapDirectionUtil__m_getDirectionFromCellPositionToAdjacentCellPosition_2__pOO = 0
+    GeographicMapDirectionUtil__m_getDirectionFromCellPositionToAdjacentCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToAdjacentCellPosition_2__pOO&& (this AS _INTEGER64, p_fromGeographicMapCellPosition AS _INTEGER64, p_toGeographicMapCellPosition AS _INTEGER64)
+FUNCTION GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToAdjacentCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition&& (this AS _INTEGER64, p_fromGeographicMapCellPosition AS _INTEGER64, p_toGeographicMapCellPosition AS _INTEGER64)
     DIM l_fromGeographicMapCellPosition AS _INTEGER64
     DIM l_toGeographicMapCellPosition AS _INTEGER64
     DIM l_fromColumn AS _INTEGER64
@@ -162,77 +162,77 @@ FUNCTION GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToAdjace
     l_toGeographicMapCellPosition = p_toGeographicMapCellPosition
         l_fromColumn = jm_getColumn_0((l_fromGeographicMapCellPosition))
         IF (jexc <> 0) THEN
-            GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToAdjacentCellPosition_2__pOO = 0
+            GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToAdjacentCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
         l_fromRow = jm_getRow_0((l_fromGeographicMapCellPosition))
         IF (jexc <> 0) THEN
-            GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToAdjacentCellPosition_2__pOO = 0
+            GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToAdjacentCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
         l_goColumn = jm_getColumn_0((l_toGeographicMapCellPosition))
         IF (jexc <> 0) THEN
-            GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToAdjacentCellPosition_2__pOO = 0
+            GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToAdjacentCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
         l_goRow = jm_getRow_0((l_toGeographicMapCellPosition))
         IF (jexc <> 0) THEN
-            GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToAdjacentCellPosition_2__pOO = 0
+            GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToAdjacentCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
         l_directionFactory = DirectionFactory__s_getInstance_0
         IF (jexc <> 0) THEN
-            GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToAdjacentCellPosition_2__pOO = 0
+            GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToAdjacentCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
         IF (l_fromRow = l_goRow) THEN
             IF (ji((l_fromColumn - 1)) = l_goColumn) THEN
-                GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToAdjacentCellPosition_2__pOO = jgetf_LEFT((l_directionFactory))
+                GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToAdjacentCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = jgetf_LEFT((l_directionFactory))
                 EXIT FUNCTION
             ELSEIF (ji((l_fromColumn + 1)) = l_goColumn) THEN
-                GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToAdjacentCellPosition_2__pOO = jgetf_RIGHT((l_directionFactory))
+                GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToAdjacentCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = jgetf_RIGHT((l_directionFactory))
                 EXIT FUNCTION
             END IF
         ELSEIF (ji((l_fromRow - 1)) = l_goRow) THEN
             IF (l_fromColumn = l_goColumn) THEN
-                GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToAdjacentCellPosition_2__pOO = jgetf_UP((l_directionFactory))
+                GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToAdjacentCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = jgetf_UP((l_directionFactory))
                 EXIT FUNCTION
             END IF
             IF (ji((l_fromColumn - 1)) = l_goColumn) THEN
-                GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToAdjacentCellPosition_2__pOO = jgetf_UP_LEFT((l_directionFactory))
+                GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToAdjacentCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = jgetf_UP_LEFT((l_directionFactory))
                 EXIT FUNCTION
             ELSEIF (ji((l_fromColumn + 1)) = l_goColumn) THEN
-                GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToAdjacentCellPosition_2__pOO = jgetf_UP_RIGHT((l_directionFactory))
+                GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToAdjacentCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = jgetf_UP_RIGHT((l_directionFactory))
                 EXIT FUNCTION
             END IF
         ELSEIF (ji((l_fromRow + 1)) = l_goRow) THEN
             IF (l_fromColumn = l_goColumn) THEN
-                GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToAdjacentCellPosition_2__pOO = jgetf_DOWN((l_directionFactory))
+                GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToAdjacentCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = jgetf_DOWN((l_directionFactory))
                 EXIT FUNCTION
             END IF
             IF (ji((l_fromColumn - 1)) = l_goColumn) THEN
-                GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToAdjacentCellPosition_2__pOO = jgetf_DOWN_LEFT((l_directionFactory))
+                GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToAdjacentCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = jgetf_DOWN_LEFT((l_directionFactory))
                 EXIT FUNCTION
             ELSEIF (ji((l_fromColumn + 1)) = l_goColumn) THEN
-                GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToAdjacentCellPosition_2__pOO = jgetf_DOWN_RIGHT((l_directionFactory))
+                GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToAdjacentCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = jgetf_DOWN_RIGHT((l_directionFactory))
                 EXIT FUNCTION
             END IF
         ELSEIF (l_fromGeographicMapCellPosition = l_toGeographicMapCellPosition) THEN
-            GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToAdjacentCellPosition_2__pOO = jgetf_NO_DIRECTION((l_directionFactory))
+            GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToAdjacentCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = jgetf_NO_DIRECTION((l_directionFactory))
             EXIT FUNCTION
         ELSEIF ((l_fromRow = l_goRow) _ANDALSO (l_fromColumn = l_goColumn)) THEN
             jdis = jthrow(Exception__new_1(GeographicMapDirectionUtil__uget_MESSAGE((this))))
             IF (jexc <> 0) THEN
-                GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToAdjacentCellPosition_2__pOO = 0
+                GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToAdjacentCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = 0
                 EXIT FUNCTION
             END IF
         END IF
-        GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToAdjacentCellPosition_2__pOO = jgetf_NOT_BORDERED_WITH((l_directionFactory))
+        GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToAdjacentCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = jgetf_NOT_BORDERED_WITH((l_directionFactory))
         EXIT FUNCTION
-    GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToAdjacentCellPosition_2__pOO = 0
+    GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToAdjacentCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GeographicMapDirectionUtil__m_getDirectionFromCellPositionToCellPosition_2__pOO&& (this AS _INTEGER64, p_fromGeographicMapCellPosition AS _INTEGER64, p_toGeographicMapCellPosition AS _INTEGER64)
+FUNCTION GeographicMapDirectionUtil__m_getDirectionFromCellPositionToCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition&& (this AS _INTEGER64, p_fromGeographicMapCellPosition AS _INTEGER64, p_toGeographicMapCellPosition AS _INTEGER64)
     DIM l_fromGeographicMapCellPosition AS _INTEGER64
     DIM l_toGeographicMapCellPosition AS _INTEGER64
     DIM l_fromColumn AS _INTEGER64
@@ -246,66 +246,66 @@ FUNCTION GeographicMapDirectionUtil__m_getDirectionFromCellPositionToCellPositio
     l_toGeographicMapCellPosition = p_toGeographicMapCellPosition
         l_fromColumn = jm_getColumn_0((l_fromGeographicMapCellPosition))
         IF (jexc <> 0) THEN
-            GeographicMapDirectionUtil__m_getDirectionFromCellPositionToCellPosition_2__pOO = 0
+            GeographicMapDirectionUtil__m_getDirectionFromCellPositionToCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
         l_fromRow = jm_getRow_0((l_fromGeographicMapCellPosition))
         IF (jexc <> 0) THEN
-            GeographicMapDirectionUtil__m_getDirectionFromCellPositionToCellPosition_2__pOO = 0
+            GeographicMapDirectionUtil__m_getDirectionFromCellPositionToCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
         l_goColumn = jm_getColumn_0((l_toGeographicMapCellPosition))
         IF (jexc <> 0) THEN
-            GeographicMapDirectionUtil__m_getDirectionFromCellPositionToCellPosition_2__pOO = 0
+            GeographicMapDirectionUtil__m_getDirectionFromCellPositionToCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
         l_goRow = jm_getRow_0((l_toGeographicMapCellPosition))
         IF (jexc <> 0) THEN
-            GeographicMapDirectionUtil__m_getDirectionFromCellPositionToCellPosition_2__pOO = 0
+            GeographicMapDirectionUtil__m_getDirectionFromCellPositionToCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
         l_directionFactory = DirectionFactory__s_getInstance_0
         IF (jexc <> 0) THEN
-            GeographicMapDirectionUtil__m_getDirectionFromCellPositionToCellPosition_2__pOO = 0
+            GeographicMapDirectionUtil__m_getDirectionFromCellPositionToCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
         IF (l_fromColumn > l_goColumn) THEN
-            GeographicMapDirectionUtil__m_getDirectionFromCellPositionToCellPosition_2__pOO = jgetf_LEFT((l_directionFactory))
+            GeographicMapDirectionUtil__m_getDirectionFromCellPositionToCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = jgetf_LEFT((l_directionFactory))
             EXIT FUNCTION
         ELSEIF (l_fromColumn < l_goColumn) THEN
-            GeographicMapDirectionUtil__m_getDirectionFromCellPositionToCellPosition_2__pOO = jgetf_RIGHT((l_directionFactory))
+            GeographicMapDirectionUtil__m_getDirectionFromCellPositionToCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = jgetf_RIGHT((l_directionFactory))
             EXIT FUNCTION
         ELSEIF (l_fromRow > l_goRow) THEN
-            GeographicMapDirectionUtil__m_getDirectionFromCellPositionToCellPosition_2__pOO = jgetf_UP((l_directionFactory))
+            GeographicMapDirectionUtil__m_getDirectionFromCellPositionToCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = jgetf_UP((l_directionFactory))
             EXIT FUNCTION
         ELSEIF (l_fromRow < l_goRow) THEN
-            GeographicMapDirectionUtil__m_getDirectionFromCellPositionToCellPosition_2__pOO = jgetf_DOWN((l_directionFactory))
+            GeographicMapDirectionUtil__m_getDirectionFromCellPositionToCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = jgetf_DOWN((l_directionFactory))
             EXIT FUNCTION
         END IF
         l_stringMaker = StringMaker__new_0
         IF (jexc <> 0) THEN
-            GeographicMapDirectionUtil__m_getDirectionFromCellPositionToCellPosition_2__pOO = 0
+            GeographicMapDirectionUtil__m_getDirectionFromCellPositionToCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
-        l_string = jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS((l_stringMaker), CellPosition__s_toStringCellPosition_1__hO((l_fromGeographicMapCellPosition))), jr_str(" == ")), CellPosition__s_toStringCellPosition_1__hO((l_toGeographicMapCellPosition))))
+        l_string = jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS((l_stringMaker), CellPosition__s_toStringCellPosition_1__hO__xGeographicMapCellPosition((l_fromGeographicMapCellPosition))), jr_str(" == ")), CellPosition__s_toStringCellPosition_1__hO__xGeographicMapCellPosition((l_toGeographicMapCellPosition))))
         IF (jexc <> 0) THEN
-            GeographicMapDirectionUtil__m_getDirectionFromCellPositionToCellPosition_2__pOO = 0
+            GeographicMapDirectionUtil__m_getDirectionFromCellPositionToCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
         jdis = jm_delete_2__hII((l_stringMaker), 0, jm_length_0((l_stringMaker)))
         IF (jexc <> 0) THEN
-            GeographicMapDirectionUtil__m_getDirectionFromCellPositionToCellPosition_2__pOO = 0
+            GeographicMapDirectionUtil__m_getDirectionFromCellPositionToCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
         jdis = jthrow(Exception__new_1(jm_toString_0(jm_append_1__hS(jm_append_1__hS((l_stringMaker), jr_str("Error: ")), (l_string)))))
         IF (jexc <> 0) THEN
-            GeographicMapDirectionUtil__m_getDirectionFromCellPositionToCellPosition_2__pOO = 0
+            GeographicMapDirectionUtil__m_getDirectionFromCellPositionToCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
-    GeographicMapDirectionUtil__m_getDirectionFromCellPositionToCellPosition_2__pOO = 0
+    GeographicMapDirectionUtil__m_getDirectionFromCellPositionToCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToCellPosition_2__pOO&& (this AS _INTEGER64, p_fromGeographicMapCellPosition AS _INTEGER64, p_toGeographicMapCellPosition AS _INTEGER64)
+FUNCTION GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition&& (this AS _INTEGER64, p_fromGeographicMapCellPosition AS _INTEGER64, p_toGeographicMapCellPosition AS _INTEGER64)
     DIM l_fromGeographicMapCellPosition AS _INTEGER64
     DIM l_toGeographicMapCellPosition AS _INTEGER64
     DIM l_fromColumn AS _INTEGER64
@@ -318,94 +318,94 @@ FUNCTION GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToCellPo
     l_toGeographicMapCellPosition = p_toGeographicMapCellPosition
         l_fromColumn = jm_getColumn_0((l_fromGeographicMapCellPosition))
         IF (jexc <> 0) THEN
-            GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToCellPosition_2__pOO = 0
+            GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
         l_fromRow = jm_getRow_0((l_fromGeographicMapCellPosition))
         IF (jexc <> 0) THEN
-            GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToCellPosition_2__pOO = 0
+            GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
         l_goColumn = jm_getColumn_0((l_toGeographicMapCellPosition))
         IF (jexc <> 0) THEN
-            GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToCellPosition_2__pOO = 0
+            GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
         l_goRow = jm_getRow_0((l_toGeographicMapCellPosition))
         IF (jexc <> 0) THEN
-            GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToCellPosition_2__pOO = 0
+            GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
         l_directionFactory = DirectionFactory__s_getInstance_0
         IF (jexc <> 0) THEN
-            GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToCellPosition_2__pOO = 0
+            GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
         IF (l_fromGeographicMapCellPosition = l_toGeographicMapCellPosition) THEN
-            GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToCellPosition_2__pOO = jgetf_NO_DIRECTION((l_directionFactory))
+            GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = jgetf_NO_DIRECTION((l_directionFactory))
             EXIT FUNCTION
         ELSEIF (l_fromRow = l_goRow) THEN
             IF (l_fromColumn > l_goColumn) THEN
-                GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToCellPosition_2__pOO = jgetf_LEFT((l_directionFactory))
+                GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = jgetf_LEFT((l_directionFactory))
                 EXIT FUNCTION
             ELSEIF (l_fromColumn < l_goColumn) THEN
-                GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToCellPosition_2__pOO = jgetf_RIGHT((l_directionFactory))
+                GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = jgetf_RIGHT((l_directionFactory))
                 EXIT FUNCTION
             END IF
         ELSEIF (l_fromRow > l_goRow) THEN
             IF (l_fromColumn > l_goColumn) THEN
-                GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToCellPosition_2__pOO = jgetf_UP_LEFT((l_directionFactory))
+                GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = jgetf_UP_LEFT((l_directionFactory))
                 EXIT FUNCTION
             ELSEIF (l_fromColumn < l_goColumn) THEN
-                GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToCellPosition_2__pOO = jgetf_UP_RIGHT((l_directionFactory))
+                GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = jgetf_UP_RIGHT((l_directionFactory))
                 EXIT FUNCTION
             ELSEIF (l_fromColumn = l_goColumn) THEN
-                GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToCellPosition_2__pOO = jgetf_UP((l_directionFactory))
+                GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = jgetf_UP((l_directionFactory))
                 EXIT FUNCTION
             END IF
         ELSEIF (l_fromRow < l_goRow) THEN
             IF (l_fromColumn > l_goColumn) THEN
-                GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToCellPosition_2__pOO = jgetf_DOWN_LEFT((l_directionFactory))
+                GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = jgetf_DOWN_LEFT((l_directionFactory))
                 EXIT FUNCTION
             ELSEIF (l_fromColumn < l_goColumn) THEN
-                GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToCellPosition_2__pOO = jgetf_DOWN_RIGHT((l_directionFactory))
+                GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = jgetf_DOWN_RIGHT((l_directionFactory))
                 EXIT FUNCTION
             ELSEIF (l_fromColumn = l_goColumn) THEN
-                GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToCellPosition_2__pOO = jgetf_DOWN((l_directionFactory))
+                GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = jgetf_DOWN((l_directionFactory))
                 EXIT FUNCTION
             END IF
         END IF
         l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToCellPosition_2__pOO = 0
+            GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), GeographicMapDirectionUtil__uget_ERROR((this)))
         IF (jexc <> 0) THEN
-            GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToCellPosition_2__pOO = 0
+            GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_append_1__hS((l_stringBuffer), CellPosition__s_toStringCellPosition_1__hO((l_fromGeographicMapCellPosition)))
+        jdis = jm_append_1__hS((l_stringBuffer), CellPosition__s_toStringCellPosition_1__hO__xGeographicMapCellPosition((l_fromGeographicMapCellPosition)))
         IF (jexc <> 0) THEN
-            GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToCellPosition_2__pOO = 0
+            GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), GeographicMapDirectionUtil__uget_EQUAL((this)))
         IF (jexc <> 0) THEN
-            GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToCellPosition_2__pOO = 0
+            GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_append_1__hS((l_stringBuffer), CellPosition__s_toStringCellPosition_1__hO((l_toGeographicMapCellPosition)))
+        jdis = jm_append_1__hS((l_stringBuffer), CellPosition__s_toStringCellPosition_1__hO__xGeographicMapCellPosition((l_toGeographicMapCellPosition)))
         IF (jexc <> 0) THEN
-            GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToCellPosition_2__pOO = 0
+            GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
         jdis = jthrow(Exception__new_1(jm_toString_0((l_stringBuffer))))
         IF (jexc <> 0) THEN
-            GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToCellPosition_2__pOO = 0
+            GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
-    GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToCellPosition_2__pOO = 0
+    GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition = 0
     EXIT FUNCTION
 END FUNCTION
 

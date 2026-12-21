@@ -98,33 +98,33 @@ FUNCTION PathFindingInfo__m_getPathFinder_0&& (this AS _INTEGER64)
     PathFindingInfo__m_getPathFinder_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PathFindingInfo__m_addStartPathFindingNode_1__pO&& (this AS _INTEGER64, p_startPathFindingNode AS _INTEGER64)
+FUNCTION PathFindingInfo__m_addStartPathFindingNode_1__pO__xPathFindingNode&& (this AS _INTEGER64, p_startPathFindingNode AS _INTEGER64)
     DIM l_startPathFindingNode AS _INTEGER64
     l_startPathFindingNode = p_startPathFindingNode
-        jdis = jm_add_1__hO(PathFindingInfo__uget_startPathFindingNodeList((this)), (l_startPathFindingNode))
+        jdis = jm_add_1__hO__xPathFindingNode(PathFindingInfo__uget_startPathFindingNodeList((this)), (l_startPathFindingNode))
         IF (jexc <> 0) THEN
-            PathFindingInfo__m_addStartPathFindingNode_1__pO = 0
+            PathFindingInfo__m_addStartPathFindingNode_1__pO__xPathFindingNode = 0
             EXIT FUNCTION
         END IF
-    PathFindingInfo__m_addStartPathFindingNode_1__pO = 0
+    PathFindingInfo__m_addStartPathFindingNode_1__pO__xPathFindingNode = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PathFindingInfo__m_addEndPathFindingNode_1__pO&& (this AS _INTEGER64, p_endPathFindingNode AS _INTEGER64)
+FUNCTION PathFindingInfo__m_addEndPathFindingNode_1__pO__xPathFindingNode&& (this AS _INTEGER64, p_endPathFindingNode AS _INTEGER64)
     DIM l_endPathFindingNode AS _INTEGER64
     l_endPathFindingNode = p_endPathFindingNode
-        jdis = jm_add_1__hO(PathFindingInfo__uget_endPathFindingNodeList((this)), (l_endPathFindingNode))
+        jdis = jm_add_1__hO__xPathFindingNode(PathFindingInfo__uget_endPathFindingNodeList((this)), (l_endPathFindingNode))
         IF (jexc <> 0) THEN
-            PathFindingInfo__m_addEndPathFindingNode_1__pO = 0
+            PathFindingInfo__m_addEndPathFindingNode_1__pO__xPathFindingNode = 0
             EXIT FUNCTION
         END IF
-    PathFindingInfo__m_addEndPathFindingNode_1__pO = 0
+    PathFindingInfo__m_addEndPathFindingNode_1__pO__xPathFindingNode = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PathFindingInfo__m_setPathFinder_1__pO&& (this AS _INTEGER64, p_pathFinder AS _INTEGER64)
+FUNCTION PathFindingInfo__m_setPathFinder_1__pO__xGeographicPathFinderBase&& (this AS _INTEGER64, p_pathFinder AS _INTEGER64)
     DIM l_pathFinder AS _INTEGER64
     l_pathFinder = p_pathFinder
         jdis = PathFindingInfo__uset_pathFinder((this), (l_pathFinder))
-    PathFindingInfo__m_setPathFinder_1__pO = 0
+    PathFindingInfo__m_setPathFinder_1__pO__xGeographicPathFinderBase = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PathFindingInfo__m_getPathFindingNodeCostInfoFactoryInterface_0&& (this AS _INTEGER64)

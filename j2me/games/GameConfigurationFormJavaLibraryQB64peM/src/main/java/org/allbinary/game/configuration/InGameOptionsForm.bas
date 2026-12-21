@@ -105,7 +105,7 @@ FUNCTION InGameOptionsForm__init_4&& (this AS _INTEGER64, p_commandListener AS _
             InGameOptionsForm__init_4 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_initCommands_1__hO((this), (l_commandListener))
+        jdis = jm_initCommands_1__hO__xCommandListener((this), (l_commandListener))
         IF (jexc <> 0) THEN
             InGameOptionsForm__init_4 = 0
             EXIT FUNCTION
@@ -125,30 +125,30 @@ FUNCTION InGameOptionsForm__new_4&& (p_commandListener AS _INTEGER64, p_title AS
     InGameOptionsForm__new_4 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InGameOptionsForm__m_initCommands_1__pO&& (this AS _INTEGER64, p_cmdListener AS _INTEGER64)
+FUNCTION InGameOptionsForm__m_initCommands_1__pO__xCommandListener&& (this AS _INTEGER64, p_cmdListener AS _INTEGER64)
     DIM l_cmdListener AS _INTEGER64
     l_cmdListener = p_cmdListener
         jdis = jm_removeAllCommands_0((this))
         IF (jexc <> 0) THEN
-            InGameOptionsForm__m_initCommands_1__pO = 0
+            InGameOptionsForm__m_initCommands_1__pO__xCommandListener = 0
             EXIT FUNCTION
         END IF
         jdis = jm_addCommand_1__hU((this), jgetf_CLOSE_AND_SHOW_GAME_CANVAS(GameCommandsFactory__s_getInstance_0))
         IF (jexc <> 0) THEN
-            InGameOptionsForm__m_initCommands_1__pO = 0
+            InGameOptionsForm__m_initCommands_1__pO__xCommandListener = 0
             EXIT FUNCTION
         END IF
         jdis = jm_addCommand_1__hO((this), InGameOptionsForm__sget_DEFAULT)
         IF (jexc <> 0) THEN
-            InGameOptionsForm__m_initCommands_1__pO = 0
+            InGameOptionsForm__m_initCommands_1__pO__xCommandListener = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setCommandListener_1__hO((this), (l_cmdListener))
+        jdis = jm_setCommandListener_1__hO__xCommandListener((this), (l_cmdListener))
         IF (jexc <> 0) THEN
-            InGameOptionsForm__m_initCommands_1__pO = 0
+            InGameOptionsForm__m_initCommands_1__pO__xCommandListener = 0
             EXIT FUNCTION
         END IF
-    InGameOptionsForm__m_initCommands_1__pO = 0
+    InGameOptionsForm__m_initCommands_1__pO__xCommandListener = 0
     EXIT FUNCTION
 END FUNCTION
 

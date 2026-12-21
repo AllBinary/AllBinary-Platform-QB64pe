@@ -75,7 +75,7 @@ FUNCTION TileLayerPositionIntoViewPositionUtil__s_init_2__pOO&& (p_gameCanvasInt
             TileLayerPositionIntoViewPositionUtil__s_init_2__pOO = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setTiledLayer_1__hO((l_viewPosition), (l_tiledLayer))
+        jdis = jm_setTiledLayer_1__hO__xAllBinaryTiledLayer((l_viewPosition), (l_tiledLayer))
         IF (jexc <> 0) THEN
             TileLayerPositionIntoViewPositionUtil__s_init_2__pOO = 0
             EXIT FUNCTION

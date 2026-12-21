@@ -51,16 +51,16 @@ FUNCTION HorizontalRotationManeuverAIFactory__new_0&&
     HorizontalRotationManeuverAIFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HorizontalRotationManeuverAIFactory__m_getInstance_3__pOOO&& (this AS _INTEGER64, p_hashtable AS _INTEGER64, p_ownerLayerInterface AS _INTEGER64, p_gameInput AS _INTEGER64)
+FUNCTION HorizontalRotationManeuverAIFactory__m_getInstance_3__pOOO__xABHashtable_AllBinaryLayer_GameInput&& (this AS _INTEGER64, p_hashtable AS _INTEGER64, p_ownerLayerInterface AS _INTEGER64, p_gameInput AS _INTEGER64)
     DIM l_hashtable AS _INTEGER64
     DIM l_ownerLayerInterface AS _INTEGER64
     DIM l_gameInput AS _INTEGER64
     l_hashtable = p_hashtable
     l_ownerLayerInterface = p_ownerLayerInterface
     l_gameInput = p_gameInput
-        HorizontalRotationManeuverAIFactory__m_getInstance_3__pOOO = HorizontaRotationManeuverAI__new_2((l_ownerLayerInterface), (l_gameInput))
+        HorizontalRotationManeuverAIFactory__m_getInstance_3__pOOO__xABHashtable_AllBinaryLayer_GameInput = HorizontaRotationManeuverAI__new_2((l_ownerLayerInterface), (l_gameInput))
         EXIT FUNCTION
-    HorizontalRotationManeuverAIFactory__m_getInstance_3__pOOO = 0
+    HorizontalRotationManeuverAIFactory__m_getInstance_3__pOOO__xABHashtable_AllBinaryLayer_GameInput = 0
     EXIT FUNCTION
 END FUNCTION
 

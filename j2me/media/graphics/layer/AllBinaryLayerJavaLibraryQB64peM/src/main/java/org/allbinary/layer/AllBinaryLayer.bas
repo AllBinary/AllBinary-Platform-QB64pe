@@ -207,27 +207,27 @@ FUNCTION AllBinaryLayer__m_isVisible_0&& (this AS _INTEGER64)
     AllBinaryLayer__m_isVisible_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryLayer__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION AllBinaryLayer__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-        jdis = Layer__m_paint_1__hO((this), (l_graphics))
+        jdis = Layer__m_paint_1__hO__xGraphics((this), (l_graphics))
         IF (jexc <> 0) THEN
-            AllBinaryLayer__m_paint_1__pO = 0
+            AllBinaryLayer__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    AllBinaryLayer__m_paint_1__pO = 0
+    AllBinaryLayer__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryLayer__m_onChangeEvent_1__pO&& (this AS _INTEGER64, p_layerManagerEvent AS _INTEGER64)
+FUNCTION AllBinaryLayer__m_onChangeEvent_1__pO__xViewPositionEvent&& (this AS _INTEGER64, p_layerManagerEvent AS _INTEGER64)
     DIM l_layerManagerEvent AS _INTEGER64
     l_layerManagerEvent = p_layerManagerEvent
-    AllBinaryLayer__m_onChangeEvent_1__pO = 0
+    AllBinaryLayer__m_onChangeEvent_1__pO__xViewPositionEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryLayer__m_paintThreed_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION AllBinaryLayer__m_paintThreed_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    AllBinaryLayer__m_paintThreed_1__pO = 0
+    AllBinaryLayer__m_paintThreed_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryLayer__m_release_0&& (this AS _INTEGER64)
@@ -296,11 +296,11 @@ FUNCTION AllBinaryLayer__m_getViewPosition_0&& (this AS _INTEGER64)
     AllBinaryLayer__m_getViewPosition_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryLayer__m_setViewPosition_1__pO&& (this AS _INTEGER64, p_viewPosition AS _INTEGER64)
+FUNCTION AllBinaryLayer__m_setViewPosition_1__pO__xViewPositionBase&& (this AS _INTEGER64, p_viewPosition AS _INTEGER64)
     DIM l_viewPosition AS _INTEGER64
     l_viewPosition = p_viewPosition
         jdis = AllBinaryLayer__uset_viewPosition((this), (l_viewPosition))
-    AllBinaryLayer__m_setViewPosition_1__pO = 0
+    AllBinaryLayer__m_setViewPosition_1__pO__xViewPositionBase = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryLayer__m_getGroupInterface_0&& (this AS _INTEGER64)
@@ -351,7 +351,7 @@ FUNCTION AllBinaryLayer__m_getMultiPlayerType_0&& (this AS _INTEGER64)
     AllBinaryLayer__m_getMultiPlayerType_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryLayer__m_toStringAppend_1__pO&& (this AS _INTEGER64, p_stringBuffer AS _INTEGER64)
+FUNCTION AllBinaryLayer__m_toStringAppend_1__pO__xStringMaker&& (this AS _INTEGER64, p_stringBuffer AS _INTEGER64)
     DIM l_stringBuffer AS _INTEGER64
     DIM l_commonSeps AS _INTEGER64
     DIM l_positionStrings AS _INTEGER64
@@ -359,115 +359,115 @@ FUNCTION AllBinaryLayer__m_toStringAppend_1__pO&& (this AS _INTEGER64, p_stringB
     l_stringBuffer = p_stringBuffer
         l_commonSeps = CommonSeps__s_getInstance_0
         IF (jexc <> 0) THEN
-            AllBinaryLayer__m_toStringAppend_1__pO = 0
+            AllBinaryLayer__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         l_positionStrings = PositionStrings__s_getInstance_0
         IF (jexc <> 0) THEN
-            AllBinaryLayer__m_toStringAppend_1__pO = 0
+            AllBinaryLayer__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         l_commonLabels = CommonLabels__s_getInstance_0
         IF (jexc <> 0) THEN
-            AllBinaryLayer__m_toStringAppend_1__pO = 0
+            AllBinaryLayer__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jm_getName_0((this)))
         IF (jexc <> 0) THEN
-            AllBinaryLayer__m_toStringAppend_1__pO = 0
+            AllBinaryLayer__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_COLON((l_commonSeps)))
         IF (jexc <> 0) THEN
-            AllBinaryLayer__m_toStringAppend_1__pO = 0
+            AllBinaryLayer__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1((l_stringBuffer), jr_strOf(AllBinaryLayer__sget_TYPE))
         IF (jexc <> 0) THEN
-            AllBinaryLayer__m_toStringAppend_1__pO = 0
+            AllBinaryLayer__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         jdis = jm_appendint_1__hI((l_stringBuffer), jm_getType_0((this)))
         IF (jexc <> 0) THEN
-            AllBinaryLayer__m_toStringAppend_1__pO = 0
+            AllBinaryLayer__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_SPACE((l_commonSeps)))
         IF (jexc <> 0) THEN
-            AllBinaryLayer__m_toStringAppend_1__pO = 0
+            AllBinaryLayer__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_X_LABEL((l_positionStrings)))
         IF (jexc <> 0) THEN
-            AllBinaryLayer__m_toStringAppend_1__pO = 0
+            AllBinaryLayer__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         jdis = jm_appendint_1__hI((l_stringBuffer), jm_getXP_0((this)))
         IF (jexc <> 0) THEN
-            AllBinaryLayer__m_toStringAppend_1__pO = 0
+            AllBinaryLayer__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_SPACE((l_commonSeps)))
         IF (jexc <> 0) THEN
-            AllBinaryLayer__m_toStringAppend_1__pO = 0
+            AllBinaryLayer__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_Y_LABEL((l_positionStrings)))
         IF (jexc <> 0) THEN
-            AllBinaryLayer__m_toStringAppend_1__pO = 0
+            AllBinaryLayer__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         jdis = jm_appendint_1__hI((l_stringBuffer), jm_getYP_0((this)))
         IF (jexc <> 0) THEN
-            AllBinaryLayer__m_toStringAppend_1__pO = 0
+            AllBinaryLayer__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_SPACE((l_commonSeps)))
         IF (jexc <> 0) THEN
-            AllBinaryLayer__m_toStringAppend_1__pO = 0
+            AllBinaryLayer__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_Z_LABEL((l_positionStrings)))
         IF (jexc <> 0) THEN
-            AllBinaryLayer__m_toStringAppend_1__pO = 0
+            AllBinaryLayer__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         jdis = jm_appendint_1__hI((l_stringBuffer), jm_getZP_0((this)))
         IF (jexc <> 0) THEN
-            AllBinaryLayer__m_toStringAppend_1__pO = 0
+            AllBinaryLayer__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_SPACE((l_commonSeps)))
         IF (jexc <> 0) THEN
-            AllBinaryLayer__m_toStringAppend_1__pO = 0
+            AllBinaryLayer__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_WIDTH_LABEL((l_commonLabels)))
         IF (jexc <> 0) THEN
-            AllBinaryLayer__m_toStringAppend_1__pO = 0
+            AllBinaryLayer__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         jdis = jm_appendint_1__hI((l_stringBuffer), jm_getWidth_0((this)))
         IF (jexc <> 0) THEN
-            AllBinaryLayer__m_toStringAppend_1__pO = 0
+            AllBinaryLayer__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_SPACE((l_commonSeps)))
         IF (jexc <> 0) THEN
-            AllBinaryLayer__m_toStringAppend_1__pO = 0
+            AllBinaryLayer__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_HEIGHT_LABEL((l_commonLabels)))
         IF (jexc <> 0) THEN
-            AllBinaryLayer__m_toStringAppend_1__pO = 0
+            AllBinaryLayer__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         jdis = jm_appendint_1__hI((l_stringBuffer), jm_getHeight_0((this)))
         IF (jexc <> 0) THEN
-            AllBinaryLayer__m_toStringAppend_1__pO = 0
+            AllBinaryLayer__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
-    AllBinaryLayer__m_toStringAppend_1__pO = 0
+    AllBinaryLayer__m_toStringAppend_1__pO__xStringMaker = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryLayer__m_toString_0&& (this AS _INTEGER64)
@@ -477,7 +477,7 @@ FUNCTION AllBinaryLayer__m_toString_0&& (this AS _INTEGER64)
             AllBinaryLayer__m_toString_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_toStringAppend_1__hO((this), (l_stringBuffer))
+        jdis = jm_toStringAppend_1__hO__xStringMaker((this), (l_stringBuffer))
         IF (jexc <> 0) THEN
             AllBinaryLayer__m_toString_0 = 0
             EXIT FUNCTION

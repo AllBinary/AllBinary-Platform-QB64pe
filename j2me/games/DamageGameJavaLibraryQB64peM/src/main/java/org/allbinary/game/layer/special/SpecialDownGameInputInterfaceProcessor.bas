@@ -54,17 +54,17 @@ FUNCTION SpecialDownGameInputInterfaceProcessor__new_1&& (p_collidableDestroyabl
     SpecialDownGameInputInterfaceProcessor__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SpecialDownGameInputInterfaceProcessor__m_processEvent_2__pOO&& (this AS _INTEGER64, p_allbinaryLayerManager AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
+FUNCTION SpecialDownGameInputInterfaceProcessor__m_processEvent_2__pOO__xAllBinaryLayerManager_GameKeyEvent&& (this AS _INTEGER64, p_allbinaryLayerManager AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
     DIM l_allbinaryLayerManager AS _INTEGER64
     DIM l_gameKeyEvent AS _INTEGER64
     l_allbinaryLayerManager = p_allbinaryLayerManager
     l_gameKeyEvent = p_gameKeyEvent
         jdis = jm_down_0(SpecialDownGameInputInterfaceProcessor__uget_specialGameInputInterface((this)))
         IF (jexc <> 0) THEN
-            SpecialDownGameInputInterfaceProcessor__m_processEvent_2__pOO = 0
+            SpecialDownGameInputInterfaceProcessor__m_processEvent_2__pOO__xAllBinaryLayerManager_GameKeyEvent = 0
             EXIT FUNCTION
         END IF
-    SpecialDownGameInputInterfaceProcessor__m_processEvent_2__pOO = 0
+    SpecialDownGameInputInterfaceProcessor__m_processEvent_2__pOO__xAllBinaryLayerManager_GameKeyEvent = 0
     EXIT FUNCTION
 END FUNCTION
 

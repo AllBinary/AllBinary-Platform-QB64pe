@@ -35,7 +35,7 @@ FUNCTION AbFileOutputStream__s_createFromAbFile_1__pO&& (p_file AS _INTEGER64)
     DIM l_file AS _INTEGER64
     jdis = AbFileOutputStream__clinit
     l_file = p_file
-        AbFileOutputStream__s_createFromAbFile_1__pO = AbFileOutputStream__new_1(FileOutputStream__new_1(AbFileNativeUtil__s_get_1__hO((l_file))))
+        AbFileOutputStream__s_createFromAbFile_1__pO = AbFileOutputStream__new_1(FileOutputStream__new_1(AbFileNativeUtil__s_get_1__hO__xAbFile((l_file))))
         EXIT FUNCTION
     AbFileOutputStream__s_createFromAbFile_1__pO = 0
     EXIT FUNCTION
@@ -111,30 +111,30 @@ FUNCTION AbFileOutputStream__m_getChannel_0&& (this AS _INTEGER64)
     AbFileOutputStream__m_getChannel_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AbFileOutputStream__m_write_1__pA&& (this AS _INTEGER64, p_buffer AS _INTEGER64)
+FUNCTION AbFileOutputStream__m_write_1__pA__xbyteA&& (this AS _INTEGER64, p_buffer AS _INTEGER64)
     DIM l_buffer AS _INTEGER64
     l_buffer = p_buffer
-        jdis = jm_write_1__hA(AbFileOutputStream__uget_fileOutputStream((this)), (l_buffer))
+        jdis = jm_write_1__hA__xbyteA(AbFileOutputStream__uget_fileOutputStream((this)), (l_buffer))
         IF (jexc <> 0) THEN
-            AbFileOutputStream__m_write_1__pA = 0
+            AbFileOutputStream__m_write_1__pA__xbyteA = 0
             EXIT FUNCTION
         END IF
-    AbFileOutputStream__m_write_1__pA = 0
+    AbFileOutputStream__m_write_1__pA__xbyteA = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AbFileOutputStream__m_write_3__pAII&& (this AS _INTEGER64, p_buffer AS _INTEGER64, p_offset AS _INTEGER64, p_count AS _INTEGER64)
+FUNCTION AbFileOutputStream__m_write_3__pAII__xbyteA_int_int&& (this AS _INTEGER64, p_buffer AS _INTEGER64, p_offset AS _INTEGER64, p_count AS _INTEGER64)
     DIM l_buffer AS _INTEGER64
     DIM l_offset AS _INTEGER64
     DIM l_count AS _INTEGER64
     l_buffer = p_buffer
     l_offset = p_offset
     l_count = p_count
-        jdis = jm_write_3__hAII(AbFileOutputStream__uget_fileOutputStream((this)), (l_buffer), (l_offset), (l_count))
+        jdis = jm_write_3__hAII__xbyteA_int_int(AbFileOutputStream__uget_fileOutputStream((this)), (l_buffer), (l_offset), (l_count))
         IF (jexc <> 0) THEN
-            AbFileOutputStream__m_write_3__pAII = 0
+            AbFileOutputStream__m_write_3__pAII__xbyteA_int_int = 0
             EXIT FUNCTION
         END IF
-    AbFileOutputStream__m_write_3__pAII = 0
+    AbFileOutputStream__m_write_3__pAII__xbyteA_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbFileOutputStream__m_write_1__pI&& (this AS _INTEGER64, p_b AS _INTEGER64)

@@ -64,58 +64,58 @@ FUNCTION HighScoresCanvasInputProcessor__m_close_0&& (this AS _INTEGER64)
     HighScoresCanvasInputProcessor__m_close_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HighScoresCanvasInputProcessor__m_onPressGameKeyEvent_1__pO&& (this AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
+FUNCTION HighScoresCanvasInputProcessor__m_onPressGameKeyEvent_1__pO__xGameKeyEvent&& (this AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
     DIM l_gameKeyEvent AS _INTEGER64
     l_gameKeyEvent = p_gameKeyEvent
-        jdis = PlayerGameInput__m_onPressGameKeyEvent_1__hO((this), (l_gameKeyEvent))
+        jdis = PlayerGameInput__m_onPressGameKeyEvent_1__hO__xGameKeyEvent((this), (l_gameKeyEvent))
         IF (jexc <> 0) THEN
-            HighScoresCanvasInputProcessor__m_onPressGameKeyEvent_1__pO = 0
+            HighScoresCanvasInputProcessor__m_onPressGameKeyEvent_1__pO__xGameKeyEvent = 0
             EXIT FUNCTION
         END IF
         jdis = jm_update_0((this))
         IF (jexc <> 0) THEN
-            HighScoresCanvasInputProcessor__m_onPressGameKeyEvent_1__pO = 0
+            HighScoresCanvasInputProcessor__m_onPressGameKeyEvent_1__pO__xGameKeyEvent = 0
             EXIT FUNCTION
         END IF
-    HighScoresCanvasInputProcessor__m_onPressGameKeyEvent_1__pO = 0
+    HighScoresCanvasInputProcessor__m_onPressGameKeyEvent_1__pO__xGameKeyEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HighScoresCanvasInputProcessor__m_onDownGameKeyEvent_1__pO&& (this AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
+FUNCTION HighScoresCanvasInputProcessor__m_onDownGameKeyEvent_1__pO__xGameKeyEvent&& (this AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
     DIM l_gameKeyEvent AS _INTEGER64
     l_gameKeyEvent = p_gameKeyEvent
-        jdis = PlayerGameInput__m_onDownGameKeyEvent_1__hO((this), (l_gameKeyEvent))
+        jdis = PlayerGameInput__m_onDownGameKeyEvent_1__hO__xGameKeyEvent((this), (l_gameKeyEvent))
         IF (jexc <> 0) THEN
-            HighScoresCanvasInputProcessor__m_onDownGameKeyEvent_1__pO = 0
+            HighScoresCanvasInputProcessor__m_onDownGameKeyEvent_1__pO__xGameKeyEvent = 0
             EXIT FUNCTION
         END IF
         jdis = jm_update_0((this))
         IF (jexc <> 0) THEN
-            HighScoresCanvasInputProcessor__m_onDownGameKeyEvent_1__pO = 0
+            HighScoresCanvasInputProcessor__m_onDownGameKeyEvent_1__pO__xGameKeyEvent = 0
             EXIT FUNCTION
         END IF
-    HighScoresCanvasInputProcessor__m_onDownGameKeyEvent_1__pO = 0
+    HighScoresCanvasInputProcessor__m_onDownGameKeyEvent_1__pO__xGameKeyEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HighScoresCanvasInputProcessor__m_onUpGameKeyEvent_1__pO&& (this AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
+FUNCTION HighScoresCanvasInputProcessor__m_onUpGameKeyEvent_1__pO__xGameKeyEvent&& (this AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
     DIM l_gameKeyEvent AS _INTEGER64
     l_gameKeyEvent = p_gameKeyEvent
-        jdis = PlayerGameInput__m_onUpGameKeyEvent_1__hO((this), (l_gameKeyEvent))
+        jdis = PlayerGameInput__m_onUpGameKeyEvent_1__hO__xGameKeyEvent((this), (l_gameKeyEvent))
         IF (jexc <> 0) THEN
-            HighScoresCanvasInputProcessor__m_onUpGameKeyEvent_1__pO = 0
+            HighScoresCanvasInputProcessor__m_onUpGameKeyEvent_1__pO__xGameKeyEvent = 0
             EXIT FUNCTION
         END IF
         jdis = jm_update_0((this))
         IF (jexc <> 0) THEN
-            HighScoresCanvasInputProcessor__m_onUpGameKeyEvent_1__pO = 0
+            HighScoresCanvasInputProcessor__m_onUpGameKeyEvent_1__pO__xGameKeyEvent = 0
             EXIT FUNCTION
         END IF
-    HighScoresCanvasInputProcessor__m_onUpGameKeyEvent_1__pO = 0
+    HighScoresCanvasInputProcessor__m_onUpGameKeyEvent_1__pO__xGameKeyEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HighScoresCanvasInputProcessor__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION HighScoresCanvasInputProcessor__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    HighScoresCanvasInputProcessor__m_paint_1__pO = 0
+    HighScoresCanvasInputProcessor__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HighScoresCanvasInputProcessor__m_getHighScoresCanvas_0&& (this AS _INTEGER64)

@@ -77,55 +77,55 @@ FUNCTION InputAutomationRobotBundleActivator__m_init_0&& (this AS _INTEGER64)
     InputAutomationRobotBundleActivator__m_init_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationRobotBundleActivator__m_registerAsService_1__pO&& (this AS _INTEGER64, p_bundleContext AS _INTEGER64)
+FUNCTION InputAutomationRobotBundleActivator__m_registerAsService_1__pO__xBundleContext&& (this AS _INTEGER64, p_bundleContext AS _INTEGER64)
     DIM l_bundleContext AS _INTEGER64
     l_bundleContext = p_bundleContext
         jdis = OSGIActivatorUtil__s_registerAsService_3__hOOS((l_bundleContext), InputAutomationRobotBundleActivator__u_getServiceFactory_0((this)), jm_getName_0(jr_str("InputAutomationRobotServiceInterface")))
         IF (jexc <> 0) THEN
-            InputAutomationRobotBundleActivator__m_registerAsService_1__pO = 0
+            InputAutomationRobotBundleActivator__m_registerAsService_1__pO__xBundleContext = 0
             EXIT FUNCTION
         END IF
-    InputAutomationRobotBundleActivator__m_registerAsService_1__pO = 0
+    InputAutomationRobotBundleActivator__m_registerAsService_1__pO__xBundleContext = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationRobotBundleActivator__m_getInputAutomationRobotChangeListener_1__pO&& (this AS _INTEGER64, p_context AS _INTEGER64)
+FUNCTION InputAutomationRobotBundleActivator__m_getInputAutomationRobotChangeListener_1__pO__xBundleContext&& (this AS _INTEGER64, p_context AS _INTEGER64)
     DIM l_context AS _INTEGER64
     DIM l_serviceReference AS _INTEGER64
     DIM l_inputAutomationRobotChangeListener AS _INTEGER64
     l_context = p_context
         l_serviceReference = jm_getServiceReference_1__hS((l_context), jm_getName_0(jr_str("InputAutomationRobotChangeListener")))
         IF (jexc <> 0) THEN
-            InputAutomationRobotBundleActivator__m_getInputAutomationRobotChangeListener_1__pO = 0
+            InputAutomationRobotBundleActivator__m_getInputAutomationRobotChangeListener_1__pO__xBundleContext = 0
             EXIT FUNCTION
         END IF
         IF (l_serviceReference <> 0) THEN
-            l_inputAutomationRobotChangeListener = jm_getService_1__hO((l_context), (l_serviceReference))
+            l_inputAutomationRobotChangeListener = jm_getService_1__hO__xServiceReference((l_context), (l_serviceReference))
             IF (jexc <> 0) THEN
-                InputAutomationRobotBundleActivator__m_getInputAutomationRobotChangeListener_1__pO = 0
+                InputAutomationRobotBundleActivator__m_getInputAutomationRobotChangeListener_1__pO__xBundleContext = 0
                 EXIT FUNCTION
             END IF
             IF (l_inputAutomationRobotChangeListener = 0) THEN
                 jdis = jthrow(Exception__new_1(jr_str("No Service For ServiceReference")))
             IF (jexc <> 0) THEN
-                InputAutomationRobotBundleActivator__m_getInputAutomationRobotChangeListener_1__pO = 0
+                InputAutomationRobotBundleActivator__m_getInputAutomationRobotChangeListener_1__pO__xBundleContext = 0
                 EXIT FUNCTION
             END IF
             END IF
-            InputAutomationRobotBundleActivator__m_getInputAutomationRobotChangeListener_1__pO = l_inputAutomationRobotChangeListener
+            InputAutomationRobotBundleActivator__m_getInputAutomationRobotChangeListener_1__pO__xBundleContext = l_inputAutomationRobotChangeListener
             EXIT FUNCTION
         ELSE
             jdis = jm_putF_3__hSOS(InputAutomationRobotBundleActivator__uget_logUtil((this)), jr_concat(jr_str("No ServiceReference: "), jm_getName_0(jr_str("InputAutomationRobotChangeListener"))), (this), jr_str("getInputAutomationRobotChangeListener"))
             IF (jexc <> 0) THEN
-                InputAutomationRobotBundleActivator__m_getInputAutomationRobotChangeListener_1__pO = 0
+                InputAutomationRobotBundleActivator__m_getInputAutomationRobotChangeListener_1__pO__xBundleContext = 0
                 EXIT FUNCTION
             END IF
-            InputAutomationRobotBundleActivator__m_getInputAutomationRobotChangeListener_1__pO = 0
+            InputAutomationRobotBundleActivator__m_getInputAutomationRobotChangeListener_1__pO__xBundleContext = 0
             EXIT FUNCTION
         END IF
-    InputAutomationRobotBundleActivator__m_getInputAutomationRobotChangeListener_1__pO = 0
+    InputAutomationRobotBundleActivator__m_getInputAutomationRobotChangeListener_1__pO__xBundleContext = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationRobotBundleActivator__m_addRobots_1__pO&& (this AS _INTEGER64, p_context AS _INTEGER64)
+FUNCTION InputAutomationRobotBundleActivator__m_addRobots_1__pO__xBundleContext&& (this AS _INTEGER64, p_context AS _INTEGER64)
     DIM l_context AS _INTEGER64
     DIM l_inputAutomationRobotChangeListener AS _INTEGER64
     DIM l_index AS _INTEGER64
@@ -138,7 +138,7 @@ FUNCTION InputAutomationRobotBundleActivator__m_addRobots_1__pO&& (this AS _INTE
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_inputAutomationRobotChangeListener = jm_getInputAutomationRobotChangeListener_1__hO((this), (l_context))
+            l_inputAutomationRobotChangeListener = jm_getInputAutomationRobotChangeListener_1__hO__xBundleContext((this), (l_context))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -158,7 +158,7 @@ FUNCTION InputAutomationRobotBundleActivator__m_addRobots_1__pO&& (this AS _INTE
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_onAdd_1__hO((l_inputAutomationRobotChangeListener), (l_inputAutomationRobotChangeEvent))
+                    jdis = jm_onAdd_1__hO__xInputAutomationRobotChangeEvent((l_inputAutomationRobotChangeListener), (l_inputAutomationRobotChangeEvent))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -174,18 +174,18 @@ FUNCTION InputAutomationRobotBundleActivator__m_addRobots_1__pO&& (this AS _INTE
             jexc = 0
             jdis = jm_putF_3__hSOS(InputAutomationRobotBundleActivator__uget_logUtil((this)), jgetf_EXCEPTION(InputAutomationRobotBundleActivator__uget_commonStrings((this))), (this), jr_str("addModules"))
             IF (jexc <> 0) THEN
-                InputAutomationRobotBundleActivator__m_addRobots_1__pO = 0
+                InputAutomationRobotBundleActivator__m_addRobots_1__pO__xBundleContext = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            InputAutomationRobotBundleActivator__m_addRobots_1__pO = 0
+            InputAutomationRobotBundleActivator__m_addRobots_1__pO__xBundleContext = 0
             EXIT FUNCTION
         END IF
-    InputAutomationRobotBundleActivator__m_addRobots_1__pO = 0
+    InputAutomationRobotBundleActivator__m_addRobots_1__pO__xBundleContext = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationRobotBundleActivator__m_removeRobots_1__pO&& (this AS _INTEGER64, p_context AS _INTEGER64)
+FUNCTION InputAutomationRobotBundleActivator__m_removeRobots_1__pO__xBundleContext&& (this AS _INTEGER64, p_context AS _INTEGER64)
     DIM l_context AS _INTEGER64
     DIM l_inputAutomationRobotChangeListener AS _INTEGER64
     DIM l_index AS _INTEGER64
@@ -198,7 +198,7 @@ FUNCTION InputAutomationRobotBundleActivator__m_removeRobots_1__pO&& (this AS _I
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_inputAutomationRobotChangeListener = jm_getInputAutomationRobotChangeListener_1__hO((this), (l_context))
+            l_inputAutomationRobotChangeListener = jm_getInputAutomationRobotChangeListener_1__hO__xBundleContext((this), (l_context))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -218,7 +218,7 @@ FUNCTION InputAutomationRobotBundleActivator__m_removeRobots_1__pO&& (this AS _I
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_onRemove_1__hO((l_inputAutomationRobotChangeListener), (l_inputAutomationRobotChangeEvent))
+                    jdis = jm_onRemove_1__hO__xInputAutomationRobotChangeEvent((l_inputAutomationRobotChangeListener), (l_inputAutomationRobotChangeEvent))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -234,52 +234,52 @@ FUNCTION InputAutomationRobotBundleActivator__m_removeRobots_1__pO&& (this AS _I
             jexc = 0
             jdis = jm_putF_3__hSOS(InputAutomationRobotBundleActivator__uget_logUtil((this)), jgetf_EXCEPTION(InputAutomationRobotBundleActivator__uget_commonStrings((this))), (this), jr_str("removeRobots"))
             IF (jexc <> 0) THEN
-                InputAutomationRobotBundleActivator__m_removeRobots_1__pO = 0
+                InputAutomationRobotBundleActivator__m_removeRobots_1__pO__xBundleContext = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            InputAutomationRobotBundleActivator__m_removeRobots_1__pO = 0
+            InputAutomationRobotBundleActivator__m_removeRobots_1__pO__xBundleContext = 0
             EXIT FUNCTION
         END IF
-    InputAutomationRobotBundleActivator__m_removeRobots_1__pO = 0
+    InputAutomationRobotBundleActivator__m_removeRobots_1__pO__xBundleContext = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationRobotBundleActivator__m_start_1__pO&& (this AS _INTEGER64, p_context AS _INTEGER64)
+FUNCTION InputAutomationRobotBundleActivator__m_start_1__pO__xBundleContext&& (this AS _INTEGER64, p_context AS _INTEGER64)
     DIM l_context AS _INTEGER64
     l_context = p_context
         jdis = jm_putF_3__hSOS(InputAutomationRobotBundleActivator__uget_logUtil((this)), jgetf_START(InputAutomationRobotBundleActivator__uget_commonStrings((this))), (this), jgetf_START(InputAutomationRobotBundleActivator__uget_commonStrings((this))))
         IF (jexc <> 0) THEN
-            InputAutomationRobotBundleActivator__m_start_1__pO = 0
+            InputAutomationRobotBundleActivator__m_start_1__pO__xBundleContext = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addRobots_1__hO((this), (l_context))
+        jdis = jm_addRobots_1__hO__xBundleContext((this), (l_context))
         IF (jexc <> 0) THEN
-            InputAutomationRobotBundleActivator__m_start_1__pO = 0
+            InputAutomationRobotBundleActivator__m_start_1__pO__xBundleContext = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_registerAsService_1__hO((this), (l_context))
+        jdis = jm_registerAsService_1__hO__xBundleContext((this), (l_context))
         IF (jexc <> 0) THEN
-            InputAutomationRobotBundleActivator__m_start_1__pO = 0
+            InputAutomationRobotBundleActivator__m_start_1__pO__xBundleContext = 0
             EXIT FUNCTION
         END IF
-    InputAutomationRobotBundleActivator__m_start_1__pO = 0
+    InputAutomationRobotBundleActivator__m_start_1__pO__xBundleContext = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationRobotBundleActivator__m_stop_1__pO&& (this AS _INTEGER64, p_context AS _INTEGER64)
+FUNCTION InputAutomationRobotBundleActivator__m_stop_1__pO__xBundleContext&& (this AS _INTEGER64, p_context AS _INTEGER64)
     DIM l_context AS _INTEGER64
     l_context = p_context
         jdis = jm_putF_3__hSOS(InputAutomationRobotBundleActivator__uget_logUtil((this)), jr_str("Stop"), (this), jgetf_START(InputAutomationRobotBundleActivator__uget_commonStrings((this))))
         IF (jexc <> 0) THEN
-            InputAutomationRobotBundleActivator__m_stop_1__pO = 0
+            InputAutomationRobotBundleActivator__m_stop_1__pO__xBundleContext = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_removeRobots_1__hO((this), (l_context))
+        jdis = jm_removeRobots_1__hO__xBundleContext((this), (l_context))
         IF (jexc <> 0) THEN
-            InputAutomationRobotBundleActivator__m_stop_1__pO = 0
+            InputAutomationRobotBundleActivator__m_stop_1__pO__xBundleContext = 0
             EXIT FUNCTION
         END IF
-    InputAutomationRobotBundleActivator__m_stop_1__pO = 0
+    InputAutomationRobotBundleActivator__m_stop_1__pO__xBundleContext = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputAutomationRobotBundleActivator__m_getServiceFactory_0&& (this AS _INTEGER64)
@@ -288,11 +288,11 @@ FUNCTION InputAutomationRobotBundleActivator__m_getServiceFactory_0&& (this AS _
     InputAutomationRobotBundleActivator__m_getServiceFactory_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationRobotBundleActivator__m_setServiceFactory_1__pO&& (this AS _INTEGER64, p_serviceObject AS _INTEGER64)
+FUNCTION InputAutomationRobotBundleActivator__m_setServiceFactory_1__pO__xServiceFactory&& (this AS _INTEGER64, p_serviceObject AS _INTEGER64)
     DIM l_serviceObject AS _INTEGER64
     l_serviceObject = p_serviceObject
         jdis = InputAutomationRobotBundleActivator__uset_serviceFactory((this), (l_serviceObject))
-    InputAutomationRobotBundleActivator__m_setServiceFactory_1__pO = 0
+    InputAutomationRobotBundleActivator__m_setServiceFactory_1__pO__xServiceFactory = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputAutomationRobotBundleActivator__m_getInputRobotInterface_0&& (this AS _INTEGER64)
@@ -301,11 +301,11 @@ FUNCTION InputAutomationRobotBundleActivator__m_getInputRobotInterface_0&& (this
     InputAutomationRobotBundleActivator__m_getInputRobotInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationRobotBundleActivator__m_setInputRobotInterface_1__pA&& (this AS _INTEGER64, p_inputRobotInterface AS _INTEGER64)
+FUNCTION InputAutomationRobotBundleActivator__m_setInputRobotInterface_1__pA__xInputRobotInterfaceA&& (this AS _INTEGER64, p_inputRobotInterface AS _INTEGER64)
     DIM l_inputRobotInterface AS _INTEGER64
     l_inputRobotInterface = p_inputRobotInterface
         jdis = InputAutomationRobotBundleActivator__uset_inputRobotInterface((this), (l_inputRobotInterface))
-    InputAutomationRobotBundleActivator__m_setInputRobotInterface_1__pA = 0
+    InputAutomationRobotBundleActivator__m_setInputRobotInterface_1__pA__xInputRobotInterfaceA = 0
     EXIT FUNCTION
 END FUNCTION
 

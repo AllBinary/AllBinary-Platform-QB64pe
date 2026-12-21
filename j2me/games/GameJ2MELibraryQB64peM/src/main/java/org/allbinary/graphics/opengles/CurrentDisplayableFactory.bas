@@ -168,50 +168,50 @@ FUNCTION CurrentDisplayableFactory__new_0&&
     CurrentDisplayableFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CurrentDisplayableFactory__m_setMyCanvas_1__pO&& (this AS _INTEGER64, p_displayable AS _INTEGER64)
+FUNCTION CurrentDisplayableFactory__m_setMyCanvas_1__pO__xMyCanvas&& (this AS _INTEGER64, p_displayable AS _INTEGER64)
     DIM l_displayable AS _INTEGER64
     l_displayable = p_displayable
         IF jisa(jclass(CurrentDisplayableFactory__uget_displayable((this))), (jcid_MyCanvas)) THEN
-            IF (jm_hasChild_1__hO((l_displayable), CurrentDisplayableFactory__uget_displayable((this))) <> 0) THEN
-                jdis = PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("Child Displayable is already set for: ")), jm_toString_1__hO(CurrentDisplayableFactory__uget_stringUtil((this)), (l_displayable)))), (this), CurrentDisplayableFactory__uget_SET_DISPLAYABLE((this)))
+            IF (jm_hasChild_1__hO__xMyCanvas((l_displayable), CurrentDisplayableFactory__uget_displayable((this))) <> 0) THEN
+                jdis = PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("Child Displayable is already set for: ")), jm_toString_1__hO__xMyCanvas(CurrentDisplayableFactory__uget_stringUtil((this)), (l_displayable)))), (this), CurrentDisplayableFactory__uget_SET_DISPLAYABLE((this)))
                 IF (jexc <> 0) THEN
-                    CurrentDisplayableFactory__m_setMyCanvas_1__pO = 0
+                    CurrentDisplayableFactory__m_setMyCanvas_1__pO__xMyCanvas = 0
                     EXIT FUNCTION
                 END IF
-                CurrentDisplayableFactory__m_setMyCanvas_1__pO = 0
+                CurrentDisplayableFactory__m_setMyCanvas_1__pO__xMyCanvas = 0
                 EXIT FUNCTION
             END IF
         END IF
-        jdis = jm_setDisplayable_1__hO((this), (l_displayable))
+        jdis = jm_setDisplayable_1__hO__xMyCanvas((this), (l_displayable))
         IF (jexc <> 0) THEN
-            CurrentDisplayableFactory__m_setMyCanvas_1__pO = 0
+            CurrentDisplayableFactory__m_setMyCanvas_1__pO__xMyCanvas = 0
             EXIT FUNCTION
         END IF
-    CurrentDisplayableFactory__m_setMyCanvas_1__pO = 0
+    CurrentDisplayableFactory__m_setMyCanvas_1__pO__xMyCanvas = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CurrentDisplayableFactory__m_setDisplayable_1__pO&& (this AS _INTEGER64, p_displayable AS _INTEGER64)
+FUNCTION CurrentDisplayableFactory__m_setDisplayable_1__pO__xDisplayable&& (this AS _INTEGER64, p_displayable AS _INTEGER64)
     DIM l_displayable AS _INTEGER64
     l_displayable = p_displayable
         jdis = CurrentDisplayableFactory__uset_displayable((this), (l_displayable))
-        jdis = jm_setOpenGlReadydisplayable_1__hO((this), (l_displayable))
+        jdis = jm_setOpenGlReadydisplayable_1__hO__xDisplayable((this), (l_displayable))
         IF (jexc <> 0) THEN
-            CurrentDisplayableFactory__m_setDisplayable_1__pO = 0
+            CurrentDisplayableFactory__m_setDisplayable_1__pO__xDisplayable = 0
             EXIT FUNCTION
         END IF
-    CurrentDisplayableFactory__m_setDisplayable_1__pO = 0
+    CurrentDisplayableFactory__m_setDisplayable_1__pO__xDisplayable = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CurrentDisplayableFactory__m_setOpenGlReadydisplayable_1__pO&& (this AS _INTEGER64, p_openGlReadydisplayable AS _INTEGER64)
+FUNCTION CurrentDisplayableFactory__m_setOpenGlReadydisplayable_1__pO__xDisplayable&& (this AS _INTEGER64, p_openGlReadydisplayable AS _INTEGER64)
     DIM l_openGlReadydisplayable AS _INTEGER64
     l_openGlReadydisplayable = p_openGlReadydisplayable
         jdis = CurrentDisplayableFactory__uset_openGlReadydisplayable((this), (l_openGlReadydisplayable))
         jdis = jm_update_0((this))
         IF (jexc <> 0) THEN
-            CurrentDisplayableFactory__m_setOpenGlReadydisplayable_1__pO = 0
+            CurrentDisplayableFactory__m_setOpenGlReadydisplayable_1__pO__xDisplayable = 0
             EXIT FUNCTION
         END IF
-    CurrentDisplayableFactory__m_setOpenGlReadydisplayable_1__pO = 0
+    CurrentDisplayableFactory__m_setOpenGlReadydisplayable_1__pO__xDisplayable = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CurrentDisplayableFactory__m_getOpenGlReadydisplayable_0&& (this AS _INTEGER64)
@@ -220,29 +220,29 @@ FUNCTION CurrentDisplayableFactory__m_getOpenGlReadydisplayable_0&& (this AS _IN
     CurrentDisplayableFactory__m_getOpenGlReadydisplayable_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CurrentDisplayableFactory__m_setRunnable_1__pO&& (this AS _INTEGER64, p_runnable AS _INTEGER64)
+FUNCTION CurrentDisplayableFactory__m_setRunnable_1__pO__xGameRunnable&& (this AS _INTEGER64, p_runnable AS _INTEGER64)
     DIM l_runnable AS _INTEGER64
     l_runnable = p_runnable
-        jdis = PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, CurrentDisplayableFactory__uget_RUNNABLE((this))), jm_toString_1__hO(CurrentDisplayableFactory__uget_stringUtil((this)), (l_runnable)))), (this), CurrentDisplayableFactory__uget_SET_RUNNABLE((this)))
+        jdis = PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, CurrentDisplayableFactory__uget_RUNNABLE((this))), jm_toString_1__hO__xGameRunnable(CurrentDisplayableFactory__uget_stringUtil((this)), (l_runnable)))), (this), CurrentDisplayableFactory__uget_SET_RUNNABLE((this)))
         IF (jexc <> 0) THEN
-            CurrentDisplayableFactory__m_setRunnable_1__pO = 0
+            CurrentDisplayableFactory__m_setRunnable_1__pO__xGameRunnable = 0
             EXIT FUNCTION
         END IF
         jdis = CurrentDisplayableFactory__uset_runnable((this), (l_runnable))
         IF (CurrentDisplayableFactory__uget_usedRunnable((this)) <> CurrentDisplayableFactory__uget_runnable((this))) THEN
             jdis = jm_update_0((this))
             IF (jexc <> 0) THEN
-                CurrentDisplayableFactory__m_setRunnable_1__pO = 0
+                CurrentDisplayableFactory__m_setRunnable_1__pO__xGameRunnable = 0
                 EXIT FUNCTION
             END IF
         ELSE
-            jdis = PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, CurrentDisplayableFactory__uget_RUNNABLE_WAS_ALREADY_IN_USE((this))), jm_toString_1__hO(CurrentDisplayableFactory__uget_stringUtil((this)), (l_runnable)))), (this), CurrentDisplayableFactory__uget_SET_RUNNABLE((this)))
+            jdis = PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, CurrentDisplayableFactory__uget_RUNNABLE_WAS_ALREADY_IN_USE((this))), jm_toString_1__hO__xGameRunnable(CurrentDisplayableFactory__uget_stringUtil((this)), (l_runnable)))), (this), CurrentDisplayableFactory__uget_SET_RUNNABLE((this)))
             IF (jexc <> 0) THEN
-                CurrentDisplayableFactory__m_setRunnable_1__pO = 0
+                CurrentDisplayableFactory__m_setRunnable_1__pO__xGameRunnable = 0
                 EXIT FUNCTION
             END IF
         END IF
-    CurrentDisplayableFactory__m_setRunnable_1__pO = 0
+    CurrentDisplayableFactory__m_setRunnable_1__pO__xGameRunnable = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CurrentDisplayableFactory__m_clearRunnable_0&& (this AS _INTEGER64)
@@ -344,16 +344,16 @@ FUNCTION CurrentDisplayableFactory__m_getUsedRunnable_0&& (this AS _INTEGER64)
     CurrentDisplayableFactory__m_getUsedRunnable_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CurrentDisplayableFactory__m_setUsedRunnable_1__pO&& (this AS _INTEGER64, p_usedRunnable AS _INTEGER64)
+FUNCTION CurrentDisplayableFactory__m_setUsedRunnable_1__pO__xGameRunnable&& (this AS _INTEGER64, p_usedRunnable AS _INTEGER64)
     DIM l_usedRunnable AS _INTEGER64
     l_usedRunnable = p_usedRunnable
-        jdis = PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, CurrentDisplayableFactory__uget_RUNNABLE((this))), jm_toString_1__hO(CurrentDisplayableFactory__uget_stringUtil((this)), CurrentDisplayableFactory__uget_runnable((this)))), jgetf_COLON_SEP(CommonSeps__s_getInstance_0)), jm_toString_1__hO(CurrentDisplayableFactory__uget_stringUtil((this)), (l_usedRunnable)))), (this), CurrentDisplayableFactory__uget_SET_USED_RUNNABLE((this)))
+        jdis = PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, CurrentDisplayableFactory__uget_RUNNABLE((this))), jm_toString_1__hO(CurrentDisplayableFactory__uget_stringUtil((this)), CurrentDisplayableFactory__uget_runnable((this)))), jgetf_COLON_SEP(CommonSeps__s_getInstance_0)), jm_toString_1__hO__xGameRunnable(CurrentDisplayableFactory__uget_stringUtil((this)), (l_usedRunnable)))), (this), CurrentDisplayableFactory__uget_SET_USED_RUNNABLE((this)))
         IF (jexc <> 0) THEN
-            CurrentDisplayableFactory__m_setUsedRunnable_1__pO = 0
+            CurrentDisplayableFactory__m_setUsedRunnable_1__pO__xGameRunnable = 0
             EXIT FUNCTION
         END IF
         jdis = CurrentDisplayableFactory__uset_usedRunnable((this), (l_usedRunnable))
-    CurrentDisplayableFactory__m_setUsedRunnable_1__pO = 0
+    CurrentDisplayableFactory__m_setUsedRunnable_1__pO__xGameRunnable = 0
     EXIT FUNCTION
 END FUNCTION
 

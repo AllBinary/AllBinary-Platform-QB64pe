@@ -71,7 +71,7 @@ FUNCTION StoreFrontStatisticsComponent__new_1&& (p_transformInfoInterface AS _IN
     EXIT FUNCTION
 END FUNCTION
 FUNCTION StoreFrontStatisticsComponent__m_addDomNodeInterfaces_0&& (this AS _INTEGER64)
-        jdis = jm_addDomNodeInterface_1__hO((this), StoreFrontStatisticsComponent__uget_domNodeInterface((this)))
+        jdis = jm_addDomNodeInterface_1__hO__xDomNodeInterface((this), StoreFrontStatisticsComponent__uget_domNodeInterface((this)))
         IF (jexc <> 0) THEN
             StoreFrontStatisticsComponent__m_addDomNodeInterfaces_0 = 0
             EXIT FUNCTION

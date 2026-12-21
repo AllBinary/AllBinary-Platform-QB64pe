@@ -64,11 +64,11 @@ FUNCTION ActionScriptItemJPanel__m_getNewActionScriptInputJPanel_0&& (this AS _I
     ActionScriptItemJPanel__m_getNewActionScriptInputJPanel_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ActionScriptItemJPanel__m_setNewActionScriptInputJPanel_1__pO&& (this AS _INTEGER64, p_newActionScriptInputJPanel AS _INTEGER64)
+FUNCTION ActionScriptItemJPanel__m_setNewActionScriptInputJPanel_1__pO__xJPanel&& (this AS _INTEGER64, p_newActionScriptInputJPanel AS _INTEGER64)
     DIM l_newActionScriptInputJPanel AS _INTEGER64
     l_newActionScriptInputJPanel = p_newActionScriptInputJPanel
         jdis = ActionScriptItemJPanel__uset_newActionScriptInputJPanel((this), (l_newActionScriptInputJPanel))
-    ActionScriptItemJPanel__m_setNewActionScriptInputJPanel_1__pO = 0
+    ActionScriptItemJPanel__m_setNewActionScriptInputJPanel_1__pO__xJPanel = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ActionScriptItemJPanel__m_getRemoveJPanel_0&& (this AS _INTEGER64)
@@ -77,11 +77,11 @@ FUNCTION ActionScriptItemJPanel__m_getRemoveJPanel_0&& (this AS _INTEGER64)
     ActionScriptItemJPanel__m_getRemoveJPanel_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ActionScriptItemJPanel__m_setRemoveJPanel_1__pO&& (this AS _INTEGER64, p_removeJPanel AS _INTEGER64)
+FUNCTION ActionScriptItemJPanel__m_setRemoveJPanel_1__pO__xJPanel&& (this AS _INTEGER64, p_removeJPanel AS _INTEGER64)
     DIM l_removeJPanel AS _INTEGER64
     l_removeJPanel = p_removeJPanel
         jdis = ActionScriptItemJPanel__uset_removeJPanel((this), (l_removeJPanel))
-    ActionScriptItemJPanel__m_setRemoveJPanel_1__pO = 0
+    ActionScriptItemJPanel__m_setRemoveJPanel_1__pO__xJPanel = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ActionScriptItemJPanel__m_getScriptItemJPanel_0&& (this AS _INTEGER64)
@@ -90,11 +90,11 @@ FUNCTION ActionScriptItemJPanel__m_getScriptItemJPanel_0&& (this AS _INTEGER64)
     ActionScriptItemJPanel__m_getScriptItemJPanel_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ActionScriptItemJPanel__m_setScriptItemJPanel_1__pO&& (this AS _INTEGER64, p_scriptItemJPanel AS _INTEGER64)
+FUNCTION ActionScriptItemJPanel__m_setScriptItemJPanel_1__pO__xJPanel&& (this AS _INTEGER64, p_scriptItemJPanel AS _INTEGER64)
     DIM l_scriptItemJPanel AS _INTEGER64
     l_scriptItemJPanel = p_scriptItemJPanel
         jdis = ActionScriptItemJPanel__uset_scriptItemJPanel((this), (l_scriptItemJPanel))
-    ActionScriptItemJPanel__m_setScriptItemJPanel_1__pO = 0
+    ActionScriptItemJPanel__m_setScriptItemJPanel_1__pO__xJPanel = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ActionScriptItemJPanel__m_getNewActionScriptConditionJPanel_0&& (this AS _INTEGER64)
@@ -103,11 +103,11 @@ FUNCTION ActionScriptItemJPanel__m_getNewActionScriptConditionJPanel_0&& (this A
     ActionScriptItemJPanel__m_getNewActionScriptConditionJPanel_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ActionScriptItemJPanel__m_setNewActionScriptConditionJPanel_1__pO&& (this AS _INTEGER64, p_newActionScriptConditionJPanel AS _INTEGER64)
+FUNCTION ActionScriptItemJPanel__m_setNewActionScriptConditionJPanel_1__pO__xJPanel&& (this AS _INTEGER64, p_newActionScriptConditionJPanel AS _INTEGER64)
     DIM l_newActionScriptConditionJPanel AS _INTEGER64
     l_newActionScriptConditionJPanel = p_newActionScriptConditionJPanel
         jdis = ActionScriptItemJPanel__uset_newActionScriptConditionJPanel((this), (l_newActionScriptConditionJPanel))
-    ActionScriptItemJPanel__m_setNewActionScriptConditionJPanel_1__pO = 0
+    ActionScriptItemJPanel__m_setNewActionScriptConditionJPanel_1__pO__xJPanel = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ActionScriptItemJPanel__m_getChildActionScriptConditionJPanel_0&& (this AS _INTEGER64)
@@ -116,11 +116,11 @@ FUNCTION ActionScriptItemJPanel__m_getChildActionScriptConditionJPanel_0&& (this
     ActionScriptItemJPanel__m_getChildActionScriptConditionJPanel_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ActionScriptItemJPanel__m_setChildActionScriptConditionJPanel_1__pO&& (this AS _INTEGER64, p_childActionScriptConditionJPanel AS _INTEGER64)
+FUNCTION ActionScriptItemJPanel__m_setChildActionScriptConditionJPanel_1__pO__xJPanel&& (this AS _INTEGER64, p_childActionScriptConditionJPanel AS _INTEGER64)
     DIM l_childActionScriptConditionJPanel AS _INTEGER64
     l_childActionScriptConditionJPanel = p_childActionScriptConditionJPanel
         jdis = ActionScriptItemJPanel__uset_childActionScriptConditionJPanel((this), (l_childActionScriptConditionJPanel))
-    ActionScriptItemJPanel__m_setChildActionScriptConditionJPanel_1__pO = 0
+    ActionScriptItemJPanel__m_setChildActionScriptConditionJPanel_1__pO__xJPanel = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ActionScriptItemJPanel__m_initComponents_0&& (this AS _INTEGER64)
@@ -151,7 +151,7 @@ FUNCTION ActionScriptItemJPanel__m_initComponents_0&& (this AS _INTEGER64)
             ActionScriptItemJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setLayout_1__hO(ActionScriptItemJPanel__uget_newActionScriptInputJPanel((this)), GridLayout__new_2(1, 0))
+        jdis = jm_setLayout_1__hO__xGridLayout(ActionScriptItemJPanel__uget_newActionScriptInputJPanel((this)), GridLayout__new_2(1, 0))
         IF (jexc <> 0) THEN
             ActionScriptItemJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -161,7 +161,7 @@ FUNCTION ActionScriptItemJPanel__m_initComponents_0&& (this AS _INTEGER64)
             ActionScriptItemJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setLayout_1__hO(ActionScriptItemJPanel__uget_childActionScriptConditionJPanel((this)), (l_childActionScriptConditionJPanelLayout))
+        jdis = jm_setLayout_1__hO__xGroupLayout(ActionScriptItemJPanel__uget_childActionScriptConditionJPanel((this)), (l_childActionScriptConditionJPanelLayout))
         IF (jexc <> 0) THEN
             ActionScriptItemJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -176,22 +176,22 @@ FUNCTION ActionScriptItemJPanel__m_initComponents_0&& (this AS _INTEGER64)
             ActionScriptItemJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setLayout_1__hO(ActionScriptItemJPanel__uget_newActionScriptConditionJPanel((this)), GridLayout__new_2(1, 0))
+        jdis = jm_setLayout_1__hO__xGridLayout(ActionScriptItemJPanel__uget_newActionScriptConditionJPanel((this)), GridLayout__new_2(1, 0))
         IF (jexc <> 0) THEN
             ActionScriptItemJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setLayout_1__hO(ActionScriptItemJPanel__uget_scriptItemJPanel((this)), GridLayout__new_2(1, 1))
+        jdis = jm_setLayout_1__hO__xGridLayout(ActionScriptItemJPanel__uget_scriptItemJPanel((this)), GridLayout__new_2(1, 1))
         IF (jexc <> 0) THEN
             ActionScriptItemJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setLayout_1__hO(ActionScriptItemJPanel__uget_removeJPanel((this)), GridLayout__new_2(1, 1))
+        jdis = jm_setLayout_1__hO__xGridLayout(ActionScriptItemJPanel__uget_removeJPanel((this)), GridLayout__new_2(1, 1))
         IF (jexc <> 0) THEN
             ActionScriptItemJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setMinimumSize_1__hO(ActionScriptItemJPanel__uget_removeJPanel((this)), Dimension__new_2(30, 20))
+        jdis = jm_setMinimumSize_1__hO__xDimension(ActionScriptItemJPanel__uget_removeJPanel((this)), Dimension__new_2(30, 20))
         IF (jexc <> 0) THEN
             ActionScriptItemJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -201,7 +201,7 @@ FUNCTION ActionScriptItemJPanel__m_initComponents_0&& (this AS _INTEGER64)
             ActionScriptItemJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setLayout_1__hO((this), (l_layout))
+        jdis = jm_setLayout_1__hO__xGroupLayout((this), (l_layout))
         IF (jexc <> 0) THEN
             ActionScriptItemJPanel__m_initComponents_0 = 0
             EXIT FUNCTION

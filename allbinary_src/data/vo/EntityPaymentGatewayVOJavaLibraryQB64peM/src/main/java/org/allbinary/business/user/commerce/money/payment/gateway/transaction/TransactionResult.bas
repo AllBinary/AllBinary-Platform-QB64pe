@@ -62,7 +62,7 @@ FUNCTION TransactionResult__init_1&& (this AS _INTEGER64, p_result AS _INTEGER64
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_tokens = jm_getTokensFromString_2__hSO((l_tokenizer), (l_result), BasicArrayListD__new_0)
+            l_tokens = jm_getTokensFromString_2__hSO__xString_BasicArrayListD((l_tokenizer), (l_result), BasicArrayListD__new_0)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -70,11 +70,11 @@ FUNCTION TransactionResult__init_1&& (this AS _INTEGER64, p_result AS _INTEGER64
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_hashtable = jm_getTokens_1__hO((l_tokenizer2), (l_tokens))
+            l_hashtable = jm_getTokens_1__hO__xBasicArrayList((l_tokenizer2), (l_tokens))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_putAll_1__hO(TransactionResult__uget_keyValuePairs((this)), (l_hashtable))
+            jdis = jm_putAll_1__hO__xABHashtable(TransactionResult__uget_keyValuePairs((this)), (l_hashtable))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

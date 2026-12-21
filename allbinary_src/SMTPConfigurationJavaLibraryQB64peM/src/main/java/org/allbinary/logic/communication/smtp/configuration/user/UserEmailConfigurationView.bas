@@ -70,7 +70,7 @@ FUNCTION UserEmailConfigurationView__init_1&& (this AS _INTEGER64, p_node AS _IN
             UserEmailConfigurationView__init_1 = 0
             EXIT FUNCTION
         END IF
-        l_userEmailEventsConfigurationNode = DomSearchHelper__s_getNodeNoThrow_2__hSO(UserEmailEventsConfigurationData__sget_NAME, (l_childNodeList))
+        l_userEmailEventsConfigurationNode = DomSearchHelper__s_getNodeNoThrow_2__hSO__xString_NodeList(UserEmailEventsConfigurationData__sget_NAME, (l_childNodeList))
         IF (jexc <> 0) THEN
             UserEmailConfigurationView__init_1 = 0
             EXIT FUNCTION
@@ -131,7 +131,7 @@ FUNCTION UserEmailConfigurationView__m_getEmailConfigurationInterface_0&& (this 
     UserEmailConfigurationView__m_getEmailConfigurationInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION UserEmailConfigurationView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION UserEmailConfigurationView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_emailConfigurationMapping AS _INTEGER64
     DIM l_hashMap AS _INTEGER64
@@ -142,42 +142,42 @@ FUNCTION UserEmailConfigurationView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_
     l_document = p_document
         l_emailConfigurationMapping = UserEmailConfigurationMapping__new_1(UserEmailConfigurationView__uget_userEmailConfigurationInterface((this)))
         IF (jexc <> 0) THEN
-            UserEmailConfigurationView__m_toXmlNode_1__pO = 0
+            UserEmailConfigurationView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_hashMap = jm_toHashMap_0((l_emailConfigurationMapping))
         IF (jexc <> 0) THEN
-            UserEmailConfigurationView__m_toXmlNode_1__pO = 0
+            UserEmailConfigurationView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        l_node = ModDomHelper__s_createNameValueNodes_3__hOSO((l_document), UserEmailConfigurationData__sget_NAME, (l_hashMap))
+        l_node = ModDomHelper__s_createNameValueNodes_3__hOSO__xDocument_String_HashMap((l_document), UserEmailConfigurationData__sget_NAME, (l_hashMap))
         IF (jexc <> 0) THEN
-            UserEmailConfigurationView__m_toXmlNode_1__pO = 0
+            UserEmailConfigurationView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_userEmailConfigurationInterface = jm_getEmailConfigurationInterface_0((this))
         IF (jexc <> 0) THEN
-            UserEmailConfigurationView__m_toXmlNode_1__pO = 0
+            UserEmailConfigurationView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_userEmailEventsConfigurationInterface = jm_getUserEmailEventsConfigurationInterface_0((l_userEmailConfigurationInterface))
         IF (jexc <> 0) THEN
-            UserEmailConfigurationView__m_toXmlNode_1__pO = 0
+            UserEmailConfigurationView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_userEmailEventsConfigurationView = UserEmailEventsConfigurationView__new_1((l_userEmailEventsConfigurationInterface))
         IF (jexc <> 0) THEN
-            UserEmailConfigurationView__m_toXmlNode_1__pO = 0
+            UserEmailConfigurationView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO((l_userEmailEventsConfigurationView), (l_document)))
+        jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO__xDocument((l_userEmailEventsConfigurationView), (l_document)))
         IF (jexc <> 0) THEN
-            UserEmailConfigurationView__m_toXmlNode_1__pO = 0
+            UserEmailConfigurationView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        UserEmailConfigurationView__m_toXmlNode_1__pO = l_node
+        UserEmailConfigurationView__m_toXmlNode_1__pO__xDocument = l_node
         EXIT FUNCTION
-    UserEmailConfigurationView__m_toXmlNode_1__pO = 0
+    UserEmailConfigurationView__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 

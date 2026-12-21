@@ -127,12 +127,12 @@ FUNCTION EditMetaValidationView__m_toValidationInfoDoc_0&& (this AS _INTEGER64)
     EditMetaValidationView__m_toValidationInfoDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION EditMetaValidationView__m_toValidationInfoNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION EditMetaValidationView__m_toValidationInfoNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-        EditMetaValidationView__m_toValidationInfoNode_1__pO = 0
+        EditMetaValidationView__m_toValidationInfoNode_1__pO__xDocument = 0
         EXIT FUNCTION
-    EditMetaValidationView__m_toValidationInfoNode_1__pO = 0
+    EditMetaValidationView__m_toValidationInfoNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION EditMetaValidationView__m_getTransformInfoInterface_0&& (this AS _INTEGER64)

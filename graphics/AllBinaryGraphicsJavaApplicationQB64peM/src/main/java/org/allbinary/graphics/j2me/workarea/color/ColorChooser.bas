@@ -64,7 +64,7 @@ FUNCTION ColorChooser__m_initComponents_0&& (this AS _INTEGER64)
             ColorChooser__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = ColorChooser__u_setLayout_1__hO((this), BorderLayout__new_0)
+        jdis = ColorChooser__u_setLayout_1__hO__xBorderLayout((this), BorderLayout__new_0)
         IF (jexc <> 0) THEN
             ColorChooser__m_initComponents_0 = 0
             EXIT FUNCTION

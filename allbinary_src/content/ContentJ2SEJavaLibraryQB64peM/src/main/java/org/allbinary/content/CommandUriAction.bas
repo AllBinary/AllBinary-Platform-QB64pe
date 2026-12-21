@@ -87,20 +87,20 @@ FUNCTION CommandUriAction__s_getInstance_0&&
     CommandUriAction__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CommandUriAction__m_add_2__pOS&& (this AS _INTEGER64, p_command AS _INTEGER64, p_url AS _INTEGER64)
+FUNCTION CommandUriAction__m_add_2__pOS__xCommand_String&& (this AS _INTEGER64, p_command AS _INTEGER64, p_url AS _INTEGER64)
     DIM l_command AS _INTEGER64
     DIM l_url AS _INTEGER64
     l_command = p_command
     l_url = p_url
-        jdis = jm_put_2__hOS(CommandUriAction__uget_hashtable((this)), (l_command), (l_url))
+        jdis = jm_put_2__hOS__xCommand_String(CommandUriAction__uget_hashtable((this)), (l_command), (l_url))
         IF (jexc <> 0) THEN
-            CommandUriAction__m_add_2__pOS = 0
+            CommandUriAction__m_add_2__pOS__xCommand_String = 0
             EXIT FUNCTION
         END IF
-    CommandUriAction__m_add_2__pOS = 0
+    CommandUriAction__m_add_2__pOS__xCommand_String = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CommandUriAction__m_process_1__pO&& (this AS _INTEGER64, p_command AS _INTEGER64)
+FUNCTION CommandUriAction__m_process_1__pO__xCommand&& (this AS _INTEGER64, p_command AS _INTEGER64)
     DIM l_command AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_command = p_command
@@ -112,29 +112,29 @@ FUNCTION CommandUriAction__m_process_1__pO&& (this AS _INTEGER64, p_command AS _
             jexc = 0
             jdis = jm_put_4__hSOSU(CommandUriAction__uget_logUtil((this)), jgetf_EXCEPTION(CommandUriAction__uget_commonStrings((this))), (this), jgetf_PROCESS(CommandUriAction__uget_commonStrings((this))), (l_e))
             IF (jexc <> 0) THEN
-                CommandUriAction__m_process_1__pO = 0
+                CommandUriAction__m_process_1__pO__xCommand = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            CommandUriAction__m_process_1__pO = 0
+            CommandUriAction__m_process_1__pO__xCommand = 0
             EXIT FUNCTION
         END IF
-    CommandUriAction__m_process_1__pO = 0
+    CommandUriAction__m_process_1__pO__xCommand = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CommandUriAction__m_getIntent_1__pO&& (this AS _INTEGER64, p_command AS _INTEGER64)
+FUNCTION CommandUriAction__m_getIntent_1__pO__xCommand&& (this AS _INTEGER64, p_command AS _INTEGER64)
     DIM l_command AS _INTEGER64
     DIM l_url AS _INTEGER64
     l_command = p_command
-        l_url = jm_get_1__hO(CommandUriAction__uget_hashtable((this)), (l_command))
+        l_url = jm_get_1__hO__xCommand(CommandUriAction__uget_hashtable((this)), (l_command))
         IF (jexc <> 0) THEN
-            CommandUriAction__m_getIntent_1__pO = 0
+            CommandUriAction__m_getIntent_1__pO__xCommand = 0
             EXIT FUNCTION
         END IF
-        CommandUriAction__m_getIntent_1__pO = CommandUriAction__uget_intent((this))
+        CommandUriAction__m_getIntent_1__pO__xCommand = CommandUriAction__uget_intent((this))
         EXIT FUNCTION
-    CommandUriAction__m_getIntent_1__pO = 0
+    CommandUriAction__m_getIntent_1__pO__xCommand = 0
     EXIT FUNCTION
 END FUNCTION
 

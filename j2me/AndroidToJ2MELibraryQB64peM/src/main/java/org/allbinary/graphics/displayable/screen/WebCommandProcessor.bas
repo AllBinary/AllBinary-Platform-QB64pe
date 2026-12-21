@@ -92,7 +92,7 @@ FUNCTION WebCommandProcessor__s_getInstance_0&&
     WebCommandProcessor__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WebCommandProcessor__m_process_3__pOOO&& (this AS _INTEGER64, p_midletCommandListener AS _INTEGER64, p_command AS _INTEGER64, p_canvas AS _INTEGER64)
+FUNCTION WebCommandProcessor__m_process_3__pOOO__xCommandListener_Command_Canvas&& (this AS _INTEGER64, p_midletCommandListener AS _INTEGER64, p_command AS _INTEGER64, p_canvas AS _INTEGER64)
     DIM l_midletCommandListener AS _INTEGER64
     DIM l_command AS _INTEGER64
     DIM l_canvas AS _INTEGER64
@@ -112,7 +112,7 @@ FUNCTION WebCommandProcessor__m_process_3__pOOO&& (this AS _INTEGER64, p_midletC
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_putExtra_2__hSO((l_intent), jgetf_URL(WebCommandProcessor__uget_aboutCommandProcessor((this))), jm_removeAt_1__hI(WebCommandProcessor__uget_list((this)), 0))
+            jdis = jm_putExtra_2__hSO__xString_String((l_intent), jgetf_URL(WebCommandProcessor__uget_aboutCommandProcessor((this))), jm_removeAt_1__hI(WebCommandProcessor__uget_list((this)), 0))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -120,7 +120,7 @@ FUNCTION WebCommandProcessor__m_process_3__pOOO&& (this AS _INTEGER64, p_midletC
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_startActivity_1__hO((l_context), (l_intent))
+            jdis = jm_startActivity_1__hO__xIntent((l_context), (l_intent))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -131,20 +131,20 @@ FUNCTION WebCommandProcessor__m_process_3__pOOO&& (this AS _INTEGER64, p_midletC
             jexc = 0
             l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
-                WebCommandProcessor__m_process_3__pOOO = 0
+                WebCommandProcessor__m_process_3__pOOO__xCommandListener_Command_Canvas = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_put_4__hSOSU(WebCommandProcessor__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jr_str("process"), (l_e))
             IF (jexc <> 0) THEN
-                WebCommandProcessor__m_process_3__pOOO = 0
+                WebCommandProcessor__m_process_3__pOOO__xCommandListener_Command_Canvas = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            WebCommandProcessor__m_process_3__pOOO = 0
+            WebCommandProcessor__m_process_3__pOOO__xCommandListener_Command_Canvas = 0
             EXIT FUNCTION
         END IF
-    WebCommandProcessor__m_process_3__pOOO = 0
+    WebCommandProcessor__m_process_3__pOOO__xCommandListener_Command_Canvas = 0
     EXIT FUNCTION
 END FUNCTION
 

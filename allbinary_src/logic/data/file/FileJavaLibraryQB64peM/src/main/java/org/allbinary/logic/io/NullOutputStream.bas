@@ -70,14 +70,14 @@ FUNCTION NullOutputStream__m_write_1__pI&& (this AS _INTEGER64, p_b AS _INTEGER6
     NullOutputStream__m_write_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullOutputStream__m_write_3__pAII&& (this AS _INTEGER64, p_b AS _INTEGER64, p_off AS _INTEGER64, p_len AS _INTEGER64)
+FUNCTION NullOutputStream__m_write_3__pAII__xbyteA_int_int&& (this AS _INTEGER64, p_b AS _INTEGER64, p_off AS _INTEGER64, p_len AS _INTEGER64)
     DIM l_b AS _INTEGER64
     DIM l_off AS _INTEGER64
     DIM l_len AS _INTEGER64
     l_b = p_b
     l_off = p_off
     l_len = p_len
-    NullOutputStream__m_write_3__pAII = 0
+    NullOutputStream__m_write_3__pAII__xbyteA_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullOutputStream__m_close_0&& (this AS _INTEGER64)

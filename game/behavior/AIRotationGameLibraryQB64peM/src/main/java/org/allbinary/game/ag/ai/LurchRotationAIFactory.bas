@@ -51,16 +51,16 @@ FUNCTION LurchRotationAIFactory__new_0&&
     LurchRotationAIFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LurchRotationAIFactory__m_getInstance_3__pOOO&& (this AS _INTEGER64, p_hashtable AS _INTEGER64, p_ownerLayerInterface AS _INTEGER64, p_gameInput AS _INTEGER64)
+FUNCTION LurchRotationAIFactory__m_getInstance_3__pOOO__xABHashtable_AllBinaryLayer_GameInput&& (this AS _INTEGER64, p_hashtable AS _INTEGER64, p_ownerLayerInterface AS _INTEGER64, p_gameInput AS _INTEGER64)
     DIM l_hashtable AS _INTEGER64
     DIM l_ownerLayerInterface AS _INTEGER64
     DIM l_gameInput AS _INTEGER64
     l_hashtable = p_hashtable
     l_ownerLayerInterface = p_ownerLayerInterface
     l_gameInput = p_gameInput
-        LurchRotationAIFactory__m_getInstance_3__pOOO = LurchRotationAI__new_2((l_ownerLayerInterface), (l_gameInput))
+        LurchRotationAIFactory__m_getInstance_3__pOOO__xABHashtable_AllBinaryLayer_GameInput = LurchRotationAI__new_2((l_ownerLayerInterface), (l_gameInput))
         EXIT FUNCTION
-    LurchRotationAIFactory__m_getInstance_3__pOOO = 0
+    LurchRotationAIFactory__m_getInstance_3__pOOO__xABHashtable_AllBinaryLayer_GameInput = 0
     EXIT FUNCTION
 END FUNCTION
 

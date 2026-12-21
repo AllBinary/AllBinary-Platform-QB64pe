@@ -77,12 +77,12 @@ FUNCTION GameOptionsForm__init_4&& (this AS _INTEGER64, p_commandListener AS _IN
             GameOptionsForm__init_4 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_initCommands_1__hO((this), (l_commandListener))
+        jdis = jm_initCommands_1__hO__xCommandListener((this), (l_commandListener))
         IF (jexc <> 0) THEN
             GameOptionsForm__init_4 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setItemStateListener_1__hO((this), GameFeatureItemStateListener__new_1((this)))
+        jdis = jm_setItemStateListener_1__hO__xGameFeatureItemStateListener((this), GameFeatureItemStateListener__new_1((this)))
         IF (jexc <> 0) THEN
             GameOptionsForm__init_4 = 0
             EXIT FUNCTION
@@ -107,20 +107,20 @@ FUNCTION GameOptionsForm__new_4&& (p_commandListener AS _INTEGER64, p_title AS _
     GameOptionsForm__new_4 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameOptionsForm__m_closeClientInformation_1__pO&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64)
+FUNCTION GameOptionsForm__m_closeClientInformation_1__pO__xAbeClientInformationInterface&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64)
     DIM l_abeClientInformation AS _INTEGER64
     l_abeClientInformation = p_abeClientInformation
         jdis = CommandForm__m_close_0((this))
         IF (jexc <> 0) THEN
-            GameOptionsForm__m_closeClientInformation_1__pO = 0
+            GameOptionsForm__m_closeClientInformation_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_save_1__hO((this), (l_abeClientInformation))
+        jdis = jm_save_1__hO__xAbeClientInformationInterface((this), (l_abeClientInformation))
         IF (jexc <> 0) THEN
-            GameOptionsForm__m_closeClientInformation_1__pO = 0
+            GameOptionsForm__m_closeClientInformation_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
-    GameOptionsForm__m_closeClientInformation_1__pO = 0
+    GameOptionsForm__m_closeClientInformation_1__pO__xAbeClientInformationInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameOptionsForm__m_addTextFieldsIfSimulated_0&& (this AS _INTEGER64)
@@ -165,7 +165,7 @@ FUNCTION GameOptionsForm__m_addTextFields_0&& (this AS _INTEGER64)
     DIM l_gameConfigurationTextInput AS _INTEGER64
     DIM l_textField AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N83157 AS _INTEGER64
+    DIM jfirst_N83527 AS _INTEGER64
         l_hashtable = GameConfigurationTextInput__s_getHashtable_0
         IF (jexc <> 0) THEN
             GameOptionsForm__m_addTextFields_0 = 0
@@ -176,7 +176,7 @@ FUNCTION GameOptionsForm__m_addTextFields_0&& (this AS _INTEGER64)
             GameOptionsForm__m_addTextFields_0 = 0
             EXIT FUNCTION
         END IF
-        l_objectArray = jm_getKeysAsArray_1__hO(HashtableUtil__s_getInstance_0, (l_hashtable))
+        l_objectArray = jm_getKeysAsArray_1__hO__xABHashtable(HashtableUtil__s_getInstance_0, (l_hashtable))
         IF (jexc <> 0) THEN
             GameOptionsForm__m_addTextFields_0 = 0
             EXIT FUNCTION
@@ -185,16 +185,16 @@ FUNCTION GameOptionsForm__m_addTextFields_0&& (this AS _INTEGER64)
         l_textField = 0
         
             l_index = 0
-            jfirst_N83157 = -1
+            jfirst_N83527 = -1
             DO
-                IF (NOT jfirst_N83157) THEN
+                IF (NOT jfirst_N83527) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N83157 = 0
+                jfirst_N83527 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
-            l_gameConfigurationTextInput = jm_get_1__hO((l_hashtable), jr_aget((l_objectArray), (l_index)))
+            l_gameConfigurationTextInput = jm_get_1__hO__xAny((l_hashtable), jr_aget((l_objectArray), (l_index)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -224,7 +224,7 @@ FUNCTION GameOptionsForm__m_addConfiguration_0&& (this AS _INTEGER64)
     DIM l_gameConfiguration AS _INTEGER64
     DIM l_gauge AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N83795 AS _INTEGER64
+    DIM jfirst_N84165 AS _INTEGER64
         l_METHOD_NAME = jr_str("addConfiguration")
         l_NAME = jr_str("Name: ")
         l_list = jm_getOptionsBasicArrayList_0(GameConfigurationSingleton__s_getInstance_0)
@@ -251,12 +251,12 @@ FUNCTION GameOptionsForm__m_addConfiguration_0&& (this AS _INTEGER64)
         l_gauge = 0
         
             l_index = 0
-            jfirst_N83795 = -1
+            jfirst_N84165 = -1
             DO
-                IF (NOT jfirst_N83795) THEN
+                IF (NOT jfirst_N84165) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N83795 = 0
+                jfirst_N84165 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -276,11 +276,11 @@ FUNCTION GameOptionsForm__m_addConfiguration_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_setDefaultCommand_1__hO((l_gauge), (l_GAUGE_CHANGE))
+            jdis = jm_setDefaultCommand_1__hO__xCommand((l_gauge), (l_GAUGE_CHANGE))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_setItemCommandListener_1__hO((l_gauge), GameFeatureItemCommandListener__new_1((this)))
+            jdis = jm_setItemCommandListener_1__hO__xGameFeatureItemCommandListener((l_gauge), GameFeatureItemCommandListener__new_1((this)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -296,66 +296,66 @@ FUNCTION GameOptionsForm__m_addConfiguration_0&& (this AS _INTEGER64)
     GameOptionsForm__m_addConfiguration_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameOptionsForm__m_initCommands_1__pO&& (this AS _INTEGER64, p_cmdListener AS _INTEGER64)
+FUNCTION GameOptionsForm__m_initCommands_1__pO__xCommandListener&& (this AS _INTEGER64, p_cmdListener AS _INTEGER64)
     DIM l_cmdListener AS _INTEGER64
     DIM l_gameCommandsFactory AS _INTEGER64
     l_cmdListener = p_cmdListener
         l_gameCommandsFactory = GameCommandsFactory__s_getInstance_0
         IF (jexc <> 0) THEN
-            GameOptionsForm__m_initCommands_1__pO = 0
+            GameOptionsForm__m_initCommands_1__pO__xCommandListener = 0
             EXIT FUNCTION
         END IF
         jdis = jm_removeAllCommands_0((this))
         IF (jexc <> 0) THEN
-            GameOptionsForm__m_initCommands_1__pO = 0
+            GameOptionsForm__m_initCommands_1__pO__xCommandListener = 0
             EXIT FUNCTION
         END IF
         jdis = jm_addCommand_1__hU((this), jgetf_CLOSE_OPTIONS((l_gameCommandsFactory)))
         IF (jexc <> 0) THEN
-            GameOptionsForm__m_initCommands_1__pO = 0
+            GameOptionsForm__m_initCommands_1__pO__xCommandListener = 0
             EXIT FUNCTION
         END IF
         jdis = jm_addCommand_1__hU((this), jgetf_DEFAULT_OPTIONS((l_gameCommandsFactory)))
         IF (jexc <> 0) THEN
-            GameOptionsForm__m_initCommands_1__pO = 0
+            GameOptionsForm__m_initCommands_1__pO__xCommandListener = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setCommandListener_1__hO((this), (l_cmdListener))
+        jdis = jm_setCommandListener_1__hO__xCommandListener((this), (l_cmdListener))
         IF (jexc <> 0) THEN
-            GameOptionsForm__m_initCommands_1__pO = 0
+            GameOptionsForm__m_initCommands_1__pO__xCommandListener = 0
             EXIT FUNCTION
         END IF
-    GameOptionsForm__m_initCommands_1__pO = 0
+    GameOptionsForm__m_initCommands_1__pO__xCommandListener = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameOptionsForm__m_save_1__pO&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64)
+FUNCTION GameOptionsForm__m_save_1__pO__xAbeClientInformationInterface&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64)
     DIM l_abeClientInformation AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_item AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N84536 AS _INTEGER64
+    DIM jfirst_N84906 AS _INTEGER64
     DIM l_hashtable AS _INTEGER64
     DIM l_SCALE AS _INTEGER64
     DIM l_keyValuePersistance AS _INTEGER64
     DIM l_list AS _INTEGER64
     DIM l_size2 AS _INTEGER64
     DIM l_integer AS _INTEGER64
-    DIM jfirst_N85313 AS _INTEGER64
+    DIM jfirst_N85683 AS _INTEGER64
     l_abeClientInformation = p_abeClientInformation
         l_size = jm_size_0((this))
         IF (jexc <> 0) THEN
-            GameOptionsForm__m_save_1__pO = 0
+            GameOptionsForm__m_save_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
         l_item = 0
         
             l_index = 0
-            jfirst_N84536 = -1
+            jfirst_N84906 = -1
             DO
-                IF (NOT jfirst_N84536) THEN
+                IF (NOT jfirst_N84906) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N84536 = 0
+                jfirst_N84906 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -364,80 +364,80 @@ FUNCTION GameOptionsForm__m_save_1__pO&& (this AS _INTEGER64, p_abeClientInforma
                 EXIT DO
             END IF
             IF jisa(jclass((l_item)), (jcid_GameConfigurationGauge)) THEN
-                jdis = jm_update_1__hO(GameConfigurationUtil__s_getInstance_0, (l_item))
+                jdis = jm_update_1__hO__xGameConfigurationGauge(GameConfigurationUtil__s_getInstance_0, (l_item))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
             ELSEIF jisa(jclass((l_item)), (jcid_TextField)) THEN
-                jdis = GameConfigurationTextInput__s_update_1__hO((l_item))
+                jdis = GameConfigurationTextInput__s_update_1__hO__xTextField((l_item))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            GameOptionsForm__m_save_1__pO = 0
+            GameOptionsForm__m_save_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
         jdis = jm_updateCompetitionValue_0(GameConfigurationUtil__s_getInstance_0)
         IF (jexc <> 0) THEN
-            GameOptionsForm__m_save_1__pO = 0
+            GameOptionsForm__m_save_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
         l_hashtable = jm_createHashtable_0(StdUtil__s_getInstance_0)
         IF (jexc <> 0) THEN
-            GameOptionsForm__m_save_1__pO = 0
+            GameOptionsForm__m_save_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
         l_SCALE = jgetf_SCALE(GameConfigurationCentral__s_getInstance_0)
         IF (jexc <> 0) THEN
-            GameOptionsForm__m_save_1__pO = 0
+            GameOptionsForm__m_save_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
         jdis = jm_put_2__hSS((l_hashtable), jm_getName_0((l_SCALE)), jr_strOfLong(jm_intValue_0(jm_getValue_0((l_SCALE)))))
         IF (jexc <> 0) THEN
-            GameOptionsForm__m_save_1__pO = 0
+            GameOptionsForm__m_save_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
         l_keyValuePersistance = GameConfigurationPersistanceSingleton__s_getInstance_0
         IF (jexc <> 0) THEN
-            GameOptionsForm__m_save_1__pO = 0
+            GameOptionsForm__m_save_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
         jdis = jm_clear_0((l_keyValuePersistance))
         IF (jexc <> 0) THEN
-            GameOptionsForm__m_save_1__pO = 0
+            GameOptionsForm__m_save_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_loadAll_1__hO((l_keyValuePersistance), (l_abeClientInformation))
+        jdis = jm_loadAll_1__hO__xAbeClientInformationInterface((l_keyValuePersistance), (l_abeClientInformation))
         IF (jexc <> 0) THEN
-            GameOptionsForm__m_save_1__pO = 0
+            GameOptionsForm__m_save_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
         l_list = jm_getIds_0((l_keyValuePersistance))
         IF (jexc <> 0) THEN
-            GameOptionsForm__m_save_1__pO = 0
+            GameOptionsForm__m_save_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_save_2__hOO((l_keyValuePersistance), (l_abeClientInformation), (l_hashtable))
+        jdis = jm_save_2__hOO__xAbeClientInformationInterface_ABHashtable((l_keyValuePersistance), (l_abeClientInformation), (l_hashtable))
         IF (jexc <> 0) THEN
-            GameOptionsForm__m_save_1__pO = 0
+            GameOptionsForm__m_save_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
         l_size2 = jm_size_0((l_list))
         IF (jexc <> 0) THEN
-            GameOptionsForm__m_save_1__pO = 0
+            GameOptionsForm__m_save_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
         l_integer = 0
         
             l_index = 0
-            jfirst_N85313 = -1
+            jfirst_N85683 = -1
             DO
-                IF (NOT jfirst_N85313) THEN
+                IF (NOT jfirst_N85683) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N85313 = 0
+                jfirst_N85683 = 0
                 IF (NOT (l_index < l_size2)) THEN
                     EXIT DO
                 END IF
@@ -445,16 +445,16 @@ FUNCTION GameOptionsForm__m_save_1__pO&& (this AS _INTEGER64, p_abeClientInforma
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_delete_2__hOI((l_keyValuePersistance), (l_abeClientInformation), jm_intValue_0((l_integer)))
+            jdis = jm_delete_2__hOI__xAbeClientInformationInterface_int((l_keyValuePersistance), (l_abeClientInformation), jm_intValue_0((l_integer)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            GameOptionsForm__m_save_1__pO = 0
+            GameOptionsForm__m_save_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
-    GameOptionsForm__m_save_1__pO = 0
+    GameOptionsForm__m_save_1__pO__xAbeClientInformationInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

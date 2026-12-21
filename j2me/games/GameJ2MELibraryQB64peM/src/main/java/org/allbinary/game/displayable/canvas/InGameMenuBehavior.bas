@@ -71,72 +71,72 @@ FUNCTION InGameMenuBehavior__s_getInstance_0&&
     InGameMenuBehavior__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InGameMenuBehavior__m_onDisplayChangeEvent_2__pOO&& (this AS _INTEGER64, p_allBinaryGameCanvas AS _INTEGER64, p_displayChangeEvent AS _INTEGER64)
+FUNCTION InGameMenuBehavior__m_onDisplayChangeEvent_2__pOO__xAllBinaryGameCanvas_DisplayChangeEvent&& (this AS _INTEGER64, p_allBinaryGameCanvas AS _INTEGER64, p_displayChangeEvent AS _INTEGER64)
     DIM l_allBinaryGameCanvas AS _INTEGER64
     DIM l_displayChangeEvent AS _INTEGER64
     l_allBinaryGameCanvas = p_allBinaryGameCanvas
     l_displayChangeEvent = p_displayChangeEvent
-        jdis = jm_updateMenuFromEvent_1__hO((l_allBinaryGameCanvas), (l_displayChangeEvent))
+        jdis = jm_updateMenuFromEvent_1__hO__xDisplayChangeEvent((l_allBinaryGameCanvas), (l_displayChangeEvent))
         IF (jexc <> 0) THEN
-            InGameMenuBehavior__m_onDisplayChangeEvent_2__pOO = 0
+            InGameMenuBehavior__m_onDisplayChangeEvent_2__pOO__xAllBinaryGameCanvas_DisplayChangeEvent = 0
             EXIT FUNCTION
         END IF
-    InGameMenuBehavior__m_onDisplayChangeEvent_2__pOO = 0
+    InGameMenuBehavior__m_onDisplayChangeEvent_2__pOO__xAllBinaryGameCanvas_DisplayChangeEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InGameMenuBehavior__m_initSpecialPaint_1__pO&& (this AS _INTEGER64, p_allBinaryGameCanvas AS _INTEGER64)
+FUNCTION InGameMenuBehavior__m_initSpecialPaint_1__pO__xAllBinaryGameCanvas&& (this AS _INTEGER64, p_allBinaryGameCanvas AS _INTEGER64)
     DIM l_allBinaryGameCanvas AS _INTEGER64
     l_allBinaryGameCanvas = p_allBinaryGameCanvas
-        jdis = jm_setNonBotPaintableP_1__hO((l_allBinaryGameCanvas), GameCanvasNonBotPaintable__new_1((l_allBinaryGameCanvas)))
+        jdis = jm_setNonBotPaintableP_1__hO__xGameCanvasNonBotPaintable((l_allBinaryGameCanvas), GameCanvasNonBotPaintable__new_1((l_allBinaryGameCanvas)))
         IF (jexc <> 0) THEN
-            InGameMenuBehavior__m_initSpecialPaint_1__pO = 0
+            InGameMenuBehavior__m_initSpecialPaint_1__pO__xAllBinaryGameCanvas = 0
             EXIT FUNCTION
         END IF
-    InGameMenuBehavior__m_initSpecialPaint_1__pO = 0
+    InGameMenuBehavior__m_initSpecialPaint_1__pO__xAllBinaryGameCanvas = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InGameMenuBehavior__m_initMenu_1__pO&& (this AS _INTEGER64, p_allBinaryGameCanvas AS _INTEGER64)
-    DIM l_allBinaryGameCanvas AS _INTEGER64
-    l_allBinaryGameCanvas = p_allBinaryGameCanvas
-        jdis = jm_initMenu2_0((l_allBinaryGameCanvas))
-        IF (jexc <> 0) THEN
-            InGameMenuBehavior__m_initMenu_1__pO = 0
-            EXIT FUNCTION
-        END IF
-    InGameMenuBehavior__m_initMenu_1__pO = 0
-    EXIT FUNCTION
-END FUNCTION
-FUNCTION InGameMenuBehavior__m_updateMenu_1__pO&& (this AS _INTEGER64, p_allBinaryGameCanvas AS _INTEGER64)
+FUNCTION InGameMenuBehavior__m_initMenu_1__pO__xAllBinaryGameCanvas&& (this AS _INTEGER64, p_allBinaryGameCanvas AS _INTEGER64)
     DIM l_allBinaryGameCanvas AS _INTEGER64
     l_allBinaryGameCanvas = p_allBinaryGameCanvas
         jdis = jm_initMenu2_0((l_allBinaryGameCanvas))
         IF (jexc <> 0) THEN
-            InGameMenuBehavior__m_updateMenu_1__pO = 0
+            InGameMenuBehavior__m_initMenu_1__pO__xAllBinaryGameCanvas = 0
             EXIT FUNCTION
         END IF
-    InGameMenuBehavior__m_updateMenu_1__pO = 0
+    InGameMenuBehavior__m_initMenu_1__pO__xAllBinaryGameCanvas = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InGameMenuBehavior__m_popupMenu_1__pO&& (this AS _INTEGER64, p_allBinaryGameCanvas AS _INTEGER64)
+FUNCTION InGameMenuBehavior__m_updateMenu_1__pO__xAllBinaryGameCanvas&& (this AS _INTEGER64, p_allBinaryGameCanvas AS _INTEGER64)
+    DIM l_allBinaryGameCanvas AS _INTEGER64
+    l_allBinaryGameCanvas = p_allBinaryGameCanvas
+        jdis = jm_initMenu2_0((l_allBinaryGameCanvas))
+        IF (jexc <> 0) THEN
+            InGameMenuBehavior__m_updateMenu_1__pO__xAllBinaryGameCanvas = 0
+            EXIT FUNCTION
+        END IF
+    InGameMenuBehavior__m_updateMenu_1__pO__xAllBinaryGameCanvas = 0
+    EXIT FUNCTION
+END FUNCTION
+FUNCTION InGameMenuBehavior__m_popupMenu_1__pO__xAllBinaryGameCanvas&& (this AS _INTEGER64, p_allBinaryGameCanvas AS _INTEGER64)
     DIM l_allBinaryGameCanvas AS _INTEGER64
     l_allBinaryGameCanvas = p_allBinaryGameCanvas
         jdis = jm_popupMenu2_0((l_allBinaryGameCanvas))
         IF (jexc <> 0) THEN
-            InGameMenuBehavior__m_popupMenu_1__pO = 0
+            InGameMenuBehavior__m_popupMenu_1__pO__xAllBinaryGameCanvas = 0
             EXIT FUNCTION
         END IF
-    InGameMenuBehavior__m_popupMenu_1__pO = 0
+    InGameMenuBehavior__m_popupMenu_1__pO__xAllBinaryGameCanvas = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InGameMenuBehavior__m_closeMenu_1__pO&& (this AS _INTEGER64, p_allBinaryGameCanvas AS _INTEGER64)
+FUNCTION InGameMenuBehavior__m_closeMenu_1__pO__xAllBinaryGameCanvas&& (this AS _INTEGER64, p_allBinaryGameCanvas AS _INTEGER64)
     DIM l_allBinaryGameCanvas AS _INTEGER64
     l_allBinaryGameCanvas = p_allBinaryGameCanvas
         jdis = jm_closeMenu2_0((l_allBinaryGameCanvas))
         IF (jexc <> 0) THEN
-            InGameMenuBehavior__m_closeMenu_1__pO = 0
+            InGameMenuBehavior__m_closeMenu_1__pO__xAllBinaryGameCanvas = 0
             EXIT FUNCTION
         END IF
-    InGameMenuBehavior__m_closeMenu_1__pO = 0
+    InGameMenuBehavior__m_closeMenu_1__pO__xAllBinaryGameCanvas = 0
     EXIT FUNCTION
 END FUNCTION
 

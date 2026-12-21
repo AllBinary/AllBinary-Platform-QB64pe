@@ -133,12 +133,12 @@ FUNCTION CancelTouchButtonInputFactory__new_0&&
     CancelTouchButtonInputFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CancelTouchButtonInputFactory__m_getCancel_1__pO&& (this AS _INTEGER64, p_touchButtonInput AS _INTEGER64)
+FUNCTION CancelTouchButtonInputFactory__m_getCancel_1__pO__xTouchButtonInput&& (this AS _INTEGER64, p_touchButtonInput AS _INTEGER64)
     DIM l_touchButtonInput AS _INTEGER64
     l_touchButtonInput = p_touchButtonInput
-        CancelTouchButtonInputFactory__m_getCancel_1__pO = jr_aget(CancelTouchButtonInputFactory__uget_cancelInputArray((this)), jm_getSourceId_0((l_touchButtonInput)))
+        CancelTouchButtonInputFactory__m_getCancel_1__pO__xTouchButtonInput = jr_aget(CancelTouchButtonInputFactory__uget_cancelInputArray((this)), jm_getSourceId_0((l_touchButtonInput)))
         EXIT FUNCTION
-    CancelTouchButtonInputFactory__m_getCancel_1__pO = 0
+    CancelTouchButtonInputFactory__m_getCancel_1__pO__xTouchButtonInput = 0
     EXIT FUNCTION
 END FUNCTION
 

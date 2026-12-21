@@ -57,22 +57,22 @@ FUNCTION RequestHandler__new_0&&
     RequestHandler__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RequestHandler__m_init_1__pO&& (this AS _INTEGER64, p_config AS _INTEGER64)
+FUNCTION RequestHandler__m_init_1__pO__xServletConfig&& (this AS _INTEGER64, p_config AS _INTEGER64)
     DIM l_config AS _INTEGER64
     l_config = p_config
-        jdis = HttpServlet__m_init_1__hO((this), (l_config))
+        jdis = HttpServlet__m_init_1__hO__xServletConfig((this), (l_config))
         IF (jexc <> 0) THEN
-            RequestHandler__m_init_1__pO = 0
+            RequestHandler__m_init_1__pO__xServletConfig = 0
             EXIT FUNCTION
         END IF
-    RequestHandler__m_init_1__pO = 0
+    RequestHandler__m_init_1__pO__xServletConfig = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RequestHandler__m_destroy_0&& (this AS _INTEGER64)
     RequestHandler__m_destroy_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RequestHandler__m_processRequest_2__pOO&& (this AS _INTEGER64, p_request AS _INTEGER64, p_response AS _INTEGER64)
+FUNCTION RequestHandler__m_processRequest_2__pOO__xHttpServletRequest_HttpServletResponse&& (this AS _INTEGER64, p_request AS _INTEGER64, p_response AS _INTEGER64)
     DIM l_request AS _INTEGER64
     DIM l_response AS _INTEGER64
     DIM l_out AS _INTEGER64
@@ -115,13 +115,13 @@ FUNCTION RequestHandler__m_processRequest_2__pOO&& (this AS _INTEGER64, p_reques
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SERVLETERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(RequestHandler__uget_logUtil((this)), jr_str("Servlet LicensingException"), (this), jr_str("processRequest()"), (l_e))
                 IF (jexc <> 0) THEN
-                    RequestHandler__m_processRequest_2__pOO = 0
+                    RequestHandler__m_processRequest_2__pOO__xHttpServletRequest_HttpServletResponse = 0
                     EXIT FUNCTION
                 END IF
             END IF
             jdis = jm_sendRedirect_1__hU((l_response), jgetf_LICENSEERRORPAGE(jgetf_URLGLOBALS(jgetf_globals(RequestHandler__uget_abcs((this))))))
             IF (jexc <> 0) THEN
-                RequestHandler__m_processRequest_2__pOO = 0
+                RequestHandler__m_processRequest_2__pOO__xHttpServletRequest_HttpServletResponse = 0
                 EXIT FUNCTION
             END IF
         ELSEIF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
@@ -130,47 +130,47 @@ FUNCTION RequestHandler__m_processRequest_2__pOO&& (this AS _INTEGER64, p_reques
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SERVLETERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(RequestHandler__uget_logUtil((this)), jr_str("Servlet Exception"), (this), jr_str("processRequest()"), (l_e))
                 IF (jexc <> 0) THEN
-                    RequestHandler__m_processRequest_2__pOO = 0
+                    RequestHandler__m_processRequest_2__pOO__xHttpServletRequest_HttpServletResponse = 0
                     EXIT FUNCTION
                 END IF
             END IF
             jdis = jm_sendRedirect_1__hU((l_response), jgetf_ERRORPAGE(jgetf_URLGLOBALS(jgetf_globals(RequestHandler__uget_abcs((this))))))
             IF (jexc <> 0) THEN
-                RequestHandler__m_processRequest_2__pOO = 0
+                RequestHandler__m_processRequest_2__pOO__xHttpServletRequest_HttpServletResponse = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            RequestHandler__m_processRequest_2__pOO = 0
+            RequestHandler__m_processRequest_2__pOO__xHttpServletRequest_HttpServletResponse = 0
             EXIT FUNCTION
         END IF
-    RequestHandler__m_processRequest_2__pOO = 0
+    RequestHandler__m_processRequest_2__pOO__xHttpServletRequest_HttpServletResponse = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RequestHandler__m_doGet_2__pOO&& (this AS _INTEGER64, p_request AS _INTEGER64, p_response AS _INTEGER64)
+FUNCTION RequestHandler__m_doGet_2__pOO__xHttpServletRequest_HttpServletResponse&& (this AS _INTEGER64, p_request AS _INTEGER64, p_response AS _INTEGER64)
     DIM l_request AS _INTEGER64
     DIM l_response AS _INTEGER64
     l_request = p_request
     l_response = p_response
-        jdis = jm_processRequest_2__hOO((this), (l_request), (l_response))
+        jdis = jm_processRequest_2__hOO__xHttpServletRequest_HttpServletResponse((this), (l_request), (l_response))
         IF (jexc <> 0) THEN
-            RequestHandler__m_doGet_2__pOO = 0
+            RequestHandler__m_doGet_2__pOO__xHttpServletRequest_HttpServletResponse = 0
             EXIT FUNCTION
         END IF
-    RequestHandler__m_doGet_2__pOO = 0
+    RequestHandler__m_doGet_2__pOO__xHttpServletRequest_HttpServletResponse = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RequestHandler__m_doPost_2__pOO&& (this AS _INTEGER64, p_request AS _INTEGER64, p_response AS _INTEGER64)
+FUNCTION RequestHandler__m_doPost_2__pOO__xHttpServletRequest_HttpServletResponse&& (this AS _INTEGER64, p_request AS _INTEGER64, p_response AS _INTEGER64)
     DIM l_request AS _INTEGER64
     DIM l_response AS _INTEGER64
     l_request = p_request
     l_response = p_response
-        jdis = jm_processRequest_2__hOO((this), (l_request), (l_response))
+        jdis = jm_processRequest_2__hOO__xHttpServletRequest_HttpServletResponse((this), (l_request), (l_response))
         IF (jexc <> 0) THEN
-            RequestHandler__m_doPost_2__pOO = 0
+            RequestHandler__m_doPost_2__pOO__xHttpServletRequest_HttpServletResponse = 0
             EXIT FUNCTION
         END IF
-    RequestHandler__m_doPost_2__pOO = 0
+    RequestHandler__m_doPost_2__pOO__xHttpServletRequest_HttpServletResponse = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RequestHandler__m_getServletInfo_0&& (this AS _INTEGER64)

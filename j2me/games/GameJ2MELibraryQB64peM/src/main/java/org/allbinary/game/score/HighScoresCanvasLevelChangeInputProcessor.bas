@@ -80,26 +80,26 @@ FUNCTION HighScoresCanvasLevelChangeInputProcessor__new_1&& (p_highScoresCanvas 
     HighScoresCanvasLevelChangeInputProcessor__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HighScoresCanvasLevelChangeInputProcessor__m_updateMeasurement_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION HighScoresCanvasLevelChangeInputProcessor__m_updateMeasurement_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_font AS _INTEGER64
     l_graphics = p_graphics
         l_font = jm_getFont_0((l_graphics))
         IF (jexc <> 0) THEN
-            HighScoresCanvasLevelChangeInputProcessor__m_updateMeasurement_1__pO = 0
+            HighScoresCanvasLevelChangeInputProcessor__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = HighScoresCanvasLevelChangeInputProcessor__uset_fontHeight((this), jm_getHeight_0((l_font)))
         IF (jexc <> 0) THEN
-            HighScoresCanvasLevelChangeInputProcessor__m_updateMeasurement_1__pO = 0
+            HighScoresCanvasLevelChangeInputProcessor__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = HighScoresCanvasLevelChangeInputProcessor__uset_myFontProcessor((this), MyFontProcessor__s_getInstance_0)
         IF (jexc <> 0) THEN
-            HighScoresCanvasLevelChangeInputProcessor__m_updateMeasurement_1__pO = 0
+            HighScoresCanvasLevelChangeInputProcessor__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    HighScoresCanvasLevelChangeInputProcessor__m_updateMeasurement_1__pO = 0
+    HighScoresCanvasLevelChangeInputProcessor__m_updateMeasurement_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HighScoresCanvasLevelChangeInputProcessor__m_open_0&& (this AS _INTEGER64)
@@ -152,7 +152,7 @@ FUNCTION HighScoresCanvasLevelChangeInputProcessor__m_update_0&& (this AS _INTEG
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_key = GameKeyEventUtil__s_getKey_1__hO((l_anyType))
+            l_key = GameKeyEventUtil__s_getKey_1__hO__xAny((l_anyType))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -184,32 +184,32 @@ FUNCTION HighScoresCanvasLevelChangeInputProcessor__m_update_0&& (this AS _INTEG
     HighScoresCanvasLevelChangeInputProcessor__m_update_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HighScoresCanvasLevelChangeInputProcessor__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION HighScoresCanvasLevelChangeInputProcessor__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_width AS _INTEGER64
     DIM l_topScoresWidth AS _INTEGER64
     l_graphics = p_graphics
-        jdis = jm_process_1__hO(HighScoresCanvasLevelChangeInputProcessor__uget_myFontProcessor((this)), (l_graphics))
+        jdis = jm_process_1__hO__xGraphics(HighScoresCanvasLevelChangeInputProcessor__uget_myFontProcessor((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            HighScoresCanvasLevelChangeInputProcessor__m_paint_1__pO = 0
+            HighScoresCanvasLevelChangeInputProcessor__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_width = jm_getLastWidth_0(HighScoresCanvasLevelChangeInputProcessor__uget_displayInfoSingleton((this)))
         IF (jexc <> 0) THEN
-            HighScoresCanvasLevelChangeInputProcessor__m_paint_1__pO = 0
+            HighScoresCanvasLevelChangeInputProcessor__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_topScoresWidth = (jishr(jm_stringWidth_1__hS(jm_getFont_0((l_graphics)), HighScoresCanvasLevelChangeInputProcessor__uget_INSTRUCTIONS((this))), 1))
         IF (jexc <> 0) THEN
-            HighScoresCanvasLevelChangeInputProcessor__m_paint_1__pO = 0
+            HighScoresCanvasLevelChangeInputProcessor__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = jm_drawString_4__hSIII((l_graphics), HighScoresCanvasLevelChangeInputProcessor__uget_INSTRUCTIONS((this)), ji(((jishr((l_width), 1)) - l_topScoresWidth)), ji((HighScoresCanvasLevelChangeInputProcessor__uget_fontHeight((this)) * 2)), HighScoresCanvasLevelChangeInputProcessor__uget_anchor((this)))
         IF (jexc <> 0) THEN
-            HighScoresCanvasLevelChangeInputProcessor__m_paint_1__pO = 0
+            HighScoresCanvasLevelChangeInputProcessor__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    HighScoresCanvasLevelChangeInputProcessor__m_paint_1__pO = 0
+    HighScoresCanvasLevelChangeInputProcessor__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 

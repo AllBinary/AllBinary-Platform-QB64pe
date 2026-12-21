@@ -64,7 +64,7 @@ FUNCTION PathFindingNodeCostInfoFactoryBase__new_0&&
     PathFindingNodeCostInfoFactoryBase__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PathFindingNodeCostInfoFactoryBase__m_create_5__pOOOLL&& (this AS _INTEGER64, p_geographicMapInterface AS _INTEGER64, p_comingFromGeographicMapCellPosition AS _INTEGER64, p_geographicMapCellPosition AS _INTEGER64, p_costFromStart AS _INTEGER64, p_costToEnd AS _INTEGER64)
+FUNCTION PathFindingNodeCostInfoFactoryBase__m_create_5__pOOOLL__xBasicGeographicMap_GeographicMapCellPosition_GeographicMapCellPosition_long_long&& (this AS _INTEGER64, p_geographicMapInterface AS _INTEGER64, p_comingFromGeographicMapCellPosition AS _INTEGER64, p_geographicMapCellPosition AS _INTEGER64, p_costFromStart AS _INTEGER64, p_costToEnd AS _INTEGER64)
     DIM l_geographicMapInterface AS _INTEGER64
     DIM l_comingFromGeographicMapCellPosition AS _INTEGER64
     DIM l_geographicMapCellPosition AS _INTEGER64
@@ -77,13 +77,13 @@ FUNCTION PathFindingNodeCostInfoFactoryBase__m_create_5__pOOOLL&& (this AS _INTE
     l_costToEnd = p_costToEnd
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            PathFindingNodeCostInfoFactoryBase__m_create_5__pOOOLL = 0
+            PathFindingNodeCostInfoFactoryBase__m_create_5__pOOOLL__xBasicGeographicMap_GeographicMapCellPosition_GeographicMapCellPosition_long_long = 0
             EXIT FUNCTION
         END IF
-    PathFindingNodeCostInfoFactoryBase__m_create_5__pOOOLL = 0
+    PathFindingNodeCostInfoFactoryBase__m_create_5__pOOOLL__xBasicGeographicMap_GeographicMapCellPosition_GeographicMapCellPosition_long_long = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PathFindingNodeCostInfoFactoryBase__m_getTotalCost_3__pOOO&& (this AS _INTEGER64, p_geographicMapInterface AS _INTEGER64, p_comingFromGeographicMapCellPosition AS _INTEGER64, p_geographicMapCellPosition AS _INTEGER64)
+FUNCTION PathFindingNodeCostInfoFactoryBase__m_getTotalCost_3__pOOO__xBasicGeographicMap_GeographicMapCellPosition_GeographicMapCellPosition&& (this AS _INTEGER64, p_geographicMapInterface AS _INTEGER64, p_comingFromGeographicMapCellPosition AS _INTEGER64, p_geographicMapCellPosition AS _INTEGER64)
     DIM l_geographicMapInterface AS _INTEGER64
     DIM l_comingFromGeographicMapCellPosition AS _INTEGER64
     DIM l_geographicMapCellPosition AS _INTEGER64
@@ -92,10 +92,10 @@ FUNCTION PathFindingNodeCostInfoFactoryBase__m_getTotalCost_3__pOOO&& (this AS _
     l_geographicMapCellPosition = p_geographicMapCellPosition
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            PathFindingNodeCostInfoFactoryBase__m_getTotalCost_3__pOOO = 0
+            PathFindingNodeCostInfoFactoryBase__m_getTotalCost_3__pOOO__xBasicGeographicMap_GeographicMapCellPosition_GeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
-    PathFindingNodeCostInfoFactoryBase__m_getTotalCost_3__pOOO = 0
+    PathFindingNodeCostInfoFactoryBase__m_getTotalCost_3__pOOO__xBasicGeographicMap_GeographicMapCellPosition_GeographicMapCellPosition = 0
     EXIT FUNCTION
 END FUNCTION
 

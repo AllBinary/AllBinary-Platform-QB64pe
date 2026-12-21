@@ -137,12 +137,12 @@ FUNCTION InsertMetaValidationView__m_toValidationInfoDoc_0&& (this AS _INTEGER64
     InsertMetaValidationView__m_toValidationInfoDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InsertMetaValidationView__m_toValidationInfoNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION InsertMetaValidationView__m_toValidationInfoNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-        InsertMetaValidationView__m_toValidationInfoNode_1__pO = 0
+        InsertMetaValidationView__m_toValidationInfoNode_1__pO__xDocument = 0
         EXIT FUNCTION
-    InsertMetaValidationView__m_toValidationInfoNode_1__pO = 0
+    InsertMetaValidationView__m_toValidationInfoNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InsertMetaValidationView__m_getTransformInfoInterface_0&& (this AS _INTEGER64)

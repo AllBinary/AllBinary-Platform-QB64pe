@@ -58,10 +58,10 @@ FUNCTION MultiPlayerGameFeatureFactory__new_0&&
     MultiPlayerGameFeatureFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MultiPlayerGameFeatureFactory__m_addCommands_1__pO&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
+FUNCTION MultiPlayerGameFeatureFactory__m_addCommands_1__pO__xAny&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     l_anyType = p_anyType
-    MultiPlayerGameFeatureFactory__m_addCommands_1__pO = 0
+    MultiPlayerGameFeatureFactory__m_addCommands_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
 

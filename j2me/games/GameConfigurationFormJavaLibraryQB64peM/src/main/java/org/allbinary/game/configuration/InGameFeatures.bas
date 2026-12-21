@@ -67,7 +67,7 @@ FUNCTION InGameFeatures__m_init_0&& (this AS _INTEGER64)
             InGameFeatures__m_init_0 = 0
             EXIT FUNCTION
         END IF
-        l_exclusiveOrientationSensorVector = jm_get_1__hO(jm_get_0(GameFeatureChoiceGroups__s_getExclusiveInstance_0), jgetf_ORIENTATION_SENSOR_INPUT((l_orientationData)))
+        l_exclusiveOrientationSensorVector = jm_get_1__hO__xAny(jm_get_0(GameFeatureChoiceGroups__s_getExclusiveInstance_0), jgetf_ORIENTATION_SENSOR_INPUT((l_orientationData)))
         IF (jexc <> 0) THEN
             InGameFeatures__m_init_0 = 0
             EXIT FUNCTION
@@ -78,7 +78,7 @@ FUNCTION InGameFeatures__m_init_0&& (this AS _INTEGER64)
             EXIT FUNCTION
         END IF
         IF (l_exclusiveOrientationSensorVector <> 0) THEN
-            l_inGameExclusiveOrientationSensorVectorCanBeNull = jm_get_1__hO(jm_get_0((l_inGameFeatureChoiceGroups)), jgetf_ORIENTATION_SENSOR_INPUT((l_orientationData)))
+            l_inGameExclusiveOrientationSensorVectorCanBeNull = jm_get_1__hO__xAny(jm_get_0((l_inGameFeatureChoiceGroups)), jgetf_ORIENTATION_SENSOR_INPUT((l_orientationData)))
             IF (jexc <> 0) THEN
                 InGameFeatures__m_init_0 = 0
                 EXIT FUNCTION
@@ -131,7 +131,7 @@ FUNCTION InGameFeatures__m_init_0&& (this AS _INTEGER64)
                 InGameFeatures__m_init_0 = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_add_2__hSO((l_inGameFeatureChoiceGroups), (l_LABEL), (l_exclusiveScreenButtonsVector))
+            jdis = jm_add_2__hSO__xString_BasicArrayList((l_inGameFeatureChoiceGroups), (l_LABEL), (l_exclusiveScreenButtonsVector))
             IF (jexc <> 0) THEN
                 InGameFeatures__m_init_0 = 0
                 EXIT FUNCTION
@@ -163,7 +163,7 @@ FUNCTION InGameFeatures__m_addToInGameMenu_0&& (this AS _INTEGER64)
             InGameFeatures__m_addToInGameMenu_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_add_2__hSO(InGameFeatureChoiceGroups__s_getExclusiveInstance_0, jgetf_ORIENTATION_SENSOR_INPUT((l_orientationData)), (l_inGameExclusiveOrientationSensorVector))
+        jdis = jm_add_2__hSO__xString_BasicArrayList(InGameFeatureChoiceGroups__s_getExclusiveInstance_0, jgetf_ORIENTATION_SENSOR_INPUT((l_orientationData)), (l_inGameExclusiveOrientationSensorVector))
         IF (jexc <> 0) THEN
             InGameFeatures__m_addToInGameMenu_0 = 0
             EXIT FUNCTION
@@ -189,7 +189,7 @@ FUNCTION InGameFeatures__m_isAny_0&& (this AS _INTEGER64)
             InGameFeatures__m_isAny_0 = 1
             EXIT FUNCTION
         END IF
-        l_exclusiveOrientationSensorVector = jm_get_1__hO(jm_get_0(GameFeatureChoiceGroups__s_getExclusiveInstance_0), jgetf_ORIENTATION_SENSOR_INPUT(OrientationData__s_getInstance_0))
+        l_exclusiveOrientationSensorVector = jm_get_1__hO__xAny(jm_get_0(GameFeatureChoiceGroups__s_getExclusiveInstance_0), jgetf_ORIENTATION_SENSOR_INPUT(OrientationData__s_getInstance_0))
         IF (jexc <> 0) THEN
             InGameFeatures__m_isAny_0 = 0
             EXIT FUNCTION

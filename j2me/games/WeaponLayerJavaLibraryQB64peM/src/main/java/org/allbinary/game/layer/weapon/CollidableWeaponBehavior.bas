@@ -97,73 +97,73 @@ FUNCTION CollidableWeaponBehavior__new_1&& (p_collidable AS _INTEGER64)
     CollidableWeaponBehavior__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CollidableWeaponBehavior__m_init_1__pO&& (this AS _INTEGER64, p_sourceLayerInterface AS _INTEGER64)
+FUNCTION CollidableWeaponBehavior__m_init_1__pO__xAllBinaryLayer&& (this AS _INTEGER64, p_sourceLayerInterface AS _INTEGER64)
     DIM l_sourceLayerInterface AS _INTEGER64
     l_sourceLayerInterface = p_sourceLayerInterface
         jdis = jm_setCollided_1__hZ((this), 0)
         IF (jexc <> 0) THEN
-            CollidableWeaponBehavior__m_init_1__pO = 0
+            CollidableWeaponBehavior__m_init_1__pO__xAllBinaryLayer = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setOwnerLayerInterface_1__hO(CollidableWeaponBehavior__uget_collisionHelper((this)), (l_sourceLayerInterface))
+        jdis = jm_setOwnerLayerInterface_1__hO__xAllBinaryLayer(CollidableWeaponBehavior__uget_collisionHelper((this)), (l_sourceLayerInterface))
         IF (jexc <> 0) THEN
-            CollidableWeaponBehavior__m_init_1__pO = 0
+            CollidableWeaponBehavior__m_init_1__pO__xAllBinaryLayer = 0
             EXIT FUNCTION
         END IF
-    CollidableWeaponBehavior__m_init_1__pO = 0
+    CollidableWeaponBehavior__m_init_1__pO__xAllBinaryLayer = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CollidableWeaponBehavior__m_isCollision_2__pOO&& (this AS _INTEGER64, p_ownerLayer AS _INTEGER64, p_collisionLayer AS _INTEGER64)
+FUNCTION CollidableWeaponBehavior__m_isCollision_2__pOO__xCollidableCompositeLayer_CollidableCompositeLayer&& (this AS _INTEGER64, p_ownerLayer AS _INTEGER64, p_collisionLayer AS _INTEGER64)
     DIM l_ownerLayer AS _INTEGER64
     DIM l_collisionLayer AS _INTEGER64
     l_ownerLayer = p_ownerLayer
     l_collisionLayer = p_collisionLayer
-        IF (jm_isCollidable_1__hO(CollidableWeaponBehavior__uget_collisionHelper((this)), (l_collisionLayer)) <> 0) THEN
+        IF (jm_isCollidable_1__hO__xCollidableCompositeLayer(CollidableWeaponBehavior__uget_collisionHelper((this)), (l_collisionLayer)) <> 0) THEN
             IF (jr_aget(jm_getGroupInterface_0((l_ownerLayer)), 0) <> jr_aget(jm_getGroupInterface_0((l_collisionLayer)), 0)) THEN
-                CollidableWeaponBehavior__m_isCollision_2__pOO = CollidableDestroyableDamageableBehavior__m_isCollision_2__hOO((this), (l_ownerLayer), (l_collisionLayer))
+                CollidableWeaponBehavior__m_isCollision_2__pOO__xCollidableCompositeLayer_CollidableCompositeLayer = CollidableDestroyableDamageableBehavior__m_isCollision_2__hOO__xCollidableCompositeLayer_CollidableCompositeLayer((this), (l_ownerLayer), (l_collisionLayer))
                 EXIT FUNCTION
             END IF
         END IF
-        CollidableWeaponBehavior__m_isCollision_2__pOO = 0
+        CollidableWeaponBehavior__m_isCollision_2__pOO__xCollidableCompositeLayer_CollidableCompositeLayer = 0
         EXIT FUNCTION
-    CollidableWeaponBehavior__m_isCollision_2__pOO = 0
+    CollidableWeaponBehavior__m_isCollision_2__pOO__xCollidableCompositeLayer_CollidableCompositeLayer = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CollidableWeaponBehavior__m_collide_2__pOO&& (this AS _INTEGER64, p_ownerLayer AS _INTEGER64, p_collisionLayer AS _INTEGER64)
+FUNCTION CollidableWeaponBehavior__m_collide_2__pOO__xCollidableCompositeLayer_CollidableCompositeLayer&& (this AS _INTEGER64, p_ownerLayer AS _INTEGER64, p_collisionLayer AS _INTEGER64)
     DIM l_ownerLayer AS _INTEGER64
     DIM l_collisionLayer AS _INTEGER64
     l_ownerLayer = p_ownerLayer
     l_collisionLayer = p_collisionLayer
-        jdis = CollidableDestroyableDamageableBehavior__m_collide_2__hOO((this), (l_ownerLayer), (l_collisionLayer))
+        jdis = CollidableDestroyableDamageableBehavior__m_collide_2__hOO__xCollidableCompositeLayer_CollidableCompositeLayer((this), (l_ownerLayer), (l_collisionLayer))
         IF (jexc <> 0) THEN
-            CollidableWeaponBehavior__m_collide_2__pOO = 0
+            CollidableWeaponBehavior__m_collide_2__pOO__xCollidableCompositeLayer_CollidableCompositeLayer = 0
             EXIT FUNCTION
         END IF
         jdis = CollidableWeaponBehavior__uset_collided((this), 1)
-    CollidableWeaponBehavior__m_collide_2__pOO = 0
+    CollidableWeaponBehavior__m_collide_2__pOO__xCollidableCompositeLayer_CollidableCompositeLayer = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CollidableWeaponBehavior__m_isCollisionInterface_2__pOO&& (this AS _INTEGER64, p_ownerLayer AS _INTEGER64, p_collidableInterfaceCompositeInterface AS _INTEGER64)
+FUNCTION CollidableWeaponBehavior__m_isCollisionInterface_2__pOO__xCollidableCompositeLayer_CollidableInterfaceCompositeInterface&& (this AS _INTEGER64, p_ownerLayer AS _INTEGER64, p_collidableInterfaceCompositeInterface AS _INTEGER64)
     DIM l_ownerLayer AS _INTEGER64
     DIM l_collidableInterfaceCompositeInterface AS _INTEGER64
     DIM l_layerInterface AS _INTEGER64
     l_ownerLayer = p_ownerLayer
     l_collidableInterfaceCompositeInterface = p_collidableInterfaceCompositeInterface
-        IF (jm_isCollidable_1__hO(CollidableWeaponBehavior__uget_collisionHelper((this)), (l_collidableInterfaceCompositeInterface)) <> 0) THEN
+        IF (jm_isCollidable_1__hO__xCollidableCompositeLayer(CollidableWeaponBehavior__uget_collisionHelper((this)), (l_collidableInterfaceCompositeInterface)) <> 0) THEN
             l_layerInterface = l_collidableInterfaceCompositeInterface
             IF (jr_aget(jm_getGroupInterface_0((l_ownerLayer)), 0) <> jr_aget(jm_getGroupInterface_0((l_layerInterface)), 0)) THEN
-                IF (jm_isCollision_2__hOO(CollidableWeaponBehavior__uget_layerCollisionUtil((this)), (l_ownerLayer), (l_layerInterface)) <> 0) THEN
-                    CollidableWeaponBehavior__m_isCollisionInterface_2__pOO = 1
+                IF (jm_isCollision_2__hOO__xCollidableCompositeLayer_AllBinaryLayer(CollidableWeaponBehavior__uget_layerCollisionUtil((this)), (l_ownerLayer), (l_layerInterface)) <> 0) THEN
+                    CollidableWeaponBehavior__m_isCollisionInterface_2__pOO__xCollidableCompositeLayer_CollidableInterfaceCompositeInterface = 1
                     EXIT FUNCTION
                 END IF
             END IF
         END IF
-        CollidableWeaponBehavior__m_isCollisionInterface_2__pOO = 0
+        CollidableWeaponBehavior__m_isCollisionInterface_2__pOO__xCollidableCompositeLayer_CollidableInterfaceCompositeInterface = 0
         EXIT FUNCTION
-    CollidableWeaponBehavior__m_isCollisionInterface_2__pOO = 0
+    CollidableWeaponBehavior__m_isCollisionInterface_2__pOO__xCollidableCompositeLayer_CollidableInterfaceCompositeInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CollidableWeaponBehavior__m_collideInterface_2__pOO&& (this AS _INTEGER64, p_ownerLayer AS _INTEGER64, p_collidableInterfaceCompositeInterface AS _INTEGER64)
+FUNCTION CollidableWeaponBehavior__m_collideInterface_2__pOO__xCollidableCompositeLayer_CollidableInterfaceCompositeInterface&& (this AS _INTEGER64, p_ownerLayer AS _INTEGER64, p_collidableInterfaceCompositeInterface AS _INTEGER64)
     DIM l_ownerLayer AS _INTEGER64
     DIM l_collidableInterfaceCompositeInterface AS _INTEGER64
     DIM l_ownerDamageableInterface AS _INTEGER64
@@ -172,21 +172,21 @@ FUNCTION CollidableWeaponBehavior__m_collideInterface_2__pOO&& (this AS _INTEGER
     l_collidableInterfaceCompositeInterface = p_collidableInterfaceCompositeInterface
         l_ownerDamageableInterface = l_ownerLayer
         l_damageableInterface = l_collidableInterfaceCompositeInterface
-        jdis = jm_process_2__hOO(CollidableWeaponBehavior__uget_damageUtil((this)), (l_ownerDamageableInterface), (l_damageableInterface))
+        jdis = jm_process_2__hOO__xDamageableInterface_DamageableInterface(CollidableWeaponBehavior__uget_damageUtil((this)), (l_ownerDamageableInterface), (l_damageableInterface))
         IF (jexc <> 0) THEN
-            CollidableWeaponBehavior__m_collideInterface_2__pOO = 0
+            CollidableWeaponBehavior__m_collideInterface_2__pOO__xCollidableCompositeLayer_CollidableInterfaceCompositeInterface = 0
             EXIT FUNCTION
         END IF
         jdis = CollidableWeaponBehavior__uset_collided((this), 1)
-    CollidableWeaponBehavior__m_collideInterface_2__pOO = 0
+    CollidableWeaponBehavior__m_collideInterface_2__pOO__xCollidableCompositeLayer_CollidableInterfaceCompositeInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CollidableWeaponBehavior__m_getCollisionTypeWith_1__pO&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64)
+FUNCTION CollidableWeaponBehavior__m_getCollisionTypeWith_1__pO__xAllBinaryLayer&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64)
     DIM l_layerInterface AS _INTEGER64
     l_layerInterface = p_layerInterface
-        CollidableWeaponBehavior__m_getCollisionTypeWith_1__pO = jgetf_COLLISION(CollisionTypeFactory__s_getInstance_0)
+        CollidableWeaponBehavior__m_getCollisionTypeWith_1__pO__xAllBinaryLayer = jgetf_COLLISION(CollisionTypeFactory__s_getInstance_0)
         EXIT FUNCTION
-    CollidableWeaponBehavior__m_getCollisionTypeWith_1__pO = 0
+    CollidableWeaponBehavior__m_getCollisionTypeWith_1__pO__xAllBinaryLayer = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CollidableWeaponBehavior__m_isCollided_0&& (this AS _INTEGER64)

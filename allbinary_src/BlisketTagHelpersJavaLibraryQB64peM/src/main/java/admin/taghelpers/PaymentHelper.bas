@@ -107,11 +107,11 @@ FUNCTION PaymentHelper__m_insert_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_add_2__hSO((l_paymentEntity), jm_getUserName_0(PaymentHelper__uget_weblisketSession((this))), (l_paymentInterface))
+            jdis = jm_add_2__hSO__xString_PaymentInterface((l_paymentEntity), jm_getUserName_0(PaymentHelper__uget_weblisketSession((this))), (l_paymentInterface))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_setDefault_2__hSO((l_paymentEntity), jm_getUserName_0(PaymentHelper__uget_weblisketSession((this))), Integer__new_1(jm_getLastId_1__hS((l_paymentEntity), jm_getUserName_0(PaymentHelper__uget_weblisketSession((this))))))
+            jdis = jm_setDefault_2__hSO__xString_Integer((l_paymentEntity), jm_getUserName_0(PaymentHelper__uget_weblisketSession((this))), Integer__new_1(jm_getLastId_1__hS((l_paymentEntity), jm_getUserName_0(PaymentHelper__uget_weblisketSession((this))))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -157,7 +157,7 @@ FUNCTION PaymentHelper__m_select_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_setDefault_2__hSO((l_paymentEntity), jm_getUserName_0(PaymentHelper__uget_weblisketSession((this))), Integer__new_1(PaymentHelper__uget_value((this))))
+            jdis = jm_setDefault_2__hSO__xString_Integer((l_paymentEntity), jm_getUserName_0(PaymentHelper__uget_weblisketSession((this))), Integer__new_1(PaymentHelper__uget_value((this))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -204,7 +204,7 @@ FUNCTION PaymentHelper__m_delete_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_remove_2__hSO((l_paymentEntity), jm_getUserName_0(PaymentHelper__uget_weblisketSession((this))), Integer__new_1(PaymentHelper__uget_value((this))))
+            jdis = jm_remove_2__hSO__xString_Integer((l_paymentEntity), jm_getUserName_0(PaymentHelper__uget_weblisketSession((this))), Integer__new_1(PaymentHelper__uget_value((this))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -213,7 +213,7 @@ FUNCTION PaymentHelper__m_delete_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             IF (l_paymentInterface = 0) THEN
-                jdis = jm_setDefault_2__hSO((l_paymentEntity), jm_getUserName_0(PaymentHelper__uget_weblisketSession((this))), Integer__new_1(jm_getLastId_1__hS((l_paymentEntity), jm_getUserName_0(PaymentHelper__uget_weblisketSession((this))))))
+                jdis = jm_setDefault_2__hSO__xString_Integer((l_paymentEntity), jm_getUserName_0(PaymentHelper__uget_weblisketSession((this))), Integer__new_1(jm_getLastId_1__hS((l_paymentEntity), jm_getUserName_0(PaymentHelper__uget_weblisketSession((this))))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF

@@ -64,10 +64,10 @@ FUNCTION NullProgressActivity__new_0&&
     NullProgressActivity__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullProgressActivity__m_runOnUiThread_1__pO&& (this AS _INTEGER64, p_action AS _INTEGER64)
+FUNCTION NullProgressActivity__m_runOnUiThread_1__pO__xRunnable&& (this AS _INTEGER64, p_action AS _INTEGER64)
     DIM l_action AS _INTEGER64
     l_action = p_action
-    NullProgressActivity__m_runOnUiThread_1__pO = 0
+    NullProgressActivity__m_runOnUiThread_1__pO__xRunnable = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullProgressActivity__m_onDismissTitleProgressBar_0&& (this AS _INTEGER64)

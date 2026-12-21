@@ -57,22 +57,22 @@ FUNCTION OpenGLUtil__s_getInstance_0&&
     OpenGLUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLUtil__m_addImage_1__pO&& (this AS _INTEGER64, p_image AS _INTEGER64)
+FUNCTION OpenGLUtil__m_addImage_1__pO__xImage&& (this AS _INTEGER64, p_image AS _INTEGER64)
     DIM l_image AS _INTEGER64
     l_image = p_image
-        OpenGLUtil__m_addImage_1__pO = l_image
+        OpenGLUtil__m_addImage_1__pO__xImage = l_image
         EXIT FUNCTION
-    OpenGLUtil__m_addImage_1__pO = 0
+    OpenGLUtil__m_addImage_1__pO__xImage = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OpenGLUtil__m_clear_0&& (this AS _INTEGER64)
     OpenGLUtil__m_clear_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLUtil__m_addRunnable_1__pO&& (this AS _INTEGER64, p_runnable AS _INTEGER64)
+FUNCTION OpenGLUtil__m_addRunnable_1__pO__xRunnable&& (this AS _INTEGER64, p_runnable AS _INTEGER64)
     DIM l_runnable AS _INTEGER64
     l_runnable = p_runnable
-    OpenGLUtil__m_addRunnable_1__pO = 0
+    OpenGLUtil__m_addRunnable_1__pO__xRunnable = 0
     EXIT FUNCTION
 END FUNCTION
 

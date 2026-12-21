@@ -68,7 +68,7 @@ FUNCTION RemoteHighScoresSubmissionProcessor__new_0&&
     RemoteHighScoresSubmissionProcessor__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RemoteHighScoresSubmissionProcessor__m_process_3__pOOO&& (this AS _INTEGER64, p_remoteHighScores AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_highScore AS _INTEGER64)
+FUNCTION RemoteHighScoresSubmissionProcessor__m_process_3__pOOO__xRemoteHighScores_AbeClientInformationInterface_HighScore&& (this AS _INTEGER64, p_remoteHighScores AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_highScore AS _INTEGER64)
     DIM l_remoteHighScores AS _INTEGER64
     DIM l_abeClientInformation AS _INTEGER64
     DIM l_highScore AS _INTEGER64
@@ -134,7 +134,7 @@ FUNCTION RemoteHighScoresSubmissionProcessor__m_process_3__pOOO&& (this AS _INTE
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_update_1__hO((l_remoteHighScores), (l_resultHashtable))
+                jdis = jm_update_1__hO__xABHashtable((l_remoteHighScores), (l_resultHashtable))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -146,15 +146,15 @@ FUNCTION RemoteHighScoresSubmissionProcessor__m_process_3__pOOO&& (this AS _INTE
             jexc = 0
             jdis = jm_put_4__hSOSU(RemoteHighScoresSubmissionProcessor__uget_logUtil((this)), jgetf_EXCEPTION(RemoteHighScoresSubmissionProcessor__uget_commonStrings((this))), (this), jgetf_PROCESS(RemoteHighScoresSubmissionProcessor__uget_commonStrings((this))), (l_e))
             IF (jexc <> 0) THEN
-                RemoteHighScoresSubmissionProcessor__m_process_3__pOOO = 0
+                RemoteHighScoresSubmissionProcessor__m_process_3__pOOO__xRemoteHighScores_AbeClientInformationInterface_HighScore = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            RemoteHighScoresSubmissionProcessor__m_process_3__pOOO = 0
+            RemoteHighScoresSubmissionProcessor__m_process_3__pOOO__xRemoteHighScores_AbeClientInformationInterface_HighScore = 0
             EXIT FUNCTION
         END IF
-    RemoteHighScoresSubmissionProcessor__m_process_3__pOOO = 0
+    RemoteHighScoresSubmissionProcessor__m_process_3__pOOO__xRemoteHighScores_AbeClientInformationInterface_HighScore = 0
     EXIT FUNCTION
 END FUNCTION
 

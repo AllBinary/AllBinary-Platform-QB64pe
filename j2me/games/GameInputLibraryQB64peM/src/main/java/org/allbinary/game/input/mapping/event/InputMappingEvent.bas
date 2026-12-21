@@ -60,11 +60,11 @@ FUNCTION InputMappingEvent__new_1&& (p_anyType AS _INTEGER64)
     InputMappingEvent__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputMappingEvent__m_setInputToGameKeyMapping_1__pO&& (this AS _INTEGER64, p_inputToGameKeyMapping AS _INTEGER64)
+FUNCTION InputMappingEvent__m_setInputToGameKeyMapping_1__pO__xInputToGameKeyMapping&& (this AS _INTEGER64, p_inputToGameKeyMapping AS _INTEGER64)
     DIM l_inputToGameKeyMapping AS _INTEGER64
     l_inputToGameKeyMapping = p_inputToGameKeyMapping
         jdis = InputMappingEvent__uset_inputToGameKeyMapping((this), (l_inputToGameKeyMapping))
-    InputMappingEvent__m_setInputToGameKeyMapping_1__pO = 0
+    InputMappingEvent__m_setInputToGameKeyMapping_1__pO__xInputToGameKeyMapping = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputMappingEvent__m_getInputToGameKeyMapping_0&& (this AS _INTEGER64)

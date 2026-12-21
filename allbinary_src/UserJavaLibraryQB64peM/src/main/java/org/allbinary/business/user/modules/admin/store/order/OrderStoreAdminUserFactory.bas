@@ -58,12 +58,12 @@ FUNCTION OrderStoreAdminUserFactory__m_getInstance_0&& (this AS _INTEGER64)
     OrderStoreAdminUserFactory__m_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OrderStoreAdminUserFactory__m_getInstance_1__pO&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
+FUNCTION OrderStoreAdminUserFactory__m_getInstance_1__pO__xHashMap&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
     DIM l_hashMap AS _INTEGER64
     l_hashMap = p_hashMap
-        OrderStoreAdminUserFactory__m_getInstance_1__pO = OrderStoreAdminUser__new_1((l_hashMap))
+        OrderStoreAdminUserFactory__m_getInstance_1__pO__xHashMap = OrderStoreAdminUser__new_1((l_hashMap))
         EXIT FUNCTION
-    OrderStoreAdminUserFactory__m_getInstance_1__pO = 0
+    OrderStoreAdminUserFactory__m_getInstance_1__pO__xHashMap = 0
     EXIT FUNCTION
 END FUNCTION
 

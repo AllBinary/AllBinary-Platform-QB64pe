@@ -126,46 +126,46 @@ FUNCTION GroupLayerManagerListener__m_clear_0&& (this AS _INTEGER64)
     GroupLayerManagerListener__m_clear_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GroupLayerManagerListener__m_getGroupSizeFromInterface_1__pO&& (this AS _INTEGER64, p_groupInterfaceCompositeInterface AS _INTEGER64)
+FUNCTION GroupLayerManagerListener__m_getGroupSizeFromInterface_1__pO__xGroupInterfaceCompositeInterface&& (this AS _INTEGER64, p_groupInterfaceCompositeInterface AS _INTEGER64)
     DIM l_groupInterfaceCompositeInterface AS _INTEGER64
     DIM l_groupInterfaceArray AS _INTEGER64
     l_groupInterfaceCompositeInterface = p_groupInterfaceCompositeInterface
         l_groupInterfaceArray = jm_getGroupInterface_0((l_groupInterfaceCompositeInterface))
         IF (jexc <> 0) THEN
-            GroupLayerManagerListener__m_getGroupSizeFromInterface_1__pO = 0
+            GroupLayerManagerListener__m_getGroupSizeFromInterface_1__pO__xGroupInterfaceCompositeInterface = 0
             EXIT FUNCTION
         END IF
-        GroupLayerManagerListener__m_getGroupSizeFromInterface_1__pO = jm_getGroupSize_1__hO((this), jr_aget((l_groupInterfaceArray), 0))
+        GroupLayerManagerListener__m_getGroupSizeFromInterface_1__pO__xGroupInterfaceCompositeInterface = jm_getGroupSize_1__hO((this), jr_aget((l_groupInterfaceArray), 0))
         EXIT FUNCTION
-    GroupLayerManagerListener__m_getGroupSizeFromInterface_1__pO = 0
+    GroupLayerManagerListener__m_getGroupSizeFromInterface_1__pO__xGroupInterfaceCompositeInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GroupLayerManagerListener__m_getGroupSize_1__pO&& (this AS _INTEGER64, p_groupInterface AS _INTEGER64)
+FUNCTION GroupLayerManagerListener__m_getGroupSize_1__pO__xGroup&& (this AS _INTEGER64, p_groupInterface AS _INTEGER64)
     DIM l_groupInterface AS _INTEGER64
     DIM l_id AS _INTEGER64
     l_groupInterface = p_groupInterface
         l_id = jm_getGroupId_0((l_groupInterface))
         IF (jexc <> 0) THEN
-            GroupLayerManagerListener__m_getGroupSize_1__pO = 0
+            GroupLayerManagerListener__m_getGroupSize_1__pO__xGroup = 0
             EXIT FUNCTION
         END IF
-        GroupLayerManagerListener__m_getGroupSize_1__pO = jm_getGroupSizeById_1__hI((this), (l_id))
+        GroupLayerManagerListener__m_getGroupSize_1__pO__xGroup = jm_getGroupSizeById_1__hI((this), (l_id))
         EXIT FUNCTION
-    GroupLayerManagerListener__m_getGroupSize_1__pO = 0
+    GroupLayerManagerListener__m_getGroupSize_1__pO__xGroup = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GroupLayerManagerListener__m_getList_1__pO&& (this AS _INTEGER64, p_groupInterface AS _INTEGER64)
+FUNCTION GroupLayerManagerListener__m_getList_1__pO__xGroup&& (this AS _INTEGER64, p_groupInterface AS _INTEGER64)
     DIM l_groupInterface AS _INTEGER64
     DIM l_id AS _INTEGER64
     l_groupInterface = p_groupInterface
         l_id = jm_getGroupId_0((l_groupInterface))
         IF (jexc <> 0) THEN
-            GroupLayerManagerListener__m_getList_1__pO = 0
+            GroupLayerManagerListener__m_getList_1__pO__xGroup = 0
             EXIT FUNCTION
         END IF
-        GroupLayerManagerListener__m_getList_1__pO = jm_getListById_1__hI((this), (l_id))
+        GroupLayerManagerListener__m_getList_1__pO__xGroup = jm_getListById_1__hI((this), (l_id))
         EXIT FUNCTION
-    GroupLayerManagerListener__m_getList_1__pO = 0
+    GroupLayerManagerListener__m_getList_1__pO__xGroup = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GroupLayerManagerListener__m_getListById_1__pI&& (this AS _INTEGER64, p_groupId AS _INTEGER64)
@@ -202,7 +202,7 @@ FUNCTION GroupLayerManagerListener__m_getGroupSizeById_1__pI&& (this AS _INTEGER
     GroupLayerManagerListener__m_getGroupSizeById_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GroupLayerManagerListener__m_areAllOtherGroupsEmpty_1__pO&& (this AS _INTEGER64, p_groupInterface AS _INTEGER64)
+FUNCTION GroupLayerManagerListener__m_areAllOtherGroupsEmpty_1__pO__xGroup&& (this AS _INTEGER64, p_groupInterface AS _INTEGER64)
     DIM l_groupInterface AS _INTEGER64
     DIM l_id AS _INTEGER64
     DIM l_size AS _INTEGER64
@@ -212,12 +212,12 @@ FUNCTION GroupLayerManagerListener__m_areAllOtherGroupsEmpty_1__pO&& (this AS _I
     l_groupInterface = p_groupInterface
         l_id = jm_getGroupId_0((l_groupInterface))
         IF (jexc <> 0) THEN
-            GroupLayerManagerListener__m_areAllOtherGroupsEmpty_1__pO = 0
+            GroupLayerManagerListener__m_areAllOtherGroupsEmpty_1__pO__xGroup = 0
             EXIT FUNCTION
         END IF
         l_size = jm_size_0(GroupLayerManagerListener__uget_list((this)))
         IF (jexc <> 0) THEN
-            GroupLayerManagerListener__m_areAllOtherGroupsEmpty_1__pO = 0
+            GroupLayerManagerListener__m_areAllOtherGroupsEmpty_1__pO__xGroup = 0
             EXIT FUNCTION
         END IF
         
@@ -241,21 +241,21 @@ FUNCTION GroupLayerManagerListener__m_areAllOtherGroupsEmpty_1__pO&& (this AS _I
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    GroupLayerManagerListener__m_areAllOtherGroupsEmpty_1__pO = 0
+                    GroupLayerManagerListener__m_areAllOtherGroupsEmpty_1__pO__xGroup = 0
                     EXIT FUNCTION
                 END IF
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            GroupLayerManagerListener__m_areAllOtherGroupsEmpty_1__pO = 0
+            GroupLayerManagerListener__m_areAllOtherGroupsEmpty_1__pO__xGroup = 0
             EXIT FUNCTION
         END IF
-        GroupLayerManagerListener__m_areAllOtherGroupsEmpty_1__pO = 1
+        GroupLayerManagerListener__m_areAllOtherGroupsEmpty_1__pO__xGroup = 1
         EXIT FUNCTION
-    GroupLayerManagerListener__m_areAllOtherGroupsEmpty_1__pO = 0
+    GroupLayerManagerListener__m_areAllOtherGroupsEmpty_1__pO__xGroup = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GroupLayerManagerListener__m_isIdInList_2__pIO&& (this AS _INTEGER64, p_id AS _INTEGER64, p_excludeGroupList AS _INTEGER64)
+FUNCTION GroupLayerManagerListener__m_isIdInList_2__pIO__xint_BasicArrayList&& (this AS _INTEGER64, p_id AS _INTEGER64, p_excludeGroupList AS _INTEGER64)
     DIM l_id AS _INTEGER64
     DIM l_excludeGroupList AS _INTEGER64
     DIM l_size AS _INTEGER64
@@ -271,7 +271,7 @@ FUNCTION GroupLayerManagerListener__m_isIdInList_2__pIO&& (this AS _INTEGER64, p
     l_excludeGroupList = p_excludeGroupList
         l_size = jm_size_0((l_excludeGroupList))
         IF (jexc <> 0) THEN
-            GroupLayerManagerListener__m_isIdInList_2__pIO = 0
+            GroupLayerManagerListener__m_isIdInList_2__pIO__xint_BasicArrayList = 0
             EXIT FUNCTION
         END IF
         l_groupInterfaceArray = 0
@@ -313,7 +313,7 @@ FUNCTION GroupLayerManagerListener__m_isIdInList_2__pIO&& (this AS _INTEGER64, p
                     EXIT DO
                 END IF
                 IF (l_groupId = l_id) THEN
-                    GroupLayerManagerListener__m_isIdInList_2__pIO = 1
+                    GroupLayerManagerListener__m_isIdInList_2__pIO__xint_BasicArrayList = 1
                     EXIT FUNCTION
                 END IF
                 LOOP
@@ -322,15 +322,15 @@ FUNCTION GroupLayerManagerListener__m_isIdInList_2__pIO&& (this AS _INTEGER64, p
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            GroupLayerManagerListener__m_isIdInList_2__pIO = 0
+            GroupLayerManagerListener__m_isIdInList_2__pIO__xint_BasicArrayList = 0
             EXIT FUNCTION
         END IF
-        GroupLayerManagerListener__m_isIdInList_2__pIO = 0
+        GroupLayerManagerListener__m_isIdInList_2__pIO__xint_BasicArrayList = 0
         EXIT FUNCTION
-    GroupLayerManagerListener__m_isIdInList_2__pIO = 0
+    GroupLayerManagerListener__m_isIdInList_2__pIO__xint_BasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GroupLayerManagerListener__m_areAllOtherGroupsLessThan_2__pOI&& (this AS _INTEGER64, p_excludeGroupList AS _INTEGER64, p_maxSize AS _INTEGER64)
+FUNCTION GroupLayerManagerListener__m_areAllOtherGroupsLessThan_2__pOI__xBasicArrayList_int&& (this AS _INTEGER64, p_excludeGroupList AS _INTEGER64, p_maxSize AS _INTEGER64)
     DIM l_excludeGroupList AS _INTEGER64
     DIM l_maxSize AS _INTEGER64
     DIM l_size AS _INTEGER64
@@ -341,7 +341,7 @@ FUNCTION GroupLayerManagerListener__m_areAllOtherGroupsLessThan_2__pOI&& (this A
     l_maxSize = p_maxSize
         l_size = jm_size_0(GroupLayerManagerListener__uget_list((this)))
         IF (jexc <> 0) THEN
-            GroupLayerManagerListener__m_areAllOtherGroupsLessThan_2__pOI = 0
+            GroupLayerManagerListener__m_areAllOtherGroupsLessThan_2__pOI__xBasicArrayList_int = 0
             EXIT FUNCTION
         END IF
         
@@ -355,31 +355,31 @@ FUNCTION GroupLayerManagerListener__m_areAllOtherGroupsLessThan_2__pOI&& (this A
                 IF (NOT (l_index >= 0)) THEN
                     EXIT DO
                 END IF
-            IF (jnot(jm_isIdInList_2__hIO((this), (l_index), (l_excludeGroupList))) <> 0) THEN
+            IF (jnot(jm_isIdInList_2__hIO__xint_BasicArrayList((this), (l_index), (l_excludeGroupList))) <> 0) THEN
                 l_groupSize = jm_getGroupSizeById_1__hI((this), (l_index))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
                 IF (l_groupSize >= l_maxSize) THEN
-                    GroupLayerManagerListener__m_areAllOtherGroupsLessThan_2__pOI = 0
+                    GroupLayerManagerListener__m_areAllOtherGroupsLessThan_2__pOI__xBasicArrayList_int = 0
                     EXIT FUNCTION
                 END IF
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            GroupLayerManagerListener__m_areAllOtherGroupsLessThan_2__pOI = 0
+            GroupLayerManagerListener__m_areAllOtherGroupsLessThan_2__pOI__xBasicArrayList_int = 0
             EXIT FUNCTION
         END IF
-        GroupLayerManagerListener__m_areAllOtherGroupsLessThan_2__pOI = 1
+        GroupLayerManagerListener__m_areAllOtherGroupsLessThan_2__pOI__xBasicArrayList_int = 1
         EXIT FUNCTION
-    GroupLayerManagerListener__m_areAllOtherGroupsLessThan_2__pOI = 0
+    GroupLayerManagerListener__m_areAllOtherGroupsLessThan_2__pOI__xBasicArrayList_int = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GroupLayerManagerListener__m_init_1__pI&& (this AS _INTEGER64, p_total AS _INTEGER64)
     DIM l_total AS _INTEGER64
     l_total = p_total
         DO WHILE (jm_size_0(GroupLayerManagerListener__uget_list((this))) <= ji((l_total + 1)))
-            jdis = jm_add_1__hO(GroupLayerManagerListener__uget_list((this)), BasicArrayListD__new_0)
+            jdis = jm_add_1__hO__xBasicArrayListD(GroupLayerManagerListener__uget_list((this)), BasicArrayListD__new_0)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -391,18 +391,18 @@ FUNCTION GroupLayerManagerListener__m_init_1__pI&& (this AS _INTEGER64, p_total 
     GroupLayerManagerListener__m_init_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GroupLayerManagerListener__m_onEvent_1__pO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
+FUNCTION GroupLayerManagerListener__m_onEvent_1__pO__xAllBinaryEventObject&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     l_eventObject = p_eventObject
         jdis = ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0), (this))
         IF (jexc <> 0) THEN
-            GroupLayerManagerListener__m_onEvent_1__pO = 0
+            GroupLayerManagerListener__m_onEvent_1__pO__xAllBinaryEventObject = 0
             EXIT FUNCTION
         END IF
-    GroupLayerManagerListener__m_onEvent_1__pO = 0
+    GroupLayerManagerListener__m_onEvent_1__pO__xAllBinaryEventObject = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GroupLayerManagerListener__m_onCreateLayerManagerEvent_1__pO&& (this AS _INTEGER64, p_layerManagerEvent AS _INTEGER64)
+FUNCTION GroupLayerManagerListener__m_onCreateLayerManagerEvent_1__pO__xLayerManagerEvent&& (this AS _INTEGER64, p_layerManagerEvent AS _INTEGER64)
     DIM l_layerManagerEvent AS _INTEGER64
     DIM l_layerInterface AS _INTEGER64
     DIM l_groupInterfaceArray AS _INTEGER64
@@ -414,12 +414,12 @@ FUNCTION GroupLayerManagerListener__m_onCreateLayerManagerEvent_1__pO&& (this AS
     l_layerManagerEvent = p_layerManagerEvent
         l_layerInterface = jm_getLayerInterface_0((l_layerManagerEvent))
         IF (jexc <> 0) THEN
-            GroupLayerManagerListener__m_onCreateLayerManagerEvent_1__pO = 0
+            GroupLayerManagerListener__m_onCreateLayerManagerEvent_1__pO__xLayerManagerEvent = 0
             EXIT FUNCTION
         END IF
         l_groupInterfaceArray = jm_getGroupInterface_0((l_layerInterface))
         IF (jexc <> 0) THEN
-            GroupLayerManagerListener__m_onCreateLayerManagerEvent_1__pO = 0
+            GroupLayerManagerListener__m_onCreateLayerManagerEvent_1__pO__xLayerManagerEvent = 0
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_groupInterfaceArray))
@@ -450,8 +450,8 @@ FUNCTION GroupLayerManagerListener__m_onCreateLayerManagerEvent_1__pO&& (this AS
                     EXIT DO
                 END IF
             END IF
-            IF (jnot(jm_contains_1__hO((l_groupList), (l_layerInterface))) <> 0) THEN
-                jdis = jm_add_1__hO((l_groupList), (l_layerInterface))
+            IF (jnot(jm_contains_1__hO__xAllBinaryLayer((l_groupList), (l_layerInterface))) <> 0) THEN
+                jdis = jm_add_1__hO__xAllBinaryLayer((l_groupList), (l_layerInterface))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -459,13 +459,13 @@ FUNCTION GroupLayerManagerListener__m_onCreateLayerManagerEvent_1__pO&& (this AS
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            GroupLayerManagerListener__m_onCreateLayerManagerEvent_1__pO = 0
+            GroupLayerManagerListener__m_onCreateLayerManagerEvent_1__pO__xLayerManagerEvent = 0
             EXIT FUNCTION
         END IF
-    GroupLayerManagerListener__m_onCreateLayerManagerEvent_1__pO = 0
+    GroupLayerManagerListener__m_onCreateLayerManagerEvent_1__pO__xLayerManagerEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GroupLayerManagerListener__m_onDeleteLayerManagerEvent_1__pO&& (this AS _INTEGER64, p_layerManagerEvent AS _INTEGER64)
+FUNCTION GroupLayerManagerListener__m_onDeleteLayerManagerEvent_1__pO__xLayerManagerEvent&& (this AS _INTEGER64, p_layerManagerEvent AS _INTEGER64)
     DIM l_layerManagerEvent AS _INTEGER64
     DIM l_layerInterface AS _INTEGER64
     DIM l_groupInterfaceArray AS _INTEGER64
@@ -477,12 +477,12 @@ FUNCTION GroupLayerManagerListener__m_onDeleteLayerManagerEvent_1__pO&& (this AS
     l_layerManagerEvent = p_layerManagerEvent
         l_layerInterface = jm_getLayerInterface_0((l_layerManagerEvent))
         IF (jexc <> 0) THEN
-            GroupLayerManagerListener__m_onDeleteLayerManagerEvent_1__pO = 0
+            GroupLayerManagerListener__m_onDeleteLayerManagerEvent_1__pO__xLayerManagerEvent = 0
             EXIT FUNCTION
         END IF
         l_groupInterfaceArray = jm_getGroupInterface_0((l_layerInterface))
         IF (jexc <> 0) THEN
-            GroupLayerManagerListener__m_onDeleteLayerManagerEvent_1__pO = 0
+            GroupLayerManagerListener__m_onDeleteLayerManagerEvent_1__pO__xLayerManagerEvent = 0
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_groupInterfaceArray))
@@ -507,16 +507,16 @@ FUNCTION GroupLayerManagerListener__m_onDeleteLayerManagerEvent_1__pO&& (this AS
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_remove_1__hO((l_groupList), (l_layerInterface))
+            jdis = jm_remove_1__hO__xAllBinaryLayer((l_groupList), (l_layerInterface))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            GroupLayerManagerListener__m_onDeleteLayerManagerEvent_1__pO = 0
+            GroupLayerManagerListener__m_onDeleteLayerManagerEvent_1__pO__xLayerManagerEvent = 0
             EXIT FUNCTION
         END IF
-    GroupLayerManagerListener__m_onDeleteLayerManagerEvent_1__pO = 0
+    GroupLayerManagerListener__m_onDeleteLayerManagerEvent_1__pO__xLayerManagerEvent = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GroupLayerManagerListener__m_log_0&& (this AS _INTEGER64)

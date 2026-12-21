@@ -52,15 +52,15 @@ FUNCTION NoThirdPartyStore__new_0&&
     NoThirdPartyStore__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NoThirdPartyStore__m_authorize_1__pO&& (this AS _INTEGER64, p_clientInformationInterface AS _INTEGER64)
+FUNCTION NoThirdPartyStore__m_authorize_1__pO__xAbeClientInformationInterface&& (this AS _INTEGER64, p_clientInformationInterface AS _INTEGER64)
     DIM l_clientInformationInterface AS _INTEGER64
     l_clientInformationInterface = p_clientInformationInterface
         jdis = jm_setAuthorized_1__hZ((this), 1)
         IF (jexc <> 0) THEN
-            NoThirdPartyStore__m_authorize_1__pO = 0
+            NoThirdPartyStore__m_authorize_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
-    NoThirdPartyStore__m_authorize_1__pO = 0
+    NoThirdPartyStore__m_authorize_1__pO__xAbeClientInformationInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

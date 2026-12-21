@@ -61,11 +61,11 @@ FUNCTION BasicGraphicsPipeline__new_1&& (p_points AS _INTEGER64)
     BasicGraphicsPipeline__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicGraphicsPipeline__m_setInitMatrix_1__pO&& (this AS _INTEGER64, p_points AS _INTEGER64)
+FUNCTION BasicGraphicsPipeline__m_setInitMatrix_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_points AS _INTEGER64)
     DIM l_points AS _INTEGER64
     l_points = p_points
         jdis = BasicGraphicsPipeline__uset_pointBasicArrayList((this), (l_points))
-    BasicGraphicsPipeline__m_setInitMatrix_1__pO = 0
+    BasicGraphicsPipeline__m_setInitMatrix_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicGraphicsPipeline__m_createMatrix_0&& (this AS _INTEGER64)
@@ -120,7 +120,7 @@ FUNCTION BasicGraphicsPipeline__m_translate_2__pII&& (this AS _INTEGER64, p_x AS
                     EXIT DO
                 END IF
             ELSE
-                jdis = jm_add_1__hO((l_newBasicArrayList), (l_secondPoint))
+                jdis = jm_add_1__hO__xGPoint((l_newBasicArrayList), (l_secondPoint))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -134,15 +134,15 @@ FUNCTION BasicGraphicsPipeline__m_translate_2__pII&& (this AS _INTEGER64, p_x AS
     BasicGraphicsPipeline__m_translate_2__pII = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicGraphicsPipeline__m_rotateToAngle_1__pO&& (this AS _INTEGER64, p_angle AS _INTEGER64)
+FUNCTION BasicGraphicsPipeline__m_rotateToAngle_1__pO__xAngle&& (this AS _INTEGER64, p_angle AS _INTEGER64)
     DIM l_angle AS _INTEGER64
     l_angle = p_angle
         jdis = jm_rotate_1__hI((this), jm_getValue_0((l_angle)))
         IF (jexc <> 0) THEN
-            BasicGraphicsPipeline__m_rotateToAngle_1__pO = 0
+            BasicGraphicsPipeline__m_rotateToAngle_1__pO__xAngle = 0
             EXIT FUNCTION
         END IF
-    BasicGraphicsPipeline__m_rotateToAngle_1__pO = 0
+    BasicGraphicsPipeline__m_rotateToAngle_1__pO__xAngle = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicGraphicsPipeline__m_rotate_1__pI&& (this AS _INTEGER64, p_angle AS _INTEGER64)
@@ -222,12 +222,12 @@ FUNCTION BasicGraphicsPipeline__m_rotate_1__pI&& (this AS _INTEGER64, p_angle AS
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_add_1__hO((l_newBasicArrayList), (l_point))
+                jdis = jm_add_1__hO__xGPoint((l_newBasicArrayList), (l_point))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
             ELSE
-                jdis = jm_add_1__hO((l_newBasicArrayList), (l_secondPoint))
+                jdis = jm_add_1__hO__xGPoint((l_newBasicArrayList), (l_secondPoint))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -304,12 +304,12 @@ FUNCTION BasicGraphicsPipeline__m_mirror_1__pI&& (this AS _INTEGER64, p_width AS
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_add_1__hO((l_newBasicArrayList), (l_point))
+                jdis = jm_add_1__hO__xGPoint((l_newBasicArrayList), (l_point))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
             ELSE
-                jdis = jm_add_1__hO((l_newBasicArrayList), (l_secondPoint))
+                jdis = jm_add_1__hO__xGPoint((l_newBasicArrayList), (l_secondPoint))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF

@@ -70,23 +70,23 @@ FUNCTION AdvancedRTSLayerUtil__s_getInstance_0&&
     AdvancedRTSLayerUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AdvancedRTSLayerUtil__m_createFakeRTSLayerHashtable_1__pO&& (this AS _INTEGER64, p_baseRaceTrackGeographicMap AS _INTEGER64)
+FUNCTION AdvancedRTSLayerUtil__m_createFakeRTSLayerHashtable_1__pO__xBaseRaceTrackGeographicMap&& (this AS _INTEGER64, p_baseRaceTrackGeographicMap AS _INTEGER64)
     DIM l_baseRaceTrackGeographicMap AS _INTEGER64
     DIM l_hashtable AS _INTEGER64
     l_baseRaceTrackGeographicMap = p_baseRaceTrackGeographicMap
-        l_hashtable = jm_createFakeRTSLayerHashtable_1__hO(RTSLayerUtil__s_getInstance_0, (l_baseRaceTrackGeographicMap))
+        l_hashtable = jm_createFakeRTSLayerHashtable_1__hO__xBaseRaceTrackGeographicMap(RTSLayerUtil__s_getInstance_0, (l_baseRaceTrackGeographicMap))
         IF (jexc <> 0) THEN
-            AdvancedRTSLayerUtil__m_createFakeRTSLayerHashtable_1__pO = 0
+            AdvancedRTSLayerUtil__m_createFakeRTSLayerHashtable_1__pO__xBaseRaceTrackGeographicMap = 0
             EXIT FUNCTION
         END IF
         jdis = jm_put_2__hUU((l_hashtable), WorkWaypoint__sget_ID, jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0, 50))
         IF (jexc <> 0) THEN
-            AdvancedRTSLayerUtil__m_createFakeRTSLayerHashtable_1__pO = 0
+            AdvancedRTSLayerUtil__m_createFakeRTSLayerHashtable_1__pO__xBaseRaceTrackGeographicMap = 0
             EXIT FUNCTION
         END IF
-        AdvancedRTSLayerUtil__m_createFakeRTSLayerHashtable_1__pO = l_hashtable
+        AdvancedRTSLayerUtil__m_createFakeRTSLayerHashtable_1__pO__xBaseRaceTrackGeographicMap = l_hashtable
         EXIT FUNCTION
-    AdvancedRTSLayerUtil__m_createFakeRTSLayerHashtable_1__pO = 0
+    AdvancedRTSLayerUtil__m_createFakeRTSLayerHashtable_1__pO__xBaseRaceTrackGeographicMap = 0
     EXIT FUNCTION
 END FUNCTION
 

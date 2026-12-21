@@ -81,7 +81,7 @@ FUNCTION BasicGameResources__new_0&&
     BasicGameResources__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicGameResources__m_init_2__pSA&& (this AS _INTEGER64, p_ROOT AS _INTEGER64, p_SIZE AS _INTEGER64)
+FUNCTION BasicGameResources__m_init_2__pSA__xString_StringA&& (this AS _INTEGER64, p_ROOT AS _INTEGER64, p_SIZE AS _INTEGER64)
     DIM l_ROOT AS _INTEGER64
     DIM l_SIZE AS _INTEGER64
     DIM l_scale AS _INTEGER64
@@ -112,20 +112,20 @@ FUNCTION BasicGameResources__m_init_2__pSA&& (this AS _INTEGER64, p_ROOT AS _INT
             jexc = 0
             l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
-                BasicGameResources__m_init_2__pSA = 0
+                BasicGameResources__m_init_2__pSA__xString_StringA = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_put_4__hSOSU(BasicGameResources__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_INIT((l_commonStrings)), (l_e))
             IF (jexc <> 0) THEN
-                BasicGameResources__m_init_2__pSA = 0
+                BasicGameResources__m_init_2__pSA__xString_StringA = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            BasicGameResources__m_init_2__pSA = 0
+            BasicGameResources__m_init_2__pSA__xString_StringA = 0
             EXIT FUNCTION
         END IF
-    BasicGameResources__m_init_2__pSA = 0
+    BasicGameResources__m_init_2__pSA__xString_StringA = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicGameResources__m_append_2__pSS&& (this AS _INTEGER64, p_ROOT AS _INTEGER64, p_sizeString AS _INTEGER64)

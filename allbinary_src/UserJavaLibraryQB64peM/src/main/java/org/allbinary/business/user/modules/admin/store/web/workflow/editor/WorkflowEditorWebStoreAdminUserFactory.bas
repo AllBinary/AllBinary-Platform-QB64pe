@@ -58,12 +58,12 @@ FUNCTION WorkflowEditorWebStoreAdminUserFactory__m_getInstance_0&& (this AS _INT
     WorkflowEditorWebStoreAdminUserFactory__m_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WorkflowEditorWebStoreAdminUserFactory__m_getInstance_1__pO&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
+FUNCTION WorkflowEditorWebStoreAdminUserFactory__m_getInstance_1__pO__xHashMap&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
     DIM l_hashMap AS _INTEGER64
     l_hashMap = p_hashMap
-        WorkflowEditorWebStoreAdminUserFactory__m_getInstance_1__pO = WorkflowEditorWebStoreAdminUser__new_1((l_hashMap))
+        WorkflowEditorWebStoreAdminUserFactory__m_getInstance_1__pO__xHashMap = WorkflowEditorWebStoreAdminUser__new_1((l_hashMap))
         EXIT FUNCTION
-    WorkflowEditorWebStoreAdminUserFactory__m_getInstance_1__pO = 0
+    WorkflowEditorWebStoreAdminUserFactory__m_getInstance_1__pO__xHashMap = 0
     EXIT FUNCTION
 END FUNCTION
 

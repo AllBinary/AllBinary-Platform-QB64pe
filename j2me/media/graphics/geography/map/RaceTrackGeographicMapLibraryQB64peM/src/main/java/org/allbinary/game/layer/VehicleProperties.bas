@@ -65,11 +65,11 @@ FUNCTION VehicleProperties__m_getVehicleFrictionProperties_0&& (this AS _INTEGER
     VehicleProperties__m_getVehicleFrictionProperties_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION VehicleProperties__m_setVehicleFrictionProperties_1__pO&& (this AS _INTEGER64, p_vehicleFrictionProperties AS _INTEGER64)
+FUNCTION VehicleProperties__m_setVehicleFrictionProperties_1__pO__xVehicleFrictionProperties&& (this AS _INTEGER64, p_vehicleFrictionProperties AS _INTEGER64)
     DIM l_vehicleFrictionProperties AS _INTEGER64
     l_vehicleFrictionProperties = p_vehicleFrictionProperties
         jdis = VehicleProperties__uset_vehicleFrictionProperties((this), (l_vehicleFrictionProperties))
-    VehicleProperties__m_setVehicleFrictionProperties_1__pO = 0
+    VehicleProperties__m_setVehicleFrictionProperties_1__pO__xVehicleFrictionProperties = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION VehicleProperties__m_getVelocityProperties_0&& (this AS _INTEGER64)

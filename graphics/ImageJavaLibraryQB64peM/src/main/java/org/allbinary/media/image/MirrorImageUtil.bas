@@ -83,7 +83,7 @@ FUNCTION MirrorImageUtil__new_0&&
     MirrorImageUtil__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MirrorImageUtil__m_getImage_3__pOZZ&& (this AS _INTEGER64, p_bufferedImage AS _INTEGER64, p_verticle AS _INTEGER64, p_horizontal AS _INTEGER64)
+FUNCTION MirrorImageUtil__m_getImage_3__pOZZ__xBufferedImage_boolean_boolean&& (this AS _INTEGER64, p_bufferedImage AS _INTEGER64, p_verticle AS _INTEGER64, p_horizontal AS _INTEGER64)
     DIM l_bufferedImage AS _INTEGER64
     DIM l_verticle AS _INTEGER64
     DIM l_horizontal AS _INTEGER64
@@ -96,79 +96,79 @@ FUNCTION MirrorImageUtil__m_getImage_3__pOZZ&& (this AS _INTEGER64, p_bufferedIm
     l_horizontal = p_horizontal
         jdis = jm_putF_3__hSOS(MirrorImageUtil__uget_logUtil((this)), jr_str("Starting"), (this), jr_str("getImage"))
         IF (jexc <> 0) THEN
-            MirrorImageUtil__m_getImage_3__pOZZ = 0
+            MirrorImageUtil__m_getImage_3__pOZZ__xBufferedImage_boolean_boolean = 0
             EXIT FUNCTION
         END IF
         l_newBufferedImage = jm_create_2__hUU(MirrorImageUtil__uget_imageUtil((this)), jm_getWidth_1__hN((l_bufferedImage), 0), jm_getHeight_1__hN((l_bufferedImage), 0))
         IF (jexc <> 0) THEN
-            MirrorImageUtil__m_getImage_3__pOZZ = 0
+            MirrorImageUtil__m_getImage_3__pOZZ__xBufferedImage_boolean_boolean = 0
             EXIT FUNCTION
         END IF
         l_g = jm_createGraphics_0((l_newBufferedImage))
         IF (jexc <> 0) THEN
-            MirrorImageUtil__m_getImage_3__pOZZ = 0
+            MirrorImageUtil__m_getImage_3__pOZZ__xBufferedImage_boolean_boolean = 0
             EXIT FUNCTION
         END IF
         IF (l_verticle <> 0) THEN
             l_tx = AffineTransform__s_getScaleInstance_2__hII(1, (-1))
             IF (jexc <> 0) THEN
-                MirrorImageUtil__m_getImage_3__pOZZ = 0
+                MirrorImageUtil__m_getImage_3__pOZZ__xBufferedImage_boolean_boolean = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_translate_2__hIU((l_tx), 0, ji((0 - jm_getHeight_1__hN((l_bufferedImage), 0))))
             IF (jexc <> 0) THEN
-                MirrorImageUtil__m_getImage_3__pOZZ = 0
+                MirrorImageUtil__m_getImage_3__pOZZ__xBufferedImage_boolean_boolean = 0
                 EXIT FUNCTION
             END IF
             l_op = AffineTransformOp__new_2((l_tx), AffineTransformOp__sget_TYPE_NEAREST_NEIGHBOR)
             IF (jexc <> 0) THEN
-                MirrorImageUtil__m_getImage_3__pOZZ = 0
+                MirrorImageUtil__m_getImage_3__pOZZ__xBufferedImage_boolean_boolean = 0
                 EXIT FUNCTION
             END IF
             l_bufferedImage = jm_filter_2__hON((l_op), (l_bufferedImage), 0)
             IF (jexc <> 0) THEN
-                MirrorImageUtil__m_getImage_3__pOZZ = 0
+                MirrorImageUtil__m_getImage_3__pOZZ__xBufferedImage_boolean_boolean = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (l_horizontal <> 0) THEN
             l_tx = AffineTransform__s_getScaleInstance_2__hII((-1), 1)
             IF (jexc <> 0) THEN
-                MirrorImageUtil__m_getImage_3__pOZZ = 0
+                MirrorImageUtil__m_getImage_3__pOZZ__xBufferedImage_boolean_boolean = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_translate_2__hUI((l_tx), ji((0 - jm_getWidth_1__hN((l_bufferedImage), 0))), 0)
             IF (jexc <> 0) THEN
-                MirrorImageUtil__m_getImage_3__pOZZ = 0
+                MirrorImageUtil__m_getImage_3__pOZZ__xBufferedImage_boolean_boolean = 0
                 EXIT FUNCTION
             END IF
             l_op = AffineTransformOp__new_2((l_tx), AffineTransformOp__sget_TYPE_NEAREST_NEIGHBOR)
             IF (jexc <> 0) THEN
-                MirrorImageUtil__m_getImage_3__pOZZ = 0
+                MirrorImageUtil__m_getImage_3__pOZZ__xBufferedImage_boolean_boolean = 0
                 EXIT FUNCTION
             END IF
             l_bufferedImage = jm_filter_2__hON((l_op), (l_bufferedImage), 0)
             IF (jexc <> 0) THEN
-                MirrorImageUtil__m_getImage_3__pOZZ = 0
+                MirrorImageUtil__m_getImage_3__pOZZ__xBufferedImage_boolean_boolean = 0
                 EXIT FUNCTION
             END IF
         END IF
         jdis = jm_drawImage_6__hOIIUUN((l_g), (l_bufferedImage), 0, 0, jm_getWidth_1__hN((l_bufferedImage), 0), jm_getHeight_1__hN((l_bufferedImage), 0), 0)
         IF (jexc <> 0) THEN
-            MirrorImageUtil__m_getImage_3__pOZZ = 0
+            MirrorImageUtil__m_getImage_3__pOZZ__xBufferedImage_boolean_boolean = 0
             EXIT FUNCTION
         END IF
         jdis = jm_dispose_0((l_g))
         IF (jexc <> 0) THEN
-            MirrorImageUtil__m_getImage_3__pOZZ = 0
+            MirrorImageUtil__m_getImage_3__pOZZ__xBufferedImage_boolean_boolean = 0
             EXIT FUNCTION
         END IF
-        MirrorImageUtil__m_getImage_3__pOZZ = l_newBufferedImage
+        MirrorImageUtil__m_getImage_3__pOZZ__xBufferedImage_boolean_boolean = l_newBufferedImage
         EXIT FUNCTION
-    MirrorImageUtil__m_getImage_3__pOZZ = 0
+    MirrorImageUtil__m_getImage_3__pOZZ__xBufferedImage_boolean_boolean = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MirrorImageUtil__m_getImages_3__pOZZ&& (this AS _INTEGER64, p_bufferedImage AS _INTEGER64, p_verticle AS _INTEGER64, p_horizontal AS _INTEGER64)
+FUNCTION MirrorImageUtil__m_getImages_3__pOZZ__xBufferedImage_boolean_boolean&& (this AS _INTEGER64, p_bufferedImage AS _INTEGER64, p_verticle AS _INTEGER64, p_horizontal AS _INTEGER64)
     DIM l_bufferedImage AS _INTEGER64
     DIM l_verticle AS _INTEGER64
     DIM l_horizontal AS _INTEGER64
@@ -189,12 +189,12 @@ FUNCTION MirrorImageUtil__m_getImages_3__pOZZ&& (this AS _INTEGER64, p_bufferedI
     l_horizontal = p_horizontal
         l_width = jm_getWidth_0((l_bufferedImage))
         IF (jexc <> 0) THEN
-            MirrorImageUtil__m_getImages_3__pOZZ = 0
+            MirrorImageUtil__m_getImages_3__pOZZ__xBufferedImage_boolean_boolean = 0
             EXIT FUNCTION
         END IF
         l_height = jm_getHeight_0((l_bufferedImage))
         IF (jexc <> 0) THEN
-            MirrorImageUtil__m_getImages_3__pOZZ = 0
+            MirrorImageUtil__m_getImages_3__pOZZ__xBufferedImage_boolean_boolean = 0
             EXIT FUNCTION
         END IF
         l_cellHeight = l_height
@@ -209,12 +209,12 @@ FUNCTION MirrorImageUtil__m_getImages_3__pOZZ&& (this AS _INTEGER64, p_bufferedI
         END IF
         jdis = jm_putF_3__hSOS(MirrorImageUtil__uget_logUtil((this)), jr_concat(jr_concat(jr_concat(jr_str("numberOfFramesPerOrientation: "), jr_strOfLong((l_numberOfFramesPerOrientation))), jr_str(" numberOfFrames: ")), jr_strOfLong((l_numberOfFrames))), (this), jr_str("getImages"))
         IF (jexc <> 0) THEN
-            MirrorImageUtil__m_getImages_3__pOZZ = 0
+            MirrorImageUtil__m_getImages_3__pOZZ__xBufferedImage_boolean_boolean = 0
             EXIT FUNCTION
         END IF
         l_bufferedImageArray = jr_newArray((l_numberOfFrames))
         IF (jexc <> 0) THEN
-            MirrorImageUtil__m_getImages_3__pOZZ = 0
+            MirrorImageUtil__m_getImages_3__pOZZ__xBufferedImage_boolean_boolean = 0
             EXIT FUNCTION
         END IF
         l_y = 0
@@ -236,7 +236,7 @@ FUNCTION MirrorImageUtil__m_getImages_3__pOZZ&& (this AS _INTEGER64, p_bufferedI
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            MirrorImageUtil__m_getImages_3__pOZZ = 0
+            MirrorImageUtil__m_getImages_3__pOZZ__xBufferedImage_boolean_boolean = 0
             EXIT FUNCTION
         END IF
         
@@ -256,12 +256,12 @@ FUNCTION MirrorImageUtil__m_getImages_3__pOZZ&& (this AS _INTEGER64, p_bufferedI
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            MirrorImageUtil__m_getImages_3__pOZZ = 0
+            MirrorImageUtil__m_getImages_3__pOZZ__xBufferedImage_boolean_boolean = 0
             EXIT FUNCTION
         END IF
-        MirrorImageUtil__m_getImages_3__pOZZ = l_bufferedImageArray
+        MirrorImageUtil__m_getImages_3__pOZZ__xBufferedImage_boolean_boolean = l_bufferedImageArray
         EXIT FUNCTION
-    MirrorImageUtil__m_getImages_3__pOZZ = 0
+    MirrorImageUtil__m_getImages_3__pOZZ__xBufferedImage_boolean_boolean = 0
     EXIT FUNCTION
 END FUNCTION
 

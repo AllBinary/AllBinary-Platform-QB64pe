@@ -109,96 +109,96 @@ FUNCTION J2MEKeyFactory__m_init_0&& (this AS _INTEGER64)
     J2MEKeyFactory__m_init_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION J2MEKeyFactory__m_isSubmission_1__pO&& (this AS _INTEGER64, p_input AS _INTEGER64)
+FUNCTION J2MEKeyFactory__m_isSubmission_1__pO__xInput&& (this AS _INTEGER64, p_input AS _INTEGER64)
     DIM l_input AS _INTEGER64
     l_input = p_input
         IF (l_input = jgetf_FIRE(J2MEKeyFactory__uget_gameKeyFactory((this)))) THEN
-            J2MEKeyFactory__m_isSubmission_1__pO = 1
+            J2MEKeyFactory__m_isSubmission_1__pO__xInput = 1
             EXIT FUNCTION
         END IF
-        J2MEKeyFactory__m_isSubmission_1__pO = 0
+        J2MEKeyFactory__m_isSubmission_1__pO__xInput = 0
         EXIT FUNCTION
-    J2MEKeyFactory__m_isSubmission_1__pO = 0
+    J2MEKeyFactory__m_isSubmission_1__pO__xInput = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION J2MEKeyFactory__m_isDelete_1__pO&& (this AS _INTEGER64, p_input AS _INTEGER64)
+FUNCTION J2MEKeyFactory__m_isDelete_1__pO__xInput&& (this AS _INTEGER64, p_input AS _INTEGER64)
     DIM l_input AS _INTEGER64
     l_input = p_input
         IF (l_input = jgetf_GAME_D(J2MEKeyFactory__uget_gameKeyFactory((this)))) THEN
-            J2MEKeyFactory__m_isDelete_1__pO = 1
+            J2MEKeyFactory__m_isDelete_1__pO__xInput = 1
             EXIT FUNCTION
         END IF
-        J2MEKeyFactory__m_isDelete_1__pO = 0
+        J2MEKeyFactory__m_isDelete_1__pO__xInput = 0
         EXIT FUNCTION
-    J2MEKeyFactory__m_isDelete_1__pO = 0
+    J2MEKeyFactory__m_isDelete_1__pO__xInput = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION J2MEKeyFactory__m_isBackSpace_1__pO&& (this AS _INTEGER64, p_input AS _INTEGER64)
+FUNCTION J2MEKeyFactory__m_isBackSpace_1__pO__xInput&& (this AS _INTEGER64, p_input AS _INTEGER64)
     DIM l_input AS _INTEGER64
     l_input = p_input
-        J2MEKeyFactory__m_isBackSpace_1__pO = 0
+        J2MEKeyFactory__m_isBackSpace_1__pO__xInput = 0
         EXIT FUNCTION
-    J2MEKeyFactory__m_isBackSpace_1__pO = 0
+    J2MEKeyFactory__m_isBackSpace_1__pO__xInput = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION J2MEKeyFactory__m_isUp_1__pO&& (this AS _INTEGER64, p_input AS _INTEGER64)
+FUNCTION J2MEKeyFactory__m_isUp_1__pO__xInput&& (this AS _INTEGER64, p_input AS _INTEGER64)
     DIM l_input AS _INTEGER64
     l_input = p_input
         IF (l_input = jgetf_UP(J2MEKeyFactory__uget_gameKeyFactory((this)))) THEN
-            J2MEKeyFactory__m_isUp_1__pO = 1
+            J2MEKeyFactory__m_isUp_1__pO__xInput = 1
             EXIT FUNCTION
         END IF
-        J2MEKeyFactory__m_isUp_1__pO = 0
+        J2MEKeyFactory__m_isUp_1__pO__xInput = 0
         EXIT FUNCTION
-    J2MEKeyFactory__m_isUp_1__pO = 0
+    J2MEKeyFactory__m_isUp_1__pO__xInput = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION J2MEKeyFactory__m_isDown_1__pO&& (this AS _INTEGER64, p_input AS _INTEGER64)
+FUNCTION J2MEKeyFactory__m_isDown_1__pO__xInput&& (this AS _INTEGER64, p_input AS _INTEGER64)
     DIM l_input AS _INTEGER64
     l_input = p_input
         IF (l_input = jgetf_DOWN(J2MEKeyFactory__uget_gameKeyFactory((this)))) THEN
-            J2MEKeyFactory__m_isDown_1__pO = 1
+            J2MEKeyFactory__m_isDown_1__pO__xInput = 1
             EXIT FUNCTION
         END IF
-        J2MEKeyFactory__m_isDown_1__pO = 0
+        J2MEKeyFactory__m_isDown_1__pO__xInput = 0
         EXIT FUNCTION
-    J2MEKeyFactory__m_isDown_1__pO = 0
+    J2MEKeyFactory__m_isDown_1__pO__xInput = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION J2MEKeyFactory__m_isLeft_1__pO&& (this AS _INTEGER64, p_input AS _INTEGER64)
+FUNCTION J2MEKeyFactory__m_isLeft_1__pO__xInput&& (this AS _INTEGER64, p_input AS _INTEGER64)
     DIM l_input AS _INTEGER64
     l_input = p_input
         IF (l_input = jgetf_LEFT(J2MEKeyFactory__uget_gameKeyFactory((this)))) THEN
-            J2MEKeyFactory__m_isLeft_1__pO = 1
+            J2MEKeyFactory__m_isLeft_1__pO__xInput = 1
             EXIT FUNCTION
         END IF
-        J2MEKeyFactory__m_isLeft_1__pO = 0
+        J2MEKeyFactory__m_isLeft_1__pO__xInput = 0
         EXIT FUNCTION
-    J2MEKeyFactory__m_isLeft_1__pO = 0
+    J2MEKeyFactory__m_isLeft_1__pO__xInput = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION J2MEKeyFactory__m_isRight_1__pO&& (this AS _INTEGER64, p_input AS _INTEGER64)
+FUNCTION J2MEKeyFactory__m_isRight_1__pO__xInput&& (this AS _INTEGER64, p_input AS _INTEGER64)
     DIM l_input AS _INTEGER64
     l_input = p_input
         IF (l_input = jgetf_RIGHT(J2MEKeyFactory__uget_gameKeyFactory((this)))) THEN
-            J2MEKeyFactory__m_isRight_1__pO = 1
+            J2MEKeyFactory__m_isRight_1__pO__xInput = 1
             EXIT FUNCTION
         END IF
-        J2MEKeyFactory__m_isRight_1__pO = 0
+        J2MEKeyFactory__m_isRight_1__pO__xInput = 0
         EXIT FUNCTION
-    J2MEKeyFactory__m_isRight_1__pO = 0
+    J2MEKeyFactory__m_isRight_1__pO__xInput = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION J2MEKeyFactory__m_isEnter_1__pO&& (this AS _INTEGER64, p_input AS _INTEGER64)
+FUNCTION J2MEKeyFactory__m_isEnter_1__pO__xInput&& (this AS _INTEGER64, p_input AS _INTEGER64)
     DIM l_input AS _INTEGER64
     l_input = p_input
         IF (l_input = jgetf_FIRE(J2MEKeyFactory__uget_gameKeyFactory((this)))) THEN
-            J2MEKeyFactory__m_isEnter_1__pO = 1
+            J2MEKeyFactory__m_isEnter_1__pO__xInput = 1
             EXIT FUNCTION
         END IF
-        J2MEKeyFactory__m_isEnter_1__pO = 0
+        J2MEKeyFactory__m_isEnter_1__pO__xInput = 0
         EXIT FUNCTION
-    J2MEKeyFactory__m_isEnter_1__pO = 0
+    J2MEKeyFactory__m_isEnter_1__pO__xInput = 0
     EXIT FUNCTION
 END FUNCTION
 

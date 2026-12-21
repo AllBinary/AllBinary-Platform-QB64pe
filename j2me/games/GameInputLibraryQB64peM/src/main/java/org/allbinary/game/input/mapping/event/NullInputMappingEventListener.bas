@@ -64,16 +64,16 @@ FUNCTION NullInputMappingEventListener__new_0&&
     NullInputMappingEventListener__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullInputMappingEventListener__m_onInputMappingEvent_1__pO&& (this AS _INTEGER64, p_inputMappingEvent AS _INTEGER64)
+FUNCTION NullInputMappingEventListener__m_onInputMappingEvent_1__pO__xInputMappingEvent&& (this AS _INTEGER64, p_inputMappingEvent AS _INTEGER64)
     DIM l_inputMappingEvent AS _INTEGER64
     l_inputMappingEvent = p_inputMappingEvent
-    NullInputMappingEventListener__m_onInputMappingEvent_1__pO = 0
+    NullInputMappingEventListener__m_onInputMappingEvent_1__pO__xInputMappingEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullInputMappingEventListener__m_onEvent_1__pO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
+FUNCTION NullInputMappingEventListener__m_onEvent_1__pO__xAllBinaryEventObject&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     l_eventObject = p_eventObject
-    NullInputMappingEventListener__m_onEvent_1__pO = 0
+    NullInputMappingEventListener__m_onEvent_1__pO__xAllBinaryEventObject = 0
     EXIT FUNCTION
 END FUNCTION
 

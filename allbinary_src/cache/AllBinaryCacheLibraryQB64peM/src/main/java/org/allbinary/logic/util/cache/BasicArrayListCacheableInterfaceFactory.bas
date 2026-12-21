@@ -51,12 +51,12 @@ FUNCTION BasicArrayListCacheableInterfaceFactory__new_0&&
     BasicArrayListCacheableInterfaceFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicArrayListCacheableInterfaceFactory__m_getInstance_1__pO&& (this AS _INTEGER64, p_key AS _INTEGER64)
+FUNCTION BasicArrayListCacheableInterfaceFactory__m_getInstance_1__pO__xAny&& (this AS _INTEGER64, p_key AS _INTEGER64)
     DIM l_key AS _INTEGER64
     l_key = p_key
-        BasicArrayListCacheableInterfaceFactory__m_getInstance_1__pO = BasicArrayListCacheable__new_0
+        BasicArrayListCacheableInterfaceFactory__m_getInstance_1__pO__xAny = BasicArrayListCacheable__new_0
         EXIT FUNCTION
-    BasicArrayListCacheableInterfaceFactory__m_getInstance_1__pO = 0
+    BasicArrayListCacheableInterfaceFactory__m_getInstance_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
 

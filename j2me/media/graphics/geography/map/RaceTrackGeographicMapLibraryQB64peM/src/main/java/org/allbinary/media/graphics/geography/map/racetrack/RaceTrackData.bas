@@ -124,11 +124,11 @@ FUNCTION RaceTrackData__new_7&& (p_id AS _INTEGER64, p_cellWidth AS _INTEGER64, 
     RaceTrackData__new_7 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RaceTrackData__m_setMapArray_1__pA&& (this AS _INTEGER64, p_mapArray AS _INTEGER64)
+FUNCTION RaceTrackData__m_setMapArray_1__pA__xintAA&& (this AS _INTEGER64, p_mapArray AS _INTEGER64)
     DIM l_mapArray AS _INTEGER64
     l_mapArray = p_mapArray
         jdis = RaceTrackData__uset_mapArray((this), (l_mapArray))
-    RaceTrackData__m_setMapArray_1__pA = 0
+    RaceTrackData__m_setMapArray_1__pA__xintAA = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RaceTrackData__m_getMapArray_0&& (this AS _INTEGER64)
@@ -137,11 +137,11 @@ FUNCTION RaceTrackData__m_getMapArray_0&& (this AS _INTEGER64)
     RaceTrackData__m_getMapArray_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RaceTrackData__m_setCellTypeIdToGeographicMapCellTypeArray_1__pA&& (this AS _INTEGER64, p_cellTypeIdToGeographicMapCellTypeArray AS _INTEGER64)
+FUNCTION RaceTrackData__m_setCellTypeIdToGeographicMapCellTypeArray_1__pA__xintA&& (this AS _INTEGER64, p_cellTypeIdToGeographicMapCellTypeArray AS _INTEGER64)
     DIM l_cellTypeIdToGeographicMapCellTypeArray AS _INTEGER64
     l_cellTypeIdToGeographicMapCellTypeArray = p_cellTypeIdToGeographicMapCellTypeArray
         jdis = RaceTrackData__uset_cellTypeIdToGeographicMapCellTypeArray((this), (l_cellTypeIdToGeographicMapCellTypeArray))
-    RaceTrackData__m_setCellTypeIdToGeographicMapCellTypeArray_1__pA = 0
+    RaceTrackData__m_setCellTypeIdToGeographicMapCellTypeArray_1__pA__xintA = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RaceTrackData__m_getCellTypeIdToGeographicMapCellTypeArray_0&& (this AS _INTEGER64)
@@ -182,11 +182,11 @@ FUNCTION RaceTrackData__m_getOverPassGeographicMapCellPositionArray_0&& (this AS
     RaceTrackData__m_getOverPassGeographicMapCellPositionArray_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RaceTrackData__m_setOverPassGeographicMapCellPositionArray_1__pA&& (this AS _INTEGER64, p_overPassGeographicMapCellPositionArray AS _INTEGER64)
+FUNCTION RaceTrackData__m_setOverPassGeographicMapCellPositionArray_1__pA__xCellPositionA&& (this AS _INTEGER64, p_overPassGeographicMapCellPositionArray AS _INTEGER64)
     DIM l_overPassGeographicMapCellPositionArray AS _INTEGER64
     l_overPassGeographicMapCellPositionArray = p_overPassGeographicMapCellPositionArray
         jdis = RaceTrackData__uset_overPassGeographicMapCellPositionArray((this), (l_overPassGeographicMapCellPositionArray))
-    RaceTrackData__m_setOverPassGeographicMapCellPositionArray_1__pA = 0
+    RaceTrackData__m_setOverPassGeographicMapCellPositionArray_1__pA__xCellPositionA = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RaceTrackData__m_getTileSetImage_0&& (this AS _INTEGER64)
@@ -195,11 +195,11 @@ FUNCTION RaceTrackData__m_getTileSetImage_0&& (this AS _INTEGER64)
     RaceTrackData__m_getTileSetImage_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RaceTrackData__m_setTileSetImage_1__pO&& (this AS _INTEGER64, p_tileSetImage AS _INTEGER64)
+FUNCTION RaceTrackData__m_setTileSetImage_1__pO__xImage&& (this AS _INTEGER64, p_tileSetImage AS _INTEGER64)
     DIM l_tileSetImage AS _INTEGER64
     l_tileSetImage = p_tileSetImage
         jdis = RaceTrackData__uset_tileSetImage((this), (l_tileSetImage))
-    RaceTrackData__m_setTileSetImage_1__pO = 0
+    RaceTrackData__m_setTileSetImage_1__pO__xImage = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RaceTrackData__m_getMiniTileSetImage_0&& (this AS _INTEGER64)
@@ -208,11 +208,11 @@ FUNCTION RaceTrackData__m_getMiniTileSetImage_0&& (this AS _INTEGER64)
     RaceTrackData__m_getMiniTileSetImage_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RaceTrackData__m_setMiniTileSetImage_1__pO&& (this AS _INTEGER64, p_miniTileSetImage AS _INTEGER64)
+FUNCTION RaceTrackData__m_setMiniTileSetImage_1__pO__xImage&& (this AS _INTEGER64, p_miniTileSetImage AS _INTEGER64)
     DIM l_miniTileSetImage AS _INTEGER64
     l_miniTileSetImage = p_miniTileSetImage
         jdis = RaceTrackData__uset_miniTileSetImage((this), (l_miniTileSetImage))
-    RaceTrackData__m_setMiniTileSetImage_1__pO = 0
+    RaceTrackData__m_setMiniTileSetImage_1__pO__xImage = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RaceTrackData__m_getMiniCellWidth_0&& (this AS _INTEGER64)
@@ -241,11 +241,11 @@ FUNCTION RaceTrackData__m_setMiniCellHeight_1__pI&& (this AS _INTEGER64, p_miniC
     RaceTrackData__m_setMiniCellHeight_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RaceTrackData__m_setId_1__pO&& (this AS _INTEGER64, p_id AS _INTEGER64)
+FUNCTION RaceTrackData__m_setId_1__pO__xInteger&& (this AS _INTEGER64, p_id AS _INTEGER64)
     DIM l_id AS _INTEGER64
     l_id = p_id
         jdis = RaceTrackData__uset_id((this), (l_id))
-    RaceTrackData__m_setId_1__pO = 0
+    RaceTrackData__m_setId_1__pO__xInteger = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RaceTrackData__m_getId_0&& (this AS _INTEGER64)

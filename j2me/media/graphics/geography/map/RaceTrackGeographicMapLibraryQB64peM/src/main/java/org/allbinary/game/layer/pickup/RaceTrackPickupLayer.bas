@@ -71,26 +71,26 @@ FUNCTION RaceTrackPickupLayer__new_0&&
     RaceTrackPickupLayer__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RaceTrackPickupLayer__m_setTiledLayer_1__pO&& (this AS _INTEGER64, p_tiledLayer AS _INTEGER64)
+FUNCTION RaceTrackPickupLayer__m_setTiledLayer_1__pO__xAllBinaryTiledLayer&& (this AS _INTEGER64, p_tiledLayer AS _INTEGER64)
     DIM l_tiledLayer AS _INTEGER64
     DIM l_viewPosition AS _INTEGER64
     l_tiledLayer = p_tiledLayer
         l_viewPosition = jm_getViewPosition_0((this))
         IF (jexc <> 0) THEN
-            RaceTrackPickupLayer__m_setTiledLayer_1__pO = 0
+            RaceTrackPickupLayer__m_setTiledLayer_1__pO__xAllBinaryTiledLayer = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setTiledLayer_1__hO((l_viewPosition), (l_tiledLayer))
+        jdis = jm_setTiledLayer_1__hO__xAllBinaryTiledLayer((l_viewPosition), (l_tiledLayer))
         IF (jexc <> 0) THEN
-            RaceTrackPickupLayer__m_setTiledLayer_1__pO = 0
+            RaceTrackPickupLayer__m_setTiledLayer_1__pO__xAllBinaryTiledLayer = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addListener_1__hO(RaceTrackPickupLayer__uget_viewPositionEventHandler((this)), (this))
+        jdis = jm_addListener_1__hO__xAllBinaryLayer(RaceTrackPickupLayer__uget_viewPositionEventHandler((this)), (this))
         IF (jexc <> 0) THEN
-            RaceTrackPickupLayer__m_setTiledLayer_1__pO = 0
+            RaceTrackPickupLayer__m_setTiledLayer_1__pO__xAllBinaryTiledLayer = 0
             EXIT FUNCTION
         END IF
-    RaceTrackPickupLayer__m_setTiledLayer_1__pO = 0
+    RaceTrackPickupLayer__m_setTiledLayer_1__pO__xAllBinaryTiledLayer = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RaceTrackPickupLayer__m_setDestroyed_1__pZ&& (this AS _INTEGER64, p_destroyed AS _INTEGER64)

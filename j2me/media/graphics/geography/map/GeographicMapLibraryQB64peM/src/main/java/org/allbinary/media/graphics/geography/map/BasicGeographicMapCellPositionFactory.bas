@@ -160,7 +160,7 @@ FUNCTION BasicGeographicMapCellPositionFactory__m_init_0&& (this AS _INTEGER64)
     BasicGeographicMapCellPositionFactory__m_init_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicGeographicMapCellPositionFactory__m_visit_1__pO&& (this AS _INTEGER64, p_geographicMapCelPositionFactoryInitVisitorInterface AS _INTEGER64)
+FUNCTION BasicGeographicMapCellPositionFactory__m_visit_1__pO__xGeographicMapCellPositionFactoryInitVisitorInterface&& (this AS _INTEGER64, p_geographicMapCelPositionFactoryInitVisitorInterface AS _INTEGER64)
     DIM l_geographicMapCelPositionFactoryInitVisitorInterface AS _INTEGER64
     DIM l_tiledLayer AS _INTEGER64
     DIM l_columns AS _INTEGER64
@@ -176,12 +176,12 @@ FUNCTION BasicGeographicMapCellPositionFactory__m_visit_1__pO&& (this AS _INTEGE
         l_tiledLayer = BasicGeographicMapCellPositionFactory__uget_tiledLayer((this))
         l_columns = jm_getColumns_0((this))
         IF (jexc <> 0) THEN
-            BasicGeographicMapCellPositionFactory__m_visit_1__pO = 0
+            BasicGeographicMapCellPositionFactory__m_visit_1__pO__xGeographicMapCellPositionFactoryInitVisitorInterface = 0
             EXIT FUNCTION
         END IF
         l_rows = jm_getRows_0((this))
         IF (jexc <> 0) THEN
-            BasicGeographicMapCellPositionFactory__m_visit_1__pO = 0
+            BasicGeographicMapCellPositionFactory__m_visit_1__pO__xGeographicMapCellPositionFactoryInitVisitorInterface = 0
             EXIT FUNCTION
         END IF
         DO
@@ -212,7 +212,7 @@ FUNCTION BasicGeographicMapCellPositionFactory__m_visit_1__pO&& (this AS _INTEGE
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_visit_2__hOO((l_geographicMapCelPositionFactoryInitVisitorInterface), (l_tiledLayer), (l_cellPosition))
+                    jdis = jm_visit_2__hOO__xAllBinaryTiledLayer_GeographicMapCellPosition((l_geographicMapCelPositionFactoryInitVisitorInterface), (l_tiledLayer), (l_cellPosition))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -231,25 +231,25 @@ FUNCTION BasicGeographicMapCellPositionFactory__m_visit_1__pO&& (this AS _INTEGE
             jexc = 0
             l_commonSeps = CommonSeps__s_getInstance_0
             IF (jexc <> 0) THEN
-                BasicGeographicMapCellPositionFactory__m_visit_1__pO = 0
+                BasicGeographicMapCellPositionFactory__m_visit_1__pO__xGeographicMapCellPositionFactoryInitVisitorInterface = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_put_4__hSOSU(BasicGeographicMapCellPositionFactory__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0, jgetf_BRACKET_OPEN((l_commonSeps))), (l_rows)), jgetf_BRACKET_CLOSE((l_commonSeps))), jgetf_BRACKET_OPEN((l_commonSeps))), (l_columns)), jgetf_BRACKET_CLOSE((l_commonSeps)))), (this), jr_str("visit"), (l_e))
             IF (jexc <> 0) THEN
-                BasicGeographicMapCellPositionFactory__m_visit_1__pO = 0
+                BasicGeographicMapCellPositionFactory__m_visit_1__pO__xGeographicMapCellPositionFactoryInitVisitorInterface = 0
                 EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
-                BasicGeographicMapCellPositionFactory__m_visit_1__pO = 0
+                BasicGeographicMapCellPositionFactory__m_visit_1__pO__xGeographicMapCellPositionFactoryInitVisitorInterface = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            BasicGeographicMapCellPositionFactory__m_visit_1__pO = 0
+            BasicGeographicMapCellPositionFactory__m_visit_1__pO__xGeographicMapCellPositionFactoryInitVisitorInterface = 0
             EXIT FUNCTION
         END IF
-    BasicGeographicMapCellPositionFactory__m_visit_1__pO = 0
+    BasicGeographicMapCellPositionFactory__m_visit_1__pO__xGeographicMapCellPositionFactoryInitVisitorInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicGeographicMapCellPositionFactory__m_getAt_2__pII&& (this AS _INTEGER64, p_i_column AS _INTEGER64, p_i_row AS _INTEGER64)
@@ -262,12 +262,12 @@ FUNCTION BasicGeographicMapCellPositionFactory__m_getAt_2__pII&& (this AS _INTEG
     BasicGeographicMapCellPositionFactory__m_getAt_2__pII = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicGeographicMapCellPositionFactory__m_getInstance_1__pO&& (this AS _INTEGER64, p_anotherMapGeographicMapCellPosition AS _INTEGER64)
+FUNCTION BasicGeographicMapCellPositionFactory__m_getInstance_1__pO__xGeographicMapCellPosition&& (this AS _INTEGER64, p_anotherMapGeographicMapCellPosition AS _INTEGER64)
     DIM l_anotherMapGeographicMapCellPosition AS _INTEGER64
     l_anotherMapGeographicMapCellPosition = p_anotherMapGeographicMapCellPosition
-        BasicGeographicMapCellPositionFactory__m_getInstance_1__pO = jm_getAt_2__hII((this), jm_getColumn_0((l_anotherMapGeographicMapCellPosition)), jm_getRow_0((l_anotherMapGeographicMapCellPosition)))
+        BasicGeographicMapCellPositionFactory__m_getInstance_1__pO__xGeographicMapCellPosition = jm_getAt_2__hII((this), jm_getColumn_0((l_anotherMapGeographicMapCellPosition)), jm_getRow_0((l_anotherMapGeographicMapCellPosition)))
         EXIT FUNCTION
-    BasicGeographicMapCellPositionFactory__m_getInstance_1__pO = 0
+    BasicGeographicMapCellPositionFactory__m_getInstance_1__pO__xGeographicMapCellPosition = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicGeographicMapCellPositionFactory__m_createInstance_4__pIIII&& (this AS _INTEGER64, p_i_column AS _INTEGER64, p_i_row AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64)

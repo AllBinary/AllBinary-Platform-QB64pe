@@ -56,12 +56,12 @@ FUNCTION CollisionHelper__new_1&& (p_sourceLayerInterface AS _INTEGER64)
     CollisionHelper__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CollisionHelper__m_isCollidable_1__pO&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64)
+FUNCTION CollisionHelper__m_isCollidable_1__pO__xCollidableCompositeLayer&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64)
     DIM l_layerInterface AS _INTEGER64
     l_layerInterface = p_layerInterface
-        CollisionHelper__m_isCollidable_1__pO = 1
+        CollisionHelper__m_isCollidable_1__pO__xCollidableCompositeLayer = 1
         EXIT FUNCTION
-    CollisionHelper__m_isCollidable_1__pO = 0
+    CollisionHelper__m_isCollidable_1__pO__xCollidableCompositeLayer = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CollisionHelper__m_getOwnerLayerInterface_0&& (this AS _INTEGER64)
@@ -70,11 +70,11 @@ FUNCTION CollisionHelper__m_getOwnerLayerInterface_0&& (this AS _INTEGER64)
     CollisionHelper__m_getOwnerLayerInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CollisionHelper__m_setOwnerLayerInterface_1__pO&& (this AS _INTEGER64, p_sourceLayerInterface AS _INTEGER64)
+FUNCTION CollisionHelper__m_setOwnerLayerInterface_1__pO__xAllBinaryLayer&& (this AS _INTEGER64, p_sourceLayerInterface AS _INTEGER64)
     DIM l_sourceLayerInterface AS _INTEGER64
     l_sourceLayerInterface = p_sourceLayerInterface
         jdis = CollisionHelper__uset_sourceLayerInterface((this), (l_sourceLayerInterface))
-    CollisionHelper__m_setOwnerLayerInterface_1__pO = 0
+    CollisionHelper__m_setOwnerLayerInterface_1__pO__xAllBinaryLayer = 0
     EXIT FUNCTION
 END FUNCTION
 

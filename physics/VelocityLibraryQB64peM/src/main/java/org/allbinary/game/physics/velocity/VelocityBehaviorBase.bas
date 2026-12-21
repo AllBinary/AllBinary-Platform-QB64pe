@@ -51,34 +51,34 @@ FUNCTION VelocityBehaviorBase__new_0&&
     VelocityBehaviorBase__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION VelocityBehaviorBase__m_reduce_3__pOII&& (this AS _INTEGER64, p_velocityProperties AS _INTEGER64, p_nominator AS _INTEGER64, p_denominator AS _INTEGER64)
+FUNCTION VelocityBehaviorBase__m_reduce_3__pOII__xBasicVelocityProperties_int_int&& (this AS _INTEGER64, p_velocityProperties AS _INTEGER64, p_nominator AS _INTEGER64, p_denominator AS _INTEGER64)
     DIM l_velocityProperties AS _INTEGER64
     DIM l_nominator AS _INTEGER64
     DIM l_denominator AS _INTEGER64
     l_velocityProperties = p_velocityProperties
     l_nominator = p_nominator
     l_denominator = p_denominator
-    VelocityBehaviorBase__m_reduce_3__pOII = 0
+    VelocityBehaviorBase__m_reduce_3__pOII__xBasicVelocityProperties_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION VelocityBehaviorBase__m_reduceX_3__pOII&& (this AS _INTEGER64, p_velocityProperties AS _INTEGER64, p_nominator AS _INTEGER64, p_denominator AS _INTEGER64)
+FUNCTION VelocityBehaviorBase__m_reduceX_3__pOII__xBasicVelocityProperties_int_int&& (this AS _INTEGER64, p_velocityProperties AS _INTEGER64, p_nominator AS _INTEGER64, p_denominator AS _INTEGER64)
     DIM l_velocityProperties AS _INTEGER64
     DIM l_nominator AS _INTEGER64
     DIM l_denominator AS _INTEGER64
     l_velocityProperties = p_velocityProperties
     l_nominator = p_nominator
     l_denominator = p_denominator
-    VelocityBehaviorBase__m_reduceX_3__pOII = 0
+    VelocityBehaviorBase__m_reduceX_3__pOII__xBasicVelocityProperties_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION VelocityBehaviorBase__m_reduceY_3__pOII&& (this AS _INTEGER64, p_velocityProperties AS _INTEGER64, p_nominator AS _INTEGER64, p_denominator AS _INTEGER64)
+FUNCTION VelocityBehaviorBase__m_reduceY_3__pOII__xBasicVelocityProperties_int_int&& (this AS _INTEGER64, p_velocityProperties AS _INTEGER64, p_nominator AS _INTEGER64, p_denominator AS _INTEGER64)
     DIM l_velocityProperties AS _INTEGER64
     DIM l_nominator AS _INTEGER64
     DIM l_denominator AS _INTEGER64
     l_velocityProperties = p_velocityProperties
     l_nominator = p_nominator
     l_denominator = p_denominator
-    VelocityBehaviorBase__m_reduceY_3__pOII = 0
+    VelocityBehaviorBase__m_reduceY_3__pOII__xBasicVelocityProperties_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 

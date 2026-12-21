@@ -312,15 +312,15 @@ FUNCTION NullVehicleLayer__m_getRotationAnimationInterface_0&& (this AS _INTEGER
     NullVehicleLayer__m_getRotationAnimationInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullVehicleLayer__m_setRotationAnimationInterface_1__pO&& (this AS _INTEGER64, p_animationInterface AS _INTEGER64)
+FUNCTION NullVehicleLayer__m_setRotationAnimationInterface_1__pO__xRotationAnimation&& (this AS _INTEGER64, p_animationInterface AS _INTEGER64)
     DIM l_animationInterface AS _INTEGER64
     l_animationInterface = p_animationInterface
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            NullVehicleLayer__m_setRotationAnimationInterface_1__pO = 0
+            NullVehicleLayer__m_setRotationAnimationInterface_1__pO__xRotationAnimation = 0
             EXIT FUNCTION
         END IF
-    NullVehicleLayer__m_setRotationAnimationInterface_1__pO = 0
+    NullVehicleLayer__m_setRotationAnimationInterface_1__pO__xRotationAnimation = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullVehicleLayer__m_isDestroyed_0&& (this AS _INTEGER64)
@@ -377,27 +377,27 @@ FUNCTION NullVehicleLayer__m_getGeographicMapCellHistoryArray_0&& (this AS _INTE
     NullVehicleLayer__m_getGeographicMapCellHistoryArray_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullVehicleLayer__m_setGeographicMapCellHistoryArray_1__pA&& (this AS _INTEGER64, p_geographicMapCellHistory AS _INTEGER64)
+FUNCTION NullVehicleLayer__m_setGeographicMapCellHistoryArray_1__pA__xGeographicMapCellHistoryA&& (this AS _INTEGER64, p_geographicMapCellHistory AS _INTEGER64)
     DIM l_geographicMapCellHistory AS _INTEGER64
     l_geographicMapCellHistory = p_geographicMapCellHistory
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            NullVehicleLayer__m_setGeographicMapCellHistoryArray_1__pA = 0
+            NullVehicleLayer__m_setGeographicMapCellHistoryArray_1__pA__xGeographicMapCellHistoryA = 0
             EXIT FUNCTION
         END IF
-    NullVehicleLayer__m_setGeographicMapCellHistoryArray_1__pA = 0
+    NullVehicleLayer__m_setGeographicMapCellHistoryArray_1__pA__xGeographicMapCellHistoryA = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullVehicleLayer__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION NullVehicleLayer__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    NullVehicleLayer__m_paint_1__pO = 0
+    NullVehicleLayer__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullVehicleLayer__m_paintThreed_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION NullVehicleLayer__m_paintThreed_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    NullVehicleLayer__m_paintThreed_1__pO = 0
+    NullVehicleLayer__m_paintThreed_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 

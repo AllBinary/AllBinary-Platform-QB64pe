@@ -52,21 +52,21 @@ FUNCTION LifeLayer__new_0&&
     LifeLayer__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LifeLayer__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION LifeLayer__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    LifeLayer__m_paint_1__pO = 0
+    LifeLayer__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LifeLayer__m_visit_1__pO&& (this AS _INTEGER64, p_lifeInterface AS _INTEGER64)
+FUNCTION LifeLayer__m_visit_1__pO__xLife&& (this AS _INTEGER64, p_lifeInterface AS _INTEGER64)
     DIM l_lifeInterface AS _INTEGER64
     l_lifeInterface = p_lifeInterface
         jdis = jm_add_1__hI((l_lifeInterface), jr_i16(1))
         IF (jexc <> 0) THEN
-            LifeLayer__m_visit_1__pO = 0
+            LifeLayer__m_visit_1__pO__xLife = 0
             EXIT FUNCTION
         END IF
-    LifeLayer__m_visit_1__pO = 0
+    LifeLayer__m_visit_1__pO__xLife = 0
     EXIT FUNCTION
 END FUNCTION
 

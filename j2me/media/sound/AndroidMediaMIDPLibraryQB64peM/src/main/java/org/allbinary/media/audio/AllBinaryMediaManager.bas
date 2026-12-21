@@ -120,7 +120,7 @@ FUNCTION AllBinaryMediaManager__s_init_1__pO&& (p_soundsFactoryInterface AS _INT
             AllBinaryMediaManager__s_init_1__pO = 0
             EXIT FUNCTION
         END IF
-        jdis = AllBinaryMediaManager__s_shutdown_1__hO((l_soundsFactoryInterface))
+        jdis = AllBinaryMediaManager__s_shutdown_1__hO__xSoundsFactoryInterface((l_soundsFactoryInterface))
         IF (jexc <> 0) THEN
             AllBinaryMediaManager__s_init_1__pO = 0
             EXIT FUNCTION

@@ -67,7 +67,7 @@ FUNCTION CategoryView__m_getCategoryInterface_0&& (this AS _INTEGER64)
     CategoryView__m_getCategoryInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CategoryView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION CategoryView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_node AS _INTEGER64
     DIM l_childCategoryVector AS _INTEGER64
@@ -82,24 +82,24 @@ FUNCTION CategoryView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _I
     l_document = p_document
         l_node = jm_createElement_1__hS((l_document), jgetf_NAME(CategoryData__s_getInstance_0))
         IF (jexc <> 0) THEN
-            CategoryView__m_toXmlNode_1__pO = 0
+            CategoryView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_childCategoryVector = jm_getChildNodes_0(CategoryView__uget_categoryInterface((this)))
         IF (jexc <> 0) THEN
-            CategoryView__m_toXmlNode_1__pO = 0
+            CategoryView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
             jdis = jm_putF_3__hSOS(CategoryView__uget_logUtil((this)), jr_concat(jr_str("Number Of Children: "), jr_strOfLong(jm_size_0((l_childCategoryVector)))), (this), jr_str("toXmlNode"))
             IF (jexc <> 0) THEN
-                CategoryView__m_toXmlNode_1__pO = 0
+                CategoryView__m_toXmlNode_1__pO__xDocument = 0
                 EXIT FUNCTION
             END IF
         END IF
         l_size = jm_size_0((l_childCategoryVector))
         IF (jexc <> 0) THEN
-            CategoryView__m_toXmlNode_1__pO = 0
+            CategoryView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         
@@ -118,9 +118,9 @@ FUNCTION CategoryView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _I
                 EXIT DO
             END IF
             l_categoryPropertiesInterface = 0
-            IF (InterfaceUtil__s_isImplemented_2__hSO(jr_str("CategoryPropertiesInterface"), (l_anyType)) <> 0) THEN
+            IF (InterfaceUtil__s_isImplemented_2__hSO__xString_Any(jr_str("CategoryPropertiesInterface"), (l_anyType)) <> 0) THEN
                 l_categoryPropertiesInterface = l_anyType
-            ELSEIF (InterfaceUtil__s_isImplemented_2__hSO(jr_str("CategoryInterface"), (l_anyType)) <> 0) THEN
+            ELSEIF (InterfaceUtil__s_isImplemented_2__hSO__xString_Any(jr_str("CategoryInterface"), (l_anyType)) <> 0) THEN
                 l_categoryInterface = l_anyType
                 l_categoryPropertiesInterface = jm_getProperties_0((l_categoryInterface))
                 IF (jexc <> 0) THEN
@@ -136,22 +136,22 @@ FUNCTION CategoryView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _I
                     EXIT DO
                 END IF
             END IF
-            l_childCategoryNode = jm_toXmlNode_1__hO(CategoryPropertiesView__new_1((l_categoryPropertiesInterface)), (l_document))
+            l_childCategoryNode = jm_toXmlNode_1__hO__xDocument(CategoryPropertiesView__new_1((l_categoryPropertiesInterface)), (l_document))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hO((l_node), (l_childCategoryNode))
+            jdis = jm_appendChild_1__hO__xNode((l_node), (l_childCategoryNode))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            CategoryView__m_toXmlNode_1__pO = 0
+            CategoryView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        CategoryView__m_toXmlNode_1__pO = l_node
+        CategoryView__m_toXmlNode_1__pO__xDocument = l_node
         EXIT FUNCTION
-    CategoryView__m_toXmlNode_1__pO = 0
+    CategoryView__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 

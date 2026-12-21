@@ -406,7 +406,7 @@ FUNCTION BasicStoreFront__m_getSubStores_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_subStoreVector = jm_getTokensFromString_2__hSO((l_tokenizer), BasicStoreFront__uget_subStores((this)), BasicArrayListD__new_0)
+            l_subStoreVector = jm_getTokensFromString_2__hSO__xString_BasicArrayListD((l_tokenizer), BasicStoreFront__uget_subStores((this)), BasicArrayListD__new_0)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

@@ -421,7 +421,7 @@ FUNCTION UpdateOrderHelper__m_update_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_update_2__hOO(OrderHistoryEntityFactory__s_getInstance_0, (l_whereHashMap), (l_orderHashMap))
+            jdis = jm_update_2__hOO__xHashMap_HashMap(OrderHistoryEntityFactory__s_getInstance_0, (l_whereHashMap), (l_orderHashMap))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

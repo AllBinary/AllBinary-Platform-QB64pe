@@ -78,12 +78,12 @@ FUNCTION HardwareFactory__new_0&&
     HardwareFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HardwareFactory__m_getInstance_1__pO&& (this AS _INTEGER64, p_os AS _INTEGER64)
+FUNCTION HardwareFactory__m_getInstance_1__pO__xOperatingSystemInterface&& (this AS _INTEGER64, p_os AS _INTEGER64)
     DIM l_os AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_os = p_os
         DO
-            HardwareFactory__m_getInstance_1__pO = HardwareFactory__uget_SINGLETON((this))
+            HardwareFactory__m_getInstance_1__pO__xOperatingSystemInterface = HardwareFactory__uget_SINGLETON((this))
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -92,15 +92,15 @@ FUNCTION HardwareFactory__m_getInstance_1__pO&& (this AS _INTEGER64, p_os AS _IN
             jexc = 0
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
-                HardwareFactory__m_getInstance_1__pO = 0
+                HardwareFactory__m_getInstance_1__pO__xOperatingSystemInterface = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            HardwareFactory__m_getInstance_1__pO = 0
+            HardwareFactory__m_getInstance_1__pO__xOperatingSystemInterface = 0
             EXIT FUNCTION
         END IF
-    HardwareFactory__m_getInstance_1__pO = 0
+    HardwareFactory__m_getInstance_1__pO__xOperatingSystemInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

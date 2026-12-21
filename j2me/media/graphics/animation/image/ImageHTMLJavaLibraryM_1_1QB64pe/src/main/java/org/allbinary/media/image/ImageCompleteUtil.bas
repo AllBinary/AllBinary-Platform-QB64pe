@@ -82,15 +82,15 @@ FUNCTION ImageCompleteUtil__s_getInstance_0&&
     ImageCompleteUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageCompleteUtil__m_waitForImage_2__pOS&& (this AS _INTEGER64, p_image AS _INTEGER64, p_name AS _INTEGER64)
+FUNCTION ImageCompleteUtil__m_waitForImage_2__pOS__xImage_String&& (this AS _INTEGER64, p_image AS _INTEGER64, p_name AS _INTEGER64)
     DIM l_image AS _INTEGER64
     DIM l_name AS _INTEGER64
     l_image = p_image
     l_name = p_name
-    ImageCompleteUtil__m_waitForImage_2__pOS = 0
+    ImageCompleteUtil__m_waitForImage_2__pOS__xImage_String = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageCompleteUtil__m_isReady_3__pOSO&& (this AS _INTEGER64, p_image AS _INTEGER64, p_name AS _INTEGER64, p_timeDelayHelper AS _INTEGER64)
+FUNCTION ImageCompleteUtil__m_isReady_3__pOSO__xImage_String_TimeDelayHelper&& (this AS _INTEGER64, p_image AS _INTEGER64, p_name AS _INTEGER64, p_timeDelayHelper AS _INTEGER64)
     DIM l_image AS _INTEGER64
     DIM l_name AS _INTEGER64
     DIM l_timeDelayHelper AS _INTEGER64
@@ -103,45 +103,45 @@ FUNCTION ImageCompleteUtil__m_isReady_3__pOSO&& (this AS _INTEGER64, p_image AS 
         l_playnImage = l_image
         l_playnCoreImage = jm_getImage_0((l_playnImage))
         IF (jexc <> 0) THEN
-            ImageCompleteUtil__m_isReady_3__pOSO = 0
+            ImageCompleteUtil__m_isReady_3__pOSO__xImage_String_TimeDelayHelper = 0
             EXIT FUNCTION
         END IF
         IF ((jnot(jm_isReady_0((l_playnCoreImage))) <> 0) _ORELSE (jladd(jm_width_0((l_playnCoreImage)), jm_height_0((l_playnCoreImage))) <= 0)) THEN
             jdis = jm_handleTimeout_1__hS((this), (l_name))
             IF (jexc <> 0) THEN
-                ImageCompleteUtil__m_isReady_3__pOSO = 0
+                ImageCompleteUtil__m_isReady_3__pOSO__xImage_String_TimeDelayHelper = 0
                 EXIT FUNCTION
             END IF
-            ImageCompleteUtil__m_isReady_3__pOSO = 0
+            ImageCompleteUtil__m_isReady_3__pOSO__xImage_String_TimeDelayHelper = 0
             EXIT FUNCTION
         END IF
         IF (jnot(jm_isReady_0((l_image))) <> 0) THEN
             jdis = jm_init_1__hU((l_image), jm_getImage_0((l_image)))
             IF (jexc <> 0) THEN
-                ImageCompleteUtil__m_isReady_3__pOSO = 0
+                ImageCompleteUtil__m_isReady_3__pOSO__xImage_String_TimeDelayHelper = 0
                 EXIT FUNCTION
             END IF
             IF (jnot(jm_isReady_0((l_image))) <> 0) THEN
                 jdis = PreLogUtil__s_put_3__hSOS(jr_concat(jr_str("Waiting for Not Ready Image: "), jm_getName_0((l_image))), (this), ImageCompleteUtil__uget_ISREADY((this)))
                 IF (jexc <> 0) THEN
-                    ImageCompleteUtil__m_isReady_3__pOSO = 0
+                    ImageCompleteUtil__m_isReady_3__pOSO__xImage_String_TimeDelayHelper = 0
                     EXIT FUNCTION
                 END IF
             END IF
         END IF
         l_commonStrings = CommonStrings__s_getInstance_0
         IF (jexc <> 0) THEN
-            ImageCompleteUtil__m_isReady_3__pOSO = 0
+            ImageCompleteUtil__m_isReady_3__pOSO__xImage_String_TimeDelayHelper = 0
             EXIT FUNCTION
         END IF
         jdis = PreLogUtil__s_put_3__hSOS(jr_concat(ImageCompleteUtil__uget_COMPLETE((this)), jm_getName_0((l_image))), (this), jgetf_SUCCESS((l_commonStrings)))
         IF (jexc <> 0) THEN
-            ImageCompleteUtil__m_isReady_3__pOSO = 0
+            ImageCompleteUtil__m_isReady_3__pOSO__xImage_String_TimeDelayHelper = 0
             EXIT FUNCTION
         END IF
-        ImageCompleteUtil__m_isReady_3__pOSO = 1
+        ImageCompleteUtil__m_isReady_3__pOSO__xImage_String_TimeDelayHelper = 1
         EXIT FUNCTION
-    ImageCompleteUtil__m_isReady_3__pOSO = 0
+    ImageCompleteUtil__m_isReady_3__pOSO__xImage_String_TimeDelayHelper = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageCompleteUtil__m_handleTimeout_1__pS&& (this AS _INTEGER64, p_name AS _INTEGER64)

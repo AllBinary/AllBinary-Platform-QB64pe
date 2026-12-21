@@ -60,7 +60,7 @@ FUNCTION SimpleWeaponLayer__init_8&& (this AS _INTEGER64, p_name AS _INTEGER64, 
             EXIT FUNCTION
         END IF
         jdis = SimpleWeaponLayer__initFields((this))
-        jdis = jm_setCollidableInferface_1__hO((this), CollidableWeaponBehavior__new_1(1))
+        jdis = jm_setCollidableInferface_1__hO__xCollidableWeaponBehavior((this), CollidableWeaponBehavior__new_1(1))
         IF (jexc <> 0) THEN
             SimpleWeaponLayer__init_8 = 0
             EXIT FUNCTION

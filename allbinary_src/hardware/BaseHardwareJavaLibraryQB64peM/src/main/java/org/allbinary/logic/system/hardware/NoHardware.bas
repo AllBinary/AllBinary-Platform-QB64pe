@@ -85,20 +85,20 @@ FUNCTION NoHardware__m_toString_0&& (this AS _INTEGER64)
     NoHardware__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NoHardware__m_compareTo_1__pO&& (this AS _INTEGER64, p_hardwareInterface AS _INTEGER64)
+FUNCTION NoHardware__m_compareTo_1__pO__xHardwareInterface&& (this AS _INTEGER64, p_hardwareInterface AS _INTEGER64)
     DIM l_hardwareInterface AS _INTEGER64
     l_hardwareInterface = p_hardwareInterface
-        NoHardware__m_compareTo_1__pO = 1
+        NoHardware__m_compareTo_1__pO__xHardwareInterface = 1
         EXIT FUNCTION
-    NoHardware__m_compareTo_1__pO = 0
+    NoHardware__m_compareTo_1__pO__xHardwareInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NoHardware__m_difference_1__pO&& (this AS _INTEGER64, p_hardwareInterface AS _INTEGER64)
+FUNCTION NoHardware__m_difference_1__pO__xHardwareInterface&& (this AS _INTEGER64, p_hardwareInterface AS _INTEGER64)
     DIM l_hardwareInterface AS _INTEGER64
     l_hardwareInterface = p_hardwareInterface
-        NoHardware__m_difference_1__pO = jgetf_NULL_TABLE(StdUtil__s_getInstance_0)
+        NoHardware__m_difference_1__pO__xHardwareInterface = jgetf_NULL_TABLE(StdUtil__s_getInstance_0)
         EXIT FUNCTION
-    NoHardware__m_difference_1__pO = 0
+    NoHardware__m_difference_1__pO__xHardwareInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

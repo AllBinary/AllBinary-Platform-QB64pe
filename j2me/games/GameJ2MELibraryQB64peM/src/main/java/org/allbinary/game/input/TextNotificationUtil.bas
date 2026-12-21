@@ -144,7 +144,7 @@ FUNCTION TextNotificationUtil__m_fire_1__pS&& (this AS _INTEGER64, p_message AS 
             TextNotificationUtil__m_fire_1__pS = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_fireEvent_1__hO(TextNotificationUtil__uget_gameNotificationEventHandler((this)), (l_gameNotificationEvent))
+        jdis = jm_fireEvent_1__hO__xGameNotificationEvent(TextNotificationUtil__uget_gameNotificationEventHandler((this)), (l_gameNotificationEvent))
         IF (jexc <> 0) THEN
             TextNotificationUtil__m_fire_1__pS = 0
             EXIT FUNCTION

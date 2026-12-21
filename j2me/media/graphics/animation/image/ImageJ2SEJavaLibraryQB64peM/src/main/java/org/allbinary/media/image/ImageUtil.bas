@@ -127,7 +127,7 @@ FUNCTION ImageUtil__m_create_2__pII&& (this AS _INTEGER64, p_width AS _INTEGER64
     ImageUtil__m_create_2__pII = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageUtil__m_createBufferedImageForResize_3__pAIZ&& (this AS _INTEGER64, p_bufferedImageArray AS _INTEGER64, p_percent AS _INTEGER64, p_scale AS _INTEGER64)
+FUNCTION ImageUtil__m_createBufferedImageForResize_3__pAIZ__xBufferedImageA_int_boolean&& (this AS _INTEGER64, p_bufferedImageArray AS _INTEGER64, p_percent AS _INTEGER64, p_scale AS _INTEGER64)
     DIM l_bufferedImageArray AS _INTEGER64
     DIM l_percent AS _INTEGER64
     DIM l_scale AS _INTEGER64
@@ -135,7 +135,7 @@ FUNCTION ImageUtil__m_createBufferedImageForResize_3__pAIZ&& (this AS _INTEGER64
     DIM l_scaledBufferedImageArray AS _INTEGER64
     DIM l_bufferedImage AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N72272 AS _INTEGER64
+    DIM jfirst_N72307 AS _INTEGER64
     DIM l_newWidth AS _INTEGER64
     DIM l_newHeight AS _INTEGER64
     l_bufferedImageArray = p_bufferedImageArray
@@ -144,18 +144,18 @@ FUNCTION ImageUtil__m_createBufferedImageForResize_3__pAIZ&& (this AS _INTEGER64
         l_size = jr_alen((l_bufferedImageArray))
         l_scaledBufferedImageArray = jr_newArray((l_size))
         IF (jexc <> 0) THEN
-            ImageUtil__m_createBufferedImageForResize_3__pAIZ = 0
+            ImageUtil__m_createBufferedImageForResize_3__pAIZ__xBufferedImageA_int_boolean = 0
             EXIT FUNCTION
         END IF
         l_bufferedImage = 0
         
             l_index = 0
-            jfirst_N72272 = -1
+            jfirst_N72307 = -1
             DO
-                IF (NOT jfirst_N72272) THEN
+                IF (NOT jfirst_N72307) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N72272 = 0
+                jfirst_N72307 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -171,21 +171,21 @@ FUNCTION ImageUtil__m_createBufferedImageForResize_3__pAIZ&& (this AS _INTEGER64
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jr_aset((l_scaledBufferedImageArray), (l_index), jm_createBufferedImage_4__hOIIZ((this), (l_bufferedImage), (l_newWidth), (l_newHeight), (l_scale)))
+            jdis = jr_aset((l_scaledBufferedImageArray), (l_index), jm_createBufferedImage_4__hOIIZ__xBufferedImage_int_int_boolean((this), (l_bufferedImage), (l_newWidth), (l_newHeight), (l_scale)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            ImageUtil__m_createBufferedImageForResize_3__pAIZ = 0
+            ImageUtil__m_createBufferedImageForResize_3__pAIZ__xBufferedImageA_int_boolean = 0
             EXIT FUNCTION
         END IF
-        ImageUtil__m_createBufferedImageForResize_3__pAIZ = l_scaledBufferedImageArray
+        ImageUtil__m_createBufferedImageForResize_3__pAIZ__xBufferedImageA_int_boolean = l_scaledBufferedImageArray
         EXIT FUNCTION
-    ImageUtil__m_createBufferedImageForResize_3__pAIZ = 0
+    ImageUtil__m_createBufferedImageForResize_3__pAIZ__xBufferedImageA_int_boolean = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageUtil__m_createBufferedImage2_3__pADZ&& (this AS _INTEGER64, p_bufferedImageArray AS _INTEGER64, p_percent AS _INTEGER64, p_scale AS _INTEGER64)
+FUNCTION ImageUtil__m_createBufferedImage2_3__pADZ__xBufferedImageA_float_boolean&& (this AS _INTEGER64, p_bufferedImageArray AS _INTEGER64, p_percent AS _INTEGER64, p_scale AS _INTEGER64)
     DIM l_bufferedImageArray AS _INTEGER64
     DIM l_percent AS _INTEGER64
     DIM l_scale AS _INTEGER64
@@ -193,7 +193,7 @@ FUNCTION ImageUtil__m_createBufferedImage2_3__pADZ&& (this AS _INTEGER64, p_buff
     DIM l_scaledBufferedImageArray AS _INTEGER64
     DIM l_bufferedImage AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N72887 AS _INTEGER64
+    DIM jfirst_N72922 AS _INTEGER64
     DIM l_newWidth AS _INTEGER64
     DIM l_newHeight AS _INTEGER64
     l_bufferedImageArray = p_bufferedImageArray
@@ -202,18 +202,18 @@ FUNCTION ImageUtil__m_createBufferedImage2_3__pADZ&& (this AS _INTEGER64, p_buff
         l_size = jr_alen((l_bufferedImageArray))
         l_scaledBufferedImageArray = jr_newArray((l_size))
         IF (jexc <> 0) THEN
-            ImageUtil__m_createBufferedImage2_3__pADZ = 0
+            ImageUtil__m_createBufferedImage2_3__pADZ__xBufferedImageA_float_boolean = 0
             EXIT FUNCTION
         END IF
         l_bufferedImage = 0
         
             l_index = 0
-            jfirst_N72887 = -1
+            jfirst_N72922 = -1
             DO
-                IF (NOT jfirst_N72887) THEN
+                IF (NOT jfirst_N72922) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N72887 = 0
+                jfirst_N72922 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -229,21 +229,21 @@ FUNCTION ImageUtil__m_createBufferedImage2_3__pADZ&& (this AS _INTEGER64, p_buff
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jr_aset((l_scaledBufferedImageArray), (l_index), jm_createBufferedImage_4__hOIIZ((this), (l_bufferedImage), (l_newWidth), (l_newHeight), (l_scale)))
+            jdis = jr_aset((l_scaledBufferedImageArray), (l_index), jm_createBufferedImage_4__hOIIZ__xBufferedImage_int_int_boolean((this), (l_bufferedImage), (l_newWidth), (l_newHeight), (l_scale)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            ImageUtil__m_createBufferedImage2_3__pADZ = 0
+            ImageUtil__m_createBufferedImage2_3__pADZ__xBufferedImageA_float_boolean = 0
             EXIT FUNCTION
         END IF
-        ImageUtil__m_createBufferedImage2_3__pADZ = l_scaledBufferedImageArray
+        ImageUtil__m_createBufferedImage2_3__pADZ__xBufferedImageA_float_boolean = l_scaledBufferedImageArray
         EXIT FUNCTION
-    ImageUtil__m_createBufferedImage2_3__pADZ = 0
+    ImageUtil__m_createBufferedImage2_3__pADZ__xBufferedImageA_float_boolean = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageUtil__m_createBufferedImage3_4__pAIIZ&& (this AS _INTEGER64, p_bufferedImageArray AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64, p_scale AS _INTEGER64)
+FUNCTION ImageUtil__m_createBufferedImage3_4__pAIIZ__xBufferedImageA_int_int_boolean&& (this AS _INTEGER64, p_bufferedImageArray AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64, p_scale AS _INTEGER64)
     DIM l_bufferedImageArray AS _INTEGER64
     DIM l_width AS _INTEGER64
     DIM l_height AS _INTEGER64
@@ -251,7 +251,7 @@ FUNCTION ImageUtil__m_createBufferedImage3_4__pAIIZ&& (this AS _INTEGER64, p_buf
     DIM l_size AS _INTEGER64
     DIM l_scaledBufferedImageArray AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N73457 AS _INTEGER64
+    DIM jfirst_N73492 AS _INTEGER64
     l_bufferedImageArray = p_bufferedImageArray
     l_width = p_width
     l_height = p_height
@@ -259,17 +259,17 @@ FUNCTION ImageUtil__m_createBufferedImage3_4__pAIIZ&& (this AS _INTEGER64, p_buf
         l_size = jr_alen((l_bufferedImageArray))
         l_scaledBufferedImageArray = jr_newArray((l_size))
         IF (jexc <> 0) THEN
-            ImageUtil__m_createBufferedImage3_4__pAIIZ = 0
+            ImageUtil__m_createBufferedImage3_4__pAIIZ__xBufferedImageA_int_int_boolean = 0
             EXIT FUNCTION
         END IF
         
             l_index = 0
-            jfirst_N73457 = -1
+            jfirst_N73492 = -1
             DO
-                IF (NOT jfirst_N73457) THEN
+                IF (NOT jfirst_N73492) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N73457 = 0
+                jfirst_N73492 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -279,27 +279,27 @@ FUNCTION ImageUtil__m_createBufferedImage3_4__pAIIZ&& (this AS _INTEGER64, p_buf
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            ImageUtil__m_createBufferedImage3_4__pAIIZ = 0
+            ImageUtil__m_createBufferedImage3_4__pAIIZ__xBufferedImageA_int_int_boolean = 0
             EXIT FUNCTION
         END IF
-        ImageUtil__m_createBufferedImage3_4__pAIIZ = l_scaledBufferedImageArray
+        ImageUtil__m_createBufferedImage3_4__pAIIZ__xBufferedImageA_int_int_boolean = l_scaledBufferedImageArray
         EXIT FUNCTION
-    ImageUtil__m_createBufferedImage3_4__pAIIZ = 0
+    ImageUtil__m_createBufferedImage3_4__pAIIZ__xBufferedImageA_int_int_boolean = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageUtil__m_createBufferedImageForSave_3__pOII&& (this AS _INTEGER64, p_bufferedImage AS _INTEGER64, p_newWidth AS _INTEGER64, p_newHeight AS _INTEGER64)
+FUNCTION ImageUtil__m_createBufferedImageForSave_3__pOII__xBufferedImage_int_int&& (this AS _INTEGER64, p_bufferedImage AS _INTEGER64, p_newWidth AS _INTEGER64, p_newHeight AS _INTEGER64)
     DIM l_bufferedImage AS _INTEGER64
     DIM l_newWidth AS _INTEGER64
     DIM l_newHeight AS _INTEGER64
     l_bufferedImage = p_bufferedImage
     l_newWidth = p_newWidth
     l_newHeight = p_newHeight
-        ImageUtil__m_createBufferedImageForSave_3__pOII = jm_createBufferedImage_4__hOIIZ((this), (l_bufferedImage), (l_newWidth), (l_newHeight), 1)
+        ImageUtil__m_createBufferedImageForSave_3__pOII__xBufferedImage_int_int = jm_createBufferedImage_4__hOIIZ__xBufferedImage_int_int_boolean((this), (l_bufferedImage), (l_newWidth), (l_newHeight), 1)
         EXIT FUNCTION
-    ImageUtil__m_createBufferedImageForSave_3__pOII = 0
+    ImageUtil__m_createBufferedImageForSave_3__pOII__xBufferedImage_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageUtil__m_createBufferedImage_4__pOIIZ&& (this AS _INTEGER64, p_bufferedImage AS _INTEGER64, p_newWidth AS _INTEGER64, p_newHeight AS _INTEGER64, p_scale AS _INTEGER64)
+FUNCTION ImageUtil__m_createBufferedImage_4__pOIIZ__xBufferedImage_int_int_boolean&& (this AS _INTEGER64, p_bufferedImage AS _INTEGER64, p_newWidth AS _INTEGER64, p_newHeight AS _INTEGER64, p_scale AS _INTEGER64)
     DIM l_bufferedImage AS _INTEGER64
     DIM l_newWidth AS _INTEGER64
     DIM l_newHeight AS _INTEGER64
@@ -308,12 +308,12 @@ FUNCTION ImageUtil__m_createBufferedImage_4__pOIIZ&& (this AS _INTEGER64, p_buff
     l_newWidth = p_newWidth
     l_newHeight = p_newHeight
     l_scale = p_scale
-        ImageUtil__m_createBufferedImage_4__pOIIZ = jm_createBufferedImageAllowTranslate_5__hOIIZZ((this), (l_bufferedImage), (l_newWidth), (l_newHeight), (l_scale), 0)
+        ImageUtil__m_createBufferedImage_4__pOIIZ__xBufferedImage_int_int_boolean = jm_createBufferedImageAllowTranslate_5__hOIIZZ__xBufferedImage_int_int_boolean_boolean((this), (l_bufferedImage), (l_newWidth), (l_newHeight), (l_scale), 0)
         EXIT FUNCTION
-    ImageUtil__m_createBufferedImage_4__pOIIZ = 0
+    ImageUtil__m_createBufferedImage_4__pOIIZ__xBufferedImage_int_int_boolean = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageUtil__m_createBufferedImageAllowTranslate_5__pOIIZZ&& (this AS _INTEGER64, p_bufferedImage AS _INTEGER64, p_newWidth AS _INTEGER64, p_newHeight AS _INTEGER64, p_scale AS _INTEGER64, p_allowTranslate AS _INTEGER64)
+FUNCTION ImageUtil__m_createBufferedImageAllowTranslate_5__pOIIZZ__xBufferedImage_int_int_boolean_boolean&& (this AS _INTEGER64, p_bufferedImage AS _INTEGER64, p_newWidth AS _INTEGER64, p_newHeight AS _INTEGER64, p_scale AS _INTEGER64, p_allowTranslate AS _INTEGER64)
     DIM l_bufferedImage AS _INTEGER64
     DIM l_newWidth AS _INTEGER64
     DIM l_newHeight AS _INTEGER64
@@ -339,12 +339,12 @@ FUNCTION ImageUtil__m_createBufferedImageAllowTranslate_5__pOIIZZ&& (this AS _IN
     l_allowTranslate = p_allowTranslate
         l_width = jl2d(jm_getWidth_0((l_bufferedImage)))
         IF (jexc <> 0) THEN
-            ImageUtil__m_createBufferedImageAllowTranslate_5__pOIIZZ = 0
+            ImageUtil__m_createBufferedImageAllowTranslate_5__pOIIZZ__xBufferedImage_int_int_boolean_boolean = 0
             EXIT FUNCTION
         END IF
         l_height = jl2d(jm_getHeight_0((l_bufferedImage)))
         IF (jexc <> 0) THEN
-            ImageUtil__m_createBufferedImageAllowTranslate_5__pOIIZZ = 0
+            ImageUtil__m_createBufferedImageAllowTranslate_5__pOIIZZ__xBufferedImage_int_int_boolean_boolean = 0
             EXIT FUNCTION
         END IF
         l_d_newWidth = jl2d((l_newWidth))
@@ -359,7 +359,7 @@ FUNCTION ImageUtil__m_createBufferedImageAllowTranslate_5__pOIIZZ&& (this AS _IN
         END IF
         l_affineTransform = AffineTransform__s_getScaleInstance_2__hDD((l_ratioX), (l_ratioY))
         IF (jexc <> 0) THEN
-            ImageUtil__m_createBufferedImageAllowTranslate_5__pOIIZZ = 0
+            ImageUtil__m_createBufferedImageAllowTranslate_5__pOIIZZ__xBufferedImage_int_int_boolean_boolean = 0
             EXIT FUNCTION
         END IF
         IF ((jnot((l_scale)) <> 0) _ANDALSO (l_allowTranslate <> 0)) THEN
@@ -367,31 +367,31 @@ FUNCTION ImageUtil__m_createBufferedImageAllowTranslate_5__pOIIZZ&& (this AS _IN
             l_dy = jd((jf((jd((jf(jl2d((l_newHeight))) - jf((l_height)))))) / jf(jd(2.0#))))
             jdis = jm_translate_2__hDD((l_affineTransform), (l_dx), (l_dy))
             IF (jexc <> 0) THEN
-                ImageUtil__m_createBufferedImageAllowTranslate_5__pOIIZZ = 0
+                ImageUtil__m_createBufferedImageAllowTranslate_5__pOIIZZ__xBufferedImage_int_int_boolean_boolean = 0
                 EXIT FUNCTION
             END IF
         END IF
         l_newBufferedImage = BufferedImage__new_3((l_newWidth), (l_newHeight), BufferedImage__sget_TYPE_INT_ARGB_PRE)
         IF (jexc <> 0) THEN
-            ImageUtil__m_createBufferedImageAllowTranslate_5__pOIIZZ = 0
+            ImageUtil__m_createBufferedImageAllowTranslate_5__pOIIZZ__xBufferedImage_int_int_boolean_boolean = 0
             EXIT FUNCTION
         END IF
         l_graphics = jm_createGraphics_0((l_newBufferedImage))
         IF (jexc <> 0) THEN
-            ImageUtil__m_createBufferedImageAllowTranslate_5__pOIIZZ = 0
+            ImageUtil__m_createBufferedImageAllowTranslate_5__pOIIZZ__xBufferedImage_int_int_boolean_boolean = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_drawRenderedImage_2__hOO((l_graphics), (l_bufferedImage), (l_affineTransform))
+        jdis = jm_drawRenderedImage_2__hOO__xBufferedImage_AffineTransform((l_graphics), (l_bufferedImage), (l_affineTransform))
         IF (jexc <> 0) THEN
-            ImageUtil__m_createBufferedImageAllowTranslate_5__pOIIZZ = 0
+            ImageUtil__m_createBufferedImageAllowTranslate_5__pOIIZZ__xBufferedImage_int_int_boolean_boolean = 0
             EXIT FUNCTION
         END IF
-        ImageUtil__m_createBufferedImageAllowTranslate_5__pOIIZZ = l_newBufferedImage
+        ImageUtil__m_createBufferedImageAllowTranslate_5__pOIIZZ__xBufferedImage_int_int_boolean_boolean = l_newBufferedImage
         EXIT FUNCTION
-    ImageUtil__m_createBufferedImageAllowTranslate_5__pOIIZZ = 0
+    ImageUtil__m_createBufferedImageAllowTranslate_5__pOIIZZ__xBufferedImage_int_int_boolean_boolean = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageUtil__m_createBufferedImageWithLargerCanvas_3__pOII&& (this AS _INTEGER64, p_bufferedImage AS _INTEGER64, p_newWidth AS _INTEGER64, p_newHeight AS _INTEGER64)
+FUNCTION ImageUtil__m_createBufferedImageWithLargerCanvas_3__pOII__xBufferedImage_int_int&& (this AS _INTEGER64, p_bufferedImage AS _INTEGER64, p_newWidth AS _INTEGER64, p_newHeight AS _INTEGER64)
     DIM l_bufferedImage AS _INTEGER64
     DIM l_newWidth AS _INTEGER64
     DIM l_newHeight AS _INTEGER64
@@ -414,12 +414,12 @@ FUNCTION ImageUtil__m_createBufferedImageWithLargerCanvas_3__pOII&& (this AS _IN
     l_newHeight = p_newHeight
         l_width = jl2d(jm_getWidth_0((l_bufferedImage)))
         IF (jexc <> 0) THEN
-            ImageUtil__m_createBufferedImageWithLargerCanvas_3__pOII = 0
+            ImageUtil__m_createBufferedImageWithLargerCanvas_3__pOII__xBufferedImage_int_int = 0
             EXIT FUNCTION
         END IF
         l_height = jl2d(jm_getHeight_0((l_bufferedImage)))
         IF (jexc <> 0) THEN
-            ImageUtil__m_createBufferedImageWithLargerCanvas_3__pOII = 0
+            ImageUtil__m_createBufferedImageWithLargerCanvas_3__pOII__xBufferedImage_int_int = 0
             EXIT FUNCTION
         END IF
         l_d_newWidth = jl2d((l_newWidth))
@@ -434,59 +434,59 @@ FUNCTION ImageUtil__m_createBufferedImageWithLargerCanvas_3__pOII&& (this AS _IN
         l_dy4 = jidiv((l_dy2), 4)
         l_newBufferedImage = BufferedImage__new_3((l_newWidth), (l_newHeight), BufferedImage__sget_TYPE_INT_ARGB_PRE)
         IF (jexc <> 0) THEN
-            ImageUtil__m_createBufferedImageWithLargerCanvas_3__pOII = 0
+            ImageUtil__m_createBufferedImageWithLargerCanvas_3__pOII__xBufferedImage_int_int = 0
             EXIT FUNCTION
         END IF
         l_graphics = jm_createGraphics_0((l_newBufferedImage))
         IF (jexc <> 0) THEN
-            ImageUtil__m_createBufferedImageWithLargerCanvas_3__pOII = 0
+            ImageUtil__m_createBufferedImageWithLargerCanvas_3__pOII__xBufferedImage_int_int = 0
             EXIT FUNCTION
         END IF
         jdis = jm_drawImage_4__hOIIN((l_graphics), (l_bufferedImage), (l_dx4), (l_dy4), 0)
         IF (jexc <> 0) THEN
-            ImageUtil__m_createBufferedImageWithLargerCanvas_3__pOII = 0
+            ImageUtil__m_createBufferedImageWithLargerCanvas_3__pOII__xBufferedImage_int_int = 0
             EXIT FUNCTION
         END IF
-        ImageUtil__m_createBufferedImageWithLargerCanvas_3__pOII = l_newBufferedImage
+        ImageUtil__m_createBufferedImageWithLargerCanvas_3__pOII__xBufferedImage_int_int = l_newBufferedImage
         EXIT FUNCTION
-    ImageUtil__m_createBufferedImageWithLargerCanvas_3__pOII = 0
+    ImageUtil__m_createBufferedImageWithLargerCanvas_3__pOII__xBufferedImage_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageUtil__m_convertToBufferedImage_1__pO&& (this AS _INTEGER64, p_toolkitImage AS _INTEGER64)
+FUNCTION ImageUtil__m_convertToBufferedImage_1__pO__xjava_awt_Image&& (this AS _INTEGER64, p_toolkitImage AS _INTEGER64)
     DIM l_toolkitImage AS _INTEGER64
     DIM l_bufferedImage AS _INTEGER64
     DIM l_g2d AS _INTEGER64
     l_toolkitImage = p_toolkitImage
         IF (l_toolkitImage = 0) THEN
-            ImageUtil__m_convertToBufferedImage_1__pO = 0
+            ImageUtil__m_convertToBufferedImage_1__pO__xjava_awt_Image = 0
             EXIT FUNCTION
         END IF
         l_bufferedImage = BufferedImage__new_3(jm_getWidth_1__hN((l_toolkitImage), 0), jm_getHeight_1__hN((l_toolkitImage), 0), BufferedImage__sget_TYPE_INT_ARGB)
         IF (jexc <> 0) THEN
-            ImageUtil__m_convertToBufferedImage_1__pO = 0
+            ImageUtil__m_convertToBufferedImage_1__pO__xjava_awt_Image = 0
             EXIT FUNCTION
         END IF
         l_g2d = jm_createGraphics_0((l_bufferedImage))
         IF (jexc <> 0) THEN
-            ImageUtil__m_convertToBufferedImage_1__pO = 0
+            ImageUtil__m_convertToBufferedImage_1__pO__xjava_awt_Image = 0
             EXIT FUNCTION
         END IF
         jdis = jm_drawImage_4__hOIIN((l_g2d), (l_toolkitImage), 0, 0, 0)
         IF (jexc <> 0) THEN
-            ImageUtil__m_convertToBufferedImage_1__pO = 0
+            ImageUtil__m_convertToBufferedImage_1__pO__xjava_awt_Image = 0
             EXIT FUNCTION
         END IF
         jdis = jm_dispose_0((l_g2d))
         IF (jexc <> 0) THEN
-            ImageUtil__m_convertToBufferedImage_1__pO = 0
+            ImageUtil__m_convertToBufferedImage_1__pO__xjava_awt_Image = 0
             EXIT FUNCTION
         END IF
-        ImageUtil__m_convertToBufferedImage_1__pO = l_bufferedImage
+        ImageUtil__m_convertToBufferedImage_1__pO__xjava_awt_Image = l_bufferedImage
         EXIT FUNCTION
-    ImageUtil__m_convertToBufferedImage_1__pO = 0
+    ImageUtil__m_convertToBufferedImage_1__pO__xjava_awt_Image = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageUtil__m_getBufferedImage_1__pO&& (this AS _INTEGER64, p_image AS _INTEGER64)
+FUNCTION ImageUtil__m_getBufferedImage_1__pO__xImage&& (this AS _INTEGER64, p_image AS _INTEGER64)
     DIM l_image AS _INTEGER64
     DIM l_bufferedImage AS _INTEGER64
     DIM l_j2seImage AS _INTEGER64
@@ -496,75 +496,75 @@ FUNCTION ImageUtil__m_getBufferedImage_1__pO&& (this AS _INTEGER64, p_image AS _
             l_j2seImage = l_image
             l_bufferedImage = jm_getImage_0((l_j2seImage))
             IF (jexc <> 0) THEN
-                ImageUtil__m_getBufferedImage_1__pO = 0
+                ImageUtil__m_getBufferedImage_1__pO__xImage = 0
                 EXIT FUNCTION
             END IF
         ELSE
             l_j2seImage = l_image
             l_bufferedImage = jm_getImage_0((l_j2seImage))
             IF (jexc <> 0) THEN
-                ImageUtil__m_getBufferedImage_1__pO = 0
+                ImageUtil__m_getBufferedImage_1__pO__xImage = 0
                 EXIT FUNCTION
             END IF
         END IF
-        ImageUtil__m_getBufferedImage_1__pO = l_bufferedImage
+        ImageUtil__m_getBufferedImage_1__pO__xImage = l_bufferedImage
         EXIT FUNCTION
-    ImageUtil__m_getBufferedImage_1__pO = 0
+    ImageUtil__m_getBufferedImage_1__pO__xImage = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageUtil__m_toString_1__pO&& (this AS _INTEGER64, p_bufferedImage AS _INTEGER64)
+FUNCTION ImageUtil__m_toString_1__pO__xBufferedImage&& (this AS _INTEGER64, p_bufferedImage AS _INTEGER64)
     DIM l_bufferedImage AS _INTEGER64
     DIM l_commonLabels AS _INTEGER64
     DIM l_stringBuffer AS _INTEGER64
     l_bufferedImage = p_bufferedImage
         l_commonLabels = CommonLabels__s_getInstance_0
         IF (jexc <> 0) THEN
-            ImageUtil__m_toString_1__pO = 0
+            ImageUtil__m_toString_1__pO__xBufferedImage = 0
             EXIT FUNCTION
         END IF
         l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            ImageUtil__m_toString_1__pO = 0
+            ImageUtil__m_toString_1__pO__xBufferedImage = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jr_str(" BufferedImage -"))
         IF (jexc <> 0) THEN
-            ImageUtil__m_toString_1__pO = 0
+            ImageUtil__m_toString_1__pO__xBufferedImage = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_WIDTH_LABEL((l_commonLabels)))
         IF (jexc <> 0) THEN
-            ImageUtil__m_toString_1__pO = 0
+            ImageUtil__m_toString_1__pO__xBufferedImage = 0
             EXIT FUNCTION
         END IF
         jdis = jm_appendint_1__hI((l_stringBuffer), jm_getWidth_0((l_bufferedImage)))
         IF (jexc <> 0) THEN
-            ImageUtil__m_toString_1__pO = 0
+            ImageUtil__m_toString_1__pO__xBufferedImage = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_HEIGHT_LABEL((l_commonLabels)))
         IF (jexc <> 0) THEN
-            ImageUtil__m_toString_1__pO = 0
+            ImageUtil__m_toString_1__pO__xBufferedImage = 0
             EXIT FUNCTION
         END IF
         jdis = jm_appendint_1__hI((l_stringBuffer), jm_getHeight_0((l_bufferedImage)))
         IF (jexc <> 0) THEN
-            ImageUtil__m_toString_1__pO = 0
+            ImageUtil__m_toString_1__pO__xBufferedImage = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jr_str(" Type: "))
         IF (jexc <> 0) THEN
-            ImageUtil__m_toString_1__pO = 0
+            ImageUtil__m_toString_1__pO__xBufferedImage = 0
             EXIT FUNCTION
         END IF
         jdis = jm_appendint_1__hI((l_stringBuffer), jm_getType_0((l_bufferedImage)))
         IF (jexc <> 0) THEN
-            ImageUtil__m_toString_1__pO = 0
+            ImageUtil__m_toString_1__pO__xBufferedImage = 0
             EXIT FUNCTION
         END IF
-        ImageUtil__m_toString_1__pO = jm_toString_0((l_stringBuffer))
+        ImageUtil__m_toString_1__pO__xBufferedImage = jm_toString_0((l_stringBuffer))
         EXIT FUNCTION
-    ImageUtil__m_toString_1__pO = 0
+    ImageUtil__m_toString_1__pO__xBufferedImage = 0
     EXIT FUNCTION
 END FUNCTION
 

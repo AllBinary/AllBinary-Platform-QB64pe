@@ -65,20 +65,20 @@ FUNCTION NumberTextFieldItemValidator__new_4&& (p_textFieldItem AS _INTEGER64, p
     NumberTextFieldItemValidator__new_4 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NumberTextFieldItemValidator__m_isNumberValid_1__pO&& (this AS _INTEGER64, p_value AS _INTEGER64)
+FUNCTION NumberTextFieldItemValidator__m_isNumberValid_1__pO__xInteger&& (this AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     l_value = p_value
-        NumberTextFieldItemValidator__m_isNumberValid_1__pO = jgetf_TRUE(BooleanFactory__s_getInstance_0)
+        NumberTextFieldItemValidator__m_isNumberValid_1__pO__xInteger = jgetf_TRUE(BooleanFactory__s_getInstance_0)
         EXIT FUNCTION
-    NumberTextFieldItemValidator__m_isNumberValid_1__pO = 0
+    NumberTextFieldItemValidator__m_isNumberValid_1__pO__xInteger = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NumberTextFieldItemValidator__m_toNumberVector_1__pO&& (this AS _INTEGER64, p_value AS _INTEGER64)
+FUNCTION NumberTextFieldItemValidator__m_toNumberVector_1__pO__xInteger&& (this AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     l_value = p_value
-        NumberTextFieldItemValidator__m_toNumberVector_1__pO = BasicArrayListD__new_0
+        NumberTextFieldItemValidator__m_toNumberVector_1__pO__xInteger = BasicArrayListD__new_0
         EXIT FUNCTION
-    NumberTextFieldItemValidator__m_toNumberVector_1__pO = 0
+    NumberTextFieldItemValidator__m_toNumberVector_1__pO__xInteger = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NumberTextFieldItemValidator__m_isValid_0&& (this AS _INTEGER64)

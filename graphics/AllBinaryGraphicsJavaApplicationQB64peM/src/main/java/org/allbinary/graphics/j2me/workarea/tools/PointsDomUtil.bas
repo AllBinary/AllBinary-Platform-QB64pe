@@ -102,7 +102,7 @@ FUNCTION PointsDomUtil__s_getInstance_0&&
     PointsDomUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PointsDomUtil__m_toDom_2__pOO&& (this AS _INTEGER64, p_canvasDom AS _INTEGER64, p_pointVector AS _INTEGER64)
+FUNCTION PointsDomUtil__m_toDom_2__pOO__xCanvasDom_BasicArrayList&& (this AS _INTEGER64, p_canvasDom AS _INTEGER64, p_pointVector AS _INTEGER64)
     DIM l_canvasDom AS _INTEGER64
     DIM l_pointVector AS _INTEGER64
     DIM l_tempPointVector AS _INTEGER64
@@ -124,27 +124,27 @@ FUNCTION PointsDomUtil__m_toDom_2__pOO&& (this AS _INTEGER64, p_canvasDom AS _IN
     l_pointVector = p_pointVector
         l_tempPointVector = jm_doTransforms_3__hOOU(PointsUtil__s_getInstance_0, (l_pointVector), Double__new_1(jm_getAngle_0((l_canvasDom))), jm_createXY_2__hUU(PointFactory__s_getInstance_0, jm_getWidth_0(jm_getDimension_0((l_canvasDom))), jm_getHeight_0(jm_getDimension_0((l_canvasDom)))))
         IF (jexc <> 0) THEN
-            PointsDomUtil__m_toDom_2__pOO = 0
+            PointsDomUtil__m_toDom_2__pOO__xCanvasDom_BasicArrayList = 0
             EXIT FUNCTION
         END IF
         l_document = WorkAreaJPanel__s_getDocument_0
         IF (jexc <> 0) THEN
-            PointsDomUtil__m_toDom_2__pOO = 0
+            PointsDomUtil__m_toDom_2__pOO__xCanvasDom_BasicArrayList = 0
             EXIT FUNCTION
         END IF
         l_linesNode = jm_createElement_1__hS((l_document), PointsDomUtil__uget_LINES((this)))
         IF (jexc <> 0) THEN
-            PointsDomUtil__m_toDom_2__pOO = 0
+            PointsDomUtil__m_toDom_2__pOO__xCanvasDom_BasicArrayList = 0
             EXIT FUNCTION
         END IF
         l_size2 = jm_size_0((l_tempPointVector))
         IF (jexc <> 0) THEN
-            PointsDomUtil__m_toDom_2__pOO = 0
+            PointsDomUtil__m_toDom_2__pOO__xCanvasDom_BasicArrayList = 0
             EXIT FUNCTION
         END IF
         l_size = jm_size_0((l_pointVector))
         IF (jexc <> 0) THEN
-            PointsDomUtil__m_toDom_2__pOO = 0
+            PointsDomUtil__m_toDom_2__pOO__xCanvasDom_BasicArrayList = 0
             EXIT FUNCTION
         END IF
         l_firstPoint = 0
@@ -153,12 +153,12 @@ FUNCTION PointsDomUtil__m_toDom_2__pOO&& (this AS _INTEGER64, p_canvasDom AS _IN
         IF ((l_index < l_size) _ANDALSO (l_index < l_size2)) THEN
             l_rotatedFirstPoint = jm_get_1__hI((l_tempPointVector), (l_index))
             IF (jexc <> 0) THEN
-                PointsDomUtil__m_toDom_2__pOO = 0
+                PointsDomUtil__m_toDom_2__pOO__xCanvasDom_BasicArrayList = 0
                 EXIT FUNCTION
             END IF
             l_firstPoint = jm_get_1__hI((l_pointVector), (l_index))
             IF (jexc <> 0) THEN
-                PointsDomUtil__m_toDom_2__pOO = 0
+                PointsDomUtil__m_toDom_2__pOO__xCanvasDom_BasicArrayList = 0
                 EXIT FUNCTION
             END IF
             l_index = ji((l_index + 1))
@@ -176,56 +176,56 @@ FUNCTION PointsDomUtil__m_toDom_2__pOO&& (this AS _INTEGER64, p_canvasDom AS _IN
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_pointOneNode = jm_getPointNode_2__hOS((this), (l_firstPoint), PointsDomUtil__uget_POINTONE((this)))
+            l_pointOneNode = jm_getPointNode_2__hOS__xGPoint_String((this), (l_firstPoint), PointsDomUtil__uget_POINTONE((this)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_pointTwoNode = jm_getPointNode_2__hOS((this), (l_secondPoint), PointsDomUtil__uget_POINTTWO((this)))
+            l_pointTwoNode = jm_getPointNode_2__hOS__xGPoint_String((this), (l_secondPoint), PointsDomUtil__uget_POINTTWO((this)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_rotatedPointOneNode = jm_getPointNode_2__hOS((this), (l_rotatedFirstPoint), PointsDomUtil__uget_ROTATEDPOINTONE((this)))
+            l_rotatedPointOneNode = jm_getPointNode_2__hOS__xGPoint_String((this), (l_rotatedFirstPoint), PointsDomUtil__uget_ROTATEDPOINTONE((this)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_rotatedPointTwoNode = jm_getPointNode_2__hOS((this), (l_rotatedSecondPoint), PointsDomUtil__uget_ROTATEDPOINTTWO((this)))
+            l_rotatedPointTwoNode = jm_getPointNode_2__hOS__xGPoint_String((this), (l_rotatedSecondPoint), PointsDomUtil__uget_ROTATEDPOINTTWO((this)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hO((l_lineNode), (l_pointOneNode))
+            jdis = jm_appendChild_1__hO__xNode((l_lineNode), (l_pointOneNode))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hO((l_lineNode), (l_pointTwoNode))
+            jdis = jm_appendChild_1__hO__xNode((l_lineNode), (l_pointTwoNode))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hO((l_lineNode), (l_rotatedPointOneNode))
+            jdis = jm_appendChild_1__hO__xNode((l_lineNode), (l_rotatedPointOneNode))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hO((l_lineNode), (l_rotatedPointTwoNode))
+            jdis = jm_appendChild_1__hO__xNode((l_lineNode), (l_rotatedPointTwoNode))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             l_firstPoint = l_secondPoint
             l_rotatedFirstPoint = l_rotatedSecondPoint
-            jdis = jm_appendChild_1__hO((l_linesNode), (l_lineNode))
+            jdis = jm_appendChild_1__hO__xNode((l_linesNode), (l_lineNode))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             l_index = ji((l_index + 1))
         LOOP
         IF (jexc <> 0) THEN
-            PointsDomUtil__m_toDom_2__pOO = 0
+            PointsDomUtil__m_toDom_2__pOO__xCanvasDom_BasicArrayList = 0
             EXIT FUNCTION
         END IF
-        PointsDomUtil__m_toDom_2__pOO = l_linesNode
+        PointsDomUtil__m_toDom_2__pOO__xCanvasDom_BasicArrayList = l_linesNode
         EXIT FUNCTION
-    PointsDomUtil__m_toDom_2__pOO = 0
+    PointsDomUtil__m_toDom_2__pOO__xCanvasDom_BasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PointsDomUtil__m_getPointNode_2__pOS&& (this AS _INTEGER64, p_point AS _INTEGER64, p_pointName AS _INTEGER64)
+FUNCTION PointsDomUtil__m_getPointNode_2__pOS__xGPoint_String&& (this AS _INTEGER64, p_point AS _INTEGER64, p_pointName AS _INTEGER64)
     DIM l_point AS _INTEGER64
     DIM l_pointName AS _INTEGER64
     DIM l_document AS _INTEGER64
@@ -238,57 +238,57 @@ FUNCTION PointsDomUtil__m_getPointNode_2__pOS&& (this AS _INTEGER64, p_point AS 
     l_pointName = p_pointName
         l_document = WorkAreaJPanel__s_getDocument_0
         IF (jexc <> 0) THEN
-            PointsDomUtil__m_getPointNode_2__pOS = 0
+            PointsDomUtil__m_getPointNode_2__pOS__xGPoint_String = 0
             EXIT FUNCTION
         END IF
         l_pointNode = jm_createElement_1__hS((l_document), (l_pointName))
         IF (jexc <> 0) THEN
-            PointsDomUtil__m_getPointNode_2__pOS = 0
+            PointsDomUtil__m_getPointNode_2__pOS__xGPoint_String = 0
             EXIT FUNCTION
         END IF
         l_xNode = jm_createElement_1__hS((l_document), jgetf_X(PositionStrings__s_getInstance_0))
         IF (jexc <> 0) THEN
-            PointsDomUtil__m_getPointNode_2__pOS = 0
+            PointsDomUtil__m_getPointNode_2__pOS__xGPoint_String = 0
             EXIT FUNCTION
         END IF
         l_xTextNode = jm_createTextNode_1__hS((l_document), jr_strOfLong(jm_getX_0((l_point))))
         IF (jexc <> 0) THEN
-            PointsDomUtil__m_getPointNode_2__pOS = 0
+            PointsDomUtil__m_getPointNode_2__pOS__xGPoint_String = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hO((l_xNode), (l_xTextNode))
+        jdis = jm_appendChild_1__hO__xNode((l_xNode), (l_xTextNode))
         IF (jexc <> 0) THEN
-            PointsDomUtil__m_getPointNode_2__pOS = 0
+            PointsDomUtil__m_getPointNode_2__pOS__xGPoint_String = 0
             EXIT FUNCTION
         END IF
         l_yNode = jm_createElement_1__hS((l_document), jgetf_Y(PositionStrings__s_getInstance_0))
         IF (jexc <> 0) THEN
-            PointsDomUtil__m_getPointNode_2__pOS = 0
+            PointsDomUtil__m_getPointNode_2__pOS__xGPoint_String = 0
             EXIT FUNCTION
         END IF
         l_yTextNode = jm_createTextNode_1__hS((l_document), jr_strOfLong(jm_getY_0((l_point))))
         IF (jexc <> 0) THEN
-            PointsDomUtil__m_getPointNode_2__pOS = 0
+            PointsDomUtil__m_getPointNode_2__pOS__xGPoint_String = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hO((l_yNode), (l_yTextNode))
+        jdis = jm_appendChild_1__hO__xNode((l_yNode), (l_yTextNode))
         IF (jexc <> 0) THEN
-            PointsDomUtil__m_getPointNode_2__pOS = 0
+            PointsDomUtil__m_getPointNode_2__pOS__xGPoint_String = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hO((l_pointNode), (l_xNode))
+        jdis = jm_appendChild_1__hO__xNode((l_pointNode), (l_xNode))
         IF (jexc <> 0) THEN
-            PointsDomUtil__m_getPointNode_2__pOS = 0
+            PointsDomUtil__m_getPointNode_2__pOS__xGPoint_String = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hO((l_pointNode), (l_yNode))
+        jdis = jm_appendChild_1__hO__xNode((l_pointNode), (l_yNode))
         IF (jexc <> 0) THEN
-            PointsDomUtil__m_getPointNode_2__pOS = 0
+            PointsDomUtil__m_getPointNode_2__pOS__xGPoint_String = 0
             EXIT FUNCTION
         END IF
-        PointsDomUtil__m_getPointNode_2__pOS = l_pointNode
+        PointsDomUtil__m_getPointNode_2__pOS__xGPoint_String = l_pointNode
         EXIT FUNCTION
-    PointsDomUtil__m_getPointNode_2__pOS = 0
+    PointsDomUtil__m_getPointNode_2__pOS__xGPoint_String = 0
     EXIT FUNCTION
 END FUNCTION
 

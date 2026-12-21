@@ -56,7 +56,7 @@ FUNCTION ScrollSelectionFormTempHorizontalDx__new_1&& (p_scrollSelectionForm AS 
     ScrollSelectionFormTempHorizontalDx__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ScrollSelectionFormTempHorizontalDx__m_getDx_4__pIOII&& (this AS _INTEGER64, p_index AS _INTEGER64, p_item AS _INTEGER64, p_dx AS _INTEGER64, p_dy AS _INTEGER64)
+FUNCTION ScrollSelectionFormTempHorizontalDx__m_getDx_4__pIOII__xint_ABCustomItem_int_int&& (this AS _INTEGER64, p_index AS _INTEGER64, p_item AS _INTEGER64, p_dx AS _INTEGER64, p_dy AS _INTEGER64)
     DIM l_index AS _INTEGER64
     DIM l_item AS _INTEGER64
     DIM l_dx AS _INTEGER64
@@ -65,9 +65,9 @@ FUNCTION ScrollSelectionFormTempHorizontalDx__m_getDx_4__pIOII&& (this AS _INTEG
     l_item = p_item
     l_dx = p_dx
     l_dy = p_dy
-        ScrollSelectionFormTempHorizontalDx__m_getDx_4__pIOII = jm_getSelectedIndexForPointTempHorizontalDx_4__hIOII(ScrollSelectionFormTempHorizontalDx__uget_scrollSelectionForm((this)), (l_index), (l_item), (l_dx), (l_dy))
+        ScrollSelectionFormTempHorizontalDx__m_getDx_4__pIOII__xint_ABCustomItem_int_int = jm_getSelectedIndexForPointTempHorizontalDx_4__hIOII__xint_ABCustomItem_int_int(ScrollSelectionFormTempHorizontalDx__uget_scrollSelectionForm((this)), (l_index), (l_item), (l_dx), (l_dy))
         EXIT FUNCTION
-    ScrollSelectionFormTempHorizontalDx__m_getDx_4__pIOII = 0
+    ScrollSelectionFormTempHorizontalDx__m_getDx_4__pIOII__xint_ABCustomItem_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 

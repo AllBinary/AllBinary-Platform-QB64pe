@@ -72,7 +72,7 @@ FUNCTION ByteUtil__new_0&&
     ByteUtil__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ByteUtil__m_xor_2__pAI&& (this AS _INTEGER64, p_array AS _INTEGER64, p_mask AS _INTEGER64)
+FUNCTION ByteUtil__m_xor_2__pAI__xbyteA_byte&& (this AS _INTEGER64, p_array AS _INTEGER64, p_mask AS _INTEGER64)
     DIM l_array AS _INTEGER64
     DIM l_mask AS _INTEGER64
     DIM l_bytes AS _INTEGER64
@@ -83,7 +83,7 @@ FUNCTION ByteUtil__m_xor_2__pAI&& (this AS _INTEGER64, p_array AS _INTEGER64, p_
     l_mask = p_mask
         l_bytes = jr_newArray(jr_alen((l_array)))
         IF (jexc <> 0) THEN
-            ByteUtil__m_xor_2__pAI = 0
+            ByteUtil__m_xor_2__pAI__xbyteA_byte = 0
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_array))
@@ -101,15 +101,15 @@ FUNCTION ByteUtil__m_xor_2__pAI&& (this AS _INTEGER64, p_array AS _INTEGER64, p_
             l_index = ji((l_index + 1))
         LOOP
         IF (jexc <> 0) THEN
-            ByteUtil__m_xor_2__pAI = 0
+            ByteUtil__m_xor_2__pAI__xbyteA_byte = 0
             EXIT FUNCTION
         END IF
-        ByteUtil__m_xor_2__pAI = l_bytes
+        ByteUtil__m_xor_2__pAI__xbyteA_byte = l_bytes
         EXIT FUNCTION
-    ByteUtil__m_xor_2__pAI = 0
+    ByteUtil__m_xor_2__pAI__xbyteA_byte = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ByteUtil__m_not_1__pA&& (this AS _INTEGER64, p_array AS _INTEGER64)
+FUNCTION ByteUtil__m_not_1__pA__xbyteA&& (this AS _INTEGER64, p_array AS _INTEGER64)
     DIM l_array AS _INTEGER64
     DIM l_bytes AS _INTEGER64
     DIM l_size AS _INTEGER64
@@ -117,7 +117,7 @@ FUNCTION ByteUtil__m_not_1__pA&& (this AS _INTEGER64, p_array AS _INTEGER64)
     l_array = p_array
         l_bytes = jr_newArray(jr_alen((l_array)))
         IF (jexc <> 0) THEN
-            ByteUtil__m_not_1__pA = 0
+            ByteUtil__m_not_1__pA__xbyteA = 0
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_array))
@@ -130,15 +130,15 @@ FUNCTION ByteUtil__m_not_1__pA&& (this AS _INTEGER64, p_array AS _INTEGER64)
             l_index = ji((l_index + 1))
         LOOP
         IF (jexc <> 0) THEN
-            ByteUtil__m_not_1__pA = 0
+            ByteUtil__m_not_1__pA__xbyteA = 0
             EXIT FUNCTION
         END IF
-        ByteUtil__m_not_1__pA = l_bytes
+        ByteUtil__m_not_1__pA__xbyteA = l_bytes
         EXIT FUNCTION
-    ByteUtil__m_not_1__pA = 0
+    ByteUtil__m_not_1__pA__xbyteA = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ByteUtil__m_xorByte_2__pAI&& (this AS _INTEGER64, p_array AS _INTEGER64, p_index AS _INTEGER64)
+FUNCTION ByteUtil__m_xorByte_2__pAI__xbyteA_int&& (this AS _INTEGER64, p_array AS _INTEGER64, p_index AS _INTEGER64)
     DIM l_array AS _INTEGER64
     DIM l_index AS _INTEGER64
     DIM l_mask AS _INTEGER64
@@ -169,12 +169,12 @@ FUNCTION ByteUtil__m_xorByte_2__pAI&& (this AS _INTEGER64, p_array AS _INTEGER64
         IF (l_index = 7) THEN
             l_mask = jr_i8((-127))
         END IF
-        ByteUtil__m_xorByte_2__pAI = jm_xor_2__hAI((this), (l_array), (l_mask))
+        ByteUtil__m_xorByte_2__pAI__xbyteA_int = jm_xor_2__hAI__xbyteA_byte((this), (l_array), (l_mask))
         EXIT FUNCTION
-    ByteUtil__m_xorByte_2__pAI = 0
+    ByteUtil__m_xorByte_2__pAI__xbyteA_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ByteUtil__m_compare_2__pAA&& (this AS _INTEGER64, p_newByteArray AS _INTEGER64, p_oldByteArray AS _INTEGER64)
+FUNCTION ByteUtil__m_compare_2__pAA__xbyteA_byteA&& (this AS _INTEGER64, p_newByteArray AS _INTEGER64, p_oldByteArray AS _INTEGER64)
     DIM l_newByteArray AS _INTEGER64
     DIM l_oldByteArray AS _INTEGER64
     DIM l_size AS _INTEGER64
@@ -183,7 +183,7 @@ FUNCTION ByteUtil__m_compare_2__pAA&& (this AS _INTEGER64, p_newByteArray AS _IN
     l_newByteArray = p_newByteArray
     l_oldByteArray = p_oldByteArray
         IF (jr_alen((l_newByteArray)) <> jr_alen((l_oldByteArray))) THEN
-            ByteUtil__m_compare_2__pAA = 0
+            ByteUtil__m_compare_2__pAA__xbyteA_byteA = 0
             EXIT FUNCTION
         ELSE
         END IF
@@ -200,20 +200,20 @@ FUNCTION ByteUtil__m_compare_2__pAA&& (this AS _INTEGER64, p_newByteArray AS _IN
                     EXIT DO
                 END IF
             IF (jr_aget((l_newByteArray), (l_index)) <> jr_aget((l_oldByteArray), (l_index))) THEN
-                ByteUtil__m_compare_2__pAA = 0
+                ByteUtil__m_compare_2__pAA__xbyteA_byteA = 0
                 EXIT FUNCTION
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            ByteUtil__m_compare_2__pAA = 0
+            ByteUtil__m_compare_2__pAA__xbyteA_byteA = 0
             EXIT FUNCTION
         END IF
-        ByteUtil__m_compare_2__pAA = 1
+        ByteUtil__m_compare_2__pAA__xbyteA_byteA = 1
         EXIT FUNCTION
-    ByteUtil__m_compare_2__pAA = 0
+    ByteUtil__m_compare_2__pAA__xbyteA_byteA = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ByteUtil__m_compareWithStats_4__pAIAA&& (this AS _INTEGER64, p_newByteArray AS _INTEGER64, p_newSize AS _INTEGER64, p_oldByteArray AS _INTEGER64, p_stats AS _INTEGER64)
+FUNCTION ByteUtil__m_compareWithStats_4__pAIAA__xbyteA_int_byteA_intA&& (this AS _INTEGER64, p_newByteArray AS _INTEGER64, p_newSize AS _INTEGER64, p_oldByteArray AS _INTEGER64, p_stats AS _INTEGER64)
     DIM l_newByteArray AS _INTEGER64
     DIM l_newSize AS _INTEGER64
     DIM l_oldByteArray AS _INTEGER64
@@ -228,31 +228,31 @@ FUNCTION ByteUtil__m_compareWithStats_4__pAIAA&& (this AS _INTEGER64, p_newByteA
         IF (l_newSize <> jr_alen((l_oldByteArray))) THEN
             jdis = jr_aset((l_stats), 0, (-1))
             IF (jexc <> 0) THEN
-                ByteUtil__m_compareWithStats_4__pAIAA = 0
+                ByteUtil__m_compareWithStats_4__pAIAA__xbyteA_int_byteA_intA = 0
                 EXIT FUNCTION
             END IF
             jdis = jr_aset((l_stats), 2, (l_newSize))
             IF (jexc <> 0) THEN
-                ByteUtil__m_compareWithStats_4__pAIAA = 0
+                ByteUtil__m_compareWithStats_4__pAIAA__xbyteA_int_byteA_intA = 0
                 EXIT FUNCTION
             END IF
             jdis = jr_aset((l_stats), 3, jr_alen((l_oldByteArray)))
             IF (jexc <> 0) THEN
-                ByteUtil__m_compareWithStats_4__pAIAA = 0
+                ByteUtil__m_compareWithStats_4__pAIAA__xbyteA_int_byteA_intA = 0
                 EXIT FUNCTION
             END IF
-            ByteUtil__m_compareWithStats_4__pAIAA = 0
+            ByteUtil__m_compareWithStats_4__pAIAA__xbyteA_int_byteA_intA = 0
             EXIT FUNCTION
         ELSE
             jdis = jr_aset((l_stats), 0, (l_newSize))
             IF (jexc <> 0) THEN
-                ByteUtil__m_compareWithStats_4__pAIAA = 0
+                ByteUtil__m_compareWithStats_4__pAIAA__xbyteA_int_byteA_intA = 0
                 EXIT FUNCTION
             END IF
         END IF
         jdis = jr_aset((l_stats), 1, 0)
         IF (jexc <> 0) THEN
-            ByteUtil__m_compareWithStats_4__pAIAA = 0
+            ByteUtil__m_compareWithStats_4__pAIAA__xbyteA_int_byteA_intA = 0
             EXIT FUNCTION
         END IF
         l_size = l_newSize
@@ -268,7 +268,7 @@ FUNCTION ByteUtil__m_compareWithStats_4__pAIAA&& (this AS _INTEGER64, p_newByteA
                     EXIT DO
                 END IF
             IF (jr_aget((l_newByteArray), (l_index)) <> jr_aget((l_oldByteArray), (l_index))) THEN
-                ByteUtil__m_compareWithStats_4__pAIAA = 0
+                ByteUtil__m_compareWithStats_4__pAIAA__xbyteA_int_byteA_intA = 0
                 EXIT FUNCTION
             END IF
             jdis = jr_aset((l_stats), 1, ji((jr_aget((l_stats), 1) + 1)))
@@ -277,12 +277,12 @@ FUNCTION ByteUtil__m_compareWithStats_4__pAIAA&& (this AS _INTEGER64, p_newByteA
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            ByteUtil__m_compareWithStats_4__pAIAA = 0
+            ByteUtil__m_compareWithStats_4__pAIAA__xbyteA_int_byteA_intA = 0
             EXIT FUNCTION
         END IF
-        ByteUtil__m_compareWithStats_4__pAIAA = 1
+        ByteUtil__m_compareWithStats_4__pAIAA__xbyteA_int_byteA_intA = 1
         EXIT FUNCTION
-    ByteUtil__m_compareWithStats_4__pAIAA = 0
+    ByteUtil__m_compareWithStats_4__pAIAA__xbyteA_int_byteA_intA = 0
     EXIT FUNCTION
 END FUNCTION
 

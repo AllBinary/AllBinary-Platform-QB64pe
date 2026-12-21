@@ -92,12 +92,12 @@ FUNCTION CurrentlyPressedTouchButtonSingleton__m_removeAt_1__pI&& (this AS _INTE
     CurrentlyPressedTouchButtonSingleton__m_removeAt_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CurrentlyPressedTouchButtonSingleton__m_remove_1__pO&& (this AS _INTEGER64, p_touchButtonInput AS _INTEGER64)
+FUNCTION CurrentlyPressedTouchButtonSingleton__m_remove_1__pO__xTouchButtonInput&& (this AS _INTEGER64, p_touchButtonInput AS _INTEGER64)
     DIM l_touchButtonInput AS _INTEGER64
     l_touchButtonInput = p_touchButtonInput
-        CurrentlyPressedTouchButtonSingleton__m_remove_1__pO = jm_remove_1__hO(CurrentlyPressedTouchButtonSingleton__uget_list((this)), (l_touchButtonInput))
+        CurrentlyPressedTouchButtonSingleton__m_remove_1__pO__xTouchButtonInput = jm_remove_1__hO__xTouchButtonInput(CurrentlyPressedTouchButtonSingleton__uget_list((this)), (l_touchButtonInput))
         EXIT FUNCTION
-    CurrentlyPressedTouchButtonSingleton__m_remove_1__pO = 0
+    CurrentlyPressedTouchButtonSingleton__m_remove_1__pO__xTouchButtonInput = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CurrentlyPressedTouchButtonSingleton__m_get_1__pI&& (this AS _INTEGER64, p_index AS _INTEGER64)
@@ -108,23 +108,23 @@ FUNCTION CurrentlyPressedTouchButtonSingleton__m_get_1__pI&& (this AS _INTEGER64
     CurrentlyPressedTouchButtonSingleton__m_get_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CurrentlyPressedTouchButtonSingleton__m_contains_1__pO&& (this AS _INTEGER64, p_touchButtonInput AS _INTEGER64)
+FUNCTION CurrentlyPressedTouchButtonSingleton__m_contains_1__pO__xTouchButtonInput&& (this AS _INTEGER64, p_touchButtonInput AS _INTEGER64)
     DIM l_touchButtonInput AS _INTEGER64
     l_touchButtonInput = p_touchButtonInput
-        CurrentlyPressedTouchButtonSingleton__m_contains_1__pO = jm_contains_1__hO(CurrentlyPressedTouchButtonSingleton__uget_list((this)), (l_touchButtonInput))
+        CurrentlyPressedTouchButtonSingleton__m_contains_1__pO__xTouchButtonInput = jm_contains_1__hO__xTouchButtonInput(CurrentlyPressedTouchButtonSingleton__uget_list((this)), (l_touchButtonInput))
         EXIT FUNCTION
-    CurrentlyPressedTouchButtonSingleton__m_contains_1__pO = 0
+    CurrentlyPressedTouchButtonSingleton__m_contains_1__pO__xTouchButtonInput = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CurrentlyPressedTouchButtonSingleton__m_add_1__pO&& (this AS _INTEGER64, p_touchButtonInput AS _INTEGER64)
+FUNCTION CurrentlyPressedTouchButtonSingleton__m_add_1__pO__xTouchButtonInput&& (this AS _INTEGER64, p_touchButtonInput AS _INTEGER64)
     DIM l_touchButtonInput AS _INTEGER64
     l_touchButtonInput = p_touchButtonInput
-        jdis = jm_add_1__hO(CurrentlyPressedTouchButtonSingleton__uget_list((this)), (l_touchButtonInput))
+        jdis = jm_add_1__hO__xTouchButtonInput(CurrentlyPressedTouchButtonSingleton__uget_list((this)), (l_touchButtonInput))
         IF (jexc <> 0) THEN
-            CurrentlyPressedTouchButtonSingleton__m_add_1__pO = 0
+            CurrentlyPressedTouchButtonSingleton__m_add_1__pO__xTouchButtonInput = 0
             EXIT FUNCTION
         END IF
-    CurrentlyPressedTouchButtonSingleton__m_add_1__pO = 0
+    CurrentlyPressedTouchButtonSingleton__m_add_1__pO__xTouchButtonInput = 0
     EXIT FUNCTION
 END FUNCTION
 

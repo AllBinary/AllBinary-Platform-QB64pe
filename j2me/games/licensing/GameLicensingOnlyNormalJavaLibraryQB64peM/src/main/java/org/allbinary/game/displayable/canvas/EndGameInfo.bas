@@ -73,22 +73,22 @@ FUNCTION EndGameInfo__new_0&&
     EndGameInfo__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION EndGameInfo__m_update_2__pOO&& (this AS _INTEGER64, p_gameInfo AS _INTEGER64, p_myCanvas AS _INTEGER64)
+FUNCTION EndGameInfo__m_update_2__pOO__xGameInfo_MyCanvas&& (this AS _INTEGER64, p_gameInfo AS _INTEGER64, p_myCanvas AS _INTEGER64)
     DIM l_gameInfo AS _INTEGER64
     DIM l_myCanvas AS _INTEGER64
     l_gameInfo = p_gameInfo
     l_myCanvas = p_myCanvas
         jdis = jm_setGameOverStr_1__hS((this), EndGameInfo__uget_NORMAL_GAME_OVER((this)))
         IF (jexc <> 0) THEN
-            EndGameInfo__m_update_2__pOO = 0
+            EndGameInfo__m_update_2__pOO__xGameInfo_MyCanvas = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setWinStr_1__hS((this), EndGameInfo__uget_NORMAL_GAME_OVER_WIN((this)))
         IF (jexc <> 0) THEN
-            EndGameInfo__m_update_2__pOO = 0
+            EndGameInfo__m_update_2__pOO__xGameInfo_MyCanvas = 0
             EXIT FUNCTION
         END IF
-    EndGameInfo__m_update_2__pOO = 0
+    EndGameInfo__m_update_2__pOO__xGameInfo_MyCanvas = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION EndGameInfo__m_getGameOverStr_0&& (this AS _INTEGER64)

@@ -101,7 +101,7 @@ FUNCTION HideVirtualKeyboardRunnable__m_run_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_hideSoftInputFromWindow_2__hOI((l_inputMethodManager), (l_token), 0)
+            jdis = jm_hideSoftInputFromWindow_2__hOI__xIBinder_int((l_inputMethodManager), (l_token), 0)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

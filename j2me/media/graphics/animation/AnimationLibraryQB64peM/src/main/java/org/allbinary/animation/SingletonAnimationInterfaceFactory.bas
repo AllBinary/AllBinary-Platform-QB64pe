@@ -64,18 +64,18 @@ FUNCTION SingletonAnimationInterfaceFactory__m_getInstance_1__pI&& (this AS _INT
     SingletonAnimationInterfaceFactory__m_getInstance_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SingletonAnimationInterfaceFactory__m_getInstanceAnimation_1__pO&& (this AS _INTEGER64, p_animationInterface AS _INTEGER64)
+FUNCTION SingletonAnimationInterfaceFactory__m_getInstanceAnimation_1__pO__xAnimation&& (this AS _INTEGER64, p_animationInterface AS _INTEGER64)
     DIM l_animationInterface AS _INTEGER64
     l_animationInterface = p_animationInterface
-        SingletonAnimationInterfaceFactory__m_getInstanceAnimation_1__pO = SingletonAnimationInterfaceFactory__uget_animationInterface((this))
+        SingletonAnimationInterfaceFactory__m_getInstanceAnimation_1__pO__xAnimation = SingletonAnimationInterfaceFactory__uget_animationInterface((this))
         EXIT FUNCTION
-    SingletonAnimationInterfaceFactory__m_getInstanceAnimation_1__pO = 0
+    SingletonAnimationInterfaceFactory__m_getInstanceAnimation_1__pO__xAnimation = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SingletonAnimationInterfaceFactory__m_setInitialScale_1__pO&& (this AS _INTEGER64, p_scaleProperties AS _INTEGER64)
+FUNCTION SingletonAnimationInterfaceFactory__m_setInitialScale_1__pO__xScaleProperties&& (this AS _INTEGER64, p_scaleProperties AS _INTEGER64)
     DIM l_scaleProperties AS _INTEGER64
     l_scaleProperties = p_scaleProperties
-    SingletonAnimationInterfaceFactory__m_setInitialScale_1__pO = 0
+    SingletonAnimationInterfaceFactory__m_setInitialScale_1__pO__xScaleProperties = 0
     EXIT FUNCTION
 END FUNCTION
 

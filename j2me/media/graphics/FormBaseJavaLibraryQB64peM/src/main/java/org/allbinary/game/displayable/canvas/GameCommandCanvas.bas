@@ -147,7 +147,7 @@ FUNCTION GameCommandCanvas__init_4&& (this AS _INTEGER64, p_cmdListener AS _INTE
             GameCommandCanvas__init_4 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_initCommands_1__hO((this), (l_cmdListener))
+        jdis = jm_initCommands_1__hO__xCommandListener((this), (l_cmdListener))
         IF (jexc <> 0) THEN
             GameCommandCanvas__init_4 = 0
             EXIT FUNCTION
@@ -193,7 +193,7 @@ FUNCTION GameCommandCanvas__new_4&& (p_cmdListener AS _INTEGER64, p_name AS _INT
     GameCommandCanvas__new_4 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameCommandCanvas__m_updateMeasurement_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION GameCommandCanvas__m_updateMeasurement_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_font AS _INTEGER64
     DIM l_rectangle AS _INTEGER64
@@ -204,7 +204,7 @@ FUNCTION GameCommandCanvas__m_updateMeasurement_1__pO&& (this AS _INTEGER64, p_g
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_putF_3__hSOS(GameCommandCanvas__uget_logUtil((this)), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jgetf_START(GameCommandCanvas__uget_commonStrings((this)))), jgetf_FD_WIDTH(GameCommandCanvas__uget_canvasStrings((this)))), MyFontProcessor__s_defaultCharWidth_1__hO((l_font))), jgetf_FD_HEIGHT(GameCommandCanvas__uget_canvasStrings((this)))), jm_getHeight_0((l_font)))), (this), jgetf_UPDATE_MEASUREMENT(GameCommandCanvas__uget_canvasStrings((this))))
+            jdis = jm_putF_3__hSOS(GameCommandCanvas__uget_logUtil((this)), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jgetf_START(GameCommandCanvas__uget_commonStrings((this)))), jgetf_FD_WIDTH(GameCommandCanvas__uget_canvasStrings((this)))), MyFontProcessor__s_defaultCharWidth_1__hO__xFont((l_font))), jgetf_FD_HEIGHT(GameCommandCanvas__uget_canvasStrings((this)))), jm_getHeight_0((l_font)))), (this), jgetf_UPDATE_MEASUREMENT(GameCommandCanvas__uget_canvasStrings((this))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -231,64 +231,64 @@ FUNCTION GameCommandCanvas__m_updateMeasurement_1__pO&& (this AS _INTEGER64, p_g
             jexc = 0
             jdis = jm_put_4__hSOSU(GameCommandCanvas__uget_logUtil((this)), jgetf_EXCEPTION(GameCommandCanvas__uget_commonStrings((this))), (this), jgetf_ON_DISPLAY_CHANGE_EVENT(GameCommandCanvas__uget_canvasStrings((this))), (l_e))
             IF (jexc <> 0) THEN
-                GameCommandCanvas__m_updateMeasurement_1__pO = 0
+                GameCommandCanvas__m_updateMeasurement_1__pO__xGraphics = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            GameCommandCanvas__m_updateMeasurement_1__pO = 0
+            GameCommandCanvas__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = GameCommandCanvas__uset_myFontProcessor((this), MyFontProcessor__s_getInstance_0)
         IF (jexc <> 0) THEN
-            GameCommandCanvas__m_updateMeasurement_1__pO = 0
+            GameCommandCanvas__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    GameCommandCanvas__m_updateMeasurement_1__pO = 0
+    GameCommandCanvas__m_updateMeasurement_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameCommandCanvas__m_onEvent_1__pO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
+FUNCTION GameCommandCanvas__m_onEvent_1__pO__xAllBinaryEventObject&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     l_eventObject = p_eventObject
         jdis = ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0), (this))
         IF (jexc <> 0) THEN
-            GameCommandCanvas__m_onEvent_1__pO = 0
+            GameCommandCanvas__m_onEvent_1__pO__xAllBinaryEventObject = 0
             EXIT FUNCTION
         END IF
-    GameCommandCanvas__m_onEvent_1__pO = 0
+    GameCommandCanvas__m_onEvent_1__pO__xAllBinaryEventObject = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameCommandCanvas__m_onDisplayChangeEvent_1__pO&& (this AS _INTEGER64, p_displayChangeEvent AS _INTEGER64)
+FUNCTION GameCommandCanvas__m_onDisplayChangeEvent_1__pO__xDisplayChangeEvent&& (this AS _INTEGER64, p_displayChangeEvent AS _INTEGER64)
     DIM l_displayChangeEvent AS _INTEGER64
     l_displayChangeEvent = p_displayChangeEvent
         jdis = jm_putF_3__hSOS(GameCommandCanvas__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jgetf_START(GameCommandCanvas__uget_commonStrings((this)))), jm_toString_0(DisplayInfoSingleton__s_getInstance_0))), (this), jgetf_ON_DISPLAY_CHANGE_EVENT(GameCommandCanvas__uget_canvasStrings((this))))
         IF (jexc <> 0) THEN
-            GameCommandCanvas__m_onDisplayChangeEvent_1__pO = 0
+            GameCommandCanvas__m_onDisplayChangeEvent_1__pO__xDisplayChangeEvent = 0
             EXIT FUNCTION
         END IF
         jdis = GameCommandCanvas__uset_myFontProcessor((this), GameCommandCanvas__uget_updateMyFontProcessor((this)))
-    GameCommandCanvas__m_onDisplayChangeEvent_1__pO = 0
+    GameCommandCanvas__m_onDisplayChangeEvent_1__pO__xDisplayChangeEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameCommandCanvas__m_initCommands_1__pO&& (this AS _INTEGER64, p_cmdListener AS _INTEGER64)
+FUNCTION GameCommandCanvas__m_initCommands_1__pO__xCommandListener&& (this AS _INTEGER64, p_cmdListener AS _INTEGER64)
     DIM l_cmdListener AS _INTEGER64
     l_cmdListener = p_cmdListener
         jdis = jm_removeAllCommands_0((this))
         IF (jexc <> 0) THEN
-            GameCommandCanvas__m_initCommands_1__pO = 0
+            GameCommandCanvas__m_initCommands_1__pO__xCommandListener = 0
             EXIT FUNCTION
         END IF
         jdis = jm_addCommand_1__hU((this), jgetf_CLOSE_AND_SHOW_GAME_CANVAS(GameCommandsFactory__s_getInstance_0))
         IF (jexc <> 0) THEN
-            GameCommandCanvas__m_initCommands_1__pO = 0
+            GameCommandCanvas__m_initCommands_1__pO__xCommandListener = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setCommandListener_1__hO((this), (l_cmdListener))
+        jdis = jm_setCommandListener_1__hO__xCommandListener((this), (l_cmdListener))
         IF (jexc <> 0) THEN
-            GameCommandCanvas__m_initCommands_1__pO = 0
+            GameCommandCanvas__m_initCommands_1__pO__xCommandListener = 0
             EXIT FUNCTION
         END IF
-    GameCommandCanvas__m_initCommands_1__pO = 0
+    GameCommandCanvas__m_initCommands_1__pO__xCommandListener = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameCommandCanvas__m_initMenu_0&& (this AS _INTEGER64)
@@ -300,7 +300,7 @@ FUNCTION GameCommandCanvas__m_initMenu_0&& (this AS _INTEGER64)
         END IF
         jdis = GameCommandCanvas__uset_menuForm((this), (l_form))
         IF (l_form <> ScrollSelectionFormNoneFactory__s_getInstance_0) THEN
-            jdis = jm_setMenuInputProcessor_1__hO((this), ImmediateCommandFormInputProcessor__new_4(BasicArrayListD__new_0, (-1), (this), (l_form)))
+            jdis = jm_setMenuInputProcessor_1__hO__xImmediateCommandFormInputProcessor((this), ImmediateCommandFormInputProcessor__new_4(BasicArrayListD__new_0, (-1), (this), (l_form)))
             IF (jexc <> 0) THEN
                 GameCommandCanvas__m_initMenu_0 = 0
                 EXIT FUNCTION
@@ -527,11 +527,11 @@ FUNCTION GameCommandCanvas__m_addGameKeyEvent_3__pIIZ&& (this AS _INTEGER64, p_k
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_fireEvent_1__hO(GameCommandCanvas__uget_downGameKeyEventHandler((this)), (l_gameKeyEvent))
+                jdis = jm_fireEvent_1__hO__xGameKeyEvent(GameCommandCanvas__uget_downGameKeyEventHandler((this)), (l_gameKeyEvent))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_fireEvent_1__hO(jm_getInstanceForDevice_1__hI(GameCommandCanvas__uget_downGameKeyEventHandler((this)), (l_deviceId)), (l_gameKeyEvent))
+                jdis = jm_fireEvent_1__hO__xGameKeyEvent(jm_getInstanceForDevice_1__hI(GameCommandCanvas__uget_downGameKeyEventHandler((this)), (l_deviceId)), (l_gameKeyEvent))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -579,11 +579,11 @@ FUNCTION GameCommandCanvas__m_removeGameKeyEvent_3__pIIZ&& (this AS _INTEGER64, 
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_fireEvent_1__hO(GameCommandCanvas__uget_upGameKeyEventHandler((this)), (l_gameKeyEvent))
+                jdis = jm_fireEvent_1__hO__xGameKeyEvent(GameCommandCanvas__uget_upGameKeyEventHandler((this)), (l_gameKeyEvent))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_fireEvent_1__hO(jm_getInstanceForDevice_1__hI(GameCommandCanvas__uget_upGameKeyEventHandler((this)), (l_deviceId)), (l_gameKeyEvent))
+                jdis = jm_fireEvent_1__hO__xGameKeyEvent(jm_getInstanceForDevice_1__hI(GameCommandCanvas__uget_upGameKeyEventHandler((this)), (l_deviceId)), (l_gameKeyEvent))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -611,32 +611,32 @@ FUNCTION GameCommandCanvas__m_removeGameKeyEvent_3__pIIZ&& (this AS _INTEGER64, 
     GameCommandCanvas__m_removeGameKeyEvent_3__pIIZ = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameCommandCanvas__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION GameCommandCanvas__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-        jdis = jm_process_1__hO(GameCommandCanvas__uget_myFontProcessor((this)), (l_graphics))
+        jdis = jm_process_1__hO__xGraphics(GameCommandCanvas__uget_myFontProcessor((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            GameCommandCanvas__m_paint_1__pO = 0
+            GameCommandCanvas__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_paint_1__hO(GameCommandCanvas__uget_menuPaintable((this)), (l_graphics))
+        jdis = jm_paint_1__hO__xGraphics(GameCommandCanvas__uget_menuPaintable((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            GameCommandCanvas__m_paint_1__pO = 0
+            GameCommandCanvas__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = jm_repaint_1__hO(GameCommandCanvas__uget_repaintBehavior((this)), (this))
         IF (jexc <> 0) THEN
-            GameCommandCanvas__m_paint_1__pO = 0
+            GameCommandCanvas__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    GameCommandCanvas__m_paint_1__pO = 0
+    GameCommandCanvas__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameCommandCanvas__m_setMenuInputProcessor_1__pO&& (this AS _INTEGER64, p_menuInputProcessor AS _INTEGER64)
+FUNCTION GameCommandCanvas__m_setMenuInputProcessor_1__pO__xBasicMenuInputProcessor&& (this AS _INTEGER64, p_menuInputProcessor AS _INTEGER64)
     DIM l_menuInputProcessor AS _INTEGER64
     l_menuInputProcessor = p_menuInputProcessor
         jdis = GameCommandCanvas__uset_menuInputProcessor((this), (l_menuInputProcessor))
-    GameCommandCanvas__m_setMenuInputProcessor_1__pO = 0
+    GameCommandCanvas__m_setMenuInputProcessor_1__pO__xBasicMenuInputProcessor = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameCommandCanvas__m_getMenuInputProcessor_0&& (this AS _INTEGER64)

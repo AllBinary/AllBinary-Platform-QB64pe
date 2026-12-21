@@ -72,7 +72,7 @@ FUNCTION LogFormatUtil__new_0&&
     LogFormatUtil__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LogFormatUtil__m_get_4__pSSSO&& (this AS _INTEGER64, p_className AS _INTEGER64, p_functionName AS _INTEGER64, p_specialMessage AS _INTEGER64, p_exception AS _INTEGER64)
+FUNCTION LogFormatUtil__m_get_4__pSSSO__xString_String_String_Any&& (this AS _INTEGER64, p_className AS _INTEGER64, p_functionName AS _INTEGER64, p_specialMessage AS _INTEGER64, p_exception AS _INTEGER64)
     DIM l_className AS _INTEGER64
     DIM l_functionName AS _INTEGER64
     DIM l_specialMessage AS _INTEGER64
@@ -83,10 +83,10 @@ FUNCTION LogFormatUtil__m_get_4__pSSSO&& (this AS _INTEGER64, p_className AS _IN
     l_exception = p_exception
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            LogFormatUtil__m_get_4__pSSSO = 0
+            LogFormatUtil__m_get_4__pSSSO__xString_String_String_Any = 0
             EXIT FUNCTION
         END IF
-    LogFormatUtil__m_get_4__pSSSO = 0
+    LogFormatUtil__m_get_4__pSSSO__xString_String_String_Any = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LogFormatUtil__m_getS_3__pSSS&& (this AS _INTEGER64, p_className AS _INTEGER64, p_functionName AS _INTEGER64, p_specialMessage AS _INTEGER64)
@@ -104,15 +104,15 @@ FUNCTION LogFormatUtil__m_getS_3__pSSS&& (this AS _INTEGER64, p_className AS _IN
     LogFormatUtil__m_getS_3__pSSS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LogFormatUtil__m_getO_1__pO&& (this AS _INTEGER64, p_exception AS _INTEGER64)
+FUNCTION LogFormatUtil__m_getO_1__pO__xAny&& (this AS _INTEGER64, p_exception AS _INTEGER64)
     DIM l_exception AS _INTEGER64
     l_exception = p_exception
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            LogFormatUtil__m_getO_1__pO = 0
+            LogFormatUtil__m_getO_1__pO__xAny = 0
             EXIT FUNCTION
         END IF
-    LogFormatUtil__m_getO_1__pO = 0
+    LogFormatUtil__m_getO_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
 

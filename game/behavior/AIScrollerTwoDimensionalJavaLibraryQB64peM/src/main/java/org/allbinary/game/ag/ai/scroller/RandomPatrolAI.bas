@@ -78,33 +78,33 @@ FUNCTION RandomPatrolAI__m_updateRandomDistance_0&& (this AS _INTEGER64)
     RandomPatrolAI__m_updateRandomDistance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RandomPatrolAI__m_processAI_1__pO&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
+FUNCTION RandomPatrolAI__m_processAI_1__pO__xAllBinaryLayerManager&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
     DIM l_allBinaryLayerManager AS _INTEGER64
     l_allBinaryLayerManager = p_allBinaryLayerManager
         jdis = BasePatrolAI__m_update_0((this))
         IF (jexc <> 0) THEN
-            RandomPatrolAI__m_processAI_1__pO = 0
+            RandomPatrolAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
         jdis = BasePatrolAI__m_processKeyAI_1__hU((this), RandomPatrolAI__uget_keyDirection((this)))
         IF (jexc <> 0) THEN
-            RandomPatrolAI__m_processAI_1__pO = 0
+            RandomPatrolAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
         IF (RandomPatrolAI__uget_changedDirection((this)) <> 0) THEN
             jdis = BasePatrolAI__m_processKeyAI_1__hI((this), Canvas__sget_KEY_NUM1)
             IF (jexc <> 0) THEN
-                RandomPatrolAI__m_processAI_1__pO = 0
+                RandomPatrolAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_updateRandomDistance_0((this))
             IF (jexc <> 0) THEN
-                RandomPatrolAI__m_processAI_1__pO = 0
+                RandomPatrolAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
                 EXIT FUNCTION
             END IF
             jdis = RandomPatrolAI__uset_changedDirection((this), 0)
         END IF
-    RandomPatrolAI__m_processAI_1__pO = 0
+    RandomPatrolAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RandomPatrolAI__m_nextDirection_0&& (this AS _INTEGER64)

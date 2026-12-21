@@ -78,7 +78,7 @@ FUNCTION BasicRandomAI__new_4&& (p_ownerLayerInterface AS _INTEGER64, p_gameInpu
     BasicRandomAI__new_4 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicRandomAI__m_processAI_1__pO&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
+FUNCTION BasicRandomAI__m_processAI_1__pO__xAllBinaryLayerManager&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
     DIM l_allBinaryLayerManager AS _INTEGER64
     DIM l_repeat AS _INTEGER64
     DIM l_repeatLikelyhoodIntegerArray AS _INTEGER64
@@ -92,13 +92,13 @@ FUNCTION BasicRandomAI__m_processAI_1__pO&& (this AS _INTEGER64, p_allBinaryLaye
         IF (jm_isTime_1__hL(jm_getTimeDelayHelper_0(BasicRandomAI__uget_inputProbability((this))), jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0)) <> 0) THEN
             jdis = BasicRandomAI__uset_i_random((this), jm_getAbsoluteNextInt_1__hI(BasicRandomAI__uget_myRandomFactory((this)), jm_getMax_0(BasicRandomAI__uget_inputProbability((this)))))
             IF (jexc <> 0) THEN
-                BasicRandomAI__m_processAI_1__pO = 0
+                BasicRandomAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
                 EXIT FUNCTION
             END IF
             l_repeat = 0
             l_repeatLikelyhoodIntegerArray = jm_getRepeatLikelyhoodIntegerArray_0(BasicRandomAI__uget_inputProbability((this)))
             IF (jexc <> 0) THEN
-                BasicRandomAI__m_processAI_1__pO = 0
+                BasicRandomAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
                 EXIT FUNCTION
             END IF
             IF ((jm_getLastKey_0((this)) <> (-1)) _ANDALSO (jm_intValue_0(jr_aget((l_repeatLikelyhoodIntegerArray), jm_getLastKey_0((this)))) >= BasicRandomAI__uget_i_random((this)))) THEN
@@ -107,12 +107,12 @@ FUNCTION BasicRandomAI__m_processAI_1__pO&& (this AS _INTEGER64, p_allBinaryLaye
             IF (jnot((l_repeat)) <> 0) THEN
                 l_likelyhoodIntegerArray = jm_getLikelyhoodIntegerArray_0(BasicRandomAI__uget_inputProbability((this)))
                 IF (jexc <> 0) THEN
-                    BasicRandomAI__m_processAI_1__pO = 0
+                    BasicRandomAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
                     EXIT FUNCTION
                 END IF
                 jdis = BasicRandomAI__uset_i_random((this), jm_getAbsoluteNextInt_1__hI(BasicRandomAI__uget_myRandomFactory((this)), jm_getMax_0(BasicRandomAI__uget_inputProbability((this)))))
                 IF (jexc <> 0) THEN
-                    BasicRandomAI__m_processAI_1__pO = 0
+                    BasicRandomAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
                     EXIT FUNCTION
                 END IF
                 l_size = jr_alen(BasicRandomAI__uget_keyArray((this)))
@@ -147,17 +147,17 @@ FUNCTION BasicRandomAI__m_processAI_1__pO&& (this AS _INTEGER64, p_allBinaryLaye
                     END IF
                     LOOP
                 IF (jexc <> 0) THEN
-                    BasicRandomAI__m_processAI_1__pO = 0
+                    BasicRandomAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
                     EXIT FUNCTION
                 END IF
             END IF
             jdis = jm_visit_1__hO(BasicRandomAI__uget_visitor((this)), (this))
             IF (jexc <> 0) THEN
-                BasicRandomAI__m_processAI_1__pO = 0
+                BasicRandomAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
                 EXIT FUNCTION
             END IF
         END IF
-    BasicRandomAI__m_processAI_1__pO = 0
+    BasicRandomAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
     EXIT FUNCTION
 END FUNCTION
 

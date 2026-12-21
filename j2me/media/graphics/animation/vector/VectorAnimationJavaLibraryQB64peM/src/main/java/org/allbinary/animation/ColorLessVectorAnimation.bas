@@ -56,19 +56,19 @@ FUNCTION ColorLessVectorAnimation__new_2&& (p_currentPoints AS _INTEGER64, p_ani
     ColorLessVectorAnimation__new_2 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ColorLessVectorAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION ColorLessVectorAnimation__m_paintXY_3__pOII__xGraphics_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-        jdis = jm_paintVectors_3__hOII((this), (l_graphics), (l_x), (l_y))
+        jdis = jm_paintVectors_3__hOII__xGraphics_int_int((this), (l_graphics), (l_x), (l_y))
         IF (jexc <> 0) THEN
-            ColorLessVectorAnimation__m_paintXY_3__pOII = 0
+            ColorLessVectorAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
-    ColorLessVectorAnimation__m_paintXY_3__pOII = 0
+    ColorLessVectorAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 

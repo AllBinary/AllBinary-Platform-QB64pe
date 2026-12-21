@@ -84,12 +84,12 @@ FUNCTION UserEmailEventConfiguration__init_1&& (this AS _INTEGER64, p_hashMap AS
         EXIT FUNCTION
     END IF
     jdis = UserEmailEventConfiguration__initFields((this))
-        jdis = jm_setName_1__hO((this), jm_get_1__hS((l_hashMap), UserEmailEventConfigurationData__sget_NAME))
+        jdis = jm_setName_1__hO__xString((this), jm_get_1__hS((l_hashMap), UserEmailEventConfigurationData__sget_NAME))
         IF (jexc <> 0) THEN
             UserEmailEventConfiguration__init_1 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setEventListenerClassPath_1__hO((this), jm_get_1__hS((l_hashMap), UserEmailEventConfigurationData__sget_LISTENER_CLASSPATH))
+        jdis = jm_setEventListenerClassPath_1__hO__xString((this), jm_get_1__hS((l_hashMap), UserEmailEventConfigurationData__sget_LISTENER_CLASSPATH))
         IF (jexc <> 0) THEN
             UserEmailEventConfiguration__init_1 = 0
             EXIT FUNCTION

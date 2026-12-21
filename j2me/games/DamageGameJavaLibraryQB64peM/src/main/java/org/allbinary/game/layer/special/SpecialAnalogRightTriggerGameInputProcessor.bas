@@ -54,19 +54,19 @@ FUNCTION SpecialAnalogRightTriggerGameInputProcessor__new_1&& (p_collidableDestr
     SpecialAnalogRightTriggerGameInputProcessor__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SpecialAnalogRightTriggerGameInputProcessor__m_processAnalog_3__pOOI&& (this AS _INTEGER64, p_allbinaryLayerManager AS _INTEGER64, p_gameKeyEvent AS _INTEGER64, p_yAnalogValue AS _INTEGER64)
+FUNCTION SpecialAnalogRightTriggerGameInputProcessor__m_processAnalog_3__pOOI__xAllBinaryLayerManager_GameKeyEvent_int&& (this AS _INTEGER64, p_allbinaryLayerManager AS _INTEGER64, p_gameKeyEvent AS _INTEGER64, p_yAnalogValue AS _INTEGER64)
     DIM l_allbinaryLayerManager AS _INTEGER64
     DIM l_gameKeyEvent AS _INTEGER64
     DIM l_yAnalogValue AS _INTEGER64
     l_allbinaryLayerManager = p_allbinaryLayerManager
     l_gameKeyEvent = p_gameKeyEvent
     l_yAnalogValue = p_yAnalogValue
-        jdis = jm_rightTrigger_3__hOOI(SpecialAnalogRightTriggerGameInputProcessor__uget_collidableDestroyableDamageableLayer((this)), (l_allbinaryLayerManager), (l_gameKeyEvent), (l_yAnalogValue))
+        jdis = jm_rightTrigger_3__hOOI__xAllBinaryLayerManager_GameKeyEvent_int(SpecialAnalogRightTriggerGameInputProcessor__uget_collidableDestroyableDamageableLayer((this)), (l_allbinaryLayerManager), (l_gameKeyEvent), (l_yAnalogValue))
         IF (jexc <> 0) THEN
-            SpecialAnalogRightTriggerGameInputProcessor__m_processAnalog_3__pOOI = 0
+            SpecialAnalogRightTriggerGameInputProcessor__m_processAnalog_3__pOOI__xAllBinaryLayerManager_GameKeyEvent_int = 0
             EXIT FUNCTION
         END IF
-    SpecialAnalogRightTriggerGameInputProcessor__m_processAnalog_3__pOOI = 0
+    SpecialAnalogRightTriggerGameInputProcessor__m_processAnalog_3__pOOI__xAllBinaryLayerManager_GameKeyEvent_int = 0
     EXIT FUNCTION
 END FUNCTION
 

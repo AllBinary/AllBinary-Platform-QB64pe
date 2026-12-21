@@ -63,47 +63,47 @@ FUNCTION HorizontalManeuverAI__new_2&& (p_ownerLayerInterface AS _INTEGER64, p_g
     HorizontalManeuverAI__new_2 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HorizontalManeuverAI__m_processAI_1__pO&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
+FUNCTION HorizontalManeuverAI__m_processAI_1__pO__xAllBinaryLayerManager&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
     DIM l_allBinaryLayerManager AS _INTEGER64
     DIM l_ownerLayerInterface AS _INTEGER64
     DIM l_x AS _INTEGER64
     l_allBinaryLayerManager = p_allBinaryLayerManager
         l_ownerLayerInterface = jm_getOwnerLayerInterface_0((this))
         IF (jexc <> 0) THEN
-            HorizontalManeuverAI__m_processAI_1__pO = 0
+            HorizontalManeuverAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
         l_x = jm_getXP_0((l_ownerLayerInterface))
         IF (jexc <> 0) THEN
-            HorizontalManeuverAI__m_processAI_1__pO = 0
+            HorizontalManeuverAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
         IF (ji((jm_getXP_0((l_ownerLayerInterface)) - HorizontalManeuverAI__uget_currentSpeed((this)))) <= 0) THEN
             jdis = jm_reverse_0((this))
             IF (jexc <> 0) THEN
-                HorizontalManeuverAI__m_processAI_1__pO = 0
+                HorizontalManeuverAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_drop_0((this))
             IF (jexc <> 0) THEN
-                HorizontalManeuverAI__m_processAI_1__pO = 0
+                HorizontalManeuverAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (ji((jm_getX2_0((l_ownerLayerInterface)) + HorizontalManeuverAI__uget_currentSpeed((this)))) > jm_getLastWidth_0(DisplayInfoSingleton__s_getInstance_0)) THEN
             jdis = jm_reverse_0((this))
             IF (jexc <> 0) THEN
-                HorizontalManeuverAI__m_processAI_1__pO = 0
+                HorizontalManeuverAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_accelerate_0((this))
             IF (jexc <> 0) THEN
-                HorizontalManeuverAI__m_processAI_1__pO = 0
+                HorizontalManeuverAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_drop_0((this))
             IF (jexc <> 0) THEN
-                HorizontalManeuverAI__m_processAI_1__pO = 0
+                HorizontalManeuverAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
                 EXIT FUNCTION
             END IF
         END IF
@@ -114,23 +114,23 @@ FUNCTION HorizontalManeuverAI__m_processAI_1__pO&& (this AS _INTEGER64, p_allBin
         END IF
         jdis = jm_setPosition_3__hIII((l_ownerLayerInterface), (l_x), jm_getYP_0((l_ownerLayerInterface)), jm_getZP_0((l_ownerLayerInterface)))
         IF (jexc <> 0) THEN
-            HorizontalManeuverAI__m_processAI_1__pO = 0
+            HorizontalManeuverAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
         IF (HorizontalManeuverAI__uget_currentRelativeAngle((this)) = 0) THEN
             jdis = BasicAI__m_processKeyAI_1__hI((this), Canvas__sget_KEY_NUM0)
             IF (jexc <> 0) THEN
-                HorizontalManeuverAI__m_processAI_1__pO = 0
+                HorizontalManeuverAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
                 EXIT FUNCTION
             END IF
         ELSEIF (HorizontalManeuverAI__uget_currentRelativeAngle((this)) = 180) THEN
             jdis = BasicAI__m_processKeyAI_1__hI((this), Canvas__sget_KEY_POUND)
             IF (jexc <> 0) THEN
-                HorizontalManeuverAI__m_processAI_1__pO = 0
+                HorizontalManeuverAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
                 EXIT FUNCTION
             END IF
         END IF
-    HorizontalManeuverAI__m_processAI_1__pO = 0
+    HorizontalManeuverAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HorizontalManeuverAI__m_reverse_0&& (this AS _INTEGER64)

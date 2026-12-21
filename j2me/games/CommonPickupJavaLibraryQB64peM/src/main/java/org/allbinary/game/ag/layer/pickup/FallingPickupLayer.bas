@@ -67,15 +67,15 @@ FUNCTION FallingPickupLayer__new_1&& (p_remoteInfo AS _INTEGER64)
     FallingPickupLayer__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION FallingPickupLayer__m_processTick_1__pO&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
+FUNCTION FallingPickupLayer__m_processTick_1__pO__xAllBinaryLayerManager&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
     DIM l_allBinaryLayerManager AS _INTEGER64
     l_allBinaryLayerManager = p_allBinaryLayerManager
         jdis = jm_setPosition_3__hUUU((this), FallingPickupLayer__uget_x((this)), ji((FallingPickupLayer__uget_y((this)) + 1)), FallingPickupLayer__uget_z((this)))
         IF (jexc <> 0) THEN
-            FallingPickupLayer__m_processTick_1__pO = 0
+            FallingPickupLayer__m_processTick_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
-    FallingPickupLayer__m_processTick_1__pO = 0
+    FallingPickupLayer__m_processTick_1__pO__xAllBinaryLayerManager = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION FallingPickupLayer__m_implmentsTickableInterface_0&& (this AS _INTEGER64)

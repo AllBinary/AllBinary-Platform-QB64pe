@@ -78,34 +78,34 @@ FUNCTION MultiSelectPaintable__new_0&&
     MultiSelectPaintable__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MultiSelectPaintable__m_updateMeasurement_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION MultiSelectPaintable__m_updateMeasurement_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_font AS _INTEGER64
     l_graphics = p_graphics
-        jdis = SelectionHudPaintable__m_updateMeasurement_1__hO((this), (l_graphics))
+        jdis = SelectionHudPaintable__m_updateMeasurement_1__hO__xGraphics((this), (l_graphics))
         IF (jexc <> 0) THEN
-            MultiSelectPaintable__m_updateMeasurement_1__pO = 0
+            MultiSelectPaintable__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_font = jm_getFont_0((l_graphics))
         IF (jexc <> 0) THEN
-            MultiSelectPaintable__m_updateMeasurement_1__pO = 0
+            MultiSelectPaintable__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = MultiSelectPaintable__uset_totalWidth((this), jm_stringWidth_1__hS((l_font), MultiSelectPaintable__uget_TOTAL((this))))
         IF (jexc <> 0) THEN
-            MultiSelectPaintable__m_updateMeasurement_1__pO = 0
+            MultiSelectPaintable__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = MultiSelectPaintable__uset_textLine2Y((this), (ji((MultiSelectPaintable__uget_y((this)) + jm_getHeight_0((l_font))))))
         IF (jexc <> 0) THEN
-            MultiSelectPaintable__m_updateMeasurement_1__pO = 0
+            MultiSelectPaintable__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    MultiSelectPaintable__m_updateMeasurement_1__pO = 0
+    MultiSelectPaintable__m_updateMeasurement_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MultiSelectPaintable__m_update_1__pO&& (this AS _INTEGER64, p_list AS _INTEGER64)
+FUNCTION MultiSelectPaintable__m_update_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_list AS _INTEGER64)
     DIM l_list AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
@@ -118,17 +118,17 @@ FUNCTION MultiSelectPaintable__m_update_1__pO&& (this AS _INTEGER64, p_list AS _
     l_list = p_list
         jdis = jm_clear_0((this))
         IF (jexc <> 0) THEN
-            MultiSelectPaintable__m_update_1__pO = 0
+            MultiSelectPaintable__m_update_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         l_size = jm_size_0((l_list))
         IF (jexc <> 0) THEN
-            MultiSelectPaintable__m_update_1__pO = 0
+            MultiSelectPaintable__m_update_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         jdis = MultiSelectPaintable__uset_totalCharArray((this), jm_getCharArray_1__hI(jm_getPrimitiveLongUtil_0((this)), (l_size)))
         IF (jexc <> 0) THEN
-            MultiSelectPaintable__m_update_1__pO = 0
+            MultiSelectPaintable__m_update_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         
@@ -154,17 +154,17 @@ FUNCTION MultiSelectPaintable__m_update_1__pO&& (this AS _INTEGER64, p_list AS _
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            MultiSelectPaintable__m_update_1__pO = 0
+            MultiSelectPaintable__m_update_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         l_COMMA_SEP = jgetf_COMMA_SEP(CommonSeps__s_getInstance_0)
         IF (jexc <> 0) THEN
-            MultiSelectPaintable__m_update_1__pO = 0
+            MultiSelectPaintable__m_update_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            MultiSelectPaintable__m_update_1__pO = 0
+            MultiSelectPaintable__m_update_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         
@@ -194,15 +194,15 @@ FUNCTION MultiSelectPaintable__m_update_1__pO&& (this AS _INTEGER64, p_list AS _
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            MultiSelectPaintable__m_update_1__pO = 0
+            MultiSelectPaintable__m_update_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         jdis = MultiSelectPaintable__uset_rootNamesString((this), jm_toString_0((l_stringBuffer)))
         IF (jexc <> 0) THEN
-            MultiSelectPaintable__m_update_1__pO = 0
+            MultiSelectPaintable__m_update_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
-    MultiSelectPaintable__m_update_1__pO = 0
+    MultiSelectPaintable__m_update_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MultiSelectPaintable__m_clear_0&& (this AS _INTEGER64)
@@ -214,40 +214,40 @@ FUNCTION MultiSelectPaintable__m_clear_0&& (this AS _INTEGER64)
     MultiSelectPaintable__m_clear_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MultiSelectPaintable__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION MultiSelectPaintable__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
         jdis = jm_setColor_1__hI((l_graphics), MultiSelectPaintable__uget_backgroundColor((this)))
         IF (jexc <> 0) THEN
-            MultiSelectPaintable__m_paint_1__pO = 0
+            MultiSelectPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = jm_drawRect_4__hIUII((l_graphics), jm_getX_0((this)), MultiSelectPaintable__uget_y((this)), jm_getWidth_0((this)), jm_getHeight_0((this)))
         IF (jexc <> 0) THEN
-            MultiSelectPaintable__m_paint_1__pO = 0
+            MultiSelectPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setColor_1__hI((l_graphics), jm_getColor_0((this)))
         IF (jexc <> 0) THEN
-            MultiSelectPaintable__m_paint_1__pO = 0
+            MultiSelectPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = jm_drawString_4__hSUUI((l_graphics), MultiSelectPaintable__uget_TOTAL((this)), MultiSelectPaintable__uget_textX((this)), MultiSelectPaintable__uget_y((this)), 0)
         IF (jexc <> 0) THEN
-            MultiSelectPaintable__m_paint_1__pO = 0
+            MultiSelectPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = jm_drawChars_6__hAIIUUI((l_graphics), MultiSelectPaintable__uget_totalCharArray((this)), 0, jm_getCurrentTotalDigits_0(jm_getPrimitiveLongUtil_0((this))), ji((MultiSelectPaintable__uget_textX((this)) + MultiSelectPaintable__uget_totalWidth((this)))), MultiSelectPaintable__uget_y((this)), 0)
         IF (jexc <> 0) THEN
-            MultiSelectPaintable__m_paint_1__pO = 0
+            MultiSelectPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = jm_drawString_4__hSUII((l_graphics), MultiSelectPaintable__uget_rootNamesString((this)), MultiSelectPaintable__uget_textX((this)), MultiSelectPaintable__uget_textLine2Y((this)), 0)
         IF (jexc <> 0) THEN
-            MultiSelectPaintable__m_paint_1__pO = 0
+            MultiSelectPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    MultiSelectPaintable__m_paint_1__pO = 0
+    MultiSelectPaintable__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 

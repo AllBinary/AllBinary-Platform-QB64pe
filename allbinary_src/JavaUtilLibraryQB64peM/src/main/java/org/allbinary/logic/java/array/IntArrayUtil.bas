@@ -52,7 +52,7 @@ FUNCTION IntArrayUtil__new_0&&
     IntArrayUtil__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION IntArrayUtil__s_toString_1__pA&& (p_array AS _INTEGER64)
+FUNCTION IntArrayUtil__s_toString_1__pA__xintA&& (p_array AS _INTEGER64)
     DIM l_array AS _INTEGER64
     DIM l_stringBuffer AS _INTEGER64
     DIM l_index AS _INTEGER64
@@ -61,7 +61,7 @@ FUNCTION IntArrayUtil__s_toString_1__pA&& (p_array AS _INTEGER64)
     l_array = p_array
         l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            IntArrayUtil__s_toString_1__pA = 0
+            IntArrayUtil__s_toString_1__pA__xintA = 0
             EXIT FUNCTION
         END IF
         
@@ -87,15 +87,15 @@ FUNCTION IntArrayUtil__s_toString_1__pA&& (p_array AS _INTEGER64)
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            IntArrayUtil__s_toString_1__pA = 0
+            IntArrayUtil__s_toString_1__pA__xintA = 0
             EXIT FUNCTION
         END IF
-        IntArrayUtil__s_toString_1__pA = jm_toString_0((l_stringBuffer))
+        IntArrayUtil__s_toString_1__pA__xintA = jm_toString_0((l_stringBuffer))
         EXIT FUNCTION
-    IntArrayUtil__s_toString_1__pA = 0
+    IntArrayUtil__s_toString_1__pA__xintA = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION IntArrayUtil__s_toString_1__pA&& (p_array AS _INTEGER64)
+FUNCTION IntArrayUtil__s_toString_1__pA__xintAA&& (p_array AS _INTEGER64)
     DIM l_array AS _INTEGER64
     DIM l_stringBuffer AS _INTEGER64
     DIM l_index AS _INTEGER64
@@ -106,7 +106,7 @@ FUNCTION IntArrayUtil__s_toString_1__pA&& (p_array AS _INTEGER64)
     l_array = p_array
         l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            IntArrayUtil__s_toString_1__pA = 0
+            IntArrayUtil__s_toString_1__pA__xintAA = 0
             EXIT FUNCTION
         END IF
         
@@ -161,15 +161,15 @@ FUNCTION IntArrayUtil__s_toString_1__pA&& (p_array AS _INTEGER64)
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            IntArrayUtil__s_toString_1__pA = 0
+            IntArrayUtil__s_toString_1__pA__xintAA = 0
             EXIT FUNCTION
         END IF
-        IntArrayUtil__s_toString_1__pA = jm_toString_0((l_stringBuffer))
+        IntArrayUtil__s_toString_1__pA__xintAA = jm_toString_0((l_stringBuffer))
         EXIT FUNCTION
-    IntArrayUtil__s_toString_1__pA = 0
+    IntArrayUtil__s_toString_1__pA__xintAA = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION IntArrayUtil__s_toString_1__pA&& (p_array AS _INTEGER64)
+FUNCTION IntArrayUtil__s_toString_1__pA__xintAAA&& (p_array AS _INTEGER64)
     DIM l_array AS _INTEGER64
     DIM l_stringBuffer AS _INTEGER64
     DIM l_index AS _INTEGER64
@@ -182,7 +182,7 @@ FUNCTION IntArrayUtil__s_toString_1__pA&& (p_array AS _INTEGER64)
     l_array = p_array
         l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            IntArrayUtil__s_toString_1__pA = 0
+            IntArrayUtil__s_toString_1__pA__xintAAA = 0
             EXIT FUNCTION
         END IF
         
@@ -266,12 +266,12 @@ FUNCTION IntArrayUtil__s_toString_1__pA&& (p_array AS _INTEGER64)
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            IntArrayUtil__s_toString_1__pA = 0
+            IntArrayUtil__s_toString_1__pA__xintAAA = 0
             EXIT FUNCTION
         END IF
-        IntArrayUtil__s_toString_1__pA = jm_toString_0((l_stringBuffer))
+        IntArrayUtil__s_toString_1__pA__xintAAA = jm_toString_0((l_stringBuffer))
         EXIT FUNCTION
-    IntArrayUtil__s_toString_1__pA = 0
+    IntArrayUtil__s_toString_1__pA__xintAAA = 0
     EXIT FUNCTION
 END FUNCTION
 

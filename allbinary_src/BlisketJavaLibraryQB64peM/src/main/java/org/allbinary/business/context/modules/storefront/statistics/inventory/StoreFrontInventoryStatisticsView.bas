@@ -56,24 +56,24 @@ FUNCTION StoreFrontInventoryStatisticsView__new_1&& (p_storeFrontInventoryStatis
     StoreFrontInventoryStatisticsView__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StoreFrontInventoryStatisticsView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION StoreFrontInventoryStatisticsView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_hashMap AS _INTEGER64
     DIM l_node AS _INTEGER64
     l_document = p_document
         l_hashMap = jm_toHashMap_0(StoreFrontInventoryStatisticsView__uget_storeFrontInventoryStatisticsInterface((this)))
         IF (jexc <> 0) THEN
-            StoreFrontInventoryStatisticsView__m_toXmlNode_1__pO = 0
+            StoreFrontInventoryStatisticsView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        l_node = ModDomHelper__s_createNameValueNodes_3__hOSO((l_document), jgetf_NAME(StoreFrontInventoryStatisticsData__s_getInstance_0), (l_hashMap))
+        l_node = ModDomHelper__s_createNameValueNodes_3__hOSO__xDocument_String_HashMap((l_document), jgetf_NAME(StoreFrontInventoryStatisticsData__s_getInstance_0), (l_hashMap))
         IF (jexc <> 0) THEN
-            StoreFrontInventoryStatisticsView__m_toXmlNode_1__pO = 0
+            StoreFrontInventoryStatisticsView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        StoreFrontInventoryStatisticsView__m_toXmlNode_1__pO = l_node
+        StoreFrontInventoryStatisticsView__m_toXmlNode_1__pO__xDocument = l_node
         EXIT FUNCTION
-    StoreFrontInventoryStatisticsView__m_toXmlNode_1__pO = 0
+    StoreFrontInventoryStatisticsView__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 

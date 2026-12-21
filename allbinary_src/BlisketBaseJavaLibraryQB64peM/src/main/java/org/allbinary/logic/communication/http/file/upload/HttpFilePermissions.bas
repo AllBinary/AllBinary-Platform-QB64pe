@@ -55,7 +55,7 @@ FUNCTION HttpFilePermissions__init_1&& (this AS _INTEGER64, p_fullPath AS _INTEG
         EXIT FUNCTION
     END IF
     jdis = HttpFilePermissions__initFields((this))
-        jdis = HttpFilePermissions__uset_file((this), AbFile__s_createAbFileFromAbPath_1__hO(AbPath__new_2(jm_toFileSystemString_0((l_fullPath)), jgetf_FILE(FileUploadData__s_getInstance_0))))
+        jdis = HttpFilePermissions__uset_file((this), AbFile__s_createAbFileFromAbPath_1__hO__xAbPath(AbPath__new_2(jm_toFileSystemString_0((l_fullPath)), jgetf_FILE(FileUploadData__s_getInstance_0))))
         IF (jexc <> 0) THEN
             HttpFilePermissions__init_1 = 0
             EXIT FUNCTION

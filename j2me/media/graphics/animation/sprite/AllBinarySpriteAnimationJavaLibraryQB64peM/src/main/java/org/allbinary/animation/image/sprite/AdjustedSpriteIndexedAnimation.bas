@@ -67,7 +67,7 @@ FUNCTION AdjustedSpriteIndexedAnimation__new_6&& (p_sprite AS _INTEGER64, p_imag
     AdjustedSpriteIndexedAnimation__new_6 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AdjustedSpriteIndexedAnimation__m_paintFrame_4__pOIII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_frame AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION AdjustedSpriteIndexedAnimation__m_paintFrame_4__pOIII__xGraphics_int_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_frame AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_frame AS _INTEGER64
     DIM l_x AS _INTEGER64
@@ -78,23 +78,23 @@ FUNCTION AdjustedSpriteIndexedAnimation__m_paintFrame_4__pOIII&& (this AS _INTEG
     l_y = p_y
         jdis = jm_setFrame_1__hI((this), (l_frame))
         IF (jexc <> 0) THEN
-            AdjustedSpriteIndexedAnimation__m_paintFrame_4__pOIII = 0
+            AdjustedSpriteIndexedAnimation__m_paintFrame_4__pOIII__xGraphics_int_int_int = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setPosition_2__hII(AdjustedSpriteIndexedAnimation__uget_sprite((this)), ji((l_x + AdjustedSpriteIndexedAnimation__uget_dx((this)))), ji((l_y + AdjustedSpriteIndexedAnimation__uget_dy((this)))))
         IF (jexc <> 0) THEN
-            AdjustedSpriteIndexedAnimation__m_paintFrame_4__pOIII = 0
+            AdjustedSpriteIndexedAnimation__m_paintFrame_4__pOIII__xGraphics_int_int_int = 0
             EXIT FUNCTION
         END IF
-        jdis = SpriteIndexedAnimation__m_paint_1__hO((this), (l_graphics))
+        jdis = SpriteIndexedAnimation__m_paint_1__hO__xGraphics((this), (l_graphics))
         IF (jexc <> 0) THEN
-            AdjustedSpriteIndexedAnimation__m_paintFrame_4__pOIII = 0
+            AdjustedSpriteIndexedAnimation__m_paintFrame_4__pOIII__xGraphics_int_int_int = 0
             EXIT FUNCTION
         END IF
-    AdjustedSpriteIndexedAnimation__m_paintFrame_4__pOIII = 0
+    AdjustedSpriteIndexedAnimation__m_paintFrame_4__pOIII__xGraphics_int_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AdjustedSpriteIndexedAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_g AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION AdjustedSpriteIndexedAnimation__m_paintXY_3__pOII__xGraphics_int_int&& (this AS _INTEGER64, p_g AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_g AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
@@ -103,31 +103,31 @@ FUNCTION AdjustedSpriteIndexedAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64
     l_y = p_y
         jdis = jm_setPosition_2__hII(AdjustedSpriteIndexedAnimation__uget_sprite((this)), ji((l_x + AdjustedSpriteIndexedAnimation__uget_dx((this)))), ji((l_y + AdjustedSpriteIndexedAnimation__uget_dy((this)))))
         IF (jexc <> 0) THEN
-            AdjustedSpriteIndexedAnimation__m_paintXY_3__pOII = 0
+            AdjustedSpriteIndexedAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
-        jdis = SpriteIndexedAnimation__m_paint_1__hO((this), (l_g))
+        jdis = SpriteIndexedAnimation__m_paint_1__hO__xGraphics((this), (l_g))
         IF (jexc <> 0) THEN
-            AdjustedSpriteIndexedAnimation__m_paintXY_3__pOII = 0
+            AdjustedSpriteIndexedAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
-    AdjustedSpriteIndexedAnimation__m_paintXY_3__pOII = 0
+    AdjustedSpriteIndexedAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AdjustedSpriteIndexedAnimation__m_paint_1__pO&& (this AS _INTEGER64, p_g AS _INTEGER64)
+FUNCTION AdjustedSpriteIndexedAnimation__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_g AS _INTEGER64)
     DIM l_g AS _INTEGER64
     l_g = p_g
         jdis = jm_setPosition_2__hII(AdjustedSpriteIndexedAnimation__uget_sprite((this)), AdjustedSpriteIndexedAnimation__uget_dx((this)), AdjustedSpriteIndexedAnimation__uget_dy((this)))
         IF (jexc <> 0) THEN
-            AdjustedSpriteIndexedAnimation__m_paint_1__pO = 0
+            AdjustedSpriteIndexedAnimation__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        jdis = SpriteIndexedAnimation__m_paint_1__hO((this), (l_g))
+        jdis = SpriteIndexedAnimation__m_paint_1__hO__xGraphics((this), (l_g))
         IF (jexc <> 0) THEN
-            AdjustedSpriteIndexedAnimation__m_paint_1__pO = 0
+            AdjustedSpriteIndexedAnimation__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    AdjustedSpriteIndexedAnimation__m_paint_1__pO = 0
+    AdjustedSpriteIndexedAnimation__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -89,10 +89,10 @@ FUNCTION ViewPositionBase__m_getZ2_0&& (this AS _INTEGER64)
     ViewPositionBase__m_getZ2_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ViewPositionBase__m_setAllbinaryLayer_1__pO&& (this AS _INTEGER64, p_allbinaryLayer AS _INTEGER64)
+FUNCTION ViewPositionBase__m_setAllbinaryLayer_1__pO__xAny&& (this AS _INTEGER64, p_allbinaryLayer AS _INTEGER64)
     DIM l_allbinaryLayer AS _INTEGER64
     l_allbinaryLayer = p_allbinaryLayer
-    ViewPositionBase__m_setAllbinaryLayer_1__pO = 0
+    ViewPositionBase__m_setAllbinaryLayer_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
 

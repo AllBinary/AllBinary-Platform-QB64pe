@@ -149,82 +149,82 @@ FUNCTION BasicTouchInputFactory__s_getInstance_0&&
     BasicTouchInputFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicTouchInputFactory__m_init_1__pO&& (this AS _INTEGER64, p_inputToGameKeyMapping AS _INTEGER64)
+FUNCTION BasicTouchInputFactory__m_init_1__pO__xInputToGameKeyMapping&& (this AS _INTEGER64, p_inputToGameKeyMapping AS _INTEGER64)
     DIM l_inputToGameKeyMapping AS _INTEGER64
     l_inputToGameKeyMapping = p_inputToGameKeyMapping
         IF (jnot(BasicTouchInputFactory__uget_initialized((this))) <> 0) THEN
             jdis = BasicTouchInputFactory__uset_initialized((this), 1)
             jdis = jm_add_1__hO(BasicTouchInputFactory__uget_list((this)), BasicTouchInputFactory__uget_UP((this)))
             IF (jexc <> 0) THEN
-                BasicTouchInputFactory__m_init_1__pO = 0
+                BasicTouchInputFactory__m_init_1__pO__xInputToGameKeyMapping = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_add_1__hO(BasicTouchInputFactory__uget_list((this)), BasicTouchInputFactory__uget_LEFT((this)))
             IF (jexc <> 0) THEN
-                BasicTouchInputFactory__m_init_1__pO = 0
+                BasicTouchInputFactory__m_init_1__pO__xInputToGameKeyMapping = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_add_1__hO(BasicTouchInputFactory__uget_list((this)), BasicTouchInputFactory__uget_RIGHT((this)))
             IF (jexc <> 0) THEN
-                BasicTouchInputFactory__m_init_1__pO = 0
+                BasicTouchInputFactory__m_init_1__pO__xInputToGameKeyMapping = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_add_1__hO(BasicTouchInputFactory__uget_list((this)), BasicTouchInputFactory__uget_DOWN((this)))
             IF (jexc <> 0) THEN
-                BasicTouchInputFactory__m_init_1__pO = 0
+                BasicTouchInputFactory__m_init_1__pO__xInputToGameKeyMapping = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_add_1__hO(BasicTouchInputFactory__uget_list((this)), BasicTouchInputFactory__uget_SPECIAL_BUTTON_TWO((this)))
+            jdis = jm_add_1__hO__xTouchButtonInput(BasicTouchInputFactory__uget_list((this)), BasicTouchInputFactory__uget_SPECIAL_BUTTON_TWO((this)))
             IF (jexc <> 0) THEN
-                BasicTouchInputFactory__m_init_1__pO = 0
+                BasicTouchInputFactory__m_init_1__pO__xInputToGameKeyMapping = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_add_1__hO(BasicTouchInputFactory__uget_list((this)), BasicTouchInputFactory__uget_SPECIAL_BUTTON_FOUR((this)))
+            jdis = jm_add_1__hO__xTouchButtonInput(BasicTouchInputFactory__uget_list((this)), BasicTouchInputFactory__uget_SPECIAL_BUTTON_FOUR((this)))
             IF (jexc <> 0) THEN
-                BasicTouchInputFactory__m_init_1__pO = 0
+                BasicTouchInputFactory__m_init_1__pO__xInputToGameKeyMapping = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_add_1__hO(BasicTouchInputFactory__uget_list((this)), BasicTouchInputFactory__uget_SPECIAL_BUTTON_THREE((this)))
+            jdis = jm_add_1__hO__xTouchButtonInput(BasicTouchInputFactory__uget_list((this)), BasicTouchInputFactory__uget_SPECIAL_BUTTON_THREE((this)))
             IF (jexc <> 0) THEN
-                BasicTouchInputFactory__m_init_1__pO = 0
+                BasicTouchInputFactory__m_init_1__pO__xInputToGameKeyMapping = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_add_1__hO(BasicTouchInputFactory__uget_list((this)), BasicTouchInputFactory__uget_SPECIAL_BUTTON_ONE((this)))
+            jdis = jm_add_1__hO__xTouchButtonInput(BasicTouchInputFactory__uget_list((this)), BasicTouchInputFactory__uget_SPECIAL_BUTTON_ONE((this)))
             IF (jexc <> 0) THEN
-                BasicTouchInputFactory__m_init_1__pO = 0
+                BasicTouchInputFactory__m_init_1__pO__xInputToGameKeyMapping = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_add_1__hO(BasicTouchInputFactory__uget_list((this)), BasicTouchInputFactory__uget_SPECIAL_BUTTON_FIVE((this)))
+            jdis = jm_add_1__hO__xTouchButtonInput(BasicTouchInputFactory__uget_list((this)), BasicTouchInputFactory__uget_SPECIAL_BUTTON_FIVE((this)))
             IF (jexc <> 0) THEN
-                BasicTouchInputFactory__m_init_1__pO = 0
+                BasicTouchInputFactory__m_init_1__pO__xInputToGameKeyMapping = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_add_1__hO(BasicTouchInputFactory__uget_list((this)), BasicTouchInputFactory__uget_SPECIAL_BUTTON_SIX((this)))
+            jdis = jm_add_1__hO__xTouchButtonInput(BasicTouchInputFactory__uget_list((this)), BasicTouchInputFactory__uget_SPECIAL_BUTTON_SIX((this)))
             IF (jexc <> 0) THEN
-                BasicTouchInputFactory__m_init_1__pO = 0
+                BasicTouchInputFactory__m_init_1__pO__xInputToGameKeyMapping = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_updateAllList_2__hOO((this), BasicTouchInputFactory__uget_list((this)), (l_inputToGameKeyMapping))
             IF (jexc <> 0) THEN
-                BasicTouchInputFactory__m_init_1__pO = 0
+                BasicTouchInputFactory__m_init_1__pO__xInputToGameKeyMapping = 0
                 EXIT FUNCTION
             END IF
         END IF
-    BasicTouchInputFactory__m_init_1__pO = 0
+    BasicTouchInputFactory__m_init_1__pO__xInputToGameKeyMapping = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicTouchInputFactory__m_updateAll_1__pO&& (this AS _INTEGER64, p_inputToGameKeyMapping AS _INTEGER64)
+FUNCTION BasicTouchInputFactory__m_updateAll_1__pO__xInputToGameKeyMapping&& (this AS _INTEGER64, p_inputToGameKeyMapping AS _INTEGER64)
     DIM l_inputToGameKeyMapping AS _INTEGER64
     l_inputToGameKeyMapping = p_inputToGameKeyMapping
         jdis = jm_updateAllList_2__hOO((this), jm_getList_0((this)), (l_inputToGameKeyMapping))
         IF (jexc <> 0) THEN
-            BasicTouchInputFactory__m_updateAll_1__pO = 0
+            BasicTouchInputFactory__m_updateAll_1__pO__xInputToGameKeyMapping = 0
             EXIT FUNCTION
         END IF
-    BasicTouchInputFactory__m_updateAll_1__pO = 0
+    BasicTouchInputFactory__m_updateAll_1__pO__xInputToGameKeyMapping = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicTouchInputFactory__m_updateAllList_2__pOO&& (this AS _INTEGER64, p_list AS _INTEGER64, p_inputToGameKeyMapping AS _INTEGER64)
+FUNCTION BasicTouchInputFactory__m_updateAllList_2__pOO__xBasicArrayList_InputToGameKeyMapping&& (this AS _INTEGER64, p_list AS _INTEGER64, p_inputToGameKeyMapping AS _INTEGER64)
     DIM l_list AS _INTEGER64
     DIM l_inputToGameKeyMapping AS _INTEGER64
     DIM l_index AS _INTEGER64
@@ -234,7 +234,7 @@ FUNCTION BasicTouchInputFactory__m_updateAllList_2__pOO&& (this AS _INTEGER64, p
     l_inputToGameKeyMapping = p_inputToGameKeyMapping
         jdis = jm_putF_3__hSOS(BasicTouchInputFactory__uget_logUtil((this)), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0, jgetf_START(CommonLabels__s_getInstance_0)), jm_size_0((l_list)))), (this), jr_str("updateAll"))
         IF (jexc <> 0) THEN
-            BasicTouchInputFactory__m_updateAllList_2__pOO = 0
+            BasicTouchInputFactory__m_updateAllList_2__pOO__xBasicArrayList_InputToGameKeyMapping = 0
             EXIT FUNCTION
         END IF
         
@@ -252,16 +252,16 @@ FUNCTION BasicTouchInputFactory__m_updateAllList_2__pOO&& (this AS _INTEGER64, p
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_update_1__hO((l_touchButtonInput), (l_inputToGameKeyMapping))
+            jdis = jm_update_1__hO__xInputToGameKeyMapping((l_touchButtonInput), (l_inputToGameKeyMapping))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            BasicTouchInputFactory__m_updateAllList_2__pOO = 0
+            BasicTouchInputFactory__m_updateAllList_2__pOO__xBasicArrayList_InputToGameKeyMapping = 0
             EXIT FUNCTION
         END IF
-    BasicTouchInputFactory__m_updateAllList_2__pOO = 0
+    BasicTouchInputFactory__m_updateAllList_2__pOO__xBasicArrayList_InputToGameKeyMapping = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicTouchInputFactory__m_getList_0&& (this AS _INTEGER64)

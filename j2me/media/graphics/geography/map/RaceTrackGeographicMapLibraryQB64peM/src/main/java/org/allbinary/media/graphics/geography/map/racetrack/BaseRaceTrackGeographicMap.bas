@@ -129,18 +129,18 @@ FUNCTION BaseRaceTrackGeographicMap__m_getRaceTrackInfo_0&& (this AS _INTEGER64)
     BaseRaceTrackGeographicMap__m_getRaceTrackInfo_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BaseRaceTrackGeographicMap__m_setRaceTrackInfo_1__pO&& (this AS _INTEGER64, p_aRaceTrackInfo AS _INTEGER64)
+FUNCTION BaseRaceTrackGeographicMap__m_setRaceTrackInfo_1__pO__xRaceTrackInfo&& (this AS _INTEGER64, p_aRaceTrackInfo AS _INTEGER64)
     DIM l_aRaceTrackInfo AS _INTEGER64
     l_aRaceTrackInfo = p_aRaceTrackInfo
         jdis = BaseRaceTrackGeographicMap__uset_raceTrackInfo((this), (l_aRaceTrackInfo))
-    BaseRaceTrackGeographicMap__m_setRaceTrackInfo_1__pO = 0
+    BaseRaceTrackGeographicMap__m_setRaceTrackInfo_1__pO__xRaceTrackInfo = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BaseRaceTrackGeographicMap__m_setMiniBasicGeographicMap_1__pO&& (this AS _INTEGER64, p_miniBasicGeographicMap AS _INTEGER64)
+FUNCTION BaseRaceTrackGeographicMap__m_setMiniBasicGeographicMap_1__pO__xBasicGeographicMap&& (this AS _INTEGER64, p_miniBasicGeographicMap AS _INTEGER64)
     DIM l_miniBasicGeographicMap AS _INTEGER64
     l_miniBasicGeographicMap = p_miniBasicGeographicMap
         jdis = BaseRaceTrackGeographicMap__uset_miniGeographicMap((this), (l_miniBasicGeographicMap))
-    BaseRaceTrackGeographicMap__m_setMiniBasicGeographicMap_1__pO = 0
+    BaseRaceTrackGeographicMap__m_setMiniBasicGeographicMap_1__pO__xBasicGeographicMap = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BaseRaceTrackGeographicMap__m_getMiniBasicGeographicMap_0&& (this AS _INTEGER64)
@@ -155,11 +155,11 @@ FUNCTION BaseRaceTrackGeographicMap__m_getRaceTrackData_0&& (this AS _INTEGER64)
     BaseRaceTrackGeographicMap__m_getRaceTrackData_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BaseRaceTrackGeographicMap__m_setRaceTrackData_1__pO&& (this AS _INTEGER64, p_raceTrackData AS _INTEGER64)
+FUNCTION BaseRaceTrackGeographicMap__m_setRaceTrackData_1__pO__xRaceTrackData&& (this AS _INTEGER64, p_raceTrackData AS _INTEGER64)
     DIM l_raceTrackData AS _INTEGER64
     l_raceTrackData = p_raceTrackData
         jdis = BaseRaceTrackGeographicMap__uset_raceTrackData((this), (l_raceTrackData))
-    BaseRaceTrackGeographicMap__m_setRaceTrackData_1__pO = 0
+    BaseRaceTrackGeographicMap__m_setRaceTrackData_1__pO__xRaceTrackData = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BaseRaceTrackGeographicMap__m_getId_0&& (this AS _INTEGER64)
@@ -197,12 +197,12 @@ FUNCTION BaseRaceTrackGeographicMap__m_getCellTypeFromMapCellTypeInt_1__pI&& (th
     BaseRaceTrackGeographicMap__m_getCellTypeFromMapCellTypeInt_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BaseRaceTrackGeographicMap__m_getCellTypeAt_1__pO&& (this AS _INTEGER64, p_cellPosition AS _INTEGER64)
+FUNCTION BaseRaceTrackGeographicMap__m_getCellTypeAt_1__pO__xGeographicMapCellPosition&& (this AS _INTEGER64, p_cellPosition AS _INTEGER64)
     DIM l_cellPosition AS _INTEGER64
     l_cellPosition = p_cellPosition
-        BaseRaceTrackGeographicMap__m_getCellTypeAt_1__pO = BasicGeographicMap__m_getCellTypeAt_1__hO((this), (l_cellPosition))
+        BaseRaceTrackGeographicMap__m_getCellTypeAt_1__pO__xGeographicMapCellPosition = BasicGeographicMap__m_getCellTypeAt_1__hO__xGeographicMapCellPosition((this), (l_cellPosition))
         EXIT FUNCTION
-    BaseRaceTrackGeographicMap__m_getCellTypeAt_1__pO = 0
+    BaseRaceTrackGeographicMap__m_getCellTypeAt_1__pO__xGeographicMapCellPosition = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BaseRaceTrackGeographicMap__m_getForegroundBasicColor_0&& (this AS _INTEGER64)

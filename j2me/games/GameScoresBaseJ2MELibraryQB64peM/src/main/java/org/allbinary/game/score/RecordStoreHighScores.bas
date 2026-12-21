@@ -132,7 +132,7 @@ FUNCTION RecordStoreHighScores__s_getInstance_6__pOOSSSO&& (p_abeClientInformati
     l_heading = p_heading
     l_columnTwoHeading = p_columnTwoHeading
     l_recordComparatorInterface = p_recordComparatorInterface
-        l_highScoresCanBeNull = jm_get_1__hO(RecordStoreHighScores__sget_hashTable, (l_highScoreName))
+        l_highScoresCanBeNull = jm_get_1__hO__xAny(RecordStoreHighScores__sget_hashTable, (l_highScoreName))
         IF (jexc <> 0) THEN
             RecordStoreHighScores__s_getInstance_6__pOOSSSO = 0
             EXIT FUNCTION
@@ -143,7 +143,7 @@ FUNCTION RecordStoreHighScores__s_getInstance_6__pOOSSSO&& (p_abeClientInformati
                 RecordStoreHighScores__s_getInstance_6__pOOSSSO = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_put_2__hSO(RecordStoreHighScores__sget_hashTable, jm_getName_0((l_highScores)), (l_highScores))
+            jdis = jm_put_2__hSO__xString_HighScores(RecordStoreHighScores__sget_hashTable, jm_getName_0((l_highScores)), (l_highScores))
             IF (jexc <> 0) THEN
                 RecordStoreHighScores__s_getInstance_6__pOOSSSO = 0
                 EXIT FUNCTION
@@ -156,15 +156,15 @@ FUNCTION RecordStoreHighScores__s_getInstance_6__pOOSSSO&& (p_abeClientInformati
     RecordStoreHighScores__s_getInstance_6__pOOSSSO = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RecordStoreHighScores__m_getRecordId_1__pO&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64)
+FUNCTION RecordStoreHighScores__m_getRecordId_1__pO__xAbeClientInformationInterface&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64)
     DIM l_abeClientInformation AS _INTEGER64
     l_abeClientInformation = p_abeClientInformation
-        RecordStoreHighScores__m_getRecordId_1__pO = jm_getRecordId_2__hOS(RecordStoreHighScores__uget_platformRecordIdUtil((this)), (l_abeClientInformation), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jgetf_UNDERSCORE(CommonSeps__s_getInstance_0)), jm_getName_0((this))), RecordStoreHighScores__uget_RECORD_ID((this)))))
+        RecordStoreHighScores__m_getRecordId_1__pO__xAbeClientInformationInterface = jm_getRecordId_2__hOS__xAbeClientInformationInterface_String(RecordStoreHighScores__uget_platformRecordIdUtil((this)), (l_abeClientInformation), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jgetf_UNDERSCORE(CommonSeps__s_getInstance_0)), jm_getName_0((this))), RecordStoreHighScores__uget_RECORD_ID((this)))))
         EXIT FUNCTION
-    RecordStoreHighScores__m_getRecordId_1__pO = 0
+    RecordStoreHighScores__m_getRecordId_1__pO__xAbeClientInformationInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RecordStoreHighScores__m_addHighScore_1__pO&& (this AS _INTEGER64, p_newHighScore AS _INTEGER64)
+FUNCTION RecordStoreHighScores__m_addHighScore_1__pO__xHighScore&& (this AS _INTEGER64, p_newHighScore AS _INTEGER64)
     DIM l_newHighScore AS _INTEGER64
     DIM l_recordStore AS _INTEGER64
     DIM l_highScoreBytes AS _INTEGER64
@@ -196,7 +196,7 @@ FUNCTION RecordStoreHighScores__m_addHighScore_1__pO&& (this AS _INTEGER64, p_ne
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_recordId = jm_addRecord_3__hAII((l_recordStore), (l_highScoreBytes), 0, jr_alen((l_highScoreBytes)))
+            l_recordId = jm_addRecord_3__hAII__xbyteA_int_int((l_recordStore), (l_highScoreBytes), 0, jr_alen((l_highScoreBytes)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -211,7 +211,7 @@ FUNCTION RecordStoreHighScores__m_addHighScore_1__pO&& (this AS _INTEGER64, p_ne
             jexc = 0
             jdis = jm_put_4__hSOSU(RecordStoreHighScores__uget_logUtil((this)), jgetf_EXCEPTION(RecordStoreHighScores__uget_commonStrings((this))), (this), jgetf_ADD(RecordStoreHighScores__uget_commonStrings((this))), (l_e))
             IF (jexc <> 0) THEN
-                RecordStoreHighScores__m_addHighScore_1__pO = 0
+                RecordStoreHighScores__m_addHighScore_1__pO__xHighScore = 0
                 EXIT FUNCTION
             END IF
         ELSEIF ((jexc <> 0) _ANDALSO (jr_catch((jcid_IOException)))) THEN
@@ -219,7 +219,7 @@ FUNCTION RecordStoreHighScores__m_addHighScore_1__pO&& (this AS _INTEGER64, p_ne
             jexc = 0
             jdis = jm_put_4__hSOSU(RecordStoreHighScores__uget_logUtil((this)), jgetf_EXCEPTION(RecordStoreHighScores__uget_commonStrings((this))), (this), jgetf_ADD(RecordStoreHighScores__uget_commonStrings((this))), (l_e))
             IF (jexc <> 0) THEN
-                RecordStoreHighScores__m_addHighScore_1__pO = 0
+                RecordStoreHighScores__m_addHighScore_1__pO__xHighScore = 0
                 EXIT FUNCTION
             END IF
         ELSEIF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
@@ -227,7 +227,7 @@ FUNCTION RecordStoreHighScores__m_addHighScore_1__pO&& (this AS _INTEGER64, p_ne
             jexc = 0
             jdis = jm_put_4__hSOSU(RecordStoreHighScores__uget_logUtil((this)), jgetf_EXCEPTION(RecordStoreHighScores__uget_commonStrings((this))), (this), jgetf_ADD(RecordStoreHighScores__uget_commonStrings((this))), (l_e))
             IF (jexc <> 0) THEN
-                RecordStoreHighScores__m_addHighScore_1__pO = 0
+                RecordStoreHighScores__m_addHighScore_1__pO__xHighScore = 0
                 EXIT FUNCTION
             END IF
         END IF
@@ -251,22 +251,22 @@ FUNCTION RecordStoreHighScores__m_addHighScore_1__pO&& (this AS _INTEGER64, p_ne
                 jexc = 0
                 jdis = jm_put_4__hSOSU(RecordStoreHighScores__uget_logUtil((this)), jgetf_EXCEPTION(RecordStoreHighScores__uget_commonStrings((this))), (this), jgetf_ADD(RecordStoreHighScores__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
-                    RecordStoreHighScores__m_addHighScore_1__pO = 0
+                    RecordStoreHighScores__m_addHighScore_1__pO__xHighScore = 0
                     EXIT FUNCTION
                 END IF
             END IF
             IF (jexc <> 0) THEN
-                RecordStoreHighScores__m_addHighScore_1__pO = 0
+                RecordStoreHighScores__m_addHighScore_1__pO__xHighScore = 0
                 EXIT FUNCTION
             END IF
             IF (jexc = 0) THEN
                 jexc = jsave_N74249
             END IF
         IF (jexc <> 0) THEN
-            RecordStoreHighScores__m_addHighScore_1__pO = 0
+            RecordStoreHighScores__m_addHighScore_1__pO__xHighScore = 0
             EXIT FUNCTION
         END IF
-    RecordStoreHighScores__m_addHighScore_1__pO = 0
+    RecordStoreHighScores__m_addHighScore_1__pO__xHighScore = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RecordStoreHighScores__m_removeLowestHighScore_0&& (this AS _INTEGER64)
@@ -306,7 +306,7 @@ FUNCTION RecordStoreHighScores__m_removeLowestHighScore_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_recordAsBytes = jm_getRecord_2__hOI(RecordStoreHighScores__uget_tsUtil((this)), (l_recordStore), (l_id))
+                l_recordAsBytes = jm_getRecord_2__hOI__xRecordStore_int(RecordStoreHighScores__uget_tsUtil((this)), (l_recordStore), (l_id))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -430,7 +430,7 @@ FUNCTION RecordStoreHighScores__m_load_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_setList_1__hO((this), BasicArrayListD__new_0)
+            jdis = jm_setList_1__hO__xBasicArrayListD((this), BasicArrayListD__new_0)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -446,7 +446,7 @@ FUNCTION RecordStoreHighScores__m_load_0&& (this AS _INTEGER64)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_recordAsBytes = jm_getRecord_2__hOI(RecordStoreHighScores__uget_tsUtil((this)), (l_recordStore), (l_id))
+                l_recordAsBytes = jm_getRecord_2__hOI__xRecordStore_int(RecordStoreHighScores__uget_tsUtil((this)), (l_recordStore), (l_id))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -504,7 +504,7 @@ FUNCTION RecordStoreHighScores__m_load_0&& (this AS _INTEGER64)
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
-                        jdis = jm_addAt_2__hIO((l_list), (l_lastIndex), (l_newHighScore))
+                        jdis = jm_addAt_2__hIO__xint_HighScore((l_list), (l_lastIndex), (l_newHighScore))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
@@ -619,7 +619,7 @@ FUNCTION RecordStoreHighScores__m_isTooManyHighScores_0&& (this AS _INTEGER64)
     RecordStoreHighScores__m_isTooManyHighScores_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RecordStoreHighScores__m_isBestScore_1__pO&& (this AS _INTEGER64, p_newHighScore AS _INTEGER64)
+FUNCTION RecordStoreHighScores__m_isBestScore_1__pO__xHighScore&& (this AS _INTEGER64, p_newHighScore AS _INTEGER64)
     DIM l_newHighScore AS _INTEGER64
     DIM l_list AS _INTEGER64
     DIM l_size AS _INTEGER64
@@ -634,7 +634,7 @@ FUNCTION RecordStoreHighScores__m_isBestScore_1__pO&& (this AS _INTEGER64, p_new
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                RecordStoreHighScores__m_isBestScore_1__pO = 1
+                RecordStoreHighScores__m_isBestScore_1__pO__xHighScore = 1
                 EXIT FUNCTION
             ELSE
                 l_list = jm_getList_0((this))
@@ -665,7 +665,7 @@ FUNCTION RecordStoreHighScores__m_isBestScore_1__pO&& (this AS _INTEGER64, p_new
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
-                        RecordStoreHighScores__m_isBestScore_1__pO = 1
+                        RecordStoreHighScores__m_isBestScore_1__pO__xHighScore = 1
                         EXIT FUNCTION
                     END IF
                     LOOP
@@ -677,7 +677,7 @@ FUNCTION RecordStoreHighScores__m_isBestScore_1__pO&& (this AS _INTEGER64, p_new
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            RecordStoreHighScores__m_isBestScore_1__pO = 0
+            RecordStoreHighScores__m_isBestScore_1__pO__xHighScore = 0
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -686,20 +686,20 @@ FUNCTION RecordStoreHighScores__m_isBestScore_1__pO&& (this AS _INTEGER64, p_new
             jexc = 0
             jdis = jm_put_4__hSOSU(RecordStoreHighScores__uget_logUtil((this)), jgetf_EXCEPTION(RecordStoreHighScores__uget_commonStrings((this))), (this), jgetf_ADD(RecordStoreHighScores__uget_commonStrings((this))), (l_e))
             IF (jexc <> 0) THEN
-                RecordStoreHighScores__m_isBestScore_1__pO = 0
+                RecordStoreHighScores__m_isBestScore_1__pO__xHighScore = 0
                 EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
-                RecordStoreHighScores__m_isBestScore_1__pO = 0
+                RecordStoreHighScores__m_isBestScore_1__pO__xHighScore = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            RecordStoreHighScores__m_isBestScore_1__pO = 0
+            RecordStoreHighScores__m_isBestScore_1__pO__xHighScore = 0
             EXIT FUNCTION
         END IF
-    RecordStoreHighScores__m_isBestScore_1__pO = 0
+    RecordStoreHighScores__m_isBestScore_1__pO__xHighScore = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RecordStoreHighScores__m_toString_0&& (this AS _INTEGER64)

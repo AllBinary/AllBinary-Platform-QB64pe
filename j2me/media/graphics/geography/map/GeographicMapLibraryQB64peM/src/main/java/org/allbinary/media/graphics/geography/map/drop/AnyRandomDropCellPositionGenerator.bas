@@ -62,7 +62,7 @@ FUNCTION AnyRandomDropCellPositionGenerator__new_0&&
     AnyRandomDropCellPositionGenerator__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AnyRandomDropCellPositionGenerator__m_update_2__pOO&& (this AS _INTEGER64, p_allBinaryGameLayerManager AS _INTEGER64, p_geographicMapInterface AS _INTEGER64)
+FUNCTION AnyRandomDropCellPositionGenerator__m_update_2__pOO__xAllBinaryGameLayerManager_BasicGeographicMap&& (this AS _INTEGER64, p_allBinaryGameLayerManager AS _INTEGER64, p_geographicMapInterface AS _INTEGER64)
     DIM l_allBinaryGameLayerManager AS _INTEGER64
     DIM l_geographicMapInterface AS _INTEGER64
     DIM l_basicGeographicMapCellPositionFactory AS _INTEGER64
@@ -79,22 +79,22 @@ FUNCTION AnyRandomDropCellPositionGenerator__m_update_2__pOO&& (this AS _INTEGER
         jdis = AnyRandomDropCellPositionGenerator__uset_geographicMapInterface((this), (l_geographicMapInterface))
         l_basicGeographicMapCellPositionFactory = jm_getGeographicMapCellPositionFactory_0((l_geographicMapInterface))
         IF (jexc <> 0) THEN
-            AnyRandomDropCellPositionGenerator__m_update_2__pOO = 0
+            AnyRandomDropCellPositionGenerator__m_update_2__pOO__xAllBinaryGameLayerManager_BasicGeographicMap = 0
             EXIT FUNCTION
         END IF
         l_randomFactory = MyRandomFactory__s_getInstance_0
         IF (jexc <> 0) THEN
-            AnyRandomDropCellPositionGenerator__m_update_2__pOO = 0
+            AnyRandomDropCellPositionGenerator__m_update_2__pOO__xAllBinaryGameLayerManager_BasicGeographicMap = 0
             EXIT FUNCTION
         END IF
         l_tiledLayer = jm_getAllBinaryTiledLayer_0((l_geographicMapInterface))
         IF (jexc <> 0) THEN
-            AnyRandomDropCellPositionGenerator__m_update_2__pOO = 0
+            AnyRandomDropCellPositionGenerator__m_update_2__pOO__xAllBinaryGameLayerManager_BasicGeographicMap = 0
             EXIT FUNCTION
         END IF
         l_total = ji((jm_getColumns_0((l_tiledLayer)) * jm_getRows_0((l_tiledLayer))))
         IF (jexc <> 0) THEN
-            AnyRandomDropCellPositionGenerator__m_update_2__pOO = 0
+            AnyRandomDropCellPositionGenerator__m_update_2__pOO__xAllBinaryGameLayerManager_BasicGeographicMap = 0
             EXIT FUNCTION
         END IF
         l_randomColumn = 0
@@ -120,24 +120,24 @@ FUNCTION AnyRandomDropCellPositionGenerator__m_update_2__pOO&& (this AS _INTEGER
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_isDropAllowedAt_1__hO((this), (l_geographicMapCellPosition)) <> 0) THEN
-                jdis = jm_add_1__hO(AnyRandomDropCellPositionGenerator__uget_list((this)), (l_geographicMapCellPosition))
+            IF (jm_isDropAllowedAt_1__hO__xGeographicMapCellPosition((this), (l_geographicMapCellPosition)) <> 0) THEN
+                jdis = jm_add_1__hO__xGeographicMapCellPosition(AnyRandomDropCellPositionGenerator__uget_list((this)), (l_geographicMapCellPosition))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            AnyRandomDropCellPositionGenerator__m_update_2__pOO = 0
+            AnyRandomDropCellPositionGenerator__m_update_2__pOO__xAllBinaryGameLayerManager_BasicGeographicMap = 0
             EXIT FUNCTION
         END IF
-    AnyRandomDropCellPositionGenerator__m_update_2__pOO = 0
+    AnyRandomDropCellPositionGenerator__m_update_2__pOO__xAllBinaryGameLayerManager_BasicGeographicMap = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AnyRandomDropCellPositionGenerator__m_processTick_1__pO&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
+FUNCTION AnyRandomDropCellPositionGenerator__m_processTick_1__pO__xAllBinaryLayerManager&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
     DIM l_allBinaryLayerManager AS _INTEGER64
     l_allBinaryLayerManager = p_allBinaryLayerManager
-    AnyRandomDropCellPositionGenerator__m_processTick_1__pO = 0
+    AnyRandomDropCellPositionGenerator__m_processTick_1__pO__xAllBinaryLayerManager = 0
     EXIT FUNCTION
 END FUNCTION
 

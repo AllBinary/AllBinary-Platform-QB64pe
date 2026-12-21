@@ -72,18 +72,18 @@ FUNCTION AbTransformer__m_getTransformInfoInterface_0&& (this AS _INTEGER64)
     AbTransformer__m_getTransformInfoInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AbTransformer__m_setInputStream_1__pO&& (this AS _INTEGER64, p_inputStream AS _INTEGER64)
+FUNCTION AbTransformer__m_setInputStream_1__pO__xInputStream&& (this AS _INTEGER64, p_inputStream AS _INTEGER64)
     DIM l_inputStream AS _INTEGER64
     l_inputStream = p_inputStream
         jdis = AbTransformer__uset_inputStream((this), (l_inputStream))
-    AbTransformer__m_setInputStream_1__pO = 0
+    AbTransformer__m_setInputStream_1__pO__xInputStream = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AbTransformer__m_setURIResolver_1__pO&& (this AS _INTEGER64, p_uriResolver AS _INTEGER64)
+FUNCTION AbTransformer__m_setURIResolver_1__pO__xURIResolver&& (this AS _INTEGER64, p_uriResolver AS _INTEGER64)
     DIM l_uriResolver AS _INTEGER64
     l_uriResolver = p_uriResolver
         jdis = AbTransformer__uset_uriResolver((this), (l_uriResolver))
-    AbTransformer__m_setURIResolver_1__pO = 0
+    AbTransformer__m_setURIResolver_1__pO__xURIResolver = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbTransformer__m_getInputStream_0&& (this AS _INTEGER64)

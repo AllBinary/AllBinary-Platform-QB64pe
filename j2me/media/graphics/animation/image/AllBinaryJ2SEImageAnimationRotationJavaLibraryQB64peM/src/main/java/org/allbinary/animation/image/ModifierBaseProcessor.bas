@@ -71,7 +71,7 @@ FUNCTION ModifierBaseProcessor__s_getInstance_0&&
     ModifierBaseProcessor__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ModifierBaseProcessor__m_updateColor_5__pOOOIO&& (this AS _INTEGER64, p_imageModifierUtil AS _INTEGER64, p_originalImage AS _INTEGER64, p_imageToShow AS _INTEGER64, p_index AS _INTEGER64, p_basicColor AS _INTEGER64)
+FUNCTION ModifierBaseProcessor__m_updateColor_5__pOOOIO__xImageModifierUtil_Image_Image_int_BasicColor&& (this AS _INTEGER64, p_imageModifierUtil AS _INTEGER64, p_originalImage AS _INTEGER64, p_imageToShow AS _INTEGER64, p_index AS _INTEGER64, p_basicColor AS _INTEGER64)
     DIM l_imageModifierUtil AS _INTEGER64
     DIM l_originalImage AS _INTEGER64
     DIM l_imageToShow AS _INTEGER64
@@ -82,10 +82,10 @@ FUNCTION ModifierBaseProcessor__m_updateColor_5__pOOOIO&& (this AS _INTEGER64, p
     l_imageToShow = p_imageToShow
     l_index = p_index
     l_basicColor = p_basicColor
-    ModifierBaseProcessor__m_updateColor_5__pOOOIO = 0
+    ModifierBaseProcessor__m_updateColor_5__pOOOIO__xImageModifierUtil_Image_Image_int_BasicColor = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ModifierBaseProcessor__m_updateAlpha_5__pOOOII&& (this AS _INTEGER64, p_imageModifierUtil AS _INTEGER64, p_originalImage AS _INTEGER64, p_imageToShow AS _INTEGER64, p_index AS _INTEGER64, p_alpha AS _INTEGER64)
+FUNCTION ModifierBaseProcessor__m_updateAlpha_5__pOOOII__xImageModifierUtil_Image_Image_int_int&& (this AS _INTEGER64, p_imageModifierUtil AS _INTEGER64, p_originalImage AS _INTEGER64, p_imageToShow AS _INTEGER64, p_index AS _INTEGER64, p_alpha AS _INTEGER64)
     DIM l_imageModifierUtil AS _INTEGER64
     DIM l_originalImage AS _INTEGER64
     DIM l_imageToShow AS _INTEGER64
@@ -96,7 +96,7 @@ FUNCTION ModifierBaseProcessor__m_updateAlpha_5__pOOOII&& (this AS _INTEGER64, p
     l_imageToShow = p_imageToShow
     l_index = p_index
     l_alpha = p_alpha
-    ModifierBaseProcessor__m_updateAlpha_5__pOOOII = 0
+    ModifierBaseProcessor__m_updateAlpha_5__pOOOII__xImageModifierUtil_Image_Image_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 

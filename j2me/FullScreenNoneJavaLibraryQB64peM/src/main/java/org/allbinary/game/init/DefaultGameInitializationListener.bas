@@ -64,7 +64,7 @@ FUNCTION DefaultGameInitializationListener__init_0&& (this AS _INTEGER64)
             DefaultGameInitializationListener__init_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addListenerInterface_1__hO((l_gameInitializedEventHandler), (this))
+        jdis = jm_addListenerInterface_1__hO__xGameInitializedListenerInterface((l_gameInitializedEventHandler), (this))
         IF (jexc <> 0) THEN
             DefaultGameInitializationListener__init_0 = 0
             EXIT FUNCTION
@@ -84,18 +84,18 @@ FUNCTION DefaultGameInitializationListener__new_0&&
     DefaultGameInitializationListener__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DefaultGameInitializationListener__m_onEvent_1__pO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
+FUNCTION DefaultGameInitializationListener__m_onEvent_1__pO__xAllBinaryEventObject&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     l_eventObject = p_eventObject
         jdis = ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0), (this))
         IF (jexc <> 0) THEN
-            DefaultGameInitializationListener__m_onEvent_1__pO = 0
+            DefaultGameInitializationListener__m_onEvent_1__pO__xAllBinaryEventObject = 0
             EXIT FUNCTION
         END IF
-    DefaultGameInitializationListener__m_onEvent_1__pO = 0
+    DefaultGameInitializationListener__m_onEvent_1__pO__xAllBinaryEventObject = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DefaultGameInitializationListener__m_onGameInitialized_1__pO&& (this AS _INTEGER64, p_gameInitializedEvent AS _INTEGER64)
+FUNCTION DefaultGameInitializationListener__m_onGameInitialized_1__pO__xGameInitializedEvent&& (this AS _INTEGER64, p_gameInitializedEvent AS _INTEGER64)
     DIM l_gameInitializedEvent AS _INTEGER64
     DIM l_ON_GAME_INITIALIZED AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
@@ -104,7 +104,7 @@ FUNCTION DefaultGameInitializationListener__m_onGameInitialized_1__pO&& (this AS
         l_ON_GAME_INITIALIZED = jr_str("onGameInitialized")
         l_commonStrings = CommonStrings__s_getInstance_0
         IF (jexc <> 0) THEN
-            DefaultGameInitializationListener__m_onGameInitialized_1__pO = 0
+            DefaultGameInitializationListener__m_onGameInitialized_1__pO__xGameInitializedEvent = 0
             EXIT FUNCTION
         END IF
         DO
@@ -144,15 +144,15 @@ FUNCTION DefaultGameInitializationListener__m_onGameInitialized_1__pO&& (this AS
             jexc = 0
             jdis = jm_put_4__hSOSU(DefaultGameInitializationListener__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), (l_ON_GAME_INITIALIZED), (l_e))
             IF (jexc <> 0) THEN
-                DefaultGameInitializationListener__m_onGameInitialized_1__pO = 0
+                DefaultGameInitializationListener__m_onGameInitialized_1__pO__xGameInitializedEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            DefaultGameInitializationListener__m_onGameInitialized_1__pO = 0
+            DefaultGameInitializationListener__m_onGameInitialized_1__pO__xGameInitializedEvent = 0
             EXIT FUNCTION
         END IF
-    DefaultGameInitializationListener__m_onGameInitialized_1__pO = 0
+    DefaultGameInitializationListener__m_onGameInitialized_1__pO__xGameInitializedEvent = 0
     EXIT FUNCTION
 END FUNCTION
 

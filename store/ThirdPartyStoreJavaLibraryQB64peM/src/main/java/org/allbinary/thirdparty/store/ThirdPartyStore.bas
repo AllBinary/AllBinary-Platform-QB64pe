@@ -56,10 +56,10 @@ FUNCTION ThirdPartyStore__new_1&& (p_name AS _INTEGER64)
     ThirdPartyStore__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ThirdPartyStore__m_authorize_1__pO&& (this AS _INTEGER64, p_clientInformationInterface AS _INTEGER64)
+FUNCTION ThirdPartyStore__m_authorize_1__pO__xAbeClientInformationInterface&& (this AS _INTEGER64, p_clientInformationInterface AS _INTEGER64)
     DIM l_clientInformationInterface AS _INTEGER64
     l_clientInformationInterface = p_clientInformationInterface
-    ThirdPartyStore__m_authorize_1__pO = 0
+    ThirdPartyStore__m_authorize_1__pO__xAbeClientInformationInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ThirdPartyStore__m_isAuthorized_0&& (this AS _INTEGER64)

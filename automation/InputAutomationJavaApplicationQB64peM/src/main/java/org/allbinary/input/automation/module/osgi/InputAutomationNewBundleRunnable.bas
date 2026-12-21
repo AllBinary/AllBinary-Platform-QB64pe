@@ -123,10 +123,10 @@ FUNCTION InputAutomationNewBundleRunnable__new_1&& (p_inputAutomationBundleActiv
     InputAutomationNewBundleRunnable__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationNewBundleRunnable__m_setThread_1__pO&& (this AS _INTEGER64, p_thread AS _INTEGER64)
+FUNCTION InputAutomationNewBundleRunnable__m_setThread_1__pO__xThread&& (this AS _INTEGER64, p_thread AS _INTEGER64)
     DIM l_thread AS _INTEGER64
     l_thread = p_thread
-    InputAutomationNewBundleRunnable__m_setThread_1__pO = 0
+    InputAutomationNewBundleRunnable__m_setThread_1__pO__xThread = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputAutomationNewBundleRunnable__m_isRunning_0&& (this AS _INTEGER64)
@@ -175,7 +175,7 @@ FUNCTION InputAutomationNewBundleRunnable__m_updateModules_0&& (this AS _INTEGER
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
-            l_bundle = jm_install_1__hO((this), jm_get_1__hI((l_list), (l_index)))
+            l_bundle = jm_install_1__hO__xURL((this), jm_get_1__hI((l_list), (l_index)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -265,7 +265,7 @@ FUNCTION InputAutomationNewBundleRunnable__m_getAllJarSymbolicNameHashMap_0&& (t
                         EXIT DO
                     END IF
                     IF (l_symbolicName <> 0) THEN
-                        jdis = jm_put_2__hSO((l_hashMap), (l_symbolicName), URL__new_1(jr_concat(InputAutomationNewBundleRunnable__sget_FILE, jm_getAbsolutePath_0((l_file)))))
+                        jdis = jm_put_2__hSO__xString_URL((l_hashMap), (l_symbolicName), URL__new_1(jr_concat(InputAutomationNewBundleRunnable__sget_FILE, jm_getAbsolutePath_0((l_file)))))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -325,7 +325,7 @@ FUNCTION InputAutomationNewBundleRunnable__m_getJarModuleFileBasicArrayList_0&& 
             InputAutomationNewBundleRunnable__m_getJarModuleFileBasicArrayList_0 = 0
             EXIT FUNCTION
         END IF
-        InputAutomationNewBundleRunnable__m_getJarModuleFileBasicArrayList_0 = jm_search_2__hOU(SubDirectory__s_getInstance_0, (l_jarFileFilter), FileWrapperUtil__s_wrapFile_1__hO((l_file)))
+        InputAutomationNewBundleRunnable__m_getJarModuleFileBasicArrayList_0 = jm_search_2__hOU(SubDirectory__s_getInstance_0, (l_jarFileFilter), FileWrapperUtil__s_wrapFile_1__hO__xFile((l_file)))
         EXIT FUNCTION
     InputAutomationNewBundleRunnable__m_getJarModuleFileBasicArrayList_0 = 0
     EXIT FUNCTION
@@ -517,23 +517,23 @@ FUNCTION InputAutomationNewBundleRunnable__m_findNewModules_0&& (this AS _INTEGE
     InputAutomationNewBundleRunnable__m_findNewModules_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationNewBundleRunnable__m_install_1__pO&& (this AS _INTEGER64, p_url AS _INTEGER64)
+FUNCTION InputAutomationNewBundleRunnable__m_install_1__pO__xURL&& (this AS _INTEGER64, p_url AS _INTEGER64)
     DIM l_url AS _INTEGER64
     DIM l_bundleContext AS _INTEGER64
     l_url = p_url
         jdis = jm_putF_3__hSOS(InputAutomationNewBundleRunnable__uget_logUtil((this)), jr_concat(jgetf_START(CommonLabels__s_getInstance_0), jr_strOf((l_url))), (this), jr_str("install"))
         IF (jexc <> 0) THEN
-            InputAutomationNewBundleRunnable__m_install_1__pO = 0
+            InputAutomationNewBundleRunnable__m_install_1__pO__xURL = 0
             EXIT FUNCTION
         END IF
         l_bundleContext = InputAutomationBundleActivator__s_getBundleContext_0
         IF (jexc <> 0) THEN
-            InputAutomationNewBundleRunnable__m_install_1__pO = 0
+            InputAutomationNewBundleRunnable__m_install_1__pO__xURL = 0
             EXIT FUNCTION
         END IF
-        InputAutomationNewBundleRunnable__m_install_1__pO = jm_installBundle_1__hS((l_bundleContext), jm_toString_0((l_url)))
+        InputAutomationNewBundleRunnable__m_install_1__pO__xURL = jm_installBundle_1__hS((l_bundleContext), jm_toString_0((l_url)))
         EXIT FUNCTION
-    InputAutomationNewBundleRunnable__m_install_1__pO = 0
+    InputAutomationNewBundleRunnable__m_install_1__pO__xURL = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputAutomationNewBundleRunnable__m_run_0&& (this AS _INTEGER64)

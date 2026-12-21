@@ -51,7 +51,7 @@ FUNCTION TopViewCharacterBehavior__new_0&&
     TopViewCharacterBehavior__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TopViewCharacterBehavior__m_terrainEvent_6__pOOIIAO&& (this AS _INTEGER64, p_layer AS _INTEGER64, p_direction AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64, p_geographicMapInterfaceArray AS _INTEGER64, p_geographicMapCellPosition AS _INTEGER64)
+FUNCTION TopViewCharacterBehavior__m_terrainEvent_6__pOOIIAO__xAllBinaryLayer_Direction_int_int_BasicGeographicMapA_GeographicMapCellPosition&& (this AS _INTEGER64, p_layer AS _INTEGER64, p_direction AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64, p_geographicMapInterfaceArray AS _INTEGER64, p_geographicMapCellPosition AS _INTEGER64)
     DIM l_layer AS _INTEGER64
     DIM l_direction AS _INTEGER64
     DIM l_x AS _INTEGER64
@@ -64,10 +64,10 @@ FUNCTION TopViewCharacterBehavior__m_terrainEvent_6__pOOIIAO&& (this AS _INTEGER
     l_y = p_y
     l_geographicMapInterfaceArray = p_geographicMapInterfaceArray
     l_geographicMapCellPosition = p_geographicMapCellPosition
-    TopViewCharacterBehavior__m_terrainEvent_6__pOOIIAO = 0
+    TopViewCharacterBehavior__m_terrainEvent_6__pOOIIAO__xAllBinaryLayer_Direction_int_int_BasicGeographicMapA_GeographicMapCellPosition = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TopViewCharacterBehavior__m_terrainMove_4__pOAII&& (this AS _INTEGER64, p_layer AS _INTEGER64, p_geographicMapInterfaceArray AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION TopViewCharacterBehavior__m_terrainMove_4__pOAII__xAllBinaryLayer_BasicGeographicMapA_int_int&& (this AS _INTEGER64, p_layer AS _INTEGER64, p_geographicMapInterfaceArray AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_layer AS _INTEGER64
     DIM l_geographicMapInterfaceArray AS _INTEGER64
     DIM l_x AS _INTEGER64
@@ -76,10 +76,10 @@ FUNCTION TopViewCharacterBehavior__m_terrainMove_4__pOAII&& (this AS _INTEGER64,
     l_geographicMapInterfaceArray = p_geographicMapInterfaceArray
     l_x = p_x
     l_y = p_y
-    TopViewCharacterBehavior__m_terrainMove_4__pOAII = 0
+    TopViewCharacterBehavior__m_terrainMove_4__pOAII__xAllBinaryLayer_BasicGeographicMapA_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TopViewCharacterBehavior__m_hasSolidBlock_2__pAA&& (this AS _INTEGER64, p_geographicMapInterfaceArray AS _INTEGER64, p_geographicMapCellTypeArray AS _INTEGER64)
+FUNCTION TopViewCharacterBehavior__m_hasSolidBlock_2__pAA__xBasicGeographicMapA_GeographicMapCellTypeA&& (this AS _INTEGER64, p_geographicMapInterfaceArray AS _INTEGER64, p_geographicMapCellTypeArray AS _INTEGER64)
     DIM l_geographicMapInterfaceArray AS _INTEGER64
     DIM l_geographicMapCellTypeArray AS _INTEGER64
     DIM l_size AS _INTEGER64
@@ -106,17 +106,17 @@ FUNCTION TopViewCharacterBehavior__m_hasSolidBlock_2__pAA&& (this AS _INTEGER64,
                 EXIT DO
             END IF
             IF (jm_isType_1__hO(jgetf_BLOCK_CELL_TYPE((l_basicTopViewGeographicMapCellTypeFactory)), jr_aget((l_geographicMapCellTypeArray), (l_index))) <> 0) THEN
-                TopViewCharacterBehavior__m_hasSolidBlock_2__pAA = 1
+                TopViewCharacterBehavior__m_hasSolidBlock_2__pAA__xBasicGeographicMapA_GeographicMapCellTypeA = 1
                 EXIT FUNCTION
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            TopViewCharacterBehavior__m_hasSolidBlock_2__pAA = 0
+            TopViewCharacterBehavior__m_hasSolidBlock_2__pAA__xBasicGeographicMapA_GeographicMapCellTypeA = 0
             EXIT FUNCTION
         END IF
-        TopViewCharacterBehavior__m_hasSolidBlock_2__pAA = 0
+        TopViewCharacterBehavior__m_hasSolidBlock_2__pAA__xBasicGeographicMapA_GeographicMapCellTypeA = 0
         EXIT FUNCTION
-    TopViewCharacterBehavior__m_hasSolidBlock_2__pAA = 0
+    TopViewCharacterBehavior__m_hasSolidBlock_2__pAA__xBasicGeographicMapA_GeographicMapCellTypeA = 0
     EXIT FUNCTION
 END FUNCTION
 

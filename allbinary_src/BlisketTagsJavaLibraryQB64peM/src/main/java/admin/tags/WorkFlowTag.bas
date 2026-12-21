@@ -37,12 +37,12 @@ FUNCTION WorkFlowTag__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = WorkFlowTag__initFields((this))
-        jdis = jm_setTagHelperFactory_1__hO((this), WorkFlowHelperFactory__new_0)
+        jdis = jm_setTagHelperFactory_1__hO__xWorkFlowHelperFactory((this), WorkFlowHelperFactory__new_0)
         IF (jexc <> 0) THEN
             WorkFlowTag__init_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setTagRequestHelperFactory_1__hO((this), WorkFlowHelperFactory__new_0)
+        jdis = jm_setTagRequestHelperFactory_1__hO__xWorkFlowHelperFactory((this), WorkFlowHelperFactory__new_0)
         IF (jexc <> 0) THEN
             WorkFlowTag__init_0 = 0
             EXIT FUNCTION

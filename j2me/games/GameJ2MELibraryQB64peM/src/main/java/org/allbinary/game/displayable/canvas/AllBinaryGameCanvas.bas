@@ -420,7 +420,7 @@ FUNCTION AllBinaryGameCanvas__init_5&& (this AS _INTEGER64, p_commandListener AS
             EXIT FUNCTION
         END IF
         jdis = AllBinaryGameCanvas__uset_gameInitializationInterfaceFactoryInterface((this), (l_gameInitializationInterfaceFactoryInterface))
-        jdis = jm_init_2__hOZ((this), (l_gameLayerManager), (l_buffered))
+        jdis = jm_init_2__hOZ__xAllBinaryGameLayerManager_boolean((this), (l_gameLayerManager), (l_buffered))
         IF (jexc <> 0) THEN
             AllBinaryGameCanvas__init_5 = 0
             EXIT FUNCTION
@@ -484,7 +484,7 @@ FUNCTION AllBinaryGameCanvas__new_5&& (p_commandListener AS _INTEGER64, p_gameLa
     AllBinaryGameCanvas__new_5 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryGameCanvas__m_updateMeasurement_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION AllBinaryGameCanvas__m_updateMeasurement_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_font AS _INTEGER64
     DIM l_popupMenuRectangle AS _INTEGER64
@@ -497,7 +497,7 @@ FUNCTION AllBinaryGameCanvas__m_updateMeasurement_1__pO&& (this AS _INTEGER64, p
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_putF_3__hSOS(AllBinaryGameCanvas__uget_logUtil((this)), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jgetf_START(AllBinaryGameCanvas__uget_commonStrings((this)))), jgetf_FD_WIDTH(AllBinaryGameCanvas__uget_canvasStrings((this)))), MyFontProcessor__s_defaultCharWidth_1__hO((l_font))), jgetf_FD_HEIGHT(AllBinaryGameCanvas__uget_canvasStrings((this)))), jm_getHeight_0((l_font)))), (this), jgetf_UPDATE_MEASUREMENT(AllBinaryGameCanvas__uget_canvasStrings((this))))
+            jdis = jm_putF_3__hSOS(AllBinaryGameCanvas__uget_logUtil((this)), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jgetf_START(AllBinaryGameCanvas__uget_commonStrings((this)))), jgetf_FD_WIDTH(AllBinaryGameCanvas__uget_canvasStrings((this)))), MyFontProcessor__s_defaultCharWidth_1__hO__xFont((l_font))), jgetf_FD_HEIGHT(AllBinaryGameCanvas__uget_canvasStrings((this)))), jm_getHeight_0((l_font)))), (this), jgetf_UPDATE_MEASUREMENT(AllBinaryGameCanvas__uget_canvasStrings((this))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -505,7 +505,7 @@ FUNCTION AllBinaryGameCanvas__m_updateMeasurement_1__pO&& (this AS _INTEGER64, p
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_updateMeasurement_1__hO(AllBinaryGameCanvas__uget_myFormUtil((this)), (l_graphics))
+            jdis = jm_updateMeasurement_1__hO__xGraphics(AllBinaryGameCanvas__uget_myFormUtil((this)), (l_graphics))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -517,7 +517,7 @@ FUNCTION AllBinaryGameCanvas__m_updateMeasurement_1__pO&& (this AS _INTEGER64, p
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_init_1__hO((l_basicPopupMenuPaintable), (l_popupMenuRectangle))
+            jdis = jm_init_1__hO__xRectangle((l_basicPopupMenuPaintable), (l_popupMenuRectangle))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -526,7 +526,7 @@ FUNCTION AllBinaryGameCanvas__m_updateMeasurement_1__pO&& (this AS _INTEGER64, p
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_init_1__hO((l_popupMenuInputProcessor), (l_popupMenuRectangle))
+                jdis = jm_init_1__hO__xRectangle((l_popupMenuInputProcessor), (l_popupMenuRectangle))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -542,15 +542,15 @@ FUNCTION AllBinaryGameCanvas__m_updateMeasurement_1__pO&& (this AS _INTEGER64, p
             jexc = 0
             jdis = jm_put_4__hSOSU(AllBinaryGameCanvas__uget_logUtil((this)), jgetf_EXCEPTION(AllBinaryGameCanvas__uget_commonStrings((this))), (this), jgetf_ON_DISPLAY_CHANGE_EVENT(AllBinaryGameCanvas__uget_canvasStrings((this))), (l_e))
             IF (jexc <> 0) THEN
-                AllBinaryGameCanvas__m_updateMeasurement_1__pO = 0
+                AllBinaryGameCanvas__m_updateMeasurement_1__pO__xGraphics = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_updateMeasurement_1__pO = 0
+            AllBinaryGameCanvas__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    AllBinaryGameCanvas__m_updateMeasurement_1__pO = 0
+    AllBinaryGameCanvas__m_updateMeasurement_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryGameCanvas__m_getInGameMenuBehavior_0&& (this AS _INTEGER64)
@@ -576,18 +576,18 @@ FUNCTION AllBinaryGameCanvas__m_setCurrentThread_0&& (this AS _INTEGER64)
     AllBinaryGameCanvas__m_setCurrentThread_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryGameCanvas__m_onEvent_1__pO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
+FUNCTION AllBinaryGameCanvas__m_onEvent_1__pO__xAllBinaryEventObject&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     l_eventObject = p_eventObject
         jdis = ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0), (this))
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_onEvent_1__pO = 0
+            AllBinaryGameCanvas__m_onEvent_1__pO__xAllBinaryEventObject = 0
             EXIT FUNCTION
         END IF
-    AllBinaryGameCanvas__m_onEvent_1__pO = 0
+    AllBinaryGameCanvas__m_onEvent_1__pO__xAllBinaryEventObject = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryGameCanvas__m_onDisplayChangeEvent_1__pO&& (this AS _INTEGER64, p_displayChangeEvent AS _INTEGER64)
+FUNCTION AllBinaryGameCanvas__m_onDisplayChangeEvent_1__pO__xDisplayChangeEvent&& (this AS _INTEGER64, p_displayChangeEvent AS _INTEGER64)
     DIM l_displayChangeEvent AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_displayChangeEvent = p_displayChangeEvent
@@ -608,46 +608,46 @@ FUNCTION AllBinaryGameCanvas__m_onDisplayChangeEvent_1__pO&& (this AS _INTEGER64
             jexc = 0
             jdis = jm_put_4__hSOSU(AllBinaryGameCanvas__uget_logUtil((this)), jgetf_EXCEPTION(AllBinaryGameCanvas__uget_commonStrings((this))), (this), jgetf_ON_DISPLAY_CHANGE_EVENT(AllBinaryGameCanvas__uget_canvasStrings((this))), (l_e))
             IF (jexc <> 0) THEN
-                AllBinaryGameCanvas__m_onDisplayChangeEvent_1__pO = 0
+                AllBinaryGameCanvas__m_onDisplayChangeEvent_1__pO__xDisplayChangeEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_onDisplayChangeEvent_1__pO = 0
+            AllBinaryGameCanvas__m_onDisplayChangeEvent_1__pO__xDisplayChangeEvent = 0
             EXIT FUNCTION
         END IF
-    AllBinaryGameCanvas__m_onDisplayChangeEvent_1__pO = 0
+    AllBinaryGameCanvas__m_onDisplayChangeEvent_1__pO__xDisplayChangeEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryGameCanvas__m_updateMenuFromEvent_1__pO&& (this AS _INTEGER64, p_displayChangeEvent AS _INTEGER64)
+FUNCTION AllBinaryGameCanvas__m_updateMenuFromEvent_1__pO__xDisplayChangeEvent&& (this AS _INTEGER64, p_displayChangeEvent AS _INTEGER64)
     DIM l_displayChangeEvent AS _INTEGER64
     DIM l_formType AS _INTEGER64
     DIM l_rectangle AS _INTEGER64
     l_displayChangeEvent = p_displayChangeEvent
         l_formType = jm_getFormType_0(FormTypeFactory__s_getInstance_0)
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_updateMenuFromEvent_1__pO = 0
+            AllBinaryGameCanvas__m_updateMenuFromEvent_1__pO__xDisplayChangeEvent = 0
             EXIT FUNCTION
         END IF
         l_rectangle = jm_createFormRectangle_0(AllBinaryGameCanvas__uget_formUtil((this)))
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_updateMenuFromEvent_1__pO = 0
+            AllBinaryGameCanvas__m_updateMenuFromEvent_1__pO__xDisplayChangeEvent = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_init_2__hOO(AllBinaryGameCanvas__uget_menuForm((this)), (l_rectangle), (l_formType))
+        jdis = jm_init_2__hOO__xRectangle_FormType(AllBinaryGameCanvas__uget_menuForm((this)), (l_rectangle), (l_formType))
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_updateMenuFromEvent_1__pO = 0
+            AllBinaryGameCanvas__m_updateMenuFromEvent_1__pO__xDisplayChangeEvent = 0
             EXIT FUNCTION
         END IF
         IF (AllBinaryGameCanvas__uget_currentTouchInputFactory((this)) <> NoButtonsTouchInputFactory__s_getInstance_0) THEN
             jdis = jm_toggle_2__hZU(AllBinaryGameCanvas__uget_touchButtonFactory((this)), jm_isPaused_0((this)), jm_getList_0(AllBinaryGameCanvas__uget_currentTouchInputFactory((this))))
             IF (jexc <> 0) THEN
-                AllBinaryGameCanvas__m_updateMenuFromEvent_1__pO = 0
+                AllBinaryGameCanvas__m_updateMenuFromEvent_1__pO__xDisplayChangeEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
         jdis = AllBinaryGameCanvas__uset_myFontProcessor((this), AllBinaryGameCanvas__uget_updateMyFontProcessor((this)))
-    AllBinaryGameCanvas__m_updateMenuFromEvent_1__pO = 0
+    AllBinaryGameCanvas__m_updateMenuFromEvent_1__pO__xDisplayChangeEvent = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryGameCanvas__m_processSleep_0&& (this AS _INTEGER64)
@@ -690,12 +690,12 @@ FUNCTION AllBinaryGameCanvas__m_initPopupMenu_0&& (this AS _INTEGER64)
                 EXIT FUNCTION
             END IF
             IF (jm_isFeature_1__hU((l_features), jgetf_TOUCH_ENABLED(AllBinaryGameCanvas__uget_touchFeatureFactory((this)))) <> 0) THEN
-                jdis = jm_setOpenMenuPaintable_1__hO((this), BasicPopupMenuPaintable__new_3((l_popupMenuRectangle), jm_getBackgroundBasicColor_0(AllBinaryGameCanvas__uget_gameLayerManager((this))), jm_getForegroundBasicColor_0(AllBinaryGameCanvas__uget_gameLayerManager((this)))))
+                jdis = jm_setOpenMenuPaintable_1__hO__xBasicPopupMenuPaintable((this), BasicPopupMenuPaintable__new_3((l_popupMenuRectangle), jm_getBackgroundBasicColor_0(AllBinaryGameCanvas__uget_gameLayerManager((this))), jm_getForegroundBasicColor_0(AllBinaryGameCanvas__uget_gameLayerManager((this)))))
                 IF (jexc <> 0) THEN
                     AllBinaryGameCanvas__m_initPopupMenu_0 = 0
                     EXIT FUNCTION
                 END IF
-                jdis = jm_setPopupMenuInputProcessor_1__hO((this), PopupMenuInputProcessor__new_4(BasicArrayListD__new_0, (-1), (this), (l_popupMenuRectangle)))
+                jdis = jm_setPopupMenuInputProcessor_1__hO__xPopupMenuInputProcessor((this), PopupMenuInputProcessor__new_4(BasicArrayListD__new_0, (-1), (this), (l_popupMenuRectangle)))
                 IF (jexc <> 0) THEN
                     AllBinaryGameCanvas__m_initPopupMenu_0 = 0
                     EXIT FUNCTION
@@ -798,7 +798,7 @@ FUNCTION AllBinaryGameCanvas__m_initMenu2_0&& (this AS _INTEGER64)
             EXIT FUNCTION
         END IF
         IF (l_scrollSelectionForm <> ScrollSelectionFormNoneFactory__s_getInstance_0) THEN
-            jdis = jm_setFormPaintable_1__hO((this), FormPaintable__new_1((l_scrollSelectionForm)))
+            jdis = jm_setFormPaintable_1__hO__xFormPaintable((this), FormPaintable__new_1((l_scrollSelectionForm)))
             IF (jexc <> 0) THEN
                 AllBinaryGameCanvas__m_initMenu2_0 = 0
                 EXIT FUNCTION
@@ -845,7 +845,7 @@ FUNCTION AllBinaryGameCanvas__m_updateMenu2_0&& (this AS _INTEGER64)
     DIM l_items AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N112161 AS _INTEGER64
+    DIM jfirst_N112531 AS _INTEGER64
     DIM l_formType AS _INTEGER64
     DIM l_rectangle AS _INTEGER64
         l_scrollSelectionForm = jm_getMenuForm_0((this))
@@ -876,12 +876,12 @@ FUNCTION AllBinaryGameCanvas__m_updateMenu2_0&& (this AS _INTEGER64)
         l_size = jr_alen((l_items))
         
             l_index = 0
-            jfirst_N112161 = -1
+            jfirst_N112531 = -1
             DO
-                IF (NOT jfirst_N112161) THEN
+                IF (NOT jfirst_N112531) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N112161 = 0
+                jfirst_N112531 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -904,7 +904,7 @@ FUNCTION AllBinaryGameCanvas__m_updateMenu2_0&& (this AS _INTEGER64)
             AllBinaryGameCanvas__m_updateMenu2_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_init_2__hOO((l_scrollSelectionForm), (l_rectangle), (l_formType))
+        jdis = jm_init_2__hOO__xRectangle_FormType((l_scrollSelectionForm), (l_rectangle), (l_formType))
         IF (jexc <> 0) THEN
             AllBinaryGameCanvas__m_updateMenu2_0 = 0
             EXIT FUNCTION
@@ -1147,7 +1147,7 @@ FUNCTION AllBinaryGameCanvas__m_processorInit_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryGameCanvas__m_setProcessGameProcessorInit_0&& (this AS _INTEGER64)
-        jdis = jm_setProcessGameProcessor_1__hO((this), GameProcessor__new_1((this)))
+        jdis = jm_setProcessGameProcessor_1__hO__xGameProcessor((this), GameProcessor__new_1((this)))
         IF (jexc <> 0) THEN
             AllBinaryGameCanvas__m_setProcessGameProcessorInit_0 = 0
             EXIT FUNCTION
@@ -1164,7 +1164,7 @@ FUNCTION AllBinaryGameCanvas__m_initSpecialPaint_0&& (this AS _INTEGER64)
     AllBinaryGameCanvas__m_initSpecialPaint_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryGameCanvas__m_init_2__pOZ&& (this AS _INTEGER64, p_gameLayerManager AS _INTEGER64, p_buffered AS _INTEGER64)
+FUNCTION AllBinaryGameCanvas__m_init_2__pOZ__xAllBinaryGameLayerManager_boolean&& (this AS _INTEGER64, p_gameLayerManager AS _INTEGER64, p_buffered AS _INTEGER64)
     DIM l_gameLayerManager AS _INTEGER64
     DIM l_buffered AS _INTEGER64
     DIM l_BUFF_MESSAGE AS _INTEGER64
@@ -1173,104 +1173,104 @@ FUNCTION AllBinaryGameCanvas__m_init_2__pOZ&& (this AS _INTEGER64, p_gameLayerMa
     l_buffered = p_buffered
         jdis = jm_setStartTimeTNT_0(AllBinaryGameCanvas__uget_gameStateTimeHelper((this)))
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_init_2__pOZ = 0
+            AllBinaryGameCanvas__m_init_2__pOZ__xAllBinaryGameLayerManager_boolean = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setHighScoreSubmitted_1__hZ((this), 0)
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_init_2__pOZ = 0
+            AllBinaryGameCanvas__m_init_2__pOZ__xAllBinaryGameLayerManager_boolean = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setLayerManager_1__hO((this), (l_gameLayerManager))
+        jdis = jm_setLayerManager_1__hO__xAllBinaryGameLayerManager((this), (l_gameLayerManager))
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_init_2__pOZ = 0
+            AllBinaryGameCanvas__m_init_2__pOZ__xAllBinaryGameLayerManager_boolean = 0
             EXIT FUNCTION
         END IF
         IF (jnot((l_buffered)) <> 0) THEN
             l_BUFF_MESSAGE = jr_str("XXX Not Buffering Causes Concurrency Issues XXX")
             jdis = jm_putF_3__hSOS(AllBinaryGameCanvas__uget_logUtil((this)), (l_BUFF_MESSAGE), (this), jgetf_CONSTRUCTOR(AllBinaryGameCanvas__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
-                AllBinaryGameCanvas__m_init_2__pOZ = 0
+                AllBinaryGameCanvas__m_init_2__pOZ__xAllBinaryGameLayerManager_boolean = 0
                 EXIT FUNCTION
             END IF
         ELSE
             jdis = jthrow(Exception__new_1(jr_str("Buffering is disabled")))
             IF (jexc <> 0) THEN
-                AllBinaryGameCanvas__m_init_2__pOZ = 0
+                AllBinaryGameCanvas__m_init_2__pOZ__xAllBinaryGameLayerManager_boolean = 0
                 EXIT FUNCTION
             END IF
         END IF
         jdis = jm_setGameInputProcessor_1__hU((this), Processor__s_getInstance_0)
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_init_2__pOZ = 0
+            AllBinaryGameCanvas__m_init_2__pOZ__xAllBinaryGameLayerManager_boolean = 0
             EXIT FUNCTION
         END IF
         l_features = Features__s_getInstance_0
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_init_2__pOZ = 0
+            AllBinaryGameCanvas__m_init_2__pOZ__xAllBinaryGameLayerManager_boolean = 0
             EXIT FUNCTION
         END IF
         IF (jm_isFeature_1__hU((l_features), jgetf_CHEATING(GameFeatureFactory__s_getInstance_0)) <> 0) THEN
             jdis = AllBinaryGameCanvas__uset_isCheating((this), 1)
             jdis = AllBinaryGameCanvas__uset_cheatProcessor((this), CheatGameInputProcessor__new_1((this)))
             IF (jexc <> 0) THEN
-                AllBinaryGameCanvas__m_init_2__pOZ = 0
+                AllBinaryGameCanvas__m_init_2__pOZ__xAllBinaryGameLayerManager_boolean = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_addListener_1__hO(AllBinaryGameCanvas__uget_gameKeyEventHandler((this)), AllBinaryGameCanvas__uget_cheatProcessor((this)))
             IF (jexc <> 0) THEN
-                AllBinaryGameCanvas__m_init_2__pOZ = 0
+                AllBinaryGameCanvas__m_init_2__pOZ__xAllBinaryGameLayerManager_boolean = 0
                 EXIT FUNCTION
             END IF
         ELSE
             jdis = AllBinaryGameCanvas__uset_isCheating((this), 0)
             jdis = AllBinaryGameCanvas__uset_cheatProcessor((this), NoPlayerGameInput__s_getInstance_0)
             IF (jexc <> 0) THEN
-                AllBinaryGameCanvas__m_init_2__pOZ = 0
+                AllBinaryGameCanvas__m_init_2__pOZ__xAllBinaryGameLayerManager_boolean = 0
                 EXIT FUNCTION
             END IF
         END IF
         jdis = AllBinaryGameCanvas__uset_realEndGameProcessor((this), EndGameProcessor__new_1((this)))
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_init_2__pOZ = 0
+            AllBinaryGameCanvas__m_init_2__pOZ__xAllBinaryGameLayerManager_boolean = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setEndGameProcessor_1__hU((this), Processor__s_getInstance_0)
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_init_2__pOZ = 0
+            AllBinaryGameCanvas__m_init_2__pOZ__xAllBinaryGameLayerManager_boolean = 0
             EXIT FUNCTION
         END IF
         jdis = AllBinaryGameCanvas__uset_realStartIntermissionProcessor((this), StartIntermissionProcessor__new_1((this)))
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_init_2__pOZ = 0
+            AllBinaryGameCanvas__m_init_2__pOZ__xAllBinaryGameLayerManager_boolean = 0
             EXIT FUNCTION
         END IF
         jdis = AllBinaryGameCanvas__uset_startIntermissionProcessor((this), Processor__s_getInstance_0)
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_init_2__pOZ = 0
+            AllBinaryGameCanvas__m_init_2__pOZ__xAllBinaryGameLayerManager_boolean = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setEndGameStatePaintable_1__hO((this), EndGamePaintable__new_1((this)))
+        jdis = jm_setEndGameStatePaintable_1__hO__xEndGamePaintable((this), EndGamePaintable__new_1((this)))
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_init_2__pOZ = 0
+            AllBinaryGameCanvas__m_init_2__pOZ__xAllBinaryGameLayerManager_boolean = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setEndGamePaintable_1__hU((this), NullPaintable__s_getInstance_0)
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_init_2__pOZ = 0
+            AllBinaryGameCanvas__m_init_2__pOZ__xAllBinaryGameLayerManager_boolean = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setIntermissionPaintable_1__hU((this), NullPaintable__s_getInstance_0)
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_init_2__pOZ = 0
+            AllBinaryGameCanvas__m_init_2__pOZ__xAllBinaryGameLayerManager_boolean = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setListener_1__hO(jm_getStartIntermissionInterface_0((this)), (this))
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_init_2__pOZ = 0
+            AllBinaryGameCanvas__m_init_2__pOZ__xAllBinaryGameLayerManager_boolean = 0
             EXIT FUNCTION
         END IF
-    AllBinaryGameCanvas__m_init_2__pOZ = 0
+    AllBinaryGameCanvas__m_init_2__pOZ__xAllBinaryGameLayerManager_boolean = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryGameCanvas__m_notifyIntermission_1__pZ&& (this AS _INTEGER64, p_enable AS _INTEGER64)
@@ -1310,7 +1310,7 @@ FUNCTION AllBinaryGameCanvas__m_mediaInit_0&& (this AS _INTEGER64)
     AllBinaryGameCanvas__m_mediaInit_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryGameCanvas__m_initConfigurable_1__pO&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64)
+FUNCTION AllBinaryGameCanvas__m_initConfigurable_1__pO__xAbeClientInformationInterface&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64)
     DIM l_abeClientInformation AS _INTEGER64
     DIM l_progressCanvas AS _INTEGER64
     DIM l_gameFeatureFactory AS _INTEGER64
@@ -1321,115 +1321,115 @@ FUNCTION AllBinaryGameCanvas__m_initConfigurable_1__pO&& (this AS _INTEGER64, p_
     l_abeClientInformation = p_abeClientInformation
         l_progressCanvas = ProgressCanvasFactory__s_getInstance_0
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_initConfigurable_1__pO = 0
+            AllBinaryGameCanvas__m_initConfigurable_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
         jdis = jm_addNormalPortion_2__hIS((l_progressCanvas), 50, jr_str("Setting Configurables"))
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_initConfigurable_1__pO = 0
+            AllBinaryGameCanvas__m_initConfigurable_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
         jdis = jm_initGame_3__hOOO(GameInitializationUtil__s_getInstance_0, (l_abeClientInformation), (this), AllBinaryGameCanvas__uget_gameInitializationInterfaceFactoryInterface((this)))
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_initConfigurable_1__pO = 0
+            AllBinaryGameCanvas__m_initConfigurable_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
         l_gameFeatureFactory = GameFeatureFactory__s_getInstance_0
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_initConfigurable_1__pO = 0
+            AllBinaryGameCanvas__m_initConfigurable_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
         l_changedGameFeatureListener = ChangedGameFeatureListener__s_getInstance_0
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_initConfigurable_1__pO = 0
+            AllBinaryGameCanvas__m_initConfigurable_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
         IF (jm_isChangedFeature_1__hU((l_changedGameFeatureListener), jgetf_SOUND((l_gameFeatureFactory))) <> 0) THEN
             l_features = Features__s_getInstance_0
             IF (jexc <> 0) THEN
-                AllBinaryGameCanvas__m_initConfigurable_1__pO = 0
+                AllBinaryGameCanvas__m_initConfigurable_1__pO__xAbeClientInformationInterface = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_putF_3__hSOS(AllBinaryGameCanvas__uget_logUtil((this)), jm_toString_0(jm_appendboolean_1__hZ(jm_append_1__hS(StringMaker__new_0, jr_str("Sound Changing To: ")), jm_isFeature_1__hU((l_features), jgetf_SOUND((l_gameFeatureFactory))))), (this), jr_str("initConfigurable"))
             IF (jexc <> 0) THEN
-                AllBinaryGameCanvas__m_initConfigurable_1__pO = 0
+                AllBinaryGameCanvas__m_initConfigurable_1__pO__xAbeClientInformationInterface = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_mediaInit_0((this))
             IF (jexc <> 0) THEN
-                AllBinaryGameCanvas__m_initConfigurable_1__pO = 0
+                AllBinaryGameCanvas__m_initConfigurable_1__pO__xAbeClientInformationInterface = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_remove_1__hU((l_changedGameFeatureListener), jgetf_SOUND((l_gameFeatureFactory)))
             IF (jexc <> 0) THEN
-                AllBinaryGameCanvas__m_initConfigurable_1__pO = 0
+                AllBinaryGameCanvas__m_initConfigurable_1__pO__xAbeClientInformationInterface = 0
                 EXIT FUNCTION
             END IF
         END IF
         l_sensorFeatureFactory = SensorFeatureFactory__s_getInstance_0
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_initConfigurable_1__pO = 0
+            AllBinaryGameCanvas__m_initConfigurable_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
         IF (((jm_isChangedFeature_1__hU((l_changedGameFeatureListener), jgetf_ORIENTATION_SENSORS((l_sensorFeatureFactory))) <> 0) _ORELSE (jm_isChangedFeature_1__hU((l_changedGameFeatureListener), jgetf_NO_ORIENTATION((l_sensorFeatureFactory))) <> 0)) _ORELSE (jm_isChangedFeature_1__hU((l_changedGameFeatureListener), jgetf_SIMULATED_ORIENTATION_SENSORS((l_sensorFeatureFactory))) <> 0)) THEN
             jdis = jm_remove_1__hU((l_changedGameFeatureListener), jgetf_NO_ORIENTATION((l_sensorFeatureFactory)))
             IF (jexc <> 0) THEN
-                AllBinaryGameCanvas__m_initConfigurable_1__pO = 0
+                AllBinaryGameCanvas__m_initConfigurable_1__pO__xAbeClientInformationInterface = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_remove_1__hU((l_changedGameFeatureListener), jgetf_ORIENTATION_SENSORS((l_sensorFeatureFactory)))
             IF (jexc <> 0) THEN
-                AllBinaryGameCanvas__m_initConfigurable_1__pO = 0
+                AllBinaryGameCanvas__m_initConfigurable_1__pO__xAbeClientInformationInterface = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_remove_1__hU((l_changedGameFeatureListener), jgetf_SIMULATED_ORIENTATION_SENSORS((l_sensorFeatureFactory)))
             IF (jexc <> 0) THEN
-                AllBinaryGameCanvas__m_initConfigurable_1__pO = 0
+                AllBinaryGameCanvas__m_initConfigurable_1__pO__xAbeClientInformationInterface = 0
                 EXIT FUNCTION
             END IF
         END IF
         l_resourceLoadingLevelFactory = ResourceLoadingLevelFactory__s_getInstance_0
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_initConfigurable_1__pO = 0
+            AllBinaryGameCanvas__m_initConfigurable_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
         jdis = jm_loadResourceLoadingLevel_1__hU((this), jgetf_LOAD_GAME((l_resourceLoadingLevelFactory)))
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_initConfigurable_1__pO = 0
+            AllBinaryGameCanvas__m_initConfigurable_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
-    AllBinaryGameCanvas__m_initConfigurable_1__pO = 0
+    AllBinaryGameCanvas__m_initConfigurable_1__pO__xAbeClientInformationInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryGameCanvas__m_initApp_1__pO&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64)
+FUNCTION AllBinaryGameCanvas__m_initApp_1__pO__xAbeClientInformationInterface&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64)
     DIM l_abeClientInformation AS _INTEGER64
     l_abeClientInformation = p_abeClientInformation
-        jdis = jm_initConfigurable_1__hO((this), (l_abeClientInformation))
+        jdis = jm_initConfigurable_1__hO__xAbeClientInformationInterface((this), (l_abeClientInformation))
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_initApp_1__pO = 0
+            AllBinaryGameCanvas__m_initApp_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
         jdis = jm_processorInit_0((this))
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_initApp_1__pO = 0
+            AllBinaryGameCanvas__m_initApp_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
         jdis = jm_process_1__hO(AllBinaryGameCanvas__uget_sensorGameUpdateProcessor((this)), AllBinaryGameCanvas__uget_gameLayerManager((this)))
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_initApp_1__pO = 0
+            AllBinaryGameCanvas__m_initApp_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
         jdis = jm_sendNotifications_1__hO(AllBinaryGameCanvas__uget_sensorGameUpdateProcessor((this)), AllBinaryGameCanvas__uget_gameLayerManager((this)))
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_initApp_1__pO = 0
+            AllBinaryGameCanvas__m_initApp_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
         jdis = jm_initTouch_0((this))
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_initApp_1__pO = 0
+            AllBinaryGameCanvas__m_initApp_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
-    AllBinaryGameCanvas__m_initApp_1__pO = 0
+    AllBinaryGameCanvas__m_initApp_1__pO__xAbeClientInformationInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryGameCanvas__m_initTouch_0&& (this AS _INTEGER64)
@@ -1450,7 +1450,7 @@ FUNCTION AllBinaryGameCanvas__m_initTouch_0&& (this AS _INTEGER64)
             AllBinaryGameCanvas__m_initTouch_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_fireEvent_1__hO(GameInitializedEventHandler__s_getInstance_0, (l_gameInitializedEvent))
+        jdis = jm_fireEvent_1__hO__xGameInitializedEvent(GameInitializedEventHandler__s_getInstance_0, (l_gameInitializedEvent))
         IF (jexc <> 0) THEN
             AllBinaryGameCanvas__m_initTouch_0 = 0
             EXIT FUNCTION
@@ -1473,23 +1473,23 @@ FUNCTION AllBinaryGameCanvas__m_initTouch_0&& (this AS _INTEGER64)
     AllBinaryGameCanvas__m_initTouch_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryGameCanvas__m_updateCurrentTouchInputFactory_1__pO&& (this AS _INTEGER64, p_nextTouchInput AS _INTEGER64)
+FUNCTION AllBinaryGameCanvas__m_updateCurrentTouchInputFactory_1__pO__xBaseTouchInput&& (this AS _INTEGER64, p_nextTouchInput AS _INTEGER64)
     DIM l_nextTouchInput AS _INTEGER64
     l_nextTouchInput = p_nextTouchInput
         IF (l_nextTouchInput <> AllBinaryGameCanvas__uget_currentTouchInputFactory((this))) THEN
             jdis = AllBinaryGameCanvas__uset_currentTouchInputFactory((this), (l_nextTouchInput))
             jdis = PreLogUtil__s_put_3__hSOS(jm_toString_0(AllBinaryGameCanvas__uget_currentTouchInputFactory((this))), (this), jgetf_UDPATE_CURRENT_TOUCH_INPUT_FACTORY(AllBinaryGameCanvas__uget_gameInputStrings((this))))
             IF (jexc <> 0) THEN
-                AllBinaryGameCanvas__m_updateCurrentTouchInputFactory_1__pO = 0
+                AllBinaryGameCanvas__m_updateCurrentTouchInputFactory_1__pO__xBaseTouchInput = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_toggle_2__hZU(AllBinaryGameCanvas__uget_touchButtonFactory((this)), jm_isPaused_0((this)), jm_getList_0(AllBinaryGameCanvas__uget_currentTouchInputFactory((this))))
             IF (jexc <> 0) THEN
-                AllBinaryGameCanvas__m_updateCurrentTouchInputFactory_1__pO = 0
+                AllBinaryGameCanvas__m_updateCurrentTouchInputFactory_1__pO__xBaseTouchInput = 0
                 EXIT FUNCTION
             END IF
         END IF
-    AllBinaryGameCanvas__m_updateCurrentTouchInputFactory_1__pO = 0
+    AllBinaryGameCanvas__m_updateCurrentTouchInputFactory_1__pO__xBaseTouchInput = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryGameCanvas__m_updateTouch_0&& (this AS _INTEGER64)
@@ -1534,25 +1534,25 @@ FUNCTION AllBinaryGameCanvas__m_postInitTouch_0&& (this AS _INTEGER64)
     AllBinaryGameCanvas__m_postInitTouch_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryGameCanvas__m_initCommands_1__pO&& (this AS _INTEGER64, p_cmdListener AS _INTEGER64)
+FUNCTION AllBinaryGameCanvas__m_initCommands_1__pO__xCommandListener&& (this AS _INTEGER64, p_cmdListener AS _INTEGER64)
     DIM l_cmdListener AS _INTEGER64
     l_cmdListener = p_cmdListener
         jdis = jm_removeAllCommands_0((this))
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_initCommands_1__pO = 0
+            AllBinaryGameCanvas__m_initCommands_1__pO__xCommandListener = 0
             EXIT FUNCTION
         END IF
         jdis = jm_addCommands_0((this))
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_initCommands_1__pO = 0
+            AllBinaryGameCanvas__m_initCommands_1__pO__xCommandListener = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setCommandListener_1__hO((this), (l_cmdListener))
+        jdis = jm_setCommandListener_1__hO__xCommandListener((this), (l_cmdListener))
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_initCommands_1__pO = 0
+            AllBinaryGameCanvas__m_initCommands_1__pO__xCommandListener = 0
             EXIT FUNCTION
         END IF
-    AllBinaryGameCanvas__m_initCommands_1__pO = 0
+    AllBinaryGameCanvas__m_initCommands_1__pO__xCommandListener = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryGameCanvas__m_addCommands_0&& (this AS _INTEGER64)
@@ -1620,7 +1620,7 @@ FUNCTION AllBinaryGameCanvas__m_addCommands_0&& (this AS _INTEGER64)
     AllBinaryGameCanvas__m_addCommands_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryGameCanvas__m_itemStateChanged_1__pO&& (this AS _INTEGER64, p_item AS _INTEGER64)
+FUNCTION AllBinaryGameCanvas__m_itemStateChanged_1__pO__xLcduiItem&& (this AS _INTEGER64, p_item AS _INTEGER64)
     DIM l_item AS _INTEGER64
     DIM l_itemLabel AS _INTEGER64
     DIM l_gameFeatureUtil AS _INTEGER64
@@ -1641,12 +1641,12 @@ FUNCTION AllBinaryGameCanvas__m_itemStateChanged_1__pO&& (this AS _INTEGER64, p_
                     EXIT DO
                 END IF
                 IF (jm_isExclusive_1__hS((l_gameFeatureUtil), (l_itemLabel)) <> 0) THEN
-                    jdis = jm_updateExclusiveForChoiceGroup_1__hO((l_gameFeatureUtil), (l_item))
+                    jdis = jm_updateExclusiveForChoiceGroup_1__hO__xChoiceGroup((l_gameFeatureUtil), (l_item))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
                 ELSE
-                    jdis = jm_updateMultiple_1__hO((l_gameFeatureUtil), (l_item))
+                    jdis = jm_updateMultiple_1__hO__xChoiceGroup((l_gameFeatureUtil), (l_item))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -1675,15 +1675,15 @@ FUNCTION AllBinaryGameCanvas__m_itemStateChanged_1__pO&& (this AS _INTEGER64, p_
             jexc = 0
             jdis = jm_put_4__hSOSU(AllBinaryGameCanvas__uget_logUtil((this)), jgetf_EXCEPTION(AllBinaryGameCanvas__uget_commonStrings((this))), (this), jr_str("itemStateChanged"), (l_e))
             IF (jexc <> 0) THEN
-                AllBinaryGameCanvas__m_itemStateChanged_1__pO = 0
+                AllBinaryGameCanvas__m_itemStateChanged_1__pO__xLcduiItem = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_itemStateChanged_1__pO = 0
+            AllBinaryGameCanvas__m_itemStateChanged_1__pO__xLcduiItem = 0
             EXIT FUNCTION
         END IF
-    AllBinaryGameCanvas__m_itemStateChanged_1__pO = 0
+    AllBinaryGameCanvas__m_itemStateChanged_1__pO__xLcduiItem = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryGameCanvas__m_updateScreenButtonPaintable_0&& (this AS _INTEGER64)
@@ -1741,11 +1741,11 @@ FUNCTION AllBinaryGameCanvas__m_getLayerManager_0&& (this AS _INTEGER64)
     AllBinaryGameCanvas__m_getLayerManager_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryGameCanvas__m_setLayerManager_1__pO&& (this AS _INTEGER64, p_layerManager AS _INTEGER64)
+FUNCTION AllBinaryGameCanvas__m_setLayerManager_1__pO__xAllBinaryGameLayerManager&& (this AS _INTEGER64, p_layerManager AS _INTEGER64)
     DIM l_layerManager AS _INTEGER64
     l_layerManager = p_layerManager
         jdis = AllBinaryGameCanvas__uset_gameLayerManager((this), (l_layerManager))
-    AllBinaryGameCanvas__m_setLayerManager_1__pO = 0
+    AllBinaryGameCanvas__m_setLayerManager_1__pO__xAllBinaryGameLayerManager = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryGameCanvas__m_isGameOver_0&& (this AS _INTEGER64)
@@ -1821,36 +1821,36 @@ FUNCTION AllBinaryGameCanvas__m_getGameState_0&& (this AS _INTEGER64)
     AllBinaryGameCanvas__m_getGameState_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryGameCanvas__m_setGameState_1__pO&& (this AS _INTEGER64, p_gameState AS _INTEGER64)
+FUNCTION AllBinaryGameCanvas__m_setGameState_1__pO__xGameState&& (this AS _INTEGER64, p_gameState AS _INTEGER64)
     DIM l_gameState AS _INTEGER64
     l_gameState = p_gameState
-        jdis = jm_putF_3__hSOS(AllBinaryGameCanvas__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jgetf_GAME_STATE(AllBinaryGameCanvas__uget_gameStrings((this)))), jm_toString_1__hO(AllBinaryGameCanvas__uget_stringUtil((this)), (l_gameState)))), (this), jgetf_SET_GAME_STATE(AllBinaryGameCanvas__uget_gameStrings((this))))
+        jdis = jm_putF_3__hSOS(AllBinaryGameCanvas__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jgetf_GAME_STATE(AllBinaryGameCanvas__uget_gameStrings((this)))), jm_toString_1__hO__xGameState(AllBinaryGameCanvas__uget_stringUtil((this)), (l_gameState)))), (this), jgetf_SET_GAME_STATE(AllBinaryGameCanvas__uget_gameStrings((this))))
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_setGameState_1__pO = 0
+            AllBinaryGameCanvas__m_setGameState_1__pO__xGameState = 0
             EXIT FUNCTION
         END IF
         jdis = AllBinaryGameCanvas__uset_gameState((this), (l_gameState))
         jdis = jm_setStartTimeTNT_0(AllBinaryGameCanvas__uget_gameStateTimeHelper((this)))
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_setGameState_1__pO = 0
+            AllBinaryGameCanvas__m_setGameState_1__pO__xGameState = 0
             EXIT FUNCTION
         END IF
         jdis = jm_updateEndGameProcessor_0((this))
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_setGameState_1__pO = 0
+            AllBinaryGameCanvas__m_setGameState_1__pO__xGameState = 0
             EXIT FUNCTION
         END IF
         jdis = jm_updateGameKeyEventProcessor_0((this))
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_setGameState_1__pO = 0
+            AllBinaryGameCanvas__m_setGameState_1__pO__xGameState = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setGameState_1__hO(AllBinaryGameCanvas__uget_gameBehavior((this)), (this))
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_setGameState_1__pO = 0
+            AllBinaryGameCanvas__m_setGameState_1__pO__xGameState = 0
             EXIT FUNCTION
         END IF
-    AllBinaryGameCanvas__m_setGameState_1__pO = 0
+    AllBinaryGameCanvas__m_setGameState_1__pO__xGameState = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryGameCanvas__m_updateGameState_0&& (this AS _INTEGER64)
@@ -1902,7 +1902,7 @@ FUNCTION AllBinaryGameCanvas__m_removeAllGameKeyInputListeners_0&& (this AS _INT
 END FUNCTION
 FUNCTION AllBinaryGameCanvas__m_removeAllGameKeyInputListeners2_0&& (this AS _INTEGER64)
     DIM l_index AS _INTEGER64
-    DIM jfirst_N121002 AS _INTEGER64
+    DIM jfirst_N121372 AS _INTEGER64
     DIM l_playerGameInput AS _INTEGER64
         jdis = jm_putF_3__hSOS(AllBinaryGameCanvas__uget_logUtil((this)), jr_str("Remove PlayerInput Listeners"), (this), jr_str("removeAllGameKeyInputListeners"))
         IF (jexc <> 0) THEN
@@ -1911,12 +1911,12 @@ FUNCTION AllBinaryGameCanvas__m_removeAllGameKeyInputListeners2_0&& (this AS _IN
         END IF
         
             l_index = ji((jm_size_0(AllBinaryGameCanvas__uget_localPlayerGameInputList((this))) - 1))
-            jfirst_N121002 = -1
+            jfirst_N121372 = -1
             DO
-                IF (NOT jfirst_N121002) THEN
+                IF (NOT jfirst_N121372) THEN
                     l_index = ji((l_index - 1))
                 END IF
-                jfirst_N121002 = 0
+                jfirst_N121372 = 0
                 IF (NOT (l_index >= 0)) THEN
                     EXIT DO
                 END IF
@@ -1924,7 +1924,7 @@ FUNCTION AllBinaryGameCanvas__m_removeAllGameKeyInputListeners2_0&& (this AS _IN
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_removeKeyInputListener_1__hO((this), (l_playerGameInput))
+            jdis = jm_removeKeyInputListener_1__hO__xPlayerGameInput((this), (l_playerGameInput))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -1940,15 +1940,15 @@ FUNCTION AllBinaryGameCanvas__m_removeAllGameKeyInputListeners2_0&& (this AS _IN
     AllBinaryGameCanvas__m_removeAllGameKeyInputListeners2_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryGameCanvas__m_removeKeyInputListener_1__pO&& (this AS _INTEGER64, p_playerGameInput AS _INTEGER64)
+FUNCTION AllBinaryGameCanvas__m_removeKeyInputListener_1__pO__xPlayerGameInput&& (this AS _INTEGER64, p_playerGameInput AS _INTEGER64)
     DIM l_playerGameInput AS _INTEGER64
     l_playerGameInput = p_playerGameInput
-        jdis = jm_removeListener_1__hO(AllBinaryGameCanvas__uget_gameKeyEventHandler((this)), (l_playerGameInput))
+        jdis = jm_removeListener_1__hO__xPlayerGameInput(AllBinaryGameCanvas__uget_gameKeyEventHandler((this)), (l_playerGameInput))
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_removeKeyInputListener_1__pO = 0
+            AllBinaryGameCanvas__m_removeKeyInputListener_1__pO__xPlayerGameInput = 0
             EXIT FUNCTION
         END IF
-    AllBinaryGameCanvas__m_removeKeyInputListener_1__pO = 0
+    AllBinaryGameCanvas__m_removeKeyInputListener_1__pO__xPlayerGameInput = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryGameCanvas__m_updateEndGameProcessor_0&& (this AS _INTEGER64)
@@ -2018,26 +2018,26 @@ FUNCTION AllBinaryGameCanvas__m_cleanupGame_0&& (this AS _INTEGER64)
     AllBinaryGameCanvas__m_cleanupGame_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryGameCanvas__m_loadResourceLoadingLevel_1__pO&& (this AS _INTEGER64, p_resourceLoadingLevel AS _INTEGER64)
+FUNCTION AllBinaryGameCanvas__m_loadResourceLoadingLevel_1__pO__xResourceLoadingLevel&& (this AS _INTEGER64, p_resourceLoadingLevel AS _INTEGER64)
     DIM l_resourceLoadingLevel AS _INTEGER64
     DIM l_gameInitializedEvent AS _INTEGER64
     l_resourceLoadingLevel = p_resourceLoadingLevel
         l_gameInitializedEvent = jgetf_EVENT(GameInitializationUtil__s_getInstance_0)
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_loadResourceLoadingLevel_1__pO = 0
+            AllBinaryGameCanvas__m_loadResourceLoadingLevel_1__pO__xResourceLoadingLevel = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setResourceLoadingLevel_1__hO((l_gameInitializedEvent), (l_resourceLoadingLevel))
+        jdis = jm_setResourceLoadingLevel_1__hO__xResourceLoadingLevel((l_gameInitializedEvent), (l_resourceLoadingLevel))
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_loadResourceLoadingLevel_1__pO = 0
+            AllBinaryGameCanvas__m_loadResourceLoadingLevel_1__pO__xResourceLoadingLevel = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_fireEvent_1__hO(GameInitializedEventHandler__s_getInstance_0, (l_gameInitializedEvent))
+        jdis = jm_fireEvent_1__hO__xGameInitializedEvent(GameInitializedEventHandler__s_getInstance_0, (l_gameInitializedEvent))
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_loadResourceLoadingLevel_1__pO = 0
+            AllBinaryGameCanvas__m_loadResourceLoadingLevel_1__pO__xResourceLoadingLevel = 0
             EXIT FUNCTION
         END IF
-    AllBinaryGameCanvas__m_loadResourceLoadingLevel_1__pO = 0
+    AllBinaryGameCanvas__m_loadResourceLoadingLevel_1__pO__xResourceLoadingLevel = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryGameCanvas__m_loadResources_1__pI&& (this AS _INTEGER64, p_level AS _INTEGER64)
@@ -2054,7 +2054,7 @@ FUNCTION AllBinaryGameCanvas__m_loadResources_1__pI&& (this AS _INTEGER64, p_lev
             AllBinaryGameCanvas__m_loadResources_1__pI = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_fireEvent_1__hO(GameInitializedEventHandler__s_getInstance_0, (l_gameInitializedEvent))
+        jdis = jm_fireEvent_1__hO__xGameInitializedEvent(GameInitializedEventHandler__s_getInstance_0, (l_gameInitializedEvent))
         IF (jexc <> 0) THEN
             AllBinaryGameCanvas__m_loadResources_1__pI = 0
             EXIT FUNCTION
@@ -2221,7 +2221,7 @@ END FUNCTION
 FUNCTION AllBinaryGameCanvas__m_buildGame2_0&& (this AS _INTEGER64)
     DIM l_playerGameInput AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N123598 AS _INTEGER64
+    DIM jfirst_N123968 AS _INTEGER64
         jdis = PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0, jgetf_ENABLE_PLAYER_GAME_INPUTS(AllBinaryGameCanvas__uget_gameInputStrings((this)))), jm_size_0(AllBinaryGameCanvas__uget_localPlayerGameInputList((this))))), (this), AllBinaryGameCanvas__uget_BUILD_GAME((this)))
         IF (jexc <> 0) THEN
             AllBinaryGameCanvas__m_buildGame2_0 = 0
@@ -2230,12 +2230,12 @@ FUNCTION AllBinaryGameCanvas__m_buildGame2_0&& (this AS _INTEGER64)
         l_playerGameInput = 0
         
             l_index = ji((jm_size_0(AllBinaryGameCanvas__uget_localPlayerGameInputList((this))) - 1))
-            jfirst_N123598 = -1
+            jfirst_N123968 = -1
             DO
-                IF (NOT jfirst_N123598) THEN
+                IF (NOT jfirst_N123968) THEN
                     l_index = ji((l_index - 1))
                 END IF
-                jfirst_N123598 = 0
+                jfirst_N123968 = 0
                 IF (NOT (l_index >= 0)) THEN
                     EXIT DO
                 END IF
@@ -2251,7 +2251,7 @@ FUNCTION AllBinaryGameCanvas__m_buildGame2_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_addKeyInputListener_1__hO((this), (l_playerGameInput))
+            jdis = jm_addKeyInputListener_1__hO__xPlayerGameInput((this), (l_playerGameInput))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -2263,22 +2263,22 @@ FUNCTION AllBinaryGameCanvas__m_buildGame2_0&& (this AS _INTEGER64)
     AllBinaryGameCanvas__m_buildGame2_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryGameCanvas__m_addKeyInputListener_1__pO&& (this AS _INTEGER64, p_playerGameInput AS _INTEGER64)
+FUNCTION AllBinaryGameCanvas__m_addKeyInputListener_1__pO__xPlayerGameInput&& (this AS _INTEGER64, p_playerGameInput AS _INTEGER64)
     DIM l_playerGameInput AS _INTEGER64
     l_playerGameInput = p_playerGameInput
-        jdis = jm_addListenerForPlayer_2__hOI(GameKeyEventHandler__s_getInstance_0, (l_playerGameInput), jm_getPlayerInputId_0((l_playerGameInput)))
+        jdis = jm_addListenerForPlayer_2__hOI__xPlayerGameInput_int(GameKeyEventHandler__s_getInstance_0, (l_playerGameInput), jm_getPlayerInputId_0((l_playerGameInput)))
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_addKeyInputListener_1__pO = 0
+            AllBinaryGameCanvas__m_addKeyInputListener_1__pO__xPlayerGameInput = 0
             EXIT FUNCTION
         END IF
-    AllBinaryGameCanvas__m_addKeyInputListener_1__pO = 0
+    AllBinaryGameCanvas__m_addKeyInputListener_1__pO__xPlayerGameInput = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryGameCanvas__m_setGameCanvasStartListener_1__pO&& (this AS _INTEGER64, p_gameCanvasStartListener AS _INTEGER64)
+FUNCTION AllBinaryGameCanvas__m_setGameCanvasStartListener_1__pO__xDemoPaintableInterface&& (this AS _INTEGER64, p_gameCanvasStartListener AS _INTEGER64)
     DIM l_gameCanvasStartListener AS _INTEGER64
     l_gameCanvasStartListener = p_gameCanvasStartListener
         jdis = AllBinaryGameCanvas__uset_gameCanvasStartListener((this), (l_gameCanvasStartListener))
-    AllBinaryGameCanvas__m_setGameCanvasStartListener_1__pO = 0
+    AllBinaryGameCanvas__m_setGameCanvasStartListener_1__pO__xDemoPaintableInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryGameCanvas__m_loadState_0&& (this AS _INTEGER64)
@@ -2297,7 +2297,7 @@ FUNCTION AllBinaryGameCanvas__m_loadState_0&& (this AS _INTEGER64)
             EXIT FUNCTION
         END IF
         IF ((l_hashtable <> 0) _ANDALSO (jm_size_0((l_hashtable)) > 0)) THEN
-            l_levelAsString = jm_get_1__hO((l_hashtable), GameInfo__sget_LEVEL_NAME)
+            l_levelAsString = jm_get_1__hO__xAny((l_hashtable), GameInfo__sget_LEVEL_NAME)
             IF (jexc <> 0) THEN
                 AllBinaryGameCanvas__m_loadState_0 = 0
                 EXIT FUNCTION
@@ -2332,16 +2332,16 @@ FUNCTION AllBinaryGameCanvas__m_getLoadStateHashtable_0&& (this AS _INTEGER64)
     AllBinaryGameCanvas__m_getLoadStateHashtable_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryGameCanvas__m_setLoadStateHashtable_1__pO&& (this AS _INTEGER64, p_hashtable AS _INTEGER64)
+FUNCTION AllBinaryGameCanvas__m_setLoadStateHashtable_1__pO__xABHashtable&& (this AS _INTEGER64, p_hashtable AS _INTEGER64)
     DIM l_hashtable AS _INTEGER64
     l_hashtable = p_hashtable
-        jdis = jm_putF_3__hSOS(AllBinaryGameCanvas__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jgetf_START_LABEL(AllBinaryGameCanvas__uget_commonLabels((this)))), jm_toString_1__hO(AllBinaryGameCanvas__uget_stringUtil((this)), (l_hashtable)))), (this), jr_str("setLoadStateHashtable"))
+        jdis = jm_putF_3__hSOS(AllBinaryGameCanvas__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jgetf_START_LABEL(AllBinaryGameCanvas__uget_commonLabels((this)))), jm_toString_1__hO__xABHashtable(AllBinaryGameCanvas__uget_stringUtil((this)), (l_hashtable)))), (this), jr_str("setLoadStateHashtable"))
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_setLoadStateHashtable_1__pO = 0
+            AllBinaryGameCanvas__m_setLoadStateHashtable_1__pO__xABHashtable = 0
             EXIT FUNCTION
         END IF
         jdis = AllBinaryGameCanvas__uset_hashtable((this), (l_hashtable))
-    AllBinaryGameCanvas__m_setLoadStateHashtable_1__pO = 0
+    AllBinaryGameCanvas__m_setLoadStateHashtable_1__pO__xABHashtable = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryGameCanvas__m_getCurrentStateHashtable_0&& (this AS _INTEGER64)
@@ -2362,7 +2362,7 @@ FUNCTION AllBinaryGameCanvas__m_getCurrentStateHashtable_0&& (this AS _INTEGER64
             AllBinaryGameCanvas__m_getCurrentStateHashtable_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_putF_3__hSOS(AllBinaryGameCanvas__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("End: ")), jm_toString_1__hO(AllBinaryGameCanvas__uget_stringUtil((this)), (l_hashtable)))), (this), jr_str("getCurrentStateHashtable"))
+        jdis = jm_putF_3__hSOS(AllBinaryGameCanvas__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("End: ")), jm_toString_1__hO__xABHashtable(AllBinaryGameCanvas__uget_stringUtil((this)), (l_hashtable)))), (this), jr_str("getCurrentStateHashtable"))
         IF (jexc <> 0) THEN
             AllBinaryGameCanvas__m_getCurrentStateHashtable_0 = 0
             EXIT FUNCTION
@@ -2372,120 +2372,120 @@ FUNCTION AllBinaryGameCanvas__m_getCurrentStateHashtable_0&& (this AS _INTEGER64
     AllBinaryGameCanvas__m_getCurrentStateHashtable_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryGameCanvas__m_paintGameOver_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION AllBinaryGameCanvas__m_paintGameOver_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
         jdis = ForcedLogUtil__s_log_2__hSO(jgetf_NOT_IMPLEMENTED(AllBinaryGameCanvas__uget_commonStrings((this))), (this))
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_paintGameOver_1__pO = 0
+            AllBinaryGameCanvas__m_paintGameOver_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    AllBinaryGameCanvas__m_paintGameOver_1__pO = 0
+    AllBinaryGameCanvas__m_paintGameOver_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryGameCanvas__m_draw_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION AllBinaryGameCanvas__m_draw_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-        jdis = jm_paint_1__hO(AllBinaryGameCanvas__uget_colorFillPaintable((this)), (l_graphics))
+        jdis = jm_paint_1__hO__xGraphics(AllBinaryGameCanvas__uget_colorFillPaintable((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_draw_1__pO = 0
+            AllBinaryGameCanvas__m_draw_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setBasicColorP_2__hOU(AllBinaryGameCanvas__uget_basicSetColorUtil((this)), (l_graphics), jm_getForegroundBasicColor_0(AllBinaryGameCanvas__uget_gameLayerManager((this))))
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_draw_1__pO = 0
+            AllBinaryGameCanvas__m_draw_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_paint_1__hO(AllBinaryGameCanvas__uget_gameSpecificPaintable((this)), (l_graphics))
+        jdis = jm_paint_1__hO__xGraphics(AllBinaryGameCanvas__uget_gameSpecificPaintable((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_draw_1__pO = 0
+            AllBinaryGameCanvas__m_draw_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    AllBinaryGameCanvas__m_draw_1__pO = 0
+    AllBinaryGameCanvas__m_draw_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryGameCanvas__m_clear_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION AllBinaryGameCanvas__m_clear_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-        jdis = jm_paint_1__hO(AllBinaryGameCanvas__uget_colorFillPaintable((this)), (l_graphics))
+        jdis = jm_paint_1__hO__xGraphics(AllBinaryGameCanvas__uget_colorFillPaintable((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_clear_1__pO = 0
+            AllBinaryGameCanvas__m_clear_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    AllBinaryGameCanvas__m_clear_1__pO = 0
+    AllBinaryGameCanvas__m_clear_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryGameCanvas__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION AllBinaryGameCanvas__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-        jdis = jm_process_1__hO(AllBinaryGameCanvas__uget_myFontProcessor((this)), (l_graphics))
+        jdis = jm_process_1__hO__xGraphics(AllBinaryGameCanvas__uget_myFontProcessor((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_paint_1__pO = 0
+            AllBinaryGameCanvas__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = jm_nextRefresh_0(AllBinaryGameCanvas__uget_baseGameStatistics((this)))
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_paint_1__pO = 0
+            AllBinaryGameCanvas__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_draw_1__hO((this), (l_graphics))
+        jdis = jm_draw_1__hO__xGraphics((this), (l_graphics))
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_paint_1__pO = 0
+            AllBinaryGameCanvas__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_paint_1__hO(AllBinaryGameCanvas__uget_menuPaintable((this)), (l_graphics))
+        jdis = jm_paint_1__hO__xGraphics(AllBinaryGameCanvas__uget_menuPaintable((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_paint_1__pO = 0
+            AllBinaryGameCanvas__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_paint_1__hO(AllBinaryGameCanvas__uget_progressPaintable((this)), (l_graphics))
+        jdis = jm_paint_1__hO__xGraphics(AllBinaryGameCanvas__uget_progressPaintable((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_paint_1__pO = 0
+            AllBinaryGameCanvas__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    AllBinaryGameCanvas__m_paint_1__pO = 0
+    AllBinaryGameCanvas__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryGameCanvas__m_paintThreed_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION AllBinaryGameCanvas__m_paintThreed_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    AllBinaryGameCanvas__m_paintThreed_1__pO = 0
+    AllBinaryGameCanvas__m_paintThreed_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryGameCanvas__m_processEndLevelIntermissionGameState_0&& (this AS _INTEGER64)
     AllBinaryGameCanvas__m_processEndLevelIntermissionGameState_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryGameCanvas__m_nonBotPaint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION AllBinaryGameCanvas__m_nonBotPaint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-        jdis = jm_paint_1__hO(AllBinaryGameCanvas__uget_endGamePaintable((this)), (l_graphics))
+        jdis = jm_paint_1__hO__xGraphics(AllBinaryGameCanvas__uget_endGamePaintable((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_nonBotPaint_1__pO = 0
+            AllBinaryGameCanvas__m_nonBotPaint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_paint_1__hO(AllBinaryGameCanvas__uget_intermissionPaintable((this)), (l_graphics))
+        jdis = jm_paint_1__hO__xGraphics(AllBinaryGameCanvas__uget_intermissionPaintable((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_nonBotPaint_1__pO = 0
+            AllBinaryGameCanvas__m_nonBotPaint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_paintIntermission_1__hO((this), (l_graphics))
+        jdis = jm_paintIntermission_1__hO__xGraphics((this), (l_graphics))
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_nonBotPaint_1__pO = 0
+            AllBinaryGameCanvas__m_nonBotPaint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_paint_1__hO(AllBinaryGameCanvas__uget_touchPaintable((this)), (l_graphics))
+        jdis = jm_paint_1__hO__xGraphics(AllBinaryGameCanvas__uget_touchPaintable((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_nonBotPaint_1__pO = 0
+            AllBinaryGameCanvas__m_nonBotPaint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    AllBinaryGameCanvas__m_nonBotPaint_1__pO = 0
+    AllBinaryGameCanvas__m_nonBotPaint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryGameCanvas__m_paintIntermission_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION AllBinaryGameCanvas__m_paintIntermission_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    AllBinaryGameCanvas__m_paintIntermission_1__pO = 0
+    AllBinaryGameCanvas__m_paintIntermission_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryGameCanvas__m_keyPressed_1__pI&& (this AS _INTEGER64, p_keyCode AS _INTEGER64)
@@ -3056,7 +3056,7 @@ FUNCTION AllBinaryGameCanvas__m_createHighScore_1__pL&& (this AS _INTEGER64, p_s
     AllBinaryGameCanvas__m_createHighScore_1__pL = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryGameCanvas__m_setHighScore_5__pOSLZZ&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_name AS _INTEGER64, p_score AS _INTEGER64, p_autoSubmit AS _INTEGER64, p_isLast AS _INTEGER64)
+FUNCTION AllBinaryGameCanvas__m_setHighScore_5__pOSLZZ__xAbeClientInformationInterface_String_long_boolean_boolean&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_name AS _INTEGER64, p_score AS _INTEGER64, p_autoSubmit AS _INTEGER64, p_isLast AS _INTEGER64)
     DIM l_abeClientInformation AS _INTEGER64
     DIM l_name AS _INTEGER64
     DIM l_score AS _INTEGER64
@@ -3069,13 +3069,13 @@ FUNCTION AllBinaryGameCanvas__m_setHighScore_5__pOSLZZ&& (this AS _INTEGER64, p_
     l_isLast = p_isLast
         jdis = jm_setHighScore_6__hOOSLZZ(AllBinaryGameCanvas__uget_gameBehavior((this)), (l_abeClientInformation), (this), (l_name), (l_score), (l_autoSubmit), (l_isLast))
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_setHighScore_5__pOSLZZ = 0
+            AllBinaryGameCanvas__m_setHighScore_5__pOSLZZ__xAbeClientInformationInterface_String_long_boolean_boolean = 0
             EXIT FUNCTION
         END IF
-    AllBinaryGameCanvas__m_setHighScore_5__pOSLZZ = 0
+    AllBinaryGameCanvas__m_setHighScore_5__pOSLZZ__xAbeClientInformationInterface_String_long_boolean_boolean = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryGameCanvas__m_setHighScore2_5__pOSLZZ&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_name AS _INTEGER64, p_score AS _INTEGER64, p_autoSubmit AS _INTEGER64, p_isLast AS _INTEGER64)
+FUNCTION AllBinaryGameCanvas__m_setHighScore2_5__pOSLZZ__xAbeClientInformationInterface_String_long_boolean_boolean&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_name AS _INTEGER64, p_score AS _INTEGER64, p_autoSubmit AS _INTEGER64, p_isLast AS _INTEGER64)
     DIM l_abeClientInformation AS _INTEGER64
     DIM l_name AS _INTEGER64
     DIM l_score AS _INTEGER64
@@ -3090,29 +3090,29 @@ FUNCTION AllBinaryGameCanvas__m_setHighScore2_5__pOSLZZ&& (this AS _INTEGER64, p
     l_isLast = p_isLast
         l_highScore = jm_createHighScore_1__hL((this), (l_score))
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_setHighScore2_5__pOSLZZ = 0
+            AllBinaryGameCanvas__m_setHighScore2_5__pOSLZZ__xAbeClientInformationInterface_String_long_boolean_boolean = 0
             EXIT FUNCTION
         END IF
         l_textBox = HighScoreTextBox__new_9(AllBinaryGameCanvas__uget_highScoresFactoryInterface((this)), AllBinaryGameCanvas__uget_highScoresHelper((this)), (l_abeClientInformation), jm_getGameInfo_0(AllBinaryGameCanvas__uget_gameLayerManager((this))), jm_getCustomCommandListener_0((this)), (l_name), (l_highScore), jm_getBackgroundBasicColor_0(AllBinaryGameCanvas__uget_gameLayerManager((this))), jm_getForegroundBasicColor_0(AllBinaryGameCanvas__uget_gameLayerManager((this))))
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_setHighScore2_5__pOSLZZ = 0
+            AllBinaryGameCanvas__m_setHighScore2_5__pOSLZZ__xAbeClientInformationInterface_String_long_boolean_boolean = 0
             EXIT FUNCTION
         END IF
         IF (l_isLast <> 0) THEN
             jdis = jm_commandAction_2__hUO(jm_getCustomCommandListener_0((this)), jgetf_SET_MENU_DISPLAYABLE(GameCommandsFactory__s_getInstance_0), (l_textBox))
             IF (jexc <> 0) THEN
-                AllBinaryGameCanvas__m_setHighScore2_5__pOSLZZ = 0
+                AllBinaryGameCanvas__m_setHighScore2_5__pOSLZZ__xAbeClientInformationInterface_String_long_boolean_boolean = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (l_autoSubmit <> 0) THEN
-            jdis = jm_runTask_1__hO(SecondaryThreadPool__s_getInstance_0, SaveHighScoreRunnable__new_2((l_isLast), (l_textBox)))
+            jdis = jm_runTask_1__hO__xSaveHighScoreRunnable(SecondaryThreadPool__s_getInstance_0, SaveHighScoreRunnable__new_2((l_isLast), (l_textBox)))
             IF (jexc <> 0) THEN
-                AllBinaryGameCanvas__m_setHighScore2_5__pOSLZZ = 0
+                AllBinaryGameCanvas__m_setHighScore2_5__pOSLZZ__xAbeClientInformationInterface_String_long_boolean_boolean = 0
                 EXIT FUNCTION
             END IF
         END IF
-    AllBinaryGameCanvas__m_setHighScore2_5__pOSLZZ = 0
+    AllBinaryGameCanvas__m_setHighScore2_5__pOSLZZ__xAbeClientInformationInterface_String_long_boolean_boolean = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryGameCanvas__m_getGameStateTimeHelper_0&& (this AS _INTEGER64)
@@ -3140,11 +3140,11 @@ FUNCTION AllBinaryGameCanvas__m_getSourceId_0&& (this AS _INTEGER64)
     AllBinaryGameCanvas__m_getSourceId_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryGameCanvas__m_setProgressPaintable_1__pO&& (this AS _INTEGER64, p_paintable AS _INTEGER64)
+FUNCTION AllBinaryGameCanvas__m_setProgressPaintable_1__pO__xPaintableInterface&& (this AS _INTEGER64, p_paintable AS _INTEGER64)
     DIM l_paintable AS _INTEGER64
     l_paintable = p_paintable
         jdis = AllBinaryGameCanvas__uset_progressPaintable((this), (l_paintable))
-    AllBinaryGameCanvas__m_setProgressPaintable_1__pO = 0
+    AllBinaryGameCanvas__m_setProgressPaintable_1__pO__xPaintableInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryGameCanvas__m_getStartIntermissionInterface_0&& (this AS _INTEGER64)
@@ -3159,11 +3159,11 @@ FUNCTION AllBinaryGameCanvas__m_getEndLevelIntermissionInterface_0&& (this AS _I
     AllBinaryGameCanvas__m_getEndLevelIntermissionInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryGameCanvas__m_setTouchPaintableP_1__pO&& (this AS _INTEGER64, p_paintable AS _INTEGER64)
+FUNCTION AllBinaryGameCanvas__m_setTouchPaintableP_1__pO__xPaintable&& (this AS _INTEGER64, p_paintable AS _INTEGER64)
     DIM l_paintable AS _INTEGER64
     l_paintable = p_paintable
         jdis = AllBinaryGameCanvas__uset_touchPaintable((this), (l_paintable))
-    AllBinaryGameCanvas__m_setTouchPaintableP_1__pO = 0
+    AllBinaryGameCanvas__m_setTouchPaintableP_1__pO__xPaintable = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryGameCanvas__m_getTouchPaintableP_0&& (this AS _INTEGER64)
@@ -3172,11 +3172,11 @@ FUNCTION AllBinaryGameCanvas__m_getTouchPaintableP_0&& (this AS _INTEGER64)
     AllBinaryGameCanvas__m_getTouchPaintableP_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryGameCanvas__m_setEndGamePaintable_1__pO&& (this AS _INTEGER64, p_endGamePaintable AS _INTEGER64)
+FUNCTION AllBinaryGameCanvas__m_setEndGamePaintable_1__pO__xPaintable&& (this AS _INTEGER64, p_endGamePaintable AS _INTEGER64)
     DIM l_endGamePaintable AS _INTEGER64
     l_endGamePaintable = p_endGamePaintable
         jdis = AllBinaryGameCanvas__uset_endGamePaintable((this), (l_endGamePaintable))
-    AllBinaryGameCanvas__m_setEndGamePaintable_1__pO = 0
+    AllBinaryGameCanvas__m_setEndGamePaintable_1__pO__xPaintable = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryGameCanvas__m_getEndGamePaintable_0&& (this AS _INTEGER64)
@@ -3185,11 +3185,11 @@ FUNCTION AllBinaryGameCanvas__m_getEndGamePaintable_0&& (this AS _INTEGER64)
     AllBinaryGameCanvas__m_getEndGamePaintable_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryGameCanvas__m_setIntermissionPaintable_1__pO&& (this AS _INTEGER64, p_intermissionPaintable AS _INTEGER64)
+FUNCTION AllBinaryGameCanvas__m_setIntermissionPaintable_1__pO__xPaintable&& (this AS _INTEGER64, p_intermissionPaintable AS _INTEGER64)
     DIM l_intermissionPaintable AS _INTEGER64
     l_intermissionPaintable = p_intermissionPaintable
         jdis = AllBinaryGameCanvas__uset_intermissionPaintable((this), (l_intermissionPaintable))
-    AllBinaryGameCanvas__m_setIntermissionPaintable_1__pO = 0
+    AllBinaryGameCanvas__m_setIntermissionPaintable_1__pO__xPaintable = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryGameCanvas__m_getIntermissionPaintable_0&& (this AS _INTEGER64)
@@ -3204,11 +3204,11 @@ FUNCTION AllBinaryGameCanvas__m_getEndGameInfoP_0&& (this AS _INTEGER64)
     AllBinaryGameCanvas__m_getEndGameInfoP_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryGameCanvas__m_setHighScoresPaintable_1__pO&& (this AS _INTEGER64, p_highScoresPaintable AS _INTEGER64)
+FUNCTION AllBinaryGameCanvas__m_setHighScoresPaintable_1__pO__xPaintable&& (this AS _INTEGER64, p_highScoresPaintable AS _INTEGER64)
     DIM l_highScoresPaintable AS _INTEGER64
     l_highScoresPaintable = p_highScoresPaintable
         jdis = AllBinaryGameCanvas__uset_highScoresPaintable((this), (l_highScoresPaintable))
-    AllBinaryGameCanvas__m_setHighScoresPaintable_1__pO = 0
+    AllBinaryGameCanvas__m_setHighScoresPaintable_1__pO__xPaintable = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryGameCanvas__m_getHighScoresPaintable_0&& (this AS _INTEGER64)
@@ -3226,16 +3226,16 @@ END FUNCTION
 FUNCTION AllBinaryGameCanvas__m_clearPlayerGameInputList_0&& (this AS _INTEGER64)
     DIM l_playerGameInput AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N132997 AS _INTEGER64
+    DIM jfirst_N133367 AS _INTEGER64
         l_playerGameInput = 0
         
             l_index = ji((jm_size_0(AllBinaryGameCanvas__uget_localPlayerGameInputList((this))) - 1))
-            jfirst_N132997 = -1
+            jfirst_N133367 = -1
             DO
-                IF (NOT jfirst_N132997) THEN
+                IF (NOT jfirst_N133367) THEN
                     l_index = ji((l_index - 1))
                 END IF
-                jfirst_N132997 = 0
+                jfirst_N133367 = 0
                 IF (NOT (l_index >= 0)) THEN
                     EXIT DO
                 END IF
@@ -3243,7 +3243,7 @@ FUNCTION AllBinaryGameCanvas__m_clearPlayerGameInputList_0&& (this AS _INTEGER64
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_removeListener_1__hO(AllBinaryGameCanvas__uget_gameKeyEventHandler((this)), (l_playerGameInput))
+            jdis = jm_removeListener_1__hO__xPlayerGameInput(AllBinaryGameCanvas__uget_gameKeyEventHandler((this)), (l_playerGameInput))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -3260,22 +3260,22 @@ FUNCTION AllBinaryGameCanvas__m_clearPlayerGameInputList_0&& (this AS _INTEGER64
     AllBinaryGameCanvas__m_clearPlayerGameInputList_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryGameCanvas__m_addPlayerGameInput_1__pO&& (this AS _INTEGER64, p_playerGameInput AS _INTEGER64)
+FUNCTION AllBinaryGameCanvas__m_addPlayerGameInput_1__pO__xPlayerGameInput&& (this AS _INTEGER64, p_playerGameInput AS _INTEGER64)
     DIM l_playerGameInput AS _INTEGER64
     l_playerGameInput = p_playerGameInput
-        jdis = jm_add_1__hO(AllBinaryGameCanvas__uget_localPlayerGameInputList((this)), (l_playerGameInput))
+        jdis = jm_add_1__hO__xPlayerGameInput(AllBinaryGameCanvas__uget_localPlayerGameInputList((this)), (l_playerGameInput))
         IF (jexc <> 0) THEN
-            AllBinaryGameCanvas__m_addPlayerGameInput_1__pO = 0
+            AllBinaryGameCanvas__m_addPlayerGameInput_1__pO__xPlayerGameInput = 0
             EXIT FUNCTION
         END IF
-    AllBinaryGameCanvas__m_addPlayerGameInput_1__pO = 0
+    AllBinaryGameCanvas__m_addPlayerGameInput_1__pO__xPlayerGameInput = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryGameCanvas__m_setMenuInputProcessor_1__pO&& (this AS _INTEGER64, p_menuInputProcessor AS _INTEGER64)
+FUNCTION AllBinaryGameCanvas__m_setMenuInputProcessor_1__pO__xBasicMenuInputProcessor&& (this AS _INTEGER64, p_menuInputProcessor AS _INTEGER64)
     DIM l_menuInputProcessor AS _INTEGER64
     l_menuInputProcessor = p_menuInputProcessor
         jdis = AllBinaryGameCanvas__uset_menuInputProcessor((this), (l_menuInputProcessor))
-    AllBinaryGameCanvas__m_setMenuInputProcessor_1__pO = 0
+    AllBinaryGameCanvas__m_setMenuInputProcessor_1__pO__xBasicMenuInputProcessor = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryGameCanvas__m_getMenuInputProcessor_0&& (this AS _INTEGER64)
@@ -3290,11 +3290,11 @@ FUNCTION AllBinaryGameCanvas__m_getMenuForm_0&& (this AS _INTEGER64)
     AllBinaryGameCanvas__m_getMenuForm_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryGameCanvas__m_setMenuForm_1__pO&& (this AS _INTEGER64, p_menuForm AS _INTEGER64)
+FUNCTION AllBinaryGameCanvas__m_setMenuForm_1__pO__xScrollSelectionForm&& (this AS _INTEGER64, p_menuForm AS _INTEGER64)
     DIM l_menuForm AS _INTEGER64
     l_menuForm = p_menuForm
         jdis = AllBinaryGameCanvas__uset_menuForm((this), (l_menuForm))
-    AllBinaryGameCanvas__m_setMenuForm_1__pO = 0
+    AllBinaryGameCanvas__m_setMenuForm_1__pO__xScrollSelectionForm = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryGameCanvas__m_getStartLevel_0&& (this AS _INTEGER64)
@@ -3310,11 +3310,11 @@ FUNCTION AllBinaryGameCanvas__m_setStartLevel_1__pI&& (this AS _INTEGER64, p_sta
     AllBinaryGameCanvas__m_setStartLevel_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryGameCanvas__m_setTouchButtonsPaintable_1__pO&& (this AS _INTEGER64, p_touchButtonsPaintable AS _INTEGER64)
+FUNCTION AllBinaryGameCanvas__m_setTouchButtonsPaintable_1__pO__xPaintable&& (this AS _INTEGER64, p_touchButtonsPaintable AS _INTEGER64)
     DIM l_touchButtonsPaintable AS _INTEGER64
     l_touchButtonsPaintable = p_touchButtonsPaintable
         jdis = AllBinaryGameCanvas__uset_touchButtonsPaintable((this), (l_touchButtonsPaintable))
-    AllBinaryGameCanvas__m_setTouchButtonsPaintable_1__pO = 0
+    AllBinaryGameCanvas__m_setTouchButtonsPaintable_1__pO__xPaintable = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryGameCanvas__m_getTouchButtonsPaintable_0&& (this AS _INTEGER64)
@@ -3323,11 +3323,11 @@ FUNCTION AllBinaryGameCanvas__m_getTouchButtonsPaintable_0&& (this AS _INTEGER64
     AllBinaryGameCanvas__m_getTouchButtonsPaintable_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryGameCanvas__m_setGameInputProcessor_1__pO&& (this AS _INTEGER64, p_gameInputProcessor AS _INTEGER64)
+FUNCTION AllBinaryGameCanvas__m_setGameInputProcessor_1__pO__xProcessor&& (this AS _INTEGER64, p_gameInputProcessor AS _INTEGER64)
     DIM l_gameInputProcessor AS _INTEGER64
     l_gameInputProcessor = p_gameInputProcessor
         jdis = AllBinaryGameCanvas__uset_gameInputProcessor((this), (l_gameInputProcessor))
-    AllBinaryGameCanvas__m_setGameInputProcessor_1__pO = 0
+    AllBinaryGameCanvas__m_setGameInputProcessor_1__pO__xProcessor = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryGameCanvas__m_getGameInputProcessor_0&& (this AS _INTEGER64)
@@ -3336,11 +3336,11 @@ FUNCTION AllBinaryGameCanvas__m_getGameInputProcessor_0&& (this AS _INTEGER64)
     AllBinaryGameCanvas__m_getGameInputProcessor_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryGameCanvas__m_setEndGameProcessor_1__pO&& (this AS _INTEGER64, p_endGameProcessor AS _INTEGER64)
+FUNCTION AllBinaryGameCanvas__m_setEndGameProcessor_1__pO__xProcessor&& (this AS _INTEGER64, p_endGameProcessor AS _INTEGER64)
     DIM l_endGameProcessor AS _INTEGER64
     l_endGameProcessor = p_endGameProcessor
         jdis = AllBinaryGameCanvas__uset_endGameProcessor((this), (l_endGameProcessor))
-    AllBinaryGameCanvas__m_setEndGameProcessor_1__pO = 0
+    AllBinaryGameCanvas__m_setEndGameProcessor_1__pO__xProcessor = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryGameCanvas__m_getEndGameProcessor_0&& (this AS _INTEGER64)
@@ -3349,11 +3349,11 @@ FUNCTION AllBinaryGameCanvas__m_getEndGameProcessor_0&& (this AS _INTEGER64)
     AllBinaryGameCanvas__m_getEndGameProcessor_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryGameCanvas__m_setEndGameStatePaintable_1__pO&& (this AS _INTEGER64, p_endGameStatePaintable AS _INTEGER64)
+FUNCTION AllBinaryGameCanvas__m_setEndGameStatePaintable_1__pO__xPaintable&& (this AS _INTEGER64, p_endGameStatePaintable AS _INTEGER64)
     DIM l_endGameStatePaintable AS _INTEGER64
     l_endGameStatePaintable = p_endGameStatePaintable
         jdis = AllBinaryGameCanvas__uset_endGameStatePaintable((this), (l_endGameStatePaintable))
-    AllBinaryGameCanvas__m_setEndGameStatePaintable_1__pO = 0
+    AllBinaryGameCanvas__m_setEndGameStatePaintable_1__pO__xPaintable = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryGameCanvas__m_getEndGameStatePaintable_0&& (this AS _INTEGER64)
@@ -3362,11 +3362,11 @@ FUNCTION AllBinaryGameCanvas__m_getEndGameStatePaintable_0&& (this AS _INTEGER64
     AllBinaryGameCanvas__m_getEndGameStatePaintable_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryGameCanvas__m_setNonBotPaintableP_1__pO&& (this AS _INTEGER64, p_nonBotPaintable AS _INTEGER64)
+FUNCTION AllBinaryGameCanvas__m_setNonBotPaintableP_1__pO__xPaintable&& (this AS _INTEGER64, p_nonBotPaintable AS _INTEGER64)
     DIM l_nonBotPaintable AS _INTEGER64
     l_nonBotPaintable = p_nonBotPaintable
         jdis = AllBinaryGameCanvas__uset_nonBotPaintable((this), (l_nonBotPaintable))
-    AllBinaryGameCanvas__m_setNonBotPaintableP_1__pO = 0
+    AllBinaryGameCanvas__m_setNonBotPaintableP_1__pO__xPaintable = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryGameCanvas__m_getNonBotPaintableP_0&& (this AS _INTEGER64)
@@ -3375,11 +3375,11 @@ FUNCTION AllBinaryGameCanvas__m_getNonBotPaintableP_0&& (this AS _INTEGER64)
     AllBinaryGameCanvas__m_getNonBotPaintableP_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryGameCanvas__m_setStartIntermissionPaintable_1__pO&& (this AS _INTEGER64, p_startIntermissionPaintable AS _INTEGER64)
+FUNCTION AllBinaryGameCanvas__m_setStartIntermissionPaintable_1__pO__xInitUpdatePaintable&& (this AS _INTEGER64, p_startIntermissionPaintable AS _INTEGER64)
     DIM l_startIntermissionPaintable AS _INTEGER64
     l_startIntermissionPaintable = p_startIntermissionPaintable
         jdis = AllBinaryGameCanvas__uset_startIntermissionPaintable((this), (l_startIntermissionPaintable))
-    AllBinaryGameCanvas__m_setStartIntermissionPaintable_1__pO = 0
+    AllBinaryGameCanvas__m_setStartIntermissionPaintable_1__pO__xInitUpdatePaintable = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryGameCanvas__m_getStartIntermissionPaintable_0&& (this AS _INTEGER64)
@@ -3388,11 +3388,11 @@ FUNCTION AllBinaryGameCanvas__m_getStartIntermissionPaintable_0&& (this AS _INTE
     AllBinaryGameCanvas__m_getStartIntermissionPaintable_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryGameCanvas__m_setMainStateProcessor_1__pO&& (this AS _INTEGER64, p_mainStateProcessor AS _INTEGER64)
+FUNCTION AllBinaryGameCanvas__m_setMainStateProcessor_1__pO__xProcessor&& (this AS _INTEGER64, p_mainStateProcessor AS _INTEGER64)
     DIM l_mainStateProcessor AS _INTEGER64
     l_mainStateProcessor = p_mainStateProcessor
         jdis = AllBinaryGameCanvas__uset_mainStateProcessor((this), (l_mainStateProcessor))
-    AllBinaryGameCanvas__m_setMainStateProcessor_1__pO = 0
+    AllBinaryGameCanvas__m_setMainStateProcessor_1__pO__xProcessor = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryGameCanvas__m_getMainStateProcessor_0&& (this AS _INTEGER64)
@@ -3401,11 +3401,11 @@ FUNCTION AllBinaryGameCanvas__m_getMainStateProcessor_0&& (this AS _INTEGER64)
     AllBinaryGameCanvas__m_getMainStateProcessor_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryGameCanvas__m_setProcessGameProcessor_1__pO&& (this AS _INTEGER64, p_processGameProcessor AS _INTEGER64)
+FUNCTION AllBinaryGameCanvas__m_setProcessGameProcessor_1__pO__xProcessor&& (this AS _INTEGER64, p_processGameProcessor AS _INTEGER64)
     DIM l_processGameProcessor AS _INTEGER64
     l_processGameProcessor = p_processGameProcessor
         jdis = AllBinaryGameCanvas__uset_processGameProcessor((this), (l_processGameProcessor))
-    AllBinaryGameCanvas__m_setProcessGameProcessor_1__pO = 0
+    AllBinaryGameCanvas__m_setProcessGameProcessor_1__pO__xProcessor = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryGameCanvas__m_getProcessGameProcessor_0&& (this AS _INTEGER64)
@@ -3414,11 +3414,11 @@ FUNCTION AllBinaryGameCanvas__m_getProcessGameProcessor_0&& (this AS _INTEGER64)
     AllBinaryGameCanvas__m_getProcessGameProcessor_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryGameCanvas__m_setOpenMenuPaintable_1__pO&& (this AS _INTEGER64, p_openMenuPaintable AS _INTEGER64)
+FUNCTION AllBinaryGameCanvas__m_setOpenMenuPaintable_1__pO__xPaintable&& (this AS _INTEGER64, p_openMenuPaintable AS _INTEGER64)
     DIM l_openMenuPaintable AS _INTEGER64
     l_openMenuPaintable = p_openMenuPaintable
         jdis = AllBinaryGameCanvas__uset_openMenuPaintable((this), (l_openMenuPaintable))
-    AllBinaryGameCanvas__m_setOpenMenuPaintable_1__pO = 0
+    AllBinaryGameCanvas__m_setOpenMenuPaintable_1__pO__xPaintable = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryGameCanvas__m_getOpenMenuPaintable_0&& (this AS _INTEGER64)
@@ -3427,11 +3427,11 @@ FUNCTION AllBinaryGameCanvas__m_getOpenMenuPaintable_0&& (this AS _INTEGER64)
     AllBinaryGameCanvas__m_getOpenMenuPaintable_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryGameCanvas__m_setPopupMenuInputProcessor_1__pO&& (this AS _INTEGER64, p_popupMenuInputProcessor AS _INTEGER64)
+FUNCTION AllBinaryGameCanvas__m_setPopupMenuInputProcessor_1__pO__xBasicMenuInputProcessor&& (this AS _INTEGER64, p_popupMenuInputProcessor AS _INTEGER64)
     DIM l_popupMenuInputProcessor AS _INTEGER64
     l_popupMenuInputProcessor = p_popupMenuInputProcessor
         jdis = AllBinaryGameCanvas__uset_popupMenuInputProcessor((this), (l_popupMenuInputProcessor))
-    AllBinaryGameCanvas__m_setPopupMenuInputProcessor_1__pO = 0
+    AllBinaryGameCanvas__m_setPopupMenuInputProcessor_1__pO__xBasicMenuInputProcessor = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryGameCanvas__m_getPopupMenuInputProcessor_0&& (this AS _INTEGER64)
@@ -3458,11 +3458,11 @@ FUNCTION AllBinaryGameCanvas__m_getRawInputProcessor_0&& (this AS _INTEGER64)
     AllBinaryGameCanvas__m_getRawInputProcessor_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryGameCanvas__m_setInputProcessor_1__pO&& (this AS _INTEGER64, p_inputProcessor AS _INTEGER64)
+FUNCTION AllBinaryGameCanvas__m_setInputProcessor_1__pO__xInputProcessor&& (this AS _INTEGER64, p_inputProcessor AS _INTEGER64)
     DIM l_inputProcessor AS _INTEGER64
     l_inputProcessor = p_inputProcessor
         jdis = AllBinaryGameCanvas__uset_inputProcessor((this), (l_inputProcessor))
-    AllBinaryGameCanvas__m_setInputProcessor_1__pO = 0
+    AllBinaryGameCanvas__m_setInputProcessor_1__pO__xInputProcessor = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryGameCanvas__m_getInputProcessor_0&& (this AS _INTEGER64)
@@ -3471,11 +3471,11 @@ FUNCTION AllBinaryGameCanvas__m_getInputProcessor_0&& (this AS _INTEGER64)
     AllBinaryGameCanvas__m_getInputProcessor_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryGameCanvas__m_setMenuPaintable_1__pO&& (this AS _INTEGER64, p_menuPaintable AS _INTEGER64)
+FUNCTION AllBinaryGameCanvas__m_setMenuPaintable_1__pO__xPaintable&& (this AS _INTEGER64, p_menuPaintable AS _INTEGER64)
     DIM l_menuPaintable AS _INTEGER64
     l_menuPaintable = p_menuPaintable
         jdis = AllBinaryGameCanvas__uset_menuPaintable((this), (l_menuPaintable))
-    AllBinaryGameCanvas__m_setMenuPaintable_1__pO = 0
+    AllBinaryGameCanvas__m_setMenuPaintable_1__pO__xPaintable = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryGameCanvas__m_getMenuPaintable_0&& (this AS _INTEGER64)
@@ -3484,11 +3484,11 @@ FUNCTION AllBinaryGameCanvas__m_getMenuPaintable_0&& (this AS _INTEGER64)
     AllBinaryGameCanvas__m_getMenuPaintable_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryGameCanvas__m_setFormPaintable_1__pO&& (this AS _INTEGER64, p_formPaintable AS _INTEGER64)
+FUNCTION AllBinaryGameCanvas__m_setFormPaintable_1__pO__xPaintable&& (this AS _INTEGER64, p_formPaintable AS _INTEGER64)
     DIM l_formPaintable AS _INTEGER64
     l_formPaintable = p_formPaintable
         jdis = AllBinaryGameCanvas__uset_formPaintable((this), (l_formPaintable))
-    AllBinaryGameCanvas__m_setFormPaintable_1__pO = 0
+    AllBinaryGameCanvas__m_setFormPaintable_1__pO__xPaintable = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryGameCanvas__m_getFormPaintable_0&& (this AS _INTEGER64)
@@ -3497,11 +3497,11 @@ FUNCTION AllBinaryGameCanvas__m_getFormPaintable_0&& (this AS _INTEGER64)
     AllBinaryGameCanvas__m_getFormPaintable_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryGameCanvas__m_setGameSpecificPaintableP_1__pO&& (this AS _INTEGER64, p_gameSpecificPaintable AS _INTEGER64)
+FUNCTION AllBinaryGameCanvas__m_setGameSpecificPaintableP_1__pO__xPaintable&& (this AS _INTEGER64, p_gameSpecificPaintable AS _INTEGER64)
     DIM l_gameSpecificPaintable AS _INTEGER64
     l_gameSpecificPaintable = p_gameSpecificPaintable
         jdis = AllBinaryGameCanvas__uset_gameSpecificPaintable((this), (l_gameSpecificPaintable))
-    AllBinaryGameCanvas__m_setGameSpecificPaintableP_1__pO = 0
+    AllBinaryGameCanvas__m_setGameSpecificPaintableP_1__pO__xPaintable = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryGameCanvas__m_getGameSpecificPaintableP_0&& (this AS _INTEGER64)

@@ -71,21 +71,21 @@ FUNCTION ActivityFractureUtilAPI1__s_getInstance_0&&
     ActivityFractureUtilAPI1__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ActivityFractureUtilAPI1__m_process_1__pO&& (this AS _INTEGER64, p_activity AS _INTEGER64)
+FUNCTION ActivityFractureUtilAPI1__m_process_1__pO__xActivity&& (this AS _INTEGER64, p_activity AS _INTEGER64)
     DIM l_activity AS _INTEGER64
     l_activity = p_activity
-    ActivityFractureUtilAPI1__m_process_1__pO = 0
+    ActivityFractureUtilAPI1__m_process_1__pO__xActivity = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ActivityFractureUtilAPI1__m_setFullScreen_1__pO&& (this AS _INTEGER64, p_activity AS _INTEGER64)
+FUNCTION ActivityFractureUtilAPI1__m_setFullScreen_1__pO__xActivity&& (this AS _INTEGER64, p_activity AS _INTEGER64)
     DIM l_activity AS _INTEGER64
     l_activity = p_activity
         jdis = jm_setFlags_2__hUU(jm_getWindow_0((l_activity)), jgetf_FLAG_FULLSCREEN(WindowManager__sget_LayoutParams), jgetf_FLAG_FULLSCREEN(WindowManager__sget_LayoutParams))
         IF (jexc <> 0) THEN
-            ActivityFractureUtilAPI1__m_setFullScreen_1__pO = 0
+            ActivityFractureUtilAPI1__m_setFullScreen_1__pO__xActivity = 0
             EXIT FUNCTION
         END IF
-    ActivityFractureUtilAPI1__m_setFullScreen_1__pO = 0
+    ActivityFractureUtilAPI1__m_setFullScreen_1__pO__xActivity = 0
     EXIT FUNCTION
 END FUNCTION
 

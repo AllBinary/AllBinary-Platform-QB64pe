@@ -56,15 +56,15 @@ FUNCTION GameCanvasNonBotPaintable__new_1&& (p_gameCanvas AS _INTEGER64)
     GameCanvasNonBotPaintable__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameCanvasNonBotPaintable__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION GameCanvasNonBotPaintable__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-        jdis = jm_nonBotPaint_1__hO(GameCanvasNonBotPaintable__uget_gameCanvas((this)), (l_graphics))
+        jdis = jm_nonBotPaint_1__hO__xGraphics(GameCanvasNonBotPaintable__uget_gameCanvas((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            GameCanvasNonBotPaintable__m_paint_1__pO = 0
+            GameCanvasNonBotPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    GameCanvasNonBotPaintable__m_paint_1__pO = 0
+    GameCanvasNonBotPaintable__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 

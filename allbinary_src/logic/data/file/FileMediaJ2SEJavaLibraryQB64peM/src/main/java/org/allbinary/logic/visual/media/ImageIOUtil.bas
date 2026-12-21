@@ -41,7 +41,7 @@ FUNCTION ImageIOUtil__s_read_1__pO&& (p_file AS _INTEGER64)
     DIM l_file AS _INTEGER64
     jdis = ImageIOUtil__clinit
     l_file = p_file
-        ImageIOUtil__s_read_1__pO = ImageIO__s_read_1__hU(AbFileNativeUtil__s_get_1__hO((l_file)))
+        ImageIOUtil__s_read_1__pO = ImageIO__s_read_1__hU(AbFileNativeUtil__s_get_1__hO__xAbFile((l_file)))
         EXIT FUNCTION
     ImageIOUtil__s_read_1__pO = 0
     EXIT FUNCTION
@@ -54,7 +54,7 @@ FUNCTION ImageIOUtil__s_write_3__pOSO&& (p_renderedImage AS _INTEGER64, p_name A
     l_renderedImage = p_renderedImage
     l_name = p_name
     l_file = p_file
-        ImageIOUtil__s_write_3__pOSO = ImageIO__s_write_3__hOSU((l_renderedImage), (l_name), AbFileNativeUtil__s_get_1__hO((l_file)))
+        ImageIOUtil__s_write_3__pOSO = ImageIO__s_write_3__hOSU((l_renderedImage), (l_name), AbFileNativeUtil__s_get_1__hO__xAbFile((l_file)))
         EXIT FUNCTION
     ImageIOUtil__s_write_3__pOSO = 0
     EXIT FUNCTION

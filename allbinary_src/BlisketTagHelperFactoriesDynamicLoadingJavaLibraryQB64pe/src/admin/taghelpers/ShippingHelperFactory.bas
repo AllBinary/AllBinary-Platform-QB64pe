@@ -78,14 +78,14 @@ FUNCTION ShippingHelperFactory__new_0&&
     ShippingHelperFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ShippingHelperFactory__m_getInstance_2__pOO&& (this AS _INTEGER64, p_hashMap AS _INTEGER64, p_pageContext AS _INTEGER64)
+FUNCTION ShippingHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext&& (this AS _INTEGER64, p_hashMap AS _INTEGER64, p_pageContext AS _INTEGER64)
     DIM l_hashMap AS _INTEGER64
     DIM l_pageContext AS _INTEGER64
     l_hashMap = p_hashMap
     l_pageContext = p_pageContext
-        ShippingHelperFactory__m_getInstance_2__pOO = HelperFactory__s_getInstance_4__hSSOO(ShippingHelperFactory__uget_FACTORYNAME((this)), ShippingHelperFactory__uget_CLASSNAME((this)), (l_hashMap), (l_pageContext))
+        ShippingHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_PageContext(ShippingHelperFactory__uget_FACTORYNAME((this)), ShippingHelperFactory__uget_CLASSNAME((this)), (l_hashMap), (l_pageContext))
         EXIT FUNCTION
-    ShippingHelperFactory__m_getInstance_2__pOO = 0
+    ShippingHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = 0
     EXIT FUNCTION
 END FUNCTION
 

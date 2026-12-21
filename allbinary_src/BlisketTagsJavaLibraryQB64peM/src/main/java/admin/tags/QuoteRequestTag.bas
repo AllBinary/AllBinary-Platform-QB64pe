@@ -43,12 +43,12 @@ FUNCTION QuoteRequestTag__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = QuoteRequestTag__initFields((this))
-        jdis = jm_setTagHelperFactory_1__hO((this), QuoteHelperFactory__new_0)
+        jdis = jm_setTagHelperFactory_1__hO__xQuoteHelperFactory((this), QuoteHelperFactory__new_0)
         IF (jexc <> 0) THEN
             QuoteRequestTag__init_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setTagRequestHelperFactory_1__hO((this), QuoteRequestHelperFactory__new_0)
+        jdis = jm_setTagRequestHelperFactory_1__hO__xQuoteRequestHelperFactory((this), QuoteRequestHelperFactory__new_0)
         IF (jexc <> 0) THEN
             QuoteRequestTag__init_0 = 0
             EXIT FUNCTION

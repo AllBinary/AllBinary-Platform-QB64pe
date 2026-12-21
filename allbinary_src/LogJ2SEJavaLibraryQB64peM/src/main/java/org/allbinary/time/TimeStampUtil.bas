@@ -91,7 +91,7 @@ FUNCTION TimeStampUtil__m_getAsString_0&& (this AS _INTEGER64)
             TimeStampUtil__m_getAsString_0 = 0
             EXIT FUNCTION
         END IF
-        TimeStampUtil__m_getAsString_0 = jm_format_1__hO(TimeStampUtil__uget_simpleDataFormat((this)), (l_date))
+        TimeStampUtil__m_getAsString_0 = jm_format_1__hO__xDate(TimeStampUtil__uget_simpleDataFormat((this)), (l_date))
         EXIT FUNCTION
     TimeStampUtil__m_getAsString_0 = 0
     EXIT FUNCTION

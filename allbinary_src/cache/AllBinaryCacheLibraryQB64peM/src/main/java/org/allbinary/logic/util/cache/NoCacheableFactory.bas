@@ -52,15 +52,15 @@ FUNCTION NoCacheableFactory__new_0&&
     NoCacheableFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NoCacheableFactory__m_getInstance_1__pO&& (this AS _INTEGER64, p_key AS _INTEGER64)
+FUNCTION NoCacheableFactory__m_getInstance_1__pO__xAny&& (this AS _INTEGER64, p_key AS _INTEGER64)
     DIM l_key AS _INTEGER64
     l_key = p_key
         jdis = jthrow(Exception__new_1(jr_str("This Factory Does Not")))
         IF (jexc <> 0) THEN
-            NoCacheableFactory__m_getInstance_1__pO = 0
+            NoCacheableFactory__m_getInstance_1__pO__xAny = 0
             EXIT FUNCTION
         END IF
-    NoCacheableFactory__m_getInstance_1__pO = 0
+    NoCacheableFactory__m_getInstance_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
 

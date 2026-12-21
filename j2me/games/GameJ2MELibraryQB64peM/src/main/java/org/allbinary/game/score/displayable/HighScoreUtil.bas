@@ -105,17 +105,17 @@ FUNCTION HighScoreUtil__new_7&& (p_highScoresFactoryInterface AS _INTEGER64, p_h
     HighScoreUtil__new_7 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HighScoreUtil__m_setHighScoresArray_1__pA&& (this AS _INTEGER64, p_highScoresArray AS _INTEGER64)
+FUNCTION HighScoreUtil__m_setHighScoresArray_1__pA__xHighScoresA&& (this AS _INTEGER64, p_highScoresArray AS _INTEGER64)
     DIM l_highScoresArray AS _INTEGER64
     l_highScoresArray = p_highScoresArray
         jdis = HighScoreUtil__uset_highScoresArray((this), (l_highScoresArray))
         jdis = HighScoreUtil__uset_firstTime((this), 0)
         jdis = jm_saveHighScore_0((this))
         IF (jexc <> 0) THEN
-            HighScoreUtil__m_setHighScoresArray_1__pA = 0
+            HighScoreUtil__m_setHighScoresArray_1__pA__xHighScoresA = 0
             EXIT FUNCTION
         END IF
-    HighScoreUtil__m_setHighScoresArray_1__pA = 0
+    HighScoreUtil__m_setHighScoresArray_1__pA__xHighScoresA = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HighScoreUtil__m_update_1__pS&& (this AS _INTEGER64, p_name AS _INTEGER64)
@@ -202,21 +202,21 @@ FUNCTION HighScoreUtil__m_saveHighScore_0&& (this AS _INTEGER64)
     HighScoreUtil__m_saveHighScore_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HighScoreUtil__m_submit_1__pO&& (this AS _INTEGER64, p_myCanvas AS _INTEGER64)
+FUNCTION HighScoreUtil__m_submit_1__pO__xMyCanvas&& (this AS _INTEGER64, p_myCanvas AS _INTEGER64)
     DIM l_myCanvas AS _INTEGER64
     DIM l_commandListener AS _INTEGER64
     l_myCanvas = p_myCanvas
         l_commandListener = jm_getCustomCommandListener_0((l_myCanvas))
         IF (jexc <> 0) THEN
-            HighScoreUtil__m_submit_1__pO = 0
+            HighScoreUtil__m_submit_1__pO__xMyCanvas = 0
             EXIT FUNCTION
         END IF
         jdis = jm_commandAction_2__hOO((l_commandListener), HighScoreUtil__sget_SUBMIT_TEXTBOX_COMMAND, (l_myCanvas))
         IF (jexc <> 0) THEN
-            HighScoreUtil__m_submit_1__pO = 0
+            HighScoreUtil__m_submit_1__pO__xMyCanvas = 0
             EXIT FUNCTION
         END IF
-    HighScoreUtil__m_submit_1__pO = 0
+    HighScoreUtil__m_submit_1__pO__xMyCanvas = 0
     EXIT FUNCTION
 END FUNCTION
 

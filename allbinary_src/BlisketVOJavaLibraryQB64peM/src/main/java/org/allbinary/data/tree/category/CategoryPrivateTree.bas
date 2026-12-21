@@ -74,7 +74,7 @@ FUNCTION CategoryPrivateTree__new_1&& (p_categoryFactoryInterface AS _INTEGER64)
     CategoryPrivateTree__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CategoryPrivateTree__m_save_1__pO&& (this AS _INTEGER64, p_categoryInterface AS _INTEGER64)
+FUNCTION CategoryPrivateTree__m_save_1__pO__xCategoryInterface&& (this AS _INTEGER64, p_categoryInterface AS _INTEGER64)
     DIM l_categoryInterface AS _INTEGER64
     DIM l_document AS _INTEGER64
     DIM l_cryptFileWriter AS _INTEGER64
@@ -82,50 +82,50 @@ FUNCTION CategoryPrivateTree__m_save_1__pO&& (this AS _INTEGER64, p_categoryInte
         IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
             jdis = jm_putF_3__hSOS(CategoryPrivateTree__uget_logUtil((this)), jr_concat(jr_str("Saving Category File: "), jr_strOf(jm_getFilePath_0((l_categoryInterface)))), (this), jr_str("save()"))
             IF (jexc <> 0) THEN
-                CategoryPrivateTree__m_save_1__pO = 0
+                CategoryPrivateTree__m_save_1__pO__xCategoryInterface = 0
                 EXIT FUNCTION
             END IF
         END IF
         l_document = jm_toXmlDoc_0(CategoryComponent__new_1((l_categoryInterface)))
         IF (jexc <> 0) THEN
-            CategoryPrivateTree__m_save_1__pO = 0
+            CategoryPrivateTree__m_save_1__pO__xCategoryInterface = 0
             EXIT FUNCTION
         END IF
         l_cryptFileWriter = CryptFileWriter__new_2(jgetf_UNCRYPTED_EXTENSION(CategoryData__s_getInstance_0), jgetf_ENCRYPTED_EXTENSION(CategoryData__s_getInstance_0))
         IF (jexc <> 0) THEN
-            CategoryPrivateTree__m_save_1__pO = 0
+            CategoryPrivateTree__m_save_1__pO__xCategoryInterface = 0
             EXIT FUNCTION
         END IF
         jdis = jm_write_2__hUO((l_cryptFileWriter), jm_getFilePath_0((l_categoryInterface)), (l_document))
         IF (jexc <> 0) THEN
-            CategoryPrivateTree__m_save_1__pO = 0
+            CategoryPrivateTree__m_save_1__pO__xCategoryInterface = 0
             EXIT FUNCTION
         END IF
         IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
             jdis = jm_putF_3__hSOS(CategoryPrivateTree__uget_logUtil((this)), jr_str("end"), (this), jr_str("save()"))
             IF (jexc <> 0) THEN
-                CategoryPrivateTree__m_save_1__pO = 0
+                CategoryPrivateTree__m_save_1__pO__xCategoryInterface = 0
                 EXIT FUNCTION
             END IF
         END IF
-    CategoryPrivateTree__m_save_1__pO = 0
+    CategoryPrivateTree__m_save_1__pO__xCategoryInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CategoryPrivateTree__m_delete_1__pO&& (this AS _INTEGER64, p_categoryInterface AS _INTEGER64)
+FUNCTION CategoryPrivateTree__m_delete_1__pO__xCategoryInterface&& (this AS _INTEGER64, p_categoryInterface AS _INTEGER64)
     DIM l_categoryInterface AS _INTEGER64
     DIM l_categoryFile AS _INTEGER64
     l_categoryInterface = p_categoryInterface
         IF (jm_isLeaf_0((l_categoryInterface)) <> 0) THEN
             l_categoryFile = AbFile__s_createAbFileFromAbPath_1__hU(jm_getFilePath_0((l_categoryInterface)))
             IF (jexc <> 0) THEN
-                CategoryPrivateTree__m_delete_1__pO = 0
+                CategoryPrivateTree__m_delete_1__pO__xCategoryInterface = 0
                 EXIT FUNCTION
             END IF
             IF (jm_delete_0((l_categoryFile)) <> 0) THEN
                 IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                     jdis = jm_putF_3__hSOS(CategoryPrivateTree__uget_logUtil((this)), jr_concat(jr_str("Removed: "), jr_strOf(jm_getFilePath_0((l_categoryInterface)))), (this), jr_str("delete(CategoryInterface)"))
                     IF (jexc <> 0) THEN
-                        CategoryPrivateTree__m_delete_1__pO = 0
+                        CategoryPrivateTree__m_delete_1__pO__xCategoryInterface = 0
                         EXIT FUNCTION
                     END IF
                 END IF
@@ -134,12 +134,12 @@ FUNCTION CategoryPrivateTree__m_delete_1__pO&& (this AS _INTEGER64, p_categoryIn
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_putF_3__hSOS(CategoryPrivateTree__uget_logUtil((this)), jr_str("Not a leaf unable to remove"), (this), jr_str("delete(CategoryInterface)"))
                 IF (jexc <> 0) THEN
-                    CategoryPrivateTree__m_delete_1__pO = 0
+                    CategoryPrivateTree__m_delete_1__pO__xCategoryInterface = 0
                     EXIT FUNCTION
                 END IF
             END IF
         END IF
-    CategoryPrivateTree__m_delete_1__pO = 0
+    CategoryPrivateTree__m_delete_1__pO__xCategoryInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

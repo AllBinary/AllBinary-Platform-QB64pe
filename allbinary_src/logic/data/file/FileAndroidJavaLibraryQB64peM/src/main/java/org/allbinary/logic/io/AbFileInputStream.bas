@@ -109,24 +109,24 @@ FUNCTION AbFileInputStream__m_read_0&& (this AS _INTEGER64)
     AbFileInputStream__m_read_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AbFileInputStream__m_read_1__pA&& (this AS _INTEGER64, p_b AS _INTEGER64)
+FUNCTION AbFileInputStream__m_read_1__pA__xbyteA&& (this AS _INTEGER64, p_b AS _INTEGER64)
     DIM l_b AS _INTEGER64
     l_b = p_b
-        AbFileInputStream__m_read_1__pA = jm_read_1__hA(AbFileInputStream__uget_fileInputStream((this)), (l_b))
+        AbFileInputStream__m_read_1__pA__xbyteA = jm_read_1__hA__xbyteA(AbFileInputStream__uget_fileInputStream((this)), (l_b))
         EXIT FUNCTION
-    AbFileInputStream__m_read_1__pA = 0
+    AbFileInputStream__m_read_1__pA__xbyteA = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AbFileInputStream__m_read_3__pAII&& (this AS _INTEGER64, p_buffer AS _INTEGER64, p_offset AS _INTEGER64, p_count AS _INTEGER64)
+FUNCTION AbFileInputStream__m_read_3__pAII__xbyteA_int_int&& (this AS _INTEGER64, p_buffer AS _INTEGER64, p_offset AS _INTEGER64, p_count AS _INTEGER64)
     DIM l_buffer AS _INTEGER64
     DIM l_offset AS _INTEGER64
     DIM l_count AS _INTEGER64
     l_buffer = p_buffer
     l_offset = p_offset
     l_count = p_count
-        AbFileInputStream__m_read_3__pAII = jm_read_3__hAII(AbFileInputStream__uget_fileInputStream((this)), (l_buffer), (l_offset), (l_count))
+        AbFileInputStream__m_read_3__pAII__xbyteA_int_int = jm_read_3__hAII__xbyteA_int_int(AbFileInputStream__uget_fileInputStream((this)), (l_buffer), (l_offset), (l_count))
         EXIT FUNCTION
-    AbFileInputStream__m_read_3__pAII = 0
+    AbFileInputStream__m_read_3__pAII__xbyteA_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbFileInputStream__m_skip_1__pL&& (this AS _INTEGER64, p_n AS _INTEGER64)

@@ -129,7 +129,7 @@ FUNCTION HeadingValidation__init_b_1&& (this AS _INTEGER64, p_hashMap AS _INTEGE
         EXIT FUNCTION
     END IF
     jdis = HeadingValidation__initFields((this))
-        jdis = jm_getFormData_1__hO((this), (l_hashMap))
+        jdis = jm_getFormData_1__hO__xHashMap((this), (l_hashMap))
         IF (jexc <> 0) THEN
             HeadingValidation__init_b_1 = 0
             EXIT FUNCTION
@@ -149,20 +149,20 @@ FUNCTION HeadingValidation__new_b_1&& (p_hashMap AS _INTEGER64)
     HeadingValidation__new_b_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HeadingValidation__m_getFormData_1__pO&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
+FUNCTION HeadingValidation__m_getFormData_1__pO__xHashMap&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
     DIM l_hashMap AS _INTEGER64
     l_hashMap = p_hashMap
         jdis = HeadingValidation__uset_title((this), TitleValidation__new_1((l_hashMap)))
         IF (jexc <> 0) THEN
-            HeadingValidation__m_getFormData_1__pO = 0
+            HeadingValidation__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         jdis = HeadingValidation__uset_logo((this), LogoValidation__new_1((l_hashMap)))
         IF (jexc <> 0) THEN
-            HeadingValidation__m_getFormData_1__pO = 0
+            HeadingValidation__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-    HeadingValidation__m_getFormData_1__pO = 0
+    HeadingValidation__m_getFormData_1__pO__xHashMap = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HeadingValidation__m_isValid_0&& (this AS _INTEGER64)
@@ -283,36 +283,36 @@ FUNCTION HeadingValidation__m_toValidationInfoDoc_0&& (this AS _INTEGER64)
     HeadingValidation__m_toValidationInfoDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HeadingValidation__m_toValidationInfoNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION HeadingValidation__m_toValidationInfoNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-        HeadingValidation__m_toValidationInfoNode_1__pO = 0
+        HeadingValidation__m_toValidationInfoNode_1__pO__xDocument = 0
         EXIT FUNCTION
-    HeadingValidation__m_toValidationInfoNode_1__pO = 0
+    HeadingValidation__m_toValidationInfoNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HeadingValidation__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION HeadingValidation__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_node AS _INTEGER64
     l_document = p_document
         l_node = jm_createElement_1__hS((l_document), HeadingData__sget_NAME)
         IF (jexc <> 0) THEN
-            HeadingValidation__m_toXmlNode_1__pO = 0
+            HeadingValidation__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO(HeadingValidation__uget_logo((this)), (l_document)))
+        jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO__xDocument(HeadingValidation__uget_logo((this)), (l_document)))
         IF (jexc <> 0) THEN
-            HeadingValidation__m_toXmlNode_1__pO = 0
+            HeadingValidation__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO(HeadingValidation__uget_title((this)), (l_document)))
+        jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO__xDocument(HeadingValidation__uget_title((this)), (l_document)))
         IF (jexc <> 0) THEN
-            HeadingValidation__m_toXmlNode_1__pO = 0
+            HeadingValidation__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        HeadingValidation__m_toXmlNode_1__pO = l_node
+        HeadingValidation__m_toXmlNode_1__pO__xDocument = l_node
         EXIT FUNCTION
-    HeadingValidation__m_toXmlNode_1__pO = 0
+    HeadingValidation__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 

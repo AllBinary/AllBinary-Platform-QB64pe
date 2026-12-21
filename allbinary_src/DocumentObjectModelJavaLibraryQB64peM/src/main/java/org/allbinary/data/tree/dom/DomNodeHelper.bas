@@ -127,12 +127,12 @@ FUNCTION DomNodeHelper__s_getTextNodeValue_2__pSO&& (p_nodeName AS _INTEGER64, p
     jdis = DomNodeHelper__clinit
     l_nodeName = p_nodeName
     l_nodeList = p_nodeList
-        l_node = DomSearchHelper__s_getNode_2__hSO((l_nodeName), (l_nodeList))
+        l_node = DomSearchHelper__s_getNode_2__hSO__xString_NodeList((l_nodeName), (l_nodeList))
         IF (jexc <> 0) THEN
             DomNodeHelper__s_getTextNodeValue_2__pSO = 0
             EXIT FUNCTION
         END IF
-        DomNodeHelper__s_getTextNodeValue_2__pSO = DomNodeHelper__s_getTextNodeValue_1__hO((l_node))
+        DomNodeHelper__s_getTextNodeValue_2__pSO = DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_node))
         EXIT FUNCTION
     DomNodeHelper__s_getTextNodeValue_2__pSO = 0
     EXIT FUNCTION

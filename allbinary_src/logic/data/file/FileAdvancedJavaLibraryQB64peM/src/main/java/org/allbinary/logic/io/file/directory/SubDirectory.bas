@@ -78,42 +78,42 @@ FUNCTION SubDirectory__new_0&&
     SubDirectory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SubDirectory__m_search_2__pOO&& (this AS _INTEGER64, p_fileFilter AS _INTEGER64, p_file AS _INTEGER64)
+FUNCTION SubDirectory__m_search_2__pOO__xFileFilter_AbFile&& (this AS _INTEGER64, p_fileFilter AS _INTEGER64, p_file AS _INTEGER64)
     DIM l_fileFilter AS _INTEGER64
     DIM l_file AS _INTEGER64
     l_fileFilter = p_fileFilter
     l_file = p_file
-        SubDirectory__m_search_2__pOO = jm_search_3__hOOZ(SubDirectory__uget_directory((this)), (l_fileFilter), (l_file), 1)
+        SubDirectory__m_search_2__pOO__xFileFilter_AbFile = jm_search_3__hOOZ__xFileFilter_AbFile_boolean(SubDirectory__uget_directory((this)), (l_fileFilter), (l_file), 1)
         EXIT FUNCTION
-    SubDirectory__m_search_2__pOO = 0
+    SubDirectory__m_search_2__pOO__xFileFilter_AbFile = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SubDirectory__m_search_1__pO&& (this AS _INTEGER64, p_file AS _INTEGER64)
+FUNCTION SubDirectory__m_search_1__pO__xAbFile&& (this AS _INTEGER64, p_file AS _INTEGER64)
     DIM l_file AS _INTEGER64
     l_file = p_file
-        SubDirectory__m_search_1__pO = jm_search_2__hOZ(SubDirectory__uget_directory((this)), (l_file), 1)
+        SubDirectory__m_search_1__pO__xAbFile = jm_search_2__hOZ__xAbFile_boolean(SubDirectory__uget_directory((this)), (l_file), 1)
         EXIT FUNCTION
-    SubDirectory__m_search_1__pO = 0
+    SubDirectory__m_search_1__pO__xAbFile = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SubDirectory__m_search_2__pSO&& (this AS _INTEGER64, p_searchValue AS _INTEGER64, p_file AS _INTEGER64)
+FUNCTION SubDirectory__m_search_2__pSO__xString_AbFile&& (this AS _INTEGER64, p_searchValue AS _INTEGER64, p_file AS _INTEGER64)
     DIM l_searchValue AS _INTEGER64
     DIM l_file AS _INTEGER64
     l_searchValue = p_searchValue
     l_file = p_file
-        SubDirectory__m_search_2__pSO = jm_search_3__hSOZ(SubDirectory__uget_directory((this)), (l_searchValue), (l_file), 1)
+        SubDirectory__m_search_2__pSO__xString_AbFile = jm_search_3__hSOZ__xString_AbFile_boolean(SubDirectory__uget_directory((this)), (l_searchValue), (l_file), 1)
         EXIT FUNCTION
-    SubDirectory__m_search_2__pSO = 0
+    SubDirectory__m_search_2__pSO__xString_AbFile = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SubDirectory__m_search_2__pIO&& (this AS _INTEGER64, p_level AS _INTEGER64, p_file AS _INTEGER64)
+FUNCTION SubDirectory__m_search_2__pIO__xint_AbFile&& (this AS _INTEGER64, p_level AS _INTEGER64, p_file AS _INTEGER64)
     DIM l_level AS _INTEGER64
     DIM l_file AS _INTEGER64
     l_level = p_level
     l_file = p_file
-        SubDirectory__m_search_2__pIO = jm_search_3__hIOZ(SubDirectory__uget_directory((this)), (l_level), (l_file), 1)
+        SubDirectory__m_search_2__pIO__xint_AbFile = jm_search_3__hIOZ__xint_AbFile_boolean(SubDirectory__uget_directory((this)), (l_level), (l_file), 1)
         EXIT FUNCTION
-    SubDirectory__m_search_2__pIO = 0
+    SubDirectory__m_search_2__pIO__xint_AbFile = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SubDirectory__s_toString_1__pO&& (p_files AS _INTEGER64)

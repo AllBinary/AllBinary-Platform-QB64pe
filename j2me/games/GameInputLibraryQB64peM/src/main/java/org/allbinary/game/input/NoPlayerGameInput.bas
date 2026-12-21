@@ -72,16 +72,16 @@ FUNCTION NoPlayerGameInput__new_0&&
     NoPlayerGameInput__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NoPlayerGameInput__m_onDownGameKeyEvent_1__pO&& (this AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
+FUNCTION NoPlayerGameInput__m_onDownGameKeyEvent_1__pO__xGameKeyEvent&& (this AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
     DIM l_gameKeyEvent AS _INTEGER64
     l_gameKeyEvent = p_gameKeyEvent
-    NoPlayerGameInput__m_onDownGameKeyEvent_1__pO = 0
+    NoPlayerGameInput__m_onDownGameKeyEvent_1__pO__xGameKeyEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NoPlayerGameInput__m_onUpGameKeyEvent_1__pO&& (this AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
+FUNCTION NoPlayerGameInput__m_onUpGameKeyEvent_1__pO__xGameKeyEvent&& (this AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
     DIM l_gameKeyEvent AS _INTEGER64
     l_gameKeyEvent = p_gameKeyEvent
-    NoPlayerGameInput__m_onUpGameKeyEvent_1__pO = 0
+    NoPlayerGameInput__m_onUpGameKeyEvent_1__pO__xGameKeyEvent = 0
     EXIT FUNCTION
 END FUNCTION
 

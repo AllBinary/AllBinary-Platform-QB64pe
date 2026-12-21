@@ -61,7 +61,7 @@ FUNCTION UserView__new_1&& (p_transformInfoInterface AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UserView__m_addDomNodeInterfaces_0&& (this AS _INTEGER64)
-        jdis = jm_addDomNodeInterface_1__hO((this), UserDomNode__new_1(UserView__uget_user((this))))
+        jdis = jm_addDomNodeInterface_1__hO__xDomNodeInterface((this), UserDomNode__new_1(UserView__uget_user((this))))
         IF (jexc <> 0) THEN
             UserView__m_addDomNodeInterfaces_0 = 0
             EXIT FUNCTION

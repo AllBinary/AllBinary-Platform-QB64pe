@@ -99,10 +99,10 @@ FUNCTION LicenseInitInfoUtil__new_0&&
     LicenseInitInfoUtil__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LicenseInitInfoUtil__m_write_1__pO&& (this AS _INTEGER64, p_initData AS _INTEGER64)
+FUNCTION LicenseInitInfoUtil__m_write_1__pO__xLicenseInitInfo&& (this AS _INTEGER64, p_initData AS _INTEGER64)
     DIM l_initData AS _INTEGER64
     l_initData = p_initData
-    LicenseInitInfoUtil__m_write_1__pO = 0
+    LicenseInitInfoUtil__m_write_1__pO__xLicenseInitInfo = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LicenseInitInfoUtil__m_read_0&& (this AS _INTEGER64)

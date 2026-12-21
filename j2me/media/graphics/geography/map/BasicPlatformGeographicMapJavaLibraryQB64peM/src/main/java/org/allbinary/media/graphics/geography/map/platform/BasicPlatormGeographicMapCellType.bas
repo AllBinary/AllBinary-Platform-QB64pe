@@ -132,12 +132,12 @@ FUNCTION BasicPlatormGeographicMapCellType__new_1&& (p_types AS _INTEGER64)
     BasicPlatormGeographicMapCellType__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicPlatormGeographicMapCellType__m_isType_1__pO&& (this AS _INTEGER64, p_type AS _INTEGER64)
+FUNCTION BasicPlatormGeographicMapCellType__m_isType_1__pO__xGeographicMapCellType&& (this AS _INTEGER64, p_type AS _INTEGER64)
     DIM l_type AS _INTEGER64
     l_type = p_type
-        BasicPlatormGeographicMapCellType__m_isType_1__pO = jm_hasType_1__hI((this), jm_getType_0((l_type)))
+        BasicPlatormGeographicMapCellType__m_isType_1__pO__xGeographicMapCellType = jm_hasType_1__hI((this), jm_getType_0((l_type)))
         EXIT FUNCTION
-    BasicPlatormGeographicMapCellType__m_isType_1__pO = 0
+    BasicPlatormGeographicMapCellType__m_isType_1__pO__xGeographicMapCellType = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicPlatormGeographicMapCellType__m_hasType_1__pI&& (this AS _INTEGER64, p_type AS _INTEGER64)

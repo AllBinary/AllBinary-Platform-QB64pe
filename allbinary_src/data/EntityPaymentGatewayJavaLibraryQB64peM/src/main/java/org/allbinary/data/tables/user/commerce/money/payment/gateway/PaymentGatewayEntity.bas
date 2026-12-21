@@ -75,7 +75,7 @@ FUNCTION PaymentGatewayEntity__new_0&&
     PaymentGatewayEntity__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PaymentGatewayEntity__m_add_1__pO&& (this AS _INTEGER64, p_paymentGatewayInterface AS _INTEGER64)
+FUNCTION PaymentGatewayEntity__m_add_1__pO__xPaymentGatewayInterface&& (this AS _INTEGER64, p_paymentGatewayInterface AS _INTEGER64)
     DIM l_paymentGatewayInterface AS _INTEGER64
     DIM l_vector AS _INTEGER64
     DIM l_calendar AS _INTEGER64
@@ -117,7 +117,7 @@ FUNCTION PaymentGatewayEntity__m_add_1__pO&& (this AS _INTEGER64, p_paymentGatew
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = AbSqlBean__m_insert_1__hO((this), (l_vector))
+            jdis = AbSqlBean__m_insert_1__hO__xBasicArrayList((this), (l_vector))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -135,19 +135,19 @@ FUNCTION PaymentGatewayEntity__m_add_1__pO&& (this AS _INTEGER64, p_paymentGatew
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(PaymentGatewayEntity__uget_logUtil((this)), jgetf_FAILURE(PaymentGatewayEntity__uget_commonStrings((this))), (this), jr_str("add"), (l_e))
                 IF (jexc <> 0) THEN
-                    PaymentGatewayEntity__m_add_1__pO = 0
+                    PaymentGatewayEntity__m_add_1__pO__xPaymentGatewayInterface = 0
                     EXIT FUNCTION
                 END IF
             END IF
         END IF
         IF (jexc <> 0) THEN
-            PaymentGatewayEntity__m_add_1__pO = 0
+            PaymentGatewayEntity__m_add_1__pO__xPaymentGatewayInterface = 0
             EXIT FUNCTION
         END IF
-    PaymentGatewayEntity__m_add_1__pO = 0
+    PaymentGatewayEntity__m_add_1__pO__xPaymentGatewayInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PaymentGatewayEntity__m_update_1__pO&& (this AS _INTEGER64, p_paymentGatewayInterface AS _INTEGER64)
+FUNCTION PaymentGatewayEntity__m_update_1__pO__xPaymentGatewayInterface&& (this AS _INTEGER64, p_paymentGatewayInterface AS _INTEGER64)
     DIM l_paymentGatewayInterface AS _INTEGER64
     DIM l_calendar AS _INTEGER64
     DIM l_time AS _INTEGER64
@@ -190,7 +190,7 @@ FUNCTION PaymentGatewayEntity__m_update_1__pO&& (this AS _INTEGER64, p_paymentGa
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = AbSqlBean__m_updateWhere_2__hOO((this), (l_whereKeyValuePairs), (l_updateHashMap))
+            jdis = AbSqlBean__m_updateWhere_2__hOO__xHashMap_HashMap((this), (l_whereKeyValuePairs), (l_updateHashMap))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -208,19 +208,19 @@ FUNCTION PaymentGatewayEntity__m_update_1__pO&& (this AS _INTEGER64, p_paymentGa
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(PaymentGatewayEntity__uget_logUtil((this)), jgetf_FAILURE(PaymentGatewayEntity__uget_commonStrings((this))), (this), jr_str("update"), (l_e))
                 IF (jexc <> 0) THEN
-                    PaymentGatewayEntity__m_update_1__pO = 0
+                    PaymentGatewayEntity__m_update_1__pO__xPaymentGatewayInterface = 0
                     EXIT FUNCTION
                 END IF
             END IF
         END IF
         IF (jexc <> 0) THEN
-            PaymentGatewayEntity__m_update_1__pO = 0
+            PaymentGatewayEntity__m_update_1__pO__xPaymentGatewayInterface = 0
             EXIT FUNCTION
         END IF
-    PaymentGatewayEntity__m_update_1__pO = 0
+    PaymentGatewayEntity__m_update_1__pO__xPaymentGatewayInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PaymentGatewayEntity__m_getPaymentGatewayInterface_2__pSO&& (this AS _INTEGER64, p_storeName AS _INTEGER64, p_paymentType AS _INTEGER64)
+FUNCTION PaymentGatewayEntity__m_getPaymentGatewayInterface_2__pSO__xString_BasicPaymentType&& (this AS _INTEGER64, p_storeName AS _INTEGER64, p_paymentType AS _INTEGER64)
     DIM l_storeName AS _INTEGER64
     DIM l_paymentType AS _INTEGER64
     DIM l_paymentGatewayHashMap AS _INTEGER64
@@ -258,7 +258,7 @@ FUNCTION PaymentGatewayEntity__m_getPaymentGatewayInterface_2__pSO&& (this AS _I
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_paymentGatewayHashMap = AbSqlBean__m_getRow_1__hO((this), (l_whereKeyAndValue))
+            l_paymentGatewayHashMap = AbSqlBean__m_getRow_1__hO__xHashMap((this), (l_whereKeyAndValue))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -355,7 +355,7 @@ FUNCTION PaymentGatewayEntity__m_getPaymentGatewayInterface_2__pSO&& (this AS _I
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_paymentGatewayInterface = jm_getInstance_1__hO(PaymentGatewayInterfaceFactory__new_0, (l_paymentGatewayHashMap))
+                l_paymentGatewayInterface = jm_getInstance_1__hO__xHashMap(PaymentGatewayInterfaceFactory__new_0, (l_paymentGatewayHashMap))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -365,10 +365,10 @@ FUNCTION PaymentGatewayEntity__m_getPaymentGatewayInterface_2__pSO&& (this AS _I
                         EXIT DO
                     END IF
                 END IF
-                PaymentGatewayEntity__m_getPaymentGatewayInterface_2__pSO = l_paymentGatewayInterface
+                PaymentGatewayEntity__m_getPaymentGatewayInterface_2__pSO__xString_BasicPaymentType = l_paymentGatewayInterface
                 EXIT FUNCTION
             ELSE
-                PaymentGatewayEntity__m_getPaymentGatewayInterface_2__pSO = jm_getInstance_1__hO(PaymentGatewayInterfaceFactory__new_0, (l_paymentType))
+                PaymentGatewayEntity__m_getPaymentGatewayInterface_2__pSO__xString_BasicPaymentType = jm_getInstance_1__hO__xBasicPaymentType(PaymentGatewayInterfaceFactory__new_0, (l_paymentType))
                 EXIT FUNCTION
             END IF
             EXIT DO
@@ -379,18 +379,18 @@ FUNCTION PaymentGatewayEntity__m_getPaymentGatewayInterface_2__pSO&& (this AS _I
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(PaymentGatewayEntity__uget_logUtil((this)), jr_concat(jr_str("Command Failed for paymentType: "), jm_getName_0((l_paymentType))), (this), jr_str("getPaymentGatewayInterface"), (l_e))
                 IF (jexc <> 0) THEN
-                    PaymentGatewayEntity__m_getPaymentGatewayInterface_2__pSO = 0
+                    PaymentGatewayEntity__m_getPaymentGatewayInterface_2__pSO__xString_BasicPaymentType = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            PaymentGatewayEntity__m_getPaymentGatewayInterface_2__pSO = 0
+            PaymentGatewayEntity__m_getPaymentGatewayInterface_2__pSO__xString_BasicPaymentType = 0
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            PaymentGatewayEntity__m_getPaymentGatewayInterface_2__pSO = 0
+            PaymentGatewayEntity__m_getPaymentGatewayInterface_2__pSO__xString_BasicPaymentType = 0
             EXIT FUNCTION
         END IF
-    PaymentGatewayEntity__m_getPaymentGatewayInterface_2__pSO = 0
+    PaymentGatewayEntity__m_getPaymentGatewayInterface_2__pSO__xString_BasicPaymentType = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PaymentGatewayEntity__m_findPaymentTypeVectorByStore_1__pS&& (this AS _INTEGER64, p_storeName AS _INTEGER64)
@@ -441,7 +441,7 @@ FUNCTION PaymentGatewayEntity__m_findPaymentTypeVectorByStore_1__pS&& (this AS _
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_add_1__hO((l_paymentGatewayVector), (l_paymentType))
+                    jdis = jm_add_1__hO__xBasicPaymentType((l_paymentGatewayVector), (l_paymentType))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -483,7 +483,7 @@ FUNCTION PaymentGatewayEntity__m_findPaymentTypeVectorByStore_1__pS&& (this AS _
     PaymentGatewayEntity__m_findPaymentTypeVectorByStore_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PaymentGatewayEntity__m_remove_2__pSO&& (this AS _INTEGER64, p_storeName AS _INTEGER64, p_paymentType AS _INTEGER64)
+FUNCTION PaymentGatewayEntity__m_remove_2__pSO__xString_BasicPaymentType&& (this AS _INTEGER64, p_storeName AS _INTEGER64, p_paymentType AS _INTEGER64)
     DIM l_storeName AS _INTEGER64
     DIM l_paymentType AS _INTEGER64
     DIM l_whereHashMap AS _INTEGER64
@@ -503,7 +503,7 @@ FUNCTION PaymentGatewayEntity__m_remove_2__pSO&& (this AS _INTEGER64, p_storeNam
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = AbSqlBean__m_deleteWhere_1__hO((this), (l_whereHashMap))
+            jdis = AbSqlBean__m_deleteWhere_1__hO__xHashMap((this), (l_whereHashMap))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -521,16 +521,16 @@ FUNCTION PaymentGatewayEntity__m_remove_2__pSO&& (this AS _INTEGER64, p_storeNam
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(PaymentGatewayEntity__uget_logUtil((this)), jgetf_FAILURE(PaymentGatewayEntity__uget_commonStrings((this))), (this), jr_str("remove"), (l_e))
                 IF (jexc <> 0) THEN
-                    PaymentGatewayEntity__m_remove_2__pSO = 0
+                    PaymentGatewayEntity__m_remove_2__pSO__xString_BasicPaymentType = 0
                     EXIT FUNCTION
                 END IF
             END IF
         END IF
         IF (jexc <> 0) THEN
-            PaymentGatewayEntity__m_remove_2__pSO = 0
+            PaymentGatewayEntity__m_remove_2__pSO__xString_BasicPaymentType = 0
             EXIT FUNCTION
         END IF
-    PaymentGatewayEntity__m_remove_2__pSO = 0
+    PaymentGatewayEntity__m_remove_2__pSO__xString_BasicPaymentType = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PaymentGatewayEntity__m_createTableStatement_0&& (this AS _INTEGER64)

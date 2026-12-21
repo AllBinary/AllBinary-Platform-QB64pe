@@ -83,17 +83,17 @@ FUNCTION BaseMusicService__new_0&&
     BaseMusicService__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BaseMusicService__m_onBind_1__pO&& (this AS _INTEGER64, p_intent AS _INTEGER64)
+FUNCTION BaseMusicService__m_onBind_1__pO__xIntent&& (this AS _INTEGER64, p_intent AS _INTEGER64)
     DIM l_intent AS _INTEGER64
     l_intent = p_intent
         jdis = jm_putF_3__hSOS(BaseMusicService__uget_logUtil((this)), jgetf_START(BaseMusicService__uget_commonStrings((this))), (this), jgetf_BIND(BaseMusicService__uget_commonStateStrings((this))))
         IF (jexc <> 0) THEN
-            BaseMusicService__m_onBind_1__pO = 0
+            BaseMusicService__m_onBind_1__pO__xIntent = 0
             EXIT FUNCTION
         END IF
-        BaseMusicService__m_onBind_1__pO = 0
+        BaseMusicService__m_onBind_1__pO__xIntent = 0
         EXIT FUNCTION
-    BaseMusicService__m_onBind_1__pO = 0
+    BaseMusicService__m_onBind_1__pO__xIntent = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BaseMusicService__m_onCreate_0&& (this AS _INTEGER64)
@@ -192,42 +192,42 @@ FUNCTION BaseMusicService__m_start_0&& (this AS _INTEGER64)
     BaseMusicService__m_start_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BaseMusicService__m_onStart_2__pOI&& (this AS _INTEGER64, p_intent AS _INTEGER64, p_startid AS _INTEGER64)
+FUNCTION BaseMusicService__m_onStart_2__pOI__xIntent_int&& (this AS _INTEGER64, p_intent AS _INTEGER64, p_startid AS _INTEGER64)
     DIM l_intent AS _INTEGER64
     DIM l_startid AS _INTEGER64
     l_intent = p_intent
     l_startid = p_startid
-        jdis = jm_onStartCommandIntent_1__hO((this), (l_intent))
+        jdis = jm_onStartCommandIntent_1__hO__xIntent((this), (l_intent))
         IF (jexc <> 0) THEN
-            BaseMusicService__m_onStart_2__pOI = 0
+            BaseMusicService__m_onStart_2__pOI__xIntent_int = 0
             EXIT FUNCTION
         END IF
         jdis = jm_putF_3__hSOS(BaseMusicService__uget_logUtil((this)), jgetf_START(BaseMusicService__uget_commonStrings((this))), (this), jgetf_START(BaseMusicService__uget_commonStateStrings((this))))
         IF (jexc <> 0) THEN
-            BaseMusicService__m_onStart_2__pOI = 0
+            BaseMusicService__m_onStart_2__pOI__xIntent_int = 0
             EXIT FUNCTION
         END IF
-    BaseMusicService__m_onStart_2__pOI = 0
+    BaseMusicService__m_onStart_2__pOI__xIntent_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BaseMusicService__m_onStartCommand_3__pOII&& (this AS _INTEGER64, p_intent AS _INTEGER64, p_flags AS _INTEGER64, p_startId AS _INTEGER64)
+FUNCTION BaseMusicService__m_onStartCommand_3__pOII__xIntent_int_int&& (this AS _INTEGER64, p_intent AS _INTEGER64, p_flags AS _INTEGER64, p_startId AS _INTEGER64)
     DIM l_intent AS _INTEGER64
     DIM l_flags AS _INTEGER64
     DIM l_startId AS _INTEGER64
     l_intent = p_intent
     l_flags = p_flags
     l_startId = p_startId
-        jdis = jm_onStartCommandIntent_1__hO((this), (l_intent))
+        jdis = jm_onStartCommandIntent_1__hO__xIntent((this), (l_intent))
         IF (jexc <> 0) THEN
-            BaseMusicService__m_onStartCommand_3__pOII = 0
+            BaseMusicService__m_onStartCommand_3__pOII__xIntent_int_int = 0
             EXIT FUNCTION
         END IF
-        BaseMusicService__m_onStartCommand_3__pOII = Service__sget_START_STICKY
+        BaseMusicService__m_onStartCommand_3__pOII__xIntent_int_int = Service__sget_START_STICKY
         EXIT FUNCTION
-    BaseMusicService__m_onStartCommand_3__pOII = 0
+    BaseMusicService__m_onStartCommand_3__pOII__xIntent_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BaseMusicService__m_onStartCommandIntent_1__pO&& (this AS _INTEGER64, p_intent AS _INTEGER64)
+FUNCTION BaseMusicService__m_onStartCommandIntent_1__pO__xIntent&& (this AS _INTEGER64, p_intent AS _INTEGER64)
     DIM l_intent AS _INTEGER64
     DIM l_musicStrings AS _INTEGER64
     DIM l_command AS _INTEGER64
@@ -237,103 +237,103 @@ FUNCTION BaseMusicService__m_onStartCommandIntent_1__pO&& (this AS _INTEGER64, p
     l_intent = p_intent
         jdis = jm_putF_3__hSOS(BaseMusicService__uget_logUtil((this)), jgetf_START(BaseMusicService__uget_commonStrings((this))), (this), jgetf_ON_START_COMMAND(BaseMusicService__uget_commonStateStrings((this))))
         IF (jexc <> 0) THEN
-            BaseMusicService__m_onStartCommandIntent_1__pO = 0
+            BaseMusicService__m_onStartCommandIntent_1__pO__xIntent = 0
             EXIT FUNCTION
         END IF
         l_musicStrings = MusicStrings__s_getInstance_0
         IF (jexc <> 0) THEN
-            BaseMusicService__m_onStartCommandIntent_1__pO = 0
+            BaseMusicService__m_onStartCommandIntent_1__pO__xIntent = 0
             EXIT FUNCTION
         END IF
         IF (l_intent <> 0) THEN
             l_command = jm_getIntExtra_2__hSI((l_intent), jgetf_ON_START_COMMAND(BaseMusicService__uget_commonStateStrings((this))), (-1))
             IF (jexc <> 0) THEN
-                BaseMusicService__m_onStartCommandIntent_1__pO = 0
+                BaseMusicService__m_onStartCommandIntent_1__pO__xIntent = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_putF_3__hSOS(BaseMusicService__uget_logUtil((this)), jr_concat(jgetf_COMMAND_LABEL(CommonLabels__s_getInstance_0), jr_strOfLong((l_command))), (this), jgetf_ON_START_COMMAND(BaseMusicService__uget_commonStateStrings((this))))
             IF (jexc <> 0) THEN
-                BaseMusicService__m_onStartCommandIntent_1__pO = 0
+                BaseMusicService__m_onStartCommandIntent_1__pO__xIntent = 0
                 EXIT FUNCTION
             END IF
             IF (l_command = 1) THEN
                 jdis = jm_pause_0((this))
                 IF (jexc <> 0) THEN
-                    BaseMusicService__m_onStartCommandIntent_1__pO = 0
+                    BaseMusicService__m_onStartCommandIntent_1__pO__xIntent = 0
                     EXIT FUNCTION
                 END IF
-                BaseMusicService__m_onStartCommandIntent_1__pO = 0
+                BaseMusicService__m_onStartCommandIntent_1__pO__xIntent = 0
                 EXIT FUNCTION
             ELSEIF (l_command = 2) THEN
                 jdis = jm_resume_0((this))
                 IF (jexc <> 0) THEN
-                    BaseMusicService__m_onStartCommandIntent_1__pO = 0
+                    BaseMusicService__m_onStartCommandIntent_1__pO__xIntent = 0
                     EXIT FUNCTION
                 END IF
-                BaseMusicService__m_onStartCommandIntent_1__pO = 0
+                BaseMusicService__m_onStartCommandIntent_1__pO__xIntent = 0
                 EXIT FUNCTION
             ELSE
                 jdis = BaseMusicService__uset_songId((this), jm_getIntExtra_2__hSI((l_intent), jgetf_SONG_EXTRA((l_musicStrings)), (-1)))
                 IF (jexc <> 0) THEN
-                    BaseMusicService__m_onStartCommandIntent_1__pO = 0
+                    BaseMusicService__m_onStartCommandIntent_1__pO__xIntent = 0
                     EXIT FUNCTION
                 END IF
                 jdis = BaseMusicService__uset_leftVolume((this), jm_getIntExtra_2__hSI((l_intent), jgetf_LEFT_VOLUME((l_musicStrings)), (-1)))
                 IF (jexc <> 0) THEN
-                    BaseMusicService__m_onStartCommandIntent_1__pO = 0
+                    BaseMusicService__m_onStartCommandIntent_1__pO__xIntent = 0
                     EXIT FUNCTION
                 END IF
                 jdis = BaseMusicService__uset_rightVolume((this), jm_getIntExtra_2__hSI((l_intent), jgetf_RIGHT_VOLUME((l_musicStrings)), (-1)))
                 IF (jexc <> 0) THEN
-                    BaseMusicService__m_onStartCommandIntent_1__pO = 0
+                    BaseMusicService__m_onStartCommandIntent_1__pO__xIntent = 0
                     EXIT FUNCTION
                 END IF
             END IF
         ELSE
             jdis = jthrow(RuntimeException__new_1(jr_str("Started service without intent")))
             IF (jexc <> 0) THEN
-                BaseMusicService__m_onStartCommandIntent_1__pO = 0
+                BaseMusicService__m_onStartCommandIntent_1__pO__xIntent = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (BaseMusicService__uget_songId((this)) <> (-1)) THEN
             jdis = System__s_gc_0
             IF (jexc <> 0) THEN
-                BaseMusicService__m_onStartCommandIntent_1__pO = 0
+                BaseMusicService__m_onStartCommandIntent_1__pO__xIntent = 0
                 EXIT FUNCTION
             END IF
             IF ((BaseMusicService__uget_player((this)) <> NullAndroidCanvas__sget_NULL_MEDIA_PLAYER) _ANDALSO (jm_isPlaying_0(BaseMusicService__uget_player((this))) <> 0)) THEN
                 l_player = BaseMusicService__uget_player((this))
                 jdis = jm_putF_3__hSOS(BaseMusicService__uget_logUtil((this)), BaseMusicService__uget_ALREADY_PLAYING((this)), (this), jgetf_ON_START_COMMAND(BaseMusicService__uget_commonStateStrings((this))))
                 IF (jexc <> 0) THEN
-                    BaseMusicService__m_onStartCommandIntent_1__pO = 0
+                    BaseMusicService__m_onStartCommandIntent_1__pO__xIntent = 0
                     EXIT FUNCTION
                 END IF
                 l_runnable = MusicRunnable__new_3((this), (l_player), (l_intent))
                 IF (jexc <> 0) THEN
-                    BaseMusicService__m_onStartCommandIntent_1__pO = 0
+                    BaseMusicService__m_onStartCommandIntent_1__pO__xIntent = 0
                     EXIT FUNCTION
                 END IF
                 l_thread = Thread__new_1((l_runnable))
                 IF (jexc <> 0) THEN
-                    BaseMusicService__m_onStartCommandIntent_1__pO = 0
+                    BaseMusicService__m_onStartCommandIntent_1__pO__xIntent = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_start_0((l_thread))
                 IF (jexc <> 0) THEN
-                    BaseMusicService__m_onStartCommandIntent_1__pO = 0
+                    BaseMusicService__m_onStartCommandIntent_1__pO__xIntent = 0
                     EXIT FUNCTION
                 END IF
-                BaseMusicService__m_onStartCommandIntent_1__pO = 0
+                BaseMusicService__m_onStartCommandIntent_1__pO__xIntent = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_start_0((this))
             IF (jexc <> 0) THEN
-                BaseMusicService__m_onStartCommandIntent_1__pO = 0
+                BaseMusicService__m_onStartCommandIntent_1__pO__xIntent = 0
                 EXIT FUNCTION
             END IF
         END IF
-    BaseMusicService__m_onStartCommandIntent_1__pO = 0
+    BaseMusicService__m_onStartCommandIntent_1__pO__xIntent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass MusicRunnable extends ARunnable

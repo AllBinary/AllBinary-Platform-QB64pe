@@ -72,19 +72,19 @@ FUNCTION InputMappingEventHandler__s_getInstance_0&&
     InputMappingEventHandler__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputMappingEventHandler__m_process_2__pOO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
+FUNCTION InputMappingEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface&& (this AS _INTEGER64, p_eventObject AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     DIM l_eventListenerInterface AS _INTEGER64
     DIM l_inputMappingEventListenerInterface AS _INTEGER64
     l_eventObject = p_eventObject
     l_eventListenerInterface = p_eventListenerInterface
         l_inputMappingEventListenerInterface = l_eventListenerInterface
-        jdis = jm_onInputMappingEvent_1__hO((l_inputMappingEventListenerInterface), (l_eventObject))
+        jdis = jm_onInputMappingEvent_1__hO__xInputMappingEvent((l_inputMappingEventListenerInterface), (l_eventObject))
         IF (jexc <> 0) THEN
-            InputMappingEventHandler__m_process_2__pOO = 0
+            InputMappingEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface = 0
             EXIT FUNCTION
         END IF
-    InputMappingEventHandler__m_process_2__pOO = 0
+    InputMappingEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

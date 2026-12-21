@@ -72,23 +72,23 @@ FUNCTION Directory__new_0&&
     Directory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Directory__m_create_1__pO&& (this AS _INTEGER64, p_directoryAbPath AS _INTEGER64)
+FUNCTION Directory__m_create_1__pO__xAbPath&& (this AS _INTEGER64, p_directoryAbPath AS _INTEGER64)
     DIM l_directoryAbPath AS _INTEGER64
     l_directoryAbPath = p_directoryAbPath
-        Directory__m_create_1__pO = jm_create_1__hS((this), jm_toFileSystemString_0((l_directoryAbPath)))
+        Directory__m_create_1__pO__xAbPath = jm_create_1__hS((this), jm_toFileSystemString_0((l_directoryAbPath)))
         EXIT FUNCTION
-    Directory__m_create_1__pO = 0
+    Directory__m_create_1__pO__xAbPath = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Directory__m_remove_1__pO&& (this AS _INTEGER64, p_existingDirectoryAbPath AS _INTEGER64)
+FUNCTION Directory__m_remove_1__pO__xAbPath&& (this AS _INTEGER64, p_existingDirectoryAbPath AS _INTEGER64)
     DIM l_existingDirectoryAbPath AS _INTEGER64
     l_existingDirectoryAbPath = p_existingDirectoryAbPath
         jdis = jm_remove_1__hS((this), jm_toFileSystemString_0((l_existingDirectoryAbPath)))
         IF (jexc <> 0) THEN
-            Directory__m_remove_1__pO = 0
+            Directory__m_remove_1__pO__xAbPath = 0
             EXIT FUNCTION
         END IF
-    Directory__m_remove_1__pO = 0
+    Directory__m_remove_1__pO__xAbPath = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Directory__m_create_1__pS&& (this AS _INTEGER64, p_directory AS _INTEGER64)
@@ -166,17 +166,17 @@ FUNCTION Directory__m_remove_1__pS&& (this AS _INTEGER64, p_existingDirectory AS
     Directory__m_remove_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Directory__m_search_2__pOO&& (this AS _INTEGER64, p_fileFilter AS _INTEGER64, p_file AS _INTEGER64)
+FUNCTION Directory__m_search_2__pOO__xFileFilter_AbFile&& (this AS _INTEGER64, p_fileFilter AS _INTEGER64, p_file AS _INTEGER64)
     DIM l_fileFilter AS _INTEGER64
     DIM l_file AS _INTEGER64
     l_fileFilter = p_fileFilter
     l_file = p_file
-        Directory__m_search_2__pOO = jm_search_3__hOOZ((this), (l_fileFilter), (l_file), 0)
+        Directory__m_search_2__pOO__xFileFilter_AbFile = jm_search_3__hOOZ__xFileFilter_AbFile_boolean((this), (l_fileFilter), (l_file), 0)
         EXIT FUNCTION
-    Directory__m_search_2__pOO = 0
+    Directory__m_search_2__pOO__xFileFilter_AbFile = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Directory__m_search_3__pOOZ&& (this AS _INTEGER64, p_fileFilter AS _INTEGER64, p_file AS _INTEGER64, p_isRecursiveSearch AS _INTEGER64)
+FUNCTION Directory__m_search_3__pOOZ__xFileFilter_AbFile_boolean&& (this AS _INTEGER64, p_fileFilter AS _INTEGER64, p_file AS _INTEGER64, p_isRecursiveSearch AS _INTEGER64)
     DIM l_fileFilter AS _INTEGER64
     DIM l_file AS _INTEGER64
     DIM l_isRecursiveSearch AS _INTEGER64
@@ -192,27 +192,27 @@ FUNCTION Directory__m_search_3__pOOZ&& (this AS _INTEGER64, p_fileFilter AS _INT
     l_isRecursiveSearch = p_isRecursiveSearch
         l_fileList = BasicArrayListD__new_0
         IF (jexc <> 0) THEN
-            Directory__m_search_3__pOOZ = 0
+            Directory__m_search_3__pOOZ__xFileFilter_AbFile_boolean = 0
             EXIT FUNCTION
         END IF
         l_recursiveFileList = 0
         IF (jm_isDirectory_0((l_file)) <> 0) THEN
-            l_fileArray = jm_listFilesFileFilter_1__hO((l_file), (l_fileFilter))
+            l_fileArray = jm_listFilesFileFilter_1__hO__xFileFilter((l_file), (l_fileFilter))
             IF (jexc <> 0) THEN
-                Directory__m_search_3__pOOZ = 0
+                Directory__m_search_3__pOOZ__xFileFilter_AbFile_boolean = 0
                 EXIT FUNCTION
             END IF
             IF (l_fileArray = 0) THEN
-                Directory__m_search_3__pOOZ = l_fileList
+                Directory__m_search_3__pOOZ__xFileFilter_AbFile_boolean = l_fileList
                 EXIT FUNCTION
             END IF
-            l_files = FileWrapperUtil__s_wrapFiles_1__hA((l_fileArray))
+            l_files = FileWrapperUtil__s_wrapFiles_1__hA__xAnyA((l_fileArray))
             IF (jexc <> 0) THEN
-                Directory__m_search_3__pOOZ = 0
+                Directory__m_search_3__pOOZ__xFileFilter_AbFile_boolean = 0
                 EXIT FUNCTION
             END IF
             IF (l_files = 0) THEN
-                Directory__m_search_3__pOOZ = l_fileList
+                Directory__m_search_3__pOOZ__xFileFilter_AbFile_boolean = l_fileList
                 EXIT FUNCTION
             END IF
             l_size = jr_alen((l_files))
@@ -236,31 +236,31 @@ FUNCTION Directory__m_search_3__pOOZ&& (this AS _INTEGER64, p_fileFilter AS _INT
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_addAllList_1__hO((l_fileList), (l_recursiveFileList))
+                    jdis = jm_addAllList_1__hO__xBasicArrayList((l_fileList), (l_recursiveFileList))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
-                Directory__m_search_3__pOOZ = 0
+                Directory__m_search_3__pOOZ__xFileFilter_AbFile_boolean = 0
                 EXIT FUNCTION
             END IF
         END IF
-        Directory__m_search_3__pOOZ = l_fileList
+        Directory__m_search_3__pOOZ__xFileFilter_AbFile_boolean = l_fileList
         EXIT FUNCTION
-    Directory__m_search_3__pOOZ = 0
+    Directory__m_search_3__pOOZ__xFileFilter_AbFile_boolean = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Directory__m_search_1__pO&& (this AS _INTEGER64, p_file AS _INTEGER64)
+FUNCTION Directory__m_search_1__pO__xAbFile&& (this AS _INTEGER64, p_file AS _INTEGER64)
     DIM l_file AS _INTEGER64
     l_file = p_file
-        Directory__m_search_1__pO = jm_search_2__hOZ((this), (l_file), 0)
+        Directory__m_search_1__pO__xAbFile = jm_search_2__hOZ__xAbFile_boolean((this), (l_file), 0)
         EXIT FUNCTION
-    Directory__m_search_1__pO = 0
+    Directory__m_search_1__pO__xAbFile = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Directory__m_search_2__pOZ&& (this AS _INTEGER64, p_file AS _INTEGER64, p_isRecursiveSearch AS _INTEGER64)
+FUNCTION Directory__m_search_2__pOZ__xAbFile_boolean&& (this AS _INTEGER64, p_file AS _INTEGER64, p_isRecursiveSearch AS _INTEGER64)
     DIM l_file AS _INTEGER64
     DIM l_isRecursiveSearch AS _INTEGER64
     DIM l_fileList AS _INTEGER64
@@ -273,27 +273,27 @@ FUNCTION Directory__m_search_2__pOZ&& (this AS _INTEGER64, p_file AS _INTEGER64,
     l_isRecursiveSearch = p_isRecursiveSearch
         l_fileList = BasicArrayListD__new_0
         IF (jexc <> 0) THEN
-            Directory__m_search_2__pOZ = 0
+            Directory__m_search_2__pOZ__xAbFile_boolean = 0
             EXIT FUNCTION
         END IF
         l_recursiveFileList = 0
         IF (jm_isDirectory_0((l_file)) <> 0) THEN
             l_fileArray = jm_listFiles_0((l_file))
             IF (jexc <> 0) THEN
-                Directory__m_search_2__pOZ = 0
+                Directory__m_search_2__pOZ__xAbFile_boolean = 0
                 EXIT FUNCTION
             END IF
             IF (l_fileArray = 0) THEN
-                Directory__m_search_2__pOZ = l_fileList
+                Directory__m_search_2__pOZ__xAbFile_boolean = l_fileList
                 EXIT FUNCTION
             END IF
-            l_files = FileWrapperUtil__s_wrapFiles_1__hA((l_fileArray))
+            l_files = FileWrapperUtil__s_wrapFiles_1__hA__xAnyA((l_fileArray))
             IF (jexc <> 0) THEN
-                Directory__m_search_2__pOZ = 0
+                Directory__m_search_2__pOZ__xAbFile_boolean = 0
                 EXIT FUNCTION
             END IF
             IF (l_files = 0) THEN
-                Directory__m_search_2__pOZ = l_fileList
+                Directory__m_search_2__pOZ__xAbFile_boolean = l_fileList
                 EXIT FUNCTION
             END IF
             
@@ -316,33 +316,33 @@ FUNCTION Directory__m_search_2__pOZ&& (this AS _INTEGER64, p_file AS _INTEGER64,
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_addAllList_1__hO((l_fileList), (l_recursiveFileList))
+                    jdis = jm_addAllList_1__hO__xBasicArrayList((l_fileList), (l_recursiveFileList))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
-                Directory__m_search_2__pOZ = 0
+                Directory__m_search_2__pOZ__xAbFile_boolean = 0
                 EXIT FUNCTION
             END IF
         END IF
-        Directory__m_search_2__pOZ = l_fileList
+        Directory__m_search_2__pOZ__xAbFile_boolean = l_fileList
         EXIT FUNCTION
-    Directory__m_search_2__pOZ = 0
+    Directory__m_search_2__pOZ__xAbFile_boolean = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Directory__m_search_2__pSO&& (this AS _INTEGER64, p_searchValue AS _INTEGER64, p_file AS _INTEGER64)
+FUNCTION Directory__m_search_2__pSO__xString_AbFile&& (this AS _INTEGER64, p_searchValue AS _INTEGER64, p_file AS _INTEGER64)
     DIM l_searchValue AS _INTEGER64
     DIM l_file AS _INTEGER64
     l_searchValue = p_searchValue
     l_file = p_file
-        Directory__m_search_2__pSO = jm_search_3__hSOZ((this), (l_searchValue), (l_file), 0)
+        Directory__m_search_2__pSO__xString_AbFile = jm_search_3__hSOZ__xString_AbFile_boolean((this), (l_searchValue), (l_file), 0)
         EXIT FUNCTION
-    Directory__m_search_2__pSO = 0
+    Directory__m_search_2__pSO__xString_AbFile = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Directory__m_search_3__pSOZ&& (this AS _INTEGER64, p_searchValue AS _INTEGER64, p_file AS _INTEGER64, p_isRecursiveSearch AS _INTEGER64)
+FUNCTION Directory__m_search_3__pSOZ__xString_AbFile_boolean&& (this AS _INTEGER64, p_searchValue AS _INTEGER64, p_file AS _INTEGER64, p_isRecursiveSearch AS _INTEGER64)
     DIM l_searchValue AS _INTEGER64
     DIM l_file AS _INTEGER64
     DIM l_isRecursiveSearch AS _INTEGER64
@@ -357,27 +357,27 @@ FUNCTION Directory__m_search_3__pSOZ&& (this AS _INTEGER64, p_searchValue AS _IN
     l_isRecursiveSearch = p_isRecursiveSearch
         l_fileList = BasicArrayListD__new_0
         IF (jexc <> 0) THEN
-            Directory__m_search_3__pSOZ = 0
+            Directory__m_search_3__pSOZ__xString_AbFile_boolean = 0
             EXIT FUNCTION
         END IF
         l_recursiveFileList = 0
         IF (jm_isDirectory_0((l_file)) <> 0) THEN
             l_fileArray = jm_listFiles_0((l_file))
             IF (jexc <> 0) THEN
-                Directory__m_search_3__pSOZ = 0
+                Directory__m_search_3__pSOZ__xString_AbFile_boolean = 0
                 EXIT FUNCTION
             END IF
             IF (l_fileArray = 0) THEN
-                Directory__m_search_3__pSOZ = l_fileList
+                Directory__m_search_3__pSOZ__xString_AbFile_boolean = l_fileList
                 EXIT FUNCTION
             END IF
-            l_files = FileWrapperUtil__s_wrapFiles_1__hA((l_fileArray))
+            l_files = FileWrapperUtil__s_wrapFiles_1__hA__xAnyA((l_fileArray))
             IF (jexc <> 0) THEN
-                Directory__m_search_3__pSOZ = 0
+                Directory__m_search_3__pSOZ__xString_AbFile_boolean = 0
                 EXIT FUNCTION
             END IF
             IF (l_files = 0) THEN
-                Directory__m_search_3__pSOZ = l_fileList
+                Directory__m_search_3__pSOZ__xString_AbFile_boolean = l_fileList
                 EXIT FUNCTION
             END IF
             
@@ -402,33 +402,33 @@ FUNCTION Directory__m_search_3__pSOZ&& (this AS _INTEGER64, p_searchValue AS _IN
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_addAllList_1__hO((l_fileList), (l_recursiveFileList))
+                    jdis = jm_addAllList_1__hO__xBasicArrayList((l_fileList), (l_recursiveFileList))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
-                Directory__m_search_3__pSOZ = 0
+                Directory__m_search_3__pSOZ__xString_AbFile_boolean = 0
                 EXIT FUNCTION
             END IF
         END IF
-        Directory__m_search_3__pSOZ = l_fileList
+        Directory__m_search_3__pSOZ__xString_AbFile_boolean = l_fileList
         EXIT FUNCTION
-    Directory__m_search_3__pSOZ = 0
+    Directory__m_search_3__pSOZ__xString_AbFile_boolean = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Directory__m_search_2__pIO&& (this AS _INTEGER64, p_level AS _INTEGER64, p_file AS _INTEGER64)
+FUNCTION Directory__m_search_2__pIO__xint_AbFile&& (this AS _INTEGER64, p_level AS _INTEGER64, p_file AS _INTEGER64)
     DIM l_level AS _INTEGER64
     DIM l_file AS _INTEGER64
     l_level = p_level
     l_file = p_file
-        Directory__m_search_2__pIO = jm_search_3__hIOZ((this), (l_level), (l_file), 0)
+        Directory__m_search_2__pIO__xint_AbFile = jm_search_3__hIOZ__xint_AbFile_boolean((this), (l_level), (l_file), 0)
         EXIT FUNCTION
-    Directory__m_search_2__pIO = 0
+    Directory__m_search_2__pIO__xint_AbFile = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Directory__m_search_3__pIOZ&& (this AS _INTEGER64, p_level AS _INTEGER64, p_file AS _INTEGER64, p_isRecursiveSearch AS _INTEGER64)
+FUNCTION Directory__m_search_3__pIOZ__xint_AbFile_boolean&& (this AS _INTEGER64, p_level AS _INTEGER64, p_file AS _INTEGER64, p_isRecursiveSearch AS _INTEGER64)
     DIM l_level AS _INTEGER64
     DIM l_file AS _INTEGER64
     DIM l_isRecursiveSearch AS _INTEGER64
@@ -443,27 +443,27 @@ FUNCTION Directory__m_search_3__pIOZ&& (this AS _INTEGER64, p_level AS _INTEGER6
     l_isRecursiveSearch = p_isRecursiveSearch
         l_fileList = BasicArrayListD__new_0
         IF (jexc <> 0) THEN
-            Directory__m_search_3__pIOZ = 0
+            Directory__m_search_3__pIOZ__xint_AbFile_boolean = 0
             EXIT FUNCTION
         END IF
         l_recursiveFileList = 0
         IF (jm_isDirectory_0((l_file)) <> 0) THEN
             l_fileArray = jm_listFiles_0((l_file))
             IF (jexc <> 0) THEN
-                Directory__m_search_3__pIOZ = 0
+                Directory__m_search_3__pIOZ__xint_AbFile_boolean = 0
                 EXIT FUNCTION
             END IF
             IF (l_fileArray = 0) THEN
-                Directory__m_search_3__pIOZ = l_fileList
+                Directory__m_search_3__pIOZ__xint_AbFile_boolean = l_fileList
                 EXIT FUNCTION
             END IF
-            l_files = FileWrapperUtil__s_wrapFiles_1__hA((l_fileArray))
+            l_files = FileWrapperUtil__s_wrapFiles_1__hA__xAnyA((l_fileArray))
             IF (jexc <> 0) THEN
-                Directory__m_search_3__pIOZ = 0
+                Directory__m_search_3__pIOZ__xint_AbFile_boolean = 0
                 EXIT FUNCTION
             END IF
             IF (l_files = 0) THEN
-                Directory__m_search_3__pIOZ = l_fileList
+                Directory__m_search_3__pIOZ__xint_AbFile_boolean = l_fileList
                 EXIT FUNCTION
             END IF
             
@@ -482,26 +482,26 @@ FUNCTION Directory__m_search_3__pIOZ&& (this AS _INTEGER64, p_level AS _INTEGER6
                     EXIT DO
                 END IF
                 IF (l_level <= 0) THEN
-                    Directory__m_search_3__pIOZ = l_fileList
+                    Directory__m_search_3__pIOZ__xint_AbFile_boolean = l_fileList
                     EXIT FUNCTION
                 END IF
                 l_recursiveFileList = jm_search_3__hIOZ((this), ji((l_level - 1)), jr_aget((l_files), (l_index)), (l_isRecursiveSearch))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_addAllList_1__hO((l_fileList), (l_recursiveFileList))
+                jdis = jm_addAllList_1__hO__xBasicArrayList((l_fileList), (l_recursiveFileList))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
-                Directory__m_search_3__pIOZ = 0
+                Directory__m_search_3__pIOZ__xint_AbFile_boolean = 0
                 EXIT FUNCTION
             END IF
         END IF
-        Directory__m_search_3__pIOZ = l_fileList
+        Directory__m_search_3__pIOZ__xint_AbFile_boolean = l_fileList
         EXIT FUNCTION
-    Directory__m_search_3__pIOZ = 0
+    Directory__m_search_3__pIOZ__xint_AbFile_boolean = 0
     EXIT FUNCTION
 END FUNCTION
 

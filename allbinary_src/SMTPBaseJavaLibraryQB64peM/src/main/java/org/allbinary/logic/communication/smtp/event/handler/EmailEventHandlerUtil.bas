@@ -78,7 +78,7 @@ FUNCTION EmailEventHandlerUtil__new_0&&
     EmailEventHandlerUtil__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION EmailEventHandlerUtil__m_getEventHandler_3__pOOO&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_userEmailEventNameData AS _INTEGER64, p_userVector AS _INTEGER64)
+FUNCTION EmailEventHandlerUtil__m_getEventHandler_3__pOOO__xAbeClientInformationInterface_UserEmailEventNameData_BasicArrayList&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_userEmailEventNameData AS _INTEGER64, p_userVector AS _INTEGER64)
     DIM l_abeClientInformation AS _INTEGER64
     DIM l_userEmailEventNameData AS _INTEGER64
     DIM l_userVector AS _INTEGER64
@@ -95,43 +95,43 @@ FUNCTION EmailEventHandlerUtil__m_getEventHandler_3__pOOO&& (this AS _INTEGER64,
         IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
             l_stringBuffer = StringMaker__new_0
             IF (jexc <> 0) THEN
-                EmailEventHandlerUtil__m_getEventHandler_3__pOOO = 0
+                EmailEventHandlerUtil__m_getEventHandler_3__pOOO__xAbeClientInformationInterface_UserEmailEventNameData_BasicArrayList = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_append_1__hS((l_stringBuffer), jr_str("Returning UserEmailEventHandler for "))
             IF (jexc <> 0) THEN
-                EmailEventHandlerUtil__m_getEventHandler_3__pOOO = 0
+                EmailEventHandlerUtil__m_getEventHandler_3__pOOO__xAbeClientInformationInterface_UserEmailEventNameData_BasicArrayList = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_appendint_1__hI((l_stringBuffer), jm_size_0((l_userVector)))
             IF (jexc <> 0) THEN
-                EmailEventHandlerUtil__m_getEventHandler_3__pOOO = 0
+                EmailEventHandlerUtil__m_getEventHandler_3__pOOO__xAbeClientInformationInterface_UserEmailEventNameData_BasicArrayList = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_append_1__hS((l_stringBuffer), jr_str(" users."))
             IF (jexc <> 0) THEN
-                EmailEventHandlerUtil__m_getEventHandler_3__pOOO = 0
+                EmailEventHandlerUtil__m_getEventHandler_3__pOOO__xAbeClientInformationInterface_UserEmailEventNameData_BasicArrayList = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_putF_3__hSOS(EmailEventHandlerUtil__uget_logUtil((this)), jm_toString_0((l_stringBuffer)), (this), jr_str("getEventHandler"))
             IF (jexc <> 0) THEN
-                EmailEventHandlerUtil__m_getEventHandler_3__pOOO = 0
+                EmailEventHandlerUtil__m_getEventHandler_3__pOOO__xAbeClientInformationInterface_UserEmailEventNameData_BasicArrayList = 0
                 EXIT FUNCTION
             END IF
         END IF
         l_userEmailEventHandler = UserEmailEventHandler__new_0
         IF (jexc <> 0) THEN
-            EmailEventHandlerUtil__m_getEventHandler_3__pOOO = 0
+            EmailEventHandlerUtil__m_getEventHandler_3__pOOO__xAbeClientInformationInterface_UserEmailEventNameData_BasicArrayList = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addListener_1__hO((l_userEmailEventHandler), LogUserEmailEventListenerModule__new_0)
+        jdis = jm_addListener_1__hO__xLogUserEmailEventListenerModule((l_userEmailEventHandler), LogUserEmailEventListenerModule__new_0)
         IF (jexc <> 0) THEN
-            EmailEventHandlerUtil__m_getEventHandler_3__pOOO = 0
+            EmailEventHandlerUtil__m_getEventHandler_3__pOOO__xAbeClientInformationInterface_UserEmailEventNameData_BasicArrayList = 0
             EXIT FUNCTION
         END IF
         l_size = jm_size_0((l_userVector))
         IF (jexc <> 0) THEN
-            EmailEventHandlerUtil__m_getEventHandler_3__pOOO = 0
+            EmailEventHandlerUtil__m_getEventHandler_3__pOOO__xAbeClientInformationInterface_UserEmailEventNameData_BasicArrayList = 0
             EXIT FUNCTION
         END IF
         
@@ -149,22 +149,22 @@ FUNCTION EmailEventHandlerUtil__m_getEventHandler_3__pOOO&& (this AS _INTEGER64,
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_vector = EmailEventHandlerUtil__s_getUserEmailEventListenerVector_3__hOOO((l_abeClientInformation), (l_userEmailEventNameData), (l_userInterface))
+            l_vector = EmailEventHandlerUtil__s_getUserEmailEventListenerVector_3__hOOO__xAbeClientInformationInterface_UserEmailEventNameData_UserInterface((l_abeClientInformation), (l_userEmailEventNameData), (l_userInterface))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_addListener_1__hO((l_userEmailEventHandler), (l_vector))
+            jdis = jm_addListener_1__hO__xBasicArrayList((l_userEmailEventHandler), (l_vector))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            EmailEventHandlerUtil__m_getEventHandler_3__pOOO = 0
+            EmailEventHandlerUtil__m_getEventHandler_3__pOOO__xAbeClientInformationInterface_UserEmailEventNameData_BasicArrayList = 0
             EXIT FUNCTION
         END IF
-        EmailEventHandlerUtil__m_getEventHandler_3__pOOO = l_userEmailEventHandler
+        EmailEventHandlerUtil__m_getEventHandler_3__pOOO__xAbeClientInformationInterface_UserEmailEventNameData_BasicArrayList = l_userEmailEventHandler
         EXIT FUNCTION
-    EmailEventHandlerUtil__m_getEventHandler_3__pOOO = 0
+    EmailEventHandlerUtil__m_getEventHandler_3__pOOO__xAbeClientInformationInterface_UserEmailEventNameData_BasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION EmailEventHandlerUtil__s_getUserEmailEventListenerVector_3__pOOO&& (p_abeClientInformation AS _INTEGER64, p_userEmailEventNameData AS _INTEGER64, p_userInterface AS _INTEGER64)
@@ -195,7 +195,7 @@ FUNCTION EmailEventHandlerUtil__s_getUserEmailEventListenerVector_3__pOOO&& (p_a
             EmailEventHandlerUtil__s_getUserEmailEventListenerVector_3__pOOO = 0
             EXIT FUNCTION
         END IF
-        l_userEmailEventListenerInterface = jm_getEventListener_3__hOOO((l_userEmailEventsConfigurationInterface), (l_abeClientInformation), (l_userEmailEventNameData), (l_userInterface))
+        l_userEmailEventListenerInterface = jm_getEventListener_3__hOOO__xAbeClientInformationInterface_UserEmailEventNameData_UserInterface((l_userEmailEventsConfigurationInterface), (l_abeClientInformation), (l_userEmailEventNameData), (l_userInterface))
         IF (jexc <> 0) THEN
             EmailEventHandlerUtil__s_getUserEmailEventListenerVector_3__pOOO = 0
             EXIT FUNCTION
@@ -205,7 +205,7 @@ FUNCTION EmailEventHandlerUtil__s_getUserEmailEventListenerVector_3__pOOO&& (p_a
             EmailEventHandlerUtil__s_getUserEmailEventListenerVector_3__pOOO = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_add_1__hO((l_vector), (l_userEmailEventListenerInterface))
+        jdis = jm_add_1__hO__xUserEmailEventListenerInterface((l_vector), (l_userEmailEventListenerInterface))
         IF (jexc <> 0) THEN
             EmailEventHandlerUtil__s_getUserEmailEventListenerVector_3__pOOO = 0
             EXIT FUNCTION

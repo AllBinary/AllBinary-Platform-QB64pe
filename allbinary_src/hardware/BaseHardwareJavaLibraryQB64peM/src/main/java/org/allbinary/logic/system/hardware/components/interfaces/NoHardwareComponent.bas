@@ -71,16 +71,16 @@ FUNCTION NoHardwareComponent__s_getInstance_0&&
     NoHardwareComponent__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NoHardwareComponent__m_compareTo_1__pO&& (this AS _INTEGER64, p_componentInterface AS _INTEGER64)
+FUNCTION NoHardwareComponent__m_compareTo_1__pO__xHardwareComponentInterface&& (this AS _INTEGER64, p_componentInterface AS _INTEGER64)
     DIM l_componentInterface AS _INTEGER64
     l_componentInterface = p_componentInterface
         IF (this = l_componentInterface) THEN
-            NoHardwareComponent__m_compareTo_1__pO = 1
+            NoHardwareComponent__m_compareTo_1__pO__xHardwareComponentInterface = 1
             EXIT FUNCTION
         END IF
-        NoHardwareComponent__m_compareTo_1__pO = 0
+        NoHardwareComponent__m_compareTo_1__pO__xHardwareComponentInterface = 0
         EXIT FUNCTION
-    NoHardwareComponent__m_compareTo_1__pO = 0
+    NoHardwareComponent__m_compareTo_1__pO__xHardwareComponentInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NoHardwareComponent__m_toString_0&& (this AS _INTEGER64)

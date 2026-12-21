@@ -88,7 +88,7 @@ FUNCTION CountedPickedUpLayerInterfaceFactory__new_3&& (p_pickeUpLayerType AS _I
     CountedPickedUpLayerInterfaceFactory__new_3 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CountedPickedUpLayerInterfaceFactory__m_getNextInstance_4__pOIII&& (this AS _INTEGER64, p_hashtable AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64, p_z AS _INTEGER64)
+FUNCTION CountedPickedUpLayerInterfaceFactory__m_getNextInstance_4__pOIII__xABHashtable_int_int_int&& (this AS _INTEGER64, p_hashtable AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64, p_z AS _INTEGER64)
     DIM l_hashtable AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
@@ -99,10 +99,10 @@ FUNCTION CountedPickedUpLayerInterfaceFactory__m_getNextInstance_4__pOIII&& (thi
     l_z = p_z
         jdis = jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(CommonStrings__s_getInstance_0)))
         IF (jexc <> 0) THEN
-            CountedPickedUpLayerInterfaceFactory__m_getNextInstance_4__pOIII = 0
+            CountedPickedUpLayerInterfaceFactory__m_getNextInstance_4__pOIII__xABHashtable_int_int_int = 0
             EXIT FUNCTION
         END IF
-    CountedPickedUpLayerInterfaceFactory__m_getNextInstance_4__pOIII = 0
+    CountedPickedUpLayerInterfaceFactory__m_getNextInstance_4__pOIII__xABHashtable_int_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CountedPickedUpLayerInterfaceFactory__m_getTotal_0&& (this AS _INTEGER64)

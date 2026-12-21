@@ -66,10 +66,10 @@ FUNCTION TileLayerItem__new_6&& (p_label AS _INTEGER64, p_tiledLayer AS _INTEGER
     TileLayerItem__new_6 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TileLayerItem__m_setOwner_1__pO&& (this AS _INTEGER64, p_owner AS _INTEGER64)
+FUNCTION TileLayerItem__m_setOwner_1__pO__xScreen&& (this AS _INTEGER64, p_owner AS _INTEGER64)
     DIM l_owner AS _INTEGER64
     l_owner = p_owner
-    TileLayerItem__m_setOwner_1__pO = 0
+    TileLayerItem__m_setOwner_1__pO__xScreen = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TileLayerItem__m_getMinimumWidth_0&& (this AS _INTEGER64)
@@ -112,7 +112,7 @@ FUNCTION TileLayerItem__m_getPrefContentWidth_1__pI&& (this AS _INTEGER64, p_hei
     TileLayerItem__m_getPrefContentWidth_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TileLayerItem__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION TileLayerItem__m_paintXY_3__pOII__xGraphics_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
@@ -121,25 +121,25 @@ FUNCTION TileLayerItem__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphics AS _
     l_y = p_y
         jdis = jm_setPosition_3__hIII(TileLayerItem__uget_tiledLayer((this)), (l_x), (l_y), jm_getZP_0(TileLayerItem__uget_tiledLayer((this))))
         IF (jexc <> 0) THEN
-            TileLayerItem__m_paintXY_3__pOII = 0
+            TileLayerItem__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_paint_1__hO(TileLayerItem__uget_tiledLayer((this)), (l_graphics))
+        jdis = jm_paint_1__hO__xGraphics(TileLayerItem__uget_tiledLayer((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            TileLayerItem__m_paintXY_3__pOII = 0
+            TileLayerItem__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
-    TileLayerItem__m_paintXY_3__pOII = 0
+    TileLayerItem__m_paintXY_3__pOII__xGraphics_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TileLayerItem__m_paintUnselected_3__pOII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION TileLayerItem__m_paintUnselected_3__pOII__xGraphics_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-    TileLayerItem__m_paintUnselected_3__pOII = 0
+    TileLayerItem__m_paintUnselected_3__pOII__xGraphics_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TileLayerItem__m_getLabel_0&& (this AS _INTEGER64)

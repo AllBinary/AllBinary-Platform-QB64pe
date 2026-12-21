@@ -105,89 +105,89 @@ FUNCTION Features__new_0&&
     Features__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Features__m_addDefault_1__pO&& (this AS _INTEGER64, p_gameFeature AS _INTEGER64)
+FUNCTION Features__m_addDefault_1__pO__xFeature&& (this AS _INTEGER64, p_gameFeature AS _INTEGER64)
     DIM l_gameFeature AS _INTEGER64
     l_gameFeature = p_gameFeature
-        jdis = jm_add_1__hO((this), (l_gameFeature))
+        jdis = jm_add_1__hO__xFeature((this), (l_gameFeature))
         IF (jexc <> 0) THEN
-            Features__m_addDefault_1__pO = 0
+            Features__m_addDefault_1__pO__xFeature = 0
             EXIT FUNCTION
         END IF
-        IF (jnot(jm_contains_1__hO(Features__uget_defaultList((this)), (l_gameFeature))) <> 0) THEN
-            jdis = jm_add_1__hO(Features__uget_defaultList((this)), (l_gameFeature))
+        IF (jnot(jm_contains_1__hO__xFeature(Features__uget_defaultList((this)), (l_gameFeature))) <> 0) THEN
+            jdis = jm_add_1__hO__xFeature(Features__uget_defaultList((this)), (l_gameFeature))
             IF (jexc <> 0) THEN
-                Features__m_addDefault_1__pO = 0
+                Features__m_addDefault_1__pO__xFeature = 0
                 EXIT FUNCTION
             END IF
         END IF
-    Features__m_addDefault_1__pO = 0
+    Features__m_addDefault_1__pO__xFeature = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Features__m_add_1__pO&& (this AS _INTEGER64, p_gameFeature AS _INTEGER64)
+FUNCTION Features__m_add_1__pO__xFeature&& (this AS _INTEGER64, p_gameFeature AS _INTEGER64)
     DIM l_gameFeature AS _INTEGER64
     l_gameFeature = p_gameFeature
-        IF (jnot(jm_contains_1__hO(Features__uget_list((this)), (l_gameFeature))) <> 0) THEN
+        IF (jnot(jm_contains_1__hO__xFeature(Features__uget_list((this)), (l_gameFeature))) <> 0) THEN
             jdis = jm_putF_3__hSOS(Features__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jgetf_START_LABEL(CommonLabels__s_getInstance_0)), jm_toString_0((l_gameFeature)))), (this), jgetf_ADD(Features__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
-                Features__m_add_1__pO = 0
+                Features__m_add_1__pO__xFeature = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_add_1__hO(Features__uget_list((this)), (l_gameFeature))
+            jdis = jm_add_1__hO__xFeature(Features__uget_list((this)), (l_gameFeature))
             IF (jexc <> 0) THEN
-                Features__m_add_1__pO = 0
+                Features__m_add_1__pO__xFeature = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_fireEvent_1__hO(GameFeatureEventHandler__s_getInstance_0, GameFeatureEvent__new_2((l_gameFeature), jm_toString_0((l_gameFeature))))
+            jdis = jm_fireEvent_1__hO__xGameFeatureEvent(GameFeatureEventHandler__s_getInstance_0, GameFeatureEvent__new_2((l_gameFeature), jm_toString_0((l_gameFeature))))
             IF (jexc <> 0) THEN
-                Features__m_add_1__pO = 0
+                Features__m_add_1__pO__xFeature = 0
                 EXIT FUNCTION
             END IF
         END IF
-    Features__m_add_1__pO = 0
+    Features__m_add_1__pO__xFeature = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Features__m_removeDefault_1__pO&& (this AS _INTEGER64, p_gameFeature AS _INTEGER64)
+FUNCTION Features__m_removeDefault_1__pO__xFeature&& (this AS _INTEGER64, p_gameFeature AS _INTEGER64)
     DIM l_gameFeature AS _INTEGER64
     l_gameFeature = p_gameFeature
         jdis = jm_putF_3__hSOS(Features__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jgetf_START_LABEL(CommonLabels__s_getInstance_0)), jm_toString_0((l_gameFeature)))), (this), jr_str("removeDefault"))
         IF (jexc <> 0) THEN
-            Features__m_removeDefault_1__pO = 0
+            Features__m_removeDefault_1__pO__xFeature = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_remove_1__hO((this), (l_gameFeature))
+        jdis = jm_remove_1__hO__xFeature((this), (l_gameFeature))
         IF (jexc <> 0) THEN
-            Features__m_removeDefault_1__pO = 0
+            Features__m_removeDefault_1__pO__xFeature = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_remove_1__hO(Features__uget_defaultList((this)), (l_gameFeature))
+        jdis = jm_remove_1__hO__xFeature(Features__uget_defaultList((this)), (l_gameFeature))
         IF (jexc <> 0) THEN
-            Features__m_removeDefault_1__pO = 0
+            Features__m_removeDefault_1__pO__xFeature = 0
             EXIT FUNCTION
         END IF
-    Features__m_removeDefault_1__pO = 0
+    Features__m_removeDefault_1__pO__xFeature = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Features__m_remove_1__pO&& (this AS _INTEGER64, p_gameFeature AS _INTEGER64)
+FUNCTION Features__m_remove_1__pO__xFeature&& (this AS _INTEGER64, p_gameFeature AS _INTEGER64)
     DIM l_gameFeature AS _INTEGER64
     l_gameFeature = p_gameFeature
-        IF (jm_contains_1__hO(Features__uget_list((this)), (l_gameFeature)) <> 0) THEN
+        IF (jm_contains_1__hO__xFeature(Features__uget_list((this)), (l_gameFeature)) <> 0) THEN
             jdis = jm_putF_3__hSOS(Features__uget_logUtil((this)), jgetf_START(Features__uget_commonStrings((this))), (this), jgetf_REMOVE(Features__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
-                Features__m_remove_1__pO = 0
+                Features__m_remove_1__pO__xFeature = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_remove_1__hO(Features__uget_list((this)), (l_gameFeature))
+            jdis = jm_remove_1__hO__xFeature(Features__uget_list((this)), (l_gameFeature))
             IF (jexc <> 0) THEN
-                Features__m_remove_1__pO = 0
+                Features__m_remove_1__pO__xFeature = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_fireEvent_1__hO(GameFeatureEventHandler__s_getInstance_0, GameFeatureEvent__new_2((l_gameFeature), jm_toString_0((l_gameFeature))))
+            jdis = jm_fireEvent_1__hO__xGameFeatureEvent(GameFeatureEventHandler__s_getInstance_0, GameFeatureEvent__new_2((l_gameFeature), jm_toString_0((l_gameFeature))))
             IF (jexc <> 0) THEN
-                Features__m_remove_1__pO = 0
+                Features__m_remove_1__pO__xFeature = 0
                 EXIT FUNCTION
             END IF
         END IF
-    Features__m_remove_1__pO = 0
+    Features__m_remove_1__pO__xFeature = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Features__m_init_0&& (this AS _INTEGER64)
@@ -299,39 +299,39 @@ FUNCTION Features__m_init_0&& (this AS _INTEGER64)
     Features__m_init_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Features__m_isDefault_1__pO&& (this AS _INTEGER64, p_gameFeature AS _INTEGER64)
+FUNCTION Features__m_isDefault_1__pO__xFeature&& (this AS _INTEGER64, p_gameFeature AS _INTEGER64)
     DIM l_gameFeature AS _INTEGER64
     l_gameFeature = p_gameFeature
-        Features__m_isDefault_1__pO = jm_contains_1__hO(Features__uget_defaultList((this)), (l_gameFeature))
+        Features__m_isDefault_1__pO__xFeature = jm_contains_1__hO__xFeature(Features__uget_defaultList((this)), (l_gameFeature))
         EXIT FUNCTION
-    Features__m_isDefault_1__pO = 0
+    Features__m_isDefault_1__pO__xFeature = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Features__m_isFeature_1__pO&& (this AS _INTEGER64, p_gameFeature AS _INTEGER64)
+FUNCTION Features__m_isFeature_1__pO__xFeature&& (this AS _INTEGER64, p_gameFeature AS _INTEGER64)
     DIM l_gameFeature AS _INTEGER64
     l_gameFeature = p_gameFeature
-        Features__m_isFeature_1__pO = jm_contains_1__hO(Features__uget_list((this)), (l_gameFeature))
+        Features__m_isFeature_1__pO__xFeature = jm_contains_1__hO__xFeature(Features__uget_list((this)), (l_gameFeature))
         EXIT FUNCTION
-    Features__m_isFeature_1__pO = 0
+    Features__m_isFeature_1__pO__xFeature = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Features__m_toggle_1__pO&& (this AS _INTEGER64, p_gameFeature AS _INTEGER64)
+FUNCTION Features__m_toggle_1__pO__xFeature&& (this AS _INTEGER64, p_gameFeature AS _INTEGER64)
     DIM l_gameFeature AS _INTEGER64
     l_gameFeature = p_gameFeature
-        IF (jm_isFeature_1__hO((this), (l_gameFeature)) <> 0) THEN
-            jdis = jm_remove_1__hO((this), (l_gameFeature))
+        IF (jm_isFeature_1__hO__xFeature((this), (l_gameFeature)) <> 0) THEN
+            jdis = jm_remove_1__hO__xFeature((this), (l_gameFeature))
             IF (jexc <> 0) THEN
-                Features__m_toggle_1__pO = 0
+                Features__m_toggle_1__pO__xFeature = 0
                 EXIT FUNCTION
             END IF
         ELSE
-            jdis = jm_add_1__hO((this), (l_gameFeature))
+            jdis = jm_add_1__hO__xFeature((this), (l_gameFeature))
             IF (jexc <> 0) THEN
-                Features__m_toggle_1__pO = 0
+                Features__m_toggle_1__pO__xFeature = 0
                 EXIT FUNCTION
             END IF
         END IF
-    Features__m_toggle_1__pO = 0
+    Features__m_toggle_1__pO__xFeature = 0
     EXIT FUNCTION
 END FUNCTION
 

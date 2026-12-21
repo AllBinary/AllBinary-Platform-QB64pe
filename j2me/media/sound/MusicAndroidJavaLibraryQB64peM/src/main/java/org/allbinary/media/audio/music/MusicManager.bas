@@ -130,7 +130,7 @@ FUNCTION MusicManager__new_2&& (p_musicServiceClass AS _INTEGER64, p_songList AS
     MusicManager__new_2 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MusicManager__m_nextSong_3__pOII&& (this AS _INTEGER64, p_nextSongSound AS _INTEGER64, p_leftVolume AS _INTEGER64, p_rightVolume AS _INTEGER64)
+FUNCTION MusicManager__m_nextSong_3__pOII__xSound_int_int&& (this AS _INTEGER64, p_nextSongSound AS _INTEGER64, p_leftVolume AS _INTEGER64, p_rightVolume AS _INTEGER64)
     DIM l_nextSongSound AS _INTEGER64
     DIM l_leftVolume AS _INTEGER64
     DIM l_rightVolume AS _INTEGER64
@@ -140,7 +140,7 @@ FUNCTION MusicManager__m_nextSong_3__pOII&& (this AS _INTEGER64, p_nextSongSound
         IF (l_nextSongSound = 0) THEN
             l_nextSongSound = NoSound__s_getInstance_0
             IF (jexc <> 0) THEN
-                MusicManager__m_nextSong_3__pOII = 0
+                MusicManager__m_nextSong_3__pOII__xSound_int_int = 0
                 EXIT FUNCTION
             END IF
         END IF
@@ -149,10 +149,10 @@ FUNCTION MusicManager__m_nextSong_3__pOII&& (this AS _INTEGER64, p_nextSongSound
         jdis = MusicManager__uset_rightVolume((this), (l_rightVolume))
         jdis = jm_reset_0((this))
         IF (jexc <> 0) THEN
-            MusicManager__m_nextSong_3__pOII = 0
+            MusicManager__m_nextSong_3__pOII__xSound_int_int = 0
             EXIT FUNCTION
         END IF
-    MusicManager__m_nextSong_3__pOII = 0
+    MusicManager__m_nextSong_3__pOII__xSound_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MusicManager__m_reset_0&& (this AS _INTEGER64)
@@ -328,7 +328,7 @@ FUNCTION MusicManager__s_pause_2__pOO&& (p_activity AS _INTEGER64, p_musicServic
             MusicManager__s_pause_2__pOO = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_startService_1__hO((l_activity), (l_musicPauseIntent))
+        jdis = jm_startService_1__hO__xIntent((l_activity), (l_musicPauseIntent))
         IF (jexc <> 0) THEN
             MusicManager__s_pause_2__pOO = 0
             EXIT FUNCTION
@@ -360,7 +360,7 @@ FUNCTION MusicManager__s_resume_2__pOO&& (p_activity AS _INTEGER64, p_musicServi
                 MusicManager__s_resume_2__pOO = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_startService_1__hO((l_activity), (l_musicResumeIntent))
+            jdis = jm_startService_1__hO__xIntent((l_activity), (l_musicResumeIntent))
             IF (jexc <> 0) THEN
                 MusicManager__s_resume_2__pOO = 0
                 EXIT FUNCTION

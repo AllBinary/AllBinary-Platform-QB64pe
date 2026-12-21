@@ -118,11 +118,11 @@ FUNCTION ImageActionScriptOutputProcessor__s_process_2__pOO&& (p_imageActionScri
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_imageIOInterface = InputImageIOInterfaceFactory__s_getInstance_1__hO((l_imageType))
+            l_imageIOInterface = InputImageIOInterfaceFactory__s_getInstance_1__hO__xInputImageType((l_imageType))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_save_1__hO((l_imageIOInterface), (l_frame))
+            jdis = jm_save_1__hO__xLong((l_imageIOInterface), (l_frame))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

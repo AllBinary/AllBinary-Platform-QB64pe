@@ -115,30 +115,30 @@ FUNCTION HighScoreTextBox__new_9&& (p_highScoresFactoryInterface AS _INTEGER64, 
     HighScoreTextBox__new_9 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HighScoreTextBox__m_initCommands_1__pO&& (this AS _INTEGER64, p_cmdListener AS _INTEGER64)
+FUNCTION HighScoreTextBox__m_initCommands_1__pO__xCommandListener&& (this AS _INTEGER64, p_cmdListener AS _INTEGER64)
     DIM l_cmdListener AS _INTEGER64
     l_cmdListener = p_cmdListener
         jdis = jm_removeAllCommands_0((this))
         IF (jexc <> 0) THEN
-            HighScoreTextBox__m_initCommands_1__pO = 0
+            HighScoreTextBox__m_initCommands_1__pO__xCommandListener = 0
             EXIT FUNCTION
         END IF
         jdis = jm_addCommands_1__hO(PostGameCommandFactory__s_getInstance_0, (this))
         IF (jexc <> 0) THEN
-            HighScoreTextBox__m_initCommands_1__pO = 0
+            HighScoreTextBox__m_initCommands_1__pO__xCommandListener = 0
             EXIT FUNCTION
         END IF
         jdis = jm_addCommand_1__hU((this), HighScoreUtil__sget_SUBMIT_TEXTBOX_COMMAND)
         IF (jexc <> 0) THEN
-            HighScoreTextBox__m_initCommands_1__pO = 0
+            HighScoreTextBox__m_initCommands_1__pO__xCommandListener = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setCommandListener_1__hO((this), (l_cmdListener))
+        jdis = jm_setCommandListener_1__hO__xCommandListener((this), (l_cmdListener))
         IF (jexc <> 0) THEN
-            HighScoreTextBox__m_initCommands_1__pO = 0
+            HighScoreTextBox__m_initCommands_1__pO__xCommandListener = 0
             EXIT FUNCTION
         END IF
-    HighScoreTextBox__m_initCommands_1__pO = 0
+    HighScoreTextBox__m_initCommands_1__pO__xCommandListener = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HighScoreTextBox__m_open_0&& (this AS _INTEGER64)
@@ -228,20 +228,20 @@ FUNCTION HighScoreTextBox__m_update_0&& (this AS _INTEGER64)
     HighScoreTextBox__m_update_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HighScoreTextBox__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION HighScoreTextBox__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-        jdis = CustomTextBox__m_paint_1__hO((this), (l_graphics))
+        jdis = CustomTextBox__m_paint_1__hO__xGraphics((this), (l_graphics))
         IF (jexc <> 0) THEN
-            HighScoreTextBox__m_paint_1__pO = 0
+            HighScoreTextBox__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_paint_1__hO(HighScoreTextBox__uget_paintable((this)), (l_graphics))
+        jdis = jm_paint_1__hO__xGraphics(HighScoreTextBox__uget_paintable((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            HighScoreTextBox__m_paint_1__pO = 0
+            HighScoreTextBox__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    HighScoreTextBox__m_paint_1__pO = 0
+    HighScoreTextBox__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HighScoreTextBox__m_saveHighScore_0&& (this AS _INTEGER64)

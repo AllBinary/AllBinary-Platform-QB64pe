@@ -78,38 +78,38 @@ FUNCTION PathFindingThreadPool__new_3&& (p_poolName AS _INTEGER64, p_numThreads 
     PathFindingThreadPool__new_3 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PathFindingThreadPool__m_runTaskWithPriority_1__pO&& (this AS _INTEGER64, p_task AS _INTEGER64)
+FUNCTION PathFindingThreadPool__m_runTaskWithPriority_1__pO__xPriorityRunnable&& (this AS _INTEGER64, p_task AS _INTEGER64)
     DIM l_task AS _INTEGER64
     l_task = p_task
-        jdis = ThreadPool__m_runTaskWithPriority_1__hO((this), (l_task))
+        jdis = ThreadPool__m_runTaskWithPriority_1__hO__xPriorityRunnable((this), (l_task))
         IF (jexc <> 0) THEN
-            PathFindingThreadPool__m_runTaskWithPriority_1__pO = 0
+            PathFindingThreadPool__m_runTaskWithPriority_1__pO__xPriorityRunnable = 0
             EXIT FUNCTION
         END IF
-    PathFindingThreadPool__m_runTaskWithPriority_1__pO = 0
+    PathFindingThreadPool__m_runTaskWithPriority_1__pO__xPriorityRunnable = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PathFindingThreadPool__m_runTask_1__pO&& (this AS _INTEGER64, p_task AS _INTEGER64)
+FUNCTION PathFindingThreadPool__m_runTask_1__pO__xRunnable&& (this AS _INTEGER64, p_task AS _INTEGER64)
     DIM l_task AS _INTEGER64
     l_task = p_task
-        jdis = ThreadPool__m_runTask_1__hO((this), (l_task))
+        jdis = ThreadPool__m_runTask_1__hO__xRunnable((this), (l_task))
         IF (jexc <> 0) THEN
-            PathFindingThreadPool__m_runTask_1__pO = 0
+            PathFindingThreadPool__m_runTask_1__pO__xRunnable = 0
             EXIT FUNCTION
         END IF
-    PathFindingThreadPool__m_runTask_1__pO = 0
+    PathFindingThreadPool__m_runTask_1__pO__xRunnable = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PathFindingThreadPool__m_startTask_1__pO&& (this AS _INTEGER64, p_task AS _INTEGER64)
+FUNCTION PathFindingThreadPool__m_startTask_1__pO__xRunnable&& (this AS _INTEGER64, p_task AS _INTEGER64)
     DIM l_task AS _INTEGER64
     l_task = p_task
-    PathFindingThreadPool__m_startTask_1__pO = 0
+    PathFindingThreadPool__m_startTask_1__pO__xRunnable = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PathFindingThreadPool__m_completedTask_1__pO&& (this AS _INTEGER64, p_task AS _INTEGER64)
+FUNCTION PathFindingThreadPool__m_completedTask_1__pO__xRunnable&& (this AS _INTEGER64, p_task AS _INTEGER64)
     DIM l_task AS _INTEGER64
     l_task = p_task
-    PathFindingThreadPool__m_completedTask_1__pO = 0
+    PathFindingThreadPool__m_completedTask_1__pO__xRunnable = 0
     EXIT FUNCTION
 END FUNCTION
 

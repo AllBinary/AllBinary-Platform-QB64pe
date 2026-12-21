@@ -82,7 +82,7 @@ FUNCTION CssProperty__init_b_1&& (this AS _INTEGER64, p_node AS _INTEGER64)
             CssProperty__init_b_1 = 0
             EXIT FUNCTION
         END IF
-        jdis = CssProperty__uset_propertyName((this), DomNodeHelper__s_getTextNodeValue_1__hO((l_propertyNode)))
+        jdis = CssProperty__uset_propertyName((this), DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_propertyNode)))
         IF (jexc <> 0) THEN
             CssProperty__init_b_1 = 0
             EXIT FUNCTION
@@ -142,36 +142,36 @@ FUNCTION CssProperty__m_toHashMap_0&& (this AS _INTEGER64)
     CssProperty__m_toHashMap_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CssProperty__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION CssProperty__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_hashMap AS _INTEGER64
     DIM l_node AS _INTEGER64
     l_document = p_document
         l_hashMap = jm_toHashMap_0((this))
         IF (jexc <> 0) THEN
-            CssProperty__m_toXmlNode_1__pO = 0
+            CssProperty__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
             jdis = jm_putF_3__hSOS(CssProperty__uget_logUtil((this)), jr_concat(jr_str("CssView HashMap: "), jm_toString_0((l_hashMap))), (this), jr_str("toXmlNode()"))
             IF (jexc <> 0) THEN
-                CssProperty__m_toXmlNode_1__pO = 0
+                CssProperty__m_toXmlNode_1__pO__xDocument = 0
                 EXIT FUNCTION
             END IF
         END IF
-        l_node = ModDomHelper__s_createNameValueNodes_3__hOSS((l_document), jgetf_NAME(CssPropertyData__s_getInstance_0), CssProperty__uget_propertyName((this)))
+        l_node = ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), jgetf_NAME(CssPropertyData__s_getInstance_0), CssProperty__uget_propertyName((this)))
         IF (jexc <> 0) THEN
-            CssProperty__m_toXmlNode_1__pO = 0
+            CssProperty__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO(CssProperty__uget_cssPropertyValues((this)), (l_document)))
+        jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO__xDocument(CssProperty__uget_cssPropertyValues((this)), (l_document)))
         IF (jexc <> 0) THEN
-            CssProperty__m_toXmlNode_1__pO = 0
+            CssProperty__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        CssProperty__m_toXmlNode_1__pO = l_node
+        CssProperty__m_toXmlNode_1__pO__xDocument = l_node
         EXIT FUNCTION
-    CssProperty__m_toXmlNode_1__pO = 0
+    CssProperty__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 

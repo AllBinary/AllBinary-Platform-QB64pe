@@ -43,7 +43,7 @@ FUNCTION MotionRectanglesResultsFrameCacheable__init_2&& (this AS _INTEGER64, p_
     END IF
     jdis = MotionRectanglesResultsFrameCacheable__initFields((this))
         jdis = MotionRectanglesResultsFrameCacheable__uset_frame((this), (l_frame))
-        jdis = jm_setMotionRectangles_1__hO((this), (l_motionRectangles))
+        jdis = jm_setMotionRectangles_1__hO__xMotionRectangles((this), (l_motionRectangles))
         IF (jexc <> 0) THEN
             MotionRectanglesResultsFrameCacheable__init_2 = 0
             EXIT FUNCTION
@@ -75,11 +75,11 @@ FUNCTION MotionRectanglesResultsFrameCacheable__m_getMotionRectangles_0&& (this 
     MotionRectanglesResultsFrameCacheable__m_getMotionRectangles_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MotionRectanglesResultsFrameCacheable__m_setMotionRectangles_1__pO&& (this AS _INTEGER64, p_motionRectangles AS _INTEGER64)
+FUNCTION MotionRectanglesResultsFrameCacheable__m_setMotionRectangles_1__pO__xMotionRectangles&& (this AS _INTEGER64, p_motionRectangles AS _INTEGER64)
     DIM l_motionRectangles AS _INTEGER64
     l_motionRectangles = p_motionRectangles
         jdis = MotionRectanglesResultsFrameCacheable__uset_motionRectangles((this), (l_motionRectangles))
-    MotionRectanglesResultsFrameCacheable__m_setMotionRectangles_1__pO = 0
+    MotionRectanglesResultsFrameCacheable__m_setMotionRectangles_1__pO__xMotionRectangles = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MotionRectanglesResultsFrameCacheable__m_toString_0&& (this AS _INTEGER64)

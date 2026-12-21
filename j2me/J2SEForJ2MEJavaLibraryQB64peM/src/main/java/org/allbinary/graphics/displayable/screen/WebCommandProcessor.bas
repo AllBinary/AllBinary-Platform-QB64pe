@@ -87,7 +87,7 @@ FUNCTION WebCommandProcessor__s_getInstance_0&&
     WebCommandProcessor__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WebCommandProcessor__m_process_3__pOOO&& (this AS _INTEGER64, p_midletCommandListener AS _INTEGER64, p_command AS _INTEGER64, p_canvas AS _INTEGER64)
+FUNCTION WebCommandProcessor__m_process_3__pOOO__xCommandListener_Command_Canvas&& (this AS _INTEGER64, p_midletCommandListener AS _INTEGER64, p_command AS _INTEGER64, p_canvas AS _INTEGER64)
     DIM l_midletCommandListener AS _INTEGER64
     DIM l_command AS _INTEGER64
     DIM l_canvas AS _INTEGER64
@@ -98,7 +98,7 @@ FUNCTION WebCommandProcessor__m_process_3__pOOO&& (this AS _INTEGER64, p_midletC
     l_canvas = p_canvas
         DO
             IF ((Desktop__s_isDesktopSupported_0 <> 0) _ANDALSO (jm_isSupported_1__hU(Desktop__s_getDesktop_0, jgetf_BROWSE(Desktop__sget_Action)) <> 0)) THEN
-                jdis = jm_browse_1__hO(Desktop__s_getDesktop_0, URI__new_1(jm_removeAt_1__hI(WebCommandProcessor__uget_list((this)), 0)))
+                jdis = jm_browse_1__hO__xURI(Desktop__s_getDesktop_0, URI__new_1(jm_removeAt_1__hI(WebCommandProcessor__uget_list((this)), 0)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -110,20 +110,20 @@ FUNCTION WebCommandProcessor__m_process_3__pOOO&& (this AS _INTEGER64, p_midletC
             jexc = 0
             l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
-                WebCommandProcessor__m_process_3__pOOO = 0
+                WebCommandProcessor__m_process_3__pOOO__xCommandListener_Command_Canvas = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_put_4__hSOSU(WebCommandProcessor__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_PROCESS((l_commonStrings)), (l_e))
             IF (jexc <> 0) THEN
-                WebCommandProcessor__m_process_3__pOOO = 0
+                WebCommandProcessor__m_process_3__pOOO__xCommandListener_Command_Canvas = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            WebCommandProcessor__m_process_3__pOOO = 0
+            WebCommandProcessor__m_process_3__pOOO__xCommandListener_Command_Canvas = 0
             EXIT FUNCTION
         END IF
-    WebCommandProcessor__m_process_3__pOOO = 0
+    WebCommandProcessor__m_process_3__pOOO__xCommandListener_Command_Canvas = 0
     EXIT FUNCTION
 END FUNCTION
 

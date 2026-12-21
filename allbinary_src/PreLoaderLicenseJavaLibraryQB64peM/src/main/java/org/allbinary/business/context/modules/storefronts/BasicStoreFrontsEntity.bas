@@ -83,7 +83,7 @@ FUNCTION BasicStoreFrontsEntity__m_getStoreFrontInterface_1__pS&& (this AS _INTE
             BasicStoreFrontsEntity__m_getStoreFrontInterface_1__pS = 0
             EXIT FUNCTION
         END IF
-        l_storeHashMap = InitSql__m_getRow_1__hO((this), (l_keysAndValues))
+        l_storeHashMap = InitSql__m_getRow_1__hO__xHashMap((this), (l_keysAndValues))
         IF (jexc <> 0) THEN
             BasicStoreFrontsEntity__m_getStoreFrontInterface_1__pS = 0
             EXIT FUNCTION

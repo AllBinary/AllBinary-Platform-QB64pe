@@ -78,7 +78,7 @@ FUNCTION StylesValidationFactory__new_0&&
     StylesValidationFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StylesValidationFactory__m_getInstance_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION StylesValidationFactory__m_getInstance_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
     DIM l_nodeList AS _INTEGER64
@@ -93,25 +93,25 @@ FUNCTION StylesValidationFactory__m_getInstance_1__pO&& (this AS _INTEGER64, p_d
     l_document = p_document
         l_commonStrings = CommonStrings__s_getInstance_0
         IF (jexc <> 0) THEN
-            StylesValidationFactory__m_getInstance_1__pO = 0
+            StylesValidationFactory__m_getInstance_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_nodeList = jm_getElementsByTagName_1__hS((l_document), jgetf_NAME(StylesData__s_getInstance_0))
         IF (jexc <> 0) THEN
-            StylesValidationFactory__m_getInstance_1__pO = 0
+            StylesValidationFactory__m_getInstance_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_putF_3__hSOS(StylesValidationFactory__uget_logUtil((this)), jr_concat(jr_str("Style Present: "), XmlDocumentHelper__s_toString_1__hO((l_document))), (this), jgetf_GET_INSTANCE((l_commonStrings)))
+            jdis = jm_putF_3__hSOS(StylesValidationFactory__uget_logUtil((this)), jr_concat(jr_str("Style Present: "), XmlDocumentHelper__s_toString_1__hO__xDocument((l_document))), (this), jgetf_GET_INSTANCE((l_commonStrings)))
             IF (jexc <> 0) THEN
-                StylesValidationFactory__m_getInstance_1__pO = 0
+                StylesValidationFactory__m_getInstance_1__pO__xDocument = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
             jdis = jm_putF_3__hSOS(StylesValidationFactory__uget_logUtil((this)), jr_concat(jr_str("Styles Present: "), jr_strOf(jm_getLength_0((l_nodeList)))), (this), jgetf_GET_INSTANCE((l_commonStrings)))
             IF (jexc <> 0) THEN
-                StylesValidationFactory__m_getInstance_1__pO = 0
+                StylesValidationFactory__m_getInstance_1__pO__xDocument = 0
                 EXIT FUNCTION
             END IF
         END IF
@@ -165,7 +165,7 @@ FUNCTION StylesValidationFactory__m_getInstance_1__pO&& (this AS _INTEGER64, p_d
                         EXIT DO
                     END IF
                 END IF
-                StylesValidationFactory__m_getInstance_1__pO = CssElementsValidationFactory__s_getInstance_1__hO((l_cssElementStyleNodeList))
+                StylesValidationFactory__m_getInstance_1__pO__xDocument = CssElementsValidationFactory__s_getInstance_1__hO__xBasicArrayList((l_cssElementStyleNodeList))
                 EXIT FUNCTION
                 LOOP
             IF (jexc <> 0) THEN
@@ -173,34 +173,34 @@ FUNCTION StylesValidationFactory__m_getInstance_1__pO&& (this AS _INTEGER64, p_d
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            StylesValidationFactory__m_getInstance_1__pO = 0
+            StylesValidationFactory__m_getInstance_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
             jdis = jm_putF_3__hSOS(StylesValidationFactory__uget_logUtil((this)), jr_str("No Style Present"), (this), jgetf_GET_INSTANCE((l_commonStrings)))
             IF (jexc <> 0) THEN
-                StylesValidationFactory__m_getInstance_1__pO = 0
+                StylesValidationFactory__m_getInstance_1__pO__xDocument = 0
                 EXIT FUNCTION
             END IF
         END IF
-        StylesValidationFactory__m_getInstance_1__pO = BasicArrayListD__new_0
+        StylesValidationFactory__m_getInstance_1__pO__xDocument = BasicArrayListD__new_0
         EXIT FUNCTION
-    StylesValidationFactory__m_getInstance_1__pO = 0
+    StylesValidationFactory__m_getInstance_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StylesValidationFactory__s_getInstance_1__pO&& (p_hashMap AS _INTEGER64)
+FUNCTION StylesValidationFactory__s_getInstance_1__pO__xHashMap&& (p_hashMap AS _INTEGER64)
     DIM l_hashMap AS _INTEGER64
     DIM l_stylesDocument AS _INTEGER64
     jdis = StylesValidationFactory__clinit
     l_hashMap = p_hashMap
         l_stylesDocument = jm_get_1__hS((l_hashMap), NameSpaceRequestParamData__sget_DOCUMENT)
         IF (jexc <> 0) THEN
-            StylesValidationFactory__s_getInstance_1__pO = 0
+            StylesValidationFactory__s_getInstance_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-        StylesValidationFactory__s_getInstance_1__pO = jm_getInstance_1__hO(StylesValidationFactory__s_getInstance_0, (l_stylesDocument))
+        StylesValidationFactory__s_getInstance_1__pO__xHashMap = jm_getInstance_1__hO__xDocument(StylesValidationFactory__s_getInstance_0, (l_stylesDocument))
         EXIT FUNCTION
-    StylesValidationFactory__s_getInstance_1__pO = 0
+    StylesValidationFactory__s_getInstance_1__pO__xHashMap = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -57,35 +57,35 @@ FUNCTION CapturedImageInputOutput__new_0&&
     CapturedImageInputOutput__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CapturedImageInputOutput__m_save_1__pO&& (this AS _INTEGER64, p_frame AS _INTEGER64)
+FUNCTION CapturedImageInputOutput__m_save_1__pO__xLong&& (this AS _INTEGER64, p_frame AS _INTEGER64)
     DIM l_frame AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
     DIM l_capturedBufferedImageCacheable AS _INTEGER64
     l_frame = p_frame
         l_commonStrings = CommonStrings__s_getInstance_0
         IF (jexc <> 0) THEN
-            CapturedImageInputOutput__m_save_1__pO = 0
+            CapturedImageInputOutput__m_save_1__pO__xLong = 0
             EXIT FUNCTION
         END IF
-        l_capturedBufferedImageCacheable = (jm_get_1__hO((CapturedBufferedImagesCacheSingleton__s_getInstance_0), (l_frame)))
+        l_capturedBufferedImageCacheable = (jm_get_1__hO__xLong((CapturedBufferedImagesCacheSingleton__s_getInstance_0), (l_frame)))
         IF (jexc <> 0) THEN
-            CapturedImageInputOutput__m_save_1__pO = 0
+            CapturedImageInputOutput__m_save_1__pO__xLong = 0
             EXIT FUNCTION
         END IF
         jdis = jm_putF_3__hSOS(CapturedImageInputOutput__uget_logUtil((this)), (jr_concat(jr_str("Saving: "), jm_toString_0((l_capturedBufferedImageCacheable)))), (this), jgetf_SAVE((l_commonStrings)))
         IF (jexc <> 0) THEN
-            CapturedImageInputOutput__m_save_1__pO = 0
+            CapturedImageInputOutput__m_save_1__pO__xLong = 0
             EXIT FUNCTION
         END IF
         jdis = jm_save_2__hUO((this), jm_getBufferedImage_0((l_capturedBufferedImageCacheable)), (l_frame))
         IF (jexc <> 0) THEN
-            CapturedImageInputOutput__m_save_1__pO = 0
+            CapturedImageInputOutput__m_save_1__pO__xLong = 0
             EXIT FUNCTION
         END IF
-    CapturedImageInputOutput__m_save_1__pO = 0
+    CapturedImageInputOutput__m_save_1__pO__xLong = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CapturedImageInputOutput__m_save_2__pOO&& (this AS _INTEGER64, p_bufferedImage AS _INTEGER64, p_frame AS _INTEGER64)
+FUNCTION CapturedImageInputOutput__m_save_2__pOO__xBufferedImage_Long&& (this AS _INTEGER64, p_bufferedImage AS _INTEGER64, p_frame AS _INTEGER64)
     DIM l_bufferedImage AS _INTEGER64
     DIM l_frame AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
@@ -97,55 +97,55 @@ FUNCTION CapturedImageInputOutput__m_save_2__pOO&& (this AS _INTEGER64, p_buffer
     l_frame = p_frame
         l_commonStrings = CommonStrings__s_getInstance_0
         IF (jexc <> 0) THEN
-            CapturedImageInputOutput__m_save_2__pOO = 0
+            CapturedImageInputOutput__m_save_2__pOO__xBufferedImage_Long = 0
             EXIT FUNCTION
         END IF
         l_imageUtil = ImageUtil__s_getInstance_0
         IF (jexc <> 0) THEN
-            CapturedImageInputOutput__m_save_2__pOO = 0
+            CapturedImageInputOutput__m_save_2__pOO__xBufferedImage_Long = 0
             EXIT FUNCTION
         END IF
         l_filePathStringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            CapturedImageInputOutput__m_save_2__pOO = 0
+            CapturedImageInputOutput__m_save_2__pOO__xBufferedImage_Long = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_filePathStringBuffer), ImageOutputData__sget_SAVE_PATH)
         IF (jexc <> 0) THEN
-            CapturedImageInputOutput__m_save_2__pOO = 0
+            CapturedImageInputOutput__m_save_2__pOO__xBufferedImage_Long = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_filePathStringBuffer), LongUtil__s_fillIn_1__hS(jm_toString_0((l_frame))))
         IF (jexc <> 0) THEN
-            CapturedImageInputOutput__m_save_2__pOO = 0
+            CapturedImageInputOutput__m_save_2__pOO__xBufferedImage_Long = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_filePathStringBuffer), jm_getExtension_0(jgetf_JPG(MediaDataFactory__s_getInstance_0)))
         IF (jexc <> 0) THEN
-            CapturedImageInputOutput__m_save_2__pOO = 0
+            CapturedImageInputOutput__m_save_2__pOO__xBufferedImage_Long = 0
             EXIT FUNCTION
         END IF
         l_filePath = jm_toString_0((l_filePathStringBuffer))
         IF (jexc <> 0) THEN
-            CapturedImageInputOutput__m_save_2__pOO = 0
+            CapturedImageInputOutput__m_save_2__pOO__xBufferedImage_Long = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_putF_3__hSOS(CapturedImageInputOutput__uget_logUtil((this)), (jr_concat(jr_concat(jr_str("Image File Path: "), (l_filePath)), jm_toString_1__hO((l_imageUtil), (l_bufferedImage)))), (this), jgetf_SAVE((l_commonStrings)))
+        jdis = jm_putF_3__hSOS(CapturedImageInputOutput__uget_logUtil((this)), (jr_concat(jr_concat(jr_str("Image File Path: "), (l_filePath)), jm_toString_1__hO__xBufferedImage((l_imageUtil), (l_bufferedImage)))), (this), jgetf_SAVE((l_commonStrings)))
         IF (jexc <> 0) THEN
-            CapturedImageInputOutput__m_save_2__pOO = 0
+            CapturedImageInputOutput__m_save_2__pOO__xBufferedImage_Long = 0
             EXIT FUNCTION
         END IF
         l_imagePersistanceUtil = ImagePersistanceUtil__s_getInstance_0
         IF (jexc <> 0) THEN
-            CapturedImageInputOutput__m_save_2__pOO = 0
+            CapturedImageInputOutput__m_save_2__pOO__xBufferedImage_Long = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_saveWithImageIO_2__hSO((l_imagePersistanceUtil), (l_filePath), (l_bufferedImage))
+        jdis = jm_saveWithImageIO_2__hSO__xString_BufferedImage((l_imagePersistanceUtil), (l_filePath), (l_bufferedImage))
         IF (jexc <> 0) THEN
-            CapturedImageInputOutput__m_save_2__pOO = 0
+            CapturedImageInputOutput__m_save_2__pOO__xBufferedImage_Long = 0
             EXIT FUNCTION
         END IF
-    CapturedImageInputOutput__m_save_2__pOO = 0
+    CapturedImageInputOutput__m_save_2__pOO__xBufferedImage_Long = 0
     EXIT FUNCTION
 END FUNCTION
 

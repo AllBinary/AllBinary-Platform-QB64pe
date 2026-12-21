@@ -236,7 +236,7 @@ FUNCTION ThemeValidation__init_b_2&& (this AS _INTEGER64, p_storeThemeCategoryIn
             ThemeValidation__init_b_2 = 0
             EXIT FUNCTION
         END IF
-        jdis = ThemeValidation__uset_themeName((this), DomNodeHelper__s_getTextNodeValue_1__hO((l_valueNode)))
+        jdis = ThemeValidation__uset_themeName((this), DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_valueNode)))
         IF (jexc <> 0) THEN
             ThemeValidation__init_b_2 = 0
             EXIT FUNCTION
@@ -251,7 +251,7 @@ FUNCTION ThemeValidation__init_b_2&& (this AS _INTEGER64, p_storeThemeCategoryIn
             ThemeValidation__init_b_2 = 0
             EXIT FUNCTION
         END IF
-        jdis = ThemeValidation__uset_themePreviewImageName((this), DomNodeHelper__s_getTextNodeValue_1__hO((l_previewImageNameValueNode)))
+        jdis = ThemeValidation__uset_themePreviewImageName((this), DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_previewImageNameValueNode)))
         IF (jexc <> 0) THEN
             ThemeValidation__init_b_2 = 0
             EXIT FUNCTION
@@ -261,7 +261,7 @@ FUNCTION ThemeValidation__init_b_2&& (this AS _INTEGER64, p_storeThemeCategoryIn
             ThemeValidation__init_b_2 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_init_1__hO((this), (l_storeThemeCategoryInterface))
+        jdis = jm_init_1__hO__xStoreThemeCategoryInterface((this), (l_storeThemeCategoryInterface))
         IF (jexc <> 0) THEN
             ThemeValidation__init_b_2 = 0
             EXIT FUNCTION
@@ -290,7 +290,7 @@ FUNCTION ThemeValidation__m_init_0&& (this AS _INTEGER64)
             ThemeValidation__m_init_0 = 0
             EXIT FUNCTION
         END IF
-        l_categoryLoaderInterface = CategoryLoaderFactory__s_getInstance_1__hO((l_categoryFactoryInterface))
+        l_categoryLoaderInterface = CategoryLoaderFactory__s_getInstance_1__hO__xCategoryFactoryInterface((l_categoryFactoryInterface))
         IF (jexc <> 0) THEN
             ThemeValidation__m_init_0 = 0
             EXIT FUNCTION
@@ -300,7 +300,7 @@ FUNCTION ThemeValidation__m_init_0&& (this AS _INTEGER64)
             ThemeValidation__m_init_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_init_1__hO((this), (l_rootStoreThemeCategoryInterface))
+        jdis = jm_init_1__hO__xStoreThemeCategoryInterface((this), (l_rootStoreThemeCategoryInterface))
         IF (jexc <> 0) THEN
             ThemeValidation__m_init_0 = 0
             EXIT FUNCTION
@@ -308,20 +308,20 @@ FUNCTION ThemeValidation__m_init_0&& (this AS _INTEGER64)
     ThemeValidation__m_init_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ThemeValidation__m_init_1__pO&& (this AS _INTEGER64, p_storeThemeCategoryInterface AS _INTEGER64)
+FUNCTION ThemeValidation__m_init_1__pO__xStoreThemeCategoryInterface&& (this AS _INTEGER64, p_storeThemeCategoryInterface AS _INTEGER64)
     DIM l_storeThemeCategoryInterface AS _INTEGER64
     l_storeThemeCategoryInterface = p_storeThemeCategoryInterface
         jdis = ThemeValidation__uset_fileAbPath((this), AbPath__new_2(jr_concat(jm_toString_0(jm_getRootFilePath_0((l_storeThemeCategoryInterface))), jm_toString_0(ThemeValidation__uget_categoryAbPath((this)))), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)))
         IF (jexc <> 0) THEN
-            ThemeValidation__m_init_1__pO = 0
+            ThemeValidation__m_init_1__pO__xStoreThemeCategoryInterface = 0
             EXIT FUNCTION
         END IF
         jdis = ThemeValidation__uset_webAppAbPath((this), jm_getWebAppPath_0((l_storeThemeCategoryInterface)))
         IF (jexc <> 0) THEN
-            ThemeValidation__m_init_1__pO = 0
+            ThemeValidation__m_init_1__pO__xStoreThemeCategoryInterface = 0
             EXIT FUNCTION
         END IF
-    ThemeValidation__m_init_1__pO = 0
+    ThemeValidation__m_init_1__pO__xStoreThemeCategoryInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ThemeValidation__m_getTransformInfoInterface_0&& (this AS _INTEGER64)
@@ -369,7 +369,7 @@ FUNCTION ThemeValidation__m_getCssStyleValidation_0&& (this AS _INTEGER64)
                 ThemeValidation__m_getCssStyleValidation_0 = 0
                 EXIT FUNCTION
             END IF
-            l_document = DomDocumentHelper__s_create_1__hU(jm_get_1__hO((l_cryptFileReader), (l_cssStyleFileAbPath)))
+            l_document = DomDocumentHelper__s_create_1__hU(jm_get_1__hO__xAbPath((l_cryptFileReader), (l_cssStyleFileAbPath)))
             IF (jexc <> 0) THEN
                 ThemeValidation__m_getCssStyleValidation_0 = 0
                 EXIT FUNCTION
@@ -477,12 +477,12 @@ FUNCTION ThemeValidation__m_toValidationInfoDoc_0&& (this AS _INTEGER64)
     ThemeValidation__m_toValidationInfoDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ThemeValidation__m_toValidationInfoNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION ThemeValidation__m_toValidationInfoNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-        ThemeValidation__m_toValidationInfoNode_1__pO = 0
+        ThemeValidation__m_toValidationInfoNode_1__pO__xDocument = 0
         EXIT FUNCTION
-    ThemeValidation__m_toValidationInfoNode_1__pO = 0
+    ThemeValidation__m_toValidationInfoNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ThemeValidation__m_getKey_0&& (this AS _INTEGER64)
@@ -561,29 +561,29 @@ FUNCTION ThemeValidation__m_toHashMap_0&& (this AS _INTEGER64)
     ThemeValidation__m_toHashMap_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ThemeValidation__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION ThemeValidation__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_node AS _INTEGER64
     DIM l_domNodeInterface AS _INTEGER64
     l_document = p_document
         l_node = ModDomHelper__s_createNameValueNodes_3__hOSO((l_document), jgetf_NAME(ThemeData__s_getInstance_0), jm_toHashMap_0((this)))
         IF (jexc <> 0) THEN
-            ThemeValidation__m_toXmlNode_1__pO = 0
+            ThemeValidation__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_domNodeInterface = jm_getCssStyleValidation_0((this))
         IF (jexc <> 0) THEN
-            ThemeValidation__m_toXmlNode_1__pO = 0
+            ThemeValidation__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO((l_domNodeInterface), (l_document)))
+        jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO__xDocument((l_domNodeInterface), (l_document)))
         IF (jexc <> 0) THEN
-            ThemeValidation__m_toXmlNode_1__pO = 0
+            ThemeValidation__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        ThemeValidation__m_toXmlNode_1__pO = l_node
+        ThemeValidation__m_toXmlNode_1__pO__xDocument = l_node
         EXIT FUNCTION
-    ThemeValidation__m_toXmlNode_1__pO = 0
+    ThemeValidation__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 

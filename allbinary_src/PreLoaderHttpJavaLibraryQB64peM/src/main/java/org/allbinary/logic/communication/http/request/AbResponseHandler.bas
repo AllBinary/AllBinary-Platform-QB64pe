@@ -73,12 +73,12 @@ FUNCTION AbResponseHandler__s_sendJspTagRedirect_2__pOO&& (p_pageContext AS _INT
         END IF
         DO
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-                jdis = jm_put_4__hSSSO((l_logUtil), jr_str("Jsp Tag Exception"), jr_str("AbResponseHandler"), jr_str("sendJspRedirect()"), (l_e))
+                jdis = jm_put_4__hSSSO__xString_String_String_Exception((l_logUtil), jr_str("Jsp Tag Exception"), jr_str("AbResponseHandler"), jr_str("sendJspRedirect()"), (l_e))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
             END IF
-            jdis = AbResponseHandler__s_sendRedirect_2__hOS((l_pageContext), jgetf_ERRORPAGE(FREEBLISKET_PATH_GLOBALS__s_getInstance_0))
+            jdis = AbResponseHandler__s_sendRedirect_2__hOS__xPageContext_String((l_pageContext), jgetf_ERRORPAGE(FREEBLISKET_PATH_GLOBALS__s_getInstance_0))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -88,7 +88,7 @@ FUNCTION AbResponseHandler__s_sendJspTagRedirect_2__pOO&& (p_pageContext AS _INT
             l_e2 = jexc
             jexc = 0
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_LICENSINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-                jdis = jm_put_4__hSSSO((l_logUtil), jr_str("Exception in Redirect Handling"), jr_str("AbResponseHandler"), jr_str("sendJspRedirect"), (l_e))
+                jdis = jm_put_4__hSSSO__xString_String_String_Exception((l_logUtil), jr_str("Exception in Redirect Handling"), jr_str("AbResponseHandler"), jr_str("sendJspRedirect"), (l_e))
                 IF (jexc <> 0) THEN
                     AbResponseHandler__s_sendJspTagRedirect_2__pOO = 0
                     EXIT FUNCTION
@@ -122,12 +122,12 @@ FUNCTION AbResponseHandler__s_sendServletRedirect_2__pOO&& (p_pageContext AS _IN
         END IF
         DO
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-                jdis = jm_put_4__hSSSO((l_logUtil), jr_str("Jsp Tag Exception"), jr_str("AbResponseHandler"), jr_str("sendJspRedirect()"), (l_e))
+                jdis = jm_put_4__hSSSO__xString_String_String_Exception((l_logUtil), jr_str("Jsp Tag Exception"), jr_str("AbResponseHandler"), jr_str("sendJspRedirect()"), (l_e))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
             END IF
-            jdis = AbResponseHandler__s_sendRedirect_2__hOS((l_pageContext), jgetf_ERRORPAGE(FREEBLISKET_PATH_GLOBALS__s_getInstance_0))
+            jdis = AbResponseHandler__s_sendRedirect_2__hOS__xPageContext_String((l_pageContext), jgetf_ERRORPAGE(FREEBLISKET_PATH_GLOBALS__s_getInstance_0))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -137,7 +137,7 @@ FUNCTION AbResponseHandler__s_sendServletRedirect_2__pOO&& (p_pageContext AS _IN
             l_e2 = jexc
             jexc = 0
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_LICENSINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-                jdis = jm_put_4__hSSSO((l_logUtil), jr_str("Exception in Redirect Handling"), jr_str("AbResponseHandler"), jr_str("sendJspRedirect"), (l_e))
+                jdis = jm_put_4__hSSSO__xString_String_String_Exception((l_logUtil), jr_str("Exception in Redirect Handling"), jr_str("AbResponseHandler"), jr_str("sendJspRedirect"), (l_e))
                 IF (jexc <> 0) THEN
                     AbResponseHandler__s_sendServletRedirect_2__pOO = 0
                     EXIT FUNCTION
@@ -171,12 +171,12 @@ FUNCTION AbResponseHandler__s_sendJspTagLicensingRedirect_2__pOO&& (p_pageContex
         END IF
         DO
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-                jdis = jm_put_4__hSSSO((l_logUtil), jr_str("Licensing Exception"), jr_str("AbResponseHandler"), jr_str("sendJspTagLicensingRedirect()"), (l_e))
+                jdis = jm_put_4__hSSSO__xString_String_String_Exception((l_logUtil), jr_str("Licensing Exception"), jr_str("AbResponseHandler"), jr_str("sendJspTagLicensingRedirect()"), (l_e))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
             END IF
-            jdis = AbResponseHandler__s_sendRedirect_2__hOS((l_pageContext), jgetf_LICENSEERRORPAGE(FREEBLISKET_PATH_GLOBALS__s_getInstance_0))
+            jdis = AbResponseHandler__s_sendRedirect_2__hOS__xPageContext_String((l_pageContext), jgetf_LICENSEERRORPAGE(FREEBLISKET_PATH_GLOBALS__s_getInstance_0))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -186,7 +186,7 @@ FUNCTION AbResponseHandler__s_sendJspTagLicensingRedirect_2__pOO&& (p_pageContex
             l_e2 = jexc
             jexc = 0
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_LICENSINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-                jdis = jm_put_4__hSSSO((l_logUtil), jr_str("Exception in Redirect Handling"), jr_str("AbResponseHandler"), jr_str("sendJspTagLicensingRedirect"), (l_e))
+                jdis = jm_put_4__hSSSO__xString_String_String_Exception((l_logUtil), jr_str("Exception in Redirect Handling"), jr_str("AbResponseHandler"), jr_str("sendJspTagLicensingRedirect"), (l_e))
                 IF (jexc <> 0) THEN
                     AbResponseHandler__s_sendJspTagLicensingRedirect_2__pOO = 0
                     EXIT FUNCTION
@@ -220,12 +220,12 @@ FUNCTION AbResponseHandler__s_sendServletLicensingRedirect_2__pOO&& (p_pageConte
         END IF
         DO
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-                jdis = jm_put_4__hSSSO((l_logUtil), jr_str("Licensing Exception"), jr_str("AbResponseHandler"), jr_str("sendServletLicensingRedirect()"), (l_e))
+                jdis = jm_put_4__hSSSO__xString_String_String_Exception((l_logUtil), jr_str("Licensing Exception"), jr_str("AbResponseHandler"), jr_str("sendServletLicensingRedirect()"), (l_e))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
             END IF
-            jdis = AbResponseHandler__s_sendRedirect_2__hOS((l_pageContext), jgetf_LICENSEERRORPAGE(FREEBLISKET_PATH_GLOBALS__s_getInstance_0))
+            jdis = AbResponseHandler__s_sendRedirect_2__hOS__xPageContext_String((l_pageContext), jgetf_LICENSEERRORPAGE(FREEBLISKET_PATH_GLOBALS__s_getInstance_0))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -235,7 +235,7 @@ FUNCTION AbResponseHandler__s_sendServletLicensingRedirect_2__pOO&& (p_pageConte
             l_e2 = jexc
             jexc = 0
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_LICENSINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-                jdis = jm_put_4__hSSSO((l_logUtil), jr_str("Exception in Redirect Handling"), jr_str("AbResponseHandler"), jr_str("sendServletLicensingRedirect"), (l_e))
+                jdis = jm_put_4__hSSSO__xString_String_String_Exception((l_logUtil), jr_str("Exception in Redirect Handling"), jr_str("AbResponseHandler"), jr_str("sendServletLicensingRedirect"), (l_e))
                 IF (jexc <> 0) THEN
                     AbResponseHandler__s_sendServletLicensingRedirect_2__pOO = 0
                     EXIT FUNCTION
@@ -287,7 +287,7 @@ FUNCTION AbResponseHandler__s_sendRedirect_2__pOS&& (p_pageContext AS _INTEGER64
             END IF
         ELSE
             DO
-                jdis = jm_forward_2__hOO((l_requestDispatcher), (l_request), (l_response))
+                jdis = jm_forward_2__hOO__xHttpServletRequest_HttpServletResponse((l_requestDispatcher), (l_request), (l_response))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF

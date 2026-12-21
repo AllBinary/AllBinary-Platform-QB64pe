@@ -51,7 +51,7 @@ FUNCTION KeyPressesAIFactory__new_0&&
     KeyPressesAIFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION KeyPressesAIFactory__m_getInstance_3__pOOO&& (this AS _INTEGER64, p_hashtable AS _INTEGER64, p_ownerLayerInterface AS _INTEGER64, p_gameInput AS _INTEGER64)
+FUNCTION KeyPressesAIFactory__m_getInstance_3__pOOO__xABHashtable_AllBinaryLayer_GameInput&& (this AS _INTEGER64, p_hashtable AS _INTEGER64, p_ownerLayerInterface AS _INTEGER64, p_gameInput AS _INTEGER64)
     DIM l_hashtable AS _INTEGER64
     DIM l_ownerLayerInterface AS _INTEGER64
     DIM l_gameInput AS _INTEGER64
@@ -61,17 +61,17 @@ FUNCTION KeyPressesAIFactory__m_getInstance_3__pOOO&& (this AS _INTEGER64, p_has
     l_gameInput = p_gameInput
         l_isSingleKeyProcessing = jm_isSingleKeyProcessing_0(InputFeatureFactory__s_getInstance_0)
         IF (jexc <> 0) THEN
-            KeyPressesAIFactory__m_getInstance_3__pOOO = 0
+            KeyPressesAIFactory__m_getInstance_3__pOOO__xABHashtable_AllBinaryLayer_GameInput = 0
             EXIT FUNCTION
         END IF
         IF (l_isSingleKeyProcessing <> 0) THEN
-            KeyPressesAIFactory__m_getInstance_3__pOOO = KeyPressesAI__new_3((l_hashtable), (l_ownerLayerInterface), (l_gameInput))
+            KeyPressesAIFactory__m_getInstance_3__pOOO__xABHashtable_AllBinaryLayer_GameInput = KeyPressesAI__new_3((l_hashtable), (l_ownerLayerInterface), (l_gameInput))
             EXIT FUNCTION
         ELSE
-            KeyPressesAIFactory__m_getInstance_3__pOOO = MultiKeyPressesAI__new_3((l_hashtable), (l_ownerLayerInterface), (l_gameInput))
+            KeyPressesAIFactory__m_getInstance_3__pOOO__xABHashtable_AllBinaryLayer_GameInput = MultiKeyPressesAI__new_3((l_hashtable), (l_ownerLayerInterface), (l_gameInput))
             EXIT FUNCTION
         END IF
-    KeyPressesAIFactory__m_getInstance_3__pOOO = 0
+    KeyPressesAIFactory__m_getInstance_3__pOOO__xABHashtable_AllBinaryLayer_GameInput = 0
     EXIT FUNCTION
 END FUNCTION
 

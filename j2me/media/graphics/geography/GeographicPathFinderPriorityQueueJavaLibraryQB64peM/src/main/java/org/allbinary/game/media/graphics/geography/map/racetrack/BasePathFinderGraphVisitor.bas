@@ -65,17 +65,17 @@ FUNCTION BasePathFinderGraphVisitor__new_4&& (p_geographicMapInterface AS _INTEG
     BasePathFinderGraphVisitor__new_4 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasePathFinderGraphVisitor__m_visit_3__pOOO&& (this AS _INTEGER64, p_graph AS _INTEGER64, p_startPathFindingNodeList AS _INTEGER64, p_endPathFindingNodeList AS _INTEGER64)
+FUNCTION BasePathFinderGraphVisitor__m_visit_3__pOOO__xAny_BasicArrayList_BasicArrayList&& (this AS _INTEGER64, p_graph AS _INTEGER64, p_startPathFindingNodeList AS _INTEGER64, p_endPathFindingNodeList AS _INTEGER64)
     DIM l_graph AS _INTEGER64
     DIM l_startPathFindingNodeList AS _INTEGER64
     DIM l_endPathFindingNodeList AS _INTEGER64
     l_graph = p_graph
     l_startPathFindingNodeList = p_startPathFindingNodeList
     l_endPathFindingNodeList = p_endPathFindingNodeList
-    BasePathFinderGraphVisitor__m_visit_3__pOOO = 0
+    BasePathFinderGraphVisitor__m_visit_3__pOOO__xAny_BasicArrayList_BasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasePathFinderGraphVisitor__m_fixPath_3__pOOO&& (this AS _INTEGER64, p_startPathFindingNodeList AS _INTEGER64, p_endPathFindingNodeList AS _INTEGER64, p_pathList AS _INTEGER64)
+FUNCTION BasePathFinderGraphVisitor__m_fixPath_3__pOOO__xBasicArrayList_BasicArrayList_BasicArrayList&& (this AS _INTEGER64, p_startPathFindingNodeList AS _INTEGER64, p_endPathFindingNodeList AS _INTEGER64, p_pathList AS _INTEGER64)
     DIM l_startPathFindingNodeList AS _INTEGER64
     DIM l_endPathFindingNodeList AS _INTEGER64
     DIM l_pathList AS _INTEGER64
@@ -111,26 +111,26 @@ FUNCTION BasePathFinderGraphVisitor__m_fixPath_3__pOOO&& (this AS _INTEGER64, p_
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            BasePathFinderGraphVisitor__m_fixPath_3__pOOO = 0
+            BasePathFinderGraphVisitor__m_fixPath_3__pOOO__xBasicArrayList_BasicArrayList_BasicArrayList = 0
             EXIT FUNCTION
         END IF
-    BasePathFinderGraphVisitor__m_fixPath_3__pOOO = 0
+    BasePathFinderGraphVisitor__m_fixPath_3__pOOO__xBasicArrayList_BasicArrayList_BasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasePathFinderGraphVisitor__m_isValid_1__pO&& (this AS _INTEGER64, p_graphPath AS _INTEGER64)
+FUNCTION BasePathFinderGraphVisitor__m_isValid_1__pO__xAny&& (this AS _INTEGER64, p_graphPath AS _INTEGER64)
     DIM l_graphPath AS _INTEGER64
     l_graphPath = p_graphPath
-        BasePathFinderGraphVisitor__m_isValid_1__pO = 0
+        BasePathFinderGraphVisitor__m_isValid_1__pO__xAny = 0
         EXIT FUNCTION
-    BasePathFinderGraphVisitor__m_isValid_1__pO = 0
+    BasePathFinderGraphVisitor__m_isValid_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasePathFinderGraphVisitor__m_getInvalidReason_1__pO&& (this AS _INTEGER64, p_graphPath AS _INTEGER64)
+FUNCTION BasePathFinderGraphVisitor__m_getInvalidReason_1__pO__xAny&& (this AS _INTEGER64, p_graphPath AS _INTEGER64)
     DIM l_graphPath AS _INTEGER64
     l_graphPath = p_graphPath
-        BasePathFinderGraphVisitor__m_getInvalidReason_1__pO = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
+        BasePathFinderGraphVisitor__m_getInvalidReason_1__pO__xAny = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
         EXIT FUNCTION
-    BasePathFinderGraphVisitor__m_getInvalidReason_1__pO = 0
+    BasePathFinderGraphVisitor__m_getInvalidReason_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
 

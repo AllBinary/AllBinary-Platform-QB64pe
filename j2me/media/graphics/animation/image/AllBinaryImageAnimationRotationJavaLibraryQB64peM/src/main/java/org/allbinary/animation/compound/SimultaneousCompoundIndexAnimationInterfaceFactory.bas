@@ -92,17 +92,17 @@ FUNCTION SimultaneousCompoundIndexAnimationInterfaceFactory__m_getInstance_1__pI
             SimultaneousCompoundIndexAnimationInterfaceFactory__m_getInstance_1__pI = 0
             EXIT FUNCTION
         END IF
-        SimultaneousCompoundIndexAnimationInterfaceFactory__m_getInstance_1__pI = jm_getOrCreate_1__hA((this), (l_animationInterfaceArray))
+        SimultaneousCompoundIndexAnimationInterfaceFactory__m_getInstance_1__pI = jm_getOrCreate_1__hA__xIndexedAnimationA((this), (l_animationInterfaceArray))
         EXIT FUNCTION
     SimultaneousCompoundIndexAnimationInterfaceFactory__m_getInstance_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SimultaneousCompoundIndexAnimationInterfaceFactory__m_getOrCreate_1__pA&& (this AS _INTEGER64, p_animationInterfaceArray AS _INTEGER64)
+FUNCTION SimultaneousCompoundIndexAnimationInterfaceFactory__m_getOrCreate_1__pA__xIndexedAnimationA&& (this AS _INTEGER64, p_animationInterfaceArray AS _INTEGER64)
     DIM l_animationInterfaceArray AS _INTEGER64
     l_animationInterfaceArray = p_animationInterfaceArray
-        SimultaneousCompoundIndexAnimationInterfaceFactory__m_getOrCreate_1__pA = SimultaneousCompoundIndexAnimation__new_2((l_animationInterfaceArray), jm_getOrCreateInstance_0(SimultaneousCompoundIndexAnimationInterfaceFactory__uget_animationBehaviorFactory((this))))
+        SimultaneousCompoundIndexAnimationInterfaceFactory__m_getOrCreate_1__pA__xIndexedAnimationA = SimultaneousCompoundIndexAnimation__new_2((l_animationInterfaceArray), jm_getOrCreateInstance_0(SimultaneousCompoundIndexAnimationInterfaceFactory__uget_animationBehaviorFactory((this))))
         EXIT FUNCTION
-    SimultaneousCompoundIndexAnimationInterfaceFactory__m_getOrCreate_1__pA = 0
+    SimultaneousCompoundIndexAnimationInterfaceFactory__m_getOrCreate_1__pA__xIndexedAnimationA = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SimultaneousCompoundIndexAnimationInterfaceFactory__m_getBasicAnimationInterfaceFactoryInterfaceArray_0&& (this AS _INTEGER64)
@@ -111,10 +111,10 @@ FUNCTION SimultaneousCompoundIndexAnimationInterfaceFactory__m_getBasicAnimation
     SimultaneousCompoundIndexAnimationInterfaceFactory__m_getBasicAnimationInterfaceFactoryInterfaceArray_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SimultaneousCompoundIndexAnimationInterfaceFactory__m_setInitialScale_1__pO&& (this AS _INTEGER64, p_scaleProperties AS _INTEGER64)
+FUNCTION SimultaneousCompoundIndexAnimationInterfaceFactory__m_setInitialScale_1__pO__xScaleProperties&& (this AS _INTEGER64, p_scaleProperties AS _INTEGER64)
     DIM l_scaleProperties AS _INTEGER64
     l_scaleProperties = p_scaleProperties
-    SimultaneousCompoundIndexAnimationInterfaceFactory__m_setInitialScale_1__pO = 0
+    SimultaneousCompoundIndexAnimationInterfaceFactory__m_setInitialScale_1__pO__xScaleProperties = 0
     EXIT FUNCTION
 END FUNCTION
 

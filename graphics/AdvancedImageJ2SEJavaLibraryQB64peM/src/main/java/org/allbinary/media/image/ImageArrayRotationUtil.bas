@@ -87,7 +87,7 @@ FUNCTION ImageArrayRotationUtil__s_getInstance_0&&
     ImageArrayRotationUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageArrayRotationUtil__m_process_3__pOSO&& (this AS _INTEGER64, p_imageProcessorInput AS _INTEGER64, p_input AS _INTEGER64, p_visitor AS _INTEGER64)
+FUNCTION ImageArrayRotationUtil__m_process_3__pOSO__xImageProcessorInput_String_ImageProcessedVisitor&& (this AS _INTEGER64, p_imageProcessorInput AS _INTEGER64, p_input AS _INTEGER64, p_visitor AS _INTEGER64)
     DIM l_imageProcessorInput AS _INTEGER64
     DIM l_input AS _INTEGER64
     DIM l_visitor AS _INTEGER64
@@ -103,26 +103,26 @@ FUNCTION ImageArrayRotationUtil__m_process_3__pOSO&& (this AS _INTEGER64, p_imag
         IF (l_input = jgetf_UP(ImageArrayRotationUtil__uget_commonStrings((this)))) THEN
             l_totalAngle = Integer__s_valueOf_1__hI((-90))
             IF (jexc <> 0) THEN
-                ImageArrayRotationUtil__m_process_3__pOSO = 0
+                ImageArrayRotationUtil__m_process_3__pOSO__xImageProcessorInput_String_ImageProcessedVisitor = 0
                 EXIT FUNCTION
             END IF
         ELSEIF (l_input = jgetf_DOWN(ImageArrayRotationUtil__uget_commonStrings((this)))) THEN
             l_totalAngle = Integer__s_valueOf_1__hI(90)
             IF (jexc <> 0) THEN
-                ImageArrayRotationUtil__m_process_3__pOSO = 0
+                ImageArrayRotationUtil__m_process_3__pOSO__xImageProcessorInput_String_ImageProcessedVisitor = 0
                 EXIT FUNCTION
             END IF
         ELSE
             l_totalAngle = Integer__s_valueOfString_1((l_input))
             IF (jexc <> 0) THEN
-                ImageArrayRotationUtil__m_process_3__pOSO = 0
+                ImageArrayRotationUtil__m_process_3__pOSO__xImageProcessorInput_String_ImageProcessedVisitor = 0
                 EXIT FUNCTION
             END IF
         END IF
         l_generatedBufferedImage = 0
         l_bufferedImageArray = jm_getBufferedImageArray_0((l_imageProcessorInput))
         IF (jexc <> 0) THEN
-            ImageArrayRotationUtil__m_process_3__pOSO = 0
+            ImageArrayRotationUtil__m_process_3__pOSO__xImageProcessorInput_String_ImageProcessedVisitor = 0
             EXIT FUNCTION
         END IF
         
@@ -144,16 +144,16 @@ FUNCTION ImageArrayRotationUtil__m_process_3__pOSO&& (this AS _INTEGER64, p_imag
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_visit_3__hOSI((l_visitor), (l_generatedBufferedImage), (l_input), (l_index))
+            jdis = jm_visit_3__hOSI__xBufferedImage_String_int((l_visitor), (l_generatedBufferedImage), (l_input), (l_index))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            ImageArrayRotationUtil__m_process_3__pOSO = 0
+            ImageArrayRotationUtil__m_process_3__pOSO__xImageProcessorInput_String_ImageProcessedVisitor = 0
             EXIT FUNCTION
         END IF
-    ImageArrayRotationUtil__m_process_3__pOSO = 0
+    ImageArrayRotationUtil__m_process_3__pOSO__xImageProcessorInput_String_ImageProcessedVisitor = 0
     EXIT FUNCTION
 END FUNCTION
 

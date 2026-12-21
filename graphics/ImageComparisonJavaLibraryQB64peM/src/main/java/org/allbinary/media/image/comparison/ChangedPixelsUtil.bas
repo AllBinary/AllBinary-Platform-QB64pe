@@ -164,7 +164,7 @@ FUNCTION ChangedPixelsUtil__s_generateBufferedImageChacheables_1__pO&& (p_imageC
                 IF (NOT (l_index < jr_alen((l_bufferedImageCacheables)))) THEN
                     EXIT DO
                 END IF
-            l_bufferedImageCacheable = jm_remove_1__hO((l_poolInterface), (l_bufferedImageInfo))
+            l_bufferedImageCacheable = jm_remove_1__hO__xBufferedImageInfo((l_poolInterface), (l_bufferedImageInfo))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

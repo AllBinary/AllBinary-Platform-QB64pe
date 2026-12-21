@@ -88,10 +88,10 @@ FUNCTION ImageArrayAnimationFactory__m_getInstance_1__pI&& (this AS _INTEGER64, 
     ImageArrayAnimationFactory__m_getInstance_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageArrayAnimationFactory__m_setInitialScale_1__pO&& (this AS _INTEGER64, p_scaleProperties AS _INTEGER64)
+FUNCTION ImageArrayAnimationFactory__m_setInitialScale_1__pO__xScaleProperties&& (this AS _INTEGER64, p_scaleProperties AS _INTEGER64)
     DIM l_scaleProperties AS _INTEGER64
     l_scaleProperties = p_scaleProperties
-    ImageArrayAnimationFactory__m_setInitialScale_1__pO = 0
+    ImageArrayAnimationFactory__m_setInitialScale_1__pO__xScaleProperties = 0
     EXIT FUNCTION
 END FUNCTION
 

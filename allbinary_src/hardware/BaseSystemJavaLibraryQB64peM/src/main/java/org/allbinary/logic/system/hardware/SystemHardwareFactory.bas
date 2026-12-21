@@ -88,13 +88,13 @@ FUNCTION SystemHardwareFactory__new_0&&
     SystemHardwareFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SystemHardwareFactory__m_getInstance_1__pO&& (this AS _INTEGER64, p_operatingSystemInterface AS _INTEGER64)
+FUNCTION SystemHardwareFactory__m_getInstance_1__pO__xGenericOperatingSystem&& (this AS _INTEGER64, p_operatingSystemInterface AS _INTEGER64)
     DIM l_operatingSystemInterface AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_operatingSystemInterface = p_operatingSystemInterface
         DO
             IF (SystemHardwareFactory__uget_hardwareInterface((this)) = NoHardware__s_getInstance_0) THEN
-                jdis = SystemHardwareFactory__uset_hardwareInterface((this), jm_getInstance_1__hO(HardwareFactory__s_getInstance_0, (l_operatingSystemInterface)))
+                jdis = SystemHardwareFactory__uset_hardwareInterface((this), jm_getInstance_1__hO__xGenericOperatingSystem(HardwareFactory__s_getInstance_0, (l_operatingSystemInterface)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -110,17 +110,17 @@ FUNCTION SystemHardwareFactory__m_getInstance_1__pO&& (this AS _INTEGER64, p_ope
             jexc = 0
             jdis = jm_put_4__hSOSU(SystemHardwareFactory__uget_logUtil((this)), jgetf_EXCEPTION(SystemHardwareFactory__uget_commonStrings((this))), (this), jgetf_CONSTRUCTOR(SystemHardwareFactory__uget_commonStrings((this))), (l_e))
             IF (jexc <> 0) THEN
-                SystemHardwareFactory__m_getInstance_1__pO = 0
+                SystemHardwareFactory__m_getInstance_1__pO__xGenericOperatingSystem = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            SystemHardwareFactory__m_getInstance_1__pO = 0
+            SystemHardwareFactory__m_getInstance_1__pO__xGenericOperatingSystem = 0
             EXIT FUNCTION
         END IF
-        SystemHardwareFactory__m_getInstance_1__pO = SystemHardwareFactory__uget_hardwareInterface((this))
+        SystemHardwareFactory__m_getInstance_1__pO__xGenericOperatingSystem = SystemHardwareFactory__uget_hardwareInterface((this))
         EXIT FUNCTION
-    SystemHardwareFactory__m_getInstance_1__pO = 0
+    SystemHardwareFactory__m_getInstance_1__pO__xGenericOperatingSystem = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SystemHardwareFactory__s_static_toString_0&&

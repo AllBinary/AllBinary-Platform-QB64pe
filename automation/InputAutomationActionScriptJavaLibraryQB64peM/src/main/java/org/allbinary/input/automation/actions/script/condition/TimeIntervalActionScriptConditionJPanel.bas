@@ -115,11 +115,11 @@ FUNCTION TimeIntervalActionScriptConditionJPanel__m_getTimeIntervalJTextField_0&
     TimeIntervalActionScriptConditionJPanel__m_getTimeIntervalJTextField_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TimeIntervalActionScriptConditionJPanel__m_setTimeIntervalJTextField_1__pO&& (this AS _INTEGER64, p_timeIntervalJTextField AS _INTEGER64)
+FUNCTION TimeIntervalActionScriptConditionJPanel__m_setTimeIntervalJTextField_1__pO__xJTextField&& (this AS _INTEGER64, p_timeIntervalJTextField AS _INTEGER64)
     DIM l_timeIntervalJTextField AS _INTEGER64
     l_timeIntervalJTextField = p_timeIntervalJTextField
         jdis = TimeIntervalActionScriptConditionJPanel__uset_timeIntervalJTextField((this), (l_timeIntervalJTextField))
-    TimeIntervalActionScriptConditionJPanel__m_setTimeIntervalJTextField_1__pO = 0
+    TimeIntervalActionScriptConditionJPanel__m_setTimeIntervalJTextField_1__pO__xJTextField = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TimeIntervalActionScriptConditionJPanel__m_getTimeIntervalActionJDialog_0&& (this AS _INTEGER64)
@@ -128,11 +128,11 @@ FUNCTION TimeIntervalActionScriptConditionJPanel__m_getTimeIntervalActionJDialog
     TimeIntervalActionScriptConditionJPanel__m_getTimeIntervalActionJDialog_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TimeIntervalActionScriptConditionJPanel__m_setTimeIntervalActionJDialog_1__pO&& (this AS _INTEGER64, p_timeIntervalActionJDialog AS _INTEGER64)
+FUNCTION TimeIntervalActionScriptConditionJPanel__m_setTimeIntervalActionJDialog_1__pO__xJDialog&& (this AS _INTEGER64, p_timeIntervalActionJDialog AS _INTEGER64)
     DIM l_timeIntervalActionJDialog AS _INTEGER64
     l_timeIntervalActionJDialog = p_timeIntervalActionJDialog
         jdis = TimeIntervalActionScriptConditionJPanel__uset_timeIntervalActionJDialog((this), (l_timeIntervalActionJDialog))
-    TimeIntervalActionScriptConditionJPanel__m_setTimeIntervalActionJDialog_1__pO = 0
+    TimeIntervalActionScriptConditionJPanel__m_setTimeIntervalActionJDialog_1__pO__xJDialog = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TimeIntervalActionScriptConditionJPanel__m_initComponents_0&& (this AS _INTEGER64)
@@ -173,7 +173,7 @@ FUNCTION TimeIntervalActionScriptConditionJPanel__m_initComponents_0&& (this AS 
             TimeIntervalActionScriptConditionJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setMinimumSize_1__hO(TimeIntervalActionScriptConditionJPanel__uget_timeIntervalActionJDialog((this)), Dimension__new_2(250, 150))
+        jdis = jm_setMinimumSize_1__hO__xDimension(TimeIntervalActionScriptConditionJPanel__uget_timeIntervalActionJDialog((this)), Dimension__new_2(250, 150))
         IF (jexc <> 0) THEN
             TimeIntervalActionScriptConditionJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -188,7 +188,7 @@ FUNCTION TimeIntervalActionScriptConditionJPanel__m_initComponents_0&& (this AS 
             TimeIntervalActionScriptConditionJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addActionListener_1__hO(TimeIntervalActionScriptConditionJPanel__uget_okJButton((this)), TimeIntervalActionScriptConditionJPanel_1__new_1((this)))
+        jdis = jm_addActionListener_1__hO__xActionListener(TimeIntervalActionScriptConditionJPanel__uget_okJButton((this)), TimeIntervalActionScriptConditionJPanel_1__new_1((this)))
         IF (jexc <> 0) THEN
             TimeIntervalActionScriptConditionJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -203,22 +203,22 @@ FUNCTION TimeIntervalActionScriptConditionJPanel__m_initComponents_0&& (this AS 
             TimeIntervalActionScriptConditionJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setLayout_1__hO(jm_getContentPane_0(TimeIntervalActionScriptConditionJPanel__uget_timeIntervalActionJDialog((this))), (l_timeIntervalActionJDialogLayout))
+        jdis = jm_setLayout_1__hO__xGroupLayout(jm_getContentPane_0(TimeIntervalActionScriptConditionJPanel__uget_timeIntervalActionJDialog((this))), (l_timeIntervalActionJDialogLayout))
         IF (jexc <> 0) THEN
             TimeIntervalActionScriptConditionJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setHorizontalGroup_1__hU((l_timeIntervalActionJDialogLayout), jm_addGroup_1__hU(jm_createParallelGroup_1__hU((l_timeIntervalActionJDialogLayout), jgetf_LEADING(GroupLayout__sget_Alignment)), jm_addContainerGap_2__hII(jm_addGroup_1__hU(jm_createSequentialGroup_0((l_timeIntervalActionJDialogLayout)), jm_addGroup_2__hUU(jm_addGroup_2__hUU(jm_createParallelGroup_1__hU((l_timeIntervalActionJDialogLayout), jgetf_TRAILING(GroupLayout__sget_Alignment)), jgetf_LEADING(GroupLayout__sget_Alignment), jm_addComponent_1__hO(jm_addGap_3__hIII(jm_createSequentialGroup_0((l_timeIntervalActionJDialogLayout)), 82, 82, 82), TimeIntervalActionScriptConditionJPanel__uget_okJButton((this)))), jgetf_LEADING(GroupLayout__sget_Alignment), jm_addGroup_1__hU(jm_addGap_3__hIII(jm_createSequentialGroup_0((l_timeIntervalActionJDialogLayout)), 32, 32, 32), jm_addComponent_1__hO(jm_addGroup_1__hU(jm_createParallelGroup_1__hU((l_timeIntervalActionJDialogLayout), jgetf_LEADING(GroupLayout__sget_Alignment)), jm_addComponent_4__hOUII(jm_addGap_3__hIII(jm_addComponent_1__hO(jm_createSequentialGroup_0((l_timeIntervalActionJDialogLayout)), TimeIntervalActionScriptConditionJPanel__uget_jLabel2((this))), 16, 16, 16), TimeIntervalActionScriptConditionJPanel__uget_timeIntervalJTextField((this)), GroupLayout__sget_DEFAULT_SIZE, 85, Short__sget_MAX_VALUE)), TimeIntervalActionScriptConditionJPanel__uget_titleJLabel((this)))))), 36, Short__sget_MAX_VALUE)))
+        jdis = jm_setHorizontalGroup_1__hU((l_timeIntervalActionJDialogLayout), jm_addGroup_1__hU(jm_createParallelGroup_1__hU((l_timeIntervalActionJDialogLayout), jgetf_LEADING(GroupLayout__sget_Alignment)), jm_addContainerGap_2__hII(jm_addGroup_1__hU(jm_createSequentialGroup_0((l_timeIntervalActionJDialogLayout)), jm_addGroup_2__hUU(jm_addGroup_2__hUU(jm_createParallelGroup_1__hU((l_timeIntervalActionJDialogLayout), jgetf_TRAILING(GroupLayout__sget_Alignment)), jgetf_LEADING(GroupLayout__sget_Alignment), jm_addComponent_1__hO__xJButton(jm_addGap_3__hIII(jm_createSequentialGroup_0((l_timeIntervalActionJDialogLayout)), 82, 82, 82), TimeIntervalActionScriptConditionJPanel__uget_okJButton((this)))), jgetf_LEADING(GroupLayout__sget_Alignment), jm_addGroup_1__hU(jm_addGap_3__hIII(jm_createSequentialGroup_0((l_timeIntervalActionJDialogLayout)), 32, 32, 32), jm_addComponent_1__hO__xJLabel(jm_addGroup_1__hU(jm_createParallelGroup_1__hU((l_timeIntervalActionJDialogLayout), jgetf_LEADING(GroupLayout__sget_Alignment)), jm_addComponent_4__hOUII(jm_addGap_3__hIII(jm_addComponent_1__hO__xJLabel(jm_createSequentialGroup_0((l_timeIntervalActionJDialogLayout)), TimeIntervalActionScriptConditionJPanel__uget_jLabel2((this))), 16, 16, 16), TimeIntervalActionScriptConditionJPanel__uget_timeIntervalJTextField((this)), GroupLayout__sget_DEFAULT_SIZE, 85, Short__sget_MAX_VALUE)), TimeIntervalActionScriptConditionJPanel__uget_titleJLabel((this)))))), 36, Short__sget_MAX_VALUE)))
         IF (jexc <> 0) THEN
             TimeIntervalActionScriptConditionJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setVerticalGroup_1__hU((l_timeIntervalActionJDialogLayout), jm_addGroup_1__hU(jm_createParallelGroup_1__hU((l_timeIntervalActionJDialogLayout), jgetf_LEADING(GroupLayout__sget_Alignment)), jm_addContainerGap_0(jm_addComponent_1__hO(jm_addGap_3__hIII(jm_addGroup_1__hU(jm_addGap_3__hIII(jm_addComponent_1__hO(jm_addContainerGap_0(jm_createSequentialGroup_0((l_timeIntervalActionJDialogLayout))), TimeIntervalActionScriptConditionJPanel__uget_titleJLabel((this))), 20, 20, 20), jm_addComponent_4__hOUUU(jm_addComponent_1__hO(jm_createParallelGroup_1__hU((l_timeIntervalActionJDialogLayout), jgetf_BASELINE(GroupLayout__sget_Alignment)), TimeIntervalActionScriptConditionJPanel__uget_jLabel2((this))), TimeIntervalActionScriptConditionJPanel__uget_timeIntervalJTextField((this)), GroupLayout__sget_PREFERRED_SIZE, GroupLayout__sget_DEFAULT_SIZE, GroupLayout__sget_PREFERRED_SIZE)), 15, 15, 15), TimeIntervalActionScriptConditionJPanel__uget_okJButton((this))))))
+        jdis = jm_setVerticalGroup_1__hU((l_timeIntervalActionJDialogLayout), jm_addGroup_1__hU(jm_createParallelGroup_1__hU((l_timeIntervalActionJDialogLayout), jgetf_LEADING(GroupLayout__sget_Alignment)), jm_addContainerGap_0(jm_addComponent_1__hO__xJButton(jm_addGap_3__hIII(jm_addGroup_1__hU(jm_addGap_3__hIII(jm_addComponent_1__hO__xJLabel(jm_addContainerGap_0(jm_createSequentialGroup_0((l_timeIntervalActionJDialogLayout))), TimeIntervalActionScriptConditionJPanel__uget_titleJLabel((this))), 20, 20, 20), jm_addComponent_4__hOUUU(jm_addComponent_1__hO__xJLabel(jm_createParallelGroup_1__hU((l_timeIntervalActionJDialogLayout), jgetf_BASELINE(GroupLayout__sget_Alignment)), TimeIntervalActionScriptConditionJPanel__uget_jLabel2((this))), TimeIntervalActionScriptConditionJPanel__uget_timeIntervalJTextField((this)), GroupLayout__sget_PREFERRED_SIZE, GroupLayout__sget_DEFAULT_SIZE, GroupLayout__sget_PREFERRED_SIZE)), 15, 15, 15), TimeIntervalActionScriptConditionJPanel__uget_okJButton((this))))))
         IF (jexc <> 0) THEN
             TimeIntervalActionScriptConditionJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = TimeIntervalActionScriptConditionJPanel__u_setMinimumSize_1__hO((this), Dimension__new_2(100, 0))
+        jdis = TimeIntervalActionScriptConditionJPanel__u_setMinimumSize_1__hO__xDimension((this), Dimension__new_2(100, 0))
         IF (jexc <> 0) THEN
             TimeIntervalActionScriptConditionJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -228,7 +228,7 @@ FUNCTION TimeIntervalActionScriptConditionJPanel__m_initComponents_0&& (this AS 
             TimeIntervalActionScriptConditionJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addActionListener_1__hO(TimeIntervalActionScriptConditionJPanel__uget_timeIntervalActionJButton((this)), TimeIntervalActionScriptConditionJPanel_2__new_1((this)))
+        jdis = jm_addActionListener_1__hO__xActionListener(TimeIntervalActionScriptConditionJPanel__uget_timeIntervalActionJButton((this)), TimeIntervalActionScriptConditionJPanel_2__new_1((this)))
         IF (jexc <> 0) THEN
             TimeIntervalActionScriptConditionJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -243,17 +243,17 @@ FUNCTION TimeIntervalActionScriptConditionJPanel__m_initComponents_0&& (this AS 
             TimeIntervalActionScriptConditionJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setLayout_1__hO((this), (l_layout))
+        jdis = jm_setLayout_1__hO__xGroupLayout((this), (l_layout))
         IF (jexc <> 0) THEN
             TimeIntervalActionScriptConditionJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setHorizontalGroup_1__hU((l_layout), jm_addGroup_1__hU(jm_createParallelGroup_1__hU((l_layout), jgetf_LEADING(GroupLayout__sget_Alignment)), jm_addComponent_1__hO(jm_addPreferredGap_3__hUUI(jm_addComponent_1__hO(jm_createSequentialGroup_0((l_layout)), TimeIntervalActionScriptConditionJPanel__uget_jLabel1((this))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement), GroupLayout__sget_DEFAULT_SIZE, Short__sget_MAX_VALUE), TimeIntervalActionScriptConditionJPanel__uget_timeIntervalActionJButton((this)))))
+        jdis = jm_setHorizontalGroup_1__hU((l_layout), jm_addGroup_1__hU(jm_createParallelGroup_1__hU((l_layout), jgetf_LEADING(GroupLayout__sget_Alignment)), jm_addComponent_1__hO__xJButton(jm_addPreferredGap_3__hUUI(jm_addComponent_1__hO__xJLabel(jm_createSequentialGroup_0((l_layout)), TimeIntervalActionScriptConditionJPanel__uget_jLabel1((this))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement), GroupLayout__sget_DEFAULT_SIZE, Short__sget_MAX_VALUE), TimeIntervalActionScriptConditionJPanel__uget_timeIntervalActionJButton((this)))))
         IF (jexc <> 0) THEN
             TimeIntervalActionScriptConditionJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setVerticalGroup_1__hU((l_layout), jm_addGroup_1__hU(jm_createParallelGroup_1__hU((l_layout), jgetf_LEADING(GroupLayout__sget_Alignment)), jm_addComponent_1__hO(jm_addComponent_1__hO(jm_createParallelGroup_1__hU((l_layout), jgetf_BASELINE(GroupLayout__sget_Alignment)), TimeIntervalActionScriptConditionJPanel__uget_jLabel1((this))), TimeIntervalActionScriptConditionJPanel__uget_timeIntervalActionJButton((this)))))
+        jdis = jm_setVerticalGroup_1__hU((l_layout), jm_addGroup_1__hU(jm_createParallelGroup_1__hU((l_layout), jgetf_LEADING(GroupLayout__sget_Alignment)), jm_addComponent_1__hO__xJButton(jm_addComponent_1__hO__xJLabel(jm_createParallelGroup_1__hU((l_layout), jgetf_BASELINE(GroupLayout__sget_Alignment)), TimeIntervalActionScriptConditionJPanel__uget_jLabel1((this))), TimeIntervalActionScriptConditionJPanel__uget_timeIntervalActionJButton((this)))))
         IF (jexc <> 0) THEN
             TimeIntervalActionScriptConditionJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -261,31 +261,31 @@ FUNCTION TimeIntervalActionScriptConditionJPanel__m_initComponents_0&& (this AS 
     TimeIntervalActionScriptConditionJPanel__m_initComponents_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TimeIntervalActionScriptConditionJPanel__m_okJButtonActionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION TimeIntervalActionScriptConditionJPanel__m_okJButtonActionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
         jdis = jm_update_0((this))
         IF (jexc <> 0) THEN
-            TimeIntervalActionScriptConditionJPanel__m_okJButtonActionPerformed_1__pO = 0
+            TimeIntervalActionScriptConditionJPanel__m_okJButtonActionPerformed_1__pO__xActionEvent = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setVisible_1__hZ(jm_getTimeIntervalActionJDialog_0((this)), 0)
         IF (jexc <> 0) THEN
-            TimeIntervalActionScriptConditionJPanel__m_okJButtonActionPerformed_1__pO = 0
+            TimeIntervalActionScriptConditionJPanel__m_okJButtonActionPerformed_1__pO__xActionEvent = 0
             EXIT FUNCTION
         END IF
-    TimeIntervalActionScriptConditionJPanel__m_okJButtonActionPerformed_1__pO = 0
+    TimeIntervalActionScriptConditionJPanel__m_okJButtonActionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TimeIntervalActionScriptConditionJPanel__m_timeIntervalActionJButtonActionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION TimeIntervalActionScriptConditionJPanel__m_timeIntervalActionJButtonActionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
         jdis = jm_setVisible_1__hZ(jm_getTimeIntervalActionJDialog_0((this)), 1)
         IF (jexc <> 0) THEN
-            TimeIntervalActionScriptConditionJPanel__m_timeIntervalActionJButtonActionPerformed_1__pO = 0
+            TimeIntervalActionScriptConditionJPanel__m_timeIntervalActionJButtonActionPerformed_1__pO__xActionEvent = 0
             EXIT FUNCTION
         END IF
-    TimeIntervalActionScriptConditionJPanel__m_timeIntervalActionJButtonActionPerformed_1__pO = 0
+    TimeIntervalActionScriptConditionJPanel__m_timeIntervalActionJButtonActionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass TimeIntervalActionScriptConditionJPanel_1 extends ActionListener
@@ -316,15 +316,15 @@ FUNCTION TimeIntervalActionScriptConditionJPanel_1__new_1&& (p_jouter AS _INTEGE
     TimeIntervalActionScriptConditionJPanel_1__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TimeIntervalActionScriptConditionJPanel_1__m_actionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION TimeIntervalActionScriptConditionJPanel_1__m_actionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = TimeIntervalActionScriptConditionJPanel_1__u_okJButtonActionPerformed_1__hU((this), (l_evt))
+                jdis = TimeIntervalActionScriptConditionJPanel_1__u_okJButtonActionPerformed_1__hU__xActionEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    TimeIntervalActionScriptConditionJPanel_1__m_actionPerformed_1__pO = 0
+                    TimeIntervalActionScriptConditionJPanel_1__m_actionPerformed_1__pO__xActionEvent = 0
                     EXIT FUNCTION
                 END IF
-    TimeIntervalActionScriptConditionJPanel_1__m_actionPerformed_1__pO = 0
+    TimeIntervalActionScriptConditionJPanel_1__m_actionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass TimeIntervalActionScriptConditionJPanel_2 extends ActionListener
@@ -355,15 +355,15 @@ FUNCTION TimeIntervalActionScriptConditionJPanel_2__new_1&& (p_jouter AS _INTEGE
     TimeIntervalActionScriptConditionJPanel_2__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TimeIntervalActionScriptConditionJPanel_2__m_actionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION TimeIntervalActionScriptConditionJPanel_2__m_actionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = TimeIntervalActionScriptConditionJPanel_2__u_timeIntervalActionJButtonActionPerformed_1__hU((this), (l_evt))
+                jdis = TimeIntervalActionScriptConditionJPanel_2__u_timeIntervalActionJButtonActionPerformed_1__hU__xActionEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    TimeIntervalActionScriptConditionJPanel_2__m_actionPerformed_1__pO = 0
+                    TimeIntervalActionScriptConditionJPanel_2__m_actionPerformed_1__pO__xActionEvent = 0
                     EXIT FUNCTION
                 END IF
-    TimeIntervalActionScriptConditionJPanel_2__m_actionPerformed_1__pO = 0
+    TimeIntervalActionScriptConditionJPanel_2__m_actionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
 

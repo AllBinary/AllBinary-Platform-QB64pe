@@ -95,7 +95,7 @@ FUNCTION ValidationView__m_isValid_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             IF (jm_isValid_0((l_streetAddress)) = 0) THEN
-                jdis = jm_remove_1__hO(ValidationView__uget_streetAddressList((this)), (l_streetAddress))
+                jdis = jm_remove_1__hO__xStreetAddress(ValidationView__uget_streetAddressList((this)), (l_streetAddress))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -126,12 +126,12 @@ FUNCTION ValidationView__m_toValidationInfoDoc_0&& (this AS _INTEGER64)
     ValidationView__m_toValidationInfoDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ValidationView__m_toValidationInfoNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION ValidationView__m_toValidationInfoNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-        ValidationView__m_toValidationInfoNode_1__pO = 0
+        ValidationView__m_toValidationInfoNode_1__pO__xDocument = 0
         EXIT FUNCTION
-    ValidationView__m_toValidationInfoNode_1__pO = 0
+    ValidationView__m_toValidationInfoNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ValidationView__m_getTransformInfoInterface_0&& (this AS _INTEGER64)

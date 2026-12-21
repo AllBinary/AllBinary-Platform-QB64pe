@@ -71,7 +71,7 @@ FUNCTION ColorFillPaintableFactory__s_getInstance_0&&
     ColorFillPaintableFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ColorFillPaintableFactory__m_getInstance_2__pOZ&& (this AS _INTEGER64, p_basicColor AS _INTEGER64, p_forThreedCanvas AS _INTEGER64)
+FUNCTION ColorFillPaintableFactory__m_getInstance_2__pOZ__xBasicColor_boolean&& (this AS _INTEGER64, p_basicColor AS _INTEGER64, p_forThreedCanvas AS _INTEGER64)
     DIM l_basicColor AS _INTEGER64
     DIM l_forThreedCanvas AS _INTEGER64
     DIM l_operatingSystem AS _INTEGER64
@@ -79,17 +79,17 @@ FUNCTION ColorFillPaintableFactory__m_getInstance_2__pOZ&& (this AS _INTEGER64, 
     l_forThreedCanvas = p_forThreedCanvas
         l_operatingSystem = jm_getOperatingSystemInstance_0(OperatingSystemFactory__s_getInstance_0)
         IF (jexc <> 0) THEN
-            ColorFillPaintableFactory__m_getInstance_2__pOZ = 0
+            ColorFillPaintableFactory__m_getInstance_2__pOZ__xBasicColor_boolean = 0
             EXIT FUNCTION
         END IF
         IF (jm_isOverScan_0((l_operatingSystem)) <> 0) THEN
-            ColorFillPaintableFactory__m_getInstance_2__pOZ = OverScanColorFillPaintable__new_1((l_basicColor))
+            ColorFillPaintableFactory__m_getInstance_2__pOZ__xBasicColor_boolean = OverScanColorFillPaintable__new_1((l_basicColor))
             EXIT FUNCTION
         ELSE
-            ColorFillPaintableFactory__m_getInstance_2__pOZ = ColorFillPaintable__new_1((l_basicColor))
+            ColorFillPaintableFactory__m_getInstance_2__pOZ__xBasicColor_boolean = ColorFillPaintable__new_1((l_basicColor))
             EXIT FUNCTION
         END IF
-    ColorFillPaintableFactory__m_getInstance_2__pOZ = 0
+    ColorFillPaintableFactory__m_getInstance_2__pOZ__xBasicColor_boolean = 0
     EXIT FUNCTION
 END FUNCTION
 

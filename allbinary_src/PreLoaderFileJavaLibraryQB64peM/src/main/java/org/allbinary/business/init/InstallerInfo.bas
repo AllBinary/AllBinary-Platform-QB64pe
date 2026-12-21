@@ -149,7 +149,7 @@ FUNCTION InstallerInfo__m_write_0&& (this AS _INTEGER64)
             EXIT FUNCTION
         END IF
         DO
-            l_newFile = AbFile__s_createAbFileFromAbPath_1__hO((l_FILEABPATH))
+            l_newFile = AbFile__s_createAbFileFromAbPath_1__hO__xAbPath((l_FILEABPATH))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -157,7 +157,7 @@ FUNCTION InstallerInfo__m_write_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_dataOutputStream = jm_getInstanceForAbFile_1__hO(DataOutputStreamFactory__s_getInstance_0, (l_newFile))
+            l_dataOutputStream = jm_getInstanceForAbFile_1__hO__xAbFile(DataOutputStreamFactory__s_getInstance_0, (l_newFile))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -169,11 +169,11 @@ FUNCTION InstallerInfo__m_write_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_writeUTF_1__hS((l_dataOutputStream), DatabaseEncoder__s_encode_1__hA((l_cryptedUserName)))
+            jdis = jm_writeUTF_1__hS((l_dataOutputStream), DatabaseEncoder__s_encode_1__hA__xbyteA((l_cryptedUserName)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_writeUTF_1__hS((l_dataOutputStream), DatabaseEncoder__s_encode_1__hA((l_cryptedPassword)))
+            jdis = jm_writeUTF_1__hS((l_dataOutputStream), DatabaseEncoder__s_encode_1__hA__xbyteA((l_cryptedPassword)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -217,7 +217,7 @@ FUNCTION InstallerInfo__m_read_0&& (this AS _INTEGER64)
             EXIT FUNCTION
         END IF
         DO
-            l_file = AbFile__s_createAbFileFromAbPath_1__hO((l_FILEABPATH))
+            l_file = AbFile__s_createAbFileFromAbPath_1__hO__xAbPath((l_FILEABPATH))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

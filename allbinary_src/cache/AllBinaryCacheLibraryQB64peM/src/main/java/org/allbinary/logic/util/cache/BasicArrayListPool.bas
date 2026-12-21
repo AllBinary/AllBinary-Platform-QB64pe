@@ -63,26 +63,26 @@ FUNCTION BasicArrayListPool__m_clear_0&& (this AS _INTEGER64)
     BasicArrayListPool__m_clear_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicArrayListPool__m_remove_1__pO&& (this AS _INTEGER64, p_key AS _INTEGER64)
+FUNCTION BasicArrayListPool__m_remove_1__pO__xAny&& (this AS _INTEGER64, p_key AS _INTEGER64)
     DIM l_key AS _INTEGER64
     DIM l_size AS _INTEGER64
     l_key = p_key
         l_size = jm_size_0(BasicArrayListPool__uget_buffers((this)))
         IF (jexc <> 0) THEN
-            BasicArrayListPool__m_remove_1__pO = 0
+            BasicArrayListPool__m_remove_1__pO__xAny = 0
             EXIT FUNCTION
         END IF
         IF (l_size > 0) THEN
-            BasicArrayListPool__m_remove_1__pO = jm_removeAt_1__hI(BasicArrayListPool__uget_buffers((this)), ji((l_size - 1)))
+            BasicArrayListPool__m_remove_1__pO__xAny = jm_removeAt_1__hI(BasicArrayListPool__uget_buffers((this)), ji((l_size - 1)))
             EXIT FUNCTION
         ELSE
-            BasicArrayListPool__m_remove_1__pO = jm_getInstance_1__hO(BasicArrayListPool__uget_cacheableInterfaceFactoryInterface((this)), (l_key))
+            BasicArrayListPool__m_remove_1__pO__xAny = jm_getInstance_1__hO__xAny(BasicArrayListPool__uget_cacheableInterfaceFactoryInterface((this)), (l_key))
             EXIT FUNCTION
         END IF
-    BasicArrayListPool__m_remove_1__pO = 0
+    BasicArrayListPool__m_remove_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicArrayListPool__m_addAll_1__pO&& (this AS _INTEGER64, p_usedList AS _INTEGER64)
+FUNCTION BasicArrayListPool__m_addAll_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_usedList AS _INTEGER64)
     DIM l_usedList AS _INTEGER64
     DIM l_index AS _INTEGER64
     DIM jfirst_N67181 AS _INTEGER64
@@ -100,24 +100,24 @@ FUNCTION BasicArrayListPool__m_addAll_1__pO&& (this AS _INTEGER64, p_usedList AS
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_add_1__hO((this), (l_anyType))
+            jdis = jm_add_1__hO__xCacheableInterface((this), (l_anyType))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            BasicArrayListPool__m_addAll_1__pO = 0
+            BasicArrayListPool__m_addAll_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         jdis = jm_clear_0((l_usedList))
         IF (jexc <> 0) THEN
-            BasicArrayListPool__m_addAll_1__pO = 0
+            BasicArrayListPool__m_addAll_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
-    BasicArrayListPool__m_addAll_1__pO = 0
+    BasicArrayListPool__m_addAll_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicArrayListPool__m_releaseUsedBackToPool_1__pO&& (this AS _INTEGER64, p_usedList AS _INTEGER64)
+FUNCTION BasicArrayListPool__m_releaseUsedBackToPool_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_usedList AS _INTEGER64)
     DIM l_usedList AS _INTEGER64
     DIM l_index AS _INTEGER64
     DIM jfirst_N67421 AS _INTEGER64
@@ -140,17 +140,17 @@ FUNCTION BasicArrayListPool__m_releaseUsedBackToPool_1__pO&& (this AS _INTEGER64
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_add_1__hO((this), (l_list))
+                jdis = jm_add_1__hO__xBasicArrayListCacheable((this), (l_list))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            BasicArrayListPool__m_releaseUsedBackToPool_1__pO = 0
+            BasicArrayListPool__m_releaseUsedBackToPool_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
-    BasicArrayListPool__m_releaseUsedBackToPool_1__pO = 0
+    BasicArrayListPool__m_releaseUsedBackToPool_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
 

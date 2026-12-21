@@ -63,15 +63,15 @@ FUNCTION LogBuffer__new_0&&
     LogBuffer__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LogBuffer__m_add_1__pO&& (this AS _INTEGER64, p_log AS _INTEGER64)
+FUNCTION LogBuffer__m_add_1__pO__xLog&& (this AS _INTEGER64, p_log AS _INTEGER64)
     DIM l_log AS _INTEGER64
     l_log = p_log
-        jdis = jm_add_1__hO(LogBuffer__uget_logEntryVector((this)), (l_log))
+        jdis = jm_add_1__hO__xLog(LogBuffer__uget_logEntryVector((this)), (l_log))
         IF (jexc <> 0) THEN
-            LogBuffer__m_add_1__pO = 0
+            LogBuffer__m_add_1__pO__xLog = 0
             EXIT FUNCTION
         END IF
-    LogBuffer__m_add_1__pO = 0
+    LogBuffer__m_add_1__pO__xLog = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LogBuffer__m_logAll_0&& (this AS _INTEGER64)
@@ -99,7 +99,7 @@ FUNCTION LogBuffer__m_logAll_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_putL_1__hO(LogBuffer__uget_logUtil((this)), (l_log))
+            jdis = jm_putL_1__hO__xLog(LogBuffer__uget_logUtil((this)), (l_log))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

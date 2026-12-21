@@ -146,7 +146,7 @@ FUNCTION Initializer__init_1&& (this AS _INTEGER64, p_map AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_put_2__hOO((l_hashMap), jr_newString1((l_key)), jr_newString1(jr_aget((l_values), 0)))
+            jdis = jm_put_2__hOO__xString_String((l_hashMap), jr_newString1((l_key)), jr_newString1(jr_aget((l_values), 0)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -179,7 +179,7 @@ FUNCTION Initializer__init_1&& (this AS _INTEGER64, p_map AS _INTEGER64)
             Initializer__init_1 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_getFormData_1__hO((this), (l_hashMap))
+        jdis = jm_getFormData_1__hO__xHashMap((this), (l_hashMap))
         IF (jexc <> 0) THEN
             Initializer__init_1 = 0
             EXIT FUNCTION
@@ -208,7 +208,7 @@ FUNCTION Initializer__init_b_1&& (this AS _INTEGER64, p_initHashMap AS _INTEGER6
         EXIT FUNCTION
     END IF
     jdis = Initializer__initFields((this))
-        jdis = jm_getFormData_1__hO((this), (l_initHashMap))
+        jdis = jm_getFormData_1__hO__xHashMap((this), (l_initHashMap))
         IF (jexc <> 0) THEN
             Initializer__init_b_1 = 0
             EXIT FUNCTION
@@ -228,7 +228,7 @@ FUNCTION Initializer__new_b_1&& (p_initHashMap AS _INTEGER64)
     Initializer__new_b_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Initializer__m_getFormData_1__pO&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
+FUNCTION Initializer__m_getFormData_1__pO__xHashMap&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
     DIM l_hashMap AS _INTEGER64
     DIM l_initializerData AS _INTEGER64
     DIM l_e AS _INTEGER64
@@ -385,15 +385,15 @@ FUNCTION Initializer__m_getFormData_1__pO&& (this AS _INTEGER64, p_hashMap AS _I
             jexc = 0
             jdis = jm_put_4__hSOSU(Initializer__uget_logUtil((this)), jr_str("Unable to get form data"), (this), jr_str("getFormData()"), (l_e))
             IF (jexc <> 0) THEN
-                Initializer__m_getFormData_1__pO = 0
+                Initializer__m_getFormData_1__pO__xHashMap = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            Initializer__m_getFormData_1__pO = 0
+            Initializer__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-    Initializer__m_getFormData_1__pO = 0
+    Initializer__m_getFormData_1__pO__xHashMap = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Initializer__m_isJdbcDriverValid_1__pS&& (this AS _INTEGER64, p_jdbcDriverClassPathString AS _INTEGER64)

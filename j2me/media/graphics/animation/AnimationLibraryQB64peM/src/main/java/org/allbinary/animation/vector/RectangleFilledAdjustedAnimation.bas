@@ -50,7 +50,7 @@ FUNCTION RectangleFilledAdjustedAnimation__init_5&& (this AS _INTEGER64, p_width
         jdis = RectangleFilledAdjustedAnimation__initFields((this))
         jdis = RectangleFilledAdjustedAnimation__uset_offsetX((this), (l_offsetX))
         jdis = RectangleFilledAdjustedAnimation__uset_offsetY((this), (l_offsetY))
-        jdis = jm_setBasicColorP_1__hO((this), (l_basicColor))
+        jdis = jm_setBasicColorP_1__hO__xBasicColor((this), (l_basicColor))
         IF (jexc <> 0) THEN
             RectangleFilledAdjustedAnimation__init_5 = 0
             EXIT FUNCTION
@@ -74,7 +74,7 @@ FUNCTION RectangleFilledAdjustedAnimation__m_nextFrame_0&& (this AS _INTEGER64)
     RectangleFilledAdjustedAnimation__m_nextFrame_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RectangleFilledAdjustedAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION RectangleFilledAdjustedAnimation__m_paintXY_3__pOII__xGraphics_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
@@ -83,15 +83,15 @@ FUNCTION RectangleFilledAdjustedAnimation__m_paintXY_3__pOII&& (this AS _INTEGER
     l_y = p_y
         jdis = jm_setBasicColorP3_3__hOOI(RectangleFilledAdjustedAnimation__uget_basicSetColorUtil((this)), (l_graphics), jm_getBasicColorP_0((this)), jm_getColor_0((this)))
         IF (jexc <> 0) THEN
-            RectangleFilledAdjustedAnimation__m_paintXY_3__pOII = 0
+            RectangleFilledAdjustedAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
-        jdis = RectangleFilledAnimation__m_paintXY_3__hOII((this), (l_graphics), ji((l_x + RectangleFilledAdjustedAnimation__uget_offsetX((this)))), ji((l_y + RectangleFilledAdjustedAnimation__uget_offsetY((this)))))
+        jdis = RectangleFilledAnimation__m_paintXY_3__hOII__xGraphics_int_int((this), (l_graphics), ji((l_x + RectangleFilledAdjustedAnimation__uget_offsetX((this)))), ji((l_y + RectangleFilledAdjustedAnimation__uget_offsetY((this)))))
         IF (jexc <> 0) THEN
-            RectangleFilledAdjustedAnimation__m_paintXY_3__pOII = 0
+            RectangleFilledAdjustedAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
-    RectangleFilledAdjustedAnimation__m_paintXY_3__pOII = 0
+    RectangleFilledAdjustedAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RectangleFilledAdjustedAnimation__m_setOffsetX_1__pI&& (this AS _INTEGER64, p_offsetX AS _INTEGER64)
@@ -114,15 +114,15 @@ FUNCTION RectangleFilledAdjustedAnimation__m_getBasicColorP_0&& (this AS _INTEGE
     RectangleFilledAdjustedAnimation__m_getBasicColorP_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RectangleFilledAdjustedAnimation__m_setBasicColorP_1__pO&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
+FUNCTION RectangleFilledAdjustedAnimation__m_setBasicColorP_1__pO__xBasicColor&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
     DIM l_basicColor AS _INTEGER64
     l_basicColor = p_basicColor
-        jdis = RectangleFilledAnimation__m_setBasicColorP_1__hO((this), (l_basicColor))
+        jdis = RectangleFilledAnimation__m_setBasicColorP_1__hO__xBasicColor((this), (l_basicColor))
         IF (jexc <> 0) THEN
-            RectangleFilledAdjustedAnimation__m_setBasicColorP_1__pO = 0
+            RectangleFilledAdjustedAnimation__m_setBasicColorP_1__pO__xBasicColor = 0
             EXIT FUNCTION
         END IF
-    RectangleFilledAdjustedAnimation__m_setBasicColorP_1__pO = 0
+    RectangleFilledAdjustedAnimation__m_setBasicColorP_1__pO__xBasicColor = 0
     EXIT FUNCTION
 END FUNCTION
 

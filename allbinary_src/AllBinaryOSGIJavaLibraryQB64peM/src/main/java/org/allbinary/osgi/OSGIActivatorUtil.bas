@@ -80,7 +80,7 @@ FUNCTION OSGIActivatorUtil__s_registerAsService_4__pOOSO&& (p_bundleContext AS _
     l_anyType = p_anyType
     l_serviceName = p_serviceName
     l_properties = p_properties
-        l_serviceRegistration = jm_registerService_3__hSOO((l_bundleContext), (l_serviceName), (l_anyType), (l_properties))
+        l_serviceRegistration = jm_registerService_3__hSOO__xString_Any_ABHashtable((l_bundleContext), (l_serviceName), (l_anyType), (l_properties))
         IF (jexc <> 0) THEN
             OSGIActivatorUtil__s_registerAsService_4__pOOSO = 0
             EXIT FUNCTION

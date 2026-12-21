@@ -71,19 +71,19 @@ FUNCTION TechEventHandler__s_getInstance_0&&
     TechEventHandler__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TechEventHandler__m_process_2__pOO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
+FUNCTION TechEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface&& (this AS _INTEGER64, p_eventObject AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     DIM l_eventListenerInterface AS _INTEGER64
     DIM l_techEventListenerInterface AS _INTEGER64
     l_eventObject = p_eventObject
     l_eventListenerInterface = p_eventListenerInterface
         l_techEventListenerInterface = (l_eventListenerInterface)
-        jdis = jm_onTechEvent_1__hO((l_techEventListenerInterface), (l_eventObject))
+        jdis = jm_onTechEvent_1__hO__xAllBinaryEventObject((l_techEventListenerInterface), (l_eventObject))
         IF (jexc <> 0) THEN
-            TechEventHandler__m_process_2__pOO = 0
+            TechEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface = 0
             EXIT FUNCTION
         END IF
-    TechEventHandler__m_process_2__pOO = 0
+    TechEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

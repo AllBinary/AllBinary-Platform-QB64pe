@@ -70,7 +70,7 @@ FUNCTION FlockingAI__new_3&& (p_hashtable AS _INTEGER64, p_ownerLayerInterface A
     FlockingAI__new_3 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION FlockingAI__m_processAI_1__pO&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
+FUNCTION FlockingAI__m_processAI_1__pO__xAllBinaryLayerManager&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
     DIM l_allBinaryLayerManager AS _INTEGER64
     DIM l_maxDistance AS _INTEGER64
     DIM l_farAllbinaryLayer AS _INTEGER64
@@ -87,17 +87,17 @@ FUNCTION FlockingAI__m_processAI_1__pO&& (this AS _INTEGER64, p_allBinaryLayerMa
         l_farAllbinaryLayer = AllBinaryLayer__sget_NULL_ALLBINARY_LAYER
         l_groupLayerManagerListener = GroupLayerManagerListener__s_getInstance_0
         IF (jexc <> 0) THEN
-            FlockingAI__m_processAI_1__pO = 0
+            FlockingAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
         l_list = jm_getList_1__hU((l_groupLayerManagerListener), jgetf_ENEMY(BasicGroupFactory__s_getInstance_0))
         IF (jexc <> 0) THEN
-            FlockingAI__m_processAI_1__pO = 0
+            FlockingAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
         l_size = jm_size_0((l_list))
         IF (jexc <> 0) THEN
-            FlockingAI__m_processAI_1__pO = 0
+            FlockingAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
         l_allBinaryLayer = 0
@@ -118,7 +118,7 @@ FUNCTION FlockingAI__m_processAI_1__pO&& (this AS _INTEGER64, p_allBinaryLayerMa
                 EXIT DO
             END IF
             IF (jm_getType_0((l_allBinaryLayer)) <> WeaponLayer__s_getStaticType_0) THEN
-                l_distance = jm_getXYDistance_1__hO((this), (l_allBinaryLayer))
+                l_distance = jm_getXYDistance_1__hO__xAllBinaryLayer((this), (l_allBinaryLayer))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -132,47 +132,47 @@ FUNCTION FlockingAI__m_processAI_1__pO&& (this AS _INTEGER64, p_allBinaryLayerMa
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            FlockingAI__m_processAI_1__pO = 0
+            FlockingAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
         IF (l_maxDistance > FlockingAI__uget_allowedDistance((this))) THEN
             IF (l_farAllbinaryLayer <> AllBinaryLayer__sget_NULL_ALLBINARY_LAYER) THEN
                 l_ownerLayerInterface = jm_getOwnerLayerInterface_0((this))
                 IF (jexc <> 0) THEN
-                    FlockingAI__m_processAI_1__pO = 0
+                    FlockingAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
                     EXIT FUNCTION
                 END IF
                 IF (jm_getXP_0((l_farAllbinaryLayer)) < jm_getXP_0((l_ownerLayerInterface))) THEN
                     jdis = jm_processKeyAI_1__hU((this), Canvas__sget_LEFT)
                     IF (jexc <> 0) THEN
-                        FlockingAI__m_processAI_1__pO = 0
+                        FlockingAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
                         EXIT FUNCTION
                     END IF
                 ELSEIF (jm_getXP_0((l_farAllbinaryLayer)) > jm_getXP_0((l_ownerLayerInterface))) THEN
                     jdis = jm_processKeyAI_1__hU((this), Canvas__sget_RIGHT)
                     IF (jexc <> 0) THEN
-                        FlockingAI__m_processAI_1__pO = 0
+                        FlockingAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
                         EXIT FUNCTION
                     END IF
                 ELSEIF (jm_getYP_0((l_farAllbinaryLayer)) > jm_getYP_0((l_ownerLayerInterface))) THEN
                     jdis = jm_processKeyAI_1__hU((this), Canvas__sget_UP)
                     IF (jexc <> 0) THEN
-                        FlockingAI__m_processAI_1__pO = 0
+                        FlockingAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
                         EXIT FUNCTION
                     END IF
                 ELSEIF (jm_getYP_0((l_farAllbinaryLayer)) < jm_getYP_0((l_ownerLayerInterface))) THEN
                     jdis = jm_processKeyAI_1__hU((this), Canvas__sget_DOWN)
                     IF (jexc <> 0) THEN
-                        FlockingAI__m_processAI_1__pO = 0
+                        FlockingAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
                         EXIT FUNCTION
                     END IF
                 END IF
             END IF
         END IF
-    FlockingAI__m_processAI_1__pO = 0
+    FlockingAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION FlockingAI__m_getXYDistance_1__pO&& (this AS _INTEGER64, p_allBinaryLayer AS _INTEGER64)
+FUNCTION FlockingAI__m_getXYDistance_1__pO__xAllBinaryLayer&& (this AS _INTEGER64, p_allBinaryLayer AS _INTEGER64)
     DIM l_allBinaryLayer AS _INTEGER64
     DIM l_ownerLayerInterface AS _INTEGER64
     DIM l_xTotalDistance AS _INTEGER64
@@ -182,32 +182,32 @@ FUNCTION FlockingAI__m_getXYDistance_1__pO&& (this AS _INTEGER64, p_allBinaryLay
     l_allBinaryLayer = p_allBinaryLayer
         l_ownerLayerInterface = jm_getOwnerLayerInterface_0((this))
         IF (jexc <> 0) THEN
-            FlockingAI__m_getXYDistance_1__pO = 0
+            FlockingAI__m_getXYDistance_1__pO__xAllBinaryLayer = 0
             EXIT FUNCTION
         END IF
         l_xTotalDistance = ji(((ji((jm_getXP_0((l_allBinaryLayer)) + jm_getHalfWidth_0((l_allBinaryLayer))))) - (ji((jm_getXP_0((l_ownerLayerInterface)) + jm_getHalfWidth_0((l_ownerLayerInterface)))))))
         IF (jexc <> 0) THEN
-            FlockingAI__m_getXYDistance_1__pO = 0
+            FlockingAI__m_getXYDistance_1__pO__xAllBinaryLayer = 0
             EXIT FUNCTION
         END IF
         l_yTotalDistance = ji(((ji((jm_getYP_0((l_allBinaryLayer)) + jm_getHalfHeight_0((l_allBinaryLayer))))) - (ji((jm_getYP_0((l_ownerLayerInterface)) + jm_getHalfHeight_0((l_ownerLayerInterface)))))))
         IF (jexc <> 0) THEN
-            FlockingAI__m_getXYDistance_1__pO = 0
+            FlockingAI__m_getXYDistance_1__pO__xAllBinaryLayer = 0
             EXIT FUNCTION
         END IF
         l_mathUtil = MathUtil__s_getInstance_0
         IF (jexc <> 0) THEN
-            FlockingAI__m_getXYDistance_1__pO = 0
+            FlockingAI__m_getXYDistance_1__pO__xAllBinaryLayer = 0
             EXIT FUNCTION
         END IF
         l_totalDistance = ji((jm_abs_1__hI((l_mathUtil), (l_xTotalDistance)) + jm_abs_1__hI((l_mathUtil), (l_yTotalDistance))))
         IF (jexc <> 0) THEN
-            FlockingAI__m_getXYDistance_1__pO = 0
+            FlockingAI__m_getXYDistance_1__pO__xAllBinaryLayer = 0
             EXIT FUNCTION
         END IF
-        FlockingAI__m_getXYDistance_1__pO = l_totalDistance
+        FlockingAI__m_getXYDistance_1__pO__xAllBinaryLayer = l_totalDistance
         EXIT FUNCTION
-    FlockingAI__m_getXYDistance_1__pO = 0
+    FlockingAI__m_getXYDistance_1__pO__xAllBinaryLayer = 0
     EXIT FUNCTION
 END FUNCTION
 

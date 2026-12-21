@@ -58,30 +58,30 @@ FUNCTION ImmutableBasicArrayList__new_2&& (p_name AS _INTEGER64, p_size AS _INTE
     ImmutableBasicArrayList__new_2 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImmutableBasicArrayList__m_add_1__pO&& (this AS _INTEGER64, p_e AS _INTEGER64)
+FUNCTION ImmutableBasicArrayList__m_add_1__pO__xAny&& (this AS _INTEGER64, p_e AS _INTEGER64)
     DIM l_e AS _INTEGER64
     l_e = p_e
         jdis = ForcedLogUtil__s_log_2__hSO(ImmutableBasicArrayList__uget_name((this)), (this))
         IF (jexc <> 0) THEN
-            ImmutableBasicArrayList__m_add_1__pO = 0
+            ImmutableBasicArrayList__m_add_1__pO__xAny = 0
             EXIT FUNCTION
         END IF
-        ImmutableBasicArrayList__m_add_1__pO = 1
+        ImmutableBasicArrayList__m_add_1__pO__xAny = 1
         EXIT FUNCTION
-    ImmutableBasicArrayList__m_add_1__pO = 0
+    ImmutableBasicArrayList__m_add_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImmutableBasicArrayList__m_addAt_2__pIO&& (this AS _INTEGER64, p_index AS _INTEGER64, p_element AS _INTEGER64)
+FUNCTION ImmutableBasicArrayList__m_addAt_2__pIO__xint_Any&& (this AS _INTEGER64, p_index AS _INTEGER64, p_element AS _INTEGER64)
     DIM l_index AS _INTEGER64
     DIM l_element AS _INTEGER64
     l_index = p_index
     l_element = p_element
         jdis = ForcedLogUtil__s_log_2__hSO(ImmutableBasicArrayList__uget_name((this)), (this))
         IF (jexc <> 0) THEN
-            ImmutableBasicArrayList__m_addAt_2__pIO = 0
+            ImmutableBasicArrayList__m_addAt_2__pIO__xint_Any = 0
             EXIT FUNCTION
         END IF
-    ImmutableBasicArrayList__m_addAt_2__pIO = 0
+    ImmutableBasicArrayList__m_addAt_2__pIO__xint_Any = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImmutableBasicArrayList__m_toString_0&& (this AS _INTEGER64)

@@ -63,7 +63,7 @@ FUNCTION FontDebugBase__s_getInstance_0&&
     FontDebugBase__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION FontDebugBase__m_debugMetrics_4__pODOO&& (this AS _INTEGER64, p_currentFont AS _INTEGER64, p_convertedTextSize AS _INTEGER64, p_displayMetrics AS _INTEGER64, p_stringBuffer AS _INTEGER64)
+FUNCTION FontDebugBase__m_debugMetrics_4__pODOO__xFont_float_Any_StringMaker&& (this AS _INTEGER64, p_currentFont AS _INTEGER64, p_convertedTextSize AS _INTEGER64, p_displayMetrics AS _INTEGER64, p_stringBuffer AS _INTEGER64)
     DIM l_currentFont AS _INTEGER64
     DIM l_convertedTextSize AS _INTEGER64
     DIM l_displayMetrics AS _INTEGER64
@@ -72,18 +72,18 @@ FUNCTION FontDebugBase__m_debugMetrics_4__pODOO&& (this AS _INTEGER64, p_current
     l_convertedTextSize = p_convertedTextSize
     l_displayMetrics = p_displayMetrics
     l_stringBuffer = p_stringBuffer
-    FontDebugBase__m_debugMetrics_4__pODOO = 0
+    FontDebugBase__m_debugMetrics_4__pODOO__xFont_float_Any_StringMaker = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION FontDebugBase__m_debugDpi_2__pIO&& (this AS _INTEGER64, p_densityDpi AS _INTEGER64, p_stringBuffer AS _INTEGER64)
+FUNCTION FontDebugBase__m_debugDpi_2__pIO__xint_StringMaker&& (this AS _INTEGER64, p_densityDpi AS _INTEGER64, p_stringBuffer AS _INTEGER64)
     DIM l_densityDpi AS _INTEGER64
     DIM l_stringBuffer AS _INTEGER64
     l_densityDpi = p_densityDpi
     l_stringBuffer = p_stringBuffer
-    FontDebugBase__m_debugDpi_2__pIO = 0
+    FontDebugBase__m_debugDpi_2__pIO__xint_StringMaker = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION FontDebugBase__m_debugDimension_4__pODIO&& (this AS _INTEGER64, p_currentFont AS _INTEGER64, p_convertedTextSize AS _INTEGER64, p_longestDimensionTotalPixels AS _INTEGER64, p_stringBuffer AS _INTEGER64)
+FUNCTION FontDebugBase__m_debugDimension_4__pODIO__xFont_float_int_StringMaker&& (this AS _INTEGER64, p_currentFont AS _INTEGER64, p_convertedTextSize AS _INTEGER64, p_longestDimensionTotalPixels AS _INTEGER64, p_stringBuffer AS _INTEGER64)
     DIM l_currentFont AS _INTEGER64
     DIM l_convertedTextSize AS _INTEGER64
     DIM l_longestDimensionTotalPixels AS _INTEGER64
@@ -92,7 +92,7 @@ FUNCTION FontDebugBase__m_debugDimension_4__pODIO&& (this AS _INTEGER64, p_curre
     l_convertedTextSize = p_convertedTextSize
     l_longestDimensionTotalPixels = p_longestDimensionTotalPixels
     l_stringBuffer = p_stringBuffer
-    FontDebugBase__m_debugDimension_4__pODIO = 0
+    FontDebugBase__m_debugDimension_4__pODIO__xFont_float_int_StringMaker = 0
     EXIT FUNCTION
 END FUNCTION
 

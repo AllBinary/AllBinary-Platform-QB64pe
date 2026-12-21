@@ -65,14 +65,14 @@ FUNCTION InputProcessor__m_keyPressedByDevice_2__pII&& (this AS _INTEGER64, p_ke
     InputProcessor__m_keyPressedByDevice_2__pII = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputProcessor__m_keyReleasedByDevice_3__pOII&& (this AS _INTEGER64, p_canvas AS _INTEGER64, p_keyCode AS _INTEGER64, p_deviceId AS _INTEGER64)
+FUNCTION InputProcessor__m_keyReleasedByDevice_3__pOII__xCanvas_int_int&& (this AS _INTEGER64, p_canvas AS _INTEGER64, p_keyCode AS _INTEGER64, p_deviceId AS _INTEGER64)
     DIM l_canvas AS _INTEGER64
     DIM l_keyCode AS _INTEGER64
     DIM l_deviceId AS _INTEGER64
     l_canvas = p_canvas
     l_keyCode = p_keyCode
     l_deviceId = p_deviceId
-    InputProcessor__m_keyReleasedByDevice_3__pOII = 0
+    InputProcessor__m_keyReleasedByDevice_3__pOII__xCanvas_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 

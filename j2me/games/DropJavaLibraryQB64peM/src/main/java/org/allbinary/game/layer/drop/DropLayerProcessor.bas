@@ -72,7 +72,7 @@ FUNCTION DropLayerProcessor__s_getInstance_0&&
     DropLayerProcessor__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DropLayerProcessor__m_process_1__pO&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
+FUNCTION DropLayerProcessor__m_process_1__pO__xAllBinaryLayerManager&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
     DIM l_allBinaryLayerManager AS _INTEGER64
     DIM l_list AS _INTEGER64
     DIM l_size AS _INTEGER64
@@ -83,12 +83,12 @@ FUNCTION DropLayerProcessor__m_process_1__pO&& (this AS _INTEGER64, p_allBinaryL
     l_allBinaryLayerManager = p_allBinaryLayerManager
         l_list = jm_getList_0((this))
         IF (jexc <> 0) THEN
-            DropLayerProcessor__m_process_1__pO = 0
+            DropLayerProcessor__m_process_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
         l_size = jm_size_0((l_list))
         IF (jexc <> 0) THEN
-            DropLayerProcessor__m_process_1__pO = 0
+            DropLayerProcessor__m_process_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
         l_layerInterface = 0
@@ -119,15 +119,15 @@ FUNCTION DropLayerProcessor__m_process_1__pO&& (this AS _INTEGER64, p_allBinaryL
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            DropLayerProcessor__m_process_1__pO = 0
+            DropLayerProcessor__m_process_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
         jdis = jm_clear_0((l_list))
         IF (jexc <> 0) THEN
-            DropLayerProcessor__m_process_1__pO = 0
+            DropLayerProcessor__m_process_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
-    DropLayerProcessor__m_process_1__pO = 0
+    DropLayerProcessor__m_process_1__pO__xAllBinaryLayerManager = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -43,12 +43,12 @@ FUNCTION StoreFrontsTag__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = StoreFrontsTag__initFields((this))
-        jdis = jm_setTagHelperFactory_1__hO((this), StoreFrontsHelperFactory__new_0)
+        jdis = jm_setTagHelperFactory_1__hO__xStoreFrontsHelperFactory((this), StoreFrontsHelperFactory__new_0)
         IF (jexc <> 0) THEN
             StoreFrontsTag__init_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setTagRequestHelperFactory_1__hO((this), StoreFrontsRequestHelperFactory__new_0)
+        jdis = jm_setTagRequestHelperFactory_1__hO__xStoreFrontsRequestHelperFactory((this), StoreFrontsRequestHelperFactory__new_0)
         IF (jexc <> 0) THEN
             StoreFrontsTag__init_0 = 0
             EXIT FUNCTION

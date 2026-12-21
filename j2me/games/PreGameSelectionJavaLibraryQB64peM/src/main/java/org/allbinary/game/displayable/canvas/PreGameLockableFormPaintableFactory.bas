@@ -56,12 +56,12 @@ FUNCTION PreGameLockableFormPaintableFactory__new_1&& (p_lockedIndex AS _INTEGER
     PreGameLockableFormPaintableFactory__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PreGameLockableFormPaintableFactory__m_getInstanceItemPaintable_1__pO&& (this AS _INTEGER64, p_paintableForm AS _INTEGER64)
+FUNCTION PreGameLockableFormPaintableFactory__m_getInstanceItemPaintable_1__pO__xPaintableForm&& (this AS _INTEGER64, p_paintableForm AS _INTEGER64)
     DIM l_paintableForm AS _INTEGER64
     l_paintableForm = p_paintableForm
-        PreGameLockableFormPaintableFactory__m_getInstanceItemPaintable_1__pO = PreGameLockablePaintable__new_2((l_paintableForm), PreGameLockableFormPaintableFactory__uget_lockedIndex((this)))
+        PreGameLockableFormPaintableFactory__m_getInstanceItemPaintable_1__pO__xPaintableForm = PreGameLockablePaintable__new_2((l_paintableForm), PreGameLockableFormPaintableFactory__uget_lockedIndex((this)))
         EXIT FUNCTION
-    PreGameLockableFormPaintableFactory__m_getInstanceItemPaintable_1__pO = 0
+    PreGameLockableFormPaintableFactory__m_getInstanceItemPaintable_1__pO__xPaintableForm = 0
     EXIT FUNCTION
 END FUNCTION
 

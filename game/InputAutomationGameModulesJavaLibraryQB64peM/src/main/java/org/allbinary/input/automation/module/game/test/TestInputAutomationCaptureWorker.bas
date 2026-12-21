@@ -76,7 +76,7 @@ FUNCTION TestInputAutomationCaptureWorker__init_4&& (this AS _INTEGER64, p_input
             TestInputAutomationCaptureWorker__init_4 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setGenericProfileActions_1__hO((this), (l_genericProfileActions))
+        jdis = jm_setGenericProfileActions_1__hO__xGenericProfileActions((this), (l_genericProfileActions))
         IF (jexc <> 0) THEN
             TestInputAutomationCaptureWorker__init_4 = 0
             EXIT FUNCTION
@@ -173,7 +173,7 @@ FUNCTION TestInputAutomationCaptureWorker__m_processDataWorkerResults_0&& (this 
                 TestInputAutomationCaptureWorker__m_processDataWorkerResults_0 = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_get_1__hO((l_cacheInterface), (l_anyType))
+            jdis = jm_get_1__hO__xAny((l_cacheInterface), (l_anyType))
             IF (jexc <> 0) THEN
                 TestInputAutomationCaptureWorker__m_processDataWorkerResults_0 = 0
                 EXIT FUNCTION
@@ -213,11 +213,11 @@ FUNCTION TestInputAutomationCaptureWorker__m_getGenericProfileActions_0&& (this 
     TestInputAutomationCaptureWorker__m_getGenericProfileActions_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TestInputAutomationCaptureWorker__m_setGenericProfileActions_1__pO&& (this AS _INTEGER64, p_genericProfileActions AS _INTEGER64)
+FUNCTION TestInputAutomationCaptureWorker__m_setGenericProfileActions_1__pO__xGenericProfileActions&& (this AS _INTEGER64, p_genericProfileActions AS _INTEGER64)
     DIM l_genericProfileActions AS _INTEGER64
     l_genericProfileActions = p_genericProfileActions
         jdis = TestInputAutomationCaptureWorker__uset_genericProfileActions((this), (l_genericProfileActions))
-    TestInputAutomationCaptureWorker__m_setGenericProfileActions_1__pO = 0
+    TestInputAutomationCaptureWorker__m_setGenericProfileActions_1__pO__xGenericProfileActions = 0
     EXIT FUNCTION
 END FUNCTION
 

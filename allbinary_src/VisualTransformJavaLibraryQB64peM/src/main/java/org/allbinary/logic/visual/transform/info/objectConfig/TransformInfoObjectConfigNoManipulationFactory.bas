@@ -78,7 +78,7 @@ FUNCTION TransformInfoObjectConfigNoManipulationFactory__new_0&&
     TransformInfoObjectConfigNoManipulationFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TransformInfoObjectConfigNoManipulationFactory__m_getInstance_2__pOO&& (this AS _INTEGER64, p_transformInfoInterface AS _INTEGER64, p_objectConfigFileAbPath AS _INTEGER64)
+FUNCTION TransformInfoObjectConfigNoManipulationFactory__m_getInstance_2__pOO__xTransformInfoInterface_AbPath&& (this AS _INTEGER64, p_transformInfoInterface AS _INTEGER64, p_objectConfigFileAbPath AS _INTEGER64)
     DIM l_transformInfoInterface AS _INTEGER64
     DIM l_objectConfigFileAbPath AS _INTEGER64
     DIM l_transformInfoObjectConfigData AS _INTEGER64
@@ -92,11 +92,11 @@ FUNCTION TransformInfoObjectConfigNoManipulationFactory__m_getInstance_2__pOO&& 
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_data = jm_get_1__hO(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION((l_transformInfoObjectConfigData)), jgetf_ENCRYPTED_EXTENSION(jm_getInstance_0((l_transformInfoObjectConfigData)))), (l_objectConfigFileAbPath))
+            l_data = jm_get_1__hO__xAbPath(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION((l_transformInfoObjectConfigData)), jgetf_ENCRYPTED_EXTENSION(jm_getInstance_0((l_transformInfoObjectConfigData)))), (l_objectConfigFileAbPath))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            TransformInfoObjectConfigNoManipulationFactory__m_getInstance_2__pOO = TransformInfoObjectConfig__new_2((l_transformInfoInterface), DomDocumentHelper__s_create_1__hS((l_data)))
+            TransformInfoObjectConfigNoManipulationFactory__m_getInstance_2__pOO__xTransformInfoInterface_AbPath = TransformInfoObjectConfig__new_2((l_transformInfoInterface), DomDocumentHelper__s_create_1__hS((l_data)))
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -105,27 +105,27 @@ FUNCTION TransformInfoObjectConfigNoManipulationFactory__m_getInstance_2__pOO&& 
             jexc = 0
             l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
-                TransformInfoObjectConfigNoManipulationFactory__m_getInstance_2__pOO = 0
+                TransformInfoObjectConfigNoManipulationFactory__m_getInstance_2__pOO__xTransformInfoInterface_AbPath = 0
                 EXIT FUNCTION
             END IF
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(TransformInfoObjectConfigNoManipulationFactory__uget_logUtil((this)), jr_str("Could Not Load Object Config"), (this), jgetf_GET_INSTANCE((l_commonStrings)), (l_e))
                 IF (jexc <> 0) THEN
-                    TransformInfoObjectConfigNoManipulationFactory__m_getInstance_2__pOO = 0
+                    TransformInfoObjectConfigNoManipulationFactory__m_getInstance_2__pOO__xTransformInfoInterface_AbPath = 0
                     EXIT FUNCTION
                 END IF
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
-                TransformInfoObjectConfigNoManipulationFactory__m_getInstance_2__pOO = 0
+                TransformInfoObjectConfigNoManipulationFactory__m_getInstance_2__pOO__xTransformInfoInterface_AbPath = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            TransformInfoObjectConfigNoManipulationFactory__m_getInstance_2__pOO = 0
+            TransformInfoObjectConfigNoManipulationFactory__m_getInstance_2__pOO__xTransformInfoInterface_AbPath = 0
             EXIT FUNCTION
         END IF
-    TransformInfoObjectConfigNoManipulationFactory__m_getInstance_2__pOO = 0
+    TransformInfoObjectConfigNoManipulationFactory__m_getInstance_2__pOO__xTransformInfoInterface_AbPath = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -144,14 +144,14 @@ FUNCTION UpKeyEventHandler__m_removeAllListeners_0&& (this AS _INTEGER64)
     UpKeyEventHandler__m_removeAllListeners_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION UpKeyEventHandler__m_removeListenerSingleThreaded_1__pO&& (this AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
+FUNCTION UpKeyEventHandler__m_removeListenerSingleThreaded_1__pO__xEventListenerInterface&& (this AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
     DIM l_eventListenerInterface AS _INTEGER64
     DIM l_index AS _INTEGER64
     DIM jfirst_N67640 AS _INTEGER64
     l_eventListenerInterface = p_eventListenerInterface
-        jdis = UpKeyEventHandlerBase__m_removeListenerSingleThreaded_1__hO((this), (l_eventListenerInterface))
+        jdis = UpKeyEventHandlerBase__m_removeListenerSingleThreaded_1__hO__xEventListenerInterface((this), (l_eventListenerInterface))
         IF (jexc <> 0) THEN
-            UpKeyEventHandler__m_removeListenerSingleThreaded_1__pO = 0
+            UpKeyEventHandler__m_removeListenerSingleThreaded_1__pO__xEventListenerInterface = 0
             EXIT FUNCTION
         END IF
         
@@ -165,26 +165,26 @@ FUNCTION UpKeyEventHandler__m_removeListenerSingleThreaded_1__pO&& (this AS _INT
                 IF (NOT (l_index >= 0)) THEN
                     EXIT DO
                 END IF
-            jdis = jm_removeListenerSingleThreaded_1__hO(jr_aget(UpKeyEventHandler__sget_instanceArray, (l_index)), (l_eventListenerInterface))
+            jdis = jm_removeListenerSingleThreaded_1__hO__xEventListenerInterface(jr_aget(UpKeyEventHandler__sget_instanceArray, (l_index)), (l_eventListenerInterface))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            UpKeyEventHandler__m_removeListenerSingleThreaded_1__pO = 0
+            UpKeyEventHandler__m_removeListenerSingleThreaded_1__pO__xEventListenerInterface = 0
             EXIT FUNCTION
         END IF
-    UpKeyEventHandler__m_removeListenerSingleThreaded_1__pO = 0
+    UpKeyEventHandler__m_removeListenerSingleThreaded_1__pO__xEventListenerInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION UpKeyEventHandler__m_removeListener_1__pO&& (this AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
+FUNCTION UpKeyEventHandler__m_removeListener_1__pO__xEventListenerInterface&& (this AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
     DIM l_eventListenerInterface AS _INTEGER64
     DIM l_index AS _INTEGER64
     DIM jfirst_N67872 AS _INTEGER64
     l_eventListenerInterface = p_eventListenerInterface
-        jdis = UpKeyEventHandlerBase__m_removeListener_1__hO((this), (l_eventListenerInterface))
+        jdis = UpKeyEventHandlerBase__m_removeListener_1__hO__xEventListenerInterface((this), (l_eventListenerInterface))
         IF (jexc <> 0) THEN
-            UpKeyEventHandler__m_removeListener_1__pO = 0
+            UpKeyEventHandler__m_removeListener_1__pO__xEventListenerInterface = 0
             EXIT FUNCTION
         END IF
         
@@ -198,16 +198,16 @@ FUNCTION UpKeyEventHandler__m_removeListener_1__pO&& (this AS _INTEGER64, p_even
                 IF (NOT (l_index >= 0)) THEN
                     EXIT DO
                 END IF
-            jdis = jm_removeListener_1__hO(jr_aget(UpKeyEventHandler__sget_instanceArray, (l_index)), (l_eventListenerInterface))
+            jdis = jm_removeListener_1__hO__xEventListenerInterface(jr_aget(UpKeyEventHandler__sget_instanceArray, (l_index)), (l_eventListenerInterface))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            UpKeyEventHandler__m_removeListener_1__pO = 0
+            UpKeyEventHandler__m_removeListener_1__pO__xEventListenerInterface = 0
             EXIT FUNCTION
         END IF
-    UpKeyEventHandler__m_removeListener_1__pO = 0
+    UpKeyEventHandler__m_removeListener_1__pO__xEventListenerInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

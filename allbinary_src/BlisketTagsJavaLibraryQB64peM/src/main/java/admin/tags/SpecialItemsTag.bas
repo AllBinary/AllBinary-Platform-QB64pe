@@ -37,12 +37,12 @@ FUNCTION SpecialItemsTag__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = SpecialItemsTag__initFields((this))
-        jdis = jm_setTagHelperFactory_1__hO((this), SpecialItemsHelperFactory__new_0)
+        jdis = jm_setTagHelperFactory_1__hO__xSpecialItemsHelperFactory((this), SpecialItemsHelperFactory__new_0)
         IF (jexc <> 0) THEN
             SpecialItemsTag__init_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setTagRequestHelperFactory_1__hO((this), SpecialItemsRequestHelperFactory__new_0)
+        jdis = jm_setTagRequestHelperFactory_1__hO__xSpecialItemsRequestHelperFactory((this), SpecialItemsRequestHelperFactory__new_0)
         IF (jexc <> 0) THEN
             SpecialItemsTag__init_0 = 0
             EXIT FUNCTION

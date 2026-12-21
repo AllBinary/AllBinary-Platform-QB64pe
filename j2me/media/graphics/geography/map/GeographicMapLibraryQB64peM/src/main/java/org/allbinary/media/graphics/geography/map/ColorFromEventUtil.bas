@@ -82,7 +82,7 @@ FUNCTION ColorFromEventUtil__s_getInstance_0&&
     ColorFromEventUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ColorFromEventUtil__m_getForegroundColor_1__pO&& (this AS _INTEGER64, p_gameCanvasInterface AS _INTEGER64)
+FUNCTION ColorFromEventUtil__m_getForegroundColor_1__pO__xAllBinaryGameCanvas&& (this AS _INTEGER64, p_gameCanvasInterface AS _INTEGER64)
     DIM l_gameCanvasInterface AS _INTEGER64
     DIM l_color AS _INTEGER64
     DIM l_geographicMapCompositeInterface AS _INTEGER64
@@ -92,25 +92,25 @@ FUNCTION ColorFromEventUtil__m_getForegroundColor_1__pO&& (this AS _INTEGER64, p
         l_color = ColorFromEventUtil__uget_YELLOW((this))
         l_geographicMapCompositeInterface = jm_getLayerManager_0((l_gameCanvasInterface))
         IF (jexc <> 0) THEN
-            ColorFromEventUtil__m_getForegroundColor_1__pO = 0
+            ColorFromEventUtil__m_getForegroundColor_1__pO__xAllBinaryGameCanvas = 0
             EXIT FUNCTION
         END IF
         l_geographicMapInterface = jr_aget(jm_getGeographicMapInterface_0((l_geographicMapCompositeInterface)), 0)
         IF (jexc <> 0) THEN
-            ColorFromEventUtil__m_getForegroundColor_1__pO = 0
+            ColorFromEventUtil__m_getForegroundColor_1__pO__xAllBinaryGameCanvas = 0
             EXIT FUNCTION
         END IF
         IF (l_geographicMapInterface <> 0) THEN
             l_foregroundBasicColor = jm_getForegroundBasicColor_0((l_geographicMapInterface))
             IF (jexc <> 0) THEN
-                ColorFromEventUtil__m_getForegroundColor_1__pO = 0
+                ColorFromEventUtil__m_getForegroundColor_1__pO__xAllBinaryGameCanvas = 0
                 EXIT FUNCTION
             END IF
             l_color = l_foregroundBasicColor
         END IF
-        ColorFromEventUtil__m_getForegroundColor_1__pO = l_color
+        ColorFromEventUtil__m_getForegroundColor_1__pO__xAllBinaryGameCanvas = l_color
         EXIT FUNCTION
-    ColorFromEventUtil__m_getForegroundColor_1__pO = 0
+    ColorFromEventUtil__m_getForegroundColor_1__pO__xAllBinaryGameCanvas = 0
     EXIT FUNCTION
 END FUNCTION
 

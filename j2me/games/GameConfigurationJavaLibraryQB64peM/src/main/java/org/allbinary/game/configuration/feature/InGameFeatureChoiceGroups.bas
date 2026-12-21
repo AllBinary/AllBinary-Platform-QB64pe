@@ -104,17 +104,17 @@ FUNCTION InGameFeatureChoiceGroups__m_get_0&& (this AS _INTEGER64)
     InGameFeatureChoiceGroups__m_get_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InGameFeatureChoiceGroups__m_add_2__pSO&& (this AS _INTEGER64, p_name AS _INTEGER64, p_list AS _INTEGER64)
+FUNCTION InGameFeatureChoiceGroups__m_add_2__pSO__xString_BasicArrayList&& (this AS _INTEGER64, p_name AS _INTEGER64, p_list AS _INTEGER64)
     DIM l_name AS _INTEGER64
     DIM l_list AS _INTEGER64
     l_name = p_name
     l_list = p_list
-        jdis = jm_put_2__hSO(InGameFeatureChoiceGroups__uget_hashtable((this)), (l_name), (l_list))
+        jdis = jm_put_2__hSO__xString_BasicArrayList(InGameFeatureChoiceGroups__uget_hashtable((this)), (l_name), (l_list))
         IF (jexc <> 0) THEN
-            InGameFeatureChoiceGroups__m_add_2__pSO = 0
+            InGameFeatureChoiceGroups__m_add_2__pSO__xString_BasicArrayList = 0
             EXIT FUNCTION
         END IF
-    InGameFeatureChoiceGroups__m_add_2__pSO = 0
+    InGameFeatureChoiceGroups__m_add_2__pSO__xString_BasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
 

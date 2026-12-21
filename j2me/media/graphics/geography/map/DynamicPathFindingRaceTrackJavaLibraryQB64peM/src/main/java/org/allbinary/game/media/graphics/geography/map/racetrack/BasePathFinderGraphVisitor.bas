@@ -65,17 +65,17 @@ FUNCTION BasePathFinderGraphVisitor__new_4&& (p_geographicMapInterface AS _INTEG
     BasePathFinderGraphVisitor__new_4 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasePathFinderGraphVisitor__m_visit_3__pOOO&& (this AS _INTEGER64, p_graph AS _INTEGER64, p_startPathFindingNodeList AS _INTEGER64, p_endPathFindingNodeList AS _INTEGER64)
+FUNCTION BasePathFinderGraphVisitor__m_visit_3__pOOO__xSimpleWeightedGraph_BasicArrayList_BasicArrayList&& (this AS _INTEGER64, p_graph AS _INTEGER64, p_startPathFindingNodeList AS _INTEGER64, p_endPathFindingNodeList AS _INTEGER64)
     DIM l_graph AS _INTEGER64
     DIM l_startPathFindingNodeList AS _INTEGER64
     DIM l_endPathFindingNodeList AS _INTEGER64
     l_graph = p_graph
     l_startPathFindingNodeList = p_startPathFindingNodeList
     l_endPathFindingNodeList = p_endPathFindingNodeList
-    BasePathFinderGraphVisitor__m_visit_3__pOOO = 0
+    BasePathFinderGraphVisitor__m_visit_3__pOOO__xSimpleWeightedGraph_BasicArrayList_BasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasePathFinderGraphVisitor__m_fixPath_3__pOOO&& (this AS _INTEGER64, p_startPathFindingNodeList AS _INTEGER64, p_endPathFindingNodeList AS _INTEGER64, p_pathList AS _INTEGER64)
+FUNCTION BasePathFinderGraphVisitor__m_fixPath_3__pOOO__xBasicArrayList_BasicArrayList_BasicArrayList&& (this AS _INTEGER64, p_startPathFindingNodeList AS _INTEGER64, p_endPathFindingNodeList AS _INTEGER64, p_pathList AS _INTEGER64)
     DIM l_startPathFindingNodeList AS _INTEGER64
     DIM l_endPathFindingNodeList AS _INTEGER64
     DIM l_pathList AS _INTEGER64
@@ -110,58 +110,58 @@ FUNCTION BasePathFinderGraphVisitor__m_fixPath_3__pOOO&& (this AS _INTEGER64, p_
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            BasePathFinderGraphVisitor__m_fixPath_3__pOOO = 0
+            BasePathFinderGraphVisitor__m_fixPath_3__pOOO__xBasicArrayList_BasicArrayList_BasicArrayList = 0
             EXIT FUNCTION
         END IF
-    BasePathFinderGraphVisitor__m_fixPath_3__pOOO = 0
+    BasePathFinderGraphVisitor__m_fixPath_3__pOOO__xBasicArrayList_BasicArrayList_BasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasePathFinderGraphVisitor__m_isValid_1__pO&& (this AS _INTEGER64, p_graphPath AS _INTEGER64)
+FUNCTION BasePathFinderGraphVisitor__m_isValid_1__pO__xGraphPath&& (this AS _INTEGER64, p_graphPath AS _INTEGER64)
     DIM l_graphPath AS _INTEGER64
     l_graphPath = p_graphPath
         IF (((jm_size_0(jm_getEdgeList_0((l_graphPath))) > BasePathFinderGraphVisitor__uget_edgeMinimum((this))) _ANDALSO (jm_getWeight_0((l_graphPath)) < BasePathFinderGraphVisitor__uget_maxPathWeight((this)))) _ANDALSO (jm_getWeight_0((l_graphPath)) > BasePathFinderGraphVisitor__uget_minPathWeight((this)))) THEN
-            BasePathFinderGraphVisitor__m_isValid_1__pO = 1
+            BasePathFinderGraphVisitor__m_isValid_1__pO__xGraphPath = 1
             EXIT FUNCTION
         ELSE
-            BasePathFinderGraphVisitor__m_isValid_1__pO = 0
+            BasePathFinderGraphVisitor__m_isValid_1__pO__xGraphPath = 0
             EXIT FUNCTION
         END IF
-    BasePathFinderGraphVisitor__m_isValid_1__pO = 0
+    BasePathFinderGraphVisitor__m_isValid_1__pO__xGraphPath = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasePathFinderGraphVisitor__m_getInvalidReason_1__pO&& (this AS _INTEGER64, p_graphPath AS _INTEGER64)
+FUNCTION BasePathFinderGraphVisitor__m_getInvalidReason_1__pO__xGraphPath&& (this AS _INTEGER64, p_graphPath AS _INTEGER64)
     DIM l_graphPath AS _INTEGER64
     DIM l_stringBuffer AS _INTEGER64
     l_graphPath = p_graphPath
         l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            BasePathFinderGraphVisitor__m_getInvalidReason_1__pO = 0
+            BasePathFinderGraphVisitor__m_getInvalidReason_1__pO__xGraphPath = 0
             EXIT FUNCTION
         END IF
         IF (jm_size_0(jm_getEdgeList_0((l_graphPath))) < BasePathFinderGraphVisitor__uget_edgeMinimum((this))) THEN
             jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_str("Ignoring Small: "), jr_strOfLong(jm_size_0(jm_getEdgeList_0((l_graphPath))))))
             IF (jexc <> 0) THEN
-                BasePathFinderGraphVisitor__m_getInvalidReason_1__pO = 0
+                BasePathFinderGraphVisitor__m_getInvalidReason_1__pO__xGraphPath = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jm_getWeight_0((l_graphPath)) <= BasePathFinderGraphVisitor__uget_minPathWeight((this))) THEN
             jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_str(" Low Weighted Path: "), jr_strOfLong(jm_getWeight_0((l_graphPath)))))
             IF (jexc <> 0) THEN
-                BasePathFinderGraphVisitor__m_getInvalidReason_1__pO = 0
+                BasePathFinderGraphVisitor__m_getInvalidReason_1__pO__xGraphPath = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jm_getWeight_0((l_graphPath)) >= BasePathFinderGraphVisitor__uget_maxPathWeight((this))) THEN
             jdis = jm_append_1__hS((l_stringBuffer), jr_concat(jr_str(" To High Weighted Path: "), jr_strOfLong(jm_getWeight_0((l_graphPath)))))
             IF (jexc <> 0) THEN
-                BasePathFinderGraphVisitor__m_getInvalidReason_1__pO = 0
+                BasePathFinderGraphVisitor__m_getInvalidReason_1__pO__xGraphPath = 0
                 EXIT FUNCTION
             END IF
         END IF
-        BasePathFinderGraphVisitor__m_getInvalidReason_1__pO = jm_toString_0((l_stringBuffer))
+        BasePathFinderGraphVisitor__m_getInvalidReason_1__pO__xGraphPath = jm_toString_0((l_stringBuffer))
         EXIT FUNCTION
-    BasePathFinderGraphVisitor__m_getInvalidReason_1__pO = 0
+    BasePathFinderGraphVisitor__m_getInvalidReason_1__pO__xGraphPath = 0
     EXIT FUNCTION
 END FUNCTION
 

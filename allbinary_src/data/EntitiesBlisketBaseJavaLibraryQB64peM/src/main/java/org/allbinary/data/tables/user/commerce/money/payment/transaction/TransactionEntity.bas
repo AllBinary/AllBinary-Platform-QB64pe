@@ -80,7 +80,7 @@ FUNCTION TransactionEntity__m_remove_2__pSS&& (this AS _INTEGER64, p_userName AS
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_put_2__hSO((l_whereHashMap), OrderData__sget_ID, (l_orderNumber))
+            jdis = jm_put_2__hSO__xString_String((l_whereHashMap), OrderData__sget_ID, (l_orderNumber))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -88,7 +88,7 @@ FUNCTION TransactionEntity__m_remove_2__pSS&& (this AS _INTEGER64, p_userName AS
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = AbSqlBean__m_deleteWhere_1__hO((this), (l_whereHashMap))
+            jdis = AbSqlBean__m_deleteWhere_1__hO__xHashMap((this), (l_whereHashMap))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -118,7 +118,7 @@ FUNCTION TransactionEntity__m_remove_2__pSS&& (this AS _INTEGER64, p_userName AS
     TransactionEntity__m_remove_2__pSS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TransactionEntity__m_add_3__pSSO&& (this AS _INTEGER64, p_userName AS _INTEGER64, p_orderNumber AS _INTEGER64, p_paymentTransactionInterface AS _INTEGER64)
+FUNCTION TransactionEntity__m_add_3__pSSO__xString_String_PaymentTransactionInterface&& (this AS _INTEGER64, p_userName AS _INTEGER64, p_orderNumber AS _INTEGER64, p_paymentTransactionInterface AS _INTEGER64)
     DIM l_userName AS _INTEGER64
     DIM l_orderNumber AS _INTEGER64
     DIM l_paymentTransactionInterface AS _INTEGER64
@@ -162,7 +162,7 @@ FUNCTION TransactionEntity__m_add_3__pSSO&& (this AS _INTEGER64, p_userName AS _
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = AbSqlBean__m_insert_1__hO((this), (l_values))
+            jdis = AbSqlBean__m_insert_1__hO__xBasicArrayList((this), (l_values))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -180,16 +180,16 @@ FUNCTION TransactionEntity__m_add_3__pSSO&& (this AS _INTEGER64, p_userName AS _
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(TransactionEntity__uget_logUtil((this)), jgetf_FAILURE(TransactionEntity__uget_commonStrings((this))), (this), jr_str("add"), (l_e))
                 IF (jexc <> 0) THEN
-                    TransactionEntity__m_add_3__pSSO = 0
+                    TransactionEntity__m_add_3__pSSO__xString_String_PaymentTransactionInterface = 0
                     EXIT FUNCTION
                 END IF
             END IF
         END IF
         IF (jexc <> 0) THEN
-            TransactionEntity__m_add_3__pSSO = 0
+            TransactionEntity__m_add_3__pSSO__xString_String_PaymentTransactionInterface = 0
             EXIT FUNCTION
         END IF
-    TransactionEntity__m_add_3__pSSO = 0
+    TransactionEntity__m_add_3__pSSO__xString_String_PaymentTransactionInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TransactionEntity__m_createTableStatement_0&& (this AS _INTEGER64)

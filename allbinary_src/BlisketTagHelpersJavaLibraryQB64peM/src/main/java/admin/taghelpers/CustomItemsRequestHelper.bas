@@ -190,7 +190,7 @@ FUNCTION CustomItemsRequestHelper__m_insert_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_insert_1__hO(jm_getCustomItemsEntityInstance_0(CustomItemsEntityFactory__s_getInstance_0), (l_values))
+            jdis = jm_insert_1__hO__xBasicArrayList(jm_getCustomItemsEntityInstance_0(CustomItemsEntityFactory__s_getInstance_0), (l_values))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -278,7 +278,7 @@ FUNCTION CustomItemsRequestHelper__m_update_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_update_1__hO(jm_getCustomItemsEntityInstance_0(CustomItemsEntityFactory__s_getInstance_0), (l_values))
+            jdis = jm_update_1__hO__xHashMap(jm_getCustomItemsEntityInstance_0(CustomItemsEntityFactory__s_getInstance_0), (l_values))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

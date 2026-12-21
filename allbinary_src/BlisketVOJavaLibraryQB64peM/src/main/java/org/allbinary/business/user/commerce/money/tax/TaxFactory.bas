@@ -88,7 +88,7 @@ FUNCTION TaxFactory__new_0&&
     TaxFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TaxFactory__m_getInstance_2__pOO&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_storeFrontInterface AS _INTEGER64)
+FUNCTION TaxFactory__m_getInstance_2__pOO__xAbeClientInformationInterface_StoreFrontInterface&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_storeFrontInterface AS _INTEGER64)
     DIM l_abeClientInformation AS _INTEGER64
     DIM l_storeFrontInterface AS _INTEGER64
     DIM l_stringBuffer AS _INTEGER64
@@ -107,72 +107,72 @@ FUNCTION TaxFactory__m_getInstance_2__pOO&& (this AS _INTEGER64, p_abeClientInfo
     l_storeFrontInterface = p_storeFrontInterface
         l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            TaxFactory__m_getInstance_2__pOO = 0
+            TaxFactory__m_getInstance_2__pOO__xAbeClientInformationInterface_StoreFrontInterface = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), URLGLOBALS__s_getMainPath_0)
         IF (jexc <> 0) THEN
-            TaxFactory__m_getInstance_2__pOO = 0
+            TaxFactory__m_getInstance_2__pOO__xAbeClientInformationInterface_StoreFrontInterface = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0))
         IF (jexc <> 0) THEN
-            TaxFactory__m_getInstance_2__pOO = 0
+            TaxFactory__m_getInstance_2__pOO__xAbeClientInformationInterface_StoreFrontInterface = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jm_getName_0((l_storeFrontInterface)))
         IF (jexc <> 0) THEN
-            TaxFactory__m_getInstance_2__pOO = 0
+            TaxFactory__m_getInstance_2__pOO__xAbeClientInformationInterface_StoreFrontInterface = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_SEPARATOR(AbPathData__s_getInstance_0))
         IF (jexc <> 0) THEN
-            TaxFactory__m_getInstance_2__pOO = 0
+            TaxFactory__m_getInstance_2__pOO__xAbeClientInformationInterface_StoreFrontInterface = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jr_str("generic"))
         IF (jexc <> 0) THEN
-            TaxFactory__m_getInstance_2__pOO = 0
+            TaxFactory__m_getInstance_2__pOO__xAbeClientInformationInterface_StoreFrontInterface = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_SEPARATOR(AbPathData__s_getInstance_0))
         IF (jexc <> 0) THEN
-            TaxFactory__m_getInstance_2__pOO = 0
+            TaxFactory__m_getInstance_2__pOO__xAbeClientInformationInterface_StoreFrontInterface = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jr_str("taxes"))
         IF (jexc <> 0) THEN
-            TaxFactory__m_getInstance_2__pOO = 0
+            TaxFactory__m_getInstance_2__pOO__xAbeClientInformationInterface_StoreFrontInterface = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_SEPARATOR(AbPathData__s_getInstance_0))
         IF (jexc <> 0) THEN
-            TaxFactory__m_getInstance_2__pOO = 0
+            TaxFactory__m_getInstance_2__pOO__xAbeClientInformationInterface_StoreFrontInterface = 0
             EXIT FUNCTION
         END IF
         l_abPath = AbPath__new_2(jm_toString_0((l_stringBuffer)), TaxFactory__uget_TAXATIONFILENAME((this)))
         IF (jexc <> 0) THEN
-            TaxFactory__m_getInstance_2__pOO = 0
+            TaxFactory__m_getInstance_2__pOO__xAbeClientInformationInterface_StoreFrontInterface = 0
             EXIT FUNCTION
         END IF
         l_transformInfoObjectConfigData = TransformInfoObjectConfigData__s_getInstance_0
         IF (jexc <> 0) THEN
-            TaxFactory__m_getInstance_2__pOO = 0
+            TaxFactory__m_getInstance_2__pOO__xAbeClientInformationInterface_StoreFrontInterface = 0
             EXIT FUNCTION
         END IF
-        l_data = jm_get_1__hO(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION((l_transformInfoObjectConfigData)), jgetf_ENCRYPTED_EXTENSION((l_transformInfoObjectConfigData))), (l_abPath))
+        l_data = jm_get_1__hO__xAbPath(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION((l_transformInfoObjectConfigData)), jgetf_ENCRYPTED_EXTENSION((l_transformInfoObjectConfigData))), (l_abPath))
         IF (jexc <> 0) THEN
-            TaxFactory__m_getInstance_2__pOO = 0
+            TaxFactory__m_getInstance_2__pOO__xAbeClientInformationInterface_StoreFrontInterface = 0
             EXIT FUNCTION
         END IF
         l_document = DomDocumentHelper__s_create_1__hS((l_data))
         IF (jexc <> 0) THEN
-            TaxFactory__m_getInstance_2__pOO = 0
+            TaxFactory__m_getInstance_2__pOO__xAbeClientInformationInterface_StoreFrontInterface = 0
             EXIT FUNCTION
         END IF
         l_taxNameNodeList = jm_getElementsByTagName_1__hS((l_document), TaxData__sget_NAME)
         IF (jexc <> 0) THEN
-            TaxFactory__m_getInstance_2__pOO = 0
+            TaxFactory__m_getInstance_2__pOO__xAbeClientInformationInterface_StoreFrontInterface = 0
             EXIT FUNCTION
         END IF
         
@@ -195,16 +195,16 @@ FUNCTION TaxFactory__m_getInstance_2__pOO&& (this AS _INTEGER64, p_abeClientInfo
                 EXIT DO
             END IF
             IF (l_nodeList <> 0) THEN
-                l_classNameNode = DomSearchHelper__s_getNode_2__hSO(DynamicObjectData__sget_NAME, (l_nodeList))
+                l_classNameNode = DomSearchHelper__s_getNode_2__hSO__xString_NodeList(DynamicObjectData__sget_NAME, (l_nodeList))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
                 IF (l_classNameNode <> 0) THEN
-                    l_className = DomNodeHelper__s_getTextNodeValue_1__hO((l_classNameNode))
+                    l_className = DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_classNameNode))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    TaxFactory__m_getInstance_2__pOO = jm_getInstance_2__hOS(AbeFactory__s_getInstance_0, (l_abeClientInformation), (l_className))
+                    TaxFactory__m_getInstance_2__pOO__xAbeClientInformationInterface_StoreFrontInterface = jm_getInstance_2__hOS__xAbeClientInformationInterface_String(AbeFactory__s_getInstance_0, (l_abeClientInformation), (l_className))
                     EXIT FUNCTION
                 ELSE
                     IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAX(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
@@ -224,12 +224,12 @@ FUNCTION TaxFactory__m_getInstance_2__pOO&& (this AS _INTEGER64, p_abeClientInfo
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            TaxFactory__m_getInstance_2__pOO = 0
+            TaxFactory__m_getInstance_2__pOO__xAbeClientInformationInterface_StoreFrontInterface = 0
             EXIT FUNCTION
         END IF
-        TaxFactory__m_getInstance_2__pOO = SimpleStateTaxModule__new_0
+        TaxFactory__m_getInstance_2__pOO__xAbeClientInformationInterface_StoreFrontInterface = SimpleStateTaxModule__new_0
         EXIT FUNCTION
-    TaxFactory__m_getInstance_2__pOO = 0
+    TaxFactory__m_getInstance_2__pOO__xAbeClientInformationInterface_StoreFrontInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

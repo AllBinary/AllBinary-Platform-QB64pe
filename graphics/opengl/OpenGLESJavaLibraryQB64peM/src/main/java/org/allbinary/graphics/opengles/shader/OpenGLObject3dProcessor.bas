@@ -43,22 +43,22 @@ FUNCTION OpenGLObject3dProcessor__new_0&&
     OpenGLObject3dProcessor__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLObject3dProcessor__m_process_2__pOO&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_object3d AS _INTEGER64)
+FUNCTION OpenGLObject3dProcessor__m_process_2__pOO__xGL10_Any&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_object3d AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     DIM l_object3d AS _INTEGER64
     l_gl = p_gl
     l_object3d = p_object3d
-    OpenGLObject3dProcessor__m_process_2__pOO = 0
+    OpenGLObject3dProcessor__m_process_2__pOO__xGL10_Any = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLObject3dProcessor__m_process_3__pOOI&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_object3d AS _INTEGER64, p_index AS _INTEGER64)
+FUNCTION OpenGLObject3dProcessor__m_process_3__pOOI__xGL10_Any_int&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_object3d AS _INTEGER64, p_index AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     DIM l_object3d AS _INTEGER64
     DIM l_index AS _INTEGER64
     l_gl = p_gl
     l_object3d = p_object3d
     l_index = p_index
-    OpenGLObject3dProcessor__m_process_3__pOOI = 0
+    OpenGLObject3dProcessor__m_process_3__pOOI__xGL10_Any_int = 0
     EXIT FUNCTION
 END FUNCTION
 

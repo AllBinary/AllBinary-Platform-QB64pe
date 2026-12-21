@@ -80,11 +80,11 @@ END FUNCTION
 FUNCTION KeyValueFactory__m_get_1__pS&& (this AS _INTEGER64, p_key AS _INTEGER64)
     DIM l_key AS _INTEGER64
     l_key = p_key
-        IF (jnot(jm_containsKey_1__hO(KeyValueFactory__uget_MAP((this)), (l_key))) <> 0) THEN
+        IF (jnot(jm_containsKey_1__hO__xAny(KeyValueFactory__uget_MAP((this)), (l_key))) <> 0) THEN
             KeyValueFactory__m_get_1__pS = l_key
             EXIT FUNCTION
         END IF
-        KeyValueFactory__m_get_1__pS = jm_get_1__hO(KeyValueFactory__uget_MAP((this)), (l_key))
+        KeyValueFactory__m_get_1__pS = jm_get_1__hO__xAny(KeyValueFactory__uget_MAP((this)), (l_key))
         EXIT FUNCTION
     KeyValueFactory__m_get_1__pS = 0
     EXIT FUNCTION

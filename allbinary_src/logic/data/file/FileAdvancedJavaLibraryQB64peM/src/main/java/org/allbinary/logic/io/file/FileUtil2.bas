@@ -88,7 +88,7 @@ FUNCTION FileUtil2__new_0&&
     FileUtil2__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION FileUtil2__m_loadFileAsList_3__pOIA&& (this AS _INTEGER64, p_file AS _INTEGER64, p_max AS _INTEGER64, p_byteArray1 AS _INTEGER64)
+FUNCTION FileUtil2__m_loadFileAsList_3__pOIA__xAbFile_int_byteA&& (this AS _INTEGER64, p_file AS _INTEGER64, p_max AS _INTEGER64, p_byteArray1 AS _INTEGER64)
     DIM l_file AS _INTEGER64
     DIM l_max AS _INTEGER64
     DIM l_byteArray1 AS _INTEGER64
@@ -99,7 +99,7 @@ FUNCTION FileUtil2__m_loadFileAsList_3__pOIA&& (this AS _INTEGER64, p_file AS _I
     l_byteArray1 = p_byteArray1
         l_inputStream = 0
         DO
-            l_inputStream = AbFileInputStream__s_createFromAbFile_1__hO((l_file))
+            l_inputStream = AbFileInputStream__s_createFromAbFile_1__hO__xAbFile((l_file))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -110,17 +110,17 @@ FUNCTION FileUtil2__m_loadFileAsList_3__pOIA&& (this AS _INTEGER64, p_file AS _I
             jexc = 0
             jdis = jm_put_4__hSOSU(FileUtil2__uget_logUtil((this)), jgetf_EXCEPTION(FileUtil2__uget_commonStrings((this))), (this), jgetf_ADD(FileUtil2__uget_commonStrings((this))), (l_e))
             IF (jexc <> 0) THEN
-                FileUtil2__m_loadFileAsList_3__pOIA = 0
+                FileUtil2__m_loadFileAsList_3__pOIA__xAbFile_int_byteA = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            FileUtil2__m_loadFileAsList_3__pOIA = 0
+            FileUtil2__m_loadFileAsList_3__pOIA__xAbFile_int_byteA = 0
             EXIT FUNCTION
         END IF
-        FileUtil2__m_loadFileAsList_3__pOIA = jm_loadFileAsList_3__hOIA(SimpleFileUtil__s_getInstance_0, (l_inputStream), (l_max), (l_byteArray1))
+        FileUtil2__m_loadFileAsList_3__pOIA__xAbFile_int_byteA = jm_loadFileAsList_3__hOIA__xAbFileInputStream_int_byteA(SimpleFileUtil__s_getInstance_0, (l_inputStream), (l_max), (l_byteArray1))
         EXIT FUNCTION
-    FileUtil2__m_loadFileAsList_3__pOIA = 0
+    FileUtil2__m_loadFileAsList_3__pOIA__xAbFile_int_byteA = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -56,15 +56,15 @@ FUNCTION MultipleScrollSelectionFormRectPaintable__new_1&& (p_multipleScrollSele
     MultipleScrollSelectionFormRectPaintable__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MultipleScrollSelectionFormRectPaintable__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION MultipleScrollSelectionFormRectPaintable__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-        jdis = jm_fillRect_1__hO(MultipleScrollSelectionFormRectPaintable__uget_multipleScrollSelectionForm((this)), (l_graphics))
+        jdis = jm_fillRect_1__hO__xGraphics(MultipleScrollSelectionFormRectPaintable__uget_multipleScrollSelectionForm((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            MultipleScrollSelectionFormRectPaintable__m_paint_1__pO = 0
+            MultipleScrollSelectionFormRectPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    MultipleScrollSelectionFormRectPaintable__m_paint_1__pO = 0
+    MultipleScrollSelectionFormRectPaintable__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 

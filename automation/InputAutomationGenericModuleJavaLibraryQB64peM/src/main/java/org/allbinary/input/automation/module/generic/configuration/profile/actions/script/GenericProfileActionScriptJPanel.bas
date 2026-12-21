@@ -85,7 +85,7 @@ FUNCTION GenericProfileActionScriptJPanel__m_updateJTree_0&& (this AS _INTEGER64
             GenericProfileActionScriptJPanel__m_updateJTree_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setModel_1__hO(jm_getActionScriptJTree_0((this)), (l_defaultTreeModel))
+        jdis = jm_setModel_1__hO__xDefaultTreeModel(jm_getActionScriptJTree_0((this)), (l_defaultTreeModel))
         IF (jexc <> 0) THEN
             GenericProfileActionScriptJPanel__m_updateJTree_0 = 0
             EXIT FUNCTION
@@ -109,11 +109,11 @@ FUNCTION GenericProfileActionScriptJPanel__m_getGenericProfileActionScript_0&& (
     GenericProfileActionScriptJPanel__m_getGenericProfileActionScript_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GenericProfileActionScriptJPanel__m_setGenericProfileActionScript_1__pO&& (this AS _INTEGER64, p_genericProfileActionScript AS _INTEGER64)
+FUNCTION GenericProfileActionScriptJPanel__m_setGenericProfileActionScript_1__pO__xGenericProfileActionScript&& (this AS _INTEGER64, p_genericProfileActionScript AS _INTEGER64)
     DIM l_genericProfileActionScript AS _INTEGER64
     l_genericProfileActionScript = p_genericProfileActionScript
         jdis = GenericProfileActionScriptJPanel__uset_genericProfileActionScript((this), (l_genericProfileActionScript))
-    GenericProfileActionScriptJPanel__m_setGenericProfileActionScript_1__pO = 0
+    GenericProfileActionScriptJPanel__m_setGenericProfileActionScript_1__pO__xGenericProfileActionScript = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GenericProfileActionScriptJPanel__m_getActionScriptJTree_0&& (this AS _INTEGER64)
@@ -122,11 +122,11 @@ FUNCTION GenericProfileActionScriptJPanel__m_getActionScriptJTree_0&& (this AS _
     GenericProfileActionScriptJPanel__m_getActionScriptJTree_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GenericProfileActionScriptJPanel__m_setActionScriptJTree_1__pO&& (this AS _INTEGER64, p_actionScriptJTree AS _INTEGER64)
+FUNCTION GenericProfileActionScriptJPanel__m_setActionScriptJTree_1__pO__xJTree&& (this AS _INTEGER64, p_actionScriptJTree AS _INTEGER64)
     DIM l_actionScriptJTree AS _INTEGER64
     l_actionScriptJTree = p_actionScriptJTree
         jdis = GenericProfileActionScriptJPanel__uset_actionScriptJTree((this), (l_actionScriptJTree))
-    GenericProfileActionScriptJPanel__m_setActionScriptJTree_1__pO = 0
+    GenericProfileActionScriptJPanel__m_setActionScriptJTree_1__pO__xJTree = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GenericProfileActionScriptJPanel__m_initComponents_0&& (this AS _INTEGER64)
@@ -140,17 +140,17 @@ FUNCTION GenericProfileActionScriptJPanel__m_initComponents_0&& (this AS _INTEGE
             GenericProfileActionScriptJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = GenericProfileActionScriptJPanel__u_setLayout_1__hO((this), GridLayout__new_2(1, 0))
+        jdis = GenericProfileActionScriptJPanel__u_setLayout_1__hO__xGridLayout((this), GridLayout__new_2(1, 0))
         IF (jexc <> 0) THEN
             GenericProfileActionScriptJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setPreferredSize_1__hO(GenericProfileActionScriptJPanel__uget_actionScriptJTree((this)), Dimension__new_2(500, 500))
+        jdis = jm_setPreferredSize_1__hO__xDimension(GenericProfileActionScriptJPanel__uget_actionScriptJTree((this)), Dimension__new_2(500, 500))
         IF (jexc <> 0) THEN
             GenericProfileActionScriptJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addMouseListener_1__hO(GenericProfileActionScriptJPanel__uget_actionScriptJTree((this)), GenericProfileActionScriptJPanel_1__new_1((this)))
+        jdis = jm_addMouseListener_1__hO__xMouseAdapter(GenericProfileActionScriptJPanel__uget_actionScriptJTree((this)), GenericProfileActionScriptJPanel_1__new_1((this)))
         IF (jexc <> 0) THEN
             GenericProfileActionScriptJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -168,7 +168,7 @@ FUNCTION GenericProfileActionScriptJPanel__m_initComponents_0&& (this AS _INTEGE
     GenericProfileActionScriptJPanel__m_initComponents_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GenericProfileActionScriptJPanel__m_actionScriptJTreeMouseReleased_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION GenericProfileActionScriptJPanel__m_actionScriptJTreeMouseReleased_1__pO__xMouseEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     DIM l_button AS _INTEGER64
     DIM l_treePath AS _INTEGER64
@@ -178,43 +178,43 @@ FUNCTION GenericProfileActionScriptJPanel__m_actionScriptJTreeMouseReleased_1__p
     l_evt = p_evt
         l_button = jm_getButton_0((l_evt))
         IF (jexc <> 0) THEN
-            GenericProfileActionScriptJPanel__m_actionScriptJTreeMouseReleased_1__pO = 0
+            GenericProfileActionScriptJPanel__m_actionScriptJTreeMouseReleased_1__pO__xMouseEvent = 0
             EXIT FUNCTION
         END IF
         IF (l_button = MouseEvent__sget_BUTTON3) THEN
             l_treePath = jm_getSelectionPath_0(jm_getActionScriptJTree_0((this)))
             IF (jexc <> 0) THEN
-                GenericProfileActionScriptJPanel__m_actionScriptJTreeMouseReleased_1__pO = 0
+                GenericProfileActionScriptJPanel__m_actionScriptJTreeMouseReleased_1__pO__xMouseEvent = 0
                 EXIT FUNCTION
             END IF
             IF (l_treePath <> 0) THEN
                 l_anyType = jm_getLastPathComponent_0((l_treePath))
                 IF (jexc <> 0) THEN
-                    GenericProfileActionScriptJPanel__m_actionScriptJTreeMouseReleased_1__pO = 0
+                    GenericProfileActionScriptJPanel__m_actionScriptJTreeMouseReleased_1__pO__xMouseEvent = 0
                     EXIT FUNCTION
                 END IF
                 IF jisa(jclass((l_anyType)), (jcid_CustomTreeNodeInterface)) THEN
                     l_customTreeNodeInterface = l_anyType
                     l_jPopupMenu = jm_getJPopupMenu_0((l_customTreeNodeInterface))
                     IF (jexc <> 0) THEN
-                        GenericProfileActionScriptJPanel__m_actionScriptJTreeMouseReleased_1__pO = 0
+                        GenericProfileActionScriptJPanel__m_actionScriptJTreeMouseReleased_1__pO__xMouseEvent = 0
                         EXIT FUNCTION
                     END IF
                     jdis = jm_show_3__hOUU((l_jPopupMenu), jm_getSource_0((l_evt)), jm_getX_0((l_evt)), jm_getY_0((l_evt)))
                     IF (jexc <> 0) THEN
-                        GenericProfileActionScriptJPanel__m_actionScriptJTreeMouseReleased_1__pO = 0
+                        GenericProfileActionScriptJPanel__m_actionScriptJTreeMouseReleased_1__pO__xMouseEvent = 0
                         EXIT FUNCTION
                     END IF
                 END IF
             END IF
         END IF
-    GenericProfileActionScriptJPanel__m_actionScriptJTreeMouseReleased_1__pO = 0
+    GenericProfileActionScriptJPanel__m_actionScriptJTreeMouseReleased_1__pO__xMouseEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GenericProfileActionScriptJPanel__m_actionScriptJTreeMouseClicked_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION GenericProfileActionScriptJPanel__m_actionScriptJTreeMouseClicked_1__pO__xMouseEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-    GenericProfileActionScriptJPanel__m_actionScriptJTreeMouseClicked_1__pO = 0
+    GenericProfileActionScriptJPanel__m_actionScriptJTreeMouseClicked_1__pO__xMouseEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass GenericProfileActionScriptJPanel_1 extends MouseAdapter
@@ -245,26 +245,26 @@ FUNCTION GenericProfileActionScriptJPanel_1__new_1&& (p_jouter AS _INTEGER64)
     GenericProfileActionScriptJPanel_1__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GenericProfileActionScriptJPanel_1__m_mouseClicked_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION GenericProfileActionScriptJPanel_1__m_mouseClicked_1__pO__xMouseEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = GenericProfileActionScriptJPanel_1__u_actionScriptJTreeMouseClicked_1__hU((this), (l_evt))
+                jdis = GenericProfileActionScriptJPanel_1__u_actionScriptJTreeMouseClicked_1__hU__xMouseEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    GenericProfileActionScriptJPanel_1__m_mouseClicked_1__pO = 0
+                    GenericProfileActionScriptJPanel_1__m_mouseClicked_1__pO__xMouseEvent = 0
                     EXIT FUNCTION
                 END IF
-    GenericProfileActionScriptJPanel_1__m_mouseClicked_1__pO = 0
+    GenericProfileActionScriptJPanel_1__m_mouseClicked_1__pO__xMouseEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GenericProfileActionScriptJPanel_1__m_mouseReleased_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION GenericProfileActionScriptJPanel_1__m_mouseReleased_1__pO__xMouseEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = GenericProfileActionScriptJPanel_1__u_actionScriptJTreeMouseReleased_1__hU((this), (l_evt))
+                jdis = GenericProfileActionScriptJPanel_1__u_actionScriptJTreeMouseReleased_1__hU__xMouseEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    GenericProfileActionScriptJPanel_1__m_mouseReleased_1__pO = 0
+                    GenericProfileActionScriptJPanel_1__m_mouseReleased_1__pO__xMouseEvent = 0
                     EXIT FUNCTION
                 END IF
-    GenericProfileActionScriptJPanel_1__m_mouseReleased_1__pO = 0
+    GenericProfileActionScriptJPanel_1__m_mouseReleased_1__pO__xMouseEvent = 0
     EXIT FUNCTION
 END FUNCTION
 

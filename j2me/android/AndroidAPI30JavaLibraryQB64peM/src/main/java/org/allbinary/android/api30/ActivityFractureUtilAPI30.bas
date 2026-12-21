@@ -71,32 +71,32 @@ FUNCTION ActivityFractureUtilAPI30__s_getInstance_0&&
     ActivityFractureUtilAPI30__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ActivityFractureUtilAPI30__m_setFullScreen_1__pO&& (this AS _INTEGER64, p_activity AS _INTEGER64)
+FUNCTION ActivityFractureUtilAPI30__m_setFullScreen_1__pO__xActivity&& (this AS _INTEGER64, p_activity AS _INTEGER64)
     DIM l_activity AS _INTEGER64
     DIM l_window AS _INTEGER64
     DIM l_windowInsetsController AS _INTEGER64
     l_activity = p_activity
         l_window = jm_getWindow_0((l_activity))
         IF (jexc <> 0) THEN
-            ActivityFractureUtilAPI30__m_setFullScreen_1__pO = 0
+            ActivityFractureUtilAPI30__m_setFullScreen_1__pO__xActivity = 0
             EXIT FUNCTION
         END IF
         l_windowInsetsController = WindowCompat__s_getInsetsController_2__hOU((l_window), jm_getDecorView_0((l_window)))
         IF (jexc <> 0) THEN
-            ActivityFractureUtilAPI30__m_setFullScreen_1__pO = 0
+            ActivityFractureUtilAPI30__m_setFullScreen_1__pO__xActivity = 0
             EXIT FUNCTION
         END IF
         jdis = jm_hide_1__hU((l_windowInsetsController), jm_systemBars_0(WindowInsetsCompat__sget_Type))
         IF (jexc <> 0) THEN
-            ActivityFractureUtilAPI30__m_setFullScreen_1__pO = 0
+            ActivityFractureUtilAPI30__m_setFullScreen_1__pO__xActivity = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setSystemBarsBehavior_1__hU((l_windowInsetsController), WindowInsetsControllerCompat__sget_BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE)
         IF (jexc <> 0) THEN
-            ActivityFractureUtilAPI30__m_setFullScreen_1__pO = 0
+            ActivityFractureUtilAPI30__m_setFullScreen_1__pO__xActivity = 0
             EXIT FUNCTION
         END IF
-    ActivityFractureUtilAPI30__m_setFullScreen_1__pO = 0
+    ActivityFractureUtilAPI30__m_setFullScreen_1__pO__xActivity = 0
     EXIT FUNCTION
 END FUNCTION
 

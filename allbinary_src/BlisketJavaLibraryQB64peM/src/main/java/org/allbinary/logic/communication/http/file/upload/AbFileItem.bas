@@ -146,26 +146,26 @@ FUNCTION AbFileItem__m_getString_0&& (this AS _INTEGER64)
     AbFileItem__m_getString_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AbFileItem__m_write_1__pO&& (this AS _INTEGER64, p_file AS _INTEGER64)
+FUNCTION AbFileItem__m_write_1__pO__xFile&& (this AS _INTEGER64, p_file AS _INTEGER64)
     DIM l_file AS _INTEGER64
     l_file = p_file
         jdis = jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(AbFileItem__uget_commonStrings((this)))))
         IF (jexc <> 0) THEN
-            AbFileItem__m_write_1__pO = 0
+            AbFileItem__m_write_1__pO__xFile = 0
             EXIT FUNCTION
         END IF
-    AbFileItem__m_write_1__pO = 0
+    AbFileItem__m_write_1__pO__xFile = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AbFileItem__m_write_1__pO&& (this AS _INTEGER64, p_file AS _INTEGER64)
+FUNCTION AbFileItem__m_write_1__pO__xAbFile&& (this AS _INTEGER64, p_file AS _INTEGER64)
     DIM l_file AS _INTEGER64
     l_file = p_file
         jdis = jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(AbFileItem__uget_commonStrings((this)))))
         IF (jexc <> 0) THEN
-            AbFileItem__m_write_1__pO = 0
+            AbFileItem__m_write_1__pO__xAbFile = 0
             EXIT FUNCTION
         END IF
-    AbFileItem__m_write_1__pO = 0
+    AbFileItem__m_write_1__pO__xAbFile = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbFileItem__m_delete_0&& (this AS _INTEGER64)
@@ -225,15 +225,15 @@ FUNCTION AbFileItem__m_getHeaders_0&& (this AS _INTEGER64)
     AbFileItem__m_getHeaders_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AbFileItem__m_setHeaders_1__pO&& (this AS _INTEGER64, p_fih AS _INTEGER64)
+FUNCTION AbFileItem__m_setHeaders_1__pO__xFileItemHeaders&& (this AS _INTEGER64, p_fih AS _INTEGER64)
     DIM l_fih AS _INTEGER64
     l_fih = p_fih
         jdis = jthrow(RuntimeException__new_1(jgetf_NOT_IMPLEMENTED(AbFileItem__uget_commonStrings((this)))))
         IF (jexc <> 0) THEN
-            AbFileItem__m_setHeaders_1__pO = 0
+            AbFileItem__m_setHeaders_1__pO__xFileItemHeaders = 0
             EXIT FUNCTION
         END IF
-    AbFileItem__m_setHeaders_1__pO = 0
+    AbFileItem__m_setHeaders_1__pO__xFileItemHeaders = 0
     EXIT FUNCTION
 END FUNCTION
 

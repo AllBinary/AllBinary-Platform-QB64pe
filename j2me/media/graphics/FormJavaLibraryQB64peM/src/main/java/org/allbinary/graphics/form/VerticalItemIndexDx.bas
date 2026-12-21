@@ -56,7 +56,7 @@ FUNCTION VerticalItemIndexDx__new_1&& (p_scrollCurrentSelectionForm AS _INTEGER6
     VerticalItemIndexDx__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION VerticalItemIndexDx__m_getDx_4__pIOII&& (this AS _INTEGER64, p_index AS _INTEGER64, p_item AS _INTEGER64, p_dx AS _INTEGER64, p_dy AS _INTEGER64)
+FUNCTION VerticalItemIndexDx__m_getDx_4__pIOII__xint_ABCustomItem_int_int&& (this AS _INTEGER64, p_index AS _INTEGER64, p_item AS _INTEGER64, p_dx AS _INTEGER64, p_dy AS _INTEGER64)
     DIM l_index AS _INTEGER64
     DIM l_item AS _INTEGER64
     DIM l_dx AS _INTEGER64
@@ -65,9 +65,9 @@ FUNCTION VerticalItemIndexDx__m_getDx_4__pIOII&& (this AS _INTEGER64, p_index AS
     l_item = p_item
     l_dx = p_dx
     l_dy = p_dy
-        VerticalItemIndexDx__m_getDx_4__pIOII = jm_getXVerticalForm_4__hIOII(VerticalItemIndexDx__uget_scrollCurrentSelectionForm((this)), (l_index), (l_item), (l_dx), (l_dy))
+        VerticalItemIndexDx__m_getDx_4__pIOII__xint_ABCustomItem_int_int = jm_getXVerticalForm_4__hIOII__xint_ABCustomItem_int_int(VerticalItemIndexDx__uget_scrollCurrentSelectionForm((this)), (l_index), (l_item), (l_dx), (l_dy))
         EXIT FUNCTION
-    VerticalItemIndexDx__m_getDx_4__pIOII = 0
+    VerticalItemIndexDx__m_getDx_4__pIOII__xint_ABCustomItem_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -52,10 +52,10 @@ FUNCTION GameFeatureCanvas__new_0&&
     GameFeatureCanvas__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameFeatureCanvas__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION GameFeatureCanvas__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    GameFeatureCanvas__m_paint_1__pO = 0
+    GameFeatureCanvas__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 

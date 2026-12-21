@@ -100,14 +100,14 @@ FUNCTION StoreCategoryFactory__m_getRootInstance_0&& (this AS _INTEGER64)
     StoreCategoryFactory__m_getRootInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StoreCategoryFactory__m_getRootInstance_1__pO&& (this AS _INTEGER64, p_categoryPath AS _INTEGER64)
+FUNCTION StoreCategoryFactory__m_getRootInstance_1__pO__xAbPath&& (this AS _INTEGER64, p_categoryPath AS _INTEGER64)
     DIM l_categoryPath AS _INTEGER64
     DIM l_level AS _INTEGER64
     DIM l_categoryPropertiesFactoryInterface AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_categoryPath = p_categoryPath
         DO
-            l_level = CategoryUtil__s_getPathLevel_1__hO((l_categoryPath))
+            l_level = CategoryUtil__s_getPathLevel_1__hO__xAbPath((l_categoryPath))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -115,7 +115,7 @@ FUNCTION StoreCategoryFactory__m_getRootInstance_1__pO&& (this AS _INTEGER64, p_
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            StoreCategoryFactory__m_getRootInstance_1__pO = Category__new_2((l_categoryPropertiesFactoryInterface), (l_level))
+            StoreCategoryFactory__m_getRootInstance_1__pO__xAbPath = Category__new_2((l_categoryPropertiesFactoryInterface), (l_level))
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -125,21 +125,21 @@ FUNCTION StoreCategoryFactory__m_getRootInstance_1__pO&& (this AS _INTEGER64, p_
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(StoreCategoryFactory__uget_logUtil((this)), jgetf_EXCEPTION(StoreCategoryFactory__uget_commonStrings((this))), (this), jr_str("getInstance(String, int)"), (l_e))
                 IF (jexc <> 0) THEN
-                    StoreCategoryFactory__m_getRootInstance_1__pO = 0
+                    StoreCategoryFactory__m_getRootInstance_1__pO__xAbPath = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            StoreCategoryFactory__m_getRootInstance_1__pO = 0
+            StoreCategoryFactory__m_getRootInstance_1__pO__xAbPath = 0
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            StoreCategoryFactory__m_getRootInstance_1__pO = 0
+            StoreCategoryFactory__m_getRootInstance_1__pO__xAbPath = 0
             EXIT FUNCTION
         END IF
-    StoreCategoryFactory__m_getRootInstance_1__pO = 0
+    StoreCategoryFactory__m_getRootInstance_1__pO__xAbPath = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StoreCategoryFactory__m_getRootInstanceFromNode_1__pO&& (this AS _INTEGER64, p_node AS _INTEGER64)
+FUNCTION StoreCategoryFactory__m_getRootInstanceFromNode_1__pO__xNode&& (this AS _INTEGER64, p_node AS _INTEGER64)
     DIM l_node AS _INTEGER64
     DIM l_categoryPropertiesFactoryInterface AS _INTEGER64
     DIM l_categoryPath AS _INTEGER64
@@ -151,15 +151,15 @@ FUNCTION StoreCategoryFactory__m_getRootInstanceFromNode_1__pO&& (this AS _INTEG
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_categoryPath = AbPath__new_2(CategoryUtil__s_getNameFromNode_1__hO((l_node)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
+            l_categoryPath = AbPath__new_2(CategoryUtil__s_getNameFromNode_1__hO__xNode((l_node)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_level = CategoryUtil__s_getPathLevel_1__hO((l_categoryPath))
+            l_level = CategoryUtil__s_getPathLevel_1__hO__xAbPath((l_categoryPath))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            StoreCategoryFactory__m_getRootInstanceFromNode_1__pO = Category__new_2((l_categoryPropertiesFactoryInterface), (l_level))
+            StoreCategoryFactory__m_getRootInstanceFromNode_1__pO__xNode = Category__new_2((l_categoryPropertiesFactoryInterface), (l_level))
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -169,18 +169,18 @@ FUNCTION StoreCategoryFactory__m_getRootInstanceFromNode_1__pO&& (this AS _INTEG
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(StoreCategoryFactory__uget_logUtil((this)), jgetf_EXCEPTION(StoreCategoryFactory__uget_commonStrings((this))), (this), jr_str("getInstance(String, int)"), (l_e))
                 IF (jexc <> 0) THEN
-                    StoreCategoryFactory__m_getRootInstanceFromNode_1__pO = 0
+                    StoreCategoryFactory__m_getRootInstanceFromNode_1__pO__xNode = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            StoreCategoryFactory__m_getRootInstanceFromNode_1__pO = 0
+            StoreCategoryFactory__m_getRootInstanceFromNode_1__pO__xNode = 0
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            StoreCategoryFactory__m_getRootInstanceFromNode_1__pO = 0
+            StoreCategoryFactory__m_getRootInstanceFromNode_1__pO__xNode = 0
             EXIT FUNCTION
         END IF
-    StoreCategoryFactory__m_getRootInstanceFromNode_1__pO = 0
+    StoreCategoryFactory__m_getRootInstanceFromNode_1__pO__xNode = 0
     EXIT FUNCTION
 END FUNCTION
 

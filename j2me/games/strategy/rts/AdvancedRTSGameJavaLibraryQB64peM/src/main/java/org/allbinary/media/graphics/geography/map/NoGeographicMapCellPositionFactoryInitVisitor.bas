@@ -51,12 +51,12 @@ FUNCTION NoGeographicMapCellPositionFactoryInitVisitor__new_0&&
     NoGeographicMapCellPositionFactoryInitVisitor__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NoGeographicMapCellPositionFactoryInitVisitor__m_visit_2__pOO&& (this AS _INTEGER64, p_tiledLayer AS _INTEGER64, p_cellPosition AS _INTEGER64)
+FUNCTION NoGeographicMapCellPositionFactoryInitVisitor__m_visit_2__pOO__xAllBinaryTiledLayer_GeographicMapCellPosition&& (this AS _INTEGER64, p_tiledLayer AS _INTEGER64, p_cellPosition AS _INTEGER64)
     DIM l_tiledLayer AS _INTEGER64
     DIM l_cellPosition AS _INTEGER64
     l_tiledLayer = p_tiledLayer
     l_cellPosition = p_cellPosition
-    NoGeographicMapCellPositionFactoryInitVisitor__m_visit_2__pOO = 0
+    NoGeographicMapCellPositionFactoryInitVisitor__m_visit_2__pOO__xAllBinaryTiledLayer_GeographicMapCellPosition = 0
     EXIT FUNCTION
 END FUNCTION
 

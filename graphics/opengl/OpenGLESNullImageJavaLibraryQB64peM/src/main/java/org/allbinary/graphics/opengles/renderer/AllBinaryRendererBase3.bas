@@ -57,7 +57,7 @@ FUNCTION AllBinaryRendererBase3__new_0&&
     AllBinaryRendererBase3__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryRendererBase3__m_update_1__pO&& (this AS _INTEGER64, p_gl AS _INTEGER64)
+FUNCTION AllBinaryRendererBase3__m_update_1__pO__xGL10&& (this AS _INTEGER64, p_gl AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     DIM l_openGLESImage AS _INTEGER64
     l_gl = p_gl
@@ -67,28 +67,28 @@ FUNCTION AllBinaryRendererBase3__m_update_1__pO&& (this AS _INTEGER64, p_gl AS _
                 EXIT DO
             END IF
             IF (l_openGLESImage <> 0) THEN
-                jdis = jm_set_1__hO((l_openGLESImage), (l_gl))
+                jdis = jm_set_1__hO__xGL10((l_openGLESImage), (l_gl))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
             END IF
         LOOP
         IF (jexc <> 0) THEN
-            AllBinaryRendererBase3__m_update_1__pO = 0
+            AllBinaryRendererBase3__m_update_1__pO__xGL10 = 0
             EXIT FUNCTION
         END IF
-    AllBinaryRendererBase3__m_update_1__pO = 0
+    AllBinaryRendererBase3__m_update_1__pO__xGL10 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryRendererBase3__m_add_1__pO&& (this AS _INTEGER64, p_image AS _INTEGER64)
+FUNCTION AllBinaryRendererBase3__m_add_1__pO__xImage&& (this AS _INTEGER64, p_image AS _INTEGER64)
     DIM l_image AS _INTEGER64
     l_image = p_image
-        jdis = jm_add_1__hO(AllBinaryRendererBase3__uget_list((this)), (l_image))
+        jdis = jm_add_1__hO__xImage(AllBinaryRendererBase3__uget_list((this)), (l_image))
         IF (jexc <> 0) THEN
-            AllBinaryRendererBase3__m_add_1__pO = 0
+            AllBinaryRendererBase3__m_add_1__pO__xImage = 0
             EXIT FUNCTION
         END IF
-    AllBinaryRendererBase3__m_add_1__pO = 0
+    AllBinaryRendererBase3__m_add_1__pO__xImage = 0
     EXIT FUNCTION
 END FUNCTION
 

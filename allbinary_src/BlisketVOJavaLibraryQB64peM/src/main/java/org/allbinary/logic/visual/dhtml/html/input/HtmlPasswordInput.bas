@@ -45,12 +45,12 @@ FUNCTION HtmlPasswordInput__init_4&& (this AS _INTEGER64, p_before AS _INTEGER64
             EXIT FUNCTION
         END IF
         jdis = HtmlPasswordInput__initFields((this))
-        jdis = HtmlPasswordInput__u_setSize_1__hO((this), Integer__new_1(32))
+        jdis = HtmlPasswordInput__u_setSize_1__hO__xInteger((this), Integer__new_1(32))
         IF (jexc <> 0) THEN
             HtmlPasswordInput__init_4 = 0
             EXIT FUNCTION
         END IF
-        jdis = HtmlPasswordInput__u_setMaxLength_1__hO((this), Integer__new_1(128))
+        jdis = HtmlPasswordInput__u_setMaxLength_1__hO__xInteger((this), Integer__new_1(128))
         IF (jexc <> 0) THEN
             HtmlPasswordInput__init_4 = 0
             EXIT FUNCTION

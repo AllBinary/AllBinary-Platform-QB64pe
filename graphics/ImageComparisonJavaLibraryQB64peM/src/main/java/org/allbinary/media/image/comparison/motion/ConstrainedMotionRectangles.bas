@@ -60,7 +60,7 @@ FUNCTION ConstrainedMotionRectangles__init_2&& (this AS _INTEGER64, p_motionRect
             EXIT FUNCTION
         END IF
         jdis = ConstrainedMotionRectangles__initFields((this))
-        jdis = jm_setMotionRectangleConstraintsInterface_1__hO((this), (l_motionRectangleConstraintsInterface))
+        jdis = jm_setMotionRectangleConstraintsInterface_1__hO__xMotionRectangleConstraintsInterface((this), (l_motionRectangleConstraintsInterface))
         IF (jexc <> 0) THEN
             ConstrainedMotionRectangles__init_2 = 0
             EXIT FUNCTION
@@ -80,7 +80,7 @@ FUNCTION ConstrainedMotionRectangles__new_2&& (p_motionRectangleConstraintsInter
     ConstrainedMotionRectangles__new_2 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ConstrainedMotionRectangles__m_applyMotionRectangleConstraints_1__pO&& (this AS _INTEGER64, p_motionRectangles AS _INTEGER64)
+FUNCTION ConstrainedMotionRectangles__m_applyMotionRectangleConstraints_1__pO__xMotionRectangles&& (this AS _INTEGER64, p_motionRectangles AS _INTEGER64)
     DIM l_motionRectangles AS _INTEGER64
     DIM l_bufferedImageArray AS _INTEGER64
     DIM l_bufferedImage AS _INTEGER64
@@ -98,32 +98,32 @@ FUNCTION ConstrainedMotionRectangles__m_applyMotionRectangleConstraints_1__pO&& 
     l_motionRectangles = p_motionRectangles
         jdis = jm_putF_3__hSOS(ConstrainedMotionRectangles__uget_logUtil((this)), jr_concat(jr_str("Start - Size Before: "), jr_strOfLong(jm_size_0(jm_getVector_0((l_motionRectangles))))), (this), jr_str("applyMotionRectangleConstraints"))
         IF (jexc <> 0) THEN
-            ConstrainedMotionRectangles__m_applyMotionRectangleConstraints_1__pO = 0
+            ConstrainedMotionRectangles__m_applyMotionRectangleConstraints_1__pO__xMotionRectangles = 0
             EXIT FUNCTION
         END IF
         l_bufferedImageArray = jm_getBufferedImages_0(jm_getImageComparisonResult_0((l_motionRectangles)))
         IF (jexc <> 0) THEN
-            ConstrainedMotionRectangles__m_applyMotionRectangleConstraints_1__pO = 0
+            ConstrainedMotionRectangles__m_applyMotionRectangleConstraints_1__pO__xMotionRectangles = 0
             EXIT FUNCTION
         END IF
         l_bufferedImage = jr_aget((l_bufferedImageArray), 1)
         IF (jexc <> 0) THEN
-            ConstrainedMotionRectangles__m_applyMotionRectangleConstraints_1__pO = 0
+            ConstrainedMotionRectangles__m_applyMotionRectangleConstraints_1__pO__xMotionRectangles = 0
             EXIT FUNCTION
         END IF
         l_vector = BasicArrayListD__new_0
         IF (jexc <> 0) THEN
-            ConstrainedMotionRectangles__m_applyMotionRectangleConstraints_1__pO = 0
+            ConstrainedMotionRectangles__m_applyMotionRectangleConstraints_1__pO__xMotionRectangles = 0
             EXIT FUNCTION
         END IF
         l_vector2 = jm_getVector_0((l_motionRectangles))
         IF (jexc <> 0) THEN
-            ConstrainedMotionRectangles__m_applyMotionRectangleConstraints_1__pO = 0
+            ConstrainedMotionRectangles__m_applyMotionRectangleConstraints_1__pO__xMotionRectangles = 0
             EXIT FUNCTION
         END IF
         l_size = jm_size_0((l_vector2))
         IF (jexc <> 0) THEN
-            ConstrainedMotionRectangles__m_applyMotionRectangleConstraints_1__pO = 0
+            ConstrainedMotionRectangles__m_applyMotionRectangleConstraints_1__pO__xMotionRectangles = 0
             EXIT FUNCTION
         END IF
         
@@ -145,21 +145,21 @@ FUNCTION ConstrainedMotionRectangles__m_applyMotionRectangleConstraints_1__pO&& 
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_isTooSmall = jm_isTooSmall_1__hO(jm_getMotionRectangleConstraintsInterface_0((this)), (l_rectangle))
+            l_isTooSmall = jm_isTooSmall_1__hO__xRectangle(jm_getMotionRectangleConstraintsInterface_0((this)), (l_rectangle))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             IF (l_isTooSmall <> 0) THEN
                 _CONTINUE
             END IF
-            l_isAreaTooSmall = jm_isAreaTooSmall_1__hO(jm_getMotionRectangleConstraintsInterface_0((this)), (l_rectangle))
+            l_isAreaTooSmall = jm_isAreaTooSmall_1__hO__xRectangle(jm_getMotionRectangleConstraintsInterface_0((this)), (l_rectangle))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             IF (l_isAreaTooSmall <> 0) THEN
                 _CONTINUE
             END IF
-            l_isTooBig = jm_isTooBig_1__hO(jm_getMotionRectangleConstraintsInterface_0((this)), (l_rectangle))
+            l_isTooBig = jm_isTooBig_1__hO__xRectangle(jm_getMotionRectangleConstraintsInterface_0((this)), (l_rectangle))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -174,22 +174,22 @@ FUNCTION ConstrainedMotionRectangles__m_applyMotionRectangleConstraints_1__pO&& 
                 _CONTINUE
             END IF
             IF ((((jnot((l_isTooSmall)) <> 0) _ANDALSO (jnot((l_isAreaTooSmall)) <> 0)) _ANDALSO (jnot((l_isTooBig)) <> 0)) _ANDALSO (l_isValid <> 0)) THEN
-                jdis = jm_add_1__hO((l_vector), (l_motionRectangle))
+                jdis = jm_add_1__hO__xMotionRectangle((l_vector), (l_motionRectangle))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            ConstrainedMotionRectangles__m_applyMotionRectangleConstraints_1__pO = 0
+            ConstrainedMotionRectangles__m_applyMotionRectangleConstraints_1__pO__xMotionRectangles = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setVector_1__hO((this), (l_vector))
+        jdis = jm_setVector_1__hO__xBasicArrayList((this), (l_vector))
         IF (jexc <> 0) THEN
-            ConstrainedMotionRectangles__m_applyMotionRectangleConstraints_1__pO = 0
+            ConstrainedMotionRectangles__m_applyMotionRectangleConstraints_1__pO__xMotionRectangles = 0
             EXIT FUNCTION
         END IF
-    ConstrainedMotionRectangles__m_applyMotionRectangleConstraints_1__pO = 0
+    ConstrainedMotionRectangles__m_applyMotionRectangleConstraints_1__pO__xMotionRectangles = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ConstrainedMotionRectangles__m_getMotionRectangleConstraintsInterface_0&& (this AS _INTEGER64)
@@ -198,11 +198,11 @@ FUNCTION ConstrainedMotionRectangles__m_getMotionRectangleConstraintsInterface_0
     ConstrainedMotionRectangles__m_getMotionRectangleConstraintsInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ConstrainedMotionRectangles__m_setMotionRectangleConstraintsInterface_1__pO&& (this AS _INTEGER64, p_motionRectangleConstraintsInterface AS _INTEGER64)
+FUNCTION ConstrainedMotionRectangles__m_setMotionRectangleConstraintsInterface_1__pO__xMotionRectangleConstraintsInterface&& (this AS _INTEGER64, p_motionRectangleConstraintsInterface AS _INTEGER64)
     DIM l_motionRectangleConstraintsInterface AS _INTEGER64
     l_motionRectangleConstraintsInterface = p_motionRectangleConstraintsInterface
         jdis = ConstrainedMotionRectangles__uset_motionRectangleConstraintsInterface((this), (l_motionRectangleConstraintsInterface))
-    ConstrainedMotionRectangles__m_setMotionRectangleConstraintsInterface_1__pO = 0
+    ConstrainedMotionRectangles__m_setMotionRectangleConstraintsInterface_1__pO__xMotionRectangleConstraintsInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

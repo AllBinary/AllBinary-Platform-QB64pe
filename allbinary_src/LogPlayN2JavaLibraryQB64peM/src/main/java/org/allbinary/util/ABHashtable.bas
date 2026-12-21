@@ -70,36 +70,36 @@ FUNCTION ABHashtable__m_elements_0&& (this AS _INTEGER64)
     ABHashtable__m_elements_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ABHashtable__m_contains_1__pO&& (this AS _INTEGER64, p_value AS _INTEGER64)
+FUNCTION ABHashtable__m_contains_1__pO__xAny&& (this AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     l_value = p_value
-        ABHashtable__m_contains_1__pO = Hashtable__m_contains_1__hO((this), (l_value))
+        ABHashtable__m_contains_1__pO__xAny = Hashtable__m_contains_1__hO__xAny((this), (l_value))
         EXIT FUNCTION
-    ABHashtable__m_contains_1__pO = 0
+    ABHashtable__m_contains_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ABHashtable__m_containsValue_1__pO&& (this AS _INTEGER64, p_value AS _INTEGER64)
+FUNCTION ABHashtable__m_containsValue_1__pO__xAny&& (this AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     l_value = p_value
-        ABHashtable__m_containsValue_1__pO = Hashtable__m_containsValue_1__hO((this), (l_value))
+        ABHashtable__m_containsValue_1__pO__xAny = Hashtable__m_containsValue_1__hO__xAny((this), (l_value))
         EXIT FUNCTION
-    ABHashtable__m_containsValue_1__pO = 0
+    ABHashtable__m_containsValue_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ABHashtable__m_containsKey_1__pO&& (this AS _INTEGER64, p_key AS _INTEGER64)
+FUNCTION ABHashtable__m_containsKey_1__pO__xAny&& (this AS _INTEGER64, p_key AS _INTEGER64)
     DIM l_key AS _INTEGER64
     l_key = p_key
-        ABHashtable__m_containsKey_1__pO = Hashtable__m_containsKey_1__hO((this), (l_key))
+        ABHashtable__m_containsKey_1__pO__xAny = Hashtable__m_containsKey_1__hO__xAny((this), (l_key))
         EXIT FUNCTION
-    ABHashtable__m_containsKey_1__pO = 0
+    ABHashtable__m_containsKey_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ABHashtable__m_get_1__pO&& (this AS _INTEGER64, p_key AS _INTEGER64)
+FUNCTION ABHashtable__m_get_1__pO__xAny&& (this AS _INTEGER64, p_key AS _INTEGER64)
     DIM l_key AS _INTEGER64
     l_key = p_key
-        ABHashtable__m_get_1__pO = Hashtable__m_get_1__hO((this), (l_key))
+        ABHashtable__m_get_1__pO__xAny = Hashtable__m_get_1__hO__xAny((this), (l_key))
         EXIT FUNCTION
-    ABHashtable__m_get_1__pO = 0
+    ABHashtable__m_get_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ABHashtable__m_clear_0&& (this AS _INTEGER64)
@@ -123,12 +123,12 @@ FUNCTION ABHashtable__m_toString_0&& (this AS _INTEGER64)
     ABHashtable__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ABHashtable__m_equals_1__pO&& (this AS _INTEGER64, p_obj AS _INTEGER64)
+FUNCTION ABHashtable__m_equals_1__pO__xAny&& (this AS _INTEGER64, p_obj AS _INTEGER64)
     DIM l_obj AS _INTEGER64
     l_obj = p_obj
-        ABHashtable__m_equals_1__pO = Hashtable__m_equals_1__hO((this), (l_obj))
+        ABHashtable__m_equals_1__pO__xAny = Hashtable__m_equals_1__hO__xAny((this), (l_obj))
         EXIT FUNCTION
-    ABHashtable__m_equals_1__pO = 0
+    ABHashtable__m_equals_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ABHashtable__m_hashCode_0&& (this AS _INTEGER64)

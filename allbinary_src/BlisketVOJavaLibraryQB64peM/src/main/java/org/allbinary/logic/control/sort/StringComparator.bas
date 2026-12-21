@@ -52,7 +52,7 @@ FUNCTION StringComparator__new_0&&
     StringComparator__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StringComparator__m_compare_2__pOO&& (this AS _INTEGER64, p_anyType AS _INTEGER64, p_object2 AS _INTEGER64)
+FUNCTION StringComparator__m_compare_2__pOO__xAny_Any&& (this AS _INTEGER64, p_anyType AS _INTEGER64, p_object2 AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     DIM l_object2 AS _INTEGER64
     DIM l_string AS _INTEGER64
@@ -61,9 +61,9 @@ FUNCTION StringComparator__m_compare_2__pOO&& (this AS _INTEGER64, p_anyType AS 
     l_object2 = p_object2
         l_string = l_anyType
         l_string2 = l_object2
-        StringComparator__m_compare_2__pOO = jm_compareTo_1__hS((l_string), (l_string2))
+        StringComparator__m_compare_2__pOO__xAny_Any = jm_compareTo_1__hS((l_string), (l_string2))
         EXIT FUNCTION
-    StringComparator__m_compare_2__pOO = 0
+    StringComparator__m_compare_2__pOO__xAny_Any = 0
     EXIT FUNCTION
 END FUNCTION
 

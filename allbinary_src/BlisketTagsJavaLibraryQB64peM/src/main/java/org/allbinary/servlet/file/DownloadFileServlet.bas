@@ -72,7 +72,7 @@ FUNCTION DownloadFileServlet__new_0&&
     DownloadFileServlet__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DownloadFileServlet__m_processRequest_2__pOO&& (this AS _INTEGER64, p_request AS _INTEGER64, p_response AS _INTEGER64)
+FUNCTION DownloadFileServlet__m_processRequest_2__pOO__xHttpServletRequest_HttpServletResponse&& (this AS _INTEGER64, p_request AS _INTEGER64, p_response AS _INTEGER64)
     DIM l_request AS _INTEGER64
     DIM l_response AS _INTEGER64
     DIM l_inputStream AS _INTEGER64
@@ -90,7 +90,7 @@ FUNCTION DownloadFileServlet__m_processRequest_2__pOO&& (this AS _INTEGER64, p_r
     l_response = p_response
         l_inputStream = 0
         DO
-            jdis = jm_init_1__hO(BlisketServletUtil__s_getInstance_0, (l_request))
+            jdis = jm_init_1__hO__xHttpServletRequest(BlisketServletUtil__s_getInstance_0, (l_request))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -103,7 +103,7 @@ FUNCTION DownloadFileServlet__m_processRequest_2__pOO&& (this AS _INTEGER64, p_r
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                DownloadFileServlet__m_processRequest_2__pOO = 0
+                DownloadFileServlet__m_processRequest_2__pOO__xHttpServletRequest_HttpServletResponse = 0
                 EXIT FUNCTION
             END IF
             l_beginIndex = jm_indexOf_1__hS((l_requestPath), DownloadFileServlet__uget_DOWNLOAD((this)))
@@ -134,20 +134,20 @@ FUNCTION DownloadFileServlet__m_processRequest_2__pOO&& (this AS _INTEGER64, p_r
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                DownloadFileServlet__m_processRequest_2__pOO = 0
+                DownloadFileServlet__m_processRequest_2__pOO__xHttpServletRequest_HttpServletResponse = 0
                 EXIT FUNCTION
             END IF
             l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_authenticationHelper = jm_getInstance_2__hOO(AuthenticationHelperFactory__new_0, (l_hashMap), (l_request))
+            l_authenticationHelper = jm_getInstance_2__hOO__xHashMap_HttpServletRequest(AuthenticationHelperFactory__new_0, (l_hashMap), (l_request))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             IF (jm_isAuthenticated_0((l_authenticationHelper)) <> 0) THEN
-                IF (jm_isAuthorized_2__hOS(AuthenticationHelperUtil__s_getInstance_0, (l_authenticationHelper), (l_filePath)) <> 0) THEN
-                    l_inputStream = jm_getFile_1__hO(CloudStreamUtil__s_getInstance_0, (l_file))
+                IF (jm_isAuthorized_2__hOS__xAuthenticationHelper_String(AuthenticationHelperUtil__s_getInstance_0, (l_authenticationHelper), (l_filePath)) <> 0) THEN
+                    l_inputStream = jm_getFile_1__hO__xAbFile(CloudStreamUtil__s_getInstance_0, (l_file))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -218,13 +218,13 @@ FUNCTION DownloadFileServlet__m_processRequest_2__pOO&& (this AS _INTEGER64, p_r
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(DownloadFileServlet__uget_logUtil((this)), jgetf_EXCEPTION(DownloadFileServlet__uget_commonStrings((this))), (this), jr_str("processRequest()"), (l_e))
                 IF (jexc <> 0) THEN
-                    DownloadFileServlet__m_processRequest_2__pOO = 0
+                    DownloadFileServlet__m_processRequest_2__pOO__xHttpServletRequest_HttpServletResponse = 0
                     EXIT FUNCTION
                 END IF
             END IF
             jdis = jm_sendError_1__hU((l_response), HttpServletResponse__sget_SC_NOT_FOUND)
             IF (jexc <> 0) THEN
-                DownloadFileServlet__m_processRequest_2__pOO = 0
+                DownloadFileServlet__m_processRequest_2__pOO__xHttpServletRequest_HttpServletResponse = 0
                 EXIT FUNCTION
             END IF
         END IF
@@ -232,45 +232,45 @@ FUNCTION DownloadFileServlet__m_processRequest_2__pOO&& (this AS _INTEGER64, p_r
             jexc = 0
             jdis = jm_close_1__hU(StreamUtil__s_getInstance_0, jm_getOutputStream_0((l_response)))
             IF (jexc <> 0) THEN
-                DownloadFileServlet__m_processRequest_2__pOO = 0
+                DownloadFileServlet__m_processRequest_2__pOO__xHttpServletRequest_HttpServletResponse = 0
                 EXIT FUNCTION
             END IF
-            IF (jnot(jm_close_1__hO(StreamUtil__s_getInstance_0, (l_inputStream))) <> 0) THEN
+            IF (jnot(jm_close_1__hO__xInputStream(StreamUtil__s_getInstance_0, (l_inputStream))) <> 0) THEN
             END IF
             IF (jexc = 0) THEN
                 jexc = jsave_N72801
             END IF
         IF (jexc <> 0) THEN
-            DownloadFileServlet__m_processRequest_2__pOO = 0
+            DownloadFileServlet__m_processRequest_2__pOO__xHttpServletRequest_HttpServletResponse = 0
             EXIT FUNCTION
         END IF
-    DownloadFileServlet__m_processRequest_2__pOO = 0
+    DownloadFileServlet__m_processRequest_2__pOO__xHttpServletRequest_HttpServletResponse = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DownloadFileServlet__m_doGet_2__pOO&& (this AS _INTEGER64, p_request AS _INTEGER64, p_response AS _INTEGER64)
+FUNCTION DownloadFileServlet__m_doGet_2__pOO__xHttpServletRequest_HttpServletResponse&& (this AS _INTEGER64, p_request AS _INTEGER64, p_response AS _INTEGER64)
     DIM l_request AS _INTEGER64
     DIM l_response AS _INTEGER64
     l_request = p_request
     l_response = p_response
-        jdis = jm_processRequest_2__hOO((this), (l_request), (l_response))
+        jdis = jm_processRequest_2__hOO__xHttpServletRequest_HttpServletResponse((this), (l_request), (l_response))
         IF (jexc <> 0) THEN
-            DownloadFileServlet__m_doGet_2__pOO = 0
+            DownloadFileServlet__m_doGet_2__pOO__xHttpServletRequest_HttpServletResponse = 0
             EXIT FUNCTION
         END IF
-    DownloadFileServlet__m_doGet_2__pOO = 0
+    DownloadFileServlet__m_doGet_2__pOO__xHttpServletRequest_HttpServletResponse = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DownloadFileServlet__m_doPost_2__pOO&& (this AS _INTEGER64, p_request AS _INTEGER64, p_response AS _INTEGER64)
+FUNCTION DownloadFileServlet__m_doPost_2__pOO__xHttpServletRequest_HttpServletResponse&& (this AS _INTEGER64, p_request AS _INTEGER64, p_response AS _INTEGER64)
     DIM l_request AS _INTEGER64
     DIM l_response AS _INTEGER64
     l_request = p_request
     l_response = p_response
-        jdis = jm_processRequest_2__hOO((this), (l_request), (l_response))
+        jdis = jm_processRequest_2__hOO__xHttpServletRequest_HttpServletResponse((this), (l_request), (l_response))
         IF (jexc <> 0) THEN
-            DownloadFileServlet__m_doPost_2__pOO = 0
+            DownloadFileServlet__m_doPost_2__pOO__xHttpServletRequest_HttpServletResponse = 0
             EXIT FUNCTION
         END IF
-    DownloadFileServlet__m_doPost_2__pOO = 0
+    DownloadFileServlet__m_doPost_2__pOO__xHttpServletRequest_HttpServletResponse = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DownloadFileServlet__m_getServletInfo_0&& (this AS _INTEGER64)

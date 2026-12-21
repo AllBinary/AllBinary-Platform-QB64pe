@@ -71,12 +71,12 @@ FUNCTION ImageCompleteUtil__s_getInstance_0&&
     ImageCompleteUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageCompleteUtil__m_waitForImage_2__pOS&& (this AS _INTEGER64, p_image AS _INTEGER64, p_name AS _INTEGER64)
+FUNCTION ImageCompleteUtil__m_waitForImage_2__pOS__xImage_String&& (this AS _INTEGER64, p_image AS _INTEGER64, p_name AS _INTEGER64)
     DIM l_image AS _INTEGER64
     DIM l_name AS _INTEGER64
     l_image = p_image
     l_name = p_name
-    ImageCompleteUtil__m_waitForImage_2__pOS = 0
+    ImageCompleteUtil__m_waitForImage_2__pOS__xImage_String = 0
     EXIT FUNCTION
 END FUNCTION
 

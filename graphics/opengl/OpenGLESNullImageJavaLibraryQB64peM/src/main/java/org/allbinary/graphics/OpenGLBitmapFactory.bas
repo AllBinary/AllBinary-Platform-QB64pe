@@ -63,32 +63,32 @@ FUNCTION OpenGLBitmapFactory__s_getInstance_0&&
     OpenGLBitmapFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLBitmapFactory__m_createBitmap_3__pIIO&& (this AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64, p_config AS _INTEGER64)
+FUNCTION OpenGLBitmapFactory__m_createBitmap_3__pIIO__xint_int_OpenGLBitmapConfig&& (this AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64, p_config AS _INTEGER64)
     DIM l_width AS _INTEGER64
     DIM l_height AS _INTEGER64
     DIM l_config AS _INTEGER64
     l_width = p_width
     l_height = p_height
     l_config = p_config
-        OpenGLBitmapFactory__m_createBitmap_3__pIIO = OpenGLBitmap__new_1(jgetf_NULL_OBJECT(NullUtil__s_getInstance_0))
+        OpenGLBitmapFactory__m_createBitmap_3__pIIO__xint_int_OpenGLBitmapConfig = OpenGLBitmap__new_1(jgetf_NULL_OBJECT(NullUtil__s_getInstance_0))
         EXIT FUNCTION
-    OpenGLBitmapFactory__m_createBitmap_3__pIIO = 0
+    OpenGLBitmapFactory__m_createBitmap_3__pIIO__xint_int_OpenGLBitmapConfig = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLBitmapFactory__m_decodeStream_1__pO&& (this AS _INTEGER64, p_inputStream AS _INTEGER64)
+FUNCTION OpenGLBitmapFactory__m_decodeStream_1__pO__xInputStream&& (this AS _INTEGER64, p_inputStream AS _INTEGER64)
     DIM l_inputStream AS _INTEGER64
     l_inputStream = p_inputStream
-        OpenGLBitmapFactory__m_decodeStream_1__pO = OpenGLBitmap__new_1(jgetf_NULL_OBJECT(NullUtil__s_getInstance_0))
+        OpenGLBitmapFactory__m_decodeStream_1__pO__xInputStream = OpenGLBitmap__new_1(jgetf_NULL_OBJECT(NullUtil__s_getInstance_0))
         EXIT FUNCTION
-    OpenGLBitmapFactory__m_decodeStream_1__pO = 0
+    OpenGLBitmapFactory__m_decodeStream_1__pO__xInputStream = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLBitmapFactory__m_createBitmap_1__pO&& (this AS _INTEGER64, p_image AS _INTEGER64)
+FUNCTION OpenGLBitmapFactory__m_createBitmap_1__pO__xImage&& (this AS _INTEGER64, p_image AS _INTEGER64)
     DIM l_image AS _INTEGER64
     l_image = p_image
-        OpenGLBitmapFactory__m_createBitmap_1__pO = OpenGLBitmap__new_1(jgetf_NULL_OBJECT(NullUtil__s_getInstance_0))
+        OpenGLBitmapFactory__m_createBitmap_1__pO__xImage = OpenGLBitmap__new_1(jgetf_NULL_OBJECT(NullUtil__s_getInstance_0))
         EXIT FUNCTION
-    OpenGLBitmapFactory__m_createBitmap_1__pO = 0
+    OpenGLBitmapFactory__m_createBitmap_1__pO__xImage = 0
     EXIT FUNCTION
 END FUNCTION
 

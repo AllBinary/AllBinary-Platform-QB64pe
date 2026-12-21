@@ -42,7 +42,7 @@ FUNCTION ImageComparisonResultsEvent__init_2&& (this AS _INTEGER64, p_anyType AS
             EXIT FUNCTION
         END IF
         jdis = ImageComparisonResultsEvent__initFields((this))
-        jdis = jm_setImageComparisonResult_1__hO((this), (l_imageComparisonInfo))
+        jdis = jm_setImageComparisonResult_1__hO__xImageComparisonResult((this), (l_imageComparisonInfo))
         IF (jexc <> 0) THEN
             ImageComparisonResultsEvent__init_2 = 0
             EXIT FUNCTION
@@ -68,11 +68,11 @@ FUNCTION ImageComparisonResultsEvent__m_getImageComparisonResult_0&& (this AS _I
     ImageComparisonResultsEvent__m_getImageComparisonResult_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageComparisonResultsEvent__m_setImageComparisonResult_1__pO&& (this AS _INTEGER64, p_imageComparisonResult AS _INTEGER64)
+FUNCTION ImageComparisonResultsEvent__m_setImageComparisonResult_1__pO__xImageComparisonResult&& (this AS _INTEGER64, p_imageComparisonResult AS _INTEGER64)
     DIM l_imageComparisonResult AS _INTEGER64
     l_imageComparisonResult = p_imageComparisonResult
         jdis = ImageComparisonResultsEvent__uset_imageComparisonResult((this), (l_imageComparisonResult))
-    ImageComparisonResultsEvent__m_setImageComparisonResult_1__pO = 0
+    ImageComparisonResultsEvent__m_setImageComparisonResult_1__pO__xImageComparisonResult = 0
     EXIT FUNCTION
 END FUNCTION
 

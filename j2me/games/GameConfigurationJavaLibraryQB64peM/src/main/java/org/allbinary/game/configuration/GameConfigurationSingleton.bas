@@ -97,15 +97,15 @@ FUNCTION GameConfigurationSingleton__m_getOptionsBasicArrayList_0&& (this AS _IN
     GameConfigurationSingleton__m_getOptionsBasicArrayList_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameConfigurationSingleton__m_add_1__pO&& (this AS _INTEGER64, p_gameConfiguration AS _INTEGER64)
+FUNCTION GameConfigurationSingleton__m_add_1__pO__xGameConfiguration&& (this AS _INTEGER64, p_gameConfiguration AS _INTEGER64)
     DIM l_gameConfiguration AS _INTEGER64
     l_gameConfiguration = p_gameConfiguration
-        jdis = jm_add_1__hO(GameConfigurationSingleton__uget_list((this)), (l_gameConfiguration))
+        jdis = jm_add_1__hO__xGameConfiguration(GameConfigurationSingleton__uget_list((this)), (l_gameConfiguration))
         IF (jexc <> 0) THEN
-            GameConfigurationSingleton__m_add_1__pO = 0
+            GameConfigurationSingleton__m_add_1__pO__xGameConfiguration = 0
             EXIT FUNCTION
         END IF
-    GameConfigurationSingleton__m_add_1__pO = 0
+    GameConfigurationSingleton__m_add_1__pO__xGameConfiguration = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameConfigurationSingleton__m_getHashtable_0&& (this AS _INTEGER64)

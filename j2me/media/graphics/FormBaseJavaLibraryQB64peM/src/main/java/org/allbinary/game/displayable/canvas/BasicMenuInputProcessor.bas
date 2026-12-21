@@ -70,28 +70,28 @@ FUNCTION BasicMenuInputProcessor__new_3&& (p_gameKeyEventList AS _INTEGER64, p_p
     BasicMenuInputProcessor__new_3 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicMenuInputProcessor__m_onMotionGestureEvent_1__pO&& (this AS _INTEGER64, p_motionGestureEvent AS _INTEGER64)
+FUNCTION BasicMenuInputProcessor__m_onMotionGestureEvent_1__pO__xMotionGestureEvent&& (this AS _INTEGER64, p_motionGestureEvent AS _INTEGER64)
     DIM l_motionGestureEvent AS _INTEGER64
     l_motionGestureEvent = p_motionGestureEvent
-        jdis = jm_add_1__hO(BasicMenuInputProcessor__uget_motionGestureEventList((this)), (l_motionGestureEvent))
+        jdis = jm_add_1__hO__xMotionGestureEvent(BasicMenuInputProcessor__uget_motionGestureEventList((this)), (l_motionGestureEvent))
         IF (jexc <> 0) THEN
-            BasicMenuInputProcessor__m_onMotionGestureEvent_1__pO = 0
+            BasicMenuInputProcessor__m_onMotionGestureEvent_1__pO__xMotionGestureEvent = 0
             EXIT FUNCTION
         END IF
-    BasicMenuInputProcessor__m_onMotionGestureEvent_1__pO = 0
+    BasicMenuInputProcessor__m_onMotionGestureEvent_1__pO__xMotionGestureEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicMenuInputProcessor__m_onScrolledMotionGestureEvent_1__pO&& (this AS _INTEGER64, p_motionGestureEvent AS _INTEGER64)
+FUNCTION BasicMenuInputProcessor__m_onScrolledMotionGestureEvent_1__pO__xMotionGestureEvent&& (this AS _INTEGER64, p_motionGestureEvent AS _INTEGER64)
     DIM l_motionGestureEvent AS _INTEGER64
     l_motionGestureEvent = p_motionGestureEvent
-    BasicMenuInputProcessor__m_onScrolledMotionGestureEvent_1__pO = 0
+    BasicMenuInputProcessor__m_onScrolledMotionGestureEvent_1__pO__xMotionGestureEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicMenuInputProcessor__m_setCanvas_1__pO&& (this AS _INTEGER64, p_canvas AS _INTEGER64)
+FUNCTION BasicMenuInputProcessor__m_setCanvas_1__pO__xMyCanvas&& (this AS _INTEGER64, p_canvas AS _INTEGER64)
     DIM l_canvas AS _INTEGER64
     l_canvas = p_canvas
         jdis = BasicMenuInputProcessor__uset_canvas((this), (l_canvas))
-    BasicMenuInputProcessor__m_setCanvas_1__pO = 0
+    BasicMenuInputProcessor__m_setCanvas_1__pO__xMyCanvas = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicMenuInputProcessor__m_getCanvas_0&& (this AS _INTEGER64)

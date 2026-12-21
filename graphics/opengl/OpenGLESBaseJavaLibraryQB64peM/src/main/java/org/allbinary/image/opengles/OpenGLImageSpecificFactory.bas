@@ -82,16 +82,16 @@ FUNCTION OpenGLImageSpecificFactory__s_getInstance_0&&
     OpenGLImageSpecificFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLImageSpecificFactory__m_setImageFactory_1__pO&& (this AS _INTEGER64, p_imageFactory AS _INTEGER64)
+FUNCTION OpenGLImageSpecificFactory__m_setImageFactory_1__pO__xOpenGLImageFactory&& (this AS _INTEGER64, p_imageFactory AS _INTEGER64)
     DIM l_imageFactory AS _INTEGER64
     l_imageFactory = p_imageFactory
         jdis = OpenGLImageSpecificFactory__uset_imageFactory((this), (l_imageFactory))
         jdis = PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("Selected Image Factory: ")), jm_toString_1__hO(StringUtil__s_getInstance_0, OpenGLImageSpecificFactory__uget_imageFactory((this))))), (this), jr_str("setImageFactory"))
         IF (jexc <> 0) THEN
-            OpenGLImageSpecificFactory__m_setImageFactory_1__pO = 0
+            OpenGLImageSpecificFactory__m_setImageFactory_1__pO__xOpenGLImageFactory = 0
             EXIT FUNCTION
         END IF
-    OpenGLImageSpecificFactory__m_setImageFactory_1__pO = 0
+    OpenGLImageSpecificFactory__m_setImageFactory_1__pO__xOpenGLImageFactory = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OpenGLImageSpecificFactory__m_getImageFactory_0&& (this AS _INTEGER64)

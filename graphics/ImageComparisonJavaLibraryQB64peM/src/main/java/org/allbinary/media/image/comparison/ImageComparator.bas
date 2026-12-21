@@ -56,7 +56,7 @@ FUNCTION ImageComparator__new_1&& (p_imageComparatorConstraintsInterface AS _INT
     ImageComparator__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageComparator__m_process_2__pOO&& (this AS _INTEGER64, p_imageComparisonInfo AS _INTEGER64, p_point AS _INTEGER64)
+FUNCTION ImageComparator__m_process_2__pOO__xImageComparisonResult_GPoint&& (this AS _INTEGER64, p_imageComparisonInfo AS _INTEGER64, p_point AS _INTEGER64)
     DIM l_imageComparisonInfo AS _INTEGER64
     DIM l_point AS _INTEGER64
     DIM l_isCollsionWithAvoidRectangles AS _INTEGER64
@@ -71,64 +71,64 @@ FUNCTION ImageComparator__m_process_2__pOO&& (this AS _INTEGER64, p_imageCompari
     DIM l_color2 AS _INTEGER64
     l_imageComparisonInfo = p_imageComparisonInfo
     l_point = p_point
-        l_isCollsionWithAvoidRectangles = jm_isCollisionWithAvoidRectangles_1__hO(ImageComparator__uget_imageComparatorConstraintsInterface((this)), (l_point))
+        l_isCollsionWithAvoidRectangles = jm_isCollisionWithAvoidRectangles_1__hO__xGPoint(ImageComparator__uget_imageComparatorConstraintsInterface((this)), (l_point))
         IF (jexc <> 0) THEN
-            ImageComparator__m_process_2__pOO = 0
+            ImageComparator__m_process_2__pOO__xImageComparisonResult_GPoint = 0
             EXIT FUNCTION
         END IF
         IF (jnot((l_isCollsionWithAvoidRectangles)) <> 0) THEN
             l_rgb1 = jm_getRGB_2__hII(jr_aget(jm_getBufferedImages_0((l_imageComparisonInfo)), 0), jm_getX_0((l_point)), jm_getY_0((l_point)))
             IF (jexc <> 0) THEN
-                ImageComparator__m_process_2__pOO = 0
+                ImageComparator__m_process_2__pOO__xImageComparisonResult_GPoint = 0
                 EXIT FUNCTION
             END IF
             l_rgb2 = jm_getRGB_2__hII(jr_aget(jm_getBufferedImages_0((l_imageComparisonInfo)), 1), jm_getX_0((l_point)), jm_getY_0((l_point)))
             IF (jexc <> 0) THEN
-                ImageComparator__m_process_2__pOO = 0
+                ImageComparator__m_process_2__pOO__xImageComparisonResult_GPoint = 0
                 EXIT FUNCTION
             END IF
             l_automaticCacheInterface = ColorCacheFactory__s_getInstance_0
             IF (jexc <> 0) THEN
-                ImageComparator__m_process_2__pOO = 0
+                ImageComparator__m_process_2__pOO__xImageComparisonResult_GPoint = 0
                 EXIT FUNCTION
             END IF
             l_colorInteger = Integer__s_valueOf_1__hI((l_rgb1))
             IF (jexc <> 0) THEN
-                ImageComparator__m_process_2__pOO = 0
+                ImageComparator__m_process_2__pOO__xImageComparisonResult_GPoint = 0
                 EXIT FUNCTION
             END IF
-            l_colorCacheable = jm_get_1__hO((l_automaticCacheInterface), (l_colorInteger))
+            l_colorCacheable = jm_get_1__hO__xInteger((l_automaticCacheInterface), (l_colorInteger))
             IF (jexc <> 0) THEN
-                ImageComparator__m_process_2__pOO = 0
+                ImageComparator__m_process_2__pOO__xImageComparisonResult_GPoint = 0
                 EXIT FUNCTION
             END IF
             l_color = jm_getColor_0((l_colorCacheable))
             IF (jexc <> 0) THEN
-                ImageComparator__m_process_2__pOO = 0
+                ImageComparator__m_process_2__pOO__xImageComparisonResult_GPoint = 0
                 EXIT FUNCTION
             END IF
             l_colorInteger2 = Integer__s_valueOf_1__hI((l_rgb2))
             IF (jexc <> 0) THEN
-                ImageComparator__m_process_2__pOO = 0
+                ImageComparator__m_process_2__pOO__xImageComparisonResult_GPoint = 0
                 EXIT FUNCTION
             END IF
-            l_colorCacheable2 = jm_get_1__hO((l_automaticCacheInterface), (l_colorInteger))
+            l_colorCacheable2 = jm_get_1__hO__xInteger((l_automaticCacheInterface), (l_colorInteger))
             IF (jexc <> 0) THEN
-                ImageComparator__m_process_2__pOO = 0
+                ImageComparator__m_process_2__pOO__xImageComparisonResult_GPoint = 0
                 EXIT FUNCTION
             END IF
             l_color2 = jm_getColor_0((l_colorCacheable))
             IF (jexc <> 0) THEN
-                ImageComparator__m_process_2__pOO = 0
+                ImageComparator__m_process_2__pOO__xImageComparisonResult_GPoint = 0
                 EXIT FUNCTION
             END IF
-            IF ((jm_isColorAllowed_3__hIOO(ImageComparator__uget_imageComparatorConstraintsInterface((this)), 0, (l_point), (l_color)) <> 0) _ORELSE (jm_isColorAllowed_3__hIOO(ImageComparator__uget_imageComparatorConstraintsInterface((this)), 1, (l_point), (l_color2)) <> 0)) THEN
+            IF ((jm_isColorAllowed_3__hIOO__xint_GPoint_Color(ImageComparator__uget_imageComparatorConstraintsInterface((this)), 0, (l_point), (l_color)) <> 0) _ORELSE (jm_isColorAllowed_3__hIOO__xint_GPoint_Color(ImageComparator__uget_imageComparatorConstraintsInterface((this)), 1, (l_point), (l_color2)) <> 0)) THEN
                 IF (jr_iabs(ji((l_rgb1 - l_rgb2))) <= jm_getTolerance_0((l_imageComparisonInfo))) THEN
                     jdis = jsetf_pixelsThatMatch((l_imageComparisonInfo), ji((jgetf_pixelsThatMatch((l_imageComparisonInfo)) + 1)))
                 ELSE
                     jdis = jm_add_1__hU((l_imageComparisonInfo), PixelDeltaFactory__s_getInstance_4__hIIII(jm_getX_0((l_point)), jm_getY_0((l_point)), (l_rgb1), (l_rgb2)))
                     IF (jexc <> 0) THEN
-                        ImageComparator__m_process_2__pOO = 0
+                        ImageComparator__m_process_2__pOO__xImageComparisonResult_GPoint = 0
                         EXIT FUNCTION
                     END IF
                 END IF
@@ -136,10 +136,10 @@ FUNCTION ImageComparator__m_process_2__pOO&& (this AS _INTEGER64, p_imageCompari
         ELSE
             jdis = jsetf_pixelsIgnored((l_imageComparisonInfo), ji((jgetf_pixelsIgnored((l_imageComparisonInfo)) + 1)))
         END IF
-    ImageComparator__m_process_2__pOO = 0
+    ImageComparator__m_process_2__pOO__xImageComparisonResult_GPoint = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageComparator__m_compare_5__pOOOOI&& (this AS _INTEGER64, p_bufferedImage1 AS _INTEGER64, p_bufferedImage2 AS _INTEGER64, p_frameOne AS _INTEGER64, p_frameTwo AS _INTEGER64, p_tolerance AS _INTEGER64)
+FUNCTION ImageComparator__m_compare_5__pOOOOI__xBufferedImage_BufferedImage_Long_Long_int&& (this AS _INTEGER64, p_bufferedImage1 AS _INTEGER64, p_bufferedImage2 AS _INTEGER64, p_frameOne AS _INTEGER64, p_frameTwo AS _INTEGER64, p_tolerance AS _INTEGER64)
     DIM l_bufferedImage1 AS _INTEGER64
     DIM l_bufferedImage2 AS _INTEGER64
     DIM l_frameOne AS _INTEGER64
@@ -150,12 +150,12 @@ FUNCTION ImageComparator__m_compare_5__pOOOOI&& (this AS _INTEGER64, p_bufferedI
     l_frameOne = p_frameOne
     l_frameTwo = p_frameTwo
     l_tolerance = p_tolerance
-        ImageComparator__m_compare_5__pOOOOI = jm_compare_6__hOOOOIS((this), (l_bufferedImage1), (l_bufferedImage2), (l_frameOne), (l_frameTwo), (l_tolerance), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
+        ImageComparator__m_compare_5__pOOOOI__xBufferedImage_BufferedImage_Long_Long_int = jm_compare_6__hOOOOIS__xBufferedImage_BufferedImage_Long_Long_int_String((this), (l_bufferedImage1), (l_bufferedImage2), (l_frameOne), (l_frameTwo), (l_tolerance), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
         EXIT FUNCTION
-    ImageComparator__m_compare_5__pOOOOI = 0
+    ImageComparator__m_compare_5__pOOOOI__xBufferedImage_BufferedImage_Long_Long_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageComparator__m_compare_6__pOOOOIS&& (this AS _INTEGER64, p_bufferedImage1 AS _INTEGER64, p_bufferedImage2 AS _INTEGER64, p_frameOne AS _INTEGER64, p_frameTwo AS _INTEGER64, p_tolerance AS _INTEGER64, p_name AS _INTEGER64)
+FUNCTION ImageComparator__m_compare_6__pOOOOIS__xBufferedImage_BufferedImage_Long_Long_int_String&& (this AS _INTEGER64, p_bufferedImage1 AS _INTEGER64, p_bufferedImage2 AS _INTEGER64, p_frameOne AS _INTEGER64, p_frameTwo AS _INTEGER64, p_tolerance AS _INTEGER64, p_name AS _INTEGER64)
     DIM l_bufferedImage1 AS _INTEGER64
     DIM l_bufferedImage2 AS _INTEGER64
     DIM l_frameOne AS _INTEGER64
@@ -176,13 +176,13 @@ FUNCTION ImageComparator__m_compare_6__pOOOOIS&& (this AS _INTEGER64, p_buffered
         IF ((l_bufferedImage1 = 0) _ORELSE (l_bufferedImage2 = 0)) THEN
             jdis = jthrow(Exception__new_1(jr_str("Input images must not be null.")))
             IF (jexc <> 0) THEN
-                ImageComparator__m_compare_6__pOOOOIS = 0
+                ImageComparator__m_compare_6__pOOOOIS__xBufferedImage_BufferedImage_Long_Long_int_String = 0
                 EXIT FUNCTION
             END IF
         END IF
         l_imageComparisonInfo = ImageComparisonResult__new_6((l_name), (l_bufferedImage1), (l_bufferedImage2), (l_frameOne), (l_frameTwo), (l_tolerance))
         IF (jexc <> 0) THEN
-            ImageComparator__m_compare_6__pOOOOIS = 0
+            ImageComparator__m_compare_6__pOOOOIS__xBufferedImage_BufferedImage_Long_Long_int_String = 0
             EXIT FUNCTION
         END IF
         
@@ -220,12 +220,12 @@ FUNCTION ImageComparator__m_compare_6__pOOOOIS&& (this AS _INTEGER64, p_buffered
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            ImageComparator__m_compare_6__pOOOOIS = 0
+            ImageComparator__m_compare_6__pOOOOIS__xBufferedImage_BufferedImage_Long_Long_int_String = 0
             EXIT FUNCTION
         END IF
-        ImageComparator__m_compare_6__pOOOOIS = l_imageComparisonInfo
+        ImageComparator__m_compare_6__pOOOOIS__xBufferedImage_BufferedImage_Long_Long_int_String = l_imageComparisonInfo
         EXIT FUNCTION
-    ImageComparator__m_compare_6__pOOOOIS = 0
+    ImageComparator__m_compare_6__pOOOOIS__xBufferedImage_BufferedImage_Long_Long_int_String = 0
     EXIT FUNCTION
 END FUNCTION
 

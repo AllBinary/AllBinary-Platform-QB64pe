@@ -65,7 +65,7 @@ FUNCTION AdvertisementAreaView__new_1&& (p_transformInfoInterface AS _INTEGER64)
     AdvertisementAreaView__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AdvertisementAreaView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION AdvertisementAreaView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_advertisementAreasEntityInterface AS _INTEGER64
     DIM l_advertisementAreaInterface AS _INTEGER64
@@ -80,7 +80,7 @@ FUNCTION AdvertisementAreaView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_docum
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            AdvertisementAreaView__m_toXmlNode_1__pO = 0
+            AdvertisementAreaView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -90,25 +90,25 @@ FUNCTION AdvertisementAreaView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_docum
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_XSLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(AdvertisementAreaView__uget_logUtil((this)), jgetf_FAILURE(AdvertisementAreaView__uget_commonStrings((this))), (this), jr_str("toXmlNode"), (l_e))
                 IF (jexc <> 0) THEN
-                    AdvertisementAreaView__m_toXmlNode_1__pO = 0
+                    AdvertisementAreaView__m_toXmlNode_1__pO__xDocument = 0
                     EXIT FUNCTION
                 END IF
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
-                AdvertisementAreaView__m_toXmlNode_1__pO = 0
+                AdvertisementAreaView__m_toXmlNode_1__pO__xDocument = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            AdvertisementAreaView__m_toXmlNode_1__pO = 0
+            AdvertisementAreaView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-    AdvertisementAreaView__m_toXmlNode_1__pO = 0
+    AdvertisementAreaView__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AdvertisementAreaView__m_addDomNodeInterfaces_0&& (this AS _INTEGER64)
-        jdis = jm_addDomNodeInterface_1__hO((this), (this))
+        jdis = jm_addDomNodeInterface_1__hO__xDomNodeInterface((this), (this))
         IF (jexc <> 0) THEN
             AdvertisementAreaView__m_addDomNodeInterfaces_0 = 0
             EXIT FUNCTION

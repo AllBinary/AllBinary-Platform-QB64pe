@@ -108,19 +108,19 @@ FUNCTION AllBinaryAdjustedJ2SEImageRotationAnimation__m_getDy_0&& (this AS _INTE
     AllBinaryAdjustedJ2SEImageRotationAnimation__m_getDy_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryAdjustedJ2SEImageRotationAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION AllBinaryAdjustedJ2SEImageRotationAnimation__m_paintXY_3__pOII__xGraphics_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-        jdis = AllBinaryJ2SEImageRotationAnimation__m_paintXY_3__hOII((this), (l_graphics), ji((l_x + AllBinaryAdjustedJ2SEImageRotationAnimation__uget_dx((this)))), ji((l_y + AllBinaryAdjustedJ2SEImageRotationAnimation__uget_dy((this)))))
+        jdis = AllBinaryJ2SEImageRotationAnimation__m_paintXY_3__hOII__xGraphics_int_int((this), (l_graphics), ji((l_x + AllBinaryAdjustedJ2SEImageRotationAnimation__uget_dx((this)))), ji((l_y + AllBinaryAdjustedJ2SEImageRotationAnimation__uget_dy((this)))))
         IF (jexc <> 0) THEN
-            AllBinaryAdjustedJ2SEImageRotationAnimation__m_paintXY_3__pOII = 0
+            AllBinaryAdjustedJ2SEImageRotationAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
-    AllBinaryAdjustedJ2SEImageRotationAnimation__m_paintXY_3__pOII = 0
+    AllBinaryAdjustedJ2SEImageRotationAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 

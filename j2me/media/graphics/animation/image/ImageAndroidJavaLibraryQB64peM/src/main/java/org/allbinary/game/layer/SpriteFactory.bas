@@ -77,16 +77,16 @@ FUNCTION SpriteFactory__s_getInstance_0&&
     SpriteFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SpriteFactory__m_createSprite_3__pOII&& (this AS _INTEGER64, p_image AS _INTEGER64, p_frameWidth AS _INTEGER64, p_frameHeight AS _INTEGER64)
+FUNCTION SpriteFactory__m_createSprite_3__pOII__xImage_int_int&& (this AS _INTEGER64, p_image AS _INTEGER64, p_frameWidth AS _INTEGER64, p_frameHeight AS _INTEGER64)
     DIM l_image AS _INTEGER64
     DIM l_frameWidth AS _INTEGER64
     DIM l_frameHeight AS _INTEGER64
     l_image = p_image
     l_frameWidth = p_frameWidth
     l_frameHeight = p_frameHeight
-        SpriteFactory__m_createSprite_3__pOII = Sprite__new_5((l_image), (l_frameWidth), (l_frameHeight), jidiv(jm_getWidth_0((l_image)), (l_frameWidth)), jidiv(jm_getHeight_0((l_image)), (l_frameHeight)))
+        SpriteFactory__m_createSprite_3__pOII__xImage_int_int = Sprite__new_5((l_image), (l_frameWidth), (l_frameHeight), jidiv(jm_getWidth_0((l_image)), (l_frameWidth)), jidiv(jm_getHeight_0((l_image)), (l_frameHeight)))
         EXIT FUNCTION
-    SpriteFactory__m_createSprite_3__pOII = 0
+    SpriteFactory__m_createSprite_3__pOII__xImage_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 

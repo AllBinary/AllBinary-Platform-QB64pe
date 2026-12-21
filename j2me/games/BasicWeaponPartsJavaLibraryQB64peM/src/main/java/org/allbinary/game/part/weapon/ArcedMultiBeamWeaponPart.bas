@@ -74,7 +74,7 @@ FUNCTION ArcedMultiBeamWeaponPart__new_7&& (p_animationInterface AS _INTEGER64, 
     ArcedMultiBeamWeaponPart__new_7 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ArcedMultiBeamWeaponPart__m_processScore_5__pOIIOO&& (this AS _INTEGER64, p_allbinaryLayerManager AS _INTEGER64, p_angle AS _INTEGER64, p_otherAngle AS _INTEGER64, p_weaponProperties AS _INTEGER64, p_scoreableInterface AS _INTEGER64)
+FUNCTION ArcedMultiBeamWeaponPart__m_processScore_5__pOIIOO__xAllBinaryLayerManager_short_short_WeaponProperties_ScoreableInterface&& (this AS _INTEGER64, p_allbinaryLayerManager AS _INTEGER64, p_angle AS _INTEGER64, p_otherAngle AS _INTEGER64, p_weaponProperties AS _INTEGER64, p_scoreableInterface AS _INTEGER64)
     DIM l_allbinaryLayerManager AS _INTEGER64
     DIM l_angle AS _INTEGER64
     DIM l_otherAngle AS _INTEGER64
@@ -117,10 +117,10 @@ FUNCTION ArcedMultiBeamWeaponPart__m_processScore_5__pOIIOO&& (this AS _INTEGER6
             l_next = ji((l_next + l_increment))
             LOOP
         IF (jexc <> 0) THEN
-            ArcedMultiBeamWeaponPart__m_processScore_5__pOIIOO = 0
+            ArcedMultiBeamWeaponPart__m_processScore_5__pOIIOO__xAllBinaryLayerManager_short_short_WeaponProperties_ScoreableInterface = 0
             EXIT FUNCTION
         END IF
-    ArcedMultiBeamWeaponPart__m_processScore_5__pOIIOO = 0
+    ArcedMultiBeamWeaponPart__m_processScore_5__pOIIOO__xAllBinaryLayerManager_short_short_WeaponProperties_ScoreableInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -123,19 +123,19 @@ FUNCTION SimpleFileUtil__s_nullReader_0&&
     SimpleFileUtil__s_nullReader_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SimpleFileUtil__m_loadFileAsList_3__pOIA&& (this AS _INTEGER64, p_inputStream AS _INTEGER64, p_max AS _INTEGER64, p_byteArray1 AS _INTEGER64)
+FUNCTION SimpleFileUtil__m_loadFileAsList_3__pOIA__xInputStream_int_byteA&& (this AS _INTEGER64, p_inputStream AS _INTEGER64, p_max AS _INTEGER64, p_byteArray1 AS _INTEGER64)
     DIM l_inputStream AS _INTEGER64
     DIM l_max AS _INTEGER64
     DIM l_byteArray1 AS _INTEGER64
     l_inputStream = p_inputStream
     l_max = p_max
     l_byteArray1 = p_byteArray1
-        SimpleFileUtil__m_loadFileAsList_3__pOIA = jm_loadFileAsListReturnLine_4__hOIAI((this), (l_inputStream), (l_max), (l_byteArray1), 0)
+        SimpleFileUtil__m_loadFileAsList_3__pOIA__xInputStream_int_byteA = jm_loadFileAsListReturnLine_4__hOIAI__xInputStream_int_byteA_int((this), (l_inputStream), (l_max), (l_byteArray1), 0)
         EXIT FUNCTION
-    SimpleFileUtil__m_loadFileAsList_3__pOIA = 0
+    SimpleFileUtil__m_loadFileAsList_3__pOIA__xInputStream_int_byteA = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SimpleFileUtil__m_loadFileAsListReturnLine_4__pOIAI&& (this AS _INTEGER64, p_inputStream AS _INTEGER64, p_max AS _INTEGER64, p_byteArray1 AS _INTEGER64, p_includeReturnLine AS _INTEGER64)
+FUNCTION SimpleFileUtil__m_loadFileAsListReturnLine_4__pOIAI__xInputStream_int_byteA_int&& (this AS _INTEGER64, p_inputStream AS _INTEGER64, p_max AS _INTEGER64, p_byteArray1 AS _INTEGER64, p_includeReturnLine AS _INTEGER64)
     DIM l_inputStream AS _INTEGER64
     DIM l_max AS _INTEGER64
     DIM l_byteArray1 AS _INTEGER64
@@ -155,11 +155,11 @@ FUNCTION SimpleFileUtil__m_loadFileAsListReturnLine_4__pOIAI&& (this AS _INTEGER
     l_includeReturnLine = p_includeReturnLine
         l_stringList = BasicArrayListD__new_0
         IF (jexc <> 0) THEN
-            SimpleFileUtil__m_loadFileAsListReturnLine_4__pOIAI = 0
+            SimpleFileUtil__m_loadFileAsListReturnLine_4__pOIAI__xInputStream_int_byteA_int = 0
             EXIT FUNCTION
         END IF
         IF (l_inputStream = 0) THEN
-            SimpleFileUtil__m_loadFileAsListReturnLine_4__pOIAI = l_stringList
+            SimpleFileUtil__m_loadFileAsListReturnLine_4__pOIAI__xInputStream_int_byteA_int = l_stringList
             EXIT FUNCTION
         END IF
         l_byteArray = jgetf_NULL_BYTE_ARRAY(SimpleFileUtil__uget_nullUtil((this)))
@@ -168,11 +168,11 @@ FUNCTION SimpleFileUtil__m_loadFileAsListReturnLine_4__pOIAI&& (this AS _INTEGER
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_byteArray = jm_getByteArray_3__hOOA(SimpleFileUtil__uget_streamUtil((this)), (l_inputStream), (l_outputStream2), (l_byteArray1))
+            l_byteArray = jm_getByteArray_3__hOOA__xInputStream_ByteArrayOutputStream_byteA(SimpleFileUtil__uget_streamUtil((this)), (l_inputStream), (l_outputStream2), (l_byteArray1))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_close_1__hO(SimpleFileUtil__uget_streamUtil((this)), (l_inputStream))
+            jdis = jm_close_1__hO__xInputStream(SimpleFileUtil__uget_streamUtil((this)), (l_inputStream))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -181,23 +181,23 @@ FUNCTION SimpleFileUtil__m_loadFileAsListReturnLine_4__pOIAI&& (this AS _INTEGER
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            jdis = jm_close_1__hO(SimpleFileUtil__uget_streamUtil((this)), (l_inputStream))
+            jdis = jm_close_1__hO__xInputStream(SimpleFileUtil__uget_streamUtil((this)), (l_inputStream))
             IF (jexc <> 0) THEN
-                SimpleFileUtil__m_loadFileAsListReturnLine_4__pOIAI = 0
+                SimpleFileUtil__m_loadFileAsListReturnLine_4__pOIAI__xInputStream_int_byteA_int = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_put_4__hSOSU(SimpleFileUtil__uget_logUtil((this)), jgetf_EXCEPTION(SimpleFileUtil__uget_commonStrings((this))), (this), jgetf_ADD(SimpleFileUtil__uget_commonStrings((this))), (l_e))
             IF (jexc <> 0) THEN
-                SimpleFileUtil__m_loadFileAsListReturnLine_4__pOIAI = 0
+                SimpleFileUtil__m_loadFileAsListReturnLine_4__pOIAI__xInputStream_int_byteA_int = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            SimpleFileUtil__m_loadFileAsListReturnLine_4__pOIAI = 0
+            SimpleFileUtil__m_loadFileAsListReturnLine_4__pOIAI__xInputStream_int_byteA_int = 0
             EXIT FUNCTION
         END IF
         IF (l_byteArray = 0) THEN
-            SimpleFileUtil__m_loadFileAsListReturnLine_4__pOIAI = l_stringList
+            SimpleFileUtil__m_loadFileAsListReturnLine_4__pOIAI__xInputStream_int_byteA_int = l_stringList
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_byteArray))
@@ -230,15 +230,15 @@ FUNCTION SimpleFileUtil__m_loadFileAsListReturnLine_4__pOIAI&& (this AS _INTEGER
             l_index = ji((l_index + 1))
         LOOP
         IF (jexc <> 0) THEN
-            SimpleFileUtil__m_loadFileAsListReturnLine_4__pOIAI = 0
+            SimpleFileUtil__m_loadFileAsListReturnLine_4__pOIAI__xInputStream_int_byteA_int = 0
             EXIT FUNCTION
         END IF
-        SimpleFileUtil__m_loadFileAsListReturnLine_4__pOIAI = l_stringList
+        SimpleFileUtil__m_loadFileAsListReturnLine_4__pOIAI__xInputStream_int_byteA_int = l_stringList
         EXIT FUNCTION
-    SimpleFileUtil__m_loadFileAsListReturnLine_4__pOIAI = 0
+    SimpleFileUtil__m_loadFileAsListReturnLine_4__pOIAI__xInputStream_int_byteA_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SimpleFileUtil__m_createStringFromArrayOfStrings_1__pA&& (this AS _INTEGER64, p_stringArray AS _INTEGER64)
+FUNCTION SimpleFileUtil__m_createStringFromArrayOfStrings_1__pA__xStringA&& (this AS _INTEGER64, p_stringArray AS _INTEGER64)
     DIM l_stringArray AS _INTEGER64
     DIM l_stringMaker AS _INTEGER64
     DIM l_size AS _INTEGER64
@@ -247,7 +247,7 @@ FUNCTION SimpleFileUtil__m_createStringFromArrayOfStrings_1__pA&& (this AS _INTE
     l_stringArray = p_stringArray
         l_stringMaker = StringMaker__new_0
         IF (jexc <> 0) THEN
-            SimpleFileUtil__m_createStringFromArrayOfStrings_1__pA = 0
+            SimpleFileUtil__m_createStringFromArrayOfStrings_1__pA__xStringA = 0
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_stringArray))
@@ -268,12 +268,12 @@ FUNCTION SimpleFileUtil__m_createStringFromArrayOfStrings_1__pA&& (this AS _INTE
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            SimpleFileUtil__m_createStringFromArrayOfStrings_1__pA = 0
+            SimpleFileUtil__m_createStringFromArrayOfStrings_1__pA__xStringA = 0
             EXIT FUNCTION
         END IF
-        SimpleFileUtil__m_createStringFromArrayOfStrings_1__pA = jm_toString_0((l_stringMaker))
+        SimpleFileUtil__m_createStringFromArrayOfStrings_1__pA__xStringA = jm_toString_0((l_stringMaker))
         EXIT FUNCTION
-    SimpleFileUtil__m_createStringFromArrayOfStrings_1__pA = 0
+    SimpleFileUtil__m_createStringFromArrayOfStrings_1__pA__xStringA = 0
     EXIT FUNCTION
 END FUNCTION
 

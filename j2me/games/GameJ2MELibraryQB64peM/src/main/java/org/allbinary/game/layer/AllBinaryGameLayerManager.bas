@@ -139,16 +139,16 @@ FUNCTION AllBinaryGameLayerManager__m_getBackgroundBasicColor_0&& (this AS _INTE
     AllBinaryGameLayerManager__m_getBackgroundBasicColor_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryGameLayerManager__m_setBackgroundBasicColor_1__pO&& (this AS _INTEGER64, p_backgroundBasicColor AS _INTEGER64)
+FUNCTION AllBinaryGameLayerManager__m_setBackgroundBasicColor_1__pO__xBasicColor&& (this AS _INTEGER64, p_backgroundBasicColor AS _INTEGER64)
     DIM l_backgroundBasicColor AS _INTEGER64
     l_backgroundBasicColor = p_backgroundBasicColor
         jdis = AllBinaryGameLayerManager__uset_backgroundBasicColor((this), (l_backgroundBasicColor))
         jdis = jsetf_INVERT_PAINT(ItemColorFactory__s_getInstance_0, jm_intValue_0(AllBinaryGameLayerManager__uget_backgroundBasicColor((this))))
         IF (jexc <> 0) THEN
-            AllBinaryGameLayerManager__m_setBackgroundBasicColor_1__pO = 0
+            AllBinaryGameLayerManager__m_setBackgroundBasicColor_1__pO__xBasicColor = 0
             EXIT FUNCTION
         END IF
-    AllBinaryGameLayerManager__m_setBackgroundBasicColor_1__pO = 0
+    AllBinaryGameLayerManager__m_setBackgroundBasicColor_1__pO__xBasicColor = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryGameLayerManager__m_getForegroundBasicColor_0&& (this AS _INTEGER64)
@@ -157,16 +157,16 @@ FUNCTION AllBinaryGameLayerManager__m_getForegroundBasicColor_0&& (this AS _INTE
     AllBinaryGameLayerManager__m_getForegroundBasicColor_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryGameLayerManager__m_setForegroundBasicColor_1__pO&& (this AS _INTEGER64, p_foregroundBasicColor AS _INTEGER64)
+FUNCTION AllBinaryGameLayerManager__m_setForegroundBasicColor_1__pO__xBasicColor&& (this AS _INTEGER64, p_foregroundBasicColor AS _INTEGER64)
     DIM l_foregroundBasicColor AS _INTEGER64
     l_foregroundBasicColor = p_foregroundBasicColor
         jdis = AllBinaryGameLayerManager__uset_foregroundBasicColor((this), (l_foregroundBasicColor))
         jdis = jsetf_PAINT(ItemColorFactory__s_getInstance_0, jm_intValue_0(AllBinaryGameLayerManager__uget_foregroundBasicColor((this))))
         IF (jexc <> 0) THEN
-            AllBinaryGameLayerManager__m_setForegroundBasicColor_1__pO = 0
+            AllBinaryGameLayerManager__m_setForegroundBasicColor_1__pO__xBasicColor = 0
             EXIT FUNCTION
         END IF
-    AllBinaryGameLayerManager__m_setForegroundBasicColor_1__pO = 0
+    AllBinaryGameLayerManager__m_setForegroundBasicColor_1__pO__xBasicColor = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryGameLayerManager__m_getGameInfo_0&& (this AS _INTEGER64)
@@ -175,14 +175,14 @@ FUNCTION AllBinaryGameLayerManager__m_getGameInfo_0&& (this AS _INTEGER64)
     AllBinaryGameLayerManager__m_getGameInfo_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryGameLayerManager__m_setGameInfo_1__pO&& (this AS _INTEGER64, p_gameInfo AS _INTEGER64)
+FUNCTION AllBinaryGameLayerManager__m_setGameInfo_1__pO__xGameInfo&& (this AS _INTEGER64, p_gameInfo AS _INTEGER64)
     DIM l_gameInfo AS _INTEGER64
     l_gameInfo = p_gameInfo
         jdis = AllBinaryGameLayerManager__uset_gameInfo((this), (l_gameInfo))
-    AllBinaryGameLayerManager__m_setGameInfo_1__pO = 0
+    AllBinaryGameLayerManager__m_setGameInfo_1__pO__xGameInfo = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryGameLayerManager__m_setLayerProcessorList_1__pO&& (this AS _INTEGER64, p_list AS _INTEGER64)
+FUNCTION AllBinaryGameLayerManager__m_setLayerProcessorList_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_list AS _INTEGER64)
     DIM l_list AS _INTEGER64
     DIM l_layerProcessorInterfaceArray AS _INTEGER64
     DIM l_size AS _INTEGER64
@@ -191,7 +191,7 @@ FUNCTION AllBinaryGameLayerManager__m_setLayerProcessorList_1__pO&& (this AS _IN
     l_list = p_list
         l_layerProcessorInterfaceArray = jr_newArray(jm_size_0((l_list)))
         IF (jexc <> 0) THEN
-            AllBinaryGameLayerManager__m_setLayerProcessorList_1__pO = 0
+            AllBinaryGameLayerManager__m_setLayerProcessorList_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_layerProcessorInterfaceArray))
@@ -212,22 +212,22 @@ FUNCTION AllBinaryGameLayerManager__m_setLayerProcessorList_1__pO&& (this AS _IN
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            AllBinaryGameLayerManager__m_setLayerProcessorList_1__pO = 0
+            AllBinaryGameLayerManager__m_setLayerProcessorList_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setLayerProcessorArray_1__hA((this), (l_layerProcessorInterfaceArray))
+        jdis = jm_setLayerProcessorArray_1__hA__xLayerProcessorA((this), (l_layerProcessorInterfaceArray))
         IF (jexc <> 0) THEN
-            AllBinaryGameLayerManager__m_setLayerProcessorList_1__pO = 0
+            AllBinaryGameLayerManager__m_setLayerProcessorList_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
-    AllBinaryGameLayerManager__m_setLayerProcessorList_1__pO = 0
+    AllBinaryGameLayerManager__m_setLayerProcessorList_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryGameLayerManager__m_setPlayerGameInputCompositeInterface_1__pO&& (this AS _INTEGER64, p_playerGameInputCompositeInterface AS _INTEGER64)
+FUNCTION AllBinaryGameLayerManager__m_setPlayerGameInputCompositeInterface_1__pO__xPlayerGameInputCompositeInterface&& (this AS _INTEGER64, p_playerGameInputCompositeInterface AS _INTEGER64)
     DIM l_playerGameInputCompositeInterface AS _INTEGER64
     l_playerGameInputCompositeInterface = p_playerGameInputCompositeInterface
         jdis = AllBinaryGameLayerManager__uset_playerGameInputCompositeInterface((this), (l_playerGameInputCompositeInterface))
-    AllBinaryGameLayerManager__m_setPlayerGameInputCompositeInterface_1__pO = 0
+    AllBinaryGameLayerManager__m_setPlayerGameInputCompositeInterface_1__pO__xPlayerGameInputCompositeInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryGameLayerManager__m_getPlayerGameInputCompositeInterface_0&& (this AS _INTEGER64)

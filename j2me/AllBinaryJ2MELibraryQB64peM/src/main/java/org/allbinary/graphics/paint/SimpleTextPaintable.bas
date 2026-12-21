@@ -89,65 +89,65 @@ FUNCTION SimpleTextPaintable__new_2&& (p_text AS _INTEGER64, p_basicColor AS _IN
     SimpleTextPaintable__new_2 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SimpleTextPaintable__m_updateMeasurement_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION SimpleTextPaintable__m_updateMeasurement_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_font AS _INTEGER64
     l_graphics = p_graphics
         l_font = jm_getFont_0((l_graphics))
         IF (jexc <> 0) THEN
-            SimpleTextPaintable__m_updateMeasurement_1__pO = 0
+            SimpleTextPaintable__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = SimpleTextPaintable__uset_topScoresWidth((this), (jishr(jm_stringWidth_1__hS((l_font), SimpleTextPaintable__uget_text((this))), 1)))
         IF (jexc <> 0) THEN
-            SimpleTextPaintable__m_updateMeasurement_1__pO = 0
+            SimpleTextPaintable__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = SimpleTextPaintable__uset_fontHeight((this), jm_getHeight_0((l_font)))
         IF (jexc <> 0) THEN
-            SimpleTextPaintable__m_updateMeasurement_1__pO = 0
+            SimpleTextPaintable__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = SimpleTextPaintable__uset_myFontProcessor((this), MyFontProcessor__s_getInstance_0)
         IF (jexc <> 0) THEN
-            SimpleTextPaintable__m_updateMeasurement_1__pO = 0
+            SimpleTextPaintable__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    SimpleTextPaintable__m_updateMeasurement_1__pO = 0
+    SimpleTextPaintable__m_updateMeasurement_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SimpleTextPaintable__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION SimpleTextPaintable__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_width AS _INTEGER64
     l_graphics = p_graphics
-        jdis = jm_process_1__hO(SimpleTextPaintable__uget_myFontProcessor((this)), (l_graphics))
+        jdis = jm_process_1__hO__xGraphics(SimpleTextPaintable__uget_myFontProcessor((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            SimpleTextPaintable__m_paint_1__pO = 0
+            SimpleTextPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_width = jr_aget(jm_getLast_0(SimpleTextPaintable__uget_displayInfoSingleton((this))), jgetf_WIDTH(SimpleTextPaintable__uget_displayInfoSingleton((this))))
         IF (jexc <> 0) THEN
-            SimpleTextPaintable__m_paint_1__pO = 0
+            SimpleTextPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setColor_1__hI((l_graphics), jm_intValue_0(jm_getBasicColorP_0((this))))
         IF (jexc <> 0) THEN
-            SimpleTextPaintable__m_paint_1__pO = 0
+            SimpleTextPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = jm_drawString_4__hSIII((l_graphics), SimpleTextPaintable__uget_text((this)), ji(((jishr((l_width), 1)) - SimpleTextPaintable__uget_topScoresWidth((this)))), SimpleTextPaintable__uget_fontHeight((this)), SimpleTextPaintable__uget_anchor((this)))
         IF (jexc <> 0) THEN
-            SimpleTextPaintable__m_paint_1__pO = 0
+            SimpleTextPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    SimpleTextPaintable__m_paint_1__pO = 0
+    SimpleTextPaintable__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SimpleTextPaintable__m_setBasicColorP_1__pO&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
+FUNCTION SimpleTextPaintable__m_setBasicColorP_1__pO__xBasicColor&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
     DIM l_basicColor AS _INTEGER64
     l_basicColor = p_basicColor
         jdis = SimpleTextPaintable__uset_basicColor((this), (l_basicColor))
-    SimpleTextPaintable__m_setBasicColorP_1__pO = 0
+    SimpleTextPaintable__m_setBasicColorP_1__pO__xBasicColor = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SimpleTextPaintable__m_getBasicColorP_0&& (this AS _INTEGER64)

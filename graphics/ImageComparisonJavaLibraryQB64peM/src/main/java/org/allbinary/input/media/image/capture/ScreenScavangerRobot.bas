@@ -101,7 +101,7 @@ FUNCTION ScreenScavangerRobot__m_getScreenAsBufferedImages_0&& (this AS _INTEGER
             ScreenScavangerRobot__m_getScreenAsBufferedImages_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jr_aset((l_bufferedImageArray), (l_index), jm_createScreenCapture_1__hO((l_inputRobotInterface), (l_rectScreenSize)))
+        jdis = jr_aset((l_bufferedImageArray), (l_index), jm_createScreenCapture_1__hO__xRectangle((l_inputRobotInterface), (l_rectScreenSize)))
         IF (jexc <> 0) THEN
             ScreenScavangerRobot__m_getScreenAsBufferedImages_0 = 0
             EXIT FUNCTION

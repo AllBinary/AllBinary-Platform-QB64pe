@@ -108,40 +108,40 @@ FUNCTION VirtualKeyboardAPI3__new_1&& (p_activity AS _INTEGER64)
     VirtualKeyboardAPI3__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION VirtualKeyboardAPI3__m_onEvent_1__pO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
+FUNCTION VirtualKeyboardAPI3__m_onEvent_1__pO__xAllBinaryEventObject&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     l_eventObject = p_eventObject
         jdis = ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0), (this))
         IF (jexc <> 0) THEN
-            VirtualKeyboardAPI3__m_onEvent_1__pO = 0
+            VirtualKeyboardAPI3__m_onEvent_1__pO__xAllBinaryEventObject = 0
             EXIT FUNCTION
         END IF
-    VirtualKeyboardAPI3__m_onEvent_1__pO = 0
+    VirtualKeyboardAPI3__m_onEvent_1__pO__xAllBinaryEventObject = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION VirtualKeyboardAPI3__m_onVirtualKeyboardEvent_1__pO&& (this AS _INTEGER64, p_virtualKeyboardEvent AS _INTEGER64)
+FUNCTION VirtualKeyboardAPI3__m_onVirtualKeyboardEvent_1__pO__xVirtualKeyboardEvent&& (this AS _INTEGER64, p_virtualKeyboardEvent AS _INTEGER64)
     DIM l_virtualKeyboardEvent AS _INTEGER64
     DIM l_isShow AS _INTEGER64
     l_virtualKeyboardEvent = p_virtualKeyboardEvent
         l_isShow = jm_getSource_0((l_virtualKeyboardEvent))
         IF (jexc <> 0) THEN
-            VirtualKeyboardAPI3__m_onVirtualKeyboardEvent_1__pO = 0
+            VirtualKeyboardAPI3__m_onVirtualKeyboardEvent_1__pO__xVirtualKeyboardEvent = 0
             EXIT FUNCTION
         END IF
         IF (jm_booleanValue_0((l_isShow)) <> 0) THEN
             jdis = jm_showVirtualKeyboard_0((this))
             IF (jexc <> 0) THEN
-                VirtualKeyboardAPI3__m_onVirtualKeyboardEvent_1__pO = 0
+                VirtualKeyboardAPI3__m_onVirtualKeyboardEvent_1__pO__xVirtualKeyboardEvent = 0
                 EXIT FUNCTION
             END IF
         ELSE
             jdis = jm_hideVirtualKeyboard_0((this))
             IF (jexc <> 0) THEN
-                VirtualKeyboardAPI3__m_onVirtualKeyboardEvent_1__pO = 0
+                VirtualKeyboardAPI3__m_onVirtualKeyboardEvent_1__pO__xVirtualKeyboardEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
-    VirtualKeyboardAPI3__m_onVirtualKeyboardEvent_1__pO = 0
+    VirtualKeyboardAPI3__m_onVirtualKeyboardEvent_1__pO__xVirtualKeyboardEvent = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION VirtualKeyboardAPI3__m_forceHide_0&& (this AS _INTEGER64)

@@ -67,7 +67,7 @@ FUNCTION CategoryLoader__new_1&& (p_categoryFactoryInterface AS _INTEGER64)
     CategoryLoader__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CategoryLoader__m_getDoc_1__pO&& (this AS _INTEGER64, p_categoryInterface AS _INTEGER64)
+FUNCTION CategoryLoader__m_getDoc_1__pO__xCategoryInterface&& (this AS _INTEGER64, p_categoryInterface AS _INTEGER64)
     DIM l_categoryInterface AS _INTEGER64
     DIM l_rootAbFile AS _INTEGER64
     DIM l_fileAbPath AS _INTEGER64
@@ -94,7 +94,7 @@ FUNCTION CategoryLoader__m_getDoc_1__pO&& (this AS _INTEGER64, p_categoryInterfa
                                 EXIT DO
                             END IF
                         END IF
-                        jdis = jm_save_1__hO((this), (l_categoryInterface))
+                        jdis = jm_save_1__hO__xCategoryInterface((this), (l_categoryInterface))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
@@ -108,11 +108,11 @@ FUNCTION CategoryLoader__m_getDoc_1__pO&& (this AS _INTEGER64, p_categoryInterfa
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_document = DomDocumentHelper__s_create_1__hU(jm_get_1__hO((l_cryptFileReader), (l_fileAbPath)))
+                l_document = DomDocumentHelper__s_create_1__hU(jm_get_1__hO__xAbPath((l_cryptFileReader), (l_fileAbPath)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                CategoryLoader__m_getDoc_1__pO = l_document
+                CategoryLoader__m_getDoc_1__pO__xCategoryInterface = l_document
                 EXIT FUNCTION
             ELSE
                 jdis = jthrow(Exception__new_1(jr_str("Null Category")))
@@ -138,38 +138,38 @@ FUNCTION CategoryLoader__m_getDoc_1__pO&& (this AS _INTEGER64, p_categoryInterfa
                     jexc = 0
                     jdis = jm_put_4__hSOSU(CategoryLoader__uget_logUtil((this)), jr_str("Could Not Log Category"), (this), jr_str("getDoc"), (l_e))
                     IF (jexc <> 0) THEN
-                        CategoryLoader__m_getDoc_1__pO = 0
+                        CategoryLoader__m_getDoc_1__pO__xCategoryInterface = 0
                         EXIT FUNCTION
                     END IF
                 END IF
                 IF (jexc <> 0) THEN
-                    CategoryLoader__m_getDoc_1__pO = 0
+                    CategoryLoader__m_getDoc_1__pO__xCategoryInterface = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_put_4__hSOSU(CategoryLoader__uget_logUtil((this)), jgetf_FAILURE(CategoryLoader__uget_commonStrings((this))), (this), jr_str("getDoc"), (l_e))
                 IF (jexc <> 0) THEN
-                    CategoryLoader__m_getDoc_1__pO = 0
+                    CategoryLoader__m_getDoc_1__pO__xCategoryInterface = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            CategoryLoader__m_getDoc_1__pO = 0
+            CategoryLoader__m_getDoc_1__pO__xCategoryInterface = 0
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            CategoryLoader__m_getDoc_1__pO = 0
+            CategoryLoader__m_getDoc_1__pO__xCategoryInterface = 0
             EXIT FUNCTION
         END IF
-    CategoryLoader__m_getDoc_1__pO = 0
+    CategoryLoader__m_getDoc_1__pO__xCategoryInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CategoryLoader__m_get_1__pO&& (this AS _INTEGER64, p_categoryInterface AS _INTEGER64)
+FUNCTION CategoryLoader__m_get_1__pO__xCategoryInterface&& (this AS _INTEGER64, p_categoryInterface AS _INTEGER64)
     DIM l_categoryInterface AS _INTEGER64
     DIM l_document AS _INTEGER64
     DIM l_categoryNode AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_categoryInterface = p_categoryInterface
         DO
-            l_document = jm_getDoc_1__hO((this), (l_categoryInterface))
+            l_document = jm_getDoc_1__hO__xCategoryInterface((this), (l_categoryInterface))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -177,7 +177,7 @@ FUNCTION CategoryLoader__m_get_1__pO&& (this AS _INTEGER64, p_categoryInterface 
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            CategoryLoader__m_get_1__pO = jm_addProperties_2__hOU((this), (l_categoryInterface), jm_getChildNodes_0((l_categoryNode)))
+            CategoryLoader__m_get_1__pO__xCategoryInterface = jm_addProperties_2__hOU((this), (l_categoryInterface), jm_getChildNodes_0((l_categoryNode)))
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -187,21 +187,21 @@ FUNCTION CategoryLoader__m_get_1__pO&& (this AS _INTEGER64, p_categoryInterface 
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(CategoryLoader__uget_logUtil((this)), jgetf_FAILURE(CategoryLoader__uget_commonStrings((this))), (this), jgetf_GET(CategoryLoader__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
-                    CategoryLoader__m_get_1__pO = 0
+                    CategoryLoader__m_get_1__pO__xCategoryInterface = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            CategoryLoader__m_get_1__pO = 0
+            CategoryLoader__m_get_1__pO__xCategoryInterface = 0
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            CategoryLoader__m_get_1__pO = 0
+            CategoryLoader__m_get_1__pO__xCategoryInterface = 0
             EXIT FUNCTION
         END IF
-    CategoryLoader__m_get_1__pO = 0
+    CategoryLoader__m_get_1__pO__xCategoryInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CategoryLoader__m_get_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION CategoryLoader__m_get_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_categoryNode AS _INTEGER64
     DIM l_loadedCategoryInterface AS _INTEGER64
@@ -212,11 +212,11 @@ FUNCTION CategoryLoader__m_get_1__pO&& (this AS _INTEGER64, p_document AS _INTEG
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_loadedCategoryInterface = jm_getRootInstanceFromNode_1__hO(CategoryLoader__uget_categoryFactoryInterface((this)), (l_categoryNode))
+            l_loadedCategoryInterface = jm_getRootInstanceFromNode_1__hO__xNode(CategoryLoader__uget_categoryFactoryInterface((this)), (l_categoryNode))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            CategoryLoader__m_get_1__pO = jm_addProperties_2__hOU((this), (l_loadedCategoryInterface), jm_getChildNodes_0((l_categoryNode)))
+            CategoryLoader__m_get_1__pO__xDocument = jm_addProperties_2__hOU((this), (l_loadedCategoryInterface), jm_getChildNodes_0((l_categoryNode)))
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -226,31 +226,31 @@ FUNCTION CategoryLoader__m_get_1__pO&& (this AS _INTEGER64, p_document AS _INTEG
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(CategoryLoader__uget_logUtil((this)), jgetf_FAILURE(CategoryLoader__uget_commonStrings((this))), (this), jgetf_GET(CategoryLoader__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
-                    CategoryLoader__m_get_1__pO = 0
+                    CategoryLoader__m_get_1__pO__xDocument = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            CategoryLoader__m_get_1__pO = 0
+            CategoryLoader__m_get_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            CategoryLoader__m_get_1__pO = 0
+            CategoryLoader__m_get_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-    CategoryLoader__m_get_1__pO = 0
+    CategoryLoader__m_get_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CategoryLoader__m_getAll_1__pO&& (this AS _INTEGER64, p_categoryInterface AS _INTEGER64)
+FUNCTION CategoryLoader__m_getAll_1__pO__xCategoryInterface&& (this AS _INTEGER64, p_categoryInterface AS _INTEGER64)
     DIM l_categoryInterface AS _INTEGER64
     DIM l_document AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_categoryInterface = p_categoryInterface
         DO
-            l_document = jm_getDoc_1__hO((this), (l_categoryInterface))
+            l_document = jm_getDoc_1__hO__xCategoryInterface((this), (l_categoryInterface))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            CategoryLoader__m_getAll_1__pO = jm_getAll_1__hO((this), (l_document))
+            CategoryLoader__m_getAll_1__pO__xCategoryInterface = jm_getAll_1__hO__xDocument((this), (l_document))
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -260,21 +260,21 @@ FUNCTION CategoryLoader__m_getAll_1__pO&& (this AS _INTEGER64, p_categoryInterfa
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(CategoryLoader__uget_logUtil((this)), jgetf_FAILURE(CategoryLoader__uget_commonStrings((this))), (this), jgetf_GET(CategoryLoader__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
-                    CategoryLoader__m_getAll_1__pO = 0
+                    CategoryLoader__m_getAll_1__pO__xCategoryInterface = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            CategoryLoader__m_getAll_1__pO = 0
+            CategoryLoader__m_getAll_1__pO__xCategoryInterface = 0
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            CategoryLoader__m_getAll_1__pO = 0
+            CategoryLoader__m_getAll_1__pO__xCategoryInterface = 0
             EXIT FUNCTION
         END IF
-    CategoryLoader__m_getAll_1__pO = 0
+    CategoryLoader__m_getAll_1__pO__xCategoryInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CategoryLoader__m_getAll_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION CategoryLoader__m_getAll_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_categoryNode AS _INTEGER64
     DIM l_loadedCategoryInterface AS _INTEGER64
@@ -285,11 +285,11 @@ FUNCTION CategoryLoader__m_getAll_1__pO&& (this AS _INTEGER64, p_document AS _IN
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_loadedCategoryInterface = jm_getRootInstanceFromNode_1__hO(CategoryLoader__uget_categoryFactoryInterface((this)), (l_categoryNode))
+            l_loadedCategoryInterface = jm_getRootInstanceFromNode_1__hO__xNode(CategoryLoader__uget_categoryFactoryInterface((this)), (l_categoryNode))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            CategoryLoader__m_getAll_1__pO = jm_addProperties_2__hOU((this), (l_loadedCategoryInterface), jm_getChildNodes_0((l_categoryNode)))
+            CategoryLoader__m_getAll_1__pO__xDocument = jm_addProperties_2__hOU((this), (l_loadedCategoryInterface), jm_getChildNodes_0((l_categoryNode)))
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -299,21 +299,21 @@ FUNCTION CategoryLoader__m_getAll_1__pO&& (this AS _INTEGER64, p_document AS _IN
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(CategoryLoader__uget_logUtil((this)), jgetf_FAILURE(CategoryLoader__uget_commonStrings((this))), (this), jgetf_GET(CategoryLoader__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
-                    CategoryLoader__m_getAll_1__pO = 0
+                    CategoryLoader__m_getAll_1__pO__xDocument = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            CategoryLoader__m_getAll_1__pO = 0
+            CategoryLoader__m_getAll_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            CategoryLoader__m_getAll_1__pO = 0
+            CategoryLoader__m_getAll_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-    CategoryLoader__m_getAll_1__pO = 0
+    CategoryLoader__m_getAll_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CategoryLoader__m_getAll_2__pOO&& (this AS _INTEGER64, p_parentCategoryInterface AS _INTEGER64, p_categoryNodeList AS _INTEGER64)
+FUNCTION CategoryLoader__m_getAll_2__pOO__xCategoryInterface_NodeList&& (this AS _INTEGER64, p_parentCategoryInterface AS _INTEGER64, p_categoryNodeList AS _INTEGER64)
     DIM l_parentCategoryInterface AS _INTEGER64
     DIM l_categoryNodeList AS _INTEGER64
     DIM l_index AS _INTEGER64
@@ -345,7 +345,7 @@ FUNCTION CategoryLoader__m_getAll_2__pOO&& (this AS _INTEGER64, p_parentCategory
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
-                        jdis = jm_addChild_1__hO((l_parentCategoryInterface), (l_categoryInterface))
+                        jdis = jm_addChild_1__hO__xCategoryInterface((l_parentCategoryInterface), (l_categoryInterface))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
@@ -355,7 +355,7 @@ FUNCTION CategoryLoader__m_getAll_2__pOO&& (this AS _INTEGER64, p_parentCategory
                     EXIT DO
                 END IF
             END IF
-            CategoryLoader__m_getAll_2__pOO = l_parentCategoryInterface
+            CategoryLoader__m_getAll_2__pOO__xCategoryInterface_NodeList = l_parentCategoryInterface
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -365,21 +365,21 @@ FUNCTION CategoryLoader__m_getAll_2__pOO&& (this AS _INTEGER64, p_parentCategory
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(CategoryLoader__uget_logUtil((this)), jgetf_FAILURE(CategoryLoader__uget_commonStrings((this))), (this), jgetf_GET(CategoryLoader__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
-                    CategoryLoader__m_getAll_2__pOO = 0
+                    CategoryLoader__m_getAll_2__pOO__xCategoryInterface_NodeList = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            CategoryLoader__m_getAll_2__pOO = 0
+            CategoryLoader__m_getAll_2__pOO__xCategoryInterface_NodeList = 0
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            CategoryLoader__m_getAll_2__pOO = 0
+            CategoryLoader__m_getAll_2__pOO__xCategoryInterface_NodeList = 0
             EXIT FUNCTION
         END IF
-    CategoryLoader__m_getAll_2__pOO = 0
+    CategoryLoader__m_getAll_2__pOO__xCategoryInterface_NodeList = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CategoryLoader__m_addProperties_2__pOO&& (this AS _INTEGER64, p_loadedCategoryInterface AS _INTEGER64, p_categoryNodeList AS _INTEGER64)
+FUNCTION CategoryLoader__m_addProperties_2__pOO__xCategoryInterface_NodeList&& (this AS _INTEGER64, p_loadedCategoryInterface AS _INTEGER64, p_categoryNodeList AS _INTEGER64)
     DIM l_loadedCategoryInterface AS _INTEGER64
     DIM l_categoryNodeList AS _INTEGER64
     DIM l_index AS _INTEGER64
@@ -411,7 +411,7 @@ FUNCTION CategoryLoader__m_addProperties_2__pOO&& (this AS _INTEGER64, p_loadedC
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
-                        jdis = jm_addChildProperty_1__hO((l_loadedCategoryInterface), (l_categoryPropertiesInterface))
+                        jdis = jm_addChildProperty_1__hO__xCategoryPropertiesInterface((l_loadedCategoryInterface), (l_categoryPropertiesInterface))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
@@ -421,7 +421,7 @@ FUNCTION CategoryLoader__m_addProperties_2__pOO&& (this AS _INTEGER64, p_loadedC
                     EXIT DO
                 END IF
             END IF
-            CategoryLoader__m_addProperties_2__pOO = l_loadedCategoryInterface
+            CategoryLoader__m_addProperties_2__pOO__xCategoryInterface_NodeList = l_loadedCategoryInterface
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -431,18 +431,18 @@ FUNCTION CategoryLoader__m_addProperties_2__pOO&& (this AS _INTEGER64, p_loadedC
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(CategoryLoader__uget_logUtil((this)), jgetf_FAILURE(CategoryLoader__uget_commonStrings((this))), (this), jgetf_GET(CategoryLoader__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
-                    CategoryLoader__m_addProperties_2__pOO = 0
+                    CategoryLoader__m_addProperties_2__pOO__xCategoryInterface_NodeList = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            CategoryLoader__m_addProperties_2__pOO = 0
+            CategoryLoader__m_addProperties_2__pOO__xCategoryInterface_NodeList = 0
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            CategoryLoader__m_addProperties_2__pOO = 0
+            CategoryLoader__m_addProperties_2__pOO__xCategoryInterface_NodeList = 0
             EXIT FUNCTION
         END IF
-    CategoryLoader__m_addProperties_2__pOO = 0
+    CategoryLoader__m_addProperties_2__pOO__xCategoryInterface_NodeList = 0
     EXIT FUNCTION
 END FUNCTION
 

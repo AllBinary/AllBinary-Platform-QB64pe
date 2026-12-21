@@ -61,7 +61,7 @@ FUNCTION CssCustomizerView__new_1&& (p_transformInfoInterface AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CssCustomizerView__m_addDomNodeInterfaces_0&& (this AS _INTEGER64)
-        jdis = jm_addDomNodeInterface_1__hO((this), CssCustomizerView__uget_styleValidationInterface((this)))
+        jdis = jm_addDomNodeInterface_1__hO__xDomNodeInterface((this), CssCustomizerView__uget_styleValidationInterface((this)))
         IF (jexc <> 0) THEN
             CssCustomizerView__m_addDomNodeInterfaces_0 = 0
             EXIT FUNCTION

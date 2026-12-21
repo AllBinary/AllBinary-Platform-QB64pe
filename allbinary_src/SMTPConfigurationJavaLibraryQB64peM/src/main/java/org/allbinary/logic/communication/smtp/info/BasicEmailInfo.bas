@@ -95,11 +95,11 @@ FUNCTION BasicEmailInfo__m_getEmailServerConfigurationInterface_0&& (this AS _IN
     BasicEmailInfo__m_getEmailServerConfigurationInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicEmailInfo__m_setEmailServerConfigurationInterface_1__pO&& (this AS _INTEGER64, p_emailServerConfigurationInterface AS _INTEGER64)
+FUNCTION BasicEmailInfo__m_setEmailServerConfigurationInterface_1__pO__xEmailServerConfigurationInterface&& (this AS _INTEGER64, p_emailServerConfigurationInterface AS _INTEGER64)
     DIM l_emailServerConfigurationInterface AS _INTEGER64
     l_emailServerConfigurationInterface = p_emailServerConfigurationInterface
         jdis = BasicEmailInfo__uset_emailServerConfigurationInterface((this), (l_emailServerConfigurationInterface))
-    BasicEmailInfo__m_setEmailServerConfigurationInterface_1__pO = 0
+    BasicEmailInfo__m_setEmailServerConfigurationInterface_1__pO__xEmailServerConfigurationInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicEmailInfo__m_toString_0&& (this AS _INTEGER64)

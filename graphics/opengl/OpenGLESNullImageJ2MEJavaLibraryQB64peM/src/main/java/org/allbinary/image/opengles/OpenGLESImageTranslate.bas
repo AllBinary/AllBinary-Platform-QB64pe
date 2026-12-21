@@ -71,7 +71,7 @@ FUNCTION OpenGLESImageTranslate__s_getInstance_0&&
     OpenGLESImageTranslate__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLESImageTranslate__m_translate_4__pOODD&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_openGLESImage AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION OpenGLESImageTranslate__m_translate_4__pOODD__xGL10_OpenGLESImage_float_float&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_openGLESImage AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     DIM l_openGLESImage AS _INTEGER64
     DIM l_x AS _INTEGER64
@@ -80,15 +80,15 @@ FUNCTION OpenGLESImageTranslate__m_translate_4__pOODD&& (this AS _INTEGER64, p_g
     l_openGLESImage = p_openGLESImage
     l_x = p_x
     l_y = p_y
-    OpenGLESImageTranslate__m_translate_4__pOODD = 0
+    OpenGLESImageTranslate__m_translate_4__pOODD__xGL10_OpenGLESImage_float_float = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLESImageTranslate__m_translate2_2__pOO&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_openGLESImage AS _INTEGER64)
+FUNCTION OpenGLESImageTranslate__m_translate2_2__pOO__xGL10_OpenGLESImage&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_openGLESImage AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     DIM l_openGLESImage AS _INTEGER64
     l_gl = p_gl
     l_openGLESImage = p_openGLESImage
-    OpenGLESImageTranslate__m_translate2_2__pOO = 0
+    OpenGLESImageTranslate__m_translate2_2__pOO__xGL10_OpenGLESImage = 0
     EXIT FUNCTION
 END FUNCTION
 

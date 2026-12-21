@@ -75,38 +75,38 @@ FUNCTION LayerInterfaceFactoryImageItem__m_getLayerInterfaceFactoryInterface_0&&
     LayerInterfaceFactoryImageItem__m_getLayerInterfaceFactoryInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LayerInterfaceFactoryImageItem__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION LayerInterfaceFactoryImageItem__m_paintXY_3__pOII__xGraphics_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N76038 AS _INTEGER64
+    DIM jfirst_N76073 AS _INTEGER64
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-        jdis = ABCustomImageItem__m_paintXY_3__hOII((this), (l_graphics), (l_x), (l_y))
+        jdis = ABCustomImageItem__m_paintXY_3__hOII__xGraphics_int_int((this), (l_graphics), (l_x), (l_y))
         IF (jexc <> 0) THEN
-            LayerInterfaceFactoryImageItem__m_paintXY_3__pOII = 0
+            LayerInterfaceFactoryImageItem__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
         
             l_index = jr_alen(LayerInterfaceFactoryImageItem__uget_animationArray((this)))
-            jfirst_N76038 = -1
+            jfirst_N76073 = -1
             DO
-                jfirst_N76038 = 0
+                jfirst_N76073 = 0
                 IF (NOT (jr_predec(l_index) >= 0)) THEN
                     EXIT DO
                 END IF
-            jdis = jm_paintXY_3__hOII(jr_aget(LayerInterfaceFactoryImageItem__uget_animationArray((this)), (l_index)), (l_graphics), (l_x), (l_y))
+            jdis = jm_paintXY_3__hOII__xGraphics_int_int(jr_aget(LayerInterfaceFactoryImageItem__uget_animationArray((this)), (l_index)), (l_graphics), (l_x), (l_y))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            LayerInterfaceFactoryImageItem__m_paintXY_3__pOII = 0
+            LayerInterfaceFactoryImageItem__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
-    LayerInterfaceFactoryImageItem__m_paintXY_3__pOII = 0
+    LayerInterfaceFactoryImageItem__m_paintXY_3__pOII__xGraphics_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -100,7 +100,7 @@ FUNCTION GraphicsAnalysisUtil__s_getNominator_4__pOOOO&& (p_bufferedImage AS _IN
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_colorCacheable = jm_get_1__hO((l_automaticCacheInterface), (l_colorInteger))
+            l_colorCacheable = jm_get_1__hO__xInteger((l_automaticCacheInterface), (l_colorInteger))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

@@ -64,15 +64,15 @@ FUNCTION BasketReview__m_isValid_0&& (this AS _INTEGER64)
     BasketReview__m_isValid_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasketReview__m_addItem_1__pO&& (this AS _INTEGER64, p_item AS _INTEGER64)
+FUNCTION BasketReview__m_addItem_1__pO__xItem&& (this AS _INTEGER64, p_item AS _INTEGER64)
     DIM l_item AS _INTEGER64
     l_item = p_item
-        jdis = jm_add_1__hO(BasketReview__uget_items((this)), (l_item))
+        jdis = jm_add_1__hO__xItem(BasketReview__uget_items((this)), (l_item))
         IF (jexc <> 0) THEN
-            BasketReview__m_addItem_1__pO = 0
+            BasketReview__m_addItem_1__pO__xItem = 0
             EXIT FUNCTION
         END IF
-    BasketReview__m_addItem_1__pO = 0
+    BasketReview__m_addItem_1__pO__xItem = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasketReview__m_getItems_0&& (this AS _INTEGER64)
@@ -111,7 +111,7 @@ FUNCTION BasketReview__m_removeItem_1__pS&& (this AS _INTEGER64, p_id AS _INTEGE
                 EXIT DO
             END IF
             IF (jm_compareTo_1__hS(jm_getId_0((l_item)), (l_id)) = 0) THEN
-                jdis = jm_remove_1__hO(BasketReview__uget_items((this)), (l_item))
+                jdis = jm_remove_1__hO__xItem(BasketReview__uget_items((this)), (l_item))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -308,7 +308,7 @@ FUNCTION BasketReview__m_getNumberOf_1__pS&& (this AS _INTEGER64, p_id AS _INTEG
     BasketReview__m_getNumberOf_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasketReview__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION BasketReview__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_node AS _INTEGER64
     DIM l_itemArray AS _INTEGER64
@@ -319,12 +319,12 @@ FUNCTION BasketReview__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _I
     l_document = p_document
         l_node = jm_createElement_1__hS((l_document), BasketData__sget_BASKET)
         IF (jexc <> 0) THEN
-            BasketReview__m_toXmlNode_1__pO = 0
+            BasketReview__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_itemArray = jm_toArray_0(BasketReview__uget_items((this)))
         IF (jexc <> 0) THEN
-            BasketReview__m_toXmlNode_1__pO = 0
+            BasketReview__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_itemArray))
@@ -343,18 +343,18 @@ FUNCTION BasketReview__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _I
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO(ItemView__new_2((l_item), BasicArrayListD__new_0), (l_document)))
+            jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO__xDocument(ItemView__new_2((l_item), BasicArrayListD__new_0), (l_document)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            BasketReview__m_toXmlNode_1__pO = 0
+            BasketReview__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        BasketReview__m_toXmlNode_1__pO = l_node
+        BasketReview__m_toXmlNode_1__pO__xDocument = l_node
         EXIT FUNCTION
-    BasketReview__m_toXmlNode_1__pO = 0
+    BasketReview__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -76,7 +76,7 @@ FUNCTION EditThemeValidationView__m_isValid_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_categoryLoaderInterface = CategoryLoaderFactory__s_getInstance_1__hO((l_categoryFactoryInterface))
+            l_categoryLoaderInterface = CategoryLoaderFactory__s_getInstance_1__hO__xCategoryFactoryInterface((l_categoryFactoryInterface))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -84,7 +84,7 @@ FUNCTION EditThemeValidationView__m_isValid_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_storeThemeCategoryInterface = jm_getAll_1__hO((l_categoryLoaderInterface), (l_rootStoreThemeCategoryInterface))
+            l_storeThemeCategoryInterface = jm_getAll_1__hO__xCategoryInterface((l_categoryLoaderInterface), (l_rootStoreThemeCategoryInterface))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -101,11 +101,11 @@ FUNCTION EditThemeValidationView__m_isValid_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hU((l_document), jm_toXmlNode_1__hO((l_domNodeInterface), (l_document)))
+            jdis = jm_appendChild_1__hU((l_document), jm_toXmlNode_1__hO__xDocument((l_domNodeInterface), (l_document)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_documentString = XmlDocumentHelper__s_toString_1__hO((l_document))
+            l_documentString = XmlDocumentHelper__s_toString_1__hO__xDocument((l_document))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -185,12 +185,12 @@ FUNCTION EditThemeValidationView__m_toValidationInfoDoc_0&& (this AS _INTEGER64)
     EditThemeValidationView__m_toValidationInfoDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION EditThemeValidationView__m_toValidationInfoNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION EditThemeValidationView__m_toValidationInfoNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-        EditThemeValidationView__m_toValidationInfoNode_1__pO = 0
+        EditThemeValidationView__m_toValidationInfoNode_1__pO__xDocument = 0
         EXIT FUNCTION
-    EditThemeValidationView__m_toValidationInfoNode_1__pO = 0
+    EditThemeValidationView__m_toValidationInfoNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION EditThemeValidationView__m_getTransformInfoInterface_0&& (this AS _INTEGER64)

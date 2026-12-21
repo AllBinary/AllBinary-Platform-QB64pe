@@ -61,7 +61,7 @@ FUNCTION BasicProfileActionScriptInput__init_2&& (this AS _INTEGER64, p_label AS
             BasicProfileActionScriptInput__init_2 = 0
             EXIT FUNCTION
         END IF
-        l_inputTypeString = DomNodeHelper__s_getTextNodeValue_1__hO((l_actionNode))
+        l_inputTypeString = DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_actionNode))
         IF (jexc <> 0) THEN
             BasicProfileActionScriptInput__init_2 = 0
             EXIT FUNCTION
@@ -72,7 +72,7 @@ FUNCTION BasicProfileActionScriptInput__init_2&& (this AS _INTEGER64, p_label AS
             EXIT FUNCTION
         END IF
         IF (l_timeNode <> 0) THEN
-            l_delayString = DomNodeHelper__s_getTextNodeValue_1__hO((l_timeNode))
+            l_delayString = DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_timeNode))
             IF (jexc <> 0) THEN
                 BasicProfileActionScriptInput__init_2 = 0
                 EXIT FUNCTION
@@ -147,7 +147,7 @@ FUNCTION BasicProfileActionScriptInput__init_1&& (this AS _INTEGER64, p_label AS
             BasicProfileActionScriptInput__init_1 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setInputRobotInterface_1__hU((this), jm_get_1__hO((l_inputRobotFactory), jm_next_0((l_iterator))))
+        jdis = jm_setInputRobotInterface_1__hU((this), jm_get_1__hO__xString((l_inputRobotFactory), jm_next_0((l_iterator))))
         IF (jexc <> 0) THEN
             BasicProfileActionScriptInput__init_1 = 0
             EXIT FUNCTION
@@ -212,25 +212,25 @@ FUNCTION BasicProfileActionScriptInput__m_BasicProfileActionScriptInput_toHashMa
     BasicProfileActionScriptInput__m_BasicProfileActionScriptInput_toHashMap_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicProfileActionScriptInput__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION BasicProfileActionScriptInput__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_node AS _INTEGER64
     l_document = p_document
         l_node = ModDomHelper__s_createNodeWithValueNodes_3__hOSO((l_document), GenericProfileActionScriptInputData__sget_NAME, jm_BasicProfileActionScriptInput_toHashMap_0((this)))
         IF (jexc <> 0) THEN
-            BasicProfileActionScriptInput__m_toXmlNode_1__pO = 0
+            BasicProfileActionScriptInput__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        BasicProfileActionScriptInput__m_toXmlNode_1__pO = l_node
+        BasicProfileActionScriptInput__m_toXmlNode_1__pO__xDocument = l_node
         EXIT FUNCTION
-    BasicProfileActionScriptInput__m_toXmlNode_1__pO = 0
+    BasicProfileActionScriptInput__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicProfileActionScriptInput__m_setInputRobotInterface_1__pO&& (this AS _INTEGER64, p_inputRobotInterface AS _INTEGER64)
+FUNCTION BasicProfileActionScriptInput__m_setInputRobotInterface_1__pO__xInputRobotInterface&& (this AS _INTEGER64, p_inputRobotInterface AS _INTEGER64)
     DIM l_inputRobotInterface AS _INTEGER64
     l_inputRobotInterface = p_inputRobotInterface
         jdis = BasicProfileActionScriptInput__uset_inputRobotInterface((this), (l_inputRobotInterface))
-    BasicProfileActionScriptInput__m_setInputRobotInterface_1__pO = 0
+    BasicProfileActionScriptInput__m_setInputRobotInterface_1__pO__xInputRobotInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicProfileActionScriptInput__m_getInputRobotInterface_0&& (this AS _INTEGER64)

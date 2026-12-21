@@ -77,7 +77,7 @@ FUNCTION PickupLayer__init_7&& (this AS _INTEGER64, p_name AS _INTEGER64, p_remo
             PickupLayer__init_7 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_init_2__hOO((this), (l_pickedUpLayerInterfaceFactoryInterface), (l_animationInterface))
+        jdis = jm_init_2__hOO__xPickedUpLayerInterfaceFactoryInterface_Animation((this), (l_pickedUpLayerInterfaceFactoryInterface), (l_animationInterface))
         IF (jexc <> 0) THEN
             PickupLayer__init_7 = 0
             EXIT FUNCTION
@@ -97,7 +97,7 @@ FUNCTION PickupLayer__new_7&& (p_name AS _INTEGER64, p_remoteInfo AS _INTEGER64,
     PickupLayer__new_7 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PickupLayer__m_init_2__pOO&& (this AS _INTEGER64, p_pickedUpLayerInterfaceFactoryInterface AS _INTEGER64, p_animationInterface AS _INTEGER64)
+FUNCTION PickupLayer__m_init_2__pOO__xPickedUpLayerInterfaceFactoryInterface_Animation&& (this AS _INTEGER64, p_pickedUpLayerInterfaceFactoryInterface AS _INTEGER64, p_animationInterface AS _INTEGER64)
     DIM l_pickedUpLayerInterfaceFactoryInterface AS _INTEGER64
     DIM l_animationInterface AS _INTEGER64
     l_pickedUpLayerInterfaceFactoryInterface = p_pickedUpLayerInterfaceFactoryInterface
@@ -106,10 +106,10 @@ FUNCTION PickupLayer__m_init_2__pOO&& (this AS _INTEGER64, p_pickedUpLayerInterf
         jdis = PickupLayer__uset_animationInterface((this), (l_animationInterface))
         jdis = jm_setDestroyed_1__hZ((this), 0)
         IF (jexc <> 0) THEN
-            PickupLayer__m_init_2__pOO = 0
+            PickupLayer__m_init_2__pOO__xPickedUpLayerInterfaceFactoryInterface_Animation = 0
             EXIT FUNCTION
         END IF
-    PickupLayer__m_init_2__pOO = 0
+    PickupLayer__m_init_2__pOO__xPickedUpLayerInterfaceFactoryInterface_Animation = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PickupLayer__m_initXYZ_3__pIII&& (this AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64, p_z AS _INTEGER64)
@@ -127,7 +127,7 @@ FUNCTION PickupLayer__m_initXYZ_3__pIII&& (this AS _INTEGER64, p_x AS _INTEGER64
     PickupLayer__m_initXYZ_3__pIII = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PickupLayer__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION PickupLayer__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_viewPosition AS _INTEGER64
     DIM l_viewX AS _INTEGER64
@@ -135,28 +135,28 @@ FUNCTION PickupLayer__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGE
     l_graphics = p_graphics
         l_viewPosition = jm_getViewPosition_0((this))
         IF (jexc <> 0) THEN
-            PickupLayer__m_paint_1__pO = 0
+            PickupLayer__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_viewX = jm_getX_0((l_viewPosition))
         IF (jexc <> 0) THEN
-            PickupLayer__m_paint_1__pO = 0
+            PickupLayer__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_viewY = jm_getY_0((l_viewPosition))
         IF (jexc <> 0) THEN
-            PickupLayer__m_paint_1__pO = 0
+            PickupLayer__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_paintXY_3__hOII(PickupLayer__uget_animationInterface((this)), (l_graphics), (l_viewX), (l_viewY))
+        jdis = jm_paintXY_3__hOII__xGraphics_int_int(PickupLayer__uget_animationInterface((this)), (l_graphics), (l_viewX), (l_viewY))
         IF (jexc <> 0) THEN
-            PickupLayer__m_paint_1__pO = 0
+            PickupLayer__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    PickupLayer__m_paint_1__pO = 0
+    PickupLayer__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PickupLayer__m_paintThreed_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION PickupLayer__m_paintThreed_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_viewPosition AS _INTEGER64
     DIM l_viewX AS _INTEGER64
@@ -164,25 +164,25 @@ FUNCTION PickupLayer__m_paintThreed_1__pO&& (this AS _INTEGER64, p_graphics AS _
     l_graphics = p_graphics
         l_viewPosition = jm_getViewPosition_0((this))
         IF (jexc <> 0) THEN
-            PickupLayer__m_paintThreed_1__pO = 0
+            PickupLayer__m_paintThreed_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_viewX = jm_getX_0((l_viewPosition))
         IF (jexc <> 0) THEN
-            PickupLayer__m_paintThreed_1__pO = 0
+            PickupLayer__m_paintThreed_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_viewY = jm_getY_0((l_viewPosition))
         IF (jexc <> 0) THEN
-            PickupLayer__m_paintThreed_1__pO = 0
+            PickupLayer__m_paintThreed_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_paintThreedXYZ_4__hOIII(PickupLayer__uget_animationInterface((this)), (l_graphics), (l_viewX), (l_viewY), 3)
+        jdis = jm_paintThreedXYZ_4__hOIII__xGraphics_int_int_int(PickupLayer__uget_animationInterface((this)), (l_graphics), (l_viewX), (l_viewY), 3)
         IF (jexc <> 0) THEN
-            PickupLayer__m_paintThreed_1__pO = 0
+            PickupLayer__m_paintThreed_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    PickupLayer__m_paintThreed_1__pO = 0
+    PickupLayer__m_paintThreed_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PickupLayer__m_getPickedUpLayerInterfaceFactoryInterface_0&& (this AS _INTEGER64)
@@ -236,17 +236,17 @@ FUNCTION PickupLayer__m_getDamage_1__pI&& (this AS _INTEGER64, p_damageType AS _
     PickupLayer__m_getDamage_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PickupLayer__m_set_1__pO&& (this AS _INTEGER64, p_gl AS _INTEGER64)
+FUNCTION PickupLayer__m_set_1__pO__xGL&& (this AS _INTEGER64, p_gl AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     DIM l_openGLSurfaceChangedInterface AS _INTEGER64
     l_gl = p_gl
         l_openGLSurfaceChangedInterface = PickupLayer__uget_animationInterface((this))
-        jdis = jm_set_1__hO((l_openGLSurfaceChangedInterface), (l_gl))
+        jdis = jm_set_1__hO__xGL((l_openGLSurfaceChangedInterface), (l_gl))
         IF (jexc <> 0) THEN
-            PickupLayer__m_set_1__pO = 0
+            PickupLayer__m_set_1__pO__xGL = 0
             EXIT FUNCTION
         END IF
-    PickupLayer__m_set_1__pO = 0
+    PickupLayer__m_set_1__pO__xGL = 0
     EXIT FUNCTION
 END FUNCTION
 

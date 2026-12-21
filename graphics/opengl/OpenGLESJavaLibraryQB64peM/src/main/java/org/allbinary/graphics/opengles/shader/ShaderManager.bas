@@ -94,7 +94,7 @@ FUNCTION ShaderManager__new_2&& (p_GL_VERTEX_SHADER AS _INTEGER64, p_GL_FRAGMENT
     ShaderManager__new_2 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ShaderManager__m_load_4__pOSAI&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_resource AS _INTEGER64, p_shaderAsStringArray AS _INTEGER64, p_shaderType AS _INTEGER64)
+FUNCTION ShaderManager__m_load_4__pOSAI__xGL10_String_StringA_int&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_resource AS _INTEGER64, p_shaderAsStringArray AS _INTEGER64, p_shaderType AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     DIM l_resource AS _INTEGER64
     DIM l_shaderAsStringArray AS _INTEGER64
@@ -103,12 +103,12 @@ FUNCTION ShaderManager__m_load_4__pOSAI&& (this AS _INTEGER64, p_gl AS _INTEGER6
     l_resource = p_resource
     l_shaderAsStringArray = p_shaderAsStringArray
     l_shaderType = p_shaderType
-        ShaderManager__m_load_4__pOSAI = (-1)
+        ShaderManager__m_load_4__pOSAI__xGL10_String_StringA_int = (-1)
         EXIT FUNCTION
-    ShaderManager__m_load_4__pOSAI = 0
+    ShaderManager__m_load_4__pOSAI__xGL10_String_StringA_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ShaderManager__m_loadShader_4__pOSOI&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_resource AS _INTEGER64, p_stringList AS _INTEGER64, p_shaderType AS _INTEGER64)
+FUNCTION ShaderManager__m_loadShader_4__pOSOI__xGL10_String_BasicArrayList_int&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_resource AS _INTEGER64, p_stringList AS _INTEGER64, p_shaderType AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     DIM l_resource AS _INTEGER64
     DIM l_stringList AS _INTEGER64
@@ -117,9 +117,9 @@ FUNCTION ShaderManager__m_loadShader_4__pOSOI&& (this AS _INTEGER64, p_gl AS _IN
     l_resource = p_resource
     l_stringList = p_stringList
     l_shaderType = p_shaderType
-        ShaderManager__m_loadShader_4__pOSOI = (-1)
+        ShaderManager__m_loadShader_4__pOSOI__xGL10_String_BasicArrayList_int = (-1)
         EXIT FUNCTION
-    ShaderManager__m_loadShader_4__pOSOI = 0
+    ShaderManager__m_loadShader_4__pOSOI__xGL10_String_BasicArrayList_int = 0
     EXIT FUNCTION
 END FUNCTION
 

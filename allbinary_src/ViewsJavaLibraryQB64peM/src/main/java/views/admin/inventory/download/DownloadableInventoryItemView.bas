@@ -147,13 +147,13 @@ FUNCTION DownloadableInventoryItemView__m_addDomNodeInterfaces_0&& (this AS _INT
             EXIT FUNCTION
         END IF
         IF (DownloadableInventoryItemView__uget_downloadableItem((this)) <> 0) THEN
-            jdis = jm_add_1__hO((l_vector), DownloadableItemView__new_1(DownloadableInventoryItemView__uget_downloadableItem((this))))
+            jdis = jm_add_1__hO__xDownloadableItemView((l_vector), DownloadableItemView__new_1(DownloadableInventoryItemView__uget_downloadableItem((this))))
             IF (jexc <> 0) THEN
                 DownloadableInventoryItemView__m_addDomNodeInterfaces_0 = 0
                 EXIT FUNCTION
             END IF
         END IF
-        jdis = jm_addDomNodeInterface_1__hO((this), BasicItemView__new_2(DownloadableInventoryItemView__uget_itemInterface((this)), (l_vector)))
+        jdis = jm_addDomNodeInterface_1__hO__xBasicItemView((this), BasicItemView__new_2(DownloadableInventoryItemView__uget_itemInterface((this)), (l_vector)))
         IF (jexc <> 0) THEN
             DownloadableInventoryItemView__m_addDomNodeInterfaces_0 = 0
             EXIT FUNCTION
@@ -195,7 +195,7 @@ FUNCTION DownloadableInventoryItemView__m_view_0&& (this AS _INTEGER64)
     DownloadableInventoryItemView__m_view_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DownloadableInventoryItemView__m_processFile_1__pO&& (this AS _INTEGER64, p_fileItem AS _INTEGER64)
+FUNCTION DownloadableInventoryItemView__m_processFile_1__pO__xFileItem&& (this AS _INTEGER64, p_fileItem AS _INTEGER64)
     DIM l_fileItem AS _INTEGER64
     DIM l_fileName AS _INTEGER64
     DIM l_fullPath AS _INTEGER64
@@ -206,73 +206,73 @@ FUNCTION DownloadableInventoryItemView__m_processFile_1__pO&& (this AS _INTEGER6
     l_fileItem = p_fileItem
         l_fileName = jm_getName_0((l_fileItem))
         IF (jexc <> 0) THEN
-            DownloadableInventoryItemView__m_processFile_1__pO = 0
+            DownloadableInventoryItemView__m_processFile_1__pO__xFileItem = 0
             EXIT FUNCTION
         END IF
         l_fullPath = jm_getItemFilePath_0((this))
         IF (jexc <> 0) THEN
-            DownloadableInventoryItemView__m_processFile_1__pO = 0
+            DownloadableInventoryItemView__m_processFile_1__pO__xFileItem = 0
             EXIT FUNCTION
         END IF
         l_itemResourceFile = AbFile__s_createAbFile_1__hS((l_fullPath))
         IF (jexc <> 0) THEN
-            DownloadableInventoryItemView__m_processFile_1__pO = 0
+            DownloadableInventoryItemView__m_processFile_1__pO__xFileItem = 0
             EXIT FUNCTION
         END IF
         jdis = jm_mkdir_0((l_itemResourceFile))
         IF (jexc <> 0) THEN
-            DownloadableInventoryItemView__m_processFile_1__pO = 0
+            DownloadableInventoryItemView__m_processFile_1__pO__xFileItem = 0
             EXIT FUNCTION
         END IF
         l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            DownloadableInventoryItemView__m_processFile_1__pO = 0
+            DownloadableInventoryItemView__m_processFile_1__pO__xFileItem = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), (l_fullPath))
         IF (jexc <> 0) THEN
-            DownloadableInventoryItemView__m_processFile_1__pO = 0
+            DownloadableInventoryItemView__m_processFile_1__pO__xFileItem = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), (l_fileName))
         IF (jexc <> 0) THEN
-            DownloadableInventoryItemView__m_processFile_1__pO = 0
+            DownloadableInventoryItemView__m_processFile_1__pO__xFileItem = 0
             EXIT FUNCTION
         END IF
         jdis = jm_putF_3__hSOS(DownloadableInventoryItemView__uget_logUtil((this)), jr_concat(jr_str("FileName: "), (l_fileName)), (this), jr_str("processFile()"))
         IF (jexc <> 0) THEN
-            DownloadableInventoryItemView__m_processFile_1__pO = 0
+            DownloadableInventoryItemView__m_processFile_1__pO__xFileItem = 0
             EXIT FUNCTION
         END IF
         l_file = AbFile__s_createAbFile_1__hS(jm_toString_0((l_stringBuffer)))
         IF (jexc <> 0) THEN
-            DownloadableInventoryItemView__m_processFile_1__pO = 0
+            DownloadableInventoryItemView__m_processFile_1__pO__xFileItem = 0
             EXIT FUNCTION
         END IF
         jdis = jm_putF_3__hSOS(DownloadableInventoryItemView__uget_logUtil((this)), jm_getPath_0((l_file)), (this), jr_str("processFiles()"))
         IF (jexc <> 0) THEN
-            DownloadableInventoryItemView__m_processFile_1__pO = 0
+            DownloadableInventoryItemView__m_processFile_1__pO__xFileItem = 0
             EXIT FUNCTION
         END IF
         jdis = jm_createNewFile_0((l_file))
         IF (jexc <> 0) THEN
-            DownloadableInventoryItemView__m_processFile_1__pO = 0
+            DownloadableInventoryItemView__m_processFile_1__pO__xFileItem = 0
             EXIT FUNCTION
         END IF
         l_byteArray = jm_get_0((l_fileItem))
         IF (jexc <> 0) THEN
-            DownloadableInventoryItemView__m_processFile_1__pO = 0
+            DownloadableInventoryItemView__m_processFile_1__pO__xFileItem = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_write_2__hOO(FileUtil__s_getInstance_0, ByteArrayInputStream__new_1((l_byteArray)), (l_file))
+        jdis = jm_write_2__hOO__xByteArrayInputStream_AbFile(FileUtil__s_getInstance_0, ByteArrayInputStream__new_1((l_byteArray)), (l_file))
         IF (jexc <> 0) THEN
-            DownloadableInventoryItemView__m_processFile_1__pO = 0
+            DownloadableInventoryItemView__m_processFile_1__pO__xFileItem = 0
             EXIT FUNCTION
         END IF
-    DownloadableInventoryItemView__m_processFile_1__pO = 0
+    DownloadableInventoryItemView__m_processFile_1__pO__xFileItem = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DownloadableInventoryItemView__m_unzip_1__pO&& (this AS _INTEGER64, p_fileItem AS _INTEGER64)
+FUNCTION DownloadableInventoryItemView__m_unzip_1__pO__xFileItem&& (this AS _INTEGER64, p_fileItem AS _INTEGER64)
     DIM l_fileItem AS _INTEGER64
     DIM l_fileName AS _INTEGER64
     DIM l_fullPath AS _INTEGER64
@@ -281,50 +281,50 @@ FUNCTION DownloadableInventoryItemView__m_unzip_1__pO&& (this AS _INTEGER64, p_f
     l_fileItem = p_fileItem
         l_fileName = jm_getName_0((l_fileItem))
         IF (jexc <> 0) THEN
-            DownloadableInventoryItemView__m_unzip_1__pO = 0
+            DownloadableInventoryItemView__m_unzip_1__pO__xFileItem = 0
             EXIT FUNCTION
         END IF
         l_fullPath = jm_getItemFilePath_0((this))
         IF (jexc <> 0) THEN
-            DownloadableInventoryItemView__m_unzip_1__pO = 0
+            DownloadableInventoryItemView__m_unzip_1__pO__xFileItem = 0
             EXIT FUNCTION
         END IF
         l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            DownloadableInventoryItemView__m_unzip_1__pO = 0
+            DownloadableInventoryItemView__m_unzip_1__pO__xFileItem = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), (l_fullPath))
         IF (jexc <> 0) THEN
-            DownloadableInventoryItemView__m_unzip_1__pO = 0
+            DownloadableInventoryItemView__m_unzip_1__pO__xFileItem = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), (l_fileName))
         IF (jexc <> 0) THEN
-            DownloadableInventoryItemView__m_unzip_1__pO = 0
+            DownloadableInventoryItemView__m_unzip_1__pO__xFileItem = 0
             EXIT FUNCTION
         END IF
         jdis = jm_putF_3__hSOS(DownloadableInventoryItemView__uget_logUtil((this)), jr_concat(jr_str("FileName: "), (l_fileName)), (this), jr_str("unzip()"))
         IF (jexc <> 0) THEN
-            DownloadableInventoryItemView__m_unzip_1__pO = 0
+            DownloadableInventoryItemView__m_unzip_1__pO__xFileItem = 0
             EXIT FUNCTION
         END IF
         l_file = AbFile__s_createAbFile_1__hS(jm_toString_0((l_stringBuffer)))
         IF (jexc <> 0) THEN
-            DownloadableInventoryItemView__m_unzip_1__pO = 0
+            DownloadableInventoryItemView__m_unzip_1__pO__xFileItem = 0
             EXIT FUNCTION
         END IF
         jdis = jm_putF_3__hSOS(DownloadableInventoryItemView__uget_logUtil((this)), jm_getPath_0((l_file)), (this), jr_str("unzip()"))
         IF (jexc <> 0) THEN
-            DownloadableInventoryItemView__m_unzip_1__pO = 0
+            DownloadableInventoryItemView__m_unzip_1__pO__xFileItem = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_unzip_3__hSOS(ZipFileUtil__s_getInstance_0, (l_fullPath), (l_file), (l_fileName))
+        jdis = jm_unzip_3__hSOS__xString_AbFile_String(ZipFileUtil__s_getInstance_0, (l_fullPath), (l_file), (l_fileName))
         IF (jexc <> 0) THEN
-            DownloadableInventoryItemView__m_unzip_1__pO = 0
+            DownloadableInventoryItemView__m_unzip_1__pO__xFileItem = 0
             EXIT FUNCTION
         END IF
-    DownloadableInventoryItemView__m_unzip_1__pO = 0
+    DownloadableInventoryItemView__m_unzip_1__pO__xFileItem = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DownloadableInventoryItemView__m_getItemFilePath_0&& (this AS _INTEGER64)
@@ -391,11 +391,11 @@ FUNCTION DownloadableInventoryItemView__m_getItemFilePath_0&& (this AS _INTEGER6
     DownloadableInventoryItemView__m_getItemFilePath_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DownloadableInventoryItemView__m_setRequestHashMap_1__pO&& (this AS _INTEGER64, p_requestHashMap AS _INTEGER64)
+FUNCTION DownloadableInventoryItemView__m_setRequestHashMap_1__pO__xHashMap&& (this AS _INTEGER64, p_requestHashMap AS _INTEGER64)
     DIM l_requestHashMap AS _INTEGER64
     l_requestHashMap = p_requestHashMap
         jdis = DownloadableInventoryItemView__uset_requestHashMap((this), (l_requestHashMap))
-    DownloadableInventoryItemView__m_setRequestHashMap_1__pO = 0
+    DownloadableInventoryItemView__m_setRequestHashMap_1__pO__xHashMap = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DownloadableInventoryItemView__m_getRequestHashMap_0&& (this AS _INTEGER64)

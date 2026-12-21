@@ -78,14 +78,14 @@ FUNCTION SpecialItemsRequestHelperFactory__new_0&&
     SpecialItemsRequestHelperFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SpecialItemsRequestHelperFactory__m_getInstance_2__pOO&& (this AS _INTEGER64, p_hashMap AS _INTEGER64, p_pageContext AS _INTEGER64)
+FUNCTION SpecialItemsRequestHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext&& (this AS _INTEGER64, p_hashMap AS _INTEGER64, p_pageContext AS _INTEGER64)
     DIM l_hashMap AS _INTEGER64
     DIM l_pageContext AS _INTEGER64
     l_hashMap = p_hashMap
     l_pageContext = p_pageContext
-        SpecialItemsRequestHelperFactory__m_getInstance_2__pOO = HelperFactory__s_getInstance_4__hSSOO(SpecialItemsRequestHelperFactory__uget_FACTORYNAME((this)), SpecialItemsRequestHelperFactory__uget_CLASSNAME((this)), (l_hashMap), (l_pageContext))
+        SpecialItemsRequestHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = HelperFactory__s_getInstance_4__hSSOO__xString_String_HashMap_PageContext(SpecialItemsRequestHelperFactory__uget_FACTORYNAME((this)), SpecialItemsRequestHelperFactory__uget_CLASSNAME((this)), (l_hashMap), (l_pageContext))
         EXIT FUNCTION
-    SpecialItemsRequestHelperFactory__m_getInstance_2__pOO = 0
+    SpecialItemsRequestHelperFactory__m_getInstance_2__pOO__xHashMap_PageContext = 0
     EXIT FUNCTION
 END FUNCTION
 

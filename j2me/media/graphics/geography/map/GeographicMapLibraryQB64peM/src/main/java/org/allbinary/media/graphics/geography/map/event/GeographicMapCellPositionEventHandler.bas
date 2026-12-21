@@ -78,17 +78,17 @@ FUNCTION GeographicMapCellPositionEventHandler__new_0&&
     GeographicMapCellPositionEventHandler__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GeographicMapCellPositionEventHandler__m_addListener_1__pO&& (this AS _INTEGER64, p_miniMapLayer AS _INTEGER64)
+FUNCTION GeographicMapCellPositionEventHandler__m_addListener_1__pO__xMiniMapLayer&& (this AS _INTEGER64, p_miniMapLayer AS _INTEGER64)
     DIM l_miniMapLayer AS _INTEGER64
     l_miniMapLayer = p_miniMapLayer
-        IF (jnot(jm_contains_1__hO(GeographicMapCellPositionEventHandler__uget_list((this)), (l_miniMapLayer))) <> 0) THEN
-            jdis = jm_add_1__hO(GeographicMapCellPositionEventHandler__uget_list((this)), (l_miniMapLayer))
+        IF (jnot(jm_contains_1__hO__xMiniMapLayer(GeographicMapCellPositionEventHandler__uget_list((this)), (l_miniMapLayer))) <> 0) THEN
+            jdis = jm_add_1__hO__xMiniMapLayer(GeographicMapCellPositionEventHandler__uget_list((this)), (l_miniMapLayer))
             IF (jexc <> 0) THEN
-                GeographicMapCellPositionEventHandler__m_addListener_1__pO = 0
+                GeographicMapCellPositionEventHandler__m_addListener_1__pO__xMiniMapLayer = 0
                 EXIT FUNCTION
             END IF
         END IF
-    GeographicMapCellPositionEventHandler__m_addListener_1__pO = 0
+    GeographicMapCellPositionEventHandler__m_addListener_1__pO__xMiniMapLayer = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GeographicMapCellPositionEventHandler__m_removeAllListeners_0&& (this AS _INTEGER64)
@@ -105,23 +105,23 @@ FUNCTION GeographicMapCellPositionEventHandler__m_removeAllListeners_0&& (this A
     GeographicMapCellPositionEventHandler__m_removeAllListeners_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GeographicMapCellPositionEventHandler__m_removeListener_1__pO&& (this AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
+FUNCTION GeographicMapCellPositionEventHandler__m_removeListener_1__pO__xEventListenerInterface&& (this AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
     DIM l_eventListenerInterface AS _INTEGER64
     l_eventListenerInterface = p_eventListenerInterface
-        jdis = jm_remove_1__hO(GeographicMapCellPositionEventHandler__uget_list((this)), (l_eventListenerInterface))
+        jdis = jm_remove_1__hO__xEventListenerInterface(GeographicMapCellPositionEventHandler__uget_list((this)), (l_eventListenerInterface))
         IF (jexc <> 0) THEN
-            GeographicMapCellPositionEventHandler__m_removeListener_1__pO = 0
+            GeographicMapCellPositionEventHandler__m_removeListener_1__pO__xEventListenerInterface = 0
             EXIT FUNCTION
         END IF
-        jdis = BasicEventHandler__m_removeListener_1__hO((this), (l_eventListenerInterface))
+        jdis = BasicEventHandler__m_removeListener_1__hO__xEventListenerInterface((this), (l_eventListenerInterface))
         IF (jexc <> 0) THEN
-            GeographicMapCellPositionEventHandler__m_removeListener_1__pO = 0
+            GeographicMapCellPositionEventHandler__m_removeListener_1__pO__xEventListenerInterface = 0
             EXIT FUNCTION
         END IF
-    GeographicMapCellPositionEventHandler__m_removeListener_1__pO = 0
+    GeographicMapCellPositionEventHandler__m_removeListener_1__pO__xEventListenerInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GeographicMapCellPositionEventHandler__m_fireEvent_1__pO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
+FUNCTION GeographicMapCellPositionEventHandler__m_fireEvent_1__pO__xAllBinaryEventObject&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     DIM l_index AS _INTEGER64
     DIM jfirst_N70533 AS _INTEGER64
@@ -141,7 +141,7 @@ FUNCTION GeographicMapCellPositionEventHandler__m_fireEvent_1__pO&& (this AS _IN
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_onGeographicMapCellPositionEvent_1__hO((l_miniMapLayer), (l_eventObject))
+                jdis = jm_onGeographicMapCellPositionEvent_1__hO__xGeographicMapCellPositionEvent((l_miniMapLayer), (l_eventObject))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -160,18 +160,18 @@ FUNCTION GeographicMapCellPositionEventHandler__m_fireEvent_1__pO&& (this AS _IN
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            GeographicMapCellPositionEventHandler__m_fireEvent_1__pO = 0
+            GeographicMapCellPositionEventHandler__m_fireEvent_1__pO__xAllBinaryEventObject = 0
             EXIT FUNCTION
         END IF
-        jdis = BasicEventHandler__m_fireEvent_1__hO((this), (l_eventObject))
+        jdis = BasicEventHandler__m_fireEvent_1__hO__xAllBinaryEventObject((this), (l_eventObject))
         IF (jexc <> 0) THEN
-            GeographicMapCellPositionEventHandler__m_fireEvent_1__pO = 0
+            GeographicMapCellPositionEventHandler__m_fireEvent_1__pO__xAllBinaryEventObject = 0
             EXIT FUNCTION
         END IF
-    GeographicMapCellPositionEventHandler__m_fireEvent_1__pO = 0
+    GeographicMapCellPositionEventHandler__m_fireEvent_1__pO__xAllBinaryEventObject = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GeographicMapCellPositionEventHandler__m_fireRemoveEvent_1__pO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
+FUNCTION GeographicMapCellPositionEventHandler__m_fireRemoveEvent_1__pO__xAllBinaryEventObject&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     DIM l_list AS _INTEGER64
     DIM l_index AS _INTEGER64
@@ -197,7 +197,7 @@ FUNCTION GeographicMapCellPositionEventHandler__m_fireRemoveEvent_1__pO&& (this 
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_onRemoveGeographicMapCellPositionEvent_1__hO((l_miniMapLayer), (l_eventObject))
+                jdis = jm_onRemoveGeographicMapCellPositionEvent_1__hO__xGeographicMapCellPositionEvent((l_miniMapLayer), (l_eventObject))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -216,14 +216,14 @@ FUNCTION GeographicMapCellPositionEventHandler__m_fireRemoveEvent_1__pO&& (this 
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            GeographicMapCellPositionEventHandler__m_fireRemoveEvent_1__pO = 0
+            GeographicMapCellPositionEventHandler__m_fireRemoveEvent_1__pO__xAllBinaryEventObject = 0
             EXIT FUNCTION
         END IF
         l_eventListenerInterface = 0
         l_geographicMapCellPositionEventListenerInterface = 0
         l_size = jm_size_0((l_list))
         IF (jexc <> 0) THEN
-            GeographicMapCellPositionEventHandler__m_fireRemoveEvent_1__pO = 0
+            GeographicMapCellPositionEventHandler__m_fireRemoveEvent_1__pO__xAllBinaryEventObject = 0
             EXIT FUNCTION
         END IF
         
@@ -243,7 +243,7 @@ FUNCTION GeographicMapCellPositionEventHandler__m_fireRemoveEvent_1__pO&& (this 
                     EXIT DO
                 END IF
                 l_geographicMapCellPositionEventListenerInterface = (l_eventListenerInterface)
-                jdis = jm_onRemoveGeographicMapCellPositionEvent_1__hO((l_geographicMapCellPositionEventListenerInterface), (l_eventObject))
+                jdis = jm_onRemoveGeographicMapCellPositionEvent_1__hO__xGeographicMapCellPositionEvent((l_geographicMapCellPositionEventListenerInterface), (l_eventObject))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -262,25 +262,25 @@ FUNCTION GeographicMapCellPositionEventHandler__m_fireRemoveEvent_1__pO&& (this 
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            GeographicMapCellPositionEventHandler__m_fireRemoveEvent_1__pO = 0
+            GeographicMapCellPositionEventHandler__m_fireRemoveEvent_1__pO__xAllBinaryEventObject = 0
             EXIT FUNCTION
         END IF
-    GeographicMapCellPositionEventHandler__m_fireRemoveEvent_1__pO = 0
+    GeographicMapCellPositionEventHandler__m_fireRemoveEvent_1__pO__xAllBinaryEventObject = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GeographicMapCellPositionEventHandler__m_process_2__pOO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
+FUNCTION GeographicMapCellPositionEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface&& (this AS _INTEGER64, p_eventObject AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     DIM l_eventListenerInterface AS _INTEGER64
     DIM l_geographicMapCellPositionEventListenerInterface AS _INTEGER64
     l_eventObject = p_eventObject
     l_eventListenerInterface = p_eventListenerInterface
         l_geographicMapCellPositionEventListenerInterface = (l_eventListenerInterface)
-        jdis = jm_onGeographicMapCellPositionEvent_1__hO((l_geographicMapCellPositionEventListenerInterface), (l_eventObject))
+        jdis = jm_onGeographicMapCellPositionEvent_1__hO__xGeographicMapCellPositionEvent((l_geographicMapCellPositionEventListenerInterface), (l_eventObject))
         IF (jexc <> 0) THEN
-            GeographicMapCellPositionEventHandler__m_process_2__pOO = 0
+            GeographicMapCellPositionEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface = 0
             EXIT FUNCTION
         END IF
-    GeographicMapCellPositionEventHandler__m_process_2__pOO = 0
+    GeographicMapCellPositionEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

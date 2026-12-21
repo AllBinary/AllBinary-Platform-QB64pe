@@ -79,17 +79,17 @@ FUNCTION MetasValidation__init_1&& (this AS _INTEGER64, p_storeName AS _INTEGER6
             MetasValidation__init_1 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_add_1__hO(MetasValidation__uget_metaValidationVector((this)), (l_keywordsMetaValidation))
+        jdis = jm_add_1__hO__xMetaValidation(MetasValidation__uget_metaValidationVector((this)), (l_keywordsMetaValidation))
         IF (jexc <> 0) THEN
             MetasValidation__init_1 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_add_1__hO(MetasValidation__uget_metaValidationVector((this)), (l_abstractMetaValidation))
+        jdis = jm_add_1__hO__xMetaValidation(MetasValidation__uget_metaValidationVector((this)), (l_abstractMetaValidation))
         IF (jexc <> 0) THEN
             MetasValidation__init_1 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_add_1__hO(MetasValidation__uget_metaValidationVector((this)), (l_descriptionMetaValidation))
+        jdis = jm_add_1__hO__xMetaValidation(MetasValidation__uget_metaValidationVector((this)), (l_descriptionMetaValidation))
         IF (jexc <> 0) THEN
             MetasValidation__init_1 = 0
             EXIT FUNCTION
@@ -205,15 +205,15 @@ FUNCTION MetasValidation__m_toValidationInfoDoc_0&& (this AS _INTEGER64)
     MetasValidation__m_toValidationInfoDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MetasValidation__m_toValidationInfoNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION MetasValidation__m_toValidationInfoNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-        MetasValidation__m_toValidationInfoNode_1__pO = 0
+        MetasValidation__m_toValidationInfoNode_1__pO__xDocument = 0
         EXIT FUNCTION
-    MetasValidation__m_toValidationInfoNode_1__pO = 0
+    MetasValidation__m_toValidationInfoNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MetasValidation__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION MetasValidation__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_node AS _INTEGER64
     DIM l_metaArray AS _INTEGER64
@@ -224,12 +224,12 @@ FUNCTION MetasValidation__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS
     l_document = p_document
         l_node = jm_createElement_1__hS((l_document), jgetf_NAME(HtmlMetasData__s_getInstance_0))
         IF (jexc <> 0) THEN
-            MetasValidation__m_toXmlNode_1__pO = 0
+            MetasValidation__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        l_metaArray = jm_toArrayType_1__hA(MetasValidation__uget_metaValidationVector((this)), jr_newArray(jm_size_0(MetasValidation__uget_metaValidationVector((this)))))
+        l_metaArray = jm_toArrayType_1__hA__xMetaValidationA(MetasValidation__uget_metaValidationVector((this)), jr_newArray(jm_size_0(MetasValidation__uget_metaValidationVector((this)))))
         IF (jexc <> 0) THEN
-            MetasValidation__m_toXmlNode_1__pO = 0
+            MetasValidation__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_metaArray))
@@ -248,18 +248,18 @@ FUNCTION MetasValidation__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO((l_metaValidation), (l_document)))
+            jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO__xDocument((l_metaValidation), (l_document)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            MetasValidation__m_toXmlNode_1__pO = 0
+            MetasValidation__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        MetasValidation__m_toXmlNode_1__pO = l_node
+        MetasValidation__m_toXmlNode_1__pO__xDocument = l_node
         EXIT FUNCTION
-    MetasValidation__m_toXmlNode_1__pO = 0
+    MetasValidation__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 

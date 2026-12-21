@@ -45,7 +45,7 @@ FUNCTION FtpConfigurationView__init_1&& (this AS _INTEGER64, p_node AS _INTEGER6
         EXIT FUNCTION
     END IF
     jdis = FtpConfigurationView__initFields((this))
-        jdis = jm_setFtpConfigurationInterface_1__hO((this), FtpConfiguration__new_0)
+        jdis = jm_setFtpConfigurationInterface_1__hO__xFtpConfigurationInterface((this), FtpConfiguration__new_0)
         IF (jexc <> 0) THEN
             FtpConfigurationView__init_1 = 0
             EXIT FUNCTION
@@ -55,7 +55,7 @@ FUNCTION FtpConfigurationView__init_1&& (this AS _INTEGER64, p_node AS _INTEGER6
             FtpConfigurationView__init_1 = 0
             EXIT FUNCTION
         END IF
-        l_server = DomNodeHelper__s_getTextNodeValue_2__hSO(FtpConfigurationData__sget_SERVER, (l_chileNodeList))
+        l_server = DomNodeHelper__s_getTextNodeValue_2__hSO__xString_NodeList(FtpConfigurationData__sget_SERVER, (l_chileNodeList))
         IF (jexc <> 0) THEN
             FtpConfigurationView__init_1 = 0
             EXIT FUNCTION
@@ -65,7 +65,7 @@ FUNCTION FtpConfigurationView__init_1&& (this AS _INTEGER64, p_node AS _INTEGER6
             FtpConfigurationView__init_1 = 0
             EXIT FUNCTION
         END IF
-        l_userName = DomNodeHelper__s_getTextNodeValue_2__hSO(FtpConfigurationData__sget_USERNAME, (l_chileNodeList))
+        l_userName = DomNodeHelper__s_getTextNodeValue_2__hSO__xString_NodeList(FtpConfigurationData__sget_USERNAME, (l_chileNodeList))
         IF (jexc <> 0) THEN
             FtpConfigurationView__init_1 = 0
             EXIT FUNCTION
@@ -75,7 +75,7 @@ FUNCTION FtpConfigurationView__init_1&& (this AS _INTEGER64, p_node AS _INTEGER6
             FtpConfigurationView__init_1 = 0
             EXIT FUNCTION
         END IF
-        l_password = DomNodeHelper__s_getTextNodeValue_2__hSO(FtpConfigurationData__sget_PASSWORD, (l_chileNodeList))
+        l_password = DomNodeHelper__s_getTextNodeValue_2__hSO__xString_NodeList(FtpConfigurationData__sget_PASSWORD, (l_chileNodeList))
         IF (jexc <> 0) THEN
             FtpConfigurationView__init_1 = 0
             EXIT FUNCTION
@@ -85,7 +85,7 @@ FUNCTION FtpConfigurationView__init_1&& (this AS _INTEGER64, p_node AS _INTEGER6
             FtpConfigurationView__init_1 = 0
             EXIT FUNCTION
         END IF
-        l_path = DomNodeHelper__s_getTextNodeValue_2__hSO(FtpConfigurationData__sget_PATH, (l_chileNodeList))
+        l_path = DomNodeHelper__s_getTextNodeValue_2__hSO__xString_NodeList(FtpConfigurationData__sget_PATH, (l_chileNodeList))
         IF (jexc <> 0) THEN
             FtpConfigurationView__init_1 = 0
             EXIT FUNCTION
@@ -119,7 +119,7 @@ FUNCTION FtpConfigurationView__init_b_1&& (this AS _INTEGER64, p_ftpConfiguratio
         EXIT FUNCTION
     END IF
     jdis = FtpConfigurationView__initFields((this))
-        jdis = jm_setFtpConfigurationInterface_1__hO((this), (l_ftpConfigurationInterface))
+        jdis = jm_setFtpConfigurationInterface_1__hO__xFtpConfigurationInterface((this), (l_ftpConfigurationInterface))
         IF (jexc <> 0) THEN
             FtpConfigurationView__init_b_1 = 0
             EXIT FUNCTION
@@ -139,7 +139,7 @@ FUNCTION FtpConfigurationView__new_b_1&& (p_ftpConfigurationInterface AS _INTEGE
     FtpConfigurationView__new_b_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION FtpConfigurationView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION FtpConfigurationView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_ftpConfigurationMapping AS _INTEGER64
     DIM l_hashMap AS _INTEGER64
@@ -147,22 +147,22 @@ FUNCTION FtpConfigurationView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_docume
     l_document = p_document
         l_ftpConfigurationMapping = FtpConfigurationMapping__new_1(jm_getFtpConfigurationInterface_0((this)))
         IF (jexc <> 0) THEN
-            FtpConfigurationView__m_toXmlNode_1__pO = 0
+            FtpConfigurationView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_hashMap = jm_toHashMap_0((l_ftpConfigurationMapping))
         IF (jexc <> 0) THEN
-            FtpConfigurationView__m_toXmlNode_1__pO = 0
+            FtpConfigurationView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        l_node = ModDomHelper__s_createNameValueNodes_3__hOSO((l_document), FtpConfigurationData__sget_NAME, (l_hashMap))
+        l_node = ModDomHelper__s_createNameValueNodes_3__hOSO__xDocument_String_HashMap((l_document), FtpConfigurationData__sget_NAME, (l_hashMap))
         IF (jexc <> 0) THEN
-            FtpConfigurationView__m_toXmlNode_1__pO = 0
+            FtpConfigurationView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        FtpConfigurationView__m_toXmlNode_1__pO = l_node
+        FtpConfigurationView__m_toXmlNode_1__pO__xDocument = l_node
         EXIT FUNCTION
-    FtpConfigurationView__m_toXmlNode_1__pO = 0
+    FtpConfigurationView__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION FtpConfigurationView__m_getFtpConfigurationInterface_0&& (this AS _INTEGER64)
@@ -171,11 +171,11 @@ FUNCTION FtpConfigurationView__m_getFtpConfigurationInterface_0&& (this AS _INTE
     FtpConfigurationView__m_getFtpConfigurationInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION FtpConfigurationView__m_setFtpConfigurationInterface_1__pO&& (this AS _INTEGER64, p_ftpConfigurationInterface AS _INTEGER64)
+FUNCTION FtpConfigurationView__m_setFtpConfigurationInterface_1__pO__xFtpConfigurationInterface&& (this AS _INTEGER64, p_ftpConfigurationInterface AS _INTEGER64)
     DIM l_ftpConfigurationInterface AS _INTEGER64
     l_ftpConfigurationInterface = p_ftpConfigurationInterface
         jdis = FtpConfigurationView__uset_ftpConfigurationInterface((this), (l_ftpConfigurationInterface))
-    FtpConfigurationView__m_setFtpConfigurationInterface_1__pO = 0
+    FtpConfigurationView__m_setFtpConfigurationInterface_1__pO__xFtpConfigurationInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

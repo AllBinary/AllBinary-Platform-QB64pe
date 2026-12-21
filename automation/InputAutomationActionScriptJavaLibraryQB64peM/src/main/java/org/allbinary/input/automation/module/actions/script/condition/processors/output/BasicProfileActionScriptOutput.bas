@@ -80,18 +80,18 @@ FUNCTION BasicProfileActionScriptOutput__new_1&& (p_label AS _INTEGER64)
     BasicProfileActionScriptOutput__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicProfileActionScriptOutput__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION BasicProfileActionScriptOutput__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_node AS _INTEGER64
     l_document = p_document
         l_node = jm_createElement_1__hS((l_document), GenericProfileActionScriptOutputData__sget_NAME)
         IF (jexc <> 0) THEN
-            BasicProfileActionScriptOutput__m_toXmlNode_1__pO = 0
+            BasicProfileActionScriptOutput__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        BasicProfileActionScriptOutput__m_toXmlNode_1__pO = l_node
+        BasicProfileActionScriptOutput__m_toXmlNode_1__pO__xDocument = l_node
         EXIT FUNCTION
-    BasicProfileActionScriptOutput__m_toXmlNode_1__pO = 0
+    BasicProfileActionScriptOutput__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 

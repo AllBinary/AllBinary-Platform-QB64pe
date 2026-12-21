@@ -64,7 +64,7 @@ FUNCTION GameNotificationEvent__init_5&& (this AS _INTEGER64, p_anyType AS _INTE
             EXIT FUNCTION
         END IF
         jdis = GameNotificationEvent__uset_seconds((this), (l_seconds))
-        jdis = jm_setBasicColorP_1__hO((this), (l_basicColor))
+        jdis = jm_setBasicColorP_1__hO__xBasicColor((this), (l_basicColor))
         IF (jexc <> 0) THEN
             GameNotificationEvent__init_5 = 0
             EXIT FUNCTION
@@ -116,11 +116,11 @@ FUNCTION GameNotificationEvent__m_setString_1__pS&& (this AS _INTEGER64, p_strin
     GameNotificationEvent__m_setString_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameNotificationEvent__m_setBasicColorP_1__pO&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
+FUNCTION GameNotificationEvent__m_setBasicColorP_1__pO__xBasicColor&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
     DIM l_basicColor AS _INTEGER64
     l_basicColor = p_basicColor
         jdis = GameNotificationEvent__uset_basicColor((this), (l_basicColor))
-    GameNotificationEvent__m_setBasicColorP_1__pO = 0
+    GameNotificationEvent__m_setBasicColorP_1__pO__xBasicColor = 0
     EXIT FUNCTION
 END FUNCTION
 

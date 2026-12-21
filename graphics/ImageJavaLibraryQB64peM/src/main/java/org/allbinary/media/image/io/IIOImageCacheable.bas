@@ -62,15 +62,15 @@ FUNCTION IIOImageCacheable__m_getKey_0&& (this AS _INTEGER64)
     IIOImageCacheable__m_getKey_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION IIOImageCacheable__m_setBufferedImage_1__pO&& (this AS _INTEGER64, p_bufferedImage AS _INTEGER64)
+FUNCTION IIOImageCacheable__m_setBufferedImage_1__pO__xBufferedImage&& (this AS _INTEGER64, p_bufferedImage AS _INTEGER64)
     DIM l_bufferedImage AS _INTEGER64
     l_bufferedImage = p_bufferedImage
-        jdis = jm_setIioImage_1__hO((this), IIOImage__new_3((l_bufferedImage), 0, 0))
+        jdis = jm_setIioImage_1__hO__xIIOImage((this), IIOImage__new_3((l_bufferedImage), 0, 0))
         IF (jexc <> 0) THEN
-            IIOImageCacheable__m_setBufferedImage_1__pO = 0
+            IIOImageCacheable__m_setBufferedImage_1__pO__xBufferedImage = 0
             EXIT FUNCTION
         END IF
-    IIOImageCacheable__m_setBufferedImage_1__pO = 0
+    IIOImageCacheable__m_setBufferedImage_1__pO__xBufferedImage = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION IIOImageCacheable__m_getIioImage_0&& (this AS _INTEGER64)
@@ -79,11 +79,11 @@ FUNCTION IIOImageCacheable__m_getIioImage_0&& (this AS _INTEGER64)
     IIOImageCacheable__m_getIioImage_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION IIOImageCacheable__m_setIioImage_1__pO&& (this AS _INTEGER64, p_iioImage AS _INTEGER64)
+FUNCTION IIOImageCacheable__m_setIioImage_1__pO__xIIOImage&& (this AS _INTEGER64, p_iioImage AS _INTEGER64)
     DIM l_iioImage AS _INTEGER64
     l_iioImage = p_iioImage
         jdis = IIOImageCacheable__uset_iioImage((this), (l_iioImage))
-    IIOImageCacheable__m_setIioImage_1__pO = 0
+    IIOImageCacheable__m_setIioImage_1__pO__xIIOImage = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION IIOImageCacheable__m_toString_0&& (this AS _INTEGER64)

@@ -130,7 +130,7 @@ FUNCTION TransformInfoDomNodeView__new_b_1&& (p_name AS _INTEGER64)
     TransformInfoDomNodeView__new_b_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TransformInfoDomNodeView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION TransformInfoDomNodeView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_transformInfoData AS _INTEGER64
     DIM l_subViewNode AS _INTEGER64
@@ -140,54 +140,54 @@ FUNCTION TransformInfoDomNodeView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_do
     l_document = p_document
         l_transformInfoData = TransformInfoData__s_getInstance_0
         IF (jexc <> 0) THEN
-            TransformInfoDomNodeView__m_toXmlNode_1__pO = 0
+            TransformInfoDomNodeView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_subViewNode = jm_createElement_1__hS((l_document), jgetf_NAME((l_transformInfoData)))
         IF (jexc <> 0) THEN
-            TransformInfoDomNodeView__m_toXmlNode_1__pO = 0
+            TransformInfoDomNodeView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_viewNameAttr = jm_createAttribute_1__hS((l_document), jgetf_NAME((l_transformInfoData)))
         IF (jexc <> 0) THEN
-            TransformInfoDomNodeView__m_toXmlNode_1__pO = 0
+            TransformInfoDomNodeView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setValue_1__hS((l_viewNameAttr), jm_getName_0(jm_getTransformInfoInterface_0((this))))
         IF (jexc <> 0) THEN
-            TransformInfoDomNodeView__m_toXmlNode_1__pO = 0
+            TransformInfoDomNodeView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_componentNodeAttributes = jm_getAttributes_0((l_subViewNode))
         IF (jexc <> 0) THEN
-            TransformInfoDomNodeView__m_toXmlNode_1__pO = 0
+            TransformInfoDomNodeView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setNamedItem_1__hO((l_componentNodeAttributes), (l_viewNameAttr))
+        jdis = jm_setNamedItem_1__hO__xAttr((l_componentNodeAttributes), (l_viewNameAttr))
         IF (jexc <> 0) THEN
-            TransformInfoDomNodeView__m_toXmlNode_1__pO = 0
+            TransformInfoDomNodeView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         IF (jm_getMappedName_0((this)) <> 0) THEN
             l_mappedNameAttr = jm_createAttribute_1__hS((l_document), jgetf_MAPPED((l_transformInfoData)))
             IF (jexc <> 0) THEN
-                TransformInfoDomNodeView__m_toXmlNode_1__pO = 0
+                TransformInfoDomNodeView__m_toXmlNode_1__pO__xDocument = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_setValue_1__hU((l_mappedNameAttr), jm_getMappedName_0((this)))
             IF (jexc <> 0) THEN
-                TransformInfoDomNodeView__m_toXmlNode_1__pO = 0
+                TransformInfoDomNodeView__m_toXmlNode_1__pO__xDocument = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_setNamedItem_1__hO((l_componentNodeAttributes), (l_mappedNameAttr))
+            jdis = jm_setNamedItem_1__hO__xAttr((l_componentNodeAttributes), (l_mappedNameAttr))
             IF (jexc <> 0) THEN
-                TransformInfoDomNodeView__m_toXmlNode_1__pO = 0
+                TransformInfoDomNodeView__m_toXmlNode_1__pO__xDocument = 0
                 EXIT FUNCTION
             END IF
         END IF
-        TransformInfoDomNodeView__m_toXmlNode_1__pO = l_subViewNode
+        TransformInfoDomNodeView__m_toXmlNode_1__pO__xDocument = l_subViewNode
         EXIT FUNCTION
-    TransformInfoDomNodeView__m_toXmlNode_1__pO = 0
+    TransformInfoDomNodeView__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 

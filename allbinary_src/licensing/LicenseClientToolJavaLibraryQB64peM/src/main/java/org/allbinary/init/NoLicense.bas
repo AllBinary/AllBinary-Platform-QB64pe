@@ -58,7 +58,7 @@ FUNCTION NoLicense__s_init_2__pOS&& (p_classLoader AS _INTEGER64, p_pathString A
     jdis = NoLicense__clinit
     l_classLoader = p_classLoader
     l_pathString = p_pathString
-        jdis = Globals__s_init_2__hOS((l_classLoader), (l_pathString))
+        jdis = Globals__s_init_2__hOS__xClassLoader_String((l_classLoader), (l_pathString))
         IF (jexc <> 0) THEN
             NoLicense__s_init_2__pOS = 0
             EXIT FUNCTION

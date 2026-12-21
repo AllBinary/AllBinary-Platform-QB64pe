@@ -75,64 +75,64 @@ FUNCTION SpecialGameInput__m_strafeRight_0&& (this AS _INTEGER64)
     SpecialGameInput__m_strafeRight_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SpecialGameInput__m_fire_2__pOO&& (this AS _INTEGER64, p_layerManager AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
+FUNCTION SpecialGameInput__m_fire_2__pOO__xAllBinaryLayerManager_GameKeyEvent&& (this AS _INTEGER64, p_layerManager AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
     DIM l_layerManager AS _INTEGER64
     DIM l_gameKeyEvent AS _INTEGER64
     l_layerManager = p_layerManager
     l_gameKeyEvent = p_gameKeyEvent
-    SpecialGameInput__m_fire_2__pOO = 0
+    SpecialGameInput__m_fire_2__pOO__xAllBinaryLayerManager_GameKeyEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SpecialGameInput__m_special1_2__pOO&& (this AS _INTEGER64, p_layerManager AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
+FUNCTION SpecialGameInput__m_special1_2__pOO__xAllBinaryLayerManager_GameKeyEvent&& (this AS _INTEGER64, p_layerManager AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
     DIM l_layerManager AS _INTEGER64
     DIM l_gameKeyEvent AS _INTEGER64
     l_layerManager = p_layerManager
     l_gameKeyEvent = p_gameKeyEvent
-    SpecialGameInput__m_special1_2__pOO = 0
+    SpecialGameInput__m_special1_2__pOO__xAllBinaryLayerManager_GameKeyEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SpecialGameInput__m_special2_2__pOO&& (this AS _INTEGER64, p_layerManager AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
+FUNCTION SpecialGameInput__m_special2_2__pOO__xAllBinaryLayerManager_GameKeyEvent&& (this AS _INTEGER64, p_layerManager AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
     DIM l_layerManager AS _INTEGER64
     DIM l_gameKeyEvent AS _INTEGER64
     l_layerManager = p_layerManager
     l_gameKeyEvent = p_gameKeyEvent
-    SpecialGameInput__m_special2_2__pOO = 0
+    SpecialGameInput__m_special2_2__pOO__xAllBinaryLayerManager_GameKeyEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SpecialGameInput__m_special3_2__pOO&& (this AS _INTEGER64, p_layerManager AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
+FUNCTION SpecialGameInput__m_special3_2__pOO__xAllBinaryLayerManager_GameKeyEvent&& (this AS _INTEGER64, p_layerManager AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
     DIM l_layerManager AS _INTEGER64
     DIM l_gameKeyEvent AS _INTEGER64
     l_layerManager = p_layerManager
     l_gameKeyEvent = p_gameKeyEvent
-    SpecialGameInput__m_special3_2__pOO = 0
+    SpecialGameInput__m_special3_2__pOO__xAllBinaryLayerManager_GameKeyEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SpecialGameInput__m_special4_2__pOO&& (this AS _INTEGER64, p_layerManager AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
+FUNCTION SpecialGameInput__m_special4_2__pOO__xAllBinaryLayerManager_GameKeyEvent&& (this AS _INTEGER64, p_layerManager AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
     DIM l_layerManager AS _INTEGER64
     DIM l_gameKeyEvent AS _INTEGER64
     l_layerManager = p_layerManager
     l_gameKeyEvent = p_gameKeyEvent
-    SpecialGameInput__m_special4_2__pOO = 0
+    SpecialGameInput__m_special4_2__pOO__xAllBinaryLayerManager_GameKeyEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SpecialGameInput__m_special5_2__pOO&& (this AS _INTEGER64, p_layerManager AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
+FUNCTION SpecialGameInput__m_special5_2__pOO__xAllBinaryLayerManager_GameKeyEvent&& (this AS _INTEGER64, p_layerManager AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
     DIM l_layerManager AS _INTEGER64
     DIM l_gameKeyEvent AS _INTEGER64
     l_layerManager = p_layerManager
     l_gameKeyEvent = p_gameKeyEvent
-    SpecialGameInput__m_special5_2__pOO = 0
+    SpecialGameInput__m_special5_2__pOO__xAllBinaryLayerManager_GameKeyEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SpecialGameInput__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION SpecialGameInput__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    SpecialGameInput__m_paint_1__pO = 0
+    SpecialGameInput__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SpecialGameInput__m_paintThreed_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION SpecialGameInput__m_paintThreed_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    SpecialGameInput__m_paintThreed_1__pO = 0
+    SpecialGameInput__m_paintThreed_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 

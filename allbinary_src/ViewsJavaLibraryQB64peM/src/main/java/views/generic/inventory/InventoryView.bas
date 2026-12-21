@@ -60,7 +60,7 @@ FUNCTION InventoryView__new_1&& (p_transformInfoInterface AS _INTEGER64)
     InventoryView__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InventoryView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION InventoryView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_inventoryEntityInterface AS _INTEGER64
     DIM l_inventoryNode AS _INTEGER64
@@ -91,7 +91,7 @@ FUNCTION InventoryView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hU((l_inventoryNode), ModDomHelper__s_createNameValueNodes_3__hOSS((l_document), SearchData__sget_TOTAL_NUMBER_ITEMS_ON_THIS_PAGE, jm_toString_0(Integer__new_1(jm_size_0((l_itemVector))))))
+            jdis = jm_appendChild_1__hU((l_inventoryNode), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), SearchData__sget_TOTAL_NUMBER_ITEMS_ON_THIS_PAGE, jm_toString_0(Integer__new_1(jm_size_0((l_itemVector))))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -115,11 +115,11 @@ FUNCTION InventoryView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _
                     EXIT DO
                 END IF
                 IF (l_itemInterface <> 0) THEN
-                    l_node = jm_toXmlNode_1__hO(BasicItemView__new_2((l_itemInterface), BasicArrayListD__new_0), (l_document))
+                    l_node = jm_toXmlNode_1__hO__xDocument(BasicItemView__new_2((l_itemInterface), BasicArrayListD__new_0), (l_document))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_appendChild_1__hO((l_inventoryNode), (l_node))
+                    jdis = jm_appendChild_1__hO__xNode((l_inventoryNode), (l_node))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -133,7 +133,7 @@ FUNCTION InventoryView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            InventoryView__m_toXmlNode_1__pO = l_inventoryNode
+            InventoryView__m_toXmlNode_1__pO__xDocument = l_inventoryNode
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -143,25 +143,25 @@ FUNCTION InventoryView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(InventoryView__uget_logUtil((this)), jgetf_FAILURE(InventoryView__uget_commonStrings((this))), (this), jr_str("toXmlNode"), (l_e))
                 IF (jexc <> 0) THEN
-                    InventoryView__m_toXmlNode_1__pO = 0
+                    InventoryView__m_toXmlNode_1__pO__xDocument = 0
                     EXIT FUNCTION
                 END IF
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
-                InventoryView__m_toXmlNode_1__pO = 0
+                InventoryView__m_toXmlNode_1__pO__xDocument = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            InventoryView__m_toXmlNode_1__pO = 0
+            InventoryView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-    InventoryView__m_toXmlNode_1__pO = 0
+    InventoryView__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InventoryView__m_addDomNodeInterfaces_0&& (this AS _INTEGER64)
-        jdis = jm_addDomNodeInterface_1__hO((this), (this))
+        jdis = jm_addDomNodeInterface_1__hO__xDomNodeInterface((this), (this))
         IF (jexc <> 0) THEN
             InventoryView__m_addDomNodeInterfaces_0 = 0
             EXIT FUNCTION

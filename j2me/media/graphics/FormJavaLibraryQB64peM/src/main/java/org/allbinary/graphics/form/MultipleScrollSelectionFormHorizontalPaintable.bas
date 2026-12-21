@@ -56,7 +56,7 @@ FUNCTION MultipleScrollSelectionFormHorizontalPaintable__new_1&& (p_multipleScro
     MultipleScrollSelectionFormHorizontalPaintable__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MultipleScrollSelectionFormHorizontalPaintable__m_paint_5__pOIOII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_index AS _INTEGER64, p_item AS _INTEGER64, p_dx AS _INTEGER64, p_dy AS _INTEGER64)
+FUNCTION MultipleScrollSelectionFormHorizontalPaintable__m_paint_5__pOIOII__xGraphics_int_ABCustomItem_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_index AS _INTEGER64, p_item AS _INTEGER64, p_dx AS _INTEGER64, p_dy AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_index AS _INTEGER64
     DIM l_item AS _INTEGER64
@@ -67,9 +67,9 @@ FUNCTION MultipleScrollSelectionFormHorizontalPaintable__m_paint_5__pOIOII&& (th
     l_item = p_item
     l_dx = p_dx
     l_dy = p_dy
-        MultipleScrollSelectionFormHorizontalPaintable__m_paint_5__pOIOII = jm_paintHorizontal_5__hOIOII(MultipleScrollSelectionFormHorizontalPaintable__uget_multipleScrollSelectionForm((this)), (l_graphics), (l_index), (l_item), (l_dx), (l_dy))
+        MultipleScrollSelectionFormHorizontalPaintable__m_paint_5__pOIOII__xGraphics_int_ABCustomItem_int_int = jm_paintHorizontal_5__hOIOII__xGraphics_int_ABCustomItem_int_int(MultipleScrollSelectionFormHorizontalPaintable__uget_multipleScrollSelectionForm((this)), (l_graphics), (l_index), (l_item), (l_dx), (l_dy))
         EXIT FUNCTION
-    MultipleScrollSelectionFormHorizontalPaintable__m_paint_5__pOIOII = 0
+    MultipleScrollSelectionFormHorizontalPaintable__m_paint_5__pOIOII__xGraphics_int_ABCustomItem_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 

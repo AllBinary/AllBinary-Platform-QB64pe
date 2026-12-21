@@ -182,7 +182,7 @@ FUNCTION BasicItem__init_1&& (this AS _INTEGER64, p_itemHashMap AS _INTEGER64)
             BasicItem__init_1 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setDownloads_1__hO((this), jm_get_1__hS((l_itemHashMap), jgetf_DOWNLOADS(BasicItem__uget_basicItemData((this)))))
+        jdis = jm_setDownloads_1__hO__xString((this), jm_get_1__hS((l_itemHashMap), jgetf_DOWNLOADS(BasicItem__uget_basicItemData((this)))))
         IF (jexc <> 0) THEN
             BasicItem__init_1 = 0
             EXIT FUNCTION
@@ -442,11 +442,11 @@ FUNCTION BasicItem__m_setLastModified_1__pS&& (this AS _INTEGER64, p_value AS _I
     BasicItem__m_setLastModified_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicItem__m_setPrice_1__pO&& (this AS _INTEGER64, p_value AS _INTEGER64)
+FUNCTION BasicItem__m_setPrice_1__pO__xMoney&& (this AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     l_value = p_value
         jdis = BasicItem__uset_price((this), (l_value))
-    BasicItem__m_setPrice_1__pO = 0
+    BasicItem__m_setPrice_1__pO__xMoney = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicItem__m_setComment_1__pS&& (this AS _INTEGER64, p_value AS _INTEGER64)

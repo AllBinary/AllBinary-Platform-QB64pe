@@ -40,7 +40,7 @@ FUNCTION PaymentGateway__init_1&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = PaymentGateway__initFields((this))
-        jdis = jm_getFormData_1__hO((this), (l_hashMap))
+        jdis = jm_getFormData_1__hO__xHashMap((this), (l_hashMap))
         IF (jexc <> 0) THEN
             PaymentGateway__init_1 = 0
             EXIT FUNCTION
@@ -60,60 +60,60 @@ FUNCTION PaymentGateway__new_1&& (p_hashMap AS _INTEGER64)
     PaymentGateway__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PaymentGateway__m_getFormData_1__pO&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
+FUNCTION PaymentGateway__m_getFormData_1__pO__xHashMap&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
     DIM l_hashMap AS _INTEGER64
     DIM l_stringUtil AS _INTEGER64
     DIM l_empty AS _INTEGER64
     l_hashMap = p_hashMap
         l_stringUtil = StringUtil__s_getInstance_0
         IF (jexc <> 0) THEN
-            PaymentGateway__m_getFormData_1__pO = 0
+            PaymentGateway__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         l_empty = jgetf_EMPTY_STRING((l_stringUtil))
         jdis = PaymentGateway__uset_storeName((this), jm_get_1__hS((l_hashMap), jm_toString_0(jgetf_NAME(StoreFrontData__s_getInstance_0))))
         IF (jexc <> 0) THEN
-            PaymentGateway__m_getFormData_1__pO = 0
+            PaymentGateway__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         jdis = PaymentGateway__uset_name((this), jm_get_1__hS((l_hashMap), jm_toString_0(PaymentGatewayData__sget_NAME)))
         IF (jexc <> 0) THEN
-            PaymentGateway__m_getFormData_1__pO = 0
+            PaymentGateway__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-        jdis = PaymentGateway__uset_enable((this), jm_getNonNull_1__hO((l_stringUtil), jm_get_1__hS((l_hashMap), jm_toString_0(jgetf_ENABLE(EntryData__s_getInstance_0)))))
+        jdis = PaymentGateway__uset_enable((this), jm_getNonNull_1__hO__xString((l_stringUtil), jm_get_1__hS((l_hashMap), jm_toString_0(jgetf_ENABLE(EntryData__s_getInstance_0)))))
         IF (jexc <> 0) THEN
-            PaymentGateway__m_getFormData_1__pO = 0
+            PaymentGateway__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-        jdis = PaymentGateway__uset_paymentMethod((this), jm_getNonNull_1__hO((l_stringUtil), jm_get_1__hS((l_hashMap), jm_toString_0(PaymentData__sget_METHOD))))
+        jdis = PaymentGateway__uset_paymentMethod((this), jm_getNonNull_1__hO__xString((l_stringUtil), jm_get_1__hS((l_hashMap), jm_toString_0(PaymentData__sget_METHOD))))
         IF (jexc <> 0) THEN
-            PaymentGateway__m_getFormData_1__pO = 0
+            PaymentGateway__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-        jdis = PaymentGateway__uset_mode((this), jm_getNonNull_1__hO((l_stringUtil), jm_get_1__hS((l_hashMap), jm_toString_0(PaymentGatewayData__sget_MODE))))
+        jdis = PaymentGateway__uset_mode((this), jm_getNonNull_1__hO__xString((l_stringUtil), jm_get_1__hS((l_hashMap), jm_toString_0(PaymentGatewayData__sget_MODE))))
         IF (jexc <> 0) THEN
-            PaymentGateway__m_getFormData_1__pO = 0
+            PaymentGateway__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-        jdis = PaymentGateway__uset_testProtocol((this), jm_getNonNull_1__hO((l_stringUtil), jm_get_1__hS((l_hashMap), jm_toString_0(PaymentGatewayData__sget_TESTPROTOCOL))))
+        jdis = PaymentGateway__uset_testProtocol((this), jm_getNonNull_1__hO__xString((l_stringUtil), jm_get_1__hS((l_hashMap), jm_toString_0(PaymentGatewayData__sget_TESTPROTOCOL))))
         IF (jexc <> 0) THEN
-            PaymentGateway__m_getFormData_1__pO = 0
+            PaymentGateway__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-        jdis = PaymentGateway__uset_testServer((this), jm_getNonNull_1__hO((l_stringUtil), jm_get_1__hS((l_hashMap), jm_toString_0(PaymentGatewayData__sget_TESTSERVER))))
+        jdis = PaymentGateway__uset_testServer((this), jm_getNonNull_1__hO__xString((l_stringUtil), jm_get_1__hS((l_hashMap), jm_toString_0(PaymentGatewayData__sget_TESTSERVER))))
         IF (jexc <> 0) THEN
-            PaymentGateway__m_getFormData_1__pO = 0
+            PaymentGateway__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-        jdis = PaymentGateway__uset_testPort((this), jm_getNonNull_1__hO((l_stringUtil), jm_get_1__hS((l_hashMap), jm_toString_0(PaymentGatewayData__sget_TESTPORT))))
+        jdis = PaymentGateway__uset_testPort((this), jm_getNonNull_1__hO__xString((l_stringUtil), jm_get_1__hS((l_hashMap), jm_toString_0(PaymentGatewayData__sget_TESTPORT))))
         IF (jexc <> 0) THEN
-            PaymentGateway__m_getFormData_1__pO = 0
+            PaymentGateway__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         jdis = PaymentGateway__uset_testPath((this), jm_get_1__hS((l_hashMap), jm_toString_0(PaymentGatewayData__sget_TESTPATH)))
         IF (jexc <> 0) THEN
-            PaymentGateway__m_getFormData_1__pO = 0
+            PaymentGateway__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         IF (PaymentGateway__uget_testPath((this)) = 0) THEN
@@ -121,7 +121,7 @@ FUNCTION PaymentGateway__m_getFormData_1__pO&& (this AS _INTEGER64, p_hashMap AS
         END IF
         jdis = PaymentGateway__uset_serverProtocol((this), jm_get_1__hS((l_hashMap), jm_toString_0(PaymentGatewayData__sget_SERVERPROTOCOL)))
         IF (jexc <> 0) THEN
-            PaymentGateway__m_getFormData_1__pO = 0
+            PaymentGateway__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         IF (PaymentGateway__uget_serverProtocol((this)) = 0) THEN
@@ -129,7 +129,7 @@ FUNCTION PaymentGateway__m_getFormData_1__pO&& (this AS _INTEGER64, p_hashMap AS
         END IF
         jdis = PaymentGateway__uset_server((this), jm_get_1__hS((l_hashMap), jm_toString_0(PaymentGatewayData__sget_SERVER)))
         IF (jexc <> 0) THEN
-            PaymentGateway__m_getFormData_1__pO = 0
+            PaymentGateway__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         IF (PaymentGateway__uget_server((this)) = 0) THEN
@@ -137,7 +137,7 @@ FUNCTION PaymentGateway__m_getFormData_1__pO&& (this AS _INTEGER64, p_hashMap AS
         END IF
         jdis = PaymentGateway__uset_serverPort((this), jm_get_1__hS((l_hashMap), jm_toString_0(PaymentGatewayData__sget_SERVERPORT)))
         IF (jexc <> 0) THEN
-            PaymentGateway__m_getFormData_1__pO = 0
+            PaymentGateway__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         IF (PaymentGateway__uget_serverPort((this)) = 0) THEN
@@ -145,7 +145,7 @@ FUNCTION PaymentGateway__m_getFormData_1__pO&& (this AS _INTEGER64, p_hashMap AS
         END IF
         jdis = PaymentGateway__uset_serverPath((this), jm_get_1__hS((l_hashMap), jm_toString_0(PaymentGatewayData__sget_SERVERPATH)))
         IF (jexc <> 0) THEN
-            PaymentGateway__m_getFormData_1__pO = 0
+            PaymentGateway__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         IF (PaymentGateway__uget_serverPath((this)) = 0) THEN
@@ -153,7 +153,7 @@ FUNCTION PaymentGateway__m_getFormData_1__pO&& (this AS _INTEGER64, p_hashMap AS
         END IF
         jdis = PaymentGateway__uset_userName((this), jm_get_1__hS((l_hashMap), jm_toString_0(UserData__sget_USERNAME)))
         IF (jexc <> 0) THEN
-            PaymentGateway__m_getFormData_1__pO = 0
+            PaymentGateway__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         IF (PaymentGateway__uget_userName((this)) = 0) THEN
@@ -161,7 +161,7 @@ FUNCTION PaymentGateway__m_getFormData_1__pO&& (this AS _INTEGER64, p_hashMap AS
         END IF
         jdis = PaymentGateway__uset_password((this), jm_get_1__hS((l_hashMap), jm_toString_0(UserData__sget_PASSWORD)))
         IF (jexc <> 0) THEN
-            PaymentGateway__m_getFormData_1__pO = 0
+            PaymentGateway__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         IF (PaymentGateway__uget_password((this)) = 0) THEN
@@ -169,7 +169,7 @@ FUNCTION PaymentGateway__m_getFormData_1__pO&& (this AS _INTEGER64, p_hashMap AS
         END IF
         jdis = PaymentGateway__uset_timeout((this), jm_get_1__hS((l_hashMap), jm_toString_0(PaymentGatewayData__sget_TIMEOUT)))
         IF (jexc <> 0) THEN
-            PaymentGateway__m_getFormData_1__pO = 0
+            PaymentGateway__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         IF (PaymentGateway__uget_timeout((this)) = 0) THEN
@@ -177,7 +177,7 @@ FUNCTION PaymentGateway__m_getFormData_1__pO&& (this AS _INTEGER64, p_hashMap AS
         END IF
         jdis = PaymentGateway__uset_proxyProtocol((this), jm_get_1__hS((l_hashMap), jm_toString_0(PaymentGatewayData__sget_PROXYPROTOCOL)))
         IF (jexc <> 0) THEN
-            PaymentGateway__m_getFormData_1__pO = 0
+            PaymentGateway__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         IF (PaymentGateway__uget_proxyProtocol((this)) = 0) THEN
@@ -185,7 +185,7 @@ FUNCTION PaymentGateway__m_getFormData_1__pO&& (this AS _INTEGER64, p_hashMap AS
         END IF
         jdis = PaymentGateway__uset_proxyServer((this), jm_get_1__hS((l_hashMap), jm_toString_0(PaymentGatewayData__sget_PROXYSERVER)))
         IF (jexc <> 0) THEN
-            PaymentGateway__m_getFormData_1__pO = 0
+            PaymentGateway__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         IF (PaymentGateway__uget_proxyServer((this)) = 0) THEN
@@ -193,7 +193,7 @@ FUNCTION PaymentGateway__m_getFormData_1__pO&& (this AS _INTEGER64, p_hashMap AS
         END IF
         jdis = PaymentGateway__uset_proxyPort((this), jm_get_1__hS((l_hashMap), jm_toString_0(PaymentGatewayData__sget_PROXYPORT)))
         IF (jexc <> 0) THEN
-            PaymentGateway__m_getFormData_1__pO = 0
+            PaymentGateway__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         IF (PaymentGateway__uget_proxyPort((this)) = 0) THEN
@@ -201,7 +201,7 @@ FUNCTION PaymentGateway__m_getFormData_1__pO&& (this AS _INTEGER64, p_hashMap AS
         END IF
         jdis = PaymentGateway__uset_proxyPath((this), jm_get_1__hS((l_hashMap), jm_toString_0(PaymentGatewayData__sget_PROXYPATH)))
         IF (jexc <> 0) THEN
-            PaymentGateway__m_getFormData_1__pO = 0
+            PaymentGateway__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         IF (PaymentGateway__uget_proxyPath((this)) = 0) THEN
@@ -209,7 +209,7 @@ FUNCTION PaymentGateway__m_getFormData_1__pO&& (this AS _INTEGER64, p_hashMap AS
         END IF
         jdis = PaymentGateway__uset_proxyUserName((this), jm_get_1__hS((l_hashMap), jm_toString_0(PaymentGatewayData__sget_PROXYUSERNAME)))
         IF (jexc <> 0) THEN
-            PaymentGateway__m_getFormData_1__pO = 0
+            PaymentGateway__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         IF (PaymentGateway__uget_proxyUserName((this)) = 0) THEN
@@ -217,7 +217,7 @@ FUNCTION PaymentGateway__m_getFormData_1__pO&& (this AS _INTEGER64, p_hashMap AS
         END IF
         jdis = PaymentGateway__uset_proxyPassword((this), jm_get_1__hS((l_hashMap), jm_toString_0(PaymentGatewayData__sget_PROXYPASSWORD)))
         IF (jexc <> 0) THEN
-            PaymentGateway__m_getFormData_1__pO = 0
+            PaymentGateway__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         IF (PaymentGateway__uget_proxyPassword((this)) = 0) THEN
@@ -225,7 +225,7 @@ FUNCTION PaymentGateway__m_getFormData_1__pO&& (this AS _INTEGER64, p_hashMap AS
         END IF
         jdis = PaymentGateway__uset_proxyTimeout((this), jm_get_1__hS((l_hashMap), jm_toString_0(PaymentGatewayData__sget_PROXYTIMEOUT)))
         IF (jexc <> 0) THEN
-            PaymentGateway__m_getFormData_1__pO = 0
+            PaymentGateway__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         IF (PaymentGateway__uget_proxyTimeout((this)) = 0) THEN
@@ -233,7 +233,7 @@ FUNCTION PaymentGateway__m_getFormData_1__pO&& (this AS _INTEGER64, p_hashMap AS
         END IF
         jdis = PaymentGateway__uset_special1((this), jm_get_1__hS((l_hashMap), jm_toString_0(PaymentGatewayData__sget_SPECIAL1)))
         IF (jexc <> 0) THEN
-            PaymentGateway__m_getFormData_1__pO = 0
+            PaymentGateway__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         IF (PaymentGateway__uget_special1((this)) = 0) THEN
@@ -241,7 +241,7 @@ FUNCTION PaymentGateway__m_getFormData_1__pO&& (this AS _INTEGER64, p_hashMap AS
         END IF
         jdis = PaymentGateway__uset_special2((this), jm_get_1__hS((l_hashMap), jm_toString_0(PaymentGatewayData__sget_SPECIAL2)))
         IF (jexc <> 0) THEN
-            PaymentGateway__m_getFormData_1__pO = 0
+            PaymentGateway__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         IF (PaymentGateway__uget_special2((this)) = 0) THEN
@@ -249,7 +249,7 @@ FUNCTION PaymentGateway__m_getFormData_1__pO&& (this AS _INTEGER64, p_hashMap AS
         END IF
         jdis = PaymentGateway__uset_special3((this), jm_get_1__hS((l_hashMap), jm_toString_0(PaymentGatewayData__sget_SPECIAL3)))
         IF (jexc <> 0) THEN
-            PaymentGateway__m_getFormData_1__pO = 0
+            PaymentGateway__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         IF (PaymentGateway__uget_special3((this)) = 0) THEN
@@ -257,7 +257,7 @@ FUNCTION PaymentGateway__m_getFormData_1__pO&& (this AS _INTEGER64, p_hashMap AS
         END IF
         jdis = PaymentGateway__uset_special4((this), jm_get_1__hS((l_hashMap), jm_toString_0(PaymentGatewayData__sget_SPECIAL4)))
         IF (jexc <> 0) THEN
-            PaymentGateway__m_getFormData_1__pO = 0
+            PaymentGateway__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         IF (PaymentGateway__uget_special4((this)) = 0) THEN
@@ -265,7 +265,7 @@ FUNCTION PaymentGateway__m_getFormData_1__pO&& (this AS _INTEGER64, p_hashMap AS
         END IF
         jdis = PaymentGateway__uset_special5((this), jm_get_1__hS((l_hashMap), jm_toString_0(PaymentGatewayData__sget_SPECIAL5)))
         IF (jexc <> 0) THEN
-            PaymentGateway__m_getFormData_1__pO = 0
+            PaymentGateway__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         IF (PaymentGateway__uget_special5((this)) = 0) THEN
@@ -273,7 +273,7 @@ FUNCTION PaymentGateway__m_getFormData_1__pO&& (this AS _INTEGER64, p_hashMap AS
         END IF
         jdis = PaymentGateway__uset_special6((this), jm_get_1__hS((l_hashMap), jm_toString_0(PaymentGatewayData__sget_SPECIAL6)))
         IF (jexc <> 0) THEN
-            PaymentGateway__m_getFormData_1__pO = 0
+            PaymentGateway__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         IF (PaymentGateway__uget_special6((this)) = 0) THEN
@@ -281,7 +281,7 @@ FUNCTION PaymentGateway__m_getFormData_1__pO&& (this AS _INTEGER64, p_hashMap AS
         END IF
         jdis = PaymentGateway__uset_special7((this), jm_get_1__hS((l_hashMap), jm_toString_0(PaymentGatewayData__sget_SPECIAL7)))
         IF (jexc <> 0) THEN
-            PaymentGateway__m_getFormData_1__pO = 0
+            PaymentGateway__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         IF (PaymentGateway__uget_special7((this)) = 0) THEN
@@ -289,7 +289,7 @@ FUNCTION PaymentGateway__m_getFormData_1__pO&& (this AS _INTEGER64, p_hashMap AS
         END IF
         jdis = PaymentGateway__uset_special8((this), jm_get_1__hS((l_hashMap), jm_toString_0(PaymentGatewayData__sget_SPECIAL8)))
         IF (jexc <> 0) THEN
-            PaymentGateway__m_getFormData_1__pO = 0
+            PaymentGateway__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         IF (PaymentGateway__uget_special8((this)) = 0) THEN
@@ -297,7 +297,7 @@ FUNCTION PaymentGateway__m_getFormData_1__pO&& (this AS _INTEGER64, p_hashMap AS
         END IF
         jdis = PaymentGateway__uset_special9((this), jm_get_1__hS((l_hashMap), jm_toString_0(PaymentGatewayData__sget_SPECIAL9)))
         IF (jexc <> 0) THEN
-            PaymentGateway__m_getFormData_1__pO = 0
+            PaymentGateway__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         IF (PaymentGateway__uget_special9((this)) = 0) THEN
@@ -305,7 +305,7 @@ FUNCTION PaymentGateway__m_getFormData_1__pO&& (this AS _INTEGER64, p_hashMap AS
         END IF
         jdis = PaymentGateway__uset_lastModified((this), jm_get_1__hS((l_hashMap), jm_toString_0(jgetf_LASTMODIFIED(EntryData__s_getInstance_0))))
         IF (jexc <> 0) THEN
-            PaymentGateway__m_getFormData_1__pO = 0
+            PaymentGateway__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         IF (PaymentGateway__uget_lastModified((this)) = 0) THEN
@@ -313,13 +313,13 @@ FUNCTION PaymentGateway__m_getFormData_1__pO&& (this AS _INTEGER64, p_hashMap AS
         END IF
         jdis = PaymentGateway__uset_timeEntered((this), jm_get_1__hS((l_hashMap), jm_toString_0(jgetf_TIMECREATED(EntryData__s_getInstance_0))))
         IF (jexc <> 0) THEN
-            PaymentGateway__m_getFormData_1__pO = 0
+            PaymentGateway__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         IF (PaymentGateway__uget_timeEntered((this)) = 0) THEN
             jdis = PaymentGateway__uset_timeEntered((this), (l_empty))
         END IF
-    PaymentGateway__m_getFormData_1__pO = 0
+    PaymentGateway__m_getFormData_1__pO__xHashMap = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PaymentGateway__m_getStoreName_0&& (this AS _INTEGER64)

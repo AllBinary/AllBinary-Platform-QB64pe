@@ -149,12 +149,12 @@ FUNCTION EditValidationStoreFrontView__m_toValidationInfoDoc_0&& (this AS _INTEG
     EditValidationStoreFrontView__m_toValidationInfoDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION EditValidationStoreFrontView__m_toValidationInfoNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION EditValidationStoreFrontView__m_toValidationInfoNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-        EditValidationStoreFrontView__m_toValidationInfoNode_1__pO = 0
+        EditValidationStoreFrontView__m_toValidationInfoNode_1__pO__xDocument = 0
         EXIT FUNCTION
-    EditValidationStoreFrontView__m_toValidationInfoNode_1__pO = 0
+    EditValidationStoreFrontView__m_toValidationInfoNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION EditValidationStoreFrontView__m_getTransformInfoInterface_0&& (this AS _INTEGER64)

@@ -138,11 +138,11 @@ FUNCTION CreateIconImagesJPanel__m_getImageProcessorInput_0&& (this AS _INTEGER6
     CreateIconImagesJPanel__m_getImageProcessorInput_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CreateIconImagesJPanel__m_setImageProcessorInput_1__pO&& (this AS _INTEGER64, p_imageProcessorInput AS _INTEGER64)
+FUNCTION CreateIconImagesJPanel__m_setImageProcessorInput_1__pO__xImageProcessorInput&& (this AS _INTEGER64, p_imageProcessorInput AS _INTEGER64)
     DIM l_imageProcessorInput AS _INTEGER64
     l_imageProcessorInput = p_imageProcessorInput
         jdis = CreateIconImagesJPanel__uset_imageProcessorInput((this), (l_imageProcessorInput))
-    CreateIconImagesJPanel__m_setImageProcessorInput_1__pO = 0
+    CreateIconImagesJPanel__m_setImageProcessorInput_1__pO__xImageProcessorInput = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CreateIconImagesJPanel__m_initComponents_0&& (this AS _INTEGER64)
@@ -157,7 +157,7 @@ FUNCTION CreateIconImagesJPanel__m_initComponents_0&& (this AS _INTEGER64)
             CreateIconImagesJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addActionListener_1__hO(CreateIconImagesJPanel__uget_aboveJButton((this)), CreateIconImagesJPanel_2__new_1((this)))
+        jdis = jm_addActionListener_1__hO__xActionListener(CreateIconImagesJPanel__uget_aboveJButton((this)), CreateIconImagesJPanel_2__new_1((this)))
         IF (jexc <> 0) THEN
             CreateIconImagesJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -167,17 +167,17 @@ FUNCTION CreateIconImagesJPanel__m_initComponents_0&& (this AS _INTEGER64)
             CreateIconImagesJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setLayout_1__hO((this), (l_layout))
+        jdis = jm_setLayout_1__hO__xGroupLayout((this), (l_layout))
         IF (jexc <> 0) THEN
             CreateIconImagesJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setHorizontalGroup_1__hU((l_layout), jm_addGroup_1__hU(jm_createParallelGroup_1__hU((l_layout), jgetf_LEADING(GroupLayout__sget_Alignment)), jm_addGap_3__hIII(jm_addComponent_1__hO(jm_createSequentialGroup_0((l_layout)), CreateIconImagesJPanel__uget_aboveJButton((this))), 0, 335, Short__sget_MAX_VALUE)))
+        jdis = jm_setHorizontalGroup_1__hU((l_layout), jm_addGroup_1__hU(jm_createParallelGroup_1__hU((l_layout), jgetf_LEADING(GroupLayout__sget_Alignment)), jm_addGap_3__hIII(jm_addComponent_1__hO__xJButton(jm_createSequentialGroup_0((l_layout)), CreateIconImagesJPanel__uget_aboveJButton((this))), 0, 335, Short__sget_MAX_VALUE)))
         IF (jexc <> 0) THEN
             CreateIconImagesJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setVerticalGroup_1__hU((l_layout), jm_addGroup_1__hU(jm_createParallelGroup_1__hU((l_layout), jgetf_LEADING(GroupLayout__sget_Alignment)), jm_addContainerGap_2__hII(jm_addComponent_1__hO(jm_addContainerGap_0(jm_createSequentialGroup_0((l_layout))), CreateIconImagesJPanel__uget_aboveJButton((this))), 286, Short__sget_MAX_VALUE)))
+        jdis = jm_setVerticalGroup_1__hU((l_layout), jm_addGroup_1__hU(jm_createParallelGroup_1__hU((l_layout), jgetf_LEADING(GroupLayout__sget_Alignment)), jm_addContainerGap_2__hII(jm_addComponent_1__hO__xJButton(jm_addContainerGap_0(jm_createSequentialGroup_0((l_layout))), CreateIconImagesJPanel__uget_aboveJButton((this))), 286, Short__sget_MAX_VALUE)))
         IF (jexc <> 0) THEN
             CreateIconImagesJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -185,15 +185,15 @@ FUNCTION CreateIconImagesJPanel__m_initComponents_0&& (this AS _INTEGER64)
     CreateIconImagesJPanel__m_initComponents_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CreateIconImagesJPanel__m_aboveJButtonActionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION CreateIconImagesJPanel__m_aboveJButtonActionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
         jdis = jm_process_0((this))
         IF (jexc <> 0) THEN
-            CreateIconImagesJPanel__m_aboveJButtonActionPerformed_1__pO = 0
+            CreateIconImagesJPanel__m_aboveJButtonActionPerformed_1__pO__xActionEvent = 0
             EXIT FUNCTION
         END IF
-    CreateIconImagesJPanel__m_aboveJButtonActionPerformed_1__pO = 0
+    CreateIconImagesJPanel__m_aboveJButtonActionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass CreateIconImagesJPanel_1 extends Thread
@@ -434,15 +434,15 @@ FUNCTION CreateIconImagesJPanel_2__new_1&& (p_jouter AS _INTEGER64)
     CreateIconImagesJPanel_2__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CreateIconImagesJPanel_2__m_actionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION CreateIconImagesJPanel_2__m_actionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = CreateIconImagesJPanel_2__u_aboveJButtonActionPerformed_1__hU((this), (l_evt))
+                jdis = CreateIconImagesJPanel_2__u_aboveJButtonActionPerformed_1__hU__xActionEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    CreateIconImagesJPanel_2__m_actionPerformed_1__pO = 0
+                    CreateIconImagesJPanel_2__m_actionPerformed_1__pO__xActionEvent = 0
                     EXIT FUNCTION
                 END IF
-    CreateIconImagesJPanel_2__m_actionPerformed_1__pO = 0
+    CreateIconImagesJPanel_2__m_actionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
 

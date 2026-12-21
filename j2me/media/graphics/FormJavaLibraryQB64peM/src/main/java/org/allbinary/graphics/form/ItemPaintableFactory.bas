@@ -71,12 +71,12 @@ FUNCTION ItemPaintableFactory__s_getInstance_0&&
     ItemPaintableFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ItemPaintableFactory__m_getInstanceItemPaintable_1__pO&& (this AS _INTEGER64, p_paintableForm AS _INTEGER64)
+FUNCTION ItemPaintableFactory__m_getInstanceItemPaintable_1__pO__xPaintableForm&& (this AS _INTEGER64, p_paintableForm AS _INTEGER64)
     DIM l_paintableForm AS _INTEGER64
     l_paintableForm = p_paintableForm
-        ItemPaintableFactory__m_getInstanceItemPaintable_1__pO = ItemPaintableFactory__sget_instance
+        ItemPaintableFactory__m_getInstanceItemPaintable_1__pO__xPaintableForm = ItemPaintableFactory__sget_instance
         EXIT FUNCTION
-    ItemPaintableFactory__m_getInstanceItemPaintable_1__pO = 0
+    ItemPaintableFactory__m_getInstanceItemPaintable_1__pO__xPaintableForm = 0
     EXIT FUNCTION
 END FUNCTION
 

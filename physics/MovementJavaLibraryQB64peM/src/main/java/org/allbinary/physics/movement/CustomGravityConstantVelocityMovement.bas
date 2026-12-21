@@ -63,31 +63,31 @@ FUNCTION CustomGravityConstantVelocityMovement__new_2&& (p_speedBasicDecimal AS 
     CustomGravityConstantVelocityMovement__new_2 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CustomGravityConstantVelocityMovement__m_process_1__pO&& (this AS _INTEGER64, p_layer AS _INTEGER64)
+FUNCTION CustomGravityConstantVelocityMovement__m_process_1__pO__xAllBinaryGameLayer&& (this AS _INTEGER64, p_layer AS _INTEGER64)
     DIM l_layer AS _INTEGER64
     DIM l_velocityProperties AS _INTEGER64
     l_layer = p_layer
-        jdis = BasicConstantVelocityMovement__m_process_1__hO((this), (l_layer))
+        jdis = BasicConstantVelocityMovement__m_process_1__hO__xAllBinaryGameLayer((this), (l_layer))
         IF (jexc <> 0) THEN
-            CustomGravityConstantVelocityMovement__m_process_1__pO = 0
+            CustomGravityConstantVelocityMovement__m_process_1__pO__xAllBinaryGameLayer = 0
             EXIT FUNCTION
         END IF
         jdis = jm_process_2__hUI(CustomGravityConstantVelocityMovement__uget_gravityUtil((this)), jm_getVelocityProperties_0((this)), CustomGravityConstantVelocityMovement__uget_customGravity((this)))
         IF (jexc <> 0) THEN
-            CustomGravityConstantVelocityMovement__m_process_1__pO = 0
+            CustomGravityConstantVelocityMovement__m_process_1__pO__xAllBinaryGameLayer = 0
             EXIT FUNCTION
         END IF
         l_velocityProperties = jm_getVelocityProperties_0((this))
         IF (jexc <> 0) THEN
-            CustomGravityConstantVelocityMovement__m_process_1__pO = 0
+            CustomGravityConstantVelocityMovement__m_process_1__pO__xAllBinaryGameLayer = 0
             EXIT FUNCTION
         END IF
         jdis = jm_limitMaxYForwardVelocity_0((l_velocityProperties))
         IF (jexc <> 0) THEN
-            CustomGravityConstantVelocityMovement__m_process_1__pO = 0
+            CustomGravityConstantVelocityMovement__m_process_1__pO__xAllBinaryGameLayer = 0
             EXIT FUNCTION
         END IF
-    CustomGravityConstantVelocityMovement__m_process_1__pO = 0
+    CustomGravityConstantVelocityMovement__m_process_1__pO__xAllBinaryGameLayer = 0
     EXIT FUNCTION
 END FUNCTION
 

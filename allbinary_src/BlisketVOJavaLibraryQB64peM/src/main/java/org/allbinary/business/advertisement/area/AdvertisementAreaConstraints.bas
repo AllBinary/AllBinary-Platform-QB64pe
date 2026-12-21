@@ -71,18 +71,18 @@ FUNCTION AdvertisementAreaConstraints__new_1&& (p_document AS _INTEGER64)
     AdvertisementAreaConstraints__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AdvertisementAreaConstraints__m_setDisplayInBrowserContraints_1__pO&& (this AS _INTEGER64, p_displayInBrowserContraintsInterface AS _INTEGER64)
+FUNCTION AdvertisementAreaConstraints__m_setDisplayInBrowserContraints_1__pO__xDisplayInBrowserContraintsInterface&& (this AS _INTEGER64, p_displayInBrowserContraintsInterface AS _INTEGER64)
     DIM l_displayInBrowserContraintsInterface AS _INTEGER64
     l_displayInBrowserContraintsInterface = p_displayInBrowserContraintsInterface
         jdis = AdvertisementAreaConstraints__uset_displayInBrowserContraintsInterface((this), (l_displayInBrowserContraintsInterface))
-    AdvertisementAreaConstraints__m_setDisplayInBrowserContraints_1__pO = 0
+    AdvertisementAreaConstraints__m_setDisplayInBrowserContraints_1__pO__xDisplayInBrowserContraintsInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AdvertisementAreaConstraints__m_getTwoDimensionContraints_1__pO&& (this AS _INTEGER64, p_twoDimensionConstraintsInterface AS _INTEGER64)
+FUNCTION AdvertisementAreaConstraints__m_getTwoDimensionContraints_1__pO__xTwoDimensionalConstraintInterface&& (this AS _INTEGER64, p_twoDimensionConstraintsInterface AS _INTEGER64)
     DIM l_twoDimensionConstraintsInterface AS _INTEGER64
     l_twoDimensionConstraintsInterface = p_twoDimensionConstraintsInterface
         jdis = AdvertisementAreaConstraints__uset_twoDimensionConstraintsInterface((this), (l_twoDimensionConstraintsInterface))
-    AdvertisementAreaConstraints__m_getTwoDimensionContraints_1__pO = 0
+    AdvertisementAreaConstraints__m_getTwoDimensionContraints_1__pO__xTwoDimensionalConstraintInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AdvertisementAreaConstraints__m_getDisplayInBrowserContraints_0&& (this AS _INTEGER64)

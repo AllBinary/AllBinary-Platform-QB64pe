@@ -37,12 +37,12 @@ FUNCTION DownloadItemsTag__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = DownloadItemsTag__initFields((this))
-        jdis = jm_setTagHelperFactory_1__hO((this), DownloadItemsHelperFactory__new_0)
+        jdis = jm_setTagHelperFactory_1__hO__xDownloadItemsHelperFactory((this), DownloadItemsHelperFactory__new_0)
         IF (jexc <> 0) THEN
             DownloadItemsTag__init_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setTagRequestHelperFactory_1__hO((this), DownloadItemsRequestHelperFactory__new_0)
+        jdis = jm_setTagRequestHelperFactory_1__hO__xDownloadItemsRequestHelperFactory((this), DownloadItemsRequestHelperFactory__new_0)
         IF (jexc <> 0) THEN
             DownloadItemsTag__init_0 = 0
             EXIT FUNCTION
@@ -77,7 +77,7 @@ FUNCTION DownloadItemsTag__m_doStartTag_0&& (this AS _INTEGER64)
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
-                        jdis = jm_put_2__hSO(jm_getPropertiesHashMap_0((this)), AbTagData__sget_PARENT, (l_parentTag))
+                        jdis = jm_put_2__hSO__xString_Tag(jm_getPropertiesHashMap_0((this)), AbTagData__sget_PARENT, (l_parentTag))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF

@@ -93,10 +93,10 @@ FUNCTION AppRendererShaderUpdaterFactory__m_getTestShaders_0&& (this AS _INTEGER
     AppRendererShaderUpdaterFactory__m_getTestShaders_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AppRendererShaderUpdaterFactory__m_setShaderComposite_1__pO&& (this AS _INTEGER64, p_object3d AS _INTEGER64)
+FUNCTION AppRendererShaderUpdaterFactory__m_setShaderComposite_1__pO__xAny&& (this AS _INTEGER64, p_object3d AS _INTEGER64)
     DIM l_object3d AS _INTEGER64
     l_object3d = p_object3d
-    AppRendererShaderUpdaterFactory__m_setShaderComposite_1__pO = 0
+    AppRendererShaderUpdaterFactory__m_setShaderComposite_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
 

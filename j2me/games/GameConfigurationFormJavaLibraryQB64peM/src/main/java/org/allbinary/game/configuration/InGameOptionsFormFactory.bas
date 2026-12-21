@@ -89,7 +89,7 @@ FUNCTION InGameOptionsFormFactory__s_getInstance_0&&
     InGameOptionsFormFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InGameOptionsFormFactory__m_init_5__pOOSOO&& (this AS _INTEGER64, p_commandListener AS _INTEGER64, p_initInterface AS _INTEGER64, p_title AS _INTEGER64, p_backgrounBasicColor AS _INTEGER64, p_foregroundBasicColor AS _INTEGER64)
+FUNCTION InGameOptionsFormFactory__m_init_5__pOOSOO__xCommandListener_Init_String_BasicColor_BasicColor&& (this AS _INTEGER64, p_commandListener AS _INTEGER64, p_initInterface AS _INTEGER64, p_title AS _INTEGER64, p_backgrounBasicColor AS _INTEGER64, p_foregroundBasicColor AS _INTEGER64)
     DIM l_commandListener AS _INTEGER64
     DIM l_initInterface AS _INTEGER64
     DIM l_title AS _INTEGER64
@@ -120,20 +120,20 @@ FUNCTION InGameOptionsFormFactory__m_init_5__pOOSOO&& (this AS _INTEGER64, p_com
             jexc = 0
             l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
-                InGameOptionsFormFactory__m_init_5__pOOSOO = 0
+                InGameOptionsFormFactory__m_init_5__pOOSOO__xCommandListener_Init_String_BasicColor_BasicColor = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_put_4__hSOSU(InGameOptionsFormFactory__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_INIT((l_commonStrings)), (l_e))
             IF (jexc <> 0) THEN
-                InGameOptionsFormFactory__m_init_5__pOOSOO = 0
+                InGameOptionsFormFactory__m_init_5__pOOSOO__xCommandListener_Init_String_BasicColor_BasicColor = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            InGameOptionsFormFactory__m_init_5__pOOSOO = 0
+            InGameOptionsFormFactory__m_init_5__pOOSOO__xCommandListener_Init_String_BasicColor_BasicColor = 0
             EXIT FUNCTION
         END IF
-    InGameOptionsFormFactory__m_init_5__pOOSOO = 0
+    InGameOptionsFormFactory__m_init_5__pOOSOO__xCommandListener_Init_String_BasicColor_BasicColor = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InGameOptionsFormFactory__m_get_0&& (this AS _INTEGER64)

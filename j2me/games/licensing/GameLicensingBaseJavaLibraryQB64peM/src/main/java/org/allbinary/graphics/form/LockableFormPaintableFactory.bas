@@ -56,12 +56,12 @@ FUNCTION LockableFormPaintableFactory__new_1&& (p_lockedIndex AS _INTEGER64)
     LockableFormPaintableFactory__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LockableFormPaintableFactory__m_getInstanceItemPaintable_1__pO&& (this AS _INTEGER64, p_paintableForm AS _INTEGER64)
+FUNCTION LockableFormPaintableFactory__m_getInstanceItemPaintable_1__pO__xPaintableForm&& (this AS _INTEGER64, p_paintableForm AS _INTEGER64)
     DIM l_paintableForm AS _INTEGER64
     l_paintableForm = p_paintableForm
-        LockableFormPaintableFactory__m_getInstanceItemPaintable_1__pO = LockablePaintable__new_1(LockableFormPaintableFactory__uget_lockedIndex((this)))
+        LockableFormPaintableFactory__m_getInstanceItemPaintable_1__pO__xPaintableForm = LockablePaintable__new_1(LockableFormPaintableFactory__uget_lockedIndex((this)))
         EXIT FUNCTION
-    LockableFormPaintableFactory__m_getInstanceItemPaintable_1__pO = 0
+    LockableFormPaintableFactory__m_getInstanceItemPaintable_1__pO__xPaintableForm = 0
     EXIT FUNCTION
 END FUNCTION
 

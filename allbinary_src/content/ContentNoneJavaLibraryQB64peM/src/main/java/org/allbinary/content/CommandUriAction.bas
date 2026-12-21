@@ -77,18 +77,18 @@ FUNCTION CommandUriAction__s_getInstance_0&&
     CommandUriAction__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CommandUriAction__m_add_2__pOS&& (this AS _INTEGER64, p_command AS _INTEGER64, p_url AS _INTEGER64)
+FUNCTION CommandUriAction__m_add_2__pOS__xCommand_String&& (this AS _INTEGER64, p_command AS _INTEGER64, p_url AS _INTEGER64)
     DIM l_command AS _INTEGER64
     DIM l_url AS _INTEGER64
     l_command = p_command
     l_url = p_url
-    CommandUriAction__m_add_2__pOS = 0
+    CommandUriAction__m_add_2__pOS__xCommand_String = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CommandUriAction__m_process_1__pO&& (this AS _INTEGER64, p_command AS _INTEGER64)
+FUNCTION CommandUriAction__m_process_1__pO__xCommand&& (this AS _INTEGER64, p_command AS _INTEGER64)
     DIM l_command AS _INTEGER64
     l_command = p_command
-    CommandUriAction__m_process_1__pO = 0
+    CommandUriAction__m_process_1__pO__xCommand = 0
     EXIT FUNCTION
 END FUNCTION
 

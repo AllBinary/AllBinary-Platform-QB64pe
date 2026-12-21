@@ -57,10 +57,10 @@ FUNCTION ABRunnable__new_0&&
     ABRunnable__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ABRunnable__m_setThread_1__pO&& (this AS _INTEGER64, p_thread AS _INTEGER64)
+FUNCTION ABRunnable__m_setThread_1__pO__xThread&& (this AS _INTEGER64, p_thread AS _INTEGER64)
     DIM l_thread AS _INTEGER64
     l_thread = p_thread
-    ABRunnable__m_setThread_1__pO = 0
+    ABRunnable__m_setThread_1__pO__xThread = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ABRunnable__m_isRunning_0&& (this AS _INTEGER64)

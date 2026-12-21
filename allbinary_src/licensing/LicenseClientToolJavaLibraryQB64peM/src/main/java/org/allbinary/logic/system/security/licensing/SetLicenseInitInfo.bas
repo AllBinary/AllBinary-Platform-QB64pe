@@ -117,7 +117,7 @@ FUNCTION SetLicenseInitInfo__m_getLicenseInitInfo_0&& (this AS _INTEGER64)
     SetLicenseInitInfo__m_getLicenseInitInfo_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SetLicenseInitInfo__m_createNewLicenseInitInfo_1__pO&& (this AS _INTEGER64, p_licenceServerVector AS _INTEGER64)
+FUNCTION SetLicenseInitInfo__m_createNewLicenseInitInfo_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_licenceServerVector AS _INTEGER64)
     DIM l_licenceServerVector AS _INTEGER64
     DIM l_licenseInitInfo AS _INTEGER64
     DIM l_file AS _INTEGER64
@@ -165,7 +165,7 @@ FUNCTION SetLicenseInitInfo__m_createNewLicenseInitInfo_1__pO&& (this AS _INTEGE
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_write_1__hO(LicenseInitInfoUtil__s_getInstance_0, (l_licenseInitInfo))
+            jdis = jm_write_1__hO__xLicenseInitInfo(LicenseInitInfoUtil__s_getInstance_0, (l_licenseInitInfo))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -180,20 +180,20 @@ FUNCTION SetLicenseInitInfo__m_createNewLicenseInitInfo_1__pO&& (this AS _INTEGE
             jexc = 0
             jdis = jr_print(jr_concat(jr_str("Error: "), jr_strOf((l_e))))
             IF (jexc <> 0) THEN
-                SetLicenseInitInfo__m_createNewLicenseInitInfo_1__pO = 0
+                SetLicenseInitInfo__m_createNewLicenseInitInfo_1__pO__xBasicArrayList = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_printStackTrace_0((l_e))
             IF (jexc <> 0) THEN
-                SetLicenseInitInfo__m_createNewLicenseInitInfo_1__pO = 0
+                SetLicenseInitInfo__m_createNewLicenseInitInfo_1__pO__xBasicArrayList = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            SetLicenseInitInfo__m_createNewLicenseInitInfo_1__pO = 0
+            SetLicenseInitInfo__m_createNewLicenseInitInfo_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
-    SetLicenseInitInfo__m_createNewLicenseInitInfo_1__pO = 0
+    SetLicenseInitInfo__m_createNewLicenseInitInfo_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SetLicenseInitInfo__s_main_1__pA&& (p_args AS _INTEGER64)
@@ -206,7 +206,7 @@ FUNCTION SetLicenseInitInfo__s_main_1__pA&& (p_args AS _INTEGER64)
             SetLicenseInitInfo__s_main_1__pA = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_createNewLicenseInitInfo_1__hO((l_initInfo), BasicArrayListD__new_0)
+        jdis = jm_createNewLicenseInitInfo_1__hO__xBasicArrayListD((l_initInfo), BasicArrayListD__new_0)
         IF (jexc <> 0) THEN
             SetLicenseInitInfo__s_main_1__pA = 0
             EXIT FUNCTION

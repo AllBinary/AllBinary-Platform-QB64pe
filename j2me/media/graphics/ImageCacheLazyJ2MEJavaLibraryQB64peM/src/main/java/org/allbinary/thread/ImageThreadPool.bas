@@ -84,27 +84,27 @@ FUNCTION ImageThreadPool__new_3&& (p_poolName AS _INTEGER64, p_numThreads AS _IN
     ImageThreadPool__new_3 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageThreadPool__m_runTask_1__pO&& (this AS _INTEGER64, p_task AS _INTEGER64)
+FUNCTION ImageThreadPool__m_runTask_1__pO__xRunnable&& (this AS _INTEGER64, p_task AS _INTEGER64)
     DIM l_task AS _INTEGER64
     l_task = p_task
-        jdis = ThreadPool__m_runTask_1__hO((this), (l_task))
+        jdis = ThreadPool__m_runTask_1__hO__xRunnable((this), (l_task))
         IF (jexc <> 0) THEN
-            ImageThreadPool__m_runTask_1__pO = 0
+            ImageThreadPool__m_runTask_1__pO__xRunnable = 0
             EXIT FUNCTION
         END IF
-    ImageThreadPool__m_runTask_1__pO = 0
+    ImageThreadPool__m_runTask_1__pO__xRunnable = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageThreadPool__m_startTask_1__pO&& (this AS _INTEGER64, p_task AS _INTEGER64)
+FUNCTION ImageThreadPool__m_startTask_1__pO__xRunnable&& (this AS _INTEGER64, p_task AS _INTEGER64)
     DIM l_task AS _INTEGER64
     l_task = p_task
-    ImageThreadPool__m_startTask_1__pO = 0
+    ImageThreadPool__m_startTask_1__pO__xRunnable = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageThreadPool__m_completedTask_1__pO&& (this AS _INTEGER64, p_task AS _INTEGER64)
+FUNCTION ImageThreadPool__m_completedTask_1__pO__xRunnable&& (this AS _INTEGER64, p_task AS _INTEGER64)
     DIM l_task AS _INTEGER64
     l_task = p_task
-    ImageThreadPool__m_completedTask_1__pO = 0
+    ImageThreadPool__m_completedTask_1__pO__xRunnable = 0
     EXIT FUNCTION
 END FUNCTION
 

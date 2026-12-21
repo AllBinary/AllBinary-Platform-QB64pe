@@ -197,12 +197,12 @@ FUNCTION InitInfoEntity__m_get_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_hashMap = InitInfoEntity__u_getRow_1__hO((this), (l_keyAndValue))
+            l_hashMap = InitInfoEntity__u_getRow_1__hO__xHashMap((this), (l_keyAndValue))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             IF (l_hashMap <> 0) THEN
-                jdis = jm_set_1__hO(InitInfo__s_getInstance_0, (l_hashMap))
+                jdis = jm_set_1__hO__xHashMap(InitInfo__s_getInstance_0, (l_hashMap))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -253,7 +253,7 @@ FUNCTION InitInfoEntity__m_is_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_hashMap = InitInfoEntity__u_getRow_1__hO((this), (l_keyAndValue))
+            l_hashMap = InitInfoEntity__u_getRow_1__hO__xHashMap((this), (l_keyAndValue))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -325,7 +325,7 @@ FUNCTION InitInfoEntity__m_add_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = InitInfoEntity__u_insert_1__hO((this), (l_values))
+            jdis = InitInfoEntity__u_insert_1__hO__xBasicArrayList((this), (l_values))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

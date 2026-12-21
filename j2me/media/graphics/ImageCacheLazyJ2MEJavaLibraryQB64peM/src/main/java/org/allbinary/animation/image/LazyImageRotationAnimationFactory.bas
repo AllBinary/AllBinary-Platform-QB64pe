@@ -96,11 +96,11 @@ FUNCTION LazyImageRotationAnimationFactory__m_getInstance_1__pI&& (this AS _INTE
     LazyImageRotationAnimationFactory__m_getInstance_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LazyImageRotationAnimationFactory__m_setInitialScale_1__pO&& (this AS _INTEGER64, p_scaleProperties AS _INTEGER64)
+FUNCTION LazyImageRotationAnimationFactory__m_setInitialScale_1__pO__xScaleProperties&& (this AS _INTEGER64, p_scaleProperties AS _INTEGER64)
     DIM l_scaleProperties AS _INTEGER64
     l_scaleProperties = p_scaleProperties
         jdis = LazyImageRotationAnimationFactory__uset_scaleProperties((this), (l_scaleProperties))
-    LazyImageRotationAnimationFactory__m_setInitialScale_1__pO = 0
+    LazyImageRotationAnimationFactory__m_setInitialScale_1__pO__xScaleProperties = 0
     EXIT FUNCTION
 END FUNCTION
 

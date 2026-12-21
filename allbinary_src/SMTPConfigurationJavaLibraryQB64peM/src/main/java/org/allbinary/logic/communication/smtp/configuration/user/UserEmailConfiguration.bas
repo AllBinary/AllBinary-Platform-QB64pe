@@ -55,7 +55,7 @@ FUNCTION UserEmailConfiguration__init_0&& (this AS _INTEGER64)
                 EXIT FUNCTION
             END IF
         END IF
-        jdis = jm_setUserEmailEventsConfigurationInterface_1__hO((this), UserEmailEventsConfiguration__new_0)
+        jdis = jm_setUserEmailEventsConfigurationInterface_1__hO__xUserEmailEventsConfiguration((this), UserEmailEventsConfiguration__new_0)
         IF (jexc <> 0) THEN
             UserEmailConfiguration__init_0 = 0
             EXIT FUNCTION
@@ -91,7 +91,7 @@ FUNCTION UserEmailConfiguration__init_1&& (this AS _INTEGER64, p_hashMap AS _INT
                 EXIT FUNCTION
             END IF
         END IF
-        jdis = jm_setUserEmailEventsConfigurationInterface_1__hO((this), UserEmailEventsConfiguration__new_1((l_hashMap)))
+        jdis = jm_setUserEmailEventsConfigurationInterface_1__hO__xUserEmailEventsConfiguration((this), UserEmailEventsConfiguration__new_1((l_hashMap)))
         IF (jexc <> 0) THEN
             UserEmailConfiguration__init_1 = 0
             EXIT FUNCTION
@@ -117,11 +117,11 @@ FUNCTION UserEmailConfiguration__m_getUserEmailEventsConfigurationInterface_0&& 
     UserEmailConfiguration__m_getUserEmailEventsConfigurationInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION UserEmailConfiguration__m_setUserEmailEventsConfigurationInterface_1__pO&& (this AS _INTEGER64, p_userEmailEventsConfigurationInterface AS _INTEGER64)
+FUNCTION UserEmailConfiguration__m_setUserEmailEventsConfigurationInterface_1__pO__xUserEmailEventsConfigurationInterface&& (this AS _INTEGER64, p_userEmailEventsConfigurationInterface AS _INTEGER64)
     DIM l_userEmailEventsConfigurationInterface AS _INTEGER64
     l_userEmailEventsConfigurationInterface = p_userEmailEventsConfigurationInterface
         jdis = UserEmailConfiguration__uset_userEmailEventsConfigurationInterface((this), (l_userEmailEventsConfigurationInterface))
-    UserEmailConfiguration__m_setUserEmailEventsConfigurationInterface_1__pO = 0
+    UserEmailConfiguration__m_setUserEmailEventsConfigurationInterface_1__pO__xUserEmailEventsConfigurationInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -175,7 +175,7 @@ FUNCTION OperatingSystemFactory__m_getOperatingSystemInstance_0&& (this AS _INTE
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_putL_1__hO(OperatingSystemFactory__uget_logUtil((this)), (l_log))
+                jdis = jm_putL_1__hO__xLog(OperatingSystemFactory__uget_logUtil((this)), (l_log))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF

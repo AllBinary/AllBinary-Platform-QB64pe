@@ -41,7 +41,7 @@ FUNCTION PointsLayerCircularStaticPool__init_2&& (this AS _INTEGER64, p_allbinar
         EXIT FUNCTION
     END IF
     jdis = PointsLayerCircularStaticPool__initFields((this))
-        jdis = AllBinaryLayerCircularPool__m_initAllBinaryLayerCircularPool_2__hOI((this), (l_allbinaryLayerFactoryInterface), (l_total))
+        jdis = AllBinaryLayerCircularPool__m_initAllBinaryLayerCircularPool_2__hOI__xAllBinaryLayerFactoryInterface_int((this), (l_allbinaryLayerFactoryInterface), (l_total))
         IF (jexc <> 0) THEN
             PointsLayerCircularStaticPool__init_2 = 0
             EXIT FUNCTION
@@ -61,23 +61,23 @@ FUNCTION PointsLayerCircularStaticPool__new_2&& (p_allbinaryLayerFactoryInterfac
     PointsLayerCircularStaticPool__new_2 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PointsLayerCircularStaticPool__m_visit_1__pO&& (this AS _INTEGER64, p_sourceLayerInterface AS _INTEGER64)
+FUNCTION PointsLayerCircularStaticPool__m_visit_1__pO__xAllBinaryLayer&& (this AS _INTEGER64, p_sourceLayerInterface AS _INTEGER64)
     DIM l_sourceLayerInterface AS _INTEGER64
     DIM l_pointsLayer AS _INTEGER64
     DIM l_scoreableInterface AS _INTEGER64
     l_sourceLayerInterface = p_sourceLayerInterface
         l_pointsLayer = jm_getNextInstance_0((this))
         IF (jexc <> 0) THEN
-            PointsLayerCircularStaticPool__m_visit_1__pO = 0
+            PointsLayerCircularStaticPool__m_visit_1__pO__xAllBinaryLayer = 0
             EXIT FUNCTION
         END IF
         l_scoreableInterface = l_sourceLayerInterface
-        jdis = jm_visit_1__hO((l_pointsLayer), (l_scoreableInterface))
+        jdis = jm_visit_1__hO__xScoreableInterface((l_pointsLayer), (l_scoreableInterface))
         IF (jexc <> 0) THEN
-            PointsLayerCircularStaticPool__m_visit_1__pO = 0
+            PointsLayerCircularStaticPool__m_visit_1__pO__xAllBinaryLayer = 0
             EXIT FUNCTION
         END IF
-    PointsLayerCircularStaticPool__m_visit_1__pO = 0
+    PointsLayerCircularStaticPool__m_visit_1__pO__xAllBinaryLayer = 0
     EXIT FUNCTION
 END FUNCTION
 

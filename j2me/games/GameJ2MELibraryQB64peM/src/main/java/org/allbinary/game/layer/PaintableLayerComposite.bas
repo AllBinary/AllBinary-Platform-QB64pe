@@ -56,7 +56,7 @@ FUNCTION PaintableLayerComposite__new_1&& (p_paintableArray AS _INTEGER64)
     PaintableLayerComposite__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PaintableLayerComposite__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION PaintableLayerComposite__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_index AS _INTEGER64
     DIM jfirst_N67620 AS _INTEGER64
@@ -69,19 +69,19 @@ FUNCTION PaintableLayerComposite__m_paint_1__pO&& (this AS _INTEGER64, p_graphic
                 IF (NOT (jr_predec(l_index) >= 0)) THEN
                     EXIT DO
                 END IF
-            jdis = jm_paint_1__hO(jr_aget(PaintableLayerComposite__uget_paintableArray((this)), (l_index)), (l_graphics))
+            jdis = jm_paint_1__hO__xGraphics(jr_aget(PaintableLayerComposite__uget_paintableArray((this)), (l_index)), (l_graphics))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            PaintableLayerComposite__m_paint_1__pO = 0
+            PaintableLayerComposite__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    PaintableLayerComposite__m_paint_1__pO = 0
+    PaintableLayerComposite__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PaintableLayerComposite__m_paintThreed_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION PaintableLayerComposite__m_paintThreed_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_paintableInterface AS _INTEGER64
     DIM l_index AS _INTEGER64
@@ -100,16 +100,16 @@ FUNCTION PaintableLayerComposite__m_paintThreed_1__pO&& (this AS _INTEGER64, p_g
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_paintThreed_1__hO((l_paintableInterface), (l_graphics))
+            jdis = jm_paintThreed_1__hO__xGraphics((l_paintableInterface), (l_graphics))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            PaintableLayerComposite__m_paintThreed_1__pO = 0
+            PaintableLayerComposite__m_paintThreed_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    PaintableLayerComposite__m_paintThreed_1__pO = 0
+    PaintableLayerComposite__m_paintThreed_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 

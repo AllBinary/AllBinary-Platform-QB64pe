@@ -59,7 +59,7 @@ FUNCTION TouchJ2ME__init_0&& (this AS _INTEGER64)
             TouchJ2ME__init_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addListenerInterface_1__hO((l_motionGesturesHandler), GameMotionGestureListener__new_1(MotionGestureReceiveInterfaceFactory__s_getInstance_0))
+        jdis = jm_addListenerInterface_1__hO__xGameMotionGestureListener((l_motionGesturesHandler), GameMotionGestureListener__new_1(MotionGestureReceiveInterfaceFactory__s_getInstance_0))
         IF (jexc <> 0) THEN
             TouchJ2ME__init_0 = 0
             EXIT FUNCTION

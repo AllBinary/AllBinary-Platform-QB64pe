@@ -144,7 +144,7 @@ FUNCTION GameInputMotionEventProcessorAPI5__m_isValid_1__pI&& (this AS _INTEGER6
     GameInputMotionEventProcessorAPI5__m_isValid_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameInputMotionEventProcessorAPI5__m_process_1__pO&& (this AS _INTEGER64, p_motionEvent AS _INTEGER64)
+FUNCTION GameInputMotionEventProcessorAPI5__m_process_1__pO__xMotionEvent&& (this AS _INTEGER64, p_motionEvent AS _INTEGER64)
     DIM l_motionEvent AS _INTEGER64
     DIM l_action AS _INTEGER64
     DIM l_total AS _INTEGER64
@@ -301,15 +301,15 @@ FUNCTION GameInputMotionEventProcessorAPI5__m_process_1__pO&& (this AS _INTEGER6
             jexc = 0
             jdis = jm_put_4__hSOSU(GameInputMotionEventProcessorAPI5__uget_logUtil((this)), jgetf_EXCEPTION(GameInputMotionEventProcessorAPI5__uget_commonStrings((this))), (this), jgetf_PROCESS(GameInputMotionEventProcessorAPI5__uget_commonStrings((this))), (l_e))
             IF (jexc <> 0) THEN
-                GameInputMotionEventProcessorAPI5__m_process_1__pO = 0
+                GameInputMotionEventProcessorAPI5__m_process_1__pO__xMotionEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            GameInputMotionEventProcessorAPI5__m_process_1__pO = 0
+            GameInputMotionEventProcessorAPI5__m_process_1__pO__xMotionEvent = 0
             EXIT FUNCTION
         END IF
-    GameInputMotionEventProcessorAPI5__m_process_1__pO = 0
+    GameInputMotionEventProcessorAPI5__m_process_1__pO__xMotionEvent = 0
     EXIT FUNCTION
 END FUNCTION
 

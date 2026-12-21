@@ -184,7 +184,7 @@ FUNCTION UserHelper__m_insert_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_insert_1__hO(UserEntityFactory__s_getInstance_0, (l_values))
+            jdis = jm_insert_1__hO__xBasicArrayList(UserEntityFactory__s_getInstance_0, (l_values))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -235,7 +235,7 @@ FUNCTION UserHelper__m_update_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_update_2__hSO(UserEntityFactory__s_getInstance_0, jm_getUserName_0((l_user)), (l_values))
+            jdis = jm_update_2__hSO__xString_HashMap(UserEntityFactory__s_getInstance_0, jm_getUserName_0((l_user)), (l_values))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

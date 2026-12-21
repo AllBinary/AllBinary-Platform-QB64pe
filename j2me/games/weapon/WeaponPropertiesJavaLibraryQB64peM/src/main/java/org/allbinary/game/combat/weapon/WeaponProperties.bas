@@ -167,7 +167,7 @@ FUNCTION WeaponProperties__init_5&& (this AS _INTEGER64, p_reloadTime AS _INTEGE
             WeaponProperties__init_5 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setSpeed_1__hO((this), BasicDecimal__new_1((l_speed)))
+        jdis = jm_setSpeed_1__hO__xBasicDecimal((this), BasicDecimal__new_1((l_speed)))
         IF (jexc <> 0) THEN
             WeaponProperties__init_5 = 0
             EXIT FUNCTION
@@ -237,11 +237,11 @@ FUNCTION WeaponProperties__m_getSpeed_0&& (this AS _INTEGER64)
     WeaponProperties__m_getSpeed_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WeaponProperties__m_setSpeed_1__pO&& (this AS _INTEGER64, p_speed AS _INTEGER64)
+FUNCTION WeaponProperties__m_setSpeed_1__pO__xBasicDecimal&& (this AS _INTEGER64, p_speed AS _INTEGER64)
     DIM l_speed AS _INTEGER64
     l_speed = p_speed
         jdis = WeaponProperties__uset_speed((this), (l_speed))
-    WeaponProperties__m_setSpeed_1__pO = 0
+    WeaponProperties__m_setSpeed_1__pO__xBasicDecimal = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION WeaponProperties__m_getDamageI_1__pI&& (this AS _INTEGER64, p_range AS _INTEGER64)

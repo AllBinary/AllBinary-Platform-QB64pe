@@ -38,12 +38,12 @@ FUNCTION BasicOptionItemsTag__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = BasicOptionItemsTag__initFields((this))
-        jdis = jm_setTagHelperFactory_1__hO((this), BasicOptionItemsHelperFactory__new_0)
+        jdis = jm_setTagHelperFactory_1__hO__xBasicOptionItemsHelperFactory((this), BasicOptionItemsHelperFactory__new_0)
         IF (jexc <> 0) THEN
             BasicOptionItemsTag__init_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setTagRequestHelperFactory_1__hO((this), BasicOptionItemsRequestHelperFactory__new_0)
+        jdis = jm_setTagRequestHelperFactory_1__hO__xBasicOptionItemsRequestHelperFactory((this), BasicOptionItemsRequestHelperFactory__new_0)
         IF (jexc <> 0) THEN
             BasicOptionItemsTag__init_0 = 0
             EXIT FUNCTION

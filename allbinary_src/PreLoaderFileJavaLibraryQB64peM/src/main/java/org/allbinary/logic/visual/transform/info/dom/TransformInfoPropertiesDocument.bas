@@ -51,7 +51,7 @@ FUNCTION TransformInfoPropertiesDocument__init_1&& (this AS _INTEGER64, p_filePa
             TransformInfoPropertiesDocument__init_1 = 0
             EXIT FUNCTION
         END IF
-        jdis = TransformInfoPropertiesDocument__uset_document((this), DomDocumentFileHelper__s_createDocument_1__hO((l_xmlFile)))
+        jdis = TransformInfoPropertiesDocument__uset_document((this), DomDocumentFileHelper__s_createDocument_1__hO__xAbFile((l_xmlFile)))
         IF (jexc <> 0) THEN
             TransformInfoPropertiesDocument__init_1 = 0
             EXIT FUNCTION
@@ -96,7 +96,7 @@ FUNCTION TransformInfoPropertiesDocument__m_toTransformInfoPropertiesHashMap_0&&
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_transformInfoNodeVector = DomSearchHelper__s_getAllNodes_2__hSO(jgetf_NAME(TransformInfoData__s_getInstance_0), (l_transformInfosChildNodeList))
+            l_transformInfoNodeVector = DomSearchHelper__s_getAllNodes_2__hSO__xString_NodeList(jgetf_NAME(TransformInfoData__s_getInstance_0), (l_transformInfosChildNodeList))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -127,11 +127,11 @@ FUNCTION TransformInfoPropertiesDocument__m_toTransformInfoPropertiesHashMap_0&&
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_transformInfoProperties = jm_getInstance_1__hO(TransformInfoPropertiesFactory__s_getInstance_0, (l_node))
+                l_transformInfoProperties = jm_getInstance_1__hO__xNode(TransformInfoPropertiesFactory__s_getInstance_0, (l_node))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_put_2__hSO((l_transformInfoPropertiesHashMap), jm_getName_0((l_transformInfoProperties)), (l_transformInfoProperties))
+                jdis = jm_put_2__hSO__xString_TransformInfoProperties((l_transformInfoPropertiesHashMap), jm_getName_0((l_transformInfoProperties)), (l_transformInfoProperties))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF

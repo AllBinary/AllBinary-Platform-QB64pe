@@ -77,7 +77,7 @@ FUNCTION HashtableUtil__s_getInstance_0&&
     HashtableUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HashtableUtil__m_putAll_2__pOO&& (this AS _INTEGER64, p_fromHashtable AS _INTEGER64, p_hashtable AS _INTEGER64)
+FUNCTION HashtableUtil__m_putAll_2__pOO__xABHashtable_ABHashtable&& (this AS _INTEGER64, p_fromHashtable AS _INTEGER64, p_hashtable AS _INTEGER64)
     DIM l_fromHashtable AS _INTEGER64
     DIM l_hashtable AS _INTEGER64
     DIM l_enumeration AS _INTEGER64
@@ -87,36 +87,36 @@ FUNCTION HashtableUtil__m_putAll_2__pOO&& (this AS _INTEGER64, p_fromHashtable A
     l_hashtable = p_hashtable
         l_enumeration = jm_keys_0((l_fromHashtable))
         IF (jexc <> 0) THEN
-            HashtableUtil__m_putAll_2__pOO = 0
+            HashtableUtil__m_putAll_2__pOO__xABHashtable_ABHashtable = 0
             EXIT FUNCTION
         END IF
         l_keyCanBeNull = 0
         l_valueCanBeNull = 0
-        DO WHILE (jm_hasMoreElements_1__hO(HashtableUtil__uget_enumerationUtil((this)), (l_enumeration)) <> 0)
-            l_keyCanBeNull = jm_nextElement_1__hO(HashtableUtil__uget_enumerationUtil((this)), (l_enumeration))
+        DO WHILE (jm_hasMoreElements_1__hO__xEnumeration(HashtableUtil__uget_enumerationUtil((this)), (l_enumeration)) <> 0)
+            l_keyCanBeNull = jm_nextElement_1__hO__xEnumeration(HashtableUtil__uget_enumerationUtil((this)), (l_enumeration))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_valueCanBeNull = jm_get_1__hO((l_hashtable), (l_keyCanBeNull))
+            l_valueCanBeNull = jm_get_1__hO__xAny((l_hashtable), (l_keyCanBeNull))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             IF (l_valueCanBeNull = 0) THEN
             ELSE
-                jdis = jm_put_2__hOO((l_hashtable), (l_keyCanBeNull), (l_valueCanBeNull))
+                jdis = jm_put_2__hOO__xAny_Any((l_hashtable), (l_keyCanBeNull), (l_valueCanBeNull))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
             END IF
         LOOP
         IF (jexc <> 0) THEN
-            HashtableUtil__m_putAll_2__pOO = 0
+            HashtableUtil__m_putAll_2__pOO__xABHashtable_ABHashtable = 0
             EXIT FUNCTION
         END IF
-    HashtableUtil__m_putAll_2__pOO = 0
+    HashtableUtil__m_putAll_2__pOO__xABHashtable_ABHashtable = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HashtableUtil__m_getKeysAsArray_1__pO&& (this AS _INTEGER64, p_hashtable AS _INTEGER64)
+FUNCTION HashtableUtil__m_getKeysAsArray_1__pO__xABHashtable&& (this AS _INTEGER64, p_hashtable AS _INTEGER64)
     DIM l_hashtable AS _INTEGER64
     DIM l_objectArray AS _INTEGER64
     DIM l_index AS _INTEGER64
@@ -124,58 +124,58 @@ FUNCTION HashtableUtil__m_getKeysAsArray_1__pO&& (this AS _INTEGER64, p_hashtabl
     l_hashtable = p_hashtable
         l_objectArray = jr_newArray(jm_size_0((l_hashtable)))
         IF (jexc <> 0) THEN
-            HashtableUtil__m_getKeysAsArray_1__pO = 0
+            HashtableUtil__m_getKeysAsArray_1__pO__xABHashtable = 0
             EXIT FUNCTION
         END IF
         l_index = 0
         l_enumeration = jm_keys_0((l_hashtable))
         IF (jexc <> 0) THEN
-            HashtableUtil__m_getKeysAsArray_1__pO = 0
+            HashtableUtil__m_getKeysAsArray_1__pO__xABHashtable = 0
             EXIT FUNCTION
         END IF
-        DO WHILE (jm_hasMoreElements_1__hO(HashtableUtil__uget_enumerationUtil((this)), (l_enumeration)) <> 0)
-            jdis = jr_aset((l_objectArray), jr_postinc(l_index), jm_nextElement_1__hO(HashtableUtil__uget_enumerationUtil((this)), (l_enumeration)))
+        DO WHILE (jm_hasMoreElements_1__hO__xEnumeration(HashtableUtil__uget_enumerationUtil((this)), (l_enumeration)) <> 0)
+            jdis = jr_aset((l_objectArray), jr_postinc(l_index), jm_nextElement_1__hO__xEnumeration(HashtableUtil__uget_enumerationUtil((this)), (l_enumeration)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
         LOOP
         IF (jexc <> 0) THEN
-            HashtableUtil__m_getKeysAsArray_1__pO = 0
+            HashtableUtil__m_getKeysAsArray_1__pO__xABHashtable = 0
             EXIT FUNCTION
         END IF
-        HashtableUtil__m_getKeysAsArray_1__pO = l_objectArray
+        HashtableUtil__m_getKeysAsArray_1__pO__xABHashtable = l_objectArray
         EXIT FUNCTION
-    HashtableUtil__m_getKeysAsArray_1__pO = 0
+    HashtableUtil__m_getKeysAsArray_1__pO__xABHashtable = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HashtableUtil__m_getKeysAsList_1__pO&& (this AS _INTEGER64, p_hashtable AS _INTEGER64)
+FUNCTION HashtableUtil__m_getKeysAsList_1__pO__xABHashtable&& (this AS _INTEGER64, p_hashtable AS _INTEGER64)
     DIM l_hashtable AS _INTEGER64
     DIM l_list AS _INTEGER64
     DIM l_enumeration AS _INTEGER64
     l_hashtable = p_hashtable
         l_list = BasicArrayListS__new_1(jm_size_0((l_hashtable)))
         IF (jexc <> 0) THEN
-            HashtableUtil__m_getKeysAsList_1__pO = 0
+            HashtableUtil__m_getKeysAsList_1__pO__xABHashtable = 0
             EXIT FUNCTION
         END IF
         l_enumeration = jm_keys_0((l_hashtable))
         IF (jexc <> 0) THEN
-            HashtableUtil__m_getKeysAsList_1__pO = 0
+            HashtableUtil__m_getKeysAsList_1__pO__xABHashtable = 0
             EXIT FUNCTION
         END IF
-        DO WHILE (jm_hasMoreElements_1__hO(HashtableUtil__uget_enumerationUtil((this)), (l_enumeration)) <> 0)
-            jdis = jm_add_1__hU((l_list), jm_nextElement_1__hO(HashtableUtil__uget_enumerationUtil((this)), (l_enumeration)))
+        DO WHILE (jm_hasMoreElements_1__hO__xEnumeration(HashtableUtil__uget_enumerationUtil((this)), (l_enumeration)) <> 0)
+            jdis = jm_add_1__hU((l_list), jm_nextElement_1__hO__xEnumeration(HashtableUtil__uget_enumerationUtil((this)), (l_enumeration)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
         LOOP
         IF (jexc <> 0) THEN
-            HashtableUtil__m_getKeysAsList_1__pO = 0
+            HashtableUtil__m_getKeysAsList_1__pO__xABHashtable = 0
             EXIT FUNCTION
         END IF
-        HashtableUtil__m_getKeysAsList_1__pO = l_list
+        HashtableUtil__m_getKeysAsList_1__pO__xABHashtable = l_list
         EXIT FUNCTION
-    HashtableUtil__m_getKeysAsList_1__pO = 0
+    HashtableUtil__m_getKeysAsList_1__pO__xABHashtable = 0
     EXIT FUNCTION
 END FUNCTION
 

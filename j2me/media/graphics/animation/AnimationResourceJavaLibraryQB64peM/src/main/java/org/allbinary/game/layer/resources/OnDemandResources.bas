@@ -79,7 +79,7 @@ FUNCTION OnDemandResources__m_init_0&& (this AS _INTEGER64)
     OnDemandResources__m_init_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OnDemandResources__m_initAt_5__pOOISI&& (this AS _INTEGER64, p_imageCache AS _INTEGER64, p_resourceAnimationInterfaceFactoryInterfaceFactory AS _INTEGER64, p_portion AS _INTEGER64, p_loadingString AS _INTEGER64, p_index AS _INTEGER64)
+FUNCTION OnDemandResources__m_initAt_5__pOOISI__xImageCache_BaseResourceAnimationInterfaceFactoryInterfaceFactory_int_String_int&& (this AS _INTEGER64, p_imageCache AS _INTEGER64, p_resourceAnimationInterfaceFactoryInterfaceFactory AS _INTEGER64, p_portion AS _INTEGER64, p_loadingString AS _INTEGER64, p_index AS _INTEGER64)
     DIM l_imageCache AS _INTEGER64
     DIM l_resourceAnimationInterfaceFactoryInterfaceFactory AS _INTEGER64
     DIM l_portion AS _INTEGER64
@@ -90,9 +90,9 @@ FUNCTION OnDemandResources__m_initAt_5__pOOISI&& (this AS _INTEGER64, p_imageCac
     l_portion = p_portion
     l_loadingString = p_loadingString
     l_index = p_index
-        OnDemandResources__m_initAt_5__pOOISI = 0
+        OnDemandResources__m_initAt_5__pOOISI__xImageCache_BaseResourceAnimationInterfaceFactoryInterfaceFactory_int_String_int = 0
         EXIT FUNCTION
-    OnDemandResources__m_initAt_5__pOOISI = 0
+    OnDemandResources__m_initAt_5__pOOISI__xImageCache_BaseResourceAnimationInterfaceFactoryInterfaceFactory_int_String_int = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -95,7 +95,7 @@ FUNCTION StoreAdminUserEmailEventHandlerSingletons__new_0&&
     StoreAdminUserEmailEventHandlerSingletons__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StoreAdminUserEmailEventHandlerSingletons__m_getInstance_3__pOOO&& (this AS _INTEGER64, p_userEmailEventNameData AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_storeFrontInterface AS _INTEGER64)
+FUNCTION StoreAdminUserEmailEventHandlerSingletons__m_getInstance_3__pOOO__xUserEmailEventNameData_AbeClientInformationInterface_StoreFrontInterface&& (this AS _INTEGER64, p_userEmailEventNameData AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_storeFrontInterface AS _INTEGER64)
     DIM l_userEmailEventNameData AS _INTEGER64
     DIM l_abeClientInformation AS _INTEGER64
     DIM l_storeFrontInterface AS _INTEGER64
@@ -108,52 +108,52 @@ FUNCTION StoreAdminUserEmailEventHandlerSingletons__m_getInstance_3__pOOO&& (thi
         IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
             jdis = jm_putF_3__hSOS(StoreAdminUserEmailEventHandlerSingletons__uget_logUtil((this)), jgetf_START(StoreAdminUserEmailEventHandlerSingletons__uget_commonStrings((this))), (this), jgetf_GET_INSTANCE(StoreAdminUserEmailEventHandlerSingletons__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
-                StoreAdminUserEmailEventHandlerSingletons__m_getInstance_3__pOOO = 0
+                StoreAdminUserEmailEventHandlerSingletons__m_getInstance_3__pOOO__xUserEmailEventNameData_AbeClientInformationInterface_StoreFrontInterface = 0
                 EXIT FUNCTION
             END IF
         END IF
-        l_userEmailEventHandler = jm_get_1__hO(StoreAdminUserEmailEventHandlerSingletons__uget_userEmailEventHandlerHashMap((this)), (l_userEmailEventNameData))
+        l_userEmailEventHandler = jm_get_1__hO__xUserEmailEventNameData(StoreAdminUserEmailEventHandlerSingletons__uget_userEmailEventHandlerHashMap((this)), (l_userEmailEventNameData))
         IF (jexc <> 0) THEN
-            StoreAdminUserEmailEventHandlerSingletons__m_getInstance_3__pOOO = 0
+            StoreAdminUserEmailEventHandlerSingletons__m_getInstance_3__pOOO__xUserEmailEventNameData_AbeClientInformationInterface_StoreFrontInterface = 0
             EXIT FUNCTION
         END IF
         IF (l_userEmailEventHandler = 0) THEN
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_putF_3__hSOS(StoreAdminUserEmailEventHandlerSingletons__uget_logUtil((this)), jr_str("Creating New Named UserEmailEventHandler"), (this), jgetf_GET_INSTANCE(StoreAdminUserEmailEventHandlerSingletons__uget_commonStrings((this))))
                 IF (jexc <> 0) THEN
-                    StoreAdminUserEmailEventHandlerSingletons__m_getInstance_3__pOOO = 0
+                    StoreAdminUserEmailEventHandlerSingletons__m_getInstance_3__pOOO__xUserEmailEventNameData_AbeClientInformationInterface_StoreFrontInterface = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            l_userVector = jm_getStoreManagers_1__hO(UserEntityFactory__s_getInstance_0, (l_storeFrontInterface))
+            l_userVector = jm_getStoreManagers_1__hO__xStoreFrontInterface(UserEntityFactory__s_getInstance_0, (l_storeFrontInterface))
             IF (jexc <> 0) THEN
-                StoreAdminUserEmailEventHandlerSingletons__m_getInstance_3__pOOO = 0
+                StoreAdminUserEmailEventHandlerSingletons__m_getInstance_3__pOOO__xUserEmailEventNameData_AbeClientInformationInterface_StoreFrontInterface = 0
                 EXIT FUNCTION
             END IF
-            l_newUserEmailEventHandler = jm_getEventHandler_3__hOOO(EmailEventHandlerUtil__s_getInstance_0, (l_abeClientInformation), (l_userEmailEventNameData), (l_userVector))
+            l_newUserEmailEventHandler = jm_getEventHandler_3__hOOO__xAbeClientInformationInterface_UserEmailEventNameData_BasicArrayList(EmailEventHandlerUtil__s_getInstance_0, (l_abeClientInformation), (l_userEmailEventNameData), (l_userVector))
             IF (jexc <> 0) THEN
-                StoreAdminUserEmailEventHandlerSingletons__m_getInstance_3__pOOO = 0
+                StoreAdminUserEmailEventHandlerSingletons__m_getInstance_3__pOOO__xUserEmailEventNameData_AbeClientInformationInterface_StoreFrontInterface = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_put_2__hOO(StoreAdminUserEmailEventHandlerSingletons__uget_userEmailEventHandlerHashMap((this)), (l_userEmailEventNameData), (l_newUserEmailEventHandler))
+            jdis = jm_put_2__hOO__xUserEmailEventNameData_UserEmailEventHandler(StoreAdminUserEmailEventHandlerSingletons__uget_userEmailEventHandlerHashMap((this)), (l_userEmailEventNameData), (l_newUserEmailEventHandler))
             IF (jexc <> 0) THEN
-                StoreAdminUserEmailEventHandlerSingletons__m_getInstance_3__pOOO = 0
+                StoreAdminUserEmailEventHandlerSingletons__m_getInstance_3__pOOO__xUserEmailEventNameData_AbeClientInformationInterface_StoreFrontInterface = 0
                 EXIT FUNCTION
             END IF
-            StoreAdminUserEmailEventHandlerSingletons__m_getInstance_3__pOOO = l_newUserEmailEventHandler
+            StoreAdminUserEmailEventHandlerSingletons__m_getInstance_3__pOOO__xUserEmailEventNameData_AbeClientInformationInterface_StoreFrontInterface = l_newUserEmailEventHandler
             EXIT FUNCTION
         ELSE
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_putF_3__hSOS(StoreAdminUserEmailEventHandlerSingletons__uget_logUtil((this)), jr_str("Returning existing UserEmailEventHandler"), (this), jgetf_GET_INSTANCE(StoreAdminUserEmailEventHandlerSingletons__uget_commonStrings((this))))
                 IF (jexc <> 0) THEN
-                    StoreAdminUserEmailEventHandlerSingletons__m_getInstance_3__pOOO = 0
+                    StoreAdminUserEmailEventHandlerSingletons__m_getInstance_3__pOOO__xUserEmailEventNameData_AbeClientInformationInterface_StoreFrontInterface = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            StoreAdminUserEmailEventHandlerSingletons__m_getInstance_3__pOOO = l_userEmailEventHandler
+            StoreAdminUserEmailEventHandlerSingletons__m_getInstance_3__pOOO__xUserEmailEventNameData_AbeClientInformationInterface_StoreFrontInterface = l_userEmailEventHandler
             EXIT FUNCTION
         END IF
-    StoreAdminUserEmailEventHandlerSingletons__m_getInstance_3__pOOO = 0
+    StoreAdminUserEmailEventHandlerSingletons__m_getInstance_3__pOOO__xUserEmailEventNameData_AbeClientInformationInterface_StoreFrontInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -60,22 +60,22 @@ FUNCTION GatewayView__new_1&& (p_transformInfoInterface AS _INTEGER64)
     GatewayView__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GatewayView__m_getFormData_1__pO&& (this AS _INTEGER64, p_request AS _INTEGER64)
+FUNCTION GatewayView__m_getFormData_1__pO__xHttpServletRequest&& (this AS _INTEGER64, p_request AS _INTEGER64)
     DIM l_request AS _INTEGER64
     l_request = p_request
-        jdis = PaymentGatewayViewAbstract__m_getFormData_1__hO((this), (l_request))
+        jdis = PaymentGatewayViewAbstract__m_getFormData_1__hO__xHttpServletRequest((this), (l_request))
         IF (jexc <> 0) THEN
-            GatewayView__m_getFormData_1__pO = 0
+            GatewayView__m_getFormData_1__pO__xHttpServletRequest = 0
             EXIT FUNCTION
         END IF
         IF (jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, jm_getName_0(jm_getPaymentGatewayPrimaryKey_0((this)))) <> 0) THEN
             jdis = jm_setName_1__hS(jm_getPaymentGatewayPrimaryKey_0((this)), jm_getPaymentMethod_0(jm_getWeblisketSession_0((this))))
             IF (jexc <> 0) THEN
-                GatewayView__m_getFormData_1__pO = 0
+                GatewayView__m_getFormData_1__pO__xHttpServletRequest = 0
                 EXIT FUNCTION
             END IF
         END IF
-    GatewayView__m_getFormData_1__pO = 0
+    GatewayView__m_getFormData_1__pO__xHttpServletRequest = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GatewayView__m_view_0&& (this AS _INTEGER64)

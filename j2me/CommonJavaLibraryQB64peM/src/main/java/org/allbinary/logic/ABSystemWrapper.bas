@@ -71,7 +71,7 @@ FUNCTION ABSystemWrapper__s_getInstance_0&&
     ABSystemWrapper__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ABSystemWrapper__m_arraycopy_5__pOIOII&& (this AS _INTEGER64, p_src AS _INTEGER64, p_srcPos AS _INTEGER64, p_dest AS _INTEGER64, p_destPos AS _INTEGER64, p_length AS _INTEGER64)
+FUNCTION ABSystemWrapper__m_arraycopy_5__pOIOII__xAny_int_Any_int_int&& (this AS _INTEGER64, p_src AS _INTEGER64, p_srcPos AS _INTEGER64, p_dest AS _INTEGER64, p_destPos AS _INTEGER64, p_length AS _INTEGER64)
     DIM l_src AS _INTEGER64
     DIM l_srcPos AS _INTEGER64
     DIM l_dest AS _INTEGER64
@@ -84,10 +84,10 @@ FUNCTION ABSystemWrapper__m_arraycopy_5__pOIOII&& (this AS _INTEGER64, p_src AS 
     l_length = p_length
         jdis = jr_arraycopy((l_src), (l_srcPos), (l_dest), (l_destPos), (l_length))
         IF (jexc <> 0) THEN
-            ABSystemWrapper__m_arraycopy_5__pOIOII = 0
+            ABSystemWrapper__m_arraycopy_5__pOIOII__xAny_int_Any_int_int = 0
             EXIT FUNCTION
         END IF
-    ABSystemWrapper__m_arraycopy_5__pOIOII = 0
+    ABSystemWrapper__m_arraycopy_5__pOIOII__xAny_int_Any_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ABSystemWrapper__m_currentTimeMillis_0&& (this AS _INTEGER64)

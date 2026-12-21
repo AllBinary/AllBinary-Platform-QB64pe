@@ -113,33 +113,33 @@ FUNCTION FileUtil__new_0&&
     FileUtil__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION FileUtil__m_write_2__pOO&& (this AS _INTEGER64, p_inputStream AS _INTEGER64, p_file AS _INTEGER64)
+FUNCTION FileUtil__m_write_2__pOO__xInputStream_AbFile&& (this AS _INTEGER64, p_inputStream AS _INTEGER64, p_file AS _INTEGER64)
     DIM l_inputStream AS _INTEGER64
     DIM l_file AS _INTEGER64
     DIM l_dataOutputStream AS _INTEGER64
     l_inputStream = p_inputStream
     l_file = p_file
-        l_dataOutputStream = jm_getInstanceForAbFile_1__hO(DataOutputStreamFactory__s_getInstance_0, (l_file))
+        l_dataOutputStream = jm_getInstanceForAbFile_1__hO__xAbFile(DataOutputStreamFactory__s_getInstance_0, (l_file))
         IF (jexc <> 0) THEN
-            FileUtil__m_write_2__pOO = 0
+            FileUtil__m_write_2__pOO__xInputStream_AbFile = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_write_2__hOO((this), (l_inputStream), (l_dataOutputStream))
+        jdis = jm_write_2__hOO__xInputStream_AbDataOutputStream((this), (l_inputStream), (l_dataOutputStream))
         IF (jexc <> 0) THEN
-            FileUtil__m_write_2__pOO = 0
+            FileUtil__m_write_2__pOO__xInputStream_AbFile = 0
             EXIT FUNCTION
         END IF
-    FileUtil__m_write_2__pOO = 0
+    FileUtil__m_write_2__pOO__xInputStream_AbFile = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION FileUtil__m_write_2__pOO&& (this AS _INTEGER64, p_inputStream AS _INTEGER64, p_dataOutputStream AS _INTEGER64)
+FUNCTION FileUtil__m_write_2__pOO__xInputStream_AbDataOutputStream&& (this AS _INTEGER64, p_inputStream AS _INTEGER64, p_dataOutputStream AS _INTEGER64)
     DIM l_inputStream AS _INTEGER64
     DIM l_dataOutputStream AS _INTEGER64
     DIM jsave_N73412 AS _INTEGER64
     l_inputStream = p_inputStream
     l_dataOutputStream = p_dataOutputStream
         DO
-            l_dataOutputStream = jm_get_3__hOOA(StreamUtil__s_getInstance_0, (l_inputStream), (l_dataOutputStream), jr_newArray(16384&&))
+            l_dataOutputStream = jm_get_3__hOOA__xInputStream_AbDataOutputStream_byteA(StreamUtil__s_getInstance_0, (l_inputStream), (l_dataOutputStream), jr_newArray(16384&&))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -151,22 +151,22 @@ FUNCTION FileUtil__m_write_2__pOO&& (this AS _INTEGER64, p_inputStream AS _INTEG
         LOOP
             jsave_N73412 = jexc
             jexc = 0
-            jdis = jm_close_1__hO(StreamUtil__s_getInstance_0, (l_dataOutputStream))
+            jdis = jm_close_1__hO__xAbDataOutputStream(StreamUtil__s_getInstance_0, (l_dataOutputStream))
             IF (jexc <> 0) THEN
-                FileUtil__m_write_2__pOO = 0
+                FileUtil__m_write_2__pOO__xInputStream_AbDataOutputStream = 0
                 EXIT FUNCTION
             END IF
             IF (jexc = 0) THEN
                 jexc = jsave_N73412
             END IF
         IF (jexc <> 0) THEN
-            FileUtil__m_write_2__pOO = 0
+            FileUtil__m_write_2__pOO__xInputStream_AbDataOutputStream = 0
             EXIT FUNCTION
         END IF
-    FileUtil__m_write_2__pOO = 0
+    FileUtil__m_write_2__pOO__xInputStream_AbDataOutputStream = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION FileUtil__m_write_3__pOOA&& (this AS _INTEGER64, p_inputStream AS _INTEGER64, p_dataOutputStream AS _INTEGER64, p_buffer AS _INTEGER64)
+FUNCTION FileUtil__m_write_3__pOOA__xInputStream_AbDataOutputStream_byteA&& (this AS _INTEGER64, p_inputStream AS _INTEGER64, p_dataOutputStream AS _INTEGER64, p_buffer AS _INTEGER64)
     DIM l_inputStream AS _INTEGER64
     DIM l_dataOutputStream AS _INTEGER64
     DIM l_buffer AS _INTEGER64
@@ -175,7 +175,7 @@ FUNCTION FileUtil__m_write_3__pOOA&& (this AS _INTEGER64, p_inputStream AS _INTE
     l_dataOutputStream = p_dataOutputStream
     l_buffer = p_buffer
         DO
-            l_dataOutputStream = jm_get_3__hOOA(StreamUtil__s_getInstance_0, (l_inputStream), (l_dataOutputStream), (l_buffer))
+            l_dataOutputStream = jm_get_3__hOOA__xInputStream_AbDataOutputStream_byteA(StreamUtil__s_getInstance_0, (l_inputStream), (l_dataOutputStream), (l_buffer))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -187,29 +187,29 @@ FUNCTION FileUtil__m_write_3__pOOA&& (this AS _INTEGER64, p_inputStream AS _INTE
         LOOP
             jsave_N73653 = jexc
             jexc = 0
-            jdis = jm_close_1__hO(StreamUtil__s_getInstance_0, (l_dataOutputStream))
+            jdis = jm_close_1__hO__xAbDataOutputStream(StreamUtil__s_getInstance_0, (l_dataOutputStream))
             IF (jexc <> 0) THEN
-                FileUtil__m_write_3__pOOA = 0
+                FileUtil__m_write_3__pOOA__xInputStream_AbDataOutputStream_byteA = 0
                 EXIT FUNCTION
             END IF
             IF (jexc = 0) THEN
                 jexc = jsave_N73653
             END IF
         IF (jexc <> 0) THEN
-            FileUtil__m_write_3__pOOA = 0
+            FileUtil__m_write_3__pOOA__xInputStream_AbDataOutputStream_byteA = 0
             EXIT FUNCTION
         END IF
-    FileUtil__m_write_3__pOOA = 0
+    FileUtil__m_write_3__pOOA__xInputStream_AbDataOutputStream_byteA = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION FileUtil__m_copy_2__pOO&& (this AS _INTEGER64, p_dataInputStream AS _INTEGER64, p_dataOutputStream AS _INTEGER64)
+FUNCTION FileUtil__m_copy_2__pOO__xAbFileInputStream_AbDataOutputStream&& (this AS _INTEGER64, p_dataInputStream AS _INTEGER64, p_dataOutputStream AS _INTEGER64)
     DIM l_dataInputStream AS _INTEGER64
     DIM l_dataOutputStream AS _INTEGER64
     DIM jsave_N73901 AS _INTEGER64
     l_dataInputStream = p_dataInputStream
     l_dataOutputStream = p_dataOutputStream
         DO
-            l_dataOutputStream = jm_get_3__hOOA(StreamUtil__s_getInstance_0, (l_dataInputStream), (l_dataOutputStream), jr_newArray(16384&&))
+            l_dataOutputStream = jm_get_3__hOOA__xAbFileInputStream_AbDataOutputStream_byteA(StreamUtil__s_getInstance_0, (l_dataInputStream), (l_dataOutputStream), jr_newArray(16384&&))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -221,27 +221,27 @@ FUNCTION FileUtil__m_copy_2__pOO&& (this AS _INTEGER64, p_dataInputStream AS _IN
         LOOP
             jsave_N73901 = jexc
             jexc = 0
-            jdis = jm_close_1__hO(StreamUtil__s_getInstance_0, (l_dataOutputStream))
+            jdis = jm_close_1__hO__xAbDataOutputStream(StreamUtil__s_getInstance_0, (l_dataOutputStream))
             IF (jexc <> 0) THEN
-                FileUtil__m_copy_2__pOO = 0
+                FileUtil__m_copy_2__pOO__xAbFileInputStream_AbDataOutputStream = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_close_1__hO(StreamUtil__s_getInstance_0, (l_dataInputStream))
+            jdis = jm_close_1__hO__xAbFileInputStream(StreamUtil__s_getInstance_0, (l_dataInputStream))
             IF (jexc <> 0) THEN
-                FileUtil__m_copy_2__pOO = 0
+                FileUtil__m_copy_2__pOO__xAbFileInputStream_AbDataOutputStream = 0
                 EXIT FUNCTION
             END IF
             IF (jexc = 0) THEN
                 jexc = jsave_N73901
             END IF
         IF (jexc <> 0) THEN
-            FileUtil__m_copy_2__pOO = 0
+            FileUtil__m_copy_2__pOO__xAbFileInputStream_AbDataOutputStream = 0
             EXIT FUNCTION
         END IF
-    FileUtil__m_copy_2__pOO = 0
+    FileUtil__m_copy_2__pOO__xAbFileInputStream_AbDataOutputStream = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION FileUtil__m_fixPath_4__pOOOS&& (this AS _INTEGER64, p_file AS _INTEGER64, p_path AS _INTEGER64, p_realPath AS _INTEGER64, p_cloud AS _INTEGER64)
+FUNCTION FileUtil__m_fixPath_4__pOOOS__xAbFile_AbPath_AbPath_String&& (this AS _INTEGER64, p_file AS _INTEGER64, p_path AS _INTEGER64, p_realPath AS _INTEGER64, p_cloud AS _INTEGER64)
     DIM l_file AS _INTEGER64
     DIM l_path AS _INTEGER64
     DIM l_realPath AS _INTEGER64
@@ -258,52 +258,52 @@ FUNCTION FileUtil__m_fixPath_4__pOOOS&& (this AS _INTEGER64, p_file AS _INTEGER6
     l_cloud = p_cloud
         l_beginIndex = ji((jm_indexOf_1__hS(jm_getPath_0((l_file)), (l_cloud)) + jm_length_0((l_cloud))))
         IF (jexc <> 0) THEN
-            FileUtil__m_fixPath_4__pOOOS = 0
+            FileUtil__m_fixPath_4__pOOOS__xAbFile_AbPath_AbPath_String = 0
             EXIT FUNCTION
         END IF
         l_endIndex = jm_indexOf_1__hS(jm_getPath_0((l_file)), jm_getName_0((l_file)))
         IF (jexc <> 0) THEN
-            FileUtil__m_fixPath_4__pOOOS = 0
+            FileUtil__m_fixPath_4__pOOOS__xAbFile_AbPath_AbPath_String = 0
             EXIT FUNCTION
         END IF
         l_fixedPathString = jr_concat(jm_toFileSystemString_0((l_realPath)), jm_substring_2__hII(jm_getPath_0((l_file)), (l_beginIndex), (l_endIndex)))
         IF (jexc <> 0) THEN
-            FileUtil__m_fixPath_4__pOOOS = 0
+            FileUtil__m_fixPath_4__pOOOS__xAbFile_AbPath_AbPath_String = 0
             EXIT FUNCTION
         END IF
         l_fixedPath = AbPath__new_2((l_fixedPathString), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
         IF (jexc <> 0) THEN
-            FileUtil__m_fixPath_4__pOOOS = 0
+            FileUtil__m_fixPath_4__pOOOS__xAbFile_AbPath_AbPath_String = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_create_1__hO(FileUtil__uget_directory((this)), (l_fixedPath))
+        jdis = jm_create_1__hO__xAbPath(FileUtil__uget_directory((this)), (l_fixedPath))
         IF (jexc <> 0) THEN
-            FileUtil__m_fixPath_4__pOOOS = 0
+            FileUtil__m_fixPath_4__pOOOS__xAbFile_AbPath_AbPath_String = 0
             EXIT FUNCTION
         END IF
         l_string = jm_toFileSystemString_0((l_fixedPath))
         IF (jexc <> 0) THEN
-            FileUtil__m_fixPath_4__pOOOS = 0
+            FileUtil__m_fixPath_4__pOOOS__xAbFile_AbPath_AbPath_String = 0
             EXIT FUNCTION
         END IF
         IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_FILE(FileUtil__uget_logConfigTypeFactory((this)))) <> 0) THEN
             jdis = jm_putF_3__hSOS(FileUtil__uget_logUtil((this)), (l_string), (this), jr_str("fixPath"))
             IF (jexc <> 0) THEN
-                FileUtil__m_fixPath_4__pOOOS = 0
+                FileUtil__m_fixPath_4__pOOOS__xAbFile_AbPath_AbPath_String = 0
                 EXIT FUNCTION
             END IF
         END IF
         l_outPath = AbPath__new_2((l_string), jm_getName_0((l_file)))
         IF (jexc <> 0) THEN
-            FileUtil__m_fixPath_4__pOOOS = 0
+            FileUtil__m_fixPath_4__pOOOS__xAbFile_AbPath_AbPath_String = 0
             EXIT FUNCTION
         END IF
-        FileUtil__m_fixPath_4__pOOOS = l_outPath
+        FileUtil__m_fixPath_4__pOOOS__xAbFile_AbPath_AbPath_String = l_outPath
         EXIT FUNCTION
-    FileUtil__m_fixPath_4__pOOOS = 0
+    FileUtil__m_fixPath_4__pOOOS__xAbFile_AbPath_AbPath_String = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION FileUtil__m_copyToCloud_4__pOOOS&& (this AS _INTEGER64, p_file AS _INTEGER64, p_path AS _INTEGER64, p_realPath AS _INTEGER64, p_cloud AS _INTEGER64)
+FUNCTION FileUtil__m_copyToCloud_4__pOOOS__xAbFile_AbPath_AbPath_String&& (this AS _INTEGER64, p_file AS _INTEGER64, p_path AS _INTEGER64, p_realPath AS _INTEGER64, p_cloud AS _INTEGER64)
     DIM l_file AS _INTEGER64
     DIM l_path AS _INTEGER64
     DIM l_realPath AS _INTEGER64
@@ -312,15 +312,15 @@ FUNCTION FileUtil__m_copyToCloud_4__pOOOS&& (this AS _INTEGER64, p_file AS _INTE
     l_path = p_path
     l_realPath = p_realPath
     l_cloud = p_cloud
-        jdis = jm_copyToCloud_6__hOOOSZZ((this), (l_file), (l_path), (l_realPath), (l_cloud), 0, 0)
+        jdis = jm_copyToCloud_6__hOOOSZZ__xAbFile_AbPath_AbPath_String_boolean_boolean((this), (l_file), (l_path), (l_realPath), (l_cloud), 0, 0)
         IF (jexc <> 0) THEN
-            FileUtil__m_copyToCloud_4__pOOOS = 0
+            FileUtil__m_copyToCloud_4__pOOOS__xAbFile_AbPath_AbPath_String = 0
             EXIT FUNCTION
         END IF
-    FileUtil__m_copyToCloud_4__pOOOS = 0
+    FileUtil__m_copyToCloud_4__pOOOS__xAbFile_AbPath_AbPath_String = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION FileUtil__m_copyToCloud_6__pOOOSZZ&& (this AS _INTEGER64, p_file AS _INTEGER64, p_path AS _INTEGER64, p_realPath AS _INTEGER64, p_cloud AS _INTEGER64, p_overwriteNewer AS _INTEGER64, p_overwriteAll AS _INTEGER64)
+FUNCTION FileUtil__m_copyToCloud_6__pOOOSZZ__xAbFile_AbPath_AbPath_String_boolean_boolean&& (this AS _INTEGER64, p_file AS _INTEGER64, p_path AS _INTEGER64, p_realPath AS _INTEGER64, p_cloud AS _INTEGER64, p_overwriteNewer AS _INTEGER64, p_overwriteAll AS _INTEGER64)
     DIM l_file AS _INTEGER64
     DIM l_path AS _INTEGER64
     DIM l_realPath AS _INTEGER64
@@ -340,16 +340,16 @@ FUNCTION FileUtil__m_copyToCloud_6__pOOOSZZ&& (this AS _INTEGER64, p_file AS _IN
     l_overwriteNewer = p_overwriteNewer
     l_overwriteAll = p_overwriteAll
         DO
-            l_outPath = jm_fixPath_4__hOOOS((this), (l_file), (l_path), (l_realPath), (l_cloud))
+            l_outPath = jm_fixPath_4__hOOOS__xAbFile_AbPath_AbPath_String((this), (l_file), (l_path), (l_realPath), (l_cloud))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_outFile = AbFile__s_createAbFileFromAbPath_1__hO((l_outPath))
+            l_outFile = AbFile__s_createAbFileFromAbPath_1__hO__xAbPath((l_outPath))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jnot(jm_copyPrepare_4__hOOZZ((this), (l_file), (l_outFile), (l_overwriteNewer), (l_overwriteAll))) <> 0) THEN
-                FileUtil__m_copyToCloud_6__pOOOSZZ = 0
+            IF (jnot(jm_copyPrepare_4__hOOZZ__xAbFile_AbFile_boolean_boolean((this), (l_file), (l_outFile), (l_overwriteNewer), (l_overwriteAll))) <> 0) THEN
+                FileUtil__m_copyToCloud_6__pOOOSZZ__xAbFile_AbPath_AbPath_String_boolean_boolean = 0
                 EXIT FUNCTION
             ELSE
                 IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_FILE(FileUtil__uget_logConfigTypeFactory((this)))) <> 0) THEN
@@ -383,7 +383,7 @@ FUNCTION FileUtil__m_copyToCloud_6__pOOOSZZ&& (this AS _INTEGER64, p_file AS _IN
                     END IF
                 END IF
             END IF
-            l_dataOutputStream = jm_getInstanceForAbFile_1__hO(DataOutputStreamFactory__s_getInstance_0, (l_outFile))
+            l_dataOutputStream = jm_getInstanceForAbFile_1__hO__xAbFile(DataOutputStreamFactory__s_getInstance_0, (l_outFile))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -391,7 +391,7 @@ FUNCTION FileUtil__m_copyToCloud_6__pOOOSZZ&& (this AS _INTEGER64, p_file AS _IN
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_copy_2__hOO((this), (l_fileInputStream), (l_dataOutputStream))
+            jdis = jm_copy_2__hOO__xAbFileInputStream_AbDataOutputStream((this), (l_fileInputStream), (l_dataOutputStream))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -403,57 +403,57 @@ FUNCTION FileUtil__m_copyToCloud_6__pOOOSZZ&& (this AS _INTEGER64, p_file AS _IN
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_FILEERROR(FileUtil__uget_logConfigTypeFactory((this)))) <> 0) THEN
                 l_stringBuffer = StringMaker__new_0
                 IF (jexc <> 0) THEN
-                    FileUtil__m_copyToCloud_6__pOOOSZZ = 0
+                    FileUtil__m_copyToCloud_6__pOOOSZZ__xAbFile_AbPath_AbPath_String_boolean_boolean = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_append_1__hS((l_stringBuffer), jr_str("Error Copying File File: "))
                 IF (jexc <> 0) THEN
-                    FileUtil__m_copyToCloud_6__pOOOSZZ = 0
+                    FileUtil__m_copyToCloud_6__pOOOSZZ__xAbFile_AbPath_AbPath_String_boolean_boolean = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0((l_file)))
                 IF (jexc <> 0) THEN
-                    FileUtil__m_copyToCloud_6__pOOOSZZ = 0
+                    FileUtil__m_copyToCloud_6__pOOOSZZ__xAbFile_AbPath_AbPath_String_boolean_boolean = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_append_1__hS((l_stringBuffer), jr_str(" to cloud."))
                 IF (jexc <> 0) THEN
-                    FileUtil__m_copyToCloud_6__pOOOSZZ = 0
+                    FileUtil__m_copyToCloud_6__pOOOSZZ__xAbFile_AbPath_AbPath_String_boolean_boolean = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_put_4__hSOSU(FileUtil__uget_logUtil((this)), jm_toString_0((l_stringBuffer)), FileUtil__s_getInstance_0, jr_str("copyToCloud"), (l_e))
                 IF (jexc <> 0) THEN
-                    FileUtil__m_copyToCloud_6__pOOOSZZ = 0
+                    FileUtil__m_copyToCloud_6__pOOOSZZ__xAbFile_AbPath_AbPath_String_boolean_boolean = 0
                     EXIT FUNCTION
                 END IF
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
-                FileUtil__m_copyToCloud_6__pOOOSZZ = 0
+                FileUtil__m_copyToCloud_6__pOOOSZZ__xAbFile_AbPath_AbPath_String_boolean_boolean = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            FileUtil__m_copyToCloud_6__pOOOSZZ = 0
+            FileUtil__m_copyToCloud_6__pOOOSZZ__xAbFile_AbPath_AbPath_String_boolean_boolean = 0
             EXIT FUNCTION
         END IF
-    FileUtil__m_copyToCloud_6__pOOOSZZ = 0
+    FileUtil__m_copyToCloud_6__pOOOSZZ__xAbFile_AbPath_AbPath_String_boolean_boolean = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION FileUtil__m_copyToCloud_2__pOO&& (this AS _INTEGER64, p_file AS _INTEGER64, p_outFile AS _INTEGER64)
+FUNCTION FileUtil__m_copyToCloud_2__pOO__xAbFile_AbFile&& (this AS _INTEGER64, p_file AS _INTEGER64, p_outFile AS _INTEGER64)
     DIM l_file AS _INTEGER64
     DIM l_outFile AS _INTEGER64
     l_file = p_file
     l_outFile = p_outFile
-        jdis = jm_copyToCloud_4__hOOZZ((this), (l_file), (l_outFile), 0, 0)
+        jdis = jm_copyToCloud_4__hOOZZ__xAbFile_AbFile_boolean_boolean((this), (l_file), (l_outFile), 0, 0)
         IF (jexc <> 0) THEN
-            FileUtil__m_copyToCloud_2__pOO = 0
+            FileUtil__m_copyToCloud_2__pOO__xAbFile_AbFile = 0
             EXIT FUNCTION
         END IF
-    FileUtil__m_copyToCloud_2__pOO = 0
+    FileUtil__m_copyToCloud_2__pOO__xAbFile_AbFile = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION FileUtil__m_copyToCloud_4__pOOZZ&& (this AS _INTEGER64, p_file AS _INTEGER64, p_outFile AS _INTEGER64, p_overwriteNewer AS _INTEGER64, p_overwriteAll AS _INTEGER64)
+FUNCTION FileUtil__m_copyToCloud_4__pOOZZ__xAbFile_AbFile_boolean_boolean&& (this AS _INTEGER64, p_file AS _INTEGER64, p_outFile AS _INTEGER64, p_overwriteNewer AS _INTEGER64, p_overwriteAll AS _INTEGER64)
     DIM l_file AS _INTEGER64
     DIM l_outFile AS _INTEGER64
     DIM l_overwriteNewer AS _INTEGER64
@@ -471,8 +471,8 @@ FUNCTION FileUtil__m_copyToCloud_4__pOOZZ&& (this AS _INTEGER64, p_file AS _INTE
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jnot(jm_copyPrepare_4__hOOZZ((this), (l_file), (l_outFile), (l_overwriteNewer), (l_overwriteAll))) <> 0) THEN
-                FileUtil__m_copyToCloud_4__pOOZZ = 0
+            IF (jnot(jm_copyPrepare_4__hOOZZ__xAbFile_AbFile_boolean_boolean((this), (l_file), (l_outFile), (l_overwriteNewer), (l_overwriteAll))) <> 0) THEN
+                FileUtil__m_copyToCloud_4__pOOZZ__xAbFile_AbFile_boolean_boolean = 0
                 EXIT FUNCTION
             ELSE
                 IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_FILE(FileUtil__uget_logConfigTypeFactory((this)))) <> 0) THEN
@@ -506,7 +506,7 @@ FUNCTION FileUtil__m_copyToCloud_4__pOOZZ&& (this AS _INTEGER64, p_file AS _INTE
                     END IF
                 END IF
             END IF
-            l_dataOutputStream = jm_getInstanceForAbFile_1__hO(DataOutputStreamFactory__s_getInstance_0, (l_outFile))
+            l_dataOutputStream = jm_getInstanceForAbFile_1__hO__xAbFile(DataOutputStreamFactory__s_getInstance_0, (l_outFile))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -514,7 +514,7 @@ FUNCTION FileUtil__m_copyToCloud_4__pOOZZ&& (this AS _INTEGER64, p_file AS _INTE
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_copy_2__hOO((this), (l_fileInputStream), (l_dataOutputStream))
+            jdis = jm_copy_2__hOO__xAbFileInputStream_AbDataOutputStream((this), (l_fileInputStream), (l_dataOutputStream))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -526,44 +526,44 @@ FUNCTION FileUtil__m_copyToCloud_4__pOOZZ&& (this AS _INTEGER64, p_file AS _INTE
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_FILEERROR(FileUtil__uget_logConfigTypeFactory((this)))) <> 0) THEN
                 l_stringBuffer = StringMaker__new_0
                 IF (jexc <> 0) THEN
-                    FileUtil__m_copyToCloud_4__pOOZZ = 0
+                    FileUtil__m_copyToCloud_4__pOOZZ__xAbFile_AbFile_boolean_boolean = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_append_1__hS((l_stringBuffer), jr_str("Error Copying File File: "))
                 IF (jexc <> 0) THEN
-                    FileUtil__m_copyToCloud_4__pOOZZ = 0
+                    FileUtil__m_copyToCloud_4__pOOZZ__xAbFile_AbFile_boolean_boolean = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0((l_file)))
                 IF (jexc <> 0) THEN
-                    FileUtil__m_copyToCloud_4__pOOZZ = 0
+                    FileUtil__m_copyToCloud_4__pOOZZ__xAbFile_AbFile_boolean_boolean = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_append_1__hS((l_stringBuffer), jr_str(" to cloud."))
                 IF (jexc <> 0) THEN
-                    FileUtil__m_copyToCloud_4__pOOZZ = 0
+                    FileUtil__m_copyToCloud_4__pOOZZ__xAbFile_AbFile_boolean_boolean = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_put_4__hSOSU(FileUtil__uget_logUtil((this)), jm_toString_0((l_stringBuffer)), FileUtil__s_getInstance_0, jr_str("copyToCloud"), (l_e))
                 IF (jexc <> 0) THEN
-                    FileUtil__m_copyToCloud_4__pOOZZ = 0
+                    FileUtil__m_copyToCloud_4__pOOZZ__xAbFile_AbFile_boolean_boolean = 0
                     EXIT FUNCTION
                 END IF
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
-                FileUtil__m_copyToCloud_4__pOOZZ = 0
+                FileUtil__m_copyToCloud_4__pOOZZ__xAbFile_AbFile_boolean_boolean = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            FileUtil__m_copyToCloud_4__pOOZZ = 0
+            FileUtil__m_copyToCloud_4__pOOZZ__xAbFile_AbFile_boolean_boolean = 0
             EXIT FUNCTION
         END IF
-    FileUtil__m_copyToCloud_4__pOOZZ = 0
+    FileUtil__m_copyToCloud_4__pOOZZ__xAbFile_AbFile_boolean_boolean = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION FileUtil__m_copyPrepare_4__pOOZZ&& (this AS _INTEGER64, p_fromFile AS _INTEGER64, p_toFile AS _INTEGER64, p_overwriteNewer AS _INTEGER64, p_overwriteAll AS _INTEGER64)
+FUNCTION FileUtil__m_copyPrepare_4__pOOZZ__xAbFile_AbFile_boolean_boolean&& (this AS _INTEGER64, p_fromFile AS _INTEGER64, p_toFile AS _INTEGER64, p_overwriteNewer AS _INTEGER64, p_overwriteAll AS _INTEGER64)
     DIM l_fromFile AS _INTEGER64
     DIM l_toFile AS _INTEGER64
     DIM l_overwriteNewer AS _INTEGER64
@@ -576,160 +576,160 @@ FUNCTION FileUtil__m_copyPrepare_4__pOOZZ&& (this AS _INTEGER64, p_fromFile AS _
         IF (jm_exists_0((l_toFile)) <> 0) THEN
             l_stringBuffer = StringMaker__new_0
             IF (jexc <> 0) THEN
-                FileUtil__m_copyPrepare_4__pOOZZ = 0
+                FileUtil__m_copyPrepare_4__pOOZZ__xAbFile_AbFile_boolean_boolean = 0
                 EXIT FUNCTION
             END IF
             IF (l_overwriteAll <> 0) THEN
                 IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_FILE(FileUtil__uget_logConfigTypeFactory((this)))) <> 0) THEN
                     jdis = jm_delete_2__hII((l_stringBuffer), 0, jm_length_0((l_stringBuffer)))
                     IF (jexc <> 0) THEN
-                        FileUtil__m_copyPrepare_4__pOOZZ = 0
+                        FileUtil__m_copyPrepare_4__pOOZZ__xAbFile_AbFile_boolean_boolean = 0
                         EXIT FUNCTION
                     END IF
                     jdis = jm_append_1__hS((l_stringBuffer), jr_str("Overwriting File: "))
                     IF (jexc <> 0) THEN
-                        FileUtil__m_copyPrepare_4__pOOZZ = 0
+                        FileUtil__m_copyPrepare_4__pOOZZ__xAbFile_AbFile_boolean_boolean = 0
                         EXIT FUNCTION
                     END IF
                     jdis = jm_append_1__hS((l_stringBuffer), jm_getPath_0((l_toFile)))
                     IF (jexc <> 0) THEN
-                        FileUtil__m_copyPrepare_4__pOOZZ = 0
+                        FileUtil__m_copyPrepare_4__pOOZZ__xAbFile_AbFile_boolean_boolean = 0
                         EXIT FUNCTION
                     END IF
                     jdis = jm_putF_3__hSOS(FileUtil__uget_logUtil((this)), jm_toString_0((l_stringBuffer)), FileUtil__s_getInstance_0, jr_str("copyFile"))
                     IF (jexc <> 0) THEN
-                        FileUtil__m_copyPrepare_4__pOOZZ = 0
+                        FileUtil__m_copyPrepare_4__pOOZZ__xAbFile_AbFile_boolean_boolean = 0
                         EXIT FUNCTION
                     END IF
                 END IF
                 jdis = jm_delete_0((l_toFile))
                 IF (jexc <> 0) THEN
-                    FileUtil__m_copyPrepare_4__pOOZZ = 0
+                    FileUtil__m_copyPrepare_4__pOOZZ__xAbFile_AbFile_boolean_boolean = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_createNewFile_0((l_toFile))
                 IF (jexc <> 0) THEN
-                    FileUtil__m_copyPrepare_4__pOOZZ = 0
+                    FileUtil__m_copyPrepare_4__pOOZZ__xAbFile_AbFile_boolean_boolean = 0
                     EXIT FUNCTION
                 END IF
             ELSEIF ((jm_lastModified_0((l_toFile)) < jm_lastModified_0((l_fromFile))) _ANDALSO (l_overwriteNewer <> 0)) THEN
                 IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_FILE(FileUtil__uget_logConfigTypeFactory((this)))) <> 0) THEN
                     jdis = jm_delete_2__hII((l_stringBuffer), 0, jm_length_0((l_stringBuffer)))
                     IF (jexc <> 0) THEN
-                        FileUtil__m_copyPrepare_4__pOOZZ = 0
+                        FileUtil__m_copyPrepare_4__pOOZZ__xAbFile_AbFile_boolean_boolean = 0
                         EXIT FUNCTION
                     END IF
                     jdis = jm_append_1__hS((l_stringBuffer), jr_str("Newer by: "))
                     IF (jexc <> 0) THEN
-                        FileUtil__m_copyPrepare_4__pOOZZ = 0
+                        FileUtil__m_copyPrepare_4__pOOZZ__xAbFile_AbFile_boolean_boolean = 0
                         EXIT FUNCTION
                     END IF
                     jdis = jm_appendlong_1__hL((l_stringBuffer), jlsub(jm_lastModified_0((l_fromFile)), jm_lastModified_0((l_toFile))))
                     IF (jexc <> 0) THEN
-                        FileUtil__m_copyPrepare_4__pOOZZ = 0
+                        FileUtil__m_copyPrepare_4__pOOZZ__xAbFile_AbFile_boolean_boolean = 0
                         EXIT FUNCTION
                     END IF
                     jdis = jm_append_1__hS((l_stringBuffer), jr_str("ms "))
                     IF (jexc <> 0) THEN
-                        FileUtil__m_copyPrepare_4__pOOZZ = 0
+                        FileUtil__m_copyPrepare_4__pOOZZ__xAbFile_AbFile_boolean_boolean = 0
                         EXIT FUNCTION
                     END IF
                     jdis = jm_append_1__hS((l_stringBuffer), jr_str("Copying File: "))
                     IF (jexc <> 0) THEN
-                        FileUtil__m_copyPrepare_4__pOOZZ = 0
+                        FileUtil__m_copyPrepare_4__pOOZZ__xAbFile_AbFile_boolean_boolean = 0
                         EXIT FUNCTION
                     END IF
                     jdis = jm_append_1__hS((l_stringBuffer), jm_getPath_0((l_toFile)))
                     IF (jexc <> 0) THEN
-                        FileUtil__m_copyPrepare_4__pOOZZ = 0
+                        FileUtil__m_copyPrepare_4__pOOZZ__xAbFile_AbFile_boolean_boolean = 0
                         EXIT FUNCTION
                     END IF
                     jdis = jm_putF_3__hSOS(FileUtil__uget_logUtil((this)), jm_toString_0((l_stringBuffer)), FileUtil__s_getInstance_0, jr_str("copyFile"))
                     IF (jexc <> 0) THEN
-                        FileUtil__m_copyPrepare_4__pOOZZ = 0
+                        FileUtil__m_copyPrepare_4__pOOZZ__xAbFile_AbFile_boolean_boolean = 0
                         EXIT FUNCTION
                     END IF
                 END IF
                 jdis = jm_delete_0((l_toFile))
                 IF (jexc <> 0) THEN
-                    FileUtil__m_copyPrepare_4__pOOZZ = 0
+                    FileUtil__m_copyPrepare_4__pOOZZ__xAbFile_AbFile_boolean_boolean = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_createNewFile_0((l_toFile))
                 IF (jexc <> 0) THEN
-                    FileUtil__m_copyPrepare_4__pOOZZ = 0
+                    FileUtil__m_copyPrepare_4__pOOZZ__xAbFile_AbFile_boolean_boolean = 0
                     EXIT FUNCTION
                 END IF
             ELSE
                 IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_FILE(FileUtil__uget_logConfigTypeFactory((this)))) <> 0) THEN
                     jdis = jm_delete_2__hII((l_stringBuffer), 0, jm_length_0((l_stringBuffer)))
                     IF (jexc <> 0) THEN
-                        FileUtil__m_copyPrepare_4__pOOZZ = 0
+                        FileUtil__m_copyPrepare_4__pOOZZ__xAbFile_AbFile_boolean_boolean = 0
                         EXIT FUNCTION
                     END IF
                     jdis = jm_append_1__hS((l_stringBuffer), jr_str("File Already Exists"))
                     IF (jexc <> 0) THEN
-                        FileUtil__m_copyPrepare_4__pOOZZ = 0
+                        FileUtil__m_copyPrepare_4__pOOZZ__xAbFile_AbFile_boolean_boolean = 0
                         EXIT FUNCTION
                     END IF
                     IF (l_overwriteNewer <> 0) THEN
                         jdis = jm_append_1__hS((l_stringBuffer), jr_str(" And Is Not Older"))
                         IF (jexc <> 0) THEN
-                            FileUtil__m_copyPrepare_4__pOOZZ = 0
+                            FileUtil__m_copyPrepare_4__pOOZZ__xAbFile_AbFile_boolean_boolean = 0
                             EXIT FUNCTION
                         END IF
                     ELSE
                         jdis = jm_append_1__hS((l_stringBuffer), jr_str(" And Not A In Overwrite Mode"))
                         IF (jexc <> 0) THEN
-                            FileUtil__m_copyPrepare_4__pOOZZ = 0
+                            FileUtil__m_copyPrepare_4__pOOZZ__xAbFile_AbFile_boolean_boolean = 0
                             EXIT FUNCTION
                         END IF
                     END IF
                     jdis = jm_append_1__hS((l_stringBuffer), jgetf_COLON_SEP(CommonLabels__s_getInstance_0))
                     IF (jexc <> 0) THEN
-                        FileUtil__m_copyPrepare_4__pOOZZ = 0
+                        FileUtil__m_copyPrepare_4__pOOZZ__xAbFile_AbFile_boolean_boolean = 0
                         EXIT FUNCTION
                     END IF
                     jdis = jm_append_1__hS((l_stringBuffer), jm_getPath_0((l_toFile)))
                     IF (jexc <> 0) THEN
-                        FileUtil__m_copyPrepare_4__pOOZZ = 0
+                        FileUtil__m_copyPrepare_4__pOOZZ__xAbFile_AbFile_boolean_boolean = 0
                         EXIT FUNCTION
                     END IF
                     jdis = jm_putF_3__hSOS(FileUtil__uget_logUtil((this)), jm_toString_0((l_stringBuffer)), FileUtil__s_getInstance_0, jr_str("copyFile"))
                     IF (jexc <> 0) THEN
-                        FileUtil__m_copyPrepare_4__pOOZZ = 0
+                        FileUtil__m_copyPrepare_4__pOOZZ__xAbFile_AbFile_boolean_boolean = 0
                         EXIT FUNCTION
                     END IF
                 END IF
-                FileUtil__m_copyPrepare_4__pOOZZ = 0
+                FileUtil__m_copyPrepare_4__pOOZZ__xAbFile_AbFile_boolean_boolean = 0
                 EXIT FUNCTION
             END IF
         ELSE
             jdis = jm_createNewFile_0((l_toFile))
             IF (jexc <> 0) THEN
-                FileUtil__m_copyPrepare_4__pOOZZ = 0
+                FileUtil__m_copyPrepare_4__pOOZZ__xAbFile_AbFile_boolean_boolean = 0
                 EXIT FUNCTION
             END IF
         END IF
-        FileUtil__m_copyPrepare_4__pOOZZ = 1
+        FileUtil__m_copyPrepare_4__pOOZZ__xAbFile_AbFile_boolean_boolean = 1
         EXIT FUNCTION
-    FileUtil__m_copyPrepare_4__pOOZZ = 0
+    FileUtil__m_copyPrepare_4__pOOZZ__xAbFile_AbFile_boolean_boolean = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION FileUtil__m_copyFile_2__pOO&& (this AS _INTEGER64, p_fromFile AS _INTEGER64, p_toFile AS _INTEGER64)
+FUNCTION FileUtil__m_copyFile_2__pOO__xAbFile_AbFile&& (this AS _INTEGER64, p_fromFile AS _INTEGER64, p_toFile AS _INTEGER64)
     DIM l_fromFile AS _INTEGER64
     DIM l_toFile AS _INTEGER64
     l_fromFile = p_fromFile
     l_toFile = p_toFile
-        jdis = jm_copyFile_4__hOOZZ((this), (l_fromFile), (l_toFile), 0, 0)
+        jdis = jm_copyFile_4__hOOZZ__xAbFile_AbFile_boolean_boolean((this), (l_fromFile), (l_toFile), 0, 0)
         IF (jexc <> 0) THEN
-            FileUtil__m_copyFile_2__pOO = 0
+            FileUtil__m_copyFile_2__pOO__xAbFile_AbFile = 0
             EXIT FUNCTION
         END IF
-    FileUtil__m_copyFile_2__pOO = 0
+    FileUtil__m_copyFile_2__pOO__xAbFile_AbFile = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION FileUtil__m_copyFile_4__pOOZZ&& (this AS _INTEGER64, p_fromFile AS _INTEGER64, p_toFile AS _INTEGER64, p_overwriteNewer AS _INTEGER64, p_overwriteAll AS _INTEGER64)
+FUNCTION FileUtil__m_copyFile_4__pOOZZ__xAbFile_AbFile_boolean_boolean&& (this AS _INTEGER64, p_fromFile AS _INTEGER64, p_toFile AS _INTEGER64, p_overwriteNewer AS _INTEGER64, p_overwriteAll AS _INTEGER64)
     DIM l_fromFile AS _INTEGER64
     DIM l_toFile AS _INTEGER64
     DIM l_overwriteNewer AS _INTEGER64
@@ -777,19 +777,19 @@ FUNCTION FileUtil__m_copyFile_4__pOOZZ&& (this AS _INTEGER64, p_fromFile AS _INT
                     EXIT DO
                 END IF
             END IF
-            IF (jnot(jm_copyPrepare_4__hOOZZ((this), (l_fromFile), (l_toFile), (l_overwriteNewer), (l_overwriteAll))) <> 0) THEN
-                FileUtil__m_copyFile_4__pOOZZ = 0
+            IF (jnot(jm_copyPrepare_4__hOOZZ__xAbFile_AbFile_boolean_boolean((this), (l_fromFile), (l_toFile), (l_overwriteNewer), (l_overwriteAll))) <> 0) THEN
+                FileUtil__m_copyFile_4__pOOZZ__xAbFile_AbFile_boolean_boolean = 0
                 EXIT FUNCTION
             END IF
-            l_dataOutputStream = jm_getInstanceForAbFile_1__hO(DataOutputStreamFactory__s_getInstance_0, (l_toFile))
+            l_dataOutputStream = jm_getInstanceForAbFile_1__hO__xAbFile(DataOutputStreamFactory__s_getInstance_0, (l_toFile))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_fileInputStream = AbFileInputStream__s_createFromAbFile_1__hO((l_fromFile))
+            l_fileInputStream = AbFileInputStream__s_createFromAbFile_1__hO__xAbFile((l_fromFile))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_copy_2__hOO((this), (l_fileInputStream), (l_dataOutputStream))
+            jdis = jm_copy_2__hOO__xAbFileInputStream_AbDataOutputStream((this), (l_fileInputStream), (l_dataOutputStream))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -801,46 +801,46 @@ FUNCTION FileUtil__m_copyFile_4__pOOZZ&& (this AS _INTEGER64, p_fromFile AS _INT
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_FILEERROR(FileUtil__uget_logConfigTypeFactory((this)))) <> 0) THEN
                 l_stringBuffer = StringMaker__new_0
                 IF (jexc <> 0) THEN
-                    FileUtil__m_copyFile_4__pOOZZ = 0
+                    FileUtil__m_copyFile_4__pOOZZ__xAbFile_AbFile_boolean_boolean = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_append_1__hS((l_stringBuffer), jr_str("Error Copying File fromFile: "))
                 IF (jexc <> 0) THEN
-                    FileUtil__m_copyFile_4__pOOZZ = 0
+                    FileUtil__m_copyFile_4__pOOZZ__xAbFile_AbFile_boolean_boolean = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0((l_fromFile)))
                 IF (jexc <> 0) THEN
-                    FileUtil__m_copyFile_4__pOOZZ = 0
+                    FileUtil__m_copyFile_4__pOOZZ__xAbFile_AbFile_boolean_boolean = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_append_1__hS((l_stringBuffer), jr_str(" to: "))
                 IF (jexc <> 0) THEN
-                    FileUtil__m_copyFile_4__pOOZZ = 0
+                    FileUtil__m_copyFile_4__pOOZZ__xAbFile_AbFile_boolean_boolean = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0((l_toFile)))
                 IF (jexc <> 0) THEN
-                    FileUtil__m_copyFile_4__pOOZZ = 0
+                    FileUtil__m_copyFile_4__pOOZZ__xAbFile_AbFile_boolean_boolean = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_put_4__hSOSU(FileUtil__uget_logUtil((this)), jm_toString_0((l_stringBuffer)), FileUtil__s_getInstance_0, jr_str("copyFile"), (l_e))
                 IF (jexc <> 0) THEN
-                    FileUtil__m_copyFile_4__pOOZZ = 0
+                    FileUtil__m_copyFile_4__pOOZZ__xAbFile_AbFile_boolean_boolean = 0
                     EXIT FUNCTION
                 END IF
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
-                FileUtil__m_copyFile_4__pOOZZ = 0
+                FileUtil__m_copyFile_4__pOOZZ__xAbFile_AbFile_boolean_boolean = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            FileUtil__m_copyFile_4__pOOZZ = 0
+            FileUtil__m_copyFile_4__pOOZZ__xAbFile_AbFile_boolean_boolean = 0
             EXIT FUNCTION
         END IF
-    FileUtil__m_copyFile_4__pOOZZ = 0
+    FileUtil__m_copyFile_4__pOOZZ__xAbFile_AbFile_boolean_boolean = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION FileUtil__s_getNewDirectory_1__pO&& (p_fromFile AS _INTEGER64)
@@ -889,7 +889,7 @@ FUNCTION FileUtil__s_getNewDirectory_1__pO&& (p_fromFile AS _INTEGER64)
     FileUtil__s_getNewDirectory_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION FileUtil__m_copyDirectoryPortion_6__pOOZZII&& (this AS _INTEGER64, p_fromDirectoryAbPath AS _INTEGER64, p_toDirectoryAbPath AS _INTEGER64, p_overwriteNewer AS _INTEGER64, p_overwriteAll AS _INTEGER64, p_current AS _INTEGER64, p_total AS _INTEGER64)
+FUNCTION FileUtil__m_copyDirectoryPortion_6__pOOZZII__xAbPath_AbPath_boolean_boolean_int_int&& (this AS _INTEGER64, p_fromDirectoryAbPath AS _INTEGER64, p_toDirectoryAbPath AS _INTEGER64, p_overwriteNewer AS _INTEGER64, p_overwriteAll AS _INTEGER64, p_current AS _INTEGER64, p_total AS _INTEGER64)
     DIM l_fromDirectoryAbPath AS _INTEGER64
     DIM l_toDirectoryAbPath AS _INTEGER64
     DIM l_overwriteNewer AS _INTEGER64
@@ -916,51 +916,51 @@ FUNCTION FileUtil__m_copyDirectoryPortion_6__pOOZZII&& (this AS _INTEGER64, p_fr
     l_overwriteAll = p_overwriteAll
     l_current = p_current
     l_total = p_total
-        l_file = AbFile__s_createAbFileFromAbPath_1__hO((l_fromDirectoryAbPath))
+        l_file = AbFile__s_createAbFileFromAbPath_1__hO__xAbPath((l_fromDirectoryAbPath))
         IF (jexc <> 0) THEN
-            FileUtil__m_copyDirectoryPortion_6__pOOZZII = 0
+            FileUtil__m_copyDirectoryPortion_6__pOOZZII__xAbPath_AbPath_boolean_boolean_int_int = 0
             EXIT FUNCTION
         END IF
         IF (jnot(jm_isDirectory_0((l_file))) <> 0) THEN
             jdis = jthrow(Exception__new_1(jr_concat(jr_str("Not a directory: "), jm_getPath_0((l_file)))))
             IF (jexc <> 0) THEN
-                FileUtil__m_copyDirectoryPortion_6__pOOZZII = 0
+                FileUtil__m_copyDirectoryPortion_6__pOOZZII__xAbPath_AbPath_boolean_boolean_int_int = 0
                 EXIT FUNCTION
             END IF
         END IF
-        l_fileList = jm_search_2__hOZ(FileUtil__uget_directory((this)), (l_file), 1)
+        l_fileList = jm_search_2__hOZ__xAbFile_boolean(FileUtil__uget_directory((this)), (l_file), 1)
         IF (jexc <> 0) THEN
-            FileUtil__m_copyDirectoryPortion_6__pOOZZII = 0
+            FileUtil__m_copyDirectoryPortion_6__pOOZZII__xAbPath_AbPath_boolean_boolean_int_int = 0
             EXIT FUNCTION
         END IF
         l_size = jm_size_0((l_fileList))
         IF (jexc <> 0) THEN
-            FileUtil__m_copyDirectoryPortion_6__pOOZZII = 0
+            FileUtil__m_copyDirectoryPortion_6__pOOZZII__xAbPath_AbPath_boolean_boolean_int_int = 0
             EXIT FUNCTION
         END IF
         l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            FileUtil__m_copyDirectoryPortion_6__pOOZZII = 0
+            FileUtil__m_copyDirectoryPortion_6__pOOZZII__xAbPath_AbPath_boolean_boolean_int_int = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jr_str("Searched: "))
         IF (jexc <> 0) THEN
-            FileUtil__m_copyDirectoryPortion_6__pOOZZII = 0
+            FileUtil__m_copyDirectoryPortion_6__pOOZZII__xAbPath_AbPath_boolean_boolean_int_int = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jm_getPath_0((l_file)))
         IF (jexc <> 0) THEN
-            FileUtil__m_copyDirectoryPortion_6__pOOZZII = 0
+            FileUtil__m_copyDirectoryPortion_6__pOOZZII__xAbPath_AbPath_boolean_boolean_int_int = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jr_str(" Total: "))
         IF (jexc <> 0) THEN
-            FileUtil__m_copyDirectoryPortion_6__pOOZZII = 0
+            FileUtil__m_copyDirectoryPortion_6__pOOZZII__xAbPath_AbPath_boolean_boolean_int_int = 0
             EXIT FUNCTION
         END IF
         jdis = jm_appendint_1__hI((l_stringBuffer), (l_size))
         IF (jexc <> 0) THEN
-            FileUtil__m_copyDirectoryPortion_6__pOOZZII = 0
+            FileUtil__m_copyDirectoryPortion_6__pOOZZII__xAbPath_AbPath_boolean_boolean_int_int = 0
             EXIT FUNCTION
         END IF
         l_portion = ji((jidiv((l_size), (l_total)) + 1))
@@ -971,28 +971,28 @@ FUNCTION FileUtil__m_copyDirectoryPortion_6__pOOZZII&& (this AS _INTEGER64, p_fr
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jr_str(" Section: "))
         IF (jexc <> 0) THEN
-            FileUtil__m_copyDirectoryPortion_6__pOOZZII = 0
+            FileUtil__m_copyDirectoryPortion_6__pOOZZII__xAbPath_AbPath_boolean_boolean_int_int = 0
             EXIT FUNCTION
         END IF
         jdis = jm_appendint_1__hI((l_stringBuffer), (l_start))
         IF (jexc <> 0) THEN
-            FileUtil__m_copyDirectoryPortion_6__pOOZZII = 0
+            FileUtil__m_copyDirectoryPortion_6__pOOZZII__xAbPath_AbPath_boolean_boolean_int_int = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jr_str(" - "))
         IF (jexc <> 0) THEN
-            FileUtil__m_copyDirectoryPortion_6__pOOZZII = 0
+            FileUtil__m_copyDirectoryPortion_6__pOOZZII__xAbPath_AbPath_boolean_boolean_int_int = 0
             EXIT FUNCTION
         END IF
         jdis = jm_appendint_1__hI((l_stringBuffer), (l_end))
         IF (jexc <> 0) THEN
-            FileUtil__m_copyDirectoryPortion_6__pOOZZII = 0
+            FileUtil__m_copyDirectoryPortion_6__pOOZZII__xAbPath_AbPath_boolean_boolean_int_int = 0
             EXIT FUNCTION
         END IF
         IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_FILE(FileUtil__uget_logConfigTypeFactory((this)))) <> 0) THEN
             jdis = jm_putF_3__hSOS(FileUtil__uget_logUtil((this)), jm_toString_0((l_stringBuffer)), FileUtil__s_getInstance_0, jr_str("copySomeFilesToDirectory()"))
             IF (jexc <> 0) THEN
-                FileUtil__m_copyDirectoryPortion_6__pOOZZII = 0
+                FileUtil__m_copyDirectoryPortion_6__pOOZZII__xAbPath_AbPath_boolean_boolean_int_int = 0
                 EXIT FUNCTION
             END IF
         END IF
@@ -1032,24 +1032,24 @@ FUNCTION FileUtil__m_copyDirectoryPortion_6__pOOZZII&& (this AS _INTEGER64, p_fr
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_toFile = AbFile__s_createAbFileFromAbPath_1__hO(AbPath__new_2((l_newPath), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)))
+                l_toFile = AbFile__s_createAbFileFromAbPath_1__hO__xAbPath(AbPath__new_2((l_newPath), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_copyFile_4__hOOZZ((this), (l_nextFile), (l_toFile), (l_overwriteNewer), (l_overwriteAll))
+                jdis = jm_copyFile_4__hOOZZ__xAbFile_AbFile_boolean_boolean((this), (l_nextFile), (l_toFile), (l_overwriteNewer), (l_overwriteAll))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            FileUtil__m_copyDirectoryPortion_6__pOOZZII = 0
+            FileUtil__m_copyDirectoryPortion_6__pOOZZII__xAbPath_AbPath_boolean_boolean_int_int = 0
             EXIT FUNCTION
         END IF
-    FileUtil__m_copyDirectoryPortion_6__pOOZZII = 0
+    FileUtil__m_copyDirectoryPortion_6__pOOZZII__xAbPath_AbPath_boolean_boolean_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION FileUtil__m_copyDirectory_2__pOO&& (this AS _INTEGER64, p_fromFile AS _INTEGER64, p_to AS _INTEGER64)
+FUNCTION FileUtil__m_copyDirectory_2__pOO__xAbFile_AbFile&& (this AS _INTEGER64, p_fromFile AS _INTEGER64, p_to AS _INTEGER64)
     DIM l_fromFile AS _INTEGER64
     DIM l_to AS _INTEGER64
     DIM l_stringBuffer AS _INTEGER64
@@ -1090,7 +1090,7 @@ FUNCTION FileUtil__m_copyDirectory_2__pOO&& (this AS _INTEGER64, p_fromFile AS _
                     EXIT DO
                 END IF
             END IF
-            l_newDirectory = FileUtil__s_getNewDirectory_1__hO((l_fromFile))
+            l_newDirectory = FileUtil__s_getNewDirectory_1__hO__xAbFile((l_fromFile))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -1098,7 +1098,7 @@ FUNCTION FileUtil__m_copyDirectory_2__pOO&& (this AS _INTEGER64, p_fromFile AS _
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jnot(jm_create_1__hO(FileUtil__uget_directory((this)), (l_newDirectoryAbPath))) <> 0) THEN
+            IF (jnot(jm_create_1__hO__xAbPath(FileUtil__uget_directory((this)), (l_newDirectoryAbPath))) <> 0) THEN
                 jdis = jthrow(Exception__new_1(jr_concat(jr_str("Failed to create directory: "), jr_strOf((l_newDirectoryAbPath)))))
                 IF (jexc <> 0) THEN
                     EXIT DO
@@ -1165,7 +1165,7 @@ FUNCTION FileUtil__m_copyDirectory_2__pOO&& (this AS _INTEGER64, p_fromFile AS _
                         EXIT DO
                     END IF
                 ELSEIF (jm_isDirectory_0((l_file)) <> 0) THEN
-                    jdis = jm_copyDirectory_2__hOU((this), (l_file), AbFile__s_createAbFileFromAbPath_1__hO((l_newDirectoryAbPath)))
+                    jdis = jm_copyDirectory_2__hOU((this), (l_file), AbFile__s_createAbFileFromAbPath_1__hO__xAbPath((l_newDirectoryAbPath)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -1187,49 +1187,49 @@ FUNCTION FileUtil__m_copyDirectory_2__pOO&& (this AS _INTEGER64, p_fromFile AS _
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_FILEERROR(FileUtil__uget_logConfigTypeFactory((this)))) <> 0) THEN
                 l_stringBuffer = StringMaker__new_0
                 IF (jexc <> 0) THEN
-                    FileUtil__m_copyDirectory_2__pOO = 0
+                    FileUtil__m_copyDirectory_2__pOO__xAbFile_AbFile = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_append_1__hS((l_stringBuffer), jr_str("Error Copying Directory fromFile: "))
                 IF (jexc <> 0) THEN
-                    FileUtil__m_copyDirectory_2__pOO = 0
+                    FileUtil__m_copyDirectory_2__pOO__xAbFile_AbFile = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0((l_fromFile)))
                 IF (jexc <> 0) THEN
-                    FileUtil__m_copyDirectory_2__pOO = 0
+                    FileUtil__m_copyDirectory_2__pOO__xAbFile_AbFile = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_append_1__hS((l_stringBuffer), jr_str(" to: "))
                 IF (jexc <> 0) THEN
-                    FileUtil__m_copyDirectory_2__pOO = 0
+                    FileUtil__m_copyDirectory_2__pOO__xAbFile_AbFile = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0((l_to)))
                 IF (jexc <> 0) THEN
-                    FileUtil__m_copyDirectory_2__pOO = 0
+                    FileUtil__m_copyDirectory_2__pOO__xAbFile_AbFile = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_put_4__hSOSU(FileUtil__uget_logUtil((this)), jm_toString_0((l_stringBuffer)), FileUtil__s_getInstance_0, jr_str("copyDirectory"), (l_e))
                 IF (jexc <> 0) THEN
-                    FileUtil__m_copyDirectory_2__pOO = 0
+                    FileUtil__m_copyDirectory_2__pOO__xAbFile_AbFile = 0
                     EXIT FUNCTION
                 END IF
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
-                FileUtil__m_copyDirectory_2__pOO = 0
+                FileUtil__m_copyDirectory_2__pOO__xAbFile_AbFile = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            FileUtil__m_copyDirectory_2__pOO = 0
+            FileUtil__m_copyDirectory_2__pOO__xAbFile_AbFile = 0
             EXIT FUNCTION
         END IF
-    FileUtil__m_copyDirectory_2__pOO = 0
+    FileUtil__m_copyDirectory_2__pOO__xAbFile_AbFile = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION FileUtil__m_copy_2__pOO&& (this AS _INTEGER64, p_fromAbPath AS _INTEGER64, p_to AS _INTEGER64)
+FUNCTION FileUtil__m_copy_2__pOO__xAbPath_AbPath&& (this AS _INTEGER64, p_fromAbPath AS _INTEGER64, p_to AS _INTEGER64)
     DIM l_fromAbPath AS _INTEGER64
     DIM l_to AS _INTEGER64
     DIM l_COPY AS _INTEGER64
@@ -1284,21 +1284,21 @@ FUNCTION FileUtil__m_copy_2__pOO&& (this AS _INTEGER64, p_fromAbPath AS _INTEGER
                     EXIT DO
                 END IF
             END IF
-            l_fromLocationFile = AbFile__s_createAbFileFromAbPath_1__hO((l_fromAbPath))
+            l_fromLocationFile = AbFile__s_createAbFileFromAbPath_1__hO__xAbPath((l_fromAbPath))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_toLocationFile = AbFile__s_createAbFileFromAbPath_1__hO((l_to))
+            l_toLocationFile = AbFile__s_createAbFileFromAbPath_1__hO__xAbPath((l_to))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             IF (jm_isFile_0((l_fromLocationFile)) <> 0) THEN
                 IF (jm_isDirectory_0((l_toLocationFile)) <> 0) THEN
-                    l_file = AbFile__s_createAbFileWithChild_2__hOS((l_toLocationFile), jm_getName_0((l_fromLocationFile)))
+                    l_file = AbFile__s_createAbFileWithChild_2__hOS__xAbFile_String((l_toLocationFile), jm_getName_0((l_fromLocationFile)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_copyFile_2__hOO((this), (l_fromLocationFile), (l_file))
+                    jdis = jm_copyFile_2__hOO__xAbFile_AbFile((this), (l_fromLocationFile), (l_file))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -1337,7 +1337,7 @@ FUNCTION FileUtil__m_copy_2__pOO&& (this AS _INTEGER64, p_fromAbPath AS _INTEGER
                         END IF
                     END IF
                 ELSE
-                    jdis = jm_copyFile_2__hOO((this), (l_fromLocationFile), (l_toLocationFile))
+                    jdis = jm_copyFile_2__hOO__xAbFile_AbFile((this), (l_fromLocationFile), (l_toLocationFile))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -1400,16 +1400,16 @@ FUNCTION FileUtil__m_copy_2__pOO&& (this AS _INTEGER64, p_fromAbPath AS _INTEGER
                             EXIT DO
                         END IF
                         IF (jm_isFile_0((l_file)) <> 0) THEN
-                            l_aFile = AbFile__s_createAbFileWithChild_2__hOS((l_toLocationFile), jm_getName_0((l_file)))
+                            l_aFile = AbFile__s_createAbFileWithChild_2__hOS__xAbFile_String((l_toLocationFile), jm_getName_0((l_file)))
                             IF (jexc <> 0) THEN
                                 EXIT DO
                             END IF
-                            jdis = jm_copyFile_2__hOO((this), (l_file), (l_aFile))
+                            jdis = jm_copyFile_2__hOO__xAbFile_AbFile((this), (l_file), (l_aFile))
                             IF (jexc <> 0) THEN
                                 EXIT DO
                             END IF
                         ELSEIF (jm_isDirectory_0((l_file)) <> 0) THEN
-                            jdis = jm_copyDirectory_2__hOO((this), (l_file), (l_toLocationFile))
+                            jdis = jm_copyDirectory_2__hOO__xAbFile_AbFile((this), (l_file), (l_toLocationFile))
                             IF (jexc <> 0) THEN
                                 EXIT DO
                             END IF
@@ -1436,7 +1436,7 @@ FUNCTION FileUtil__m_copy_2__pOO&& (this AS _INTEGER64, p_fromAbPath AS _INTEGER
                             EXIT DO
                         END IF
                     END IF
-                    jdis = jm_copyDirectory_2__hOO((this), (l_fromLocationFile), (l_toLocationFile))
+                    jdis = jm_copyDirectory_2__hOO__xAbFile_AbFile((this), (l_fromLocationFile), (l_toLocationFile))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -1448,7 +1448,7 @@ FUNCTION FileUtil__m_copy_2__pOO&& (this AS _INTEGER64, p_fromAbPath AS _INTEGER
                     END IF
                 END IF
             END IF
-            FileUtil__m_copy_2__pOO = 1
+            FileUtil__m_copy_2__pOO__xAbPath_AbPath = 1
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -1458,49 +1458,49 @@ FUNCTION FileUtil__m_copy_2__pOO&& (this AS _INTEGER64, p_fromAbPath AS _INTEGER
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_FILEERROR(FileUtil__uget_logConfigTypeFactory((this)))) <> 0) THEN
                 l_stringBuffer = StringMaker__new_0
                 IF (jexc <> 0) THEN
-                    FileUtil__m_copy_2__pOO = 0
+                    FileUtil__m_copy_2__pOO__xAbPath_AbPath = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_append_1__hS((l_stringBuffer), jr_str("Error Copying fromAbPath: "))
                 IF (jexc <> 0) THEN
-                    FileUtil__m_copy_2__pOO = 0
+                    FileUtil__m_copy_2__pOO__xAbPath_AbPath = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0((l_fromAbPath)))
                 IF (jexc <> 0) THEN
-                    FileUtil__m_copy_2__pOO = 0
+                    FileUtil__m_copy_2__pOO__xAbPath_AbPath = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_append_1__hS((l_stringBuffer), jr_str(" to: "))
                 IF (jexc <> 0) THEN
-                    FileUtil__m_copy_2__pOO = 0
+                    FileUtil__m_copy_2__pOO__xAbPath_AbPath = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0((l_to)))
                 IF (jexc <> 0) THEN
-                    FileUtil__m_copy_2__pOO = 0
+                    FileUtil__m_copy_2__pOO__xAbPath_AbPath = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_put_4__hSOSU(FileUtil__uget_logUtil((this)), jm_toString_0((l_stringBuffer)), FileUtil__s_getInstance_0, (l_COPY), (l_e))
                 IF (jexc <> 0) THEN
-                    FileUtil__m_copy_2__pOO = 0
+                    FileUtil__m_copy_2__pOO__xAbPath_AbPath = 0
                     EXIT FUNCTION
                 END IF
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
-                FileUtil__m_copy_2__pOO = 0
+                FileUtil__m_copy_2__pOO__xAbPath_AbPath = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            FileUtil__m_copy_2__pOO = 0
+            FileUtil__m_copy_2__pOO__xAbPath_AbPath = 0
             EXIT FUNCTION
         END IF
-    FileUtil__m_copy_2__pOO = 0
+    FileUtil__m_copy_2__pOO__xAbPath_AbPath = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION FileUtil__m_shouldSkip_2__pOA&& (this AS _INTEGER64, p_file AS _INTEGER64, p_skipFiles AS _INTEGER64)
+FUNCTION FileUtil__m_shouldSkip_2__pOA__xAbFile_StringA&& (this AS _INTEGER64, p_file AS _INTEGER64, p_skipFiles AS _INTEGER64)
     DIM l_file AS _INTEGER64
     DIM l_skipFiles AS _INTEGER64
     DIM l_size AS _INTEGER64
@@ -1527,17 +1527,17 @@ FUNCTION FileUtil__m_shouldSkip_2__pOA&& (this AS _INTEGER64, p_file AS _INTEGER
                 EXIT DO
             END IF
             IF (jm_compareTo_1__hS(jm_getPath_0((l_file)), (l_skipFile)) = 0) THEN
-                FileUtil__m_shouldSkip_2__pOA = 1
+                FileUtil__m_shouldSkip_2__pOA__xAbFile_StringA = 1
                 EXIT FUNCTION
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            FileUtil__m_shouldSkip_2__pOA = 0
+            FileUtil__m_shouldSkip_2__pOA__xAbFile_StringA = 0
             EXIT FUNCTION
         END IF
-        FileUtil__m_shouldSkip_2__pOA = 0
+        FileUtil__m_shouldSkip_2__pOA__xAbFile_StringA = 0
         EXIT FUNCTION
-    FileUtil__m_shouldSkip_2__pOA = 0
+    FileUtil__m_shouldSkip_2__pOA__xAbFile_StringA = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION FileUtil__m_write_2__pSS&& (this AS _INTEGER64, p_filePath AS _INTEGER64, p_string AS _INTEGER64)
@@ -1579,7 +1579,7 @@ FUNCTION FileUtil__m_write_2__pSS&& (this AS _INTEGER64, p_filePath AS _INTEGER6
         LOOP
             jsave_N87095 = jexc
             jexc = 0
-            jdis = jm_close_1__hO(StreamUtil__s_getInstance_0, (l_dataOutputStream))
+            jdis = jm_close_1__hO__xAbDataOutputStream(StreamUtil__s_getInstance_0, (l_dataOutputStream))
             IF (jexc <> 0) THEN
                 FileUtil__m_write_2__pSS = 0
                 EXIT FUNCTION
@@ -1594,16 +1594,16 @@ FUNCTION FileUtil__m_write_2__pSS&& (this AS _INTEGER64, p_filePath AS _INTEGER6
     FileUtil__m_write_2__pSS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION FileUtil__m_loadFileAsList_3__pOIA&& (this AS _INTEGER64, p_file AS _INTEGER64, p_max AS _INTEGER64, p_byteArray1 AS _INTEGER64)
+FUNCTION FileUtil__m_loadFileAsList_3__pOIA__xAbFile_int_byteA&& (this AS _INTEGER64, p_file AS _INTEGER64, p_max AS _INTEGER64, p_byteArray1 AS _INTEGER64)
     DIM l_file AS _INTEGER64
     DIM l_max AS _INTEGER64
     DIM l_byteArray1 AS _INTEGER64
     l_file = p_file
     l_max = p_max
     l_byteArray1 = p_byteArray1
-        FileUtil__m_loadFileAsList_3__pOIA = jm_loadFileAsList_3__hOIA(FileUtil2__s_getInstance_0, (l_file), (l_max), (l_byteArray1))
+        FileUtil__m_loadFileAsList_3__pOIA__xAbFile_int_byteA = jm_loadFileAsList_3__hOIA__xAbFile_int_byteA(FileUtil2__s_getInstance_0, (l_file), (l_max), (l_byteArray1))
         EXIT FUNCTION
-    FileUtil__m_loadFileAsList_3__pOIA = 0
+    FileUtil__m_loadFileAsList_3__pOIA__xAbFile_int_byteA = 0
     EXIT FUNCTION
 END FUNCTION
 

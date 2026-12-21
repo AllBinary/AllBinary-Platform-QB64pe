@@ -296,7 +296,7 @@ FUNCTION Email__m_init_7__pSSSSSSS&& (this AS _INTEGER64, p_from AS _INTEGER64, 
     Email__m_init_7__pSSSSSSS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Email__m_init_8__pSOAAAASA&& (this AS _INTEGER64, p_server AS _INTEGER64, p_authenticator AS _INTEGER64, p_addresses_from AS _INTEGER64, p_addresses_to AS _INTEGER64, p_addresses_cc AS _INTEGER64, p_addresses_bcc AS _INTEGER64, p_subject AS _INTEGER64, p_mimeBodyParts AS _INTEGER64)
+FUNCTION Email__m_init_8__pSOAAAASA__xString_Authenticator_InternetAddressA_InternetAddressA_InternetAddressA_InternetAddressA_String_MimeBodyPartA&& (this AS _INTEGER64, p_server AS _INTEGER64, p_authenticator AS _INTEGER64, p_addresses_from AS _INTEGER64, p_addresses_to AS _INTEGER64, p_addresses_cc AS _INTEGER64, p_addresses_bcc AS _INTEGER64, p_subject AS _INTEGER64, p_mimeBodyParts AS _INTEGER64)
     DIM l_server AS _INTEGER64
     DIM l_authenticator AS _INTEGER64
     DIM l_addresses_from AS _INTEGER64
@@ -322,12 +322,12 @@ FUNCTION Email__m_init_8__pSOAAAASA&& (this AS _INTEGER64, p_server AS _INTEGER6
     l_mimeBodyParts = p_mimeBodyParts
         jdis = Email__uset_properties((this), Properties__new_0)
         IF (jexc <> 0) THEN
-            Email__m_init_8__pSOAAAASA = 0
+            Email__m_init_8__pSOAAAASA__xString_Authenticator_InternetAddressA_InternetAddressA_InternetAddressA_InternetAddressA_String_MimeBodyPartA = 0
             EXIT FUNCTION
         END IF
         jdis = jm_put_2__hSS(Email__uget_properties((this)), Email__sget_SMTP_HOST, (l_server))
         IF (jexc <> 0) THEN
-            Email__m_init_8__pSOAAAASA = 0
+            Email__m_init_8__pSOAAAASA__xString_Authenticator_InternetAddressA_InternetAddressA_InternetAddressA_InternetAddressA_String_MimeBodyPartA = 0
             EXIT FUNCTION
         END IF
         DO
@@ -355,87 +355,87 @@ FUNCTION Email__m_init_8__pSOAAAASA&& (this AS _INTEGER64, p_server AS _INTEGER6
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(Email__uget_logUtil((this)), jr_str("Continuing on Exception: Unable to get HostName"), (this), jr_str("init()"), (l_e))
                 IF (jexc <> 0) THEN
-                    Email__m_init_8__pSOAAAASA = 0
+                    Email__m_init_8__pSOAAAASA__xString_Authenticator_InternetAddressA_InternetAddressA_InternetAddressA_InternetAddressA_String_MimeBodyPartA = 0
                     EXIT FUNCTION
                 END IF
             END IF
             jdis = jm_put_2__hSS(Email__uget_properties((this)), Email__sget_SMTP_LOCAL_HOST, jr_str("FakeHostName"))
             IF (jexc <> 0) THEN
-                Email__m_init_8__pSOAAAASA = 0
+                Email__m_init_8__pSOAAAASA__xString_Authenticator_InternetAddressA_InternetAddressA_InternetAddressA_InternetAddressA_String_MimeBodyPartA = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            Email__m_init_8__pSOAAAASA = 0
+            Email__m_init_8__pSOAAAASA__xString_Authenticator_InternetAddressA_InternetAddressA_InternetAddressA_InternetAddressA_String_MimeBodyPartA = 0
             EXIT FUNCTION
         END IF
         IF (Email__uget_isDebug((this)) <> 0) THEN
             jdis = jm_put_2__hSS(Email__uget_properties((this)), Email__sget_DEBUG, jr_str("true"))
             IF (jexc <> 0) THEN
-                Email__m_init_8__pSOAAAASA = 0
+                Email__m_init_8__pSOAAAASA__xString_Authenticator_InternetAddressA_InternetAddressA_InternetAddressA_InternetAddressA_String_MimeBodyPartA = 0
                 EXIT FUNCTION
             END IF
         END IF
         l_session = Session__s_getInstance_2__hOO(Email__uget_properties((this)), (l_authenticator))
         IF (jexc <> 0) THEN
-            Email__m_init_8__pSOAAAASA = 0
+            Email__m_init_8__pSOAAAASA__xString_Authenticator_InternetAddressA_InternetAddressA_InternetAddressA_InternetAddressA_String_MimeBodyPartA = 0
             EXIT FUNCTION
         END IF
         IF (Email__uget_isDebug((this)) <> 0) THEN
             jdis = jm_setDebug_1__hZ((l_session), 1)
             IF (jexc <> 0) THEN
-                Email__m_init_8__pSOAAAASA = 0
+                Email__m_init_8__pSOAAAASA__xString_Authenticator_InternetAddressA_InternetAddressA_InternetAddressA_InternetAddressA_String_MimeBodyPartA = 0
                 EXIT FUNCTION
             END IF
             jdis = Email__uset_bs((this), ByteArrayOutputStream__new_0)
             IF (jexc <> 0) THEN
-                Email__m_init_8__pSOAAAASA = 0
+                Email__m_init_8__pSOAAAASA__xString_Authenticator_InternetAddressA_InternetAddressA_InternetAddressA_InternetAddressA_String_MimeBodyPartA = 0
                 EXIT FUNCTION
             END IF
             l_printStream = PrintStream__new_1(Email__uget_bs((this)))
             IF (jexc <> 0) THEN
-                Email__m_init_8__pSOAAAASA = 0
+                Email__m_init_8__pSOAAAASA__xString_Authenticator_InternetAddressA_InternetAddressA_InternetAddressA_InternetAddressA_String_MimeBodyPartA = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_setDebugOut_1__hO((l_session), (l_printStream))
+            jdis = jm_setDebugOut_1__hO__xPrintStream((l_session), (l_printStream))
             IF (jexc <> 0) THEN
-                Email__m_init_8__pSOAAAASA = 0
+                Email__m_init_8__pSOAAAASA__xString_Authenticator_InternetAddressA_InternetAddressA_InternetAddressA_InternetAddressA_String_MimeBodyPartA = 0
                 EXIT FUNCTION
             END IF
         END IF
         jdis = Email__uset_msg((this), MimeMessage__new_1((l_session)))
         IF (jexc <> 0) THEN
-            Email__m_init_8__pSOAAAASA = 0
+            Email__m_init_8__pSOAAAASA__xString_Authenticator_InternetAddressA_InternetAddressA_InternetAddressA_InternetAddressA_String_MimeBodyPartA = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addFrom_1__hA(Email__uget_msg((this)), (l_addresses_from))
+        jdis = jm_addFrom_1__hA__xInternetAddressA(Email__uget_msg((this)), (l_addresses_from))
         IF (jexc <> 0) THEN
-            Email__m_init_8__pSOAAAASA = 0
+            Email__m_init_8__pSOAAAASA__xString_Authenticator_InternetAddressA_InternetAddressA_InternetAddressA_InternetAddressA_String_MimeBodyPartA = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setRecipients_2__hSA(Email__uget_msg((this)), jgetf_TO(Message__sget_RecipientType), (l_addresses_to))
+        jdis = jm_setRecipients_2__hSA__xString_InternetAddressA(Email__uget_msg((this)), jgetf_TO(Message__sget_RecipientType), (l_addresses_to))
         IF (jexc <> 0) THEN
-            Email__m_init_8__pSOAAAASA = 0
+            Email__m_init_8__pSOAAAASA__xString_Authenticator_InternetAddressA_InternetAddressA_InternetAddressA_InternetAddressA_String_MimeBodyPartA = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setRecipients_2__hSA(Email__uget_msg((this)), jgetf_CC(Message__sget_RecipientType), (l_addresses_cc))
+        jdis = jm_setRecipients_2__hSA__xString_InternetAddressA(Email__uget_msg((this)), jgetf_CC(Message__sget_RecipientType), (l_addresses_cc))
         IF (jexc <> 0) THEN
-            Email__m_init_8__pSOAAAASA = 0
+            Email__m_init_8__pSOAAAASA__xString_Authenticator_InternetAddressA_InternetAddressA_InternetAddressA_InternetAddressA_String_MimeBodyPartA = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setRecipients_2__hSA(Email__uget_msg((this)), jgetf_BCC(Message__sget_RecipientType), (l_addresses_bcc))
+        jdis = jm_setRecipients_2__hSA__xString_InternetAddressA(Email__uget_msg((this)), jgetf_BCC(Message__sget_RecipientType), (l_addresses_bcc))
         IF (jexc <> 0) THEN
-            Email__m_init_8__pSOAAAASA = 0
+            Email__m_init_8__pSOAAAASA__xString_Authenticator_InternetAddressA_InternetAddressA_InternetAddressA_InternetAddressA_String_MimeBodyPartA = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setSubject_1__hS(Email__uget_msg((this)), (l_subject))
         IF (jexc <> 0) THEN
-            Email__m_init_8__pSOAAAASA = 0
+            Email__m_init_8__pSOAAAASA__xString_Authenticator_InternetAddressA_InternetAddressA_InternetAddressA_InternetAddressA_String_MimeBodyPartA = 0
             EXIT FUNCTION
         END IF
         l_mimeMultipart = MimeMultipart__new_0
         IF (jexc <> 0) THEN
-            Email__m_init_8__pSOAAAASA = 0
+            Email__m_init_8__pSOAAAASA__xString_Authenticator_InternetAddressA_InternetAddressA_InternetAddressA_InternetAddressA_String_MimeBodyPartA = 0
             EXIT FUNCTION
         END IF
         
@@ -455,15 +455,15 @@ FUNCTION Email__m_init_8__pSOAAAASA&& (this AS _INTEGER64, p_server AS _INTEGER6
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            Email__m_init_8__pSOAAAASA = 0
+            Email__m_init_8__pSOAAAASA__xString_Authenticator_InternetAddressA_InternetAddressA_InternetAddressA_InternetAddressA_String_MimeBodyPartA = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setContent_1__hO(Email__uget_msg((this)), (l_mimeMultipart))
+        jdis = jm_setContent_1__hO__xMimeMultipart(Email__uget_msg((this)), (l_mimeMultipart))
         IF (jexc <> 0) THEN
-            Email__m_init_8__pSOAAAASA = 0
+            Email__m_init_8__pSOAAAASA__xString_Authenticator_InternetAddressA_InternetAddressA_InternetAddressA_InternetAddressA_String_MimeBodyPartA = 0
             EXIT FUNCTION
         END IF
-    Email__m_init_8__pSOAAAASA = 0
+    Email__m_init_8__pSOAAAASA__xString_Authenticator_InternetAddressA_InternetAddressA_InternetAddressA_InternetAddressA_String_MimeBodyPartA = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Email__m_getMimeMessage_0&& (this AS _INTEGER64)
@@ -506,7 +506,7 @@ FUNCTION Email__m_toHashMap_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_put_2__hSO((l_hashMap), EmailData__sget_SERVER, jm_get_1__hS(Email__uget_properties((this)), Email__sget_SMTP_HOST))
+            jdis = jm_put_2__hSO__xString_String((l_hashMap), EmailData__sget_SERVER, jm_get_1__hS(Email__uget_properties((this)), Email__sget_SMTP_HOST))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -670,18 +670,18 @@ FUNCTION Email__m_toHashMap_0&& (this AS _INTEGER64)
     Email__m_toHashMap_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Email__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION Email__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_node AS _INTEGER64
     l_document = p_document
         l_node = ModDomHelper__s_createNameValueNodes_3__hOSO((l_document), EmailData__sget_NAME, jm_toHashMap_0((this)))
         IF (jexc <> 0) THEN
-            Email__m_toXmlNode_1__pO = 0
+            Email__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        Email__m_toXmlNode_1__pO = l_node
+        Email__m_toXmlNode_1__pO__xDocument = l_node
         EXIT FUNCTION
-    Email__m_toXmlNode_1__pO = 0
+    Email__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Email__m_toXmlDoc_0&& (this AS _INTEGER64)

@@ -83,7 +83,7 @@ FUNCTION OrderedIntArrayPermutationUtil__new_0&&
     OrderedIntArrayPermutationUtil__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OrderedIntArrayPermutationUtil__m_getNext_1__pA&& (this AS _INTEGER64, p_data AS _INTEGER64)
+FUNCTION OrderedIntArrayPermutationUtil__m_getNext_1__pA__xintA&& (this AS _INTEGER64, p_data AS _INTEGER64)
     DIM l_data AS _INTEGER64
     DIM l_length AS _INTEGER64
     DIM l_i AS _INTEGER64
@@ -95,7 +95,7 @@ FUNCTION OrderedIntArrayPermutationUtil__m_getNext_1__pA&& (this AS _INTEGER64, 
             l_i = ji((l_i - 1))
         LOOP
         IF (jexc <> 0) THEN
-            OrderedIntArrayPermutationUtil__m_getNext_1__pA = 0
+            OrderedIntArrayPermutationUtil__m_getNext_1__pA__xintA = 0
             EXIT FUNCTION
         END IF
         l_j = l_length
@@ -103,18 +103,18 @@ FUNCTION OrderedIntArrayPermutationUtil__m_getNext_1__pA&& (this AS _INTEGER64, 
             l_j = ji((l_j - 1))
         LOOP
         IF (jexc <> 0) THEN
-            OrderedIntArrayPermutationUtil__m_getNext_1__pA = 0
+            OrderedIntArrayPermutationUtil__m_getNext_1__pA__xintA = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_swap_3__hAII((this), (l_data), ji((l_i - 1)), ji((l_j - 1)))
+        jdis = jm_swap_3__hAII__xintA_int_int((this), (l_data), ji((l_i - 1)), ji((l_j - 1)))
         IF (jexc <> 0) THEN
-            OrderedIntArrayPermutationUtil__m_getNext_1__pA = 0
+            OrderedIntArrayPermutationUtil__m_getNext_1__pA__xintA = 0
             EXIT FUNCTION
         END IF
         l_i = ji((l_i + 1))
         l_j = l_length
         DO WHILE (l_i < l_j)
-            jdis = jm_swap_3__hAII((this), (l_data), ji((l_i - 1)), ji((l_j - 1)))
+            jdis = jm_swap_3__hAII__xintA_int_int((this), (l_data), ji((l_i - 1)), ji((l_j - 1)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -122,13 +122,13 @@ FUNCTION OrderedIntArrayPermutationUtil__m_getNext_1__pA&& (this AS _INTEGER64, 
             l_j = ji((l_j - 1))
         LOOP
         IF (jexc <> 0) THEN
-            OrderedIntArrayPermutationUtil__m_getNext_1__pA = 0
+            OrderedIntArrayPermutationUtil__m_getNext_1__pA__xintA = 0
             EXIT FUNCTION
         END IF
-    OrderedIntArrayPermutationUtil__m_getNext_1__pA = 0
+    OrderedIntArrayPermutationUtil__m_getNext_1__pA__xintA = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OrderedIntArrayPermutationUtil__m_swap_3__pAII&& (this AS _INTEGER64, p_data AS _INTEGER64, p_a AS _INTEGER64, p_b AS _INTEGER64)
+FUNCTION OrderedIntArrayPermutationUtil__m_swap_3__pAII__xintA_int_int&& (this AS _INTEGER64, p_data AS _INTEGER64, p_a AS _INTEGER64, p_b AS _INTEGER64)
     DIM l_data AS _INTEGER64
     DIM l_a AS _INTEGER64
     DIM l_b AS _INTEGER64
@@ -138,20 +138,20 @@ FUNCTION OrderedIntArrayPermutationUtil__m_swap_3__pAII&& (this AS _INTEGER64, p
     l_b = p_b
         l_temp = jr_aget((l_data), (l_a))
         IF (jexc <> 0) THEN
-            OrderedIntArrayPermutationUtil__m_swap_3__pAII = 0
+            OrderedIntArrayPermutationUtil__m_swap_3__pAII__xintA_int_int = 0
             EXIT FUNCTION
         END IF
         jdis = jr_aset((l_data), (l_a), jr_aget((l_data), (l_b)))
         IF (jexc <> 0) THEN
-            OrderedIntArrayPermutationUtil__m_swap_3__pAII = 0
+            OrderedIntArrayPermutationUtil__m_swap_3__pAII__xintA_int_int = 0
             EXIT FUNCTION
         END IF
         jdis = jr_aset((l_data), (l_b), (l_temp))
         IF (jexc <> 0) THEN
-            OrderedIntArrayPermutationUtil__m_swap_3__pAII = 0
+            OrderedIntArrayPermutationUtil__m_swap_3__pAII__xintA_int_int = 0
             EXIT FUNCTION
         END IF
-    OrderedIntArrayPermutationUtil__m_swap_3__pAII = 0
+    OrderedIntArrayPermutationUtil__m_swap_3__pAII__xintA_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OrderedIntArrayPermutationUtil__m_factorial_1__pI&& (this AS _INTEGER64, p_dataLength AS _INTEGER64)
@@ -181,7 +181,7 @@ FUNCTION OrderedIntArrayPermutationUtil__m_factorial_1__pI&& (this AS _INTEGER64
     OrderedIntArrayPermutationUtil__m_factorial_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OrderedIntArrayPermutationUtil__m_generate_2__pAO&& (this AS _INTEGER64, p_data AS _INTEGER64, p_visitor AS _INTEGER64)
+FUNCTION OrderedIntArrayPermutationUtil__m_generate_2__pAO__xintA_Visitor&& (this AS _INTEGER64, p_data AS _INTEGER64, p_visitor AS _INTEGER64)
     DIM l_data AS _INTEGER64
     DIM l_visitor AS _INTEGER64
     DIM l_iterations AS _INTEGER64
@@ -191,17 +191,17 @@ FUNCTION OrderedIntArrayPermutationUtil__m_generate_2__pAO&& (this AS _INTEGER64
     l_visitor = p_visitor
         l_iterations = jm_factorial_1__hI((this), jr_alen((l_data)))
         IF (jexc <> 0) THEN
-            OrderedIntArrayPermutationUtil__m_generate_2__pAO = 0
+            OrderedIntArrayPermutationUtil__m_generate_2__pAO__xintA_Visitor = 0
             EXIT FUNCTION
         END IF
         jdis = jr_print(OrderedIntArrayPermutationUtil__uget_TOTAL_ITERATIONS_TABLE((this)))
         IF (jexc <> 0) THEN
-            OrderedIntArrayPermutationUtil__m_generate_2__pAO = 0
+            OrderedIntArrayPermutationUtil__m_generate_2__pAO__xintA_Visitor = 0
             EXIT FUNCTION
         END IF
         jdis = jr_println(jr_strOfLong((l_iterations)))
         IF (jexc <> 0) THEN
-            OrderedIntArrayPermutationUtil__m_generate_2__pAO = 0
+            OrderedIntArrayPermutationUtil__m_generate_2__pAO__xintA_Visitor = 0
             EXIT FUNCTION
         END IF
         
@@ -215,7 +215,7 @@ FUNCTION OrderedIntArrayPermutationUtil__m_generate_2__pAO&& (this AS _INTEGER64
                 IF (NOT (l_count < jlsub((l_iterations), 1))) THEN
                     EXIT DO
                 END IF
-            jdis = jm_getNext_1__hA((this), (l_data))
+            jdis = jm_getNext_1__hA__xintA((this), (l_data))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -225,15 +225,15 @@ FUNCTION OrderedIntArrayPermutationUtil__m_generate_2__pAO&& (this AS _INTEGER64
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            OrderedIntArrayPermutationUtil__m_generate_2__pAO = 0
+            OrderedIntArrayPermutationUtil__m_generate_2__pAO__xintA_Visitor = 0
             EXIT FUNCTION
         END IF
         jdis = jr_println(OrderedIntArrayPermutationUtil__uget_FINISHED((this)))
         IF (jexc <> 0) THEN
-            OrderedIntArrayPermutationUtil__m_generate_2__pAO = 0
+            OrderedIntArrayPermutationUtil__m_generate_2__pAO__xintA_Visitor = 0
             EXIT FUNCTION
         END IF
-    OrderedIntArrayPermutationUtil__m_generate_2__pAO = 0
+    OrderedIntArrayPermutationUtil__m_generate_2__pAO__xintA_Visitor = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OrderedIntArrayPermutationUtil__s_main_1__pA&& (p_args AS _INTEGER64)
@@ -283,12 +283,12 @@ FUNCTION OrderedIntArrayPermutationUtil__s_main_1__pA&& (p_args AS _INTEGER64)
             OrderedIntArrayPermutationUtil__s_main_1__pA = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_print_2__hAO((l_permutationVisitor), (l_data), StringMaker__new_0)
+        jdis = jm_print_2__hAO__xintA_StringMaker((l_permutationVisitor), (l_data), StringMaker__new_0)
         IF (jexc <> 0) THEN
             OrderedIntArrayPermutationUtil__s_main_1__pA = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_generate_2__hAO(OrderedIntArrayPermutationUtil__s_getInstance_0, (l_data), (l_permutationVisitor))
+        jdis = jm_generate_2__hAO__xintA_IntPermutationVisitor(OrderedIntArrayPermutationUtil__s_getInstance_0, (l_data), (l_permutationVisitor))
         IF (jexc <> 0) THEN
             OrderedIntArrayPermutationUtil__s_main_1__pA = 0
             EXIT FUNCTION

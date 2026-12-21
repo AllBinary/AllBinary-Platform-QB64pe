@@ -88,7 +88,7 @@ FUNCTION TouchButtonInput__new_2&& (p_id AS _INTEGER64, p_name AS _INTEGER64)
     TouchButtonInput__new_2 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TouchButtonInput__m_update_1__pO&& (this AS _INTEGER64, p_inputToGameKeyMapping AS _INTEGER64)
+FUNCTION TouchButtonInput__m_update_1__pO__xInputToGameKeyMapping&& (this AS _INTEGER64, p_inputToGameKeyMapping AS _INTEGER64)
     DIM l_inputToGameKeyMapping AS _INTEGER64
     DIM l_gameKey AS _INTEGER64
     DIM l_e AS _INTEGER64
@@ -110,20 +110,20 @@ FUNCTION TouchButtonInput__m_update_1__pO&& (this AS _INTEGER64, p_inputToGameKe
             jexc = 0
             l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
-                TouchButtonInput__m_update_1__pO = 0
+                TouchButtonInput__m_update_1__pO__xInputToGameKeyMapping = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_put_4__hSOSU(TouchButtonInput__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_UPDATE((l_commonStrings)), (l_e))
             IF (jexc <> 0) THEN
-                TouchButtonInput__m_update_1__pO = 0
+                TouchButtonInput__m_update_1__pO__xInputToGameKeyMapping = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            TouchButtonInput__m_update_1__pO = 0
+            TouchButtonInput__m_update_1__pO__xInputToGameKeyMapping = 0
             EXIT FUNCTION
         END IF
-    TouchButtonInput__m_update_1__pO = 0
+    TouchButtonInput__m_update_1__pO__xInputToGameKeyMapping = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TouchButtonInput__m_getSourceId_0&& (this AS _INTEGER64)

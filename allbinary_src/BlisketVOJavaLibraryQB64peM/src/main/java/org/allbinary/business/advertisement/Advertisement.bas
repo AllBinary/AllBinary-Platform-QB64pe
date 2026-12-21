@@ -138,11 +138,11 @@ FUNCTION Advertisement__m_getListPrice_0&& (this AS _INTEGER64)
     Advertisement__m_getListPrice_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Advertisement__m_setListPrice_1__pO&& (this AS _INTEGER64, p_listPrice AS _INTEGER64)
+FUNCTION Advertisement__m_setListPrice_1__pO__xMoney&& (this AS _INTEGER64, p_listPrice AS _INTEGER64)
     DIM l_listPrice AS _INTEGER64
     l_listPrice = p_listPrice
         jdis = Advertisement__uset_listPrice((this), (l_listPrice))
-    Advertisement__m_setListPrice_1__pO = 0
+    Advertisement__m_setListPrice_1__pO__xMoney = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Advertisement__m_getOurPrice_0&& (this AS _INTEGER64)
@@ -151,11 +151,11 @@ FUNCTION Advertisement__m_getOurPrice_0&& (this AS _INTEGER64)
     Advertisement__m_getOurPrice_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Advertisement__m_setOurPrice_1__pO&& (this AS _INTEGER64, p_ourPrice AS _INTEGER64)
+FUNCTION Advertisement__m_setOurPrice_1__pO__xMoney&& (this AS _INTEGER64, p_ourPrice AS _INTEGER64)
     DIM l_ourPrice AS _INTEGER64
     l_ourPrice = p_ourPrice
         jdis = Advertisement__uset_ourPrice((this), (l_ourPrice))
-    Advertisement__m_setOurPrice_1__pO = 0
+    Advertisement__m_setOurPrice_1__pO__xMoney = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Advertisement__m_getRank_0&& (this AS _INTEGER64)
@@ -177,11 +177,11 @@ FUNCTION Advertisement__m_getImage_0&& (this AS _INTEGER64)
     Advertisement__m_getImage_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Advertisement__m_setImage_1__pO&& (this AS _INTEGER64, p_image AS _INTEGER64)
+FUNCTION Advertisement__m_setImage_1__pO__xAdvertisementImageInterface&& (this AS _INTEGER64, p_image AS _INTEGER64)
     DIM l_image AS _INTEGER64
     l_image = p_image
         jdis = Advertisement__uset_image((this), (l_image))
-    Advertisement__m_setImage_1__pO = 0
+    Advertisement__m_setImage_1__pO__xAdvertisementImageInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Advertisement__m_getProduct_0&& (this AS _INTEGER64)
@@ -190,11 +190,11 @@ FUNCTION Advertisement__m_getProduct_0&& (this AS _INTEGER64)
     Advertisement__m_getProduct_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Advertisement__m_setProduct_1__pO&& (this AS _INTEGER64, p_product AS _INTEGER64)
+FUNCTION Advertisement__m_setProduct_1__pO__xAdvertisementProductInterface&& (this AS _INTEGER64, p_product AS _INTEGER64)
     DIM l_product AS _INTEGER64
     l_product = p_product
         jdis = Advertisement__uset_product((this), (l_product))
-    Advertisement__m_setProduct_1__pO = 0
+    Advertisement__m_setProduct_1__pO__xAdvertisementProductInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Advertisement__m_getThumbnail_0&& (this AS _INTEGER64)
@@ -203,11 +203,11 @@ FUNCTION Advertisement__m_getThumbnail_0&& (this AS _INTEGER64)
     Advertisement__m_getThumbnail_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Advertisement__m_setThumbnail_1__pO&& (this AS _INTEGER64, p_thumbnail AS _INTEGER64)
+FUNCTION Advertisement__m_setThumbnail_1__pO__xAdvertisementThumbnailInterface&& (this AS _INTEGER64, p_thumbnail AS _INTEGER64)
     DIM l_thumbnail AS _INTEGER64
     l_thumbnail = p_thumbnail
         jdis = Advertisement__uset_thumbnail((this), (l_thumbnail))
-    Advertisement__m_setThumbnail_1__pO = 0
+    Advertisement__m_setThumbnail_1__pO__xAdvertisementThumbnailInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Advertisement__m_getDisplayInBrowserContraintsInterface_0&& (this AS _INTEGER64)

@@ -78,7 +78,7 @@ FUNCTION OSGIServiceUtil__new_0&&
     OSGIServiceUtil__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OSGIServiceUtil__m_getServicesObjectVector_2__pOA&& (this AS _INTEGER64, p_bundleContext AS _INTEGER64, p_serviceReferences AS _INTEGER64)
+FUNCTION OSGIServiceUtil__m_getServicesObjectVector_2__pOA__xBundleContext_ServiceReferenceA&& (this AS _INTEGER64, p_bundleContext AS _INTEGER64, p_serviceReferences AS _INTEGER64)
     DIM l_bundleContext AS _INTEGER64
     DIM l_serviceReferences AS _INTEGER64
     DIM l_vector AS _INTEGER64
@@ -91,14 +91,14 @@ FUNCTION OSGIServiceUtil__m_getServicesObjectVector_2__pOA&& (this AS _INTEGER64
     l_serviceReferences = p_serviceReferences
         l_vector = BasicArrayListD__new_0
         IF (jexc <> 0) THEN
-            OSGIServiceUtil__m_getServicesObjectVector_2__pOA = 0
+            OSGIServiceUtil__m_getServicesObjectVector_2__pOA__xBundleContext_ServiceReferenceA = 0
             EXIT FUNCTION
         END IF
         IF (l_serviceReferences <> 0) THEN
             l_size = jr_alen((l_serviceReferences))
             jdis = jm_putF_3__hSOS(OSGIServiceUtil__uget_logUtil((this)), jr_concat(jr_str("Service References: "), jr_strOfLong((l_size))), (this), jr_str("getServicesObjectVector"))
             IF (jexc <> 0) THEN
-                OSGIServiceUtil__m_getServicesObjectVector_2__pOA = 0
+                OSGIServiceUtil__m_getServicesObjectVector_2__pOA__xBundleContext_ServiceReferenceA = 0
                 EXIT FUNCTION
             END IF
             
@@ -117,7 +117,7 @@ FUNCTION OSGIServiceUtil__m_getServicesObjectVector_2__pOA&& (this AS _INTEGER64
                     EXIT DO
                 END IF
                 IF (l_serviceReference <> 0) THEN
-                    l_osgiServiceInterface = jm_getService_1__hO((l_bundleContext), (l_serviceReference))
+                    l_osgiServiceInterface = jm_getService_1__hO__xServiceReference((l_bundleContext), (l_serviceReference))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -127,20 +127,20 @@ FUNCTION OSGIServiceUtil__m_getServicesObjectVector_2__pOA&& (this AS _INTEGER64
                             EXIT DO
                         END IF
                     END IF
-                    jdis = jm_add_1__hO((l_vector), (l_osgiServiceInterface))
+                    jdis = jm_add_1__hO__xOSGIServiceInterface((l_vector), (l_osgiServiceInterface))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
-                OSGIServiceUtil__m_getServicesObjectVector_2__pOA = 0
+                OSGIServiceUtil__m_getServicesObjectVector_2__pOA__xBundleContext_ServiceReferenceA = 0
                 EXIT FUNCTION
             END IF
         END IF
-        OSGIServiceUtil__m_getServicesObjectVector_2__pOA = l_vector
+        OSGIServiceUtil__m_getServicesObjectVector_2__pOA__xBundleContext_ServiceReferenceA = l_vector
         EXIT FUNCTION
-    OSGIServiceUtil__m_getServicesObjectVector_2__pOA = 0
+    OSGIServiceUtil__m_getServicesObjectVector_2__pOA__xBundleContext_ServiceReferenceA = 0
     EXIT FUNCTION
 END FUNCTION
 

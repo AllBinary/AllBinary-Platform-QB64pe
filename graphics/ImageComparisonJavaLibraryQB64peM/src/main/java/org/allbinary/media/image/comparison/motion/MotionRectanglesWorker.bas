@@ -71,31 +71,31 @@ FUNCTION MotionRectanglesWorker__new_1&& (p_motionRectangleConstraintsInterface 
     MotionRectanglesWorker__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MotionRectanglesWorker__m_onImageComparisonResultsEvent_1__pO&& (this AS _INTEGER64, p_imageComparisonResultsEvent AS _INTEGER64)
+FUNCTION MotionRectanglesWorker__m_onImageComparisonResultsEvent_1__pO__xImageComparisonResultsEvent&& (this AS _INTEGER64, p_imageComparisonResultsEvent AS _INTEGER64)
     DIM l_imageComparisonResultsEvent AS _INTEGER64
     l_imageComparisonResultsEvent = p_imageComparisonResultsEvent
-        jdis = jm_add_1__hO(MotionRectanglesWorker__uget_imageComparisonInfoVector((this)), (l_imageComparisonResultsEvent))
+        jdis = jm_add_1__hO__xImageComparisonResultsEvent(MotionRectanglesWorker__uget_imageComparisonInfoVector((this)), (l_imageComparisonResultsEvent))
         IF (jexc <> 0) THEN
-            MotionRectanglesWorker__m_onImageComparisonResultsEvent_1__pO = 0
+            MotionRectanglesWorker__m_onImageComparisonResultsEvent_1__pO__xImageComparisonResultsEvent = 0
             EXIT FUNCTION
         END IF
         jdis = jm_run_0((this))
         IF (jexc <> 0) THEN
-            MotionRectanglesWorker__m_onImageComparisonResultsEvent_1__pO = 0
+            MotionRectanglesWorker__m_onImageComparisonResultsEvent_1__pO__xImageComparisonResultsEvent = 0
             EXIT FUNCTION
         END IF
-    MotionRectanglesWorker__m_onImageComparisonResultsEvent_1__pO = 0
+    MotionRectanglesWorker__m_onImageComparisonResultsEvent_1__pO__xImageComparisonResultsEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MotionRectanglesWorker__m_onEvent_1__pO&& (this AS _INTEGER64, p_allBinaryEventObject AS _INTEGER64)
+FUNCTION MotionRectanglesWorker__m_onEvent_1__pO__xAllBinaryEventObject&& (this AS _INTEGER64, p_allBinaryEventObject AS _INTEGER64)
     DIM l_allBinaryEventObject AS _INTEGER64
     l_allBinaryEventObject = p_allBinaryEventObject
-        jdis = jm_onImageComparisonResultsEvent_1__hO((this), (l_allBinaryEventObject))
+        jdis = jm_onImageComparisonResultsEvent_1__hO__xImageComparisonResultsEvent((this), (l_allBinaryEventObject))
         IF (jexc <> 0) THEN
-            MotionRectanglesWorker__m_onEvent_1__pO = 0
+            MotionRectanglesWorker__m_onEvent_1__pO__xAllBinaryEventObject = 0
             EXIT FUNCTION
         END IF
-    MotionRectanglesWorker__m_onEvent_1__pO = 0
+    MotionRectanglesWorker__m_onEvent_1__pO__xAllBinaryEventObject = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MotionRectanglesWorker__m_isRunning_0&& (this AS _INTEGER64)
@@ -152,7 +152,7 @@ FUNCTION MotionRectanglesWorker__m_run_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_add_1__hO(AllMotionRectanglesResultsCacheSingleton__s_getInstance_0, MotionRectanglesResultsFrameCacheable__new_2((l_allMotionRectangles), jm_getFrameTwo_0((l_imageComparisonInfo))))
+            jdis = jm_add_1__hO__xMotionRectanglesResultsFrameCacheable(AllMotionRectanglesResultsCacheSingleton__s_getInstance_0, MotionRectanglesResultsFrameCacheable__new_2((l_allMotionRectangles), jm_getFrameTwo_0((l_imageComparisonInfo))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -160,7 +160,7 @@ FUNCTION MotionRectanglesWorker__m_run_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_add_1__hO(ConsolidatedMotionRectanglesResultsCacheSingleton__s_getInstance_0, MotionRectanglesResultsFrameCacheable__new_2((l_consolidatedMotionRectangles), jm_getFrameTwo_0((l_imageComparisonInfo))))
+            jdis = jm_add_1__hO__xMotionRectanglesResultsFrameCacheable(ConsolidatedMotionRectanglesResultsCacheSingleton__s_getInstance_0, MotionRectanglesResultsFrameCacheable__new_2((l_consolidatedMotionRectangles), jm_getFrameTwo_0((l_imageComparisonInfo))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -168,19 +168,19 @@ FUNCTION MotionRectanglesWorker__m_run_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_applyMotionRectangleConstraints_1__hO((l_constrainedMotionRectangles), (l_consolidatedMotionRectangles))
+            jdis = jm_applyMotionRectangleConstraints_1__hO__xConsolidateMotionRectangles((l_constrainedMotionRectangles), (l_consolidatedMotionRectangles))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_add_1__hO(ConstrainedMotionRectanglesResultsCacheSingleton__s_getInstance_0, MotionRectanglesResultsFrameCacheable__new_2((l_constrainedMotionRectangles), jm_getFrameTwo_0((l_imageComparisonInfo))))
+            jdis = jm_add_1__hO__xMotionRectanglesResultsFrameCacheable(ConstrainedMotionRectanglesResultsCacheSingleton__s_getInstance_0, MotionRectanglesResultsFrameCacheable__new_2((l_constrainedMotionRectangles), jm_getFrameTwo_0((l_imageComparisonInfo))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_fireEvent_1__hO((this), MotionRectanglesResultsEvent__new_3((this), jm_getFrameTwo_0((l_imageComparisonInfo)), (l_constrainedMotionRectangles)))
+            jdis = jm_fireEvent_1__hO__xMotionRectanglesResultsEvent((this), MotionRectanglesResultsEvent__new_3((this), jm_getFrameTwo_0((l_imageComparisonInfo)), (l_constrainedMotionRectangles)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_remove_1__hO(MotionRectanglesWorker__uget_imageComparisonInfoVector((this)), (l_imageComparisonResultsEvent))
+            jdis = jm_remove_1__hO__xImageComparisonResultsEvent(MotionRectanglesWorker__uget_imageComparisonInfoVector((this)), (l_imageComparisonResultsEvent))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

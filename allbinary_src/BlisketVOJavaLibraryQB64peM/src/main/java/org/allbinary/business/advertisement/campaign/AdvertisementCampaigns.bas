@@ -56,15 +56,15 @@ FUNCTION AdvertisementCampaigns__new_1&& (p_vector AS _INTEGER64)
     AdvertisementCampaigns__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AdvertisementCampaigns__m_add_1__pO&& (this AS _INTEGER64, p_advertisementInterface AS _INTEGER64)
+FUNCTION AdvertisementCampaigns__m_add_1__pO__xAdvertisementInterface&& (this AS _INTEGER64, p_advertisementInterface AS _INTEGER64)
     DIM l_advertisementInterface AS _INTEGER64
     l_advertisementInterface = p_advertisementInterface
-        jdis = jm_add_1__hO(AdvertisementCampaigns__uget_advertisementsVector((this)), (l_advertisementInterface))
+        jdis = jm_add_1__hO__xAdvertisementInterface(AdvertisementCampaigns__uget_advertisementsVector((this)), (l_advertisementInterface))
         IF (jexc <> 0) THEN
-            AdvertisementCampaigns__m_add_1__pO = 0
+            AdvertisementCampaigns__m_add_1__pO__xAdvertisementInterface = 0
             EXIT FUNCTION
         END IF
-    AdvertisementCampaigns__m_add_1__pO = 0
+    AdvertisementCampaigns__m_add_1__pO__xAdvertisementInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AdvertisementCampaigns__m_get_1__pI&& (this AS _INTEGER64, p_index AS _INTEGER64)
@@ -87,12 +87,12 @@ FUNCTION AdvertisementCampaigns__m_isEnabled_0&& (this AS _INTEGER64)
     AdvertisementCampaigns__m_isEnabled_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AdvertisementCampaigns__m_search_1__pO&& (this AS _INTEGER64, p_advertisementSearchInterface AS _INTEGER64)
+FUNCTION AdvertisementCampaigns__m_search_1__pO__xAdvertisementSearchInterface&& (this AS _INTEGER64, p_advertisementSearchInterface AS _INTEGER64)
     DIM l_advertisementSearchInterface AS _INTEGER64
     l_advertisementSearchInterface = p_advertisementSearchInterface
-        AdvertisementCampaigns__m_search_1__pO = 0
+        AdvertisementCampaigns__m_search_1__pO__xAdvertisementSearchInterface = 0
         EXIT FUNCTION
-    AdvertisementCampaigns__m_search_1__pO = 0
+    AdvertisementCampaigns__m_search_1__pO__xAdvertisementSearchInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

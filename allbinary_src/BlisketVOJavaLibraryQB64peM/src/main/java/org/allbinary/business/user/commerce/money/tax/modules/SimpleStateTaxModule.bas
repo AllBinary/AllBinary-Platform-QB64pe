@@ -78,7 +78,7 @@ FUNCTION SimpleStateTaxModule__new_0&&
     SimpleStateTaxModule__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SimpleStateTaxModule__m_getTaxRate_2__pOO&& (this AS _INTEGER64, p_streetAddress AS _INTEGER64, p_storeFrontInterface AS _INTEGER64)
+FUNCTION SimpleStateTaxModule__m_getTaxRate_2__pOO__xStreetAddress_StoreFrontInterface&& (this AS _INTEGER64, p_streetAddress AS _INTEGER64, p_storeFrontInterface AS _INTEGER64)
     DIM l_streetAddress AS _INTEGER64
     DIM l_storeFrontInterface AS _INTEGER64
     DIM l_fileAbPath AS _INTEGER64
@@ -102,44 +102,44 @@ FUNCTION SimpleStateTaxModule__m_getTaxRate_2__pOO&& (this AS _INTEGER64, p_stre
         jdis = SimpleStateTaxModule__uset_storeFrontInterface((this), (l_storeFrontInterface))
         l_fileAbPath = AbPath__new_2(jr_concat(jr_concat(jr_concat(URLGLOBALS__s_getMainPath_0, jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0)), jm_getName_0(SimpleStateTaxModule__uget_storeFrontInterface((this)))), SimpleStateTaxModule__uget_STATETAXPATH((this))), SimpleStateTaxModule__uget_STATETAXFILE((this)))
         IF (jexc <> 0) THEN
-            SimpleStateTaxModule__m_getTaxRate_2__pOO = 0
+            SimpleStateTaxModule__m_getTaxRate_2__pOO__xStreetAddress_StoreFrontInterface = 0
             EXIT FUNCTION
         END IF
-        l_data = jm_get_1__hO(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION(TransformInfoObjectConfigData__s_getInstance_0), jgetf_ENCRYPTED_EXTENSION(TransformInfoObjectConfigData__s_getInstance_0)), (l_fileAbPath))
+        l_data = jm_get_1__hO__xAbPath(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION(TransformInfoObjectConfigData__s_getInstance_0), jgetf_ENCRYPTED_EXTENSION(TransformInfoObjectConfigData__s_getInstance_0)), (l_fileAbPath))
         IF (jexc <> 0) THEN
-            SimpleStateTaxModule__m_getTaxRate_2__pOO = 0
+            SimpleStateTaxModule__m_getTaxRate_2__pOO__xStreetAddress_StoreFrontInterface = 0
             EXIT FUNCTION
         END IF
         jdis = SimpleStateTaxModule__uset_document((this), DomDocumentHelper__s_create_1__hS((l_data)))
         IF (jexc <> 0) THEN
-            SimpleStateTaxModule__m_getTaxRate_2__pOO = 0
+            SimpleStateTaxModule__m_getTaxRate_2__pOO__xStreetAddress_StoreFrontInterface = 0
             EXIT FUNCTION
         END IF
         IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAX(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
             jdis = jm_putF_3__hSOS(SimpleStateTaxModule__uget_logUtil((this)), jr_concat(jr_str("Tax Doc: "), XmlDocumentHelper__s_toString_1__hO(SimpleStateTaxModule__uget_document((this)))), (this), jr_str("getTaxRate"))
             IF (jexc <> 0) THEN
-                SimpleStateTaxModule__m_getTaxRate_2__pOO = 0
+                SimpleStateTaxModule__m_getTaxRate_2__pOO__xStreetAddress_StoreFrontInterface = 0
                 EXIT FUNCTION
             END IF
         END IF
         l_state = jm_getState_0(SimpleStateTaxModule__uget_streetAddress((this)))
         IF (jexc <> 0) THEN
-            SimpleStateTaxModule__m_getTaxRate_2__pOO = 0
+            SimpleStateTaxModule__m_getTaxRate_2__pOO__xStreetAddress_StoreFrontInterface = 0
             EXIT FUNCTION
         END IF
         l_country = jm_getCountry_0(SimpleStateTaxModule__uget_streetAddress((this)))
         IF (jexc <> 0) THEN
-            SimpleStateTaxModule__m_getTaxRate_2__pOO = 0
+            SimpleStateTaxModule__m_getTaxRate_2__pOO__xStreetAddress_StoreFrontInterface = 0
             EXIT FUNCTION
         END IF
         l_state = jm_toUpperCase_0((l_state))
         IF (jexc <> 0) THEN
-            SimpleStateTaxModule__m_getTaxRate_2__pOO = 0
+            SimpleStateTaxModule__m_getTaxRate_2__pOO__xStreetAddress_StoreFrontInterface = 0
             EXIT FUNCTION
         END IF
         l_nodeList = jm_getElementsByTagName_1__hS(SimpleStateTaxModule__uget_document((this)), TaxData__sget_NAME)
         IF (jexc <> 0) THEN
-            SimpleStateTaxModule__m_getTaxRate_2__pOO = 0
+            SimpleStateTaxModule__m_getTaxRate_2__pOO__xStreetAddress_StoreFrontInterface = 0
             EXIT FUNCTION
         END IF
         
@@ -161,7 +161,7 @@ FUNCTION SimpleStateTaxModule__m_getTaxRate_2__pOO&& (this AS _INTEGER64, p_stre
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_streetAddressNode = DomSearchHelper__s_getNode_2__hSO(StreetAddressData__sget_NAME, (l_taxNodeChildren))
+            l_streetAddressNode = DomSearchHelper__s_getNode_2__hSO__xString_NodeList(StreetAddressData__sget_NAME, (l_taxNodeChildren))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -175,11 +175,11 @@ FUNCTION SimpleStateTaxModule__m_getTaxRate_2__pOO&& (this AS _INTEGER64, p_stre
             END IF
             IF (((jnot(jm_isEmpty_1__hS((l_stringValidationUtil), (l_country))) <> 0) _ANDALSO (jnot(jm_isEmpty_1__hS((l_stringValidationUtil), jm_getCountry_0((l_taxableStreetAddress)))) <> 0)) _ANDALSO (jm_compareTo_1__hS((l_country), jm_getCountry_0((l_taxableStreetAddress))) = 0)) THEN
                 IF (((l_state <> 0) _ANDALSO (jm_getState_0((l_taxableStreetAddress)) <> 0)) _ANDALSO (jm_compareTo_1__hS((l_state), jm_getState_0((l_taxableStreetAddress))) = 0)) THEN
-                    l_rateNode = DomSearchHelper__s_getNode_2__hSO(TaxData__sget_RATE, (l_taxNodeChildren))
+                    l_rateNode = DomSearchHelper__s_getNode_2__hSO__xString_NodeList(TaxData__sget_RATE, (l_taxNodeChildren))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    l_taxRate = DomNodeHelper__s_getTextNodeValue_1__hO((l_rateNode))
+                    l_taxRate = DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_rateNode))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -187,21 +187,21 @@ FUNCTION SimpleStateTaxModule__m_getTaxRate_2__pOO&& (this AS _INTEGER64, p_stre
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    SimpleStateTaxModule__m_getTaxRate_2__pOO = l_taxRateFloat
+                    SimpleStateTaxModule__m_getTaxRate_2__pOO__xStreetAddress_StoreFrontInterface = l_taxRateFloat
                     EXIT FUNCTION
                 END IF
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            SimpleStateTaxModule__m_getTaxRate_2__pOO = 0
+            SimpleStateTaxModule__m_getTaxRate_2__pOO__xStreetAddress_StoreFrontInterface = 0
             EXIT FUNCTION
         END IF
-        SimpleStateTaxModule__m_getTaxRate_2__pOO = Float__new_1(0)
+        SimpleStateTaxModule__m_getTaxRate_2__pOO__xStreetAddress_StoreFrontInterface = Float__new_1(0)
         EXIT FUNCTION
-    SimpleStateTaxModule__m_getTaxRate_2__pOO = 0
+    SimpleStateTaxModule__m_getTaxRate_2__pOO__xStreetAddress_StoreFrontInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SimpleStateTaxModule__m_isValid_2__pOO&& (this AS _INTEGER64, p_streetAddress AS _INTEGER64, p_storeFrontInterface AS _INTEGER64)
+FUNCTION SimpleStateTaxModule__m_isValid_2__pOO__xStreetAddress_StoreFrontInterface&& (this AS _INTEGER64, p_streetAddress AS _INTEGER64, p_storeFrontInterface AS _INTEGER64)
     DIM l_streetAddress AS _INTEGER64
     DIM l_storeFrontInterface AS _INTEGER64
     DIM l_fileAbPath AS _INTEGER64
@@ -228,7 +228,7 @@ FUNCTION SimpleStateTaxModule__m_isValid_2__pOO&& (this AS _INTEGER64, p_streetA
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_data = jm_get_1__hO(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION(TransformInfoObjectConfigData__s_getInstance_0), jgetf_ENCRYPTED_EXTENSION(TransformInfoObjectConfigData__s_getInstance_0)), (l_fileAbPath))
+            l_data = jm_get_1__hO__xAbPath(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION(TransformInfoObjectConfigData__s_getInstance_0), jgetf_ENCRYPTED_EXTENSION(TransformInfoObjectConfigData__s_getInstance_0)), (l_fileAbPath))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -273,7 +273,7 @@ FUNCTION SimpleStateTaxModule__m_isValid_2__pOO&& (this AS _INTEGER64, p_streetA
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_streetAddressNode = DomSearchHelper__s_getNode_2__hSO(StreetAddressData__sget_NAME, (l_taxNodeChildren))
+                l_streetAddressNode = DomSearchHelper__s_getNode_2__hSO__xString_NodeList(StreetAddressData__sget_NAME, (l_taxNodeChildren))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -320,7 +320,7 @@ FUNCTION SimpleStateTaxModule__m_isValid_2__pOO&& (this AS _INTEGER64, p_streetA
                     EXIT DO
                 END IF
                 IF (((jnot(jm_isEmpty_1__hS((l_stringValidationUtil), (l_country))) <> 0) _ANDALSO (jnot(jm_isEmpty_1__hS((l_stringValidationUtil), jm_getCountry_0((l_taxableStreetAddress)))) <> 0)) _ANDALSO (jm_compareTo_1__hS(jm_getCountry_0((l_taxableStreetAddress)), SimpleStateTaxModule__uget_ALL((this))) = 0)) THEN
-                    SimpleStateTaxModule__m_isValid_2__pOO = 1
+                    SimpleStateTaxModule__m_isValid_2__pOO__xStreetAddress_StoreFrontInterface = 1
                     EXIT FUNCTION
                 END IF
                 IF (((jnot(jm_isEmpty_1__hS((l_stringValidationUtil), (l_country))) <> 0) _ANDALSO (jnot(jm_isEmpty_1__hS((l_stringValidationUtil), jm_getCountry_0((l_taxableStreetAddress)))) <> 0)) _ANDALSO (jm_compareTo_1__hS((l_country), jm_getCountry_0((l_taxableStreetAddress))) = 0)) THEN
@@ -329,7 +329,7 @@ FUNCTION SimpleStateTaxModule__m_isValid_2__pOO&& (this AS _INTEGER64, p_streetA
                         EXIT DO
                     END IF
                     IF (l_state <> 0) THEN
-                        SimpleStateTaxModule__m_isValid_2__pOO = 1
+                        SimpleStateTaxModule__m_isValid_2__pOO__xStreetAddress_StoreFrontInterface = 1
                         EXIT FUNCTION
                     END IF
                 END IF
@@ -337,7 +337,7 @@ FUNCTION SimpleStateTaxModule__m_isValid_2__pOO&& (this AS _INTEGER64, p_streetA
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            SimpleStateTaxModule__m_isValid_2__pOO = 0
+            SimpleStateTaxModule__m_isValid_2__pOO__xStreetAddress_StoreFrontInterface = 0
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -347,18 +347,18 @@ FUNCTION SimpleStateTaxModule__m_isValid_2__pOO&& (this AS _INTEGER64, p_streetA
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(SimpleStateTaxModule__uget_logUtil((this)), jr_str("Failed to validate"), (this), jgetf_IS_VALID(SimpleStateTaxModule__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
-                    SimpleStateTaxModule__m_isValid_2__pOO = 0
+                    SimpleStateTaxModule__m_isValid_2__pOO__xStreetAddress_StoreFrontInterface = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            SimpleStateTaxModule__m_isValid_2__pOO = 0
+            SimpleStateTaxModule__m_isValid_2__pOO__xStreetAddress_StoreFrontInterface = 0
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            SimpleStateTaxModule__m_isValid_2__pOO = 0
+            SimpleStateTaxModule__m_isValid_2__pOO__xStreetAddress_StoreFrontInterface = 0
             EXIT FUNCTION
         END IF
-    SimpleStateTaxModule__m_isValid_2__pOO = 0
+    SimpleStateTaxModule__m_isValid_2__pOO__xStreetAddress_StoreFrontInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

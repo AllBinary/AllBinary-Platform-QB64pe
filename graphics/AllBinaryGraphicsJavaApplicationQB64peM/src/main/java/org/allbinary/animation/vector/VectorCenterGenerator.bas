@@ -93,7 +93,7 @@ FUNCTION VectorCenterGenerator__new_0&&
     VectorCenterGenerator__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION VectorCenterGenerator__m_calculate_1__pO&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
+FUNCTION VectorCenterGenerator__m_calculate_1__pO__xHashMap&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
     DIM l_hashMap AS _INTEGER64
     DIM l_graphicItemArray AS _INTEGER64
     DIM l_size AS _INTEGER64
@@ -109,7 +109,7 @@ FUNCTION VectorCenterGenerator__m_calculate_1__pO&& (this AS _INTEGER64, p_hashM
     l_hashMap = p_hashMap
         l_graphicItemArray = jm_toArray_0(jm_keySet_0((l_hashMap)))
         IF (jexc <> 0) THEN
-            VectorCenterGenerator__m_calculate_1__pO = 0
+            VectorCenterGenerator__m_calculate_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_graphicItemArray))
@@ -136,68 +136,68 @@ FUNCTION VectorCenterGenerator__m_calculate_1__pO&& (this AS _INTEGER64, p_hashM
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            VectorCenterGenerator__m_calculate_1__pO = 0
+            VectorCenterGenerator__m_calculate_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         jdis = jm_putF_3__hSOS(VectorCenterGenerator__uget_logUtil((this)), jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_str("minX: "), jr_strOfLong(VectorCenterGenerator__uget_minX((this)))), jr_str(" minY: ")), jr_strOfLong(VectorCenterGenerator__uget_minY((this)))), jr_str(" maxX: ")), jr_strOfLong(VectorCenterGenerator__uget_maxX((this)))), jr_str(" maxY: ")), jr_strOfLong(VectorCenterGenerator__uget_maxY((this)))), (this), jgetf_GET_INSTANCE(VectorCenterGenerator__uget_commonStrings((this))))
         IF (jexc <> 0) THEN
-            VectorCenterGenerator__m_calculate_1__pO = 0
+            VectorCenterGenerator__m_calculate_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setWidth_1__hI((this), ji((VectorCenterGenerator__uget_maxX((this)) - VectorCenterGenerator__uget_minX((this)))))
         IF (jexc <> 0) THEN
-            VectorCenterGenerator__m_calculate_1__pO = 0
+            VectorCenterGenerator__m_calculate_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setHeight_1__hI((this), ji((VectorCenterGenerator__uget_maxY((this)) - VectorCenterGenerator__uget_minY((this)))))
         IF (jexc <> 0) THEN
-            VectorCenterGenerator__m_calculate_1__pO = 0
+            VectorCenterGenerator__m_calculate_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         l_max = jm_getWidth_0((this))
         IF (jexc <> 0) THEN
-            VectorCenterGenerator__m_calculate_1__pO = 0
+            VectorCenterGenerator__m_calculate_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         IF (VectorCenterGenerator__u_getHeight_0((this)) > l_max) THEN
             l_max = jm_getHeight_0((this))
             IF (jexc <> 0) THEN
-                VectorCenterGenerator__m_calculate_1__pO = 0
+                VectorCenterGenerator__m_calculate_1__pO__xHashMap = 0
                 EXIT FUNCTION
             END IF
         END IF
         l_middle = jidiv((l_max), 2)
         l_commonLabels = CommonLabels__s_getInstance_0
         IF (jexc <> 0) THEN
-            VectorCenterGenerator__m_calculate_1__pO = 0
+            VectorCenterGenerator__m_calculate_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         l_s = jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0, jgetf_WIDTH_LABEL((l_commonLabels))), VectorCenterGenerator__u_getWidth_0((this))), jgetf_HEIGHT_LABEL((l_commonLabels))), VectorCenterGenerator__u_getHeight_0((this))), jr_str(" max: ")), (l_max)), jr_str(" middle: ")), (l_middle)))
         IF (jexc <> 0) THEN
-            VectorCenterGenerator__m_calculate_1__pO = 0
+            VectorCenterGenerator__m_calculate_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         jdis = jm_putF_3__hSOS(VectorCenterGenerator__uget_logUtil((this)), (l_s), (this), jgetf_GET_INSTANCE(VectorCenterGenerator__uget_commonStrings((this))))
         IF (jexc <> 0) THEN
-            VectorCenterGenerator__m_calculate_1__pO = 0
+            VectorCenterGenerator__m_calculate_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         l_currentMiddleX = ji((VectorCenterGenerator__uget_minX((this)) + jidiv(jm_getWidth_0((this)), 2)))
         IF (jexc <> 0) THEN
-            VectorCenterGenerator__m_calculate_1__pO = 0
+            VectorCenterGenerator__m_calculate_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         l_currentMiddleY = ji((VectorCenterGenerator__uget_minY((this)) + jidiv(jm_getHeight_0((this)), 2)))
         IF (jexc <> 0) THEN
-            VectorCenterGenerator__m_calculate_1__pO = 0
+            VectorCenterGenerator__m_calculate_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         jdis = VectorCenterGenerator__uset_dx((this), ji((l_middle - l_currentMiddleX)))
         jdis = VectorCenterGenerator__uset_dy((this), ji((l_middle - l_currentMiddleY)))
-    VectorCenterGenerator__m_calculate_1__pO = 0
+    VectorCenterGenerator__m_calculate_1__pO__xHashMap = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION VectorCenterGenerator__m_transform_1__pO&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
+FUNCTION VectorCenterGenerator__m_transform_1__pO__xHashMap&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
     DIM l_hashMap AS _INTEGER64
     DIM l_graphicItemArray AS _INTEGER64
     DIM l_size AS _INTEGER64
@@ -207,19 +207,19 @@ FUNCTION VectorCenterGenerator__m_transform_1__pO&& (this AS _INTEGER64, p_hashM
     DIM l_list AS _INTEGER64
     DIM l_newPoints AS _INTEGER64
     l_hashMap = p_hashMap
-        jdis = jm_calculate_1__hO((this), (l_hashMap))
+        jdis = jm_calculate_1__hO__xHashMap((this), (l_hashMap))
         IF (jexc <> 0) THEN
-            VectorCenterGenerator__m_transform_1__pO = 0
+            VectorCenterGenerator__m_transform_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         jdis = jm_putF_3__hSOS(VectorCenterGenerator__uget_logUtil((this)), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0, jr_str(" dx: ")), VectorCenterGenerator__uget_dx((this))), jr_str(" dy: ")), VectorCenterGenerator__uget_dy((this)))), (this), jgetf_GET_INSTANCE(VectorCenterGenerator__uget_commonStrings((this))))
         IF (jexc <> 0) THEN
-            VectorCenterGenerator__m_transform_1__pO = 0
+            VectorCenterGenerator__m_transform_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         l_graphicItemArray = jm_toArray_0(jm_keySet_0((l_hashMap)))
         IF (jexc <> 0) THEN
-            VectorCenterGenerator__m_transform_1__pO = 0
+            VectorCenterGenerator__m_transform_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_graphicItemArray))
@@ -246,23 +246,23 @@ FUNCTION VectorCenterGenerator__m_transform_1__pO&& (this AS _INTEGER64, p_hashM
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_addPoints_1__hO((l_newPoints), (l_list))
+            jdis = jm_addPoints_1__hO__xBasicArrayList((l_newPoints), (l_list))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_setPointsInterface_1__hO((l_item), (l_newPoints))
+            jdis = jm_setPointsInterface_1__hO__xPoints((l_item), (l_newPoints))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            VectorCenterGenerator__m_transform_1__pO = 0
+            VectorCenterGenerator__m_transform_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-    VectorCenterGenerator__m_transform_1__pO = 0
+    VectorCenterGenerator__m_transform_1__pO__xHashMap = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION VectorCenterGenerator__m_getInstance_1__pO&& (this AS _INTEGER64, p_pointVector AS _INTEGER64)
+FUNCTION VectorCenterGenerator__m_getInstance_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_pointVector AS _INTEGER64)
     DIM l_pointVector AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
@@ -325,20 +325,20 @@ FUNCTION VectorCenterGenerator__m_getInstance_1__pO&& (this AS _INTEGER64, p_poi
             jexc = 0
             jdis = jm_put_4__hSOSU(VectorCenterGenerator__uget_logUtil((this)), jgetf_EXCEPTION(VectorCenterGenerator__uget_commonStrings((this))), (this), jgetf_GET_INSTANCE(VectorCenterGenerator__uget_commonStrings((this))), (l_e))
             IF (jexc <> 0) THEN
-                VectorCenterGenerator__m_getInstance_1__pO = 0
+                VectorCenterGenerator__m_getInstance_1__pO__xBasicArrayList = 0
                 EXIT FUNCTION
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
-                VectorCenterGenerator__m_getInstance_1__pO = 0
+                VectorCenterGenerator__m_getInstance_1__pO__xBasicArrayList = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            VectorCenterGenerator__m_getInstance_1__pO = 0
+            VectorCenterGenerator__m_getInstance_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
-    VectorCenterGenerator__m_getInstance_1__pO = 0
+    VectorCenterGenerator__m_getInstance_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION VectorCenterGenerator__s_translate_3__pOII&& (p_list AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)

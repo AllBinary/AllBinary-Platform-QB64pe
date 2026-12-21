@@ -92,16 +92,16 @@ FUNCTION HtmlRow__new_2&& (p_before AS _INTEGER64, p_after AS _INTEGER64)
     HtmlRow__new_2 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HtmlRow__m_addCell_1__pO&& (this AS _INTEGER64, p_htmlCell AS _INTEGER64)
+FUNCTION HtmlRow__m_addCell_1__pO__xHtmlCell&& (this AS _INTEGER64, p_htmlCell AS _INTEGER64)
     DIM l_htmlCell AS _INTEGER64
     l_htmlCell = p_htmlCell
-        jdis = jm_add_1__hO(HtmlRow__uget_htmlCellsVector((this)), (l_htmlCell))
+        jdis = jm_add_1__hO__xHtmlCell(HtmlRow__uget_htmlCellsVector((this)), (l_htmlCell))
         IF (jexc <> 0) THEN
-            HtmlRow__m_addCell_1__pO = 0
+            HtmlRow__m_addCell_1__pO__xHtmlCell = 0
             EXIT FUNCTION
         END IF
         jdis = HtmlRow__uset_numberOfColumns((this), ji((HtmlRow__uget_numberOfColumns((this)) + 1)))
-    HtmlRow__m_addCell_1__pO = 0
+    HtmlRow__m_addCell_1__pO__xHtmlCell = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HtmlRow__m_getNumberOfColumns_0&& (this AS _INTEGER64)

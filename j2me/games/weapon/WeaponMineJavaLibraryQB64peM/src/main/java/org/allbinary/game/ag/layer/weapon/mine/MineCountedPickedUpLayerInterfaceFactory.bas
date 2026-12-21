@@ -104,7 +104,7 @@ FUNCTION MineCountedPickedUpLayerInterfaceFactory__m_getTotal_0&& (this AS _INTE
     MineCountedPickedUpLayerInterfaceFactory__m_getTotal_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MineCountedPickedUpLayerInterfaceFactory__m_getNextInstance_4__pOIII&& (this AS _INTEGER64, p_hashtable AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64, p_z AS _INTEGER64)
+FUNCTION MineCountedPickedUpLayerInterfaceFactory__m_getNextInstance_4__pOIII__xABHashtable_int_int_int&& (this AS _INTEGER64, p_hashtable AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64, p_z AS _INTEGER64)
     DIM l_hashtable AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
@@ -116,20 +116,20 @@ FUNCTION MineCountedPickedUpLayerInterfaceFactory__m_getNextInstance_4__pOIII&& 
     l_x = p_x
     l_y = p_y
     l_z = p_z
-        l_sourceLayerInterface = jm_get_1__hO((l_hashtable), jm_getAt_1__hI(MineCountedPickedUpLayerInterfaceFactory__uget_smallIntegerSingletonFactory((this)), 0))
+        l_sourceLayerInterface = jm_get_1__hO__xAny((l_hashtable), jm_getAt_1__hI(MineCountedPickedUpLayerInterfaceFactory__uget_smallIntegerSingletonFactory((this)), 0))
         IF (jexc <> 0) THEN
-            MineCountedPickedUpLayerInterfaceFactory__m_getNextInstance_4__pOIII = 0
+            MineCountedPickedUpLayerInterfaceFactory__m_getNextInstance_4__pOIII__xABHashtable_int_int_int = 0
             EXIT FUNCTION
         END IF
-        l_angle = jm_get_1__hO((l_hashtable), jm_getAt_1__hI(MineCountedPickedUpLayerInterfaceFactory__uget_smallIntegerSingletonFactory((this)), 1))
+        l_angle = jm_get_1__hO__xAny((l_hashtable), jm_getAt_1__hI(MineCountedPickedUpLayerInterfaceFactory__uget_smallIntegerSingletonFactory((this)), 1))
         IF (jexc <> 0) THEN
-            MineCountedPickedUpLayerInterfaceFactory__m_getNextInstance_4__pOIII = 0
+            MineCountedPickedUpLayerInterfaceFactory__m_getNextInstance_4__pOIII__xABHashtable_int_int_int = 0
             EXIT FUNCTION
         END IF
         l_scoreableInterface = l_sourceLayerInterface
-        MineCountedPickedUpLayerInterfaceFactory__m_getNextInstance_4__pOIII = jm_getInstanceWeaponLayer_8__hOIIIIIOO(MineCountedPickedUpLayerInterfaceFactory__uget_weaponLayerCircularStaticPool((this)), (l_sourceLayerInterface), (l_x), (l_y), (l_z), jm_intValue_0((l_angle)), 0, MineCountedPickedUpLayerInterfaceFactory__uget_weaponProperties((this)), (l_scoreableInterface))
+        MineCountedPickedUpLayerInterfaceFactory__m_getNextInstance_4__pOIII__xABHashtable_int_int_int = jm_getInstanceWeaponLayer_8__hOIIIIIOO(MineCountedPickedUpLayerInterfaceFactory__uget_weaponLayerCircularStaticPool((this)), (l_sourceLayerInterface), (l_x), (l_y), (l_z), jm_intValue_0((l_angle)), 0, MineCountedPickedUpLayerInterfaceFactory__uget_weaponProperties((this)), (l_scoreableInterface))
         EXIT FUNCTION
-    MineCountedPickedUpLayerInterfaceFactory__m_getNextInstance_4__pOIII = 0
+    MineCountedPickedUpLayerInterfaceFactory__m_getNextInstance_4__pOIII__xABHashtable_int_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 

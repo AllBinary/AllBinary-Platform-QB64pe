@@ -60,7 +60,7 @@ FUNCTION MiniBasketView__new_1&& (p_transformInfoInterface AS _INTEGER64)
     MiniBasketView__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MiniBasketView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION MiniBasketView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_basketInterface AS _INTEGER64
     DIM l_basketNode AS _INTEGER64
@@ -89,7 +89,7 @@ FUNCTION MiniBasketView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS 
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hO((l_totalNumberNode), (l_totalNumberTextNode))
+            jdis = jm_appendChild_1__hO__xNode((l_totalNumberNode), (l_totalNumberTextNode))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -101,7 +101,7 @@ FUNCTION MiniBasketView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS 
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hO((l_totalWeightNode), (l_totalWeightTextNode))
+            jdis = jm_appendChild_1__hO__xNode((l_totalWeightNode), (l_totalWeightTextNode))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -113,23 +113,23 @@ FUNCTION MiniBasketView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS 
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hO((l_subTotalNode), (l_subTotalTextNode))
+            jdis = jm_appendChild_1__hO__xNode((l_subTotalNode), (l_subTotalTextNode))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hO((l_basketNode), (l_totalNumberNode))
+            jdis = jm_appendChild_1__hO__xNode((l_basketNode), (l_totalNumberNode))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hO((l_basketNode), (l_totalWeightNode))
+            jdis = jm_appendChild_1__hO__xNode((l_basketNode), (l_totalWeightNode))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hO((l_basketNode), (l_subTotalNode))
+            jdis = jm_appendChild_1__hO__xNode((l_basketNode), (l_subTotalNode))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            MiniBasketView__m_toXmlNode_1__pO = l_basketNode
+            MiniBasketView__m_toXmlNode_1__pO__xDocument = l_basketNode
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -139,25 +139,25 @@ FUNCTION MiniBasketView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS 
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_XSLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(MiniBasketView__uget_logUtil((this)), jgetf_FAILURE(MiniBasketView__uget_commonStrings((this))), (this), jr_str("toXmlNode"), (l_e))
                 IF (jexc <> 0) THEN
-                    MiniBasketView__m_toXmlNode_1__pO = 0
+                    MiniBasketView__m_toXmlNode_1__pO__xDocument = 0
                     EXIT FUNCTION
                 END IF
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
-                MiniBasketView__m_toXmlNode_1__pO = 0
+                MiniBasketView__m_toXmlNode_1__pO__xDocument = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            MiniBasketView__m_toXmlNode_1__pO = 0
+            MiniBasketView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-    MiniBasketView__m_toXmlNode_1__pO = 0
+    MiniBasketView__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MiniBasketView__m_addDomNodeInterfaces_0&& (this AS _INTEGER64)
-        jdis = jm_addDomNodeInterface_1__hO((this), (this))
+        jdis = jm_addDomNodeInterface_1__hO__xDomNodeInterface((this), (this))
         IF (jexc <> 0) THEN
             MiniBasketView__m_addDomNodeInterfaces_0 = 0
             EXIT FUNCTION

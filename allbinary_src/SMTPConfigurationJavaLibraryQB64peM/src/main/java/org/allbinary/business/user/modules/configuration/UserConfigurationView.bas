@@ -58,7 +58,7 @@ FUNCTION UserConfigurationView__init_1&& (this AS _INTEGER64, p_node AS _INTEGER
             UserConfigurationView__init_1 = 0
             EXIT FUNCTION
         END IF
-        l_emailConfigurationNode = DomSearchHelper__s_getNode_2__hSO(UserEmailConfigurationData__sget_NAME, (l_childNodeList))
+        l_emailConfigurationNode = DomSearchHelper__s_getNode_2__hSO__xString_NodeList(UserEmailConfigurationData__sget_NAME, (l_childNodeList))
         IF (jexc <> 0) THEN
             UserConfigurationView__init_1 = 0
             EXIT FUNCTION
@@ -73,12 +73,12 @@ FUNCTION UserConfigurationView__init_1&& (this AS _INTEGER64, p_node AS _INTEGER
             UserConfigurationView__init_1 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setUserEmailConfigurationInterface_1__hO(UserConfigurationView__uget_userConfigurationInterface((this)), (l_userEmailConfigurationInterface))
+        jdis = jm_setUserEmailConfigurationInterface_1__hO__xUserEmailConfigurationInterface(UserConfigurationView__uget_userConfigurationInterface((this)), (l_userEmailConfigurationInterface))
         IF (jexc <> 0) THEN
             UserConfigurationView__init_1 = 0
             EXIT FUNCTION
         END IF
-        l_timeCreatedNode = DomSearchHelper__s_getNode_2__hSO(jgetf_TIMECREATED(EntryData__s_getInstance_0), (l_childNodeList))
+        l_timeCreatedNode = DomSearchHelper__s_getNode_2__hSO__xString_NodeList(jgetf_TIMECREATED(EntryData__s_getInstance_0), (l_childNodeList))
         IF (jexc <> 0) THEN
             UserConfigurationView__init_1 = 0
             EXIT FUNCTION
@@ -93,7 +93,7 @@ FUNCTION UserConfigurationView__init_1&& (this AS _INTEGER64, p_node AS _INTEGER
             UserConfigurationView__init_1 = 0
             EXIT FUNCTION
         END IF
-        l_timeLastModifiedNode = DomSearchHelper__s_getNode_2__hSO(jgetf_LASTMODIFIED(EntryData__s_getInstance_0), (l_childNodeList))
+        l_timeLastModifiedNode = DomSearchHelper__s_getNode_2__hSO__xString_NodeList(jgetf_LASTMODIFIED(EntryData__s_getInstance_0), (l_childNodeList))
         IF (jexc <> 0) THEN
             UserConfigurationView__init_1 = 0
             EXIT FUNCTION
@@ -154,7 +154,7 @@ FUNCTION UserConfigurationView__m_getUserConfigurationInterface_0&& (this AS _IN
     UserConfigurationView__m_getUserConfigurationInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION UserConfigurationView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION UserConfigurationView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_node AS _INTEGER64
     DIM l_userEmailConfigurationView AS _INTEGER64
@@ -163,42 +163,42 @@ FUNCTION UserConfigurationView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_docum
     l_document = p_document
         l_node = jm_createElement_1__hS((l_document), UserConfigurationData__sget_NAME)
         IF (jexc <> 0) THEN
-            UserConfigurationView__m_toXmlNode_1__pO = 0
+            UserConfigurationView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_userEmailConfigurationView = UserEmailConfigurationView__new_1(jm_getUserEmailConfigurationInterface_0(UserConfigurationView__uget_userConfigurationInterface((this))))
         IF (jexc <> 0) THEN
-            UserConfigurationView__m_toXmlNode_1__pO = 0
+            UserConfigurationView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO((l_userEmailConfigurationView), (l_document)))
+        jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO__xDocument((l_userEmailConfigurationView), (l_document)))
         IF (jexc <> 0) THEN
-            UserConfigurationView__m_toXmlNode_1__pO = 0
+            UserConfigurationView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_timeCreatedView = TimeCreatedView__new_1(jm_getTimeCreated_0(UserConfigurationView__uget_userConfigurationInterface((this))))
         IF (jexc <> 0) THEN
-            UserConfigurationView__m_toXmlNode_1__pO = 0
+            UserConfigurationView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO((l_timeCreatedView), (l_document)))
+        jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO__xDocument((l_timeCreatedView), (l_document)))
         IF (jexc <> 0) THEN
-            UserConfigurationView__m_toXmlNode_1__pO = 0
+            UserConfigurationView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_timeLastModifiedView = TimeLastModifiedView__new_1(jm_getTimeLastModified_0(UserConfigurationView__uget_userConfigurationInterface((this))))
         IF (jexc <> 0) THEN
-            UserConfigurationView__m_toXmlNode_1__pO = 0
+            UserConfigurationView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO((l_timeLastModifiedView), (l_document)))
+        jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO__xDocument((l_timeLastModifiedView), (l_document)))
         IF (jexc <> 0) THEN
-            UserConfigurationView__m_toXmlNode_1__pO = 0
+            UserConfigurationView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        UserConfigurationView__m_toXmlNode_1__pO = l_node
+        UserConfigurationView__m_toXmlNode_1__pO__xDocument = l_node
         EXIT FUNCTION
-    UserConfigurationView__m_toXmlNode_1__pO = 0
+    UserConfigurationView__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 

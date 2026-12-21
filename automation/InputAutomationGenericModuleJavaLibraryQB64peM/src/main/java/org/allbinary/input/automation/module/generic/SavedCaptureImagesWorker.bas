@@ -88,10 +88,10 @@ FUNCTION SavedCaptureImagesWorker__new_1&& (p_savedCaptureGenericProfileDataWork
     SavedCaptureImagesWorker__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SavedCaptureImagesWorker__m_setThread_1__pO&& (this AS _INTEGER64, p_thread AS _INTEGER64)
+FUNCTION SavedCaptureImagesWorker__m_setThread_1__pO__xThread&& (this AS _INTEGER64, p_thread AS _INTEGER64)
     DIM l_thread AS _INTEGER64
     l_thread = p_thread
-    SavedCaptureImagesWorker__m_setThread_1__pO = 0
+    SavedCaptureImagesWorker__m_setThread_1__pO__xThread = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SavedCaptureImagesWorker__m_isRunning_0&& (this AS _INTEGER64)
@@ -167,12 +167,12 @@ FUNCTION SavedCaptureImagesWorker__m_run_0&& (this AS _INTEGER64)
                     EXIT DO
                 END IF
                 IF (jm_isFile_0((l_file)) <> 0) THEN
-                    l_bufferedImage = ImageIO__s_read_1__hO((l_file))
+                    l_bufferedImage = ImageIO__s_read_1__hO__xFile((l_file))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
                     jdis = SavedCaptureImagesWorker__sset_index(jladd(SavedCaptureImagesWorker__sget_index, 1))
-                    jdis = jm_add_1__hO(CapturedBufferedImagesCacheSingleton__s_getInstance_0, BufferedImageFrameCacheable__new_2((l_bufferedImage), (l_frame)))
+                    jdis = jm_add_1__hO__xBufferedImageFrameCacheable(CapturedBufferedImagesCacheSingleton__s_getInstance_0, BufferedImageFrameCacheable__new_2((l_bufferedImage), (l_frame)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -180,7 +180,7 @@ FUNCTION SavedCaptureImagesWorker__m_run_0&& (this AS _INTEGER64)
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_fireEvent_1__hO((this), (l_capturedImageEvent))
+                    jdis = jm_fireEvent_1__hO__xCapturedImageWorkerResultsEvent((this), (l_capturedImageEvent))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF

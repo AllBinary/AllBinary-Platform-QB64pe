@@ -51,12 +51,12 @@ FUNCTION AnalogControllerVisitor__new_0&&
     AnalogControllerVisitor__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AnalogControllerVisitor__m_process_2__pOO&& (this AS _INTEGER64, p_allbinaryLayerManager AS _INTEGER64, p_analogLocationInputProcessor AS _INTEGER64)
+FUNCTION AnalogControllerVisitor__m_process_2__pOO__xAllBinaryLayerManager_AnalogLocationInputProcessor&& (this AS _INTEGER64, p_allbinaryLayerManager AS _INTEGER64, p_analogLocationInputProcessor AS _INTEGER64)
     DIM l_allbinaryLayerManager AS _INTEGER64
     DIM l_analogLocationInputProcessor AS _INTEGER64
     l_allbinaryLayerManager = p_allbinaryLayerManager
     l_analogLocationInputProcessor = p_analogLocationInputProcessor
-    AnalogControllerVisitor__m_process_2__pOO = 0
+    AnalogControllerVisitor__m_process_2__pOO__xAllBinaryLayerManager_AnalogLocationInputProcessor = 0
     EXIT FUNCTION
 END FUNCTION
 

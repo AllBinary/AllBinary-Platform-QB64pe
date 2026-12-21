@@ -71,7 +71,7 @@ FUNCTION OpenGLESImageDraw__s_getInstance_0&&
     OpenGLESImageDraw__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLESImageDraw__m_drawRegion_9__pOIDDDDIII&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_viewHeight AS _INTEGER64, p_x_src AS _INTEGER64, p_y_src AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64, p_z AS _INTEGER64)
+FUNCTION OpenGLESImageDraw__m_drawRegion_9__pOIDDDDIII__xGL10_int_float_float_float_float_int_int_int&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_viewHeight AS _INTEGER64, p_x_src AS _INTEGER64, p_y_src AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64, p_z AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     DIM l_viewHeight AS _INTEGER64
     DIM l_x_src AS _INTEGER64
@@ -90,10 +90,10 @@ FUNCTION OpenGLESImageDraw__m_drawRegion_9__pOIDDDDIII&& (this AS _INTEGER64, p_
     l_x = p_x
     l_y = p_y
     l_z = p_z
-    OpenGLESImageDraw__m_drawRegion_9__pOIDDDDIII = 0
+    OpenGLESImageDraw__m_drawRegion_9__pOIDDDDIII__xGL10_int_float_float_float_float_int_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLESImageDraw__m_draw_4__pOIII&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64, p_z AS _INTEGER64)
+FUNCTION OpenGLESImageDraw__m_draw_4__pOIII__xGL10_int_int_int&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64, p_z AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
@@ -102,7 +102,7 @@ FUNCTION OpenGLESImageDraw__m_draw_4__pOIII&& (this AS _INTEGER64, p_gl AS _INTE
     l_x = p_x
     l_y = p_y
     l_z = p_z
-    OpenGLESImageDraw__m_draw_4__pOIII = 0
+    OpenGLESImageDraw__m_draw_4__pOIII__xGL10_int_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 

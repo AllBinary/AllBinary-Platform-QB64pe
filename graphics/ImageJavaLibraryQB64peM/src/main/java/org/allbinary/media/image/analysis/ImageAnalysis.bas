@@ -78,7 +78,7 @@ FUNCTION ImageAnalysis__new_0&&
     ImageAnalysis__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageAnalysis__m_process_2__pAO&& (this AS _INTEGER64, p_bufferedImageArray AS _INTEGER64, p_colorRangeInterface AS _INTEGER64)
+FUNCTION ImageAnalysis__m_process_2__pAO__xBufferedImageA_ColorRangeInterface&& (this AS _INTEGER64, p_bufferedImageArray AS _INTEGER64, p_colorRangeInterface AS _INTEGER64)
     DIM l_bufferedImageArray AS _INTEGER64
     DIM l_colorRangeInterface AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
@@ -89,17 +89,17 @@ FUNCTION ImageAnalysis__m_process_2__pAO&& (this AS _INTEGER64, p_bufferedImageA
     l_colorRangeInterface = p_colorRangeInterface
         l_commonStrings = CommonStrings__s_getInstance_0
         IF (jexc <> 0) THEN
-            ImageAnalysis__m_process_2__pAO = 0
+            ImageAnalysis__m_process_2__pAO__xBufferedImageA_ColorRangeInterface = 0
             EXIT FUNCTION
         END IF
         jdis = jm_putF_3__hSOS(ImageAnalysis__uget_logUtil((this)), jr_concat(jgetf_START(CommonLabels__s_getInstance_0), jm_toString_0((l_colorRangeInterface))), (this), jgetf_PROCESS((l_commonStrings)))
         IF (jexc <> 0) THEN
-            ImageAnalysis__m_process_2__pAO = 0
+            ImageAnalysis__m_process_2__pAO__xBufferedImageA_ColorRangeInterface = 0
             EXIT FUNCTION
         END IF
         l_imageAnalysisResultsArray = jr_newArray(jr_alen((l_bufferedImageArray)))
         IF (jexc <> 0) THEN
-            ImageAnalysis__m_process_2__pAO = 0
+            ImageAnalysis__m_process_2__pAO__xBufferedImageA_ColorRangeInterface = 0
             EXIT FUNCTION
         END IF
         
@@ -119,12 +119,12 @@ FUNCTION ImageAnalysis__m_process_2__pAO&& (this AS _INTEGER64, p_bufferedImageA
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            ImageAnalysis__m_process_2__pAO = 0
+            ImageAnalysis__m_process_2__pAO__xBufferedImageA_ColorRangeInterface = 0
             EXIT FUNCTION
         END IF
-        ImageAnalysis__m_process_2__pAO = l_imageAnalysisResultsArray
+        ImageAnalysis__m_process_2__pAO__xBufferedImageA_ColorRangeInterface = l_imageAnalysisResultsArray
         EXIT FUNCTION
-    ImageAnalysis__m_process_2__pAO = 0
+    ImageAnalysis__m_process_2__pAO__xBufferedImageA_ColorRangeInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageAnalysis__s_process_2__pOO&& (p_bufferedImage AS _INTEGER64, p_colorRangeInterface AS _INTEGER64)
@@ -180,7 +180,7 @@ FUNCTION ImageAnalysis__s_process_2__pOO&& (p_bufferedImage AS _INTEGER64, p_col
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_colorCacheable = jm_get_1__hO(ColorCacheFactory__s_getInstance_0, (l_keyInteger))
+                l_colorCacheable = jm_get_1__hO__xInteger(ColorCacheFactory__s_getInstance_0, (l_keyInteger))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -188,7 +188,7 @@ FUNCTION ImageAnalysis__s_process_2__pOO&& (p_bufferedImage AS _INTEGER64, p_col
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = ImageAnalysis__s_processColorRangeResults_3__hOOO((l_imageAnalysisResults), (l_colorRangeInterface), (l_color))
+                jdis = ImageAnalysis__s_processColorRangeResults_3__hOOO__xImageAnalysisResults_ColorRangeInterface_Color((l_imageAnalysisResults), (l_colorRangeInterface), (l_color))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -255,7 +255,7 @@ FUNCTION ImageAnalysis__s_processColorRangeResults_3__pOOO&& (p_imageAnalysisRes
     l_imageAnalysisResults = p_imageAnalysisResults
     l_colorRangeInterface = p_colorRangeInterface
     l_color = p_color
-        IF (jm_isInRange_1__hO((l_colorRangeInterface), (l_color)) <> 0) THEN
+        IF (jm_isInRange_1__hO__xColor((l_colorRangeInterface), (l_color)) <> 0) THEN
             jdis = jm_addMatchingPixelsChecked_0(jm_getImageColorRangeResults_0((l_imageAnalysisResults)))
             IF (jexc <> 0) THEN
                 ImageAnalysis__s_processColorRangeResults_3__pOOO = 0

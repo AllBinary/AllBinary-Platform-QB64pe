@@ -102,7 +102,7 @@ FUNCTION InputRobot__m_getMousePoint_0&& (this AS _INTEGER64)
     InputRobot__m_getMousePoint_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputRobot__m_mouseMoveToTarget_3__pOOO&& (this AS _INTEGER64, p_rectangle AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION InputRobot__m_mouseMoveToTarget_3__pOOO__xRectangle_Integer_Integer&& (this AS _INTEGER64, p_rectangle AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_rectangle AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
@@ -111,38 +111,38 @@ FUNCTION InputRobot__m_mouseMoveToTarget_3__pOOO&& (this AS _INTEGER64, p_rectan
     l_rectangle = p_rectangle
     l_x = p_x
     l_y = p_y
-        l_point = PointHelper__s_getCenterPoint_1__hO((l_rectangle))
+        l_point = PointHelper__s_getCenterPoint_1__hO__xRectangle((l_rectangle))
         IF (jexc <> 0) THEN
-            InputRobot__m_mouseMoveToTarget_3__pOOO = 0
+            InputRobot__m_mouseMoveToTarget_3__pOOO__xRectangle_Integer_Integer = 0
             EXIT FUNCTION
         END IF
         jdis = jm_mouseMove_2__hUU(InputRobot__uget_robot((this)), jladd(jgetf_x((l_point)), (l_x)), jladd(jgetf_y((l_point)), (l_y)))
         IF (jexc <> 0) THEN
-            InputRobot__m_mouseMoveToTarget_3__pOOO = 0
+            InputRobot__m_mouseMoveToTarget_3__pOOO__xRectangle_Integer_Integer = 0
             EXIT FUNCTION
         END IF
-        l_message = jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0, jr_str("Moved Mouse To: x: ")), jgetf_x((l_point))), jr_str(" y: ")), jgetf_y((l_point))), jr_str(" in the middle of: ")), jm_toString_1__hO(StringUtil__s_getInstance_0, (l_rectangle))))
+        l_message = jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0, jr_str("Moved Mouse To: x: ")), jgetf_x((l_point))), jr_str(" y: ")), jgetf_y((l_point))), jr_str(" in the middle of: ")), jm_toString_1__hO__xRectangle(StringUtil__s_getInstance_0, (l_rectangle))))
         IF (jexc <> 0) THEN
-            InputRobot__m_mouseMoveToTarget_3__pOOO = 0
+            InputRobot__m_mouseMoveToTarget_3__pOOO__xRectangle_Integer_Integer = 0
             EXIT FUNCTION
         END IF
         jdis = jm_putF_3__hSOS(InputRobot__uget_logUtil((this)), (l_message), (this), jr_str("moveMouseToTarget"))
         IF (jexc <> 0) THEN
-            InputRobot__m_mouseMoveToTarget_3__pOOO = 0
+            InputRobot__m_mouseMoveToTarget_3__pOOO__xRectangle_Integer_Integer = 0
             EXIT FUNCTION
         END IF
-    InputRobot__m_mouseMoveToTarget_3__pOOO = 0
+    InputRobot__m_mouseMoveToTarget_3__pOOO__xRectangle_Integer_Integer = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputRobot__m_mouseMove_1__pO&& (this AS _INTEGER64, p_point AS _INTEGER64)
+FUNCTION InputRobot__m_mouseMove_1__pO__xPoint&& (this AS _INTEGER64, p_point AS _INTEGER64)
     DIM l_point AS _INTEGER64
     l_point = p_point
         jdis = jm_mouseMove_2__hII((this), jgetf_x((l_point)), jgetf_y((l_point)))
         IF (jexc <> 0) THEN
-            InputRobot__m_mouseMove_1__pO = 0
+            InputRobot__m_mouseMove_1__pO__xPoint = 0
             EXIT FUNCTION
         END IF
-    InputRobot__m_mouseMove_1__pO = 0
+    InputRobot__m_mouseMove_1__pO__xPoint = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputRobot__m_mouseMove_2__pII&& (this AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
@@ -169,34 +169,34 @@ FUNCTION InputRobot__m_mouseMove_2__pII&& (this AS _INTEGER64, p_x AS _INTEGER64
     InputRobot__m_mouseMove_2__pII = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputRobot__m_mouseMoveToTarget_1__pO&& (this AS _INTEGER64, p_rectangle AS _INTEGER64)
+FUNCTION InputRobot__m_mouseMoveToTarget_1__pO__xRectangle&& (this AS _INTEGER64, p_rectangle AS _INTEGER64)
     DIM l_rectangle AS _INTEGER64
     l_rectangle = p_rectangle
-        jdis = jm_mouseMoveToTarget_3__hOII((this), (l_rectangle), 0, 0)
+        jdis = jm_mouseMoveToTarget_3__hOII__xRectangle_int_int((this), (l_rectangle), 0, 0)
         IF (jexc <> 0) THEN
-            InputRobot__m_mouseMoveToTarget_1__pO = 0
+            InputRobot__m_mouseMoveToTarget_1__pO__xRectangle = 0
             EXIT FUNCTION
         END IF
-    InputRobot__m_mouseMoveToTarget_1__pO = 0
+    InputRobot__m_mouseMoveToTarget_1__pO__xRectangle = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputRobot__m_createScreenCapture_1__pO&& (this AS _INTEGER64, p_screenRect AS _INTEGER64)
+FUNCTION InputRobot__m_createScreenCapture_1__pO__xRectangle&& (this AS _INTEGER64, p_screenRect AS _INTEGER64)
     DIM l_screenRect AS _INTEGER64
     l_screenRect = p_screenRect
-        InputRobot__m_createScreenCapture_1__pO = jm_createScreenCapture_1__hO(InputRobot__uget_robot((this)), (l_screenRect))
+        InputRobot__m_createScreenCapture_1__pO__xRectangle = jm_createScreenCapture_1__hO__xRectangle(InputRobot__uget_robot((this)), (l_screenRect))
         EXIT FUNCTION
-    InputRobot__m_createScreenCapture_1__pO = 0
+    InputRobot__m_createScreenCapture_1__pO__xRectangle = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputRobot__m_delay_1__pO&& (this AS _INTEGER64, p_ms AS _INTEGER64)
+FUNCTION InputRobot__m_delay_1__pO__xInteger&& (this AS _INTEGER64, p_ms AS _INTEGER64)
     DIM l_ms AS _INTEGER64
     l_ms = p_ms
-        jdis = jm_delay_1__hO(InputRobot__uget_robot((this)), (l_ms))
+        jdis = jm_delay_1__hO__xInteger(InputRobot__uget_robot((this)), (l_ms))
         IF (jexc <> 0) THEN
-            InputRobot__m_delay_1__pO = 0
+            InputRobot__m_delay_1__pO__xInteger = 0
             EXIT FUNCTION
         END IF
-    InputRobot__m_delay_1__pO = 0
+    InputRobot__m_delay_1__pO__xInteger = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputRobot__m_getAutoDelay_0&& (this AS _INTEGER64)
@@ -205,14 +205,14 @@ FUNCTION InputRobot__m_getAutoDelay_0&& (this AS _INTEGER64)
     InputRobot__m_getAutoDelay_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputRobot__m_getPixelColor_2__pOO&& (this AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION InputRobot__m_getPixelColor_2__pOO__xInteger_Integer&& (this AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
     l_x = p_x
     l_y = p_y
-        InputRobot__m_getPixelColor_2__pOO = jm_getPixelColor_2__hOO(InputRobot__uget_robot((this)), (l_x), (l_y))
+        InputRobot__m_getPixelColor_2__pOO__xInteger_Integer = jm_getPixelColor_2__hOO__xInteger_Integer(InputRobot__uget_robot((this)), (l_x), (l_y))
         EXIT FUNCTION
-    InputRobot__m_getPixelColor_2__pOO = 0
+    InputRobot__m_getPixelColor_2__pOO__xInteger_Integer = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputRobot__m_isAutoWaitForIdle_0&& (this AS _INTEGER64)
@@ -221,83 +221,83 @@ FUNCTION InputRobot__m_isAutoWaitForIdle_0&& (this AS _INTEGER64)
     InputRobot__m_isAutoWaitForIdle_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputRobot__m_keyPress_1__pO&& (this AS _INTEGER64, p_keycode AS _INTEGER64)
+FUNCTION InputRobot__m_keyPress_1__pO__xInteger&& (this AS _INTEGER64, p_keycode AS _INTEGER64)
     DIM l_keycode AS _INTEGER64
     l_keycode = p_keycode
-        jdis = jm_keyPress_1__hO(InputRobot__uget_robot((this)), (l_keycode))
+        jdis = jm_keyPress_1__hO__xInteger(InputRobot__uget_robot((this)), (l_keycode))
         IF (jexc <> 0) THEN
-            InputRobot__m_keyPress_1__pO = 0
+            InputRobot__m_keyPress_1__pO__xInteger = 0
             EXIT FUNCTION
         END IF
-    InputRobot__m_keyPress_1__pO = 0
+    InputRobot__m_keyPress_1__pO__xInteger = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputRobot__m_keyRelease_1__pO&& (this AS _INTEGER64, p_keycode AS _INTEGER64)
+FUNCTION InputRobot__m_keyRelease_1__pO__xInteger&& (this AS _INTEGER64, p_keycode AS _INTEGER64)
     DIM l_keycode AS _INTEGER64
     l_keycode = p_keycode
-        jdis = jm_keyRelease_1__hO(InputRobot__uget_robot((this)), (l_keycode))
+        jdis = jm_keyRelease_1__hO__xInteger(InputRobot__uget_robot((this)), (l_keycode))
         IF (jexc <> 0) THEN
-            InputRobot__m_keyRelease_1__pO = 0
+            InputRobot__m_keyRelease_1__pO__xInteger = 0
             EXIT FUNCTION
         END IF
-    InputRobot__m_keyRelease_1__pO = 0
+    InputRobot__m_keyRelease_1__pO__xInteger = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputRobot__m_mouseMove_2__pOO&& (this AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION InputRobot__m_mouseMove_2__pOO__xInteger_Integer&& (this AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
     l_x = p_x
     l_y = p_y
-        jdis = jm_mouseMove_2__hOO(InputRobot__uget_robot((this)), (l_x), (l_y))
+        jdis = jm_mouseMove_2__hOO__xInteger_Integer(InputRobot__uget_robot((this)), (l_x), (l_y))
         IF (jexc <> 0) THEN
-            InputRobot__m_mouseMove_2__pOO = 0
+            InputRobot__m_mouseMove_2__pOO__xInteger_Integer = 0
             EXIT FUNCTION
         END IF
-    InputRobot__m_mouseMove_2__pOO = 0
+    InputRobot__m_mouseMove_2__pOO__xInteger_Integer = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputRobot__m_mousePress_1__pO&& (this AS _INTEGER64, p_buttons AS _INTEGER64)
+FUNCTION InputRobot__m_mousePress_1__pO__xInteger&& (this AS _INTEGER64, p_buttons AS _INTEGER64)
     DIM l_buttons AS _INTEGER64
     l_buttons = p_buttons
-        jdis = jm_mousePress_1__hO(InputRobot__uget_robot((this)), (l_buttons))
+        jdis = jm_mousePress_1__hO__xInteger(InputRobot__uget_robot((this)), (l_buttons))
         IF (jexc <> 0) THEN
-            InputRobot__m_mousePress_1__pO = 0
+            InputRobot__m_mousePress_1__pO__xInteger = 0
             EXIT FUNCTION
         END IF
-    InputRobot__m_mousePress_1__pO = 0
+    InputRobot__m_mousePress_1__pO__xInteger = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputRobot__m_mouseRelease_1__pO&& (this AS _INTEGER64, p_buttons AS _INTEGER64)
+FUNCTION InputRobot__m_mouseRelease_1__pO__xInteger&& (this AS _INTEGER64, p_buttons AS _INTEGER64)
     DIM l_buttons AS _INTEGER64
     l_buttons = p_buttons
-        jdis = jm_mouseRelease_1__hO(InputRobot__uget_robot((this)), (l_buttons))
+        jdis = jm_mouseRelease_1__hO__xInteger(InputRobot__uget_robot((this)), (l_buttons))
         IF (jexc <> 0) THEN
-            InputRobot__m_mouseRelease_1__pO = 0
+            InputRobot__m_mouseRelease_1__pO__xInteger = 0
             EXIT FUNCTION
         END IF
-    InputRobot__m_mouseRelease_1__pO = 0
+    InputRobot__m_mouseRelease_1__pO__xInteger = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputRobot__m_mouseWheel_1__pO&& (this AS _INTEGER64, p_wheelAmt AS _INTEGER64)
+FUNCTION InputRobot__m_mouseWheel_1__pO__xInteger&& (this AS _INTEGER64, p_wheelAmt AS _INTEGER64)
     DIM l_wheelAmt AS _INTEGER64
     l_wheelAmt = p_wheelAmt
-        jdis = jm_mouseWheel_1__hO(InputRobot__uget_robot((this)), (l_wheelAmt))
+        jdis = jm_mouseWheel_1__hO__xInteger(InputRobot__uget_robot((this)), (l_wheelAmt))
         IF (jexc <> 0) THEN
-            InputRobot__m_mouseWheel_1__pO = 0
+            InputRobot__m_mouseWheel_1__pO__xInteger = 0
             EXIT FUNCTION
         END IF
-    InputRobot__m_mouseWheel_1__pO = 0
+    InputRobot__m_mouseWheel_1__pO__xInteger = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputRobot__m_setAutoDelay_1__pO&& (this AS _INTEGER64, p_ms AS _INTEGER64)
+FUNCTION InputRobot__m_setAutoDelay_1__pO__xInteger&& (this AS _INTEGER64, p_ms AS _INTEGER64)
     DIM l_ms AS _INTEGER64
     l_ms = p_ms
-        jdis = jm_setAutoDelay_1__hO(InputRobot__uget_robot((this)), (l_ms))
+        jdis = jm_setAutoDelay_1__hO__xInteger(InputRobot__uget_robot((this)), (l_ms))
         IF (jexc <> 0) THEN
-            InputRobot__m_setAutoDelay_1__pO = 0
+            InputRobot__m_setAutoDelay_1__pO__xInteger = 0
             EXIT FUNCTION
         END IF
-    InputRobot__m_setAutoDelay_1__pO = 0
+    InputRobot__m_setAutoDelay_1__pO__xInteger = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputRobot__m_setAutoWaitForIdle_1__pZ&& (this AS _INTEGER64, p_isOn AS _INTEGER64)

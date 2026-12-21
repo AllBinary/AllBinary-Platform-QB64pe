@@ -71,10 +71,10 @@ FUNCTION AllBinaryRenderer__s_getInstance_0&&
     AllBinaryRenderer__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryRenderer__m_setRunnable_1__pO&& (this AS _INTEGER64, p_runnable AS _INTEGER64)
+FUNCTION AllBinaryRenderer__m_setRunnable_1__pO__xRunnable&& (this AS _INTEGER64, p_runnable AS _INTEGER64)
     DIM l_runnable AS _INTEGER64
     l_runnable = p_runnable
-    AllBinaryRenderer__m_setRunnable_1__pO = 0
+    AllBinaryRenderer__m_setRunnable_1__pO__xRunnable = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryRenderer__m_clearRunnable_0&& (this AS _INTEGER64)

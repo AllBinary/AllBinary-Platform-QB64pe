@@ -99,7 +99,7 @@ FUNCTION AdminEmailInfo__m_init_0&& (this AS _INTEGER64)
             AdminEmailInfo__m_init_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setEmailServerConfigurationInterface_1__hO((this), (l_emailServerConfigurationInterface))
+        jdis = jm_setEmailServerConfigurationInterface_1__hO__xEmailServerConfigurationInterface((this), (l_emailServerConfigurationInterface))
         IF (jexc <> 0) THEN
             AdminEmailInfo__m_init_0 = 0
             EXIT FUNCTION

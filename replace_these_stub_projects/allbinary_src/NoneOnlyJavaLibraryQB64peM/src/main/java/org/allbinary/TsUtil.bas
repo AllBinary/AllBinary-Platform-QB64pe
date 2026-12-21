@@ -71,15 +71,15 @@ FUNCTION TsUtil__s_getInstance_0&&
     TsUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TsUtil__m_hashCode_1__pO&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
+FUNCTION TsUtil__m_hashCode_1__pO__xAny&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     l_anyType = p_anyType
-        TsUtil__m_hashCode_1__pO = jm_hashCode_0((l_anyType))
+        TsUtil__m_hashCode_1__pO__xAny = jm_hashCode_0((l_anyType))
         EXIT FUNCTION
-    TsUtil__m_hashCode_1__pO = 0
+    TsUtil__m_hashCode_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TsUtil__m_waitFor_2__pOL&& (this AS _INTEGER64, p_any AS _INTEGER64, p_timeoutMillis AS _INTEGER64)
+FUNCTION TsUtil__m_waitFor_2__pOL__xAny_long&& (this AS _INTEGER64, p_any AS _INTEGER64, p_timeoutMillis AS _INTEGER64)
     DIM l_any AS _INTEGER64
     DIM l_timeoutMillis AS _INTEGER64
     DIM l_anyType AS _INTEGER64
@@ -88,20 +88,20 @@ FUNCTION TsUtil__m_waitFor_2__pOL&& (this AS _INTEGER64, p_any AS _INTEGER64, p_
         l_anyType = l_any
         jdis = jm_wait_1__hL((l_anyType), (l_timeoutMillis))
         IF (jexc <> 0) THEN
-            TsUtil__m_waitFor_2__pOL = 0
+            TsUtil__m_waitFor_2__pOL__xAny_long = 0
             EXIT FUNCTION
         END IF
-    TsUtil__m_waitFor_2__pOL = 0
+    TsUtil__m_waitFor_2__pOL__xAny_long = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TsUtil__m_getRecord_2__pOI&& (this AS _INTEGER64, p_anyType AS _INTEGER64, p_recordId AS _INTEGER64)
+FUNCTION TsUtil__m_getRecord_2__pOI__xAny_int&& (this AS _INTEGER64, p_anyType AS _INTEGER64, p_recordId AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     DIM l_recordId AS _INTEGER64
     l_anyType = p_anyType
     l_recordId = p_recordId
-        TsUtil__m_getRecord_2__pOI = jr_newArray(0)
+        TsUtil__m_getRecord_2__pOI__xAny_int = jr_newArray(0)
         EXIT FUNCTION
-    TsUtil__m_getRecord_2__pOI = 0
+    TsUtil__m_getRecord_2__pOI__xAny_int = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TsUtil__m_compareTo_2__pSS&& (this AS _INTEGER64, p_a AS _INTEGER64, p_b AS _INTEGER64)
@@ -124,14 +124,14 @@ FUNCTION TsUtil__m_equalIgnoreCase_2__pSS&& (this AS _INTEGER64, p_a AS _INTEGER
     TsUtil__m_equalIgnoreCase_2__pSS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TsUtil__m_equalsNotstring_2__pOO&& (this AS _INTEGER64, p_anyType AS _INTEGER64, p_object2 AS _INTEGER64)
+FUNCTION TsUtil__m_equalsNotstring_2__pOO__xAny_Any&& (this AS _INTEGER64, p_anyType AS _INTEGER64, p_object2 AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     DIM l_object2 AS _INTEGER64
     l_anyType = p_anyType
     l_object2 = p_object2
-        TsUtil__m_equalsNotstring_2__pOO = jm_equals_1__hO((l_anyType), (l_object2))
+        TsUtil__m_equalsNotstring_2__pOO__xAny_Any = jm_equals_1__hO__xAny((l_anyType), (l_object2))
         EXIT FUNCTION
-    TsUtil__m_equalsNotstring_2__pOO = 0
+    TsUtil__m_equalsNotstring_2__pOO__xAny_Any = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TsUtil__m_toNumberFromChar_1__pC&& (this AS _INTEGER64, p_value AS _INTEGER64)
@@ -158,18 +158,18 @@ FUNCTION TsUtil__m_getByteArray_1__pS&& (this AS _INTEGER64, p_string AS _INTEGE
     TsUtil__m_getByteArray_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TsUtil__m_isItemListener_1__pO&& (this AS _INTEGER64, p_owner AS _INTEGER64)
+FUNCTION TsUtil__m_isItemListener_1__pO__xAny&& (this AS _INTEGER64, p_owner AS _INTEGER64)
     DIM l_owner AS _INTEGER64
     l_owner = p_owner
-        TsUtil__m_isItemListener_1__pO = 0
+        TsUtil__m_isItemListener_1__pO__xAny = 0
         EXIT FUNCTION
-    TsUtil__m_isItemListener_1__pO = 0
+    TsUtil__m_isItemListener_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TsUtil__m_printAvailableMethods_1__pO&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
+FUNCTION TsUtil__m_printAvailableMethods_1__pO__xAny&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     l_anyType = p_anyType
-    TsUtil__m_printAvailableMethods_1__pO = 0
+    TsUtil__m_printAvailableMethods_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TsUtil__m_gc_0&& (this AS _INTEGER64)

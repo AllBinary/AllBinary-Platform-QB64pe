@@ -313,12 +313,12 @@ FUNCTION ResourceUtil__m_getResourceAsStreamAtStart_2__pSI&& (this AS _INTEGER64
     ResourceUtil__m_getResourceAsStreamAtStart_2__pSI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ResourceUtil__m_addResource_2__pSO&& (this AS _INTEGER64, p_resource AS _INTEGER64, p_value AS _INTEGER64)
+FUNCTION ResourceUtil__m_addResource_2__pSO__xString_Integer&& (this AS _INTEGER64, p_resource AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_resource AS _INTEGER64
     DIM l_value AS _INTEGER64
     l_resource = p_resource
     l_value = p_value
-    ResourceUtil__m_addResource_2__pSO = 0
+    ResourceUtil__m_addResource_2__pSO__xString_Integer = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -72,7 +72,7 @@ FUNCTION GameInputProcessorComposite__m_update_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_onInput_1__hO(GameInputProcessorComposite__uget_gameInputProcessorInterface((this)), (l_list))
+            jdis = jm_onInput_1__hO__xBasicArrayList(GameInputProcessorComposite__uget_gameInputProcessorInterface((this)), (l_list))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

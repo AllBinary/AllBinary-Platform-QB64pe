@@ -221,10 +221,10 @@ FUNCTION ImageCache__m_firstProcess_0&& (this AS _INTEGER64)
     ImageCache__m_firstProcess_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageCache__m_addListener_1__pO&& (this AS _INTEGER64, p_renderer AS _INTEGER64)
+FUNCTION ImageCache__m_addListener_1__pO__xAny&& (this AS _INTEGER64, p_renderer AS _INTEGER64)
     DIM l_renderer AS _INTEGER64
     l_renderer = p_renderer
-    ImageCache__m_addListener_1__pO = 0
+    ImageCache__m_addListener_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageCache__m_waitForLoadNow_0&& (this AS _INTEGER64)
@@ -285,8 +285,8 @@ FUNCTION ImageCache__m_loadImageForAnimation_0&& (this AS _INTEGER64)
                             ImageCache__m_loadImageForAnimation_0 = 0
                             EXIT FUNCTION
                         END IF
-                        IF (jm_loadImageForLazyAnimation_1__hO((this), (l_lazyImageRotationAnimation)) <> 0) THEN
-                            jdis = jm_remove_1__hO(ImageCache__uget_loadAfterList((this)), (l_lazyImageRotationAnimation))
+                        IF (jm_loadImageForLazyAnimation_1__hO__xLazyImageRotationAnimation((this), (l_lazyImageRotationAnimation)) <> 0) THEN
+                            jdis = jm_remove_1__hO__xLazyImageRotationAnimation(ImageCache__uget_loadAfterList((this)), (l_lazyImageRotationAnimation))
                             IF (jexc <> 0) THEN
                                 ImageCache__m_loadImageForAnimation_0 = 0
                                 EXIT FUNCTION
@@ -299,8 +299,8 @@ FUNCTION ImageCache__m_loadImageForAnimation_0&& (this AS _INTEGER64)
                         ImageCache__m_loadImageForAnimation_0 = 0
                         EXIT FUNCTION
                     END IF
-                    IF (jm_loadImageForLazyAnimation_1__hO((this), (l_lazyImageRotationAnimation)) <> 0) THEN
-                        jdis = jm_remove_1__hO(ImageCache__uget_loadSoonList((this)), (l_lazyImageRotationAnimation))
+                    IF (jm_loadImageForLazyAnimation_1__hO__xLazyImageRotationAnimation((this), (l_lazyImageRotationAnimation)) <> 0) THEN
+                        jdis = jm_remove_1__hO__xLazyImageRotationAnimation(ImageCache__uget_loadSoonList((this)), (l_lazyImageRotationAnimation))
                         IF (jexc <> 0) THEN
                             ImageCache__m_loadImageForAnimation_0 = 0
                             EXIT FUNCTION
@@ -315,15 +315,15 @@ FUNCTION ImageCache__m_loadImageForAnimation_0&& (this AS _INTEGER64)
                 ImageCache__m_loadImageForAnimation_0 = 0
                 EXIT FUNCTION
             END IF
-        IF (jm_loadImageForLazyAnimation_1__hO((this), (l_lazyImageRotationAnimation)) <> 0) THEN
+        IF (jm_loadImageForLazyAnimation_1__hO__xLazyImageRotationAnimation((this), (l_lazyImageRotationAnimation)) <> 0) THEN
             
-                jdis = jm_remove_1__hO(ImageCache__uget_loadNowList((this)), (l_lazyImageRotationAnimation))
+                jdis = jm_remove_1__hO__xLazyImageRotationAnimation(ImageCache__uget_loadNowList((this)), (l_lazyImageRotationAnimation))
                 IF (jexc <> 0) THEN
                     ImageCache__m_loadImageForAnimation_0 = 0
                     EXIT FUNCTION
                 END IF
             IF (jgetf_layoutIndex((l_lazyImageRotationAnimation)) <> 0) THEN
-                l_list = jm_getAssociated_1__hO((this), (l_lazyImageRotationAnimation))
+                l_list = jm_getAssociated_1__hO__xLazyImageRotationAnimation((this), (l_lazyImageRotationAnimation))
                 IF (jexc <> 0) THEN
                     ImageCache__m_loadImageForAnimation_0 = 0
                     EXIT FUNCTION
@@ -335,7 +335,7 @@ FUNCTION ImageCache__m_loadImageForAnimation_0&& (this AS _INTEGER64)
                         EXIT FUNCTION
                     END IF
                     IF (l_size > 0) THEN
-                        jdis = jm_addAllList_1__hO(ImageCache__uget_loadSoonList((this)), (l_list))
+                        jdis = jm_addAllList_1__hO__xBasicArrayList(ImageCache__uget_loadSoonList((this)), (l_list))
                         IF (jexc <> 0) THEN
                             ImageCache__m_loadImageForAnimation_0 = 0
                             EXIT FUNCTION
@@ -424,7 +424,7 @@ FUNCTION ImageCache__m_loadRemainingAnimations_0&& (this AS _INTEGER64)
                 END IF
                 END IF
             IF (l_lazyImageRotationAnimation <> 0) THEN
-                jdis = jm_loadImageForLazyAnimation_1__hO((this), (l_lazyImageRotationAnimation))
+                jdis = jm_loadImageForLazyAnimation_1__hO__xLazyImageRotationAnimation((this), (l_lazyImageRotationAnimation))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -437,27 +437,27 @@ FUNCTION ImageCache__m_loadRemainingAnimations_0&& (this AS _INTEGER64)
     ImageCache__m_loadRemainingAnimations_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageCache__m_loadImageForLazyAnimation_1__pO&& (this AS _INTEGER64, p_lazyImageRotationAnimation AS _INTEGER64)
+FUNCTION ImageCache__m_loadImageForLazyAnimation_1__pO__xLazyImageRotationAnimation&& (this AS _INTEGER64, p_lazyImageRotationAnimation AS _INTEGER64)
     DIM l_lazyImageRotationAnimation AS _INTEGER64
     DIM l_image AS _INTEGER64
     l_lazyImageRotationAnimation = p_lazyImageRotationAnimation
         l_image = jm_getImage_0(jgetf_animationInterfaceFactoryInterface((l_lazyImageRotationAnimation)))
         IF (jexc <> 0) THEN
-            ImageCache__m_loadImageForLazyAnimation_1__pO = 0
+            ImageCache__m_loadImageForLazyAnimation_1__pO__xLazyImageRotationAnimation = 0
             EXIT FUNCTION
         END IF
-        IF (jm_loadImage_1__hO((this), (l_image)) <> 0) THEN
+        IF (jm_loadImage_1__hO__xImage((this), (l_image)) <> 0) THEN
             jdis = jm_setRealAnimation_0((l_lazyImageRotationAnimation))
             IF (jexc <> 0) THEN
-                ImageCache__m_loadImageForLazyAnimation_1__pO = 0
+                ImageCache__m_loadImageForLazyAnimation_1__pO__xLazyImageRotationAnimation = 0
                 EXIT FUNCTION
             END IF
-            ImageCache__m_loadImageForLazyAnimation_1__pO = 1
+            ImageCache__m_loadImageForLazyAnimation_1__pO__xLazyImageRotationAnimation = 1
             EXIT FUNCTION
         END IF
-        ImageCache__m_loadImageForLazyAnimation_1__pO = 0
+        ImageCache__m_loadImageForLazyAnimation_1__pO__xLazyImageRotationAnimation = 0
         EXIT FUNCTION
-    ImageCache__m_loadImageForLazyAnimation_1__pO = 0
+    ImageCache__m_loadImageForLazyAnimation_1__pO__xLazyImageRotationAnimation = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageCache__m_loadNextImage_0&& (this AS _INTEGER64)
@@ -473,7 +473,7 @@ FUNCTION ImageCache__m_loadNextImage_0&& (this AS _INTEGER64)
                 ImageCache__m_loadNextImage_0 = 0
                 EXIT FUNCTION
             END IF
-        jdis = jm_loadImage_1__hO((this), (l_image))
+        jdis = jm_loadImage_1__hO__xImage((this), (l_image))
         IF (jexc <> 0) THEN
             ImageCache__m_loadNextImage_0 = 0
             EXIT FUNCTION
@@ -481,67 +481,67 @@ FUNCTION ImageCache__m_loadNextImage_0&& (this AS _INTEGER64)
     ImageCache__m_loadNextImage_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageCache__m_loadImage_1__pO&& (this AS _INTEGER64, p_image AS _INTEGER64)
+FUNCTION ImageCache__m_loadImage_1__pO__xImage&& (this AS _INTEGER64, p_image AS _INTEGER64)
     DIM l_image AS _INTEGER64
     DIM l_key AS _INTEGER64
     DIM l_image2 AS _INTEGER64
     l_image = p_image
         IF (jm_isReady_0((l_image)) <> 0) THEN
-            ImageCache__m_loadImage_1__pO = 1
+            ImageCache__m_loadImage_1__pO__xImage = 1
             EXIT FUNCTION
         ELSE
             IF (jm_getImage_0((l_image)) <> 0) THEN
                 IF (jm_setReady_0((l_image)) <> 0) THEN
                     IF (jm_isReady_0((l_image)) <> 0) THEN
                         jdis = ImageCache__uset_totalLoaded((this), ji((ImageCache__uget_totalLoaded((this)) + 1)))
-                        ImageCache__m_loadImage_1__pO = 1
+                        ImageCache__m_loadImage_1__pO__xImage = 1
                         EXIT FUNCTION
                     END IF
                 END IF
             ELSE
                 l_key = jm_getName_0((l_image))
                 IF (jexc <> 0) THEN
-                    ImageCache__m_loadImage_1__pO = 0
+                    ImageCache__m_loadImage_1__pO__xImage = 0
                     EXIT FUNCTION
                 END IF
                 l_image2 = jm_creatImage_1__hS((this), (l_key))
                 IF (jexc <> 0) THEN
-                    ImageCache__m_loadImage_1__pO = 0
+                    ImageCache__m_loadImage_1__pO__xImage = 0
                     EXIT FUNCTION
                 END IF
                 IF (jm_isReady_0((l_image2)) <> 0) THEN
-                    jdis = jm_init_2__hOO((this), (l_image), (l_image2))
+                    jdis = jm_init_2__hOO__xImage_Image((this), (l_image), (l_image2))
                     IF (jexc <> 0) THEN
-                        ImageCache__m_loadImage_1__pO = 0
+                        ImageCache__m_loadImage_1__pO__xImage = 0
                         EXIT FUNCTION
                     END IF
-                    ImageCache__m_loadImage_1__pO = 1
+                    ImageCache__m_loadImage_1__pO__xImage = 1
                     EXIT FUNCTION
                 ELSE
                     jdis = jm_setImage_1__hU((l_image), jm_getImage_0((l_image2)))
                     IF (jexc <> 0) THEN
-                        ImageCache__m_loadImage_1__pO = 0
+                        ImageCache__m_loadImage_1__pO__xImage = 0
                         EXIT FUNCTION
                     END IF
                 END IF
             END IF
         END IF
-        ImageCache__m_loadImage_1__pO = 0
+        ImageCache__m_loadImage_1__pO__xImage = 0
         EXIT FUNCTION
-    ImageCache__m_loadImage_1__pO = 0
+    ImageCache__m_loadImage_1__pO__xImage = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageCache__m_init_2__pOO&& (this AS _INTEGER64, p_image AS _INTEGER64, p_image2 AS _INTEGER64)
+FUNCTION ImageCache__m_init_2__pOO__xImage_Image&& (this AS _INTEGER64, p_image AS _INTEGER64, p_image2 AS _INTEGER64)
     DIM l_image AS _INTEGER64
     DIM l_image2 AS _INTEGER64
     l_image = p_image
     l_image2 = p_image2
         jdis = jm_init_1__hU((l_image), jm_getImage_0((l_image2)))
         IF (jexc <> 0) THEN
-            ImageCache__m_init_2__pOO = 0
+            ImageCache__m_init_2__pOO__xImage_Image = 0
             EXIT FUNCTION
         END IF
-    ImageCache__m_init_2__pOO = 0
+    ImageCache__m_init_2__pOO__xImage_Image = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageCache__m_creatImage_1__pS&& (this AS _INTEGER64, p_key AS _INTEGER64)
@@ -554,7 +554,7 @@ FUNCTION ImageCache__m_creatImage_1__pS&& (this AS _INTEGER64, p_key AS _INTEGER
             ImageCache__m_creatImage_1__pS = 0
             EXIT FUNCTION
         END IF
-        l_image = jm_createImageFromInputStream_1__hO(ImageFactory__s_getInstance_0, (l_inputStream))
+        l_image = jm_createImageFromInputStream_1__hO__xInputStream(ImageFactory__s_getInstance_0, (l_inputStream))
         IF (jexc <> 0) THEN
             ImageCache__m_creatImage_1__pS = 0
             EXIT FUNCTION
@@ -618,7 +618,7 @@ FUNCTION ImageCache__m_get_3__pSII&& (this AS _INTEGER64, p_caller AS _INTEGER64
                     END IF
                     jdis = ImageCache__uset_nextIndex((this), ji((ImageCache__uget_nextIndex((this)) + 1)))
                 END IF
-                jdis = jm_add_1__hO(jr_aget(ImageCache__uget_listOfList((this)), (l_foundIndex)), (l_image))
+                jdis = jm_add_1__hO__xImage(jr_aget(ImageCache__uget_listOfList((this)), (l_foundIndex)), (l_image))
                 IF (jexc <> 0) THEN
                     ImageCache__m_get_3__pSII = 0
                     EXIT FUNCTION
@@ -630,21 +630,21 @@ FUNCTION ImageCache__m_get_3__pSII&& (this AS _INTEGER64, p_caller AS _INTEGER64
     ImageCache__m_get_3__pSII = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageCache__m_getWithKey_1__pO&& (this AS _INTEGER64, p_key AS _INTEGER64)
+FUNCTION ImageCache__m_getWithKey_1__pO__xAny&& (this AS _INTEGER64, p_key AS _INTEGER64)
     DIM l_key AS _INTEGER64
     DIM l_image AS _INTEGER64
     DIM l_inputStream AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_key = p_key
-        l_image = jm_getImage_1__hO((this), (l_key))
+        l_image = jm_getImage_1__hO__xAny((this), (l_key))
         IF (jexc <> 0) THEN
-            ImageCache__m_getWithKey_1__pO = 0
+            ImageCache__m_getWithKey_1__pO__xAny = 0
             EXIT FUNCTION
         END IF
         IF (l_image = NullImage__sget_NULL_IMAGE) THEN
             l_inputStream = 0
             DO
-                l_image = jm_createImageFromInputStream_2__hOO((this), (l_key), (l_inputStream))
+                l_image = jm_createImageFromInputStream_2__hOO__xAny_InputStream((this), (l_key), (l_inputStream))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -655,111 +655,111 @@ FUNCTION ImageCache__m_getWithKey_1__pO&& (this AS _INTEGER64, p_key AS _INTEGER
                 jexc = 0
                 jdis = jm_put_4__hSOSU(ImageCache__uget_logUtil((this)), jr_str("Exception: Trying Again After GC"), (this), jgetf_GET(ImageCache__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
-                    ImageCache__m_getWithKey_1__pO = 0
+                    ImageCache__m_getWithKey_1__pO__xAny = 0
                     EXIT FUNCTION
                 END IF
-                jdis = jm_putF_3__hSOS(ImageCache__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("InputStream: ")), jm_toString_1__hO(StringUtil__s_getInstance_0, (l_inputStream)))), (this), jgetf_GET(ImageCache__uget_commonStrings((this))))
+                jdis = jm_putF_3__hSOS(ImageCache__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("InputStream: ")), jm_toString_1__hO__xInputStream(StringUtil__s_getInstance_0, (l_inputStream)))), (this), jgetf_GET(ImageCache__uget_commonStrings((this))))
                 IF (jexc <> 0) THEN
-                    ImageCache__m_getWithKey_1__pO = 0
-                    EXIT FUNCTION
-                END IF
-                jdis = jm_gc_0(ImageCache__uget_tsUtil((this)))
-                IF (jexc <> 0) THEN
-                    ImageCache__m_getWithKey_1__pO = 0
+                    ImageCache__m_getWithKey_1__pO__xAny = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_gc_0(ImageCache__uget_tsUtil((this)))
                 IF (jexc <> 0) THEN
-                    ImageCache__m_getWithKey_1__pO = 0
+                    ImageCache__m_getWithKey_1__pO__xAny = 0
+                    EXIT FUNCTION
+                END IF
+                jdis = jm_gc_0(ImageCache__uget_tsUtil((this)))
+                IF (jexc <> 0) THEN
+                    ImageCache__m_getWithKey_1__pO__xAny = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_putF_3__hSOS(ImageCache__uget_logUtil((this)), Memory__s_getInfo_0, (this), jgetf_GET(ImageCache__uget_commonStrings((this))))
                 IF (jexc <> 0) THEN
-                    ImageCache__m_getWithKey_1__pO = 0
+                    ImageCache__m_getWithKey_1__pO__xAny = 0
                     EXIT FUNCTION
                 END IF
                 jdis = Thread__s_sleep_1__hI(100)
                 IF (jexc <> 0) THEN
-                    ImageCache__m_getWithKey_1__pO = 0
+                    ImageCache__m_getWithKey_1__pO__xAny = 0
                     EXIT FUNCTION
                 END IF
-                l_image = jm_createImageFromInputStream_2__hOO((this), (l_key), (l_inputStream))
+                l_image = jm_createImageFromInputStream_2__hOO__xAny_InputStream((this), (l_key), (l_inputStream))
                 IF (jexc <> 0) THEN
-                    ImageCache__m_getWithKey_1__pO = 0
+                    ImageCache__m_getWithKey_1__pO__xAny = 0
                     EXIT FUNCTION
                 END IF
             END IF
             IF (jexc <> 0) THEN
-                ImageCache__m_getWithKey_1__pO = 0
+                ImageCache__m_getWithKey_1__pO__xAny = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_put_2__hOO(ImageCache__uget_hashtable((this)), (l_key), (l_image))
+            jdis = jm_put_2__hOO__xAny_Image(ImageCache__uget_hashtable((this)), (l_key), (l_image))
             IF (jexc <> 0) THEN
-                ImageCache__m_getWithKey_1__pO = 0
+                ImageCache__m_getWithKey_1__pO__xAny = 0
                 EXIT FUNCTION
             END IF
         END IF
-        ImageCache__m_getWithKey_1__pO = l_image
+        ImageCache__m_getWithKey_1__pO__xAny = l_image
         EXIT FUNCTION
-    ImageCache__m_getWithKey_1__pO = 0
+    ImageCache__m_getWithKey_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageCache__m_getIndex_1__pO&& (this AS _INTEGER64, p_key AS _INTEGER64)
+FUNCTION ImageCache__m_getIndex_1__pO__xAny&& (this AS _INTEGER64, p_key AS _INTEGER64)
     DIM l_key AS _INTEGER64
     DIM l_gdResources AS _INTEGER64
     DIM l_resourceStringArray AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N99492 AS _INTEGER64
+    DIM jfirst_N99527 AS _INTEGER64
     l_key = p_key
         l_gdResources = GDResources__s_getInstance_0
         IF (jexc <> 0) THEN
-            ImageCache__m_getIndex_1__pO = 0
+            ImageCache__m_getIndex_1__pO__xAny = 0
             EXIT FUNCTION
         END IF
         l_resourceStringArray = jgetf_resourceStringArray((l_gdResources))
         l_size = jr_alen((l_resourceStringArray))
         
             l_index = 0
-            jfirst_N99492 = -1
+            jfirst_N99527 = -1
             DO
-                IF (NOT jfirst_N99492) THEN
+                IF (NOT jfirst_N99527) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N99492 = 0
+                jfirst_N99527 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
             IF (jr_aget((l_resourceStringArray), (l_index)) = l_key) THEN
-                ImageCache__m_getIndex_1__pO = l_index
+                ImageCache__m_getIndex_1__pO__xAny = l_index
                 EXIT FUNCTION
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            ImageCache__m_getIndex_1__pO = 0
+            ImageCache__m_getIndex_1__pO__xAny = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_putF_3__hSOS(ImageCache__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("unable to find key: ")), jm_toString_1__hO(StringUtil__s_getInstance_0, (l_key)))), (this), jgetf_RUN(ImageCache__uget_commonStrings((this))))
+        jdis = jm_putF_3__hSOS(ImageCache__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("unable to find key: ")), jm_toString_1__hO__xAny(StringUtil__s_getInstance_0, (l_key)))), (this), jgetf_RUN(ImageCache__uget_commonStrings((this))))
         IF (jexc <> 0) THEN
-            ImageCache__m_getIndex_1__pO = 0
+            ImageCache__m_getIndex_1__pO__xAny = 0
             EXIT FUNCTION
         END IF
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            ImageCache__m_getIndex_1__pO = 0
+            ImageCache__m_getIndex_1__pO__xAny = 0
             EXIT FUNCTION
         END IF
-    ImageCache__m_getIndex_1__pO = 0
+    ImageCache__m_getIndex_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageCache__m_createImageFromInputStream_2__pOO&& (this AS _INTEGER64, p_key AS _INTEGER64, p_inputStream AS _INTEGER64)
+FUNCTION ImageCache__m_createImageFromInputStream_2__pOO__xAny_InputStream&& (this AS _INTEGER64, p_key AS _INTEGER64, p_inputStream AS _INTEGER64)
     DIM l_key AS _INTEGER64
     DIM l_inputStream AS _INTEGER64
     DIM l_gdLazyResources AS _INTEGER64
     DIM l_resourceStringArray AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N99964 AS _INTEGER64
+    DIM jfirst_N99999 AS _INTEGER64
     DIM l_width AS _INTEGER64
     DIM l_height AS _INTEGER64
     DIM l_image AS _INTEGER64
@@ -767,65 +767,65 @@ FUNCTION ImageCache__m_createImageFromInputStream_2__pOO&& (this AS _INTEGER64, 
     l_inputStream = p_inputStream
         l_gdLazyResources = GDLazyResources__s_getInstance_0
         IF (jexc <> 0) THEN
-            ImageCache__m_createImageFromInputStream_2__pOO = 0
+            ImageCache__m_createImageFromInputStream_2__pOO__xAny_InputStream = 0
             EXIT FUNCTION
         END IF
         l_resourceStringArray = jgetf_requiredResourcesBeforeLoadingArray((l_gdLazyResources))
         l_size = jr_alen((l_resourceStringArray))
         
             l_index = 0
-            jfirst_N99964 = -1
+            jfirst_N99999 = -1
             DO
-                IF (NOT jfirst_N99964) THEN
+                IF (NOT jfirst_N99999) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N99964 = 0
+                jfirst_N99999 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
             IF (l_key = jr_aget((l_resourceStringArray), (l_index))) THEN
-                ImageCache__m_createImageFromInputStream_2__pOO = jm_creatImage_1__hO((this), (l_key))
+                ImageCache__m_createImageFromInputStream_2__pOO__xAny_InputStream = jm_creatImage_1__hO__xString((this), (l_key))
                 EXIT FUNCTION
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            ImageCache__m_createImageFromInputStream_2__pOO = 0
+            ImageCache__m_createImageFromInputStream_2__pOO__xAny_InputStream = 0
             EXIT FUNCTION
         END IF
         jdis = jm_runTask_0((this))
         IF (jexc <> 0) THEN
-            ImageCache__m_createImageFromInputStream_2__pOO = 0
+            ImageCache__m_createImageFromInputStream_2__pOO__xAny_InputStream = 0
             EXIT FUNCTION
         END IF
-        l_index = jm_getIndex_1__hO((this), (l_key))
+        l_index = jm_getIndex_1__hO__xAny((this), (l_key))
         IF (jexc <> 0) THEN
-            ImageCache__m_createImageFromInputStream_2__pOO = 0
+            ImageCache__m_createImageFromInputStream_2__pOO__xAny_InputStream = 0
             EXIT FUNCTION
         END IF
         l_width = jr_aget(jgetf_imageResourceWidthArray((l_gdLazyResources)), (l_index))
         IF (jexc <> 0) THEN
-            ImageCache__m_createImageFromInputStream_2__pOO = 0
+            ImageCache__m_createImageFromInputStream_2__pOO__xAny_InputStream = 0
             EXIT FUNCTION
         END IF
         l_height = jr_aget(jgetf_imageResourceHeightArray((l_gdLazyResources)), (l_index))
         IF (jexc <> 0) THEN
-            ImageCache__m_createImageFromInputStream_2__pOO = 0
+            ImageCache__m_createImageFromInputStream_2__pOO__xAny_InputStream = 0
             EXIT FUNCTION
         END IF
-        l_image = jm_createImageLater_3__hOII((this), (l_key), (l_width), (l_height))
+        l_image = jm_createImageLater_3__hOII__xString_int_int((this), (l_key), (l_width), (l_height))
         IF (jexc <> 0) THEN
-            ImageCache__m_createImageFromInputStream_2__pOO = 0
+            ImageCache__m_createImageFromInputStream_2__pOO__xAny_InputStream = 0
             EXIT FUNCTION
         END IF
         
-            jdis = jm_add_1__hO(ImageCache__uget_loadList((this)), (l_image))
+            jdis = jm_add_1__hO__xImage(ImageCache__uget_loadList((this)), (l_image))
             IF (jexc <> 0) THEN
-                ImageCache__m_createImageFromInputStream_2__pOO = 0
+                ImageCache__m_createImageFromInputStream_2__pOO__xAny_InputStream = 0
                 EXIT FUNCTION
             END IF
-        ImageCache__m_createImageFromInputStream_2__pOO = l_image
+        ImageCache__m_createImageFromInputStream_2__pOO__xAny_InputStream = l_image
         EXIT FUNCTION
-    ImageCache__m_createImageFromInputStream_2__pOO = 0
+    ImageCache__m_createImageFromInputStream_2__pOO__xAny_InputStream = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageCache__m_createImageLater_3__pSII&& (this AS _INTEGER64, p_key AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64)
@@ -840,36 +840,36 @@ FUNCTION ImageCache__m_createImageLater_3__pSII&& (this AS _INTEGER64, p_key AS 
     ImageCache__m_createImageLater_3__pSII = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageCache__m_getAssociated_1__pO&& (this AS _INTEGER64, p_lazyImageRotationAnimation AS _INTEGER64)
+FUNCTION ImageCache__m_getAssociated_1__pO__xLazyImageRotationAnimation&& (this AS _INTEGER64, p_lazyImageRotationAnimation AS _INTEGER64)
     DIM l_lazyImageRotationAnimation AS _INTEGER64
     DIM l_list AS _INTEGER64
     DIM l_lazyImageRotationAnimation2 AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N100858 AS _INTEGER64
+    DIM jfirst_N100893 AS _INTEGER64
     DIM l_size2 AS _INTEGER64
-    DIM jfirst_N101116 AS _INTEGER64
+    DIM jfirst_N101151 AS _INTEGER64
     l_lazyImageRotationAnimation = p_lazyImageRotationAnimation
         l_list = BasicArrayListD__new_0
         IF (jexc <> 0) THEN
-            ImageCache__m_getAssociated_1__pO = 0
+            ImageCache__m_getAssociated_1__pO__xLazyImageRotationAnimation = 0
             EXIT FUNCTION
         END IF
         
             l_lazyImageRotationAnimation2 = 0
             l_size = jm_size_0(ImageCache__uget_loadAfterList((this)))
             IF (jexc <> 0) THEN
-                ImageCache__m_getAssociated_1__pO = 0
+                ImageCache__m_getAssociated_1__pO__xLazyImageRotationAnimation = 0
                 EXIT FUNCTION
             END IF
             
                 l_index = 0
-                jfirst_N100858 = -1
+                jfirst_N100893 = -1
                 DO
-                    IF (NOT jfirst_N100858) THEN
+                    IF (NOT jfirst_N100893) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N100858 = 0
+                    jfirst_N100893 = 0
                     IF (NOT (l_index < l_size)) THEN
                         EXIT DO
                     END IF
@@ -878,29 +878,29 @@ FUNCTION ImageCache__m_getAssociated_1__pO&& (this AS _INTEGER64, p_lazyImageRot
                     EXIT DO
                 END IF
                 IF (jgetf_instanceId((l_lazyImageRotationAnimation2)) = jgetf_instanceId((l_lazyImageRotationAnimation))) THEN
-                    jdis = jm_add_1__hO((l_list), (l_lazyImageRotationAnimation2))
+                    jdis = jm_add_1__hO__xLazyImageRotationAnimation((l_list), (l_lazyImageRotationAnimation2))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
-                ImageCache__m_getAssociated_1__pO = 0
+                ImageCache__m_getAssociated_1__pO__xLazyImageRotationAnimation = 0
                 EXIT FUNCTION
             END IF
             l_size2 = jm_size_0((l_list))
             IF (jexc <> 0) THEN
-                ImageCache__m_getAssociated_1__pO = 0
+                ImageCache__m_getAssociated_1__pO__xLazyImageRotationAnimation = 0
                 EXIT FUNCTION
             END IF
             
                 l_index = 0
-                jfirst_N101116 = -1
+                jfirst_N101151 = -1
                 DO
-                    IF (NOT jfirst_N101116) THEN
+                    IF (NOT jfirst_N101151) THEN
                         l_index = ji((l_index + 1))
                     END IF
-                    jfirst_N101116 = 0
+                    jfirst_N101151 = 0
                     IF (NOT (l_index < l_size2)) THEN
                         EXIT DO
                     END IF
@@ -910,49 +910,49 @@ FUNCTION ImageCache__m_getAssociated_1__pO&& (this AS _INTEGER64, p_lazyImageRot
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
-                ImageCache__m_getAssociated_1__pO = 0
+                ImageCache__m_getAssociated_1__pO__xLazyImageRotationAnimation = 0
                 EXIT FUNCTION
             END IF
-        ImageCache__m_getAssociated_1__pO = l_list
+        ImageCache__m_getAssociated_1__pO__xLazyImageRotationAnimation = l_list
         EXIT FUNCTION
-    ImageCache__m_getAssociated_1__pO = 0
+    ImageCache__m_getAssociated_1__pO__xLazyImageRotationAnimation = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageCache__m_add_1__pO&& (this AS _INTEGER64, p_lazyImageRotationAnimation AS _INTEGER64)
+FUNCTION ImageCache__m_add_1__pO__xLazyImageRotationAnimation&& (this AS _INTEGER64, p_lazyImageRotationAnimation AS _INTEGER64)
     DIM l_lazyImageRotationAnimation AS _INTEGER64
     l_lazyImageRotationAnimation = p_lazyImageRotationAnimation
         
-            jdis = jm_add_1__hO(ImageCache__uget_loadAfterList((this)), (l_lazyImageRotationAnimation))
+            jdis = jm_add_1__hO__xLazyImageRotationAnimation(ImageCache__uget_loadAfterList((this)), (l_lazyImageRotationAnimation))
             IF (jexc <> 0) THEN
-                ImageCache__m_add_1__pO = 0
+                ImageCache__m_add_1__pO__xLazyImageRotationAnimation = 0
                 EXIT FUNCTION
             END IF
-    ImageCache__m_add_1__pO = 0
+    ImageCache__m_add_1__pO__xLazyImageRotationAnimation = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageCache__m_insertFirst_1__pO&& (this AS _INTEGER64, p_lazyImageRotationAnimation AS _INTEGER64)
+FUNCTION ImageCache__m_insertFirst_1__pO__xLazyImageRotationAnimation&& (this AS _INTEGER64, p_lazyImageRotationAnimation AS _INTEGER64)
     DIM l_lazyImageRotationAnimation AS _INTEGER64
     l_lazyImageRotationAnimation = p_lazyImageRotationAnimation
-        IF (jm_contains_1__hO(ImageCache__uget_loadNowList((this)), (l_lazyImageRotationAnimation)) <> 0) THEN
+        IF (jm_contains_1__hO__xLazyImageRotationAnimation(ImageCache__uget_loadNowList((this)), (l_lazyImageRotationAnimation)) <> 0) THEN
         ELSE
             
-                jdis = jm_add_1__hO(ImageCache__uget_loadNowList((this)), (l_lazyImageRotationAnimation))
+                jdis = jm_add_1__hO__xLazyImageRotationAnimation(ImageCache__uget_loadNowList((this)), (l_lazyImageRotationAnimation))
                 IF (jexc <> 0) THEN
-                    ImageCache__m_insertFirst_1__pO = 0
+                    ImageCache__m_insertFirst_1__pO__xLazyImageRotationAnimation = 0
                     EXIT FUNCTION
                 END IF
-                jdis = jm_remove_1__hO(ImageCache__uget_loadAfterList((this)), (l_lazyImageRotationAnimation))
+                jdis = jm_remove_1__hO__xLazyImageRotationAnimation(ImageCache__uget_loadAfterList((this)), (l_lazyImageRotationAnimation))
                 IF (jexc <> 0) THEN
-                    ImageCache__m_insertFirst_1__pO = 0
+                    ImageCache__m_insertFirst_1__pO__xLazyImageRotationAnimation = 0
                     EXIT FUNCTION
                 END IF
         END IF
         jdis = jm_runTask_0((this))
         IF (jexc <> 0) THEN
-            ImageCache__m_insertFirst_1__pO = 0
+            ImageCache__m_insertFirst_1__pO__xLazyImageRotationAnimation = 0
             EXIT FUNCTION
         END IF
-    ImageCache__m_insertFirst_1__pO = 0
+    ImageCache__m_insertFirst_1__pO__xLazyImageRotationAnimation = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageCache__m_progressEnded_0&& (this AS _INTEGER64)

@@ -121,7 +121,7 @@ FUNCTION AdminConfiguration__init_b_1&& (this AS _INTEGER64, p_storeHashMap AS _
             AdminConfiguration__init_b_1 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_getFormData_1__hO((this), (l_storeHashMap))
+        jdis = jm_getFormData_1__hO__xHashMap((this), (l_storeHashMap))
         IF (jexc <> 0) THEN
             AdminConfiguration__init_b_1 = 0
             EXIT FUNCTION
@@ -141,20 +141,20 @@ FUNCTION AdminConfiguration__new_b_1&& (p_storeHashMap AS _INTEGER64)
     AdminConfiguration__new_b_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AdminConfiguration__m_getFormData_1__pO&& (this AS _INTEGER64, p_storeHashMap AS _INTEGER64)
+FUNCTION AdminConfiguration__m_getFormData_1__pO__xHashMap&& (this AS _INTEGER64, p_storeHashMap AS _INTEGER64)
     DIM l_storeHashMap AS _INTEGER64
     l_storeHashMap = p_storeHashMap
         jdis = jm_putF_3__hSOS(AdminConfiguration__uget_logUtil((this)), jgetf_START(AdminConfiguration__uget_commonStrings((this))), (this), jr_str("getFormData"))
         IF (jexc <> 0) THEN
-            AdminConfiguration__m_getFormData_1__pO = 0
+            AdminConfiguration__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setContextConfigurationInterface_1__hO((this), ContextConfiguration__new_1((l_storeHashMap)))
+        jdis = jm_setContextConfigurationInterface_1__hO__xContextConfigurationInterface((this), ContextConfiguration__new_1((l_storeHashMap)))
         IF (jexc <> 0) THEN
-            AdminConfiguration__m_getFormData_1__pO = 0
+            AdminConfiguration__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-    AdminConfiguration__m_getFormData_1__pO = 0
+    AdminConfiguration__m_getFormData_1__pO__xHashMap = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AdminConfiguration__m_write_0&& (this AS _INTEGER64)
@@ -184,11 +184,11 @@ FUNCTION AdminConfiguration__m_getContextConfigurationInterface_0&& (this AS _IN
     AdminConfiguration__m_getContextConfigurationInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AdminConfiguration__m_setContextConfigurationInterface_1__pO&& (this AS _INTEGER64, p_contextConfigurationInterface AS _INTEGER64)
+FUNCTION AdminConfiguration__m_setContextConfigurationInterface_1__pO__xContextConfigurationInterface&& (this AS _INTEGER64, p_contextConfigurationInterface AS _INTEGER64)
     DIM l_contextConfigurationInterface AS _INTEGER64
     l_contextConfigurationInterface = p_contextConfigurationInterface
         jdis = AdminConfiguration__uset_contextConfigurationInterface((this), (l_contextConfigurationInterface))
-    AdminConfiguration__m_setContextConfigurationInterface_1__pO = 0
+    AdminConfiguration__m_setContextConfigurationInterface_1__pO__xContextConfigurationInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

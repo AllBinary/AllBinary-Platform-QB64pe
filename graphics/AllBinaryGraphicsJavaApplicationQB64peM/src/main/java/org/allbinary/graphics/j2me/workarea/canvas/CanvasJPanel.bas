@@ -126,7 +126,7 @@ FUNCTION CanvasJPanel__init_4&& (this AS _INTEGER64, p_workAreaJTreeJPanel AS _I
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_setSize_1__hO((this), (l_dimension))
+            jdis = jm_setSize_1__hO__xDimension((this), (l_dimension))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -200,7 +200,7 @@ FUNCTION CanvasJPanel__init_3&& (this AS _INTEGER64, p_workAreaJTreeJPanel AS _I
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_setSize_1__hO((this), (l_dimension))
+            jdis = jm_setSize_1__hO__xDimension((this), (l_dimension))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -232,7 +232,7 @@ FUNCTION CanvasJPanel__init_3&& (this AS _INTEGER64, p_workAreaJTreeJPanel AS _I
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_add_1__hO(CanvasJPanel__uget_canvasTreeNode((this)), (l_graphicItemTreeNode))
+                jdis = jm_add_1__hO__xMutableTreeNode(CanvasJPanel__uget_canvasTreeNode((this)), (l_graphicItemTreeNode))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -319,7 +319,7 @@ FUNCTION CanvasJPanel__m_initMyComponents_0&& (this AS _INTEGER64)
             CanvasJPanel__m_initMyComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setCanvasDimension_1__hO((this), IntegerDimension__new_2(0, 0))
+        jdis = jm_setCanvasDimension_1__hO__xIntegerDimension((this), IntegerDimension__new_2(0, 0))
         IF (jexc <> 0) THEN
             CanvasJPanel__m_initMyComponents_0 = 0
             EXIT FUNCTION
@@ -355,7 +355,7 @@ FUNCTION CanvasJPanel__m_getTreeNode_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CanvasJPanel__m_initComponents_0&& (this AS _INTEGER64)
-        jdis = CanvasJPanel__u_setLayout_1__hO((this), GridLayout__new_2(1, 1))
+        jdis = CanvasJPanel__u_setLayout_1__hO__xGridLayout((this), GridLayout__new_2(1, 1))
         IF (jexc <> 0) THEN
             CanvasJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -391,7 +391,7 @@ FUNCTION CanvasJPanel__m_setCanvasSize_2__pII&& (this AS _INTEGER64, p_x AS _INT
         IF (l_y > jm_getHeight_0((this))) THEN
             jdis = jsetf_isGridPossible(CanvasJPanel__uget_grid((this)), 0)
         END IF
-        jdis = jm_setCanvasDimension_1__hO((this), IntegerDimension__new_2((l_x), (l_y)))
+        jdis = jm_setCanvasDimension_1__hO__xIntegerDimension((this), IntegerDimension__new_2((l_x), (l_y)))
         IF (jexc <> 0) THEN
             CanvasJPanel__m_setCanvasSize_2__pII = 0
             EXIT FUNCTION
@@ -400,15 +400,15 @@ FUNCTION CanvasJPanel__m_setCanvasSize_2__pII&& (this AS _INTEGER64, p_x AS _INT
     CanvasJPanel__m_setCanvasSize_2__pII = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CanvasJPanel__m_setGrid_1__pO&& (this AS _INTEGER64, p_point AS _INTEGER64)
+FUNCTION CanvasJPanel__m_setGrid_1__pO__xGPoint&& (this AS _INTEGER64, p_point AS _INTEGER64)
     DIM l_point AS _INTEGER64
     l_point = p_point
         jdis = jm_setGrid_2__hII((this), jm_getX_0((l_point)), jm_getY_0((l_point)))
         IF (jexc <> 0) THEN
-            CanvasJPanel__m_setGrid_1__pO = 0
+            CanvasJPanel__m_setGrid_1__pO__xGPoint = 0
             EXIT FUNCTION
         END IF
-    CanvasJPanel__m_setGrid_1__pO = 0
+    CanvasJPanel__m_setGrid_1__pO__xGPoint = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CanvasJPanel__m_setGrid_2__pII&& (this AS _INTEGER64, p_xSize AS _INTEGER64, p_ySize AS _INTEGER64)
@@ -533,7 +533,7 @@ FUNCTION CanvasJPanel__m_explodeAll_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_graphicItem = jm_get_1__hO(jm_getGraphicItemHashMap_0((this)), (l_graphicItemNode))
+            l_graphicItem = jm_get_1__hO__xMutableTreeNode(jm_getGraphicItemHashMap_0((this)), (l_graphicItemNode))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -552,16 +552,16 @@ FUNCTION CanvasJPanel__m_explodeAll_0&& (this AS _INTEGER64)
                         EXIT DO
                     END IF
                     IF ((l_pointOne <> 0) _ANDALSO (l_pointTwo <> 0)) THEN
-                        jdis = jm_addPoint_1__hO((l_newGraphicItem), (l_pointOne))
+                        jdis = jm_addPoint_1__hO__xGPoint((l_newGraphicItem), (l_pointOne))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
-                        jdis = jm_addPoint_1__hO((l_newGraphicItem), (l_pointTwo))
+                        jdis = jm_addPoint_1__hO__xGPoint((l_newGraphicItem), (l_pointTwo))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
                     END IF
-                    jdis = jm_add_1__hO((l_newPoints), (l_newGraphicItem))
+                    jdis = jm_add_1__hO__xGraphicItemInterface((l_newPoints), (l_newGraphicItem))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -668,11 +668,11 @@ FUNCTION CanvasJPanel__m_explode_2__pII&& (this AS _INTEGER64, p_howMuch AS _INT
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_addPoints_1__hO((l_newPoints), (l_basicArrayList))
+            jdis = jm_addPoints_1__hO__xBasicArrayList((l_newPoints), (l_basicArrayList))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_setPointsInterface_1__hO((l_item), (l_newPoints))
+            jdis = jm_setPointsInterface_1__hO__xPoints((l_item), (l_newPoints))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -740,11 +740,11 @@ FUNCTION CanvasJPanel__m_mirror_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_addPoints_1__hO((l_newPoints), (l_basicArrayList))
+            jdis = jm_addPoints_1__hO__xBasicArrayList((l_newPoints), (l_basicArrayList))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_setPointsInterface_1__hO((l_item), (l_newPoints))
+            jdis = jm_setPointsInterface_1__hO__xPoints((l_item), (l_newPoints))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -795,7 +795,7 @@ FUNCTION CanvasJPanel__m_setNewTool_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_add_1__hO(CanvasJPanel__uget_canvasTreeNode((this)), (l_newNode))
+            jdis = jm_add_1__hO__xMutableTreeNode(CanvasJPanel__uget_canvasTreeNode((this)), (l_newNode))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -818,29 +818,29 @@ FUNCTION CanvasJPanel__m_setNewTool_0&& (this AS _INTEGER64)
     CanvasJPanel__m_setNewTool_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CanvasJPanel__m_duplicateGraphicItem_1__pO&& (this AS _INTEGER64, p_graphicItem AS _INTEGER64)
+FUNCTION CanvasJPanel__m_duplicateGraphicItem_1__pO__xGraphicItemInterface&& (this AS _INTEGER64, p_graphicItem AS _INTEGER64)
     DIM l_graphicItem AS _INTEGER64
     DIM l_graphicItemClone AS _INTEGER64
     l_graphicItem = p_graphicItem
         l_graphicItemClone = jm_duplicate_0((l_graphicItem))
         IF (jexc <> 0) THEN
-            CanvasJPanel__m_duplicateGraphicItem_1__pO = 0
+            CanvasJPanel__m_duplicateGraphicItem_1__pO__xGraphicItemInterface = 0
             EXIT FUNCTION
         END IF
         jdis = jm_put_2__hUO(jm_getGraphicItemHashMap_0((this)), jm_getTreeNode_0((l_graphicItemClone)), (l_graphicItemClone))
         IF (jexc <> 0) THEN
-            CanvasJPanel__m_duplicateGraphicItem_1__pO = 0
+            CanvasJPanel__m_duplicateGraphicItem_1__pO__xGraphicItemInterface = 0
             EXIT FUNCTION
         END IF
         jdis = jm_add_1__hU(CanvasJPanel__uget_canvasTreeNode((this)), jm_getTreeNode_0((l_graphicItemClone)))
         IF (jexc <> 0) THEN
-            CanvasJPanel__m_duplicateGraphicItem_1__pO = 0
+            CanvasJPanel__m_duplicateGraphicItem_1__pO__xGraphicItemInterface = 0
             EXIT FUNCTION
         END IF
-    CanvasJPanel__m_duplicateGraphicItem_1__pO = 0
+    CanvasJPanel__m_duplicateGraphicItem_1__pO__xGraphicItemInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CanvasJPanel__m_duplicateGraphicItemHashMap_1__pO&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
+FUNCTION CanvasJPanel__m_duplicateGraphicItemHashMap_1__pO__xHashMap&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
     DIM l_hashMap AS _INTEGER64
     DIM l_mutableTreeNodeArray AS _INTEGER64
     DIM l_size AS _INTEGER64
@@ -851,7 +851,7 @@ FUNCTION CanvasJPanel__m_duplicateGraphicItemHashMap_1__pO&& (this AS _INTEGER64
     l_hashMap = p_hashMap
         l_mutableTreeNodeArray = jm_toArray_0(jm_keySet_0((l_hashMap)))
         IF (jexc <> 0) THEN
-            CanvasJPanel__m_duplicateGraphicItemHashMap_1__pO = 0
+            CanvasJPanel__m_duplicateGraphicItemHashMap_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_mutableTreeNodeArray))
@@ -870,20 +870,20 @@ FUNCTION CanvasJPanel__m_duplicateGraphicItemHashMap_1__pO&& (this AS _INTEGER64
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_graphicItem = jm_get_1__hO((l_hashMap), (l_treeNode))
+            l_graphicItem = jm_get_1__hO__xMutableTreeNode((l_hashMap), (l_treeNode))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_duplicateGraphicItem_1__hO((this), (l_graphicItem))
+            jdis = jm_duplicateGraphicItem_1__hO__xGraphicItemInterface((this), (l_graphicItem))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            CanvasJPanel__m_duplicateGraphicItemHashMap_1__pO = 0
+            CanvasJPanel__m_duplicateGraphicItemHashMap_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-    CanvasJPanel__m_duplicateGraphicItemHashMap_1__pO = 0
+    CanvasJPanel__m_duplicateGraphicItemHashMap_1__pO__xHashMap = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CanvasJPanel__m_getGraphicItemHashMap_0&& (this AS _INTEGER64)
@@ -932,7 +932,7 @@ FUNCTION CanvasJPanel__m_getSelectedTool_0&& (this AS _INTEGER64)
     CanvasJPanel__m_getSelectedTool_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CanvasJPanel__m_drawItems_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION CanvasJPanel__m_drawItems_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_angleDouble AS _INTEGER64
     DIM l_graphicItemArray AS _INTEGER64
@@ -943,12 +943,12 @@ FUNCTION CanvasJPanel__m_drawItems_1__pO&& (this AS _INTEGER64, p_graphics AS _I
     l_graphics = p_graphics
         l_angleDouble = Double__new_1(CanvasJPanel__uget_angle((this)))
         IF (jexc <> 0) THEN
-            CanvasJPanel__m_drawItems_1__pO = 0
+            CanvasJPanel__m_drawItems_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_graphicItemArray = jm_toArray_0(jm_keySet_0(jm_getGraphicItemHashMap_0((this))))
         IF (jexc <> 0) THEN
-            CanvasJPanel__m_drawItems_1__pO = 0
+            CanvasJPanel__m_drawItems_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_graphicItemArray))
@@ -973,13 +973,13 @@ FUNCTION CanvasJPanel__m_drawItems_1__pO&& (this AS _INTEGER64, p_graphics AS _I
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            CanvasJPanel__m_drawItems_1__pO = 0
+            CanvasJPanel__m_drawItems_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    CanvasJPanel__m_drawItems_1__pO = 0
+    CanvasJPanel__m_drawItems_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CanvasJPanel__m_drawGrid_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION CanvasJPanel__m_drawGrid_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_xAdjust AS _INTEGER64
     DIM l_yAdjust AS _INTEGER64
@@ -993,29 +993,29 @@ FUNCTION CanvasJPanel__m_drawGrid_1__pO&& (this AS _INTEGER64, p_graphics AS _IN
     l_graphics = p_graphics
         l_xAdjust = jidiv((jirem(jm_getWidth_0((this)), jm_getXPixelsPerWorkAreaPixel_0((this)))), 2)
         IF (jexc <> 0) THEN
-            CanvasJPanel__m_drawGrid_1__pO = 0
+            CanvasJPanel__m_drawGrid_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_yAdjust = jidiv((jirem(jm_getHeight_0((this)), jm_getYPixelsPerWorkAreaPixel_0((this)))), 2)
         IF (jexc <> 0) THEN
-            CanvasJPanel__m_drawGrid_1__pO = 0
+            CanvasJPanel__m_drawGrid_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_xLeft = l_xAdjust
         l_yUpper = l_yAdjust
         l_xRight = ji((jm_getWidth_0((this)) - l_xAdjust))
         IF (jexc <> 0) THEN
-            CanvasJPanel__m_drawGrid_1__pO = 0
+            CanvasJPanel__m_drawGrid_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_yLower = ji((jm_getHeight_0((this)) - l_yAdjust))
         IF (jexc <> 0) THEN
-            CanvasJPanel__m_drawGrid_1__pO = 0
+            CanvasJPanel__m_drawGrid_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setColor_1__hO((l_graphics), CanvasJPanel__sget_gridColor)
         IF (jexc <> 0) THEN
-            CanvasJPanel__m_drawGrid_1__pO = 0
+            CanvasJPanel__m_drawGrid_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         
@@ -1035,7 +1035,7 @@ FUNCTION CanvasJPanel__m_drawGrid_1__pO&& (this AS _INTEGER64, p_graphics AS _IN
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            CanvasJPanel__m_drawGrid_1__pO = 0
+            CanvasJPanel__m_drawGrid_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         
@@ -1055,13 +1055,13 @@ FUNCTION CanvasJPanel__m_drawGrid_1__pO&& (this AS _INTEGER64, p_graphics AS _IN
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            CanvasJPanel__m_drawGrid_1__pO = 0
+            CanvasJPanel__m_drawGrid_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    CanvasJPanel__m_drawGrid_1__pO = 0
+    CanvasJPanel__m_drawGrid_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CanvasJPanel__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION CanvasJPanel__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_graphics = p_graphics
@@ -1080,12 +1080,12 @@ FUNCTION CanvasJPanel__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEG
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_drawGrid_1__hO((this), (l_graphics))
+                    jdis = jm_drawGrid_1__hO__xGraphics((this), (l_graphics))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
                 END IF
-                jdis = jm_drawItems_1__hO((this), (l_graphics))
+                jdis = jm_drawItems_1__hO__xGraphics((this), (l_graphics))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -1102,10 +1102,10 @@ FUNCTION CanvasJPanel__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEG
             jexc = 0
         END IF
         IF (jexc <> 0) THEN
-            CanvasJPanel__m_paint_1__pO = 0
+            CanvasJPanel__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    CanvasJPanel__m_paint_1__pO = 0
+    CanvasJPanel__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CanvasJPanel__m_repaint_0&& (this AS _INTEGER64)
@@ -1131,41 +1131,41 @@ FUNCTION CanvasJPanel__m_changed_0&& (this AS _INTEGER64)
     CanvasJPanel__m_changed_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CanvasJPanel__m_mouseClicked_1__pO&& (this AS _INTEGER64, p_mouseEvent AS _INTEGER64)
+FUNCTION CanvasJPanel__m_mouseClicked_1__pO__xMouseEvent&& (this AS _INTEGER64, p_mouseEvent AS _INTEGER64)
     DIM l_mouseEvent AS _INTEGER64
     DIM l_graphicItem AS _INTEGER64
     l_mouseEvent = p_mouseEvent
-        jdis = jm_setStatusNoLog_1__hS(StatusFactory__s_getInstance_0, jr_concat(jgetf_MOUSE_CLICKED_LABEL(MouseStrings__s_getInstance_0), jr_strOf(jm_logMouseEvent_1__hO((this), (l_mouseEvent)))))
+        jdis = jm_setStatusNoLog_1__hS(StatusFactory__s_getInstance_0, jr_concat(jgetf_MOUSE_CLICKED_LABEL(MouseStrings__s_getInstance_0), jr_strOf(jm_logMouseEvent_1__hO__xMouseEvent((this), (l_mouseEvent)))))
         IF (jexc <> 0) THEN
-            CanvasJPanel__m_mouseClicked_1__pO = 0
+            CanvasJPanel__m_mouseClicked_1__pO__xMouseEvent = 0
             EXIT FUNCTION
         END IF
         IF ((jm_getSelectedTool_0((this)) <> 0) _ANDALSO (jm_isActive_0(jm_getSelectedTool_0((this))) <> 0)) THEN
             l_graphicItem = jm_getSelectedTool_0((this))
             IF (jexc <> 0) THEN
-                CanvasJPanel__m_mouseClicked_1__pO = 0
+                CanvasJPanel__m_mouseClicked_1__pO__xMouseEvent = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_mouseClicked_3__hOII((l_graphicItem), (l_mouseEvent), jm_getXPixelsPerWorkAreaPixel_0((this)), jm_getYPixelsPerWorkAreaPixel_0((this)))
+            jdis = jm_mouseClicked_3__hOII__xMouseEvent_int_int((l_graphicItem), (l_mouseEvent), jm_getXPixelsPerWorkAreaPixel_0((this)), jm_getYPixelsPerWorkAreaPixel_0((this)))
             IF (jexc <> 0) THEN
-                CanvasJPanel__m_mouseClicked_1__pO = 0
+                CanvasJPanel__m_mouseClicked_1__pO__xMouseEvent = 0
                 EXIT FUNCTION
             END IF
         ELSE
             jdis = jm_setNewTool_0((this))
             IF (jexc <> 0) THEN
-                CanvasJPanel__m_mouseClicked_1__pO = 0
+                CanvasJPanel__m_mouseClicked_1__pO__xMouseEvent = 0
                 EXIT FUNCTION
             END IF
             l_graphicItem = jm_getSelectedTool_0((this))
             IF (jexc <> 0) THEN
-                CanvasJPanel__m_mouseClicked_1__pO = 0
+                CanvasJPanel__m_mouseClicked_1__pO__xMouseEvent = 0
                 EXIT FUNCTION
             END IF
             IF (l_graphicItem <> 0) THEN
-                jdis = jm_mouseClicked_3__hOII((l_graphicItem), (l_mouseEvent), jm_getXPixelsPerWorkAreaPixel_0((this)), jm_getYPixelsPerWorkAreaPixel_0((this)))
+                jdis = jm_mouseClicked_3__hOII__xMouseEvent_int_int((l_graphicItem), (l_mouseEvent), jm_getXPixelsPerWorkAreaPixel_0((this)), jm_getYPixelsPerWorkAreaPixel_0((this)))
                 IF (jexc <> 0) THEN
-                    CanvasJPanel__m_mouseClicked_1__pO = 0
+                    CanvasJPanel__m_mouseClicked_1__pO__xMouseEvent = 0
                     EXIT FUNCTION
                 END IF
             END IF
@@ -1173,229 +1173,229 @@ FUNCTION CanvasJPanel__m_mouseClicked_1__pO&& (this AS _INTEGER64, p_mouseEvent 
         jdis = jsetf_isChanged(CanvasJPanel__uget_grid((this)), 1)
         jdis = jm_repaint_0((this))
         IF (jexc <> 0) THEN
-            CanvasJPanel__m_mouseClicked_1__pO = 0
+            CanvasJPanel__m_mouseClicked_1__pO__xMouseEvent = 0
             EXIT FUNCTION
         END IF
         jdis = jm_updateTree_0(CanvasJPanel__uget_workAreaJTreeJPanel((this)))
         IF (jexc <> 0) THEN
-            CanvasJPanel__m_mouseClicked_1__pO = 0
+            CanvasJPanel__m_mouseClicked_1__pO__xMouseEvent = 0
             EXIT FUNCTION
         END IF
         jdis = jm_expand_0(CanvasJPanel__uget_workAreaJTreeJPanel((this)))
         IF (jexc <> 0) THEN
-            CanvasJPanel__m_mouseClicked_1__pO = 0
+            CanvasJPanel__m_mouseClicked_1__pO__xMouseEvent = 0
             EXIT FUNCTION
         END IF
         jdis = jm_repaint_0(CanvasJPanel__uget_workAreaJTreeJPanel((this)))
         IF (jexc <> 0) THEN
-            CanvasJPanel__m_mouseClicked_1__pO = 0
+            CanvasJPanel__m_mouseClicked_1__pO__xMouseEvent = 0
             EXIT FUNCTION
         END IF
-    CanvasJPanel__m_mouseClicked_1__pO = 0
+    CanvasJPanel__m_mouseClicked_1__pO__xMouseEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CanvasJPanel__m_mouseEntered_1__pO&& (this AS _INTEGER64, p_mouseEvent AS _INTEGER64)
+FUNCTION CanvasJPanel__m_mouseEntered_1__pO__xMouseEvent&& (this AS _INTEGER64, p_mouseEvent AS _INTEGER64)
     DIM l_mouseEvent AS _INTEGER64
     l_mouseEvent = p_mouseEvent
-        jdis = jm_setStatusNoLog_1__hO(StatusFactory__s_getInstance_0, jm_logMouseEvent_1__hO((this), (l_mouseEvent)))
+        jdis = jm_setStatusNoLog_1__hO(StatusFactory__s_getInstance_0, jm_logMouseEvent_1__hO__xMouseEvent((this), (l_mouseEvent)))
         IF (jexc <> 0) THEN
-            CanvasJPanel__m_mouseEntered_1__pO = 0
+            CanvasJPanel__m_mouseEntered_1__pO__xMouseEvent = 0
             EXIT FUNCTION
         END IF
-    CanvasJPanel__m_mouseEntered_1__pO = 0
+    CanvasJPanel__m_mouseEntered_1__pO__xMouseEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CanvasJPanel__m_mouseExited_1__pO&& (this AS _INTEGER64, p_mouseEvent AS _INTEGER64)
+FUNCTION CanvasJPanel__m_mouseExited_1__pO__xMouseEvent&& (this AS _INTEGER64, p_mouseEvent AS _INTEGER64)
     DIM l_mouseEvent AS _INTEGER64
     l_mouseEvent = p_mouseEvent
-        jdis = jm_setStatusNoLog_1__hO(StatusFactory__s_getInstance_0, jm_logMouseEvent_1__hO((this), (l_mouseEvent)))
+        jdis = jm_setStatusNoLog_1__hO(StatusFactory__s_getInstance_0, jm_logMouseEvent_1__hO__xMouseEvent((this), (l_mouseEvent)))
         IF (jexc <> 0) THEN
-            CanvasJPanel__m_mouseExited_1__pO = 0
+            CanvasJPanel__m_mouseExited_1__pO__xMouseEvent = 0
             EXIT FUNCTION
         END IF
-    CanvasJPanel__m_mouseExited_1__pO = 0
+    CanvasJPanel__m_mouseExited_1__pO__xMouseEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CanvasJPanel__m_mousePressed_1__pO&& (this AS _INTEGER64, p_mouseEvent AS _INTEGER64)
+FUNCTION CanvasJPanel__m_mousePressed_1__pO__xMouseEvent&& (this AS _INTEGER64, p_mouseEvent AS _INTEGER64)
     DIM l_mouseEvent AS _INTEGER64
     DIM l_graphicItem AS _INTEGER64
     l_mouseEvent = p_mouseEvent
-        jdis = jm_setStatusNoLog_1__hS(StatusFactory__s_getInstance_0, jr_concat(jgetf_MOUSE_PRESSED_LABEL(MouseStrings__s_getInstance_0), jr_strOf(jm_logMouseEvent_1__hO((this), (l_mouseEvent)))))
+        jdis = jm_setStatusNoLog_1__hS(StatusFactory__s_getInstance_0, jr_concat(jgetf_MOUSE_PRESSED_LABEL(MouseStrings__s_getInstance_0), jr_strOf(jm_logMouseEvent_1__hO__xMouseEvent((this), (l_mouseEvent)))))
         IF (jexc <> 0) THEN
-            CanvasJPanel__m_mousePressed_1__pO = 0
+            CanvasJPanel__m_mousePressed_1__pO__xMouseEvent = 0
             EXIT FUNCTION
         END IF
         IF (jm_getSelectedTool_0((this)) <> 0) THEN
             l_graphicItem = jm_getSelectedTool_0((this))
             IF (jexc <> 0) THEN
-                CanvasJPanel__m_mousePressed_1__pO = 0
+                CanvasJPanel__m_mousePressed_1__pO__xMouseEvent = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_mousePressed_3__hOII((l_graphicItem), (l_mouseEvent), jm_getXPixelsPerWorkAreaPixel_0((this)), jm_getYPixelsPerWorkAreaPixel_0((this)))
+            jdis = jm_mousePressed_3__hOII__xMouseEvent_int_int((l_graphicItem), (l_mouseEvent), jm_getXPixelsPerWorkAreaPixel_0((this)), jm_getYPixelsPerWorkAreaPixel_0((this)))
             IF (jexc <> 0) THEN
-                CanvasJPanel__m_mousePressed_1__pO = 0
+                CanvasJPanel__m_mousePressed_1__pO__xMouseEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
         jdis = jm_requestFocus_0((this))
         IF (jexc <> 0) THEN
-            CanvasJPanel__m_mousePressed_1__pO = 0
+            CanvasJPanel__m_mousePressed_1__pO__xMouseEvent = 0
             EXIT FUNCTION
         END IF
         jdis = jsetf_isChanged(CanvasJPanel__uget_grid((this)), 1)
         jdis = jm_repaint_0((this))
         IF (jexc <> 0) THEN
-            CanvasJPanel__m_mousePressed_1__pO = 0
+            CanvasJPanel__m_mousePressed_1__pO__xMouseEvent = 0
             EXIT FUNCTION
         END IF
-    CanvasJPanel__m_mousePressed_1__pO = 0
+    CanvasJPanel__m_mousePressed_1__pO__xMouseEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CanvasJPanel__m_mouseReleased_1__pO&& (this AS _INTEGER64, p_mouseEvent AS _INTEGER64)
+FUNCTION CanvasJPanel__m_mouseReleased_1__pO__xMouseEvent&& (this AS _INTEGER64, p_mouseEvent AS _INTEGER64)
     DIM l_mouseEvent AS _INTEGER64
     DIM l_graphicItem AS _INTEGER64
     l_mouseEvent = p_mouseEvent
-        jdis = jm_setStatusNoLog_1__hS(StatusFactory__s_getInstance_0, jr_concat(jgetf_MOUSE_RELEASED_LABEL(MouseStrings__s_getInstance_0), jr_strOf(jm_logMouseEvent_1__hO((this), (l_mouseEvent)))))
+        jdis = jm_setStatusNoLog_1__hS(StatusFactory__s_getInstance_0, jr_concat(jgetf_MOUSE_RELEASED_LABEL(MouseStrings__s_getInstance_0), jr_strOf(jm_logMouseEvent_1__hO__xMouseEvent((this), (l_mouseEvent)))))
         IF (jexc <> 0) THEN
-            CanvasJPanel__m_mouseReleased_1__pO = 0
+            CanvasJPanel__m_mouseReleased_1__pO__xMouseEvent = 0
             EXIT FUNCTION
         END IF
         l_graphicItem = jm_getSelectedTool_0((this))
         IF (jexc <> 0) THEN
-            CanvasJPanel__m_mouseReleased_1__pO = 0
+            CanvasJPanel__m_mouseReleased_1__pO__xMouseEvent = 0
             EXIT FUNCTION
         END IF
         IF (l_graphicItem <> 0) THEN
-            jdis = jm_mouseReleased_3__hOII((l_graphicItem), (l_mouseEvent), jm_getXPixelsPerWorkAreaPixel_0((this)), jm_getYPixelsPerWorkAreaPixel_0((this)))
+            jdis = jm_mouseReleased_3__hOII__xMouseEvent_int_int((l_graphicItem), (l_mouseEvent), jm_getXPixelsPerWorkAreaPixel_0((this)), jm_getYPixelsPerWorkAreaPixel_0((this)))
             IF (jexc <> 0) THEN
-                CanvasJPanel__m_mouseReleased_1__pO = 0
+                CanvasJPanel__m_mouseReleased_1__pO__xMouseEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
         jdis = jm_requestFocus_0((this))
         IF (jexc <> 0) THEN
-            CanvasJPanel__m_mouseReleased_1__pO = 0
+            CanvasJPanel__m_mouseReleased_1__pO__xMouseEvent = 0
             EXIT FUNCTION
         END IF
         jdis = jsetf_isChanged(CanvasJPanel__uget_grid((this)), 1)
         jdis = jm_repaint_0((this))
         IF (jexc <> 0) THEN
-            CanvasJPanel__m_mouseReleased_1__pO = 0
+            CanvasJPanel__m_mouseReleased_1__pO__xMouseEvent = 0
             EXIT FUNCTION
         END IF
-    CanvasJPanel__m_mouseReleased_1__pO = 0
+    CanvasJPanel__m_mouseReleased_1__pO__xMouseEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CanvasJPanel__m_mouseDragged_1__pO&& (this AS _INTEGER64, p_mouseEvent AS _INTEGER64)
+FUNCTION CanvasJPanel__m_mouseDragged_1__pO__xMouseEvent&& (this AS _INTEGER64, p_mouseEvent AS _INTEGER64)
     DIM l_mouseEvent AS _INTEGER64
     DIM l_graphicItem AS _INTEGER64
     l_mouseEvent = p_mouseEvent
-        jdis = jm_setStatusNoLog_1__hS(StatusFactory__s_getInstance_0, jr_concat(jgetf_MOUSE_DRAGGED_LABEL(MouseStrings__s_getInstance_0), jr_strOf(jm_logMouseEvent_1__hO((this), (l_mouseEvent)))))
+        jdis = jm_setStatusNoLog_1__hS(StatusFactory__s_getInstance_0, jr_concat(jgetf_MOUSE_DRAGGED_LABEL(MouseStrings__s_getInstance_0), jr_strOf(jm_logMouseEvent_1__hO__xMouseEvent((this), (l_mouseEvent)))))
         IF (jexc <> 0) THEN
-            CanvasJPanel__m_mouseDragged_1__pO = 0
+            CanvasJPanel__m_mouseDragged_1__pO__xMouseEvent = 0
             EXIT FUNCTION
         END IF
         l_graphicItem = jm_getSelectedTool_0((this))
         IF (jexc <> 0) THEN
-            CanvasJPanel__m_mouseDragged_1__pO = 0
+            CanvasJPanel__m_mouseDragged_1__pO__xMouseEvent = 0
             EXIT FUNCTION
         END IF
         IF (l_graphicItem <> 0) THEN
-            jdis = jm_mouseDragged_3__hOII((l_graphicItem), (l_mouseEvent), jm_getXPixelsPerWorkAreaPixel_0((this)), jm_getYPixelsPerWorkAreaPixel_0((this)))
+            jdis = jm_mouseDragged_3__hOII__xMouseEvent_int_int((l_graphicItem), (l_mouseEvent), jm_getXPixelsPerWorkAreaPixel_0((this)), jm_getYPixelsPerWorkAreaPixel_0((this)))
             IF (jexc <> 0) THEN
-                CanvasJPanel__m_mouseDragged_1__pO = 0
+                CanvasJPanel__m_mouseDragged_1__pO__xMouseEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
         jdis = jm_requestFocus_0((this))
         IF (jexc <> 0) THEN
-            CanvasJPanel__m_mouseDragged_1__pO = 0
+            CanvasJPanel__m_mouseDragged_1__pO__xMouseEvent = 0
             EXIT FUNCTION
         END IF
         jdis = jsetf_isChanged(CanvasJPanel__uget_grid((this)), 1)
         jdis = jm_repaint_0((this))
         IF (jexc <> 0) THEN
-            CanvasJPanel__m_mouseDragged_1__pO = 0
+            CanvasJPanel__m_mouseDragged_1__pO__xMouseEvent = 0
             EXIT FUNCTION
         END IF
-    CanvasJPanel__m_mouseDragged_1__pO = 0
+    CanvasJPanel__m_mouseDragged_1__pO__xMouseEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CanvasJPanel__m_mouseMoved_1__pO&& (this AS _INTEGER64, p_mouseEvent AS _INTEGER64)
+FUNCTION CanvasJPanel__m_mouseMoved_1__pO__xMouseEvent&& (this AS _INTEGER64, p_mouseEvent AS _INTEGER64)
     DIM l_mouseEvent AS _INTEGER64
     DIM l_graphicItem AS _INTEGER64
     l_mouseEvent = p_mouseEvent
-        jdis = jm_setStatusNoLog_1__hS(StatusFactory__s_getInstance_0, jr_concat(jgetf_MOUSE_MOVED_LABEL(MouseStrings__s_getInstance_0), jr_strOf(jm_logMouseEvent_1__hO((this), (l_mouseEvent)))))
+        jdis = jm_setStatusNoLog_1__hS(StatusFactory__s_getInstance_0, jr_concat(jgetf_MOUSE_MOVED_LABEL(MouseStrings__s_getInstance_0), jr_strOf(jm_logMouseEvent_1__hO__xMouseEvent((this), (l_mouseEvent)))))
         IF (jexc <> 0) THEN
-            CanvasJPanel__m_mouseMoved_1__pO = 0
+            CanvasJPanel__m_mouseMoved_1__pO__xMouseEvent = 0
             EXIT FUNCTION
         END IF
         IF ((jm_getSelectedTool_0((this)) <> 0) _ANDALSO (jm_isActive_0(jm_getSelectedTool_0((this))) <> 0)) THEN
             l_graphicItem = jm_getSelectedTool_0((this))
             IF (jexc <> 0) THEN
-                CanvasJPanel__m_mouseMoved_1__pO = 0
+                CanvasJPanel__m_mouseMoved_1__pO__xMouseEvent = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_mouseMoved_3__hOII((l_graphicItem), (l_mouseEvent), jm_getXPixelsPerWorkAreaPixel_0((this)), jm_getYPixelsPerWorkAreaPixel_0((this)))
+            jdis = jm_mouseMoved_3__hOII__xMouseEvent_int_int((l_graphicItem), (l_mouseEvent), jm_getXPixelsPerWorkAreaPixel_0((this)), jm_getYPixelsPerWorkAreaPixel_0((this)))
             IF (jexc <> 0) THEN
-                CanvasJPanel__m_mouseMoved_1__pO = 0
+                CanvasJPanel__m_mouseMoved_1__pO__xMouseEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
         jdis = jm_requestFocus_0((this))
         IF (jexc <> 0) THEN
-            CanvasJPanel__m_mouseMoved_1__pO = 0
+            CanvasJPanel__m_mouseMoved_1__pO__xMouseEvent = 0
             EXIT FUNCTION
         END IF
         jdis = jsetf_isChanged(CanvasJPanel__uget_grid((this)), 1)
         jdis = jm_repaint_0((this))
         IF (jexc <> 0) THEN
-            CanvasJPanel__m_mouseMoved_1__pO = 0
+            CanvasJPanel__m_mouseMoved_1__pO__xMouseEvent = 0
             EXIT FUNCTION
         END IF
-    CanvasJPanel__m_mouseMoved_1__pO = 0
+    CanvasJPanel__m_mouseMoved_1__pO__xMouseEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CanvasJPanel__m_logMouseEvent_1__pO&& (this AS _INTEGER64, p_mouseEvent AS _INTEGER64)
+FUNCTION CanvasJPanel__m_logMouseEvent_1__pO__xMouseEvent&& (this AS _INTEGER64, p_mouseEvent AS _INTEGER64)
     DIM l_mouseEvent AS _INTEGER64
     DIM l_stringBuffer AS _INTEGER64
     l_mouseEvent = p_mouseEvent
         l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            CanvasJPanel__m_logMouseEvent_1__pO = 0
+            CanvasJPanel__m_logMouseEvent_1__pO__xMouseEvent = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_X_LABEL(PositionStrings__s_getInstance_0))
         IF (jexc <> 0) THEN
-            CanvasJPanel__m_logMouseEvent_1__pO = 0
+            CanvasJPanel__m_logMouseEvent_1__pO__xMouseEvent = 0
             EXIT FUNCTION
         END IF
         jdis = jm_appendint_1__hI((l_stringBuffer), jidiv(jm_getX_0((l_mouseEvent)), jm_getXPixelsPerWorkAreaPixel_0((this))))
         IF (jexc <> 0) THEN
-            CanvasJPanel__m_logMouseEvent_1__pO = 0
+            CanvasJPanel__m_logMouseEvent_1__pO__xMouseEvent = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_SPACE(CommonSeps__s_getInstance_0))
         IF (jexc <> 0) THEN
-            CanvasJPanel__m_logMouseEvent_1__pO = 0
+            CanvasJPanel__m_logMouseEvent_1__pO__xMouseEvent = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_Y_LABEL(PositionStrings__s_getInstance_0))
         IF (jexc <> 0) THEN
-            CanvasJPanel__m_logMouseEvent_1__pO = 0
+            CanvasJPanel__m_logMouseEvent_1__pO__xMouseEvent = 0
             EXIT FUNCTION
         END IF
         jdis = jm_appendint_1__hI((l_stringBuffer), jidiv(jm_getY_0((l_mouseEvent)), jm_getYPixelsPerWorkAreaPixel_0((this))))
         IF (jexc <> 0) THEN
-            CanvasJPanel__m_logMouseEvent_1__pO = 0
+            CanvasJPanel__m_logMouseEvent_1__pO__xMouseEvent = 0
             EXIT FUNCTION
         END IF
-        CanvasJPanel__m_logMouseEvent_1__pO = jm_toString_0((l_stringBuffer))
+        CanvasJPanel__m_logMouseEvent_1__pO__xMouseEvent = jm_toString_0((l_stringBuffer))
         EXIT FUNCTION
-    CanvasJPanel__m_logMouseEvent_1__pO = 0
+    CanvasJPanel__m_logMouseEvent_1__pO__xMouseEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CanvasJPanel__m_keyPressed_1__pO&& (this AS _INTEGER64, p_keyEvent AS _INTEGER64)
+FUNCTION CanvasJPanel__m_keyPressed_1__pO__xAwtKeyEvent&& (this AS _INTEGER64, p_keyEvent AS _INTEGER64)
     DIM l_keyEvent AS _INTEGER64
     DIM l_graphicItemArray AS _INTEGER64
     DIM l_size AS _INTEGER64
@@ -1409,7 +1409,7 @@ FUNCTION CanvasJPanel__m_keyPressed_1__pO&& (this AS _INTEGER64, p_keyEvent AS _
     l_keyEvent = p_keyEvent
         jdis = jm_setStatus_1__hS(StatusFactory__s_getInstance_0, jr_str("Key Pressed"))
         IF (jexc <> 0) THEN
-            CanvasJPanel__m_keyPressed_1__pO = 0
+            CanvasJPanel__m_keyPressed_1__pO__xAwtKeyEvent = 0
             EXIT FUNCTION
         END IF
         DO
@@ -1471,145 +1471,145 @@ FUNCTION CanvasJPanel__m_keyPressed_1__pO&& (this AS _INTEGER64, p_keyEvent AS _
             jexc = 0
             l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
-                CanvasJPanel__m_keyPressed_1__pO = 0
+                CanvasJPanel__m_keyPressed_1__pO__xAwtKeyEvent = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_put_4__hSOUU(CanvasJPanel__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_KEY_PRESSED(CanvasJPanel__uget_gameInputStrings((this))), (l_e))
             IF (jexc <> 0) THEN
-                CanvasJPanel__m_keyPressed_1__pO = 0
+                CanvasJPanel__m_keyPressed_1__pO__xAwtKeyEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            CanvasJPanel__m_keyPressed_1__pO = 0
+            CanvasJPanel__m_keyPressed_1__pO__xAwtKeyEvent = 0
             EXIT FUNCTION
         END IF
         IF ((jm_getSelectedTool_0((this)) <> 0) _ANDALSO (jm_isActive_0(jm_getSelectedTool_0((this))) <> 0)) THEN
             jdis = jm_setStatus_1__hS(StatusFactory__s_getInstance_0, jr_str("Key Pressed for Tool"))
             IF (jexc <> 0) THEN
-                CanvasJPanel__m_keyPressed_1__pO = 0
+                CanvasJPanel__m_keyPressed_1__pO__xAwtKeyEvent = 0
                 EXIT FUNCTION
             END IF
             l_graphicItem = jm_getSelectedTool_0((this))
             IF (jexc <> 0) THEN
-                CanvasJPanel__m_keyPressed_1__pO = 0
+                CanvasJPanel__m_keyPressed_1__pO__xAwtKeyEvent = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_keyPressed_1__hO((l_graphicItem), (l_keyEvent))
+            jdis = jm_keyPressed_1__hO__xAwtKeyEvent((l_graphicItem), (l_keyEvent))
             IF (jexc <> 0) THEN
-                CanvasJPanel__m_keyPressed_1__pO = 0
+                CanvasJPanel__m_keyPressed_1__pO__xAwtKeyEvent = 0
                 EXIT FUNCTION
             END IF
         ELSE
             jdis = jm_setNewTool_0((this))
             IF (jexc <> 0) THEN
-                CanvasJPanel__m_keyPressed_1__pO = 0
+                CanvasJPanel__m_keyPressed_1__pO__xAwtKeyEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
         jdis = jsetf_isChanged(CanvasJPanel__uget_grid((this)), 1)
         jdis = jm_repaint_0((this))
         IF (jexc <> 0) THEN
-            CanvasJPanel__m_keyPressed_1__pO = 0
+            CanvasJPanel__m_keyPressed_1__pO__xAwtKeyEvent = 0
             EXIT FUNCTION
         END IF
-    CanvasJPanel__m_keyPressed_1__pO = 0
+    CanvasJPanel__m_keyPressed_1__pO__xAwtKeyEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CanvasJPanel__m_keyReleased_1__pO&& (this AS _INTEGER64, p_keyEvent AS _INTEGER64)
+FUNCTION CanvasJPanel__m_keyReleased_1__pO__xAwtKeyEvent&& (this AS _INTEGER64, p_keyEvent AS _INTEGER64)
     DIM l_keyEvent AS _INTEGER64
     l_keyEvent = p_keyEvent
-    CanvasJPanel__m_keyReleased_1__pO = 0
+    CanvasJPanel__m_keyReleased_1__pO__xAwtKeyEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CanvasJPanel__m_keyTyped_1__pO&& (this AS _INTEGER64, p_keyEvent AS _INTEGER64)
+FUNCTION CanvasJPanel__m_keyTyped_1__pO__xAwtKeyEvent&& (this AS _INTEGER64, p_keyEvent AS _INTEGER64)
     DIM l_keyEvent AS _INTEGER64
     l_keyEvent = p_keyEvent
-    CanvasJPanel__m_keyTyped_1__pO = 0
+    CanvasJPanel__m_keyTyped_1__pO__xAwtKeyEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CanvasJPanel__m_delete_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION CanvasJPanel__m_delete_1__pO__xMyGraphicItemEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
         jdis = jm_remove_1__hU(jm_getGraphicItemHashMap_0((this)), jm_getTreeNode_0((l_evt)))
         IF (jexc <> 0) THEN
-            CanvasJPanel__m_delete_1__pO = 0
+            CanvasJPanel__m_delete_1__pO__xMyGraphicItemEvent = 0
             EXIT FUNCTION
         END IF
         jdis = jm_updateTree_0(CanvasJPanel__uget_workAreaJTreeJPanel((this)))
         IF (jexc <> 0) THEN
-            CanvasJPanel__m_delete_1__pO = 0
+            CanvasJPanel__m_delete_1__pO__xMyGraphicItemEvent = 0
             EXIT FUNCTION
         END IF
         jdis = jm_expand_0(CanvasJPanel__uget_workAreaJTreeJPanel((this)))
         IF (jexc <> 0) THEN
-            CanvasJPanel__m_delete_1__pO = 0
+            CanvasJPanel__m_delete_1__pO__xMyGraphicItemEvent = 0
             EXIT FUNCTION
         END IF
         jdis = jm_repaint_0(CanvasJPanel__uget_workAreaJTreeJPanel((this)))
         IF (jexc <> 0) THEN
-            CanvasJPanel__m_delete_1__pO = 0
+            CanvasJPanel__m_delete_1__pO__xMyGraphicItemEvent = 0
             EXIT FUNCTION
         END IF
-    CanvasJPanel__m_delete_1__pO = 0
+    CanvasJPanel__m_delete_1__pO__xMyGraphicItemEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CanvasJPanel__m_deselect_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION CanvasJPanel__m_deselect_1__pO__xMyGraphicItemEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     DIM l_graphicItemInterface AS _INTEGER64
     l_evt = p_evt
         l_graphicItemInterface = jm_get_1__hU(jm_getGraphicItemHashMap_0((this)), jm_getTreeNode_0((l_evt)))
         IF (jexc <> 0) THEN
-            CanvasJPanel__m_deselect_1__pO = 0
+            CanvasJPanel__m_deselect_1__pO__xMyGraphicItemEvent = 0
             EXIT FUNCTION
         END IF
         IF (l_graphicItemInterface <> 0) THEN
             jdis = jm_setColor_1__hU((l_graphicItemInterface), Color__sget_WHITE)
             IF (jexc <> 0) THEN
-                CanvasJPanel__m_deselect_1__pO = 0
+                CanvasJPanel__m_deselect_1__pO__xMyGraphicItemEvent = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_deactivate_0((l_graphicItemInterface))
             IF (jexc <> 0) THEN
-                CanvasJPanel__m_deselect_1__pO = 0
+                CanvasJPanel__m_deselect_1__pO__xMyGraphicItemEvent = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_repaint_0(CanvasJPanel__uget_workAreaJTreeJPanel((this)))
             IF (jexc <> 0) THEN
-                CanvasJPanel__m_deselect_1__pO = 0
+                CanvasJPanel__m_deselect_1__pO__xMyGraphicItemEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
-    CanvasJPanel__m_deselect_1__pO = 0
+    CanvasJPanel__m_deselect_1__pO__xMyGraphicItemEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CanvasJPanel__m_highlight_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION CanvasJPanel__m_highlight_1__pO__xMyGraphicItemEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     DIM l_graphicItemInterface AS _INTEGER64
     l_evt = p_evt
         l_graphicItemInterface = jm_get_1__hU(jm_getGraphicItemHashMap_0((this)), jm_getTreeNode_0((l_evt)))
         IF (jexc <> 0) THEN
-            CanvasJPanel__m_highlight_1__pO = 0
+            CanvasJPanel__m_highlight_1__pO__xMyGraphicItemEvent = 0
             EXIT FUNCTION
         END IF
         IF (l_graphicItemInterface <> 0) THEN
             jdis = jm_setColor_1__hU((l_graphicItemInterface), Color__sget_YELLOW)
             IF (jexc <> 0) THEN
-                CanvasJPanel__m_highlight_1__pO = 0
+                CanvasJPanel__m_highlight_1__pO__xMyGraphicItemEvent = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_activate_0((l_graphicItemInterface))
             IF (jexc <> 0) THEN
-                CanvasJPanel__m_highlight_1__pO = 0
+                CanvasJPanel__m_highlight_1__pO__xMyGraphicItemEvent = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_repaint_0(CanvasJPanel__uget_workAreaJTreeJPanel((this)))
             IF (jexc <> 0) THEN
-                CanvasJPanel__m_highlight_1__pO = 0
+                CanvasJPanel__m_highlight_1__pO__xMyGraphicItemEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
-    CanvasJPanel__m_highlight_1__pO = 0
+    CanvasJPanel__m_highlight_1__pO__xMyGraphicItemEvent = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CanvasJPanel__m_duplicate_0&& (this AS _INTEGER64)
@@ -1654,69 +1654,69 @@ FUNCTION CanvasJPanel__m_duplicate_0&& (this AS _INTEGER64)
     CanvasJPanel__m_duplicate_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CanvasJPanel__m_duplicate_1__pO&& (this AS _INTEGER64, p_event AS _INTEGER64)
+FUNCTION CanvasJPanel__m_duplicate_1__pO__xMyGraphicItemEvent&& (this AS _INTEGER64, p_event AS _INTEGER64)
     DIM l_event AS _INTEGER64
     DIM l_treeNode AS _INTEGER64
     DIM l_graphicItem AS _INTEGER64
     l_event = p_event
         l_treeNode = jm_getTreeNode_0((l_event))
         IF (jexc <> 0) THEN
-            CanvasJPanel__m_duplicate_1__pO = 0
+            CanvasJPanel__m_duplicate_1__pO__xMyGraphicItemEvent = 0
             EXIT FUNCTION
         END IF
-        l_graphicItem = jm_get_1__hO(jm_getGraphicItemHashMap_0((this)), (l_treeNode))
+        l_graphicItem = jm_get_1__hO__xMutableTreeNode(jm_getGraphicItemHashMap_0((this)), (l_treeNode))
         IF (jexc <> 0) THEN
-            CanvasJPanel__m_duplicate_1__pO = 0
+            CanvasJPanel__m_duplicate_1__pO__xMyGraphicItemEvent = 0
             EXIT FUNCTION
         END IF
         IF (l_graphicItem <> 0) THEN
-            jdis = jm_duplicateGraphicItem_1__hO((this), (l_graphicItem))
+            jdis = jm_duplicateGraphicItem_1__hO__xGraphicItemInterface((this), (l_graphicItem))
             IF (jexc <> 0) THEN
-                CanvasJPanel__m_duplicate_1__pO = 0
+                CanvasJPanel__m_duplicate_1__pO__xMyGraphicItemEvent = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_updateTree_0(CanvasJPanel__uget_workAreaJTreeJPanel((this)))
             IF (jexc <> 0) THEN
-                CanvasJPanel__m_duplicate_1__pO = 0
+                CanvasJPanel__m_duplicate_1__pO__xMyGraphicItemEvent = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_expand_0(CanvasJPanel__uget_workAreaJTreeJPanel((this)))
             IF (jexc <> 0) THEN
-                CanvasJPanel__m_duplicate_1__pO = 0
+                CanvasJPanel__m_duplicate_1__pO__xMyGraphicItemEvent = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_repaint_0(CanvasJPanel__uget_workAreaJTreeJPanel((this)))
             IF (jexc <> 0) THEN
-                CanvasJPanel__m_duplicate_1__pO = 0
+                CanvasJPanel__m_duplicate_1__pO__xMyGraphicItemEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
-    CanvasJPanel__m_duplicate_1__pO = 0
+    CanvasJPanel__m_duplicate_1__pO__xMyGraphicItemEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CanvasJPanel__m_rotate_1__pO&& (this AS _INTEGER64, p_event AS _INTEGER64)
+FUNCTION CanvasJPanel__m_rotate_1__pO__xMyGraphicItemEvent&& (this AS _INTEGER64, p_event AS _INTEGER64)
     DIM l_event AS _INTEGER64
     DIM l_treeNode AS _INTEGER64
     DIM l_graphicItem AS _INTEGER64
     l_event = p_event
         l_treeNode = jm_getTreeNode_0((l_event))
         IF (jexc <> 0) THEN
-            CanvasJPanel__m_rotate_1__pO = 0
+            CanvasJPanel__m_rotate_1__pO__xMyGraphicItemEvent = 0
             EXIT FUNCTION
         END IF
-        l_graphicItem = jm_get_1__hO(jm_getGraphicItemHashMap_0((this)), (l_treeNode))
+        l_graphicItem = jm_get_1__hO__xMutableTreeNode(jm_getGraphicItemHashMap_0((this)), (l_treeNode))
         IF (jexc <> 0) THEN
-            CanvasJPanel__m_rotate_1__pO = 0
+            CanvasJPanel__m_rotate_1__pO__xMyGraphicItemEvent = 0
             EXIT FUNCTION
         END IF
         IF (l_graphicItem <> 0) THEN
             jdis = jm_addAngle_1__hU((l_graphicItem), jm_getAngle_0((l_event)))
             IF (jexc <> 0) THEN
-                CanvasJPanel__m_rotate_1__pO = 0
+                CanvasJPanel__m_rotate_1__pO__xMyGraphicItemEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
-    CanvasJPanel__m_rotate_1__pO = 0
+    CanvasJPanel__m_rotate_1__pO__xMyGraphicItemEvent = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CanvasJPanel__m_getCanvasDimension_0&& (this AS _INTEGER64)
@@ -1725,11 +1725,11 @@ FUNCTION CanvasJPanel__m_getCanvasDimension_0&& (this AS _INTEGER64)
     CanvasJPanel__m_getCanvasDimension_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CanvasJPanel__m_setCanvasDimension_1__pO&& (this AS _INTEGER64, p_canvasDimension AS _INTEGER64)
+FUNCTION CanvasJPanel__m_setCanvasDimension_1__pO__xIntegerDimension&& (this AS _INTEGER64, p_canvasDimension AS _INTEGER64)
     DIM l_canvasDimension AS _INTEGER64
     l_canvasDimension = p_canvasDimension
         jdis = CanvasJPanel__uset_canvasDimension((this), (l_canvasDimension))
-    CanvasJPanel__m_setCanvasDimension_1__pO = 0
+    CanvasJPanel__m_setCanvasDimension_1__pO__xIntegerDimension = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CanvasJPanel__m_getGrid_0&& (this AS _INTEGER64)

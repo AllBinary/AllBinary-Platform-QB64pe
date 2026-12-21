@@ -51,7 +51,7 @@ FUNCTION NumberLayersSequenceAIFactory__new_0&&
     NumberLayersSequenceAIFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NumberLayersSequenceAIFactory__m_getInstance_4__pIAOO&& (this AS _INTEGER64, p_numberOfEnemiesLeft AS _INTEGER64, p_artificialIntelligenceInterface AS _INTEGER64, p_ownerLayerInterface AS _INTEGER64, p_gameInput AS _INTEGER64)
+FUNCTION NumberLayersSequenceAIFactory__m_getInstance_4__pIAOO__xint_ArtificialIntelligenceInterfaceA_AllBinaryLayer_GameInput&& (this AS _INTEGER64, p_numberOfEnemiesLeft AS _INTEGER64, p_artificialIntelligenceInterface AS _INTEGER64, p_ownerLayerInterface AS _INTEGER64, p_gameInput AS _INTEGER64)
     DIM l_numberOfEnemiesLeft AS _INTEGER64
     DIM l_artificialIntelligenceInterface AS _INTEGER64
     DIM l_ownerLayerInterface AS _INTEGER64
@@ -60,9 +60,9 @@ FUNCTION NumberLayersSequenceAIFactory__m_getInstance_4__pIAOO&& (this AS _INTEG
     l_artificialIntelligenceInterface = p_artificialIntelligenceInterface
     l_ownerLayerInterface = p_ownerLayerInterface
     l_gameInput = p_gameInput
-        NumberLayersSequenceAIFactory__m_getInstance_4__pIAOO = NumberLayersSequenceAI__new_4((l_numberOfEnemiesLeft), (l_artificialIntelligenceInterface), (l_ownerLayerInterface), (l_gameInput))
+        NumberLayersSequenceAIFactory__m_getInstance_4__pIAOO__xint_ArtificialIntelligenceInterfaceA_AllBinaryLayer_GameInput = NumberLayersSequenceAI__new_4((l_numberOfEnemiesLeft), (l_artificialIntelligenceInterface), (l_ownerLayerInterface), (l_gameInput))
         EXIT FUNCTION
-    NumberLayersSequenceAIFactory__m_getInstance_4__pIAOO = 0
+    NumberLayersSequenceAIFactory__m_getInstance_4__pIAOO__xint_ArtificialIntelligenceInterfaceA_AllBinaryLayer_GameInput = 0
     EXIT FUNCTION
 END FUNCTION
 

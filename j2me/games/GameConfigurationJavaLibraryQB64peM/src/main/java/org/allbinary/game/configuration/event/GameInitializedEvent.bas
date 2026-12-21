@@ -78,16 +78,16 @@ FUNCTION GameInitializedEvent__m_getLevel_0&& (this AS _INTEGER64)
     GameInitializedEvent__m_getLevel_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameInitializedEvent__m_setResourceLoadingLevel_1__pO&& (this AS _INTEGER64, p_resourceLoadingLevel AS _INTEGER64)
+FUNCTION GameInitializedEvent__m_setResourceLoadingLevel_1__pO__xResourceLoadingLevel&& (this AS _INTEGER64, p_resourceLoadingLevel AS _INTEGER64)
     DIM l_resourceLoadingLevel AS _INTEGER64
     l_resourceLoadingLevel = p_resourceLoadingLevel
         jdis = GameInitializedEvent__uset_resourceLoadingLevel((this), (l_resourceLoadingLevel))
         jdis = GameInitializedEvent__uset_level((this), jm_getLevel_0(GameInitializedEvent__uget_resourceLoadingLevel((this))))
         IF (jexc <> 0) THEN
-            GameInitializedEvent__m_setResourceLoadingLevel_1__pO = 0
+            GameInitializedEvent__m_setResourceLoadingLevel_1__pO__xResourceLoadingLevel = 0
             EXIT FUNCTION
         END IF
-    GameInitializedEvent__m_setResourceLoadingLevel_1__pO = 0
+    GameInitializedEvent__m_setResourceLoadingLevel_1__pO__xResourceLoadingLevel = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameInitializedEvent__m_getResourceLoadingLevel_0&& (this AS _INTEGER64)

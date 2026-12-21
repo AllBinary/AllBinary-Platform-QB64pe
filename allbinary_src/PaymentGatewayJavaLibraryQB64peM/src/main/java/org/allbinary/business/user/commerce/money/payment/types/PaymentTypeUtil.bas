@@ -180,15 +180,15 @@ FUNCTION PaymentTypeUtil__new_0&&
     PaymentTypeUtil__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PaymentTypeUtil__m_add_1__pO&& (this AS _INTEGER64, p_paymentType AS _INTEGER64)
+FUNCTION PaymentTypeUtil__m_add_1__pO__xPaymentType&& (this AS _INTEGER64, p_paymentType AS _INTEGER64)
     DIM l_paymentType AS _INTEGER64
     l_paymentType = p_paymentType
-        jdis = jm_add_1__hO(PaymentTypeUtil__uget_paymentTypeVector((this)), (l_paymentType))
+        jdis = jm_add_1__hO__xPaymentType(PaymentTypeUtil__uget_paymentTypeVector((this)), (l_paymentType))
         IF (jexc <> 0) THEN
-            PaymentTypeUtil__m_add_1__pO = 0
+            PaymentTypeUtil__m_add_1__pO__xPaymentType = 0
             EXIT FUNCTION
         END IF
-    PaymentTypeUtil__m_add_1__pO = 0
+    PaymentTypeUtil__m_add_1__pO__xPaymentType = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PaymentTypeUtil__m_get_1__pS&& (this AS _INTEGER64, p_paymentTypeString AS _INTEGER64)
@@ -291,7 +291,7 @@ FUNCTION PaymentTypeUtil__m_initDefault_1__pS&& (this AS _INTEGER64, p_storeName
                 PaymentTypeUtil__m_initDefault_1__pS = 0
                 EXIT FUNCTION
             END IF
-            l_data = jm_get_1__hO(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION(TransformInfoObjectConfigData__s_getInstance_0), jgetf_ENCRYPTED_EXTENSION(TransformInfoObjectConfigData__s_getInstance_0)), (l_abPath))
+            l_data = jm_get_1__hO__xAbPath(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION(TransformInfoObjectConfigData__s_getInstance_0), jgetf_ENCRYPTED_EXTENSION(TransformInfoObjectConfigData__s_getInstance_0)), (l_abPath))
             IF (jexc <> 0) THEN
                 PaymentTypeUtil__m_initDefault_1__pS = 0
                 EXIT FUNCTION
@@ -325,7 +325,7 @@ FUNCTION PaymentTypeUtil__m_initDefault_1__pS&& (this AS _INTEGER64, p_storeName
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_defaultPaymentGatewayNodeValue = DomNodeHelper__s_getTextNodeValue_1__hO((l_defaultPaymentGatewayNode))
+                l_defaultPaymentGatewayNodeValue = DomNodeHelper__s_getTextNodeValue_1__hO__xNode((l_defaultPaymentGatewayNode))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -374,15 +374,15 @@ FUNCTION PaymentTypeUtil__m_getDefault_1__pS&& (this AS _INTEGER64, p_storeName 
     PaymentTypeUtil__m_getDefault_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PaymentTypeUtil__m_isContain_1__pO&& (this AS _INTEGER64, p_paymentType AS _INTEGER64)
+FUNCTION PaymentTypeUtil__m_isContain_1__pO__xPaymentType&& (this AS _INTEGER64, p_paymentType AS _INTEGER64)
     DIM l_paymentType AS _INTEGER64
     l_paymentType = p_paymentType
-        PaymentTypeUtil__m_isContain_1__pO = jm_contains_1__hO(PaymentTypeUtil__uget_paymentTypeVector((this)), (l_paymentType))
+        PaymentTypeUtil__m_isContain_1__pO__xPaymentType = jm_contains_1__hO__xPaymentType(PaymentTypeUtil__uget_paymentTypeVector((this)), (l_paymentType))
         EXIT FUNCTION
-    PaymentTypeUtil__m_isContain_1__pO = 0
+    PaymentTypeUtil__m_isContain_1__pO__xPaymentType = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PaymentTypeUtil__m_difference_1__pO&& (this AS _INTEGER64, p_a_PaymentTypeVector AS _INTEGER64)
+FUNCTION PaymentTypeUtil__m_difference_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_a_PaymentTypeVector AS _INTEGER64)
     DIM l_a_PaymentTypeVector AS _INTEGER64
     DIM l_diff AS _INTEGER64
     DIM l_size AS _INTEGER64
@@ -392,12 +392,12 @@ FUNCTION PaymentTypeUtil__m_difference_1__pO&& (this AS _INTEGER64, p_a_PaymentT
     l_a_PaymentTypeVector = p_a_PaymentTypeVector
         l_diff = BasicArrayListD__new_0
         IF (jexc <> 0) THEN
-            PaymentTypeUtil__m_difference_1__pO = 0
+            PaymentTypeUtil__m_difference_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         l_size = jm_size_0(PaymentTypeUtil__uget_paymentTypeVector((this)))
         IF (jexc <> 0) THEN
-            PaymentTypeUtil__m_difference_1__pO = 0
+            PaymentTypeUtil__m_difference_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         
@@ -415,20 +415,20 @@ FUNCTION PaymentTypeUtil__m_difference_1__pO&& (this AS _INTEGER64, p_a_PaymentT
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jnot(jm_contains_1__hO((l_a_PaymentTypeVector), (l_paymentType))) <> 0) THEN
-                jdis = jm_add_1__hO((l_diff), (l_paymentType))
+            IF (jnot(jm_contains_1__hO__xPaymentType((l_a_PaymentTypeVector), (l_paymentType))) <> 0) THEN
+                jdis = jm_add_1__hO__xPaymentType((l_diff), (l_paymentType))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            PaymentTypeUtil__m_difference_1__pO = 0
+            PaymentTypeUtil__m_difference_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
-        PaymentTypeUtil__m_difference_1__pO = l_diff
+        PaymentTypeUtil__m_difference_1__pO__xBasicArrayList = l_diff
         EXIT FUNCTION
-    PaymentTypeUtil__m_difference_1__pO = 0
+    PaymentTypeUtil__m_difference_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
 

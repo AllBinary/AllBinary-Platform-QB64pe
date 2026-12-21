@@ -97,11 +97,11 @@ FUNCTION VectorInfo__m_getPoints_0&& (this AS _INTEGER64)
     VectorInfo__m_getPoints_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION VectorInfo__m_setPoints_1__pA&& (this AS _INTEGER64, p_points AS _INTEGER64)
+FUNCTION VectorInfo__m_setPoints_1__pA__xintAA&& (this AS _INTEGER64, p_points AS _INTEGER64)
     DIM l_points AS _INTEGER64
     l_points = p_points
         jdis = VectorInfo__uset_points((this), (l_points))
-    VectorInfo__m_setPoints_1__pA = 0
+    VectorInfo__m_setPoints_1__pA__xintAA = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION VectorInfo__m_getTotalFrames_0&& (this AS _INTEGER64)

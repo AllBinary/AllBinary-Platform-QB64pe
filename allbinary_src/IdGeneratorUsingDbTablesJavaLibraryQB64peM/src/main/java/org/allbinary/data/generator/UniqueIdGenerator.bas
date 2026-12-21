@@ -95,7 +95,7 @@ FUNCTION UniqueIdGenerator__m_initialize_1__pI&& (this AS _INTEGER64, p_value AS
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_insert_1__hO(UniqueIdGenerator__uget_idGeneratorEntity((this)), (l_vector))
+            jdis = jm_insert_1__hO__xBasicArrayList(UniqueIdGenerator__uget_idGeneratorEntity((this)), (l_vector))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -147,7 +147,7 @@ FUNCTION UniqueIdGenerator__m_getNext_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_update_2__hSO(UniqueIdGenerator__uget_idGeneratorEntity((this)), UniqueIdGenerator__uget_name((this)), (l_newValue))
+            jdis = jm_update_2__hSO__xString_Long(UniqueIdGenerator__uget_idGeneratorEntity((this)), UniqueIdGenerator__uget_name((this)), (l_newValue))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

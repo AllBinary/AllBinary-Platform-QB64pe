@@ -76,7 +76,7 @@ FUNCTION WorkAreaJPanel__init_4&& (this AS _INTEGER64, p_name AS _INTEGER64, p_d
                 EXIT DO
             END IF
             jdis = WorkAreaJPanel__uset_name((this), (l_name))
-            jdis = jm_initMyComponents_1__hO((this), (l_dimension))
+            jdis = jm_initMyComponents_1__hO__xDimension((this), (l_dimension))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -88,7 +88,7 @@ FUNCTION WorkAreaJPanel__init_4&& (this AS _INTEGER64, p_name AS _INTEGER64, p_d
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_add_1__hO(WorkAreaJPanel__uget_canvasJPanelList((this)), (l_canvasJPanel))
+            jdis = jm_add_1__hO__xCanvasJPanel(WorkAreaJPanel__uget_canvasJPanelList((this)), (l_canvasJPanel))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -97,7 +97,7 @@ FUNCTION WorkAreaJPanel__init_4&& (this AS _INTEGER64, p_name AS _INTEGER64, p_d
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_add_1__hO(WorkAreaJPanel__uget_canvasHolderJPanel((this)), (l_canvasJPanel))
+            jdis = jm_add_1__hO__xComponent(WorkAreaJPanel__uget_canvasHolderJPanel((this)), (l_canvasJPanel))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -158,7 +158,7 @@ FUNCTION WorkAreaJPanel__init_2&& (this AS _INTEGER64, p_workAreaDom AS _INTEGER
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_initMyComponents_1__hO((this), (l_dimension))
+            jdis = jm_initMyComponents_1__hO__xDimension((this), (l_dimension))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -189,7 +189,7 @@ FUNCTION WorkAreaJPanel__init_2&& (this AS _INTEGER64, p_workAreaDom AS _INTEGER
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_add_1__hO(WorkAreaJPanel__uget_canvasJPanelList((this)), (l_canvasJPanel))
+                jdis = jm_add_1__hO__xCanvasJPanel(WorkAreaJPanel__uget_canvasJPanelList((this)), (l_canvasJPanel))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -198,7 +198,7 @@ FUNCTION WorkAreaJPanel__init_2&& (this AS _INTEGER64, p_workAreaDom AS _INTEGER
                 EXIT DO
             END IF
             jdis = WorkAreaJPanel__uset_selectedFrame((this), 0)
-            jdis = jm_add_1__hO(WorkAreaJPanel__uget_canvasHolderJPanel((this)), jm_getCurrentFrame_0((this)))
+            jdis = jm_add_1__hO__xComponent(WorkAreaJPanel__uget_canvasHolderJPanel((this)), jm_getCurrentFrame_0((this)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -243,7 +243,7 @@ FUNCTION WorkAreaJPanel__new_2&& (p_workAreaDom AS _INTEGER64, p_dimension AS _I
     WorkAreaJPanel__new_2 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WorkAreaJPanel__m_initMyComponents_1__pO&& (this AS _INTEGER64, p_dimension AS _INTEGER64)
+FUNCTION WorkAreaJPanel__m_initMyComponents_1__pO__xDimension&& (this AS _INTEGER64, p_dimension AS _INTEGER64)
     DIM l_dimension AS _INTEGER64
     DIM l_gridBagLayout AS _INTEGER64
     DIM l_gridBagConstraints AS _INTEGER64
@@ -251,47 +251,47 @@ FUNCTION WorkAreaJPanel__m_initMyComponents_1__pO&& (this AS _INTEGER64, p_dimen
     l_dimension = p_dimension
         jdis = WorkAreaJPanel__uset_workAreaJTreeJPanel((this), WorkAreaJTreeJPanel__new_1(WorkAreaJPanel__uget_name((this))))
         IF (jexc <> 0) THEN
-            WorkAreaJPanel__m_initMyComponents_1__pO = 0
+            WorkAreaJPanel__m_initMyComponents_1__pO__xDimension = 0
             EXIT FUNCTION
         END IF
         jdis = WorkAreaJPanel__uset_canvasHolderJPanel((this), JPanel__new_0)
         IF (jexc <> 0) THEN
-            WorkAreaJPanel__m_initMyComponents_1__pO = 0
+            WorkAreaJPanel__m_initMyComponents_1__pO__xDimension = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setSize_1__hO(WorkAreaJPanel__uget_canvasHolderJPanel((this)), (l_dimension))
+        jdis = jm_setSize_1__hO__xDimension(WorkAreaJPanel__uget_canvasHolderJPanel((this)), (l_dimension))
         IF (jexc <> 0) THEN
-            WorkAreaJPanel__m_initMyComponents_1__pO = 0
+            WorkAreaJPanel__m_initMyComponents_1__pO__xDimension = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setLayout_1__hO(WorkAreaJPanel__uget_canvasHolderJPanel((this)), GridLayout__new_2(1, 1))
+        jdis = jm_setLayout_1__hO__xGridLayout(WorkAreaJPanel__uget_canvasHolderJPanel((this)), GridLayout__new_2(1, 1))
         IF (jexc <> 0) THEN
-            WorkAreaJPanel__m_initMyComponents_1__pO = 0
+            WorkAreaJPanel__m_initMyComponents_1__pO__xDimension = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setSize_1__hO((this), (l_dimension))
+        jdis = jm_setSize_1__hO__xDimension((this), (l_dimension))
         IF (jexc <> 0) THEN
-            WorkAreaJPanel__m_initMyComponents_1__pO = 0
+            WorkAreaJPanel__m_initMyComponents_1__pO__xDimension = 0
             EXIT FUNCTION
         END IF
         jdis = WorkAreaJPanel__uset_canvasJPanelList((this), LinkedList__new_0)
         IF (jexc <> 0) THEN
-            WorkAreaJPanel__m_initMyComponents_1__pO = 0
+            WorkAreaJPanel__m_initMyComponents_1__pO__xDimension = 0
             EXIT FUNCTION
         END IF
         l_gridBagLayout = GridBagLayout__new_0
         IF (jexc <> 0) THEN
-            WorkAreaJPanel__m_initMyComponents_1__pO = 0
+            WorkAreaJPanel__m_initMyComponents_1__pO__xDimension = 0
             EXIT FUNCTION
         END IF
         l_gridBagConstraints = GridBagConstraints__new_0
         IF (jexc <> 0) THEN
-            WorkAreaJPanel__m_initMyComponents_1__pO = 0
+            WorkAreaJPanel__m_initMyComponents_1__pO__xDimension = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setLayout_1__hO(WorkAreaJPanel__uget_innerJPanel((this)), (l_gridBagLayout))
+        jdis = jm_setLayout_1__hO__xGridBagLayout(WorkAreaJPanel__uget_innerJPanel((this)), (l_gridBagLayout))
         IF (jexc <> 0) THEN
-            WorkAreaJPanel__m_initMyComponents_1__pO = 0
+            WorkAreaJPanel__m_initMyComponents_1__pO__xDimension = 0
             EXIT FUNCTION
         END IF
         jdis = jsetf_gridx((l_gridBagConstraints), 0)
@@ -302,22 +302,22 @@ FUNCTION WorkAreaJPanel__m_initMyComponents_1__pO&& (this AS _INTEGER64, p_dimen
         jdis = jsetf_weighty((l_gridBagConstraints), jd(0.05#))
         l_toolJPanel = ToolJPanel__new_0
         IF (jexc <> 0) THEN
-            WorkAreaJPanel__m_initMyComponents_1__pO = 0
+            WorkAreaJPanel__m_initMyComponents_1__pO__xDimension = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setConstraints_2__hOO((l_gridBagLayout), (l_toolJPanel), (l_gridBagConstraints))
+        jdis = jm_setConstraints_2__hOO__xToolJPanel_GridBagConstraints((l_gridBagLayout), (l_toolJPanel), (l_gridBagConstraints))
         IF (jexc <> 0) THEN
-            WorkAreaJPanel__m_initMyComponents_1__pO = 0
+            WorkAreaJPanel__m_initMyComponents_1__pO__xDimension = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_add_1__hO(WorkAreaJPanel__uget_innerJPanel((this)), (l_toolJPanel))
+        jdis = jm_add_1__hO__xToolJPanel(WorkAreaJPanel__uget_innerJPanel((this)), (l_toolJPanel))
         IF (jexc <> 0) THEN
-            WorkAreaJPanel__m_initMyComponents_1__pO = 0
+            WorkAreaJPanel__m_initMyComponents_1__pO__xDimension = 0
             EXIT FUNCTION
         END IF
         l_gridBagConstraints = GridBagConstraints__new_0
         IF (jexc <> 0) THEN
-            WorkAreaJPanel__m_initMyComponents_1__pO = 0
+            WorkAreaJPanel__m_initMyComponents_1__pO__xDimension = 0
             EXIT FUNCTION
         END IF
         jdis = jsetf_gridx((l_gridBagConstraints), 1)
@@ -328,17 +328,17 @@ FUNCTION WorkAreaJPanel__m_initMyComponents_1__pO&& (this AS _INTEGER64, p_dimen
         jdis = jsetf_weighty((l_gridBagConstraints), 1)
         jdis = jm_setConstraints_2__hOO((l_gridBagLayout), WorkAreaJPanel__uget_canvasHolderJPanel((this)), (l_gridBagConstraints))
         IF (jexc <> 0) THEN
-            WorkAreaJPanel__m_initMyComponents_1__pO = 0
+            WorkAreaJPanel__m_initMyComponents_1__pO__xDimension = 0
             EXIT FUNCTION
         END IF
         jdis = jm_add_1__hO(WorkAreaJPanel__uget_innerJPanel((this)), WorkAreaJPanel__uget_canvasHolderJPanel((this)))
         IF (jexc <> 0) THEN
-            WorkAreaJPanel__m_initMyComponents_1__pO = 0
+            WorkAreaJPanel__m_initMyComponents_1__pO__xDimension = 0
             EXIT FUNCTION
         END IF
         l_gridBagConstraints = GridBagConstraints__new_0
         IF (jexc <> 0) THEN
-            WorkAreaJPanel__m_initMyComponents_1__pO = 0
+            WorkAreaJPanel__m_initMyComponents_1__pO__xDimension = 0
             EXIT FUNCTION
         END IF
         jdis = jsetf_gridx((l_gridBagConstraints), 8)
@@ -349,25 +349,25 @@ FUNCTION WorkAreaJPanel__m_initMyComponents_1__pO&& (this AS _INTEGER64, p_dimen
         jdis = jsetf_weighty((l_gridBagConstraints), jd(0.1#))
         jdis = WorkAreaJPanel__uset_propertiesJPanel((this), PropertiesJPanel__new_0)
         IF (jexc <> 0) THEN
-            WorkAreaJPanel__m_initMyComponents_1__pO = 0
+            WorkAreaJPanel__m_initMyComponents_1__pO__xDimension = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setConstraints_2__hOO((l_gridBagLayout), WorkAreaJPanel__uget_propertiesJPanel((this)), (l_gridBagConstraints))
         IF (jexc <> 0) THEN
-            WorkAreaJPanel__m_initMyComponents_1__pO = 0
+            WorkAreaJPanel__m_initMyComponents_1__pO__xDimension = 0
             EXIT FUNCTION
         END IF
         jdis = jm_add_1__hO(WorkAreaJPanel__uget_innerJPanel((this)), WorkAreaJPanel__uget_propertiesJPanel((this)))
         IF (jexc <> 0) THEN
-            WorkAreaJPanel__m_initMyComponents_1__pO = 0
+            WorkAreaJPanel__m_initMyComponents_1__pO__xDimension = 0
             EXIT FUNCTION
         END IF
-        jdis = MyCanvasEventService__s_addListener_1__hO((this))
+        jdis = MyCanvasEventService__s_addListener_1__hO__xMyCanvasEventListener((this))
         IF (jexc <> 0) THEN
-            WorkAreaJPanel__m_initMyComponents_1__pO = 0
+            WorkAreaJPanel__m_initMyComponents_1__pO__xDimension = 0
             EXIT FUNCTION
         END IF
-    WorkAreaJPanel__m_initMyComponents_1__pO = 0
+    WorkAreaJPanel__m_initMyComponents_1__pO__xDimension = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION WorkAreaJPanel__m_getCanvasHashMap_0&& (this AS _INTEGER64)
@@ -454,7 +454,7 @@ FUNCTION WorkAreaJPanel__m_disableCanvas_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION WorkAreaJPanel__m_enableCanvas_0&& (this AS _INTEGER64)
-        jdis = jm_add_1__hO(WorkAreaJPanel__uget_canvasHolderJPanel((this)), jm_getCurrentFrame_0((this)))
+        jdis = jm_add_1__hO__xComponent(WorkAreaJPanel__uget_canvasHolderJPanel((this)), jm_getCurrentFrame_0((this)))
         IF (jexc <> 0) THEN
             WorkAreaJPanel__m_enableCanvas_0 = 0
             EXIT FUNCTION
@@ -540,25 +540,25 @@ FUNCTION WorkAreaJPanel__m_getCurrentFrame_0&& (this AS _INTEGER64)
     WorkAreaJPanel__m_getCurrentFrame_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WorkAreaJPanel__m_initDuplicate_1__pO&& (this AS _INTEGER64, p_newCanvasJPanel AS _INTEGER64)
+FUNCTION WorkAreaJPanel__m_initDuplicate_1__pO__xCanvasJPanel&& (this AS _INTEGER64, p_newCanvasJPanel AS _INTEGER64)
     DIM l_newCanvasJPanel AS _INTEGER64
     l_newCanvasJPanel = p_newCanvasJPanel
         IF (l_newCanvasJPanel <> 0) THEN
-            jdis = jm_add_1__hO(WorkAreaJPanel__uget_canvasJPanelList((this)), (l_newCanvasJPanel))
+            jdis = jm_add_1__hO__xCanvasJPanel(WorkAreaJPanel__uget_canvasJPanelList((this)), (l_newCanvasJPanel))
             IF (jexc <> 0) THEN
-                WorkAreaJPanel__m_initDuplicate_1__pO = 0
+                WorkAreaJPanel__m_initDuplicate_1__pO__xCanvasJPanel = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_select_1__hI((this), ji((jm_size_0(WorkAreaJPanel__uget_canvasJPanelList((this))) - 1)))
             IF (jexc <> 0) THEN
-                WorkAreaJPanel__m_initDuplicate_1__pO = 0
+                WorkAreaJPanel__m_initDuplicate_1__pO__xCanvasJPanel = 0
                 EXIT FUNCTION
             END IF
         END IF
-    WorkAreaJPanel__m_initDuplicate_1__pO = 0
+    WorkAreaJPanel__m_initDuplicate_1__pO__xCanvasJPanel = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WorkAreaJPanel__m_duplicate_1__pO&& (this AS _INTEGER64, p_treeNode AS _INTEGER64)
+FUNCTION WorkAreaJPanel__m_duplicate_1__pO__xMutableTreeNode&& (this AS _INTEGER64, p_treeNode AS _INTEGER64)
     DIM l_treeNode AS _INTEGER64
     DIM l_canvasJPanelHashMap AS _INTEGER64
     DIM l_frameInteger AS _INTEGER64
@@ -566,27 +566,27 @@ FUNCTION WorkAreaJPanel__m_duplicate_1__pO&& (this AS _INTEGER64, p_treeNode AS 
     l_treeNode = p_treeNode
         l_canvasJPanelHashMap = jm_getCanvasHashMap_0((this))
         IF (jexc <> 0) THEN
-            WorkAreaJPanel__m_duplicate_1__pO = 0
+            WorkAreaJPanel__m_duplicate_1__pO__xMutableTreeNode = 0
             EXIT FUNCTION
         END IF
-        IF (jm_containsKey_1__hO((l_canvasJPanelHashMap), (l_treeNode)) <> 0) THEN
-            l_frameInteger = jm_get_1__hO((l_canvasJPanelHashMap), (l_treeNode))
+        IF (jm_containsKey_1__hO__xMutableTreeNode((l_canvasJPanelHashMap), (l_treeNode)) <> 0) THEN
+            l_frameInteger = jm_get_1__hO__xMutableTreeNode((l_canvasJPanelHashMap), (l_treeNode))
             IF (jexc <> 0) THEN
-                WorkAreaJPanel__m_duplicate_1__pO = 0
+                WorkAreaJPanel__m_duplicate_1__pO__xMutableTreeNode = 0
                 EXIT FUNCTION
             END IF
             l_canvasJPanel = jm_get_1__hI(WorkAreaJPanel__uget_canvasJPanelList((this)), jm_intValue_0((l_frameInteger)))
             IF (jexc <> 0) THEN
-                WorkAreaJPanel__m_duplicate_1__pO = 0
+                WorkAreaJPanel__m_duplicate_1__pO__xMutableTreeNode = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_initDuplicate_1__hU((this), jm_duplicate_0((l_canvasJPanel)))
             IF (jexc <> 0) THEN
-                WorkAreaJPanel__m_duplicate_1__pO = 0
+                WorkAreaJPanel__m_duplicate_1__pO__xMutableTreeNode = 0
                 EXIT FUNCTION
             END IF
         END IF
-    WorkAreaJPanel__m_duplicate_1__pO = 0
+    WorkAreaJPanel__m_duplicate_1__pO__xMutableTreeNode = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION WorkAreaJPanel__m_autoRotate_2__pII&& (this AS _INTEGER64, p_increments AS _INTEGER64, p_totalAngle AS _INTEGER64)
@@ -623,7 +623,7 @@ FUNCTION WorkAreaJPanel__m_autoRotate_2__pII&& (this AS _INTEGER64, p_increments
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_initDuplicate_1__hO((this), (l_newCanvasJPanel))
+            jdis = jm_initDuplicate_1__hO__xCanvasJPanel((this), (l_newCanvasJPanel))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -682,7 +682,7 @@ FUNCTION WorkAreaJPanel__m_autoExplode_2__pII&& (this AS _INTEGER64, p_numberOfF
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_initDuplicate_1__hO((this), (l_newCanvasJPanel))
+            jdis = jm_initDuplicate_1__hO__xCanvasJPanel((this), (l_newCanvasJPanel))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -712,7 +712,7 @@ FUNCTION WorkAreaJPanel__m_autoMirror_0&& (this AS _INTEGER64)
             WorkAreaJPanel__m_autoMirror_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_initDuplicate_1__hO((this), (l_newCanvasJPanel))
+        jdis = jm_initDuplicate_1__hO__xCanvasJPanel((this), (l_newCanvasJPanel))
         IF (jexc <> 0) THEN
             WorkAreaJPanel__m_autoMirror_0 = 0
             EXIT FUNCTION
@@ -736,7 +736,7 @@ FUNCTION WorkAreaJPanel__m_select_1__pI&& (this AS _INTEGER64, p_index AS _INTEG
                     WorkAreaJPanel__m_select_1__pI = 0
                     EXIT FUNCTION
                 END IF
-                jdis = jm_add_1__hO(WorkAreaJPanel__uget_canvasHolderJPanel((this)), (l_canvasJPanel))
+                jdis = jm_add_1__hO__xCanvasJPanel(WorkAreaJPanel__uget_canvasHolderJPanel((this)), (l_canvasJPanel))
                 IF (jexc <> 0) THEN
                     WorkAreaJPanel__m_select_1__pI = 0
                     EXIT FUNCTION
@@ -762,29 +762,29 @@ FUNCTION WorkAreaJPanel__m_select_1__pI&& (this AS _INTEGER64, p_index AS _INTEG
     WorkAreaJPanel__m_select_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WorkAreaJPanel__m_select_1__pO&& (this AS _INTEGER64, p_treeNode AS _INTEGER64)
+FUNCTION WorkAreaJPanel__m_select_1__pO__xMutableTreeNode&& (this AS _INTEGER64, p_treeNode AS _INTEGER64)
     DIM l_treeNode AS _INTEGER64
     DIM l_canvasJPanelHashMap AS _INTEGER64
     DIM l_frameInteger AS _INTEGER64
     l_treeNode = p_treeNode
         l_canvasJPanelHashMap = jm_getCanvasHashMap_0((this))
         IF (jexc <> 0) THEN
-            WorkAreaJPanel__m_select_1__pO = 0
+            WorkAreaJPanel__m_select_1__pO__xMutableTreeNode = 0
             EXIT FUNCTION
         END IF
-        l_frameInteger = jm_get_1__hO((l_canvasJPanelHashMap), (l_treeNode))
+        l_frameInteger = jm_get_1__hO__xMutableTreeNode((l_canvasJPanelHashMap), (l_treeNode))
         IF (jexc <> 0) THEN
-            WorkAreaJPanel__m_select_1__pO = 0
+            WorkAreaJPanel__m_select_1__pO__xMutableTreeNode = 0
             EXIT FUNCTION
         END IF
         IF (l_frameInteger <> 0) THEN
             jdis = jm_select_1__hI((this), jm_intValue_0((l_frameInteger)))
             IF (jexc <> 0) THEN
-                WorkAreaJPanel__m_select_1__pO = 0
+                WorkAreaJPanel__m_select_1__pO__xMutableTreeNode = 0
                 EXIT FUNCTION
             END IF
         END IF
-    WorkAreaJPanel__m_select_1__pO = 0
+    WorkAreaJPanel__m_select_1__pO__xMutableTreeNode = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION WorkAreaJPanel__s_getDocument_0&&
@@ -823,7 +823,7 @@ FUNCTION WorkAreaJPanel__m_toDocument_0&& (this AS _INTEGER64)
             WorkAreaJPanel__m_toDocument_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hO((l_nameNode), (l_nameTextNode))
+        jdis = jm_appendChild_1__hO__xNode((l_nameNode), (l_nameTextNode))
         IF (jexc <> 0) THEN
             WorkAreaJPanel__m_toDocument_0 = 0
             EXIT FUNCTION
@@ -862,17 +862,17 @@ FUNCTION WorkAreaJPanel__m_toDocument_0&& (this AS _INTEGER64)
             WorkAreaJPanel__m_toDocument_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hO((l_workAreaNode), (l_nameNode))
+        jdis = jm_appendChild_1__hO__xNode((l_workAreaNode), (l_nameNode))
         IF (jexc <> 0) THEN
             WorkAreaJPanel__m_toDocument_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hO((l_workAreaNode), (l_framesNode))
+        jdis = jm_appendChild_1__hO__xNode((l_workAreaNode), (l_framesNode))
         IF (jexc <> 0) THEN
             WorkAreaJPanel__m_toDocument_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hO(WorkAreaJPanel__sget_document, (l_workAreaNode))
+        jdis = jm_appendChild_1__hO__xNode(WorkAreaJPanel__sget_document, (l_workAreaNode))
         IF (jexc <> 0) THEN
             WorkAreaJPanel__m_toDocument_0 = 0
             EXIT FUNCTION
@@ -888,12 +888,12 @@ FUNCTION WorkAreaJPanel__m_initComponents_0&& (this AS _INTEGER64)
             WorkAreaJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = WorkAreaJPanel__u_setLayout_1__hO((this), GridLayout__new_2(1, 1))
+        jdis = WorkAreaJPanel__u_setLayout_1__hO__xGridLayout((this), GridLayout__new_2(1, 1))
         IF (jexc <> 0) THEN
             WorkAreaJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addKeyListener_1__hO(WorkAreaJPanel__uget_innerJPanel((this)), WorkAreaJPanel_1__new_1((this)))
+        jdis = jm_addKeyListener_1__hO__xKeyAdapter(WorkAreaJPanel__uget_innerJPanel((this)), WorkAreaJPanel_1__new_1((this)))
         IF (jexc <> 0) THEN
             WorkAreaJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -906,125 +906,125 @@ FUNCTION WorkAreaJPanel__m_initComponents_0&& (this AS _INTEGER64)
     WorkAreaJPanel__m_initComponents_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WorkAreaJPanel__m_innerJPanelKeyReleased_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION WorkAreaJPanel__m_innerJPanelKeyReleased_1__pO__xAwtKeyEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
         jdis = jm_setStatus_1__hS(StatusFactory__s_getInstance_0, jr_str("Key Pressed1"))
         IF (jexc <> 0) THEN
-            WorkAreaJPanel__m_innerJPanelKeyReleased_1__pO = 0
+            WorkAreaJPanel__m_innerJPanelKeyReleased_1__pO__xAwtKeyEvent = 0
             EXIT FUNCTION
         END IF
-    WorkAreaJPanel__m_innerJPanelKeyReleased_1__pO = 0
+    WorkAreaJPanel__m_innerJPanelKeyReleased_1__pO__xAwtKeyEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WorkAreaJPanel__m_innerJPanelKeyPressed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION WorkAreaJPanel__m_innerJPanelKeyPressed_1__pO__xAwtKeyEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
         jdis = jm_setStatus_1__hS(StatusFactory__s_getInstance_0, jr_str("Key Pressed2"))
         IF (jexc <> 0) THEN
-            WorkAreaJPanel__m_innerJPanelKeyPressed_1__pO = 0
+            WorkAreaJPanel__m_innerJPanelKeyPressed_1__pO__xAwtKeyEvent = 0
             EXIT FUNCTION
         END IF
-    WorkAreaJPanel__m_innerJPanelKeyPressed_1__pO = 0
+    WorkAreaJPanel__m_innerJPanelKeyPressed_1__pO__xAwtKeyEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WorkAreaJPanel__m_innerJPanelKeyTyped_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION WorkAreaJPanel__m_innerJPanelKeyTyped_1__pO__xAwtKeyEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
         jdis = jm_setStatus_1__hS(StatusFactory__s_getInstance_0, jr_str("Key Pressed3"))
         IF (jexc <> 0) THEN
-            WorkAreaJPanel__m_innerJPanelKeyTyped_1__pO = 0
+            WorkAreaJPanel__m_innerJPanelKeyTyped_1__pO__xAwtKeyEvent = 0
             EXIT FUNCTION
         END IF
-    WorkAreaJPanel__m_innerJPanelKeyTyped_1__pO = 0
+    WorkAreaJPanel__m_innerJPanelKeyTyped_1__pO__xAwtKeyEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WorkAreaJPanel__m_keyPressed_1__pO&& (this AS _INTEGER64, p_keyEvent AS _INTEGER64)
+FUNCTION WorkAreaJPanel__m_keyPressed_1__pO__xAwtKeyEvent&& (this AS _INTEGER64, p_keyEvent AS _INTEGER64)
     DIM l_keyEvent AS _INTEGER64
     l_keyEvent = p_keyEvent
-        jdis = jm_keyPressed_1__hO(jm_getCurrentFrame_0((this)), (l_keyEvent))
+        jdis = jm_keyPressed_1__hO__xAwtKeyEvent(jm_getCurrentFrame_0((this)), (l_keyEvent))
         IF (jexc <> 0) THEN
-            WorkAreaJPanel__m_keyPressed_1__pO = 0
+            WorkAreaJPanel__m_keyPressed_1__pO__xAwtKeyEvent = 0
             EXIT FUNCTION
         END IF
-    WorkAreaJPanel__m_keyPressed_1__pO = 0
+    WorkAreaJPanel__m_keyPressed_1__pO__xAwtKeyEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WorkAreaJPanel__m_keyReleased_1__pO&& (this AS _INTEGER64, p_keyEvent AS _INTEGER64)
+FUNCTION WorkAreaJPanel__m_keyReleased_1__pO__xAwtKeyEvent&& (this AS _INTEGER64, p_keyEvent AS _INTEGER64)
     DIM l_keyEvent AS _INTEGER64
     l_keyEvent = p_keyEvent
-    WorkAreaJPanel__m_keyReleased_1__pO = 0
+    WorkAreaJPanel__m_keyReleased_1__pO__xAwtKeyEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WorkAreaJPanel__m_keyTyped_1__pO&& (this AS _INTEGER64, p_keyEvent AS _INTEGER64)
+FUNCTION WorkAreaJPanel__m_keyTyped_1__pO__xAwtKeyEvent&& (this AS _INTEGER64, p_keyEvent AS _INTEGER64)
     DIM l_keyEvent AS _INTEGER64
     l_keyEvent = p_keyEvent
-    WorkAreaJPanel__m_keyTyped_1__pO = 0
+    WorkAreaJPanel__m_keyTyped_1__pO__xAwtKeyEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WorkAreaJPanel__m_delete_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION WorkAreaJPanel__m_delete_1__pO__xMyCanvasEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     DIM l_canvasJPanelHashMap AS _INTEGER64
     DIM l_frameInt AS _INTEGER64
     l_evt = p_evt
         l_canvasJPanelHashMap = jm_getCanvasHashMap_0((this))
         IF (jexc <> 0) THEN
-            WorkAreaJPanel__m_delete_1__pO = 0
+            WorkAreaJPanel__m_delete_1__pO__xMyCanvasEvent = 0
             EXIT FUNCTION
         END IF
         IF (jm_containsKey_1__hU((l_canvasJPanelHashMap), jm_getTreeNode_0((l_evt))) <> 0) THEN
             jdis = jm_removeAll_0(WorkAreaJPanel__uget_canvasHolderJPanel((this)))
             IF (jexc <> 0) THEN
-                WorkAreaJPanel__m_delete_1__pO = 0
+                WorkAreaJPanel__m_delete_1__pO__xMyCanvasEvent = 0
                 EXIT FUNCTION
             END IF
             l_frameInt = jm_get_1__hU((l_canvasJPanelHashMap), jm_getTreeNode_0((l_evt)))
             IF (jexc <> 0) THEN
-                WorkAreaJPanel__m_delete_1__pO = 0
+                WorkAreaJPanel__m_delete_1__pO__xMyCanvasEvent = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_removeAt_1(WorkAreaJPanel__uget_canvasJPanelList((this)), jm_intValue_0((l_frameInt)))
             IF (jexc <> 0) THEN
-                WorkAreaJPanel__m_delete_1__pO = 0
+                WorkAreaJPanel__m_delete_1__pO__xMyCanvasEvent = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_select_1__hI((this), jm_intValue_0((l_frameInt)))
             IF (jexc <> 0) THEN
-                WorkAreaJPanel__m_delete_1__pO = 0
+                WorkAreaJPanel__m_delete_1__pO__xMyCanvasEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
-    WorkAreaJPanel__m_delete_1__pO = 0
+    WorkAreaJPanel__m_delete_1__pO__xMyCanvasEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WorkAreaJPanel__m_duplicate_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION WorkAreaJPanel__m_duplicate_1__pO__xMyCanvasEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
         jdis = jm_duplicate_1__hU((this), jm_getTreeNode_0((l_evt)))
         IF (jexc <> 0) THEN
-            WorkAreaJPanel__m_duplicate_1__pO = 0
+            WorkAreaJPanel__m_duplicate_1__pO__xMyCanvasEvent = 0
             EXIT FUNCTION
         END IF
-    WorkAreaJPanel__m_duplicate_1__pO = 0
+    WorkAreaJPanel__m_duplicate_1__pO__xMyCanvasEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WorkAreaJPanel__m_select_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION WorkAreaJPanel__m_select_1__pO__xMyCanvasEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
         jdis = jm_select_1__hU((this), jm_getTreeNode_0((l_evt)))
         IF (jexc <> 0) THEN
-            WorkAreaJPanel__m_select_1__pO = 0
+            WorkAreaJPanel__m_select_1__pO__xMyCanvasEvent = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setStatus_1__hS(StatusFactory__s_getInstance_0, jr_str("Frame Selected"))
         IF (jexc <> 0) THEN
-            WorkAreaJPanel__m_select_1__pO = 0
+            WorkAreaJPanel__m_select_1__pO__xMyCanvasEvent = 0
             EXIT FUNCTION
         END IF
-    WorkAreaJPanel__m_select_1__pO = 0
+    WorkAreaJPanel__m_select_1__pO__xMyCanvasEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WorkAreaJPanel__m_rotate_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION WorkAreaJPanel__m_rotate_1__pO__xMyCanvasEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     DIM l_canvasJPanelHashMap AS _INTEGER64
     DIM l_treeNode AS _INTEGER64
@@ -1033,64 +1033,64 @@ FUNCTION WorkAreaJPanel__m_rotate_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER
     l_evt = p_evt
         l_canvasJPanelHashMap = jm_getCanvasHashMap_0((this))
         IF (jexc <> 0) THEN
-            WorkAreaJPanel__m_rotate_1__pO = 0
+            WorkAreaJPanel__m_rotate_1__pO__xMyCanvasEvent = 0
             EXIT FUNCTION
         END IF
         l_treeNode = jm_getTreeNode_0((l_evt))
         IF (jexc <> 0) THEN
-            WorkAreaJPanel__m_rotate_1__pO = 0
+            WorkAreaJPanel__m_rotate_1__pO__xMyCanvasEvent = 0
             EXIT FUNCTION
         END IF
         l_frameInt = jm_get_1__hU((l_canvasJPanelHashMap), jm_getTreeNode_0((l_evt)))
         IF (jexc <> 0) THEN
-            WorkAreaJPanel__m_rotate_1__pO = 0
+            WorkAreaJPanel__m_rotate_1__pO__xMyCanvasEvent = 0
             EXIT FUNCTION
         END IF
         l_canvasJPanel = jm_get_1__hI(WorkAreaJPanel__uget_canvasJPanelList((this)), jm_intValue_0((l_frameInt)))
         IF (jexc <> 0) THEN
-            WorkAreaJPanel__m_rotate_1__pO = 0
+            WorkAreaJPanel__m_rotate_1__pO__xMyCanvasEvent = 0
             EXIT FUNCTION
         END IF
         IF (l_canvasJPanel <> 0) THEN
             jdis = jm_addAngle_1__hD((l_canvasJPanel), jm_getAngle_0((l_evt)))
             IF (jexc <> 0) THEN
-                WorkAreaJPanel__m_rotate_1__pO = 0
+                WorkAreaJPanel__m_rotate_1__pO__xMyCanvasEvent = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_select_1__hI((this), jm_intValue_0((l_frameInt)))
             IF (jexc <> 0) THEN
-                WorkAreaJPanel__m_rotate_1__pO = 0
+                WorkAreaJPanel__m_rotate_1__pO__xMyCanvasEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
         jdis = jm_setStatus_1__hS(StatusFactory__s_getInstance_0, jr_str("Canvas Rotated"))
         IF (jexc <> 0) THEN
-            WorkAreaJPanel__m_rotate_1__pO = 0
+            WorkAreaJPanel__m_rotate_1__pO__xMyCanvasEvent = 0
             EXIT FUNCTION
         END IF
-    WorkAreaJPanel__m_rotate_1__pO = 0
+    WorkAreaJPanel__m_rotate_1__pO__xMyCanvasEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WorkAreaJPanel__m_explode_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION WorkAreaJPanel__m_explode_1__pO__xMyCanvasEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
         jdis = jm_explodeAll_0((this))
         IF (jexc <> 0) THEN
-            WorkAreaJPanel__m_explode_1__pO = 0
+            WorkAreaJPanel__m_explode_1__pO__xMyCanvasEvent = 0
             EXIT FUNCTION
         END IF
-    WorkAreaJPanel__m_explode_1__pO = 0
+    WorkAreaJPanel__m_explode_1__pO__xMyCanvasEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WorkAreaJPanel__m_autoExplode_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION WorkAreaJPanel__m_autoExplode_1__pO__xMyCanvasEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
         jdis = jm_autoExplode_2__hII((this), 10, 0)
         IF (jexc <> 0) THEN
-            WorkAreaJPanel__m_autoExplode_1__pO = 0
+            WorkAreaJPanel__m_autoExplode_1__pO__xMyCanvasEvent = 0
             EXIT FUNCTION
         END IF
-    WorkAreaJPanel__m_autoExplode_1__pO = 0
+    WorkAreaJPanel__m_autoExplode_1__pO__xMyCanvasEvent = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION WorkAreaJPanel__m_center_0&& (this AS _INTEGER64)
@@ -1108,15 +1108,15 @@ FUNCTION WorkAreaJPanel__m_center_0&& (this AS _INTEGER64)
     WorkAreaJPanel__m_center_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WorkAreaJPanel__m_center_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION WorkAreaJPanel__m_center_1__pO__xMyCanvasEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
         jdis = jm_center_0((this))
         IF (jexc <> 0) THEN
-            WorkAreaJPanel__m_center_1__pO = 0
+            WorkAreaJPanel__m_center_1__pO__xMyCanvasEvent = 0
             EXIT FUNCTION
         END IF
-    WorkAreaJPanel__m_center_1__pO = 0
+    WorkAreaJPanel__m_center_1__pO__xMyCanvasEvent = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION WorkAreaJPanel__m_run_0&& (this AS _INTEGER64)
@@ -1212,37 +1212,37 @@ FUNCTION WorkAreaJPanel_1__new_1&& (p_jouter AS _INTEGER64)
     WorkAreaJPanel_1__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WorkAreaJPanel_1__m_keyTyped_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION WorkAreaJPanel_1__m_keyTyped_1__pO__xAwtKeyEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = WorkAreaJPanel_1__u_innerJPanelKeyTyped_1__hU((this), (l_evt))
+                jdis = WorkAreaJPanel_1__u_innerJPanelKeyTyped_1__hU__xAwtKeyEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    WorkAreaJPanel_1__m_keyTyped_1__pO = 0
+                    WorkAreaJPanel_1__m_keyTyped_1__pO__xAwtKeyEvent = 0
                     EXIT FUNCTION
                 END IF
-    WorkAreaJPanel_1__m_keyTyped_1__pO = 0
+    WorkAreaJPanel_1__m_keyTyped_1__pO__xAwtKeyEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WorkAreaJPanel_1__m_keyPressed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION WorkAreaJPanel_1__m_keyPressed_1__pO__xAwtKeyEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = WorkAreaJPanel_1__u_innerJPanelKeyPressed_1__hU((this), (l_evt))
+                jdis = WorkAreaJPanel_1__u_innerJPanelKeyPressed_1__hU__xAwtKeyEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    WorkAreaJPanel_1__m_keyPressed_1__pO = 0
+                    WorkAreaJPanel_1__m_keyPressed_1__pO__xAwtKeyEvent = 0
                     EXIT FUNCTION
                 END IF
-    WorkAreaJPanel_1__m_keyPressed_1__pO = 0
+    WorkAreaJPanel_1__m_keyPressed_1__pO__xAwtKeyEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WorkAreaJPanel_1__m_keyReleased_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION WorkAreaJPanel_1__m_keyReleased_1__pO__xAwtKeyEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = WorkAreaJPanel_1__u_innerJPanelKeyReleased_1__hU((this), (l_evt))
+                jdis = WorkAreaJPanel_1__u_innerJPanelKeyReleased_1__hU__xAwtKeyEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    WorkAreaJPanel_1__m_keyReleased_1__pO = 0
+                    WorkAreaJPanel_1__m_keyReleased_1__pO__xAwtKeyEvent = 0
                     EXIT FUNCTION
                 END IF
-    WorkAreaJPanel_1__m_keyReleased_1__pO = 0
+    WorkAreaJPanel_1__m_keyReleased_1__pO__xAwtKeyEvent = 0
     EXIT FUNCTION
 END FUNCTION
 

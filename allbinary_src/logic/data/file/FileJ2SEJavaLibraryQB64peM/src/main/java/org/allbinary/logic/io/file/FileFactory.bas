@@ -79,14 +79,14 @@ FUNCTION FileFactory__m_getInstance_1__pS&& (this AS _INTEGER64, p_filePath AS _
     FileFactory__m_getInstance_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION FileFactory__m_getInstance_2__pOS&& (this AS _INTEGER64, p_file AS _INTEGER64, p_childFilePath AS _INTEGER64)
+FUNCTION FileFactory__m_getInstance_2__pOS__xAbFile_String&& (this AS _INTEGER64, p_file AS _INTEGER64, p_childFilePath AS _INTEGER64)
     DIM l_file AS _INTEGER64
     DIM l_childFilePath AS _INTEGER64
     l_file = p_file
     l_childFilePath = p_childFilePath
-        FileFactory__m_getInstance_2__pOS = AbFile__s_createAbFileWithChild_2__hOS((l_file), (l_childFilePath))
+        FileFactory__m_getInstance_2__pOS__xAbFile_String = AbFile__s_createAbFileWithChild_2__hOS__xAbFile_String((l_file), (l_childFilePath))
         EXIT FUNCTION
-    FileFactory__m_getInstance_2__pOS = 0
+    FileFactory__m_getInstance_2__pOS__xAbFile_String = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION FileFactory__m_isFile_1__pS&& (this AS _INTEGER64, p_path AS _INTEGER64)

@@ -76,7 +76,7 @@ FUNCTION PreLogUtil__s_put_3__pSOS&& (p_specialMessage AS _INTEGER64, p_anyType 
     l_specialMessage = p_specialMessage
     l_anyType = p_anyType
     l_functionName = p_functionName
-        l_className = PreLogUtil__s_getClassName_1__hO((l_anyType))
+        l_className = PreLogUtil__s_getClassName_1__hO__xAny((l_anyType))
         IF (jexc <> 0) THEN
             PreLogUtil__s_put_3__pSOS = 0
             EXIT FUNCTION
@@ -88,7 +88,7 @@ FUNCTION PreLogUtil__s_put_3__pSOS&& (p_specialMessage AS _INTEGER64, p_anyType 
                 EXIT FUNCTION
             END IF
         END IF
-        l_className = jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, (l_className)), jgetf_FORWARD_SLASH(CommonSeps__s_getInstance_0)), jm_toString_1__hO(StringUtil__s_getInstance_0, (l_anyType))))
+        l_className = jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, (l_className)), jgetf_FORWARD_SLASH(CommonSeps__s_getInstance_0)), jm_toString_1__hO__xAny(StringUtil__s_getInstance_0, (l_anyType))))
         IF (jexc <> 0) THEN
             PreLogUtil__s_put_3__pSOS = 0
             EXIT FUNCTION
@@ -118,7 +118,7 @@ FUNCTION PreLogUtil__s_putOE_4__pSOSO&& (p_specialMessage AS _INTEGER64, p_anyTy
     l_anyType = p_anyType
     l_functionName = p_functionName
     l_exception = p_exception
-        l_className = PreLogUtil__s_getClassName_1__hO((l_anyType))
+        l_className = PreLogUtil__s_getClassName_1__hO__xAny((l_anyType))
         IF (jexc <> 0) THEN
             PreLogUtil__s_putOE_4__pSOSO = 0
             EXIT FUNCTION
@@ -130,17 +130,17 @@ FUNCTION PreLogUtil__s_putOE_4__pSOSO&& (p_specialMessage AS _INTEGER64, p_anyTy
                 EXIT FUNCTION
             END IF
         END IF
-        l_className = jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, (l_className)), jgetf_FORWARD_SLASH(CommonSeps__s_getInstance_0)), jm_toString_1__hO(StringUtil__s_getInstance_0, (l_anyType))))
+        l_className = jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, (l_className)), jgetf_FORWARD_SLASH(CommonSeps__s_getInstance_0)), jm_toString_1__hO__xAny(StringUtil__s_getInstance_0, (l_anyType))))
         IF (jexc <> 0) THEN
             PreLogUtil__s_putOE_4__pSOSO = 0
             EXIT FUNCTION
         END IF
-        l_message = jm_get_4__hSSSO(LogFormatUtil__s_getInstance_0, (l_className), (l_functionName), (l_specialMessage), (l_exception))
+        l_message = jm_get_4__hSSSO__xString_String_String_Any(LogFormatUtil__s_getInstance_0, (l_className), (l_functionName), (l_specialMessage), (l_exception))
         IF (jexc <> 0) THEN
             PreLogUtil__s_putOE_4__pSOSO = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_error_2__hSO(PlayN__s_log_0, jr_concat(PreLogUtil__sget_LOG_SUCCESS, (l_message)), (l_exception))
+        jdis = jm_error_2__hSO__xString_Throwable(PlayN__s_log_0, jr_concat(PreLogUtil__sget_LOG_SUCCESS, (l_message)), (l_exception))
         IF (jexc <> 0) THEN
             PreLogUtil__s_putOE_4__pSOSO = 0
             EXIT FUNCTION
@@ -181,12 +181,12 @@ FUNCTION PreLogUtil__s_putSE_4__pSSSO&& (p_specialMessage AS _INTEGER64, p_class
     l_className = p_className
     l_functionName = p_functionName
     l_exception = p_exception
-        l_message = jm_get_4__hSSSO(LogFormatUtil__s_getInstance_0, (l_className), (l_functionName), (l_specialMessage), (l_exception))
+        l_message = jm_get_4__hSSSO__xString_String_String_Any(LogFormatUtil__s_getInstance_0, (l_className), (l_functionName), (l_specialMessage), (l_exception))
         IF (jexc <> 0) THEN
             PreLogUtil__s_putSE_4__pSSSO = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_error_2__hSO(PlayN__s_log_0, jr_concat(PreLogUtil__sget_LOG_SUCCESS, (l_message)), (l_exception))
+        jdis = jm_error_2__hSO__xString_Throwable(PlayN__s_log_0, jr_concat(PreLogUtil__sget_LOG_SUCCESS, (l_message)), (l_exception))
         IF (jexc <> 0) THEN
             PreLogUtil__s_putSE_4__pSSSO = 0
             EXIT FUNCTION

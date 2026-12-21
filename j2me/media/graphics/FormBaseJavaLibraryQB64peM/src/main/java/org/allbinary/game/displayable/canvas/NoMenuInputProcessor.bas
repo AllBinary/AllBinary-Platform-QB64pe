@@ -72,22 +72,22 @@ FUNCTION NoMenuInputProcessor__new_0&&
     NoMenuInputProcessor__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NoMenuInputProcessor__m_onDownGameKeyEvent_1__pO&& (this AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
+FUNCTION NoMenuInputProcessor__m_onDownGameKeyEvent_1__pO__xGameKeyEvent&& (this AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
     DIM l_gameKeyEvent AS _INTEGER64
     l_gameKeyEvent = p_gameKeyEvent
-    NoMenuInputProcessor__m_onDownGameKeyEvent_1__pO = 0
+    NoMenuInputProcessor__m_onDownGameKeyEvent_1__pO__xGameKeyEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NoMenuInputProcessor__m_onUpGameKeyEvent_1__pO&& (this AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
+FUNCTION NoMenuInputProcessor__m_onUpGameKeyEvent_1__pO__xGameKeyEvent&& (this AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
     DIM l_gameKeyEvent AS _INTEGER64
     l_gameKeyEvent = p_gameKeyEvent
-    NoMenuInputProcessor__m_onUpGameKeyEvent_1__pO = 0
+    NoMenuInputProcessor__m_onUpGameKeyEvent_1__pO__xGameKeyEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NoMenuInputProcessor__m_onMotionGestureEvent_1__pO&& (this AS _INTEGER64, p_motionGestureEvent AS _INTEGER64)
+FUNCTION NoMenuInputProcessor__m_onMotionGestureEvent_1__pO__xMotionGestureEvent&& (this AS _INTEGER64, p_motionGestureEvent AS _INTEGER64)
     DIM l_motionGestureEvent AS _INTEGER64
     l_motionGestureEvent = p_motionGestureEvent
-    NoMenuInputProcessor__m_onMotionGestureEvent_1__pO = 0
+    NoMenuInputProcessor__m_onMotionGestureEvent_1__pO__xMotionGestureEvent = 0
     EXIT FUNCTION
 END FUNCTION
 

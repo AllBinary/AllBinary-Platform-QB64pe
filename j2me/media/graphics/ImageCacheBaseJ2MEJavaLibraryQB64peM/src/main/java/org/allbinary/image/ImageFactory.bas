@@ -91,28 +91,28 @@ FUNCTION ImageFactory__m_createImage_3__pSII&& (this AS _INTEGER64, p_caller AS 
     ImageFactory__m_createImage_3__pSII = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageFactory__m_createImageFromInputStream_2__pOO&& (this AS _INTEGER64, p_key AS _INTEGER64, p_inputStream AS _INTEGER64)
+FUNCTION ImageFactory__m_createImageFromInputStream_2__pOO__xAny_InputStream&& (this AS _INTEGER64, p_key AS _INTEGER64, p_inputStream AS _INTEGER64)
     DIM l_key AS _INTEGER64
     DIM l_inputStream AS _INTEGER64
     DIM l_image AS _INTEGER64
     l_key = p_key
     l_inputStream = p_inputStream
-        l_image = jm_createImageFromInputStream_1__hO(MIDPUtil__s_getInstance_0, (l_inputStream))
+        l_image = jm_createImageFromInputStream_1__hO__xInputStream(MIDPUtil__s_getInstance_0, (l_inputStream))
         IF (jexc <> 0) THEN
-            ImageFactory__m_createImageFromInputStream_2__pOO = 0
+            ImageFactory__m_createImageFromInputStream_2__pOO__xAny_InputStream = 0
             EXIT FUNCTION
         END IF
-        ImageFactory__m_createImageFromInputStream_2__pOO = l_image
+        ImageFactory__m_createImageFromInputStream_2__pOO__xAny_InputStream = l_image
         EXIT FUNCTION
-    ImageFactory__m_createImageFromInputStream_2__pOO = 0
+    ImageFactory__m_createImageFromInputStream_2__pOO__xAny_InputStream = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageFactory__m_createImageFromInputStream_1__pO&& (this AS _INTEGER64, p_inputStream AS _INTEGER64)
+FUNCTION ImageFactory__m_createImageFromInputStream_1__pO__xInputStream&& (this AS _INTEGER64, p_inputStream AS _INTEGER64)
     DIM l_inputStream AS _INTEGER64
     l_inputStream = p_inputStream
-        ImageFactory__m_createImageFromInputStream_1__pO = jm_createImageFromInputStream_1__hO(MIDPUtil__s_getInstance_0, (l_inputStream))
+        ImageFactory__m_createImageFromInputStream_1__pO__xInputStream = jm_createImageFromInputStream_1__hO__xInputStream(MIDPUtil__s_getInstance_0, (l_inputStream))
         EXIT FUNCTION
-    ImageFactory__m_createImageFromInputStream_1__pO = 0
+    ImageFactory__m_createImageFromInputStream_1__pO__xInputStream = 0
     EXIT FUNCTION
 END FUNCTION
 

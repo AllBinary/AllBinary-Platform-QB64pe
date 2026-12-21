@@ -52,12 +52,12 @@ FUNCTION BufferedImageCacheableFactory__new_0&&
     BufferedImageCacheableFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BufferedImageCacheableFactory__m_getInstance_1__pO&& (this AS _INTEGER64, p_key AS _INTEGER64)
+FUNCTION BufferedImageCacheableFactory__m_getInstance_1__pO__xAny&& (this AS _INTEGER64, p_key AS _INTEGER64)
     DIM l_key AS _INTEGER64
     l_key = p_key
-        BufferedImageCacheableFactory__m_getInstance_1__pO = BufferedImageCacheable__new_1((l_key))
+        BufferedImageCacheableFactory__m_getInstance_1__pO__xAny = BufferedImageCacheable__new_1((l_key))
         EXIT FUNCTION
-    BufferedImageCacheableFactory__m_getInstance_1__pO = 0
+    BufferedImageCacheableFactory__m_getInstance_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
 

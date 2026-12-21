@@ -64,21 +64,21 @@ FUNCTION VirtualKeyboard__new_0&&
     VirtualKeyboard__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION VirtualKeyboard__m_onEvent_1__pO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
+FUNCTION VirtualKeyboard__m_onEvent_1__pO__xAllBinaryEventObject&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     l_eventObject = p_eventObject
         jdis = ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0), (this))
         IF (jexc <> 0) THEN
-            VirtualKeyboard__m_onEvent_1__pO = 0
+            VirtualKeyboard__m_onEvent_1__pO__xAllBinaryEventObject = 0
             EXIT FUNCTION
         END IF
-    VirtualKeyboard__m_onEvent_1__pO = 0
+    VirtualKeyboard__m_onEvent_1__pO__xAllBinaryEventObject = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION VirtualKeyboard__m_onVirtualKeyboardEvent_1__pO&& (this AS _INTEGER64, p_virtualKeyboardEvent AS _INTEGER64)
+FUNCTION VirtualKeyboard__m_onVirtualKeyboardEvent_1__pO__xVirtualKeyboardEvent&& (this AS _INTEGER64, p_virtualKeyboardEvent AS _INTEGER64)
     DIM l_virtualKeyboardEvent AS _INTEGER64
     l_virtualKeyboardEvent = p_virtualKeyboardEvent
-    VirtualKeyboard__m_onVirtualKeyboardEvent_1__pO = 0
+    VirtualKeyboard__m_onVirtualKeyboardEvent_1__pO__xVirtualKeyboardEvent = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION VirtualKeyboard__m_forceHide_0&& (this AS _INTEGER64)

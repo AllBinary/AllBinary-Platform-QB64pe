@@ -72,19 +72,19 @@ FUNCTION TrackingEventHandler__new_0&&
     TrackingEventHandler__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TrackingEventHandler__m_process_2__pOO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
+FUNCTION TrackingEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface&& (this AS _INTEGER64, p_eventObject AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     DIM l_eventListenerInterface AS _INTEGER64
     DIM l_trackingEventListenerInterface AS _INTEGER64
     l_eventObject = p_eventObject
     l_eventListenerInterface = p_eventListenerInterface
         l_trackingEventListenerInterface = l_eventListenerInterface
-        jdis = jm_onMovement_1__hO((l_trackingEventListenerInterface), (l_eventObject))
+        jdis = jm_onMovement_1__hO__xTrackingEvent((l_trackingEventListenerInterface), (l_eventObject))
         IF (jexc <> 0) THEN
-            TrackingEventHandler__m_process_2__pOO = 0
+            TrackingEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface = 0
             EXIT FUNCTION
         END IF
-    TrackingEventHandler__m_process_2__pOO = 0
+    TrackingEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

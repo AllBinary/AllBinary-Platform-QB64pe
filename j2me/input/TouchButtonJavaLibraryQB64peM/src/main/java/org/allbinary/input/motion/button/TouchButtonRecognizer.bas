@@ -96,38 +96,38 @@ FUNCTION TouchButtonRecognizer__new_0&&
     TouchButtonRecognizer__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TouchButtonRecognizer__m_processRelease_2__pOI&& (this AS _INTEGER64, p_touchButtonInput AS _INTEGER64, p_deviceId AS _INTEGER64)
+FUNCTION TouchButtonRecognizer__m_processRelease_2__pOI__xTouchButtonInput_int&& (this AS _INTEGER64, p_touchButtonInput AS _INTEGER64, p_deviceId AS _INTEGER64)
     DIM l_touchButtonInput AS _INTEGER64
     DIM l_deviceId AS _INTEGER64
     DIM l_gameKeyEvent AS _INTEGER64
     l_touchButtonInput = p_touchButtonInput
     l_deviceId = p_deviceId
-        jdis = jm_release_2__hOI(TouchButtonRecognizer__uget_releaseHelper((this)), (l_touchButtonInput), (l_deviceId))
+        jdis = jm_release_2__hOI__xTouchButtonInput_int(TouchButtonRecognizer__uget_releaseHelper((this)), (l_touchButtonInput), (l_deviceId))
         IF (jexc <> 0) THEN
-            TouchButtonRecognizer__m_processRelease_2__pOI = 0
+            TouchButtonRecognizer__m_processRelease_2__pOI__xTouchButtonInput_int = 0
             EXIT FUNCTION
         END IF
         l_gameKeyEvent = jm_getGameKeyEvent_0((l_touchButtonInput))
         IF (jexc <> 0) THEN
-            TouchButtonRecognizer__m_processRelease_2__pOI = 0
+            TouchButtonRecognizer__m_processRelease_2__pOI__xTouchButtonInput_int = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_fireEvent_1__hO(TouchButtonRecognizer__uget_upGameKeyEventHandler((this)), (l_gameKeyEvent))
+        jdis = jm_fireEvent_1__hO__xGameKeyEvent(TouchButtonRecognizer__uget_upGameKeyEventHandler((this)), (l_gameKeyEvent))
         IF (jexc <> 0) THEN
-            TouchButtonRecognizer__m_processRelease_2__pOI = 0
+            TouchButtonRecognizer__m_processRelease_2__pOI__xTouchButtonInput_int = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_fireEvent_1__hO(jm_getInstanceForDevice_1__hI(TouchButtonRecognizer__uget_upGameKeyEventHandler((this)), (l_deviceId)), (l_gameKeyEvent))
+        jdis = jm_fireEvent_1__hO__xGameKeyEvent(jm_getInstanceForDevice_1__hI(TouchButtonRecognizer__uget_upGameKeyEventHandler((this)), (l_deviceId)), (l_gameKeyEvent))
         IF (jexc <> 0) THEN
-            TouchButtonRecognizer__m_processRelease_2__pOI = 0
+            TouchButtonRecognizer__m_processRelease_2__pOI__xTouchButtonInput_int = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_remove_1__hO(TouchButtonRecognizer__uget_currentlyPressedTouchButtonSingleton((this)), (l_touchButtonInput))
+        jdis = jm_remove_1__hO__xTouchButtonInput(TouchButtonRecognizer__uget_currentlyPressedTouchButtonSingleton((this)), (l_touchButtonInput))
         IF (jexc <> 0) THEN
-            TouchButtonRecognizer__m_processRelease_2__pOI = 0
+            TouchButtonRecognizer__m_processRelease_2__pOI__xTouchButtonInput_int = 0
             EXIT FUNCTION
         END IF
-    TouchButtonRecognizer__m_processRelease_2__pOI = 0
+    TouchButtonRecognizer__m_processRelease_2__pOI__xTouchButtonInput_int = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TouchButtonRecognizer__m_releaseTouchButtonInput_3__pIII&& (this AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64, p_deviceId AS _INTEGER64)
@@ -145,13 +145,13 @@ FUNCTION TouchButtonRecognizer__m_releaseTouchButtonInput_3__pIII&& (this AS _IN
     l_y = p_y
     l_deviceId = p_deviceId
         l_touchButtonInput = TouchButtonRecognizer__uget_lastPressedTouchButtonInput((this))
-        IF (jm_contains_1__hO(TouchButtonRecognizer__uget_currentlyPressedTouchButtonSingleton((this)), (l_touchButtonInput)) <> 0) THEN
+        IF (jm_contains_1__hO__xTouchButtonInput(TouchButtonRecognizer__uget_currentlyPressedTouchButtonSingleton((this)), (l_touchButtonInput)) <> 0) THEN
             jdis = TouchButtonRecognizer__uset_lastPressedTouchButtonInput((this), jgetf_NONE(BasicTouchInputFactory__s_getInstance_0))
             IF (jexc <> 0) THEN
                 TouchButtonRecognizer__m_releaseTouchButtonInput_3__pIII = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_processRelease_2__hOI((this), (l_touchButtonInput), (l_deviceId))
+            jdis = jm_processRelease_2__hOI__xTouchButtonInput_int((this), (l_touchButtonInput), (l_deviceId))
             IF (jexc <> 0) THEN
                 TouchButtonRecognizer__m_releaseTouchButtonInput_3__pIII = 0
                 EXIT FUNCTION
@@ -195,7 +195,7 @@ FUNCTION TouchButtonRecognizer__m_releaseTouchButtonInput_3__pIII&& (this AS _IN
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_processRelease_2__hOI((this), (l_touchButtonInput), (l_deviceId))
+                    jdis = jm_processRelease_2__hOI__xTouchButtonInput_int((this), (l_touchButtonInput), (l_deviceId))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -266,13 +266,13 @@ FUNCTION TouchButtonRecognizer__m_pressTouchButtonInput_3__pIII&& (this AS _INTE
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jnot(jm_contains_1__hO(TouchButtonRecognizer__uget_currentlyPressedTouchButtonSingleton((this)), (l_touchButtonInput))) <> 0) THEN
-                    jdis = jm_release_2__hOI(TouchButtonRecognizer__uget_releaseHelper((this)), (l_touchButtonInput), (l_deviceId))
+                IF (jnot(jm_contains_1__hO__xTouchButtonInput(TouchButtonRecognizer__uget_currentlyPressedTouchButtonSingleton((this)), (l_touchButtonInput))) <> 0) THEN
+                    jdis = jm_release_2__hOI__xTouchButtonInput_int(TouchButtonRecognizer__uget_releaseHelper((this)), (l_touchButtonInput), (l_deviceId))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
                     jdis = TouchButtonRecognizer__uset_lastPressedTouchButtonInput((this), (l_touchButtonInput))
-                    jdis = jm_add_1__hO(TouchButtonRecognizer__uget_currentlyPressedTouchButtonSingleton((this)), (l_touchButtonInput))
+                    jdis = jm_add_1__hO__xTouchButtonInput(TouchButtonRecognizer__uget_currentlyPressedTouchButtonSingleton((this)), (l_touchButtonInput))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -280,11 +280,11 @@ FUNCTION TouchButtonRecognizer__m_pressTouchButtonInput_3__pIII&& (this AS _INTE
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_fireEvent_1__hO(TouchButtonRecognizer__uget_downGameKeyEventHandler((this)), (l_gameKeyEvent))
+                    jdis = jm_fireEvent_1__hO__xGameKeyEvent(TouchButtonRecognizer__uget_downGameKeyEventHandler((this)), (l_gameKeyEvent))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_fireEvent_1__hO(jm_getInstanceForDevice_1__hI(TouchButtonRecognizer__uget_downGameKeyEventHandler((this)), (l_deviceId)), (l_gameKeyEvent))
+                    jdis = jm_fireEvent_1__hO__xGameKeyEvent(jm_getInstanceForDevice_1__hI(TouchButtonRecognizer__uget_downGameKeyEventHandler((this)), (l_deviceId)), (l_gameKeyEvent))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF

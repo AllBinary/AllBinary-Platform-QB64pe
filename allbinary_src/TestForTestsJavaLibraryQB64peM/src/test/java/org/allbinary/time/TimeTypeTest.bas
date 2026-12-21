@@ -361,7 +361,7 @@ FUNCTION TimeTypeTest__m_getInstance_returns_same_singleton_0&& (this AS _INTEGE
             TimeTypeTest__m_getInstance_returns_same_singleton_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = Assertions__s_assertSame_2__hOO((l_a), (l_b))
+        jdis = Assertions__s_assertSame_2__hOO__xTimeTypeUtil_TimeTypeUtil((l_a), (l_b))
         IF (jexc <> 0) THEN
             TimeTypeTest__m_getInstance_returns_same_singleton_0 = 0
             EXIT FUNCTION

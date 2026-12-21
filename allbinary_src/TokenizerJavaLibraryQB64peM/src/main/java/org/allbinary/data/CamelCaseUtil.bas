@@ -77,7 +77,7 @@ FUNCTION CamelCaseUtil__s_getInstance_0&&
     CamelCaseUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CamelCaseUtil__m_getAsCamelCase_2__pSO&& (this AS _INTEGER64, p_string AS _INTEGER64, p_stringBuilder AS _INTEGER64)
+FUNCTION CamelCaseUtil__m_getAsCamelCase_2__pSO__xString_StringMaker&& (this AS _INTEGER64, p_string AS _INTEGER64, p_stringBuilder AS _INTEGER64)
     DIM l_string AS _INTEGER64
     DIM l_stringBuilder AS _INTEGER64
     DIM l_stringValidationUtil AS _INTEGER64
@@ -91,32 +91,32 @@ FUNCTION CamelCaseUtil__m_getAsCamelCase_2__pSO&& (this AS _INTEGER64, p_string 
     l_stringBuilder = p_stringBuilder
         l_stringValidationUtil = StringValidationUtil__s_getInstance_0
         IF (jexc <> 0) THEN
-            CamelCaseUtil__m_getAsCamelCase_2__pSO = 0
+            CamelCaseUtil__m_getAsCamelCase_2__pSO__xString_StringMaker = 0
             EXIT FUNCTION
         END IF
         jdis = jm_delete_2__hII((l_stringBuilder), 0, jm_length_0((l_stringBuilder)))
         IF (jexc <> 0) THEN
-            CamelCaseUtil__m_getAsCamelCase_2__pSO = 0
+            CamelCaseUtil__m_getAsCamelCase_2__pSO__xString_StringMaker = 0
             EXIT FUNCTION
         END IF
         l_list = BasicArrayListD__new_0
         IF (jexc <> 0) THEN
-            CamelCaseUtil__m_getAsCamelCase_2__pSO = 0
+            CamelCaseUtil__m_getAsCamelCase_2__pSO__xString_StringMaker = 0
             EXIT FUNCTION
         END IF
         l_tokenizer = Tokenizer__new_1(jgetf_UNDERSCORE(CamelCaseUtil__uget_commonSeps((this))))
         IF (jexc <> 0) THEN
-            CamelCaseUtil__m_getAsCamelCase_2__pSO = 0
+            CamelCaseUtil__m_getAsCamelCase_2__pSO__xString_StringMaker = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_getTokensFromString_2__hSO((l_tokenizer), (l_string), (l_list))
+        jdis = jm_getTokensFromString_2__hSO__xString_BasicArrayList((l_tokenizer), (l_string), (l_list))
         IF (jexc <> 0) THEN
-            CamelCaseUtil__m_getAsCamelCase_2__pSO = 0
+            CamelCaseUtil__m_getAsCamelCase_2__pSO__xString_StringMaker = 0
             EXIT FUNCTION
         END IF
         l_size = jm_size_0((l_list))
         IF (jexc <> 0) THEN
-            CamelCaseUtil__m_getAsCamelCase_2__pSO = 0
+            CamelCaseUtil__m_getAsCamelCase_2__pSO__xString_StringMaker = 0
             EXIT FUNCTION
         END IF
         l_word = 0
@@ -145,12 +145,12 @@ FUNCTION CamelCaseUtil__m_getAsCamelCase_2__pSO&& (this AS _INTEGER64, p_string 
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            CamelCaseUtil__m_getAsCamelCase_2__pSO = 0
+            CamelCaseUtil__m_getAsCamelCase_2__pSO__xString_StringMaker = 0
             EXIT FUNCTION
         END IF
-        CamelCaseUtil__m_getAsCamelCase_2__pSO = jm_toString_0((l_stringBuilder))
+        CamelCaseUtil__m_getAsCamelCase_2__pSO__xString_StringMaker = jm_toString_0((l_stringBuilder))
         EXIT FUNCTION
-    CamelCaseUtil__m_getAsCamelCase_2__pSO = 0
+    CamelCaseUtil__m_getAsCamelCase_2__pSO__xString_StringMaker = 0
     EXIT FUNCTION
 END FUNCTION
 

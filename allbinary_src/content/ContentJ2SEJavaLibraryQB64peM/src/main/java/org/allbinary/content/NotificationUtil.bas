@@ -77,7 +77,7 @@ FUNCTION NotificationUtil__s_getInstance_0&&
     NotificationUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NotificationUtil__m_notify_3__pOSS&& (this AS _INTEGER64, p_command AS _INTEGER64, p_resource AS _INTEGER64, p_message AS _INTEGER64)
+FUNCTION NotificationUtil__m_notify_3__pOSS__xCommand_String_String&& (this AS _INTEGER64, p_command AS _INTEGER64, p_resource AS _INTEGER64, p_message AS _INTEGER64)
     DIM l_command AS _INTEGER64
     DIM l_resource AS _INTEGER64
     DIM l_message AS _INTEGER64
@@ -91,40 +91,40 @@ FUNCTION NotificationUtil__m_notify_3__pOSS&& (this AS _INTEGER64, p_command AS 
     l_message = p_message
         l_context = jm_getContext_0(ResourceUtil__s_getInstance_0)
         IF (jexc <> 0) THEN
-            NotificationUtil__m_notify_3__pOSS = 0
+            NotificationUtil__m_notify_3__pOSS__xCommand_String_String = 0
             EXIT FUNCTION
         END IF
-        l_intent = jm_getIntent_1__hO(CommandUriAction__s_getInstance_0, (l_command))
+        l_intent = jm_getIntent_1__hO__xCommand(CommandUriAction__s_getInstance_0, (l_command))
         IF (jexc <> 0) THEN
-            NotificationUtil__m_notify_3__pOSS = 0
+            NotificationUtil__m_notify_3__pOSS__xCommand_String_String = 0
             EXIT FUNCTION
         END IF
         l_integer = jm_getResourceId_1__hS(ResourceUtil__s_getInstance_0, (l_resource))
         IF (jexc <> 0) THEN
-            NotificationUtil__m_notify_3__pOSS = 0
+            NotificationUtil__m_notify_3__pOSS__xCommand_String_String = 0
             EXIT FUNCTION
         END IF
         l_notification = Notification__new_3(jm_intValue_0((l_integer)), (l_message), System__s_currentTimeMillis_0)
         IF (jexc <> 0) THEN
-            NotificationUtil__m_notify_3__pOSS = 0
+            NotificationUtil__m_notify_3__pOSS__xCommand_String_String = 0
             EXIT FUNCTION
         END IF
-        l_pendingIntent = PendingIntent__s_getActivity_4__hOIOI((l_context), 0, (l_intent), 0)
+        l_pendingIntent = PendingIntent__s_getActivity_4__hOIOI__xContext_int_Intent_int((l_context), 0, (l_intent), 0)
         IF (jexc <> 0) THEN
-            NotificationUtil__m_notify_3__pOSS = 0
+            NotificationUtil__m_notify_3__pOSS__xCommand_String_String = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setLatestEventInfo_4__hOSSO((l_notification), (l_context), jm_getLabel_0((l_command)), (l_message), (l_pendingIntent))
+        jdis = jm_setLatestEventInfo_4__hOSSO__xContext_String_String_PendingIntent((l_notification), (l_context), jm_getLabel_0((l_command)), (l_message), (l_pendingIntent))
         IF (jexc <> 0) THEN
-            NotificationUtil__m_notify_3__pOSS = 0
+            NotificationUtil__m_notify_3__pOSS__xCommand_String_String = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_notify_2__hIO(NotificationUtil__uget_notificationManager((this)), jm_hashCode_1__hO(TsUtil__s_getInstance_0, (l_command)), (l_notification))
+        jdis = jm_notify_2__hIO__xint_Notification(NotificationUtil__uget_notificationManager((this)), jm_hashCode_1__hO__xCommand(TsUtil__s_getInstance_0, (l_command)), (l_notification))
         IF (jexc <> 0) THEN
-            NotificationUtil__m_notify_3__pOSS = 0
+            NotificationUtil__m_notify_3__pOSS__xCommand_String_String = 0
             EXIT FUNCTION
         END IF
-    NotificationUtil__m_notify_3__pOSS = 0
+    NotificationUtil__m_notify_3__pOSS__xCommand_String_String = 0
     EXIT FUNCTION
 END FUNCTION
 

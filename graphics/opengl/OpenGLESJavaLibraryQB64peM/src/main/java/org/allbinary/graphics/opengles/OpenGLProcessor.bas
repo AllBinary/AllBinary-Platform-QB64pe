@@ -48,10 +48,10 @@ FUNCTION OpenGLProcessor__new_0&&
     OpenGLProcessor__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLProcessor__m_process_1__pO&& (this AS _INTEGER64, p_gl AS _INTEGER64)
+FUNCTION OpenGLProcessor__m_process_1__pO__xGL10&& (this AS _INTEGER64, p_gl AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     l_gl = p_gl
-    OpenGLProcessor__m_process_1__pO = 0
+    OpenGLProcessor__m_process_1__pO__xGL10 = 0
     EXIT FUNCTION
 END FUNCTION
 

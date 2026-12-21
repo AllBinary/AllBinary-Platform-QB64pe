@@ -84,7 +84,7 @@ FUNCTION EndGameProcessor__m_process_0&& (this AS _INTEGER64)
                             EndGameProcessor__m_process_0 = 0
                             EXIT FUNCTION
                         END IF
-                        jdis = jm_setHighScores_1__hO(jm_getRealHighScoresPaintable_0(EndGameProcessor__uget_gameCanvas((this))), (l_highScores))
+                        jdis = jm_setHighScores_1__hO__xHighScores(jm_getRealHighScoresPaintable_0(EndGameProcessor__uget_gameCanvas((this))), (l_highScores))
                         IF (jexc <> 0) THEN
                             EndGameProcessor__m_process_0 = 0
                             EXIT FUNCTION

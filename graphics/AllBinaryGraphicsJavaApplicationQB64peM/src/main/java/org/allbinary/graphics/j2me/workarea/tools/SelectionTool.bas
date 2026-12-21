@@ -99,10 +99,10 @@ FUNCTION SelectionTool__new_1&& (p_canvasJPanel AS _INTEGER64)
     SelectionTool__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SelectionTool__m_setColor_1__pO&& (this AS _INTEGER64, p_color AS _INTEGER64)
+FUNCTION SelectionTool__m_setColor_1__pO__xColor&& (this AS _INTEGER64, p_color AS _INTEGER64)
     DIM l_color AS _INTEGER64
     l_color = p_color
-    SelectionTool__m_setColor_1__pO = 0
+    SelectionTool__m_setColor_1__pO__xColor = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SelectionTool__m_getTreeNode_0&& (this AS _INTEGER64)
@@ -117,10 +117,10 @@ FUNCTION SelectionTool__m_getPointsInterface_0&& (this AS _INTEGER64)
     SelectionTool__m_getPointsInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SelectionTool__m_setPointsInterface_1__pO&& (this AS _INTEGER64, p_points AS _INTEGER64)
+FUNCTION SelectionTool__m_setPointsInterface_1__pO__xPoints&& (this AS _INTEGER64, p_points AS _INTEGER64)
     DIM l_points AS _INTEGER64
     l_points = p_points
-    SelectionTool__m_setPointsInterface_1__pO = 0
+    SelectionTool__m_setPointsInterface_1__pO__xPoints = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SelectionTool__m_isValid_0&& (this AS _INTEGER64)
@@ -143,10 +143,10 @@ FUNCTION SelectionTool__m_activate_0&& (this AS _INTEGER64)
     SelectionTool__m_activate_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SelectionTool__m_setFulcrumPoint_1__pO&& (this AS _INTEGER64, p_point AS _INTEGER64)
+FUNCTION SelectionTool__m_setFulcrumPoint_1__pO__xGPoint&& (this AS _INTEGER64, p_point AS _INTEGER64)
     DIM l_point AS _INTEGER64
     l_point = p_point
-    SelectionTool__m_setFulcrumPoint_1__pO = 0
+    SelectionTool__m_setFulcrumPoint_1__pO__xGPoint = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SelectionTool__m_translate_2__pII&& (this AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
@@ -323,7 +323,7 @@ FUNCTION SelectionTool__m_getYRect_0&& (this AS _INTEGER64)
     SelectionTool__m_getYRect_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SelectionTool__m_paint_5__pOOOII&& (this AS _INTEGER64, p_g AS _INTEGER64, p_canvasAngle AS _INTEGER64, p_dimension AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION SelectionTool__m_paint_5__pOOOII__xGraphics_Double_IntegerDimension_int_int&& (this AS _INTEGER64, p_g AS _INTEGER64, p_canvasAngle AS _INTEGER64, p_dimension AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_g AS _INTEGER64
     DIM l_canvasAngle AS _INTEGER64
     DIM l_dimension AS _INTEGER64
@@ -340,43 +340,43 @@ FUNCTION SelectionTool__m_paint_5__pOOOII&& (this AS _INTEGER64, p_g AS _INTEGER
     l_y = p_y
         jdis = jm_setColor_1__hO((l_g), SelectionTool__uget_rectColor((this)))
         IF (jexc <> 0) THEN
-            SelectionTool__m_paint_5__pOOOII = 0
+            SelectionTool__m_paint_5__pOOOII__xGraphics_Double_IntegerDimension_int_int = 0
             EXIT FUNCTION
         END IF
         l_xRect = jm_getXRect_0((this))
         IF (jexc <> 0) THEN
-            SelectionTool__m_paint_5__pOOOII = 0
+            SelectionTool__m_paint_5__pOOOII__xGraphics_Double_IntegerDimension_int_int = 0
             EXIT FUNCTION
         END IF
         l_width = jr_iabs(ji((jm_getX_0(SelectionTool__uget_endPoint((this))) - jm_getX_0(SelectionTool__uget_startPoint((this))))))
         IF (jexc <> 0) THEN
-            SelectionTool__m_paint_5__pOOOII = 0
+            SelectionTool__m_paint_5__pOOOII__xGraphics_Double_IntegerDimension_int_int = 0
             EXIT FUNCTION
         END IF
         l_yRect = jm_getYRect_0((this))
         IF (jexc <> 0) THEN
-            SelectionTool__m_paint_5__pOOOII = 0
+            SelectionTool__m_paint_5__pOOOII__xGraphics_Double_IntegerDimension_int_int = 0
             EXIT FUNCTION
         END IF
         l_height = jr_iabs(ji((jm_getY_0(SelectionTool__uget_endPoint((this))) - jm_getY_0(SelectionTool__uget_startPoint((this))))))
         IF (jexc <> 0) THEN
-            SelectionTool__m_paint_5__pOOOII = 0
+            SelectionTool__m_paint_5__pOOOII__xGraphics_Double_IntegerDimension_int_int = 0
             EXIT FUNCTION
         END IF
         jdis = jm_drawRect_4__hIIII((l_g), (l_xRect), (l_yRect), (l_width), (l_height))
         IF (jexc <> 0) THEN
-            SelectionTool__m_paint_5__pOOOII = 0
+            SelectionTool__m_paint_5__pOOOII__xGraphics_Double_IntegerDimension_int_int = 0
             EXIT FUNCTION
         END IF
-    SelectionTool__m_paint_5__pOOOII = 0
+    SelectionTool__m_paint_5__pOOOII__xGraphics_Double_IntegerDimension_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SelectionTool__m_toDom_1__pO&& (this AS _INTEGER64, p_canvasDom AS _INTEGER64)
+FUNCTION SelectionTool__m_toDom_1__pO__xCanvasDom&& (this AS _INTEGER64, p_canvasDom AS _INTEGER64)
     DIM l_canvasDom AS _INTEGER64
     l_canvasDom = p_canvasDom
-        SelectionTool__m_toDom_1__pO = 0
+        SelectionTool__m_toDom_1__pO__xCanvasDom = 0
         EXIT FUNCTION
-    SelectionTool__m_toDom_1__pO = 0
+    SelectionTool__m_toDom_1__pO__xCanvasDom = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SelectionTool__m_removePoint_0&& (this AS _INTEGER64)
@@ -385,10 +385,10 @@ FUNCTION SelectionTool__m_removePoint_0&& (this AS _INTEGER64)
     SelectionTool__m_removePoint_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SelectionTool__m_addPoint_1__pO&& (this AS _INTEGER64, p_point AS _INTEGER64)
+FUNCTION SelectionTool__m_addPoint_1__pO__xGPoint&& (this AS _INTEGER64, p_point AS _INTEGER64)
     DIM l_point AS _INTEGER64
     l_point = p_point
-    SelectionTool__m_addPoint_1__pO = 0
+    SelectionTool__m_addPoint_1__pO__xGPoint = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SelectionTool__m_getName_0&& (this AS _INTEGER64)
@@ -404,39 +404,39 @@ FUNCTION SelectionTool__s_getStaticName_0&&
     SelectionTool__s_getStaticName_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SelectionTool__m_mouseClicked_3__pOII&& (this AS _INTEGER64, p_mouseEvent AS _INTEGER64, p_xPixelsPerCell AS _INTEGER64, p_yPixelsPerCell AS _INTEGER64)
+FUNCTION SelectionTool__m_mouseClicked_3__pOII__xMouseEvent_int_int&& (this AS _INTEGER64, p_mouseEvent AS _INTEGER64, p_xPixelsPerCell AS _INTEGER64, p_yPixelsPerCell AS _INTEGER64)
     DIM l_mouseEvent AS _INTEGER64
     DIM l_xPixelsPerCell AS _INTEGER64
     DIM l_yPixelsPerCell AS _INTEGER64
     l_mouseEvent = p_mouseEvent
     l_xPixelsPerCell = p_xPixelsPerCell
     l_yPixelsPerCell = p_yPixelsPerCell
-    SelectionTool__m_mouseClicked_3__pOII = 0
+    SelectionTool__m_mouseClicked_3__pOII__xMouseEvent_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SelectionTool__m_mouseMoved_3__pOII&& (this AS _INTEGER64, p_mouseEvent AS _INTEGER64, p_xPixelsPerCell AS _INTEGER64, p_yPixelsPerCell AS _INTEGER64)
+FUNCTION SelectionTool__m_mouseMoved_3__pOII__xMouseEvent_int_int&& (this AS _INTEGER64, p_mouseEvent AS _INTEGER64, p_xPixelsPerCell AS _INTEGER64, p_yPixelsPerCell AS _INTEGER64)
     DIM l_mouseEvent AS _INTEGER64
     DIM l_xPixelsPerCell AS _INTEGER64
     DIM l_yPixelsPerCell AS _INTEGER64
     l_mouseEvent = p_mouseEvent
     l_xPixelsPerCell = p_xPixelsPerCell
     l_yPixelsPerCell = p_yPixelsPerCell
-    SelectionTool__m_mouseMoved_3__pOII = 0
+    SelectionTool__m_mouseMoved_3__pOII__xMouseEvent_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SelectionTool__m_mouseEntered_1__pO&& (this AS _INTEGER64, p_mouseEvent AS _INTEGER64)
+FUNCTION SelectionTool__m_mouseEntered_1__pO__xMouseEvent&& (this AS _INTEGER64, p_mouseEvent AS _INTEGER64)
     DIM l_mouseEvent AS _INTEGER64
     l_mouseEvent = p_mouseEvent
-    SelectionTool__m_mouseEntered_1__pO = 0
+    SelectionTool__m_mouseEntered_1__pO__xMouseEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SelectionTool__m_mouseExited_1__pO&& (this AS _INTEGER64, p_mouseEvent AS _INTEGER64)
+FUNCTION SelectionTool__m_mouseExited_1__pO__xMouseEvent&& (this AS _INTEGER64, p_mouseEvent AS _INTEGER64)
     DIM l_mouseEvent AS _INTEGER64
     l_mouseEvent = p_mouseEvent
-    SelectionTool__m_mouseExited_1__pO = 0
+    SelectionTool__m_mouseExited_1__pO__xMouseEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SelectionTool__m_mousePressed_3__pOII&& (this AS _INTEGER64, p_mouseEvent AS _INTEGER64, p_xPixelsPerCell AS _INTEGER64, p_yPixelsPerCell AS _INTEGER64)
+FUNCTION SelectionTool__m_mousePressed_3__pOII__xMouseEvent_int_int&& (this AS _INTEGER64, p_mouseEvent AS _INTEGER64, p_xPixelsPerCell AS _INTEGER64, p_yPixelsPerCell AS _INTEGER64)
     DIM l_mouseEvent AS _INTEGER64
     DIM l_xPixelsPerCell AS _INTEGER64
     DIM l_yPixelsPerCell AS _INTEGER64
@@ -445,19 +445,19 @@ FUNCTION SelectionTool__m_mousePressed_3__pOII&& (this AS _INTEGER64, p_mouseEve
     l_yPixelsPerCell = p_yPixelsPerCell
         jdis = jm_putF_3__hSOS(SelectionTool__uget_logUtil((this)), jgetf_START(SelectionTool__uget_commonStrings((this))), (this), jgetf_MOUSE_PRESSED(MouseStrings__s_getInstance_0))
         IF (jexc <> 0) THEN
-            SelectionTool__m_mousePressed_3__pOII = 0
+            SelectionTool__m_mousePressed_3__pOII__xMouseEvent_int_int = 0
             EXIT FUNCTION
         END IF
         jdis = SelectionTool__uset_startPoint((this), jm_createXY_2__hII(PointFactory__s_getInstance_0, jm_getX_0((l_mouseEvent)), jm_getY_0((l_mouseEvent))))
         IF (jexc <> 0) THEN
-            SelectionTool__m_mousePressed_3__pOII = 0
+            SelectionTool__m_mousePressed_3__pOII__xMouseEvent_int_int = 0
             EXIT FUNCTION
         END IF
         jdis = SelectionTool__uset_endPoint((this), SelectionTool__uget_startPoint((this)))
-    SelectionTool__m_mousePressed_3__pOII = 0
+    SelectionTool__m_mousePressed_3__pOII__xMouseEvent_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SelectionTool__m_mouseReleased_3__pOII&& (this AS _INTEGER64, p_mouseEvent AS _INTEGER64, p_xPixelsPerCell AS _INTEGER64, p_yPixelsPerCell AS _INTEGER64)
+FUNCTION SelectionTool__m_mouseReleased_3__pOII__xMouseEvent_int_int&& (this AS _INTEGER64, p_mouseEvent AS _INTEGER64, p_xPixelsPerCell AS _INTEGER64, p_yPixelsPerCell AS _INTEGER64)
     DIM l_mouseEvent AS _INTEGER64
     DIM l_xPixelsPerCell AS _INTEGER64
     DIM l_yPixelsPerCell AS _INTEGER64
@@ -466,24 +466,24 @@ FUNCTION SelectionTool__m_mouseReleased_3__pOII&& (this AS _INTEGER64, p_mouseEv
     l_yPixelsPerCell = p_yPixelsPerCell
         jdis = jm_putF_3__hSOS(SelectionTool__uget_logUtil((this)), jgetf_START(SelectionTool__uget_commonStrings((this))), (this), jgetf_MOUSE_RELEASED(MouseStrings__s_getInstance_0))
         IF (jexc <> 0) THEN
-            SelectionTool__m_mouseReleased_3__pOII = 0
+            SelectionTool__m_mouseReleased_3__pOII__xMouseEvent_int_int = 0
             EXIT FUNCTION
         END IF
         jdis = SelectionTool__uset_endPoint((this), jm_createXY_2__hII(PointFactory__s_getInstance_0, jm_getX_0((l_mouseEvent)), jm_getY_0((l_mouseEvent))))
         IF (jexc <> 0) THEN
-            SelectionTool__m_mouseReleased_3__pOII = 0
+            SelectionTool__m_mouseReleased_3__pOII__xMouseEvent_int_int = 0
             EXIT FUNCTION
         END IF
         jdis = SelectionTool__uset_active((this), 0)
         jdis = jm_makeSelection_0((this))
         IF (jexc <> 0) THEN
-            SelectionTool__m_mouseReleased_3__pOII = 0
+            SelectionTool__m_mouseReleased_3__pOII__xMouseEvent_int_int = 0
             EXIT FUNCTION
         END IF
-    SelectionTool__m_mouseReleased_3__pOII = 0
+    SelectionTool__m_mouseReleased_3__pOII__xMouseEvent_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SelectionTool__m_mouseDragged_3__pOII&& (this AS _INTEGER64, p_mouseEvent AS _INTEGER64, p_xPixelsPerCell AS _INTEGER64, p_yPixelsPerCell AS _INTEGER64)
+FUNCTION SelectionTool__m_mouseDragged_3__pOII__xMouseEvent_int_int&& (this AS _INTEGER64, p_mouseEvent AS _INTEGER64, p_xPixelsPerCell AS _INTEGER64, p_yPixelsPerCell AS _INTEGER64)
     DIM l_mouseEvent AS _INTEGER64
     DIM l_xPixelsPerCell AS _INTEGER64
     DIM l_yPixelsPerCell AS _INTEGER64
@@ -492,34 +492,34 @@ FUNCTION SelectionTool__m_mouseDragged_3__pOII&& (this AS _INTEGER64, p_mouseEve
     l_yPixelsPerCell = p_yPixelsPerCell
         jdis = SelectionTool__uset_endPoint((this), jm_createXY_2__hII(PointFactory__s_getInstance_0, jm_getX_0((l_mouseEvent)), jm_getY_0((l_mouseEvent))))
         IF (jexc <> 0) THEN
-            SelectionTool__m_mouseDragged_3__pOII = 0
+            SelectionTool__m_mouseDragged_3__pOII__xMouseEvent_int_int = 0
             EXIT FUNCTION
         END IF
-    SelectionTool__m_mouseDragged_3__pOII = 0
+    SelectionTool__m_mouseDragged_3__pOII__xMouseEvent_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SelectionTool__m_keyPressed_1__pO&& (this AS _INTEGER64, p_keyEvent AS _INTEGER64)
+FUNCTION SelectionTool__m_keyPressed_1__pO__xAwtKeyEvent&& (this AS _INTEGER64, p_keyEvent AS _INTEGER64)
     DIM l_keyEvent AS _INTEGER64
     l_keyEvent = p_keyEvent
         IF (jm_getKeyCode_0((l_keyEvent)) = jgetf_VK_CONTROL((l_keyEvent))) THEN
             jdis = SelectionTool__uset_controlIdDown((this), 1)
         END IF
-    SelectionTool__m_keyPressed_1__pO = 0
+    SelectionTool__m_keyPressed_1__pO__xAwtKeyEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SelectionTool__m_keyReleased_1__pO&& (this AS _INTEGER64, p_keyEvent AS _INTEGER64)
+FUNCTION SelectionTool__m_keyReleased_1__pO__xAwtKeyEvent&& (this AS _INTEGER64, p_keyEvent AS _INTEGER64)
     DIM l_keyEvent AS _INTEGER64
     l_keyEvent = p_keyEvent
         IF (jm_getKeyCode_0((l_keyEvent)) = jgetf_VK_CONTROL((l_keyEvent))) THEN
             jdis = SelectionTool__uset_controlIdDown((this), 0)
         END IF
-    SelectionTool__m_keyReleased_1__pO = 0
+    SelectionTool__m_keyReleased_1__pO__xAwtKeyEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SelectionTool__m_keyTyped_1__pO&& (this AS _INTEGER64, p_keyEvent AS _INTEGER64)
+FUNCTION SelectionTool__m_keyTyped_1__pO__xAwtKeyEvent&& (this AS _INTEGER64, p_keyEvent AS _INTEGER64)
     DIM l_keyEvent AS _INTEGER64
     l_keyEvent = p_keyEvent
-    SelectionTool__m_keyTyped_1__pO = 0
+    SelectionTool__m_keyTyped_1__pO__xAwtKeyEvent = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SelectionTool__m_duplicate_0&& (this AS _INTEGER64)

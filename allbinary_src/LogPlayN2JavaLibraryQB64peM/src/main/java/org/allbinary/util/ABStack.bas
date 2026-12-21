@@ -51,12 +51,12 @@ FUNCTION ABStack__new_0&&
     ABStack__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ABStack__m_push_1__pO&& (this AS _INTEGER64, p_item AS _INTEGER64)
+FUNCTION ABStack__m_push_1__pO__xE&& (this AS _INTEGER64, p_item AS _INTEGER64)
     DIM l_item AS _INTEGER64
     l_item = p_item
-        ABStack__m_push_1__pO = Stack__m_push_1__hO((this), (l_item))
+        ABStack__m_push_1__pO__xE = Stack__m_push_1__hO__xE((this), (l_item))
         EXIT FUNCTION
-    ABStack__m_push_1__pO = 0
+    ABStack__m_push_1__pO__xE = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ABStack__m_pop_0&& (this AS _INTEGER64)
@@ -77,20 +77,20 @@ FUNCTION ABStack__m_empty_0&& (this AS _INTEGER64)
     ABStack__m_empty_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ABStack__m_search_1__pO&& (this AS _INTEGER64, p_obj AS _INTEGER64)
+FUNCTION ABStack__m_search_1__pO__xAny&& (this AS _INTEGER64, p_obj AS _INTEGER64)
     DIM l_obj AS _INTEGER64
     l_obj = p_obj
-        ABStack__m_search_1__pO = Stack__m_search_1__hO((this), (l_obj))
+        ABStack__m_search_1__pO__xAny = Stack__m_search_1__hO__xAny((this), (l_obj))
         EXIT FUNCTION
-    ABStack__m_search_1__pO = 0
+    ABStack__m_search_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ABStack__m_removeElement_1__pO&& (this AS _INTEGER64, p_obj AS _INTEGER64)
+FUNCTION ABStack__m_removeElement_1__pO__xAny&& (this AS _INTEGER64, p_obj AS _INTEGER64)
     DIM l_obj AS _INTEGER64
     l_obj = p_obj
-        ABStack__m_removeElement_1__pO = Stack__m_removeElement_1__hO((this), (l_obj))
+        ABStack__m_removeElement_1__pO__xAny = Stack__m_removeElement_1__hO__xAny((this), (l_obj))
         EXIT FUNCTION
-    ABStack__m_removeElement_1__pO = 0
+    ABStack__m_removeElement_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
 

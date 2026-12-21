@@ -73,15 +73,15 @@ FUNCTION Points__m_getPoints_0&& (this AS _INTEGER64)
     Points__m_getPoints_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Points__m_addPoints_1__pO&& (this AS _INTEGER64, p_vector AS _INTEGER64)
+FUNCTION Points__m_addPoints_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_vector AS _INTEGER64)
     DIM l_vector AS _INTEGER64
     l_vector = p_vector
-        jdis = jm_addAll2_1__hO(Points__uget_pointVector((this)), (l_vector))
+        jdis = jm_addAll2_1__hO__xBasicArrayList(Points__uget_pointVector((this)), (l_vector))
         IF (jexc <> 0) THEN
-            Points__m_addPoints_1__pO = 0
+            Points__m_addPoints_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
-    Points__m_addPoints_1__pO = 0
+    Points__m_addPoints_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Points__m_isValid_0&& (this AS _INTEGER64)

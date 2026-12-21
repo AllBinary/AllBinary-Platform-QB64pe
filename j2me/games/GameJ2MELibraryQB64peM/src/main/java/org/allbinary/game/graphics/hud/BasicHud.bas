@@ -111,7 +111,7 @@ FUNCTION BasicHud__init_4&& (this AS _INTEGER64, p_location AS _INTEGER64, p_dir
             BasicHud__init_4 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setBasicColorP_1__hO((this), (l_basicColor))
+        jdis = jm_setBasicColorP_1__hO__xBasicColor((this), (l_basicColor))
         IF (jexc <> 0) THEN
             BasicHud__init_4 = 0
             EXIT FUNCTION
@@ -136,7 +136,7 @@ FUNCTION BasicHud__new_4&& (p_location AS _INTEGER64, p_direction AS _INTEGER64,
     BasicHud__new_4 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicHud__m_updateMeasurement_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION BasicHud__m_updateMeasurement_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_e AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
@@ -161,25 +161,25 @@ FUNCTION BasicHud__m_updateMeasurement_1__pO&& (this AS _INTEGER64, p_graphics A
             jexc = 0
             l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
-                BasicHud__m_updateMeasurement_1__pO = 0
+                BasicHud__m_updateMeasurement_1__pO__xGraphics = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_put_4__hSOSU(BasicHud__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_ON_DISPLAY_CHANGE_EVENT(BasicHud__uget_canvasStrings((this))), (l_e))
             IF (jexc <> 0) THEN
-                BasicHud__m_updateMeasurement_1__pO = 0
+                BasicHud__m_updateMeasurement_1__pO__xGraphics = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            BasicHud__m_updateMeasurement_1__pO = 0
+            BasicHud__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = BasicHud__uset_myFontProcessor((this), MyFontProcessor__s_getInstance_0)
         IF (jexc <> 0) THEN
-            BasicHud__m_updateMeasurement_1__pO = 0
+            BasicHud__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    BasicHud__m_updateMeasurement_1__pO = 0
+    BasicHud__m_updateMeasurement_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicHud__m_getLocation_0&& (this AS _INTEGER64)
@@ -249,22 +249,22 @@ FUNCTION BasicHud__m_getHudGraphicsPositionWH_4__pIIII&& (this AS _INTEGER64, p_
     BasicHud__m_getHudGraphicsPositionWH_4__pIIII = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicHud__m_onEvent_1__pO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
+FUNCTION BasicHud__m_onEvent_1__pO__xAllBinaryEventObject&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     l_eventObject = p_eventObject
         jdis = ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0), (this))
         IF (jexc <> 0) THEN
-            BasicHud__m_onEvent_1__pO = 0
+            BasicHud__m_onEvent_1__pO__xAllBinaryEventObject = 0
             EXIT FUNCTION
         END IF
-    BasicHud__m_onEvent_1__pO = 0
+    BasicHud__m_onEvent_1__pO__xAllBinaryEventObject = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicHud__m_onDisplayChangeEvent_1__pO&& (this AS _INTEGER64, p_displayChangeEvent AS _INTEGER64)
+FUNCTION BasicHud__m_onDisplayChangeEvent_1__pO__xDisplayChangeEvent&& (this AS _INTEGER64, p_displayChangeEvent AS _INTEGER64)
     DIM l_displayChangeEvent AS _INTEGER64
     l_displayChangeEvent = p_displayChangeEvent
         jdis = BasicHud__uset_myFontProcessor((this), BasicHud__uget_updateMyFontProcessor((this)))
-    BasicHud__m_onDisplayChangeEvent_1__pO = 0
+    BasicHud__m_onDisplayChangeEvent_1__pO__xDisplayChangeEvent = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicHud__m_getPoint_2__pII&& (this AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
@@ -334,11 +334,11 @@ FUNCTION BasicHud__m_setX_1__pI&& (this AS _INTEGER64, p_x AS _INTEGER64)
     BasicHud__m_setX_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicHud__m_setBasicColorP_1__pO&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
+FUNCTION BasicHud__m_setBasicColorP_1__pO__xBasicColor&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
     DIM l_basicColor AS _INTEGER64
     l_basicColor = p_basicColor
         jdis = BasicHud__uset_basicColor((this), (l_basicColor))
-    BasicHud__m_setBasicColorP_1__pO = 0
+    BasicHud__m_setBasicColorP_1__pO__xBasicColor = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicHud__m_getBasicColorP_0&& (this AS _INTEGER64)
@@ -360,7 +360,7 @@ FUNCTION BasicHud__m_getY_0&& (this AS _INTEGER64)
     BasicHud__m_getY_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicHud__m_paintSSO_4__pOSSI&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_string AS _INTEGER64, p_string2 AS _INTEGER64, p_offset AS _INTEGER64)
+FUNCTION BasicHud__m_paintSSO_4__pOSSI__xGraphics_String_String_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_string AS _INTEGER64, p_string2 AS _INTEGER64, p_offset AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_string AS _INTEGER64
     DIM l_string2 AS _INTEGER64
@@ -369,30 +369,30 @@ FUNCTION BasicHud__m_paintSSO_4__pOSSI&& (this AS _INTEGER64, p_graphics AS _INT
     l_string = p_string
     l_string2 = p_string2
     l_offset = p_offset
-        jdis = jm_process_1__hO(BasicHud__uget_myFontProcessor((this)), (l_graphics))
+        jdis = jm_process_1__hO__xGraphics(BasicHud__uget_myFontProcessor((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            BasicHud__m_paintSSO_4__pOSSI = 0
+            BasicHud__m_paintSSO_4__pOSSI__xGraphics_String_String_int = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setBasicColorP_2__hOO(BasicHud__uget_basicSetColorUtil((this)), (l_graphics), jm_getBasicColorP_0((this)))
         IF (jexc <> 0) THEN
-            BasicHud__m_paintSSO_4__pOSSI = 0
+            BasicHud__m_paintSSO_4__pOSSI__xGraphics_String_String_int = 0
             EXIT FUNCTION
         END IF
         jdis = jm_drawString_4__hSIII((l_graphics), (l_string), BasicHud__uget_x((this)), jm_getY_0((this)), jm_getAnchor_0(BasicHud__uget_hudGraphicsPosition((this))))
         IF (jexc <> 0) THEN
-            BasicHud__m_paintSSO_4__pOSSI = 0
+            BasicHud__m_paintSSO_4__pOSSI__xGraphics_String_String_int = 0
             EXIT FUNCTION
         END IF
         jdis = jm_drawString_4__hSIII((l_graphics), (l_string2), ji((BasicHud__uget_x((this)) + l_offset)), jm_getY_0((this)), jm_getAnchor_0(BasicHud__uget_hudGraphicsPosition((this))))
         IF (jexc <> 0) THEN
-            BasicHud__m_paintSSO_4__pOSSI = 0
+            BasicHud__m_paintSSO_4__pOSSI__xGraphics_String_String_int = 0
             EXIT FUNCTION
         END IF
-    BasicHud__m_paintSSO_4__pOSSI = 0
+    BasicHud__m_paintSSO_4__pOSSI__xGraphics_String_String_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicHud__m_paintSSOO_5__pOSSII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_string AS _INTEGER64, p_string2 AS _INTEGER64, p_offset AS _INTEGER64, p_offset2 AS _INTEGER64)
+FUNCTION BasicHud__m_paintSSOO_5__pOSSII__xGraphics_String_String_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_string AS _INTEGER64, p_string2 AS _INTEGER64, p_offset AS _INTEGER64, p_offset2 AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_string AS _INTEGER64
     DIM l_string2 AS _INTEGER64
@@ -403,30 +403,30 @@ FUNCTION BasicHud__m_paintSSOO_5__pOSSII&& (this AS _INTEGER64, p_graphics AS _I
     l_string2 = p_string2
     l_offset = p_offset
     l_offset2 = p_offset2
-        jdis = jm_process_1__hO(BasicHud__uget_myFontProcessor((this)), (l_graphics))
+        jdis = jm_process_1__hO__xGraphics(BasicHud__uget_myFontProcessor((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            BasicHud__m_paintSSOO_5__pOSSII = 0
+            BasicHud__m_paintSSOO_5__pOSSII__xGraphics_String_String_int_int = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setColor_1__hI((l_graphics), jm_getColor_0((this)))
         IF (jexc <> 0) THEN
-            BasicHud__m_paintSSOO_5__pOSSII = 0
+            BasicHud__m_paintSSOO_5__pOSSII__xGraphics_String_String_int_int = 0
             EXIT FUNCTION
         END IF
         jdis = jm_drawString_4__hSIII((l_graphics), (l_string), ji((BasicHud__uget_x((this)) + l_offset)), jm_getY_0((this)), jm_getAnchor_0(BasicHud__uget_hudGraphicsPosition((this))))
         IF (jexc <> 0) THEN
-            BasicHud__m_paintSSOO_5__pOSSII = 0
+            BasicHud__m_paintSSOO_5__pOSSII__xGraphics_String_String_int_int = 0
             EXIT FUNCTION
         END IF
         jdis = jm_drawString_4__hSIII((l_graphics), (l_string2), ji((BasicHud__uget_x((this)) + l_offset2)), jm_getY_0((this)), jm_getAnchor_0(BasicHud__uget_hudGraphicsPosition((this))))
         IF (jexc <> 0) THEN
-            BasicHud__m_paintSSOO_5__pOSSII = 0
+            BasicHud__m_paintSSOO_5__pOSSII__xGraphics_String_String_int_int = 0
             EXIT FUNCTION
         END IF
-    BasicHud__m_paintSSOO_5__pOSSII = 0
+    BasicHud__m_paintSSOO_5__pOSSII__xGraphics_String_String_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicHud__m_paintDXY_9__pOAIIAIIII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_charArray AS _INTEGER64, p_offset AS _INTEGER64, p_len AS _INTEGER64, p_charArray2 AS _INTEGER64, p_offset2 AS _INTEGER64, p_len2 AS _INTEGER64, p_xOffset AS _INTEGER64, p_xOffset2 AS _INTEGER64)
+FUNCTION BasicHud__m_paintDXY_9__pOAIIAIIII__xGraphics_charA_int_int_charA_int_int_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_charArray AS _INTEGER64, p_offset AS _INTEGER64, p_len AS _INTEGER64, p_charArray2 AS _INTEGER64, p_offset2 AS _INTEGER64, p_len2 AS _INTEGER64, p_xOffset AS _INTEGER64, p_xOffset2 AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_charArray AS _INTEGER64
     DIM l_offset AS _INTEGER64
@@ -446,35 +446,35 @@ FUNCTION BasicHud__m_paintDXY_9__pOAIIAIIII&& (this AS _INTEGER64, p_graphics AS
     l_len2 = p_len2
     l_xOffset = p_xOffset
     l_xOffset2 = p_xOffset2
-        jdis = jm_process_1__hO(BasicHud__uget_myFontProcessor((this)), (l_graphics))
+        jdis = jm_process_1__hO__xGraphics(BasicHud__uget_myFontProcessor((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            BasicHud__m_paintDXY_9__pOAIIAIIII = 0
+            BasicHud__m_paintDXY_9__pOAIIAIIII__xGraphics_charA_int_int_charA_int_int_int_int = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setBasicColorP_2__hOO(BasicHud__uget_basicSetColorUtil((this)), (l_graphics), jm_getBasicColorP_0((this)))
         IF (jexc <> 0) THEN
-            BasicHud__m_paintDXY_9__pOAIIAIIII = 0
+            BasicHud__m_paintDXY_9__pOAIIAIIII__xGraphics_charA_int_int_charA_int_int_int_int = 0
             EXIT FUNCTION
         END IF
         l_y = jm_getY_0((this))
         IF (jexc <> 0) THEN
-            BasicHud__m_paintDXY_9__pOAIIAIIII = 0
+            BasicHud__m_paintDXY_9__pOAIIAIIII__xGraphics_charA_int_int_charA_int_int_int_int = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_drawChars_6__hAIIIII((l_graphics), (l_charArray), (l_offset), (l_len), ji((BasicHud__uget_x((this)) + l_xOffset)), (l_y), jm_getAnchor_0(BasicHud__uget_hudGraphicsPosition((this))))
+        jdis = jm_drawChars_6__hAIIIII__xcharA_int_int_int_int_int((l_graphics), (l_charArray), (l_offset), (l_len), ji((BasicHud__uget_x((this)) + l_xOffset)), (l_y), jm_getAnchor_0(BasicHud__uget_hudGraphicsPosition((this))))
         IF (jexc <> 0) THEN
-            BasicHud__m_paintDXY_9__pOAIIAIIII = 0
+            BasicHud__m_paintDXY_9__pOAIIAIIII__xGraphics_charA_int_int_charA_int_int_int_int = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_drawChars_6__hAIIIII((l_graphics), (l_charArray2), (l_offset2), (l_len2), ji((BasicHud__uget_x((this)) + l_xOffset2)), (l_y), jm_getAnchor_0(BasicHud__uget_hudGraphicsPosition((this))))
+        jdis = jm_drawChars_6__hAIIIII__xcharA_int_int_int_int_int((l_graphics), (l_charArray2), (l_offset2), (l_len2), ji((BasicHud__uget_x((this)) + l_xOffset2)), (l_y), jm_getAnchor_0(BasicHud__uget_hudGraphicsPosition((this))))
         IF (jexc <> 0) THEN
-            BasicHud__m_paintDXY_9__pOAIIAIIII = 0
+            BasicHud__m_paintDXY_9__pOAIIAIIII__xGraphics_charA_int_int_charA_int_int_int_int = 0
             EXIT FUNCTION
         END IF
-    BasicHud__m_paintDXY_9__pOAIIAIIII = 0
+    BasicHud__m_paintDXY_9__pOAIIAIIII__xGraphics_charA_int_int_charA_int_int_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicHud__m_paintDX_8__pOAIIAIII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_charArray AS _INTEGER64, p_offset AS _INTEGER64, p_len AS _INTEGER64, p_charArray2 AS _INTEGER64, p_offset2 AS _INTEGER64, p_len2 AS _INTEGER64, p_xOffset AS _INTEGER64)
+FUNCTION BasicHud__m_paintDX_8__pOAIIAIII__xGraphics_charA_int_int_charA_int_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_charArray AS _INTEGER64, p_offset AS _INTEGER64, p_len AS _INTEGER64, p_charArray2 AS _INTEGER64, p_offset2 AS _INTEGER64, p_len2 AS _INTEGER64, p_xOffset AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_charArray AS _INTEGER64
     DIM l_offset AS _INTEGER64
@@ -492,35 +492,35 @@ FUNCTION BasicHud__m_paintDX_8__pOAIIAIII&& (this AS _INTEGER64, p_graphics AS _
     l_offset2 = p_offset2
     l_len2 = p_len2
     l_xOffset = p_xOffset
-        jdis = jm_process_1__hO(BasicHud__uget_myFontProcessor((this)), (l_graphics))
+        jdis = jm_process_1__hO__xGraphics(BasicHud__uget_myFontProcessor((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            BasicHud__m_paintDX_8__pOAIIAIII = 0
+            BasicHud__m_paintDX_8__pOAIIAIII__xGraphics_charA_int_int_charA_int_int_int = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setBasicColorP_2__hOO(BasicHud__uget_basicSetColorUtil((this)), (l_graphics), jm_getBasicColorP_0((this)))
         IF (jexc <> 0) THEN
-            BasicHud__m_paintDX_8__pOAIIAIII = 0
+            BasicHud__m_paintDX_8__pOAIIAIII__xGraphics_charA_int_int_charA_int_int_int = 0
             EXIT FUNCTION
         END IF
         l_y = jm_getY_0((this))
         IF (jexc <> 0) THEN
-            BasicHud__m_paintDX_8__pOAIIAIII = 0
+            BasicHud__m_paintDX_8__pOAIIAIII__xGraphics_charA_int_int_charA_int_int_int = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_drawChars_6__hAIIIII((l_graphics), (l_charArray), (l_offset), (l_len), BasicHud__uget_x((this)), (l_y), jm_getAnchor_0(BasicHud__uget_hudGraphicsPosition((this))))
+        jdis = jm_drawChars_6__hAIIIII__xcharA_int_int_int_int_int((l_graphics), (l_charArray), (l_offset), (l_len), BasicHud__uget_x((this)), (l_y), jm_getAnchor_0(BasicHud__uget_hudGraphicsPosition((this))))
         IF (jexc <> 0) THEN
-            BasicHud__m_paintDX_8__pOAIIAIII = 0
+            BasicHud__m_paintDX_8__pOAIIAIII__xGraphics_charA_int_int_charA_int_int_int = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_drawChars_6__hAIIIII((l_graphics), (l_charArray2), (l_offset2), (l_len2), ji((BasicHud__uget_x((this)) + l_xOffset)), (l_y), jm_getAnchor_0(BasicHud__uget_hudGraphicsPosition((this))))
+        jdis = jm_drawChars_6__hAIIIII__xcharA_int_int_int_int_int((l_graphics), (l_charArray2), (l_offset2), (l_len2), ji((BasicHud__uget_x((this)) + l_xOffset)), (l_y), jm_getAnchor_0(BasicHud__uget_hudGraphicsPosition((this))))
         IF (jexc <> 0) THEN
-            BasicHud__m_paintDX_8__pOAIIAIII = 0
+            BasicHud__m_paintDX_8__pOAIIAIII__xGraphics_charA_int_int_charA_int_int_int = 0
             EXIT FUNCTION
         END IF
-    BasicHud__m_paintDX_8__pOAIIAIII = 0
+    BasicHud__m_paintDX_8__pOAIIAIII__xGraphics_charA_int_int_charA_int_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicHud__m_paintOffsetAndLength_4__pOAII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_charArray AS _INTEGER64, p_offset AS _INTEGER64, p_len AS _INTEGER64)
+FUNCTION BasicHud__m_paintOffsetAndLength_4__pOAII__xGraphics_charA_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_charArray AS _INTEGER64, p_offset AS _INTEGER64, p_len AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_charArray AS _INTEGER64
     DIM l_offset AS _INTEGER64
@@ -530,56 +530,56 @@ FUNCTION BasicHud__m_paintOffsetAndLength_4__pOAII&& (this AS _INTEGER64, p_grap
     l_charArray = p_charArray
     l_offset = p_offset
     l_len = p_len
-        jdis = jm_process_1__hO(BasicHud__uget_myFontProcessor((this)), (l_graphics))
+        jdis = jm_process_1__hO__xGraphics(BasicHud__uget_myFontProcessor((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            BasicHud__m_paintOffsetAndLength_4__pOAII = 0
+            BasicHud__m_paintOffsetAndLength_4__pOAII__xGraphics_charA_int_int = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setBasicColorP_2__hOO(BasicHud__uget_basicSetColorUtil((this)), (l_graphics), jm_getBasicColorP_0((this)))
         IF (jexc <> 0) THEN
-            BasicHud__m_paintOffsetAndLength_4__pOAII = 0
+            BasicHud__m_paintOffsetAndLength_4__pOAII__xGraphics_charA_int_int = 0
             EXIT FUNCTION
         END IF
         l_y = jm_getY_0((this))
         IF (jexc <> 0) THEN
-            BasicHud__m_paintOffsetAndLength_4__pOAII = 0
+            BasicHud__m_paintOffsetAndLength_4__pOAII__xGraphics_charA_int_int = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_drawChars_6__hAIIIII((l_graphics), (l_charArray), (l_offset), (l_len), BasicHud__uget_x((this)), (l_y), jm_getAnchor_0(BasicHud__uget_hudGraphicsPosition((this))))
+        jdis = jm_drawChars_6__hAIIIII__xcharA_int_int_int_int_int((l_graphics), (l_charArray), (l_offset), (l_len), BasicHud__uget_x((this)), (l_y), jm_getAnchor_0(BasicHud__uget_hudGraphicsPosition((this))))
         IF (jexc <> 0) THEN
-            BasicHud__m_paintOffsetAndLength_4__pOAII = 0
+            BasicHud__m_paintOffsetAndLength_4__pOAII__xGraphics_charA_int_int = 0
             EXIT FUNCTION
         END IF
-    BasicHud__m_paintOffsetAndLength_4__pOAII = 0
+    BasicHud__m_paintOffsetAndLength_4__pOAII__xGraphics_charA_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicHud__m_paintString_2__pOS&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_string AS _INTEGER64)
+FUNCTION BasicHud__m_paintString_2__pOS__xGraphics_String&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_string AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_string AS _INTEGER64
     DIM l_y AS _INTEGER64
     l_graphics = p_graphics
     l_string = p_string
-        jdis = jm_process_1__hO(BasicHud__uget_myFontProcessor((this)), (l_graphics))
+        jdis = jm_process_1__hO__xGraphics(BasicHud__uget_myFontProcessor((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            BasicHud__m_paintString_2__pOS = 0
+            BasicHud__m_paintString_2__pOS__xGraphics_String = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setBasicColorP_2__hOO(BasicHud__uget_basicSetColorUtil((this)), (l_graphics), jm_getBasicColorP_0((this)))
         IF (jexc <> 0) THEN
-            BasicHud__m_paintString_2__pOS = 0
+            BasicHud__m_paintString_2__pOS__xGraphics_String = 0
             EXIT FUNCTION
         END IF
         l_y = ji((jm_getY_0((this)) + BasicHud__uget_offsetY((this))))
         IF (jexc <> 0) THEN
-            BasicHud__m_paintString_2__pOS = 0
+            BasicHud__m_paintString_2__pOS__xGraphics_String = 0
             EXIT FUNCTION
         END IF
         jdis = jm_drawString_4__hSIII((l_graphics), (l_string), BasicHud__uget_x((this)), (l_y), jm_getAnchor_0(BasicHud__uget_hudGraphicsPosition((this))))
         IF (jexc <> 0) THEN
-            BasicHud__m_paintString_2__pOS = 0
+            BasicHud__m_paintString_2__pOS__xGraphics_String = 0
             EXIT FUNCTION
         END IF
-    BasicHud__m_paintString_2__pOS = 0
+    BasicHud__m_paintString_2__pOS__xGraphics_String = 0
     EXIT FUNCTION
 END FUNCTION
 

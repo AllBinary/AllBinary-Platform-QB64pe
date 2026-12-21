@@ -107,7 +107,7 @@ FUNCTION SaveGameForm__init_4&& (this AS _INTEGER64, p_commandListener AS _INTEG
             SaveGameForm__init_4 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_initCommands_1__hO((this), (l_commandListener))
+        jdis = jm_initCommands_1__hO__xCommandListener((this), (l_commandListener))
         IF (jexc <> 0) THEN
             SaveGameForm__init_4 = 0
             EXIT FUNCTION
@@ -127,36 +127,36 @@ FUNCTION SaveGameForm__new_4&& (p_commandListener AS _INTEGER64, p_title AS _INT
     SaveGameForm__new_4 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SaveGameForm__m_initCommands_1__pO&& (this AS _INTEGER64, p_cmdListener AS _INTEGER64)
+FUNCTION SaveGameForm__m_initCommands_1__pO__xCommandListener&& (this AS _INTEGER64, p_cmdListener AS _INTEGER64)
     DIM l_cmdListener AS _INTEGER64
     DIM l_gameCommandsFactory AS _INTEGER64
     l_cmdListener = p_cmdListener
         l_gameCommandsFactory = GameCommandsFactory__s_getInstance_0
         IF (jexc <> 0) THEN
-            SaveGameForm__m_initCommands_1__pO = 0
+            SaveGameForm__m_initCommands_1__pO__xCommandListener = 0
             EXIT FUNCTION
         END IF
         jdis = jm_removeAllCommands_0((this))
         IF (jexc <> 0) THEN
-            SaveGameForm__m_initCommands_1__pO = 0
+            SaveGameForm__m_initCommands_1__pO__xCommandListener = 0
             EXIT FUNCTION
         END IF
         jdis = jm_addCommand_1__hU((this), jgetf_SAVE((l_gameCommandsFactory)))
         IF (jexc <> 0) THEN
-            SaveGameForm__m_initCommands_1__pO = 0
+            SaveGameForm__m_initCommands_1__pO__xCommandListener = 0
             EXIT FUNCTION
         END IF
         jdis = jm_addCommand_1__hU((this), jgetf_CLOSE_AND_SHOW_GAME_CANVAS((l_gameCommandsFactory)))
         IF (jexc <> 0) THEN
-            SaveGameForm__m_initCommands_1__pO = 0
+            SaveGameForm__m_initCommands_1__pO__xCommandListener = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setCommandListener_1__hO((this), (l_cmdListener))
+        jdis = jm_setCommandListener_1__hO__xCommandListener((this), (l_cmdListener))
         IF (jexc <> 0) THEN
-            SaveGameForm__m_initCommands_1__pO = 0
+            SaveGameForm__m_initCommands_1__pO__xCommandListener = 0
             EXIT FUNCTION
         END IF
-    SaveGameForm__m_initCommands_1__pO = 0
+    SaveGameForm__m_initCommands_1__pO__xCommandListener = 0
     EXIT FUNCTION
 END FUNCTION
 

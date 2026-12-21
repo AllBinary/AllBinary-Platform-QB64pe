@@ -87,7 +87,7 @@ FUNCTION ScaleProcessor__s_getInstance_0&&
     ScaleProcessor__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ScaleProcessor__m_update_8__pOAAIDDDD&& (this AS _INTEGER64, p_originalImage AS _INTEGER64, p_originalImageArray AS _INTEGER64, p_ximageToShowArray AS _INTEGER64, p_unused AS _INTEGER64, p_scaleX AS _INTEGER64, p_scaleY AS _INTEGER64, p_maxScaleX AS _INTEGER64, p_maxScaleY AS _INTEGER64)
+FUNCTION ScaleProcessor__m_update_8__pOAAIDDDD__xImage_ImageA_ImageA_int_float_float_float_float&& (this AS _INTEGER64, p_originalImage AS _INTEGER64, p_originalImageArray AS _INTEGER64, p_ximageToShowArray AS _INTEGER64, p_unused AS _INTEGER64, p_scaleX AS _INTEGER64, p_scaleY AS _INTEGER64, p_maxScaleX AS _INTEGER64, p_maxScaleY AS _INTEGER64)
     DIM l_originalImage AS _INTEGER64
     DIM l_originalImageArray AS _INTEGER64
     DIM l_ximageToShowArray AS _INTEGER64
@@ -106,7 +106,7 @@ FUNCTION ScaleProcessor__m_update_8__pOAAIDDDD&& (this AS _INTEGER64, p_original
     l_maxScaleX = p_maxScaleX
     l_maxScaleY = p_maxScaleY
         DO
-            jdis = jm_scale2_8__hOAAIDDDD(ScaleProcessor__uget_imageScaleUtil((this)), (l_originalImage), (l_originalImageArray), (l_ximageToShowArray), (l_unused), (l_scaleX), (l_scaleY), (l_maxScaleX), (l_maxScaleY))
+            jdis = jm_scale2_8__hOAAIDDDD__xImage_ImageA_ImageA_int_float_float_float_float(ScaleProcessor__uget_imageScaleUtil((this)), (l_originalImage), (l_originalImageArray), (l_ximageToShowArray), (l_unused), (l_scaleX), (l_scaleY), (l_maxScaleX), (l_maxScaleY))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -117,15 +117,15 @@ FUNCTION ScaleProcessor__m_update_8__pOAAIDDDD&& (this AS _INTEGER64, p_original
             jexc = 0
             jdis = jm_put_4__hSOSU(ScaleProcessor__uget_logUtil((this)), jgetf_EXCEPTION(ScaleProcessor__uget_commonStrings((this))), (this), jgetf_UPDATE(ScaleProcessor__uget_commonStrings((this))), (l_e))
             IF (jexc <> 0) THEN
-                ScaleProcessor__m_update_8__pOAAIDDDD = 0
+                ScaleProcessor__m_update_8__pOAAIDDDD__xImage_ImageA_ImageA_int_float_float_float_float = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            ScaleProcessor__m_update_8__pOAAIDDDD = 0
+            ScaleProcessor__m_update_8__pOAAIDDDD__xImage_ImageA_ImageA_int_float_float_float_float = 0
             EXIT FUNCTION
         END IF
-    ScaleProcessor__m_update_8__pOAAIDDDD = 0
+    ScaleProcessor__m_update_8__pOAAIDDDD__xImage_ImageA_ImageA_int_float_float_float_float = 0
     EXIT FUNCTION
 END FUNCTION
 

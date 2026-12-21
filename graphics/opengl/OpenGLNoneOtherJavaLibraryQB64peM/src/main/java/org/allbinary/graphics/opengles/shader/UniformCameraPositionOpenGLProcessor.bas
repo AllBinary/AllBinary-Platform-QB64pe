@@ -56,12 +56,12 @@ FUNCTION UniformCameraPositionOpenGLProcessor__new_2&& (p_shaderComposite AS _IN
     UniformCameraPositionOpenGLProcessor__new_2 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION UniformCameraPositionOpenGLProcessor__m_process_2__pOO&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_anyType AS _INTEGER64)
+FUNCTION UniformCameraPositionOpenGLProcessor__m_process_2__pOO__xGL10_Any&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     DIM l_anyType AS _INTEGER64
     l_gl = p_gl
     l_anyType = p_anyType
-    UniformCameraPositionOpenGLProcessor__m_process_2__pOO = 0
+    UniformCameraPositionOpenGLProcessor__m_process_2__pOO__xGL10_Any = 0
     EXIT FUNCTION
 END FUNCTION
 

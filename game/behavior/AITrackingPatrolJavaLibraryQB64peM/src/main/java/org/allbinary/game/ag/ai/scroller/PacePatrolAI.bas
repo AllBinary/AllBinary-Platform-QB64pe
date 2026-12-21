@@ -74,31 +74,31 @@ FUNCTION PacePatrolAI__new_3&& (p_hashtable AS _INTEGER64, p_ownerLayerInterface
     PacePatrolAI__new_3 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PacePatrolAI__m_processAI_1__pO&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
+FUNCTION PacePatrolAI__m_processAI_1__pO__xAllBinaryLayerManager&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
     DIM l_allBinaryLayerManager AS _INTEGER64
     DIM l_direction AS _INTEGER64
     DIM l_directionFactory AS _INTEGER64
     l_allBinaryLayerManager = p_allBinaryLayerManager
         jdis = jm_update_0((this))
         IF (jexc <> 0) THEN
-            PacePatrolAI__m_processAI_1__pO = 0
+            PacePatrolAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
         l_direction = jm_setFiringDirectionForTargetIfInRange_0((this))
         IF (jexc <> 0) THEN
-            PacePatrolAI__m_processAI_1__pO = 0
+            PacePatrolAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
         l_directionFactory = DirectionFactory__s_getInstance_0
         IF (jexc <> 0) THEN
-            PacePatrolAI__m_processAI_1__pO = 0
+            PacePatrolAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
         IF (l_direction = jgetf_LEFT((l_directionFactory))) THEN
             IF ((PacePatrolAI__uget_lastKeyDirection((this)) <> PacePatrolAI__uget_keyDirection((this))) _ORELSE (jnot(PacePatrolAI__uget_isFollowLimitedByTerrain((this))) <> 0)) THEN
                 jdis = BasePatrolAI__m_processKeyAI_1__hU((this), Canvas__sget_LEFT)
                 IF (jexc <> 0) THEN
-                    PacePatrolAI__m_processAI_1__pO = 0
+                    PacePatrolAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
                     EXIT FUNCTION
                 END IF
             END IF
@@ -107,14 +107,14 @@ FUNCTION PacePatrolAI__m_processAI_1__pO&& (this AS _INTEGER64, p_allBinaryLayer
             jdis = PacePatrolAI__uset_xTotalDistance((this), 0)
             jdis = BasePatrolAI__m_processKeyAI_1__hI((this), Canvas__sget_KEY_NUM1)
             IF (jexc <> 0) THEN
-                PacePatrolAI__m_processAI_1__pO = 0
+                PacePatrolAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
                 EXIT FUNCTION
             END IF
         ELSEIF (l_direction = jgetf_RIGHT((l_directionFactory))) THEN
             IF ((PacePatrolAI__uget_lastKeyDirection((this)) <> PacePatrolAI__uget_keyDirection((this))) _ORELSE (jnot(PacePatrolAI__uget_isFollowLimitedByTerrain((this))) <> 0)) THEN
                 jdis = BasePatrolAI__m_processKeyAI_1__hU((this), Canvas__sget_RIGHT)
                 IF (jexc <> 0) THEN
-                    PacePatrolAI__m_processAI_1__pO = 0
+                    PacePatrolAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
                     EXIT FUNCTION
                 END IF
             END IF
@@ -123,17 +123,17 @@ FUNCTION PacePatrolAI__m_processAI_1__pO&& (this AS _INTEGER64, p_allBinaryLayer
             jdis = PacePatrolAI__uset_xTotalDistance((this), 0)
             jdis = BasePatrolAI__m_processKeyAI_1__hI((this), Canvas__sget_KEY_NUM1)
             IF (jexc <> 0) THEN
-                PacePatrolAI__m_processAI_1__pO = 0
+                PacePatrolAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
                 EXIT FUNCTION
             END IF
         ELSE
             jdis = BasePatrolAI__m_processKeyAI_1__hU((this), PacePatrolAI__uget_keyDirection((this)))
             IF (jexc <> 0) THEN
-                PacePatrolAI__m_processAI_1__pO = 0
+                PacePatrolAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
                 EXIT FUNCTION
             END IF
         END IF
-    PacePatrolAI__m_processAI_1__pO = 0
+    PacePatrolAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PacePatrolAI__m_setFiringDirectionForTargetIfInRange_0&& (this AS _INTEGER64)
@@ -241,31 +241,31 @@ FUNCTION PacePatrolAI__m_disable_0&& (this AS _INTEGER64)
     PacePatrolAI__m_disable_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PacePatrolAI__m_onEvent_1__pO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
+FUNCTION PacePatrolAI__m_onEvent_1__pO__xAllBinaryEventObject&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     l_eventObject = p_eventObject
         jdis = ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0), (this))
         IF (jexc <> 0) THEN
-            PacePatrolAI__m_onEvent_1__pO = 0
+            PacePatrolAI__m_onEvent_1__pO__xAllBinaryEventObject = 0
             EXIT FUNCTION
         END IF
-    PacePatrolAI__m_onEvent_1__pO = 0
+    PacePatrolAI__m_onEvent_1__pO__xAllBinaryEventObject = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PacePatrolAI__m_onMovement_1__pO&& (this AS _INTEGER64, p_trackingEvent AS _INTEGER64)
+FUNCTION PacePatrolAI__m_onMovement_1__pO__xTrackingEvent&& (this AS _INTEGER64, p_trackingEvent AS _INTEGER64)
     DIM l_trackingEvent AS _INTEGER64
     l_trackingEvent = p_trackingEvent
         jdis = jm_clear_0(PacePatrolAI__uget_trackingList((this)))
         IF (jexc <> 0) THEN
-            PacePatrolAI__m_onMovement_1__pO = 0
+            PacePatrolAI__m_onMovement_1__pO__xTrackingEvent = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_add_1__hO(PacePatrolAI__uget_trackingList((this)), (l_trackingEvent))
+        jdis = jm_add_1__hO__xTrackingEvent(PacePatrolAI__uget_trackingList((this)), (l_trackingEvent))
         IF (jexc <> 0) THEN
-            PacePatrolAI__m_onMovement_1__pO = 0
+            PacePatrolAI__m_onMovement_1__pO__xTrackingEvent = 0
             EXIT FUNCTION
         END IF
-    PacePatrolAI__m_onMovement_1__pO = 0
+    PacePatrolAI__m_onMovement_1__pO__xTrackingEvent = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PacePatrolAI__m_getFiringDistance_0&& (this AS _INTEGER64)

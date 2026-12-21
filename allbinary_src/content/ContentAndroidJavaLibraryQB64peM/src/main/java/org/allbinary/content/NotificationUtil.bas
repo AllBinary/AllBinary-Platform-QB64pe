@@ -98,7 +98,7 @@ FUNCTION NotificationUtil__new_0&&
     NotificationUtil__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NotificationUtil__m_notify_3__pOSS&& (this AS _INTEGER64, p_command AS _INTEGER64, p_resource AS _INTEGER64, p_message AS _INTEGER64)
+FUNCTION NotificationUtil__m_notify_3__pOSS__xCommand_String_String&& (this AS _INTEGER64, p_command AS _INTEGER64, p_resource AS _INTEGER64, p_message AS _INTEGER64)
     DIM l_command AS _INTEGER64
     DIM l_resource AS _INTEGER64
     DIM l_message AS _INTEGER64
@@ -114,50 +114,50 @@ FUNCTION NotificationUtil__m_notify_3__pOSS&& (this AS _INTEGER64, p_command AS 
     l_message = p_message
         l_context = jm_getContext_0(ResourceUtil__s_getInstance_0)
         IF (jexc <> 0) THEN
-            NotificationUtil__m_notify_3__pOSS = 0
+            NotificationUtil__m_notify_3__pOSS__xCommand_String_String = 0
             EXIT FUNCTION
         END IF
-        l_intent = jm_getIntent_1__hO(CommandUriAction__s_getInstance_0, (l_command))
+        l_intent = jm_getIntent_1__hO__xCommand(CommandUriAction__s_getInstance_0, (l_command))
         IF (jexc <> 0) THEN
-            NotificationUtil__m_notify_3__pOSS = 0
+            NotificationUtil__m_notify_3__pOSS__xCommand_String_String = 0
             EXIT FUNCTION
         END IF
         l_integer = jm_getResourceId_1__hS(ResourceUtil__s_getInstance_0, (l_resource))
         IF (jexc <> 0) THEN
-            NotificationUtil__m_notify_3__pOSS = 0
+            NotificationUtil__m_notify_3__pOSS__xCommand_String_String = 0
             EXIT FUNCTION
         END IF
         l_FLAG_IMMUTABLE = jishl(1, 26)
         l_SDK_VERSION = jm_getVersion_0(AndroidInfoFactory__s_getInstance_0)
         IF (jexc <> 0) THEN
-            NotificationUtil__m_notify_3__pOSS = 0
+            NotificationUtil__m_notify_3__pOSS__xCommand_String_String = 0
             EXIT FUNCTION
         END IF
-        l_pendingIntent = PendingIntent__s_getActivity_4__hOIOI((l_context), 0, (l_intent), _IIF((l_SDK_VERSION > 22), l_FLAG_IMMUTABLE, 0))
+        l_pendingIntent = PendingIntent__s_getActivity_4__hOIOI__xContext_int_Intent_int((l_context), 0, (l_intent), _IIF((l_SDK_VERSION > 22), l_FLAG_IMMUTABLE, 0))
         IF (jexc <> 0) THEN
-            NotificationUtil__m_notify_3__pOSS = 0
+            NotificationUtil__m_notify_3__pOSS__xCommand_String_String = 0
             EXIT FUNCTION
         END IF
         IF (NotificationUtil__uget_notificationBuilder((this)) = 0) THEN
             l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
-                NotificationUtil__m_notify_3__pOSS = 0
+                NotificationUtil__m_notify_3__pOSS__xCommand_String_String = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_putF_3__hSOS(NotificationUtil__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_NOT_IMPLEMENTED((l_commonStrings)))
             IF (jexc <> 0) THEN
-                NotificationUtil__m_notify_3__pOSS = 0
+                NotificationUtil__m_notify_3__pOSS__xCommand_String_String = 0
                 EXIT FUNCTION
             END IF
-            NotificationUtil__m_notify_3__pOSS = 0
+            NotificationUtil__m_notify_3__pOSS__xCommand_String_String = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_build_5__hOOSOO(NotificationUtil__uget_notificationBuilder((this)), (l_context), (l_command), (l_message), (l_integer), (l_pendingIntent))
+        jdis = jm_build_5__hOOSOO__xContext_Command_String_Integer_PendingIntent(NotificationUtil__uget_notificationBuilder((this)), (l_context), (l_command), (l_message), (l_integer), (l_pendingIntent))
         IF (jexc <> 0) THEN
-            NotificationUtil__m_notify_3__pOSS = 0
+            NotificationUtil__m_notify_3__pOSS__xCommand_String_String = 0
             EXIT FUNCTION
         END IF
-    NotificationUtil__m_notify_3__pOSS = 0
+    NotificationUtil__m_notify_3__pOSS__xCommand_String_String = 0
     EXIT FUNCTION
 END FUNCTION
 

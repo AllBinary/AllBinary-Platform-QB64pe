@@ -62,7 +62,7 @@ FUNCTION UploadFileServlet__new_0&&
     UploadFileServlet__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION UploadFileServlet__m_processRequest_2__pOO&& (this AS _INTEGER64, p_request AS _INTEGER64, p_response AS _INTEGER64)
+FUNCTION UploadFileServlet__m_processRequest_2__pOO__xHttpServletRequest_HttpServletResponse&& (this AS _INTEGER64, p_request AS _INTEGER64, p_response AS _INTEGER64)
     DIM l_request AS _INTEGER64
     DIM l_response AS _INTEGER64
     DIM l_isError AS _INTEGER64
@@ -77,7 +77,7 @@ FUNCTION UploadFileServlet__m_processRequest_2__pOO&& (this AS _INTEGER64, p_req
         l_isError = 0
         l_inputStream = 0
         DO
-            jdis = jm_init_1__hO(BlisketServletUtil__s_getInstance_0, (l_request))
+            jdis = jm_init_1__hO__xHttpServletRequest(BlisketServletUtil__s_getInstance_0, (l_request))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -95,19 +95,19 @@ FUNCTION UploadFileServlet__m_processRequest_2__pOO&& (this AS _INTEGER64, p_req
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                UploadFileServlet__m_processRequest_2__pOO = 0
+                UploadFileServlet__m_processRequest_2__pOO__xHttpServletRequest_HttpServletResponse = 0
                 EXIT FUNCTION
             END IF
             l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_authenticationHelper = jm_getInstance_2__hOO(AuthenticationHelperFactory__new_0, (l_hashMap), (l_request))
+            l_authenticationHelper = jm_getInstance_2__hOO__xHashMap_HttpServletRequest(AuthenticationHelperFactory__new_0, (l_hashMap), (l_request))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             IF (jm_isAuthenticated_0((l_authenticationHelper)) <> 0) THEN
-                IF (jm_isAuthorized_2__hOS(AuthenticationHelperUtil__s_getInstance_0, (l_authenticationHelper), (l_filePath)) <> 0) THEN
+                IF (jm_isAuthorized_2__hOS__xAuthenticationHelper_String(AuthenticationHelperUtil__s_getInstance_0, (l_authenticationHelper), (l_filePath)) <> 0) THEN
                     jdis = jm_saveFile_1__hS((this), (l_filePath))
                     IF (jexc <> 0) THEN
                         EXIT DO
@@ -142,14 +142,14 @@ FUNCTION UploadFileServlet__m_processRequest_2__pOO&& (this AS _INTEGER64, p_req
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(UploadFileServlet__uget_logUtil((this)), jgetf_EXCEPTION(UploadFileServlet__uget_commonStrings((this))), (this), jr_str("processRequest()"), (l_e))
                 IF (jexc <> 0) THEN
-                    UploadFileServlet__m_processRequest_2__pOO = 0
+                    UploadFileServlet__m_processRequest_2__pOO__xHttpServletRequest_HttpServletResponse = 0
                     EXIT FUNCTION
                 END IF
             END IF
             l_isError = 1
             jdis = jm_sendError_1__hU((l_response), HttpServletResponse__sget_SC_NOT_FOUND)
             IF (jexc <> 0) THEN
-                UploadFileServlet__m_processRequest_2__pOO = 0
+                UploadFileServlet__m_processRequest_2__pOO__xHttpServletRequest_HttpServletResponse = 0
                 EXIT FUNCTION
             END IF
         END IF
@@ -158,20 +158,20 @@ FUNCTION UploadFileServlet__m_processRequest_2__pOO&& (this AS _INTEGER64, p_req
             IF (jnot((l_isError)) <> 0) THEN
                 jdis = jm_close_1__hU(StreamUtil__s_getInstance_0, jm_getOutputStream_0((l_response)))
                 IF (jexc <> 0) THEN
-                    UploadFileServlet__m_processRequest_2__pOO = 0
+                    UploadFileServlet__m_processRequest_2__pOO__xHttpServletRequest_HttpServletResponse = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            IF (jnot(jm_close_1__hO(StreamUtil__s_getInstance_0, (l_inputStream))) <> 0) THEN
+            IF (jnot(jm_close_1__hO__xInputStream(StreamUtil__s_getInstance_0, (l_inputStream))) <> 0) THEN
             END IF
             IF (jexc = 0) THEN
                 jexc = jsave_N73499
             END IF
         IF (jexc <> 0) THEN
-            UploadFileServlet__m_processRequest_2__pOO = 0
+            UploadFileServlet__m_processRequest_2__pOO__xHttpServletRequest_HttpServletResponse = 0
             EXIT FUNCTION
         END IF
-    UploadFileServlet__m_processRequest_2__pOO = 0
+    UploadFileServlet__m_processRequest_2__pOO__xHttpServletRequest_HttpServletResponse = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UploadFileServlet__m_saveFile_1__pS&& (this AS _INTEGER64, p_filePath AS _INTEGER64)
@@ -227,7 +227,7 @@ FUNCTION UploadFileServlet__m_saveFile_1__pS&& (this AS _INTEGER64, p_filePath A
                         EXIT DO
                     END IF
                 END IF
-                jdis = HttpFileUploadUtil__s_log_1__hO((l_fileItem))
+                jdis = HttpFileUploadUtil__s_log_1__hO__xFileItem((l_fileItem))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -245,11 +245,11 @@ FUNCTION UploadFileServlet__m_saveFile_1__pS&& (this AS _INTEGER64, p_filePath A
                         EXIT DO
                     END IF
                 END IF
-                l_fileOutputStream = AbFileOutputStream__s_createFromAbFile_1__hO((l_file))
+                l_fileOutputStream = AbFileOutputStream__s_createFromAbFile_1__hO__xAbFile((l_file))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_write_1__hA((l_fileOutputStream), (l_byteArray))
+                jdis = jm_write_1__hA__xbyteA((l_fileOutputStream), (l_byteArray))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -275,30 +275,30 @@ FUNCTION UploadFileServlet__m_saveFile_1__pS&& (this AS _INTEGER64, p_filePath A
     UploadFileServlet__m_saveFile_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION UploadFileServlet__m_doGet_2__pOO&& (this AS _INTEGER64, p_request AS _INTEGER64, p_response AS _INTEGER64)
+FUNCTION UploadFileServlet__m_doGet_2__pOO__xHttpServletRequest_HttpServletResponse&& (this AS _INTEGER64, p_request AS _INTEGER64, p_response AS _INTEGER64)
     DIM l_request AS _INTEGER64
     DIM l_response AS _INTEGER64
     l_request = p_request
     l_response = p_response
-        jdis = jm_processRequest_2__hOO((this), (l_request), (l_response))
+        jdis = jm_processRequest_2__hOO__xHttpServletRequest_HttpServletResponse((this), (l_request), (l_response))
         IF (jexc <> 0) THEN
-            UploadFileServlet__m_doGet_2__pOO = 0
+            UploadFileServlet__m_doGet_2__pOO__xHttpServletRequest_HttpServletResponse = 0
             EXIT FUNCTION
         END IF
-    UploadFileServlet__m_doGet_2__pOO = 0
+    UploadFileServlet__m_doGet_2__pOO__xHttpServletRequest_HttpServletResponse = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION UploadFileServlet__m_doPost_2__pOO&& (this AS _INTEGER64, p_request AS _INTEGER64, p_response AS _INTEGER64)
+FUNCTION UploadFileServlet__m_doPost_2__pOO__xHttpServletRequest_HttpServletResponse&& (this AS _INTEGER64, p_request AS _INTEGER64, p_response AS _INTEGER64)
     DIM l_request AS _INTEGER64
     DIM l_response AS _INTEGER64
     l_request = p_request
     l_response = p_response
-        jdis = jm_processRequest_2__hOO((this), (l_request), (l_response))
+        jdis = jm_processRequest_2__hOO__xHttpServletRequest_HttpServletResponse((this), (l_request), (l_response))
         IF (jexc <> 0) THEN
-            UploadFileServlet__m_doPost_2__pOO = 0
+            UploadFileServlet__m_doPost_2__pOO__xHttpServletRequest_HttpServletResponse = 0
             EXIT FUNCTION
         END IF
-    UploadFileServlet__m_doPost_2__pOO = 0
+    UploadFileServlet__m_doPost_2__pOO__xHttpServletRequest_HttpServletResponse = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UploadFileServlet__m_getServletInfo_0&& (this AS _INTEGER64)

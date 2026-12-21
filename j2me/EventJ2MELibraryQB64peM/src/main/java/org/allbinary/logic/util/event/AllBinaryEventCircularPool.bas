@@ -64,7 +64,7 @@ FUNCTION AllBinaryEventCircularPool__new_1&& (p_max AS _INTEGER64)
     AllBinaryEventCircularPool__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryEventCircularPool__m_initAllBinaryEventCircularPool_1__pO&& (this AS _INTEGER64, p_allBinaryEventObjectFactoryInterface AS _INTEGER64)
+FUNCTION AllBinaryEventCircularPool__m_initAllBinaryEventCircularPool_1__pO__xAllBinaryEventObjectFactoryInterface&& (this AS _INTEGER64, p_allBinaryEventObjectFactoryInterface AS _INTEGER64)
     DIM l_allBinaryEventObjectFactoryInterface AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
@@ -72,12 +72,12 @@ FUNCTION AllBinaryEventCircularPool__m_initAllBinaryEventCircularPool_1__pO&& (t
     l_allBinaryEventObjectFactoryInterface = p_allBinaryEventObjectFactoryInterface
         jdis = jm_setIndex_1__hI(AllBinaryEventCircularPool__uget_circularIndexUtil((this)), 0)
         IF (jexc <> 0) THEN
-            AllBinaryEventCircularPool__m_initAllBinaryEventCircularPool_1__pO = 0
+            AllBinaryEventCircularPool__m_initAllBinaryEventCircularPool_1__pO__xAllBinaryEventObjectFactoryInterface = 0
             EXIT FUNCTION
         END IF
         l_size = jm_getSize_0(AllBinaryEventCircularPool__uget_circularIndexUtil((this)))
         IF (jexc <> 0) THEN
-            AllBinaryEventCircularPool__m_initAllBinaryEventCircularPool_1__pO = 0
+            AllBinaryEventCircularPool__m_initAllBinaryEventCircularPool_1__pO__xAllBinaryEventObjectFactoryInterface = 0
             EXIT FUNCTION
         END IF
         
@@ -97,10 +97,10 @@ FUNCTION AllBinaryEventCircularPool__m_initAllBinaryEventCircularPool_1__pO&& (t
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            AllBinaryEventCircularPool__m_initAllBinaryEventCircularPool_1__pO = 0
+            AllBinaryEventCircularPool__m_initAllBinaryEventCircularPool_1__pO__xAllBinaryEventObjectFactoryInterface = 0
             EXIT FUNCTION
         END IF
-    AllBinaryEventCircularPool__m_initAllBinaryEventCircularPool_1__pO = 0
+    AllBinaryEventCircularPool__m_initAllBinaryEventCircularPool_1__pO__xAllBinaryEventObjectFactoryInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

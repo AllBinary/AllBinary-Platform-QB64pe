@@ -51,16 +51,16 @@ FUNCTION OpenGLESGL11ExtImageFactory__new_0&&
     OpenGLESGL11ExtImageFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLESGL11ExtImageFactory__m_getInstance_3__pOOO&& (this AS _INTEGER64, p_image AS _INTEGER64, p_bitmapFactory AS _INTEGER64, p_textureFactory AS _INTEGER64)
+FUNCTION OpenGLESGL11ExtImageFactory__m_getInstance_3__pOOO__xImage_PlatformBitmapBaseFactory_PlatformTextureBaseFactory&& (this AS _INTEGER64, p_image AS _INTEGER64, p_bitmapFactory AS _INTEGER64, p_textureFactory AS _INTEGER64)
     DIM l_image AS _INTEGER64
     DIM l_bitmapFactory AS _INTEGER64
     DIM l_textureFactory AS _INTEGER64
     l_image = p_image
     l_bitmapFactory = p_bitmapFactory
     l_textureFactory = p_textureFactory
-        OpenGLESGL11ExtImageFactory__m_getInstance_3__pOOO = OpenGLESGL11ExtImage__new_3((l_image), (l_bitmapFactory), (l_textureFactory))
+        OpenGLESGL11ExtImageFactory__m_getInstance_3__pOOO__xImage_PlatformBitmapBaseFactory_PlatformTextureBaseFactory = OpenGLESGL11ExtImage__new_3((l_image), (l_bitmapFactory), (l_textureFactory))
         EXIT FUNCTION
-    OpenGLESGL11ExtImageFactory__m_getInstance_3__pOOO = 0
+    OpenGLESGL11ExtImageFactory__m_getInstance_3__pOOO__xImage_PlatformBitmapBaseFactory_PlatformTextureBaseFactory = 0
     EXIT FUNCTION
 END FUNCTION
 

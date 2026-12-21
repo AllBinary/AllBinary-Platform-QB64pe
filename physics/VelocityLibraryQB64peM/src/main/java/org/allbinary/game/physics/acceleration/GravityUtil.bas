@@ -82,17 +82,17 @@ FUNCTION GravityUtil__s_getInstance_0&&
     GravityUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GravityUtil__m_process_2__pOI&& (this AS _INTEGER64, p_velocityProperties AS _INTEGER64, p_customGravity AS _INTEGER64)
+FUNCTION GravityUtil__m_process_2__pOI__xBasicVelocityProperties_int&& (this AS _INTEGER64, p_velocityProperties AS _INTEGER64, p_customGravity AS _INTEGER64)
     DIM l_velocityProperties AS _INTEGER64
     DIM l_customGravity AS _INTEGER64
     l_velocityProperties = p_velocityProperties
     l_customGravity = p_customGravity
         jdis = jm_addint_1__hI(jm_getVelocityYBasicDecimalP_0((l_velocityProperties)), (l_customGravity))
         IF (jexc <> 0) THEN
-            GravityUtil__m_process_2__pOI = 0
+            GravityUtil__m_process_2__pOI__xBasicVelocityProperties_int = 0
             EXIT FUNCTION
         END IF
-    GravityUtil__m_process_2__pOI = 0
+    GravityUtil__m_process_2__pOI__xBasicVelocityProperties_int = 0
     EXIT FUNCTION
 END FUNCTION
 

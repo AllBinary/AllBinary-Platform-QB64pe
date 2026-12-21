@@ -56,15 +56,15 @@ FUNCTION EndGamePaintable__new_1&& (p_gameCanvas AS _INTEGER64)
     EndGamePaintable__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION EndGamePaintable__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION EndGamePaintable__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-        jdis = jm_paintGameOver_1__hO(EndGamePaintable__uget_gameCanvas((this)), (l_graphics))
+        jdis = jm_paintGameOver_1__hO__xGraphics(EndGamePaintable__uget_gameCanvas((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            EndGamePaintable__m_paint_1__pO = 0
+            EndGamePaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    EndGamePaintable__m_paint_1__pO = 0
+    EndGamePaintable__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 

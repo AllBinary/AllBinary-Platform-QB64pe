@@ -74,46 +74,46 @@ FUNCTION GameInput__new_2&& (p_gameKeyEventList AS _INTEGER64, p_removalGameKeyE
     GameInput__new_2 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameInput__m_add_1__pO&& (this AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
+FUNCTION GameInput__m_add_1__pO__xGameKeyEvent&& (this AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
     DIM l_gameKeyEvent AS _INTEGER64
     l_gameKeyEvent = p_gameKeyEvent
-        IF ((GameInput__uget_isRemoveDuplicateKeyPresses((this)) <> 0) _ANDALSO (jm_contains_1__hO(GameInput__uget_gameKeyEventList((this)), (l_gameKeyEvent)) <> 0)) THEN
-            GameInput__m_add_1__pO = 0
+        IF ((GameInput__uget_isRemoveDuplicateKeyPresses((this)) <> 0) _ANDALSO (jm_contains_1__hO__xGameKeyEvent(GameInput__uget_gameKeyEventList((this)), (l_gameKeyEvent)) <> 0)) THEN
+            GameInput__m_add_1__pO__xGameKeyEvent = 0
             EXIT FUNCTION
         END IF
         IF (l_gameKeyEvent <> 0) THEN
-            jdis = jm_add_1__hO(GameInput__uget_gameKeyEventList((this)), (l_gameKeyEvent))
+            jdis = jm_add_1__hO__xGameKeyEvent(GameInput__uget_gameKeyEventList((this)), (l_gameKeyEvent))
             IF (jexc <> 0) THEN
-                GameInput__m_add_1__pO = 0
+                GameInput__m_add_1__pO__xGameKeyEvent = 0
                 EXIT FUNCTION
             END IF
         ELSE
             jdis = jm_putF_3__hSOS(GameInput__uget_logUtil((this)), jr_str("Danger Passed Null GameKeyEvent"), (this), jgetf_ADD(GameInput__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
-                GameInput__m_add_1__pO = 0
+                GameInput__m_add_1__pO__xGameKeyEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
-    GameInput__m_add_1__pO = 0
+    GameInput__m_add_1__pO__xGameKeyEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameInput__m_addForRemoval_1__pO&& (this AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
+FUNCTION GameInput__m_addForRemoval_1__pO__xGameKeyEvent&& (this AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
     DIM l_gameKeyEvent AS _INTEGER64
     l_gameKeyEvent = p_gameKeyEvent
-        jdis = jm_add_1__hO(GameInput__uget_removalGameKeyEventList((this)), (l_gameKeyEvent))
+        jdis = jm_add_1__hO__xGameKeyEvent(GameInput__uget_removalGameKeyEventList((this)), (l_gameKeyEvent))
         IF (jexc <> 0) THEN
-            GameInput__m_addForRemoval_1__pO = 0
+            GameInput__m_addForRemoval_1__pO__xGameKeyEvent = 0
             EXIT FUNCTION
         END IF
-    GameInput__m_addForRemoval_1__pO = 0
+    GameInput__m_addForRemoval_1__pO__xGameKeyEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameInput__m_isForRemoval_1__pO&& (this AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
+FUNCTION GameInput__m_isForRemoval_1__pO__xGameKeyEvent&& (this AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
     DIM l_gameKeyEvent AS _INTEGER64
     l_gameKeyEvent = p_gameKeyEvent
-        GameInput__m_isForRemoval_1__pO = jm_contains_1__hO(GameInput__uget_removalGameKeyEventList((this)), (l_gameKeyEvent))
+        GameInput__m_isForRemoval_1__pO__xGameKeyEvent = jm_contains_1__hO__xGameKeyEvent(GameInput__uget_removalGameKeyEventList((this)), (l_gameKeyEvent))
         EXIT FUNCTION
-    GameInput__m_isForRemoval_1__pO = 0
+    GameInput__m_isForRemoval_1__pO__xGameKeyEvent = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameInput__m_clear_0&& (this AS _INTEGER64)

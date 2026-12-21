@@ -55,7 +55,7 @@ FUNCTION LineAnimation__init_1&& (this AS _INTEGER64, p_basicColor AS _INTEGER64
         EXIT FUNCTION
     END IF
     jdis = LineAnimation__initFields((this))
-        jdis = jm_setBasicColorP_1__hO((this), (l_basicColor))
+        jdis = jm_setBasicColorP_1__hO__xBasicColor((this), (l_basicColor))
         IF (jexc <> 0) THEN
             LineAnimation__init_1 = 0
             EXIT FUNCTION
@@ -139,7 +139,7 @@ FUNCTION LineAnimation__m_setPosition_3__pIII&& (this AS _INTEGER64, p_x AS _INT
     LineAnimation__m_setPosition_3__pIII = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LineAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION LineAnimation__m_paintXY_3__pOII__xGraphics_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
@@ -150,15 +150,15 @@ FUNCTION LineAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphics AS _
         l_currentLine = LineAnimation__uget_line((this))
         jdis = jm_setBasicColorP3_3__hOOI(LineAnimation__uget_basicSetColorUtil((this)), (l_graphics), jm_getBasicColorP_0((this)), jm_getColor_0((this)))
         IF (jexc <> 0) THEN
-            LineAnimation__m_paintXY_3__pOII = 0
+            LineAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
         jdis = jm_drawLine_4__hUUUU((l_graphics), jr_aget(jr_aget((l_currentLine), 0), 0), jr_aget(jr_aget((l_currentLine), 0), 1), jr_aget(jr_aget((l_currentLine), 1), 0), jr_aget(jr_aget((l_currentLine), 1), 1))
         IF (jexc <> 0) THEN
-            LineAnimation__m_paintXY_3__pOII = 0
+            LineAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
-    LineAnimation__m_paintXY_3__pOII = 0
+    LineAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LineAnimation__m_nextFrame_0&& (this AS _INTEGER64)
@@ -171,15 +171,15 @@ FUNCTION LineAnimation__m_getBasicColorP_0&& (this AS _INTEGER64)
     LineAnimation__m_getBasicColorP_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LineAnimation__m_setBasicColorP_1__pO&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
+FUNCTION LineAnimation__m_setBasicColorP_1__pO__xBasicColor&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
     DIM l_basicColor AS _INTEGER64
     l_basicColor = p_basicColor
-        jdis = Animation__m_setBasicColorP_1__hO((this), (l_basicColor))
+        jdis = Animation__m_setBasicColorP_1__hO__xBasicColor((this), (l_basicColor))
         IF (jexc <> 0) THEN
-            LineAnimation__m_setBasicColorP_1__pO = 0
+            LineAnimation__m_setBasicColorP_1__pO__xBasicColor = 0
             EXIT FUNCTION
         END IF
-    LineAnimation__m_setBasicColorP_1__pO = 0
+    LineAnimation__m_setBasicColorP_1__pO__xBasicColor = 0
     EXIT FUNCTION
 END FUNCTION
 

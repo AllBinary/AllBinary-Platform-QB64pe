@@ -196,7 +196,7 @@ FUNCTION PaymentTransactionResultHelper__m_backup_0&& (this AS _INTEGER64)
     DIM l_error AS _INTEGER64
         DO
             l_success = jr_str("Restore Successful")
-            l_result = jm_backupTable_1__hO(AbSqlTableUtil__s_getInstance_0, TransactionResultEntity__new_0)
+            l_result = jm_backupTable_1__hO__xTransactionResultEntity(AbSqlTableUtil__s_getInstance_0, TransactionResultEntity__new_0)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

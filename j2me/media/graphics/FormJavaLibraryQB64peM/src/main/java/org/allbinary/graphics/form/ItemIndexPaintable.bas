@@ -71,7 +71,7 @@ FUNCTION ItemIndexPaintable__s_getInstance_0&&
     ItemIndexPaintable__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ItemIndexPaintable__m_paint_5__pOIOII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_index AS _INTEGER64, p_item AS _INTEGER64, p_dx AS _INTEGER64, p_dy AS _INTEGER64)
+FUNCTION ItemIndexPaintable__m_paint_5__pOIOII__xGraphics_int_ABCustomItem_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_index AS _INTEGER64, p_item AS _INTEGER64, p_dx AS _INTEGER64, p_dy AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_index AS _INTEGER64
     DIM l_item AS _INTEGER64
@@ -82,9 +82,9 @@ FUNCTION ItemIndexPaintable__m_paint_5__pOIOII&& (this AS _INTEGER64, p_graphics
     l_item = p_item
     l_dx = p_dx
     l_dy = p_dy
-        ItemIndexPaintable__m_paint_5__pOIOII = 0
+        ItemIndexPaintable__m_paint_5__pOIOII__xGraphics_int_ABCustomItem_int_int = 0
         EXIT FUNCTION
-    ItemIndexPaintable__m_paint_5__pOIOII = 0
+    ItemIndexPaintable__m_paint_5__pOIOII__xGraphics_int_ABCustomItem_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 

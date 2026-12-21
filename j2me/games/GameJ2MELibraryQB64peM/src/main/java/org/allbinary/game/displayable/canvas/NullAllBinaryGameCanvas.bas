@@ -73,15 +73,15 @@ FUNCTION NullAllBinaryGameCanvas__m_getLayerManager_0&& (this AS _INTEGER64)
     NullAllBinaryGameCanvas__m_getLayerManager_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullAllBinaryGameCanvas__m_addCommand_1__pO&& (this AS _INTEGER64, p_cmd AS _INTEGER64)
+FUNCTION NullAllBinaryGameCanvas__m_addCommand_1__pO__xCommand&& (this AS _INTEGER64, p_cmd AS _INTEGER64)
     DIM l_cmd AS _INTEGER64
     l_cmd = p_cmd
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            NullAllBinaryGameCanvas__m_addCommand_1__pO = 0
+            NullAllBinaryGameCanvas__m_addCommand_1__pO__xCommand = 0
             EXIT FUNCTION
         END IF
-    NullAllBinaryGameCanvas__m_addCommand_1__pO = 0
+    NullAllBinaryGameCanvas__m_addCommand_1__pO__xCommand = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullAllBinaryGameCanvas__m_getHeight_0&& (this AS _INTEGER64)
@@ -102,26 +102,26 @@ FUNCTION NullAllBinaryGameCanvas__m_getWidth_0&& (this AS _INTEGER64)
     NullAllBinaryGameCanvas__m_getWidth_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullAllBinaryGameCanvas__m_removeCommand_1__pO&& (this AS _INTEGER64, p_cmd AS _INTEGER64)
+FUNCTION NullAllBinaryGameCanvas__m_removeCommand_1__pO__xCommand&& (this AS _INTEGER64, p_cmd AS _INTEGER64)
     DIM l_cmd AS _INTEGER64
     l_cmd = p_cmd
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            NullAllBinaryGameCanvas__m_removeCommand_1__pO = 0
+            NullAllBinaryGameCanvas__m_removeCommand_1__pO__xCommand = 0
             EXIT FUNCTION
         END IF
-    NullAllBinaryGameCanvas__m_removeCommand_1__pO = 0
+    NullAllBinaryGameCanvas__m_removeCommand_1__pO__xCommand = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullAllBinaryGameCanvas__m_setCommandListener_1__pO&& (this AS _INTEGER64, p_l AS _INTEGER64)
+FUNCTION NullAllBinaryGameCanvas__m_setCommandListener_1__pO__xCommandListener&& (this AS _INTEGER64, p_l AS _INTEGER64)
     DIM l_l AS _INTEGER64
     l_l = p_l
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            NullAllBinaryGameCanvas__m_setCommandListener_1__pO = 0
+            NullAllBinaryGameCanvas__m_setCommandListener_1__pO__xCommandListener = 0
             EXIT FUNCTION
         END IF
-    NullAllBinaryGameCanvas__m_setCommandListener_1__pO = 0
+    NullAllBinaryGameCanvas__m_setCommandListener_1__pO__xCommandListener = 0
     EXIT FUNCTION
 END FUNCTION
 

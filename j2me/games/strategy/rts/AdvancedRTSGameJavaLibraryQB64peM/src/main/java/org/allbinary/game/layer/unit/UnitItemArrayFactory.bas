@@ -79,7 +79,7 @@ FUNCTION UnitItemArrayFactory__new_1&& (p_resources AS _INTEGER64)
     UnitItemArrayFactory__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION UnitItemArrayFactory__m_createFlagItem_2__pOO&& (this AS _INTEGER64, p_flagResources AS _INTEGER64, p_layerInterfaceFactoryInterface AS _INTEGER64)
+FUNCTION UnitItemArrayFactory__m_createFlagItem_2__pOO__xFlagGameResources_LayerInterfaceFactoryInterface&& (this AS _INTEGER64, p_flagResources AS _INTEGER64, p_layerInterfaceFactoryInterface AS _INTEGER64)
     DIM l_flagResources AS _INTEGER64
     DIM l_layerInterfaceFactoryInterface AS _INTEGER64
     DIM l_name AS _INTEGER64
@@ -89,22 +89,22 @@ FUNCTION UnitItemArrayFactory__m_createFlagItem_2__pOO&& (this AS _INTEGER64, p_
         l_name = jgetf_NAME((l_flagResources))
         l_index = jm_indexOf_1__hS((l_name), jgetf_SPACE(UnitItemArrayFactory__uget_commonSeps((this))))
         IF (jexc <> 0) THEN
-            UnitItemArrayFactory__m_createFlagItem_2__pOO = 0
+            UnitItemArrayFactory__m_createFlagItem_2__pOO__xFlagGameResources_LayerInterfaceFactoryInterface = 0
             EXIT FUNCTION
         END IF
         IF (l_index >= 0) THEN
             l_name = jm_substring_1__hI((l_name), (l_index))
             IF (jexc <> 0) THEN
-                UnitItemArrayFactory__m_createFlagItem_2__pOO = 0
+                UnitItemArrayFactory__m_createFlagItem_2__pOO__xFlagGameResources_LayerInterfaceFactoryInterface = 0
                 EXIT FUNCTION
             END IF
         END IF
-        UnitItemArrayFactory__m_createFlagItem_2__pOO = jm_createNamedFlagItem_3__hOSO((this), (l_flagResources), (l_name), (l_layerInterfaceFactoryInterface))
+        UnitItemArrayFactory__m_createFlagItem_2__pOO__xFlagGameResources_LayerInterfaceFactoryInterface = jm_createNamedFlagItem_3__hOSO__xFlagGameResources_String_LayerInterfaceFactoryInterface((this), (l_flagResources), (l_name), (l_layerInterfaceFactoryInterface))
         EXIT FUNCTION
-    UnitItemArrayFactory__m_createFlagItem_2__pOO = 0
+    UnitItemArrayFactory__m_createFlagItem_2__pOO__xFlagGameResources_LayerInterfaceFactoryInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION UnitItemArrayFactory__m_createNamedFlagItem_3__pOSO&& (this AS _INTEGER64, p_flagResources AS _INTEGER64, p_name AS _INTEGER64, p_layerInterfaceFactoryInterface AS _INTEGER64)
+FUNCTION UnitItemArrayFactory__m_createNamedFlagItem_3__pOSO__xFlagGameResources_String_LayerInterfaceFactoryInterface&& (this AS _INTEGER64, p_flagResources AS _INTEGER64, p_name AS _INTEGER64, p_layerInterfaceFactoryInterface AS _INTEGER64)
     DIM l_flagResources AS _INTEGER64
     DIM l_name AS _INTEGER64
     DIM l_layerInterfaceFactoryInterface AS _INTEGER64
@@ -116,22 +116,22 @@ FUNCTION UnitItemArrayFactory__m_createNamedFlagItem_3__pOSO&& (this AS _INTEGER
     l_layerInterfaceFactoryInterface = p_layerInterfaceFactoryInterface
         l_IMAGE_CACHE = GameFeatureImageCacheFactory__s_getInstance_0
         IF (jexc <> 0) THEN
-            UnitItemArrayFactory__m_createNamedFlagItem_3__pOSO = 0
+            UnitItemArrayFactory__m_createNamedFlagItem_3__pOSO__xFlagGameResources_String_LayerInterfaceFactoryInterface = 0
             EXIT FUNCTION
         END IF
         l_image = jm_getWithKey_1__hS((l_IMAGE_CACHE), jgetf_RESOURCE_ICON((l_flagResources)))
         IF (jexc <> 0) THEN
-            UnitItemArrayFactory__m_createNamedFlagItem_3__pOSO = 0
+            UnitItemArrayFactory__m_createNamedFlagItem_3__pOSO__xFlagGameResources_String_LayerInterfaceFactoryInterface = 0
             EXIT FUNCTION
         END IF
         l_item = LayerInterfaceFactoryImageItem__new_7((l_name), (l_image), LcduiImageItem__sget_LAYOUT_DEFAULT, jgetf_NAME((l_flagResources)), UnitItemArrayFactory__uget_basicColor((this)), jr_ain4(jr_newArray(1), 0, RTSLayerTextAnimation__new_2(jgetf_DRAGGABLE(RTSGameStrings__s_getInstance_0), (l_image)), 0, 0, 0), (l_layerInterfaceFactoryInterface))
         IF (jexc <> 0) THEN
-            UnitItemArrayFactory__m_createNamedFlagItem_3__pOSO = 0
+            UnitItemArrayFactory__m_createNamedFlagItem_3__pOSO__xFlagGameResources_String_LayerInterfaceFactoryInterface = 0
             EXIT FUNCTION
         END IF
-        UnitItemArrayFactory__m_createNamedFlagItem_3__pOSO = l_item
+        UnitItemArrayFactory__m_createNamedFlagItem_3__pOSO__xFlagGameResources_String_LayerInterfaceFactoryInterface = l_item
         EXIT FUNCTION
-    UnitItemArrayFactory__m_createNamedFlagItem_3__pOSO = 0
+    UnitItemArrayFactory__m_createNamedFlagItem_3__pOSO__xFlagGameResources_String_LayerInterfaceFactoryInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UnitItemArrayFactory__m_getItems_0&& (this AS _INTEGER64)
@@ -146,34 +146,34 @@ FUNCTION UnitItemArrayFactory__m_getResources_0&& (this AS _INTEGER64)
     UnitItemArrayFactory__m_getResources_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION UnitItemArrayFactory__m_indexOf_1__pO&& (this AS _INTEGER64, p_basicGameResources AS _INTEGER64)
+FUNCTION UnitItemArrayFactory__m_indexOf_1__pO__xBasicGameResources&& (this AS _INTEGER64, p_basicGameResources AS _INTEGER64)
     DIM l_basicGameResources AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N78914 AS _INTEGER64
+    DIM jfirst_N79080 AS _INTEGER64
     l_basicGameResources = p_basicGameResources
         
             l_index = ji((jr_alen(UnitItemArrayFactory__uget_resources((this))) - 1))
-            jfirst_N78914 = -1
+            jfirst_N79080 = -1
             DO
-                IF (NOT jfirst_N78914) THEN
+                IF (NOT jfirst_N79080) THEN
                     l_index = ji((l_index - 1))
                 END IF
-                jfirst_N78914 = 0
+                jfirst_N79080 = 0
                 IF (NOT (l_index >= 0)) THEN
                     EXIT DO
                 END IF
             IF (jr_aget(UnitItemArrayFactory__uget_resources((this)), (l_index)) = l_basicGameResources) THEN
-                UnitItemArrayFactory__m_indexOf_1__pO = l_index
+                UnitItemArrayFactory__m_indexOf_1__pO__xBasicGameResources = l_index
                 EXIT FUNCTION
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            UnitItemArrayFactory__m_indexOf_1__pO = 0
+            UnitItemArrayFactory__m_indexOf_1__pO__xBasicGameResources = 0
             EXIT FUNCTION
         END IF
-        UnitItemArrayFactory__m_indexOf_1__pO = (-1)
+        UnitItemArrayFactory__m_indexOf_1__pO__xBasicGameResources = (-1)
         EXIT FUNCTION
-    UnitItemArrayFactory__m_indexOf_1__pO = 0
+    UnitItemArrayFactory__m_indexOf_1__pO__xBasicGameResources = 0
     EXIT FUNCTION
 END FUNCTION
 

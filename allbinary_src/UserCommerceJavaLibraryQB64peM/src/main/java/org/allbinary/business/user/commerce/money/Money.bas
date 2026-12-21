@@ -163,15 +163,15 @@ FUNCTION Money__m_isValid_0&& (this AS _INTEGER64)
     Money__m_isValid_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Money__m_add_1__pO&& (this AS _INTEGER64, p_moreMoney AS _INTEGER64)
+FUNCTION Money__m_add_1__pO__xMoney&& (this AS _INTEGER64, p_moreMoney AS _INTEGER64)
     DIM l_moreMoney AS _INTEGER64
     l_moreMoney = p_moreMoney
         jdis = jm_add_1__hS((this), jm_toString_0((l_moreMoney)))
         IF (jexc <> 0) THEN
-            Money__m_add_1__pO = 0
+            Money__m_add_1__pO__xMoney = 0
             EXIT FUNCTION
         END IF
-    Money__m_add_1__pO = 0
+    Money__m_add_1__pO__xMoney = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Money__m_add_1__pS&& (this AS _INTEGER64, p_usDollarStr AS _INTEGER64)
@@ -196,15 +196,15 @@ FUNCTION Money__m_subtract_1__pS&& (this AS _INTEGER64, p_usDollarStr AS _INTEGE
     Money__m_subtract_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Money__m_multiply_1__pO&& (this AS _INTEGER64, p_multiplier AS _INTEGER64)
+FUNCTION Money__m_multiply_1__pO__xFloat&& (this AS _INTEGER64, p_multiplier AS _INTEGER64)
     DIM l_multiplier AS _INTEGER64
     l_multiplier = p_multiplier
         jdis = Money__uset_units((this), Long__new_1(jm_longValue_0(Float__new_1(jd2f(jd((jf(jd2f(jl2d(jm_longValue_0(Money__uget_units((this)))))) * jf(jm_floatValue_0((l_multiplier))))))))))
         IF (jexc <> 0) THEN
-            Money__m_multiply_1__pO = 0
+            Money__m_multiply_1__pO__xFloat = 0
             EXIT FUNCTION
         END IF
-    Money__m_multiply_1__pO = 0
+    Money__m_multiply_1__pO__xFloat = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Money__m_multiply_1__pI&& (this AS _INTEGER64, p_multiplier AS _INTEGER64)

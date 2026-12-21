@@ -57,20 +57,20 @@ FUNCTION OpenGLGLUUtils__s_getInstance_0&&
     OpenGLGLUUtils__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLGLUUtils__m_makeByteBuffer_2__pOZ&& (this AS _INTEGER64, p_bmp AS _INTEGER64, p_flip AS _INTEGER64)
+FUNCTION OpenGLGLUUtils__m_makeByteBuffer_2__pOZ__xOpenGLBitmap_boolean&& (this AS _INTEGER64, p_bmp AS _INTEGER64, p_flip AS _INTEGER64)
     DIM l_bmp AS _INTEGER64
     DIM l_flip AS _INTEGER64
     l_bmp = p_bmp
     l_flip = p_flip
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            OpenGLGLUUtils__m_makeByteBuffer_2__pOZ = 0
+            OpenGLGLUUtils__m_makeByteBuffer_2__pOZ__xOpenGLBitmap_boolean = 0
             EXIT FUNCTION
         END IF
-    OpenGLGLUUtils__m_makeByteBuffer_2__pOZ = 0
+    OpenGLGLUUtils__m_makeByteBuffer_2__pOZ__xOpenGLBitmap_boolean = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLGLUUtils__m_texImage2D_8__pOSIIZOIZ&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_glVersion AS _INTEGER64, p_target AS _INTEGER64, p_level AS _INTEGER64, p_generateMipMap AS _INTEGER64, p_openGLESImage AS _INTEGER64, p_border AS _INTEGER64, p_flip AS _INTEGER64)
+FUNCTION OpenGLGLUUtils__m_texImage2D_8__pOSIIZOIZ__xGL10_String_int_int_boolean_OpenGLESImage_int_boolean&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_glVersion AS _INTEGER64, p_target AS _INTEGER64, p_level AS _INTEGER64, p_generateMipMap AS _INTEGER64, p_openGLESImage AS _INTEGER64, p_border AS _INTEGER64, p_flip AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     DIM l_glVersion AS _INTEGER64
     DIM l_target AS _INTEGER64
@@ -89,13 +89,13 @@ FUNCTION OpenGLGLUUtils__m_texImage2D_8__pOSIIZOIZ&& (this AS _INTEGER64, p_gl A
     l_flip = p_flip
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            OpenGLGLUUtils__m_texImage2D_8__pOSIIZOIZ = 0
+            OpenGLGLUUtils__m_texImage2D_8__pOSIIZOIZ__xGL10_String_int_int_boolean_OpenGLESImage_int_boolean = 0
             EXIT FUNCTION
         END IF
-    OpenGLGLUUtils__m_texImage2D_8__pOSIIZOIZ = 0
+    OpenGLGLUUtils__m_texImage2D_8__pOSIIZOIZ__xGL10_String_int_int_boolean_OpenGLESImage_int_boolean = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLGLUUtils__m_texImage2D_8__pOSIIZOIZ&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_glVersion AS _INTEGER64, p_target AS _INTEGER64, p_level AS _INTEGER64, p_generateMipMap AS _INTEGER64, p_bitmap AS _INTEGER64, p_border AS _INTEGER64, p_flip AS _INTEGER64)
+FUNCTION OpenGLGLUUtils__m_texImage2D_8__pOSIIZOIZ__xGL10_String_int_int_boolean_OpenGLBitmap_int_boolean&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_glVersion AS _INTEGER64, p_target AS _INTEGER64, p_level AS _INTEGER64, p_generateMipMap AS _INTEGER64, p_bitmap AS _INTEGER64, p_border AS _INTEGER64, p_flip AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     DIM l_glVersion AS _INTEGER64
     DIM l_target AS _INTEGER64
@@ -114,10 +114,10 @@ FUNCTION OpenGLGLUUtils__m_texImage2D_8__pOSIIZOIZ&& (this AS _INTEGER64, p_gl A
     l_flip = p_flip
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            OpenGLGLUUtils__m_texImage2D_8__pOSIIZOIZ = 0
+            OpenGLGLUUtils__m_texImage2D_8__pOSIIZOIZ__xGL10_String_int_int_boolean_OpenGLBitmap_int_boolean = 0
             EXIT FUNCTION
         END IF
-    OpenGLGLUUtils__m_texImage2D_8__pOSIIZOIZ = 0
+    OpenGLGLUUtils__m_texImage2D_8__pOSIIZOIZ__xGL10_String_int_int_boolean_OpenGLBitmap_int_boolean = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -116,7 +116,7 @@ FUNCTION HighScoreNamePersistanceSingleton__m_clear_0&& (this AS _INTEGER64)
     HighScoreNamePersistanceSingleton__m_clear_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HighScoreNamePersistanceSingleton__m_deleteAll_2__pOO&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_gameInfo AS _INTEGER64)
+FUNCTION HighScoreNamePersistanceSingleton__m_deleteAll_2__pOO__xAbeClientInformationInterface_GameInfo&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_gameInfo AS _INTEGER64)
     DIM l_abeClientInformation AS _INTEGER64
     DIM l_gameInfo AS _INTEGER64
     DIM l_size AS _INTEGER64
@@ -127,7 +127,7 @@ FUNCTION HighScoreNamePersistanceSingleton__m_deleteAll_2__pOO&& (this AS _INTEG
     l_gameInfo = p_gameInfo
         l_size = jm_size_0(HighScoreNamePersistanceSingleton__uget_nameBasicArrayList((this)))
         IF (jexc <> 0) THEN
-            HighScoreNamePersistanceSingleton__m_deleteAll_2__pOO = 0
+            HighScoreNamePersistanceSingleton__m_deleteAll_2__pOO__xAbeClientInformationInterface_GameInfo = 0
             EXIT FUNCTION
         END IF
         
@@ -145,32 +145,32 @@ FUNCTION HighScoreNamePersistanceSingleton__m_deleteAll_2__pOO&& (this AS _INTEG
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_delete_3__hOOI((this), (l_abeClientInformation), (l_gameInfo), jm_intValue_0((l_integer)))
+            jdis = jm_delete_3__hOOI__xAbeClientInformationInterface_GameInfo_int((this), (l_abeClientInformation), (l_gameInfo), jm_intValue_0((l_integer)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            HighScoreNamePersistanceSingleton__m_deleteAll_2__pOO = 0
+            HighScoreNamePersistanceSingleton__m_deleteAll_2__pOO__xAbeClientInformationInterface_GameInfo = 0
             EXIT FUNCTION
         END IF
         jdis = jm_clear_0((this))
         IF (jexc <> 0) THEN
-            HighScoreNamePersistanceSingleton__m_deleteAll_2__pOO = 0
+            HighScoreNamePersistanceSingleton__m_deleteAll_2__pOO__xAbeClientInformationInterface_GameInfo = 0
             EXIT FUNCTION
         END IF
-    HighScoreNamePersistanceSingleton__m_deleteAll_2__pOO = 0
+    HighScoreNamePersistanceSingleton__m_deleteAll_2__pOO__xAbeClientInformationInterface_GameInfo = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HighScoreNamePersistanceSingleton__m_getRecordId_1__pO&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64)
+FUNCTION HighScoreNamePersistanceSingleton__m_getRecordId_1__pO__xAbeClientInformationInterface&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64)
     DIM l_abeClientInformation AS _INTEGER64
     l_abeClientInformation = p_abeClientInformation
-        HighScoreNamePersistanceSingleton__m_getRecordId_1__pO = jm_getRecordId_2__hOS(HighScoreNamePersistanceSingleton__uget_platformRecordIdUtil((this)), (l_abeClientInformation), HighScoreNamePersistanceSingleton__uget_RECORD_ID((this)))
+        HighScoreNamePersistanceSingleton__m_getRecordId_1__pO__xAbeClientInformationInterface = jm_getRecordId_2__hOS__xAbeClientInformationInterface_String(HighScoreNamePersistanceSingleton__uget_platformRecordIdUtil((this)), (l_abeClientInformation), HighScoreNamePersistanceSingleton__uget_RECORD_ID((this)))
         EXIT FUNCTION
-    HighScoreNamePersistanceSingleton__m_getRecordId_1__pO = 0
+    HighScoreNamePersistanceSingleton__m_getRecordId_1__pO__xAbeClientInformationInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HighScoreNamePersistanceSingleton__m_delete_3__pOOI&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_gameInfo AS _INTEGER64, p_deleteId AS _INTEGER64)
+FUNCTION HighScoreNamePersistanceSingleton__m_delete_3__pOOI__xAbeClientInformationInterface_GameInfo_int&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_gameInfo AS _INTEGER64, p_deleteId AS _INTEGER64)
     DIM l_abeClientInformation AS _INTEGER64
     DIM l_gameInfo AS _INTEGER64
     DIM l_deleteId AS _INTEGER64
@@ -186,7 +186,7 @@ FUNCTION HighScoreNamePersistanceSingleton__m_delete_3__pOOI&& (this AS _INTEGER
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_recordStore = RecordStore__s_openRecordStore_2__hOZ(jm_getRecordId_1__hO((this), (l_abeClientInformation)), 1)
+            l_recordStore = RecordStore__s_openRecordStore_2__hOZ(jm_getRecordId_1__hO__xAbeClientInformationInterface((this), (l_abeClientInformation)), 1)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -201,7 +201,7 @@ FUNCTION HighScoreNamePersistanceSingleton__m_delete_3__pOOI&& (this AS _INTEGER
             jexc = 0
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
-                HighScoreNamePersistanceSingleton__m_delete_3__pOOI = 0
+                HighScoreNamePersistanceSingleton__m_delete_3__pOOI__xAbeClientInformationInterface_GameInfo_int = 0
                 EXIT FUNCTION
             END IF
         END IF
@@ -210,12 +210,12 @@ FUNCTION HighScoreNamePersistanceSingleton__m_delete_3__pOOI&& (this AS _INTEGER
             IF (l_recordStore <> 0) THEN
                 jdis = PreLogUtil__s_put_3__hSOS(jr_str("Closing RecordStore"), (this), jgetf_delete(HighScoreNamePersistanceSingleton__uget_commonStrings((this))))
                 IF (jexc <> 0) THEN
-                    HighScoreNamePersistanceSingleton__m_delete_3__pOOI = 0
+                    HighScoreNamePersistanceSingleton__m_delete_3__pOOI__xAbeClientInformationInterface_GameInfo_int = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_closeRecordStore_0((l_recordStore))
                 IF (jexc <> 0) THEN
-                    HighScoreNamePersistanceSingleton__m_delete_3__pOOI = 0
+                    HighScoreNamePersistanceSingleton__m_delete_3__pOOI__xAbeClientInformationInterface_GameInfo_int = 0
                     EXIT FUNCTION
                 END IF
             END IF
@@ -223,10 +223,10 @@ FUNCTION HighScoreNamePersistanceSingleton__m_delete_3__pOOI&& (this AS _INTEGER
                 jexc = jsave_N73241
             END IF
         IF (jexc <> 0) THEN
-            HighScoreNamePersistanceSingleton__m_delete_3__pOOI = 0
+            HighScoreNamePersistanceSingleton__m_delete_3__pOOI__xAbeClientInformationInterface_GameInfo_int = 0
             EXIT FUNCTION
         END IF
-    HighScoreNamePersistanceSingleton__m_delete_3__pOOI = 0
+    HighScoreNamePersistanceSingleton__m_delete_3__pOOI__xAbeClientInformationInterface_GameInfo_int = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HighScoreNamePersistanceSingleton__m_getIds_0&& (this AS _INTEGER64)
@@ -235,7 +235,7 @@ FUNCTION HighScoreNamePersistanceSingleton__m_getIds_0&& (this AS _INTEGER64)
     HighScoreNamePersistanceSingleton__m_getIds_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HighScoreNamePersistanceSingleton__m_load_2__pOO&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_gameInfo AS _INTEGER64)
+FUNCTION HighScoreNamePersistanceSingleton__m_load_2__pOO__xAbeClientInformationInterface_GameInfo&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_gameInfo AS _INTEGER64)
     DIM l_abeClientInformation AS _INTEGER64
     DIM l_gameInfo AS _INTEGER64
     DIM l_recordStore AS _INTEGER64
@@ -254,7 +254,7 @@ FUNCTION HighScoreNamePersistanceSingleton__m_load_2__pOO&& (this AS _INTEGER64,
         DO
             IF (HighScoreNamePersistanceSingleton__uget_name((this)) = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)) THEN
                 l_LOADING_ID = jr_str("Loading id: ")
-                l_recordStore = RecordStore__s_openRecordStore_2__hOZ(jm_getRecordId_1__hO((this), (l_abeClientInformation)), 1)
+                l_recordStore = RecordStore__s_openRecordStore_2__hOZ(jm_getRecordId_1__hO__xAbeClientInformationInterface((this), (l_abeClientInformation)), 1)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -278,7 +278,7 @@ FUNCTION HighScoreNamePersistanceSingleton__m_load_2__pOO&& (this AS _INTEGER64,
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    l_recordAsBytes = jm_getRecord_2__hOI(HighScoreNamePersistanceSingleton__uget_tsUtil((this)), (l_recordStore), (l_id))
+                    l_recordAsBytes = jm_getRecord_2__hOI__xRecordStore_int(HighScoreNamePersistanceSingleton__uget_tsUtil((this)), (l_recordStore), (l_id))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -313,14 +313,14 @@ FUNCTION HighScoreNamePersistanceSingleton__m_load_2__pOO&& (this AS _INTEGER64,
         IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
             l_e = jexc
             jexc = 0
-            jdis = jm_save_3__hOOS((this), (l_abeClientInformation), (l_gameInfo), HighScoreNamePersistanceSingleton__uget_name((this)))
+            jdis = jm_save_3__hOOS__xAbeClientInformationInterface_GameInfo_String((this), (l_abeClientInformation), (l_gameInfo), HighScoreNamePersistanceSingleton__uget_name((this)))
             IF (jexc <> 0) THEN
-                HighScoreNamePersistanceSingleton__m_load_2__pOO = 0
+                HighScoreNamePersistanceSingleton__m_load_2__pOO__xAbeClientInformationInterface_GameInfo = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_putF_3__hSOS(HighScoreNamePersistanceSingleton__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jgetf_EXCEPTION_LABEL(HighScoreNamePersistanceSingleton__uget_commonStrings((this)))), jm_getStackTrace_1__hU(ExceptionUtil__s_getInstance_0, (l_e)))), (this), jgetf_LOAD(HighScoreNamePersistanceSingleton__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
-                HighScoreNamePersistanceSingleton__m_load_2__pOO = 0
+                HighScoreNamePersistanceSingleton__m_load_2__pOO__xAbeClientInformationInterface_GameInfo = 0
                 EXIT FUNCTION
             END IF
         END IF
@@ -344,27 +344,27 @@ FUNCTION HighScoreNamePersistanceSingleton__m_load_2__pOO&& (this AS _INTEGER64,
                 jexc = 0
                 jdis = jm_put_4__hSOSU(HighScoreNamePersistanceSingleton__uget_logUtil((this)), jgetf_EXCEPTION(HighScoreNamePersistanceSingleton__uget_commonStrings((this))), (this), jgetf_LOAD(HighScoreNamePersistanceSingleton__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
-                    HighScoreNamePersistanceSingleton__m_load_2__pOO = 0
+                    HighScoreNamePersistanceSingleton__m_load_2__pOO__xAbeClientInformationInterface_GameInfo = 0
                     EXIT FUNCTION
                 END IF
             END IF
             IF (jexc <> 0) THEN
-                HighScoreNamePersistanceSingleton__m_load_2__pOO = 0
+                HighScoreNamePersistanceSingleton__m_load_2__pOO__xAbeClientInformationInterface_GameInfo = 0
                 EXIT FUNCTION
             END IF
             IF (jexc = 0) THEN
                 jexc = jsave_N73788
             END IF
         IF (jexc <> 0) THEN
-            HighScoreNamePersistanceSingleton__m_load_2__pOO = 0
+            HighScoreNamePersistanceSingleton__m_load_2__pOO__xAbeClientInformationInterface_GameInfo = 0
             EXIT FUNCTION
         END IF
-        HighScoreNamePersistanceSingleton__m_load_2__pOO = HighScoreNamePersistanceSingleton__uget_name((this))
+        HighScoreNamePersistanceSingleton__m_load_2__pOO__xAbeClientInformationInterface_GameInfo = HighScoreNamePersistanceSingleton__uget_name((this))
         EXIT FUNCTION
-    HighScoreNamePersistanceSingleton__m_load_2__pOO = 0
+    HighScoreNamePersistanceSingleton__m_load_2__pOO__xAbeClientInformationInterface_GameInfo = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HighScoreNamePersistanceSingleton__m_save_3__pOOS&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_gameInfo AS _INTEGER64, p_name AS _INTEGER64)
+FUNCTION HighScoreNamePersistanceSingleton__m_save_3__pOOS__xAbeClientInformationInterface_GameInfo_String&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_gameInfo AS _INTEGER64, p_name AS _INTEGER64)
     DIM l_abeClientInformation AS _INTEGER64
     DIM l_gameInfo AS _INTEGER64
     DIM l_name AS _INTEGER64
@@ -383,7 +383,7 @@ FUNCTION HighScoreNamePersistanceSingleton__m_save_3__pOOS&& (this AS _INTEGER64
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_recordStore = RecordStore__s_openRecordStore_2__hOZ(jm_getRecordId_1__hO((this), (l_abeClientInformation)), 1)
+            l_recordStore = RecordStore__s_openRecordStore_2__hOZ(jm_getRecordId_1__hO__xAbeClientInformationInterface((this), (l_abeClientInformation)), 1)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -403,7 +403,7 @@ FUNCTION HighScoreNamePersistanceSingleton__m_save_3__pOOS&& (this AS _INTEGER64
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_addRecord_3__hAII((l_recordStore), (l_savedGameBytes), 0, jr_alen((l_savedGameBytes)))
+            jdis = jm_addRecord_3__hAII__xbyteA_int_int((l_recordStore), (l_savedGameBytes), 0, jr_alen((l_savedGameBytes)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -415,7 +415,7 @@ FUNCTION HighScoreNamePersistanceSingleton__m_save_3__pOOS&& (this AS _INTEGER64
             jexc = 0
             jdis = jm_put_4__hSOSU(HighScoreNamePersistanceSingleton__uget_logUtil((this)), jgetf_EXCEPTION(HighScoreNamePersistanceSingleton__uget_commonStrings((this))), (this), jgetf_SAVE(HighScoreNamePersistanceSingleton__uget_commonStrings((this))), (l_e))
             IF (jexc <> 0) THEN
-                HighScoreNamePersistanceSingleton__m_save_3__pOOS = 0
+                HighScoreNamePersistanceSingleton__m_save_3__pOOS__xAbeClientInformationInterface_GameInfo_String = 0
                 EXIT FUNCTION
             END IF
         END IF
@@ -439,22 +439,22 @@ FUNCTION HighScoreNamePersistanceSingleton__m_save_3__pOOS&& (this AS _INTEGER64
                 jexc = 0
                 jdis = jm_put_4__hSOSU(HighScoreNamePersistanceSingleton__uget_logUtil((this)), jgetf_EXCEPTION(HighScoreNamePersistanceSingleton__uget_commonStrings((this))), (this), jgetf_SAVE(HighScoreNamePersistanceSingleton__uget_commonStrings((this))), (l_e))
                 IF (jexc <> 0) THEN
-                    HighScoreNamePersistanceSingleton__m_save_3__pOOS = 0
+                    HighScoreNamePersistanceSingleton__m_save_3__pOOS__xAbeClientInformationInterface_GameInfo_String = 0
                     EXIT FUNCTION
                 END IF
             END IF
             IF (jexc <> 0) THEN
-                HighScoreNamePersistanceSingleton__m_save_3__pOOS = 0
+                HighScoreNamePersistanceSingleton__m_save_3__pOOS__xAbeClientInformationInterface_GameInfo_String = 0
                 EXIT FUNCTION
             END IF
             IF (jexc = 0) THEN
                 jexc = jsave_N75197
             END IF
         IF (jexc <> 0) THEN
-            HighScoreNamePersistanceSingleton__m_save_3__pOOS = 0
+            HighScoreNamePersistanceSingleton__m_save_3__pOOS__xAbeClientInformationInterface_GameInfo_String = 0
             EXIT FUNCTION
         END IF
-    HighScoreNamePersistanceSingleton__m_save_3__pOOS = 0
+    HighScoreNamePersistanceSingleton__m_save_3__pOOS__xAbeClientInformationInterface_GameInfo_String = 0
     EXIT FUNCTION
 END FUNCTION
 

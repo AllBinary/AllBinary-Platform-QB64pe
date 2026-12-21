@@ -126,7 +126,7 @@ FUNCTION BaseImageAnimationFactory__m_getSequenceArray_0&& (this AS _INTEGER64)
     BaseImageAnimationFactory__m_getSequenceArray_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BaseImageAnimationFactory__m_setInitialScale_1__pO&& (this AS _INTEGER64, p_scaleProperties AS _INTEGER64)
+FUNCTION BaseImageAnimationFactory__m_setInitialScale_1__pO__xScaleProperties&& (this AS _INTEGER64, p_scaleProperties AS _INTEGER64)
     DIM l_scaleProperties AS _INTEGER64
     l_scaleProperties = p_scaleProperties
         jdis = BaseImageAnimationFactory__uset_scaleProperties((this), (l_scaleProperties))
@@ -135,7 +135,7 @@ FUNCTION BaseImageAnimationFactory__m_setInitialScale_1__pO&& (this AS _INTEGER6
             jdis = jsetf_scaleHeight(BaseImageAnimationFactory__uget_scaleProperties((this)), jr_d2i((jd2f(jd((jf(jd2f(jl2d(jgetf_height(BaseImageAnimationFactory__uget_animationFactoryInitializationVisitor((this)))))) * jf(jgetf_scaleY(BaseImageAnimationFactory__uget_scaleProperties((this))))))))))
         ELSE
         END IF
-    BaseImageAnimationFactory__m_setInitialScale_1__pO = 0
+    BaseImageAnimationFactory__m_setInitialScale_1__pO__xScaleProperties = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BaseImageAnimationFactory__m_getAnimationFactoryInitializationVisitorP_0&& (this AS _INTEGER64)

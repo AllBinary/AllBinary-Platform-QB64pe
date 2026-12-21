@@ -64,7 +64,7 @@ FUNCTION BasicWorkFlow__init_0&& (this AS _INTEGER64)
             BasicWorkFlow__init_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hO(BasicWorkFlow__uget_workFlowDoc((this)), (l_workFlowNode))
+        jdis = jm_appendChild_1__hO__xNode(BasicWorkFlow__uget_workFlowDoc((this)), (l_workFlowNode))
         IF (jexc <> 0) THEN
             BasicWorkFlow__init_0 = 0
             EXIT FUNCTION
@@ -117,7 +117,7 @@ FUNCTION BasicWorkFlow__init_2&& (this AS _INTEGER64, p_hashMap AS _INTEGER64, p
             BasicWorkFlow__init_2 = 0
             EXIT FUNCTION
         END IF
-        jdis = BasicWorkFlow__uset_workFlowDoc((this), DomDocumentHelper__s_create_1__hO(jm_get_1__hS((l_requestHashMap), jgetf_DATA(WorkFlowData__s_getInstance_0))))
+        jdis = BasicWorkFlow__uset_workFlowDoc((this), DomDocumentHelper__s_create_1__hO__xString(jm_get_1__hS((l_requestHashMap), jgetf_DATA(WorkFlowData__s_getInstance_0))))
         IF (jexc <> 0) THEN
             BasicWorkFlow__init_2 = 0
             EXIT FUNCTION
@@ -156,7 +156,7 @@ FUNCTION BasicWorkFlow__init_1&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
             BasicWorkFlow__init_1 = 0
             EXIT FUNCTION
         END IF
-        jdis = BasicWorkFlow__uset_workFlowDoc((this), DomDocumentHelper__s_create_1__hO(jm_get_1__hS((l_hashMap), jgetf_DATA(WorkFlowData__s_getInstance_0))))
+        jdis = BasicWorkFlow__uset_workFlowDoc((this), DomDocumentHelper__s_create_1__hO__xString(jm_get_1__hS((l_hashMap), jgetf_DATA(WorkFlowData__s_getInstance_0))))
         IF (jexc <> 0) THEN
             BasicWorkFlow__init_1 = 0
             EXIT FUNCTION
@@ -287,7 +287,7 @@ FUNCTION BasicWorkFlow__m_toHashMap_0&& (this AS _INTEGER64)
     BasicWorkFlow__m_toHashMap_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicWorkFlow__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION BasicWorkFlow__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_hashMap AS _INTEGER64
     DIM l_keySet AS _INTEGER64
@@ -337,7 +337,7 @@ FUNCTION BasicWorkFlow__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS((l_document), (l_name), (l_value)))
+                jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), (l_name), (l_value)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -345,7 +345,7 @@ FUNCTION BasicWorkFlow__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            BasicWorkFlow__m_toXmlNode_1__pO = l_node
+            BasicWorkFlow__m_toXmlNode_1__pO__xDocument = l_node
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -355,18 +355,18 @@ FUNCTION BasicWorkFlow__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(BasicWorkFlow__uget_logUtil((this)), jgetf_EXCEPTION(BasicWorkFlow__uget_commonStrings((this))), (this), jr_str("toXmlNode()"), (l_e))
                 IF (jexc <> 0) THEN
-                    BasicWorkFlow__m_toXmlNode_1__pO = 0
+                    BasicWorkFlow__m_toXmlNode_1__pO__xDocument = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            BasicWorkFlow__m_toXmlNode_1__pO = 0
+            BasicWorkFlow__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            BasicWorkFlow__m_toXmlNode_1__pO = 0
+            BasicWorkFlow__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-    BasicWorkFlow__m_toXmlNode_1__pO = 0
+    BasicWorkFlow__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicWorkFlow__m_toXmlDoc_0&& (this AS _INTEGER64)
@@ -472,12 +472,12 @@ FUNCTION BasicWorkFlow__m_toValidationInfoDoc_0&& (this AS _INTEGER64)
     BasicWorkFlow__m_toValidationInfoDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicWorkFlow__m_toValidationInfoNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION BasicWorkFlow__m_toValidationInfoNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-        BasicWorkFlow__m_toValidationInfoNode_1__pO = 0
+        BasicWorkFlow__m_toValidationInfoNode_1__pO__xDocument = 0
         EXIT FUNCTION
-    BasicWorkFlow__m_toValidationInfoNode_1__pO = 0
+    BasicWorkFlow__m_toValidationInfoNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 

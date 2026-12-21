@@ -73,7 +73,7 @@ FUNCTION OrderItemsEntity__new_0&&
     OrderItemsEntity__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OrderItemsEntity__m_insert_2__pSO&& (this AS _INTEGER64, p_userName AS _INTEGER64, p_order AS _INTEGER64)
+FUNCTION OrderItemsEntity__m_insert_2__pSO__xString_OrderInterface&& (this AS _INTEGER64, p_userName AS _INTEGER64, p_order AS _INTEGER64)
     DIM l_userName AS _INTEGER64
     DIM l_order AS _INTEGER64
     DIM l_vector AS _INTEGER64
@@ -93,7 +93,7 @@ FUNCTION OrderItemsEntity__m_insert_2__pSO&& (this AS _INTEGER64, p_userName AS 
     l_order = p_order
         l_vector = BasicArrayListD__new_0
         IF (jexc <> 0) THEN
-            OrderItemsEntity__m_insert_2__pSO = 0
+            OrderItemsEntity__m_insert_2__pSO__xString_OrderInterface = 0
             EXIT FUNCTION
         END IF
         DO
@@ -317,7 +317,7 @@ FUNCTION OrderItemsEntity__m_insert_2__pSO&& (this AS _INTEGER64, p_userName AS 
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_insert_1__hO((this), (l_vector))
+                jdis = jm_insert_1__hO__xBasicArrayList((this), (l_vector))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -339,16 +339,16 @@ FUNCTION OrderItemsEntity__m_insert_2__pSO&& (this AS _INTEGER64, p_userName AS 
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOUU(OrderItemsEntity__uget_logUtil((this)), jr_concat(jr_str("Command Failed: "), jm_toString_0((l_vector))), (this), OrderItemsEntity__uget_INSERT((this)), (l_e))
                 IF (jexc <> 0) THEN
-                    OrderItemsEntity__m_insert_2__pSO = 0
+                    OrderItemsEntity__m_insert_2__pSO__xString_OrderInterface = 0
                     EXIT FUNCTION
                 END IF
             END IF
         END IF
         IF (jexc <> 0) THEN
-            OrderItemsEntity__m_insert_2__pSO = 0
+            OrderItemsEntity__m_insert_2__pSO__xString_OrderInterface = 0
             EXIT FUNCTION
         END IF
-    OrderItemsEntity__m_insert_2__pSO = 0
+    OrderItemsEntity__m_insert_2__pSO__xString_OrderInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OrderItemsEntity__m_setStatus_3__pSSS&& (this AS _INTEGER64, p_orderId AS _INTEGER64, p_groupId AS _INTEGER64, p_status AS _INTEGER64)
@@ -382,7 +382,7 @@ FUNCTION OrderItemsEntity__m_setStatus_3__pSSS&& (this AS _INTEGER64, p_orderId 
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = AbSqlBean__m_updateWhere_2__hOO((this), (l_whereHashMap), (l_updateHashMap))
+            jdis = AbSqlBean__m_updateWhere_2__hOO__xHashMap_HashMap((this), (l_whereHashMap), (l_updateHashMap))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -499,7 +499,7 @@ FUNCTION OrderItemsEntity__m_getBasketReview_1__pS&& (this AS _INTEGER64, p_orde
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_items = AbSqlBean__m_getRows_1__hO((this), (l_keyValues))
+            l_items = AbSqlBean__m_getRows_1__hO__xHashMap((this), (l_keyValues))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -568,7 +568,7 @@ FUNCTION OrderItemsEntity__m_getBasketReview_1__pS&& (this AS _INTEGER64, p_orde
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    jdis = jm_addItem_1__hO((l_basketReview), (l_item))
+                    jdis = jm_addItem_1__hO__xItem((l_basketReview), (l_item))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -1094,15 +1094,15 @@ FUNCTION OrderItemsEntity__m_dropTable_0&& (this AS _INTEGER64)
     OrderItemsEntity__m_dropTable_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OrderItemsEntity__m_insert_1__pO&& (this AS _INTEGER64, p_values AS _INTEGER64)
+FUNCTION OrderItemsEntity__m_insert_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_values AS _INTEGER64)
     DIM l_values AS _INTEGER64
     l_values = p_values
-        jdis = AbSqlBean__m_insert_1__hO((this), (l_values))
+        jdis = AbSqlBean__m_insert_1__hO__xBasicArrayList((this), (l_values))
         IF (jexc <> 0) THEN
-            OrderItemsEntity__m_insert_1__pO = 0
+            OrderItemsEntity__m_insert_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
-    OrderItemsEntity__m_insert_1__pO = 0
+    OrderItemsEntity__m_insert_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
 

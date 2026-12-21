@@ -83,23 +83,23 @@ FUNCTION RTSLayerHudPaintable__new_0&&
     RTSLayerHudPaintable__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSLayerHudPaintable__m_updateMeasurement_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION RTSLayerHudPaintable__m_updateMeasurement_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_font AS _INTEGER64
     l_graphics = p_graphics
-        jdis = SelectionHudPaintable__m_updateMeasurement_1__hO((this), (l_graphics))
+        jdis = SelectionHudPaintable__m_updateMeasurement_1__hO__xGraphics((this), (l_graphics))
         IF (jexc <> 0) THEN
-            RTSLayerHudPaintable__m_updateMeasurement_1__pO = 0
+            RTSLayerHudPaintable__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_font = jm_getFont_0((l_graphics))
         IF (jexc <> 0) THEN
-            RTSLayerHudPaintable__m_updateMeasurement_1__pO = 0
+            RTSLayerHudPaintable__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = RTSLayerHudPaintable__uset_fontHeight((this), jm_getHeight_0((l_font)))
         IF (jexc <> 0) THEN
-            RTSLayerHudPaintable__m_updateMeasurement_1__pO = 0
+            RTSLayerHudPaintable__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = RTSLayerHudPaintable__uset_costY1((this), (ji((RTSLayerHudPaintable__uget_y((this)) + (ji(((ji((jr_alen(RTSLayerHudPaintable__uget_weaponProperties((this))) + 1))) * RTSLayerHudPaintable__uget_fontHeight((this)))))))))
@@ -108,7 +108,7 @@ FUNCTION RTSLayerHudPaintable__m_updateMeasurement_1__pO&& (this AS _INTEGER64, 
         ELSE
             jdis = RTSLayerHudPaintable__uset_costY((this), (ji((RTSLayerHudPaintable__uget_y((this)) + (ji(((ji((jr_alen(RTSLayerHudPaintable__uget_weaponProperties((this))) + 2))) * RTSLayerHudPaintable__uget_fontHeight((this)))))))))
         END IF
-    RTSLayerHudPaintable__m_updateMeasurement_1__pO = 0
+    RTSLayerHudPaintable__m_updateMeasurement_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RTSLayerHudPaintable__m_updateSelectionInfo_0&& (this AS _INTEGER64)
@@ -132,15 +132,15 @@ FUNCTION RTSLayerHudPaintable__m_updateSelectionInfo_0&& (this AS _INTEGER64)
     RTSLayerHudPaintable__m_updateSelectionInfo_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSLayerHudPaintable__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION RTSLayerHudPaintable__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
     DIM jfirst_N77879 AS _INTEGER64
     l_graphics = p_graphics
-        jdis = SelectionHudPaintable__m_paint_1__hO((this), (l_graphics))
+        jdis = SelectionHudPaintable__m_paint_1__hO__xGraphics((this), (l_graphics))
         IF (jexc <> 0) THEN
-            RTSLayerHudPaintable__m_paint_1__pO = 0
+            RTSLayerHudPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_size = jr_alen(RTSLayerHudPaintable__uget_weaponProperties((this)))
@@ -161,17 +161,17 @@ FUNCTION RTSLayerHudPaintable__m_paint_1__pO&& (this AS _INTEGER64, p_graphics A
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            RTSLayerHudPaintable__m_paint_1__pO = 0
+            RTSLayerHudPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    RTSLayerHudPaintable__m_paint_1__pO = 0
+    RTSLayerHudPaintable__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSLayerHudPaintable__m_setRtsLayer_1__pO&& (this AS _INTEGER64, p_rtsLayer AS _INTEGER64)
+FUNCTION RTSLayerHudPaintable__m_setRtsLayer_1__pO__xRTSLayer&& (this AS _INTEGER64, p_rtsLayer AS _INTEGER64)
     DIM l_rtsLayer AS _INTEGER64
     l_rtsLayer = p_rtsLayer
         jdis = RTSLayerHudPaintable__uset_rtsLayer((this), (l_rtsLayer))
-    RTSLayerHudPaintable__m_setRtsLayer_1__pO = 0
+    RTSLayerHudPaintable__m_setRtsLayer_1__pO__xRTSLayer = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RTSLayerHudPaintable__m_getRtsLayer_0&& (this AS _INTEGER64)

@@ -86,7 +86,7 @@ FUNCTION IndependentVectorExplosionRotationAnimationFactory__m_init_0&& (this AS
     IndependentVectorExplosionRotationAnimationFactory__m_init_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION IndependentVectorExplosionRotationAnimationFactory__m_getInstanceAnimation_1__pO&& (this AS _INTEGER64, p_animationInterface AS _INTEGER64)
+FUNCTION IndependentVectorExplosionRotationAnimationFactory__m_getInstanceAnimation_1__pO__xAnimation&& (this AS _INTEGER64, p_animationInterface AS _INTEGER64)
     DIM l_animationInterface AS _INTEGER64
     DIM l_frame AS _INTEGER64
     DIM l_rotationAnimationInterface AS _INTEGER64
@@ -97,18 +97,18 @@ FUNCTION IndependentVectorExplosionRotationAnimationFactory__m_getInstanceAnimat
             l_rotationAnimationInterface = l_animationInterface
             l_frame = jm_getFrame_0((l_rotationAnimationInterface))
             IF (jexc <> 0) THEN
-                IndependentVectorExplosionRotationAnimationFactory__m_getInstanceAnimation_1__pO = 0
+                IndependentVectorExplosionRotationAnimationFactory__m_getInstanceAnimation_1__pO__xAnimation = 0
                 EXIT FUNCTION
             END IF
         END IF
         l_points = jm_getInstance_3__hAIU(IndependentVectorExplosionRotationAnimationFactory__uget_vectorExplosionGenerator((this)), jr_aget(IndependentVectorExplosionRotationAnimationFactory__uget_framePoints((this)), (l_frame)), 6, jgetf_ROTATION(IndependentVectorExplosionRotationAnimationFactory__uget_vectorExplosionGenerator((this))))
         IF (jexc <> 0) THEN
-            IndependentVectorExplosionRotationAnimationFactory__m_getInstanceAnimation_1__pO = 0
+            IndependentVectorExplosionRotationAnimationFactory__m_getInstanceAnimation_1__pO__xAnimation = 0
             EXIT FUNCTION
         END IF
-        IndependentVectorExplosionRotationAnimationFactory__m_getInstanceAnimation_1__pO = jm_getInstance_2__hAO(IndependentVectorExplosionRotationAnimationFactory__uget_vectorAnimationFactoryInterface((this)), (l_points), IndependentVectorExplosionRotationAnimationFactory__uget_basicColor((this)))
+        IndependentVectorExplosionRotationAnimationFactory__m_getInstanceAnimation_1__pO__xAnimation = jm_getInstance_2__hAO(IndependentVectorExplosionRotationAnimationFactory__uget_vectorAnimationFactoryInterface((this)), (l_points), IndependentVectorExplosionRotationAnimationFactory__uget_basicColor((this)))
         EXIT FUNCTION
-    IndependentVectorExplosionRotationAnimationFactory__m_getInstanceAnimation_1__pO = 0
+    IndependentVectorExplosionRotationAnimationFactory__m_getInstanceAnimation_1__pO__xAnimation = 0
     EXIT FUNCTION
 END FUNCTION
 

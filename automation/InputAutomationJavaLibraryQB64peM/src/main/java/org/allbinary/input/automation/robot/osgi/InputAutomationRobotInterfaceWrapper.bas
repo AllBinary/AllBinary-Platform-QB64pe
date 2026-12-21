@@ -40,7 +40,7 @@ FUNCTION InputAutomationRobotInterfaceWrapper__init_1&& (this AS _INTEGER64, p_i
         EXIT FUNCTION
     END IF
     jdis = InputAutomationRobotInterfaceWrapper__initFields((this))
-        jdis = jm_setInputRobotInterface_1__hO((this), (l_inputRobotInterface))
+        jdis = jm_setInputRobotInterface_1__hO__xInputRobotInterface((this), (l_inputRobotInterface))
         IF (jexc <> 0) THEN
             InputAutomationRobotInterfaceWrapper__init_1 = 0
             EXIT FUNCTION
@@ -66,11 +66,11 @@ FUNCTION InputAutomationRobotInterfaceWrapper__m_getInputRobotInterface_0&& (thi
     InputAutomationRobotInterfaceWrapper__m_getInputRobotInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InputAutomationRobotInterfaceWrapper__m_setInputRobotInterface_1__pO&& (this AS _INTEGER64, p_inputRobotInterface AS _INTEGER64)
+FUNCTION InputAutomationRobotInterfaceWrapper__m_setInputRobotInterface_1__pO__xInputRobotInterface&& (this AS _INTEGER64, p_inputRobotInterface AS _INTEGER64)
     DIM l_inputRobotInterface AS _INTEGER64
     l_inputRobotInterface = p_inputRobotInterface
         jdis = InputAutomationRobotInterfaceWrapper__uset_inputRobotInterface((this), (l_inputRobotInterface))
-    InputAutomationRobotInterfaceWrapper__m_setInputRobotInterface_1__pO = 0
+    InputAutomationRobotInterfaceWrapper__m_setInputRobotInterface_1__pO__xInputRobotInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

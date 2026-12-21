@@ -118,10 +118,10 @@ FUNCTION NullGameCanvasRunnable__m_isGameOver_0&& (this AS _INTEGER64)
     NullGameCanvasRunnable__m_isGameOver_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullGameCanvasRunnable__m_initCommands_1__pO&& (this AS _INTEGER64, p_cmdListener AS _INTEGER64)
+FUNCTION NullGameCanvasRunnable__m_initCommands_1__pO__xCommandListener&& (this AS _INTEGER64, p_cmdListener AS _INTEGER64)
     DIM l_cmdListener AS _INTEGER64
     l_cmdListener = p_cmdListener
-    NullGameCanvasRunnable__m_initCommands_1__pO = 0
+    NullGameCanvasRunnable__m_initCommands_1__pO__xCommandListener = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullGameCanvasRunnable__m_getCurrentStateHashtable_0&& (this AS _INTEGER64)
@@ -136,10 +136,10 @@ FUNCTION NullGameCanvasRunnable__m_getLoadStateHashtable_0&& (this AS _INTEGER64
     NullGameCanvasRunnable__m_getLoadStateHashtable_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullGameCanvasRunnable__m_setLoadStateHashtable_1__pO&& (this AS _INTEGER64, p_hashtable AS _INTEGER64)
+FUNCTION NullGameCanvasRunnable__m_setLoadStateHashtable_1__pO__xABHashtable&& (this AS _INTEGER64, p_hashtable AS _INTEGER64)
     DIM l_hashtable AS _INTEGER64
     l_hashtable = p_hashtable
-    NullGameCanvasRunnable__m_setLoadStateHashtable_1__pO = 0
+    NullGameCanvasRunnable__m_setLoadStateHashtable_1__pO__xABHashtable = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullGameCanvasRunnable__m_getType_0&& (this AS _INTEGER64)
@@ -148,10 +148,10 @@ FUNCTION NullGameCanvasRunnable__m_getType_0&& (this AS _INTEGER64)
     NullGameCanvasRunnable__m_getType_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullGameCanvasRunnable__m_setGameState_1__pO&& (this AS _INTEGER64, p_gameState AS _INTEGER64)
+FUNCTION NullGameCanvasRunnable__m_setGameState_1__pO__xGameState&& (this AS _INTEGER64, p_gameState AS _INTEGER64)
     DIM l_gameState AS _INTEGER64
     l_gameState = p_gameState
-    NullGameCanvasRunnable__m_setGameState_1__pO = 0
+    NullGameCanvasRunnable__m_setGameState_1__pO__xGameState = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullGameCanvasRunnable__m_getGameState_0&& (this AS _INTEGER64)
@@ -160,22 +160,22 @@ FUNCTION NullGameCanvasRunnable__m_getGameState_0&& (this AS _INTEGER64)
     NullGameCanvasRunnable__m_getGameState_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullGameCanvasRunnable__m_itemStateChanged_1__pO&& (this AS _INTEGER64, p_item AS _INTEGER64)
+FUNCTION NullGameCanvasRunnable__m_itemStateChanged_1__pO__xLcduiItem&& (this AS _INTEGER64, p_item AS _INTEGER64)
     DIM l_item AS _INTEGER64
     l_item = p_item
-    NullGameCanvasRunnable__m_itemStateChanged_1__pO = 0
+    NullGameCanvasRunnable__m_itemStateChanged_1__pO__xLcduiItem = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullGameCanvasRunnable__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION NullGameCanvasRunnable__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    NullGameCanvasRunnable__m_paint_1__pO = 0
+    NullGameCanvasRunnable__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullGameCanvasRunnable__m_paintThreed_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION NullGameCanvasRunnable__m_paintThreed_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    NullGameCanvasRunnable__m_paintThreed_1__pO = 0
+    NullGameCanvasRunnable__m_paintThreed_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullGameCanvasRunnable__m_isRunning_0&& (this AS _INTEGER64)
@@ -190,10 +190,10 @@ FUNCTION NullGameCanvasRunnable__m_setRunning_1__pZ&& (this AS _INTEGER64, p_isR
     NullGameCanvasRunnable__m_setRunning_1__pZ = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullGameCanvasRunnable__m_setThread_1__pO&& (this AS _INTEGER64, p_thread AS _INTEGER64)
+FUNCTION NullGameCanvasRunnable__m_setThread_1__pO__xThread&& (this AS _INTEGER64, p_thread AS _INTEGER64)
     DIM l_thread AS _INTEGER64
     l_thread = p_thread
-    NullGameCanvasRunnable__m_setThread_1__pO = 0
+    NullGameCanvasRunnable__m_setThread_1__pO__xThread = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullGameCanvasRunnable__m_run_0&& (this AS _INTEGER64)

@@ -76,57 +76,57 @@ FUNCTION LapWidget__new_3&& (p_location AS _INTEGER64, p_direction AS _INTEGER64
     LapWidget__new_3 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LapWidget__m_update_1__pO&& (this AS _INTEGER64, p_lapInfo AS _INTEGER64)
+FUNCTION LapWidget__m_update_1__pO__xLapInfo&& (this AS _INTEGER64, p_lapInfo AS _INTEGER64)
     DIM l_lapInfo AS _INTEGER64
     DIM l_stringBuffer AS _INTEGER64
     l_lapInfo = p_lapInfo
         l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            LapWidget__m_update_1__pO = 0
+            LapWidget__m_update_1__pO__xLapInfo = 0
             EXIT FUNCTION
         END IF
         jdis = jm_delete_2__hII((l_stringBuffer), 0, jm_length_0((l_stringBuffer)))
         IF (jexc <> 0) THEN
-            LapWidget__m_update_1__pO = 0
+            LapWidget__m_update_1__pO__xLapInfo = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), LapWidget__uget_LAP_STR((this)))
         IF (jexc <> 0) THEN
-            LapWidget__m_update_1__pO = 0
+            LapWidget__m_update_1__pO__xLapInfo = 0
             EXIT FUNCTION
         END IF
         jdis = jm_appendint_1__hI((l_stringBuffer), jm_getCurrentLap_0((l_lapInfo)))
         IF (jexc <> 0) THEN
-            LapWidget__m_update_1__pO = 0
+            LapWidget__m_update_1__pO__xLapInfo = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), LapWidget__uget_OF_STR((this)))
         IF (jexc <> 0) THEN
-            LapWidget__m_update_1__pO = 0
+            LapWidget__m_update_1__pO__xLapInfo = 0
             EXIT FUNCTION
         END IF
         jdis = jm_appendint_1__hI((l_stringBuffer), jm_getTotalLaps_0((l_lapInfo)))
         IF (jexc <> 0) THEN
-            LapWidget__m_update_1__pO = 0
+            LapWidget__m_update_1__pO__xLapInfo = 0
             EXIT FUNCTION
         END IF
         jdis = LapWidget__uset_string((this), jm_toString_0((l_stringBuffer)))
         IF (jexc <> 0) THEN
-            LapWidget__m_update_1__pO = 0
+            LapWidget__m_update_1__pO__xLapInfo = 0
             EXIT FUNCTION
         END IF
-    LapWidget__m_update_1__pO = 0
+    LapWidget__m_update_1__pO__xLapInfo = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LapWidget__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION LapWidget__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-        jdis = BasicHud__m_paintString_2__hOS((this), (l_graphics), LapWidget__uget_string((this)))
+        jdis = BasicHud__m_paintString_2__hOS__xGraphics_String((this), (l_graphics), LapWidget__uget_string((this)))
         IF (jexc <> 0) THEN
-            LapWidget__m_paint_1__pO = 0
+            LapWidget__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    LapWidget__m_paint_1__pO = 0
+    LapWidget__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 

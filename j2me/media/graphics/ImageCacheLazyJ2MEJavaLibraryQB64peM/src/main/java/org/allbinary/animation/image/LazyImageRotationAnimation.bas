@@ -92,7 +92,7 @@ FUNCTION LazyImageRotationAnimation__init_5&& (this AS _INTEGER64, p_layoutIndex
             EXIT FUNCTION
         END IF
         ' local class ActualRotationAnimation
-        jdis = LazyImageRotationAnimation__uset_animation((this), ActualRotationAnimation__new_1((this)))
+        jdis = LazyImageRotationAnimation__uset_animation((this), ActualRotationAnimation__initCaptured(ActualRotationAnimation__new_1((this)), (l_animationBehavior)))
         IF (jexc <> 0) THEN
             LazyImageRotationAnimation__init_5 = 0
             EXIT FUNCTION
@@ -125,7 +125,7 @@ FUNCTION LazyImageRotationAnimation__m_setRealAnimation_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_setState_1__hO(LazyImageRotationAnimation__uget_animation((this)), (l_animation))
+            jdis = jm_setState_1__hO__xIndexedAnimation(LazyImageRotationAnimation__uget_animation((this)), (l_animation))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -166,15 +166,15 @@ FUNCTION LazyImageRotationAnimation__m_getAnimationBehavior_0&& (this AS _INTEGE
     LazyImageRotationAnimation__m_getAnimationBehavior_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LazyImageRotationAnimation__m_set_1__pO&& (this AS _INTEGER64, p_gl AS _INTEGER64)
+FUNCTION LazyImageRotationAnimation__m_set_1__pO__xGL&& (this AS _INTEGER64, p_gl AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     l_gl = p_gl
-        jdis = jm_set_1__hO(LazyImageRotationAnimation__uget_animation((this)), (l_gl))
+        jdis = jm_set_1__hO__xGL(LazyImageRotationAnimation__uget_animation((this)), (l_gl))
         IF (jexc <> 0) THEN
-            LazyImageRotationAnimation__m_set_1__pO = 0
+            LazyImageRotationAnimation__m_set_1__pO__xGL = 0
             EXIT FUNCTION
         END IF
-    LazyImageRotationAnimation__m_set_1__pO = 0
+    LazyImageRotationAnimation__m_set_1__pO__xGL = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LazyImageRotationAnimation__m_setAlpha_1__pI&& (this AS _INTEGER64, p_alpha AS _INTEGER64)
@@ -289,15 +289,15 @@ FUNCTION LazyImageRotationAnimation__m_previousRotationZ_0&& (this AS _INTEGER64
     LazyImageRotationAnimation__m_previousRotationZ_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LazyImageRotationAnimation__m_changeBasicColor_1__pO&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
+FUNCTION LazyImageRotationAnimation__m_changeBasicColor_1__pO__xBasicColor&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
     DIM l_basicColor AS _INTEGER64
     l_basicColor = p_basicColor
-        jdis = jm_changeBasicColor_1__hO(LazyImageRotationAnimation__uget_animation((this)), (l_basicColor))
+        jdis = jm_changeBasicColor_1__hO__xBasicColor(LazyImageRotationAnimation__uget_animation((this)), (l_basicColor))
         IF (jexc <> 0) THEN
-            LazyImageRotationAnimation__m_changeBasicColor_1__pO = 0
+            LazyImageRotationAnimation__m_changeBasicColor_1__pO__xBasicColor = 0
             EXIT FUNCTION
         END IF
-    LazyImageRotationAnimation__m_changeBasicColor_1__pO = 0
+    LazyImageRotationAnimation__m_changeBasicColor_1__pO__xBasicColor = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LazyImageRotationAnimation__m_getBasicColorP_0&& (this AS _INTEGER64)
@@ -404,15 +404,15 @@ FUNCTION LazyImageRotationAnimation__m_isLastFrame_0&& (this AS _INTEGER64)
     LazyImageRotationAnimation__m_isLastFrame_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LazyImageRotationAnimation__m_setSequence_1__pA&& (this AS _INTEGER64, p_sequence AS _INTEGER64)
+FUNCTION LazyImageRotationAnimation__m_setSequence_1__pA__xintA&& (this AS _INTEGER64, p_sequence AS _INTEGER64)
     DIM l_sequence AS _INTEGER64
     l_sequence = p_sequence
-        jdis = jm_setSequence_1__hA(LazyImageRotationAnimation__uget_animation((this)), (l_sequence))
+        jdis = jm_setSequence_1__hA__xintA(LazyImageRotationAnimation__uget_animation((this)), (l_sequence))
         IF (jexc <> 0) THEN
-            LazyImageRotationAnimation__m_setSequence_1__pA = 0
+            LazyImageRotationAnimation__m_setSequence_1__pA__xintA = 0
             EXIT FUNCTION
         END IF
-    LazyImageRotationAnimation__m_setSequence_1__pA = 0
+    LazyImageRotationAnimation__m_setSequence_1__pA__xintA = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LazyImageRotationAnimation__m_getSequence_0&& (this AS _INTEGER64)
@@ -427,7 +427,7 @@ FUNCTION LazyImageRotationAnimation__m_getWidth_0&& (this AS _INTEGER64)
     LazyImageRotationAnimation__m_getWidth_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LazyImageRotationAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION LazyImageRotationAnimation__m_paintXY_3__pOII__xGraphics_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
@@ -436,7 +436,7 @@ FUNCTION LazyImageRotationAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_
     l_x = p_x
     l_y = p_y
         DO
-            jdis = jm_paintXY_3__hOII(LazyImageRotationAnimation__uget_animation((this)), (l_graphics), (l_x), (l_y))
+            jdis = jm_paintXY_3__hOII__xGraphics_int_int(LazyImageRotationAnimation__uget_animation((this)), (l_graphics), (l_x), (l_y))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -447,18 +447,18 @@ FUNCTION LazyImageRotationAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_
             jexc = 0
             jdis = jm_put_4__hSOSU(LazyImageRotationAnimation__uget_logUtil((this)), jgetf_EXCEPTION(LazyImageRotationAnimation__uget_commonStrings((this))), (this), jgetf_PROCESS(LazyImageRotationAnimation__uget_commonStrings((this))), (l_e))
             IF (jexc <> 0) THEN
-                LazyImageRotationAnimation__m_paintXY_3__pOII = 0
+                LazyImageRotationAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            LazyImageRotationAnimation__m_paintXY_3__pOII = 0
+            LazyImageRotationAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
-    LazyImageRotationAnimation__m_paintXY_3__pOII = 0
+    LazyImageRotationAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LazyImageRotationAnimation__m_paintThreedXYZ_4__pOIII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64, p_z AS _INTEGER64)
+FUNCTION LazyImageRotationAnimation__m_paintThreedXYZ_4__pOIII__xGraphics_int_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64, p_z AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
@@ -469,7 +469,7 @@ FUNCTION LazyImageRotationAnimation__m_paintThreedXYZ_4__pOIII&& (this AS _INTEG
     l_y = p_y
     l_z = p_z
         DO
-            jdis = jm_paintThreedXYZ_4__hOIII(LazyImageRotationAnimation__uget_animation((this)), (l_graphics), (l_x), (l_y), (l_z))
+            jdis = jm_paintThreedXYZ_4__hOIII__xGraphics_int_int_int(LazyImageRotationAnimation__uget_animation((this)), (l_graphics), (l_x), (l_y), (l_z))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -480,15 +480,15 @@ FUNCTION LazyImageRotationAnimation__m_paintThreedXYZ_4__pOIII&& (this AS _INTEG
             jexc = 0
             jdis = jm_put_4__hSOSU(LazyImageRotationAnimation__uget_logUtil((this)), jgetf_EXCEPTION(LazyImageRotationAnimation__uget_commonStrings((this))), (this), jgetf_PROCESS(LazyImageRotationAnimation__uget_commonStrings((this))), (l_e))
             IF (jexc <> 0) THEN
-                LazyImageRotationAnimation__m_paintThreedXYZ_4__pOIII = 0
+                LazyImageRotationAnimation__m_paintThreedXYZ_4__pOIII__xGraphics_int_int_int = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            LazyImageRotationAnimation__m_paintThreedXYZ_4__pOIII = 0
+            LazyImageRotationAnimation__m_paintThreedXYZ_4__pOIII__xGraphics_int_int_int = 0
             EXIT FUNCTION
         END IF
-    LazyImageRotationAnimation__m_paintThreedXYZ_4__pOIII = 0
+    LazyImageRotationAnimation__m_paintThreedXYZ_4__pOIII__xGraphics_int_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LazyImageRotationAnimation__m_toString_0&& (this AS _INTEGER64)
@@ -510,7 +510,16 @@ FUNCTION LazyImageRotationAnimation__m_toString_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 ' jclass ActualRotationAnimation extends RotationAnimation
-' jfield ActualRotationAnimation lazyImageRotationAnimation index
+' jfield ActualRotationAnimation c_animationBehavior lazyImageRotationAnimation index
+FUNCTION ActualRotationAnimation__initCaptured&& (this AS _INTEGER64, p_c_animationBehavior AS _INTEGER64)
+    IF (this = 0) THEN
+        ActualRotationAnimation__initCaptured = 0
+        EXIT FUNCTION
+    END IF
+    jdis = ActualRotationAnimation__uset_c_animationBehavior((this), (p_c_animationBehavior))
+    ActualRotationAnimation__initCaptured = this
+    EXIT FUNCTION
+END FUNCTION
 ' jouter ActualRotationAnimation LazyImageRotationAnimation
 DIM SHARED ActualRotationAnimation__sinit AS _INTEGER64
 FUNCTION ActualRotationAnimation__clinit&&
@@ -530,7 +539,7 @@ END FUNCTION
 FUNCTION ActualRotationAnimation__init_1&& (this AS _INTEGER64, p_lazyImageRotationAnimation AS _INTEGER64)
     DIM l_lazyImageRotationAnimation AS _INTEGER64
     l_lazyImageRotationAnimation = p_lazyImageRotationAnimation
-                jdis = RotationAnimation__init_3((this), AngleInfo__s_getInstance_1__hI(jgetf_QUARTER_TOTAL_ANGLE(AngleFactory__s_getInstance_0)), CircularIndexUtil__s_createInstance_1__hI(4), ActualRotationAnimation__uget_animationBehavior((this)))
+                jdis = RotationAnimation__init_3((this), AngleInfo__s_getInstance_1__hI(jgetf_QUARTER_TOTAL_ANGLE(AngleFactory__s_getInstance_0)), CircularIndexUtil__s_createInstance_1__hI(4), ActualRotationAnimation__uget_c_animationBehavior((this)))
                 IF (jexc <> 0) THEN
                     ActualRotationAnimation__init_1 = 0
                     EXIT FUNCTION
@@ -565,7 +574,7 @@ FUNCTION ActualRotationAnimation__m_getFrame_0&& (this AS _INTEGER64)
     ActualRotationAnimation__m_getFrame_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ActualRotationAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION ActualRotationAnimation__m_paintXY_3__pOII__xGraphics_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
@@ -587,23 +596,23 @@ FUNCTION ActualRotationAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_gra
                     jexc = 0
                     l_logUtil = LogUtil__s_getInstance_0
                     IF (jexc <> 0) THEN
-                        ActualRotationAnimation__m_paintXY_3__pOII = 0
+                        ActualRotationAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
                         EXIT FUNCTION
                     END IF
                     jdis = jm_put_4__hSOSU((l_logUtil), jgetf_EXCEPTION(ActualRotationAnimation__uget_commonStrings((this))), (this), jgetf_PROCESS(ActualRotationAnimation__uget_commonStrings((this))), (l_e))
                     IF (jexc <> 0) THEN
-                        ActualRotationAnimation__m_paintXY_3__pOII = 0
+                        ActualRotationAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
                         EXIT FUNCTION
                     END IF
                 END IF
                 IF (jexc <> 0) THEN
-                    ActualRotationAnimation__m_paintXY_3__pOII = 0
+                    ActualRotationAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
                     EXIT FUNCTION
                 END IF
-    ActualRotationAnimation__m_paintXY_3__pOII = 0
+    ActualRotationAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ActualRotationAnimation__m_paintThreedXYZ_4__pOIII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64, p_z AS _INTEGER64)
+FUNCTION ActualRotationAnimation__m_paintThreedXYZ_4__pOIII__xGraphics_int_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64, p_z AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
@@ -627,20 +636,20 @@ FUNCTION ActualRotationAnimation__m_paintThreedXYZ_4__pOIII&& (this AS _INTEGER6
                     jexc = 0
                     l_logUtil = LogUtil__s_getInstance_0
                     IF (jexc <> 0) THEN
-                        ActualRotationAnimation__m_paintThreedXYZ_4__pOIII = 0
+                        ActualRotationAnimation__m_paintThreedXYZ_4__pOIII__xGraphics_int_int_int = 0
                         EXIT FUNCTION
                     END IF
                     jdis = jm_put_4__hSOSU((l_logUtil), jgetf_EXCEPTION(ActualRotationAnimation__uget_commonStrings((this))), (this), jgetf_PROCESS(ActualRotationAnimation__uget_commonStrings((this))), (l_e))
                     IF (jexc <> 0) THEN
-                        ActualRotationAnimation__m_paintThreedXYZ_4__pOIII = 0
+                        ActualRotationAnimation__m_paintThreedXYZ_4__pOIII__xGraphics_int_int_int = 0
                         EXIT FUNCTION
                     END IF
                 END IF
                 IF (jexc <> 0) THEN
-                    ActualRotationAnimation__m_paintThreedXYZ_4__pOIII = 0
+                    ActualRotationAnimation__m_paintThreedXYZ_4__pOIII__xGraphics_int_int_int = 0
                     EXIT FUNCTION
                 END IF
-    ActualRotationAnimation__m_paintThreedXYZ_4__pOIII = 0
+    ActualRotationAnimation__m_paintThreedXYZ_4__pOIII__xGraphics_int_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 

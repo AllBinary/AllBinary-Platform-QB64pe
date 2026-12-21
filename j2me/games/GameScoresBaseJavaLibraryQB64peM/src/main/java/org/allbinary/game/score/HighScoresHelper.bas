@@ -62,20 +62,20 @@ FUNCTION HighScoresHelper__new_0&&
     HighScoresHelper__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HighScoresHelper__m_setHighScoresArray_1__pA&& (this AS _INTEGER64, p_highScoresArrayP AS _INTEGER64)
+FUNCTION HighScoresHelper__m_setHighScoresArray_1__pA__xHighScoresA&& (this AS _INTEGER64, p_highScoresArrayP AS _INTEGER64)
     DIM l_highScoresArrayP AS _INTEGER64
     l_highScoresArrayP = p_highScoresArrayP
-        jdis = HighScoresHelperBase__m_setHighScoresArray_1__hA((this), (l_highScoresArrayP))
+        jdis = HighScoresHelperBase__m_setHighScoresArray_1__hA__xHighScoresA((this), (l_highScoresArrayP))
         IF (jexc <> 0) THEN
-            HighScoresHelper__m_setHighScoresArray_1__pA = 0
+            HighScoresHelper__m_setHighScoresArray_1__pA__xHighScoresA = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setSize_1__hI(HighScoresHelper__uget_circularIndexUtil((this)), jr_alen(HighScoresHelper__uget_highScoresArrayP((this))))
         IF (jexc <> 0) THEN
-            HighScoresHelper__m_setHighScoresArray_1__pA = 0
+            HighScoresHelper__m_setHighScoresArray_1__pA__xHighScoresA = 0
             EXIT FUNCTION
         END IF
-    HighScoresHelper__m_setHighScoresArray_1__pA = 0
+    HighScoresHelper__m_setHighScoresArray_1__pA__xHighScoresA = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HighScoresHelper__m_getNextHighScores_0&& (this AS _INTEGER64)

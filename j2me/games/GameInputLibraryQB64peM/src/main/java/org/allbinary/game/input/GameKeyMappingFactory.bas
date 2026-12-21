@@ -219,15 +219,15 @@ FUNCTION GameKeyMappingFactory__m_getGameKey_1__pI&& (this AS _INTEGER64, p_key 
     GameKeyMappingFactory__m_getGameKey_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameKeyMappingFactory__m_setGameKey_1__pO&& (this AS _INTEGER64, p_gameKey AS _INTEGER64)
+FUNCTION GameKeyMappingFactory__m_setGameKey_1__pO__xGameKey&& (this AS _INTEGER64, p_gameKey AS _INTEGER64)
     DIM l_gameKey AS _INTEGER64
     l_gameKey = p_gameKey
         jdis = jr_aset(GameKeyMappingFactory__uget_intKeyToGameKey((this)), jm_getId_0((l_gameKey)), (l_gameKey))
         IF (jexc <> 0) THEN
-            GameKeyMappingFactory__m_setGameKey_1__pO = 0
+            GameKeyMappingFactory__m_setGameKey_1__pO__xGameKey = 0
             EXIT FUNCTION
         END IF
-    GameKeyMappingFactory__m_setGameKey_1__pO = 0
+    GameKeyMappingFactory__m_setGameKey_1__pO__xGameKey = 0
     EXIT FUNCTION
 END FUNCTION
 

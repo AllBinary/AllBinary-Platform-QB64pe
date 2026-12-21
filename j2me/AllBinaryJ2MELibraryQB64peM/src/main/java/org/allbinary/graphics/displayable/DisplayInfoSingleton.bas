@@ -214,7 +214,7 @@ END FUNCTION
 FUNCTION DisplayInfoSingleton__init_0&& (this AS _INTEGER64)
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N78995 AS _INTEGER64
+    DIM jfirst_N79040 AS _INTEGER64
     jdis = Object__init_0((this))
     IF (jexc <> 0) THEN
         DisplayInfoSingleton__init_0 = 0
@@ -224,12 +224,12 @@ FUNCTION DisplayInfoSingleton__init_0&& (this AS _INTEGER64)
         l_size = jr_alen(DisplayInfoSingleton__uget_last((this)))
         
             l_index = 0
-            jfirst_N78995 = -1
+            jfirst_N79040 = -1
             DO
-                IF (NOT jfirst_N78995) THEN
+                IF (NOT jfirst_N79040) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N78995 = 0
+                jfirst_N79040 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -534,7 +534,7 @@ FUNCTION DisplayInfoSingleton__m_add_1__pS&& (this AS _INTEGER64, p_reason AS _I
             DisplayInfoSingleton__m_add_1__pS = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_putF_3__hOOS(DisplayInfoSingleton__uget_logUtil((this)), jm_toStringAppend_1__hO((this), (l_stringMaker)), (this), DisplayInfoSingleton__uget_FIRE_METHOD_NAME((this)))
+        jdis = jm_putF_3__hOOS(DisplayInfoSingleton__uget_logUtil((this)), jm_toStringAppend_1__hO__xStringMaker((this), (l_stringMaker)), (this), DisplayInfoSingleton__uget_FIRE_METHOD_NAME((this)))
         IF (jexc <> 0) THEN
             DisplayInfoSingleton__m_add_1__pS = 0
             EXIT FUNCTION
@@ -620,7 +620,7 @@ FUNCTION DisplayInfoSingleton__m_processForced_0&& (this AS _INTEGER64)
     DisplayInfoSingleton__m_processForced_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DisplayInfoSingleton__m_update_2__pOS&& (this AS _INTEGER64, p_displayable AS _INTEGER64, p_reason AS _INTEGER64)
+FUNCTION DisplayInfoSingleton__m_update_2__pOS__xDisplayable_String&& (this AS _INTEGER64, p_displayable AS _INTEGER64, p_reason AS _INTEGER64)
     DIM l_displayable AS _INTEGER64
     DIM l_reason AS _INTEGER64
     DIM l_aLastWidth AS _INTEGER64
@@ -635,62 +635,62 @@ FUNCTION DisplayInfoSingleton__m_update_2__pOS&& (this AS _INTEGER64, p_displaya
     l_reason = p_reason
         l_aLastWidth = jm_getWidth_0((l_displayable))
         IF (jexc <> 0) THEN
-            DisplayInfoSingleton__m_update_2__pOS = 0
+            DisplayInfoSingleton__m_update_2__pOS__xDisplayable_String = 0
             EXIT FUNCTION
         END IF
         l_aLastHeight = jm_getHeight_0((l_displayable))
         IF (jexc <> 0) THEN
-            DisplayInfoSingleton__m_update_2__pOS = 0
+            DisplayInfoSingleton__m_update_2__pOS__xDisplayable_String = 0
             EXIT FUNCTION
         END IF
         l_aFullWidth = l_aLastWidth
         l_aFullHeight = l_aLastHeight
         l_stringMaker = StringMaker__new_0
         IF (jexc <> 0) THEN
-            DisplayInfoSingleton__m_update_2__pOS = 0
+            DisplayInfoSingleton__m_update_2__pOS__xDisplayable_String = 0
             EXIT FUNCTION
         END IF
         jdis = jm_putF_3__hSOS(DisplayInfoSingleton__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS((l_stringMaker), jgetf_START_LABEL(CommonLabels__s_getInstance_0)), (l_reason)), DisplayInfoSingleton__uget_LAST_WIDTH((this))), (l_aLastWidth)), DisplayInfoSingleton__uget_LAST_HEIGHT((this))), (l_aLastHeight)), jgetf_SPACE(DisplayInfoSingleton__uget_commonSeps((this)))), jm_toString_0((this)))), (this), jgetf_UPDATE(DisplayInfoSingleton__uget_commonStrings((this))))
         IF (jexc <> 0) THEN
-            DisplayInfoSingleton__m_update_2__pOS = 0
+            DisplayInfoSingleton__m_update_2__pOS__xDisplayable_String = 0
             EXIT FUNCTION
         END IF
         IF ((l_aLastWidth > 0) _ANDALSO (l_aLastHeight > 0)) THEN
             l_features = Features__s_getInstance_0
             IF (jexc <> 0) THEN
-                DisplayInfoSingleton__m_update_2__pOS = 0
+                DisplayInfoSingleton__m_update_2__pOS__xDisplayable_String = 0
                 EXIT FUNCTION
             END IF
             l_openGLFeatureFactory = OpenGLFeatureFactory__s_getInstance_0
             IF (jexc <> 0) THEN
-                DisplayInfoSingleton__m_update_2__pOS = 0
+                DisplayInfoSingleton__m_update_2__pOS__xDisplayable_String = 0
                 EXIT FUNCTION
             END IF
             IF (((jnot(jm_isDefault_1__hU((l_features), jgetf_OPENGL((l_openGLFeatureFactory)))) <> 0) _ORELSE (jr_aget(DisplayInfoSingleton__uget_last((this)), DisplayInfoSingleton__uget_WIDTH((this))) <> l_aLastWidth)) _ORELSE (jr_aget(DisplayInfoSingleton__uget_last((this)), DisplayInfoSingleton__uget_HEIGHT((this))) <> l_aLastHeight)) THEN
                 jdis = jm_delete_2__hII((l_stringMaker), 0, jm_length_0((l_stringMaker)))
                 IF (jexc <> 0) THEN
-                    DisplayInfoSingleton__m_update_2__pOS = 0
+                    DisplayInfoSingleton__m_update_2__pOS__xDisplayable_String = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_putF_3__hSOS(DisplayInfoSingleton__uget_logUtil((this)), jm_toString_0(jm_append_1__hS((l_stringMaker), DisplayInfoSingleton__uget_UPDATE_FROM_ORIENTATION_CHANGE((this)))), (this), jgetf_UPDATE(DisplayInfoSingleton__uget_commonStrings((this))))
                 IF (jexc <> 0) THEN
-                    DisplayInfoSingleton__m_update_2__pOS = 0
+                    DisplayInfoSingleton__m_update_2__pOS__xDisplayable_String = 0
                     EXIT FUNCTION
                 END IF
                 l_operatingSystemInterface = jm_getOperatingSystemInstance_0(OperatingSystemFactory__s_getInstance_0)
                 IF (jexc <> 0) THEN
-                    DisplayInfoSingleton__m_update_2__pOS = 0
+                    DisplayInfoSingleton__m_update_2__pOS__xDisplayable_String = 0
                     EXIT FUNCTION
                 END IF
                 IF (jm_isOverScan_0((l_operatingSystemInterface)) <> 0) THEN
                     l_aLastWidth = jidiv(ji((l_aLastWidth * jm_getOverScanXPercent_0((l_operatingSystemInterface)))), 100)
                     IF (jexc <> 0) THEN
-                        DisplayInfoSingleton__m_update_2__pOS = 0
+                        DisplayInfoSingleton__m_update_2__pOS__xDisplayable_String = 0
                         EXIT FUNCTION
                     END IF
                     l_aLastHeight = jidiv(ji((l_aLastHeight * jm_getOverScanYPercent_0((l_operatingSystemInterface)))), 100)
                     IF (jexc <> 0) THEN
-                        DisplayInfoSingleton__m_update_2__pOS = 0
+                        DisplayInfoSingleton__m_update_2__pOS__xDisplayable_String = 0
                         EXIT FUNCTION
                     END IF
                 END IF
@@ -701,26 +701,26 @@ FUNCTION DisplayInfoSingleton__m_update_2__pOS&& (this AS _INTEGER64, p_displaya
                             jdis = DisplayInfoSingleton__uset_ratio((this), jd2f(jd((jf(jd2f(jl2d((l_aLastHeight)))) / jf(DisplayInfoSingleton__uget_scaleLargestTo((this)))))))
                             jdis = jm_delete_2__hII((l_stringMaker), 0, jm_length_0((l_stringMaker)))
                             IF (jexc <> 0) THEN
-                                DisplayInfoSingleton__m_update_2__pOS = 0
+                                DisplayInfoSingleton__m_update_2__pOS__xDisplayable_String = 0
                                 EXIT FUNCTION
                             END IF
                             jdis = jm_putF_3__hSOS(DisplayInfoSingleton__uget_logUtil((this)), jm_toString_0(jm_appendfloat_1__hD(jm_append_1__hS((l_stringMaker), DisplayInfoSingleton__uget_ADJUSTING_FOR_SCALING_IN_PORTRAIT((this))), DisplayInfoSingleton__uget_displayRatio((this)))), (this), jgetf_UPDATE(DisplayInfoSingleton__uget_commonStrings((this))))
                             IF (jexc <> 0) THEN
-                                DisplayInfoSingleton__m_update_2__pOS = 0
+                                DisplayInfoSingleton__m_update_2__pOS__xDisplayable_String = 0
                                 EXIT FUNCTION
                             END IF
                             l_aLastWidth = jr_d2i((jd2f(jd((jf(jd2f(jl2d((l_aLastWidth)))) * jf(DisplayInfoSingleton__uget_displayRatio((this))))))))
                             l_aLastHeight = jr_d2i((jd2f(jd((jf(jd2f(jl2d((l_aLastHeight)))) * jf(DisplayInfoSingleton__uget_displayRatio((this))))))))
                             jdis = jm_scale_1__hD(DisplayInfoSingleton__uget_scalableListener((this)), DisplayInfoSingleton__uget_ratio((this)))
                             IF (jexc <> 0) THEN
-                                DisplayInfoSingleton__m_update_2__pOS = 0
+                                DisplayInfoSingleton__m_update_2__pOS__xDisplayable_String = 0
                                 EXIT FUNCTION
                             END IF
                         ELSE
                             jdis = DisplayInfoSingleton__uset_ratio((this), jd(1.0#))
                             jdis = jm_scale_1__hD(DisplayInfoSingleton__uget_scalableListener((this)), DisplayInfoSingleton__uget_ratio((this)))
                             IF (jexc <> 0) THEN
-                                DisplayInfoSingleton__m_update_2__pOS = 0
+                                DisplayInfoSingleton__m_update_2__pOS__xDisplayable_String = 0
                                 EXIT FUNCTION
                             END IF
                         END IF
@@ -730,26 +730,26 @@ FUNCTION DisplayInfoSingleton__m_update_2__pOS&& (this AS _INTEGER64, p_displaya
                             jdis = DisplayInfoSingleton__uset_ratio((this), jd2f(jd((jf(jd2f(jl2d((l_aLastWidth)))) / jf(DisplayInfoSingleton__uget_scaleLargestTo((this)))))))
                             jdis = jm_delete_2__hII((l_stringMaker), 0, jm_length_0((l_stringMaker)))
                             IF (jexc <> 0) THEN
-                                DisplayInfoSingleton__m_update_2__pOS = 0
+                                DisplayInfoSingleton__m_update_2__pOS__xDisplayable_String = 0
                                 EXIT FUNCTION
                             END IF
                             jdis = jm_putF_3__hSOS(DisplayInfoSingleton__uget_logUtil((this)), jm_toString_0(jm_appendfloat_1__hD(jm_append_1__hS((l_stringMaker), DisplayInfoSingleton__uget_ADJUSTING_FOR_SCALING_IN_LANDSCAPE((this))), DisplayInfoSingleton__uget_displayRatio((this)))), (this), jgetf_UPDATE(DisplayInfoSingleton__uget_commonStrings((this))))
                             IF (jexc <> 0) THEN
-                                DisplayInfoSingleton__m_update_2__pOS = 0
+                                DisplayInfoSingleton__m_update_2__pOS__xDisplayable_String = 0
                                 EXIT FUNCTION
                             END IF
                             l_aLastWidth = jr_d2i((jd2f(jd((jf(jd2f(jl2d((l_aLastWidth)))) * jf(DisplayInfoSingleton__uget_displayRatio((this))))))))
                             l_aLastHeight = jr_d2i((jd2f(jd((jf(jd2f(jl2d((l_aLastHeight)))) * jf(DisplayInfoSingleton__uget_displayRatio((this))))))))
                             jdis = jm_scale_1__hD(DisplayInfoSingleton__uget_scalableListener((this)), DisplayInfoSingleton__uget_ratio((this)))
                             IF (jexc <> 0) THEN
-                                DisplayInfoSingleton__m_update_2__pOS = 0
+                                DisplayInfoSingleton__m_update_2__pOS__xDisplayable_String = 0
                                 EXIT FUNCTION
                             END IF
                         ELSE
                             jdis = DisplayInfoSingleton__uset_ratio((this), jd(1.0#))
                             jdis = jm_scale_1__hD(DisplayInfoSingleton__uget_scalableListener((this)), DisplayInfoSingleton__uget_ratio((this)))
                             IF (jexc <> 0) THEN
-                                DisplayInfoSingleton__m_update_2__pOS = 0
+                                DisplayInfoSingleton__m_update_2__pOS__xDisplayable_String = 0
                                 EXIT FUNCTION
                             END IF
                         END IF
@@ -757,69 +757,69 @@ FUNCTION DisplayInfoSingleton__m_update_2__pOS&& (this AS _INTEGER64, p_displaya
                 END IF
                 jdis = jm_delete_2__hII((l_stringMaker), 0, jm_length_0((l_stringMaker)))
                 IF (jexc <> 0) THEN
-                    DisplayInfoSingleton__m_update_2__pOS = 0
+                    DisplayInfoSingleton__m_update_2__pOS__xDisplayable_String = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_putF_3__hSOS(DisplayInfoSingleton__uget_logUtil((this)), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS((l_stringMaker), DisplayInfoSingleton__uget_UPDATE_FROM_ORIENTATION_CHANGE((this))), DisplayInfoSingleton__uget_LAST_WIDTH((this))), (l_aLastWidth)), DisplayInfoSingleton__uget_LAST_HEIGHT((this))), (l_aLastHeight))), (this), jgetf_UPDATE(DisplayInfoSingleton__uget_commonStrings((this))))
                 IF (jexc <> 0) THEN
-                    DisplayInfoSingleton__m_update_2__pOS = 0
+                    DisplayInfoSingleton__m_update_2__pOS__xDisplayable_String = 0
                     EXIT FUNCTION
                 END IF
                 jdis = DisplayInfoSingleton__uset_xOffset((this), ji((l_aFullWidth - l_aLastWidth)))
                 jdis = DisplayInfoSingleton__uset_yOffset((this), ji((l_aFullHeight - l_aLastHeight)))
                 jdis = DisplayInfoSingleton__uset_left((this), jm_getLeft_1__hI(DisplayInfoSingleton__uget_scalableListener((this)), DisplayInfoSingleton__uget_xOffset((this))))
                 IF (jexc <> 0) THEN
-                    DisplayInfoSingleton__m_update_2__pOS = 0
+                    DisplayInfoSingleton__m_update_2__pOS__xDisplayable_String = 0
                     EXIT FUNCTION
                 END IF
                 jdis = DisplayInfoSingleton__uset_top((this), jm_getTop_1__hI(DisplayInfoSingleton__uget_scalableListener((this)), DisplayInfoSingleton__uget_yOffset((this))))
                 IF (jexc <> 0) THEN
-                    DisplayInfoSingleton__m_update_2__pOS = 0
+                    DisplayInfoSingleton__m_update_2__pOS__xDisplayable_String = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jr_aset(DisplayInfoSingleton__uget_full((this)), DisplayInfoSingleton__uget_WIDTH((this)), (l_aFullWidth))
                 IF (jexc <> 0) THEN
-                    DisplayInfoSingleton__m_update_2__pOS = 0
+                    DisplayInfoSingleton__m_update_2__pOS__xDisplayable_String = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jr_aset(DisplayInfoSingleton__uget_full((this)), DisplayInfoSingleton__uget_HEIGHT((this)), (l_aFullHeight))
                 IF (jexc <> 0) THEN
-                    DisplayInfoSingleton__m_update_2__pOS = 0
+                    DisplayInfoSingleton__m_update_2__pOS__xDisplayable_String = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jr_aset(DisplayInfoSingleton__uget_last((this)), DisplayInfoSingleton__uget_WIDTH((this)), (l_aLastWidth))
                 IF (jexc <> 0) THEN
-                    DisplayInfoSingleton__m_update_2__pOS = 0
+                    DisplayInfoSingleton__m_update_2__pOS__xDisplayable_String = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jr_aset(DisplayInfoSingleton__uget_lastHalf((this)), DisplayInfoSingleton__uget_WIDTH((this)), (jishr(jr_aget(DisplayInfoSingleton__uget_last((this)), DisplayInfoSingleton__uget_WIDTH((this))), 1)))
                 IF (jexc <> 0) THEN
-                    DisplayInfoSingleton__m_update_2__pOS = 0
+                    DisplayInfoSingleton__m_update_2__pOS__xDisplayable_String = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jr_aset(DisplayInfoSingleton__uget_last((this)), DisplayInfoSingleton__uget_HEIGHT((this)), (l_aLastHeight))
                 IF (jexc <> 0) THEN
-                    DisplayInfoSingleton__m_update_2__pOS = 0
+                    DisplayInfoSingleton__m_update_2__pOS__xDisplayable_String = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jr_aset(DisplayInfoSingleton__uget_lastHalf((this)), DisplayInfoSingleton__uget_HEIGHT((this)), (jishr(jr_aget(DisplayInfoSingleton__uget_last((this)), DisplayInfoSingleton__uget_HEIGHT((this))), 1)))
                 IF (jexc <> 0) THEN
-                    DisplayInfoSingleton__m_update_2__pOS = 0
+                    DisplayInfoSingleton__m_update_2__pOS__xDisplayable_String = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_setCustom_3__hIID(SWTJOGLProcessor__s_getInstance_0, (l_aLastWidth), (l_aLastHeight), DisplayInfoSingleton__uget_ratio((this)))
                 IF (jexc <> 0) THEN
-                    DisplayInfoSingleton__m_update_2__pOS = 0
+                    DisplayInfoSingleton__m_update_2__pOS__xDisplayable_String = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_add_1__hS((this), jgetf_UPDATE(DisplayInfoSingleton__uget_commonStrings((this))))
                 IF (jexc <> 0) THEN
-                    DisplayInfoSingleton__m_update_2__pOS = 0
+                    DisplayInfoSingleton__m_update_2__pOS__xDisplayable_String = 0
                     EXIT FUNCTION
                 END IF
             END IF
         END IF
-    DisplayInfoSingleton__m_update_2__pOS = 0
+    DisplayInfoSingleton__m_update_2__pOS__xDisplayable_String = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DisplayInfoSingleton__m_toString_0&& (this AS _INTEGER64)
@@ -829,147 +829,147 @@ FUNCTION DisplayInfoSingleton__m_toString_0&& (this AS _INTEGER64)
             DisplayInfoSingleton__m_toString_0 = 0
             EXIT FUNCTION
         END IF
-        DisplayInfoSingleton__m_toString_0 = jm_toStringAppend_1__hO((this), (l_stringBuffer))
+        DisplayInfoSingleton__m_toString_0 = jm_toStringAppend_1__hO__xStringMaker((this), (l_stringBuffer))
         EXIT FUNCTION
     DisplayInfoSingleton__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DisplayInfoSingleton__m_toStringAppend_1__pO&& (this AS _INTEGER64, p_stringBuffer AS _INTEGER64)
+FUNCTION DisplayInfoSingleton__m_toStringAppend_1__pO__xStringMaker&& (this AS _INTEGER64, p_stringBuffer AS _INTEGER64)
     DIM l_stringBuffer AS _INTEGER64
     l_stringBuffer = p_stringBuffer
         jdis = jm_append_1__hS((l_stringBuffer), DisplayInfoSingleton__uget_DISPLAY_INFO((this)))
         IF (jexc <> 0) THEN
-            DisplayInfoSingleton__m_toStringAppend_1__pO = 0
+            DisplayInfoSingleton__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), DisplayInfoSingleton__uget_FULL((this)))
         IF (jexc <> 0) THEN
-            DisplayInfoSingleton__m_toStringAppend_1__pO = 0
+            DisplayInfoSingleton__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_WIDTH_LABEL(DisplayInfoSingleton__uget_commonLabels((this))))
         IF (jexc <> 0) THEN
-            DisplayInfoSingleton__m_toStringAppend_1__pO = 0
+            DisplayInfoSingleton__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         jdis = jm_appendint_1__hI((l_stringBuffer), jr_aget(DisplayInfoSingleton__uget_full((this)), DisplayInfoSingleton__uget_WIDTH((this))))
         IF (jexc <> 0) THEN
-            DisplayInfoSingleton__m_toStringAppend_1__pO = 0
+            DisplayInfoSingleton__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_SPACE(DisplayInfoSingleton__uget_commonSeps((this))))
         IF (jexc <> 0) THEN
-            DisplayInfoSingleton__m_toStringAppend_1__pO = 0
+            DisplayInfoSingleton__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), DisplayInfoSingleton__uget_FULL((this)))
         IF (jexc <> 0) THEN
-            DisplayInfoSingleton__m_toStringAppend_1__pO = 0
+            DisplayInfoSingleton__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_HEIGHT_LABEL(DisplayInfoSingleton__uget_commonLabels((this))))
         IF (jexc <> 0) THEN
-            DisplayInfoSingleton__m_toStringAppend_1__pO = 0
+            DisplayInfoSingleton__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         jdis = jm_appendint_1__hI((l_stringBuffer), jr_aget(DisplayInfoSingleton__uget_full((this)), DisplayInfoSingleton__uget_HEIGHT((this))))
         IF (jexc <> 0) THEN
-            DisplayInfoSingleton__m_toStringAppend_1__pO = 0
+            DisplayInfoSingleton__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_SPACE(DisplayInfoSingleton__uget_commonSeps((this))))
         IF (jexc <> 0) THEN
-            DisplayInfoSingleton__m_toStringAppend_1__pO = 0
+            DisplayInfoSingleton__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), DisplayInfoSingleton__uget_LAST((this)))
         IF (jexc <> 0) THEN
-            DisplayInfoSingleton__m_toStringAppend_1__pO = 0
+            DisplayInfoSingleton__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_WIDTH_LABEL(DisplayInfoSingleton__uget_commonLabels((this))))
         IF (jexc <> 0) THEN
-            DisplayInfoSingleton__m_toStringAppend_1__pO = 0
+            DisplayInfoSingleton__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         jdis = jm_appendint_1__hI((l_stringBuffer), jr_aget(DisplayInfoSingleton__uget_last((this)), DisplayInfoSingleton__uget_WIDTH((this))))
         IF (jexc <> 0) THEN
-            DisplayInfoSingleton__m_toStringAppend_1__pO = 0
+            DisplayInfoSingleton__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_SPACE(DisplayInfoSingleton__uget_commonSeps((this))))
         IF (jexc <> 0) THEN
-            DisplayInfoSingleton__m_toStringAppend_1__pO = 0
+            DisplayInfoSingleton__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), DisplayInfoSingleton__uget_LAST((this)))
         IF (jexc <> 0) THEN
-            DisplayInfoSingleton__m_toStringAppend_1__pO = 0
+            DisplayInfoSingleton__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_HEIGHT_LABEL(DisplayInfoSingleton__uget_commonLabels((this))))
         IF (jexc <> 0) THEN
-            DisplayInfoSingleton__m_toStringAppend_1__pO = 0
+            DisplayInfoSingleton__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         jdis = jm_appendint_1__hI((l_stringBuffer), jr_aget(DisplayInfoSingleton__uget_last((this)), DisplayInfoSingleton__uget_HEIGHT((this))))
         IF (jexc <> 0) THEN
-            DisplayInfoSingleton__m_toStringAppend_1__pO = 0
+            DisplayInfoSingleton__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_SPACE(DisplayInfoSingleton__uget_commonSeps((this))))
         IF (jexc <> 0) THEN
-            DisplayInfoSingleton__m_toStringAppend_1__pO = 0
+            DisplayInfoSingleton__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), DisplayInfoSingleton__uget_LAST_HALF((this)))
         IF (jexc <> 0) THEN
-            DisplayInfoSingleton__m_toStringAppend_1__pO = 0
+            DisplayInfoSingleton__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_WIDTH_LABEL(DisplayInfoSingleton__uget_commonLabels((this))))
         IF (jexc <> 0) THEN
-            DisplayInfoSingleton__m_toStringAppend_1__pO = 0
+            DisplayInfoSingleton__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         jdis = jm_appendint_1__hI((l_stringBuffer), jr_aget(DisplayInfoSingleton__uget_lastHalf((this)), DisplayInfoSingleton__uget_WIDTH((this))))
         IF (jexc <> 0) THEN
-            DisplayInfoSingleton__m_toStringAppend_1__pO = 0
+            DisplayInfoSingleton__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_SPACE(DisplayInfoSingleton__uget_commonSeps((this))))
         IF (jexc <> 0) THEN
-            DisplayInfoSingleton__m_toStringAppend_1__pO = 0
+            DisplayInfoSingleton__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), DisplayInfoSingleton__uget_LAST_HALF((this)))
         IF (jexc <> 0) THEN
-            DisplayInfoSingleton__m_toStringAppend_1__pO = 0
+            DisplayInfoSingleton__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_HEIGHT_LABEL(DisplayInfoSingleton__uget_commonLabels((this))))
         IF (jexc <> 0) THEN
-            DisplayInfoSingleton__m_toStringAppend_1__pO = 0
+            DisplayInfoSingleton__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         jdis = jm_appendint_1__hI((l_stringBuffer), jr_aget(DisplayInfoSingleton__uget_lastHalf((this)), DisplayInfoSingleton__uget_HEIGHT((this))))
         IF (jexc <> 0) THEN
-            DisplayInfoSingleton__m_toStringAppend_1__pO = 0
+            DisplayInfoSingleton__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_SPACE(DisplayInfoSingleton__uget_commonSeps((this))))
         IF (jexc <> 0) THEN
-            DisplayInfoSingleton__m_toStringAppend_1__pO = 0
+            DisplayInfoSingleton__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1((l_stringBuffer), jr_strOf(_IIF((jm_isPortrait_0((this)) <> 0), DisplayInfoSingleton__uget_PORTRAIT((this)), DisplayInfoSingleton__uget_LANDSCAPE((this)))))
         IF (jexc <> 0) THEN
-            DisplayInfoSingleton__m_toStringAppend_1__pO = 0
+            DisplayInfoSingleton__m_toStringAppend_1__pO__xStringMaker = 0
             EXIT FUNCTION
         END IF
-        DisplayInfoSingleton__m_toStringAppend_1__pO = jm_toString_0((l_stringBuffer))
+        DisplayInfoSingleton__m_toStringAppend_1__pO__xStringMaker = jm_toString_0((l_stringBuffer))
         EXIT FUNCTION
-    DisplayInfoSingleton__m_toStringAppend_1__pO = 0
+    DisplayInfoSingleton__m_toStringAppend_1__pO__xStringMaker = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DisplayInfoSingleton__m_getTop_0&& (this AS _INTEGER64)
@@ -1060,11 +1060,11 @@ FUNCTION DisplayInfoSingleton__m_setCustom_2__pII&& (this AS _INTEGER64, p_width
     DisplayInfoSingleton__m_setCustom_2__pII = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DisplayInfoSingleton__m_setScalableListener_1__pO&& (this AS _INTEGER64, p_scalableListener AS _INTEGER64)
+FUNCTION DisplayInfoSingleton__m_setScalableListener_1__pO__xBaseScalable&& (this AS _INTEGER64, p_scalableListener AS _INTEGER64)
     DIM l_scalableListener AS _INTEGER64
     l_scalableListener = p_scalableListener
         jdis = DisplayInfoSingleton__uset_scalableListener((this), (l_scalableListener))
-    DisplayInfoSingleton__m_setScalableListener_1__pO = 0
+    DisplayInfoSingleton__m_setScalableListener_1__pO__xBaseScalable = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DisplayInfoSingleton__m_getScalableListener_0&& (this AS _INTEGER64)

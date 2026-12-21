@@ -477,100 +477,100 @@ FUNCTION PCKeyFactory__s_getInstance_0&&
     PCKeyFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PCKeyFactory__m_isSubmission_1__pO&& (this AS _INTEGER64, p_input AS _INTEGER64)
+FUNCTION PCKeyFactory__m_isSubmission_1__pO__xInput&& (this AS _INTEGER64, p_input AS _INTEGER64)
     DIM l_input AS _INTEGER64
     l_input = p_input
         IF (l_input = PCKeyFactory__uget_ENTER((this))) THEN
-            PCKeyFactory__m_isSubmission_1__pO = 1
+            PCKeyFactory__m_isSubmission_1__pO__xInput = 1
             EXIT FUNCTION
         END IF
-        PCKeyFactory__m_isSubmission_1__pO = 0
+        PCKeyFactory__m_isSubmission_1__pO__xInput = 0
         EXIT FUNCTION
-    PCKeyFactory__m_isSubmission_1__pO = 0
+    PCKeyFactory__m_isSubmission_1__pO__xInput = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PCKeyFactory__m_isDelete_1__pO&& (this AS _INTEGER64, p_input AS _INTEGER64)
+FUNCTION PCKeyFactory__m_isDelete_1__pO__xInput&& (this AS _INTEGER64, p_input AS _INTEGER64)
     DIM l_input AS _INTEGER64
     l_input = p_input
         IF (l_input = PCKeyFactory__uget_DEL((this))) THEN
-            PCKeyFactory__m_isDelete_1__pO = 1
+            PCKeyFactory__m_isDelete_1__pO__xInput = 1
             EXIT FUNCTION
         END IF
-        PCKeyFactory__m_isDelete_1__pO = 0
+        PCKeyFactory__m_isDelete_1__pO__xInput = 0
         EXIT FUNCTION
-    PCKeyFactory__m_isDelete_1__pO = 0
+    PCKeyFactory__m_isDelete_1__pO__xInput = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PCKeyFactory__m_isBackSpace_1__pO&& (this AS _INTEGER64, p_input AS _INTEGER64)
+FUNCTION PCKeyFactory__m_isBackSpace_1__pO__xInput&& (this AS _INTEGER64, p_input AS _INTEGER64)
     DIM l_input AS _INTEGER64
     l_input = p_input
         IF (l_input = PCKeyFactory__uget_BACK_SPACE((this))) THEN
-            PCKeyFactory__m_isBackSpace_1__pO = 1
+            PCKeyFactory__m_isBackSpace_1__pO__xInput = 1
             EXIT FUNCTION
         END IF
-        PCKeyFactory__m_isBackSpace_1__pO = 0
+        PCKeyFactory__m_isBackSpace_1__pO__xInput = 0
         EXIT FUNCTION
-    PCKeyFactory__m_isBackSpace_1__pO = 0
+    PCKeyFactory__m_isBackSpace_1__pO__xInput = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PCKeyFactory__m_isUp_1__pO&& (this AS _INTEGER64, p_input AS _INTEGER64)
+FUNCTION PCKeyFactory__m_isUp_1__pO__xInput&& (this AS _INTEGER64, p_input AS _INTEGER64)
     DIM l_input AS _INTEGER64
     l_input = p_input
         IF ((l_input = PCKeyFactory__uget_DPAD_UP((this))) _ORELSE (l_input = PCKeyFactory__uget_DPAD_UP2((this)))) THEN
-            PCKeyFactory__m_isUp_1__pO = 1
+            PCKeyFactory__m_isUp_1__pO__xInput = 1
             EXIT FUNCTION
         END IF
-        PCKeyFactory__m_isUp_1__pO = 0
+        PCKeyFactory__m_isUp_1__pO__xInput = 0
         EXIT FUNCTION
-    PCKeyFactory__m_isUp_1__pO = 0
+    PCKeyFactory__m_isUp_1__pO__xInput = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PCKeyFactory__m_isDown_1__pO&& (this AS _INTEGER64, p_input AS _INTEGER64)
+FUNCTION PCKeyFactory__m_isDown_1__pO__xInput&& (this AS _INTEGER64, p_input AS _INTEGER64)
     DIM l_input AS _INTEGER64
     l_input = p_input
         IF ((l_input = PCKeyFactory__uget_DPAD_DOWN((this))) _ORELSE (l_input = PCKeyFactory__uget_DPAD_DOWN2((this)))) THEN
-            PCKeyFactory__m_isDown_1__pO = 1
+            PCKeyFactory__m_isDown_1__pO__xInput = 1
             EXIT FUNCTION
         END IF
-        PCKeyFactory__m_isDown_1__pO = 0
+        PCKeyFactory__m_isDown_1__pO__xInput = 0
         EXIT FUNCTION
-    PCKeyFactory__m_isDown_1__pO = 0
+    PCKeyFactory__m_isDown_1__pO__xInput = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PCKeyFactory__m_isLeft_1__pO&& (this AS _INTEGER64, p_input AS _INTEGER64)
+FUNCTION PCKeyFactory__m_isLeft_1__pO__xInput&& (this AS _INTEGER64, p_input AS _INTEGER64)
     DIM l_input AS _INTEGER64
     l_input = p_input
         IF ((l_input = PCKeyFactory__uget_DPAD_LEFT((this))) _ORELSE (l_input = PCKeyFactory__uget_DPAD_LEFT2((this)))) THEN
-            PCKeyFactory__m_isLeft_1__pO = 1
+            PCKeyFactory__m_isLeft_1__pO__xInput = 1
             EXIT FUNCTION
         END IF
-        PCKeyFactory__m_isLeft_1__pO = 0
+        PCKeyFactory__m_isLeft_1__pO__xInput = 0
         EXIT FUNCTION
-    PCKeyFactory__m_isLeft_1__pO = 0
+    PCKeyFactory__m_isLeft_1__pO__xInput = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PCKeyFactory__m_isRight_1__pO&& (this AS _INTEGER64, p_input AS _INTEGER64)
+FUNCTION PCKeyFactory__m_isRight_1__pO__xInput&& (this AS _INTEGER64, p_input AS _INTEGER64)
     DIM l_input AS _INTEGER64
     l_input = p_input
         IF ((l_input = PCKeyFactory__uget_DPAD_RIGHT((this))) _ORELSE (l_input = PCKeyFactory__uget_DPAD_RIGHT2((this)))) THEN
-            PCKeyFactory__m_isRight_1__pO = 1
+            PCKeyFactory__m_isRight_1__pO__xInput = 1
             EXIT FUNCTION
         END IF
-        PCKeyFactory__m_isRight_1__pO = 0
+        PCKeyFactory__m_isRight_1__pO__xInput = 0
         EXIT FUNCTION
-    PCKeyFactory__m_isRight_1__pO = 0
+    PCKeyFactory__m_isRight_1__pO__xInput = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PCKeyFactory__m_isEnter_1__pO&& (this AS _INTEGER64, p_input AS _INTEGER64)
+FUNCTION PCKeyFactory__m_isEnter_1__pO__xInput&& (this AS _INTEGER64, p_input AS _INTEGER64)
     DIM l_input AS _INTEGER64
     l_input = p_input
         IF (l_input = PCKeyFactory__uget_ENTER((this))) THEN
-            PCKeyFactory__m_isEnter_1__pO = 1
+            PCKeyFactory__m_isEnter_1__pO__xInput = 1
             EXIT FUNCTION
         END IF
-        PCKeyFactory__m_isEnter_1__pO = 0
+        PCKeyFactory__m_isEnter_1__pO__xInput = 0
         EXIT FUNCTION
-    PCKeyFactory__m_isEnter_1__pO = 0
+    PCKeyFactory__m_isEnter_1__pO__xInput = 0
     EXIT FUNCTION
 END FUNCTION
 

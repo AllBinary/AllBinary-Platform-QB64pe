@@ -62,7 +62,7 @@ FUNCTION ImageTool__s_main_1__pA&& (p_args AS _INTEGER64)
     DIM l_args AS _INTEGER64
     jdis = ImageTool__clinit
     l_args = p_args
-        jdis = EventQueue__s_invokeLater_1__hO(ImageTool_1__new_1(0))
+        jdis = EventQueue__s_invokeLater_1__hO__xARunnable(ImageTool_1__new_1(0))
         IF (jexc <> 0) THEN
             ImageTool__s_main_1__pA = 0
             EXIT FUNCTION

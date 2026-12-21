@@ -68,39 +68,39 @@ FUNCTION BasicWeightShippingModule__new_0&&
     BasicWeightShippingModule__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicWeightShippingModule__m_getCost_1__pO&& (this AS _INTEGER64, p_order AS _INTEGER64)
+FUNCTION BasicWeightShippingModule__m_getCost_1__pO__xOrderInterface&& (this AS _INTEGER64, p_order AS _INTEGER64)
     DIM l_order AS _INTEGER64
     DIM l_basket AS _INTEGER64
     DIM l_money AS _INTEGER64
     l_order = p_order
         l_basket = jm_getBasket_0((l_order))
         IF (jexc <> 0) THEN
-            BasicWeightShippingModule__m_getCost_1__pO = 0
+            BasicWeightShippingModule__m_getCost_1__pO__xOrderInterface = 0
             EXIT FUNCTION
         END IF
         l_money = Money__new_0
         IF (jexc <> 0) THEN
-            BasicWeightShippingModule__m_getCost_1__pO = 0
+            BasicWeightShippingModule__m_getCost_1__pO__xOrderInterface = 0
             EXIT FUNCTION
         END IF
         jdis = jm_add_1__hS((l_money), jm_getTotalWeight_0((l_basket)))
         IF (jexc <> 0) THEN
-            BasicWeightShippingModule__m_getCost_1__pO = 0
+            BasicWeightShippingModule__m_getCost_1__pO__xOrderInterface = 0
             EXIT FUNCTION
         END IF
         jdis = jm_multiply_1__hI((l_money), 1)
         IF (jexc <> 0) THEN
-            BasicWeightShippingModule__m_getCost_1__pO = 0
+            BasicWeightShippingModule__m_getCost_1__pO__xOrderInterface = 0
             EXIT FUNCTION
         END IF
         jdis = jm_add_1__hS((l_money), jr_str("3.50"))
         IF (jexc <> 0) THEN
-            BasicWeightShippingModule__m_getCost_1__pO = 0
+            BasicWeightShippingModule__m_getCost_1__pO__xOrderInterface = 0
             EXIT FUNCTION
         END IF
-        BasicWeightShippingModule__m_getCost_1__pO = l_money
+        BasicWeightShippingModule__m_getCost_1__pO__xOrderInterface = l_money
         EXIT FUNCTION
-    BasicWeightShippingModule__m_getCost_1__pO = 0
+    BasicWeightShippingModule__m_getCost_1__pO__xOrderInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicWeightShippingModule__m_getDescription_0&& (this AS _INTEGER64)

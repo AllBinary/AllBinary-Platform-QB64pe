@@ -113,7 +113,7 @@ FUNCTION DomHelper__m_createDocument_0&& (this AS _INTEGER64)
     DomHelper__m_createDocument_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DomHelper__m_createDocument_1__pO&& (this AS _INTEGER64, p_xmlFile AS _INTEGER64)
+FUNCTION DomHelper__m_createDocument_1__pO__xFile&& (this AS _INTEGER64, p_xmlFile AS _INTEGER64)
     DIM l_xmlFile AS _INTEGER64
     DIM l_factory AS _INTEGER64
     DIM l_builder AS _INTEGER64
@@ -129,11 +129,11 @@ FUNCTION DomHelper__m_createDocument_1__pO&& (this AS _INTEGER64, p_xmlFile AS _
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_document = jm_parse_1__hO((l_builder), (l_xmlFile))
+            l_document = jm_parse_1__hO__xFile((l_builder), (l_xmlFile))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            DomHelper__m_createDocument_1__pO = l_document
+            DomHelper__m_createDocument_1__pO__xFile = l_document
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -142,18 +142,18 @@ FUNCTION DomHelper__m_createDocument_1__pO&& (this AS _INTEGER64, p_xmlFile AS _
             jexc = 0
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
-                DomHelper__m_createDocument_1__pO = 0
+                DomHelper__m_createDocument_1__pO__xFile = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            DomHelper__m_createDocument_1__pO = 0
+            DomHelper__m_createDocument_1__pO__xFile = 0
             EXIT FUNCTION
         END IF
-    DomHelper__m_createDocument_1__pO = 0
+    DomHelper__m_createDocument_1__pO__xFile = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DomHelper__m_toString_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION DomHelper__m_toString_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_domSource AS _INTEGER64
     DIM l_byteArrayOutputStream AS _INTEGER64
@@ -183,11 +183,11 @@ FUNCTION DomHelper__m_toString_1__pO&& (this AS _INTEGER64, p_document AS _INTEG
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_transform_2__hOO((l_copyTransformer), (l_domSource), (l_streamResult))
+            jdis = jm_transform_2__hOO__xDOMSource_StreamResult((l_copyTransformer), (l_domSource), (l_streamResult))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            DomHelper__m_toString_1__pO = jm_toString_0((l_byteArrayOutputStream))
+            DomHelper__m_toString_1__pO__xDocument = jm_toString_0((l_byteArrayOutputStream))
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -196,18 +196,18 @@ FUNCTION DomHelper__m_toString_1__pO&& (this AS _INTEGER64, p_document AS _INTEG
             jexc = 0
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
-                DomHelper__m_toString_1__pO = 0
+                DomHelper__m_toString_1__pO__xDocument = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            DomHelper__m_toString_1__pO = 0
+            DomHelper__m_toString_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-    DomHelper__m_toString_1__pO = 0
+    DomHelper__m_toString_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DomHelper__m_save_2__pOO&& (this AS _INTEGER64, p_file AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION DomHelper__m_save_2__pOO__xFile_Document&& (this AS _INTEGER64, p_file AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_file AS _INTEGER64
     DIM l_document AS _INTEGER64
     DIM l_copyTransformerFactory AS _INTEGER64
@@ -238,7 +238,7 @@ FUNCTION DomHelper__m_save_2__pOO&& (this AS _INTEGER64, p_file AS _INTEGER64, p
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_transform_2__hOO((l_copyTransformer), (l_domSource), (l_streamResult))
+            jdis = jm_transform_2__hOO__xDOMSource_StreamResult((l_copyTransformer), (l_domSource), (l_streamResult))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -249,18 +249,18 @@ FUNCTION DomHelper__m_save_2__pOO&& (this AS _INTEGER64, p_file AS _INTEGER64, p
             jexc = 0
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
-                DomHelper__m_save_2__pOO = 0
+                DomHelper__m_save_2__pOO__xFile_Document = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            DomHelper__m_save_2__pOO = 0
+            DomHelper__m_save_2__pOO__xFile_Document = 0
             EXIT FUNCTION
         END IF
-    DomHelper__m_save_2__pOO = 0
+    DomHelper__m_save_2__pOO__xFile_Document = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DomHelper__m_getChildNodeList_2__pSO&& (this AS _INTEGER64, p_nodeName AS _INTEGER64, p_nodeList AS _INTEGER64)
+FUNCTION DomHelper__m_getChildNodeList_2__pSO__xString_NodeList&& (this AS _INTEGER64, p_nodeName AS _INTEGER64, p_nodeList AS _INTEGER64)
     DIM l_nodeName AS _INTEGER64
     DIM l_nodeList AS _INTEGER64
     DIM l_numberOfNodes AS _INTEGER64
@@ -271,7 +271,7 @@ FUNCTION DomHelper__m_getChildNodeList_2__pSO&& (this AS _INTEGER64, p_nodeName 
     l_nodeList = p_nodeList
         l_numberOfNodes = jm_getLength_0((l_nodeList))
         IF (jexc <> 0) THEN
-            DomHelper__m_getChildNodeList_2__pSO = 0
+            DomHelper__m_getChildNodeList_2__pSO__xString_NodeList = 0
             EXIT FUNCTION
         END IF
         
@@ -290,23 +290,23 @@ FUNCTION DomHelper__m_getChildNodeList_2__pSO&& (this AS _INTEGER64, p_nodeName 
                 EXIT DO
             END IF
             IF (jm_compareTo_1__hS(jm_getNodeName_0((l_node)), (l_nodeName)) = 0) THEN
-                DomHelper__m_getChildNodeList_2__pSO = jm_getChildNodes_0((l_node))
+                DomHelper__m_getChildNodeList_2__pSO__xString_NodeList = jm_getChildNodes_0((l_node))
                 EXIT FUNCTION
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            DomHelper__m_getChildNodeList_2__pSO = 0
+            DomHelper__m_getChildNodeList_2__pSO__xString_NodeList = 0
             EXIT FUNCTION
         END IF
         jdis = jthrow(Exception__new_1(jr_concat((l_nodeName), jr_str(" Node Not Found"))))
         IF (jexc <> 0) THEN
-            DomHelper__m_getChildNodeList_2__pSO = 0
+            DomHelper__m_getChildNodeList_2__pSO__xString_NodeList = 0
             EXIT FUNCTION
         END IF
-    DomHelper__m_getChildNodeList_2__pSO = 0
+    DomHelper__m_getChildNodeList_2__pSO__xString_NodeList = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DomHelper__m_getChildrenWithoutTextNodes_2__pSO&& (this AS _INTEGER64, p_nodeName AS _INTEGER64, p_nodeList AS _INTEGER64)
+FUNCTION DomHelper__m_getChildrenWithoutTextNodes_2__pSO__xString_NodeList&& (this AS _INTEGER64, p_nodeName AS _INTEGER64, p_nodeList AS _INTEGER64)
     DIM l_nodeName AS _INTEGER64
     DIM l_nodeList AS _INTEGER64
     DIM l_list AS _INTEGER64
@@ -319,17 +319,17 @@ FUNCTION DomHelper__m_getChildrenWithoutTextNodes_2__pSO&& (this AS _INTEGER64, 
     l_nodeList = p_nodeList
         l_list = BasicArrayListD__new_0
         IF (jexc <> 0) THEN
-            DomHelper__m_getChildrenWithoutTextNodes_2__pSO = 0
+            DomHelper__m_getChildrenWithoutTextNodes_2__pSO__xString_NodeList = 0
             EXIT FUNCTION
         END IF
-        l_childNodeList = jm_getChildNodeList_2__hSO((this), (l_nodeName), (l_nodeList))
+        l_childNodeList = jm_getChildNodeList_2__hSO__xString_NodeList((this), (l_nodeName), (l_nodeList))
         IF (jexc <> 0) THEN
-            DomHelper__m_getChildrenWithoutTextNodes_2__pSO = 0
+            DomHelper__m_getChildrenWithoutTextNodes_2__pSO__xString_NodeList = 0
             EXIT FUNCTION
         END IF
         l_numberOfChildren = jm_getLength_0((l_childNodeList))
         IF (jexc <> 0) THEN
-            DomHelper__m_getChildrenWithoutTextNodes_2__pSO = 0
+            DomHelper__m_getChildrenWithoutTextNodes_2__pSO__xString_NodeList = 0
             EXIT FUNCTION
         END IF
         
@@ -348,22 +348,22 @@ FUNCTION DomHelper__m_getChildrenWithoutTextNodes_2__pSO&& (this AS _INTEGER64, 
                 EXIT DO
             END IF
             IF (jm_getNodeType_0((l_node)) <> Node__sget_TEXT_NODE) THEN
-                jdis = jm_add_1__hO((l_list), (l_node))
+                jdis = jm_add_1__hO__xNode((l_list), (l_node))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            DomHelper__m_getChildrenWithoutTextNodes_2__pSO = 0
+            DomHelper__m_getChildrenWithoutTextNodes_2__pSO__xString_NodeList = 0
             EXIT FUNCTION
         END IF
-        DomHelper__m_getChildrenWithoutTextNodes_2__pSO = l_list
+        DomHelper__m_getChildrenWithoutTextNodes_2__pSO__xString_NodeList = l_list
         EXIT FUNCTION
-    DomHelper__m_getChildrenWithoutTextNodes_2__pSO = 0
+    DomHelper__m_getChildrenWithoutTextNodes_2__pSO__xString_NodeList = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DomHelper__m_getWithoutTextNodes_1__pO&& (this AS _INTEGER64, p_nodeList AS _INTEGER64)
+FUNCTION DomHelper__m_getWithoutTextNodes_1__pO__xNodeList&& (this AS _INTEGER64, p_nodeList AS _INTEGER64)
     DIM l_nodeList AS _INTEGER64
     DIM l_list AS _INTEGER64
     DIM l_numberOfChildren AS _INTEGER64
@@ -373,12 +373,12 @@ FUNCTION DomHelper__m_getWithoutTextNodes_1__pO&& (this AS _INTEGER64, p_nodeLis
     l_nodeList = p_nodeList
         l_list = BasicArrayListD__new_0
         IF (jexc <> 0) THEN
-            DomHelper__m_getWithoutTextNodes_1__pO = 0
+            DomHelper__m_getWithoutTextNodes_1__pO__xNodeList = 0
             EXIT FUNCTION
         END IF
         l_numberOfChildren = jm_getLength_0((l_nodeList))
         IF (jexc <> 0) THEN
-            DomHelper__m_getWithoutTextNodes_1__pO = 0
+            DomHelper__m_getWithoutTextNodes_1__pO__xNodeList = 0
             EXIT FUNCTION
         END IF
         
@@ -397,22 +397,22 @@ FUNCTION DomHelper__m_getWithoutTextNodes_1__pO&& (this AS _INTEGER64, p_nodeLis
                 EXIT DO
             END IF
             IF (jm_getNodeType_0((l_node)) <> Node__sget_TEXT_NODE) THEN
-                jdis = jm_add_1__hO((l_list), (l_node))
+                jdis = jm_add_1__hO__xNode((l_list), (l_node))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            DomHelper__m_getWithoutTextNodes_1__pO = 0
+            DomHelper__m_getWithoutTextNodes_1__pO__xNodeList = 0
             EXIT FUNCTION
         END IF
-        DomHelper__m_getWithoutTextNodes_1__pO = l_list
+        DomHelper__m_getWithoutTextNodes_1__pO__xNodeList = l_list
         EXIT FUNCTION
-    DomHelper__m_getWithoutTextNodes_1__pO = 0
+    DomHelper__m_getWithoutTextNodes_1__pO__xNodeList = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DomHelper__m_searchNodeList_2__pSO&& (this AS _INTEGER64, p_nodeName AS _INTEGER64, p_nodeList AS _INTEGER64)
+FUNCTION DomHelper__m_searchNodeList_2__pSO__xString_NodeList&& (this AS _INTEGER64, p_nodeName AS _INTEGER64, p_nodeList AS _INTEGER64)
     DIM l_nodeName AS _INTEGER64
     DIM l_nodeList AS _INTEGER64
     DIM l_numberOfNodes AS _INTEGER64
@@ -423,7 +423,7 @@ FUNCTION DomHelper__m_searchNodeList_2__pSO&& (this AS _INTEGER64, p_nodeName AS
     l_nodeList = p_nodeList
         l_numberOfNodes = jm_getLength_0((l_nodeList))
         IF (jexc <> 0) THEN
-            DomHelper__m_searchNodeList_2__pSO = 0
+            DomHelper__m_searchNodeList_2__pSO__xString_NodeList = 0
             EXIT FUNCTION
         END IF
         
@@ -446,23 +446,23 @@ FUNCTION DomHelper__m_searchNodeList_2__pSO&& (this AS _INTEGER64, p_nodeName AS
                 EXIT DO
             END IF
             IF (jm_compareTo_1__hS(jm_getNodeName_0((l_node)), (l_nodeName)) = 0) THEN
-                DomHelper__m_searchNodeList_2__pSO = l_node
+                DomHelper__m_searchNodeList_2__pSO__xString_NodeList = l_node
                 EXIT FUNCTION
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            DomHelper__m_searchNodeList_2__pSO = 0
+            DomHelper__m_searchNodeList_2__pSO__xString_NodeList = 0
             EXIT FUNCTION
         END IF
         jdis = jthrow(Exception__new_1(jr_concat((l_nodeName), jr_str(" Node Not Found in search"))))
         IF (jexc <> 0) THEN
-            DomHelper__m_searchNodeList_2__pSO = 0
+            DomHelper__m_searchNodeList_2__pSO__xString_NodeList = 0
             EXIT FUNCTION
         END IF
-    DomHelper__m_searchNodeList_2__pSO = 0
+    DomHelper__m_searchNodeList_2__pSO__xString_NodeList = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DomHelper__m_searchNodeList_2__pSO&& (this AS _INTEGER64, p_nodeName AS _INTEGER64, p_nodeList AS _INTEGER64)
+FUNCTION DomHelper__m_searchNodeList_2__pSO__xString_BasicArrayList&& (this AS _INTEGER64, p_nodeName AS _INTEGER64, p_nodeList AS _INTEGER64)
     DIM l_nodeName AS _INTEGER64
     DIM l_nodeList AS _INTEGER64
     DIM l_numberOfNodes AS _INTEGER64
@@ -473,7 +473,7 @@ FUNCTION DomHelper__m_searchNodeList_2__pSO&& (this AS _INTEGER64, p_nodeName AS
     l_nodeList = p_nodeList
         l_numberOfNodes = jm_size_0((l_nodeList))
         IF (jexc <> 0) THEN
-            DomHelper__m_searchNodeList_2__pSO = 0
+            DomHelper__m_searchNodeList_2__pSO__xString_BasicArrayList = 0
             EXIT FUNCTION
         END IF
         
@@ -496,20 +496,20 @@ FUNCTION DomHelper__m_searchNodeList_2__pSO&& (this AS _INTEGER64, p_nodeName AS
                 EXIT DO
             END IF
             IF (jm_compareTo_1__hS(jm_getNodeName_0((l_node)), (l_nodeName)) = 0) THEN
-                DomHelper__m_searchNodeList_2__pSO = l_node
+                DomHelper__m_searchNodeList_2__pSO__xString_BasicArrayList = l_node
                 EXIT FUNCTION
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            DomHelper__m_searchNodeList_2__pSO = 0
+            DomHelper__m_searchNodeList_2__pSO__xString_BasicArrayList = 0
             EXIT FUNCTION
         END IF
         jdis = jthrow(Exception__new_1(jr_concat((l_nodeName), jr_str(" Node Not Found in search"))))
         IF (jexc <> 0) THEN
-            DomHelper__m_searchNodeList_2__pSO = 0
+            DomHelper__m_searchNodeList_2__pSO__xString_BasicArrayList = 0
             EXIT FUNCTION
         END IF
-    DomHelper__m_searchNodeList_2__pSO = 0
+    DomHelper__m_searchNodeList_2__pSO__xString_BasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
 

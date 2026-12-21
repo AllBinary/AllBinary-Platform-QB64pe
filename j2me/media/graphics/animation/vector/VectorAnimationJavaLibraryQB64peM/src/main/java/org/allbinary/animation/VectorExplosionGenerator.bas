@@ -93,7 +93,7 @@ FUNCTION VectorExplosionGenerator__new_0&&
     VectorExplosionGenerator__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION VectorExplosionGenerator__m_createList_3__pOIO&& (this AS _INTEGER64, p_list AS _INTEGER64, p_howMuch AS _INTEGER64, p_type AS _INTEGER64)
+FUNCTION VectorExplosionGenerator__m_createList_3__pOIO__xBasicArrayList_int_VectorExplosionType&& (this AS _INTEGER64, p_list AS _INTEGER64, p_howMuch AS _INTEGER64, p_type AS _INTEGER64)
     DIM l_list AS _INTEGER64
     DIM l_howMuch AS _INTEGER64
     DIM l_type AS _INTEGER64
@@ -108,12 +108,12 @@ FUNCTION VectorExplosionGenerator__m_createList_3__pOIO&& (this AS _INTEGER64, p
         l_point = 0
         l_size = jm_size_0((l_list))
         IF (jexc <> 0) THEN
-            VectorExplosionGenerator__m_createList_3__pOIO = 0
+            VectorExplosionGenerator__m_createList_3__pOIO__xBasicArrayList_int_VectorExplosionType = 0
             EXIT FUNCTION
         END IF
         l_points = jr_newArray2((l_size), 2)
         IF (jexc <> 0) THEN
-            VectorExplosionGenerator__m_createList_3__pOIO = 0
+            VectorExplosionGenerator__m_createList_3__pOIO__xBasicArrayList_int_VectorExplosionType = 0
             EXIT FUNCTION
         END IF
         
@@ -141,15 +141,15 @@ FUNCTION VectorExplosionGenerator__m_createList_3__pOIO&& (this AS _INTEGER64, p
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            VectorExplosionGenerator__m_createList_3__pOIO = 0
+            VectorExplosionGenerator__m_createList_3__pOIO__xBasicArrayList_int_VectorExplosionType = 0
             EXIT FUNCTION
         END IF
-        VectorExplosionGenerator__m_createList_3__pOIO = jm_createListFromPoints_4__hOAIO((this), (l_list), (l_points), (l_howMuch), (l_type))
+        VectorExplosionGenerator__m_createList_3__pOIO__xBasicArrayList_int_VectorExplosionType = jm_createListFromPoints_4__hOAIO__xBasicArrayList_intAA_int_VectorExplosionType((this), (l_list), (l_points), (l_howMuch), (l_type))
         EXIT FUNCTION
-    VectorExplosionGenerator__m_createList_3__pOIO = 0
+    VectorExplosionGenerator__m_createList_3__pOIO__xBasicArrayList_int_VectorExplosionType = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION VectorExplosionGenerator__m_getInstance_3__pAIO&& (this AS _INTEGER64, p_points AS _INTEGER64, p_howMuch AS _INTEGER64, p_type AS _INTEGER64)
+FUNCTION VectorExplosionGenerator__m_getInstance_3__pAIO__xintAA_int_VectorExplosionType&& (this AS _INTEGER64, p_points AS _INTEGER64, p_howMuch AS _INTEGER64, p_type AS _INTEGER64)
     DIM l_points AS _INTEGER64
     DIM l_howMuch AS _INTEGER64
     DIM l_type AS _INTEGER64
@@ -159,27 +159,27 @@ FUNCTION VectorExplosionGenerator__m_getInstance_3__pAIO&& (this AS _INTEGER64, 
     l_points = p_points
     l_howMuch = p_howMuch
     l_type = p_type
-        l_pointsBasicArrayList = jm_getInstanceStartFrame_4__hAIOZ((this), (l_points), (l_howMuch), (l_type), 1)
+        l_pointsBasicArrayList = jm_getInstanceStartFrame_4__hAIOZ__xintAA_int_VectorExplosionType_boolean((this), (l_points), (l_howMuch), (l_type), 1)
         IF (jexc <> 0) THEN
-            VectorExplosionGenerator__m_getInstance_3__pAIO = 0
+            VectorExplosionGenerator__m_getInstance_3__pAIO__xintAA_int_VectorExplosionType = 0
             EXIT FUNCTION
         END IF
         l_tempBasicArrayList = jr_aget(jgetf_objectArray((l_pointsBasicArrayList)), 0)
         IF (jexc <> 0) THEN
-            VectorExplosionGenerator__m_getInstance_3__pAIO = 0
+            VectorExplosionGenerator__m_getInstance_3__pAIO__xintAA_int_VectorExplosionType = 0
             EXIT FUNCTION
         END IF
-        l_newPoints = jm_toAnimationArrayFromListOfPointListWithPointsPerFrame_2__hOI(VectorExplosionGenerator__uget_vectorAnimationUtil((this)), (l_pointsBasicArrayList), jm_size_0((l_tempBasicArrayList)))
+        l_newPoints = jm_toAnimationArrayFromListOfPointListWithPointsPerFrame_2__hOI__xBasicArrayList_int(VectorExplosionGenerator__uget_vectorAnimationUtil((this)), (l_pointsBasicArrayList), jm_size_0((l_tempBasicArrayList)))
         IF (jexc <> 0) THEN
-            VectorExplosionGenerator__m_getInstance_3__pAIO = 0
+            VectorExplosionGenerator__m_getInstance_3__pAIO__xintAA_int_VectorExplosionType = 0
             EXIT FUNCTION
         END IF
-        VectorExplosionGenerator__m_getInstance_3__pAIO = l_newPoints
+        VectorExplosionGenerator__m_getInstance_3__pAIO__xintAA_int_VectorExplosionType = l_newPoints
         EXIT FUNCTION
-    VectorExplosionGenerator__m_getInstance_3__pAIO = 0
+    VectorExplosionGenerator__m_getInstance_3__pAIO__xintAA_int_VectorExplosionType = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION VectorExplosionGenerator__m_getInstanceStartFrame_4__pAIOZ&& (this AS _INTEGER64, p_points AS _INTEGER64, p_howMuch AS _INTEGER64, p_type AS _INTEGER64, p_startFrame AS _INTEGER64)
+FUNCTION VectorExplosionGenerator__m_getInstanceStartFrame_4__pAIOZ__xintAA_int_VectorExplosionType_boolean&& (this AS _INTEGER64, p_points AS _INTEGER64, p_howMuch AS _INTEGER64, p_type AS _INTEGER64, p_startFrame AS _INTEGER64)
     DIM l_points AS _INTEGER64
     DIM l_howMuch AS _INTEGER64
     DIM l_type AS _INTEGER64
@@ -198,7 +198,7 @@ FUNCTION VectorExplosionGenerator__m_getInstanceStartFrame_4__pAIOZ&& (this AS _
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_add_1__hO((l_pointsBasicArrayList), jm_createPointsBasicArrayList_1__hA((this), (l_points)))
+            jdis = jm_add_1__hO((l_pointsBasicArrayList), jm_createPointsBasicArrayList_1__hA__xintAA((this), (l_points)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -210,11 +210,11 @@ FUNCTION VectorExplosionGenerator__m_getInstanceStartFrame_4__pAIOZ&& (this AS _
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_pointBasicArrayList = jm_createListFromPoints_4__hOAIO((this), (l_tempBasicArrayList), (l_points), (l_howMuch), (l_type))
+                l_pointBasicArrayList = jm_createListFromPoints_4__hOAIO__xBasicArrayList_intAA_int_VectorExplosionType((this), (l_tempBasicArrayList), (l_points), (l_howMuch), (l_type))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_add_1__hO((l_pointsBasicArrayList), (l_pointBasicArrayList))
+                jdis = jm_add_1__hO__xBasicArrayList((l_pointsBasicArrayList), (l_pointBasicArrayList))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -229,7 +229,7 @@ FUNCTION VectorExplosionGenerator__m_getInstanceStartFrame_4__pAIOZ&& (this AS _
                     EXIT DO
                 END IF
             END IF
-            VectorExplosionGenerator__m_getInstanceStartFrame_4__pAIOZ = l_pointsBasicArrayList
+            VectorExplosionGenerator__m_getInstanceStartFrame_4__pAIOZ__xintAA_int_VectorExplosionType_boolean = l_pointsBasicArrayList
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -238,18 +238,18 @@ FUNCTION VectorExplosionGenerator__m_getInstanceStartFrame_4__pAIOZ&& (this AS _
             jexc = 0
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
-                VectorExplosionGenerator__m_getInstanceStartFrame_4__pAIOZ = 0
+                VectorExplosionGenerator__m_getInstanceStartFrame_4__pAIOZ__xintAA_int_VectorExplosionType_boolean = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            VectorExplosionGenerator__m_getInstanceStartFrame_4__pAIOZ = 0
+            VectorExplosionGenerator__m_getInstanceStartFrame_4__pAIOZ__xintAA_int_VectorExplosionType_boolean = 0
             EXIT FUNCTION
         END IF
-    VectorExplosionGenerator__m_getInstanceStartFrame_4__pAIOZ = 0
+    VectorExplosionGenerator__m_getInstanceStartFrame_4__pAIOZ__xintAA_int_VectorExplosionType_boolean = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION VectorExplosionGenerator__m_createListFromPoints_4__pOAIO&& (this AS _INTEGER64, p_tempBasicArrayList AS _INTEGER64, p_points AS _INTEGER64, p_howMuch AS _INTEGER64, p_type AS _INTEGER64)
+FUNCTION VectorExplosionGenerator__m_createListFromPoints_4__pOAIO__xBasicArrayList_intAA_int_VectorExplosionType&& (this AS _INTEGER64, p_tempBasicArrayList AS _INTEGER64, p_points AS _INTEGER64, p_howMuch AS _INTEGER64, p_type AS _INTEGER64)
     DIM l_tempBasicArrayList AS _INTEGER64
     DIM l_points AS _INTEGER64
     DIM l_howMuch AS _INTEGER64
@@ -267,7 +267,7 @@ FUNCTION VectorExplosionGenerator__m_createListFromPoints_4__pOAIO&& (this AS _I
         l_index = 0
         l_pointBasicArrayList = BasicArrayListD__new_0
         IF (jexc <> 0) THEN
-            VectorExplosionGenerator__m_createListFromPoints_4__pOAIO = 0
+            VectorExplosionGenerator__m_createListFromPoints_4__pOAIO__xBasicArrayList_intAA_int_VectorExplosionType = 0
             EXIT FUNCTION
         END IF
         l_sectionBasicArrayList = 0
@@ -289,12 +289,12 @@ FUNCTION VectorExplosionGenerator__m_createListFromPoints_4__pOAIO&& (this AS _I
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_sectionBasicArrayList = RandomTranslation__s_getInstance_2__hOI((l_sectionBasicArrayList), (l_howMuch))
+            l_sectionBasicArrayList = RandomTranslation__s_getInstance_2__hOI__xBasicArrayList_int((l_sectionBasicArrayList), (l_howMuch))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             IF (l_type = VectorExplosionGenerator__uget_ROTATION((this))) THEN
-                l_sectionBasicArrayList = jm_getInstanceList_2__hOI(VectorExplosionGenerator__uget_randomRotationFactory((this)), (l_sectionBasicArrayList), (l_howMuch))
+                l_sectionBasicArrayList = jm_getInstanceList_2__hOI__xBasicArrayList_int(VectorExplosionGenerator__uget_randomRotationFactory((this)), (l_sectionBasicArrayList), (l_howMuch))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -333,15 +333,15 @@ FUNCTION VectorExplosionGenerator__m_createListFromPoints_4__pOAIO&& (this AS _I
             END IF
         LOOP
         IF (jexc <> 0) THEN
-            VectorExplosionGenerator__m_createListFromPoints_4__pOAIO = 0
+            VectorExplosionGenerator__m_createListFromPoints_4__pOAIO__xBasicArrayList_intAA_int_VectorExplosionType = 0
             EXIT FUNCTION
         END IF
-        VectorExplosionGenerator__m_createListFromPoints_4__pOAIO = l_pointBasicArrayList
+        VectorExplosionGenerator__m_createListFromPoints_4__pOAIO__xBasicArrayList_intAA_int_VectorExplosionType = l_pointBasicArrayList
         EXIT FUNCTION
-    VectorExplosionGenerator__m_createListFromPoints_4__pOAIO = 0
+    VectorExplosionGenerator__m_createListFromPoints_4__pOAIO__xBasicArrayList_intAA_int_VectorExplosionType = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION VectorExplosionGenerator__m_createPointsBasicArrayList_1__pA&& (this AS _INTEGER64, p_points AS _INTEGER64)
+FUNCTION VectorExplosionGenerator__m_createPointsBasicArrayList_1__pA__xintAA&& (this AS _INTEGER64, p_points AS _INTEGER64)
     DIM l_points AS _INTEGER64
     DIM l_firstPointBasicArrayList AS _INTEGER64
     DIM l_pointFactory AS _INTEGER64
@@ -351,18 +351,18 @@ FUNCTION VectorExplosionGenerator__m_createPointsBasicArrayList_1__pA&& (this AS
         IF (jr_alen((l_points)) = 0) THEN
             jdis = jthrow(Exception__new_1(jr_str("Not Points Provided")))
             IF (jexc <> 0) THEN
-                VectorExplosionGenerator__m_createPointsBasicArrayList_1__pA = 0
+                VectorExplosionGenerator__m_createPointsBasicArrayList_1__pA__xintAA = 0
                 EXIT FUNCTION
             END IF
         END IF
         l_firstPointBasicArrayList = BasicArrayListS__new_1(jr_alen((l_points)))
         IF (jexc <> 0) THEN
-            VectorExplosionGenerator__m_createPointsBasicArrayList_1__pA = 0
+            VectorExplosionGenerator__m_createPointsBasicArrayList_1__pA__xintAA = 0
             EXIT FUNCTION
         END IF
         l_pointFactory = PointFactory__s_getInstance_0
         IF (jexc <> 0) THEN
-            VectorExplosionGenerator__m_createPointsBasicArrayList_1__pA = 0
+            VectorExplosionGenerator__m_createPointsBasicArrayList_1__pA__xintAA = 0
             EXIT FUNCTION
         END IF
         
@@ -382,12 +382,12 @@ FUNCTION VectorExplosionGenerator__m_createPointsBasicArrayList_1__pA&& (this AS
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            VectorExplosionGenerator__m_createPointsBasicArrayList_1__pA = 0
+            VectorExplosionGenerator__m_createPointsBasicArrayList_1__pA__xintAA = 0
             EXIT FUNCTION
         END IF
-        VectorExplosionGenerator__m_createPointsBasicArrayList_1__pA = l_firstPointBasicArrayList
+        VectorExplosionGenerator__m_createPointsBasicArrayList_1__pA__xintAA = l_firstPointBasicArrayList
         EXIT FUNCTION
-    VectorExplosionGenerator__m_createPointsBasicArrayList_1__pA = 0
+    VectorExplosionGenerator__m_createPointsBasicArrayList_1__pA__xintAA = 0
     EXIT FUNCTION
 END FUNCTION
 

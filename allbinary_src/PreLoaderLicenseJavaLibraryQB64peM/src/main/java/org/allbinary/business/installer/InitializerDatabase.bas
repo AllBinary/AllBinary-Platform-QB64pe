@@ -148,7 +148,7 @@ FUNCTION InitializerDatabase__init_2&& (this AS _INTEGER64, p_abeClientInformati
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_put_2__hOO((l_hashMap), jr_newString1((l_key)), jr_newString1(jr_aget((l_values), 0)))
+            jdis = jm_put_2__hOO__xString_String((l_hashMap), jr_newString1((l_key)), jr_newString1(jr_aget((l_values), 0)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -181,7 +181,7 @@ FUNCTION InitializerDatabase__init_2&& (this AS _INTEGER64, p_abeClientInformati
             InitializerDatabase__init_2 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_getFormData_2__hOO((this), (l_abeClientInformation), (l_hashMap))
+        jdis = jm_getFormData_2__hOO__xAbeClientInformationInterface_HashMap((this), (l_abeClientInformation), (l_hashMap))
         IF (jexc <> 0) THEN
             InitializerDatabase__init_2 = 0
             EXIT FUNCTION
@@ -212,7 +212,7 @@ FUNCTION InitializerDatabase__init_b_2&& (this AS _INTEGER64, p_abeClientInforma
         EXIT FUNCTION
     END IF
     jdis = InitializerDatabase__initFields((this))
-        jdis = jm_getFormData_2__hOO((this), (l_abeClientInformation), (l_initHashMap))
+        jdis = jm_getFormData_2__hOO__xAbeClientInformationInterface_HashMap((this), (l_abeClientInformation), (l_initHashMap))
         IF (jexc <> 0) THEN
             InitializerDatabase__init_b_2 = 0
             EXIT FUNCTION
@@ -232,7 +232,7 @@ FUNCTION InitializerDatabase__new_b_2&& (p_abeClientInformation AS _INTEGER64, p
     InitializerDatabase__new_b_2 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION InitializerDatabase__m_getFormData_2__pOO&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_hashMap AS _INTEGER64)
+FUNCTION InitializerDatabase__m_getFormData_2__pOO__xAbeClientInformationInterface_HashMap&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_hashMap AS _INTEGER64)
     DIM l_abeClientInformation AS _INTEGER64
     DIM l_hashMap AS _INTEGER64
     DIM l_initializerData AS _INTEGER64
@@ -246,27 +246,27 @@ FUNCTION InitializerDatabase__m_getFormData_2__pOO&& (this AS _INTEGER64, p_abeC
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_setAdminDbUserName_1__hO((this), jm_get_1__hS((l_hashMap), jgetf_DBUSER((l_initializerData))))
+            jdis = jm_setAdminDbUserName_1__hO__xString((this), jm_get_1__hS((l_hashMap), jgetf_DBUSER((l_initializerData))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_setAdminDbPassword_1__hO((this), jm_get_1__hS((l_hashMap), jgetf_DBPASSWORD((l_initializerData))))
+            jdis = jm_setAdminDbPassword_1__hO__xString((this), jm_get_1__hS((l_hashMap), jgetf_DBPASSWORD((l_initializerData))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_setAdminJdbcDriver_1__hO((this), jm_get_1__hS((l_hashMap), jgetf_ADMINJDBCDRIVER((l_initializerData))))
+            jdis = jm_setAdminJdbcDriver_1__hO__xString((this), jm_get_1__hS((l_hashMap), jgetf_ADMINJDBCDRIVER((l_initializerData))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_setAdminSchema_1__hO((this), jm_get_1__hS((l_hashMap), jgetf_ADMINSCHEMA((l_initializerData))))
+            jdis = jm_setAdminSchema_1__hO__xString((this), jm_get_1__hS((l_hashMap), jgetf_ADMINSCHEMA((l_initializerData))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_setAdminServer_1__hO((this), jm_get_1__hS((l_hashMap), jgetf_ADMINSERVER((l_initializerData))))
+            jdis = jm_setAdminServer_1__hO__xString((this), jm_get_1__hS((l_hashMap), jgetf_ADMINSERVER((l_initializerData))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_setAdminPort_1__hO((this), jm_get_1__hS((l_hashMap), jgetf_ADMINPORT((l_initializerData))))
+            jdis = jm_setAdminPort_1__hO__xString((this), jm_get_1__hS((l_hashMap), jgetf_ADMINPORT((l_initializerData))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -317,15 +317,15 @@ FUNCTION InitializerDatabase__m_getFormData_2__pOO&& (this AS _INTEGER64, p_abeC
             jexc = 0
             jdis = jm_put_4__hSOSU(InitializerDatabase__uget_logUtil((this)), jr_str("Unable to get form data"), (this), jr_str("getFormData()"), (l_e))
             IF (jexc <> 0) THEN
-                InitializerDatabase__m_getFormData_2__pOO = 0
+                InitializerDatabase__m_getFormData_2__pOO__xAbeClientInformationInterface_HashMap = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            InitializerDatabase__m_getFormData_2__pOO = 0
+            InitializerDatabase__m_getFormData_2__pOO__xAbeClientInformationInterface_HashMap = 0
             EXIT FUNCTION
         END IF
-    InitializerDatabase__m_getFormData_2__pOO = 0
+    InitializerDatabase__m_getFormData_2__pOO__xAbeClientInformationInterface_HashMap = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InitializerDatabase__m_isJdbcDriverValid_1__pS&& (this AS _INTEGER64, p_jdbcDriverClassPathString AS _INTEGER64)

@@ -73,7 +73,7 @@ FUNCTION BasicTransformer__new_2&& (p_abeClientInformation AS _INTEGER64, p_tran
     BasicTransformer__new_2 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicTransformer__m_setEncryptedTemplateFileAsInputStream_1__pO&& (this AS _INTEGER64, p_file AS _INTEGER64)
+FUNCTION BasicTransformer__m_setEncryptedTemplateFileAsInputStream_1__pO__xAbFile&& (this AS _INTEGER64, p_file AS _INTEGER64)
     DIM l_file AS _INTEGER64
     DIM l_outputStream AS _INTEGER64
     DIM l_inputStream AS _INTEGER64
@@ -90,11 +90,11 @@ FUNCTION BasicTransformer__m_setEncryptedTemplateFileAsInputStream_1__pO&& (this
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_inputStream = AbFileInputStream__s_createFromAbFile_1__hO((l_file))
+            l_inputStream = AbFileInputStream__s_createFromAbFile_1__hO__xAbFile((l_file))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_outputStream = jm_get_3__hOOA(BasicTransformer__uget_streamUtil((this)), (l_inputStream), (l_outputStream), jr_newArray(16384&&))
+            l_outputStream = jm_get_3__hOOA__xAbFileInputStream_ByteArrayOutputStream_byteA(BasicTransformer__uget_streamUtil((this)), (l_inputStream), (l_outputStream), jr_newArray(16384&&))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -112,11 +112,11 @@ FUNCTION BasicTransformer__m_setEncryptedTemplateFileAsInputStream_1__pO&& (this
                     EXIT DO
                 END IF
             END IF
-            jdis = jm_setInputStream_1__hO((this), ByteArrayInputStream__new_1((l_decrypted)))
+            jdis = jm_setInputStream_1__hO__xInputStream((this), ByteArrayInputStream__new_1((l_decrypted)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_setURIResolver_1__hO((this), BasicUriResolver__new_1(jgetf_ENCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0)))
+            jdis = jm_setURIResolver_1__hO__xURIResolver((this), BasicUriResolver__new_1(jgetf_ENCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -128,61 +128,61 @@ FUNCTION BasicTransformer__m_setEncryptedTemplateFileAsInputStream_1__pO&& (this
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 l_stringBuffer = StringMaker__new_0
                 IF (jexc <> 0) THEN
-                    BasicTransformer__m_setEncryptedTemplateFileAsInputStream_1__pO = 0
+                    BasicTransformer__m_setEncryptedTemplateFileAsInputStream_1__pO__xAbFile = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_append_1__hS((l_stringBuffer), jr_str("Failed to get Encrypted File: "))
                 IF (jexc <> 0) THEN
-                    BasicTransformer__m_setEncryptedTemplateFileAsInputStream_1__pO = 0
+                    BasicTransformer__m_setEncryptedTemplateFileAsInputStream_1__pO__xAbFile = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_append_1__hS((l_stringBuffer), jm_getPath_0((l_file)))
                 IF (jexc <> 0) THEN
-                    BasicTransformer__m_setEncryptedTemplateFileAsInputStream_1__pO = 0
+                    BasicTransformer__m_setEncryptedTemplateFileAsInputStream_1__pO__xAbFile = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_append_1__hS((l_stringBuffer), jr_str(" " + CHR$(10) + "Name:"))
                 IF (jexc <> 0) THEN
-                    BasicTransformer__m_setEncryptedTemplateFileAsInputStream_1__pO = 0
+                    BasicTransformer__m_setEncryptedTemplateFileAsInputStream_1__pO__xAbFile = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_append_1__hS((l_stringBuffer), jm_getName_0((l_file)))
                 IF (jexc <> 0) THEN
-                    BasicTransformer__m_setEncryptedTemplateFileAsInputStream_1__pO = 0
+                    BasicTransformer__m_setEncryptedTemplateFileAsInputStream_1__pO__xAbFile = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_put_4__hSOSU(BasicTransformer__uget_logUtil((this)), jm_toString_0((l_stringBuffer)), (this), jr_str("setEncryptedTemplateFileAsInputStream()"), (l_e))
                 IF (jexc <> 0) THEN
-                    BasicTransformer__m_setEncryptedTemplateFileAsInputStream_1__pO = 0
+                    BasicTransformer__m_setEncryptedTemplateFileAsInputStream_1__pO__xAbFile = 0
                     EXIT FUNCTION
                 END IF
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
-                BasicTransformer__m_setEncryptedTemplateFileAsInputStream_1__pO = 0
+                BasicTransformer__m_setEncryptedTemplateFileAsInputStream_1__pO__xAbFile = 0
                 EXIT FUNCTION
             END IF
         END IF
             jsave_N73565 = jexc
             jexc = 0
-            jdis = jm_close_1__hO(BasicTransformer__uget_streamUtil((this)), (l_outputStream))
+            jdis = jm_close_1__hO__xByteArrayOutputStream(BasicTransformer__uget_streamUtil((this)), (l_outputStream))
             IF (jexc <> 0) THEN
-                BasicTransformer__m_setEncryptedTemplateFileAsInputStream_1__pO = 0
+                BasicTransformer__m_setEncryptedTemplateFileAsInputStream_1__pO__xAbFile = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_close_1__hO(BasicTransformer__uget_streamUtil((this)), (l_inputStream))
+            jdis = jm_close_1__hO__xAbFileInputStream(BasicTransformer__uget_streamUtil((this)), (l_inputStream))
             IF (jexc <> 0) THEN
-                BasicTransformer__m_setEncryptedTemplateFileAsInputStream_1__pO = 0
+                BasicTransformer__m_setEncryptedTemplateFileAsInputStream_1__pO__xAbFile = 0
                 EXIT FUNCTION
             END IF
             IF (jexc = 0) THEN
                 jexc = jsave_N73565
             END IF
         IF (jexc <> 0) THEN
-            BasicTransformer__m_setEncryptedTemplateFileAsInputStream_1__pO = 0
+            BasicTransformer__m_setEncryptedTemplateFileAsInputStream_1__pO__xAbFile = 0
             EXIT FUNCTION
         END IF
-    BasicTransformer__m_setEncryptedTemplateFileAsInputStream_1__pO = 0
+    BasicTransformer__m_setEncryptedTemplateFileAsInputStream_1__pO__xAbFile = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicTransformer__m_setEncryptedTemplateAsInputStream_0&& (this AS _INTEGER64)
@@ -203,7 +203,7 @@ FUNCTION BasicTransformer__m_setEncryptedTemplateAsInputStream_0&& (this AS _INT
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_outputStream = jm_get_3__hOOA(BasicTransformer__uget_streamUtil((this)), (l_inputStream), (l_outputStream), jr_newArray(16384&&))
+            l_outputStream = jm_get_3__hOOA__xByteArrayInputStream_ByteArrayOutputStream_byteA(BasicTransformer__uget_streamUtil((this)), (l_inputStream), (l_outputStream), jr_newArray(16384&&))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -221,11 +221,11 @@ FUNCTION BasicTransformer__m_setEncryptedTemplateAsInputStream_0&& (this AS _INT
                     EXIT DO
                 END IF
             END IF
-            jdis = jm_setInputStream_1__hO((this), ByteArrayInputStream__new_1((l_decrypted)))
+            jdis = jm_setInputStream_1__hO__xInputStream((this), ByteArrayInputStream__new_1((l_decrypted)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_setURIResolver_1__hO((this), BasicUriResolver__new_1(jgetf_ENCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0)))
+            jdis = jm_setURIResolver_1__hO__xURIResolver((this), BasicUriResolver__new_1(jgetf_ENCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -249,12 +249,12 @@ FUNCTION BasicTransformer__m_setEncryptedTemplateAsInputStream_0&& (this AS _INT
         END IF
             jsave_N74708 = jexc
             jexc = 0
-            jdis = jm_close_1__hO(BasicTransformer__uget_streamUtil((this)), (l_outputStream))
+            jdis = jm_close_1__hO__xByteArrayOutputStream(BasicTransformer__uget_streamUtil((this)), (l_outputStream))
             IF (jexc <> 0) THEN
                 BasicTransformer__m_setEncryptedTemplateAsInputStream_0 = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_close_1__hO(BasicTransformer__uget_streamUtil((this)), (l_inputStream))
+            jdis = jm_close_1__hO__xByteArrayInputStream(BasicTransformer__uget_streamUtil((this)), (l_inputStream))
             IF (jexc <> 0) THEN
                 BasicTransformer__m_setEncryptedTemplateAsInputStream_0 = 0
                 EXIT FUNCTION
@@ -367,7 +367,7 @@ FUNCTION BasicTransformer__m_setTemplateAsInputStream_0&& (this AS _INTEGER64)
                         END IF
                     END IF
                     IF (jm_isFile_0((l_encFile)) <> 0) THEN
-                        jdis = jm_setEncryptedTemplateFileAsInputStream_1__hO((this), (l_encFile))
+                        jdis = jm_setEncryptedTemplateFileAsInputStream_1__hO__xAbFile((this), (l_encFile))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
@@ -391,7 +391,7 @@ FUNCTION BasicTransformer__m_setTemplateAsInputStream_0&& (this AS _INTEGER64)
                             END IF
                         END IF
                         IF (jm_isFile_0((l_file)) <> 0) THEN
-                            l_inputStream = AbFileInputStream__s_createFromAbFile_1__hO((l_file))
+                            l_inputStream = AbFileInputStream__s_createFromAbFile_1__hO__xAbFile((l_file))
                             IF (jexc <> 0) THEN
                                 EXIT DO
                             END IF
@@ -399,7 +399,7 @@ FUNCTION BasicTransformer__m_setTemplateAsInputStream_0&& (this AS _INTEGER64)
                             IF (jexc <> 0) THEN
                                 EXIT DO
                             END IF
-                            l_outputStream = jm_get_3__hOOA(BasicTransformer__uget_streamUtil((this)), (l_inputStream), (l_outputStream), jr_newArray(16384&&))
+                            l_outputStream = jm_get_3__hOOA__xAbFileInputStream_ByteArrayOutputStream_byteA(BasicTransformer__uget_streamUtil((this)), (l_inputStream), (l_outputStream), jr_newArray(16384&&))
                             IF (jexc <> 0) THEN
                                 EXIT DO
                             END IF
@@ -409,11 +409,11 @@ FUNCTION BasicTransformer__m_setTemplateAsInputStream_0&& (this AS _INTEGER64)
                                     EXIT DO
                                 END IF
                             END IF
-                            jdis = jm_setInputStream_1__hO((this), ByteArrayInputStream__new_1(jm_toByteArray_0((l_outputStream))))
+                            jdis = jm_setInputStream_1__hO__xInputStream((this), ByteArrayInputStream__new_1(jm_toByteArray_0((l_outputStream))))
                             IF (jexc <> 0) THEN
                                 EXIT DO
                             END IF
-                            jdis = jm_setURIResolver_1__hO((this), BasicUriResolver__new_1(jgetf_UNCRYPTED_EXTENSION((l_transformInfoTemplateData))))
+                            jdis = jm_setURIResolver_1__hO__xURIResolver((this), BasicUriResolver__new_1(jgetf_UNCRYPTED_EXTENSION((l_transformInfoTemplateData))))
                             IF (jexc <> 0) THEN
                                 EXIT DO
                             END IF
@@ -443,7 +443,7 @@ FUNCTION BasicTransformer__m_setTemplateAsInputStream_0&& (this AS _INTEGER64)
                         EXIT DO
                     END IF
                     IF (jm_isFile_0((l_file)) <> 0) THEN
-                        jdis = jm_setEncryptedTemplateFileAsInputStream_1__hO((this), (l_file))
+                        jdis = jm_setEncryptedTemplateFileAsInputStream_1__hO__xAbFile((this), (l_file))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
@@ -480,12 +480,12 @@ FUNCTION BasicTransformer__m_setTemplateAsInputStream_0&& (this AS _INTEGER64)
         END IF
             jsave_N75672 = jexc
             jexc = 0
-            jdis = jm_close_1__hO(BasicTransformer__uget_streamUtil((this)), (l_outputStream))
+            jdis = jm_close_1__hO__xByteArrayOutputStream(BasicTransformer__uget_streamUtil((this)), (l_outputStream))
             IF (jexc <> 0) THEN
                 BasicTransformer__m_setTemplateAsInputStream_0 = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_close_1__hO(BasicTransformer__uget_streamUtil((this)), (l_inputStream))
+            jdis = jm_close_1__hO__xAbFileInputStream(BasicTransformer__uget_streamUtil((this)), (l_inputStream))
             IF (jexc <> 0) THEN
                 BasicTransformer__m_setTemplateAsInputStream_0 = 0
                 EXIT FUNCTION

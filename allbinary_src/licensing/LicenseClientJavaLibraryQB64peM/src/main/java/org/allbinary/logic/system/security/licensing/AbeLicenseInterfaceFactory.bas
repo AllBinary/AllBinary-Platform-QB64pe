@@ -103,20 +103,20 @@ FUNCTION AbeLicenseInterfaceFactory__new_0&&
     AbeLicenseInterfaceFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AbeLicenseInterfaceFactory__m_getLicenseInstance_1__pO&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64)
+FUNCTION AbeLicenseInterfaceFactory__m_getLicenseInstance_1__pO__xAbeClientInformationInterface&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64)
     DIM l_abeClientInformation AS _INTEGER64
     l_abeClientInformation = p_abeClientInformation
         IF (AbeLicenseInterfaceFactory__u_isTimeToGetKey_0((this)) <> 0) THEN
-            AbeLicenseInterfaceFactory__m_getLicenseInstance_1__pO = jm_get_1__hO((this), (l_abeClientInformation))
+            AbeLicenseInterfaceFactory__m_getLicenseInstance_1__pO__xAbeClientInformationInterface = jm_get_1__hO__xAbeClientInformationInterface((this), (l_abeClientInformation))
             EXIT FUNCTION
         ELSE
-            AbeLicenseInterfaceFactory__m_getLicenseInstance_1__pO = AbeLicenseInterfaceFactory__uget_abeLicenseInterface((this))
+            AbeLicenseInterfaceFactory__m_getLicenseInstance_1__pO__xAbeClientInformationInterface = AbeLicenseInterfaceFactory__uget_abeLicenseInterface((this))
             EXIT FUNCTION
         END IF
-    AbeLicenseInterfaceFactory__m_getLicenseInstance_1__pO = 0
+    AbeLicenseInterfaceFactory__m_getLicenseInstance_1__pO__xAbeClientInformationInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AbeLicenseInterfaceFactory__m_get_1__pO&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64)
+FUNCTION AbeLicenseInterfaceFactory__m_get_1__pO__xAbeClientInformationInterface&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64)
     DIM l_abeClientInformation AS _INTEGER64
     DIM l_licenseClient AS _INTEGER64
     DIM l_e AS _INTEGER64
@@ -134,7 +134,7 @@ FUNCTION AbeLicenseInterfaceFactory__m_get_1__pO&& (this AS _INTEGER64, p_abeCli
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = AbeLicenseInterfaceFactory__uset_abeLicenseInterface((this), jm_get_1__hO((l_licenseClient), (l_abeClientInformation)))
+            jdis = AbeLicenseInterfaceFactory__uset_abeLicenseInterface((this), jm_get_1__hO__xAbeClientInformationInterface((l_licenseClient), (l_abeClientInformation)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -144,7 +144,7 @@ FUNCTION AbeLicenseInterfaceFactory__m_get_1__pO&& (this AS _INTEGER64, p_abeCli
                     EXIT DO
                 END IF
             END IF
-            AbeLicenseInterfaceFactory__m_get_1__pO = AbeLicenseInterfaceFactory__uget_abeLicenseInterface((this))
+            AbeLicenseInterfaceFactory__m_get_1__pO__xAbeClientInformationInterface = AbeLicenseInterfaceFactory__uget_abeLicenseInterface((this))
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -153,12 +153,12 @@ FUNCTION AbeLicenseInterfaceFactory__m_get_1__pO&& (this AS _INTEGER64, p_abeCli
             jexc = 0
             jdis = jm_put_4__hSOSU(AbeLicenseInterfaceFactory__uget_logUtil((this)), jr_str("Licensing IO Error"), (this), jgetf_GET(AbeLicenseInterfaceFactory__uget_commonStrings((this))), (l_e))
             IF (jexc <> 0) THEN
-                AbeLicenseInterfaceFactory__m_get_1__pO = 0
+                AbeLicenseInterfaceFactory__m_get_1__pO__xAbeClientInformationInterface = 0
                 EXIT FUNCTION
             END IF
             jdis = jthrow(LicensingException__new_1(jr_str("License Server Connection Error")))
             IF (jexc <> 0) THEN
-                AbeLicenseInterfaceFactory__m_get_1__pO = 0
+                AbeLicenseInterfaceFactory__m_get_1__pO__xAbeClientInformationInterface = 0
                 EXIT FUNCTION
             END IF
         ELSEIF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
@@ -166,20 +166,20 @@ FUNCTION AbeLicenseInterfaceFactory__m_get_1__pO&& (this AS _INTEGER64, p_abeCli
             jexc = 0
             jdis = jm_put_4__hSOSU(AbeLicenseInterfaceFactory__uget_logUtil((this)), jr_str("Licensing Failure"), (this), jgetf_GET(AbeLicenseInterfaceFactory__uget_commonStrings((this))), (l_e))
             IF (jexc <> 0) THEN
-                AbeLicenseInterfaceFactory__m_get_1__pO = 0
+                AbeLicenseInterfaceFactory__m_get_1__pO__xAbeClientInformationInterface = 0
                 EXIT FUNCTION
             END IF
             jdis = jthrow(LicensingException__new_1(jr_concat(jr_str("Unknown License Failure: "), jr_classNameOf((this)))))
             IF (jexc <> 0) THEN
-                AbeLicenseInterfaceFactory__m_get_1__pO = 0
+                AbeLicenseInterfaceFactory__m_get_1__pO__xAbeClientInformationInterface = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            AbeLicenseInterfaceFactory__m_get_1__pO = 0
+            AbeLicenseInterfaceFactory__m_get_1__pO__xAbeClientInformationInterface = 0
             EXIT FUNCTION
         END IF
-    AbeLicenseInterfaceFactory__m_get_1__pO = 0
+    AbeLicenseInterfaceFactory__m_get_1__pO__xAbeClientInformationInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbeLicenseInterfaceFactory__m_isTimeToGetKey_0&& (this AS _INTEGER64)

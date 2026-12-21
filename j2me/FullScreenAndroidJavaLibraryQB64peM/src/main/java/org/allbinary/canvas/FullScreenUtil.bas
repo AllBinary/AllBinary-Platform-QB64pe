@@ -71,18 +71,18 @@ FUNCTION FullScreenUtil__s_getInstance_0&&
     FullScreenUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION FullScreenUtil__m_initOnRun_2__pOO&& (this AS _INTEGER64, p_fullScreenInterface AS _INTEGER64, p_commandListener AS _INTEGER64)
+FUNCTION FullScreenUtil__m_initOnRun_2__pOO__xCanvas_CommandListener&& (this AS _INTEGER64, p_fullScreenInterface AS _INTEGER64, p_commandListener AS _INTEGER64)
     DIM l_fullScreenInterface AS _INTEGER64
     DIM l_commandListener AS _INTEGER64
     l_fullScreenInterface = p_fullScreenInterface
     l_commandListener = p_commandListener
-    FullScreenUtil__m_initOnRun_2__pOO = 0
+    FullScreenUtil__m_initOnRun_2__pOO__xCanvas_CommandListener = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION FullScreenUtil__m_init_1__pO&& (this AS _INTEGER64, p_fullScreenInterface AS _INTEGER64)
+FUNCTION FullScreenUtil__m_init_1__pO__xCanvas&& (this AS _INTEGER64, p_fullScreenInterface AS _INTEGER64)
     DIM l_fullScreenInterface AS _INTEGER64
     l_fullScreenInterface = p_fullScreenInterface
-    FullScreenUtil__m_init_1__pO = 0
+    FullScreenUtil__m_init_1__pO__xCanvas = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION FullScreenUtil__m_isScreenChange_1__pZ&& (this AS _INTEGER64, p_isFullScreen AS _INTEGER64)
@@ -93,12 +93,12 @@ FUNCTION FullScreenUtil__m_isScreenChange_1__pZ&& (this AS _INTEGER64, p_isFullS
     FullScreenUtil__m_isScreenChange_1__pZ = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION FullScreenUtil__m_isScreenChangeCanvas_1__pO&& (this AS _INTEGER64, p_fullScreenInterface AS _INTEGER64)
+FUNCTION FullScreenUtil__m_isScreenChangeCanvas_1__pO__xCanvas&& (this AS _INTEGER64, p_fullScreenInterface AS _INTEGER64)
     DIM l_fullScreenInterface AS _INTEGER64
     l_fullScreenInterface = p_fullScreenInterface
-        FullScreenUtil__m_isScreenChangeCanvas_1__pO = jm_isScreenChange_1__hZ((this), jm_isFullScreenMode_0((l_fullScreenInterface)))
+        FullScreenUtil__m_isScreenChangeCanvas_1__pO__xCanvas = jm_isScreenChange_1__hZ((this), jm_isFullScreenMode_0((l_fullScreenInterface)))
         EXIT FUNCTION
-    FullScreenUtil__m_isScreenChangeCanvas_1__pO = 0
+    FullScreenUtil__m_isScreenChangeCanvas_1__pO__xCanvas = 0
     EXIT FUNCTION
 END FUNCTION
 

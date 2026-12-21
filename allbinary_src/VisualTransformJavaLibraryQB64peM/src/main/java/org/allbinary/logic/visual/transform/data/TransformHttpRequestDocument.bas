@@ -84,7 +84,7 @@ FUNCTION TransformHttpRequestDocument__init_2&& (this AS _INTEGER64, p_pageConte
     END IF
     jdis = TransformHttpRequestDocument__initFields((this))
         DO
-            l_contentType = jm_get_1__hO(AcceptableResponseGenerator__s_getInstance_0, jm_getRequest_0((l_pageContext)))
+            l_contentType = jm_get_1__hO__xHttpServletRequest(AcceptableResponseGenerator__s_getInstance_0, jm_getRequest_0((l_pageContext)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -105,15 +105,15 @@ FUNCTION TransformHttpRequestDocument__init_2&& (this AS _INTEGER64, p_pageConte
                 EXIT DO
             END IF
             jdis = TransformHttpRequestDocument__uset_baseNode((this), (l_localTypeNode))
-            jdis = jm_appendChild_1__hO((l_languageTypeNode), (l_localTypeNode))
+            jdis = jm_appendChild_1__hO__xNode((l_languageTypeNode), (l_localTypeNode))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hO((l_contentTypeNode), (l_languageTypeNode))
+            jdis = jm_appendChild_1__hO__xNode((l_contentTypeNode), (l_languageTypeNode))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hO(TransformHttpRequestDocument__uget_document((this)), (l_contentTypeNode))
+            jdis = jm_appendChild_1__hO__xNode(TransformHttpRequestDocument__uget_document((this)), (l_contentTypeNode))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -196,15 +196,15 @@ FUNCTION TransformHttpRequestDocument__init_1&& (this AS _INTEGER64, p_searchReq
                 EXIT DO
             END IF
             jdis = TransformHttpRequestDocument__uset_baseNode((this), (l_localTypeNode))
-            jdis = jm_appendChild_1__hO((l_languageTypeNode), (l_localTypeNode))
+            jdis = jm_appendChild_1__hO__xNode((l_languageTypeNode), (l_localTypeNode))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hO((l_contentTypeNode), (l_languageTypeNode))
+            jdis = jm_appendChild_1__hO__xNode((l_contentTypeNode), (l_languageTypeNode))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hO(TransformHttpRequestDocument__uget_document((this)), (l_contentTypeNode))
+            jdis = jm_appendChild_1__hO__xNode(TransformHttpRequestDocument__uget_document((this)), (l_contentTypeNode))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

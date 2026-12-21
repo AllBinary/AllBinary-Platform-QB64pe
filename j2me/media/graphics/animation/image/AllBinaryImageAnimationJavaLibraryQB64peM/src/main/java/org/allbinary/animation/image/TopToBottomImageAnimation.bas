@@ -141,7 +141,7 @@ FUNCTION TopToBottomImageAnimation__m_update_0&& (this AS _INTEGER64)
     TopToBottomImageAnimation__m_update_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TopToBottomImageAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION TopToBottomImageAnimation__m_paintXY_3__pOII__xGraphics_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
@@ -150,10 +150,10 @@ FUNCTION TopToBottomImageAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_g
     l_y = p_y
         jdis = jm_drawRegion_9__hUIIIIIIII((l_graphics), jm_getImage_0((this)), jm_getStartX_0((this)), jm_getStartY_0((this)), jm_getDrawWidth_0((this)), TopToBottomImageAnimation__uget_currentHeight((this)), Sprite__sget_TRANS_NONE, (l_x), (l_y), TopToBottomImageAnimation__uget_anchor((this)))
         IF (jexc <> 0) THEN
-            TopToBottomImageAnimation__m_paintXY_3__pOII = 0
+            TopToBottomImageAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
-    TopToBottomImageAnimation__m_paintXY_3__pOII = 0
+    TopToBottomImageAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 

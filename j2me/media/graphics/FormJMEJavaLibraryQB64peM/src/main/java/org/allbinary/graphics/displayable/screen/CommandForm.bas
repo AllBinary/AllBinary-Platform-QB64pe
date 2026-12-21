@@ -129,10 +129,10 @@ FUNCTION CommandForm__new_4&& (p_commandListener AS _INTEGER64, p_formTitle AS _
     CommandForm__new_4 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CommandForm__m_initCommands_1__pO&& (this AS _INTEGER64, p_cmdListener AS _INTEGER64)
+FUNCTION CommandForm__m_initCommands_1__pO__xCommandListener&& (this AS _INTEGER64, p_cmdListener AS _INTEGER64)
     DIM l_cmdListener AS _INTEGER64
     l_cmdListener = p_cmdListener
-    CommandForm__m_initCommands_1__pO = 0
+    CommandForm__m_initCommands_1__pO__xCommandListener = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CommandForm__m_open_0&& (this AS _INTEGER64)
@@ -168,20 +168,20 @@ FUNCTION CommandForm__m_getSourceId_0&& (this AS _INTEGER64)
     CommandForm__m_getSourceId_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CommandForm__m_addCommand_1__pO&& (this AS _INTEGER64, p_command AS _INTEGER64)
+FUNCTION CommandForm__m_addCommand_1__pO__xCommand&& (this AS _INTEGER64, p_command AS _INTEGER64)
     DIM l_command AS _INTEGER64
     l_command = p_command
-        jdis = jm_push_1__hO(CommandForm__uget_commandStack((this)), (l_command))
+        jdis = jm_push_1__hO__xCommand(CommandForm__uget_commandStack((this)), (l_command))
         IF (jexc <> 0) THEN
-            CommandForm__m_addCommand_1__pO = 0
+            CommandForm__m_addCommand_1__pO__xCommand = 0
             EXIT FUNCTION
         END IF
-        jdis = Form__m_addCommand_1__hO((this), (l_command))
+        jdis = Form__m_addCommand_1__hO__xCommand((this), (l_command))
         IF (jexc <> 0) THEN
-            CommandForm__m_addCommand_1__pO = 0
+            CommandForm__m_addCommand_1__pO__xCommand = 0
             EXIT FUNCTION
         END IF
-    CommandForm__m_addCommand_1__pO = 0
+    CommandForm__m_addCommand_1__pO__xCommand = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CommandForm__m_removeAllCommands_0&& (this AS _INTEGER64)
@@ -204,7 +204,7 @@ FUNCTION CommandForm__m_removeAllCommands_0&& (this AS _INTEGER64)
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
-            jdis = Form__m_removeCommand_1__hO((this), jm_pop_0(CommandForm__uget_commandStack((this))))
+            jdis = Form__m_removeCommand_1__hO__xCommand((this), jm_pop_0(CommandForm__uget_commandStack((this))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

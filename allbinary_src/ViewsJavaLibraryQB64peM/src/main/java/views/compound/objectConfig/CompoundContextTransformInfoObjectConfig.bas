@@ -159,7 +159,7 @@ FUNCTION CompoundContextTransformInfoObjectConfig__m_get_0&& (this AS _INTEGER64
             CompoundContextTransformInfoObjectConfig__m_get_0 = 0
             EXIT FUNCTION
         END IF
-        l_templateNameOverride = jm_getNonNull_1__hO(StringUtil__s_getInstance_0, jm_get_1__hS(jm_getPropertiesHashMap_0((l_httpTransformInfoInterface)), jgetf_PARTIAL(TransformInfoData__s_getInstance_0)))
+        l_templateNameOverride = jm_getNonNull_1__hO__xString(StringUtil__s_getInstance_0, jm_get_1__hS(jm_getPropertiesHashMap_0((l_httpTransformInfoInterface)), jgetf_PARTIAL(TransformInfoData__s_getInstance_0)))
         IF (jexc <> 0) THEN
             CompoundContextTransformInfoObjectConfig__m_get_0 = 0
             EXIT FUNCTION

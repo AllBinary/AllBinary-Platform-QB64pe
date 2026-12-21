@@ -51,7 +51,7 @@ FUNCTION PacePatrolAIFactory__new_0&&
     PacePatrolAIFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PacePatrolAIFactory__m_getInstance_3__pOOO&& (this AS _INTEGER64, p_hashtable AS _INTEGER64, p_ownerLayerInterface AS _INTEGER64, p_gameInput AS _INTEGER64)
+FUNCTION PacePatrolAIFactory__m_getInstance_3__pOOO__xABHashtable_AllBinaryLayer_GameInput&& (this AS _INTEGER64, p_hashtable AS _INTEGER64, p_ownerLayerInterface AS _INTEGER64, p_gameInput AS _INTEGER64)
     DIM l_hashtable AS _INTEGER64
     DIM l_ownerLayerInterface AS _INTEGER64
     DIM l_gameInput AS _INTEGER64
@@ -60,12 +60,12 @@ FUNCTION PacePatrolAIFactory__m_getInstance_3__pOOO&& (this AS _INTEGER64, p_has
     l_gameInput = p_gameInput
         jdis = jm_put_2__hUU((l_hashtable), BasePatrolAI__sget_MAX_DISTANCE, jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0, 220))
         IF (jexc <> 0) THEN
-            PacePatrolAIFactory__m_getInstance_3__pOOO = 0
+            PacePatrolAIFactory__m_getInstance_3__pOOO__xABHashtable_AllBinaryLayer_GameInput = 0
             EXIT FUNCTION
         END IF
-        PacePatrolAIFactory__m_getInstance_3__pOOO = PacePatrolAI__new_3((l_hashtable), (l_ownerLayerInterface), (l_gameInput))
+        PacePatrolAIFactory__m_getInstance_3__pOOO__xABHashtable_AllBinaryLayer_GameInput = PacePatrolAI__new_3((l_hashtable), (l_ownerLayerInterface), (l_gameInput))
         EXIT FUNCTION
-    PacePatrolAIFactory__m_getInstance_3__pOOO = 0
+    PacePatrolAIFactory__m_getInstance_3__pOOO__xABHashtable_AllBinaryLayer_GameInput = 0
     EXIT FUNCTION
 END FUNCTION
 

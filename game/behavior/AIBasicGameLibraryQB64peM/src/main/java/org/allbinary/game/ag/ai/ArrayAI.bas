@@ -60,7 +60,7 @@ FUNCTION ArrayAI__new_3&& (p_artificialIntelligenceInterface AS _INTEGER64, p_ow
     ArrayAI__new_3 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ArrayAI__m_processAI_1__pO&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
+FUNCTION ArrayAI__m_processAI_1__pO__xAllBinaryLayerManager&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
     DIM l_allBinaryLayerManager AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
@@ -78,16 +78,16 @@ FUNCTION ArrayAI__m_processAI_1__pO&& (this AS _INTEGER64, p_allBinaryLayerManag
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
-            jdis = jm_processAI_1__hO(jr_aget(ArrayAI__uget_artificialIntelligenceInterfaceArray((this)), (l_index)), (l_allBinaryLayerManager))
+            jdis = jm_processAI_1__hO__xAllBinaryLayerManager(jr_aget(ArrayAI__uget_artificialIntelligenceInterfaceArray((this)), (l_index)), (l_allBinaryLayerManager))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            ArrayAI__m_processAI_1__pO = 0
+            ArrayAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
-    ArrayAI__m_processAI_1__pO = 0
+    ArrayAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ArrayAI__m_getArtificialIntelligenceInterface_0&& (this AS _INTEGER64)

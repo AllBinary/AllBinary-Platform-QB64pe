@@ -83,19 +83,19 @@ FUNCTION VirtualKeyboardEventHandler__s_getInstance_0&&
     VirtualKeyboardEventHandler__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION VirtualKeyboardEventHandler__m_process_2__pOO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
+FUNCTION VirtualKeyboardEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface&& (this AS _INTEGER64, p_eventObject AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     DIM l_eventListenerInterface AS _INTEGER64
     DIM l_virtualKeyboardEventListenerInterface AS _INTEGER64
     l_eventObject = p_eventObject
     l_eventListenerInterface = p_eventListenerInterface
         l_virtualKeyboardEventListenerInterface = l_eventListenerInterface
-        jdis = jm_onVirtualKeyboardEvent_1__hO((l_virtualKeyboardEventListenerInterface), (l_eventObject))
+        jdis = jm_onVirtualKeyboardEvent_1__hO__xVirtualKeyboardEvent((l_virtualKeyboardEventListenerInterface), (l_eventObject))
         IF (jexc <> 0) THEN
-            VirtualKeyboardEventHandler__m_process_2__pOO = 0
+            VirtualKeyboardEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface = 0
             EXIT FUNCTION
         END IF
-    VirtualKeyboardEventHandler__m_process_2__pOO = 0
+    VirtualKeyboardEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION VirtualKeyboardEventHandler__m_open_0&& (this AS _INTEGER64)

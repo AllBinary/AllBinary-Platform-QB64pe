@@ -78,59 +78,59 @@ FUNCTION UpDownVectorAI__new_2&& (p_ownerLayerInterface AS _INTEGER64, p_gameInp
     UpDownVectorAI__new_2 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION UpDownVectorAI__m_processAI_1__pO&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
+FUNCTION UpDownVectorAI__m_processAI_1__pO__xAllBinaryLayerManager&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
     DIM l_allBinaryLayerManager AS _INTEGER64
     DIM l_y AS _INTEGER64
     DIM l_basicDecimal AS _INTEGER64
     l_allBinaryLayerManager = p_allBinaryLayerManager
         l_y = ji((jm_getHeight_0(jm_getOwnerLayerInterface_0((this))) * 270))
         IF (jexc <> 0) THEN
-            UpDownVectorAI__m_processAI_1__pO = 0
+            UpDownVectorAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
         IF (UpDownVectorAI__uget_index((this)) < 5) THEN
             l_basicDecimal = jm_getVelocityYBasicDecimalP_0(UpDownVectorAI__uget_velocityInterface((this)))
             IF (jexc <> 0) THEN
-                UpDownVectorAI__m_processAI_1__pO = 0
+                UpDownVectorAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_setint_1__hI((l_basicDecimal), 0)
             IF (jexc <> 0) THEN
-                UpDownVectorAI__m_processAI_1__pO = 0
+                UpDownVectorAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_addint_1__hI((l_basicDecimal), (l_y))
             IF (jexc <> 0) THEN
-                UpDownVectorAI__m_processAI_1__pO = 0
+                UpDownVectorAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
                 EXIT FUNCTION
             END IF
             jdis = UpDownVectorAI__uset_index((this), ji((UpDownVectorAI__uget_index((this)) + 1)))
         ELSEIF (UpDownVectorAI__uget_index((this)) < 10) THEN
             l_basicDecimal = jm_getVelocityYBasicDecimalP_0(UpDownVectorAI__uget_velocityInterface((this)))
             IF (jexc <> 0) THEN
-                UpDownVectorAI__m_processAI_1__pO = 0
+                UpDownVectorAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_setint_1__hI((l_basicDecimal), 0)
             IF (jexc <> 0) THEN
-                UpDownVectorAI__m_processAI_1__pO = 0
+                UpDownVectorAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_subtractint_1__hI((l_basicDecimal), (l_y))
             IF (jexc <> 0) THEN
-                UpDownVectorAI__m_processAI_1__pO = 0
+                UpDownVectorAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
                 EXIT FUNCTION
             END IF
             jdis = UpDownVectorAI__uset_index((this), ji((UpDownVectorAI__uget_index((this)) + 1)))
         ELSE
             jdis = UpDownVectorAI__uset_index((this), 0)
-            jdis = jm_processAI_1__hO((this), (l_allBinaryLayerManager))
+            jdis = jm_processAI_1__hO__xAllBinaryLayerManager((this), (l_allBinaryLayerManager))
             IF (jexc <> 0) THEN
-                UpDownVectorAI__m_processAI_1__pO = 0
+                UpDownVectorAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
                 EXIT FUNCTION
             END IF
         END IF
-    UpDownVectorAI__m_processAI_1__pO = 0
+    UpDownVectorAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
     EXIT FUNCTION
 END FUNCTION
 

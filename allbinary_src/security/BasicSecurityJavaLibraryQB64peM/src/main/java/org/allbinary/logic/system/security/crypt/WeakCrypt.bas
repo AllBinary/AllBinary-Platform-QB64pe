@@ -128,7 +128,7 @@ FUNCTION WeakCrypt__m_encrypt_1__pS&& (this AS _INTEGER64, p_value AS _INTEGER64
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            WeakCrypt__m_encrypt_1__pS = DatabaseEncoder__s_encode_1__hA((l_crypted))
+            WeakCrypt__m_encrypt_1__pS = DatabaseEncoder__s_encode_1__hA__xbyteA((l_crypted))
             EXIT FUNCTION
             EXIT DO
         LOOP

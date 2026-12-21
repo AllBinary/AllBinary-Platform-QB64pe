@@ -80,11 +80,11 @@ FUNCTION BasicLayerPlacement__m_getLayerType_0&& (this AS _INTEGER64)
     BasicLayerPlacement__m_getLayerType_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicLayerPlacement__m_setLayerType_1__pO&& (this AS _INTEGER64, p_layerType AS _INTEGER64)
+FUNCTION BasicLayerPlacement__m_setLayerType_1__pO__xLayerPlacementType&& (this AS _INTEGER64, p_layerType AS _INTEGER64)
     DIM l_layerType AS _INTEGER64
     l_layerType = p_layerType
         jdis = BasicLayerPlacement__uset_layerType((this), (l_layerType))
-    BasicLayerPlacement__m_setLayerType_1__pO = 0
+    BasicLayerPlacement__m_setLayerType_1__pO__xLayerPlacementType = 0
     EXIT FUNCTION
 END FUNCTION
 

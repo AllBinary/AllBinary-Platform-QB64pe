@@ -51,31 +51,31 @@ FUNCTION MotionInputMappingEventListener__new_0&&
     MotionInputMappingEventListener__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MotionInputMappingEventListener__m_onEvent_1__pO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
+FUNCTION MotionInputMappingEventListener__m_onEvent_1__pO__xAllBinaryEventObject&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     l_eventObject = p_eventObject
         jdis = ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0), (this))
         IF (jexc <> 0) THEN
-            MotionInputMappingEventListener__m_onEvent_1__pO = 0
+            MotionInputMappingEventListener__m_onEvent_1__pO__xAllBinaryEventObject = 0
             EXIT FUNCTION
         END IF
-    MotionInputMappingEventListener__m_onEvent_1__pO = 0
+    MotionInputMappingEventListener__m_onEvent_1__pO__xAllBinaryEventObject = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MotionInputMappingEventListener__m_onInputMappingEvent_1__pO&& (this AS _INTEGER64, p_inputMappingEvent AS _INTEGER64)
+FUNCTION MotionInputMappingEventListener__m_onInputMappingEvent_1__pO__xInputMappingEvent&& (this AS _INTEGER64, p_inputMappingEvent AS _INTEGER64)
     DIM l_inputMappingEvent AS _INTEGER64
     l_inputMappingEvent = p_inputMappingEvent
         jdis = jm_updateAll_0(GameKeyCompleteMotionGestureInputEventFactory__s_getInstance_0)
         IF (jexc <> 0) THEN
-            MotionInputMappingEventListener__m_onInputMappingEvent_1__pO = 0
+            MotionInputMappingEventListener__m_onInputMappingEvent_1__pO__xInputMappingEvent = 0
             EXIT FUNCTION
         END IF
         jdis = jm_updateAll_1__hU(BasicTouchInputFactory__s_getInstance_0, jm_getInputToGameKeyMapping_0((l_inputMappingEvent)))
         IF (jexc <> 0) THEN
-            MotionInputMappingEventListener__m_onInputMappingEvent_1__pO = 0
+            MotionInputMappingEventListener__m_onInputMappingEvent_1__pO__xInputMappingEvent = 0
             EXIT FUNCTION
         END IF
-    MotionInputMappingEventListener__m_onInputMappingEvent_1__pO = 0
+    MotionInputMappingEventListener__m_onInputMappingEvent_1__pO__xInputMappingEvent = 0
     EXIT FUNCTION
 END FUNCTION
 

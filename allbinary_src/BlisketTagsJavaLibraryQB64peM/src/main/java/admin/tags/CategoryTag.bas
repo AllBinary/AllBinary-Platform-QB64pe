@@ -43,12 +43,12 @@ FUNCTION CategoryTag__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = CategoryTag__initFields((this))
-        jdis = jm_setTagHelperFactory_1__hO((this), CategoryHelperFactory__new_0)
+        jdis = jm_setTagHelperFactory_1__hO__xCategoryHelperFactory((this), CategoryHelperFactory__new_0)
         IF (jexc <> 0) THEN
             CategoryTag__init_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setTagRequestHelperFactory_1__hO((this), CategoryRequestHelperFactory__new_0)
+        jdis = jm_setTagRequestHelperFactory_1__hO__xCategoryRequestHelperFactory((this), CategoryRequestHelperFactory__new_0)
         IF (jexc <> 0) THEN
             CategoryTag__init_0 = 0
             EXIT FUNCTION

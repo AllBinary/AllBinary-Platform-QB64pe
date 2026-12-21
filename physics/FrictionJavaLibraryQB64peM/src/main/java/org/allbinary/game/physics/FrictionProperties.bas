@@ -52,17 +52,17 @@ FUNCTION FrictionProperties__new_0&&
     FrictionProperties__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION FrictionProperties__m_friction_2__pOI&& (this AS _INTEGER64, p_velocityProperties AS _INTEGER64, p_nominator AS _INTEGER64)
+FUNCTION FrictionProperties__m_friction_2__pOI__xVelocityProperties_int&& (this AS _INTEGER64, p_velocityProperties AS _INTEGER64, p_nominator AS _INTEGER64)
     DIM l_velocityProperties AS _INTEGER64
     DIM l_nominator AS _INTEGER64
     l_velocityProperties = p_velocityProperties
     l_nominator = p_nominator
-        jdis = jm_reduce_3__hOII(DragVelocityBehavior__sget_instance, (l_velocityProperties), (l_nominator), FrictionData__s_getFrictionDenominator_0)
+        jdis = jm_reduce_3__hOII__xVelocityProperties_int_int(DragVelocityBehavior__sget_instance, (l_velocityProperties), (l_nominator), FrictionData__s_getFrictionDenominator_0)
         IF (jexc <> 0) THEN
-            FrictionProperties__m_friction_2__pOI = 0
+            FrictionProperties__m_friction_2__pOI__xVelocityProperties_int = 0
             EXIT FUNCTION
         END IF
-    FrictionProperties__m_friction_2__pOI = 0
+    FrictionProperties__m_friction_2__pOI__xVelocityProperties_int = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -96,7 +96,7 @@ FUNCTION QuoteHelper__new_2&& (p_hashMap AS _INTEGER64, p_pageContext AS _INTEGE
     QuoteHelper__new_2 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION QuoteHelper__m_emailUser_1__pO&& (this AS _INTEGER64, p_quoteRequest AS _INTEGER64)
+FUNCTION QuoteHelper__m_emailUser_1__pO__xQuoteRequest&& (this AS _INTEGER64, p_quoteRequest AS _INTEGER64)
     DIM l_quoteRequest AS _INTEGER64
     DIM l_user AS _INTEGER64
     DIM l_userEmailSubject AS _INTEGER64
@@ -108,59 +108,59 @@ FUNCTION QuoteHelper__m_emailUser_1__pO&& (this AS _INTEGER64, p_quoteRequest AS
     l_quoteRequest = p_quoteRequest
         l_user = jm_getUser_1__hS(UserEntityFactory__s_getInstance_0, jm_getUserName_0((l_quoteRequest)))
         IF (jexc <> 0) THEN
-            QuoteHelper__m_emailUser_1__pO = 0
+            QuoteHelper__m_emailUser_1__pO__xQuoteRequest = 0
             EXIT FUNCTION
         END IF
         l_userEmailSubject = jr_str("Quote Request Receipt")
         l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            QuoteHelper__m_emailUser_1__pO = 0
+            QuoteHelper__m_emailUser_1__pO__xQuoteRequest = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jr_str("This is just a verification email. "))
         IF (jexc <> 0) THEN
-            QuoteHelper__m_emailUser_1__pO = 0
+            QuoteHelper__m_emailUser_1__pO__xQuoteRequest = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jr_str("We usually respond to quote request within 24 hours."))
         IF (jexc <> 0) THEN
-            QuoteHelper__m_emailUser_1__pO = 0
+            QuoteHelper__m_emailUser_1__pO__xQuoteRequest = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jr_str(CHR$(10) + CHR$(10) + "Thank You For Your Business."))
         IF (jexc <> 0) THEN
-            QuoteHelper__m_emailUser_1__pO = 0
+            QuoteHelper__m_emailUser_1__pO__xQuoteRequest = 0
             EXIT FUNCTION
         END IF
         l_userEmailTextBody = jm_toString_0((l_stringBuffer))
         IF (jexc <> 0) THEN
-            QuoteHelper__m_emailUser_1__pO = 0
+            QuoteHelper__m_emailUser_1__pO__xQuoteRequest = 0
             EXIT FUNCTION
         END IF
         l_basicEmailInfo = StoreEmailInfo__new_3(QuoteHelper__uget_storeFrontInterface((this)), (l_userEmailSubject), (l_userEmailTextBody))
         IF (jexc <> 0) THEN
-            QuoteHelper__m_emailUser_1__pO = 0
+            QuoteHelper__m_emailUser_1__pO__xQuoteRequest = 0
             EXIT FUNCTION
         END IF
         l_emailInfo = EmailInfo__new_1((l_basicEmailInfo))
         IF (jexc <> 0) THEN
-            QuoteHelper__m_emailUser_1__pO = 0
+            QuoteHelper__m_emailUser_1__pO__xQuoteRequest = 0
             EXIT FUNCTION
         END IF
         l_userEmailEventHandler = jm_getInstance_3__hOUO(UserEmailEventHandlerSingletons__s_getInstance_0, QuoteHelper__uget_abeClientInformation((this)), UserEmailEventNameData__sget_QUOTEREQUEST, (l_user))
         IF (jexc <> 0) THEN
-            QuoteHelper__m_emailUser_1__pO = 0
+            QuoteHelper__m_emailUser_1__pO__xQuoteRequest = 0
             EXIT FUNCTION
         END IF
         jdis = jm_receiveEmailInfo_2__hUO((l_userEmailEventHandler), UserEmailEventNameData__sget_QUOTEREQUEST, (l_emailInfo))
         IF (jexc <> 0) THEN
-            QuoteHelper__m_emailUser_1__pO = 0
+            QuoteHelper__m_emailUser_1__pO__xQuoteRequest = 0
             EXIT FUNCTION
         END IF
-    QuoteHelper__m_emailUser_1__pO = 0
+    QuoteHelper__m_emailUser_1__pO__xQuoteRequest = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION QuoteHelper__m_emailAdmins_1__pO&& (this AS _INTEGER64, p_quoteRequest AS _INTEGER64)
+FUNCTION QuoteHelper__m_emailAdmins_1__pO__xQuoteRequest&& (this AS _INTEGER64, p_quoteRequest AS _INTEGER64)
     DIM l_quoteRequest AS _INTEGER64
     DIM l_adminEmailSubject AS _INTEGER64
     DIM l_stringBuffer AS _INTEGER64
@@ -173,105 +173,105 @@ FUNCTION QuoteHelper__m_emailAdmins_1__pO&& (this AS _INTEGER64, p_quoteRequest 
         l_adminEmailSubject = jr_str("Quote Request")
         l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            QuoteHelper__m_emailAdmins_1__pO = 0
+            QuoteHelper__m_emailAdmins_1__pO__xQuoteRequest = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jr_str(CHR$(10) + "UserName: "))
         IF (jexc <> 0) THEN
-            QuoteHelper__m_emailAdmins_1__pO = 0
+            QuoteHelper__m_emailAdmins_1__pO__xQuoteRequest = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jm_getUserName_0((l_quoteRequest)))
         IF (jexc <> 0) THEN
-            QuoteHelper__m_emailAdmins_1__pO = 0
+            QuoteHelper__m_emailAdmins_1__pO__xQuoteRequest = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jr_str(CHR$(10) + "Project Info: " + CHR$(10)))
         IF (jexc <> 0) THEN
-            QuoteHelper__m_emailAdmins_1__pO = 0
+            QuoteHelper__m_emailAdmins_1__pO__xQuoteRequest = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jm_getProjectInfo_0((l_quoteRequest)))
         IF (jexc <> 0) THEN
-            QuoteHelper__m_emailAdmins_1__pO = 0
+            QuoteHelper__m_emailAdmins_1__pO__xQuoteRequest = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jr_str(CHR$(10) + "User Comments: " + CHR$(10)))
         IF (jexc <> 0) THEN
-            QuoteHelper__m_emailAdmins_1__pO = 0
+            QuoteHelper__m_emailAdmins_1__pO__xQuoteRequest = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jm_getUserComments_0((l_quoteRequest)))
         IF (jexc <> 0) THEN
-            QuoteHelper__m_emailAdmins_1__pO = 0
+            QuoteHelper__m_emailAdmins_1__pO__xQuoteRequest = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jr_str(CHR$(10) + "Budget: " + CHR$(10)))
         IF (jexc <> 0) THEN
-            QuoteHelper__m_emailAdmins_1__pO = 0
+            QuoteHelper__m_emailAdmins_1__pO__xQuoteRequest = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jm_getBudget_0((l_quoteRequest)))
         IF (jexc <> 0) THEN
-            QuoteHelper__m_emailAdmins_1__pO = 0
+            QuoteHelper__m_emailAdmins_1__pO__xQuoteRequest = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jr_str(CHR$(10) + "Time Frame: " + CHR$(10)))
         IF (jexc <> 0) THEN
-            QuoteHelper__m_emailAdmins_1__pO = 0
+            QuoteHelper__m_emailAdmins_1__pO__xQuoteRequest = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jm_getTimeFrame_0((l_quoteRequest)))
         IF (jexc <> 0) THEN
-            QuoteHelper__m_emailAdmins_1__pO = 0
+            QuoteHelper__m_emailAdmins_1__pO__xQuoteRequest = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jr_str(CHR$(10) + "Comments: " + CHR$(10)))
         IF (jexc <> 0) THEN
-            QuoteHelper__m_emailAdmins_1__pO = 0
+            QuoteHelper__m_emailAdmins_1__pO__xQuoteRequest = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jm_getComments_0((l_quoteRequest)))
         IF (jexc <> 0) THEN
-            QuoteHelper__m_emailAdmins_1__pO = 0
+            QuoteHelper__m_emailAdmins_1__pO__xQuoteRequest = 0
             EXIT FUNCTION
         END IF
         l_adminEmailTextBody = jm_toString_0((l_stringBuffer))
         IF (jexc <> 0) THEN
-            QuoteHelper__m_emailAdmins_1__pO = 0
+            QuoteHelper__m_emailAdmins_1__pO__xQuoteRequest = 0
             EXIT FUNCTION
         END IF
         l_basicEmailInfo = StoreEmailInfo__new_3(QuoteHelper__uget_storeFrontInterface((this)), (l_adminEmailSubject), (l_adminEmailTextBody))
         IF (jexc <> 0) THEN
-            QuoteHelper__m_emailAdmins_1__pO = 0
+            QuoteHelper__m_emailAdmins_1__pO__xQuoteRequest = 0
             EXIT FUNCTION
         END IF
         l_emailInfo = EmailInfo__new_1((l_basicEmailInfo))
         IF (jexc <> 0) THEN
-            QuoteHelper__m_emailAdmins_1__pO = 0
+            QuoteHelper__m_emailAdmins_1__pO__xQuoteRequest = 0
             EXIT FUNCTION
         END IF
         l_storeAdminUserEmailEventHandler = jm_getInstance_2__hOU(AdminUserEmailEventHandlerSingletons__s_getInstance_0, QuoteHelper__uget_abeClientInformation((this)), UserEmailEventNameData__sget_QUOTEREQUEST)
         IF (jexc <> 0) THEN
-            QuoteHelper__m_emailAdmins_1__pO = 0
+            QuoteHelper__m_emailAdmins_1__pO__xQuoteRequest = 0
             EXIT FUNCTION
         END IF
         l_adminUserEmailEventHandler = jm_getInstance_3__hUOO(StoreAdminUserEmailEventHandlerSingletons__s_getInstance_0, UserEmailEventNameData__sget_QUOTEREQUEST, QuoteHelper__uget_abeClientInformation((this)), QuoteHelper__uget_storeFrontInterface((this)))
         IF (jexc <> 0) THEN
-            QuoteHelper__m_emailAdmins_1__pO = 0
+            QuoteHelper__m_emailAdmins_1__pO__xQuoteRequest = 0
             EXIT FUNCTION
         END IF
         jdis = jm_receiveEmailInfo_2__hUO((l_storeAdminUserEmailEventHandler), UserEmailEventNameData__sget_QUOTEREQUEST, (l_emailInfo))
         IF (jexc <> 0) THEN
-            QuoteHelper__m_emailAdmins_1__pO = 0
+            QuoteHelper__m_emailAdmins_1__pO__xQuoteRequest = 0
             EXIT FUNCTION
         END IF
         jdis = jm_receiveEmailInfo_2__hUO((l_adminUserEmailEventHandler), UserEmailEventNameData__sget_QUOTEREQUEST, (l_emailInfo))
         IF (jexc <> 0) THEN
-            QuoteHelper__m_emailAdmins_1__pO = 0
+            QuoteHelper__m_emailAdmins_1__pO__xQuoteRequest = 0
             EXIT FUNCTION
         END IF
-    QuoteHelper__m_emailAdmins_1__pO = 0
+    QuoteHelper__m_emailAdmins_1__pO__xQuoteRequest = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION QuoteHelper__m_email_0&& (this AS _INTEGER64)
@@ -330,11 +330,11 @@ FUNCTION QuoteHelper__m_email_0&& (this AS _INTEGER64)
                 EXIT DO
             END IF
             IF (l_quoteRequest <> 0) THEN
-                jdis = jm_emailUser_1__hO((this), (l_quoteRequest))
+                jdis = jm_emailUser_1__hO__xQuoteRequest((this), (l_quoteRequest))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_emailAdmins_1__hO((this), (l_quoteRequest))
+                jdis = jm_emailAdmins_1__hO__xQuoteRequest((this), (l_quoteRequest))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF

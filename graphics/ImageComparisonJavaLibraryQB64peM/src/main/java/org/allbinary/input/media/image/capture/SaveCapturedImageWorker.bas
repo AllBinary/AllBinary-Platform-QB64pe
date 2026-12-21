@@ -81,31 +81,31 @@ FUNCTION SaveCapturedImageWorker__m_setRunning_1__pZ&& (this AS _INTEGER64, p_ru
     SaveCapturedImageWorker__m_setRunning_1__pZ = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SaveCapturedImageWorker__m_onCaptureEvent_1__pO&& (this AS _INTEGER64, p_capturedImageEvent AS _INTEGER64)
+FUNCTION SaveCapturedImageWorker__m_onCaptureEvent_1__pO__xCapturedImageWorkerResultsEvent&& (this AS _INTEGER64, p_capturedImageEvent AS _INTEGER64)
     DIM l_capturedImageEvent AS _INTEGER64
     l_capturedImageEvent = p_capturedImageEvent
-        jdis = jm_add_1__hO(SaveCapturedImageWorker__uget_capturedImageWorkerResultsEventVector((this)), (l_capturedImageEvent))
+        jdis = jm_add_1__hO__xCapturedImageWorkerResultsEvent(SaveCapturedImageWorker__uget_capturedImageWorkerResultsEventVector((this)), (l_capturedImageEvent))
         IF (jexc <> 0) THEN
-            SaveCapturedImageWorker__m_onCaptureEvent_1__pO = 0
+            SaveCapturedImageWorker__m_onCaptureEvent_1__pO__xCapturedImageWorkerResultsEvent = 0
             EXIT FUNCTION
         END IF
         jdis = jm_run_0((this))
         IF (jexc <> 0) THEN
-            SaveCapturedImageWorker__m_onCaptureEvent_1__pO = 0
+            SaveCapturedImageWorker__m_onCaptureEvent_1__pO__xCapturedImageWorkerResultsEvent = 0
             EXIT FUNCTION
         END IF
-    SaveCapturedImageWorker__m_onCaptureEvent_1__pO = 0
+    SaveCapturedImageWorker__m_onCaptureEvent_1__pO__xCapturedImageWorkerResultsEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SaveCapturedImageWorker__m_onEvent_1__pO&& (this AS _INTEGER64, p_allBinaryEventObject AS _INTEGER64)
+FUNCTION SaveCapturedImageWorker__m_onEvent_1__pO__xAllBinaryEventObject&& (this AS _INTEGER64, p_allBinaryEventObject AS _INTEGER64)
     DIM l_allBinaryEventObject AS _INTEGER64
     l_allBinaryEventObject = p_allBinaryEventObject
-        jdis = jm_onCaptureEvent_1__hO((this), (l_allBinaryEventObject))
+        jdis = jm_onCaptureEvent_1__hO__xCapturedImageWorkerResultsEvent((this), (l_allBinaryEventObject))
         IF (jexc <> 0) THEN
-            SaveCapturedImageWorker__m_onEvent_1__pO = 0
+            SaveCapturedImageWorker__m_onEvent_1__pO__xAllBinaryEventObject = 0
             EXIT FUNCTION
         END IF
-    SaveCapturedImageWorker__m_onEvent_1__pO = 0
+    SaveCapturedImageWorker__m_onEvent_1__pO__xAllBinaryEventObject = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SaveCapturedImageWorker__m_run_0&& (this AS _INTEGER64)
@@ -142,7 +142,7 @@ FUNCTION SaveCapturedImageWorker__m_run_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_remove_1__hO(SaveCapturedImageWorker__uget_capturedImageWorkerResultsEventVector((this)), (l_capturedImageWorkerResultsEvent))
+            jdis = jm_remove_1__hO__xCapturedImageWorkerResultsEvent(SaveCapturedImageWorker__uget_capturedImageWorkerResultsEventVector((this)), (l_capturedImageWorkerResultsEvent))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

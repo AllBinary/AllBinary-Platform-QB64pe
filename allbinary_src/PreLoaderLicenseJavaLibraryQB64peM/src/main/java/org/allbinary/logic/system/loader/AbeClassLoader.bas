@@ -194,7 +194,7 @@ FUNCTION AbeClassLoader__m_loadClass_2__pSZ&& (this AS _INTEGER64, p_name AS _IN
                         EXIT DO
                     END IF
                 END IF
-                l_myClass = AbeClassLoader__u_defineClass_4__hSAII((this), (l_name), (l_classBytes), 0, jr_alen((l_classBytes)))
+                l_myClass = AbeClassLoader__u_defineClass_4__hSAII__xString_byteA_int_int((this), (l_name), (l_classBytes), 0, jr_alen((l_classBytes)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -204,7 +204,7 @@ FUNCTION AbeClassLoader__m_loadClass_2__pSZ&& (this AS _INTEGER64, p_name AS _IN
                         EXIT DO
                     END IF
                 END IF
-                jdis = jm_put_2__hSO(AbeClassLoader__sget_classes, (l_name), (l_myClass))
+                jdis = jm_put_2__hSO__xString_Class(AbeClassLoader__sget_classes, (l_name), (l_myClass))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -214,7 +214,7 @@ FUNCTION AbeClassLoader__m_loadClass_2__pSZ&& (this AS _INTEGER64, p_name AS _IN
                     EXIT DO
                 END IF
             END IF
-            jdis = AbeClassLoader__u_resolveClass_1__hO((this), (l_myClass))
+            jdis = AbeClassLoader__u_resolveClass_1__hO__xClass((this), (l_myClass))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -270,7 +270,7 @@ FUNCTION AbeClassLoader__m_loadClassBytesFromFile_1__pS&& (this AS _INTEGER64, p
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_decrypted = jm_decrypt_2__hOS(AbeClassLoader__uget_abCryptUtil((this)), (l_in), AbeClassLoader__uget_key((this)))
+            l_decrypted = jm_decrypt_2__hOS__xFileInputStream_String(AbeClassLoader__uget_abCryptUtil((this)), (l_in), AbeClassLoader__uget_key((this)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -288,7 +288,7 @@ FUNCTION AbeClassLoader__m_loadClassBytesFromFile_1__pS&& (this AS _INTEGER64, p
                     EXIT FUNCTION
                 END IF
             END IF
-            jdis = jm_close_1__hO(StreamUtil__s_getInstance_0, (l_in))
+            jdis = jm_close_1__hO__xFileInputStream(StreamUtil__s_getInstance_0, (l_in))
             IF (jexc <> 0) THEN
                 AbeClassLoader__m_loadClassBytesFromFile_1__pS = 0
                 EXIT FUNCTION
@@ -396,7 +396,7 @@ FUNCTION AbeClassLoader__m_oldLoadClass_2__pSZ&& (this AS _INTEGER64, p_name AS 
                         EXIT DO
                     END IF
                 END IF
-                l_myClass = AbeClassLoader__u_defineClass_4__hSAII((this), (l_name), (l_classBytes), 0, jr_alen((l_classBytes)))
+                l_myClass = AbeClassLoader__u_defineClass_4__hSAII__xString_byteA_int_int((this), (l_name), (l_classBytes), 0, jr_alen((l_classBytes)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -406,7 +406,7 @@ FUNCTION AbeClassLoader__m_oldLoadClass_2__pSZ&& (this AS _INTEGER64, p_name AS 
                         EXIT DO
                     END IF
                 END IF
-                jdis = jm_put_2__hSO(AbeClassLoader__sget_classes, (l_name), (l_myClass))
+                jdis = jm_put_2__hSO__xString_Class(AbeClassLoader__sget_classes, (l_name), (l_myClass))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -418,7 +418,7 @@ FUNCTION AbeClassLoader__m_oldLoadClass_2__pSZ&& (this AS _INTEGER64, p_name AS 
                     END IF
                 END IF
             END IF
-            jdis = AbeClassLoader__u_resolveClass_1__hO((this), (l_myClass))
+            jdis = AbeClassLoader__u_resolveClass_1__hO__xClass((this), (l_myClass))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

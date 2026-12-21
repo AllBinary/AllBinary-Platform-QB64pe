@@ -124,7 +124,7 @@ FUNCTION GroupFactory__m_getNextGroupByName_1__pS&& (this AS _INTEGER64, p_name 
     GroupFactory__m_getNextGroupByName_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GroupFactory__m_init_2__pIA&& (this AS _INTEGER64, p_groups AS _INTEGER64, p_nameArray AS _INTEGER64)
+FUNCTION GroupFactory__m_init_2__pIA__xshort_StringA&& (this AS _INTEGER64, p_groups AS _INTEGER64, p_nameArray AS _INTEGER64)
     DIM l_groups AS _INTEGER64
     DIM l_nameArray AS _INTEGER64
     DIM l_stringMaker AS _INTEGER64
@@ -136,24 +136,24 @@ FUNCTION GroupFactory__m_init_2__pIA&& (this AS _INTEGER64, p_groups AS _INTEGER
     l_nameArray = p_nameArray
         l_stringMaker = StringMaker__new_0
         IF (jexc <> 0) THEN
-            GroupFactory__m_init_2__pIA = 0
+            GroupFactory__m_init_2__pIA__xshort_StringA = 0
             EXIT FUNCTION
         END IF
         l_stringUtil = StringUtil__s_getInstance_0
         IF (jexc <> 0) THEN
-            GroupFactory__m_init_2__pIA = 0
+            GroupFactory__m_init_2__pIA__xshort_StringA = 0
             EXIT FUNCTION
         END IF
         l_TEAM = jr_str("Team ")
         jdis = jm_clear_0(GroupFactory__uget_list((this)))
         IF (jexc <> 0) THEN
-            GroupFactory__m_init_2__pIA = 0
+            GroupFactory__m_init_2__pIA__xshort_StringA = 0
             EXIT FUNCTION
         END IF
         jdis = GroupFactory__uset_index((this), 0)
         l_size = jm_size_0(GroupFactory__uget_list((this)))
         IF (jexc <> 0) THEN
-            GroupFactory__m_init_2__pIA = 0
+            GroupFactory__m_init_2__pIA__xshort_StringA = 0
             EXIT FUNCTION
         END IF
         l_name = 0
@@ -174,17 +174,17 @@ FUNCTION GroupFactory__m_init_2__pIA&& (this AS _INTEGER64, p_groups AS _INTEGER
                     EXIT DO
                 END IF
             END IF
-            jdis = jm_add_1__hO(GroupFactory__uget_list((this)), Group__new_2((l_name), jr_i16((ji((l_size + 3))))))
+            jdis = jm_add_1__hO__xGroup(GroupFactory__uget_list((this)), Group__new_2((l_name), jr_i16((ji((l_size + 3))))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             l_size = ji((l_size + 1))
         LOOP
         IF (jexc <> 0) THEN
-            GroupFactory__m_init_2__pIA = 0
+            GroupFactory__m_init_2__pIA__xshort_StringA = 0
             EXIT FUNCTION
         END IF
-    GroupFactory__m_init_2__pIA = 0
+    GroupFactory__m_init_2__pIA__xshort_StringA = 0
     EXIT FUNCTION
 END FUNCTION
 

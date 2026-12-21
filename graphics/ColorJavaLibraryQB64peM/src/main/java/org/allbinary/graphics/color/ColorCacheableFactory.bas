@@ -52,12 +52,12 @@ FUNCTION ColorCacheableFactory__new_0&&
     ColorCacheableFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ColorCacheableFactory__m_getInstance_1__pO&& (this AS _INTEGER64, p_key AS _INTEGER64)
+FUNCTION ColorCacheableFactory__m_getInstance_1__pO__xAny&& (this AS _INTEGER64, p_key AS _INTEGER64)
     DIM l_key AS _INTEGER64
     l_key = p_key
-        ColorCacheableFactory__m_getInstance_1__pO = ColorCacheable__new_1((l_key))
+        ColorCacheableFactory__m_getInstance_1__pO__xAny = ColorCacheable__new_1((l_key))
         EXIT FUNCTION
-    ColorCacheableFactory__m_getInstance_1__pO = 0
+    ColorCacheableFactory__m_getInstance_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
 

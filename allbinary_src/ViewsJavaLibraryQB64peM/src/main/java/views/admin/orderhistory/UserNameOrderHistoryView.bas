@@ -101,7 +101,7 @@ FUNCTION UserNameOrderHistoryView__new_1&& (p_transformInfoInterface AS _INTEGER
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UserNameOrderHistoryView__m_addDomNodeInterfaces_0&& (this AS _INTEGER64)
-        jdis = jm_addDomNodeInterface_1__hO((this), (this))
+        jdis = jm_addDomNodeInterface_1__hO__xDomNodeInterface((this), (this))
         IF (jexc <> 0) THEN
             UserNameOrderHistoryView__m_addDomNodeInterfaces_0 = 0
             EXIT FUNCTION
@@ -143,7 +143,7 @@ FUNCTION UserNameOrderHistoryView__m_view_0&& (this AS _INTEGER64)
     UserNameOrderHistoryView__m_view_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION UserNameOrderHistoryView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION UserNameOrderHistoryView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_node AS _INTEGER64
     DIM l_orderHistoryEntity AS _INTEGER64
@@ -188,7 +188,7 @@ FUNCTION UserNameOrderHistoryView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_do
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_orderHistoryNode = jm_toXmlNode_1__hO((l_orderHistory), (l_document))
+                l_orderHistoryNode = jm_toXmlNode_1__hO__xDocument((l_orderHistory), (l_document))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -196,7 +196,7 @@ FUNCTION UserNameOrderHistoryView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_do
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO((l_orderHistory), (l_document)))
+                jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO__xDocument((l_orderHistory), (l_document)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -210,23 +210,23 @@ FUNCTION UserNameOrderHistoryView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_do
                     EXIT DO
                 END IF
             END IF
-            jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS((l_document), OrderHistoryData__sget_PREPROCESSINGNAME, OrderHistoryData__sget_PREPROCESSING))
+            jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), OrderHistoryData__sget_PREPROCESSINGNAME, OrderHistoryData__sget_PREPROCESSING))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS((l_document), OrderHistoryData__sget_PROCESSINGNAME, OrderHistoryData__sget_PROCESSING))
+            jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), OrderHistoryData__sget_PROCESSINGNAME, OrderHistoryData__sget_PROCESSING))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS((l_document), OrderHistoryData__sget_CANCELLEDNAME, OrderHistoryData__sget_CANCELLED))
+            jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), OrderHistoryData__sget_CANCELLEDNAME, OrderHistoryData__sget_CANCELLED))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS((l_document), OrderHistoryData__sget_PARTIALLYSHIPPEDNAME, OrderHistoryData__sget_PARTIALLYSHIPPED))
+            jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), OrderHistoryData__sget_PARTIALLYSHIPPEDNAME, OrderHistoryData__sget_PARTIALLYSHIPPED))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS((l_document), OrderHistoryData__sget_SHIPPEDNAME, OrderHistoryData__sget_SHIPPED))
+            jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), OrderHistoryData__sget_SHIPPEDNAME, OrderHistoryData__sget_SHIPPED))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -234,7 +234,7 @@ FUNCTION UserNameOrderHistoryView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_do
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            UserNameOrderHistoryView__m_toXmlNode_1__pO = l_node
+            UserNameOrderHistoryView__m_toXmlNode_1__pO__xDocument = l_node
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -244,18 +244,18 @@ FUNCTION UserNameOrderHistoryView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_do
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_XSLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(UserNameOrderHistoryView__uget_logUtil((this)), jgetf_FAILURE(UserNameOrderHistoryView__uget_commonStrings((this))), (this), jr_str("toXmlNode"), (l_e))
                 IF (jexc <> 0) THEN
-                    UserNameOrderHistoryView__m_toXmlNode_1__pO = 0
+                    UserNameOrderHistoryView__m_toXmlNode_1__pO__xDocument = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            UserNameOrderHistoryView__m_toXmlNode_1__pO = 0
+            UserNameOrderHistoryView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            UserNameOrderHistoryView__m_toXmlNode_1__pO = 0
+            UserNameOrderHistoryView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-    UserNameOrderHistoryView__m_toXmlNode_1__pO = 0
+    UserNameOrderHistoryView__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UserNameOrderHistoryView__m_isValid_0&& (this AS _INTEGER64)
@@ -281,12 +281,12 @@ FUNCTION UserNameOrderHistoryView__m_toValidationInfoDoc_0&& (this AS _INTEGER64
     UserNameOrderHistoryView__m_toValidationInfoDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION UserNameOrderHistoryView__m_toValidationInfoNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION UserNameOrderHistoryView__m_toValidationInfoNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-        UserNameOrderHistoryView__m_toValidationInfoNode_1__pO = 0
+        UserNameOrderHistoryView__m_toValidationInfoNode_1__pO__xDocument = 0
         EXIT FUNCTION
-    UserNameOrderHistoryView__m_toValidationInfoNode_1__pO = 0
+    UserNameOrderHistoryView__m_toValidationInfoNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UserNameOrderHistoryView__m_validationInfo_0&& (this AS _INTEGER64)

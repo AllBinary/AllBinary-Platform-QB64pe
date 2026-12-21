@@ -56,12 +56,12 @@ FUNCTION Unknown__new_1&& (p_data AS _INTEGER64)
     Unknown__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Unknown__m_compareTo_1__pO&& (this AS _INTEGER64, p_componentInterface AS _INTEGER64)
+FUNCTION Unknown__m_compareTo_1__pO__xHardwareComponentInterface&& (this AS _INTEGER64, p_componentInterface AS _INTEGER64)
     DIM l_componentInterface AS _INTEGER64
     l_componentInterface = p_componentInterface
-        Unknown__m_compareTo_1__pO = 1
+        Unknown__m_compareTo_1__pO__xHardwareComponentInterface = 1
         EXIT FUNCTION
-    Unknown__m_compareTo_1__pO = 0
+    Unknown__m_compareTo_1__pO__xHardwareComponentInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Unknown__m_toString_0&& (this AS _INTEGER64)

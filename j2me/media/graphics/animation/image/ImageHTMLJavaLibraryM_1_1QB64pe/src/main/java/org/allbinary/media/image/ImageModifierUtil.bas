@@ -74,7 +74,7 @@ FUNCTION ImageModifierUtil__s_getInstanceOrCreate_0&&
     ImageModifierUtil__s_getInstanceOrCreate_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageModifierUtil__m_setColor_4__pOOIO&& (this AS _INTEGER64, p_unusedOriginalImage AS _INTEGER64, p_image AS _INTEGER64, p_imageIndex AS _INTEGER64, p_basicColor AS _INTEGER64)
+FUNCTION ImageModifierUtil__m_setColor_4__pOOIO__xImage_Image_int_BasicColor&& (this AS _INTEGER64, p_unusedOriginalImage AS _INTEGER64, p_image AS _INTEGER64, p_imageIndex AS _INTEGER64, p_basicColor AS _INTEGER64)
     DIM l_unusedOriginalImage AS _INTEGER64
     DIM l_image AS _INTEGER64
     DIM l_imageIndex AS _INTEGER64
@@ -83,10 +83,10 @@ FUNCTION ImageModifierUtil__m_setColor_4__pOOIO&& (this AS _INTEGER64, p_unusedO
     l_image = p_image
     l_imageIndex = p_imageIndex
     l_basicColor = p_basicColor
-    ImageModifierUtil__m_setColor_4__pOOIO = 0
+    ImageModifierUtil__m_setColor_4__pOOIO__xImage_Image_int_BasicColor = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageModifierUtil__m_changeColor_4__pOOIO&& (this AS _INTEGER64, p_unusedOriginalImage AS _INTEGER64, p_image AS _INTEGER64, p_imageIndex AS _INTEGER64, p_basicColor AS _INTEGER64)
+FUNCTION ImageModifierUtil__m_changeColor_4__pOOIO__xImage_Image_int_BasicColor&& (this AS _INTEGER64, p_unusedOriginalImage AS _INTEGER64, p_image AS _INTEGER64, p_imageIndex AS _INTEGER64, p_basicColor AS _INTEGER64)
     DIM l_unusedOriginalImage AS _INTEGER64
     DIM l_image AS _INTEGER64
     DIM l_imageIndex AS _INTEGER64
@@ -95,10 +95,10 @@ FUNCTION ImageModifierUtil__m_changeColor_4__pOOIO&& (this AS _INTEGER64, p_unus
     l_image = p_image
     l_imageIndex = p_imageIndex
     l_basicColor = p_basicColor
-    ImageModifierUtil__m_changeColor_4__pOOIO = 0
+    ImageModifierUtil__m_changeColor_4__pOOIO__xImage_Image_int_BasicColor = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageModifierUtil__m_setAlpha_4__pOOII&& (this AS _INTEGER64, p_originalImage AS _INTEGER64, p_image AS _INTEGER64, p_imageIndex AS _INTEGER64, p_alpha AS _INTEGER64)
+FUNCTION ImageModifierUtil__m_setAlpha_4__pOOII__xImage_Image_int_int&& (this AS _INTEGER64, p_originalImage AS _INTEGER64, p_image AS _INTEGER64, p_imageIndex AS _INTEGER64, p_alpha AS _INTEGER64)
     DIM l_originalImage AS _INTEGER64
     DIM l_image AS _INTEGER64
     DIM l_imageIndex AS _INTEGER64
@@ -111,15 +111,15 @@ FUNCTION ImageModifierUtil__m_setAlpha_4__pOOII&& (this AS _INTEGER64, p_origina
     l_alpha = p_alpha
         l_alphaF = jd2f(jl2d((l_alpha)))
         l_alphaFloat = jd2f(jd((jf((l_alphaF)) / jf(jd(255.0#)))))
-        jdis = jm_setAlphaF_4__hOOID((this), (l_originalImage), (l_image), (l_imageIndex), (l_alphaFloat))
+        jdis = jm_setAlphaF_4__hOOID__xImage_Image_int_float((this), (l_originalImage), (l_image), (l_imageIndex), (l_alphaFloat))
         IF (jexc <> 0) THEN
-            ImageModifierUtil__m_setAlpha_4__pOOII = 0
+            ImageModifierUtil__m_setAlpha_4__pOOII__xImage_Image_int_int = 0
             EXIT FUNCTION
         END IF
-    ImageModifierUtil__m_setAlpha_4__pOOII = 0
+    ImageModifierUtil__m_setAlpha_4__pOOII__xImage_Image_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageModifierUtil__m_setAlphaF_4__pOOID&& (this AS _INTEGER64, p_originalImage AS _INTEGER64, p_image AS _INTEGER64, p_imageIndex AS _INTEGER64, p_alpha AS _INTEGER64)
+FUNCTION ImageModifierUtil__m_setAlphaF_4__pOOID__xImage_Image_int_float&& (this AS _INTEGER64, p_originalImage AS _INTEGER64, p_image AS _INTEGER64, p_imageIndex AS _INTEGER64, p_alpha AS _INTEGER64)
     DIM l_originalImage AS _INTEGER64
     DIM l_image AS _INTEGER64
     DIM l_imageIndex AS _INTEGER64
@@ -131,19 +131,19 @@ FUNCTION ImageModifierUtil__m_setAlphaF_4__pOOID&& (this AS _INTEGER64, p_origin
         IF (jr_aget(ImageModifierUtil__uget_alphaArray((this)), (l_imageIndex)) <> 0) THEN
             jdis = jr_aset(ImageModifierUtil__uget_alphaArray((this)), (l_imageIndex), 0)
             IF (jexc <> 0) THEN
-                ImageModifierUtil__m_setAlphaF_4__pOOID = 0
+                ImageModifierUtil__m_setAlphaF_4__pOOID__xImage_Image_int_float = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_setAlpha2_4__hOOID((this), (l_originalImage), (l_image), (l_imageIndex), (l_alpha))
+            jdis = jm_setAlpha2_4__hOOID__xImage_Image_int_float((this), (l_originalImage), (l_image), (l_imageIndex), (l_alpha))
             IF (jexc <> 0) THEN
-                ImageModifierUtil__m_setAlphaF_4__pOOID = 0
+                ImageModifierUtil__m_setAlphaF_4__pOOID__xImage_Image_int_float = 0
                 EXIT FUNCTION
             END IF
         END IF
-    ImageModifierUtil__m_setAlphaF_4__pOOID = 0
+    ImageModifierUtil__m_setAlphaF_4__pOOID__xImage_Image_int_float = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageModifierUtil__m_setAlpha2_4__pOOID&& (this AS _INTEGER64, p_originalImage AS _INTEGER64, p_image AS _INTEGER64, p_imageIndex AS _INTEGER64, p_alpha AS _INTEGER64)
+FUNCTION ImageModifierUtil__m_setAlpha2_4__pOOID__xImage_Image_int_float&& (this AS _INTEGER64, p_originalImage AS _INTEGER64, p_image AS _INTEGER64, p_imageIndex AS _INTEGER64, p_alpha AS _INTEGER64)
     DIM l_originalImage AS _INTEGER64
     DIM l_image AS _INTEGER64
     DIM l_imageIndex AS _INTEGER64
@@ -159,38 +159,38 @@ FUNCTION ImageModifierUtil__m_setAlpha2_4__pOOID&& (this AS _INTEGER64, p_origin
         l_htmlImage = l_image
         l_canvasImage = jm_getImage_0((l_htmlImage))
         IF (jexc <> 0) THEN
-            ImageModifierUtil__m_setAlpha2_4__pOOID = 0
+            ImageModifierUtil__m_setAlpha2_4__pOOID__xImage_Image_int_float = 0
             EXIT FUNCTION
         END IF
         l_originalPlaynImage = jm_getImage_0((l_originalImage))
         IF (jexc <> 0) THEN
-            ImageModifierUtil__m_setAlpha2_4__pOOID = 0
+            ImageModifierUtil__m_setAlpha2_4__pOOID__xImage_Image_int_float = 0
             EXIT FUNCTION
         END IF
         l_canvas = jm_canvas_0((l_canvasImage))
         IF (jexc <> 0) THEN
-            ImageModifierUtil__m_setAlpha2_4__pOOID = 0
+            ImageModifierUtil__m_setAlpha2_4__pOOID__xImage_Image_int_float = 0
             EXIT FUNCTION
         END IF
         jdis = jm_clear_0((l_canvas))
         IF (jexc <> 0) THEN
-            ImageModifierUtil__m_setAlpha2_4__pOOID = 0
+            ImageModifierUtil__m_setAlpha2_4__pOOID__xImage_Image_int_float = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setAlpha_1__hD((l_canvas), (l_alpha))
         IF (jexc <> 0) THEN
-            ImageModifierUtil__m_setAlpha2_4__pOOID = 0
+            ImageModifierUtil__m_setAlpha2_4__pOOID__xImage_Image_int_float = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_drawImage_3__hOII((l_canvas), (l_originalPlaynImage), 0, 0)
+        jdis = jm_drawImage_3__hOII__xImage_int_int((l_canvas), (l_originalPlaynImage), 0, 0)
         IF (jexc <> 0) THEN
-            ImageModifierUtil__m_setAlpha2_4__pOOID = 0
+            ImageModifierUtil__m_setAlpha2_4__pOOID__xImage_Image_int_float = 0
             EXIT FUNCTION
         END IF
-    ImageModifierUtil__m_setAlpha2_4__pOOID = 0
+    ImageModifierUtil__m_setAlpha2_4__pOOID__xImage_Image_int_float = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageModifierUtil__m_setAlpha3_2__pOD&& (this AS _INTEGER64, p_image AS _INTEGER64, p_alpha AS _INTEGER64)
+FUNCTION ImageModifierUtil__m_setAlpha3_2__pOD__xImage_float&& (this AS _INTEGER64, p_image AS _INTEGER64, p_alpha AS _INTEGER64)
     DIM l_image AS _INTEGER64
     DIM l_alpha AS _INTEGER64
     DIM l_alphaF AS _INTEGER64
@@ -205,48 +205,48 @@ FUNCTION ImageModifierUtil__m_setAlpha3_2__pOD&& (this AS _INTEGER64, p_image AS
         l_htmlImage = l_image
         l_canvasImage = jm_getImage_0((l_htmlImage))
         IF (jexc <> 0) THEN
-            ImageModifierUtil__m_setAlpha3_2__pOD = 0
+            ImageModifierUtil__m_setAlpha3_2__pOD__xImage_float = 0
             EXIT FUNCTION
         END IF
         l_canvas = jm_canvas_0((l_canvasImage))
         IF (jexc <> 0) THEN
-            ImageModifierUtil__m_setAlpha3_2__pOD = 0
+            ImageModifierUtil__m_setAlpha3_2__pOD__xImage_float = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setAlpha_1__hD((l_canvas), (l_alphaFloat))
         IF (jexc <> 0) THEN
-            ImageModifierUtil__m_setAlpha3_2__pOD = 0
+            ImageModifierUtil__m_setAlpha3_2__pOD__xImage_float = 0
             EXIT FUNCTION
         END IF
-    ImageModifierUtil__m_setAlpha3_2__pOD = 0
+    ImageModifierUtil__m_setAlpha3_2__pOD__xImage_float = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageModifierUtil__m_getImageArray_1__pA&& (this AS _INTEGER64, p_originalImageArray AS _INTEGER64)
+FUNCTION ImageModifierUtil__m_getImageArray_1__pA__xImageA&& (this AS _INTEGER64, p_originalImageArray AS _INTEGER64)
     DIM l_originalImageArray AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_imageArray AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N79854 AS _INTEGER64
+    DIM jfirst_N79889 AS _INTEGER64
     l_originalImageArray = p_originalImageArray
         l_size = jr_alen((l_originalImageArray))
         jdis = ImageModifierUtil__uset_alphaArray((this), jr_newArray((l_size)))
         IF (jexc <> 0) THEN
-            ImageModifierUtil__m_getImageArray_1__pA = 0
+            ImageModifierUtil__m_getImageArray_1__pA__xImageA = 0
             EXIT FUNCTION
         END IF
         l_imageArray = jr_newArray((l_size))
         IF (jexc <> 0) THEN
-            ImageModifierUtil__m_getImageArray_1__pA = 0
+            ImageModifierUtil__m_getImageArray_1__pA__xImageA = 0
             EXIT FUNCTION
         END IF
         
             l_index = 0
-            jfirst_N79854 = -1
+            jfirst_N79889 = -1
             DO
-                IF (NOT jfirst_N79854) THEN
+                IF (NOT jfirst_N79889) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N79854 = 0
+                jfirst_N79889 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -260,15 +260,15 @@ FUNCTION ImageModifierUtil__m_getImageArray_1__pA&& (this AS _INTEGER64, p_origi
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            ImageModifierUtil__m_getImageArray_1__pA = 0
+            ImageModifierUtil__m_getImageArray_1__pA__xImageA = 0
             EXIT FUNCTION
         END IF
-        ImageModifierUtil__m_getImageArray_1__pA = l_imageArray
+        ImageModifierUtil__m_getImageArray_1__pA__xImageA = l_imageArray
         EXIT FUNCTION
-    ImageModifierUtil__m_getImageArray_1__pA = 0
+    ImageModifierUtil__m_getImageArray_1__pA__xImageA = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageModifierUtil__m_handleImage_3__pAIO&& (this AS _INTEGER64, p_imageArray AS _INTEGER64, p_index AS _INTEGER64, p_image AS _INTEGER64)
+FUNCTION ImageModifierUtil__m_handleImage_3__pAIO__xImageA_int_Image&& (this AS _INTEGER64, p_imageArray AS _INTEGER64, p_index AS _INTEGER64, p_image AS _INTEGER64)
     DIM l_imageArray AS _INTEGER64
     DIM l_index AS _INTEGER64
     DIM l_image AS _INTEGER64
@@ -279,39 +279,39 @@ FUNCTION ImageModifierUtil__m_handleImage_3__pAIO&& (this AS _INTEGER64, p_image
     l_image = p_image
         l_image3 = jm_getImage_0((l_image))
         IF (jexc <> 0) THEN
-            ImageModifierUtil__m_handleImage_3__pAIO = 0
+            ImageModifierUtil__m_handleImage_3__pAIO__xImageA_int_Image = 0
             EXIT FUNCTION
         END IF
         IF (l_image3 <> 0) THEN
             IF (((jm_isReady_0((l_image3)) <> 0) _ORELSE (jladd(jm_width_0((l_image3)), jm_height_0((l_image3))) <= 0)) _ORELSE (jm_getName_0((l_image)) = jgetf_FROM_DATA(ImageModifierUtil__uget_resourceCallbackStrings((this))))) THEN
-                jdis = jm_copy_4__hAIOO((this), (l_imageArray), (l_index), (l_image), (l_image3))
+                jdis = jm_copy_4__hAIOO__xImageA_int_Image_Image((this), (l_imageArray), (l_index), (l_image), (l_image3))
                 IF (jexc <> 0) THEN
-                    ImageModifierUtil__m_handleImage_3__pAIO = 0
+                    ImageModifierUtil__m_handleImage_3__pAIO__xImageA_int_Image = 0
                     EXIT FUNCTION
                 END IF
             ELSE
                 l_callback = ImageModifierUtil_1__new_5((this), (l_image), (l_imageArray), (l_index), (l_image3))
                 IF (jexc <> 0) THEN
-                    ImageModifierUtil__m_handleImage_3__pAIO = 0
+                    ImageModifierUtil__m_handleImage_3__pAIO__xImageA_int_Image = 0
                     EXIT FUNCTION
                 END IF
-                jdis = jm_addCallback_1__hO((l_image3), (l_callback))
+                jdis = jm_addCallback_1__hO__xCallback((l_image3), (l_callback))
                 IF (jexc <> 0) THEN
-                    ImageModifierUtil__m_handleImage_3__pAIO = 0
+                    ImageModifierUtil__m_handleImage_3__pAIO__xImageA_int_Image = 0
                     EXIT FUNCTION
                 END IF
             END IF
         ELSE
             jdis = jm_putF_3__hSOS(ImageModifierUtil__uget_logUtil((this)), jr_concat(jgetf_NULL(ImageModifierUtil__uget_resourceCallbackStrings((this))), jr_strOfBool(jm_isMutable_0((l_image)))), (this), jgetf_HANDLE_IMAGE(ImageModifierUtil__uget_resourceCallbackStrings((this))))
             IF (jexc <> 0) THEN
-                ImageModifierUtil__m_handleImage_3__pAIO = 0
+                ImageModifierUtil__m_handleImage_3__pAIO__xImageA_int_Image = 0
                 EXIT FUNCTION
             END IF
         END IF
-    ImageModifierUtil__m_handleImage_3__pAIO = 0
+    ImageModifierUtil__m_handleImage_3__pAIO__xImageA_int_Image = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageModifierUtil__m_copy_4__pAIOO&& (this AS _INTEGER64, p_imageArray AS _INTEGER64, p_index AS _INTEGER64, p_image AS _INTEGER64, p_image3 AS _INTEGER64)
+FUNCTION ImageModifierUtil__m_copy_4__pAIOO__xImageA_int_Image_playn_core_Image&& (this AS _INTEGER64, p_imageArray AS _INTEGER64, p_index AS _INTEGER64, p_image AS _INTEGER64, p_image3 AS _INTEGER64)
     DIM l_imageArray AS _INTEGER64
     DIM l_index AS _INTEGER64
     DIM l_image AS _INTEGER64
@@ -332,7 +332,7 @@ FUNCTION ImageModifierUtil__m_copy_4__pAIOO&& (this AS _INTEGER64, p_imageArray 
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_drawImage_4__hOIII((l_graphics), (l_image), 0, 0, Anchor__sget_TOP_LEFT)
+            jdis = jm_drawImage_4__hOIII__xImage_int_int_int((l_graphics), (l_image), 0, 0, Anchor__sget_TOP_LEFT)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -347,30 +347,30 @@ FUNCTION ImageModifierUtil__m_copy_4__pAIOO&& (this AS _INTEGER64, p_imageArray 
             jexc = 0
             jdis = jm_putF_3__hSOS(ImageModifierUtil__uget_logUtil((this)), jr_concat(jgetf_EXCEPTION_LABEL(ImageModifierUtil__uget_commonStrings((this))), jgetf_DONE(ImageModifierUtil__uget_resourceCallbackStrings((this)))), (this), jgetf_HANDLE_IMAGE(ImageModifierUtil__uget_resourceCallbackStrings((this))))
             IF (jexc <> 0) THEN
-                ImageModifierUtil__m_copy_4__pAIOO = 0
+                ImageModifierUtil__m_copy_4__pAIOO__xImageA_int_Image_playn_core_Image = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            ImageModifierUtil__m_copy_4__pAIOO = 0
+            ImageModifierUtil__m_copy_4__pAIOO__xImageA_int_Image_playn_core_Image = 0
             EXIT FUNCTION
         END IF
-    ImageModifierUtil__m_copy_4__pAIOO = 0
+    ImageModifierUtil__m_copy_4__pAIOO__xImageA_int_Image_playn_core_Image = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageModifierUtil__m_reset_0&& (this AS _INTEGER64)
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N81732 AS _INTEGER64
+    DIM jfirst_N81767 AS _INTEGER64
         l_size = jr_alen(ImageModifierUtil__uget_alphaArray((this)))
         
             l_index = 0
-            jfirst_N81732 = -1
+            jfirst_N81767 = -1
             DO
-                IF (NOT jfirst_N81732) THEN
+                IF (NOT jfirst_N81767) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N81732 = 0
+                jfirst_N81767 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -418,43 +418,43 @@ FUNCTION ImageModifierUtil_1__new_5&& (p_jouter AS _INTEGER64, p_c_image AS _INT
     ImageModifierUtil_1__new_5 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageModifierUtil_1__m_onSuccess_1__pO&& (this AS _INTEGER64, p_resource AS _INTEGER64)
+FUNCTION ImageModifierUtil_1__m_onSuccess_1__pO__xAny&& (this AS _INTEGER64, p_resource AS _INTEGER64)
     DIM l_resource AS _INTEGER64
     DIM l_logUtil AS _INTEGER64
     l_resource = p_resource
                         l_logUtil = LogUtil__s_getInstance_0
                         IF (jexc <> 0) THEN
-                            ImageModifierUtil_1__m_onSuccess_1__pO = 0
+                            ImageModifierUtil_1__m_onSuccess_1__pO__xAny = 0
                             EXIT FUNCTION
                         END IF
                         jdis = jm_putF_3__hSOS((l_logUtil), jr_concat(jgetf_DONE(ImageModifierUtil_1__uget_resourceCallbackStrings((this))), jm_getName_0(ImageModifierUtil_1__uget_c_image((this)))), (this), jgetf_HANDLE_IMAGE(ImageModifierUtil_1__uget_resourceCallbackStrings((this))))
                         IF (jexc <> 0) THEN
-                            ImageModifierUtil_1__m_onSuccess_1__pO = 0
+                            ImageModifierUtil_1__m_onSuccess_1__pO__xAny = 0
                             EXIT FUNCTION
                         END IF
-                        jdis = ImageModifierUtil_1__u_copy_4__hAIOO((this), ImageModifierUtil_1__uget_c_imageArray((this)), ImageModifierUtil_1__uget_c_index((this)), ImageModifierUtil_1__uget_c_image((this)), ImageModifierUtil_1__uget_c_image3((this)))
+                        jdis = ImageModifierUtil_1__u_copy_4__hAIOO__xImageA_int_Image_Image((this), ImageModifierUtil_1__uget_c_imageArray((this)), ImageModifierUtil_1__uget_c_index((this)), ImageModifierUtil_1__uget_c_image((this)), ImageModifierUtil_1__uget_c_image3((this)))
                         IF (jexc <> 0) THEN
-                            ImageModifierUtil_1__m_onSuccess_1__pO = 0
+                            ImageModifierUtil_1__m_onSuccess_1__pO__xAny = 0
                             EXIT FUNCTION
                         END IF
-    ImageModifierUtil_1__m_onSuccess_1__pO = 0
+    ImageModifierUtil_1__m_onSuccess_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageModifierUtil_1__m_onFailure_1__pO&& (this AS _INTEGER64, p_e AS _INTEGER64)
+FUNCTION ImageModifierUtil_1__m_onFailure_1__pO__xThrowable&& (this AS _INTEGER64, p_e AS _INTEGER64)
     DIM l_e AS _INTEGER64
     DIM l_logUtil AS _INTEGER64
     l_e = p_e
                         l_logUtil = LogUtil__s_getInstance_0
                         IF (jexc <> 0) THEN
-                            ImageModifierUtil_1__m_onFailure_1__pO = 0
+                            ImageModifierUtil_1__m_onFailure_1__pO__xThrowable = 0
                             EXIT FUNCTION
                         END IF
                         jdis = jm_putF_3__hSOS((l_logUtil), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jgetf_EXCEPTION_LABEL(ImageModifierUtil_1__uget_commonStrings((this)))), jgetf_ERROR(ImageModifierUtil_1__uget_resourceCallbackStrings((this)))), jm_getName_0(ImageModifierUtil_1__uget_c_image((this))))), (this), jgetf_HANDLE_IMAGE(ImageModifierUtil_1__uget_resourceCallbackStrings((this))))
                         IF (jexc <> 0) THEN
-                            ImageModifierUtil_1__m_onFailure_1__pO = 0
+                            ImageModifierUtil_1__m_onFailure_1__pO__xThrowable = 0
                             EXIT FUNCTION
                         END IF
-    ImageModifierUtil_1__m_onFailure_1__pO = 0
+    ImageModifierUtil_1__m_onFailure_1__pO__xThrowable = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -131,25 +131,25 @@ FUNCTION RTSPlayerGameInput__new_7&& (p_gameCanvas AS _INTEGER64, p_inputList AS
     RTSPlayerGameInput__new_7 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSPlayerGameInput__m_setAllBinaryGameLayerManager_1__pO&& (this AS _INTEGER64, p_allBinaryGameLayerManager AS _INTEGER64)
+FUNCTION RTSPlayerGameInput__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager&& (this AS _INTEGER64, p_allBinaryGameLayerManager AS _INTEGER64)
     DIM l_allBinaryGameLayerManager AS _INTEGER64
     l_allBinaryGameLayerManager = p_allBinaryGameLayerManager
-        jdis = jm_setAllBinaryGameLayerManager_1__hO(RTSPlayerGameInput__uget_selectedRTSLayerPlayerGameInput((this)), (l_allBinaryGameLayerManager))
+        jdis = jm_setAllBinaryGameLayerManager_1__hO__xAllBinaryGameLayerManager(RTSPlayerGameInput__uget_selectedRTSLayerPlayerGameInput((this)), (l_allBinaryGameLayerManager))
         IF (jexc <> 0) THEN
-            RTSPlayerGameInput__m_setAllBinaryGameLayerManager_1__pO = 0
+            RTSPlayerGameInput__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager = 0
             EXIT FUNCTION
         END IF
         IF (RTSPlayerGameInput__uget_selectedRtsFormInput((this)) <> NullRTSFormInputFactory__s_getInstance_0) THEN
-            jdis = jm_setAllBinaryGameLayerManager_1__hO(RTSPlayerGameInput__uget_selectedRtsFormInput((this)), (l_allBinaryGameLayerManager))
+            jdis = jm_setAllBinaryGameLayerManager_1__hO__xAllBinaryGameLayerManager(RTSPlayerGameInput__uget_selectedRtsFormInput((this)), (l_allBinaryGameLayerManager))
             IF (jexc <> 0) THEN
-                RTSPlayerGameInput__m_setAllBinaryGameLayerManager_1__pO = 0
+                RTSPlayerGameInput__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager = 0
                 EXIT FUNCTION
             END IF
         END IF
-    RTSPlayerGameInput__m_setAllBinaryGameLayerManager_1__pO = 0
+    RTSPlayerGameInput__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSPlayerGameInput__m_onDisplayChangeEvent_1__pO&& (this AS _INTEGER64, p_displayChangeEvent AS _INTEGER64)
+FUNCTION RTSPlayerGameInput__m_onDisplayChangeEvent_1__pO__xDisplayChangeEvent&& (this AS _INTEGER64, p_displayChangeEvent AS _INTEGER64)
     DIM l_displayChangeEvent AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_displayChangeEvent = p_displayChangeEvent
@@ -169,15 +169,15 @@ FUNCTION RTSPlayerGameInput__m_onDisplayChangeEvent_1__pO&& (this AS _INTEGER64,
             jexc = 0
             jdis = jm_put_4__hSOSU(RTSPlayerGameInput__uget_logUtil((this)), jgetf_EXCEPTION(RTSPlayerGameInput__uget_commonStrings((this))), (this), jr_str("onDisplayChangeEvent"), (l_e))
             IF (jexc <> 0) THEN
-                RTSPlayerGameInput__m_onDisplayChangeEvent_1__pO = 0
+                RTSPlayerGameInput__m_onDisplayChangeEvent_1__pO__xDisplayChangeEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            RTSPlayerGameInput__m_onDisplayChangeEvent_1__pO = 0
+            RTSPlayerGameInput__m_onDisplayChangeEvent_1__pO__xDisplayChangeEvent = 0
             EXIT FUNCTION
         END IF
-    RTSPlayerGameInput__m_onDisplayChangeEvent_1__pO = 0
+    RTSPlayerGameInput__m_onDisplayChangeEvent_1__pO__xDisplayChangeEvent = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RTSPlayerGameInput__m_left_0&& (this AS _INTEGER64)
@@ -267,7 +267,7 @@ FUNCTION RTSPlayerGameInput__m_initInputProcessors_0&& (this AS _INTEGER64)
     RTSPlayerGameInput__m_initInputProcessors_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSPlayerGameInput__m_processInput_1__pO&& (this AS _INTEGER64, p_layerManager AS _INTEGER64)
+FUNCTION RTSPlayerGameInput__m_processInput_1__pO__xAllBinaryLayerManager&& (this AS _INTEGER64, p_layerManager AS _INTEGER64)
     DIM l_layerManager AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_key AS _INTEGER64
@@ -277,7 +277,7 @@ FUNCTION RTSPlayerGameInput__m_processInput_1__pO&& (this AS _INTEGER64, p_layer
     DIM l_e AS _INTEGER64
     l_layerManager = p_layerManager
         DO
-            jdis = jm_processMotionInput_1__hO((this), (l_layerManager))
+            jdis = jm_processMotionInput_1__hO__xAllBinaryLayerManager((this), (l_layerManager))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -313,11 +313,11 @@ FUNCTION RTSPlayerGameInput__m_processInput_1__pO&& (this AS _INTEGER64, p_layer
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_processEvent_2__hOO(jr_aget(RTSPlayerGameInput__uget_inputProcessorArray((this)), (l_key)), (l_layerManager), (l_gameKeyEvent))
+                jdis = jm_processEvent_2__hOO__xAllBinaryLayerManager_GameKeyEvent(jr_aget(RTSPlayerGameInput__uget_inputProcessorArray((this)), (l_key)), (l_layerManager), (l_gameKeyEvent))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_processEvent_2__hOO(jr_aget(RTSPlayerGameInput__uget_removeInputProcessorArray((this)), (l_key)), (l_layerManager), (l_gameKeyEvent))
+                jdis = jm_processEvent_2__hOO__xAllBinaryLayerManager_GameKeyEvent(jr_aget(RTSPlayerGameInput__uget_removeInputProcessorArray((this)), (l_key)), (l_layerManager), (l_gameKeyEvent))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -343,24 +343,24 @@ FUNCTION RTSPlayerGameInput__m_processInput_1__pO&& (this AS _INTEGER64, p_layer
             jexc = 0
             jdis = jm_put_4__hSOSU(RTSPlayerGameInput__uget_logUtil((this)), jgetf_EXCEPTION(RTSPlayerGameInput__uget_commonStrings((this))), (this), jgetf_PROCESS_INPUT(RTSPlayerGameInput__uget_gameInputStrings((this))), (l_e))
             IF (jexc <> 0) THEN
-                RTSPlayerGameInput__m_processInput_1__pO = 0
+                RTSPlayerGameInput__m_processInput_1__pO__xAllBinaryLayerManager = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            RTSPlayerGameInput__m_processInput_1__pO = 0
+            RTSPlayerGameInput__m_processInput_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
-    RTSPlayerGameInput__m_processInput_1__pO = 0
+    RTSPlayerGameInput__m_processInput_1__pO__xAllBinaryLayerManager = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSPlayerGameInput__m_processMotionInput_1__pO&& (this AS _INTEGER64, p_layerManager AS _INTEGER64)
+FUNCTION RTSPlayerGameInput__m_processMotionInput_1__pO__xAllBinaryLayerManager&& (this AS _INTEGER64, p_layerManager AS _INTEGER64)
     DIM l_layerManager AS _INTEGER64
     l_layerManager = p_layerManager
-    RTSPlayerGameInput__m_processMotionInput_1__pO = 0
+    RTSPlayerGameInput__m_processMotionInput_1__pO__xAllBinaryLayerManager = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSPlayerGameInput__m_select_1__pO&& (this AS _INTEGER64, p_motionGestureEvent AS _INTEGER64)
+FUNCTION RTSPlayerGameInput__m_select_1__pO__xMotionGestureEvent&& (this AS _INTEGER64, p_motionGestureEvent AS _INTEGER64)
     DIM l_motionGestureEvent AS _INTEGER64
     DIM l_point AS _INTEGER64
     DIM l_geographicMapCompositeInterface AS _INTEGER64
@@ -375,98 +375,98 @@ FUNCTION RTSPlayerGameInput__m_select_1__pO&& (this AS _INTEGER64, p_motionGestu
     l_motionGestureEvent = p_motionGestureEvent
         l_point = jm_getCurrentPoint_0((l_motionGestureEvent))
         IF (jexc <> 0) THEN
-            RTSPlayerGameInput__m_select_1__pO = 0
+            RTSPlayerGameInput__m_select_1__pO__xMotionGestureEvent = 0
             EXIT FUNCTION
         END IF
         l_geographicMapCompositeInterface = jm_getLayerManager_0(RTSPlayerGameInput__uget_gameCanvas((this)))
         IF (jexc <> 0) THEN
-            RTSPlayerGameInput__m_select_1__pO = 0
+            RTSPlayerGameInput__m_select_1__pO__xMotionGestureEvent = 0
             EXIT FUNCTION
         END IF
         l_geographicMapInterface = jr_aget(jm_getGeographicMapInterface_0((l_geographicMapCompositeInterface)), 0)
         IF (jexc <> 0) THEN
-            RTSPlayerGameInput__m_select_1__pO = 0
+            RTSPlayerGameInput__m_select_1__pO__xMotionGestureEvent = 0
             EXIT FUNCTION
         END IF
         l_allBinaryTiledLayer = jm_getAllBinaryTiledLayer_0((l_geographicMapInterface))
         IF (jexc <> 0) THEN
-            RTSPlayerGameInput__m_select_1__pO = 0
+            RTSPlayerGameInput__m_select_1__pO__xMotionGestureEvent = 0
             EXIT FUNCTION
         END IF
         l_x = ji((jm_getX_0((l_point)) + jm_getXP_0((l_allBinaryTiledLayer))))
         IF (jexc <> 0) THEN
-            RTSPlayerGameInput__m_select_1__pO = 0
+            RTSPlayerGameInput__m_select_1__pO__xMotionGestureEvent = 0
             EXIT FUNCTION
         END IF
         l_y = ji((jm_getY_0((l_point)) + jm_getYP_0((l_allBinaryTiledLayer))))
         IF (jexc <> 0) THEN
-            RTSPlayerGameInput__m_select_1__pO = 0
+            RTSPlayerGameInput__m_select_1__pO__xMotionGestureEvent = 0
             EXIT FUNCTION
         END IF
         l_geographicMapCellPosition = jm_getCellPositionAtXYNoThrow_2__hII((l_geographicMapInterface), (l_x), (l_y))
         IF (jexc <> 0) THEN
-            RTSPlayerGameInput__m_select_1__pO = 0
+            RTSPlayerGameInput__m_select_1__pO__xMotionGestureEvent = 0
             EXIT FUNCTION
         END IF
         IF (l_geographicMapCellPosition <> SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION) THEN
             jdis = jm_add_1__hU(SecondaryPlayerQueueFactory__s_getInstance_0, SelectSound__s_getInstance_0)
             IF (jexc <> 0) THEN
-                RTSPlayerGameInput__m_select_1__pO = 0
+                RTSPlayerGameInput__m_select_1__pO__xMotionGestureEvent = 0
                 EXIT FUNCTION
             END IF
-            l_layer = jm_getLayerInterface_1__hO(RTSPlayerGameInput__uget_layerPositionFinderInterface((this)), (l_geographicMapCellPosition))
+            l_layer = jm_getLayerInterface_1__hO__xGeographicMapCellPosition(RTSPlayerGameInput__uget_layerPositionFinderInterface((this)), (l_geographicMapCellPosition))
             IF (jexc <> 0) THEN
-                RTSPlayerGameInput__m_select_1__pO = 0
+                RTSPlayerGameInput__m_select_1__pO__xMotionGestureEvent = 0
                 EXIT FUNCTION
             END IF
             IF (l_layer = AllBinaryLayer__sget_NULL_ALLBINARY_LAYER) THEN
                 l_layer = CollidableDestroyableDamageableLayer__s_getNullInstance_0
                 IF (jexc <> 0) THEN
-                    RTSPlayerGameInput__m_select_1__pO = 0
+                    RTSPlayerGameInput__m_select_1__pO__xMotionGestureEvent = 0
                     EXIT FUNCTION
                 END IF
             ELSE
                 l_geographicMapCellPosition = jm_getCellPositionAtXY_2__hII((l_geographicMapInterface), jm_getXP_0((l_layer)), jm_getYP_0((l_layer)))
                 IF (jexc <> 0) THEN
-                    RTSPlayerGameInput__m_select_1__pO = 0
+                    RTSPlayerGameInput__m_select_1__pO__xMotionGestureEvent = 0
                     EXIT FUNCTION
                 END IF
             END IF
             l_foundRTSLayer = l_layer
-            jdis = jm_setSelectedRTSLayer_2__hOO((this), (l_foundRTSLayer), (l_geographicMapCellPosition))
+            jdis = jm_setSelectedRTSLayer_2__hOO__xCollidableDestroyableDamageableLayer_GeographicMapCellPosition((this), (l_foundRTSLayer), (l_geographicMapCellPosition))
             IF (jexc <> 0) THEN
-                RTSPlayerGameInput__m_select_1__pO = 0
+                RTSPlayerGameInput__m_select_1__pO__xMotionGestureEvent = 0
                 EXIT FUNCTION
             END IF
         ELSE
             l_commonLabels = CommonLabels__s_getInstance_0
             IF (jexc <> 0) THEN
-                RTSPlayerGameInput__m_select_1__pO = 0
+                RTSPlayerGameInput__m_select_1__pO__xMotionGestureEvent = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_putF_3__hSOS(RTSPlayerGameInput__uget_logUtil((this)), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("Off Of Map -")), jgetf_WIDTH_LABEL((l_commonLabels))), jm_getWidth_0((l_allBinaryTiledLayer))), jgetf_HEIGHT_LABEL((l_commonLabels))), jm_getHeight_0((l_allBinaryTiledLayer)))), (this), jr_str("select"))
             IF (jexc <> 0) THEN
-                RTSPlayerGameInput__m_select_1__pO = 0
+                RTSPlayerGameInput__m_select_1__pO__xMotionGestureEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
-    RTSPlayerGameInput__m_select_1__pO = 0
+    RTSPlayerGameInput__m_select_1__pO__xMotionGestureEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSPlayerGameInput__m_setSelectedRTSLayer_2__pOO&& (this AS _INTEGER64, p_rtsLayer AS _INTEGER64, p_geographicMapCellPosition AS _INTEGER64)
+FUNCTION RTSPlayerGameInput__m_setSelectedRTSLayer_2__pOO__xCollidableDestroyableDamageableLayer_GeographicMapCellPosition&& (this AS _INTEGER64, p_rtsLayer AS _INTEGER64, p_geographicMapCellPosition AS _INTEGER64)
     DIM l_rtsLayer AS _INTEGER64
     DIM l_geographicMapCellPosition AS _INTEGER64
     l_rtsLayer = p_rtsLayer
     l_geographicMapCellPosition = p_geographicMapCellPosition
-        jdis = jm_setSelectedRTSLayer_1__hO(jm_getSelectedBuildingPlayerGameInput_0((this)), (l_rtsLayer))
+        jdis = jm_setSelectedRTSLayer_1__hO__xCollidableDestroyableDamageableLayer(jm_getSelectedBuildingPlayerGameInput_0((this)), (l_rtsLayer))
         IF (jexc <> 0) THEN
-            RTSPlayerGameInput__m_setSelectedRTSLayer_2__pOO = 0
+            RTSPlayerGameInput__m_setSelectedRTSLayer_2__pOO__xCollidableDestroyableDamageableLayer_GeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
-    RTSPlayerGameInput__m_setSelectedRTSLayer_2__pOO = 0
+    RTSPlayerGameInput__m_setSelectedRTSLayer_2__pOO__xCollidableDestroyableDamageableLayer_GeographicMapCellPosition = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSPlayerGameInput__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION RTSPlayerGameInput__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_geographicMapCellPosition AS _INTEGER64
     DIM l_geographicMapCompositeInterface AS _INTEGER64
@@ -482,32 +482,32 @@ FUNCTION RTSPlayerGameInput__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS 
     l_graphics = p_graphics
         l_geographicMapCellPosition = jm_getSelectedGeographicCellPosition_0(jm_getSelectedRtsFormInput_0((this)))
         IF (jexc <> 0) THEN
-            RTSPlayerGameInput__m_paint_1__pO = 0
+            RTSPlayerGameInput__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_geographicMapCompositeInterface = jm_getLayerManager_0(RTSPlayerGameInput__uget_gameCanvas((this)))
         IF (jexc <> 0) THEN
-            RTSPlayerGameInput__m_paint_1__pO = 0
+            RTSPlayerGameInput__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_geographicMapInterface = jr_aget(jm_getGeographicMapInterface_0((l_geographicMapCompositeInterface)), 0)
         IF (jexc <> 0) THEN
-            RTSPlayerGameInput__m_paint_1__pO = 0
+            RTSPlayerGameInput__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_allBinaryTiledLayer = jm_getAllBinaryTiledLayer_0((l_geographicMapInterface))
         IF (jexc <> 0) THEN
-            RTSPlayerGameInput__m_paint_1__pO = 0
+            RTSPlayerGameInput__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setColor_1__hI((l_graphics), jm_intValue_0(jgetf_GREEN(BasicColorFactory__s_getInstance_0)))
         IF (jexc <> 0) THEN
-            RTSPlayerGameInput__m_paint_1__pO = 0
+            RTSPlayerGameInput__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_list = jm_getPaintSelectedRTSLayersList_0(jm_getSelectedBuildingPlayerGameInput_0((this)))
         IF (jexc <> 0) THEN
-            RTSPlayerGameInput__m_paint_1__pO = 0
+            RTSPlayerGameInput__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         l_width = 0
@@ -542,32 +542,32 @@ FUNCTION RTSPlayerGameInput__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS 
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
-                RTSPlayerGameInput__m_paint_1__pO = 0
+                RTSPlayerGameInput__m_paint_1__pO__xGraphics = 0
                 EXIT FUNCTION
             END IF
         ELSEIF (l_geographicMapCellPosition <> SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION) THEN
             l_point = jm_getPoint_0((l_geographicMapCellPosition))
             IF (jexc <> 0) THEN
-                RTSPlayerGameInput__m_paint_1__pO = 0
+                RTSPlayerGameInput__m_paint_1__pO__xGraphics = 0
                 EXIT FUNCTION
             END IF
             l_width = jm_getCellWidth_0((l_allBinaryTiledLayer))
             IF (jexc <> 0) THEN
-                RTSPlayerGameInput__m_paint_1__pO = 0
+                RTSPlayerGameInput__m_paint_1__pO__xGraphics = 0
                 EXIT FUNCTION
             END IF
             l_height = jm_getCellHeight_0((l_allBinaryTiledLayer))
             IF (jexc <> 0) THEN
-                RTSPlayerGameInput__m_paint_1__pO = 0
+                RTSPlayerGameInput__m_paint_1__pO__xGraphics = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_drawRect_4__hIIII((l_graphics), ji((jm_getX_0((l_point)) - jm_getXP_0((l_allBinaryTiledLayer)))), ji((jm_getY_0((l_point)) - jm_getYP_0((l_allBinaryTiledLayer)))), (l_width), (l_height))
             IF (jexc <> 0) THEN
-                RTSPlayerGameInput__m_paint_1__pO = 0
+                RTSPlayerGameInput__m_paint_1__pO__xGraphics = 0
                 EXIT FUNCTION
             END IF
         END IF
-    RTSPlayerGameInput__m_paint_1__pO = 0
+    RTSPlayerGameInput__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RTSPlayerGameInput__m_updatePaintable_0&& (this AS _INTEGER64)
@@ -586,16 +586,16 @@ FUNCTION RTSPlayerGameInput__m_getSelectedRtsFormInput_0&& (this AS _INTEGER64)
     RTSPlayerGameInput__m_getSelectedRtsFormInput_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RTSPlayerGameInput__m_setSelectedRtsFormInput_1__pO&& (this AS _INTEGER64, p_selectedRtsFormInput AS _INTEGER64)
+FUNCTION RTSPlayerGameInput__m_setSelectedRtsFormInput_1__pO__xRTSFormInput&& (this AS _INTEGER64, p_selectedRtsFormInput AS _INTEGER64)
     DIM l_selectedRtsFormInput AS _INTEGER64
     l_selectedRtsFormInput = p_selectedRtsFormInput
-        jdis = jm_putF_3__hSOS(RTSPlayerGameInput__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("RTSFormInput: ")), jm_toString_1__hO(StringUtil__s_getInstance_0, (l_selectedRtsFormInput)))), (this), jr_str("setSelectedRtsFormInput"))
+        jdis = jm_putF_3__hSOS(RTSPlayerGameInput__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("RTSFormInput: ")), jm_toString_1__hO__xRTSFormInput(StringUtil__s_getInstance_0, (l_selectedRtsFormInput)))), (this), jr_str("setSelectedRtsFormInput"))
         IF (jexc <> 0) THEN
-            RTSPlayerGameInput__m_setSelectedRtsFormInput_1__pO = 0
+            RTSPlayerGameInput__m_setSelectedRtsFormInput_1__pO__xRTSFormInput = 0
             EXIT FUNCTION
         END IF
         jdis = RTSPlayerGameInput__uset_selectedRtsFormInput((this), (l_selectedRtsFormInput))
-    RTSPlayerGameInput__m_setSelectedRtsFormInput_1__pO = 0
+    RTSPlayerGameInput__m_setSelectedRtsFormInput_1__pO__xRTSFormInput = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RTSPlayerGameInput__m_getRtsPlayerLayerInterface_0&& (this AS _INTEGER64)

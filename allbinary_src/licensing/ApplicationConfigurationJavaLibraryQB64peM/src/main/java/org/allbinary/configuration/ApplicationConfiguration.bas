@@ -303,7 +303,7 @@ FUNCTION ApplicationConfiguration__m_write_0&& (this AS _INTEGER64)
         END IF
             jsave_N73196 = jexc
             jexc = 0
-            jdis = jm_close_1__hO(StreamUtil__s_getInstance_0, (l_closeable))
+            jdis = jm_close_1__hO__xCloseable(StreamUtil__s_getInstance_0, (l_closeable))
             IF (jexc <> 0) THEN
                 ApplicationConfiguration__m_write_0 = 0
                 EXIT FUNCTION
@@ -318,26 +318,26 @@ FUNCTION ApplicationConfiguration__m_write_0&& (this AS _INTEGER64)
     ApplicationConfiguration__m_write_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ApplicationConfiguration__m_update_1__pO&& (this AS _INTEGER64, p_gameFeature AS _INTEGER64)
+FUNCTION ApplicationConfiguration__m_update_1__pO__xFeature&& (this AS _INTEGER64, p_gameFeature AS _INTEGER64)
     DIM l_gameFeature AS _INTEGER64
     DIM l_features AS _INTEGER64
     l_gameFeature = p_gameFeature
         IF (l_gameFeature = jgetf_FULL_SCREEN(MainFeatureFactory__s_getInstance_0)) THEN
             l_features = Features__s_getInstance_0
             IF (jexc <> 0) THEN
-                ApplicationConfiguration__m_update_1__pO = 0
+                ApplicationConfiguration__m_update_1__pO__xFeature = 0
                 EXIT FUNCTION
             END IF
-            IF (jm_isFeature_1__hO((l_features), (l_gameFeature)) <> 0) THEN
+            IF (jm_isFeature_1__hO__xFeature((l_features), (l_gameFeature)) <> 0) THEN
                 IF (jnot(jm_isFullscreen_0((this))) <> 0) THEN
                     jdis = jm_setFullscreen_1__hZ((this), 1)
                     IF (jexc <> 0) THEN
-                        ApplicationConfiguration__m_update_1__pO = 0
+                        ApplicationConfiguration__m_update_1__pO__xFeature = 0
                         EXIT FUNCTION
                     END IF
                     jdis = jm_write_0((this))
                     IF (jexc <> 0) THEN
-                        ApplicationConfiguration__m_update_1__pO = 0
+                        ApplicationConfiguration__m_update_1__pO__xFeature = 0
                         EXIT FUNCTION
                     END IF
                 END IF
@@ -345,18 +345,18 @@ FUNCTION ApplicationConfiguration__m_update_1__pO&& (this AS _INTEGER64, p_gameF
                 IF (jm_isFullscreen_0((this)) <> 0) THEN
                     jdis = jm_setFullscreen_1__hZ((this), 0)
                     IF (jexc <> 0) THEN
-                        ApplicationConfiguration__m_update_1__pO = 0
+                        ApplicationConfiguration__m_update_1__pO__xFeature = 0
                         EXIT FUNCTION
                     END IF
                     jdis = jm_write_0((this))
                     IF (jexc <> 0) THEN
-                        ApplicationConfiguration__m_update_1__pO = 0
+                        ApplicationConfiguration__m_update_1__pO__xFeature = 0
                         EXIT FUNCTION
                     END IF
                 END IF
             END IF
         END IF
-    ApplicationConfiguration__m_update_1__pO = 0
+    ApplicationConfiguration__m_update_1__pO__xFeature = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ApplicationConfiguration__m_setFullscreen_1__pZ&& (this AS _INTEGER64, p_fullscreen AS _INTEGER64)

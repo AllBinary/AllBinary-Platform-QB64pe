@@ -58,7 +58,7 @@ FUNCTION TextItemNumberVisitor__new_0&&
     TextItemNumberVisitor__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TextItemNumberVisitor__m_visit_1__pO&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
+FUNCTION TextItemNumberVisitor__m_visit_1__pO__xAny&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     DIM l_value AS _INTEGER64
     DIM l_stringValidationUtil AS _INTEGER64
@@ -69,11 +69,11 @@ FUNCTION TextItemNumberVisitor__m_visit_1__pO&& (this AS _INTEGER64, p_anyType A
         IF (jm_length_0((l_value)) < 2) THEN
             l_stringValidationUtil = StringValidationUtil__s_getInstance_0
             IF (jexc <> 0) THEN
-                TextItemNumberVisitor__m_visit_1__pO = 0
+                TextItemNumberVisitor__m_visit_1__pO__xAny = 0
                 EXIT FUNCTION
             END IF
             IF (jm_isNumber_1__hS((l_stringValidationUtil), (l_value)) <> 0) THEN
-                TextItemNumberVisitor__m_visit_1__pO = jgetf_TRUE(BooleanFactory__s_getInstance_0)
+                TextItemNumberVisitor__m_visit_1__pO__xAny = jgetf_TRUE(BooleanFactory__s_getInstance_0)
                 EXIT FUNCTION
             ELSE
                 DO
@@ -88,27 +88,27 @@ FUNCTION TextItemNumberVisitor__m_visit_1__pO&& (this AS _INTEGER64, p_anyType A
                     jexc = 0
                     l_commonStrings = CommonStrings__s_getInstance_0
                     IF (jexc <> 0) THEN
-                        TextItemNumberVisitor__m_visit_1__pO = 0
+                        TextItemNumberVisitor__m_visit_1__pO__xAny = 0
                         EXIT FUNCTION
                     END IF
                     jdis = jm_put_4__hSOSU(TextItemNumberVisitor__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_VISIT((l_commonStrings)), (l_e))
                     IF (jexc <> 0) THEN
-                        TextItemNumberVisitor__m_visit_1__pO = 0
+                        TextItemNumberVisitor__m_visit_1__pO__xAny = 0
                         EXIT FUNCTION
                     END IF
                 END IF
                 IF (jexc <> 0) THEN
-                    TextItemNumberVisitor__m_visit_1__pO = 0
+                    TextItemNumberVisitor__m_visit_1__pO__xAny = 0
                     EXIT FUNCTION
                 END IF
-                TextItemNumberVisitor__m_visit_1__pO = jgetf_FALSE(BooleanFactory__s_getInstance_0)
+                TextItemNumberVisitor__m_visit_1__pO__xAny = jgetf_FALSE(BooleanFactory__s_getInstance_0)
                 EXIT FUNCTION
             END IF
         ELSE
-            TextItemNumberVisitor__m_visit_1__pO = jgetf_FALSE(BooleanFactory__s_getInstance_0)
+            TextItemNumberVisitor__m_visit_1__pO__xAny = jgetf_FALSE(BooleanFactory__s_getInstance_0)
             EXIT FUNCTION
         END IF
-    TextItemNumberVisitor__m_visit_1__pO = 0
+    TextItemNumberVisitor__m_visit_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
 

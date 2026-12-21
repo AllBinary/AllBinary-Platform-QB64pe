@@ -136,37 +136,37 @@ FUNCTION IndexedBasicArrayListCache__m_addDefault_0&& (this AS _INTEGER64)
     IndexedBasicArrayListCache__m_addDefault_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION IndexedBasicArrayListCache__m_addObject_1__pO&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
+FUNCTION IndexedBasicArrayListCache__m_addObject_1__pO__xAny&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     l_anyType = p_anyType
-        jdis = jm_add_1__hO(IndexedBasicArrayListCache__uget_list((this)), (l_anyType))
+        jdis = jm_add_1__hO__xAny(IndexedBasicArrayListCache__uget_list((this)), (l_anyType))
         IF (jexc <> 0) THEN
-            IndexedBasicArrayListCache__m_addObject_1__pO = 0
+            IndexedBasicArrayListCache__m_addObject_1__pO__xAny = 0
             EXIT FUNCTION
         END IF
-    IndexedBasicArrayListCache__m_addObject_1__pO = 0
+    IndexedBasicArrayListCache__m_addObject_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION IndexedBasicArrayListCache__m_add_1__pO&& (this AS _INTEGER64, p_cacheableInterface AS _INTEGER64)
+FUNCTION IndexedBasicArrayListCache__m_add_1__pO__xCacheableInterface&& (this AS _INTEGER64, p_cacheableInterface AS _INTEGER64)
     DIM l_cacheableInterface AS _INTEGER64
     l_cacheableInterface = p_cacheableInterface
-        jdis = jm_add_1__hO(IndexedBasicArrayListCache__uget_list((this)), (l_cacheableInterface))
+        jdis = jm_add_1__hO__xCacheableInterface(IndexedBasicArrayListCache__uget_list((this)), (l_cacheableInterface))
         IF (jexc <> 0) THEN
-            IndexedBasicArrayListCache__m_add_1__pO = 0
+            IndexedBasicArrayListCache__m_add_1__pO__xCacheableInterface = 0
             EXIT FUNCTION
         END IF
-    IndexedBasicArrayListCache__m_add_1__pO = 0
+    IndexedBasicArrayListCache__m_add_1__pO__xCacheableInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION IndexedBasicArrayListCache__m_addArray_1__pA&& (this AS _INTEGER64, p_cacheableInterfaces AS _INTEGER64)
+FUNCTION IndexedBasicArrayListCache__m_addArray_1__pA__xCacheableInterfaceA&& (this AS _INTEGER64, p_cacheableInterfaces AS _INTEGER64)
     DIM l_cacheableInterfaces AS _INTEGER64
     l_cacheableInterfaces = p_cacheableInterfaces
         jdis = jthrow(Exception__new_1(jr_str("No Imple")))
         IF (jexc <> 0) THEN
-            IndexedBasicArrayListCache__m_addArray_1__pA = 0
+            IndexedBasicArrayListCache__m_addArray_1__pA__xCacheableInterfaceA = 0
             EXIT FUNCTION
         END IF
-    IndexedBasicArrayListCache__m_addArray_1__pA = 0
+    IndexedBasicArrayListCache__m_addArray_1__pA__xCacheableInterfaceA = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION IndexedBasicArrayListCache__m_clear_0&& (this AS _INTEGER64)

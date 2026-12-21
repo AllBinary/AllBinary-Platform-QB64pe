@@ -72,24 +72,24 @@ FUNCTION ImageJ2MEScaleUtil__new_0&&
     ImageJ2MEScaleUtil__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageJ2MEScaleUtil__m_scaleArray_3__pAII&& (this AS _INTEGER64, p_images AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64)
+FUNCTION ImageJ2MEScaleUtil__m_scaleArray_3__pAII__xImageA_int_int&& (this AS _INTEGER64, p_images AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64)
     DIM l_images AS _INTEGER64
     DIM l_width AS _INTEGER64
     DIM l_height AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N71867 AS _INTEGER64
+    DIM jfirst_N71902 AS _INTEGER64
     DIM l_image AS _INTEGER64
     l_images = p_images
     l_width = p_width
     l_height = p_height
         
             l_index = 0
-            jfirst_N71867 = -1
+            jfirst_N71902 = -1
             DO
-                IF (NOT jfirst_N71867) THEN
+                IF (NOT jfirst_N71902) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N71867 = 0
+                jfirst_N71902 = 0
                 IF (NOT (l_index < jr_alen((l_images)))) THEN
                     EXIT DO
                 END IF
@@ -103,24 +103,24 @@ FUNCTION ImageJ2MEScaleUtil__m_scaleArray_3__pAII&& (this AS _INTEGER64, p_image
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            ImageJ2MEScaleUtil__m_scaleArray_3__pAII = 0
+            ImageJ2MEScaleUtil__m_scaleArray_3__pAII__xImageA_int_int = 0
             EXIT FUNCTION
         END IF
-        ImageJ2MEScaleUtil__m_scaleArray_3__pAII = l_images
+        ImageJ2MEScaleUtil__m_scaleArray_3__pAII__xImageA_int_int = l_images
         EXIT FUNCTION
-    ImageJ2MEScaleUtil__m_scaleArray_3__pAII = 0
+    ImageJ2MEScaleUtil__m_scaleArray_3__pAII__xImageA_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageJ2MEScaleUtil__m_scale_3__pOII&& (this AS _INTEGER64, p_image AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64)
+FUNCTION ImageJ2MEScaleUtil__m_scale_3__pOII__xImage_int_int&& (this AS _INTEGER64, p_image AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64)
     DIM l_image AS _INTEGER64
     DIM l_width AS _INTEGER64
     DIM l_height AS _INTEGER64
     l_image = p_image
     l_width = p_width
     l_height = p_height
-        ImageJ2MEScaleUtil__m_scale_3__pOII = jm_createImage2_7__hUODDDDZ(ImageScaleUtil__s_getInstance_0, GameFeatureImageCacheFactory__s_getInstance_0, (l_image), jd2f(jl2d((l_width))), jd2f(jl2d(jm_getWidth_0((l_image)))), jd2f(jl2d((l_height))), jd2f(jl2d(jm_getHeight_0((l_image)))), 0)
+        ImageJ2MEScaleUtil__m_scale_3__pOII__xImage_int_int = jm_createImage2_7__hUODDDDZ(ImageScaleUtil__s_getInstance_0, GameFeatureImageCacheFactory__s_getInstance_0, (l_image), jd2f(jl2d((l_width))), jd2f(jl2d(jm_getWidth_0((l_image)))), jd2f(jl2d((l_height))), jd2f(jl2d(jm_getHeight_0((l_image)))), 0)
         EXIT FUNCTION
-    ImageJ2MEScaleUtil__m_scale_3__pOII = 0
+    ImageJ2MEScaleUtil__m_scale_3__pOII__xImage_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 

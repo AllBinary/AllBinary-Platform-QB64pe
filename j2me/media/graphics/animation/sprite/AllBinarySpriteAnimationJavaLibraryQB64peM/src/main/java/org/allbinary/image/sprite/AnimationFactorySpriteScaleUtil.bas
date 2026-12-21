@@ -97,7 +97,7 @@ FUNCTION AnimationFactorySpriteScaleUtil__s_getInstance_0&&
     AnimationFactorySpriteScaleUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AnimationFactorySpriteScaleUtil__m_createImage_5__pOIIII&& (this AS _INTEGER64, p_image AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64, p_scaleWidth AS _INTEGER64, p_scaleHeight AS _INTEGER64)
+FUNCTION AnimationFactorySpriteScaleUtil__m_createImage_5__pOIIII__xImage_int_int_int_int&& (this AS _INTEGER64, p_image AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64, p_scaleWidth AS _INTEGER64, p_scaleHeight AS _INTEGER64)
     DIM l_image AS _INTEGER64
     DIM l_width AS _INTEGER64
     DIM l_height AS _INTEGER64
@@ -121,7 +121,7 @@ FUNCTION AnimationFactorySpriteScaleUtil__m_createImage_5__pOIIII&& (this AS _IN
     l_scaleHeight = p_scaleHeight
         l_spriteFactory = SpriteFactory__s_getInstance_0
         IF (jexc <> 0) THEN
-            AnimationFactorySpriteScaleUtil__m_createImage_5__pOIIII = 0
+            AnimationFactorySpriteScaleUtil__m_createImage_5__pOIIII__xImage_int_int_int_int = 0
             EXIT FUNCTION
         END IF
         l_sprite = 0
@@ -130,26 +130,26 @@ FUNCTION AnimationFactorySpriteScaleUtil__m_createImage_5__pOIIII&& (this AS _IN
             l_scaleX = jd2f(jd((jf((jd2f(jl2d((l_scaleWidth))))) / jf((jd2f(jl2d((l_width))))))))
             l_scaleY = jd2f(jd((jf((jd2f(jl2d((l_scaleHeight))))) / jf((jd2f(jl2d((l_height))))))))
             IF ((((jf((l_scaleX)) = jf(jd(1.0#))) _ANDALSO (jf((l_scaleY)) = jf(jd(1.0#))))) _ORELSE (((jf((l_scaleX)) = jf(jd(0.0#))) _ORELSE (jf((l_scaleY)) = jf(jd(0.0#)))))) THEN
-                l_scaledImage = jm_addImage_1__hO(AnimationFactorySpriteScaleUtil__uget_openGLUtil((this)), (l_image))
+                l_scaledImage = jm_addImage_1__hO__xImage(AnimationFactorySpriteScaleUtil__uget_openGLUtil((this)), (l_image))
                 IF (jexc <> 0) THEN
-                    AnimationFactorySpriteScaleUtil__m_createImage_5__pOIIII = 0
+                    AnimationFactorySpriteScaleUtil__m_createImage_5__pOIIII__xImage_int_int_int_int = 0
                     EXIT FUNCTION
                 END IF
-                l_sprite = jm_createSprite_3__hOII((l_spriteFactory), (l_scaledImage), (l_width), (l_height))
+                l_sprite = jm_createSprite_3__hOII__xImage_int_int((l_spriteFactory), (l_scaledImage), (l_width), (l_height))
                 IF (jexc <> 0) THEN
-                    AnimationFactorySpriteScaleUtil__m_createImage_5__pOIIII = 0
+                    AnimationFactorySpriteScaleUtil__m_createImage_5__pOIIII__xImage_int_int_int_int = 0
                     EXIT FUNCTION
                 END IF
             ELSE
-                IF (jm_isCustomScaling_1__hO(AnimationFactorySpriteScaleUtil__uget_openGLESImageExclusionUtil((this)), (l_image)) <> 0) THEN
+                IF (jm_isCustomScaling_1__hO__xImage(AnimationFactorySpriteScaleUtil__uget_openGLESImageExclusionUtil((this)), (l_image)) <> 0) THEN
                     l_width2 = jm_round_1__hD(AnimationFactorySpriteScaleUtil__uget_j2seMath((this)), jd2f(jd((jf(jd2f(jl2d((l_scaleWidth)))) - jf(jd(0.5#))))))
                     IF (jexc <> 0) THEN
-                        AnimationFactorySpriteScaleUtil__m_createImage_5__pOIIII = 0
+                        AnimationFactorySpriteScaleUtil__m_createImage_5__pOIIII__xImage_int_int_int_int = 0
                         EXIT FUNCTION
                     END IF
                     l_height2 = jm_round_1__hD(AnimationFactorySpriteScaleUtil__uget_j2seMath((this)), jd2f(jd((jf(jd2f(jl2d((l_scaleHeight)))) - jf(jd(0.5#))))))
                     IF (jexc <> 0) THEN
-                        AnimationFactorySpriteScaleUtil__m_createImage_5__pOIIII = 0
+                        AnimationFactorySpriteScaleUtil__m_createImage_5__pOIIII__xImage_int_int_int_int = 0
                         EXIT FUNCTION
                     END IF
                     l_multiplesOf16Width = jidiv((l_width2), 16)
@@ -167,30 +167,30 @@ FUNCTION AnimationFactorySpriteScaleUtil__m_createImage_5__pOIIII&& (this AS _IN
                 END IF
                 l_scaledImage = jm_createImage2_7__hOODDDDZ(AnimationFactorySpriteScaleUtil__uget_imageScaleUtil((this)), AnimationFactorySpriteScaleUtil__uget_imageCache((this)), (l_image), (l_scaleX), jd(1.0#), (l_scaleY), jd(1.0#), 1)
                 IF (jexc <> 0) THEN
-                    AnimationFactorySpriteScaleUtil__m_createImage_5__pOIIII = 0
+                    AnimationFactorySpriteScaleUtil__m_createImage_5__pOIIII__xImage_int_int_int_int = 0
                     EXIT FUNCTION
                 END IF
-                l_sprite = jm_createSprite_3__hOII((l_spriteFactory), (l_scaledImage), jr_d2i((jd2f(jd((jf(jd2f(jl2d((l_width)))) * jf((l_scaleX))))))), jr_d2i((jd2f(jd((jf(jd2f(jl2d((l_height)))) * jf((l_scaleY))))))))
+                l_sprite = jm_createSprite_3__hOII__xImage_int_int((l_spriteFactory), (l_scaledImage), jr_d2i((jd2f(jd((jf(jd2f(jl2d((l_width)))) * jf((l_scaleX))))))), jr_d2i((jd2f(jd((jf(jd2f(jl2d((l_height)))) * jf((l_scaleY))))))))
                 IF (jexc <> 0) THEN
-                    AnimationFactorySpriteScaleUtil__m_createImage_5__pOIIII = 0
+                    AnimationFactorySpriteScaleUtil__m_createImage_5__pOIIII__xImage_int_int_int_int = 0
                     EXIT FUNCTION
                 END IF
             END IF
         ELSE
-            l_scaledImage = jm_addImage_1__hO(AnimationFactorySpriteScaleUtil__uget_openGLUtil((this)), (l_image))
+            l_scaledImage = jm_addImage_1__hO__xImage(AnimationFactorySpriteScaleUtil__uget_openGLUtil((this)), (l_image))
             IF (jexc <> 0) THEN
-                AnimationFactorySpriteScaleUtil__m_createImage_5__pOIIII = 0
+                AnimationFactorySpriteScaleUtil__m_createImage_5__pOIIII__xImage_int_int_int_int = 0
                 EXIT FUNCTION
             END IF
-            l_sprite = jm_createSprite_3__hOII((l_spriteFactory), (l_scaledImage), (l_width), (l_height))
+            l_sprite = jm_createSprite_3__hOII__xImage_int_int((l_spriteFactory), (l_scaledImage), (l_width), (l_height))
             IF (jexc <> 0) THEN
-                AnimationFactorySpriteScaleUtil__m_createImage_5__pOIIII = 0
+                AnimationFactorySpriteScaleUtil__m_createImage_5__pOIIII__xImage_int_int_int_int = 0
                 EXIT FUNCTION
             END IF
         END IF
-        AnimationFactorySpriteScaleUtil__m_createImage_5__pOIIII = l_sprite
+        AnimationFactorySpriteScaleUtil__m_createImage_5__pOIIII__xImage_int_int_int_int = l_sprite
         EXIT FUNCTION
-    AnimationFactorySpriteScaleUtil__m_createImage_5__pOIIII = 0
+    AnimationFactorySpriteScaleUtil__m_createImage_5__pOIIII__xImage_int_int_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 

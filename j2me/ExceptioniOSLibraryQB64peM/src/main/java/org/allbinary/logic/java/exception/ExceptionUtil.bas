@@ -83,33 +83,33 @@ FUNCTION ExceptionUtil__new_0&&
     ExceptionUtil__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ExceptionUtil__m_getStackTrace_1__pO&& (this AS _INTEGER64, p_e AS _INTEGER64)
+FUNCTION ExceptionUtil__m_getStackTrace_1__pO__xThrowable&& (this AS _INTEGER64, p_e AS _INTEGER64)
     DIM l_e AS _INTEGER64
     DIM l_bs AS _INTEGER64
     DIM l_output AS _INTEGER64
     l_e = p_e
         l_bs = ByteArrayOutputStream__new_0
         IF (jexc <> 0) THEN
-            ExceptionUtil__m_getStackTrace_1__pO = 0
+            ExceptionUtil__m_getStackTrace_1__pO__xThrowable = 0
             EXIT FUNCTION
         END IF
         jdis = jm_printStackTrace_0((l_e))
         IF (jexc <> 0) THEN
-            ExceptionUtil__m_getStackTrace_1__pO = 0
+            ExceptionUtil__m_getStackTrace_1__pO__xThrowable = 0
             EXIT FUNCTION
         END IF
         l_output = jm_toString_0((l_bs))
         IF (jexc <> 0) THEN
-            ExceptionUtil__m_getStackTrace_1__pO = 0
+            ExceptionUtil__m_getStackTrace_1__pO__xThrowable = 0
             EXIT FUNCTION
         END IF
         IF (l_output <> 0) THEN
-            ExceptionUtil__m_getStackTrace_1__pO = jr_newString1((l_output))
+            ExceptionUtil__m_getStackTrace_1__pO__xThrowable = jr_newString1((l_output))
             EXIT FUNCTION
         END IF
-        ExceptionUtil__m_getStackTrace_1__pO = ExceptionUtil__uget_NONE((this))
+        ExceptionUtil__m_getStackTrace_1__pO__xThrowable = ExceptionUtil__uget_NONE((this))
         EXIT FUNCTION
-    ExceptionUtil__m_getStackTrace_1__pO = 0
+    ExceptionUtil__m_getStackTrace_1__pO__xThrowable = 0
     EXIT FUNCTION
 END FUNCTION
 

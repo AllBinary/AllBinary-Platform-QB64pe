@@ -304,7 +304,7 @@ FUNCTION UploadMediaSingleton__m_isWriterMedia_2__pSS&& (this AS _INTEGER64, p_m
     UploadMediaSingleton__m_isWriterMedia_2__pSS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION UploadMediaSingleton__m_isMedia_3__pSSO&& (this AS _INTEGER64, p_mediaFileType AS _INTEGER64, p_aMediaType AS _INTEGER64, p_hashMap AS _INTEGER64)
+FUNCTION UploadMediaSingleton__m_isMedia_3__pSSO__xString_String_HashMap&& (this AS _INTEGER64, p_mediaFileType AS _INTEGER64, p_aMediaType AS _INTEGER64, p_hashMap AS _INTEGER64)
     DIM l_mediaFileType AS _INTEGER64
     DIM l_aMediaType AS _INTEGER64
     DIM l_hashMap AS _INTEGER64
@@ -315,21 +315,21 @@ FUNCTION UploadMediaSingleton__m_isMedia_3__pSSO&& (this AS _INTEGER64, p_mediaF
         IF (jm_containsKey_1__hS((l_hashMap), (l_mediaFileType)) <> 0) THEN
             l_mediaType = jm_get_1__hS((l_hashMap), (l_mediaFileType))
             IF (jexc <> 0) THEN
-                UploadMediaSingleton__m_isMedia_3__pSSO = 0
+                UploadMediaSingleton__m_isMedia_3__pSSO__xString_String_HashMap = 0
                 EXIT FUNCTION
             END IF
             IF (jm_compareTo_1__hS((l_mediaType), (l_aMediaType)) = 0) THEN
-                UploadMediaSingleton__m_isMedia_3__pSSO = 1
+                UploadMediaSingleton__m_isMedia_3__pSSO__xString_String_HashMap = 1
                 EXIT FUNCTION
             ELSE
-                UploadMediaSingleton__m_isMedia_3__pSSO = 0
+                UploadMediaSingleton__m_isMedia_3__pSSO__xString_String_HashMap = 0
                 EXIT FUNCTION
             END IF
         ELSE
-            UploadMediaSingleton__m_isMedia_3__pSSO = 0
+            UploadMediaSingleton__m_isMedia_3__pSSO__xString_String_HashMap = 0
             EXIT FUNCTION
         END IF
-    UploadMediaSingleton__m_isMedia_3__pSSO = 0
+    UploadMediaSingleton__m_isMedia_3__pSSO__xString_String_HashMap = 0
     EXIT FUNCTION
 END FUNCTION
 

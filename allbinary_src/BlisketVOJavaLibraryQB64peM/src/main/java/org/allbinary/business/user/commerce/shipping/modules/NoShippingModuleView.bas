@@ -70,12 +70,12 @@ FUNCTION NoShippingModuleView__m_toValidationInfoDoc_0&& (this AS _INTEGER64)
     NoShippingModuleView__m_toValidationInfoDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NoShippingModuleView__m_toValidationInfoNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION NoShippingModuleView__m_toValidationInfoNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-        NoShippingModuleView__m_toValidationInfoNode_1__pO = 0
+        NoShippingModuleView__m_toValidationInfoNode_1__pO__xDocument = 0
         EXIT FUNCTION
-    NoShippingModuleView__m_toValidationInfoNode_1__pO = 0
+    NoShippingModuleView__m_toValidationInfoNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NoShippingModuleView__m_toXmlDoc_0&& (this AS _INTEGER64)
@@ -84,7 +84,7 @@ FUNCTION NoShippingModuleView__m_toXmlDoc_0&& (this AS _INTEGER64)
     NoShippingModuleView__m_toXmlDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NoShippingModuleView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION NoShippingModuleView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_shippingMethodNode AS _INTEGER64
     DIM l_e AS _INTEGER64
@@ -94,7 +94,7 @@ FUNCTION NoShippingModuleView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_docume
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hU((l_shippingMethodNode), ModDomHelper__s_createNameValueNodes_3__hOSS((l_document), ShippingMethodData__sget_NAME, jm_getName_0((this))))
+            jdis = jm_appendChild_1__hU((l_shippingMethodNode), ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), ShippingMethodData__sget_NAME, jm_getName_0((this))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -102,7 +102,7 @@ FUNCTION NoShippingModuleView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_docume
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            NoShippingModuleView__m_toXmlNode_1__pO = l_shippingMethodNode
+            NoShippingModuleView__m_toXmlNode_1__pO__xDocument = l_shippingMethodNode
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -112,18 +112,18 @@ FUNCTION NoShippingModuleView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_docume
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(NoShippingModuleView__uget_logUtil((this)), jgetf_EXCEPTION(NoShippingModuleView__uget_commonStrings((this))), (this), jr_str("toXmlNode"), (l_e))
                 IF (jexc <> 0) THEN
-                    NoShippingModuleView__m_toXmlNode_1__pO = 0
+                    NoShippingModuleView__m_toXmlNode_1__pO__xDocument = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            NoShippingModuleView__m_toXmlNode_1__pO = 0
+            NoShippingModuleView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            NoShippingModuleView__m_toXmlNode_1__pO = 0
+            NoShippingModuleView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-    NoShippingModuleView__m_toXmlNode_1__pO = 0
+    NoShippingModuleView__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NoShippingModuleView__m_validationInfo_0&& (this AS _INTEGER64)

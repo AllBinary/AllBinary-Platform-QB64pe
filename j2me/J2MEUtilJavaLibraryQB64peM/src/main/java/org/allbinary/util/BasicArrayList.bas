@@ -65,7 +65,7 @@ FUNCTION BasicArrayList__new_1&& (p_objectArray AS _INTEGER64)
     BasicArrayList__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicArrayList__m_addAt_2__pIO&& (this AS _INTEGER64, p_index AS _INTEGER64, p_element AS _INTEGER64)
+FUNCTION BasicArrayList__m_addAt_2__pIO__xint_Any&& (this AS _INTEGER64, p_index AS _INTEGER64, p_element AS _INTEGER64)
     DIM l_index AS _INTEGER64
     DIM l_element AS _INTEGER64
     DIM l_stringBuffer AS _INTEGER64
@@ -74,70 +74,70 @@ FUNCTION BasicArrayList__m_addAt_2__pIO&& (this AS _INTEGER64, p_index AS _INTEG
         IF ((l_index > BasicArrayList__uget_currentIndex((this))) _ORELSE (l_index < 0)) THEN
             l_stringBuffer = StringMaker__new_0
             IF (jexc <> 0) THEN
-                BasicArrayList__m_addAt_2__pIO = 0
+                BasicArrayList__m_addAt_2__pIO__xint_Any = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_append_1__hS((l_stringBuffer), jgetf_INDEX_LABEL(CommonLabels__s_getInstance_0))
             IF (jexc <> 0) THEN
-                BasicArrayList__m_addAt_2__pIO = 0
+                BasicArrayList__m_addAt_2__pIO__xint_Any = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_appendint_1__hI((l_stringBuffer), (l_index))
             IF (jexc <> 0) THEN
-                BasicArrayList__m_addAt_2__pIO = 0
+                BasicArrayList__m_addAt_2__pIO__xint_Any = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_append_1__hS((l_stringBuffer), BasicArrayList__sget_SIZE)
             IF (jexc <> 0) THEN
-                BasicArrayList__m_addAt_2__pIO = 0
+                BasicArrayList__m_addAt_2__pIO__xint_Any = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_appendint_1__hI((l_stringBuffer), BasicArrayList__uget_currentIndex((this)))
             IF (jexc <> 0) THEN
-                BasicArrayList__m_addAt_2__pIO = 0
+                BasicArrayList__m_addAt_2__pIO__xint_Any = 0
                 EXIT FUNCTION
             END IF
             jdis = jthrow(IndexOutOfBoundsException__new_1(jm_toString_0((l_stringBuffer))))
             IF (jexc <> 0) THEN
-                BasicArrayList__m_addAt_2__pIO = 0
+                BasicArrayList__m_addAt_2__pIO__xint_Any = 0
                 EXIT FUNCTION
             END IF
         END IF
         jdis = jm_ensureCapacity_1__hI((this), ji((BasicArrayList__uget_currentIndex((this)) + 1)))
         IF (jexc <> 0) THEN
-            BasicArrayList__m_addAt_2__pIO = 0
+            BasicArrayList__m_addAt_2__pIO__xint_Any = 0
             EXIT FUNCTION
         END IF
         jdis = jr_arraycopy(BasicArrayList__uget_objectArray((this)), (l_index), BasicArrayList__uget_objectArray((this)), ji((l_index + 1)), ji((BasicArrayList__uget_currentIndex((this)) - l_index)))
         IF (jexc <> 0) THEN
-            BasicArrayList__m_addAt_2__pIO = 0
+            BasicArrayList__m_addAt_2__pIO__xint_Any = 0
             EXIT FUNCTION
         END IF
         jdis = jr_aset(BasicArrayList__uget_objectArray((this)), (l_index), (l_element))
         IF (jexc <> 0) THEN
-            BasicArrayList__m_addAt_2__pIO = 0
+            BasicArrayList__m_addAt_2__pIO__xint_Any = 0
             EXIT FUNCTION
         END IF
         jdis = BasicArrayList__uset_currentIndex((this), ji((BasicArrayList__uget_currentIndex((this)) + 1)))
-    BasicArrayList__m_addAt_2__pIO = 0
+    BasicArrayList__m_addAt_2__pIO__xint_Any = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicArrayList__m_add_1__pO&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
+FUNCTION BasicArrayList__m_add_1__pO__xAny&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     l_anyType = p_anyType
         jdis = jm_ensureCapacity_1__hI((this), ji((BasicArrayList__uget_currentIndex((this)) + 1)))
         IF (jexc <> 0) THEN
-            BasicArrayList__m_add_1__pO = 0
+            BasicArrayList__m_add_1__pO__xAny = 0
             EXIT FUNCTION
         END IF
         jdis = jr_aset(BasicArrayList__uget_objectArray((this)), ji((BasicArrayList__uset_currentIndex((this), ji((BasicArrayList__uget_currentIndex((this)) + 1))) - 1)), (l_anyType))
         IF (jexc <> 0) THEN
-            BasicArrayList__m_add_1__pO = 0
+            BasicArrayList__m_add_1__pO__xAny = 0
             EXIT FUNCTION
         END IF
-        BasicArrayList__m_add_1__pO = 1
+        BasicArrayList__m_add_1__pO__xAny = 1
         EXIT FUNCTION
-    BasicArrayList__m_add_1__pO = 0
+    BasicArrayList__m_add_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicArrayList__m_removeAt_1__pI&& (this AS _INTEGER64, p_index AS _INTEGER64)
@@ -201,7 +201,7 @@ FUNCTION BasicArrayList__m_removeAt_1__pI&& (this AS _INTEGER64, p_index AS _INT
     BasicArrayList__m_removeAt_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicArrayList__m_remove_1__pO&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
+FUNCTION BasicArrayList__m_remove_1__pO__xAny&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     DIM l_index AS _INTEGER64
     DIM jfirst_N69308 AS _INTEGER64
@@ -232,12 +232,12 @@ FUNCTION BasicArrayList__m_remove_1__pO&& (this AS _INTEGER64, p_anyType AS _INT
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    BasicArrayList__m_remove_1__pO = 1
+                    BasicArrayList__m_remove_1__pO__xAny = 1
                     EXIT FUNCTION
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
-                BasicArrayList__m_remove_1__pO = 0
+                BasicArrayList__m_remove_1__pO__xAny = 0
                 EXIT FUNCTION
             END IF
         ELSE
@@ -264,21 +264,21 @@ FUNCTION BasicArrayList__m_remove_1__pO&& (this AS _INTEGER64, p_anyType AS _INT
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    BasicArrayList__m_remove_1__pO = 1
+                    BasicArrayList__m_remove_1__pO__xAny = 1
                     EXIT FUNCTION
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
-                BasicArrayList__m_remove_1__pO = 0
+                BasicArrayList__m_remove_1__pO__xAny = 0
                 EXIT FUNCTION
             END IF
         END IF
-        BasicArrayList__m_remove_1__pO = 0
+        BasicArrayList__m_remove_1__pO__xAny = 0
         EXIT FUNCTION
-    BasicArrayList__m_remove_1__pO = 0
+    BasicArrayList__m_remove_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicArrayList__m_removeAll2_1__pO&& (this AS _INTEGER64, p_list AS _INTEGER64)
+FUNCTION BasicArrayList__m_removeAll2_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_list AS _INTEGER64)
     DIM l_list AS _INTEGER64
     DIM l_result AS _INTEGER64
     DIM l_size AS _INTEGER64
@@ -288,7 +288,7 @@ FUNCTION BasicArrayList__m_removeAll2_1__pO&& (this AS _INTEGER64, p_list AS _IN
         l_result = 1
         l_size = jm_size_0((l_list))
         IF (jexc <> 0) THEN
-            BasicArrayList__m_removeAll2_1__pO = 0
+            BasicArrayList__m_removeAll2_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         
@@ -308,15 +308,15 @@ FUNCTION BasicArrayList__m_removeAll2_1__pO&& (this AS _INTEGER64, p_list AS _IN
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            BasicArrayList__m_removeAll2_1__pO = 0
+            BasicArrayList__m_removeAll2_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
-        BasicArrayList__m_removeAll2_1__pO = l_result
+        BasicArrayList__m_removeAll2_1__pO__xBasicArrayList = l_result
         EXIT FUNCTION
-    BasicArrayList__m_removeAll2_1__pO = 0
+    BasicArrayList__m_removeAll2_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicArrayList__m_addAll2_1__pO&& (this AS _INTEGER64, p_list AS _INTEGER64)
+FUNCTION BasicArrayList__m_addAll2_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_list AS _INTEGER64)
     DIM l_list AS _INTEGER64
     DIM l_listSize AS _INTEGER64
     DIM l_index AS _INTEGER64
@@ -324,7 +324,7 @@ FUNCTION BasicArrayList__m_addAll2_1__pO&& (this AS _INTEGER64, p_list AS _INTEG
     l_list = p_list
         jdis = jm_ensureCapacity_1__hU((this), ji((BasicArrayList__uget_currentIndex((this)) + jgetf_currentIndex((l_list)))))
         IF (jexc <> 0) THEN
-            BasicArrayList__m_addAll2_1__pO = 0
+            BasicArrayList__m_addAll2_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         l_listSize = jgetf_currentIndex((l_list))
@@ -345,47 +345,47 @@ FUNCTION BasicArrayList__m_addAll2_1__pO&& (this AS _INTEGER64, p_list AS _INTEG
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            BasicArrayList__m_addAll2_1__pO = 0
+            BasicArrayList__m_addAll2_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
-        BasicArrayList__m_addAll2_1__pO = 1
+        BasicArrayList__m_addAll2_1__pO__xBasicArrayList = 1
         EXIT FUNCTION
-    BasicArrayList__m_addAll2_1__pO = 0
+    BasicArrayList__m_addAll2_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicArrayList__m_addAllList_1__pO&& (this AS _INTEGER64, p_list AS _INTEGER64)
+FUNCTION BasicArrayList__m_addAllList_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_list AS _INTEGER64)
     DIM l_list AS _INTEGER64
     DIM l_newObjectArray AS _INTEGER64
     l_list = p_list
         l_newObjectArray = jm_toArray_0((l_list))
         IF (jexc <> 0) THEN
-            BasicArrayList__m_addAllList_1__pO = 0
+            BasicArrayList__m_addAllList_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
-        BasicArrayList__m_addAllList_1__pO = jm_addAll_1__hA((this), (l_newObjectArray))
+        BasicArrayList__m_addAllList_1__pO__xBasicArrayList = jm_addAll_1__hA__xAnyA((this), (l_newObjectArray))
         EXIT FUNCTION
-    BasicArrayList__m_addAllList_1__pO = 0
+    BasicArrayList__m_addAllList_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicArrayList__m_addAll_1__pA&& (this AS _INTEGER64, p_newObjectArray AS _INTEGER64)
+FUNCTION BasicArrayList__m_addAll_1__pA__xAnyA&& (this AS _INTEGER64, p_newObjectArray AS _INTEGER64)
     DIM l_newObjectArray AS _INTEGER64
     DIM l_numSize AS _INTEGER64
     l_newObjectArray = p_newObjectArray
         l_numSize = jr_alen((l_newObjectArray))
         jdis = jm_ensureCapacity_1__hI((this), ji((BasicArrayList__uget_currentIndex((this)) + l_numSize)))
         IF (jexc <> 0) THEN
-            BasicArrayList__m_addAll_1__pA = 0
+            BasicArrayList__m_addAll_1__pA__xAnyA = 0
             EXIT FUNCTION
         END IF
         jdis = jr_arraycopy((l_newObjectArray), 0, BasicArrayList__uget_objectArray((this)), BasicArrayList__uget_currentIndex((this)), (l_numSize))
         IF (jexc <> 0) THEN
-            BasicArrayList__m_addAll_1__pA = 0
+            BasicArrayList__m_addAll_1__pA__xAnyA = 0
             EXIT FUNCTION
         END IF
         jdis = BasicArrayList__uset_currentIndex((this), ji((BasicArrayList__uget_currentIndex((this)) + l_numSize)))
-        BasicArrayList__m_addAll_1__pA = (-(l_numSize <> 0))
+        BasicArrayList__m_addAll_1__pA__xAnyA = (-(l_numSize <> 0))
         EXIT FUNCTION
-    BasicArrayList__m_addAll_1__pA = 0
+    BasicArrayList__m_addAll_1__pA__xAnyA = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicArrayList__m_ensureCapacity_1__pI&& (this AS _INTEGER64, p_minSize AS _INTEGER64)
@@ -421,7 +421,7 @@ FUNCTION BasicArrayList__m_trimToSize_0&& (this AS _INTEGER64)
     BasicArrayList__m_trimToSize_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicArrayList__m_indexOf_1__pO&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
+FUNCTION BasicArrayList__m_indexOf_1__pO__xAny&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     DIM l_i AS _INTEGER64
     DIM jfirst_N71421 AS _INTEGER64
@@ -440,12 +440,12 @@ FUNCTION BasicArrayList__m_indexOf_1__pO&& (this AS _INTEGER64, p_anyType AS _IN
                         EXIT DO
                     END IF
                 IF (jr_aget(BasicArrayList__uget_objectArray((this)), (l_i)) = 0) THEN
-                    BasicArrayList__m_indexOf_1__pO = l_i
+                    BasicArrayList__m_indexOf_1__pO__xAny = l_i
                     EXIT FUNCTION
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
-                BasicArrayList__m_indexOf_1__pO = 0
+                BasicArrayList__m_indexOf_1__pO__xAny = 0
                 EXIT FUNCTION
             END IF
         ELSE
@@ -461,21 +461,21 @@ FUNCTION BasicArrayList__m_indexOf_1__pO&& (this AS _INTEGER64, p_anyType AS _IN
                         EXIT DO
                     END IF
                 IF (jm_equals_1__hO((l_anyType), jr_aget(BasicArrayList__uget_objectArray((this)), (l_i))) <> 0) THEN
-                    BasicArrayList__m_indexOf_1__pO = l_i
+                    BasicArrayList__m_indexOf_1__pO__xAny = l_i
                     EXIT FUNCTION
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
-                BasicArrayList__m_indexOf_1__pO = 0
+                BasicArrayList__m_indexOf_1__pO__xAny = 0
                 EXIT FUNCTION
             END IF
         END IF
-        BasicArrayList__m_indexOf_1__pO = (-1)
+        BasicArrayList__m_indexOf_1__pO__xAny = (-1)
         EXIT FUNCTION
-    BasicArrayList__m_indexOf_1__pO = 0
+    BasicArrayList__m_indexOf_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicArrayList__m_lastIndexOf_1__pO&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
+FUNCTION BasicArrayList__m_lastIndexOf_1__pO__xAny&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     DIM l_i AS _INTEGER64
     DIM jfirst_N71814 AS _INTEGER64
@@ -494,12 +494,12 @@ FUNCTION BasicArrayList__m_lastIndexOf_1__pO&& (this AS _INTEGER64, p_anyType AS
                         EXIT DO
                     END IF
                 IF (jr_aget(BasicArrayList__uget_objectArray((this)), (l_i)) = 0) THEN
-                    BasicArrayList__m_lastIndexOf_1__pO = l_i
+                    BasicArrayList__m_lastIndexOf_1__pO__xAny = l_i
                     EXIT FUNCTION
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
-                BasicArrayList__m_lastIndexOf_1__pO = 0
+                BasicArrayList__m_lastIndexOf_1__pO__xAny = 0
                 EXIT FUNCTION
             END IF
         ELSE
@@ -515,18 +515,18 @@ FUNCTION BasicArrayList__m_lastIndexOf_1__pO&& (this AS _INTEGER64, p_anyType AS
                         EXIT DO
                     END IF
                 IF (jm_equals_1__hO((l_anyType), jr_aget(BasicArrayList__uget_objectArray((this)), (l_i))) <> 0) THEN
-                    BasicArrayList__m_lastIndexOf_1__pO = l_i
+                    BasicArrayList__m_lastIndexOf_1__pO__xAny = l_i
                     EXIT FUNCTION
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
-                BasicArrayList__m_lastIndexOf_1__pO = 0
+                BasicArrayList__m_lastIndexOf_1__pO__xAny = 0
                 EXIT FUNCTION
             END IF
         END IF
-        BasicArrayList__m_lastIndexOf_1__pO = (-1)
+        BasicArrayList__m_lastIndexOf_1__pO__xAny = (-1)
         EXIT FUNCTION
-    BasicArrayList__m_lastIndexOf_1__pO = 0
+    BasicArrayList__m_lastIndexOf_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicArrayList__m_get_1__pI&& (this AS _INTEGER64, p_index AS _INTEGER64)
@@ -570,7 +570,7 @@ FUNCTION BasicArrayList__m_get_1__pI&& (this AS _INTEGER64, p_index AS _INTEGER6
     BasicArrayList__m_get_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicArrayList__m_set_2__pIO&& (this AS _INTEGER64, p_index AS _INTEGER64, p_element AS _INTEGER64)
+FUNCTION BasicArrayList__m_set_2__pIO__xint_Any&& (this AS _INTEGER64, p_index AS _INTEGER64, p_element AS _INTEGER64)
     DIM l_index AS _INTEGER64
     DIM l_element AS _INTEGER64
     DIM l_stringBuffer AS _INTEGER64
@@ -580,48 +580,48 @@ FUNCTION BasicArrayList__m_set_2__pIO&& (this AS _INTEGER64, p_index AS _INTEGER
         IF (l_index >= BasicArrayList__uget_currentIndex((this))) THEN
             l_stringBuffer = StringMaker__new_0
             IF (jexc <> 0) THEN
-                BasicArrayList__m_set_2__pIO = 0
+                BasicArrayList__m_set_2__pIO__xint_Any = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_append_1__hS((l_stringBuffer), jgetf_INDEX_LABEL(CommonLabels__s_getInstance_0))
             IF (jexc <> 0) THEN
-                BasicArrayList__m_set_2__pIO = 0
+                BasicArrayList__m_set_2__pIO__xint_Any = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_appendint_1__hI((l_stringBuffer), (l_index))
             IF (jexc <> 0) THEN
-                BasicArrayList__m_set_2__pIO = 0
+                BasicArrayList__m_set_2__pIO__xint_Any = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_append_1__hS((l_stringBuffer), BasicArrayList__sget_SIZE)
             IF (jexc <> 0) THEN
-                BasicArrayList__m_set_2__pIO = 0
+                BasicArrayList__m_set_2__pIO__xint_Any = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_appendint_1__hI((l_stringBuffer), BasicArrayList__uget_currentIndex((this)))
             IF (jexc <> 0) THEN
-                BasicArrayList__m_set_2__pIO = 0
+                BasicArrayList__m_set_2__pIO__xint_Any = 0
                 EXIT FUNCTION
             END IF
             jdis = jthrow(IndexOutOfBoundsException__new_1(jm_toString_0((l_stringBuffer))))
             IF (jexc <> 0) THEN
-                BasicArrayList__m_set_2__pIO = 0
+                BasicArrayList__m_set_2__pIO__xint_Any = 0
                 EXIT FUNCTION
             END IF
         END IF
         l_oldValue = jr_aget(BasicArrayList__uget_objectArray((this)), (l_index))
         IF (jexc <> 0) THEN
-            BasicArrayList__m_set_2__pIO = 0
+            BasicArrayList__m_set_2__pIO__xint_Any = 0
             EXIT FUNCTION
         END IF
         jdis = jr_aset(BasicArrayList__uget_objectArray((this)), (l_index), (l_element))
         IF (jexc <> 0) THEN
-            BasicArrayList__m_set_2__pIO = 0
+            BasicArrayList__m_set_2__pIO__xint_Any = 0
             EXIT FUNCTION
         END IF
-        BasicArrayList__m_set_2__pIO = l_oldValue
+        BasicArrayList__m_set_2__pIO__xint_Any = l_oldValue
         EXIT FUNCTION
-    BasicArrayList__m_set_2__pIO = 0
+    BasicArrayList__m_set_2__pIO__xint_Any = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicArrayList__m_clear_0&& (this AS _INTEGER64)
@@ -663,12 +663,12 @@ FUNCTION BasicArrayList__m_isEmpty_0&& (this AS _INTEGER64)
     BasicArrayList__m_isEmpty_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicArrayList__m_contains_1__pO&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
+FUNCTION BasicArrayList__m_contains_1__pO__xAny&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     l_anyType = p_anyType
-        BasicArrayList__m_contains_1__pO = (-(jm_indexOf_1__hO((this), (l_anyType)) >= 0))
+        BasicArrayList__m_contains_1__pO__xAny = (-(jm_indexOf_1__hO__xAny((this), (l_anyType)) >= 0))
         EXIT FUNCTION
-    BasicArrayList__m_contains_1__pO = 0
+    BasicArrayList__m_contains_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicArrayList__m_toArray_0&& (this AS _INTEGER64)
@@ -677,28 +677,28 @@ FUNCTION BasicArrayList__m_toArray_0&& (this AS _INTEGER64)
     BasicArrayList__m_toArray_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicArrayList__m_toArrayType_1__pA&& (this AS _INTEGER64, p_objectArray AS _INTEGER64)
+FUNCTION BasicArrayList__m_toArrayType_1__pA__xAnyA&& (this AS _INTEGER64, p_objectArray AS _INTEGER64)
     DIM l_objectArray AS _INTEGER64
     l_objectArray = p_objectArray
         IF (jr_alen((l_objectArray)) < BasicArrayList__uget_currentIndex((this))) THEN
-            BasicArrayList__m_toArrayType_1__pA = jm_copyOfType_3__hAIU(BasicArrayList__uget_arrayUtil((this)), BasicArrayList__uget_objectArray((this)), BasicArrayList__uget_currentIndex((this)), jr_classNameOf((l_objectArray)))
+            BasicArrayList__m_toArrayType_1__pA__xAnyA = jm_copyOfType_3__hAIU(BasicArrayList__uget_arrayUtil((this)), BasicArrayList__uget_objectArray((this)), BasicArrayList__uget_currentIndex((this)), jr_classNameOf((l_objectArray)))
             EXIT FUNCTION
         END IF
         jdis = jr_arraycopy(BasicArrayList__uget_objectArray((this)), 0, (l_objectArray), 0, BasicArrayList__uget_currentIndex((this)))
         IF (jexc <> 0) THEN
-            BasicArrayList__m_toArrayType_1__pA = 0
+            BasicArrayList__m_toArrayType_1__pA__xAnyA = 0
             EXIT FUNCTION
         END IF
         IF (jr_alen((l_objectArray)) > BasicArrayList__uget_currentIndex((this))) THEN
             jdis = jr_aset((l_objectArray), BasicArrayList__uget_currentIndex((this)), 0)
             IF (jexc <> 0) THEN
-                BasicArrayList__m_toArrayType_1__pA = 0
+                BasicArrayList__m_toArrayType_1__pA__xAnyA = 0
                 EXIT FUNCTION
             END IF
         END IF
-        BasicArrayList__m_toArrayType_1__pA = l_objectArray
+        BasicArrayList__m_toArrayType_1__pA__xAnyA = l_objectArray
         EXIT FUNCTION
-    BasicArrayList__m_toArrayType_1__pA = 0
+    BasicArrayList__m_toArrayType_1__pA__xAnyA = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicArrayList__m_clone_0&& (this AS _INTEGER64)
@@ -733,7 +733,7 @@ FUNCTION BasicArrayList__m_clone_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_add_1__hO((l_list), (l_anyType))
+            jdis = jm_add_1__hO__xAny((l_list), (l_anyType))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

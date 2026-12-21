@@ -71,7 +71,7 @@ FUNCTION BillingAddressView__m_getRequest_0&& (this AS _INTEGER64)
     BillingAddressView__m_getRequest_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BillingAddressView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION BillingAddressView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_formNode AS _INTEGER64
     DIM l_e AS _INTEGER64
@@ -81,11 +81,11 @@ FUNCTION BillingAddressView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hU((l_formNode), jm_toXmlNode_1__hO(BillingAddressView__uget_streetAddress((this)), (l_document)))
+            jdis = jm_appendChild_1__hU((l_formNode), jm_toXmlNode_1__hO__xDocument(BillingAddressView__uget_streetAddress((this)), (l_document)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            BillingAddressView__m_toXmlNode_1__pO = l_formNode
+            BillingAddressView__m_toXmlNode_1__pO__xDocument = l_formNode
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -95,30 +95,30 @@ FUNCTION BillingAddressView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_XSLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(BillingAddressView__uget_logUtil((this)), jgetf_FAILURE(BillingAddressView__uget_commonStrings((this))), (this), jr_str("toXmlNode"), (l_e))
                 IF (jexc <> 0) THEN
-                    BillingAddressView__m_toXmlNode_1__pO = 0
+                    BillingAddressView__m_toXmlNode_1__pO__xDocument = 0
                     EXIT FUNCTION
                 END IF
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
-                BillingAddressView__m_toXmlNode_1__pO = 0
+                BillingAddressView__m_toXmlNode_1__pO__xDocument = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            BillingAddressView__m_toXmlNode_1__pO = 0
+            BillingAddressView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-    BillingAddressView__m_toXmlNode_1__pO = 0
+    BillingAddressView__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BillingAddressView__m_addDomNodeInterfaces_0&& (this AS _INTEGER64)
-        jdis = jm_addDomNodeInterface_1__hO((this), (this))
+        jdis = jm_addDomNodeInterface_1__hO__xDomNodeInterface((this), (this))
         IF (jexc <> 0) THEN
             BillingAddressView__m_addDomNodeInterfaces_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addDomNodeInterface_1__hO((this), StatesView__new_0)
+        jdis = jm_addDomNodeInterface_1__hO__xDomNodeInterface((this), StatesView__new_0)
         IF (jexc <> 0) THEN
             BillingAddressView__m_addDomNodeInterfaces_0 = 0
             EXIT FUNCTION

@@ -72,21 +72,21 @@ FUNCTION TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_init_1_
     TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_init_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_initImageCache_2__pOI&& (this AS _INTEGER64, p_imageCache AS _INTEGER64, p_level AS _INTEGER64)
+FUNCTION TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_initImageCache_2__pOI__xImageCache_int&& (this AS _INTEGER64, p_imageCache AS _INTEGER64, p_level AS _INTEGER64)
     DIM l_imageCache AS _INTEGER64
     DIM l_level AS _INTEGER64
     l_imageCache = p_imageCache
     l_level = p_level
         IF (jm_isInitialized_0((this)) <> 0) THEN
-            TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_initImageCache_2__pOI = 0
+            TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_initImageCache_2__pOI__xImageCache_int = 0
             EXIT FUNCTION
         END IF
         jdis = BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_init_1__hI((this), (l_level))
         IF (jexc <> 0) THEN
-            TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_initImageCache_2__pOI = 0
+            TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_initImageCache_2__pOI__xImageCache_int = 0
             EXIT FUNCTION
         END IF
-    TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_initImageCache_2__pOI = 0
+    TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_initImageCache_2__pOI__xImageCache_int = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_isLoadingLevel_1__pI&& (this AS _INTEGER64, p_level AS _INTEGER64)

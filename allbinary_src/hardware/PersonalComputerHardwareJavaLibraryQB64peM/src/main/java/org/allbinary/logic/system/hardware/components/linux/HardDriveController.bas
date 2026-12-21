@@ -56,12 +56,12 @@ FUNCTION HardDriveController__new_1&& (p_data AS _INTEGER64)
     HardDriveController__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HardDriveController__m_compareTo_1__pO&& (this AS _INTEGER64, p_componentInterface AS _INTEGER64)
+FUNCTION HardDriveController__m_compareTo_1__pO__xHardwareComponentInterface&& (this AS _INTEGER64, p_componentInterface AS _INTEGER64)
     DIM l_componentInterface AS _INTEGER64
     l_componentInterface = p_componentInterface
-        HardDriveController__m_compareTo_1__pO = 1
+        HardDriveController__m_compareTo_1__pO__xHardwareComponentInterface = 1
         EXIT FUNCTION
-    HardDriveController__m_compareTo_1__pO = 0
+    HardDriveController__m_compareTo_1__pO__xHardwareComponentInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HardDriveController__m_toString_0&& (this AS _INTEGER64)

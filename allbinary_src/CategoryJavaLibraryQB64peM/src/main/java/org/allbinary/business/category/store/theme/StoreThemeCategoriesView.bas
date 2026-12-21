@@ -56,7 +56,7 @@ FUNCTION StoreThemeCategoriesView__new_1&& (p_categoryInterface AS _INTEGER64)
     StoreThemeCategoriesView__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StoreThemeCategoriesView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION StoreThemeCategoriesView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_node AS _INTEGER64
     DIM l_childArray AS _INTEGER64
@@ -66,14 +66,14 @@ FUNCTION StoreThemeCategoriesView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_do
     DIM l_childCategoryInterface AS _INTEGER64
     DIM l_childCategoryNode AS _INTEGER64
     l_document = p_document
-        l_node = jm_toXmlNode_1__hO(StoreThemeCategoryView__new_1(StoreThemeCategoriesView__uget_categoryInterface((this))), (l_document))
+        l_node = jm_toXmlNode_1__hO__xDocument(StoreThemeCategoryView__new_1(StoreThemeCategoriesView__uget_categoryInterface((this))), (l_document))
         IF (jexc <> 0) THEN
-            StoreThemeCategoriesView__m_toXmlNode_1__pO = 0
+            StoreThemeCategoriesView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_childArray = jm_toArray_0(jm_getChildNodes_0(StoreThemeCategoriesView__uget_categoryInterface((this))))
         IF (jexc <> 0) THEN
-            StoreThemeCategoriesView__m_toXmlNode_1__pO = 0
+            StoreThemeCategoriesView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_size = jr_alen((l_childArray))
@@ -92,22 +92,22 @@ FUNCTION StoreThemeCategoriesView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_do
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_childCategoryNode = jm_toXmlNode_1__hO(StoreThemeCategoriesView__new_1((l_childCategoryInterface)), (l_document))
+            l_childCategoryNode = jm_toXmlNode_1__hO__xDocument(StoreThemeCategoriesView__new_1((l_childCategoryInterface)), (l_document))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hO((l_node), (l_childCategoryNode))
+            jdis = jm_appendChild_1__hO__xNode((l_node), (l_childCategoryNode))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            StoreThemeCategoriesView__m_toXmlNode_1__pO = 0
+            StoreThemeCategoriesView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        StoreThemeCategoriesView__m_toXmlNode_1__pO = l_node
+        StoreThemeCategoriesView__m_toXmlNode_1__pO__xDocument = l_node
         EXIT FUNCTION
-    StoreThemeCategoriesView__m_toXmlNode_1__pO = 0
+    StoreThemeCategoriesView__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 

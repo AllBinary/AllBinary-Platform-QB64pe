@@ -42,12 +42,12 @@ FUNCTION PixelDelta__init_2&& (this AS _INTEGER64, p_point AS _INTEGER64, p_colo
         EXIT FUNCTION
     END IF
     jdis = PixelDelta__initFields((this))
-        jdis = jm_setPoint_1__hO((this), (l_point))
+        jdis = jm_setPoint_1__hO__xGPoint((this), (l_point))
         IF (jexc <> 0) THEN
             PixelDelta__init_2 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setColorDelta_1__hO((this), (l_colorDelta))
+        jdis = jm_setColorDelta_1__hO__xColorDelta((this), (l_colorDelta))
         IF (jexc <> 0) THEN
             PixelDelta__init_2 = 0
             EXIT FUNCTION
@@ -84,7 +84,7 @@ FUNCTION PixelDelta__s_getKey_2__pOO&& (p_point AS _INTEGER64, p_colorDelta AS _
     jdis = PixelDelta__clinit
     l_point = p_point
     l_colorDelta = p_colorDelta
-        PixelDelta__s_getKey_2__pOO = jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_appendint_1__hI(StringMaker__new_0, jm_hashCode_1__hO(TsUtil__s_getInstance_0, (l_point))), jgetf_UNDERSCORE(CommonSeps__s_getInstance_0)), jm_toString_0(jm_getKey_0((l_colorDelta)))))
+        PixelDelta__s_getKey_2__pOO = jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_appendint_1__hI(StringMaker__new_0, jm_hashCode_1__hO__xGPoint(TsUtil__s_getInstance_0, (l_point))), jgetf_UNDERSCORE(CommonSeps__s_getInstance_0)), jm_toString_0(jm_getKey_0((l_colorDelta)))))
         EXIT FUNCTION
     PixelDelta__s_getKey_2__pOO = 0
     EXIT FUNCTION
@@ -95,11 +95,11 @@ FUNCTION PixelDelta__m_getPoint_0&& (this AS _INTEGER64)
     PixelDelta__m_getPoint_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PixelDelta__m_setPoint_1__pO&& (this AS _INTEGER64, p_point AS _INTEGER64)
+FUNCTION PixelDelta__m_setPoint_1__pO__xGPoint&& (this AS _INTEGER64, p_point AS _INTEGER64)
     DIM l_point AS _INTEGER64
     l_point = p_point
         jdis = PixelDelta__uset_point((this), (l_point))
-    PixelDelta__m_setPoint_1__pO = 0
+    PixelDelta__m_setPoint_1__pO__xGPoint = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PixelDelta__m_getColorDelta_0&& (this AS _INTEGER64)
@@ -108,11 +108,11 @@ FUNCTION PixelDelta__m_getColorDelta_0&& (this AS _INTEGER64)
     PixelDelta__m_getColorDelta_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PixelDelta__m_setColorDelta_1__pO&& (this AS _INTEGER64, p_colorDelta AS _INTEGER64)
+FUNCTION PixelDelta__m_setColorDelta_1__pO__xColorDelta&& (this AS _INTEGER64, p_colorDelta AS _INTEGER64)
     DIM l_colorDelta AS _INTEGER64
     l_colorDelta = p_colorDelta
         jdis = PixelDelta__uset_colorDelta((this), (l_colorDelta))
-    PixelDelta__m_setColorDelta_1__pO = 0
+    PixelDelta__m_setColorDelta_1__pO__xColorDelta = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PixelDelta__m_toString_0&& (this AS _INTEGER64)

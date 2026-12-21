@@ -73,7 +73,7 @@ FUNCTION ColorsView__new_0&&
     ColorsView__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ColorsView__m_getColorNode_4__pOIII&& (this AS _INTEGER64, p_document AS _INTEGER64, p_redIndex AS _INTEGER64, p_greenIndex AS _INTEGER64, p_blueIndex AS _INTEGER64)
+FUNCTION ColorsView__m_getColorNode_4__pOIII__xDocument_int_int_int&& (this AS _INTEGER64, p_document AS _INTEGER64, p_redIndex AS _INTEGER64, p_greenIndex AS _INTEGER64, p_blueIndex AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_redIndex AS _INTEGER64
     DIM l_greenIndex AS _INTEGER64
@@ -86,56 +86,56 @@ FUNCTION ColorsView__m_getColorNode_4__pOIII&& (this AS _INTEGER64, p_document A
     l_blueIndex = p_blueIndex
         l_hexColorStringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            ColorsView__m_getColorNode_4__pOIII = 0
+            ColorsView__m_getColorNode_4__pOIII__xDocument_int_int_int = 0
             EXIT FUNCTION
         END IF
         IF (l_redIndex < ColorsView__uget_HEXRADIX((this))) THEN
             jdis = jm_append_1__hS((l_hexColorStringBuffer), jgetf_ZERO(ColorsView__uget_commonPhoneStrings((this))))
             IF (jexc <> 0) THEN
-                ColorsView__m_getColorNode_4__pOIII = 0
+                ColorsView__m_getColorNode_4__pOIII__xDocument_int_int_int = 0
                 EXIT FUNCTION
             END IF
         END IF
         jdis = jm_append_1__hS((l_hexColorStringBuffer), Integer__s_toString_2__hII((l_redIndex), ColorsView__uget_HEXRADIX((this))))
         IF (jexc <> 0) THEN
-            ColorsView__m_getColorNode_4__pOIII = 0
+            ColorsView__m_getColorNode_4__pOIII__xDocument_int_int_int = 0
             EXIT FUNCTION
         END IF
         IF (l_greenIndex < ColorsView__uget_HEXRADIX((this))) THEN
             jdis = jm_append_1__hS((l_hexColorStringBuffer), jgetf_ZERO(ColorsView__uget_commonPhoneStrings((this))))
             IF (jexc <> 0) THEN
-                ColorsView__m_getColorNode_4__pOIII = 0
+                ColorsView__m_getColorNode_4__pOIII__xDocument_int_int_int = 0
                 EXIT FUNCTION
             END IF
         END IF
         jdis = jm_append_1__hS((l_hexColorStringBuffer), Integer__s_toString_2__hII((l_greenIndex), ColorsView__uget_HEXRADIX((this))))
         IF (jexc <> 0) THEN
-            ColorsView__m_getColorNode_4__pOIII = 0
+            ColorsView__m_getColorNode_4__pOIII__xDocument_int_int_int = 0
             EXIT FUNCTION
         END IF
         IF (l_blueIndex < ColorsView__uget_HEXRADIX((this))) THEN
             jdis = jm_append_1__hS((l_hexColorStringBuffer), jgetf_ZERO(ColorsView__uget_commonPhoneStrings((this))))
             IF (jexc <> 0) THEN
-                ColorsView__m_getColorNode_4__pOIII = 0
+                ColorsView__m_getColorNode_4__pOIII__xDocument_int_int_int = 0
                 EXIT FUNCTION
             END IF
         END IF
         jdis = jm_append_1__hS((l_hexColorStringBuffer), Integer__s_toString_2__hII((l_blueIndex), ColorsView__uget_HEXRADIX((this))))
         IF (jexc <> 0) THEN
-            ColorsView__m_getColorNode_4__pOIII = 0
+            ColorsView__m_getColorNode_4__pOIII__xDocument_int_int_int = 0
             EXIT FUNCTION
         END IF
-        l_colorNode = ModDomHelper__s_createNameValueNodes_3__hOSS((l_document), jgetf_NAME(ColorData__s_getInstance_0), jm_toString_0((l_hexColorStringBuffer)))
+        l_colorNode = ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), jgetf_NAME(ColorData__s_getInstance_0), jm_toString_0((l_hexColorStringBuffer)))
         IF (jexc <> 0) THEN
-            ColorsView__m_getColorNode_4__pOIII = 0
+            ColorsView__m_getColorNode_4__pOIII__xDocument_int_int_int = 0
             EXIT FUNCTION
         END IF
-        ColorsView__m_getColorNode_4__pOIII = l_colorNode
+        ColorsView__m_getColorNode_4__pOIII__xDocument_int_int_int = l_colorNode
         EXIT FUNCTION
-    ColorsView__m_getColorNode_4__pOIII = 0
+    ColorsView__m_getColorNode_4__pOIII__xDocument_int_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ColorsView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION ColorsView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_node AS _INTEGER64
     DIM l_blackNode AS _INTEGER64
@@ -160,19 +160,19 @@ FUNCTION ColorsView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INT
     DIM jfirst_N71346 AS _INTEGER64
     DIM jfirst_N71354 AS _INTEGER64
     l_document = p_document
-        l_node = ModDomHelper__s_createNameValueNodes_3__hOSS((l_document), jgetf_NAME(ColorsData__s_getInstance_0), jr_str("RGB Colors In Hex"))
+        l_node = ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), jgetf_NAME(ColorsData__s_getInstance_0), jr_str("RGB Colors In Hex"))
         IF (jexc <> 0) THEN
-            ColorsView__m_toXmlNode_1__pO = 0
+            ColorsView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        l_blackNode = ModDomHelper__s_createNameValueNodes_3__hOSS((l_document), jgetf_NAME(ColorData__s_getInstance_0), jr_str("000000"))
+        l_blackNode = ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), jgetf_NAME(ColorData__s_getInstance_0), jr_str("000000"))
         IF (jexc <> 0) THEN
-            ColorsView__m_toXmlNode_1__pO = 0
+            ColorsView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hO((l_node), (l_blackNode))
+        jdis = jm_appendChild_1__hO__xNode((l_node), (l_blackNode))
         IF (jexc <> 0) THEN
-            ColorsView__m_toXmlNode_1__pO = 0
+            ColorsView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         
@@ -220,27 +220,27 @@ FUNCTION ColorsView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INT
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_colorNode = ModDomHelper__s_createNameValueNodes_3__hOSS((l_document), jgetf_NAME(ColorData__s_getInstance_0), jm_toString_0((l_hexColorStringBuffer)))
+            l_colorNode = ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), jgetf_NAME(ColorData__s_getInstance_0), jm_toString_0((l_hexColorStringBuffer)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hO((l_node), (l_colorNode))
+            jdis = jm_appendChild_1__hO__xNode((l_node), (l_colorNode))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            ColorsView__m_toXmlNode_1__pO = 0
+            ColorsView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        l_whiteNode = ModDomHelper__s_createNameValueNodes_3__hOSS((l_document), jgetf_NAME(ColorData__s_getInstance_0), jr_str("FFFFFF"))
+        l_whiteNode = ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), jgetf_NAME(ColorData__s_getInstance_0), jr_str("FFFFFF"))
         IF (jexc <> 0) THEN
-            ColorsView__m_toXmlNode_1__pO = 0
+            ColorsView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hO((l_node), (l_whiteNode))
+        jdis = jm_appendChild_1__hO__xNode((l_node), (l_whiteNode))
         IF (jexc <> 0) THEN
-            ColorsView__m_toXmlNode_1__pO = 0
+            ColorsView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         
@@ -276,7 +276,7 @@ FUNCTION ColorsView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INT
                         IF (NOT (l_redIndex < jidiv(ColorsView__uget_MAX((this)), 2))) THEN
                             EXIT DO
                         END IF
-                    jdis = jm_appendChild_1__hO((l_node), jm_getColorNode_4__hOIII((this), (l_document), (l_redIndex), (l_greenIndex), (l_blueIndex)))
+                    jdis = jm_appendChild_1__hO((l_node), jm_getColorNode_4__hOIII__xDocument_int_int_int((this), (l_document), (l_redIndex), (l_greenIndex), (l_blueIndex)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -290,7 +290,7 @@ FUNCTION ColorsView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INT
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            ColorsView__m_toXmlNode_1__pO = 0
+            ColorsView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         
@@ -326,7 +326,7 @@ FUNCTION ColorsView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INT
                         IF (NOT (l_blueIndex < jidiv(ColorsView__uget_MAX((this)), 2))) THEN
                             EXIT DO
                         END IF
-                    jdis = jm_appendChild_1__hO((l_node), jm_getColorNode_4__hOIII((this), (l_document), (l_redIndex), (l_greenIndex), (l_blueIndex)))
+                    jdis = jm_appendChild_1__hO((l_node), jm_getColorNode_4__hOIII__xDocument_int_int_int((this), (l_document), (l_redIndex), (l_greenIndex), (l_blueIndex)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -340,7 +340,7 @@ FUNCTION ColorsView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INT
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            ColorsView__m_toXmlNode_1__pO = 0
+            ColorsView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         
@@ -376,7 +376,7 @@ FUNCTION ColorsView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INT
                         IF (NOT (l_blueIndex < jidiv(ColorsView__uget_MAX((this)), 2))) THEN
                             EXIT DO
                         END IF
-                    jdis = jm_appendChild_1__hO((l_node), jm_getColorNode_4__hOIII((this), (l_document), (l_redIndex), (l_greenIndex), (l_blueIndex)))
+                    jdis = jm_appendChild_1__hO((l_node), jm_getColorNode_4__hOIII__xDocument_int_int_int((this), (l_document), (l_redIndex), (l_greenIndex), (l_blueIndex)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -390,7 +390,7 @@ FUNCTION ColorsView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INT
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            ColorsView__m_toXmlNode_1__pO = 0
+            ColorsView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         
@@ -426,7 +426,7 @@ FUNCTION ColorsView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INT
                         IF (NOT (l_blueIndex < ColorsView__uget_MAX((this)))) THEN
                             EXIT DO
                         END IF
-                    jdis = jm_appendChild_1__hO((l_node), jm_getColorNode_4__hOIII((this), (l_document), (l_redIndex), (l_greenIndex), (l_blueIndex)))
+                    jdis = jm_appendChild_1__hO((l_node), jm_getColorNode_4__hOIII__xDocument_int_int_int((this), (l_document), (l_redIndex), (l_greenIndex), (l_blueIndex)))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
@@ -440,12 +440,12 @@ FUNCTION ColorsView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INT
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            ColorsView__m_toXmlNode_1__pO = 0
+            ColorsView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        ColorsView__m_toXmlNode_1__pO = l_node
+        ColorsView__m_toXmlNode_1__pO__xDocument = l_node
         EXIT FUNCTION
-    ColorsView__m_toXmlNode_1__pO = 0
+    ColorsView__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 

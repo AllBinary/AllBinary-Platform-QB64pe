@@ -88,15 +88,15 @@ FUNCTION DemoGameMidlet__m_createDemoGameCanvasRunnableInterface_0&& (this AS _I
     DemoGameMidlet__m_createDemoGameCanvasRunnableInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DemoGameMidlet__m_createGameCanvasRunnable_1__pO&& (this AS _INTEGER64, p_allBinaryGameLayerManager AS _INTEGER64)
+FUNCTION DemoGameMidlet__m_createGameCanvasRunnable_1__pO__xAllBinaryGameLayerManager&& (this AS _INTEGER64, p_allBinaryGameLayerManager AS _INTEGER64)
     DIM l_allBinaryGameLayerManager AS _INTEGER64
     l_allBinaryGameLayerManager = p_allBinaryGameLayerManager
         jdis = jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(DemoGameMidlet__uget_commonStrings((this)))))
         IF (jexc <> 0) THEN
-            DemoGameMidlet__m_createGameCanvasRunnable_1__pO = 0
+            DemoGameMidlet__m_createGameCanvasRunnable_1__pO__xAllBinaryGameLayerManager = 0
             EXIT FUNCTION
         END IF
-    DemoGameMidlet__m_createGameCanvasRunnable_1__pO = 0
+    DemoGameMidlet__m_createGameCanvasRunnable_1__pO__xAllBinaryGameLayerManager = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DemoGameMidlet__m_createGameCanvasRunnableInterface_0&& (this AS _INTEGER64)
@@ -130,7 +130,7 @@ FUNCTION DemoGameMidlet__m_setDemo_0&& (this AS _INTEGER64)
             DemoGameMidlet__m_setDemo_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_runTask_1__hO(PrimaryThreadPool__s_getInstance_0, DemoRunnable__new_1((this)))
+        jdis = jm_runTask_1__hO__xDemoRunnable(PrimaryThreadPool__s_getInstance_0, DemoRunnable__new_1((this)))
         IF (jexc <> 0) THEN
             DemoGameMidlet__m_setDemo_0 = 0
             EXIT FUNCTION
@@ -168,7 +168,7 @@ FUNCTION DemoGameMidlet__m_createGame_0&& (this AS _INTEGER64)
             DemoGameMidlet__m_createGame_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_runTask_1__hO(PrimaryThreadPool__s_getInstance_0, CreateGameRunnable__new_2((this), (l_hashtable)))
+        jdis = jm_runTask_1__hO__xCreateGameRunnable(PrimaryThreadPool__s_getInstance_0, CreateGameRunnable__new_2((this), (l_hashtable)))
         IF (jexc <> 0) THEN
             DemoGameMidlet__m_createGame_0 = 0
             EXIT FUNCTION

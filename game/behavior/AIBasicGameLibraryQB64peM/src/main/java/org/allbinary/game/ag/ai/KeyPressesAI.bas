@@ -58,7 +58,7 @@ FUNCTION KeyPressesAI__init_3&& (this AS _INTEGER64, p_hashtable AS _INTEGER64, 
             KeyPressesAI__init_3 = 0
             EXIT FUNCTION
         END IF
-        l_objectArray = jm_getKeysAsArray_1__hO(HashtableUtil__s_getInstance_0, (l_hashtable))
+        l_objectArray = jm_getKeysAsArray_1__hO__xABHashtable(HashtableUtil__s_getInstance_0, (l_hashtable))
         IF (jexc <> 0) THEN
             KeyPressesAI__init_3 = 0
             EXIT FUNCTION
@@ -75,7 +75,7 @@ FUNCTION KeyPressesAI__init_3&& (this AS _INTEGER64, p_hashtable AS _INTEGER64, 
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
-            jdis = jr_aset(KeyPressesAI__uget_keys((this)), (l_index), jm_get_1__hO((l_hashtable), jr_aget((l_objectArray), (l_index))))
+            jdis = jr_aset(KeyPressesAI__uget_keys((this)), (l_index), jm_get_1__hO__xAny((l_hashtable), jr_aget((l_objectArray), (l_index))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -99,7 +99,7 @@ FUNCTION KeyPressesAI__new_3&& (p_hashtable AS _INTEGER64, p_ownerLayerInterface
     KeyPressesAI__new_3 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION KeyPressesAI__m_processAI_1__pO&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
+FUNCTION KeyPressesAI__m_processAI_1__pO__xAllBinaryLayerManager&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
     DIM l_allBinaryLayerManager AS _INTEGER64
     DIM l_index AS _INTEGER64
     DIM jfirst_N71481 AS _INTEGER64
@@ -122,11 +122,11 @@ FUNCTION KeyPressesAI__m_processAI_1__pO&& (this AS _INTEGER64, p_allBinaryLayer
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
-                KeyPressesAI__m_processAI_1__pO = 0
+                KeyPressesAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
                 EXIT FUNCTION
             END IF
         END IF
-    KeyPressesAI__m_processAI_1__pO = 0
+    KeyPressesAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION KeyPressesAI__m_toggle_0&& (this AS _INTEGER64)

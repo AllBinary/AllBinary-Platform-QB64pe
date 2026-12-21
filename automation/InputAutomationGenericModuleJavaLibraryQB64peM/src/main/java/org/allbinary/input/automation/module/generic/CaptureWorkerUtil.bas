@@ -105,8 +105,8 @@ FUNCTION CaptureWorkerUtil__s_processProfileActionConditions_2__pOO&& (p_vector 
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_shouldProcess_1__hO((l_profileActionConditionInterface), (l_frame)) <> 0) THEN
-                jdis = jm_process_1__hO((l_profileActionConditionInterface), (l_frame))
+            IF (jm_shouldProcess_1__hO__xLong((l_profileActionConditionInterface), (l_frame)) <> 0) THEN
+                jdis = jm_process_1__hO__xLong((l_profileActionConditionInterface), (l_frame))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF

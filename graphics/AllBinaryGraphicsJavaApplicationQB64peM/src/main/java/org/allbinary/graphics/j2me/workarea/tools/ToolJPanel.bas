@@ -149,12 +149,12 @@ FUNCTION ToolJPanel__m_initComponents_0&& (this AS _INTEGER64)
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setLayout_1__hO((this), GridLayout__new_2(17, 1))
+        jdis = jm_setLayout_1__hO__xGridLayout((this), GridLayout__new_2(17, 1))
         IF (jexc <> 0) THEN
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setFont_1__hO(ToolJPanel__uget_lineJButton((this)), Font__new_3(jr_str("Dialog"), 0, 10))
+        jdis = jm_setFont_1__hO__xFont(ToolJPanel__uget_lineJButton((this)), Font__new_3(jr_str("Dialog"), 0, 10))
         IF (jexc <> 0) THEN
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -164,7 +164,7 @@ FUNCTION ToolJPanel__m_initComponents_0&& (this AS _INTEGER64)
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addMouseListener_1__hO(ToolJPanel__uget_lineJButton((this)), ToolJPanel_1__new_1((this)))
+        jdis = jm_addMouseListener_1__hO__xMouseAdapter(ToolJPanel__uget_lineJButton((this)), ToolJPanel_1__new_1((this)))
         IF (jexc <> 0) THEN
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -174,7 +174,7 @@ FUNCTION ToolJPanel__m_initComponents_0&& (this AS _INTEGER64)
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setFont_1__hO(ToolJPanel__uget_rectJButton((this)), Font__new_3(jr_str("Dialog"), 0, 10))
+        jdis = jm_setFont_1__hO__xFont(ToolJPanel__uget_rectJButton((this)), Font__new_3(jr_str("Dialog"), 0, 10))
         IF (jexc <> 0) THEN
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -184,7 +184,7 @@ FUNCTION ToolJPanel__m_initComponents_0&& (this AS _INTEGER64)
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addMouseListener_1__hO(ToolJPanel__uget_rectJButton((this)), ToolJPanel_2__new_1((this)))
+        jdis = jm_addMouseListener_1__hO__xMouseAdapter(ToolJPanel__uget_rectJButton((this)), ToolJPanel_2__new_1((this)))
         IF (jexc <> 0) THEN
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -194,7 +194,7 @@ FUNCTION ToolJPanel__m_initComponents_0&& (this AS _INTEGER64)
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setFont_1__hO(ToolJPanel__uget_arcJButton((this)), Font__new_3(jr_str("Dialog"), 0, 10))
+        jdis = jm_setFont_1__hO__xFont(ToolJPanel__uget_arcJButton((this)), Font__new_3(jr_str("Dialog"), 0, 10))
         IF (jexc <> 0) THEN
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -204,7 +204,7 @@ FUNCTION ToolJPanel__m_initComponents_0&& (this AS _INTEGER64)
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addMouseListener_1__hO(ToolJPanel__uget_arcJButton((this)), ToolJPanel_3__new_1((this)))
+        jdis = jm_addMouseListener_1__hO__xMouseAdapter(ToolJPanel__uget_arcJButton((this)), ToolJPanel_3__new_1((this)))
         IF (jexc <> 0) THEN
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -214,7 +214,7 @@ FUNCTION ToolJPanel__m_initComponents_0&& (this AS _INTEGER64)
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setFont_1__hO(ToolJPanel__uget_stringJButton((this)), Font__new_3(jr_str("Dialog"), 0, 10))
+        jdis = jm_setFont_1__hO__xFont(ToolJPanel__uget_stringJButton((this)), Font__new_3(jr_str("Dialog"), 0, 10))
         IF (jexc <> 0) THEN
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -224,7 +224,7 @@ FUNCTION ToolJPanel__m_initComponents_0&& (this AS _INTEGER64)
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addMouseListener_1__hO(ToolJPanel__uget_stringJButton((this)), ToolJPanel_4__new_1((this)))
+        jdis = jm_addMouseListener_1__hO__xMouseAdapter(ToolJPanel__uget_stringJButton((this)), ToolJPanel_4__new_1((this)))
         IF (jexc <> 0) THEN
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -234,7 +234,7 @@ FUNCTION ToolJPanel__m_initComponents_0&& (this AS _INTEGER64)
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setFont_1__hO(ToolJPanel__uget_charJButton((this)), Font__new_3(jr_str("Dialog"), 0, 10))
+        jdis = jm_setFont_1__hO__xFont(ToolJPanel__uget_charJButton((this)), Font__new_3(jr_str("Dialog"), 0, 10))
         IF (jexc <> 0) THEN
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -244,7 +244,7 @@ FUNCTION ToolJPanel__m_initComponents_0&& (this AS _INTEGER64)
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addMouseListener_1__hO(ToolJPanel__uget_charJButton((this)), ToolJPanel_5__new_1((this)))
+        jdis = jm_addMouseListener_1__hO__xMouseAdapter(ToolJPanel__uget_charJButton((this)), ToolJPanel_5__new_1((this)))
         IF (jexc <> 0) THEN
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -254,7 +254,7 @@ FUNCTION ToolJPanel__m_initComponents_0&& (this AS _INTEGER64)
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setFont_1__hO(ToolJPanel__uget_roundRectJButton((this)), Font__new_3(jr_str("Dialog"), 0, 10))
+        jdis = jm_setFont_1__hO__xFont(ToolJPanel__uget_roundRectJButton((this)), Font__new_3(jr_str("Dialog"), 0, 10))
         IF (jexc <> 0) THEN
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -264,7 +264,7 @@ FUNCTION ToolJPanel__m_initComponents_0&& (this AS _INTEGER64)
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addMouseListener_1__hO(ToolJPanel__uget_roundRectJButton((this)), ToolJPanel_6__new_1((this)))
+        jdis = jm_addMouseListener_1__hO__xMouseAdapter(ToolJPanel__uget_roundRectJButton((this)), ToolJPanel_6__new_1((this)))
         IF (jexc <> 0) THEN
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -274,7 +274,7 @@ FUNCTION ToolJPanel__m_initComponents_0&& (this AS _INTEGER64)
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setFont_1__hO(ToolJPanel__uget_imageJButton((this)), Font__new_3(jr_str("Dialog"), 0, 10))
+        jdis = jm_setFont_1__hO__xFont(ToolJPanel__uget_imageJButton((this)), Font__new_3(jr_str("Dialog"), 0, 10))
         IF (jexc <> 0) THEN
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -284,7 +284,7 @@ FUNCTION ToolJPanel__m_initComponents_0&& (this AS _INTEGER64)
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addMouseListener_1__hO(ToolJPanel__uget_imageJButton((this)), ToolJPanel_7__new_1((this)))
+        jdis = jm_addMouseListener_1__hO__xMouseAdapter(ToolJPanel__uget_imageJButton((this)), ToolJPanel_7__new_1((this)))
         IF (jexc <> 0) THEN
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -294,7 +294,7 @@ FUNCTION ToolJPanel__m_initComponents_0&& (this AS _INTEGER64)
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setFont_1__hO(ToolJPanel__uget_fillArcJButton((this)), Font__new_3(jr_str("Dialog"), 0, 10))
+        jdis = jm_setFont_1__hO__xFont(ToolJPanel__uget_fillArcJButton((this)), Font__new_3(jr_str("Dialog"), 0, 10))
         IF (jexc <> 0) THEN
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -304,7 +304,7 @@ FUNCTION ToolJPanel__m_initComponents_0&& (this AS _INTEGER64)
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addMouseListener_1__hO(ToolJPanel__uget_fillArcJButton((this)), ToolJPanel_8__new_1((this)))
+        jdis = jm_addMouseListener_1__hO__xMouseAdapter(ToolJPanel__uget_fillArcJButton((this)), ToolJPanel_8__new_1((this)))
         IF (jexc <> 0) THEN
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -314,7 +314,7 @@ FUNCTION ToolJPanel__m_initComponents_0&& (this AS _INTEGER64)
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setFont_1__hO(ToolJPanel__uget_fillRectJButton((this)), Font__new_3(jr_str("Dialog"), 0, 10))
+        jdis = jm_setFont_1__hO__xFont(ToolJPanel__uget_fillRectJButton((this)), Font__new_3(jr_str("Dialog"), 0, 10))
         IF (jexc <> 0) THEN
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -324,7 +324,7 @@ FUNCTION ToolJPanel__m_initComponents_0&& (this AS _INTEGER64)
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addMouseListener_1__hO(ToolJPanel__uget_fillRectJButton((this)), ToolJPanel_9__new_1((this)))
+        jdis = jm_addMouseListener_1__hO__xMouseAdapter(ToolJPanel__uget_fillRectJButton((this)), ToolJPanel_9__new_1((this)))
         IF (jexc <> 0) THEN
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -334,7 +334,7 @@ FUNCTION ToolJPanel__m_initComponents_0&& (this AS _INTEGER64)
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setFont_1__hO(ToolJPanel__uget_fillRoundRectJButton((this)), Font__new_3(jr_str("Dialog"), 0, 10))
+        jdis = jm_setFont_1__hO__xFont(ToolJPanel__uget_fillRoundRectJButton((this)), Font__new_3(jr_str("Dialog"), 0, 10))
         IF (jexc <> 0) THEN
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -344,7 +344,7 @@ FUNCTION ToolJPanel__m_initComponents_0&& (this AS _INTEGER64)
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addMouseListener_1__hO(ToolJPanel__uget_fillRoundRectJButton((this)), ToolJPanel_10__new_1((this)))
+        jdis = jm_addMouseListener_1__hO__xMouseAdapter(ToolJPanel__uget_fillRoundRectJButton((this)), ToolJPanel_10__new_1((this)))
         IF (jexc <> 0) THEN
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -354,7 +354,7 @@ FUNCTION ToolJPanel__m_initComponents_0&& (this AS _INTEGER64)
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setFont_1__hO(ToolJPanel__uget_dottedLineJButton((this)), Font__new_3(jr_str("Dialog"), 0, 10))
+        jdis = jm_setFont_1__hO__xFont(ToolJPanel__uget_dottedLineJButton((this)), Font__new_3(jr_str("Dialog"), 0, 10))
         IF (jexc <> 0) THEN
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -364,7 +364,7 @@ FUNCTION ToolJPanel__m_initComponents_0&& (this AS _INTEGER64)
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addMouseListener_1__hO(ToolJPanel__uget_dottedLineJButton((this)), ToolJPanel_11__new_1((this)))
+        jdis = jm_addMouseListener_1__hO__xMouseAdapter(ToolJPanel__uget_dottedLineJButton((this)), ToolJPanel_11__new_1((this)))
         IF (jexc <> 0) THEN
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -374,7 +374,7 @@ FUNCTION ToolJPanel__m_initComponents_0&& (this AS _INTEGER64)
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setFont_1__hO(ToolJPanel__uget_dottedRectButton((this)), Font__new_3(jr_str("Dialog"), 0, 10))
+        jdis = jm_setFont_1__hO__xFont(ToolJPanel__uget_dottedRectButton((this)), Font__new_3(jr_str("Dialog"), 0, 10))
         IF (jexc <> 0) THEN
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -384,7 +384,7 @@ FUNCTION ToolJPanel__m_initComponents_0&& (this AS _INTEGER64)
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addMouseListener_1__hO(ToolJPanel__uget_dottedRectButton((this)), ToolJPanel_12__new_1((this)))
+        jdis = jm_addMouseListener_1__hO__xMouseAdapter(ToolJPanel__uget_dottedRectButton((this)), ToolJPanel_12__new_1((this)))
         IF (jexc <> 0) THEN
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -394,7 +394,7 @@ FUNCTION ToolJPanel__m_initComponents_0&& (this AS _INTEGER64)
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setFont_1__hO(ToolJPanel__uget_dottedArcJButton((this)), Font__new_3(jr_str("Dialog"), 0, 10))
+        jdis = jm_setFont_1__hO__xFont(ToolJPanel__uget_dottedArcJButton((this)), Font__new_3(jr_str("Dialog"), 0, 10))
         IF (jexc <> 0) THEN
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -404,7 +404,7 @@ FUNCTION ToolJPanel__m_initComponents_0&& (this AS _INTEGER64)
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addMouseListener_1__hO(ToolJPanel__uget_dottedArcJButton((this)), ToolJPanel_13__new_1((this)))
+        jdis = jm_addMouseListener_1__hO__xMouseAdapter(ToolJPanel__uget_dottedArcJButton((this)), ToolJPanel_13__new_1((this)))
         IF (jexc <> 0) THEN
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -414,7 +414,7 @@ FUNCTION ToolJPanel__m_initComponents_0&& (this AS _INTEGER64)
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setFont_1__hO(ToolJPanel__uget_dottedFillRectJButton((this)), Font__new_3(jr_str("Dialog"), 0, 10))
+        jdis = jm_setFont_1__hO__xFont(ToolJPanel__uget_dottedFillRectJButton((this)), Font__new_3(jr_str("Dialog"), 0, 10))
         IF (jexc <> 0) THEN
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -424,7 +424,7 @@ FUNCTION ToolJPanel__m_initComponents_0&& (this AS _INTEGER64)
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addMouseListener_1__hO(ToolJPanel__uget_dottedFillRectJButton((this)), ToolJPanel_14__new_1((this)))
+        jdis = jm_addMouseListener_1__hO__xMouseAdapter(ToolJPanel__uget_dottedFillRectJButton((this)), ToolJPanel_14__new_1((this)))
         IF (jexc <> 0) THEN
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -434,7 +434,7 @@ FUNCTION ToolJPanel__m_initComponents_0&& (this AS _INTEGER64)
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setFont_1__hO(ToolJPanel__uget_dottedFillArcJButton((this)), Font__new_3(jr_str("Dialog"), 0, 10))
+        jdis = jm_setFont_1__hO__xFont(ToolJPanel__uget_dottedFillArcJButton((this)), Font__new_3(jr_str("Dialog"), 0, 10))
         IF (jexc <> 0) THEN
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -444,7 +444,7 @@ FUNCTION ToolJPanel__m_initComponents_0&& (this AS _INTEGER64)
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addMouseListener_1__hO(ToolJPanel__uget_dottedFillArcJButton((this)), ToolJPanel_15__new_1((this)))
+        jdis = jm_addMouseListener_1__hO__xMouseAdapter(ToolJPanel__uget_dottedFillArcJButton((this)), ToolJPanel_15__new_1((this)))
         IF (jexc <> 0) THEN
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -454,7 +454,7 @@ FUNCTION ToolJPanel__m_initComponents_0&& (this AS _INTEGER64)
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setFont_1__hO(ToolJPanel__uget_dottedFillRountRectJButton((this)), Font__new_3(jr_str("Dialog"), 0, 10))
+        jdis = jm_setFont_1__hO__xFont(ToolJPanel__uget_dottedFillRountRectJButton((this)), Font__new_3(jr_str("Dialog"), 0, 10))
         IF (jexc <> 0) THEN
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -464,7 +464,7 @@ FUNCTION ToolJPanel__m_initComponents_0&& (this AS _INTEGER64)
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addMouseListener_1__hO(ToolJPanel__uget_dottedFillRountRectJButton((this)), ToolJPanel_16__new_1((this)))
+        jdis = jm_addMouseListener_1__hO__xMouseAdapter(ToolJPanel__uget_dottedFillRountRectJButton((this)), ToolJPanel_16__new_1((this)))
         IF (jexc <> 0) THEN
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -474,7 +474,7 @@ FUNCTION ToolJPanel__m_initComponents_0&& (this AS _INTEGER64)
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setLayout_1__hO(ToolJPanel__uget_colorJPanel((this)), GridLayout__new_2(1, 1))
+        jdis = jm_setLayout_1__hO__xGridLayout(ToolJPanel__uget_colorJPanel((this)), GridLayout__new_2(1, 1))
         IF (jexc <> 0) THEN
             ToolJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -492,180 +492,180 @@ FUNCTION ToolJPanel__m_initComponents_0&& (this AS _INTEGER64)
     ToolJPanel__m_initComponents_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ToolJPanel__m_dottedFillRountRectJButtonMousePressed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ToolJPanel__m_dottedFillRountRectJButtonMousePressed_1__pO__xMouseEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
         jdis = jm_setSelectedTool_1__hS(ToolFactory__s_getInstance_0, jm_getText_0(ToolJPanel__uget_dottedFillRountRectJButton((this))))
         IF (jexc <> 0) THEN
-            ToolJPanel__m_dottedFillRountRectJButtonMousePressed_1__pO = 0
+            ToolJPanel__m_dottedFillRountRectJButtonMousePressed_1__pO__xMouseEvent = 0
             EXIT FUNCTION
         END IF
-    ToolJPanel__m_dottedFillRountRectJButtonMousePressed_1__pO = 0
+    ToolJPanel__m_dottedFillRountRectJButtonMousePressed_1__pO__xMouseEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ToolJPanel__m_dottedFillArcJButtonMousePressed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ToolJPanel__m_dottedFillArcJButtonMousePressed_1__pO__xMouseEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
         jdis = jm_setSelectedTool_1__hS(ToolFactory__s_getInstance_0, jm_getText_0(ToolJPanel__uget_dottedFillArcJButton((this))))
         IF (jexc <> 0) THEN
-            ToolJPanel__m_dottedFillArcJButtonMousePressed_1__pO = 0
+            ToolJPanel__m_dottedFillArcJButtonMousePressed_1__pO__xMouseEvent = 0
             EXIT FUNCTION
         END IF
-    ToolJPanel__m_dottedFillArcJButtonMousePressed_1__pO = 0
+    ToolJPanel__m_dottedFillArcJButtonMousePressed_1__pO__xMouseEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ToolJPanel__m_dottedFillRectJButtonMousePressed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ToolJPanel__m_dottedFillRectJButtonMousePressed_1__pO__xMouseEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
         jdis = jm_setSelectedTool_1__hS(ToolFactory__s_getInstance_0, jm_getText_0(ToolJPanel__uget_dottedFillRectJButton((this))))
         IF (jexc <> 0) THEN
-            ToolJPanel__m_dottedFillRectJButtonMousePressed_1__pO = 0
+            ToolJPanel__m_dottedFillRectJButtonMousePressed_1__pO__xMouseEvent = 0
             EXIT FUNCTION
         END IF
-    ToolJPanel__m_dottedFillRectJButtonMousePressed_1__pO = 0
+    ToolJPanel__m_dottedFillRectJButtonMousePressed_1__pO__xMouseEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ToolJPanel__m_dottedArcJButtonMousePressed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ToolJPanel__m_dottedArcJButtonMousePressed_1__pO__xMouseEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
         jdis = jm_setSelectedTool_1__hS(ToolFactory__s_getInstance_0, jm_getText_0(ToolJPanel__uget_dottedArcJButton((this))))
         IF (jexc <> 0) THEN
-            ToolJPanel__m_dottedArcJButtonMousePressed_1__pO = 0
+            ToolJPanel__m_dottedArcJButtonMousePressed_1__pO__xMouseEvent = 0
             EXIT FUNCTION
         END IF
-    ToolJPanel__m_dottedArcJButtonMousePressed_1__pO = 0
+    ToolJPanel__m_dottedArcJButtonMousePressed_1__pO__xMouseEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ToolJPanel__m_dottedRectButtonMousePressed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ToolJPanel__m_dottedRectButtonMousePressed_1__pO__xMouseEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
         jdis = jm_setSelectedTool_1__hS(ToolFactory__s_getInstance_0, jm_getText_0(ToolJPanel__uget_dottedRectButton((this))))
         IF (jexc <> 0) THEN
-            ToolJPanel__m_dottedRectButtonMousePressed_1__pO = 0
+            ToolJPanel__m_dottedRectButtonMousePressed_1__pO__xMouseEvent = 0
             EXIT FUNCTION
         END IF
-    ToolJPanel__m_dottedRectButtonMousePressed_1__pO = 0
+    ToolJPanel__m_dottedRectButtonMousePressed_1__pO__xMouseEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ToolJPanel__m_dottedLineJButtonMousePressed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ToolJPanel__m_dottedLineJButtonMousePressed_1__pO__xMouseEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
         jdis = jm_setSelectedTool_1__hS(ToolFactory__s_getInstance_0, jm_getText_0(ToolJPanel__uget_dottedLineJButton((this))))
         IF (jexc <> 0) THEN
-            ToolJPanel__m_dottedLineJButtonMousePressed_1__pO = 0
+            ToolJPanel__m_dottedLineJButtonMousePressed_1__pO__xMouseEvent = 0
             EXIT FUNCTION
         END IF
-    ToolJPanel__m_dottedLineJButtonMousePressed_1__pO = 0
+    ToolJPanel__m_dottedLineJButtonMousePressed_1__pO__xMouseEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ToolJPanel__m_fillRoundRectJButtonMousePressed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ToolJPanel__m_fillRoundRectJButtonMousePressed_1__pO__xMouseEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
         jdis = jm_setSelectedTool_1__hS(ToolFactory__s_getInstance_0, jm_getText_0(ToolJPanel__uget_fillRoundRectJButton((this))))
         IF (jexc <> 0) THEN
-            ToolJPanel__m_fillRoundRectJButtonMousePressed_1__pO = 0
+            ToolJPanel__m_fillRoundRectJButtonMousePressed_1__pO__xMouseEvent = 0
             EXIT FUNCTION
         END IF
-    ToolJPanel__m_fillRoundRectJButtonMousePressed_1__pO = 0
+    ToolJPanel__m_fillRoundRectJButtonMousePressed_1__pO__xMouseEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ToolJPanel__m_fillRectJButtonMousePressed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ToolJPanel__m_fillRectJButtonMousePressed_1__pO__xMouseEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
         jdis = jm_setSelectedTool_1__hS(ToolFactory__s_getInstance_0, jm_getText_0(ToolJPanel__uget_fillRectJButton((this))))
         IF (jexc <> 0) THEN
-            ToolJPanel__m_fillRectJButtonMousePressed_1__pO = 0
+            ToolJPanel__m_fillRectJButtonMousePressed_1__pO__xMouseEvent = 0
             EXIT FUNCTION
         END IF
-    ToolJPanel__m_fillRectJButtonMousePressed_1__pO = 0
+    ToolJPanel__m_fillRectJButtonMousePressed_1__pO__xMouseEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ToolJPanel__m_fillArcJButtonMousePressed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ToolJPanel__m_fillArcJButtonMousePressed_1__pO__xMouseEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
         jdis = jm_setSelectedTool_1__hS(ToolFactory__s_getInstance_0, jm_getText_0(ToolJPanel__uget_fillArcJButton((this))))
         IF (jexc <> 0) THEN
-            ToolJPanel__m_fillArcJButtonMousePressed_1__pO = 0
+            ToolJPanel__m_fillArcJButtonMousePressed_1__pO__xMouseEvent = 0
             EXIT FUNCTION
         END IF
-    ToolJPanel__m_fillArcJButtonMousePressed_1__pO = 0
+    ToolJPanel__m_fillArcJButtonMousePressed_1__pO__xMouseEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ToolJPanel__m_imageJButtonMousePressed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ToolJPanel__m_imageJButtonMousePressed_1__pO__xMouseEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
         jdis = jm_setSelectedTool_1__hS(ToolFactory__s_getInstance_0, jm_getText_0(ToolJPanel__uget_imageJButton((this))))
         IF (jexc <> 0) THEN
-            ToolJPanel__m_imageJButtonMousePressed_1__pO = 0
+            ToolJPanel__m_imageJButtonMousePressed_1__pO__xMouseEvent = 0
             EXIT FUNCTION
         END IF
-    ToolJPanel__m_imageJButtonMousePressed_1__pO = 0
+    ToolJPanel__m_imageJButtonMousePressed_1__pO__xMouseEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ToolJPanel__m_roundRectJButtonMousePressed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ToolJPanel__m_roundRectJButtonMousePressed_1__pO__xMouseEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
         jdis = jm_setSelectedTool_1__hS(ToolFactory__s_getInstance_0, jm_getText_0(ToolJPanel__uget_roundRectJButton((this))))
         IF (jexc <> 0) THEN
-            ToolJPanel__m_roundRectJButtonMousePressed_1__pO = 0
+            ToolJPanel__m_roundRectJButtonMousePressed_1__pO__xMouseEvent = 0
             EXIT FUNCTION
         END IF
-    ToolJPanel__m_roundRectJButtonMousePressed_1__pO = 0
+    ToolJPanel__m_roundRectJButtonMousePressed_1__pO__xMouseEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ToolJPanel__m_charJButtonMousePressed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ToolJPanel__m_charJButtonMousePressed_1__pO__xMouseEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
         jdis = jm_setSelectedTool_1__hS(ToolFactory__s_getInstance_0, jm_getText_0(ToolJPanel__uget_charJButton((this))))
         IF (jexc <> 0) THEN
-            ToolJPanel__m_charJButtonMousePressed_1__pO = 0
+            ToolJPanel__m_charJButtonMousePressed_1__pO__xMouseEvent = 0
             EXIT FUNCTION
         END IF
-    ToolJPanel__m_charJButtonMousePressed_1__pO = 0
+    ToolJPanel__m_charJButtonMousePressed_1__pO__xMouseEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ToolJPanel__m_stringJButtonMousePressed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ToolJPanel__m_stringJButtonMousePressed_1__pO__xMouseEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
         jdis = jm_setSelectedTool_1__hS(ToolFactory__s_getInstance_0, jm_getText_0(ToolJPanel__uget_stringJButton((this))))
         IF (jexc <> 0) THEN
-            ToolJPanel__m_stringJButtonMousePressed_1__pO = 0
+            ToolJPanel__m_stringJButtonMousePressed_1__pO__xMouseEvent = 0
             EXIT FUNCTION
         END IF
-    ToolJPanel__m_stringJButtonMousePressed_1__pO = 0
+    ToolJPanel__m_stringJButtonMousePressed_1__pO__xMouseEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ToolJPanel__m_arcJButtonMousePressed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ToolJPanel__m_arcJButtonMousePressed_1__pO__xMouseEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
         jdis = jm_setSelectedTool_1__hS(ToolFactory__s_getInstance_0, jm_getText_0(ToolJPanel__uget_arcJButton((this))))
         IF (jexc <> 0) THEN
-            ToolJPanel__m_arcJButtonMousePressed_1__pO = 0
+            ToolJPanel__m_arcJButtonMousePressed_1__pO__xMouseEvent = 0
             EXIT FUNCTION
         END IF
-    ToolJPanel__m_arcJButtonMousePressed_1__pO = 0
+    ToolJPanel__m_arcJButtonMousePressed_1__pO__xMouseEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ToolJPanel__m_rectJButtonMouseClicked_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ToolJPanel__m_rectJButtonMouseClicked_1__pO__xMouseEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
         jdis = jm_setSelectedTool_1__hS(ToolFactory__s_getInstance_0, jm_getText_0(ToolJPanel__uget_rectJButton((this))))
         IF (jexc <> 0) THEN
-            ToolJPanel__m_rectJButtonMouseClicked_1__pO = 0
+            ToolJPanel__m_rectJButtonMouseClicked_1__pO__xMouseEvent = 0
             EXIT FUNCTION
         END IF
-    ToolJPanel__m_rectJButtonMouseClicked_1__pO = 0
+    ToolJPanel__m_rectJButtonMouseClicked_1__pO__xMouseEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ToolJPanel__m_lineJButtonMouseClicked_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ToolJPanel__m_lineJButtonMouseClicked_1__pO__xMouseEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
         jdis = jm_setSelectedTool_1__hS(ToolFactory__s_getInstance_0, jm_getText_0(ToolJPanel__uget_lineJButton((this))))
         IF (jexc <> 0) THEN
-            ToolJPanel__m_lineJButtonMouseClicked_1__pO = 0
+            ToolJPanel__m_lineJButtonMouseClicked_1__pO__xMouseEvent = 0
             EXIT FUNCTION
         END IF
-    ToolJPanel__m_lineJButtonMouseClicked_1__pO = 0
+    ToolJPanel__m_lineJButtonMouseClicked_1__pO__xMouseEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass ToolJPanel_1 extends MouseAdapter
@@ -696,15 +696,15 @@ FUNCTION ToolJPanel_1__new_1&& (p_jouter AS _INTEGER64)
     ToolJPanel_1__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ToolJPanel_1__m_mouseClicked_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ToolJPanel_1__m_mouseClicked_1__pO__xMouseEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = ToolJPanel_1__u_lineJButtonMouseClicked_1__hU((this), (l_evt))
+                jdis = ToolJPanel_1__u_lineJButtonMouseClicked_1__hU__xMouseEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    ToolJPanel_1__m_mouseClicked_1__pO = 0
+                    ToolJPanel_1__m_mouseClicked_1__pO__xMouseEvent = 0
                     EXIT FUNCTION
                 END IF
-    ToolJPanel_1__m_mouseClicked_1__pO = 0
+    ToolJPanel_1__m_mouseClicked_1__pO__xMouseEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass ToolJPanel_2 extends MouseAdapter
@@ -735,15 +735,15 @@ FUNCTION ToolJPanel_2__new_1&& (p_jouter AS _INTEGER64)
     ToolJPanel_2__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ToolJPanel_2__m_mouseClicked_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ToolJPanel_2__m_mouseClicked_1__pO__xMouseEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = ToolJPanel_2__u_rectJButtonMouseClicked_1__hU((this), (l_evt))
+                jdis = ToolJPanel_2__u_rectJButtonMouseClicked_1__hU__xMouseEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    ToolJPanel_2__m_mouseClicked_1__pO = 0
+                    ToolJPanel_2__m_mouseClicked_1__pO__xMouseEvent = 0
                     EXIT FUNCTION
                 END IF
-    ToolJPanel_2__m_mouseClicked_1__pO = 0
+    ToolJPanel_2__m_mouseClicked_1__pO__xMouseEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass ToolJPanel_3 extends MouseAdapter
@@ -774,15 +774,15 @@ FUNCTION ToolJPanel_3__new_1&& (p_jouter AS _INTEGER64)
     ToolJPanel_3__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ToolJPanel_3__m_mousePressed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ToolJPanel_3__m_mousePressed_1__pO__xMouseEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = ToolJPanel_3__u_arcJButtonMousePressed_1__hU((this), (l_evt))
+                jdis = ToolJPanel_3__u_arcJButtonMousePressed_1__hU__xMouseEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    ToolJPanel_3__m_mousePressed_1__pO = 0
+                    ToolJPanel_3__m_mousePressed_1__pO__xMouseEvent = 0
                     EXIT FUNCTION
                 END IF
-    ToolJPanel_3__m_mousePressed_1__pO = 0
+    ToolJPanel_3__m_mousePressed_1__pO__xMouseEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass ToolJPanel_4 extends MouseAdapter
@@ -813,15 +813,15 @@ FUNCTION ToolJPanel_4__new_1&& (p_jouter AS _INTEGER64)
     ToolJPanel_4__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ToolJPanel_4__m_mousePressed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ToolJPanel_4__m_mousePressed_1__pO__xMouseEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = ToolJPanel_4__u_stringJButtonMousePressed_1__hU((this), (l_evt))
+                jdis = ToolJPanel_4__u_stringJButtonMousePressed_1__hU__xMouseEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    ToolJPanel_4__m_mousePressed_1__pO = 0
+                    ToolJPanel_4__m_mousePressed_1__pO__xMouseEvent = 0
                     EXIT FUNCTION
                 END IF
-    ToolJPanel_4__m_mousePressed_1__pO = 0
+    ToolJPanel_4__m_mousePressed_1__pO__xMouseEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass ToolJPanel_5 extends MouseAdapter
@@ -852,15 +852,15 @@ FUNCTION ToolJPanel_5__new_1&& (p_jouter AS _INTEGER64)
     ToolJPanel_5__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ToolJPanel_5__m_mousePressed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ToolJPanel_5__m_mousePressed_1__pO__xMouseEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = ToolJPanel_5__u_charJButtonMousePressed_1__hU((this), (l_evt))
+                jdis = ToolJPanel_5__u_charJButtonMousePressed_1__hU__xMouseEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    ToolJPanel_5__m_mousePressed_1__pO = 0
+                    ToolJPanel_5__m_mousePressed_1__pO__xMouseEvent = 0
                     EXIT FUNCTION
                 END IF
-    ToolJPanel_5__m_mousePressed_1__pO = 0
+    ToolJPanel_5__m_mousePressed_1__pO__xMouseEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass ToolJPanel_6 extends MouseAdapter
@@ -891,15 +891,15 @@ FUNCTION ToolJPanel_6__new_1&& (p_jouter AS _INTEGER64)
     ToolJPanel_6__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ToolJPanel_6__m_mousePressed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ToolJPanel_6__m_mousePressed_1__pO__xMouseEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = ToolJPanel_6__u_roundRectJButtonMousePressed_1__hU((this), (l_evt))
+                jdis = ToolJPanel_6__u_roundRectJButtonMousePressed_1__hU__xMouseEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    ToolJPanel_6__m_mousePressed_1__pO = 0
+                    ToolJPanel_6__m_mousePressed_1__pO__xMouseEvent = 0
                     EXIT FUNCTION
                 END IF
-    ToolJPanel_6__m_mousePressed_1__pO = 0
+    ToolJPanel_6__m_mousePressed_1__pO__xMouseEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass ToolJPanel_7 extends MouseAdapter
@@ -930,15 +930,15 @@ FUNCTION ToolJPanel_7__new_1&& (p_jouter AS _INTEGER64)
     ToolJPanel_7__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ToolJPanel_7__m_mousePressed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ToolJPanel_7__m_mousePressed_1__pO__xMouseEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = ToolJPanel_7__u_imageJButtonMousePressed_1__hU((this), (l_evt))
+                jdis = ToolJPanel_7__u_imageJButtonMousePressed_1__hU__xMouseEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    ToolJPanel_7__m_mousePressed_1__pO = 0
+                    ToolJPanel_7__m_mousePressed_1__pO__xMouseEvent = 0
                     EXIT FUNCTION
                 END IF
-    ToolJPanel_7__m_mousePressed_1__pO = 0
+    ToolJPanel_7__m_mousePressed_1__pO__xMouseEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass ToolJPanel_8 extends MouseAdapter
@@ -969,15 +969,15 @@ FUNCTION ToolJPanel_8__new_1&& (p_jouter AS _INTEGER64)
     ToolJPanel_8__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ToolJPanel_8__m_mousePressed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ToolJPanel_8__m_mousePressed_1__pO__xMouseEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = ToolJPanel_8__u_fillArcJButtonMousePressed_1__hU((this), (l_evt))
+                jdis = ToolJPanel_8__u_fillArcJButtonMousePressed_1__hU__xMouseEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    ToolJPanel_8__m_mousePressed_1__pO = 0
+                    ToolJPanel_8__m_mousePressed_1__pO__xMouseEvent = 0
                     EXIT FUNCTION
                 END IF
-    ToolJPanel_8__m_mousePressed_1__pO = 0
+    ToolJPanel_8__m_mousePressed_1__pO__xMouseEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass ToolJPanel_9 extends MouseAdapter
@@ -1008,15 +1008,15 @@ FUNCTION ToolJPanel_9__new_1&& (p_jouter AS _INTEGER64)
     ToolJPanel_9__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ToolJPanel_9__m_mousePressed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ToolJPanel_9__m_mousePressed_1__pO__xMouseEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = ToolJPanel_9__u_fillRectJButtonMousePressed_1__hU((this), (l_evt))
+                jdis = ToolJPanel_9__u_fillRectJButtonMousePressed_1__hU__xMouseEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    ToolJPanel_9__m_mousePressed_1__pO = 0
+                    ToolJPanel_9__m_mousePressed_1__pO__xMouseEvent = 0
                     EXIT FUNCTION
                 END IF
-    ToolJPanel_9__m_mousePressed_1__pO = 0
+    ToolJPanel_9__m_mousePressed_1__pO__xMouseEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass ToolJPanel_10 extends MouseAdapter
@@ -1047,15 +1047,15 @@ FUNCTION ToolJPanel_10__new_1&& (p_jouter AS _INTEGER64)
     ToolJPanel_10__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ToolJPanel_10__m_mousePressed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ToolJPanel_10__m_mousePressed_1__pO__xMouseEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = ToolJPanel_10__u_fillRoundRectJButtonMousePressed_1__hU((this), (l_evt))
+                jdis = ToolJPanel_10__u_fillRoundRectJButtonMousePressed_1__hU__xMouseEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    ToolJPanel_10__m_mousePressed_1__pO = 0
+                    ToolJPanel_10__m_mousePressed_1__pO__xMouseEvent = 0
                     EXIT FUNCTION
                 END IF
-    ToolJPanel_10__m_mousePressed_1__pO = 0
+    ToolJPanel_10__m_mousePressed_1__pO__xMouseEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass ToolJPanel_11 extends MouseAdapter
@@ -1086,15 +1086,15 @@ FUNCTION ToolJPanel_11__new_1&& (p_jouter AS _INTEGER64)
     ToolJPanel_11__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ToolJPanel_11__m_mousePressed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ToolJPanel_11__m_mousePressed_1__pO__xMouseEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = ToolJPanel_11__u_dottedLineJButtonMousePressed_1__hU((this), (l_evt))
+                jdis = ToolJPanel_11__u_dottedLineJButtonMousePressed_1__hU__xMouseEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    ToolJPanel_11__m_mousePressed_1__pO = 0
+                    ToolJPanel_11__m_mousePressed_1__pO__xMouseEvent = 0
                     EXIT FUNCTION
                 END IF
-    ToolJPanel_11__m_mousePressed_1__pO = 0
+    ToolJPanel_11__m_mousePressed_1__pO__xMouseEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass ToolJPanel_12 extends MouseAdapter
@@ -1125,15 +1125,15 @@ FUNCTION ToolJPanel_12__new_1&& (p_jouter AS _INTEGER64)
     ToolJPanel_12__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ToolJPanel_12__m_mousePressed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ToolJPanel_12__m_mousePressed_1__pO__xMouseEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = ToolJPanel_12__u_dottedRectButtonMousePressed_1__hU((this), (l_evt))
+                jdis = ToolJPanel_12__u_dottedRectButtonMousePressed_1__hU__xMouseEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    ToolJPanel_12__m_mousePressed_1__pO = 0
+                    ToolJPanel_12__m_mousePressed_1__pO__xMouseEvent = 0
                     EXIT FUNCTION
                 END IF
-    ToolJPanel_12__m_mousePressed_1__pO = 0
+    ToolJPanel_12__m_mousePressed_1__pO__xMouseEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass ToolJPanel_13 extends MouseAdapter
@@ -1164,15 +1164,15 @@ FUNCTION ToolJPanel_13__new_1&& (p_jouter AS _INTEGER64)
     ToolJPanel_13__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ToolJPanel_13__m_mousePressed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ToolJPanel_13__m_mousePressed_1__pO__xMouseEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = ToolJPanel_13__u_dottedArcJButtonMousePressed_1__hU((this), (l_evt))
+                jdis = ToolJPanel_13__u_dottedArcJButtonMousePressed_1__hU__xMouseEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    ToolJPanel_13__m_mousePressed_1__pO = 0
+                    ToolJPanel_13__m_mousePressed_1__pO__xMouseEvent = 0
                     EXIT FUNCTION
                 END IF
-    ToolJPanel_13__m_mousePressed_1__pO = 0
+    ToolJPanel_13__m_mousePressed_1__pO__xMouseEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass ToolJPanel_14 extends MouseAdapter
@@ -1203,15 +1203,15 @@ FUNCTION ToolJPanel_14__new_1&& (p_jouter AS _INTEGER64)
     ToolJPanel_14__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ToolJPanel_14__m_mousePressed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ToolJPanel_14__m_mousePressed_1__pO__xMouseEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = ToolJPanel_14__u_dottedFillRectJButtonMousePressed_1__hU((this), (l_evt))
+                jdis = ToolJPanel_14__u_dottedFillRectJButtonMousePressed_1__hU__xMouseEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    ToolJPanel_14__m_mousePressed_1__pO = 0
+                    ToolJPanel_14__m_mousePressed_1__pO__xMouseEvent = 0
                     EXIT FUNCTION
                 END IF
-    ToolJPanel_14__m_mousePressed_1__pO = 0
+    ToolJPanel_14__m_mousePressed_1__pO__xMouseEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass ToolJPanel_15 extends MouseAdapter
@@ -1242,15 +1242,15 @@ FUNCTION ToolJPanel_15__new_1&& (p_jouter AS _INTEGER64)
     ToolJPanel_15__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ToolJPanel_15__m_mousePressed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ToolJPanel_15__m_mousePressed_1__pO__xMouseEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = ToolJPanel_15__u_dottedFillArcJButtonMousePressed_1__hU((this), (l_evt))
+                jdis = ToolJPanel_15__u_dottedFillArcJButtonMousePressed_1__hU__xMouseEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    ToolJPanel_15__m_mousePressed_1__pO = 0
+                    ToolJPanel_15__m_mousePressed_1__pO__xMouseEvent = 0
                     EXIT FUNCTION
                 END IF
-    ToolJPanel_15__m_mousePressed_1__pO = 0
+    ToolJPanel_15__m_mousePressed_1__pO__xMouseEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass ToolJPanel_16 extends MouseAdapter
@@ -1281,15 +1281,15 @@ FUNCTION ToolJPanel_16__new_1&& (p_jouter AS _INTEGER64)
     ToolJPanel_16__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ToolJPanel_16__m_mousePressed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION ToolJPanel_16__m_mousePressed_1__pO__xMouseEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = ToolJPanel_16__u_dottedFillRountRectJButtonMousePressed_1__hU((this), (l_evt))
+                jdis = ToolJPanel_16__u_dottedFillRountRectJButtonMousePressed_1__hU__xMouseEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    ToolJPanel_16__m_mousePressed_1__pO = 0
+                    ToolJPanel_16__m_mousePressed_1__pO__xMouseEvent = 0
                     EXIT FUNCTION
                 END IF
-    ToolJPanel_16__m_mousePressed_1__pO = 0
+    ToolJPanel_16__m_mousePressed_1__pO__xMouseEvent = 0
     EXIT FUNCTION
 END FUNCTION
 

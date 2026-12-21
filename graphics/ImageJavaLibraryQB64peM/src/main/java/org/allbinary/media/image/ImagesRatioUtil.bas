@@ -83,7 +83,7 @@ FUNCTION ImagesRatioUtil__new_0&&
     ImagesRatioUtil__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImagesRatioUtil__m_isEqual_2__pAI&& (this AS _INTEGER64, p_bufferedImageArray AS _INTEGER64, p_totalImages AS _INTEGER64)
+FUNCTION ImagesRatioUtil__m_isEqual_2__pAI__xBufferedImageA_int&& (this AS _INTEGER64, p_bufferedImageArray AS _INTEGER64, p_totalImages AS _INTEGER64)
     DIM l_bufferedImageArray AS _INTEGER64
     DIM l_totalImages AS _INTEGER64
     DIM l_end AS _INTEGER64
@@ -98,7 +98,7 @@ FUNCTION ImagesRatioUtil__m_isEqual_2__pAI&& (this AS _INTEGER64, p_bufferedImag
         END IF
         l_ratio = (jd((jf(jl2d(jm_getWidth_0(jr_aget((l_bufferedImageArray), 0)))) / jf(jl2d(jm_getHeight_0(jr_aget((l_bufferedImageArray), 0)))))))
         IF (jexc <> 0) THEN
-            ImagesRatioUtil__m_isEqual_2__pAI = 0
+            ImagesRatioUtil__m_isEqual_2__pAI__xBufferedImageA_int = 0
             EXIT FUNCTION
         END IF
         
@@ -113,20 +113,20 @@ FUNCTION ImagesRatioUtil__m_isEqual_2__pAI&& (this AS _INTEGER64, p_bufferedImag
                     EXIT DO
                 END IF
             IF (jf((l_ratio)) <> jf((jd((jf(jl2d(jm_getWidth_0(jr_aget((l_bufferedImageArray), (l_index))))) / jf(jl2d(jm_getHeight_0(jr_aget((l_bufferedImageArray), (l_index)))))))))) THEN
-                ImagesRatioUtil__m_isEqual_2__pAI = 0
+                ImagesRatioUtil__m_isEqual_2__pAI__xBufferedImageA_int = 0
                 EXIT FUNCTION
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            ImagesRatioUtil__m_isEqual_2__pAI = 0
+            ImagesRatioUtil__m_isEqual_2__pAI__xBufferedImageA_int = 0
             EXIT FUNCTION
         END IF
-        ImagesRatioUtil__m_isEqual_2__pAI = 1
+        ImagesRatioUtil__m_isEqual_2__pAI__xBufferedImageA_int = 1
         EXIT FUNCTION
-    ImagesRatioUtil__m_isEqual_2__pAI = 0
+    ImagesRatioUtil__m_isEqual_2__pAI__xBufferedImageA_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImagesRatioUtil__m_getAverage_2__pAI&& (this AS _INTEGER64, p_bufferedImageArray AS _INTEGER64, p_totalImages AS _INTEGER64)
+FUNCTION ImagesRatioUtil__m_getAverage_2__pAI__xBufferedImageA_int&& (this AS _INTEGER64, p_bufferedImageArray AS _INTEGER64, p_totalImages AS _INTEGER64)
     DIM l_bufferedImageArray AS _INTEGER64
     DIM l_totalImages AS _INTEGER64
     DIM l_ratio AS _INTEGER64
@@ -157,15 +157,15 @@ FUNCTION ImagesRatioUtil__m_getAverage_2__pAI&& (this AS _INTEGER64, p_bufferedI
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            ImagesRatioUtil__m_getAverage_2__pAI = 0
+            ImagesRatioUtil__m_getAverage_2__pAI__xBufferedImageA_int = 0
             EXIT FUNCTION
         END IF
-        ImagesRatioUtil__m_getAverage_2__pAI = (jd((jf((l_ratio)) / jf(jl2d((l_end))))))
+        ImagesRatioUtil__m_getAverage_2__pAI__xBufferedImageA_int = (jd((jf((l_ratio)) / jf(jl2d((l_end))))))
         EXIT FUNCTION
-    ImagesRatioUtil__m_getAverage_2__pAI = 0
+    ImagesRatioUtil__m_getAverage_2__pAI__xBufferedImageA_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImagesRatioUtil__m_fudge_2__pOD&& (this AS _INTEGER64, p_bufferedImage AS _INTEGER64, p_ratio AS _INTEGER64)
+FUNCTION ImagesRatioUtil__m_fudge_2__pOD__xBufferedImage_double&& (this AS _INTEGER64, p_bufferedImage AS _INTEGER64, p_ratio AS _INTEGER64)
     DIM l_bufferedImage AS _INTEGER64
     DIM l_ratio AS _INTEGER64
     DIM l_imageRatio AS _INTEGER64
@@ -186,81 +186,81 @@ FUNCTION ImagesRatioUtil__m_fudge_2__pOD&& (this AS _INTEGER64, p_bufferedImage 
     l_ratio = p_ratio
         l_imageRatio = (jd((jf(jl2d(jm_getWidth_0((l_bufferedImage)))) / jf(jl2d(jm_getHeight_0((l_bufferedImage)))))))
         IF (jexc <> 0) THEN
-            ImagesRatioUtil__m_fudge_2__pOD = 0
+            ImagesRatioUtil__m_fudge_2__pOD__xBufferedImage_double = 0
             EXIT FUNCTION
         END IF
         l_point = Point__new_0
         IF (jexc <> 0) THEN
-            ImagesRatioUtil__m_fudge_2__pOD = 0
+            ImagesRatioUtil__m_fudge_2__pOD__xBufferedImage_double = 0
             EXIT FUNCTION
         END IF
         l_newHeight = jm_getHeight_0((l_bufferedImage))
         IF (jexc <> 0) THEN
-            ImagesRatioUtil__m_fudge_2__pOD = 0
+            ImagesRatioUtil__m_fudge_2__pOD__xBufferedImage_double = 0
             EXIT FUNCTION
         END IF
         l_newWidth = jm_getWidth_0((l_bufferedImage))
         IF (jexc <> 0) THEN
-            ImagesRatioUtil__m_fudge_2__pOD = 0
+            ImagesRatioUtil__m_fudge_2__pOD__xBufferedImage_double = 0
             EXIT FUNCTION
         END IF
         IF (jf((l_ratio)) > jf((l_imageRatio))) THEN
             l_newWidth = jr_d2i((jd((jf(jl2d(jm_getHeight_0((l_bufferedImage)))) * jf((l_ratio))))))
             IF (jexc <> 0) THEN
-                ImagesRatioUtil__m_fudge_2__pOD = 0
+                ImagesRatioUtil__m_fudge_2__pOD__xBufferedImage_double = 0
                 EXIT FUNCTION
             END IF
             jdis = jsetf_x((l_point), jidiv((ji((l_newWidth - jm_getWidth_0((l_bufferedImage))))), 2))
             IF (jexc <> 0) THEN
-                ImagesRatioUtil__m_fudge_2__pOD = 0
+                ImagesRatioUtil__m_fudge_2__pOD__xBufferedImage_double = 0
                 EXIT FUNCTION
             END IF
         ELSE
             l_newHeight = jr_d2i((jd((jf(jl2d(jm_getWidth_0((l_bufferedImage)))) / jf((l_ratio))))))
             IF (jexc <> 0) THEN
-                ImagesRatioUtil__m_fudge_2__pOD = 0
+                ImagesRatioUtil__m_fudge_2__pOD__xBufferedImage_double = 0
                 EXIT FUNCTION
             END IF
             jdis = jsetf_y((l_point), jidiv((ji((l_newHeight - jm_getHeight_0((l_bufferedImage))))), 2))
             IF (jexc <> 0) THEN
-                ImagesRatioUtil__m_fudge_2__pOD = 0
+                ImagesRatioUtil__m_fudge_2__pOD__xBufferedImage_double = 0
                 EXIT FUNCTION
             END IF
         END IF
         l_commonLabels = CommonLabels__s_getInstance_0
         IF (jexc <> 0) THEN
-            ImagesRatioUtil__m_fudge_2__pOD = 0
+            ImagesRatioUtil__m_fudge_2__pOD__xBufferedImage_double = 0
             EXIT FUNCTION
         END IF
         jdis = jm_putF_3__hSOS(ImagesRatioUtil__uget_logUtil((this)), jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jgetf_WIDTH_LABEL((l_commonLabels)), jr_strOfLong(jm_getWidth_0((l_bufferedImage)))), jr_str(" newWidth: ")), jr_strOfLong((l_newWidth))), jgetf_HEIGHT_LABEL((l_commonLabels))), jr_strOfLong(jm_getHeight_0((l_bufferedImage)))), jr_str(" newHeight: ")), jr_strOfLong((l_newHeight))), jr_str(" needed ratio: ")), jr_strOfDouble((jd((jf(jl2d((l_newWidth))) / jf(jl2d((l_newHeight)))))))), (this), jr_str("fudge"))
         IF (jexc <> 0) THEN
-            ImagesRatioUtil__m_fudge_2__pOD = 0
+            ImagesRatioUtil__m_fudge_2__pOD__xBufferedImage_double = 0
             EXIT FUNCTION
         END IF
         l_newBufferedImage = jm_create_2__hII(ImagesRatioUtil__uget_imageUtil((this)), (l_newWidth), (l_newHeight))
         IF (jexc <> 0) THEN
-            ImagesRatioUtil__m_fudge_2__pOD = 0
+            ImagesRatioUtil__m_fudge_2__pOD__xBufferedImage_double = 0
             EXIT FUNCTION
         END IF
         l_g = jm_createGraphics_0((l_newBufferedImage))
         IF (jexc <> 0) THEN
-            ImagesRatioUtil__m_fudge_2__pOD = 0
+            ImagesRatioUtil__m_fudge_2__pOD__xBufferedImage_double = 0
             EXIT FUNCTION
         END IF
         IF (jgetf_x((l_point)) > 0) THEN
             l_firstColumnBufferedImage = jm_getSubimage_4__hIIII((l_bufferedImage), 0, 0, 1, jm_getHeight_0((l_bufferedImage)))
             IF (jexc <> 0) THEN
-                ImagesRatioUtil__m_fudge_2__pOD = 0
+                ImagesRatioUtil__m_fudge_2__pOD__xBufferedImage_double = 0
                 EXIT FUNCTION
             END IF
             l_lastColumnBufferedImage = jm_getSubimage_4__hIIII((l_bufferedImage), ji((jm_getWidth_0((l_bufferedImage)) - 1)), 0, 1, jm_getHeight_0((l_bufferedImage)))
             IF (jexc <> 0) THEN
-                ImagesRatioUtil__m_fudge_2__pOD = 0
+                ImagesRatioUtil__m_fudge_2__pOD__xBufferedImage_double = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_putF_3__hSOS(ImagesRatioUtil__uget_logUtil((this)), jr_str("Draw some columns to fill in gap"), (this), jr_str("fudge"))
             IF (jexc <> 0) THEN
-                ImagesRatioUtil__m_fudge_2__pOD = 0
+                ImagesRatioUtil__m_fudge_2__pOD__xBufferedImage_double = 0
                 EXIT FUNCTION
             END IF
             
@@ -284,24 +284,24 @@ FUNCTION ImagesRatioUtil__m_fudge_2__pOD&& (this AS _INTEGER64, p_bufferedImage 
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
-                ImagesRatioUtil__m_fudge_2__pOD = 0
+                ImagesRatioUtil__m_fudge_2__pOD__xBufferedImage_double = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jgetf_y((l_point)) > 0) THEN
             l_firstRowBufferedImage = jm_getSubimage_4__hIIII((l_bufferedImage), 0, 0, jm_getWidth_0((l_bufferedImage)), 1)
             IF (jexc <> 0) THEN
-                ImagesRatioUtil__m_fudge_2__pOD = 0
+                ImagesRatioUtil__m_fudge_2__pOD__xBufferedImage_double = 0
                 EXIT FUNCTION
             END IF
             l_lastRowBufferedImage = jm_getSubimage_4__hIIII((l_bufferedImage), 0, ji((jm_getHeight_0((l_bufferedImage)) - 1)), jm_getWidth_0((l_bufferedImage)), 1)
             IF (jexc <> 0) THEN
-                ImagesRatioUtil__m_fudge_2__pOD = 0
+                ImagesRatioUtil__m_fudge_2__pOD__xBufferedImage_double = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_putF_3__hSOS(ImagesRatioUtil__uget_logUtil((this)), jr_str("Draw some rows to fill in gap"), (this), jr_str("fudge"))
             IF (jexc <> 0) THEN
-                ImagesRatioUtil__m_fudge_2__pOD = 0
+                ImagesRatioUtil__m_fudge_2__pOD__xBufferedImage_double = 0
                 EXIT FUNCTION
             END IF
             
@@ -325,21 +325,21 @@ FUNCTION ImagesRatioUtil__m_fudge_2__pOD&& (this AS _INTEGER64, p_bufferedImage 
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
-                ImagesRatioUtil__m_fudge_2__pOD = 0
+                ImagesRatioUtil__m_fudge_2__pOD__xBufferedImage_double = 0
                 EXIT FUNCTION
             END IF
         END IF
         jdis = jm_drawImage_6__hOIIIIN((l_g), (l_bufferedImage), jgetf_x((l_point)), jgetf_y((l_point)), jm_getWidth_0((l_bufferedImage)), jm_getHeight_0((l_bufferedImage)), 0)
         IF (jexc <> 0) THEN
-            ImagesRatioUtil__m_fudge_2__pOD = 0
+            ImagesRatioUtil__m_fudge_2__pOD__xBufferedImage_double = 0
             EXIT FUNCTION
         END IF
-        ImagesRatioUtil__m_fudge_2__pOD = l_newBufferedImage
+        ImagesRatioUtil__m_fudge_2__pOD__xBufferedImage_double = l_newBufferedImage
         EXIT FUNCTION
-    ImagesRatioUtil__m_fudge_2__pOD = 0
+    ImagesRatioUtil__m_fudge_2__pOD__xBufferedImage_double = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImagesRatioUtil__m_fudge_3__pAID&& (this AS _INTEGER64, p_bufferedImageArray AS _INTEGER64, p_totalImages AS _INTEGER64, p_ratio AS _INTEGER64)
+FUNCTION ImagesRatioUtil__m_fudge_3__pAID__xBufferedImageA_int_double&& (this AS _INTEGER64, p_bufferedImageArray AS _INTEGER64, p_totalImages AS _INTEGER64, p_ratio AS _INTEGER64)
     DIM l_bufferedImageArray AS _INTEGER64
     DIM l_totalImages AS _INTEGER64
     DIM l_ratio AS _INTEGER64
@@ -356,7 +356,7 @@ FUNCTION ImagesRatioUtil__m_fudge_3__pAID&& (this AS _INTEGER64, p_bufferedImage
         END IF
         l_fudgedBufferedImageArray = jr_newArray((l_end))
         IF (jexc <> 0) THEN
-            ImagesRatioUtil__m_fudge_3__pAID = 0
+            ImagesRatioUtil__m_fudge_3__pAID__xBufferedImageA_int_double = 0
             EXIT FUNCTION
         END IF
         
@@ -376,12 +376,12 @@ FUNCTION ImagesRatioUtil__m_fudge_3__pAID&& (this AS _INTEGER64, p_bufferedImage
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            ImagesRatioUtil__m_fudge_3__pAID = 0
+            ImagesRatioUtil__m_fudge_3__pAID__xBufferedImageA_int_double = 0
             EXIT FUNCTION
         END IF
-        ImagesRatioUtil__m_fudge_3__pAID = l_fudgedBufferedImageArray
+        ImagesRatioUtil__m_fudge_3__pAID__xBufferedImageA_int_double = l_fudgedBufferedImageArray
         EXIT FUNCTION
-    ImagesRatioUtil__m_fudge_3__pAID = 0
+    ImagesRatioUtil__m_fudge_3__pAID__xBufferedImageA_int_double = 0
     EXIT FUNCTION
 END FUNCTION
 

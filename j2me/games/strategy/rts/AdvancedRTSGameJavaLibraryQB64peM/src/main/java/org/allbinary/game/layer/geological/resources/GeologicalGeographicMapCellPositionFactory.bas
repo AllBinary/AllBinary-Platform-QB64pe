@@ -56,7 +56,7 @@ FUNCTION GeologicalGeographicMapCellPositionFactory__new_1&& (p_resourcePerMapCe
     GeologicalGeographicMapCellPositionFactory__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GeologicalGeographicMapCellPositionFactory__m_getInstance_7__pOIIIIII&& (this AS _INTEGER64, p_geographicMapInterface AS _INTEGER64, p_i_column AS _INTEGER64, p_i_row AS _INTEGER64, p_columns AS _INTEGER64, p_rows AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64)
+FUNCTION GeologicalGeographicMapCellPositionFactory__m_getInstance_7__pOIIIIII__xBasicGeographicMap_int_int_int_int_int_int&& (this AS _INTEGER64, p_geographicMapInterface AS _INTEGER64, p_i_column AS _INTEGER64, p_i_row AS _INTEGER64, p_columns AS _INTEGER64, p_rows AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64)
     DIM l_geographicMapInterface AS _INTEGER64
     DIM l_i_column AS _INTEGER64
     DIM l_i_row AS _INTEGER64
@@ -75,17 +75,17 @@ FUNCTION GeologicalGeographicMapCellPositionFactory__m_getInstance_7__pOIIIIII&&
     l_height = p_height
         l_tiledLayer = jm_getAllBinaryTiledLayer_0((l_geographicMapInterface))
         IF (jexc <> 0) THEN
-            GeologicalGeographicMapCellPositionFactory__m_getInstance_7__pOIIIIII = 0
+            GeologicalGeographicMapCellPositionFactory__m_getInstance_7__pOIIIIII__xBasicGeographicMap_int_int_int_int_int_int = 0
             EXIT FUNCTION
         END IF
         l_resources = ji((jr_aget(GeologicalGeographicMapCellPositionFactory__uget_resourcePerMapCellType((this)), jm_getCell_2__hII((l_tiledLayer), (l_i_column), (l_i_row))) + jm_getAbsoluteNextInt_1__hI(MyRandomFactory__s_getInstance_0, 1000)))
         IF (jexc <> 0) THEN
-            GeologicalGeographicMapCellPositionFactory__m_getInstance_7__pOIIIIII = 0
+            GeologicalGeographicMapCellPositionFactory__m_getInstance_7__pOIIIIII__xBasicGeographicMap_int_int_int_int_int_int = 0
             EXIT FUNCTION
         END IF
-        GeologicalGeographicMapCellPositionFactory__m_getInstance_7__pOIIIIII = GeologicalGeographicMapCellPosition__new_7((l_i_column), (l_i_row), (l_columns), (l_rows), (l_width), (l_height), GeologicalResource__new_1((l_resources)))
+        GeologicalGeographicMapCellPositionFactory__m_getInstance_7__pOIIIIII__xBasicGeographicMap_int_int_int_int_int_int = GeologicalGeographicMapCellPosition__new_7((l_i_column), (l_i_row), (l_columns), (l_rows), (l_width), (l_height), GeologicalResource__new_1((l_resources)))
         EXIT FUNCTION
-    GeologicalGeographicMapCellPositionFactory__m_getInstance_7__pOIIIIII = 0
+    GeologicalGeographicMapCellPositionFactory__m_getInstance_7__pOIIIIII__xBasicGeographicMap_int_int_int_int_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 

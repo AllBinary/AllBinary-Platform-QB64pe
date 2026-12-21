@@ -56,12 +56,12 @@ FUNCTION TransformInfoInterfaceView__new_1&& (p_transformInfoInterface AS _INTEG
     TransformInfoInterfaceView__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TransformInfoInterfaceView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION TransformInfoInterfaceView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-        TransformInfoInterfaceView__m_toXmlNode_1__pO = ModDomHelper__s_createNameValueNodes_3__hOSU((l_document), jgetf_NAME(TransformInfoData__s_getInstance_0), jm_toHashMap_0(TransformInfoInterfaceView__uget_transformInfoInterface((this))))
+        TransformInfoInterfaceView__m_toXmlNode_1__pO__xDocument = ModDomHelper__s_createNameValueNodes_3__hOSU((l_document), jgetf_NAME(TransformInfoData__s_getInstance_0), jm_toHashMap_0(TransformInfoInterfaceView__uget_transformInfoInterface((this))))
         EXIT FUNCTION
-    TransformInfoInterfaceView__m_toXmlNode_1__pO = 0
+    TransformInfoInterfaceView__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -124,18 +124,18 @@ FUNCTION OverrideStoreTransformInfoObjectConfig__new_4&& (p_abeClientInformation
     OverrideStoreTransformInfoObjectConfig__new_4 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OverrideStoreTransformInfoObjectConfig__m_generate_1__pO&& (this AS _INTEGER64, p_objectConfigDocument AS _INTEGER64)
+FUNCTION OverrideStoreTransformInfoObjectConfig__m_generate_1__pO__xDocument&& (this AS _INTEGER64, p_objectConfigDocument AS _INTEGER64)
     DIM l_objectConfigDocument AS _INTEGER64
     DIM l_newObjectConfigDocument AS _INTEGER64
     l_objectConfigDocument = p_objectConfigDocument
-        l_newObjectConfigDocument = GenericStoreTransformInfoObjectConfig__m_generate_1__hO((this), (l_objectConfigDocument))
+        l_newObjectConfigDocument = GenericStoreTransformInfoObjectConfig__m_generate_1__hO__xDocument((this), (l_objectConfigDocument))
         IF (jexc <> 0) THEN
-            OverrideStoreTransformInfoObjectConfig__m_generate_1__pO = 0
+            OverrideStoreTransformInfoObjectConfig__m_generate_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        OverrideStoreTransformInfoObjectConfig__m_generate_1__pO = l_newObjectConfigDocument
+        OverrideStoreTransformInfoObjectConfig__m_generate_1__pO__xDocument = l_newObjectConfigDocument
         EXIT FUNCTION
-    OverrideStoreTransformInfoObjectConfig__m_generate_1__pO = 0
+    OverrideStoreTransformInfoObjectConfig__m_generate_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 

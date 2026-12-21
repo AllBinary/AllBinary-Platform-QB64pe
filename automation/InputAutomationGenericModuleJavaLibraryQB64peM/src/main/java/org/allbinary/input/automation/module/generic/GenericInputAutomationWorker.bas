@@ -71,27 +71,27 @@ FUNCTION GenericInputAutomationWorker__init_4&& (this AS _INTEGER64, p_inputAuto
             GenericInputAutomationWorker__init_4 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setCaptureWorker_1__hU((this), GenericProfileCaptureWorkerFactory__s_getInstance_1__hO((l_genericProfile)))
+        jdis = jm_setCaptureWorker_1__hU((this), GenericProfileCaptureWorkerFactory__s_getInstance_1__hO__xGenericProfile((l_genericProfile)))
         IF (jexc <> 0) THEN
             GenericInputAutomationWorker__init_4 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setInputAutomationActionInterface_1__hO((this), (l_inputAutomationActionInterface))
+        jdis = jm_setInputAutomationActionInterface_1__hO__xInputAutomationActionInterface((this), (l_inputAutomationActionInterface))
         IF (jexc <> 0) THEN
             GenericInputAutomationWorker__init_4 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setImageComparisonWorker_1__hO((this), ImageComparisonWorker__new_1((l_imageComparatorConstraintsInterface)))
+        jdis = jm_setImageComparisonWorker_1__hO__xImageComparisonWorker((this), ImageComparisonWorker__new_1((l_imageComparatorConstraintsInterface)))
         IF (jexc <> 0) THEN
             GenericInputAutomationWorker__init_4 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setMotionRectanglesWorker_1__hO((this), MotionRectanglesWorker__new_1((l_motionRectangleConstraintsInterface)))
+        jdis = jm_setMotionRectanglesWorker_1__hO__xMotionRectanglesWorker((this), MotionRectanglesWorker__new_1((l_motionRectangleConstraintsInterface)))
         IF (jexc <> 0) THEN
             GenericInputAutomationWorker__init_4 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setGenericProfile_1__hO((this), (l_genericProfile))
+        jdis = jm_setGenericProfile_1__hO__xGenericProfile((this), (l_genericProfile))
         IF (jexc <> 0) THEN
             GenericInputAutomationWorker__init_4 = 0
             EXIT FUNCTION
@@ -195,7 +195,7 @@ FUNCTION GenericInputAutomationWorker__m_processDataWorkerResults_0&& (this AS _
                 GenericInputAutomationWorker__m_processDataWorkerResults_0 = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_setFrame_1__hO((this), jr_aget((l_keyArray), ji((jr_alen((l_keyArray)) - 1))))
+            jdis = jm_setFrame_1__hO__xLong((this), jr_aget((l_keyArray), ji((jr_alen((l_keyArray)) - 1))))
             IF (jexc <> 0) THEN
                 GenericInputAutomationWorker__m_processDataWorkerResults_0 = 0
                 EXIT FUNCTION
@@ -308,11 +308,11 @@ FUNCTION GenericInputAutomationWorker__m_getGenericProfile_0&& (this AS _INTEGER
     GenericInputAutomationWorker__m_getGenericProfile_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GenericInputAutomationWorker__m_setGenericProfile_1__pO&& (this AS _INTEGER64, p_genericProfile AS _INTEGER64)
+FUNCTION GenericInputAutomationWorker__m_setGenericProfile_1__pO__xGenericProfile&& (this AS _INTEGER64, p_genericProfile AS _INTEGER64)
     DIM l_genericProfile AS _INTEGER64
     l_genericProfile = p_genericProfile
         jdis = GenericInputAutomationWorker__uset_genericProfile((this), (l_genericProfile))
-    GenericInputAutomationWorker__m_setGenericProfile_1__pO = 0
+    GenericInputAutomationWorker__m_setGenericProfile_1__pO__xGenericProfile = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GenericInputAutomationWorker__m_getFrame_0&& (this AS _INTEGER64)
@@ -321,11 +321,11 @@ FUNCTION GenericInputAutomationWorker__m_getFrame_0&& (this AS _INTEGER64)
     GenericInputAutomationWorker__m_getFrame_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GenericInputAutomationWorker__m_setFrame_1__pO&& (this AS _INTEGER64, p_frame AS _INTEGER64)
+FUNCTION GenericInputAutomationWorker__m_setFrame_1__pO__xLong&& (this AS _INTEGER64, p_frame AS _INTEGER64)
     DIM l_frame AS _INTEGER64
     l_frame = p_frame
         jdis = GenericInputAutomationWorker__uset_frame((this), (l_frame))
-    GenericInputAutomationWorker__m_setFrame_1__pO = 0
+    GenericInputAutomationWorker__m_setFrame_1__pO__xLong = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -150,7 +150,7 @@ FUNCTION MirrorSpriteImageJPanel__m_initComponents_0&& (this AS _INTEGER64)
             MirrorSpriteImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setLayout_1__hO(MirrorSpriteImageJPanel__uget_jPanel1((this)), (l_jPanel1Layout))
+        jdis = jm_setLayout_1__hO__xGroupLayout(MirrorSpriteImageJPanel__uget_jPanel1((this)), (l_jPanel1Layout))
         IF (jexc <> 0) THEN
             MirrorSpriteImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -180,7 +180,7 @@ FUNCTION MirrorSpriteImageJPanel__m_initComponents_0&& (this AS _INTEGER64)
             MirrorSpriteImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addActionListener_1__hO(MirrorSpriteImageJPanel__uget_imageHeightIsFrameSizeJCheckBox((this)), MirrorSpriteImageJPanel_3__new_1((this)))
+        jdis = jm_addActionListener_1__hO__xActionListener(MirrorSpriteImageJPanel__uget_imageHeightIsFrameSizeJCheckBox((this)), MirrorSpriteImageJPanel_3__new_1((this)))
         IF (jexc <> 0) THEN
             MirrorSpriteImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -220,7 +220,7 @@ FUNCTION MirrorSpriteImageJPanel__m_initComponents_0&& (this AS _INTEGER64)
             MirrorSpriteImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addActionListener_1__hO(MirrorSpriteImageJPanel__uget_generateJButton((this)), MirrorSpriteImageJPanel_4__new_1((this)))
+        jdis = jm_addActionListener_1__hO__xActionListener(MirrorSpriteImageJPanel__uget_generateJButton((this)), MirrorSpriteImageJPanel_4__new_1((this)))
         IF (jexc <> 0) THEN
             MirrorSpriteImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -230,17 +230,17 @@ FUNCTION MirrorSpriteImageJPanel__m_initComponents_0&& (this AS _INTEGER64)
             MirrorSpriteImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setLayout_1__hO(MirrorSpriteImageJPanel__uget_jPanel2((this)), (l_jPanel2Layout))
+        jdis = jm_setLayout_1__hO__xGroupLayout(MirrorSpriteImageJPanel__uget_jPanel2((this)), (l_jPanel2Layout))
         IF (jexc <> 0) THEN
             MirrorSpriteImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setHorizontalGroup_1__hU((l_jPanel2Layout), jm_add_1__hU(jm_createParallelGroup_1__hU((l_jPanel2Layout), jgetf_LEADING(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop)))), jm_add_1__hO(jm_addPreferredGap_1__hU(jm_add_1__hO(jm_addPreferredGap_1__hU(jm_add_1__hO(jm_addPreferredGap_1__hU(jm_add_1__hO(jm_addPreferredGap_1__hU(jm_add_1__hO(jm_addContainerGap_2__hUI(jm_createSequentialGroup_0((l_jPanel2Layout)), jgetf_DEFAULT_SIZE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop))), Short__sget_MAX_VALUE), MirrorSpriteImageJPanel__uget_verticleJCheckBox((this))), jgetf_UNRELATED(jgetf_LayoutStyle(jgetf_layout(org__sget_jdesktop)))), MirrorSpriteImageJPanel__uget_horizontalJCheckBox((this))), jgetf_RELATED(jgetf_LayoutStyle(jgetf_layout(org__sget_jdesktop)))), MirrorSpriteImageJPanel__uget_imageHeightIsFrameSizeJCheckBox((this))), jgetf_RELATED(jgetf_LayoutStyle(jgetf_layout(org__sget_jdesktop)))), MirrorSpriteImageJPanel__uget_writeOverOriginalJCheckBox((this))), jgetf_RELATED(jgetf_LayoutStyle(jgetf_layout(org__sget_jdesktop)))), MirrorSpriteImageJPanel__uget_generateJButton((this)))))
+        jdis = jm_setHorizontalGroup_1__hU((l_jPanel2Layout), jm_add_1__hU(jm_createParallelGroup_1__hU((l_jPanel2Layout), jgetf_LEADING(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop)))), jm_add_1__hO__xJButton(jm_addPreferredGap_1__hU(jm_add_1__hO__xJCheckBox(jm_addPreferredGap_1__hU(jm_add_1__hO__xJCheckBox(jm_addPreferredGap_1__hU(jm_add_1__hO__xJCheckBox(jm_addPreferredGap_1__hU(jm_add_1__hO__xJCheckBox(jm_addContainerGap_2__hUI(jm_createSequentialGroup_0((l_jPanel2Layout)), jgetf_DEFAULT_SIZE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop))), Short__sget_MAX_VALUE), MirrorSpriteImageJPanel__uget_verticleJCheckBox((this))), jgetf_UNRELATED(jgetf_LayoutStyle(jgetf_layout(org__sget_jdesktop)))), MirrorSpriteImageJPanel__uget_horizontalJCheckBox((this))), jgetf_RELATED(jgetf_LayoutStyle(jgetf_layout(org__sget_jdesktop)))), MirrorSpriteImageJPanel__uget_imageHeightIsFrameSizeJCheckBox((this))), jgetf_RELATED(jgetf_LayoutStyle(jgetf_layout(org__sget_jdesktop)))), MirrorSpriteImageJPanel__uget_writeOverOriginalJCheckBox((this))), jgetf_RELATED(jgetf_LayoutStyle(jgetf_layout(org__sget_jdesktop)))), MirrorSpriteImageJPanel__uget_generateJButton((this)))))
         IF (jexc <> 0) THEN
             MirrorSpriteImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setVerticalGroup_1__hU((l_jPanel2Layout), jm_add_1__hU(jm_createParallelGroup_1__hU((l_jPanel2Layout), jgetf_LEADING(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop)))), jm_addContainerGap_0(jm_add_1__hU(jm_createSequentialGroup_0((l_jPanel2Layout)), jm_add_4__hOUIU(jm_add_1__hO(jm_add_1__hO(jm_add_1__hO(jm_add_4__hOUUI(jm_createParallelGroup_1__hI((l_jPanel2Layout), jgetf_BASELINE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop)))), MirrorSpriteImageJPanel__uget_imageHeightIsFrameSizeJCheckBox((this)), jgetf_DEFAULT_SIZE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop))), jgetf_DEFAULT_SIZE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop))), Short__sget_MAX_VALUE), MirrorSpriteImageJPanel__uget_horizontalJCheckBox((this))), MirrorSpriteImageJPanel__uget_verticleJCheckBox((this))), MirrorSpriteImageJPanel__uget_writeOverOriginalJCheckBox((this))), MirrorSpriteImageJPanel__uget_generateJButton((this)), jgetf_PREFERRED_SIZE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop))), 25, jgetf_PREFERRED_SIZE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop))))))))
+        jdis = jm_setVerticalGroup_1__hU((l_jPanel2Layout), jm_add_1__hU(jm_createParallelGroup_1__hU((l_jPanel2Layout), jgetf_LEADING(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop)))), jm_addContainerGap_0(jm_add_1__hU(jm_createSequentialGroup_0((l_jPanel2Layout)), jm_add_4__hOUIU(jm_add_1__hO__xJCheckBox(jm_add_1__hO__xJCheckBox(jm_add_1__hO__xJCheckBox(jm_add_4__hOUUI(jm_createParallelGroup_1__hI((l_jPanel2Layout), jgetf_BASELINE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop)))), MirrorSpriteImageJPanel__uget_imageHeightIsFrameSizeJCheckBox((this)), jgetf_DEFAULT_SIZE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop))), jgetf_DEFAULT_SIZE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop))), Short__sget_MAX_VALUE), MirrorSpriteImageJPanel__uget_horizontalJCheckBox((this))), MirrorSpriteImageJPanel__uget_verticleJCheckBox((this))), MirrorSpriteImageJPanel__uget_writeOverOriginalJCheckBox((this))), MirrorSpriteImageJPanel__uget_generateJButton((this)), jgetf_PREFERRED_SIZE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop))), 25, jgetf_PREFERRED_SIZE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop))))))))
         IF (jexc <> 0) THEN
             MirrorSpriteImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -255,17 +255,17 @@ FUNCTION MirrorSpriteImageJPanel__m_initComponents_0&& (this AS _INTEGER64)
             MirrorSpriteImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setLayout_1__hO(MirrorSpriteImageJPanel__uget_jPanel3((this)), (l_jPanel3Layout))
+        jdis = jm_setLayout_1__hO__xGroupLayout(MirrorSpriteImageJPanel__uget_jPanel3((this)), (l_jPanel3Layout))
         IF (jexc <> 0) THEN
             MirrorSpriteImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setHorizontalGroup_1__hU((l_jPanel3Layout), jm_add_1__hU(jm_createParallelGroup_1__hU((l_jPanel3Layout), jgetf_LEADING(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop)))), jm_addContainerGap_2__hII(jm_add_1__hO(jm_createSequentialGroup_0((l_jPanel3Layout)), MirrorSpriteImageJPanel__uget_jLabel2((this))), 448, Short__sget_MAX_VALUE)))
+        jdis = jm_setHorizontalGroup_1__hU((l_jPanel3Layout), jm_add_1__hU(jm_createParallelGroup_1__hU((l_jPanel3Layout), jgetf_LEADING(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop)))), jm_addContainerGap_2__hII(jm_add_1__hO__xJLabel(jm_createSequentialGroup_0((l_jPanel3Layout)), MirrorSpriteImageJPanel__uget_jLabel2((this))), 448, Short__sget_MAX_VALUE)))
         IF (jexc <> 0) THEN
             MirrorSpriteImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setVerticalGroup_1__hU((l_jPanel3Layout), jm_add_1__hO(jm_createParallelGroup_1__hU((l_jPanel3Layout), jgetf_LEADING(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop)))), MirrorSpriteImageJPanel__uget_jLabel2((this))))
+        jdis = jm_setVerticalGroup_1__hU((l_jPanel3Layout), jm_add_1__hO__xJLabel(jm_createParallelGroup_1__hU((l_jPanel3Layout), jgetf_LEADING(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop)))), MirrorSpriteImageJPanel__uget_jLabel2((this))))
         IF (jexc <> 0) THEN
             MirrorSpriteImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -275,7 +275,7 @@ FUNCTION MirrorSpriteImageJPanel__m_initComponents_0&& (this AS _INTEGER64)
             MirrorSpriteImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setLayout_1__hO((this), (l_layout))
+        jdis = jm_setLayout_1__hO__xGroupLayout((this), (l_layout))
         IF (jexc <> 0) THEN
             MirrorSpriteImageJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -293,21 +293,21 @@ FUNCTION MirrorSpriteImageJPanel__m_initComponents_0&& (this AS _INTEGER64)
     MirrorSpriteImageJPanel__m_initComponents_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MirrorSpriteImageJPanel__m_generateJButtonActionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION MirrorSpriteImageJPanel__m_generateJButtonActionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
         jdis = jm_process_0((this))
         IF (jexc <> 0) THEN
-            MirrorSpriteImageJPanel__m_generateJButtonActionPerformed_1__pO = 0
+            MirrorSpriteImageJPanel__m_generateJButtonActionPerformed_1__pO__xActionEvent = 0
             EXIT FUNCTION
         END IF
-    MirrorSpriteImageJPanel__m_generateJButtonActionPerformed_1__pO = 0
+    MirrorSpriteImageJPanel__m_generateJButtonActionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MirrorSpriteImageJPanel__m_imageHeightIsFrameSizeJCheckBoxActionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION MirrorSpriteImageJPanel__m_imageHeightIsFrameSizeJCheckBoxActionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-    MirrorSpriteImageJPanel__m_imageHeightIsFrameSizeJCheckBoxActionPerformed_1__pO = 0
+    MirrorSpriteImageJPanel__m_imageHeightIsFrameSizeJCheckBoxActionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MirrorSpriteImageJPanel__m_getImageProcessorInput_0&& (this AS _INTEGER64)
@@ -316,11 +316,11 @@ FUNCTION MirrorSpriteImageJPanel__m_getImageProcessorInput_0&& (this AS _INTEGER
     MirrorSpriteImageJPanel__m_getImageProcessorInput_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MirrorSpriteImageJPanel__m_setImageProcessorInput_1__pO&& (this AS _INTEGER64, p_imageProcessorInput AS _INTEGER64)
+FUNCTION MirrorSpriteImageJPanel__m_setImageProcessorInput_1__pO__xImageProcessorInput&& (this AS _INTEGER64, p_imageProcessorInput AS _INTEGER64)
     DIM l_imageProcessorInput AS _INTEGER64
     l_imageProcessorInput = p_imageProcessorInput
         jdis = MirrorSpriteImageJPanel__uset_imageProcessorInput((this), (l_imageProcessorInput))
-    MirrorSpriteImageJPanel__m_setImageProcessorInput_1__pO = 0
+    MirrorSpriteImageJPanel__m_setImageProcessorInput_1__pO__xImageProcessorInput = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass MirrorSpriteImageJPanel_1 extends Thread
@@ -393,7 +393,7 @@ FUNCTION MirrorSpriteImageJPanel_1__m_run_0&& (this AS _INTEGER64)
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
-                        jdis = MirrorSpriteImageJPanel_1__uset_result((this), jm_createSpriteImage_1__hA(BufferedImageUtil2__s_getInstance_0, (l_generatedBufferedImageArray)))
+                        jdis = MirrorSpriteImageJPanel_1__uset_result((this), jm_createSpriteImage_1__hA__xBufferedImageA(BufferedImageUtil2__s_getInstance_0, (l_generatedBufferedImageArray)))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
@@ -427,7 +427,7 @@ FUNCTION MirrorSpriteImageJPanel_1__m_run_0&& (this AS _INTEGER64)
                                 EXIT DO
                             END IF
                         END IF
-                        l_isWritten = ImageIO__s_write_3__hOSO(MirrorSpriteImageJPanel_1__uget_result((this)), jgetf_PNG(MirrorSpriteImageJPanel_1__uget_imageStrings((this))), (l_file))
+                        l_isWritten = ImageIO__s_write_3__hOSO__xRenderedImage_String_File(MirrorSpriteImageJPanel_1__uget_result((this)), jgetf_PNG(MirrorSpriteImageJPanel_1__uget_imageStrings((this))), (l_file))
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
@@ -485,17 +485,17 @@ FUNCTION MirrorSpriteImageJPanel_2__new_1&& (p_jouter AS _INTEGER64)
     MirrorSpriteImageJPanel_2__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MirrorSpriteImageJPanel_2__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION MirrorSpriteImageJPanel_2__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
                 IF (MirrorSpriteImageJPanel_2__uget_result((this)) <> 0) THEN
                     jdis = jm_drawImage_6__hUIIUUN((l_graphics), MirrorSpriteImageJPanel_2__uget_result((this)), 0, 0, jm_getWidth_1__hN(MirrorSpriteImageJPanel_2__uget_result((this)), 0), jm_getHeight_1__hN(MirrorSpriteImageJPanel_2__uget_result((this)), 0), 0)
                     IF (jexc <> 0) THEN
-                        MirrorSpriteImageJPanel_2__m_paint_1__pO = 0
+                        MirrorSpriteImageJPanel_2__m_paint_1__pO__xGraphics = 0
                         EXIT FUNCTION
                     END IF
                 END IF
-    MirrorSpriteImageJPanel_2__m_paint_1__pO = 0
+    MirrorSpriteImageJPanel_2__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass MirrorSpriteImageJPanel_3 extends ActionListener
@@ -526,15 +526,15 @@ FUNCTION MirrorSpriteImageJPanel_3__new_1&& (p_jouter AS _INTEGER64)
     MirrorSpriteImageJPanel_3__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MirrorSpriteImageJPanel_3__m_actionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION MirrorSpriteImageJPanel_3__m_actionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = MirrorSpriteImageJPanel_3__u_imageHeightIsFrameSizeJCheckBoxActionPerformed_1__hU((this), (l_evt))
+                jdis = MirrorSpriteImageJPanel_3__u_imageHeightIsFrameSizeJCheckBoxActionPerformed_1__hU__xActionEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    MirrorSpriteImageJPanel_3__m_actionPerformed_1__pO = 0
+                    MirrorSpriteImageJPanel_3__m_actionPerformed_1__pO__xActionEvent = 0
                     EXIT FUNCTION
                 END IF
-    MirrorSpriteImageJPanel_3__m_actionPerformed_1__pO = 0
+    MirrorSpriteImageJPanel_3__m_actionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass MirrorSpriteImageJPanel_4 extends ActionListener
@@ -565,15 +565,15 @@ FUNCTION MirrorSpriteImageJPanel_4__new_1&& (p_jouter AS _INTEGER64)
     MirrorSpriteImageJPanel_4__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MirrorSpriteImageJPanel_4__m_actionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION MirrorSpriteImageJPanel_4__m_actionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = MirrorSpriteImageJPanel_4__u_generateJButtonActionPerformed_1__hU((this), (l_evt))
+                jdis = MirrorSpriteImageJPanel_4__u_generateJButtonActionPerformed_1__hU__xActionEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    MirrorSpriteImageJPanel_4__m_actionPerformed_1__pO = 0
+                    MirrorSpriteImageJPanel_4__m_actionPerformed_1__pO__xActionEvent = 0
                     EXIT FUNCTION
                 END IF
-    MirrorSpriteImageJPanel_4__m_actionPerformed_1__pO = 0
+    MirrorSpriteImageJPanel_4__m_actionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
 

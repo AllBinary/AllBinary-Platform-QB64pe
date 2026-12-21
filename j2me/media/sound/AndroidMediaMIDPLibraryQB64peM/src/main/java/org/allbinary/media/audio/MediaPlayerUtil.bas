@@ -77,7 +77,7 @@ FUNCTION MediaPlayerUtil__s_getInstance_0&&
     MediaPlayerUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MediaPlayerUtil__m_waitForMediaPlayer_1__pO&& (this AS _INTEGER64, p_mediaPlayer AS _INTEGER64)
+FUNCTION MediaPlayerUtil__m_waitForMediaPlayer_1__pO__xMediaPlayer&& (this AS _INTEGER64, p_mediaPlayer AS _INTEGER64)
     DIM l_mediaPlayer AS _INTEGER64
     DIM l_MESSAGE AS _INTEGER64
     DIM l_METHOD_NAME AS _INTEGER64
@@ -98,10 +98,10 @@ FUNCTION MediaPlayerUtil__m_waitForMediaPlayer_1__pO&& (this AS _INTEGER64, p_me
             l_index = ji((l_index + 1))
         LOOP
         IF (jexc <> 0) THEN
-            MediaPlayerUtil__m_waitForMediaPlayer_1__pO = 0
+            MediaPlayerUtil__m_waitForMediaPlayer_1__pO__xMediaPlayer = 0
             EXIT FUNCTION
         END IF
-    MediaPlayerUtil__m_waitForMediaPlayer_1__pO = 0
+    MediaPlayerUtil__m_waitForMediaPlayer_1__pO__xMediaPlayer = 0
     EXIT FUNCTION
 END FUNCTION
 

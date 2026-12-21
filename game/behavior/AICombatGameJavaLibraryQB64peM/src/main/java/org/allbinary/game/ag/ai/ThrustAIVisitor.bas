@@ -63,7 +63,7 @@ FUNCTION ThrustAIVisitor__new_0&&
     ThrustAIVisitor__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ThrustAIVisitor__m_visit_1__pO&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
+FUNCTION ThrustAIVisitor__m_visit_1__pO__xAny&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     DIM l_basicAI AS _INTEGER64
     DIM l_e AS _INTEGER64
@@ -82,22 +82,22 @@ FUNCTION ThrustAIVisitor__m_visit_1__pO&& (this AS _INTEGER64, p_anyType AS _INT
             jexc = 0
             l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
-                ThrustAIVisitor__m_visit_1__pO = 0
+                ThrustAIVisitor__m_visit_1__pO__xAny = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_put_4__hSOSU(ThrustAIVisitor__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_VISIT((l_commonStrings)), (l_e))
             IF (jexc <> 0) THEN
-                ThrustAIVisitor__m_visit_1__pO = 0
+                ThrustAIVisitor__m_visit_1__pO__xAny = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            ThrustAIVisitor__m_visit_1__pO = 0
+            ThrustAIVisitor__m_visit_1__pO__xAny = 0
             EXIT FUNCTION
         END IF
-        ThrustAIVisitor__m_visit_1__pO = ThrustAIVisitor__uget_TRUE((this))
+        ThrustAIVisitor__m_visit_1__pO__xAny = ThrustAIVisitor__uget_TRUE((this))
         EXIT FUNCTION
-    ThrustAIVisitor__m_visit_1__pO = 0
+    ThrustAIVisitor__m_visit_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
 

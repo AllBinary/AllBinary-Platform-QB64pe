@@ -79,13 +79,13 @@ FUNCTION PlayerQueue__new_1&& (p_max AS _INTEGER64)
     PlayerQueue__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PlayerQueue__m_add_1__pO&& (this AS _INTEGER64, p_sound AS _INTEGER64)
+FUNCTION PlayerQueue__m_add_1__pO__xSound&& (this AS _INTEGER64, p_sound AS _INTEGER64)
     DIM l_sound AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_sound = p_sound
         DO
-            IF (jnot(jm_contains_1__hO(PlayerQueue__uget_list((this)), (l_sound))) <> 0) THEN
-                jdis = jm_add_1__hO(PlayerQueue__uget_list((this)), (l_sound))
+            IF (jnot(jm_contains_1__hO__xSound(PlayerQueue__uget_list((this)), (l_sound))) <> 0) THEN
+                jdis = jm_add_1__hO__xSound(PlayerQueue__uget_list((this)), (l_sound))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -97,15 +97,15 @@ FUNCTION PlayerQueue__m_add_1__pO&& (this AS _INTEGER64, p_sound AS _INTEGER64)
             jexc = 0
             jdis = PreLogUtil__s_put_3__hSOS(jgetf_EXCEPTION(PlayerQueue__uget_commonStrings((this))), (this), jgetf_ADD(PlayerQueue__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
-                PlayerQueue__m_add_1__pO = 0
+                PlayerQueue__m_add_1__pO__xSound = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            PlayerQueue__m_add_1__pO = 0
+            PlayerQueue__m_add_1__pO__xSound = 0
             EXIT FUNCTION
         END IF
-    PlayerQueue__m_add_1__pO = 0
+    PlayerQueue__m_add_1__pO__xSound = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PlayerQueue__m_process_0&& (this AS _INTEGER64)

@@ -85,7 +85,7 @@ FUNCTION StraightMultiProjectileWeaponPart__new_7&& (p_animationInterface AS _IN
     StraightMultiProjectileWeaponPart__new_7 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StraightMultiProjectileWeaponPart__m_processScore_5__pOIIOO&& (this AS _INTEGER64, p_allbinaryLayerManager AS _INTEGER64, p_angle AS _INTEGER64, p_otherAngle AS _INTEGER64, p_weaponProperties AS _INTEGER64, p_scoreableInterface AS _INTEGER64)
+FUNCTION StraightMultiProjectileWeaponPart__m_processScore_5__pOIIOO__xAllBinaryLayerManager_short_short_WeaponProperties_ScoreableInterface&& (this AS _INTEGER64, p_allbinaryLayerManager AS _INTEGER64, p_angle AS _INTEGER64, p_otherAngle AS _INTEGER64, p_weaponProperties AS _INTEGER64, p_scoreableInterface AS _INTEGER64)
     DIM l_allbinaryLayerManager AS _INTEGER64
     DIM l_angle AS _INTEGER64
     DIM l_otherAngle AS _INTEGER64
@@ -112,23 +112,23 @@ FUNCTION StraightMultiProjectileWeaponPart__m_processScore_5__pOIIOO&& (this AS 
     l_scoreableInterface = p_scoreableInterface
         l_sourceLayerInterface = jm_getOwnerLayerInterface_0((this))
         IF (jexc <> 0) THEN
-            StraightMultiProjectileWeaponPart__m_processScore_5__pOIIOO = 0
+            StraightMultiProjectileWeaponPart__m_processScore_5__pOIIOO__xAllBinaryLayerManager_short_short_WeaponProperties_ScoreableInterface = 0
             EXIT FUNCTION
         END IF
         l_reducedWidth = (jidiv(ji((jm_getWidth_0((l_sourceLayerInterface)) * 8)), 10))
         IF (jexc <> 0) THEN
-            StraightMultiProjectileWeaponPart__m_processScore_5__pOIIOO = 0
+            StraightMultiProjectileWeaponPart__m_processScore_5__pOIIOO__xAllBinaryLayerManager_short_short_WeaponProperties_ScoreableInterface = 0
             EXIT FUNCTION
         END IF
         l_halfWidth = (jishr((l_reducedWidth), 1))
         l_x = jm_getX_0(StraightMultiProjectileWeaponPart__uget_relativeRelationship((this)))
         IF (jexc <> 0) THEN
-            StraightMultiProjectileWeaponPart__m_processScore_5__pOIIOO = 0
+            StraightMultiProjectileWeaponPart__m_processScore_5__pOIIOO__xAllBinaryLayerManager_short_short_WeaponProperties_ScoreableInterface = 0
             EXIT FUNCTION
         END IF
         l_y = jm_getY_0(StraightMultiProjectileWeaponPart__uget_relativeRelationship((this)))
         IF (jexc <> 0) THEN
-            StraightMultiProjectileWeaponPart__m_processScore_5__pOIIOO = 0
+            StraightMultiProjectileWeaponPart__m_processScore_5__pOIIOO__xAllBinaryLayerManager_short_short_WeaponProperties_ScoreableInterface = 0
             EXIT FUNCTION
         END IF
         l_sine = 0
@@ -159,7 +159,7 @@ FUNCTION StraightMultiProjectileWeaponPart__m_processScore_5__pOIIOO&& (this AS 
                 EXIT DO
             END IF
             l_beamY = ji((0 - ji((jldiv((l_cosine), jgetf_SCALE(StraightMultiProjectileWeaponPart__uget_noDecimalTrigTable((this))))))))
-            l_weaponLayer = jm_getInstanceWeaponLayer_8__hOIIIIIOO(StraightMultiProjectileWeaponPart__uget_weaponLayerCircularStaticPool((this)), (l_sourceLayerInterface), ji((l_x + l_beamX)), ji((l_y + l_beamY)), 0, (l_angle), (l_otherAngle), (l_weaponProperties), (l_scoreableInterface))
+            l_weaponLayer = jm_getInstanceWeaponLayer_8__hOIIIIIOO__xAllBinaryLayer_int_int_int_int_int_WeaponProperties_ScoreableInterface(StraightMultiProjectileWeaponPart__uget_weaponLayerCircularStaticPool((this)), (l_sourceLayerInterface), ji((l_x + l_beamX)), ji((l_y + l_beamY)), 0, (l_angle), (l_otherAngle), (l_weaponProperties), (l_scoreableInterface))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -170,10 +170,10 @@ FUNCTION StraightMultiProjectileWeaponPart__m_processScore_5__pOIIOO&& (this AS 
             l_next = ji((l_next + l_increment))
             LOOP
         IF (jexc <> 0) THEN
-            StraightMultiProjectileWeaponPart__m_processScore_5__pOIIOO = 0
+            StraightMultiProjectileWeaponPart__m_processScore_5__pOIIOO__xAllBinaryLayerManager_short_short_WeaponProperties_ScoreableInterface = 0
             EXIT FUNCTION
         END IF
-    StraightMultiProjectileWeaponPart__m_processScore_5__pOIIOO = 0
+    StraightMultiProjectileWeaponPart__m_processScore_5__pOIIOO__xAllBinaryLayerManager_short_short_WeaponProperties_ScoreableInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

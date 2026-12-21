@@ -135,20 +135,20 @@ FUNCTION DirectionUtil__new_0&&
     DirectionUtil__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DirectionUtil__m_getAngle_1__pO&& (this AS _INTEGER64, p_direction AS _INTEGER64)
+FUNCTION DirectionUtil__m_getAngle_1__pO__xDirection&& (this AS _INTEGER64, p_direction AS _INTEGER64)
     DIM l_direction AS _INTEGER64
     l_direction = p_direction
-        DirectionUtil__m_getAngle_1__pO = jr_aget(DirectionUtil__uget_directionArray2((this)), jm_getValue_0((l_direction)))
+        DirectionUtil__m_getAngle_1__pO__xDirection = jr_aget(DirectionUtil__uget_directionArray2((this)), jm_getValue_0((l_direction)))
         EXIT FUNCTION
-    DirectionUtil__m_getAngle_1__pO = 0
+    DirectionUtil__m_getAngle_1__pO__xDirection = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DirectionUtil__m_getFrameAngle_1__pO&& (this AS _INTEGER64, p_direction AS _INTEGER64)
+FUNCTION DirectionUtil__m_getFrameAngle_1__pO__xDirection&& (this AS _INTEGER64, p_direction AS _INTEGER64)
     DIM l_direction AS _INTEGER64
     l_direction = p_direction
-        DirectionUtil__m_getFrameAngle_1__pO = jr_aget(DirectionUtil__uget_directionArray((this)), jm_getValue_0((l_direction)))
+        DirectionUtil__m_getFrameAngle_1__pO__xDirection = jr_aget(DirectionUtil__uget_directionArray((this)), jm_getValue_0((l_direction)))
         EXIT FUNCTION
-    DirectionUtil__m_getFrameAngle_1__pO = 0
+    DirectionUtil__m_getFrameAngle_1__pO__xDirection = 0
     EXIT FUNCTION
 END FUNCTION
 

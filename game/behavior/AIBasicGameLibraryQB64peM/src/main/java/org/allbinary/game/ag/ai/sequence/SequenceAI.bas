@@ -72,15 +72,15 @@ FUNCTION SequenceAI__new_3&& (p_artificialIntelligenceInterfaceArray AS _INTEGER
     SequenceAI__new_3 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SequenceAI__m_processAI_1__pO&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
+FUNCTION SequenceAI__m_processAI_1__pO__xAllBinaryLayerManager&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
     DIM l_allBinaryLayerManager AS _INTEGER64
     l_allBinaryLayerManager = p_allBinaryLayerManager
-        jdis = jm_processAI_1__hO(jr_aget(jm_getArtificialIntelligenceInterface_0((this)), SequenceAI__uget_index((this))), (l_allBinaryLayerManager))
+        jdis = jm_processAI_1__hO__xAllBinaryLayerManager(jr_aget(jm_getArtificialIntelligenceInterface_0((this)), SequenceAI__uget_index((this))), (l_allBinaryLayerManager))
         IF (jexc <> 0) THEN
-            SequenceAI__m_processAI_1__pO = 0
+            SequenceAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
-    SequenceAI__m_processAI_1__pO = 0
+    SequenceAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SequenceAI__m_next_0&& (this AS _INTEGER64)

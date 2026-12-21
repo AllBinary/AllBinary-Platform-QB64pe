@@ -107,7 +107,7 @@ FUNCTION PageValidation__init_b_1&& (this AS _INTEGER64, p_hashMap AS _INTEGER64
         EXIT FUNCTION
     END IF
     jdis = PageValidation__initFields((this))
-        jdis = jm_getFormData_1__hO((this), (l_hashMap))
+        jdis = jm_getFormData_1__hO__xHashMap((this), (l_hashMap))
         IF (jexc <> 0) THEN
             PageValidation__init_b_1 = 0
             EXIT FUNCTION
@@ -127,15 +127,15 @@ FUNCTION PageValidation__new_b_1&& (p_hashMap AS _INTEGER64)
     PageValidation__new_b_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PageValidation__m_getFormData_1__pO&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
+FUNCTION PageValidation__m_getFormData_1__pO__xHashMap&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
     DIM l_hashMap AS _INTEGER64
     l_hashMap = p_hashMap
         jdis = PageValidation__uset_title((this), TitleValidation__new_1((l_hashMap)))
         IF (jexc <> 0) THEN
-            PageValidation__m_getFormData_1__pO = 0
+            PageValidation__m_getFormData_1__pO__xHashMap = 0
             EXIT FUNCTION
         END IF
-    PageValidation__m_getFormData_1__pO = 0
+    PageValidation__m_getFormData_1__pO__xHashMap = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PageValidation__m_isValid_0&& (this AS _INTEGER64)
@@ -226,31 +226,31 @@ FUNCTION PageValidation__m_toValidationInfoDoc_0&& (this AS _INTEGER64)
     PageValidation__m_toValidationInfoDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PageValidation__m_toValidationInfoNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION PageValidation__m_toValidationInfoNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-        PageValidation__m_toValidationInfoNode_1__pO = 0
+        PageValidation__m_toValidationInfoNode_1__pO__xDocument = 0
         EXIT FUNCTION
-    PageValidation__m_toValidationInfoNode_1__pO = 0
+    PageValidation__m_toValidationInfoNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PageValidation__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION PageValidation__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_node AS _INTEGER64
     l_document = p_document
         l_node = jm_createElement_1__hS((l_document), jgetf_NAME(PageData__s_getInstance_0))
         IF (jexc <> 0) THEN
-            PageValidation__m_toXmlNode_1__pO = 0
+            PageValidation__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO(PageValidation__uget_title((this)), (l_document)))
+        jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO__xDocument(PageValidation__uget_title((this)), (l_document)))
         IF (jexc <> 0) THEN
-            PageValidation__m_toXmlNode_1__pO = 0
+            PageValidation__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-        PageValidation__m_toXmlNode_1__pO = l_node
+        PageValidation__m_toXmlNode_1__pO__xDocument = l_node
         EXIT FUNCTION
-    PageValidation__m_toXmlNode_1__pO = 0
+    PageValidation__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 

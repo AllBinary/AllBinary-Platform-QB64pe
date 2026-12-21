@@ -85,10 +85,10 @@ FUNCTION ArtificialIntelligence__new_0&&
     ArtificialIntelligence__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ArtificialIntelligence__m_processAI_1__pO&& (this AS _INTEGER64, p_layerManager AS _INTEGER64)
+FUNCTION ArtificialIntelligence__m_processAI_1__pO__xAllBinaryLayerManager&& (this AS _INTEGER64, p_layerManager AS _INTEGER64)
     DIM l_layerManager AS _INTEGER64
     l_layerManager = p_layerManager
-    ArtificialIntelligence__m_processAI_1__pO = 0
+    ArtificialIntelligence__m_processAI_1__pO__xAllBinaryLayerManager = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ArtificialIntelligence__m_getId_0&& (this AS _INTEGER64)

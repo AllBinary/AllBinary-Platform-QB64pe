@@ -57,7 +57,7 @@ FUNCTION PolygonRasterizer__s_getInstance_0&&
     PolygonRasterizer__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PolygonRasterizer__m_getPixelBuffer_6__pSAAAII&& (this AS _INTEGER64, p_svgPath AS _INTEGER64, p_pathX AS _INTEGER64, p_pathY AS _INTEGER64, p_pixelBuffer AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64)
+FUNCTION PolygonRasterizer__m_getPixelBuffer_6__pSAAAII__xString_intA_intA_intA_int_int&& (this AS _INTEGER64, p_svgPath AS _INTEGER64, p_pathX AS _INTEGER64, p_pathY AS _INTEGER64, p_pixelBuffer AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64)
     DIM l_svgPath AS _INTEGER64
     DIM l_pathX AS _INTEGER64
     DIM l_pathY AS _INTEGER64
@@ -73,9 +73,9 @@ FUNCTION PolygonRasterizer__m_getPixelBuffer_6__pSAAAII&& (this AS _INTEGER64, p
     l_pixelBuffer = p_pixelBuffer
     l_width = p_width
     l_height = p_height
-        l_pointCount = PathParser__s_parsePath_4__hSAAI((l_svgPath), (l_pathX), (l_pathY), jr_alen((l_pathX)))
+        l_pointCount = PathParser__s_parsePath_4__hSAAI__xString_intA_intA_int((l_svgPath), (l_pathX), (l_pathY), jr_alen((l_pathX)))
         IF (jexc <> 0) THEN
-            PolygonRasterizer__m_getPixelBuffer_6__pSAAAII = 0
+            PolygonRasterizer__m_getPixelBuffer_6__pSAAAII__xString_intA_intA_intA_int_int = 0
             EXIT FUNCTION
         END IF
         
@@ -95,20 +95,20 @@ FUNCTION PolygonRasterizer__m_getPixelBuffer_6__pSAAAII&& (this AS _INTEGER64, p
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            PolygonRasterizer__m_getPixelBuffer_6__pSAAAII = 0
+            PolygonRasterizer__m_getPixelBuffer_6__pSAAAII__xString_intA_intA_intA_int_int = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_fillPolygon_7__hAAIAIII(PolygonRasterizer__s_getInstance_0, (l_pathX), (l_pathY), (l_pointCount), (l_pixelBuffer), (l_width), (l_height), ji(&HFFFF00FF&&))
+        jdis = jm_fillPolygon_7__hAAIAIII__xintA_intA_int_intA_int_int_int(PolygonRasterizer__s_getInstance_0, (l_pathX), (l_pathY), (l_pointCount), (l_pixelBuffer), (l_width), (l_height), ji(&HFFFF00FF&&))
         IF (jexc <> 0) THEN
-            PolygonRasterizer__m_getPixelBuffer_6__pSAAAII = 0
+            PolygonRasterizer__m_getPixelBuffer_6__pSAAAII__xString_intA_intA_intA_int_int = 0
             EXIT FUNCTION
         END IF
-        PolygonRasterizer__m_getPixelBuffer_6__pSAAAII = l_pixelBuffer
+        PolygonRasterizer__m_getPixelBuffer_6__pSAAAII__xString_intA_intA_intA_int_int = l_pixelBuffer
         EXIT FUNCTION
-    PolygonRasterizer__m_getPixelBuffer_6__pSAAAII = 0
+    PolygonRasterizer__m_getPixelBuffer_6__pSAAAII__xString_intA_intA_intA_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PolygonRasterizer__m_fillPolygon_7__pAAIAIII&& (this AS _INTEGER64, p_polyX AS _INTEGER64, p_polyY AS _INTEGER64, p_numPoints AS _INTEGER64, p_buffer AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64, p_colorRGB AS _INTEGER64)
+FUNCTION PolygonRasterizer__m_fillPolygon_7__pAAIAIII__xintA_intA_int_intA_int_int_int&& (this AS _INTEGER64, p_polyX AS _INTEGER64, p_polyY AS _INTEGER64, p_numPoints AS _INTEGER64, p_buffer AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64, p_colorRGB AS _INTEGER64)
     DIM l_polyX AS _INTEGER64
     DIM l_polyY AS _INTEGER64
     DIM l_numPoints AS _INTEGER64
@@ -152,22 +152,22 @@ FUNCTION PolygonRasterizer__m_fillPolygon_7__pAAIAIII&& (this AS _INTEGER64, p_p
     l_height = p_height
     l_colorRGB = p_colorRGB
         IF (l_numPoints < 3) THEN
-            PolygonRasterizer__m_fillPolygon_7__pAAIAIII = 0
+            PolygonRasterizer__m_fillPolygon_7__pAAIAIII__xintA_intA_int_intA_int_int_int = 0
         EXIT FUNCTION
         END IF
         l_fixedPoint = FixedPoint__s_getInstance_0
         IF (jexc <> 0) THEN
-            PolygonRasterizer__m_fillPolygon_7__pAAIAIII = 0
+            PolygonRasterizer__m_fillPolygon_7__pAAIAIII__xintA_intA_int_intA_int_int_int = 0
             EXIT FUNCTION
         END IF
         l_x = jr_newArray((l_numPoints))
         IF (jexc <> 0) THEN
-            PolygonRasterizer__m_fillPolygon_7__pAAIAIII = 0
+            PolygonRasterizer__m_fillPolygon_7__pAAIAIII__xintA_intA_int_intA_int_int_int = 0
             EXIT FUNCTION
         END IF
         l_y = jr_newArray((l_numPoints))
         IF (jexc <> 0) THEN
-            PolygonRasterizer__m_fillPolygon_7__pAAIAIII = 0
+            PolygonRasterizer__m_fillPolygon_7__pAAIAIII__xintA_intA_int_intA_int_int_int = 0
             EXIT FUNCTION
         END IF
         l_minY = l_height
@@ -205,7 +205,7 @@ FUNCTION PolygonRasterizer__m_fillPolygon_7__pAAIAIII&& (this AS _INTEGER64, p_p
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            PolygonRasterizer__m_fillPolygon_7__pAAIAIII = 0
+            PolygonRasterizer__m_fillPolygon_7__pAAIAIII__xintA_intA_int_intA_int_int_int = 0
             EXIT FUNCTION
         END IF
         IF (l_minY < 0) THEN
@@ -216,7 +216,7 @@ FUNCTION PolygonRasterizer__m_fillPolygon_7__pAAIAIII&& (this AS _INTEGER64, p_p
         END IF
         l_scanlineX = jr_newArray((l_numPoints))
         IF (jexc <> 0) THEN
-            PolygonRasterizer__m_fillPolygon_7__pAAIAIII = 0
+            PolygonRasterizer__m_fillPolygon_7__pAAIAIII__xintA_intA_int_intA_int_int_int = 0
             EXIT FUNCTION
         END IF
         
@@ -364,13 +364,13 @@ FUNCTION PolygonRasterizer__m_fillPolygon_7__pAAIAIII&& (this AS _INTEGER64, p_p
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            PolygonRasterizer__m_fillPolygon_7__pAAIAIII = 0
+            PolygonRasterizer__m_fillPolygon_7__pAAIAIII__xintA_intA_int_intA_int_int_int = 0
             EXIT FUNCTION
         END IF
-    PolygonRasterizer__m_fillPolygon_7__pAAIAIII = 0
+    PolygonRasterizer__m_fillPolygon_7__pAAIAIII__xintA_intA_int_intA_int_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PolygonRasterizer__m_main_1__pA&& (this AS _INTEGER64, p_args AS _INTEGER64)
+FUNCTION PolygonRasterizer__m_main_1__pA__xStringA&& (this AS _INTEGER64, p_args AS _INTEGER64)
     DIM l_args AS _INTEGER64
     DIM l_width AS _INTEGER64
     DIM l_height AS _INTEGER64
@@ -383,26 +383,26 @@ FUNCTION PolygonRasterizer__m_main_1__pA&& (this AS _INTEGER64, p_args AS _INTEG
         l_height = 100
         l_pathX = jr_newArray(200)
         IF (jexc <> 0) THEN
-            PolygonRasterizer__m_main_1__pA = 0
+            PolygonRasterizer__m_main_1__pA__xStringA = 0
             EXIT FUNCTION
         END IF
         l_pathY = jr_newArray(200)
         IF (jexc <> 0) THEN
-            PolygonRasterizer__m_main_1__pA = 0
+            PolygonRasterizer__m_main_1__pA__xStringA = 0
             EXIT FUNCTION
         END IF
         l_pixelBuffer = jr_newArray(ji((l_width * l_height)))
         IF (jexc <> 0) THEN
-            PolygonRasterizer__m_main_1__pA = 0
+            PolygonRasterizer__m_main_1__pA__xStringA = 0
             EXIT FUNCTION
         END IF
         l_svgPath = jr_str("M 32.139812,81.554575 14.450128,74.294372 V 50.000034 25.705697 l 17.73231,-7.268329 C 41.935209,14.439788 49.953112,11.168898 50,11.168723 c 0.04689,-1.74e-4 8.064791,3.270238 17.817562,7.267583 l 17" + ".73231,7.267899 V 50 74.295795 l -17.73231,7.2679 c -9.752771,3.997344 -17.789855,7.264116 -17.860188,7.259492 -0.07033,-0.0046 -8.088235,-3.275499 -17.817562,-7.268612 z")
-        jdis = jm_getPixelBuffer_6__hSAAAII(PolygonRasterizer__s_getInstance_0, (l_svgPath), (l_pathX), (l_pathY), (l_pixelBuffer), (l_width), (l_height))
+        jdis = jm_getPixelBuffer_6__hSAAAII__xString_intA_intA_intA_int_int(PolygonRasterizer__s_getInstance_0, (l_svgPath), (l_pathX), (l_pathY), (l_pixelBuffer), (l_width), (l_height))
         IF (jexc <> 0) THEN
-            PolygonRasterizer__m_main_1__pA = 0
+            PolygonRasterizer__m_main_1__pA__xStringA = 0
             EXIT FUNCTION
         END IF
-    PolygonRasterizer__m_main_1__pA = 0
+    PolygonRasterizer__m_main_1__pA__xStringA = 0
     EXIT FUNCTION
 END FUNCTION
 

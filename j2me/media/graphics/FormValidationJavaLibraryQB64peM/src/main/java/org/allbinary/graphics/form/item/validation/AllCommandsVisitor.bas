@@ -52,12 +52,12 @@ FUNCTION AllCommandsVisitor__new_0&&
     AllCommandsVisitor__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllCommandsVisitor__m_visit_1__pO&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
+FUNCTION AllCommandsVisitor__m_visit_1__pO__xAny&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     l_anyType = p_anyType
-        AllCommandsVisitor__m_visit_1__pO = jgetf_TRUE(BooleanFactory__s_getInstance_0)
+        AllCommandsVisitor__m_visit_1__pO__xAny = jgetf_TRUE(BooleanFactory__s_getInstance_0)
         EXIT FUNCTION
-    AllCommandsVisitor__m_visit_1__pO = 0
+    AllCommandsVisitor__m_visit_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
 

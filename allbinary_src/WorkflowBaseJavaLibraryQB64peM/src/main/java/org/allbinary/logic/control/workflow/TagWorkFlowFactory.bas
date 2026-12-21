@@ -78,7 +78,7 @@ FUNCTION TagWorkFlowFactory__new_0&&
     TagWorkFlowFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TagWorkFlowFactory__m_getInstance_3__pOOO&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_propertiesHashMap AS _INTEGER64, p_pageContext AS _INTEGER64)
+FUNCTION TagWorkFlowFactory__m_getInstance_3__pOOO__xAbeClientInformationInterface_HashMap_PageContext&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_propertiesHashMap AS _INTEGER64, p_pageContext AS _INTEGER64)
     DIM l_abeClientInformation AS _INTEGER64
     DIM l_propertiesHashMap AS _INTEGER64
     DIM l_pageContext AS _INTEGER64
@@ -108,7 +108,7 @@ FUNCTION TagWorkFlowFactory__m_getInstance_3__pOOO&& (this AS _INTEGER64, p_abeC
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jr_aset((l_classes), 1, jm_getClass_2__hOS(AbeFactory__s_getInstance_0, (l_abeClientInformation), jr_str("javax.servlet.jsp.PageContext")))
+            jdis = jr_aset((l_classes), 1, jm_getClass_2__hOS__xAbeClientInformationInterface_String(AbeFactory__s_getInstance_0, (l_abeClientInformation), jr_str("javax.servlet.jsp.PageContext")))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -120,7 +120,7 @@ FUNCTION TagWorkFlowFactory__m_getInstance_3__pOOO&& (this AS _INTEGER64, p_abeC
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            TagWorkFlowFactory__m_getInstance_3__pOOO = jm_getInstance_4__hOSAA(AbeFactory__s_getInstance_0, (l_abeClientInformation), (l_workFlowClassName), (l_classes), (l_params))
+            TagWorkFlowFactory__m_getInstance_3__pOOO__xAbeClientInformationInterface_HashMap_PageContext = jm_getInstance_4__hOSAA__xAbeClientInformationInterface_String_ClassA_AnyA(AbeFactory__s_getInstance_0, (l_abeClientInformation), (l_workFlowClassName), (l_classes), (l_params))
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -130,48 +130,48 @@ FUNCTION TagWorkFlowFactory__m_getInstance_3__pOOO&& (this AS _INTEGER64, p_abeC
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 l_workFlowClassName = jm_get_1__hS((l_propertiesHashMap), DynamicObjectData__sget_NAME)
                 IF (jexc <> 0) THEN
-                    TagWorkFlowFactory__m_getInstance_3__pOOO = 0
+                    TagWorkFlowFactory__m_getInstance_3__pOOO__xAbeClientInformationInterface_HashMap_PageContext = 0
                     EXIT FUNCTION
                 END IF
                 l_stringBuffer = StringMaker__new_0
                 IF (jexc <> 0) THEN
-                    TagWorkFlowFactory__m_getInstance_3__pOOO = 0
+                    TagWorkFlowFactory__m_getInstance_3__pOOO__xAbeClientInformationInterface_HashMap_PageContext = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_append_1__hS((l_stringBuffer), jr_str("Failed To Get Instance: "))
                 IF (jexc <> 0) THEN
-                    TagWorkFlowFactory__m_getInstance_3__pOOO = 0
+                    TagWorkFlowFactory__m_getInstance_3__pOOO__xAbeClientInformationInterface_HashMap_PageContext = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_append_1__hS((l_stringBuffer), (l_workFlowClassName))
                 IF (jexc <> 0) THEN
-                    TagWorkFlowFactory__m_getInstance_3__pOOO = 0
+                    TagWorkFlowFactory__m_getInstance_3__pOOO__xAbeClientInformationInterface_HashMap_PageContext = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_append_1__hS((l_stringBuffer), jr_str("->"))
                 IF (jexc <> 0) THEN
-                    TagWorkFlowFactory__m_getInstance_3__pOOO = 0
+                    TagWorkFlowFactory__m_getInstance_3__pOOO__xAbeClientInformationInterface_HashMap_PageContext = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_append_1__hS((l_stringBuffer), jr_classNameOf(TagWorkFlowFactory__sget_instance))
                 IF (jexc <> 0) THEN
-                    TagWorkFlowFactory__m_getInstance_3__pOOO = 0
+                    TagWorkFlowFactory__m_getInstance_3__pOOO__xAbeClientInformationInterface_HashMap_PageContext = 0
                     EXIT FUNCTION
                 END IF
                 l_commonStrings = CommonStrings__s_getInstance_0
                 IF (jexc <> 0) THEN
-                    TagWorkFlowFactory__m_getInstance_3__pOOO = 0
+                    TagWorkFlowFactory__m_getInstance_3__pOOO__xAbeClientInformationInterface_HashMap_PageContext = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_put_4__hSOSU(TagWorkFlowFactory__uget_logUtil((this)), jm_toString_0((l_stringBuffer)), (this), jgetf_GET_INSTANCE((l_commonStrings)), (l_e))
                 IF (jexc <> 0) THEN
-                    TagWorkFlowFactory__m_getInstance_3__pOOO = 0
+                    TagWorkFlowFactory__m_getInstance_3__pOOO__xAbeClientInformationInterface_HashMap_PageContext = 0
                     EXIT FUNCTION
                 END IF
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
-                TagWorkFlowFactory__m_getInstance_3__pOOO = 0
+                TagWorkFlowFactory__m_getInstance_3__pOOO__xAbeClientInformationInterface_HashMap_PageContext = 0
                 EXIT FUNCTION
             END IF
         ELSEIF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
@@ -180,56 +180,56 @@ FUNCTION TagWorkFlowFactory__m_getInstance_3__pOOO&& (this AS _INTEGER64, p_abeC
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 l_workFlowClassName = jm_get_1__hS((l_propertiesHashMap), DynamicObjectData__sget_NAME)
                 IF (jexc <> 0) THEN
-                    TagWorkFlowFactory__m_getInstance_3__pOOO = 0
+                    TagWorkFlowFactory__m_getInstance_3__pOOO__xAbeClientInformationInterface_HashMap_PageContext = 0
                     EXIT FUNCTION
                 END IF
                 l_stringBuffer = StringMaker__new_0
                 IF (jexc <> 0) THEN
-                    TagWorkFlowFactory__m_getInstance_3__pOOO = 0
+                    TagWorkFlowFactory__m_getInstance_3__pOOO__xAbeClientInformationInterface_HashMap_PageContext = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_append_1__hS((l_stringBuffer), jr_str("Failed To Get Instance: "))
                 IF (jexc <> 0) THEN
-                    TagWorkFlowFactory__m_getInstance_3__pOOO = 0
+                    TagWorkFlowFactory__m_getInstance_3__pOOO__xAbeClientInformationInterface_HashMap_PageContext = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_append_1__hS((l_stringBuffer), (l_workFlowClassName))
                 IF (jexc <> 0) THEN
-                    TagWorkFlowFactory__m_getInstance_3__pOOO = 0
+                    TagWorkFlowFactory__m_getInstance_3__pOOO__xAbeClientInformationInterface_HashMap_PageContext = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_append_1__hS((l_stringBuffer), jr_str("->"))
                 IF (jexc <> 0) THEN
-                    TagWorkFlowFactory__m_getInstance_3__pOOO = 0
+                    TagWorkFlowFactory__m_getInstance_3__pOOO__xAbeClientInformationInterface_HashMap_PageContext = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_append_1__hS((l_stringBuffer), jr_classNameOf(TagWorkFlowFactory__sget_instance))
                 IF (jexc <> 0) THEN
-                    TagWorkFlowFactory__m_getInstance_3__pOOO = 0
+                    TagWorkFlowFactory__m_getInstance_3__pOOO__xAbeClientInformationInterface_HashMap_PageContext = 0
                     EXIT FUNCTION
                 END IF
                 l_commonStrings = CommonStrings__s_getInstance_0
                 IF (jexc <> 0) THEN
-                    TagWorkFlowFactory__m_getInstance_3__pOOO = 0
+                    TagWorkFlowFactory__m_getInstance_3__pOOO__xAbeClientInformationInterface_HashMap_PageContext = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_put_4__hSOSU(TagWorkFlowFactory__uget_logUtil((this)), jm_toString_0((l_stringBuffer)), (this), jgetf_GET_INSTANCE((l_commonStrings)), (l_e))
                 IF (jexc <> 0) THEN
-                    TagWorkFlowFactory__m_getInstance_3__pOOO = 0
+                    TagWorkFlowFactory__m_getInstance_3__pOOO__xAbeClientInformationInterface_HashMap_PageContext = 0
                     EXIT FUNCTION
                 END IF
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
-                TagWorkFlowFactory__m_getInstance_3__pOOO = 0
+                TagWorkFlowFactory__m_getInstance_3__pOOO__xAbeClientInformationInterface_HashMap_PageContext = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            TagWorkFlowFactory__m_getInstance_3__pOOO = 0
+            TagWorkFlowFactory__m_getInstance_3__pOOO__xAbeClientInformationInterface_HashMap_PageContext = 0
             EXIT FUNCTION
         END IF
-    TagWorkFlowFactory__m_getInstance_3__pOOO = 0
+    TagWorkFlowFactory__m_getInstance_3__pOOO__xAbeClientInformationInterface_HashMap_PageContext = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -56,7 +56,7 @@ FUNCTION PaintableComposite__new_1&& (p_paintableArray AS _INTEGER64)
     PaintableComposite__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PaintableComposite__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION PaintableComposite__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_index AS _INTEGER64
     DIM jfirst_N66519 AS _INTEGER64
@@ -72,19 +72,19 @@ FUNCTION PaintableComposite__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS 
                 IF (NOT (l_index >= 0)) THEN
                     EXIT DO
                 END IF
-            jdis = jm_paint_1__hO(jr_aget(PaintableComposite__uget_paintableArray((this)), (l_index)), (l_graphics))
+            jdis = jm_paint_1__hO__xGraphics(jr_aget(PaintableComposite__uget_paintableArray((this)), (l_index)), (l_graphics))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            PaintableComposite__m_paint_1__pO = 0
+            PaintableComposite__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    PaintableComposite__m_paint_1__pO = 0
+    PaintableComposite__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PaintableComposite__m_paintThreed_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION PaintableComposite__m_paintThreed_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_index AS _INTEGER64
     DIM jfirst_N66722 AS _INTEGER64
@@ -100,16 +100,16 @@ FUNCTION PaintableComposite__m_paintThreed_1__pO&& (this AS _INTEGER64, p_graphi
                 IF (NOT (l_index >= 0)) THEN
                     EXIT DO
                 END IF
-            jdis = jm_paintThreed_1__hO(jr_aget(PaintableComposite__uget_paintableArray((this)), (l_index)), (l_graphics))
+            jdis = jm_paintThreed_1__hO__xGraphics(jr_aget(PaintableComposite__uget_paintableArray((this)), (l_index)), (l_graphics))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            PaintableComposite__m_paintThreed_1__pO = 0
+            PaintableComposite__m_paintThreed_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    PaintableComposite__m_paintThreed_1__pO = 0
+    PaintableComposite__m_paintThreed_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 

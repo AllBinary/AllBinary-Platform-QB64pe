@@ -83,11 +83,11 @@ FUNCTION RaceTrackInfo__m_getId_0&& (this AS _INTEGER64)
     RaceTrackInfo__m_getId_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RaceTrackInfo__m_setId_1__pO&& (this AS _INTEGER64, p_id AS _INTEGER64)
+FUNCTION RaceTrackInfo__m_setId_1__pO__xInteger&& (this AS _INTEGER64, p_id AS _INTEGER64)
     DIM l_id AS _INTEGER64
     l_id = p_id
         jdis = RaceTrackInfo__uset_id((this), (l_id))
-    RaceTrackInfo__m_setId_1__pO = 0
+    RaceTrackInfo__m_setId_1__pO__xInteger = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RaceTrackInfo__m_getName_0&& (this AS _INTEGER64)
@@ -148,11 +148,11 @@ FUNCTION RaceTrackInfo__m_getForegroundBasicColor_0&& (this AS _INTEGER64)
     RaceTrackInfo__m_getForegroundBasicColor_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RaceTrackInfo__m_setForegroundBasicColor_1__pO&& (this AS _INTEGER64, p_foregroundBasicColor AS _INTEGER64)
+FUNCTION RaceTrackInfo__m_setForegroundBasicColor_1__pO__xBasicColor&& (this AS _INTEGER64, p_foregroundBasicColor AS _INTEGER64)
     DIM l_foregroundBasicColor AS _INTEGER64
     l_foregroundBasicColor = p_foregroundBasicColor
         jdis = RaceTrackInfo__uset_foregroundBasicColor((this), (l_foregroundBasicColor))
-    RaceTrackInfo__m_setForegroundBasicColor_1__pO = 0
+    RaceTrackInfo__m_setForegroundBasicColor_1__pO__xBasicColor = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RaceTrackInfo__m_getBackgroundBasicColor_0&& (this AS _INTEGER64)
@@ -161,11 +161,11 @@ FUNCTION RaceTrackInfo__m_getBackgroundBasicColor_0&& (this AS _INTEGER64)
     RaceTrackInfo__m_getBackgroundBasicColor_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RaceTrackInfo__m_setBackgroundBasicColor_1__pO&& (this AS _INTEGER64, p_backgroundBasicColor AS _INTEGER64)
+FUNCTION RaceTrackInfo__m_setBackgroundBasicColor_1__pO__xBasicColor&& (this AS _INTEGER64, p_backgroundBasicColor AS _INTEGER64)
     DIM l_backgroundBasicColor AS _INTEGER64
     l_backgroundBasicColor = p_backgroundBasicColor
         jdis = RaceTrackInfo__uset_backgroundBasicColor((this), (l_backgroundBasicColor))
-    RaceTrackInfo__m_setBackgroundBasicColor_1__pO = 0
+    RaceTrackInfo__m_setBackgroundBasicColor_1__pO__xBasicColor = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RaceTrackInfo__m_getRaceTrackFrictionProperties_0&& (this AS _INTEGER64)
@@ -174,11 +174,11 @@ FUNCTION RaceTrackInfo__m_getRaceTrackFrictionProperties_0&& (this AS _INTEGER64
     RaceTrackInfo__m_getRaceTrackFrictionProperties_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RaceTrackInfo__m_setRaceTrackFrictionProperties_1__pO&& (this AS _INTEGER64, p_raceTrackFrictionProperties AS _INTEGER64)
+FUNCTION RaceTrackInfo__m_setRaceTrackFrictionProperties_1__pO__xRaceTrackFrictionProperties&& (this AS _INTEGER64, p_raceTrackFrictionProperties AS _INTEGER64)
     DIM l_raceTrackFrictionProperties AS _INTEGER64
     l_raceTrackFrictionProperties = p_raceTrackFrictionProperties
         jdis = RaceTrackInfo__uset_raceTrackFrictionProperties((this), (l_raceTrackFrictionProperties))
-    RaceTrackInfo__m_setRaceTrackFrictionProperties_1__pO = 0
+    RaceTrackInfo__m_setRaceTrackFrictionProperties_1__pO__xRaceTrackFrictionProperties = 0
     EXIT FUNCTION
 END FUNCTION
 

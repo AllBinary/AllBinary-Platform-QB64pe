@@ -48,12 +48,12 @@ FUNCTION MotionRectangles__init_2&& (this AS _INTEGER64, p_name AS _INTEGER64, p
     END IF
     jdis = MotionRectangles__initFields((this))
         jdis = MotionRectangles__uset_name((this), (l_name))
-        jdis = jm_setImageComparisonResult_1__hO((this), (l_imageComparisonResult))
+        jdis = jm_setImageComparisonResult_1__hO__xImageComparisonResult((this), (l_imageComparisonResult))
         IF (jexc <> 0) THEN
             MotionRectangles__init_2 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setVector_1__hO((this), BasicArrayListD__new_0)
+        jdis = jm_setVector_1__hO__xBasicArrayListD((this), BasicArrayListD__new_0)
         IF (jexc <> 0) THEN
             MotionRectangles__init_2 = 0
             EXIT FUNCTION
@@ -79,11 +79,11 @@ FUNCTION MotionRectangles__m_getVector_0&& (this AS _INTEGER64)
     MotionRectangles__m_getVector_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MotionRectangles__m_setVector_1__pO&& (this AS _INTEGER64, p_rectangleVector AS _INTEGER64)
+FUNCTION MotionRectangles__m_setVector_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_rectangleVector AS _INTEGER64)
     DIM l_rectangleVector AS _INTEGER64
     l_rectangleVector = p_rectangleVector
         jdis = MotionRectangles__uset_rectangleVector((this), (l_rectangleVector))
-    MotionRectangles__m_setVector_1__pO = 0
+    MotionRectangles__m_setVector_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MotionRectangles__m_getName_0&& (this AS _INTEGER64)
@@ -98,11 +98,11 @@ FUNCTION MotionRectangles__m_getImageComparisonResult_0&& (this AS _INTEGER64)
     MotionRectangles__m_getImageComparisonResult_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MotionRectangles__m_setImageComparisonResult_1__pO&& (this AS _INTEGER64, p_imageComparisonResult AS _INTEGER64)
+FUNCTION MotionRectangles__m_setImageComparisonResult_1__pO__xImageComparisonResult&& (this AS _INTEGER64, p_imageComparisonResult AS _INTEGER64)
     DIM l_imageComparisonResult AS _INTEGER64
     l_imageComparisonResult = p_imageComparisonResult
         jdis = MotionRectangles__uset_imageComparisonResult((this), (l_imageComparisonResult))
-    MotionRectangles__m_setImageComparisonResult_1__pO = 0
+    MotionRectangles__m_setImageComparisonResult_1__pO__xImageComparisonResult = 0
     EXIT FUNCTION
 END FUNCTION
 

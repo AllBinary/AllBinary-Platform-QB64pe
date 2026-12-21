@@ -60,7 +60,7 @@ FUNCTION ImageArrayBaseRotationAnimation__init_3&& (this AS _INTEGER64, p_origin
         END IF
         jdis = ImageArrayBaseRotationAnimation__initFields((this))
         jdis = ImageArrayBaseRotationAnimation__uset_originalImageArray((this), (l_originalImageArray))
-        jdis = jm_setImageArray_1__hU((this), jm_getImageArray_1__hA(ImageArrayBaseRotationAnimation__uget_imageModifierUtil((this)), (l_originalImageArray)))
+        jdis = jm_setImageArray_1__hU((this), jm_getImageArray_1__hA__xImageA(ImageArrayBaseRotationAnimation__uget_imageModifierUtil((this)), (l_originalImageArray)))
         IF (jexc <> 0) THEN
             ImageArrayBaseRotationAnimation__init_3 = 0
             EXIT FUNCTION
@@ -197,10 +197,10 @@ FUNCTION ImageArrayBaseRotationAnimation__m_setFrame_1__pI&& (this AS _INTEGER64
     ImageArrayBaseRotationAnimation__m_setFrame_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageArrayBaseRotationAnimation__m_setSequence_1__pA&& (this AS _INTEGER64, p_sequence AS _INTEGER64)
+FUNCTION ImageArrayBaseRotationAnimation__m_setSequence_1__pA__xintA&& (this AS _INTEGER64, p_sequence AS _INTEGER64)
     DIM l_sequence AS _INTEGER64
     l_sequence = p_sequence
-    ImageArrayBaseRotationAnimation__m_setSequence_1__pA = 0
+    ImageArrayBaseRotationAnimation__m_setSequence_1__pA__xintA = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageArrayBaseRotationAnimation__m_getSequence_0&& (this AS _INTEGER64)
@@ -209,20 +209,20 @@ FUNCTION ImageArrayBaseRotationAnimation__m_getSequence_0&& (this AS _INTEGER64)
     ImageArrayBaseRotationAnimation__m_getSequence_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageArrayBaseRotationAnimation__m_setImageArray_1__pA&& (this AS _INTEGER64, p_imageArray AS _INTEGER64)
+FUNCTION ImageArrayBaseRotationAnimation__m_setImageArray_1__pA__xImageA&& (this AS _INTEGER64, p_imageArray AS _INTEGER64)
     DIM l_imageArray AS _INTEGER64
     l_imageArray = p_imageArray
         jdis = ImageArrayBaseRotationAnimation__uset_imageArray((this), (l_imageArray))
         jdis = ImageArrayBaseRotationAnimation__uset_totalFrames((this), jr_alen((l_imageArray)))
         jdis = ImageArrayBaseRotationAnimation__uset_circularIndexUtil((this), CircularIndexUtil__s_createInstance_1__hI(ImageArrayBaseRotationAnimation__uget_totalFrames((this))))
         IF (jexc <> 0) THEN
-            ImageArrayBaseRotationAnimation__m_setImageArray_1__pA = 0
+            ImageArrayBaseRotationAnimation__m_setImageArray_1__pA__xImageA = 0
             EXIT FUNCTION
         END IF
-    ImageArrayBaseRotationAnimation__m_setImageArray_1__pA = 0
+    ImageArrayBaseRotationAnimation__m_setImageArray_1__pA__xImageA = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageArrayBaseRotationAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION ImageArrayBaseRotationAnimation__m_paintXY_3__pOII__xGraphics_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
@@ -231,19 +231,19 @@ FUNCTION ImageArrayBaseRotationAnimation__m_paintXY_3__pOII&& (this AS _INTEGER6
     l_y = p_y
         jdis = jm_drawImage_4__hOIII((l_graphics), ImageArrayBaseRotationAnimation__uget_currentImage((this)), (l_x), (l_y), ImageArrayBaseRotationAnimation__uget_anchor((this)))
         IF (jexc <> 0) THEN
-            ImageArrayBaseRotationAnimation__m_paintXY_3__pOII = 0
+            ImageArrayBaseRotationAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
-    ImageArrayBaseRotationAnimation__m_paintXY_3__pOII = 0
+    ImageArrayBaseRotationAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageArrayBaseRotationAnimation__m_close_0&& (this AS _INTEGER64)
     DIM l_disposalUtil AS _INTEGER64
     DIM l_size2 AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N75188 AS _INTEGER64
+    DIM jfirst_N75223 AS _INTEGER64
     DIM l_size AS _INTEGER64
-    DIM jfirst_N75357 AS _INTEGER64
+    DIM jfirst_N75392 AS _INTEGER64
         l_disposalUtil = DisposalUtil__s_getInstance_0
         IF (jexc <> 0) THEN
             ImageArrayBaseRotationAnimation__m_close_0 = 0
@@ -252,12 +252,12 @@ FUNCTION ImageArrayBaseRotationAnimation__m_close_0&& (this AS _INTEGER64)
         l_size2 = jr_alen(ImageArrayBaseRotationAnimation__uget_imageArray((this)))
         
             l_index = 0
-            jfirst_N75188 = -1
+            jfirst_N75223 = -1
             DO
-                IF (NOT jfirst_N75188) THEN
+                IF (NOT jfirst_N75223) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N75188 = 0
+                jfirst_N75223 = 0
                 IF (NOT (l_index < l_size2)) THEN
                     EXIT DO
                 END IF
@@ -273,12 +273,12 @@ FUNCTION ImageArrayBaseRotationAnimation__m_close_0&& (this AS _INTEGER64)
         l_size = jr_alen(ImageArrayBaseRotationAnimation__uget_originalImageArray((this)))
         
             l_index = 0
-            jfirst_N75357 = -1
+            jfirst_N75392 = -1
             DO
-                IF (NOT jfirst_N75357) THEN
+                IF (NOT jfirst_N75392) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N75357 = 0
+                jfirst_N75392 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -303,9 +303,9 @@ FUNCTION ImageArrayBaseRotationAnimation__m_finalize_0&& (this AS _INTEGER64)
     DIM l_disposalUtil AS _INTEGER64
     DIM l_size2 AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N75646 AS _INTEGER64
+    DIM jfirst_N75681 AS _INTEGER64
     DIM l_size AS _INTEGER64
-    DIM jfirst_N75815 AS _INTEGER64
+    DIM jfirst_N75850 AS _INTEGER64
         l_disposalUtil = DisposalUtil__s_getInstance_0
         IF (jexc <> 0) THEN
             ImageArrayBaseRotationAnimation__m_finalize_0 = 0
@@ -314,12 +314,12 @@ FUNCTION ImageArrayBaseRotationAnimation__m_finalize_0&& (this AS _INTEGER64)
         l_size2 = jr_alen(ImageArrayBaseRotationAnimation__uget_imageArray((this)))
         
             l_index = 0
-            jfirst_N75646 = -1
+            jfirst_N75681 = -1
             DO
-                IF (NOT jfirst_N75646) THEN
+                IF (NOT jfirst_N75681) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N75646 = 0
+                jfirst_N75681 = 0
                 IF (NOT (l_index < l_size2)) THEN
                     EXIT DO
                 END IF
@@ -335,12 +335,12 @@ FUNCTION ImageArrayBaseRotationAnimation__m_finalize_0&& (this AS _INTEGER64)
         l_size = jr_alen(ImageArrayBaseRotationAnimation__uget_originalImageArray((this)))
         
             l_index = 0
-            jfirst_N75815 = -1
+            jfirst_N75850 = -1
             DO
-                IF (NOT jfirst_N75815) THEN
+                IF (NOT jfirst_N75850) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N75815 = 0
+                jfirst_N75850 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF

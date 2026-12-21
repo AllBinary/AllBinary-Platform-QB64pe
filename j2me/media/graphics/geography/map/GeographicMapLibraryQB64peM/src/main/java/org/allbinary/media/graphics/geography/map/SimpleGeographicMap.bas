@@ -74,12 +74,12 @@ FUNCTION SimpleGeographicMap__init_6&& (this AS _INTEGER64, p_id AS _INTEGER64, 
         jdis = SimpleGeographicMap__uset_name((this), (l_name))
         jdis = SimpleGeographicMap__uset_cellTypeIdToGeographicMapCellType((this), (l_cellTypeIdToGeographicMapCellType))
         jdis = SimpleGeographicMap__uset_tiledLayer((this), (l_tiledLayer))
-        jdis = jm_setBackgroundBasicColor_1__hO((this), (l_backgroundBasicColor))
+        jdis = jm_setBackgroundBasicColor_1__hO__xBasicColor((this), (l_backgroundBasicColor))
         IF (jexc <> 0) THEN
             SimpleGeographicMap__init_6 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setForegroundBasicColor_1__hO((this), (l_foregroundBasicColor))
+        jdis = jm_setForegroundBasicColor_1__hO__xBasicColor((this), (l_foregroundBasicColor))
         IF (jexc <> 0) THEN
             SimpleGeographicMap__init_6 = 0
             EXIT FUNCTION
@@ -121,7 +121,7 @@ FUNCTION SimpleGeographicMap__m_getAllBinaryTiledLayer_0&& (this AS _INTEGER64)
     SimpleGeographicMap__m_getAllBinaryTiledLayer_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SimpleGeographicMap__m_getCellTypeAt_1__pO&& (this AS _INTEGER64, p_cellPosition AS _INTEGER64)
+FUNCTION SimpleGeographicMap__m_getCellTypeAt_1__pO__xGeographicMapCellPosition&& (this AS _INTEGER64, p_cellPosition AS _INTEGER64)
     DIM l_cellPosition AS _INTEGER64
     DIM l_i_column AS _INTEGER64
     DIM l_i_row AS _INTEGER64
@@ -129,29 +129,29 @@ FUNCTION SimpleGeographicMap__m_getCellTypeAt_1__pO&& (this AS _INTEGER64, p_cel
     l_cellPosition = p_cellPosition
         l_i_column = jm_getColumn_0((l_cellPosition))
         IF (jexc <> 0) THEN
-            SimpleGeographicMap__m_getCellTypeAt_1__pO = 0
+            SimpleGeographicMap__m_getCellTypeAt_1__pO__xGeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
         l_i_row = jm_getRow_0((l_cellPosition))
         IF (jexc <> 0) THEN
-            SimpleGeographicMap__m_getCellTypeAt_1__pO = 0
+            SimpleGeographicMap__m_getCellTypeAt_1__pO__xGeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
         l_cellTypeId = jm_getCell_2__hII(SimpleGeographicMap__uget_tiledLayer((this)), (l_i_column), (l_i_row))
         IF (jexc <> 0) THEN
-            SimpleGeographicMap__m_getCellTypeAt_1__pO = 0
+            SimpleGeographicMap__m_getCellTypeAt_1__pO__xGeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
         IF (l_cellTypeId < 0) THEN
             l_cellTypeId = jm_getAnimatedTile_1__hI(SimpleGeographicMap__uget_tiledLayer((this)), (l_cellTypeId))
             IF (jexc <> 0) THEN
-                SimpleGeographicMap__m_getCellTypeAt_1__pO = 0
+                SimpleGeographicMap__m_getCellTypeAt_1__pO__xGeographicMapCellPosition = 0
                 EXIT FUNCTION
             END IF
         END IF
-        SimpleGeographicMap__m_getCellTypeAt_1__pO = jm_get_1__hI(SimpleGeographicMap__uget_geographicMapCellTypeFactory((this)), jr_aget(SimpleGeographicMap__uget_cellTypeIdToGeographicMapCellType((this)), (l_cellTypeId)))
+        SimpleGeographicMap__m_getCellTypeAt_1__pO__xGeographicMapCellPosition = jm_get_1__hI(SimpleGeographicMap__uget_geographicMapCellTypeFactory((this)), jr_aget(SimpleGeographicMap__uget_cellTypeIdToGeographicMapCellType((this)), (l_cellTypeId)))
         EXIT FUNCTION
-    SimpleGeographicMap__m_getCellTypeAt_1__pO = 0
+    SimpleGeographicMap__m_getCellTypeAt_1__pO__xGeographicMapCellPosition = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SimpleGeographicMap__m_getCellTypeFromMapCellTypeInt_1__pI&& (this AS _INTEGER64, p_cellTypeId AS _INTEGER64)
@@ -168,11 +168,11 @@ FUNCTION SimpleGeographicMap__m_getForegroundBasicColor_0&& (this AS _INTEGER64)
     SimpleGeographicMap__m_getForegroundBasicColor_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SimpleGeographicMap__m_setForegroundBasicColor_1__pO&& (this AS _INTEGER64, p_foregroundBasicColor AS _INTEGER64)
+FUNCTION SimpleGeographicMap__m_setForegroundBasicColor_1__pO__xBasicColor&& (this AS _INTEGER64, p_foregroundBasicColor AS _INTEGER64)
     DIM l_foregroundBasicColor AS _INTEGER64
     l_foregroundBasicColor = p_foregroundBasicColor
         jdis = SimpleGeographicMap__uset_foregroundBasicColor((this), (l_foregroundBasicColor))
-    SimpleGeographicMap__m_setForegroundBasicColor_1__pO = 0
+    SimpleGeographicMap__m_setForegroundBasicColor_1__pO__xBasicColor = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SimpleGeographicMap__m_getBackgroundBasicColor_0&& (this AS _INTEGER64)
@@ -181,11 +181,11 @@ FUNCTION SimpleGeographicMap__m_getBackgroundBasicColor_0&& (this AS _INTEGER64)
     SimpleGeographicMap__m_getBackgroundBasicColor_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SimpleGeographicMap__m_setBackgroundBasicColor_1__pO&& (this AS _INTEGER64, p_backgroundBasicColor AS _INTEGER64)
+FUNCTION SimpleGeographicMap__m_setBackgroundBasicColor_1__pO__xBasicColor&& (this AS _INTEGER64, p_backgroundBasicColor AS _INTEGER64)
     DIM l_backgroundBasicColor AS _INTEGER64
     l_backgroundBasicColor = p_backgroundBasicColor
         jdis = SimpleGeographicMap__uset_backgroundBasicColor((this), (l_backgroundBasicColor))
-    SimpleGeographicMap__m_setBackgroundBasicColor_1__pO = 0
+    SimpleGeographicMap__m_setBackgroundBasicColor_1__pO__xBasicColor = 0
     EXIT FUNCTION
 END FUNCTION
 

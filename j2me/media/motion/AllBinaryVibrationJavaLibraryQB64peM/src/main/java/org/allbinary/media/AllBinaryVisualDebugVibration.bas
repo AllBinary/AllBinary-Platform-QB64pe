@@ -77,26 +77,26 @@ FUNCTION AllBinaryVisualDebugVibration__new_0&&
     AllBinaryVisualDebugVibration__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryVisualDebugVibration__m_updateMeasurement_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION AllBinaryVisualDebugVibration__m_updateMeasurement_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_font AS _INTEGER64
     l_graphics = p_graphics
         l_font = jm_getFont_0((l_graphics))
         IF (jexc <> 0) THEN
-            AllBinaryVisualDebugVibration__m_updateMeasurement_1__pO = 0
+            AllBinaryVisualDebugVibration__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = AllBinaryVisualDebugVibration__uset_width((this), jm_stringWidth_1__hS((l_font), AllBinaryVisualDebugVibration__uget_VIBRATING((this))))
         IF (jexc <> 0) THEN
-            AllBinaryVisualDebugVibration__m_updateMeasurement_1__pO = 0
+            AllBinaryVisualDebugVibration__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = AllBinaryVisualDebugVibration__uset_myFontProcessor((this), MyFontProcessor__s_getInstance_0)
         IF (jexc <> 0) THEN
-            AllBinaryVisualDebugVibration__m_updateMeasurement_1__pO = 0
+            AllBinaryVisualDebugVibration__m_updateMeasurement_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    AllBinaryVisualDebugVibration__m_updateMeasurement_1__pO = 0
+    AllBinaryVisualDebugVibration__m_updateMeasurement_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryVisualDebugVibration__m_vibrate_3__pIII&& (this AS _INTEGER64, p_duration AS _INTEGER64, p_type AS _INTEGER64, p_volume AS _INTEGER64)
@@ -110,23 +110,23 @@ FUNCTION AllBinaryVisualDebugVibration__m_vibrate_3__pIII&& (this AS _INTEGER64,
     AllBinaryVisualDebugVibration__m_vibrate_3__pIII = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllBinaryVisualDebugVibration__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION AllBinaryVisualDebugVibration__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
         IF (jm_isTimeTNT_0(AllBinaryVisualDebugVibration__uget_timeDelayHelper((this))) <> 0) THEN
             jdis = jsetf_delay(AllBinaryVisualDebugVibration__uget_timeDelayHelper((this)), Integer__sget_MAX_VALUE)
-            jdis = jm_process_1__hO(AllBinaryVisualDebugVibration__uget_myFontProcessor((this)), (l_graphics))
+            jdis = jm_process_1__hO__xGraphics(AllBinaryVisualDebugVibration__uget_myFontProcessor((this)), (l_graphics))
             IF (jexc <> 0) THEN
-                AllBinaryVisualDebugVibration__m_paint_1__pO = 0
+                AllBinaryVisualDebugVibration__m_paint_1__pO__xGraphics = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_drawString_4__hSIII((l_graphics), AllBinaryVisualDebugVibration__uget_VIBRATING((this)), ji((jm_getLastHalfWidth_0(AllBinaryVisualDebugVibration__uget_displayInfoSingleton((this))) - (jishr(AllBinaryVisualDebugVibration__uget_width((this)), 1)))), 0, AllBinaryVisualDebugVibration__uget_anchor((this)))
             IF (jexc <> 0) THEN
-                AllBinaryVisualDebugVibration__m_paint_1__pO = 0
+                AllBinaryVisualDebugVibration__m_paint_1__pO__xGraphics = 0
                 EXIT FUNCTION
             END IF
         END IF
-    AllBinaryVisualDebugVibration__m_paint_1__pO = 0
+    AllBinaryVisualDebugVibration__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 

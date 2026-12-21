@@ -72,12 +72,12 @@ FUNCTION CustomMapGeneratorBaseFactory__new_0&&
     CustomMapGeneratorBaseFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CustomMapGeneratorBaseFactory__m_create_1__pO&& (this AS _INTEGER64, p_raceTrackGeographicMap AS _INTEGER64)
+FUNCTION CustomMapGeneratorBaseFactory__m_create_1__pO__xRaceTrackGeographicMap&& (this AS _INTEGER64, p_raceTrackGeographicMap AS _INTEGER64)
     DIM l_raceTrackGeographicMap AS _INTEGER64
     l_raceTrackGeographicMap = p_raceTrackGeographicMap
-        CustomMapGeneratorBaseFactory__m_create_1__pO = CustomMapGeneratorBase__new_0
+        CustomMapGeneratorBaseFactory__m_create_1__pO__xRaceTrackGeographicMap = CustomMapGeneratorBase__new_0
         EXIT FUNCTION
-    CustomMapGeneratorBaseFactory__m_create_1__pO = 0
+    CustomMapGeneratorBaseFactory__m_create_1__pO__xRaceTrackGeographicMap = 0
     EXIT FUNCTION
 END FUNCTION
 

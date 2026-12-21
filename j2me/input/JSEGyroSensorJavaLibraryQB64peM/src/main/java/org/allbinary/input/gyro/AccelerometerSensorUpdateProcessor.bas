@@ -59,13 +59,13 @@ FUNCTION AccelerometerSensorUpdateProcessor__m_process_0&& (this AS _INTEGER64)
             EXIT FUNCTION
         END IF
         IF (jm_isFeature_1__hU(Features__s_getInstance_0, jgetf_ORIENTATION_SENSORS((l_sensorFeatureFactory))) <> 0) THEN
-            jdis = jm_setCompleteMotionGestureInputEventListener_1__hO(AccelerometerSensorFactory__s_getInstance_0, SingleKeyPressGameKeyFromMotionGestureEventListener__new_0)
+            jdis = jm_setCompleteMotionGestureInputEventListener_1__hO__xSingleKeyPressGameKeyFromMotionGestureEventListener(AccelerometerSensorFactory__s_getInstance_0, SingleKeyPressGameKeyFromMotionGestureEventListener__new_0)
             IF (jexc <> 0) THEN
                 AccelerometerSensorUpdateProcessor__m_process_0 = 0
                 EXIT FUNCTION
             END IF
         ELSEIF (jm_isFeature_1__hU(Features__s_getInstance_0, jgetf_SIMULATED_ORIENTATION_SENSORS((l_sensorFeatureFactory))) <> 0) THEN
-            jdis = jm_setCompleteMotionGestureInputEventListener_1__hO(AccelerometerSensorFactory__s_getInstance_0, SingleKeyPressGameKeyFromMotionGestureEventListener__new_0)
+            jdis = jm_setCompleteMotionGestureInputEventListener_1__hO__xSingleKeyPressGameKeyFromMotionGestureEventListener(AccelerometerSensorFactory__s_getInstance_0, SingleKeyPressGameKeyFromMotionGestureEventListener__new_0)
             IF (jexc <> 0) THEN
                 AccelerometerSensorUpdateProcessor__m_process_0 = 0
                 EXIT FUNCTION

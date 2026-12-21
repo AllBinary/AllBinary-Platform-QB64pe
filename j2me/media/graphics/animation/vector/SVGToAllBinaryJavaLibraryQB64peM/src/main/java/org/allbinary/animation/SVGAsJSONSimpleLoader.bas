@@ -194,7 +194,7 @@ FUNCTION SVGAsJSONSimpleLoader__m_load_1__pS&& (this AS _INTEGER64, p_svgAsJson 
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_svg = _IIF((l_svgValue = 0), l_root, jm_asObject_2__hOS((this), (l_svgValue), SVGAsJSONSimpleLoader__uget_KEY_SVG((this))))
+            l_svg = _IIF((l_svgValue = 0), l_root, jm_asObject_2__hOS__xAny_String((this), (l_svgValue), SVGAsJSONSimpleLoader__uget_KEY_SVG((this))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -246,7 +246,7 @@ FUNCTION SVGAsJSONSimpleLoader__m_load_1__pS&& (this AS _INTEGER64, p_svgAsJson 
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            SVGAsJSONSimpleLoader__m_load_1__pS = jm_toPoints_1__hO((this), (l_pointVector))
+            SVGAsJSONSimpleLoader__m_load_1__pS = jm_toPoints_1__hO__xBasicArrayList((this), (l_pointVector))
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -266,7 +266,7 @@ FUNCTION SVGAsJSONSimpleLoader__m_load_1__pS&& (this AS _INTEGER64, p_svgAsJson 
     SVGAsJSONSimpleLoader__m_load_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SVGAsJSONSimpleLoader__m_addShapes_3__pOOO&& (this AS _INTEGER64, p_pointVector AS _INTEGER64, p_value AS _INTEGER64, p_shapeType AS _INTEGER64)
+FUNCTION SVGAsJSONSimpleLoader__m_addShapes_3__pOOO__xBasicArrayList_Any_ShapeType&& (this AS _INTEGER64, p_pointVector AS _INTEGER64, p_value AS _INTEGER64, p_shapeType AS _INTEGER64)
     DIM l_pointVector AS _INTEGER64
     DIM l_value AS _INTEGER64
     DIM l_shapeType AS _INTEGER64
@@ -281,7 +281,7 @@ FUNCTION SVGAsJSONSimpleLoader__m_addShapes_3__pOOO&& (this AS _INTEGER64, p_poi
             l_array = l_value
             l_size = jm_length_0((l_array))
             IF (jexc <> 0) THEN
-                SVGAsJSONSimpleLoader__m_addShapes_3__pOOO = 0
+                SVGAsJSONSimpleLoader__m_addShapes_3__pOOO__xBasicArrayList_Any_ShapeType = 0
                 EXIT FUNCTION
             END IF
             
@@ -301,20 +301,20 @@ FUNCTION SVGAsJSONSimpleLoader__m_addShapes_3__pOOO&& (this AS _INTEGER64, p_poi
                 END IF
                 LOOP
             IF (jexc <> 0) THEN
-                SVGAsJSONSimpleLoader__m_addShapes_3__pOOO = 0
+                SVGAsJSONSimpleLoader__m_addShapes_3__pOOO__xBasicArrayList_Any_ShapeType = 0
                 EXIT FUNCTION
             END IF
         ELSE
-            jdis = jm_addShape_3__hOOO((this), (l_pointVector), (l_value), (l_shapeType))
+            jdis = jm_addShape_3__hOOO__xBasicArrayList_Any_ShapeType((this), (l_pointVector), (l_value), (l_shapeType))
             IF (jexc <> 0) THEN
-                SVGAsJSONSimpleLoader__m_addShapes_3__pOOO = 0
+                SVGAsJSONSimpleLoader__m_addShapes_3__pOOO__xBasicArrayList_Any_ShapeType = 0
                 EXIT FUNCTION
             END IF
         END IF
-    SVGAsJSONSimpleLoader__m_addShapes_3__pOOO = 0
+    SVGAsJSONSimpleLoader__m_addShapes_3__pOOO__xBasicArrayList_Any_ShapeType = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SVGAsJSONSimpleLoader__m_addShape_3__pOOO&& (this AS _INTEGER64, p_pointVector AS _INTEGER64, p_value AS _INTEGER64, p_shapeType AS _INTEGER64)
+FUNCTION SVGAsJSONSimpleLoader__m_addShape_3__pOOO__xBasicArrayList_Any_ShapeType&& (this AS _INTEGER64, p_pointVector AS _INTEGER64, p_value AS _INTEGER64, p_shapeType AS _INTEGER64)
     DIM l_pointVector AS _INTEGER64
     DIM l_value AS _INTEGER64
     DIM l_shapeType AS _INTEGER64
@@ -322,57 +322,57 @@ FUNCTION SVGAsJSONSimpleLoader__m_addShape_3__pOOO&& (this AS _INTEGER64, p_poin
     l_pointVector = p_pointVector
     l_value = p_value
     l_shapeType = p_shapeType
-        l_shape = jm_asObject_2__hOS((this), (l_value), jm_getName_0((l_shapeType)))
+        l_shape = jm_asObject_2__hOS__xAny_String((this), (l_value), jm_getName_0((l_shapeType)))
         IF (jexc <> 0) THEN
-            SVGAsJSONSimpleLoader__m_addShape_3__pOOO = 0
+            SVGAsJSONSimpleLoader__m_addShape_3__pOOO__xBasicArrayList_Any_ShapeType = 0
             EXIT FUNCTION
         END IF
         IF (l_shapeType = jgetf_LINE(SVGAsJSONSimpleLoader__uget_shapeTypeFactory((this)))) THEN
-            jdis = jm_addLine_2__hOO((this), (l_pointVector), (l_shape))
+            jdis = jm_addLine_2__hOO__xBasicArrayList_JSONObject((this), (l_pointVector), (l_shape))
             IF (jexc <> 0) THEN
-                SVGAsJSONSimpleLoader__m_addShape_3__pOOO = 0
+                SVGAsJSONSimpleLoader__m_addShape_3__pOOO__xBasicArrayList_Any_ShapeType = 0
                 EXIT FUNCTION
             END IF
         ELSEIF (l_shapeType = jgetf_CIRCLE(SVGAsJSONSimpleLoader__uget_shapeTypeFactory((this)))) THEN
-            jdis = jm_addCircle_2__hOO((this), (l_pointVector), (l_shape))
+            jdis = jm_addCircle_2__hOO__xBasicArrayList_JSONObject((this), (l_pointVector), (l_shape))
             IF (jexc <> 0) THEN
-                SVGAsJSONSimpleLoader__m_addShape_3__pOOO = 0
+                SVGAsJSONSimpleLoader__m_addShape_3__pOOO__xBasicArrayList_Any_ShapeType = 0
                 EXIT FUNCTION
             END IF
         ELSE
-            jdis = jm_addRectangle_2__hOO((this), (l_pointVector), (l_shape))
+            jdis = jm_addRectangle_2__hOO__xBasicArrayList_JSONObject((this), (l_pointVector), (l_shape))
             IF (jexc <> 0) THEN
-                SVGAsJSONSimpleLoader__m_addShape_3__pOOO = 0
+                SVGAsJSONSimpleLoader__m_addShape_3__pOOO__xBasicArrayList_Any_ShapeType = 0
                 EXIT FUNCTION
             END IF
         END IF
-    SVGAsJSONSimpleLoader__m_addShape_3__pOOO = 0
+    SVGAsJSONSimpleLoader__m_addShape_3__pOOO__xBasicArrayList_Any_ShapeType = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SVGAsJSONSimpleLoader__m_addLine_2__pOO&& (this AS _INTEGER64, p_pointVector AS _INTEGER64, p_line AS _INTEGER64)
+FUNCTION SVGAsJSONSimpleLoader__m_addLine_2__pOO__xBasicArrayList_JSONObject&& (this AS _INTEGER64, p_pointVector AS _INTEGER64, p_line AS _INTEGER64)
     DIM l_pointVector AS _INTEGER64
     DIM l_line AS _INTEGER64
     l_pointVector = p_pointVector
     l_line = p_line
-        jdis = jm_addPoint_3__hOII((this), (l_pointVector), jm_readInt_2__hOS((this), (l_line), SVGAsJSONSimpleLoader__uget_KEY_X1((this))), jm_readInt_2__hOS((this), (l_line), SVGAsJSONSimpleLoader__uget_KEY_Y1((this))))
+        jdis = jm_addPoint_3__hOII__xBasicArrayList_int_int((this), (l_pointVector), jm_readInt_2__hOS__xJSONObject_String((this), (l_line), SVGAsJSONSimpleLoader__uget_KEY_X1((this))), jm_readInt_2__hOS__xJSONObject_String((this), (l_line), SVGAsJSONSimpleLoader__uget_KEY_Y1((this))))
         IF (jexc <> 0) THEN
-            SVGAsJSONSimpleLoader__m_addLine_2__pOO = 0
+            SVGAsJSONSimpleLoader__m_addLine_2__pOO__xBasicArrayList_JSONObject = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addPoint_3__hOII((this), (l_pointVector), jm_readInt_2__hOS((this), (l_line), SVGAsJSONSimpleLoader__uget_KEY_X2((this))), jm_readInt_2__hOS((this), (l_line), SVGAsJSONSimpleLoader__uget_KEY_Y2((this))))
+        jdis = jm_addPoint_3__hOII__xBasicArrayList_int_int((this), (l_pointVector), jm_readInt_2__hOS__xJSONObject_String((this), (l_line), SVGAsJSONSimpleLoader__uget_KEY_X2((this))), jm_readInt_2__hOS__xJSONObject_String((this), (l_line), SVGAsJSONSimpleLoader__uget_KEY_Y2((this))))
         IF (jexc <> 0) THEN
-            SVGAsJSONSimpleLoader__m_addLine_2__pOO = 0
+            SVGAsJSONSimpleLoader__m_addLine_2__pOO__xBasicArrayList_JSONObject = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addSeparator_1__hO((this), (l_pointVector))
+        jdis = jm_addSeparator_1__hO__xBasicArrayList((this), (l_pointVector))
         IF (jexc <> 0) THEN
-            SVGAsJSONSimpleLoader__m_addLine_2__pOO = 0
+            SVGAsJSONSimpleLoader__m_addLine_2__pOO__xBasicArrayList_JSONObject = 0
             EXIT FUNCTION
         END IF
-    SVGAsJSONSimpleLoader__m_addLine_2__pOO = 0
+    SVGAsJSONSimpleLoader__m_addLine_2__pOO__xBasicArrayList_JSONObject = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SVGAsJSONSimpleLoader__m_addCircle_2__pOO&& (this AS _INTEGER64, p_pointVector AS _INTEGER64, p_circle AS _INTEGER64)
+FUNCTION SVGAsJSONSimpleLoader__m_addCircle_2__pOO__xBasicArrayList_JSONObject&& (this AS _INTEGER64, p_pointVector AS _INTEGER64, p_circle AS _INTEGER64)
     DIM l_pointVector AS _INTEGER64
     DIM l_circle AS _INTEGER64
     DIM l_cx AS _INTEGER64
@@ -385,19 +385,19 @@ FUNCTION SVGAsJSONSimpleLoader__m_addCircle_2__pOO&& (this AS _INTEGER64, p_poin
     DIM l_y AS _INTEGER64
     l_pointVector = p_pointVector
     l_circle = p_circle
-        l_cx = jm_readInt_2__hOS((this), (l_circle), SVGAsJSONSimpleLoader__uget_KEY_CX((this)))
+        l_cx = jm_readInt_2__hOS__xJSONObject_String((this), (l_circle), SVGAsJSONSimpleLoader__uget_KEY_CX((this)))
         IF (jexc <> 0) THEN
-            SVGAsJSONSimpleLoader__m_addCircle_2__pOO = 0
+            SVGAsJSONSimpleLoader__m_addCircle_2__pOO__xBasicArrayList_JSONObject = 0
             EXIT FUNCTION
         END IF
-        l_cy = jm_readInt_2__hOS((this), (l_circle), SVGAsJSONSimpleLoader__uget_KEY_CY((this)))
+        l_cy = jm_readInt_2__hOS__xJSONObject_String((this), (l_circle), SVGAsJSONSimpleLoader__uget_KEY_CY((this)))
         IF (jexc <> 0) THEN
-            SVGAsJSONSimpleLoader__m_addCircle_2__pOO = 0
+            SVGAsJSONSimpleLoader__m_addCircle_2__pOO__xBasicArrayList_JSONObject = 0
             EXIT FUNCTION
         END IF
-        l_radius = jm_readInt_2__hOS((this), (l_circle), SVGAsJSONSimpleLoader__uget_KEY_R((this)))
+        l_radius = jm_readInt_2__hOS__xJSONObject_String((this), (l_circle), SVGAsJSONSimpleLoader__uget_KEY_R((this)))
         IF (jexc <> 0) THEN
-            SVGAsJSONSimpleLoader__m_addCircle_2__pOO = 0
+            SVGAsJSONSimpleLoader__m_addCircle_2__pOO__xBasicArrayList_JSONObject = 0
             EXIT FUNCTION
         END IF
         
@@ -420,24 +420,24 @@ FUNCTION SVGAsJSONSimpleLoader__m_addCircle_2__pOO&& (this AS _INTEGER64, p_poin
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_addPoint_3__hOII((this), (l_pointVector), (l_x), (l_y))
+            jdis = jm_addPoint_3__hOII__xBasicArrayList_int_int((this), (l_pointVector), (l_x), (l_y))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            SVGAsJSONSimpleLoader__m_addCircle_2__pOO = 0
+            SVGAsJSONSimpleLoader__m_addCircle_2__pOO__xBasicArrayList_JSONObject = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addSeparator_1__hO((this), (l_pointVector))
+        jdis = jm_addSeparator_1__hO__xBasicArrayList((this), (l_pointVector))
         IF (jexc <> 0) THEN
-            SVGAsJSONSimpleLoader__m_addCircle_2__pOO = 0
+            SVGAsJSONSimpleLoader__m_addCircle_2__pOO__xBasicArrayList_JSONObject = 0
             EXIT FUNCTION
         END IF
-    SVGAsJSONSimpleLoader__m_addCircle_2__pOO = 0
+    SVGAsJSONSimpleLoader__m_addCircle_2__pOO__xBasicArrayList_JSONObject = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SVGAsJSONSimpleLoader__m_addRectangle_2__pOO&& (this AS _INTEGER64, p_pointVector AS _INTEGER64, p_rectangle AS _INTEGER64)
+FUNCTION SVGAsJSONSimpleLoader__m_addRectangle_2__pOO__xBasicArrayList_JSONObject&& (this AS _INTEGER64, p_pointVector AS _INTEGER64, p_rectangle AS _INTEGER64)
     DIM l_pointVector AS _INTEGER64
     DIM l_rectangle AS _INTEGER64
     DIM l_x AS _INTEGER64
@@ -446,86 +446,86 @@ FUNCTION SVGAsJSONSimpleLoader__m_addRectangle_2__pOO&& (this AS _INTEGER64, p_p
     DIM l_height AS _INTEGER64
     l_pointVector = p_pointVector
     l_rectangle = p_rectangle
-        l_x = jm_readInt_3__hOSI((this), (l_rectangle), SVGAsJSONSimpleLoader__uget_KEY_X((this)), 0)
+        l_x = jm_readInt_3__hOSI__xJSONObject_String_int((this), (l_rectangle), SVGAsJSONSimpleLoader__uget_KEY_X((this)), 0)
         IF (jexc <> 0) THEN
-            SVGAsJSONSimpleLoader__m_addRectangle_2__pOO = 0
+            SVGAsJSONSimpleLoader__m_addRectangle_2__pOO__xBasicArrayList_JSONObject = 0
             EXIT FUNCTION
         END IF
-        l_y = jm_readInt_3__hOSI((this), (l_rectangle), SVGAsJSONSimpleLoader__uget_KEY_Y((this)), 0)
+        l_y = jm_readInt_3__hOSI__xJSONObject_String_int((this), (l_rectangle), SVGAsJSONSimpleLoader__uget_KEY_Y((this)), 0)
         IF (jexc <> 0) THEN
-            SVGAsJSONSimpleLoader__m_addRectangle_2__pOO = 0
+            SVGAsJSONSimpleLoader__m_addRectangle_2__pOO__xBasicArrayList_JSONObject = 0
             EXIT FUNCTION
         END IF
-        l_width = jm_readInt_2__hOS((this), (l_rectangle), jgetf_WIDTH(SVGAsJSONSimpleLoader__uget_graphicsStrings((this))))
+        l_width = jm_readInt_2__hOS__xJSONObject_String((this), (l_rectangle), jgetf_WIDTH(SVGAsJSONSimpleLoader__uget_graphicsStrings((this))))
         IF (jexc <> 0) THEN
-            SVGAsJSONSimpleLoader__m_addRectangle_2__pOO = 0
+            SVGAsJSONSimpleLoader__m_addRectangle_2__pOO__xBasicArrayList_JSONObject = 0
             EXIT FUNCTION
         END IF
-        l_height = jm_readInt_2__hOS((this), (l_rectangle), jgetf_HEIGHT(SVGAsJSONSimpleLoader__uget_graphicsStrings((this))))
+        l_height = jm_readInt_2__hOS__xJSONObject_String((this), (l_rectangle), jgetf_HEIGHT(SVGAsJSONSimpleLoader__uget_graphicsStrings((this))))
         IF (jexc <> 0) THEN
-            SVGAsJSONSimpleLoader__m_addRectangle_2__pOO = 0
+            SVGAsJSONSimpleLoader__m_addRectangle_2__pOO__xBasicArrayList_JSONObject = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addPoint_3__hOII((this), (l_pointVector), (l_x), (l_y))
+        jdis = jm_addPoint_3__hOII__xBasicArrayList_int_int((this), (l_pointVector), (l_x), (l_y))
         IF (jexc <> 0) THEN
-            SVGAsJSONSimpleLoader__m_addRectangle_2__pOO = 0
+            SVGAsJSONSimpleLoader__m_addRectangle_2__pOO__xBasicArrayList_JSONObject = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addPoint_3__hOII((this), (l_pointVector), ji((l_x + l_width)), (l_y))
+        jdis = jm_addPoint_3__hOII__xBasicArrayList_int_int((this), (l_pointVector), ji((l_x + l_width)), (l_y))
         IF (jexc <> 0) THEN
-            SVGAsJSONSimpleLoader__m_addRectangle_2__pOO = 0
+            SVGAsJSONSimpleLoader__m_addRectangle_2__pOO__xBasicArrayList_JSONObject = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addPoint_3__hOII((this), (l_pointVector), ji((l_x + l_width)), ji((l_y + l_height)))
+        jdis = jm_addPoint_3__hOII__xBasicArrayList_int_int((this), (l_pointVector), ji((l_x + l_width)), ji((l_y + l_height)))
         IF (jexc <> 0) THEN
-            SVGAsJSONSimpleLoader__m_addRectangle_2__pOO = 0
+            SVGAsJSONSimpleLoader__m_addRectangle_2__pOO__xBasicArrayList_JSONObject = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addPoint_3__hOII((this), (l_pointVector), (l_x), ji((l_y + l_height)))
+        jdis = jm_addPoint_3__hOII__xBasicArrayList_int_int((this), (l_pointVector), (l_x), ji((l_y + l_height)))
         IF (jexc <> 0) THEN
-            SVGAsJSONSimpleLoader__m_addRectangle_2__pOO = 0
+            SVGAsJSONSimpleLoader__m_addRectangle_2__pOO__xBasicArrayList_JSONObject = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addPoint_3__hOII((this), (l_pointVector), (l_x), (l_y))
+        jdis = jm_addPoint_3__hOII__xBasicArrayList_int_int((this), (l_pointVector), (l_x), (l_y))
         IF (jexc <> 0) THEN
-            SVGAsJSONSimpleLoader__m_addRectangle_2__pOO = 0
+            SVGAsJSONSimpleLoader__m_addRectangle_2__pOO__xBasicArrayList_JSONObject = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addSeparator_1__hO((this), (l_pointVector))
+        jdis = jm_addSeparator_1__hO__xBasicArrayList((this), (l_pointVector))
         IF (jexc <> 0) THEN
-            SVGAsJSONSimpleLoader__m_addRectangle_2__pOO = 0
+            SVGAsJSONSimpleLoader__m_addRectangle_2__pOO__xBasicArrayList_JSONObject = 0
             EXIT FUNCTION
         END IF
-    SVGAsJSONSimpleLoader__m_addRectangle_2__pOO = 0
+    SVGAsJSONSimpleLoader__m_addRectangle_2__pOO__xBasicArrayList_JSONObject = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SVGAsJSONSimpleLoader__m_addPoint_3__pOII&& (this AS _INTEGER64, p_pointVector AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION SVGAsJSONSimpleLoader__m_addPoint_3__pOII__xBasicArrayList_int_int&& (this AS _INTEGER64, p_pointVector AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_pointVector AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
     l_pointVector = p_pointVector
     l_x = p_x
     l_y = p_y
-        jdis = jm_add_1__hA((l_pointVector), jr_ain4(jr_newArray(2), 0, l_x, l_y, 0, 0))
+        jdis = jm_add_1__hA__xintA((l_pointVector), jr_ain4(jr_newArray(2), 0, l_x, l_y, 0, 0))
         IF (jexc <> 0) THEN
-            SVGAsJSONSimpleLoader__m_addPoint_3__pOII = 0
+            SVGAsJSONSimpleLoader__m_addPoint_3__pOII__xBasicArrayList_int_int = 0
             EXIT FUNCTION
         END IF
-    SVGAsJSONSimpleLoader__m_addPoint_3__pOII = 0
+    SVGAsJSONSimpleLoader__m_addPoint_3__pOII__xBasicArrayList_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SVGAsJSONSimpleLoader__m_addSeparator_1__pO&& (this AS _INTEGER64, p_pointVector AS _INTEGER64)
+FUNCTION SVGAsJSONSimpleLoader__m_addSeparator_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_pointVector AS _INTEGER64)
     DIM l_pointVector AS _INTEGER64
     l_pointVector = p_pointVector
-        jdis = jm_add_1__hA((l_pointVector), jr_ain4(jr_newArray(2), 0, jr_aget(SVGAsJSONSimpleLoader__uget_SHAPE_SEPARATOR((this)), 0), jr_aget(SVGAsJSONSimpleLoader__uget_SHAPE_SEPARATOR((this)), 1), 0, 0))
+        jdis = jm_add_1__hA__xintA((l_pointVector), jr_ain4(jr_newArray(2), 0, jr_aget(SVGAsJSONSimpleLoader__uget_SHAPE_SEPARATOR((this)), 0), jr_aget(SVGAsJSONSimpleLoader__uget_SHAPE_SEPARATOR((this)), 1), 0, 0))
         IF (jexc <> 0) THEN
-            SVGAsJSONSimpleLoader__m_addSeparator_1__pO = 0
+            SVGAsJSONSimpleLoader__m_addSeparator_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
-    SVGAsJSONSimpleLoader__m_addSeparator_1__pO = 0
+    SVGAsJSONSimpleLoader__m_addSeparator_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SVGAsJSONSimpleLoader__m_readInt_2__pOS&& (this AS _INTEGER64, p_anyType AS _INTEGER64, p_key AS _INTEGER64)
+FUNCTION SVGAsJSONSimpleLoader__m_readInt_2__pOS__xJSONObject_String&& (this AS _INTEGER64, p_anyType AS _INTEGER64, p_key AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     DIM l_key AS _INTEGER64
     DIM l_value AS _INTEGER64
@@ -533,22 +533,22 @@ FUNCTION SVGAsJSONSimpleLoader__m_readInt_2__pOS&& (this AS _INTEGER64, p_anyTyp
     l_key = p_key
         l_value = jm_get_1__hS((l_anyType), (l_key))
         IF (jexc <> 0) THEN
-            SVGAsJSONSimpleLoader__m_readInt_2__pOS = 0
+            SVGAsJSONSimpleLoader__m_readInt_2__pOS__xJSONObject_String = 0
             EXIT FUNCTION
         END IF
         IF (l_value = 0) THEN
             jdis = jthrow(IllegalArgumentException__new_1(jr_concat(SVGAsJSONSimpleLoader__uget_ERROR_MISSING_KEY_PREFIX((this)), (l_key))))
             IF (jexc <> 0) THEN
-                SVGAsJSONSimpleLoader__m_readInt_2__pOS = 0
+                SVGAsJSONSimpleLoader__m_readInt_2__pOS__xJSONObject_String = 0
                 EXIT FUNCTION
             END IF
         END IF
-        SVGAsJSONSimpleLoader__m_readInt_2__pOS = jm_toInt_2__hOS((this), (l_value), (l_key))
+        SVGAsJSONSimpleLoader__m_readInt_2__pOS__xJSONObject_String = jm_toInt_2__hOS__xAny_String((this), (l_value), (l_key))
         EXIT FUNCTION
-    SVGAsJSONSimpleLoader__m_readInt_2__pOS = 0
+    SVGAsJSONSimpleLoader__m_readInt_2__pOS__xJSONObject_String = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SVGAsJSONSimpleLoader__m_readInt_3__pOSI&& (this AS _INTEGER64, p_anyType AS _INTEGER64, p_key AS _INTEGER64, p_defaultValue AS _INTEGER64)
+FUNCTION SVGAsJSONSimpleLoader__m_readInt_3__pOSI__xJSONObject_String_int&& (this AS _INTEGER64, p_anyType AS _INTEGER64, p_key AS _INTEGER64, p_defaultValue AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     DIM l_key AS _INTEGER64
     DIM l_defaultValue AS _INTEGER64
@@ -563,7 +563,7 @@ FUNCTION SVGAsJSONSimpleLoader__m_readInt_3__pOSI&& (this AS _INTEGER64, p_anyTy
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                SVGAsJSONSimpleLoader__m_readInt_3__pOSI = jm_toInt_2__hOS((this), (l_value), (l_key))
+                SVGAsJSONSimpleLoader__m_readInt_3__pOSI__xJSONObject_String_int = jm_toInt_2__hOS__xAny_String((this), (l_value), (l_key))
                 EXIT FUNCTION
             END IF
             EXIT DO
@@ -573,58 +573,58 @@ FUNCTION SVGAsJSONSimpleLoader__m_readInt_3__pOSI&& (this AS _INTEGER64, p_anyTy
             jexc = 0
             jdis = jm_printStackTrace_0((l_e))
             IF (jexc <> 0) THEN
-                SVGAsJSONSimpleLoader__m_readInt_3__pOSI = 0
+                SVGAsJSONSimpleLoader__m_readInt_3__pOSI__xJSONObject_String_int = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            SVGAsJSONSimpleLoader__m_readInt_3__pOSI = 0
+            SVGAsJSONSimpleLoader__m_readInt_3__pOSI__xJSONObject_String_int = 0
             EXIT FUNCTION
         END IF
-        SVGAsJSONSimpleLoader__m_readInt_3__pOSI = l_defaultValue
+        SVGAsJSONSimpleLoader__m_readInt_3__pOSI__xJSONObject_String_int = l_defaultValue
         EXIT FUNCTION
-    SVGAsJSONSimpleLoader__m_readInt_3__pOSI = 0
+    SVGAsJSONSimpleLoader__m_readInt_3__pOSI__xJSONObject_String_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SVGAsJSONSimpleLoader__m_toInt_2__pOS&& (this AS _INTEGER64, p_value AS _INTEGER64, p_key AS _INTEGER64)
+FUNCTION SVGAsJSONSimpleLoader__m_toInt_2__pOS__xAny_String&& (this AS _INTEGER64, p_value AS _INTEGER64, p_key AS _INTEGER64)
     DIM l_value AS _INTEGER64
     DIM l_key AS _INTEGER64
     l_value = p_value
     l_key = p_key
         IF jisa(jclass((l_value)), (jcid_Number)) THEN
-            SVGAsJSONSimpleLoader__m_toInt_2__pOS = ji(Math__s_round_1(jm_doubleValue_0((l_value))))
+            SVGAsJSONSimpleLoader__m_toInt_2__pOS__xAny_String = ji(Math__s_round_1(jm_doubleValue_0((l_value))))
             EXIT FUNCTION
         END IF
         IF jisa(jclass((l_value)), (jcid_String)) THEN
-            SVGAsJSONSimpleLoader__m_toInt_2__pOS = ji(Math__s_round_1(Double__s_parseDouble_1__hO((l_value))))
+            SVGAsJSONSimpleLoader__m_toInt_2__pOS__xAny_String = ji(Math__s_round_1(Double__s_parseDouble_1__hO__xString((l_value))))
             EXIT FUNCTION
         END IF
         jdis = jthrow(IllegalArgumentException__new_1(jr_concat(SVGAsJSONSimpleLoader__uget_ERROR_INVALID_NUMBER_PREFIX((this)), (l_key))))
         IF (jexc <> 0) THEN
-            SVGAsJSONSimpleLoader__m_toInt_2__pOS = 0
+            SVGAsJSONSimpleLoader__m_toInt_2__pOS__xAny_String = 0
             EXIT FUNCTION
         END IF
-    SVGAsJSONSimpleLoader__m_toInt_2__pOS = 0
+    SVGAsJSONSimpleLoader__m_toInt_2__pOS__xAny_String = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SVGAsJSONSimpleLoader__m_asObject_2__pOS&& (this AS _INTEGER64, p_value AS _INTEGER64, p_name AS _INTEGER64)
+FUNCTION SVGAsJSONSimpleLoader__m_asObject_2__pOS__xAny_String&& (this AS _INTEGER64, p_value AS _INTEGER64, p_name AS _INTEGER64)
     DIM l_value AS _INTEGER64
     DIM l_name AS _INTEGER64
     l_value = p_value
     l_name = p_name
         IF jisa(jclass((l_value)), (jcid_JSONObject)) THEN
-            SVGAsJSONSimpleLoader__m_asObject_2__pOS = l_value
+            SVGAsJSONSimpleLoader__m_asObject_2__pOS__xAny_String = l_value
             EXIT FUNCTION
         END IF
         jdis = jthrow(IllegalArgumentException__new_1(jr_concat(SVGAsJSONSimpleLoader__uget_ERROR_EXPECTED_OBJECT_PREFIX((this)), (l_name))))
         IF (jexc <> 0) THEN
-            SVGAsJSONSimpleLoader__m_asObject_2__pOS = 0
+            SVGAsJSONSimpleLoader__m_asObject_2__pOS__xAny_String = 0
             EXIT FUNCTION
         END IF
-    SVGAsJSONSimpleLoader__m_asObject_2__pOS = 0
+    SVGAsJSONSimpleLoader__m_asObject_2__pOS__xAny_String = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SVGAsJSONSimpleLoader__m_toPoints_1__pO&& (this AS _INTEGER64, p_pointVector AS _INTEGER64)
+FUNCTION SVGAsJSONSimpleLoader__m_toPoints_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_pointVector AS _INTEGER64)
     DIM l_pointVector AS _INTEGER64
     DIM l_points AS _INTEGER64
     DIM l_index AS _INTEGER64
@@ -632,12 +632,12 @@ FUNCTION SVGAsJSONSimpleLoader__m_toPoints_1__pO&& (this AS _INTEGER64, p_pointV
     DIM l_point AS _INTEGER64
     l_pointVector = p_pointVector
         IF (jm_size_0((l_pointVector)) = 0) THEN
-            SVGAsJSONSimpleLoader__m_toPoints_1__pO = SVGAsJSONSimpleLoader__uget_EMPTY_POINTS((this))
+            SVGAsJSONSimpleLoader__m_toPoints_1__pO__xBasicArrayList = SVGAsJSONSimpleLoader__uget_EMPTY_POINTS((this))
             EXIT FUNCTION
         END IF
         l_points = jr_newArray2(jm_size_0((l_pointVector)), 2)
         IF (jexc <> 0) THEN
-            SVGAsJSONSimpleLoader__m_toPoints_1__pO = 0
+            SVGAsJSONSimpleLoader__m_toPoints_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         
@@ -661,12 +661,12 @@ FUNCTION SVGAsJSONSimpleLoader__m_toPoints_1__pO&& (this AS _INTEGER64, p_pointV
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            SVGAsJSONSimpleLoader__m_toPoints_1__pO = 0
+            SVGAsJSONSimpleLoader__m_toPoints_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
-        SVGAsJSONSimpleLoader__m_toPoints_1__pO = l_points
+        SVGAsJSONSimpleLoader__m_toPoints_1__pO__xBasicArrayList = l_points
         EXIT FUNCTION
-    SVGAsJSONSimpleLoader__m_toPoints_1__pO = 0
+    SVGAsJSONSimpleLoader__m_toPoints_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SVGAsJSONSimpleLoader__s_main_1__pA&& (p_args AS _INTEGER64)

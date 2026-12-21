@@ -54,40 +54,40 @@ FUNCTION CollidableNeverCollideBehavior__new_1&& (p_isCollidable AS _INTEGER64)
     CollidableNeverCollideBehavior__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CollidableNeverCollideBehavior__m_isCollision_2__pOO&& (this AS _INTEGER64, p_ownerLayer AS _INTEGER64, p_allbinaryCollidableLayer AS _INTEGER64)
+FUNCTION CollidableNeverCollideBehavior__m_isCollision_2__pOO__xCollidableCompositeLayer_CollidableCompositeLayer&& (this AS _INTEGER64, p_ownerLayer AS _INTEGER64, p_allbinaryCollidableLayer AS _INTEGER64)
     DIM l_ownerLayer AS _INTEGER64
     DIM l_allbinaryCollidableLayer AS _INTEGER64
     l_ownerLayer = p_ownerLayer
     l_allbinaryCollidableLayer = p_allbinaryCollidableLayer
-        CollidableNeverCollideBehavior__m_isCollision_2__pOO = 0
+        CollidableNeverCollideBehavior__m_isCollision_2__pOO__xCollidableCompositeLayer_CollidableCompositeLayer = 0
         EXIT FUNCTION
-    CollidableNeverCollideBehavior__m_isCollision_2__pOO = 0
+    CollidableNeverCollideBehavior__m_isCollision_2__pOO__xCollidableCompositeLayer_CollidableCompositeLayer = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CollidableNeverCollideBehavior__m_collide_2__pOO&& (this AS _INTEGER64, p_ownerLayer AS _INTEGER64, p_allbinaryCollidableLayer AS _INTEGER64)
+FUNCTION CollidableNeverCollideBehavior__m_collide_2__pOO__xCollidableCompositeLayer_CollidableCompositeLayer&& (this AS _INTEGER64, p_ownerLayer AS _INTEGER64, p_allbinaryCollidableLayer AS _INTEGER64)
     DIM l_ownerLayer AS _INTEGER64
     DIM l_allbinaryCollidableLayer AS _INTEGER64
     l_ownerLayer = p_ownerLayer
     l_allbinaryCollidableLayer = p_allbinaryCollidableLayer
-    CollidableNeverCollideBehavior__m_collide_2__pOO = 0
+    CollidableNeverCollideBehavior__m_collide_2__pOO__xCollidableCompositeLayer_CollidableCompositeLayer = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CollidableNeverCollideBehavior__m_collideInterface_2__pOO&& (this AS _INTEGER64, p_ownerLayer AS _INTEGER64, p_collidableInterfaceCompositeInterface AS _INTEGER64)
+FUNCTION CollidableNeverCollideBehavior__m_collideInterface_2__pOO__xCollidableCompositeLayer_CollidableInterfaceCompositeInterface&& (this AS _INTEGER64, p_ownerLayer AS _INTEGER64, p_collidableInterfaceCompositeInterface AS _INTEGER64)
     DIM l_ownerLayer AS _INTEGER64
     DIM l_collidableInterfaceCompositeInterface AS _INTEGER64
     l_ownerLayer = p_ownerLayer
     l_collidableInterfaceCompositeInterface = p_collidableInterfaceCompositeInterface
-    CollidableNeverCollideBehavior__m_collideInterface_2__pOO = 0
+    CollidableNeverCollideBehavior__m_collideInterface_2__pOO__xCollidableCompositeLayer_CollidableInterfaceCompositeInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CollidableNeverCollideBehavior__m_isCollisionInterface_2__pOO&& (this AS _INTEGER64, p_ownerLayer AS _INTEGER64, p_collidableInterfaceCompositeInterface AS _INTEGER64)
+FUNCTION CollidableNeverCollideBehavior__m_isCollisionInterface_2__pOO__xCollidableCompositeLayer_CollidableInterfaceCompositeInterface&& (this AS _INTEGER64, p_ownerLayer AS _INTEGER64, p_collidableInterfaceCompositeInterface AS _INTEGER64)
     DIM l_ownerLayer AS _INTEGER64
     DIM l_collidableInterfaceCompositeInterface AS _INTEGER64
     l_ownerLayer = p_ownerLayer
     l_collidableInterfaceCompositeInterface = p_collidableInterfaceCompositeInterface
-        CollidableNeverCollideBehavior__m_isCollisionInterface_2__pOO = 0
+        CollidableNeverCollideBehavior__m_isCollisionInterface_2__pOO__xCollidableCompositeLayer_CollidableInterfaceCompositeInterface = 0
         EXIT FUNCTION
-    CollidableNeverCollideBehavior__m_isCollisionInterface_2__pOO = 0
+    CollidableNeverCollideBehavior__m_isCollisionInterface_2__pOO__xCollidableCompositeLayer_CollidableInterfaceCompositeInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -102,12 +102,12 @@ FUNCTION BlisketBackupFactory__m_getFileBasicArrayList_1__pS&& (this AS _INTEGER
             BlisketBackupFactory__m_getFileBasicArrayList_1__pS = 0
             EXIT FUNCTION
         END IF
-        l_file = AbFile__s_createAbFileFromAbPath_1__hO((l_path))
+        l_file = AbFile__s_createAbFileFromAbPath_1__hO__xAbPath((l_path))
         IF (jexc <> 0) THEN
             BlisketBackupFactory__m_getFileBasicArrayList_1__pS = 0
             EXIT FUNCTION
         END IF
-        BlisketBackupFactory__m_getFileBasicArrayList_1__pS = jm_search_2__hOZ(BlisketBackupFactory__uget_directory((this)), (l_file), 1)
+        BlisketBackupFactory__m_getFileBasicArrayList_1__pS = jm_search_2__hOZ__xAbFile_boolean(BlisketBackupFactory__uget_directory((this)), (l_file), 1)
         EXIT FUNCTION
     BlisketBackupFactory__m_getFileBasicArrayList_1__pS = 0
     EXIT FUNCTION
@@ -147,7 +147,7 @@ FUNCTION BlisketBackupFactory__m_backup_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_backup_2__hOS((this), (l_fileBasicArrayList), jr_concat(jm_toFileSystemString_0((l_path)), jr_str("backup.zip")))
+            jdis = jm_backup_2__hOS__xBasicArrayList_String((this), (l_fileBasicArrayList), jr_concat(jm_toFileSystemString_0((l_path)), jr_str("backup.zip")))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -292,7 +292,7 @@ FUNCTION BlisketBackupFactory__m_backupViews_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_backup_2__hOS((this), (l_fileBasicArrayList), jr_concat(jm_toFileSystemString_0((l_path)), jr_str("backupViews.zip")))
+            jdis = jm_backup_2__hOS__xBasicArrayList_String((this), (l_fileBasicArrayList), jr_concat(jm_toFileSystemString_0((l_path)), jr_str("backupViews.zip")))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -443,7 +443,7 @@ FUNCTION BlisketBackupFactory__m_backupResources_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_backup_2__hOS((this), (l_fileBasicArrayList), jr_concat(jm_toFileSystemString_0((l_path)), jr_str("backupResources.zip")))
+            jdis = jm_backup_2__hOS__xBasicArrayList_String((this), (l_fileBasicArrayList), jr_concat(jm_toFileSystemString_0((l_path)), jr_str("backupResources.zip")))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -558,7 +558,7 @@ FUNCTION BlisketBackupFactory__m_backupJsps_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_backup_2__hOS((this), (l_fileBasicArrayList), jr_concat(jm_toFileSystemString_0((l_path)), jr_str("backupJsps.zip")))
+            jdis = jm_backup_2__hOS__xBasicArrayList_String((this), (l_fileBasicArrayList), jr_concat(jm_toFileSystemString_0((l_path)), jr_str("backupJsps.zip")))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -580,7 +580,7 @@ FUNCTION BlisketBackupFactory__m_backupJsps_0&& (this AS _INTEGER64)
     BlisketBackupFactory__m_backupJsps_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BlisketBackupFactory__m_backup_2__pOS&& (this AS _INTEGER64, p_fileBasicArrayList AS _INTEGER64, p_zipFile AS _INTEGER64)
+FUNCTION BlisketBackupFactory__m_backup_2__pOS__xBasicArrayList_String&& (this AS _INTEGER64, p_fileBasicArrayList AS _INTEGER64, p_zipFile AS _INTEGER64)
     DIM l_fileBasicArrayList AS _INTEGER64
     DIM l_zipFile AS _INTEGER64
     DIM l_stringBuffer AS _INTEGER64
@@ -616,7 +616,7 @@ FUNCTION BlisketBackupFactory__m_backup_2__pOS&& (this AS _INTEGER64, p_fileBasi
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_create_2__hSO(ZipFileUtil__s_getInstance_0, (l_zipFile), (l_fileBasicArrayList))
+            jdis = jm_create_2__hSO__xString_BasicArrayList(ZipFileUtil__s_getInstance_0, (l_zipFile), (l_fileBasicArrayList))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -631,15 +631,15 @@ FUNCTION BlisketBackupFactory__m_backup_2__pOS&& (this AS _INTEGER64, p_fileBasi
             jexc = 0
             jdis = jm_put_4__hSOSU(BlisketBackupFactory__uget_logUtil((this)), jgetf_EXCEPTION(BlisketBackupFactory__uget_commonStrings((this))), (this), jr_str("backup()"), (l_e))
             IF (jexc <> 0) THEN
-                BlisketBackupFactory__m_backup_2__pOS = 0
+                BlisketBackupFactory__m_backup_2__pOS__xBasicArrayList_String = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            BlisketBackupFactory__m_backup_2__pOS = 0
+            BlisketBackupFactory__m_backup_2__pOS__xBasicArrayList_String = 0
             EXIT FUNCTION
         END IF
-    BlisketBackupFactory__m_backup_2__pOS = 0
+    BlisketBackupFactory__m_backup_2__pOS__xBasicArrayList_String = 0
     EXIT FUNCTION
 END FUNCTION
 

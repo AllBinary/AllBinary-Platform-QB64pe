@@ -88,17 +88,17 @@ FUNCTION ImageJ2SERotationUtil__new_0&&
     ImageJ2SERotationUtil__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageJ2SERotationUtil__m_getRotatedImage_2__pOI&& (this AS _INTEGER64, p_bufferedImage AS _INTEGER64, p_totalAngle AS _INTEGER64)
+FUNCTION ImageJ2SERotationUtil__m_getRotatedImage_2__pOI__xImage_int&& (this AS _INTEGER64, p_bufferedImage AS _INTEGER64, p_totalAngle AS _INTEGER64)
     DIM l_bufferedImage AS _INTEGER64
     DIM l_totalAngle AS _INTEGER64
     l_bufferedImage = p_bufferedImage
     l_totalAngle = p_totalAngle
-        ImageJ2SERotationUtil__m_getRotatedImage_2__pOI = jm_getRotatedImageRadians_2__hOD((this), (l_bufferedImage), jd((jf(jd((jf(ImageJ2SERotationUtil__uget_TWO_PIE((this))) * jf(jl2d((l_totalAngle)))))) / jf(jd(360.0#)))))
+        ImageJ2SERotationUtil__m_getRotatedImage_2__pOI__xImage_int = jm_getRotatedImageRadians_2__hOD__xImage_double((this), (l_bufferedImage), jd((jf(jd((jf(ImageJ2SERotationUtil__uget_TWO_PIE((this))) * jf(jl2d((l_totalAngle)))))) / jf(jd(360.0#)))))
         EXIT FUNCTION
-    ImageJ2SERotationUtil__m_getRotatedImage_2__pOI = 0
+    ImageJ2SERotationUtil__m_getRotatedImage_2__pOI__xImage_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageJ2SERotationUtil__m_getRotatedImageRadians_2__pOD&& (this AS _INTEGER64, p_bufferedImage AS _INTEGER64, p_radians AS _INTEGER64)
+FUNCTION ImageJ2SERotationUtil__m_getRotatedImageRadians_2__pOD__xImage_double&& (this AS _INTEGER64, p_bufferedImage AS _INTEGER64, p_radians AS _INTEGER64)
     DIM l_bufferedImage AS _INTEGER64
     DIM l_radians AS _INTEGER64
     DIM l_newBufferedImage AS _INTEGER64
@@ -106,15 +106,15 @@ FUNCTION ImageJ2SERotationUtil__m_getRotatedImageRadians_2__pOD&& (this AS _INTE
     l_radians = p_radians
         l_newBufferedImage = jm_create_2__hUU(ImageJ2SERotationUtil__uget_imageUtil((this)), jm_getWidth_1__hN((l_bufferedImage), 0), jm_getHeight_1__hN((l_bufferedImage), 0))
         IF (jexc <> 0) THEN
-            ImageJ2SERotationUtil__m_getRotatedImageRadians_2__pOD = 0
+            ImageJ2SERotationUtil__m_getRotatedImageRadians_2__pOD__xImage_double = 0
             EXIT FUNCTION
         END IF
-        ImageJ2SERotationUtil__m_getRotatedImageRadians_2__pOD = jm_drawRotatedImageRadians_4__hOOUD((this), (l_bufferedImage), (l_newBufferedImage), jm_createGraphics_0((l_newBufferedImage)), (l_radians))
+        ImageJ2SERotationUtil__m_getRotatedImageRadians_2__pOD__xImage_double = jm_drawRotatedImageRadians_4__hOOUD((this), (l_bufferedImage), (l_newBufferedImage), jm_createGraphics_0((l_newBufferedImage)), (l_radians))
         EXIT FUNCTION
-    ImageJ2SERotationUtil__m_getRotatedImageRadians_2__pOD = 0
+    ImageJ2SERotationUtil__m_getRotatedImageRadians_2__pOD__xImage_double = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageJ2SERotationUtil__m_drawRotatedImageRadians_4__pOOOD&& (this AS _INTEGER64, p_bufferedImage AS _INTEGER64, p_newBufferedImage AS _INTEGER64, p_g AS _INTEGER64, p_radians AS _INTEGER64)
+FUNCTION ImageJ2SERotationUtil__m_drawRotatedImageRadians_4__pOOOD__xImage_BufferedImage_Graphics2D_double&& (this AS _INTEGER64, p_bufferedImage AS _INTEGER64, p_newBufferedImage AS _INTEGER64, p_g AS _INTEGER64, p_radians AS _INTEGER64)
     DIM l_bufferedImage AS _INTEGER64
     DIM l_newBufferedImage AS _INTEGER64
     DIM l_g AS _INTEGER64
@@ -125,25 +125,25 @@ FUNCTION ImageJ2SERotationUtil__m_drawRotatedImageRadians_4__pOOOD&& (this AS _I
     l_radians = p_radians
         jdis = jm_rotate_3__hDUU((l_g), (l_radians), jidiv(jm_getWidth_1__hN((l_newBufferedImage), 0), 2), jidiv(jm_getHeight_1__hN((l_newBufferedImage), 0), 2))
         IF (jexc <> 0) THEN
-            ImageJ2SERotationUtil__m_drawRotatedImageRadians_4__pOOOD = 0
+            ImageJ2SERotationUtil__m_drawRotatedImageRadians_4__pOOOD__xImage_BufferedImage_Graphics2D_double = 0
             EXIT FUNCTION
         END IF
         jdis = jm_drawImage_6__hOIIUUN((l_g), (l_bufferedImage), 0, 0, jm_getWidth_1__hN((l_bufferedImage), 0), jm_getHeight_1__hN((l_bufferedImage), 0), 0)
         IF (jexc <> 0) THEN
-            ImageJ2SERotationUtil__m_drawRotatedImageRadians_4__pOOOD = 0
+            ImageJ2SERotationUtil__m_drawRotatedImageRadians_4__pOOOD__xImage_BufferedImage_Graphics2D_double = 0
             EXIT FUNCTION
         END IF
         jdis = jm_dispose_0((l_g))
         IF (jexc <> 0) THEN
-            ImageJ2SERotationUtil__m_drawRotatedImageRadians_4__pOOOD = 0
+            ImageJ2SERotationUtil__m_drawRotatedImageRadians_4__pOOOD__xImage_BufferedImage_Graphics2D_double = 0
             EXIT FUNCTION
         END IF
-        ImageJ2SERotationUtil__m_drawRotatedImageRadians_4__pOOOD = l_newBufferedImage
+        ImageJ2SERotationUtil__m_drawRotatedImageRadians_4__pOOOD__xImage_BufferedImage_Graphics2D_double = l_newBufferedImage
         EXIT FUNCTION
-    ImageJ2SERotationUtil__m_drawRotatedImageRadians_4__pOOOD = 0
+    ImageJ2SERotationUtil__m_drawRotatedImageRadians_4__pOOOD__xImage_BufferedImage_Graphics2D_double = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageJ2SERotationUtil__m_rotateImage_3__pOOI&& (this AS _INTEGER64, p_bufferedImage AS _INTEGER64, p_newBufferedImage AS _INTEGER64, p_totalAngle AS _INTEGER64)
+FUNCTION ImageJ2SERotationUtil__m_rotateImage_3__pOOI__xImage_BufferedImage_int&& (this AS _INTEGER64, p_bufferedImage AS _INTEGER64, p_newBufferedImage AS _INTEGER64, p_totalAngle AS _INTEGER64)
     DIM l_bufferedImage AS _INTEGER64
     DIM l_newBufferedImage AS _INTEGER64
     DIM l_totalAngle AS _INTEGER64
@@ -153,25 +153,25 @@ FUNCTION ImageJ2SERotationUtil__m_rotateImage_3__pOOI&& (this AS _INTEGER64, p_b
     l_totalAngle = p_totalAngle
         l_g = jm_createGraphics_0((l_newBufferedImage))
         IF (jexc <> 0) THEN
-            ImageJ2SERotationUtil__m_rotateImage_3__pOOI = 0
+            ImageJ2SERotationUtil__m_rotateImage_3__pOOI__xImage_BufferedImage_int = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setBackground_1__hU((l_g), jgetf_TRANSPARENT_COLOR(ImageJ2SERotationUtil__uget_imageJ2SEUtil((this))))
         IF (jexc <> 0) THEN
-            ImageJ2SERotationUtil__m_rotateImage_3__pOOI = 0
+            ImageJ2SERotationUtil__m_rotateImage_3__pOOI__xImage_BufferedImage_int = 0
             EXIT FUNCTION
         END IF
         jdis = jm_clearRect_4__hIIII((l_g), 0, 0, jm_getWidth_0((l_newBufferedImage)), jm_getHeight_0((l_newBufferedImage)))
         IF (jexc <> 0) THEN
-            ImageJ2SERotationUtil__m_rotateImage_3__pOOI = 0
+            ImageJ2SERotationUtil__m_rotateImage_3__pOOI__xImage_BufferedImage_int = 0
             EXIT FUNCTION
         END IF
-        ImageJ2SERotationUtil__m_rotateImage_3__pOOI = jm_drawRotatedImageRadians_4__hOOOD((this), (l_bufferedImage), (l_newBufferedImage), (l_g), jd((jf(jd((jf(ImageJ2SERotationUtil__uget_TWO_PIE((this))) * jf(jl2d((l_totalAngle)))))) / jf(jd(360.0#)))))
+        ImageJ2SERotationUtil__m_rotateImage_3__pOOI__xImage_BufferedImage_int = jm_drawRotatedImageRadians_4__hOOOD__xImage_BufferedImage_Graphics2D_double((this), (l_bufferedImage), (l_newBufferedImage), (l_g), jd((jf(jd((jf(ImageJ2SERotationUtil__uget_TWO_PIE((this))) * jf(jl2d((l_totalAngle)))))) / jf(jd(360.0#)))))
         EXIT FUNCTION
-    ImageJ2SERotationUtil__m_rotateImage_3__pOOI = 0
+    ImageJ2SERotationUtil__m_rotateImage_3__pOOI__xImage_BufferedImage_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageJ2SERotationUtil__m_createRotatedImage_3__pOOI&& (this AS _INTEGER64, p_bufferedImage AS _INTEGER64, p_newBufferedImage AS _INTEGER64, p_totalAngle AS _INTEGER64)
+FUNCTION ImageJ2SERotationUtil__m_createRotatedImage_3__pOOI__xImage_BufferedImage_int&& (this AS _INTEGER64, p_bufferedImage AS _INTEGER64, p_newBufferedImage AS _INTEGER64, p_totalAngle AS _INTEGER64)
     DIM l_bufferedImage AS _INTEGER64
     DIM l_newBufferedImage AS _INTEGER64
     DIM l_totalAngle AS _INTEGER64
@@ -181,15 +181,15 @@ FUNCTION ImageJ2SERotationUtil__m_createRotatedImage_3__pOOI&& (this AS _INTEGER
     l_totalAngle = p_totalAngle
         l_g = jm_createGraphics_0((l_newBufferedImage))
         IF (jexc <> 0) THEN
-            ImageJ2SERotationUtil__m_createRotatedImage_3__pOOI = 0
+            ImageJ2SERotationUtil__m_createRotatedImage_3__pOOI__xImage_BufferedImage_int = 0
             EXIT FUNCTION
         END IF
-        ImageJ2SERotationUtil__m_createRotatedImage_3__pOOI = jm_drawRotatedImageRadians_4__hOOOD((this), (l_bufferedImage), (l_newBufferedImage), (l_g), jd((jf(jd((jf(ImageJ2SERotationUtil__uget_TWO_PIE((this))) * jf(jl2d((l_totalAngle)))))) / jf(jd(360.0#)))))
+        ImageJ2SERotationUtil__m_createRotatedImage_3__pOOI__xImage_BufferedImage_int = jm_drawRotatedImageRadians_4__hOOOD__xImage_BufferedImage_Graphics2D_double((this), (l_bufferedImage), (l_newBufferedImage), (l_g), jd((jf(jd((jf(ImageJ2SERotationUtil__uget_TWO_PIE((this))) * jf(jl2d((l_totalAngle)))))) / jf(jd(360.0#)))))
         EXIT FUNCTION
-    ImageJ2SERotationUtil__m_createRotatedImage_3__pOOI = 0
+    ImageJ2SERotationUtil__m_createRotatedImage_3__pOOI__xImage_BufferedImage_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageJ2SERotationUtil__m_getRotatedImages_3__pOII&& (this AS _INTEGER64, p_bufferedImage AS _INTEGER64, p_numberOfFrames AS _INTEGER64, p_totalAngle AS _INTEGER64)
+FUNCTION ImageJ2SERotationUtil__m_getRotatedImages_3__pOII__xImage_int_int&& (this AS _INTEGER64, p_bufferedImage AS _INTEGER64, p_numberOfFrames AS _INTEGER64, p_totalAngle AS _INTEGER64)
     DIM l_bufferedImage AS _INTEGER64
     DIM l_numberOfFrames AS _INTEGER64
     DIM l_totalAngle AS _INTEGER64
@@ -197,45 +197,45 @@ FUNCTION ImageJ2SERotationUtil__m_getRotatedImages_3__pOII&& (this AS _INTEGER64
     DIM l_arc AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N72938 AS _INTEGER64
+    DIM jfirst_N72973 AS _INTEGER64
     DIM l_radians AS _INTEGER64
     l_bufferedImage = p_bufferedImage
     l_numberOfFrames = p_numberOfFrames
     l_totalAngle = p_totalAngle
         l_bufferedImageArray = jr_newArray((l_numberOfFrames))
         IF (jexc <> 0) THEN
-            ImageJ2SERotationUtil__m_getRotatedImages_3__pOII = 0
+            ImageJ2SERotationUtil__m_getRotatedImages_3__pOII__xImage_int_int = 0
             EXIT FUNCTION
         END IF
         l_arc = jd((jf(jd((jf((ImageJ2SERotationUtil__uget_TWO_PIE((this)))) * jf(jl2d((l_totalAngle)))))) / jf(jd(360.0#))))
         l_size = jr_alen((l_bufferedImageArray))
         
             l_index = 0
-            jfirst_N72938 = -1
+            jfirst_N72973 = -1
             DO
-                IF (NOT jfirst_N72938) THEN
+                IF (NOT jfirst_N72973) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N72938 = 0
+                jfirst_N72973 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
             l_radians = jd((jf((jd((jf((l_arc)) / jf(jl2d((l_size))))))) * jf(jl2d((l_index)))))
-            jdis = jr_aset((l_bufferedImageArray), (l_index), jm_getRotatedImageRadians_2__hOD((this), (l_bufferedImage), (l_radians)))
+            jdis = jr_aset((l_bufferedImageArray), (l_index), jm_getRotatedImageRadians_2__hOD__xImage_double((this), (l_bufferedImage), (l_radians)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            ImageJ2SERotationUtil__m_getRotatedImages_3__pOII = 0
+            ImageJ2SERotationUtil__m_getRotatedImages_3__pOII__xImage_int_int = 0
             EXIT FUNCTION
         END IF
-        ImageJ2SERotationUtil__m_getRotatedImages_3__pOII = l_bufferedImageArray
+        ImageJ2SERotationUtil__m_getRotatedImages_3__pOII__xImage_int_int = l_bufferedImageArray
         EXIT FUNCTION
-    ImageJ2SERotationUtil__m_getRotatedImages_3__pOII = 0
+    ImageJ2SERotationUtil__m_getRotatedImages_3__pOII__xImage_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageJ2SERotationUtil__m_createSpriteImage_1__pA&& (this AS _INTEGER64, p_bufferedImageArray AS _INTEGER64)
+FUNCTION ImageJ2SERotationUtil__m_createSpriteImage_1__pA__xBufferedImageA&& (this AS _INTEGER64, p_bufferedImageArray AS _INTEGER64)
     DIM l_bufferedImageArray AS _INTEGER64
     DIM l_columns AS _INTEGER64
     DIM l_rows AS _INTEGER64
@@ -247,7 +247,7 @@ FUNCTION ImageJ2SERotationUtil__m_createSpriteImage_1__pA&& (this AS _INTEGER64,
     DIM l_rowIndex AS _INTEGER64
     DIM l_nextBufferedImage AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N73825 AS _INTEGER64
+    DIM jfirst_N73860 AS _INTEGER64
     l_bufferedImageArray = p_bufferedImageArray
         l_columns = 9
         l_rows = 0
@@ -261,17 +261,17 @@ FUNCTION ImageJ2SERotationUtil__m_createSpriteImage_1__pA&& (this AS _INTEGER64,
         END IF
         l_firstBufferedImage = jr_aget((l_bufferedImageArray), 0)
         IF (jexc <> 0) THEN
-            ImageJ2SERotationUtil__m_createSpriteImage_1__pA = 0
+            ImageJ2SERotationUtil__m_createSpriteImage_1__pA__xBufferedImageA = 0
             EXIT FUNCTION
         END IF
         l_bufferedImage = jm_create_2__hUU(ImageJ2SERotationUtil__uget_imageUtil((this)), ji((jm_getWidth_1__hN((l_firstBufferedImage), 0) * l_columns)), ji((jm_getHeight_1__hN((l_firstBufferedImage), 0) * l_rows)))
         IF (jexc <> 0) THEN
-            ImageJ2SERotationUtil__m_createSpriteImage_1__pA = 0
+            ImageJ2SERotationUtil__m_createSpriteImage_1__pA__xBufferedImageA = 0
             EXIT FUNCTION
         END IF
         l_g = jm_createGraphics_0((l_bufferedImage))
         IF (jexc <> 0) THEN
-            ImageJ2SERotationUtil__m_createSpriteImage_1__pA = 0
+            ImageJ2SERotationUtil__m_createSpriteImage_1__pA__xBufferedImageA = 0
             EXIT FUNCTION
         END IF
         l_columnIndex = 0
@@ -279,12 +279,12 @@ FUNCTION ImageJ2SERotationUtil__m_createSpriteImage_1__pA&& (this AS _INTEGER64,
         l_nextBufferedImage = 0
         
             l_index = 0
-            jfirst_N73825 = -1
+            jfirst_N73860 = -1
             DO
-                IF (NOT jfirst_N73825) THEN
+                IF (NOT jfirst_N73860) THEN
                     l_index = ji((l_index + 1))
                 END IF
-                jfirst_N73825 = 0
+                jfirst_N73860 = 0
                 IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
@@ -303,17 +303,17 @@ FUNCTION ImageJ2SERotationUtil__m_createSpriteImage_1__pA&& (this AS _INTEGER64,
             l_columnIndex = ji((l_columnIndex + 1))
             LOOP
         IF (jexc <> 0) THEN
-            ImageJ2SERotationUtil__m_createSpriteImage_1__pA = 0
+            ImageJ2SERotationUtil__m_createSpriteImage_1__pA__xBufferedImageA = 0
             EXIT FUNCTION
         END IF
         jdis = jm_dispose_0((l_g))
         IF (jexc <> 0) THEN
-            ImageJ2SERotationUtil__m_createSpriteImage_1__pA = 0
+            ImageJ2SERotationUtil__m_createSpriteImage_1__pA__xBufferedImageA = 0
             EXIT FUNCTION
         END IF
-        ImageJ2SERotationUtil__m_createSpriteImage_1__pA = l_bufferedImage
+        ImageJ2SERotationUtil__m_createSpriteImage_1__pA__xBufferedImageA = l_bufferedImage
         EXIT FUNCTION
-    ImageJ2SERotationUtil__m_createSpriteImage_1__pA = 0
+    ImageJ2SERotationUtil__m_createSpriteImage_1__pA__xBufferedImageA = 0
     EXIT FUNCTION
 END FUNCTION
 

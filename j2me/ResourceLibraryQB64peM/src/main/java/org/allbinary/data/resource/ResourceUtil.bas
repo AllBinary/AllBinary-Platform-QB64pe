@@ -104,16 +104,16 @@ FUNCTION ResourceUtil__m_setLoadingPaths_2__pSS&& (this AS _INTEGER64, p_path AS
     ResourceUtil__m_setLoadingPaths_2__pSS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ResourceUtil__m_setClassLoader_1__pO&& (this AS _INTEGER64, p_classLoader AS _INTEGER64)
+FUNCTION ResourceUtil__m_setClassLoader_1__pO__xClassLoader&& (this AS _INTEGER64, p_classLoader AS _INTEGER64)
     DIM l_classLoader AS _INTEGER64
     l_classLoader = p_classLoader
         jdis = jm_putF_3__hSOS(ResourceUtil__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("Resource Loader: ")), jr_classNameOf((l_classLoader)))), (this), jr_str("setClassLoader"))
         IF (jexc <> 0) THEN
-            ResourceUtil__m_setClassLoader_1__pO = 0
+            ResourceUtil__m_setClassLoader_1__pO__xClassLoader = 0
             EXIT FUNCTION
         END IF
         jdis = ResourceUtil__sset_classLoader((l_classLoader))
-    ResourceUtil__m_setClassLoader_1__pO = 0
+    ResourceUtil__m_setClassLoader_1__pO__xClassLoader = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ResourceUtil__m_getResourceAsStream_1__pS&& (this AS _INTEGER64, p_resource AS _INTEGER64)
@@ -202,12 +202,12 @@ FUNCTION ResourceUtil__m_getResourceAsStreamAtStart_2__pSI&& (this AS _INTEGER64
     ResourceUtil__m_getResourceAsStreamAtStart_2__pSI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ResourceUtil__m_addResource_2__pSO&& (this AS _INTEGER64, p_resource AS _INTEGER64, p_value AS _INTEGER64)
+FUNCTION ResourceUtil__m_addResource_2__pSO__xString_Integer&& (this AS _INTEGER64, p_resource AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_resource AS _INTEGER64
     DIM l_value AS _INTEGER64
     l_resource = p_resource
     l_value = p_value
-    ResourceUtil__m_addResource_2__pSO = 0
+    ResourceUtil__m_addResource_2__pSO__xString_Integer = 0
     EXIT FUNCTION
 END FUNCTION
 

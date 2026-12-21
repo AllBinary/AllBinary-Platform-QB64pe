@@ -37,7 +37,7 @@ FUNCTION ImageAnimationSingletonInterfaceFactory__init_3&& (this AS _INTEGER64, 
     l_animationInterface = p_animationInterface
     l_width = p_width
     l_height = p_height
-        jdis = SingletonAnimationInterfaceFactory__init_1((this), ImageAnimation__new_2(jm_getInstanceWH_3__hIIO(AnimationFrameToImageUtil__s_getInstance_0, (l_width), (l_height), (l_animationInterface)), AnimationBehavior__s_getInstance_0))
+        jdis = SingletonAnimationInterfaceFactory__init_1((this), ImageAnimation__new_2(jm_getInstanceWH_3__hIIO__xint_int_Animation(AnimationFrameToImageUtil__s_getInstance_0, (l_width), (l_height), (l_animationInterface)), AnimationBehavior__s_getInstance_0))
         IF (jexc <> 0) THEN
             ImageAnimationSingletonInterfaceFactory__init_3 = 0
             EXIT FUNCTION

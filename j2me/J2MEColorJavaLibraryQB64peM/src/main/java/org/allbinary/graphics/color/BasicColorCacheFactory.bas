@@ -78,41 +78,41 @@ FUNCTION BasicColorCacheFactory__new_0&&
     BasicColorCacheFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicColorCacheFactory__m_add_1__pO&& (this AS _INTEGER64, p_basicDefaultColor AS _INTEGER64)
+FUNCTION BasicColorCacheFactory__m_add_1__pO__xBasicColor&& (this AS _INTEGER64, p_basicDefaultColor AS _INTEGER64)
     DIM l_basicDefaultColor AS _INTEGER64
     l_basicDefaultColor = p_basicDefaultColor
-        jdis = jm_put_2__hOO(BasicColorCacheFactory__uget_hashtable((this)), Integer__new_1(jm_intValue_0((l_basicDefaultColor))), (l_basicDefaultColor))
+        jdis = jm_put_2__hOO__xInteger_BasicColor(BasicColorCacheFactory__uget_hashtable((this)), Integer__new_1(jm_intValue_0((l_basicDefaultColor))), (l_basicDefaultColor))
         IF (jexc <> 0) THEN
-            BasicColorCacheFactory__m_add_1__pO = 0
+            BasicColorCacheFactory__m_add_1__pO__xBasicColor = 0
             EXIT FUNCTION
         END IF
-    BasicColorCacheFactory__m_add_1__pO = 0
+    BasicColorCacheFactory__m_add_1__pO__xBasicColor = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicColorCacheFactory__m_getAndOrCreate_1__pO&& (this AS _INTEGER64, p_integer AS _INTEGER64)
+FUNCTION BasicColorCacheFactory__m_getAndOrCreate_1__pO__xInteger&& (this AS _INTEGER64, p_integer AS _INTEGER64)
     DIM l_integer AS _INTEGER64
     DIM l_basicColor AS _INTEGER64
     l_integer = p_integer
-        l_basicColor = jm_get_1__hO(BasicColorCacheFactory__uget_hashtable((this)), (l_integer))
+        l_basicColor = jm_get_1__hO__xInteger(BasicColorCacheFactory__uget_hashtable((this)), (l_integer))
         IF (jexc <> 0) THEN
-            BasicColorCacheFactory__m_getAndOrCreate_1__pO = 0
+            BasicColorCacheFactory__m_getAndOrCreate_1__pO__xInteger = 0
             EXIT FUNCTION
         END IF
         IF (l_basicColor = 0) THEN
             l_basicColor = jm_createInstance_1__hI(BasicColorFactory__s_getInstance_0, jm_intValue_0((l_integer)))
             IF (jexc <> 0) THEN
-                BasicColorCacheFactory__m_getAndOrCreate_1__pO = 0
+                BasicColorCacheFactory__m_getAndOrCreate_1__pO__xInteger = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_put_2__hOO(BasicColorCacheFactory__uget_hashtable((this)), (l_integer), (l_basicColor))
+            jdis = jm_put_2__hOO__xInteger_BasicColor(BasicColorCacheFactory__uget_hashtable((this)), (l_integer), (l_basicColor))
             IF (jexc <> 0) THEN
-                BasicColorCacheFactory__m_getAndOrCreate_1__pO = 0
+                BasicColorCacheFactory__m_getAndOrCreate_1__pO__xInteger = 0
                 EXIT FUNCTION
             END IF
         END IF
-        BasicColorCacheFactory__m_getAndOrCreate_1__pO = l_basicColor
+        BasicColorCacheFactory__m_getAndOrCreate_1__pO__xInteger = l_basicColor
         EXIT FUNCTION
-    BasicColorCacheFactory__m_getAndOrCreate_1__pO = 0
+    BasicColorCacheFactory__m_getAndOrCreate_1__pO__xInteger = 0
     EXIT FUNCTION
 END FUNCTION
 

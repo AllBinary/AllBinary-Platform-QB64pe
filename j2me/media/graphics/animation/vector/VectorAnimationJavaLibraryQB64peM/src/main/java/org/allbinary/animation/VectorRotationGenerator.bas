@@ -88,15 +88,15 @@ FUNCTION VectorRotationGenerator__new_0&&
     VectorRotationGenerator__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION VectorRotationGenerator__m_getInstance_1__pO&& (this AS _INTEGER64, p_vectorRotationInfo AS _INTEGER64)
+FUNCTION VectorRotationGenerator__m_getInstance_1__pO__xVectorInfo&& (this AS _INTEGER64, p_vectorRotationInfo AS _INTEGER64)
     DIM l_vectorRotationInfo AS _INTEGER64
     l_vectorRotationInfo = p_vectorRotationInfo
-        VectorRotationGenerator__m_getInstance_1__pO = jm_getInstanceFrames_4__hIIUI((this), jm_getWidth_0((l_vectorRotationInfo)), jm_getHeight_0((l_vectorRotationInfo)), jm_getPoints_0((l_vectorRotationInfo)), jm_getTotalFrames_0((l_vectorRotationInfo)))
+        VectorRotationGenerator__m_getInstance_1__pO__xVectorInfo = jm_getInstanceFrames_4__hIIUI((this), jm_getWidth_0((l_vectorRotationInfo)), jm_getHeight_0((l_vectorRotationInfo)), jm_getPoints_0((l_vectorRotationInfo)), jm_getTotalFrames_0((l_vectorRotationInfo)))
         EXIT FUNCTION
-    VectorRotationGenerator__m_getInstance_1__pO = 0
+    VectorRotationGenerator__m_getInstance_1__pO__xVectorInfo = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION VectorRotationGenerator__m_getInstanceFrames_4__pIIAI&& (this AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64, p_points AS _INTEGER64, p_frames AS _INTEGER64)
+FUNCTION VectorRotationGenerator__m_getInstanceFrames_4__pIIAI__xint_int_intAA_int&& (this AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64, p_points AS _INTEGER64, p_frames AS _INTEGER64)
     DIM l_width AS _INTEGER64
     DIM l_height AS _INTEGER64
     DIM l_points AS _INTEGER64
@@ -162,11 +162,11 @@ FUNCTION VectorRotationGenerator__m_getInstanceFrames_4__pIIAI&& (this AS _INTEG
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_newPoints = jm_toAnimationArrayFromListOfPointListWithPointsPerFrame_2__hOI(VectorRotationGenerator__uget_vectorAnimationUtil((this)), (l_pointsBasicArrayList), jm_size_0((l_pointBasicArrayList)))
+            l_newPoints = jm_toAnimationArrayFromListOfPointListWithPointsPerFrame_2__hOI__xBasicArrayList_int(VectorRotationGenerator__uget_vectorAnimationUtil((this)), (l_pointsBasicArrayList), jm_size_0((l_pointBasicArrayList)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            VectorRotationGenerator__m_getInstanceFrames_4__pIIAI = l_newPoints
+            VectorRotationGenerator__m_getInstanceFrames_4__pIIAI__xint_int_intAA_int = l_newPoints
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -175,25 +175,25 @@ FUNCTION VectorRotationGenerator__m_getInstanceFrames_4__pIIAI&& (this AS _INTEG
             jexc = 0
             l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
-                VectorRotationGenerator__m_getInstanceFrames_4__pIIAI = 0
+                VectorRotationGenerator__m_getInstanceFrames_4__pIIAI__xint_int_intAA_int = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_put_4__hSOSU(VectorRotationGenerator__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_GET_INSTANCE((l_commonStrings)), (l_e))
             IF (jexc <> 0) THEN
-                VectorRotationGenerator__m_getInstanceFrames_4__pIIAI = 0
+                VectorRotationGenerator__m_getInstanceFrames_4__pIIAI__xint_int_intAA_int = 0
                 EXIT FUNCTION
             END IF
-            VectorRotationGenerator__m_getInstanceFrames_4__pIIAI = jgetf_NULL_INT_ARRAY_ARRAY_ARRAY(NullUtil__s_getInstance_0)
+            VectorRotationGenerator__m_getInstanceFrames_4__pIIAI__xint_int_intAA_int = jgetf_NULL_INT_ARRAY_ARRAY_ARRAY(NullUtil__s_getInstance_0)
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            VectorRotationGenerator__m_getInstanceFrames_4__pIIAI = 0
+            VectorRotationGenerator__m_getInstanceFrames_4__pIIAI__xint_int_intAA_int = 0
             EXIT FUNCTION
         END IF
-    VectorRotationGenerator__m_getInstanceFrames_4__pIIAI = 0
+    VectorRotationGenerator__m_getInstanceFrames_4__pIIAI__xint_int_intAA_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION VectorRotationGenerator__m_getListAtAngle_4__pIIOO&& (this AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64, p_pointBasicArrayList AS _INTEGER64, p_angle AS _INTEGER64)
+FUNCTION VectorRotationGenerator__m_getListAtAngle_4__pIIOO__xint_int_BasicArrayList_Angle&& (this AS _INTEGER64, p_width AS _INTEGER64, p_height AS _INTEGER64, p_pointBasicArrayList AS _INTEGER64, p_angle AS _INTEGER64)
     DIM l_width AS _INTEGER64
     DIM l_height AS _INTEGER64
     DIM l_pointBasicArrayList AS _INTEGER64
@@ -205,32 +205,32 @@ FUNCTION VectorRotationGenerator__m_getListAtAngle_4__pIIOO&& (this AS _INTEGER6
     l_angle = p_angle
         l_graphicsPipe = BasicGraphicsPipeline__new_1((l_pointBasicArrayList))
         IF (jexc <> 0) THEN
-            VectorRotationGenerator__m_getListAtAngle_4__pIIOO = 0
+            VectorRotationGenerator__m_getListAtAngle_4__pIIOO__xint_int_BasicArrayList_Angle = 0
             EXIT FUNCTION
         END IF
         jdis = jm_createMatrix_0((l_graphicsPipe))
         IF (jexc <> 0) THEN
-            VectorRotationGenerator__m_getListAtAngle_4__pIIOO = 0
+            VectorRotationGenerator__m_getListAtAngle_4__pIIOO__xint_int_BasicArrayList_Angle = 0
             EXIT FUNCTION
         END IF
         jdis = jm_translate_2__hII((l_graphicsPipe), ji((0 - (jishr((l_width), 1)))), ji((0 - (jishr((l_height), 1)))))
         IF (jexc <> 0) THEN
-            VectorRotationGenerator__m_getListAtAngle_4__pIIOO = 0
+            VectorRotationGenerator__m_getListAtAngle_4__pIIOO__xint_int_BasicArrayList_Angle = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_rotateToAngle_1__hO((l_graphicsPipe), (l_angle))
+        jdis = jm_rotateToAngle_1__hO__xAngle((l_graphicsPipe), (l_angle))
         IF (jexc <> 0) THEN
-            VectorRotationGenerator__m_getListAtAngle_4__pIIOO = 0
+            VectorRotationGenerator__m_getListAtAngle_4__pIIOO__xint_int_BasicArrayList_Angle = 0
             EXIT FUNCTION
         END IF
         jdis = jm_translate_2__hII((l_graphicsPipe), (jishr((l_width), 1)), (jishr((l_height), 1)))
         IF (jexc <> 0) THEN
-            VectorRotationGenerator__m_getListAtAngle_4__pIIOO = 0
+            VectorRotationGenerator__m_getListAtAngle_4__pIIOO__xint_int_BasicArrayList_Angle = 0
             EXIT FUNCTION
         END IF
-        VectorRotationGenerator__m_getListAtAngle_4__pIIOO = jm_getMatrix_0((l_graphicsPipe))
+        VectorRotationGenerator__m_getListAtAngle_4__pIIOO__xint_int_BasicArrayList_Angle = jm_getMatrix_0((l_graphicsPipe))
         EXIT FUNCTION
-    VectorRotationGenerator__m_getListAtAngle_4__pIIOO = 0
+    VectorRotationGenerator__m_getListAtAngle_4__pIIOO__xint_int_BasicArrayList_Angle = 0
     EXIT FUNCTION
 END FUNCTION
 

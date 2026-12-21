@@ -83,7 +83,7 @@ FUNCTION CategoryProperties__init_b_1&& (this AS _INTEGER64, p_node AS _INTEGER6
         EXIT FUNCTION
     END IF
     jdis = CategoryProperties__initFields((this))
-        jdis = CategoryProperties__uset_category((this), CategoryUtil__s_getNameFromNode_1__hO((l_node)))
+        jdis = CategoryProperties__uset_category((this), CategoryUtil__s_getNameFromNode_1__hO__xNode((l_node)))
         IF (jexc <> 0) THEN
             CategoryProperties__init_b_1 = 0
             EXIT FUNCTION
@@ -156,7 +156,7 @@ FUNCTION CategoryProperties__m_getValue_0&& (this AS _INTEGER64)
     CategoryProperties__m_getValue_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CategoryProperties__m_getPath_1__pO&& (this AS _INTEGER64, p_categoryHierarchyInterface AS _INTEGER64)
+FUNCTION CategoryProperties__m_getPath_1__pO__xCategoryHierarchyInterface&& (this AS _INTEGER64, p_categoryHierarchyInterface AS _INTEGER64)
     DIM l_categoryHierarchyInterface AS _INTEGER64
     DIM l_abPathData AS _INTEGER64
     DIM l_pathStringBuffer AS _INTEGER64
@@ -169,22 +169,22 @@ FUNCTION CategoryProperties__m_getPath_1__pO&& (this AS _INTEGER64, p_categoryHi
     l_categoryHierarchyInterface = p_categoryHierarchyInterface
         l_abPathData = AbPathData__s_getInstance_0
         IF (jexc <> 0) THEN
-            CategoryProperties__m_getPath_1__pO = 0
+            CategoryProperties__m_getPath_1__pO__xCategoryHierarchyInterface = 0
             EXIT FUNCTION
         END IF
         l_pathStringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            CategoryProperties__m_getPath_1__pO = 0
+            CategoryProperties__m_getPath_1__pO__xCategoryHierarchyInterface = 0
             EXIT FUNCTION
         END IF
         l_list = BasicArrayListD__new_0
         IF (jexc <> 0) THEN
-            CategoryProperties__m_getPath_1__pO = 0
+            CategoryProperties__m_getPath_1__pO__xCategoryHierarchyInterface = 0
             EXIT FUNCTION
         END IF
         l_nextParentCategoryInterface = jm_getParent_0((l_categoryHierarchyInterface))
         IF (jexc <> 0) THEN
-            CategoryProperties__m_getPath_1__pO = 0
+            CategoryProperties__m_getPath_1__pO__xCategoryHierarchyInterface = 0
             EXIT FUNCTION
         END IF
         IF (this <> jm_getProperties_0((l_nextParentCategoryInterface))) THEN
@@ -224,23 +224,23 @@ FUNCTION CategoryProperties__m_getPath_1__pO&& (this AS _INTEGER64, p_categoryHi
                 END IF
             LOOP
             IF (jexc <> 0) THEN
-                CategoryProperties__m_getPath_1__pO = 0
+                CategoryProperties__m_getPath_1__pO__xCategoryHierarchyInterface = 0
                 EXIT FUNCTION
             END IF
         END IF
         jdis = jm_delete_2__hII((l_pathStringBuffer), 0, jm_length_0((l_pathStringBuffer)))
         IF (jexc <> 0) THEN
-            CategoryProperties__m_getPath_1__pO = 0
+            CategoryProperties__m_getPath_1__pO__xCategoryHierarchyInterface = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1(jm_append_1__hS((l_pathStringBuffer), jgetf_SEPARATOR((l_abPathData))), jr_strOf(jm_getValue_0((this))))
         IF (jexc <> 0) THEN
-            CategoryProperties__m_getPath_1__pO = 0
+            CategoryProperties__m_getPath_1__pO__xCategoryHierarchyInterface = 0
             EXIT FUNCTION
         END IF
         l_size = jm_size_0((l_list))
         IF (jexc <> 0) THEN
-            CategoryProperties__m_getPath_1__pO = 0
+            CategoryProperties__m_getPath_1__pO__xCategoryHierarchyInterface = 0
             EXIT FUNCTION
         END IF
         
@@ -260,24 +260,24 @@ FUNCTION CategoryProperties__m_getPath_1__pO&& (this AS _INTEGER64, p_categoryHi
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            CategoryProperties__m_getPath_1__pO = 0
+            CategoryProperties__m_getPath_1__pO__xCategoryHierarchyInterface = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_pathStringBuffer), jgetf_SEPARATOR((l_abPathData)))
         IF (jexc <> 0) THEN
-            CategoryProperties__m_getPath_1__pO = 0
+            CategoryProperties__m_getPath_1__pO__xCategoryHierarchyInterface = 0
             EXIT FUNCTION
         END IF
         IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
             jdis = jm_putF_3__hSOS(CategoryProperties__uget_logUtil((this)), jr_concat(jr_str("path = "), jm_toString_0((l_pathStringBuffer))), (this), jr_str("getPath"))
             IF (jexc <> 0) THEN
-                CategoryProperties__m_getPath_1__pO = 0
+                CategoryProperties__m_getPath_1__pO__xCategoryHierarchyInterface = 0
                 EXIT FUNCTION
             END IF
         END IF
-        CategoryProperties__m_getPath_1__pO = AbPath__new_2(jm_toString_0((l_pathStringBuffer)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
+        CategoryProperties__m_getPath_1__pO__xCategoryHierarchyInterface = AbPath__new_2(jm_toString_0((l_pathStringBuffer)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
         EXIT FUNCTION
-    CategoryProperties__m_getPath_1__pO = 0
+    CategoryProperties__m_getPath_1__pO__xCategoryHierarchyInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CategoryProperties__m_getFileName_0&& (this AS _INTEGER64)
@@ -353,12 +353,12 @@ FUNCTION CategoryProperties__m_toValidationInfoDoc_0&& (this AS _INTEGER64)
     CategoryProperties__m_toValidationInfoDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CategoryProperties__m_toValidationInfoNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION CategoryProperties__m_toValidationInfoNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-        CategoryProperties__m_toValidationInfoNode_1__pO = 0
+        CategoryProperties__m_toValidationInfoNode_1__pO__xDocument = 0
         EXIT FUNCTION
-    CategoryProperties__m_toValidationInfoNode_1__pO = 0
+    CategoryProperties__m_toValidationInfoNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CategoryProperties__m_validationInfo_0&& (this AS _INTEGER64)

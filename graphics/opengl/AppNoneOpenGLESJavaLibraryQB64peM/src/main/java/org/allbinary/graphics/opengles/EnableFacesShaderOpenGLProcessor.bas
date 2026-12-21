@@ -58,12 +58,12 @@ FUNCTION EnableFacesShaderOpenGLProcessor__new_0&&
     EnableFacesShaderOpenGLProcessor__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION EnableFacesShaderOpenGLProcessor__m_process_2__pOO&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_anyType AS _INTEGER64)
+FUNCTION EnableFacesShaderOpenGLProcessor__m_process_2__pOO__xGL10_Any&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     DIM l_anyType AS _INTEGER64
     l_gl = p_gl
     l_anyType = p_anyType
-    EnableFacesShaderOpenGLProcessor__m_process_2__pOO = 0
+    EnableFacesShaderOpenGLProcessor__m_process_2__pOO__xGL10_Any = 0
     EXIT FUNCTION
 END FUNCTION
 

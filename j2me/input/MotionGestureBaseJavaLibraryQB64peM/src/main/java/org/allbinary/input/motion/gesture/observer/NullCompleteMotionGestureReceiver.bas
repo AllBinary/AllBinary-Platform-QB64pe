@@ -69,10 +69,10 @@ FUNCTION NullCompleteMotionGestureReceiver__new_0&&
     NullCompleteMotionGestureReceiver__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NullCompleteMotionGestureReceiver__m_onMotionGestureCompleted_1__pO&& (this AS _INTEGER64, p_list AS _INTEGER64)
+FUNCTION NullCompleteMotionGestureReceiver__m_onMotionGestureCompleted_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_list AS _INTEGER64)
     DIM l_list AS _INTEGER64
     l_list = p_list
-    NullCompleteMotionGestureReceiver__m_onMotionGestureCompleted_1__pO = 0
+    NullCompleteMotionGestureReceiver__m_onMotionGestureCompleted_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
 

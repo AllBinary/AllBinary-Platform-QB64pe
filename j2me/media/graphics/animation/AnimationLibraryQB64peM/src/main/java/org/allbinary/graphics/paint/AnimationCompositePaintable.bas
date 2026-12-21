@@ -56,26 +56,26 @@ FUNCTION AnimationCompositePaintable__new_1&& (p_animationInterface AS _INTEGER6
     AnimationCompositePaintable__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AnimationCompositePaintable__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION AnimationCompositePaintable__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-        jdis = jm_paintXY_3__hOII(AnimationCompositePaintable__uget_animationInterface((this)), (l_graphics), 0, 0)
+        jdis = jm_paintXY_3__hOII__xGraphics_int_int(AnimationCompositePaintable__uget_animationInterface((this)), (l_graphics), 0, 0)
         IF (jexc <> 0) THEN
-            AnimationCompositePaintable__m_paint_1__pO = 0
+            AnimationCompositePaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    AnimationCompositePaintable__m_paint_1__pO = 0
+    AnimationCompositePaintable__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AnimationCompositePaintable__m_paintThreed_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION AnimationCompositePaintable__m_paintThreed_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-        jdis = jm_paintThreedXYZ_4__hOIII(AnimationCompositePaintable__uget_animationInterface((this)), (l_graphics), 0, 0, 0)
+        jdis = jm_paintThreedXYZ_4__hOIII__xGraphics_int_int_int(AnimationCompositePaintable__uget_animationInterface((this)), (l_graphics), 0, 0, 0)
         IF (jexc <> 0) THEN
-            AnimationCompositePaintable__m_paintThreed_1__pO = 0
+            AnimationCompositePaintable__m_paintThreed_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    AnimationCompositePaintable__m_paintThreed_1__pO = 0
+    AnimationCompositePaintable__m_paintThreed_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 

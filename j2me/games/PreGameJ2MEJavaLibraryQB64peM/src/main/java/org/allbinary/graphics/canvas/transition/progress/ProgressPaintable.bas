@@ -56,15 +56,15 @@ FUNCTION ProgressPaintable__new_1&& (p_progressCanvas AS _INTEGER64)
     ProgressPaintable__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ProgressPaintable__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION ProgressPaintable__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-        jdis = jm_paint2_1__hO(ProgressPaintable__uget_progressCanvas((this)), (l_graphics))
+        jdis = jm_paint2_1__hO__xGraphics(ProgressPaintable__uget_progressCanvas((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            ProgressPaintable__m_paint_1__pO = 0
+            ProgressPaintable__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    ProgressPaintable__m_paint_1__pO = 0
+    ProgressPaintable__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 

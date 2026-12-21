@@ -78,7 +78,7 @@ FUNCTION TransformGeneratorUtil__new_0&&
     TransformGeneratorUtil__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TransformGeneratorUtil__m_generate_3__pOOO&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_transformInfoInterface AS _INTEGER64, p_ownerTransformInfoInterface AS _INTEGER64)
+FUNCTION TransformGeneratorUtil__m_generate_3__pOOO__xAbeClientInformationInterface_TransformInfoInterface_TransformInfoInterface&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_transformInfoInterface AS _INTEGER64, p_ownerTransformInfoInterface AS _INTEGER64)
     DIM l_abeClientInformation AS _INTEGER64
     DIM l_transformInfoInterface AS _INTEGER64
     DIM l_ownerTransformInfoInterface AS _INTEGER64
@@ -97,7 +97,7 @@ FUNCTION TransformGeneratorUtil__m_generate_3__pOOO&& (this AS _INTEGER64, p_abe
                     EXIT DO
                 END IF
             END IF
-            l_componentInterface = jm_getInstance_3__hOSO(TransformFactory__s_getInstance_0, (l_abeClientInformation), jm_getName_0((l_transformInfoInterface)), (l_ownerTransformInfoInterface))
+            l_componentInterface = jm_getInstance_3__hOSO__xAbeClientInformationInterface_String_TransformInfoInterface(TransformFactory__s_getInstance_0, (l_abeClientInformation), jm_getName_0((l_transformInfoInterface)), (l_ownerTransformInfoInterface))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -136,24 +136,24 @@ FUNCTION TransformGeneratorUtil__m_generate_3__pOOO&& (this AS _INTEGER64, p_abe
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(TransformGeneratorUtil__uget_logUtil((this)), jr_str("Failed to generate a view"), (this), jr_str("generate()"), (l_e))
                 IF (jexc <> 0) THEN
-                    TransformGeneratorUtil__m_generate_3__pOOO = 0
+                    TransformGeneratorUtil__m_generate_3__pOOO__xAbeClientInformationInterface_TransformInfoInterface_TransformInfoInterface = 0
                     EXIT FUNCTION
                 END IF
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
-                TransformGeneratorUtil__m_generate_3__pOOO = 0
+                TransformGeneratorUtil__m_generate_3__pOOO__xAbeClientInformationInterface_TransformInfoInterface_TransformInfoInterface = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            TransformGeneratorUtil__m_generate_3__pOOO = 0
+            TransformGeneratorUtil__m_generate_3__pOOO__xAbeClientInformationInterface_TransformInfoInterface_TransformInfoInterface = 0
             EXIT FUNCTION
         END IF
-    TransformGeneratorUtil__m_generate_3__pOOO = 0
+    TransformGeneratorUtil__m_generate_3__pOOO__xAbeClientInformationInterface_TransformInfoInterface_TransformInfoInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TransformGeneratorUtil__m_generate_3__pOOO&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_transformInfoDomNode AS _INTEGER64, p_ownerTransformInfoInterface AS _INTEGER64)
+FUNCTION TransformGeneratorUtil__m_generate_3__pOOO__xAbeClientInformationInterface_TransformInfoDomNode_TransformInfoInterface&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_transformInfoDomNode AS _INTEGER64, p_ownerTransformInfoInterface AS _INTEGER64)
     DIM l_abeClientInformation AS _INTEGER64
     DIM l_transformInfoDomNode AS _INTEGER64
     DIM l_ownerTransformInfoInterface AS _INTEGER64
@@ -162,10 +162,10 @@ FUNCTION TransformGeneratorUtil__m_generate_3__pOOO&& (this AS _INTEGER64, p_abe
     l_ownerTransformInfoInterface = p_ownerTransformInfoInterface
         jdis = jm_generate_3__hOUO((this), (l_abeClientInformation), jm_getTransformInfoInterface_0((l_transformInfoDomNode)), (l_ownerTransformInfoInterface))
         IF (jexc <> 0) THEN
-            TransformGeneratorUtil__m_generate_3__pOOO = 0
+            TransformGeneratorUtil__m_generate_3__pOOO__xAbeClientInformationInterface_TransformInfoDomNode_TransformInfoInterface = 0
             EXIT FUNCTION
         END IF
-    TransformGeneratorUtil__m_generate_3__pOOO = 0
+    TransformGeneratorUtil__m_generate_3__pOOO__xAbeClientInformationInterface_TransformInfoDomNode_TransformInfoInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

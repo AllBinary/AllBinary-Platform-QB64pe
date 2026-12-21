@@ -103,32 +103,32 @@ FUNCTION BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_init_1__pI&& (
     BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_init_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_initImageCache_2__pOI&& (this AS _INTEGER64, p_imageCache AS _INTEGER64, p_level AS _INTEGER64)
+FUNCTION BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_initImageCache_2__pOI__xImageCache_int&& (this AS _INTEGER64, p_imageCache AS _INTEGER64, p_level AS _INTEGER64)
     DIM l_imageCache AS _INTEGER64
     DIM l_level AS _INTEGER64
     l_imageCache = p_imageCache
     l_level = p_level
-    BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_initImageCache_2__pOI = 0
+    BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_initImageCache_2__pOI__xImageCache_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_add_2__pSO&& (this AS _INTEGER64, p_resource AS _INTEGER64, p_animationInterfaceFactoryInterface AS _INTEGER64)
+FUNCTION BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_add_2__pSO__xString_BasicAnimationInterfaceFactoryInterface&& (this AS _INTEGER64, p_resource AS _INTEGER64, p_animationInterfaceFactoryInterface AS _INTEGER64)
     DIM l_resource AS _INTEGER64
     DIM l_animationInterfaceFactoryInterface AS _INTEGER64
     l_resource = p_resource
     l_animationInterfaceFactoryInterface = p_animationInterfaceFactoryInterface
-        IF (jm_containsKey_1__hO(BaseResourceAnimationInterfaceFactoryInterfaceFactory__uget_hashtable((this)), (l_resource)) <> 0) THEN
+        IF (jm_containsKey_1__hO__xAny(BaseResourceAnimationInterfaceFactoryInterfaceFactory__uget_hashtable((this)), (l_resource)) <> 0) THEN
             jdis = jthrow(Exception__new_1(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("Resource Already Created: ")), (l_resource)))))
             IF (jexc <> 0) THEN
-                BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_add_2__pSO = 0
+                BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_add_2__pSO__xString_BasicAnimationInterfaceFactoryInterface = 0
                 EXIT FUNCTION
             END IF
         END IF
-        jdis = jm_put_2__hSO(BaseResourceAnimationInterfaceFactoryInterfaceFactory__uget_hashtable((this)), (l_resource), (l_animationInterfaceFactoryInterface))
+        jdis = jm_put_2__hSO__xString_BasicAnimationInterfaceFactoryInterface(BaseResourceAnimationInterfaceFactoryInterfaceFactory__uget_hashtable((this)), (l_resource), (l_animationInterfaceFactoryInterface))
         IF (jexc <> 0) THEN
-            BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_add_2__pSO = 0
+            BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_add_2__pSO__xString_BasicAnimationInterfaceFactoryInterface = 0
             EXIT FUNCTION
         END IF
-    BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_add_2__pSO = 0
+    BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_add_2__pSO__xString_BasicAnimationInterfaceFactoryInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_getBasicAnimationInterfaceFactoryInstance_1__pS&& (this AS _INTEGER64, p_resource AS _INTEGER64)
@@ -167,17 +167,17 @@ FUNCTION BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_getRectangle_1
     BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_getRectangle_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_addRectangle_2__pSO&& (this AS _INTEGER64, p_resource AS _INTEGER64, p_rectangle AS _INTEGER64)
+FUNCTION BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_addRectangle_2__pSO__xString_Rectangle&& (this AS _INTEGER64, p_resource AS _INTEGER64, p_rectangle AS _INTEGER64)
     DIM l_resource AS _INTEGER64
     DIM l_rectangle AS _INTEGER64
     l_resource = p_resource
     l_rectangle = p_rectangle
-        jdis = jm_put_2__hSO(BaseResourceAnimationInterfaceFactoryInterfaceFactory__uget_rectangleHashtable((this)), (l_resource), (l_rectangle))
+        jdis = jm_put_2__hSO__xString_Rectangle(BaseResourceAnimationInterfaceFactoryInterfaceFactory__uget_rectangleHashtable((this)), (l_resource), (l_rectangle))
         IF (jexc <> 0) THEN
-            BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_addRectangle_2__pSO = 0
+            BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_addRectangle_2__pSO__xString_Rectangle = 0
             EXIT FUNCTION
         END IF
-    BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_addRectangle_2__pSO = 0
+    BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_addRectangle_2__pSO__xString_Rectangle = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_getRectangleArrayOfArrays_1__pS&& (this AS _INTEGER64, p_resource AS _INTEGER64)
@@ -201,17 +201,17 @@ FUNCTION BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_getRectangleAr
     BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_getRectangleArrayOfArrays_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_addRectangleArrayOfArrays_2__pSA&& (this AS _INTEGER64, p_resource AS _INTEGER64, p_rectangleArrayOfArrays AS _INTEGER64)
+FUNCTION BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_addRectangleArrayOfArrays_2__pSA__xString_RectangleAA&& (this AS _INTEGER64, p_resource AS _INTEGER64, p_rectangleArrayOfArrays AS _INTEGER64)
     DIM l_resource AS _INTEGER64
     DIM l_rectangleArrayOfArrays AS _INTEGER64
     l_resource = p_resource
     l_rectangleArrayOfArrays = p_rectangleArrayOfArrays
-        jdis = jm_put_2__hSA(BaseResourceAnimationInterfaceFactoryInterfaceFactory__uget_rectangleArrayOfArraysHashtable((this)), (l_resource), (l_rectangleArrayOfArrays))
+        jdis = jm_put_2__hSA__xString_RectangleAA(BaseResourceAnimationInterfaceFactoryInterfaceFactory__uget_rectangleArrayOfArraysHashtable((this)), (l_resource), (l_rectangleArrayOfArrays))
         IF (jexc <> 0) THEN
-            BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_addRectangleArrayOfArrays_2__pSA = 0
+            BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_addRectangleArrayOfArrays_2__pSA__xString_RectangleAA = 0
             EXIT FUNCTION
         END IF
-    BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_addRectangleArrayOfArrays_2__pSA = 0
+    BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_addRectangleArrayOfArrays_2__pSA__xString_RectangleAA = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BaseResourceAnimationInterfaceFactoryInterfaceFactory__m_isFeature_0&& (this AS _INTEGER64)

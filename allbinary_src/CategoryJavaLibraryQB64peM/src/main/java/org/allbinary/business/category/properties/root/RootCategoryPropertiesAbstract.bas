@@ -86,15 +86,15 @@ FUNCTION RootCategoryPropertiesAbstract__m_setValue_1__pS&& (this AS _INTEGER64,
     RootCategoryPropertiesAbstract__m_setValue_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RootCategoryPropertiesAbstract__m_setRootFilePath_1__pO&& (this AS _INTEGER64, p_value AS _INTEGER64)
+FUNCTION RootCategoryPropertiesAbstract__m_setRootFilePath_1__pO__xAbPath&& (this AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     l_value = p_value
         jdis = jthrow(RuntimeException__new_0)
         IF (jexc <> 0) THEN
-            RootCategoryPropertiesAbstract__m_setRootFilePath_1__pO = 0
+            RootCategoryPropertiesAbstract__m_setRootFilePath_1__pO__xAbPath = 0
             EXIT FUNCTION
         END IF
-    RootCategoryPropertiesAbstract__m_setRootFilePath_1__pO = 0
+    RootCategoryPropertiesAbstract__m_setRootFilePath_1__pO__xAbPath = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RootCategoryPropertiesAbstract__m_setRootFilePath_1__pS&& (this AS _INTEGER64, p_value AS _INTEGER64)
@@ -135,23 +135,23 @@ FUNCTION RootCategoryPropertiesAbstract__m_isRoot_0&& (this AS _INTEGER64)
     RootCategoryPropertiesAbstract__m_isRoot_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RootCategoryPropertiesAbstract__m_getWebAppPath_1__pO&& (this AS _INTEGER64, p_categoryHierarchyInterface AS _INTEGER64)
+FUNCTION RootCategoryPropertiesAbstract__m_getWebAppPath_1__pO__xCategoryHierarchyInterface&& (this AS _INTEGER64, p_categoryHierarchyInterface AS _INTEGER64)
     DIM l_categoryHierarchyInterface AS _INTEGER64
     l_categoryHierarchyInterface = p_categoryHierarchyInterface
         jdis = jthrow(Exception__new_1(jr_str("Not Root")))
         IF (jexc <> 0) THEN
-            RootCategoryPropertiesAbstract__m_getWebAppPath_1__pO = 0
+            RootCategoryPropertiesAbstract__m_getWebAppPath_1__pO__xCategoryHierarchyInterface = 0
             EXIT FUNCTION
         END IF
-    RootCategoryPropertiesAbstract__m_getWebAppPath_1__pO = 0
+    RootCategoryPropertiesAbstract__m_getWebAppPath_1__pO__xCategoryHierarchyInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RootCategoryPropertiesAbstract__m_getPath_1__pO&& (this AS _INTEGER64, p_categoryHierarchyInterface AS _INTEGER64)
+FUNCTION RootCategoryPropertiesAbstract__m_getPath_1__pO__xCategoryHierarchyInterface&& (this AS _INTEGER64, p_categoryHierarchyInterface AS _INTEGER64)
     DIM l_categoryHierarchyInterface AS _INTEGER64
     l_categoryHierarchyInterface = p_categoryHierarchyInterface
-        RootCategoryPropertiesAbstract__m_getPath_1__pO = AbPath__s_createAbPath_0
+        RootCategoryPropertiesAbstract__m_getPath_1__pO__xCategoryHierarchyInterface = AbPath__s_createAbPath_0
         EXIT FUNCTION
-    RootCategoryPropertiesAbstract__m_getPath_1__pO = 0
+    RootCategoryPropertiesAbstract__m_getPath_1__pO__xCategoryHierarchyInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RootCategoryPropertiesAbstract__m_getFileName_0&& (this AS _INTEGER64)
@@ -206,12 +206,12 @@ FUNCTION RootCategoryPropertiesAbstract__m_toValidationInfoDoc_0&& (this AS _INT
     RootCategoryPropertiesAbstract__m_toValidationInfoDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION RootCategoryPropertiesAbstract__m_toValidationInfoNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION RootCategoryPropertiesAbstract__m_toValidationInfoNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-        RootCategoryPropertiesAbstract__m_toValidationInfoNode_1__pO = 0
+        RootCategoryPropertiesAbstract__m_toValidationInfoNode_1__pO__xDocument = 0
         EXIT FUNCTION
-    RootCategoryPropertiesAbstract__m_toValidationInfoNode_1__pO = 0
+    RootCategoryPropertiesAbstract__m_toValidationInfoNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RootCategoryPropertiesAbstract__m_validationInfo_0&& (this AS _INTEGER64)

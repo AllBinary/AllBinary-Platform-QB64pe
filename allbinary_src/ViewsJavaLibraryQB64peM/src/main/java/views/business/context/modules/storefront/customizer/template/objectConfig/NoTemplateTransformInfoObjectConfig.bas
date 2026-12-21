@@ -124,7 +124,7 @@ FUNCTION NoTemplateTransformInfoObjectConfig__new_3&& (p_transformInfoInterface 
     NoTemplateTransformInfoObjectConfig__new_3 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION NoTemplateTransformInfoObjectConfig__m_generate_1__pO&& (this AS _INTEGER64, p_objectConfigDocument AS _INTEGER64)
+FUNCTION NoTemplateTransformInfoObjectConfig__m_generate_1__pO__xDocument&& (this AS _INTEGER64, p_objectConfigDocument AS _INTEGER64)
     DIM l_objectConfigDocument AS _INTEGER64
     DIM l_docString AS _INTEGER64
     DIM l_storeName AS _INTEGER64
@@ -135,78 +135,78 @@ FUNCTION NoTemplateTransformInfoObjectConfig__m_generate_1__pO&& (this AS _INTEG
     DIM l_replace AS _INTEGER64
     DIM l_newObjectConfigDocument AS _INTEGER64
     l_objectConfigDocument = p_objectConfigDocument
-        l_docString = XmlDocumentHelper__s_toString_1__hO((l_objectConfigDocument))
+        l_docString = XmlDocumentHelper__s_toString_1__hO__xDocument((l_objectConfigDocument))
         IF (jexc <> 0) THEN
-            NoTemplateTransformInfoObjectConfig__m_generate_1__pO = 0
+            NoTemplateTransformInfoObjectConfig__m_generate_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
             jdis = jm_putF_3__hSOS(NoTemplateTransformInfoObjectConfig__uget_logUtil((this)), jr_concat(jr_str("Initial ObjectConfig: "), (l_docString)), (this), jr_str("generate()"))
             IF (jexc <> 0) THEN
-                NoTemplateTransformInfoObjectConfig__m_generate_1__pO = 0
+                NoTemplateTransformInfoObjectConfig__m_generate_1__pO__xDocument = 0
                 EXIT FUNCTION
             END IF
         END IF
         l_storeName = jm_getStoreName_0(jm_getTransformInfoInterface_0((this)))
         IF (jexc <> 0) THEN
-            NoTemplateTransformInfoObjectConfig__m_generate_1__pO = 0
+            NoTemplateTransformInfoObjectConfig__m_generate_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_viewName = jm_getName_0(jm_getTransformInfoInterface_0((this)))
         IF (jexc <> 0) THEN
-            NoTemplateTransformInfoObjectConfig__m_generate_1__pO = 0
+            NoTemplateTransformInfoObjectConfig__m_generate_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0)
         IF (jexc <> 0) THEN
-            NoTemplateTransformInfoObjectConfig__m_generate_1__pO = 0
+            NoTemplateTransformInfoObjectConfig__m_generate_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_VARKEY = jgetf_VARKEY(TransformInfoObjectConfigData__s_getInstance_0)
         IF (jexc <> 0) THEN
-            NoTemplateTransformInfoObjectConfig__m_generate_1__pO = 0
+            NoTemplateTransformInfoObjectConfig__m_generate_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         jdis = jm_put_2__hSS((l_hashMap), jr_concat((l_VARKEY), jgetf_NAME(StoreFrontData__s_getInstance_0)), (l_storeName))
         IF (jexc <> 0) THEN
-            NoTemplateTransformInfoObjectConfig__m_generate_1__pO = 0
+            NoTemplateTransformInfoObjectConfig__m_generate_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         jdis = jm_put_2__hSS((l_hashMap), jr_concat((l_VARKEY), jgetf_OWNER(TransformInfoData__s_getInstance_0)), (l_viewName))
         IF (jexc <> 0) THEN
-            NoTemplateTransformInfoObjectConfig__m_generate_1__pO = 0
+            NoTemplateTransformInfoObjectConfig__m_generate_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_pageName = jm_getPageNameHack_2__hSS(TransformTemplateCustomizerUtil__s_getInstance_0, jm_getName_0(jm_getTransformInfoInterface_0((this))), jm_getStoreName_0(jm_getTransformInfoInterface_0((this))))
         IF (jexc <> 0) THEN
-            NoTemplateTransformInfoObjectConfig__m_generate_1__pO = 0
+            NoTemplateTransformInfoObjectConfig__m_generate_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         jdis = jm_put_2__hSS((l_hashMap), jr_concat((l_VARKEY), jgetf_PARTIAL(TransformInfoData__s_getInstance_0)), (l_pageName))
         IF (jexc <> 0) THEN
-            NoTemplateTransformInfoObjectConfig__m_generate_1__pO = 0
+            NoTemplateTransformInfoObjectConfig__m_generate_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_replace = Replace__new_1((l_hashMap))
         IF (jexc <> 0) THEN
-            NoTemplateTransformInfoObjectConfig__m_generate_1__pO = 0
+            NoTemplateTransformInfoObjectConfig__m_generate_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         l_newObjectConfigDocument = DomDocumentHelper__s_create_1__hS(jm_all_1__hS((l_replace), (l_docString)))
         IF (jexc <> 0) THEN
-            NoTemplateTransformInfoObjectConfig__m_generate_1__pO = 0
+            NoTemplateTransformInfoObjectConfig__m_generate_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_putF_3__hSOS(NoTemplateTransformInfoObjectConfig__uget_logUtil((this)), jr_concat(jr_str("Final ObjectConfig: "), XmlDocumentHelper__s_toString_1__hO((l_newObjectConfigDocument))), (this), jr_str("generate()"))
+            jdis = jm_putF_3__hSOS(NoTemplateTransformInfoObjectConfig__uget_logUtil((this)), jr_concat(jr_str("Final ObjectConfig: "), XmlDocumentHelper__s_toString_1__hO__xDocument((l_newObjectConfigDocument))), (this), jr_str("generate()"))
             IF (jexc <> 0) THEN
-                NoTemplateTransformInfoObjectConfig__m_generate_1__pO = 0
+                NoTemplateTransformInfoObjectConfig__m_generate_1__pO__xDocument = 0
                 EXIT FUNCTION
             END IF
         END IF
-        NoTemplateTransformInfoObjectConfig__m_generate_1__pO = l_newObjectConfigDocument
+        NoTemplateTransformInfoObjectConfig__m_generate_1__pO__xDocument = l_newObjectConfigDocument
         EXIT FUNCTION
-    NoTemplateTransformInfoObjectConfig__m_generate_1__pO = 0
+    NoTemplateTransformInfoObjectConfig__m_generate_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 

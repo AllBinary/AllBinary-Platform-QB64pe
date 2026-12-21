@@ -58,7 +58,7 @@ FUNCTION GenericModuleConfigurationJPanel__init_0&& (this AS _INTEGER64)
             GenericModuleConfigurationJPanel__init_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setGenericProfiles_1__hO((this), GenericProfiles__new_1(GenericProfiles__sget_DEFAULT_FILE))
+        jdis = jm_setGenericProfiles_1__hO__xGenericProfiles((this), GenericProfiles__new_1(GenericProfiles__sget_DEFAULT_FILE))
         IF (jexc <> 0) THEN
             GenericModuleConfigurationJPanel__init_0 = 0
             EXIT FUNCTION
@@ -188,7 +188,7 @@ FUNCTION GenericModuleConfigurationJPanel__m_initComponents_0&& (this AS _INTEGE
             GenericModuleConfigurationJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setMinimumSize_1__hO(GenericModuleConfigurationJPanel__uget_newProfileJDialog((this)), Dimension__new_2(250, 150))
+        jdis = jm_setMinimumSize_1__hO__xDimension(GenericModuleConfigurationJPanel__uget_newProfileJDialog((this)), Dimension__new_2(250, 150))
         IF (jexc <> 0) THEN
             GenericModuleConfigurationJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -203,7 +203,7 @@ FUNCTION GenericModuleConfigurationJPanel__m_initComponents_0&& (this AS _INTEGE
             GenericModuleConfigurationJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addActionListener_1__hO(GenericModuleConfigurationJPanel__uget_okNewProfileJButton((this)), GenericModuleConfigurationJPanel_1__new_1((this)))
+        jdis = jm_addActionListener_1__hO__xActionListener(GenericModuleConfigurationJPanel__uget_okNewProfileJButton((this)), GenericModuleConfigurationJPanel_1__new_1((this)))
         IF (jexc <> 0) THEN
             GenericModuleConfigurationJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -218,32 +218,32 @@ FUNCTION GenericModuleConfigurationJPanel__m_initComponents_0&& (this AS _INTEGE
             GenericModuleConfigurationJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setLayout_1__hO(jm_getContentPane_0(GenericModuleConfigurationJPanel__uget_newProfileJDialog((this))), (l_newProfileJDialogLayout))
+        jdis = jm_setLayout_1__hO__xGroupLayout(jm_getContentPane_0(GenericModuleConfigurationJPanel__uget_newProfileJDialog((this))), (l_newProfileJDialogLayout))
         IF (jexc <> 0) THEN
             GenericModuleConfigurationJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setHorizontalGroup_1__hU((l_newProfileJDialogLayout), jm_addGroup_1__hU(jm_createParallelGroup_1__hU((l_newProfileJDialogLayout), jgetf_LEADING(GroupLayout__sget_Alignment)), jm_addContainerGap_2__hII(jm_addGroup_1__hU(jm_createSequentialGroup_0((l_newProfileJDialogLayout)), jm_addGroup_1__hU(jm_addGroup_1__hU(jm_addGroup_1__hU(jm_createParallelGroup_1__hU((l_newProfileJDialogLayout), jgetf_LEADING(GroupLayout__sget_Alignment)), jm_addComponent_1__hO(jm_addGap_3__hIII(jm_createSequentialGroup_0((l_newProfileJDialogLayout)), 80, 80, 80), GenericModuleConfigurationJPanel__uget_newProfileNameJLabel((this)))), jm_addComponent_4__hOUIU(jm_addGap_3__hIII(jm_createSequentialGroup_0((l_newProfileJDialogLayout)), 30, 30, 30), GenericModuleConfigurationJPanel__uget_newProfileNameJTextField((this)), GroupLayout__sget_PREFERRED_SIZE, 180, GroupLayout__sget_PREFERRED_SIZE)), jm_addComponent_1__hO(jm_addGap_3__hIII(jm_createSequentialGroup_0((l_newProfileJDialogLayout)), 100, 100, 100), GenericModuleConfigurationJPanel__uget_okNewProfileJButton((this))))), 35, Short__sget_MAX_VALUE)))
+        jdis = jm_setHorizontalGroup_1__hU((l_newProfileJDialogLayout), jm_addGroup_1__hU(jm_createParallelGroup_1__hU((l_newProfileJDialogLayout), jgetf_LEADING(GroupLayout__sget_Alignment)), jm_addContainerGap_2__hII(jm_addGroup_1__hU(jm_createSequentialGroup_0((l_newProfileJDialogLayout)), jm_addGroup_1__hU(jm_addGroup_1__hU(jm_addGroup_1__hU(jm_createParallelGroup_1__hU((l_newProfileJDialogLayout), jgetf_LEADING(GroupLayout__sget_Alignment)), jm_addComponent_1__hO__xJLabel(jm_addGap_3__hIII(jm_createSequentialGroup_0((l_newProfileJDialogLayout)), 80, 80, 80), GenericModuleConfigurationJPanel__uget_newProfileNameJLabel((this)))), jm_addComponent_4__hOUIU(jm_addGap_3__hIII(jm_createSequentialGroup_0((l_newProfileJDialogLayout)), 30, 30, 30), GenericModuleConfigurationJPanel__uget_newProfileNameJTextField((this)), GroupLayout__sget_PREFERRED_SIZE, 180, GroupLayout__sget_PREFERRED_SIZE)), jm_addComponent_1__hO__xJButton(jm_addGap_3__hIII(jm_createSequentialGroup_0((l_newProfileJDialogLayout)), 100, 100, 100), GenericModuleConfigurationJPanel__uget_okNewProfileJButton((this))))), 35, Short__sget_MAX_VALUE)))
         IF (jexc <> 0) THEN
             GenericModuleConfigurationJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setVerticalGroup_1__hU((l_newProfileJDialogLayout), jm_addGroup_1__hU(jm_createParallelGroup_1__hU((l_newProfileJDialogLayout), jgetf_LEADING(GroupLayout__sget_Alignment)), jm_addComponent_1__hO(jm_addGap_3__hIII(jm_addComponent_4__hOUUU(jm_addGap_3__hIII(jm_addComponent_1__hO(jm_addGap_3__hIII(jm_createSequentialGroup_0((l_newProfileJDialogLayout)), 10, 10, 10), GenericModuleConfigurationJPanel__uget_newProfileNameJLabel((this))), 16, 16, 16), GenericModuleConfigurationJPanel__uget_newProfileNameJTextField((this)), GroupLayout__sget_PREFERRED_SIZE, GroupLayout__sget_DEFAULT_SIZE, GroupLayout__sget_PREFERRED_SIZE), 20, 20, 20), GenericModuleConfigurationJPanel__uget_okNewProfileJButton((this)))))
+        jdis = jm_setVerticalGroup_1__hU((l_newProfileJDialogLayout), jm_addGroup_1__hU(jm_createParallelGroup_1__hU((l_newProfileJDialogLayout), jgetf_LEADING(GroupLayout__sget_Alignment)), jm_addComponent_1__hO__xJButton(jm_addGap_3__hIII(jm_addComponent_4__hOUUU(jm_addGap_3__hIII(jm_addComponent_1__hO__xJLabel(jm_addGap_3__hIII(jm_createSequentialGroup_0((l_newProfileJDialogLayout)), 10, 10, 10), GenericModuleConfigurationJPanel__uget_newProfileNameJLabel((this))), 16, 16, 16), GenericModuleConfigurationJPanel__uget_newProfileNameJTextField((this)), GroupLayout__sget_PREFERRED_SIZE, GroupLayout__sget_DEFAULT_SIZE, GroupLayout__sget_PREFERRED_SIZE), 20, 20, 20), GenericModuleConfigurationJPanel__uget_okNewProfileJButton((this)))))
         IF (jexc <> 0) THEN
             GenericModuleConfigurationJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = GenericModuleConfigurationJPanel__u_setLayout_1__hO((this), GridLayout__new_2(1, 0))
+        jdis = GenericModuleConfigurationJPanel__u_setLayout_1__hO__xGridLayout((this), GridLayout__new_2(1, 0))
         IF (jexc <> 0) THEN
             GenericModuleConfigurationJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = GenericModuleConfigurationJPanel__u_setMinimumSize_1__hO((this), Dimension__new_2(400, 300))
+        jdis = GenericModuleConfigurationJPanel__u_setMinimumSize_1__hO__xDimension((this), Dimension__new_2(400, 300))
         IF (jexc <> 0) THEN
             GenericModuleConfigurationJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = GenericModuleConfigurationJPanel__u_setPreferredSize_1__hO((this), Dimension__new_2(700, 700))
+        jdis = GenericModuleConfigurationJPanel__u_setPreferredSize_1__hO__xDimension((this), Dimension__new_2(700, 700))
         IF (jexc <> 0) THEN
             GenericModuleConfigurationJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -253,22 +253,22 @@ FUNCTION GenericModuleConfigurationJPanel__m_initComponents_0&& (this AS _INTEGE
             GenericModuleConfigurationJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setMinimumSize_1__hO(GenericModuleConfigurationJPanel__uget_genericJTabbedPane((this)), Dimension__new_2(800, 600))
+        jdis = jm_setMinimumSize_1__hO__xDimension(GenericModuleConfigurationJPanel__uget_genericJTabbedPane((this)), Dimension__new_2(800, 600))
         IF (jexc <> 0) THEN
             GenericModuleConfigurationJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setMinimumSize_1__hO(GenericModuleConfigurationJPanel__uget_genericProfilesJPanel((this)), Dimension__new_2(400, 300))
+        jdis = jm_setMinimumSize_1__hO__xDimension(GenericModuleConfigurationJPanel__uget_genericProfilesJPanel((this)), Dimension__new_2(400, 300))
         IF (jexc <> 0) THEN
             GenericModuleConfigurationJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setPreferredSize_1__hO(GenericModuleConfigurationJPanel__uget_genericProfilesJPanel((this)), Dimension__new_2(0, 0))
+        jdis = jm_setPreferredSize_1__hO__xDimension(GenericModuleConfigurationJPanel__uget_genericProfilesJPanel((this)), Dimension__new_2(0, 0))
         IF (jexc <> 0) THEN
             GenericModuleConfigurationJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addListSelectionListener_1__hO(GenericModuleConfigurationJPanel__uget_genericProfilesJList((this)), GenericModuleConfigurationJPanel_2__new_1((this)))
+        jdis = jm_addListSelectionListener_1__hO__xListSelectionListener(GenericModuleConfigurationJPanel__uget_genericProfilesJList((this)), GenericModuleConfigurationJPanel_2__new_1((this)))
         IF (jexc <> 0) THEN
             GenericModuleConfigurationJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -288,7 +288,7 @@ FUNCTION GenericModuleConfigurationJPanel__m_initComponents_0&& (this AS _INTEGE
             GenericModuleConfigurationJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addActionListener_1__hO(GenericModuleConfigurationJPanel__uget_newProfileJButton((this)), GenericModuleConfigurationJPanel_3__new_1((this)))
+        jdis = jm_addActionListener_1__hO__xActionListener(GenericModuleConfigurationJPanel__uget_newProfileJButton((this)), GenericModuleConfigurationJPanel_3__new_1((this)))
         IF (jexc <> 0) THEN
             GenericModuleConfigurationJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -303,12 +303,12 @@ FUNCTION GenericModuleConfigurationJPanel__m_initComponents_0&& (this AS _INTEGE
             GenericModuleConfigurationJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addActionListener_1__hO(GenericModuleConfigurationJPanel__uget_deleteProfileJButton((this)), GenericModuleConfigurationJPanel_4__new_1((this)))
+        jdis = jm_addActionListener_1__hO__xActionListener(GenericModuleConfigurationJPanel__uget_deleteProfileJButton((this)), GenericModuleConfigurationJPanel_4__new_1((this)))
         IF (jexc <> 0) THEN
             GenericModuleConfigurationJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setPreferredSize_1__hO(GenericModuleConfigurationJPanel__uget_jPanel1((this)), Dimension__new_2(1000, 100))
+        jdis = jm_setPreferredSize_1__hO__xDimension(GenericModuleConfigurationJPanel__uget_jPanel1((this)), Dimension__new_2(1000, 100))
         IF (jexc <> 0) THEN
             GenericModuleConfigurationJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -328,12 +328,12 @@ FUNCTION GenericModuleConfigurationJPanel__m_initComponents_0&& (this AS _INTEGE
             GenericModuleConfigurationJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setMargin_1__hO(GenericModuleConfigurationJPanel__uget_screenCaptureJRadioButton((this)), Insets__new_4(0, 0, 0, 0))
+        jdis = jm_setMargin_1__hO__xInsets(GenericModuleConfigurationJPanel__uget_screenCaptureJRadioButton((this)), Insets__new_4(0, 0, 0, 0))
         IF (jexc <> 0) THEN
             GenericModuleConfigurationJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addActionListener_1__hO(GenericModuleConfigurationJPanel__uget_screenCaptureJRadioButton((this)), GenericModuleConfigurationJPanel_5__new_1((this)))
+        jdis = jm_addActionListener_1__hO__xActionListener(GenericModuleConfigurationJPanel__uget_screenCaptureJRadioButton((this)), GenericModuleConfigurationJPanel_5__new_1((this)))
         IF (jexc <> 0) THEN
             GenericModuleConfigurationJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -363,12 +363,12 @@ FUNCTION GenericModuleConfigurationJPanel__m_initComponents_0&& (this AS _INTEGE
             GenericModuleConfigurationJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setMargin_1__hO(GenericModuleConfigurationJPanel__uget_savedCaptureJRadioButton((this)), Insets__new_4(0, 0, 0, 0))
+        jdis = jm_setMargin_1__hO__xInsets(GenericModuleConfigurationJPanel__uget_savedCaptureJRadioButton((this)), Insets__new_4(0, 0, 0, 0))
         IF (jexc <> 0) THEN
             GenericModuleConfigurationJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addActionListener_1__hO(GenericModuleConfigurationJPanel__uget_savedCaptureJRadioButton((this)), GenericModuleConfigurationJPanel_6__new_1((this)))
+        jdis = jm_addActionListener_1__hO__xActionListener(GenericModuleConfigurationJPanel__uget_savedCaptureJRadioButton((this)), GenericModuleConfigurationJPanel_6__new_1((this)))
         IF (jexc <> 0) THEN
             GenericModuleConfigurationJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -388,12 +388,12 @@ FUNCTION GenericModuleConfigurationJPanel__m_initComponents_0&& (this AS _INTEGE
             GenericModuleConfigurationJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setMargin_1__hO(GenericModuleConfigurationJPanel__uget_captureMotionAnalysisJCheckBox((this)), Insets__new_4(0, 0, 0, 0))
+        jdis = jm_setMargin_1__hO__xInsets(GenericModuleConfigurationJPanel__uget_captureMotionAnalysisJCheckBox((this)), Insets__new_4(0, 0, 0, 0))
         IF (jexc <> 0) THEN
             GenericModuleConfigurationJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addActionListener_1__hO(GenericModuleConfigurationJPanel__uget_captureMotionAnalysisJCheckBox((this)), GenericModuleConfigurationJPanel_7__new_1((this)))
+        jdis = jm_addActionListener_1__hO__xActionListener(GenericModuleConfigurationJPanel__uget_captureMotionAnalysisJCheckBox((this)), GenericModuleConfigurationJPanel_7__new_1((this)))
         IF (jexc <> 0) THEN
             GenericModuleConfigurationJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -413,12 +413,12 @@ FUNCTION GenericModuleConfigurationJPanel__m_initComponents_0&& (this AS _INTEGE
             GenericModuleConfigurationJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setMargin_1__hO(GenericModuleConfigurationJPanel__uget_captureComparisonJCheckBox((this)), Insets__new_4(0, 0, 0, 0))
+        jdis = jm_setMargin_1__hO__xInsets(GenericModuleConfigurationJPanel__uget_captureComparisonJCheckBox((this)), Insets__new_4(0, 0, 0, 0))
         IF (jexc <> 0) THEN
             GenericModuleConfigurationJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addActionListener_1__hO(GenericModuleConfigurationJPanel__uget_captureComparisonJCheckBox((this)), GenericModuleConfigurationJPanel_8__new_1((this)))
+        jdis = jm_addActionListener_1__hO__xActionListener(GenericModuleConfigurationJPanel__uget_captureComparisonJCheckBox((this)), GenericModuleConfigurationJPanel_8__new_1((this)))
         IF (jexc <> 0) THEN
             GenericModuleConfigurationJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -438,17 +438,17 @@ FUNCTION GenericModuleConfigurationJPanel__m_initComponents_0&& (this AS _INTEGE
             GenericModuleConfigurationJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setLayout_1__hO(GenericModuleConfigurationJPanel__uget_jPanel1((this)), (l_jPanel1Layout))
+        jdis = jm_setLayout_1__hO__xGroupLayout(GenericModuleConfigurationJPanel__uget_jPanel1((this)), (l_jPanel1Layout))
         IF (jexc <> 0) THEN
             GenericModuleConfigurationJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setHorizontalGroup_1__hU((l_jPanel1Layout), jm_addGroup_1__hU(jm_createParallelGroup_1__hU((l_jPanel1Layout), jgetf_LEADING(GroupLayout__sget_Alignment)), jm_addContainerGap_2__hII(jm_addGroup_1__hU(jm_createSequentialGroup_0((l_jPanel1Layout)), jm_addComponent_1__hO(jm_addComponent_1__hO(jm_addComponent_1__hO(jm_addComponent_1__hO(jm_addComponent_1__hO(jm_addComponent_1__hO(jm_addComponent_1__hO(jm_createParallelGroup_1__hU((l_jPanel1Layout), jgetf_LEADING(GroupLayout__sget_Alignment)), GenericModuleConfigurationJPanel__uget_screenCaptureJRadioButton((this))), GenericModuleConfigurationJPanel__uget_jLabel1((this))), GenericModuleConfigurationJPanel__uget_jLabel2((this))), GenericModuleConfigurationJPanel__uget_savedCaptureJRadioButton((this))), GenericModuleConfigurationJPanel__uget_captureMotionAnalysisJCheckBox((this))), GenericModuleConfigurationJPanel__uget_captureComparisonJCheckBox((this))), GenericModuleConfigurationJPanel__uget_jLabel3((this)))), 22, Short__sget_MAX_VALUE)))
+        jdis = jm_setHorizontalGroup_1__hU((l_jPanel1Layout), jm_addGroup_1__hU(jm_createParallelGroup_1__hU((l_jPanel1Layout), jgetf_LEADING(GroupLayout__sget_Alignment)), jm_addContainerGap_2__hII(jm_addGroup_1__hU(jm_createSequentialGroup_0((l_jPanel1Layout)), jm_addComponent_1__hO__xJLabel(jm_addComponent_1__hO__xJCheckBox(jm_addComponent_1__hO__xJCheckBox(jm_addComponent_1__hO__xJRadioButton(jm_addComponent_1__hO__xJLabel(jm_addComponent_1__hO__xJLabel(jm_addComponent_1__hO__xJRadioButton(jm_createParallelGroup_1__hU((l_jPanel1Layout), jgetf_LEADING(GroupLayout__sget_Alignment)), GenericModuleConfigurationJPanel__uget_screenCaptureJRadioButton((this))), GenericModuleConfigurationJPanel__uget_jLabel1((this))), GenericModuleConfigurationJPanel__uget_jLabel2((this))), GenericModuleConfigurationJPanel__uget_savedCaptureJRadioButton((this))), GenericModuleConfigurationJPanel__uget_captureMotionAnalysisJCheckBox((this))), GenericModuleConfigurationJPanel__uget_captureComparisonJCheckBox((this))), GenericModuleConfigurationJPanel__uget_jLabel3((this)))), 22, Short__sget_MAX_VALUE)))
         IF (jexc <> 0) THEN
             GenericModuleConfigurationJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setVerticalGroup_1__hU((l_jPanel1Layout), jm_addGroup_1__hU(jm_createParallelGroup_1__hU((l_jPanel1Layout), jgetf_LEADING(GroupLayout__sget_Alignment)), jm_addContainerGap_2__hII(jm_addComponent_1__hO(jm_addPreferredGap_1__hU(jm_addComponent_1__hO(jm_addGap_3__hIII(jm_addComponent_1__hO(jm_addPreferredGap_1__hU(jm_addComponent_1__hO(jm_addPreferredGap_1__hU(jm_addComponent_1__hO(jm_addGap_3__hIII(jm_addComponent_1__hO(jm_addPreferredGap_1__hU(jm_addComponent_1__hO(jm_createSequentialGroup_0((l_jPanel1Layout)), GenericModuleConfigurationJPanel__uget_jLabel1((this))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), GenericModuleConfigurationJPanel__uget_jLabel2((this))), 7, 7, 7), GenericModuleConfigurationJPanel__uget_screenCaptureJRadioButton((this))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), GenericModuleConfigurationJPanel__uget_savedCaptureJRadioButton((this))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), GenericModuleConfigurationJPanel__uget_jLabel3((this))), 7, 7, 7), GenericModuleConfigurationJPanel__uget_captureComparisonJCheckBox((this))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), GenericModuleConfigurationJPanel__uget_captureMotionAnalysisJCheckBox((this))), 106, Short__sget_MAX_VALUE)))
+        jdis = jm_setVerticalGroup_1__hU((l_jPanel1Layout), jm_addGroup_1__hU(jm_createParallelGroup_1__hU((l_jPanel1Layout), jgetf_LEADING(GroupLayout__sget_Alignment)), jm_addContainerGap_2__hII(jm_addComponent_1__hO__xJCheckBox(jm_addPreferredGap_1__hU(jm_addComponent_1__hO__xJCheckBox(jm_addGap_3__hIII(jm_addComponent_1__hO__xJLabel(jm_addPreferredGap_1__hU(jm_addComponent_1__hO__xJRadioButton(jm_addPreferredGap_1__hU(jm_addComponent_1__hO__xJRadioButton(jm_addGap_3__hIII(jm_addComponent_1__hO__xJLabel(jm_addPreferredGap_1__hU(jm_addComponent_1__hO__xJLabel(jm_createSequentialGroup_0((l_jPanel1Layout)), GenericModuleConfigurationJPanel__uget_jLabel1((this))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), GenericModuleConfigurationJPanel__uget_jLabel2((this))), 7, 7, 7), GenericModuleConfigurationJPanel__uget_screenCaptureJRadioButton((this))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), GenericModuleConfigurationJPanel__uget_savedCaptureJRadioButton((this))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), GenericModuleConfigurationJPanel__uget_jLabel3((this))), 7, 7, 7), GenericModuleConfigurationJPanel__uget_captureComparisonJCheckBox((this))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), GenericModuleConfigurationJPanel__uget_captureMotionAnalysisJCheckBox((this))), 106, Short__sget_MAX_VALUE)))
         IF (jexc <> 0) THEN
             GenericModuleConfigurationJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -458,22 +458,22 @@ FUNCTION GenericModuleConfigurationJPanel__m_initComponents_0&& (this AS _INTEGE
             GenericModuleConfigurationJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setLayout_1__hO(GenericModuleConfigurationJPanel__uget_genericProfilesJPanel((this)), (l_genericProfilesJPanelLayout))
+        jdis = jm_setLayout_1__hO__xGroupLayout(GenericModuleConfigurationJPanel__uget_genericProfilesJPanel((this)), (l_genericProfilesJPanelLayout))
         IF (jexc <> 0) THEN
             GenericModuleConfigurationJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setHorizontalGroup_1__hU((l_genericProfilesJPanelLayout), jm_addGroup_1__hU(jm_createParallelGroup_1__hU((l_genericProfilesJPanelLayout), jgetf_LEADING(GroupLayout__sget_Alignment)), jm_addContainerGap_0(jm_addGroup_1__hU(jm_createSequentialGroup_0((l_genericProfilesJPanelLayout)), jm_addGroup_1__hU(jm_addGroup_1__hU(jm_createParallelGroup_1__hU((l_genericProfilesJPanelLayout), jgetf_LEADING(GroupLayout__sget_Alignment)), jm_addComponent_1__hO(jm_addPreferredGap_1__hU(jm_addComponent_1__hO(jm_createSequentialGroup_0((l_genericProfilesJPanelLayout)), GenericModuleConfigurationJPanel__uget_newProfileJButton((this))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), GenericModuleConfigurationJPanel__uget_deleteProfileJButton((this)))), jm_addComponent_4__hOUII(jm_addPreferredGap_1__hU(jm_addComponent_4__hOUUU(jm_createSequentialGroup_0((l_genericProfilesJPanelLayout)), GenericModuleConfigurationJPanel__uget_genericProfilesJScrollPane((this)), GroupLayout__sget_PREFERRED_SIZE, GroupLayout__sget_DEFAULT_SIZE, GroupLayout__sget_PREFERRED_SIZE), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), GenericModuleConfigurationJPanel__uget_jPanel1((this)), GroupLayout__sget_DEFAULT_SIZE, 119, Short__sget_MAX_VALUE))))))
+        jdis = jm_setHorizontalGroup_1__hU((l_genericProfilesJPanelLayout), jm_addGroup_1__hU(jm_createParallelGroup_1__hU((l_genericProfilesJPanelLayout), jgetf_LEADING(GroupLayout__sget_Alignment)), jm_addContainerGap_0(jm_addGroup_1__hU(jm_createSequentialGroup_0((l_genericProfilesJPanelLayout)), jm_addGroup_1__hU(jm_addGroup_1__hU(jm_createParallelGroup_1__hU((l_genericProfilesJPanelLayout), jgetf_LEADING(GroupLayout__sget_Alignment)), jm_addComponent_1__hO__xJButton(jm_addPreferredGap_1__hU(jm_addComponent_1__hO__xJButton(jm_createSequentialGroup_0((l_genericProfilesJPanelLayout)), GenericModuleConfigurationJPanel__uget_newProfileJButton((this))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), GenericModuleConfigurationJPanel__uget_deleteProfileJButton((this)))), jm_addComponent_4__hOUII(jm_addPreferredGap_1__hU(jm_addComponent_4__hOUUU(jm_createSequentialGroup_0((l_genericProfilesJPanelLayout)), GenericModuleConfigurationJPanel__uget_genericProfilesJScrollPane((this)), GroupLayout__sget_PREFERRED_SIZE, GroupLayout__sget_DEFAULT_SIZE, GroupLayout__sget_PREFERRED_SIZE), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), GenericModuleConfigurationJPanel__uget_jPanel1((this)), GroupLayout__sget_DEFAULT_SIZE, 119, Short__sget_MAX_VALUE))))))
         IF (jexc <> 0) THEN
             GenericModuleConfigurationJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setVerticalGroup_1__hU((l_genericProfilesJPanelLayout), jm_addGroup_1__hU(jm_createParallelGroup_1__hU((l_genericProfilesJPanelLayout), jgetf_LEADING(GroupLayout__sget_Alignment)), jm_addGroup_1__hU(jm_addPreferredGap_1__hU(jm_addGroup_1__hU(jm_createSequentialGroup_0((l_genericProfilesJPanelLayout)), jm_addComponent_1__hO(jm_addComponent_1__hO(jm_createParallelGroup_1__hU((l_genericProfilesJPanelLayout), jgetf_BASELINE(GroupLayout__sget_Alignment)), GenericModuleConfigurationJPanel__uget_newProfileJButton((this))), GenericModuleConfigurationJPanel__uget_deleteProfileJButton((this)))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), jm_addComponent_4__hOUII(jm_addComponent_4__hOUII(jm_createParallelGroup_1__hU((l_genericProfilesJPanelLayout), jgetf_LEADING(GroupLayout__sget_Alignment)), GenericModuleConfigurationJPanel__uget_jPanel1((this)), GroupLayout__sget_DEFAULT_SIZE, 246, Short__sget_MAX_VALUE), GenericModuleConfigurationJPanel__uget_genericProfilesJScrollPane((this)), GroupLayout__sget_DEFAULT_SIZE, 246, Short__sget_MAX_VALUE))))
+        jdis = jm_setVerticalGroup_1__hU((l_genericProfilesJPanelLayout), jm_addGroup_1__hU(jm_createParallelGroup_1__hU((l_genericProfilesJPanelLayout), jgetf_LEADING(GroupLayout__sget_Alignment)), jm_addGroup_1__hU(jm_addPreferredGap_1__hU(jm_addGroup_1__hU(jm_createSequentialGroup_0((l_genericProfilesJPanelLayout)), jm_addComponent_1__hO__xJButton(jm_addComponent_1__hO__xJButton(jm_createParallelGroup_1__hU((l_genericProfilesJPanelLayout), jgetf_BASELINE(GroupLayout__sget_Alignment)), GenericModuleConfigurationJPanel__uget_newProfileJButton((this))), GenericModuleConfigurationJPanel__uget_deleteProfileJButton((this)))), jgetf_RELATED(LayoutStyle__sget_ComponentPlacement)), jm_addComponent_4__hOUII(jm_addComponent_4__hOUII(jm_createParallelGroup_1__hU((l_genericProfilesJPanelLayout), jgetf_LEADING(GroupLayout__sget_Alignment)), GenericModuleConfigurationJPanel__uget_jPanel1((this)), GroupLayout__sget_DEFAULT_SIZE, 246, Short__sget_MAX_VALUE), GenericModuleConfigurationJPanel__uget_genericProfilesJScrollPane((this)), GroupLayout__sget_DEFAULT_SIZE, 246, Short__sget_MAX_VALUE))))
         IF (jexc <> 0) THEN
             GenericModuleConfigurationJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addTab_2__hSO(GenericModuleConfigurationJPanel__uget_genericJTabbedPane((this)), jr_str("Profiles"), GenericModuleConfigurationJPanel__uget_genericProfilesJPanel((this)))
+        jdis = jm_addTab_2__hSO__xString_JPanel(GenericModuleConfigurationJPanel__uget_genericJTabbedPane((this)), jr_str("Profiles"), GenericModuleConfigurationJPanel__uget_genericProfilesJPanel((this)))
         IF (jexc <> 0) THEN
             GenericModuleConfigurationJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -483,7 +483,7 @@ FUNCTION GenericModuleConfigurationJPanel__m_initComponents_0&& (this AS _INTEGE
             GenericModuleConfigurationJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setLayout_1__hO(GenericModuleConfigurationJPanel__uget_blankGenericProfileActionsJPanel((this)), (l_blankGenericProfileActionsJPanelLayout))
+        jdis = jm_setLayout_1__hO__xGroupLayout(GenericModuleConfigurationJPanel__uget_blankGenericProfileActionsJPanel((this)), (l_blankGenericProfileActionsJPanelLayout))
         IF (jexc <> 0) THEN
             GenericModuleConfigurationJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -498,7 +498,7 @@ FUNCTION GenericModuleConfigurationJPanel__m_initComponents_0&& (this AS _INTEGE
             GenericModuleConfigurationJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addTab_2__hSO(GenericModuleConfigurationJPanel__uget_genericJTabbedPane((this)), jr_str("Actions"), GenericModuleConfigurationJPanel__uget_blankGenericProfileActionsJPanel((this)))
+        jdis = jm_addTab_2__hSO__xString_JPanel(GenericModuleConfigurationJPanel__uget_genericJTabbedPane((this)), jr_str("Actions"), GenericModuleConfigurationJPanel__uget_blankGenericProfileActionsJPanel((this)))
         IF (jexc <> 0) THEN
             GenericModuleConfigurationJPanel__m_initComponents_0 = 0
             EXIT FUNCTION
@@ -511,7 +511,7 @@ FUNCTION GenericModuleConfigurationJPanel__m_initComponents_0&& (this AS _INTEGE
     GenericModuleConfigurationJPanel__m_initComponents_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GenericModuleConfigurationJPanel__m_savedCaptureJRadioButtonActionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION GenericModuleConfigurationJPanel__m_savedCaptureJRadioButtonActionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_evt = p_evt
@@ -545,18 +545,18 @@ FUNCTION GenericModuleConfigurationJPanel__m_savedCaptureJRadioButtonActionPerfo
             jexc = 0
             jdis = jm_put_4__hSOSU(GenericModuleConfigurationJPanel__uget_logUtil((this)), jgetf_EXCEPTION(GenericModuleConfigurationJPanel__uget_commonStrings((this))), (this), jr_str("savedCaptureJRadioButtonActionPerformed"), (l_e))
             IF (jexc <> 0) THEN
-                GenericModuleConfigurationJPanel__m_savedCaptureJRadioButtonActionPerformed_1__pO = 0
+                GenericModuleConfigurationJPanel__m_savedCaptureJRadioButtonActionPerformed_1__pO__xActionEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            GenericModuleConfigurationJPanel__m_savedCaptureJRadioButtonActionPerformed_1__pO = 0
+            GenericModuleConfigurationJPanel__m_savedCaptureJRadioButtonActionPerformed_1__pO__xActionEvent = 0
             EXIT FUNCTION
         END IF
-    GenericModuleConfigurationJPanel__m_savedCaptureJRadioButtonActionPerformed_1__pO = 0
+    GenericModuleConfigurationJPanel__m_savedCaptureJRadioButtonActionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GenericModuleConfigurationJPanel__m_screenCaptureJRadioButtonActionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION GenericModuleConfigurationJPanel__m_screenCaptureJRadioButtonActionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_evt = p_evt
@@ -590,18 +590,18 @@ FUNCTION GenericModuleConfigurationJPanel__m_screenCaptureJRadioButtonActionPerf
             jexc = 0
             jdis = jm_put_4__hSOSU(GenericModuleConfigurationJPanel__uget_logUtil((this)), jgetf_EXCEPTION(GenericModuleConfigurationJPanel__uget_commonStrings((this))), (this), jr_str("screenCaptureJRadioButtonActionPerformed"), (l_e))
             IF (jexc <> 0) THEN
-                GenericModuleConfigurationJPanel__m_screenCaptureJRadioButtonActionPerformed_1__pO = 0
+                GenericModuleConfigurationJPanel__m_screenCaptureJRadioButtonActionPerformed_1__pO__xActionEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            GenericModuleConfigurationJPanel__m_screenCaptureJRadioButtonActionPerformed_1__pO = 0
+            GenericModuleConfigurationJPanel__m_screenCaptureJRadioButtonActionPerformed_1__pO__xActionEvent = 0
             EXIT FUNCTION
         END IF
-    GenericModuleConfigurationJPanel__m_screenCaptureJRadioButtonActionPerformed_1__pO = 0
+    GenericModuleConfigurationJPanel__m_screenCaptureJRadioButtonActionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GenericModuleConfigurationJPanel__m_captureMotionAnalysisJCheckBoxActionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION GenericModuleConfigurationJPanel__m_captureMotionAnalysisJCheckBoxActionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_evt = p_evt
@@ -628,18 +628,18 @@ FUNCTION GenericModuleConfigurationJPanel__m_captureMotionAnalysisJCheckBoxActio
             jexc = 0
             jdis = jm_put_4__hSOSU(GenericModuleConfigurationJPanel__uget_logUtil((this)), jgetf_EXCEPTION(GenericModuleConfigurationJPanel__uget_commonStrings((this))), (this), jr_str("captureComparisonJCheckBoxActionPerformed"), (l_e))
             IF (jexc <> 0) THEN
-                GenericModuleConfigurationJPanel__m_captureMotionAnalysisJCheckBoxActionPerformed_1__pO = 0
+                GenericModuleConfigurationJPanel__m_captureMotionAnalysisJCheckBoxActionPerformed_1__pO__xActionEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            GenericModuleConfigurationJPanel__m_captureMotionAnalysisJCheckBoxActionPerformed_1__pO = 0
+            GenericModuleConfigurationJPanel__m_captureMotionAnalysisJCheckBoxActionPerformed_1__pO__xActionEvent = 0
             EXIT FUNCTION
         END IF
-    GenericModuleConfigurationJPanel__m_captureMotionAnalysisJCheckBoxActionPerformed_1__pO = 0
+    GenericModuleConfigurationJPanel__m_captureMotionAnalysisJCheckBoxActionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GenericModuleConfigurationJPanel__m_captureComparisonJCheckBoxActionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION GenericModuleConfigurationJPanel__m_captureComparisonJCheckBoxActionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_evt = p_evt
@@ -666,15 +666,15 @@ FUNCTION GenericModuleConfigurationJPanel__m_captureComparisonJCheckBoxActionPer
             jexc = 0
             jdis = jm_put_4__hSOSU(GenericModuleConfigurationJPanel__uget_logUtil((this)), jgetf_EXCEPTION(GenericModuleConfigurationJPanel__uget_commonStrings((this))), (this), jr_str("captureComparisonJCheckBoxActionPerformed"), (l_e))
             IF (jexc <> 0) THEN
-                GenericModuleConfigurationJPanel__m_captureComparisonJCheckBoxActionPerformed_1__pO = 0
+                GenericModuleConfigurationJPanel__m_captureComparisonJCheckBoxActionPerformed_1__pO__xActionEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            GenericModuleConfigurationJPanel__m_captureComparisonJCheckBoxActionPerformed_1__pO = 0
+            GenericModuleConfigurationJPanel__m_captureComparisonJCheckBoxActionPerformed_1__pO__xActionEvent = 0
             EXIT FUNCTION
         END IF
-    GenericModuleConfigurationJPanel__m_captureComparisonJCheckBoxActionPerformed_1__pO = 0
+    GenericModuleConfigurationJPanel__m_captureComparisonJCheckBoxActionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GenericModuleConfigurationJPanel__m_updateProfileUI_1__pS&& (this AS _INTEGER64, p_profileNameString AS _INTEGER64)
@@ -698,7 +698,7 @@ FUNCTION GenericModuleConfigurationJPanel__m_updateProfileUI_1__pS&& (this AS _I
                 GenericModuleConfigurationJPanel__m_updateProfileUI_1__pS = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_setGenericProfileActions_1__hO(jm_getSelectedGenericProfile_0((this)), GenericProfileActions__new_2((l_genericProfileActionsJPanel), (l_profileNameString)))
+            jdis = jm_setGenericProfileActions_1__hO__xGenericProfileActions(jm_getSelectedGenericProfile_0((this)), GenericProfileActions__new_2((l_genericProfileActionsJPanel), (l_profileNameString)))
             IF (jexc <> 0) THEN
                 GenericModuleConfigurationJPanel__m_updateProfileUI_1__pS = 0
                 EXIT FUNCTION
@@ -760,7 +760,7 @@ FUNCTION GenericModuleConfigurationJPanel__m_selectFirstElement_0&& (this AS _IN
                 GenericModuleConfigurationJPanel__m_selectFirstElement_0 = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_updateProfileUI_1__hO((this), jm_getElementAt_1__hI(jm_getModel_0(GenericModuleConfigurationJPanel__uget_genericProfilesJList((this))), 0))
+            jdis = jm_updateProfileUI_1__hO__xString((this), jm_getElementAt_1__hI(jm_getModel_0(GenericModuleConfigurationJPanel__uget_genericProfilesJList((this))), 0))
             IF (jexc <> 0) THEN
                 GenericModuleConfigurationJPanel__m_selectFirstElement_0 = 0
                 EXIT FUNCTION
@@ -903,11 +903,11 @@ FUNCTION GenericModuleConfigurationJPanel__m_getBlankGenericProfileActionsJPanel
     GenericModuleConfigurationJPanel__m_getBlankGenericProfileActionsJPanel_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GenericModuleConfigurationJPanel__m_setBlankGenericProfileActionsJPanel_1__pO&& (this AS _INTEGER64, p_blankGenericProfileActionsJPanel AS _INTEGER64)
+FUNCTION GenericModuleConfigurationJPanel__m_setBlankGenericProfileActionsJPanel_1__pO__xJPanel&& (this AS _INTEGER64, p_blankGenericProfileActionsJPanel AS _INTEGER64)
     DIM l_blankGenericProfileActionsJPanel AS _INTEGER64
     l_blankGenericProfileActionsJPanel = p_blankGenericProfileActionsJPanel
         jdis = GenericModuleConfigurationJPanel__uset_blankGenericProfileActionsJPanel((this), (l_blankGenericProfileActionsJPanel))
-    GenericModuleConfigurationJPanel__m_setBlankGenericProfileActionsJPanel_1__pO = 0
+    GenericModuleConfigurationJPanel__m_setBlankGenericProfileActionsJPanel_1__pO__xJPanel = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GenericModuleConfigurationJPanel__m_getGenericProfiles_0&& (this AS _INTEGER64)
@@ -916,11 +916,11 @@ FUNCTION GenericModuleConfigurationJPanel__m_getGenericProfiles_0&& (this AS _IN
     GenericModuleConfigurationJPanel__m_getGenericProfiles_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GenericModuleConfigurationJPanel__m_setGenericProfiles_1__pO&& (this AS _INTEGER64, p_genericProfiles AS _INTEGER64)
+FUNCTION GenericModuleConfigurationJPanel__m_setGenericProfiles_1__pO__xGenericProfiles&& (this AS _INTEGER64, p_genericProfiles AS _INTEGER64)
     DIM l_genericProfiles AS _INTEGER64
     l_genericProfiles = p_genericProfiles
         jdis = GenericModuleConfigurationJPanel__uset_genericProfiles((this), (l_genericProfiles))
-    GenericModuleConfigurationJPanel__m_setGenericProfiles_1__pO = 0
+    GenericModuleConfigurationJPanel__m_setGenericProfiles_1__pO__xGenericProfiles = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GenericModuleConfigurationJPanel__m_getSelectedGenericProfile_0&& (this AS _INTEGER64)
@@ -929,14 +929,14 @@ FUNCTION GenericModuleConfigurationJPanel__m_getSelectedGenericProfile_0&& (this
     GenericModuleConfigurationJPanel__m_getSelectedGenericProfile_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GenericModuleConfigurationJPanel__m_setSelectedGenericProfile_1__pO&& (this AS _INTEGER64, p_selectedGenericProfile AS _INTEGER64)
+FUNCTION GenericModuleConfigurationJPanel__m_setSelectedGenericProfile_1__pO__xGenericProfile&& (this AS _INTEGER64, p_selectedGenericProfile AS _INTEGER64)
     DIM l_selectedGenericProfile AS _INTEGER64
     l_selectedGenericProfile = p_selectedGenericProfile
         jdis = GenericModuleConfigurationJPanel__uset_selectedGenericProfile((this), (l_selectedGenericProfile))
-    GenericModuleConfigurationJPanel__m_setSelectedGenericProfile_1__pO = 0
+    GenericModuleConfigurationJPanel__m_setSelectedGenericProfile_1__pO__xGenericProfile = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GenericModuleConfigurationJPanel__m_genericProfilesJListValueChanged_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION GenericModuleConfigurationJPanel__m_genericProfilesJListValueChanged_1__pO__xListSelectionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     DIM l_profileNameString AS _INTEGER64
     DIM l_e AS _INTEGER64
@@ -957,18 +957,18 @@ FUNCTION GenericModuleConfigurationJPanel__m_genericProfilesJListValueChanged_1_
             jexc = 0
             jdis = jm_put_4__hSOSU(GenericModuleConfigurationJPanel__uget_logUtil((this)), jgetf_EXCEPTION(GenericModuleConfigurationJPanel__uget_commonStrings((this))), (this), jr_str("genericProfilesJListValueChanged"), (l_e))
             IF (jexc <> 0) THEN
-                GenericModuleConfigurationJPanel__m_genericProfilesJListValueChanged_1__pO = 0
+                GenericModuleConfigurationJPanel__m_genericProfilesJListValueChanged_1__pO__xListSelectionEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            GenericModuleConfigurationJPanel__m_genericProfilesJListValueChanged_1__pO = 0
+            GenericModuleConfigurationJPanel__m_genericProfilesJListValueChanged_1__pO__xListSelectionEvent = 0
             EXIT FUNCTION
         END IF
-    GenericModuleConfigurationJPanel__m_genericProfilesJListValueChanged_1__pO = 0
+    GenericModuleConfigurationJPanel__m_genericProfilesJListValueChanged_1__pO__xListSelectionEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GenericModuleConfigurationJPanel__m_deleteProfileJButtonActionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION GenericModuleConfigurationJPanel__m_deleteProfileJButtonActionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     DIM l_anyType AS _INTEGER64
     DIM l_index AS _INTEGER64
@@ -1015,18 +1015,18 @@ FUNCTION GenericModuleConfigurationJPanel__m_deleteProfileJButtonActionPerformed
             jexc = 0
             jdis = jm_put_4__hSOSU(GenericModuleConfigurationJPanel__uget_logUtil((this)), jgetf_EXCEPTION(GenericModuleConfigurationJPanel__uget_commonStrings((this))), (this), jr_str("deleteProfileJButtonActionPerformed"), (l_e))
             IF (jexc <> 0) THEN
-                GenericModuleConfigurationJPanel__m_deleteProfileJButtonActionPerformed_1__pO = 0
+                GenericModuleConfigurationJPanel__m_deleteProfileJButtonActionPerformed_1__pO__xActionEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            GenericModuleConfigurationJPanel__m_deleteProfileJButtonActionPerformed_1__pO = 0
+            GenericModuleConfigurationJPanel__m_deleteProfileJButtonActionPerformed_1__pO__xActionEvent = 0
             EXIT FUNCTION
         END IF
-    GenericModuleConfigurationJPanel__m_deleteProfileJButtonActionPerformed_1__pO = 0
+    GenericModuleConfigurationJPanel__m_deleteProfileJButtonActionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GenericModuleConfigurationJPanel__m_okNewProfileJButtonActionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION GenericModuleConfigurationJPanel__m_okNewProfileJButtonActionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     DIM l_newProfileName AS _INTEGER64
     DIM l_e AS _INTEGER64
@@ -1063,26 +1063,26 @@ FUNCTION GenericModuleConfigurationJPanel__m_okNewProfileJButtonActionPerformed_
             jexc = 0
             jdis = jm_put_4__hSOSU(GenericModuleConfigurationJPanel__uget_logUtil((this)), jgetf_EXCEPTION(GenericModuleConfigurationJPanel__uget_commonStrings((this))), (this), jr_str("okNewProfileJButtonActionPerformed"), (l_e))
             IF (jexc <> 0) THEN
-                GenericModuleConfigurationJPanel__m_okNewProfileJButtonActionPerformed_1__pO = 0
+                GenericModuleConfigurationJPanel__m_okNewProfileJButtonActionPerformed_1__pO__xActionEvent = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            GenericModuleConfigurationJPanel__m_okNewProfileJButtonActionPerformed_1__pO = 0
+            GenericModuleConfigurationJPanel__m_okNewProfileJButtonActionPerformed_1__pO__xActionEvent = 0
             EXIT FUNCTION
         END IF
-    GenericModuleConfigurationJPanel__m_okNewProfileJButtonActionPerformed_1__pO = 0
+    GenericModuleConfigurationJPanel__m_okNewProfileJButtonActionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GenericModuleConfigurationJPanel__m_newProfileJButtonActionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION GenericModuleConfigurationJPanel__m_newProfileJButtonActionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
         jdis = jm_setVisible_1__hZ(GenericModuleConfigurationJPanel__uget_newProfileJDialog((this)), 1)
         IF (jexc <> 0) THEN
-            GenericModuleConfigurationJPanel__m_newProfileJButtonActionPerformed_1__pO = 0
+            GenericModuleConfigurationJPanel__m_newProfileJButtonActionPerformed_1__pO__xActionEvent = 0
             EXIT FUNCTION
         END IF
-    GenericModuleConfigurationJPanel__m_newProfileJButtonActionPerformed_1__pO = 0
+    GenericModuleConfigurationJPanel__m_newProfileJButtonActionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass GenericModuleConfigurationJPanel_1 extends ActionListener
@@ -1113,15 +1113,15 @@ FUNCTION GenericModuleConfigurationJPanel_1__new_1&& (p_jouter AS _INTEGER64)
     GenericModuleConfigurationJPanel_1__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GenericModuleConfigurationJPanel_1__m_actionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION GenericModuleConfigurationJPanel_1__m_actionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = GenericModuleConfigurationJPanel_1__u_okNewProfileJButtonActionPerformed_1__hU((this), (l_evt))
+                jdis = GenericModuleConfigurationJPanel_1__u_okNewProfileJButtonActionPerformed_1__hU__xActionEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    GenericModuleConfigurationJPanel_1__m_actionPerformed_1__pO = 0
+                    GenericModuleConfigurationJPanel_1__m_actionPerformed_1__pO__xActionEvent = 0
                     EXIT FUNCTION
                 END IF
-    GenericModuleConfigurationJPanel_1__m_actionPerformed_1__pO = 0
+    GenericModuleConfigurationJPanel_1__m_actionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass GenericModuleConfigurationJPanel_2 extends ListSelectionListener
@@ -1152,15 +1152,15 @@ FUNCTION GenericModuleConfigurationJPanel_2__new_1&& (p_jouter AS _INTEGER64)
     GenericModuleConfigurationJPanel_2__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GenericModuleConfigurationJPanel_2__m_valueChanged_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION GenericModuleConfigurationJPanel_2__m_valueChanged_1__pO__xListSelectionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = GenericModuleConfigurationJPanel_2__u_genericProfilesJListValueChanged_1__hU((this), (l_evt))
+                jdis = GenericModuleConfigurationJPanel_2__u_genericProfilesJListValueChanged_1__hU__xActionEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    GenericModuleConfigurationJPanel_2__m_valueChanged_1__pO = 0
+                    GenericModuleConfigurationJPanel_2__m_valueChanged_1__pO__xListSelectionEvent = 0
                     EXIT FUNCTION
                 END IF
-    GenericModuleConfigurationJPanel_2__m_valueChanged_1__pO = 0
+    GenericModuleConfigurationJPanel_2__m_valueChanged_1__pO__xListSelectionEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass GenericModuleConfigurationJPanel_3 extends ActionListener
@@ -1191,15 +1191,15 @@ FUNCTION GenericModuleConfigurationJPanel_3__new_1&& (p_jouter AS _INTEGER64)
     GenericModuleConfigurationJPanel_3__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GenericModuleConfigurationJPanel_3__m_actionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION GenericModuleConfigurationJPanel_3__m_actionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = GenericModuleConfigurationJPanel_3__u_newProfileJButtonActionPerformed_1__hU((this), (l_evt))
+                jdis = GenericModuleConfigurationJPanel_3__u_newProfileJButtonActionPerformed_1__hU__xActionEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    GenericModuleConfigurationJPanel_3__m_actionPerformed_1__pO = 0
+                    GenericModuleConfigurationJPanel_3__m_actionPerformed_1__pO__xActionEvent = 0
                     EXIT FUNCTION
                 END IF
-    GenericModuleConfigurationJPanel_3__m_actionPerformed_1__pO = 0
+    GenericModuleConfigurationJPanel_3__m_actionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass GenericModuleConfigurationJPanel_4 extends ActionListener
@@ -1230,15 +1230,15 @@ FUNCTION GenericModuleConfigurationJPanel_4__new_1&& (p_jouter AS _INTEGER64)
     GenericModuleConfigurationJPanel_4__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GenericModuleConfigurationJPanel_4__m_actionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION GenericModuleConfigurationJPanel_4__m_actionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = GenericModuleConfigurationJPanel_4__u_deleteProfileJButtonActionPerformed_1__hU((this), (l_evt))
+                jdis = GenericModuleConfigurationJPanel_4__u_deleteProfileJButtonActionPerformed_1__hU__xActionEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    GenericModuleConfigurationJPanel_4__m_actionPerformed_1__pO = 0
+                    GenericModuleConfigurationJPanel_4__m_actionPerformed_1__pO__xActionEvent = 0
                     EXIT FUNCTION
                 END IF
-    GenericModuleConfigurationJPanel_4__m_actionPerformed_1__pO = 0
+    GenericModuleConfigurationJPanel_4__m_actionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass GenericModuleConfigurationJPanel_5 extends ActionListener
@@ -1269,15 +1269,15 @@ FUNCTION GenericModuleConfigurationJPanel_5__new_1&& (p_jouter AS _INTEGER64)
     GenericModuleConfigurationJPanel_5__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GenericModuleConfigurationJPanel_5__m_actionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION GenericModuleConfigurationJPanel_5__m_actionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = GenericModuleConfigurationJPanel_5__u_screenCaptureJRadioButtonActionPerformed_1__hU((this), (l_evt))
+                jdis = GenericModuleConfigurationJPanel_5__u_screenCaptureJRadioButtonActionPerformed_1__hU__xActionEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    GenericModuleConfigurationJPanel_5__m_actionPerformed_1__pO = 0
+                    GenericModuleConfigurationJPanel_5__m_actionPerformed_1__pO__xActionEvent = 0
                     EXIT FUNCTION
                 END IF
-    GenericModuleConfigurationJPanel_5__m_actionPerformed_1__pO = 0
+    GenericModuleConfigurationJPanel_5__m_actionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass GenericModuleConfigurationJPanel_6 extends ActionListener
@@ -1308,15 +1308,15 @@ FUNCTION GenericModuleConfigurationJPanel_6__new_1&& (p_jouter AS _INTEGER64)
     GenericModuleConfigurationJPanel_6__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GenericModuleConfigurationJPanel_6__m_actionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION GenericModuleConfigurationJPanel_6__m_actionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = GenericModuleConfigurationJPanel_6__u_savedCaptureJRadioButtonActionPerformed_1__hU((this), (l_evt))
+                jdis = GenericModuleConfigurationJPanel_6__u_savedCaptureJRadioButtonActionPerformed_1__hU__xActionEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    GenericModuleConfigurationJPanel_6__m_actionPerformed_1__pO = 0
+                    GenericModuleConfigurationJPanel_6__m_actionPerformed_1__pO__xActionEvent = 0
                     EXIT FUNCTION
                 END IF
-    GenericModuleConfigurationJPanel_6__m_actionPerformed_1__pO = 0
+    GenericModuleConfigurationJPanel_6__m_actionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass GenericModuleConfigurationJPanel_7 extends ActionListener
@@ -1347,15 +1347,15 @@ FUNCTION GenericModuleConfigurationJPanel_7__new_1&& (p_jouter AS _INTEGER64)
     GenericModuleConfigurationJPanel_7__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GenericModuleConfigurationJPanel_7__m_actionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION GenericModuleConfigurationJPanel_7__m_actionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = GenericModuleConfigurationJPanel_7__u_captureMotionAnalysisJCheckBoxActionPerformed_1__hU((this), (l_evt))
+                jdis = GenericModuleConfigurationJPanel_7__u_captureMotionAnalysisJCheckBoxActionPerformed_1__hU__xActionEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    GenericModuleConfigurationJPanel_7__m_actionPerformed_1__pO = 0
+                    GenericModuleConfigurationJPanel_7__m_actionPerformed_1__pO__xActionEvent = 0
                     EXIT FUNCTION
                 END IF
-    GenericModuleConfigurationJPanel_7__m_actionPerformed_1__pO = 0
+    GenericModuleConfigurationJPanel_7__m_actionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass GenericModuleConfigurationJPanel_8 extends ActionListener
@@ -1386,15 +1386,15 @@ FUNCTION GenericModuleConfigurationJPanel_8__new_1&& (p_jouter AS _INTEGER64)
     GenericModuleConfigurationJPanel_8__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GenericModuleConfigurationJPanel_8__m_actionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
+FUNCTION GenericModuleConfigurationJPanel_8__m_actionPerformed_1__pO__xActionEvent&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-                jdis = GenericModuleConfigurationJPanel_8__u_captureComparisonJCheckBoxActionPerformed_1__hU((this), (l_evt))
+                jdis = GenericModuleConfigurationJPanel_8__u_captureComparisonJCheckBoxActionPerformed_1__hU__xActionEvent((this), (l_evt))
                 IF (jexc <> 0) THEN
-                    GenericModuleConfigurationJPanel_8__m_actionPerformed_1__pO = 0
+                    GenericModuleConfigurationJPanel_8__m_actionPerformed_1__pO__xActionEvent = 0
                     EXIT FUNCTION
                 END IF
-    GenericModuleConfigurationJPanel_8__m_actionPerformed_1__pO = 0
+    GenericModuleConfigurationJPanel_8__m_actionPerformed_1__pO__xActionEvent = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -148,50 +148,50 @@ FUNCTION ChoiceGroupImageFactory__m_getImageArray_0&& (this AS _INTEGER64)
     ChoiceGroupImageFactory__m_getImageArray_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ChoiceGroupImageFactory__m_init_1__pA&& (this AS _INTEGER64, p_imageArray AS _INTEGER64)
+FUNCTION ChoiceGroupImageFactory__m_init_1__pA__xImageA&& (this AS _INTEGER64, p_imageArray AS _INTEGER64)
     DIM l_imageArray AS _INTEGER64
     l_imageArray = p_imageArray
         jdis = ChoiceGroupImageFactory__uset_imgMultiOff((this), jr_aget((l_imageArray), 0))
         IF (jexc <> 0) THEN
-            ChoiceGroupImageFactory__m_init_1__pA = 0
+            ChoiceGroupImageFactory__m_init_1__pA__xImageA = 0
             EXIT FUNCTION
         END IF
         jdis = jr_aset(ChoiceGroupImageFactory__uget_imageArray((this)), 0, ChoiceGroupImageFactory__uget_imgMultiOff((this)))
         IF (jexc <> 0) THEN
-            ChoiceGroupImageFactory__m_init_1__pA = 0
+            ChoiceGroupImageFactory__m_init_1__pA__xImageA = 0
             EXIT FUNCTION
         END IF
         jdis = ChoiceGroupImageFactory__uset_imgMultiOn((this), jr_aget((l_imageArray), 1))
         IF (jexc <> 0) THEN
-            ChoiceGroupImageFactory__m_init_1__pA = 0
+            ChoiceGroupImageFactory__m_init_1__pA__xImageA = 0
             EXIT FUNCTION
         END IF
         jdis = jr_aset(ChoiceGroupImageFactory__uget_imageArray((this)), 1, ChoiceGroupImageFactory__uget_imgMultiOn((this)))
         IF (jexc <> 0) THEN
-            ChoiceGroupImageFactory__m_init_1__pA = 0
+            ChoiceGroupImageFactory__m_init_1__pA__xImageA = 0
             EXIT FUNCTION
         END IF
         jdis = ChoiceGroupImageFactory__uset_imgRadioOff((this), jr_aget((l_imageArray), 2))
         IF (jexc <> 0) THEN
-            ChoiceGroupImageFactory__m_init_1__pA = 0
+            ChoiceGroupImageFactory__m_init_1__pA__xImageA = 0
             EXIT FUNCTION
         END IF
         jdis = jr_aset(ChoiceGroupImageFactory__uget_imageArray((this)), 2, ChoiceGroupImageFactory__uget_imgRadioOff((this)))
         IF (jexc <> 0) THEN
-            ChoiceGroupImageFactory__m_init_1__pA = 0
+            ChoiceGroupImageFactory__m_init_1__pA__xImageA = 0
             EXIT FUNCTION
         END IF
         jdis = ChoiceGroupImageFactory__uset_imgRadioOn((this), jr_aget((l_imageArray), 3))
         IF (jexc <> 0) THEN
-            ChoiceGroupImageFactory__m_init_1__pA = 0
+            ChoiceGroupImageFactory__m_init_1__pA__xImageA = 0
             EXIT FUNCTION
         END IF
         jdis = jr_aset(ChoiceGroupImageFactory__uget_imageArray((this)), 3, ChoiceGroupImageFactory__uget_imgRadioOn((this)))
         IF (jexc <> 0) THEN
-            ChoiceGroupImageFactory__m_init_1__pA = 0
+            ChoiceGroupImageFactory__m_init_1__pA__xImageA = 0
             EXIT FUNCTION
         END IF
-    ChoiceGroupImageFactory__m_init_1__pA = 0
+    ChoiceGroupImageFactory__m_init_1__pA__xImageA = 0
     EXIT FUNCTION
 END FUNCTION
 

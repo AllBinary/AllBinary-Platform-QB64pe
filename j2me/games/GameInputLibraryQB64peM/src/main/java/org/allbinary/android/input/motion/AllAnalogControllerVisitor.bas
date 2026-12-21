@@ -51,7 +51,7 @@ FUNCTION AllAnalogControllerVisitor__new_0&&
     AllAnalogControllerVisitor__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AllAnalogControllerVisitor__m_process_2__pOO&& (this AS _INTEGER64, p_allbinaryLayerManager AS _INTEGER64, p_analogLocationInputProcessor AS _INTEGER64)
+FUNCTION AllAnalogControllerVisitor__m_process_2__pOO__xAllBinaryLayerManager_AnalogLocationInputProcessor&& (this AS _INTEGER64, p_allbinaryLayerManager AS _INTEGER64, p_analogLocationInputProcessor AS _INTEGER64)
     DIM l_allbinaryLayerManager AS _INTEGER64
     DIM l_analogLocationInputProcessor AS _INTEGER64
     DIM l_analogLocationInputList AS _INTEGER64
@@ -62,7 +62,7 @@ FUNCTION AllAnalogControllerVisitor__m_process_2__pOO&& (this AS _INTEGER64, p_a
     l_analogLocationInputProcessor = p_analogLocationInputProcessor
         l_analogLocationInputList = jm_getList_0(AnalogLocationInputFactory__s_getInstance_0)
         IF (jexc <> 0) THEN
-            AllAnalogControllerVisitor__m_process_2__pOO = 0
+            AllAnalogControllerVisitor__m_process_2__pOO__xAllBinaryLayerManager_AnalogLocationInputProcessor = 0
             EXIT FUNCTION
         END IF
         l_analogLocationInput = 0
@@ -81,16 +81,16 @@ FUNCTION AllAnalogControllerVisitor__m_process_2__pOO&& (this AS _INTEGER64, p_a
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_process_2__hOO((l_analogLocationInputProcessor), (l_allbinaryLayerManager), (l_analogLocationInput))
+            jdis = jm_process_2__hOO__xAllBinaryLayerManager_AnalogLocationInput((l_analogLocationInputProcessor), (l_allbinaryLayerManager), (l_analogLocationInput))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            AllAnalogControllerVisitor__m_process_2__pOO = 0
+            AllAnalogControllerVisitor__m_process_2__pOO__xAllBinaryLayerManager_AnalogLocationInputProcessor = 0
             EXIT FUNCTION
         END IF
-    AllAnalogControllerVisitor__m_process_2__pOO = 0
+    AllAnalogControllerVisitor__m_process_2__pOO__xAllBinaryLayerManager_AnalogLocationInputProcessor = 0
     EXIT FUNCTION
 END FUNCTION
 

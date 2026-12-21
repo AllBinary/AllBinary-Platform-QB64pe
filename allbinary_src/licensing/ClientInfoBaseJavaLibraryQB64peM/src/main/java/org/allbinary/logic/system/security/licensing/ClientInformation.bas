@@ -214,7 +214,7 @@ FUNCTION ClientInformation__m_toHashtable_0&& (this AS _INTEGER64)
             ClientInformation__m_toHashtable_0 = 0
             EXIT FUNCTION
         END IF
-        l_hardwareInterface = jm_getInstance_1__hO(SystemHardwareFactory__s_getInstance_0, (l_genericOperatingSystem))
+        l_hardwareInterface = jm_getInstance_1__hO__xGenericOperatingSystem(SystemHardwareFactory__s_getInstance_0, (l_genericOperatingSystem))
         IF (jexc <> 0) THEN
             ClientInformation__m_toHashtable_0 = 0
             EXIT FUNCTION
@@ -247,7 +247,7 @@ FUNCTION ClientInformation__m_isSameId_1__pS&& (this AS _INTEGER64, p_alicenseId
     ClientInformation__m_isSameId_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ClientInformation__m_isLargerOrDifferentServerList_1__pO&& (this AS _INTEGER64, p_list AS _INTEGER64)
+FUNCTION ClientInformation__m_isLargerOrDifferentServerList_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_list AS _INTEGER64)
     DIM l_list AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_currentSize AS _INTEGER64
@@ -260,16 +260,16 @@ FUNCTION ClientInformation__m_isLargerOrDifferentServerList_1__pO&& (this AS _IN
     l_list = p_list
         l_size = ji((jm_size_0((l_list)) - 1))
         IF (jexc <> 0) THEN
-            ClientInformation__m_isLargerOrDifferentServerList_1__pO = 0
+            ClientInformation__m_isLargerOrDifferentServerList_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         l_currentSize = ji((jm_size_0(ClientInformation__uget_licenseServers((this))) - 1))
         IF (jexc <> 0) THEN
-            ClientInformation__m_isLargerOrDifferentServerList_1__pO = 0
+            ClientInformation__m_isLargerOrDifferentServerList_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         IF (l_size > l_currentSize) THEN
-            ClientInformation__m_isLargerOrDifferentServerList_1__pO = 1
+            ClientInformation__m_isLargerOrDifferentServerList_1__pO__xBasicArrayList = 1
             EXIT FUNCTION
         END IF
         
@@ -303,7 +303,7 @@ FUNCTION ClientInformation__m_isLargerOrDifferentServerList_1__pO&& (this AS _IN
                     EXIT DO
                 END IF
                 IF (jm_compareTo_2__hSS(ClientInformation__uget_tsUtil((this)), (l_newServerName), (l_nextOldServerName)) <> 0) THEN
-                    ClientInformation__m_isLargerOrDifferentServerList_1__pO = 1
+                    ClientInformation__m_isLargerOrDifferentServerList_1__pO__xBasicArrayList = 1
                     EXIT FUNCTION
                 END IF
                 LOOP
@@ -312,12 +312,12 @@ FUNCTION ClientInformation__m_isLargerOrDifferentServerList_1__pO&& (this AS _IN
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            ClientInformation__m_isLargerOrDifferentServerList_1__pO = 0
+            ClientInformation__m_isLargerOrDifferentServerList_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
-        ClientInformation__m_isLargerOrDifferentServerList_1__pO = 0
+        ClientInformation__m_isLargerOrDifferentServerList_1__pO__xBasicArrayList = 0
         EXIT FUNCTION
-    ClientInformation__m_isLargerOrDifferentServerList_1__pO = 0
+    ClientInformation__m_isLargerOrDifferentServerList_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ClientInformation__m_setHardSale_1__pZ&& (this AS _INTEGER64, p_hardSale AS _INTEGER64)
@@ -333,11 +333,11 @@ FUNCTION ClientInformation__m_isHardSale_0&& (this AS _INTEGER64)
     ClientInformation__m_isHardSale_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ClientInformation__m_setOperatingSystemInterface_1__pO&& (this AS _INTEGER64, p_operatingSystemInterface AS _INTEGER64)
+FUNCTION ClientInformation__m_setOperatingSystemInterface_1__pO__xGenericOperatingSystem&& (this AS _INTEGER64, p_operatingSystemInterface AS _INTEGER64)
     DIM l_operatingSystemInterface AS _INTEGER64
     l_operatingSystemInterface = p_operatingSystemInterface
         jdis = ClientInformation__uset_operatingSystemInterface((this), (l_operatingSystemInterface))
-    ClientInformation__m_setOperatingSystemInterface_1__pO = 0
+    ClientInformation__m_setOperatingSystemInterface_1__pO__xGenericOperatingSystem = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ClientInformation__m_setLicenseId_1__pS&& (this AS _INTEGER64, p_licenseId AS _INTEGER64)
@@ -347,11 +347,11 @@ FUNCTION ClientInformation__m_setLicenseId_1__pS&& (this AS _INTEGER64, p_licens
     ClientInformation__m_setLicenseId_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ClientInformation__m_setLicenseServers_1__pO&& (this AS _INTEGER64, p_licenseServers AS _INTEGER64)
+FUNCTION ClientInformation__m_setLicenseServers_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_licenseServers AS _INTEGER64)
     DIM l_licenseServers AS _INTEGER64
     l_licenseServers = p_licenseServers
         jdis = ClientInformation__uset_licenseServers((this), (l_licenseServers))
-    ClientInformation__m_setLicenseServers_1__pO = 0
+    ClientInformation__m_setLicenseServers_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ClientInformation__m_toShortString_0&& (this AS _INTEGER64)

@@ -71,7 +71,7 @@ FUNCTION ModifierOpenGLESImageProcessor__s_getInstance_0&&
     ModifierOpenGLESImageProcessor__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ModifierOpenGLESImageProcessor__m_colorMask_5__pODDDD&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_red AS _INTEGER64, p_green AS _INTEGER64, p_blue AS _INTEGER64, p_alpha AS _INTEGER64)
+FUNCTION ModifierOpenGLESImageProcessor__m_colorMask_5__pODDDD__xGL10_float_float_float_float&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_red AS _INTEGER64, p_green AS _INTEGER64, p_blue AS _INTEGER64, p_alpha AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     DIM l_red AS _INTEGER64
     DIM l_green AS _INTEGER64
@@ -84,10 +84,10 @@ FUNCTION ModifierOpenGLESImageProcessor__m_colorMask_5__pODDDD&& (this AS _INTEG
     l_alpha = p_alpha
         jdis = jm_glColor4f_4__hDDDD((l_gl), (l_red), (l_green), (l_blue), (l_alpha))
         IF (jexc <> 0) THEN
-            ModifierOpenGLESImageProcessor__m_colorMask_5__pODDDD = 0
+            ModifierOpenGLESImageProcessor__m_colorMask_5__pODDDD__xGL10_float_float_float_float = 0
             EXIT FUNCTION
         END IF
-    ModifierOpenGLESImageProcessor__m_colorMask_5__pODDDD = 0
+    ModifierOpenGLESImageProcessor__m_colorMask_5__pODDDD__xGL10_float_float_float_float = 0
     EXIT FUNCTION
 END FUNCTION
 

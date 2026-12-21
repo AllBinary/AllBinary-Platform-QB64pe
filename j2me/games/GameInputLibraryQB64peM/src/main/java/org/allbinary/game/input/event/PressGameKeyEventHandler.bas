@@ -78,17 +78,17 @@ FUNCTION PressGameKeyEventHandler__new_0&&
     PressGameKeyEventHandler__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PressGameKeyEventHandler__m_addListener_1__pO&& (this AS _INTEGER64, p_playerGameInput AS _INTEGER64)
+FUNCTION PressGameKeyEventHandler__m_addListener_1__pO__xPlayerGameInput&& (this AS _INTEGER64, p_playerGameInput AS _INTEGER64)
     DIM l_playerGameInput AS _INTEGER64
     l_playerGameInput = p_playerGameInput
-        IF (jnot(jm_contains_1__hO(PressGameKeyEventHandler__uget_list((this)), (l_playerGameInput))) <> 0) THEN
-            jdis = jm_add_1__hO(PressGameKeyEventHandler__uget_list((this)), (l_playerGameInput))
+        IF (jnot(jm_contains_1__hO__xPlayerGameInput(PressGameKeyEventHandler__uget_list((this)), (l_playerGameInput))) <> 0) THEN
+            jdis = jm_add_1__hO__xPlayerGameInput(PressGameKeyEventHandler__uget_list((this)), (l_playerGameInput))
             IF (jexc <> 0) THEN
-                PressGameKeyEventHandler__m_addListener_1__pO = 0
+                PressGameKeyEventHandler__m_addListener_1__pO__xPlayerGameInput = 0
                 EXIT FUNCTION
             END IF
         END IF
-    PressGameKeyEventHandler__m_addListener_1__pO = 0
+    PressGameKeyEventHandler__m_addListener_1__pO__xPlayerGameInput = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PressGameKeyEventHandler__m_removeAllListeners_0&& (this AS _INTEGER64)
@@ -105,23 +105,23 @@ FUNCTION PressGameKeyEventHandler__m_removeAllListeners_0&& (this AS _INTEGER64)
     PressGameKeyEventHandler__m_removeAllListeners_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PressGameKeyEventHandler__m_removeListener_1__pO&& (this AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
+FUNCTION PressGameKeyEventHandler__m_removeListener_1__pO__xEventListenerInterface&& (this AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
     DIM l_eventListenerInterface AS _INTEGER64
     l_eventListenerInterface = p_eventListenerInterface
-        jdis = jm_remove_1__hO(PressGameKeyEventHandler__uget_list((this)), (l_eventListenerInterface))
+        jdis = jm_remove_1__hO__xEventListenerInterface(PressGameKeyEventHandler__uget_list((this)), (l_eventListenerInterface))
         IF (jexc <> 0) THEN
-            PressGameKeyEventHandler__m_removeListener_1__pO = 0
+            PressGameKeyEventHandler__m_removeListener_1__pO__xEventListenerInterface = 0
             EXIT FUNCTION
         END IF
-        jdis = BasicEventHandler__m_removeListener_1__hO((this), (l_eventListenerInterface))
+        jdis = BasicEventHandler__m_removeListener_1__hO__xEventListenerInterface((this), (l_eventListenerInterface))
         IF (jexc <> 0) THEN
-            PressGameKeyEventHandler__m_removeListener_1__pO = 0
+            PressGameKeyEventHandler__m_removeListener_1__pO__xEventListenerInterface = 0
             EXIT FUNCTION
         END IF
-    PressGameKeyEventHandler__m_removeListener_1__pO = 0
+    PressGameKeyEventHandler__m_removeListener_1__pO__xEventListenerInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PressGameKeyEventHandler__m_fireEvent_1__pO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
+FUNCTION PressGameKeyEventHandler__m_fireEvent_1__pO__xAllBinaryEventObject&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     DIM l_index AS _INTEGER64
     DIM jfirst_N68945 AS _INTEGER64
@@ -141,7 +141,7 @@ FUNCTION PressGameKeyEventHandler__m_fireEvent_1__pO&& (this AS _INTEGER64, p_ev
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_onPressGameKeyEvent_1__hO((l_playerGameInput), (l_eventObject))
+                jdis = jm_onPressGameKeyEvent_1__hO__xGameKeyEvent((l_playerGameInput), (l_eventObject))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -160,30 +160,30 @@ FUNCTION PressGameKeyEventHandler__m_fireEvent_1__pO&& (this AS _INTEGER64, p_ev
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            PressGameKeyEventHandler__m_fireEvent_1__pO = 0
+            PressGameKeyEventHandler__m_fireEvent_1__pO__xAllBinaryEventObject = 0
             EXIT FUNCTION
         END IF
-        jdis = BasicEventHandler__m_fireEvent_1__hO((this), (l_eventObject))
+        jdis = BasicEventHandler__m_fireEvent_1__hO__xAllBinaryEventObject((this), (l_eventObject))
         IF (jexc <> 0) THEN
-            PressGameKeyEventHandler__m_fireEvent_1__pO = 0
+            PressGameKeyEventHandler__m_fireEvent_1__pO__xAllBinaryEventObject = 0
             EXIT FUNCTION
         END IF
-    PressGameKeyEventHandler__m_fireEvent_1__pO = 0
+    PressGameKeyEventHandler__m_fireEvent_1__pO__xAllBinaryEventObject = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PressGameKeyEventHandler__m_process_2__pOO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
+FUNCTION PressGameKeyEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface&& (this AS _INTEGER64, p_eventObject AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     DIM l_eventListenerInterface AS _INTEGER64
     DIM l_pressGameKeyEventListenerInterface AS _INTEGER64
     l_eventObject = p_eventObject
     l_eventListenerInterface = p_eventListenerInterface
         l_pressGameKeyEventListenerInterface = (l_eventListenerInterface)
-        jdis = jm_onPressGameKeyEvent_1__hO((l_pressGameKeyEventListenerInterface), (l_eventObject))
+        jdis = jm_onPressGameKeyEvent_1__hO__xGameKeyEvent((l_pressGameKeyEventListenerInterface), (l_eventObject))
         IF (jexc <> 0) THEN
-            PressGameKeyEventHandler__m_process_2__pOO = 0
+            PressGameKeyEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface = 0
             EXIT FUNCTION
         END IF
-    PressGameKeyEventHandler__m_process_2__pOO = 0
+    PressGameKeyEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

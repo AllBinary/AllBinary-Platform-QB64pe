@@ -74,22 +74,22 @@ FUNCTION CaptionAnimationHelperBase__m_tick_0&& (this AS _INTEGER64)
     CaptionAnimationHelperBase__m_tick_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CaptionAnimationHelperBase__m_update_2__pSO&& (this AS _INTEGER64, p_message AS _INTEGER64, p_basicColor AS _INTEGER64)
+FUNCTION CaptionAnimationHelperBase__m_update_2__pSO__xString_BasicColor&& (this AS _INTEGER64, p_message AS _INTEGER64, p_basicColor AS _INTEGER64)
     DIM l_message AS _INTEGER64
     DIM l_basicColor AS _INTEGER64
     l_message = p_message
     l_basicColor = p_basicColor
-    CaptionAnimationHelperBase__m_update_2__pSO = 0
+    CaptionAnimationHelperBase__m_update_2__pSO__xString_BasicColor = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CaptionAnimationHelperBase__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION CaptionAnimationHelperBase__m_paintXY_3__pOII__xGraphics_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-    CaptionAnimationHelperBase__m_paintXY_3__pOII = 0
+    CaptionAnimationHelperBase__m_paintXY_3__pOII__xGraphics_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 

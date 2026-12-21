@@ -91,12 +91,12 @@ FUNCTION OpenGLVersionValidator__m_isAvailable_1__pS&& (this AS _INTEGER64, p_gl
     OpenGLVersionValidator__m_isAvailable_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLVersionValidator__m_setShaderComposite_2__pOO&& (this AS _INTEGER64, p_shaderComposite AS _INTEGER64, p_anyType AS _INTEGER64)
+FUNCTION OpenGLVersionValidator__m_setShaderComposite_2__pOO__xShaderComposite_Any&& (this AS _INTEGER64, p_shaderComposite AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_shaderComposite AS _INTEGER64
     DIM l_anyType AS _INTEGER64
     l_shaderComposite = p_shaderComposite
     l_anyType = p_anyType
-    OpenGLVersionValidator__m_setShaderComposite_2__pOO = 0
+    OpenGLVersionValidator__m_setShaderComposite_2__pOO__xShaderComposite_Any = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -64,7 +64,7 @@ FUNCTION TerrainEventHandler__s_getInstance_1__pO&& (p_anyType AS _INTEGER64)
     DIM l_eventHandlerCanBeNull AS _INTEGER64
     jdis = TerrainEventHandler__clinit
     l_anyType = p_anyType
-        l_eventHandlerCanBeNull = jm_get_1__hO(TerrainEventHandler__sget_hashtable, (l_anyType))
+        l_eventHandlerCanBeNull = jm_get_1__hO__xAny(TerrainEventHandler__sget_hashtable, (l_anyType))
         IF (jexc <> 0) THEN
             TerrainEventHandler__s_getInstance_1__pO = 0
             EXIT FUNCTION
@@ -75,7 +75,7 @@ FUNCTION TerrainEventHandler__s_getInstance_1__pO&& (p_anyType AS _INTEGER64)
                 TerrainEventHandler__s_getInstance_1__pO = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_put_2__hOO(TerrainEventHandler__sget_hashtable, (l_anyType), (l_eventHandlerCanBeNull))
+            jdis = jm_put_2__hOO__xAny_Any(TerrainEventHandler__sget_hashtable, (l_anyType), (l_eventHandlerCanBeNull))
             IF (jexc <> 0) THEN
                 TerrainEventHandler__s_getInstance_1__pO = 0
                 EXIT FUNCTION
@@ -108,17 +108,17 @@ FUNCTION TerrainEventHandler__new_0&&
     TerrainEventHandler__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TerrainEventHandler__m_addListener_1__pO&& (this AS _INTEGER64, p_terrainEventListener AS _INTEGER64)
+FUNCTION TerrainEventHandler__m_addListener_1__pO__xTerrainEventListener&& (this AS _INTEGER64, p_terrainEventListener AS _INTEGER64)
     DIM l_terrainEventListener AS _INTEGER64
     l_terrainEventListener = p_terrainEventListener
-        IF (jnot(jm_contains_1__hO(TerrainEventHandler__uget_list((this)), (l_terrainEventListener))) <> 0) THEN
-            jdis = jm_add_1__hO(TerrainEventHandler__uget_list((this)), (l_terrainEventListener))
+        IF (jnot(jm_contains_1__hO__xTerrainEventListener(TerrainEventHandler__uget_list((this)), (l_terrainEventListener))) <> 0) THEN
+            jdis = jm_add_1__hO__xTerrainEventListener(TerrainEventHandler__uget_list((this)), (l_terrainEventListener))
             IF (jexc <> 0) THEN
-                TerrainEventHandler__m_addListener_1__pO = 0
+                TerrainEventHandler__m_addListener_1__pO__xTerrainEventListener = 0
                 EXIT FUNCTION
             END IF
         END IF
-    TerrainEventHandler__m_addListener_1__pO = 0
+    TerrainEventHandler__m_addListener_1__pO__xTerrainEventListener = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TerrainEventHandler__m_removeAllListeners_0&& (this AS _INTEGER64)
@@ -135,23 +135,23 @@ FUNCTION TerrainEventHandler__m_removeAllListeners_0&& (this AS _INTEGER64)
     TerrainEventHandler__m_removeAllListeners_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TerrainEventHandler__m_removeListener_1__pO&& (this AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
+FUNCTION TerrainEventHandler__m_removeListener_1__pO__xEventListenerInterface&& (this AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
     DIM l_eventListenerInterface AS _INTEGER64
     l_eventListenerInterface = p_eventListenerInterface
-        jdis = jm_remove_1__hO(TerrainEventHandler__uget_list((this)), (l_eventListenerInterface))
+        jdis = jm_remove_1__hO__xEventListenerInterface(TerrainEventHandler__uget_list((this)), (l_eventListenerInterface))
         IF (jexc <> 0) THEN
-            TerrainEventHandler__m_removeListener_1__pO = 0
+            TerrainEventHandler__m_removeListener_1__pO__xEventListenerInterface = 0
             EXIT FUNCTION
         END IF
-        jdis = BasicEventHandler__m_removeListener_1__hO((this), (l_eventListenerInterface))
+        jdis = BasicEventHandler__m_removeListener_1__hO__xEventListenerInterface((this), (l_eventListenerInterface))
         IF (jexc <> 0) THEN
-            TerrainEventHandler__m_removeListener_1__pO = 0
+            TerrainEventHandler__m_removeListener_1__pO__xEventListenerInterface = 0
             EXIT FUNCTION
         END IF
-    TerrainEventHandler__m_removeListener_1__pO = 0
+    TerrainEventHandler__m_removeListener_1__pO__xEventListenerInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TerrainEventHandler__m_fireEvent_1__pO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
+FUNCTION TerrainEventHandler__m_fireEvent_1__pO__xAllBinaryEventObject&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     DIM l_index AS _INTEGER64
     DIM jfirst_N69463 AS _INTEGER64
@@ -171,7 +171,7 @@ FUNCTION TerrainEventHandler__m_fireEvent_1__pO&& (this AS _INTEGER64, p_eventOb
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_onTerrainEvent_1__hO((l_terrainEventListener), (l_eventObject))
+                jdis = jm_onTerrainEvent_1__hO__xTerrainEvent((l_terrainEventListener), (l_eventObject))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -190,30 +190,30 @@ FUNCTION TerrainEventHandler__m_fireEvent_1__pO&& (this AS _INTEGER64, p_eventOb
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            TerrainEventHandler__m_fireEvent_1__pO = 0
+            TerrainEventHandler__m_fireEvent_1__pO__xAllBinaryEventObject = 0
             EXIT FUNCTION
         END IF
-        jdis = BasicEventHandler__m_fireEvent_1__hO((this), (l_eventObject))
+        jdis = BasicEventHandler__m_fireEvent_1__hO__xAllBinaryEventObject((this), (l_eventObject))
         IF (jexc <> 0) THEN
-            TerrainEventHandler__m_fireEvent_1__pO = 0
+            TerrainEventHandler__m_fireEvent_1__pO__xAllBinaryEventObject = 0
             EXIT FUNCTION
         END IF
-    TerrainEventHandler__m_fireEvent_1__pO = 0
+    TerrainEventHandler__m_fireEvent_1__pO__xAllBinaryEventObject = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TerrainEventHandler__m_process_2__pOO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
+FUNCTION TerrainEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface&& (this AS _INTEGER64, p_eventObject AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     DIM l_eventListenerInterface AS _INTEGER64
     DIM l_terrainEventListenerInterface AS _INTEGER64
     l_eventObject = p_eventObject
     l_eventListenerInterface = p_eventListenerInterface
         l_terrainEventListenerInterface = l_eventListenerInterface
-        jdis = jm_onTerrainEvent_1__hO((l_terrainEventListenerInterface), (l_eventObject))
+        jdis = jm_onTerrainEvent_1__hO__xTerrainEvent((l_terrainEventListenerInterface), (l_eventObject))
         IF (jexc <> 0) THEN
-            TerrainEventHandler__m_process_2__pOO = 0
+            TerrainEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface = 0
             EXIT FUNCTION
         END IF
-    TerrainEventHandler__m_process_2__pOO = 0
+    TerrainEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

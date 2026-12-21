@@ -66,7 +66,7 @@ FUNCTION WorkFlowsView__new_1&& (p_transformInfoInterface AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION WorkFlowsView__m_addDomNodeInterfaces_0&& (this AS _INTEGER64)
-        jdis = jm_addDomNodeInterface_1__hO((this), (this))
+        jdis = jm_addDomNodeInterface_1__hO__xDomNodeInterface((this), (this))
         IF (jexc <> 0) THEN
             WorkFlowsView__m_addDomNodeInterfaces_0 = 0
             EXIT FUNCTION
@@ -108,7 +108,7 @@ FUNCTION WorkFlowsView__m_view_0&& (this AS _INTEGER64)
     WorkFlowsView__m_view_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION WorkFlowsView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION WorkFlowsView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_node AS _INTEGER64
     DIM l_size AS _INTEGER64
@@ -145,7 +145,7 @@ FUNCTION WorkFlowsView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            WorkFlowsView__m_toXmlNode_1__pO = l_node
+            WorkFlowsView__m_toXmlNode_1__pO__xDocument = l_node
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -155,18 +155,18 @@ FUNCTION WorkFlowsView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(WorkFlowsView__uget_logUtil((this)), jgetf_EXCEPTION(WorkFlowsView__uget_commonStrings((this))), (this), jr_str("toXmlNode()"), (l_e))
                 IF (jexc <> 0) THEN
-                    WorkFlowsView__m_toXmlNode_1__pO = 0
+                    WorkFlowsView__m_toXmlNode_1__pO__xDocument = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            WorkFlowsView__m_toXmlNode_1__pO = 0
+            WorkFlowsView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            WorkFlowsView__m_toXmlNode_1__pO = 0
+            WorkFlowsView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-    WorkFlowsView__m_toXmlNode_1__pO = 0
+    WorkFlowsView__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 

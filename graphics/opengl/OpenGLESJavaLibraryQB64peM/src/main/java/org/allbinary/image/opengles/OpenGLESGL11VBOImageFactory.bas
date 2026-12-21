@@ -51,16 +51,16 @@ FUNCTION OpenGLESGL11VBOImageFactory__new_0&&
     OpenGLESGL11VBOImageFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION OpenGLESGL11VBOImageFactory__m_getInstance_3__pOOO&& (this AS _INTEGER64, p_image AS _INTEGER64, p_bitmapFactory AS _INTEGER64, p_textureFactory AS _INTEGER64)
+FUNCTION OpenGLESGL11VBOImageFactory__m_getInstance_3__pOOO__xImage_PlatformBitmapBaseFactory_PlatformTextureBaseFactory&& (this AS _INTEGER64, p_image AS _INTEGER64, p_bitmapFactory AS _INTEGER64, p_textureFactory AS _INTEGER64)
     DIM l_image AS _INTEGER64
     DIM l_bitmapFactory AS _INTEGER64
     DIM l_textureFactory AS _INTEGER64
     l_image = p_image
     l_bitmapFactory = p_bitmapFactory
     l_textureFactory = p_textureFactory
-        OpenGLESGL11VBOImageFactory__m_getInstance_3__pOOO = OpenGLESGL10Image__new_3((l_image), (l_bitmapFactory), (l_textureFactory))
+        OpenGLESGL11VBOImageFactory__m_getInstance_3__pOOO__xImage_PlatformBitmapBaseFactory_PlatformTextureBaseFactory = OpenGLESGL10Image__new_3((l_image), (l_bitmapFactory), (l_textureFactory))
         EXIT FUNCTION
-    OpenGLESGL11VBOImageFactory__m_getInstance_3__pOOO = 0
+    OpenGLESGL11VBOImageFactory__m_getInstance_3__pOOO__xImage_PlatformBitmapBaseFactory_PlatformTextureBaseFactory = 0
     EXIT FUNCTION
 END FUNCTION
 

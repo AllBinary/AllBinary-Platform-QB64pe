@@ -91,28 +91,28 @@ FUNCTION ABCustomForm__m_delete_1__pI&& (this AS _INTEGER64, p_itemNum AS _INTEG
     ABCustomForm__m_delete_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ABCustomForm__m_append_1__pO&& (this AS _INTEGER64, p_item AS _INTEGER64)
+FUNCTION ABCustomForm__m_append_1__pO__xABCustomItem&& (this AS _INTEGER64, p_item AS _INTEGER64)
     DIM l_item AS _INTEGER64
     l_item = p_item
-        ABCustomForm__m_append_1__pO = (-1)
+        ABCustomForm__m_append_1__pO__xABCustomItem = (-1)
         EXIT FUNCTION
-    ABCustomForm__m_append_1__pO = 0
+    ABCustomForm__m_append_1__pO__xABCustomItem = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ABCustomForm__m_insert_2__pIO&& (this AS _INTEGER64, p_itemNum AS _INTEGER64, p_item AS _INTEGER64)
+FUNCTION ABCustomForm__m_insert_2__pIO__xint_ABCustomItem&& (this AS _INTEGER64, p_itemNum AS _INTEGER64, p_item AS _INTEGER64)
     DIM l_itemNum AS _INTEGER64
     DIM l_item AS _INTEGER64
     l_itemNum = p_itemNum
     l_item = p_item
-    ABCustomForm__m_insert_2__pIO = 0
+    ABCustomForm__m_insert_2__pIO__xint_ABCustomItem = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ABCustomForm__m_set_2__pIO&& (this AS _INTEGER64, p_itemNum AS _INTEGER64, p_item AS _INTEGER64)
+FUNCTION ABCustomForm__m_set_2__pIO__xint_ABCustomItem&& (this AS _INTEGER64, p_itemNum AS _INTEGER64, p_item AS _INTEGER64)
     DIM l_itemNum AS _INTEGER64
     DIM l_item AS _INTEGER64
     l_itemNum = p_itemNum
     l_item = p_item
-    ABCustomForm__m_set_2__pIO = 0
+    ABCustomForm__m_set_2__pIO__xint_ABCustomItem = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ABCustomForm__m_get_1__pI&& (this AS _INTEGER64, p_itemNum AS _INTEGER64)
@@ -132,10 +132,10 @@ FUNCTION ABCustomForm__m_getWidth_0&& (this AS _INTEGER64)
     ABCustomForm__m_getWidth_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ABCustomForm__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION ABCustomForm__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    ABCustomForm__m_paint_1__pO = 0
+    ABCustomForm__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ABCustomForm__m_getTitle_0&& (this AS _INTEGER64)

@@ -87,7 +87,7 @@ FUNCTION StringMaker__m_appendchar_1__pC&& (this AS _INTEGER64, p_c AS _INTEGER6
     StringMaker__m_appendchar_1__pC = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION StringMaker__m_appendCharArray_3__pAII&& (this AS _INTEGER64, p_charArray AS _INTEGER64, p_start AS _INTEGER64, p_end AS _INTEGER64)
+FUNCTION StringMaker__m_appendCharArray_3__pAII__xcharA_int_int&& (this AS _INTEGER64, p_charArray AS _INTEGER64, p_start AS _INTEGER64, p_end AS _INTEGER64)
     DIM l_charArray AS _INTEGER64
     DIM l_start AS _INTEGER64
     DIM l_end AS _INTEGER64
@@ -98,7 +98,7 @@ FUNCTION StringMaker__m_appendCharArray_3__pAII&& (this AS _INTEGER64, p_charArr
     l_end = p_end
         jdis = jm_ensureCapacity_1__hI((this), ji((StringMaker__uget_currentLength((this)) + (ji((l_end - l_start))))))
         IF (jexc <> 0) THEN
-            StringMaker__m_appendCharArray_3__pAII = 0
+            StringMaker__m_appendCharArray_3__pAII__xcharA_int_int = 0
             EXIT FUNCTION
         END IF
         
@@ -118,12 +118,12 @@ FUNCTION StringMaker__m_appendCharArray_3__pAII&& (this AS _INTEGER64, p_charArr
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            StringMaker__m_appendCharArray_3__pAII = 0
+            StringMaker__m_appendCharArray_3__pAII__xcharA_int_int = 0
             EXIT FUNCTION
         END IF
-        StringMaker__m_appendCharArray_3__pAII = this
+        StringMaker__m_appendCharArray_3__pAII__xcharA_int_int = this
         EXIT FUNCTION
-    StringMaker__m_appendCharArray_3__pAII = 0
+    StringMaker__m_appendCharArray_3__pAII__xcharA_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION StringMaker__m_appendbyte_1__pI&& (this AS _INTEGER64, p_b AS _INTEGER64)

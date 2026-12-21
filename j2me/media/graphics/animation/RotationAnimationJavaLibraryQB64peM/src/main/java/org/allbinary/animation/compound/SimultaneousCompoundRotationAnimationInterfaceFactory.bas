@@ -71,12 +71,12 @@ FUNCTION SimultaneousCompoundRotationAnimationInterfaceFactory__m_createArray_1_
     SimultaneousCompoundRotationAnimationInterfaceFactory__m_createArray_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SimultaneousCompoundRotationAnimationInterfaceFactory__m_createAnimation_1__pA&& (this AS _INTEGER64, p_animationInterfaceArray AS _INTEGER64)
+FUNCTION SimultaneousCompoundRotationAnimationInterfaceFactory__m_createAnimation_1__pA__xAnimationA&& (this AS _INTEGER64, p_animationInterfaceArray AS _INTEGER64)
     DIM l_animationInterfaceArray AS _INTEGER64
     l_animationInterfaceArray = p_animationInterfaceArray
-        SimultaneousCompoundRotationAnimationInterfaceFactory__m_createAnimation_1__pA = SimultaneousCompoundRotationAnimation__new_2((l_animationInterfaceArray), jm_getOrCreateInstance_0(SimultaneousCompoundRotationAnimationInterfaceFactory__uget_animationBehaviorFactory((this))))
+        SimultaneousCompoundRotationAnimationInterfaceFactory__m_createAnimation_1__pA__xAnimationA = SimultaneousCompoundRotationAnimation__new_2((l_animationInterfaceArray), jm_getOrCreateInstance_0(SimultaneousCompoundRotationAnimationInterfaceFactory__uget_animationBehaviorFactory((this))))
         EXIT FUNCTION
-    SimultaneousCompoundRotationAnimationInterfaceFactory__m_createAnimation_1__pA = 0
+    SimultaneousCompoundRotationAnimationInterfaceFactory__m_createAnimation_1__pA__xAnimationA = 0
     EXIT FUNCTION
 END FUNCTION
 

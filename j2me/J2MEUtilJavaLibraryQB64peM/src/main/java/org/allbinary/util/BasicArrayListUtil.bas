@@ -87,29 +87,29 @@ FUNCTION BasicArrayListUtil__s_getInstance_0&&
     BasicArrayListUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicArrayListUtil__m_getRandom_1__pO&& (this AS _INTEGER64, p_list AS _INTEGER64)
+FUNCTION BasicArrayListUtil__m_getRandom_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_list AS _INTEGER64)
     DIM l_list AS _INTEGER64
     DIM l_i_random AS _INTEGER64
     l_list = p_list
-        l_i_random = jm_getRandomIndex_1__hO((this), (l_list))
+        l_i_random = jm_getRandomIndex_1__hO__xBasicArrayList((this), (l_list))
         IF (jexc <> 0) THEN
-            BasicArrayListUtil__m_getRandom_1__pO = 0
+            BasicArrayListUtil__m_getRandom_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
-        BasicArrayListUtil__m_getRandom_1__pO = jr_aget(jgetf_objectArray((l_list)), (l_i_random))
+        BasicArrayListUtil__m_getRandom_1__pO__xBasicArrayList = jr_aget(jgetf_objectArray((l_list)), (l_i_random))
         EXIT FUNCTION
-    BasicArrayListUtil__m_getRandom_1__pO = 0
+    BasicArrayListUtil__m_getRandom_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicArrayListUtil__m_getRandomIndex_1__pO&& (this AS _INTEGER64, p_list AS _INTEGER64)
+FUNCTION BasicArrayListUtil__m_getRandomIndex_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_list AS _INTEGER64)
     DIM l_list AS _INTEGER64
     l_list = p_list
-        BasicArrayListUtil__m_getRandomIndex_1__pO = jm_getAbsoluteNextInt_1__hI(BasicArrayListUtil__uget_myRandomFactory((this)), jm_size_0((l_list)))
+        BasicArrayListUtil__m_getRandomIndex_1__pO__xBasicArrayList = jm_getAbsoluteNextInt_1__hI(BasicArrayListUtil__uget_myRandomFactory((this)), jm_size_0((l_list)))
         EXIT FUNCTION
-    BasicArrayListUtil__m_getRandomIndex_1__pO = 0
+    BasicArrayListUtil__m_getRandomIndex_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicArrayListUtil__m_reverse_1__pO&& (this AS _INTEGER64, p_list AS _INTEGER64)
+FUNCTION BasicArrayListUtil__m_reverse_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_list AS _INTEGER64)
     DIM l_list AS _INTEGER64
     DIM l_lastMinusOneIndex AS _INTEGER64
     DIM l_temp AS _INTEGER64
@@ -120,7 +120,7 @@ FUNCTION BasicArrayListUtil__m_reverse_1__pO&& (this AS _INTEGER64, p_list AS _I
     l_list = p_list
         l_lastMinusOneIndex = ji((jm_size_0((l_list)) - 2))
         IF (jexc <> 0) THEN
-            BasicArrayListUtil__m_reverse_1__pO = 0
+            BasicArrayListUtil__m_reverse_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         l_temp = 0
@@ -146,19 +146,19 @@ FUNCTION BasicArrayListUtil__m_reverse_1__pO&& (this AS _INTEGER64, p_list AS _I
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_addAt_2__hIO((l_list), ji((l_secondSwapIndex + 1)), (l_temp))
+            jdis = jm_addAt_2__hIO__xint_Any((l_list), ji((l_secondSwapIndex + 1)), (l_temp))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            BasicArrayListUtil__m_reverse_1__pO = 0
+            BasicArrayListUtil__m_reverse_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
-    BasicArrayListUtil__m_reverse_1__pO = 0
+    BasicArrayListUtil__m_reverse_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BasicArrayListUtil__m_log_1__pO&& (this AS _INTEGER64, p_list AS _INTEGER64)
+FUNCTION BasicArrayListUtil__m_log_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_list AS _INTEGER64)
     DIM l_list AS _INTEGER64
     DIM l_S_LABEL AS _INTEGER64
     DIM l_size AS _INTEGER64
@@ -170,22 +170,22 @@ FUNCTION BasicArrayListUtil__m_log_1__pO&& (this AS _INTEGER64, p_list AS _INTEG
         l_S_LABEL = jr_str(" s: ")
         l_size = jm_size_0((l_list))
         IF (jexc <> 0) THEN
-            BasicArrayListUtil__m_log_1__pO = 0
+            BasicArrayListUtil__m_log_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            BasicArrayListUtil__m_log_1__pO = 0
+            BasicArrayListUtil__m_log_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_TOTAL_LABEL(CommonLabels__s_getInstance_0))
         IF (jexc <> 0) THEN
-            BasicArrayListUtil__m_log_1__pO = 0
+            BasicArrayListUtil__m_log_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         jdis = jm_appendint_1__hI((l_stringBuffer), (l_size))
         IF (jexc <> 0) THEN
-            BasicArrayListUtil__m_log_1__pO = 0
+            BasicArrayListUtil__m_log_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
         
@@ -213,12 +213,12 @@ FUNCTION BasicArrayListUtil__m_log_1__pO&& (this AS _INTEGER64, p_list AS _INTEG
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            BasicArrayListUtil__m_log_1__pO = 0
+            BasicArrayListUtil__m_log_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
-        BasicArrayListUtil__m_log_1__pO = jm_toString_0((l_stringBuffer))
+        BasicArrayListUtil__m_log_1__pO__xBasicArrayList = jm_toString_0((l_stringBuffer))
         EXIT FUNCTION
-    BasicArrayListUtil__m_log_1__pO = 0
+    BasicArrayListUtil__m_log_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicArrayListUtil__m_getImmutableInstance_0&& (this AS _INTEGER64)
@@ -288,7 +288,7 @@ FUNCTION BasicArrayListUtil__s_main_1__pA&& (p_args AS _INTEGER64)
             BasicArrayListUtil__s_main_1__pA = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_reverse_1__hO(BasicArrayListUtil__s_getInstance_0, (l_list))
+        jdis = jm_reverse_1__hO__xBasicArrayList(BasicArrayListUtil__s_getInstance_0, (l_list))
         IF (jexc <> 0) THEN
             BasicArrayListUtil__s_main_1__pA = 0
             EXIT FUNCTION

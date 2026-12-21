@@ -68,7 +68,7 @@ FUNCTION SelectableTextItem__m_isFocusable_0&& (this AS _INTEGER64)
     SelectableTextItem__m_isFocusable_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SelectableTextItem__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION SelectableTextItem__m_paintXY_3__pOII__xGraphics_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
@@ -76,29 +76,29 @@ FUNCTION SelectableTextItem__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphics
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-        jdis = jm_process_1__hO(SelectableTextItem__uget_myFontProcessor((this)), (l_graphics))
+        jdis = jm_process_1__hO__xGraphics(SelectableTextItem__uget_myFontProcessor((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            SelectableTextItem__m_paintXY_3__pOII = 0
+            SelectableTextItem__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
         l_stringComponent = jm_getLabelStringComponent_0((this))
         IF (jexc <> 0) THEN
-            SelectableTextItem__m_paintXY_3__pOII = 0
+            SelectableTextItem__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
         IF (l_stringComponent <> 0) THEN
             jdis = jm_setColor_1__hI((l_graphics), jm_intValue_0(jm_getForegroundBasicColor_0((l_stringComponent))))
             IF (jexc <> 0) THEN
-                SelectableTextItem__m_paintXY_3__pOII = 0
+                SelectableTextItem__m_paintXY_3__pOII__xGraphics_int_int = 0
                 EXIT FUNCTION
             END IF
         END IF
         jdis = jm_drawString_4__hUIII((l_graphics), jm_getLabel_0((this)), ji((l_x + 2)), (l_y), 0)
         IF (jexc <> 0) THEN
-            SelectableTextItem__m_paintXY_3__pOII = 0
+            SelectableTextItem__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
-    SelectableTextItem__m_paintXY_3__pOII = 0
+    SelectableTextItem__m_paintXY_3__pOII__xGraphics_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 

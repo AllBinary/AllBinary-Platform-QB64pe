@@ -72,16 +72,16 @@ FUNCTION TransformInfoHttpStoreFactory__new_0&&
     TransformInfoHttpStoreFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TransformInfoHttpStoreFactory__m_getInstance_3__pOOO&& (this AS _INTEGER64, p_databaseHashMap AS _INTEGER64, p_propertiesHashMap AS _INTEGER64, p_pageContext AS _INTEGER64)
+FUNCTION TransformInfoHttpStoreFactory__m_getInstance_3__pOOO__xHashMap_HashMap_PageContext&& (this AS _INTEGER64, p_databaseHashMap AS _INTEGER64, p_propertiesHashMap AS _INTEGER64, p_pageContext AS _INTEGER64)
     DIM l_databaseHashMap AS _INTEGER64
     DIM l_propertiesHashMap AS _INTEGER64
     DIM l_pageContext AS _INTEGER64
     l_databaseHashMap = p_databaseHashMap
     l_propertiesHashMap = p_propertiesHashMap
     l_pageContext = p_pageContext
-        TransformInfoHttpStoreFactory__m_getInstance_3__pOOO = TransformInfoHttpStore__new_3((l_databaseHashMap), (l_propertiesHashMap), (l_pageContext))
+        TransformInfoHttpStoreFactory__m_getInstance_3__pOOO__xHashMap_HashMap_PageContext = TransformInfoHttpStore__new_3((l_databaseHashMap), (l_propertiesHashMap), (l_pageContext))
         EXIT FUNCTION
-    TransformInfoHttpStoreFactory__m_getInstance_3__pOOO = 0
+    TransformInfoHttpStoreFactory__m_getInstance_3__pOOO__xHashMap_HashMap_PageContext = 0
     EXIT FUNCTION
 END FUNCTION
 

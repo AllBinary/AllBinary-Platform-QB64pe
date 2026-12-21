@@ -103,12 +103,12 @@ FUNCTION UserEntity__new_0&&
     UserEntity__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION UserEntity__m_insert_1__pO&& (this AS _INTEGER64, p_values AS _INTEGER64)
+FUNCTION UserEntity__m_insert_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_values AS _INTEGER64)
     DIM l_values AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_values = p_values
         DO
-            jdis = AbSqlBean__m_insert_1__hO((this), (l_values))
+            jdis = AbSqlBean__m_insert_1__hO__xBasicArrayList((this), (l_values))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -126,16 +126,16 @@ FUNCTION UserEntity__m_insert_1__pO&& (this AS _INTEGER64, p_values AS _INTEGER6
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOUU(UserEntity__uget_logUtil((this)), jgetf_FAILURE(UserEntity__uget_commonStrings((this))), (this), UserEntity__uget_INSERT((this)), (l_e))
                 IF (jexc <> 0) THEN
-                    UserEntity__m_insert_1__pO = 0
+                    UserEntity__m_insert_1__pO__xBasicArrayList = 0
                     EXIT FUNCTION
                 END IF
             END IF
         END IF
         IF (jexc <> 0) THEN
-            UserEntity__m_insert_1__pO = 0
+            UserEntity__m_insert_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
-    UserEntity__m_insert_1__pO = 0
+    UserEntity__m_insert_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UserEntity__m_getAdministrators_0&& (this AS _INTEGER64)
@@ -144,7 +144,7 @@ FUNCTION UserEntity__m_getAdministrators_0&& (this AS _INTEGER64)
     UserEntity__m_getAdministrators_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION UserEntity__m_getStoreManagers_1__pO&& (this AS _INTEGER64, p_storeFrontInterface AS _INTEGER64)
+FUNCTION UserEntity__m_getStoreManagers_1__pO__xStoreFrontInterface&& (this AS _INTEGER64, p_storeFrontInterface AS _INTEGER64)
     DIM l_storeFrontInterface AS _INTEGER64
     DIM l_keysAndValues AS _INTEGER64
     DIM l_usersVector AS _INTEGER64
@@ -156,32 +156,32 @@ FUNCTION UserEntity__m_getStoreManagers_1__pO&& (this AS _INTEGER64, p_storeFron
     l_storeFrontInterface = p_storeFrontInterface
         l_keysAndValues = jm_createHashMap_0(StdUtil__s_getInstance_0)
         IF (jexc <> 0) THEN
-            UserEntity__m_getStoreManagers_1__pO = 0
+            UserEntity__m_getStoreManagers_1__pO__xStoreFrontInterface = 0
             EXIT FUNCTION
         END IF
         l_usersVector = BasicArrayListD__new_0
         IF (jexc <> 0) THEN
-            UserEntity__m_getStoreManagers_1__pO = 0
+            UserEntity__m_getStoreManagers_1__pO__xStoreFrontInterface = 0
             EXIT FUNCTION
         END IF
         jdis = jm_put_2__hSS((l_keysAndValues), jm_toString_0(UserRoleData__sget_NAME), jm_toString_0(jgetf_STOREMANAGER(UserRoleFactory__s_getInstance_0)))
         IF (jexc <> 0) THEN
-            UserEntity__m_getStoreManagers_1__pO = 0
+            UserEntity__m_getStoreManagers_1__pO__xStoreFrontInterface = 0
             EXIT FUNCTION
         END IF
         jdis = jm_put_2__hSS((l_keysAndValues), UserData__sget_PERMISSIONS, jm_getName_0((l_storeFrontInterface)))
         IF (jexc <> 0) THEN
-            UserEntity__m_getStoreManagers_1__pO = 0
+            UserEntity__m_getStoreManagers_1__pO__xStoreFrontInterface = 0
             EXIT FUNCTION
         END IF
-        l_usersHashMapVector = AbSqlBean__m_getRows_1__hO((this), (l_keysAndValues))
+        l_usersHashMapVector = AbSqlBean__m_getRows_1__hO__xHashMap((this), (l_keysAndValues))
         IF (jexc <> 0) THEN
-            UserEntity__m_getStoreManagers_1__pO = 0
+            UserEntity__m_getStoreManagers_1__pO__xStoreFrontInterface = 0
             EXIT FUNCTION
         END IF
         l_size = jm_size_0((l_usersHashMapVector))
         IF (jexc <> 0) THEN
-            UserEntity__m_getStoreManagers_1__pO = 0
+            UserEntity__m_getStoreManagers_1__pO__xStoreFrontInterface = 0
             EXIT FUNCTION
         END IF
         
@@ -200,19 +200,19 @@ FUNCTION UserEntity__m_getStoreManagers_1__pO&& (this AS _INTEGER64, p_storeFron
                 EXIT DO
             END IF
             IF (l_userHashMap <> 0) THEN
-                jdis = jm_add_1__hO((l_usersVector), User__new_1((l_userHashMap)))
+                jdis = jm_add_1__hO__xUser((l_usersVector), User__new_1((l_userHashMap)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            UserEntity__m_getStoreManagers_1__pO = 0
+            UserEntity__m_getStoreManagers_1__pO__xStoreFrontInterface = 0
             EXIT FUNCTION
         END IF
-        UserEntity__m_getStoreManagers_1__pO = l_usersVector
+        UserEntity__m_getStoreManagers_1__pO__xStoreFrontInterface = l_usersVector
         EXIT FUNCTION
-    UserEntity__m_getStoreManagers_1__pO = 0
+    UserEntity__m_getStoreManagers_1__pO__xStoreFrontInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UserEntity__m_getCustomers_0&& (this AS _INTEGER64)
@@ -221,7 +221,7 @@ FUNCTION UserEntity__m_getCustomers_0&& (this AS _INTEGER64)
     UserEntity__m_getCustomers_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION UserEntity__m_getUsersWithRole_1__pO&& (this AS _INTEGER64, p_userRole AS _INTEGER64)
+FUNCTION UserEntity__m_getUsersWithRole_1__pO__xUserRole&& (this AS _INTEGER64, p_userRole AS _INTEGER64)
     DIM l_userRole AS _INTEGER64
     DIM l_keysAndValues AS _INTEGER64
     DIM l_usersVector AS _INTEGER64
@@ -233,27 +233,27 @@ FUNCTION UserEntity__m_getUsersWithRole_1__pO&& (this AS _INTEGER64, p_userRole 
     l_userRole = p_userRole
         l_keysAndValues = jm_createHashMap_0(StdUtil__s_getInstance_0)
         IF (jexc <> 0) THEN
-            UserEntity__m_getUsersWithRole_1__pO = 0
+            UserEntity__m_getUsersWithRole_1__pO__xUserRole = 0
             EXIT FUNCTION
         END IF
         l_usersVector = BasicArrayListD__new_0
         IF (jexc <> 0) THEN
-            UserEntity__m_getUsersWithRole_1__pO = 0
+            UserEntity__m_getUsersWithRole_1__pO__xUserRole = 0
             EXIT FUNCTION
         END IF
         jdis = jm_put_2__hSS((l_keysAndValues), jm_toString_0(UserRoleData__sget_NAME), jm_toString_0((l_userRole)))
         IF (jexc <> 0) THEN
-            UserEntity__m_getUsersWithRole_1__pO = 0
+            UserEntity__m_getUsersWithRole_1__pO__xUserRole = 0
             EXIT FUNCTION
         END IF
-        l_usersHashMapVector = AbSqlBean__m_getRows_1__hO((this), (l_keysAndValues))
+        l_usersHashMapVector = AbSqlBean__m_getRows_1__hO__xHashMap((this), (l_keysAndValues))
         IF (jexc <> 0) THEN
-            UserEntity__m_getUsersWithRole_1__pO = 0
+            UserEntity__m_getUsersWithRole_1__pO__xUserRole = 0
             EXIT FUNCTION
         END IF
         l_size = jm_size_0((l_usersHashMapVector))
         IF (jexc <> 0) THEN
-            UserEntity__m_getUsersWithRole_1__pO = 0
+            UserEntity__m_getUsersWithRole_1__pO__xUserRole = 0
             EXIT FUNCTION
         END IF
         
@@ -272,22 +272,22 @@ FUNCTION UserEntity__m_getUsersWithRole_1__pO&& (this AS _INTEGER64, p_userRole 
                 EXIT DO
             END IF
             IF (l_userHashMap <> 0) THEN
-                jdis = jm_add_1__hO((l_usersVector), User__new_1((l_userHashMap)))
+                jdis = jm_add_1__hO__xUser((l_usersVector), User__new_1((l_userHashMap)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            UserEntity__m_getUsersWithRole_1__pO = 0
+            UserEntity__m_getUsersWithRole_1__pO__xUserRole = 0
             EXIT FUNCTION
         END IF
-        UserEntity__m_getUsersWithRole_1__pO = l_usersVector
+        UserEntity__m_getUsersWithRole_1__pO__xUserRole = l_usersVector
         EXIT FUNCTION
-    UserEntity__m_getUsersWithRole_1__pO = 0
+    UserEntity__m_getUsersWithRole_1__pO__xUserRole = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION UserEntity__m_getUsers_1__pO&& (this AS _INTEGER64, p_storeFrontInterface AS _INTEGER64)
+FUNCTION UserEntity__m_getUsers_1__pO__xStoreFrontInterface&& (this AS _INTEGER64, p_storeFrontInterface AS _INTEGER64)
     DIM l_storeFrontInterface AS _INTEGER64
     DIM l_keysAndValues AS _INTEGER64
     DIM l_usersVector AS _INTEGER64
@@ -299,27 +299,27 @@ FUNCTION UserEntity__m_getUsers_1__pO&& (this AS _INTEGER64, p_storeFrontInterfa
     l_storeFrontInterface = p_storeFrontInterface
         l_keysAndValues = jm_createHashMap_0(StdUtil__s_getInstance_0)
         IF (jexc <> 0) THEN
-            UserEntity__m_getUsers_1__pO = 0
+            UserEntity__m_getUsers_1__pO__xStoreFrontInterface = 0
             EXIT FUNCTION
         END IF
         l_usersVector = BasicArrayListD__new_0
         IF (jexc <> 0) THEN
-            UserEntity__m_getUsers_1__pO = 0
+            UserEntity__m_getUsers_1__pO__xStoreFrontInterface = 0
             EXIT FUNCTION
         END IF
         jdis = jm_put_2__hSS((l_keysAndValues), jgetf_NAME(StoreFrontData__s_getInstance_0), jm_getName_0((l_storeFrontInterface)))
         IF (jexc <> 0) THEN
-            UserEntity__m_getUsers_1__pO = 0
+            UserEntity__m_getUsers_1__pO__xStoreFrontInterface = 0
             EXIT FUNCTION
         END IF
-        l_usersHashMapVector = AbSqlBean__m_getRows_1__hO((this), (l_keysAndValues))
+        l_usersHashMapVector = AbSqlBean__m_getRows_1__hO__xHashMap((this), (l_keysAndValues))
         IF (jexc <> 0) THEN
-            UserEntity__m_getUsers_1__pO = 0
+            UserEntity__m_getUsers_1__pO__xStoreFrontInterface = 0
             EXIT FUNCTION
         END IF
         l_size = jm_size_0((l_usersHashMapVector))
         IF (jexc <> 0) THEN
-            UserEntity__m_getUsers_1__pO = 0
+            UserEntity__m_getUsers_1__pO__xStoreFrontInterface = 0
             EXIT FUNCTION
         END IF
         
@@ -338,19 +338,19 @@ FUNCTION UserEntity__m_getUsers_1__pO&& (this AS _INTEGER64, p_storeFrontInterfa
                 EXIT DO
             END IF
             IF (l_userHashMap <> 0) THEN
-                jdis = jm_add_1__hO((l_usersVector), User__new_1((l_userHashMap)))
+                jdis = jm_add_1__hO__xUser((l_usersVector), User__new_1((l_userHashMap)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
             END IF
             LOOP
         IF (jexc <> 0) THEN
-            UserEntity__m_getUsers_1__pO = 0
+            UserEntity__m_getUsers_1__pO__xStoreFrontInterface = 0
             EXIT FUNCTION
         END IF
-        UserEntity__m_getUsers_1__pO = l_usersVector
+        UserEntity__m_getUsers_1__pO__xStoreFrontInterface = l_usersVector
         EXIT FUNCTION
-    UserEntity__m_getUsers_1__pO = 0
+    UserEntity__m_getUsers_1__pO__xStoreFrontInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UserEntity__m_getUser_1__pS&& (this AS _INTEGER64, p_userName AS _INTEGER64)
@@ -368,13 +368,13 @@ FUNCTION UserEntity__m_getUser_1__pS&& (this AS _INTEGER64, p_userName AS _INTEG
             UserEntity__m_getUser_1__pS = 0
             EXIT FUNCTION
         END IF
-        l_userHashMap = AbSqlBean__m_getRow_1__hO((this), (l_row))
+        l_userHashMap = AbSqlBean__m_getRow_1__hO__xHashMap((this), (l_row))
         IF (jexc <> 0) THEN
             UserEntity__m_getUser_1__pS = 0
             EXIT FUNCTION
         END IF
         IF (l_userHashMap <> 0) THEN
-            UserEntity__m_getUser_1__pS = CreateUserFactory__s_getInstance_1__hO((l_userHashMap))
+            UserEntity__m_getUser_1__pS = CreateUserFactory__s_getInstance_1__hO__xHashMap((l_userHashMap))
             EXIT FUNCTION
         ELSE
             UserEntity__m_getUser_1__pS = 0
@@ -556,17 +556,17 @@ FUNCTION UserEntity__m_login_2__pSS&& (this AS _INTEGER64, p_userName AS _INTEGE
     UserEntity__m_login_2__pSS = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION UserEntity__m_update_2__pSO&& (this AS _INTEGER64, p_userName AS _INTEGER64, p_updatedValues AS _INTEGER64)
+FUNCTION UserEntity__m_update_2__pSO__xString_HashMap&& (this AS _INTEGER64, p_userName AS _INTEGER64, p_updatedValues AS _INTEGER64)
     DIM l_userName AS _INTEGER64
     DIM l_updatedValues AS _INTEGER64
     l_userName = p_userName
     l_updatedValues = p_updatedValues
-        jdis = AbSqlBean__m_updateWhere_3__hSSO((this), UserData__sget_USERNAME, (l_userName), (l_updatedValues))
+        jdis = AbSqlBean__m_updateWhere_3__hSSO__xString_String_HashMap((this), UserData__sget_USERNAME, (l_userName), (l_updatedValues))
         IF (jexc <> 0) THEN
-            UserEntity__m_update_2__pSO = 0
+            UserEntity__m_update_2__pSO__xString_HashMap = 0
             EXIT FUNCTION
         END IF
-    UserEntity__m_update_2__pSO = 0
+    UserEntity__m_update_2__pSO__xString_HashMap = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UserEntity__m_dropTables_0&& (this AS _INTEGER64)

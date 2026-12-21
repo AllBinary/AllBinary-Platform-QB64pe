@@ -124,10 +124,10 @@ FUNCTION TweenedImageAnimation__m_getSize_0&& (this AS _INTEGER64)
     TweenedImageAnimation__m_getSize_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TweenedImageAnimation__m_setSequence_1__pA&& (this AS _INTEGER64, p_sequence AS _INTEGER64)
+FUNCTION TweenedImageAnimation__m_setSequence_1__pA__xintA&& (this AS _INTEGER64, p_sequence AS _INTEGER64)
     DIM l_sequence AS _INTEGER64
     l_sequence = p_sequence
-    TweenedImageAnimation__m_setSequence_1__pA = 0
+    TweenedImageAnimation__m_setSequence_1__pA__xintA = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TweenedImageAnimation__m_getSequence_0&& (this AS _INTEGER64)
@@ -136,7 +136,7 @@ FUNCTION TweenedImageAnimation__m_getSequence_0&& (this AS _INTEGER64)
     TweenedImageAnimation__m_getSequence_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TweenedImageAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION TweenedImageAnimation__m_paintXY_3__pOII__xGraphics_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
@@ -148,17 +148,17 @@ FUNCTION TweenedImageAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graph
     l_y = p_y
         l_frame = jm_getFrame_0((this))
         IF (jexc <> 0) THEN
-            TweenedImageAnimation__m_paintXY_3__pOII = 0
+            TweenedImageAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
         l_currentX = ji((TweenedImageAnimation__uget_dx((this)) * l_frame))
         l_currentY = ji((TweenedImageAnimation__uget_dy((this)) * l_frame))
         jdis = jm_drawImage_4__hOIII((l_graphics), TweenedImageAnimation__uget_image((this)), ji((l_x + l_currentX)), ji((l_y + l_currentY)), TweenedImageAnimation__uget_anchor((this)))
         IF (jexc <> 0) THEN
-            TweenedImageAnimation__m_paintXY_3__pOII = 0
+            TweenedImageAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
-    TweenedImageAnimation__m_paintXY_3__pOII = 0
+    TweenedImageAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TweenedImageAnimation__m_close_0&& (this AS _INTEGER64)

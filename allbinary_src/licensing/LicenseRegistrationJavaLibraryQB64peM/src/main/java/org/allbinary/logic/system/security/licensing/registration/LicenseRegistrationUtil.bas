@@ -95,7 +95,7 @@ FUNCTION LicenseRegistrationUtil__s_process_2__pOS&& (p_abeClientInformation AS 
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_get_1__hO(XmlRpcRemoteLicenseRegistrationClient__new_1((l_abeClientInformation)), (l_hashtable))
+            jdis = jm_get_1__hO__xABHashtable(XmlRpcRemoteLicenseRegistrationClient__new_1((l_abeClientInformation)), (l_hashtable))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

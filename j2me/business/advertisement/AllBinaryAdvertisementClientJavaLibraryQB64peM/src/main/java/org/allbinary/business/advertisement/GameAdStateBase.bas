@@ -61,21 +61,21 @@ FUNCTION GameAdStateBase__new_1&& (p_adConfiguration AS _INTEGER64)
     GameAdStateBase__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameAdStateBase__m_initViewArray_1__pA&& (this AS _INTEGER64, p_viewArray AS _INTEGER64)
+FUNCTION GameAdStateBase__m_initViewArray_1__pA__xAnyA&& (this AS _INTEGER64, p_viewArray AS _INTEGER64)
     DIM l_viewArray AS _INTEGER64
     l_viewArray = p_viewArray
-    GameAdStateBase__m_initViewArray_1__pA = 0
+    GameAdStateBase__m_initViewArray_1__pA__xAnyA = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameAdStateBase__m_onStart_1__pO&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
+FUNCTION GameAdStateBase__m_onStart_1__pO__xAny&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     l_anyType = p_anyType
         jdis = jm_init_0((this))
         IF (jexc <> 0) THEN
-            GameAdStateBase__m_onStart_1__pO = 0
+            GameAdStateBase__m_onStart_1__pO__xAny = 0
             EXIT FUNCTION
         END IF
-    GameAdStateBase__m_onStart_1__pO = 0
+    GameAdStateBase__m_onStart_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameAdStateBase__m_init_0&& (this AS _INTEGER64)
@@ -104,23 +104,23 @@ FUNCTION GameAdStateBase__m_hide_0&& (this AS _INTEGER64)
     GameAdStateBase__m_hide_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameAdStateBase__m_onEvent_1__pO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
+FUNCTION GameAdStateBase__m_onEvent_1__pO__xAllBinaryEventObject&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     l_eventObject = p_eventObject
         jdis = ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0), (this))
         IF (jexc <> 0) THEN
-            GameAdStateBase__m_onEvent_1__pO = 0
+            GameAdStateBase__m_onEvent_1__pO__xAllBinaryEventObject = 0
             EXIT FUNCTION
         END IF
-    GameAdStateBase__m_onEvent_1__pO = 0
+    GameAdStateBase__m_onEvent_1__pO__xAllBinaryEventObject = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameAdStateBase__m_processAdState_2__pOO&& (this AS _INTEGER64, p_gameState AS _INTEGER64, p_gameType AS _INTEGER64)
+FUNCTION GameAdStateBase__m_processAdState_2__pOO__xGameState_GameType&& (this AS _INTEGER64, p_gameState AS _INTEGER64, p_gameType AS _INTEGER64)
     DIM l_gameState AS _INTEGER64
     DIM l_gameType AS _INTEGER64
     l_gameState = p_gameState
     l_gameType = p_gameType
-    GameAdStateBase__m_processAdState_2__pOO = 0
+    GameAdStateBase__m_processAdState_2__pOO__xGameState_GameType = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameAdStateBase__m_processPageAdState_0&& (this AS _INTEGER64)

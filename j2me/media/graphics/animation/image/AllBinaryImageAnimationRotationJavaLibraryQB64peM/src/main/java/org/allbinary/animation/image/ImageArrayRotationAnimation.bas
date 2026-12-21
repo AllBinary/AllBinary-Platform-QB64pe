@@ -59,7 +59,7 @@ FUNCTION ImageArrayRotationAnimation__init_4&& (this AS _INTEGER64, p_imageArray
             EXIT FUNCTION
         END IF
         jdis = ImageArrayRotationAnimation__initFields((this))
-        jdis = jm_initImageArray_3__hAOI((this), (l_imageArray), (l_angleInfo), (l_totalAngle))
+        jdis = jm_initImageArray_3__hAOI__xImageA_AngleInfo_int((this), (l_imageArray), (l_angleInfo), (l_totalAngle))
         IF (jexc <> 0) THEN
             ImageArrayRotationAnimation__init_4 = 0
             EXIT FUNCTION
@@ -79,7 +79,7 @@ FUNCTION ImageArrayRotationAnimation__new_4&& (p_imageArray AS _INTEGER64, p_ang
     ImageArrayRotationAnimation__new_4 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageArrayRotationAnimation__m_initImageArray_3__pAOI&& (this AS _INTEGER64, p_imageArray AS _INTEGER64, p_angleInfo AS _INTEGER64, p_totalAngle AS _INTEGER64)
+FUNCTION ImageArrayRotationAnimation__m_initImageArray_3__pAOI__xImageA_AngleInfo_int&& (this AS _INTEGER64, p_imageArray AS _INTEGER64, p_angleInfo AS _INTEGER64, p_totalAngle AS _INTEGER64)
     DIM l_imageArray AS _INTEGER64
     DIM l_angleInfo AS _INTEGER64
     DIM l_totalAngle AS _INTEGER64
@@ -88,38 +88,38 @@ FUNCTION ImageArrayRotationAnimation__m_initImageArray_3__pAOI&& (this AS _INTEG
     l_totalAngle = p_totalAngle
         jdis = ImageArrayRotationAnimation__uset_expectedTotalFrames((this), jidiv((l_totalAngle), jm_getAngleIncrement_0(jm_getAngleIncrementInfo_0(ImageArrayRotationAnimation__uget_angleInfo((this))))))
         IF (jexc <> 0) THEN
-            ImageArrayRotationAnimation__m_initImageArray_3__pAOI = 0
+            ImageArrayRotationAnimation__m_initImageArray_3__pAOI__xImageA_AngleInfo_int = 0
             EXIT FUNCTION
         END IF
         jdis = jm_adjustAngle_1__hI(ImageArrayRotationAnimation__uget_angleInfo((this)), 0)
         IF (jexc <> 0) THEN
-            ImageArrayRotationAnimation__m_initImageArray_3__pAOI = 0
+            ImageArrayRotationAnimation__m_initImageArray_3__pAOI__xImageA_AngleInfo_int = 0
             EXIT FUNCTION
         END IF
         IF (ImageArrayRotationAnimation__uget_expectedTotalFrames((this)) <> jm_getSize_0((this))) THEN
             jdis = jthrow(Exception__new_1(jr_str("Wrong Number of Frames")))
             IF (jexc <> 0) THEN
-                ImageArrayRotationAnimation__m_initImageArray_3__pAOI = 0
+                ImageArrayRotationAnimation__m_initImageArray_3__pAOI__xImageA_AngleInfo_int = 0
                 EXIT FUNCTION
             END IF
         END IF
-    ImageArrayRotationAnimation__m_initImageArray_3__pAOI = 0
+    ImageArrayRotationAnimation__m_initImageArray_3__pAOI__xImageA_AngleInfo_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageArrayRotationAnimation__m_setImageArray_1__pA&& (this AS _INTEGER64, p_imageArray AS _INTEGER64)
+FUNCTION ImageArrayRotationAnimation__m_setImageArray_1__pA__xImageA&& (this AS _INTEGER64, p_imageArray AS _INTEGER64)
     DIM l_imageArray AS _INTEGER64
     l_imageArray = p_imageArray
-        jdis = ImageArrayBaseRotationAnimation__m_setImageArray_1__hA((this), (l_imageArray))
+        jdis = ImageArrayBaseRotationAnimation__m_setImageArray_1__hA__xImageA((this), (l_imageArray))
         IF (jexc <> 0) THEN
-            ImageArrayRotationAnimation__m_setImageArray_1__pA = 0
+            ImageArrayRotationAnimation__m_setImageArray_1__pA__xImageA = 0
             EXIT FUNCTION
         END IF
         jdis = jm_adjustAngle_1__hI(ImageArrayRotationAnimation__uget_angleInfo((this)), 0)
         IF (jexc <> 0) THEN
-            ImageArrayRotationAnimation__m_setImageArray_1__pA = 0
+            ImageArrayRotationAnimation__m_setImageArray_1__pA__xImageA = 0
             EXIT FUNCTION
         END IF
-    ImageArrayRotationAnimation__m_setImageArray_1__pA = 0
+    ImageArrayRotationAnimation__m_setImageArray_1__pA__xImageA = 0
     EXIT FUNCTION
 END FUNCTION
 

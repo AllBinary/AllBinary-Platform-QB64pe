@@ -71,24 +71,24 @@ FUNCTION AbXslHelper__s_getInstance_0&&
     AbXslHelper__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AbXslHelper__m_translate_2__pOO&& (this AS _INTEGER64, p_xslFile AS _INTEGER64, p_xmlFile AS _INTEGER64)
+FUNCTION AbXslHelper__m_translate_2__pOO__xAbFile_AbFile&& (this AS _INTEGER64, p_xslFile AS _INTEGER64, p_xmlFile AS _INTEGER64)
     DIM l_xslFile AS _INTEGER64
     DIM l_xmlFile AS _INTEGER64
     l_xslFile = p_xslFile
     l_xmlFile = p_xmlFile
-        AbXslHelper__m_translate_2__pOO = jm_translate_2__hSS((this), jm_getAbsolutePath_0((l_xslFile)), jm_getAbsolutePath_0((l_xmlFile)))
+        AbXslHelper__m_translate_2__pOO__xAbFile_AbFile = jm_translate_2__hSS((this), jm_getAbsolutePath_0((l_xslFile)), jm_getAbsolutePath_0((l_xmlFile)))
         EXIT FUNCTION
-    AbXslHelper__m_translate_2__pOO = 0
+    AbXslHelper__m_translate_2__pOO__xAbFile_AbFile = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AbXslHelper__m_translate_2__pOO&& (this AS _INTEGER64, p_xslPath AS _INTEGER64, p_xmlPath AS _INTEGER64)
+FUNCTION AbXslHelper__m_translate_2__pOO__xAbPath_AbPath&& (this AS _INTEGER64, p_xslPath AS _INTEGER64, p_xmlPath AS _INTEGER64)
     DIM l_xslPath AS _INTEGER64
     DIM l_xmlPath AS _INTEGER64
     l_xslPath = p_xslPath
     l_xmlPath = p_xmlPath
-        AbXslHelper__m_translate_2__pOO = jm_translate_2__hSS((this), jm_getPath_0((l_xslPath)), jm_getPath_0((l_xmlPath)))
+        AbXslHelper__m_translate_2__pOO__xAbPath_AbPath = jm_translate_2__hSS((this), jm_getPath_0((l_xslPath)), jm_getPath_0((l_xmlPath)))
         EXIT FUNCTION
-    AbXslHelper__m_translate_2__pOO = 0
+    AbXslHelper__m_translate_2__pOO__xAbPath_AbPath = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbXslHelper__m_translate_2__pSS&& (this AS _INTEGER64, p_xsltFilePath AS _INTEGER64, p_xmlFilePath AS _INTEGER64)
@@ -103,7 +103,7 @@ FUNCTION AbXslHelper__m_translate_2__pSS&& (this AS _INTEGER64, p_xsltFilePath A
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            AbXslHelper__m_translate_2__pSS = jm_toString_0(jm_translate_3__hOOO(XslHelper__s_getInstance_0, StreamSource__new_1((l_xsltFilePath)), StreamSource__new_1((l_xmlFilePath)), StreamResult__new_1((l_outputStream))))
+            AbXslHelper__m_translate_2__pSS = jm_toString_0(jm_translate_3__hOOO__xStreamSource_StreamSource_StreamResult(XslHelper__s_getInstance_0, StreamSource__new_1((l_xsltFilePath)), StreamSource__new_1((l_xmlFilePath)), StreamResult__new_1((l_outputStream))))
             EXIT FUNCTION
             EXIT DO
         LOOP

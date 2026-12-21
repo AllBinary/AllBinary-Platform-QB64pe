@@ -129,13 +129,13 @@ FUNCTION LicenseInitInfo__m_getServerList_0&& (this AS _INTEGER64)
     LicenseInitInfo__m_getServerList_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION LicenseInitInfo__m_setServerList_1__pO&& (this AS _INTEGER64, p_servers AS _INTEGER64)
+FUNCTION LicenseInitInfo__m_setServerList_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_servers AS _INTEGER64)
     DIM l_servers AS _INTEGER64
     l_servers = p_servers
         IF (DebugFactory__s_getInstance_0 = NoDebug__s_getInstance_0) THEN
             jdis = LicenseInitInfo__uset_serverVector((this), (l_servers))
         END IF
-    LicenseInitInfo__m_setServerList_1__pO = 0
+    LicenseInitInfo__m_setServerList_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
 

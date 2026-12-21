@@ -72,12 +72,12 @@ FUNCTION SelectAdvancedRTSLayerVisitorFactory__new_0&&
     SelectAdvancedRTSLayerVisitorFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SelectAdvancedRTSLayerVisitorFactory__m_create_1__pO&& (this AS _INTEGER64, p_selectedRTSLayersPlayerGameInput AS _INTEGER64)
+FUNCTION SelectAdvancedRTSLayerVisitorFactory__m_create_1__pO__xSelectedRTSLayersPlayerGameInput&& (this AS _INTEGER64, p_selectedRTSLayersPlayerGameInput AS _INTEGER64)
     DIM l_selectedRTSLayersPlayerGameInput AS _INTEGER64
     l_selectedRTSLayersPlayerGameInput = p_selectedRTSLayersPlayerGameInput
-        SelectAdvancedRTSLayerVisitorFactory__m_create_1__pO = SelectAdvancedRTSLayerVisitor__new_1((l_selectedRTSLayersPlayerGameInput))
+        SelectAdvancedRTSLayerVisitorFactory__m_create_1__pO__xSelectedRTSLayersPlayerGameInput = SelectAdvancedRTSLayerVisitor__new_1((l_selectedRTSLayersPlayerGameInput))
         EXIT FUNCTION
-    SelectAdvancedRTSLayerVisitorFactory__m_create_1__pO = 0
+    SelectAdvancedRTSLayerVisitorFactory__m_create_1__pO__xSelectedRTSLayersPlayerGameInput = 0
     EXIT FUNCTION
 END FUNCTION
 

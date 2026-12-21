@@ -62,11 +62,11 @@ FUNCTION HighScoresHelper2__new_0&&
     HighScoresHelper2__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HighScoresHelper2__m_setSelectedHighScores_1__pO&& (this AS _INTEGER64, p_selectedHighScores AS _INTEGER64)
+FUNCTION HighScoresHelper2__m_setSelectedHighScores_1__pO__xHighScores&& (this AS _INTEGER64, p_selectedHighScores AS _INTEGER64)
     DIM l_selectedHighScores AS _INTEGER64
     l_selectedHighScores = p_selectedHighScores
         jdis = HighScoresHelper2__uset_selectedHighScores((this), (l_selectedHighScores))
-    HighScoresHelper2__m_setSelectedHighScores_1__pO = 0
+    HighScoresHelper2__m_setSelectedHighScores_1__pO__xHighScores = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HighScoresHelper2__m_getSelectedHighScores_0&& (this AS _INTEGER64)
@@ -75,25 +75,25 @@ FUNCTION HighScoresHelper2__m_getSelectedHighScores_0&& (this AS _INTEGER64)
     HighScoresHelper2__m_getSelectedHighScores_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION HighScoresHelper2__m_setHighScoresArray_1__pA&& (this AS _INTEGER64, p_highScoresArrayP AS _INTEGER64)
+FUNCTION HighScoresHelper2__m_setHighScoresArray_1__pA__xHighScoresA&& (this AS _INTEGER64, p_highScoresArrayP AS _INTEGER64)
     DIM l_highScoresArrayP AS _INTEGER64
     l_highScoresArrayP = p_highScoresArrayP
-        jdis = HighScoresHelperBase__m_setHighScoresArray_1__hA((this), (l_highScoresArrayP))
+        jdis = HighScoresHelperBase__m_setHighScoresArray_1__hA__xHighScoresA((this), (l_highScoresArrayP))
         IF (jexc <> 0) THEN
-            HighScoresHelper2__m_setHighScoresArray_1__pA = 0
+            HighScoresHelper2__m_setHighScoresArray_1__pA__xHighScoresA = 0
             EXIT FUNCTION
         END IF
         jdis = jm_setSize_1__hI(HighScoresHelper2__uget_circularIndexUtil((this)), jr_alen(HighScoresHelper2__uget_highScoresArrayP((this))))
         IF (jexc <> 0) THEN
-            HighScoresHelper2__m_setHighScoresArray_1__pA = 0
+            HighScoresHelper2__m_setHighScoresArray_1__pA__xHighScoresA = 0
             EXIT FUNCTION
         END IF
         jdis = jm_selectHighScores_0((this))
         IF (jexc <> 0) THEN
-            HighScoresHelper2__m_setHighScoresArray_1__pA = 0
+            HighScoresHelper2__m_setHighScoresArray_1__pA__xHighScoresA = 0
             EXIT FUNCTION
         END IF
-    HighScoresHelper2__m_setHighScoresArray_1__pA = 0
+    HighScoresHelper2__m_setHighScoresArray_1__pA__xHighScoresA = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HighScoresHelper2__m_selectHighScores_0&& (this AS _INTEGER64)
@@ -130,7 +130,7 @@ FUNCTION HighScoresHelper2__m_selectHighScores_0&& (this AS _INTEGER64)
             HighScoresHelper2__m_selectHighScores_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setSelectedHighScores_1__hO((this), (l_highScores))
+        jdis = jm_setSelectedHighScores_1__hO__xHighScores((this), (l_highScores))
         IF (jexc <> 0) THEN
             HighScoresHelper2__m_selectHighScores_0 = 0
             EXIT FUNCTION

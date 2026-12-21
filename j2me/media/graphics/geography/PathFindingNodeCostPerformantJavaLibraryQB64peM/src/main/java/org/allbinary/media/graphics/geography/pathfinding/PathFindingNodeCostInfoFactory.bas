@@ -54,7 +54,7 @@ FUNCTION PathFindingNodeCostInfoFactory__new_1&& (p_max AS _INTEGER64)
     PathFindingNodeCostInfoFactory__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PathFindingNodeCostInfoFactory__m_create_5__pOOOLL&& (this AS _INTEGER64, p_geographicMapInterface AS _INTEGER64, p_goingToGeographicMapCellPosition AS _INTEGER64, p_geographicMapCellPosition AS _INTEGER64, p_costFromStart AS _INTEGER64, p_costToEnd AS _INTEGER64)
+FUNCTION PathFindingNodeCostInfoFactory__m_create_5__pOOOLL__xBasicGeographicMap_GeographicMapCellPosition_GeographicMapCellPosition_long_long&& (this AS _INTEGER64, p_geographicMapInterface AS _INTEGER64, p_goingToGeographicMapCellPosition AS _INTEGER64, p_geographicMapCellPosition AS _INTEGER64, p_costFromStart AS _INTEGER64, p_costToEnd AS _INTEGER64)
     DIM l_geographicMapInterface AS _INTEGER64
     DIM l_goingToGeographicMapCellPosition AS _INTEGER64
     DIM l_geographicMapCellPosition AS _INTEGER64
@@ -65,10 +65,10 @@ FUNCTION PathFindingNodeCostInfoFactory__m_create_5__pOOOLL&& (this AS _INTEGER6
     l_geographicMapCellPosition = p_geographicMapCellPosition
     l_costFromStart = p_costFromStart
     l_costToEnd = p_costToEnd
-    PathFindingNodeCostInfoFactory__m_create_5__pOOOLL = 0
+    PathFindingNodeCostInfoFactory__m_create_5__pOOOLL__xBasicGeographicMap_GeographicMapCellPosition_GeographicMapCellPosition_long_long = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PathFindingNodeCostInfoFactory__m_getTotalCost_3__pOOO&& (this AS _INTEGER64, p_geographicMapInterface AS _INTEGER64, p_comingFromGeographicMapCellPosition AS _INTEGER64, p_geographicMapCellPosition AS _INTEGER64)
+FUNCTION PathFindingNodeCostInfoFactory__m_getTotalCost_3__pOOO__xBasicGeographicMap_GeographicMapCellPosition_GeographicMapCellPosition&& (this AS _INTEGER64, p_geographicMapInterface AS _INTEGER64, p_comingFromGeographicMapCellPosition AS _INTEGER64, p_geographicMapCellPosition AS _INTEGER64)
     DIM l_geographicMapInterface AS _INTEGER64
     DIM l_comingFromGeographicMapCellPosition AS _INTEGER64
     DIM l_geographicMapCellPosition AS _INTEGER64
@@ -79,21 +79,21 @@ FUNCTION PathFindingNodeCostInfoFactory__m_getTotalCost_3__pOOO&& (this AS _INTE
     l_geographicMapInterface = p_geographicMapInterface
     l_comingFromGeographicMapCellPosition = p_comingFromGeographicMapCellPosition
     l_geographicMapCellPosition = p_geographicMapCellPosition
-        l_geographicMapCellType = jm_getCellTypeAt_1__hO((l_geographicMapInterface), (l_comingFromGeographicMapCellPosition))
+        l_geographicMapCellType = jm_getCellTypeAt_1__hO__xGeographicMapCellPosition((l_geographicMapInterface), (l_comingFromGeographicMapCellPosition))
         IF (jexc <> 0) THEN
-            PathFindingNodeCostInfoFactory__m_getTotalCost_3__pOOO = 0
+            PathFindingNodeCostInfoFactory__m_getTotalCost_3__pOOO__xBasicGeographicMap_GeographicMapCellPosition_GeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
-        l_geographicMapCellType2 = jm_getCellTypeAt_1__hO((l_geographicMapInterface), (l_geographicMapCellPosition))
+        l_geographicMapCellType2 = jm_getCellTypeAt_1__hO__xGeographicMapCellPosition((l_geographicMapInterface), (l_geographicMapCellPosition))
         IF (jexc <> 0) THEN
-            PathFindingNodeCostInfoFactory__m_getTotalCost_3__pOOO = 0
+            PathFindingNodeCostInfoFactory__m_getTotalCost_3__pOOO__xBasicGeographicMap_GeographicMapCellPosition_GeographicMapCellPosition = 0
             EXIT FUNCTION
         END IF
         l_raceTrackGeographicMapCellType = l_geographicMapCellType
         l_raceTrackGeographicMapCellType2 = l_geographicMapCellType2
-        PathFindingNodeCostInfoFactory__m_getTotalCost_3__pOOO = jladd(jm_getTravelCost_0((l_raceTrackGeographicMapCellType)), jm_getTravelCost_0((l_raceTrackGeographicMapCellType2)))
+        PathFindingNodeCostInfoFactory__m_getTotalCost_3__pOOO__xBasicGeographicMap_GeographicMapCellPosition_GeographicMapCellPosition = jladd(jm_getTravelCost_0((l_raceTrackGeographicMapCellType)), jm_getTravelCost_0((l_raceTrackGeographicMapCellType2)))
         EXIT FUNCTION
-    PathFindingNodeCostInfoFactory__m_getTotalCost_3__pOOO = 0
+    PathFindingNodeCostInfoFactory__m_getTotalCost_3__pOOO__xBasicGeographicMap_GeographicMapCellPosition_GeographicMapCellPosition = 0
     EXIT FUNCTION
 END FUNCTION
 

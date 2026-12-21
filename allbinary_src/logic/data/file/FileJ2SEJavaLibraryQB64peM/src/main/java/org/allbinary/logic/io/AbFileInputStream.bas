@@ -58,7 +58,7 @@ FUNCTION AbFileInputStream__s_createFromAbFile_1__pO&& (p_file AS _INTEGER64)
     DIM l_file AS _INTEGER64
     jdis = AbFileInputStream__clinit
     l_file = p_file
-        AbFileInputStream__s_createFromAbFile_1__pO = AbFileInputStream__new_1(jm_getPath_0(AbFileNativeUtil__s_get_1__hO((l_file))))
+        AbFileInputStream__s_createFromAbFile_1__pO = AbFileInputStream__new_1(jm_getPath_0(AbFileNativeUtil__s_get_1__hO__xAbFile((l_file))))
         EXIT FUNCTION
     AbFileInputStream__s_createFromAbFile_1__pO = 0
     EXIT FUNCTION

@@ -74,12 +74,12 @@ FUNCTION TitleBodyCustomizerView__new_1&& (p_transformInfoInterface AS _INTEGER6
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TitleBodyCustomizerView__m_addDomNodeInterfaces_0&& (this AS _INTEGER64)
-        jdis = jm_addDomNodeInterface_1__hO((this), TitleBodyCustomizerView__uget_titleBody((this)))
+        jdis = jm_addDomNodeInterface_1__hO__xDomNodeInterface((this), TitleBodyCustomizerView__uget_titleBody((this)))
         IF (jexc <> 0) THEN
             TitleBodyCustomizerView__m_addDomNodeInterfaces_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addDomNodeInterface_1__hO((this), (this))
+        jdis = jm_addDomNodeInterface_1__hO__xDomNodeInterface((this), (this))
         IF (jexc <> 0) THEN
             TitleBodyCustomizerView__m_addDomNodeInterfaces_0 = 0
             EXIT FUNCTION
@@ -87,21 +87,21 @@ FUNCTION TitleBodyCustomizerView__m_addDomNodeInterfaces_0&& (this AS _INTEGER64
     TitleBodyCustomizerView__m_addDomNodeInterfaces_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION TitleBodyCustomizerView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION TitleBodyCustomizerView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_pageName AS _INTEGER64
     l_document = p_document
         l_pageName = jm_getPageNameHack_2__hSS(TransformTemplateCustomizerUtil__s_getInstance_0, jm_getName_0(jm_getTransformInfoInterface_0((this))), jm_getStoreName_0(jm_getWeblisketSession_0((this))))
         IF (jexc <> 0) THEN
-            TitleBodyCustomizerView__m_toXmlNode_1__pO = 0
+            TitleBodyCustomizerView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
         IF (jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_pageName)) <> 0) THEN
             l_pageName = TitleBodyCustomizerView__sget_NAME
         END IF
-        TitleBodyCustomizerView__m_toXmlNode_1__pO = ModDomHelper__s_createNameValueNodes_3__hOSS((l_document), jgetf_NAME(PageData__s_getInstance_0), (l_pageName))
+        TitleBodyCustomizerView__m_toXmlNode_1__pO__xDocument = ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String((l_document), jgetf_NAME(PageData__s_getInstance_0), (l_pageName))
         EXIT FUNCTION
-    TitleBodyCustomizerView__m_toXmlNode_1__pO = 0
+    TitleBodyCustomizerView__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TitleBodyCustomizerView__m_view_0&& (this AS _INTEGER64)

@@ -184,7 +184,7 @@ FUNCTION AndroidHardware__m_get_1__pS&& (this AS _INTEGER64, p_filePath AS _INTE
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_add_1__hO(AndroidHardware__uget_componentInterfaceVector((this)), UnknownHardware__new_1((l_nextLine)))
+            jdis = jm_add_1__hO__xUnknownHardware(AndroidHardware__uget_componentInterfaceVector((this)), UnknownHardware__new_1((l_nextLine)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -255,20 +255,20 @@ FUNCTION AndroidHardware__m_toString_0&& (this AS _INTEGER64)
     AndroidHardware__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AndroidHardware__m_compareTo_1__pO&& (this AS _INTEGER64, p_hardwareInterface AS _INTEGER64)
+FUNCTION AndroidHardware__m_compareTo_1__pO__xHardwareInterface&& (this AS _INTEGER64, p_hardwareInterface AS _INTEGER64)
     DIM l_hardwareInterface AS _INTEGER64
     l_hardwareInterface = p_hardwareInterface
-        AndroidHardware__m_compareTo_1__pO = 1
+        AndroidHardware__m_compareTo_1__pO__xHardwareInterface = 1
         EXIT FUNCTION
-    AndroidHardware__m_compareTo_1__pO = 0
+    AndroidHardware__m_compareTo_1__pO__xHardwareInterface = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AndroidHardware__m_difference_1__pO&& (this AS _INTEGER64, p_hardwareInterface AS _INTEGER64)
+FUNCTION AndroidHardware__m_difference_1__pO__xHardwareInterface&& (this AS _INTEGER64, p_hardwareInterface AS _INTEGER64)
     DIM l_hardwareInterface AS _INTEGER64
     l_hardwareInterface = p_hardwareInterface
-        AndroidHardware__m_difference_1__pO = jgetf_NULL_TABLE(StdUtil__s_getInstance_0)
+        AndroidHardware__m_difference_1__pO__xHardwareInterface = jgetf_NULL_TABLE(StdUtil__s_getInstance_0)
         EXIT FUNCTION
-    AndroidHardware__m_difference_1__pO = 0
+    AndroidHardware__m_difference_1__pO__xHardwareInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

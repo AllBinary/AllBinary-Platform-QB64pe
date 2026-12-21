@@ -88,12 +88,12 @@ FUNCTION DisplayPointScalar__m_processY_1__pI&& (this AS _INTEGER64, p_value AS 
     DisplayPointScalar__m_processY_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DisplayPointScalar__m_process_1__pO&& (this AS _INTEGER64, p_point AS _INTEGER64)
+FUNCTION DisplayPointScalar__m_process_1__pO__xGPoint&& (this AS _INTEGER64, p_point AS _INTEGER64)
     DIM l_point AS _INTEGER64
     l_point = p_point
-        DisplayPointScalar__m_process_1__pO = l_point
+        DisplayPointScalar__m_process_1__pO__xGPoint = l_point
         EXIT FUNCTION
-    DisplayPointScalar__m_process_1__pO = 0
+    DisplayPointScalar__m_process_1__pO__xGPoint = 0
     EXIT FUNCTION
 END FUNCTION
 

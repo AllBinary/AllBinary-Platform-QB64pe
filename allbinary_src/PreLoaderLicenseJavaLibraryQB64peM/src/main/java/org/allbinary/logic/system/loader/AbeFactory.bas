@@ -83,14 +83,14 @@ FUNCTION AbeFactory__new_0&&
     AbeFactory__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AbeFactory__m_getInstance_2__pOS&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_className AS _INTEGER64)
+FUNCTION AbeFactory__m_getInstance_2__pOS__xAbeClientInformationInterface_String&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_className AS _INTEGER64)
     DIM l_abeClientInformation AS _INTEGER64
     DIM l_className AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_abeClientInformation = p_abeClientInformation
     l_className = p_className
         DO
-            AbeFactory__m_getInstance_2__pOS = jm_newInstance_0(jm_getClass_2__hOS((this), (l_abeClientInformation), (l_className)))
+            AbeFactory__m_getInstance_2__pOS__xAbeClientInformationInterface_String = jm_newInstance_0(jm_getClass_2__hOS__xAbeClientInformationInterface_String((this), (l_abeClientInformation), (l_className)))
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -100,13 +100,13 @@ FUNCTION AbeFactory__m_getInstance_2__pOS&& (this AS _INTEGER64, p_abeClientInfo
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(AbeFactory__uget_logUtil((this)), jr_concat(jr_str("Failure for: "), (l_className)), (this), jr_str("getInstance(classname)"), (l_e))
                 IF (jexc <> 0) THEN
-                    AbeFactory__m_getInstance_2__pOS = 0
+                    AbeFactory__m_getInstance_2__pOS__xAbeClientInformationInterface_String = 0
                     EXIT FUNCTION
                 END IF
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
-                AbeFactory__m_getInstance_2__pOS = 0
+                AbeFactory__m_getInstance_2__pOS__xAbeClientInformationInterface_String = 0
                 EXIT FUNCTION
             END IF
         ELSEIF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
@@ -115,21 +115,21 @@ FUNCTION AbeFactory__m_getInstance_2__pOS&& (this AS _INTEGER64, p_abeClientInfo
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(AbeFactory__uget_logUtil((this)), jr_concat(jr_str("Failure for: "), (l_className)), (this), jr_str("getInstance(classname)"), (l_e))
                 IF (jexc <> 0) THEN
-                    AbeFactory__m_getInstance_2__pOS = 0
+                    AbeFactory__m_getInstance_2__pOS__xAbeClientInformationInterface_String = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            AbeFactory__m_getInstance_2__pOS = 0
+            AbeFactory__m_getInstance_2__pOS__xAbeClientInformationInterface_String = 0
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            AbeFactory__m_getInstance_2__pOS = 0
+            AbeFactory__m_getInstance_2__pOS__xAbeClientInformationInterface_String = 0
             EXIT FUNCTION
         END IF
-    AbeFactory__m_getInstance_2__pOS = 0
+    AbeFactory__m_getInstance_2__pOS__xAbeClientInformationInterface_String = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AbeFactory__m_getInstance_4__pOSAA&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_className AS _INTEGER64, p_classes AS _INTEGER64, p_params AS _INTEGER64)
+FUNCTION AbeFactory__m_getInstance_4__pOSAA__xAbeClientInformationInterface_String_ClassA_AnyA&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_className AS _INTEGER64, p_classes AS _INTEGER64, p_params AS _INTEGER64)
     DIM l_abeClientInformation AS _INTEGER64
     DIM l_className AS _INTEGER64
     DIM l_classes AS _INTEGER64
@@ -151,7 +151,7 @@ FUNCTION AbeFactory__m_getInstance_4__pOSAA&& (this AS _INTEGER64, p_abeClientIn
                 EXIT DO
             END IF
             IF (AbeFactory__uget_useCustomLoader((this)) <> 0) THEN
-                l_loader = AbeClassLoader__new_2((l_parent), jm_getKey_2__hOS(AbKeys__s_getInstance_0, (l_abeClientInformation), (l_className)))
+                l_loader = AbeClassLoader__new_2((l_parent), jm_getKey_2__hOS__xAbeClientInformationInterface_String(AbKeys__s_getInstance_0, (l_abeClientInformation), (l_className)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -159,22 +159,22 @@ FUNCTION AbeFactory__m_getInstance_4__pOSAA&& (this AS _INTEGER64, p_abeClientIn
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_constructor = jm_getConstructor_1__hA((l_myClass), (l_classes))
+                l_constructor = jm_getConstructor_1__hA__xClassA((l_myClass), (l_classes))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                AbeFactory__m_getInstance_4__pOSAA = jm_newInstance_1__hA((l_constructor), (l_params))
+                AbeFactory__m_getInstance_4__pOSAA__xAbeClientInformationInterface_String_ClassA_AnyA = jm_newInstance_1__hA__xAnyA((l_constructor), (l_params))
                 EXIT FUNCTION
             ELSE
                 l_myClass = jm_loadClass_1__hS((l_parent), (l_className))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_constructor = jm_getConstructor_1__hA((l_myClass), (l_classes))
+                l_constructor = jm_getConstructor_1__hA__xClassA((l_myClass), (l_classes))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                AbeFactory__m_getInstance_4__pOSAA = jm_newInstance_1__hA((l_constructor), (l_params))
+                AbeFactory__m_getInstance_4__pOSAA__xAbeClientInformationInterface_String_ClassA_AnyA = jm_newInstance_1__hA__xAnyA((l_constructor), (l_params))
                 EXIT FUNCTION
             END IF
             EXIT DO
@@ -185,38 +185,38 @@ FUNCTION AbeFactory__m_getInstance_4__pOSAA&& (this AS _INTEGER64, p_abeClientIn
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 l_stringBuffer = StringMaker__new_0
                 IF (jexc <> 0) THEN
-                    AbeFactory__m_getInstance_4__pOSAA = 0
+                    AbeFactory__m_getInstance_4__pOSAA__xAbeClientInformationInterface_String_ClassA_AnyA = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_append_1__hS((l_stringBuffer), jr_str("Failure for: "))
                 IF (jexc <> 0) THEN
-                    AbeFactory__m_getInstance_4__pOSAA = 0
+                    AbeFactory__m_getInstance_4__pOSAA__xAbeClientInformationInterface_String_ClassA_AnyA = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_append_1__hS((l_stringBuffer), (l_className))
                 IF (jexc <> 0) THEN
-                    AbeFactory__m_getInstance_4__pOSAA = 0
+                    AbeFactory__m_getInstance_4__pOSAA__xAbeClientInformationInterface_String_ClassA_AnyA = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_append_1__hS((l_stringBuffer), jgetf_SPACE(CommonSeps__s_getInstance_0))
                 IF (jexc <> 0) THEN
-                    AbeFactory__m_getInstance_4__pOSAA = 0
+                    AbeFactory__m_getInstance_4__pOSAA__xAbeClientInformationInterface_String_ClassA_AnyA = 0
                     EXIT FUNCTION
                 END IF
-                jdis = jm_append_1__hS((l_stringBuffer), ConstructorUtil__s_view_2__hOS((l_constructor), jgetf_NEW_LINE(CommonSeps__s_getInstance_0)))
+                jdis = jm_append_1__hS((l_stringBuffer), ConstructorUtil__s_view_2__hOS__xConstructor_String((l_constructor), jgetf_NEW_LINE(CommonSeps__s_getInstance_0)))
                 IF (jexc <> 0) THEN
-                    AbeFactory__m_getInstance_4__pOSAA = 0
+                    AbeFactory__m_getInstance_4__pOSAA__xAbeClientInformationInterface_String_ClassA_AnyA = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_put_4__hSOSU(AbeFactory__uget_logUtil((this)), jm_toString_0((l_stringBuffer)), (this), jr_str("getInstance(className,params)"), (l_e))
                 IF (jexc <> 0) THEN
-                    AbeFactory__m_getInstance_4__pOSAA = 0
+                    AbeFactory__m_getInstance_4__pOSAA__xAbeClientInformationInterface_String_ClassA_AnyA = 0
                     EXIT FUNCTION
                 END IF
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
-                AbeFactory__m_getInstance_4__pOSAA = 0
+                AbeFactory__m_getInstance_4__pOSAA__xAbeClientInformationInterface_String_ClassA_AnyA = 0
                 EXIT FUNCTION
             END IF
         ELSEIF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
@@ -225,46 +225,46 @@ FUNCTION AbeFactory__m_getInstance_4__pOSAA&& (this AS _INTEGER64, p_abeClientIn
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 l_stringBuffer = StringMaker__new_0
                 IF (jexc <> 0) THEN
-                    AbeFactory__m_getInstance_4__pOSAA = 0
+                    AbeFactory__m_getInstance_4__pOSAA__xAbeClientInformationInterface_String_ClassA_AnyA = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_append_1__hS((l_stringBuffer), jr_str("Failure for: "))
                 IF (jexc <> 0) THEN
-                    AbeFactory__m_getInstance_4__pOSAA = 0
+                    AbeFactory__m_getInstance_4__pOSAA__xAbeClientInformationInterface_String_ClassA_AnyA = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_append_1__hS((l_stringBuffer), (l_className))
                 IF (jexc <> 0) THEN
-                    AbeFactory__m_getInstance_4__pOSAA = 0
+                    AbeFactory__m_getInstance_4__pOSAA__xAbeClientInformationInterface_String_ClassA_AnyA = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_append_1__hS((l_stringBuffer), jgetf_SPACE(CommonSeps__s_getInstance_0))
                 IF (jexc <> 0) THEN
-                    AbeFactory__m_getInstance_4__pOSAA = 0
+                    AbeFactory__m_getInstance_4__pOSAA__xAbeClientInformationInterface_String_ClassA_AnyA = 0
                     EXIT FUNCTION
                 END IF
-                jdis = jm_append_1__hS((l_stringBuffer), ConstructorUtil__s_view_2__hOS((l_constructor), jgetf_NEW_LINE(CommonSeps__s_getInstance_0)))
+                jdis = jm_append_1__hS((l_stringBuffer), ConstructorUtil__s_view_2__hOS__xConstructor_String((l_constructor), jgetf_NEW_LINE(CommonSeps__s_getInstance_0)))
                 IF (jexc <> 0) THEN
-                    AbeFactory__m_getInstance_4__pOSAA = 0
+                    AbeFactory__m_getInstance_4__pOSAA__xAbeClientInformationInterface_String_ClassA_AnyA = 0
                     EXIT FUNCTION
                 END IF
                 jdis = jm_put_4__hSOSU(AbeFactory__uget_logUtil((this)), jm_toString_0((l_stringBuffer)), (this), jr_str("getInstance(className,params)"), (l_e))
                 IF (jexc <> 0) THEN
-                    AbeFactory__m_getInstance_4__pOSAA = 0
+                    AbeFactory__m_getInstance_4__pOSAA__xAbeClientInformationInterface_String_ClassA_AnyA = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            AbeFactory__m_getInstance_4__pOSAA = 0
+            AbeFactory__m_getInstance_4__pOSAA__xAbeClientInformationInterface_String_ClassA_AnyA = 0
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            AbeFactory__m_getInstance_4__pOSAA = 0
+            AbeFactory__m_getInstance_4__pOSAA__xAbeClientInformationInterface_String_ClassA_AnyA = 0
             EXIT FUNCTION
         END IF
-    AbeFactory__m_getInstance_4__pOSAA = 0
+    AbeFactory__m_getInstance_4__pOSAA__xAbeClientInformationInterface_String_ClassA_AnyA = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AbeFactory__m_getClass_2__pOS&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_className AS _INTEGER64)
+FUNCTION AbeFactory__m_getClass_2__pOS__xAbeClientInformationInterface_String&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64, p_className AS _INTEGER64)
     DIM l_abeClientInformation AS _INTEGER64
     DIM l_className AS _INTEGER64
     DIM l_parent AS _INTEGER64
@@ -279,7 +279,7 @@ FUNCTION AbeFactory__m_getClass_2__pOS&& (this AS _INTEGER64, p_abeClientInforma
                 EXIT DO
             END IF
             IF (AbeFactory__uget_useCustomLoader((this)) <> 0) THEN
-                l_loader = AbeClassLoader__new_2((l_parent), jm_getKey_2__hOS(AbKeys__s_getInstance_0, (l_abeClientInformation), (l_className)))
+                l_loader = AbeClassLoader__new_2((l_parent), jm_getKey_2__hOS__xAbeClientInformationInterface_String(AbKeys__s_getInstance_0, (l_abeClientInformation), (l_className)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -287,14 +287,14 @@ FUNCTION AbeFactory__m_getClass_2__pOS&& (this AS _INTEGER64, p_abeClientInforma
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                AbeFactory__m_getClass_2__pOS = l_c
+                AbeFactory__m_getClass_2__pOS__xAbeClientInformationInterface_String = l_c
                 EXIT FUNCTION
             ELSE
                 l_c = jm_loadClass_1__hS((l_parent), (l_className))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                AbeFactory__m_getClass_2__pOS = l_c
+                AbeFactory__m_getClass_2__pOS__xAbeClientInformationInterface_String = l_c
                 EXIT FUNCTION
             END IF
             EXIT DO
@@ -305,13 +305,13 @@ FUNCTION AbeFactory__m_getClass_2__pOS&& (this AS _INTEGER64, p_abeClientInforma
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(AbeFactory__uget_logUtil((this)), jr_concat(jr_str("Failure for: "), (l_className)), (this), jr_str("getClass(className)"), (l_e))
                 IF (jexc <> 0) THEN
-                    AbeFactory__m_getClass_2__pOS = 0
+                    AbeFactory__m_getClass_2__pOS__xAbeClientInformationInterface_String = 0
                     EXIT FUNCTION
                 END IF
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
-                AbeFactory__m_getClass_2__pOS = 0
+                AbeFactory__m_getClass_2__pOS__xAbeClientInformationInterface_String = 0
                 EXIT FUNCTION
             END IF
         ELSEIF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
@@ -320,18 +320,18 @@ FUNCTION AbeFactory__m_getClass_2__pOS&& (this AS _INTEGER64, p_abeClientInforma
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(AbeFactory__uget_logUtil((this)), jr_concat(jr_str("Failure for: "), (l_className)), (this), jr_str("getClass(className)"), (l_e))
                 IF (jexc <> 0) THEN
-                    AbeFactory__m_getClass_2__pOS = 0
+                    AbeFactory__m_getClass_2__pOS__xAbeClientInformationInterface_String = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            AbeFactory__m_getClass_2__pOS = 0
+            AbeFactory__m_getClass_2__pOS__xAbeClientInformationInterface_String = 0
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            AbeFactory__m_getClass_2__pOS = 0
+            AbeFactory__m_getClass_2__pOS__xAbeClientInformationInterface_String = 0
             EXIT FUNCTION
         END IF
-    AbeFactory__m_getClass_2__pOS = 0
+    AbeFactory__m_getClass_2__pOS__xAbeClientInformationInterface_String = 0
     EXIT FUNCTION
 END FUNCTION
 

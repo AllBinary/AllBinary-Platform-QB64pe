@@ -68,31 +68,31 @@ FUNCTION SaveImageComparisonWorker__new_0&&
     SaveImageComparisonWorker__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SaveImageComparisonWorker__m_onImageComparisonResultsEvent_1__pO&& (this AS _INTEGER64, p_imageComparisonResultsEvent AS _INTEGER64)
+FUNCTION SaveImageComparisonWorker__m_onImageComparisonResultsEvent_1__pO__xImageComparisonResultsEvent&& (this AS _INTEGER64, p_imageComparisonResultsEvent AS _INTEGER64)
     DIM l_imageComparisonResultsEvent AS _INTEGER64
     l_imageComparisonResultsEvent = p_imageComparisonResultsEvent
-        jdis = jm_add_1__hO(SaveImageComparisonWorker__uget_imageComparisonInfoVector((this)), (l_imageComparisonResultsEvent))
+        jdis = jm_add_1__hO__xImageComparisonResultsEvent(SaveImageComparisonWorker__uget_imageComparisonInfoVector((this)), (l_imageComparisonResultsEvent))
         IF (jexc <> 0) THEN
-            SaveImageComparisonWorker__m_onImageComparisonResultsEvent_1__pO = 0
+            SaveImageComparisonWorker__m_onImageComparisonResultsEvent_1__pO__xImageComparisonResultsEvent = 0
             EXIT FUNCTION
         END IF
         jdis = jm_run_0((this))
         IF (jexc <> 0) THEN
-            SaveImageComparisonWorker__m_onImageComparisonResultsEvent_1__pO = 0
+            SaveImageComparisonWorker__m_onImageComparisonResultsEvent_1__pO__xImageComparisonResultsEvent = 0
             EXIT FUNCTION
         END IF
-    SaveImageComparisonWorker__m_onImageComparisonResultsEvent_1__pO = 0
+    SaveImageComparisonWorker__m_onImageComparisonResultsEvent_1__pO__xImageComparisonResultsEvent = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION SaveImageComparisonWorker__m_onEvent_1__pO&& (this AS _INTEGER64, p_allBinaryEventObject AS _INTEGER64)
+FUNCTION SaveImageComparisonWorker__m_onEvent_1__pO__xAllBinaryEventObject&& (this AS _INTEGER64, p_allBinaryEventObject AS _INTEGER64)
     DIM l_allBinaryEventObject AS _INTEGER64
     l_allBinaryEventObject = p_allBinaryEventObject
-        jdis = jm_onImageComparisonResultsEvent_1__hO((this), (l_allBinaryEventObject))
+        jdis = jm_onImageComparisonResultsEvent_1__hO__xImageComparisonResultsEvent((this), (l_allBinaryEventObject))
         IF (jexc <> 0) THEN
-            SaveImageComparisonWorker__m_onEvent_1__pO = 0
+            SaveImageComparisonWorker__m_onEvent_1__pO__xAllBinaryEventObject = 0
             EXIT FUNCTION
         END IF
-    SaveImageComparisonWorker__m_onEvent_1__pO = 0
+    SaveImageComparisonWorker__m_onEvent_1__pO__xAllBinaryEventObject = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SaveImageComparisonWorker__m_isRunning_0&& (this AS _INTEGER64)
@@ -146,7 +146,7 @@ FUNCTION SaveImageComparisonWorker__m_run_0&& (this AS _INTEGER64)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_remove_1__hO(SaveImageComparisonWorker__uget_imageComparisonInfoVector((this)), (l_imageComparisonInfo))
+            jdis = jm_remove_1__hO__xImageComparisonResult(SaveImageComparisonWorker__uget_imageComparisonInfoVector((this)), (l_imageComparisonInfo))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF

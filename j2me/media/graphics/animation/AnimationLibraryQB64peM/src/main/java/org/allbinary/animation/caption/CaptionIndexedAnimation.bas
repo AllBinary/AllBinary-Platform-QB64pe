@@ -161,10 +161,10 @@ FUNCTION CaptionIndexedAnimation__m_getSize_0&& (this AS _INTEGER64)
     CaptionIndexedAnimation__m_getSize_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CaptionIndexedAnimation__m_setSequence_1__pA&& (this AS _INTEGER64, p_sequence AS _INTEGER64)
+FUNCTION CaptionIndexedAnimation__m_setSequence_1__pA__xintA&& (this AS _INTEGER64, p_sequence AS _INTEGER64)
     DIM l_sequence AS _INTEGER64
     l_sequence = p_sequence
-    CaptionIndexedAnimation__m_setSequence_1__pA = 0
+    CaptionIndexedAnimation__m_setSequence_1__pA__xintA = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CaptionIndexedAnimation__m_getSequence_0&& (this AS _INTEGER64)
@@ -173,27 +173,27 @@ FUNCTION CaptionIndexedAnimation__m_getSequence_0&& (this AS _INTEGER64)
     CaptionIndexedAnimation__m_getSequence_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CaptionIndexedAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
+FUNCTION CaptionIndexedAnimation__m_paintXY_3__pOII__xGraphics_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-        jdis = jm_paintXY_3__hOII(CaptionIndexedAnimation__uget_animationInterface((this)), (l_graphics), ji((l_x + CaptionIndexedAnimation__uget_captionDx((this)))), ji((l_y + CaptionIndexedAnimation__uget_captionDy((this)))))
+        jdis = jm_paintXY_3__hOII__xGraphics_int_int(CaptionIndexedAnimation__uget_animationInterface((this)), (l_graphics), ji((l_x + CaptionIndexedAnimation__uget_captionDx((this)))), ji((l_y + CaptionIndexedAnimation__uget_captionDy((this)))))
         IF (jexc <> 0) THEN
-            CaptionIndexedAnimation__m_paintXY_3__pOII = 0
+            CaptionIndexedAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_paintXY_3__hOII(CaptionIndexedAnimation__uget_movieIndexedAnimationInterface((this)), (l_graphics), ji((ji((l_x + CaptionIndexedAnimation__uget_captionDx((this)))) + CaptionIndexedAnimation__uget_dx((this)))), ji((ji((l_y + CaptionIndexedAnimation__uget_captionDy((this)))) + CaptionIndexedAnimation__uget_dy((this)))))
+        jdis = jm_paintXY_3__hOII__xGraphics_int_int(CaptionIndexedAnimation__uget_movieIndexedAnimationInterface((this)), (l_graphics), ji((ji((l_x + CaptionIndexedAnimation__uget_captionDx((this)))) + CaptionIndexedAnimation__uget_dx((this)))), ji((ji((l_y + CaptionIndexedAnimation__uget_captionDy((this)))) + CaptionIndexedAnimation__uget_dy((this)))))
         IF (jexc <> 0) THEN
-            CaptionIndexedAnimation__m_paintXY_3__pOII = 0
+            CaptionIndexedAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
             EXIT FUNCTION
         END IF
-    CaptionIndexedAnimation__m_paintXY_3__pOII = 0
+    CaptionIndexedAnimation__m_paintXY_3__pOII__xGraphics_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CaptionIndexedAnimation__m_paintThreedXYZ_4__pOIII&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64, p_z AS _INTEGER64)
+FUNCTION CaptionIndexedAnimation__m_paintThreedXYZ_4__pOIII__xGraphics_int_int_int&& (this AS _INTEGER64, p_graphics AS _INTEGER64, p_x AS _INTEGER64, p_y AS _INTEGER64, p_z AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
@@ -202,17 +202,17 @@ FUNCTION CaptionIndexedAnimation__m_paintThreedXYZ_4__pOIII&& (this AS _INTEGER6
     l_x = p_x
     l_y = p_y
     l_z = p_z
-        jdis = jm_paintThreedXYZ_4__hOIII(CaptionIndexedAnimation__uget_animationInterface((this)), (l_graphics), ji((l_x + CaptionIndexedAnimation__uget_captionDx((this)))), ji((l_y + CaptionIndexedAnimation__uget_captionDy((this)))), (l_z))
+        jdis = jm_paintThreedXYZ_4__hOIII__xGraphics_int_int_int(CaptionIndexedAnimation__uget_animationInterface((this)), (l_graphics), ji((l_x + CaptionIndexedAnimation__uget_captionDx((this)))), ji((l_y + CaptionIndexedAnimation__uget_captionDy((this)))), (l_z))
         IF (jexc <> 0) THEN
-            CaptionIndexedAnimation__m_paintThreedXYZ_4__pOIII = 0
+            CaptionIndexedAnimation__m_paintThreedXYZ_4__pOIII__xGraphics_int_int_int = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_paintThreedXYZ_4__hOIII(CaptionIndexedAnimation__uget_movieIndexedAnimationInterface((this)), (l_graphics), ji((ji((l_x + CaptionIndexedAnimation__uget_captionDx((this)))) + CaptionIndexedAnimation__uget_dx((this)))), ji((ji((l_y + CaptionIndexedAnimation__uget_captionDy((this)))) + CaptionIndexedAnimation__uget_dy((this)))), (l_z))
+        jdis = jm_paintThreedXYZ_4__hOIII__xGraphics_int_int_int(CaptionIndexedAnimation__uget_movieIndexedAnimationInterface((this)), (l_graphics), ji((ji((l_x + CaptionIndexedAnimation__uget_captionDx((this)))) + CaptionIndexedAnimation__uget_dx((this)))), ji((ji((l_y + CaptionIndexedAnimation__uget_captionDy((this)))) + CaptionIndexedAnimation__uget_dy((this)))), (l_z))
         IF (jexc <> 0) THEN
-            CaptionIndexedAnimation__m_paintThreedXYZ_4__pOIII = 0
+            CaptionIndexedAnimation__m_paintThreedXYZ_4__pOIII__xGraphics_int_int_int = 0
             EXIT FUNCTION
         END IF
-    CaptionIndexedAnimation__m_paintThreedXYZ_4__pOIII = 0
+    CaptionIndexedAnimation__m_paintThreedXYZ_4__pOIII__xGraphics_int_int_int = 0
     EXIT FUNCTION
 END FUNCTION
 

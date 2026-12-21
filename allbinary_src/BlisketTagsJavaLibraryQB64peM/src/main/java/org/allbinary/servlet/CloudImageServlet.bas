@@ -62,7 +62,7 @@ FUNCTION CloudImageServlet__new_0&&
     CloudImageServlet__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CloudImageServlet__m_processRequest_2__pOO&& (this AS _INTEGER64, p_request AS _INTEGER64, p_response AS _INTEGER64)
+FUNCTION CloudImageServlet__m_processRequest_2__pOO__xHttpServletRequest_HttpServletResponse&& (this AS _INTEGER64, p_request AS _INTEGER64, p_response AS _INTEGER64)
     DIM l_request AS _INTEGER64
     DIM l_response AS _INTEGER64
     DIM l_inputStream AS _INTEGER64
@@ -76,7 +76,7 @@ FUNCTION CloudImageServlet__m_processRequest_2__pOO&& (this AS _INTEGER64, p_req
     l_response = p_response
         l_inputStream = 0
         DO
-            jdis = jm_init_1__hO(BlisketServletUtil__s_getInstance_0, (l_request))
+            jdis = jm_init_1__hO__xHttpServletRequest(BlisketServletUtil__s_getInstance_0, (l_request))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -88,7 +88,7 @@ FUNCTION CloudImageServlet__m_processRequest_2__pOO&& (this AS _INTEGER64, p_req
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_inputStream = jm_getFile_1__hO(CloudStreamUtil__s_getInstance_0, (l_file))
+            l_inputStream = jm_getFile_1__hO__xAbFile(CloudStreamUtil__s_getInstance_0, (l_file))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -96,7 +96,7 @@ FUNCTION CloudImageServlet__m_processRequest_2__pOO&& (this AS _INTEGER64, p_req
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_byteArray = jm_getByteArray_3__hOOA(StreamUtil__s_getInstance_0, (l_inputStream), (l_outputStream), jr_newArray(16384&&))
+            l_byteArray = jm_getByteArray_3__hOOA__xInputStream_ByteArrayOutputStream_byteA(StreamUtil__s_getInstance_0, (l_inputStream), (l_outputStream), jr_newArray(16384&&))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -104,7 +104,7 @@ FUNCTION CloudImageServlet__m_processRequest_2__pOO&& (this AS _INTEGER64, p_req
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_write_1__hA(jm_getOutputStream_0((l_response)), (l_byteArray))
+            jdis = jm_write_1__hA__xbyteA(jm_getOutputStream_0((l_response)), (l_byteArray))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -116,7 +116,7 @@ FUNCTION CloudImageServlet__m_processRequest_2__pOO&& (this AS _INTEGER64, p_req
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(CloudImageServlet__uget_logUtil((this)), jgetf_EXCEPTION(CloudImageServlet__uget_commonStrings((this))), (this), jr_str("processRequest()"), (l_e))
                 IF (jexc <> 0) THEN
-                    CloudImageServlet__m_processRequest_2__pOO = 0
+                    CloudImageServlet__m_processRequest_2__pOO__xHttpServletRequest_HttpServletResponse = 0
                     EXIT FUNCTION
                 END IF
             END IF
@@ -125,13 +125,13 @@ FUNCTION CloudImageServlet__m_processRequest_2__pOO&& (this AS _INTEGER64, p_req
             jexc = 0
             jdis = jm_close_1__hU(StreamUtil__s_getInstance_0, jm_getOutputStream_0((l_response)))
             IF (jexc <> 0) THEN
-                CloudImageServlet__m_processRequest_2__pOO = 0
+                CloudImageServlet__m_processRequest_2__pOO__xHttpServletRequest_HttpServletResponse = 0
                 EXIT FUNCTION
             END IF
-            IF (jnot(jm_close_1__hO(StreamUtil__s_getInstance_0, (l_inputStream))) <> 0) THEN
+            IF (jnot(jm_close_1__hO__xInputStream(StreamUtil__s_getInstance_0, (l_inputStream))) <> 0) THEN
                 jdis = jm_sendError_1__hU((l_response), HttpServletResponse__sget_SC_NOT_FOUND)
                 IF (jexc <> 0) THEN
-                    CloudImageServlet__m_processRequest_2__pOO = 0
+                    CloudImageServlet__m_processRequest_2__pOO__xHttpServletRequest_HttpServletResponse = 0
                     EXIT FUNCTION
                 END IF
             END IF
@@ -139,36 +139,36 @@ FUNCTION CloudImageServlet__m_processRequest_2__pOO&& (this AS _INTEGER64, p_req
                 jexc = jsave_N71279
             END IF
         IF (jexc <> 0) THEN
-            CloudImageServlet__m_processRequest_2__pOO = 0
+            CloudImageServlet__m_processRequest_2__pOO__xHttpServletRequest_HttpServletResponse = 0
             EXIT FUNCTION
         END IF
-    CloudImageServlet__m_processRequest_2__pOO = 0
+    CloudImageServlet__m_processRequest_2__pOO__xHttpServletRequest_HttpServletResponse = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CloudImageServlet__m_doGet_2__pOO&& (this AS _INTEGER64, p_request AS _INTEGER64, p_response AS _INTEGER64)
+FUNCTION CloudImageServlet__m_doGet_2__pOO__xHttpServletRequest_HttpServletResponse&& (this AS _INTEGER64, p_request AS _INTEGER64, p_response AS _INTEGER64)
     DIM l_request AS _INTEGER64
     DIM l_response AS _INTEGER64
     l_request = p_request
     l_response = p_response
-        jdis = jm_processRequest_2__hOO((this), (l_request), (l_response))
+        jdis = jm_processRequest_2__hOO__xHttpServletRequest_HttpServletResponse((this), (l_request), (l_response))
         IF (jexc <> 0) THEN
-            CloudImageServlet__m_doGet_2__pOO = 0
+            CloudImageServlet__m_doGet_2__pOO__xHttpServletRequest_HttpServletResponse = 0
             EXIT FUNCTION
         END IF
-    CloudImageServlet__m_doGet_2__pOO = 0
+    CloudImageServlet__m_doGet_2__pOO__xHttpServletRequest_HttpServletResponse = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION CloudImageServlet__m_doPost_2__pOO&& (this AS _INTEGER64, p_request AS _INTEGER64, p_response AS _INTEGER64)
+FUNCTION CloudImageServlet__m_doPost_2__pOO__xHttpServletRequest_HttpServletResponse&& (this AS _INTEGER64, p_request AS _INTEGER64, p_response AS _INTEGER64)
     DIM l_request AS _INTEGER64
     DIM l_response AS _INTEGER64
     l_request = p_request
     l_response = p_response
-        jdis = jm_processRequest_2__hOO((this), (l_request), (l_response))
+        jdis = jm_processRequest_2__hOO__xHttpServletRequest_HttpServletResponse((this), (l_request), (l_response))
         IF (jexc <> 0) THEN
-            CloudImageServlet__m_doPost_2__pOO = 0
+            CloudImageServlet__m_doPost_2__pOO__xHttpServletRequest_HttpServletResponse = 0
             EXIT FUNCTION
         END IF
-    CloudImageServlet__m_doPost_2__pOO = 0
+    CloudImageServlet__m_doPost_2__pOO__xHttpServletRequest_HttpServletResponse = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CloudImageServlet__m_getServletInfo_0&& (this AS _INTEGER64)

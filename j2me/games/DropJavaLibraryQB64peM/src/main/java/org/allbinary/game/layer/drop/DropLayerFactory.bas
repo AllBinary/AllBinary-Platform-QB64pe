@@ -104,15 +104,15 @@ FUNCTION DropLayerFactory__m_getRandomInstance_0&& (this AS _INTEGER64)
     DropLayerFactory__m_getRandomInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DropLayerFactory__m_add_1__pO&& (this AS _INTEGER64, p_layerInterfaceFactoryInterface AS _INTEGER64)
+FUNCTION DropLayerFactory__m_add_1__pO__xPickedUpLayerInterfaceFactoryInterface&& (this AS _INTEGER64, p_layerInterfaceFactoryInterface AS _INTEGER64)
     DIM l_layerInterfaceFactoryInterface AS _INTEGER64
     l_layerInterfaceFactoryInterface = p_layerInterfaceFactoryInterface
-        jdis = jm_add_1__hO(DropLayerFactory__uget_list((this)), (l_layerInterfaceFactoryInterface))
+        jdis = jm_add_1__hO__xPickedUpLayerInterfaceFactoryInterface(DropLayerFactory__uget_list((this)), (l_layerInterfaceFactoryInterface))
         IF (jexc <> 0) THEN
-            DropLayerFactory__m_add_1__pO = 0
+            DropLayerFactory__m_add_1__pO__xPickedUpLayerInterfaceFactoryInterface = 0
             EXIT FUNCTION
         END IF
-    DropLayerFactory__m_add_1__pO = 0
+    DropLayerFactory__m_add_1__pO__xPickedUpLayerInterfaceFactoryInterface = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DropLayerFactory__m_getList_0&& (this AS _INTEGER64)

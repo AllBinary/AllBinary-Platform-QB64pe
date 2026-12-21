@@ -70,12 +70,12 @@ FUNCTION Visitor__new_0&&
     Visitor__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Visitor__m_visit_1__pO&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
+FUNCTION Visitor__m_visit_1__pO__xAny&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     l_anyType = p_anyType
-        Visitor__m_visit_1__pO = jgetf_NULL_OBJECT(Visitor__uget_nullUtil((this)))
+        Visitor__m_visit_1__pO__xAny = jgetf_NULL_OBJECT(Visitor__uget_nullUtil((this)))
         EXIT FUNCTION
-    Visitor__m_visit_1__pO = 0
+    Visitor__m_visit_1__pO__xAny = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Visitor__s_getInstance_0&&

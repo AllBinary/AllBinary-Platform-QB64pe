@@ -90,15 +90,15 @@ FUNCTION PlacedLayerFactory__m_getRandomInstance_0&& (this AS _INTEGER64)
     PlacedLayerFactory__m_getRandomInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PlacedLayerFactory__m_add_1__pO&& (this AS _INTEGER64, p_layerInterfaceFactoryInterface AS _INTEGER64)
+FUNCTION PlacedLayerFactory__m_add_1__pO__xAllBinaryLayerFactoryInterface&& (this AS _INTEGER64, p_layerInterfaceFactoryInterface AS _INTEGER64)
     DIM l_layerInterfaceFactoryInterface AS _INTEGER64
     l_layerInterfaceFactoryInterface = p_layerInterfaceFactoryInterface
-        jdis = jm_add_1__hO(PlacedLayerFactory__uget_list((this)), (l_layerInterfaceFactoryInterface))
+        jdis = jm_add_1__hO__xAllBinaryLayerFactoryInterface(PlacedLayerFactory__uget_list((this)), (l_layerInterfaceFactoryInterface))
         IF (jexc <> 0) THEN
-            PlacedLayerFactory__m_add_1__pO = 0
+            PlacedLayerFactory__m_add_1__pO__xAllBinaryLayerFactoryInterface = 0
             EXIT FUNCTION
         END IF
-    PlacedLayerFactory__m_add_1__pO = 0
+    PlacedLayerFactory__m_add_1__pO__xAllBinaryLayerFactoryInterface = 0
     EXIT FUNCTION
 END FUNCTION
 

@@ -60,7 +60,7 @@ FUNCTION PaymentView__new_1&& (p_transformInfoInterface AS _INTEGER64)
     PaymentView__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PaymentView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
+FUNCTION PaymentView__m_toXmlNode_1__pO__xDocument&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_paymentNode AS _INTEGER64
     DIM l_paymentVector AS _INTEGER64
@@ -75,7 +75,7 @@ FUNCTION PaymentView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _IN
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_appendChild_1__hO((l_document), (l_paymentNode))
+            jdis = jm_appendChild_1__hO__xNode((l_document), (l_paymentNode))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -102,7 +102,7 @@ FUNCTION PaymentView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _IN
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_appendChild_1__hU((l_paymentNode), jm_toXmlNode_1__hO((l_payment), (l_document)))
+                jdis = jm_appendChild_1__hU((l_paymentNode), jm_toXmlNode_1__hO__xDocument((l_payment), (l_document)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -110,7 +110,7 @@ FUNCTION PaymentView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _IN
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            PaymentView__m_toXmlNode_1__pO = l_paymentNode
+            PaymentView__m_toXmlNode_1__pO__xDocument = l_paymentNode
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -120,25 +120,25 @@ FUNCTION PaymentView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _IN
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
                 jdis = jm_put_4__hSOSU(PaymentView__uget_logUtil((this)), jgetf_FAILURE(PaymentView__uget_commonStrings((this))), (this), jr_str("toXmlNode"), (l_e))
                 IF (jexc <> 0) THEN
-                    PaymentView__m_toXmlNode_1__pO = 0
+                    PaymentView__m_toXmlNode_1__pO__xDocument = 0
                     EXIT FUNCTION
                 END IF
             END IF
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
-                PaymentView__m_toXmlNode_1__pO = 0
+                PaymentView__m_toXmlNode_1__pO__xDocument = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            PaymentView__m_toXmlNode_1__pO = 0
+            PaymentView__m_toXmlNode_1__pO__xDocument = 0
             EXIT FUNCTION
         END IF
-    PaymentView__m_toXmlNode_1__pO = 0
+    PaymentView__m_toXmlNode_1__pO__xDocument = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PaymentView__m_addDomNodeInterfaces_0&& (this AS _INTEGER64)
-        jdis = jm_addDomNodeInterface_1__hO((this), (this))
+        jdis = jm_addDomNodeInterface_1__hO__xDomNodeInterface((this), (this))
         IF (jexc <> 0) THEN
             PaymentView__m_addDomNodeInterfaces_0 = 0
             EXIT FUNCTION

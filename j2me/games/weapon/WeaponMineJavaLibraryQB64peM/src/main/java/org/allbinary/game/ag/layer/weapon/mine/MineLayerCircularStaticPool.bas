@@ -73,7 +73,7 @@ FUNCTION MineLayerCircularStaticPool__s_init_1__pO&& (p_viewPositionFactoryInter
             MineLayerCircularStaticPool__s_init_1__pO = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_initAllBinaryLayerCircularPool_2__hOI(MineLayerCircularStaticPool__sget_WEAPON_LAYER_CIRCULAR_STATIC_POOL, MineLayerFactory__new_1((l_viewPositionFactoryInterface)), 20)
+        jdis = jm_initAllBinaryLayerCircularPool_2__hOI__xMineLayerFactory_int(MineLayerCircularStaticPool__sget_WEAPON_LAYER_CIRCULAR_STATIC_POOL, MineLayerFactory__new_1((l_viewPositionFactoryInterface)), 20)
         IF (jexc <> 0) THEN
             MineLayerCircularStaticPool__s_init_1__pO = 0
             EXIT FUNCTION

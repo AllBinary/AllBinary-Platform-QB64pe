@@ -94,15 +94,15 @@ FUNCTION Points20kPickedUpLayerInterfaceFactory__s_getInstance_0&&
     Points20kPickedUpLayerInterfaceFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION Points20kPickedUpLayerInterfaceFactory__m_process_1__pO&& (this AS _INTEGER64, p_sourceLayerInterface AS _INTEGER64)
+FUNCTION Points20kPickedUpLayerInterfaceFactory__m_process_1__pO__xAllBinaryLayer&& (this AS _INTEGER64, p_sourceLayerInterface AS _INTEGER64)
     DIM l_sourceLayerInterface AS _INTEGER64
     l_sourceLayerInterface = p_sourceLayerInterface
-        jdis = jm_visit_1__hO(Points20kPickedUpLayerInterfaceFactory__uget_pool((this)), (l_sourceLayerInterface))
+        jdis = jm_visit_1__hO__xAllBinaryLayer(Points20kPickedUpLayerInterfaceFactory__uget_pool((this)), (l_sourceLayerInterface))
         IF (jexc <> 0) THEN
-            Points20kPickedUpLayerInterfaceFactory__m_process_1__pO = 0
+            Points20kPickedUpLayerInterfaceFactory__m_process_1__pO__xAllBinaryLayer = 0
             EXIT FUNCTION
         END IF
-    Points20kPickedUpLayerInterfaceFactory__m_process_1__pO = 0
+    Points20kPickedUpLayerInterfaceFactory__m_process_1__pO__xAllBinaryLayer = 0
     EXIT FUNCTION
 END FUNCTION
 

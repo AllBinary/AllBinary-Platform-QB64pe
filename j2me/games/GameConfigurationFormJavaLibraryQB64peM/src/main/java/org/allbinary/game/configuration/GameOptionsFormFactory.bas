@@ -78,7 +78,7 @@ FUNCTION GameOptionsFormFactory__s_getInstance_0&&
     GameOptionsFormFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION GameOptionsFormFactory__m_init_4__pOSOO&& (this AS _INTEGER64, p_commandListener AS _INTEGER64, p_title AS _INTEGER64, p_backgrounBasicColor AS _INTEGER64, p_foregroundBasicColor AS _INTEGER64)
+FUNCTION GameOptionsFormFactory__m_init_4__pOSOO__xCommandListener_String_BasicColor_BasicColor&& (this AS _INTEGER64, p_commandListener AS _INTEGER64, p_title AS _INTEGER64, p_backgrounBasicColor AS _INTEGER64, p_foregroundBasicColor AS _INTEGER64)
     DIM l_commandListener AS _INTEGER64
     DIM l_title AS _INTEGER64
     DIM l_backgrounBasicColor AS _INTEGER64
@@ -90,7 +90,7 @@ FUNCTION GameOptionsFormFactory__m_init_4__pOSOO&& (this AS _INTEGER64, p_comman
     l_backgrounBasicColor = p_backgrounBasicColor
     l_foregroundBasicColor = p_foregroundBasicColor
         DO
-            GameOptionsFormFactory__m_init_4__pOSOO = GameOptionsForm__new_4((l_commandListener), (l_title), (l_backgrounBasicColor), (l_foregroundBasicColor))
+            GameOptionsFormFactory__m_init_4__pOSOO__xCommandListener_String_BasicColor_BasicColor = GameOptionsForm__new_4((l_commandListener), (l_title), (l_backgrounBasicColor), (l_foregroundBasicColor))
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -99,22 +99,22 @@ FUNCTION GameOptionsFormFactory__m_init_4__pOSOO&& (this AS _INTEGER64, p_comman
             jexc = 0
             l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
-                GameOptionsFormFactory__m_init_4__pOSOO = 0
+                GameOptionsFormFactory__m_init_4__pOSOO__xCommandListener_String_BasicColor_BasicColor = 0
                 EXIT FUNCTION
             END IF
             jdis = jm_put_4__hSOSU(GameOptionsFormFactory__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_INIT((l_commonStrings)), (l_e))
             IF (jexc <> 0) THEN
-                GameOptionsFormFactory__m_init_4__pOSOO = 0
+                GameOptionsFormFactory__m_init_4__pOSOO__xCommandListener_String_BasicColor_BasicColor = 0
                 EXIT FUNCTION
             END IF
-            GameOptionsFormFactory__m_init_4__pOSOO = CommandForm__s_getNullCommandForm_0
+            GameOptionsFormFactory__m_init_4__pOSOO__xCommandListener_String_BasicColor_BasicColor = CommandForm__s_getNullCommandForm_0
             EXIT FUNCTION
         END IF
         IF (jexc <> 0) THEN
-            GameOptionsFormFactory__m_init_4__pOSOO = 0
+            GameOptionsFormFactory__m_init_4__pOSOO__xCommandListener_String_BasicColor_BasicColor = 0
             EXIT FUNCTION
         END IF
-    GameOptionsFormFactory__m_init_4__pOSOO = 0
+    GameOptionsFormFactory__m_init_4__pOSOO__xCommandListener_String_BasicColor_BasicColor = 0
     EXIT FUNCTION
 END FUNCTION
 

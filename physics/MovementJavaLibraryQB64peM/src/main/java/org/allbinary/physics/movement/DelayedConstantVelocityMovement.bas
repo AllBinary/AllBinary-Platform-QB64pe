@@ -62,27 +62,27 @@ FUNCTION DelayedConstantVelocityMovement__new_2&& (p_basicDecimal AS _INTEGER64,
     DelayedConstantVelocityMovement__new_2 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DelayedConstantVelocityMovement__m_init_3__pOII&& (this AS _INTEGER64, p_speedBasicDecimal AS _INTEGER64, p_angle AS _INTEGER64, p_otherAngle AS _INTEGER64)
+FUNCTION DelayedConstantVelocityMovement__m_init_3__pOII__xBasicDecimal_int_int&& (this AS _INTEGER64, p_speedBasicDecimal AS _INTEGER64, p_angle AS _INTEGER64, p_otherAngle AS _INTEGER64)
     DIM l_speedBasicDecimal AS _INTEGER64
     DIM l_angle AS _INTEGER64
     DIM l_otherAngle AS _INTEGER64
     l_speedBasicDecimal = p_speedBasicDecimal
     l_angle = p_angle
     l_otherAngle = p_otherAngle
-    DelayedConstantVelocityMovement__m_init_3__pOII = 0
+    DelayedConstantVelocityMovement__m_init_3__pOII__xBasicDecimal_int_int = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION DelayedConstantVelocityMovement__m_process_1__pO&& (this AS _INTEGER64, p_layer AS _INTEGER64)
+FUNCTION DelayedConstantVelocityMovement__m_process_1__pO__xAllBinaryGameLayer&& (this AS _INTEGER64, p_layer AS _INTEGER64)
     DIM l_layer AS _INTEGER64
     l_layer = p_layer
         IF (jm_isTime_1__hL(DelayedConstantVelocityMovement__uget_timeDelayHelper((this)), jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0)) <> 0) THEN
-            jdis = BasicConstantVelocityMovement__m_process_1__hO((this), (l_layer))
+            jdis = BasicConstantVelocityMovement__m_process_1__hO__xAllBinaryGameLayer((this), (l_layer))
             IF (jexc <> 0) THEN
-                DelayedConstantVelocityMovement__m_process_1__pO = 0
+                DelayedConstantVelocityMovement__m_process_1__pO__xAllBinaryGameLayer = 0
                 EXIT FUNCTION
             END IF
         END IF
-    DelayedConstantVelocityMovement__m_process_1__pO = 0
+    DelayedConstantVelocityMovement__m_process_1__pO__xAllBinaryGameLayer = 0
     EXIT FUNCTION
 END FUNCTION
 

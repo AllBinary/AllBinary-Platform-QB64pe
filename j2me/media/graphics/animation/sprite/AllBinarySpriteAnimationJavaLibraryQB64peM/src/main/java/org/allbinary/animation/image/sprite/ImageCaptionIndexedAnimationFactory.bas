@@ -153,11 +153,11 @@ FUNCTION ImageCaptionIndexedAnimationFactory__m_getInstance_1__pI&& (this AS _IN
     ImageCaptionIndexedAnimationFactory__m_getInstance_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION ImageCaptionIndexedAnimationFactory__m_setInitialScale_1__pO&& (this AS _INTEGER64, p_scaleProperties AS _INTEGER64)
+FUNCTION ImageCaptionIndexedAnimationFactory__m_setInitialScale_1__pO__xScaleProperties&& (this AS _INTEGER64, p_scaleProperties AS _INTEGER64)
     DIM l_scaleProperties AS _INTEGER64
     l_scaleProperties = p_scaleProperties
         jdis = ImageCaptionIndexedAnimationFactory__uset_scaleProperties((this), (l_scaleProperties))
-    ImageCaptionIndexedAnimationFactory__m_setInitialScale_1__pO = 0
+    ImageCaptionIndexedAnimationFactory__m_setInitialScale_1__pO__xScaleProperties = 0
     EXIT FUNCTION
 END FUNCTION
 

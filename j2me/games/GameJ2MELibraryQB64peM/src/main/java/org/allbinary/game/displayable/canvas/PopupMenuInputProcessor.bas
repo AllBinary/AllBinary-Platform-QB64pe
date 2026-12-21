@@ -77,11 +77,11 @@ FUNCTION PopupMenuInputProcessor__new_4&& (p_gameKeyEventList AS _INTEGER64, p_p
     PopupMenuInputProcessor__new_4 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PopupMenuInputProcessor__m_init_1__pO&& (this AS _INTEGER64, p_rectangle AS _INTEGER64)
+FUNCTION PopupMenuInputProcessor__m_init_1__pO__xRectangle&& (this AS _INTEGER64, p_rectangle AS _INTEGER64)
     DIM l_rectangle AS _INTEGER64
     l_rectangle = p_rectangle
         jdis = PopupMenuInputProcessor__uset_rectangle((this), (l_rectangle))
-    PopupMenuInputProcessor__m_init_1__pO = 0
+    PopupMenuInputProcessor__m_init_1__pO__xRectangle = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PopupMenuInputProcessor__m_processInput_1__pI&& (this AS _INTEGER64, p_key AS _INTEGER64)
@@ -204,7 +204,7 @@ FUNCTION PopupMenuInputProcessor__m_processMotionInputs_0&& (this AS _INTEGER64)
                 PopupMenuInputProcessor__m_processMotionInputs_0 = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_processMotionInput_1__hO((this), (l_motionGestureEvent))
+            jdis = jm_processMotionInput_1__hO__xMotionGestureEvent((this), (l_motionGestureEvent))
             IF (jexc <> 0) THEN
                 PopupMenuInputProcessor__m_processMotionInputs_0 = 0
                 EXIT FUNCTION
@@ -220,7 +220,7 @@ FUNCTION PopupMenuInputProcessor__m_processMotionInputs_0&& (this AS _INTEGER64)
     PopupMenuInputProcessor__m_processMotionInputs_0 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION PopupMenuInputProcessor__m_processMotionInput_1__pO&& (this AS _INTEGER64, p_motionGestureEvent AS _INTEGER64)
+FUNCTION PopupMenuInputProcessor__m_processMotionInput_1__pO__xMotionGestureEvent&& (this AS _INTEGER64, p_motionGestureEvent AS _INTEGER64)
     DIM l_motionGestureEvent AS _INTEGER64
     DIM l_touchMotionGestureFactory AS _INTEGER64
     DIM l_motionGestureInput AS _INTEGER64
@@ -231,49 +231,49 @@ FUNCTION PopupMenuInputProcessor__m_processMotionInput_1__pO&& (this AS _INTEGER
         IF (l_motionGestureEvent = 0) THEN
             jdis = jm_putF_3__hSOS(PopupMenuInputProcessor__uget_logUtil((this)), jr_str("Exception: Bug"), (this), jgetf_PROCESS_MOTION_INPUT(PopupMenuInputProcessor__uget_gameInputStrings((this))))
             IF (jexc <> 0) THEN
-                PopupMenuInputProcessor__m_processMotionInput_1__pO = 0
+                PopupMenuInputProcessor__m_processMotionInput_1__pO__xMotionGestureEvent = 0
                 EXIT FUNCTION
             END IF
-            PopupMenuInputProcessor__m_processMotionInput_1__pO = 0
+            PopupMenuInputProcessor__m_processMotionInput_1__pO__xMotionGestureEvent = 0
             EXIT FUNCTION
         END IF
         l_touchMotionGestureFactory = TouchMotionGestureFactory__s_getInstance_0
         IF (jexc <> 0) THEN
-            PopupMenuInputProcessor__m_processMotionInput_1__pO = 0
+            PopupMenuInputProcessor__m_processMotionInput_1__pO__xMotionGestureEvent = 0
             EXIT FUNCTION
         END IF
         l_motionGestureInput = jm_getMotionGesture_0((l_motionGestureEvent))
         IF (jexc <> 0) THEN
-            PopupMenuInputProcessor__m_processMotionInput_1__pO = 0
+            PopupMenuInputProcessor__m_processMotionInput_1__pO__xMotionGestureEvent = 0
             EXIT FUNCTION
         END IF
         IF (l_motionGestureInput = jgetf_RELEASED((l_touchMotionGestureFactory))) THEN
             l_point = jm_getCurrentPoint_0((l_motionGestureEvent))
             IF (jexc <> 0) THEN
-                PopupMenuInputProcessor__m_processMotionInput_1__pO = 0
+                PopupMenuInputProcessor__m_processMotionInput_1__pO__xMotionGestureEvent = 0
                 EXIT FUNCTION
             END IF
             l_rectPoint = jm_getPoint_0(PopupMenuInputProcessor__uget_rectangle((this)))
             IF (jexc <> 0) THEN
-                PopupMenuInputProcessor__m_processMotionInput_1__pO = 0
+                PopupMenuInputProcessor__m_processMotionInput_1__pO__xMotionGestureEvent = 0
                 EXIT FUNCTION
             END IF
             IF (jm_isInside_6__hIIIIII(PopupMenuInputProcessor__uget_rectangleCollisionUtil((this)), jm_getX_0((l_rectPoint)), jm_getY_0((l_rectPoint)), ji((jm_getMaxX_0(PopupMenuInputProcessor__uget_rectangle((this))) + 20)), jm_getMaxY_0(PopupMenuInputProcessor__uget_rectangle((this))), jm_getX_0((l_point)), jm_getY_0((l_point))) <> 0) THEN
                 IF (jm_isTimeTNT_0(PopupMenuInputProcessor__uget_clickTimeHelper((this))) <> 0) THEN
                     l_gameCanvas = jm_getCanvas_0((this))
                     IF (jexc <> 0) THEN
-                        PopupMenuInputProcessor__m_processMotionInput_1__pO = 0
+                        PopupMenuInputProcessor__m_processMotionInput_1__pO__xMotionGestureEvent = 0
                         EXIT FUNCTION
                     END IF
                     jdis = jm_toggleMenu_0((l_gameCanvas))
                     IF (jexc <> 0) THEN
-                        PopupMenuInputProcessor__m_processMotionInput_1__pO = 0
+                        PopupMenuInputProcessor__m_processMotionInput_1__pO__xMotionGestureEvent = 0
                         EXIT FUNCTION
                     END IF
                 END IF
             END IF
         END IF
-    PopupMenuInputProcessor__m_processMotionInput_1__pO = 0
+    PopupMenuInputProcessor__m_processMotionInput_1__pO__xMotionGestureEvent = 0
     EXIT FUNCTION
 END FUNCTION
 

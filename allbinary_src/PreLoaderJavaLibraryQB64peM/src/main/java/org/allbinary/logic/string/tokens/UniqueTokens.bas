@@ -178,7 +178,7 @@ FUNCTION UniqueTokens__new_0&&
     UniqueTokens__new_0 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION UniqueTokens__m_getWhithoutDashesAndSkipNumberOnlyTokens_1__pO&& (this AS _INTEGER64, p_stringVector AS _INTEGER64)
+FUNCTION UniqueTokens__m_getWhithoutDashesAndSkipNumberOnlyTokens_1__pO__xBasicArrayList&& (this AS _INTEGER64, p_stringVector AS _INTEGER64)
     DIM l_stringVector AS _INTEGER64
     DIM l_hashSet AS _INTEGER64
     DIM l_index AS _INTEGER64
@@ -215,7 +215,7 @@ FUNCTION UniqueTokens__m_getWhithoutDashesAndSkipNumberOnlyTokens_1__pO&& (this 
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_keywordVector = jm_getTokensFromString_2__hSO((l_tokenizer), (l_keywords), BasicArrayListD__new_0)
+                l_keywordVector = jm_getTokensFromString_2__hSO__xString_BasicArrayListD((l_tokenizer), (l_keywords), BasicArrayListD__new_0)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
@@ -253,7 +253,7 @@ FUNCTION UniqueTokens__m_getWhithoutDashesAndSkipNumberOnlyTokens_1__pO&& (this 
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
-                        l_subKeywordVector = jm_getTokensFromString_2__hSO((l_spaceTokenizer), (l_cleanString), BasicArrayListD__new_0)
+                        l_subKeywordVector = jm_getTokensFromString_2__hSO__xString_BasicArrayListD((l_spaceTokenizer), (l_cleanString), BasicArrayListD__new_0)
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
@@ -292,7 +292,7 @@ FUNCTION UniqueTokens__m_getWhithoutDashesAndSkipNumberOnlyTokens_1__pO&& (this 
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            UniqueTokens__m_getWhithoutDashesAndSkipNumberOnlyTokens_1__pO = l_hashSet
+            UniqueTokens__m_getWhithoutDashesAndSkipNumberOnlyTokens_1__pO__xBasicArrayList = l_hashSet
             EXIT FUNCTION
             EXIT DO
         LOOP
@@ -301,15 +301,15 @@ FUNCTION UniqueTokens__m_getWhithoutDashesAndSkipNumberOnlyTokens_1__pO&& (this 
             jexc = 0
             jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
-                UniqueTokens__m_getWhithoutDashesAndSkipNumberOnlyTokens_1__pO = 0
+                UniqueTokens__m_getWhithoutDashesAndSkipNumberOnlyTokens_1__pO__xBasicArrayList = 0
                 EXIT FUNCTION
             END IF
         END IF
         IF (jexc <> 0) THEN
-            UniqueTokens__m_getWhithoutDashesAndSkipNumberOnlyTokens_1__pO = 0
+            UniqueTokens__m_getWhithoutDashesAndSkipNumberOnlyTokens_1__pO__xBasicArrayList = 0
             EXIT FUNCTION
         END IF
-    UniqueTokens__m_getWhithoutDashesAndSkipNumberOnlyTokens_1__pO = 0
+    UniqueTokens__m_getWhithoutDashesAndSkipNumberOnlyTokens_1__pO__xBasicArrayList = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UniqueTokens__m_numberOnly_1__pS&& (this AS _INTEGER64, p_subCleaningString AS _INTEGER64)
@@ -354,7 +354,7 @@ FUNCTION UniqueTokens__m_isSpecialCharacter_1__pS&& (this AS _INTEGER64, p_subCl
                 IF (NOT (l_index < jm_size_0(UniqueTokens__uget_specialCharacters((this))))) THEN
                     EXIT DO
                 END IF
-            IF (jm_compareTo_1__hO((l_subCleaningString), jm_get_1__hI(UniqueTokens__uget_specialCharacters((this)), (l_index))) = 0) THEN
+            IF (jm_compareTo_1__hO__xString((l_subCleaningString), jm_get_1__hI(UniqueTokens__uget_specialCharacters((this)), (l_index))) = 0) THEN
                 UniqueTokens__m_isSpecialCharacter_1__pS = 1
             EXIT FUNCTION
             END IF

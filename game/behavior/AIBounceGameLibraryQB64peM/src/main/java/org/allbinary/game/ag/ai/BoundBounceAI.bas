@@ -68,32 +68,32 @@ FUNCTION BoundBounceAI__new_4&& (p_ownerLayerInterface AS _INTEGER64, p_gameInpu
     BoundBounceAI__new_4 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BoundBounceAI__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
+FUNCTION BoundBounceAI__m_paint_1__pO__xGraphics&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_rectange AS _INTEGER64
     l_graphics = p_graphics
         l_rectange = jm_getRectangleP_0(BoundBounceAI__uget_layerBounds((this)))
         IF (jexc <> 0) THEN
-            BoundBounceAI__m_paint_1__pO = 0
+            BoundBounceAI__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
         jdis = jm_drawRect_4__hIIII((l_graphics), jm_getX_0(jm_getPoint_0((l_rectange))), jm_getY_0(jm_getPoint_0((l_rectange))), jm_getWidth_0((l_rectange)), jm_getHeight_0((l_rectange)))
         IF (jexc <> 0) THEN
-            BoundBounceAI__m_paint_1__pO = 0
+            BoundBounceAI__m_paint_1__pO__xGraphics = 0
             EXIT FUNCTION
         END IF
-    BoundBounceAI__m_paint_1__pO = 0
+    BoundBounceAI__m_paint_1__pO__xGraphics = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION BoundBounceAI__m_processAI_1__pO&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
+FUNCTION BoundBounceAI__m_processAI_1__pO__xAllBinaryLayerManager&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
     DIM l_allBinaryLayerManager AS _INTEGER64
     l_allBinaryLayerManager = p_allBinaryLayerManager
         jdis = jm_visit_1__hO(BoundBounceAI__uget_layerBounds((this)), BoundBounceAI__uget_boundsVisitorInterface((this)))
         IF (jexc <> 0) THEN
-            BoundBounceAI__m_processAI_1__pO = 0
+            BoundBounceAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
             EXIT FUNCTION
         END IF
-    BoundBounceAI__m_processAI_1__pO = 0
+    BoundBounceAI__m_processAI_1__pO__xAllBinaryLayerManager = 0
     EXIT FUNCTION
 END FUNCTION
 
